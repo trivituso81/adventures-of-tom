@@ -11220,11 +11220,11 @@
    "id": "c-loungehold",
    "tag": "loungehold1",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Lounge Pass Flex: he drops the card",
-   "next": "Shipped as build loungehold1: the prompt says swats the card once, not down. Waits on Tom card Make one new take of Lounge Pass Flex.",
+   "next": "Prompt now says swats the card once (rev 7), build loungehold1. Waits on Tom card Make one new take of Lounge Pass Flex.",
    "blocks": [
     "t-loungehold-take"
    ],
@@ -11252,6 +11252,10 @@
     {
      "d": "2026-11-28",
      "t": "Rescue started (Its note starts with Shipped but the card is open). One automatic session decides: finish it, back to Tom, start next, or retire."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Rescue: the earlier note said shipped but the prompt file still said down. Finished it: one word removed, job rev 7, guide-anims rebuilt, build loungehold1. Back to Tom for the take."
     }
    ],
    "chat": {
@@ -11265,7 +11269,8 @@
     "url": "https://claude.ai/code/cse_01RXeukD33F5PDKEJGVjfJqv",
     "prev": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM"
    },
-   "started_at": "2026-11-28T23:48:20+00:00"
+   "started_at": "2026-11-28T23:48:20+00:00",
+   "waiting_on": "tom"
   },
   {
    "id": "t-loungehold-take",

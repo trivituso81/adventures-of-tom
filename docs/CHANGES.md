@@ -1,3 +1,8 @@
+## loungehold1 (2026-11-28): the Lounge Pass Flex prompt no longer says the card is swatted down
+
+Card c-loungehold. Tom (15:33): "He's dropping the card". Fact: the earlier session wrote the card as shipped but the prompt file still said "swats the card down once", so nothing had changed. Now `tools/art-library/prompts/wan-tom-loungepass-v3.txt` says "swats the card once" (one word removed, every other word kept), job `tom-loungepass` rev 6 to 7, `data/guide-anims.json` rebuilt.
+- Not done: no take was made (Tom's tap on card t-loungehold-take).
+
 ## guideseed1b (2026-11-28): the new seed per take now reaches the video service
 
 Part of guideseed1, card c-guideseed. Fact: the guideseed1 push (made by an automatic session, its test not run) set `job['seed']`, a field nothing reads; the service takes the seed from `job['input']['seed']`, which stayed 81, so a new take would still have been the same performance. Fixed before any take was made: `take_seed` in `tools/guidegen/worker.py` sets `job['input']['seed']` to the recipe's seed plus n - 1 (take 1 keeps 81, Tom's next idle take 7 sends 87); the unused line is removed. Nothing was spent.
