@@ -2137,7 +2137,7 @@
   },
   {
    "id": "t-lastnight",
-   "lane": "claude",
+   "lane": "tom",
    "col": "done",
    "theme": "Project Ops",
    "title": "Last night: what the night shift did",
@@ -2204,10 +2204,14 @@
      "d": "2026-11-26",
      "t": "Ended without shipping: the work in Tom's note (steps in Needs you lines) shipped on 2026-11-22; this is the nightly report card, so the stale prompt was removed to stop the night shift and START from starting it again.",
      "at": "2026-11-26T12:00:00Z"
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Back in Tom's lane, where the board job writes it. In Claude's lane with no prompt it failed the board check each time the job reopened it, so the job saved nothing since about noon on 2026-11-28. His old note, already handled on 2026-11-22, is kept here: \"The what to do doesn't tell me what to do\""
     }
    ],
    "created": "2026-11-21",
-   "changed": "2026-11-26",
+   "changed": "2026-11-28",
    "sections": [
     [
      "Ran",
@@ -2254,7 +2258,6 @@
    ],
    "night_key": "2026-11-27",
    "tag": "t-lastnight",
-   "note": "The what to do doesn't tell me what to do",
    "after": "nothing for Tom: end",
    "done": "2026-11-26"
   },
