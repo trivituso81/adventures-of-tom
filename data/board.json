@@ -10712,6 +10712,33 @@
      "t": "Added by b3storyx with the rebuilt mock (claude/b3story-plan.md, section Exact to the mockup). It replaces the retired card Battle screen: pick what to do with the storybook proposal."
     }
    ]
+  },
+  {
+   "id": "c-idlewan",
+   "tag": "idlewan1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Art Factory idle: use the approved Wan recipe",
+   "next": "Switch the Art Factory battle_idle stage to the recipe that made the approved Tom idle (job tom-idle, Wan 3.0, 5 s, 720p, seed 81, no negative prompt), make one Tom idle, measure it before showing Tom.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "chat": {
+    "url": "",
+    "opening": "Tom's new-hero battle idle huffs. Cause found 2026-11-28"
+   },
+   "prompt": {
+    "what": "Moves the Art Factory idle stage onto the approved Wan 3.0 recipe and makes one Tom idle.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written below; tests catch mistakes)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and claude/handoff-rules.md, then card c-idlewan in data/board.json. Your first push is the commit board: start c-idlewan. Switch the battle_idle stage in scripts/art_director_agent.py and scripts/run_stage.py to job tom-idle of tools/art-library/wangen-jobs.json (prompt tools/art-library/prompts/wan-tom-idle-v1.txt, alibaba/wan-3.0/image-to-video, 5 seconds, 720p, same picture as start and end frame, prompt expansion on, seed 81, no negative prompt), set models.video_idle in art-factory/characters.json to Wan 3.0, keep scripts/verify_lock.py passing, run the tests in claude/next.md, start one Tom battle_idle generation, and measure it: the top of the head moves no more than 0.4 percent of the figure height and no stretch longer than 1 second is motionless. If it still huffs, stop under the stop-loss rule and give Tom the numbers. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
