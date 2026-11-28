@@ -10906,7 +10906,9 @@
    "night": false,
    "title": "Tom idle: recut take 6 as a slow breath",
    "next": "Waits on your answer on card Tom idle sighs: recut take 6 slow, or keep making videos. If you pick Recut, this cuts take 6 as one slow breath and puts it in the game; no video is made.",
-   "blocks": [],
+   "blocks": [
+    "t-idlerecut-watch"
+   ],
    "after": "t-idlerecut-watch",
    "created": "2026-11-28",
    "changed": "2026-11-28",
@@ -10935,7 +10937,7 @@
    "title": "Watch Tom's recut idle",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "wait",
    "ask": "animations",
    "fyi": true,
    "next": "Not ready yet. It opens when card Tom idle: recut take 6 as a slow breath ships. Then: open ADMIN > BATTLE GUIDE > Animations > Tom > Idle (standing and breathing), press Preview this body state, watch three breaths, and press All good or Something is wrong.",
@@ -10951,7 +10953,8 @@
      "d": "2026-11-28",
      "t": "Unblocked: nothing was left for it to wait on."
     }
-   ]
+   ],
+   "waiting_on": "claude"
   }
  ],
  "sessions": [
