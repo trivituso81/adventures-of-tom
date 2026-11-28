@@ -11107,7 +11107,7 @@
    "id": "c-guideseed",
    "tag": "guideseed1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Battle Guide: a new take is a new performance (new seed)",
@@ -11139,6 +11139,10 @@
     {
      "d": "2026-11-28",
      "t": "Rescue started (Its note starts with Shipped but the card is open). One automatic session decides: finish it, back to Tom, start next, or retire."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as guideseed1: every new take in the Battle Guide is a new performance (its own seed)"
     }
    ],
    "chat": {
@@ -11152,7 +11156,8 @@
     "url": "https://claude.ai/code/cse_01RXeukFfZkBzXSJHiDpX4H6",
     "prev": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM"
    },
-   "started_at": "2026-11-28T23:28:48+00:00"
+   "started_at": "2026-11-28T23:28:48+00:00",
+   "done": "2026-11-28"
   },
   {
    "id": "t-idletake7",
@@ -11209,6 +11214,18 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukFfZkBzXSJHiDpX4H6",
+   "title": "Battle Guide: a new take is a new performance (new seed)",
+   "first": "2026-11-28T23:31:41Z",
+   "last": "2026-11-28T23:31:41Z",
+   "tags": [
+    "guideseed1"
+   ],
+   "cards": [
+    "c-guideseed"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM",
    "title": "Battle Guide: when a take was made, loading, cost",
@@ -18374,8 +18391,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "dcf8da135716a6ed66d60364532d3d7005c7e87c",
- "synced_at": "2026-11-28T23:28:50+00:00",
+ "synced": "69dfaccf678fbf71c22aa036436a94f98842fc99",
+ "synced_at": "2026-11-28T23:32:31+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
