@@ -10910,7 +10910,7 @@
    "id": "c-idlerecut",
    "tag": "idlerecut1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Tom idle: recut take 6 as a slow breath",
@@ -10950,8 +10950,13 @@
     {
      "d": "2026-11-28",
      "t": "Built idlerecut1: art/raw/clips/wan-tom-idle-v2.mp4 (job tom-idle rev 2), 11 pictures, 0.12x at the ends, 0.16x, 0.22x in the middle; old v1 video purged. Tests passed: video_only_test, clip_test, b3_test s8, board_check, smoke. Nothing for Claude is left; Tom watches next."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as idlerecut1: Tom's battle idle is one slow breath, cut from take 6 of the Battle Guide"
     }
-   ]
+   ],
+   "done": "2026-11-28"
   },
   {
    "id": "t-idlerecut-watch",
@@ -11043,8 +11048,10 @@
    "url": "https://claude.ai/code/session_01RXeukFZ1bqYMdM36nnPE49",
    "title": "Tom idle: recut take 6 as a slow breath",
    "first": "2026-11-28T13:29:10-08:00",
-   "last": "2026-11-28T13:29:10-08:00",
-   "tags": [],
+   "last": "2026-11-28T13:45:28-08:00",
+   "tags": [
+    "idlerecut1"
+   ],
    "cards": [
     "c-idlerecut"
    ]
@@ -18199,8 +18206,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "5a95e6c38904f7cb64e3b3e9868526c12ecefab8",
- "synced_at": "2026-11-28T21:29:58+00:00",
+ "synced": "96e77fa422d04fbeb8a2f70940bb4bb7e87a6c34",
+ "synced_at": "2026-11-28T21:46:14+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
