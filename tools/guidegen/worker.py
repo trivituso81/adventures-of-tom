@@ -352,6 +352,7 @@ class Worker:
         base = self.get_jobs().get(VID_TEMPLATE)
         if not base: return self.fail_row(it, ('There is no video recipe for this line yet.', 'Send a note to Claude from this sheet.'))
         job = copy.deepcopy(base); job.update(rev=1, frame=frame); job.pop('pad', None)
+        job['seed'] = int(base.get('seed', 81)) + max(int(it.get('take') or 1), 1) - 1   # guideseed1: take n is a new performance (seed of the recipe + n - 1); take 1 keeps the recipe's seed
         pf = os.path.join(self.tmp, rid + '-prompt.txt'); open(pf, 'w', encoding='utf-8').write((it.get('prompt') or '').strip() + '\n')
         if not (it.get('prompt') or '').strip(): return self.fail_row(it, ('This request has no prompt.', 'Send a note to Claude from this sheet.'))
         job['prompt_file'] = pf

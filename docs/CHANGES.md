@@ -1,3 +1,10 @@
+## guideseed1 (2026-11-28): every new take in the Battle Guide is a new performance (its own seed)
+
+Card c-guideseed. Tom (2026-11-28 15:13): "Ok but now the blink is gone....". Takes 2 to 6 of Tom's idle were one performance (seed 81) made five times, and none has a blink while the face is level. No video was made and nothing was spent.
+- `tools/guidegen/worker.py`: take n of an animation now uses the recipe's seed plus n - 1 (take 1 keeps 81, take 7 uses 87). Before, every take copied seed 81.
+- Tested: the file compiles and the seed sum was checked by hand for takes 1, 2 and 7. `worker_test.py` could not run here (Pillow will not load in this session), so it was not run.
+- Not done: no new take was made. That is Tom's tap on card t-idletake7.
+
 ## idlebreath1 (2026-11-28): Tom's battle idle breathes again, the size and speed of the old one, and one page holds the whole idle history
 
 Card c-idlebreath. Tom (2026-11-28 14:44): "the breathing idle animation got recut, but now he doesn't move at all... I just want to get this right and come up with the methodology to get it right". No video was made and nothing was spent.
