@@ -11244,8 +11244,28 @@
     {
      "d": "2026-11-28",
      "t": "New card. Tom (15:33): \"He's dropping the card - I just feel like all the prompts or image models were using are having a massive issue. I cannot believe the first time I generated images I had 80% success and since I changed toms hero I've had zero\""
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Rescue started (Its note starts with Shipped but the card is open). One automatic session decides: finish it, back to Tom, start next, or retire."
     }
-   ]
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/cse_01RXeukD33F5PDKEJGVjfJqv",
+    "opening": "unknown"
+   },
+   "rescue": {
+    "at": "2026-11-28T23:48:20+00:00",
+    "n": 1,
+    "why": "Its note starts with Shipped but the card is open",
+    "url": "https://claude.ai/code/cse_01RXeukD33F5PDKEJGVjfJqv",
+    "prev": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM"
+   },
+   "started_at": "2026-11-28T23:48:20+00:00"
   },
   {
    "id": "t-loungehold-take",
@@ -11284,7 +11304,7 @@
    "url": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM",
    "title": "Battle Guide: when a take was made, loading, cost",
    "first": "2026-11-28T12:27:10-08:00",
-   "last": "2026-11-28T15:45:30-08:00",
+   "last": "2026-11-28T15:47:21-08:00",
    "tags": [
     "guideclear1",
     "idlebreath1",
@@ -11469,7 +11489,8 @@
     "c-wanstop-rose-raspberry-r1",
     "c-wanstop-rose-tacklelunge-r1",
     "c-wanstop-rose-whoopee-r1",
-    "c-wideframe"
+    "c-wideframe",
+    "c-loungehold"
    ]
   },
   {
@@ -18620,8 +18641,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "7f8e8d5ca75b23b18f70202e318217f947f0406f",
- "synced_at": "2026-11-28T23:46:38+00:00",
+ "synced": "8f3fe741f4885159baca957611a34573ae1e88a3",
+ "synced_at": "2026-11-28T23:48:21+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
