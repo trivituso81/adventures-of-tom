@@ -10766,11 +10766,11 @@
    "id": "c-idlewan2",
    "tag": "idlewan2",
    "lane": "claude",
-   "col": "wait",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Art Factory idle: send the approved picture frame",
-   "next": "Waits on your answer on card Tom idle sighs: recut take 6 slow, or keep making videos. New fact: Battle Guide takes 5 and 6 already send the approved 720x1280 frame with the approved recipe and still sigh, so this change is unlikely to fix it by itself.",
+   "next": "Not wanted: Tom chose to recut take 6 instead of making new videos.",
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-11-28",
@@ -10788,13 +10788,17 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/next-addendum-idlewan1.md, then card c-idlewan2 in data/board.json. Your first push is the commit board: start c-idlewan2. Change ONE thing in scripts/run_stage.py generate_video_item for stage battle_idle: send the start and end picture as the approved job tom-idle sends it (the hero picture fitted to 720x1280 on its flat background by fit_frame in tools/art-library/wangen.py, no cut-out grey canvas from prep_video_source), and also save the raw Wan video beside raw_alpha.webm so it can be measured. Change nothing else. Keep scripts/verify_lock.py and python3 -I tools/idle_recipe_test.py passing, run the tests in claude/next.md, push, start one Tom battle_idle run (about $0.50) with gh api .../actions/workflows/art-factory.yml/dispatches, and measure the raw video: the top of the head moves no more than 0.4 percent of the figure height, and no stretch longer than 1 second is motionless; measure art/raw/clips/wan-tom-idle-v1.mp4 the same way for comparison. If it still bobs, stop under the stop-loss rule, write no new prompt, and give Tom the numbers. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "waiting_on": "tom",
    "history": [
     {
      "d": "2026-11-28",
      "t": "Held behind t-idlerecut-decide: the Battle Guide takes 5 and 6 (approved recipe, approved frame size) measured 1.5 and 1.8 percent shoulder lift against 0.8 for the idle in the game."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Retired, not wanted. Tom answered Recut on t-idlerecut-decide (2026-11-28 13:26)."
     }
-   ]
+   ],
+   "done": "2026-11-28"
   },
   {
    "id": "c-guideclear",
@@ -10872,7 +10876,7 @@
    "title": "Tom idle sighs: recut take 6 slow, or keep making videos",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "next": "Watch the preview Claude sent in the chat (left: take 6 as made, right: the same take replayed as one slow breath, nothing spent). Measured on 2026-11-28 on the raw videos (shoulder line, percent of figure height): the idle in the game lifts 0.8 percent for about half a second; Battle Guide take 5 lifts 1.5 percent; take 6 lifts 1.8 percent, holds it for a second and drops, which reads as a sigh. Takes 5 and 6 used the approved recipe (Wan 3.0, 5 s, the approved prompt, seed 81), so the recipe is not the cause; the Art Factory take on the same recipe also missed (card c-idlewan). Four misses: stop-loss. Tap one answer. Recut starts card Tom idle: recut take 6 as a slow breath; the other answer starts card Art Factory idle: send the approved picture frame.",
    "choices": [
@@ -10893,15 +10897,20 @@
     {
      "d": "2026-11-28",
      "t": "Added after Tom (12:58): \"He's still almost sighing instead of breathing normally.\""
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Tom answered in the chat (2026-11-28 13:26): \"Recut take 6 slow and put it in the game\". Unblocks c-idlerecut; c-idlewan2 (keep making videos) is not wanted."
     }
-   ]
+   ],
+   "answer": "Recut take 6 slow and put it in the game (Recommended)",
+   "done": "2026-11-28"
   },
   {
    "id": "c-idlerecut",
    "tag": "idlerecut1",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Tom idle: recut take 6 as a slow breath",
@@ -10914,7 +10923,7 @@
    "changed": "2026-11-28",
    "chat": {
     "url": "",
-    "opening": ""
+    "opening": "\"Read CLAUDE.md, claude/handoff-rules.md, claude/next-addendum-idlewan1.md section 'Battle Guide takes 5 and 6'...\""
    },
    "prompt": {
     "what": "Cuts Tom's idle from take 6 as one slow breath, in then out, and puts it in the game. No video is made and nothing is spent.",
@@ -10929,6 +10938,10 @@
     {
      "d": "2026-11-28",
      "t": "New card, waits on t-idlerecut-decide."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Started. Tom answered Recut on t-idlerecut-decide (2026-11-28 13:26: \"Recut take 6 slow and put it in the game\"). No video is made."
     }
    ]
   },
