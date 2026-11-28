@@ -5751,8 +5751,8 @@
    "note": "",
    "cap": 1,
    "at": "2026-11-28T23:19:15Z",
-   "state": "checking",
-   "since": "2026-11-28T23:21:54Z",
+   "state": "done",
+   "since": "2026-11-28T23:24:18Z",
    "run": 46201030846,
    "fal": {
     "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -5765,7 +5765,29 @@
    "cost": 0.5,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/move-lounge-pass-flex/t6.js",
+    "img": "takes/move-lounge-pass-flex/t6.webp",
+    "frames": 48,
+    "kb": 934,
+    "words": "0 to 141 step 3, impact 99",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "size: shrinks to 0.88x the start picture while the game shows it",
+      "edge: 1 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)"
+     ],
+     "faults": [
+      "edge",
+      "size"
+     ],
+     "vision_ran": true,
+     "spent": 0.0075,
+     "error": null,
+     "words": "The clip gate flags this take: size: shrinks to 0.88x the start picture while the game shows it; edge: 1 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)."
+    },
+    "n": 6
+   },
    "use": null,
    "left": false,
    "dry": false,
