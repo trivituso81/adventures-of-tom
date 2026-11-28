@@ -10963,10 +10963,10 @@
    "title": "Watch Tom's recut idle",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "wait",
    "ask": "animations",
    "fyi": true,
-   "next": "Watch the side by side video Claude sent in the chat first (left the old idle, middle the frozen one, right the new one). Then open ADMIN > BATTLE GUIDE > Animations > Tom > Idle (standing and breathing), press Preview this body state, watch three breaths, and press All good or Something is wrong. What you should see: he stands still, then one small quick breath about every 4 seconds, the size and speed of the old idle. Known difference: his head lifts a little with the breath (the old idle's head stayed put). No blink.",
+   "next": "Waits on the card Tom idle: cut take 7 with breath and blink. Nothing to do yet.",
    "blocks": [],
    "created": "2026-11-28",
    "changed": "2026-11-28",
@@ -10990,9 +10990,14 @@
     {
      "d": "2026-11-28",
      "t": "Opened again by c-idlebreath (build idlebreath1): chest 0.58 (old 0.56), above half 0.40 s (old 0.40), head 0.48 (old 0.00)."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Tom (15:13), on build idlebreath1: \"Ok but now the blink is gone....\". Waits on c-idletake7."
     }
    ],
-   "build": "idlebreath1"
+   "build": "idlebreath1",
+   "waiting_on": "claude"
   },
   {
    "id": "c-guidetakes",
@@ -11097,6 +11102,90 @@
     "opening": "unknown"
    },
    "done": "2026-11-28"
+  },
+  {
+   "id": "c-guideseed",
+   "tag": "guideseed1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Battle Guide: a new take is a new performance (new seed)",
+   "next": "Shipped as build guideseed1: take n of an animation uses seed 81 + n - 1. Waits on Tom card Make one new take of Tom's idle.",
+   "blocks": [
+    "t-idletake7"
+   ],
+   "after": "t-idletake7",
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "prompt": {
+    "what": "Makes every new take in the Battle Guide a different performance by giving it its own seed.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Fable 5.2 (the session Tom was already in)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, claude/idle-history.md and card c-guideseed in data/board.json. Your first push is the commit board: start c-guideseed. In tools/guidegen/worker.py give take n of an animation the seed of the recipe plus n - 1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "New card. Tom (15:13): \"Ok but now the blink is gone....\". Takes 2 to 6 were one performance (seed 81) five times; none has a blink while the face is level."
+    }
+   ]
+  },
+  {
+   "id": "t-idletake7",
+   "title": "Make one new take of Tom's idle",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "setup",
+   "next": "Open ADMIN > BATTLE GUIDE > Animations > Tom > Idle (standing and breathing) and press Make another once ($0.50, charged once). Wait for the line to say Ready (6 to 8 minutes). Do not press Use this take. Then press I did this here. Why: the blink is gone because take 6 never had one, and this take is the first with a new seed, so it is a different performance. Claude measures it before it goes in the game. Blocks the card Tom idle: cut take 7 with breath and blink.",
+   "blocks": [
+    "c-idletake7"
+   ],
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "links": [],
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Added by c-guideseed after Tom (15:13): \"Ok but now the blink is gone....\""
+    }
+   ]
+  },
+  {
+   "id": "c-idletake7",
+   "tag": "idletake7",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Tom idle: cut take 7 with breath and blink",
+   "next": "Waits on Tom card Make one new take of Tom's idle.",
+   "after": "t-idlerecut-watch",
+   "blocks": [
+    "t-idlerecut-watch"
+   ],
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "prompt": {
+    "what": "Measures Tom's new idle take and, only if it has a small breath and a blink, cuts it and puts it in the game.",
+    "before": [
+     "Make one new take of Tom's idle (the card of that name)."
+    ],
+    "model": "Claude Opus 5.5 (measuring video frames and judging a cut by eye)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, claude/idle-history.md (the whole page: target numbers, every try, the method) and cards c-idletake7 and t-idletake7 in data/board.json. Your first push is the commit board: start c-idletake7. Tom's battle idle in the game has the breath and no blink (build idlebreath1). Tom made take 7 of body:tom:idle in the Battle Guide (seed 87; it is on branch guidegen at takes/body-tom-idle/t7.mp4, listed in takes.json). Make no video and spend nothing. Measure take 7 the way claude/idle-history.md does (upper chest rise, face rise in the nose to chin band, where the eyes shut, all in percent of figure height by video frame; compare with the approved old idle, git show 96e77fa^:art/raw/clips/wan-tom-idle-v1.mp4). Wanted: a breath of chest rise 0.40 to 0.85 percent that stays above half for at most 0.90 s, and one blink while the face is within 0.3 percent of its rest place. If take 7 can give both, cut tom_idle from it with tools/clip-bake/bake_clip.py (kind loop, fig-rows 99; the idlebreath1 command in docs/CHANGES.md is the worked example), keep the raw video as the next art/raw/clips/wan-tom-idle version and purge what it replaces, run python3 -I tools/clip-bake/idle_check.py data/clips/tom-idle.js (must pass), look at the cut pictures and at a played side by side video at game size (old idle, idlebreath1, new) and send that video to Tom. If take 7 cannot give both, do not put it in the game: add one row to the table in claude/idle-history.md with the numbers, and write in the reply the one next change (the start picture) with its evidence. Either way add the row to claude/idle-history.md. Tests: python3 -I tools/video_only_test.py, python3 tools/clip_test.py, python3 tools/board_check.py, python3 tools/smoke.py. Write the docs/CHANGES.md heading for build idletake7 and run bump_tags. Then rewrite the next step of the Tom card t-idlerecut-watch with the exact screen and what he should see and move it to Up next. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "New card, waits on t-idletake7."
+    }
+   ]
   }
  ],
  "sessions": [
