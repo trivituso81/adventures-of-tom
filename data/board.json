@@ -10963,10 +10963,10 @@
    "title": "Watch Tom's recut idle",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "wait",
    "ask": "animations",
    "fyi": true,
-   "next": "Open ADMIN > BATTLE GUIDE > Animations > Tom > Idle (standing and breathing), press Preview this body state, watch three breaths, and press All good or Something is wrong. What you should see: one slow breath in and out about every 4 seconds, shoulders lifting about the size of the old idle's breath, feet and head staying put, no blink (take 6 had none).",
+   "next": "Waits on the card Tom idle: the recut does not move; match the old breath. Nothing to do yet.",
    "blocks": [],
    "created": "2026-11-28",
    "changed": "2026-11-28",
@@ -10982,6 +10982,10 @@
     {
      "d": "2026-11-28",
      "t": "Opened by c-idlerecut (build idlerecut1): Tom idle is take 6 frames 22 to 32 as one slow breath. Looked at the 11 pictures and a played strip: feet 0 px, head top 1 px. No blink."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Tom (14:44): \"now he doesn't move at all... just motionless\". Waits on c-idlebreath."
     }
    ],
    "build": "idlerecut1"
@@ -11039,6 +11043,37 @@
     {
      "d": "2026-11-28",
      "t": "Added with c-guidetakes."
+    }
+   ]
+  },
+  {
+   "id": "c-idlebreath",
+   "tag": "idlebreath1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Tom idle: the recut does not move; match the old breath",
+   "next": "Recut take 6 so its breath is the size and speed of the approved old idle, check it against the old idle by measure, write the one history page and the idle method.",
+   "blocks": [
+    "t-idlerecut-watch"
+   ],
+   "after": "t-idlerecut-watch",
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "prompt": {
+    "what": "Recuts Tom's idle from take 6 so the breath matches the approved old idle in size and speed, and writes one page with the whole idle history and the method.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Fable 5.2 (the session Tom was already in)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, claude/idle-history.md and card c-idlebreath in data/board.json. Your first push is the commit board: start c-idlebreath. Tom (2026-11-28 14:44): \"the breathing idle animation got recut, but now he doesn't move at all... I just want to get this right and come up with the methodology to get it right\". Measure the approved old idle (git show 96e77fa^:art/raw/clips/wan-tom-idle-v1.mp4) and take 6 (art/raw/clips/wan-tom-idle-v2.mp4) the same way, recut tom_idle from take 6 with tools/clip-bake/bake_clip.py so the breath matches the old one in size and speed, no new video, nothing spent. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "New card. Tom (14:44): \"the breathing idle animation got recut, but now he doesn't move at all... I just want to get this right and come up with the methodology to get it right\""
     }
    ]
   }
