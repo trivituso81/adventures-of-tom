@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-11-27",
+ "updated": "2026-11-28",
  "timezone": "America/Los_Angeles",
  "about": "Every charge is taken from a receipt in email. Dates and times are Pacific time. Amounts are US dollars.",
  "services": [
@@ -1468,6 +1468,15 @@
    "source": "guide-work run",
    "at": "2026-11-26T18:47:04Z",
    "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/45877017620"
+  },
+  {
+   "service": "xai",
+   "date": "2026-11-28",
+   "amount": 0.0074,
+   "what": "Battle Guide takes: clip gate look checks on 1 take",
+   "source": "clip-gen run (guide takes)",
+   "at": "2026-11-28T17:09:51Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46168735937"
   }
  ],
  "balances": [
