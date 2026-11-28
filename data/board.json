@@ -10988,7 +10988,8 @@
      "t": "Tom (14:44): \"now he doesn't move at all... just motionless\". Waits on c-idlebreath."
     }
    ],
-   "build": "idlerecut1"
+   "build": "idlerecut1",
+   "waiting_on": "claude"
   },
   {
    "id": "c-guidetakes",
