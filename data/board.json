@@ -10813,7 +10813,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Battle Guide: when a take was made, loading, cost",
-   "next": "In progress: the take card gets its made time, a loading line and a free Load it again button; the wait lines get measured times; a Today chip shows takes and dollars.",
+   "next": "Shipped as guideclear1: every status line in the Battle Guide has a second line (which take, when it was asked for or made, the price), checking says About 4 minutes, the take card says when the take was made and that it is loading, a take that did not load has Load it again (free), and a Today chip adds up the day. Checked first with nothing spent: the flow works, a request is Ready 6 to 8 minutes after the tap. Tom looks at it on card Look at the clearer take card in the Battle Guide.",
    "blocks": [],
    "after": "t-guideclear-try",
    "created": "2026-11-28",
@@ -10835,6 +10835,10 @@
     {
      "d": "2026-11-28",
      "t": "New card. Tom (12:21): \"there's no like timestamp over the new image that lets me know when it was created. I just need a little bit more completeness of that workflow\"."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Built and pushed as guideclear1. Test tools/guideclear_test.py FAILS: []; smoke FAILS: []; movebench page, start, trim and wideframe tests pass. tools/dashboard_test.py fails on card t-stageapproachplay (no jump), as it did in last night's run; not from this build."
     }
    ]
   },
@@ -10847,7 +10851,7 @@
    "ask": "play",
    "fyi": true,
    "where": "phone",
-   "next": "Not ready yet: Claude is building it (card Battle Guide: when a take was made, loading, cost). This card is rewritten with the exact steps when the build ships.",
+   "next": "Open ADMIN > BATTLE GUIDE > Animations > Tom > Idle (standing and breathing). Tap nothing that costs money. Under the video the green line says Ready. Watch it here, and under its buttons a small line says Take 6, made, with a time. Lower down the same line sits over the two pictures and the right picture is labelled New take 6. Under PROMPT a chip starts with Today and shows dollars. Press All good, or Something is wrong and say what you saw.",
    "blocks": [],
    "created": "2026-11-28",
    "changed": "2026-11-28",
@@ -10855,8 +10859,13 @@
     {
      "d": "2026-11-28",
      "t": "Added with c-guideclear."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Steps written: guideclear1 shipped."
     }
-   ]
+   ],
+   "build": "guideclear1"
   }
  ],
  "sessions": [
