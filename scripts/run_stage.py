@@ -10,7 +10,7 @@ import fal_client
 from google import genai
 from google.genai import types
 from PIL import Image
-from art_director_agent import ANTI_RING_NEG, IDLE_NEG, build_prompt, describe_child_geometry, get_character, list_character_move_ids, load_manifest, resolve_move_prompts, resolve_start_frame_path
+from art_director_agent import ANTI_RING_NEG, build_prompt, describe_child_geometry, get_character, list_character_move_ids, load_manifest, resolve_move_prompts, resolve_start_frame_path
 from qa_judge_agent import judge_candidate
 
 BATTLE_STATES = ("dodge", "cast", "hit", "ko")
@@ -212,12 +212,9 @@ def generate_video_item(stage, char, cfg, move_id, feedback, hero_src):
     img_url = fal_client.upload_file(str(clean_src))
     if stage == "battle_idle":
         prompt = build_prompt(stage, char, cfg, move_id=move_id, feedback=feedback)
-        print(f"[video:{char['id']}] calling {cfg['models']['video_idle']} (4s, audio off)", flush=True)
-        try:
-            res = fal_client.subscribe(cfg["models"]["video_idle"], arguments={"prompt": prompt, "negative_prompt": IDLE_NEG, "start_image_url": img_url, "end_image_url": img_url, "duration": "4", "generate_audio": False})  # lock-allow: idle
-        except Exception as e1:
-            print(f"[video:{char['id']}] kling start/end retry: {e1}", flush=True)
-            res = fal_client.subscribe(cfg["models"]["video_idle"], arguments={"prompt": prompt, "negative_prompt": IDLE_NEG, "start_image_url": img_url, "duration": "4", "generate_audio": False})
+        print(f"[video:{char['id']}] calling {cfg['models']['video_idle']} (5s, 720p, seed 81, no negative prompt, audio off)", flush=True)
+        idle_args = {"prompt": prompt, "start_image_url": img_url, "end_image_url": img_url, "resolution": "720p", "aspect_ratio": "9:16", "duration": 5, "audio": False, "enable_prompt_expansion": True, "seed": 81}  # lock-allow: idle
+        res = fal_client.subscribe(cfg["models"]["video_idle"], arguments=idle_args)
     elif stage in ("battle_state_draft", "battle_state_final"):
         res_tag = "480p" if stage == "battle_state_draft" else "1080p"
         state_key = (move_id or "dodge").strip().lower()

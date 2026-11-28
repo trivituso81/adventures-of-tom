@@ -3,7 +3,10 @@ import re
 from pathlib import Path
 
 ANTI_RING_NEG = "glowing ring, neon halo, aura outline, rim glow, spotlight, stage lighting, light beam, light cone, floor glow, lens flare, muted desaturated sketch, photorealistic 3D, 16-bit, 32-bit, 8-bit, pixel art, retro, SNES, Final Fantasy, hurt, knocked out"
-IDLE_NEG = "frozen start, static pause, motionless opening, delayed animation, repeated blinking, double blink, fluttering eyelids, mouth opening, sighing, pursing lips, speaking, camera movement, blur, distort"
+# idlewan1 (2026-11-28): the battle idle uses the recipe of the approved Tom idle (job tom-idle in tools/art-library/wangen-jobs.json): its prompt text is
+# read from the file at run time, word for word, and no negative prompt is sent. Only the background, the facing and he/his change per character.
+IDLE_PROMPT_FILE = Path(__file__).resolve().parent.parent / "tools" / "art-library" / "prompts" / "wan-tom-idle-v1.txt"
+IDLE_FEMALE_IDS = {"amy", "grace", "rose", "olivia", "deedee", "jojo", "aunt_ellie"}
 
 
 KETTLEBELL_NEG = (
@@ -185,7 +188,25 @@ def resolve_move_prompts(stage, char, cfg, move_id="", feedback=""):
         return f"{pos} {battle_move_draft_rules(None)}", f"{ANTI_RING_NEG}, {BATTLE_MOVE_DRAFT_NEG}"
     return pos, ANTI_RING_NEG
 
+def idle_prompt(char, cfg):
+    """The approved idle prompt, word for word. Changed per character: the backdrop words (the Art Factory grey), the way the character faces in the
+    first frame (char["idle_facing"], left when absent), and he/his (she/her for the ids in IDLE_FEMALE_IDS)."""
+    t = IDLE_PROMPT_FILE.read_text(encoding="utf-8").strip()
+    t = t.replace("pure magenta", f"{cfg['bg_hex']} mid-grey")
+    t = t.replace("facing left", f"facing {char.get('idle_facing', 'left')}")
+    if char["id"] in IDLE_FEMALE_IDS:
+        for a, b in (("his", "her"), ("His", "Her"), ("He", "She"), ("he", "she")):
+            t = re.sub(rf"\b{a}\b", b, t)
+    return t
+
 def build_prompt(stage, char, cfg, move_id="", feedback="", extra_hint=""):
+    if stage == "battle_idle":
+        p = idle_prompt(char, cfg)
+        if feedback:
+            p = f"{p} Director notes: {feedback}"
+        if extra_hint:
+            p = f"{p} Fix required: {extra_hint}"
+        return p
     lo, hi = [int(round(x * 100)) for x in char["head_ratio"]]
     base = f"{char['name']} ({char['height_in']} inches tall, head-to-body ratio {lo}%-{hi}%). {char.get('notes', '')} {cfg['style_lock']}"
     if stage == "hero":
@@ -202,14 +223,6 @@ def build_prompt(stage, char, cfg, move_id="", feedback="", extra_hint=""):
         moods = ", ".join(cfg["moods"])
         poses = ", ".join(cfg["talking_poses"])
         p = f"4K character animation sheet for {base} Row 1: 8-frame side walk cycle. Row 2: 8 expression portraits ({moods}). Row 3: 4 talking poses ({poses}). Fine dark-brown ink contours and colored-pencil hatching matching the Hero PNG reference, flat {cfg['bg_hex']} background."
-    elif stage == "battle_idle":
-        p = (
-            f"Seamless 2D RPG battle idle loop of {char['name']}. "
-            f"Motion begins immediately on frame one with no static pause: smooth, continuous, relaxed idle cycle where the chest, shoulders, and arms gently rise in one calm breath and smoothly settle back into the exact starting pose. "
-            f"Keep the starting smile and facial expression completely steady and consistent throughout with a closed, relaxed mouth. "
-            f"Just one single quick natural eye blink during the loop, then eyes stay steadily open. "
-            f"Both feet stay firmly planted on the ground, static locked camera. {cfg['style_lock']}"
-        )
     else:
         pitch_note = f" Move ID: {move_id}." if move_id else ""
         p = f"Expressive turn-based battle animation for {char['name']}.{pitch_note} {cfg['style_lock']} Clean silhouette, no glowing rings or aura halo."

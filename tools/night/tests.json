@@ -1623,6 +1623,12 @@
    "cmd": "python3 -I tools/movebench/frame_test.py",
    "group": "g1",
    "minutes": 1
+  },
+  {
+   "id": "idle_recipe_test",
+   "cmd": "python3 -I tools/idle_recipe_test.py",
+   "group": "g1",
+   "minutes": 1
   }
  ]
 }
