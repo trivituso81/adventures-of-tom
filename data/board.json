@@ -10955,6 +10955,62 @@
     }
    ],
    "waiting_on": "claude"
+  },
+  {
+   "id": "c-guidetakes",
+   "tag": "guidetakes1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "auto": true,
+   "title": "Battle Guide: show every take of an animation",
+   "next": "Adds a Takes list to each animation in the Battle Guide: every take with its number, when it was made, what it cost and what the check said, newest first, and a tap shows any of them. Starts by itself tonight, or press START.",
+   "blocks": [
+    "t-guidetakes-try"
+   ],
+   "after": "t-guidetakes-try",
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "prompt": {
+    "what": "Shows every take of an animation in the Battle Guide, with a count and a total at the top of the sheet, so Tom sees what Claude sees.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a page feature; the data and the place are written below)",
+    "effort": "medium (one page, the data already exists)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and docs/BATTLE_GUIDE.md sections 'The page and the queue' and 'When a take was made, loading, and what today cost (guideclear1)', then card c-guidetakes in data/board.json. Your first push is the commit board: start c-guidetakes. Tom (2026-11-28 13:10), after Claude told him Tom's idle had had several takes: \"How come you know how many takes there have been and I don't\". Facts: the page shows only the newest take; the count is two chips, Takes made and Spent, far down the sheet under PROMPT, below the take card, so he never sees them; every take is already in takes.json on branch guidegen (per animation: n, at, cost, status, gate words, js, img) and today's rows are in queue.json on branch guideq, both already read by battle-guide.html (loadTakes, takesOf, qVid, showTake, loadTakeClip). Build in battle-guide.html only: (1) directly under the status line of an animation's sheet, one line such as '6 takes so far, $2.04. 2 today.' (the take in the game named when known); (2) under the take card, a list Takes, newest first, one row per take: take number, when it was made or asked for (whenWords, agoWords), cost, the check's words in short, and the marks In the game or Showing; a tap on a row shows that take in the New take box (free: it only reads the two files), with the Loading and Load it again behaviour that exists; (3) keep the three decision buttons acting on the newest ready take only, and say so when an older take is showing. Do not change the worker, the queue, the prices or the wording of the status lines. Nothing is spent: GitHub is a stand-in in the test. Tests: add checks to tools/guideclear_test.py (the count line, the list order, a tap shows an older take, portrait and landscape pictures you look at), python3 tools/movebench/page_test.py, python3 tools/board_check.py, python3 tools/smoke.py. tools/battle_guide_test.py still stops at its line 198 from an older phase: say so, do not fix it. Write the docs/BATTLE_GUIDE.md section and the docs/CHANGES.md heading for build guidetakes1, run bump_tags, push. Then rewrite the next step of the Tom card t-guidetakes-try with the exact screen and what he should see, and move it to Up next. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "New card. Tom (13:10): \"How come you know how many takes there have been and I don't\"."
+    }
+   ]
+  },
+  {
+   "id": "t-guidetakes-try",
+   "title": "Look at the Takes list in the Battle Guide",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "wait",
+   "waiting_on": "claude",
+   "ask": "play",
+   "fyi": true,
+   "where": "phone",
+   "next": "Not ready yet. It opens when card Battle Guide: show every take of an animation ships.",
+   "blocks": [],
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Added with c-guidetakes."
+    }
+   ]
   }
  ],
  "sessions": [
