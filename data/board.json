@@ -10717,7 +10717,7 @@
    "id": "c-idlewan",
    "tag": "idlewan1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Art Factory idle: use the approved Wan recipe",
@@ -10743,8 +10743,13 @@
     {
      "d": "2026-11-28",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as idlewan1: the Art Factory battle idle uses the recipe of the approved Tom idle (Wan 3.0, 5 seconds, no negative prompt)"
     }
-   ]
+   ],
+   "done": "2026-11-28"
   }
  ],
  "sessions": [
@@ -10752,8 +10757,10 @@
    "url": "https://claude.ai/code/session_01RXeukFDAjxidU4C765TX5L",
    "title": "Art Factory idle: use the approved Wan recipe",
    "first": "2026-11-28T11:44:22-08:00",
-   "last": "2026-11-28T11:44:22-08:00",
-   "tags": [],
+   "last": "2026-11-28T11:50:55-08:00",
+   "tags": [
+    "idlewan1"
+   ],
    "cards": [
     "c-idlewan"
    ]
@@ -17881,8 +17888,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "e97b164302deed45c7e97469f1bc4956e0edbb71",
- "synced_at": "2026-11-28T19:45:07+00:00",
+ "synced": "04f2ec5826160d130174034ccab2aa82c7cd14af",
+ "synced_at": "2026-11-28T19:52:08+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
