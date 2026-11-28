@@ -10914,7 +10914,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Tom idle: recut take 6 as a slow breath",
-   "next": "Waits on your answer on card Tom idle sighs: recut take 6 slow, or keep making videos. If you pick Recut, this cuts take 6 as one slow breath and puts it in the game; no video is made.",
+   "next": "Shipped as build idlerecut1: tom_idle is take 6 frames 22 to 32, forward then backward, about 4.07 s a breath, no blink. Waits on Tom card Watch Tom's recut idle.",
    "blocks": [
     "t-idlerecut-watch"
    ],
@@ -10946,6 +10946,10 @@
     {
      "d": "2026-11-28",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Built idlerecut1: art/raw/clips/wan-tom-idle-v2.mp4 (job tom-idle rev 2), 11 pictures, 0.12x at the ends, 0.16x, 0.22x in the middle; old v1 video purged. Tests passed: video_only_test, clip_test, b3_test s8, board_check, smoke. Nothing for Claude is left; Tom watches next."
     }
    ]
   },
@@ -10954,10 +10958,10 @@
    "title": "Watch Tom's recut idle",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "wait",
+   "col": "up",
    "ask": "animations",
    "fyi": true,
-   "next": "Not ready yet. It opens when card Tom idle: recut take 6 as a slow breath ships. Then: open ADMIN > BATTLE GUIDE > Animations > Tom > Idle (standing and breathing), press Preview this body state, watch three breaths, and press All good or Something is wrong.",
+   "next": "Open ADMIN > BATTLE GUIDE > Animations > Tom > Idle (standing and breathing), press Preview this body state, watch three breaths, and press All good or Something is wrong. What you should see: one slow breath in and out about every 4 seconds, shoulders lifting about the size of the old idle's breath, feet and head staying put, no blink (take 6 had none).",
    "blocks": [],
    "created": "2026-11-28",
    "changed": "2026-11-28",
@@ -10969,9 +10973,13 @@
     {
      "d": "2026-11-28",
      "t": "Unblocked: nothing was left for it to wait on."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Opened by c-idlerecut (build idlerecut1): Tom idle is take 6 frames 22 to 32 as one slow breath. Looked at the 11 pictures and a played strip: feet 0 px, head top 1 px. No blink."
     }
    ],
-   "waiting_on": "claude"
+   "build": "idlerecut1"
   },
   {
    "id": "c-guidetakes",
