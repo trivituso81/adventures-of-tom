@@ -11215,6 +11215,56 @@
      "t": "New card, waits on t-idletake7."
     }
    ]
+  },
+  {
+   "id": "c-loungehold",
+   "tag": "loungehold1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Lounge Pass Flex: he drops the card",
+   "next": "Shipped as build loungehold1: the prompt says swats the card once, not down. Waits on Tom card Make one new take of Lounge Pass Flex.",
+   "blocks": [
+    "t-loungehold-take"
+   ],
+   "after": "t-loungehold-take",
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "prompt": {
+    "what": "Removes the one word in the Lounge Pass Flex prompt that makes Tom let go of the card.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Fable 5.2 (the session Tom was already in)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, claude/idle-history.md and card c-loungehold in data/board.json. Your first push is the commit board: start c-loungehold. In the Lounge Pass Flex video prompt (job tom-loungepass) change swats the card down once to swats the card once, keep every other word, raise the job rev, rebuild data/guide-anims.json with node tools/guidegen/build_map.js. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "New card. Tom (15:33): \"He's dropping the card - I just feel like all the prompts or image models were using are having a massive issue. I cannot believe the first time I generated images I had 80% success and since I changed toms hero I've had zero\""
+    }
+   ]
+  },
+  {
+   "id": "t-loungehold-take",
+   "title": "Make one new take of Lounge Pass Flex",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "animations",
+   "fyi": true,
+   "next": "Open ADMIN > BATTLE GUIDE > Animations > Tom > Lounge Pass Flex. Reload the page first. In the PROMPT box the last sentence must say swats the card once (the word down is gone); if it still says down, press Reset to original under the prompt. Press Make another once (the price is on the button, charged once) and wait for Ready. What you should see: the card stays in his hand through the swat and goes back in his pocket. Press All good or Something is wrong.",
+   "blocks": [],
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Added by c-loungehold."
+    }
+   ]
   }
  ],
  "sessions": [
