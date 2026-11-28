@@ -1,3 +1,7 @@
+## idlewan1b (2026-11-28): the one Tom idle from the new recipe was measured and still bobs; the Art Factory stage label says Wan 3.0
+
+Part of idlewan1. One Tom `battle_idle` (run 46183334380, about $0.50) measured on `raw_alpha.webm`: head top range 7 px of 998 (0.70 percent, limit 0.4), longest motionless stretch 0.17 s (limit 1 s). It fails the head check, so work stopped (stop-loss rule), no second take. Numbers, baseline and the recommended single change: `claude/next-addendum-idlewan1.md`. `art-factory.html` no longer calls the idle stage a Kling loop.
+
 ## idlewan1 (2026-11-28): the Art Factory battle idle uses the recipe of the approved Tom idle (Wan 3.0, 5 seconds, no negative prompt)
 
 Tom (11-28), from his screen recording of the new hero's battle idle: it huffs (the head bobs). Cause found and measured 2026-11-28: the `battle_idle` stage did not use the recipe that made the approved idle (job `tom-idle`).

@@ -10721,9 +10721,9 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Art Factory idle: use the approved Wan recipe",
-   "next": "Switch the Art Factory battle_idle stage to the recipe that made the approved Tom idle (job tom-idle, Wan 3.0, 5 s, 720p, seed 81, no negative prompt), make one Tom idle, measure it before showing Tom.",
+   "next": "Shipped as idlewan1 and idlewan1b. One Tom idle made (about $0.50) and measured: head top moved 0.70 percent of the figure height (limit 0.4), longest motionless stretch 0.17 s (limit 1 s). It still bobs, so work stopped under the stop-loss rule. Next: card Art Factory idle: send the approved picture frame; notes in claude/next-addendum-idlewan1.md.",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "t-idlewan-watch",
    "created": "2026-11-28",
    "changed": "2026-11-28",
    "chat": {
@@ -10747,9 +10747,63 @@
     {
      "d": "2026-11-28",
      "t": "Shipped as idlewan1: the Art Factory battle idle uses the recipe of the approved Tom idle (Wan 3.0, 5 seconds, no negative prompt)"
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Tom: \"measure the take before showing Tom ... If it still huffs, stop\". Take measured: head top 0.70 percent (limit 0.4), still stretch 0.17 s. Failed on the head. Stopped, no second take, no new prompt. Notes: claude/next-addendum-idlewan1.md."
     }
    ],
    "done": "2026-11-28"
+  },
+  {
+   "id": "t-idlewan-watch",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "fyi": true,
+   "title": "Watch the new Tom idle from the Art Factory",
+   "next": "Open ADMIN > ART FACTORY, pick Character Tom, find the newest battle_idle result and press play. It measured over the limit (the head top moves 0.70 percent of the figure height, limit 0.4), so Claude has not accepted it. Tap All good if it looks calm to you, or Something is wrong and say what you see. Claude's follow-up is the card Art Factory idle: send the approved picture frame.",
+   "blocks": [],
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "chat": {
+    "url": "",
+    "opening": "added by the session of c-idlewan"
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Added by the session of c-idlewan: the one take failed the head-motion measure, so it is shown for your eye, not as a finished idle."
+    }
+   ]
+  },
+  {
+   "id": "c-idlewan2",
+   "tag": "idlewan2",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Art Factory idle: send the approved picture frame",
+   "next": "Change one thing in the Art Factory idle stage: send the 720x1280 frame the approved idle job sends and keep the raw Wan video, make one Tom idle, measure on the raw video.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "chat": {
+    "url": "",
+    "opening": ""
+   },
+   "prompt": {
+    "what": "Makes the Art Factory idle send the same picture frame as the approved Tom idle, then makes and measures one take.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: one written change, a written measure)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/next-addendum-idlewan1.md, then card c-idlewan2 in data/board.json. Your first push is the commit board: start c-idlewan2. Change ONE thing in scripts/run_stage.py generate_video_item for stage battle_idle: send the start and end picture as the approved job tom-idle sends it (the hero picture fitted to 720x1280 on its flat background by fit_frame in tools/art-library/wangen.py, no cut-out grey canvas from prep_video_source), and also save the raw Wan video beside raw_alpha.webm so it can be measured. Change nothing else. Keep scripts/verify_lock.py and python3 -I tools/idle_recipe_test.py passing, run the tests in claude/next.md, push, start one Tom battle_idle run (about $0.50) with gh api .../actions/workflows/art-factory.yml/dispatches, and measure the raw video: the top of the head moves no more than 0.4 percent of the figure height, and no stretch longer than 1 second is motionless; measure art/raw/clips/wan-tom-idle-v1.mp4 the same way for comparison. If it still bobs, stop under the stop-loss rule, write no new prompt, and give Tom the numbers. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
