@@ -10804,6 +10804,59 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/next-addendum-idlewan1.md, then card c-idlewan2 in data/board.json. Your first push is the commit board: start c-idlewan2. Change ONE thing in scripts/run_stage.py generate_video_item for stage battle_idle: send the start and end picture as the approved job tom-idle sends it (the hero picture fitted to 720x1280 on its flat background by fit_frame in tools/art-library/wangen.py, no cut-out grey canvas from prep_video_source), and also save the raw Wan video beside raw_alpha.webm so it can be measured. Change nothing else. Keep scripts/verify_lock.py and python3 -I tools/idle_recipe_test.py passing, run the tests in claude/next.md, push, start one Tom battle_idle run (about $0.50) with gh api .../actions/workflows/art-factory.yml/dispatches, and measure the raw video: the top of the head moves no more than 0.4 percent of the figure height, and no stretch longer than 1 second is motionless; measure art/raw/clips/wan-tom-idle-v1.mp4 the same way for comparison. If it still bobs, stop under the stop-loss rule, write no new prompt, and give Tom the numbers. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "c-guideclear",
+   "tag": "guideclear1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Battle Guide: when a take was made, loading, cost",
+   "next": "In progress: the take card gets its made time, a loading line and a free Load it again button; the wait lines get measured times; a Today chip shows takes and dollars.",
+   "blocks": [],
+   "after": "t-guideclear-try",
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "chat": {
+    "url": "",
+    "opening": "\"I'm working on animations and I can't get past the idle animation.\""
+   },
+   "prompt": {
+    "what": "Makes the Battle Guide's make-a-video flow say what is happening: when each take was made, that a take is still loading, how long the wait really is, and what today cost.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a page fix where the session works out the cause)",
+    "effort": "medium (one page, the flow is documented in docs/BATTLE_GUIDE.md)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and docs/BATTLE_GUIDE.md sections Making a video from the guide and The page and the queue, then card c-guideclear in data/board.json. Tom (2026-11-28 12:21): he is worried he spends money every time he opens the Battle Guide because a new take looks the same, or does not load, so he taps Make another again, and nothing shows when a take was made. Checked on 2026-11-28: the queue, the worker and the takes work (a request takes about 5 to 8 minutes from tap to Ready; a second tap never makes a second row). Build in battle-guide.html only: the made time on the take card and on the Ready line, a loading line in the New take box with a free Load it again button when loading fails, wait lines with the measured times, and a Today chip with takes and dollars. Do not run the worker for real. Tests: python3 tools/battle_guide_test.py as far as it ran before, python3 tools/board_check.py, python3 tools/smoke.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "New card. Tom (12:21): \"there's no like timestamp over the new image that lets me know when it was created. I just need a little bit more completeness of that workflow\"."
+    }
+   ]
+  },
+  {
+   "id": "t-guideclear-try",
+   "title": "Look at the clearer take card in the Battle Guide",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "fyi": true,
+   "where": "phone",
+   "next": "Not ready yet: Claude is building it (card Battle Guide: when a take was made, loading, cost). This card is rewritten with the exact steps when the build ships.",
+   "blocks": [],
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Added with c-guideclear."
+    }
+   ]
   }
  ],
  "sessions": [
