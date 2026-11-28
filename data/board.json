@@ -10766,11 +10766,11 @@
    "id": "c-idlewan2",
    "tag": "idlewan2",
    "lane": "claude",
-   "col": "up",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Art Factory idle: send the approved picture frame",
-   "next": "Change one thing in the Art Factory idle stage: send the 720x1280 frame the approved idle job sends and keep the raw Wan video, make one Tom idle, measure on the raw video.",
+   "next": "Waits on your answer on card Tom idle sighs: recut take 6 slow, or keep making videos. New fact: Battle Guide takes 5 and 6 already send the approved 720x1280 frame with the approved recipe and still sigh, so this change is unlikely to fix it by itself.",
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-11-28",
@@ -10787,7 +10787,14 @@
     "model": "Claude Sonnet 5.5 (row B: one written change, a written measure)",
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/next-addendum-idlewan1.md, then card c-idlewan2 in data/board.json. Your first push is the commit board: start c-idlewan2. Change ONE thing in scripts/run_stage.py generate_video_item for stage battle_idle: send the start and end picture as the approved job tom-idle sends it (the hero picture fitted to 720x1280 on its flat background by fit_frame in tools/art-library/wangen.py, no cut-out grey canvas from prep_video_source), and also save the raw Wan video beside raw_alpha.webm so it can be measured. Change nothing else. Keep scripts/verify_lock.py and python3 -I tools/idle_recipe_test.py passing, run the tests in claude/next.md, push, start one Tom battle_idle run (about $0.50) with gh api .../actions/workflows/art-factory.yml/dispatches, and measure the raw video: the top of the head moves no more than 0.4 percent of the figure height, and no stretch longer than 1 second is motionless; measure art/raw/clips/wan-tom-idle-v1.mp4 the same way for comparison. If it still bobs, stop under the stop-loss rule, write no new prompt, and give Tom the numbers. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "waiting_on": "tom",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Held behind t-idlerecut-decide: the Battle Guide takes 5 and 6 (approved recipe, approved frame size) measured 1.5 and 1.8 percent shoulder lift against 0.8 for the idle in the game."
+    }
+   ]
   },
   {
    "id": "c-guideclear",
@@ -10859,6 +10866,89 @@
     }
    ],
    "build": "guideclear1"
+  },
+  {
+   "id": "t-idlerecut-decide",
+   "title": "Tom idle sighs: recut take 6 slow, or keep making videos",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "Watch the preview Claude sent in the chat (left: take 6 as made, right: the same take replayed as one slow breath, nothing spent). Measured on 2026-11-28 on the raw videos (shoulder line, percent of figure height): the idle in the game lifts 0.8 percent for about half a second; Battle Guide take 5 lifts 1.5 percent; take 6 lifts 1.8 percent, holds it for a second and drops, which reads as a sigh. Takes 5 and 6 used the approved recipe (Wan 3.0, 5 s, the approved prompt, seed 81), so the recipe is not the cause; the Art Factory take on the same recipe also missed (card c-idlewan). Four misses: stop-loss. Tap one answer. Recut starts card Tom idle: recut take 6 as a slow breath; the other answer starts card Art Factory idle: send the approved picture frame.",
+   "choices": [
+    "Recut take 6 slow and put it in the game (Recommended)",
+    "Keep making new videos"
+   ],
+   "leads": [
+    "Free. The idle plays the first part of take 6's breath slowly, in then out, about 4 seconds a breath. It is the method that made the Mudling idle you called perfect. It plays this one idle slower than the video, and take 6 has no blink.",
+    "About $0.50 a try with no evidence the next one breathes smaller: four tries on two tools have missed."
+   ],
+   "blocks": [
+    "c-idlerecut",
+    "c-idlewan2"
+   ],
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Added after Tom (12:58): \"He's still almost sighing instead of breathing normally.\""
+    }
+   ]
+  },
+  {
+   "id": "c-idlerecut",
+   "tag": "idlerecut1",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Tom idle: recut take 6 as a slow breath",
+   "next": "Waits on your answer on card Tom idle sighs: recut take 6 slow, or keep making videos. If you pick Recut, this cuts take 6 as one slow breath and puts it in the game; no video is made.",
+   "blocks": [],
+   "after": "t-idlerecut-watch",
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "chat": {
+    "url": "",
+    "opening": ""
+   },
+   "prompt": {
+    "what": "Cuts Tom's idle from take 6 as one slow breath, in then out, and puts it in the game. No video is made and nothing is spent.",
+    "before": [
+     "Answer the card Tom idle sighs: recut take 6 slow, or keep making videos with Recut."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the frames, the method and the earlier approved example are written below)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/next-addendum-idlewan1.md section 'Battle Guide takes 5 and 6' and claude/animation-tool-test-exam.md (the Mudling idle rows: calm stretch, slowed, forward then backward), then cards c-idlerecut and t-idlerecut-decide in data/board.json. Your first push is the commit board: start c-idlerecut. Do this only if Tom's answer on t-idlerecut-decide is Recut; if it is Keep making new videos, write that in the history, move this card to Done as not wanted, and stop. Tom's idle sighs in every new video (four misses), so no new video is made. Take 6 of body:tom:idle is on branch guidegen at takes/body-tom-idle/t6.mp4 (150 frames, 30 fps, 720x1280, figure 1212 px tall). Its shoulder line starts to rise at frame 23 and is 10 px up (0.83 percent, the size of the approved idle's breath) at frame 32. Cut the clip tom_idle from frames 22 to 32, every frame, kind loop played forward then backward, paced so one breath in and out takes about 4 seconds with the slowest pictures at both ends (tools/clip-bake/bake_clip.py: --kind loop, --first, --last, --step 1, --speed or --pace; the Mudling idle is the worked example). Keep the raw video as the next art/raw/clips/wan-tom-idle version the way tools/guidegen/use_take.py does, and purge what it replaces. This changes no file of the Battle Animation Pipeline Lock list. Look at the cut frames and a played strip before pushing: feet and head must not jump at the turn of the loop. Take 6 has no blink; say so on the watch card, do not paint or paste one. Tests: python3 -I tools/video_only_test.py, python3 tools/clip_test.py, python3 tools/b3_test.py s8, python3 tools/board_check.py, python3 tools/smoke.py. Write the docs/CHANGES.md heading for build idlerecut1 and run bump_tags. Then rewrite the next step of the Tom card t-idlerecut-watch (it exists, waiting) to: open ADMIN > BATTLE GUIDE > Animations > Tom > Idle (standing and breathing), press Preview this body state, watch three breaths, All good or Something is wrong; and move it to Up next. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "New card, waits on t-idlerecut-decide."
+    }
+   ]
+  },
+  {
+   "id": "t-idlerecut-watch",
+   "title": "Watch Tom's recut idle",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "wait",
+   "waiting_on": "claude",
+   "ask": "animations",
+   "fyi": true,
+   "next": "Not ready yet. It opens when card Tom idle: recut take 6 as a slow breath ships. Then: open ADMIN > BATTLE GUIDE > Animations > Tom > Idle (standing and breathing), press Preview this body state, watch three breaths, and press All good or Something is wrong.",
+   "blocks": [],
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Added with c-idlerecut."
+    }
+   ]
   }
  ],
  "sessions": [

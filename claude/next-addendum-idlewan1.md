@@ -23,3 +23,17 @@ Same prompt, model, seed, length, frames and negative prompt as the approved idl
 
 ## Recommended next step (one change)
 In `generate_video_item` send the battle idle the frame the approved job sends (the hero picture fitted to 720x1280 the way `fit_frame` does, no cut-out canvas), change nothing else, and also keep the raw Wan video beside `raw_alpha.webm` so the head top is measured on the video the model made, with the same method used on the approved clip. Then one take (about $0.50) and the same two checks. Card `c-idlewan2` holds the prompt.
+
+## Battle Guide takes 5 and 6 (2026-11-28 13:00, measured after Tom: "He's still almost sighing instead of breathing normally")
+
+The Battle Guide makes its idle with the approved recipe and the approved 720x1280 frame, from the new hero. Shoulder line on the raw videos (the row where the body first reaches 80 percent of the torso width, 10 pictures a second, percent of figure height):
+
+| Video | Shoulder lift | Shape |
+|---|---|---|
+| In the game (`art/raw/clips/wan-tom-idle-v1.mp4`, old hero) | 0.81 percent (10 px of 1240) | up and down inside about 0.6 s, then still |
+| Take 5 (`takes/body-tom-idle/t5.mp4` on guidegen) | 1.49 percent | up over about 1 s, a wobble on the way down |
+| Take 6 (`t6.mp4`) | 1.82 percent (22 px of 1212) | rises frames 23 to 50, held to frame 64, down by frame 86: a sigh |
+
+So the recipe (model, prompt, seed, frame size) is not what makes the sigh: every video is ONE breath in 5 seconds, and with the new hero that breath comes out twice as big and held. Four misses on two tools (Art Factory on Kling, Art Factory on Wan, takes 5 and 6): stop-loss. No new prompt.
+
+Recommended change of method (card c-idlerecut, waits on Tom's card t-idlerecut-decide): no new video; cut take 6 from frame 22 to 32 (10 px, 0.83 percent, the size of the approved breath), every frame, forward then backward, paced to about 4 seconds a breath. It is the Mudling idle's method (claude/animation-tool-test-exam.md: "calm paced stretch", Tom: "PERFECT"). Limits: take 6 has no blink, and the idle plays slower than the video (Tom's native speed order of 2026-11-25 names the Art Factory pipeline files; this cut is `tools/clip-bake/bake_clip.py`, but it is his call, so it is on the decide card). A preview (take 6 as made beside the recut) was sent to Tom in the chat; it is not in the repo.
