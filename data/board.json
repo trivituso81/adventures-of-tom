@@ -11220,7 +11220,7 @@
    "id": "c-loungehold",
    "tag": "loungehold1",
    "lane": "claude",
-   "col": "wait",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Lounge Pass Flex: he drops the card",
@@ -11256,6 +11256,10 @@
     {
      "d": "2026-11-28",
      "t": "Rescue: the earlier note said shipped but the prompt file still said down. Finished it: one word removed, job rev 7, guide-anims rebuilt, build loungehold1. Back to Tom for the take."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as loungehold1: the Lounge Pass Flex prompt no longer says the card is swatted down"
     }
    ],
    "chat": {
@@ -11270,7 +11274,7 @@
     "prev": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM"
    },
    "started_at": "2026-11-28T23:48:20+00:00",
-   "waiting_on": "tom"
+   "done": "2026-11-28"
   },
   {
    "id": "t-loungehold-take",
@@ -11293,6 +11297,18 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukD33F5PDKEJGVjfJqv",
+   "title": "Lounge Pass Flex: he drops the card",
+   "first": "2026-11-28T23:52:53Z",
+   "last": "2026-11-28T23:52:53Z",
+   "tags": [
+    "loungehold1"
+   ],
+   "cards": [
+    "c-loungehold"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukFfZkBzXSJHiDpX4H6",
    "title": "Battle Guide: a new take is a new performance (new seed)",
@@ -18646,8 +18662,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "8f3fe741f4885159baca957611a34573ae1e88a3",
- "synced_at": "2026-11-28T23:48:21+00:00",
+ "synced": "267b172dea954fb5950f2f6e7c90d4d406aa4a57",
+ "synced_at": "2026-11-28T23:53:38+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
