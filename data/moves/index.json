@@ -1,5 +1,5 @@
 {"v":1,"script_build":"movebench3","anims":{
- "body:tom:idle":{"status":"todo","slug":"body-tom-idle","owner":"tom","rev":1},
+ "body:tom:idle":{"status":"todo","slug":"body-tom-idle","owner":"tom","rev":2},
  "body:tom:guard":{"status":"todo","slug":"body-tom-guard","owner":"tom","rev":1},
  "body:tom:hit":{"status":"todo","slug":"body-tom-hit","owner":"tom","rev":1},
  "body:tom:dodge":{"status":"todo","slug":"body-tom-dodge","owner":"tom","rev":1},
