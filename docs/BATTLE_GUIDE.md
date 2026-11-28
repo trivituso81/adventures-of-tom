@@ -152,6 +152,21 @@ Kept: the player, the take comparison (`showTake`, `loadTakeClip`), Update the p
 
 **Tests (T8, G1 to G12 in `tools/battle_guide_test.py`).** The stand-in GitHub also serves `queue.json` with an ETag, 304, compare and swap with 409 and the dispatch call; a test plays the worker by changing a row. G1 every line of 5.1 in the list, the sheet and Activity (portrait and landscape); G2 one tap, one row, the poke, no box, a double tap makes one row; G3 the slow line and the poke again once; G4 the line changes in place with the sheet, scroll, typed text and clip untouched; G5 a reload and a second tab show the same line; G6 the take plays when `done` arrives, the three buttons, Keep the old one writes `left`; G7 the person with no picture, the picture row, the video buttons when it is done, the picture from `guidegen`, mirrored and failed lines; G8 Cancel and the refused cancel; G9 two 409s keep the other writer's row, ETag 304, take numbers; G10 X1 and X2; G11 X21 and every tab; G12 the old code and keys are gone, no word of reload, the stop box. Eight older checks of the same file fail on the untouched HEAD too (the page lists 670 animations and `data/guide-anims.json` 636, What is coming, `engine/clip-ground.js` loaded by the page, the Plan counts); card guideflow5 did not change them.
 
+## When a take was made, loading, and what today cost (guideclear1, 2026-11-28)
+
+Tom (2026-11-28): "there's no like timestamp over the new image that lets me know when it was created", and he tapped Make another when a take looked the same or did not load. Checked first, with nothing spent: the queue, the worker and the takes work. Five real requests took 5.2 to 7.8 minutes from the tap to Ready (about 1 minute queued, 2 making, 3 to 5 checking), and a second tap never made a second row. The page was what did not say so. Page only (`battle-guide.html`); the worker, the queue and the prices are unchanged.
+
+| Part | What it does |
+|---|---|
+| The second line (`.qwhen`, written by `qLine` as `when`) | Under every status line, in the list, the sheet and Activity. Queued: `Asked today 12:19 PM. Nothing is charged until it starts.` Making or checking a video: `Take 6. Asked today 12:19 PM. $0.50, charged once. Usually ready 6 to 8 minutes after the tap. Nothing more to tap.` Ready: `Take 6, made today 12:27 PM (4 minutes ago). $0.50.` A start picture: `Made today 12:27 PM (4 minutes ago).` Failed: when it was asked for. Times are the phone's own (`whenWords`, `agoWords`); made is the row's `since` once it is done. |
+| The wait words | Checking a video says `About 4 minutes` (it said 1; measured 2.9 and 4.8). Making stays `About 2 minutes`, pictures are unchanged. |
+| The take card | A line over the two pictures, `Take 6, made today 12:27 PM (4 minutes ago).` (`#gtwhen`; an older take with no row says `asked for`), kept current every second without loading the take again. The right box is labelled `New take 6`. |
+| Loading | The New take box says `Loading take 6...` until both files are read, and after 8 seconds `Still loading take 6. It is a big file. Give it up to a minute.` Before this the box was empty while a take loaded. |
+| A take that did not load | `Take 6 is made and saved, but it did not load here. Nothing more was spent.` with `Load it again (free)`, which reads the same two files and saves nothing. Before this a failed load showed only an error, with no way to try again short of closing the sheet. |
+| The Today chip (`#gtd`, `showToday`) | Beside Takes made and Spent: `Today: $1.00 here (2 takes), $1.75 in all`. Counted from the rows of `queue.json` asked for since midnight on the phone, pictures included; a video the service has accepted counts at its estimate until its cost is written. |
+
+Test: `python3 tools/guideclear_test.py` (C1 to C6; GitHub is a stand-in, pictures `tools/shots/guideclear-*.png`).
+
 ## Upload my own and Make all missing poses (guideflow6, 2026-11-23)
 
 Plan sections 3.2 D11 and D13, 5.2, 5.5 and rows X13 and X14 of section 6 (card c-guideflow-6). Code: the block "guideflow6" in `battle-guide.html` (`qUpPick`, `qUpChosen`, `qUpUse`, `qUpRetry`, `qMissing`, `qMakeAll`). Nothing here spends money by itself and no test calls a service.

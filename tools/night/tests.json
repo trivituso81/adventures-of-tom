@@ -1629,6 +1629,13 @@
    "cmd": "python3 -I tools/idle_recipe_test.py",
    "group": "g1",
    "minutes": 1
+  },
+  {
+   "id": "guideclear_test",
+   "cmd": "python3 -I tools/guideclear_test.py",
+   "group": "g6",
+   "minutes": 1,
+   "outdir": true
   }
  ]
 }

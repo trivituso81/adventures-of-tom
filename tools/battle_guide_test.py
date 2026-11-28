@@ -485,7 +485,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     seed('h', 'body:tom:hit', state='done', result=take1(LJ, 1), use={'state': 'failed', 'at': iso(65), 'since': iso(65), 'build': '', 'why': 'the baker failed: no pictures.'}, at=iso(300), since=iso(200))
     pg.wait_for_function("document.querySelectorAll('#detail .qline[data-rid]').length>=10", timeout=20000)
     EXPECT = {'a': ('Queued. Starts in under a minute.', None, ['Cancel (free)']), 'b': ('Queued. 1 ahead of it.', None, ['Cancel (free)']),
-              'k': ('Making the video. About 2 minutes. ', (60, 100), []), 't': ('Made. Checking it. About 1 minute. ', (10, 60), []), 'l': ('Ready. Watch it here.', None, ['Open it']),
+              'k': ('Making the video. About 2 minutes. ', (60, 100), []), 't': ('Made. Checking it. About 4 minutes. ', (10, 60), []), 'l': ('Ready. Watch it here.', None, ['Open it']),
               'z': ('Failed: The video hardly moves. Change the prompt, then tap Make another.', None, ['Make another ($0.50)']), 's': ('Cancelled. Nothing was spent.', None, []),
               'i': ('Putting it in the game. About 4 minutes. ', (60, 100), []), 'g': ('In the game (build guideuse-7). Close and reopen the game to see it.', None, []),
               'h': ('Not in the game: the baker failed: no pictures. Tap Use this one again.', None, ['Open it'])}
@@ -572,7 +572,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     wset(ROW, state='making', since=iso(2)); pg.wait_for_function("document.querySelector('#gq .qline[data-state=making]')", timeout=20000)
     check('G4 queued becomes "Making the video." with no reload: the sheet, the typed text, the scroll and the playing clip are untouched', line_now()[0] == 'Making the video. About 2 minutes. ' and same_nodes())
     wset(ROW, state='checking', since=iso(1)); pg.wait_for_function("document.querySelector('#gq .qline[data-state=checking]')", timeout=20000)
-    check('G4 making becomes "Made. Checking it." in place, nothing restarted', line_now()[0] == 'Made. Checking it. About 1 minute. ' and same_nodes())
+    check('G4 making becomes "Made. Checking it." in place, nothing restarted', line_now()[0] == 'Made. Checking it. About 4 minutes. ' and same_nodes())
     t_before = pg.evaluate("PL.t"); pg.wait_for_timeout(500); t_after = pg.evaluate("PL.t")
     check('G4 the clip in the sheet kept playing while the status changed', t_before != t_after or pg.evaluate("PL.on"))
     pg.screenshot(path=os.path.join(out, 'guideflow-checking-sheet.png'))

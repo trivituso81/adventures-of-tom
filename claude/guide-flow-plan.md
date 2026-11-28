@@ -193,7 +193,7 @@ One rule: a request shows the same line in three places: on its row in the Anima
 | queued over 90 seconds with no worker | `Queued. GitHub is slow to start. It will start by itself.` | Cancel (free) |
 | making, picture | `Making the picture. About 1 minute. 0:42` | none |
 | making, video | `Making the video. About 2 minutes. 1:10` | none |
-| checking | `Made. Checking it. About 1 minute. 0:20` | none |
+| checking | `Made. Checking it. About 4 minutes. 0:20` for a video (guideclear1, measured 2.9 and 4.8 minutes), `Made. Checking it. About 1 minute. 0:20` for a picture | none |
 | done, video | `Ready. Watch it here.` (the take plays beside the current one) | Use this one, Make another ($0.50), Keep the old one |
 | done, picture | `Start picture ready.` | Make another ($0.15), Upload my own |
 | done, picture, mirrored | `Start picture ready. It faced right, so it was flipped. Lettering and anything worn on one side are now reversed.` | Make another ($0.15), Upload my own |
