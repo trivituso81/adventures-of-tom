@@ -11111,7 +11111,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Battle Guide: a new take is a new performance (new seed)",
-   "next": "Shipped as build guideseed1: take n of an animation uses seed 81 + n - 1. Waits on Tom card Make one new take of Tom's idle.",
+   "next": "Shipped as builds guideseed1 and guideseed1b: take n of an animation sends seed 81 + n - 1 to the video service. Tom card: Make one new take of Tom's idle.",
    "blocks": [
     "t-idletake7"
    ],
@@ -11143,6 +11143,10 @@
     {
      "d": "2026-11-28",
      "t": "Shipped as guideseed1: every new take in the Battle Guide is a new performance (its own seed)"
+    },
+    {
+     "d": "2026-11-28",
+     "t": "guideseed1b: the automatic session's guideseed1 set a field nothing reads (job seed, not the input seed), so the seed sent stayed 81. Fixed and worker_test run before any take was made."
     }
    ],
    "chat": {

@@ -38,6 +38,13 @@ XAI_STOP = ('The video service refused the request.', 'Check the key and the bal
 XAI_CAP = 0.15                 # guideflow8 (D17): the most one monster video may cost
 NO_REPLAY = ('The stored video for this free test was not found.', '')
 VID_TEMPLATE = 'tom-idle'      # the proven Wan settings every Guide video copies (720p, 5 s, seed 81, first and last frame the start picture)
+
+
+def take_seed(seed, take):
+    """guideseed1 (Tom 2026-11-28: a new take "looks the same"): the seed fixes the performance, and every Guide video copied seed 81, so takes 2 to 6
+    of Tom's idle were one performance five times (breath starts at video frame 19 to 27, the same nod, the blink near frame 75). Take 1 keeps the
+    recipe's seed; take n uses seed + n - 1, so Make another gives a different performance and a take can be made again from its number."""
+    return int(seed or 0) + max(0, int(take or 0) - 1)
 VID_CAP = 1.0
 CREDIT = re.compile(r'balance|credit|locked|payment|billing|exhausted', re.I)
 
@@ -352,7 +359,7 @@ class Worker:
         base = self.get_jobs().get(VID_TEMPLATE)
         if not base: return self.fail_row(it, ('There is no video recipe for this line yet.', 'Send a note to Claude from this sheet.'))
         job = copy.deepcopy(base); job.update(rev=1, frame=frame); job.pop('pad', None)
-        job['seed'] = int(base.get('seed', 81)) + max(int(it.get('take') or 1), 1) - 1   # guideseed1: take n is a new performance (seed of the recipe + n - 1); take 1 keeps the recipe's seed
+        job['input'] = dict(job['input'], seed=take_seed(job['input'].get('seed'), it.get('take')))   # guideseed1: a new take is a new performance
         pf = os.path.join(self.tmp, rid + '-prompt.txt'); open(pf, 'w', encoding='utf-8').write((it.get('prompt') or '').strip() + '\n')
         if not (it.get('prompt') or '').strip(): return self.fail_row(it, ('This request has no prompt.', 'Send a note to Claude from this sheet.'))
         job['prompt_file'] = pf

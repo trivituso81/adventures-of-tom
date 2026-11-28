@@ -23,7 +23,8 @@ Measured on the clip as the game plays it (`python3 -I tools/clip-bake/idle_chec
 | 3 | 11-28 11:50 | Art Factory idle switched to the old Wan recipe (idlewan1) | $0.50 | head 0.70 | still huffs |
 | 4 | 11-28 09:08 and 12:19 | Battle Guide takes 5 and 6, old recipe plus "his mouth stays closed" | $1.00 | chest 1.11 and 1.14, head 0.91 and 1.28 | almost sighing |
 | 5 | 11-28 13:45 | No new video. Take 6 frames 22 to 32 slowed to a 4 s breath (idlerecut1) | $0 | chest 0.28, above half 1.88 s | doesn't move at all |
-| 6 | 11-28 15:00 | No new video. Take 6 frames 22 to 36, the old idle's size and speed (idlebreath1) | $0 | chest 0.58, head 0.48, above half 0.40 s | waiting |
+| 6 | 11-28 15:00 | No new video. Take 6 frames 22 to 36, the old idle's size and speed (idlebreath1) | $0 | chest 0.58, head 0.48, above half 0.40 s | "Ok but now the blink is gone...." |
+| 7 | 11-28 15:40 | No try. Looked for a blink in takes 2 to 6 (guideseed1) | $0 | take 6 has none; takes 2, 3 and 5 blink only after the breath out, with the face dropped 1.38 percent (a nod), so a blink cut from them brings the nod back | |
 
 ## What the tries proved (facts)
 
@@ -31,6 +32,8 @@ Measured on the clip as the game plays it (`python3 -I tools/clip-bake/idle_chec
 2. Every new hero video lifts the head with the chest (the whole upper body rises). The old idle moves only the chest. That is the huff. No recut can remove it; a recut can only make it small.
 3. Try 5 was Claude's mistake: the cut was sized by a shoulder edge measure that read 0.83 where the real rise was 0.28, and it was slowed to a fifth of the speed. The preview was shown at video size, not game size, and nothing checked for "too little".
 4. The clip gate checks blinks, drift and facing. It never measured the size of the breath, so every sighing take passed.
+
+5. Takes 2 to 6 are one performance five times. The Battle Guide sent seed 81 (the number that fixes the performance) for every video, so each $0.50 tap bought the same motion: breath starts at video frame 19 to 27, peaks at 1.06 to 1.14, the same nod, the blink near frame 75. Fixed in guideseed1: take n uses seed 81 + n - 1.
 
 ## The method from now on
 
@@ -43,4 +46,4 @@ Measured on the clip as the game plays it (`python3 -I tools/clip-bake/idle_chec
 
 ## Open
 
-The head still rises 0.48 in try 6. If Tom still sees a huff, the next single change is the start picture (the new hero's pose), tested as one video measured with the check before he sees it. Not started.
+The idle in the game (try 6) has the breath and no blink. Next single change: one new take with a new seed (take 7, seed 87, Tom's tap, $0.50), measured by card c-idletake7 before it goes in the game: it needs a breath that passes idle_check and a blink while the face is level. If take 7 misses, the change after that is the start picture. The head still rises 0.48 in try 6.
