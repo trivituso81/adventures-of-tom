@@ -5585,8 +5585,8 @@
    "note": "",
    "cap": 1,
    "at": "2026-11-28T17:08:33Z",
-   "state": "checking",
-   "since": "2026-11-28T17:10:19Z",
+   "state": "done",
+   "since": "2026-11-28T17:14:15Z",
    "run": 46168735937,
    "fal": {
     "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -5599,7 +5599,27 @@
    "cost": 0.5,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/body-tom-idle/t5.js",
+    "img": "takes/body-tom-idle/t5.webp",
+    "frames": 50,
+    "kb": 784,
+    "words": "0 to 147 step 3, loop wrap",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "vision i_relaxed: Head turns and facial changes create new expressions, not staying fully relaxed.; Head turns side to side and mouth moves, changing from purely relaxed idle stance."
+     ],
+     "faults": [
+      "i_relaxed"
+     ],
+     "vision_ran": true,
+     "spent": 0.0121,
+     "error": null,
+     "words": "The clip gate flags this take: vision i_relaxed: Head turns and facial changes create new expressions, not staying fully relaxed.; Head turns side to side and mouth moves, changing from purely relaxed idle stance.."
+    },
+    "n": 5
+   },
    "use": null,
    "left": false,
    "dry": false,
