@@ -10963,10 +10963,10 @@
    "title": "Watch Tom's recut idle",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "wait",
+   "col": "up",
    "ask": "animations",
    "fyi": true,
-   "next": "Waits on the card Tom idle: the recut does not move; match the old breath. Nothing to do yet.",
+   "next": "Watch the side by side video Claude sent in the chat first (left the old idle, middle the frozen one, right the new one). Then open ADMIN > BATTLE GUIDE > Animations > Tom > Idle (standing and breathing), press Preview this body state, watch three breaths, and press All good or Something is wrong. What you should see: he stands still, then one small quick breath about every 4 seconds, the size and speed of the old idle. Known difference: his head lifts a little with the breath (the old idle's head stayed put). No blink.",
    "blocks": [],
    "created": "2026-11-28",
    "changed": "2026-11-28",
@@ -10986,10 +10986,13 @@
     {
      "d": "2026-11-28",
      "t": "Tom (14:44): \"now he doesn't move at all... just motionless\". Waits on c-idlebreath."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Opened again by c-idlebreath (build idlebreath1): chest 0.58 (old 0.56), above half 0.40 s (old 0.40), head 0.48 (old 0.00)."
     }
    ],
-   "build": "idlerecut1",
-   "waiting_on": "claude"
+   "build": "idlebreath1"
   },
   {
    "id": "c-guidetakes",
@@ -11055,7 +11058,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Tom idle: the recut does not move; match the old breath",
-   "next": "Recut take 6 so its breath is the size and speed of the approved old idle, check it against the old idle by measure, write the one history page and the idle method.",
+   "next": "Shipped as build idlebreath1: tom_idle is take 6 frames 22 to 36, chest rise 0.58 percent (old idle 0.56), above half 0.40 s (old 0.40), one breath every 3.85 s. Head rises 0.48 (old 0.00). History and method: claude/idle-history.md. Waits on Tom card Watch Tom's recut idle.",
    "blocks": [
     "t-idlerecut-watch"
    ],
@@ -11079,6 +11082,10 @@
     {
      "d": "2026-11-28",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Built idlebreath1. Cause of the frozen idle: idlerecut1's chest rose 0.28 percent over 1.88 s (old idle 0.56 in 0.40 s). Recut from the same take 6, nothing spent. New check tools/clip-bake/idle_check.py and the page claude/idle-history.md. Tests: idle_check, video_only_test, clip_test, board_check, smoke."
     }
    ],
    "chat": {

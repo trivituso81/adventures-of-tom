@@ -1,3 +1,12 @@
+## idlebreath1 (2026-11-28): Tom's battle idle breathes again, the size and speed of the old one, and one page holds the whole idle history
+
+Card c-idlebreath. Tom (2026-11-28 14:44): "the breathing idle animation got recut, but now he doesn't move at all... I just want to get this right and come up with the methodology to get it right". No video was made and nothing was spent.
+- Cause (measured, the clip as the game plays it, percent of figure height): the approved old idle's chest rises 0.56 in a breath that stays above half for 0.40 s. idlerecut1 rose 0.28 and took 1.88 s, too small and too slow to see. Its cut had been sized by a shoulder edge measure that read 0.83.
+- Cut: `tom_idle` is take 6 frames 22 to 36, every second picture, kind loop forward then backward: rest 1.5 s, rise in 0.24 s, top held 0.17 s. Measured: chest 0.58, above half 0.40 s, one breath every 3.85 s. `bake_clip.py --first 22 --last 36 --step 2 --speed 0.0437 --pace 24:2:1.7,36:2:0.404 --fig-rows 99`.
+- Limit, said plainly: the head rises 0.48 with the chest (the old idle's head stays put). Every new hero video does this; a recut cannot remove it. No blink (take 6 has none).
+- New: `tools/clip-bake/idle_check.py` fails an idle that is frozen, a sigh or too slow, with limits from the approved idle. `claude/idle-history.md` is the one page with every try, its cost, its measure, what Tom said, and the method.
+- Looked at: rest and top pictures of the old and new clip side by side with their difference, and a played side by side video at game size (old, idlerecut1, new).
+
 ## idlerecut1 (2026-11-28): Tom's battle idle is one slow breath, cut from take 6 of the Battle Guide
 
 Card c-idlerecut. Tom (2026-11-28 12:58): "He's still almost sighing instead of breathing normally." Tom (13:26), on t-idlerecut-decide: "Recut take 6 slow and put it in the game". No video was made and nothing was spent.

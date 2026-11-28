@@ -787,6 +787,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | handoff-rules.md | How every next-session prompt is given to Tom (standing rules) | 2026-11-27 |
 | heist-fix5-plan.md | Muffin theft, fix round 5: the Mudling's whole path (plan, 2026-11-20) | 2026-11-20 |
 | heist-redo-plan.md | The muffin theft scene redo (chapter 1, Deedee's kitchen, scene `ch1Theft`) | 2026-11-27 |
+| idle-history.md | Tom's battle idle: the one history page and the method (idlebreath1, 2026-11-28) | 2026-11-28 |
 | ipad-mode.md | iPad mode (`tab1`, 2026-11-02, 97c6439 on main, CHANGES (106)) | 2026-11-02 |
 | keysecrets-plan.md | Stop pasting API keys (keysecrets), plan and state | 2026-11-27 |
 | kit-recipe.md | Recipe: build one character's Option 3 Primary kit (phases 3c, 3d, 4) | 2026-11-27 |
