@@ -278,6 +278,13 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | grace-portrait-mode-prompt.md | Portrait Mode: Grace draws a monster (prompts, 2026-10-30) | 2026-10-30 |
 | grace-walk-prompt.txt | IMAGE REQUEST: ONE SINGLE CHARACTER WALKING SHEET. Return exactly one image, nothing else. | 2026-11-27 |
 
+## idle
+
+| File | First line | Date |
+|---|---|---|
+| idle/idlestart1-old-vs-take2.webp | RIFF | 2026-11-28 |
+| idle/idlestart1-start-pictures.webp | RIFFP�  WEBPVP8 D�  �2�*��>m2�G$#"!)�J8� | 2026-11-28 |
+
 ## justin
 
 | File | First line | Date |

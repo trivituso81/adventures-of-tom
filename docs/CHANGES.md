@@ -1,3 +1,10 @@
+## idlewords1 (2026-11-28): Tom's idle prompt no longer asks his shoulders to rise
+
+Card c-idlewords. Tom (2026-11-28 22:11): "Tom's new idle take still doesn't look right. I refuse for you to tell me that the issue isn't the way you made it". Nothing was spent.
+- He is right. The MOTION part of the idle prompt said "breathes slowly and gently, his chest and shoulders rising and falling softly". Every take lifts the shoulders and head about 1 percent of his height in one slow breath: the prompt's own words. Claude had called the prompt "ruled out" because the same prompt kept giving the same sigh; that points at the prompt, it does not clear it (claude/idle-history.md fact 9).
+- One change, Tom's idle only (`data/guide-prompts.json` body:tom:idle rev 4, `data/guide-anims.json` rebuilt): the MOTION part now reads "MOTION: STANDING STILL. He holds his starting relaxed stance, almost motionless. His chest moves very slightly as he breathes quietly, and he blinks once. His head, shoulders, arms and feet stay exactly where they are for the whole clip." Every other word of the prompt is kept. Prompt expansion stays off, so the model reads these words as written.
+- Not changed, named for the next try if this misses: the words "2D sprite animation" and "facing left" in the kept parts.
+- Tests: `python3 -I tools/guidegen/expand_test.py`, `python3 tools/guidegen/build_map_test.py`, `node tools/guidegen/build_map.js --check`, smoke.
 ## guideuse-46232869401 (2026-11-29): Idle (standing and breathing) (grace), Guard (grace), Idle (standing and breathing) (boppy) now plays a video chosen in the Battle Guide
 
 Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.
