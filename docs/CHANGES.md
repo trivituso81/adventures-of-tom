@@ -3,6 +3,7 @@
 Card c-runwarm. Tom (2026-11-28 21:48): "when Tom moves in to use lounge pass flex he glides without using the running animation. This happens with Rose as well". Nothing was spent.
 - Cause (reproduced in the Battle Guide preview): the run video was asked for only at the moment the move began. It is a big picture (Tom's is 19 MB, Rose's 13.5 MB), so it was not loaded during the half second he crosses, and the game showed the idle video sliding across instead. Before the change `tom_run` was not ready when the preview started; after it, it is.
 - Change: `b3cWanted` in `engine/b3-clips.js` keeps the run video of the family member whose turn it is loaded while the player chooses (one at a time, so phone memory grows by one video, not four). `bnWarm` in `engine/b3-bench.js` makes the preview wait for the mover's run video as it already waits for the move's own.
+- Also fixed: `data/moves/body-grace-victory.json` on main held merge conflict markers from the trimall1 push (21:42), so it was not JSON, `tools/movebench/bundle.py --check` crashed and smoke failed on main. The file is whole again (rev 2, trim 5 to 21, Tom's Finished of 21:35 kept) and the bundle is rebuilt.
 - Tests: the preview check above (before and after), `python3 -I tools/video_only_test.py`, `python3 tools/clip_test.py`, smoke.
 ## trimall2 (2026-11-28): the other body videos start at their first movement
 
