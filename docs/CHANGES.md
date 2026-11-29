@@ -1,3 +1,7 @@
+## movespec-46220236063 (2026-11-29): 1 animation finished in the Move Workbench is now in the game
+
+Card c-movebench-6. Put in the game by the move-apply Action from what Tom tapped Finished on in the Battle Guide: `move:lounge_pass_flex`. Not seen on the phone yet.
+
 ## idlestart1 (2026-11-28): Tom's idle huff is not caused by the start picture; his next take is sent with prompt expansion off
 
 Card c-idlestart. Nothing was spent and no video was made.
