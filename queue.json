@@ -7075,8 +7075,8 @@
    "note": "",
    "cap": 1,
    "at": "2026-11-29T05:45:47Z",
-   "state": "checking",
-   "since": "2026-11-29T05:47:49Z",
+   "state": "done",
+   "since": "2026-11-29T05:48:34Z",
    "run": 46229861571,
    "fal": {
     "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -7089,7 +7089,23 @@
    "cost": 0.5,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/move-fifty-year-dust-tsunami/t2.js",
+    "img": "takes/move-fifty-year-dust-tsunami/t2.webp",
+    "frames": 37,
+    "kb": 733,
+    "words": "0 to 108 step 3, impact 69, 1.5x",
+    "gate": {
+     "hold": false,
+     "reasons": [],
+     "faults": [],
+     "vision_ran": true,
+     "spent": 0.0076,
+     "error": null,
+     "words": "The clip gate found nothing wrong."
+    },
+    "n": 2
+   },
    "use": null,
    "left": false,
    "dry": false,
