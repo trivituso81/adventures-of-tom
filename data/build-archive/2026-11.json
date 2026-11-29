@@ -1,4 +1,8 @@
 [
+{"tag":"fix-pairmove1-gen","at":"2026-11-21T20:59:04-08:00","what":"The board's video button no longer says Nothing to make for a card added after the page opened","card":"c-fix-pairmove1-gen","theme":"Battle Animations"},
+{"tag":"movefun2","at":"2026-11-22T04:56:20+00:00","what":"The three flat family moves get one-sentence fixes and their videos are started","card":"c-movefun-fix","theme":"Battle Animations"},
+{"tag":"menu3","at":"2026-11-22T04:53:33+00:00","what":"The new menu has its Bag and System pages (still behind the MENU: NEW switch)","card":"c-menu3","theme":"Game Shell"},
+{"tag":"movefun1","at":"2026-11-21T20:43:57-08:00","what":"Which family move videos are fun; 3 flat ones listed for Tom to pick","card":"c-movefun","theme":"Battle Animations"},
 {"tag":"menu2","at":"2026-11-22T04:35:38+00:00","what":"The new menu has its Vibes and Gear pages (still behind the MENU: NEW switch)","card":"c-menu2","theme":"Game Shell"},
 {"tag":"pairmove1","at":"2026-11-21T20:26:53-08:00","what":"Two-person battle videos; Rose's Giddyup will ride Tom's shoulders","card":"c-pairmove1","theme":"Battle Animations"},
 {"tag":"nightclean-1122","at":"2026-11-22T04:22:51+00:00","what":"Night cleanup, bucket C: CLAUDE.md is 2.3 KB shorter","card":"c-night-clean","theme":"Project Ops"},

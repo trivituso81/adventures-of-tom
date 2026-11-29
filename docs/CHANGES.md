@@ -1,3 +1,7 @@
+## movespec-46227123603 (2026-11-29): 2 animations finished in the Move Workbench are now in the game
+
+Card c-movebench-6. Put in the game by the move-apply Action from what Tom tapped Finished on in the Battle Guide: `body:tom:dodge`, `body:tom:hit`. Not seen on the phone yet.
+
 ## guideuse-46225575023 (2026-11-29): Lounge Pass Flex (tom) now plays a video chosen in the Battle Guide
 
 Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.
