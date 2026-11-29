@@ -1,20 +1,35 @@
 {
  "v": 1,
  "id": "body:tom:ko",
- "rev": 1,
+ "rev": 2,
  "live": {
   "body": {
-   "clip": "tom_ko"
+   "clip": "tom_ko",
+   "trim": {
+    "from": 50,
+    "to": 51
+   }
   }
  },
  "draft": null,
- "finished": null,
+ "finished": {
+  "rev": 2,
+  "at": "2026-11-28T21:03:26-08:00",
+  "by": "tom",
+  "build": null
+ },
  "log": [
   {
    "rev": 1,
    "at": "2026-11-26T22:00:00-08:00",
    "by": "migration",
    "what": "written from the tables the engine reads today"
+  },
+  {
+   "rev": 2,
+   "at": "2026-11-28T21:03:26-08:00",
+   "by": "tom",
+   "what": "Trim: pictures 51 to 52"
   }
  ]
 }
