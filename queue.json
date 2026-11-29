@@ -6436,8 +6436,8 @@
    "note": "",
    "cap": 1,
    "at": "2026-11-29T05:36:07Z",
-   "state": "making",
-   "since": "2026-11-29T05:37:19Z",
+   "state": "checking",
+   "since": "2026-11-29T05:39:03Z",
    "run": 46229861571,
    "fal": {
     "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -6447,7 +6447,7 @@
     "est": 0.5
    },
    "tries": 1,
-   "cost": 0,
+   "cost": 0.5,
    "why": "",
    "do": "",
    "result": null,
