@@ -4368,12 +4368,11 @@
     "n": 2
    },
    "use": {
-    "state": "applying",
+    "state": "live",
     "at": "2026-11-29T06:19:35Z",
-    "since": "2026-11-29T06:19:35Z",
-    "build": "",
-    "why": "",
-    "run": 46232869401
+    "since": "2026-11-29T06:24:55Z",
+    "build": "guideuse-46232869401",
+    "why": ""
    },
    "left": false,
    "dry": false,
