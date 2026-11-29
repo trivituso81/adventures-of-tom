@@ -6447,8 +6447,8 @@
    "note": "",
    "cap": 1,
    "at": "2026-11-29T05:36:07Z",
-   "state": "checking",
-   "since": "2026-11-29T05:39:03Z",
+   "state": "done",
+   "since": "2026-11-29T05:40:48Z",
    "run": 46229861571,
    "fal": {
     "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -6461,7 +6461,29 @@
    "cost": 0.5,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/move-soup-dumpling-squeeze/t1.js",
+    "img": "takes/move-soup-dumpling-squeeze/t1.webp",
+    "frames": 48,
+    "kb": 1014,
+    "words": "0 to 141 step 3, impact 111, 1.5x",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "edge: 7 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)",
+      "vision p_parts: Hands change shape when squeezing; eyes change in some frames.; Eyes change shape and expression throughout the animation."
+     ],
+     "faults": [
+      "edge",
+      "p_parts"
+     ],
+     "vision_ran": true,
+     "spent": 0.0075,
+     "error": null,
+     "words": "The clip gate flags this take: edge: 7 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground); vision p_parts: Hands change shape when squeezing; eyes change in some frames.; Eyes change shape and expression throughout the animation.."
+    },
+    "n": 1
+   },
    "use": null,
    "left": false,
    "dry": false,
