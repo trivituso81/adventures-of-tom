@@ -1693,6 +1693,15 @@
    "source": "art-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/46290227405",
    "at": "2026-11-29T17:34:42Z",
    "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46290227405"
+  },
+  {
+   "service": "xai",
+   "date": "2026-11-29",
+   "amount": 2.1069,
+   "what": "Art Library pictures and their QA checks made on xAI by the art-gen Action (prop-vfx-racket-rings, prop-vfx-razzle-arc, prop-vfx-sizzle-wave, prop-vfx-composure-break, prop-vfx-detonation-pops, prop-vfx-heal-cleanse, prop-vfx-timeline-chevrons, prop-vfx-shield-ward, prop-vfx-status-badges, prop-vfx-moon-glow, prop-vfx-hazard-mat, prop-vfx-tsunami-water, prop-vfx-pepper-flame, prop-vfx-spotlight-beams, prop-vfx-gym-pyro, prop-vfx-pod-doors, prop-vfx-sky-controller, prop-vfx-cake-cart, prop-vfx-easel, prop-vfx-dumpling, prop-vfx-spotlight-rig, prop-vfx-cushion-fort, prop-vfx-blanket-castle, prop-vfx-whoopee-cushion, prop-vfx-full-moon, prop-vfx-dinner-table, prop-vfx-pier-leviathan, prop-vfx-iron-gates, prop-vfx-ghost-pepper, prop-vfx-amphora, prop-vfx-driverless-suv, prop-vfx-metro-train, prop-vfx-dining-chair, prop-vfx-jumbotron, prop-vfx-news-chopper, prop-vfx-gym-bleachers)",
+   "source": "art-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/46292732184",
+   "at": "2026-11-29T18:10:06Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46292732184"
   }
  ],
  "balances": [
