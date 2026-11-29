@@ -18339,8 +18339,21 @@
    "group": "Battle effects"
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 1,
+     "file": "art/raw/props/prop-vfx-pepper-flame-v2.png",
+     "date": "2026-11-29",
+     "from": "v1",
+     "at": 1795976694396,
+     "srv": "prop-vfx-pepper-flame@20261129T180431",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vfx-pepper-flame",
    "tab": "Props",
