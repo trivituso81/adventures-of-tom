@@ -6707,8 +6707,8 @@
    "note": "",
    "cap": 1,
    "at": "2026-11-29T05:38:16Z",
-   "state": "checking",
-   "since": "2026-11-29T05:42:38Z",
+   "state": "done",
+   "since": "2026-11-29T05:43:38Z",
    "run": 46229861571,
    "fal": {
     "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -6721,7 +6721,31 @@
    "cost": 0.5,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/move-giddyup-tata-launch/t2.js",
+    "img": "takes/move-giddyup-tata-launch/t2.webp",
+    "frames": 46,
+    "kb": 685,
+    "words": "0 to 135 step 3, impact 105, 1.5x",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "edge: 1 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)",
+      "vision p_same: Hair, headband, and body proportions change shape and size across frames.; Hair, headband, and outfit change across frames, not matching start picture.",
+      "vision p_parts: Hands change shape and pose; eyes and facial features vary.; Hands change shape (e.g. open palm waves), skin color varies slightly, eyes change."
+     ],
+     "faults": [
+      "edge",
+      "p_parts",
+      "p_same"
+     ],
+     "vision_ran": true,
+     "spent": 0.0074,
+     "error": null,
+     "words": "The clip gate flags this take: edge: 1 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground); vision p_same: Hair, headband, and body proportions change shape and size across frames.; Hair, headband, and outfit change across frames, not matching start picture.; vision p_parts: Hands change shape and pose; eyes and facial features vary.; Hands change shape (e.g. open palm waves), skin color varies slightly, eyes change.."
+    },
+    "n": 2
+   },
    "use": null,
    "left": false,
    "dry": false,
