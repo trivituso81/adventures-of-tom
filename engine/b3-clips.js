@@ -117,14 +117,17 @@ function b3cGuardFrame(C,key,on,t) {
     G.from=on?(was>=dn&&was<C.dur?Math.max(0,up*(1-(was-dn)/Math.max(1,C.dur-dn))):0):(was<up?dn+(C.dur-dn)*(1-was/Math.max(1,up)):dn); }
   return bclipFrameAt(C,b3cGuardMs(C,G,t));
 }
+// guardfast1 (Tom 2026-11-28: "Why is the guard animation so slow"): the videos raise a guard in about a second (Tom 1.07 s, Rose 1.20, TNB 1.33,
+// Grace 0.93). The rise and the lowering play at this speed; the held stretch stays at the video's own speed. One number for everyone.
+const B3C_GUARD_SPEED=2;
 function b3cGuardMs(C,G,t) {
-  const e=(t-G.t0)*1000,up=C.ms[C.rise],dn=C.ms[C.lower];
-  if(G.on) { const r=G.from+e; if(r<up) return r; const len=dn-up,q=(r-up)%(2*len); return up+(q<len?q:2*len-q-1); }
+  const e=(t-G.t0)*1000,up=C.ms[C.rise],dn=C.ms[C.lower],K=B3C_GUARD_SPEED;
+  if(G.on) { const r=G.from+e*K; if(r<up) return r; const len=dn-up,q=(e-Math.max(0,up-G.from)/K)%(2*len); return up+(q<len?q:2*len-q-1); }
   if(G.t0<-90) return 0;
-  const r=G.from+e; return r<C.dur?r:0;
+  const r=G.from+e*K; return r<C.dur?r:0;
 }
 // Is the guard clip showing anything right now (up, holding, or still lowering)? When not, the idle loop shows (wanch1).
-function b3cGuardActive(C,key,on,t) { const G=B3C.gs[key]; if(on||(G&&G.on)) return true; if(!G||G.t0<-90) return false; return (t-G.t0)*1000+G.from<C.dur; }
+function b3cGuardActive(C,key,on,t) { const G=B3C.gs[key]; if(on||(G&&G.on)) return true; if(!G||G.t0<-90) return false; return (t-G.t0)*1000*B3C_GUARD_SPEED+G.from<C.dur; }
 // idea-tomgrace: a family member in B3_VIDEO_ONLY (data/b3-clips.js) is drawn from videos only, never a painted frame.
 function b3cVideoOnly(u) { return !!u&&typeof B3_VIDEO_ONLY!=='undefined'&&B3_VIDEO_ONLY.includes(u.id); }
 // The video picture that stands in for a painted one (video-only members). reach: a reaching move began at t0, so their give video plays

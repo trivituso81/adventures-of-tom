@@ -1,3 +1,9 @@
+## guardfast1 (2026-11-28): every guard comes up and goes down twice as fast
+
+Card c-guardfast. Tom (2026-11-28 21:30): "Why is the guard animation so slow"; (21:31) make guards faster. Nothing was spent and no clip was baked again.
+- Fact: a guard clip played at the video's own speed, and the videos raise a guard in about a second (Tom 1.07 s, Rose 1.20, TNB 1.33, Grace 0.93). Attacks are cut at 1.5x; guards were at 1x.
+- Change: `B3C_GUARD_SPEED = 2` in `engine/b3-clips.js` (`b3cGuardMs`, `b3cGuardActive`). The rise and the lowering play at 2x; the held stretch stays at 1x. Tom's guard now comes up in 0.55 s and goes down in 0.40 s (computed from his clip's timing). One number for everyone; change it there.
+- Tests: the timing computed with node from the engine's own functions, `python3 -I tools/video_only_test.py`, `python3 tools/clip_test.py`, smoke.
 ## trimall1 (2026-11-28): the other body videos start at their first movement
 
 Card c-trimall. Tom: "this is a problem across the board". Measured the standing-still lead-in of all 82 baked clips (picture difference inside each cut) and trimmed the ones with 0.3 s or more that are body states: Rose dodge 1.2 s, give 1.2 s, guard 0.8 s, cast 0.6 s, victory 0.6 s, KO 0.5 s; Tom victory 1.1 s, guard 0.5 s, cast 0.6 s, KO (the accidental 2 picture trim is replaced); TNB guard 0.8 s; Grace victory 0.4 s; Bigone defeated 0.8 s and flustered 0.4 s; Mudling defeated 0.6 s. Each trim starts one picture before the first movement, to the last picture.

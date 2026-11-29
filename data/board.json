@@ -11799,7 +11799,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Guards come up and go down twice as fast",
-   "next": "Being built in the conversation Tom is in: the raise and the lowering of every guard video play at 2x, the held pose stays as it is.",
+   "next": "Shipped as build guardfast1: the raise and the lowering of every guard play at 2x (B3C_GUARD_SPEED in engine/b3-clips.js); Tom's guard comes up in 0.55 s.",
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-11-28",
@@ -11821,6 +11821,10 @@
     {
      "d": "2026-11-28",
      "t": "New card, being built in the conversation Tom is in (do not start another session for it). Tom (21:30): \"Why is the guard animation so slow\"; (21:31) make guards faster."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Built guardfast1. Rise 1.07 s to 0.55 s, lowering 0.80 s to 0.40 s for Tom; the hold is unchanged. video_only_test, clip_test, smoke."
     }
    ]
   },
