@@ -6298,12 +6298,11 @@
     "n": 2
    },
    "use": {
-    "state": "applying",
+    "state": "failed",
     "at": "2026-11-29T05:38:03Z",
-    "since": "2026-11-29T05:38:03Z",
+    "since": "2026-11-29T05:44:45Z",
     "build": "",
-    "why": "",
-    "run": 46230006838
+    "why": "GitHub was too busy to save it."
    },
    "left": false,
    "dry": false,
