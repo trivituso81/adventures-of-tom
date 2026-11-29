@@ -5809,8 +5809,8 @@
    "note": "",
    "cap": 1,
    "at": "2026-11-29T00:08:01Z",
-   "state": "checking",
-   "since": "2026-11-29T00:10:47Z",
+   "state": "done",
+   "since": "2026-11-29T00:17:38Z",
    "run": 46204922197,
    "fal": {
     "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -5823,7 +5823,27 @@
    "cost": 0.5,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/body-tom-idle/t7.js",
+    "img": "takes/body-tom-idle/t7.webp",
+    "frames": 50,
+    "kb": 700,
+    "words": "0 to 147 step 3, loop wrap",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "vision i_relaxed: Head turns from left to forward, altering the stance from the start picture.; Frequent head turns, expression changes, and slight pose shifts occur."
+     ],
+     "faults": [
+      "i_relaxed"
+     ],
+     "vision_ran": true,
+     "spent": 0.0121,
+     "error": null,
+     "words": "The clip gate flags this take: vision i_relaxed: Head turns from left to forward, altering the stance from the start picture.; Frequent head turns, expression changes, and slight pose shifts occur.."
+    },
+    "n": 7
+   },
    "use": null,
    "left": false,
    "dry": false,
