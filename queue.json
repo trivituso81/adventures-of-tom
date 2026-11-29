@@ -3961,12 +3961,11 @@
     "n": 1
    },
    "use": {
-    "state": "applying",
+    "state": "live",
     "at": "2026-11-29T06:40:48Z",
-    "since": "2026-11-29T06:40:48Z",
-    "build": "",
-    "why": "",
-    "run": 46234390540
+    "since": "2026-11-29T06:44:46Z",
+    "build": "guideuse-46234390540",
+    "why": ""
    },
    "left": false,
    "dry": false,
