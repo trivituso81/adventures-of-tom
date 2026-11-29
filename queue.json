@@ -7308,8 +7308,8 @@
    "note": "",
    "cap": 1,
    "at": "2026-11-29T05:50:38Z",
-   "state": "checking",
-   "since": "2026-11-29T05:52:38Z",
+   "state": "done",
+   "since": "2026-11-29T05:53:25Z",
    "run": 46229861571,
    "fal": {
     "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -7322,7 +7322,27 @@
    "cost": 0.5,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/move-sofa-cushion-citadel/t2.js",
+    "img": "takes/move-sofa-cushion-citadel/t2.webp",
+    "frames": 45,
+    "kb": 693,
+    "words": "0 to 132 step 3, impact 99, 1.5x",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "edge: 18 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)"
+     ],
+     "faults": [
+      "edge"
+     ],
+     "vision_ran": true,
+     "spent": 0.0075,
+     "error": null,
+     "words": "The clip gate flags this take: edge: 18 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)."
+    },
+    "n": 2
+   },
    "use": null,
    "left": false,
    "dry": false,
