@@ -11438,7 +11438,7 @@
    "id": "c-idlestart",
    "tag": "idlestart1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Tom idle: a start picture the video breathes from",
@@ -11464,6 +11464,10 @@
     {
      "d": "2026-11-28",
      "t": "Started: this conversation claimed the card. Tom: \"Read CLAUDE.md and claude/idle-history.md, then do card c-idlestart in data/board.json.\""
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "chat": {
@@ -11530,6 +11534,16 @@
    ],
    "cards": [
     "c-guideseed"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGhnDyLTZhbgvd6pud",
+   "title": "Tom idle: a start picture the video breathes from",
+   "first": "2026-11-28T17:33:54-08:00",
+   "last": "2026-11-28T17:33:54-08:00",
+   "tags": [],
+   "cards": [
+    "c-idlestart"
    ]
   },
   {
@@ -18877,8 +18891,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "df31aeff53667bd9edaf6ce53f67f407c4c15a3c",
- "synced_at": "2026-11-29T01:09:40+00:00",
+ "synced": "0b167c81b1bbfd39a476d52deb3eab2e2a9509c1",
+ "synced_at": "2026-11-29T02:03:57+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
