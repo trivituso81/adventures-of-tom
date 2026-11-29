@@ -136,6 +136,29 @@ def frame_of(repo, anim_id):
     return 'tall'
 
 
+def body_of(repo, anim_id):
+    """The body section of a move's spec (the saved draft first, then the live part), or {}."""
+    if not anim_id: return {}
+    try:
+        slug = None
+        try: slug = json.load(open(os.path.join(repo, 'data', 'moves', 'index.json'), encoding='utf-8'))['anims'].get(anim_id, {}).get('slug')
+        except (OSError, ValueError, KeyError): pass
+        d = json.load(open(os.path.join(repo, 'data', 'moves', (slug or re.sub(r'[:_]', '-', anim_id)) + '.json'), encoding='utf-8'))
+    except (OSError, ValueError): return {}
+    for part in ('draft', 'live'):
+        sec = d.get(part)
+        if sec is not None: return sec.get('body') or {}
+    return {}
+
+
+def apply_expand(job, repo, anim_id):
+    """idlestart1: a move whose spec says body.expand false is sent with Wan's prompt expansion off (the prompt reaches the video model word for word).
+    Absent means on, the setting every other Guide video keeps."""
+    if body_of(repo, anim_id).get('expand') is False:
+        job['input'] = dict(job['input'], enable_prompt_expansion=False)
+    return job
+
+
 def apply_frame(job, repo, anim_id):
     if frame_of(repo, anim_id) != 'wide': return job
     job['fit'] = WIDE['fit']; job['frame_mode'] = 'wide'
@@ -364,6 +387,7 @@ class Worker:
         if not (it.get('prompt') or '').strip(): return self.fail_row(it, ('This request has no prompt.', 'Send a note to Claude from this sheet.'))
         job['prompt_file'] = pf
         apply_frame(job, self.repo, it.get('anim'))   # wideframe1: a move that asks for room for a reaching arm gets a square 1080p frame
+        apply_expand(job, self.repo, it.get('anim'))   # idlestart1: a move whose spec turns prompt expansion off
         cap = min(float(it.get('cap') or VID_CAP), VID_CAP)
         est = wangen.estimate(job)
         if est > cap + 1e-9: return self.fail_code(it, 'X22')   # X22

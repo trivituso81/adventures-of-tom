@@ -1,3 +1,13 @@
+## idlestart1 (2026-11-28): Tom's idle huff is not caused by the start picture; his next take is sent with prompt expansion off
+
+Card c-idlestart. Nothing was spent and no video was made.
+- Finding (measured, frame by frame on all seven Battle Guide takes and the approved idle): take 2 was made from the OLD start picture (its frame 0 differs from the approved idle's frame 0 by 0.45 of 255, compression noise), with the approved prompt word for word, seed 81 and every setting the same, and it still huffs (chest 0.97, head up 0.97, mouth opens in a smile, blink in the nod). Takes 3 and 4 (same picture, prompt and seed as each other) also differ. The same request gives different videos, so the start picture is ruled out, as the prompt and seed were before. The idle history wrongly listed take 2 as a new hero take.
+- The step that varies by itself: Wan's prompt expansion (a language model rewrites the prompt on each call), on in every Tom idle so far.
+- New spec field `body.expand` (false only; absent means on): `tools/movebench/schema.py` checks it, `tools/guidegen/worker.py` `apply_expand` sends `enable_prompt_expansion: false` for that move only, `tools/movebench/specwrite.py` `set_expand` writes it. Set on `body:tom:idle` only (`data/moves/body-tom-idle.json` rev 3). Every other Guide video and the template job `tom-idle` are unchanged. The Battle Guide page keeps unknown body fields when it saves a move.
+- `claude/idle-history.md`: rows 9 and 10, facts 6 and 7, two lines the finding overturns corrected; pictures in `claude/idle/`.
+- Tests: `python3 -I tools/guidegen/expand_test.py` (new, 10 checks), `worker_test.py`, `apply_test.py`, `store_test.py`, `purge_test.py`, `tools/movebench/spec_test.py`, `apply_test.py`, board_check, smoke.
+- Not done: take 8 (Tom's $0.50 tap on card t-idletake8); c-idletake8 measures it.
+
 ## board-idlehist (2026-11-28): the idle history page has take 7 and a correction
 
 `claude/idle-history.md` only. Row 8: Battle Guide idle take 7 (seed 87, $0.50) measured chest 0.82, the face up 0.47 then down 1.19, the same performance as takes 2 to 6; it was not put in the game. Correction: Claude had said the seed fixes the performance; take 7 disproved it. Next single change is the start picture (card c-idlestart).

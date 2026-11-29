@@ -26,15 +26,21 @@ Measured on the clip as the game plays it (`python3 -I tools/clip-bake/idle_chec
 | 6 | 11-28 15:00 | No new video. Take 6 frames 22 to 36, the old idle's size and speed (idlebreath1) | $0 | chest 0.58, head 0.48, above half 0.40 s | "Ok but now the blink is gone...." |
 | 7 | 11-28 15:40 | No try. Looked for a blink in takes 2 to 6 (guideseed1) | $0 | take 6 has none; takes 2, 3 and 5 blink only after the breath out, with the face dropped 1.38 percent (a nod), so a blink cut from them brings the nod back | |
 | 8 | 11-28 16:08 | Battle Guide take 7, same prompt, new seed 87 (Tom's tap) | $0.50 | chest 0.82, face up 0.47 then down 1.19 (the nod), back at rest by frame 90: the same performance as takes 2 to 6, a little smaller. Not put in the game | |
+| 9 | 11-28 17:40 | No try. Compared the start pictures (idlestart1, card c-idlestart) | $0 | Take 2 started from the OLD hero picture (frame 0 differs from the approved idle's frame 0 by 0.45 of 255, compression noise), with the approved prompt word for word, seed 81 and every setting the same. It still huffs: chest 0.97, head up 0.97, the mouth opens in a smile and the blink falls in the nod. Takes 3 and 4 (new picture, same seed and prompt) also differ from each other. Row 1 was wrong to call take 2 a new hero take | |
+| 10 | planned | Battle Guide take 8, new hero picture and take 7's prompt, with Wan's prompt expansion OFF (spec field body.expand false on body:tom:idle; nothing else changed except the per-take seed) | $0.50 | | |
 
 ## What the tries proved (facts)
 
 1. The prompt is not the cause. Tries 1, 3 and 4 used the approved prompt and settings and all came back about twice the size.
-2. Every new hero video lifts the head with the chest (the whole upper body rises). The old idle moves only the chest. That is the huff. No recut can remove it; a recut can only make it small.
+2. Every Battle Guide take (take 2, made from the old picture, included) lifts the head with the chest (the whole upper body rises). The old idle moves only the chest. That is the huff. No recut can remove it; a recut can only make it small.
 3. Try 5 was Claude's mistake: the cut was sized by a shoulder edge measure that read 0.83 where the real rise was 0.28, and it was slowed to a fifth of the speed. The preview was shown at video size, not game size, and nothing checked for "too little".
 4. The clip gate checks blinks, drift and facing. It never measured the size of the breath, so every sighing take passed.
 
 5. Corrected 11-28 16:55: Claude said the seed fixes the performance. Take 7 (seed 87) disproved it: the breath, the nod and the timing are the same as with seed 81. With this start picture and this prompt the video model gives this performance whatever the seed. The new seed per take stays (it costs nothing) but is not a fix.
+
+6. Corrected 11-28 17:40 (idlestart1): the start picture is not the cause either. Take 2 was the same request as the approved idle (same picture, prompt, seed 81, settings, endpoint) and gave a different performance. So the same request does not give the same video: the approved idle was one good draw, and every later draw acted more.
+7. The one step in the request known to vary by itself is Wan's prompt expansion (`enable_prompt_expansion: true`, on in every Tom idle so far): the service has a language model rewrite the prompt before the video model reads it, fresh on each call. The extra acting in the takes (a smile with the mouth open, a nod, a sigh) is the kind of thing such a rewrite adds; the prompt asks for none of it. claude/video-battle-plan.md already names this setting as "the one dial for a second try if the model adds anything", and the Art Factory benchmark (`scripts/benchmark_run.py`) runs with it off. Not proven: fal does not return the rewritten prompt, so try 10 is the test.
+Pictures: claude/idle/idlestart1-start-pictures.webp (old start picture, old idle frame 0, new start picture, take 7 frame 0) and claude/idle/idlestart1-old-vs-take2.webp (the head every 15 frames: approved idle above, take 2 from the same picture below).
 
 ## The method from now on
 
@@ -42,9 +48,9 @@ Measured on the clip as the game plays it (`python3 -I tools/clip-bake/idle_chec
 2. Measure before Tom sees anything. A take or a recut that fails the check is not shown to him and not put in the game.
 3. Show at game size, beside the approved idle. Never a full size video alone.
 4. One change per try, and one new row in the table above per try, with the cost.
-5. A new video is only worth paying for when its one change can move the head measure (the start picture, or a different video model). A reworded prompt is not such a change: three tries proved it.
+5. A new video is only worth paying for when its one change can move the head measure (prompt expansion off, or a different video model; the start picture was ruled out by fact 6). A reworded prompt is not such a change: three tries proved it.
 6. Two misses the same way: stop and write it here.
 
 ## Open
 
-The idle in the game (try 6) has the breath and no blink. Seven videos of the new hero give the same breath, nod and blink-in-the-nod, so another take with the same picture and prompt is not worth paying for. The one thing that differs from the approved idle is the start picture: the old hero stood facing three quarters to the viewer, the new hero's head is turned left and the video turns it to the viewer (the check's words on takes 5 and 7: "Head turns from left to forward"). Next single change: the start picture (card c-idlestart). Not started.
+The idle in the game (try 6) has the breath and no blink. Start picture differences, for the record (old hero against new hero): the old stands square to the viewer with the head nearly front-on and the eyes glancing to his left; the new is turned three quarters to the left, head and eyes to the left, mouth in a smile, about 2 percent smaller in the frame, more hair. None of these can be the cause, because take 2 used the old picture and still huffed (fact 6), so the start picture stays as it is (the Hero is the authority). Next single change: prompt expansion off for Tom's idle only (try 10). Tom makes take 8 in the Battle Guide (card t-idletake8); card c-idletake8 measures it with tools/clip-bake/idle_check.py and the method above. If it acts the same with expansion off, that is the second way the cause is ruled out, and the next change is a different video model (method item 5), not another take.

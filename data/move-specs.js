@@ -90,7 +90,7 @@ const MOVE_SPECS={
  "body:tom:dodge":{"body":{"clip":"tom_dodge"}},
  "body:tom:guard":{"body":{"clip":"tom_guard"}},
  "body:tom:hit":{"body":{"clip":"tom_hit"}},
- "body:tom:idle":{"body":{"clip":"tom_idle"}},
+ "body:tom:idle":{"body":{"clip":"tom_idle","expand":false}},
  "body:tom:ko":{"body":{"clip":"tom_ko"}},
  "body:tom:run":{"body":{"clip":"tom_run"}},
  "body:tom:victory":{"body":{"clip":"tom_victory"}},

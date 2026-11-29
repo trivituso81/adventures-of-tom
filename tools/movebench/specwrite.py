@@ -98,3 +98,13 @@ def set_frame(root, anim_id, frame, slug=None):
     what = '%s: video frame %s' % (anim_id, 'wide (room for a reaching arm)' if frame == 'wide' else 'tall')
     rel = edit_body(root, anim_id, fn, what, slug)
     return ['%s %s (%s)' % (anim_id, what.split(': ', 1)[1], rel)]
+
+
+def set_expand(root, anim_id, on, slug=None, why=''):
+    """idlestart1: body.expand false sends this move's prompt to the video model with prompt expansion off; on (the default) removes the field."""
+    def fn(body, live):
+        if on: body.pop('expand', None)
+        else: body['expand'] = False
+    what = '%s: prompt expansion %s%s' % (anim_id, 'on' if on else 'off', (' (' + why + ')') if why else '')
+    rel = edit_body(root, anim_id, fn, what, slug)
+    return ['%s %s (%s)' % (anim_id, what.split(': ', 1)[1], rel)]

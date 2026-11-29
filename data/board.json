@@ -11442,9 +11442,11 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Tom idle: a start picture the video breathes from",
-   "next": "Compare the old and new hero start pictures, change one thing in the new one's pose inside the Direct-Hero rules, and prove it on one measured video.",
-   "blocks": [],
-   "after": "nothing for Tom: end",
+   "next": "Shipped as build idlestart1. Finding: the start picture is not the cause. Take 2 was made from the old picture with the approved prompt, seed and settings and still huffed, so the same request gives different videos. Changed one thing for Tom's idle only: Wan's prompt expansion is off (data/moves/body-tom-idle.json body.expand false, read by tools/guidegen/worker.py). Waits on Tom card Make take 8 of Tom's idle (prompt expansion off); card c-idletake8 measures it.",
+   "blocks": [
+    "t-idletake8"
+   ],
+   "after": "t-idletake8",
    "created": "2026-11-28",
    "changed": "2026-11-28",
    "prompt": {
@@ -11468,6 +11470,10 @@
     {
      "d": "2026-11-28",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Built idlestart1. Compared the old and new start pictures and all seven takes frame by frame: take 2 used the old picture (frame 0 within 0.45 of the approved idle's) with the approved prompt, seed 81 and settings and still huffed (chest 0.97, head 0.97, mouth opens, blink in the nod). The picture is ruled out; the step that varies by itself is Wan's prompt expansion. New spec field body.expand false (schema, worker, specwrite, tools/guidegen/expand_test.py), set on body:tom:idle only. No video made, nothing spent. Rows 9 and 10 in claude/idle-history.md."
     }
    ],
    "chat": {
@@ -11497,6 +11503,57 @@
    "blocks": [],
    "created": "2026-11-28",
    "changed": "2026-11-28"
+  },
+  {
+   "id": "t-idletake8",
+   "title": "Make take 8 of Tom's idle (prompt expansion off)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "setup",
+   "next": "Open ADMIN > BATTLE GUIDE > Animations > Tom > Idle (standing and breathing) and press Make another once ($0.50, charged once). Wait for the line to say Ready (6 to 8 minutes). Do not press Use this take. Then press I did this here. Why: take 2 was made from the old picture with the approved prompt and settings and still huffed, so the picture is not the cause. This take changes one thing: the video service no longer rewrites the prompt before the video model reads it. Claude measures it before it goes in the game. Blocks the card Tom idle: measure take 8 (prompt expansion off).",
+   "blocks": [
+    "c-idletake8"
+   ],
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "links": [],
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Added by c-idlestart (build idlestart1): the start picture was ruled out by take 2; take 8 tests prompt expansion off."
+    }
+   ]
+  },
+  {
+   "id": "c-idletake8",
+   "tag": "idletake8",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Tom idle: measure take 8 (prompt expansion off)",
+   "next": "Waits on Tom card Make take 8 of Tom's idle (prompt expansion off). Then measure take 8 and, only if it passes and blinks at rest, cut it into the game.",
+   "blocks": [],
+   "after": "t-idlerecut-watch",
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "prompt": {
+    "what": "Measures Tom's idle take 8, the first made with Wan's prompt expansion off, and puts it in the game only if it breathes small and blinks at rest.",
+    "before": [
+     "Make take 8 of Tom's idle (prompt expansion off) (the card of that name)."
+    ],
+    "model": "Claude Opus 5.5 (measuring video frames and judging a cut by eye)",
+    "effort": "medium (the method and the measure exist; one take to judge)",
+    "text": "Read CLAUDE.md, claude/idle-history.md (the whole page: target numbers, every try, facts 6 and 7, the method) and cards c-idletake8 and t-idletake8 in data/board.json. Your first push is the commit board: start c-idletake8. Tom made take 8 of body:tom:idle in the Battle Guide; it is on branch guidegen at takes/body-tom-idle/t8.mp4. It is try 10: the same request as take 7 except Wan's prompt expansion was off (data/moves/body-tom-idle.json body.expand false, build idlestart1). First confirm from the guideq queue row and the worker code that it was sent with enable_prompt_expansion false. Make no video and spend nothing. Measure take 8 the way claude/idle-history.md does (upper chest rise, face rise, where the eyes shut, in percent of figure height by video frame; compare with the approved old idle, git show 96e77fa^:art/raw/clips/wan-tom-idle-v1.mp4, and take 7). Wanted: chest rise 0.40 to 0.85 percent, above half for at most 0.90 s, the face not nodding, and one blink while the face is within 0.3 percent of its rest place. If it gives both, cut tom_idle from it with tools/clip-bake/bake_clip.py (kind loop, fig-rows 99; the idlebreath1 command in docs/CHANGES.md is the worked example), keep the raw video as the next art/raw/clips/wan-tom-idle version and purge what it replaces, run python3 -I tools/clip-bake/idle_check.py data/clips/tom-idle.js (must pass), look at the cut pictures and at a played side by side video at game size (old idle, idlebreath1, new) and send that video to Tom; then rewrite the next step of Tom card t-idlerecut-watch with the exact screen and what he should see and move it to Up next. If it acts like takes 2 to 7 (smile with the mouth open, nod, blink in the nod), do not put it in the game: prompt expansion is ruled out too, and the next single change is a different video model (method item 5), written as a new card. Either way fill row 10 in claude/idle-history.md with the numbers. Tests: python3 -I tools/video_only_test.py, python3 tools/clip_test.py, python3 -I tools/guidegen/expand_test.py, python3 tools/board_check.py, python3 tools/smoke.py. Write the docs/CHANGES.md heading for build idletake8 and run bump_tags. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "New card from c-idlestart (build idlestart1), waits on t-idletake8."
+    }
+   ]
   }
  ],
  "sessions": [

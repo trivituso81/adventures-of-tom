@@ -548,6 +548,12 @@
    "minutes": 1
   },
   {
+   "id": "guidegen__expand_test",
+   "cmd": "python3 -I tools/guidegen/expand_test.py",
+   "group": "g3",
+   "minutes": 1
+  },
+  {
    "id": "guidegen__build_map_test",
    "cmd": "python3 -I tools/guidegen/build_map_test.py",
    "group": "g3",

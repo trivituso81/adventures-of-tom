@@ -1,10 +1,11 @@
 {
  "v": 1,
  "id": "body:tom:idle",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
-   "clip": "tom_idle"
+   "clip": "tom_idle",
+   "expand": false
   }
  },
  "draft": null,
@@ -21,6 +22,12 @@
    "at": "2026-11-28T21:31:03Z",
    "by": "claude",
    "what": "body:tom:idle: video tom_idle from the Battle Guide"
+  },
+  {
+   "rev": 3,
+   "at": "2026-11-29T01:34:11Z",
+   "by": "claude",
+   "what": "body:tom:idle: prompt expansion off (idle-history try 9: the same request gave different performances)"
   }
  ]
 }
