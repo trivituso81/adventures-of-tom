@@ -11685,7 +11685,7 @@
    "id": "c-hittrim",
    "tag": "hittrim1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Family hit reactions start at the flinch (Tom, TNB, Rose)",
@@ -11706,6 +11706,10 @@
     {
      "d": "2026-11-28",
      "t": "Built hittrim1. Measured all family hit videos: Tom's own saved trim started at picture 26 (already fully hunched, flinch start cut off); TNB and Rose still had 0.6 to 0.7 s standing still before the flinch; Grace and Deedee were already cut at the flinch. Set Tom to pictures 17 to 40, TNB 12 to 48, Rose 11 to 55 (1-based), each starting 2 video frames before the first movement. Failures in spec_test and golden_test are about move:lounge_pass_flex only (changed at 19:24 and 20:41, not by this build)."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as hittrim1: Tom, TNB and Rose start their hit reaction at the flinch"
     }
    ],
    "prompt": {
@@ -11716,7 +11720,8 @@
     "model": "Claude Sonnet 5.5",
     "effort": "medium (a measured trim, nothing to judge by eye)",
     "text": "Read CLAUDE.md and cards c-hittrim and t-hittrimplay in data/board.json. Build hittrim1 set the trims of body:tom:hit, body:tnb:hit and body:rose:hit in data/moves/. Only if Tom reports one still late or popping, re-measure that video's first movement and move its trim with tools/movebench/specwrite.py set_trim, one change. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-11-28"
   },
   {
    "id": "t-hittrimplay",
@@ -11764,8 +11769,62 @@
     {
      "d": "2026-11-28",
      "t": "Tom (21:19): \"Set up ONE exact replay of the rev 1 request through the wan-gen job path, not the Battle Guide ... Prove from a dry run that the request matches that log field for field before anything is paid.\""
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Started: the conversation claimed this card."
     }
-   ]
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFhEhLoUfFG4BiNL97",
+    "opening": "unknown"
+   }
+  },
+  {
+   "id": "b-movespec-46227123603",
+   "tag": "movespec-46227123603",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-11-28",
+   "theme": "Battle Animations",
+   "title": "2 animations finished in the Move Workbench are now in the game",
+   "next": "Done: 2 animations finished in the Move Workbench are now in the game",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as movespec-46227123603. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-11-28",
+   "changed": "2026-11-28"
+  },
+  {
+   "id": "b-movespec-46227354657",
+   "tag": "movespec-46227354657",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-11-28",
+   "theme": "Battle Animations",
+   "title": "1 animation finished in the Move Workbench is now in the game",
+   "next": "Done: 1 animation finished in the Move Workbench is now in the game",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as movespec-46227354657. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-11-28",
+   "changed": "2026-11-28"
   }
  ],
  "sessions": [
@@ -11803,6 +11862,30 @@
    ],
    "cards": [
     "c-guideseed"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGhnDyLTZhbgvd6pud",
+   "title": "Tom idle: a start picture the video breathes from",
+   "first": "2026-11-28T17:33:54-08:00",
+   "last": "2026-11-28T21:29:27-08:00",
+   "tags": [
+    "idlestart1",
+    "hittrim1"
+   ],
+   "cards": [
+    "c-idlestart",
+    "c-hittrim"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukFhEhLoUfFG4BiNL97",
+   "title": "Tom idle: exact replay of the approved rev 1 request",
+   "first": "2026-11-28T21:26:19-08:00",
+   "last": "2026-11-28T21:26:19-08:00",
+   "tags": [],
+   "cards": [
+    "c-idlereplay"
    ]
   },
   {
@@ -12003,18 +12086,6 @@
     "c-wideroom",
     "c-useseen",
     "c-hitmark"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGhnDyLTZhbgvd6pud",
-   "title": "Tom idle: a start picture the video breathes from",
-   "first": "2026-11-28T17:33:54-08:00",
-   "last": "2026-11-28T18:12:22-08:00",
-   "tags": [
-    "idlestart1"
-   ],
-   "cards": [
-    "c-idlestart"
    ]
   },
   {
@@ -19165,8 +19236,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "7fc96a5d8160094102e83d758a8930d1819874e7",
- "synced_at": "2026-11-29T05:00:59+00:00",
+ "synced": "01bf05a7248699a6e570f73c70d55d3dcedfca2a",
+ "synced_at": "2026-11-29T05:30:15+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
