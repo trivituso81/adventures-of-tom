@@ -1,3 +1,7 @@
+## movespec-46227354657 (2026-11-29): 1 animation finished in the Move Workbench is now in the game
+
+Card c-movebench-6. Put in the game by the move-apply Action from what Tom tapped Finished on in the Battle Guide: `body:tom:ko`. Not seen on the phone yet.
+
 ## movespec-46227123603 (2026-11-29): 2 animations finished in the Move Workbench are now in the game
 
 Card c-movebench-6. Put in the game by the move-apply Action from what Tom tapped Finished on in the Battle Guide: `body:tom:dodge`, `body:tom:hit`. Not seen on the phone yet.

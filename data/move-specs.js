@@ -91,7 +91,7 @@ const MOVE_SPECS={
  "body:tom:guard":{"body":{"clip":"tom_guard"}},
  "body:tom:hit":{"body":{"clip":"tom_hit","trim":{"from":25,"to":39}}},
  "body:tom:idle":{"body":{"clip":"tom_idle","expand":false}},
- "body:tom:ko":{"body":{"clip":"tom_ko"}},
+ "body:tom:ko":{"body":{"clip":"tom_ko","trim":{"from":50,"to":51}}},
  "body:tom:run":{"body":{"clip":"tom_run"}},
  "body:tom:victory":{"body":{"clip":"tom_victory"}},
  "move:act_one_inside_voice_belt":{"body":{"motion":"cast"},"timing":{"impactMs":3150,"hitStop":6},"effects":[{"fx":"vfx_core_racket_rings"}]},
