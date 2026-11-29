@@ -11842,12 +11842,12 @@
   },
   {
    "id": "c-trimall",
-   "tag": "trimall1",
+   "tag": "trimall2",
    "lane": "claude",
-   "col": "done",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
-   "title": "Every body video starts at its first movement (dodge, guard, KO, victory, cast, give)",
+   "title": "Body videos start at their first movement",
    "blocks": [],
    "after": "t-trimallplay",
    "created": "2026-11-28",
@@ -11856,15 +11856,15 @@
     "url": "https://claude.ai/code/session_01RXeukGhnDyLTZhbgvd6pud",
     "opening": "\"Right but this is a problem across the board not just with this move\""
    },
-   "next": "Shipped as build trimall1; waits on Tom card t-trimallplay.",
+   "next": "Shipped as build trimall2 (trimall1 had a broken spec file); waits on Tom card t-trimallplay.",
    "prompt": {
     "what": "Trims the standing lead-in off the other late body videos so each starts at its first movement.",
     "before": [
-     "Nothing: shipped in build trimall1; this card only records it."
+     "Nothing: shipped in build trimall2; this card only records it."
     ],
     "model": "Claude Sonnet 5.5",
     "effort": "medium (a measured trim)",
-    "text": "Read CLAUDE.md and cards c-trimall and t-trimallplay in data/board.json. Build trimall1 trimmed the lead-in of 15 body videos in data/moves/. If Tom reports one still late or cut too hard, re-measure that video's first movement and move its trim with tools/movebench/specwrite.py set_trim, one change per video. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md and cards c-trimall and t-trimallplay in data/board.json. Build trimall2 trimmed the lead-in of 14 body videos in data/moves/. If Tom reports one still late or cut too hard, re-measure that video's first movement and move its trim with tools/movebench/specwrite.py set_trim, one change per video. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
@@ -11873,10 +11873,9 @@
     },
     {
      "d": "2026-11-28",
-     "t": "Shipped as trimall1: the other body videos start at their first movement"
+     "t": "Build trimall1 went out with a merge conflict marker in data/moves/body-grace-victory.json (Tom had finished that clip at 21:35); fixed in trimall2 by keeping Tom's version."
     }
-   ],
-   "done": "2026-11-28"
+   ]
   },
   {
    "id": "t-trimallplay",
@@ -11887,14 +11886,14 @@
    "ask": "play",
    "where": "phone",
    "fyi": true,
-   "next": "Open the game, press RELOAD on the title screen, start a fight with Tom, TNB and Rose. Check: Rose's dodge and give, Tom's and TNB's guard, Tom's and Rose's cast, Tom's KO and every victory pose each start moving right when the action starts, with no standing around first. If one is late or cut off, tap Something is wrong and name it.",
+   "next": "Open the game, press RELOAD on the title screen, start a fight with Tom, TNB and Rose. Check: Rose's dodge and give, Tom's and TNB's guard, Tom's and Rose's cast, Tom's KO and the Tom and Rose victory poses each start moving right when the action starts, with no standing around first. If one is late or cut off, tap Something is wrong and name it.",
    "blocks": [],
    "created": "2026-11-28",
    "changed": "2026-11-28",
    "history": [
     {
      "d": "2026-11-28",
-     "t": "Added by c-trimall (build trimall1)."
+     "t": "Added by c-trimall (build trimall2)."
     }
    ]
   },

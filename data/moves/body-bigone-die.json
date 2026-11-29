@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:bigone:die",
- "rev": 2,
+ "rev": 4,
  "live": {
   "body": {
    "clip": "bigone_defeated",
@@ -23,6 +23,18 @@
   {
    "rev": 2,
    "at": "2026-11-29T05:34:58Z",
+   "by": "claude",
+   "what": "body:bigone:die: trim pictures 16 to 33"
+  },
+  {
+   "rev": 3,
+   "at": "2026-11-29T05:51:27Z",
+   "by": "claude",
+   "what": "body:bigone:die: trim pictures 16 to 33"
+  },
+  {
+   "rev": 4,
+   "at": "2026-11-29T05:51:32Z",
    "by": "claude",
    "what": "body:bigone:die: trim pictures 16 to 33"
   }

@@ -1,3 +1,11 @@
+## trimall2 (2026-11-28): the other body videos start at their first movement
+
+Card c-trimall. Tom: "this is a problem across the board". Measured the standing-still lead-in of all baked clips (picture difference inside each cut) and trimmed the body states with 0.3 s or more: Rose dodge 1.2 s, give 1.2 s, guard 0.8 s, cast 0.6 s, victory 0.6 s, KO 0.5 s; Tom victory 1.1 s, guard 0.5 s, cast 0.6 s, KO (the accidental 2 picture trim is replaced); TNB guard 0.8 s; Bigone defeated 0.8 s and flustered 0.4 s; Mudling defeated 0.6 s. Each trim starts one picture before the first movement, to the last picture.
+- Not trimmed: Grace victory (Tom finished it as it is at 21:35), Grace cast (movement only at the very end of its cut, probably a measuring artefact), idle loops, and attack videos (their lead-in is the wind-up, set by each move's timing).
+- Replaces build trimall1, which was pushed with a merge conflict marker inside `data/moves/body-grace-victory.json` (the file did not load); Tom's version of that file is back.
+- Tests: trim_test passes; spec_test and golden_test show the same two lounge_pass_flex failures as before this build.
+- Not done: a played check in a fight (card t-trimallplay).
+
 ## idlereplay1 (2026-11-28): one exact replay of Tom's approved idle request is ready to make from the board, and the stray "his mouth stays closed" is gone
 
 Card c-idlereplay. Tom (2026-11-28 21:19): "Set up ONE exact replay of the rev 1 request through the wan-gen job path, not the Battle Guide ... Prove from a dry run that the request matches that log field for field before anything is paid." Nothing was spent and nothing changes in the game.
@@ -13,7 +21,7 @@ Card c-guardfast. Tom (2026-11-28 21:30): "Why is the guard animation so slow"; 
 - Fact: a guard clip played at the video's own speed, and the videos raise a guard in about a second (Tom 1.07 s, Rose 1.20, TNB 1.33, Grace 0.93). Attacks are cut at 1.5x; guards were at 1x.
 - Change: `B3C_GUARD_SPEED = 2` in `engine/b3-clips.js` (`b3cGuardMs`, `b3cGuardActive`). The rise and the lowering play at 2x; the held stretch stays at 1x. Tom's guard now comes up in 0.55 s and goes down in 0.40 s (computed from his clip's timing). One number for everyone; change it there.
 - Tests: the timing computed with node from the engine's own functions, `python3 -I tools/video_only_test.py`, `python3 tools/clip_test.py`, smoke.
-## trimall1 (2026-11-28): the other body videos start at their first movement
+## trimall1 (2026-11-28): the other body videos start at their first movement (broken, see trimall2)
 
 Card c-trimall. Tom: "this is a problem across the board". Measured the standing-still lead-in of all 82 baked clips (picture difference inside each cut) and trimmed the ones with 0.3 s or more that are body states: Rose dodge 1.2 s, give 1.2 s, guard 0.8 s, cast 0.6 s, victory 0.6 s, KO 0.5 s; Tom victory 1.1 s, guard 0.5 s, cast 0.6 s, KO (the accidental 2 picture trim is replaced); TNB guard 0.8 s; Grace victory 0.4 s; Bigone defeated 0.8 s and flustered 0.4 s; Mudling defeated 0.6 s. Each trim starts one picture before the first movement, to the last picture.
 - Not trimmed: Grace cast (movement only at the very end of its cut, looks like a measuring artefact), idle loops, and attack videos (their lead-in is the wind-up, set by each move's timing).

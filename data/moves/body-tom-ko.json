@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:tom:ko",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
    "clip": "tom_ko",
@@ -34,6 +34,12 @@
   {
    "rev": 3,
    "at": "2026-11-29T05:34:59Z",
+   "by": "claude",
+   "what": "body:tom:ko: trim pictures 13 to 74"
+  },
+  {
+   "rev": 4,
+   "at": "2026-11-29T05:51:32Z",
    "by": "claude",
    "what": "body:tom:ko: trim pictures 13 to 74"
   }
