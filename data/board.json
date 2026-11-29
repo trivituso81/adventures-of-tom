@@ -11363,7 +11363,7 @@
    "id": "c-wideroom",
    "tag": "wideroom1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Battle Guide: Room for a reaching arm was ignored",
@@ -11399,6 +11399,10 @@
     {
      "d": "2026-11-29",
      "t": "Rescue: FINISH IT. The code (frame_of) was already in; the workflow left data/moves/ out of its checkout, so it was never read. Added it, build wideroom1. Worker test not run here (no numpy); workflow_check and board_check pass."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as wideroom1: the video job now reads a move's wide frame setting"
     }
    ],
    "rescue": {
@@ -11408,7 +11412,8 @@
     "url": "https://claude.ai/code/cse_01RXeukEkW7uEymPDjWMQKVQ",
     "prev": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM"
    },
-   "started_at": "2026-11-29T00:57:03+00:00"
+   "started_at": "2026-11-29T00:57:03+00:00",
+   "done": "2026-11-28"
   },
   {
    "id": "t-wideroom-take",
@@ -11460,6 +11465,18 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukEkW7uEymPDjWMQKVQ",
+   "title": "Battle Guide: Room for a reaching arm was ignored",
+   "first": "2026-11-29T01:01:28Z",
+   "last": "2026-11-29T01:01:28Z",
+   "tags": [
+    "wideroom1"
+   ],
+   "cards": [
+    "c-wideroom"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukD33F5PDKEJGVjfJqv",
    "title": "Lounge Pass Flex: he drops the card",
@@ -18828,8 +18845,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "acc5813f4597b0a31e2fd7bcfeab84e427ae3e08",
- "synced_at": "2026-11-29T00:57:04+00:00",
+ "synced": "5a5ba277ba98b8a68530f66dabe978cc8117222f",
+ "synced_at": "2026-11-29T01:02:20+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
