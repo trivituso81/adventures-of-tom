@@ -6580,12 +6580,11 @@
     "n": 1
    },
    "use": {
-    "state": "applying",
+    "state": "failed",
     "at": "2026-11-29T05:41:19Z",
-    "since": "2026-11-29T05:41:19Z",
+    "since": "2026-11-29T05:48:57Z",
     "build": "",
-    "why": "",
-    "run": 46230368993
+    "why": "The take could not be cut: bundle.py failed: ^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py\", line 354, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ^^^^^^^^^^^^^^^^^^^^^^\njson.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 30 co."
    },
    "left": false,
    "dry": false,
