@@ -18157,6 +18157,510 @@
    "group": "Battle effects"
   },
   {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-sizzle-wave",
+   "tab": "Props",
+   "title": "Battle effect: sizzle heat wave and embers (8 frames of glow on black)",
+   "ar": "2:1",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SHEET OF ANIMATION FRAMES. Return exactly one image, nothing else. Generate it now. Do not make a plan, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS EFFECT\nA wave of heat and burning embers. Painted as eight frames of one short animation.\nFrame 1: a small hot orange glow.\nFrame 2: a rolling wave of heat shimmer in orange and gold starts, with a few embers.\nFrame 3: the strongest frame. A wide rolling wave of glowing orange and yellow heat, curling tongues of flame light, many bright glowing embers lifting up. It fills about 70 percent of the cell.\nFrame 4: the wave rolls on and thins, embers rise.\nFrame 5: a lower red-orange glow, embers drifting up.\nFrame 6: a dim ember bed glow, a few rising embers.\nFrame 7: a few embers fading.\nFrame 8: two or three last embers.\n\nRULES\n- One image, a grid of 4 columns by 2 rows of equal square cells, in reading order, row by row. The whole image background, including the space between the cells, is flat pure black #000000. No grid lines, no cell borders, no numbers, no labels.\n- Every frame is centered in its cell on the same center point and seen straight on from the front. Nothing touches a cell edge.\n- The effect is made of light. Every part of it is bright, with a hot bright center and rich color falling off softly to pure black at the edges, with painterly brush texture inside the glow. Dark or grey areas are not wanted anywhere, they would disappear.\n- Round and organic shapes, not a flat cartoon sticker, no thick outline, no hard black border.\n- No people, no characters, no objects, no ground, no floor, no sky, no scenery, no shadow, no text.\n- Family friendly for children aged 6 and up.\n- Red, orange and gold only.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-razzle-arc",
+   "tab": "Props",
+   "title": "Battle effect: razzle voltage arc and glitter (8 frames of glow on black)",
+   "ar": "2:1",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SHEET OF ANIMATION FRAMES. Return exactly one image, nothing else. Generate it now. Do not make a plan, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS EFFECT\nA bolt of bright purple electricity with glitter, the arc that jumps between two points. Painted as eight frames of one short animation.\nFrame 1: a small violet spark.\nFrame 2: a jagged purple-white arc forming, tiny glitter.\nFrame 3: the strongest frame. A bright jagged forked bolt of violet and white lightning crossing the cell from one side to the other with soft glowing branches and a spray of glitter light. It fills about 70 percent of the cell.\nFrame 4: the bolt is thinner and flickering, glitter falls.\nFrame 5: a faint broken arc, glitter drifting.\nFrame 6: a ghost of the bolt, a few glitter specks.\nFrame 7: a few sparkling specks.\nFrame 8: one or two specks.\n\nRULES\n- One image, a grid of 4 columns by 2 rows of equal square cells, in reading order, row by row. The whole image background, including the space between the cells, is flat pure black #000000. No grid lines, no cell borders, no numbers, no labels.\n- Every frame is centered in its cell on the same center point and seen straight on from the front. Nothing touches a cell edge.\n- The effect is made of light. Every part of it is bright, with a hot bright center and rich color falling off softly to pure black at the edges, with painterly brush texture inside the glow. Dark or grey areas are not wanted anywhere, they would disappear.\n- Round and organic shapes, not a flat cartoon sticker, no thick outline, no hard black border.\n- No people, no characters, no objects, no ground, no floor, no sky, no scenery, no shadow, no text.\n- Family friendly for children aged 6 and up.\n- Violet, magenta-pink and white light only.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-racket-rings",
+   "tab": "Props",
+   "title": "Battle effect: racket sonic rings (8 frames of glow on black)",
+   "ar": "2:1",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SHEET OF ANIMATION FRAMES. Return exactly one image, nothing else. Generate it now. Do not make a plan, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS EFFECT\nLoud sound spreading as round rings of pink light. Painted as eight frames of one short animation.\nFrame 1: a small bright pink point.\nFrame 2: one thin glowing ring spreading out.\nFrame 3: the strongest frame. Three nested round shock rings of hot pink and white light with soft glowing edges and small bright dots on the rings. It fills about 70 percent of the cell.\nFrame 4: the rings are wider and thinner.\nFrame 5: the rings are large and faint.\nFrame 6: a ghost of two rings.\nFrame 7: one very faint ring.\nFrame 8: almost nothing, a faint pink haze.\n\nRULES\n- One image, a grid of 4 columns by 2 rows of equal square cells, in reading order, row by row. The whole image background, including the space between the cells, is flat pure black #000000. No grid lines, no cell borders, no numbers, no labels.\n- Every frame is centered in its cell on the same center point and seen straight on from the front. Nothing touches a cell edge.\n- The effect is made of light. Every part of it is bright, with a hot bright center and rich color falling off softly to pure black at the edges, with painterly brush texture inside the glow. Dark or grey areas are not wanted anywhere, they would disappear.\n- Round and organic shapes, not a flat cartoon sticker, no thick outline, no hard black border.\n- No people, no characters, no objects, no ground, no floor, no sky, no scenery, no shadow, no text.\n- Family friendly for children aged 6 and up.\n- Hot pink, rose and white light only.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-detonation-pops",
+   "tab": "Props",
+   "title": "Battle effect: detonation burst (8 frames of glow on black)",
+   "ar": "2:1",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SHEET OF ANIMATION FRAMES. Return exactly one image, nothing else. Generate it now. Do not make a plan, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS EFFECT\nA round soft explosion that pops from a built-up charge, bright and cartoony but painted. Painted as eight frames of one short animation.\nFrame 1: a small white-yellow flash.\nFrame 2: a bright round blast starts, cream and yellow.\nFrame 3: the strongest frame. A big round fiery pop, white core, yellow and orange fireball with puffy glowing edges, a ring of small bright sparks flying out. It fills about 70 percent of the cell.\nFrame 4: the fireball expands and cools to orange, sparks fly.\nFrame 5: a large fading orange puff with trailing sparks.\nFrame 6: a thin ghost puff and slow sparks.\nFrame 7: a few embers.\nFrame 8: one or two embers.\n\nRULES\n- One image, a grid of 4 columns by 2 rows of equal square cells, in reading order, row by row. The whole image background, including the space between the cells, is flat pure black #000000. No grid lines, no cell borders, no numbers, no labels.\n- Every frame is centered in its cell on the same center point and seen straight on from the front. Nothing touches a cell edge.\n- The effect is made of light. Every part of it is bright, with a hot bright center and rich color falling off softly to pure black at the edges, with painterly brush texture inside the glow. Dark or grey areas are not wanted anywhere, they would disappear.\n- Round and organic shapes, not a flat cartoon sticker, no thick outline, no hard black border.\n- No people, no characters, no objects, no ground, no floor, no sky, no scenery, no shadow, no text.\n- Family friendly for children aged 6 and up.\n- White, yellow, orange and a little red only.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-composure-break",
+   "tab": "Props",
+   "title": "Battle effect: composure pip shatter (8 frames of glow on black)",
+   "ar": "2:1",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SHEET OF ANIMATION FRAMES. Return exactly one image, nothing else. Generate it now. Do not make a plan, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS EFFECT\nA glowing teal crystal bead shattering into pieces. Painted as eight frames of one short animation.\nFrame 1: one glowing round teal bead, whole.\nFrame 2: a bright crack of light across the bead.\nFrame 3: the strongest frame. The bead bursts into many sharp glowing teal and white shards with a flash of light at the center. It fills about 70 percent of the cell.\nFrame 4: the shards spread outward and spin.\nFrame 5: the shards are larger apart and dimmer.\nFrame 6: a few shards drift, a thin teal glow.\nFrame 7: a few tiny glints.\nFrame 8: one or two glints.\n\nRULES\n- One image, a grid of 4 columns by 2 rows of equal square cells, in reading order, row by row. The whole image background, including the space between the cells, is flat pure black #000000. No grid lines, no cell borders, no numbers, no labels.\n- Every frame is centered in its cell on the same center point and seen straight on from the front. Nothing touches a cell edge.\n- The effect is made of light. Every part of it is bright, with a hot bright center and rich color falling off softly to pure black at the edges, with painterly brush texture inside the glow. Dark or grey areas are not wanted anywhere, they would disappear.\n- Round and organic shapes, not a flat cartoon sticker, no thick outline, no hard black border.\n- No people, no characters, no objects, no ground, no floor, no sky, no scenery, no shadow, no text.\n- Family friendly for children aged 6 and up.\n- Teal, aqua and white light only.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-heal-cleanse",
+   "tab": "Props",
+   "title": "Battle effect: emerald heal and cleanse (8 frames of glow on black)",
+   "ar": "2:1",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SHEET OF ANIMATION FRAMES. Return exactly one image, nothing else. Generate it now. Do not make a plan, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS EFFECT\nHealing light, rising green sparkles and a soft glow. Painted as eight frames of one short animation.\nFrame 1: a small soft green glow low in the cell.\nFrame 2: a gentle emerald glow grows, a few sparkles rise.\nFrame 3: the strongest frame. A tall soft column of emerald and white light with many round glowing sparkles and tiny leaf-shaped lights rising, a gentle ring of light at the base. It fills about 70 percent of the cell.\nFrame 4: the column is softer, sparkles keep rising.\nFrame 5: a faint green glow, sparkles higher up.\nFrame 6: a ghost of the glow, a few sparkles.\nFrame 7: a few fading sparkles.\nFrame 8: one or two sparkles.\n\nRULES\n- One image, a grid of 4 columns by 2 rows of equal square cells, in reading order, row by row. The whole image background, including the space between the cells, is flat pure black #000000. No grid lines, no cell borders, no numbers, no labels.\n- Every frame is centered in its cell on the same center point and seen straight on from the front. Nothing touches a cell edge.\n- The effect is made of light. Every part of it is bright, with a hot bright center and rich color falling off softly to pure black at the edges, with painterly brush texture inside the glow. Dark or grey areas are not wanted anywhere, they would disappear.\n- Round and organic shapes, not a flat cartoon sticker, no thick outline, no hard black border.\n- No people, no characters, no objects, no ground, no floor, no sky, no scenery, no shadow, no text.\n- Family friendly for children aged 6 and up.\n- Emerald green, mint and warm white light only.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-shield-ward",
+   "tab": "Props",
+   "title": "Battle effect: shield ward bubble (8 frames of glow on black)",
+   "ar": "2:1",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SHEET OF ANIMATION FRAMES. Return exactly one image, nothing else. Generate it now. Do not make a plan, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS EFFECT\nA protective bubble of light around a person. Painted as eight frames of one short animation.\nFrame 1: a faint ring of gold light appears.\nFrame 2: a thin glowing dome forms.\nFrame 3: the strongest frame. A large glowing dome of pale gold and white light with a bright rim, a soft glass-like sheen and a gentle honeycomb of light across it. It fills about 70 percent of the cell.\nFrame 4: the dome holds steady, a small ripple of light crosses it.\nFrame 5: the dome holds, a slower ripple.\nFrame 6: the dome dims a little.\nFrame 7: the dome is thin and fading.\nFrame 8: a faint ring.\n\nRULES\n- One image, a grid of 4 columns by 2 rows of equal square cells, in reading order, row by row. The whole image background, including the space between the cells, is flat pure black #000000. No grid lines, no cell borders, no numbers, no labels.\n- Every frame is centered in its cell on the same center point and seen straight on from the front. Nothing touches a cell edge.\n- The effect is made of light. Every part of it is bright, with a hot bright center and rich color falling off softly to pure black at the edges, with painterly brush texture inside the glow. Dark or grey areas are not wanted anywhere, they would disappear.\n- Round and organic shapes, not a flat cartoon sticker, no thick outline, no hard black border.\n- No people, no characters, no objects, no ground, no floor, no sky, no scenery, no shadow, no text.\n- Family friendly for children aged 6 and up.\n- Pale gold, cream and white light only.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-timeline-chevrons",
+   "tab": "Props",
+   "title": "Battle effect: timeline push and pull chevrons (8 frames of glow on black)",
+   "ar": "2:1",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SHEET OF ANIMATION FRAMES. Return exactly one image, nothing else. Generate it now. Do not make a plan, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS EFFECT\nA row of bright arrow chevrons showing something pushed along. Painted as eight frames of one short animation.\nFrame 1: one small bright teal chevron.\nFrame 2: two chevrons.\nFrame 3: the strongest frame. Three large glowing teal and white chevron arrows in a row with soft light trails behind them. It fills about 70 percent of the cell.\nFrame 4: the chevrons slide on and fade at the back.\nFrame 5: two chevrons, dimmer.\nFrame 6: one chevron, dim.\nFrame 7: a faint chevron ghost.\nFrame 8: almost nothing.\n\nRULES\n- One image, a grid of 4 columns by 2 rows of equal square cells, in reading order, row by row. The whole image background, including the space between the cells, is flat pure black #000000. No grid lines, no cell borders, no numbers, no labels.\n- Every frame is centered in its cell on the same center point and seen straight on from the front. Nothing touches a cell edge.\n- The effect is made of light. Every part of it is bright, with a hot bright center and rich color falling off softly to pure black at the edges, with painterly brush texture inside the glow. Dark or grey areas are not wanted anywhere, they would disappear.\n- Round and organic shapes, not a flat cartoon sticker, no thick outline, no hard black border.\n- No people, no characters, no objects, no ground, no floor, no sky, no scenery, no shadow, no text.\n- Family friendly for children aged 6 and up.\n- Teal and white light only. Each chevron points the same way.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-status-badges",
+   "tab": "Props",
+   "title": "Battle effect: status badge pop (8 frames of glow on black)",
+   "ar": "2:1",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SHEET OF ANIMATION FRAMES. Return exactly one image, nothing else. Generate it now. Do not make a plan, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS EFFECT\nA round glowing badge popping up above someone, to show a change in their power. Painted as eight frames of one short animation.\nFrame 1: a tiny bright dot.\nFrame 2: a small round badge pops up.\nFrame 3: the strongest frame. A round glowing badge of light with a soft bright arrow shape in the middle and a ring of tiny sparkles. It fills about 70 percent of the cell.\nFrame 4: the badge floats up a little, sparkles fade.\nFrame 5: the badge is higher and dimmer.\nFrame 6: a ghost badge.\nFrame 7: a faint ring.\nFrame 8: almost nothing.\n\nRULES\n- One image, a grid of 4 columns by 2 rows of equal square cells, in reading order, row by row. The whole image background, including the space between the cells, is flat pure black #000000. No grid lines, no cell borders, no numbers, no labels.\n- Every frame is centered in its cell on the same center point and seen straight on from the front. Nothing touches a cell edge.\n- The effect is made of light. Every part of it is bright, with a hot bright center and rich color falling off softly to pure black at the edges, with painterly brush texture inside the glow. Dark or grey areas are not wanted anywhere, they would disappear.\n- Round and organic shapes, not a flat cartoon sticker, no thick outline, no hard black border.\n- No people, no characters, no objects, no ground, no floor, no sky, no scenery, no shadow, no text.\n- Family friendly for children aged 6 and up.\n- Warm yellow and white light only.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-hazard-mat",
+   "tab": "Props",
+   "title": "Battle effect: ground hazard glow (8 frames of glow on black)",
+   "ar": "2:1",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SHEET OF ANIMATION FRAMES. Return exactly one image, nothing else. Generate it now. Do not make a plan, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS EFFECT\nA flat glowing patch lying on the ground, seen from slightly above, a puddle of orange lava-light with cracks. Painted as eight frames of one short animation.\nFrame 1: a small glowing patch.\nFrame 2: the patch spreads wider.\nFrame 3: the strongest frame. A wide flat oval patch of hot orange and yellow glowing light with bright cracks and a few bubbles. It fills about 70 percent of the cell.\nFrame 4: the patch pulses brighter at its cracks.\nFrame 5: the patch dims a little, bubbles pop.\nFrame 6: the patch pulses again.\nFrame 7: the patch is dim, small bubbles.\nFrame 8: a dim glow.\n\nRULES\n- One image, a grid of 4 columns by 2 rows of equal square cells, in reading order, row by row. The whole image background, including the space between the cells, is flat pure black #000000. No grid lines, no cell borders, no numbers, no labels.\n- Every frame is centered in its cell on the same center point and seen straight on from the front. Nothing touches a cell edge.\n- The effect is made of light. Every part of it is bright, with a hot bright center and rich color falling off softly to pure black at the edges, with painterly brush texture inside the glow. Dark or grey areas are not wanted anywhere, they would disappear.\n- Round and organic shapes, not a flat cartoon sticker, no thick outline, no hard black border.\n- No people, no characters, no objects, no ground, no floor, no sky, no scenery, no shadow, no text.\n- Family friendly for children aged 6 and up.\n- Orange, red and yellow light only. The patch is flat and oval, lying low in the cell.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-moon-glow",
+   "tab": "Props",
+   "title": "Battle effect: moonlight glow (8 frames of glow on black)",
+   "ar": "2:1",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SHEET OF ANIMATION FRAMES. Return exactly one image, nothing else. Generate it now. Do not make a plan, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS EFFECT\nSoft moonlight spilling down, with floating motes. Painted as eight frames of one short animation.\nFrame 1: a faint pale blue glow.\nFrame 2: a soft round halo grows.\nFrame 3: the strongest frame. A large soft round halo of silver-blue moonlight with a gentle cone of light falling down and many tiny floating motes. It fills about 70 percent of the cell.\nFrame 4: the halo is steady, motes drift.\nFrame 5: the halo glows warmer.\nFrame 6: the halo dims.\nFrame 7: a faint halo.\nFrame 8: almost nothing.\n\nRULES\n- One image, a grid of 4 columns by 2 rows of equal square cells, in reading order, row by row. The whole image background, including the space between the cells, is flat pure black #000000. No grid lines, no cell borders, no numbers, no labels.\n- Every frame is centered in its cell on the same center point and seen straight on from the front. Nothing touches a cell edge.\n- The effect is made of light. Every part of it is bright, with a hot bright center and rich color falling off softly to pure black at the edges, with painterly brush texture inside the glow. Dark or grey areas are not wanted anywhere, they would disappear.\n- Round and organic shapes, not a flat cartoon sticker, no thick outline, no hard black border.\n- No people, no characters, no objects, no ground, no floor, no sky, no scenery, no shadow, no text.\n- Family friendly for children aged 6 and up.\n- Silver, pale blue and white light only.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-tsunami-water",
+   "tab": "Props",
+   "title": "Battle effect: soapy tsunami wave (8 frames of glow on black)",
+   "ar": "2:1",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SHEET OF ANIMATION FRAMES. Return exactly one image, nothing else. Generate it now. Do not make a plan, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS EFFECT\nA huge curling wave of sparkling soapy water. Painted as eight frames of one short animation.\nFrame 1: a low swell of pale water with a few bubbles.\nFrame 2: the swell grows taller.\nFrame 3: the strongest frame. A tall curling wave crest of glassy pale blue and white water, thick foam and glowing soap bubbles in rainbow tints, spray flying off the top. It fills about 70 percent of the cell.\nFrame 4: the crest curls over, spray and bubbles.\nFrame 5: the wave collapses forward into foam.\nFrame 6: low foam and bubbles.\nFrame 7: a few bubbles.\nFrame 8: one or two bubbles.\n\nRULES\n- One image, a grid of 4 columns by 2 rows of equal square cells, in reading order, row by row. The whole image background, including the space between the cells, is flat pure black #000000. No grid lines, no cell borders, no numbers, no labels.\n- Every frame is centered in its cell on the same center point and seen straight on from the front. Nothing touches a cell edge.\n- The effect is made of light. Every part of it is bright, with a hot bright center and rich color falling off softly to pure black at the edges, with painterly brush texture inside the glow. Dark or grey areas are not wanted anywhere, they would disappear.\n- Round and organic shapes, not a flat cartoon sticker, no thick outline, no hard black border.\n- No people, no characters, no objects, no ground, no floor, no sky, no scenery, no shadow, no text.\n- Family friendly for children aged 6 and up.\n- Pale blue, white and soft rainbow bubble tints only.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-spotlight-beams",
+   "tab": "Props",
+   "title": "Battle effect: broadway spotlight beams (8 frames of glow on black)",
+   "ar": "2:1",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SHEET OF ANIMATION FRAMES. Return exactly one image, nothing else. Generate it now. Do not make a plan, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS EFFECT\nBright stage spotlights and flashbulb pops. Painted as eight frames of one short animation.\nFrame 1: one narrow white beam of light, flat and horizontal.\nFrame 2: the beam widens, with a small flash.\nFrame 3: the strongest frame. A wide bright white-gold spotlight beam, soft edged, with a big starburst flashbulb pop and tiny dust specks in the light. It fills about 70 percent of the cell.\nFrame 4: the beam is steady, a second small flash.\nFrame 5: the beam dims, specks drift.\nFrame 6: a faint beam.\nFrame 7: a very faint beam.\nFrame 8: almost nothing.\n\nRULES\n- One image, a grid of 4 columns by 2 rows of equal square cells, in reading order, row by row. The whole image background, including the space between the cells, is flat pure black #000000. No grid lines, no cell borders, no numbers, no labels.\n- Every frame is centered in its cell on the same center point and seen straight on from the front. Nothing touches a cell edge.\n- The effect is made of light. Every part of it is bright, with a hot bright center and rich color falling off softly to pure black at the edges, with painterly brush texture inside the glow. Dark or grey areas are not wanted anywhere, they would disappear.\n- Round and organic shapes, not a flat cartoon sticker, no thick outline, no hard black border.\n- No people, no characters, no objects, no ground, no floor, no sky, no scenery, no shadow, no text.\n- Family friendly for children aged 6 and up.\n- White and warm gold light only.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-pepper-flame",
+   "tab": "Props",
+   "title": "Battle effect: ghost pepper flame (8 frames of glow on black)",
+   "ar": "2:1",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SHEET OF ANIMATION FRAMES. Return exactly one image, nothing else. Generate it now. Do not make a plan, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS EFFECT\nA burst of fiery breath, a cone of flame. Painted as eight frames of one short animation.\nFrame 1: a small hot flame at one point.\nFrame 2: a tongue of flame shoots out.\nFrame 3: the strongest frame. A wide cone of roaring red and orange flame lying flat and horizontal, narrow at one end, with a white-yellow core, curling tongues and sparks. It fills about 70 percent of the cell.\nFrame 4: the flame flickers and thins, sparks fly.\nFrame 5: a shorter flame, red embers.\nFrame 6: a low red glow.\nFrame 7: a few embers.\nFrame 8: one or two embers.\n\nRULES\n- One image, a grid of 4 columns by 2 rows of equal square cells, in reading order, row by row. The whole image background, including the space between the cells, is flat pure black #000000. No grid lines, no cell borders, no numbers, no labels.\n- Every frame is centered in its cell on the same center point and seen straight on from the front. Nothing touches a cell edge.\n- The effect is made of light. Every part of it is bright, with a hot bright center and rich color falling off softly to pure black at the edges, with painterly brush texture inside the glow. Dark or grey areas are not wanted anywhere, they would disappear.\n- Round and organic shapes, not a flat cartoon sticker, no thick outline, no hard black border.\n- No people, no characters, no objects, no ground, no floor, no sky, no scenery, no shadow, no text.\n- Family friendly for children aged 6 and up.\n- Red, orange and yellow only.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-gym-pyro",
+   "tab": "Props",
+   "title": "Battle effect: gym fireworks and crest glow (8 frames of glow on black)",
+   "ar": "2:1",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SHEET OF ANIMATION FRAMES. Return exactly one image, nothing else. Generate it now. Do not make a plan, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS EFFECT\nArena fireworks and a glowing round emblem of light. Painted as eight frames of one short animation.\nFrame 1: a small bright spark rising.\nFrame 2: a burst begins, gold.\nFrame 3: the strongest frame. A big round firework burst of gold, magenta and cyan streaks and sparks, with a round glowing ring of light behind it. It fills about 70 percent of the cell.\nFrame 4: the burst opens wider, streaks fall.\nFrame 5: drooping sparkling trails.\nFrame 6: a few falling sparks.\nFrame 7: a few glints.\nFrame 8: one or two glints.\n\nRULES\n- One image, a grid of 4 columns by 2 rows of equal square cells, in reading order, row by row. The whole image background, including the space between the cells, is flat pure black #000000. No grid lines, no cell borders, no numbers, no labels.\n- Every frame is centered in its cell on the same center point and seen straight on from the front. Nothing touches a cell edge.\n- The effect is made of light. Every part of it is bright, with a hot bright center and rich color falling off softly to pure black at the edges, with painterly brush texture inside the glow. Dark or grey areas are not wanted anywhere, they would disappear.\n- Round and organic shapes, not a flat cartoon sticker, no thick outline, no hard black border.\n- No people, no characters, no objects, no ground, no floor, no sky, no scenery, no shadow, no text.\n- Family friendly for children aged 6 and up.\n- Gold, magenta, cyan and white light only.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-pod-doors",
+   "tab": "Props",
+   "title": "Battle effect: privacy pod sliding doors (set piece, one object)",
+   "ar": "3:2",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE OBJECT. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS ONE OBJECT\nA tall pair of smooth white and brushed-steel sliding pod doors in a rounded frame, half open, with a soft warm light inside the gap and a small amber indicator light on the frame, seen straight on. No logo, no brand, no lettering, no numbers, nobody in it or on it.\n\nRULES\n- The game draws this on top of the battle painting, so it must belong in that painted world: same painting style, same lighting, same level of detail as the attached painting.\n- Centered, complete, fully inside the picture with a clear margin, crisp clean edges. It fills about 80 percent of the picture width.\n- Background: one flat solid color, pure magenta #FF00FF. No magenta, pink or purple anywhere in the object or its reflections, except where the object itself is meant to be pink (then use a clearly different, lighter and warmer pink than the background).\n- No ground, no floor, no shadow, no people, no scenery, no text.\n- Family friendly for children aged 6 and up.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-sky-controller",
+   "tab": "Props",
+   "title": "Battle effect: giant floor game controller (set piece, one object)",
+   "ar": "3:2",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE OBJECT. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS ONE OBJECT\nA giant classic gamepad lying flat, shown from above and slightly in front, with a cross-shaped direction pad, two round buttons and two small pill buttons, in dark grey plastic with red buttons. Every button blank, no symbols or letters. No logo, no brand, no lettering, no numbers, nobody in it or on it.\n\nRULES\n- The game draws this on top of the battle painting, so it must belong in that painted world: same painting style, same lighting, same level of detail as the attached painting.\n- Centered, complete, fully inside the picture with a clear margin, crisp clean edges. It fills about 80 percent of the picture width.\n- Background: one flat solid color, pure magenta #FF00FF. No magenta, pink or purple anywhere in the object or its reflections, except where the object itself is meant to be pink (then use a clearly different, lighter and warmer pink than the background).\n- No ground, no floor, no shadow, no people, no scenery, no text.\n- Family friendly for children aged 6 and up.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-cake-cart",
+   "tab": "Props",
+   "title": "Battle effect: three-tier cake cart (set piece, one object)",
+   "ar": "3:2",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE OBJECT. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS ONE OBJECT\nA rolling brass party cart carrying a three-tier frosted cake, pink, cream and pale blue tiers with sugar flowers and lit sparklers on top, seen from the side with two small wheels. No logo, no brand, no lettering, no numbers, nobody in it or on it.\n\nRULES\n- The game draws this on top of the battle painting, so it must belong in that painted world: same painting style, same lighting, same level of detail as the attached painting.\n- Centered, complete, fully inside the picture with a clear margin, crisp clean edges. It fills about 80 percent of the picture width.\n- Background: one flat solid color, pure magenta #FF00FF. No magenta, pink or purple anywhere in the object or its reflections, except where the object itself is meant to be pink (then use a clearly different, lighter and warmer pink than the background).\n- No ground, no floor, no shadow, no people, no scenery, no text.\n- Family friendly for children aged 6 and up.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-dumpling",
+   "tab": "Props",
+   "title": "Battle effect: diamond-gold dumpling and steamer (set piece, one object)",
+   "ar": "3:2",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE OBJECT. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS ONE OBJECT\nA huge round bamboo steamer basket with its lid lifted, steam curling, and a plump pleated dumpling inside made of shining gold with faceted diamond highlights, seen from the side. No logo, no brand, no lettering, no numbers, nobody in it or on it.\n\nRULES\n- The game draws this on top of the battle painting, so it must belong in that painted world: same painting style, same lighting, same level of detail as the attached painting.\n- Centered, complete, fully inside the picture with a clear margin, crisp clean edges. It fills about 80 percent of the picture width.\n- Background: one flat solid color, pure magenta #FF00FF. No magenta, pink or purple anywhere in the object or its reflections, except where the object itself is meant to be pink (then use a clearly different, lighter and warmer pink than the background).\n- No ground, no floor, no shadow, no people, no scenery, no text.\n- Family friendly for children aged 6 and up.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-easel",
+   "tab": "Props",
+   "title": "Battle effect: giant wooden easel with portrait (set piece, one object)",
+   "ar": "3:2",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE OBJECT. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS ONE OBJECT\nA tall wooden painter's easel holding a big blank canvas with a bright neon-colored abstract portrait of a smiling face painted on it, drips of paint, a few jeweled gems on the frame, seen from the front. No logo, no brand, no lettering, no numbers, nobody in it or on it.\n\nRULES\n- The game draws this on top of the battle painting, so it must belong in that painted world: same painting style, same lighting, same level of detail as the attached painting.\n- Centered, complete, fully inside the picture with a clear margin, crisp clean edges. It fills about 80 percent of the picture width.\n- Background: one flat solid color, pure magenta #FF00FF. No magenta, pink or purple anywhere in the object or its reflections, except where the object itself is meant to be pink (then use a clearly different, lighter and warmer pink than the background).\n- No ground, no floor, no shadow, no people, no scenery, no text.\n- Family friendly for children aged 6 and up.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-spotlight-rig",
+   "tab": "Props",
+   "title": "Battle effect: spotlight and flashbulb rig (set piece, one object)",
+   "ar": "3:2",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE OBJECT. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS ONE OBJECT\nA tall black stage lighting stand with three round spotlights and two big camera flash units, all switched on with glowing lenses, seen from the front. No logo, no brand, no lettering, no numbers, nobody in it or on it.\n\nRULES\n- The game draws this on top of the battle painting, so it must belong in that painted world: same painting style, same lighting, same level of detail as the attached painting.\n- Centered, complete, fully inside the picture with a clear margin, crisp clean edges. It fills about 80 percent of the picture width.\n- Background: one flat solid color, pure magenta #FF00FF. No magenta, pink or purple anywhere in the object or its reflections, except where the object itself is meant to be pink (then use a clearly different, lighter and warmer pink than the background).\n- No ground, no floor, no shadow, no people, no scenery, no text.\n- Family friendly for children aged 6 and up.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-cushion-fort",
+   "tab": "Props",
+   "title": "Battle effect: sofa cushion fort (set piece, one object)",
+   "ar": "3:2",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE OBJECT. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS ONE OBJECT\nA fort built from sofa cushions and blankets, with arched doorway, flag on top and two small stuffed lamb toys looking out from the tower, cozy colors, seen from the front. No logo, no brand, no lettering, no numbers, nobody in it or on it.\n\nRULES\n- The game draws this on top of the battle painting, so it must belong in that painted world: same painting style, same lighting, same level of detail as the attached painting.\n- Centered, complete, fully inside the picture with a clear margin, crisp clean edges. It fills about 80 percent of the picture width.\n- Background: one flat solid color, pure magenta #FF00FF. No magenta, pink or purple anywhere in the object or its reflections, except where the object itself is meant to be pink (then use a clearly different, lighter and warmer pink than the background).\n- No ground, no floor, no shadow, no people, no scenery, no text.\n- Family friendly for children aged 6 and up.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-blanket-castle",
+   "tab": "Props",
+   "title": "Battle effect: blanket kingdom castle (set piece, one object)",
+   "ar": "3:2",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE OBJECT. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS ONE OBJECT\nA tall castle made entirely of colorful folded blankets with towers, pennants and tiny lit windows, small glowing stars scattered on it, seen from the front. No logo, no brand, no lettering, no numbers, nobody in it or on it.\n\nRULES\n- The game draws this on top of the battle painting, so it must belong in that painted world: same painting style, same lighting, same level of detail as the attached painting.\n- Centered, complete, fully inside the picture with a clear margin, crisp clean edges. It fills about 80 percent of the picture width.\n- Background: one flat solid color, pure magenta #FF00FF. No magenta, pink or purple anywhere in the object or its reflections, except where the object itself is meant to be pink (then use a clearly different, lighter and warmer pink than the background).\n- No ground, no floor, no shadow, no people, no scenery, no text.\n- Family friendly for children aged 6 and up.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-whoopee-cushion",
+   "tab": "Props",
+   "title": "Battle effect: giant whoopee cushion (set piece, one object)",
+   "ar": "3:2",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE OBJECT. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS ONE OBJECT\nA huge round bright pink whoopee cushion, slightly squashed, with a little nozzle at one side and a glossy highlight, seen from the side. No logo, no brand, no lettering, no numbers, nobody in it or on it.\n\nRULES\n- The game draws this on top of the battle painting, so it must belong in that painted world: same painting style, same lighting, same level of detail as the attached painting.\n- Centered, complete, fully inside the picture with a clear margin, crisp clean edges. It fills about 80 percent of the picture width.\n- Background: one flat solid color, pure magenta #FF00FF. No magenta, pink or purple anywhere in the object or its reflections, except where the object itself is meant to be pink (then use a clearly different, lighter and warmer pink than the background).\n- No ground, no floor, no shadow, no people, no scenery, no text.\n- Family friendly for children aged 6 and up.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-dinner-table",
+   "tab": "Props",
+   "title": "Battle effect: eight seat Sunday dinner table (set piece, one object)",
+   "ar": "3:2",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE OBJECT. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS ONE OBJECT\nA long wooden family dinner table set with plates, a roast, bowls of food, candles and eight empty wooden chairs around it, warm and homely, seen from the side. No logo, no brand, no lettering, no numbers, nobody in it or on it.\n\nRULES\n- The game draws this on top of the battle painting, so it must belong in that painted world: same painting style, same lighting, same level of detail as the attached painting.\n- Centered, complete, fully inside the picture with a clear margin, crisp clean edges. It fills about 80 percent of the picture width.\n- Background: one flat solid color, pure magenta #FF00FF. No magenta, pink or purple anywhere in the object or its reflections, except where the object itself is meant to be pink (then use a clearly different, lighter and warmer pink than the background).\n- No ground, no floor, no shadow, no people, no scenery, no text.\n- Family friendly for children aged 6 and up.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-full-moon",
+   "tab": "Props",
+   "title": "Battle effect: rising full moon (set piece, one object)",
+   "ar": "3:2",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE OBJECT. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS ONE OBJECT\nA big full moon with soft grey craters and a warm silver glow around it, seen straight on, bright and round. No logo, no brand, no lettering, no numbers, nobody in it or on it.\n\nRULES\n- The game draws this on top of the battle painting, so it must belong in that painted world: same painting style, same lighting, same level of detail as the attached painting.\n- Centered, complete, fully inside the picture with a clear margin, crisp clean edges. It fills about 80 percent of the picture width.\n- Background: one flat solid color, pure magenta #FF00FF. No magenta, pink or purple anywhere in the object or its reflections, except where the object itself is meant to be pink (then use a clearly different, lighter and warmer pink than the background).\n- No ground, no floor, no shadow, no people, no scenery, no text.\n- Family friendly for children aged 6 and up.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-iron-gates",
+   "tab": "Props",
+   "title": "Battle effect: brass and iron warden gates (set piece, one object)",
+   "ar": "3:2",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE OBJECT. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS ONE OBJECT\nA pair of tall gleaming brass and black iron gates with thick bars and ornate round fittings, closed, seen from the front. No logo, no brand, no lettering, no numbers, nobody in it or on it.\n\nRULES\n- The game draws this on top of the battle painting, so it must belong in that painted world: same painting style, same lighting, same level of detail as the attached painting.\n- Centered, complete, fully inside the picture with a clear margin, crisp clean edges. It fills about 80 percent of the picture width.\n- Background: one flat solid color, pure magenta #FF00FF. No magenta, pink or purple anywhere in the object or its reflections, except where the object itself is meant to be pink (then use a clearly different, lighter and warmer pink than the background).\n- No ground, no floor, no shadow, no people, no scenery, no text.\n- Family friendly for children aged 6 and up.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-pier-leviathan",
+   "tab": "Props",
+   "title": "Battle effect: pier pilings and giant fish (set piece, one object)",
+   "ar": "3:2",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE OBJECT. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS ONE OBJECT\nThree weathered wooden pier pilings with rope, and rising behind them a huge friendly striped sea fish leaping out of the water, scales shining, seen from the side. No logo, no brand, no lettering, no numbers, nobody in it or on it.\n\nRULES\n- The game draws this on top of the battle painting, so it must belong in that painted world: same painting style, same lighting, same level of detail as the attached painting.\n- Centered, complete, fully inside the picture with a clear margin, crisp clean edges. It fills about 80 percent of the picture width.\n- Background: one flat solid color, pure magenta #FF00FF. No magenta, pink or purple anywhere in the object or its reflections, except where the object itself is meant to be pink (then use a clearly different, lighter and warmer pink than the background).\n- No ground, no floor, no shadow, no people, no scenery, no text.\n- Family friendly for children aged 6 and up.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-ghost-pepper",
+   "tab": "Props",
+   "title": "Battle effect: sentient ghost pepper (set piece, one object)",
+   "ar": "3:2",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE OBJECT. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS ONE OBJECT\nA giant wrinkled glossy red-and-orange ghost pepper with a curved green stem and a mischievous cartoony face with two eyes and a grin, a faint heat shimmer, seen from the front. No logo, no brand, no lettering, no numbers, nobody in it or on it.\n\nRULES\n- The game draws this on top of the battle painting, so it must belong in that painted world: same painting style, same lighting, same level of detail as the attached painting.\n- Centered, complete, fully inside the picture with a clear margin, crisp clean edges. It fills about 80 percent of the picture width.\n- Background: one flat solid color, pure magenta #FF00FF. No magenta, pink or purple anywhere in the object or its reflections, except where the object itself is meant to be pink (then use a clearly different, lighter and warmer pink than the background).\n- No ground, no floor, no shadow, no people, no scenery, no text.\n- Family friendly for children aged 6 and up.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-amphora",
+   "tab": "Props",
+   "title": "Battle effect: grand terracotta amphora (set piece, one object)",
+   "ar": "3:2",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE OBJECT. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS ONE OBJECT\nA huge leaning terracotta amphora vase with two handles and painted black figure patterns of waves and spirals, a small chip on the rim, seen from the side. No logo, no brand, no lettering, no numbers, nobody in it or on it.\n\nRULES\n- The game draws this on top of the battle painting, so it must belong in that painted world: same painting style, same lighting, same level of detail as the attached painting.\n- Centered, complete, fully inside the picture with a clear margin, crisp clean edges. It fills about 80 percent of the picture width.\n- Background: one flat solid color, pure magenta #FF00FF. No magenta, pink or purple anywhere in the object or its reflections, except where the object itself is meant to be pink (then use a clearly different, lighter and warmer pink than the background).\n- No ground, no floor, no shadow, no people, no scenery, no text.\n- Family friendly for children aged 6 and up.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-driverless-suv",
+   "tab": "Props",
+   "title": "Battle effect: driverless white electric SUV (set piece, one object)",
+   "ar": "3:2",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE OBJECT. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS ONE OBJECT\nA white driverless electric SUV with a small spinning sensor dome on its roof and a faint blue glow at its sensors, seen from the side, nose facing one direction. No logo, no brand, no lettering, no numbers, nobody in it or on it.\n\nRULES\n- The game draws this on top of the battle painting, so it must belong in that painted world: same painting style, same lighting, same level of detail as the attached painting.\n- Centered, complete, fully inside the picture with a clear margin, crisp clean edges. It fills about 80 percent of the picture width.\n- Background: one flat solid color, pure magenta #FF00FF. No magenta, pink or purple anywhere in the object or its reflections, except where the object itself is meant to be pink (then use a clearly different, lighter and warmer pink than the background).\n- No ground, no floor, no shadow, no people, no scenery, no text.\n- Family friendly for children aged 6 and up.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-metro-train",
+   "tab": "Props",
+   "title": "Battle effect: red and silver metro train (set piece, one object)",
+   "ar": "3:2",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE OBJECT. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS ONE OBJECT\nA silver and red modern commuter train car with large windows, seen from the side, wheels on a flat line, headlight on. No logo, no brand, no lettering, no numbers, nobody in it or on it.\n\nRULES\n- The game draws this on top of the battle painting, so it must belong in that painted world: same painting style, same lighting, same level of detail as the attached painting.\n- Centered, complete, fully inside the picture with a clear margin, crisp clean edges. It fills about 80 percent of the picture width.\n- Background: one flat solid color, pure magenta #FF00FF. No magenta, pink or purple anywhere in the object or its reflections, except where the object itself is meant to be pink (then use a clearly different, lighter and warmer pink than the background).\n- No ground, no floor, no shadow, no people, no scenery, no text.\n- Family friendly for children aged 6 and up.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-dining-chair",
+   "tab": "Props",
+   "title": "Battle effect: ornate eighth dining chair (set piece, one object)",
+   "ar": "3:2",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE OBJECT. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS ONE OBJECT\nOne ornate carved wooden dining chair with a tall curved back, velvet seat cushion and gold trim, seen from the side. No logo, no brand, no lettering, no numbers, nobody in it or on it.\n\nRULES\n- The game draws this on top of the battle painting, so it must belong in that painted world: same painting style, same lighting, same level of detail as the attached painting.\n- Centered, complete, fully inside the picture with a clear margin, crisp clean edges. It fills about 80 percent of the picture width.\n- Background: one flat solid color, pure magenta #FF00FF. No magenta, pink or purple anywhere in the object or its reflections, except where the object itself is meant to be pink (then use a clearly different, lighter and warmer pink than the background).\n- No ground, no floor, no shadow, no people, no scenery, no text.\n- Family friendly for children aged 6 and up.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-jumbotron",
+   "tab": "Props",
+   "title": "Battle effect: stadium jumbotron (set piece, one object)",
+   "ar": "3:2",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE OBJECT. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS ONE OBJECT\nA big black stadium video screen in a thick frame on a steel stand, the screen showing only a soft blue glow and a replay arrow shape, no letters or numbers, seen from the front. No logo, no brand, no lettering, no numbers, nobody in it or on it.\n\nRULES\n- The game draws this on top of the battle painting, so it must belong in that painted world: same painting style, same lighting, same level of detail as the attached painting.\n- Centered, complete, fully inside the picture with a clear margin, crisp clean edges. It fills about 80 percent of the picture width.\n- Background: one flat solid color, pure magenta #FF00FF. No magenta, pink or purple anywhere in the object or its reflections, except where the object itself is meant to be pink (then use a clearly different, lighter and warmer pink than the background).\n- No ground, no floor, no shadow, no people, no scenery, no text.\n- Family friendly for children aged 6 and up.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-news-chopper",
+   "tab": "Props",
+   "title": "Battle effect: news helicopter (set piece, one object)",
+   "ar": "3:2",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE OBJECT. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS ONE OBJECT\nA sleek red and white news helicopter with spinning rotor blades, a camera pod underneath and a small bright searchlight, seen from the side. No logo, no brand, no lettering, no numbers, nobody in it or on it.\n\nRULES\n- The game draws this on top of the battle painting, so it must belong in that painted world: same painting style, same lighting, same level of detail as the attached painting.\n- Centered, complete, fully inside the picture with a clear margin, crisp clean edges. It fills about 80 percent of the picture width.\n- Background: one flat solid color, pure magenta #FF00FF. No magenta, pink or purple anywhere in the object or its reflections, except where the object itself is meant to be pink (then use a clearly different, lighter and warmer pink than the background).\n- No ground, no floor, no shadow, no people, no scenery, no text.\n- Family friendly for children aged 6 and up.",
+   "group": "Battle effects"
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vfx-gym-bleachers",
+   "tab": "Props",
+   "title": "Battle effect: neon gym bleachers (set piece, one object)",
+   "ar": "3:2",
+   "refs": [
+    "bgs/01-pond-town.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE OBJECT. Return exactly one image, nothing else. Generate it now. Do not make a plan, a sheet, a diagram or a scene.\n\nATTACHED IMAGE\n1) A battle painting from \"The Adventures of Tom\", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.\n\nPAINT THIS ONE OBJECT\nA set of wooden gym bleachers three rows high, with neon pink and cyan strip lights along the edges and a round glowing crest-shaped emblem in the middle with a heart in it, no letters, seen from the front. No logo, no brand, no lettering, no numbers, nobody in it or on it.\n\nRULES\n- The game draws this on top of the battle painting, so it must belong in that painted world: same painting style, same lighting, same level of detail as the attached painting.\n- Centered, complete, fully inside the picture with a clear margin, crisp clean edges. It fills about 80 percent of the picture width.\n- Background: one flat solid color, pure magenta #FF00FF. No magenta, pink or purple anywhere in the object or its reflections, except where the object itself is meant to be pink (then use a clearly different, lighter and warmer pink than the background).\n- No ground, no floor, no shadow, no people, no scenery, no text.\n- Family friendly for children aged 6 and up.",
+   "group": "Battle effects"
+  },
+  {
    "status": "approved",
    "versions": [
     {

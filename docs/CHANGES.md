@@ -1,3 +1,7 @@
+## board-vfxgen2 (2026-11-29): Art Library entries for the other 34 painted effects, 36 pictures asked for
+
+Tom (2026-11-29 09:56): "Why didn't you make all of them". `tools/art-library/vfxpaint-rest-prompts.js` (same method as vfxpaint-prompts.js; the three projectile engines need no picture) adds 15 light sheets and 21 set-piece objects to the Art Library group Battle effects. Card t-vfxpaint-gen2 asks the art-gen job to make them in review mode (nothing auto-approved, nothing baked, nothing in the game).
+
 ## runstride1 (2026-11-29): Tom and Rose run in to a move (the run video started with them standing)
 
 Card c-runstride. Tom (2026-11-29 09:33): "in the battle guide animation preview tom just glides without walking still". Nothing was spent and no video was remade.
