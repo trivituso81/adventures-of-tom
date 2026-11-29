@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:tom:idle",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
    "clip": "tom_idle",
@@ -9,7 +9,12 @@
   }
  },
  "draft": null,
- "finished": null,
+ "finished": {
+  "rev": 4,
+  "at": "2026-11-28T22:41:41-08:00",
+  "by": "tom",
+  "build": null
+ },
  "log": [
   {
    "rev": 1,
@@ -28,6 +33,12 @@
    "at": "2026-11-29T01:34:11Z",
    "by": "claude",
    "what": "body:tom:idle: prompt expansion off (idle-history try 9: the same request gave different performances)"
+  },
+  {
+   "rev": 4,
+   "at": "2026-11-28T22:41:41-08:00",
+   "by": "tom",
+   "what": "finished with no change"
   }
  ]
 }
