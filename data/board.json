@@ -11680,6 +11680,30 @@
      "t": "New card, being built in the conversation Tom is in (do not start another session for it). Tom (20:40): \"How do I change the timing of the hit\""
     }
    ]
+  },
+  {
+   "id": "c-hittrim",
+   "tag": "hittrim1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Family hit reactions start at the flinch (Tom, TNB, Rose)",
+   "blocks": [],
+   "after": "t-hittrimplay",
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "next": "Trim the lead-in off the hit videos of Tom, TNB and Rose so the reaction starts when the hit lands.",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGhnDyLTZhbgvd6pud",
+    "opening": "\"The Getting hit animation is delayed. How do I change the timing\""
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Started. Tom: \"The animation is happening at the wrong time\" (every hit, too late)."
+    }
+   ]
   }
  ],
  "sessions": [
