@@ -5977,8 +5977,8 @@
    "note": "",
    "cap": 1,
    "at": "2026-11-29T02:16:12Z",
-   "state": "checking",
-   "since": "2026-11-29T02:23:12Z",
+   "state": "done",
+   "since": "2026-11-29T02:24:21Z",
    "run": 46214986407,
    "fal": {
     "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -5991,7 +5991,23 @@
    "cost": 0.75,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/move-lounge-pass-flex/t8.js",
+    "img": "takes/move-lounge-pass-flex/t8.webp",
+    "frames": 48,
+    "kb": 989,
+    "words": "0 to 141 step 3, impact 81",
+    "gate": {
+     "hold": false,
+     "reasons": [],
+     "faults": [],
+     "vision_ran": true,
+     "spent": 0.0098,
+     "error": null,
+     "words": "The clip gate found nothing wrong."
+    },
+    "n": 8
+   },
    "use": null,
    "left": false,
    "dry": false,
