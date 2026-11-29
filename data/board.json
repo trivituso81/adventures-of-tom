@@ -11367,7 +11367,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Battle Guide: Room for a reaching arm was ignored",
-   "next": "Shipped as build wideroom1: the video job now reads the move's frame setting. Waits on Tom card Make Lounge Pass Flex in the wide frame.",
+   "next": "Shipped as build wideroom1: the guide-work workflow now checks out data/moves/, so the video job reads the move's wide frame setting. Waits on Tom card Make Lounge Pass Flex in the wide frame.",
    "blocks": [
     "t-wideroom-take"
    ],
@@ -11395,6 +11395,10 @@
     {
      "d": "2026-11-28",
      "t": "Rescue started (Its note starts with Shipped but the card is open). One automatic session decides: finish it, back to Tom, start next, or retire."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Rescue: FINISH IT. The code (frame_of) was already in; the workflow left data/moves/ out of its checkout, so it was never read. Added it, build wideroom1. Worker test not run here (no numpy); workflow_check and board_check pass."
     }
    ],
    "rescue": {

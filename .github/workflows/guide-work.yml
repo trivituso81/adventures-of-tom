@@ -60,6 +60,7 @@ jobs:
             /tools/clip-gate/
             /data/notify.json
             /data/guide-anims.json
+            /data/moves/
             /data/art-prompts.json
             /data/clips/
             /tools/clip-bake/

@@ -1,3 +1,7 @@
+## wideroom1 (2026-11-29): the video job now reads a move's wide frame setting
+
+Card c-wideroom. Nothing was spent. Tom (11-28 16:50): "I still feel that it is inferior to the previous version with the old hero". Cause: `frame_of` in `tools/guidegen/worker.py` reads the move's spec in `data/moves/`, but the `guide-work` workflow checked out only part of the repo and left that folder out, so every job fell back to the tall frame. Now `/data/moves/` is in the sparse checkout list of `.github/workflows/guide-work.yml`. Not done: no take was made (Tom's tap on card t-wideroom-take).
+
 ## tapfeel1 (2026-11-28): Battle Guide buttons answer a tap at once, and a finished take is saved in seconds instead of four minutes
 
 Card c-tapfeel. Nothing was spent.
