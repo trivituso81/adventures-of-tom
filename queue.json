@@ -7568,12 +7568,11 @@
     "n": 11
    },
    "use": {
-    "state": "applying",
+    "state": "live",
     "at": "2026-11-29T06:51:05Z",
-    "since": "2026-11-29T06:51:05Z",
-    "build": "",
-    "why": "",
-    "run": 46235339115
+    "since": "2026-11-29T06:55:55Z",
+    "build": "guideuse-46235339115",
+    "why": ""
    },
    "left": false,
    "dry": false,
