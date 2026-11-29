@@ -3832,12 +3832,11 @@
     "n": 1
    },
    "use": {
-    "state": "applying",
+    "state": "live",
     "at": "2026-11-29T06:18:37Z",
-    "since": "2026-11-29T06:18:37Z",
-    "build": "",
-    "why": "",
-    "run": 46232869401
+    "since": "2026-11-29T06:24:53Z",
+    "build": "guideuse-46232869401",
+    "why": ""
    },
    "left": false,
    "dry": false,
