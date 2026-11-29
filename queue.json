@@ -6707,6 +6707,36 @@
    "kind": "video",
    "startPic": "",
    "pad": 0.8
+  },
+  "v-move-tattered-lamby-boomerang-t1": {
+   "lane": "vid",
+   "anim": "move:tattered_lamby_boomerang",
+   "who": "rose",
+   "take": 1,
+   "route": "wan",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: LAMBY BOOMERANG\nShe throws her worn Lamby plush straight left once with a big overhand toss. Her hand is now empty. She lowers her shoulder and makes two quick low tackle lunges by bending her knees and leaning her shoulders forward while both feet stay planted on the exact same spot, then snatches the air in front of her with one hand as if catching Lamby coming home, hugs her hand to her chest, and returns to her starting relaxed stance.",
+   "promptRev": 2,
+   "start": "rose",
+   "note": "",
+   "cap": 1,
+   "at": "2026-11-29T05:38:36Z",
+   "state": "queued",
+   "since": "2026-11-29T05:38:36Z",
+   "run": 0,
+   "fal": null,
+   "tries": 0,
+   "cost": 0,
+   "why": "",
+   "do": "",
+   "result": null,
+   "use": null,
+   "left": false,
+   "dry": false,
+   "replay": "",
+   "id": "v-move-tattered-lamby-boomerang-t1",
+   "kind": "video",
+   "startPic": "",
+   "pad": 0.8
   }
  }
 }
