@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:tom:idle",
- "rev": 5,
+ "rev": 6,
  "live": {
   "body": {
    "clip": "tom_idle",
@@ -10,10 +10,10 @@
  },
  "draft": null,
  "finished": {
-  "rev": 4,
-  "at": "2026-11-28T22:41:41-08:00",
+  "rev": 6,
+  "at": "2026-11-29T09:30:31-08:00",
   "by": "tom",
-  "build": "movespec-46227354657"
+  "build": null
  },
  "log": [
   {
@@ -45,6 +45,12 @@
    "at": "2026-11-29T06:54:36Z",
    "by": "claude",
    "what": "body:tom:idle: video tom_idle from the Battle Guide"
+  },
+  {
+   "rev": 6,
+   "at": "2026-11-29T09:30:31-08:00",
+   "by": "tom",
+   "what": "finished with no change"
   }
  ]
 }
