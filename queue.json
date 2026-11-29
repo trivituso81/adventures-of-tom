@@ -7420,8 +7420,8 @@
    "note": "",
    "cap": 1,
    "at": "2026-11-29T06:27:48Z",
-   "state": "checking",
-   "since": "2026-11-29T06:30:18Z",
+   "state": "done",
+   "since": "2026-11-29T06:31:11Z",
    "run": 46233586275,
    "fal": {
     "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -7434,7 +7434,27 @@
    "cost": 0.5,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/move-zone-one-blockade/t5.js",
+    "img": "takes/move-zone-one-blockade/t5.webp",
+    "frames": 46,
+    "kb": 941,
+    "words": "0 to 135 step 3, impact 81, 1.5x",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "edge: 4 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)"
+     ],
+     "faults": [
+      "edge"
+     ],
+     "vision_ran": true,
+     "spent": 0.0076,
+     "error": null,
+     "words": "The clip gate flags this take: edge: 4 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)."
+    },
+    "n": 5
+   },
    "use": null,
    "left": false,
    "dry": false,
