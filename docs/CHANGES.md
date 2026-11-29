@@ -1,3 +1,7 @@
+## board-idlehist (2026-11-28): the idle history page has take 7 and a correction
+
+`claude/idle-history.md` only. Row 8: Battle Guide idle take 7 (seed 87, $0.50) measured chest 0.82, the face up 0.47 then down 1.19, the same performance as takes 2 to 6; it was not put in the game. Correction: Claude had said the seed fixes the performance; take 7 disproved it. Next single change is the start picture (card c-idlestart).
+
 ## wideroom1 (2026-11-29): the video job now reads a move's wide frame setting
 
 Card c-wideroom. Nothing was spent. Tom (11-28 16:50): "I still feel that it is inferior to the previous version with the old hero". Cause: `frame_of` in `tools/guidegen/worker.py` reads the move's spec in `data/moves/`, but the `guide-work` workflow checked out only part of the repo and left that folder out, so every job fell back to the tall frame. Now `/data/moves/` is in the sparse checkout list of `.github/workflows/guide-work.yml`. Not done: no take was made (Tom's tap on card t-wideroom-take).

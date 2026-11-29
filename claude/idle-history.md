@@ -25,6 +25,7 @@ Measured on the clip as the game plays it (`python3 -I tools/clip-bake/idle_chec
 | 5 | 11-28 13:45 | No new video. Take 6 frames 22 to 32 slowed to a 4 s breath (idlerecut1) | $0 | chest 0.28, above half 1.88 s | doesn't move at all |
 | 6 | 11-28 15:00 | No new video. Take 6 frames 22 to 36, the old idle's size and speed (idlebreath1) | $0 | chest 0.58, head 0.48, above half 0.40 s | "Ok but now the blink is gone...." |
 | 7 | 11-28 15:40 | No try. Looked for a blink in takes 2 to 6 (guideseed1) | $0 | take 6 has none; takes 2, 3 and 5 blink only after the breath out, with the face dropped 1.38 percent (a nod), so a blink cut from them brings the nod back | |
+| 8 | 11-28 16:08 | Battle Guide take 7, same prompt, new seed 87 (Tom's tap) | $0.50 | chest 0.82, face up 0.47 then down 1.19 (the nod), back at rest by frame 90: the same performance as takes 2 to 6, a little smaller. Not put in the game | |
 
 ## What the tries proved (facts)
 
@@ -33,7 +34,7 @@ Measured on the clip as the game plays it (`python3 -I tools/clip-bake/idle_chec
 3. Try 5 was Claude's mistake: the cut was sized by a shoulder edge measure that read 0.83 where the real rise was 0.28, and it was slowed to a fifth of the speed. The preview was shown at video size, not game size, and nothing checked for "too little".
 4. The clip gate checks blinks, drift and facing. It never measured the size of the breath, so every sighing take passed.
 
-5. Takes 2 to 6 are one performance five times. The Battle Guide sent seed 81 (the number that fixes the performance) for every video, so each $0.50 tap bought the same motion: breath starts at video frame 19 to 27, peaks at 1.06 to 1.14, the same nod, the blink near frame 75. Fixed in guideseed1: take n uses seed 81 + n - 1.
+5. Corrected 11-28 16:55: Claude said the seed fixes the performance. Take 7 (seed 87) disproved it: the breath, the nod and the timing are the same as with seed 81. With this start picture and this prompt the video model gives this performance whatever the seed. The new seed per take stays (it costs nothing) but is not a fix.
 
 ## The method from now on
 
@@ -46,4 +47,4 @@ Measured on the clip as the game plays it (`python3 -I tools/clip-bake/idle_chec
 
 ## Open
 
-The idle in the game (try 6) has the breath and no blink. Next single change: one new take with a new seed (take 7, seed 87, Tom's tap, $0.50), measured by card c-idletake7 before it goes in the game: it needs a breath that passes idle_check and a blink while the face is level. If take 7 misses, the change after that is the start picture. The head still rises 0.48 in try 6.
+The idle in the game (try 6) has the breath and no blink. Seven videos of the new hero give the same breath, nod and blink-in-the-nod, so another take with the same picture and prompt is not worth paying for. The one thing that differs from the approved idle is the start picture: the old hero stood facing three quarters to the viewer, the new hero's head is turned left and the video turns it to the viewer (the check's words on takes 5 and 7: "Head turns from left to forward"). Next single change: the start picture (card c-idlestart). Not started.
