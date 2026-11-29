@@ -1585,6 +1585,15 @@
    "source": "clip-gen run (guide takes)",
    "at": "2026-11-29T05:10:14Z",
    "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46227729473"
+  },
+  {
+   "service": "fal",
+   "date": "2026-11-28",
+   "amount": 2.0,
+   "what": "guide-work: family videos",
+   "source": "guide-work run",
+   "at": "2026-11-29T05:13:14Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46227729473"
   }
  ],
  "balances": [
