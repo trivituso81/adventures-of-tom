@@ -8,10 +8,19 @@ name: guide-reconcile
 # By hand (workflow_dispatch): `replay: true` replays Tom's chapter 1 REDO notes, the Boop history and notes that cannot be done (plan section 8), capped by `cap`.
 # `dry_run` (default true) calls nothing. The branch `guidegen` is shared with the take and use jobs (guidegen1); tools/guidegen/keep.py lays this job's files over its newest copy.
 
+# guidequeue1 (Tom 2026-11-29: "queue as many things as I want and then let them all process"): the run reads the newest request list after every round
+# and stops only when it is empty, so a note sent while it works is answered by the same run. GitHub keeps ONE waiting run per concurrency group and
+# cancels the older waiting one; nothing is lost by that, because every run reads the newest list (not the list of the commit it was started for).
+# A ten minute timer and a repository dispatch (event type guide-reconcile, sent by the page) start it too, so a dropped push run loses nothing.
+# The concurrency sits on the JOB and has its own group (wanstuck1): it used to share `guidegen` with guide-draft, so a draft run could cancel a waiting reconcile.
 on:
   push:
     branches: [main]
     paths: ['data/guide-reconcile.json']
+  repository_dispatch:
+    types: [guide-reconcile]
+  schedule:
+    - cron: '*/10 * * * *'
   workflow_dispatch:
     inputs:
       replay:
@@ -34,26 +43,36 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: guidegen
-  cancel-in-progress: false
-
 jobs:
   reconcile:
-    if: "github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'guide: reconcile ')"
+    if: "github.event_name != 'push' || startsWith(github.event.head_commit.message, 'guide: reconcile ')"
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    concurrency:
+      group: "guide-reconcile"
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
+      - name: Anything to answer?
+        id: look
+        run: |
+          n=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/main/data/guide-reconcile.json?t=$(date +%s)" | python3 -c "import json,sys; print(len(json.load(sys.stdin).get('requests') or []))" || echo 1)
+          echo "requests on main: $n"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$n" = "0" ]; then echo "go=no" >> "$GITHUB_OUTPUT"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
+        if: steps.look.outputs.go == 'yes'
         with:
           python-version: '3.12'
       - run: pip install requests
+        if: steps.look.outputs.go == 'yes'
       - run: mkdir -p "$RUNNER_TEMP/guidegen"
+        if: steps.look.outputs.go == 'yes'
       - name: Fold the notes into the prompts
+        if: steps.look.outputs.go == 'yes'
         env:
+          GH_TOKEN: ${{ github.token }}
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
           REPLAY: ${{ inputs.replay }}
           CAP: ${{ inputs.cap }}
@@ -68,12 +87,12 @@ jobs:
             if [ "$REPLAY" = "true" ]; then ARGS+=(--replay --cap "${CAP:-0.6}"); else ARGS+=(--requests); fi
             [ "$DRY" = "true" ] && ARGS+=(--dry-run)
           else
-            ARGS+=(--requests)
+            ARGS+=(--requests --keep)
           fi
           python3 -I tools/guidegen/reconcile.py "${ARGS[@]}" 2>&1 | tee "$RUNNER_TEMP/reconcile.log"
           { echo '### guide-reconcile'; echo '```'; tail -60 "$RUNNER_TEMP/reconcile.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Keep the answers on the guidegen branch
-        if: ${{ inputs.dry_run != 'true' && always() }}
+        if: ${{ inputs.dry_run != 'true' && always() && steps.look.outputs.go == 'yes' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

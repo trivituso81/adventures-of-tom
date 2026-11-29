@@ -99,6 +99,58 @@ before = len(os.listdir(os.path.join(out, 'reconcile')))
 R.run_requests(out, None, '', dry=True, root=tmp, take=False)
 check('a dry run asks nothing', len(os.listdir(os.path.join(out, 'reconcile'))) == before)
 
+# ---- guidequeue1: follows, Update and make, and the drain against a moving main
+q2 = os.path.join(tmp, 'q2'); os.makedirs(os.path.join(q2, 'data'))
+row = {'id': 'v-move-lounge-pass-flex-t3', 'kind': 'video', 'lane': 'vid', 'route': 'wan', 'anim': 'move:lounge_pass_flex', 'who': 'tom', 'take': 3, 'cap': 1}
+json.dump({'requests': [{'id': 'move:lounge_pass_flex', 'at': 'a1', 'note': 'look at the viewer', 'prompt': FAM, 'kind': 'family', 'then': 'make', 'row': row},
+                        {'id': 'move:lounge_pass_flex', 'at': 'a2', 'note': 'look at the viewer again', 'prompt': FAM, 'kind': 'family', 'follows': 'a1'},
+                        {'id': 'act:skeeter:darting_bite', 'at': 'a3', 'note': 'complete fail', 'prompt': MON, 'kind': 'monster', 'then': 'make', 'row': dict(row, id='v-x-t1', anim='act:skeeter:darting_bite')}]},
+          open(os.path.join(q2, 'data', 'guide-reconcile.json'), 'w'))
+made = []
+def fake_make(r): made.append(r); return r['id']
+seen = []
+def smart2(system, user): seen.append(user.split('CURRENT PROMPT\n', 1)[1].split("\n\nTOM'S NOTE", 1)[0]); return smart(system, user)
+o2 = os.path.join(q2, 'out')
+R.run_requests(o2, smart2, 'stand-in', root=q2, take=False, make=fake_make, earlier=lambda i: None)
+f = json.load(open(os.path.join(o2, 'reconcile', 'move-lounge-pass-flex.json')))
+check('Update and make: a clean answer adds its video row with the new prompt and his note', len(made) == 1 and made[0]['id'] == 'v-move-lounge-pass-flex-t3' and made[0]['prompt'] != FAM and made[0]['note'] == 'look at the viewer', made)
+check('a note sent while the first was being answered is based on the first answer, not the old prompt', len(seen) == 3 and seen[1] != FAM and seen[1] == made[0]['prompt'], seen[1][:80] if len(seen) > 1 else seen)
+g = json.load(open(os.path.join(o2, 'reconcile', 'act-skeeter-darting-bite.json')))
+check('Update and make with a question makes nothing and says why', not g.get('made') and 'look at it first' in g.get('madeWhy', ''), g)
+check('the answer file of the later note is the one kept for the animation', f['at'] == 'a2' and not f.get('then'), f.get('at'))
+json.dump({'requests': [{'id': 'move:lounge_pass_flex', 'at': 'c2', 'note': 'look at the viewer', 'prompt': FAM, 'kind': 'family', 'follows': 'c1'}]}, open(os.path.join(q2, 'data', 'guide-reconcile.json'), 'w'))
+seen.clear(); R.run_requests(o2, smart2, 'stand-in', root=q2, take=False, make=fake_make, earlier=lambda i: {'at': 'zz', 'prompt': 'OTHER'})
+check('follows that names an answer that is not there uses the request\'s own prompt', seen == [FAM], seen)
+
+# the drain: a bare repo plays GitHub's main; a note pushed while the run works is answered by the same run
+import subprocess as SP
+def G(*a, cwd): return SP.run(['git'] + list(a), cwd=cwd, stdout=SP.PIPE, stderr=SP.STDOUT, text=True, check=True).stdout
+bare = os.path.join(tmp, 'bare.git'); SP.run(['git', 'init', '-q', '--bare', '-b', 'main', bare], check=True)
+w1 = os.path.join(tmp, 'w1'); SP.run(['git', 'clone', '-q', bare, w1], check=True, stderr=SP.DEVNULL)
+for c in (['config', 'user.name', 't'], ['config', 'user.email', 't@t']): G(*c, cwd=w1)
+os.makedirs(os.path.join(w1, 'data')); json.dump({'requests': [{'id': 'move:lounge_pass_flex', 'at': 'b1', 'note': 'look at the viewer', 'prompt': FAM}]}, open(os.path.join(w1, 'data', 'guide-reconcile.json'), 'w'))
+G('add', '-A', cwd=w1); G('commit', '-qm', 'guide: reconcile one', cwd=w1); G('push', '-q', 'origin', 'HEAD:main', cwd=w1)
+run = os.path.join(tmp, 'run'); SP.run(['git', 'clone', '-q', '--depth', '1', 'file://' + bare, run], check=True, stderr=SP.DEVNULL)
+for c in (['config', 'user.name', 't'], ['config', 'user.email', 't@t']): G(*c, cwd=run)
+answered = []
+def pushing(system, user):   # while the first note is answered, Tom sends a second one from the phone
+    answered.append(1)
+    if len(answered) == 1:
+        G('pull', '-q', 'origin', 'main', cwd=w1)
+        d = json.load(open(os.path.join(w1, 'data', 'guide-reconcile.json'))); d['requests'].append({'id': 'act:skeeter:darting_bite', 'at': 'b2', 'note': 'bite twice', 'prompt': MON})
+        json.dump(d, open(os.path.join(w1, 'data', 'guide-reconcile.json'), 'w')); G('commit', '-qam', 'guide: reconcile two', cwd=w1); G('push', '-q', 'origin', 'HEAD:main', cwd=w1)
+    return smart(system, user)
+kept = []
+o3 = os.path.join(tmp, 'o3'); R.run_requests(o3, pushing, 'stand-in', root=run, take=True, keep=lambda o: kept.append(sorted(os.listdir(os.path.join(o, 'reconcile')))), make=None, earlier=lambda i: None)
+check('a note pushed while the run works is answered by the same run (the run reads main again until the list is empty)', os.path.exists(os.path.join(o3, 'reconcile', 'act-skeeter-darting-bite.json')) and os.path.exists(os.path.join(o3, 'reconcile', 'move-lounge-pass-flex.json')), os.listdir(os.path.join(o3, 'reconcile')))
+check('the answers are kept after every round, not only at the end', len(kept) == 2 and kept[0] == ['move-lounge-pass-flex.json'], kept)
+G('pull', '-q', 'origin', 'main', cwd=w1)
+check('the request list on main is empty when the run ends', json.load(open(os.path.join(w1, 'data', 'guide-reconcile.json')))['requests'] == [])
+run2 = os.path.join(tmp, 'run2'); SP.run(['git', 'clone', '-q', 'file://' + bare, run2], check=True, stderr=SP.DEVNULL); G('checkout', '-q', 'HEAD~2', cwd=run2)
+for c in (['config', 'user.name', 't'], ['config', 'user.email', 't@t']): G(*c, cwd=run2)
+o4 = os.path.join(tmp, 'o4'); R.run_requests(o4, smart, 'stand-in', root=run2, take=True, make=None, earlier=lambda i: None)
+check('a run started on an old commit (its waiting run was dropped by GitHub) reads the newest list and answers nothing twice', not os.listdir(os.path.join(o4, 'reconcile')), os.listdir(os.path.join(o4, 'reconcile')))
+
 cs = R.replay_cases()
 n_redo = sum(1 for c in cs if c['src'] == "Tom's REDO note")
 check('the replay holds Tom\'s REDO notes, the two Boop notes and four that cannot be done', n_redo >= 17 and sum(1 for c in cs if c.get('expect') == 'question') == 4 and sum(1 for c in cs if 'CLAUDE.md' in c['src']) == 2, (n_redo, len(cs)))

@@ -399,6 +399,22 @@ One row per manifest move. Hero and Start frame are the status of the picture th
 
 <!-- manifest-crosswalk:end -->
 
+## Everything waits in line (guidequeue1, 2026-11-29)
+
+Tom (2026-11-29 10:14): "Make sure that any action in the battle guide battle animations that I submit to you generator GitHub etc has a queuing system so I can queue as many things as I want and then let them all process."
+
+| What he taps | Before | Now |
+|---|---|---|
+| Make this video / Make another | Hidden while a take of the same animation was queued, making, checking, ready or failed | Always there once the start picture is ready; while takes are in line it reads `Add another take to the line ($0.50)`. Each tap adds one row (next take number). The sheet lists every take of the animation (`qTakesOf`), the list row says `and N more takes of this in the line`. The worker already made 4 videos at once and kept the rest queued. |
+| Update the prompt | The button waited up to 5 minutes for the answer; opening another animation and sending a note there dropped the first answer from the screen | Saved as a request at once; the button is free again and the box empties. The page remembers what it sent (`aot-guide-prq`) and what came back (`aot-guide-pra`) in this browser, looks every 5 seconds on any screen (`prPoll`, a quiet fetch that never keeps a button spinning), and shows the answer when its animation is opened (`prShow`). A second note on the same animation carries `follows` and is based on the first one's answer. No answer after 15 minutes says so. |
+| Update and make the video (new) | | One request with `then: make` and the video `row`. The guide-reconcile Action keeps a clean answer (no question, nothing to check, a real change) and adds that row to queue.json itself (`add_row` in `reconcile.py`, next free take if the number was used meanwhile), then pokes guide-work. The whole chain runs with the page closed; the page keeps the new prompt when it sees `made`. An answer that needs a look makes nothing and says so (`madeWhy`). |
+| Activity bar | videos only | also `N prompt notes in line` and `N new prompts to look at`; Activity lists them first. |
+| guide-reconcile Action | Started per push; shared the concurrency group `guidegen` with guide-draft (GitHub keeps one waiting run per group and cancels the older one) | Its own group on the job; it reads the newest request list on main after every round and stops only when it is empty (`run_requests`, `refresh`), saves the answers after every round (`--keep`), and also starts on a repository dispatch `guide-reconcile` and a 10 minute timer (which ends in seconds when the list is empty). A run started on an old commit answers nothing twice. |
+
+Already queued before this and unchanged: start pictures, uploads, Make all missing poses, Use this one (guide-apply takes every wanted row), Save draft and Finished (move-apply takes every finished file), Send to Claude (each note is a card or joins the open one).
+
+Tests: `python3 tools/guidequeue_test.py` (Q1 to Q5, stand-in GitHub, portrait and landscape), `python3 -I tools/guidegen/guidegen_test.py` (follows, Update and make, the drain against a moving main, the old-commit run).
+
 ## Edit the prompt by hand (guideedit1, 2026-11-26)
 
 Tom (11-26): "in the battle guide i need the ability to edit the prompts for animations before i generate." Under each animation's Prompt, Edit this prompt opens a box with the prompt a new video would use. Save prompt keeps it in this browser (`aot-guide-work`, the same place Keep this prompt writes); every Make this video, Retry and Make all missing poses reads it through `workPrompt`, so the row saved to `queue.json` carries his words. Reset to original removes the change; saving the original text again does the same. Words that pull the generator toward the wrong look (16-bit, pixel art, sprite, gouache, green screen and the others in `PROMPT_WARN`) are warned about only when the edit adds them, and a second tap on Save keeps them. An empty prompt is refused. Test: the `guideedit1` checks in `tools/battle_guide_test.py`.

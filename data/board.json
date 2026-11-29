@@ -11796,7 +11796,7 @@
    "theme": "Tools",
    "night": false,
    "title": "Battle Guide: queue as many requests as I want",
-   "next": "Being built in the conversation Tom is in: every Battle Guide button that sends work (Make another video, Update the prompt, Update and make) adds to a line and never waits for the one before; nothing in the line is dropped by GitHub.",
+   "next": "Shipped as guidequeue1: Make another works while takes are in line, Update the prompt never waits, Update and make the video runs the whole chain on GitHub, and guide-reconcile drains its whole list. Nothing for Tom.",
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-11-29",
@@ -11818,6 +11818,10 @@
     {
      "d": "2026-11-29",
      "t": "New card, being built in the conversation Tom is in. Tom (10:14): \"Make sure that any action in the battle guide battle animations that I submit to you generator GitHub etc has a queuing system so I can queue as many things as I want and then let them all process.\""
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as guidequeue1. Tested with tools/guidequeue_test.py (stand-in GitHub, portrait and landscape) and the reconcile drain test; nothing spent."
     }
    ]
   },

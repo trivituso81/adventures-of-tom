@@ -3,7 +3,9 @@
 
   python3 -I tools/guidegen/reconcile.py --requests [--out DIR] [--model ID] [--dry-run]
       works through data/guide-reconcile.json (what UPDATE THE PROMPT in the Battle Guide asked for), empties the queue on main BEFORE it
-      pays, and writes one answer per request to DIR/reconcile/<slug>.json (the workflow keeps DIR on the branch `guidegen`).
+      pays, and writes one answer per request to DIR/reconcile/<slug>.json (the workflow keeps DIR on the branch `guidegen`). guidequeue1: it reads
+      the newest list again after each round and stops only when it is empty; --keep saves the answers after every round; a request with
+      then: make adds its video row to queue.json (env GH_TOKEN, GITHUB_REPOSITORY) when the answer is a clean edit.
   python3 -I tools/guidegen/reconcile.py --replay [--cap 0.6] [--out FILE] [--model ID] [--dry-run]
       replays Tom's chapter 1 REDO notes (data/art-prompts.json rejects from the review), the Boop history of CLAUDE.md and a few notes that
       cannot be done, through the same code, and reports how many came back as a clean small edit (plan section 8).
@@ -218,29 +220,97 @@ def take_requests(ats, root=ROOT, remote='origin'):
 def slug_of(anim_id): return re.sub(r'[^a-z0-9]+', '-', anim_id.lower()).strip('-')
 
 
-def run_requests(out, ask, model, cap_default=0.10, dry=False, root=ROOT, take=True):
-    doc = load_requests(root); reqs = [r for r in doc.get('requests') or [] if r.get('id') and (r.get('note') or '').strip() and r.get('prompt')]
-    say('%d reconcile request(s) found' % len(reqs))
-    if take and reqs and not dry: take_requests({r.get('at') for r in doc.get('requests') or []}, root)
+def refresh(root=ROOT, remote='origin'):
+    """guidequeue1: read the NEWEST request list, not the one of the commit this run was started for (GitHub keeps one waiting run per group and drops
+    the older waiting one, so a run can start on an old commit; the requests that were dropped with it are in the newest file)."""
+    for a in (['fetch', '-q', '--depth', '1', remote, 'main'], ['reset', '-q', '--hard', 'FETCH_HEAD']):
+        p = subprocess.run(['git', '-C', root] + a, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        if p.returncode: raise RuntimeError('git %s failed: %s' % (a[0], p.stdout[-300:]))
+
+
+def answer_on_branch(anim_id):
+    """The answer kept on the branch guidegen for this animation (the contents API reads one file, never the 1 GB branch), or None."""
+    try:
+        import store
+        st, j = store._call('GET', 'contents/reconcile/%s.json?ref=guidegen' % slug_of(anim_id))
+        return json.loads(store._decode(j)) if st == 200 else None
+    except Exception as x:
+        say('could not read the earlier answer of %s: %s' % (anim_id, str(x)[:120])); return None
+
+
+def add_row(row):
+    """guidequeue1, Update and make: the video row the page described, with the new prompt, added to queue.json as if the page had added it.
+    A take number that was used meanwhile (Tom tapped Make another) moves to the next free one. Returns the row id. Then the worker is poked."""
+    import store
+    m = re.match(r'^(.*-t)(\d+)$', row.get('id') or '')
+    for k in range(12):
+        try: it = store.add(dict(row)); break
+        except store.Refused as x:
+            if 'already in the queue' not in str(x) or not m: raise
+            n = int(m.group(2)) + k + 1; row['id'] = m.group(1) + str(n); row['take'] = n
+    else: raise RuntimeError('no free take number for ' + row.get('id', ''))
+    try: store._call('POST', 'dispatches', {'event_type': 'guide-work'})
+    except Exception as x: say('poke failed (the worker timer starts it within 10 minutes): %s' % str(x)[:120])
+    return it['id']
+
+
+def usable(res):
+    return bool(res.get('ok') and res.get('prompt') and not res.get('question') and not res.get('check') and not res.get('nochange'))
+
+
+def run_requests(out, ask, model, cap_default=0.10, dry=False, root=ROOT, take=True, keep=None, make=add_row, earlier=answer_on_branch, rounds=40):
+    """Works through the request list until it is empty: after each round the newest list on main is read again, so a note sent while this run
+    works is answered by this run (guidequeue1). A request may carry
+      follows: the `at` of an earlier request of the same animation still being answered when it was sent; it is then based on that answer's prompt
+      then: 'make' and row: add that video row with the new prompt when the answer is a clean edit (no question, nothing to check, a real change)
+    keep(out) is called after every round, so each answer reaches the page without waiting for the whole line."""
+    total = 0.0; newest = {}
     os.makedirs(os.path.join(out, 'reconcile'), exist_ok=True)
-    total = 0.0
-    for r in reqs:
-        cap = min(float(r.get('cap') or cap_default), 0.50)
-        if dry: say('dry run: would ask for', r['id']); continue
-        tried = {'n': 0, 'spent': 0.0}
-        def capped(system, user, _a=ask):
-            if tried['spent'] >= cap: raise RuntimeError('this request reached its cap of $%.2f' % cap)
-            t, c = _a(system, user); tried['spent'] += c; return t, c
-        try:
-            res = reconcile(capped, r['prompt'], r['note'], {'kind': r.get('kind', 'family'), 'hasVideo': bool(r.get('hasVideo'))})
-        except Exception as ex:
-            res = {'ok': False, 'question': None, 'prompt': None, 'kept': '', 'changed': '', 'unused': '', 'check': True, 'why': ['the model did not answer: %s' % str(ex)[:200]], 'spent': round(tried['spent'], 4), 'tries': 0}
-        res.update({'id': r['id'], 'at': r.get('at'), 'note': r['note'], 'basedOn': r['prompt'], 'rev': r.get('rev', 0), 'model': model, 'done': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())})
-        total += res['spent']
-        open(os.path.join(out, 'reconcile', slug_of(r['id']) + '.json'), 'w', encoding='utf-8').write(jdump(res))
-        say('%s: %s, $%.4f' % (r['id'], 'question' if res['question'] else ('ok' if res['ok'] else 'CHECK THIS ONE'), res['spent']))
+    for rnd in range(rounds):
+        if take and not dry: refresh(root)
+        doc = load_requests(root); reqs = [r for r in doc.get('requests') or [] if r.get('id') and (r.get('note') or '').strip() and r.get('prompt')]
+        say('round %d: %d reconcile request(s) found' % (rnd + 1, len(reqs)))
+        if not reqs: break
+        if take and not dry: take_requests({r.get('at') for r in doc.get('requests') or []}, root)
+        for r in sorted(reqs, key=lambda r: r.get('at') or ''):
+            cap = min(float(r.get('cap') or cap_default), 0.50)
+            if dry: say('dry run: would ask for', r['id'], '(then make the video)' if r.get('then') == 'make' else ''); continue
+            base = r['prompt']
+            if r.get('follows'):
+                prev = newest.get(r['id']) or (earlier(r['id']) if earlier else None)
+                if prev and prev.get('at') == r['follows'] and prev.get('prompt') and not prev.get('question'): base = prev['prompt']; say('%s: based on the answer of %s' % (r['id'], r['follows']))
+            tried = {'n': 0, 'spent': 0.0}
+            def capped(system, user, _a=ask, _t=tried, _c=cap):
+                if _t['spent'] >= _c: raise RuntimeError('this request reached its cap of $%.2f' % _c)
+                t, c = _a(system, user); _t['spent'] += c; return t, c
+            try:
+                res = reconcile(capped, base, r['note'], {'kind': r.get('kind', 'family'), 'hasVideo': bool(r.get('hasVideo'))})
+            except Exception as ex:
+                res = {'ok': False, 'question': None, 'prompt': None, 'kept': '', 'changed': '', 'unused': '', 'check': True, 'why': ['the model did not answer: %s' % str(ex)[:200]], 'spent': round(tried['spent'], 4), 'tries': 0}
+            res.update({'id': r['id'], 'at': r.get('at'), 'note': r['note'], 'basedOn': base, 'rev': r.get('rev', 0), 'model': model, 'done': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())})
+            if r.get('then') == 'make':
+                res['then'] = 'make'
+                if not usable(res): res['madeWhy'] = 'The new prompt needs you to look at it first, so no video was made.'
+                elif not isinstance(r.get('row'), dict): res['madeWhy'] = 'The request had no video to make.'
+                else:
+                    try:
+                        row = dict(r['row']); row['prompt'] = res['prompt']; row['note'] = r['note']
+                        res['made'] = make(row) if make else ''
+                        say('%s: queued the video %s' % (r['id'], res['made']))
+                    except Exception as x: res['madeWhy'] = 'The video could not be added to the line: %s' % str(x)[:160]
+            if res.get('ok') and res.get('prompt') and not res.get('question'): newest[r['id']] = res
+            total += res['spent']
+            open(os.path.join(out, 'reconcile', slug_of(r['id']) + '.json'), 'w', encoding='utf-8').write(jdump(res))
+            say('%s: %s, $%.4f' % (r['id'], 'question' if res['question'] else ('ok' if res['ok'] else 'CHECK THIS ONE'), res['spent']))
+        if keep and not dry: keep(out)
+        if dry or not take: break
     say('spent $%.4f' % total)
     return total
+
+
+def keep_dir(out):
+    p = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'keep.py'), out, '--msg', 'guidegen: reconcile answers [skip ci]'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    say('kept the answers on guidegen' if p.returncode == 0 else 'keep failed (the last step tries again): ' + p.stdout[-300:])
 
 
 # ---------------------------------------------------------------- the replay (plan section 8)
@@ -308,7 +378,7 @@ def main(argv):
     import argparse
     ap = argparse.ArgumentParser(); ap.add_argument('--requests', action='store_true'); ap.add_argument('--replay', action='store_true')
     ap.add_argument('--out', default='guidegen-out'); ap.add_argument('--model', default=''); ap.add_argument('--cap', type=float, default=0.6)
-    ap.add_argument('--dry-run', action='store_true'); ap.add_argument('--no-take', action='store_true')
+    ap.add_argument('--dry-run', action='store_true'); ap.add_argument('--no-take', action='store_true'); ap.add_argument('--keep', action='store_true')
     a = ap.parse_args(argv)
     key = os.environ.get('XAI_API_KEY', '')
     if not a.dry_run and not key: raise SystemExit('Repo secret XAI_API_KEY is empty or missing.')
@@ -322,7 +392,7 @@ def main(argv):
     say('text model:', model)
     _, ask = xai_ask(key, base, model)
     os.makedirs(a.out, exist_ok=True)
-    if a.requests: run_requests(a.out, ask, model, take=not a.no_take); return 0
+    if a.requests: run_requests(a.out, ask, model, take=not a.no_take, keep=keep_dir if a.keep else None); return 0
     if a.replay:
         rep = run_replay(ask, replay_cases(), a.cap, os.path.join(a.out, 'replay.json') if a.out else None)
         say('replay: %d cases, $%.3f' % (rep['cases'], rep['spent'])); return 0
