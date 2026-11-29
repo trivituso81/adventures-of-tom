@@ -12125,7 +12125,7 @@
   {
    "id": "c-vfxpaint1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "tag": "vfxpaint1",
    "title": "Painted move effects: plan and 3 proof entries",
@@ -12145,6 +12145,10 @@
     {
      "d": "2026-11-28",
      "t": "Shipped as vfxpaint1: plan claude/vfxpaint-plan.md, four Art Library entries (clobber impact, drench splash, the Porsche car, the Porsche beam and dust) in Props > Battle effects. Found the cause of the clip-art look: the older painted effect sheets were told to paint crisp solid shapes and never haze; the new prompts paint light on black so glow keeps its soft edge."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as vfxpaint1: plan for painted move effects and four proof pictures to generate"
     }
    ],
    "prompt": {
@@ -12156,7 +12160,8 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and claude/handoff-rules.md, then data/board.json. Your first push is the commit \"board: start c-vfxpaint1\". The 37 library effects in engine/vfx-library.js are code-drawn flat shapes and look like clip art on the painted battle (Tom, 2026-11-28: \"why do the sfx on moves look so bad\"). Replace code drawing with painted art made in the Art Library: set pieces as painted pictures the engine moves, elemental effects (impact, fire, water, sparks, heal, shield) as short painted frame sequences drawn with glow and a ground shadow. Code keeps timing, placement and layers only. Check art/raw/characters/*-fx-* and docs/PROP_ART.md for how painted effects were made before. Step 1: write the plan to claude/vfxpaint-plan.md and add the Art Library entries for 3 proof effects only (clobber impact, drench splash, the Porsche set piece), with a Tom card to press Generate and Approve. Do not convert the other 34 until Tom has judged the 3 in a real fight. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-vfxpaint-gen"
+   "after": "t-vfxpaint-gen",
+   "done": "2026-11-28"
   },
   {
    "id": "t-vfxpaint-gen",
@@ -12286,6 +12291,18 @@
    ],
    "cards": [
     "c-guideseed"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
+   "title": "Painted move effects: plan and 3 proof entries",
+   "first": "2026-11-28T22:22:53-08:00",
+   "last": "2026-11-28T22:31:51-08:00",
+   "tags": [
+    "vfxpaint1"
+   ],
+   "cards": [
+    "c-vfxpaint1"
    ]
   },
   {
@@ -12492,16 +12509,6 @@
     "c-guardfast",
     "c-runwarm",
     "c-idlewords"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
-   "title": "Painted move effects: plan and 3 proof entries",
-   "first": "2026-11-28T22:22:53-08:00",
-   "last": "2026-11-28T22:22:53-08:00",
-   "tags": [],
-   "cards": [
-    "c-vfxpaint1"
    ]
   },
   {
@@ -19691,8 +19698,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "71d67f428b8530c2e0395b7b1c5afeb9e5e881ff",
- "synced_at": "2026-11-29T06:28:59+00:00",
+ "synced": "a54b75cee88b83e370386accf2c7d46e40f7816d",
+ "synced_at": "2026-11-29T06:32:45+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
