@@ -5844,8 +5844,8 @@
    "note": "",
    "cap": 1,
    "at": "2026-11-29T00:08:54Z",
-   "state": "checking",
-   "since": "2026-11-29T00:10:58Z",
+   "state": "done",
+   "since": "2026-11-29T00:15:18Z",
    "run": 46204922197,
    "fal": {
     "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -5858,7 +5858,27 @@
    "cost": 0.5,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/move-lounge-pass-flex/t7.js",
+    "img": "takes/move-lounge-pass-flex/t7.webp",
+    "frames": 49,
+    "kb": 982,
+    "words": "0 to 144 step 3, impact 93",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "edge: 8 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)"
+     ],
+     "faults": [
+      "edge"
+     ],
+     "vision_ran": true,
+     "spent": 0.0077,
+     "error": null,
+     "words": "The clip gate flags this take: edge: 8 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)."
+    },
+    "n": 7
+   },
    "use": null,
    "left": false,
    "dry": false,
