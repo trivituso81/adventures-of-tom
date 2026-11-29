@@ -11844,7 +11844,7 @@
    "id": "c-trimall",
    "tag": "trimall2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Body videos start at their first movement",
@@ -11874,8 +11874,13 @@
     {
      "d": "2026-11-28",
      "t": "Build trimall1 went out with a merge conflict marker in data/moves/body-grace-victory.json (Tom had finished that clip at 21:35); fixed in trimall2 by keeping Tom's version."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as trimall2: the other body videos start at their first movement"
     }
-   ]
+   ],
+   "done": "2026-11-28"
   },
   {
    "id": "t-trimallplay",
@@ -12012,6 +12017,29 @@
      "t": "New card from c-idlereplay (build idlereplay1), waits on t-idlereplay."
     }
    ]
+  },
+  {
+   "id": "b-trimall1",
+   "tag": "trimall1",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-11-28",
+   "theme": "Game Shell",
+   "title": "the other body videos start at their first movement (broken, see trimall2)",
+   "next": "Done: the other body videos start at their first movement (broken, see trimall2)",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGhnDyLTZhbgvd6pud",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as trimall1. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-11-28",
+   "changed": "2026-11-28"
   }
  ],
  "sessions": [
@@ -12049,6 +12077,23 @@
    ],
    "cards": [
     "c-guideseed"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGhnDyLTZhbgvd6pud",
+   "title": "Tom idle: a start picture the video breathes from",
+   "first": "2026-11-28T17:33:54-08:00",
+   "last": "2026-11-28T22:03:53-08:00",
+   "tags": [
+    "idlestart1",
+    "hittrim1",
+    "trimall1",
+    "trimall2"
+   ],
+   "cards": [
+    "c-idlestart",
+    "c-hittrim",
+    "c-trimall"
    ]
   },
   {
@@ -12264,22 +12309,6 @@
     "c-hitmark",
     "c-guardfast",
     "c-runwarm"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGhnDyLTZhbgvd6pud",
-   "title": "Tom idle: a start picture the video breathes from",
-   "first": "2026-11-28T17:33:54-08:00",
-   "last": "2026-11-28T21:42:34-08:00",
-   "tags": [
-    "idlestart1",
-    "hittrim1",
-    "trimall1"
-   ],
-   "cards": [
-    "c-idlestart",
-    "c-hittrim",
-    "c-trimall"
    ]
   },
   {
@@ -19430,8 +19459,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "03663b506ccb09c527c9ecae5a6e71065deb5683",
- "synced_at": "2026-11-29T05:57:49+00:00",
+ "synced": "fdebc444e13a37ea757563ace27a7ce0a090c51b",
+ "synced_at": "2026-11-29T06:04:37+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
