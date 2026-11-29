@@ -11704,6 +11704,35 @@
      "t": "Started. Tom: \"The animation is happening at the wrong time\" (every hit, too late)."
     }
    ]
+  },
+  {
+   "id": "c-idlereplay",
+   "tag": "idlereplay1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Tom idle: exact replay of the approved rev 1 request",
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "next": "Set up one exact replay of job tom-idle rev 1 (wan-gen run 44854331690) through the wan-gen job path, prove it field for field from a dry run, give Tom one card to make it ($0.50), then measure it.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Sets up one exact replay of the approved Tom idle request on the wan-gen path.",
+    "before": [
+     "Nothing."
+    ],
+    "model": "Claude Opus 5.5 (row C: work out an exact replay and prove it)",
+    "effort": "medium (one job, the log is the spec)",
+    "text": "Started from Tom's chat on 2026-11-28 21:19. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Tom (21:19): \"Set up ONE exact replay of the rev 1 request through the wan-gen job path, not the Battle Guide ... Prove from a dry run that the request matches that log field for field before anything is paid.\""
+    }
+   ]
   }
  ],
  "sessions": [
