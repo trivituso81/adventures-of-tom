@@ -46,7 +46,7 @@ header a.hb,header button.hb{flex:none;display:flex;align-items:center;justify-c
 body.qgrey .qline,body.qgrey .qpic{opacity:.5}
 .qpic{display:flex;gap:12px;align-items:flex-start;margin:8px 0}.qpic img,.qpic .ph{flex:none;width:64px;height:64px;border-radius:12px;object-fit:cover;object-position:top;background:var(--well);display:flex;align-items:center;justify-content:center;font-weight:800}
 .qpb{flex:1 1 auto;min-width:0}.qtop{margin:12px 0}
-.qconf{margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--well)}.qconf p{margin:0 0 6px;font-size:14px}.qpic .qprev{width:auto;max-width:100%;height:auto;max-height:min(220px,38vh);object-fit:contain;border-radius:10px;margin:0 0 8px}.qall{margin:8px 0}
+.qconf{margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--well)}.qconf p{margin:0 0 6px;font-size:14px}.qpic .qprev{width:auto;max-width:100%;height:auto;max-height:min(220px,38vh);object-fit:contain;border-radius:10px;margin:0 0 8px}.qall{margin:8px 0}.qvup{margin:8px 0}.qvup .hint{margin:6px 0 0}.qvprev{display:block;width:auto;max-width:100%;max-height:min(240px,40vh);border-radius:10px;margin:0 0 8px;background:#f0f}.qflip{display:block;margin:0 0 8px;font-size:14px}.qflip input{width:auto;margin-right:6px}
 .qact .qname{background:none;color:var(--text);padding:0;min-height:36px;font-weight:800;text-align:left;font-size:15px}
 #tabs{flex:none;display:flex;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--well);border-top:1px solid var(--line);order:9}
 #tabs button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;min-height:50px;background:none;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.02em;border-radius:10px}
@@ -370,7 +370,7 @@ button[data-working]::after{content:"";display:inline-block;width:11px;height:11
  <a class="hb" href="battle-lab.html" title="Open the Battle Lab">Lab</a>
  <a class="hb" href="admin.html" title="Back to Admin">Admin</a>
 </header>
-<button type="button" id="actbar" hidden></button><div id="qbar" hidden></div><input type="file" id="upfile" accept="image/png,image/jpeg,image/webp" hidden>
+<button type="button" id="actbar" hidden></button><div id="qbar" hidden></div><input type="file" id="upfile" accept="image/png,image/jpeg,image/webp" hidden><input type="file" id="upvidfile" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm" hidden>
 <div id="searchbar" hidden><input type="search" id="q" placeholder="Search moves, monsters, statuses, rules" autocomplete="off"><div id="sflt"><button type="button" class="chip" data-sf="all" aria-pressed="true">All</button><button type="button" class="chip" data-sf="plan" aria-pressed="false">Planned</button></div></div>
 <nav id="tabs" role="tablist"></nav>
 <div id="panes"><div id="list"><div id="boot">Loading the game's battle data...</div></div><div id="detail"></div></div>
@@ -932,6 +932,7 @@ const QB='guideq',QF='queue.json';
 const QS={doc:null,etag:'',fails:0,grey:false,busy:false,timer:0,poke:0,pokeApply:0};
 const QERR={},QBUSY={},LMEM={},PICURL={};   // QERR: the words under a button that failed; LMEM: a take with no row that was kept (memory only)
 const UP={pend:{},back:{},who:'',key:''},ALLC={};   // UP: a picture chosen to upload and waiting for Use it, and a Go back to a generated picture waiting for its confirm; ALLC: a Make all waiting for its confirm
+const VUP={pend:{},aid:'',key:''},VUP_MAX=40*1024*1024,W_VUP1='That file is not a video. Send an MP4, MOV or WebM.',W_VUP2='That video is over 40 MB.',W_VUP3='That video is longer than 12 seconds. Cut it to the move itself.',W_VUP4='That video is too small. It needs to be at least 360 pixels tall.',W_VUP5='That video is shorter than half a second.';   // guidevup1: a video Tom made himself, waiting for Use it
 const W_UP1='That file is not a picture.',W_UP2='That picture is too small. It needs to be at least 600 pixels tall.',W_UP3='That file is over 8 MB.',UP_MAX=8*1024*1024;
 const W_X1='Could not send. Nothing was made. Tap again.';
 const W_X2='This browser is not signed in to GitHub. Open the Board, tap the three dots, paste the token, then come back.';
@@ -983,21 +984,22 @@ function qPicSrc(who){   // the start picture to show: the file on main, or the 
 // ---- the status line of plan section 5.1, word for word ----
 function qAhead(it){return qItems().filter(x=>x.state==='queued'&&x.lane===it.lane&&(String(x.at)+x.id)<(String(it.at)+it.id)).length;}
 function qLine(it,ctx){   // ctx: sheet (all the buttons), list or act (a decision opens the sheet)
-  const pic=isPic(it),up=it.kind==='upload',U=it.use||null,an=ANIM_BY[it.anim],price=pic?0.15:((an&&vidPrice(an,G(an)))||0.5);
+  const pic=isPic(it),up=it.kind==='upload',own=it.kind==='video'&&it.route==='own',U=it.use||null,an=ANIM_BY[it.anim],price=pic?0.15:own?0:((an&&vidPrice(an,G(an)))||0.5);
   const o={t:'',since:'',cls:'wait',btns:[]},mk=(a,l)=>({a,l});
   if(it.state==='queued'){
     const worker=qItems().some(x=>x.lane===it.lane&&(x.state==='making'||x.state==='checking')),ahead=qAhead(it);
     o.t=Date.now()-tms(it.since)>90000&&!worker?'Queued. GitHub is slow to start. It will start by itself.':ahead?'Queued. '+ahead+' ahead of it.':'Queued. Starts in under a minute.';
     o.btns=[mk('cancel','Cancel (free)')];
-  }else if(it.state==='making'){o.t=up?'Checking your picture. About 30 seconds. ':pic?'Making the picture. About 1 minute. ':'Making the video. About 2 minutes. ';o.since=it.since;}
-  else if(it.state==='checking'){o.t=up?'Checking your picture. About 30 seconds. ':pic?'Made. Checking it. About 1 minute. ':'Made. Checking it. About 4 minutes. ';o.since=it.since;}
+  }else if(it.state==='making'){o.t=up?'Checking your picture. About 30 seconds. ':own?'Checking your video. About 3 minutes. ':pic?'Making the picture. About 1 minute. ':'Making the video. About 2 minutes. ';o.since=it.since;}
+  else if(it.state==='checking'){o.t=up?'Checking your picture. About 30 seconds. ':own?'Checking your video. About 3 minutes. ':pic?'Made. Checking it. About 1 minute. ':'Made. Checking it. About 4 minutes. ';o.since=it.since;}
   else if(it.state==='cancelled'){o.t='Cancelled. Nothing was spent.';}
   else if(it.state==='failed'){
     o.cls='bad';o.t='Failed: '+[it.why,it.do].filter(Boolean).join(' ');const d=String(it.do||'');
-    if(/try again/i.test(d))o.btns=[mk('retry','Try again'+(it.fal?' (free)':' ('+money(price)+')'))];
+    if(/try again/i.test(d))o.btns=[mk('retry','Try again'+(it.fal||own?' (free)':' ('+money(price)+')'))];
     else if(/go back to a generated picture/i.test(d))o.btns=[mk('goback','Go back to a generated picture')];
     else if(/make another|make the start picture/i.test(d)&&!up)o.btns=[mk(pic?'picagain':'again','Make another ('+money(price)+')')];
-    if(pic&&!o.btns.some(b=>b.a==='upload'||b.a==='goback')&&!(up&&o.btns.length))o.btns.push(mk('upload','Upload my own'));   // guideflow6: an upload that failed says what to fix and offers Upload my own; a picture that failed offers it beside Make another
+    if(pic&&!o.btns.some(b=>b.a==='upload'||b.a==='goback')&&!(up&&o.btns.length))o.btns.push(mk('upload','Upload my own'));
+    if(own)o.btns=o.btns.filter(b=>b.a==='retry').concat([mk('vupload','Upload my own video')]);   // guidevup1: a failed upload says what to fix and offers the picker again   // guideflow6: an upload that failed says what to fix and offers Upload my own; a picture that failed offers it beside Make another
   }else if(it.state==='done'){
     if(pic){
       o.cls='good';
@@ -1006,16 +1008,18 @@ function qLine(it,ctx){   // ctx: sheet (all the buttons), list or act (a decisi
     }else if(qUseNow(it)){o.t='Putting it in the game. About 4 minutes. ';o.since=U.since||U.at;}
     else if(U&&U.state==='live'){o.cls='good';o.t='In the game (build '+(U.build||'')+'). Close and reopen the game to see it.';}
     else if(U&&U.state==='failed'){o.cls='bad';o.t='Not in the game: '+(U.why||'')+' Tap Use this one again.';o.btns=[mk('use','Use this one')];}
+    else if(own){o.cls='good';o.t='Your video is checked and cut. Watch it here.';o.btns=[mk('use','Use this one'),mk('vupload','Upload a different one'),mk('left','Keep the old one')];}
     else{o.cls='good';o.t='Ready. Watch it here.';o.btns=[mk('use','Use this one'),mk('again','Make another ('+money(price)+')'),mk('left','Keep the old one')];}
   }
   // guideclear1: the second line says when it was asked for or made and what it cost, so a wait is never mistaken for nothing happening and an old take never for a new one
   const asked=whenWords(it.at),tk=!pic&&(((it.result||{}).n)||it.take)?'Take '+(((it.result||{}).n)||it.take):'';
   if(it.state==='queued')o.when=asked?'Asked '+asked+'. Nothing is charged until it starts.':'';
-  else if(it.state==='making'||it.state==='checking')o.when=up?'':[tk?tk+'.':'',asked?'Asked '+asked+'.':'',money(it.cost||price)+', charged once.',pic?'':'Usually ready 6 to 8 minutes after the tap. Nothing more to tap.'].filter(Boolean).join(' ');
+  else if(it.state==='making'||it.state==='checking')o.when=up?'':own?[tk?tk+'.':'','Your upload. Free.'].filter(Boolean).join(' '):[tk?tk+'.':'',asked?'Asked '+asked+'.':'',money(it.cost||price)+', charged once.',pic?'':'Usually ready 6 to 8 minutes after the tap. Nothing more to tap.'].filter(Boolean).join(' ');
   else if(it.state==='failed')o.when=asked?'Asked '+asked+'.':'';
-  else if(it.state==='done'&&madeWords(it.since))o.when=up?'Checked '+madeWords(it.since)+'.':(tk?tk+', made ':'Made ')+madeWords(it.since)+'.'+(pic||!it.cost?'':' '+money(it.cost)+'.');
+  else if(it.state==='done'&&madeWords(it.since))o.when=up?'Checked '+madeWords(it.since)+'.':own?(tk?tk+', your upload, checked ':'Checked ')+madeWords(it.since)+'. Free.':(tk?tk+', made ':'Made ')+madeWords(it.since)+'.'+(pic||!it.cost?'':' '+money(it.cost)+'.');
   if(ctx!=='sheet'&&o.btns.some(b=>b.a==='use'))o.btns=[mk('open','Open it')];
-  if(ctx==='act')o.btns=o.btns.filter(b=>b.a!=='upload'&&b.a!=='goback');   // picking a file and its confirm are on the person's screen
+  if(ctx==='act')o.btns=o.btns.filter(b=>b.a!=='upload'&&b.a!=='goback');
+  if(ctx!=='sheet')o.btns=o.btns.filter(b=>b.a!=='vupload');   // picking a video and its confirm are on the animation's own page   // picking a file and its confirm are on the person's screen
   return o;
 }
 function qLineHtml(it,ctx,key){
@@ -1063,7 +1067,70 @@ function qSheetHtml(a,g){   // inside an animation's sheet: the status line and 
     else{if(cur)h+=qLineHtml(cur,'sheet',key);h+=qMakeBtn(a,g,cur);}
     h+=qErrHtml(key);
   }
-  return h;
+  if(g.route!=='wan'&&!g.canMake&&cur&&cur.route==='own')h+=qLineHtml(cur,'sheet',key)+qErrHtml(key);   // a monster with no recipe shows its upload's line too
+  return h+qVupHtml(a,cur);
+}
+// ---- guidevup1: Upload my own video. The file goes to branch guidegen, then ONE video row (route own, replay = the file): the worker checks it for free
+// and makes it a take like a generated one, Use this one puts it in the game, and the Move Workbench trims and times it like any body video ----
+function qVupHtml(a,cur){
+  if(!QS.doc)return '';
+  const P=VUP.pend[a.id],key='vup:'+a.id;
+  if(P)return '<div class="qvup" data-qvup="'+esc(a.id)+'">'+qVupConfirm(a,P)+qErrHtml(key)+'</div>';
+  const going=cur&&(cur.state==='queued'||cur.state==='making'||cur.state==='checking'||qUseNow(cur));
+  if(going||(cur&&cur.route==='own'&&cur.state!=='cancelled'&&!(cur.state==='done'&&cur.use&&cur.use.state==='live')))return qErrHtml(key);   // its own line has the buttons while it is going, ready or failed
+  return '<div class="qvup" data-qvup="'+esc(a.id)+'"><span class="qbtns"><button type="button" data-qa="vupload" data-qid="'+esc(a.id)+'" data-qkey="'+esc(key)+'">Upload my own video</button></span><p class="hint">Free. A video you made yourself: the person on flat magenta (or a see-through background), up to 12 seconds and 40 MB. It is checked and cut like a made take, then you choose Use this one.</p>'+qErrHtml(key)+'</div>';
+}
+function qVupConfirm(a,P){
+  if(P.busy)return '<div class="qconf"><p class="hint">Sending your video... A big file can take a minute.</p></div>';
+  return '<div class="qconf"><video class="qprev qvprev" src="'+esc(P.url)+'" muted autoplay loop playsinline'+(P.flip?' style="transform:scaleX(-1)"':'')+'></video>'
+   +(P.noPreview?'<p class="hint">This browser cannot play this file, so there is no preview here. GitHub can still check it.</p>':'')
+   +'<p>Use this video as take '+P.n+' of '+esc(a.name)+'? It is checked for free, then shows under Takes like a made take. Nothing changes in the game until you tap Use this one.'+(P.dur?' ('+P.dur.toFixed(1)+' seconds)':'')+'</p>'
+   +'<label class="qflip"><input type="checkbox" data-qa="vupflip" data-qid="'+esc(a.id)+'"'+(P.flip?' checked':'')+'> Flip it (mirror), so the person faces the same way as in the other videos</label>'
+   +'<span class="qbtns"><button type="button" class="gold" data-qa="vupuse" data-qid="'+esc(a.id)+'" data-qkey="vup:'+esc(a.id)+'">Use it</button><button type="button" data-qa="vupno" data-qid="'+esc(a.id)+'">Cancel</button></span></div>';
+}
+function qVupPick(aid){VUP.aid=aid;VUP.key='vup:'+aid;const f=$('upvidfile');f.value='';f.click();}
+async function qVupChosen(file){   // the instant refusals are made here, free: not a video, over 40 MB, over 12 seconds, under half a second, under 360 pixels tall
+  const aid=VUP.aid,key=VUP.key||'vup:'+aid,a=ANIM_BY[aid];if(!file||!a)return;
+  const ext=((file.name.match(/\.([a-z0-9]+)$/i)||[])[1]||'').toLowerCase(),okExt=['mp4','mov','m4v','webm'];
+  if(!/^video\//.test(file.type||'')&&okExt.indexOf(ext)<0){qErr(key,W_VUP1);return;}
+  if(file.size>VUP_MAX){qErr(key,W_VUP2);return;}
+  const url=URL.createObjectURL(file);let m=null;
+  try{m=await new Promise((ok,no)=>{const v=document.createElement('video');v.muted=true;v.preload='metadata';const t=setTimeout(()=>no(new Error('slow')),15000);v.onloadedmetadata=()=>{clearTimeout(t);ok({dur:v.duration,h:v.videoHeight});};v.onerror=()=>{clearTimeout(t);no(new Error('bad'));};v.src=url;});}catch(e){m=null;}
+  if(m){
+    if(isFinite(m.dur)&&m.dur>12.05){URL.revokeObjectURL(url);qErr(key,W_VUP3);return;}
+    if(isFinite(m.dur)&&m.dur<0.5){URL.revokeObjectURL(url);qErr(key,W_VUP5);return;}
+    if(m.h&&m.h<360){URL.revokeObjectURL(url);qErr(key,W_VUP4);return;}
+  }
+  const old=VUP.pend[aid];if(old)URL.revokeObjectURL(old.url);
+  await loadTakes();
+  VUP.pend[aid]={file,url,ext:okExt.indexOf(ext)>=0?ext:(/webm/.test(file.type)?'webm':/quicktime/.test(file.type)?'mov':'mp4'),n:nextTake(a),dur:m&&isFinite(m.dur)?m.dur:0,noPreview:!m,flip:false,busy:false};
+  delete QERR[key];qPaint();
+  requestAnimationFrame(()=>{const c=document.querySelector('#detail [data-qvup] .qconf, #sheet [data-qvup] .qconf');if(c)c.scrollIntoView({block:'nearest'});});
+}
+async function qVupUse(aid){   // Use it: the bytes go to branch guidegen first (a row never points at a missing file), then one video row, then the poke
+  const P=VUP.pend[aid],a=ANIM_BY[aid],key='vup:'+aid;if(!P||!a||P.busy||QBUSY['vup:'+aid])return;QBUSY['vup:'+aid]=1;
+  try{
+    const tok=lsGet(TOKEN);if(!tok&&!Q.get('gh')){qErr(key,W_X2);return;}
+    P.busy=true;qPaint();
+    await loadTakes();const g=G(a)||{},slug=(g.slug||slugOf(a.id)).replace(/[^A-Za-z0-9_-]/g,'-'),n=Math.max(P.n,nextTake(a)),secs=Math.floor(Date.now()/1000);
+    const path='uploads/vid-'+slug+'-t'+n+'-'+secs+'.'+P.ext,u=new Uint8Array(await P.file.arrayBuffer());let b='';
+    for(let i=0;i<u.length;i+=0x8000)b+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));
+    const w=await fetch(GH()+'/repos/'+REPO+'/contents/'+path,{method:'PUT',headers:{Authorization:'Bearer '+(tok||'test'),Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({message:'guide: upload video '+slug+' [skip ci]',content:btoa(b),branch:'guidegen'})});
+    if(!w.ok)throw new Error('GitHub '+w.status);
+    const id='v-'+slug+'-t'+n;
+    await qAdd([{id,kind:'video',lane:'vid',route:'own',anim:a.id,who:a.owner,take:n,replay:path,flip:!!P.flip,note:'Your own video',cap:0}],'guide: add '+id);
+    URL.revokeObjectURL(P.url);delete VUP.pend[aid];qPoke();
+  }catch(e){P.busy=false;if(!(e instanceof QRefused))qErr(key,W_X1);else{qErr(key,'That take number was just used. Tap Use it again.');P.n=0;qRead();}}
+  finally{QBUSY['vup:'+aid]=0;qPaint();}
+}
+async function qVupRetry(it,key){   // a failed upload whose file is on the branch: check the same file again as the next take, free
+  const a=ANIM_BY[it.anim];if(!a||QBUSY['vup:'+a.id])return;QBUSY['vup:'+a.id]=1;
+  try{
+    if(!(lsGet(TOKEN)||Q.get('gh'))){qErr(key,W_X2);return;}
+    await loadTakes();const g=G(a)||{},slug=(g.slug||slugOf(a.id)).replace(/[^A-Za-z0-9_-]/g,'-'),n=nextTake(a),id='v-'+slug+'-t'+n;
+    await qAdd([{id,kind:'video',lane:'vid',route:'own',anim:a.id,who:a.owner,take:n,replay:it.replay,flip:!!it.flip,note:'Your own video',cap:0}],'guide: add '+id);qPoke();
+  }catch(e){if(!(e instanceof QRefused))qErr(key,W_X1);else qRead();}
+  finally{QBUSY['vup:'+a.id]=0;}
 }
 function qBarText(){
   let m=0,q=0,r=0;const cut=Date.now()-86400000;
@@ -1120,6 +1187,7 @@ function qSchedule(){
 }
 function qStart(){
   $('upfile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';qUpChosen(f);});
+  $('upvidfile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';qVupChosen(f);});
   qRead().then(qSchedule);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){clearTimeout(QS.timer);qRead().then(qSchedule);}});
   setInterval(()=>{qClocks();if(QS.doc){qPaint();qRepoke();}},1000);
@@ -1266,6 +1334,10 @@ function qAct(t){
   if(a==='pic'){qMakePicture(id,null,key);return;}
   if(a==='upload'){const r=((QS.doc||{}).items||{})[id];qUpPick(r?r.who:id,key);return;}
   if(a==='upuse'){qUpUse(id,key);return;}
+  if(a==='vupload'){const r=((QS.doc||{}).items||{})[id];qVupPick(r?r.anim:id);return;}
+  if(a==='vupuse'){qVupUse(id);return;}
+  if(a==='vupno'){const P=VUP.pend[id];if(P&&!P.busy){URL.revokeObjectURL(P.url);delete VUP.pend[id];qPaint();}return;}
+  if(a==='vupflip'){const P=VUP.pend[id];if(P&&!P.busy){P.flip=!!t.checked;const v=document.querySelector('[data-qvup="'+CSS.escape(id)+'"] video');if(v)v.style.transform=P.flip?'scaleX(-1)':'';}return;}
   if(a==='upno'){const P=UP.pend[id];if(P&&!P.busy){URL.revokeObjectURL(P.url);delete UP.pend[id];qPaint();}return;}
   if(a==='goback'){const r=((QS.doc||{}).items||{})[id];const w=r?r.who:id;UP.back[w]=true;delete QERR['pic:'+w];qPaint();return;}
   if(a==='gobackno'){delete UP.back[id];qPaint();return;}
@@ -1277,13 +1349,13 @@ function qAct(t){
   if(a==='cancel')qCancel(it,key);
   else if(a==='again')qMakeVideo(ANIM_BY[it.anim],null,key);
   else if(a==='picagain')qMakePicture(it.who,null,key);
-  else if(a==='retry'){if(it.kind==='video')qMakeVideo(ANIM_BY[it.anim],it,key);else if(it.kind==='upload')qUpRetry(it,key);else qMakePicture(it.who,it,key);}
+  else if(a==='retry'){if(it.kind==='video'&&it.route==='own')qVupRetry(it,key);else if(it.kind==='video')qMakeVideo(ANIM_BY[it.anim],it,key);else if(it.kind==='upload')qUpRetry(it,key);else qMakePicture(it.who,it,key);}
   else if(a==='use')askUse(it,t);
   else if(a==='left')keepOld();
   else if(a==='open'){if($('sheet').dataset.mode==='act')closeSheet();if(isPic(it))go('anims',it.who);else openPlayer(it.anim);}
 }
 // ---- the take that belongs to the animation's newest row plays in its sheet as soon as the row is done ----
-const qTake=it=>{const r=it.result||{};return {n:r.n||it.take,js:r.js||'',img:r.img||'',frames:r.frames||0,kb:r.kb||0,words:r.words||'',gate:r.gate||null,cost:it.cost||0,note:it.note||'',prompt:it.prompt||'',status:'new',row:it.id,at:it.at||'',made:it.since||''};};
+const qTake=it=>{const r=it.result||{};return {own:it.route==='own',n:r.n||it.take,js:r.js||'',img:r.img||'',frames:r.frames||0,kb:r.kb||0,words:r.words||'',gate:r.gate||null,cost:it.cost||0,note:it.note||'',prompt:it.prompt||'',status:'new',row:it.id,at:it.at||'',made:it.since||''};};
 function qTakeSync(a){
   const el=$('gtake');if(!el)return;
   const rows=qVid(a.id).filter(i=>!goneCancel(i)),lr=rows[rows.length-1],A=takesOf(a);let key='',t=null,n=0;
@@ -1553,7 +1625,7 @@ async function showTake(a,t){
   if(t.status==='still'){el.innerHTML='<div class="take" id="gtakecard"><h3>Take '+t.n+' hardly moves</h3><p>'+esc(t.why)+' It cost '+money(t.cost)+'. Change the prompt (write what to add above, then Update the prompt) and try again.</p></div>';return;}
   const hold=t.gate&&t.gate.hold;
   const tw=takeWhen(t);   // guideclear1: which take this is and when, over the picture
-  let h='<div class="take" id="gtakecard"><h3>Take '+t.n+' ('+money(t.cost)+')</h3>'+(tw?'<p class="twhen" id="gtwhen">'+esc(tw)+'</p>':'')+'<div class="cmp"><div><div class="lab">'+(a.clip?'Now in the game':'Now: standard motion')+'</div><div class="box"><canvas id="cvc" width="2" height="2"></canvas></div></div><div><div class="lab" id="gnewlab">New take '+t.n+'</div><div class="box" id="gnewbox"><canvas id="cvn" width="2" height="2"></canvas><div class="tload" id="gtload">Loading take '+t.n+'...</div></div></div></div>'
+  let h='<div class="take" id="gtakecard"><h3>Take '+t.n+' ('+(t.own||t.route==='own'?'your upload, free':money(t.cost))+')</h3>'+(tw?'<p class="twhen" id="gtwhen">'+esc(tw)+'</p>':'')+'<div class="cmp"><div><div class="lab">'+(a.clip?'Now in the game':'Now: standard motion')+'</div><div class="box"><canvas id="cvc" width="2" height="2"></canvas></div></div><div><div class="lab" id="gnewlab">New take '+t.n+'</div><div class="box" id="gnewbox"><canvas id="cvn" width="2" height="2"></canvas><div class="tload" id="gtload">Loading take '+t.n+'...</div></div></div></div>'
     +'<p class="gate'+(hold?' hold':'')+'" id="ggate">'+esc((t.gate&&t.gate.words)||'The clip gate did not run on this take.')+'</p>'
     +'<p class="hint">'+t.frames+' pictures, '+t.kb+' KB, cut as '+esc(t.words)+'. This is exactly how the game would play it.'+(t.note?' Made with your note: '+esc(t.note):'')+'</p>'
     +(t.row?'':'<div class="row3"><button type="button" class="gold" id="guse">Use this one</button><button type="button" id="gtry">Try again with a note</button><button type="button" id="gold">Keep the old one</button></div>')+'<div id="guseconf"></div></div>';
@@ -3276,6 +3348,7 @@ function renderSearch(q){
 function doSearch(){const q=$('q').value.trim();if(q.length>1||sFilter==='plan')renderSearch(q);else renderList();}
 
 // ---------- taps ----------
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.qa==='vupflip')qAct(t);});   // guidevup1: Flip it is a tick box, not a button
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,a');if(!t)return;
   if(t.id==='gnotest'){sendNotifyTest();return;}

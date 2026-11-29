@@ -118,6 +118,96 @@ def own_active(doc, who):
     return max(done, key=lambda i: (i.get('since') or '', i['id'])).get('kind') == 'upload'
 
 
+# ---- guidevup1: a video Tom uploaded ----
+VID_MAX_SEC = 12.0             # the page refuses longer files too; a battle move is 1 to 6 seconds
+VID_MIN_SEC = 0.5
+VID_MAX_H = 1280               # the tall Wan frame; a taller video is scaled down (the game cuts it to figRows anyway)
+VID_MAX_FPS = 30
+VID_MIN_TALL = 0.45            # looser than a start picture's 0.60: a wide (square) move frame leaves room for a reaching arm
+BAD_VIDEO = ('That file could not be read as a video.', 'Send an MP4, MOV or WebM, then tap Upload my own video.')
+VID_LONG = ('The video is longer than 12 seconds.', 'Cut it to the move itself, then tap Upload my own video.')
+VID_SHORT = ('The video is shorter than half a second.', 'Send the whole move, then tap Upload my own video.')
+VID_BG = ('The background is not one flat magenta.', 'Make the video on a plain magenta background (FF00FF), or send one with a see-through background, then tap Upload my own video.')
+VID_EDGE = ('In the first picture the figure touches the edge of the frame.', 'Start the video with a little empty space around the person, then tap Upload my own video.')
+VID_SMALL = ('The person is too small in the first picture.', 'Make the person fill more of the frame, then tap Upload my own video.')
+VID_NONE = ('No person was found on the background.', 'Check the video shows the person on magenta, then tap Upload my own video.')
+
+
+def probe_video(path):
+    """{w, h, fps, dur, alpha, vp9} of the first video stream, or None when it is not a video."""
+    import subprocess
+    try:
+        p = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=codec_name,pix_fmt,width,height,r_frame_rate,avg_frame_rate,duration:stream_tags=alpha_mode:format=duration',
+                            '-of', 'json', path], capture_output=True, text=True, timeout=60)
+        j = json.loads(p.stdout or '{}')
+    except Exception: return None
+    st = (j.get('streams') or [None])[0]
+    if not st or not st.get('width'): return None
+    def rate(r):
+        try: a, b = str(r).split('/'); return float(a) / float(b) if float(b) else 0.0
+        except Exception: return 0.0
+    fps = rate(st.get('avg_frame_rate')) or rate(st.get('r_frame_rate'))
+    try: dur = float(st.get('duration') or (j.get('format') or {}).get('duration') or 0)
+    except ValueError: dur = 0.0
+    pf = st.get('pix_fmt') or ''
+    alpha_tag = str((st.get('tags') or {}).get('alpha_mode') or (st.get('tags') or {}).get('ALPHA_MODE') or '') == '1'
+    return {'w': int(st['width']), 'h': int(st['height']), 'fps': fps, 'dur': dur, 'vp9': st.get('codec_name') == 'vp9', 'vp8': st.get('codec_name') == 'vp8',
+            'alpha': alpha_tag or bool(re.search(r'(^|[^a-z])(yuva|rgba|argb|bgra|abgr|gbrap|ya)', pf))}
+
+
+def prepare_video(src, out, flip=False):
+    """Writes `out`: H.264 MP4 on flat magenta, at most VID_MAX_FPS pictures a second and VID_MAX_H tall, even sides, flipped when asked, no sound.
+    An opaque video keeps its pixels (only re-encoded); see-through pixels are laid over FF00FF. Returns None, or (why, do) for Tom."""
+    import subprocess
+    m = probe_video(src)
+    if not m: return BAD_VIDEO
+    if m['dur'] and m['dur'] > VID_MAX_SEC + 0.05: return VID_LONG
+    if m['dur'] and m['dur'] < VID_MIN_SEC: return VID_SHORT
+    sc = min(1.0, VID_MAX_H / float(m['h']))
+    W = max(2, int(m['w'] * sc) // 2 * 2); H = max(2, int(m['h'] * sc) // 2 * 2)
+    fps = min(VID_MAX_FPS, round(m['fps'])) if m['fps'] else VID_MAX_FPS
+    chain = 'fps=%d,scale=%d:%d:flags=lanczos%s' % (fps, W, H, ',hflip' if flip else '')
+    dec = (['-c:v', 'libvpx-vp9'] if m['vp9'] else ['-c:v', 'libvpx'] if m['vp8'] else []) if m['alpha'] else []
+    if m['alpha']:
+        fc = 'color=c=0xFF00FF:s=%dx%d:r=%d[bg];[0:v]format=rgba,%s[f];[bg][f]overlay=shortest=1:format=auto,format=yuv420p[v]' % (W, H, fps, chain)
+    else:
+        fc = '[0:v]%s,format=yuv420p[v]' % chain
+    cmd = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y'] + dec + ['-i', src, '-filter_complex', fc, '-map', '[v]', '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-movflags', '+faststart', out]
+    try: r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+    except Exception: return BAD_VIDEO
+    if r.returncode or not os.path.exists(out) or not os.path.getsize(out): say('ffmpeg: ' + (r.stderr or '')[-300:]); return BAD_VIDEO
+    m2 = probe_video(out)
+    if not m2: return BAD_VIDEO
+    if m2['dur'] and m2['dur'] < VID_MIN_SEC: return VID_SHORT
+    return None
+
+
+def video_frame(path, t):
+    """One picture of the video at t seconds, as PNG bytes (or None)."""
+    import subprocess
+    try: r = subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-ss', '%.3f' % max(0.0, t), '-i', path, '-frames:v', '1', '-f', 'image2pipe', '-vcodec', 'png', '-'], capture_output=True, timeout=60)
+    except Exception: return None
+    return r.stdout or None
+
+
+def measure_video(path):
+    """The start picture's free checks (tools/art-library/startpic.py measure) on the first, middle and last pictures: every one on flat magenta with a
+    person on it; the first one with the whole person inside the frame and tall enough. (Reaching out of the frame later in the move is the clip gate's
+    business, as for a generated take.) Returns None or (why, do)."""
+    import startpic
+    m = probe_video(path) or {'dur': 0}
+    d = max(0.0, float(m.get('dur') or 0))
+    for k, t in enumerate((0.0, d / 2, max(0.0, d - 0.1))):
+        png = video_frame(path, t)
+        if not png: return BAD_VIDEO
+        r = startpic.measure(png); bad = {c['id'] for c in r['checks'] if not c['ok']}
+        if 'magenta' in bad: return VID_BG
+        if 'figure' in bad: return VID_NONE
+        if k == 0 and bad & {'flat', 'inside'}: return VID_EDGE
+        if k == 0 and r.get('bbox') and (r['bbox'][3] - r['bbox'][1]) < VID_MIN_TALL * r['size'][1]: return VID_SMALL
+    return None
+
+
 WIDE = {'fit': '1080x1080', 'aspect_ratio': '1:1', 'resolution': '1080p'}   # wideframe1: Wan 3.0 accepts 1:1; 1080p keeps the figure as sharp as the tall 720x1280 frame
 
 
@@ -361,6 +451,7 @@ class Worker:
         import wangen
         rid = re.sub(r'[^A-Za-z0-9_-]', '-', it['id'])
         route = it.get('route') or 'wan'
+        if route == 'own': return self.run_own_video(it)   # guidevup1: a video Tom made himself and uploaded
         if route not in ('wan', 'xai'): return self.fail_row(it, NOT_YET)
         if it.get('replay'):
             rel = it['replay']
@@ -414,6 +505,26 @@ class Worker:
         store.set_state(it['id'], 'checking', actor='worker', cost=round(spent, 4))
         with self.lock: self.spent['fal'] += spent
         self.finish_video(it, os.path.join(out, rep['file']), spent)
+
+    # ---- a video Tom made himself (guidevup1): measured checks only, nothing is paid ----
+    def run_own_video(self, it):
+        """The uploaded file (branch guidegen, uploads/vid-...) is made playable the way a Wan take is (H.264, at most 30 pictures a second and 1280 tall,
+        flipped when Tom ticked Flip it, a see-through background filled with flat magenta), its first, middle and last pictures are measured like an
+        uploaded start picture, and then it runs the very same take checks as a generated video (finish_video: marks, the clip gate's measured checks,
+        the preview). The take is free and says it was uploaded (route own)."""
+        rel = it.get('replay') or ''
+        if not re.match(r'^uploads/vid-[A-Za-z0-9_-]+\.(mp4|mov|webm|m4v)$', rel): return self.fail_row(it, BAD_VIDEO)
+        data = read_guidegen(rel)
+        if not data: return self.fail_row(it, ('Your video was not found on the server.', 'Tap Upload my own video again.'))
+        store.set_state(it['id'], 'checking', actor='worker', cost=0)
+        rid = re.sub(r'[^A-Za-z0-9_-]', '-', it['id'])
+        src = os.path.join(self.tmp, rid + '-upload' + os.path.splitext(rel)[1]); open(src, 'wb').write(data)
+        out = os.path.join(self.tmp, rid + '-own.mp4')
+        pair = prepare_video(src, out, flip=bool(it.get('flip')))
+        if pair: return self.fail_row(it, pair)
+        pair = measure_video(out)
+        if pair: return self.fail_row(it, pair)
+        self.finish_video(it, out, 0.0, route='own')
 
     # ---- a monster video (guideflow8, D17): the same row, states and checks as a family video; only the call that makes the video differs ----
     def run_xai(self, it):

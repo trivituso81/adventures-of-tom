@@ -83,7 +83,8 @@ def process(row, state, G, outdir, key=None, gate_fn=None, cap=0.08, use_gate=Tr
     A['takes'].append(take); A['takes'].sort(key=lambda t: t['n'])
     A['spent'] = round(sum(t['cost'] + (t['gate'] or {}).get('spent', 0.0) for t in A['takes']), 4)
     A['stop'], A['stopWhy'] = False, ''
-    for p, q in list(zip(A['takes'], A['takes'][1:]))[-1:]:   # the LAST two takes held with a fault in common (a take that passes clears it)
+    gen = [t for t in A['takes'] if t.get('route') != 'own']   # guidevup1: a video Tom uploaded says nothing about the prompt, so it never stops Make another
+    for p, q in list(zip(gen, gen[1:]))[-1:]:   # the LAST two takes held with a fault in common (a take that passes clears it)
         f = set((p['gate'] or {}).get('faults') or []) & set((q['gate'] or {}).get('faults') or [])
         if (p['gate'] or {}).get('hold') and (q['gate'] or {}).get('hold') and f:
             A['stop'], A['stopWhy'] = True, 'Takes %d and %d were held by the clip gate for the same fault (%s).' % (p['n'], q['n'], ', '.join(sorted(f)))

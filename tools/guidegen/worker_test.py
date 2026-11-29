@@ -555,4 +555,46 @@ try:
 finally: os.remove(_own)
 check('T11 a row with its own start picture that exists makes its video from it (one fal send, no standard picture needed)', fal.sent == 1 and r['state'] in ('done', 'checking', 'making') and r['startPic'] == 'art/clips/start/deedee-ownstart-test.png', (r.get('state'), r.get('why'), fal.sent))
 
+# guidevup1: a video Tom made himself (route own, replay = uploads/vid-...): made playable, measured for free, then the same take checks; never fal or xAI
+def own_video(path, bg=(255, 0, 255), alpha=False, edge=False, frames=120, size=(720, 1280), fps=24):
+    import math, subprocess, shutil, tempfile
+    d = tempfile.mkdtemp(); w, h = size
+    for i in range(frames):
+        im = Image.new('RGBA' if alpha else 'RGB', (w, h), (0, 0, 0, 0) if alpha else bg); g = ImageDraw.Draw(im)
+        ext = 0 if i < 20 or i >= 60 else int(300 * math.sin(math.pi * (i - 20) / 40)); x0 = 0 if edge else 290
+        g.ellipse((x0 + 10, 200, x0 + 130, 340), fill=(224, 172, 140)); g.rectangle((x0, 340, x0 + 140, 800), fill=(60, 90, 160))
+        g.rectangle((x0, 800, x0 + 65, 1100), fill=(40, 40, 60)); g.rectangle((x0 + 75, 800, x0 + 140, 1100), fill=(40, 40, 60)); g.rectangle((x0 + 140, 380, x0 + 150 + ext, 480 + ext // 3), fill=(224, 172, 140))
+        im.save('%s/%03d.png' % (d, i))
+    enc = ['-c:v', 'libvpx-vp9', '-pix_fmt', 'yuva420p', '-b:v', '2M'] if alpha else ['-c:v', 'libx264', '-pix_fmt', 'yuv420p']
+    r = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(fps), '-i', d + '/%03d.png'] + enc + [path], capture_output=True, text=True); assert r.returncode == 0, r.stderr
+    shutil.rmtree(d); return open(path, 'rb').read()
+OWN_MP4 = own_video(os.path.join(VT, 'own.mp4'), size=(720, 1280), fps=60)
+OWN_WEBM = own_video(os.path.join(VT, 'own.webm'), alpha=True)
+OWN_GREEN = own_video(os.path.join(VT, 'green.mp4'), bg=(0, 200, 0), frames=30)
+OWN_EDGE = own_video(os.path.join(VT, 'edge.mp4'), edge=True, frames=30)
+OWN_LONG = own_video(os.path.join(VT, 'long.mp4'), frames=27, size=(360, 640), fps=2)
+def orow(id, take, path, **k): return vrow(id, take=take, route='own', prompt='', replay=path, note='Your own video', cap=0, **k)
+vreset()
+for nm, data in (('own', OWN_MP4), ('webm', OWN_WEBM), ('green', OWN_GREEN), ('edge', OWN_EDGE), ('long', OWN_LONG)): gh.branches['guidegen']['uploads/vid-%s-%s.%s' % (SLUG, nm, 'webm' if nm == 'webm' else 'mp4')] = data
+S.add(orow('v-up-1', 61, 'uploads/vid-%s-own.mp4' % SLUG)); S.add(orow('v-up-2', 62, 'uploads/vid-%s-webm.webm' % SLUG)); S.add(orow('v-up-3', 63, 'uploads/vid-%s-green.mp4' % SLUG))
+S.add(orow('v-up-4', 64, 'uploads/vid-%s-edge.mp4' % SLUG)); S.add(orow('v-up-5', 65, 'uploads/vid-%s-long.mp4' % SLUG)); S.add(orow('v-up-6', 66, 'takes/stored/t1.mp4'))
+S.add(orow('v-up-7', 67, 'uploads/vid-%s-gone.mp4' % SLUG))
+xai = Xai(); NoCall.calls = 0; vworker(NoCall(), xai=xai).run(); D = doc()['items']
+check('T12 an uploaded MP4 on magenta becomes a free take: done, cost 0, its mp4 kept on guidegen, no fal and no xAI call', D['v-up-1']['state'] == 'done' and D['v-up-1']['cost'] == 0 and 'takes/%s/t61.mp4' % SLUG in gh.branches['guidegen'] and NoCall.calls == 0 and xai.sent == 0, (D['v-up-1'], NoCall.calls, xai.sent))
+TK = json.loads(gh.branches['guidegen'].get('takes.json', b'{}') or b'{}')
+t61 = next((t for t in ((TK.get('anims') or {}).get('body:tnb:idle') or {}).get('takes', []) if t['n'] == 61), {})
+check('T12 the take says it was uploaded (route own) and carries the marks the bake needs', t61.get('route') == 'own' and t61.get('marks') and t61.get('js'), t61)
+_kp = os.path.join(VT, 'kept61.mp4'); open(_kp, 'wb').write(gh.branches['guidegen']['takes/%s/t61.mp4' % SLUG]); _m = W.probe_video(_kp)
+check('T12 the kept video is H.264 at no more than 30 pictures a second (the upload was 60)', _m and _m['fps'] <= 30.01 and not _m['alpha'], _m)
+check('T12 a WebM with a see-through background is laid over flat magenta and passes', D['v-up-2']['state'] == 'done', D['v-up-2'])
+_kp2 = os.path.join(VT, 'kept62.mp4'); open(_kp2, 'wb').write(gh.branches['guidegen'].get('takes/%s/t62.mp4' % SLUG, b'')); _f = W.video_frame(_kp2, 0.1)
+check('T12 the WebM take\'s corner is magenta', bool(_f) and startpic.measure(_f)['checks'][0]['ok'], _f and startpic.measure(_f)['checks'][0])
+check('T12 a video on green fails with the magenta words and Upload my own video', D['v-up-3']['state'] == 'failed' and 'flat magenta' in D['v-up-3']['why'] and 'Upload my own video' in D['v-up-3']['do'], D['v-up-3'])
+check('T12 a person touching the edge in the first picture fails in plain words', D['v-up-4']['state'] == 'failed' and 'edge' in D['v-up-4']['why'], D['v-up-4'])
+check('T12 a video over 12 seconds fails in plain words', D['v-up-5']['state'] == 'failed' and '12 seconds' in D['v-up-5']['why'], D['v-up-5'])
+check('T12 an own row may only read a file under uploads/vid-', D['v-up-6']['state'] == 'failed' and 'could not be read as a video' in D['v-up-6']['why'], D['v-up-6'])
+check('T12 a missing upload fails with Upload my own video again', D['v-up-7']['state'] == 'failed' and 'not found' in D['v-up-7']['why'], D['v-up-7'])
+_fo = os.path.join(VT, 'flip.mp4'); W.prepare_video(os.path.join(VT, 'own.mp4'), _fo, flip=True); _b = startpic.measure(W.video_frame(_fo, 0))['bbox']; _a = startpic.measure(W.video_frame(_kp, 0))['bbox']
+check('T12 Flip it mirrors the video (the figure moves to the other side)', _a and _b and abs((_a[0] + _b[2]) - 720) < 12, (_a, _b))
+
 print('\nFAILS:', fails); sys.exit(1 if fails else 0)

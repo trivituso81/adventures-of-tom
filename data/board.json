@@ -11103,22 +11103,24 @@
   },
   {
    "id": "t-ownvideo-loungepass",
-   "title": "Make Lounge Pass Flex yourself and send it back",
+   "title": "Upload your Lounge Pass Flex video in the Battle Guide",
    "theme": "Battle Animations",
    "lane": "tom",
    "col": "up",
    "ask": "animations",
-   "fyi": false,
-   "next": "In your video tool, upload the start frame (tom-start-frame-1080x1080.png from the chat) as the first frame, paste lounge-pass-flex-prompt.txt, and use the settings given in the chat (Wan 3.0 image to video, 1:1, 1080p, 5 seconds, no audio, seed 81). Download the MP4 and attach it to a new chat opened with the prompt on card c-ownvideo-cut.",
-   "blocks": [
-    "c-ownvideo-cut"
-   ],
+   "fyi": true,
+   "next": "Make the video in your video tool as the earlier chat said (start frame tom-start-frame-1080x1080.png, lounge-pass-flex-prompt.txt, Wan 3.0 image to video, 1:1, 1080p, 5 seconds, no audio, seed 81) and download the MP4. Then open ADMIN > BATTLE GUIDE > Animations > Tom > Lounge Pass Flex. In Body video tap Upload my own video, choose the MP4, tap Use it. About 3 minutes later the line says Your video is checked and cut: watch the take, tap Use this one if you like it, then trim and time it on the same page and tap Finished. If it fails, the line says what to fix; tap Something is wrong here if the words do not help.",
+   "blocks": [],
    "created": "2026-11-29",
    "changed": "2026-11-29",
    "history": [
     {
      "d": "2026-11-29",
      "t": "Tom (09:37): \"I want to try generating an animation by myself and then give it back to you as a test.\" Added by this conversation."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Rewritten by c-guidevup: the video now goes straight into the Battle Guide with Upload my own video (no new chat needed); the checks run there for free. Card c-ownvideo-cut is retired."
     }
    ]
   },
@@ -11126,13 +11128,12 @@
    "id": "c-ownvideo-cut",
    "tag": "ownvideo1",
    "lane": "claude",
-   "col": "wait",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Put Tom's own Lounge Pass Flex video through the checks",
-   "next": "Waits on Tom card Make Lounge Pass Flex yourself and send it back. When the MP4 arrives: run the checks a Battle Guide take gets, report the numbers beside take 7, and cut it only if Tom says to use it.",
+   "next": "Retired: Upload my own video in the Battle Guide (build guidevup1) runs these checks on Tom's file by itself and shows the take beside the others.",
    "blocks": [],
-   "waiting_on": "tom",
    "after": "nothing for Tom: end",
    "created": "2026-11-29",
    "changed": "2026-11-29",
@@ -11154,8 +11155,13 @@
     {
      "d": "2026-11-29",
      "t": "New card from Tom (09:37)."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Retired by c-guidevup: the Battle Guide now takes Tom's own video and runs the take checks itself, so no session is needed for it."
     }
-   ]
+   ],
+   "done": "2026-11-29"
   },
   {
    "id": "c-guidevup",
@@ -11165,9 +11171,9 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Battle Guide: upload my own animation video",
-   "next": "Being built in the conversation Tom is in: Upload my own video on every animation's Body video section; the upload is checked for free, shows as a take, and Use this one puts it in the game so the Move Workbench can trim and time it.",
+   "next": "Shipped as build guidevup1: Upload my own video on every animation's Body video section. Tom tries it with his own Lounge Pass Flex video (card Upload your Lounge Pass Flex video).",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "t-ownvideo-loungepass",
    "created": "2026-11-29",
    "changed": "2026-11-29",
    "chat": {
@@ -11187,6 +11193,10 @@
     {
      "d": "2026-11-29",
      "t": "New card, being built in the conversation Tom is in (do not start another session for it). Tom (09:38): \"Design all necessary functionality for me to upload my own animation in the battle guide just like how I can upload my own images in the art library. After uploading I need a way to still put it through the animation configurator you built\""
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Built guidevup1: page (Upload my own video, refusals, confirm with Flip it, Use it), worker route own (made playable, magenta and edge checks, same take checks, free), use_take keeps own-<clip>-t<n>.mp4 with no Wan job or prompt change. Tests guidevup_test V1 to V7, worker_test T12, take_test T7. Not tried on GitHub with a real file yet."
     }
    ]
   },
@@ -11808,6 +11818,40 @@
     {
      "d": "2026-11-29",
      "t": "New card, being built in the conversation Tom is in. Tom (10:14): \"Make sure that any action in the battle guide battle animations that I submit to you generator GitHub etc has a queuing system so I can queue as many things as I want and then let them all process.\""
+    }
+   ]
+  },
+  {
+   "id": "c-bgtest-fix",
+   "tag": "bgtestfix1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Tools",
+   "night": true,
+   "auto": true,
+   "title": "Battle Guide test stops at its start",
+   "next": "tools/battle_guide_test.py stops at line 198: manifest_crosswalk has no MANIFESTS any more. Make the test read the manifests the way manifest_crosswalk.py now does, then run it to the end and fix what it finds.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-11-29",
+   "changed": "2026-11-29",
+   "chat": {
+    "url": "",
+    "opening": ""
+   },
+   "prompt": {
+    "what": "Gets the Battle Guide's main test running again.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: cause known, small fix, the test checks it)",
+    "effort": "medium (one known place to change)",
+    "text": "Read CLAUDE.md and card c-bgtest-fix in data/board.json. Your first push is the commit board: start c-bgtest-fix. tools/battle_guide_test.py stops at line 198 with AttributeError: module manifest_crosswalk has no attribute MANIFESTS (tools/guidegen/manifest_crosswalk.py changed in 30a25cf). Make the test read the manifests the way manifest_crosswalk.py does now, run python3 tools/battle_guide_test.py to the end and fix what it finds in the test (or the page, if the page is wrong). Battle Guide only: no full game test. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Found by c-guidevup while testing: the test could not run on main before that change."
     }
    ]
   }

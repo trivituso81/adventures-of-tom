@@ -105,7 +105,20 @@ def _use(req, state, root, G, tag):
     entry = RC.entry_for(dict(a, prompt=prompt), G, existing=existing, root=root); c = entry['clip']; notes = []
     clip_key = a.get('clip') or a['newClip']
     kind = c['kind']; marks = t['marks']
-    if a['route'] == 'wan':
+    own = t.get('route') == 'own'   # guidevup1: a video Tom made himself and uploaded: no Wan job, no Art Library version, no prompt is changed
+    if own:
+        base = 'art/raw/clips/own-%s-t%d' % (c['id'], int(req['take'])); rel = base + '.mp4'; k = 2
+        while os.path.exists(os.path.join(root, rel)): rel = '%s-%d.mp4' % (base, k); k += 1
+        stamp_for = lambda words: '%s (your upload, take %s; %s)' % (rel, req['take'], words)
+        rev_label = 'your upload, take %s' % req['take']; notes.append('your own video, saved as %s' % rel)
+        lib = [e for e in arts['entries'] if (e.get('clip') or {}).get('id') == c['id'] and e.get('status') == 'approved' and e.get('versions')]
+        if lib:   # an approved Art Library clip of the same id would be cut again from its own newest file by art-bake (stale_clips): the upload becomes its newest version
+            day, at = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d'), int(time.time() * 1000)
+            for e in lib: e['versions'].append({'n': len(e['versions']), 'file': rel, 'date': day, 'from': 'guide-own', 'at': at, 'marks': marks})
+            open(os.path.join(root, 'data', 'art-prompts.json'), 'w', encoding='utf-8').write(jdump(arts))
+            stamp_for = lambda words: rel + ' ' + json.dumps(marks, sort_keys=True)
+            notes.append('it is the newest version of Art Library entry %s' % ', '.join(e['id'] for e in lib))
+    elif a['route'] == 'wan':
         jf = os.path.join(root, 'tools', 'art-library', 'wangen-jobs.json'); raw = open(jf, encoding='utf-8').read(); jobs = json.loads(raw)
         job = a.get('job') or ('%s-%s' % (a['owner'], c['id'][len(a['owner']) + 1:] if c['id'].startswith(a['owner'] + '-') else c['id']))
         if job in jobs: rev = jobs[job]['rev'] + 1
@@ -149,8 +162,9 @@ def _use(req, state, root, G, tag):
         notes += wire_state(root, a['owner'], a['state'], clip_key, a.get('slug'))
     else:
         notes += wire_row(root, req['anim'], clip_key, a.get('slug'))
-    gp = jread(os.path.join(root, 'data', 'guide-prompts.json'), {'anims': {}}); gp.setdefault('anims', {})[req['anim']] = {'prompt': prompt, 'rev': (existing or {}).get('promptRev', 0) if a['route'] == 'xai' else rev, 'source': 'used'}
-    open(os.path.join(root, 'data', 'guide-prompts.json'), 'w', encoding='utf-8').write(jdump(gp))
+    if not own:   # an upload has no prompt of its own: the animation keeps the prompt it had
+        gp = jread(os.path.join(root, 'data', 'guide-prompts.json'), {'anims': {}}); gp.setdefault('anims', {})[req['anim']] = {'prompt': prompt, 'rev': (existing or {}).get('promptRev', 0) if a['route'] == 'xai' else rev, 'source': 'used'}
+        open(os.path.join(root, 'data', 'guide-prompts.json'), 'w', encoding='utf-8').write(jdump(gp))
     t['used'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())   # guidestatus1: the list stops showing Ready to review
     return {'anim': req['anim'], 'name': a['name'], 'owner': a['owner'], 'clip': clip_key, 'rev': rev_label, 'notes': notes, 'files': [rel], 'clip_id': c['id'],
             'clip_files': ['art/clips/%s.webp' % c['id'], 'data/clips/%s.js' % c['id']]}   # guideflow7: apply.py confirms these on main after the push

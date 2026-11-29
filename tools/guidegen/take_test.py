@@ -9,6 +9,7 @@ GENERATE THIS VIDEO and USE THIS ONE behind the Battle Guide, against stand-ins 
   T5 use_take in a copy of the repo: the clip is cut, the row or body state points at it, the painted state is purged, the job rev and prompt file, the Art Library entry,
      the script tag, guide-prompts.json, guide-anims.json rebuilt, CHANGES.md heading; a take that is not on the branch fails with words
 Prints FAILS: []."""
+import os as _o; _o.environ.setdefault('NOTIFY_OFF', '1')
 import base64, io, json, math, os, shutil, subprocess, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -217,6 +218,24 @@ class _S:
 f = falq.Fal.__new__(falq.Fal); f.s = _S(); f.hdr = {}; falq.POLL_S = 0
 f.wait({'status_url': 'x/status', 'response_url': 'x'}, seen.append)
 check('T6 the fal wait reports each status it is told', seen == ['IN_QUEUE', 'IN_PROGRESS', 'COMPLETED'], seen)
+
+# guidevup1: a take Tom uploaded (route own): no Wan job, no prompt change, saved as own-<clip>-t<n>; an approved Art Library clip of the same id gets it as its newest version
+for an, n in (('move:lounge_pass_flex', 31), ('act:skeeter:darting_bite', 32)):
+    MT.process(row(an, n, MOVING, route='own', prompt='', cost=0), state_json, G2, outdir, gate_fn=gate_ok, quiet=True)
+json.dump(state_json, open(os.path.join(outdir, 'takes.json'), 'w')); state_json['_dir'] = outdir
+jb0 = open(root + '/tools/art-library/wangen-jobs.json').read(); gp0 = open(root + '/data/guide-prompts.json').read() if os.path.exists(root + '/data/guide-prompts.json') else ''
+res = use('move:lounge_pass_flex', 31)
+check('T7 an uploaded take: the Wan job and the used prompts are not touched', open(root + '/tools/art-library/wangen-jobs.json').read() == jb0 and (open(root + '/data/guide-prompts.json').read() if os.path.exists(root + '/data/guide-prompts.json') else '') == gp0, res['notes'])
+check('T7 an uploaded take is kept as own-<clip>-t<n>.mp4 and cut with a stamp that says so', res['files'][0].endswith('own-tom-loungepass-t31.mp4') and os.path.exists(root + '/' + res['files'][0]) and 'your upload, take 31' in open(root + '/data/clips/tom-loungepass.js').read() and spec('move-lounge-pass-flex')['live']['body']['clip'] == 'tom_loungepass', res)
+res = use('act:skeeter:darting_bite', 32)
+sys.path.insert(0, root + '/tools/art-library')
+import importlib.util as _iu
+_sp = _iu.spec_from_file_location('art_bake_t', root + '/tools/art-library/art_bake.py'); AB = _iu.module_from_spec(_sp)
+try:
+    _sp.loader.exec_module(AB); AB.ROOT = root
+    ents = json.load(open(root + '/data/art-prompts.json'))['entries']; e = next(x for x in ents if (x.get('clip') or {}).get('id') == 'skeeter-bite')
+    check('T7 an upload of a monster clip with an approved Art Library entry becomes its newest version, so art-bake never cuts the old one back', e['versions'][-1]['from'] == 'guide-own' and e['versions'][-1]['file'] == res['files'][0] and e['id'] not in AB.stale_clips(ents), (e['versions'][-1], res['notes']))
+except Exception as x: check('T7 the monster upload and art-bake agree', False, repr(x))
 
 shutil.rmtree(TMP, ignore_errors=True)
 print('FAILS:', fails)
