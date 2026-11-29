@@ -1,3 +1,9 @@
+## hittrim1 (2026-11-28): Tom, TNB and Rose start their hit reaction at the flinch
+
+Card c-hittrim. Tom (every hit, too late). Measured the motion in each family hit video: Tom's own saved trim started at picture 26 of 48, when he is already fully hunched (the start of the flinch was cut off); TNB and Rose had about 0.67 s and 0.61 s of standing still before the flinch (Tom's was about 0.94 s before his trim); Grace and Deedee were already cut at the flinch. Trims now (0-based, both kept): Tom 16 to 39, TNB 11 to 47, Rose 10 to 54, each starting 2 video frames before the first movement, like Grace's. Tom's end picture is unchanged. Written through `specwrite.set_trim`, bundled into `data/move-specs.js`.
+- Tests: `trim_test.py` passes. `spec_test.py` and `golden_test.py` fail only on `move:lounge_pass_flex`, which Tom changed at 19:24 (rev 5) and 20:41 (a take), before this build.
+- Not done: a played check in a real fight (card t-hittrimplay is Tom's).
+
 ## movespec-46227354657 (2026-11-29): 1 animation finished in the Move Workbench is now in the game
 
 Card c-movebench-6. Put in the game by the move-apply Action from what Tom tapped Finished on in the Battle Guide: `body:tom:ko`. Not seen on the phone yet.

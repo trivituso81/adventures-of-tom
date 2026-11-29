@@ -11693,7 +11693,7 @@
    "after": "t-hittrimplay",
    "created": "2026-11-28",
    "changed": "2026-11-28",
-   "next": "Trim the lead-in off the hit videos of Tom, TNB and Rose so the reaction starts when the hit lands.",
+   "next": "Shipped as build hittrim1. Tom, TNB and Rose hit videos now start at the flinch. Waits on Tom card t-hittrimplay.",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukGhnDyLTZhbgvd6pud",
     "opening": "\"The Getting hit animation is delayed. How do I change the timing\""
@@ -11702,6 +11702,39 @@
     {
      "d": "2026-11-28",
      "t": "Started. Tom: \"The animation is happening at the wrong time\" (every hit, too late)."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Built hittrim1. Measured all family hit videos: Tom's own saved trim started at picture 26 (already fully hunched, flinch start cut off); TNB and Rose still had 0.6 to 0.7 s standing still before the flinch; Grace and Deedee were already cut at the flinch. Set Tom to pictures 17 to 40, TNB 12 to 48, Rose 11 to 55 (1-based), each starting 2 video frames before the first movement. Failures in spec_test and golden_test are about move:lounge_pass_flex only (changed at 19:24 and 20:41, not by this build)."
+    }
+   ],
+   "prompt": {
+    "what": "Trims the standing lead-in off the hit videos of Tom, TNB and Rose so the reaction starts when the hit lands.",
+    "before": [
+     "Nothing: shipped in build hittrim1; this card only records it."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium (a measured trim, nothing to judge by eye)",
+    "text": "Read CLAUDE.md and cards c-hittrim and t-hittrimplay in data/board.json. Build hittrim1 set the trims of body:tom:hit, body:tnb:hit and body:rose:hit in data/moves/. Only if Tom reports one still late or popping, re-measure that video's first movement and move its trim with tools/movebench/specwrite.py set_trim, one change. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "t-hittrimplay",
+   "title": "Check the hit reactions of Tom, TNB and Rose",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "next": "Open the game, press RELOAD on the title screen, start any fight, and let Tom, TNB and Rose get hit. Check: each one starts to flinch the moment the hit lands, and the flinch still shows its start (a head turn and squint) instead of popping straight into the hunch. If one is still late or pops, tap Something is wrong and say which one.",
+   "blocks": [],
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Added by c-hittrim (build hittrim1)."
     }
    ]
   },

@@ -1,12 +1,12 @@
 {
  "v": 1,
  "id": "body:tom:hit",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "clip": "tom_hit",
    "trim": {
-    "from": 25,
+    "from": 16,
     "to": 39
    }
   }
@@ -30,6 +30,12 @@
    "at": "2026-11-28T20:58:56-08:00",
    "by": "tom",
    "what": "Trim: pictures 26 to 40"
+  },
+  {
+   "rev": 3,
+   "at": "2026-11-29T05:22:10Z",
+   "by": "claude",
+   "what": "body:tom:hit: trim pictures 16 to 39"
   }
  ]
 }

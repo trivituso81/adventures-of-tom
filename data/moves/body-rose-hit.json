@@ -1,10 +1,14 @@
 {
  "v": 1,
  "id": "body:rose:hit",
- "rev": 1,
+ "rev": 2,
  "live": {
   "body": {
-   "clip": "rose_hit"
+   "clip": "rose_hit",
+   "trim": {
+    "from": 10,
+    "to": 54
+   }
   }
  },
  "draft": null,
@@ -15,6 +19,12 @@
    "at": "2026-11-26T22:00:00-08:00",
    "by": "migration",
    "what": "written from the tables the engine reads today"
+  },
+  {
+   "rev": 2,
+   "at": "2026-11-29T05:22:10Z",
+   "by": "claude",
+   "what": "body:rose:hit: trim pictures 10 to 54"
   }
  ]
 }
