@@ -1540,6 +1540,15 @@
    "source": "guide-work run",
    "at": "2026-11-29T00:19:46Z",
    "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46204922197"
+  },
+  {
+   "service": "xai",
+   "date": "2026-11-28",
+   "amount": 0.0083,
+   "what": "Battle Guide takes: clip gate look checks on 1 take",
+   "source": "clip-gen run (guide takes)",
+   "at": "2026-11-29T02:19:33Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46214986407"
   }
  ],
  "balances": [
