@@ -6588,8 +6588,8 @@
    "note": "",
    "cap": 1,
    "at": "2026-11-29T05:37:29Z",
-   "state": "checking",
-   "since": "2026-11-29T05:39:17Z",
+   "state": "done",
+   "since": "2026-11-29T05:40:37Z",
    "run": 46229861571,
    "fal": {
     "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -6602,7 +6602,27 @@
    "cost": 0.5,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/move-glitter-brush-flick/t1.js",
+    "img": "takes/move-glitter-brush-flick/t1.webp",
+    "frames": 32,
+    "kb": 667,
+    "words": "0 to 93 step 3, impact 63, 1.5x",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "edge: 4 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)"
+     ],
+     "faults": [
+      "edge"
+     ],
+     "vision_ran": true,
+     "spent": 0.0076,
+     "error": null,
+     "words": "The clip gate flags this take: edge: 4 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)."
+    },
+    "n": 1
+   },
    "use": null,
    "left": false,
    "dry": false,
