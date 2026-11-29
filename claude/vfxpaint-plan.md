@@ -96,3 +96,12 @@ Cost: the board's Generate button shows the estimate before it asks. A WAN pictu
 ## 8. Built notes
 
 Step 1 (vfxpaint1, 2026-11-28): this plan; `tools/art-library/vfxpaint-prompts.js` (4 entries, spliced into `data/art-prompts.json`, group "Battle effects"); `groups.js` knows `vfx`; `make-prompts.js` lists the module; `docs/vfxpaint/before-code-drawn.jpg`. Nothing generated, nothing baked, no engine change.
+
+First pictures (2026-11-29, Tom asked for a first version of each; run 46290227405, xAI, $0.24, all four made, QA 14 to 16 of 15 or 16, nothing approved by the job). What the bake must know:
+
+| Picture | What came back | Bake note |
+|---|---|---|
+| clobber impact | Good glow, 8 frames in the asked order, on black. A round firework ring with fine sparks (reads a little like a sparkler, not a thump). | Frames 3 and 4 are close; keep all 8. If Tom wants more thump in the game, the change is a thicker, lumpier ring, one change only. |
+| drench splash | Good: crown splash, glassy droplets, ripple pool. The ripple pool is painted into every frame (a dark blue pool with bright rings), not only frames 6 to 8. | Black to alpha keeps the pool's bright rings; the bake adds no extra shadow for drench (drop the drench shadow flag). It is pale grey-blue, so tint works. |
+| Porsche car | Clean black luxury SUV, side view, nose to the left (already the way the game needs). More photographic than painted (QA flagged the paint style). A dark magenta band under the wheels (the generator's shadow), and small wheel-hub badges. | Key magenta with a tolerance that also removes the dark magenta band. No flip needed. The bake adds the ground shadow. If Tom finds it too photographic, the change is one line asking for visible brush strokes. |
+| Porsche beam, glare, dust | Cells 1 and 2 beam (cool white, warm white), 3 glare rays, 4 a grainy warm beam (not dust), 5 to 8 four dust swirl frames (not five). The beam is horizontal and widens to the right. | Cell map: beam 1, 2 and 4, glare 3, dust 5 to 8 (4 frames). The beam points the way the game needs (narrow end at the car's front, which faces left), so flip it. |

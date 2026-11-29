@@ -1,3 +1,7 @@
+## board-vfxgen (2026-11-29): first versions of the four painted effect pictures are made and wait for Tom
+
+Card t-vfxpaint-gen. Tom (2026-11-29 09:31): "generate a first version of each new thing needed and when you're done I'll approve each one". I saved the same request the Generate all 4 pictures tap saves (review mode, nothing auto-approved); the art-gen run made all four on xAI for $0.24 and they wait in the Art Library for his Approve or Reject. I looked at all four; what the bake must know is in `claude/vfxpaint-plan.md` "First pictures".
+
 ## guideuse-46235339115 (2026-11-29): Idle (standing and breathing) (tom) now plays a video chosen in the Battle Guide
 
 Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.
