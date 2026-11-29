@@ -12015,6 +12015,10 @@
     {
      "d": "2026-11-28",
      "t": "New card from c-idlereplay (build idlereplay1), waits on t-idlereplay."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Session at 22:01 ended without shipping: the replay video is not made yet. Card t-idlereplay has no wgen (Tom's Generate tap has not happened), branch wangen has no tom-idle-r1replay files, and the only wan-gen run for it (46231328099, 05:57 UTC) was the dry run from idlereplay1. Nothing pushed but this line; the card stays waiting on t-idlereplay."
     }
    ]
   },
