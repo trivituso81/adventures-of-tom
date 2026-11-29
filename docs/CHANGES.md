@@ -1,3 +1,8 @@
+## guideuse-46225575023 (2026-11-29): Lounge Pass Flex (tom) now plays a video chosen in the Battle Guide
+
+Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.
+- Lounge Pass Flex (`move:lounge_pass_flex`, rev 8): Wan job tom-loungepass is now rev 8 (prompt file tools/art-library/prompts/wan-tom-loungepass-v8.txt); clip tom_loungepass cut (48 pictures, 0 to 141 step 3, impact 81); move:lounge_pass_flex plays clip tom_loungepass (data/moves/move-lounge-pass-flex.json)
+
 ## useseen1 (2026-11-28): Use this one in the Battle Guide now asks its question right under the button
 
 Card c-useseen. Tom (2026-11-28 19:24): "But when I tap it nothing happens". Nothing was spent.

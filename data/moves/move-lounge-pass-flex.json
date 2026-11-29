@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:lounge_pass_flex",
- "rev": 5,
+ "rev": 6,
  "live": {
   "body": {
    "clip": "tom_loungepass",
@@ -100,6 +100,12 @@
    "at": "2026-11-28T19:24:42-08:00",
    "by": "tom",
    "what": "Freeze on the hit: 10 frames; Screen shake: 0 px; How he gets there: Runs to the monster"
+  },
+  {
+   "rev": 6,
+   "at": "2026-11-29T04:40:02Z",
+   "by": "claude",
+   "what": "move:lounge_pass_flex: video tom_loungepass from the Battle Guide"
   }
  ]
 }

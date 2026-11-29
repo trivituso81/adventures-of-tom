@@ -1,4 +1,13 @@
 [
+{"tag":"menu2","at":"2026-11-22T04:35:38+00:00","what":"The new menu has its Vibes and Gear pages (still behind the MENU: NEW switch)","card":"c-menu2","theme":"Game Shell"},
+{"tag":"pairmove1","at":"2026-11-21T20:26:53-08:00","what":"Two-person battle videos; Rose's Giddyup will ride Tom's shoulders","card":"c-pairmove1","theme":"Battle Animations"},
+{"tag":"nightclean-1122","at":"2026-11-22T04:22:51+00:00","what":"Night cleanup, bucket C: CLAUDE.md is 2.3 KB shorter","card":"c-night-clean","theme":"Project Ops"},
+{"tag":"wanstop-deedee-wetfloor-r8","at":"2026-11-22T04:17:18+00:00","what":"Deedee's Wet-Floor shrinks the start picture to 55 percent so the mop clears the left edge","card":"c-wanstop-deedee-wetfloor-r8","theme":"Battle Animations"},
+{"tag":"guideusefix2","at":"2026-11-22T04:10:34+00:00","what":"Use this one now writes its build heading","card":"b-guideusefix2","theme":"Characters"},
+{"tag":"guideusefix1","at":"2026-11-22T04:08:25+00:00","what":"Use this one in the Battle Guide never saves a video without putting it in the game","card":"c-guideuse-fix","theme":"Battle Animations"},
+{"tag":"giddyupbake1","at":"2026-11-21T19:56:59-08:00","what":"Rose's Giddyup plays the video Tom picked","card":"c-giddyupbake1","theme":"Battle Animations"},
+{"tag":"wanmop1","at":"2026-11-21T19:49:47-08:00","what":"Deedee's Wet-Floor asks for a string mop, not a broom","card":"c-wanmop1","theme":"Battle Animations"},
+{"tag":"guideuse-44982162678","at":"2026-11-22T03:48:10+00:00","what":""},
 {"tag":"menu1","at":"2026-11-21T19:31:45-08:00","what":"The new main menu's look and Family screen are built beside the old menu, behind a switch (default Old)","card":"c-menu1","theme":"Game Shell"},
 {"tag":"animplan1","at":"2026-11-22T03:24:37+00:00","what":"The Battle Guide has a Plan view of every battle animation","card":"c-animplan","theme":"Battle Animations"},
 {"tag":"wanauto1","at":"2026-11-21T19:18:18-08:00","what":"Battle videos finish without Tom; Deedee's Wet-Floor is in the game","card":"c-wanauto1","theme":"Battle Animations"},
