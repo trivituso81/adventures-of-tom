@@ -113,7 +113,8 @@ function bnRefill() {
 function bnWarm(P) {
   const ids=[],rows=[]; let SR=null;
   if(P.kind==='move') { SR=typeof msStageRow==='function'&&msStageRow('move:'+P.skill)&&typeof b3gDefined==='function'&&b3gDefined(msStageRow('move:'+P.skill))?msStageRow('move:'+P.skill):null;
-    if(SR) b3gWarm(SR); const mid='move:'+P.skill,mc=msClipOf(mid),mp=msPairOf(mid); if(mc) ids.push(mc); if(mp) ids.push(mp.clip); }
+    if(SR) b3gWarm(SR); const mid='move:'+P.skill,mc=msClipOf(mid),mp=msPairOf(mid); if(mc) ids.push(mc); if(mp) ids.push(mp.clip);
+    const rc=P.owner&&typeof b3cOf==='function'?b3cOf(P.owner,'run'):null; if(rc&&BCLIPS[rc]) ids.push(rc); }   // runwarm1: the preview waits for the mover's run video too, so a move that runs in shows the run
   else if(P.kind==='act') { const sid='act:'+P.foeId+':'+P.act,ac=msClipOf(sid),wc=msWindClip(P.foeId,P.act);   // movebench14: an attack with a stage loads its row's video and pictures first, like a move
     SR=typeof msStageRow==='function'&&msStageRow(sid)&&typeof b3gDefined==='function'&&b3gDefined(msStageRow(sid))?msStageRow(sid):null; if(SR) b3gWarm(SR);
     if(ac) ids.push(ac); if(wc) ids.push(wc); }

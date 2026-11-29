@@ -41,6 +41,10 @@ function b3cGet(owner,state,ms) { const id=b3cOf(owner,state); if(!id) return nu
 function b3cWanted() {
   const out=[]; if(!B3.active||!B3.F) return out;
   for(const u of B3.F.units) { for(const st of ['idle','guard']) { const id=b3cOf(u.id,st); if(id&&(st==='idle'||(BCLIPS[id].kind==='guard'&&b3cGuarding(u)))&&!out.includes(id)) out.push(id); } }
+  // runwarm1 (Tom 2026-11-28: "he glides without using the running animation"): the run video was asked for only when the move began, and it is a big
+  // picture (Tom's is 19 MB), so it was not ready during the half second he crosses and the idle video slid across instead. The run video of the
+  // family member whose turn it is is loaded while the player chooses, one at a time.
+  if(B3.actor&&B3.actor.side==='party') { const id=b3cOf(B3.actor.id,'run'); if(id&&BCLIPS[id]&&!out.includes(id)) out.push(id); }
   const now=performance.now();
   for(const [id,until] of B3C.need) { if(until<now) B3C.need.delete(id); else if(!out.includes(id)) out.push(id); }
   return out;

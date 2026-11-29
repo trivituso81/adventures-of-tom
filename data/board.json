@@ -11935,7 +11935,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "He glides in instead of running (run video not loaded)",
-   "next": "Being built in the conversation Tom is in: the run video is loaded before the move starts, in fights and in the Battle Guide preview.",
+   "next": "Shipped as build runwarm1: the run video of the family member whose turn it is is loaded while the player chooses, and the Battle Guide preview waits for it.",
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-11-28",
@@ -11957,6 +11957,10 @@
     {
      "d": "2026-11-28",
      "t": "New card, being built in the conversation Tom is in (do not start another session for it). Tom (21:48): \"when Tom moves in to use lounge pass flex he glides without using the running animation. This happens with Rose as well\""
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Built runwarm1. Cause: the run video (Tom's is 19 MB) was asked for only when the move began and was not loaded in time. Preview check before and after, video_only_test, clip_test, smoke."
     }
    ]
   },
