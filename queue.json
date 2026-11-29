@@ -5920,8 +5920,8 @@
    "note": "",
    "cap": 1,
    "at": "2026-11-29T02:15:57Z",
-   "state": "checking",
-   "since": "2026-11-29T02:18:37Z",
+   "state": "done",
+   "since": "2026-11-29T02:19:40Z",
    "run": 46214986407,
    "fal": {
     "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -5934,7 +5934,29 @@
    "cost": 0.5,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/body-tom-idle/t8.js",
+    "img": "takes/body-tom-idle/t8.webp",
+    "frames": 50,
+    "kb": 699,
+    "words": "0 to 147 step 3, loop wrap",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "blink_none: no blink in the stretch the game loops (blinks in the whole video: none)",
+      "vision i_relaxed: Head turns from left to forward, changing the pose.; Head turns and mouth moves, altering the relaxed stance."
+     ],
+     "faults": [
+      "blink_none",
+      "i_relaxed"
+     ],
+     "vision_ran": true,
+     "spent": 0.0083,
+     "error": null,
+     "words": "The clip gate flags this take: blink_none: no blink in the stretch the game loops (blinks in the whole video: none); vision i_relaxed: Head turns from left to forward, changing the pose.; Head turns and mouth moves, altering the relaxed stance.."
+    },
+    "n": 8
+   },
    "use": null,
    "left": false,
    "dry": false,
