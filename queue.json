@@ -6475,7 +6475,13 @@
    "state": "making",
    "since": "2026-11-29T05:37:19Z",
    "run": 46229861571,
-   "fal": null,
+   "fal": {
+    "endpoint": "alibaba/wan-3.0/image-to-video",
+    "request_id": "01a225ce-e7fe-76e0-90c6-026214706acd",
+    "status_url": "https://queue.fal.run/alibaba/wan-3.0/requests/01a225ce-e7fe-76e0-90c6-026214706acd/status",
+    "response_url": "https://queue.fal.run/alibaba/wan-3.0/requests/01a225ce-e7fe-76e0-90c6-026214706acd",
+    "est": 0.5
+   },
    "tries": 1,
    "cost": 0,
    "why": "",
