@@ -11883,7 +11883,7 @@
     ],
     "model": "Claude Opus 5.5 (the session Tom was already in)",
     "effort": "medium",
-    "text": "Read CLAUDE.md and card c-svcask in data/board.json. Your first push is the commit board: start c-svcask. In tools/board_sync.py service_event, the t-svc-<name> card gets an ask and fyi. Test: python3 tools/board_sync_test.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md and card c-svcask in data/board.json. Your first push is the commit board: start c-svcask. In tools/board_sync.py service_event, the t-svc card it makes gets an ask and fyi. Test: python3 tools/board_sync_test.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
