@@ -6237,8 +6237,8 @@
    "note": "",
    "cap": 1,
    "at": "2026-11-29T05:07:46Z",
-   "state": "checking",
-   "since": "2026-11-29T05:09:40Z",
+   "state": "done",
+   "since": "2026-11-29T05:10:56Z",
    "run": 46227729473,
    "fal": {
     "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -6251,7 +6251,29 @@
    "cost": 0.5,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/move-cartridge-blow/t2.js",
+    "img": "takes/move-cartridge-blow/t2.webp",
+    "frames": 50,
+    "kb": 961,
+    "words": "0 to 147 step 3, impact 81, 1.5x",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "vision p_same: Head and facial features change size, shape, and expression across frames.; Facial expressions, mouth, and bubble change across frames.",
+      "vision p_parts: Hands change shape when holding cartridge; skin on cheeks inflates for bubble; eyes change shape.; Mouth opens wide, eyes change shape and expression, bubble alters face."
+     ],
+     "faults": [
+      "p_parts",
+      "p_same"
+     ],
+     "vision_ran": true,
+     "spent": 0.0114,
+     "error": null,
+     "words": "The clip gate flags this take: vision p_same: Head and facial features change size, shape, and expression across frames.; Facial expressions, mouth, and bubble change across frames.; vision p_parts: Hands change shape when holding cartridge; skin on cheeks inflates for bubble; eyes change shape.; Mouth opens wide, eyes change shape and expression, bubble alters face.."
+    },
+    "n": 2
+   },
    "use": null,
    "left": false,
    "dry": false,
