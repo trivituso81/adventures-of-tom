@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:grace:idle",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "clip": "grace_idle"
@@ -26,6 +26,12 @@
    "at": "2026-11-28T21:31:19-08:00",
    "by": "tom",
    "what": "finished with no change"
+  },
+  {
+   "rev": 3,
+   "at": "2026-11-29T06:21:35Z",
+   "by": "claude",
+   "what": "body:grace:idle: video grace_idle from the Battle Guide"
   }
  ]
 }

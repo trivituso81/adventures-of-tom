@@ -1,3 +1,10 @@
+## guideuse-46232869401 (2026-11-29): Idle (standing and breathing) (grace), Guard (grace), Idle (standing and breathing) (boppy) now plays a video chosen in the Battle Guide
+
+Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.
+- Idle (standing and breathing) (`body:grace:idle`, rev 2): Wan job grace-idle is now rev 2 (prompt file tools/art-library/prompts/wan-grace-idle-v2.txt); clip grace_idle cut (50 pictures, 0 to 147 step 3, loop wrap); body:grace:idle plays clip grace_idle (data/moves/body-grace-idle.json)
+- Guard (`body:grace:guard`, rev 2): Wan job video is now rev 2 (prompt file tools/art-library/prompts/wan-video-v2.txt); clip grace_guard cut (65 pictures, 0 to 128 step 2, hold 32, lowering 120); body:grace:guard plays clip grace_guard (data/moves/body-grace-guard.json)
+- Idle (standing and breathing) (`body:boppy:idle`, rev 1): Wan job boppy-idle is now rev 1 (prompt file tools/art-library/prompts/wan-boppy-idle-v1.txt); clip boppy_idle cut (50 pictures, 0 to 147 step 3, loop wrap); script tag added to index.html; body:boppy:idle plays clip boppy_idle (data/moves/body-boppy-idle.json)
+
 ## runwarm1 (2026-11-28): a family member runs in to a move instead of sliding
 
 Card c-runwarm. Tom (2026-11-28 21:48): "when Tom moves in to use lounge pass flex he glides without using the running animation. This happens with Rose as well". Nothing was spent.

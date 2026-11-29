@@ -48,6 +48,7 @@ const MOVE_SPECS={
  "body:bigone:hit":{"body":{"clip":"bigone_hit"}},
  "body:bigone:idle":{"body":{"clip":"bigone_idle"}},
  "body:bigone:slip":{"body":{"clip":"bigone_slip"}},
+ "body:boppy:idle":{"body":{"clip":"boppy_idle"}},
  "body:deedee:cast":{"body":{"clip":"deedee_cast"}},
  "body:deedee:dodge":{"body":{"clip":"deedee_dodge"}},
  "body:deedee:give":{"body":{"clip":"deedee_give"}},

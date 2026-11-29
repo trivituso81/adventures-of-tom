@@ -1,0 +1,20 @@
+{
+ "v": 1,
+ "id": "body:boppy:idle",
+ "rev": 1,
+ "live": {
+  "body": {
+   "clip": "boppy_idle"
+  }
+ },
+ "draft": null,
+ "finished": null,
+ "log": [
+  {
+   "rev": 1,
+   "at": "2026-11-29T06:22:17Z",
+   "by": "claude",
+   "what": "body:boppy:idle: video boppy_idle from the Battle Guide"
+  }
+ ]
+}
