@@ -1,3 +1,7 @@
+## vfxpaint2 (2026-11-29): the ten approved painted effects are drawn in the game
+
+Tom (2026-11-29 11:48): "I approved some can you implement them so I can check them out". `tools/sprite-bake/bake_vfx_paint.py` bakes the approved Art Library pictures into `art/vfx/` and `data/vfx-paint.js`; `engine/vfx-paint.js` (`vpDraw`, `vpObject`, `vpPreload`) draws them. The drench splash, the razzle bolt, the racket rings, the detonation burst, the composure shatter, the heal column and the Porsche (car, beam, glare, dust) are drawn from pictures and their code drawings are deleted; the ghost pepper's flame, the moon and the gym fireworks replace the code-drawn parts of those three set pieces (the pepper, the bleachers and the crest are still code until their pictures are approved). The clobber impact picture was not approved, so it is still the old drawing. Checked: `python3 tools/vfx_paint_test.py`, `python3 tools/b3_vfx_test.py`, `python3 tools/smoke.py`. Contact sheet: `tools/shots/vfx-paint.png`.
+
 ## board-svcask (2026-11-29): the board moves cards again (a service card that needs a person had no ask)
 
 Card c-svcask. board-sync failed at 18:50 UTC on its own check: "t-svc-voice-gen: an open Tom card needs an ask". `service_event` in `tools/board_sync.py` now gives the "<service> needs you" card ask voice (setup for other services) and fyi. Board only: the full game test was skipped under the standing rule of 2026-11-28. Tests: board_sync_test, board_check on a board with the card added.

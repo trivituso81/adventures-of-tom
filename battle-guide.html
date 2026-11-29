@@ -439,7 +439,7 @@ async function boot(){
     for(const s of data) await addScript(s);   // in the game's own order: rules first, then statuses, kits, monsters
     for(const s of srcs) if(/^data\/move-specs\.js/.test(s)) await addScript(s).catch(()=>{});   // movebench5: what the game plays for each animation (MOVE_SPECS), read by msLive for the workbench's read-only sections
     for(const s of srcs) if(/^engine\/b3-spec\.js/.test(s)) await addScript(s).catch(()=>{});
-    for(const s of srcs) if(/^engine\/(b3-vfx|vfx-library)\.js/.test(s)) await addScript(s).catch(()=>{});   // movebench7: the game's own effect drawers (P1_VFX), for the samples of the Effects section
+    for(const s of srcs) if(/^(engine\/(b3-vfx|vfx-library|vfx-paint)\.js|data\/vfx-paint\.js)/.test(s)) await addScript(s).catch(()=>{});   // movebench7: the game's own effect drawers (P1_VFX), for the samples of the Effects section
     FX_P=fetch('data/movebench-fx.json?t='+Date.now(),{cache:'no-store'}).then(x=>x.ok?x.json():null).then(j=>{FXD=j;return j;}).catch(()=>null);   // movebench7: the 37 effects and their settings (tools/movebench/fxparams.py)
     WORDS_P=fetch('data/movebench-words.json?t='+Date.now(),{cache:'no-store'}).then(x=>x.ok?x.json():null).then(j=>{WORDS=j;return j;}).catch(()=>null);   // movebench5: every label of the workbench
     for(const s of srcs) if(/^engine\/clip-ground\.js/.test(s)) await addScript(s).catch(()=>{});   // rose-lava-xftr: the game's ground effects (lava) for the player

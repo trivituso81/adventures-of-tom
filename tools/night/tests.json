@@ -1654,6 +1654,25 @@
    "cmd": "python3 -I tools/guidegen/keep_test.py",
    "group": "g6",
    "minutes": 1
-  }
- ]
+  },
+ {
+  "id": "vfx_paint_test",
+  "cmd": "python3 -I tools/vfx_paint_test.py",
+  "group": "g2",
+  "minutes": 1,
+  "outdir": true
+ },
+ {
+  "id": "guidevup_test",
+  "cmd": "python3 -I tools/guidevup_test.py",
+  "group": "g2",
+  "minutes": 1
+ },
+ {
+  "id": "guidequeue_test",
+  "cmd": "python3 -I tools/guidequeue_test.py",
+  "group": "g2",
+  "minutes": 1
+ }
+]
 }

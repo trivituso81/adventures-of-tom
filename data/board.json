@@ -10884,16 +10884,20 @@
    "waiting_on": "tom",
    "theme": "Battle Animations",
    "tag": "vfxpaint2",
-   "title": "Painted effects: bake and wire the three proofs",
-   "next": "Waits on your pictures (card t-vfxpaint-gen). Then bakes the four approved pictures, draws the clobber impact, drench splash and Porsche from them in a real fight, and hands you one play card to judge them.",
+   "title": "Painted effects: bake and wire the approved pictures",
+   "next": "Done by vfxpaint2: the ten approved effect pictures are baked and drawn in the game (drench, razzle bolt, racket rings, detonation, composure, heal, Porsche, plus the ghost pepper flame, the moon and the gym fireworks). Clobber impact was not approved, so it is still drawn in code.",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "t-vfxpaint-play",
    "created": "2026-11-28",
-   "changed": "2026-11-28",
+   "changed": "2026-11-29",
    "history": [
     {
      "d": "2026-11-28",
      "t": "Made by vfxpaint1."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Tom (11:48): \"I approved some can you implement them so I can check them out\". Built the baker, engine/vfx-paint.js and wired the approved ones (vfxpaint2)."
     }
    ],
    "prompt": {
@@ -11946,6 +11950,44 @@
    ],
    "created": "2026-11-29",
    "changed": "2026-11-29"
+  },
+  {
+   "id": "t-vfxpaint-play",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "play",
+   "where": "phone",
+   "title": "Look at the painted move effects",
+   "next": "Open ADMIN > BATTLE GUIDE, open each of these moves, and press the preview of the whole move: Windex Spritz (drench splash); Glitter-Brush Flick (razzle bolt); Lounge Pass Flex (racket rings); \"Don't Leave Me!\" Meltdown (detonation); Zone One Blockade (composure shatter); Pick-Me-Up (heal); Tarmac Porsche Transfer (the car); The Ghost One That Looks Back (pepper flame); To the Moon & Back (moon); Regional Championship Freestyle (gym fireworks). Look at the effect only: does it look painted like the battle, in the right place and size? Press All good, or Something is wrong and say which move and what looks off (too big, too small, flat, wrong place). Effects whose pictures you have not approved yet (clobber impact, and the 26 others) still look like the old flat shapes. Your answer unblocks card c-vfxpaint3 (fixes what you flag and converts more effects).",
+   "blocks": [
+    "c-vfxpaint3"
+   ],
+   "created": "2026-11-29",
+   "changed": "2026-11-29"
+  },
+  {
+   "id": "c-vfxpaint3",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "tag": "vfxpaint3",
+   "title": "Painted effects: fixes and more conversions",
+   "next": "Waits on Tom's look at the first ten painted effects (card t-vfxpaint-play). Then fixes what he flagged and converts every effect whose picture he has approved since.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-11-29",
+   "changed": "2026-11-29",
+   "prompt": {
+    "what": "Fix what Tom flagged in the painted effects and convert every effect whose Art Library picture is approved and not yet wired.",
+    "before": [
+     "Look at the painted move effects (card t-vfxpaint-play), press All good or Something is wrong. Optionally approve or reject more of the Battle effects pictures in ADMIN > ART LIBRARY first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: wiring from a written plan with a working example in engine/vfx-library.js)",
+    "effort": "medium (the bake tool and the engine module exist; this is more of the same)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, data/board.json and claude/vfxpaint-plan.md. Your first push is the commit \"board: start c-vfxpaint3\". Read card t-vfxpaint-play for what Tom flagged and fix exactly that by the smallest change. Then list the approved Battle effects pictures in art/raw/props (prop-vfx-*), add each one not yet in SRC of tools/sprite-bake/bake_vfx_paint.py, bake it, and draw it from engine/vfx-library.js with vpDraw or vpObject, deleting the code drawing it replaces (purge rule, no fallback). Add its need to VP_NEEDS in engine/vfx-paint.js and a case to tools/vfx_paint_test.py. Look at it in a real fight in portrait and landscape. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [

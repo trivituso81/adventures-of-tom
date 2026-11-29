@@ -104,7 +104,7 @@ function b3vArm(head,cid,sec,hit){
     B3V.lastLen=0;   // movebench15: how long the effects just armed play, in seconds from the contact (the Family Ruckus link waits for it before the two moves start)
     const link=!!head&&head.t==='ruckusSpend';   // movebench15: the Family Ruckus spend beat arms like a move; its target is the partner who links up, its caster the member who spends
     if(!head||(head.t!=='act'&&!link)||!head.src||typeof sec!=='number'||!isFinite(sec)) return false;   // movebench14: a monster's attack arms its effects like a family move (a spec with none arms nothing)
-    const E=msEffects(head); if(!E.length||!E.some(e=>P1_VFX[e.fx]||b3gBench())) return false;   // movebench7: in the workbench preview an effect with no drawer still arms, to show its pink box
+    const E=msEffects(head); if(!E.length||!E.some(e=>P1_VFX[e.fx]||b3gBench())) return false;   try { if(typeof vpPreload==='function') vpPreload(vpNeeds(E.map(e=>e.fx))); } catch(x) {}   // vfxpaint2: the painted pictures these effects draw start loading now   // movebench7: in the workbench preview an effect with no drawer still arms, to show its pink box
     const tg=link?[head.partner||head.src]:(head.tgts&&head.tgts.length?head.tgts:[head.src]).slice(), t0=B3P.t+Math.max(0,sec), imp=T&&T.impactMs!=null?T.impactMs:0; let maxLen=0;
     const cue={M:{impact_ms:imp,vfx:E.map(e=>e.fx),fxp:Object.fromEntries(E.filter(e=>e.params).map(e=>[e.fx,e.params]))},fx:E,id:link?'ruckus:'+head.kind:head.id,src:head.src,tgts:tg,t0,end:t0,dead:{},tArm:B3P.t};
     for(const e of E){ const L=P1_VFX_MS[e.fx],p=e.params||null; let len; try { len=(typeof L==='function'?L(p):(L||500)); } catch(x) { len=6000; } maxLen=Math.max(maxLen,len+b3vAtSec(cue,e)*1000); }

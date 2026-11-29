@@ -53,56 +53,38 @@ function vlSizzle(g,x,y,u,z,p){ p=vlP(p,{scope:'single',applyToasty:false,fiveAl
   g.restore(); }
 
 // 3. Drench Splash, Mist & Droplet Spray: { mode: 'spray'|'row_wave'|'aoe_cloud'|'shake_360', tintHex, applyDrenched }
-function vlDrench(g,x,y,u,z,p){ p=vlP(p,{mode:'spray',tintHex:'#0284c7',applyDrenched:true}); const col=p.tintHex, a=vlFade(u,.3); g.save();
-  if(p.mode==='row_wave'){ const front=x+110*z-u*230*z; g.globalAlpha=a*.8; g.fillStyle=col; g.beginPath(); g.moveTo(x+110*z,y+44*z);
-    for(let xx=x+110*z;xx>=front;xx-=6*z){ const k=(xx-front)/(90*z); g.lineTo(xx,y+14*z-Math.exp(-k*2.2)*40*z+Math.sin(xx*.12/z+u*10)*3*z); }   // a wave with a crest at its front, coming in from the party side
-    g.lineTo(front,y+44*z); g.closePath(); g.fill(); g.globalAlpha=a; g.fillStyle='#fff'; for(let i=0;i<6;i++) { g.beginPath(); g.arc(front+i*7*z,y-22*z+i*5*z+Math.sin(i+u*9)*3*z,(3-i*.3)*z,0,VL_TAU); g.fill(); } }   // foam on the crest
-  else if(p.mode==='aoe_cloud'){ for(let i=0;i<7;i++){ const ox=(vlRnd(i)-.5)*100*z, oy=(vlRnd(i+9)-.5)*60*z, r=(14+vlEase(u)*(26+vlRnd(i+18)*14))*z; g.globalAlpha=a*.38; g.fillStyle=col; g.beginPath(); g.arc(x+ox,y+oy,r,0,VL_TAU); g.fill(); g.globalAlpha=a*.5; g.fillStyle='#fff'; g.beginPath(); g.arc(x+ox-r*.25,y+oy-r*.25,r*.45,0,VL_TAU); g.fill(); } }
-  else if(p.mode==='shake_360'){ for(let i=0;i<24;i++){ const an=i*VL_TAU/24+vlRnd(i)*.2, sp=(46+vlRnd(i+30)*40)*z, t=vlEase(vlClamp(u*1.2,0,1)); g.globalAlpha=a; vlDrop(g,x+Math.cos(an)*sp*t,y+Math.sin(an)*sp*t*.8+u*u*30*z,(2+vlRnd(i+50)*2.4)*z,col); } }
-  else { for(let i=0;i<16;i++){ const t=vlClamp(u*1.4-vlRnd(i)*.5,0,1); if(t<=0) continue; const x0=x+92*z, y0=y-24*z, x1=x+(vlRnd(i+20)-.5)*34*z, y1=y+(vlRnd(i+40)-.5)*44*z;   // spray: droplets in an arc from the left
-      g.globalAlpha=t>.92?(1-t)*12*a:a; vlDrop(g,vlLerp(x0,x1,t),vlLerp(y0,y1,t)-Math.sin(t*Math.PI)*(24+vlRnd(i+60)*26)*z,(2.4+vlRnd(i+80)*2)*z,col); } }
-  if(p.applyDrenched&&u>.55){ const k=vlClamp((u-.55)/.2,0,1), hy=y-58*z; g.globalAlpha=a*k; g.fillStyle=col; g.strokeStyle='#fff'; g.lineWidth=1.5*z;   // the Drenched drip over the head
+function vlDrench(g,x,y,u,z,p){ p=vlP(p,{mode:'spray',tintHex:'#0284c7',applyDrenched:true}); const H=vlH(p,z), a=vlFade(u,.3), col=p.tintHex, tint=col&&String(col).toLowerCase()!=='#0284c7'?col:null; g.save();
+  const sp=(cx,cy,side,uu)=>vpDraw(g,'drench-splash',cx,cy,side,vlClamp(uu,0,1),{tint,alpha:a});   // the painted splash (art/vfx/drench-splash.webp, vfxpaint2); the water is pale so a tintHex can change its hue
+  if(p.mode==='row_wave'){ for(let i=0;i<4;i++) sp(x+(i-1.5)*58*z-u*60*z,y+H*.12,H*1.5,u*1.25-i*.1); }
+  else if(p.mode==='aoe_cloud'){ for(let i=0;i<3;i++) sp(x+(i-1)*46*z,y+H*.05+(i%2)*8*z,H*1.8,u*1.2-i*.08); }
+  else if(p.mode==='shake_360') sp(x,y+H*.08,H*2.1,u);
+  else sp(x,y+H*.1,H*1.7,u);
+  if(p.applyDrenched&&u>.55){ const k=vlClamp((u-.55)/.2,0,1), hy=y-58*z; g.globalAlpha=a*k; g.fillStyle=col; g.strokeStyle='#fff'; g.lineWidth=1.5*z;   // the Drenched drip over the head (a status marker, kept as a small drawn icon)
     g.beginPath(); g.moveTo(x,hy-9*z); g.quadraticCurveTo(x+9*z,hy+2*z,x,hy+8*z); g.quadraticCurveTo(x-9*z,hy+2*z,x,hy-9*z); g.fill(); g.stroke(); }
   g.restore(); }
 
 // 4. Razzle Voltage Arc, Beam & Glitter: { style: 'beam'|'chain_arc'|'glitter_flick'|'blackout_flash', chainTargets: [{dx,dy}], splashPct: 0.25..0.75 }
-function vlRazzle(g,x,y,u,z,p){ p=vlP(p,{style:'chain_arc',chainTargets:[],splashPct:.5}); const col='#9333ea', a=vlFade(u,.4), ox=x+104*z, oy=y-34*z; g.save();
-  if(p.style==='beam'){ const gr=g.createLinearGradient(ox,oy,x,y); gr.addColorStop(0,'rgba(255,255,255,.85)'); gr.addColorStop(1,'rgba(147,51,234,.12)');
-    g.globalAlpha=a*Math.min(1,u*8); g.fillStyle=gr; g.beginPath(); g.moveTo(ox,oy); g.lineTo(x-24*z,y-28*z); g.lineTo(x-24*z,y+34*z); g.closePath(); g.fill();   // the spotlight cone
-    g.globalAlpha=a*.5; g.fillStyle='#fff'; g.beginPath(); g.ellipse(x,y+4*z,16*z,24*z,0,0,VL_TAU); g.fill(); }
-  else if(p.style==='glitter_flick'){ for(let i=0;i<14;i++){ const t=vlClamp(u*1.4-vlRnd(i)*.4,0,1), s=Math.sin(t*Math.PI); if(s<=0) continue; g.globalAlpha=s*.95; g.fillStyle=['#f0abfc','#fff','#c084fc'][i%3]; vlStar(g,x+(vlRnd(i+20)-.5)*100*z,y+(vlRnd(i+40)-.5)*90*z,(5+vlRnd(i+60)*6)*z*s,1.2*z,4,0); g.fill(); } }
+function vlRazzle(g,x,y,u,z,p){ p=vlP(p,{style:'chain_arc',chainTargets:[],splashPct:.5}); const H=vlH(p,z), a=vlFade(u,.4), ox=x+104*z, oy=y-34*z; g.save();
+  const bolt=(x0,y0,x1,y1,uu,al)=>{ const d=Math.hypot(x1-x0,y1-y0)||1; vpDraw(g,'razzle-arc',(x0+x1)/2,(y0+y1)/2,0,uu,{w:d*1.5,h:Math.max(70*z,d*.8),rot:Math.atan2(y1-y0,x1-x0),alpha:al}); };   // the painted bolt (art/vfx/razzle-arc.webp), stretched from one point to the other
+  if(p.style==='glitter_flick') vpDraw(g,'razzle-arc',x,y,130*z,u,{f0:4,f1:7,alpha:a});
   else if(p.style==='blackout_flash'){ { const vg=g.createRadialGradient(x,y,20*z,x,y,210*z); vg.addColorStop(0,'rgba(0,0,0,.5)'); vg.addColorStop(1,'rgba(0,0,0,0)'); g.globalAlpha=a; g.fillStyle=vg; g.beginPath(); g.arc(x,y,210*z,0,VL_TAU); g.fill(); }   // the lights go out around the target
-     const r=vlEase(vlClamp(u*1.6,0,1))*110*z; g.globalAlpha=(1-vlClamp(u*1.6,0,1))*.95;
-    const gr=g.createRadialGradient(x,y,0,x,y,Math.max(1,r)); gr.addColorStop(0,'#fff'); gr.addColorStop(.6,'rgba(255,255,255,.6)'); gr.addColorStop(1,'rgba(147,51,234,0)'); g.fillStyle=gr; g.beginPath(); g.arc(x,y,Math.max(1,r),0,VL_TAU); g.fill(); }
-  else { const seed=Math.floor(u*14)*5; g.globalAlpha=a;   // chain_arc: the bolt jumps shape every frame or so
-    g.strokeStyle=col; g.lineWidth=7*z; g.lineJoin='round'; vlBolt(g,ox,oy,x,y,seed,9*z); g.stroke(); g.strokeStyle='#fff'; g.lineWidth=2.2*z; vlBolt(g,ox,oy,x,y,seed,9*z); g.stroke();
-    (p.chainTargets||[]).slice(0,4).forEach((c,i)=>{ g.globalAlpha=a*vlClamp(p.splashPct,.25,.75); g.strokeStyle=col; g.lineWidth=4*z; vlBolt(g,x,y,x+(c.dx||0)*z,y+(c.dy||0)*z,seed+i*11,6*z); g.stroke(); g.strokeStyle='#fff'; g.lineWidth=1.4*z; vlBolt(g,x,y,x+(c.dx||0)*z,y+(c.dy||0)*z,seed+i*11,6*z); g.stroke(); }); }   // the splash to the next targets
-  if(u>.5){ const k=vlClamp((u-.5)/.2,0,1); g.globalAlpha=a*k; g.fillStyle='#f0abfc'; g.strokeStyle=VL_INK; g.lineWidth=1.2*z; vlStar(g,x,y-56*z,8*z,2*z,4,u*3); g.fill(); g.stroke(); }   // the Dazzled sparkle over the head
+    vpDraw(g,'razzle-arc',x,y,220*z,vlClamp(u*1.6,0,1),{f0:1,f1:3,alpha:1-vlClamp(u*1.6,0,1)}); }
+  else { bolt(ox,oy,x,y,u,a); (p.chainTargets||[]).slice(0,4).forEach((c,i)=>bolt(x,y,x+(c.dx||0)*z,y+(c.dy||0)*z,u,a*vlClamp(p.splashPct,.25,.75))); }   // beam and chain_arc: one painted bolt, plus the splash to the next targets
+  if(u>.5){ const k=vlClamp((u-.5)/.2,0,1); g.globalAlpha=a*k; g.fillStyle='#f0abfc'; g.strokeStyle=VL_INK; g.lineWidth=1.2*z; vlStar(g,x,y-56*z,8*z,2*z,4,u*3); g.fill(); g.stroke(); }   // the Dazzled sparkle over the head (a status marker)
   g.restore(); }
 
 // 5. Racket Sonic Rings & Callout Waves: { shape: 'rings'|'jagged_screech'|'cone_blast'|'story_loops', count: 3..5, targetScope: 'single'|'aoe' }
-function vlRacket(g,x,y,u,z,p){ p=vlP(p,{shape:'rings',count:3,targetScope:'single'}); const n=vlClamp(Math.round(p.count)||3,3,5), S=p.targetScope==='aoe'?1.7:1; g.save(); g.strokeStyle='#db2777'; g.lineJoin='round';
-  for(let i=0;i<n;i++){ const ru=vlClamp(u*1.3-i*.14,0,1); if(ru<=0||ru>=1) continue; g.globalAlpha=(1-ru)*.95; g.lineWidth=(4.5-ru*3)*z; const r=(12+vlEase(ru)*66)*z*S;
-    if(p.shape==='jagged_screech'){ g.beginPath(); for(let k=0;k<=28;k++){ const an=k*VL_TAU/28, q=r*(k%2?1.16:.94); const px=x+Math.cos(an)*q, py=y+Math.sin(an)*q*.62; k?g.lineTo(px,py):g.moveTo(px,py); } g.stroke(); }
-    else if(p.shape==='cone_blast'){ const o=x+100*z, rr=(26+vlEase(ru)*140)*z; g.beginPath(); g.arc(o,y-6*z,rr,Math.PI-.55,Math.PI+.55); g.stroke(); if(i===0){ g.globalAlpha=(1-ru)*.14; g.fillStyle='#db2777'; g.beginPath(); g.moveTo(o,y-6*z); g.arc(o,y-6*z,rr,Math.PI-.55,Math.PI+.55); g.closePath(); g.fill(); } }
-    else if(p.shape==='story_loops'){ const cx=x+(i-(n-1)/2)*24*z, rr=(10+vlEase(ru)*30)*z; g.beginPath(); g.ellipse(cx,y-8*z-ru*18*z,rr,rr*.6,i*.5,0,VL_TAU); g.stroke(); g.fillStyle='#db2777'; g.beginPath(); g.arc(cx,y-8*z-ru*18*z,2.4*z*(1-ru),0,VL_TAU); g.fill(); }
-    else { g.beginPath(); g.ellipse(x,y,r,r*.62,0,0,VL_TAU); g.stroke(); } }
+function vlRacket(g,x,y,u,z,p){ p=vlP(p,{shape:'rings',count:3,targetScope:'single'}); const n=vlClamp(Math.round(p.count)||3,3,5), S=p.targetScope==='aoe'?1.7:1; g.save();
+  if(p.shape==='story_loops'){ for(let i=0;i<n;i++){ const ru=vlClamp(u*1.3-i*.14,0,1); if(ru<=0||ru>=1) continue; vpDraw(g,'racket-rings',x+(i-(n-1)/2)*24*z,y-8*z-ru*18*z,64*z,ru,{sy:.7}); } }
+  else if(p.shape==='cone_blast') vpDraw(g,'racket-rings',x+100*z,y-6*z,140*z*S,vlClamp(u*1.3,0,1),{sy:.9,alpha:vlFade(u,.2)});
+  else for(let i=0;i<n-2;i++){ const ru=vlClamp(u*1.3-i*.14,0,1); if(ru<=0||ru>=1) continue; vpDraw(g,'racket-rings',x,y,180*z*S,ru,{sy:p.shape==='jagged_screech'?.8:.62}); }   // the painted rings (art/vfx/racket-rings.webp): one picture holds three, a bigger count plays it again, a little later
   g.restore(); }
 
 // 6. All 6 v11 Prime -> Detonation Bursts: { recipe: 'steam'|'panic_boil'|'hydro_slip'|'short_circuit'|'shatter_glitz'|'sensory_overload' }
 const VL_DET={steam:{t:'Steam Cloud!',c:'#e2e8f0',d:'#475569'},panic_boil:{t:'Panic Boil!',c:'#fb923c',d:'#7c2d12'},hydro_slip:{t:'Hydro-Slip!',c:'#38bdf8',d:'#0c4a6e'},
   short_circuit:{t:'Short Circuit!',c:'#facc15',d:'#713f12'},shatter_glitz:{t:'Shatter Glitz!',c:'#f0abfc',d:'#701a75'},sensory_overload:{t:'Sensory Overload!',c:'#fb7185',d:'#881337'}};
-function vlDetonation(g,x,y,u,z,p){ p=vlP(p,{recipe:'steam'}); const R=VL_DET[p.recipe]||VL_DET.steam, ru=vlClamp(u*2.2,0,1); g.save();
-  g.globalAlpha=1-ru; g.strokeStyle=R.c; g.lineWidth=(8-6*ru)*z; g.beginPath(); g.arc(x,y,(14+vlEase(ru)*72)*z,0,VL_TAU); g.stroke();   // the elemental ring
-  g.globalAlpha=(1-ru)*.9; g.fillStyle=R.c; g.strokeStyle=R.c;
-  for(let i=0;i<8;i++){ const an=i*VL_TAU/8+vlRnd(i)*.3, d=(18+vlEase(ru)*52)*z, px=x+Math.cos(an)*d, py=y+Math.sin(an)*d*.8;   // what flies out depends on the recipe
-    if(p.recipe==='steam'){ g.beginPath(); g.arc(px,py,(7+ru*8)*z,0,VL_TAU); g.fill(); }
-    else if(p.recipe==='panic_boil'){ g.beginPath(); g.arc(px,py-ru*14*z,(3+vlRnd(i+5)*4)*z,0,VL_TAU); g.stroke(); }
-    else if(p.recipe==='hydro_slip'){ vlDrop(g,px,py+ru*10*z,3.2*z,R.c); }
-    else if(p.recipe==='short_circuit'){ g.lineWidth=2.4*z; vlBolt(g,x,y,px,py,i*5+Math.floor(u*12),5*z); g.stroke(); }
-    else if(p.recipe==='shatter_glitz'){ vlStar(g,px,py,(6+vlRnd(i+9)*4)*z,1.4*z,4,ru*3); g.fill(); }
-    else { g.lineWidth=3*z; g.beginPath(); g.moveTo(x+Math.cos(an)*(20+ru*8)*z,y+Math.sin(an)*(20+ru*8)*z); g.lineTo(px,py); g.stroke(); } }
-  if(p.recipe==='sensory_overload'){ g.lineWidth=2*z; for(let k=1;k<=2;k++){ g.beginPath(); g.arc(x,y,(10+ru*34*k)*z+Math.sin(u*40+k)*2*z,0,VL_TAU); g.stroke(); } }
+function vlDetonation(g,x,y,u,z,p){ p=vlP(p,{recipe:'steam'}); const R=VL_DET[p.recipe]||VL_DET.steam; g.save();
+  vpDraw(g,'detonation-pops',x,y,190*z,vlClamp(u*1.6,0,1),{tint:R.c,alpha:vlFade(u,.35)});   // the painted burst (art/vfx/detonation-pops.webp), its colour changed to the recipe's
   const s=u<.22?vlBack(u/.22):1, a=vlFade(u,.25); g.globalAlpha=a; g.translate(x,y-62*z); g.rotate(-.12); g.scale(s,s);   // the lettered callout pops in with a little overshoot
   g.font='italic 900 '+Math.round(17*z)+'px Georgia,"Times New Roman",serif'; g.textAlign='center'; g.textBaseline='middle'; g.lineJoin='round';
   g.lineWidth=6*z; g.strokeStyle=R.d; g.strokeText(R.t,0,0); g.fillStyle=R.c; g.fillText(R.t,0,0); g.restore(); }
@@ -112,25 +94,18 @@ function vlComposure(g,x,y,u,z,p){ p=vlP(p,{pipsShaved:1,triggeredBreak:false});
   for(let i=0;i<N;i++){ const px=x+(i-(N-1)/2)*20*z, order=N-1-i, broken=order<shaved, bt=.14+(broken?order:0)*.08, lu=(u-bt)/.45;   // the pips shatter from the right, one after another
     if(!broken||lu<0){ g.globalAlpha=a; const sh=broken&&u>bt-.1?Math.sin(u*90)*1.6*z:0; g.fillStyle='#f8fafc'; g.strokeStyle=VL_INK; g.lineWidth=2*z; g.beginPath(); g.arc(px+sh,py,7.4*z,0,VL_TAU); g.fill(); g.stroke();
       g.fillStyle='rgba(220,38,38,.35)'; g.beginPath(); g.arc(px+sh-1.6*z,py-1.6*z,2.6*z,0,VL_TAU); g.fill(); if(broken&&u>bt-.1){ g.strokeStyle='#dc2626'; g.lineWidth=1.4*z; g.beginPath(); g.moveTo(px-4*z,py-5*z); g.lineTo(px,py); g.lineTo(px+3*z,py+5*z); g.stroke(); } continue; }
-    if(lu>1) continue; for(let k=0;k<3;k++){ const an=k*VL_TAU/3+vlRnd(i*4+k)*1.4, d=vlEase(lu)*(20+vlRnd(i+k+30)*14)*z, sx=px+Math.cos(an)*d, sy=py+Math.sin(an)*d*.7+lu*lu*34*z;   // three porcelain shards fly and fall
-      g.globalAlpha=(1-lu)*a; g.fillStyle='#f1f5f9'; g.strokeStyle=VL_INK; g.lineWidth=1.4*z; g.save(); g.translate(sx,sy); g.rotate(lu*7+k); g.beginPath(); g.moveTo(-4*z,3*z); g.lineTo(0,-5*z); g.lineTo(4.4*z,3*z); g.closePath(); g.fill(); g.stroke(); g.restore(); } }
+    if(lu>1) continue; vpDraw(g,'composure-break',px,py,58*z,lu,{f0:2,f1:7,alpha:a}); }   // a painted shatter where each pip breaks (art/vfx/composure-break.webp)
   if(p.triggeredBreak){ const ru=vlClamp((u-.3)*2.4,0,1);
-    if(ru>0&&ru<1){ g.globalAlpha=1-ru; g.strokeStyle='#dc2626'; g.lineWidth=(6-4.5*ru)*z; g.beginPath(); for(let k=0;k<=20;k++){ const an=k*VL_TAU/20, q=(10+vlEase(ru)*78)*z*(k%2?1.14:.92); const sx=x+Math.cos(an)*q, sy=y+Math.sin(an)*q*.8; k?g.lineTo(sx,sy):g.moveTo(sx,sy); } g.closePath(); g.stroke(); }   // the full shatter ring
+    if(ru>0&&ru<1) vpDraw(g,'composure-break',x,y,230*z,ru,{f0:2,f1:7,alpha:a});   // the full shatter
     if(u>.38){ const k=vlBack(vlClamp((u-.38)/.2,0,1)); g.globalAlpha=a; g.save(); g.translate(x,py-24*z); g.scale(k,k); g.fillStyle='#fef2f2'; g.strokeStyle='#dc2626'; g.lineWidth=2.4*z;   // the Flustered banner
       g.beginPath(); g.rect(-44*z,-10*z,88*z,20*z); g.fill(); g.stroke(); g.fillStyle='#991b1b'; g.font='italic 900 '+Math.round(12*z)+'px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('Flustered!',0,1*z); g.restore();
       for(let s=0;s<3;s++){ const an=u*11+s*VL_TAU/3; g.globalAlpha=a; g.fillStyle='#fde047'; g.strokeStyle=VL_INK; g.lineWidth=1.2*z; vlStar(g,x+Math.cos(an)*26*z,y-34*z+Math.sin(an)*8*z,5*z,2.2*z,5,an); g.fill(); g.stroke(); } } }   // dizzy stars
   g.restore(); }
 
 // 8. Emerald Heal, Regen, Cleanse & Revive: { healPct: 5..100, cleanse, isRevive, overhealShield }. Draws on the member (P1_VFX_SELF); p._h is the member's height.
-function vlHeal(g,x,y,u,z,p){ p=vlP(p,{healPct:25,cleanse:false,isRevive:false,overhealShield:false}); const H=p._h||90*z, base=y+H*.5, a=vlFade(u,.3), n=Math.round(6+vlClamp(p.healPct,5,100)/100*18); g.save();
-  if(p.isRevive){ const k=vlEase(vlClamp(u*2.5,0,1)), ph=H*2.2*k, gr=g.createLinearGradient(0,base,0,base-ph); gr.addColorStop(0,'rgba(16,185,129,.75)'); gr.addColorStop(1,'rgba(251,191,36,0)');   // the vertical revive pillar
-    g.globalAlpha=a*.8; g.fillStyle=gr; g.fillRect(x-17*z,base-ph,34*z,ph); g.globalAlpha=a*.9; g.fillStyle='rgba(255,255,255,.75)'; g.fillRect(x-5*z,base-ph*.9,10*z,ph*.9); }
+function vlHeal(g,x,y,u,z,p){ p=vlP(p,{healPct:25,cleanse:false,isRevive:false,overhealShield:false}); const H=p._h||90*z, base=y+H*.5, a=vlFade(u,.3), side=H*(p.isRevive?2.7:1.9)*(.85+vlClamp(p.healPct,5,100)/100*.3); g.save();
+  vpDraw(g,'heal-cleanse',x,base-side*.28,side,u,{alpha:a});   // the painted column of healing light (art/vfx/heal-cleanse.webp); a revive draws it taller
   if(p.overhealShield&&u>.3){ const k=vlClamp((u-.3)/.25,0,1); g.globalAlpha=a*k*(.75+.25*Math.sin(u*20)); g.fillStyle='rgba(52,211,153,.2)'; g.strokeStyle='#34d399'; g.lineWidth=3*z; g.beginPath(); g.ellipse(x,y,H*.36,H*.62,0,0,VL_TAU); g.fill(); g.stroke(); }   // overheal turns into a Clean Bill shield glow
-  for(let k=0;k<2;k++){ const ru=vlClamp(u*1.4-k*.2,0,1); if(ru<=0||ru>=1) continue; g.globalAlpha=(1-ru)*a; g.strokeStyle=k?'#fbbf24':'#10b981'; g.lineWidth=3*z; g.beginPath(); g.ellipse(x,base-ru*H,(20+ru*8)*z,(7+ru*2)*z,0,0,VL_TAU); g.stroke(); }   // two rings climb the body
-  for(let i=0;i<n;i++){ const t=vlClamp(u*1.25-vlRnd(i)*.3,0,1); if(t<=0||t>=1) continue; const px=x+(vlRnd(i+20)-.5)*52*z+Math.sin(t*7+i)*7*z, py=base-t*H*1.1; g.globalAlpha=a*(1-t*.5);
-    if(i%3===0){ g.fillStyle='#fde68a'; vlStar(g,px,py,4.4*z,1.2*z,4,t*4); g.fill(); } else { g.fillStyle=i%2?'#34d399':'#a3e635'; g.save(); g.translate(px,py); g.rotate(t*5+i); g.beginPath(); g.ellipse(0,0,4.6*z,2.2*z,0,0,VL_TAU); g.fill(); g.restore(); } }   // rising leaves and sparkles
-  if(p.cleanse){ for(let i=0;i<8;i++){ const t=vlClamp(u*1.3-vlRnd(i+90)*.35,0,1); if(t<=0||t>=1) continue; g.globalAlpha=a*(1-t*.3); g.fillStyle=t<.45?'#64748b':'#fef08a';   // debuff specks dissolve into sparks
-      g.fillRect(x+(vlRnd(i+100)-.5)*38*z-2*z,y+H*.1-t*H*.9-2*z,4*z*(1-t*.4),4*z*(1-t*.4)); } }
   g.restore(); }
 
 Object.assign(P1_VFX,{vfx_core_clobber_impact:vlClobber,vfx_core_sizzle_wave:vlSizzle,vfx_core_drench_splash:vlDrench,vfx_core_razzle_beam_arc:vlRazzle,
@@ -296,15 +271,12 @@ const vlPipRow=(g,x,y,n,z)=>{ for(let i=0;i<n;i++){ vlDisc(g,x+i*10*z,y,3.4*z,'#
 // 16. Delta 360 Black Tarmac Porsche SUV: { speedPxSec: 1150, highBeamAlpha: .85, dustTrail: true }
 // Screeches right to left across the enemy half on the foe's floor with blinding high beams and a trail of jet-wash rings. It draws on the foe, so the whole pass takes (screen + two car lengths) / speed.
 const VL_PORSCHE_LEN=88, vlPorscheMs=p=>Math.max(600,Math.round((VL_W+VL_PORSCHE_LEN*1.8*2)/vlClamp(+(p&&p.speedPxSec)||1150,600,1600)*1000));
-function vlPorsche(g,x,y,u,z,p){ p=vlP(p,{speedPxSec:1150,highBeamAlpha:.85,dustTrail:true}); const L=VL_PORSCHE_LEN*z, s=L/100, fy=y+vlH(p,z)*.5+6*z, cx=VL_W+L*.8-(VL_W+L*2)*u, ba=vlClamp(+p.highBeamAlpha,0,1), tm=u*vlPorscheMs(p)/1000; g.save();
-  if(p.dustTrail){ for(let i=0;i<9;i++){ const d=(i+1)*17*s, rr=(8+i*3.4)*s, sw=Math.sin(tm*16-i*.9); g.globalAlpha=.55*(1-i/10); g.strokeStyle=i%2?'#e2e8f0':'#94a3b8'; g.lineWidth=3*z; g.beginPath(); g.ellipse(cx+54*s+d,fy-12*s-sw*5*s,rr*.5,rr*.34+Math.abs(sw)*3*s,0,0,VL_TAU); g.stroke(); }
-    for(let i=0;i<10;i++){ g.globalAlpha=.4*(1-i/11); vlDisc(g,cx+60*s+i*21*s,fy-6*s-vlRnd(i)*10*s,(7+i*1.6)*s,'rgba(203,213,225,.8)'); } }   // swirling rings and dust puffs behind the car
-  g.translate(cx,fy); g.scale(-1,1); g.lineWidth=2*z; g.lineJoin='round'; g.globalAlpha=1;
-  const bm=g.createLinearGradient(52*s,0,360*s,0); bm.addColorStop(0,'rgba(255,255,230,'+ba+')'); bm.addColorStop(1,'rgba(255,255,230,0)'); g.fillStyle=bm; g.beginPath(); g.moveTo(52*s,-26*s); g.lineTo(360*s,-78*s); g.lineTo(360*s,14*s); g.closePath(); g.fill();   // the high beams
-  vlBox(g,-50*s,-34*s,100*s,24*s,'#111827','#000',7*s); vlPoly(g,[[-28*s,-34*s],[-14*s,-54*s],[22*s,-54*s],[38*s,-34*s]],'#0b1220','#000'); vlPoly(g,[[-22*s,-36*s],[-12*s,-50*s],[0,-50*s],[0,-36*s]],'#7dd3fc'); vlPoly(g,[[4*s,-36*s],[4*s,-50*s],[20*s,-50*s],[32*s,-36*s]],'#7dd3fc');
-  g.fillStyle='rgba(255,255,255,.28)'; g.fillRect(-46*s,-31*s,92*s,3*s); vlBox(g,-8*s,-37*s,2*s,6*s,'#d1d5db'); vlDisc(g,45*s,-24*s,6*s,'#fffbe0','#fde68a');
-  for(const wx of [-30,30]){ vlDisc(g,wx*s,-10*s,10.5*s,'#0f172a','#000'); vlDisc(g,wx*s,-10*s,5*s,'#94a3b8'); g.strokeStyle='#e2e8f0'; g.lineWidth=1.4*z; g.beginPath(); g.moveTo(wx*s,-10*s); g.lineTo(wx*s+Math.cos(tm*40)*5*s,-10*s+Math.sin(tm*40)*5*s); g.stroke(); }
-  g.globalAlpha=ba; g.fillStyle='#fff'; vlStar(g,52*s,-26*s,15*s,3*s,4,tm*3); g.fill();   // the glare at the lamps
+function vlPorsche(g,x,y,u,z,p){ p=vlP(p,{speedPxSec:1150,highBeamAlpha:.85,dustTrail:true}); const L=VL_PORSCHE_LEN*z, fy=y+vlH(p,z)*.5+6*z, cx=VL_W+L*.8-(VL_W+L*2)*u, ba=vlClamp(+p.highBeamAlpha,0,1), tm=u*vlPorscheMs(p)/1000, CW=L*1.7, CH=CW*231/720, lx=cx-CW*.46, ly=fy-CH*.5; g.save();
+  if(p.dustTrail){ for(let k=0;k<6;k++){ const px=cx+CW*.5+k*L*.75, uu=vlClamp((px-cx)/(L*5.2),0,1); vpDraw(g,'porsche-light',px,fy-L*.18,L*1.3,uu,{f0:4,f1:7,sy:.6,alpha:.6*(1-uu*.5)}); } }   // the painted dust and air wash behind the car (art/vfx/porsche-light.webp, cells 5 to 8)
+  const BW=L*3.6; vpDraw(g,'porsche-light',lx-BW*.46,ly,0,.5+.5*Math.sin(tm*30),{w:BW,h:BW*.4,f0:0,f1:1,flip:true,alpha:ba*.6});   // the high beams: cells 1 and 2, narrow end at the lamps
+  g.save(); g.fillStyle='rgba(0,0,0,.34)'; g.beginPath(); g.ellipse(cx,fy,CW*.46,CH*.07,0,0,VL_TAU); g.fill(); g.restore();   // the shadow on the ground
+  vpObject(g,'porsche-car',cx,fy+CH*.02,CW);   // the painted car (art/vfx/porsche-car.webp), nose to the left
+  vpDraw(g,'porsche-light',lx,ly+CH*.04,L*.95,0,{f0:2,f1:2,hold:true,rot:tm*2,alpha:ba*(.7+.3*Math.sin(tm*22))});   // the glare at the lamps: cell 3
   g.restore(); }
 
 // 17. Delta One Privacy-Pod Sliding Doors: { allyIds: [], closeDurationMs: 420, amberLedPulse: true }
@@ -439,9 +411,7 @@ function vlTable(g,x,y,u,z,p){ p=vlP(p,{durationRounds:2,candleFlicker:true}); c
 const vlMoonMs=p=>Math.round(vlClamp(+(p&&p.moonRiseMs)||1800,800,3000)+900);
 function vlMoon(g,x,y,u,z,p){ p=vlP(p,{targetAllyId:'',moonRiseMs:1800,sizzleShave:2}); const H=vlH(p,z), fy=y+H*.5, tot=vlMoonMs(p), rise=vlEase(vlClamp(u*tot/vlClamp(+p.moonRiseMs||1800,800,3000),0,1)), a=vlFade(u,.18), mx=x+34*z, my=VL_HT*.62-rise*VL_HT*.46, R=34*z, tm=u*tot/1000, sh=vlClamp(Math.round(+p.sizzleShave)||2,0,4); g.save();
   vlDim(g,.34*a*rise,'#0a1033'); g.globalAlpha=a*rise;
-  const hg=g.createRadialGradient(mx,my,R*.6,mx,my,R*3.2); hg.addColorStop(0,'rgba(254,243,199,.75)'); hg.addColorStop(1,'rgba(254,243,199,0)'); g.fillStyle=hg; g.beginPath(); g.arc(mx,my,R*3.2,0,VL_TAU); g.fill();   // the glow round it
-  const mg=g.createRadialGradient(mx-R*.3,my-R*.3,R*.1,mx,my,R); mg.addColorStop(0,'#fffbeb'); mg.addColorStop(1,'#fde68a'); g.fillStyle=mg; g.strokeStyle='#d97706'; g.lineWidth=2.4*z; g.beginPath(); g.arc(mx,my,R,0,VL_TAU); g.fill(); g.stroke();
-  g.fillStyle='rgba(180,140,80,.35)'; vlDisc(g,mx-R*.3,my-R*.1,R*.18,'rgba(180,140,80,.35)'); vlDisc(g,mx+R*.25,my+R*.25,R*.24,'rgba(180,140,80,.3)'); vlDisc(g,mx+R*.1,my-R*.45,R*.12,'rgba(180,140,80,.3)');
+  vpDraw(g,'moon-glow',mx,my,R*4.6,.35+.15*Math.sin(tm*3),{f0:2,f1:3,alpha:a*rise});   // the painted full moon and its glow (art/vfx/moon-glow.webp)
   if(rise>.7){ const ca=vlClamp((rise-.7)/.3,0,1); g.globalAlpha=a*ca*.5; const cg=g.createLinearGradient(0,my,0,fy); cg.addColorStop(0,'rgba(254,243,199,.9)'); cg.addColorStop(1,'rgba(254,243,199,.1)'); g.fillStyle=cg; g.beginPath(); g.moveTo(mx-R*.6,my+R*.6); g.lineTo(mx+R*.6,my+R*.6); g.lineTo(x+H*.5,fy); g.lineTo(x-H*.5,fy); g.closePath(); g.fill(); }   // moonlight on the ally
   if(u*tot>vlClamp(+p.moonRiseMs||1800,800,3000)*.8){ const wu=vlClamp((u*tot-vlClamp(+p.moonRiseMs||1800,800,3000)*.8)/(tot*.25),0,1); for(let k=0;k<3;k++){ g.globalAlpha=a*(1-wu)*.7; g.strokeStyle=['#fde68a','#fb923c','#fbbf24'][k]; g.lineWidth=(7-k*2)*z; g.beginPath(); g.ellipse(x-wu*(x+40*z)*.95,fy-H*.45,(8+wu*26)*z,(24+wu*40)*z,0,Math.PI*.5,Math.PI*1.5); g.stroke(); } if(sh&&wu>.1){ g.globalAlpha=a*(1-wu); vlPipRow(g,x-wu*(x+40*z)*.9-5*z*(sh-1),fy-H*.45-60*z,sh,z); } }   // the warm shockwave
   for(let i=0;i<14;i++){ const sx=vlRnd(i)*VL_W, sy=vlRnd(i+9)*VL_HT*.5, tw=.5+.5*Math.sin(tm*5+i*3); g.globalAlpha=a*rise*tw*.9; g.fillStyle='#fff'; vlStar(g,sx,sy,2.6*z,.6*z,4,0); g.fill(); }
@@ -488,8 +458,7 @@ function vlPier(g,x,y,u,z,p){ p=vlP(p,{fishTier:'striper',tallySpent:0,showFoldi
 const VL_PEPPER_MS=2300;
 function vlPepper(g,x,y,u,z,p){ p=vlP(p,{coneWidthDeg:42,instantBurnTicks:2}); const H=vlH(p,z), a=vlFade(u,.18), fl=vlEase(vlClamp(u/.3,0,1)), px=x-14*z-fl*44*z, py=y-H*.15-fl*H*.22, sw=1+.25*vlClamp((u-.25)/.12,0,1), cw=vlClamp(+p.coneWidthDeg||42,15,80)*Math.PI/180, nt=vlClamp(Math.round(+p.instantBurnTicks)||2,0,4), tm=u*VL_PEPPER_MS/1000, foe=vlFoeOf(p,x,y,z); g.save(); g.globalAlpha=a; g.lineJoin='round'; g.lineWidth=2.2*z;
   g.fillStyle='#fde68a'; g.strokeStyle='#92400e'; vlBox(g,x-24*z,y+H*.1,30*z,7*z,'#fcd9b0','#92400e',3*z);   // the open palm
-  if(u>.3){ const ru=vlClamp((u-.3)/.5,0,1), ang=Math.atan2(foe.y-py,foe.x-px), L=Math.hypot(foe.x-px,foe.y-py)+40*z, mx=px-12*z; for(let k=0;k<3;k++){ g.globalAlpha=a*(1-Math.max(0,(u-.82)/.18))*(.75-k*.14); g.fillStyle=['#dc2626','#f97316','#fde047'][k]; const sp=cw*(1-k*.28), len=L*vlEase(ru)*(1-k*.1); g.beginPath(); g.moveTo(mx,py); for(let s=0;s<=10;s++){ const q=s/10, an=ang-sp*.5+sp*q, r=len*(.92+.08*Math.sin(q*15+tm*18+k)); g.lineTo(mx+Math.cos(an)*r,py+Math.sin(an)*r); } g.closePath(); g.fill(); }   // the roaring cone
-    for(let i=0;i<12;i++){ const t=vlClamp(ru*1.2-vlRnd(i)*.4,0,1); if(t<=0||t>=1) continue; const an=ang+(vlRnd(i+3)-.5)*cw*.8, r=L*t; g.globalAlpha=a*(1-t); vlDisc(g,mx+Math.cos(an)*r,py+Math.sin(an)*r,(3+vlRnd(i+9)*4)*z,i%2?'#fde047':'#fb923c'); }   // embers
+  if(u>.3){ const ru=vlClamp((u-.3)/.5,0,1), ang=Math.atan2(foe.y-py,foe.x-px), L=Math.hypot(foe.x-px,foe.y-py)+40*z, mx=px-12*z; const len=L*vlEase(ru); vpDraw(g,'pepper-flame',mx+Math.cos(ang)*len*.48,py+Math.sin(ang)*len*.48,0,ru,{w:len*1.12,h:len*.78*(cw/.73),rot:ang-Math.PI,alpha:a*(1-Math.max(0,(u-.82)/.18))});   // the roaring cone is the painted flame (art/vfx/pepper-flame.webp), its embers painted in
     for(let i=0;i<nt;i++){ const t=vlClamp((ru-.5)*2-i*.25,0,1); if(t<=0) continue; g.globalAlpha=a*t*(1-Math.max(0,(u-.86)/.14)); vlPoly(g,[[foe.x-8*z+i*16*z,foe.y-(foe.h||90*z)*.7],[foe.x+i*16*z,foe.y-(foe.h||90*z)*.7-14*z],[foe.x+8*z+i*16*z,foe.y-(foe.h||90*z)*.7]],'#f97316','#7c2d12'); } }   // burn tick flames over the foe
   g.globalAlpha=a; g.save(); g.translate(px,py); g.scale(sw,sw); g.rotate(-.5); g.fillStyle='#dc2626'; g.strokeStyle='#450a0a'; g.beginPath(); g.moveTo(-6*z,-12*z); g.quadraticCurveTo(-20*z,2*z,-6*z,24*z); g.quadraticCurveTo(14*z,34*z,16*z,10*z); g.quadraticCurveTo(18*z,-8*z,8*z,-12*z); g.closePath(); g.fill(); g.stroke(); g.fillStyle='#166534'; g.strokeStyle='#052e16'; g.beginPath(); g.moveTo(-8*z,-12*z); g.lineTo(0,-24*z); g.lineTo(10*z,-12*z); g.closePath(); g.fill(); g.stroke();
   g.fillStyle='#fff'; vlDisc(g,-4*z,2*z,3.2*z,'#fff','#450a0a'); vlDisc(g,8*z,4*z,3.2*z,'#fff','#450a0a'); vlDisc(g,-5*z,3*z,1.4*z,'#111'); vlDisc(g,7*z,5*z,1.4*z,'#111'); g.strokeStyle='#450a0a'; g.lineWidth=2*z; g.beginPath(); g.moveTo(-9*z,-3*z); g.lineTo(-1*z,0); g.moveTo(11*z,-1*z); g.lineTo(5*z,1*z); g.stroke(); if(u>.3){ g.fillStyle='#450a0a'; g.beginPath(); g.ellipse(2*z,15*z,5*z,7*z*(.5+.5*Math.sin(tm*20)),0,0,VL_TAU); g.fill(); } g.restore();   // a ghost pepper with a face
@@ -583,7 +552,7 @@ function vlGym(g,x,y,u,z,p){ p=vlP(p,{mode:'gym_pyro',composureCap:4}); const H=
     vlText(g,'FAMILY RUCKUS',cx,cy+90*s,17*z/1.8,'#fef3c7','#312e81'); }
   else { const ru=vlEase(vlClamp(u/.3,0,1)), by=VL_HT*.58; g.save(); g.globalAlpha=a*ru; for(let r=0;r<4;r++){ const ty=by-r*18*z+(1-ru)*60*z; vlBox(g,VL_W*.1+r*16*z,ty,VL_W*.8-r*32*z,16*z,r%2?'#1e1b4b':'#312e81','#a855f7',2*z); g.strokeStyle=['#22d3ee','#f472b6','#a3e635','#facc15'][r]; g.lineWidth=2.4*z; g.beginPath(); g.moveTo(VL_W*.1+r*16*z,ty+2*z); g.lineTo(VL_W*.9-r*16*z,ty+2*z); g.stroke();
       for(let i=0;i<12;i++){ const hx=VL_W*.14+r*16*z+i*(VL_W*.72-r*32*z)/11, jump=Math.max(0,Math.sin(tm*8+i*1.7+r))*5*z; vlDisc(g,hx,ty-3*z-jump,3.6*z,['#fbbf24','#f472b6','#38bdf8','#a3e635'][(i+r)%4],'#1e1b4b'); } } g.restore();   // neon bleachers and the crowd
-    if(u>.22){ for(const fx of [VL_W*.16,VL_W*.84]){ for(let i=0;i<18;i++){ const t=vlClamp(((u-.22)*1.6+vlRnd(i+fx)*.5)%1,0,1), an=-Math.PI*.5+(vlRnd(i+3)-.5)*.9, d=t*(110+vlRnd(i)*60)*z; g.globalAlpha=a*(1-t); vlDisc(g,fx+Math.cos(an)*d*.7,by+10*z+Math.sin(an)*d-t*t*40*z,(2.4+vlRnd(i+9)*2)*z,i%2?'#fde047':'#fb923c'); } } }   // pyro fountains
+    if(u>.22){ for(const fx of [VL_W*.16,VL_W*.84]) vpDraw(g,'gym-pyro',fx,by-40*z,190*z,vlClamp((u-.22)/.6,0,1),{alpha:a}); }   // pyro: painted firework bursts either side (art/vfx/gym-pyro.webp)
   }
   g.restore(); }
 
