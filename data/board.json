@@ -2144,16 +2144,12 @@
    "ask": "setup",
    "fyi": true,
    "blocks": [],
-   "next": "Night of 2026-11-28. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Battle screen: is the mock your mockup now?: Open https://trivituso81.github.io/adventures-of-tom/battle-story/compare-exact.jpg to see your mockup beside the mock at the Duo's size. Then open ADMIN > Battle system > Battle screen: storybook proposal ... (full steps on the card). Starts used: 0 of 5. Limits of the night QA: the test browser is Chromium on a server, not Safari on the iPhone; it cannot hear, cannot judge touch, and cannot see the Duo fold.",
+   "next": "Night of 2026-11-29. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Stuck twice: Move Workbench: the hit of a staged move could: Card c-hitmark (Move Workbench: the hit of a staged move could not be moved) stalled again after its one automatic rescue. The rescue started 5:27 AM and went quiet for 2 hours. Tap Start again to give it a fresh session, or Not needed to retire it.; Look at the painted move effects: Open ADMIN > BATTLE GUIDE, open each of these moves, and press the preview of the whole move: Windex Spritz (drench splash); Glitter-Brush Flick (razzle bolt); Lounge Pass Flex (racket rings); \"Don't Leave Me!\" Meltdown (detonation); Zone One Blockade ... (full steps on the card). Starts used: 0 of 5. Limits of the night QA: the test browser is Chromium on a server, not Safari on the iPhone; it cannot hear, cannot judge touch, and cannot see the Duo fold.",
    "chat": {
     "url": "https://claude.ai/code/cse_01RXeukEJLmj5a5ydSskzMGQ",
     "opening": "board"
    },
    "history": [
-    {
-     "d": "2026-11-22",
-     "t": "Shipped as t-lastnight: Last night's Needs you lines now say what to do, not only the card's name"
-    },
     {
      "d": "2026-11-25",
      "t": "Night of 2026-11-25: Night of 2026-11-25. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Watc"
@@ -2190,10 +2186,14 @@
     {
      "d": "2026-11-28",
      "t": "Night of 2026-11-28: Night of 2026-11-28. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Batt"
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Night of 2026-11-29: Night of 2026-11-29. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Stuc"
     }
    ],
    "created": "2026-11-21",
-   "changed": "2026-11-28",
+   "changed": "2026-11-29",
    "sections": [
     [
      "Ran",
@@ -2222,7 +2222,8 @@
     [
      "Needs you",
      [
-      "Battle screen: is the mock your mockup now?: Open https://trivituso81.github.io/adventures-of-tom/battle-story/compare-exact.jpg to see your mockup beside the mock at the Duo's size. Then open ADMIN > Battle system > Battle screen: storybook proposal ... (full steps on the card)"
+      "Stuck twice: Move Workbench: the hit of a staged move could: Card c-hitmark (Move Workbench: the hit of a staged move could not be moved) stalled again after its one automatic rescue. The rescue started 5:27 AM and went quiet for 2 hours. Tap Start again to give it a fresh session, or Not needed to retire it.",
+      "Look at the painted move effects: Open ADMIN > BATTLE GUIDE, open each of these moves, and press the preview of the whole move: Windex Spritz (drench splash); Glitter-Brush Flick (razzle bolt); Lounge Pass Flex (racket rings); \"Don't Leave Me!\" Meltdown (detonation); Zone One Blockade ... (full steps on the card)"
      ]
     ],
     [
@@ -2238,7 +2239,7 @@
      ]
     ]
    ],
-   "night_key": "2026-11-28",
+   "night_key": "2026-11-29",
    "tag": "t-lastnight",
    "after": "nothing for Tom: end"
   },
@@ -10805,6 +10806,10 @@
     {
      "d": "2026-11-29",
      "t": "Pictures job: made 4 pictures, QA: 14 of 15, 16 of 16, 16 of 16, 16 of 16. Spent about $0.24."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
     }
    ],
    "gen": {
@@ -10875,13 +10880,13 @@
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
     "opening": "unknown"
-   }
+   },
+   "fyi": true
   },
   {
    "id": "c-vfxpaint2",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "done",
    "theme": "Battle Animations",
    "tag": "vfxpaint2",
    "title": "Painted effects: bake and wire the approved pictures",
@@ -10898,6 +10903,10 @@
     {
      "d": "2026-11-29",
      "t": "Tom (11:48): \"I approved some can you implement them so I can check them out\". Built the baker, engine/vfx-paint.js and wired the approved ones (vfxpaint2)."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as vfxpaint2: the ten approved painted effects are drawn in the game"
     }
    ],
    "prompt": {
@@ -10908,7 +10917,12 @@
     "model": "Claude Sonnet 5.5 (row C: a new bake tool and engine module with the design written in the plan, tests catch mistakes)",
     "effort": "high (a new bake tool and a new engine module built in one session, no code written to follow)",
     "text": "Read CLAUDE.md and claude/handoff-rules.md, then data/board.json and claude/vfxpaint-plan.md (all of it). Your first push is the commit \"board: start c-vfxpaint2\". Tom has approved the four Art Library pictures prop-vfx-clobber-impact, prop-vfx-drench-splash, prop-vfx-porsche-car and prop-vfx-porsche-light (look at each approved file in art/raw/props first; if one is not approved, stop and say which). Build step 2 of the plan. Write tools/sprite-bake/bake_vfx_paint.py: find each frame from the ink, turn black into transparency by the brightest channel for the black sheets, key the car on magenta, make the shadow pictures for the effects flagged for a ground shadow, write the atlas webp files into art/vfx/. Write engine/vfx-paint.js (VFXPAINT.draw: frame chosen by u with a cross-fade, add and normal blend, tint for drench, shadow drawn first, a multi-hit clobber replays the frames at each hit offset) and data/vfx-paint.js. Wire vfx_core_clobber_impact, vfx_core_drench_splash and setpiece_black_porsche_suv in engine/vfx-library.js and delete their three code drawers (purge rule, no fallback); keep P1_VFX_MS, the layers, the targets and the params as they are. The moves to try are move-tarmac-porsche-transfer, move-burpee-blitz and move-cool-mist-humidifier (check in data/moves that each names its effect). Add tools/vfx_paint_test.py and run the tests listed in section 6 of the plan. Look at all three effects in real fights in portrait and landscape before pushing. Do not convert any other effect. End with one Tom card, ask play, that sends him to a real fight with those three moves and asks keep or change. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
+    "opening": "unknown"
+   },
+   "done": "2026-11-29"
   },
   {
    "id": "b-guideuse-46232869401",
@@ -11992,6 +12006,24 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
+   "title": "Painted move effects: plan and 3 proof entries",
+   "first": "2026-11-28T22:22:53-08:00",
+   "last": "2026-11-29T12:09:02-08:00",
+   "tags": [
+    "vfxpaint1",
+    "board-vfxgen",
+    "board-vfxgen2",
+    "vfxpaint2"
+   ],
+   "cards": [
+    "c-vfxpaint1",
+    "t-vfxpaint-gen",
+    "t-vfxpaint-gen2",
+    "c-vfxpaint2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukCu3XGBfwTPLdLfvDk",
    "title": "Battle Guide: upload my own animation video",
    "first": "2026-11-29T09:44:04-08:00",
@@ -12015,22 +12047,6 @@
    ],
    "cards": [
     "c-guidequeue"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
-   "title": "Painted move effects: plan and 3 proof entries",
-   "first": "2026-11-28T22:22:53-08:00",
-   "last": "2026-11-29T10:00:19-08:00",
-   "tags": [
-    "vfxpaint1",
-    "board-vfxgen",
-    "board-vfxgen2"
-   ],
-   "cards": [
-    "c-vfxpaint1",
-    "t-vfxpaint-gen",
-    "t-vfxpaint-gen2"
    ]
   },
   {
@@ -19473,8 +19489,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "137b4a4f7c10f1bfefa25a7fc88197d81800d479",
- "synced_at": "2026-11-29T19:17:07+00:00",
+ "synced": "4312faad23fdbf77e9f1980b3feabeb64301385e",
+ "synced_at": "2026-11-29T20:09:57+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -19608,6 +19624,6 @@
    ],
    "2026-11-28": []
   },
-  "reported": "2026-11-28"
+  "reported": "2026-11-29"
  }
 }
