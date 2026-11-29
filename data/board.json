@@ -11096,6 +11096,62 @@
      "t": "New card, being built in the conversation Tom is in (do not start another session for it). Tom (09:33): \"in the battle guide animation preview tom just glides without walking still\". runwarm1 (11-28) fixed the wrong cause."
     }
    ]
+  },
+  {
+   "id": "t-ownvideo-loungepass",
+   "title": "Make Lounge Pass Flex yourself and send it back",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "animations",
+   "fyi": false,
+   "next": "In your video tool, upload the start frame (tom-start-frame-1080x1080.png from the chat) as the first frame, paste lounge-pass-flex-prompt.txt, and use the settings given in the chat (Wan 3.0 image to video, 1:1, 1080p, 5 seconds, no audio, seed 81). Download the MP4 and attach it to a new chat opened with the prompt on card c-ownvideo-cut.",
+   "blocks": [
+    "c-ownvideo-cut"
+   ],
+   "created": "2026-11-29",
+   "changed": "2026-11-29",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Tom (09:37): \"I want to try generating an animation by myself and then give it back to you as a test.\" Added by this conversation."
+    }
+   ]
+  },
+  {
+   "id": "c-ownvideo-cut",
+   "tag": "ownvideo1",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Put Tom's own Lounge Pass Flex video through the checks",
+   "next": "Waits on Tom card Make Lounge Pass Flex yourself and send it back. When the MP4 arrives: run the checks a Battle Guide take gets, report the numbers beside take 7, and cut it only if Tom says to use it.",
+   "blocks": [],
+   "waiting_on": "tom",
+   "after": "nothing for Tom: end",
+   "created": "2026-11-29",
+   "changed": "2026-11-29",
+   "chat": {
+    "url": "",
+    "opening": "\"I want to try generating an animation by myself and then give it back to you as a test\""
+   },
+   "prompt": {
+    "what": "Checks the Lounge Pass Flex video Tom made himself in an outside tool.",
+    "before": [
+     "Make the video from the start frame and prompt sent in the earlier chat.",
+     "Attach the MP4 to the new conversation."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the check scripts exist)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and card c-ownvideo-cut in data/board.json. Your first push is the commit board: start c-ownvideo-cut. Tom attached an MP4 of Lounge Pass Flex made outside the Battle Guide from art/clips/start/tom-hero.png framed 1080x1080 (tools/art-library/wangen.py fit_frame_wide) with the prompt of move:lounge_pass_flex in data/guide-prompts.json. Run the tools/guidegen/make_take.py checks on it, report the numbers beside take 7, and do not install it until Tom says so. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "New card from Tom (09:37)."
+    }
+   ]
   }
  ],
  "sessions": [
