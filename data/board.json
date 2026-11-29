@@ -11647,6 +11647,39 @@
    "blocks": [],
    "created": "2026-11-28",
    "changed": "2026-11-28"
+  },
+  {
+   "id": "c-hitmark",
+   "tag": "hitmark1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Move Workbench: the hit of a staged move could not be moved",
+   "next": "Being built in the conversation Tom is in: a Set to where the preview is button on The hit lands for a staged move.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM",
+    "opening": "\"How do I change the timing of the hit\""
+   },
+   "prompt": {
+    "what": "Lets Tom move the hit of a staged move from the Timing section of the Move Workbench.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Fable 5.2 (the session Tom was already in)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md and card c-hitmark in data/board.json. Your first push is the commit board: start c-hitmark. In battle-guide.html the row The hit lands of a staged move whose hit is a named moment gets the button Set to where the preview is, which moves that moment to the paused preview. Test: python3 tools/movebench/page_test.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "New card, being built in the conversation Tom is in (do not start another session for it). Tom (20:40): \"How do I change the timing of the hit\""
+    }
+   ]
   }
  ],
  "sessions": [
