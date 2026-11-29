@@ -11100,7 +11100,7 @@
    "created": "2026-11-29",
    "changed": "2026-11-29",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukFqHtgL1uY1WawEene",
     "opening": "\"I want to try generating an animation by myself and then give it back to you as a test\""
    },
    "prompt": {
@@ -12020,11 +12020,13 @@
  "sessions": [
   {
    "url": "https://claude.ai/code/session_01RXeukFqHtgL1uY1WawEene",
-   "title": "board: add Tom card and waiting Claude card for Tom's own Lounge Pass Flex video test",
+   "title": "Put Tom's own Lounge Pass Flex video through the checks",
    "first": "2026-11-29T09:40:52-08:00",
-   "last": "2026-11-29T12:13:19-08:00",
+   "last": "2026-11-29T12:49:39-08:00",
    "tags": [],
-   "cards": []
+   "cards": [
+    "c-ownvideo-cut"
+   ]
   },
   {
    "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
@@ -19502,8 +19504,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "0da336b4e206a4ea4e39551b4f3924f4819ac98b",
- "synced_at": "2026-11-29T20:14:07+00:00",
+ "synced": "fb6e8f603e1e1cebbc2a72bc4691069e02199e41",
+ "synced_at": "2026-11-29T20:50:25+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
