@@ -8562,41 +8562,6 @@
    ]
   },
   {
-   "id": "svc-voice-gen",
-   "service": "voice-gen",
-   "lane": "elevenlabs",
-   "col": "done",
-   "theme": "Tools",
-   "title": "voice-gen run finished (skipped, nothing to do)",
-   "next": "Nothing needed.",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/45904459655",
-   "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukDoRTv4JhJghg7amKk",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "voice-gen started."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Rescue started (Quiet: the conversation may have stopped). One automatic session decides: finish it, back to Tom, start next, or retire."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Retired by rescue: run 45904459655 completed as skipped (nothing to run), so there is nothing to finish."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-27",
-   "reruns": 1,
-   "rerun_at": "2026-11-21T21:31:38+00:00",
-   "started_at": "2026-11-27T08:46:45+00:00",
-   "done": "2026-11-27"
-  },
-  {
    "id": "c-hitstoplab1",
    "tag": "hitstoplab1",
    "lane": "claude",
@@ -11916,6 +11881,31 @@
      "t": "Added by c-trimall (build trimall1)."
     }
    ]
+  },
+  {
+   "id": "svc-voice-gen",
+   "service": "voice-gen",
+   "lane": "elevenlabs",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "voice-gen is running",
+   "next": "voice-gen is running",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46230310315",
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "voice-gen started."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "reruns": 1,
+   "rerun_at": "2026-11-21T21:31:38+00:00"
   }
  ],
  "sessions": [
