@@ -10963,10 +10963,10 @@
    "title": "Watch Tom's recut idle",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "wait",
+   "col": "done",
    "ask": "animations",
    "fyi": true,
-   "next": "Waits on the card Tom idle: cut take 7 with breath and blink. Nothing to do yet.",
+   "next": "Answered in the chat: the recut breathes but has no blink. The idle stays in the game until card Tom idle: a start picture the video breathes from.",
    "blocks": [],
    "created": "2026-11-28",
    "changed": "2026-11-28",
@@ -10994,10 +10994,14 @@
     {
      "d": "2026-11-28",
      "t": "Tom (15:13), on build idlebreath1: \"Ok but now the blink is gone....\". Waits on c-idletake7."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Closed: Tom answered in the chat (15:13)."
     }
    ],
    "build": "idlebreath1",
-   "waiting_on": "claude"
+   "done": "2026-11-28"
   },
   {
    "id": "c-guidetakes",
@@ -11168,7 +11172,7 @@
    "title": "Make one new take of Tom's idle",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "setup",
    "next": "Open ADMIN > BATTLE GUIDE > Animations > Tom > Idle (standing and breathing) and press Make another once ($0.50, charged once). Wait for the line to say Ready (6 to 8 minutes). Do not press Use this take. Then press I did this here. Why: the blink is gone because take 6 never had one, and this take is the first with a new seed, so it is a different performance. Claude measures it before it goes in the game. Blocks the card Tom idle: cut take 7 with breath and blink.",
    "blocks": [
@@ -11181,19 +11185,23 @@
     {
      "d": "2026-11-28",
      "t": "Added by c-guideseed after Tom (15:13): \"Ok but now the blink is gone....\""
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Tom made take 7 (16:08). Measured in the chat: the same performance as takes 2 to 6."
     }
-   ]
+   ],
+   "done": "2026-11-28"
   },
   {
    "id": "c-idletake7",
    "tag": "idletake7",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Tom idle: cut take 7 with breath and blink",
-   "next": "Waits on Tom card Make one new take of Tom's idle.",
+   "next": "Not wanted: take 7 was measured in the chat (chest 0.82, the same nod, no blink while the face is level) and was not put in the game. Next: card Tom idle: a start picture the video breathes from.",
    "after": "t-idlerecut-watch",
    "blocks": [
     "t-idlerecut-watch"
@@ -11213,8 +11221,13 @@
     {
      "d": "2026-11-28",
      "t": "New card, waits on t-idletake7."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Retired, not wanted: measured in the conversation Tom was in. Row 8 of claude/idle-history.md."
     }
-   ]
+   ],
+   "done": "2026-11-28"
   },
   {
    "id": "c-loungehold",
@@ -11281,7 +11294,7 @@
    "title": "Make one new take of Lounge Pass Flex",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "animations",
    "fyi": true,
    "next": "Open ADMIN > BATTLE GUIDE > Animations > Tom > Lounge Pass Flex. Reload the page first. In the PROMPT box the last sentence must say swats the card once (the word down is gone); if it still says down, press Reset to original under the prompt. Press Make another once (the price is on the button, charged once) and wait for Ready. What you should see: the card stays in his hand through the swat and goes back in his pocket. Press All good or Something is wrong.",
@@ -11292,8 +11305,13 @@
     {
      "d": "2026-11-28",
      "t": "Added by c-loungehold."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Tom made take 7 (16:08) and said (16:50): \"I will use this, but I still feel that it is inferior to the previous version with the old hero, and I just don't know why\". He keeps the card in his hand in take 7."
     }
-   ]
+   ],
+   "done": "2026-11-28"
   },
   {
    "id": "c-tapfeel",
@@ -11340,6 +11358,89 @@
     }
    ],
    "done": "2026-11-28"
+  },
+  {
+   "id": "c-wideroom",
+   "tag": "wideroom1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Battle Guide: Room for a reaching arm was ignored",
+   "next": "Shipped as build wideroom1: the video job now reads the move's frame setting. Waits on Tom card Make Lounge Pass Flex in the wide frame.",
+   "blocks": [
+    "t-wideroom-take"
+   ],
+   "after": "t-wideroom-take",
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM",
+    "opening": "\"I still feel that it is inferior to the previous version with the old hero...\""
+   },
+   "prompt": {
+    "what": "Makes the video job read a move's Room for a reaching arm setting, which it ignored.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Fable 5.2 (the session Tom was already in)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md and card c-wideroom in data/board.json. Your first push is the commit board: start c-wideroom. Add /data/moves/ to the sparse checkout list of .github/workflows/guide-work.yml so frame_of in tools/guidegen/worker.py can read a move's spec. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "New card, being built in the conversation Tom is in (do not start another session for it). Tom (16:50): \"I will use this, but I still feel that it is inferior to the previous version with the old hero, and I just don't know why\""
+    }
+   ]
+  },
+  {
+   "id": "t-wideroom-take",
+   "title": "Make Lounge Pass Flex in the wide frame",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "animations",
+   "fyi": true,
+   "next": "Open ADMIN > BATTLE GUIDE > Animations > Tom > Lounge Pass Flex and reload the page. The Make another button should now say $0.75 (the wide frame). Press it once and wait for Ready. What you should see: his whole arm and the card stay inside the picture when he reaches, the way the old version did. Press All good or Something is wrong.",
+   "blocks": [],
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Added by c-wideroom."
+    }
+   ]
+  },
+  {
+   "id": "c-idlestart",
+   "tag": "idlestart1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Tom idle: a start picture the video breathes from",
+   "next": "Compare the old and new hero start pictures, change one thing in the new one's pose inside the Direct-Hero rules, and prove it on one measured video.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "prompt": {
+    "what": "Finds what in the new hero's start picture makes every idle video nod and turn its head, and tests one change to it.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (comparing pictures and video frames by eye and by measure)",
+    "effort": "high (seven videos have missed; the cause is not known yet)",
+    "text": "Read CLAUDE.md (the sections Fix a miss with the smallest change, Battle Animation Pipeline Lock and Direct-Hero start frames) and the whole of claude/idle-history.md, then card c-idlestart in data/board.json. Your first push is the commit board: start c-idlestart. Tom's battle idle: seven videos of the new hero, with the approved prompt and settings and two seeds, all give the same performance (chest rise 0.82 to 1.14 percent, the face lifts then drops 1.2 to 1.4 percent in a nod, the blink happens inside the nod); the approved old idle has chest 0.56, face moving the other way by 0.6, a blink at rest. The prompt and the seed are ruled out. The one thing that differs is the start picture. Step 1, no spending: put the old hero's first frame (git show 96e77fa^:art/raw/clips/wan-tom-idle-v1.mp4, frame 0) beside the new art/clips/start/tom-hero.png and take 7's frame 0 (branch guidegen, takes/body-tom-idle/t7.mp4); list every difference in pose, head direction, eye direction, framing and size, with pictures. The check's words on takes 5 and 7 were Head turns from left to forward. Step 2: write in claude/idle-history.md which ONE difference you think causes the nod and head turn, with the evidence, and how the start picture can be changed for it inside the Direct-Hero rule (the Hero pixels are the authority; nothing regenerates the face from text). If the change needs a new picture from Tom, stop there: add one Tom card with ask pictures and its Art Library link, and move this card to wait on it. Step 3, only if the change can be made from pixels you have: make the start picture, add one row for the try in claude/idle-history.md, and add a Tom card to make ONE take in the Battle Guide ($0.50, his tap); the session that measures it uses the method in claude/idle-history.md and python3 -I tools/clip-bake/idle_check.py, and puts nothing in the game that fails it or has no blink at rest. Tests for whatever you touch, python3 tools/board_check.py, python3 tools/smoke.py, the docs/CHANGES.md heading for build idlestart1, bump_tags. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "New card after idle take 7 (seed 87) measured the same as takes 2 to 6. Tom (14:44): \"I just want to get this right and come up with the methodology to get it right\"."
+    }
+   ]
   }
  ],
  "sessions": [
