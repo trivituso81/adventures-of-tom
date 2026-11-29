@@ -11777,6 +11777,39 @@
      }
     }
    }
+  },
+  {
+   "id": "c-guidequeue",
+   "tag": "guidequeue1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Tools",
+   "night": false,
+   "title": "Battle Guide: queue as many requests as I want",
+   "next": "Being built in the conversation Tom is in: every Battle Guide button that sends work (Make another video, Update the prompt, Update and make) adds to a line and never waits for the one before; nothing in the line is dropped by GitHub.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-11-29",
+   "changed": "2026-11-29",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDPwM1wbeNR3pSH1sw",
+    "opening": "\"Make sure that any action in the battle guide battle animations that I submit to you generator GitHub etc has a queuing system\""
+   },
+   "prompt": {
+    "what": "Makes every Battle Guide request queue up behind the others instead of blocking.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (the session Tom was already in)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md and card c-guidequeue in data/board.json. Your first push is the commit board: start c-guidequeue. Finish the queueing work the card's history describes. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "New card, being built in the conversation Tom is in. Tom (10:14): \"Make sure that any action in the battle guide battle animations that I submit to you generator GitHub etc has a queuing system so I can queue as many things as I want and then let them all process.\""
+    }
+   ]
   }
  ],
  "sessions": [
