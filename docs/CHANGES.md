@@ -1,3 +1,10 @@
+## trimall1 (2026-11-28): the other body videos start at their first movement
+
+Card c-trimall. Tom: "this is a problem across the board". Measured the standing-still lead-in of all 82 baked clips (picture difference inside each cut) and trimmed the ones with 0.3 s or more that are body states: Rose dodge 1.2 s, give 1.2 s, guard 0.8 s, cast 0.6 s, victory 0.6 s, KO 0.5 s; Tom victory 1.1 s, guard 0.5 s, cast 0.6 s, KO (the accidental 2 picture trim is replaced); TNB guard 0.8 s; Grace victory 0.4 s; Bigone defeated 0.8 s and flustered 0.4 s; Mudling defeated 0.6 s. Each trim starts one picture before the first movement, to the last picture.
+- Not trimmed: Grace cast (movement only at the very end of its cut, looks like a measuring artefact), idle loops, and attack videos (their lead-in is the wind-up, set by each move's timing).
+- Tests: trim_test passes; spec_test and golden_test show the same two lounge_pass_flex failures as before this build.
+- Not done: a played check in a fight (card t-trimallplay).
+
 ## hittrim1 (2026-11-28): Tom, TNB and Rose start their hit reaction at the flinch
 
 Card c-hittrim. Tom (every hit, too late). Measured the motion in each family hit video: Tom's own saved trim started at picture 26 of 48, when he is already fully hunched (the start of the flinch was cut off); TNB and Rose had about 0.67 s and 0.61 s of standing still before the flinch (Tom's was about 0.94 s before his trim); Grace and Deedee were already cut at the flinch. Trims now (0-based, both kept): Tom 16 to 39, TNB 11 to 47, Rose 10 to 54, each starting 2 video frames before the first movement, like Grace's. Tom's end picture is unchanged. Written through `specwrite.set_trim`, bundled into `data/move-specs.js`.

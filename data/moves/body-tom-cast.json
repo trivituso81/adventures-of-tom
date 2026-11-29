@@ -1,10 +1,14 @@
 {
  "v": 1,
  "id": "body:tom:cast",
- "rev": 1,
+ "rev": 2,
  "live": {
   "body": {
-   "clip": "tom_cast"
+   "clip": "tom_cast",
+   "trim": {
+    "from": 8,
+    "to": 69
+   }
   }
  },
  "draft": null,
@@ -15,6 +19,12 @@
    "at": "2026-11-26T22:00:00-08:00",
    "by": "migration",
    "what": "written from the tables the engine reads today"
+  },
+  {
+   "rev": 2,
+   "at": "2026-11-29T05:34:59Z",
+   "by": "claude",
+   "what": "body:tom:cast: trim pictures 8 to 69"
   }
  ]
 }

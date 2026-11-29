@@ -1,10 +1,14 @@
 {
  "v": 1,
  "id": "body:bigone:die",
- "rev": 1,
+ "rev": 2,
  "live": {
   "body": {
-   "clip": "bigone_defeated"
+   "clip": "bigone_defeated",
+   "trim": {
+    "from": 16,
+    "to": 33
+   }
   }
  },
  "draft": null,
@@ -15,6 +19,12 @@
    "at": "2026-11-26T22:00:00-08:00",
    "by": "migration",
    "what": "written from the tables the engine reads today"
+  },
+  {
+   "rev": 2,
+   "at": "2026-11-29T05:34:58Z",
+   "by": "claude",
+   "what": "body:bigone:die: trim pictures 16 to 33"
   }
  ]
 }

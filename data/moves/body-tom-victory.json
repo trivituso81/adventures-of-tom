@@ -1,10 +1,14 @@
 {
  "v": 1,
  "id": "body:tom:victory",
- "rev": 1,
+ "rev": 2,
  "live": {
   "body": {
-   "clip": "tom_victory"
+   "clip": "tom_victory",
+   "trim": {
+    "from": 15,
+    "to": 74
+   }
   }
  },
  "draft": null,
@@ -15,6 +19,12 @@
    "at": "2026-11-26T22:00:00-08:00",
    "by": "migration",
    "what": "written from the tables the engine reads today"
+  },
+  {
+   "rev": 2,
+   "at": "2026-11-29T05:34:59Z",
+   "by": "claude",
+   "what": "body:tom:victory: trim pictures 15 to 74"
   }
  ]
 }

@@ -4,7 +4,11 @@
  "rev": 2,
  "live": {
   "body": {
-   "clip": "grace_victory"
+   "clip": "grace_victory",
+   "trim": {
+    "from": 5,
+    "to": 21
+   }
   }
  },
  "draft": null,
@@ -23,9 +27,15 @@
   },
   {
    "rev": 2,
+<<<<<<< Updated upstream
    "at": "2026-11-28T21:35:04-08:00",
    "by": "tom",
    "what": "finished with no change"
+=======
+   "at": "2026-11-29T05:34:58Z",
+   "by": "claude",
+   "what": "body:grace:victory: trim pictures 5 to 21"
+>>>>>>> Stashed changes
   }
  ]
 }
