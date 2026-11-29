@@ -6533,8 +6533,8 @@
    "note": "",
    "cap": 1,
    "at": "2026-11-29T05:36:31Z",
-   "state": "checking",
-   "since": "2026-11-29T05:39:06Z",
+   "state": "done",
+   "since": "2026-11-29T05:40:31Z",
    "run": 46229861571,
    "fal": {
     "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -6547,7 +6547,27 @@
    "cost": 0.5,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/move-crunchy-sugar-cube-pop/t1.js",
+    "img": "takes/move-crunchy-sugar-cube-pop/t1.webp",
+    "frames": 50,
+    "kb": 1038,
+    "words": "0 to 147 step 3, impact 63, 1.5x",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "vision p_parts: Hands change shape when squeezing the cube; eyes change in some frames.; Hands change shape when crushing cube; eyes change when winking."
+     ],
+     "faults": [
+      "p_parts"
+     ],
+     "vision_ran": true,
+     "spent": 0.0073,
+     "error": null,
+     "words": "The clip gate flags this take: vision p_parts: Hands change shape when squeezing the cube; eyes change in some frames.; Hands change shape when crushing cube; eyes change when winking.."
+    },
+    "n": 1
+   },
    "use": null,
    "left": false,
    "dry": false,
