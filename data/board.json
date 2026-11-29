@@ -11152,6 +11152,39 @@
      "t": "New card from Tom (09:37)."
     }
    ]
+  },
+  {
+   "id": "c-guidevup",
+   "tag": "guidevup1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Battle Guide: upload my own animation video",
+   "next": "Being built in the conversation Tom is in: Upload my own video on every animation's Body video section; the upload is checked for free, shows as a take, and Use this one puts it in the game so the Move Workbench can trim and time it.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-11-29",
+   "changed": "2026-11-29",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukCu3XGBfwTPLdLfvDk",
+    "opening": "\"Design all necessary functionality for me to upload my own animation in the battle guide\""
+   },
+   "prompt": {
+    "what": "Adds Upload my own video to each animation in the Battle Guide, checked and cut like any take, then configurable in the Move Workbench.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (the session Tom was already in)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md and card c-guidevup in data/board.json. Your first push is the commit board: start c-guidevup. Finish the Upload my own video flow in battle-guide.html, tools/guidegen/worker.py and tools/guidegen/use_take.py as the card's history says. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "New card, being built in the conversation Tom is in (do not start another session for it). Tom (09:38): \"Design all necessary functionality for me to upload my own animation in the battle guide just like how I can upload my own images in the art library. After uploading I need a way to still put it through the animation configurator you built\""
+    }
+   ]
   }
  ],
  "sessions": [
