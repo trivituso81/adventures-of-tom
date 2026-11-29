@@ -6767,8 +6767,8 @@
    "note": "",
    "cap": 1,
    "at": "2026-11-29T05:38:23Z",
-   "state": "checking",
-   "since": "2026-11-29T05:42:41Z",
+   "state": "done",
+   "since": "2026-11-29T05:43:46Z",
    "run": 46229861571,
    "fal": {
     "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -6781,7 +6781,29 @@
    "cost": 0.5,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/move-the-floor-is-lava/t1.js",
+    "img": "takes/move-the-floor-is-lava/t1.webp",
+    "frames": 46,
+    "kb": 683,
+    "words": "0 to 135 step 3, impact 57, 1.5x",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "size: shrinks to 0.89x the start picture while the game shows it",
+      "edge: 2 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)"
+     ],
+     "faults": [
+      "edge",
+      "size"
+     ],
+     "vision_ran": true,
+     "spent": 0.011,
+     "error": null,
+     "words": "The clip gate flags this take: size: shrinks to 0.89x the start picture while the game shows it; edge: 2 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)."
+    },
+    "n": 1
+   },
    "use": null,
    "left": false,
    "dry": false,
