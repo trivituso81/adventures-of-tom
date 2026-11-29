@@ -1,3 +1,11 @@
+## guideuse-46234390540 (2026-11-29): Getting hit (grace), Dodge (grace), Knocked out (grace), Victory (grace) now plays a video chosen in the Battle Guide
+
+Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.
+- Getting hit (`body:grace:hit`, rev 2): Wan job grace-hit is now rev 2 (prompt file tools/art-library/prompts/wan-grace-hit-v2.txt); clip grace_hit cut (49 pictures, 0 to 96 step 2, 1.5x); body:grace:hit plays clip grace_hit (data/moves/body-grace-hit.json)
+- Dodge (`body:grace:dodge`, rev 6): Wan job grace-dodge is now rev 6 (prompt file tools/art-library/prompts/wan-grace-dodge-v6.txt); clip grace_dodge cut (61 pictures, 0 to 120 step 2); body:grace:dodge plays clip grace_dodge (data/moves/body-grace-dodge.json)
+- Knocked out (`body:grace:ko`, rev 3): Wan job grace-ko is now rev 3 (prompt file tools/art-library/prompts/wan-grace-ko-v3.txt); clip grace_ko cut (75 pictures, 0 to 148 step 2, 1.5x); body:grace:ko plays clip grace_ko (data/moves/body-grace-ko.json)
+- Victory (`body:grace:victory`, rev 2): Wan job grace-victory is now rev 2 (prompt file tools/art-library/prompts/wan-grace-victory-v2.txt); clip grace_victory cut (75 pictures, 0 to 148 step 2); body:grace:victory plays clip grace_victory (data/moves/body-grace-victory.json)
+
 ## board-guiderule (2026-11-28): Battle Guide pushes skip the full game test
 
 `CLAUDE.md` only, new section "Battle Guide pushes skip the full game test". Tom (22:35): "Not just prompts but anything in battle guide". A push that changes only the Battle Guide page, its words, lists, prompts and tools runs the checks of what it touched and not `tools/smoke.py`; a push that also changes a file the game loads (engine, clips, move specs bundle, art) keeps the full test. The full test was skipped for this push under the rule.

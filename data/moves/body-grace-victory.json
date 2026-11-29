@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:grace:victory",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "clip": "grace_victory"
@@ -26,6 +26,12 @@
    "at": "2026-11-28T21:35:04-08:00",
    "by": "tom",
    "what": "finished with no change"
+  },
+  {
+   "rev": 3,
+   "at": "2026-11-29T06:42:47Z",
+   "by": "claude",
+   "what": "body:grace:victory: video grace_victory from the Battle Guide"
   }
  ]
 }
