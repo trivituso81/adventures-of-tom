@@ -11063,7 +11063,7 @@
    "title": "Upload your Lounge Pass Flex video in the Battle Guide",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "animations",
    "fyi": true,
    "next": "Make the video in your video tool as the earlier chat said (start frame tom-start-frame-1080x1080.png, lounge-pass-flex-prompt.txt, Wan 3.0 image to video, 1:1, 1080p, 5 seconds, no audio, seed 81) and download the MP4. Then open ADMIN > BATTLE GUIDE > Animations > Tom > Lounge Pass Flex. In Body video tap Upload my own video, choose the MP4, tap Use it. About 3 minutes later the line says Your video is checked and cut: watch the take, tap Use this one if you like it, then trim and time it on the same page and tap Finished. If it fails, the line says what to fix; tap Something is wrong here if the words do not help.",
@@ -11078,18 +11078,23 @@
     {
      "d": "2026-11-29",
      "t": "Rewritten by c-guidevup: the video now goes straight into the Battle Guide with Upload my own video (no new chat needed); the checks run there for free. Card c-ownvideo-cut is retired."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Tom (12:11) sent two videos: Grok (960x960, 8 s) and Gemini (1280x720, 10 s). No ChatGPT file arrived."
     }
-   ]
+   ],
+   "done": "2026-11-29"
   },
   {
    "id": "c-ownvideo-cut",
    "tag": "ownvideo1",
    "lane": "claude",
-   "col": "done",
+   "col": "up",
    "theme": "Battle Animations",
    "night": false,
    "title": "Put Tom's own Lounge Pass Flex video through the checks",
-   "next": "Retired: Upload my own video in the Battle Guide (build guidevup1) runs these checks on Tom's file by itself and shows the take beside the others.",
+   "next": "Checked 2026-11-29. Grok 1:1 video passes height, feet, background and edge; fails only ends (8.28, limit 3). Gemini 16:9 video fails edge in all 240 pictures (figure cropped, zoomed) and ends (19.36). Nothing installed. Waits for Tom to say which one to use, and for the ChatGPT file if he wants it checked.",
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-11-29",
@@ -11116,6 +11121,10 @@
     {
      "d": "2026-11-29",
      "t": "Retired by c-guidevup: the Battle Guide now takes Tom's own video and runs the take checks itself, so no session is needed for it."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Checked Tom's Grok and Gemini videos with tools/art-library/wanqa.py measure. Grok: only the ends check fails (8.28 of 255, limit 3). Gemini: edge fails in 240 of 240 pictures, ends 19.36. Nothing installed or pushed to the game."
     }
    ],
    "done": "2026-11-29"
