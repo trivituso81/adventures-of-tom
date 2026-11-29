@@ -33,7 +33,7 @@
  "move:soup_dumpling_squeeze":{"status":"todo","slug":"move-soup-dumpling-squeeze","owner":"grace","rev":1},
  "move:needoh_stretch_pass":{"status":"novideo","slug":"move-needoh-stretch-pass","owner":"grace","rev":1},
  "move:crunchy_sugar_cube_pop":{"status":"todo","slug":"move-crunchy-sugar-cube-pop","owner":"grace","rev":1},
- "move:colossal_diamond_gold_dumpling":{"status":"finished","slug":"move-colossal-diamond-gold-dumpling","owner":"grace","rev":3,"finished":{"rev":3,"at":"2026-11-28T21:37:18-08:00","build":null}},
+ "move:colossal_diamond_gold_dumpling":{"status":"finished","slug":"move-colossal-diamond-gold-dumpling","owner":"grace","rev":3,"finished":{"rev":3,"at":"2026-11-28T21:37:18-08:00","build":"movespec-46227354657"}},
  "move:glitter_brush_flick":{"status":"novideo","slug":"move-glitter-brush-flick","owner":"grace","rev":1},
  "move:open_string_violin_screech":{"status":"novideo","slug":"move-open-string-violin-screech","owner":"grace","rev":1},
  "move:bedazzle_gun_glue_trap":{"status":"novideo","slug":"move-bedazzle-gun-glue-trap","owner":"grace","rev":1},
