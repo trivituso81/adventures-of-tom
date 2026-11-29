@@ -6564,6 +6564,36 @@
    "id": "v-move-glitter-brush-flick-t1",
    "kind": "video",
    "startPic": ""
+  },
+  "v-move-lamb-tuck-ankle-tackle-t1": {
+   "lane": "vid",
+   "anim": "move:lamb_tuck_ankle_tackle",
+   "who": "rose",
+   "take": 1,
+   "route": "wan",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: LAMB-TUCK ANKLE TACKLE\nShe tucks her worn Lamby plush under one arm like a football, drops one shoulder into a low running-back crouch, and makes two quick low tackle crouches to the left, bending at the knees and hips with both feet planted, Lamby held tight under her arm. She hops lightly back onto her starting spot and returns to her starting relaxed stance. Her free hand stays open.",
+   "promptRev": 4,
+   "start": "rose",
+   "note": "",
+   "cap": 1,
+   "at": "2026-11-29T05:37:57Z",
+   "state": "queued",
+   "since": "2026-11-29T05:37:57Z",
+   "run": 0,
+   "fal": null,
+   "tries": 0,
+   "cost": 0,
+   "why": "",
+   "do": "",
+   "result": null,
+   "use": null,
+   "left": false,
+   "dry": false,
+   "replay": "",
+   "id": "v-move-lamb-tuck-ankle-tackle-t1",
+   "kind": "video",
+   "startPic": "",
+   "pad": 0.8
   }
  }
 }
