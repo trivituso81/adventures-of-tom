@@ -11438,7 +11438,7 @@
    "id": "c-idlestart",
    "tag": "idlestart1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Tom idle: a start picture the video breathes from",
@@ -11474,12 +11474,17 @@
     {
      "d": "2026-11-28",
      "t": "Built idlestart1. Compared the old and new start pictures and all seven takes frame by frame: take 2 used the old picture (frame 0 within 0.45 of the approved idle's) with the approved prompt, seed 81 and settings and still huffed (chest 0.97, head 0.97, mouth opens, blink in the nod). The picture is ruled out; the step that varies by itself is Wan's prompt expansion. New spec field body.expand false (schema, worker, specwrite, tools/guidegen/expand_test.py), set on body:tom:idle only. No video made, nothing spent. Rows 9 and 10 in claude/idle-history.md."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as idlestart1: Tom's idle huff is not caused by the start picture; his next take is sent with prompt expansion off"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukGhnDyLTZhbgvd6pud",
     "opening": "\"Read CLAUDE.md and claude/idle-history.md, then do card c-idlestart\""
-   }
+   },
+   "done": "2026-11-28"
   },
   {
    "id": "b-board-idlehist",
@@ -11597,8 +11602,10 @@
    "url": "https://claude.ai/code/session_01RXeukGhnDyLTZhbgvd6pud",
    "title": "Tom idle: a start picture the video breathes from",
    "first": "2026-11-28T17:33:54-08:00",
-   "last": "2026-11-28T17:33:54-08:00",
-   "tags": [],
+   "last": "2026-11-28T18:12:22-08:00",
+   "tags": [
+    "idlestart1"
+   ],
    "cards": [
     "c-idlestart"
    ]
@@ -18948,8 +18955,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "0b167c81b1bbfd39a476d52deb3eab2e2a9509c1",
- "synced_at": "2026-11-29T02:03:57+00:00",
+ "synced": "a05440181997876ef2f49950d46547cea8ed4e95",
+ "synced_at": "2026-11-29T02:13:31+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
