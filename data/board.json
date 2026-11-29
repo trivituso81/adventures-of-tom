@@ -11712,7 +11712,7 @@
    "id": "c-idlereplay",
    "tag": "idlereplay1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Tom idle: exact replay of the approved rev 1 request",
@@ -11740,12 +11740,17 @@
     {
      "d": "2026-11-28",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as idlereplay1: one exact replay of Tom's approved idle request is ready to make from the board, and the stray \"his mouth stays closed\" is gone"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukFhEhLoUfFG4BiNL97",
     "opening": "unknown"
-   }
+   },
+   "done": "2026-11-28"
   },
   {
    "id": "b-movespec-46227123603",
@@ -12048,6 +12053,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFhEhLoUfFG4BiNL97",
+   "title": "Tom idle: exact replay of the approved rev 1 request",
+   "first": "2026-11-28T21:26:19-08:00",
+   "last": "2026-11-28T21:57:02-08:00",
+   "tags": [
+    "idlereplay1"
+   ],
+   "cards": [
+    "c-idlereplay"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM",
    "title": "Battle Guide: when a take was made, loading, cost",
    "first": "2026-11-28T12:27:10-08:00",
@@ -12264,16 +12281,6 @@
     "c-idlestart",
     "c-hittrim",
     "c-trimall"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFhEhLoUfFG4BiNL97",
-   "title": "Tom idle: exact replay of the approved rev 1 request",
-   "first": "2026-11-28T21:26:19-08:00",
-   "last": "2026-11-28T21:26:19-08:00",
-   "tags": [],
-   "cards": [
-    "c-idlereplay"
    ]
   },
   {
@@ -19424,8 +19431,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "4200585189152fa90f036bd530ca32be3270df84",
- "synced_at": "2026-11-29T05:50:40+00:00",
+ "synced": "03663b506ccb09c527c9ecae5a6e71065deb5683",
+ "synced_at": "2026-11-29T05:57:49+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
