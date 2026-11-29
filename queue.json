@@ -6424,6 +6424,35 @@
    "kind": "video",
    "startPic": "",
    "pad": 0.8
+  },
+  "v-move-soup-dumpling-squeeze-t1": {
+   "lane": "vid",
+   "anim": "move:soup_dumpling_squeeze",
+   "who": "grace",
+   "take": 1,
+   "route": "wan",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: SQUISHY SQUEEZE\nFrom her starting relaxed stance, she takes a small round white dumpling-shaped squishy toy with a cute face of two black dot eyes, rosy cheeks and a tiny smile out of her hoodie pocket, holds it in both hands at chest height and pushes it forward toward the left once, straightening both arms as she squeezes it hard between her palms until it bursts apart in a puff of white fluff, grinning with delight. She lowers her empty hands and returns to her starting relaxed stance.",
+   "promptRev": 4,
+   "start": "grace",
+   "note": "",
+   "cap": 1,
+   "at": "2026-11-29T05:36:07Z",
+   "state": "queued",
+   "since": "2026-11-29T05:36:07Z",
+   "run": 0,
+   "fal": null,
+   "tries": 0,
+   "cost": 0,
+   "why": "",
+   "do": "",
+   "result": null,
+   "use": null,
+   "left": false,
+   "dry": false,
+   "replay": "",
+   "id": "v-move-soup-dumpling-squeeze-t1",
+   "kind": "video",
+   "startPic": ""
   }
  }
 }
