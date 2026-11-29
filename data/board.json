@@ -11460,8 +11460,16 @@
     {
      "d": "2026-11-28",
      "t": "New card after idle take 7 (seed 87) measured the same as takes 2 to 6. Tom (14:44): \"I just want to get this right and come up with the methodology to get it right\"."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Started: this conversation claimed the card. Tom: \"Read CLAUDE.md and claude/idle-history.md, then do card c-idlestart in data/board.json.\""
     }
-   ]
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGhnDyLTZhbgvd6pud",
+    "opening": "\"Read CLAUDE.md and claude/idle-history.md, then do card c-idlestart\""
+   }
   },
   {
    "id": "b-board-idlehist",
