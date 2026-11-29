@@ -1,3 +1,12 @@
+## runstride1 (2026-11-29): Tom and Rose run in to a move (the run video started with them standing)
+
+Card c-runstride. Tom (2026-11-29 09:33): "in the battle guide animation preview tom just glides without walking still". Nothing was spent and no video was remade.
+- Cause, seen in the run video's own pictures: Tom's run video is 5 seconds and he stands still for its first 1.3 seconds (pictures 0 to 19) and its last second. A move's approach lasts 0.55 s and played the video from its start, so the game showed the standing part while it slid him across. Rose's is the same (standing until picture 14).
+- runwarm1 (11-28) fixed the wrong cause. It made sure the run video was loaded in time, which it now is, but the loaded video's first half second is standing. That check looked at "is the video ready", not at the pictures drawn.
+- Change: the trim of `body:tom:run` is pictures 20 to 59 and of `body:rose:run` 18 to 37 (`data/moves/body-tom-run.json`, `body-rose-run.json`, `data/move-specs.js` rebuilt). Each is a stretch inside the running part chosen so its last picture leads into its first. Grace's and Deedee's run videos already start running at their first picture and are unchanged.
+- Looked at: nine pictures of the fight view captured during the approach of Lounge Pass Flex in the Battle Guide preview. He is mid stride in every one.
+- Tests: `python3 tools/movebench/bundle.py --check`, `python3 -I tools/video_only_test.py`, `python3 tools/clip_test.py`, smoke (this changes a file the game loads).
+
 ## board-vfxgen (2026-11-29): first versions of the four painted effect pictures are made and wait for Tom
 
 Card t-vfxpaint-gen. Tom (2026-11-29 09:31): "generate a first version of each new thing needed and when you're done I'll approve each one". I saved the same request the Generate all 4 pictures tap saves (review mode, nothing auto-approved); the art-gen run made all four on xAI for $0.24 and they wait in the Art Library for his Approve or Reject. I looked at all four; what the bake must know is in `claude/vfxpaint-plan.md` "First pictures".

@@ -11072,7 +11072,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "He still glides in: the run video starts with him standing",
-   "next": "Being built in the conversation Tom is in: Tom's and Rose's run videos are trimmed to the running stretch, so the half second he crosses shows running.",
+   "next": "Shipped as build runstride1: Tom's run video is trimmed to pictures 20 to 59 and Rose's to 18 to 37, the running stretch, so the approach shows running.",
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-11-29",
@@ -11094,6 +11094,10 @@
     {
      "d": "2026-11-29",
      "t": "New card, being built in the conversation Tom is in (do not start another session for it). Tom (09:33): \"in the battle guide animation preview tom just glides without walking still\". runwarm1 (11-28) fixed the wrong cause."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Built runstride1. The run videos stand still for their first 1.3 s and the 0.55 s approach played that part. Nine captured approach pictures show him mid stride. bundle check, video_only_test, clip_test, smoke."
     }
    ]
   },
