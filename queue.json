@@ -6326,8 +6326,8 @@
    "note": "",
    "cap": 1,
    "at": "2026-11-29T05:23:59Z",
-   "state": "checking",
-   "since": "2026-11-29T05:26:44Z",
+   "state": "done",
+   "since": "2026-11-29T05:27:32Z",
    "run": 46228986092,
    "fal": {
     "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -6340,7 +6340,27 @@
    "cost": 0.5,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/move-suite-door-slide/t7.js",
+    "img": "takes/move-suite-door-slide/t7.webp",
+    "frames": 48,
+    "kb": 901,
+    "words": "0 to 141 step 3, impact 27, 1.5x",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "edge: 10 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)"
+     ],
+     "faults": [
+      "edge"
+     ],
+     "vision_ran": true,
+     "spent": 0.0076,
+     "error": null,
+     "words": "The clip gate flags this take: edge: 10 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)."
+    },
+    "n": 7
+   },
    "use": null,
    "left": false,
    "dry": false,
