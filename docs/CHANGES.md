@@ -1,3 +1,8 @@
+## guideuse-46235339115 (2026-11-29): Idle (standing and breathing) (tom) now plays a video chosen in the Battle Guide
+
+Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.
+- Idle (standing and breathing) (`body:tom:idle`, rev 3): Wan job tom-idle is now rev 3 (prompt file tools/art-library/prompts/wan-tom-idle-v3.txt); clip tom_idle cut (50 pictures, 0 to 147 step 3, loop wrap); body:tom:idle plays clip tom_idle (data/moves/body-tom-idle.json)
+
 ## guideuse-46234390540 (2026-11-29): Getting hit (grace), Dodge (grace), Knocked out (grace), Victory (grace) now plays a video chosen in the Battle Guide
 
 Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.
