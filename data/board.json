@@ -11863,7 +11863,7 @@
    "id": "c-trimall",
    "tag": "trimall1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Every body video starts at its first movement (dodge, guard, KO, victory, cast, give)",
@@ -11889,8 +11889,13 @@
     {
      "d": "2026-11-28",
      "t": "Started and built. Tom: \"this is a problem across the board not just with this move\"."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as trimall1: the other body videos start at their first movement"
     }
-   ]
+   ],
+   "done": "2026-11-28"
   },
   {
    "id": "t-trimallplay",
@@ -11948,6 +11953,22 @@
    ],
    "cards": [
     "c-guideseed"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGhnDyLTZhbgvd6pud",
+   "title": "Tom idle: a start picture the video breathes from",
+   "first": "2026-11-28T17:33:54-08:00",
+   "last": "2026-11-28T21:42:34-08:00",
+   "tags": [
+    "idlestart1",
+    "hittrim1",
+    "trimall1"
+   ],
+   "cards": [
+    "c-idlestart",
+    "c-hittrim",
+    "c-trimall"
    ]
   },
   {
@@ -12149,20 +12170,6 @@
     "c-useseen",
     "c-hitmark",
     "c-guardfast"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGhnDyLTZhbgvd6pud",
-   "title": "Tom idle: a start picture the video breathes from",
-   "first": "2026-11-28T17:33:54-08:00",
-   "last": "2026-11-28T21:29:27-08:00",
-   "tags": [
-    "idlestart1",
-    "hittrim1"
-   ],
-   "cards": [
-    "c-idlestart",
-    "c-hittrim"
    ]
   },
   {
@@ -19323,8 +19330,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "4ba75a38c46c6839a8453392577d565d8a8dcde9",
- "synced_at": "2026-11-29T05:33:12+00:00",
+ "synced": "44500f0cb62c9d9894cdcb03a081f66686bb0be4",
+ "synced_at": "2026-11-29T05:43:19+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
