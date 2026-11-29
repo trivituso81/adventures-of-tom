@@ -10861,13 +10861,30 @@
     }
    ],
    "created": "2026-11-28",
-   "changed": "2026-11-28",
+   "changed": "2026-11-29",
    "history": [
     {
      "d": "2026-11-28",
      "t": "Made by vfxpaint1. Four pictures for three proof effects: the clobber impact and the drench splash are 8-frame sheets of glow on black, the Porsche is a car on magenta plus a beam, glare and dust sheet on black."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Tom asked Claude (2026-11-29 09:31): \"generate a first version of each new thing needed and when you're done I'll approve each one\". Saved the same request as the Generate all 4 pictures tap (about $0.20, review mode, nothing auto-approved).",
+     "at": "2026-11-29T17:33:02Z"
     }
-   ]
+   ],
+   "gen": {
+    "want": true,
+    "at": "2026-11-29T17:33:02Z",
+    "ids": [
+     "prop-vfx-clobber-impact",
+     "prop-vfx-drench-splash",
+     "prop-vfx-porsche-car",
+     "prop-vfx-porsche-light"
+    ],
+    "est": 0.2,
+    "mode": "review"
+   }
   },
   {
    "id": "c-vfxpaint2",
