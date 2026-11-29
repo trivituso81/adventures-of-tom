@@ -596,6 +596,7 @@ def service_event(data, name, event, detail='', run='', needs_human='', today=No
         h = B.get(hid)
         if h: B.cards.remove(h)
         B.add({'id': hid, 'lane': 'tom', 'col': 'up', 'theme': 'Tools', 'title': '%s needs you' % name, 'next': plain(needs_human),
+               'ask': 'voice' if name.startswith('voice') else 'setup', 'fyi': True,   # board-svcask: board3 refuses an open Tom card with no ask (the sync's own check failed on t-svc-voice-gen, 2026-11-29)
                'chat': {'url': '', 'opening': 'service run'}, 'history': [{'d': B.today, 't': '%s asked for a person.' % name}]})
         B.say('%s needs you' % name)
     return B.log

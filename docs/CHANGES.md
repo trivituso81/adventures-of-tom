@@ -1,3 +1,7 @@
+## board-svcask (2026-11-29): the board moves cards again (a service card that needs a person had no ask)
+
+Card c-svcask. board-sync failed at 18:50 UTC on its own check: "t-svc-voice-gen: an open Tom card needs an ask". `service_event` in `tools/board_sync.py` now gives the "<service> needs you" card ask voice (setup for other services) and fyi. Board only: the full game test was skipped under the standing rule of 2026-11-28. Tests: board_sync_test, board_check on a board with the card added.
+
 ## guidequeue1 (2026-11-29): Battle Guide: queue as many videos and prompt notes as you like, they all run
 
 Card c-guidequeue. Tom (2026-11-29 10:14): "Make sure that any action in the battle guide battle animations that I submit to you generator GitHub etc has a queuing system so I can queue as many things as I want and then let them all process."
