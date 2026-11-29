@@ -7020,6 +7020,35 @@
    "id": "v-move-fifty-year-dust-tsunami-t2",
    "kind": "video",
    "startPic": ""
+  },
+  "v-move-little-pinch-syringe-poke-t2": {
+   "lane": "vid",
+   "anim": "move:little_pinch_syringe_poke",
+   "who": "deedee",
+   "take": 2,
+   "route": "wan",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: \"LITTLE PINCH!\" SYRINGE POKE\nFrom her starting relaxed stance, she lunges forward once with one arm in one quick, clear motion, as if making the move \"\"Little Pinch!\" Syringe Poke\". Without repeating the motion, she steps back onto the same spot. She returns to her starting relaxed stance and remains completely still in that pose for the rest of the clip.",
+   "promptRev": 0,
+   "start": "deedee",
+   "note": "",
+   "cap": 1,
+   "at": "2026-11-29T05:45:59Z",
+   "state": "queued",
+   "since": "2026-11-29T05:45:59Z",
+   "run": 0,
+   "fal": null,
+   "tries": 0,
+   "cost": 0,
+   "why": "",
+   "do": "",
+   "result": null,
+   "use": null,
+   "left": false,
+   "dry": false,
+   "replay": "",
+   "id": "v-move-little-pinch-syringe-poke-t2",
+   "kind": "video",
+   "startPic": ""
   }
  }
 }
