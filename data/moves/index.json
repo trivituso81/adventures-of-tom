@@ -1,8 +1,8 @@
 {"v":1,"script_build":"movespec-46227123603","anims":{
  "body:tom:idle":{"status":"todo","slug":"body-tom-idle","owner":"tom","rev":3},
  "body:tom:guard":{"status":"todo","slug":"body-tom-guard","owner":"tom","rev":1},
- "body:tom:hit":{"status":"finished","slug":"body-tom-hit","owner":"tom","rev":2,"finished":{"rev":2,"at":"2026-11-28T20:58:56-08:00","build":null}},
- "body:tom:dodge":{"status":"finished","slug":"body-tom-dodge","owner":"tom","rev":2,"finished":{"rev":2,"at":"2026-11-28T21:01:56-08:00","build":null}},
+ "body:tom:hit":{"status":"finished","slug":"body-tom-hit","owner":"tom","rev":2,"finished":{"rev":2,"at":"2026-11-28T20:58:56-08:00","build":"movespec-46227123603"}},
+ "body:tom:dodge":{"status":"finished","slug":"body-tom-dodge","owner":"tom","rev":2,"finished":{"rev":2,"at":"2026-11-28T21:01:56-08:00","build":"movespec-46227123603"}},
  "body:tom:ko":{"status":"todo","slug":"body-tom-ko","owner":"tom","rev":1},
  "body:tom:victory":{"status":"todo","slug":"body-tom-victory","owner":"tom","rev":1},
  "body:tom:run":{"status":"todo","slug":"body-tom-run","owner":"tom","rev":1},
