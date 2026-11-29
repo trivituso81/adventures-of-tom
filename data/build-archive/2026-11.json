@@ -1,4 +1,13 @@
 [
+{"tag":"b3s16","at":"2026-11-22T00:59:53-08:00","what":"The Tombos are back in the new battle as named skins on the Full Family Ruckus","card":"c-b3s16","theme":"Battle System"},
+{"tag":"fix-menu4play-3","at":"2026-11-22T08:03:16+00:00","what":"Menu: Party tab, name beside the bar, HP above the pictures, Primary and Secondary, tap twice to pick","card":"c-fix-menu4play-3","theme":"Game Shell"},
+{"tag":"battleux2","at":"2026-11-21T23:53:41-08:00","what":"Every family move now has one plain line that says what it does","card":"c-battleux2","theme":"Battle System"},
+{"tag":"artbake1587","at":"2026-11-22T07:51:22+00:00","what":"","kind":"house"},
+{"tag":"nightgreen","at":"2026-11-21T23:41:24-08:00","what":"Every night test is off the known failures","card":"c-nightgreen","theme":"Project Ops"},
+{"tag":"nightgreenm","at":"2026-11-21T23:40:21-08:00","what":"The chapter 20 night test ends the Leviathan fight and now passes","card":"c-nightgreen","theme":"Project Ops"},
+{"tag":"artwan2","at":"2026-11-21T23:03:45-08:00","what":"Art Library pictures on WAN no longer fail on long prompts","card":"c-fix-artwan","theme":"Tools"},
+{"tag":"fix-pairmove1-gen-2","at":"2026-11-21T22:59:32-08:00","what":"A dead video request no longer hangs Rose's Giddyup, Give it 4 more tries now makes a new try, and video cards say plainly what happened","card":"c-fix-pairmove1-gen-2","theme":"Battle Animations"},
+{"tag":"reports-2026-11-21b","at":"2026-11-21T22:55:37-08:00","what":"Every boss is drawn 2.5 times larger, the Old Oak Park barrier no longer sits under the party, and the chapter 2 clean-up is finished","card":"c-reports-10","theme":"Game Shell"},
 {"tag":"artbake1586","at":"2026-11-22T06:52:18+00:00","what":"","kind":"house"},
 {"tag":"artbake1583","at":"2026-11-22T06:49:08+00:00","what":"","kind":"house"},
 {"tag":"fix-menu4play-2","at":"2026-11-22T06:47:34+00:00","what":"The Family page seats all four people evenly clear of the crease, and the tab says Tom's Party","card":"c-fix-menu4play-2","theme":"Game Shell"},

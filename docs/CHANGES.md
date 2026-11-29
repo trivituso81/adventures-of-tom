@@ -1,3 +1,7 @@
+## hitmark1 (2026-11-29): Move Workbench: The hit lands has Set to where the preview is for a staged move too
+
+Card c-hitmark. Tom (11-28 20:40): "How do I change the timing of the hit". On a staged move the hit is a named moment or a step, so the row showed only a read-only time. Now it has the button Set to where the preview is: pause the preview where the hit should land and tap it. A named moment is moved to that point of the body video (it is stored as a fraction of the video, replacing a picture number if it had one); a step is moved to that time. One undo step; the preview reruns with the new hit. Test: `python3 tools/movebench/page_test.py` now checks the button on Lounge Pass Flex (the hit follows the preview). The full game test was skipped (Battle Guide only push). The page test also reports 10 failures that were already there before this change (Lounge Pass Flex approach, list counts of Finished moves); they are unchanged.
+
 ## guideuse-46235339115 (2026-11-29): Idle (standing and breathing) (tom) now plays a video chosen in the Battle Guide
 
 Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.

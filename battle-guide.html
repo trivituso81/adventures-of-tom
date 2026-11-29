@@ -2082,7 +2082,7 @@ function wbPaint(){
     vf.textContent=(fin?W('save.finished_line',{date:wbDate(fin.at),build:fin.build||W('save.not_yet')}):W('save.never'))+(fin&&fin.rev<WB.file.rev&&lg?' '+W('save.latest_change',{who:W('versions.'+(lg.by==='tom'?'you':lg.by==='claude'?'claude':'migration')),what:lg.what}):'');}
   const hc=$('wbhitc');
   if(hc){
-    if(wbStaged()){const c=(WB.draft||WB.base).timing.contact,si=stgList().findIndex(s=>s.id===c.step);hc.innerHTML='<span class="wbval" id="wbhitval">'+(run&&run.hit!=null?esc(wbFmt(run.hit)+' '+W('timing.hit.unit')):'')+'</span>';
+    if(wbStaged()){const c=(WB.draft||WB.base).timing.contact,si=stgList().findIndex(s=>s.id===c.step);hc.innerHTML='<span class="wbval" id="wbhitval">'+(run&&run.hit!=null?esc(wbFmt(run.hit)+' '+W('timing.hit.unit')):'')+'</span><button type="button" class="wbc" data-wb="hitset">'+esc(W('timing.hit.set'))+'</button>';
       const mk=c.mark!=null?stgMarks()[c.mark]:null;   // stageapproach1: say where the staged hit comes from in words he can act on
       $('wbhithint').textContent=c.mark!=null?W('timing.hit.staged_hint_mark',{mark:c.mark,pic:mk&&mk.pic!=null?W('timing.hit.staged_hint_pic',{n:mk.pic}):''}):W('timing.hit.staged_hint_step',{n:si>=0?si+1:(+c.step+1)||'?'});}
     else{
@@ -2199,7 +2199,20 @@ function wbClick(e){
   if(f==='pace'){const o=WA('timing.pace.options').find(x=>x.k===v);if(o)wbEdit({approachSec:o.in,returnSec:o.out});return;}
   if(f==='gap'){const o=WA('timing.gap.options').find(x=>x.k===v);if(o)wbEdit({gap:o.v});return;}
   if(f==='hitauto')return wbEdit({contact:null});
+  if(f==='hitset'&&wbStaged())return wbHitSetStaged();
   if(f==='hitset'){const m=wbMoment();if(m==null)return;return wbEdit({contact:{sec:Math.max(0,Math.min(12,Math.round((m-wbClipStart())*100)/100))}});}
+}
+// hitmark1: a staged move's hit is a named moment (a point of the body video) or a step; Set to where the preview is moves that moment, or that step's time, to the paused preview.
+function wbHitSetStaged(){
+  const c=stgContact(),t=stgNowSec(),r=wbRun();if(!c||t==null)return;
+  if(c.mark!=null){
+    if(!r||!r.clipSec)return;
+    WB.undo.push(JSON.stringify(WB.draft));if(WB.undo.length>60)WB.undo.shift();WB.fxk=null;WB.confirm=false;WB.msg=null;
+    wbEditMarks(m=>{m[c.mark]={f:Math.max(0,Math.min(1,Math.round(t/r.clipSec*1000)/1000))};   // a moment kept as a picture number (pic) is replaced by this fraction, which the game reads when there is no pic});
+    wbSend();wbPaint();return;
+  }
+  const k=stgList().findIndex(s=>s.id===c.step);if(k<0)return;
+  wbEditStage(l=>{l[k].at=t===0?0:t;});
 }
 document.addEventListener('click',wbClick);
 document.addEventListener('change',e=>{

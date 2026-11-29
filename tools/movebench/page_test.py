@@ -285,6 +285,18 @@ with sync_playwright() as pw:
     if not (r and near(r['holdSec'], 7 / 24, .02)): fail('Lounge Pass Flex freeze Long reports %s s' % (r and r['holdSec']))
     sec = pg.evaluate("()=>[...document.querySelectorAll('#s-stage .fxm b, #s-effects .fxm b, #s-sound li')].map(l=>l.textContent)")
     if not any('NOT ON THE LIST' in x for x in sec) or not any('Brass rings' in x for x in sec) or not any('ding' in x for x in sec): fail('the Stage and Sound lists and the Effects list do not show what the spec holds: %s' % sec[:4])
+    # hitmark1: Set to where the preview is also works on a staged move's hit (a named moment): drag the preview, tap, the hit follows
+    if pg.locator('[data-wb="hitset"]').count() != 1: fail('a staged move (Lounge Pass Flex) does not offer Set to where the preview is on The hit lands')
+    else:
+        h1 = rl['hit'] + 0.5
+        pg.evaluate("(t)=>{BENCH.dragT=0;benchSend({bench:'seek',t:t});}", h1)
+        pg.wait_for_function("(t)=>BENCH.st&&BENCH.st.state==='paused'&&Math.abs(BENCH.st.t-t)<.1", arg=h1, timeout=30000)
+        pg.evaluate('()=>{window.__old=BENCH.tl;}')
+        pg.click('[data-wb="hitset"]')
+        try: pg.wait_for_function('()=>BENCH.tl&&BENCH.tl!==window.__old&&BENCH.tl.run', timeout=90000)
+        except Exception: fail('staged Set to where the preview is did not make the preview report a new run')
+        r = run_of(pg)
+        if not (r and near(r['hit'], h1, .15)): fail('staged Set to where the preview is (preview at %.2f s): the preview reports the hit at %s s' % (h1, r and r['hit']))
     pg.screenshot(path=os.path.join(OUT, 'page-staged-lounge-pass-flex.png'))
     # ---------- 4. Time between hits: a move that hits more than once ----------
     open_anim(pg, 'move:lamb_tuck_ankle_tackle')

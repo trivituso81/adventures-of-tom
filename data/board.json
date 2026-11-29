@@ -10263,7 +10263,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Move Workbench: the hit of a staged move could not be moved",
-   "next": "Being built in the conversation Tom is in: a Set to where the preview is button on The hit lands for a staged move.",
+   "next": "Built: Set to where the preview is on The hit lands of a staged move (hitmark1). Waiting for the build to ship.",
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-11-28",
@@ -10289,6 +10289,10 @@
     {
      "d": "2026-11-29",
      "t": "Rescue started (Quiet: the conversation may have stopped). One automatic session decides: finish it, back to Tom, start next, or retire."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Rescue chose FINISH IT: the earlier conversation had written nothing; built the button in battle-guide.html and a check in tools/movebench/page_test.py; pushed as hitmark1."
     }
    ],
    "rescue": {
