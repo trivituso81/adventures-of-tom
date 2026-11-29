@@ -1,3 +1,11 @@
+## vfxpaint1 (2026-11-28): plan for painted move effects and four proof pictures to generate
+
+Card c-vfxpaint1. Tom (2026-11-28): "why do the sfx on moves look so bad". Nothing was generated, nothing was baked, no engine file changed, nothing was spent.
+- Cause found: the 37 library effects are code-drawn placeholders, but the library file itself calls for painted art ("Hand-painted water fan sprites", "Hand-painted 2D side-3/4 Porsche SUV sprite + additive LED headlight cones"). The painted effect sheets made before (the 138 `-fx-` sheets) came back as stickers because their prompt said "solid shapes with crisp edges, never faint haze".
+- Plan: `claude/vfxpaint-plan.md` (decisions D1 to D12, the 3 proofs, the rough list of the other 34, steps, miss rules). Elemental effects are 8-frame sheets painted as light on flat black and turned into transparency by the bake, so glow keeps its soft edge; objects stay on magenta; the ground shadow is made by the bake; code keeps timing, placement and layers only.
+- Art Library: `tools/art-library/vfxpaint-prompts.js` adds four entries to Props > Battle effects (`prop-vfx-clobber-impact`, `prop-vfx-drench-splash`, `prop-vfx-porsche-car`, `prop-vfx-porsche-light`); `groups.js` knows the `vfx` group; `make-prompts.js` lists the module. `docs/vfxpaint/before-code-drawn.jpg` shows the three effects as they are drawn now.
+- Board: Tom card t-vfxpaint-gen (Generate and Approve the four), Claude card c-vfxpaint2 (bake and wire the three, then one play card) waiting behind it.
+- Checked: `node tools/art-library/validate.js --module tools/art-library/vfxpaint-prompts.js` passes; the Art Library page shows the group and each entry with its picture attached and a Generate button (Chrome, phone size); `python3 tools/board_check.py` passes.
 ## idlewords1 (2026-11-28): Tom's idle prompt no longer asks his shoulders to rise
 
 Card c-idlewords. Tom (2026-11-28 22:11): "Tom's new idle take still doesn't look right. I refuse for you to tell me that the issue isn't the way you made it". Nothing was spent.

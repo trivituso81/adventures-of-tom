@@ -12129,7 +12129,7 @@
    "theme": "Battle Animations",
    "tag": "vfxpaint1",
    "title": "Painted move effects: plan and 3 proof entries",
-   "next": "Writing claude/vfxpaint-plan.md and the Art Library entries for three proof effects (clobber impact, drench splash, the Porsche set piece), then a Tom card to press Generate and Approve them. The other 34 effects wait until Tom has judged these three in a real fight.",
+   "next": "Shipped as vfxpaint1: the plan is claude/vfxpaint-plan.md and the four Art Library entries for the three proof effects wait for you (Props > Battle effects). Nothing generated, nothing baked, no engine change. Next: your card t-vfxpaint-gen, then Claude card c-vfxpaint2 bakes and wires the three. The other 34 effects wait until you have judged the three in a real fight.",
    "blocks": [],
    "created": "2026-11-28",
    "changed": "2026-11-28",
@@ -12141,6 +12141,10 @@
     {
      "d": "2026-11-28",
      "t": "Started. Tom (2026-11-28): \"why do the sfx on moves look so bad\". He asked for the 37 code-drawn library effects to become painted art made in the Art Library, starting with a plan and three proof effects. Board: new card."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as vfxpaint1: plan claude/vfxpaint-plan.md, four Art Library entries (clobber impact, drench splash, the Porsche car, the Porsche beam and dust) in Props > Battle effects. Found the cause of the clip-art look: the older painted effect sheets were told to paint crisp solid shapes and never haze; the new prompts paint light on black so glow keeps its soft edge."
     }
    ],
    "prompt": {
@@ -12151,6 +12155,76 @@
     "model": "Claude Sonnet 5.5 (row C: a plan and Library entries, the steps are written in the card)",
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and claude/handoff-rules.md, then data/board.json. Your first push is the commit \"board: start c-vfxpaint1\". The 37 library effects in engine/vfx-library.js are code-drawn flat shapes and look like clip art on the painted battle (Tom, 2026-11-28: \"why do the sfx on moves look so bad\"). Replace code drawing with painted art made in the Art Library: set pieces as painted pictures the engine moves, elemental effects (impact, fire, water, sparks, heal, shield) as short painted frame sequences drawn with glow and a ground shadow. Code keeps timing, placement and layers only. Check art/raw/characters/*-fx-* and docs/PROP_ART.md for how painted effects were made before. Step 1: write the plan to claude/vfxpaint-plan.md and add the Art Library entries for 3 proof effects only (clobber impact, drench splash, the Porsche set piece), with a Tom card to press Generate and Approve. Do not convert the other 34 until Tom has judged the 3 in a real fight. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "t-vfxpaint-gen"
+  },
+  {
+   "id": "t-vfxpaint-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "pictures",
+   "title": "Generate four painted effect pictures",
+   "next": "Open ADMIN > ART LIBRARY > Props > Battle effects, press Generate on each of the four entries (prop-vfx-clobber-impact, prop-vfx-drench-splash, prop-vfx-porsche-car, prop-vfx-porsche-light), then Approve or Reject each. Or tap Generate all 4 pictures on this card. Approving all four moves Claude card c-vfxpaint2 (bake and wire the three painted effects) to Up next, where you copy its prompt. If one looks like a flat sticker, Reject it and say what is wrong.",
+   "blocks": [
+    "c-vfxpaint2"
+   ],
+   "done_when": {
+    "art_approved": [
+     "prop-vfx-clobber-impact",
+     "prop-vfx-drench-splash",
+     "prop-vfx-porsche-car",
+     "prop-vfx-porsche-light"
+    ]
+   },
+   "links": [
+    {
+     "to": "art",
+     "ids": [
+      "prop-vfx-clobber-impact",
+      "prop-vfx-drench-splash",
+      "prop-vfx-porsche-car",
+      "prop-vfx-porsche-light"
+     ],
+     "label": "Open the four effect pictures"
+    }
+   ],
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Made by vfxpaint1. Four pictures for three proof effects: the clobber impact and the drench splash are 8-frame sheets of glow on black, the Porsche is a car on magenta plus a beam, glare and dust sheet on black."
+    }
+   ]
+  },
+  {
+   "id": "c-vfxpaint2",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "tag": "vfxpaint2",
+   "title": "Painted effects: bake and wire the three proofs",
+   "next": "Waits on your pictures (card t-vfxpaint-gen). Then bakes the four approved pictures, draws the clobber impact, drench splash and Porsche from them in a real fight, and hands you one play card to judge them.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Made by vfxpaint1."
+    }
+   ],
+   "prompt": {
+    "what": "Bakes Tom's four approved effect pictures and draws the clobber impact, drench splash and Porsche set piece from them in real fights.",
+    "before": [
+     "In ADMIN > ART LIBRARY > Props > Battle effects, Generate and Approve the four pictures (card t-vfxpaint-gen). Approving the fourth moves this card to Up next; nothing else to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a new bake tool and engine module with the design written in the plan, tests catch mistakes)",
+    "effort": "high (a new bake tool and a new engine module built in one session, no code written to follow)",
+    "text": "Read CLAUDE.md and claude/handoff-rules.md, then data/board.json and claude/vfxpaint-plan.md (all of it). Your first push is the commit \"board: start c-vfxpaint2\". Tom has approved the four Art Library pictures prop-vfx-clobber-impact, prop-vfx-drench-splash, prop-vfx-porsche-car and prop-vfx-porsche-light (look at each approved file in art/raw/props first; if one is not approved, stop and say which). Build step 2 of the plan. Write tools/sprite-bake/bake_vfx_paint.py: find each frame from the ink, turn black into transparency by the brightest channel for the black sheets, key the car on magenta, make the shadow pictures for the effects flagged for a ground shadow, write the atlas webp files into art/vfx/. Write engine/vfx-paint.js (VFXPAINT.draw: frame chosen by u with a cross-fade, add and normal blend, tint for drench, shadow drawn first, a multi-hit clobber replays the frames at each hit offset) and data/vfx-paint.js. Wire vfx_core_clobber_impact, vfx_core_drench_splash and setpiece_black_porsche_suv in engine/vfx-library.js and delete their three code drawers (purge rule, no fallback); keep P1_VFX_MS, the layers, the targets and the params as they are. The moves to try are move-tarmac-porsche-transfer, move-burpee-blitz and move-cool-mist-humidifier (check in data/moves that each names its effect). Add tools/vfx_paint_test.py and run the tests listed in section 6 of the plan. Look at all three effects in real fights in portrait and landscape before pushing. Do not convert any other effect. End with one Tom card, ask play, that sends him to a real fight with those three moves and asks keep or change. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
   },
   {
