@@ -11624,6 +11624,29 @@
    "blocks": [],
    "created": "2026-11-28",
    "changed": "2026-11-28"
+  },
+  {
+   "id": "b-guideuse-46225575023",
+   "tag": "guideuse-46225575023",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-11-28",
+   "theme": "Battle System",
+   "title": "Lounge Pass Flex (tom) now plays a video chosen in the Battle Guide",
+   "next": "Done: Lounge Pass Flex (tom) now plays a video chosen in the Battle Guide",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as guideuse-46225575023. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-11-28",
+   "changed": "2026-11-28"
   }
  ],
  "sessions": [
@@ -19022,8 +19045,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "6810158787cd550c1544bf6dbb7e586cf24bae21",
- "synced_at": "2026-11-29T03:46:53+00:00",
+ "synced": "e3e9ce3fc0946a810fe13b171a6ff8346d08097d",
+ "synced_at": "2026-11-29T04:50:15+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
