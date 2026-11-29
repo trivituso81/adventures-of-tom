@@ -11878,29 +11878,6 @@
    "done": "2026-11-29"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-11-29",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-29",
-   "changed": "2026-11-29"
-  },
-  {
    "id": "b-board-vfxgen",
    "tag": "board-vfxgen",
    "lane": "claude",
@@ -12011,6 +11988,29 @@
     "effort": "medium (the bake tool and the engine module exist; this is more of the same)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, data/board.json and claude/vfxpaint-plan.md. Your first push is the commit \"board: start c-vfxpaint3\". Read card t-vfxpaint-play for what Tom flagged and fix exactly that by the smallest change. Then list the approved Battle effects pictures in art/raw/props (prop-vfx-*), add each one not yet in SRC of tools/sprite-bake/bake_vfx_paint.py, bake it, and draw it from engine/vfx-library.js with vpDraw or vpObject, deleting the code drawing it replaces (purge rule, no fallback). Add its need to VP_NEEDS in engine/vfx-paint.js and a case to tools/vfx_paint_test.py. Look at it in a real fight in portrait and landscape. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-11-29",
+   "changed": "2026-11-29"
   }
  ],
  "sessions": [
