@@ -11,7 +11,7 @@
  "move:zone_one_blockade":{"status":"todo","slug":"move-zone-one-blockade","owner":"tom","rev":2},
  "answer:zone_one_blockade":{"status":"novideo","slug":"answer-zone-one-blockade","owner":"tom","rev":0},
  "move:suite_door_slide":{"status":"todo","slug":"move-suite-door-slide","owner":"tom","rev":2},
- "move:tarmac_porsche_transfer":{"status":"finished","slug":"move-tarmac-porsche-transfer","owner":"tom","rev":3,"finished":{"rev":3,"at":"2026-11-28T21:25:35-08:00","build":null}},
+ "move:tarmac_porsche_transfer":{"status":"finished","slug":"move-tarmac-porsche-transfer","owner":"tom","rev":3,"finished":{"rev":3,"at":"2026-11-28T21:25:35-08:00","build":"movespec-46227354657"}},
  "move:cartridge_blow":{"status":"todo","slug":"move-cartridge-blow","owner":"tom","rev":2},
  "move:controller_toss":{"status":"todo","slug":"move-controller-toss","owner":"tom","rev":2},
  "move:winged_shell_lock_on":{"status":"todo","slug":"move-winged-shell-lock-on","owner":"tom","rev":2},
