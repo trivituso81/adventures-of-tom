@@ -196,7 +196,8 @@ JOBS = {'_about': 'test', '_bulk': {'cap': 5, 'pads': [None, .8, .65]},
         't-pass2': job('t-pass2', 'pass', wire={'body': {'owner': 'rose', 'state': 'guard'}}),
         't-nobake': job('t-nobake', 'pass', bake=False),
         't-still': job('t-still', 'still', wire=ROW),
-        't-cap1': job('t-cap1', 'pass'), 't-cap2': job('t-cap2', 'pass'), 't-cap3': job('t-cap3', 'pass')}
+        't-cap1': job('t-cap1', 'pass'), 't-cap2': job('t-cap2', 'pass'), 't-cap3': job('t-cap3', 'pass'),
+        't-once': job('t-once', 'feet', wire=ROW, once='test replay')}   # idlereplay1: a video that would fail the feet check, made once as written
 def sprompt(name, scenario, bg, extra=''):
     open(os.path.join(PR, 'p-%s.txt' % name), 'w').write('ONE PICTURE OF ONE OBJECT FOR A GAME. SCENARIO %s BG %s\n\nA round test object, centred, with a wide empty margin. NAME %s\n%s\n' % (scenario, bg, name, extra))
     return 'tools/art-library/prompts/p-%s.txt' % name
@@ -232,7 +233,7 @@ def tom(cid, jobs, want=True, **kw):
     d = {'id': cid, 'lane': 'tom', 'col': 'up', 'theme': 'Battle Animations', 'ask': 'animations', 'title': 'Generate test videos', 'fyi': True, 'blocks': [], 'history': [], 'created': '2026-11-21', 'changed': '2026-11-21',
          'wan': {'jobs': jobs}, 'wgen': {'want': want}}
     d.update(kw); return d
-board([tom('t-wan', ['t-pass', 't-edge', 't-feet', 't-vision'], cap=None), tom('t-wan2', ['t-edge2', 't-pass2']), tom('t-wan3', ['t-cap1', 't-cap2', 't-cap3']), tom('t-wan4', ['t-nobake', 't-still']), tom('t-wan5', ['t-pass']),
+board([tom('t-wan', ['t-pass', 't-edge', 't-feet', 't-vision'], cap=None), tom('t-wan2', ['t-edge2', 't-pass2']), tom('t-wan3', ['t-cap1', 't-cap2', 't-cap3']), tom('t-wan4', ['t-nobake', 't-still']), tom('t-wan5', ['t-pass']), tom('t-wan6', ['t-once'], wan={'jobs': ['t-once'], 'cap': 0.2}),
        tom('t-stage1', ['s-prop', 's-bad', 's-badvid', 's-vision', 's-gpic', 's-gvid', 's-loopbad', 's-npic', 's-nvid', 's-pvid', 's-still'], wan={'jobs': ['s-prop', 's-bad', 's-badvid', 's-vision', 's-gpic', 's-gvid', 's-loopbad', 's-npic', 's-nvid', 's-pvid', 's-still'], 'cap': 5, 'watch': False, 'watch_note': 'Tom judges them in the Move Lab.'}),
        tom('t-stage2', ['tom-suitedoor', 'tom-lounge'], wan={'jobs': ['tom-suitedoor', 'tom-lounge'], 'cap': 5, 'watch': False})])
 GIT = ['-c', 'user.name=t', '-c', 'user.email=t@t']
@@ -346,6 +347,22 @@ w4 = bcard('t-wan4')['wgen']['run']
 ok(c == 0 and 't-nobake' in w4['passed_not_baked'] and 't_nobake' not in main_file('index.html') and 't-nobake' not in w4['merged'], 'B6 a job with no `bake` passes but is not baked and is said so', w4)
 res_still = json.load(open(os.path.join(OUT4, 't-still-r1-result.json')))
 ok(res_still['verdict'] == 'passed' and w4['bake_failed'].get('t-still') and 'barely moves' in w4['bake_failed']['t-still'], 'B7 a bake that cannot find its marks (the video barely moves) is reported on the card and does not stop the run', (res_still['verdict'], w4['bake_failed']))
+
+# ------------------------------------------------------------------ B20 idlereplay1: a job with `once` is sent once as written, never checked, re-rolled, stopped or baked
+OUT6 = os.path.join(tmp, 'out6'); os.makedirs(OUT6)
+sent0 = len(S['sent']); idx0 = main_file('index.html')
+c, o, _ = run('t-wan6', out=OUT6)
+w6 = bcard('t-wan6')['wgen']['run']; r6 = json.load(open(os.path.join(OUT6, 't-once-r1-result.json')))
+ok(c == 0 and len(S['sent']) - sent0 == 1 and r6['verdict'] == 'made' and w6['made_once'] == ['t-once'] and not w6['stopped'] and not w6['merged'],
+   'B20 a once job is sent exactly once (no re-roll although it would fail the feet check), its result is made, nothing stopped or merged', (c, len(S['sent']) - sent0, r6.get('verdict'), w6))
+ok(main_file('index.html') == idx0 and not [x for x in main_board()['cards'] if 't-once' in x['id']] and 'made once with no checks, for Claude to measure: t-once' in bcard('t-wan6')['history'][-1]['t'],
+   'B20 nothing goes in the game, no stop or watch card is added, the card history says it was made once for Claude to measure', bcard('t-wan6')['history'][-1])
+sys.path.insert(0, HERE); import wangen
+s1 = S["sent"][-1]["body"]; b1, _ = wangen.build(JOBS["t-once"], seed)   # the last call sent is the once job (sent once, checked above)
+ok(s1 == b1, 'B20 what reached fal is exactly the request wangen.build writes for the job (no pad, nothing added)')
+set_board(lambda b: next(c for c in b['cards'] if c['id'] == 't-wan6')['wgen'].update(want=True))
+sent0 = len(S['sent']); c, o, _ = run('t-wan6', out=OUT6)
+ok(len(S['sent']) == sent0 and 't-once' in bcard('t-wan6')['wgen']['run']['already'], 'B20 a second tap sends nothing (the made result counts as done)', o[-300:])
 
 # ------------------------------------------------------------------ no look checker key: kept, not baked, checked again free
 OUT5 = os.path.join(tmp, 'out5'); os.makedirs(OUT5)

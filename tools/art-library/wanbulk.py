@@ -88,9 +88,10 @@ def pipeline(what, job, ctx):
         # already there), so the stop goes to a Claude session that changes one thing and raises rev (what the out-of-tries card promises), not to "already".
         log('%s rev %d was stopped before Tom asked for more tries (%s): a Claude session changes one thing and starts the next try.' % (what, rev, more_at))
         return {'what': what, 'rev': rev, 'state': 'stopped', 'result': prior, 'retried': len(prior.get('attempts') or []) > 1, 'revisit': True}
-    if prior and prior.get('verdict') in ('passed', 'stopped'):
+    if prior and prior.get('verdict') in ('passed', 'stopped', 'made'):
         log('%s rev %d already has a result (%s): nothing sent.' % (what, rev, prior['verdict']))
         return {'what': what, 'rev': rev, 'state': 'already', 'verdict': prior['verdict']}
+    if job.get('once'): return once_pipeline(what, job, ctx)
     seq = pad_seq(job, ctx['pads']); skip = wanqa.skips(job); attempts = []
     cfg = ctx.get('cfg') or settings({})
     for n in range(2):
@@ -147,6 +148,29 @@ def pipeline(what, job, ctx):
          'why': ('failed twice' if len(attempts) > 1 else 'failed') + ': ' + ', '.join(last['failed'])}
     write_result(out, what, rev, r)
     return {'what': what, 'rev': rev, 'state': 'stopped', 'result': r, 'retried': len(attempts) > 1}
+
+
+def once_pipeline(what, job, ctx):
+    """idlereplay1 (Tom 2026-11-28 21:19: "Set up ONE exact replay of the rev 1 request through the wan-gen job path"): a job with `once` (its why) is a
+    replay or a test. It is sent exactly once with the request as written, no pad: no checks, no look checks, no re-roll, no stop card, never baked or wired.
+    The result has the verdict `made`; a Claude session measures the video by the method its card names."""
+    a, out, log = ctx['a'], ctx['out'], ctx['log']
+    rev = job['rev']
+    cfg = ctx.get('cfg') or settings({})
+    if not a.dry_run:
+        bud = budget(what, job, ctx['state'], cfg)
+        if not bud['day_ok']: return {'what': what, 'rev': rev, 'state': 'capped', 'why': 'the $%.0f a day for videos is spent ($%.2f today)' % (cfg['day_dollars'], bud['day_spent'])}
+        if not bud['job_ok']: return {'what': what, 'rev': rev, 'state': 'gaveup', 'why': 'used its %d tries ($%.2f of $%.2f)' % (bud['tries'], bud['spent'], cfg['job_dollars']), 'budget': bud}
+    j = copy.deepcopy(job)
+    log('%s: made once, as written (%s); no checks, no re-roll, not baked' % (what, job['once']))
+    code, rep = wangen.run_one(what, j, a, ctx['state'], ctx['lock'], ctx['save'], ctx['fal'], ctx['key'], log)
+    if code == 3: return {'what': what, 'rev': rev, 'state': 'capped', 'why': 'the run cap would be passed'}
+    if a.dry_run: return {'what': what, 'rev': rev, 'state': 'dry', 'would_send': bool(rep.get('would_send'))}
+    file = rep.get('file') or rep.get('already')
+    if code or not file: return {'what': what, 'rev': rev, 'state': 'error', 'why': str(rep.get('error') or 'the video was not made')[:300]}
+    r = {'what': what, 'rev': rev, 'verdict': 'made', 'file': file, 'rid': rep.get('rid'), 'at': now_iso(), 'once': job['once'], 'merged': None}
+    write_result(out, what, rev, r)
+    return {'what': what, 'rev': rev, 'state': 'made', 'result': r}
 
 
 def stage_pipeline(what, job, ctx):
@@ -228,12 +252,13 @@ def history_line(run_id, rows, build=None):
     only the videos actually made and names the rest: already made, out of tries, waiting on the cap, and each error in plain words."""
     by = {}
     for r in rows: by.setdefault(r['state'], []).append(r)
-    made = [r for r in rows if r['state'] in ('passed', 'stopped', 'unchecked') and not r.get('revisit')]
+    made = [r for r in rows if r['state'] in ('passed', 'stopped', 'unchecked', 'made') and not r.get('revisit')]
     by['stopped'] = [r for r in by.get('stopped', []) if not r.get('revisit')]
     parts = ['%d made' % len(made)]
     if made:
         parts[0] += ' (%d passed%s, %d stopped%s)' % (len(by.get('passed', [])), ' and in the game, build %s' % build if build else '',
                                                     len(by.get('stopped', [])), ', %d not checked yet' % len(by['unchecked']) if by.get('unchecked') else '')
+        if by.get('made'): parts[0] += '; made once with no checks, for Claude to measure: ' + ', '.join(r['what'] for r in by['made'])
     if by.get('waiting'): parts.append('waiting on a picture that did not pass, nothing sent: ' + ', '.join(r['what'] for r in by['waiting']))
     if by.get('already'): parts.append('already made, nothing sent: ' + ', '.join(r['what'] for r in by['already']))
     if by.get('gaveup'): parts.append('out of tries: ' + ', '.join(r['what'] for r in by['gaveup']))
@@ -477,9 +502,9 @@ def run(a, jobs, state, lock, save, fal, key, spent0):
                 else:
                     wc = watch_card(c, [{'what': w} for w in merged], build, run_id, today); wc['wanwatch'] = sorted(merged)
                     if wc['id'] not in have: b['cards'].append(wc); wid = wc['id']
-            states = {s: [r['what'] for r in rows if r['state'] == s] for s in ('passed', 'stopped', 'capped', 'unchecked', 'error', 'already', 'gaveup', 'waiting')}
+            states = {s: [r['what'] for r in rows if r['state'] == s] for s in ('passed', 'stopped', 'capped', 'unchecked', 'error', 'already', 'gaveup', 'waiting', 'made')}
             c['wgen']['run'] = {'state': 'done', 'at': now_iso(), 'run': artgen.run_url(), 'n': len(names), 'merged': merged,
-                                'passed_not_baked': [r['what'] for r in passed if r['what'] not in merged], 'retried': [r['what'] for r in rows if r.get('retried')],
+                                'passed_not_baked': [r['what'] for r in passed if r['what'] not in merged], 'made_once': states['made'], 'retried': [r['what'] for r in rows if r.get('retried')],
                                 'stopped': [{'what': r['what'], 'why': r['result']['why'], 'card': ('t-wangaveup-%s-r%d' if r.get('gaveup') else 'c-wanstop-%s-r%d') % (r['what'], r['rev'])} for r in stopped],
                                 'waiting': states['waiting'], 'capped': states['capped'], 'unchecked': states['unchecked'], 'errors': [{'what': r['what'], 'why': r.get('why')} for r in rows if r['state'] == 'error'],
                                 'already': states['already'], 'gaveup': states['gaveup'] + [r['what'] for r in stopped if r.get('gaveup')], 'bake_failed': failed, 'spent': round(state['spent'] - spent0 + vspent, 2), 'build': build if merged else None, 'watch': wid,

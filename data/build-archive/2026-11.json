@@ -1,4 +1,5 @@
 [
+{"tag":"menu4","at":"2026-11-22T05:48:58+00:00","what":"The new menu is the only menu and the old one is gone","card":"c-menu4","theme":"Game Shell"},
 {"tag":"videohist2","at":"2026-11-22T05:34:11+00:00","what":"Video History rebuilds itself after every video run","card":"c-videohist-auto","theme":"Battle Animations"},
 {"tag":"videohist1","at":"2026-11-21T21:26:25-08:00","what":"ADMIN > VIDEO HISTORY shows every battle video, whether it is in the game, and why the checks rejected the rest","card":"c-videohist1","theme":"Battle Animations"},
 {"tag":"wanstop-tom-blockade-r3","at":"2026-11-22T05:19:00+00:00","what":"Tom's Blockade shrinks the start picture to 80 percent so his right hand clears the edge","card":"c-wanstop-tom-blockade-r3","theme":"Battle Animations"},

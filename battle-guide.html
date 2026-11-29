@@ -1373,6 +1373,8 @@ function vidPrice(a,g){const base=g&&g.price;if(!a||!g||g.route!=='wan')return b
 // A prompt Tom accepted or edited by hand, kept in this browser until a video is made from it (guidegen1b).
 let GW={};try{GW=JSON.parse(lsGet('aot-guide-work')||'{}')||{};}catch(e){GW={};}
 const saveGW=()=>{try{localStorage.setItem('aot-guide-work',JSON.stringify(GW));}catch(e){}};
+// idlereplay1 (2026-11-28): "his mouth stays closed" was typed onto the end of Tom's idle prompt (first sent with take 5, 09:08) and is retired; a copy kept in this browser is dropped.
+{const w=GW['body:tom:idle'];if(w&&/his mouth stays closed\s*$/.test(w.prompt||'')){delete w.prompt;delete w.at;delete w.from;if(!w.note)delete GW['body:tom:idle'];saveGW();}}
 const workPrompt=a=>(GW[a.id]&&GW[a.id].prompt)||(G(a)&&G(a).prompt)||'';
 const slugOf=id=>id.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 async function ghGetJson(path,ref,tok,etag){   // etag: the last one seen; GitHub answers 304 when nothing changed and the result is {same:true}

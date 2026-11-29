@@ -137,6 +137,33 @@
    "seed": 81
   }
  },
+ "tom-idle-r1replay": {
+  "rev": 1,
+  "kind": "video",
+  "endpoint": "alibaba/wan-3.0/image-to-video",
+  "est_per_s": {
+   "480p": 0.05,
+   "720p": 0.1,
+   "1080p": 0.15
+  },
+  "prompt_file": "tools/art-library/prompts/wan-tom-idle-v1.txt",
+  "frame": "tools/art-library/replay/tom-idle-r1-frame.png",
+  "fit": "asis",
+  "frame_fields": [
+   "start_image_url",
+   "end_image_url"
+  ],
+  "input": {
+   "resolution": "720p",
+   "aspect_ratio": "9:16",
+   "duration": 5,
+   "audio": false,
+   "enable_prompt_expansion": true,
+   "seed": 81
+  },
+  "once": "exact replay of job tom-idle rev 1 (wan-gen run 44854331690, 2026-11-21 02:15 UTC): the frame file is the exact bytes that run sent (tom-idle-r1-frame.png from branch wangen), sent as it is",
+  "why": "idlereplay1 (Tom 2026-11-28 21:19): one exact replay of the approved idle request to test whether the same request gives the same performance on this path"
+ },
  "tom-guard": {
   "rev": 2,
   "kind": "video",

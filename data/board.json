@@ -11718,9 +11718,11 @@
    "title": "Tom idle: exact replay of the approved rev 1 request",
    "created": "2026-11-28",
    "changed": "2026-11-28",
-   "next": "Set up one exact replay of job tom-idle rev 1 (wan-gen run 44854331690) through the wan-gen job path, prove it field for field from a dry run, give Tom one card to make it ($0.50), then measure it.",
-   "blocks": [],
-   "after": "nothing for Tom: end",
+   "next": "Shipped as idlereplay1: job tom-idle-r1replay replays the approved rev 1 request byte for byte (dry run proof MATCH). Waits on Tom card Make the exact replay of Tom's first idle; card c-idlereplay-measure measures it.",
+   "blocks": [
+    "t-idlereplay"
+   ],
+   "after": "t-idlereplay",
    "prompt": {
     "what": "Sets up one exact replay of the approved Tom idle request on the wan-gen path.",
     "before": [
@@ -11946,6 +11948,64 @@
     {
      "d": "2026-11-28",
      "t": "New card, being built in the conversation Tom is in (do not start another session for it). Tom (21:48): \"when Tom moves in to use lounge pass flex he glides without using the running animation. This happens with Rose as well\""
+    }
+   ]
+  },
+  {
+   "id": "t-idlereplay",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "title": "Make the exact replay of Tom's first idle ($0.50)",
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "next": "Open ADMIN > BOARD, open this card and tap Generate all 1 video (about $0.50), then Tap again to confirm. That is all: it is made once, exactly as the approved idle was asked for on 11-21 (same picture bytes, prompt, seed 81, prompt expansion on), with no checks and no second try, and nothing goes in the game. About 2 to 8 minutes later this card's line says it was made. Then tell Claude in the chat, or paste the prompt of card Tom idle: measure the exact replay. Worth knowing before you tap: Battle Guide take 2 turned out to be this same request already, and it huffed, so this is a second draw.",
+   "wan": {
+    "jobs": [
+     "tom-idle-r1replay"
+    ],
+    "cap": 0.5,
+    "watch": false,
+    "watch_note": "Claude measures it with tools/clip-bake/idle_check.py (card c-idlereplay-measure); it is never put in the game."
+   },
+   "blocks": [
+    "c-idlereplay-measure"
+   ],
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Added by c-idlereplay (build idlereplay1). Tom (21:19): \"give Tom one card with one tap to make it ($0.50)\"."
+    }
+   ]
+  },
+  {
+   "id": "c-idlereplay-measure",
+   "tag": "idlereplay2",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Tom idle: measure the exact replay",
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "next": "Waits on Tom card Make the exact replay of Tom's first idle. Then measure tom-idle-r1replay-r1.mp4 (branch wangen) and add row 12 of claude/idle-history.md. Nothing goes in the game.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Measures the exact replay of Tom's approved idle request and writes the result into the idle history. Nothing goes in the game.",
+    "before": [
+     "Make the exact replay of Tom's first idle ($0.50) (the card of that name): the line on it says the video was made."
+    ],
+    "model": "Claude Opus 5.5 (row D: judging a video's acting by eye against the approved idle)",
+    "effort": "medium (the method and the measure exist; one video to judge)",
+    "text": "Read CLAUDE.md, claude/idle-history.md (the whole page: target numbers, every try, facts 6 to 9, the method) and cards c-idlereplay-measure, t-idlereplay and c-idlereplay in data/board.json. Your first push is the commit board: start c-idlereplay-measure. Tom made the exact replay of the approved idle request (job tom-idle-r1replay rev 1, a `once` job: no checks, no re-roll). Fetch branch wangen (git fetch --depth 1 origin wangen) and take tom-idle-r1replay-r1.mp4, tom-idle-r1replay-r1.json and tom-idle-r1replay-r1-result.json; confirm from the wan-gen run log (the run in wgen.run.run on card t-idlereplay) that exactly one request was sent and that its request line equals run 44854331690's tom-idle request (save both logs with gh run view 44854331690 --log > /tmp/r1.log and gh run view NEW --log > /tmp/new.log, NEW being the run id at the end of wgen.run.run; then python3 -I tools/art-library/replay_check.py --log /tmp/r1.log --logged tom-idle --job tom-idle-r1replay --dryrun /tmp/new.log --frame-ref origin/wangen:tom-idle-r1replay-r1-frame.png must print MATCH; the frame sent must equal tools/art-library/replay/tom-idle-r1-frame.png byte for byte). Make no video and spend nothing. Measure it the way claude/idle-history.md does: bake a scratch clip outside the game tree with tools/clip-bake/bake_clip.py (kind loop, fig-rows 99, as in the idlebreath1 command in docs/CHANGES.md) and run python3 -I tools/clip-bake/idle_check.py on it; also the face rise, the nod, the mouth and where the eyes shut, frame by frame, against the approved idle (git show 96e77fa^:art/raw/clips/wan-tom-idle-v1.mp4) and take 2 (branch guidegen takes/body-tom-idle/t2.mp4). Show Tom a side by side at game size (approved idle, replay, take 2). Fill row 12 of claude/idle-history.md with the numbers and say what it proves (fact 8 says what each outcome means). Put nothing in the game, change no job and start no new video; the next single change, if any, is written as a new card per method item 5. Close Tom card t-idlereplay (col done, a history line with the result). Tests: python3 tools/board_check.py, python3 tools/smoke.py. Write a docs/CHANGES.md heading idlereplay2 and push with python3 tools/art-library/bump_tags.py idlereplay2 --base origin/main. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "New card from c-idlereplay (build idlereplay1), waits on t-idlereplay."
     }
    ]
   }
