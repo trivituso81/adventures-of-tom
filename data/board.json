@@ -10871,6 +10871,10 @@
      "d": "2026-11-29",
      "t": "Tom asked Claude (2026-11-29 09:31): \"generate a first version of each new thing needed and when you're done I'll approve each one\". Saved the same request as the Generate all 4 pictures tap (about $0.20, review mode, nothing auto-approved).",
      "at": "2026-11-29T17:33:02Z"
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Pictures job: made 4 pictures, QA: 14 of 15, 16 of 16, 16 of 16, 16 of 16. Spent about $0.24."
     }
    ],
    "gen": {
@@ -10885,10 +10889,57 @@
     "est": 0.2,
     "mode": "review",
     "run": {
-     "state": "running",
-     "at": "2026-11-29T17:33:21Z",
+     "state": "done",
+     "at": "2026-11-29T17:34:45Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46290227405",
-     "n": 4
+     "made": [
+      "prop-vfx-porsche-car",
+      "prop-vfx-drench-splash",
+      "prop-vfx-clobber-impact",
+      "prop-vfx-porsche-light"
+     ],
+     "already": [],
+     "skipped": [],
+     "failed": [],
+     "spent": 0.24,
+     "svc": {
+      "prop-vfx-porsche-car": "xai",
+      "prop-vfx-drench-splash": "xai",
+      "prop-vfx-clobber-impact": "xai",
+      "prop-vfx-porsche-light": "xai"
+     },
+     "qa": {
+      "prop-vfx-porsche-car": {
+       "file": "results/prop-vfx-porsche-car/20261129T173345.png",
+       "yes": 14,
+       "of": 15,
+       "failed": [
+        {
+         "id": "f_paint",
+         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+         "why": "Photorealistic render, not hand-painted"
+        }
+       ]
+      },
+      "prop-vfx-drench-splash": {
+       "file": "results/prop-vfx-drench-splash/20261129T173356.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "prop-vfx-clobber-impact": {
+       "file": "results/prop-vfx-clobber-impact/20261129T173400.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "prop-vfx-porsche-light": {
+       "file": "results/prop-vfx-porsche-light/20261129T173430.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      }
+     }
     }
    }
   },
