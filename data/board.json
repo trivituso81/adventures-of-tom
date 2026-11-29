@@ -12015,6 +12015,14 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukFqHtgL1uY1WawEene",
+   "title": "board: add Tom card and waiting Claude card for Tom's own Lounge Pass Flex video test",
+   "first": "2026-11-29T09:40:52-08:00",
+   "last": "2026-11-29T12:13:19-08:00",
+   "tags": [],
+   "cards": []
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
    "title": "Painted move effects: plan and 3 proof entries",
    "first": "2026-11-28T22:22:53-08:00",
@@ -12266,14 +12274,6 @@
     "c-idlewords",
     "c-runstride"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFqHtgL1uY1WawEene",
-   "title": "board: add Tom card and waiting Claude card for Tom's own Lounge Pass Flex video test",
-   "first": "2026-11-29T09:40:52-08:00",
-   "last": "2026-11-29T09:40:52-08:00",
-   "tags": [],
-   "cards": []
   },
   {
    "url": "https://claude.ai/code/session_01RXeukEkW7uEymPDjWMQKVQ",
@@ -19498,8 +19498,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "4312faad23fdbf77e9f1980b3feabeb64301385e",
- "synced_at": "2026-11-29T20:09:57+00:00",
+ "synced": "0da336b4e206a4ea4e39551b4f3924f4819ac98b",
+ "synced_at": "2026-11-29T20:14:07+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
