@@ -11302,8 +11302,8 @@
    "col": "prog",
    "theme": "Battle Animations",
    "night": false,
-   "title": "Battle Guide: every button answers the tap at once",
-   "next": "Every button lights up when tapped; one that started a request greys out with a spinner until the answer is back.",
+   "title": "Battle Guide: buttons answer at once; a take saves in seconds",
+   "next": "Shipped as build tapfeel1: every button lights up when tapped and one that started a request greys out with a spinner; a finished take is saved by sending only its new files (the save took 4 minutes, the check 30 seconds).",
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-11-28",
@@ -11325,6 +11325,10 @@
     {
      "d": "2026-11-28",
      "t": "New card, being built in the conversation Tom is in (do not start another session for it). Tom (16:08): \"Any button on that page needs to have an immediate response in terms of becoming disabled or something that me know that I tapped it... it's possible that I tap it multiple times in a row\""
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Tom (16:12): \"why waste all the processing time... when it says wait four minutes\". Measured: check 30 s, save 3 min 57 s (the whole 1.07 GB branch down and up). keep.py now sends only new files. Tests: tapfeel_test, keep_test, worker_test, take_test, guideclear_test, movebench page_test, smoke."
     }
    ]
   }

@@ -1,3 +1,10 @@
+## tapfeel1 (2026-11-28): Battle Guide buttons answer a tap at once, and a finished take is saved in seconds instead of four minutes
+
+Card c-tapfeel. Nothing was spent.
+- Tom (16:08): "Any button on that page needs to have an immediate response... it's possible that I tap it multiple times in a row". `battle-guide.html`: every button lights up the moment it is tapped. A button whose tap started a request (a make, a save, a load) is greyed with a spinner and ignores more taps until the answer is back (20 s at most). A stepper that asks nothing is never locked. Test: `python3 tools/tapfeel_test.py` (new, in the night list).
+- Tom (16:12): "why waste all the processing time... when it says wait four minutes". Measured on his take of 15:19 (run 46201030846): setup 35 s, the video service 1 min 53 s, the cut and the check 30 s, then 3 min 57 s saving the take. The check was never the wait. Cause: branch `guidegen` holds 1.07 GB (346 files) and `tools/guidegen/keep.py` downloaded all of it and sent all of it back for every take. Now it fetches the file list without the files, adds the new files, merges `takes.json` and pushes only what is new (`keep_fast`); the old way stays as the fallback if the short way cannot be used. Test: `python3 -I tools/guidegen/keep_test.py` (new, in the night list); `worker_test.py` and `take_test.py` pass.
+- Not changed yet: the page still says "About 4 minutes" while a take is checked. It is changed after the first real take is timed.
+
 ## loungehold1 (2026-11-28): the Lounge Pass Flex prompt no longer says the card is swatted down
 
 Card c-loungehold. Tom (15:33): "He's dropping the card". Fact: the earlier session wrote the card as shipped but the prompt file still said "swats the card down once", so nothing had changed. Now `tools/art-library/prompts/wan-tom-loungepass-v3.txt` says "swats the card once" (one word removed, every other word kept), job `tom-loungepass` rev 6 to 7, `data/guide-anims.json` rebuilt.

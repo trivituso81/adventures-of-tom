@@ -29,6 +29,40 @@ def merge_takes(ours, theirs):
     return out
 
 
+def keep_fast(a, url, sha, tmp):
+    """keepfast1 (Tom 2026-11-28: "wait four minutes"): the branch held 1 GB of videos and every save downloaded all of it and sent all of it back
+    (4 minutes for one take, measured, and growing). This path fetches the branch's file list without the files (a blobless fetch), adds the new
+    files to that list, merges takes.json (the one old file it downloads) and pushes only what is new. The result is the same one commit.
+    Returns True when pushed, False when the push was refused (the caller tries again); raises when the path cannot be used (the caller falls back)."""
+    work = os.path.join(tmp, 'f'); os.makedirs(work)
+    git('init', '-q', '-b', a.branch, work); git('config', 'user.name', 'github-actions[bot]', cwd=work); git('config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com', cwd=work)
+    git('remote', 'add', 'origin', url, cwd=work); git('config', 'remote.origin.promisor', 'true', cwd=work); git('config', 'remote.origin.partialclonefilter', 'blob:none', cwd=work)
+    git('fetch', '-q', '--depth', '1', '--filter=blob:none', 'origin', a.branch, cwd=work)
+    if git('rev-parse', 'FETCH_HEAD', cwd=work).stdout.strip() != sha: return False   # the branch moved between the two reads
+    git('read-tree', 'FETCH_HEAD', cwd=work)
+    have = git('ls-tree', '--name-only', 'FETCH_HEAD', 'takes.json', cwd=work).stdout.strip()
+    theirs = json.loads(git('show', 'FETCH_HEAD:takes.json', cwd=work).stdout) if have else {}
+    def put(src, rel):
+        h = git('hash-object', '-w', src, cwd=work).stdout.strip()
+        if len(h) < 40: raise RuntimeError('hash-object gave no id for ' + rel)
+        git('update-index', '--add', '--cacheinfo', '100644,%s,%s' % (h, rel.replace(os.sep, '/')), cwd=work)
+    ours_tk = None
+    for root, _, files in os.walk(a.dir):
+        if '.git' in root.split(os.sep): continue
+        for f in files:
+            src = os.path.join(root, f); rel = os.path.relpath(src, a.dir)
+            if rel == 'takes.json': ours_tk = json.load(open(src, encoding='utf-8')); continue
+            put(os.path.abspath(src), rel)
+    if ours_tk is not None:
+        tf = os.path.join(tmp, 'takes.merged.json'); open(tf, 'w', encoding='utf-8').write(json.dumps(merge_takes(ours_tk, theirs), indent=1, ensure_ascii=False) + '\n'); put(tf, 'takes.json')
+    tree = git('write-tree', '--missing-ok', cwd=work).stdout.strip()
+    commit = git('commit-tree', tree, '-m', a.msg, cwd=work).stdout.strip()
+    if len(tree) < 40 or len(commit) < 40: raise RuntimeError('no tree or commit was written')
+    r = git('push', '--force-with-lease=%s:%s' % (a.branch, sha), 'origin', commit + ':refs/heads/' + a.branch, cwd=work, check=False)
+    if r.returncode: print('fast push refused: %s' % r.stdout[-200:].replace(os.environ.get('GH_TOKEN', '\0'), '***'))
+    return r.returncode == 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument('dir'); ap.add_argument('--url', default=''); ap.add_argument('--branch', default='guidegen'); ap.add_argument('--msg', default='guidegen: results [skip ci]')
     a = ap.parse_args(argv)
@@ -38,6 +72,12 @@ def main(argv=None):
         try:
             ls = git('ls-remote', '--heads', url, a.branch, check=False).stdout.split()
             sha = ls[0] if ls and len(ls[0]) >= 40 else ''
+            if sha and not os.environ.get('KEEP_SLOW'):
+                try:
+                    if keep_fast(a, url, sha, tmp): print('kept on branch %s (attempt %d, new files only)' % (a.branch, attempt + 1)); return 0
+                    time.sleep(2 + attempt * 2); continue
+                except Exception as e:   # anything the short way cannot do: the whole-branch way below, as before
+                    print('the short way did not work (%s); keeping the whole-branch way' % str(e)[:200].replace(os.environ.get('GH_TOKEN', '\0'), '***'))
             work = os.path.join(tmp, 'w'); os.makedirs(work)
             if sha:
                 git('init', '-q', work); git('-C', work, 'fetch', '-q', '--depth', '1', url, a.branch)

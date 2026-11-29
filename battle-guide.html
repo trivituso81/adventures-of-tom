@@ -356,6 +356,11 @@ a.play.fight{background:var(--surface);border:1px solid var(--accent);color:var(
 .mneed{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0;font-size:14px;overflow-wrap:anywhere}.mneed.tom{border-color:#d9a82b}.mneed .meta{margin:0 0 4px}
 .mtodo{border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin:6px 0}.mtodo summary{cursor:pointer;min-height:36px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.mtodo summary .hint{flex:1 1 100%}
 .mchips{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0}.mchip{font-size:12px;padding:4px 8px;border-radius:999px;background:var(--well);border:1px solid var(--line);color:inherit;text-decoration:none}
+/* tapfeel1: every button answers a tap at once; a button whose tap started a request waits, greyed with a spinner, until the answer is back */
+button.tapped{filter:brightness(1.45)}
+button[data-working]{opacity:.55;pointer-events:none}
+button[data-working]::after{content:"";display:inline-block;width:11px;height:11px;margin-left:7px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-1px;animation:tapspin .7s linear infinite}
+@keyframes tapspin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -370,6 +375,26 @@ a.play.fight{background:var(--surface);border:1px solid var(--accent);color:var(
 <nav id="tabs" role="tablist"></nav>
 <div id="panes"><div id="list"><div id="boot">Loading the game's battle data...</div></div><div id="detail"></div></div>
 <div id="dim"></div><div id="sheet" role="dialog" aria-modal="true"></div><div id="toast"></div>
+<script>
+// ---------- tapfeel1 (Tom 2026-11-28 16:08: "Any button on that page needs to have an immediate response... it's possible that I tap it multiple times in a row") ----------
+// Every button lights up the moment it is tapped. A tap that starts a request (a save, a make, a load) marks the button working: greyed, a spinner,
+// and more taps on it do nothing, until every request that tap started is answered (at most 20 s). A stepper that asks nothing is never locked.
+(function(){
+  let flying=0;const real=window.fetch;
+  if(real)window.fetch=function(){flying++;const done=()=>{flying=Math.max(0,flying-1);};let p;try{p=real.apply(this,arguments);}catch(e){done();throw e;}p.then(done,done);return p;};
+  window.__tapFlying=()=>flying;
+  document.addEventListener('click',e=>{
+    const b=e.target&&e.target.closest&&e.target.closest('button');if(!b)return;
+    if(b.hasAttribute('data-working')){e.stopImmediatePropagation();e.preventDefault();return;}
+    if(b.disabled)return;
+    const before=flying,t0=Date.now();b.classList.add('tapped');setTimeout(()=>b.classList.remove('tapped'),260);
+    const look=()=>{if(!b.isConnected||b.hasAttribute('data-working')||flying<=before)return;
+      b.setAttribute('data-working','1');
+      const iv=setInterval(()=>{if(!b.isConnected||flying<=before||Date.now()-t0>20000){clearInterval(iv);b.removeAttribute('data-working');}},120);};
+    setTimeout(look,0);setTimeout(look,60);setTimeout(look,250);
+  },true);
+})();
+</script>
 <script>
 'use strict';
 // ---------- small helpers ----------
