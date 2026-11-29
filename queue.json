@@ -6677,6 +6677,36 @@
    "kind": "video",
    "startPic": "",
    "pad": 0.8
+  },
+  "v-move-pocket-pretzel-and-pat-t1": {
+   "lane": "vid",
+   "anim": "move:pocket_pretzel_and_pat",
+   "who": "rose",
+   "take": 1,
+   "route": "wan",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: POCKET PRETZEL AND PAT\nShe leans forward from the waist with her feet planted, holding her worn Lamby plush, and gives one earnest bonk straight left with it. She turns her head toward her right side, takes one tiny pretzel from her pocket with her free hand, and holds it out in front of her with a gentle pat of the air. Then she settles back into her starting relaxed stance. She stays on the same spot.",
+   "promptRev": 2,
+   "start": "rose",
+   "note": "",
+   "cap": 1,
+   "at": "2026-11-29T05:38:30Z",
+   "state": "queued",
+   "since": "2026-11-29T05:38:30Z",
+   "run": 0,
+   "fal": null,
+   "tries": 0,
+   "cost": 0,
+   "why": "",
+   "do": "",
+   "result": null,
+   "use": null,
+   "left": false,
+   "dry": false,
+   "replay": "",
+   "id": "v-move-pocket-pretzel-and-pat-t1",
+   "kind": "video",
+   "startPic": "",
+   "pad": 0.8
   }
  }
 }
