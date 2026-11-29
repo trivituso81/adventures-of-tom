@@ -12126,6 +12126,20 @@
      "t": "Tom: all good."
     }
    ]
+  },
+  {
+   "id": "t-stuck-svvoice-gen-2",
+   "title": "Stuck twice: voice-gen is running",
+   "theme": "Tools",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Done by the board: the card is being worked on again."
+    }
+   ]
   }
  ]
 }

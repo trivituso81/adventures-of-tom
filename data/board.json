@@ -5424,44 +5424,6 @@
    }
   },
   {
-   "id": "t-stuck-svvoice-gen-2",
-   "lane": "tom",
-   "col": "done",
-   "theme": "Tools",
-   "ask": "unstick",
-   "unstick": {
-    "card": "svc-voice-gen",
-    "kind": "stuck"
-   },
-   "title": "Stuck twice: voice-gen is running",
-   "next": "Card svc-voice-gen (voice-gen is running) stalled again after its one automatic rescue. The rescue started 8:18 AM and went quiet for 2 hours. Tap Start again to give it a fresh session, or Not needed to retire it.",
-   "blocks": [
-    "svc-voice-gen"
-   ],
-   "chat": {
-    "url": "",
-    "opening": "board"
-   },
-   "history": [
-    {
-     "d": "2026-11-23",
-     "t": "Added by board-sync: card svc-voice-gen stalled after its rescue"
-    },
-    {
-     "d": "2026-11-23",
-     "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Done by the board: the card is being worked on again."
-    }
-   ],
-   "created": "2026-11-23",
-   "changed": "2026-11-26",
-   "fyi": true,
-   "done": "2026-11-26"
-  },
-  {
    "id": "t-b3s22ch19",
    "title": "Milestone: play chapter 19 on the new battle",
    "theme": "Battle System",
@@ -10259,7 +10221,7 @@
    "id": "c-hitmark",
    "tag": "hitmark1",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Move Workbench: the hit of a staged move could not be moved",
@@ -10289,6 +10251,10 @@
     {
      "d": "2026-11-29",
      "t": "Rescue started (Quiet: the conversation may have stopped). One automatic session decides: finish it, back to Tom, start next, or retire."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Stuck twice: The rescue started 5:27 AM and went quiet for 2 hours. Waiting on Tom (card t-stuck-hitmark)."
     }
    ],
    "rescue": {
@@ -10298,7 +10264,8 @@
     "url": "https://claude.ai/code/cse_01RXeukFTxyz4ocoJzgJY7db",
     "prev": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM"
    },
-   "started_at": "2026-11-29T13:27:04+00:00"
+   "started_at": "2026-11-29T13:27:04+00:00",
+   "waiting_on": "tom"
   },
   {
    "id": "c-hittrim",
@@ -10555,43 +10522,6 @@
      "t": "Added by c-trimall (build trimall2)."
     }
    ]
-  },
-  {
-   "id": "svc-voice-gen",
-   "service": "voice-gen",
-   "lane": "elevenlabs",
-   "col": "prog",
-   "theme": "Tools",
-   "title": "voice-gen is running",
-   "next": "voice-gen is running",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46230310315",
-   "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukDy9bo1STFkjYEAsuB",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-11-28",
-     "t": "voice-gen started."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Rescue started (Quiet: the conversation may have stopped). One automatic session decides: finish it, back to Tom, start next, or retire."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-28",
-   "changed": "2026-11-29",
-   "reruns": 1,
-   "rerun_at": "2026-11-21T21:31:38+00:00",
-   "rescue": {
-    "at": "2026-11-29T13:27:04+00:00",
-    "n": 1,
-    "why": "Quiet: the conversation may have stopped",
-    "url": "https://claude.ai/code/cse_01RXeukDy9bo1STFkjYEAsuB",
-    "prev": ""
-   },
-   "started_at": "2026-11-29T13:27:04+00:00"
   },
   {
    "id": "c-runwarm",
@@ -10941,6 +10871,10 @@
       }
      }
     }
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
+    "opening": "unknown"
    }
   },
   {
@@ -11068,7 +11002,7 @@
    "id": "c-runstride",
    "tag": "runstride1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "He still glides in: the run video starts with him standing",
@@ -11098,8 +11032,13 @@
     {
      "d": "2026-11-29",
      "t": "Built runstride1. The run videos stand still for their first 1.3 s and the 0.55 s approach played that part. Nine captured approach pictures show him mid stride. bundle check, video_only_test, clip_test, smoke."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as runstride1: Tom and Rose run in to a move (the run video started with them standing)"
     }
-   ]
+   ],
+   "done": "2026-11-29"
   },
   {
    "id": "t-ownvideo-loungepass",
@@ -11167,7 +11106,7 @@
    "id": "c-guidevup",
    "tag": "guidevup1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Battle Guide: upload my own animation video",
@@ -11197,8 +11136,13 @@
     {
      "d": "2026-11-29",
      "t": "Built guidevup1: page (Upload my own video, refusals, confirm with Flip it, Use it), worker route own (made playable, magenta and edge checks, same take checks, free), use_take keeps own-<clip>-t<n>.mp4 with no Wan job or prompt change. Tests guidevup_test V1 to V7, worker_test T12, take_test T7. Not tried on GitHub with a real file yet."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as guidevup1: Upload my own video in the Battle Guide, checked free and then set up in the Move Workbench like any take"
     }
-   ]
+   ],
+   "done": "2026-11-29"
   },
   {
    "id": "t-vfxpaint-gen2",
@@ -11786,13 +11730,17 @@
       }
      }
     }
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
+    "opening": "unknown"
    }
   },
   {
    "id": "c-guidequeue",
    "tag": "guidequeue1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Tools",
    "night": false,
    "title": "Battle Guide: queue as many requests as I want",
@@ -11822,8 +11770,13 @@
     {
      "d": "2026-11-29",
      "t": "Shipped as guidequeue1. Tested with tools/guidequeue_test.py (stand-in GitHub, portrait and landscape) and the reconcile drain test; nothing spent."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as guidequeue1: Battle Guide: queue as many videos and prompt notes as you like, they all run"
     }
-   ]
+   ],
+   "done": "2026-11-29"
   },
   {
    "id": "c-bgtest-fix",
@@ -11863,7 +11816,7 @@
    "id": "c-svcask",
    "tag": "board-svcask",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Project Ops",
    "night": false,
    "title": "The board stopped moving cards (a service card had no ask)",
@@ -11889,52 +11842,160 @@
     {
      "d": "2026-11-29",
      "t": "Found while checking c-guidevup: board-sync failed at 18:50 UTC with \"t-svc-voice-gen: an open Tom card needs an ask\", so no card moved after that. The card now gets ask voice (setup for other services) and fyi."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as board-svcask: the board moves cards again (a service card that needs a person had no ask)"
     }
-   ]
+   ],
+   "done": "2026-11-29"
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-11-29",
+   "changed": "2026-11-29"
+  },
+  {
+   "id": "b-board-vfxgen",
+   "tag": "board-vfxgen",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-11-29",
+   "theme": "Areas",
+   "title": "first versions of the four painted effect pictures are made and wait for Tom",
+   "next": "Done: first versions of the four painted effect pictures are made and wait for Tom",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as board-vfxgen. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-11-29",
+   "changed": "2026-11-29"
+  },
+  {
+   "id": "b-board-vfxgen2",
+   "tag": "board-vfxgen2",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-11-29",
+   "theme": "Tools",
+   "title": "Art Library entries for the other 34 painted effects, 36 pictures asked for",
+   "next": "Done: Art Library entries for the other 34 painted effects, 36 pictures asked for",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as board-vfxgen2. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-11-29",
+   "changed": "2026-11-29"
+  },
+  {
+   "id": "t-stuck-hitmark",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "unstick",
+   "unstick": {
+    "card": "c-hitmark",
+    "kind": "stuck"
+   },
+   "title": "Stuck twice: Move Workbench: the hit of a staged move could",
+   "next": "Card c-hitmark (Move Workbench: the hit of a staged move could not be moved) stalled again after its one automatic rescue. The rescue started 5:27 AM and went quiet for 2 hours. Tap Start again to give it a fresh session, or Not needed to retire it.",
+   "blocks": [
+    "c-hitmark"
+   ],
+   "chat": {
+    "url": "",
+    "opening": "board"
+   },
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Added by board-sync: card c-hitmark stalled after its rescue"
+    }
+   ],
+   "created": "2026-11-29",
+   "changed": "2026-11-29"
   }
  ],
  "sessions": [
   {
-   "url": "https://claude.ai/code/session_01RXeukEkW7uEymPDjWMQKVQ",
-   "title": "Battle Guide: Room for a reaching arm was ignored",
-   "first": "2026-11-29T01:01:28Z",
-   "last": "2026-11-29T01:01:28Z",
+   "url": "https://claude.ai/code/session_01RXeukCu3XGBfwTPLdLfvDk",
+   "title": "Battle Guide: upload my own animation video",
+   "first": "2026-11-29T09:44:04-08:00",
+   "last": "2026-11-29T11:15:47-08:00",
    "tags": [
-    "wideroom1"
+    "guidevup1",
+    "board-svcask"
    ],
    "cards": [
-    "c-wideroom"
+    "c-guidevup",
+    "c-svcask"
    ]
   },
   {
-   "url": "https://claude.ai/code/session_01RXeukD33F5PDKEJGVjfJqv",
-   "title": "Lounge Pass Flex: he drops the card",
-   "first": "2026-11-28T23:52:53Z",
-   "last": "2026-11-28T23:52:53Z",
+   "url": "https://claude.ai/code/session_01RXeukDPwM1wbeNR3pSH1sw",
+   "title": "Battle Guide: queue as many requests as I want",
+   "first": "2026-11-29T10:20:18-08:00",
+   "last": "2026-11-29T10:48:59-08:00",
    "tags": [
-    "loungehold1"
+    "guidequeue1"
    ],
    "cards": [
-    "c-loungehold"
+    "c-guidequeue"
    ]
   },
   {
-   "url": "https://claude.ai/code/session_01RXeukFfZkBzXSJHiDpX4H6",
-   "title": "Battle Guide: a new take is a new performance (new seed)",
-   "first": "2026-11-28T23:31:41Z",
-   "last": "2026-11-28T23:31:41Z",
+   "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
+   "title": "Painted move effects: plan and 3 proof entries",
+   "first": "2026-11-28T22:22:53-08:00",
+   "last": "2026-11-29T10:00:19-08:00",
    "tags": [
-    "guideseed1"
+    "vfxpaint1",
+    "board-vfxgen",
+    "board-vfxgen2"
    ],
    "cards": [
-    "c-guideseed"
+    "c-vfxpaint1",
+    "t-vfxpaint-gen",
+    "t-vfxpaint-gen2"
    ]
   },
   {
    "url": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM",
    "title": "Battle Guide: when a take was made, loading, cost",
    "first": "2026-11-28T12:27:10-08:00",
-   "last": "2026-11-28T22:36:33-08:00",
+   "last": "2026-11-29T09:48:59-08:00",
    "tags": [
     "guideclear1",
     "idlebreath1",
@@ -12034,7 +12095,8 @@
     "guardfast1",
     "runwarm1",
     "idlewords1",
-    "board-guiderule"
+    "board-guiderule",
+    "runstride1"
    ],
    "cards": [
     "c-guideclear",
@@ -12134,19 +12196,52 @@
     "c-hitmark",
     "c-guardfast",
     "c-runwarm",
-    "c-idlewords"
+    "c-idlewords",
+    "c-runstride"
    ]
   },
   {
-   "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
-   "title": "Painted move effects: plan and 3 proof entries",
-   "first": "2026-11-28T22:22:53-08:00",
-   "last": "2026-11-28T22:31:51-08:00",
+   "url": "https://claude.ai/code/session_01RXeukFqHtgL1uY1WawEene",
+   "title": "board: add Tom card and waiting Claude card for Tom's own Lounge Pass Flex video test",
+   "first": "2026-11-29T09:40:52-08:00",
+   "last": "2026-11-29T09:40:52-08:00",
+   "tags": [],
+   "cards": []
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukEkW7uEymPDjWMQKVQ",
+   "title": "Battle Guide: Room for a reaching arm was ignored",
+   "first": "2026-11-29T01:01:28Z",
+   "last": "2026-11-29T01:01:28Z",
    "tags": [
-    "vfxpaint1"
+    "wideroom1"
    ],
    "cards": [
-    "c-vfxpaint1"
+    "c-wideroom"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukD33F5PDKEJGVjfJqv",
+   "title": "Lounge Pass Flex: he drops the card",
+   "first": "2026-11-28T23:52:53Z",
+   "last": "2026-11-28T23:52:53Z",
+   "tags": [
+    "loungehold1"
+   ],
+   "cards": [
+    "c-loungehold"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukFfZkBzXSJHiDpX4H6",
+   "title": "Battle Guide: a new take is a new performance (new seed)",
+   "first": "2026-11-28T23:31:41Z",
+   "last": "2026-11-28T23:31:41Z",
+   "tags": [
+    "guideseed1"
+   ],
+   "cards": [
+    "c-guideseed"
    ]
   },
   {
@@ -19336,8 +19431,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "029802216a756d8c9419e26b0e382344a8e966ce",
- "synced_at": "2026-11-29T13:27:06+00:00",
+ "synced": "137b4a4f7c10f1bfefa25a7fc88197d81800d479",
+ "synced_at": "2026-11-29T19:17:07+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
