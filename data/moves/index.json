@@ -28,7 +28,7 @@
  "body:grace:ko":{"status":"todo","slug":"body-grace-ko","owner":"grace","rev":1},
  "body:grace:victory":{"status":"finished","slug":"body-grace-victory","owner":"grace","rev":2,"finished":{"rev":2,"at":"2026-11-28T21:35:04-08:00","build":"movespec-46227354657"}},
  "body:grace:run":{"status":"finished","slug":"body-grace-run","owner":"grace","rev":2,"finished":{"rev":2,"at":"2026-11-28T21:35:20-08:00","build":"movespec-46227354657"}},
- "body:grace:give":{"status":"finished","slug":"body-grace-give","owner":"grace","rev":2,"finished":{"rev":2,"at":"2026-11-28T21:38:57-08:00","build":null}},
+ "body:grace:give":{"status":"finished","slug":"body-grace-give","owner":"grace","rev":2,"finished":{"rev":2,"at":"2026-11-28T21:38:57-08:00","build":"movespec-46227354657"}},
  "body:grace:cast":{"status":"finished","slug":"body-grace-cast","owner":"grace","rev":2,"finished":{"rev":2,"at":"2026-11-28T21:35:41-08:00","build":"movespec-46227354657"}},
  "move:soup_dumpling_squeeze":{"status":"todo","slug":"move-soup-dumpling-squeeze","owner":"grace","rev":1},
  "move:needoh_stretch_pass":{"status":"novideo","slug":"move-needoh-stretch-pass","owner":"grace","rev":1},
