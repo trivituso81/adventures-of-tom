@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:lounge_pass_flex",
- "rev": 4,
+ "rev": 5,
  "live": {
   "body": {
    "clip": "tom_loungepass",
@@ -27,7 +27,9 @@
    },
    "budget": 2.8,
    "impactMs": 1050,
-   "hitStop": 3
+   "hitStop": 10,
+   "shake": 0,
+   "approach": "run"
   },
   "stage": {
    "steps": [
@@ -62,7 +64,12 @@
   }
  },
  "draft": null,
- "finished": null,
+ "finished": {
+  "rev": 5,
+  "at": "2026-11-28T19:24:42-08:00",
+  "by": "tom",
+  "build": null
+ },
  "log": [
   {
    "rev": 1,
@@ -87,6 +94,12 @@
    "at": "2026-11-28T06:58:16Z",
    "by": "claude",
    "what": "move:lounge_pass_flex: video frame wide (room for a reaching arm)"
+  },
+  {
+   "rev": 5,
+   "at": "2026-11-28T19:24:42-08:00",
+   "by": "tom",
+   "what": "Freeze on the hit: 10 frames; Screen shake: 0 px; How he gets there: Runs to the monster"
   }
  ]
 }
