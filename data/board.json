@@ -12052,6 +12052,61 @@
    "blocks": [],
    "created": "2026-11-28",
    "changed": "2026-11-28"
+  },
+  {
+   "id": "c-idlewords",
+   "tag": "idlewords1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Tom idle: the prompt asks his shoulders to rise",
+   "next": "Being built in the conversation Tom is in: the MOTION part of Tom's idle prompt no longer asks for his shoulders to rise and fall.",
+   "blocks": [
+    "t-idlewords-take"
+   ],
+   "after": "t-idlewords-take",
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM",
+    "opening": "\"I refuse for you to tell me that the issue isn't the way you made it\""
+   },
+   "prompt": {
+    "what": "Changes the one part of Tom's idle prompt that asks for the movement he calls a sigh.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Fable 5.2 (the session Tom was already in)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, claude/idle-history.md and card c-idlewords in data/board.json. Your first push is the commit board: start c-idlewords. In data/guide-prompts.json (body:tom:idle) change only the MOTION part of the prompt so it no longer asks for chest and shoulders rising and falling; keep every other word; rebuild data/guide-anims.json. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "New card, being built in the conversation Tom is in (do not start another session for it). Tom (22:11): \"Tom's new idle take still doesn't look right. I refuse for you to tell me that the issue isn't the way you made it\""
+    }
+   ]
+  },
+  {
+   "id": "t-idlewords-take",
+   "title": "Make one idle take with the new motion words",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "wait",
+   "waiting_on": "claude",
+   "ask": "animations",
+   "fyi": true,
+   "next": "Waits on the card Tom idle: the prompt asks his shoulders to rise.",
+   "blocks": [],
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Added by c-idlewords."
+    }
+   ]
   }
  ],
  "sessions": [
