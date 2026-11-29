@@ -11289,6 +11289,10 @@
     {
      "d": "2026-11-29",
      "t": "2026-11-29 Tom: \"why didn't you make all of them\" (I had made only the 4 proof pictures). Entries written for the other 34 effects (15 light sheets, 21 set pieces); generating all in review mode, nothing auto-approved. (board-vfxgen2)"
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Pictures job: made 36 pictures, QA: 16 of 16, 16 of 16, 16 of 16, 16 of 16, 16 of 16, 16 of 16, 16 of 16, 16 of 16, 16 of 16, 16 of 16, 16 of 16, 16 of 16, 16 of 16, 12 of 16, 13 of 16, 14 of 15, 12 of 14, 13 of 13, 14 of 14, 14 of 15, 12 of 13, 15 of 15, 15 of 15, 14 of 14, 11 of 11, 14 of 15, 12 of 14, 14 of 15, 13 of 13, 14 of 15, 13 of 14, 14 of 15, 12 of 14, 10 of 12, 15 of 15, 13 of 14. Spent about $2.11."
     }
    ],
    "gen": {
@@ -11335,10 +11339,442 @@
     "est": 2.16,
     "mode": "review",
     "run": {
-     "state": "running",
-     "at": "2026-11-29T18:00:36Z",
+     "state": "done",
+     "at": "2026-11-29T18:10:09Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46292732184",
-     "n": 36
+     "made": [
+      "prop-vfx-racket-rings",
+      "prop-vfx-razzle-arc",
+      "prop-vfx-sizzle-wave",
+      "prop-vfx-composure-break",
+      "prop-vfx-detonation-pops",
+      "prop-vfx-heal-cleanse",
+      "prop-vfx-timeline-chevrons",
+      "prop-vfx-shield-ward",
+      "prop-vfx-status-badges",
+      "prop-vfx-moon-glow",
+      "prop-vfx-hazard-mat",
+      "prop-vfx-tsunami-water",
+      "prop-vfx-pepper-flame",
+      "prop-vfx-spotlight-beams",
+      "prop-vfx-gym-pyro",
+      "prop-vfx-pod-doors",
+      "prop-vfx-sky-controller",
+      "prop-vfx-cake-cart",
+      "prop-vfx-easel",
+      "prop-vfx-dumpling",
+      "prop-vfx-spotlight-rig",
+      "prop-vfx-cushion-fort",
+      "prop-vfx-blanket-castle",
+      "prop-vfx-whoopee-cushion",
+      "prop-vfx-full-moon",
+      "prop-vfx-dinner-table",
+      "prop-vfx-pier-leviathan",
+      "prop-vfx-iron-gates",
+      "prop-vfx-ghost-pepper",
+      "prop-vfx-amphora",
+      "prop-vfx-driverless-suv",
+      "prop-vfx-metro-train",
+      "prop-vfx-dining-chair",
+      "prop-vfx-jumbotron",
+      "prop-vfx-news-chopper",
+      "prop-vfx-gym-bleachers"
+     ],
+     "already": [],
+     "skipped": [],
+     "failed": [],
+     "spent": 2.11,
+     "svc": {
+      "prop-vfx-racket-rings": "xai",
+      "prop-vfx-razzle-arc": "xai",
+      "prop-vfx-sizzle-wave": "xai",
+      "prop-vfx-composure-break": "xai",
+      "prop-vfx-detonation-pops": "xai",
+      "prop-vfx-heal-cleanse": "xai",
+      "prop-vfx-timeline-chevrons": "xai",
+      "prop-vfx-shield-ward": "xai",
+      "prop-vfx-status-badges": "xai",
+      "prop-vfx-moon-glow": "xai",
+      "prop-vfx-hazard-mat": "xai",
+      "prop-vfx-tsunami-water": "xai",
+      "prop-vfx-pepper-flame": "xai",
+      "prop-vfx-spotlight-beams": "xai",
+      "prop-vfx-gym-pyro": "xai",
+      "prop-vfx-pod-doors": "xai",
+      "prop-vfx-sky-controller": "xai",
+      "prop-vfx-cake-cart": "xai",
+      "prop-vfx-easel": "xai",
+      "prop-vfx-dumpling": "xai",
+      "prop-vfx-spotlight-rig": "xai",
+      "prop-vfx-cushion-fort": "xai",
+      "prop-vfx-blanket-castle": "xai",
+      "prop-vfx-whoopee-cushion": "xai",
+      "prop-vfx-full-moon": "xai",
+      "prop-vfx-dinner-table": "xai",
+      "prop-vfx-pier-leviathan": "xai",
+      "prop-vfx-iron-gates": "xai",
+      "prop-vfx-ghost-pepper": "xai",
+      "prop-vfx-amphora": "xai",
+      "prop-vfx-driverless-suv": "xai",
+      "prop-vfx-metro-train": "xai",
+      "prop-vfx-dining-chair": "xai",
+      "prop-vfx-jumbotron": "xai",
+      "prop-vfx-news-chopper": "xai",
+      "prop-vfx-gym-bleachers": "xai"
+     },
+     "qa": {
+      "prop-vfx-razzle-arc": {
+       "file": "results/prop-vfx-razzle-arc/20261129T180109.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "prop-vfx-racket-rings": {
+       "file": "results/prop-vfx-racket-rings/20261129T180108.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "prop-vfx-sizzle-wave": {
+       "file": "results/prop-vfx-sizzle-wave/20261129T180120.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "prop-vfx-composure-break": {
+       "file": "results/prop-vfx-composure-break/20261129T180153.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "prop-vfx-detonation-pops": {
+       "file": "results/prop-vfx-detonation-pops/20261129T180200.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "prop-vfx-heal-cleanse": {
+       "file": "results/prop-vfx-heal-cleanse/20261129T180212.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "prop-vfx-shield-ward": {
+       "file": "results/prop-vfx-shield-ward/20261129T180253.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "prop-vfx-timeline-chevrons": {
+       "file": "results/prop-vfx-timeline-chevrons/20261129T180251.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "prop-vfx-status-badges": {
+       "file": "results/prop-vfx-status-badges/20261129T180315.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "prop-vfx-moon-glow": {
+       "file": "results/prop-vfx-moon-glow/20261129T180344.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "prop-vfx-hazard-mat": {
+       "file": "results/prop-vfx-hazard-mat/20261129T180348.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "prop-vfx-tsunami-water": {
+       "file": "results/prop-vfx-tsunami-water/20261129T180403.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "prop-vfx-pepper-flame": {
+       "file": "results/prop-vfx-pepper-flame/20261129T180431.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "prop-vfx-spotlight-beams": {
+       "file": "results/prop-vfx-spotlight-beams/20261129T180433.png",
+       "yes": 12,
+       "of": 16,
+       "failed": [
+        {
+         "id": "f_one",
+         "q": "Is this one single image (not a collage of separate attempts, no borders or frames added around it)?",
+         "why": "multiple separate light effect images on black, not one cohesive sheet"
+        },
+        {
+         "id": "f_count",
+         "q": "Does the picture show exactly the number of poses, cells or items the prompt asks for, laid out as asked?",
+         "why": "shows 8 effects but not in a 4x2 grid layout"
+        },
+        {
+         "id": "p1",
+         "q": "Is there exactly one image showing a grid of 4 columns by 2 rows of equal square cells?",
+         "why": "not a single grid of 4 columns by 2 rows"
+        },
+        {
+         "id": "p2",
+         "q": "Is the effect in each cell a beam of light painted as described for that specific frame from 1 to 8 in reading order?",
+         "why": "frames not in a grid and some do not match descriptions"
+        }
+       ]
+      },
+      "prop-vfx-gym-pyro": {
+       "file": "results/prop-vfx-gym-pyro/20261129T180447.png",
+       "yes": 13,
+       "of": 16,
+       "failed": [
+        {
+         "id": "p2",
+         "q": "Is there a small bright spark rising in the center of the first frame?",
+         "why": "First frame shows full burst, not small rising spark"
+        },
+        {
+         "id": "p3",
+         "q": "Does the second frame show a gold burst beginning in the center?",
+         "why": "Second frame shows large gold burst, not beginning"
+        },
+        {
+         "id": "p5",
+         "q": "Does the fourth frame show the burst opening wider with streaks falling in the center?",
+         "why": "Fourth frame shows falling burst but colors and form mismatch"
+        }
+       ]
+      },
+      "prop-vfx-pod-doors": {
+       "file": "results/prop-vfx-pod-doors/20261129T180509.png",
+       "yes": 14,
+       "of": 15,
+       "failed": [
+        {
+         "id": "f_paint",
+         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+         "why": "Photorealistic render, not hand-painted with brush texture"
+        }
+       ]
+      },
+      "prop-vfx-sky-controller": {
+       "file": "results/prop-vfx-sky-controller/20261129T180514.png",
+       "yes": 12,
+       "of": 14,
+       "failed": [
+        {
+         "id": "f_paint",
+         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+         "why": "3D rendered with hard edges, not hand-painted with brush texture"
+        },
+        {
+         "id": "p4",
+         "q": "Does the gamepad have exactly two round buttons and two small pill-shaped buttons?",
+         "why": "Has two round buttons but no pill-shaped buttons visible"
+        }
+       ]
+      },
+      "prop-vfx-cake-cart": {
+       "file": "results/prop-vfx-cake-cart/20261129T180538.png",
+       "yes": 13,
+       "of": 13,
+       "failed": []
+      },
+      "prop-vfx-easel": {
+       "file": "results/prop-vfx-easel/20261129T180555.png",
+       "yes": 14,
+       "of": 14,
+       "failed": []
+      },
+      "prop-vfx-dumpling": {
+       "file": "results/prop-vfx-dumpling/20261129T180555.png",
+       "yes": 14,
+       "of": 15,
+       "failed": [
+        {
+         "id": "f_paint",
+         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+         "why": "Realistic 3D render, not hand-painted with brush texture."
+        }
+       ]
+      },
+      "prop-vfx-spotlight-rig": {
+       "file": "results/prop-vfx-spotlight-rig/20261129T180616.png",
+       "yes": 12,
+       "of": 13,
+       "failed": [
+        {
+         "id": "f_paint",
+         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+         "why": "Photorealistic photo, not hand-painted"
+        }
+       ]
+      },
+      "prop-vfx-cushion-fort": {
+       "file": "results/prop-vfx-cushion-fort/20261129T180636.png",
+       "yes": 15,
+       "of": 15,
+       "failed": []
+      },
+      "prop-vfx-blanket-castle": {
+       "file": "results/prop-vfx-blanket-castle/20261129T180638.png",
+       "yes": 15,
+       "of": 15,
+       "failed": []
+      },
+      "prop-vfx-whoopee-cushion": {
+       "file": "results/prop-vfx-whoopee-cushion/20261129T180654.png",
+       "yes": 14,
+       "of": 14,
+       "failed": []
+      },
+      "prop-vfx-full-moon": {
+       "file": "results/prop-vfx-full-moon/20261129T180712.png",
+       "yes": 11,
+       "of": 11,
+       "failed": []
+      },
+      "prop-vfx-dinner-table": {
+       "file": "results/prop-vfx-dinner-table/20261129T180720.png",
+       "yes": 14,
+       "of": 15,
+       "failed": [
+        {
+         "id": "p4",
+         "q": "Are there exactly eight empty wooden chairs around the table?",
+         "why": "More than eight chairs visible"
+        }
+       ]
+      },
+      "prop-vfx-pier-leviathan": {
+       "file": "results/prop-vfx-pier-leviathan/20261129T180745.png",
+       "yes": 12,
+       "of": 14,
+       "failed": [
+        {
+         "id": "p1",
+         "q": "Is there exactly one single object shown with nothing else?",
+         "why": "Multiple objects: pilings, fish, water splash."
+        },
+        {
+         "id": "p8",
+         "q": "Is there no ground, floor or shadow visible?",
+         "why": "Water and splash visible at base, like ground."
+        }
+       ]
+      },
+      "prop-vfx-iron-gates": {
+       "file": "results/prop-vfx-iron-gates/20261129T180757.png",
+       "yes": 14,
+       "of": 15,
+       "failed": [
+        {
+         "id": "f_paint",
+         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+         "why": "3D rendered with sharp metallic edges, not hand-painted."
+        }
+       ]
+      },
+      "prop-vfx-ghost-pepper": {
+       "file": "results/prop-vfx-ghost-pepper/20261129T180801.png",
+       "yes": 13,
+       "of": 13,
+       "failed": []
+      },
+      "prop-vfx-amphora": {
+       "file": "results/prop-vfx-amphora/20261129T180828.png",
+       "yes": 14,
+       "of": 15,
+       "failed": [
+        {
+         "id": "f_paint",
+         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+         "why": "Has thick black outlines, not smooth hand-painted soft shading."
+        }
+       ]
+      },
+      "prop-vfx-driverless-suv": {
+       "file": "results/prop-vfx-driverless-suv/20261129T180836.png",
+       "yes": 13,
+       "of": 14,
+       "failed": [
+        {
+         "id": "f_paint",
+         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+         "why": "Photorealistic render, not hand-painted with brush texture"
+        }
+       ]
+      },
+      "prop-vfx-metro-train": {
+       "file": "results/prop-vfx-metro-train/20261129T180836.png",
+       "yes": 14,
+       "of": 15,
+       "failed": [
+        {
+         "id": "f_paint",
+         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+         "why": "Digital illustration, not hand-painted with brush texture"
+        }
+       ]
+      },
+      "prop-vfx-dining-chair": {
+       "file": "results/prop-vfx-dining-chair/20261129T180910.png",
+       "yes": 12,
+       "of": 14,
+       "failed": [
+        {
+         "id": "f_paint",
+         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+         "why": "Photorealistic 3D render, not hand-painted with brush texture."
+        },
+        {
+         "id": "p9",
+         "q": "Does the chair fill about 80 percent of the picture width?",
+         "why": "Chair fills significantly less than 80% of picture width."
+        }
+       ]
+      },
+      "prop-vfx-jumbotron": {
+       "file": "results/prop-vfx-jumbotron/20261129T180917.png",
+       "yes": 10,
+       "of": 12,
+       "failed": [
+        {
+         "id": "f_paint",
+         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+         "why": "Digital 3D render, not hand-painted with brush texture"
+        },
+        {
+         "id": "p6",
+         "q": "Is the object painted with the same hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color and warm golden light from the upper left as the attached battle painting?",
+         "why": "Lacks hand-painted storybook style, brush texture, and warm golden lighting"
+        }
+       ]
+      },
+      "prop-vfx-news-chopper": {
+       "file": "results/prop-vfx-news-chopper/20261129T180928.png",
+       "yes": 15,
+       "of": 15,
+       "failed": []
+      },
+      "prop-vfx-gym-bleachers": {
+       "file": "results/prop-vfx-gym-bleachers/20261129T180952.png",
+       "yes": 13,
+       "of": 14,
+       "failed": [
+        {
+         "id": "f_paint",
+         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+         "why": "Digital 3D render look, not hand-painted with brush texture."
+        }
+       ]
+      }
+     }
     }
    }
   }
