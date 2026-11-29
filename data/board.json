@@ -11094,7 +11094,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Put Tom's own Lounge Pass Flex video through the checks",
-   "next": "Checked 2026-11-29. Grok 1:1 video passes height, feet, background and edge; fails only ends (8.28, limit 3). Gemini 16:9 video fails edge in all 240 pictures (figure cropped, zoomed) and ends (19.36). Nothing installed. Waits for Tom to say which one to use, and for the ChatGPT file if he wants it checked.",
+   "next": "Waits for Tom: the fal MP4 itself (the 12:47 attachment was the earlier file again). Then measure it beside Guide take 8. Open question for a later card: let a Battle Guide move pick its video model and length.",
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-11-29",
@@ -11125,6 +11125,10 @@
     {
      "d": "2026-11-29",
      "t": "Checked Tom's Grok and Gemini videos with tools/art-library/wanqa.py measure. Grok: only the ends check fails (8.28 of 255, limit 3). Gemini: edge fails in 240 of 240 pictures, ends 19.36. Nothing installed or pushed to the game."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Tom (12:47): made the move in the fal Agent (screenshot: model H3 Max chosen by Auto, 8 s) and says it is \"far better\" than every Battle Guide take. The MP4 he attached is byte for byte the 12:11 file, so the fal video itself has not been seen. Compared the outside video with Guide takes 7 and 8: same prompt and start picture; what differs is the model, the length (8 s against 5 s) and that the Guide also sends the start picture as the last frame."
     }
    ],
    "done": "2026-11-29"
