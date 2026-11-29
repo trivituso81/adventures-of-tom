@@ -11559,6 +11559,39 @@
      "t": "New card from c-idlestart (build idlestart1), waits on t-idletake8."
     }
    ]
+  },
+  {
+   "id": "c-useseen",
+   "tag": "useseen1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Battle Guide: Use this one looked dead",
+   "next": "Being built in the conversation Tom is in: the question after Use this one opens right under the button.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM",
+    "opening": "\"But when I tap it nothing happens\""
+   },
+   "prompt": {
+    "what": "Makes the Use this one button in the Battle Guide show its question right where it was tapped.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Fable 5.2 (the session Tom was already in)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md and card c-useseen in data/board.json. Your first push is the commit board: start c-useseen. In battle-guide.html the question This changes the game opens right under the line whose Use this one button was tapped. Test: python3 tools/guideclear_test.py check C7. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "New card, being built in the conversation Tom is in (do not start another session for it). Tom (19:24): \"But when I tap it nothing happens\""
+    }
+   ]
   }
  ],
  "sessions": [
