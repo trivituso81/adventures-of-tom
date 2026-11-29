@@ -1,3 +1,11 @@
 {
- "requests": []
+ "requests": [
+  {
+   "id": "levelup",
+   "prompt": "A celebratory quick rising harp arpeggio followed by a grand trumpet flourish. Instrumental only, no vocals. A short musical sting that starts immediately and ends cleanly on its final note. Rich, detailed, modern production. Family-friendly adventure game score.",
+   "len": 4,
+   "model": "music_v2_5",
+   "at": 1795927944130
+  }
+ ]
 }
