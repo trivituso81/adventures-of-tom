@@ -1,3 +1,7 @@
+## board-guiderule (2026-11-28): Battle Guide pushes skip the full game test
+
+`CLAUDE.md` only, new section "Battle Guide pushes skip the full game test". Tom (22:35): "Not just prompts but anything in battle guide". A push that changes only the Battle Guide page, its words, lists, prompts and tools runs the checks of what it touched and not `tools/smoke.py`; a push that also changes a file the game loads (engine, clips, move specs bundle, art) keeps the full test. The full test was skipped for this push under the rule.
+
 ## vfxpaint1 (2026-11-28): plan for painted move effects and four proof pictures to generate
 
 Card c-vfxpaint1. Tom (2026-11-28): "why do the sfx on moves look so bad". Nothing was generated, nothing was baked, no engine file changed, nothing was spent.

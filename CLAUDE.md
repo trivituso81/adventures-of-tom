@@ -126,6 +126,15 @@ Tom (11-20 12:11): "I'm extremely unhappy with the painted battle poses for the 
 
 Tom: reviewing battle animations is not part of the battle system; he handles it as a separate task, because the mechanics and the animations have no direct dependency (Battle 3 resolves the whole result first and plays it as beats; a clip only calls `reveal(share)` and the rules never wait on it). For every battle system session (stages 9 to 23, balance, story switches): never ask Tom to review, judge or approve a battle animation or clip, not at a milestone, in a closing reply or on a card; never wait on an animation to finish a stage (a move uses `anim:{kind:'default'}` until an animation task changes its row); do not build, wire, tune or fix clips or animation timing as part of a stage, only keep the seam working (the `anim` and `wind` fields default sensibly, a hit lands with or without its clip). Tom judges mechanics only at Milestones A to D: fun, pace, readable screen and turn bar, fight length, kits that feel like the family. An animation note arriving in a battle session becomes a card in the Battle Animations theme and is not acted on there. Details: `claude/battle-scope.md` in the Project.
 
+## Battle Guide pushes skip the full game test (standing rule, Tom 2026-11-28)
+
+Tom (11-28 22:34): "Why does a prompt text tweak require a full game test"; (22:35) "Not just prompts but anything in battle guide". A one sentence prompt change had taken 25 minutes, 10 of them `tools/smoke.py`, which could not have caught anything in it.
+
+- A push that changes only the Battle Guide and what feeds it does NOT run `python3 tools/smoke.py`. That is: `battle-guide.html`, `bench.html`, its words and lists (`data/guide-*.json`, `data/movebench-words.json`), video and picture prompts (`tools/art-library/prompts/`, `wangen-jobs.json`, `clip-prompts.js`), `tools/guidegen/`, `tools/movebench/`, the `guide-*` workflows, the board, and docs.
+- It runs only the checks of what it touched (for example `node tools/guidegen/build_map.js --check`, the page test of the part changed, `python3 tools/board_check.py`) and the checks `bump_tags.py` runs by itself. Say in the reply that the full test was skipped under this rule.
+- The full test still runs when the push also changes a file the game loads through `index.html`: anything in `engine/`, `data/clips/`, `data/move-specs.js`, `data/b3-*.js`, `art/`, scenes, maps. A Battle Guide change that reaches into one of those is a game change.
+- This overrides hard rule 2 and "How to work" step 3 for these pushes only.
+
 ## Hard rules
 
 1. **Everything is a classic script in one shared global scope.** No ES modules, no import/export, no bundler. Files load in the order of the `<script>` tags in `index.html`. A new file must be added to `index.html` at the right point. See `docs/ARCHITECTURE.md` for the load order and what each group depends on.
