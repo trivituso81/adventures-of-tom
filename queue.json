@@ -7252,8 +7252,8 @@
    "note": "",
    "cap": 1,
    "at": "2026-11-29T05:49:53Z",
-   "state": "checking",
-   "since": "2026-11-29T05:52:14Z",
+   "state": "done",
+   "since": "2026-11-29T05:53:03Z",
    "run": 46229861571,
    "fal": {
     "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -7266,7 +7266,27 @@
    "cost": 0.5,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/move-pocket-pretzel-and-pat/t2.js",
+    "img": "takes/move-pocket-pretzel-and-pat/t2.webp",
+    "frames": 50,
+    "kb": 770,
+    "words": "0 to 147 step 3, impact 45, 1.5x",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "edge: 17 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)"
+     ],
+     "faults": [
+      "edge"
+     ],
+     "vision_ran": true,
+     "spent": 0.0075,
+     "error": null,
+     "words": "The clip gate flags this take: edge: 17 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)."
+    },
+    "n": 2
+   },
    "use": null,
    "left": false,
    "dry": false,
