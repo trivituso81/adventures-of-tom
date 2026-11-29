@@ -12112,6 +12112,37 @@
      "t": "Added by c-idlewords."
     }
    ]
+  },
+  {
+   "id": "c-vfxpaint1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "tag": "vfxpaint1",
+   "title": "Painted move effects: plan and 3 proof entries",
+   "next": "Writing claude/vfxpaint-plan.md and the Art Library entries for three proof effects (clobber impact, drench splash, the Porsche set piece), then a Tom card to press Generate and Approve them. The other 34 effects wait until Tom has judged these three in a real fight.",
+   "blocks": [],
+   "created": "2026-11-28",
+   "changed": "2026-11-28",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
+    "opening": "\"New card, theme Battle Animations, tag vfxpaint1: Painted move effects. The 37 library effects in engine/vfx-library.js are code-drawn flat shapes\""
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Started. Tom (2026-11-28): \"why do the sfx on moves look so bad\". He asked for the 37 code-drawn library effects to become painted art made in the Art Library, starting with a plan and three proof effects. Board: new card."
+    }
+   ],
+   "prompt": {
+    "what": "Writes the plan for painted move effects and adds the Art Library entries for three proof effects.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a plan and Library entries, the steps are written in the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and claude/handoff-rules.md, then data/board.json. Your first push is the commit \"board: start c-vfxpaint1\". The 37 library effects in engine/vfx-library.js are code-drawn flat shapes and look like clip art on the painted battle (Tom, 2026-11-28: \"why do the sfx on moves look so bad\"). Replace code drawing with painted art made in the Art Library: set pieces as painted pictures the engine moves, elemental effects (impact, fire, water, sparks, heal, shield) as short painted frame sequences drawn with glow and a ground shadow. Code keeps timing, placement and layers only. Check art/raw/characters/*-fx-* and docs/PROP_ART.md for how painted effects were made before. Step 1: write the plan to claude/vfxpaint-plan.md and add the Art Library entries for 3 proof effects only (clobber impact, drench splash, the Porsche set piece), with a Tom card to press Generate and Approve. Do not convert the other 34 until Tom has judged the 3 in a real fight. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
