@@ -1,5 +1,5 @@
 {"v":1,"script_build":"movespec-46227354657","anims":{
- "body:tom:idle":{"status":"changed","slug":"body-tom-idle","owner":"tom","rev":5,"finished":{"rev":4,"at":"2026-11-28T22:41:41-08:00","build":"movespec-46227354657"}},
+ "body:tom:idle":{"status":"finished","slug":"body-tom-idle","owner":"tom","rev":6,"finished":{"rev":6,"at":"2026-11-29T09:30:31-08:00","build":null}},
  "body:tom:guard":{"status":"todo","slug":"body-tom-guard","owner":"tom","rev":3},
  "body:tom:hit":{"status":"changed","slug":"body-tom-hit","owner":"tom","rev":3,"finished":{"rev":2,"at":"2026-11-28T20:58:56-08:00","build":"movespec-46227123603"}},
  "body:tom:dodge":{"status":"finished","slug":"body-tom-dodge","owner":"tom","rev":2,"finished":{"rev":2,"at":"2026-11-28T21:01:56-08:00","build":"movespec-46227123603"}},
