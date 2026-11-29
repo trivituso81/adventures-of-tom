@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "timezone": "America/Los_Angeles",
  "about": "Every charge is taken from a receipt in email. Dates and times are Pacific time. Amounts are US dollars.",
  "services": [
@@ -1684,6 +1684,15 @@
    "source": "guide-work run",
    "at": "2026-11-29T06:41:43Z",
    "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46234215607"
+  },
+  {
+   "service": "xai",
+   "date": "2026-11-29",
+   "amount": 0.2436,
+   "what": "Art Library pictures and their QA checks made on xAI by the art-gen Action (prop-vfx-porsche-car, prop-vfx-drench-splash, prop-vfx-clobber-impact, prop-vfx-porsche-light)",
+   "source": "art-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/46290227405",
+   "at": "2026-11-29T17:34:42Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46290227405"
   }
  ],
  "balances": [
