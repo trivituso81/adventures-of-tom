@@ -11572,6 +11572,560 @@
      "t": "Shipped as scriptstudio9."
     }
    ]
+  },
+  {
+   "id": "b-board-smokefix2",
+   "title": "board card for the two smoke failures on main",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-smokefix2",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as board-smokefix2. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-guideuse-45780590322",
+   "title": "Getting hit (tom) now plays a video chosen in the Battle Guide",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideuse-45780590322",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as guideuse-45780590322. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-guideuse-45781979798",
+   "title": "Knocked out (tom) now plays a video chosen in the Battle Guide",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideuse-45781979798",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as guideuse-45781979798. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-guideuse-45787096926",
+   "title": "Idle (standing and breathing) (rose), Guard (tom) now plays a video chosen in the Battle Guide",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideuse-45787096926",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as guideuse-45787096926. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-guideuse-45789372779",
+   "title": "Getting hit (rose), Dodge (rose), Guard (rose) now plays a video chosen in the Battle Guide",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideuse-45789372779",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as guideuse-45789372779. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-guideuse-45790051267",
+   "title": "Giving (support moves) (rose), Running in (rose), Knocked out (rose) now plays a video chosen in the Battle Guide",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideuse-45790051267",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as guideuse-45790051267. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-guideuse-45791800597",
+   "title": "Cast (rose), Victory (tom), Running in (tom), Cast (tom) now plays a video chosen in the Battle Guide",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideuse-45791800597",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as guideuse-45791800597. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-guideuse-45793298334",
+   "title": "Idle (standing and breathing) (tnb), Guard (tnb), Getting hit (tnb), Idle (standing and breathing) (amy) now plays a video chosen in the Bat",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideuse-45793298334",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as guideuse-45793298334. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-guideuse-45795371400",
+   "title": "Dodge (tom), Victory (rose) now plays a video chosen in the Battle Guide",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideuse-45795371400",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as guideuse-45795371400. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-portraits5",
+   "title": "Portraits baked from your saved crops: grace (made by the portrait-bake Action)",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "portraits5",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as portraits5. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-portraits7",
+   "title": "Portraits baked from your saved crops: boppy (made by the portrait-bake Action)",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "portraits7",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as portraits7. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-wanbulk-trosestagelab-45796453993",
+   "title": "6 battle videos made from board card t-rosestage-lab passed their checks and were put in the game",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "wanbulk-trosestagelab-45796453993",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as wanbulk-trosestagelab-45796453993. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-wanbulk-trosestagelab-45822234075",
+   "title": "1 battle videos made from board card t-rosestage-lab passed their checks and were put in the game",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "wanbulk-trosestagelab-45822234075",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as wanbulk-trosestagelab-45822234075. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "c-deedeefart",
+   "title": "Add Deedee's four fart poses to the Art Library, approved",
+   "theme": "Characters",
+   "lane": "claude",
+   "col": "done",
+   "tag": "deedeefart1",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as deedeefart1: four Deedee fart poses are in the Art Library, approved, not used in the game yet"
+    }
+   ]
+  },
+  {
+   "id": "c-guide-animtabs",
+   "title": "Battle Guide: Animations tab does nothing",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guidefix1",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as guidefix1: the Battle Guide Animations tab works again"
+    }
+   ]
+  },
+  {
+   "id": "c-guide-editprompt",
+   "title": "Battle Guide: edit the animation prompt before generating",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideedit1",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as guideedit1: the Battle Guide lets you edit an animation's prompt by hand before you make the video"
+    }
+   ]
+  },
+  {
+   "id": "c-guidetime",
+   "title": "Engine reads move contact time and hit stop; 8 effects",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guidetime1",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as guidetime1: the engine reads each move's contact moment and hit stop from the manifest, and the first 8 library effects are built"
+    }
+   ]
+  },
+  {
+   "id": "c-hidebf",
+   "title": "Art Library: Hide painted battleframes checkbox",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "hidebf1",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Tom: \"there needs to be a checkbox that's selected by default that says hide painted battleframes ... every single entry for every single character that is a frame that is used in battle is not displayed in the art library at all\". Shipped as hidebf1: 158 entries (battle stance and battle sheets, every -ab- ability frame sheet) are hidden while ticked."
+    }
+   ]
+  },
+  {
+   "id": "c-hidebf2",
+   "title": "Art Library: battleframe box also hides objects and effects",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "hidebf2",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Tom: \"The checkbook should also hide objects and effects for each character\". Shipped as hidebf2: the -fx- sheets are hidden by the same box."
+    }
+   ]
+  },
+  {
+   "id": "c-hitstop1",
+   "title": "Play hit stop in a real Battle 3 fight",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "hitstop1",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as hitstop1: a move's hit stop plays in a real Battle 3 fight"
+    }
+   ]
+  },
+  {
+   "id": "c-hitstoplab1",
+   "title": "Battle Lab review holds hit stop at the right length, 24 fps",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "hitstoplab1",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as hitstoplab1: the Battle Lab review holds a move's hit stop at the right length"
+    }
+   ]
+  },
+  {
+   "id": "c-movebench-3",
+   "title": "Move Workbench 3: the spec files",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "movebench3",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as movebench3: every animation has a settings file, and the game's timeline is recorded before the engine moves onto them"
+    }
+   ]
+  },
+  {
+   "id": "c-movebench-4",
+   "title": "Move Workbench 4: the engine reads timing and effects",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "movebench4",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as movebench4: the game plays each move's hit moment, freeze, shake, run-in and effects from its settings file; the old timing files and the Pass-1 draft review are deleted"
+    }
+   ]
+  },
+  {
+   "id": "c-smokefix2",
+   "title": "Fix the two failures smoke shows on main",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "smokefix2",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as smokefix2: smoke reports no failures again (board4 test fixture, night manifest row)"
+    }
+   ]
+  },
+  {
+   "id": "c-tomportrait1",
+   "title": "Tom's new portrait for menus and turn order",
+   "theme": "Characters",
+   "lane": "claude",
+   "col": "done",
+   "tag": "tomportrait1",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as tomportrait1: Tom's face in the status screen, turn order, battle panels and Battle Guide is now cropped from his new painting"
+    }
+   ]
+  },
+  {
+   "id": "c-vfx-library-rest",
+   "title": "Library effects: shield, chevrons, badges, 4 projectiles",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "vfxlib2",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as vfxlib2: library effects 9 to 15 are built: shield, timeline chevrons, debuff badges and the four projectiles"
+    }
+   ]
+  },
+  {
+   "id": "c-vfxfight1",
+   "title": "Draw library effects in a real Battle 3 fight",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "vfxfight1",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as vfxfight1: the Stage 2C library effects draw in a real Battle 3 fight, each at its own layer"
+    }
+   ]
+  },
+  {
+   "id": "c-vfxlib3",
+   "title": "Library set-pieces: the 22 setpiece_* effects",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "vfxlib3",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as vfxlib3: the 22 library set-pieces are built, so all 37 Stage 2C library effects are drawn"
+    }
+   ]
+  },
+  {
+   "id": "c-wanstop-rose-boomerang-r1",
+   "title": "Fix the stopped video rose-boomerang",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "wanstop-rose-boomerang-r1",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as wanstop-rose-boomerang-r1: Rose's Lamby boomerang video is made again with her feet held planted in the lunges"
+    }
+   ]
+  },
+  {
+   "id": "c-wanstop-rose-boop-r1",
+   "title": "Fix the stopped video rose-boop",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "wanstop-rose-boop-r1",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as wanstop-rose-boop-r1: rose-boop gets a second prompt (leans on the spot instead of stepping) and its next video try is started"
+    }
+   ]
+  },
+  {
+   "id": "c-wanstop-rose-citadel-r1",
+   "title": "Fix the stopped video rose-citadel",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "wanstop-rose-citadel-r1",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as wanstop-rose-citadel-r1: Rose's Sofa Cushion Citadel video gets one prompt change and its next try starts"
+    }
+   ]
+  },
+  {
+   "id": "c-wanstop-rose-doublelamby-r1",
+   "title": "Fix the stopped video rose-doublelamby",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "wanstop-rose-doublelamby-r1",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as wanstop-rose-doublelamby-r1: Rose's Double Lamby video tried again with her feet kept on the ground"
+    }
+   ]
+  },
+  {
+   "id": "c-wanstop-rose-kingdom-r1",
+   "title": "Fix the stopped video rose-kingdom",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "wanstop-rose-kingdom-r1",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as wanstop-rose-kingdom-r1: Rose's Kingdom of Ten-Thousand Blankets video gets one prompt change and its next try starts"
+    }
+   ]
+  },
+  {
+   "id": "c-wanstop-rose-lavahop-r1",
+   "title": "Fix the stopped video rose-lavahop",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "wanstop-rose-lavahop-r1",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as wanstop-rose-lavahop-r1: Rose's Floor Is Lava hop video is judged as a jump and its next try starts"
+    }
+   ]
+  },
+  {
+   "id": "c-wanstop-rose-pretzel-r1",
+   "title": "Fix the stopped video rose-pretzel",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "wanstop-rose-pretzel-r1",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as wanstop-rose-pretzel-r1: Rose's Pocket Pretzel video gets one prompt change and its next try starts"
+    }
+   ]
+  },
+  {
+   "id": "c-wanstop-rose-tacklelunge-r1",
+   "title": "Fix the stopped video rose-tacklelunge",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "wanstop-rose-tacklelunge-r1",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as wanstop-rose-tacklelunge-r1: Rose's tackle video is made again with one sentence changed"
+    }
+   ]
+  },
+  {
+   "id": "t-guideedit-try",
+   "title": "Try editing an animation prompt in the Battle Guide",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Tom: all good."
+    }
+   ]
   }
  ]
 }

@@ -5888,127 +5888,6 @@
    "done": "2026-11-26"
   },
   {
-   "id": "b-guideuse-45780590322",
-   "tag": "guideuse-45780590322",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-26",
-   "theme": "Battle System",
-   "title": "Getting hit (tom) now plays a video chosen in the Battle Guide",
-   "next": "Done: Getting hit (tom) now plays a video chosen in the Battle Guide",
-   "chat": {
-    "url": "",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as guideuse-45780590322. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26"
-  },
-  {
-   "id": "c-guide-editprompt",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "tag": "guideedit1",
-   "title": "Battle Guide: edit the animation prompt before generating",
-   "next": "Add an Edit this prompt box to each animation in the Battle Guide, so Tom changes the video prompt by hand, saves it, and the next Generate uses his text. Reset brings back the original.",
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26",
-   "after": "t-guideedit-try",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukGEWPtNAyCyFc2nvtK",
-    "opening": "\"in the battle guide i need the ability to edit the prompts for animations before i generate. i approve full repo access\""
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Tom: \"in the battle guide i need the ability to edit the prompts for animations before i generate.\" New card, first push of the session."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as guideedit1: the Battle Guide lets you edit an animation's prompt by hand before you make the video"
-    }
-   ],
-   "prompt": {
-    "what": "Adds a hand edit box for the video prompt in the Battle Guide.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Sonnet 5.5 (row C: a small page change, tests catch mistakes)",
-    "effort": "medium (one page, known place)",
-    "text": "Read CLAUDE.md and claude/handoff-rules.md, then card c-guide-editprompt in data/board.json. Your first push is the commit \"board: start c-guide-editprompt\". Add an Edit this prompt box to each animation's prompt in battle-guide.html (save in the browser, Reset to original, used by every Generate), add a test in tools/battle_guide_test.py, and push with build guideedit1.\nAttach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "done": "2026-11-26"
-  },
-  {
-   "id": "t-guideedit-try",
-   "lane": "tom",
-   "col": "done",
-   "theme": "Battle Animations",
-   "ask": "play",
-   "fyi": true,
-   "where": "phone",
-   "title": "Try editing an animation prompt in the Battle Guide",
-   "first": "Wait for Battle Guide: edit the animation prompt before generating to ship (build guideedit1).",
-   "next": "On your phone open ADMIN > BATTLE GUIDE > Family > Justin > Idle. Under Prompt tap Edit this prompt, change a few words, tap Save prompt, and check the prompt above now shows your words. Do not tap Make this video unless you want to spend $0.50. Then All good or Something is wrong.",
-   "steps": [
-    "Open ADMIN > BATTLE GUIDE > Family > Justin and tap Idle.",
-    "Under Prompt tap Edit this prompt, change a few words in the box, then tap Save prompt.",
-    "Check the gray prompt box now shows your words and a line says you changed it. Tap Reset to original and check the old words come back.",
-    "Tap All good, or Something is wrong and say what you saw."
-   ],
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26",
-   "chat": {
-    "url": "",
-    "opening": "made by c-guide-editprompt"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Made with its Claude card so the check is ready when the build ships."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Tom: all good.",
-     "at": "2026-11-26T09:21:28.469Z"
-    }
-   ],
-   "build": "guideedit1",
-   "done": "2026-11-26"
-  },
-  {
-   "id": "b-guideuse-45781979798",
-   "tag": "guideuse-45781979798",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-26",
-   "theme": "Battle System",
-   "title": "Knocked out (tom) now plays a video chosen in the Battle Guide",
-   "next": "Done: Knocked out (tom) now plays a video chosen in the Battle Guide",
-   "chat": {
-    "url": "",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as guideuse-45781979798. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26"
-  },
-  {
    "id": "t-guidecross-decide",
    "title": "Battle Guide: four decisions the manifest crosswalk lists",
    "theme": "Battle Animations",
@@ -6038,139 +5917,6 @@
      "t": "movebench13: the seven two-held-prop lines are gone. Each of those moves now has one held thing and the rest worn in its own Start picture settings, so only four decisions are left."
     }
    ]
-  },
-  {
-   "id": "c-tomportrait1",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Characters",
-   "tag": "tomportrait1",
-   "title": "Tom's new portrait for menus and turn order",
-   "next": "Shipped as build tomportrait1: Tom's face crop is baked from his new painting. Nothing more to do.",
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukEwUSDJ9vQSuhgX1Q1",
-    "opening": "use this to crop tom's portrait for the menu and turn order etc. i approve full repo access"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Made by Tom's request in this conversation: \"use this to crop tom's portrait for the menu and turn order etc.\""
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Built tomportrait1: cropped tom-hero-v3, rebaked portraits/tom.png, looked at the turn bar and party panel in portrait. Not seen on the phone yet."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as tomportrait1: Tom's face in the status screen, turn order, battle panels and Battle Guide is now cropped from his new painting"
-    }
-   ],
-   "after": "nothing for Tom: end",
-   "prompt": {
-    "what": "Crops Tom's face from his new painting and bakes it as his portrait for the status screen, turn order, battle panels and Battle Guide.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: the bake script and tests exist)",
-    "effort": "medium (steps are known)",
-    "text": "Read CLAUDE.md and claude/handoff-rules.md, then data/board.json. Your first push is the commit \"board: start c-tomportrait1\".\n\nTask: art/raw/characters/tom-hero-v3.png is Tom's new painting. Crop his face with tools/sprite-bake/bake_portraits.py (crop saved in data/portrait-crops.json), run python3 tools/portrait_test.py and python3 tools/portraits_test.py, look at the status screen, turn order and Battle Guide in portrait and landscape, add the docs/CHANGES.md entry and push.\n\nAttach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "done": "2026-11-26"
-  },
-  {
-   "id": "b-guideuse-45787096926",
-   "tag": "guideuse-45787096926",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-26",
-   "theme": "Battle System",
-   "title": "Idle (standing and breathing) (rose), Guard (tom) now plays a video chosen in the Battle Guide",
-   "next": "Done: Idle (standing and breathing) (rose), Guard (tom) now plays a video chosen in the Battle Guide",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as guideuse-45787096926. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26"
-  },
-  {
-   "id": "b-guideuse-45789372779",
-   "tag": "guideuse-45789372779",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-26",
-   "theme": "Battle System",
-   "title": "Getting hit (rose), Dodge (rose), Guard (rose) now plays a video chosen in the Battle Guide",
-   "next": "Done: Getting hit (rose), Dodge (rose), Guard (rose) now plays a video chosen in the Battle Guide",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as guideuse-45789372779. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26"
-  },
-  {
-   "id": "b-guideuse-45790051267",
-   "tag": "guideuse-45790051267",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-26",
-   "theme": "Battle System",
-   "title": "Giving (support moves) (rose), Running in (rose), Knocked out (rose) now plays a video chosen in the Battle Guide",
-   "next": "Done: Giving (support moves) (rose), Running in (rose), Knocked out (rose) now plays a video chosen in the Battle Guide",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as guideuse-45790051267. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26"
-  },
-  {
-   "id": "b-guideuse-45791800597",
-   "tag": "guideuse-45791800597",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-26",
-   "theme": "Battle System",
-   "title": "Cast (rose), Victory (tom), Running in (tom), Cast (tom) now plays a video chosen in the Battle Guide",
-   "next": "Done: Cast (rose), Victory (tom), Running in (tom), Cast (tom) now plays a video chosen in the Battle Guide",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as guideuse-45791800597. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26"
   },
   {
    "id": "c-tomframes",
@@ -6524,491 +6270,6 @@
    "done": "2026-11-26"
   },
   {
-   "id": "b-guideuse-45793298334",
-   "tag": "guideuse-45793298334",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-26",
-   "theme": "Battle System",
-   "title": "Idle (standing and breathing) (tnb), Guard (tnb), Getting hit (tnb), Idle (standing and breathing) (amy) now plays a video chosen in the Bat",
-   "next": "Done: Idle (standing and breathing) (tnb), Guard (tnb), Getting hit (tnb), Idle (standing and breathing) (amy) now plays a video chosen in the Battle Guide",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as guideuse-45793298334. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26"
-  },
-  {
-   "id": "b-guideuse-45795371400",
-   "tag": "guideuse-45795371400",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-26",
-   "theme": "Battle System",
-   "title": "Dodge (tom), Victory (rose) now plays a video chosen in the Battle Guide",
-   "next": "Done: Dodge (tom), Victory (rose) now plays a video chosen in the Battle Guide",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as guideuse-45795371400. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26"
-  },
-  {
-   "id": "c-wanstop-rose-tacklelunge-r1",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "tag": "wanstop-rose-tacklelunge-r1",
-   "title": "Fix the stopped video rose-tacklelunge",
-   "next": "The bulk run stopped rose-tacklelunge (failed twice: feet, edge) after a re-roll. This card starts by itself: it changes one thing in the job and starts the next try. Nothing for Tom.",
-   "blocks": [],
-   "after": "nothing for Tom: end",
-   "auto": true,
-   "wan_card": "t-rosestage-lab",
-   "created": "2026-11-26",
-   "changed": "2026-11-26",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukCUpk2SzYZagGv23H9",
-    "opening": "added by the wan-gen job"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Added by the wan-gen job (45796453993): rose-tacklelunge stopped at rev 1. attempt 1 (pad 0.8) feet, edge; attempt 2 (pad 0.8) feet, edge. This animation has used 2 of its 4 tries ($1.00 of $3.20). Evidence: feet: lowest row of the figure in every picture: first picture row 1127; at most 54 px (4.2 percent of the frame height) away (82 pictures over); limit 1 percent; edge: the figure touches the left edge in 13 of 150 pictures (video frames 17 to 21, 65 to 72)"
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Looked at both stopped videos: Rose does the crouching tackle but steps forward off her spot (feet 4 to 7 percent away) and Lamby leaves her arm and reaches the left edge. Changed one sentence of the prompt (two tackle lunges to the left on the spot, now two tackle crouches with both feet planted and Lamby held tight under her arm; prompt file v2, rev 2). Kept the start picture, seed 81, pad 0.8, settings, bake and wire. Started the next try on t-rosestage-lab."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as wanstop-rose-tacklelunge-r1: Rose's tackle video is made again with one sentence changed"
-    }
-   ],
-   "prompt": {
-    "what": "Finds the cause of one video the checks stopped, changes one thing in its job and starts the next try.",
-    "before": [
-     "Nothing: the evidence is in the result file on branch wangen."
-    ],
-    "model": "Claude Sonnet 5.5 (wanauto1: the automatic route; one change from measured evidence)",
-    "effort": "medium (one video; the checks say what failed)",
-    "text": "Read CLAUDE.md (section wanauto1) and claude/handoff-rules.md, then card c-wanstop-rose-tacklelunge-r1 in data/board.json, claude/video-battle-plan.md sections 4.4, 4.12 and 4.14 and the job rose-tacklelunge (rev 1) in tools/art-library/wangen-jobs.json. The wan-gen Action stopped this video after its own checks, a re-roll included: failed twice: feet, edge. Evidence: feet: lowest row of the figure in every picture: first picture row 1127; at most 54 px (4.2 percent of the frame height) away (82 pictures over); limit 1 percent; edge: the figure touches the left edge in 13 of 150 pictures (video frames 17 to 21, 65 to 72). This animation has used 2 of its 4 tries ($1.00 of $3.20). Its files are on branch wangen: rose-tacklelunge-r1-result.json (every check with numbers and the look-check answers) and the videos rose-tacklelunge-r1.mp4, rose-tacklelunge-a2-r1.mp4. First look at the pictures yourself (ffmpeg contact sheet of each video) and say in one line what really happens. Then change ONE thing in the job by that cause (the prompt sentence that causes it, the pad, or the start picture), keeping everything else (CLAUDE.md, Fix a miss with the smallest change), raise rev by one and say in `why` what was kept and what changed. But first: if a video does the move's main action and reads as the move (Tom 2026-11-21: it does not have to be perfect in every single way, it has to complete the overall purpose and theme), accept it instead of trying again: bake and wire it with tools/art-library/wanbake.py (bake() and wire() with the job's own settings), add its job to the open Tom watch card (field wanwatch) or make one, write the CHANGES heading and push, and start no new try. Only the measured faults that break the game picture (cut off at the edge, background not flat, feet sliding, a different person) always need a new try. Never make a painted pose and never run wangen.py yourself. Start the next try in the same push: set `wgen` on card t-rosestage-lab to {\"want\": true, \"at\": now, \"n\": 1, \"est\": 0.50, \"auto\": true}, keep the job in its `wan.jobs`, write the CHANGES heading `## wanstop-rose-tacklelunge-r1` and run bump_tags, and make the LAST commit of the push have exactly the subject `board: wan generate t-rosestage-lab` (that starts the wan-gen Action). Your first push is the commit board: start c-wanstop-rose-tacklelunge-r1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "started_at": "2026-11-26T12:42:12Z",
-   "done": "2026-11-26"
-  },
-  {
-   "id": "c-wanstop-rose-lavahop-r1",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "tag": "wanstop-rose-lavahop-r1",
-   "title": "Fix the stopped video rose-lavahop",
-   "next": "The bulk run stopped rose-lavahop (failed twice: feet) after a re-roll. This card starts by itself: it changes one thing in the job and starts the next try. Nothing for Tom.",
-   "blocks": [],
-   "after": "nothing for Tom: end",
-   "auto": true,
-   "wan_card": "t-rosestage-lab",
-   "created": "2026-11-26",
-   "changed": "2026-11-26",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFamX7pxS3LbNcCVdd",
-    "opening": "added by the wan-gen job"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Added by the wan-gen job (45796453993): rose-lavahop stopped at rev 1. attempt 1 (pad 0.8) feet; attempt 2 (pad 0.8) feet. This animation has used 2 of its 4 tries ($1.00 of $3.20). Evidence: feet: lowest row of the figure in every picture: first picture row 1127; at most 192 px (15.0 percent of the frame height) away (24 pictures over); limit 1 percent"
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "wanstop r2: both videos do the move; the feet check read the hop heights as sliding feet. One change: airborne true on the job (rev 2). Kept the prompt, seed, pad, start picture, bake and wire. Next try started on t-rosestage-lab."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as wanstop-rose-lavahop-r1: Rose's Floor Is Lava hop video is judged as a jump and its next try starts"
-    }
-   ],
-   "prompt": {
-    "what": "Finds the cause of one video the checks stopped, changes one thing in its job and starts the next try.",
-    "before": [
-     "Nothing: the evidence is in the result file on branch wangen."
-    ],
-    "model": "Claude Sonnet 5.5 (wanauto1: the automatic route; one change from measured evidence)",
-    "effort": "medium (one video; the checks say what failed)",
-    "text": "Read CLAUDE.md (section wanauto1) and claude/handoff-rules.md, then card c-wanstop-rose-lavahop-r1 in data/board.json, claude/video-battle-plan.md sections 4.4, 4.12 and 4.14 and the job rose-lavahop (rev 1) in tools/art-library/wangen-jobs.json. The wan-gen Action stopped this video after its own checks, a re-roll included: failed twice: feet. Evidence: feet: lowest row of the figure in every picture: first picture row 1127; at most 192 px (15.0 percent of the frame height) away (24 pictures over); limit 1 percent. This animation has used 2 of its 4 tries ($1.00 of $3.20). Its files are on branch wangen: rose-lavahop-r1-result.json (every check with numbers and the look-check answers) and the videos rose-lavahop-r1.mp4, rose-lavahop-a2-r1.mp4. First look at the pictures yourself (ffmpeg contact sheet of each video) and say in one line what really happens. Then change ONE thing in the job by that cause (the prompt sentence that causes it, the pad, or the start picture), keeping everything else (CLAUDE.md, Fix a miss with the smallest change), raise rev by one and say in `why` what was kept and what changed. But first: if a video does the move's main action and reads as the move (Tom 2026-11-21: it does not have to be perfect in every single way, it has to complete the overall purpose and theme), accept it instead of trying again: bake and wire it with tools/art-library/wanbake.py (bake() and wire() with the job's own settings), add its job to the open Tom watch card (field wanwatch) or make one, write the CHANGES heading and push, and start no new try. Only the measured faults that break the game picture (cut off at the edge, background not flat, feet sliding, a different person) always need a new try. Never make a painted pose and never run wangen.py yourself. Start the next try in the same push: set `wgen` on card t-rosestage-lab to {\"want\": true, \"at\": now, \"n\": 1, \"est\": 0.50, \"auto\": true}, keep the job in its `wan.jobs`, write the CHANGES heading `## wanstop-rose-lavahop-r1` and run bump_tags, and make the LAST commit of the push have exactly the subject `board: wan generate t-rosestage-lab` (that starts the wan-gen Action). Your first push is the commit board: start c-wanstop-rose-lavahop-r1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "started_at": "2026-11-26T12:39:26+00:00",
-   "done": "2026-11-26"
-  },
-  {
-   "id": "c-wanstop-rose-doublelamby-r1",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "tag": "wanstop-rose-doublelamby-r1",
-   "title": "Fix the stopped video rose-doublelamby",
-   "next": "The bulk run stopped rose-doublelamby (failed twice: feet) after a re-roll. This card starts by itself: it changes one thing in the job and starts the next try. Nothing for Tom.",
-   "blocks": [],
-   "after": "nothing for Tom: end",
-   "auto": true,
-   "wan_card": "t-rosestage-lab",
-   "created": "2026-11-26",
-   "changed": "2026-11-26",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFpdh5RK5hQ3kZE4T8",
-    "opening": "added by the wan-gen job"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Added by the wan-gen job (45796453993): rose-doublelamby stopped at rev 1. attempt 1 (pad 0.8) feet; attempt 2 (pad 0.8) feet. This animation has used 2 of its 4 tries ($1.00 of $3.20). Evidence: feet: lowest row of the figure in every picture: first picture row 1127; at most 98 px (7.7 percent of the frame height) away (6 pictures over); limit 1 percent"
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Session started on this card."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Looked at both videos: the move reads, but the bounce onto the balls of the feet lifts her off her spot for about 6 pictures (up to 98 px). Changed ONE sentence of the prompt (dip her knees twice with both feet flat), rev 2, kept picture, pad, seed; started the next try."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as wanstop-rose-doublelamby-r1: Rose's Double Lamby video tried again with her feet kept on the ground"
-    }
-   ],
-   "prompt": {
-    "what": "Finds the cause of one video the checks stopped, changes one thing in its job and starts the next try.",
-    "before": [
-     "Nothing: the evidence is in the result file on branch wangen."
-    ],
-    "model": "Claude Sonnet 5.5 (wanauto1: the automatic route; one change from measured evidence)",
-    "effort": "medium (one video; the checks say what failed)",
-    "text": "Read CLAUDE.md (section wanauto1) and claude/handoff-rules.md, then card c-wanstop-rose-doublelamby-r1 in data/board.json, claude/video-battle-plan.md sections 4.4, 4.12 and 4.14 and the job rose-doublelamby (rev 1) in tools/art-library/wangen-jobs.json. The wan-gen Action stopped this video after its own checks, a re-roll included: failed twice: feet. Evidence: feet: lowest row of the figure in every picture: first picture row 1127; at most 98 px (7.7 percent of the frame height) away (6 pictures over); limit 1 percent. This animation has used 2 of its 4 tries ($1.00 of $3.20). Its files are on branch wangen: rose-doublelamby-r1-result.json (every check with numbers and the look-check answers) and the videos rose-doublelamby-r1.mp4, rose-doublelamby-a2-r1.mp4. First look at the pictures yourself (ffmpeg contact sheet of each video) and say in one line what really happens. Then change ONE thing in the job by that cause (the prompt sentence that causes it, the pad, or the start picture), keeping everything else (CLAUDE.md, Fix a miss with the smallest change), raise rev by one and say in `why` what was kept and what changed. But first: if a video does the move's main action and reads as the move (Tom 2026-11-21: it does not have to be perfect in every single way, it has to complete the overall purpose and theme), accept it instead of trying again: bake and wire it with tools/art-library/wanbake.py (bake() and wire() with the job's own settings), add its job to the open Tom watch card (field wanwatch) or make one, write the CHANGES heading and push, and start no new try. Only the measured faults that break the game picture (cut off at the edge, background not flat, feet sliding, a different person) always need a new try. Never make a painted pose and never run wangen.py yourself. Start the next try in the same push: set `wgen` on card t-rosestage-lab to {\"want\": true, \"at\": now, \"n\": 1, \"est\": 0.50, \"auto\": true}, keep the job in its `wan.jobs`, write the CHANGES heading `## wanstop-rose-doublelamby-r1` and run bump_tags, and make the LAST commit of the push have exactly the subject `board: wan generate t-rosestage-lab` (that starts the wan-gen Action). Your first push is the commit board: start c-wanstop-rose-doublelamby-r1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "started_at": "2026-11-26T12:39:26+00:00",
-   "done": "2026-11-26"
-  },
-  {
-   "id": "c-wanstop-rose-pretzel-r1",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "tag": "wanstop-rose-pretzel-r1",
-   "title": "Fix the stopped video rose-pretzel",
-   "next": "The bulk run stopped rose-pretzel (failed twice: feet, edge) after a re-roll. This card starts by itself: it changes one thing in the job and starts the next try. Nothing for Tom.",
-   "blocks": [],
-   "after": "nothing for Tom: end",
-   "auto": true,
-   "wan_card": "t-rosestage-lab",
-   "created": "2026-11-26",
-   "changed": "2026-11-26",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukG5wh7TDJQNdjQCKe1",
-    "opening": "added by the wan-gen job"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Added by the wan-gen job (45796453993): rose-pretzel stopped at rev 1. attempt 1 (pad 0.8) feet, edge; attempt 2 (pad 0.8) feet, edge. This animation has used 2 of its 4 tries ($1.00 of $3.20). Evidence: feet: lowest row of the figure in every picture: first picture row 1127; at most 20 px (1.6 percent of the frame height) away (54 pictures over); limit 1 percent; edge: the figure touches the left edge in 31 of 150 pictures (video frames 51 to 76, 117 to 121)"
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as wanstop-rose-pretzel-r1: Rose's Pocket Pretzel video gets one prompt change and its next try starts"
-    }
-   ],
-   "prompt": {
-    "what": "Finds the cause of one video the checks stopped, changes one thing in its job and starts the next try.",
-    "before": [
-     "Nothing: the evidence is in the result file on branch wangen."
-    ],
-    "model": "Claude Sonnet 5.5 (wanauto1: the automatic route; one change from measured evidence)",
-    "effort": "medium (one video; the checks say what failed)",
-    "text": "Read CLAUDE.md (section wanauto1) and claude/handoff-rules.md, then card c-wanstop-rose-pretzel-r1 in data/board.json, claude/video-battle-plan.md sections 4.4, 4.12 and 4.14 and the job rose-pretzel (rev 1) in tools/art-library/wangen-jobs.json. The wan-gen Action stopped this video after its own checks, a re-roll included: failed twice: feet, edge. Evidence: feet: lowest row of the figure in every picture: first picture row 1127; at most 20 px (1.6 percent of the frame height) away (54 pictures over); limit 1 percent; edge: the figure touches the left edge in 31 of 150 pictures (video frames 51 to 76, 117 to 121). This animation has used 2 of its 4 tries ($1.00 of $3.20). Its files are on branch wangen: rose-pretzel-r1-result.json (every check with numbers and the look-check answers) and the videos rose-pretzel-r1.mp4, rose-pretzel-a2-r1.mp4. First look at the pictures yourself (ffmpeg contact sheet of each video) and say in one line what really happens. Then change ONE thing in the job by that cause (the prompt sentence that causes it, the pad, or the start picture), keeping everything else (CLAUDE.md, Fix a miss with the smallest change), raise rev by one and say in `why` what was kept and what changed. But first: if a video does the move's main action and reads as the move (Tom 2026-11-21: it does not have to be perfect in every single way, it has to complete the overall purpose and theme), accept it instead of trying again: bake and wire it with tools/art-library/wanbake.py (bake() and wire() with the job's own settings), add its job to the open Tom watch card (field wanwatch) or make one, write the CHANGES heading and push, and start no new try. Only the measured faults that break the game picture (cut off at the edge, background not flat, feet sliding, a different person) always need a new try. Never make a painted pose and never run wangen.py yourself. Start the next try in the same push: set `wgen` on card t-rosestage-lab to {\"want\": true, \"at\": now, \"n\": 1, \"est\": 0.50, \"auto\": true}, keep the job in its `wan.jobs`, write the CHANGES heading `## wanstop-rose-pretzel-r1` and run bump_tags, and make the LAST commit of the push have exactly the subject `board: wan generate t-rosestage-lab` (that starts the wan-gen Action). Your first push is the commit board: start c-wanstop-rose-pretzel-r1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "started_at": "2026-11-26T12:39:26+00:00",
-   "done": "2026-11-26"
-  },
-  {
-   "id": "c-wanstop-rose-boomerang-r1",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "tag": "wanstop-rose-boomerang-r1",
-   "title": "Fix the stopped video rose-boomerang",
-   "next": "The bulk run stopped rose-boomerang (failed twice: feet, edge) after a re-roll. This card starts by itself: it changes one thing in the job and starts the next try. Nothing for Tom.",
-   "blocks": [],
-   "after": "nothing for Tom: end",
-   "auto": true,
-   "wan_card": "t-rosestage-lab",
-   "created": "2026-11-26",
-   "changed": "2026-11-26",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukF7s1TDjALWmhgeYc9",
-    "opening": "added by the wan-gen job"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Added by the wan-gen job (45796453993): rose-boomerang stopped at rev 1. attempt 1 (pad 0.8) feet, edge; attempt 2 (pad 0.8) feet, edge. This animation has used 2 of its 4 tries ($1.00 of $3.20). Evidence: feet: lowest row of the figure in every picture: first picture row 1127; at most 28 px (2.2 percent of the frame height) away (79 pictures over); limit 1 percent; edge: the figure touches the left edge in 7 of 150 pictures (video frames 23, 49 to 54)"
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Looked at both videos: the throw, two lunges, catch and return all read as the move, but the lunges slide her feet (2.2 percent) and her reach touches the left edge in 7 pictures. Changed ONE sentence of the prompt (lunges with knees bent, feet planted); kept start picture, seed, pad. Rev 2, next try started."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as wanstop-rose-boomerang-r1: Rose's Lamby boomerang video is made again with her feet held planted in the lunges"
-    }
-   ],
-   "prompt": {
-    "what": "Finds the cause of one video the checks stopped, changes one thing in its job and starts the next try.",
-    "before": [
-     "Nothing: the evidence is in the result file on branch wangen."
-    ],
-    "model": "Claude Sonnet 5.5 (wanauto1: the automatic route; one change from measured evidence)",
-    "effort": "medium (one video; the checks say what failed)",
-    "text": "Read CLAUDE.md (section wanauto1) and claude/handoff-rules.md, then card c-wanstop-rose-boomerang-r1 in data/board.json, claude/video-battle-plan.md sections 4.4, 4.12 and 4.14 and the job rose-boomerang (rev 1) in tools/art-library/wangen-jobs.json. The wan-gen Action stopped this video after its own checks, a re-roll included: failed twice: feet, edge. Evidence: feet: lowest row of the figure in every picture: first picture row 1127; at most 28 px (2.2 percent of the frame height) away (79 pictures over); limit 1 percent; edge: the figure touches the left edge in 7 of 150 pictures (video frames 23, 49 to 54). This animation has used 2 of its 4 tries ($1.00 of $3.20). Its files are on branch wangen: rose-boomerang-r1-result.json (every check with numbers and the look-check answers) and the videos rose-boomerang-r1.mp4, rose-boomerang-a2-r1.mp4. First look at the pictures yourself (ffmpeg contact sheet of each video) and say in one line what really happens. Then change ONE thing in the job by that cause (the prompt sentence that causes it, the pad, or the start picture), keeping everything else (CLAUDE.md, Fix a miss with the smallest change), raise rev by one and say in `why` what was kept and what changed. But first: if a video does the move's main action and reads as the move (Tom 2026-11-21: it does not have to be perfect in every single way, it has to complete the overall purpose and theme), accept it instead of trying again: bake and wire it with tools/art-library/wanbake.py (bake() and wire() with the job's own settings), add its job to the open Tom watch card (field wanwatch) or make one, write the CHANGES heading and push, and start no new try. Only the measured faults that break the game picture (cut off at the edge, background not flat, feet sliding, a different person) always need a new try. Never make a painted pose and never run wangen.py yourself. Start the next try in the same push: set `wgen` on card t-rosestage-lab to {\"want\": true, \"at\": now, \"n\": 1, \"est\": 0.50, \"auto\": true}, keep the job in its `wan.jobs`, write the CHANGES heading `## wanstop-rose-boomerang-r1` and run bump_tags, and make the LAST commit of the push have exactly the subject `board: wan generate t-rosestage-lab` (that starts the wan-gen Action). Your first push is the commit board: start c-wanstop-rose-boomerang-r1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "started_at": "2026-11-26T12:39:26+00:00",
-   "done": "2026-11-26"
-  },
-  {
-   "id": "c-wanstop-rose-citadel-r1",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "tag": "wanstop-rose-citadel-r1",
-   "title": "Fix the stopped video rose-citadel",
-   "next": "The bulk run stopped rose-citadel (failed twice: p1) after a re-roll. This card starts by itself: it changes one thing in the job and starts the next try. Nothing for Tom.",
-   "blocks": [],
-   "after": "nothing for Tom: end",
-   "auto": true,
-   "wan_card": "t-rosestage-lab",
-   "created": "2026-11-26",
-   "changed": "2026-11-26",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukD7GEcmLtBCPMpBzQR",
-    "opening": "added by the wan-gen job"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Added by the wan-gen job (45796453993): rose-citadel stopped at rev 1. attempt 1 (pad 0.8) p1; attempt 2 (pad 0.8) p1. This animation has used 2 of its 4 tries ($1.00 of $3.20). Evidence: p1: Reading the pictures in order, does the video show the main action of this description well enough to be used as this battle move in a game? (no Lamby plush visible, action does not match descript"
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Both tries show Rose doing the move (arms up, then wide, then back) but the Lamby plush pops in and out, because the start picture has empty hands. One change: the prompt now says both hands stay empty (tom-controller wording); pad, seed, frame, model kept. rev 2, next try started on t-rosestage-lab."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as wanstop-rose-citadel-r1: Rose's Sofa Cushion Citadel video gets one prompt change and its next try starts"
-    }
-   ],
-   "prompt": {
-    "what": "Finds the cause of one video the checks stopped, changes one thing in its job and starts the next try.",
-    "before": [
-     "Nothing: the evidence is in the result file on branch wangen."
-    ],
-    "model": "Claude Sonnet 5.5 (wanauto1: the automatic route; one change from measured evidence)",
-    "effort": "medium (one video; the checks say what failed)",
-    "text": "Read CLAUDE.md (section wanauto1) and claude/handoff-rules.md, then card c-wanstop-rose-citadel-r1 in data/board.json, claude/video-battle-plan.md sections 4.4, 4.12 and 4.14 and the job rose-citadel (rev 1) in tools/art-library/wangen-jobs.json. The wan-gen Action stopped this video after its own checks, a re-roll included: failed twice: p1. Evidence: p1: Reading the pictures in order, does the video show the main action of this description well enough to be used as this battle move in a game? (no Lamby plush visible, action does not match descript. This animation has used 2 of its 4 tries ($1.00 of $3.20). Its files are on branch wangen: rose-citadel-r1-result.json (every check with numbers and the look-check answers) and the videos rose-citadel-r1.mp4, rose-citadel-a2-r1.mp4. First look at the pictures yourself (ffmpeg contact sheet of each video) and say in one line what really happens. Then change ONE thing in the job by that cause (the prompt sentence that causes it, the pad, or the start picture), keeping everything else (CLAUDE.md, Fix a miss with the smallest change), raise rev by one and say in `why` what was kept and what changed. But first: if a video does the move's main action and reads as the move (Tom 2026-11-21: it does not have to be perfect in every single way, it has to complete the overall purpose and theme), accept it instead of trying again: bake and wire it with tools/art-library/wanbake.py (bake() and wire() with the job's own settings), add its job to the open Tom watch card (field wanwatch) or make one, write the CHANGES heading and push, and start no new try. Only the measured faults that break the game picture (cut off at the edge, background not flat, feet sliding, a different person) always need a new try. Never make a painted pose and never run wangen.py yourself. Start the next try in the same push: set `wgen` on card t-rosestage-lab to {\"want\": true, \"at\": now, \"n\": 1, \"est\": 0.50, \"auto\": true}, keep the job in its `wan.jobs`, write the CHANGES heading `## wanstop-rose-citadel-r1` and run bump_tags, and make the LAST commit of the push have exactly the subject `board: wan generate t-rosestage-lab` (that starts the wan-gen Action). Your first push is the commit board: start c-wanstop-rose-citadel-r1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "started_at": "2026-11-26T12:39:26+00:00",
-   "done": "2026-11-26"
-  },
-  {
-   "id": "c-wanstop-rose-kingdom-r1",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "tag": "wanstop-rose-kingdom-r1",
-   "title": "Fix the stopped video rose-kingdom",
-   "next": "The bulk run stopped rose-kingdom (failed twice: edge) after a re-roll. This card starts by itself: it changes one thing in the job and starts the next try. Nothing for Tom.",
-   "blocks": [],
-   "after": "nothing for Tom: end",
-   "auto": true,
-   "wan_card": "t-rosestage-lab",
-   "created": "2026-11-26",
-   "changed": "2026-11-26",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukDiQ6HhSeatmsmMMft",
-    "opening": "added by the wan-gen job"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Added by the wan-gen job (45796453993): rose-kingdom stopped at rev 1. attempt 1 (pad 0.8) p1; attempt 2 (pad 0.8) edge. This animation has used 2 of its 4 tries ($1.00 of $3.20). Evidence: edge: the figure touches the left edge in 10 of 150 pictures (video frames 11 to 16, 122 to 125)"
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Plush flew in from and out through the left edge (start picture has empty hands); the move reads right. One prompt sentence changed (plush already hugged from frame 1), rev 2, next try started on t-rosestage-lab."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as wanstop-rose-kingdom-r1: Rose's Kingdom of Ten-Thousand Blankets video gets one prompt change and its next try starts"
-    }
-   ],
-   "prompt": {
-    "what": "Finds the cause of one video the checks stopped, changes one thing in its job and starts the next try.",
-    "before": [
-     "Nothing: the evidence is in the result file on branch wangen."
-    ],
-    "model": "Claude Sonnet 5.5 (wanauto1: the automatic route; one change from measured evidence)",
-    "effort": "medium (one video; the checks say what failed)",
-    "text": "Read CLAUDE.md (section wanauto1) and claude/handoff-rules.md, then card c-wanstop-rose-kingdom-r1 in data/board.json, claude/video-battle-plan.md sections 4.4, 4.12 and 4.14 and the job rose-kingdom (rev 1) in tools/art-library/wangen-jobs.json. The wan-gen Action stopped this video after its own checks, a re-roll included: failed twice: edge. Evidence: edge: the figure touches the left edge in 10 of 150 pictures (video frames 11 to 16, 122 to 125). This animation has used 2 of its 4 tries ($1.00 of $3.20). Its files are on branch wangen: rose-kingdom-r1-result.json (every check with numbers and the look-check answers) and the videos rose-kingdom-r1.mp4, rose-kingdom-a2-r1.mp4. First look at the pictures yourself (ffmpeg contact sheet of each video) and say in one line what really happens. Then change ONE thing in the job by that cause (the prompt sentence that causes it, the pad, or the start picture), keeping everything else (CLAUDE.md, Fix a miss with the smallest change), raise rev by one and say in `why` what was kept and what changed. But first: if a video does the move's main action and reads as the move (Tom 2026-11-21: it does not have to be perfect in every single way, it has to complete the overall purpose and theme), accept it instead of trying again: bake and wire it with tools/art-library/wanbake.py (bake() and wire() with the job's own settings), add its job to the open Tom watch card (field wanwatch) or make one, write the CHANGES heading and push, and start no new try. Only the measured faults that break the game picture (cut off at the edge, background not flat, feet sliding, a different person) always need a new try. Never make a painted pose and never run wangen.py yourself. Start the next try in the same push: set `wgen` on card t-rosestage-lab to {\"want\": true, \"at\": now, \"n\": 1, \"est\": 0.50, \"auto\": true}, keep the job in its `wan.jobs`, write the CHANGES heading `## wanstop-rose-kingdom-r1` and run bump_tags, and make the LAST commit of the push have exactly the subject `board: wan generate t-rosestage-lab` (that starts the wan-gen Action). Your first push is the commit board: start c-wanstop-rose-kingdom-r1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "started_at": "2026-11-26T12:39:26+00:00",
-   "done": "2026-11-26"
-  },
-  {
-   "id": "c-wanstop-rose-boop-r1",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "tag": "wanstop-rose-boop-r1",
-   "title": "Fix the stopped video rose-boop",
-   "next": "rev 2 of rose-boop is queued on t-rosestage-lab (prompt v2: lean on the spot, no step). The next stop or pass shows on that card. Nothing for Tom.",
-   "blocks": [],
-   "after": "nothing for Tom: end",
-   "auto": true,
-   "wan_card": "t-rosestage-lab",
-   "created": "2026-11-26",
-   "changed": "2026-11-26",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukF3DCx432qkCQwsEyA",
-    "opening": "added by the wan-gen job"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Added by the wan-gen job (45796453993): rose-boop stopped at rev 1. attempt 1 (pad 0.8) feet; attempt 2 (pad 0.8) feet. This animation has used 2 of its 4 tries ($1.00 of $3.20). Evidence: feet: lowest row of the figure in every picture: first picture row 1127; at most 44 px (3.4 percent of the frame height) away (21 pictures over); limit 1 percent"
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Looked at the frames: she walks one full step forward and steps back, so her feet lift and slide. Changed ONE sentence of the prompt (v2: leans forward with feet flat on the same spot, no step); kept the rest, pad 0.8, seed, start picture. rev 1 to 2. Next try started via t-rosestage-lab."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as wanstop-rose-boop-r1: rose-boop gets a second prompt (leans on the spot instead of stepping) and its next video try is started"
-    }
-   ],
-   "prompt": {
-    "what": "Finds the cause of one video the checks stopped, changes one thing in its job and starts the next try.",
-    "before": [
-     "Nothing: the evidence is in the result file on branch wangen."
-    ],
-    "model": "Claude Sonnet 5.5 (wanauto1: the automatic route; one change from measured evidence)",
-    "effort": "medium (one video; the checks say what failed)",
-    "text": "Read CLAUDE.md (section wanauto1) and claude/handoff-rules.md, then card c-wanstop-rose-boop-r1 in data/board.json, claude/video-battle-plan.md sections 4.4, 4.12 and 4.14 and the job rose-boop (rev 1) in tools/art-library/wangen-jobs.json. The wan-gen Action stopped this video after its own checks, a re-roll included: failed twice: feet. Evidence: feet: lowest row of the figure in every picture: first picture row 1127; at most 44 px (3.4 percent of the frame height) away (21 pictures over); limit 1 percent. This animation has used 2 of its 4 tries ($1.00 of $3.20). Its files are on branch wangen: rose-boop-r1-result.json (every check with numbers and the look-check answers) and the videos rose-boop-r1.mp4, rose-boop-a2-r1.mp4. First look at the pictures yourself (ffmpeg contact sheet of each video) and say in one line what really happens. Then change ONE thing in the job by that cause (the prompt sentence that causes it, the pad, or the start picture), keeping everything else (CLAUDE.md, Fix a miss with the smallest change), raise rev by one and say in `why` what was kept and what changed. But first: if a video does the move's main action and reads as the move (Tom 2026-11-21: it does not have to be perfect in every single way, it has to complete the overall purpose and theme), accept it instead of trying again: bake and wire it with tools/art-library/wanbake.py (bake() and wire() with the job's own settings), add its job to the open Tom watch card (field wanwatch) or make one, write the CHANGES heading and push, and start no new try. Only the measured faults that break the game picture (cut off at the edge, background not flat, feet sliding, a different person) always need a new try. Never make a painted pose and never run wangen.py yourself. Start the next try in the same push: set `wgen` on card t-rosestage-lab to {\"want\": true, \"at\": now, \"n\": 1, \"est\": 0.50, \"auto\": true}, keep the job in its `wan.jobs`, write the CHANGES heading `## wanstop-rose-boop-r1` and run bump_tags, and make the LAST commit of the push have exactly the subject `board: wan generate t-rosestage-lab` (that starts the wan-gen Action). Your first push is the commit board: start c-wanstop-rose-boop-r1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "started_at": "2026-11-26T12:39:26+00:00",
-   "done": "2026-11-26"
-  },
-  {
-   "id": "b-wanbulk-trosestagelab-45796453993",
-   "tag": "wanbulk-trosestagelab-45796453993",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-26",
-   "theme": "Battle System",
-   "title": "6 battle videos made from board card t-rosestage-lab passed their checks and were put in the game",
-   "next": "Done: 6 battle videos made from board card t-rosestage-lab passed their checks and were put in the game",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as wanbulk-trosestagelab-45796453993. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26"
-  },
-  {
    "id": "t-wangaveup-rose-citadel-r2",
    "lane": "tom",
    "col": "up",
@@ -7147,29 +6408,6 @@
    },
    "started_at": "2026-11-26T13:03:02+00:00",
    "done": "2026-11-26"
-  },
-  {
-   "id": "b-wanbulk-trosestagelab-45822234075",
-   "tag": "wanbulk-trosestagelab-45822234075",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-26",
-   "theme": "Battle System",
-   "title": "1 battle videos made from board card t-rosestage-lab passed their checks and were put in the game",
-   "next": "Done: 1 battle videos made from board card t-rosestage-lab passed their checks and were put in the game",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as wanbulk-trosestagelab-45822234075. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26"
   },
   {
    "id": "t-wanwatch-rose-raspberry-r1",
@@ -7423,134 +6661,6 @@
    ]
   },
   {
-   "id": "c-guidetime",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "tag": "guidetime1",
-   "title": "Engine reads move contact time and hit stop; 8 effects",
-   "next": "Builds the engine step that reads contactSec and hitStopFrames from data/guide-manifest.json (engine/guide-timing.js) and the first 8 effects of the Stage 2C library (engine/vfx-library.js). Next Claude card: the other 29 library effects, then drawing effects in a real fight.",
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukCyrFfWfcWhho82Amx",
-    "opening": "Read docs/BATTLE_GUIDE.md section 'What is done'. Build the engine step that reads contactSec and hitStopFrames from data/guide-manifest.json, then build the first 8 effects of aot-stage2c-vfx-library-v11.json"
-   },
-   "after": "nothing for Tom: end",
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Started: Tom asked for the engine step and the first 8 library effects in this conversation. Board: new card."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as guidetime1: the engine reads each move's contact moment and hit stop from the manifest, and the first 8 library effects are built"
-    }
-   ],
-   "prompt": {
-    "what": "Makes the game read each move's contact moment and hit stop from the manifest, and draws the first 8 library effects in code.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Sonnet 5.5 (row C: a build whose steps are written in the task, tests catch mistakes)",
-    "effort": "high (a new engine step, 8 drawn effects, a crosswalk change and a test)",
-    "text": "Read CLAUDE.md and claude/handoff-rules.md, then data/board.json and docs/BATTLE_GUIDE.md section What is done. Your first push is the commit \"board: start c-guidetime\".\n\nTask: engine/guide-timing.js reads contactSec and hitStopFrames from data/guide-manifest.json and gives p1Meta (engine/pass1-vfx.js) a row for every manifest move; a row baked from the video in data/pass1-meta.js wins. engine/vfx-library.js draws the first 8 effects of art-factory/aot-stage2c-vfx-library-v11.json in code. Run python3 -I tools/guide_timing_test.py and python3 -I tools/guide_manifest_test.py."
-   },
-   "done": "2026-11-26"
-  },
-  {
-   "id": "c-vfx-library-rest",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "tag": "vfxlib2",
-   "title": "Library effects: shield, chevrons, badges, 4 projectiles",
-   "next": "Shipped as vfxlib2: 15 of 37 library effects are built (shield, timeline chevrons, debuff badges, four projectiles added). Next Claude card: the other 22 effects (set-pieces among them), then drawing effects in a real fight.",
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukDFd2qtbyr3VHjudbi",
-    "opening": "Read CLAUDE.md and claude/handoff-rules.md, then data/board.json and docs/BATTLE_GUIDE.md section \"What is done\". Your first push is the commit \"board: start c-vfx-library-rest\""
-   },
-   "after": "nothing for Tom: end",
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Started: Tom asked for the next 7 library effects (continuing guidetime1). Board: new card."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as vfxlib2: the 7 effects are built, tested (84 params variants, no NaN) and looked at on a contact sheet in Chrome"
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as vfxlib2: library effects 9 to 15 are built: shield, timeline chevrons, debuff badges and the four projectiles"
-    }
-   ],
-   "prompt": {
-    "what": "Draws the next 7 Stage 2C library effects in code and tests them.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Sonnet 5.5 (row C: a build whose steps are written in the task, tests catch mistakes)",
-    "effort": "high (7 drawn effects, engine wiring, test and manifest change)",
-    "text": "Read CLAUDE.md and claude/handoff-rules.md, then data/board.json and docs/BATTLE_GUIDE.md section What is done. Your first push is the commit \"board: start c-vfx-library-rest\". Build vfx_core_shield_ward, vfx_core_timeline_chevrons, vfx_core_status_debuff_badges, proj_arc_single, proj_boomerang_return, proj_ally_handoff_party and proj_ground_hazard_mat in engine/vfx-library.js; add them to P1_VFX, P1_VFX_MS and P1_VFX_SELF; set buildStatus to built; add them to tools/guide_timing_test.py; regenerate data/guide-manifest.json; update docs/BATTLE_GUIDE.md and docs/CHANGES.md (vfxlib2). Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "done": "2026-11-26"
-  },
-  {
-   "id": "c-hidebf",
-   "tag": "hidebf1",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Tools",
-   "title": "Art Library: Hide painted battleframes checkbox",
-   "next": "Done. In ADMIN > ART LIBRARY the left side has a ticked box, Hide painted battleframes. Ticked hides every battle stance sheet, young Boppy battle sheet and ability frame sheet for every character from the list, the search and the counts. Untick it to see them.",
-   "created": "2026-11-26",
-   "changed": "2026-11-26",
-   "done": "2026-11-26",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukH7bSqAJrwdcNpCdR9",
-    "opening": "In the art library on the left side, there needs to be a checkbox"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Tom: \"there needs to be a checkbox that's selected by default that says hide painted battleframes ... every single entry for every single character that is a frame that is used in battle is not displayed in the art library at all\". Shipped as hidebf1: 158 entries (battle stance and battle sheets, every -ab- ability frame sheet) are hidden while ticked."
-    }
-   ],
-   "after": "nothing for Tom: end"
-  },
-  {
-   "id": "c-hidebf2",
-   "tag": "hidebf2",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Tools",
-   "title": "Art Library: battleframe box also hides objects and effects",
-   "next": "Done. Hide painted battleframes now also hides every character's objects and effects sheets (290 entries in all). Untick the box to see them.",
-   "created": "2026-11-26",
-   "changed": "2026-11-26",
-   "done": "2026-11-26",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukH7bSqAJrwdcNpCdR9",
-    "opening": "In the art library on the left side, there needs to be a checkbox"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Tom: \"The checkbook should also hide objects and effects for each character\". Shipped as hidebf2: the -fx- sheets are hidden by the same box."
-    }
-   ],
-   "after": "nothing for Tom: end"
-  },
-  {
    "id": "c-tomstretch3",
    "title": "Install Tom's new stretching frames (tom-stretch-intro v2)",
    "theme": "Characters",
@@ -7613,47 +6723,6 @@
     "model": "Claude Sonnet 5.5 (row B: the bakes exist and tests catch mistakes)",
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md (Pose Editor, Tom's painted frames are used as painted, One head multiplier, Real heights) and claude/next-addendum-listen1.md, then card c-tomframes in data/board.json. Your first push is the commit board: start c-tomframes. Tom uploaded new painted sheets for Tom on 2026-11-26: tom-walking-sheet-v4, tom-emotions-v8, tom-talk-v3, and tom-listen-v1 is approved. Install them for Tom only. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "done": "2026-11-26"
-  },
-  {
-   "id": "c-vfxlib3",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "tag": "vfxlib3",
-   "title": "Library set-pieces: the 22 setpiece_* effects",
-   "next": "Shipped as vfxlib3: all 22 set-pieces are drawn in engine/vfx-library.js, so all 37 Stage 2C library effects are built (13 draw on the member, 9 on the foe; nine moves pick a set-piece mode through effectParams). Looked at on a contact sheet in Chrome. Not done: sound, drawing effects in a real fight (only the Battle Lab pass-1 review draws them), honouring the library's layer. Next Claude card: draw the effects in a real fight.",
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukGgFC33g99gnexTkK9",
-    "opening": "Read CLAUDE.md and claude/handoff-rules.md, then data/board.json and docs/BATTLE_GUIDE.md section What is done. Add a card for this task first"
-   },
-   "after": "nothing for Tom: end",
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Started: Tom asked for the next library effects. All 15 non-set-piece effects were already built, so Tom confirmed in the conversation: build all 22 set-pieces. Board: new card."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as vfxlib3: the 22 library set-pieces are built, so all 37 library effects are drawn; tests pass and a contact sheet was looked at in Chrome"
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as vfxlib3: the 22 library set-pieces are built, so all 37 Stage 2C library effects are drawn"
-    }
-   ],
-   "prompt": {
-    "what": "Draws the 22 Stage 2C library set-piece effects in code and tests them.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Sonnet 5.5 (row C: a build whose steps are written in the task, tests catch mistakes)",
-    "effort": "high (22 drawn effects, engine wiring, test and manifest change)",
-    "text": "Read CLAUDE.md and claude/handoff-rules.md, then data/board.json and docs/BATTLE_GUIDE.md section What is done. Your first push is the commit \"board: start c-vfxlib3\". Build the 22 setpiece_* effects of art-factory/aot-stage2c-vfx-library-v11.json in library order in engine/vfx-library.js; add them to P1_VFX, P1_VFX_MS, P1_VFX_SELF and P1_VFX_LEAD; set buildStatus to built; add them to tools/guide_timing_test.py; run python3 -I tools/guidegen/manifest_crosswalk.py; update docs/BATTLE_GUIDE.md What is done and docs/CHANGES.md (vfxlib3). Look at a contact sheet in Chrome before pushing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "done": "2026-11-26"
   },
@@ -7780,92 +6849,6 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md (Pose Editor, Tom's painted frames are used as painted, One head multiplier, Real heights) and claude/next-addendum-listen1.md, then card c-tomframes in data/board.json. Your first push is the commit board: start c-tomframes. Tom uploaded new painted sheets for Tom on 2026-11-26: tom-walking-sheet-v4, tom-emotions-v8, tom-talk-v3, and tom-listen-v1 is approved. Install them for Tom only. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "done": "2026-11-26"
-  },
-  {
-   "id": "c-vfxfight1",
-   "tag": "vfxfight1",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "title": "Draw library effects in a real Battle 3 fight",
-   "next": "Shipped (vfxfight1): the Stage 2C library effects draw in a real Battle 3 fight at each move's contact moment, on the right foe and member, each at its own layer (ground_decal, behind_units, unit_overlay, foreground_sweep, screen_lighting) in the fight's draw order; an effect that throws is dropped for that cue and the fight goes on. Not done: sound effects for the library effects (source decision) and hit stop in fights. Test: python3 tools/b3_vfx_test.py (about 9 minutes, run by hand).",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukGJG774MKmrW8qNpsd",
-    "opening": "\"Read CLAUDE.md and claude/handoff-rules.md, then data/board.json and docs/BATTLE_GUIDE.md section What is done. Add a card for this task first\""
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Started: Tom asked for the library effects to draw in a real Battle 3 fight (the next step named by card c-vfxlib3). Board: new card."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Built: engine/b3-vfx.js arms each move's library effects at its contact moment (the same moment the hit shows, 0.0 to 0.03 s) and draws them per layer from b3Draw. Tests: guide_timing_test, b3_vfx_test (all 119 manifest moves, 80 moves played by hand in four fights, portrait and landscape), smoke, b3_test. Ended with nothing for Tom."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as vfxfight1: the Stage 2C library effects draw in a real Battle 3 fight, each at its own layer"
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26",
-   "after": "nothing for Tom: end",
-   "prompt": {
-    "what": "Draws the Stage 2C library effects in a real Battle 3 fight, each at its own layer.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Sonnet 5.5 (row C: a build whose steps are written in the task, tests catch mistakes)",
-    "effort": "high (engine draw order across several layers, a safety wrapper, tests and a visual check)",
-    "text": "Read CLAUDE.md and claude/handoff-rules.md, then data/board.json and docs/BATTLE_GUIDE.md section What is done. Your first push is the commit \"board: start c-vfxfight1\". Draw the Stage 2C library effects of engine/vfx-library.js in a real Battle 3 fight, not only in the Battle Lab pass-1 review. A move's effects draw at its contact moment, using p1Meta and p1DrawVfx in engine/pass1-vfx.js, on the right foe and member. Honour the library layer (behind_units, unit_overlay, foreground_sweep, screen_lighting, ground_decal) from art-factory/aot-stage2c-vfx-library-v11.json by drawing each effect at its own point in the fight's draw order. A fight must never break if an effect throws. Run python3 -I tools/guide_timing_test.py, python3 tools/b3_test.py and python3 tools/smoke.py, and look at a fight in portrait and landscape in Chrome before pushing. Update docs/BATTLE_GUIDE.md What is done and docs/CHANGES.md. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "done": "2026-11-26"
-  },
-  {
-   "id": "c-guide-animtabs",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "tag": "guidefix1",
-   "title": "Battle Guide: Animations tab does nothing",
-   "next": "Fix the crash that stopped the Animations tab from drawing (the page read the old manifest format).",
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukDwxR9ZuRHnWPoGUN5",
-    "opening": "\"Nothing happens in the battle guide animation tabs. I give you full approval to repo\""
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Tom: \"Nothing happens in the battle guide animation tabs.\" New card, first push of the session."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as guidefix1: the Battle Guide Animations tab works again (page read an old manifest format). Old C1 to C13 checks in tools/battle_guide_test.py still stop early; a Claude card should update them."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as guidefix1: the Battle Guide Animations tab works again"
-    }
-   ],
-   "prompt": {
-    "what": "Fix the Battle Guide Animations tab crash.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Sonnet 5.5 (row C: small fix, tests catch mistakes)",
-    "effort": "medium (one known place)",
-    "text": "Read CLAUDE.md and claude/handoff-rules.md, then card c-guide-animtabs in data/board.json. Fix battle-guide.html so the Animations tab loads with the newer guide-manifest.json format, and push with build guidefix1.\nAttach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "after": "nothing for Tom: end",
    "done": "2026-11-26"
   },
   {
@@ -8009,29 +6992,6 @@
      "t": "Updated by graceframes: build is in."
     }
    ]
-  },
-  {
-   "id": "b-portraits5",
-   "tag": "portraits5",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-26",
-   "theme": "Tools",
-   "title": "Portraits baked from your saved crops: grace (made by the portrait-bake Action)",
-   "next": "Done: Portraits baked from your saved crops: grace (made by the portrait-bake Action)",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as portraits5. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26"
   },
   {
    "id": "c-listengroup",
@@ -8248,115 +7208,6 @@
    ]
   },
   {
-   "id": "b-portraits7",
-   "tag": "portraits7",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-26",
-   "theme": "Tools",
-   "title": "Portraits baked from your saved crops: boppy (made by the portrait-bake Action)",
-   "next": "Done: Portraits baked from your saved crops: boppy (made by the portrait-bake Action)",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as portraits7. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26"
-  },
-  {
-   "id": "c-hitstop1",
-   "tag": "hitstop1",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "title": "Play hit stop in a real Battle 3 fight",
-   "next": "Shipped (hitstop1): in a real Battle 3 fight the member and the foes a move hits are held on the hit picture for hitStopFrames / 24 seconds, then show where the clock is; the battle clock, the rules, the clips and the library effects are untouched, and a hold that throws is dropped. Not done: sound effects (a decision on where they come from is still open). Tests: guide_timing_test, b3_hitstop_test (new), b3_vfx_test, smoke, b3_test new1 to new5.",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFa5bNJ7yJ4ZRNZpa3",
-    "opening": "\"Read CLAUDE.md and claude/handoff-rules.md, then data/board.json and docs/BATTLE_GUIDE.md section What is done (the vfxfight1 paragraph). Add a card for this task first\""
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Started: Tom asked for hit stop to play in a real Battle 3 fight (the 'Not done' item of vfxfight1). Board: new card."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Built: engine/b3-vfx.js holds the member and the foes a move hits on the hit picture for hitStopFrames / 24 s (b3vUnit, armed by b3PlayMove with the effects). Tests: guide_timing_test (hit stop checks added), new tools/b3_hitstop_test.py (real fights, portrait and landscape), b3_vfx_test, smoke, b3_test new1 to new5. Ended with nothing for Tom."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as hitstop1: a move's hit stop plays in a real Battle 3 fight"
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26",
-   "after": "nothing for Tom: end",
-   "prompt": {
-    "what": "Plays each move's hit stop (a short freeze of the foe and the member at the hit) in a real Battle 3 fight.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Sonnet 5.5 (row C: a build whose steps are written in the task, tests catch mistakes)",
-    "effort": "high (a timing change in the fight's draw path, a safety wrapper, four test suites and a visual check)",
-    "text": "Read CLAUDE.md and claude/handoff-rules.md, then data/board.json and docs/BATTLE_GUIDE.md section What is done (the vfxfight1 paragraph). Your first push is the commit \"board: start c-hitstop1\". Play hit stop in a real Battle 3 fight: data/guide-manifest.json gives each move a hitStopFrames value (frames at 24 fps); when a move's hit shows, freeze the foe and the member for about hitStopFrames / 24 seconds, then continue, using engine/b3-vfx.js and b3PlayMove in engine/b3-play.js. The battle clock and the rules never wait on it; a move with hitStopFrames 0 or no manifest row changes nothing; a fight must never break if the freeze throws; library effects keep drawing at their normal pace. Run python3 -I tools/guide_timing_test.py, python3 tools/b3_vfx_test.py, python3 tools/smoke.py and python3 tools/b3_test.py for new1 to new5, and look at a fight in portrait and landscape in Chrome before pushing. Update docs/BATTLE_GUIDE.md What is done and docs/CHANGES.md. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "done": "2026-11-26"
-  },
-  {
-   "id": "c-deedeefart",
-   "title": "Add Deedee's four fart poses to the Art Library, approved",
-   "theme": "Characters",
-   "lane": "claude",
-   "col": "done",
-   "next": "Shipped as deedeefart1: four Deedee fart poses are in ADMIN > ART LIBRARY > Characters > Deedee, approved. Not used in the game yet; Tom decides the scene later. Nothing for Tom to do.",
-   "blocks": [],
-   "changed": "2026-11-26",
-   "created": "2026-11-26",
-   "tag": "deedeefart1",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukGMYJgHrbA1WNfACNw",
-    "opening": "\"create 4 pose entries of deedee making a fart in the art library\""
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Made by the session: Tom's words: \"create 4 pose entries of deedee making a fart in the art library. am attaching them here, you can flag them as approved. they will be used at a later point in the game that we haven't decided on yet.\""
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Added deedee-fart-bend, -hop, -shock and -battle (sheet of 3) as approved uploads, build deedeefart1. No game wiring."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as deedeefart1: four Deedee fart poses are in the Art Library, approved, not used in the game yet"
-    }
-   ],
-   "after": "nothing for Tom: end",
-   "prompt": {
-    "what": "Finishes the four Deedee fart pose entries (deedee-fart-bend, -hop, -shock, -battle) in the Art Library as approved uploads. Nothing is wired into the game.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: the steps are written down and tests catch mistakes)",
-    "effort": "medium (a small data change with validate and test runs)",
-    "text": "Read claude/handoff-rules.md and data/board.json, then finish card c-deedeefart: confirm the four entries deedee-fart-bend, deedee-fart-hop, deedee-fart-shock and deedee-fart-battle exist in data/art-prompts.json as approved with art/raw/characters/deedee-fart-*-v1.png, run node tools/art-library/validate.js, and push. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "done": "2026-11-26"
-  },
-  {
    "id": "c-boppyframes",
    "title": "Install Boppy's newer frames: walk, feelings, talk, listen",
    "theme": "Characters",
@@ -8560,115 +7411,6 @@
      "t": "Updated by tnbframes: build is in."
     }
    ]
-  },
-  {
-   "id": "c-hitstoplab1",
-   "tag": "hitstoplab1",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "title": "Battle Lab review holds hit stop at the right length, 24 fps",
-   "next": "Shipped (hitstoplab1): the Battle Lab pass-1 review holds a manifest row's hit stop at hit_stop_frames / 24 s (was / 60, about 2.5 times too short); rows measured on the baked video in data/pass1-meta.js still hold at 60 fps. Tests: guide_timing_test, b3_hitstop_test pass; smoke shows only two failures that are on main without this change.",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukEMmPhXEHE2tFioPmh",
-    "opening": "\"Read CLAUDE.md and claude/handoff-rules.md, then data/board.json and docs/BATTLE_GUIDE.md section What is done (the hitstop1 paragraph). Add a card for this task first\""
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Started: Tom asked to fix the Battle Lab pass-1 clip clock (p1Clock) so a manifest row's hit stop frames count at 24 fps, the separate step left open by hitstop1. Board: new card."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Built: p1Clock counts a manifest row at 24 fps and a pass1-meta row at 60 fps; guide_timing_test updated (24 fps check plus a pass1-meta 60 fps check), docs/BATTLE_GUIDE.md and docs/CHANGES.md updated. Ended with nothing for Tom."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as hitstoplab1: the Battle Lab review holds a move's hit stop at the right length"
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26",
-   "after": "nothing for Tom: end",
-   "prompt": {
-    "what": "Makes the Battle Lab pass-1 review hold a manifest move's hit stop for hit_stop_frames / 24 seconds instead of / 60.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: one known edit with a test that catches mistakes)",
-    "effort": "medium (the change and the tests are written in the task)",
-    "text": "Read CLAUDE.md and claude/handoff-rules.md, then data/board.json and docs/BATTLE_GUIDE.md section What is done (the hitstop1 paragraph). Your first push is the commit \"board: start c-hitstoplab1\". p1Clock in engine/pass1-vfx.js holds a clip for hit_stop_frames * 1000 / 60 milliseconds. For a row from data/guide-manifest.json (from:'manifest', built by engine/guide-timing.js) the frames are at 24 fps, so the Battle Lab pass-1 review holds them about 2.5 times too short. Make p1Clock count a manifest row at 24 fps (hit_stop_frames * 1000 / 24) and leave rows from data/pass1-meta.js (measured on the baked video) at 60 fps. Do not change clips, impact times, the rules or engine/b3-vfx.js. Update the p1Clock check in tools/guide_timing_test.py and add a check that a pass1-meta row still holds at 60 fps. Run python3 -I tools/guide_timing_test.py, python3 tools/smoke.py and python3 tools/b3_hitstop_test.py. Update docs/BATTLE_GUIDE.md What is done and docs/CHANGES.md. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "done": "2026-11-26"
-  },
-  {
-   "id": "c-smokefix2",
-   "tag": "smokefix2",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Tools",
-   "title": "Fix the two failures smoke shows on main",
-   "next": "Shipped as smokefix2. Nothing for Tom.",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukGWAy9zihymc3KiLZk",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Created: python3 tools/smoke.py shows two failures on main that hitstoplab1 did not cause (board_sync_test board4 check; night manifest missing tools/hidebf_test.py). Board: new card."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as smokefix2: board4 check fixed in the test (fixture needs a copy of board-archive.json next to it); hidebf_test added to the night manifest (g6, 1 minute). Smoke reports no failures. Nothing for Tom."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as smokefix2: smoke reports no failures again (board4 test fixture, night manifest row)"
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26",
-   "after": "nothing for Tom: end",
-   "prompt": {
-    "what": "Fixes the two failures python3 tools/smoke.py shows on main: the board4 check in board_sync_test and the night manifest row for hidebf_test.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Sonnet 5.5 (row C: the cause is not written down yet, tests catch mistakes)",
-    "effort": "medium (two small, named failures)",
-    "text": "Read CLAUDE.md and claude/handoff-rules.md, then data/board.json. Your first push is the commit \"board: start c-smokefix2\". python3 tools/smoke.py ends with two failures that are on main without any recent change. (1) tools/board_sync_test.py fails the check \"board4: board_check accepts a Tom card waiting on its fix (not fyi, blocks nothing)\": find the cause and fix the test or the code it tests, whichever is wrong. (2) The night manifest check says tools/hidebf_test.py is not in tools/night/tests.json: add a row for it with the right group, minutes and cmd, or add it to skip with a reason, as the file's about line describes. Change nothing else. Run python3 tools/board_sync_test.py, python3 tools/night/manifest_check.py and python3 tools/smoke.py, and confirm smoke reports no failures. Update docs/CHANGES.md. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "done": "2026-11-26"
-  },
-  {
-   "id": "b-board-smokefix2",
-   "tag": "board-smokefix2",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-26",
-   "theme": "Tools",
-   "title": "board card for the two smoke failures on main",
-   "next": "Done: board card for the two smoke failures on main",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukEMmPhXEHE2tFioPmh",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as board-smokefix2. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26"
   },
   {
    "id": "c-heroframes1",
@@ -8913,106 +7655,6 @@
     {
      "d": "2026-11-26",
      "t": "Shipped as movebench2: drag the preview to any moment, step one picture, and play body states, wind-ups, answers and moves with no video yet"
-    }
-   ],
-   "done": "2026-11-26"
-  },
-  {
-   "id": "c-movebench-3",
-   "tag": "movebench3",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "title": "Move Workbench 3: the spec files",
-   "next": "Writes one settings file per animation from what the game plays today, and records every move's timeline so later phases can prove nothing changed. No screen changes. Starts by itself when Move Workbench 2 ships.",
-   "blocks": [
-    "c-movebench-4"
-   ],
-   "after": "nothing for Tom: c-movebench-4",
-   "created": "2026-11-26",
-   "changed": "2026-11-26",
-   "auto": true,
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukDAbfqqsB5gUSXAvTk",
-    "opening": "not started"
-   },
-   "prompt": {
-    "what": "Writes one settings file per animation from what the game plays today, and records every move's timeline so later phases can prove nothing changed. No screen changes.",
-    "before": [
-     "Nothing to do first. It starts by itself when Move Workbench 2 ships; if it does not, open a NEW conversation, choose Claude Sonnet 5.5, set effort to medium, and paste the prompt."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: the next phase of a written plan, tests catch mistakes; none of the three Fable conditions holds)",
-    "effort": "medium (the steps, files and tests are written in claude/movebench-plan.md)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/movebench-plan.md (the whole of sections b to f once, then the row of this phase in section g and the Built notes of the phases before it), and look at the pictures in claude/movebench-mock/ (README.md lists them; the .html files beside it hold every drawn size and colour). Read cards c-movebench-3 and t-movebench-plan in data/board.json: Tom's answer and note on t-movebench-plan come first, and a change he typed that touches this phase is applied to the plan and the mock before you build. Your first push is the commit board: start c-movebench-3. Phase 3 (section b, all of it). Build tools/movebench/ (schema.py, migrate.py, bundle.py with --check, golden.py), a file in data/moves/ for every animation that has anything today (the 20 rows of data/b3-stage.js, the timing, effects and effectParams of data/guide-manifest.json, the 7 rows of data/pass1-meta.js with their frames turned from 60 a second to 24, every anim and wind of the kit and monster files, B3_BODY_CLIPS), data/move-specs.js as a script tag in index.html, and engine/b3-spec.js (msLive, msSet). The engine does not read the spec yet. Before anything else look at card c-pass1final (risk 10). Record tools/movebench/golden.json on the untouched engine with the stub fight of engine/b3-bench.js (b.6 says exactly what a timeline holds). New tests tools/movebench/spec_test.py and tools/movebench/golden_test.py; bundle.py --check goes into tools/smoke.py. Add data/moves/** to paths-ignore of .github/workflows/publish.yml only if nothing the site serves reads those files (the game reads data/move-specs.js). Rules that hold for every phase: the preview and the game run the same engine files, never a second implementation; a move with no spec plays the defaults and the battle rules never wait on an animation; no painted poses in battle; never weaken art-factory/PIPELINE_LOCK.json or the lock files; no API key on any page; images only in the Art Library; no step may make a video or spend money without Tom's tap, and a session never runs a paid generation; phone first, at 466 x 657, 678 x 445, 951 x 648 and 669 x 869; purge what the phase replaces and grep for zero references. Look at every picture your tests write before you push. Run python3 tools/smoke.py. Add a short Built notes block for this phase under section g of claude/movebench-plan.md (what was built, what differs from the plan and why, what the next phase must know), update docs/BATTLE_GUIDE.md, write the docs/CHANGES.md heading and run bump_tags. Build name movebench3. This phase hands Tom nothing to judge: test every fact yourself and put the pictures in docs/CHANGES.md. The next card, c-movebench-4, starts when this build ships. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Added by c-movebench-design: phase 3 of claude/movebench-plan.md section g."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Unblocked: Move Workbench 2: drag to any moment, every kind is done."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "movebench3 built: 222 spec files in data/moves/, data/move-specs.js, engine/b3-spec.js, golden.json of 219 animations, spec_test and golden_test pass."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as movebench3: every animation has a settings file, and the game's timeline is recorded before the engine moves onto them"
-    }
-   ],
-   "done": "2026-11-26"
-  },
-  {
-   "id": "c-movebench-4",
-   "tag": "movebench4",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "title": "Move Workbench 4: the engine reads timing and effects",
-   "next": "The game takes each move's hit moment, freeze, shake and effects from its settings file. The old timing files and the Pass-1 draft review are deleted. Moves look the same. Starts by itself when Move Workbench 3 ships.",
-   "blocks": [
-    "c-movebench-5"
-   ],
-   "after": "nothing for Tom: c-movebench-5",
-   "created": "2026-11-26",
-   "changed": "2026-11-26",
-   "auto": true,
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukEu9Y6GqqUWHqK9Pfb",
-    "opening": "not started"
-   },
-   "prompt": {
-    "what": "The game takes each move's hit moment, freeze, shake and effects from its settings file. The old timing files and the Pass-1 draft review are deleted. Moves look the same.",
-    "before": [
-     "Nothing to do first. It starts by itself when Move Workbench 3 ships; if it does not, open a NEW conversation, choose Claude Sonnet 5.5, set effort to medium, and paste the prompt."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: the next phase of a written plan, tests catch mistakes; none of the three Fable conditions holds)",
-    "effort": "medium (the steps, files and tests are written in claude/movebench-plan.md)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/movebench-plan.md (the whole of sections b to f once, then the row of this phase in section g and the Built notes of the phases before it), and look at the pictures in claude/movebench-mock/ (README.md lists them; the .html files beside it hold every drawn size and colour). Read cards c-movebench-4 and t-movebench-plan in data/board.json: Tom's answer and note on t-movebench-plan come first, and a change he typed that touches this phase is applied to the plan and the mock before you build. Your first push is the commit board: start c-movebench-4. Phase 4 (b.5 step 2). engine/b3-vfx.js and b3PlayMove read contact, hitStop, shake, approach, gap and the effects list (with at, on, params, off) from msLive; shake and the run-in now play in a real fight. Delete everything b.5 step 2 lists (engine/guide-timing.js, data/pass1-meta.js, tools/clip-bake/pass1_meta.py, p1Meta and its helpers, EFFECT_PARAMS, B3V_EACH and B3V_ALLY as tables, the Battle Lab row PASS-1 DRAFT REVIEW, engine/pass1-vfx.js after moving p1DrawVfx, p1Guard and the layer table into engine/b3-vfx.js) and close card t-pass1draftplay with a line saying the workbench preview replaces it. tools/movebench/golden_test.py must match value for value; a difference is a bug in this phase, never a new golden. Rewrite tools/guide_timing_test.py as tools/movebench/timing_test.py; run tools/b3_vfx_test.py, tools/b3_hitstop_test.py and tools/b3_test.py new1 to new5. Rules that hold for every phase: the preview and the game run the same engine files, never a second implementation; a move with no spec plays the defaults and the battle rules never wait on an animation; no painted poses in battle; never weaken art-factory/PIPELINE_LOCK.json or the lock files; no API key on any page; images only in the Art Library; no step may make a video or spend money without Tom's tap, and a session never runs a paid generation; phone first, at 466 x 657, 678 x 445, 951 x 648 and 669 x 869; purge what the phase replaces and grep for zero references. Look at every picture your tests write before you push. Run python3 tools/smoke.py. Add a short Built notes block for this phase under section g of claude/movebench-plan.md (what was built, what differs from the plan and why, what the next phase must know), update docs/BATTLE_GUIDE.md, write the docs/CHANGES.md heading and run bump_tags. Build name movebench4. This phase hands Tom nothing to judge: test every fact yourself and put the pictures in docs/CHANGES.md. The next card, c-movebench-5, starts when this build ships. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Added by c-movebench-design: phase 4 of claude/movebench-plan.md section g."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Unblocked: Move Workbench 3: the spec files is done."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as movebench4: the game plays each move's hit moment, freeze, shake, run-in and effects from its settings file; the old timing files and the Pass-1 draft review are deleted"
     }
    ],
    "done": "2026-11-26"
@@ -11625,9 +10267,9 @@
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-11-28",
-   "changed": "2026-11-28",
+   "changed": "2026-11-29",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM",
+    "url": "https://claude.ai/code/cse_01RXeukFTxyz4ocoJzgJY7db",
     "opening": "\"How do I change the timing of the hit\""
    },
    "prompt": {
@@ -11643,8 +10285,20 @@
     {
      "d": "2026-11-28",
      "t": "New card, being built in the conversation Tom is in (do not start another session for it). Tom (20:40): \"How do I change the timing of the hit\""
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Rescue started (Quiet: the conversation may have stopped). One automatic session decides: finish it, back to Tom, start next, or retire."
     }
-   ]
+   ],
+   "rescue": {
+    "at": "2026-11-29T13:27:04+00:00",
+    "n": 1,
+    "why": "Quiet: the conversation may have stopped",
+    "url": "https://claude.ai/code/cse_01RXeukFTxyz4ocoJzgJY7db",
+    "prev": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM"
+   },
+   "started_at": "2026-11-29T13:27:04+00:00"
   },
   {
    "id": "c-hittrim",
@@ -11912,20 +10566,32 @@
    "next": "voice-gen is running",
    "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46230310315",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukDy9bo1STFkjYEAsuB",
     "opening": "service run"
    },
    "history": [
     {
      "d": "2026-11-28",
      "t": "voice-gen started."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Rescue started (Quiet: the conversation may have stopped). One automatic session decides: finish it, back to Tom, start next, or retire."
     }
    ],
    "blocks": [],
    "created": "2026-11-28",
-   "changed": "2026-11-28",
+   "changed": "2026-11-29",
    "reruns": 1,
-   "rerun_at": "2026-11-21T21:31:38+00:00"
+   "rerun_at": "2026-11-21T21:31:38+00:00",
+   "rescue": {
+    "at": "2026-11-29T13:27:04+00:00",
+    "n": 1,
+    "why": "Quiet: the conversation may have stopped",
+    "url": "https://claude.ai/code/cse_01RXeukDy9bo1STFkjYEAsuB",
+    "prev": ""
+   },
+   "started_at": "2026-11-29T13:27:04+00:00"
   },
   {
    "id": "c-runwarm",
@@ -12272,6 +10938,52 @@
     {
      "d": "2026-11-28",
      "t": "Shipped as board-guiderule. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-11-28",
+   "changed": "2026-11-28"
+  },
+  {
+   "id": "b-guideuse-46234390540",
+   "tag": "guideuse-46234390540",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-11-28",
+   "theme": "Battle System",
+   "title": "Getting hit (grace), Dodge (grace), Knocked out (grace), Victory (grace) now plays a video chosen in the Battle Guide",
+   "next": "Done: Getting hit (grace), Dodge (grace), Knocked out (grace), Victory (grace) now plays a video chosen in the Battle Guide",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as guideuse-46234390540. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-11-28",
+   "changed": "2026-11-28"
+  },
+  {
+   "id": "b-guideuse-46235339115",
+   "tag": "guideuse-46235339115",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-11-28",
+   "theme": "Battle System",
+   "title": "Idle (standing and breathing) (tom) now plays a video chosen in the Battle Guide",
+   "next": "Done: Idle (standing and breathing) (tom) now plays a video chosen in the Battle Guide",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as guideuse-46235339115. Added by board-sync because the build had no card."
     }
    ],
    "blocks": [],
@@ -19722,8 +18434,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "b0cd4e2e31ddef8c249fcfe8b6ec40233505fa8c",
- "synced_at": "2026-11-29T06:37:34+00:00",
+ "synced": "029802216a756d8c9419e26b0e382344a8e966ce",
+ "synced_at": "2026-11-29T13:27:06+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -19854,7 +18566,8 @@
      "at": "2026-11-28T07:08:54+00:00",
      "kind": "standing"
     }
-   ]
+   ],
+   "2026-11-28": []
   },
   "reported": "2026-11-28"
  }
