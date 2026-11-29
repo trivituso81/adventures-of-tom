@@ -1278,7 +1278,7 @@ function qAct(t){
   else if(a==='again')qMakeVideo(ANIM_BY[it.anim],null,key);
   else if(a==='picagain')qMakePicture(it.who,null,key);
   else if(a==='retry'){if(it.kind==='video')qMakeVideo(ANIM_BY[it.anim],it,key);else if(it.kind==='upload')qUpRetry(it,key);else qMakePicture(it.who,it,key);}
-  else if(a==='use')askUse();
+  else if(a==='use')askUse(it,t);
   else if(a==='left')keepOld();
   else if(a==='open'){if($('sheet').dataset.mode==='act')closeSheet();if(isPic(it))go('anims',it.who);else openPlayer(it.anim);}
 }
@@ -1564,10 +1564,15 @@ async function showTake(a,t){
   else{const c=$('cvc');if(c)c.parentNode.innerHTML='<div class="hint" style="padding:12px;text-align:center">No video yet</div>';}
   if(items.length)mpStart(items);
 }
-function askUse(){
+function askUse(it,from){
+  // useseen1 (Tom 2026-11-28: "when I tap it nothing happens"): the question "This changes the game" was written into the take card, a screen below the
+  // button, so the tap looked dead. It is now put right under the line whose button was tapped, and that line's own take is the one asked about.
+  if(it){const A=ANIM_BY[it.anim];if(A){GCUR.a=A;if(!(GCUR.t&&GCUR.t.row===it.id))GCUR.t=qTake(it);}}
   const a=GCUR.a,t=GCUR.t;if(!a||!t)return;
+  if(from){document.querySelectorAll('#guseconf').forEach(x=>x.remove());const box=document.createElement('div');box.id='guseconf';(from.closest('[data-qall]')||from.parentNode).insertAdjacentElement('afterend',box);}
   if(!(lsGet(TOKEN)||Q.get('gh'))){$('guseconf').innerHTML='<p class="err">This browser has no GitHub token. Open the Board, tap the three dots, paste the token there, then come back.</p>';return;}
   $('guseconf').innerHTML='<div class="conf"><p><b>This changes the game.</b> '+(a.clip?'Take '+t.n+' replaces the current video of '+esc(a.name)+'; the old one is removed from the game (Git keeps it).':'Take '+t.n+' becomes the video of '+esc(a.name)+'.')+' It costs nothing and takes a few minutes.</p><div class="row2"><button type="button" class="gold" id="guseyes">Yes, use it</button><button type="button" id="gusecan">Cancel</button></div></div>';
+  const cb=$('guseconf');if(cb&&cb.scrollIntoView)cb.scrollIntoView({block:'nearest'});
 }
 async function doUse(){   // guideflow7: Use this one marks the take's row (use: wanted) in the one status file and starts the apply job; the row's own line shows the rest
   const a=GCUR.a,t=GCUR.t;if(!a||!t)return;const box=$('guseconf');box.innerHTML='<p class="hint">Sending...</p>';

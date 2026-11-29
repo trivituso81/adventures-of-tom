@@ -1,3 +1,10 @@
+## useseen1 (2026-11-28): Use this one in the Battle Guide now asks its question right under the button
+
+Card c-useseen. Tom (2026-11-28 19:24): "But when I tap it nothing happens". Nothing was spent.
+- Cause (reproduced on a phone sized screen): the tap did work, but its question, "This changes the game" with Yes, use it, was written into the take card 650 px below the bottom of the screen. Nothing near the button changed, and no take was marked (the queue shows no use request for takes 7 and 8).
+- Change in `battle-guide.html` (`askUse`): the question opens right under the line whose button was tapped and is scrolled into view; the line's own take is the one asked about, also while the take card is still loading.
+- Test: `python3 tools/guideclear_test.py` check C7 (failed before the change, passes after; picture `tools/shots/guideclear-use.png` looked at). `tools/tapfeel_test.py` and `tools/movebench/page_test.py` pass.
+
 ## movespec-46220236063 (2026-11-29): 1 animation finished in the Move Workbench is now in the game
 
 Card c-movebench-6. Put in the game by the move-apply Action from what Tom tapped Finished on in the Battle Guide: `move:lounge_pass_flex`. Not seen on the phone yet.

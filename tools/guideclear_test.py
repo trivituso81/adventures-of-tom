@@ -105,6 +105,14 @@ with sync_playwright() as p:
     pg.wait_for_function("document.getElementById('gtwhen').textContent.indexOf('7 minutes ago')>0&&document.querySelector('#gq .qwhen').textContent.indexOf('7 minutes ago')>0", timeout=20000)
     check('C2 the minutes keep counting on the take card without the picture being loaded again', pg.locator('#gtload').count() == 0 and pg.evaluate("document.getElementById('cvn').width") > 10)
 
+    # ---- C7 Use this one answers where it was tapped (useseen1) ----
+    pg.locator('#gq [data-qa="use"]').scroll_into_view_if_needed(); pg.evaluate("window.scrollBy(0,-200)"); pg.wait_for_timeout(200)
+    pg.click('#gq [data-qa="use"]'); pg.wait_for_timeout(700)
+    U = pg.evaluate("(()=>{const y=document.getElementById('guseyes');if(!y)return {there:false};const r=y.getBoundingClientRect(),b=document.querySelector('#gq [data-qa=use]').getBoundingClientRect();return {there:true,top:Math.round(r.top),bottom:Math.round(r.bottom),vh:innerHeight,btn:Math.round(b.bottom),text:document.getElementById('guseconf').innerText.slice(0,40)}})()")
+    check('C7 a tap on Use this one shows "This changes the game" with Yes, use it on the screen', U.get('there') and 0 <= U['top'] and U['bottom'] <= U['vh'] and U['text'].startswith('This changes the game'), U)
+    pg.screenshot(path=os.path.join(out, 'guideclear-use.png'))
+    pg.click('#gusecan')
+
     # ---- C5 the Today chip ----
     S['img_wait'] = 0; pg.reload(); pg.wait_for_selector('#detail [data-anim="%s"]' % IDLE); pg.click('#detail [data-anim="%s"]' % IDLE); pg.wait_for_selector('#gq')
     lj = row('lj5', anim='move:lounge_pass_flex', take=5, state='done', at=iso(900), since=iso(600), cost=0.75, result=dict(RES, n=5))

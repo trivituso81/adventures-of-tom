@@ -11568,7 +11568,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Battle Guide: Use this one looked dead",
-   "next": "Being built in the conversation Tom is in: the question after Use this one opens right under the button.",
+   "next": "Shipped as build useseen1: the question after Use this one opens right under the button.",
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-11-28",
@@ -11590,6 +11590,10 @@
     {
      "d": "2026-11-28",
      "t": "New card, being built in the conversation Tom is in (do not start another session for it). Tom (19:24): \"But when I tap it nothing happens\""
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Built useseen1. The question was 650 px below the screen; it now opens under the tapped button. guideclear_test C7, tapfeel_test, movebench page_test, smoke."
     }
    ]
   },
