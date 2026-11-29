@@ -1,20 +1,31 @@
 {
  "v": 1,
  "id": "body:grace:hit",
- "rev": 1,
+ "rev": 2,
  "live": {
   "body": {
    "clip": "grace_hit"
   }
  },
  "draft": null,
- "finished": null,
+ "finished": {
+  "rev": 2,
+  "at": "2026-11-28T21:32:56-08:00",
+  "by": "tom",
+  "build": null
+ },
  "log": [
   {
    "rev": 1,
    "at": "2026-11-26T22:00:00-08:00",
    "by": "migration",
    "what": "written from the tables the engine reads today"
+  },
+  {
+   "rev": 2,
+   "at": "2026-11-28T21:32:56-08:00",
+   "by": "tom",
+   "what": "finished with no change"
   }
  ]
 }
