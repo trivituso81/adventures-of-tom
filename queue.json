@@ -7190,8 +7190,8 @@
    "note": "",
    "cap": 1,
    "at": "2026-11-29T05:46:02Z",
-   "state": "checking",
-   "since": "2026-11-29T05:48:51Z",
+   "state": "done",
+   "since": "2026-11-29T05:49:41Z",
    "run": 46229861571,
    "fal": {
     "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -7204,7 +7204,23 @@
    "cost": 0.5,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/move-deedee-makes-it-better/t2.js",
+    "img": "takes/move-deedee-makes-it-better/t2.webp",
+    "frames": 37,
+    "kb": 743,
+    "words": "0 to 108 step 3, impact 42, 1.5x",
+    "gate": {
+     "hold": false,
+     "reasons": [],
+     "faults": [],
+     "vision_ran": true,
+     "spent": 0.0115,
+     "error": null,
+     "words": "The clip gate found nothing wrong."
+    },
+    "n": 2
+   },
    "use": null,
    "left": false,
    "dry": false,
