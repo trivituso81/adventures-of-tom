@@ -1636,6 +1636,18 @@
    "group": "g6",
    "minutes": 1,
    "outdir": true
+  },
+  {
+   "id": "tapfeel_test",
+   "cmd": "python3 tools/tapfeel_test.py",
+   "group": "g6",
+   "minutes": 1
+  },
+  {
+   "id": "keep_test",
+   "cmd": "python3 -I tools/guidegen/keep_test.py",
+   "group": "g6",
+   "minutes": 1
   }
  ]
 }

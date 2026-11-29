@@ -11302,7 +11302,7 @@
    "col": "prog",
    "theme": "Battle Animations",
    "night": false,
-   "title": "Battle Guide: buttons answer at once; a take saves in seconds",
+   "title": "Battle Guide: buttons answer at once; takes save fast",
    "next": "Shipped as build tapfeel1: every button lights up when tapped and one that started a request greys out with a spinner; a finished take is saved by sending only its new files (the save took 4 minutes, the check 30 seconds).",
    "blocks": [],
    "after": "nothing for Tom: end",
@@ -11329,6 +11329,10 @@
     {
      "d": "2026-11-28",
      "t": "Tom (16:12): \"why waste all the processing time... when it says wait four minutes\". Measured: check 30 s, save 3 min 57 s (the whole 1.07 GB branch down and up). keep.py now sends only new files. Tests: tapfeel_test, keep_test, worker_test, take_test, guideclear_test, movebench page_test, smoke."
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Seen once, not fixed: worker_test T6 (four videos at once) failed one run in three with a start picture read while another row was writing it; the rows fail before any charge. It passed on the other runs, with and without this change."
     }
    ]
   }
