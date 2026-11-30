@@ -474,3 +474,11 @@ Weak spot, left to card c-b3story-fine1: with five monsters (state five) the ful
 | t-b3storyf-play | After c-b3story-fine1: Tom plays the mock on the Duo beside his comp; All good starts the build in the game. Blocks c-b3story1 | Tom (play) |
 | c-b3story1 | Builds the 11-29 version in the game (Fine tune 2 wins over E1 to E8); waits on t-b3storyf-play | Sonnet 5.5, high |
 | t-b3storyx-decide | Retired: it asked about the 11-27 version | |
+
+### F8. After the hit, and the review of 11-30 (build b3storyh)
+
+- Tom 11-30 09:20: the damage burst (F17) and Pushed back! (F28) are what a hit did. They are drawn only when the hit lands and go when the next turn opens. The test measures both in the state "A move playing", where the hit is held still.
+- Rows F4 and F7 are closed: move names are 12.5 px with tighter letters, so no name takes more than two lines and the list ends where the comp's does.
+- The Basic's price shows the Pep it gives as coins. Coins on the highlighted row are filled like every other row. A move that cannot be afforded shows no "Needs n more Pep" sentence.
+- Still open (card c-b3story-fine1): the big plate in the five-monster state covers Log Lump's small plate.
+

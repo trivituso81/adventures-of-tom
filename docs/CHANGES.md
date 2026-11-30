@@ -6,6 +6,28 @@ Card c-bgtest-fix. Test only, plus one page fix. Full game test skipped (Battle 
 
 Card c-guidetakes. Tom (11-28 13:10): "How come you know how many takes there have been and I don't". A line under the status line says how many takes, the total spent, how many today and which is in the game; under the take card a Takes list shows each take (number, when, cost, the check in short words, In the game / Showing) and a tap shows that take for free. Decision buttons stay on the newest ready take. Page only (`battle-guide.html`); nothing is spent. Full game test skipped under the Battle Guide rule; ran `guideclear_test.py` (T1 to T5 pass; C1 failed before this build), `movebench/page_test.py`, `board_check.py`. Pictures looked at: `tools/shots/guidetakes-list.png`, `guidetakes-older.png`, `guidetakes-landscape.png`. `battle_guide_test.py` still stops at its line 198 from an older phase, not fixed.
 
+## b3storyh (2026-11-30): the battle screen mock shows damage and Pushed back! only when the hit lands, plus eight review fixes to the list
+
+Tom (11-30 09:20): "Why is the damage and pushback sitting as static? They should only happen after a hit lands on them as needed. No complicated logic or needing to stick exactly to the battle system but I wan to test every element of this mock". Then (09:28) a review list of eight points on the list of moves.
+
+Mock only (`battle-story.html`, built from `claude/battleux-mock2/src/`). The game's own battle screen and rules are unchanged.
+
+| What | Before | Now |
+|---|---|---|
+| 21 DAMAGE burst and Pushed back! starburst | on the monster while a move was highlighted | pop in when the hit lands (`S.hits`, set in `useMove`), stay about 1.5 seconds, gone when the next turn opens. Small monsters get a smaller burst each. The plain "-21" number on a monster is removed (the burst replaces it). |
+| Basic row price | "↑ Pep" | two gold Pep coins, then "↑ Pep" (the coins are the amount gained) |
+| Move names | 13 px, most on two lines, "Masterpiece Portrait Makeover" on three | 12.5 px with tighter letters and row padding: never more than two lines, short names on one. This closes rows F4 and F7 of Fine tune 2 (the list no longer ends 15 px low). |
+| Note beside the list | last line close to the bottom edge | 7 px more room under the text |
+| Vibe name on the spine | "Collector" ran past the plaque | fits inside (same 12.5 px height, letters 16% narrower) |
+| Row outlines | faint | darker bronze, 1.5 px |
+| Coins on the highlighted row | drawn as empty rings, which read as "cannot afford" | filled when the member has the Pep, empty coral rings for the shortfall, as on every other row |
+| A move the member cannot afford | row dimmed, coins gold then empty coral, and "Needs 2 more Pep." in the note | the same without the sentence |
+| Pep pill under the acting card | sat on the card's Pep row | pill 2 px lower and the Pep row 5 px higher |
+
+Not changed: the gold band already runs unbroken from the list under the note to the ribbon tail in Chrome at 951 x 648 (review point 2); I could not see the gap of sky there.
+
+Tests: `python3 tools/b3story_test.py` passes in full (the comp check's largest distance is 8.6 px), with new checks that nothing is on the monster while a move is chosen, that 21 Damage and Pushed back! appear when the hit lands, and that they are gone at the next turn. The known_fail flag in `tools/night/tests.json` is removed.
+
 ## b3storyf (2026-11-30): the storybook battle screen mock fine tuned to Tom's 11-29 comp: one wooden list with Vibe banners, Pep coins, the note beside it, the damage burst, the Combo bar bottom left
 
 Card c-b3story-fine, plan `claude/b3story-plan.md`, new last section "Fine tune 2" (F1 to F7). Tom, 11-29 23:28: "Tom's updated comp is attached to this message. It replaces claude/battleux-mock2/tom-mockup-2026-11-27.jpg as the target." 23:42, a second version: "Removed the pet peeve banner over the enemy and changed the style of the pushed back." Still a proposal page (`battle-story.html`); no battle rule, number or engine file changed.

@@ -130,6 +130,7 @@ ROWS = {'F1': '#combo .cmd', 'F2': '#bar .nplq', 'F4': '#bar .vb.v2', 'F5': '#ba
         'F40': '#tools [data-speed] .tgf', 'F41': '#tools [data-det] .tgf', 'F42': '#tools a .tgf', 'F43': '#turns span:nth-of-type(2)',
         'F44': '#turns .tf.now'}
 TOL = 12
+HIT = ('F17', 'F28')   # what a landed hit shows (Tom 11-30): measured in the state 'playing', where the hit is held still
 def plan_rows():
     out = {}
     for line in open(PLAN, encoding='utf-8'):
@@ -142,7 +143,10 @@ def edges(r): return {'l': r[0], 't': r[1], 'r': r[2], 'b': r[3], 'cx': (r[0] + 
 def exact_check(pg):
     rows = plan_rows()
     ok(len(rows) == len(ROWS), f'fine: the plan table "Fine tune 2" has every measured row ({len(rows)} of {len(ROWS)} found)')
-    got = pg.evaluate("(sel) => { const o = {}; for (const k in sel) { const e = document.querySelector(sel[k]); if (e) { const r = e.getBoundingClientRect(); o[k] = [r.left, r.top, r.right, r.bottom]; } } return o; }", ROWS)
+    JS = "(sel) => { const o = {}; for (const k in sel) { const e = document.querySelector(sel[k]); if (e) { const r = e.getBoundingClientRect(); o[k] = [r.left, r.top, r.right, r.bottom]; } } return o; }"
+    got = pg.evaluate(JS, {k: v for k, v in ROWS.items() if k not in HIT})
+    ok(pg.evaluate("document.querySelectorAll('.fcx, .burst, .chs').length") == 0, 'fine: no damage burst and no Pushed back! on the monster while a move is chosen')
+    open_state(pg, 'playing'); got.update(pg.evaluate(JS, {k: ROWS[k] for k in HIT})); open_state(pg, 'aim_one')
     worst = 0
     for k, row in rows.items():
         if not ok(k in got, f'fine {k} {row["thing"]}: on the screen'): continue
@@ -162,6 +166,13 @@ def tap_check(pg, tag):
     ok(st[0] == sk and st[0] != hi0 and st[1] == 'turn' and st[2] and st[3] == sk, f'{tag}: the first tap highlights the move as the gold banner and does not use it ({st})')
     pg.click('#bar .row.hi'); pg.wait_for_timeout(250)
     ok(pg.evaluate("window.__STORY.S.phase") == 'playing', f'{tag}: a tap on the highlighted move uses it')
+    # Tom 11-30: the damage burst and Pushed back! show only when the hit lands, and go when the turn passes
+    open_state(pg, 'aim_one'); n0 = pg.evaluate("document.querySelectorAll('.fcx').length"); pg.click('#bar .row.hi')
+    pg.wait_for_selector('.fcx.land .burst', timeout=3000); pg.wait_for_timeout(700)
+    hit = pg.evaluate("[document.querySelector('.fcx .burst b').textContent, (document.querySelector('.fcx .cp b')||{}).textContent, getComputedStyle(document.querySelector('.fcx .burst')).opacity]")
+    ok(n0 == 0 and hit[0] == '21' and hit[1] == 'Pushed back!' and float(hit[2]) > .95, f'{tag}: 21 Damage and Pushed back! appear when the hit lands, not before ({n0}, {hit})')
+    pg.wait_for_function("window.__STORY.S.phase === 'turn'", timeout=12000)
+    ok(pg.evaluate("document.querySelectorAll('.fcx').length") == 0, f'{tag}: they are gone when the next turn opens')
     open_state(pg, 'start'); pg.click('#bar .row.basic'); pg.wait_for_timeout(250)
     ok(pg.evaluate("window.__STORY.S.phase") == 'playing', f'{tag}: the Basic opens highlighted, so one tap uses it')
     open_state(pg, 'combo65'); pg.click('#combo .cchip.on'); pg.wait_for_timeout(250)

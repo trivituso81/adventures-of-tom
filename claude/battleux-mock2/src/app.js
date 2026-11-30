@@ -46,7 +46,7 @@ function base(o){
   const party=o.party||FOUR,m={};for(const id of party)m[id]=mem(id);
   const s={party,mem:m,foes:o.foes||ONE(),turn:o.turn||null,actor:o.actor||party[0],round:1,roundAt:4,combo:30,hi:null,aim:null,lastFoe:null,free:null,
     det:PREF.det,rose:PREF.rose,bg:PREF.bg,phase:'turn',speed:PREF.speed,look:null,sheet:null,caption:'',cap2:'',
-    pops:[],state:o.id||'start',keys:false,prev:null};
+    pops:[],hits:[],state:o.id||'start',keys:false,prev:null};
   if(!s.turn){const foes=s.foes.map(f=>'f:'+f.key),ms=party.map(id=>'m:'+id),out=[];
     // the order of a round: family and monsters interleaved, the acting member first
     ms.sort((x,y)=>ORDER[x.slice(2)]-ORDER[y.slice(2)]);const a=ms.indexOf('m:'+s.actor),rot=ms.slice(a).concat(ms.slice(0,a));
@@ -72,7 +72,7 @@ const STATES=[
   {id:'combo100',n:'Combos 100%: Family Ruckus',d:'At 100% the Family Ruckus mark lights up too.',f(){S=base({id:'combo100',actor:'deedee'});S.combo=100;S.hi='ruckus_full';}},
   {id:'ko',n:'Rose knocked out: Pick-Me-Up',d:'Pick-Me-Up appears for everyone; it aims at Rose’s card.',f(){S=base({id:'ko',actor:'tom'});S.mem.rose.ko=true;S.mem.rose.hp=0;S.mem.tom.pep=5;S.hi='pick_me_up';}},
   {id:'free',n:'A free Skill (from Grace)',d:'Grace’s Colossal Diamond-Gold Dumpling: Deedee may use one Skill of 4 Pep or less, free, now.',f(){S=base({id:'free',actor:'deedee'});S.free={from:'grace',max:4};S.mem.deedee.pep=5;S.hi='hand_me_my_glasses_scrub';}},
-  {id:'playing',n:'A move playing, with the battle text',d:'The list folds away while a move plays; one caption line says what happened.',f(){S=base({id:'playing'});S.phase='playing';S.caption='Grace uses Crunchy Sugar-Cube Pop!';S.cap2='Racket is a Pet Peeve: Composure down 1.';S.foes[0].hp=397;S.foes[0].pips=5;S.mem.grace.pep=1;S.combo=42;S.pops=[{at:'f:A',t:'-21'}];}},
+  {id:'playing',n:'A move playing, with the battle text',d:'The list folds away while a move plays; one caption line says what happened.',f(){S=base({id:'playing'});S.phase='playing';S.caption='Grace uses Crunchy Sugar-Cube Pop!';S.cap2='Racket is a Pet Peeve: Composure down 1.';S.foes[0].hp=397;S.foes[0].pips=5;S.mem.grace.pep=1;S.combo=42;S.hits=[{key:'A',dmg:21,tags:[['','Pushed back']]}];}},
   {id:'end',n:'End of the fight',d:'What the win paid, and Continue.',f(){S=base({id:'end'});S.foes[0].hp=0;S.foes[0].out=true;S.phase='end';}},
   {id:'nara',n:'A party of three with Nara',d:'Tom, TNB and Nara: three family members on the picture’s first three spots.',f(){S=base({id:'nara',party:['tom','tnb','nara'],actor:'nara'});S.combo=20;}},
 ];
@@ -168,7 +168,7 @@ const FAM_H={grace:155,tom:175,rose:117,deedee:159,tnb:175,nara:97};
 // the monsters: one stands where The Big One stands in the picture; more than one share that ground, Front row nearer the family
 const FOE_W={bigone:311},FOE_ONE=[188,452],FOE_F={1:[[300,400]],2:[[320,300],[262,430]],3:[[330,245],[228,330],[330,415]]},FOE_B={1:[[118,340]],2:[[112,270],[118,400]]};
 const FOE_HOVER={skeeter:14};
-// the forecast on one big monster, as the 11-29 comp draws it: the damage burst at the top right of its head, the chips across its belly (share of its box)
+// what a landed hit shows on one big monster, placed as the 11-29 comp draws it: the damage burst at the top right of its head, the chips across its belly (share of its box)
 const BURST_AT={bigone:[.855,.016]},CHIPS_AT={bigone:[.813,.704]};   // the 11-29 comp (23:42): the damage burst top right of the head, Pushed back! as a starburst on the belly
 function geo(){
   const RW=innerWidth,RH=innerHeight,sf=safe(),up=RH>RW,short=!up&&RH<500,pad=8,gap=6;
@@ -259,10 +259,10 @@ function renderUnits(g){
     h+=`<div class="u foe" data-foe="${f.key}" style="left:${p.x-sc.x}px;top:${p.y-sc.y}px;width:${p.w}px;height:${p.h}px;z-index:${Math.round(p.feet)}"><img src="battle-story/${f.id}.webp" alt="${esc(B3_FOES[f.id].name)}"></div>`;
     if(af.includes(f)&&many){const rw=Math.min(p.w*.8,p.slot*.9);h+=`<div class="ring${af.length>1?' dash':''}" style="left:${p.cx-rw/2-sc.x}px;top:${p.feet-11-sc.y}px;width:${rw}px;height:22px;z-index:${Math.round(p.feet)-1}"></div>`;
       if(af.length===1)h+=`<div class="arrow" style="left:${p.cx-sc.x}px;top:${p.y-28-sc.y}px;z-index:900"></div>`;}
-    if(af.length===1&&af[0]===f&&s&&S.phase==='turn'&&onBody(g,p)){const c=fcFoe(s,f);
-      if(c.dmg||c.cancel||c.push){const b=BURST_AT[f.id]||[.8,.05],ca=CHIPS_AT[f.id]||[.5,.55],tags=fcTags(s,f,c,1);
-        h+=`<div class="fcx" style="left:${p.x-sc.x}px;top:${p.y-sc.y}px">`+(c.dmg?`<div class="burst" style="left:${p.w*b[0]}px;top:${p.h*b[1]}px">${BURST_SVG}<b>${c.dmg}</b><span>Damage</span></div>`:'')
-          +(tags.length?`<div class="chs" style="left:${p.w*ca[0]}px;top:${p.h*ca[1]}px">${tags.map(t=>`<span class="cp ${t[0]}">${STAR_SVG}<b>${esc(t[1])}!</b></span>`).join('')}</div>`:'')+'</div>';}}
+    const ht=S.hits.find(x=>x.key===f.key);   // Tom 11-30: the burst and the starburst are what a hit did, so they show when it lands, never while a move is chosen
+    if(ht){{const big=onBody(g,p),kk=big?1:Math.max(.5,Math.min(1,p.w/230)),c=ht,b=big&&BURST_AT[f.id]||[.8,.05],ca=big&&CHIPS_AT[f.id]||[.62,.62],tags=big?ht.tags:ht.tags.slice(0,1);
+        h+=`<div class="fcx${S.state==='playing'?'':' land'}" style="left:${p.x-sc.x}px;top:${p.y-sc.y}px">`+(c.dmg?`<div class="burst" style="--k:${kk};left:${p.w*b[0]}px;top:${p.h*b[1]}px">${BURST_SVG}<b>${c.dmg}</b><span>Damage</span></div>`:'')
+          +(tags.length?`<div class="chs" style="--k:${kk};left:${p.w*ca[0]}px;top:${p.h*ca[1]}px">${tags.map(t=>`<span class="cp ${t[0]}">${STAR_SVG}<b>${esc(t[1])}!</b></span>`).join('')}</div>`:'')+'</div>';}}
     if(f.flu)h+=`<div class="stars" style="left:${p.cx-sc.x}px;top:${p.y-6-sc.y}px;z-index:901"><i></i><i></i><i></i></div>`;
     if(f.wind&&S.phase!=='end'){h+=`<div class="wind" style="left:${p.x+p.w*.12-sc.x}px;top:${p.y+4-sc.y}px;z-index:902">Winding up: <b>${esc(f.wind.name)}</b></div>`;}
     if(g.up||(g.short&&S.foes.length>1)){const c=af.length>1&&s?fcFoe(s,f):null;h+=`<span class="ulet" style="left:${p.x+2-sc.x}px;top:${p.y+p.h*.35-sc.y}px;z-index:903"><span class="lt">${f.key}</span>${c&&g.up&&c.dmg?`<span class="dm${c.peeve?' pv':''}">${c.dmg}</span>`:''}</span>`;}
@@ -420,9 +420,9 @@ function renderSheet(g){const el=$('sheet');if(!S.sheet){el.className='';return;
 // ---------------------------------------------------------------- the list of moves (the picture's middle: the name, the Basic card, the tab, the framed list)
 function priceHtml(s,r){   // the 11-29 comp: the price as Pep coins (gold when Grace has them, empty when she does not), the Basic as an up arrow
   if(r.free)return `<span class="pc2 free">${W.free}</span>`;
-  if(s.slot==='basic')return `<span class="pc2 up"><b>↑</b>${W.pepWord}</span>`;
+  if(s.slot==='basic')return `<span class="pc2 up"><span class="cns">${'<i class="on"></i>'.repeat(gain(s))}</span><b>↑</b>${W.pepWord}</span>`;   // the coins say how much Pep the Basic gives
   if(s.slot==='ruckus')return `<span class="pc2 cmb">${s.combo}%</span>`;
-  const have=S.mem[S.actor].pep,hi=S.hi===s.id;let h='';for(let i=0;i<s.pep;i++)h+=`<i class="${hi?'rg':i<have?'on':''}"></i>`;
+  const have=S.mem[S.actor].pep;let h='';for(let i=0;i<s.pep;i++)h+=`<i class="${i<have?'on':''}"></i>`;
   return `<span class="pc2${s.pep>have?' no':''}"><span class="cns">${h}</span>${W.pepWord}</span>`;}
 function rowHtml(r){
   const s=r.s,hi=S.hi===s.id,why=whyNot(s),fl=flavs(s),af=aimedFoes(),side=S.side;
@@ -432,7 +432,7 @@ function rowHtml(r){
   const wk=peeve?`<span class="wk">Weak! ${HEART_FULL} ${B3_RULES.peeve}x</span>`:resist?`<span class="wk">${esc(fill(W.resist,{flavor:''}).trim())}</span>`:S.rose&&rec()&&rec().id===s.id?`<span class="tag rec">${W.recTag}</span>`:'';
   const ic=S.rose?`<span class="em">${fl.map(f=>EMO[f]).join('')}</span>`:flIcon(fl[0]||'support');
   const kind=s.slot==='ruckus'?esc(kindWord(s)):esc(flavWord(s))+' '+esc(kindWord(s));
-  const txt=esc((hi&&S.det?s.desc:s.short)||'')+(hi&&why?` <b class="why">${esc(why[0].toUpperCase()+why.slice(1))}.</b>`:'');
+  const txt=esc((hi&&S.det?s.desc:s.short)||'')+(hi&&why&&s.slot==='ruckus'?` <b class="why">${esc(why[0].toUpperCase()+why.slice(1))}.</b>`:'');
   const plq=`<span class="nplq">${FR('f-nplaque')}${flIcon(fl[0]||'support')}<b>${esc(s.slot==='ruckus'?kindWord(s):flavWord(s))}</b></span>`;
   const note=hi&&side?`<div class="dsc open side" data-for="${s.id}">${FR('f-note')}${plq}<span class="tx">${txt}</span></div>`:'';
   const line=!note&&(hi||S.det)?`<div class="dsc${hi?' open':''}" data-for="${s.id}">${hi?txt:esc(s.short||'')}</div>`:'';
@@ -481,8 +481,9 @@ async function useMove(id){
   const fig=$('fig-'+a);if(fig){if(af.length&&basePower(s)){const p=foePos(S.g)[af[0].key],fp=famPos(S.g)[a];fig.style.setProperty('--lx',Math.round((p.cx+p.w*.3)-fp.cx)+'px');fig.classList.add('lunge');}else fig.classList.add('cast');}
   await T(360);
   m.pep=Math.max(0,Math.min(10,m.pep-cost(s)+gain(s)));if(s.slot==='ruckus')S.combo-=s.combo;else S.combo=Math.min(100,S.combo+12);
-  const notes=[];S.pops=[];
-  for(const f of af){const c=fcFoe(s,f);if(c.dmg){f.hp=Math.max(0,f.hp-c.dmg);S.pops.push({at:'f:'+f.key,t:'-'+c.dmg});}
+  const notes=[];S.pops=[];S.hits=[];
+  for(const f of af){const c=fcFoe(s,f);if(c.dmg)f.hp=Math.max(0,f.hp-c.dmg);
+    if(c.dmg||c.cancel||c.push)S.hits.push({key:f.key,dmg:c.dmg,tags:fcTags(s,f,c,1)});
     if(c.pips){f.pips=Math.max(0,f.pips-c.pips);if(f.pips===0){f.flu=true;notes.push(W.brk+' '+B3_FOES[f.id].name+' is Flustered.');}}
     if(c.peeve&&af.length===1)notes.push(fill(W.peeveTag,{})+'!');if(c.cancel){notes.push(f.wind.name+' is cancelled.');f.wind=null;for(const id of S.party)S.mem[id].marked=false;}
     if(c.push)notes.push(B3_FOES[f.id].name+' is pushed back.');}
@@ -491,9 +492,9 @@ async function useMove(id){
   if(k==='floor')notes.push(s.name+' is on the floor.');
   S.cap2=notes.slice(0,2).join(' ');S.free=null;S.hi=null;render();
   af.forEach(f=>{const u=document.querySelector(`.u.foe[data-foe="${f.key}"]`);if(u)u.classList.add('shake');});
-  await T(1100);
+  await T(1500);
   for(const f of S.foes){if(f.hp<f.max*.15){f.hp=f.max;f.pips=f.maxPips;f.flu=false;}}   // the mock fight never ends: a nearly beaten monster is topped up
-  S.pops=[];next(s);
+  S.pops=[];S.hits=[];next(s);
 }
 function next(s){
   const a=S.turn.shift();S.turn.push(a);S.roundAt--;if(S.roundAt<=0){S.round++;S.roundAt=S.turn.length;}

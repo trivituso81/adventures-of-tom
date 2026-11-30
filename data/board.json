@@ -11760,6 +11760,10 @@
     {
      "d": "2026-11-30",
      "t": "Added by b3storyf with the mock fine tuned to the 11-29 comp (claude/b3story-plan.md, section Fine tune 2). Replaces the retired t-b3storyx-decide."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Tom, 11-30 09:12: \"I don't want to use the board right now\". He reviewed the mock in the conversation instead; build b3storyh holds his changes (damage and Pushed back! after the hit, eight list fixes)."
     }
    ]
   },
@@ -11771,7 +11775,7 @@
    "waiting_on": "tom",
    "theme": "Battle System",
    "title": "Battle screen: fine tune the last rows to the 11-29 comp",
-   "next": "Waits on your answer on the card Battle screen: is the 11-29 mock on the right track? Then fixes rows F4 and F7 (a long move name on three lines pushes the list 15 px past your comp) and the five-monster plate, so the test passes with no failure. Then: tap the card, Copy prompt, NEW conversation on Claude Sonnet 5.5, effort high.",
+   "next": "Rows F4 and F7 were fixed in build b3storyh (names take two lines at most; the mock test passes in full). What is left: in the five-monster state the big monster plate covers Log Lump's small plate. Fix that, then hand Tom the play card. Also there: when a hit lands on all five, Log Lump's damage burst is partly hidden behind Pond Grump's small plate.",
    "blocks": [
     "t-b3storyf-play"
    ],
@@ -11789,12 +11793,16 @@
     ],
     "model": "Claude Sonnet 5.5 (row C: the fix is measured and tested in the mock, but how to fit the names has to be worked out; none of the three Fable conditions holds)",
     "effort": "high (asked for by Tom for these batch cards; the fit of the names and the plate's place have no written steps)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/b3story-plan.md (section Fine tune 2, tables F1 to F7; it wins over Exact to the mockup) and tools/b3story_test.py, then card c-b3story-fine1 and Tom's card t-b3storyf-decide in data/board.json: his answer and note come first. Your first push is the commit board: start c-b3story-fine1. If his answer is Change something first, carry out his note in the mock by the smallest change before the rows below, and add what moved to table F1. If his answer is Make the frames in the Art Library first, do the rows below, then add a Claude card c-b3story-frames (Claude Opus 5.5, effort medium: picture prompts) that writes one Art Library entry for each piece of plan tables E4 and F4 and hands Tom one pictures card, and make that pictures card block c-b3story1. The mock is battle-story.html, built from claude/battleux-mock2/src/ by python3 -I claude/battleux-mock2/src/build.py; its painted pieces are cut from Tom's comp claude/battleux-mock2/tom-mockup-2026-11-29.jpg by cut_fine.py as nine-slices with live text (never an outside image tool). Fix by the smallest change, keeping what is not named: (1) row F7, Last row (Masterpiece Portrait Makeover): its name takes three lines beside the Pep coins and the Weak! line, so the row ends at 467 instead of 452; make every move name of every family member in the list fit in two lines (text 13 px, never under 12.5; for example a narrower gap in the price and the Weak! line or slightly smaller coins), dropping no word or picture; (2) row F4, the Vibe 2 banner, ends with that row: check it is within 12 px of the comp; (3) state five at 951 x 648 (plan section F6, weak spot): the full plate of the aimed monster sits above the Combo bar and covers Log Lump's small plate; move it where it covers no small plate, the Combo bar, a card or the list, and write where in plan section F5 (call X12). Then python3 tools/b3story_test.py must pass with no failure (every state at the six sizes), and remove the known_fail flag of b3story_test in tools/night/tests.json. Update the Mock now and Off columns of table F1 for the rows you changed. Remake claude/battleux-mock2/compare-fine.jpg and its copy battle-story/compare-fine.jpg the same way (the comp moved to the Duo: its top 80 px kept, the rest moved up 65 px, beside a screenshot at 951 x 648, state aim_one) and look at it. No changes to the game's own battle screen or rules. Build name b3sfine1; this card's after is t-b3storyf-play. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md, claude/b3story-plan.md (section Fine tune 2, F6 and F8) and tools/b3story_test.py. Rows F4 and F7 are already fixed (build b3storyh). In the mock (claude/battleux-mock2/src/, built by build.py into battle-story.html), in the five-monster state (?st=five) the big monster plate covers the small plate of Log Lump, and when a hit lands on all five (?st=aim_all, tap the gold row) Log Lump's damage burst is partly hidden behind a small plate: fix both so nothing covers a small plate or a burst at any of the six sizes, add those checks to tools/b3story_test.py, run it until it passes, build name b3sfine1, push, and open the play card t-b3storyf-play for Tom. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
      "d": "2026-11-30",
      "t": "Added by b3storyf (plan claude/b3story-plan.md section F7): the rows left over from the fine tune to Tom's 11-29 comp."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Build b3storyh (card c-b3story-hit) closed rows F4 and F7 and removed the known_fail flag. Only the five-monster state is left for this card."
     }
    ]
   },
@@ -11883,7 +11891,7 @@
    "col": "prog",
    "theme": "Battle System",
    "title": "Battle screen mock: damage shows when the hit lands",
-   "next": "In progress: the damage burst and the Pushed back! starburst leave the monster while you choose a move, and pop in when the hit lands.",
+   "next": "Done: the 21 DAMAGE burst and Pushed back! show only when the hit lands. Also fixed from your review list: Basic shows its two Pep coins, names take two lines at most, more room in the note, Vibe names fit, darker row outlines, filled coins on the highlighted row, no \"Needs more Pep\" sentence, Pep pill clear of the card. Nothing for you on this card.",
    "created": "2026-11-30",
    "changed": "2026-11-30",
    "chat": {
@@ -11907,6 +11915,10 @@
     {
      "d": "2026-11-30",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Tom, 11-30 09:28, pasted a review list of eight points on the list of moves (Basic missing its Pep amount, gap at the gold band, tight note, Vibe name overflow, names wrapping, faint row lines, the cannot-afford state, the Pep pill). Seven changed in build b3storyh; the gold band already ran unbroken to the note in the test browser, so it was left as it is."
     }
    ],
    "after": "nothing for Tom: c-b3story-fine1"
