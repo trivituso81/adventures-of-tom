@@ -798,6 +798,12 @@
    "minutes": 2
   },
   {
+   "id": "battle_height_test",
+   "cmd": "python3 -I tools/battle_height_test.py",
+   "group": "g4",
+   "minutes": 1
+  },
+  {
    "id": "heights_test",
    "cmd": "python3 -I tools/heights_test.py",
    "group": "g4",

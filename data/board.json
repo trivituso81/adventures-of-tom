@@ -12225,7 +12225,7 @@
    "blocks": [],
    "created": "2026-11-29",
    "changed": "2026-11-29",
-   "next": "Set Grace and Rose's battle size so they stand at their real heights next to Tom (Grace about 101 px, Rose about 81 px).",
+   "next": "Shipped as build kidsize1: Grace 102 px and Rose 82 px next to Tom 144 px in battle (real heights). Waits on Tom card t-kidsizeplay.",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukH6P1oeJBqppvWwyJ6",
     "opening": "\"In battle, why does Grace look so much larger than Rose?\""
@@ -12238,6 +12238,10 @@
     {
      "d": "2026-11-29",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Built kidsize1: BATTLE_SIZE grace 1.108, rose .961 from the idle videos against Tom's; new tools/battle_height_test.py in smoke."
     }
    ],
    "prompt": {
@@ -12248,7 +12252,8 @@
     "model": "Claude Sonnet 5.5 (row B: written steps, a test catches mistakes)",
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and card c-kidsize in data/board.json. Set BATTLE_SIZE.grace and BATTLE_SIZE.rose in data/battle-size.js so each idle video's standing figure is drawn at real height (data/heights.json) against Tom's idle video, check with tools/battle_height_test.py, smoke, push as kidsize1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "after": "t-kidsizeplay"
   },
   {
    "id": "t-svc-voice-gen",
@@ -12272,6 +12277,29 @@
    "blocks": [],
    "created": "2026-11-29",
    "changed": "2026-11-29"
+  },
+  {
+   "id": "t-kidsizeplay",
+   "title": "Look at Grace and Rose's new size in battle",
+   "theme": "Characters",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "fyi": true,
+   "jump": {
+    "fight": "new",
+    "i": 0
+   },
+   "next": "Open the game, press RELOAD on the title screen, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. Look at Grace and Rose next to Tom: Grace should reach about his chest, Rose about his belt. If their faces now read too small, tap Something is wrong and say which one.",
+   "blocks": [],
+   "created": "2026-11-29",
+   "changed": "2026-11-29",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Added by c-kidsize (build kidsize1)."
+    }
+   ]
   }
  ],
  "sessions": [

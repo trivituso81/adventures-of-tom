@@ -1,3 +1,11 @@
+## kidsize1 (2026-11-29): Grace and Rose stand at their real heights in battle
+
+Card c-kidsize. Tom (11-29 20:35): "In battle, why does Grace look so much larger than Rose?"; (20:56) "Fix it". Cause: the battle sizes of the two girls were set by hand on 11-01 and 11-06 ("so the kids read as bigger next to Tom"), before the real heights rule, and the battle videos are drawn at those sizes.
+- `data/battle-size.js`: Grace 1.4 to 1.108, Rose 1.14 to .961, measured on the standing figure of each idle video against Tom's (Tom 99 rows x 1.43 = 142 px for 71 in).
+- Measured in NEW 1 at 430 x 932: Grace 129 to 102 px (90% to 71% of Tom, real 70%), Rose 97 to 82 px (67% to 57%, real 56%). Tom 144 and Deedee 134 unchanged. Battle 2's painted Grace and Rose shrink by the same factor.
+- New `tools/battle_height_test.py` (run by smoke): every B3_VIDEO_ONLY member's idle video is drawn within 3% of real height next to Tom.
+- Replaces Tom's 11-06 setting "Rose is 75% of Grace" (now 80%, their real ratio). Not seen on the phone yet.
+
 ## animux-plan (2026-11-29): a design, nothing built: edit a clip yourself in the Battle Guide, and a clearer animation screen for the Duo held sideways
 
 Card c-animux-plan. Tom (11-29 19:53): "Design a feature in the animation area where I can do this all myself. Also refactor the current UI and UX for iPhone Duo landscape as right now it's cluttered and hard to use and navigate and the preview animation is hard to see". Plan `claude/animux-plan.md`, drawings `claude/animux-mock/` (three screens at 951 x 648, and today's screen). Measured today at that size: the preview is 489 x 274 (22 percent of the screen), the right pane is one 6,156 px scroll of 12 sections, 82 buttons. Design: one stage (623 x 350) with a Whole move / Body only switch, one timeline, a rail that shows one section at a time, Watch full screen; Edit clip trims, splits into parts, speeds a part, holds a pose and saves a new free take without touching the original. Board: Tom's decide card t-animux-decide, build cards c-animux1 and c-animux2 (Sonnet 5.5 high). Docs and board only; no page or game file changed; the full game test was skipped under the Battle Guide rule.
