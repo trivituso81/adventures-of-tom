@@ -2558,43 +2558,6 @@
    "done": "2026-11-21"
   },
   {
-   "id": "c-pairmove1",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "tag": "pairmove1",
-   "title": "Giddyup, Tata!: one video of Rose riding Tom's shoulders",
-   "next": "Shipped in pairmove1.",
-   "blocks": [],
-   "after": "t-pairmove1-gen",
-   "created": "2026-11-21",
-   "changed": "2026-11-21",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukEJKXVspWj8C79SgbR",
-    "opening": "Tom: what makes it giddy up Tata?"
-   },
-   "history": [
-    {
-     "d": "2026-11-21",
-     "t": "Tom (20:02): \"But what makes it giddy up Tata? These moves need to be fun. Are we making them too short?\" Tom (20:07): \"I'm gonna leave it to you to figure out that solution, but it feels like if we're gonna keep the move is this, it needs to be something where she jumps on the shoulders and then jumps off and says giddy up or something like that... the more the advanced move is that more acceptable is for to take longer\""
-    },
-    {
-     "d": "2026-11-21",
-     "t": "Shipped as pairmove1: two-person battle videos; Rose's Giddyup will ride Tom's shoulders"
-    }
-   ],
-   "prompt": {
-    "what": "Two-person battle videos, first one for Giddyup.",
-    "before": [
-     "Nothing."
-    ],
-    "model": "Claude Opus 5.5",
-    "effort": "medium",
-    "text": "Done in the session that made this card."
-   },
-   "done": "2026-11-21"
-  },
-  {
    "id": "t-pairmove1-gen",
    "lane": "tom",
    "col": "done",
@@ -3381,140 +3344,6 @@
    }
   },
   {
-   "id": "c-fix-pairmove1-gen",
-   "tag": "fix-pairmove1-gen",
-   "lane": "claude",
-   "col": "done",
-   "fix": true,
-   "theme": "Battle Animations",
-   "title": "Fix: Make Rose's Giddyup with Tom in it",
-   "next": "You reported a problem on Make Rose's Giddyup with Tom in it. Copy the prompt into a new conversation in the Project on Opus 5.5, effort medium. Latest: Says nothing to make migrant lei",
-   "blocks": [
-    "t-pairmove1-gen"
-   ],
-   "created": "2026-11-21",
-   "changed": "2026-11-21",
-   "reports": [
-    {
-     "at": "2026-11-22T04:31:47.204Z",
-     "card": "t-pairmove1-gen",
-     "title": "Make Rose's Giddyup with Tom in it",
-     "ask": "animations",
-     "words": "Says nothing to make migrant lei",
-     "shot": "",
-     "asked": "Tap Generate all 1 video (two taps). Rose hops onto Tom's shoulders, rides with a fist up like shouting giddyup, then springs off and lands in front of him. In a fight it plays at Tom's spot while Rose is hidden; if Tom is knocked out or not in the party, her solo jump plays. The Action checks it, tries again by itself if it misses, and puts it in the game; a watch card comes when it passes. At most $3.20."
-    }
-   ],
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFVkPGSFytGMTWkkwc",
-    "opening": "pasted by Tom from the board"
-   },
-   "history": [
-    {
-     "d": "2026-11-21",
-     "t": "Made by Something is wrong on t-pairmove1-gen.",
-     "at": "2026-11-22T04:31:48.393Z"
-    },
-    {
-     "d": "2026-11-21",
-     "t": "Tom reported on t-pairmove1-gen: Says nothing to make migrant lei",
-     "at": "2026-11-22T04:31:48.393Z"
-    },
-    {
-     "d": "2026-11-21",
-     "t": "Tom copied the prompt to paste it into a new conversation.",
-     "at": "2026-11-22T04:37:26.446Z"
-    },
-    {
-     "d": "2026-11-21",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Reproduced (the page before the fix shows \"Nothing to make right now.\" when the card arrives after the page opened) and fixed in board.html; new test tools/board_wanstale_test.py. No pencil report filed since 04:31:47Z. Shipped as fix-pairmove1-gen."
-    },
-    {
-     "d": "2026-11-21",
-     "t": "Shipped as fix-pairmove1-gen: the board's video button no longer says Nothing to make for a card added after the page opened"
-    }
-   ],
-   "prompt": {
-    "what": "Fixes the problems you reported on Make Rose's Giddyup with Tom in it.",
-    "before": [
-     "Nothing to do first. Your words and screenshot are on the card."
-    ],
-    "model": "Claude Opus 5.5 (row D: animations are judged by taste)",
-    "effort": "medium (fixing what you named, starting from what is there)",
-    "text": "Read CLAUDE.md. You can read only the repo: there is no claude/ folder, so do not look for the Project docs. Read cards c-fix-pairmove1-gen and t-pairmove1-gen in data/board.json, history included. Your first push is the commit board: start c-fix-pairmove1-gen.\n\nTom tested and found problems:\n1. Card t-pairmove1-gen (Make Rose's Giddyup with Tom in it, ask animations). He was asked: Tap Generate all 1 video (two taps). Rose hops onto Tom's shoulders, rides with a fist up like shouting giddyup, then springs off and lands in front of him. In a fight it plays at Tom's spot while Rose is hidden; if Tom is knocked out or not in the party, her solo jump plays. The Action checks it, tries again by itself if it misses, and puts it in the game; a watch card comes when it passes. At most $3.20. He wrote: Says nothing to make migrant lei\n\nAlso run python3 tools/reports.py list (docs/REPORTS.md): an in-game pencil report filed since 2026-11-22T04:31:47.204Z about the same thing belongs to this fix. Fix it here and mark it with python3 tools/reports.py done and its id.\n\nFor each problem: reproduce it, fix it, test, and look at the frames in portrait and landscape. A problem you cannot fix without Tom: write why, and the one thing needed, as a history line on his card. Before you push, rewrite the next step of card t-pairmove1-gen to say exactly what to look at again (shipping moves it back to Tom), keep after set to t-pairmove1-gen, and give the build fix-pairmove1-gen a docs/CHANGES.md heading; the entry quotes his words. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "after": "t-pairmove1-gen",
-   "done": "2026-11-21"
-  },
-  {
-   "id": "c-movefun-fix",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "tag": "movefun2",
-   "title": "Remake the flat move videos Tom picked",
-   "next": "Waits on your card Which flat moves to remake, then starts by itself. It writes the new prompt for each move you picked (one sentence changed each) and starts their videos; the Action checks, retries and puts the passes in the game.",
-   "blocks": [],
-   "after": "t-movefun-gen",
-   "created": "2026-11-21",
-   "changed": "2026-11-21",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukDYivdPsYXjec2AAAJ",
-    "opening": "started by START"
-   },
-   "auto": true,
-   "prompt": {
-    "what": "Applies the fixes Tom picked on t-movefun-pick and starts their videos.",
-    "before": [
-     "Answer the card Which flat moves to remake. This card then starts by itself; if it does not, open a NEW conversation, choose Claude Sonnet 5.5 and set effort to medium, then paste the prompt."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: three prompt edits fully written out in claude/move-fun-review.md, plus job entries copied from existing ones)",
-    "effort": "medium (every sentence to change is written word for word in the review)",
-    "text": "Read CLAUDE.md (sections wanauto1, Fix a miss with the smallest change, Image and video prompts), claude/move-fun-review.md, claude/video-battle-plan.md 4.14, then cards t-movefun-pick (Tom's answer and note come first) and c-movefun-fix in data/board.json. Your first push is the commit board: start c-movefun-fix. If Tom answered Not now: write a history line, close this card with the CHANGES heading ## movefun2 saying nothing was remade, and push. Otherwise, for each move he picked: write the next prompt file in tools/art-library/prompts/ as the current one with only the sentence the review names changed (wan-tom-blockade-v3.txt, wan-grace-cubepop-v4.txt, wan-deedee-wetfloor-v6.txt), point its job in tools/art-library/wangen-jobs.json at it, raise rev by one, set auto_from to now, add a why line (the one change and what was kept), and give tom-blockade and grace-cubepop bake and wire settings copied from the header of their current clip file in data/clips/ (tom-blockade.js, grace-cubepop.js); Cube Pop and Wet-Floor bake at speed 1.25. Run python3 tools/art-library/wanbulk_test.py, wangen_test.py and python3 tools/board_wan_test.py. Add one Tom animations card t-movefun-gen (fyi true, wan {jobs: the picked jobs, cap 9.6}) and start the run the wanauto1 way (wgen.want on it, last commit subject board: wan generate t-movefun-gen); never run wangen.py yourself. Write the CHANGES heading ## movefun2 and push. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "history": [
-    {
-     "d": "2026-11-21",
-     "t": "Added by movefun1. Blocked by t-movefun-pick."
-    },
-    {
-     "d": "2026-11-21",
-     "t": "Unblocked: Which flat moves to remake is done."
-    },
-    {
-     "d": "2026-11-21",
-     "t": "Answer from \"Which flat moves to remake\": Fix all of them"
-    },
-    {
-     "d": "2026-11-21",
-     "t": "Auto-start: Tom answered, so this card starts by itself."
-    },
-    {
-     "d": "2026-11-21",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Session started. Tom chose Fix all of them on t-movefun-pick.",
-     "at": "2026-11-22T04:55:59Z"
-    },
-    {
-     "d": "2026-11-21",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-21",
-     "t": "Shipped as movefun2: the three flat family moves get one-sentence fixes and their videos are started"
-    }
-   ],
-   "started_at": "2026-11-22T04:54:10+00:00",
-   "done": "2026-11-21"
-  },
-  {
    "id": "t-movefun-gen",
    "lane": "tom",
    "col": "done",
@@ -3692,92 +3521,6 @@
    ],
    "waiting_on": "claude",
    "done": "2026-11-30"
-  },
-  {
-   "id": "c-fix-pairmove1-gen-2",
-   "tag": "fix-pairmove1-gen-2",
-   "lane": "claude",
-   "col": "done",
-   "fix": true,
-   "theme": "Battle Animations",
-   "title": "Fix: Make Rose's Giddyup with Tom in it",
-   "next": "You reported 2 problems on Make Rose's Giddyup with Tom in it; Remaking three flat moves: Blockade, Cube Pop, Wet-Floor. Copy the prompt into a new conversation in the Project on Opus 5.5, effort medium. Latest: See your message",
-   "blocks": [
-    "t-pairmove1-gen",
-    "t-movefun-gen"
-   ],
-   "created": "2026-11-21",
-   "changed": "2026-11-21",
-   "reports": [
-    {
-     "at": "2026-11-22T06:04:54.215Z",
-     "card": "t-pairmove1-gen",
-     "title": "Make Rose's Giddyup with Tom in it",
-     "ask": "animations",
-     "words": "Hanging",
-     "shot": "",
-     "asked": "Reload the board page, then tap Generate all 1 video (two taps). Rose hops onto Tom's shoulders, rides with a fist up like shouting giddyup, springs off and lands in front of him. The Action checks it, tries again by itself if it misses, and puts it in the game; a watch card comes when it passes. At most $3.20."
-    },
-    {
-     "at": "2026-11-22T06:23:49.599Z",
-     "card": "t-movefun-gen",
-     "title": "Remaking three flat moves: Blockade, Cube Pop, Wet-Floor",
-     "ask": "animations",
-     "words": "See your message",
-     "shot": "",
-     "asked": "Nothing to tap: the run is already started. The Action makes the 3 videos (Tom's Zone One Blockade with the hip bump, Grace's Crunchy Sugar-Cube Pop held by her ear, Deedee's Wet-Floor with the yellow sign), checks them, retries by itself and puts the ones that pass in the game. A watch card comes when they pass. At most $9.60 for all three, about $1.80 if each passes first time."
-    }
-   ],
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukDC1yqbxfJTPwowGvb",
-    "opening": "pasted by Tom from the board"
-   },
-   "history": [
-    {
-     "d": "2026-11-21",
-     "t": "Made by Something is wrong on t-pairmove1-gen.",
-     "at": "2026-11-22T06:04:55.075Z"
-    },
-    {
-     "d": "2026-11-21",
-     "t": "Tom reported on t-pairmove1-gen: Hanging",
-     "at": "2026-11-22T06:04:55.075Z"
-    },
-    {
-     "d": "2026-11-21",
-     "t": "Tom reported on t-movefun-gen: See your message",
-     "at": "2026-11-22T06:23:50.671Z"
-    },
-    {
-     "d": "2026-11-21",
-     "t": "Tom copied the prompt to paste it into a new conversation.",
-     "at": "2026-11-22T06:25:01.966Z"
-    },
-    {
-     "d": "2026-11-21",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Result (fix-pairmove1-gen-2): Hanging = Rose's request of 05:16 UTC was sent as fal ran out of money and never finished; every run picked it up again and waited 20 minutes (run 44992845017 did, 06:20 to 06:40 UTC). A request not finished after an hour is now dropped and a new one sent. See your message = the yellow line said \"see its card\" twice without naming it; and Give it 4 more tries did nothing (run 44993341855: \"already has a result\"). Now the line names the card and what Tom chose, and a more-tries answer goes to an auto-started Claude stop card that raises rev. The last commit starts Rose's run again (t-movefun-gen also asking).",
-     "at": "2026-11-22T07:05:00Z"
-    },
-    {
-     "d": "2026-11-21",
-     "t": "Shipped as fix-pairmove1-gen-2: a dead video request no longer hangs Rose's Giddyup, Give it 4 more tries now makes a new try, and video cards say plainly what happened"
-    }
-   ],
-   "prompt": {
-    "what": "Fixes the problems you reported on Make Rose's Giddyup with Tom in it.",
-    "before": [
-     "Nothing to do first. Your words and screenshot are on the card."
-    ],
-    "model": "Claude Opus 5.5 (row D: animations are judged by taste)",
-    "effort": "medium (fixing what you named, starting from what is there)",
-    "text": "Read CLAUDE.md. You can read only the repo: there is no claude/ folder, so do not look for the Project docs. Read cards c-fix-pairmove1-gen-2 and t-pairmove1-gen, t-movefun-gen in data/board.json, history included. Your first push is the commit board: start c-fix-pairmove1-gen-2.\n\nTom tested and found problems:\n1. Card t-pairmove1-gen (Make Rose's Giddyup with Tom in it, ask animations). He was asked: Reload the board page, then tap Generate all 1 video (two taps). Rose hops onto Tom's shoulders, rides with a fist up like shouting giddyup, springs off and lands in front of him. The Action checks it, tries again by itself if it misses, and puts it in the game; a watch card comes when it passes. At most $3.20. He wrote: Hanging\n2. Card t-movefun-gen (Remaking three flat moves: Blockade, Cube Pop, Wet-Floor, ask animations). He was asked: Nothing to tap: the run is already started. The Action makes the 3 videos (Tom's Zone One Blockade with the hip bump, Grace's Crunchy Sugar-Cube Pop held by her ear, Deedee's Wet-Floor with the yellow sign), checks them, retries by itself and puts the ones that pass in the game. A watch card comes when they pass. At most $9.60 for all three, about $1.80 if each passes first time. He wrote: See your message\n\nAlso run python3 tools/reports.py list (docs/REPORTS.md): an in-game pencil report filed since 2026-11-22T06:04:54.215Z about the same thing belongs to this fix. Fix it here and mark it with python3 tools/reports.py done and its id.\n\nFor each problem: reproduce it, fix it, test, and look at the frames in portrait and landscape. A problem you cannot fix without Tom: write why, and the one thing needed, as a history line on his card. Before you push, rewrite the next step of card t-pairmove1-gen, t-movefun-gen to say exactly what to look at again (shipping moves it back to Tom), keep after set to t-pairmove1-gen, and give the build fix-pairmove1-gen-2 a docs/CHANGES.md heading; the entry quotes his words. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "after": "t-pairmove1-gen",
-   "done": "2026-11-21"
   },
   {
    "id": "c-fix-menu4play",
@@ -4161,237 +3904,6 @@
    "auto": true,
    "started_at": "2026-11-22T14:36:45+00:00",
    "done": "2026-11-22"
-  },
-  {
-   "id": "t-movestage-lab",
-   "lane": "tom",
-   "col": "done",
-   "theme": "Battle Animations",
-   "ask": "animations",
-   "fyi": true,
-   "title": "Judge Tom's eight moves in the Move Lab",
-   "next": "Nothing to tap yet. The wan-gen Action is making the 12 stage pictures, 8 object videos and 6 body videos for Tom's eight moves (about $6, inside the auto limits); the Claude build then adds the stage engine and the Move Lab. When this card says it is ready, open ADMIN > BATTLE LAB > NEW BATTLE > MOVE LAB: TOM, watch each of the eight moves in a real fight, and tap Keep, Tweak or Replace on each. There is no separate watch card for these videos: the Lab is the only review.",
-   "wan": {
-    "jobs": [
-     "stage-tom-bluebang",
-     "stage-tom-glare",
-     "stage-tom-carryon",
-     "stage-tom-suitedoor",
-     "stage-tom-porsche",
-     "stage-tom-controller",
-     "stage-tom-wingedshell",
-     "stage-tom-runwaylights",
-     "stage-tom-jetwash",
-     "stage-tom-fireball",
-     "stage-tom-starbeam",
-     "stage-tom-meteor",
-     "stage-tom-bluebang-vid",
-     "stage-tom-glare-vid",
-     "stage-tom-wingedshell-vid",
-     "stage-tom-runwaylights-vid",
-     "stage-tom-jetwash-vid",
-     "stage-tom-fireball-vid",
-     "stage-tom-starbeam-vid",
-     "stage-tom-meteor-vid",
-     "tom-suitedoor",
-     "tom-porsche",
-     "tom-cartridge",
-     "tom-controller",
-     "tom-shell",
-     "tom-konami"
-    ],
-    "cap": 12,
-    "watch": false,
-    "watch_note": "Tom judges them in the Move Lab (ADMIN > BATTLE LAB > NEW BATTLE > MOVE LAB: TOM)."
-   },
-   "wgen": {
-    "want": false,
-    "at": "2026-11-23T00:20:00Z",
-    "n": 1,
-    "est": 0.15,
-    "auto": true,
-    "run": {
-     "state": "done",
-     "at": "2026-11-23T00:36:45Z",
-     "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/45089583637",
-     "n": 26,
-     "merged": [],
-     "passed_not_baked": [],
-     "retried": [
-      "tom-controller"
-     ],
-     "stopped": [
-      {
-       "what": "tom-controller",
-       "why": "failed twice: p1",
-       "card": "c-wanstop-tom-controller-r2"
-      }
-     ],
-     "waiting": [],
-     "capped": [],
-     "unchecked": [],
-     "errors": [],
-     "already": [
-      "stage-tom-bluebang",
-      "stage-tom-glare",
-      "stage-tom-carryon",
-      "stage-tom-suitedoor",
-      "stage-tom-porsche",
-      "stage-tom-controller",
-      "stage-tom-wingedshell",
-      "stage-tom-runwaylights",
-      "stage-tom-jetwash",
-      "stage-tom-fireball",
-      "stage-tom-starbeam",
-      "stage-tom-meteor",
-      "tom-suitedoor",
-      "tom-porsche",
-      "tom-cartridge",
-      "tom-shell",
-      "tom-konami",
-      "stage-tom-bluebang-vid",
-      "stage-tom-glare-vid",
-      "stage-tom-wingedshell-vid",
-      "stage-tom-runwaylights-vid",
-      "stage-tom-jetwash-vid",
-      "stage-tom-fireball-vid",
-      "stage-tom-starbeam-vid",
-      "stage-tom-meteor-vid"
-     ],
-     "gaveup": [],
-     "bake_failed": {},
-     "spent": 0,
-     "build": null,
-     "watch": "",
-     "revs": {
-      "stage-tom-bluebang": 1,
-      "stage-tom-glare": 1,
-      "stage-tom-carryon": 1,
-      "stage-tom-suitedoor": 1,
-      "stage-tom-porsche": 1,
-      "stage-tom-controller": 1,
-      "stage-tom-wingedshell": 1,
-      "stage-tom-runwaylights": 1,
-      "stage-tom-jetwash": 1,
-      "stage-tom-fireball": 1,
-      "stage-tom-starbeam": 1,
-      "stage-tom-meteor": 1,
-      "tom-suitedoor": 1,
-      "tom-porsche": 1,
-      "tom-cartridge": 1,
-      "tom-controller": 2,
-      "tom-shell": 1,
-      "tom-konami": 1,
-      "stage-tom-bluebang-vid": 2,
-      "stage-tom-glare-vid": 2,
-      "stage-tom-wingedshell-vid": 1,
-      "stage-tom-runwaylights-vid": 1,
-      "stage-tom-jetwash-vid": 2,
-      "stage-tom-fireball-vid": 1,
-      "stage-tom-starbeam-vid": 2,
-      "stage-tom-meteor-vid": 1
-     }
-    }
-   },
-   "blocks": [],
-   "created": "2026-11-22",
-   "changed": "2026-11-23",
-   "build": "movestage2",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukHG6QtbCtw8Kjp1tPx",
-    "opening": "added by c-movestage-build"
-   },
-   "history": [
-    {
-     "d": "2026-11-22",
-     "t": "Added by c-movestage-build (movestage2a). Tom (2026-11-22): his only review of the eight staged moves is the Move Lab. Started the wan-gen run for every stage asset and body video (wanauto1 route: no tap needed). (ask animations while the run makes the videos; it becomes a play card with a jump when the Lab ships.)"
-    },
-    {
-     "d": "2026-11-22",
-     "t": "wan-gen bulk run 45061033537: 0 made; waiting on a picture that did not pass, nothing sent: stage-tom-bluebang-vid, stage-tom-glare-vid, stage-tom-wingedshell-vid, stage-tom-runwaylights-vid, stage-tom-jetwash-vid, stage-tom-fireball-vid, stage-tom-starbeam-vid, stage-tom-meteor-vid; waiting for the next tap (spending limit): stage-tom-bluebang, stage-tom-glare, stage-tom-carryon, stage-tom-suitedoor, stage-tom-porsche, stage-tom-controller, stage-tom-wingedshell, stage-tom-runwaylights, stage-tom-jetwash, stage-tom-fireball, stage-tom-starbeam, stage-tom-meteor, tom-suitedoor, tom-porsche, tom-cartridge, tom-controller, tom-shell, tom-konami."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Unblocked: nothing was left for it to wait on."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Tom approved generating 26 videos (about $6.00).",
-     "at": "2026-11-22T20:35:08.909Z"
-    },
-    {
-     "d": "2026-11-22",
-     "t": "wan-gen bulk run 45067267315: 0 made; waiting on a picture that did not pass, nothing sent: stage-tom-bluebang-vid, stage-tom-glare-vid, stage-tom-wingedshell-vid, stage-tom-runwaylights-vid, stage-tom-jetwash-vid, stage-tom-fireball-vid, stage-tom-starbeam-vid, stage-tom-meteor-vid; waiting for the next tap (spending limit): stage-tom-bluebang, stage-tom-glare, stage-tom-carryon, stage-tom-suitedoor, stage-tom-porsche, stage-tom-controller, stage-tom-wingedshell, stage-tom-runwaylights, stage-tom-jetwash, stage-tom-fireball, stage-tom-starbeam, stage-tom-meteor, tom-suitedoor, tom-porsche, tom-cartridge, tom-controller, tom-shell, tom-konami."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Tom approved generating 26 videos (about $6.00).",
-     "at": "2026-11-22T20:40:03.527Z"
-    },
-    {
-     "d": "2026-11-22",
-     "t": "wan-gen bulk run 45067718217: 0 made; waiting on a picture that did not pass, nothing sent: stage-tom-bluebang-vid, stage-tom-glare-vid, stage-tom-wingedshell-vid, stage-tom-runwaylights-vid, stage-tom-jetwash-vid, stage-tom-fireball-vid, stage-tom-starbeam-vid, stage-tom-meteor-vid; waiting for the next tap (spending limit): stage-tom-bluebang, stage-tom-glare, stage-tom-carryon, stage-tom-suitedoor, stage-tom-porsche, stage-tom-controller, stage-tom-wingedshell, stage-tom-runwaylights, stage-tom-jetwash, stage-tom-fireball, stage-tom-starbeam, stage-tom-meteor, tom-suitedoor, tom-porsche, tom-cartridge, tom-controller, tom-shell, tom-konami."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Tom (13:0x): the $15 a day video limit was used up ($20.14 today), so all 18 jobs waited. \"remove this - i will manage the limit myself with my balance\". Build wannoday1 sets the daily limit to none; the per animation limit ($3.20, 4 videos) and this card's $12 run cap stay.",
-     "at": "2026-11-22T21:09:59.000Z"
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Run started again by the build session (the daily video limit was removed by Tom, wannoday1; the first two taps were stopped by it and spent nothing)."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "wan-gen run 45071628174: stage-tom-bluebang, stage-tom-glare, stage-tom-carryon, stage-tom-porsche, stage-tom-controller, stage-tom-wingedshell, stage-tom-runwaylights, stage-tom-jetwash, stage-tom-fireball, stage-tom-starbeam, stage-tom-meteor, tom-shell, stage-tom-wingedshell-vid, stage-tom-runwaylights-vid, stage-tom-fireball-vid, stage-tom-meteor-vid passed and are in the game (build wanbulk-tmovestagelab-45071628174). No watch card: Tom judges them in the Move Lab (ADMIN > BATTLE LAB > NEW BATTLE > MOVE LAB: TOM)."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "wan-gen bulk run 45071628174: 26 made (16 passed and in the game, build wanbulk-tmovestagelab-45071628174, 10 stopped)."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "wanstop session: tom-porsche (attempt 2, pad 0.8) accepted by eye and baked into the game (build wanstop-tom-porsche-r1); judge it in the Move Lab."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "tom-suitedoor accepted by eye after the bulk run stopped it (vision check p1 missed a move that is there): baked and wired to suite_door_slide (build wanstop-tom-suitedoor-r1). Judge it in the Move Lab."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Tom: something is wrong: stuck for 2 hours Sent to Claude as card c-fix-movefun-gen; this card waits on it and comes back to you when the fix ships.",
-     "at": "2026-11-22T22:07:55.854Z"
-    },
-    {
-     "d": "2026-11-22",
-     "t": "wan-gen run 45075789998: stage-tom-starbeam-vid passed and are in the game (build wanbulk-tmovestagelab-45075789998). No watch card: Tom judges them in the Move Lab (ADMIN > BATTLE LAB > NEW BATTLE > MOVE LAB: TOM)."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "wan-gen bulk run 45075789998: 3 made (1 passed and in the game, build wanbulk-tmovestagelab-45075789998, 2 stopped); already made, nothing sent: stage-tom-bluebang, stage-tom-glare, stage-tom-carryon, stage-tom-suitedoor, stage-tom-porsche, stage-tom-controller, stage-tom-wingedshell, stage-tom-runwaylights, stage-tom-jetwash, stage-tom-fireball, stage-tom-starbeam, stage-tom-meteor, tom-suitedoor, tom-porsche, tom-cartridge, tom-shell, tom-konami, stage-tom-glare-vid, stage-tom-wingedshell-vid, stage-tom-runwaylights-vid, stage-tom-jetwash-vid, stage-tom-fireball-vid, stage-tom-meteor-vid."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "wan-gen bulk run 45085906740: 0 made; already made, nothing sent: stage-tom-bluebang, stage-tom-glare, stage-tom-carryon, stage-tom-suitedoor, stage-tom-porsche, stage-tom-controller, stage-tom-wingedshell, stage-tom-runwaylights, stage-tom-jetwash, stage-tom-fireball, stage-tom-starbeam, stage-tom-meteor, tom-suitedoor, tom-porsche, tom-cartridge, tom-controller, tom-shell, tom-konami, stage-tom-bluebang-vid, stage-tom-glare-vid, stage-tom-wingedshell-vid, stage-tom-runwaylights-vid, stage-tom-jetwash-vid, stage-tom-fireball-vid, stage-tom-starbeam-vid, stage-tom-meteor-vid."
-    },
-    {
-     "d": "2026-11-23",
-     "t": "wan-gen bulk run 45086310646: 1 made (0 passed, 1 stopped); already made, nothing sent: stage-tom-bluebang, stage-tom-glare, stage-tom-carryon, stage-tom-suitedoor, stage-tom-porsche, stage-tom-controller, stage-tom-wingedshell, stage-tom-runwaylights, stage-tom-jetwash, stage-tom-fireball, stage-tom-starbeam, stage-tom-meteor, tom-suitedoor, tom-porsche, tom-cartridge, tom-controller, tom-shell, tom-konami, stage-tom-bluebang-vid, stage-tom-glare-vid, stage-tom-wingedshell-vid, stage-tom-runwaylights-vid, stage-tom-fireball-vid, stage-tom-starbeam-vid, stage-tom-meteor-vid."
-    },
-    {
-     "d": "2026-11-23",
-     "t": "wan-gen bulk run 45087298919: 1 made (0 passed, 1 stopped); already made, nothing sent: stage-tom-bluebang, stage-tom-glare, stage-tom-carryon, stage-tom-suitedoor, stage-tom-porsche, stage-tom-controller, stage-tom-wingedshell, stage-tom-runwaylights, stage-tom-jetwash, stage-tom-fireball, stage-tom-starbeam, stage-tom-meteor, tom-suitedoor, tom-porsche, tom-cartridge, tom-controller, tom-shell, tom-konami, stage-tom-bluebang-vid, stage-tom-wingedshell-vid, stage-tom-runwaylights-vid, stage-tom-jetwash-vid, stage-tom-fireball-vid, stage-tom-starbeam-vid, stage-tom-meteor-vid."
-    },
-    {
-     "d": "2026-11-23",
-     "t": "wan-gen bulk run 45089583637: 0 made; already made, nothing sent: stage-tom-bluebang, stage-tom-glare, stage-tom-carryon, stage-tom-suitedoor, stage-tom-porsche, stage-tom-controller, stage-tom-wingedshell, stage-tom-runwaylights, stage-tom-jetwash, stage-tom-fireball, stage-tom-starbeam, stage-tom-meteor, tom-suitedoor, tom-porsche, tom-cartridge, tom-shell, tom-konami, stage-tom-bluebang-vid, stage-tom-glare-vid, stage-tom-wingedshell-vid, stage-tom-runwaylights-vid, stage-tom-jetwash-vid, stage-tom-fireball-vid, stage-tom-starbeam-vid, stage-tom-meteor-vid; you asked for more tries, so a Claude session changes one thing and starts the next try: tom-controller."
-    },
-    {
-     "d": "2026-11-23",
-     "t": "Retired by movestage2: t-movestage-judge is the one review of the Move Lab."
-    }
-   ],
-   "done": "2026-11-23"
   },
   {
    "id": "c-b3s22ch12",
@@ -12179,7 +11691,7 @@
    "url": "https://claude.ai/code/session_01RXeukGaoHL6qyPgCKh9coe",
    "title": "Faster publish: leave unused folders off the site",
    "first": "2026-11-30T09:21:21-08:00",
-   "last": "2026-11-30T14:16:43-08:00",
+   "last": "2026-11-30T14:18:31-08:00",
    "tags": [
     "shipfast1",
     "shipfast2",
@@ -12189,7 +11701,9 @@
     "c-shipfast1",
     "c-shipfast2",
     "c-bgtest-fixtures",
-    "c-fix-movefun-gen"
+    "c-fix-movefun-gen",
+    "t-movefun-gen",
+    "t-pairmove1-gen"
    ]
   },
   {
@@ -19780,8 +19294,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "4533a427ff4b34b63fa4b36ec5a5b2cbe2c65396",
- "synced_at": "2026-11-30T22:17:41+00:00",
+ "synced": "7c8465a9bdfe573bbd8eda3703ccdbb30b7a663f",
+ "synced_at": "2026-11-30T22:19:18+00:00",
  "routines": [
   {
    "id": "sonnet-medium",

@@ -7922,6 +7922,36 @@
    ]
   },
   {
+   "id": "c-fix-pairmove1-gen",
+   "title": "Fix: Make Rose's Giddyup with Tom in it",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "fix-pairmove1-gen",
+   "done": "2026-11-21",
+   "history": [
+    {
+     "d": "2026-11-21",
+     "t": "Shipped as fix-pairmove1-gen: the board's video button no longer says Nothing to make for a card added after the page opened"
+    }
+   ]
+  },
+  {
+   "id": "c-fix-pairmove1-gen-2",
+   "title": "Fix: Make Rose's Giddyup with Tom in it",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "fix-pairmove1-gen-2",
+   "done": "2026-11-21",
+   "history": [
+    {
+     "d": "2026-11-21",
+     "t": "Shipped as fix-pairmove1-gen-2: a dead video request no longer hangs Rose's Giddyup, Give it 4 more tries now makes a new try, and video cards say plainly what happened"
+    }
+   ]
+  },
+  {
    "id": "c-fix-qa-bug03-look",
    "title": "Fix: Look for people on roofs in the Square and the Row",
    "theme": "Areas",
@@ -8237,6 +8267,21 @@
    ]
   },
   {
+   "id": "c-movefun-fix",
+   "title": "Remake the flat move videos Tom picked",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "movefun2",
+   "done": "2026-11-21",
+   "history": [
+    {
+     "d": "2026-11-21",
+     "t": "Shipped as movefun2: the three flat family moves get one-sentence fixes and their videos are started"
+    }
+   ]
+  },
+  {
    "id": "c-nightclean",
    "title": "Nightly cleanup: files, notes and the working agreement",
    "theme": "Project Ops",
@@ -8293,6 +8338,21 @@
     {
      "d": "2026-11-21",
      "t": "Built and pushed (build nighttests). First real run 44942942208: 197 of 210 rows ran in 306 measured minutes; g3 crashed on a folder (fixed), g1 with b3_test hit the 4 hour limit (b3_test moved to its own estimate of 70 minutes and the groups rebalanced). 79 rows fail on main today, saved as the baseline: a fix card is made only for a test that passed the night before. Build nighttestsb pushes the fix; the next night run is the second real run."
+    }
+   ]
+  },
+  {
+   "id": "c-pairmove1",
+   "title": "Giddyup, Tata!: one video of Rose riding Tom's shoulders",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "pairmove1",
+   "done": "2026-11-21",
+   "history": [
+    {
+     "d": "2026-11-21",
+     "t": "Shipped as pairmove1: two-person battle videos; Rose's Giddyup will ride Tom's shoulders"
     }
    ]
   },
@@ -11316,6 +11376,20 @@
     {
      "d": "2026-11-23",
      "t": "Not needed: animations are awful"
+    }
+   ]
+  },
+  {
+   "id": "t-movestage-lab",
+   "title": "Judge Tom's eight moves in the Move Lab",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-23",
+   "history": [
+    {
+     "d": "2026-11-23",
+     "t": "Retired by movestage2: t-movestage-judge is the one review of the Move Lab."
     }
    ]
   },
