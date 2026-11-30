@@ -12150,6 +12150,29 @@
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30"
+  },
+  {
+   "id": "b-board-candypick",
+   "tag": "board-candypick",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-11-30",
+   "theme": "Game Shell",
+   "title": "Tom picked Set C (Mom Said One) for Rose's Candy Crusher; nothing in the game changed",
+   "next": "Done: Tom picked Set C (Mom Said One) for Rose's Candy Crusher; nothing in the game changed",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukEnZtn9D7dTE1TGSNX",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as board-candypick. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30"
   }
  ],
  "sessions": [
@@ -12157,16 +12180,18 @@
    "url": "https://claude.ai/code/session_01RXeukEnZtn9D7dTE1TGSNX",
    "title": "Three proposals: Rose's Sugar Rush becomes Candy Crusher",
    "first": "2026-11-30T15:15:27-08:00",
-   "last": "2026-11-30T15:33:21-08:00",
+   "last": "2026-11-30T15:40:45-08:00",
    "tags": [
     "candycrusher-plan",
     "board-candyfavs",
-    "board-candyfit"
+    "board-candyfit",
+    "board-candypick"
    ],
    "cards": [
     "c-candy-plan",
     "b-board-candyfavs",
-    "b-board-candyfit"
+    "b-board-candyfit",
+    "b-board-candypick"
    ]
   },
   {
@@ -19799,8 +19824,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "8ab7d3bb07844b07ab1001863bc73005ab0eb5c4",
- "synced_at": "2026-11-30T23:34:15+00:00",
+ "synced": "e26cbcbfcceceb557473c0f57c3a5b08fffe5e2d",
+ "synced_at": "2026-11-30T23:41:33+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
