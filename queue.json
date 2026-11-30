@@ -7599,8 +7599,8 @@
    "note": "",
    "cap": 1,
    "at": "2026-11-30T07:32:59Z",
-   "state": "checking",
-   "since": "2026-11-30T07:35:20Z",
+   "state": "done",
+   "since": "2026-11-30T07:36:07Z",
    "run": 46374581899,
    "fal": {
     "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -7613,7 +7613,31 @@
    "cost": 0.5,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/body-tom-ko/t2.js",
+    "img": "takes/body-tom-ko/t2.webp",
+    "frames": 72,
+    "kb": 1274,
+    "words": "0 to 142 step 2, 1.5x",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "ko_forward: ends 0% of the height in front of where it stood (falls forward, should fall backwards)",
+      "vision k_dizzy: Face shows normal expressions and blinking, no dizzy or woozy effects.; Face shows no dizziness, swirls, or crossed eyes before falling.",
+      "vision k_back: Figure sits then lies on side, does not fall backwards onto its back.; Figure sits then lies on side, not falling backwards onto its back."
+     ],
+     "faults": [
+      "k_back",
+      "k_dizzy",
+      "ko_forward"
+     ],
+     "vision_ran": true,
+     "spent": 0.0075,
+     "error": null,
+     "words": "The clip gate flags this take: ko_forward: ends 0% of the height in front of where it stood (falls forward, should fall backwards); vision k_dizzy: Face shows normal expressions and blinking, no dizzy or woozy effects.; Face shows no dizziness, swirls, or crossed eyes before falling.; vision k_back: Figure sits then lies on side, does not fall backwards onto its back.; Figure sits then lies on side, not falling backwards onto its back.."
+    },
+    "n": 2
+   },
    "use": null,
    "left": false,
    "dry": false,
