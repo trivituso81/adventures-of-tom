@@ -11888,7 +11888,7 @@
    "id": "c-b3story-hit",
    "tag": "b3storyh",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle screen mock: damage shows when the hit lands",
    "next": "Done: the 21 DAMAGE burst and Pushed back! show only when the hit lands. Also fixed from your review list: Basic shows its two Pep coins, names take two lines at most, more room in the note, Vibe names fit, darker row outlines, filled coins on the highlighted row, no \"Needs more Pep\" sentence, Pep pill clear of the card. Nothing for you on this card.",
@@ -11919,9 +11919,14 @@
     {
      "d": "2026-11-30",
      "t": "Tom, 11-30 09:28, pasted a review list of eight points on the list of moves (Basic missing its Pep amount, gap at the gold band, tight note, Vibe name overflow, names wrapping, faint row lines, the cannot-afford state, the Pep pill). Seven changed in build b3storyh; the gold band already ran unbroken to the note in the test browser, so it was left as it is."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as b3storyh: the battle screen mock shows damage and Pushed back! only when the hit lands, plus eight review fixes to the list"
     }
    ],
-   "after": "nothing for Tom: c-b3story-fine1"
+   "after": "nothing for Tom: c-b3story-fine1",
+   "done": "2026-11-30"
   }
  ],
  "sessions": [
@@ -11939,9 +11944,10 @@
    "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
    "title": "Battle screen: fine tune the mock to your new comp (11-29)",
    "first": "2026-11-29T23:30:51-08:00",
-   "last": "2026-11-30T09:25:21-08:00",
+   "last": "2026-11-30T09:40:38-08:00",
    "tags": [
-    "b3storyf"
+    "b3storyf",
+    "b3storyh"
    ],
    "cards": [
     "c-b3story-fine",
@@ -19514,8 +19520,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "7eba7122bf9c50962271308838c58d228b372057",
- "synced_at": "2026-11-30T17:26:18+00:00",
+ "synced": "655c9c9cdd1040b073a94dee5c41b81969b04495",
+ "synced_at": "2026-11-30T17:41:27+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
