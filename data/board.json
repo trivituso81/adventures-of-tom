@@ -12009,7 +12009,7 @@
    "title": "Pick Rose's Candy Crusher set",
    "theme": "Battle System",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "next": "Three sets of new names and animations for Rose's Sugar Rush moves are in the chat that made this card (and in the repo at claude/candycrusher-proposals.md). All three match her real treats to the moves by what each move does: lollipop on the free two-hit move, Nerds on the three random hops, chocolate on the share-and-hot-hit move, ice cream with rainbow sprinkles on the six ricochets. The Vibe is renamed Candy Crusher and every effect stays the same. Tap one answer; it starts Claude card c-candycrusher, Build Candy Crusher: new names and four new videos. To mix rows from different sets, pick the closest set and write the swaps in the note.",
    "choices": [
@@ -12041,35 +12041,44 @@
     {
      "d": "2026-11-30",
      "t": "Tom (15:31): \"you prioritized the sequence i listed her likes in over which treat makes most sense for which move. dont do that, do over\". Treats re-matched by what each move does (lollipop Basic, Nerds Skill 1, chocolate Skill 2, ice cream Capstone) and the three sets rewritten (build board-candyfit)."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Tom answered in the chat (2026-11-30 15:39): \"let's do set c\". He also asked for confirmation that no effect changed (none did) and said the What you see wording was unclear, so Set C is rewritten as plain steps in claude/candycrusher-proposals.md (build board-candypick). Unblocks c-candycrusher."
     }
-   ]
+   ],
+   "answer": "Set C: Mom Said One",
+   "done": "2026-11-30"
   },
   {
    "id": "c-candycrusher",
    "tag": "candycrusher",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "up",
    "theme": "Battle System",
    "night": false,
    "title": "Build Candy Crusher: new names and four new videos",
-   "next": "Waits for Tom's pick on t-candy-pick. Then: rename Sugar Rush to Candy Crusher, put in the picked set's names and descriptions, write and start the four new body videos, purge the old four.",
+   "next": "Tom picked Set C: Mom Said One. Build it from the Set C table in claude/candycrusher-proposals.md: rename Sugar Rush to Candy Crusher, put in the names and descriptions, write and start the four new body videos, purge the old four.",
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30",
    "prompt": {
-    "what": "Renames Rose's Sugar Rush to Candy Crusher and puts in the set you picked: names, descriptions, buff names. Writes and starts four new body videos and removes the old four. No effect or number changes.",
+    "what": "Renames Rose's Sugar Rush to Candy Crusher and puts in Set C (Mom Said One): names, descriptions, buff names. Writes and starts four new body videos and removes the old four. No effect or number changes.",
     "before": [
-     "Tap your answer on the card Pick Rose's Candy Crusher set (ADMIN > BOARD). If you want rows from another set, write the swaps in the note first."
+     "Nothing to do first."
     ],
     "model": "Claude Opus 5.5 (row D: four video prompts and final wording, judged by taste)",
     "effort": "medium (the set is chosen and the steps are written in the proposals file)",
-    "text": "Read CLAUDE.md, card c-candycrusher and Tom's answer and note on t-candy-pick in data/board.json, then claude/candycrusher-proposals.md. Your first push is the commit board: start c-candycrusher. Build the section What the build changes for the set Tom picked, with his swaps. Keep every effect, number and id. Purge the old four moves' videos, jobs and prompts and retire the open board cards about them (the Giddyup pair video included). Add one Tom animations card for the four new videos. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md and card c-candycrusher in data/board.json, then claude/candycrusher-proposals.md: Tom picked Set C (Mom Said One); build from its table and the section What the build changes. Your first push is the commit board: start c-candycrusher. Keep every effect, number and id. Write the in-game descriptions as plain sentences: what the move does, nothing decorative. Purge the old four moves' videos, jobs and prompts and retire the open board cards about them (the Giddyup pair video included). Add one Tom animations card for the four new videos. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
      "d": "2026-11-30",
      "t": "Added by c-candy-plan from claude/candycrusher-proposals.md."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Answer from \"Pick Rose's Candy Crusher set\": Set C: Mom Said One (Tom in the chat, 15:39). Tom also said the first What you see wording was unclear (\"written in ai slop\"); the Set C table is now plain steps and the in-game descriptions must be plain too."
     }
    ]
   },

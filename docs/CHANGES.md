@@ -1,3 +1,7 @@
+## board-candypick (2026-11-30): Tom picked Set C (Mom Said One) for Rose's Candy Crusher; nothing in the game changed
+
+Tom (11-30 15:39): "let's do set c - can you confirm you didnt change the effects or nature of the original moves? also i dont understand what skill 1 actually is - the what you see is written in ai slop". No effect changed (no game file has been touched). Set C in claude/candycrusher-proposals.md is rewritten as plain numbered steps with each move's unchanged rule beside it. Card t-candy-pick is answered and done; c-candycrusher is Up next with Set C in its prompt. Board and notes only, so the full game test was skipped under the Battle Guide rule; python3 tools/board_check.py passed.
+
 ## board-candyfit (2026-11-30): Candy Crusher proposals redone, each treat matched to the move it fits; nothing in the game changed
 
 Tom (11-30 15:31): "you prioritized the sequence i listed her likes in over which treat makes most sense for which move. dont do that, do over". claude/candycrusher-proposals.md now matches by what the move does, with the reason per row: lollipop on the free two-hit Basic, Nerds on the three random hops, chocolate on the share-and-hot-hit move, ice cream with rainbow sprinkles on the six ricochets. Three sets rewritten on that match; card t-candy-pick updated. Board and notes only, so the full game test was skipped under the Battle Guide rule; python3 tools/board_check.py passed.

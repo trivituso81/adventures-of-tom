@@ -63,21 +63,25 @@ Theme: six-year-old logic. Every treat gives her a superpower, and she fully bel
 | Rank titles | Sidekick, Sugar Hero, Captain Sprinkles | |
 | Buff names | Chocolate Muscles!, Super Speed | |
 
-## Set C: Mom Said One
+## Set C: Mom Said One (CHOSEN by Tom, 11-30 15:39: "let's do set c")
 
-Theme: the amount grows with the move, and so does the counting. One lick, three Nerds, a chocolate each, then all the sprinkles.
+Theme: the amount of treat grows with the move. One lick, three Nerds, a chocolate each, then all the sprinkles.
 
-| Slot | New name | What you see |
-|---|---|---|
-| Basic | Just One Lick | One lick, and she holds the lollipop up to show it was only one. Then she sneaks a second. A twitchy hit gets out of her each time. |
-| Skill 1 | Three Nerds | She counts out exactly three Nerds. One, hop. Two, bigger hop. Three, and she is off the ground. |
-| Skill 2 | One For You, One For Me | She gives the next family member one chocolate so they are in on it (their Attack goes up), eats hers very fast, and cannonballs with it melted on her face. |
-| Capstone | Don't Tell Mom | Ice cream with all the rainbow sprinkles, a whole avalanche of them. One giant bite, six ricochets, and she lands in a frozen guilty smile with sprinkles on her nose. |
-| Trait | Can't Sit Still | Every extra hit is more wiggling, and the family catches it. |
-| Quirk A | Sticky Fingers | What was on the monster is on her hands now, and it comes along for her later hits. |
-| Quirk B | Sugar Zoomies | Three hits in and she is already running back for her next turn. |
-| Rank titles | Just One, Okay Three, Who's Counting | |
-| Buff names | In On It, Zoomies | |
+Tom (15:39) on the first wording of this table: "i dont understand what skill 1 actually is - the what you see is written in ai slop". The rows below are rewritten as plain steps: what she eats, then what she does. Build from these.
+
+| Slot | New name | What the move does (unchanged) | What you see, in order |
+|---|---|---|---|
+| Basic | Just One Lick | Two quick hits on one monster. | 1. She licks the lollipop once and hits the monster. 2. She licks it a second time and hits the monster again. |
+| Skill 1 | Three Nerds | Three hits. Each hit lands on a monster picked at random. A hit is 25% harder on a monster that is Toasty or Dazzled. | 1. She eats one Nerd from the box and jumps on a monster. 2. She eats a second Nerd and jumps on a monster. 3. She eats a third Nerd and jumps on a monster. Each jump is higher than the one before. |
+| Skill 2 | One For You, One For Me | The next family member in line gets 20% more Attack for 2 turns. Then one heavy hot hit on one monster. | 1. She hands a chocolate to the next family member. Their Attack goes up. 2. She eats her own chocolate. 3. She jumps, curls into a ball and lands on the monster. |
+| Capstone | Don't Tell Mom | Six hits. Each hit lands on a monster picked at random. On a Flustered monster each hit is harder than the last. | 1. Rainbow sprinkles pour onto her ice cream cone. 2. She takes one huge bite. 3. She bounces from monster to monster six times. 4. She lands and stands still with a guilty smile. |
+| Trait | Can't Sit Still | Every hit of a multi-hit move fills the Family Ruckus gauge 2% more. | |
+| Quirk A | Sticky Fingers | A bonus left on a monster for the next hit also reaches Rose's later hits, at 40%. | |
+| Quirk B | Sugar Zoomies | 3 or more hits in one turn: 25% more Speed until her next turn. | |
+| Rank titles | Just One, Okay Three, Who's Counting | | |
+| Buff names | In On It, Zoomies | | |
+
+One picture change to know about (fact): today Skill 2 shows Rose climbing onto the next family member's shoulders before she cannonballs. In this set she hands them a chocolate instead. The rule is the same.
 
 ## Recommendation and calls made
 
