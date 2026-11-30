@@ -12057,19 +12057,19 @@
    "col": "up",
    "theme": "Battle System",
    "night": false,
-   "title": "Build Candy Crusher: new names and four new videos",
-   "next": "Tom picked Set C: Mom Said One. Build it from the Set C table in claude/candycrusher-proposals.md: rename Sugar Rush to Candy Crusher, put in the names and descriptions, write and start the four new body videos, purge the old four.",
+   "title": "Build Candy Crusher: new names and four video prompts",
+   "next": "Tom picked Set C: Mom Said One. Build it from the Set C table in claude/candycrusher-proposals.md: rename Sugar Rush to Candy Crusher, put in the names and descriptions, write the four new video prompts. Tom makes the videos himself; this card starts no video run.",
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30",
    "prompt": {
-    "what": "Renames Rose's Sugar Rush to Candy Crusher and puts in Set C (Mom Said One): names, descriptions, buff names. Writes and starts four new body videos and removes the old four. No effect or number changes.",
+    "what": "Renames Rose's Sugar Rush to Candy Crusher and puts in Set C (Mom Said One): names, descriptions, buff names, Battle Guide rows. Writes the four new video prompts. Makes no videos: you make those yourself. No effect or number changes.",
     "before": [
      "Nothing to do first."
     ],
     "model": "Claude Opus 5.5 (row D: four video prompts and final wording, judged by taste)",
     "effort": "medium (the set is chosen and the steps are written in the proposals file)",
-    "text": "Read CLAUDE.md and card c-candycrusher in data/board.json, then claude/candycrusher-proposals.md: Tom picked Set C (Mom Said One); build from its table and the section What the build changes. Your first push is the commit board: start c-candycrusher. Keep every effect, number and id. Write the in-game descriptions as plain sentences: what the move does, nothing decorative. Purge the old four moves' videos, jobs and prompts and retire the open board cards about them (the Giddyup pair video included). Add one Tom animations card for the four new videos. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md and card c-candycrusher in data/board.json, then claude/candycrusher-proposals.md: Tom picked Set C (Mom Said One); build from its table and the section What the build changes. Your first push is the commit board: start c-candycrusher. Keep every effect, number and id. Write the in-game descriptions as plain sentences: what the move does, nothing decorative. Write the four new video prompts and replace the old four moves' prompts and job rows, but start no video run: Tom makes the videos himself in the Battle Guide. Retire the open board cards about the old four videos (the Giddyup pair video included). Add one Tom animations card that names the four moves to make in ADMIN > BATTLE GUIDE. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
@@ -12079,6 +12079,10 @@
     {
      "d": "2026-11-30",
      "t": "Answer from \"Pick Rose's Candy Crusher set\": Set C: Mom Said One (Tom in the chat, 15:39). Tom also said the first What you see wording was unclear (\"written in ai slop\"); the Set C table is now plain steps and the in-game descriptions must be plain too."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Tom (15:46): \"i dont need it to make the new videos - i will do that myself. but it should update everything else as you said including writing the prompts\". Prompt and next step changed: prompts are written, no video run is started (build board-candynovid)."
     }
    ]
   },

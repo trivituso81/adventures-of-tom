@@ -1,3 +1,7 @@
+## board-candynovid (2026-11-30): the Candy Crusher build writes the video prompts but makes no videos; nothing in the game changed
+
+Tom (11-30 15:46): "i dont need it to make the new videos - i will do that myself. but it should update everything else as you said including writing the prompts". Card c-candycrusher and step 3 of claude/candycrusher-proposals.md now say: write the four prompts, start no run. Board and notes only, so the full game test was skipped under the Battle Guide rule; python3 tools/board_check.py passed.
+
 ## board-candypick (2026-11-30): Tom picked Set C (Mom Said One) for Rose's Candy Crusher; nothing in the game changed
 
 Tom (11-30 15:39): "let's do set c - can you confirm you didnt change the effects or nature of the original moves? also i dont understand what skill 1 actually is - the what you see is written in ai slop". No effect changed (no game file has been touched). Set C in claude/candycrusher-proposals.md is rewritten as plain numbered steps with each move's unchanged rule beside it. Card t-candy-pick is answered and done; c-candycrusher is Up next with Set C in its prompt. Board and notes only, so the full game test was skipped under the Battle Guide rule; python3 tools/board_check.py passed.
