@@ -11883,7 +11883,7 @@
    "id": "c-bgtest-fixtures",
    "tag": "bgtestfix2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Tools",
    "night": true,
    "title": "Battle Guide test: give its G checks their own move data",
@@ -11913,12 +11913,17 @@
     {
      "d": "2026-11-30",
      "t": "Shipped as bgtestfix2: the G, U and M checks now use test data for Cartridge Blow, Starter Splash and Justin, the test sends no real notifications, and stale expectations match the page."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as bgtestfix2: the Battle Guide test runs to its last line and passes (FAILS: [])"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukGaoHL6qyPgCKh9coe",
     "opening": "unknown"
-   }
+   },
+   "done": "2026-11-30"
   },
   {
    "id": "c-b3story-hit",
@@ -12152,6 +12157,22 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGaoHL6qyPgCKh9coe",
+   "title": "Faster publish: leave unused folders off the site",
+   "first": "2026-11-30T09:21:21-08:00",
+   "last": "2026-11-30T12:34:37-08:00",
+   "tags": [
+    "shipfast1",
+    "shipfast2",
+    "bgtestfix2"
+   ],
+   "cards": [
+    "c-shipfast1",
+    "c-shipfast2",
+    "c-bgtest-fixtures"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
    "title": "Battle screen: fine tune the mock to your new comp (11-29)",
    "first": "2026-11-29T23:30:51-08:00",
@@ -12170,21 +12191,6 @@
     "c-b3story-qa2",
     "c-b3story-qa3",
     "c-b3story-qa4"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGaoHL6qyPgCKh9coe",
-   "title": "Faster publish: leave unused folders off the site",
-   "first": "2026-11-30T09:21:21-08:00",
-   "last": "2026-11-30T12:02:00-08:00",
-   "tags": [
-    "shipfast1",
-    "shipfast2"
-   ],
-   "cards": [
-    "c-shipfast1",
-    "c-shipfast2",
-    "c-bgtest-fixtures"
    ]
   },
   {
@@ -19754,8 +19760,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "b062ab3dfa069130c1a8fd1c98b7b4e49c7817d3",
- "synced_at": "2026-11-30T20:25:33+00:00",
+ "synced": "ccf6fc9b12a614fd13be72f2f496abf9cc8a954b",
+ "synced_at": "2026-11-30T20:35:12+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
