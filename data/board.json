@@ -12094,7 +12094,7 @@
    "id": "c-animux-plan",
    "tag": "animux-plan",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Design: edit a clip yourself, clearer animation screen",
@@ -12128,8 +12128,13 @@
     {
      "d": "2026-11-29",
      "t": "Measured today's screen at 951 x 648 (preview 22 percent of the screen, an 11 screen scroll, 82 buttons). Wrote the plan and three drawings. Added t-animux-decide, c-animux1, c-animux2."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as animux-plan: a design, nothing built: edit a clip yourself in the Battle Guide, and a clearer animation screen for the Duo held sideways"
     }
-   ]
+   ],
+   "done": "2026-11-29"
   },
   {
    "id": "t-animux-decide",
@@ -12196,7 +12201,7 @@
    "id": "c-animux2",
    "tag": "animux2",
    "lane": "claude",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle Animations",
    "night": false,
    "title": "Build Edit clip in the Battle Guide",
@@ -12218,9 +12223,12 @@
     {
      "d": "2026-11-29",
      "t": "Added by c-animux-plan from claude/animux-plan.md."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Unblocked by the board: nothing was left for it to wait on."
     }
-   ],
-   "waiting_on": "claude"
+   ]
   }
  ],
  "sessions": [
@@ -12228,8 +12236,10 @@
    "url": "https://claude.ai/code/session_01RXeukFqHtgL1uY1WawEene",
    "title": "Put Tom's own Lounge Pass Flex video through the checks",
    "first": "2026-11-29T09:40:52-08:00",
-   "last": "2026-11-29T19:56:39-08:00",
-   "tags": [],
+   "last": "2026-11-29T20:00:31-08:00",
+   "tags": [
+    "animux-plan"
+   ],
    "cards": [
     "c-ownvideo-cut",
     "c-animux-plan"
@@ -19711,8 +19721,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "a2a53e9a9edec9ef30b9672b47e37b1e27ce6f25",
- "synced_at": "2026-11-30T03:58:01+00:00",
+ "synced": "88e21e907f0e03287999b77ee5b276c1a782536a",
+ "synced_at": "2026-11-30T04:01:19+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
