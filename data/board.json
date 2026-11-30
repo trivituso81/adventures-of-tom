@@ -12011,7 +12011,7 @@
    "lane": "tom",
    "col": "up",
    "ask": "decide",
-   "next": "Three sets of new names and animations for Rose's Sugar Rush moves are in the chat that made this card (and in the repo at claude/candycrusher-proposals.md). All three use her real treats: Nerds, a lollipop, chocolate, and ice cream with rainbow sprinkles for the biggest move. The Vibe is renamed Candy Crusher and every effect stays the same. Tap one answer; it starts Claude card c-candycrusher, Build Candy Crusher: new names and four new videos. To mix rows from different sets, pick the closest set and write the swaps in the note.",
+   "next": "Three sets of new names and animations for Rose's Sugar Rush moves are in the chat that made this card (and in the repo at claude/candycrusher-proposals.md). All three match her real treats to the moves by what each move does: lollipop on the free two-hit move, Nerds on the three random hops, chocolate on the share-and-hot-hit move, ice cream with rainbow sprinkles on the six ricochets. The Vibe is renamed Candy Crusher and every effect stays the same. Tap one answer; it starts Claude card c-candycrusher, Build Candy Crusher: new names and four new videos. To mix rows from different sets, pick the closest set and write the swaps in the note.",
    "choices": [
     "Set A: Does What the Treat Does (Recommended)",
     "Set B: Treat Powers",
@@ -12019,9 +12019,9 @@
     "Change the proposals first"
    ],
    "leads": [
-    "Nerds rattle, the lollipop swirls, chocolate melts, ice cream freezes. Built as written, with any swaps from your note.",
+    "The lollipop cracks, Nerds scatter, chocolate melts, ice cream freezes. Built as written, with any swaps from your note.",
     "Every treat is a superpower she believes in. Built as written, with any swaps from your note.",
-    "One Nerd up to all the sprinkles. Built as written, with any swaps from your note.",
+    "One lick, three Nerds, a chocolate each, all the sprinkles. Built as written, with any swaps from your note.",
     "Nothing is built. Write what to change in the note; the sets are redone."
    ],
    "blocks": [
@@ -12037,6 +12037,10 @@
     {
      "d": "2026-11-30",
      "t": "Tom (15:27): \"Rose likes Nerds, lollipops, chocolates and LOVEs ice cream with rainbow sprinkles\". The three sets were redone on her four treats and the choices rewritten (build board-candyfavs)."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Tom (15:31): \"you prioritized the sequence i listed her likes in over which treat makes most sense for which move. dont do that, do over\". Treats re-matched by what each move does (lollipop Basic, Nerds Skill 1, chocolate Skill 2, ice cream Capstone) and the three sets rewritten (build board-candyfit)."
     }
    ]
   },
