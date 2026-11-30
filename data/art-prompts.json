@@ -18303,8 +18303,21 @@
    "group": "Battle effects"
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 1,
+     "file": "art/raw/props/prop-vfx-composure-break-v2.png",
+     "date": "2026-11-30",
+     "from": "v1",
+     "at": 1796003188406,
+     "srv": "prop-vfx-composure-break@20261129T180153",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vfx-composure-break",
    "tab": "Props",
