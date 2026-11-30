@@ -12097,10 +12097,10 @@
    "col": "up",
    "theme": "Battle Animations",
    "night": false,
-   "title": "Design: edit a clip yourself in the Battle Guide, and a clearer animation screen on the Duo held sideways",
+   "title": "Design: edit a clip yourself, clearer animation screen",
    "next": "In progress in the chat that opened it: look at the screen at the Duo's size, write the plan and the drawings, hand Tom one decide card.",
    "blocks": [],
-   "after": "t-animux-decide",
+   "after": "nothing for Tom: end",
    "created": "2026-11-29",
    "changed": "2026-11-29",
    "chat": {
