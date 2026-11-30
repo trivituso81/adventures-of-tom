@@ -12207,7 +12207,7 @@
    "id": "c-animux2",
    "tag": "animux2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Build Edit clip in the Battle Guide",
@@ -12245,12 +12245,17 @@
     {
      "d": "2026-11-29",
      "t": "Built Edit clip (section 3 of claude/animux-plan.md): recipe, editor on the rail, free take cut by the worker, tests E1-E6 and P1-P6. Tom's look is t-animuxedit."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as animux2: Edit clip in the Battle Guide: trim, split, speed, hold, delete and set the hit on a take, saved as a new free take"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukCackYXVCDr4THohXC",
     "opening": "\"You can just continue the work here\""
-   }
+   },
+   "done": "2026-11-29"
   },
   {
    "id": "c-kidsize",
@@ -12549,6 +12554,20 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukCackYXVCDr4THohXC",
+   "title": "Build the clearer animation screen (Duo sideways)",
+   "first": "2026-11-29T20:07:19-08:00",
+   "last": "2026-11-29T23:22:19-08:00",
+   "tags": [
+    "animux1",
+    "animux2"
+   ],
+   "cards": [
+    "c-animux1",
+    "c-animux2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDBqKnV8Vtu9FdGAZU",
    "title": "Why parallel conversations delay the phone: measured, two fixes carded",
    "first": "2026-11-29T23:11:30-08:00",
@@ -12560,19 +12579,6 @@
     "c-shipfast-plan",
     "c-shipfast1",
     "c-shipfast2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCackYXVCDr4THohXC",
-   "title": "Build the clearer animation screen (Duo sideways)",
-   "first": "2026-11-29T20:07:19-08:00",
-   "last": "2026-11-29T22:23:33-08:00",
-   "tags": [
-    "animux1"
-   ],
-   "cards": [
-    "c-animux1",
-    "c-animux2"
    ]
   },
   {
@@ -20078,8 +20084,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "bf8dc59bfdac7986687819d72c93160fdbbf02c3",
- "synced_at": "2026-11-30T07:12:54+00:00",
+ "synced": "d46b870d713f606e1e842e3f11a534ff03cb2b6f",
+ "synced_at": "2026-11-30T07:23:11+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
