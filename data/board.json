@@ -12198,11 +12198,11 @@
    "id": "c-animux2",
    "tag": "animux2",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Build Edit clip in the Battle Guide",
-   "next": "Waits on your look at the new animation screen (card Look at the new animation screen on the Duo). Then build section 3 of claude/animux-plan.md.",
+   "next": "Session started: Tom said to continue here (22:22) without waiting for the look at the new screen. Building section 3 of claude/animux-plan.md.",
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-11-29",
@@ -12228,8 +12228,16 @@
     {
      "d": "2026-11-29",
      "t": "Now waits on t-animuxplay: Edit clip is built inside the new screen, after Tom has looked at it."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Session started. Tom (22:22): \"You can just continue the work here\", so Edit clip is built before his look at t-animuxplay and without a recorded answer on t-animux-decide."
     }
-   ]
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukCackYXVCDr4THohXC",
+    "opening": "\"You can just continue the work here\""
+   }
   },
   {
    "id": "c-kidsize",
