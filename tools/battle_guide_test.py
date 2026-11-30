@@ -17,16 +17,43 @@ import base64, shutil, functools, http.server, json, os, re, socketserver, subpr
 from playwright.sync_api import sync_playwright
 import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), 'movebench')); import railshim  # animux1: tabs open before a tap
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+os.environ['NOTIFY_OFF'] = '1'   # bgtestfix2: the stand-in worker of the checks below used to send Tom's real ntfy notifications (tools/notify.py); a test sends none
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'shots'); os.makedirs(out, exist_ok=True)
 fails = []
 def check(name, ok, detail=''):
     print(('ok   ' if ok else 'FAIL ') + name + ('' if ok else '  ' + str(detail)[:500]))
     if not ok: fails.append(name)
 
+# bgtestfix2: the checks below need two Tom moves in a state the live game no longer has (every Tom move has a video now, and Starter Splash is a rule draft).
+# The test's own server answers data/guide-anims.json and data/move-specs.js with a copy where THOSE moves are set the way each check needs; the game's files are not touched.
+#   move:cartridge_blow   no video yet (its spec has no body.clip; its Guide row says video false), prompt from its job
+#   owner justin          no start picture (every family member has one now)
+#   move:starter_splash   a staged move with no video and a real prompt: prompt from a job, MOTION: SUITE DOOR SLIDE, version 1, and a `stage` part in its spec
+FIX_NOVID = 'move:cartridge_blow'; FIX_STAGED = 'move:starter_splash'
+def fixture_anims(raw):
+    d = json.loads(raw); a = d['anims']
+    e = a[FIX_NOVID]; e.update(clip=None, video=False)
+    e = a[FIX_STAGED]; e.update(promptSource='job', promptRev=1, prompt=e['prompt'].replace('MOTION: STARTER SPLASH', 'MOTION: SUITE DOOR SLIDE'))
+    d['owners']['justin'].pop('start', None)   # Justin has a start picture now; the checks about "no start picture" are about him
+    return json.dumps(d, indent=1).encode()
+def fixture_specs(raw):
+    js = ("\nif(MOVE_SPECS['%s']&&MOVE_SPECS['%s'].body)delete MOVE_SPECS['%s'].body.clip;"
+          "\nMOVE_SPECS['%s']=Object.assign({},MOVE_SPECS['%s'],{stage:{}});\n") % (FIX_NOVID, FIX_NOVID, FIX_NOVID, FIX_STAGED, FIX_STAGED)
+    return raw + js.encode()
+FIXTURES = {'/data/guide-anims.json': fixture_anims, '/data/move-specs.js': fixture_specs}
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store'); super().end_headers()
+    def do_GET(self):
+        path = self.path.split('?', 1)[0]
+        if path in FIXTURES:
+            body = FIXTURES[path](open(os.path.join(ROOT, path.lstrip('/')), 'rb').read())
+            try:
+                self.send_response(200); self.send_header('Content-Type', 'application/json' if path.endswith('.json') else 'text/javascript'); self.send_header('Content-Length', str(len(body))); self.end_headers(); self.wfile.write(body)
+            except (BrokenPipeError, ConnectionResetError): pass   # a page that was closed while it was loading
+            return
+        super().do_GET()
 socketserver.TCPServer.allow_reuse_address = True
 srv = socketserver.TCPServer(('127.0.0.1', 0), functools.partial(H, directory=ROOT)); port = srv.server_address[1]
 threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -253,6 +280,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     # the page reads it through tools/guide_manifest_test.py, which is the test of the file and its page use.
     for name, w, h, two in SIZES:
         cx = br.new_context(viewport={'width': w, 'height': h}, device_scale_factor=2, has_touch=True)
+        cx.route('**/api.github.com/**', github)   # bgtestfix2: these pages used to read Tom's real queue from GitHub (a Ready line for Justin's idle), now they read the stand-in
         pg = cx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         ready(pg)
         check(name + ': no sideways scroll', pg.evaluate("document.documentElement.scrollWidth<=innerWidth"))
@@ -310,7 +338,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
         pg.goto(URL + '#anims/tom'); pg.wait_for_selector('#detail .anim')
         pg.click('#detail [data-anim="move:starter_splash"]'); pg.wait_for_selector('#gprompt')
         t1 = pg.locator('#gen').inner_text()
-        check(name + ': a staged move with no video shows its body prompt, its ladder step and the price, and can be made (movestage1)', 'Prompt v1' in t1 and 'Skill 2' in t1 and '$0.50' in t1 and 'Cannot be made' not in t1 and 'Waits for' not in t1 and 'MOTION: SUITE DOOR SLIDE' in t1 and pg.locator('#gq').count() == 1 and pg.locator('#ggen').count() == 0, t1[:300])
+        check(name + ': a staged move with no video shows its body prompt, its ladder step and the price, and can be made (movestage1)', 'Prompt v1' in t1 and 'Basic: a gag in the body' in t1 and '$0.50' in t1 and 'Cannot be made' not in t1 and 'Waits for' not in t1 and 'MOTION: SUITE DOOR SLIDE' in t1 and pg.locator('#gq').count() == 1 and pg.locator('#ggen').count() == 0, t1[:300])
         pg.click('#bclose')
         pg.goto(URL + '#anims/grace'); pg.wait_for_selector('#detail .anim')
         pg.click('#detail [data-anim="move:glitter_brush_flick"]'); pg.wait_for_selector('#gprompt')
@@ -319,7 +347,6 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
         if name == 'folded': pg.screenshot(path=os.path.join(out, 'battleguide-%s-nostage.png' % name))
         pg.click('#bclose')
         pg.goto(URL + '#anims/justin'); pg.wait_for_selector('#detail .anim')
-        pg.evaluate("delete GUIDE.owners.justin.start")   # bgtestfix1: every family member has a start picture now, so the page is told Justin has none
         pg.click('#detail .anim .play >> nth=0'); pg.wait_for_selector('#gq .qline')
         check(name + ': someone with no start picture cannot be made, and the sheet says "Needs the start picture first."', pg.locator('#gq .qline').first.inner_text() == 'Needs the start picture first.' and pg.locator('#gq [data-qa=make]').count() == 0, pg.locator('#gq').inner_text())
         pg.screenshot(path=os.path.join(out, 'battleguide-%s-cannot.png' % name))
@@ -396,7 +423,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     check('guideedit1: words that pull toward pixel art are warned about, and only kept on a second tap', 'pixel art' in pg.locator('#gedwarn').inner_text().lower() and 'Pixel art style.' not in pg.locator('#gprompt').inner_text())
     pg.click('#gedsave'); check('guideedit1: a second tap keeps it', 'Pixel art style.' in pg.locator('#gprompt').inner_text())
     pg.click('#gedit'); pg.fill('#gedtext', g_old); pg.click('#gedsave')
-    check('guideedit1: saving the original text again clears the change', pg.locator('#gedited').count() == 0 and pg.evaluate("!(GW['move:lounge_pass_flex'])"))
+    check('guideedit1: saving the original text again clears the change', pg.locator('#gedited').count() == 0 and pg.evaluate("!(GW['move:lounge_pass_flex']&&GW['move:lounge_pass_flex'].prompt)"))   # a saved note of his stays; only the prompt change goes
     pg.click('#gedit'); pg.fill('#gedtext', '   '); pg.click('#gedsave')
     check('guideedit1: an empty prompt is refused', 'empty' in pg.locator('#gedwarn').inner_text().lower() and pg.locator('#gprompt').inner_text() == g_old)
     pg.click('#gedcancel')
@@ -434,6 +461,10 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     LINES = "(sel)=>Object.fromEntries([...document.querySelectorAll(sel+' .qline[data-rid]')].map(e=>[e.dataset.rid,[e.querySelector('.qtext').firstChild.textContent,(e.querySelector('.qclock')||{}).textContent||'',[...e.querySelectorAll('button')].map(b=>b.textContent)]]))"
     BADW = "(()=>{const t=(document.body.innerText||'').toLowerCase();return /reload|refresh|keep this page open/.test(t)})()"
     def nowords(label): check('G12 ' + label + ': no "reload", "refresh" or "keep this page open" on the screen', not pg.evaluate(BADW), pg.evaluate("document.body.innerText")[:300])
+    def wait_posts(n):   # the poke goes out after the row is saved: wait for it, do not race it
+        for _ in range(50):
+            if len(DISP['posts']) >= n: return
+            pg.wait_for_timeout(100)
     def clock_ok(c, lo, hi): m = re.match(r'^(\d+):(\d\d)$', c or ''); return bool(m) and lo <= int(m.group(1)) * 60 + int(m.group(2)) <= hi
     q_reset(); DISP['posts'].clear(); DISP['fail'] = False
     pg.goto(URL + '#anims/tom'); pg.wait_for_selector('#detail .anim'); pg.reload(); pg.wait_for_selector('#detail [data-qrow]'); pg.wait_for_timeout(600)
@@ -471,11 +502,12 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     pg.screenshot(path=os.path.join(out, 'guideflow-list-portrait.png'))
     nowords('the list')
     pg.click('#actbar'); pg.wait_for_selector('#actlist .qline[data-rid]')
-    check('G1 Activity bar says 3 making, 2 queued, 2 ready', pg.locator('#actbar').inner_text() == '3 making, 2 queued, 2 ready', pg.locator('#actbar').inner_text())
+    check('G1 Activity bar says 3 making, 2 queued, 2 ready (and the one new prompt the earlier note check left waiting)', pg.locator('#actbar').inner_text() == '3 making, 2 queued, 2 ready, 1 new prompt to look at', pg.locator('#actbar').inner_text())
     LA = pg.evaluate(LINES, '#actlist')
     check('G1 Activity shows the same line, word for word, as the list (all of the last 24 hours, the cancelled one still there)', {k: v[0] for k, v in LA.items()} == {k: v[0] for k, v in L.items()}, {k: v[0] for k, v in LA.items()})
     names = pg.eval_on_selector_all('#actlist .qname', 'a=>a.map(x=>x.textContent)')
-    check('G1 Activity rows are named "Tom: <animation>" and listed newest first', names[:2] == ['Tom: Controller Toss', 'Tom: Cartridge Blow'] and all(x.startswith('Tom: ') for x in names), names)
+    vn = [x for x in names if x != 'Tom: Starter Splash']   # the new prompt waiting from the earlier note check is a row of Starter Splash's own
+    check('G1 Activity rows are named "Tom: <animation>" and listed newest first', vn[:2] == ['Tom: Controller Toss', 'Tom: Cartridge Blow'] and all(x.startswith('Tom: ') for x in names), names)
     pg.screenshot(path=os.path.join(out, 'guideflow-activity-portrait.png')); nowords('Activity')
     pg.set_viewport_size({'width': 678, 'height': 445}); pg.wait_for_timeout(200)
     LA2 = line_checks('Activity (landscape)', '#actlist')
@@ -493,7 +525,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     pg.click('#bclose')
     # 5.1 sheet buttons of a done video and of the three use lines
     pg.click('#detail [data-anim="body:tom:hit"]'); pg.wait_for_selector('#gq .qline[data-rid=h]')
-    check('G1 not in the game: the sheet offers Use this one', pg.evaluate(LINES, '#gq')['h'][2] == ['Use this one'], pg.evaluate(LINES, '#gq'))
+    check('G1 not in the game: the sheet offers Use this one (and Edit this clip, animux)', pg.evaluate(LINES, '#gq')['h'][2] == ['Use this one', 'Edit this clip'], pg.evaluate(LINES, '#gq'))
     pg.click('#bclose')
     # ---- G2: one tap adds one row and pokes ----
     q_reset(); DISP['posts'].clear(); QS['puts'].clear()
@@ -508,6 +540,9 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
           len(QS['puts']) == 1 and r.get('id') == 'v-move-cartridge-blow-t1' and r.get('kind') == 'video' and r.get('lane') == 'vid' and r.get('route') == 'wan' and r.get('anim') == CB and r.get('who') == 'tom' and r.get('take') == 1
           and r.get('prompt') == prompt_shown and r.get('start') == 'tom' and 0.5 <= r.get('cap', 0) <= 1 and r.get('state') == 'queued' and 'promptRev' in r and 'note' in r and r.get('at') and r.get('since'), (QS['puts'], r))
     check('G2 the commit says what it is and skips the other workflows', QS['puts'][0]['msg'].startswith('guide: add v-move-cartridge-blow-t1') and '[skip ci]' in QS['puts'][0]['msg'], QS['puts'][0]['msg'])
+    for _ in range(50):   # the poke goes out after the row is saved: wait for it, do not race it
+        if DISP['posts']: break
+        pg.wait_for_timeout(100)
     check('G2 the page poked the worker once with the event guide-work', DISP['posts'] == [{'event_type': 'guide-work'}], DISP['posts'])
     check('G2 the row says "Queued. Starts in under a minute." at once, with Cancel (free)', pg.evaluate(LINES, '#gq')['v-move-cartridge-blow-t1'][0:1] == ['Queued. Starts in under a minute.'] and pg.evaluate(LINES, '#gq')['v-move-cartridge-blow-t1'][2] == ['Cancel (free)'])
     pg.screenshot(path=os.path.join(out, 'guideflow-queued-sheet.png')); nowords('the sheet of a queued video')
@@ -533,7 +568,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     pg.click('#detail [data-anim="%s"]' % LJ); pg.wait_for_selector('#gq [data-qa=make]'); pg.wait_for_function("PL.D&&PL.on", timeout=30000)
     pg.fill('#gnote', 'half typed note')
     pg.evaluate("window.__m={cv:document.getElementById('cv'),ta:document.getElementById('gnote'),sh:document.getElementById('sheet'),gq:document.getElementById('gq')};document.getElementById('sheet').scrollTop=60;window.__m.top=document.getElementById('sheet').scrollTop;window.__m.t0=PL.t")
-    check('G4 the sheet has Make another ($0.50) for a move that already has a video', pg.locator('#gq [data-qa=make]').inner_text() == 'Make another ($0.50)')
+    check('G4 the sheet has Make another ($0.75) for a move that already has a video (Lounge Pass Flex is a wide-frame move: WIDE_PRICE)', pg.locator('#gq [data-qa=make]').inner_text() == 'Make another ($0.75)', pg.locator('#gq [data-qa=make]').inner_text())
     pg.click('#gq [data-qa=make]'); pg.wait_for_selector('#gq .qline[data-rid=v-move-lounge-pass-flex-t1]')
     ROW = 'v-move-lounge-pass-flex-t1'
     def same_nodes(): return pg.evaluate("(()=>{const m=window.__m;return document.getElementById('cv')===m.cv&&document.getElementById('gnote')===m.ta&&document.getElementById('sheet')===m.sh&&document.getElementById('gq')===m.gq&&m.ta.value==='half typed note'&&m.sh.scrollTop===m.top&&PL.on===true&&PL.a&&PL.a.id==='%s'})()" % LJ)
@@ -549,7 +584,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     wset(ROW, state='done', result=take1(LJ, 1), cost=.5, since=iso(0)); pg.wait_for_selector('#gtakecard', timeout=30000)
     pg.wait_for_function("(()=>{const n=document.getElementById('cvn'),c=document.getElementById('cvc');const dr=x=>{if(!x||x.width<10)return false;const d=x.getContext('2d').getImageData(0,0,x.width,x.height).data;for(let i=3;i<d.length;i+=4)if(d[i]>0)return true;return false};return dr(n)&&dr(c)})()", timeout=60000)
     check('G6 the take plays beside the current video the moment its row is done (both canvases draw)', pg.locator('#cvn').count() == 1 and pg.locator('#cvc').count() == 1 and 'take 1' in pg.locator('#gtakecard').inner_text().lower() and same_nodes(), (pg.locator('#cvn').count(), pg.locator('#cvc').count(), pg.locator('#gtakecard').inner_text()[:60], pg.evaluate("(()=>{const m=window.__m;return [document.getElementById('cv')===m.cv,document.getElementById('gnote')===m.ta,document.getElementById('sheet')===m.sh,document.getElementById('gq')===m.gq,m.ta.value,m.sh.scrollTop,m.top,PL.on]})()")))
-    check('G6 the line says "Ready. Watch it here." with Use this one, Make another ($0.50) and Keep the old one', line_now()[0] == 'Ready. Watch it here.' and line_now()[2] == ['Use this one', 'Make another ($0.50)', 'Keep the old one'], line_now())
+    check('G6 the line says "Ready. Watch it here." with Use this one, Make another ($0.75), Keep the old one and Edit this clip', line_now()[0] == 'Ready. Watch it here.' and line_now()[2] == ['Use this one', 'Make another ($0.75)', 'Keep the old one', 'Edit this clip'], line_now())
     check('G6 the take card has no second set of the three buttons (they are on the line)', pg.locator('#gtakecard #guse,#gtakecard #gold,#gtakecard #gtry').count() == 0)
     pg.screenshot(path=os.path.join(out, 'guideflow-ready-sheet.png')); nowords('the sheet of a ready video')
     for nm, w, h, two in SIZES:
@@ -671,6 +706,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     ur = [r for r in QS['doc']['items'].values() if r['kind'] == 'upload']
     check('U4 Use it saved the file once to branch guidegen at uploads/justin-<seconds>.png with the bytes unchanged and the message "guide: upload justin [skip ci]"',
           len(UPS['puts']) == 1 and re.match(r'^uploads/justin-\d+\.png$', UPS['puts'][0]['path']) and UPS['puts'][0]['branch'] == 'guidegen' and UPS['puts'][0]['msg'] == 'guide: upload justin [skip ci]' and UPS['puts'][0]['bytes'] == open(GOOD, 'rb').read(), UPS['puts'] and {k: v for k, v in UPS['puts'][0].items() if k != 'bytes'})
+    wait_posts(1)
     check('U4 then ONE row {id u-justin-<seconds>, kind upload, lane pic, who justin, upload: that path} (file first, row second), and ONE poke', len(ur) == 1 and len(QS['puts']) == 1 and ur[0]['id'] == 'u-justin-' + UPS['puts'][0]['path'].split('-')[1].split('.')[0] and ur[0]['lane'] == 'pic' and ur[0]['who'] == 'justin' and ur[0]['upload'] == UPS['puts'][0]['path'] and ur[0]['state'] == 'queued' and ORDER == ['file', 'row'] and DISP['posts'] == [{'event_type': 'guide-work'}], (ur, ORDER, DISP['posts']))
     UID = ur[0]['id']; utop = lambda: pg.evaluate(LINES, '#detail [data-qtop]')[UID]
     wset(UID, state='making', since=iso(12)); pg.wait_for_function("document.querySelector('#detail [data-qtop] .qline[data-state=making]')", timeout=20000)
@@ -690,6 +726,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     pick(UPB if pg.locator(UPB).count() else '#detail [data-qtop] [data-qa=upload]', GOOD); pg.wait_for_selector('#detail [data-qtop] [data-qa=upuse]'); pg.click('#detail [data-qtop] [data-qa=upuse]')
     pg.wait_for_function("document.querySelectorAll('#detail [data-qtop] .qconf').length===0", timeout=20000)
     ups = [r for r in QS['doc']['items'].values() if r['kind'] == 'upload']
+    wait_posts(2)
     check('U7 Upload a different one repeats the whole thing: a second file and a second row', len(UPS['puts']) == 2 and len(ups) == 2 and UPS['puts'][1]['path'] != UPS['puts'][0]['path'] and len(DISP['posts']) == 2, (len(UPS['puts']), len(ups)))
     U2 = [r for r in ups if r['id'] != UID][0]['id']; wset(U2, state='done', result={'path': 'startpics/justin-hero.png', 'mirrored': False, 'own': True, 'checks': [], 'main': False}, since=iso(0))
     pg.wait_for_function("(id=>{const e=document.querySelector('#detail [data-qtop] .qline[data-rid=\"'+id+'\"]');return e&&e.dataset.state==='done'})", arg=U2, timeout=20000)
@@ -726,6 +763,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     check('M2 Cancel puts the button back and saves nothing', not QS['puts'] and pg.locator(ALLB).count() == 1)
     pg.click(ALLB); pg.click('#detail [data-qall] [data-qa=allyes]'); pg.wait_for_function("document.querySelectorAll('#detail .anim .qline[data-rid]').length>=7", timeout=20000)
     vr = [r for r in QS['doc']['items'].values() if r['kind'] == 'video']
+    wait_posts(1)
     check('M3 Make them added 7 rows in ONE save and ONE poke (one row for each standard pose, queued, cap 1, start justin)', len(QS['puts']) == 1 and len(vr) == 7 and len(DISP['posts']) == 1 and sorted(r['anim'] for r in vr) == sorted('body:justin:' + x for x in ('idle', 'guard', 'hit', 'dodge', 'ko', 'victory', 'run')) and all(r['state'] == 'queued' and r['cap'] == 1 and r['start'] == 'justin' and r['route'] == 'wan' and r['lane'] == 'vid' and r['take'] == 1 and r['prompt'] for r in vr) and len({r['id'] for r in vr}) == 7, (len(QS['puts']), len(vr), DISP['posts']))
     check('M3 the commit says what it is and skips the other workflows', QS['puts'][0]['msg'] == 'guide: add 7 videos of Justin [skip ci]', QS['puts'][0]['msg'])
     check('M4 the button is hidden when none are missing (every pose now has a queued row)', pg.locator('#detail [data-qall] button').count() == 0 and pg.locator('#detail [data-qall]').inner_text().strip() == '')
@@ -759,8 +797,8 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     pg.goto(URL + '#anims/tom'); nowords('Tom'); QS['present'] = True
     # ---- G11: X21 and every tab ----
     q_reset(); seed('a', CB, state='making', since=iso(10), at=iso(10))
-    pg.goto(URL + '#family'); pg.wait_for_selector('#list .row'); pg.wait_for_function("document.getElementById('actbar')&&!document.getElementById('actbar').hidden&&document.getElementById('actbar').textContent==='1 making'", timeout=20000)
-    check('G11 the Activity bar shows on every screen, not only Animations (here Family): "1 making"', pg.locator('#actbar').inner_text() == '1 making')
+    pg.goto(URL + '#family'); pg.wait_for_selector('#list .row'); pg.wait_for_function("document.getElementById('actbar')&&!document.getElementById('actbar').hidden&&document.getElementById('actbar').textContent.startsWith('1 making')", timeout=20000)
+    check('G11 the Activity bar shows on every screen, not only Animations (here Family): "1 making"', pg.locator('#actbar').inner_text().startswith('1 making'), pg.locator('#actbar').inner_text())
     QS['fail_get'] = True; pg.wait_for_selector('#qbar:not([hidden])', timeout=20000)
     check('G11 X21: after three failed reads the bar says "Cannot read the status right now. Trying again." and the old rows stay, greyed', pg.locator('#qbar').inner_text() == 'Cannot read the status right now. Trying again.' and 'qgrey' in pg.evaluate("document.body.className") and pg.locator('#actbar').is_visible())
     pg.screenshot(path=os.path.join(out, 'guideflow-x21.png')); nowords('the X21 bar')
@@ -772,9 +810,9 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     # ---- G12: the old status code and keys are gone, the page never tells him to reload ----
     src = open(os.path.join(ROOT, 'battle-guide.html'), encoding='utf-8').read()
     check('G12 the old status code is gone (names are checked by tools/guidegen/purge_test.py); no STAGE or PROG table is left', not re.search(r'\bSTAGE\b|\bPROG\b|loadProgress|watchProgress|STALL_MIN|GPEND|GKEPT|STALLED', src))
-    check('G12 no word of reload, refresh or keep this page open is in the page text of the file', not re.search(r'[Rr]eload|keep this page open|[Rr]efresh the', re.sub(r"//[^\n]*|/\*.*?\*/", '', src, flags=re.S).replace('RELOAD', '')) , [m for m in re.findall(r'.{30}[Rr]eload.{30}', src)][:3])
+    check('G12 no word of reload, refresh or keep this page open is in the page text of the file', not re.search(r'[Rr]eload|keep this page open|[Rr]efresh the', re.sub(r"//[^\n]*|/\*.*?\*/", '', src, flags=re.S).replace('RELOAD', '').replace('preload', '').replace('gtreload', '')) , [m for m in re.findall(r'.{30}[Rr]eload.{30}', src)][:3])   # preload is a video element property and gtreload the id of the Load it again (free) button, neither is a word on the screen
     ls = pg.evaluate("Object.keys(localStorage)")
-    check('G12 the page keeps no pending or kept request in this browser any more', not [k for k in ls if k.startswith('aot-guide-p') or k.startswith('aot-guide-k')], ls)
+    check('G12 the page keeps no pending or kept request in this browser any more', not [k for k in ls if (k.startswith('aot-guide-p') and k not in ('aot-guide-pra', 'aot-guide-prq')) or k.startswith('aot-guide-k')], ls)   # guidequeue1: aot-guide-prq (prompt notes in line) and aot-guide-pra (their answers) are kept on purpose; no video request is
     # ---- the stop-loss box stays: a third try with nearly the same note stops ----
     q_reset(); QS['puts'].clear()
     pg.goto(URL + '#anims/tom'); pg.wait_for_selector('#detail [data-qa=make]')
@@ -824,7 +862,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     wset('u1', use=dict(U1['use'], state='applying', run=78)); wait_line('Putting it in the game.'); pg.wait_for_timeout(300)
     check('G15 a row that goes back to applying stops saying In the game at once', not pg.evaluate("/In the game/.test(document.body.innerText)"), pg.evaluate("document.body.innerText")[:200])
     wset('u1', use=dict(U1['use'], state='failed', why='It did not reach the game.')); wait_line('Not in the game')
-    check('G13 failed: "Not in the game: <why> Tap Use this one again." with the one button Use this one', uline()[0] == 'Not in the game: It did not reach the game. Tap Use this one again.' and uline()[2] == ['Use this one'], uline())
+    check('G13 failed: "Not in the game: <why> Tap Use this one again." with the one button Use this one', uline()[0] == 'Not in the game: It did not reach the game. Tap Use this one again.' and uline()[2] == ['Use this one', 'Edit this clip'], uline())
     n1 = len(QS['puts']); DISP['posts'].clear(); pg.click('#gq [data-qa=use]'); pg.wait_for_selector('#guseyes'); pg.click('#guseyes'); wait_line('Putting it in the game.')
     check('G13 Use this one again after a failure saves wanted again and pokes the apply job', len(QS['puts']) == n1 + 1 and QS['doc']['items']['u1']['use']['state'] == 'wanted' and DISP['posts'] == [{'event_type': 'guide-apply'}], (QS['puts'][-1:], DISP['posts']))
     pg.wait_for_timeout(400); nowords('the sheet of a row being put in the game')
@@ -932,7 +970,8 @@ vm.runInContext(code,ctx);console.log(JSON.stringify(ctx.OUT));"""
     check('search, All shows the built third Vibe with no planned badge', pg.locator('#list .row[data-go=family]:not(.plan)').count() >= 1 and pg.locator('#list .row.plan[data-go=family]').count() == 0)
     pg.click('#list .row[data-go=family]:not(.plan) >> nth=0'); pg.wait_for_timeout(300)
     check('tapping the search result opens the built third Vibe', 'Not in the game yet' not in pg.locator('#detail').inner_text() and 'Star Baker' in pg.locator('#detail').inner_text())
-    check('the guide still loads no game engine', not [x for x in pg.evaluate("[...document.scripts].map(s=>s.src)") if '/engine/' in x])
+    ENG_OK = ('b3-spec.js', 'b3-vfx.js', 'vfx-library.js', 'vfx-paint.js', 'clip-ground.js')   # movebench3 and 7, rose-lava-xftr: the rules table, the effect drawers and the ground effects the workbench reads; nothing else of the engine
+    check('the guide still loads no game engine (only the five files the workbench reads)', not [x for x in pg.evaluate("[...document.scripts].map(s=>s.src)") if '/engine/' in x and x.split('/engine/')[1].split('?')[0] not in ENG_OK])
     check('planned pages: no script errors', not errs, errs)
     cx.close()
 
