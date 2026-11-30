@@ -40,5 +40,20 @@ It runs no game tests: the session runs those before calling it. If the rebase b
 Test `tools/ship_test.py` with local bare remotes (no network): clean push; main moved with a CHANGES and stamp conflict (both entries kept, mine on top, one stamp, tag check passes); main moves again between rebase and push (second try wins); a conflict in an unknown file exits 2 with the tree left clean; markers never reach a commit.
 Then rewrite "Push procedure" and the rebase bullets of claude/next.md (repo and Project copies, same text) and CLAUDE.md "Build label" to: "write the CHANGES heading, commit, run `python3 tools/ship.py <tag>`; never push work and stamp as two pushes". Keep the old hand steps under "If ship.py stops".
 
+## Built: shipfast1 (2026-11-30, commit c7284ee)
+
+| Thing | Before | After |
+|---|---|---|
+| Site uploaded each publish | 2.1 GB | 828 MB (under GitHub's 1 GB) |
+| Left off the site, added | none | art-factory/staging (964 MB), art-factory/benchmark (185 MB), art-factory/sandbox-* (87 MB) |
+| Push of only claude/ notes | full publish | no publish (`claude/**` in paths-ignore) |
+| Real run 46476384013 | checkout 61 s, upload 61 s (run 46475970324) | checkout 43 s, upload 24 s, deploy 23 s: 1 min 50 s of work |
+| Push to live | 3 to 4 min alone | 7 min 31 s this time, because it queued behind run 46475970324 (2.1 GB, its deploy step took 5 min 30 s) |
+
+- Step 1 result: the game and the 28 admin pages load from art-factory only `move-packets-slice.json` and the stage lab's `staging/<id>/battle_move_draft_<move>/preview.webm` or `safari_hvc1.mp4`; from tools only `art-library/wangen-jobs.json` (board.html, GitHub first); from docs nothing. tools/ and docs/ stay on the site (about 15 MB and 53 MB, nothing gained).
+- `aot-stage-lab.html` loads a clip from raw.githubusercontent.com (main) first, the site second. Not tested against the live raw host (the sandbox cannot reach it); a clip that fails there shows "Placeholder Actor (no clip yet)" as before.
+- Step 4 result: sparse copies of the old and new lists (2.1 GB, 828 MB) gave the same 459 failed requests in a Playwright run of index.html and every admin page (all `art/raw` thumbnails, off the site before this build). A run made at heavy load once showed a different art.html count; repeated alone it was 394 and 394.
+- The target (about 2 min a publish) is met for the work itself. Two pushes close together still wait for each other; shipfast2 removes the double push and the hand conflict fixing.
+
 ## What was not done
 Nothing in publish.yml or the push steps was changed by this session (planning only, on Fable; the builds are Sonnet 5.5 medium by handoff-rules row B: steps written here, tests catch mistakes).

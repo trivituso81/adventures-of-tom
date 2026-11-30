@@ -11562,7 +11562,7 @@
    "night": true,
    "auto": true,
    "title": "Faster publish: leave unused folders off the site",
-   "next": "A new version takes about 4 minutes to reach the phone because 2 GB is uploaded each time, and 1.25 GB of that is the art-factory folder the game never reads. This leaves off what no page reads. Starts by itself tonight, or press START.",
+   "next": "Done. A publish now carries 828 MB instead of 2.1 GB and does about 1 min 50 s of work (was 3 to 4 min). A push that lands while another publish runs still waits for it. Next card is c-shipfast2 (one command that ships a build).",
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-11-29",
@@ -11592,6 +11592,10 @@
     {
      "d": "2026-11-30",
      "t": "Shipped as shipfast1: a publish carries 0.8 GB instead of 2.1 GB, because art-factory staging, benchmark and sandboxes are left off the site"
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Built shipfast1 (pushed c7284ee). Site is 828 MB instead of 2.1 GB: art-factory staging, benchmark and sandbox-* are off it, claude/** is in paths-ignore, and the stage lab page loads clips from GitHub first. Same 404 list as the full tree (459 each). The real run of c7284ee: build 71 s (checkout 43, upload 24), deploy 23 s, 1 min 50 s of work, 7 min 31 s from push to live because it waited behind the previous 2.1 GB publish, whose deploy alone took 5 min 30 s. Next: shipfast2 (c-shipfast2) removes the hand conflict fixing."
     }
    ],
    "done": "2026-11-30"

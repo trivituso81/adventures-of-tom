@@ -40,6 +40,8 @@ What is in place:
 - `gh run list --workflow publish.yml --limit 5` shows the last publishes; a manual run with `dry_run` builds the bundle without putting it live.
 - Left off the site: `tools/sprite-bake/src` (244 MB, no page reads it). Add a folder to the `sparse-checkout` list in publish.yml only after proving no page loads from it: `art.html`, `portraits.html` and `flight-preview.html` read `art/raw` from the site today.
 
+shipfast1 (2026-11-30): the site is now 828 MB (it was 2.1 GB). `art-factory/staging`, `art-factory/benchmark` and `art-factory/sandbox-*` are also left off it, because no page loads from them except the stage lab (`aot-stage-lab.html`), which now reads clips from GitHub first. Measured on the real run of c7284ee: build 71 s (checkout 43 s, upload 24 s), deploy 23 s, so about 1 min 50 s of work a publish; from push to live it was 7 min 31 s only because it waited for the previous publish (2.1 GB, deploy step 5 min 30 s). `claude/**` is in `paths-ignore`, so a push of only notes starts no publish. A publish that waits behind another still adds that one's time. Notes: `claude/next-addendum-shipfast.md`.
+
 Not done yet (build `pubfast2`, plan in the Project doc `claude/next-addendum-pubfast1.md`): take `art/raw` off the site so a publish drops to about 1.5 minutes and the site gets under 1 GB.
 
 ## Cache tags and the service worker (since `sw1`, 2026-11-02)
