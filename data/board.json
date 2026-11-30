@@ -12417,12 +12417,13 @@
    "url": "https://claude.ai/code/session_01RXeukCackYXVCDr4THohXC",
    "title": "Build the clearer animation screen (Duo sideways)",
    "first": "2026-11-29T20:07:19-08:00",
-   "last": "2026-11-29T21:46:55-08:00",
+   "last": "2026-11-29T22:23:33-08:00",
    "tags": [
     "animux1"
    ],
    "cards": [
-    "c-animux1"
+    "c-animux1",
+    "c-animux2"
    ]
   },
   {
@@ -19928,8 +19929,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "fd041dd8cd1e2a42301b9c2da9f37385943d87aa",
- "synced_at": "2026-11-30T05:47:53+00:00",
+ "synced": "e7e569f5b94281a977263d9434a577120c811a7b",
+ "synced_at": "2026-11-30T06:24:22+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
