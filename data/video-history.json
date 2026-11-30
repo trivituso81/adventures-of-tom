@@ -1,6 +1,6 @@
 {
  "about": "videohist1: every battle video the wan-gen Action made (branch wangen), why it passed or was rejected, and whether it is in the game. Built by tools/videohist/build.py.",
- "built": "2026-11-29T06:57Z",
+ "built": "2026-11-30T01:05Z",
  "videos": [
   {
    "file": "deedee-cast-r3.mp4",
@@ -1496,11 +1496,11 @@
    "attempt": 1,
    "at": "2026-11-21T21:37:48.368808Z",
    "price": 0.785,
-   "verdict": "in_game",
+   "verdict": "unchecked",
    "reasons": [
     "Made before the automatic checks existed (or as a Battle Guide take). Claude checked it by eye; the job notes below say what was decided."
    ],
-   "in_game": "rose-lava",
+   "in_game": null,
    "strip": "art/video-history/rose-cushion-kling-r1.webp",
    "pad": null,
    "model": "kling"
@@ -2226,11 +2226,11 @@
    "attempt": 1,
    "at": "2026-11-21T19:37:22.395155Z",
    "price": 0.785,
-   "verdict": "in_game",
+   "verdict": "unchecked",
    "reasons": [
     "Made before the automatic checks existed (or as a Battle Guide take). Claude checked it by eye; the job notes below say what was decided."
    ],
-   "in_game": "rose-tackle",
+   "in_game": null,
    "strip": "art/video-history/rose-tackle-r4.webp",
    "pad": null,
    "model": "kling"
