@@ -11887,7 +11887,7 @@
    "theme": "Tools",
    "night": true,
    "title": "Battle Guide test: give its G checks their own move data",
-   "next": "tools/battle_guide_test.py runs 171 checks and then fails in the G blocks (and movestage1, guideedit1): they assume moves with no video, a staged move with a real prompt and fixed counts of rows, but every Tom move has a video now. Give the test its own copy of those moves instead of the live ones.",
+   "next": "Shipped as bgtestfix2: python3.13 tools/battle_guide_test.py runs to its last line and prints FAILS: [] (338 checks). The test serves its own copy of the moves it needs; the game's data is unchanged. Nothing for Tom.",
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-11-30",
@@ -11909,6 +11909,10 @@
     {
      "d": "2026-11-30",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as bgtestfix2: the G, U and M checks now use test data for Cartridge Blow, Starter Splash and Justin, the test sends no real notifications, and stale expectations match the page."
     }
    ],
    "chat": {
