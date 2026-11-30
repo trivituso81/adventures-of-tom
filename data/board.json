@@ -12054,7 +12054,7 @@
    "id": "c-candycrusher",
    "tag": "candycrusher",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle System",
    "night": false,
    "title": "Build Candy Crusher: new names and four video prompts",
@@ -12087,9 +12087,14 @@
     {
      "d": "2026-11-30",
      "t": "Session started on the Set C build (Mom Said One)."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDf8tQeVDunKnEB7BM",
     "opening": "\"Read CLAUDE.md and card c-candycrusher in data/board.json\""
    }
   },
@@ -12210,6 +12215,16 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukDf8tQeVDunKnEB7BM",
+   "title": "Build Candy Crusher: new names and four video prompts",
+   "first": "2026-11-30T15:51:08-08:00",
+   "last": "2026-11-30T15:51:08-08:00",
+   "tags": [],
+   "cards": [
+    "c-candycrusher"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukEnZtn9D7dTE1TGSNX",
    "title": "Three proposals: Rose's Sugar Rush becomes Candy Crusher",
@@ -19860,8 +19875,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "c8d05d5888c6e4615d11e1d915eb3f59bb98935d",
- "synced_at": "2026-11-30T23:47:44+00:00",
+ "synced": "084dad1cbcc27c2283c2624feffd91c94498f486",
+ "synced_at": "2026-11-30T23:51:58+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
