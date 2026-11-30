@@ -18385,8 +18385,21 @@
    "group": "Battle effects"
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vfx-status-badges-v1.png",
+     "date": "2026-11-30",
+     "from": "v1",
+     "at": 1796003224391,
+     "srv": "prop-vfx-status-badges@20261129T180315",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vfx-status-badges",
    "tab": "Props",
