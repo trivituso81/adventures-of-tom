@@ -1,3 +1,7 @@
+## animux-plan (2026-11-29): a design, nothing built: edit a clip yourself in the Battle Guide, and a clearer animation screen for the Duo held sideways
+
+Card c-animux-plan. Tom (11-29 19:53): "Design a feature in the animation area where I can do this all myself. Also refactor the current UI and UX for iPhone Duo landscape as right now it's cluttered and hard to use and navigate and the preview animation is hard to see". Plan `claude/animux-plan.md`, drawings `claude/animux-mock/` (three screens at 951 x 648, and today's screen). Measured today at that size: the preview is 489 x 274 (22 percent of the screen), the right pane is one 6,156 px scroll of 12 sections, 82 buttons. Design: one stage (623 x 350) with a Whole move / Body only switch, one timeline, a rail that shows one section at a time, Watch full screen; Edit clip trims, splits into parts, speeds a part, holds a pose and saves a new free take without touching the original. Board: Tom's decide card t-animux-decide, build cards c-animux1 and c-animux2 (Sonnet 5.5 high). Docs and board only; no page or game file changed; the full game test was skipped under the Battle Guide rule.
+
 ## 2026-11-30 (1): Art Library bake, prop-gate-town-school-open (`artbake1643`, made by the art-bake Action)
 
 - Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).

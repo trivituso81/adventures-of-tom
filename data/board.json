@@ -12098,9 +12098,9 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Design: edit a clip yourself, clearer animation screen",
-   "next": "In progress in the chat that opened it: look at the screen at the Duo's size, write the plan and the drawings, hand Tom one decide card.",
+   "next": "Shipped as animux-plan: claude/animux-plan.md and three drawings in claude/animux-mock. Tom's answer on the decide card starts the build.",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "t-animux-decide",
    "created": "2026-11-29",
    "changed": "2026-11-29",
    "chat": {
@@ -12124,8 +12124,103 @@
     {
      "d": "2026-11-29",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Measured today's screen at 951 x 648 (preview 22 percent of the screen, an 11 screen scroll, 82 buttons). Wrote the plan and three drawings. Added t-animux-decide, c-animux1, c-animux2."
     }
    ]
+  },
+  {
+   "id": "t-animux-decide",
+   "title": "Clip editor and new animation screen: say go",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "fyi": false,
+   "next": "Three drawings of the Battle Guide's animation screen at the Duo's sideways size are in the chat that made this card (and in the repo at claude/animux-mock). One stage, one timeline, one section at a time, and Edit clip: trim, split into parts, speed a part, hold a pose, save as a new free take. Tap one answer; it starts Claude card c-animux1, Build the clearer animation screen (Duo sideways).",
+   "choices": [
+    "Build both as drawn (Recommended)",
+    "Build the screen only",
+    "Change the design first"
+   ],
+   "leads": [
+    "The layout is built first, then Edit clip inside it. Two sessions.",
+    "Only the layout is built. Edit clip waits for you to ask again.",
+    "Nothing is built. Write what to change in the note; the design is redrawn."
+   ],
+   "blocks": [
+    "c-animux1"
+   ],
+   "created": "2026-11-29",
+   "changed": "2026-11-29",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Added by c-animux-plan."
+    }
+   ]
+  },
+  {
+   "id": "c-animux1",
+   "tag": "animux1",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Build the clearer animation screen (Duo sideways)",
+   "next": "Waits on Tom's answer on Clip editor and new animation screen: say go. Then build section 2 of claude/animux-plan.md.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-11-29",
+   "changed": "2026-11-29",
+   "prompt": {
+    "what": "Rebuilds the Move Workbench layout: one big stage, one timeline, a rail with one section at a time, Watch full screen.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a build with no written steps per control)",
+    "effort": "high (a large piece worked out in one session)",
+    "text": "Read CLAUDE.md, card c-animux1 and Tom's answer on t-animux-decide in data/board.json, then claude/animux-plan.md sections 1, 2 and 4 and the drawings in claude/animux-mock. Your first push is the commit board: start c-animux1. Build section 2 in battle-guide.html. First write the table of every control of today's sections and where it goes. Keep every control, pass the movebench page and section tests, look at pictures at the four Duo sizes and 867 x 669, and add a Tom look and feel card with where phone. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Added by c-animux-plan from claude/animux-plan.md."
+    }
+   ],
+   "waiting_on": "tom"
+  },
+  {
+   "id": "c-animux2",
+   "tag": "animux2",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Build Edit clip in the Battle Guide",
+   "next": "Waits on card Build the clearer animation screen (Duo sideways). Then build section 3 of claude/animux-plan.md.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-11-29",
+   "changed": "2026-11-29",
+   "prompt": {
+    "what": "Adds Edit clip: trim, split, speed a part, hold a pose, save as a new free take.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a build with no written steps per control)",
+    "effort": "high (a large piece worked out in one session)",
+    "text": "Read CLAUDE.md, card c-animux2 and Tom's answer on t-animux-decide in data/board.json, then claude/animux-plan.md section 3 and the drawing claude/animux-mock/animux-2-edit-clip.png. If Tom answered Build the screen only, retire this card and stop. Your first push is the commit board: start c-animux2. Verify the storage proposal against tools/clip-bake/bake_clip.py, tools/guidegen/use_take.py, worker.py and store.py before writing code, then build it with the tests the plan lists, and add a Tom look and feel card with where phone. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Added by c-animux-plan from claude/animux-plan.md."
+    }
+   ],
+   "waiting_on": "claude"
   }
  ],
  "sessions": [

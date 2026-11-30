@@ -1,0 +1,115 @@
+<!doctype html><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:951px;height:648px;overflow:hidden;background:#12262e;color:#e9f1f2;font:14px/1.3 -apple-system,"Inter","Segoe UI",Helvetica,Arial,sans-serif}
+.top{height:44px;display:flex;align-items:center;gap:10px;padding:0 10px;background:#17313b;border-bottom:1px solid #2b4a55}
+.back{color:#ffd24a;font-weight:700;font-size:15px}
+.name{font-weight:700;font-size:16px}.sub{color:#9fb7bd;font-size:13px;margin-left:6px;font-weight:400}
+.sp{flex:1}
+.chip{font-size:13px;color:#9fe3b1;display:flex;align-items:center;gap:6px}.chip i{width:8px;height:8px;border-radius:50%;background:#58d68d;display:block}
+.chip.w{color:#ffd24a}.chip.w i{background:#ffd24a}
+.b{height:34px;padding:0 13px;border-radius:9px;background:#2a5360;color:#e9f1f2;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.b.y{background:#ffd24a;color:#1b2a30}.b.g{background:transparent;border:1px solid #3a6270}.b.d{opacity:.45}
+.b.t{height:44px}
+.main{display:flex;height:604px}
+.left{width:639px;padding:8px 8px 0 8px;display:flex;flex-direction:column}
+.stage{width:623px;height:350px;border-radius:10px;overflow:hidden;position:relative;background:#0c1b20 url(bg.jpg) center/cover}
+.stage.body{background:linear-gradient(#1c3c47 0 78%,#13262d 78%)}
+.stage img.tom{position:absolute;bottom:14px;height:230px}
+.stage .foe{position:absolute;left:120px;bottom:52px;width:92px;height:70px;border-radius:50% 50% 44% 44%;background:#6b4a2f;box-shadow:inset -10px -8px 0 #553a24}
+.stage .foe:before,.stage .foe:after{content:"";position:absolute;top:22px;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:inset 3px 0 0 #222}
+.stage .foe:before{left:24px}.stage .foe:after{left:52px}
+.tag{position:absolute;top:8px;left:8px;background:rgba(10,24,29,.78);padding:4px 9px;border-radius:7px;font-size:13px;font-weight:600}
+.big{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:9px;background:rgba(10,24,29,.78);display:flex;align-items:center;justify-content:center;font-size:20px}
+.words{position:absolute;left:96px;bottom:140px;background:#f1d58c;color:#3a2a10;font-weight:800;padding:5px 10px;border-radius:8px;font-size:15px}
+.tr{display:flex;align-items:center;gap:6px;height:52px}
+.seg{display:inline-flex;border-radius:9px;overflow:hidden;border:1px solid #3a6270;height:34px}
+.seg span{flex:none;white-space:nowrap;padding:0 11px;display:flex;align-items:center;font-weight:700;font-size:13px;color:#b9cdd2}.seg span.on{background:#ffd24a;color:#1b2a30}
+.time{white-space:nowrap;font-variant-numeric:tabular-nums;color:#b9cdd2;font-size:13px;margin-left:2px}
+.tl{flex:1;background:#17313b;border:1px solid #2b4a55;border-radius:10px 10px 0 0;border-bottom:0;padding:6px 8px;position:relative;overflow:hidden}
+.ruler{display:flex;justify-content:space-between;color:#8fa9b0;font-size:12px;padding-left:64px;margin-bottom:3px}
+.row{display:flex;align-items:center;height:30px;margin-bottom:4px}.row.film{height:64px}
+.row b{width:64px;font-size:12px;color:#9fb7bd;font-weight:600}
+.lane{flex:1;height:100%;background:#102127;border-radius:6px;position:relative;overflow:hidden}
+.film .lane{display:flex}
+.film .lane img{height:64px;width:auto;flex:1;min-width:0;object-fit:cover;object-position:50% 12%}
+.mk{position:absolute;top:4px;height:22px;border-radius:6px;padding:0 7px;font-size:12px;font-weight:700;display:flex;align-items:center;background:#3d6f80;white-space:nowrap}
+.mk.s{background:#6a5a9e}
+.hit{position:absolute;top:22px;bottom:0;width:2px;background:#ff6b5e}.hit:before{content:"HIT";position:absolute;top:-1px;left:5px;font-size:11px;font-weight:800;color:#ff6b5e}
+.ph{position:absolute;top:22px;bottom:0;width:2px;background:#ffd24a}.ph:before{content:"";position:absolute;top:-4px;left:-6px;border:7px solid transparent;border-top-color:#ffd24a}
+.rail{width:312px;display:flex;border-left:1px solid #2b4a55;background:#152c35}
+.tabs{width:74px;border-right:1px solid #2b4a55;display:flex;flex-direction:column}
+.tabs div{height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#9fb7bd;gap:2px;position:relative}
+.tabs div u{font-size:19px;text-decoration:none;line-height:1}
+.tabs div.on{background:#1f4350;color:#fff;box-shadow:inset 3px 0 0 #ffd24a}
+.tabs div em{position:absolute;top:8px;right:12px;background:#ffd24a;color:#1b2a30;border-radius:8px;font-size:11px;font-style:normal;font-weight:800;padding:0 5px}
+.pan{flex:1;padding:10px 10px;overflow:hidden}
+.pan h3{font-size:15px;margin-bottom:2px}.pan p{color:#9fb7bd;font-size:13px;margin-bottom:8px}
+.take{display:flex;gap:8px;align-items:center;background:#1b3a45;border:1px solid #2b4a55;border-radius:9px;padding:5px;margin-bottom:6px}
+.take.on{border-color:#ffd24a}
+.take .th{width:46px;height:46px;border-radius:6px;background:#254a57;overflow:hidden;flex:none}.take .th img{height:58px;margin:-2px 0 0 -6px}
+.take strong{font-size:13.5px;display:block}.take small{font-size:12px;color:#9fb7bd}
+.col{display:flex;flex-direction:column;gap:6px}
+.lab{font-size:12.5px;color:#9fb7bd;font-weight:600;margin:8px 0 4px}
+.chips{display:flex;gap:5px;flex-wrap:wrap}.chips span{min-width:42px;height:38px;border-radius:8px;background:#234856;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13.5px;padding:0 8px}
+.chips span.on{background:#ffd24a;color:#1b2a30}
+.sum{background:#102127;border-radius:8px;padding:7px 9px;font-size:13px;margin-top:8px}.sum b{color:#ffd24a}
+.part{position:absolute;top:0;bottom:0;border:2px solid #4f8ea3;border-radius:6px;overflow:hidden;display:flex}
+.part img{height:100%;flex:1;min-width:0;object-fit:cover;object-position:50% 12%}
+.part.sel{border-color:#ffd24a;box-shadow:0 0 0 2px rgba(255,210,74,.35)}
+.part.cut{border-style:dashed;border-color:#5b6f76;opacity:.35}
+.part.hold{background:repeating-linear-gradient(135deg,#2a5360 0 6px,#1e3d48 6px 12px);border-color:#9fe3b1}
+.pl{position:absolute;font-size:12px;font-weight:700;white-space:nowrap}
+.hand{position:absolute;top:26px;width:12px;height:76px;border-radius:5px;background:#ffd24a}
+.watch .stage{width:951px;height:535px;border-radius:0}.watch .stage img.tom{height:352px;bottom:22px}
+.watch .foe{transform:scale(1.5);left:200px!important;bottom:86px!important}
+.note{position:absolute;left:0;right:0;bottom:0;height:22px;font-size:12px;color:#8fa9b0;padding-left:72px}
+</style>
+<body><script>
+const s=+(new URLSearchParams(location.search).get('s')||1);
+const F=n=>`f_${String(n).padStart(2,'0')}.png`;
+const topBar=(st,cls)=>`<div class="top"><span class="back">‹ Tom</span><span class="name">Lounge Pass Flex<span class="sub">Basic · should run 1.8 to 2.8 s</span></span><span class="sp"></span><span class="chip ${cls}"><i></i>${st}</span><span class="b g d">Undo</span><span class="b">Save draft</span><span class="b y">Finished</span></div>`;
+const tabs=on=>`<div class="tabs">`+[['▶','Video'],['✂','Edit clip'],['⏱','Timing'],['▦','Stage',1],['✦','Effects',2],['♪','Sound',1],['↺','Versions'],['✉','Note']].map((t,i)=>`<div class="${i==on?'on':''}"><u>${t[0]}</u>${t[1]}${t[2]?`<em>${t[2]}</em>`:''}</div>`).join('')+`</div>`;
+const strip=(a,b,st=1)=>{let h='';for(let i=a;i<=b;i+=st)h+=`<img src="${F(i)}">`;return h};
+let H='';
+if(s==1){H=topBar('Saved','')+`<div class="main"><div class="left">
+<div class="stage"><span class="tag">Whole move, as the game plays it</span><span class="big">⤢</span><div class="foe"></div><span class="words">NOT ON THE LIST</span><img class="tom" src="${F(9)}" style="right:150px"></div>
+<div class="tr"><span class="b y t" style="width:74px">Play</span><span class="b t">‹</span><span class="b t">›</span><span class="seg" style="height:44px"><span class="on">1x</span><span>½</span><span>¼</span></span><span class="b t g">Loop</span><span class="b t g">Sound on</span><span class="sp"></span><span class="seg" style="height:44px"><span class="on">Whole move</span><span>Body only</span></span></div>
+<div class="tl"><div class="ruler"><span>0 s</span><span>0.5</span><span>1.0</span><span>1.5</span><span>2.0</span><span>2.5</span><span>2.8 s</span></div>
+<div class="row film"><b>Body video</b><div class="lane">${strip(2,22,2)}</div></div>
+<div class="row"><b>Effects</b><div class="lane"><span class="mk" style="left:54%">Brass rings</span><span class="mk" style="left:74%">Status badges</span></div></div>
+<div class="row"><b>Sound</b><div class="lane"><span class="mk s" style="left:17%">ding</span></div></div>
+<div class="hit" style="left:372px"></div><div class="ph" style="left:300px"></div></div></div>
+<div class="rail">${tabs(0)}<div class="pan"><h3>Body video</h3><p>The video of Tom this move plays.</p>
+<div class="take on"><div class="th"><img src="${F(9)}"></div><div><strong>Take 8 · in the game</strong><small>Wan, 5 s · checks passed</small></div></div>
+<div class="take"><div class="th"><img src="${F(12)}"></div><div><strong>Take 9 · your upload</strong><small>8 s · free · not used yet</small></div></div>
+<div class="take"><div class="th"><img src="${F(5)}"></div><div><strong>Take 7</strong><small>Wan, 5 s · arm near edge</small></div></div>
+<div class="col" style="margin-top:10px"><span class="b y t">Use take 9</span><span class="b t">✂ Edit this clip</span><span class="b t g">Make another ($0.75)</span><span class="b t g">Upload my own video</span><span class="b t g">Prompt and notes</span></div></div></div></div>`}
+if(s==2){H=topBar('Editing take 9 · not saved','w')+`<div class="main"><div class="left">
+<div class="stage body"><span class="tag">Body only · your edit, playing</span><span class="big">⤢</span><img class="tom" src="${F(13)}" style="left:50%;transform:translateX(-50%);height:300px;bottom:20px"></div>
+<div class="tr"><span class="b y t" style="width:74px">Play</span><span class="b t">‹</span><span class="b t">›</span><span class="seg" style="height:44px"><span class="on">1x</span><span>½</span><span>¼</span></span><span class="b t g">Loop</span><span class="time">2.1 s of 4.4 s</span><span class="sp"></span><span class="b t">✂ Split</span><span class="b t g">Before / after</span></div>
+<div class="tl"><div class="ruler" style="padding-left:0"><span>0 s</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8 s</span></div>
+<div style="position:relative;height:82px;margin-top:2px">
+<div class="part" style="left:0;width:115px">${strip(1,5,2)}</div>
+<div class="part" style="left:119px;width:74px">${strip(6,8,1)}</div>
+<div class="part" style="left:197px;width:36px">${strip(9,9)}</div>
+<div class="part sel" style="left:237px;width:190px">${strip(10,16,2)}</div>
+<div class="part hold" style="left:431px;width:40px"></div>
+<div class="part" style="left:475px;width:88px">${strip(17,20,1)}</div>
+<div class="part cut" style="left:567px;width:54px">${strip(22,23)}</div>
+</div>
+<div style="position:relative;height:20px;margin-top:5px">
+<span class="pl" style="left:4px;color:#9fd2e3">Pull · 2x</span><span class="pl" style="left:123px;color:#9fd2e3">Flash · 1x</span><span class="pl" style="left:240px;color:#ffd24a">Snooty pose · 1x</span><span class="pl" style="left:429px;color:#9fe3b1">+0.5 s</span><span class="pl" style="left:479px;color:#9fd2e3">Tuck · 2x</span><span class="pl" style="left:569px;color:#8fa9b0">cut off</span></div>
+<div class="hand" style="left:2px"></div><div class="hand" style="left:570px"></div>
+<div class="hit" style="left:246px;top:24px;bottom:22px"></div><div class="ph" style="left:330px;top:24px;bottom:22px"></div></div></div>
+<div class="rail">${tabs(1)}<div class="pan"><h3>Snooty pose</h3><p>The part you tapped. 2.5 s of the video.</p>
+<div class="lab" style="margin-top:0">Speed of this part</div><div class="chips"><span>½</span><span>¾</span><span class="on">1x</span><span>1½</span><span>2x</span><span>3x</span></div>
+<div class="lab">Hold the last picture</div><div class="chips"><span>None</span><span>¼ s</span><span class="on">½ s</span><span>1 s</span></div>
+<div class="lab">This part</div><div class="chips"><span>Name it</span><span>Hit lands here</span><span style="color:#ff9d93">Delete</span></div>
+<div class="sum">Was <b>8.0 s</b>. Now <b>4.4 s</b>.<br>This move should run 1.8 to 2.8 s. <span style="color:#ffd24a">1.6 s over.</span></div>
+<div class="col" style="margin-top:8px"><span class="b y t">Save as take 10 (free)</span><span class="b t g">Start over</span></div></div></div></div>`}
+if(s==3){H=`<div class="watch"><div class="stage"><span class="tag">Lounge Pass Flex · whole move</span><span class="big">✕</span><div class="foe"></div><span class="words" style="left:190px;bottom:240px;font-size:20px">NOT ON THE LIST</span><img class="tom" src="${F(9)}" style="right:230px"></div>
+<div style="padding:8px 10px;background:#17313b;height:113px"><div class="tr" style="height:48px"><span class="b y t" style="width:74px">Play</span><span class="b t">‹</span><span class="b t">›</span><span class="seg" style="height:44px"><span class="on">1x</span><span>½</span><span>¼</span></span><span class="b t g">Loop</span><span class="b t g">Sound on</span><span class="b t g">Then a monster answers</span><span class="sp"></span><span class="seg" style="height:44px"><span class="on">Whole move</span><span>Body only</span></span></div>
+<div style="height:40px;margin-top:6px;border-radius:6px;overflow:hidden;display:flex;position:relative;background:#102127">${strip(2,23,1)}<div class="hit" style="left:560px;top:0"></div><div class="ph" style="left:440px;top:0"></div></div></div></div>`}
+document.body.innerHTML=H;
+</script>
