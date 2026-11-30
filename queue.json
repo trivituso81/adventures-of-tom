@@ -4079,12 +4079,11 @@
     "n": 1
    },
    "use": {
-    "state": "applying",
+    "state": "live",
     "at": "2026-11-30T22:57:30Z",
-    "since": "2026-11-30T22:57:30Z",
-    "build": "",
-    "why": "",
-    "run": 46532129479
+    "since": "2026-11-30T23:02:51Z",
+    "build": "guideuse-46532129479",
+    "why": ""
    },
    "left": false,
    "dry": false,
