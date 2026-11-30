@@ -21,6 +21,7 @@ import threading, http.server, socketserver, functools, os, sys, re, json, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'movebench'))
 import schema
 from playwright.sync_api import sync_playwright
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)))); import railshim  # animux1: tabs open before a tap
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'tools', 'shots', 'movebench'); os.makedirs(OUT, exist_ok=True)
 class Q(http.server.SimpleHTTPRequestHandler):
@@ -92,7 +93,7 @@ with sync_playwright() as pw:
         open_anim(pg, 'move:kettlebell_swing')
         pg.wait_for_timeout(600)
         L = pg.evaluate("""()=>{ const q=s=>document.querySelector(s),r=e=>e&&e.getBoundingClientRect(),slot=r(q('#benchslot')),secs=[...document.querySelectorAll('#wbsecs .wbcol > section')].map(s=>s.id),
-            sec=r(q('#wbsecs')),bot=r(q('.wb-bottom')),top=r(q('.wb-top')),fr=r(q('#benchframe')),h2=q('.wb-top h2'),back=r(q('#bclose')),stat=q('#wbstat');
+            sec=r(q('#wbsecs')),bot=r(q('.wb-acts')),top=r(q('.wb-top')),fr=r(q('#benchframe')),h2=q('.wb-top h2'),back=r(q('#bclose')),stat=q('#wbstat');
           const hit=document.elementFromPoint(slot.left+slot.width/2,slot.top+slot.height/2);
           return {slot:[slot.left,slot.top,slot.width,slot.height],secs,sec:[sec.left,sec.top],bot:[bot.top,bot.bottom,bot.height],top:[top.top,top.bottom],frame:[fr.left,fr.top,fr.width,fr.height],onTop:!!hit&&hit.id==='benchframe',
             h2:h2&&h2.textContent,back:back&&[back.width,back.height],stat:stat&&stat.textContent,sw:document.documentElement.scrollWidth,iw:innerWidth,ih:innerHeight,wbsw:q('#wb').scrollWidth,wbcw:q('#wb').clientWidth,
@@ -107,12 +108,34 @@ with sync_playwright() as pw:
         if sl[2] < 300: fail('%s: the preview box is only %.0f px wide' % (name, sl[2]))
         if any(abs(a - b) > 1.5 for a, b in zip(L['frame'], sl)): fail('%s: the frame is not on the box: %s vs %s' % (name, L['frame'], sl))
         if not L['onTop']: fail('%s: something covers the preview frame' % name)
-        if L['bot'][1] > h + 1 or L['bot'][2] < 30: fail('%s: the bottom bar is cut off (%s)' % (name, L['bot']))
+        if L['bot'][1] > h + 1 or L['bot'][2] < 30: fail('%s: the action buttons (top bar) are cut off (%s)' % (name, L['bot']))
         if L['sw'] > L['iw'] + 1 or L['wbsw'] > L['wbcw'] + 1: fail('%s: the page scrolls sideways' % name)
         side = w > h or w >= 760
         if side and not L['sec'][0] >= sl[0] + sl[2] - 2: fail('%s: the sections are not beside the preview (sections at x %.0f, preview ends at %.0f)' % (name, L['sec'][0], sl[0] + sl[2]))
         if not side and not L['sec'][1] >= sl[1] + sl[3] - 2: fail('%s: the sections are not under the preview' % name)
         if not (L['video'] and L['prompt'] and L['note'] and L['stageMsg'] and L['gen']): fail('%s: the Body video section lost a part of the old sheet: %s' % (name, {k: L[k] for k in ('video', 'prompt', 'note', 'gen')}))
+        # animux1: one stage, one timeline, one section at a time. The actions live in the top bar, there is no bottom bar, a rail of tabs picks the section.
+        RL = pg.evaluate("""()=>{ const q=s=>document.querySelector(s),vis=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden',
+            tabs=[...document.querySelectorAll('#wbnav [data-wbgo]')].map(b=>b.dataset.wbgo),
+            acts=['wbundo','wbreset','wbsave','wbfin','wbno'].map(id=>!!document.getElementById(id)&&!!document.getElementById(id).closest('.wb-top')),
+            shown=[...document.querySelectorAll('#wbsecs .wbcol > section')].filter(vis).map(s=>s.id);
+          return {noBottom:!q('.wb-bottom'),tabs,acts,shown,wide:q('#sheet').dataset.wide==='1',pressed:[...document.querySelectorAll('#wbnav [aria-pressed=true]')].length,
+                  tl:vis(q('#bnbar'))&&vis(q('#bnrow')),stage:vis(q('#benchframe')),ctl:['bnplay','bnloop','bnmute'].every(id=>vis(document.getElementById(id)))}; }""")
+        if not RL['noBottom']: fail('%s: the old bottom bar is still on the page' % name)
+        if not all(RL['acts']): fail('%s: Undo, Reset, Save draft, Finished and Not yet are not all in the top bar: %s' % (name, RL['acts']))
+        if not (RL['tl'] and RL['stage'] and RL['ctl']): fail('%s: the stage, the transport (Play, Loop, Mute) and the timeline are not all on screen: %s' % (name, RL))
+        if not RL['wide']:
+            if len(RL['tabs']) < 6 or RL['tabs'][:1] != ['video']: fail('%s: the rail of tabs is %s' % (name, RL['tabs']))
+            if len(RL['shown']) != 1: fail('%s: %d sections are on screen at once (%s), expected one' % (name, len(RL['shown']), RL['shown']))
+            if RL['pressed'] != 1: fail('%s: %d rail tabs are marked as the open one' % (name, RL['pressed']))
+            if not side:   # upright: a finger scrolls down to the tabs, the small player takes the top, the tabs sit under it (the page scrolls for a tap on a tab the same way)
+                pg.evaluate("()=>{const b=document.getElementById('wbbody');b.scrollTop=300;b.dispatchEvent(new Event('scroll'));wbGo('video')}"); pg.wait_for_function("()=>document.getElementById('wbprev').classList.contains('small')", timeout=5000); pg.wait_for_timeout(500)
+            for tab in ('timing', 'stage', 'effects', 'sound', 'versions', 'note', 'video'):
+                pg.click('#wbnav [data-wbgo=%s]' % tab); pg.wait_for_timeout(150)
+                SH = pg.evaluate("""()=>[...document.querySelectorAll('#wbsecs .wbcol > section')].filter(s=>s.getClientRects().length>0).map(s=>s.id)""")
+                if tab == 'note': ok = SH == ['s-note'] or SH == ['s-note', 's-mani'] or SH[:1] == ['s-note']
+                else: ok = SH[:1] == ['s-' + tab]
+                if not ok: fail('%s: the %s tab shows %s' % (name, tab, SH))
         pg.screenshot(path=os.path.join(OUT, 'page-%s-%dx%d-top.png' % (name, w, h)))
         # movebench16: the wide layout (1300 px or wider, wider than tall): the list stays on the left at 300 px, the preview and Earlier versions in the middle, the sections in two columns; at 829 wide the list is under the page
         WD = pg.evaluate("""()=>{ const q=s=>document.querySelector(s),r=e=>e&&e.getBoundingClientRect(),d=r(q('#detail')),sh=r(q('#sheet')),pv=r(q('#wbprev')),ver=q('#s-versions'),vid=r(q('#s-video')),stg=r(q('#s-stage')),tim=r(q('#s-timing')),nav=r(q('#wbnav')),sec=r(q('#wbsecs')),
@@ -145,7 +168,7 @@ with sync_playwright() as pw:
             if not WD['dim'] and w < 560: fail('%s: the dimmer is missing' % name)
         # every Timing control can be reached and tapped: scrolled to, on screen, nothing over it, big enough
         pg.click('[data-wbgo=timing]'); pg.wait_for_timeout(500)
-        C = pg.evaluate("""()=>{ const out=[],bar=document.querySelector('.wb-bottom').getBoundingClientRect();
+        C = pg.evaluate("""()=>{ const out=[],bar={top:innerHeight,bottom:innerHeight,height:0};
           for(const b of document.querySelectorAll('#s-timing button[data-wb], #s-timing input')){ if(b.closest('[hidden]')) continue; b.scrollIntoView({block:'center'});
             const r=b.getBoundingClientRect(),top=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
             out.push({id:b.dataset.wb||b.id,w:Math.round(r.width),h:Math.round(r.height),inView:r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=bar.top+1,free:!!top&&(top===b||b.contains(top))}); }
@@ -546,7 +569,7 @@ with sync_playwright() as pw:
         pg = br.new_page(viewport={'width': w, 'height': h}); watch2(pg)
         pg.goto(BASE + '/battle-guide.html?gh=%s#anims/move:kettlebell_swing' % GHB); pg.wait_for_selector('#wb', timeout=90000); pg.wait_for_function("()=>WB.file&&WB.src==='api'", timeout=30000)
         pg.click('[data-wb="shake:3"]'); pg.wait_for_timeout(200)
-        B_ = pg.evaluate("""()=>{const out={},bar=document.querySelector('.wb-bottom').getBoundingClientRect();
+        B_ = pg.evaluate("""()=>{const out={},bar={top:innerHeight,bottom:innerHeight,height:0};
           for(const id of ['wbundo','wbreset','wbsave','wbfin']){const b=document.getElementById(id),r=b.getBoundingClientRect(),top=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
             out[id]={w:Math.round(r.width),h:Math.round(r.height),inView:r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1,free:!!top&&(top===b||b.contains(top)),dis:b.disabled}}
           out.bar=[Math.round(bar.top),Math.round(bar.bottom),Math.round(bar.height)];out.ih=innerHeight;out.sw=document.documentElement.scrollWidth;out.iw=innerWidth;return out;}""")
@@ -564,7 +587,7 @@ with sync_playwright() as pw:
         if C_['wbfin']['hid'] or C_['wbno']['hid'] or not (C_['wbfin']['inView'] and C_['wbno']['inView']) or C_['wbfin']['h'] < 36 or C_['wbno']['h'] < 36: fail('%s: the question after Finished is not usable: %s' % (name, C_))
         pg.screenshot(path=os.path.join(OUT, 'save-ask-%s-%dx%d.png' % (name, w, h)))
         pg.close()
-        notes.append('%s %dx%d: bottom bar %d px high, Save draft %dx%d, Finished %dx%d' % (name, w, h, B_['bar'][2], B_['wbsave']['w'], B_['wbsave']['h'], B_['wbfin']['w'], B_['wbfin']['h']))
+        notes.append('%s %dx%d: action buttons %d px high, Save draft %dx%d, Finished %dx%d' % (name, w, h, B_['bar'][2], B_['wbsave']['w'], B_['wbsave']['h'], B_['wbfin']['w'], B_['wbfin']['h']))
     # ---------- 6. nothing was sent anywhere ----------
     bad = [x for x in sent if not x[1].startswith(BASE)]  # (the pages of the saving checks above use their own watcher)
     if bad: fail('the page sent or asked for something outside this site that is not a plain read: %s' % bad[:3])

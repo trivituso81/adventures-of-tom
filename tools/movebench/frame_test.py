@@ -5,6 +5,7 @@ the list of changes a save writes (wbDiff.frame); the Make another price does no
 makes a request that is not a GET to this site.  Usage: python3 -I tools/movebench/frame_test.py   Prints FAILS: [] when all pass."""
 import threading, http.server, socketserver, functools, os, sys, re
 from playwright.sync_api import sync_playwright
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)))); import railshim  # animux1: tabs open before a tap
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass

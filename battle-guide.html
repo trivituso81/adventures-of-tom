@@ -142,7 +142,6 @@ textarea{min-height:92px;resize:vertical}
 .bctl button{padding:8px 12px;min-height:40px}
 .bctl .bsp[aria-pressed=true],.bctl #bnloop[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
 .bctl #bnplay{background:var(--accent);color:var(--on-accent);font-weight:800;min-width:96px}
-.bctl #bnclock{margin-left:auto;color:var(--muted);font-size:13px}
 #benchframe{position:fixed;z-index:22;border:0;border-radius:12px;background:#0b1a16;display:none}
 /* movebench2: the bar under the preview. One lane per layer on one clock, the HIT line and the playhead you drag. */
 .bbar{--body:#7cc4f2;--stage:#d7a4f5;--fx:#ff8c5a;--snd:#8fe3a6;--hit:#ffd34d;position:relative;padding:2px 8px 8px;margin:2px 0 0;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
@@ -233,7 +232,7 @@ a.play.fight{background:var(--surface);border:1px solid var(--accent);color:var(
 .wb-top .wsub{margin:1px 0 0;font-size:12px;color:var(--muted);line-height:1.25}
 .wbstat{flex:none;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--well);white-space:nowrap}
 .wbstat.chg{border-color:#d9a82b;color:#ffd34d}.wbstat.nov{color:var(--prob-text);border-color:var(--prob)}
-.wb-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:14px}
+.wb-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;padding-bottom:14px}   /* animux1: no scroll anchoring, the preview shrinking to the small player must not pull the page back to the top */
 .wb-prev{position:sticky;top:0;z-index:3;background:var(--surface);padding:8px 12px 2px;border-bottom:1px solid var(--line)}
 .wb-prev .bench{margin:0}
 .wb-secs{padding:0 12px}
@@ -305,12 +304,6 @@ a.play.fight{background:var(--surface);border:1px solid var(--accent);color:var(
 .sndl li{flex-wrap:wrap;align-items:center}.sndn{flex:1 1 160px;min-width:0}.sndn b{font-size:12px;color:var(--muted);margin-right:6px}
 .wbl{list-style:none;margin:0;padding:0}.wbl li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.wbl li:first-child{border-top:0}
 .wbl .tm{flex:none;min-width:58px;font-weight:800;color:var(--accent);font-size:13px}.wbl .dt{color:var(--muted);font-size:12px}
-.wb-bottom{flex:none;border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--surface)}
-.wb-bottom .wbu{flex:1 1 180px;min-width:0;font-size:13px;line-height:1.25}.wb-bottom .wbu b{display:block;font-size:14px}.wb-bottom .wbu span{color:var(--muted);font-size:12px}
-.wb-bottom button{flex:none;min-height:44px;padding:8px 14px;font-weight:700}
-.wb-bottom button:disabled{opacity:.45}
-.wb-bottom #wbfin{background:var(--accent);color:var(--on-accent)}.wb-bottom .wbu.err b{color:var(--prob-text)}
-@media (max-width:560px){.wb-bottom{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom));gap:6px}.wb-bottom .wbu{flex:1 1 100%}.wb-bottom .wbu span{display:none}.wb-bottom button{flex:1 1 0;padding:6px;min-height:42px}}
 .wbver{list-style:none;margin:8px 0 0;padding:0}.wbver li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.wbver li:first-child{border-top:0}
 .wbver .vw{flex:1 1 auto;min-width:0}.wbver .vw b{display:block;font-size:13px}.wbver .vw span{display:block;font-size:12px;color:var(--muted)}.wbver button{flex:none;min-height:40px;padding:4px 12px}
 /* upright: the preview shrinks to a small player while the page is scrolled to a setting */
@@ -322,6 +315,8 @@ a.play.fight{background:var(--surface);border:1px solid var(--accent);color:var(
 .wb-prev.small .bctl button{padding:5px 8px;min-height:36px;font-size:13px}
 .wb-prev.small .bctl #bnplay{min-width:70px}
 .wb-prev.small .bctl #bnclock{margin-left:0}
+.bbig{display:none}.wb-prev.small .bbig{display:inline-flex;align-items:center}
+.wb-prev.small #bnrow,.wb-prev.small #bnbar,.wb-prev.small .bwho,.wb-prev.small .bspd,.wb-prev.small #bnloop,.wb-prev.small #bnmute{display:none!important}   /* animux1: upright, the small player keeps the stage and Play; the rest is back at the top of the page */
 .wb-prev.small .bbar{grid-column:1 / -1;grid-row:2;margin:2px 0 4px}
 .wb-prev.small .bbar .ln{height:14px;margin-top:2px}
 .wb-prev.small .bbar .ln .it{line-height:10px;font-size:8px}
@@ -330,10 +325,10 @@ a.play.fight{background:var(--surface);border:1px solid var(--accent);color:var(
  .wb-prev{position:static;overflow-y:auto;overscroll-behavior:contain;border-bottom:0;border-right:1px solid var(--line);padding-bottom:10px}
  .wb-secs{overflow-y:auto;overscroll-behavior:contain;padding-bottom:14px}
  .wb-top{min-height:44px;padding:3px 12px}.wb-top h2{font-size:17px}
- .wb-bottom{padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom))}.wb-bottom button{min-height:40px}
  .wb-prev.small{display:block}
 }
-@media (min-width:900px) and (min-aspect-ratio:1/1){ .wb-body{grid-template-columns:54% minmax(0,1fr)} }
+@media (min-width:800px) and (min-aspect-ratio:1/1){ .wb-body{grid-template-columns:58% minmax(0,1fr)} }
+@media (min-width:900px) and (min-aspect-ratio:1/1){ .wb-body{grid-template-columns:67% minmax(0,1fr)} }
 /* movebench16: the wide layout (the Admin Dashboard's Animations pane, 1300 px or wider and wider than tall). The animation list stays on the left (300 px, the owners column steps aside), the workbench fills the rest: the preview, its bar and Earlier versions in the middle, the sections in two columns on the right. */
 .wbcol{display:contents}
 @media (min-width:1300px) and (min-aspect-ratio:1/1) and (min-height:560px){
@@ -347,6 +342,112 @@ a.play.fight{background:var(--surface);border:1px solid var(--accent);color:var(
  #sheet[data-mode=bench][data-wide] .wbcol{display:block;min-width:0}
  #sheet[data-mode=bench][data-wide] #wbcC{grid-column:1 / -1}
  #sheet[data-mode=bench][data-wide] .wb-prev #s-versions{margin-top:12px;padding-bottom:6px}
+}
+
+/* animux1 (Tom 2026-11-29: the animation screen was cluttered and hard to use, and the preview hard to see). One stage, one timeline, one section at a time (claude/animux-plan.md section 2).
+   The top bar holds Back, the name, the status and Undo, Reset, Save draft, Finished (there is no bottom bar). The stage, its transport and the timeline are on the left; a rail of tabs picks the section the panel shows.
+   Wide enough (the Duo opened sideways) the rail is a column; narrower or upright it is a row of the same tabs under the transport. The wide layout of movebench16 keeps every section on show. */
+.wb{position:relative}
+.wb-top{gap:8px}
+.wbstat{white-space:normal;text-align:center;line-height:1.15;max-width:150px}
+.wb-acts{flex:none;display:flex;gap:6px;align-items:center}
+.wb-acts button{min-height:44px;padding:6px 12px;font-weight:700;font-size:14px}
+.wb-acts button:disabled{opacity:.45}
+.wb-acts #wbfin{background:var(--accent);color:var(--on-accent)}
+.wbu{position:absolute;right:10px;bottom:10px;left:10px;max-width:440px;margin-left:auto;z-index:6;display:none;background:var(--card);border:1px solid var(--accent);border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.3;box-shadow:0 4px 18px #000a}
+.wbu.live{display:block}.wbu b{display:block;font-size:14px}.wbu span{color:var(--muted);font-size:12px}.wbu.err{border-color:var(--prob)}.wbu.err b{color:var(--prob-text)}
+@media (max-width:559px){#sheet[data-mode=bench] .wb-top{flex-wrap:wrap;row-gap:4px;padding:4px 8px}#sheet[data-mode=bench] .wb-top .wt{flex:1 1 40%}.wb-acts{flex:1 1 100%;order:3}.wb-acts button{flex:1 1 0;padding:6px 4px}}
+/* the stage and its transport */
+.wb-prev .btag{display:none}
+.bctl{gap:6px;justify-content:flex-start;margin:8px 0 4px}
+.bctl button{min-height:44px;padding:6px 10px;font-size:14px}
+.bctl .bst{min-width:44px;padding:6px 8px}
+.bctl #bnplay{min-width:76px}
+.bctl .bwho{margin-left:auto}
+.bctl .bspd button,.bctl .bwho button{min-height:44px}
+.bctl .bspd button{padding:6px 10px}
+.bctl .bwho button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.brow{display:flex;align-items:center;gap:8px;margin:0 0 2px;min-height:40px}
+.brow #bnclock{flex:1 1 auto;min-width:0;color:var(--muted);font-size:13px}
+.brow #scrub{flex:1 1 120px;min-width:90px;height:40px;accent-color:var(--accent)}
+.brow #bnans{flex:none;min-height:40px;padding:2px 12px;font-size:13px}
+.brow #bnans[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.bslot #stage{position:absolute;inset:0;height:100%;border-radius:0}
+#s-video>#stage,#s-video>.ctl,#s-video>#fno{display:none}
+#benchover{position:fixed;z-index:23;width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#0b1a16cc;border:1px solid #ffffff55;color:#fff}
+#benchover[hidden]{display:none}
+@media (min-aspect-ratio:1/1),(min-width:760px){.bslot{width:100%}}
+/* the timeline: the Video lane is a filmstrip, the other lanes are a little taller than before */
+.bbar .ln{height:24px}
+.bbar .ln[data-lane=video],.bbar .ln[data-lane=wind]{height:44px}
+.bbar .ln.body .it[data-k=video]{padding:0;background:#1d3b46}
+.bbar .it canvas.film{display:block;position:absolute;left:0;top:0;width:100%;height:100%}
+.bbar .ln .it{line-height:20px;font-size:11px}
+.bbar .ln .lb{font-size:11px}
+.wb-prev.small .brow{display:none}
+.wb-prev.small .bbar .ln,.wb-prev.small .bbar .ln[data-lane=video],.wb-prev.small .bbar .ln[data-lane=wind]{height:16px}
+/* Watch: the stage, its transport and the clock bar fill the screen */
+body.wbwatch .wb-prev{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:center;padding:10px 12px;background:var(--surface);border:0;overflow:hidden}
+body.wbwatch .wb-prev .bench{display:flex;flex-direction:column}
+body.wbwatch .wb-prev .bslot{flex:none;width:min(100%,calc((100vh - 150px)*16/9));margin:0 auto}
+body.wbwatch .wb-prev .bctl{justify-content:center}
+body.wbwatch .wb-prev .brow{justify-content:center}
+body.wbwatch .wb-prev.small .brow{display:flex}
+body.wbwatch .wb-prev .bbar .ln[data-lane=video],body.wbwatch .wb-prev .bbar .ln[data-lane=wind]{height:30px}
+body.wbwatch .wb-prev #wbpink{display:none}
+/* the rail and the panel */
+.wb-sub{display:flex;gap:6px;padding:8px 12px 0;overflow-x:auto;scrollbar-width:none}
+.wb-sub[hidden]{display:none}
+.wb-sub button{flex:none;min-height:40px;padding:4px 14px;border-radius:999px;font-weight:700;font-size:14px;background:var(--surface);border:1px solid var(--line)}
+.wb-sub button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.wb-sub button b{color:inherit;margin-left:5px;font-size:12px}
+.wb-nav b:empty,.wb-sub b:empty{display:none}
+#sheet[data-wide] .wb-sub{display:none}
+#sheet[data-wide] .wb-nav svg{display:none}
+#sheet[data-mode=bench]:not([data-wide]) .wb-secs{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);align-content:start;padding:0;min-height:0;overflow:hidden}
+#sheet[data-mode=bench]:not([data-wide]) .wbcol{display:contents}
+#sheet[data-mode=bench]:not([data-wide]) .wb-nav{grid-column:1;grid-row:1;display:flex;flex-direction:row;gap:6px;overflow-x:auto;padding:8px 12px 6px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+#sheet[data-mode=bench]:not([data-wide]) .wb-nav button{flex:none;position:relative;display:flex;flex-direction:row;align-items:center;gap:6px;min-height:44px;padding:4px 14px;border-radius:999px;font-weight:700;font-size:14px}
+#sheet[data-mode=bench]:not([data-wide]) .wb-nav button svg{width:20px;height:20px}
+#sheet[data-mode=bench]:not([data-wide]) .wb-nav button b{margin:0;min-width:18px;padding:0 5px;height:18px;line-height:18px;border-radius:9px;background:var(--accent);color:var(--on-accent);font-size:11px;text-align:center}
+#sheet[data-mode=bench]:not([data-wide]) .wb-nav button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+#sheet[data-mode=bench]:not([data-wide]) .wb-nav button[aria-pressed=true] b{background:var(--on-accent);color:var(--accent)}
+@media (max-width:559px){   /* animux1: the folded Duo upright: all seven tabs fit, icon over word, no sideways scroll */
+ #sheet[data-mode=bench]:not([data-wide]) .wb-prev{padding:4px 12px 0}
+ #sheet[data-mode=bench]:not([data-wide]) .wb-prev .bctl{gap:6px;margin-top:6px}
+ #sheet[data-mode=bench]:not([data-wide]) .wb-prev .brow{margin-top:2px}
+ #sheet[data-mode=bench]:not([data-wide]) .wb-nav{overflow-x:visible;gap:3px;padding:6px 6px 4px}
+ #sheet[data-mode=bench]:not([data-wide]) .wb-nav button{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:2px;padding:4px 0;min-height:52px;border-radius:12px;font-size:11px;line-height:1.1}
+ #sheet[data-mode=bench]:not([data-wide]) .wb-nav button b{position:absolute;top:2px;left:calc(50% + 6px);min-width:16px;height:16px;line-height:16px;font-size:10px}
+}
+#sheet[data-mode=bench]:not([data-wide]) .wb-sub{grid-column:1;grid-row:2}
+#s-video .gpnbtn{width:100%;min-height:44px;margin:10px 0 6px;font-weight:700}
+#s-video .gpn{display:none}#s-video .gpn.open{display:block}
+#sheet[data-wide] #s-video .gpnbtn{display:none}#sheet[data-wide] #s-video .gpn{display:block}
+#sheet[data-mode=bench]:not([data-wide]) .wbs{display:none;grid-column:1;grid-row:3;margin:0;border:0;border-radius:0;background:none;padding:10px 12px 16px;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+#sheet[data-mode=bench]:not([data-wide]) .wbs.on{display:block}
+@media (min-width:800px) and (min-aspect-ratio:1/1){
+ #sheet[data-mode=bench]:not([data-wide]) .wb-secs{grid-template-columns:78px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ #sheet[data-mode=bench]:not([data-wide]) .wb-nav{grid-column:1;grid-row:1 / span 2;flex-direction:column;gap:2px;overflow-x:hidden;overflow-y:auto;padding:4px 0;border-bottom:0;border-right:1px solid var(--line)}
+ #sheet[data-mode=bench]:not([data-wide]) .wb-nav button{width:100%;min-height:62px;flex-direction:column;justify-content:center;gap:3px;border-radius:0;border:0;padding:6px 2px;font-size:13px;line-height:1.1}
+ #sheet[data-mode=bench]:not([data-wide]) .wb-nav button svg{width:24px;height:24px}
+ #sheet[data-mode=bench]:not([data-wide]) .wb-nav button b{position:absolute;top:4px;left:calc(50% + 8px)}
+ #sheet[data-mode=bench]:not([data-wide]) .wb-nav button[aria-pressed=true]{background:var(--well);color:var(--text);box-shadow:inset 3px 0 0 var(--accent)}
+ #sheet[data-mode=bench]:not([data-wide]) .wb-nav button[aria-pressed=true] b{background:var(--accent);color:var(--on-accent)}
+ #sheet[data-mode=bench]:not([data-wide]) .wb-sub{grid-column:2;grid-row:1}
+ #sheet[data-mode=bench]:not([data-wide]) .wbs{grid-column:2;grid-row:2}
+ /* the panel is about 240 px wide here: segments wrap into a grid, a card puts its button beside its picture and its words under both */
+ #sheet[data-mode=bench]:not([data-wide]) .wb-sub{padding:8px 8px 0;gap:4px}
+ #sheet[data-mode=bench]:not([data-wide]) .wb-sub button{padding:0 10px;font-size:13px}
+ #sheet[data-mode=bench]:not([data-wide]) .wbs{padding:10px 10px 16px}
+ #sheet[data-mode=bench]:not([data-wide]) .wbs .wbseg{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:4px;width:100%;border:0;background:none}
+ #sheet[data-mode=bench]:not([data-wide]) .wbs .wbseg button{border:1px solid var(--line);border-radius:10px;padding:0 6px}
+ #sheet[data-mode=bench]:not([data-wide]) .wbs .fxtop{flex-wrap:wrap}
+ #sheet[data-mode=bench]:not([data-wide]) .wbs .fxm{order:3;flex:1 1 100%}
+ #sheet[data-mode=bench]:not([data-wide]) .wbs .fxch{order:2;margin-left:auto}
+ #sheet[data-mode=bench]:not([data-wide]) .wbs .wbrow .wc{justify-content:flex-start}
+ #sheet[data-mode=bench]:not([data-wide]) .gen .cmp{flex-direction:column}
+ #sheet[data-mode=bench]:not([data-wide]) .gen .cmp .box{height:min(34vh,200px)}
 }
 
 .mani{border-top:1px solid var(--line);margin-top:6px}
@@ -1409,7 +1510,7 @@ function animsHtml(id){
 // ---------- the player ----------
 // Plays a clip the way the game holds it: one packed picture (D.src) and, per frame, where it sits in the picture (x,y,w,h) and inside the full frame (ox,oy).
 const PL={a:null,D:null,img:null,t:0,last:0,on:false,speed:1,raf:0,hold:0};
-function closeSheet(){wbWideOff();clearTimeout(WB.poll);benchPause();MP.on=false;GCUR.tok++;delete $('sheet').dataset.mode;$('sheet').classList.remove('open');$('dim').classList.remove('open');PL.on=false;cancelAnimationFrame(PL.raf);PL.a=null;}
+function closeSheet(){document.body.classList.remove('wbwatch');wbWideOff();clearTimeout(WB.poll);benchPause();MP.on=false;GCUR.tok++;delete $('sheet').dataset.mode;$('sheet').classList.remove('open');$('dim').classList.remove('open');PL.on=false;cancelAnimationFrame(PL.raf);PL.a=null;}
 function clipLen(D){return D.kind==='loop'&&!D.wrap?2*D.dur:D.dur+(D.kind==='loop'?0:700);}   // a one-shot holds its last picture a moment, then repeats
 function frameAt(D,t){
   let ms=t;if(D.kind==='loop'){ms=D.wrap?t%D.dur:(t%(2*D.dur));if(!D.wrap&&ms>=D.dur)ms=2*D.dur-ms-1;}else ms=Math.min(t,D.dur-1);
@@ -1423,6 +1524,7 @@ function drawFrame(i){
   const hf=$('hitflag');if(hf)hf.style.opacity=(D.impact!=null&&i>=D.impact&&i<=D.impact+2)?1:0;
   const sc=$('scrub');if(sc&&document.activeElement!==sc)sc.value=i;
   const fn=$('fno');if(fn)fn.textContent='Frame '+(i+1)+' of '+D.n+(D.impact!=null?' · hit lands on frame '+(D.impact+1):'');
+  if(fn&&BENCH.who==='body'){const ck=$('bnclock');if(ck)ck.textContent=fn.textContent;}
 }
 // The move's sound (data/b3-sfx.js), played when its clip picture comes on screen: the same notes the game plays.
 let ACX=null;
@@ -1431,9 +1533,9 @@ function playNotes(key){try{const N=(typeof B3_SFX_NOTES!=='undefined'&&B3_SFX_N
 function soundOf(a){const s=a&&a.kind==='move'&&typeof msLive==='function'?msLive(a.id):null;return s&&s.body&&s.body.sound||null;}   // movebench12: the sound on a clip picture is the spec's body.sound
 function tick(now){
   if(!PL.on)return;const dt=Math.min(100,now-PL.last);PL.last=now;PL.t+=dt*PL.speed;const L=clipLen(PL.D);if(PL.t>=L)PL.t%=L;
-  const fi=frameAt(PL.D,PL.t),SN=soundOf(PL.a);if(SN&&fi===SN.at&&PL.sfxAt!==SN.at)playNotes(SN.sfx);PL.sfxAt=fi;drawFrame(fi);PL.raf=requestAnimationFrame(tick);
+  const fi=frameAt(PL.D,PL.t),SN=soundOf(PL.a);if(SN&&!BENCH.mute&&fi===SN.at&&PL.sfxAt!==SN.at)playNotes(SN.sfx);PL.sfxAt=fi;drawFrame(fi);PL.raf=requestAnimationFrame(tick);
 }
-function setPlaying(v){PL.on=v;const b=$('bplay');if(b)b.textContent=v?'Pause':'Play';if(v){PL.last=performance.now();PL.raf=requestAnimationFrame(tick);}else cancelAnimationFrame(PL.raf);}
+function setPlaying(v){PL.on=v;const b=$('bplay');if(b)b.textContent=v?'Pause':'Play';{const q=$('bnplay');if(q&&BENCH.who==='body')q.textContent=v?'Pause':'Play';}if(v){PL.last=performance.now();PL.raf=requestAnimationFrame(tick);}else cancelAnimationFrame(PL.raf);}
 async function loadClip(id){
   if(!CLIPS[id]){if(!CLIP_SRC[id])throw new Error('This video is named in the battle data but the game has no file for it yet.');await addScript(CLIP_SRC[id]);}
   const D=CLIPS[id];if(!D)throw new Error('The clip file did not load.');
@@ -1738,7 +1840,7 @@ function genBlock(a){
   if(!GUIDE)return '<div class="gen"><h3>Prompt</h3><p class="hint" id="gstate">The prompt list could not be loaded. Close this and open it again in a minute.</p></div>';
   const g=G(a);if(!g)return '<div class="gen"><h3>Prompt</h3><p class="hint" id="gstate">This animation is not in the prompt list yet. Ask Claude to rebuild it (node tools/guidegen/build_map.js).</p></div>';
   const sg=wbStage(a),src=SRC_WORDS[g.promptSource]||g.promptSource,draft=/draft/.test(g.promptSource),fam=g.route==='wan';
-  let h='<div class="gen" id="gen">'+((fam||g.canMake)?'<div id="gq"></div><div id="gtake"></div>':'')+'<h3>Prompt</h3>';
+  let h='<div class="gen" id="gen">'+((fam||g.canMake)?'<div id="gq"></div><div id="gtake"></div>':'')+'<button type="button" class="gpnbtn" id="gpnbtn" aria-expanded="false">Prompt and notes</button><div class="gpn" id="gpn"><h3>Prompt</h3>';   // animux1: the prompt, What should change and Update are one tap away, not a long scroll (the wide layout shows them in place)
   h+='<div class="meta" id="gmeta"><span class="chip">'+(draft?'DRAFT':'Prompt v'+(g.promptRev||0))+'</span>'+(sg?'<span class="chip" id="gstage">'+esc(STAGE_TIER[sg.tier]||sg.tier)+', about '+sg.budget+' s</span>':'')+'<span class="chip">'+esc(g.route==='wan'?'Wan 3.0':'xAI Grok lite')+'</span><span class="chip">$'+vidPrice(a,g).toFixed(2)+' a try</span><span class="chip" id="gtk">Takes made: ...</span><span class="chip" id="gsp">Spent: ...</span><span class="chip" id="gtd" hidden></span></div>';
   h+='<p class="hint" id="gsrc">'+esc(src)+(g.madeBy?' ('+esc(g.madeBy)+')':'')+(g.video?'. It made the video above.':'. This animation has no video yet.')+'</p>';
   if(!g.canMake&&!g.canStart&&g.missing)h+='<div class="cant" id="gcant"><b>Cannot be made yet.</b> '+esc(g.missing)+'</div>';
@@ -1757,7 +1859,7 @@ function genBlock(a){
       +'<p class="hint">'+(g.video?'Your words are folded into the prompt with the smallest change, and you see what was kept and what changed before anything is made. Update and make the video does both in one go: a clean change is kept and the video joins the line by itself; anything to check waits for you. Send as many notes as you like; they wait in line.':'Claude folds your words into the draft with the smallest change. Leave it empty to keep the draft as it is.')+'</p><div id="gres"></div>';
   }
   if(fam||g.canMake)h+='<p class="hint" id="ghow">One tap makes one video from the prompt above ('+esc(genWords(g))+', about $'+vidPrice(a,g).toFixed(2)+'). You see it next to '+(g.video?'the one in the game':'the standard motion')+' before anything changes in the game.</p>';
-  return h+'</div>';
+  return h+'</div></div>';
 }
 // ---------- the Manifest panel and the To do screen (guidecross1, card c-guide-crosswalk) ----------
 // data/guide-manifest.json (tools/guidegen/manifest_crosswalk.py): the three Stage 2 move manifests and the effect library matched to the game's skills.
@@ -1821,7 +1923,7 @@ function todoHtml(){
 // The box plays the move in bench.html, a frame that loads the game's own scripts (not the baked voice) and starts a stub fight (engine/b3-bench.js).
 // Nothing here draws a move: this page only holds the frame, the controls and what the frame reports. The frame is made on the first tap of the
 // start button, reused from one animation to the next and removed when the Animations tab is left. Phase 2 adds the bar and the moments.
-const BENCH={fr:null,ready:false,st:null,stAt:0,tl:null,id:'',want:'',speed:1,loop:true,mute:false,answer:false,raf:0,boot:null,clip:'',drag:false,dragT:0,seekWant:0,seekRaf:0};
+const BENCH={fr:null,ready:false,st:null,stAt:0,tl:null,id:'',want:'',speed:1,loop:true,mute:false,answer:false,raf:0,boot:null,clip:'',drag:false,dragT:0,seekWant:0,seekRaf:0,who:'whole',stageHome:null,scrubHome:null,tapIt:null,tapX:0};
 function benchOk(a){
   if(!a)return false;if(a.kind==='move')return !!B3_SKILLS[a.id.slice(5)];
   if(a.kind==='ruckus')return a.id==='ruckus:double'||a.id==='ruckus:full';   // movebench15
@@ -1838,21 +1940,80 @@ function benchBox(a){
   const tag=a.kind==='ruckus'?W('ruckus.tag'):a.kind==='move'||a.kind==='act'?'THE WHOLE '+w.toUpperCase():a.kind==='wind'?'THE WIND-UP':'THIS BODY STATE';
   const go=a.kind==='ruckus'?W('ruckus.preview'):a.kind==='move'||a.kind==='act'?'Preview the whole '+w:a.kind==='wind'?'Preview the wind-up':'Preview this body state';
   return '<div class="bench" id="bench"><div class="btag">PREVIEW: '+tag+', PLAYED BY THE GAME</div>'
-   +'<div class="bslot" id="benchslot" data-anim="'+esc(a.id)+'" data-on="0"><button type="button" class="bgo" id="bnstart">'+go+'</button><div class="bmsg" id="bnmsg"></div></div>'
-   +'<div class="ctl bctl" id="bnctl" hidden><button type="button" id="bnplay">Pause</button>'
-   +'<button type="button" class="bsp" data-s="1" aria-pressed="true">1x</button><button type="button" class="bsp" data-s="0.5" aria-pressed="false">&frac12;</button><button type="button" class="bsp" data-s="0.25" aria-pressed="false">&frac14;</button>'
+   +'<div class="bslot" id="benchslot" data-anim="'+esc(a.id)+'" data-on="0" data-body="0"><button type="button" class="bgo" id="bnstart">'+go+'</button><div class="bmsg" id="bnmsg"></div></div>'
+   +'<div class="ctl bctl" id="bnctl" hidden><button type="button" id="bnplay">Pause</button><button type="button" class="bbig" id="bnbig" title="Back to the big stage and the timeline">Timeline</button>'
    +'<button type="button" class="bst" id="bnstepb" title="Back one picture" aria-label="Back one picture">&lsaquo; 1</button><button type="button" class="bst" id="bnstepf" title="Forward one picture" aria-label="Forward one picture">1 &rsaquo;</button>'
+   +'<span class="wbseg bspd" role="group" aria-label="Speed"><button type="button" class="bsp" data-s="1" aria-pressed="true">1x</button><button type="button" class="bsp" data-s="0.5" aria-pressed="false">&frac12;</button><button type="button" class="bsp" data-s="0.25" aria-pressed="false">&frac14;</button></span>'
    +'<button type="button" id="bnloop" aria-pressed="true">Loop</button><button type="button" id="bnmute" aria-pressed="false">Mute</button>'
-   +(a.kind==='move'?'<button type="button" id="bnans" aria-pressed="false" title="After the move, one monster attacks, as the Move Lab\'s MONSTER ACTS does">Then a monster answers</button>':'')
-   +'<span id="bnclock"></span></div>'
+   +(a.kind==='ruckus'?'':'<span class="wbseg bwho" id="bnwho" role="group" aria-label="What the stage shows"><button type="button" data-who="whole" aria-pressed="true">Whole move</button><button type="button" data-who="body" aria-pressed="false">Body only</button></span>')
+   +'</div>'
+   +'<div class="brow" id="bnrow" hidden><span id="bnclock"></span>'
+   +(a.kind==='move'?'<button type="button" id="bnans" aria-pressed="false" title="After the move, one monster attacks, as the Move Lab\'s MONSTER ACTS does">Then a monster answers</button>':'')+'</div>'
    +'<div class="tl bbar" id="bnbar" hidden aria-label="The move on one clock: drag to any moment"><div id="bnlanes"></div><div class="hw" id="bnhw"><b id="bnhit" hidden></b><u id="bnhead" style="left:0"></u></div><div class="sc" id="bnsc"></div></div></div>';
+}
+// animux1: Whole move / Body only. Body only puts the body video's own player (the one the Body video section used to show next to the preview) on the stage, so there is one player.
+function benchWho(who){
+  const sl=document.getElementById('benchslot');if(!sl)return;
+  const st=document.getElementById('stage');BENCH.who=who;sl.dataset.body=who==='body'?'1':'0';
+  if(who==='body'){
+    if(st&&st.parentNode!==sl){BENCH.stageHome={p:st.parentNode,n:st.nextSibling};sl.appendChild(st);}
+    const sc=document.getElementById('scrub'),row=document.getElementById('bnrow');   // the frame slider of the body player goes to the clock row
+    if(sc&&row&&sc.parentNode!==row){BENCH.scrubHome={p:sc.parentNode,n:sc.nextSibling};row.insertBefore(sc,row.firstChild);}
+    benchPause();
+  }else{
+    if(st&&BENCH.stageHome&&st.parentNode===sl){const h=BENCH.stageHome;h.p.insertBefore(st,h.n&&h.n.parentNode===h.p?h.n:null);}
+    BENCH.stageHome=null;
+    {const sc=document.getElementById('scrub'),h=BENCH.scrubHome;if(sc&&h&&sc.parentNode!==h.p)h.p.insertBefore(sc,h.n&&h.n.parentNode===h.p?h.n:null);BENCH.scrubHome=null;}
+    if(sl.dataset.on!=='1')benchStart();else if(BENCH.st&&BENCH.st.state==='paused')benchToggle();
+  }
+  document.querySelectorAll('#bnwho button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.who===who?'true':'false'));
+  benchUi();
+}
+// The transport drives the body player while Body only is on. Returns true when it took the tap.
+function benchBodyKey(t){
+  if(t.id==='bnplay'){setPlaying(!PL.on);return true;}
+  if(t.classList&&t.classList.contains('bsp')){const v=+t.dataset.s;BENCH.speed=v;PL.speed=v;benchSend({bench:'speed',v});benchUi();return true;}
+  if(t.id==='bnstepb'||t.id==='bnstepf'){if(!PL.D)return true;setPlaying(false);const sc=document.getElementById('scrub'),i=Math.max(0,Math.min(PL.D.n-1,(+(sc&&sc.value)||0)+(t.id==='bnstepf'?1:-1)));PL.t=PL.D.ms[i]||0;drawFrame(i);return true;}
+  if(t.id==='bnloop')return true;   // the body video always loops
+  return false;
+}
+// animux1: Watch. The stage, its transport and the clock bar fill the screen; the corner button of the stage opens it and closes it. The button floats over the frame (the frame floats over the stage).
+const OVER={raf:0};
+function overLoop(){
+  const o=document.getElementById('benchover'),sl=document.getElementById('benchslot'),S=document.getElementById('sheet');
+  if(!S||!S.classList.contains('open')||S.dataset.mode!=='bench'||!sl){if(o)o.hidden=true;OVER.raf=0;document.body.classList.remove('wbwatch');return;}
+  OVER.raf=requestAnimationFrame(overLoop);if(!o)return;
+  const r=sl.getBoundingClientRect(),w=document.body.classList.contains('wbwatch');
+  o.hidden=r.width<10;o.style.left=Math.round(r.right-52)+'px';o.style.top=Math.round(r.top+8)+'px';
+  if(o.dataset.w!==(w?'1':'0')){o.dataset.w=w?'1':'0';o.setAttribute('aria-label',w?'Close full screen':'Watch full screen');o.innerHTML=w?'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';}
+}
+function overAttach(){
+  if(!document.getElementById('benchover')){const o=document.createElement('button');o.type='button';o.id='benchover';o.hidden=true;document.body.appendChild(o);}
+  if(!OVER.raf)OVER.raf=requestAnimationFrame(overLoop);
+}
+function benchWatch(on){
+  const sl=document.getElementById('benchslot');if(!sl)return;
+  document.body.classList.toggle('wbwatch',on);
+  if(on&&sl.dataset.on!=='1'&&sl.dataset.body!=='1')benchStart();
+}
+// animux1: the Video lane as a filmstrip of the pictures of the video (the same pictures the body player draws), over the trimmed range.
+function benchFilm(){
+  const ln=document.querySelector('#bnlanes .ln[data-lane="video"]')||document.querySelector('#bnlanes .ln[data-lane="wind"]');
+  if(!ln||typeof WB==='undefined'||!WB.a||PL.a!==WB.a||!PL.D||!PL.img)return;
+  const D=PL.D,T=wbTrimOf(),from=T&&T.n===D.n?T.from:0,to=T&&T.n===D.n?T.to:D.n-1;
+  ln.querySelectorAll('.it').forEach(sg=>{
+    if(sg.dataset.k!=='video')return;const w=sg.clientWidth,h=sg.clientHeight;if(w<24||h<16)return;
+    let cv=sg.querySelector('canvas.film');if(!cv){sg.textContent='';cv=document.createElement('canvas');cv.className='film';sg.appendChild(cv);}
+    cv.width=w;cv.height=h;const g=cv.getContext('2d'),fw=D.w*D.k,fh=D.h*D.k,sc=h/fh,cw=Math.max(16,fw*sc*.45),n=Math.max(1,Math.floor(w/cw));
+    for(let k=0;k<n;k++){const r=D.rects[Math.round(from+(to-from)*(n===1?0:k/(n-1)))];if(!r)continue;const x0=k*(w/n)+(w/n-fw*sc)/2;g.drawImage(PL.img,r[0],r[1],r[2],r[3],x0+r[4]*sc,r[5]*sc,r[2]*sc,r[3]*sc);}
+  });
 }
 // After the sheet is built: show this animation's state (a frame that is still on another animation is paused and hidden).
 function benchAttach(a){
   const sl=document.getElementById('benchslot');if(!sl)return;
-  const on=BENCH.fr&&BENCH.id===a.id;sl.dataset.on=on?'1':'0';
+  const on=BENCH.fr&&BENCH.id===a.id;sl.dataset.on=on?'1':'0';BENCH.who='whole';BENCH.stageHome=null;BENCH.scrubHome=null;document.body.classList.remove('wbwatch');
   if(BENCH.fr&&!on)benchSend({bench:'pause'});
-  benchUi();
+  overAttach();benchUi();
 }
 function benchSend(m){try{if(BENCH.fr&&BENCH.fr.contentWindow)BENCH.fr.contentWindow.postMessage(m,location.origin);}catch(e){}}
 function benchFrame(){
@@ -1886,6 +2047,7 @@ function benchBarRender(){
   (tl.ticks||[]).forEach(k=>{const i=document.createElement('i');i.style.left=(k.t/len*100)+'%';i.title=k.name;hw.appendChild(i);});
   const sc=document.getElementById('bnsc');if(sc)sc.innerHTML=[0,.25,.5,.75,1].map(f=>'<span>'+(len*f).toFixed(1)+' s</span>').join('');
   bar.hidden=document.getElementById('benchslot').dataset.on!=='1';
+  benchFilm();
 }
 // The playhead follows the clock between the frame's reports; while a finger is on the bar it follows the finger.
 function benchHead(){
@@ -1907,13 +2069,15 @@ function benchRemove(){
 function benchUi(){
   const sl=document.getElementById('benchslot');if(!sl)return;
   const on=sl.dataset.on==='1',ctl=document.getElementById('bnctl'),st=BENCH.st,go=document.getElementById('bnstart'),msg=document.getElementById('bnmsg');
-  if(go)go.hidden=on;if(ctl)ctl.hidden=!on;
+  const body=sl.dataset.body==='1';
+  if(go)go.hidden=on||body;if(ctl)ctl.hidden=!(on||body);{const row=document.getElementById('bnrow');if(row)row.hidden=!(on||body);}
   document.querySelectorAll('.bsp').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===BENCH.speed?'true':'false'));
   const lp=document.getElementById('bnloop'),mu=document.getElementById('bnmute');if(lp)lp.setAttribute('aria-pressed',BENCH.loop?'true':'false');if(mu)mu.setAttribute('aria-pressed',BENCH.mute?'true':'false');
   const pl=document.getElementById('bnplay'),ck=document.getElementById('bnclock');
-  if(pl)pl.textContent=!st?'Loading':st.state==='playing'?'Pause':st.state==='ended'?'Play again':st.state==='loading'?'Loading':'Play';
-  if(ck)ck.textContent=st&&st.state!=='loading'?(st.len!=null?Math.min(st.t,st.len):st.t).toFixed(1)+(st.len!=null?' of '+st.len.toFixed(1):'')+' s':'';
-  const an=document.getElementById('bnans');if(an)an.setAttribute('aria-pressed',BENCH.answer?'true':'false');
+  if(pl)pl.textContent=body?(PL.on?'Pause':'Play'):!st?'Loading':st.state==='playing'?'Pause':st.state==='ended'?'Play again':st.state==='loading'?'Loading':'Play';
+  if(ck&&!body)ck.textContent=st&&st.state!=='loading'?(st.len!=null?Math.min(st.t,st.len):st.t).toFixed(1)+(st.len!=null?' of '+st.len.toFixed(1):'')+' s':'';
+  const an=document.getElementById('bnans');if(an){an.setAttribute('aria-pressed',BENCH.answer?'true':'false');an.hidden=body;}
+  if(lp)lp.disabled=body;
   const bar=document.getElementById('bnbar');if(bar)bar.hidden=!(on&&BENCH.tl);
   if(msg)msg.textContent=on&&st&&st.msg?st.msg:'';
 }
@@ -1921,9 +2085,9 @@ function benchUi(){
 function benchPlace(){
   const f=BENCH.fr;if(!f)return;BENCH.raf=requestAnimationFrame(benchPlace);benchHead();
   const sl=document.getElementById('benchslot'),S=document.getElementById('sheet');
-  if(!sl||!S.classList.contains('open')||sl.dataset.on!=='1'){if(f.style.display!=='none')f.style.display='none';return;}
+  if(!sl||!S.classList.contains('open')||sl.dataset.on!=='1'||sl.dataset.body==='1'){if(f.style.display!=='none')f.style.display='none';return;}
   const r=sl.getBoundingClientRect();let q=S.getBoundingClientRect();
-  for(let n=sl.parentElement;n&&n!==S;n=n.parentElement){const o=getComputedStyle(n).overflowY;if(o==='auto'||o==='scroll'||o==='hidden'){const c=n.getBoundingClientRect();q={left:Math.max(q.left,c.left),right:Math.min(q.right,c.right),top:Math.max(q.top,c.top),bottom:Math.min(q.bottom,c.bottom)};}}   // movebench5: a column that scrolls inside the sheet cuts the frame too
+  for(let n=sl.parentElement;n&&n!==S;n=n.parentElement){const o=getComputedStyle(n).overflowY;if(o==='auto'||o==='scroll'||o==='hidden'){const c=n.getBoundingClientRect();q={left:Math.max(q.left,c.left),right:Math.min(q.right,c.right),top:Math.max(q.top,c.top),bottom:Math.min(q.bottom,c.bottom)};}if(n.id==='wbprev'&&document.body.classList.contains('wbwatch'))break;}   // movebench5: a column that scrolls inside the sheet cuts the frame too (animux1: not in Watch, where the stage fills the screen)
   const key=[r.left,r.top,r.width,r.height,q.top,q.bottom,q.left,q.right].map(Math.round).join(',');
   if(f.dataset.k!==key){f.dataset.k=key;f.style.left=r.left+'px';f.style.top=r.top+'px';f.style.width=r.width+'px';f.style.height=r.height+'px';
     f.style.clipPath='inset('+Math.max(0,q.top-r.top)+'px '+Math.max(0,r.right-q.right)+'px '+Math.max(0,r.bottom-q.bottom)+'px '+Math.max(0,q.left-r.left)+'px round 12px)';}
@@ -1936,9 +2100,12 @@ addEventListener('message',e=>{
   else if(m.bench==='status'){BENCH.st=m;BENCH.stAt=performance.now();benchUi();}
   else if(m.bench==='timeline'&&m.id===BENCH.id){BENCH.tl=m;benchBarRender();benchUi();if(typeof wbPaint==='function')wbPaint();}
 });
-document.addEventListener('pointerdown',e=>{const bar=e.target.closest&&e.target.closest('#bnbar');if(!bar||!BENCH.tl)return;BENCH.drag=true;benchDrag(e);try{bar.setPointerCapture(e.pointerId);}catch(_){}});
+document.addEventListener('pointerdown',e=>{const bar=e.target.closest&&e.target.closest('#bnbar');if(!bar||!BENCH.tl)return;BENCH.tapIt=e.target.closest('.it')&&!e.target.closest('.trh')?e.target.closest('.it'):null;BENCH.tapX=e.clientX;BENCH.drag=true;benchDrag(e);try{bar.setPointerCapture(e.pointerId);}catch(_){}});
 document.addEventListener('pointermove',e=>{if(BENCH.drag)benchDrag(e);});
-function benchDragEnd(){if(!BENCH.drag)return;BENCH.drag=false;if(BENCH.seekRaf){cancelAnimationFrame(BENCH.seekRaf);BENCH.seekRaf=0;}benchSend({bench:'seek',t:BENCH.seekWant});}
+function benchDragEnd(e){if(!BENCH.drag)return;BENCH.drag=false;
+  {const it=BENCH.tapIt;BENCH.tapIt=null;if(it&&e&&typeof e.clientX==='number'&&Math.abs(e.clientX-BENCH.tapX)<8&&typeof wbGo==='function'){const ln=it.closest('.ln'),id=ln&&ln.dataset.lane;   // animux1: a tap on an item of the bar opens the section that holds it
+    wbGo(id==='stage'?'stage':id==='fx'?(it.dataset.k==='hold'?'timing':'effects'):id==='snd'?'sound':'video');}}
+  if(BENCH.seekRaf){cancelAnimationFrame(BENCH.seekRaf);BENCH.seekRaf=0;}benchSend({bench:'seek',t:BENCH.seekWant});}
 document.addEventListener('pointerup',benchDragEnd);document.addEventListener('pointercancel',benchDragEnd);
 
 
@@ -2198,7 +2365,7 @@ function wbPaint(){
   const a=WB.a;if(!a||!$('wb'))return;wbTrimPaint();
   const n=wbChanges(),run=wbRun(),t=(WB.draft&&WB.draft.timing)||{};
   const ms=moveStatus(a),st=$('wbstat');if(st){st.textContent=n?W('status.changed'):moveStatusText(a,ms);st.className='wbstat'+(n?' chg':ms==='novideo'?' nov':'');st.dataset.status=n?'unsaved':ms;}
-  const un=$('wbunsaved'),bt=wbBarText();if(un){un.className='wbu'+(bt.err?' err':'');un.innerHTML='<b>'+esc(bt.b)+'</b>'+(bt.s?'<span>'+esc(bt.s)+'</span>':'');}
+  const un=$('wbunsaved'),bt=wbBarText();if(un){un.className='wbu'+(bt.err?' err':'')+((WB.msg||WB.confirm)?' live':'');un.innerHTML='<b>'+esc(bt.b)+'</b>'+(bt.s?'<span>'+esc(bt.s)+'</span>':'');}
   const ub=$('wbundo'),rb=$('wbreset'),sv=$('wbsave'),fb=$('wbfin'),nb=$('wbno'),fin=WB.file&&WB.file.finished,done=!!fin&&fin.rev===WB.file.rev&&!n&&WB.file.draft==null;
   if(ub)ub.disabled=!WB.undo.length||WB.busy;if(rb)rb.disabled=!n||WB.busy;if(sv){sv.disabled=!n||WB.busy;sv.hidden=WB.confirm;}
   if(fb){fb.textContent=W(WB.confirm?'save.yes':'save.finished');fb.disabled=WB.busy||done||ms==='novideo'&&!n&&!(WB.file&&WB.file.live);fb.title=ms==='novideo'?W('save.novideo_hint'):'';}
@@ -2254,26 +2421,57 @@ function wbSpecCounts(a){
   ((sp.stage&&sp.stage.steps)||[]).forEach(s=>{if(s.do==='sfx')sn++;});(sp.effects||[]).forEach(e=>{if(e.sfx)sn++;});
   return {stage:st,effects:fx,sound:sn};
 }
+// animux1: the sections are shown one at a time in the panel (the wide layout of movebench16 shows them all). A tab of the rail holds one or more sections; a tab with
+// more than one has a row of small tabs over the panel (Stage: Stage, Set piece. Effects: Effects, Lasts, Answers. Note: Note, Details).
+const WB_GROUP={video:['video'],timing:['timing'],stage:['stage','setpiece'],effects:['effects','lasting','answer'],sound:['sound'],versions:['versions'],note:['note','mani']};
+const WB_SUBWORD={stage:'nav.stage',setpiece:'nav.setpiece',effects:'nav.effects',lasting:'nav.lasting',answer:'nav.answer',note:'nav.note',mani:'nav.details'};
+const WB_ICON={
+  video:'<path d="M8 5v14l11-7z" fill="currentColor"/>',
+  timing:'<circle cx="12" cy="13.5" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 13.5V9.5M9.5 3h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  stage:'<rect x="3.5" y="5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 14h17M9 5v9M15 5v9" fill="none" stroke="currentColor" stroke-width="2"/>',
+  effects:'<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" fill="currentColor"/>',
+  sound:'<path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="18" r="2.4" fill="currentColor"/><circle cx="17" cy="16" r="2.4" fill="currentColor"/>',
+  versions:'<path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  note:'<rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 8l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/>'
+};
 function wbHtml(a,videoHtml){
-  const RK=a.kind==='ruckus',nav=(RK?[]:[['video','nav.video',0]]).concat([['timing','nav.timing',0]]),C=wbHas(a)?wbSpecCounts(a):null;   // movebench15: the Family Ruckus has no body video, so no Body video section
-  if(C)nav.push(['stage','nav.stage',C.stage]);
-  if(lsApplicable(a))nav.push(['lasting','nav.lasting',((wbSpecOf(a.id)||{}).stage&&(wbSpecOf(a.id).stage.lasting||[]).length)||0]);
-  if(C)nav.push(['effects','nav.effects',C.effects]);
-  if(anApplicable(a))nav.push(['answer','nav.answer',0]);
-  if(spApplicable(a))nav.push(['setpiece','nav.setpiece',0]);
-  if(C)nav.push(['sound','nav.sound',C.sound]);   // the Effects count is repainted by wbFxCounts
-  nav.push(['versions','nav.versions',0]);
+  const RK=a.kind==='ruckus',C=wbHas(a)?wbSpecCounts(a):null;   // movebench15: the Family Ruckus has no body video, so no Body video section
+  const nav=[];   // [tab, word, count, id of the count badge]
+  if(!RK)nav.push(['video','nav.video',0,'']);
+  nav.push(['timing','nav.timing',0,'']);
+  if(C)nav.push(['stage','nav.stage',C.stage,'wbnavstage']);
+  if(C)nav.push(['effects','nav.effects',C.effects,'wbnavfx']);   // the Effects count is repainted by wbFxCounts
+  if(C)nav.push(['sound','nav.sound',C.sound,'wbnavsound']);
+  nav.push(['versions','nav.versions',0,'']);
+  nav.push(['note','nav.note',0,'']);
   return '<div class="wb" id="wb" data-kind="'+esc(a.kind)+'"><div class="wb-top"><button type="button" class="back" id="bclose" aria-label="'+esc(W('page.back'))+'">&lsaquo; '+esc(ownerName(a.owner))+'</button>'
-   +'<div class="wt"><h2>'+esc(a.name)+'</h2><p class="wsub" id="wbsub"></p></div><span class="wbstat" id="wbstat"></span></div>'
+   +'<div class="wt"><h2>'+esc(a.name)+'</h2><p class="wsub" id="wbsub"></p></div><span class="wbstat" id="wbstat"></span>'
+   +'<div class="wb-acts"><button type="button" id="wbundo" data-wb="undo">'+esc(W('page.undo'))+'</button><button type="button" id="wbreset" data-wb="reset" title="'+esc(W('page.reset_hint'))+'">'+esc(W('page.reset'))+'</button>'
+   +'<button type="button" id="wbsave" data-wb="save">'+esc(W('save.draft'))+'</button><button type="button" id="wbfin" data-wb="fin">'+esc(W('save.finished'))+'</button><button type="button" id="wbno" data-wb="no" hidden>'+esc(W('save.not_yet_btn'))+'</button></div></div>'
+   +'<div class="wbu" id="wbunsaved"></div>'
    +'<div class="wb-body" id="wbbody"><div class="wb-prev" id="wbprev">'+benchBox(a)+'<div class="wbpink" id="wbpink" hidden>'+esc(W('fx.p.pink_tag'))+'</div></div><div class="wb-secs" id="wbsecs">'
-   +'<nav class="wb-nav" id="wbnav" aria-label="'+esc(W('page.jump'))+'">'+nav.map(n=>'<button type="button" data-wbgo="'+n[0]+'">'+esc(W(n[1]))+(n[2]?'<b id="wbnav'+(n[0]==='effects'?'fx':n[0])+'">'+n[2]+'</b>':'')+'</button>').join('')+'</nav>'
+   +'<nav class="wb-nav" id="wbnav" aria-label="'+esc(W('page.jump'))+'">'+nav.map(n=>'<button type="button" data-wbgo="'+n[0]+'" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">'+WB_ICON[n[0]]+'</svg><span>'+esc(W(n[1]))+'</span><b'+(n[3]?' id="'+n[3]+'"':'')+'>'+(n[2]||'')+'</b></button>').join('')+'</nav>'
+   +'<div class="wb-sub" id="wbsubtabs" hidden></div>'
    +'<div class="wbcol" id="wbcA">'+(RK?'':'<section class="wbs" id="s-video"><h3 class="wbh"><span>'+esc(W('sections.video'))+'</span></h3>'+videoHtml+wbStartHtml(a)+wbFrameHtml()+wbTrimHtml()+'</section>')
    +'<section class="wbs" id="s-timing"><h3 class="wbh"><span>'+esc(W('sections.timing'))+'</span></h3>'+wbTimingHtml(a)+'</section></div><div class="wbcol" id="wbcB">'
    +wbStageSection(a)+wbLastingSection(a)+wbFxSection(a)+wbAnswerSection(a)+wbSetSection(a)+wbSoundSection(a)+'</div><div class="wbcol" id="wbcC"><section class="wbs" id="s-versions"><h3 class="wbh"><span>'+esc(W('sections.versions'))+'</span></h3><p class="hint" id="wbfinline" style="margin:0 0 8px"></p>'
    +'<button type="button" data-wb="versions">'+esc(W('versions.show'))+'</button><div id="wbvers"></div></section><section class="wbs" id="s-note">'+noteForm(a)+'</section>'+(maniOf(a)?'<section class="wbs" id="s-mani">'+manifestBlock(maniOf(a))+'</section>':'')
-   +'</div></div></div><div class="wb-bottom"><div class="wbu" id="wbunsaved"></div><button type="button" id="wbundo" data-wb="undo">'+esc(W('page.undo'))+'</button><button type="button" id="wbreset" data-wb="reset" title="'+esc(W('page.reset_hint'))+'">'+esc(W('page.reset'))+'</button>'
-   +'<button type="button" id="wbsave" data-wb="save">'+esc(W('save.draft'))+'</button><button type="button" id="wbfin" data-wb="fin">'+esc(W('save.finished'))+'</button><button type="button" id="wbno" data-wb="no" hidden>'+esc(W('save.not_yet_btn'))+'</button></div></div>';
+   +'</div></div></div></div>';
 }
+// animux1: show one section (the panel), mark its tab on the rail and paint the small tabs of its group.
+function wbShow(sec){
+  const g=Object.keys(WB_GROUP).find(k=>WB_GROUP[k].indexOf(sec)>=0);if(!g||!$('s-'+sec))return false;
+  WB.sec=sec;
+  document.querySelectorAll('#wbsecs section.wbs').forEach(x=>x.classList.toggle('on',x.id==='s-'+sec));
+  document.querySelectorAll('#wbnav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.wbgo===g?'true':'false'));
+  const have=WB_GROUP[g].filter(x=>$('s-'+x)),bar=$('wbsubtabs');
+  if(bar){bar.hidden=have.length<2;bar.innerHTML=have.length<2?'':have.map(x=>'<button type="button" data-wbgo="'+x+'" aria-pressed="'+(x===sec?'true':'false')+'">'+esc(W(WB_SUBWORD[x]))+(x==='lasting'?'<b id="wbnavlasting">'+(lsList().length||'')+'</b>':'')+'</button>').join('');}
+  return true;
+}
+// A control inside a section that is not on show (used by the tests, which tap the tab the way Tom would): show its section first.
+function wbBig(){const pv=$('wbprev'),bd=$('wbbody');WB.pin=false;WB.small=false;if(pv)pv.classList.remove('small');if(bd)bd.scrollTop=0;}   // animux1: upright, the big stage and timeline again
+function wbShowFor(el){const s=el&&el.closest&&el.closest('section.wbs'),S=$('sheet');if(s&&S&&!S.dataset.wide&&!s.classList.contains('on'))wbShow(s.id.slice(2));const pvv=el&&el.closest&&el.closest('#wbprev');if(pvv&&pvv.classList.contains('small')&&!el.getClientRects().length)wbBig();const g=el&&el.closest&&el.closest('#gpn');if(g&&!g.classList.contains('open'))gpnToggle();}
+function gpnToggle(){const g=$('gpn'),b=$('gpnbtn');if(!g)return;const o=!g.classList.contains('open');g.classList.toggle('open',o);if(b)b.setAttribute('aria-expanded',o?'true':'false');}
 // movebench16: the wide layout. Inside the Admin Dashboard's Animations pane (1589 wide) the sheet starts where the animation list ends, so the list stays on screen and a tap on another animation opens it. Earlier versions moves under the preview in this layout and back in every other one.
 const WB_WIDE='(min-width:1300px) and (min-aspect-ratio:1/1) and (min-height:560px)';
 function wbWideOff(){
@@ -2294,7 +2492,14 @@ addEventListener('resize',()=>{if($('sheet')&&$('sheet').dataset.mode==='bench')
 // The scroller of the sections: the column on the right when the page is wider than tall, else the whole body.
 function wbScroller(){const c=$('wbsecs');return c&&getComputedStyle(c).overflowY==='auto'?c:$('wbbody');}
 function wbGo(id){
-  const sc=wbScroller(),el=$('s-'+id);if(!sc||!el)return;
+  const S=$('sheet'),sec=WB_GROUP[id]?(WB.sec&&WB_GROUP[id].indexOf(WB.sec)>=0?WB.sec:WB_GROUP[id][0]):id;
+  if(S&&!S.dataset.wide){   // animux1: one section at a time. Landscape: the panel starts at its top. Upright: the page scrolls to the tabs, under the small player.
+    if(!wbShow(sec))return;const p=$('s-'+sec);if(p)p.scrollTop=0;
+    const bd=$('wbbody'),nv=$('wbnav');if(bd&&nv&&getComputedStyle(bd).display!=='grid'){
+      WB.pin=true;WB.small=true;$('wbprev').classList.add('small');   // a tap on a tab always brings the small player, so the section is never under the big one
+      bd.scrollTop=0;}
+    return;}
+  const sc=wbScroller(),el=$('s-'+sec);if(!sc||!el)return;
   const to=()=>{const pv=sc===$('wbbody')?$('wbprev').offsetHeight:0;sc.scrollTo({top:Math.max(0,sc.scrollTop+el.getBoundingClientRect().top-sc.getBoundingClientRect().top-pv-6),behavior:'auto'});};
   to();wbScroll();to();   // the preview shrinks to the small player on the way down: aim again with its new height
 }
@@ -2302,6 +2507,7 @@ function wbGo(id){
 function wbScroll(){
   const bd=$('wbbody'),pv=$('wbprev');if(!bd||!pv)return;
   if(getComputedStyle(bd).display==='grid'){pv.classList.remove('small');return;}
+  if(WB.pin){WB.small=true;pv.classList.add('small');return;}   // animux1: a tap on a tab keeps the small player; the sections sit right under it
   const y=bd.scrollTop;if(!WB.small&&y>80)WB.small=true;else if(WB.small&&y<6)WB.small=false;
   pv.classList.toggle('small',WB.small);
 }
@@ -2447,7 +2653,7 @@ function wbFxPaint(){
 }
 function wbFxCounts(){
   const l=fxList(),c=$('wbfxcount');if(c)c.textContent=l.length===1?W('fx.p.count_one'):W('fx.p.count_many',{n:l.length});
-  const nb=$('wbnavfx');if(nb)nb.textContent=l.length;
+  const nb=$('wbnavfx');if(nb)nb.textContent=l.length||'';
   const pk=$('wbpink');if(pk)pk.hidden=!l.some(e=>!e.off&&!fxHas(e.fx));
 }
 function fxSetParam(i,n,val,key){
@@ -2750,8 +2956,8 @@ function wbSoundPaint(){
 }
 function wbStgCounts(){
   const l=stgList(),c=$('wbstgcount'),nb=$('wbnavstage'),S=stgSounds().length,sc=$('wbsndcount'),sb=$('wbnavsound');
-  if(c)c.textContent=l.length===1?W('stage.count_one'):W('stage.count_many',{n:l.length});if(nb)nb.textContent=l.length;
-  if(sc)sc.textContent=S===1?W('sound.sec.count_one'):W('sound.sec.count_many',{n:S});if(sb)sb.textContent=S;
+  if(c)c.textContent=l.length===1?W('stage.count_one'):W('stage.count_many',{n:l.length});if(nb)nb.textContent=l.length||'';
+  if(sc)sc.textContent=S===1?W('sound.sec.count_one'):W('sound.sec.count_many',{n:S});if(sb)sb.textContent=S||'';
   const nv=$('wbstgnov');if(nv){const r=wbRun();nv.hidden=!(l.length&&r&&r.noVideoRun);}
 }
 function stgPlay(name){
@@ -3095,7 +3301,7 @@ function wbLastingSection(a){
 function wbLsPaint(){
   const el=$('wbls'),a=WB.a;if(!el||!a)return;const l=lsList();
   el.innerHTML=(l.length?l.map((r,i)=>lsRowHtml(r,i,a)).join(''):'<p class="hint">'+esc(W('ls.empty'))+'</p>')+'<button type="button" class="fxadd" data-ls="add">+ '+esc(W('ls.add'))+'</button>';
-  const c=$('wblscount');if(c)c.textContent=l.length===1?W('ls.count_one'):W('ls.count_many',{n:l.length});const nb=$('wbnavlasting');if(nb)nb.textContent=l.length;
+  const c=$('wblscount');if(c)c.textContent=l.length===1?W('ls.count_one'):W('ls.count_many',{n:l.length});const nb=$('wbnavlasting');if(nb)nb.textContent=l.length||'';
 }
 // ---- when it answers ----
 function wbAnswerSection(a){
@@ -3278,7 +3484,7 @@ async function openPlayer(animId){
   const stage=msg=>'<div id="stage"><canvas id="cv" width="2" height="2"></canvas><div id="hitflag">HIT</div>'+(msg?'<div class="msg">'+msg+'</div>':'')+'</div>';
   const S=$('sheet');S.dataset.mode='bench';S.classList.add('open');$('dim').classList.add('open');S.scrollTop=0;
   wbOpen(a);WB.small=false;
-  const done=()=>{wbWide();benchAttach(a);initMake(a);wbPaint();wbAllPaint();wbScroll();wbSend();wbLoadFile(a);const bd=$('wbbody');if(bd)bd.scrollTop=0;};
+  const done=()=>{WB.pin=false;WB.small=false;wbWide();benchAttach(a);initMake(a);wbShow(WB.sec&&$('s-'+WB.sec)?WB.sec:($('s-video')?'video':'timing'));wbPaint();wbAllPaint();wbScroll();wbSend();wbLoadFile(a);const bd=$('wbbody');if(bd)bd.scrollTop=0;};
   if(a.kind==='ruckus'){S.innerHTML=wbHtml(a,'');done();return;}   // movebench15: nothing to play and nothing to make: the preview, then Timing, Stage, Effects and Sound
   if(!a.clip){
     S.innerHTML=wbHtml(a,stage(a.kind==='state'?'No video yet. In a fight this moment shows one of their other videos until its own is made.':a.kind==='answer'?'No video yet. When what the move left behind answers a hit, the answer plays without the counter video.':'No video yet. In a fight this '+(a.kind==='act'?'attack':'move')+' uses the standard '+(a.shape?words(a.shape)+' ':'')+'motion every move shares.')+genBlock(a));
@@ -3290,7 +3496,7 @@ async function openPlayer(animId){
     const r=await loadClip(a.clip);if(PL.a!==a)return;PL.D=r.D;PL.img=r.img;
     const cv=$('cv');cv.width=r.D.w*r.D.k;cv.height=r.D.h*r.D.k;$('scrub').max=r.D.n-1;
     const m=S.querySelector('#stage .msg');if(m)m.remove();
-    setPlaying(true);
+    setPlaying(true);benchFilm();
   }catch(e){const m=S.querySelector('#stage .msg');if(m){m.textContent=e.message;m.classList.add('err');}}
 }
 
@@ -3420,6 +3626,11 @@ document.addEventListener('click',e=>{
   if(t.dataset.mf){MF=t.dataset.mf;renderList();if(sel&&tab==='anims')renderDetailKeep();return;}
   if(t.id==='bsearch'){const b=$('searchbar');b.hidden=!b.hidden;if(!b.hidden)$('q').focus();else{$('q').value='';sFilter='all';document.querySelectorAll('#sflt .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sf==='all'?'true':'false'));renderList();}return;}
   if(t.id==='bclose'){closeSheet();return;}
+  if(t.id==='benchover'){benchWatch(!document.body.classList.contains('wbwatch'));return;}
+  if(t.dataset.who){benchWho(t.dataset.who);return;}
+  if(BENCH.who==='body'&&t.closest('#bnctl')&&benchBodyKey(t))return;
+  if(t.id==='gpnbtn'){gpnToggle();return;}
+  if(t.id==='bnbig'){wbBig();return;}
   if(t.id==='bnstart'){benchStart();return;}if(t.id==='bnplay'){benchToggle();return;}if(t.classList&&t.classList.contains('bsp')){benchSpeed(+t.dataset.s);return;}if(t.id==='bnloop'){benchLoop(!BENCH.loop);return;}if(t.id==='bnmute'){benchMute(!BENCH.mute);return;}if(t.id==='bnstepb'){benchStep(-1);return;}if(t.id==='bnstepf'){benchStep(1);return;}if(t.id==='bnans'){benchAnswer(!BENCH.answer);return;}
   if(t.id==='bplay'){setPlaying(!PL.on);return;}
   if(t.classList.contains('spd')){PL.speed=+t.dataset.s;document.querySelectorAll('.spd').forEach(b=>b.setAttribute('aria-pressed',b===t?'true':'false'));return;}
@@ -3446,7 +3657,7 @@ document.addEventListener('input',e=>{
   if(e.target.id==='q')doSearch();
 });
 $('dim').addEventListener('click',closeSheet);
-addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.body.classList.contains('wbwatch')){benchWatch(false);return;}closeSheet();}});
 wasWide=wide();boot();
 </script>
 </body>

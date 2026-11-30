@@ -4,6 +4,7 @@ Own server on 8873; screenshots in tools/shots/dashboard-*.png (look at them: 34
 3440 x 1440 is macOS full screen). Plan: claude/dashboard-plan.md. Docs: docs/DASHBOARD.md."""
 import os, sys, re, json, subprocess, time
 from playwright.sync_api import sync_playwright
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), 'movebench')); import railshim  # animux1: tabs open before a tap
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SHOTS = os.path.join(ROOT, 'tools', 'shots'); os.makedirs(SHOTS, exist_ok=True)
 PORT = 8873; base = 'http://localhost:%d/' % PORT

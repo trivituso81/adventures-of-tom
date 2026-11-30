@@ -9,6 +9,7 @@ FAILS when:
 Pictures go to outdir (default tools/shots/movebench). Usage: python3 -I tools/movebench/trim_test.py [outdir]. Prints FAILS: [] when all pass."""
 import threading, http.server, socketserver, functools, os, sys, json
 from playwright.sync_api import sync_playwright
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)))); import railshim  # animux1: tabs open before a tap
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'tools', 'shots', 'movebench'); os.makedirs(OUT, exist_ok=True)
 class Q(http.server.SimpleHTTPRequestHandler):

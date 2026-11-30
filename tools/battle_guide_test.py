@@ -15,6 +15,7 @@ Opens battle-guide.html (ADMIN > BATTLE GUIDE) at the four iPhone Duo page sizes
 Saves pictures in outdir (default tools/shots). Prints FAILS: []."""
 import base64, functools, http.server, json, os, re, socketserver, subprocess, sys, tempfile, threading
 from playwright.sync_api import sync_playwright
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), 'movebench')); import railshim  # animux1: tabs open before a tap
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'shots'); os.makedirs(out, exist_ok=True)
 fails = []

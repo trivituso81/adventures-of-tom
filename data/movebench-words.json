@@ -64,7 +64,9 @@
   "versions": "Saves",
   "lasting": "Lasts",
   "answer": "Answers",
-  "setpiece": "Set piece"
+  "setpiece": "Set piece",
+  "note": "Note",
+  "details": "Details"
  },
  "timing": {
   "note_draft": "Changes play in the preview at once. Save draft keeps them; Finished puts them in the game.",

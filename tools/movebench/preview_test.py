@@ -21,6 +21,7 @@
 # Usage (repo root): python3 -I tools/movebench/preview_test.py [outdir]     Pictures go to outdir (default tools/shots/movebench). Prints FAILS: [] when all pass.
 import threading, http.server, socketserver, functools, os, sys, re, time, json
 from playwright.sync_api import sync_playwright
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)))); import railshim  # animux1: tabs open before a tap
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT=sys.argv[1] if len(sys.argv)>1 else os.path.join(ROOT,'tools','shots','movebench'); os.makedirs(OUT,exist_ok=True)
 class Q(http.server.SimpleHTTPRequestHandler):
@@ -251,7 +252,7 @@ with sync_playwright() as pw:
         try: pg.wait_for_selector('#bnbar:not([hidden])',timeout=90000)
         except Exception: fail('%s: the bar did not appear'%name)
         else:
-            pg.evaluate("()=>document.getElementById('bnbar').scrollIntoView({block:'center'})"); pg.wait_for_timeout(300)
+            pg.evaluate("()=>{const b=document.getElementById('bnbar'),r=b.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)b.scrollIntoView({block:'center'})}"); pg.wait_for_timeout(300)   # animux1: only when it is not already on screen (a scroll upright brings the small player, which hides the bar)
             B=pg.evaluate("""()=>{ const b=document.getElementById('bnbar'),r=b.getBoundingClientRect(),hw=document.getElementById('bnhw').getBoundingClientRect(),
                 lanes=[...b.querySelectorAll('.ln')].map(l=>l.dataset.lane),sb={};
               for(const i of ['bnstepb','bnstepf','bnans']){ const e=document.getElementById(i),q=e&&e.getBoundingClientRect(); sb[i]=e?[Math.round(q.width),Math.round(q.height),q.left>=-1&&q.right<=innerWidth+1]:null; }

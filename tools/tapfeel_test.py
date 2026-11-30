@@ -8,6 +8,7 @@ T4 a button that asks nothing (a stepper) is never locked: five quick taps count
 Prints FAILS: []."""
 import functools, http.server, os, socketserver, sys, threading, time
 from playwright.sync_api import sync_playwright
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), 'movebench')); import railshim  # animux1: tabs open before a tap
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); fails = []
 def check(name, ok, detail=''):
     print(('ok   ' if ok else 'FAIL ') + name + ('' if ok else '  ' + str(detail)[:300]))

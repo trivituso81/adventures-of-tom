@@ -1,3 +1,16 @@
+## animux1 (2026-11-29): the Battle Guide's animation screen shows one stage, one timeline and one section at a time (Duo held sideways)
+
+Card c-animux1. Tom (11-29): "refactor the current UI and UX for iPhone Duo landscape as right now it's cluttered and hard to use and navigate and the preview animation is hard to see". Layout is section 2 of `claude/animux-plan.md`; the table of every control and where it went is `claude/animux1-controls.md`. Edit clip is not in this build (card c-animux2).
+
+- The preview is a big 16:9 stage with the transport under it (Play or Pause, steps, speeds, Loop, Mute, and a Whole move or Body only switch), the clock row and one timeline (Video, Stage, Effects, Sound lanes, the HIT mark, trim handles, a filmstrip). Watch (the corner button) takes the stage to full screen.
+- A rail of tabs (Video, Timing, Stage, Effects, Sound, Saves, Note) shows one section at a time, with sub tabs for Set piece, Lasts, Answers and Details. A tap on a timeline lane opens its tab. Undo, Reset, Save draft and Finished are in the top bar; the bottom bar is gone.
+- Folded Duo upright (466 x 657): all seven tabs fit in one row (icon over word); a tap on a tab brings a small player (stage and Play, with a Timeline button that brings the big stage and timeline back) and the section sits right under it. Two faults found there while testing and fixed: the page could not scroll to the tabs (the browser's scroll anchoring pulled it back to the top when the player shrank, `overflow-anchor:none` on `.wb-body`), and the tabs ran off the side.
+- The prompt, What should change and Update the prompt sit behind a Prompt and notes button in the Video tab (shown in place in the wide layout).
+- The wide dashboard layout (1300 px or wider) is unchanged: all sections visible in two columns, no rail.
+- No control was removed: a dump of every button, input and select of the open workbench, old page against new, differs only by the new switch, the Note tab and Prompt and notes.
+- Tests: `tools/movebench/railshim.py` opens a section's tab before a test taps a control in it (the section tests import it); `page_test.py` has the rail checks (actions in the top bar, no bottom bar, one section on screen at a time, each tab opens its section). Results against the same tests on the old page: frame, start, trim, fx, preview, tapfeel pass as before; lasting and stage fail on the same lines as before (data drift: a counter row with no Make this video button, `start` in the step diff); `battle_guide_test.py` and `dashboard_test.py` stop at the same lines as before on the old page (the manifest crosswalk module has no MANIFESTS; the dashboard test calls STORY), and with those parts cut out of a temporary copy the guide test fails on the same 12 lines on both pages.
+- Full game test (tools/smoke.py) skipped under the Battle Guide push rule: only battle-guide.html, data/movebench-words.json, tests and docs changed.
+
 ## kidsize2 (2026-11-29): everyone else stands at their real height in battle too
 
 Card c-kidsize2. Tom (11-29 21:12): "Fix the rest of the characters so their heights are correct in battle". Same rule as kidsize1: 2 px per inch next to Tom, measured on what the new battle draws (the idle video; the painted idle for Justin, Olivia and Nara, who have no idle video).

@@ -70,11 +70,11 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 
 | File | First line | Date |
 |---|---|---|
-| animux-mock/animux-1-workbench.png | �PNG |  |
-| animux-mock/animux-2-edit-clip.png | �PNG |  |
-| animux-mock/animux-3-watch.png | �PNG |  |
-| animux-mock/mock.html | <!doctype html><meta charset="utf-8"> |  |
-| animux-mock/now-951x648.png | �PNG |  |
+| animux-mock/animux-1-workbench.png | �PNG | 2026-11-29 |
+| animux-mock/animux-2-edit-clip.png | �PNG | 2026-11-29 |
+| animux-mock/animux-3-watch.png | �PNG | 2026-11-29 |
+| animux-mock/mock.html | <!doctype html><meta charset="utf-8"> | 2026-11-29 |
+| animux-mock/now-951x648.png | �PNG | 2026-11-29 |
 
 ## areas
 
@@ -761,7 +761,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | adminhub-plan.md | Admin hub: one address for the board, one for all admin tools (adminhub plan, 2026-11-19) | 2026-11-19 |
 | adventures-of-tom-ability-revamp.md | Adventures of Tom: The Ability Revamp | 2026-11-30 |
 | adventures_of_tom_ability_revamp_plan.md | Adventures of Tom: Complete Ability Revamp & Design Plan | 2026-11-30 |
-| animux-plan.md | animux: edit a clip yourself, and a clearer animation screen on the Duo held sideways |  |
+| animux-plan.md | animux: edit a clip yourself, and a clearer animation screen on the Duo held sideways | 2026-11-29 |
+| animux1-controls.md | animux1: every control of the Move Workbench and where it goes (2026-11-29) | 2026-11-29 |
 | approved-install-table-11-08.md | Approved Art Library entries: install table (2026-11-08, main at ddabfb0) | 2026-11-08 |
 | arrivals-plan.md | Per-chapter arrivals (Tom approved 26 Oct 23:16). BUILT AND LIVE 2026-10-27 (v283, 1793072531-5df0) | 2026-10-27 |
 | assessment-2026-11-08.md | Game assessment, 2026-11-08 (main at 17f8eed, build tombo11) | 2026-11-08 |

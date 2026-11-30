@@ -538,6 +538,19 @@ An attack page (`act:<monster>:<attack>`) has the same Timing, Stage, Effects an
 
 The Animations tab lists Double Team and Full Family Ruckus under Family Ruckus (`ruckus:double`, `ruckus:full`). Each member plays their own move, so there is no video and no Body video section: the page shows Timing (the moment the link shows, a freeze, a shake), Stage, Effects and Sound, said from the side of the member who spends it. What is set plays on the spend beat of `engine/b3-play.js`, before the two members' own moves; a spend with nothing set plays as before. The library set piece `setpiece_gym_bleachers_and_ruckus_crest` is each spend's first effect. The preview plays the spend with two members. Test: `python3 -I tools/movebench/ruckus_test.py`.
 
+## The workbench's rail (animux1, 2026-11-29)
+
+Card c-animux1; plan `claude/animux-plan.md` section 2; every control and where it went: `claude/animux1-controls.md`. Below the wide layout the workbench is one stage, one timeline and one section at a time.
+
+| Part | What it does |
+|---|---|
+| Stage and transport | A 16:9 stage (`benchBox`) with Play or Pause, steps, speeds, Loop, Mute and the Whole move or Body only switch (`benchWho`, `benchBodyKey`) under it; the corner button is Watch (`benchWatch`, full screen). The clock row holds the clock and Then a monster answers; the frame slider shows in Body only. |
+| Timeline | The Video, Stage, Effects and Sound lanes, the HIT mark, trim handles and a filmstrip (`benchFilm`). A tap on a lane opens its tab. |
+| Rail | `#wbnav`: Video, Timing, Stage, Effects, Sound, Saves, Note. `WB_GROUP` says which sections share a tab (Stage and Set piece, Effects and Lasts and Answers, Note and Details); `wbShow(sec)` opens one, `wbShowFor(el)` opens the one that holds an element, `wbGo(id)` is the old jump. Only one `.wbs` is on screen; in the wide layout (`data-wide`) all are, in two columns, and there is no rail. |
+| Top bar | Back, name, status chip, Undo, Reset, Save draft, Finished and Not yet (`.wb-acts`). There is no bottom bar. |
+| Prompt and notes | The prompt, What should change and Update the prompt of the Video tab are behind a button (`gpnToggle`); shown in place in the wide layout. |
+| Tests | `tools/movebench/railshim.py` (imported by the section tests) opens a section's tab before a test taps a control in it. `tools/movebench/page_test.py` has the rail checks. A new test that taps a control in a workbench section imports the shim. |
+
 ## The Animations layout and the clean-up (movebench16, 2026-11-27)
 
 The last phase of `claude/movebench-plan.md`.

@@ -17,6 +17,7 @@ Usage (repo root): python3 -I tools/movebench/lasting_test.py [outdir]    Pictur
 import threading, http.server, socketserver, functools, os, sys, re, json, time, base64, subprocess, tempfile, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from playwright.sync_api import sync_playwright
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)))); import railshim  # animux1: tabs open before a tap
 import schema as SC
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
