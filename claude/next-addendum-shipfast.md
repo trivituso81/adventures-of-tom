@@ -55,5 +55,9 @@ Then rewrite "Push procedure" and the rebase bullets of claude/next.md (repo and
 - Step 4 result: sparse copies of the old and new lists (2.1 GB, 828 MB) gave the same 459 failed requests in a Playwright run of index.html and every admin page (all `art/raw` thumbnails, off the site before this build). A run made at heavy load once showed a different art.html count; repeated alone it was 394 and 394.
 - The target (about 2 min a publish) is met for the work itself. Two pushes close together still wait for each other; shipfast2 removes the double push and the hand conflict fixing.
 
+## Built: shipfast2 (2026-11-30)
+
+`tools/ship.py` and `tools/ship_test.py` as described above, with these choices: the session's commits are put on the newest main with cherry-pick onto a detached head (the same result as `rebase --onto`, and a stale stamp commit can be left out); `--dry-run`, `--base`, `--remote`, `--branch`, `--tries`, `--no-run` exist, and `--bump` and `--check` name the two commands (the test passes stubs); a conflict in index.html or engine/main.js is taken from upstream only when the sides differ in nothing but the stamp or the ?v= tags, otherwise exit 2; data/board.json is taken from upstream and ship says to re-apply your card change; the test seam `SHIP_TEST_BEFORE_PUSH` runs a command once before the first push. The Project copy of claude/next.md needs the same text as the repo copy.
+
 ## What was not done
 Nothing in publish.yml or the push steps was changed by this session (planning only, on Fable; the builds are Sonnet 5.5 medium by handoff-rules row B: steps written here, tests catch mistakes).
