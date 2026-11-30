@@ -2144,16 +2144,12 @@
    "ask": "setup",
    "fyi": true,
    "blocks": [],
-   "next": "Night of 2026-11-29. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Stuck twice: Move Workbench: the hit of a staged move could: Card c-hitmark (Move Workbench: the hit of a staged move could not be moved) stalled again after its one automatic rescue. The rescue started 5:27 AM and went quiet for 2 hours. Tap Start again to give it a fresh session, or Not needed to retire it.; Look at the painted move effects: Open ADMIN > BATTLE GUIDE, open each of these moves, and press the preview of the whole move: Windex Spritz (drench splash); Glitter-Brush Flick (razzle bolt); Lounge Pass Flex (racket rings); \"Don't Leave Me!\" Meltdown (detonation); Zone One Blockade ... (full steps on the card). Starts used: 0 of 5. Limits of the night QA: the test browser is Chromium on a server, not Safari on the iPhone; it cannot hear, cannot judge touch, and cannot see the Duo fold.",
+   "next": "Night of 2026-11-30. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Battle screen: is the 11-29 mock on the right track?: Open the side by side picture: https://trivituso81.github.io/adventures-of-tom/battle-story/compare-fine.jpg (your 11-29 comp on the left, the mock on the right, both at the Duo's size). Then open ADMIN > Battle system > Battle screen: storybook proposal on ... (full steps on the card); Battle screen: play the fine tuned mock on the Duo: Waits on the card Battle screen: fine tune the last rows to the 11-29 comp. Then, on the Duo held sideways, open ADMIN > Battle system > Battle screen: storybook proposal (https://trivituso81.github.io/adventures-of-tom/battle-story.html?st=aim_one) and hold ... (full steps on the card). Starts used: 0 of 5. Limits of the night QA: the test browser is Chromium on a server, not Safari on the iPhone; it cannot hear, cannot judge touch, and cannot see the Duo fold.",
    "chat": {
     "url": "https://claude.ai/code/cse_01RXeukEJLmj5a5ydSskzMGQ",
     "opening": "board"
    },
    "history": [
-    {
-     "d": "2026-11-25",
-     "t": "Night of 2026-11-25: Night of 2026-11-25. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Watc"
-    },
     {
      "d": "2026-11-26",
      "t": "Started by the night shift."
@@ -2190,10 +2186,14 @@
     {
      "d": "2026-11-29",
      "t": "Night of 2026-11-29: Night of 2026-11-29. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Stuc"
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Night of 2026-11-30: Night of 2026-11-30. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Batt"
     }
    ],
    "created": "2026-11-21",
-   "changed": "2026-11-29",
+   "changed": "2026-11-30",
    "sections": [
     [
      "Ran",
@@ -2222,8 +2222,8 @@
     [
      "Needs you",
      [
-      "Stuck twice: Move Workbench: the hit of a staged move could: Card c-hitmark (Move Workbench: the hit of a staged move could not be moved) stalled again after its one automatic rescue. The rescue started 5:27 AM and went quiet for 2 hours. Tap Start again to give it a fresh session, or Not needed to retire it.",
-      "Look at the painted move effects: Open ADMIN > BATTLE GUIDE, open each of these moves, and press the preview of the whole move: Windex Spritz (drench splash); Glitter-Brush Flick (razzle bolt); Lounge Pass Flex (racket rings); \"Don't Leave Me!\" Meltdown (detonation); Zone One Blockade ... (full steps on the card)"
+      "Battle screen: is the 11-29 mock on the right track?: Open the side by side picture: https://trivituso81.github.io/adventures-of-tom/battle-story/compare-fine.jpg (your 11-29 comp on the left, the mock on the right, both at the Duo's size). Then open ADMIN > Battle system > Battle screen: storybook proposal on ... (full steps on the card)",
+      "Battle screen: play the fine tuned mock on the Duo: Waits on the card Battle screen: fine tune the last rows to the 11-29 comp. Then, on the Duo held sideways, open ADMIN > Battle system > Battle screen: storybook proposal (https://trivituso81.github.io/adventures-of-tom/battle-story.html?st=aim_one) and hold ... (full steps on the card)"
      ]
     ],
     [
@@ -2239,7 +2239,7 @@
      ]
     ]
    ],
-   "night_key": "2026-11-29",
+   "night_key": "2026-11-30",
    "tag": "t-lastnight",
    "after": "nothing for Tom: end"
   },
@@ -11875,7 +11875,7 @@
    "id": "c-bgtest-fixtures",
    "tag": "bgtestfix2",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Tools",
    "night": true,
    "title": "Battle Guide test: give its G checks their own move data",
@@ -11897,8 +11897,16 @@
     {
      "d": "2026-11-30",
      "t": "Made by c-bgtest-fix: the live moves the G checks relied on all have videos now."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Started: the conversation claimed this card."
     }
-   ]
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGaoHL6qyPgCKh9coe",
+    "opening": "unknown"
+   }
   },
   {
    "id": "c-b3story-hit",
@@ -12092,6 +12100,21 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGaoHL6qyPgCKh9coe",
+   "title": "Faster publish: leave unused folders off the site",
+   "first": "2026-11-30T09:21:21-08:00",
+   "last": "2026-11-30T12:02:00-08:00",
+   "tags": [
+    "shipfast1",
+    "shipfast2"
+   ],
+   "cards": [
+    "c-shipfast1",
+    "c-shipfast2",
+    "c-bgtest-fixtures"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukCuYn3n4HK83Purh3D",
    "title": "Move Workbench: the hit of a staged move could not be moved",
    "first": "2026-11-30T10:26:56-08:00",
@@ -12120,20 +12143,6 @@
     "c-b3story-hit",
     "c-b3story-qa2",
     "c-b3story-qa3"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGaoHL6qyPgCKh9coe",
-   "title": "Faster publish: leave unused folders off the site",
-   "first": "2026-11-30T09:21:21-08:00",
-   "last": "2026-11-30T10:19:24-08:00",
-   "tags": [
-    "shipfast1",
-    "shipfast2"
-   ],
-   "cards": [
-    "c-shipfast1",
-    "c-shipfast2"
    ]
   },
   {
@@ -19691,8 +19700,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "2059b286f29064e3d7e60b8ef58f214d062669a0",
- "synced_at": "2026-11-30T19:00:50+00:00",
+ "synced": "f2eb12118c955ce21be1d86a66e8c49199f3d86e",
+ "synced_at": "2026-11-30T20:02:48+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -19843,6 +19852,6 @@
     }
    ]
   },
-  "reported": "2026-11-29"
+  "reported": "2026-11-30"
  }
 }
