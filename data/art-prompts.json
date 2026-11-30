@@ -18208,8 +18208,21 @@
    "group": "Battle effects"
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vfx-sizzle-wave-v1.png",
+     "date": "2026-11-30",
+     "from": "v1",
+     "at": 1796003146786,
+     "srv": "prop-vfx-sizzle-wave@20261129T180120",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vfx-sizzle-wave",
    "tab": "Props",
