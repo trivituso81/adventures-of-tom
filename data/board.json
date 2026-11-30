@@ -9339,7 +9339,7 @@
    "id": "c-hitmark",
    "tag": "hitmark1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Move Workbench: the hit of a staged move could not be moved",
@@ -9381,6 +9381,10 @@
     {
      "d": "2026-11-30",
      "t": "Shipped as hitmark1. Also fixed: Name this moment put the moment 0.55 s late on a move that runs to the monster (the run was counted as part of the video)."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as hitmark1: the hit of a staged move moves from Timing: Set to where the preview is, and one picture earlier or later"
     }
    ],
    "rescue": {
@@ -9390,7 +9394,8 @@
     "url": "https://claude.ai/code/cse_01RXeukFTxyz4ocoJzgJY7db",
     "prev": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM"
    },
-   "started_at": "2026-11-29T13:27:04+00:00"
+   "started_at": "2026-11-29T13:27:04+00:00",
+   "done": "2026-11-30"
   },
   {
    "id": "c-hittrim",
@@ -12087,6 +12092,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukCuYn3n4HK83Purh3D",
+   "title": "Move Workbench: the hit of a staged move could not be moved",
+   "first": "2026-11-30T10:26:56-08:00",
+   "last": "2026-11-30T10:59:54-08:00",
+   "tags": [
+    "hitmark1"
+   ],
+   "cards": [
+    "c-hitmark"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
    "title": "Battle screen: fine tune the mock to your new comp (11-29)",
    "first": "2026-11-29T23:30:51-08:00",
@@ -12103,16 +12120,6 @@
     "c-b3story-hit",
     "c-b3story-qa2",
     "c-b3story-qa3"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCuYn3n4HK83Purh3D",
-   "title": "Move Workbench: the hit of a staged move could not be moved",
-   "first": "2026-11-30T10:26:56-08:00",
-   "last": "2026-11-30T10:26:56-08:00",
-   "tags": [],
-   "cards": [
-    "c-hitmark"
    ]
   },
   {
@@ -19684,8 +19691,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "5e551b7dd35f5af3605cff70df9eed21a84fd212",
- "synced_at": "2026-11-30T18:55:58+00:00",
+ "synced": "2059b286f29064e3d7e60b8ef58f214d062669a0",
+ "synced_at": "2026-11-30T19:00:50+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
