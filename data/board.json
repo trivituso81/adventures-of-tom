@@ -11942,6 +11942,38 @@
      "t": "Added by b3portplan. Tom, 11-30 14:41: \"5-monster plates: Keep what you have for now so we don't block the build, and create a separate follow-up card for a cleaner 5-monster helper-plate pass later.\""
     }
    ]
+  },
+  {
+   "id": "c-candy-plan",
+   "tag": "candycrusher-plan",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "night": false,
+   "title": "Three proposals: Rose's Sugar Rush becomes Candy Crusher",
+   "next": "In progress: three sets of names, candies and animations for Rose's Sugar Rush moves, same effects.",
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukEnZtn9D7dTE1TGSNX",
+    "opening": "\"I feel that Rose's Sugar Rush vibe needs tweaking. first off it should be called Candy Crusher.\""
+   },
+   "prompt": {
+    "what": "Proposals only: three themed sets of names, descriptions and animations for Rose's Candy Crusher moves.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Fable 5.2 (row E3: Tom chose Fable for this chat)",
+    "effort": "low (a short proposal)",
+    "text": "Read CLAUDE.md and card c-candy-plan in data/board.json, then claude/candycrusher-proposals.md. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Tom (15:11): \"I feel that Rose's Sugar Rush vibe needs tweaking. first off it should be called Candy Crusher. The moves should all have a theme around her eating a different candy which energizes her ... we don't need to change the effects the moves make or the vibe's paradigm, just the animations, names, descriptions. give me 3 proposal sets, each with a subset theme of this.\""
+    }
+   ]
   }
  ],
  "sessions": [
