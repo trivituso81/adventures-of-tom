@@ -2252,7 +2252,7 @@
    "next": "Standing card. Each night the night shift runs one of four buckets: unused files, old notes, a shorter working agreement, dead tests. It never goes to Done. Nothing for Tom to do; he reads the result on the card Last night.",
    "blocks": [],
    "created": "2026-11-21",
-   "changed": "2026-11-29",
+   "changed": "2026-11-30",
    "chat": {
     "url": "https://claude.ai/code/cse_01RXeukEe6QZN2xynxfMiVmN",
     "opening": "not started"
@@ -2262,67 +2262,6 @@
    "after": "nothing for Tom: end",
    "history": [
     {
-     "d": "2026-11-22",
-     "t": "Tom tapped START.",
-     "at": "2026-11-22T17:02:49.104Z"
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Started by the night shift."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
-    },
-    {
-     "d": "2026-11-23",
-     "t": "Started by the night shift."
-    },
-    {
-     "d": "2026-11-23",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-23",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-23",
-     "t": "Ran: nothing to do."
-    },
-    {
-     "d": "2026-11-24",
-     "t": "Started by the night shift."
-    },
-    {
-     "d": "2026-11-24",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-25",
-     "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
-    },
-    {
-     "d": "2026-11-25",
-     "t": "Started by the night shift."
-    },
-    {
-     "d": "2026-11-25",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
      "d": "2026-11-26",
      "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
     },
@@ -2357,6 +2296,10 @@
     {
      "d": "2026-11-29",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Ran nightclean-1130: bucket C, moved one one-off story out of CLAUDE.md into docs/CHANGES.md."
     }
    ],
    "prompt": {

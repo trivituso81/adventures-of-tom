@@ -1,3 +1,9 @@
+## nightclean-1130 (2026-11-30): night cleanup, working agreement shortened by one story
+
+- Bucket C. Moved out of CLAUDE.md (section "Fix a miss with the smallest change"), kept here as history:
+  What happened, so it is not repeated: the first Boop prompt was about 330 words and said one reach three ways (finger went up; then two pokes). Tom asked for "concise clean and only describe the exact motion". Claude swung to 49 words, which dropped the facing and the planted feet (she pointed at the viewer and moved off her spot), then swung again to a different method (pictures pinned into the video, another model, 2 seconds), which also missed. A 158 word prompt written by Gemini, the same three-part shape as the original with the repeats cut, worked on the next try.
+- CLAUDE.md is smaller; claude/next.md unchanged. No standing rule and no sentence of Tom's was dropped (`python3 tools/night/rules_check.py`).
+
 ## board-shipfast (2026-11-29): why two conversations delay the phone, measured, and two fix cards
 
 Card c-shipfast-plan. Tom (11-29 23:07): "When I have multiple conversations in this project running in parallel sometimes they conflict or cause 5-10 minutes delay in deployment." Planning only: nothing in the game, publish.yml or the push steps changed.
