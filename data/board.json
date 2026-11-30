@@ -10940,9 +10940,9 @@
    "night": true,
    "auto": true,
    "title": "Battle Guide test stops at its start",
-   "next": "tools/battle_guide_test.py stops at line 198: manifest_crosswalk has no MANIFESTS any more. Make the test read the manifests the way manifest_crosswalk.py now does, then run it to the end and fix what it finds.",
+   "next": "Part shipped as bgtestfix1a: the test starts, C1 to C11 pass, 171 checks pass, one page bug fixed. The rest is card c-bgtest-fixtures.",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "nothing for Tom: c-bgtest-fixtures",
    "created": "2026-11-29",
    "changed": "2026-11-30",
    "chat": {
@@ -10974,6 +10974,10 @@
     {
      "d": "2026-11-30",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped bgtestfix1a. The test no longer stops at its start; its remaining failures need their own move data (card c-bgtest-fixtures)."
     }
    ],
    "started_at": "2026-11-30T08:17:32+00:00"
@@ -11816,6 +11820,35 @@
     {
      "d": "2026-11-30",
      "t": "Added by b3storyf: the real Duo check after the last rows of the fine tune (plan claude/b3story-plan.md section F7)."
+    }
+   ]
+  },
+  {
+   "id": "c-bgtest-fixtures",
+   "tag": "bgtestfix2",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Tools",
+   "night": true,
+   "title": "Battle Guide test: give its G checks their own move data",
+   "next": "tools/battle_guide_test.py runs 171 checks and then fails in the G blocks (and movestage1, guideedit1): they assume moves with no video, a staged move with a real prompt and fixed counts of rows, but every Tom move has a video now. Give the test its own copy of those moves instead of the live ones.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "prompt": {
+    "what": "Gets the Battle Guide's main test to run to its last line.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: test only, the failures are listed)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, card c-bgtest-fixtures in data/board.json and the bgtestfix1a entry in docs/CHANGES.md. Your first push is the commit board: start c-bgtest-fixtures. Run python3.13 tools/battle_guide_test.py with CHROMIUM=/opt/pw-browsers/chromium (playwright is installed for python3.13 here). It fails in: movestage1 (a staged move with no video and a real prompt), guideedit1, G1, G2, G4 and later G blocks, because they use live moves (Cartridge Blow, Lounge Pass Flex, Starter Splash) as if they had no video, or had one, and every Tom move has a video now except the rule-draft ones. Do NOT change the game's data. Make the test serve its own small data for those moves (the test server class H can answer data/guide-anims.json and the spec files with a copy where the named moves are set the way each check needs), run it to the end and fix what it finds. Battle Guide only: no full game test. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Made by c-bgtest-fix: the live moves the G checks relied on all have videos now."
     }
    ]
   }

@@ -623,7 +623,7 @@ function buildAnims(){
   const add=a=>{a.video=!!(a.clip&&CLIP_SRC[a.clip]);ANIMS.push(a);ANIM_BY[a.id]=a;};
   const body=id=>{
     const C=typeof msStatesOf==='function'?msStatesOf(id):{};   // movebench12: a state's video is its spec's body.clip
-    const VO=(typeof B3_VIDEO_ONLY!=='undefined'&&B3_VIDEO_ONLY.includes(id))||!!(GUIDE&&GUIDE.anims&&GUIDE.anims['body:'+id+':idle']);   // startpics5: a person the data file lists the family states for (Amy, Boppy, Justin, Olivia, TNB, Nara) lists them here too
+    const VO=(typeof B3_VIDEO_ONLY!=='undefined'&&B3_VIDEO_ONLY.includes(id))||!!(B3_CAST[id]&&GUIDE&&GUIDE.anims&&GUIDE.anims['body:'+id+':idle']);   // startpics5: a person the data file lists the family states for (Amy, Boppy, Justin, Olivia, TNB, Nara) lists them here too
     const order=['idle','guard','hit','dodge','ko','victory','run','give','slip','flustered','die'];
     order.concat(Object.keys(C).filter(k=>!order.includes(k))).forEach(st=>{
       if(C[st]) add({id:'body:'+id+':'+st,owner:id,kind:'state',name:STATE[st]||cap(st),clip:C[st],what:'body state '+st});

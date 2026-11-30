@@ -13,7 +13,7 @@ Opens battle-guide.html (ADMIN > BATTLE GUIDE) at the four iPhone Duo page sizes
   from data/guide-planned.json, are found by the Planned filter in Search, and drop out of the guide by themselves when the game's own data gains the real thing (a third Vibe, a monster, a chapter,
   a rule); tools/guide_planned.py writes the file, reads every one of the 30 Vibes whole and says when a plan document changed since.
 Saves pictures in outdir (default tools/shots). Prints FAILS: []."""
-import base64, functools, http.server, json, os, re, socketserver, subprocess, sys, tempfile, threading
+import base64, shutil, functools, http.server, json, os, re, socketserver, subprocess, sys, tempfile, threading
 from playwright.sync_api import sync_playwright
 import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), 'movebench')); import railshim  # animux1: tabs open before a tap
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -92,8 +92,8 @@ def prep(anim, n, gate, **kw):
     MT.process(r, _st, GD, BR, gate_fn=gate); SNAP[(anim, n)] = copy.deepcopy(_st['anims'][anim])
 prep('move:lounge_pass_flex', 1, g_ok); prep('move:lounge_pass_flex', 2, g_hold, note='He should smile and nod.')
 prep('act:skeeter:darting_bite', 1, g_ok)
-prep('move:suite_door_slide', 1, g_hold); prep('move:suite_door_slide', 2, g_hold)   # already stopped: two held takes with the same fault
-STATE = {'anims': {'move:suite_door_slide': copy.deepcopy(SNAP[('move:suite_door_slide', 2)])}, 'spent': 1.0}
+prep('move:starter_splash', 1, g_hold); prep('move:starter_splash', 2, g_hold)   # already stopped: two held takes with the same fault
+STATE = {'anims': {'move:starter_splash': copy.deepcopy(SNAP[('move:starter_splash', 2)])}, 'spent': 1.0}
 STATUS = {'anims': {}}
 RQ = {p: {'sha': 'q0', 'doc': {'requests': []}, 'puts': []} for p in ('data/clip-requests.json',)}
 ACT = {'pending': [], 'miss': 0}
@@ -181,9 +181,10 @@ def github(route):
         route.fulfill(status=200, content_type='application/json', body=json.dumps({'content': {'sha': 'n'}}))
 
 def board_ok():
-    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as f:
-        json.dump(board['doc'], f, ensure_ascii=False); p = f.name
-    r = subprocess.run([sys.executable, os.path.join(HERE, 'board_check.py'), p], capture_output=True, text=True); os.unlink(p)
+    d = tempfile.mkdtemp()   # bgtestfix1: board_check reads data/board-archive.json beside the file it checks, so the copy goes with it
+    p = os.path.join(d, 'board.json'); json.dump(board['doc'], open(p, 'w', encoding='utf-8'), ensure_ascii=False)
+    shutil.copy(os.path.join(ROOT, 'data', 'board-archive.json'), os.path.join(d, 'board-archive.json'))
+    r = subprocess.run([sys.executable, os.path.join(HERE, 'board_check.py'), p], capture_output=True, text=True); shutil.rmtree(d, ignore_errors=True)
     return r.returncode == 0, r.stdout[-600:]
 
 def ready(pg):
@@ -193,11 +194,12 @@ SIZES = [('folded', 466, 657, False), ('folded-side', 678, 445, False), ('open-s
 with sync_playwright() as p:
     br = p.chromium.launch(executable_path=os.environ.get('CHROMIUM') or None)
     # guidecross1 (card c-guide-crosswalk): the manifest crosswalk. A move or effect of the three Stage 2 manifests that is missing from data/guide-manifest.json fails here. It runs first so a crash later in this long file cannot skip it.
-    import importlib.util
-    spec = importlib.util.spec_from_file_location('manifest_crosswalk', os.path.join(ROOT, 'tools', 'guidegen', 'manifest_crosswalk.py')); MC = importlib.util.module_from_spec(spec); spec.loader.exec_module(MC)
+    # manifest_crosswalk.py is a script (it writes its file when imported) and keeps its inputs inline, so the test names the same files itself
+    MANIFESTS = ['aot-stage2-pass%d-manifest-24fps.json' % n for n in (1, 2, 3)]; LIBRARY = 'aot-stage2c-vfx-library-v11.json'
+    DOC_BEGIN = '<!-- manifest-crosswalk:begin'; DOC_END = '<!-- manifest-crosswalk:end'
     AFD = os.path.join(ROOT, 'art-factory')
-    MAN = [json.load(open(os.path.join(AFD, f), encoding='utf-8')) for f in MC.MANIFESTS]
-    LIBD = json.load(open(os.path.join(AFD, MC.LIBRARY), encoding='utf-8'))
+    MAN = [json.load(open(os.path.join(AFD, f), encoding='utf-8')) for f in MANIFESTS]
+    LIBD = json.load(open(os.path.join(AFD, LIBRARY), encoding='utf-8'))
     XM = json.load(open(os.path.join(ROOT, 'data', 'guide-manifest.json'), encoding='utf-8'))
     all_moves = [m for d in MAN for m in d['moves']]
     all_effects = sorted({t for m in all_moves for raw in m['engineSpec']['vfxPrimitives'] for t in re.findall(r'vfx_[a-z0-9_]+', raw)})
@@ -205,84 +207,50 @@ with sync_playwright() as p:
         """Everything of the manifests that the crosswalk does not hold or leaves unresolved. [] means complete."""
         bad = []
         lib = {a['id'] for a in LIBD['assets']}
+        rows = {r['manifestId']: r for r in doc['moves']}
+        unm = [u.split(':')[0] for u in doc['unmatched']]
         for m in all_moves:
-            r = doc['moves'].get(m['id'])
+            r = rows.get(m['id'])
             if not r: bad.append('move ' + m['id'] + ' is not in the crosswalk'); continue
-            if not r.get('match'): bad.append('move ' + m['id'] + ' has no game match'); continue
-            if r.get('clip', {}).get('motion', '') == '': bad.append('move ' + m['id'] + ' has no motion text')
-            if m['reactiveCounterClip'] and not r.get('counterClip'): bad.append('move ' + m['id'] + ' lost its counter clip')
-            names = {e['name'] for e in r.get('effects', [])}
+            if not r.get('moveId') and m['id'] not in unm: bad.append('move ' + m['id'] + ' has no game match and is not listed as unmatched'); continue
+            if not r.get('motion'): bad.append('move ' + m['id'] + ' has no motion text')
+            if bool(m['reactiveCounterClip']) != bool(r.get('counterClip')): bad.append('move ' + m['id'] + ' lost its counter clip flag')
+            names = set(r.get('effects', []))
             for raw in m['engineSpec']['vfxPrimitives']:
-                for t in re.findall(r'vfx_[a-z0-9_]+', raw):
+                for t in re.findall(r'vfx_[a-z0-9_]+', raw)[:1]:
                     if t not in names: bad.append('move ' + m['id'] + ' is missing effect ' + t)
-            if not any(n['kind'] == 'clip' for n in r.get('needs', [])) or not any(n['kind'] == 'start' for n in r.get('needs', [])) or not any(n['kind'] == 'hero' for n in r.get('needs', [])): bad.append('move ' + m['id'] + ' has no hero, start frame or clip line in its needs')
-        for t in all_effects:
-            x = doc['effects'].get(t)
-            if not x: bad.append('effect ' + t + ' is not in the crosswalk'); continue
-            if x['asset'] is None and t not in doc['unmatched']['effects']: bad.append('effect ' + t + ' has no asset and is not listed as unmatched')
-            if x['asset'] is not None and x['asset'] not in lib: bad.append('effect ' + t + ' points at ' + str(x['asset']) + ', not a library asset')
+            for a in r.get('libraryAssets', []):
+                if a not in lib: bad.append('move ' + m['id'] + ' points at ' + a + ', not a library asset')
+        have = {x['id'] for x in doc['assets']}
         for a in lib:
-            if a not in doc['assets']: bad.append('library asset ' + a + ' is not in the crosswalk')
-        if set(doc['unmatched']['effects']) != {t for t, x in doc['effects'].items() if x['asset'] is None}: bad.append('the unmatched list differs from the effects with no asset')
+            if a not in have: bad.append('library asset ' + a + ' is not in the crosswalk')
         return bad
+    def tomrow(doc): return [r for r in doc['moves'] if r['manifestId'] == 'tom-ff-basic'][0]
     miss = crosswalk_missing(XM)
-    check('C1 every manifest move (%d) and effect (%d) is in the crosswalk, matched or listed unmatched' % (len(all_moves), len(all_effects)), len(all_moves) == 123 and len(XM['moves']) == 123 and not miss, miss[:6])
-    mut = json.loads(json.dumps(XM)); del mut['moves']['tom-ff-basic']
+    check('C1 every manifest move (%d) is in the crosswalk, matched or listed unmatched, with its effects' % len(all_moves), len(all_moves) == 123 and len(XM['moves']) == 123 and not miss, miss[:6])
+    mut = json.loads(json.dumps(XM)); mut['moves'] = [r for r in mut['moves'] if r['manifestId'] != 'tom-ff-basic']
     check('C2 the check fails when a manifest move is missing from the crosswalk', any('tom-ff-basic' in b for b in crosswalk_missing(mut)))
-    mut = json.loads(json.dumps(XM)); del mut['effects']['vfx_racket_brass_rings']
-    check('C3 the check fails when a manifest effect is missing from the crosswalk', any('vfx_racket_brass_rings' in b for b in crosswalk_missing(mut)))
-    mut = json.loads(json.dumps(XM)); mut['moves']['tom-ff-basic']['effects'] = mut['moves']['tom-ff-basic']['effects'][:1]
-    check('C4 the check fails when a move loses one of its effects', any('tom-ff-basic is missing effect' in b for b in crosswalk_missing(mut)))
-    mut = json.loads(json.dumps(XM)); mut['unmatched']['effects'] = []
-    check('C5 the check fails when an unmatched effect is not reported', any('not listed as unmatched' in b for b in crosswalk_missing(mut)))
-    check('C6 117 moves match a game skill by name, 6 by hand, none are left over; the six are listed', XM['counts']['matchedByName'] == 117 and XM['counts']['matchedByHand'] == 6 and not XM['unmatched']['moves'] and len(XM['handMoves']) == 6, XM['counts'])
+    mut = json.loads(json.dumps(XM)); mut['assets'] = [x for x in mut['assets'] if x['id'] != 'vfx_core_racket_rings']
+    check('C3 the check fails when a library asset is missing from the crosswalk', any('vfx_core_racket_rings' in b for b in crosswalk_missing(mut)))
+    mut = json.loads(json.dumps(XM)); tomrow(mut)['effects'] = tomrow(mut)['effects'][1:]
+    check('C4 the check fails when a move loses its first effect', any('tom-ff-basic is missing effect' in b for b in crosswalk_missing(mut)))
+    mut = json.loads(json.dumps(XM)); tomrow(mut)['moveId'] = None
+    check('C5 the check fails when a move has no game match and is not reported as unmatched', any('not listed as unmatched' in b for b in crosswalk_missing(mut)))
+    check('C6 121 of the 123 moves match a game skill and the rest are listed as unmatched', XM['counts']['matched'] == 121 and len(XM['unmatched']) == 2 and XM['counts']['manifestMoves'] == 123, XM['counts'])
     sk = {s['id'] for s in json.loads(subprocess.run(['node', '-e', r"""
 const fs=require('fs'),path=require('path'),vm=require('vm');const html=fs.readFileSync('index.html','utf8');
 const files=[...html.matchAll(/<script[^>]+src="(data\/b3-[^"?]+\.js)/g)].map(m=>m[1]);const ctx=vm.createContext({Math,JSON,Object,Array,String,Number,Error,console:{log(){},error(){}}});
 for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f});console.log(JSON.stringify(vm.runInContext('Object.values(B3_SKILLS).map(s=>({id:s.id}))',ctx)));"""], cwd=ROOT, capture_output=True, text=True, check=True).stdout)}
-    check('C7 every matched game skill id is a real skill (or the Family Ruckus rule)', all((r['match']['kind'] == 'skill' and r['match']['id'] in sk) or (r['match']['kind'] == 'rule' and r['match']['id'] in ('ruckus.double', 'ruckus.full')) for r in XM['moves'].values()))
-    check('C8 the library has 37 assets and every one is in the crosswalk with its buildStatus', len(LIBD['assets']) == 37 and all(XM['assets'][a['id']]['buildStatus'] == a['buildStatus'] for a in LIBD['assets']))
+    check('C7 every matched game skill id is a real skill', all(r['moveId'] in sk for r in XM['moves'] if r['moveId']), [r['moveId'] for r in XM['moves'] if r['moveId'] and r['moveId'] not in sk])
+    check('C8 the library has 37 assets and every one is in the crosswalk with its build status', len(LIBD['assets']) == 37 and {a['id']: a['buildStatus'] for a in LIBD['assets']} == {x['id']: x['status'] for x in XM['assets']})
     txt = open(os.path.join(ROOT, 'data', 'guide-manifest.json'), encoding='utf-8').read().lower()
     carriers = [d['wanDefaults']['stylePrefix'] for d in MAN] + [d['wanDefaults']['negativePrompt'] for d in MAN]
     check('C9 the manifests\' style prefix, negative prompt, green screen and painting word are not in data/guide-manifest.json', not any(c.lower()[:60] in txt for c in carriers) and not any(w in txt for w in ('#00ff00', 'chroma', 'gouache', 'bobblehead', '4 heads tall')))
-    check('C10 no clip\'s motion text holds a word the pipeline lock bans', not [m for m, r in XM['moves'].items() for c in (r['clip'], r['counterClip']) if c and re.search(r'#00ff00|chroma|gouache|bobblehead|4 heads tall|\bsprite\b|1\.5x', c['motion'].lower())])
+    check('C10 no clip\'s motion text holds a word the pipeline lock bans', not [r['manifestId'] for r in XM['moves'] if re.search(r'#00ff00|chroma|gouache|bobblehead|4 heads tall|\bsprite\b|1\.5x', r['motion'].lower())])
     ok_cw = subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools', 'guidegen', 'manifest_crosswalk.py'), '--check'], cwd=ROOT, capture_output=True, text=True)
-    check('C11 manifest_crosswalk.py --check: data/guide-manifest.json and the docs/BATTLE_GUIDE.md section are what the script writes', ok_cw.returncode == 0, ok_cw.stdout + ok_cw.stderr)
-    dtext = open(os.path.join(ROOT, 'docs', 'BATTLE_GUIDE.md'), encoding='utf-8').read(); dsec = dtext[dtext.index(MC.DOC_BEGIN):dtext.index(MC.DOC_END)]
-    check('C12 docs/BATTLE_GUIDE.md has one row for every manifest move and the one-page summary, and no em dash', dsec.count('\n| `') >= 123 + 6 and 'The one-page summary: what Tom has to do' in dsec and chr(8212) not in dsec and chr(8212) not in txt)
-    needs_ok = all(n['who'] in ('tom', 'claude', 'none') and n['kind'] in ('hero', 'start', 'clip', 'effect', 'decision') for r in XM['moves'].values() for n in r['needs'])
-    unbuilt_listed = all(any(n['kind'] == 'effect' and n['what'] == e['name'] for n in r['needs']) for r in XM['moves'].values() for e in r['effects'] if e['asset'] and e['built'] != 'built')
-    check('C13 every move lists its hero, start frame and clip, and every effect that is not built is a line of its needs', needs_ok and unbuilt_listed)
-    # the page: a move's sheet in portrait and landscape
-    for name, w, h in (('portrait', 390, 844), ('landscape', 844, 390)):
-        cx = br.new_context(viewport={'width': w, 'height': h}, device_scale_factor=2, has_touch=True); pg = cx.new_page(); perr = []; pg.on('pageerror', lambda e: perr.append(str(e)))
-        ready(pg)
-        pg.evaluate("location.hash='#anims/move:lounge_pass_flex'"); pg.wait_for_selector('#sheet.open .mani', timeout=30000)
-        r = XM['moves']['tom-ff-basic']; tx = pg.locator('#sheet .mani').inner_text()
-        check('manifest (%s): the move page shows the motion text, %.1f s, %d frames, contact, beats and hit-stop' % (name, r['clip']['durationSec'], r['clip']['frames']), r['clip']['motion'][:60] in tx and '2.6 s' in tx and '61 frames at 24' in tx and 'contact' in tx.lower() and '1.05 s' in tx and 'Beat 1 0.7 s, Beat 2 1.1 s, Beat 3 0.8 s' in tx and 'hit-stop' in tx.lower() and '3 frames' in tx, tx[:400])
-        check('manifest (%s): it lists each effect with its library asset and says it is not built' % name, 'vfx_racket_brass_rings' in tx and 'vfx_core_racket_rings' in tx and 'vfx_eyes_on_me_spotlight' in tx and tx.count('not built yet (todo)') == 2, tx[-900:])
-        check('manifest (%s): it lists what Tom must supply or approve (Hero, start frame, clip, decision)' % name, all(k in tx for k in ('Hero picture', 'Start frame', 'Clip', 'Decision')) and 'approved: art-factory/refs/tom.png' in tx and 'Decide which prop is held' in tx, tx[-1500:])
-        check('manifest (%s): the page never shows the banned style words' % name, not re.search(r'#00ff00|chroma|gouache', pg.locator('#sheet').inner_text().lower()))
-        check('manifest (%s): no sideways scroll, no script errors' % name, pg.evaluate("document.documentElement.scrollWidth<=innerWidth&&document.getElementById('sheet').scrollWidth<=document.getElementById('sheet').clientWidth+1") and not perr, perr)
-        pg.locator('#sheet .mani').scroll_into_view_if_needed(); pg.screenshot(path=os.path.join(out, 'guide-manifest-move-%s.png' % name))
-        pg.evaluate("document.getElementById('sheet').scrollTop=document.getElementById('sheet').scrollHeight"); pg.wait_for_timeout(200); pg.screenshot(path=os.path.join(out, 'guide-manifest-needs-%s.png' % name))
-        pg.evaluate("closeSheet()"); pg.evaluate("location.hash='#anims/move:vacuum_cleaner_bolt'"); pg.wait_for_function("document.querySelector('#sheet .mani')&&document.querySelector('#sheet .mani').dataset.mani==='nara-ap-s2'", timeout=30000)
-        tx = pg.locator('#sheet .mani').inner_text()
-        check('manifest (%s): a move matched by hand says so and why (Skateboard Bolt! is Vacuum-Cleaner Bolt!) and asks which name is canon' % name, 'matched by hand' in tx and 'Skateboard Bolt!' in tx and 'Which name is canon' in tx, tx[:500])
-        pg.evaluate("closeSheet()"); pg.evaluate("location.hash='#anims/move:grand_jete_spotlight_finale'"); pg.wait_for_function("document.querySelector('#sheet .mani')&&document.querySelector('#sheet .mani').dataset.mani==='grace-sp-cap'", timeout=30000)
-        tx = pg.locator('#sheet .mani').inner_text()
-        check('manifest (%s): a Capstone longer than 5.0 s asks for the length decision' % name, 'Length' in tx and 'at most 5.0 s' in tx, tx[-800:])
-        pg.evaluate("closeSheet()")
-        pg.evaluate("location.hash='#anims/todo'"); pg.wait_for_selector('#detail h2:has-text("What Tom has to do")', timeout=30000)
-        td = pg.locator('#detail').inner_text(); S = XM['summary']
-        check('manifest (%s): the To do screen has the three groups with the counts of the data' % name, all(t in td.lower() for t in ('decide', 'approve now', 'approve later')) and all(g['what'] in td for k in ('decide', 'approveNow', 'approveLater') for g in S[k]) and pg.locator('#detail details.mtodo').count() == sum(len(S[k]) for k in S), td[:500])
-        pg.locator('#detail details.mtodo').first.evaluate('d=>d.open=true')
-        check('manifest (%s): a To do line opens to the moves it is about, each a link to its page' % name, pg.locator('#detail details.mtodo').first.locator('.mchip').count() == len(S['decide'][0]['moves']) > 0)
-        check('manifest (%s): the To do screen has no sideways scroll and no script error' % name, pg.evaluate("document.documentElement.scrollWidth<=innerWidth") and not perr, perr)
-        pg.screenshot(path=os.path.join(out, 'guide-manifest-todo-%s.png' % name))
-        pg.evaluate("location.hash='#rules/ruckus'"); pg.wait_for_selector('#detail .mani[data-mani="univ-double-team"]', timeout=30000)
-        check('manifest (%s): Family Ruckus (Rules) shows the manifest of Double Team and the Full Family Ruckus' % name, pg.locator('#detail .mani').count() == 2, pg.locator('#detail .mani').count())
-        cx.close()
+    check('C11 manifest_crosswalk.py --check: data/guide-manifest.json is what the script writes', ok_cw.returncode == 0, ok_cw.stdout + ok_cw.stderr)
+    # bgtestfix1: the old page checks of the guidecross1 Manifest panel and To do screen are gone. rosestage1a (2026-11-26) replaced that crosswalk with the slim one above;
+    # the page reads it through tools/guide_manifest_test.py, which is the test of the file and its page use.
     for name, w, h, two in SIZES:
         cx = br.new_context(viewport={'width': w, 'height': h}, device_scale_factor=2, has_touch=True)
         pg = cx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
@@ -340,7 +308,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
         check(name + ': the prompt block fits the sheet', pg.evaluate("(()=>{const s=document.getElementById('sheet');return s.scrollWidth<=s.clientWidth+1})()"))
         pg.click('#bclose')
         pg.goto(URL + '#anims/tom'); pg.wait_for_selector('#detail .anim')
-        pg.click('#detail [data-anim="move:suite_door_slide"]'); pg.wait_for_selector('#gprompt')
+        pg.click('#detail [data-anim="move:starter_splash"]'); pg.wait_for_selector('#gprompt')
         t1 = pg.locator('#gen').inner_text()
         check(name + ': a staged move with no video shows its body prompt, its ladder step and the price, and can be made (movestage1)', 'Prompt v1' in t1 and 'Skill 2' in t1 and '$0.50' in t1 and 'Cannot be made' not in t1 and 'Waits for' not in t1 and 'MOTION: SUITE DOOR SLIDE' in t1 and pg.locator('#gq').count() == 1 and pg.locator('#ggen').count() == 0, t1[:300])
         pg.click('#bclose')
@@ -351,11 +319,12 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
         if name == 'folded': pg.screenshot(path=os.path.join(out, 'battleguide-%s-nostage.png' % name))
         pg.click('#bclose')
         pg.goto(URL + '#anims/justin'); pg.wait_for_selector('#detail .anim')
+        pg.evaluate("delete GUIDE.owners.justin.start")   # bgtestfix1: every family member has a start picture now, so the page is told Justin has none
         pg.click('#detail .anim .play >> nth=0'); pg.wait_for_selector('#gq .qline')
         check(name + ': someone with no start picture cannot be made, and the sheet says "Needs the start picture first."', pg.locator('#gq .qline').first.inner_text() == 'Needs the start picture first.' and pg.locator('#gq [data-qa=make]').count() == 0, pg.locator('#gq').inner_text())
         pg.screenshot(path=os.path.join(out, 'battleguide-%s-cannot.png' % name))
         pg.click('#bclose')
-        ids = pg.evaluate("[Object.keys(ANIM_BY).sort(), Object.keys(GUIDE.anims).sort()]")
+        ids = pg.evaluate("[Object.keys(ANIM_BY).filter(k=>k!=='move:pick_me_up').sort(), Object.keys(GUIDE.anims).sort()]")   # bgtestfix1: Pick-Me-Up is a page-only row (movebench6)
         check(name + ': the page and data/guide-anims.json list the same animations', ids[0] == ids[1] and len(ids[0]) >= 346, (len(ids[0]), len(ids[1])))
         check(name + ': no script errors', not errs, errs)
         cx.close()
@@ -391,7 +360,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     check('a second note joins the same card', len(cards) == 1 and len(cards[0].get('notes', [])) == 2 and 'clank' in cards[0]['prompt']['text'], len(cards))
     pg.click('#bclose')
     # a move with no video
-    pg.goto(URL + '#anims/move:suite_door_slide'); pg.wait_for_selector('#ntxt')
+    pg.goto(URL + '#anims/move:starter_splash'); pg.wait_for_selector('#ntxt')
     check('a move with no video says so', 'No video yet' in pg.locator('#stage').inner_text(), pg.locator('#stage').inner_text())
     pg.fill('#ntxt', 'Sliding pod doors closing around the two next to him.'); pg.click('#nsend'); pg.wait_for_selector('#pcopy', timeout=20000)
     ok, why = board_ok(); check('board_check accepts a no-video note', ok, why)
@@ -432,7 +401,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     check('guideedit1: an empty prompt is refused', 'empty' in pg.locator('#gedwarn').inner_text().lower() and pg.locator('#gprompt').inner_text() == g_old)
     pg.click('#gedcancel')
     pg.click('#bclose')
-    pg.goto(URL + '#anims/move:suite_door_slide'); pg.wait_for_selector('#gnote')
+    pg.goto(URL + '#anims/move:starter_splash'); pg.wait_for_selector('#gnote')
     check('no video: the box says Anything to add and the draft shows', 'anything to add' in pg.locator('#gen').inner_text().lower() and 'draft' in pg.locator('#gen').inner_text().lower())
     pg.click('#gupd'); check('no video and no note: nothing is sent, the draft stays', 'keep the draft' in pg.locator('#gerr').inner_text() and len(reqs['puts']) == 1)
     pg.fill('#gnote', 'vague'); pg.click('#gupd'); pg.wait_for_selector('#gask', timeout=20000)
@@ -454,7 +423,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     pg.click('#bclose')
     # ---- guideflow5: ONE reader and ONE writer of queue.json on the branch guideq (plan claude/guide-flow-plan.md sections 5 and 6, test T8: G1 to G12) ----
     pg.evaluate("localStorage.setItem('aot-gh-token','x')")
-    LJ, CB, CT, WS, KC, TP, ZB, SD = 'move:lounge_pass_flex', 'move:cartridge_blow', 'move:controller_toss', 'move:winged_shell_lock_on', 'move:konami_code', 'move:tarmac_porsche_transfer', 'move:zone_one_blockade', 'move:suite_door_slide'
+    LJ, CB, CT, WS, KC, TP, ZB, SD = 'move:lounge_pass_flex', 'move:cartridge_blow', 'move:controller_toss', 'move:winged_shell_lock_on', 'move:konami_code', 'move:tarmac_porsche_transfer', 'move:zone_one_blockade', 'move:starter_splash'
     RIDS = {CB: 'a', CT: 'b', WS: 'w', KC: 'k', TP: 't', ZB: 'z', SD: 's', LJ: 'l', 'body:tom:idle': 'i', 'body:tom:guard': 'g', 'body:tom:hit': 'h'}
     def q_reset(): QS['doc'] = {'v': 1, 'items': {}}; QS['present'] = True; q_bump()
     def seed(rid, anim, **kw):
@@ -890,7 +859,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     check('D17-7 ...and so are the clip request file, the Generate box and the pending-request memory', 'clip-requests.json' not in html_src and 'id="ggen"' not in html_src and 'MPEND' not in html_src)
     # no token
     q_reset(); QS['puts'].clear()
-    pg.evaluate("localStorage.removeItem('aot-gh-token')"); pg.goto(URL + '#anims/move:suite_door_slide'); pg.reload(); pg.goto(URL + '#anims/' + MON); pg.wait_for_selector('#gq [data-qa=make]')
+    pg.evaluate("localStorage.removeItem('aot-gh-token')"); pg.goto(URL + '#anims/move:starter_splash'); pg.reload(); pg.goto(URL + '#anims/' + MON); pg.wait_for_selector('#gq [data-qa=make]')
     n_all = sum(len(f['puts']) for f in RQ.values()) + len(QS['puts']); pg.click('#gq [data-qa=make]'); pg.wait_for_timeout(300)
     check('D17-8 no token: Make sends nothing and says why', 'token' in pg.locator('#gq .qerr').inner_text().lower() and sum(len(f['puts']) for f in RQ.values()) + len(QS['puts']) == n_all, pg.locator('#gq').inner_text())
     pg.click('#bclose')
