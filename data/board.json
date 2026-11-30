@@ -11669,7 +11669,7 @@
    "id": "c-b3portplan",
    "tag": "b3portplan",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle screen: split the game build into checked steps",
    "next": "Done: the game build is split into five checked cards (Battle screen in the game 1 to 5), with the review list from your four rounds as their checklist. The first one is ready to start.",
@@ -11696,9 +11696,14 @@
     {
      "d": "2026-11-30",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as b3portplan: the storybook battle screen's game build, split into five checked steps"
     }
    ],
-   "after": "nothing for Tom: c-b3port1"
+   "after": "nothing for Tom: c-b3port1",
+   "done": "2026-11-30"
   },
   {
    "id": "t-svc-voice-gen",
@@ -11950,13 +11955,14 @@
    "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
    "title": "Battle screen: fine tune the mock to your new comp (11-29)",
    "first": "2026-11-29T23:30:51-08:00",
-   "last": "2026-11-30T14:43:51-08:00",
+   "last": "2026-11-30T14:47:37-08:00",
    "tags": [
     "b3storyf",
     "b3storyh",
     "b3storyq",
     "b3storyr",
-    "b3storys"
+    "b3storys",
+    "b3portplan"
    ],
    "cards": [
     "c-b3story-fine",
@@ -11965,7 +11971,8 @@
     "c-b3story-qa2",
     "c-b3story-qa3",
     "c-b3story-qa4",
-    "c-b3portplan"
+    "c-b3portplan",
+    "c-b3story1"
    ]
   },
   {
@@ -19554,8 +19561,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "3ee31d3ed05c321a8b3ba04e094532193e903775",
- "synced_at": "2026-11-30T22:46:22+00:00",
+ "synced": "a13b5ca1eb1140c037b804e00559222a824f5c54",
+ "synced_at": "2026-11-30T22:47:56+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
