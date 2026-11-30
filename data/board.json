@@ -11962,7 +11962,7 @@
    "id": "c-b3story-qa2",
    "tag": "b3storyq",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle screen mock: second review list (wider list)",
    "next": "Done: brighter coins on the gold row, the note centred on its row, the list 40 px wider beside one monster, the Vibe name inside its plaque, preview pills inside their card, taller cards, and a new mock state Grace low on Pep (2). Nothing for you on this card.",
@@ -11989,9 +11989,14 @@
     {
      "d": "2026-11-30",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as b3storyq: battle screen mock, second review list: a wider list, brighter coins, the note centred, tidier cards, a low Pep state"
     }
    ],
-   "after": "nothing for Tom: c-b3story-fine1"
+   "after": "nothing for Tom: c-b3story-fine1",
+   "done": "2026-11-30"
   }
  ],
  "sessions": [
@@ -12003,6 +12008,23 @@
    "tags": [],
    "cards": [
     "c-bgtest-fix"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
+   "title": "Battle screen: fine tune the mock to your new comp (11-29)",
+   "first": "2026-11-29T23:30:51-08:00",
+   "last": "2026-11-30T10:28:23-08:00",
+   "tags": [
+    "b3storyf",
+    "b3storyh",
+    "b3storyq"
+   ],
+   "cards": [
+    "c-b3story-fine",
+    "c-b3story",
+    "c-b3story-hit",
+    "c-b3story-qa2"
    ]
   },
   {
@@ -12027,22 +12049,6 @@
    "cards": [
     "c-shipfast1",
     "c-shipfast2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
-   "title": "Battle screen: fine tune the mock to your new comp (11-29)",
-   "first": "2026-11-29T23:30:51-08:00",
-   "last": "2026-11-30T10:06:07-08:00",
-   "tags": [
-    "b3storyf",
-    "b3storyh"
-   ],
-   "cards": [
-    "c-b3story-fine",
-    "c-b3story",
-    "c-b3story-hit",
-    "c-b3story-qa2"
    ]
   },
   {
@@ -19600,8 +19606,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "1793e1e8313424529d43022de535bb8bbe98553c",
- "synced_at": "2026-11-30T18:27:45+00:00",
+ "synced": "d40f0e6c547856a7f779fca50eb35236ee322da0",
+ "synced_at": "2026-11-30T18:29:21+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
