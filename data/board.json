@@ -12236,6 +12236,38 @@
    "blocks": [],
    "created": "2026-11-29",
    "changed": "2026-11-29"
+  },
+  {
+   "id": "c-kidsize",
+   "tag": "kidsize1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Characters",
+   "night": false,
+   "title": "Grace and Rose at their real heights in battle",
+   "blocks": [],
+   "created": "2026-11-29",
+   "changed": "2026-11-29",
+   "next": "Set Grace and Rose's battle size so they stand at their real heights next to Tom (Grace about 101 px, Rose about 81 px).",
+   "chat": {
+    "url": "",
+    "opening": "\"In battle, why does Grace look so much larger than Rose?\""
+   },
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Tom: \"In battle, why does Grace look so much larger than Rose?\" Measured: Grace 129 px (90% of Tom, real 70%), Rose 97 px (67%, real 56%); battle sizes set by hand before the real heights rule. Tom: \"Fix it\"."
+    }
+   ],
+   "prompt": {
+    "what": "Sets Grace and Rose's battle draw size from their real heights against Tom.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: written steps, a test catches mistakes)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and card c-kidsize in data/board.json. Set BATTLE_SIZE.grace and BATTLE_SIZE.rose in data/battle-size.js so each idle video's standing figure is drawn at real height (data/heights.json) against Tom's idle video, check with tools/battle_height_test.py, smoke, push as kidsize1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
