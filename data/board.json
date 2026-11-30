@@ -12006,6 +12006,16 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukCuYn3n4HK83Purh3D",
+   "title": "Move Workbench: the hit of a staged move could not be moved",
+   "first": "2026-11-30T10:26:56-08:00",
+   "last": "2026-11-30T10:26:56-08:00",
+   "tags": [],
+   "cards": [
+    "c-hitmark"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGaoHL6qyPgCKh9coe",
    "title": "Faster publish: leave unused folders off the site",
    "first": "2026-11-30T09:21:21-08:00",
@@ -19590,8 +19600,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "5050723b3696a1783d148503b6f12ace584f0680",
- "synced_at": "2026-11-30T18:20:01+00:00",
+ "synced": "1793e1e8313424529d43022de535bb8bbe98553c",
+ "synced_at": "2026-11-30T18:27:45+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
