@@ -11604,7 +11604,7 @@
    "id": "c-shipfast2",
    "tag": "shipfast2",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Project Ops",
    "night": true,
    "auto": true,
@@ -11613,9 +11613,9 @@
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-11-29",
-   "changed": "2026-11-29",
+   "changed": "2026-11-30",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukDBqKnV8Vtu9FdGAZU",
+    "url": "https://claude.ai/code/session_01RXeukGaoHL6qyPgCKh9coe",
     "opening": "unknown"
    },
    "prompt": {
@@ -11631,6 +11631,10 @@
     {
      "d": "2026-11-29",
      "t": "New card. Tom (23:07): \"When I have multiple conversations in this project running in parallel sometimes they conflict or cause 5-10 minutes delay in deployment. Can you tell me if there is a way to avoid such delays\". Measured: a publish is 3.3 to 4.3 min for a 2.03 GB site, one at a time, so two close pushes take up to 8. Plan: claude/next-addendum-shipfast.md."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   },
@@ -11985,6 +11989,19 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGaoHL6qyPgCKh9coe",
+   "title": "Faster publish: leave unused folders off the site",
+   "first": "2026-11-30T09:21:21-08:00",
+   "last": "2026-11-30T10:07:40-08:00",
+   "tags": [
+    "shipfast1"
+   ],
+   "cards": [
+    "c-shipfast1",
+    "c-shipfast2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
    "title": "Battle screen: fine tune the mock to your new comp (11-29)",
    "first": "2026-11-29T23:30:51-08:00",
@@ -11998,18 +12015,6 @@
     "c-b3story",
     "c-b3story-hit",
     "c-b3story-qa2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGaoHL6qyPgCKh9coe",
-   "title": "Faster publish: leave unused folders off the site",
-   "first": "2026-11-30T09:21:21-08:00",
-   "last": "2026-11-30T09:51:25-08:00",
-   "tags": [
-    "shipfast1"
-   ],
-   "cards": [
-    "c-shipfast1"
    ]
   },
   {
@@ -19567,8 +19572,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "2350bcfcd0ff5661fb169e8e787457b439e05006",
- "synced_at": "2026-11-30T18:07:03+00:00",
+ "synced": "0eaa5a2e4c749faaa9c0a72f83dc546af4330aee",
+ "synced_at": "2026-11-30T18:08:42+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
