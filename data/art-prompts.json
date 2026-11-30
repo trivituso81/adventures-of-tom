@@ -18452,8 +18452,21 @@
    "group": "Battle effects"
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 2,
+     "file": "art/raw/props/prop-vfx-moon-glow-v3.png",
+     "date": "2026-11-30",
+     "from": "v1",
+     "at": 1796083178605,
+     "srv": "prop-vfx-moon-glow@20261129T180344",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vfx-moon-glow",
    "tab": "Props",
