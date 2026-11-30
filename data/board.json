@@ -12305,6 +12305,38 @@
      "t": "Added by c-kidsize (build kidsize1)."
     }
    ]
+  },
+  {
+   "id": "c-kidsize2",
+   "tag": "kidsize2",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Characters",
+   "night": false,
+   "title": "Everyone else at their real heights in battle",
+   "blocks": [],
+   "created": "2026-11-29",
+   "changed": "2026-11-29",
+   "next": "Set Amy, Deedee, Boppy, TNB, Justin, Olivia and Nara's battle size from their real heights against Tom, as kidsize1 did for Grace and Rose.",
+   "chat": {
+    "url": "",
+    "opening": "\"Fix the rest of the characters so their heights are correct in battle\""
+   },
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Tom: \"Fix the rest of the characters so their heights are correct in battle\". Measured: adults within 1.5%, Olivia 3% short, Nara 16% too big."
+    }
+   ],
+   "prompt": {
+    "what": "Sets every other family member's battle draw size from real heights against Tom.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: written steps, a test catches mistakes)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and card c-kidsize2 in data/board.json. Set BATTLE_SIZE in data/battle-size.js for amy, deedee, boppy, tnb, justin, olivia and nara so each is drawn at real height (data/heights.json) against Tom's idle video; check with python3 tools/battle_height_test.py --browser, smoke, push as kidsize2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
