@@ -53,7 +53,7 @@
  "body:rose:give":{"status":"todo","slug":"body-rose-give","owner":"rose","rev":3},
  "body:rose:cast":{"status":"todo","slug":"body-rose-cast","owner":"rose","rev":3},
  "move:lamb_tuck_ankle_tackle":{"status":"finished","slug":"move-lamb-tuck-ankle-tackle","owner":"rose","rev":4,"finished":{"rev":4,"at":"2026-11-28T21:48:57-08:00","build":"movespec-46227354657"}},
- "move:the_floor_is_lava":{"status":"finished","slug":"move-the-floor-is-lava","owner":"rose","rev":5,"finished":{"rev":5,"at":"2026-11-29T16:46:09-08:00","build":null}},
+ "move:the_floor_is_lava":{"status":"finished","slug":"move-the-floor-is-lava","owner":"rose","rev":5,"finished":{"rev":5,"at":"2026-11-29T16:46:09-08:00","build":"movespec-46330878880"}},
  "move:giddyup_tata_launch":{"status":"finished","slug":"move-giddyup-tata-launch","owner":"rose","rev":4,"finished":{"rev":4,"at":"2026-11-28T21:46:32-08:00","build":"movespec-46227354657"}},
  "move:double_lamby_return_cart_blitz":{"status":"finished","slug":"move-double-lamby-return-cart-blitz","owner":"rose","rev":4,"finished":{"rev":4,"at":"2026-11-28T21:47:11-08:00","build":"movespec-46227354657"}},
  "move:pocket_pretzel_and_pat":{"status":"novideo","slug":"move-pocket-pretzel-and-pat","owner":"rose","rev":2},
