@@ -12148,7 +12148,7 @@
    "id": "c-animux1",
    "tag": "animux1",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Build the clearer animation screen (Duo sideways)",
@@ -12170,9 +12170,16 @@
     {
      "d": "2026-11-29",
      "t": "Added by c-animux-plan from claude/animux-plan.md."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Session started. t-animux-decide had no recorded answer in data/board.json; Tom pasted this card's prompt, so the layout (the same in both build options) is built."
     }
    ],
-   "waiting_on": "tom"
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukCackYXVCDr4THohXC",
+    "opening": "\"Read CLAUDE.md, card c-animux1 and Tom's answer on t-animux-decide in data/board.json\""
+   }
   },
   {
    "id": "c-animux2",
