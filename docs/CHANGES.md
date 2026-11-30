@@ -1,3 +1,7 @@
+## board-candyfavs (2026-11-30): the Candy Crusher proposals now use Rose's real treats; nothing in the game changed
+
+Tom (11-30 15:27): "Rose likes Nerds, lollipops, chocolates and LOVEs ice cream with rainbow sprinkles". claude/candycrusher-proposals.md: the first three sets are withdrawn; the new three (A Does What the Treat Does, recommended; B Treat Powers; C Mom Said One) put Nerds on the Basic, a lollipop on Skill 1, chocolate on Skill 2 and ice cream with rainbow sprinkles on the Capstone. Card t-candy-pick has the new choices. Board and notes only, so the full game test was skipped under the Battle Guide rule; python3 tools/board_check.py passed.
+
 ## guideuse-46532129479 (2026-11-30): Running in (grace), Giving (support moves) (grace), Cast (grace) now plays a video chosen in the Battle Guide
 
 Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.

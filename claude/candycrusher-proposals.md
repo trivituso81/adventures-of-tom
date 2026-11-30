@@ -20,60 +20,71 @@ The Vibe's name becomes Candy Crusher in every set. Ids in code keep their old n
 | Rank titles | Ankle Tackler, Shoulder Jockey, Human Pinball | The three titles shown as the Vibe ranks up. |
 | Buff names | Giddyup!, OUR Longboard | The names of the two buffs Skill 2 and Quirk B put on. |
 
-## Set A: Does What It Says on the Wrapper (recommended)
+## Rose's real treats (Tom, 11-30 15:27)
 
-Theme: each candy does one physical thing to her, and that thing is the move. Popping candy pops, sour candy scrunches, hot candy burns, gum bounces.
+Tom: "Rose likes Nerds, lollipops, chocolates and LOVEs ice cream with rainbow sprinkles". The first three sets (popping candy and gummies) are withdrawn. All three sets below use her four treats, one per move, in the same places. Her favorite gets the biggest move.
 
-| Slot | New name | Candy | What you see |
-|---|---|---|---|
-| Basic | Pop-Pop Stomp | A packet of popping candy | She tips the packet into her mouth. It crackles, her eyes go huge, and two crackly stomps come out of her. |
-| Skill 1 | Sour Face Freakout | A sour gummy worm | One bite. Her whole face scrunches shut, a shiver runs down to her sneakers, and she flails through three wild hops. |
-| Skill 2 | Hot Hot Hot Cannonball | A red cinnamon fire candy | She hands one to the next family member (now they're fired up too), eats hers, fans her tongue with both hands, and cannonballs with steam coming off her. |
-| Capstone | Mega Gumball Pinball | A gumball the size of her fist | She chews with her whole jaw, blows a bubble bigger than her head, it pops, and the pop fires her off for six ricochets. |
-| Trait | Sugar Jitters | | She can't hold still, so every extra hit winds the family up more. |
-| Quirk A | Long-Lasting Flavor | | The flavor doesn't run out after the first hit. |
-| Quirk B | Sugar Zoomies | | Three hits in and she is already running back for her next turn. |
-| Rank titles | Sweet Tooth, Sugar Fiend, Human Pinball | | |
-| Buff names | Fired Up!, Zoomies | | |
+| Slot | Treat (every set) |
+|---|---|
+| Basic | A box of Nerds |
+| Skill 1 | A lollipop |
+| Skill 2 | Chocolate |
+| Capstone | Ice cream with rainbow sprinkles |
 
-## Set B: Gummy Zoo
+## Set A: Does What the Treat Does (recommended)
 
-Theme: every candy is a gummy animal, and she turns into the animal she just ate.
+Theme: each treat does one physical thing to her, and that thing is the move. Nerds rattle, the lollipop swirls, chocolate melts, ice cream freezes.
 
-| Slot | New name | Candy | What you see |
-|---|---|---|---|
-| Basic | Gummy Bear Rawr | A gummy bear | She bites its head off, growls, and takes two bear-paw swipes. "Rawr. RAWR." |
-| Skill 1 | Gummy Frog Hops | A gummy frog | She swallows it, says "ribbit" very seriously, drops into a squat and does three frog hops. |
-| Skill 2 | Cinnamon Dragon Ride | A red cinnamon gummy dragon | She climbs the next family member like a dragon on a castle and roars (that is their Attack going up), huffs hot breath, and dive-bombs. Keeps today's shoulder climb. |
-| Capstone | Whole Zoo Stampede | The whole bag | She tips the entire bag in, cheeks packed, and goes off for six ricochets, a different animal on every bounce. |
-| Trait | Wild Animal | | Every extra hit is another animal noise, and the family gets louder with her. |
-| Quirk A | Sticky Paws | | Whatever was stuck on the monster stays stuck for her later hits. |
-| Quirk B | Cheetah Gummy | | Three hits in, she finds the cheetah at the bottom of the bag. |
-| Rank titles | Gummy Cub, Zoo Escapee, The Whole Zoo | | |
-| Buff names | Dragon Roar!, Cheetah Legs | | |
+| Slot | New name | What you see |
+|---|---|---|
+| Basic | Nerds Rattle Stomp | She shakes the box like a maraca, tips it into her mouth, crunches loud, and two rattling stomps come out of her. |
+| Skill 1 | Lollipop Twirl | She stares into the swirl, takes a lick, her eyes go swirly, and she spins off into three dizzy hops. |
+| Skill 2 | Melty Chocolate Cannonball | She breaks a piece off for the next family member (their Attack goes up). Hers melts all over her hands and face, and she cannonballs, chocolate first. |
+| Capstone | Rainbow Sprinkle Pinball | One giant bite of the cone. A brain-freeze shiver runs from her head to her sneakers, then she goes off for six ricochets, one sprinkle color per bounce. |
+| Trait | Sugar Jitters | She can't hold still, so every extra hit winds the family up more. |
+| Quirk A | Long-Lasting Flavor | The flavor doesn't run out after the first hit. |
+| Quirk B | Sugar Zoomies | Three hits in and she is already running back for her next turn. |
+| Rank titles | Sweet Tooth, Sugar Fiend, Human Pinball | |
+| Buff names | Chocolate Power!, Zoomies | |
+
+## Set B: Treat Powers
+
+Theme: six-year-old logic. Every treat gives her a superpower, and she fully believes it.
+
+| Slot | New name | What you see |
+|---|---|---|
+| Basic | Nerd Power | A mouthful of Nerds. She pushes up a pair of glasses she isn't wearing, looks very smart, and lands two extremely precise bonks. |
+| Skill 1 | Lollipop Wand | One lick, then the lollipop is a magic wand. Three big wand swishes, and each swish pops her into a hop. |
+| Skill 2 | Chocolate Muscles | She gives the next family member a piece and they both flex (their Attack goes up). Then she eats hers, flexes harder, and cannonballs. |
+| Capstone | Rainbow Sprinkle Comet | A huge bite of ice cream, and the rainbow sprinkles kick in. She takes off as a rainbow comet for six ricochets. |
+| Trait | Sugar Powered | Every extra hit is another power going off, and the family feels it. |
+| Quirk A | Sticky Fingers | What was on the monster is on her hands now, and it comes along for her later hits. |
+| Quirk B | Super Speed | Three hits in, the speed power kicks in. |
+| Rank titles | Sidekick, Sugar Hero, Captain Sprinkles | |
+| Buff names | Chocolate Muscles!, Super Speed | |
 
 ## Set C: Mom Said One
 
-Theme: the amount of candy grows with the move. One piece for the Basic, the whole pail for the Capstone, and she gets wilder with every size up.
+Theme: the amount grows with the move. One single Nerd for the Basic, all the sprinkles for the Capstone, and she gets wilder with every size up.
 
-| Slot | New name | Candy | What you see |
-|---|---|---|---|
-| Basic | Just One Jelly Bean | One jelly bean | She eats exactly one, chewing very politely, and then two twitchy hits get out of her anyway. |
-| Skill 1 | Three Is Basically One | Three candy powder straws | All three at once, head tipped back, a puff of sugar dust, and three zooming hops. |
-| Skill 2 | One For You, One For Me | Two red-hot lollipops | She gives one to the next family member so they are in on it (their Attack goes up), crunches hers, turns red, and cannonballs. |
-| Capstone | Don't Tell Mom | The whole trick-or-treat pail | Face first into the pail. She comes up with wrappers stuck to her, goes off for six ricochets, and lands in a frozen guilty smile. |
-| Trait | Can't Sit Still | | Every extra hit is more wiggling, and the family catches it. |
-| Quirk A | Sticky Fingers | | What was on the monster is on her hands now, and it comes along for her later hits. |
-| Quirk B | Sugar Zoomies | | Three hits in and she is already running back for her next turn. |
-| Rank titles | Just One, Okay Three, Who's Counting | | |
-| Buff names | In On It, Zoomies | | |
+| Slot | New name | What you see |
+|---|---|---|
+| Basic | Just One Nerd | She picks exactly one Nerd out of the box, holds it up to show everyone, eats it, and two twitchy hits get out of her anyway. |
+| Skill 1 | Three Licks | Mom said three licks. One lick, hop. Two licks, bigger hop. Three licks, and she is off the ground. |
+| Skill 2 | One For You, One For Me | She gives the next family member one chocolate so they are in on it (their Attack goes up), eats hers very fast, and cannonballs with it melted on her face. |
+| Capstone | Don't Tell Mom | Ice cream with all the rainbow sprinkles, a whole avalanche of them. One giant bite, six ricochets, and she lands in a frozen guilty smile with sprinkles on her nose. |
+| Trait | Can't Sit Still | Every extra hit is more wiggling, and the family catches it. |
+| Quirk A | Sticky Fingers | What was on the monster is on her hands now, and it comes along for her later hits. |
+| Quirk B | Sugar Zoomies | Three hits in and she is already running back for her next turn. |
+| Rank titles | Just One, Okay Three, Who's Counting | |
+| Buff names | In On It, Zoomies | |
 
 ## Recommendation and calls made
 
-- Recommended: Set A. Reason: the candy causes the motion in every move, which is the closest match to the request, and each move is one small candy and one clear action done on the spot, which is what the video model gets right most often. Set B is the most six-year-old, but its Capstone asks one video for six different animals. Set C's jokes sit more in the names than in what she does.
+- Recommended: Set A. Reason: the treat causes the motion in every move, and each move is one treat and one clear action done on the spot, which is what the video model gets right most often. Set B is the most six-year-old, and Chocolate Muscles matches the Attack buff most literally. Set C's jokes sit more in the names than in what she does.
 - Sets can be mixed: any row can be swapped for the same row of another set.
-- Lamby leaves this Vibe's moves. A battle video holds one prop (the One held prop rule), and here it is the candy. Lamby and Backup Lamby stay in Cozy Rosie and Prankster.
-- No real candy brand names anywhere.
+- Nerds is named as Nerds because it is Rose's real favorite (Tom's word). This replaces the earlier call of no brand names.
+- Lamby leaves this Vibe's moves. A battle video holds one prop (the One held prop rule), and here it is the treat. Lamby and Backup Lamby stay in Cozy Rosie and Prankster. In Set C the sprinkle avalanche is a Battle Guide effect, not a second prop.
 - No new spoken lines in this change (the four moves have none today).
 
 ## What the build changes (for the session on c-candycrusher)
@@ -81,5 +92,5 @@ Theme: the amount of candy grows with the move. One piece for the Basic, the who
 1. Names, short lines and descriptions in data/b3-kit-rose.js (Vibe name, subtitles, trait, basic, three skills, two quirks) and the two buff names in data/b3-status.js. Effects, numbers and ids untouched. Comments updated; grep for every old name and leave none (demo/ and the frozen spec files in claude/ and script-studio/ are history and stay).
 2. The four rows of data/guide-manifest.json (rose-sr-basic, rose-sr-s1, rose-sr-s2, rose-sr-cap): name, motion and effects words.
 3. Four new body videos. Old jobs rose-tacklelunge, rose-lavahop and rose-doublelamby and the pair video tom-rose-giddyup are replaced: write new jobs and prompts in the BOOP_APPROVED pattern (three parts, each thing once, one held prop), start the run the wanauto1 way, and purge the old jobs, prompts, clips and stage pieces of the four old moves in the same change (Purge replaced files completely).
-4. Effects for the candy (crackle, sour shiver, steam, bubble pop) are Battle Guide effects, not part of the video.
+4. Effects for the treats (Nerds rattle, lollipop swirl, melted chocolate, brain freeze, rainbow sprinkle trail) are Battle Guide effects, not part of the video.
 5. Tests: node tools/b3-sim.js check, python3 tools/b3_test.py, python3 tools/battle_guide_test.py, python3 tools/smoke.py (the kit file is loaded by the game).

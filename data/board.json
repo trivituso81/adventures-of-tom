@@ -11995,6 +11995,10 @@
     {
      "d": "2026-11-30",
      "t": "Shipped as candycrusher-plan: three proposals to turn Rose's Sugar Rush into Candy Crusher; nothing in the game changed"
+    },
+    {
+     "d": "2026-11-30",
+     "t": "board-candyfavs: sets redone on Rose's real treats after Tom's note; the first three sets are withdrawn."
     }
    ],
    "after": "t-candy-pick",
@@ -12007,17 +12011,17 @@
    "lane": "tom",
    "col": "up",
    "ask": "decide",
-   "next": "Three sets of new names, candies and animations for Rose's Sugar Rush moves are in the chat that made this card (and in the repo at claude/candycrusher-proposals.md). The Vibe is renamed Candy Crusher in all three and every effect stays the same. Tap one answer; it starts Claude card c-candycrusher, Build Candy Crusher: new names and four new videos. To mix rows from different sets, pick the closest set and write the swaps in the note.",
+   "next": "Three sets of new names and animations for Rose's Sugar Rush moves are in the chat that made this card (and in the repo at claude/candycrusher-proposals.md). All three use her real treats: Nerds, a lollipop, chocolate, and ice cream with rainbow sprinkles for the biggest move. The Vibe is renamed Candy Crusher and every effect stays the same. Tap one answer; it starts Claude card c-candycrusher, Build Candy Crusher: new names and four new videos. To mix rows from different sets, pick the closest set and write the swaps in the note.",
    "choices": [
-    "Set A: Does What It Says on the Wrapper (Recommended)",
-    "Set B: Gummy Zoo",
+    "Set A: Does What the Treat Does (Recommended)",
+    "Set B: Treat Powers",
     "Set C: Mom Said One",
     "Change the proposals first"
    ],
    "leads": [
-    "Popping candy, sour worm, cinnamon fire candy, giant gumball. Built as written, with any swaps from your note.",
-    "Gummy bear, frog, dragon, the whole bag. Built as written, with any swaps from your note.",
-    "One jelly bean up to the whole pail. Built as written, with any swaps from your note.",
+    "Nerds rattle, the lollipop swirls, chocolate melts, ice cream freezes. Built as written, with any swaps from your note.",
+    "Every treat is a superpower she believes in. Built as written, with any swaps from your note.",
+    "One Nerd up to all the sprinkles. Built as written, with any swaps from your note.",
     "Nothing is built. Write what to change in the note; the sets are redone."
    ],
    "blocks": [
@@ -12029,6 +12033,10 @@
     {
      "d": "2026-11-30",
      "t": "Added by c-candy-plan."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Tom (15:27): \"Rose likes Nerds, lollipops, chocolates and LOVEs ice cream with rainbow sprinkles\". The three sets were redone on her four treats and the choices rewritten (build board-candyfavs)."
     }
    ]
   },
