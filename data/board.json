@@ -10763,7 +10763,7 @@
   {
    "id": "t-vfxpaint-gen",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "pictures",
    "title": "Generate four painted effect pictures",
@@ -10810,6 +10810,10 @@
     {
      "d": "2026-11-29",
      "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Done by the board: you approved prop-vfx-clobber-impact, prop-vfx-drench-splash, prop-vfx-porsche-car, prop-vfx-porsche-light in the Art Library."
     }
    ],
    "gen": {
@@ -10881,7 +10885,8 @@
     "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
     "opening": "unknown"
    },
-   "fyi": true
+   "fyi": true,
+   "done": "2026-11-29"
   },
   {
    "id": "c-vfxpaint2",
@@ -12056,6 +12061,29 @@
     {
      "d": "2026-11-29",
      "t": "Shipped as guideuse-46331876712. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-11-29",
+   "changed": "2026-11-29"
+  },
+  {
+   "id": "b-guideuse-46336196280",
+   "tag": "guideuse-46336196280",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-11-29",
+   "theme": "Battle System",
+   "title": "Soup-Dumpling Squeeze (grace) now plays a video chosen in the Battle Guide",
+   "next": "Done: Soup-Dumpling Squeeze (grace) now plays a video chosen in the Battle Guide",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as guideuse-46336196280. Added by board-sync because the build had no card."
     }
    ],
    "blocks": [],
@@ -19550,8 +19578,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "e1b0937876f9fab6e10d3b19456ff8e2bf3bcc58",
- "synced_at": "2026-11-30T01:43:43+00:00",
+ "synced": "dd7ffd0bd55b18eeb0dfe2632b9cfe3bf3abf8d4",
+ "synced_at": "2026-11-30T01:46:32+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
