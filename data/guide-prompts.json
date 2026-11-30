@@ -1835,6 +1835,21 @@
    "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: SQUISHY SQUEEZE\nFrom her starting relaxed stance, she takes a small round white dumpling-shaped squishy toy with a cute face of two black dot eyes, rosy cheeks and a tiny smile out of her hoodie pocket, holds it in both hands at chest height and pushes it forward toward the left once, straightening both arms as she squeezes it hard between her palms until it bursts apart in a puff of white fluff, grinning with delight. She lowers her empty hands and returns to her starting relaxed stance.",
    "rev": 5,
    "source": "used"
+  },
+  "body:grace:run": {
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: RUNNING IN PLACE\nShe runs in place facing left, arms pumping and knees lifting in a steady jogging rhythm, without moving forward or backward from her spot. She keeps the same steady pace for the whole clip, then slows and stops in her starting stance at the very end.",
+   "rev": 2,
+   "source": "used"
+  },
+  "body:grace:give": {
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: HAND SOMETHING OVER\nFrom her starting relaxed stance, she reaches one open hand out forward at chest height, palm up, once, as if handing something to a friend. Without repeating the gesture, she pulls her arm back. She returns to her starting relaxed stance and remains completely still in that pose for the rest of the clip.",
+   "rev": 2,
+   "source": "used"
+  },
+  "body:grace:cast": {
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: CASTING A SPELL\nFrom her starting relaxed stance, she cups both hands together in front of her chest and closes her eyes for a moment as if gathering a little magic, then sweeps both open hands forward to the left once and holds them out there, fingers spread, looking ahead with focus. Then she lowers her arms and returns to her starting relaxed stance.",
+   "rev": 5,
+   "source": "used"
   }
  }
 }

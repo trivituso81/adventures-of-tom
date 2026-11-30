@@ -534,7 +534,7 @@
   }
  },
  "grace-run": {
-  "rev": 1,
+  "rev": 2,
   "kind": "video",
   "endpoint": "alibaba/wan-3.0/image-to-video",
   "est_per_s": {
@@ -542,7 +542,7 @@
    "720p": 0.1,
    "1080p": 0.15
   },
-  "prompt_file": "tools/art-library/prompts/wan-grace-run-v1.txt",
+  "prompt_file": "tools/art-library/prompts/wan-grace-run-v2.txt",
   "frame": "art/clips/start/grace-hero.png",
   "fit": "720x1280",
   "frame_fields": [
@@ -559,14 +559,14 @@
   }
  },
  "grace-cast": {
-  "rev": 4,
+  "rev": 5,
   "kind": "video",
   "endpoint": "kling/v4/image-to-video",
   "est_per_s": {
    "720p": 0.157,
    "1080p": 0.235
   },
-  "prompt_file": "tools/art-library/prompts/wan-grace-cast-v1.txt",
+  "prompt_file": "tools/art-library/prompts/wan-grace-cast-v5.txt",
   "frame": "art/clips/start/grace-hero.png",
   "fit": "720x1280",
   "frame_fields": [
@@ -1207,7 +1207,7 @@
   }
  },
  "grace-give": {
-  "rev": 1,
+  "rev": 2,
   "kind": "video",
   "endpoint": "alibaba/wan-3.0/image-to-video",
   "est_per_s": {
@@ -1215,7 +1215,7 @@
    "720p": 0.1,
    "1080p": 0.15
   },
-  "prompt_file": "tools/art-library/prompts/wan-grace-give-v1.txt",
+  "prompt_file": "tools/art-library/prompts/wan-grace-give-v2.txt",
   "frame": "art/clips/start/grace-hero.png",
   "fit": "720x1280",
   "frame_fields": [
