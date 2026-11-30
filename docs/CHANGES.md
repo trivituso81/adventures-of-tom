@@ -1,3 +1,7 @@
+## movespec-46540791005 (2026-11-30): 1 animation finished in the Move Workbench is now in the game
+
+Card c-movebench-6. Put in the game by the move-apply Action from what Tom tapped Finished on in the Battle Guide: `move:lounge_pass_flex`. Not seen on the phone yet.
+
 ## board-candynovid (2026-11-30): the Candy Crusher build writes the video prompts but makes no videos; nothing in the game changed
 
 Tom (11-30 15:46): "i dont need it to make the new videos - i will do that myself. but it should update everything else as you said including writing the prompts". Card c-candycrusher and step 3 of claude/candycrusher-proposals.md now say: write the four prompts, start no run. Board and notes only, so the full game test was skipped under the Battle Guide rule; python3 tools/board_check.py passed.

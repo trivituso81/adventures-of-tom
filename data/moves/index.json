@@ -1,4 +1,4 @@
-{"v":1,"script_build":"movespec-46330878880","anims":{
+{"v":1,"script_build":"movespec-46540791005","anims":{
  "body:tom:idle":{"status":"finished","slug":"body-tom-idle","owner":"tom","rev":6,"finished":{"rev":6,"at":"2026-11-29T09:30:31-08:00","build":"movespec-46227354657"}},
  "body:tom:guard":{"status":"todo","slug":"body-tom-guard","owner":"tom","rev":3},
  "body:tom:hit":{"status":"changed","slug":"body-tom-hit","owner":"tom","rev":3,"finished":{"rev":2,"at":"2026-11-28T20:58:56-08:00","build":"movespec-46227123603"}},
@@ -7,7 +7,7 @@
  "body:tom:victory":{"status":"todo","slug":"body-tom-victory","owner":"tom","rev":3},
  "body:tom:run":{"status":"todo","slug":"body-tom-run","owner":"tom","rev":2},
  "body:tom:cast":{"status":"todo","slug":"body-tom-cast","owner":"tom","rev":3},
- "move:lounge_pass_flex":{"status":"changed","slug":"move-lounge-pass-flex","owner":"tom","rev":6,"finished":{"rev":5,"at":"2026-11-28T19:24:42-08:00","build":"movespec-46220236063"}},
+ "move:lounge_pass_flex":{"status":"finished","slug":"move-lounge-pass-flex","owner":"tom","rev":7,"finished":{"rev":7,"at":"2026-11-30T15:55:04-08:00","build":null}},
  "move:zone_one_blockade":{"status":"todo","slug":"move-zone-one-blockade","owner":"tom","rev":2},
  "answer:zone_one_blockade":{"status":"novideo","slug":"answer-zone-one-blockade","owner":"tom","rev":0},
  "move:suite_door_slide":{"status":"todo","slug":"move-suite-door-slide","owner":"tom","rev":2},
@@ -27,9 +27,9 @@
  "body:grace:dodge":{"status":"changed","slug":"body-grace-dodge","owner":"grace","rev":3,"finished":{"rev":2,"at":"2026-11-28T21:33:23-08:00","build":"movespec-46227354657"}},
  "body:grace:ko":{"status":"todo","slug":"body-grace-ko","owner":"grace","rev":2},
  "body:grace:victory":{"status":"changed","slug":"body-grace-victory","owner":"grace","rev":3,"finished":{"rev":2,"at":"2026-11-28T21:35:04-08:00","build":"movespec-46227354657"}},
- "body:grace:run":{"status":"finished","slug":"body-grace-run","owner":"grace","rev":2,"finished":{"rev":2,"at":"2026-11-28T21:35:20-08:00","build":"movespec-46227354657"}},
- "body:grace:give":{"status":"finished","slug":"body-grace-give","owner":"grace","rev":2,"finished":{"rev":2,"at":"2026-11-28T21:38:57-08:00","build":"movespec-46227354657"}},
- "body:grace:cast":{"status":"finished","slug":"body-grace-cast","owner":"grace","rev":2,"finished":{"rev":2,"at":"2026-11-28T21:35:41-08:00","build":"movespec-46227354657"}},
+ "body:grace:run":{"status":"changed","slug":"body-grace-run","owner":"grace","rev":3,"finished":{"rev":2,"at":"2026-11-28T21:35:20-08:00","build":"movespec-46227354657"}},
+ "body:grace:give":{"status":"changed","slug":"body-grace-give","owner":"grace","rev":3,"finished":{"rev":2,"at":"2026-11-28T21:38:57-08:00","build":"movespec-46227354657"}},
+ "body:grace:cast":{"status":"changed","slug":"body-grace-cast","owner":"grace","rev":3,"finished":{"rev":2,"at":"2026-11-28T21:35:41-08:00","build":"movespec-46227354657"}},
  "move:soup_dumpling_squeeze":{"status":"todo","slug":"move-soup-dumpling-squeeze","owner":"grace","rev":2},
  "move:needoh_stretch_pass":{"status":"novideo","slug":"move-needoh-stretch-pass","owner":"grace","rev":1},
  "move:crunchy_sugar_cube_pop":{"status":"todo","slug":"move-crunchy-sugar-cube-pop","owner":"grace","rev":1},
