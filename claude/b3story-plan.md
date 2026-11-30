@@ -492,6 +492,13 @@ Weak spot, left to card c-b3story-fine1: with five monsters (state five) the ful
 ### F10. Third review list, 11-30 (build b3storyr)
 
 - The list follows the acting member on wide screens: right edge 24 px from the member, at least its home spot, at most screen width less 16 less 227 (the note and band tail). A 180 ms slide on a turn change. A pointer (`.beak`) on the frame's right edge at shoulder height.
-- This lets the list cover members standing left of the acting one. The old rule "the list never covers a waiting member's face" now holds only for members to the right. Tom has not yet said whether he accepts that.
+- This lets the list cover members standing left of the acting one. The old rule "the list never covers a waiting member's face" now holds only for members to the right. Tom accepted that on 11-30 12:09.
 - The gold band fills its row. Shortfall coins are coral rings beside muted gold coins. Cards: D.cards y 554, h 78.
+
+### F11. Fourth review list, 11-30 (build b3storys)
+
+- Tom approved the list covering members to the left of the acting one. A covered member is aimed at from her party card.
+- The list's room to the right is shared evenly over the party's places (0, 18, 37, 55 px on the Duo with four members).
+- What a hit shows is drawn in `#fx`, above every plate. `nudgeStrips` moves a small plate up when the big plate would cover it.
+- Open: with five monsters the nudged small plates sit on Log Lump and Bog Toad. A tidier five-monster arrangement is not designed yet.
 

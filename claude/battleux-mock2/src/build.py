@@ -4,7 +4,7 @@
 # The page loads the game's own data files (real move names, lines, statuses, monsters), tagged with the build name.
 import os,sys
 H=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.abspath(os.path.join(H,'..','..','..'))
-V=sys.argv[1] if len(sys.argv)>1 else 'b3storyr'
+V=sys.argv[1] if len(sys.argv)>1 else 'b3storys'
 rd=lambda n: open(os.path.join(H,n),encoding='utf-8').read()
 DATA=['b3-rules','b3-status','b3-kit-grace','b3-kit-tom','b3-kit-rose','b3-kit-deedee','b3-kit-tnb','b3-kit-nara','b3-foes-ch01','b3-ux-words']
 tags='\n'.join('<script src="data/%s.js?v=%s"></script>'%(d,V) for d in DATA)

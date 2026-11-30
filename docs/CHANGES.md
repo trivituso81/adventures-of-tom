@@ -18,6 +18,25 @@ Card c-bgtest-fix. Test only, plus one page fix. Full game test skipped (Battle 
 
 Card c-guidetakes. Tom (11-28 13:10): "How come you know how many takes there have been and I don't". A line under the status line says how many takes, the total spent, how many today and which is in the game; under the take card a Takes list shows each take (number, when, cost, the check in short words, In the game / Showing) and a tap shows that take for free. Decision buttons stay on the newest ready take. Page only (`battle-guide.html`); nothing is spent. Full game test skipped under the Battle Guide rule; ran `guideclear_test.py` (T1 to T5 pass; C1 failed before this build), `movebench/page_test.py`, `board_check.py`. Pictures looked at: `tools/shots/guidetakes-list.png`, `guidetakes-older.png`, `guidetakes-landscape.png`. `battle_guide_test.py` still stops at its line 198 from an older phase, not fixed.
 
+## b3storys (2026-11-30): battle screen mock, fourth review list: the list steps right for each member, damage bursts above every plate
+
+Tom (11-30 12:09) pasted his decisions on the open points of b3storyr and a fourth list. Mock only (`battle-story.html`, built from `claude/battleux-mock2/src/`). The game's own battle screen and rules are unchanged.
+
+| Point | What changed |
+|---|---|
+| Covering members to the left of the acting one | Approved by Tom ("Covering inactive party members standing to the left of the acting character is approved."). Safeguard checked: a tap on a covered member's party card aims an ally move at her (new test). |
+| Steps instead of one jump | The room the list has (55 px on the Duo) is shared evenly over the party's places: Grace 0, Tom 18, Rose 37, Deedee 55 px (`geo`). New mock state "Rose's turn". |
+| Pointer | Stays at the acting member's shoulder height. Where the gold band of the highlighted row meets it, the pointer is hidden. |
+| Damage bursts with five monsters | Bursts and starbursts are drawn in a layer of their own (`#fx`) above every plate. |
+| Big plate over a small plate | The big plate keeps its place. A small plate that would lie under it moves up, clear of it (`nudgeStrips`). Cost: with five monsters, Log Lump's and Bog Toad's small plates now sit on the lower part of those monsters. |
+| Pep dots on the party cards | Half a pixel smaller and closer, so the tenth dot is clear of the card's right border. |
+| Acting member's Pep pill | The card's Pep row sits 2 px higher (and no longer on the HP bar), so the pill hangs 8 px under it. |
+| Coins on a move that costs too much | The owned coins' border is softer; the missing coins are thicker, redder rings. |
+
+Not changed: the red Round ribbon on the turn bar. It is not missing: on wide screens it shows only when the highlighted move's landing spot lies in the next round (highlight Colossal Diamond-Gold Dumpling in the first state to see "Round 2"). Soup-Dumpling Squeeze lands inside the current round, so no ribbon.
+
+`tools/b3story_test.py` passes in full at all six sizes, with new checks for the four steps, the card tap, the burst layer and the plates.
+
 ## b3storyr (2026-11-30): battle screen mock, third review list: the list follows the acting member, full-height gold row, clearer shortfall coins
 
 Tom (11-30 10:44) pasted a third review list with a target picture. Mock only (`battle-story.html`, built from `claude/battleux-mock2/src/`). The game's own battle screen and rules are unchanged.

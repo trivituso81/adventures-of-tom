@@ -16,6 +16,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #app{position:fixed;left:0;top:0;overflow:hidden;background:#1a130d;transform-origin:0 0}
 #tools,#cards,#strips,#turns,#plate,#combo,#bar,#endp,#sheet{position:absolute}
 #strips{left:0;top:0;width:0;height:0;z-index:20}
+#fx{position:absolute;left:0;top:0;width:0;height:0;z-index:985;pointer-events:none}
 #turns{z-index:22}#tools{z-index:24}#plate{z-index:21}#combo{z-index:23}#cards{z-index:21}
 .fr{position:absolute;inset:0;pointer-events:none;z-index:0}
 .fr~*{position:relative;z-index:1}
@@ -213,8 +214,8 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .row.poor .ic{opacity:.62}.row.poor .nm{color:rgba(43,26,16,.62)}.row.poor .wk{opacity:.62}
 /* a move that costs too much: the Pep she has as muted gold coins, the Pep she is short as crisp coral rings (Tom 11-30) */
 .row.poor .pc2{color:rgba(168,50,42,.75)}
-.row.poor .pc2 .cns i.on{background:radial-gradient(circle at 38% 32%,#f1dfa6,#cfa448 60%,#a8842e);border-color:#8a6a2a}
-.row.poor .pc2 .cns i:not(.on){border:1.8px solid #d8452f;background:#fff6ee}
+.row.poor .pc2 .cns i.on{background:radial-gradient(circle at 38% 32%,#f1dfa6,#cfa448 60%,#a8842e);border-color:rgba(138,106,42,.58)}
+.row.poor .pc2 .cns i:not(.on){border:2.3px solid #cf2a2a;background:#fff6ee}
 .why{font:600 12.5px/1.2 var(--text);color:#8e2a17}
 .row.hi>.fr{inset:0 -12px 0 -4px}
 #bar.side .row.hi>.fr{inset:0 -243px 0 -4px}
@@ -281,6 +282,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .pc .p{grid-column:1/3;display:flex;gap:4px;align-items:center;font:700 12.5px/1.15 var(--text);white-space:nowrap}
 .pc .st{grid-column:1/3;display:flex;gap:3px;flex-wrap:wrap}
 .pp2{display:inline-flex;gap:1.5px}
+#app.wide .pc .pp2{gap:1px}#app.wide .pc .pp2 i{width:5.5px;height:5.5px}
 .pp2 i{width:6px;height:6px;border-radius:50%;background:rgba(43,26,16,.14);border:1px solid rgba(43,26,16,.3)}
 .pp2 i.on{background:radial-gradient(circle at 38% 32%,#ffe9a0,#c98f1c);border-color:#5a3d14}
 .pp2 i.spend{background:repeating-linear-gradient(45deg,#5a3d14 0 1.5px,#e8d8b4 1.5px 3px);border-color:#5a3d14}
@@ -361,12 +363,12 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #app.wide .pc .p{grid-column:1/3;font-size:13px;line-height:13px;margin-top:0}
 #app.wide .pc.now{flex:0 0 110px;height:78px;transform:none;padding:6px 7px 4px 6px;grid-template-columns:36px minmax(0,1fr);border:2px solid #e2b246;background:linear-gradient(#fff6d6,#f6e2a8);box-shadow:0 0 12px 4px rgba(255,205,80,.75),inset 0 0 0 1.5px #fff2c0,0 2px 5px rgba(30,15,5,.5)}
 #app.wide .pc.now .f{width:35px;height:35px;margin:0}
-#app.wide .pc.now .p{margin-top:-3px}
+#app.wide .pc.now .p{margin-top:1px}
 #app.wide .pc.now .n,#app.wide .pc.now .ht{justify-self:center;color:#8a5a1c}
 #app.wide .pc .tri{position:absolute;left:50%;top:-4px;margin-left:-8px;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:11px solid #c99a3c;filter:drop-shadow(0 1px 0 #5a3a10)}
 #app.wide .pc .pf{bottom:-16px;padding:0 13px;background:linear-gradient(#6a4a58,#4a2e3e);border-color:#d9b25a;line-height:16px}
 
 /* the pointer from the list to the acting member: a small walnut and brass beak on the frame's right edge (under the gold band) */
-.pnl .beak{display:none}
+.pnl .beak{display:none}#app.wide .pnl .beak.hid{display:none}
 #app.wide .pnl .beak{display:block;position:absolute;right:-9px;width:12px;height:18px;margin-top:-9px;z-index:0;background:linear-gradient(#e9c873,#b98a2e 55%,#8a6218);clip-path:polygon(0 0,100% 50%,0 100%);filter:drop-shadow(0 1px 1px rgba(30,15,5,.5));pointer-events:none}
 #app.wide .pnl .beak::after{content:'';position:absolute;left:0;top:2.5px;width:8px;height:13px;background:linear-gradient(#6b4420,#3d2410);clip-path:polygon(0 0,100% 50%,0 100%)}

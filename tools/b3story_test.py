@@ -189,10 +189,22 @@ def tap_check(pg, tag):
     # Tom 11-30: the list follows the acting member (never left of its home, the note never off the screen), with a pointer on its right edge
     if pg.evaluate("document.querySelector('#app').classList.contains('wide')"):
         xs = {}
-        for st in ('start', 'tom', 'deedee'):
+        for st in ('start', 'tom', 'rose', 'deedee'):
             open_state(pg, st)
             xs[st] = pg.evaluate("(()=>{const p=document.querySelector('#bar .pnl').getBoundingClientRect(),n=document.querySelector('#bar .row.hi>.fr').getBoundingClientRect(),f=document.querySelector('#fig-'+window.__STORY.S.actor).getBoundingClientRect(),b=document.querySelector('#bar .beak');return [p.right,n.right,f.left,innerWidth,!!b&&getComputedStyle(b).display!=='none']})()")
-        ok(xs['tom'][0] > xs['start'][0] + 20 and xs['deedee'][0] >= xs['tom'][0] - 1, f'{tag}: the list moves right for Tom and Deedee ({[round(v[0]) for v in xs.values()]})')
+        ok(xs['start'][0] + 8 < xs['tom'][0] and xs['tom'][0] + 8 < xs['rose'][0] and xs['rose'][0] + 8 < xs['deedee'][0], f'{tag}: the list steps right for each member in turn ({[round(v[0]) for v in xs.values()]})')
+        # a member the list covers can still be aimed at from the party card
+        open_state(pg, 'aim_mem'); pg.click('#cards .pc[data-mem="grace"]'); pg.wait_for_timeout(150)
+        ok(pg.evaluate("(window.__STORY.S.aim||{}).id") == 'grace', f'{tag}: a tap on Grace\'s card aims an ally move at her while the list covers her')
+        # what a hit shows is above every plate, and the big plate covers no small plate
+        open_state(pg, 'five')
+        z = pg.evaluate("[+getComputedStyle(document.querySelector('#fx')).zIndex, +getComputedStyle(document.querySelector('#strips')).zIndex, +getComputedStyle(document.querySelector('#plate')).zIndex||0]")
+        ok(z[0] > z[1] and z[0] > z[2], f'{tag}: damage bursts are drawn above the plates ({z})')
+        for st in ('five', 'aim_all'):
+            open_state(pg, st)
+            n = pg.evaluate("(()=>{const p=document.querySelector('#plate').getBoundingClientRect();return [...document.querySelectorAll('#strips .ms')].filter(m=>{const r=m.getBoundingClientRect();return r.left<p.right-1&&r.right>p.left+1&&r.top<p.bottom-1&&r.bottom>p.top+1}).length})()")
+            ok(n == 0, f'{tag} {st}: the big plate covers no small plate ({n})')
+
         ok(all(v[0] <= v[2] + 2 and v[1] <= v[3] - 8 and v[4] for v in xs.values()), f'{tag}: the list never covers the acting member, the note stays on the screen, the pointer shows ({xs})')
     open_state(pg, 'combo65'); pg.click('#combo .cchip.on'); pg.wait_for_timeout(250)
     ok(pg.evaluate("window.__STORY.S.phase") == 'playing', f'{tag}: a tap on the highlighted Combo mark uses it')

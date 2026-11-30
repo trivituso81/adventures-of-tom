@@ -59,7 +59,8 @@ const STATES=[
   {id:'start',n:'One monster, Grace’s turn',d:'The Basic is highlighted when a turn opens; it is aimed already, so one tap uses it.',f(){S=base({id:'start'});}},
   {id:'lowpep',n:'Grace low on Pep (2)',d:'Grace has 2 Pep: the moves she cannot pay for are dimmed, with gold coins for the Pep she has and empty coral rings for what is missing.',f(){S=base({id:'lowpep'});S.mem.grace.pep=2;}},
   {id:'tom',n:'Tom’s turn',d:'Tom’s turn: his name heads the list, his card is raised and his face leads the turn bar.',f(){S=base({id:'tom',actor:'tom'});S.mem.grace.pep=6;}},
-  {id:'deedee',n:'Deedee’s turn',d:'Deedee’s turn: the list keeps its place beside the family.',f(){S=base({id:'deedee',actor:'deedee'});S.combo=42;}},
+  {id:'rose',n:'Rose’s turn',d:'Rose’s turn: the list has stepped right twice, and its pointer sits lower, at her shoulder.',f(){S=base({id:'rose',actor:'rose'});}},
+  {id:'deedee',n:'Deedee’s turn',d:'Deedee’s turn: the list stands as far right as the note beside it allows.',f(){S=base({id:'deedee',actor:'deedee'});S.combo=42;}},
   {id:'five',n:'Five monsters (3 Front, 2 Back)',d:'Each monster has a small plate under it; the aimed one’s full plate sits bottom left.',f(){S=base({id:'five',foes:FIVE()});}},
   {id:'aim_one',n:'As in Tom’s mockup: aimed at one monster',d:'The state of Tom’s picture: Crunchy Sugar-Cube Pop highlighted, aimed at The Big One, Combos at 65%. Tap the gold banner again to use it.',f(){S=base({id:'aim_one'});S.combo=65;S.hi='crunchy_sugar_cube_pop';}},
   {id:'aim_all',n:'Aimed at every monster',d:'Open-String Violin Screech: every strip shows its own damage; the plate sums it up.',f(){S=base({id:'aim_all',foes:FIVE()});S.hi='open_string_violin_screech';}},
@@ -181,10 +182,11 @@ function geo(){
     g.bar={x:D.bar.x+dx,w:D.bar.w,top:D.bar.top+dy,bottom:D.bar.bottom+dy};
     // Tom 11-30: the list is 40 px wider than his comp, to the left, so names fit. Only beside one monster (five reach further right), and then it ends above the monster's HP bar.
     if(S&&S.foes.filter(f=>!f.out).length===1){g.bar.x-=D.bar.wider;g.bar.w+=D.bar.wider;g.bar.top+=3;g.bar.bottom=Math.min(g.bar.bottom,D.mi.y+dy-9);}
-    /* Tom 11-30: the list stands beside whoever acts. Its right edge keeps 24 px from the acting member, never left of its home spot,
-       and never so far right that the note beside it (227 px past the frame) would leave the screen. */
-    if(S&&S.mem&&S.mem[S.actor]){const fa=famPos(g)[S.actor],home=g.bar.x+g.bar.w;
-      if(fa){const right=Math.max(home,Math.min(fa.x-24,W-16-227));g.bar.x=right-g.bar.w;g.act={x:fa.x,y:fa.y+fa.h*.34};}}
+    /* Tom 11-30: the list steps right for each member in turn. The room it has (from its home spot to where the note beside it,
+       227 px past the frame, would leave the screen) is shared evenly over the party's places: 0, 18, 37, 55 px on the Duo.
+       It never reaches the acting member. */
+    if(S&&S.mem&&S.mem[S.actor]){const fa=famPos(g)[S.actor],home=g.bar.x+g.bar.w,i=S.party.indexOf(S.actor),n=S.party.length;
+      if(fa){const room=Math.max(0,W-16-227-home),right=Math.max(home,Math.min(fa.x-24,home+Math.round(room*(n>1?i/(n-1):0))));g.bar.x=right-g.bar.w;g.act={x:fa.x,y:fa.y+fa.h*.34};}}
     g.plate={x:D.plate.x,y:D.plate.y+dy,w:D.plate.w};g.mi={x:D.mi.x,y:D.mi.y+dy,w:D.mi.w};g.combo={x:D.combo.x+dx,y:D.combo.y+dy,w:D.combo.w,h:D.combo.h};
     g.cards={x:D.cards.x+dx,y:D.cards.y+dy,w:D.cards.w,h:D.cards.h};g.strips=true;return g;}
   const x0=sf.l+pad,x1=RW-sf.r-pad,y0=sf.t+pad,y1=RH-sf.b-pad;Object.assign(g,{x0,x1,y0,y1,TB:44});
@@ -255,12 +257,12 @@ function render(full){
   Object.assign(app.style,{width:g.W+'px',height:g.H+'px',transform:g.z===1?'':'scale('+g.z+')'});
   const sc=$('scene');Object.assign(sc.style,{left:g.scene.x+'px',top:g.scene.y+'px',width:g.scene.w+'px',height:g.scene.h+'px'});
   if($('bg').dataset.bg!==S.bg){$('bg').src=BGS[S.bg][0];$('bg').dataset.bg=S.bg;}
-  renderUnits(g);renderTurns(g);renderTools(g);renderStrips(g);renderPlate(g);renderCombo(g);renderCards(g);renderCaption(g);renderEnd(g);renderSheet(g);renderMock();
+  renderUnits(g);renderTurns(g);renderTools(g);renderStrips(g);renderPlate(g);nudgeStrips();renderCombo(g);renderCards(g);renderCaption(g);renderEnd(g);renderSheet(g);renderMock();
   if(S.phase==='turn')showBar(full?'none':null);else $('bar').className='';
 }
 function place(el,r){Object.assign(el.style,{left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px'});}
 function renderUnits(g){
-  const box=$('units'),fp=famPos(g),op=foePos(g),sc=g.scene;let h='';
+  const box=$('units'),fp=famPos(g),op=foePos(g),sc=g.scene;let h='',fx='';
   const am=aimedMems(),af=aimedFoes(),s=S.hi?sk(S.hi):null,many=liveFoes().length>1;
   for(const f of S.foes){if(f.out)continue;const p=op[f.key];
     h+=`<div class="u foe" data-foe="${f.key}" style="left:${p.x-sc.x}px;top:${p.y-sc.y}px;width:${p.w}px;height:${p.h}px;z-index:${Math.round(p.feet)}"><img src="battle-story/${f.id}.webp" alt="${esc(B3_FOES[f.id].name)}"></div>`;
@@ -268,7 +270,7 @@ function renderUnits(g){
       if(af.length===1)h+=`<div class="arrow" style="left:${p.cx-sc.x}px;top:${p.y-28-sc.y}px;z-index:900"></div>`;}
     const ht=S.hits.find(x=>x.key===f.key);   // Tom 11-30: the burst and the starburst are what a hit did, so they show when it lands, never while a move is chosen
     if(ht){{const big=onBody(g,p),kk=big?1:Math.max(.5,Math.min(1,p.w/230)),c=ht,b=big&&BURST_AT[f.id]||[.8,.05],ca=big&&CHIPS_AT[f.id]||[.62,.62],tags=big?ht.tags:ht.tags.slice(0,1);
-        h+=`<div class="fcx${S.state==='playing'?'':' land'}" style="left:${p.x-sc.x}px;top:${p.y-sc.y}px">`+(c.dmg?`<div class="burst" style="--k:${kk};left:${p.w*b[0]}px;top:${p.h*b[1]}px">${BURST_SVG}<b>${c.dmg}</b><span>Damage</span></div>`:'')
+        fx+=`<div class="fcx${S.state==='playing'?'':' land'}" style="left:${p.x}px;top:${p.y}px">`+(c.dmg?`<div class="burst" style="--k:${kk};left:${p.w*b[0]}px;top:${p.h*b[1]}px">${BURST_SVG}<b>${c.dmg}</b><span>Damage</span></div>`:'')
           +(tags.length?`<div class="chs" style="--k:${kk};left:${p.w*ca[0]}px;top:${p.h*ca[1]}px">${tags.map(t=>`<span class="cp ${t[0]}">${STAR_SVG}<b>${esc(t[1])}!</b></span>`).join('')}</div>`:'')+'</div>';}}
     if(f.flu)h+=`<div class="stars" style="left:${p.cx-sc.x}px;top:${p.y-6-sc.y}px;z-index:901"><i></i><i></i><i></i></div>`;
     if(f.wind&&S.phase!=='end'){h+=`<div class="wind" style="left:${p.x+p.w*.12-sc.x}px;top:${p.y+4-sc.y}px;z-index:902">Winding up: <b>${esc(f.wind.name)}</b></div>`;}
@@ -282,7 +284,7 @@ function renderUnits(g){
       if(am.length===1&&id!==S.actor)h+=`<div class="arrow" style="left:${p.cx-sc.x}px;top:${(m.ko?p.feet-50:p.y-26)-sc.y}px;z-index:900"></div>`;}}
   for(const pp of S.pops){const at=pp.at[0]==='f'?op[pp.at.slice(2)]:fp[pp.at.slice(2)];if(!at)continue;
     h+=`<div class="pop${pp.heal?' heal':''}${S.state==='playing'?' stay':''}" style="left:${at.cx-20-sc.x}px;top:${at.y+at.h*.25-sc.y}px;z-index:950">${esc(pp.t)}</div>`;}
-  box.innerHTML=h;
+  box.innerHTML=h;$('fx').innerHTML=fx;   /* what a hit shows is drawn above every plate (Tom 11-30) */
 }
 // The turn bar, as the picture draws it: whose turn it is as a big face, the faces that follow, the red Round ribbon where the next round
 // starts, and a dashed arrow to the big face that shows where the acting member lands after the highlighted move.
@@ -364,6 +366,11 @@ function placePlate(el,g){const r=g.plate;el.style.left=r.x+'px';el.style.width=
   // the picture's home is under the monster; when several monsters stand there, the plate moves under the turn bar
   const hit=Object.values(foePos(g)).some(p=>p.x<r.x+r.w&&p.x+p.w>r.x&&p.ground+50>r.y)&&liveFoes().length>1;
   el.style.top=(hit?g.turns.y+g.turns.h+10:Math.min(r.y,g.H-6-hh,g.combo.y-8-hh))+'px';}   // never over the Combo bar, which sits under the monsters now (11-29 comp)
+// the big plate keeps its place; a small plate that would lie under it moves up, clear of it, onto its own monster's feet (Tom 11-30)
+function nudgeStrips(){const pl=$('plate');if(!pl||pl.style.display==='none'||!pl.offsetHeight)return;
+  const L=pl.offsetLeft,T=pl.offsetTop,R=L+pl.offsetWidth,B=T+pl.offsetHeight;
+  for(const m of document.querySelectorAll('#strips .ms')){const l=m.offsetLeft,t=m.offsetTop;
+    if(l<R&&l+m.offsetWidth>L&&t<B&&t+m.offsetHeight>T)m.style.top=(T-3-m.offsetHeight)+'px';}}
 function comboChip(s,cls,small){const on=S.combo>=s.combo&&!S.free,hi=S.hi===s.id;   // small screens: the name only (the gauge beside it shows the mark)
   return `<button class="cchip${on?' on':''}${hi?' hi':''} ${cls}" type="button" ${on?`data-sk="${s.id}"`:'disabled'}><span class="cv">${small?'':s.combo+'% · '}${esc(s.name)}</span></button>`;}
 function renderCombo(g){
@@ -476,7 +483,8 @@ function showBar(slide){
   const upd=()=>{const m=bar.querySelector('.more');const left=scr.scrollHeight-scr.clientHeight-scr.scrollTop>6;if(left&&!m){const e=document.createElement('span');e.className='more';e.textContent='More below';bar.querySelector('.pnl').appendChild(e);}else if(!left&&m)m.remove();};upd();scr.onscroll=upd;
   /* the pointer on the frame's right edge, at the acting member's shoulder height (wide screens) */
   const pn=bar.querySelector('.pnl');
-  if(g.act&&pn){const bk=document.createElement('i');bk.className='beak';const y=g.act.y-r.top-pn.offsetTop;bk.style.top=Math.max(16,Math.min(pn.offsetHeight-30,y))+'px';pn.appendChild(bk);}
+  if(g.act&&pn){const bk=document.createElement('i');bk.className='beak';const y=g.act.y-r.top-pn.offsetTop;bk.style.top=Math.max(16,Math.min(pn.offsetHeight-30,y))+'px';pn.appendChild(bk);
+    const hr=bar.querySelector('.row.hi'),br=bk.getBoundingClientRect(),rr=hr&&hr.getBoundingClientRect();if(rr&&br.bottom>rr.top&&br.top<rr.bottom)bk.classList.add('hid');}   /* the gold band of the highlighted row takes the pointer's place when they meet */
   /* a turn change slides the list from where it stood to the new member (180 ms) */
   const ox=parseFloat(bar.dataset.x),nx=r.x;bar.dataset.x=nx;
   bar.style.visibility='';bar.style.display='';
