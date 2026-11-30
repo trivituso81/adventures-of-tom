@@ -12215,29 +12215,6 @@
    ]
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-11-29",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-29",
-   "changed": "2026-11-29"
-  },
-  {
    "id": "c-kidsize",
    "tag": "kidsize1",
    "lane": "claude",
@@ -12272,6 +12249,29 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and card c-kidsize in data/board.json. Set BATTLE_SIZE.grace and BATTLE_SIZE.rose in data/battle-size.js so each idle video's standing figure is drawn at real height (data/heights.json) against Tom's idle video, check with tools/battle_height_test.py, smoke, push as kidsize1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-11-29",
+   "changed": "2026-11-29"
   }
  ],
  "sessions": [
