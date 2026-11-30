@@ -489,3 +489,9 @@ Weak spot, left to card c-b3story-fine1: with five monsters (state five) the ful
 - Party cards are 5 px taller (D.cards y 560, h 75). Preview pills stay inside their card.
 - New mock state `lowpep` (Grace with 2 Pep).
 
+### F10. Third review list, 11-30 (build b3storyr)
+
+- The list follows the acting member on wide screens: right edge 24 px from the member, at least its home spot, at most screen width less 16 less 227 (the note and band tail). A 180 ms slide on a turn change. A pointer (`.beak`) on the frame's right edge at shoulder height.
+- This lets the list cover members standing left of the acting one. The old rule "the list never covers a waiting member's face" now holds only for members to the right. Tom has not yet said whether he accepts that.
+- The gold band fills its row. Shortfall coins are coral rings beside muted gold coins. Cards: D.cards y 554, h 78.
+

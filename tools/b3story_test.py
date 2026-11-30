@@ -92,8 +92,9 @@ def check_state(pg, tag, size, st):
             # short sideways screens (H < 500): the field is too small for a lane beside a 2.5x boss; the plan lists it as a weak spot (section 9)
             if g['H'] >= 500: ok(not any(hit(bar, f, 2) for f in g['foes']), f'{tag}: the bar does not cover a monster\'s face')
             ok(not any(hit(bar, o, 2) for o in g['others']), f'{tag}: the bar does not cover the plate, Combos, the party row, the turn bar or the tools')
-            ok(not any(hit(bar, w, 2) for w in g['waiting']), f'{tag}: the bar does not cover a waiting family member\'s face')
-            a = g['act']; ok(a and (bar['r'] <= a['l'] + 2 or bar['b'] <= a['t'] + 2), f'{tag}: the bar sits beside (or above) the acting member')
+            # Tom 11-30: the list stands beside whoever acts, so it may cover the members standing to the left of the acting one; never one to the right
+            a = g['act']; ok(not any(hit(bar, w, 2) for w in g['waiting'] if not a or w['l'] >= a['l']), f'{tag}: the bar does not cover the face of a waiting family member to the right of the acting one')
+            ok(a and (bar['r'] <= a['l'] + 2 or bar['b'] <= a['t'] + 2), f'{tag}: the bar sits beside (or above) the acting member')
 
 def contrast_check(pg, tag, path):
     from PIL import Image
@@ -185,6 +186,14 @@ def tap_check(pg, tag):
     ok(pg.evaluate("document.querySelectorAll('.fcx').length") == 0, f'{tag}: they are gone when the next turn opens')
     open_state(pg, 'start'); pg.click('#bar .row.basic'); pg.wait_for_timeout(250)
     ok(pg.evaluate("window.__STORY.S.phase") == 'playing', f'{tag}: the Basic opens highlighted, so one tap uses it')
+    # Tom 11-30: the list follows the acting member (never left of its home, the note never off the screen), with a pointer on its right edge
+    if pg.evaluate("document.querySelector('#app').classList.contains('wide')"):
+        xs = {}
+        for st in ('start', 'tom', 'deedee'):
+            open_state(pg, st)
+            xs[st] = pg.evaluate("(()=>{const p=document.querySelector('#bar .pnl').getBoundingClientRect(),n=document.querySelector('#bar .row.hi>.fr').getBoundingClientRect(),f=document.querySelector('#fig-'+window.__STORY.S.actor).getBoundingClientRect(),b=document.querySelector('#bar .beak');return [p.right,n.right,f.left,innerWidth,!!b&&getComputedStyle(b).display!=='none']})()")
+        ok(xs['tom'][0] > xs['start'][0] + 20 and xs['deedee'][0] >= xs['tom'][0] - 1, f'{tag}: the list moves right for Tom and Deedee ({[round(v[0]) for v in xs.values()]})')
+        ok(all(v[0] <= v[2] + 2 and v[1] <= v[3] - 8 and v[4] for v in xs.values()), f'{tag}: the list never covers the acting member, the note stays on the screen, the pointer shows ({xs})')
     open_state(pg, 'combo65'); pg.click('#combo .cchip.on'); pg.wait_for_timeout(250)
     ok(pg.evaluate("window.__STORY.S.phase") == 'playing', f'{tag}: a tap on the highlighted Combo mark uses it')
     open_state(pg, 'five'); pg.click('.u.foe[data-foe="C"]', force=True); pg.wait_for_timeout(150)

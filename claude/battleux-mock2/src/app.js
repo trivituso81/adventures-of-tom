@@ -162,7 +162,7 @@ const ratio={};
 function safe(){const q=(Q.get('safe')||'').split(',').map(Number);const pr=$('probe'),cs=getComputedStyle(pr);
   const env=[cs.paddingTop,cs.paddingRight,cs.paddingBottom,cs.paddingLeft].map(parseFloat);
   return q.length===4&&q.every(n=>!isNaN(n))?{t:q[0],r:q[1],b:q[2],l:q[3]}:{t:env[0]||0,r:env[1]||0,b:env[2]||0,l:env[3]||0};}
-const D={turns:{x:12,y:15,w:446,h:63},toolsR:18,bar:{x:373,w:280,top:76,bottom:476,wider:40},plate:{x:96,y:466,w:255},mi:{x:127,y:473,w:238},combo:{x:35,y:546,w:390,h:96},cards:{x:460,y:560,w:435,h:75}};
+const D={turns:{x:12,y:15,w:446,h:63},toolsR:18,bar:{x:373,w:280,top:76,bottom:476,wider:40},plate:{x:96,y:466,w:255},mi:{x:127,y:473,w:238},combo:{x:35,y:546,w:390,h:96},cards:{x:460,y:554,w:435,h:78}};
 // the family's spots (centre x, feet y) and heights, from the picture; three members take the first, second and a spot between the third and fourth
 const SLOT={4:[[710,435],[766,465],[827,482],[877,504]],3:[[710,435],[768,465],[852,493]],2:[[710,435],[766,465]],1:[[710,435]]};
 const FAM_H={grace:155,tom:175,rose:117,deedee:159,tnb:175,nara:97};
@@ -181,6 +181,10 @@ function geo(){
     g.bar={x:D.bar.x+dx,w:D.bar.w,top:D.bar.top+dy,bottom:D.bar.bottom+dy};
     // Tom 11-30: the list is 40 px wider than his comp, to the left, so names fit. Only beside one monster (five reach further right), and then it ends above the monster's HP bar.
     if(S&&S.foes.filter(f=>!f.out).length===1){g.bar.x-=D.bar.wider;g.bar.w+=D.bar.wider;g.bar.top+=3;g.bar.bottom=Math.min(g.bar.bottom,D.mi.y+dy-9);}
+    /* Tom 11-30: the list stands beside whoever acts. Its right edge keeps 24 px from the acting member, never left of its home spot,
+       and never so far right that the note beside it (227 px past the frame) would leave the screen. */
+    if(S&&S.mem&&S.mem[S.actor]){const fa=famPos(g)[S.actor],home=g.bar.x+g.bar.w;
+      if(fa){const right=Math.max(home,Math.min(fa.x-24,W-16-227));g.bar.x=right-g.bar.w;g.act={x:fa.x,y:fa.y+fa.h*.34};}}
     g.plate={x:D.plate.x,y:D.plate.y+dy,w:D.plate.w};g.mi={x:D.mi.x,y:D.mi.y+dy,w:D.mi.w};g.combo={x:D.combo.x+dx,y:D.combo.y+dy,w:D.combo.w,h:D.combo.h};
     g.cards={x:D.cards.x+dx,y:D.cards.y+dy,w:D.cards.w,h:D.cards.h};g.strips=true;return g;}
   const x0=sf.l+pad,x1=RW-sf.r-pad,y0=sf.t+pad,y1=RH-sf.b-pad;Object.assign(g,{x0,x1,y0,y1,TB:44});
@@ -470,7 +474,13 @@ function showBar(slide){
   const hiEl=scr.querySelector('.row.hi'),ds=scr.querySelector('.dsc.open');
   if(hiEl){const sr=scr.getBoundingClientRect(),y0=sr.top-scr.scrollTop,top=hiEl.getBoundingClientRect().top-y0-6,bot=(ds&&!S.side?ds:hiEl).getBoundingClientRect().bottom-y0+8;if(bot>scr.scrollTop+scr.clientHeight)scr.scrollTop=bot-scr.clientHeight;if(top<scr.scrollTop)scr.scrollTop=top;}
   const upd=()=>{const m=bar.querySelector('.more');const left=scr.scrollHeight-scr.clientHeight-scr.scrollTop>6;if(left&&!m){const e=document.createElement('span');e.className='more';e.textContent='More below';bar.querySelector('.pnl').appendChild(e);}else if(!left&&m)m.remove();};upd();scr.onscroll=upd;
+  /* the pointer on the frame's right edge, at the acting member's shoulder height (wide screens) */
+  const pn=bar.querySelector('.pnl');
+  if(g.act&&pn){const bk=document.createElement('i');bk.className='beak';const y=g.act.y-r.top-pn.offsetTop;bk.style.top=Math.max(16,Math.min(pn.offsetHeight-30,y))+'px';pn.appendChild(bk);}
+  /* a turn change slides the list from where it stood to the new member (180 ms) */
+  const ox=parseFloat(bar.dataset.x),nx=r.x;bar.dataset.x=nx;
   bar.style.visibility='';bar.style.display='';
+  if(slide==='slide'&&ox&&Math.abs(ox-nx)>1){bar.style.transition='none';bar.style.left=ox+'px';void bar.offsetWidth;bar.style.transition='left .18s ease-out';bar.style.left=nx+'px';}else bar.style.transition='none';
   bar.classList.add('show');if(S.side)bar.classList.add('side');if(slide===null&&wasShown)bar.style.animation='none';else bar.style.animation='';
 }
 

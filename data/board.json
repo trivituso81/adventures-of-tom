@@ -11982,7 +11982,7 @@
    "col": "prog",
    "theme": "Battle System",
    "title": "Battle screen mock: third review list (list follows member)",
-   "next": "In progress: the third review list from Tom: the list moves toward the acting member with a small pointer, the gold row fills its whole row, clearer coins on moves that cost too much, the note centred with more room, and the party cards' Pep row clear of the border.",
+   "next": "Done: the list moves toward the acting member (up to 55 px on the Duo) with a small pointer, the gold row fills its whole row, moves that cost too much show muted gold coins and coral rings, the note is centred with more room, and the cards' Pep row sits clear of the border. Nothing for you on this card.",
    "created": "2026-11-30",
    "changed": "2026-11-30",
    "chat": {

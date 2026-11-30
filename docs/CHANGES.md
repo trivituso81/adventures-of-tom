@@ -14,6 +14,22 @@ Card c-bgtest-fix. Test only, plus one page fix. Full game test skipped (Battle 
 
 Card c-guidetakes. Tom (11-28 13:10): "How come you know how many takes there have been and I don't". A line under the status line says how many takes, the total spent, how many today and which is in the game; under the take card a Takes list shows each take (number, when, cost, the check in short words, In the game / Showing) and a tap shows that take for free. Decision buttons stay on the newest ready take. Page only (`battle-guide.html`); nothing is spent. Full game test skipped under the Battle Guide rule; ran `guideclear_test.py` (T1 to T5 pass; C1 failed before this build), `movebench/page_test.py`, `board_check.py`. Pictures looked at: `tools/shots/guidetakes-list.png`, `guidetakes-older.png`, `guidetakes-landscape.png`. `battle_guide_test.py` still stops at its line 198 from an older phase, not fixed.
 
+## b3storyr (2026-11-30): battle screen mock, third review list: the list follows the acting member, full-height gold row, clearer shortfall coins
+
+Tom (11-30 10:44) pasted a third review list with a target picture. Mock only (`battle-story.html`, built from `claude/battleux-mock2/src/`). The game's own battle screen and rules are unchanged.
+
+| Review point | What changed |
+|---|---|
+| 1. The list follows the acting member | On wide screens the list's right edge keeps 24 px from whoever acts and slides there in 180 ms on a turn change (`geo`, `showBar`). It never goes left of its home spot beside Grace, and never so far right that the note would leave the screen. On the Duo that is 55 px: Tom, Rose and Deedee share the same far-right spot. A small walnut and brass pointer on the frame's right edge sits at the acting member's shoulder height, under the gold band. |
+| 2. Gold row full height | The gold band fills its row from divider to divider. |
+| 3. Coins on a move that costs too much | The Pep she has shows as muted gold coins, the Pep she is short as bright coral rings. The row's name is dimmed but the coins are not. |
+| 4. Note position | Raised 4 px so the band meets the middle of the scroll rod, with 6 px more under the last line. |
+| 5. Party cards | 3 px taller with a tighter Pep row, which now ends 5 px above the card's bottom edge. The acting member's Pep pill hangs 3 px lower. |
+
+The call on the review's question (cap the move, or flip the note to the left): capped, so the note always stays on the right.
+
+Cost of point 1: when Tom, Rose or Deedee acts, the list covers the members standing to the left of them (Grace in every case). `tools/b3story_test.py` now allows that and still fails if the list covers the acting member or anyone to the right, if the note leaves the screen, or if the pointer is missing. It passes in full at all six sizes.
+
 ## b3storyq (2026-11-30): battle screen mock, second review list: a wider list, brighter coins, the note centred, tidier cards, a low Pep state
 
 Tom (11-30 10:05) pasted a second review list of six points. Mock only (`battle-story.html`, built from `claude/battleux-mock2/src/`). The game's own battle screen and rules are unchanged.
