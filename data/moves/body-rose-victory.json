@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:rose:victory",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
    "clip": "rose_victory",
@@ -12,7 +12,12 @@
   }
  },
  "draft": null,
- "finished": null,
+ "finished": {
+  "rev": 4,
+  "at": "2026-11-29T16:43:45-08:00",
+  "by": "tom",
+  "build": null
+ },
  "log": [
   {
    "rev": 1,
@@ -31,6 +36,12 @@
    "at": "2026-11-29T05:51:32Z",
    "by": "claude",
    "what": "body:rose:victory: trim pictures 8 to 66"
+  },
+  {
+   "rev": 4,
+   "at": "2026-11-29T16:43:45-08:00",
+   "by": "tom",
+   "what": "finished with no change"
   }
  ]
 }
