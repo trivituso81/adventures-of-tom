@@ -6702,12 +6702,11 @@
     "n": 1
    },
    "use": {
-    "state": "applying",
+    "state": "live",
     "at": "2026-11-30T00:56:23Z",
-    "since": "2026-11-30T00:56:23Z",
-    "build": "",
-    "why": "",
-    "run": 46331876712
+    "since": "2026-11-30T01:02:41Z",
+    "build": "guideuse-46331876712",
+    "why": ""
    },
    "left": false,
    "dry": false,
