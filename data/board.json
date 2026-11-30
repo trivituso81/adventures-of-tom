@@ -2248,13 +2248,13 @@
    "title": "Night cleanup: one bucket of cleanup every night",
    "theme": "Project Ops",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "next": "Standing card. Each night the night shift runs one of four buckets: unused files, old notes, a shorter working agreement, dead tests. It never goes to Done. Nothing for Tom to do; he reads the result on the card Last night.",
    "blocks": [],
    "created": "2026-11-21",
-   "changed": "2026-11-27",
+   "changed": "2026-11-29",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukEe6QZN2xynxfMiVmN",
     "opening": "not started"
    },
    "nightly": true,
@@ -2349,6 +2349,14 @@
     {
      "d": "2026-11-27",
      "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Started by the night shift."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -2363,7 +2371,8 @@
    "last_run": {
     "date": "2026-11-23",
     "build": ""
-   }
+   },
+   "started_at": "2026-11-30T07:12:53+00:00"
   },
   {
    "id": "c-night-qa",
@@ -12426,8 +12435,8 @@
    "created": "2026-11-29",
    "changed": "2026-11-29",
    "chat": {
-    "url": "",
-    "opening": ""
+    "url": "https://claude.ai/code/session_01RXeukDBqKnV8Vtu9FdGAZU",
+    "opening": "unknown"
    },
    "prompt": {
     "what": "Makes each publish to the phone about half as long, so two conversations finishing together wait less.",
@@ -12460,8 +12469,8 @@
    "created": "2026-11-29",
    "changed": "2026-11-29",
    "chat": {
-    "url": "",
-    "opening": ""
+    "url": "https://claude.ai/code/session_01RXeukDBqKnV8Vtu9FdGAZU",
+    "opening": "unknown"
    },
    "prompt": {
     "what": "Stops parallel conversations from spending minutes and credits on the same four file collisions, and from publishing twice per build.",
@@ -12505,6 +12514,20 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukDBqKnV8Vtu9FdGAZU",
+   "title": "Why parallel conversations delay the phone: measured, two fixes carded",
+   "first": "2026-11-29T23:11:30-08:00",
+   "last": "2026-11-29T23:12:05-08:00",
+   "tags": [
+    "board-shipfast"
+   ],
+   "cards": [
+    "c-shipfast-plan",
+    "c-shipfast1",
+    "c-shipfast2"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukCackYXVCDr4THohXC",
    "title": "Build the clearer animation screen (Duo sideways)",
@@ -20021,8 +20044,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "e7e569f5b94281a977263d9434a577120c811a7b",
- "synced_at": "2026-11-30T06:24:22+00:00",
+ "synced": "bf8dc59bfdac7986687819d72c93160fdbbf02c3",
+ "synced_at": "2026-11-30T07:12:54+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -20154,7 +20177,14 @@
      "kind": "standing"
     }
    ],
-   "2026-11-28": []
+   "2026-11-28": [],
+   "2026-11-29": [
+    {
+     "id": "c-night-clean",
+     "at": "2026-11-30T07:12:53+00:00",
+     "kind": "standing"
+    }
+   ]
   },
   "reported": "2026-11-29"
  }
