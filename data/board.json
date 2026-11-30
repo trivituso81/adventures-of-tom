@@ -8709,6 +8709,10 @@
     {
      "d": "2026-11-30",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as guidetakes1: count line and Takes list in the Battle Guide."
     }
    ],
    "started_at": "2026-11-30T08:07:54+00:00"
@@ -8718,19 +8722,22 @@
    "title": "Look at the Takes list in the Battle Guide",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "wait",
-   "waiting_on": "claude",
+   "col": "up",
    "ask": "play",
    "fyi": true,
    "where": "phone",
-   "next": "Not ready yet. It opens when card Battle Guide: show every take of an animation ships.",
+   "next": "On your phone, open Admin > Battle Guide > Tom > Idle (standing and breathing). Under the green status line you should see a bold line such as '6 takes so far, $3.04. 1 today.' and, under the take picture, a list called Takes, newest first, each row with the take number, when it was made, the cost and the check in short words. Tap an older row: the New take box shows that take and a note says the buttons act on the newest one. If you do not see the line or the list, or a tap does nothing, press Something is wrong.\nBuild guidetakes1.",
    "blocks": [],
    "created": "2026-11-28",
-   "changed": "2026-11-28",
+   "changed": "2026-11-30",
    "history": [
     {
      "d": "2026-11-28",
      "t": "Added with c-guidetakes."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "c-guidetakes shipped as guidetakes1: ready to look at."
     }
    ]
   },

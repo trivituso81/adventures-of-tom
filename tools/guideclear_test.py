@@ -119,9 +119,9 @@ with sync_playwright() as p:
     old = row('old', take=5, state='done', left=True, at=iso(86400 * 2), since=iso(86400 * 2), cost=0.5, result=dict(RES, n=5))
     pic = row('p1', kind='picture', lane='pic', anim='', take=0, state='done', at=iso(1200), since=iso(1100), cost=0.15, result={'path': 'startpics/tom-hero.png', 'main': True})
     S['q']['items'].update({'lj5': lj, 'old': old, 'p1': pic}); S['ver'] += 1
-    pg.wait_for_function("(document.getElementById('gtd')||{textContent:''}).textContent.indexOf('in all')>0&&document.getElementById('gtd').textContent.indexOf('1.40')>0", timeout=20000)
-    td = pg.locator('#gtd').inner_text()
     hour = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-8))).hour * 60 + datetime.datetime.now().minute
+    if hour >= 25: pg.wait_for_function("(document.getElementById('gtd')||{textContent:''}).textContent.indexOf('in all')>0&&document.getElementById('gtd').textContent.indexOf('1.40')>0", timeout=20000)
+    td = pg.locator('#gtd').inner_text()
     if hour >= 25: check('C5 "Today: $0.50 here (1 take), $1.40 in all": the row from two days ago is not counted', td == 'Today: $0.50 here (1 take), $1.40 in all', td)
     else: print('skip C5 exact sum: it is within 20 minutes after midnight in Los Angeles, so the 20 minute old rows are yesterday')
 
@@ -134,10 +134,41 @@ with sync_playwright() as p:
     pg.click('#gtreload'); pg.wait_for_function("document.getElementById('cvn')&&document.getElementById('cvn').width>10", timeout=30000)
     check('C4 the tap loads the same take and saves nothing (no request that could cost money)', pg.locator('#gtfail').count() == 0 and S['writes'] == [], S['writes'])
 
+    # ---- T1 to T4 guidetakes1: the count line and the Takes list ----
+    S['img_wait'] = 0
+    def tk(n, ago, cost, words, **kw):
+        t = {'n': n, 'at': iso(ago), 'made': iso(ago - 100), 'cost': cost, 'status': 'new', 'js': 'takes/body-tom-idle/t6.js', 'img': 'takes/body-tom-idle/t6.webp', 'frames': 40, 'kb': 850, 'words': 'a loop', 'gate': {'hold': False, 'words': words}}
+        t.update(kw); return t
+    TAKES['anims'][IDLE] = {'takes': [tk(1, 86400 * 3, 0.5, 'The checks passed. Nothing else to say about it.'), tk(2, 86400 * 3 - 900, 0.5, 'The clip hardly moves.', status='still', why='The clip hardly moves in the middle.'),
+        tk(3, 86400 * 2, 0.5, 'Feet slid.'), tk(4, 3000, 0.5, 'The checks passed.'), tk(5, 900, 0.5, 'The checks passed.'), tk(6, 600, 0.54, 'The checks passed. Edges clean.')], 'spent': 3.04, 'stop': False}
+    setq(row('v6', take=6, state='done', at=iso(700), since=iso(600), cost=0.54, result=RES, use={'state': 'live', 'at': iso(100), 'since': iso(100), 'build': 'x', 'why': ''}))
+    open_idle(); pg.wait_for_selector('#gtl .tkrow', timeout=20000)
+    cnt = pg.locator('#gtcnt').inner_text()
+    check('T1 the count line under the status line: takes so far, the total, how many today, which is in the game', re.match(r'^6 takes so far, \$3\.04\. \d today\. Take 6 is in the game\.$', cnt), cnt)
+    check('T1 the count line sits right under the status line (before the take card)', pg.evaluate("document.getElementById('gq').nextElementSibling.id==='gtcnt'"))
+    rows = pg.evaluate("[...document.querySelectorAll('#gtl .tkrow')].map(b=>b.innerText.replace(/\\s+/g,' '))")
+    check('T2 the list has one row per take, newest first', [r.split(' ')[1] for r in rows] == ['6', '5', '4', '3', '2', '1'], rows)
+    check('T2 a row says the number, when, the cost and the check in short words, and marks In the game', 'In the game' in rows[0] and '$0.54' in rows[0] and 'The checks passed.' in rows[0] and 'made' in rows[0] and 'ago' in rows[0], rows[0])
+    check('T2 a take that hardly moves says so; the short words are one sentence', 'Hardly moves' in rows[4] and rows[5].endswith('The checks passed.'), rows[4:])
+    pg.set_viewport_size({'width': 466, 'height': 1900}); pg.locator('#gq').scroll_into_view_if_needed(); pg.wait_for_timeout(400); pg.screenshot(path=os.path.join(out, 'guidetakes-list.png')); pg.set_viewport_size({'width': 466, 'height': 657})
+    pg.wait_for_function("document.getElementById('cvn')&&document.getElementById('cvn').width>10", timeout=30000); S['writes'].clear()
+    pg.click('#gtl [data-tk="4"]'); pg.wait_for_selector('#gnewlab:has-text("New take 4")', timeout=20000)
+    check('T3 a tap on an older take shows that take in the New take box', pg.locator('#gnewlab').inner_text() == 'New take 4' and pg.locator('#gtl [data-tk="4"]').get_attribute('aria-pressed') == 'true', pg.locator('#gnewlab').inner_text())
+    pg.wait_for_function("document.getElementById('cvn')&&document.getElementById('cvn').width>10", timeout=30000)
+    check('T3 it loads the picture, saves nothing, and Showing is marked on that row', S['writes'] == [] and 'Showing' in pg.locator('#gtl [data-tk="4"]').inner_text(), S['writes'])
+    check('T4 an older take shows no decision button on the card and says the buttons act on the newest', pg.locator('#gtakecard #guse').count() == 0 and 'older take' in pg.locator('#gtold').inner_text() and 'take 6' in pg.locator('#gtold').inner_text(), pg.locator('#gtakecard').inner_text()[:200])
+    pg.locator('#gtake').scroll_into_view_if_needed(); pg.screenshot(path=os.path.join(out, 'guidetakes-older.png'))
+    pg.click('#gtl [data-tk="6"]'); pg.wait_for_selector('#gnewlab:has-text("New take 6")', timeout=20000)
+    check('T3 a tap on the newest take goes back to it and the older-take note is gone', pg.locator('#gtold').count() == 0 and pg.locator('#gtl [data-tk="6"]').get_attribute('aria-pressed') == 'true')
+    TAKES['anims'][IDLE] = {'takes': [], 'spent': 0, 'stop': False}; setq()
+
     # ---- the same sheet in landscape: nothing wider than the page ----
     pg.set_viewport_size({'width': 678, 'height': 445}); pg.wait_for_timeout(400)
     check('landscape: the page is not wider than the screen', pg.evaluate("document.documentElement.scrollWidth<=window.innerWidth+1"))
     pg.locator('#gq').scroll_into_view_if_needed(); pg.screenshot(path=os.path.join(out, 'guideclear-landscape.png'))
+    open_idle(); TAKES['anims'][IDLE] = {'takes': [tk(1, 600, 0.5, 'The checks passed.'), tk(2, 300, 0.5, 'Feet slid.')], 'spent': 1.0, 'stop': False}; pg.reload(); pg.wait_for_selector('#detail [data-anim="%s"]' % IDLE); pg.click('#detail [data-anim="%s"]' % IDLE); pg.wait_for_selector('#gtl .tkrow', timeout=20000)
+    check('T5 landscape: the Takes list fits the screen', pg.evaluate("document.documentElement.scrollWidth<=window.innerWidth+1"))
+    pg.locator('#gtl').scroll_into_view_if_needed(); pg.screenshot(path=os.path.join(out, 'guidetakes-landscape.png'))
     check('no script error on the page', not errs, errs[:3])
     br.close()
 srv.shutdown()

@@ -191,6 +191,7 @@ ol.steps li{margin:4px 0}
 .gen .cmp .box{background:linear-gradient(#17343d 0,#17343d 78%,#0d2228 78%,#0d2228 100%);border-radius:12px;display:flex;justify-content:center;align-items:flex-end;height:min(34vh,260px);overflow:hidden}
 .gen .cmp canvas{max-width:100%;max-height:100%}
 .gen .cmp .box{position:relative}.gen .tload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:13px;font-weight:700;color:#cfe3e8}
+.gen .gtcnt{margin:4px 0 6px;font-size:14px;font-weight:700}.gen .gtl h3{margin:10px 0 4px}.gen .tkrow{display:block;width:100%;text-align:left;min-height:44px;margin:4px 0;padding:8px 10px;border-radius:10px;font-size:13px;line-height:1.35}.gen .tkrow[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.gen .tkrow b{font-size:14px}.gen .tkmk{display:inline-block;margin-left:6px;padding:0 6px;border-radius:8px;font-size:11px;font-weight:700;background:var(--accent);color:#06222a}.gen .tkold{font-size:13px;margin:4px 0}
 .gen .tfail{align-self:center;padding:12px;text-align:center;font-size:13px;color:#cfe3e8}.gen .tfail button{min-height:44px;margin-top:8px}.gen .twhen{margin:2px 0 6px;font-size:13px;font-weight:700}
 .gen .gate{font-size:14px;margin:6px 0}.gen .gate.hold{color:var(--prob-text)}
 .gen .row3{display:flex;flex-direction:column;gap:8px;margin-top:8px}
@@ -1303,6 +1304,7 @@ function qPaint(){   // every status line on the screen is changed where it stan
     if(PL.a&&$('gtake'))qTakeSync(PL.a);
     if(PL.a&&$('gres'))prShow(PL.a);
     if(PL.a&&$('gtd'))showToday(PL.a);
+    if(PL.a&&$('gtl')){const c=$('gtcnt'),x=takeCount(PL.a);if(c){c.hidden=!x;if(c.textContent!==x)c.textContent=x;}qSetH($('gtl'),takeListHtml(PL.a));}
     const gw=$('gtwhen');if(gw&&GCUR.t){const x=takeWhen(GCUR.t);if(x&&gw.textContent!==x)gw.textContent=x;}
   }
   qClocks();
@@ -1494,18 +1496,56 @@ function qAct(t){
 }
 // ---- the take that belongs to the animation's newest row plays in its sheet as soon as the row is done ----
 const qTake=it=>{const r=it.result||{};return {own:it.route==='own',edit:it.edit||null,n:r.n||it.take,js:r.js||'',img:r.img||'',frames:r.frames||0,kb:r.kb||0,words:r.words||'',gate:r.gate||null,cost:it.cost||0,note:it.note||'',prompt:it.prompt||'',status:'new',row:it.id,at:it.at||'',made:it.since||''};};
+// guidetakes1 (Tom 2026-11-28: "How come you know how many takes there have been and I don't"): every take of an animation, newest first, read from the two files the page already has
+const GPICK={};   // per animation: the older take Tom tapped {n, base} (base is the newest take's key, so a newer take drops the pick)
+function takeList(a){
+  const A=takesOf(a),by={};
+  A.takes.forEach(t=>{by[t.n]={n:t.n,t,cost:+t.cost||0,at:t.at||t.made||'',st:t.status==='failed'?'failed':t.status==='still'?'still':'done',words:t.status==='failed'||t.status==='still'?(t.why||''):((t.gate&&t.gate.words)||''),own:!!(t.own||t.route==='own'),game:false};});
+  qVid(a.id).filter(i=>!goneCancel(i)&&i.state!=='cancelled').forEach(i=>{
+    const n=((i.result||{}).n)||i.take;if(!n)return;let e=by[n];
+    if(!e){e=by[n]={n,t:null,cost:+i.cost||0,at:i.at||'',st:i.state==='done'?'done':i.state==='failed'?'failed':i.state,words:i.state==='failed'?(i.why||''):i.state==='done'?(((i.result||{}).gate||{}).words||''):'',own:i.route==='own',game:false};if(i.state==='done')e.t=qTake(i);}
+    if(i.use&&i.use.state==='live')e.game=true;if(!e.at)e.at=i.at||'';
+  });
+  return Object.keys(by).map(k=>by[k]).sort((x,y)=>y.n-x.n);
+}
+const tkShort=w=>{w=String(w||'').replace(/\s+/g,' ').trim();const f=(w.match(/^.*?[.!?](\s|$)/)||[w])[0].trim();return f.length>70?f.slice(0,67).replace(/\s+\S*$/,'')+'...':f;};
+const TK_ST={queued:'In line',making:'Being made',checking:'Being checked',failed:'Did not come back',still:'Hardly moves'};
+function takeCount(a){
+  if(!GT)return '';const L=takeList(a);if(!L.length)return 'No takes yet.';
+  const d0=dayStart(),today=L.filter(e=>tms(e.at)>=d0).length,sum=L.reduce((x,e)=>x+e.cost,0),gm=L.filter(e=>e.game)[0];
+  return L.length+(L.length===1?' take':' takes')+' so far, '+money(sum)+'. '+today+' today.'+(gm?' Take '+gm.n+' is in the game.':'');
+}
+function takeListHtml(a){
+  if(!GT)return '';const L=takeList(a);if(L.length<1)return '';
+  const shown=GCUR.a===a&&GCUR.t?GCUR.t.n:0,top=L.filter(e=>e.t)[0];
+  let h='<h3>Takes</h3>';
+  h+=L.map(e=>{const when=e.at?(e.st==='done'||e.st==='still'?'made ':'asked for ')+madeWords(e.at):'',tag=TK_ST[e.st]||'',cost=e.own?'free':money(e.cost);
+    const mk=(e.game?' <span class="tkmk">In the game</span>':'')+(shown===e.n&&!(e.st==='queued'||e.st==='making'||e.st==='checking')?' <span class="tkmk">Showing</span>':'');
+    return '<button type="button" class="tkrow" data-tk="'+e.n+'" aria-pressed="'+(shown===e.n)+'"'+(e.t?'':' disabled')+'><b>Take '+e.n+'</b>'+mk+'<br>'+esc([tag,when,cost].filter(Boolean).join(', '))+(e.words&&e.st!=='failed'||e.st==='failed'&&e.words?'<br>'+esc(tkShort(e.words)):'')+'</button>';}).join('');
+  return h;
+}
+function pickTake(n){
+  const a=PL.a;if(!a)return;const e=takeList(a).filter(x=>x.n===n)[0];if(!e||!e.t)return;
+  const nw=takeList(a).filter(x=>x.t)[0];
+  if(nw&&nw.n===n)delete GPICK[a.id];else GPICK[a.id]={n,base:null};
+  const el=$('gtake');if(el)el.dataset.key='';qPaint();const g=$('gtake');if(g&&g.scrollIntoView)g.scrollIntoView({block:'nearest'});
+}
 function qTakeSync(a){
   const el=$('gtake');if(!el)return;
   const rows=qVid(a.id).filter(i=>!goneCancel(i)),lr=rows[rows.length-1],A=takesOf(a);let key='',t=null,n=0;
   if(lr&&lr.state==='done'){n=(lr.result||{}).n||lr.take;key=(lr.left?'left:':'row:')+lr.id;t=qTake(lr);}
   else if(lr&&(lr.state==='queued'||lr.state==='making'||lr.state==='checking'))key='';
   else{const last=A.takes[A.takes.length-1];if(A.stop)key='stop';else if(last){t=last;n=last.n;key=(LMEM[a.id+':'+n]?'left:':'file:')+n;}}
+  let older=0;const pk=GPICK[a.id];
+  if(pk){const L=takeList(a),e=L.filter(x=>x.n===pk.n)[0],nw=L.filter(x=>x.t)[0];
+    if(pk.base!==null&&pk.base!==key||!e||!e.t||!nw||nw.n===pk.n)delete GPICK[a.id];
+    else{pk.base=key;older=nw.n;t=e.t;n=e.n;key='pick:'+n+':'+pk.base;}}
   if(el.dataset.key===key)return;
   el.dataset.key=key;
   if(!key){MP.on=false;el.innerHTML='';GCUR.t=null;return;}
   if(key==='stop'){el.innerHTML=stopHtml(a,A.stopWhy||'');fillStopNote(a);return;}
   if(key.indexOf('left:')===0){MP.on=false;GCUR.a=a;GCUR.t=t;el.innerHTML='<p class="hint" id="gleft">Take '+n+' is on file; you chose to leave the current video as it is.</p>';return;}
-  showTake(a,t);
+  showTake(a,t,older);
 }
 function openActivity(){
   const S=$('sheet');MP.on=false;GCUR.tok++;PL.on=false;cancelAnimationFrame(PL.raf);PL.a=null;
@@ -1795,17 +1835,17 @@ async function loadTakeClip(t){
   return {D,img};
 }
 const takeWhen=t=>{const w=t.made?'made '+madeWords(t.made):t.at?'asked for '+madeWords(t.at):'';return w?'Take '+t.n+', '+w+'.':'';};
-async function showTake(a,t){
+async function showTake(a,t,older){
   GCUR.a=a;GCUR.t=t;const el=$('gtake');if(!el)return;const A=takesOf(a);
   if(LMEM[a.id+':'+t.n]){el.innerHTML='<p class="hint" id="gleft">Take '+t.n+' is on file; you chose to leave the current video as it is.</p>';return;}
   if(t.status==='failed'){el.innerHTML='<div class="take" id="gtakecard"><h3>Take '+t.n+' did not come back</h3><p>'+esc(t.why||'The generator made no video.')+' Spent '+money(t.cost)+'.</p><p class="hint">Tap Generate this video to try again.</p></div>';return;}
   if(t.status==='still'){el.innerHTML='<div class="take" id="gtakecard"><h3>Take '+t.n+' hardly moves</h3><p>'+esc(t.why)+' It cost '+money(t.cost)+'. Change the prompt (write what to add above, then Update the prompt) and try again.</p></div>';return;}
   const hold=t.gate&&t.gate.hold;
-  const tw=takeWhen(t);   // guideclear1: which take this is and when, over the picture
-  let h='<div class="take" id="gtakecard"><h3>Take '+t.n+' ('+(t.edit?'your edit of take '+t.edit.of+', free':t.own||t.route==='own'?'your upload, free':money(t.cost))+')</h3>'+(tw?'<p class="twhen" id="gtwhen">'+esc(tw)+'</p>':'')+'<div class="cmp"><div><div class="lab">'+(a.clip?'Now in the game':'Now: standard motion')+'</div><div class="box"><canvas id="cvc" width="2" height="2"></canvas></div></div><div><div class="lab" id="gnewlab">New take '+t.n+'</div><div class="box" id="gnewbox"><canvas id="cvn" width="2" height="2"></canvas><div class="tload" id="gtload">Loading take '+t.n+'...</div></div></div></div>'
+  const tw=takeWhen(t),olw=older?'<p class="tkold" id="gtold"><b>This is take '+t.n+', an older take.</b> The buttons act on take '+older+', the newest one that is ready. Tap take '+older+' in the list to see it.</p>':'';   // guideclear1: which take this is and when, over the picture
+  let h='<div class="take" id="gtakecard"><h3>Take '+t.n+' ('+(t.edit?'your edit of take '+t.edit.of+', free':t.own||t.route==='own'?'your upload, free':money(t.cost))+')</h3>'+(tw?'<p class="twhen" id="gtwhen">'+esc(tw)+'</p>':'')+olw+'<div class="cmp"><div><div class="lab">'+(a.clip?'Now in the game':'Now: standard motion')+'</div><div class="box"><canvas id="cvc" width="2" height="2"></canvas></div></div><div><div class="lab" id="gnewlab">New take '+t.n+'</div><div class="box" id="gnewbox"><canvas id="cvn" width="2" height="2"></canvas><div class="tload" id="gtload">Loading take '+t.n+'...</div></div></div></div>'
     +'<p class="gate'+(hold?' hold':'')+'" id="ggate">'+esc((t.gate&&t.gate.words)||'The clip gate did not run on this take.')+'</p>'
     +'<p class="hint">'+t.frames+' pictures, '+t.kb+' KB, cut as '+esc(t.words)+'. This is exactly how the game would play it.'+(t.note?' Made with your note: '+esc(t.note):'')+'</p>'
-    +(t.row?'':'<div class="row3"><button type="button" class="gold" id="guse">Use this one</button><button type="button" id="gtry">Try again with a note</button><button type="button" id="gedclip">Edit this clip</button><button type="button" id="gold">Keep the old one</button></div>')+'<div id="guseconf"></div></div>';
+    +(t.row||older?'':'<div class="row3"><button type="button" class="gold" id="guse">Use this one</button><button type="button" id="gtry">Try again with a note</button><button type="button" id="gedclip">Edit this clip</button><button type="button" id="gold">Keep the old one</button></div>')+'<div id="guseconf"></div></div>';
   el.innerHTML=h;const items=[];
   // guideclear1: the box says it is loading (a take is two big files read from GitHub), and a take that did not load can be loaded again for free; it is never a reason to make another
   const slow=setTimeout(()=>{const l=$('gtload');if(l&&GCUR.t===t)l.textContent='Still loading take '+t.n+'. It is a big file. Give it up to a minute.';},8000);
@@ -1863,7 +1903,7 @@ function genBlock(a){
   if(!GUIDE)return '<div class="gen"><h3>Prompt</h3><p class="hint" id="gstate">The prompt list could not be loaded. Close this and open it again in a minute.</p></div>';
   const g=G(a);if(!g)return '<div class="gen"><h3>Prompt</h3><p class="hint" id="gstate">This animation is not in the prompt list yet. Ask Claude to rebuild it (node tools/guidegen/build_map.js).</p></div>';
   const sg=wbStage(a),src=SRC_WORDS[g.promptSource]||g.promptSource,draft=/draft/.test(g.promptSource),fam=g.route==='wan';
-  let h='<div class="gen" id="gen">'+((fam||g.canMake)?'<div id="gq"></div><div id="gtake"></div>':'')+'<button type="button" class="gpnbtn" id="gpnbtn" aria-expanded="false">Prompt and notes</button><div class="gpn" id="gpn"><h3>Prompt</h3>';   // animux1: the prompt, What should change and Update are one tap away, not a long scroll (the wide layout shows them in place)
+  let h='<div class="gen" id="gen">'+((fam||g.canMake)?'<div id="gq"></div><p class="gtcnt" id="gtcnt" hidden></p><div id="gtake"></div><div class="gtl" id="gtl"></div>':'')+'<button type="button" class="gpnbtn" id="gpnbtn" aria-expanded="false">Prompt and notes</button><div class="gpn" id="gpn"><h3>Prompt</h3>';   // animux1: the prompt, What should change and Update are one tap away, not a long scroll (the wide layout shows them in place)
   h+='<div class="meta" id="gmeta"><span class="chip">'+(draft?'DRAFT':'Prompt v'+(g.promptRev||0))+'</span>'+(sg?'<span class="chip" id="gstage">'+esc(STAGE_TIER[sg.tier]||sg.tier)+', about '+sg.budget+' s</span>':'')+'<span class="chip">'+esc(g.route==='wan'?'Wan 3.0':'xAI Grok lite')+'</span><span class="chip">$'+vidPrice(a,g).toFixed(2)+' a try</span><span class="chip" id="gtk">Takes made: ...</span><span class="chip" id="gsp">Spent: ...</span><span class="chip" id="gtd" hidden></span></div>';
   h+='<p class="hint" id="gsrc">'+esc(src)+(g.madeBy?' ('+esc(g.madeBy)+')':'')+(g.video?'. It made the video above.':'. This animation has no video yet.')+'</p>';
   if(!g.canMake&&!g.canStart&&g.missing)h+='<div class="cant" id="gcant"><b>Cannot be made yet.</b> '+esc(g.missing)+'</div>';
@@ -3851,6 +3891,7 @@ document.addEventListener('click',e=>{
   if(t.id==='gedcancel'){$('gedbox').innerHTML='';return;}
   if(t.id==='gedreset'){resetPromptEdit();return;}
   if(t.id==='gdisc'){$('gres').innerHTML='';if(PL.a){delete PRA[PL.a.id];prSave();}return;}
+  if(t.dataset.tk){pickTake(+t.dataset.tk);return;}
   if(t.id==='gtreload'){if(GCUR.a&&GCUR.t)showTake(GCUR.a,GCUR.t);return;}
   if(t.id==='guse'){askUse();return;}
   if(t.id==='gedclip'){if(GCUR.t&&GCUR.t.n){ED.want=GCUR.t.n;wbShow('edit');wbScroll();}return;}
