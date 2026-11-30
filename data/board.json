@@ -5945,12 +5945,12 @@
   {
    "id": "t-wangaveup-rose-tacklelunge-r2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "fyi": true,
    "title": "The video rose-tacklelunge did not pass in 4 tries",
-   "next": "The Action stopped making rose-tacklelunge: it used 4 tries ($2.00). Last reason: feet: lowest row of the figure in every picture: first picture row 1127; at most 120 px (9.4 percent of the frame height) away (88 pictures over); limit 1 perce; edge: the figure touches the left edge in 10 of 150 pictures (video frames 19 to 23, 127 to 131). Pick one.",
+   "next": "Retired: this move is being re-themed as part of Candy Crusher and gets a new video (card c-candycrusher).",
    "choices": [
     "Give it 4 more tries (Recommended)",
     "Keep the move without a video for now"
@@ -5962,7 +5962,7 @@
    "blocks": [],
    "wan_card": "t-rosestage-lab",
    "created": "2026-11-26",
-   "changed": "2026-11-26",
+   "changed": "2026-11-30",
    "chat": {
     "url": "",
     "opening": "added by the wan-gen job"
@@ -5971,18 +5971,23 @@
     {
      "d": "2026-11-26",
      "t": "Added by the wan-gen job (45823476031): rose-tacklelunge used 4 tries ($2.00)."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Retired by a session (2026-11-30): Tom asked for Sugar Rush to become Candy Crusher with new animations, so more tries on the old video would be wasted. The new video comes with c-candycrusher."
     }
-   ]
+   ],
+   "done": "2026-11-30"
   },
   {
    "id": "t-wangaveup-rose-lavahop-r2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "fyi": true,
    "title": "The video rose-lavahop did not pass in 4 tries",
-   "next": "The Action stopped making rose-lavahop: it used 4 tries ($2.00). Last reason: p1: Reading the pictures in order, does the video show the main action of this description well enough to be used as this battle move in a game? (Missing gasp, . Pick one.",
+   "next": "Retired: this move is being re-themed as part of Candy Crusher and gets a new video (card c-candycrusher).",
    "choices": [
     "Give it 4 more tries (Recommended)",
     "Keep the move without a video for now"
@@ -5994,7 +5999,7 @@
    "blocks": [],
    "wan_card": "t-rosestage-lab",
    "created": "2026-11-26",
-   "changed": "2026-11-26",
+   "changed": "2026-11-30",
    "chat": {
     "url": "",
     "opening": "added by the wan-gen job"
@@ -6003,18 +6008,23 @@
     {
      "d": "2026-11-26",
      "t": "Added by the wan-gen job (45823476031): rose-lavahop used 4 tries ($2.00)."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Retired by a session (2026-11-30): Tom asked for Sugar Rush to become Candy Crusher with new animations, so more tries on the old video would be wasted. The new video comes with c-candycrusher."
     }
-   ]
+   ],
+   "done": "2026-11-30"
   },
   {
    "id": "t-wangaveup-rose-doublelamby-r2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "fyi": true,
    "title": "The video rose-doublelamby did not pass in 4 tries",
-   "next": "The Action stopped making rose-doublelamby: it used 4 tries ($2.00). Last reason: edge: the figure touches the left edge in 6 of 150 pictures (video frames 65, 120 to 124); p1: Reading the pictures in order, does the video show the main action of this description well enough to be used as this battle move in a game? (Sequence shows. Pick one.",
+   "next": "Retired: this move is being re-themed as part of Candy Crusher and gets a new video (card c-candycrusher).",
    "choices": [
     "Give it 4 more tries (Recommended)",
     "Keep the move without a video for now"
@@ -6026,7 +6036,7 @@
    "blocks": [],
    "wan_card": "t-rosestage-lab",
    "created": "2026-11-26",
-   "changed": "2026-11-26",
+   "changed": "2026-11-30",
    "chat": {
     "url": "",
     "opening": "added by the wan-gen job"
@@ -6035,8 +6045,13 @@
     {
      "d": "2026-11-26",
      "t": "Added by the wan-gen job (45823476031): rose-doublelamby used 4 tries ($2.00)."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Retired by a session (2026-11-30): Tom asked for Sugar Rush to become Candy Crusher with new animations, so more tries on the old video would be wasted. The new video comes with c-candycrusher."
     }
-   ]
+   ],
+   "done": "2026-11-30"
   },
   {
    "id": "t-wangaveup-rose-pretzel-r2",
@@ -11951,7 +11966,7 @@
    "theme": "Battle System",
    "night": false,
    "title": "Three proposals: Rose's Sugar Rush becomes Candy Crusher",
-   "next": "In progress: three sets of names, candies and animations for Rose's Sugar Rush moves, same effects.",
+   "next": "Shipped as candycrusher-plan: three sets in claude/candycrusher-proposals.md (A Does What It Says on the Wrapper, B Gummy Zoo, C Mom Said One). Tom's pick on t-candy-pick starts the build c-candycrusher.",
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30",
@@ -11972,6 +11987,72 @@
     {
      "d": "2026-11-30",
      "t": "Tom (15:11): \"I feel that Rose's Sugar Rush vibe needs tweaking. first off it should be called Candy Crusher. The moves should all have a theme around her eating a different candy which energizes her ... we don't need to change the effects the moves make or the vibe's paradigm, just the animations, names, descriptions. give me 3 proposal sets, each with a subset theme of this.\""
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Wrote three sets against the real kit (data/b3-kit-rose.js): same effects, new names, candies and animations. Added t-candy-pick and c-candycrusher. Retired the three stopped video cards of the old Sugar Rush moves."
+    }
+   ],
+   "after": "t-candy-pick"
+  },
+  {
+   "id": "t-candy-pick",
+   "title": "Pick Rose's Candy Crusher set",
+   "theme": "Battle System",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "Three sets of new names, candies and animations for Rose's Sugar Rush moves are in the chat that made this card (and in the repo at claude/candycrusher-proposals.md). The Vibe is renamed Candy Crusher in all three and every effect stays the same. Tap one answer; it starts Claude card c-candycrusher, Build Candy Crusher: new names and four new videos. To mix rows from different sets, pick the closest set and write the swaps in the note.",
+   "choices": [
+    "Set A: Does What It Says on the Wrapper (Recommended)",
+    "Set B: Gummy Zoo",
+    "Set C: Mom Said One",
+    "Change the proposals first"
+   ],
+   "leads": [
+    "Popping candy, sour worm, cinnamon fire candy, giant gumball. Built as written, with any swaps from your note.",
+    "Gummy bear, frog, dragon, the whole bag. Built as written, with any swaps from your note.",
+    "One jelly bean up to the whole pail. Built as written, with any swaps from your note.",
+    "Nothing is built. Write what to change in the note; the sets are redone."
+   ],
+   "blocks": [
+    "c-candycrusher"
+   ],
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Added by c-candy-plan."
+    }
+   ]
+  },
+  {
+   "id": "c-candycrusher",
+   "tag": "candycrusher",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle System",
+   "night": false,
+   "title": "Build Candy Crusher: new names and four new videos",
+   "next": "Waits for Tom's pick on t-candy-pick. Then: rename Sugar Rush to Candy Crusher, put in the picked set's names and descriptions, write and start the four new body videos, purge the old four.",
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "prompt": {
+    "what": "Renames Rose's Sugar Rush to Candy Crusher and puts in the set you picked: names, descriptions, buff names. Writes and starts four new body videos and removes the old four. No effect or number changes.",
+    "before": [
+     "Tap your answer on the card Pick Rose's Candy Crusher set (ADMIN > BOARD). If you want rows from another set, write the swaps in the note first."
+    ],
+    "model": "Claude Opus 5.5 (row D: four video prompts and final wording, judged by taste)",
+    "effort": "medium (the set is chosen and the steps are written in the proposals file)",
+    "text": "Read CLAUDE.md, card c-candycrusher and Tom's answer and note on t-candy-pick in data/board.json, then claude/candycrusher-proposals.md. Your first push is the commit board: start c-candycrusher. Build the section What the build changes for the set Tom picked, with his swaps. Keep every effect, number and id. Purge the old four moves' videos, jobs and prompts and retire the open board cards about them (the Giddyup pair video included). Add one Tom animations card for the four new videos. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Added by c-candy-plan from claude/candycrusher-proposals.md."
     }
    ]
   },
