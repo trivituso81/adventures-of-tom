@@ -2248,13 +2248,13 @@
    "title": "Night cleanup: one bucket of cleanup every night",
    "theme": "Project Ops",
    "lane": "claude",
-   "col": "prog",
+   "col": "up",
    "next": "Standing card. Each night the night shift runs one of four buckets: unused files, old notes, a shorter working agreement, dead tests. It never goes to Done. Nothing for Tom to do; he reads the result on the card Last night.",
    "blocks": [],
    "created": "2026-11-21",
-   "changed": "2026-11-29",
+   "changed": "2026-11-30",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukEe6QZN2xynxfMiVmN",
+    "url": "",
     "opening": "not started"
    },
    "nightly": true,
@@ -2357,6 +2357,10 @@
     {
      "d": "2026-11-29",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
     }
    ],
    "prompt": {
@@ -2371,8 +2375,7 @@
    "last_run": {
     "date": "2026-11-23",
     "build": ""
-   },
-   "started_at": "2026-11-30T07:12:53+00:00"
+   }
   },
   {
    "id": "c-night-qa",
@@ -7632,58 +7635,6 @@
    "done": "2026-11-26"
   },
   {
-   "id": "c-movebench-5",
-   "tag": "movebench5",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "title": "Move Workbench 5: the workbench page and Timing",
-   "next": "Opening an animation shows the new workbench page as drawn, with the first section you can change: Timing. A change plays in the preview at once. Nothing is saved to the game yet. Starts by itself when Move Workbench 4 ships.",
-   "blocks": [
-    "c-movebench-6"
-   ],
-   "after": "nothing for Tom: c-movebench-6",
-   "created": "2026-11-26",
-   "changed": "2026-11-27",
-   "auto": true,
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukDjjTT12gnCoXtVe6r",
-    "opening": "not started"
-   },
-   "prompt": {
-    "what": "Opening an animation shows the new workbench page as drawn, with the first section you can change: Timing. A change plays in the preview at once. Nothing is saved to the game yet.",
-    "before": [
-     "Nothing to do first. It starts by itself when Move Workbench 4 ships; if it does not, open a NEW conversation, choose Claude Sonnet 5.5, set effort to medium, and paste the prompt."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: the next phase of a written plan, tests catch mistakes; none of the three Fable conditions holds)",
-    "effort": "medium (the steps, files and tests are written in claude/movebench-plan.md)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/movebench-plan.md (the whole of sections b to f once, then the row of this phase in section g and the Built notes of the phases before it), and look at the pictures in claude/movebench-mock/ (README.md lists them; the .html files beside it hold every drawn size and colour). Read cards c-movebench-5 and t-movebench-plan in data/board.json: Tom's answer and note on t-movebench-plan come first, and a change he typed that touches this phase is applied to the plan and the mock before you build. Your first push is the commit board: start c-movebench-5. Phase 5 (sections d.1, d.2, d.6 and the mock). The workbench replaces the sheet body: top bar, the preview with its small player on an upright phone, Body video (today's start picture, prompt, Make this video, takes, Use this one and Keep the old one moved in with the same buttons, words and queue code, unchanged), and the Timing section (The hit lands with Set to where the preview is, Freeze on the hit, Screen shake, How he gets there, Time between hits). The draft is kept in this browser (aot-movebench) and sent to the frame with postMessage; the frame calls msSet and plays again. Every label comes from a new file data/movebench-words.json. The other sections show read-only what the spec holds. New test tools/movebench/page_test.py (the five layouts with pictures, each Timing control changes the run the preview reports); every check of tools/battle_guide_test.py about making and using a video must still pass. Rules that hold for every phase: the preview and the game run the same engine files, never a second implementation; a move with no spec plays the defaults and the battle rules never wait on an animation; no painted poses in battle; never weaken art-factory/PIPELINE_LOCK.json or the lock files; no API key on any page; images only in the Art Library; no step may make a video or spend money without Tom's tap, and a session never runs a paid generation; phone first, at 466 x 657, 678 x 445, 951 x 648 and 669 x 869; purge what the phase replaces and grep for zero references. Look at every picture your tests write before you push. Run python3 tools/smoke.py. Add a short Built notes block for this phase under section g of claude/movebench-plan.md (what was built, what differs from the plan and why, what the next phase must know), update docs/BATTLE_GUIDE.md, write the docs/CHANGES.md heading and run bump_tags. Build name movebench5. This phase hands Tom nothing to judge: test every fact yourself and put the pictures in docs/CHANGES.md. The next card, c-movebench-6, starts when this build ships. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Added by c-movebench-design: phase 5 of claude/movebench-plan.md section g."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Unblocked: Move Workbench 4: the engine reads timing and effects is done."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Built as movebench5: the workbench page with Body video and Timing, five layouts and every Timing control tested (tools/movebench/page_test.py). Nothing for Tom; c-movebench-6 starts when the build ships."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Shipped as movebench5: the Battle Guide opens an animation as the Move Workbench: preview, Body video and Timing you can change and watch at once"
-    }
-   ],
-   "done": "2026-11-27"
-  },
-  {
    "id": "c-movebench-6",
    "tag": "movebench6",
    "lane": "claude",
@@ -7745,229 +7696,6 @@
    "done": "2026-11-27"
   },
   {
-   "id": "c-movebench-7",
-   "tag": "movebench7",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "title": "Move Workbench 7: effects",
-   "next": "The Effects section: add any of the 37 library effects to a move, set when it plays, on whom, and each effect's own settings with sliders, buttons and switches. Starts by itself when Move Workbench 6 ships.",
-   "blocks": [
-    "c-movebench-8"
-   ],
-   "after": "nothing for Tom: c-movebench-8",
-   "created": "2026-11-26",
-   "changed": "2026-11-27",
-   "auto": true,
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukEqG7kgsoNKup5rty2",
-    "opening": "not started"
-   },
-   "prompt": {
-    "what": "The Effects section: add any of the 37 library effects to a move, set when it plays, on whom, and each effect's own settings with sliders, buttons and switches.",
-    "before": [
-     "Nothing to do first. It starts by itself when Move Workbench 6 ships; if it does not, open a NEW conversation, choose Claude Sonnet 5.5, set effort to medium, and paste the prompt."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: the next phase of a written plan, tests catch mistakes; none of the three Fable conditions holds)",
-    "effort": "medium (the steps, files and tests are written in claude/movebench-plan.md)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/movebench-plan.md (the whole of sections b to f once, then the row of this phase in section g and the Built notes of the phases before it), and look at the pictures in claude/movebench-mock/ (README.md lists them; the .html files beside it hold every drawn size and colour). Read cards c-movebench-7 and t-movebench-plan in data/board.json: Tom's answer and note on t-movebench-plan come first, and a change he typed that touches this phase is applied to the plan and the mock before you build. Your first push is the commit board: start c-movebench-7. Phase 7 (section e.1 and e.3). tools/movebench/fxparams.py reads art-factory/aot-stage2c-vfx-library-v11.json and writes data/movebench-fx.json (per effect its name, layer, colour, summary and each param's kind, range and default); plain words for every param and every choice go into data/movebench-words.json. The Effects section: the list, Change, the picker of 37 as a grid with a small moving sample drawn by the real drawer in engine/vfx-library.js, a control per param by its kind (the table of e.1), When, On whom, switch off, an optional sound. An effect id with no drawer shows as the pink dashed box in the preview only. tools/movebench/spec_test.py fails when a param has no control kind or no words; tools/movebench/page_test.py sets one param of each control kind and reads it back from the armed cue. Rules that hold for every phase: the preview and the game run the same engine files, never a second implementation; a move with no spec plays the defaults and the battle rules never wait on an animation; no painted poses in battle; never weaken art-factory/PIPELINE_LOCK.json or the lock files; no API key on any page; images only in the Art Library; no step may make a video or spend money without Tom's tap, and a session never runs a paid generation; phone first, at 466 x 657, 678 x 445, 951 x 648 and 669 x 869; purge what the phase replaces and grep for zero references. Look at every picture your tests write before you push. Run python3 tools/smoke.py. Add a short Built notes block for this phase under section g of claude/movebench-plan.md (what was built, what differs from the plan and why, what the next phase must know), update docs/BATTLE_GUIDE.md, write the docs/CHANGES.md heading and run bump_tags. Build name movebench7. This phase hands Tom nothing to judge: test every fact yourself and put the pictures in docs/CHANGES.md. The next card, c-movebench-8, starts when this build ships. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Added by c-movebench-design: phase 7 of claude/movebench-plan.md section g."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Unblocked: Move Workbench 6: save, finished and progress is done."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Started by the night shift."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Shipped as movebench7: the Move Workbench has an Effects section: add any of the 37 effects to a move, set when it plays, on whom, and every setting of it"
-    }
-   ],
-   "started_at": "2026-11-27T09:58:25+00:00",
-   "done": "2026-11-27"
-  },
-  {
-   "id": "c-movebench-8",
-   "tag": "movebench8",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "title": "Move Workbench 8: the engine reads the stage",
-   "next": "The game takes each move's stage steps, lasting objects and set piece from its settings file. The old staging file is deleted, and a family move with no stage can now be made. Starts by itself when Move Workbench 7 ships.",
-   "blocks": [
-    "c-movebench-9"
-   ],
-   "after": "nothing for Tom: c-movebench-9",
-   "created": "2026-11-26",
-   "changed": "2026-11-27",
-   "auto": true,
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukGMpRRocMwXoJ8sTFd",
-    "opening": "not started"
-   },
-   "prompt": {
-    "what": "The game takes each move's stage steps, lasting objects and set piece from its settings file. The old staging file is deleted, and a family move with no stage can now be made.",
-    "before": [
-     "Nothing to do first. It starts by itself when Move Workbench 7 ships; if it does not, open a NEW conversation, choose Claude Sonnet 5.5, set effort to medium, and paste the prompt."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: the next phase of a written plan, tests catch mistakes; none of the three Fable conditions holds)",
-    "effort": "medium (the steps, files and tests are written in claude/movebench-plan.md)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/movebench-plan.md (the whole of sections b to f once, then the row of this phase in section g and the Built notes of the phases before it), and look at the pictures in claude/movebench-mock/ (README.md lists them; the .html files beside it hold every drawn size and colour). Read cards c-movebench-8 and t-movebench-plan in data/board.json: Tom's answer and note on t-movebench-plan come first, and a change he typed that touches this phase is applied to the plan and the mock before you build. Your first push is the commit board: start c-movebench-8. Phase 8 (b.5 step 3). engine/b3-stage.js reads steps, lasting, setpiece, objects, marks and budget from msLive (b3gRowFor and everything that read B3_STAGE). Delete data/b3-stage.js (b3gDefine and B3G_DATA move into engine/b3-stage.js), staging_waits in tools/art-library/wangen.py and failure X15, Waits for staging in battle-guide.html and tools/guidegen/build_map.js, the stage field and waitsStaging count of data/guide-anims.json. tools/movebench/golden_test.py must match value for value. Rewrite tools/movestage_test.py against the spec, add the old names to tools/guidegen/purge_test.py, run tools/guidegen/build_map_test.py, tools/battle_guide_test.py and tools/b3_test.py new1 to new5. Rules that hold for every phase: the preview and the game run the same engine files, never a second implementation; a move with no spec plays the defaults and the battle rules never wait on an animation; no painted poses in battle; never weaken art-factory/PIPELINE_LOCK.json or the lock files; no API key on any page; images only in the Art Library; no step may make a video or spend money without Tom's tap, and a session never runs a paid generation; phone first, at 466 x 657, 678 x 445, 951 x 648 and 669 x 869; purge what the phase replaces and grep for zero references. Look at every picture your tests write before you push. Run python3 tools/smoke.py. Add a short Built notes block for this phase under section g of claude/movebench-plan.md (what was built, what differs from the plan and why, what the next phase must know), update docs/BATTLE_GUIDE.md, write the docs/CHANGES.md heading and run bump_tags. Build name movebench8. This phase hands Tom nothing to judge: test every fact yourself and put the pictures in docs/CHANGES.md. The next card, c-movebench-9, starts when this build ships. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Added by c-movebench-design: phase 8 of claude/movebench-plan.md section g."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Unblocked: Move Workbench 7: effects is done."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Started by the night shift."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Shipped as movebench8: the game plays each move's stage from its settings file; the old staging file is deleted and a family move with no stage can be made"
-    }
-   ],
-   "started_at": "2026-11-27T10:31:01+00:00",
-   "done": "2026-11-27"
-  },
-  {
-   "id": "c-movebench-9",
-   "tag": "movebench9",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "title": "Move Workbench 9: stage editor: words and accents",
-   "next": "The Stage section: add, change, reorder and remove steps that need no picture (words on screen, shake, flash, dim, glow, knocking the monster back, a sound), each tied to a moment you pick in the preview. The Sound section. Starts by itself when Move Workbench 8 ships.",
-   "blocks": [
-    "c-movebench-10"
-   ],
-   "after": "nothing for Tom: c-movebench-10",
-   "created": "2026-11-26",
-   "changed": "2026-11-27",
-   "auto": true,
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukDDtc1BVG2EiEUQ55d",
-    "opening": "not started"
-   },
-   "prompt": {
-    "what": "The Stage section: add, change, reorder and remove steps that need no picture (words on screen, shake, flash, dim, glow, knocking the monster back, a sound), each tied to a moment you pick in the preview. The Sound section.",
-    "before": [
-     "Nothing to do first. It starts by itself when Move Workbench 8 ships; if it does not, open a NEW conversation, choose Claude Sonnet 5.5, set effort to medium, and paste the prompt."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: the next phase of a written plan, tests catch mistakes; none of the three Fable conditions holds)",
-    "effort": "medium (the steps, files and tests are written in claude/movebench-plan.md)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/movebench-plan.md (the whole of sections b to f once, then the row of this phase in section g and the Built notes of the phases before it), and look at the pictures in claude/movebench-mock/ (README.md lists them; the .html files beside it hold every drawn size and colour). Read cards c-movebench-9 and t-movebench-plan in data/board.json: Tom's answer and note on t-movebench-plan come first, and a change he typed that touches this phase is applied to the plan and the mock before you build. Your first push is the commit board: start c-movebench-9. Phase 9 (sections d.1 rows 4 and 8, d.2). The step list in time order with each step as a sentence and Change; Add a step with the action tiles; moments (Start, a named moment, The hit, After another step, Set to where the preview is, Name this moment); the seven actions with no object: words, shake, flash, dim, glow, foe, sfx, each field as a named control with the ranges of b.2; places as words from the list of d.2; the Sound section listing every sfx step and effect sound with Play and the 61 sounds of engine/audio.js by name. tools/movebench/page_test.py adds, changes, reorders and removes each of the seven and checks the step fires at its moment in the preview. Rules that hold for every phase: the preview and the game run the same engine files, never a second implementation; a move with no spec plays the defaults and the battle rules never wait on an animation; no painted poses in battle; never weaken art-factory/PIPELINE_LOCK.json or the lock files; no API key on any page; images only in the Art Library; no step may make a video or spend money without Tom's tap, and a session never runs a paid generation; phone first, at 466 x 657, 678 x 445, 951 x 648 and 669 x 869; purge what the phase replaces and grep for zero references. Look at every picture your tests write before you push. Run python3 tools/smoke.py. Add a short Built notes block for this phase under section g of claude/movebench-plan.md (what was built, what differs from the plan and why, what the next phase must know), update docs/BATTLE_GUIDE.md, write the docs/CHANGES.md heading and run bump_tags. Build name movebench9. This phase hands Tom nothing to judge: test every fact yourself and put the pictures in docs/CHANGES.md. The next card, c-movebench-10, starts when this build ships. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Added by c-movebench-design: phase 9 of claude/movebench-plan.md section g."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Unblocked: Move Workbench 8: the engine reads the stage is done."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Started by the night shift."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Shipped as movebench9: the Move Workbench has a Stage editor for steps that need no picture, and a Sound section"
-    }
-   ],
-   "started_at": "2026-11-27T11:38:51+00:00",
-   "done": "2026-11-27"
-  },
-  {
-   "id": "c-movebench-10",
-   "tag": "movebench10",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "title": "Move Workbench 10: stage editor: objects",
-   "next": "Built as movebench10 (waiting on the push to main). Next: c-movebench-11 starts when this ships.",
-   "blocks": [
-    "c-movebench-11"
-   ],
-   "after": "nothing for Tom: c-movebench-11",
-   "created": "2026-11-26",
-   "changed": "2026-11-27",
-   "auto": true,
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFTGoqCTNzxmrqNn6f",
-    "opening": "not started"
-   },
-   "prompt": {
-    "what": "Steps that use an object (throw, drop, drive across, rain, put in front, float over, surround, pop up). A new object is asked for in the Art Library and appears when you approve its picture; until then the preview shows a pink box.",
-    "before": [
-     "Nothing to do first. It starts by itself when Move Workbench 9 ships; if it does not, open a NEW conversation, choose Claude Sonnet 5.5, set effort to medium, and paste the prompt."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: the next phase of a written plan, tests catch mistakes; none of the three Fable conditions holds)",
-    "effort": "medium (the steps, files and tests are written in claude/movebench-plan.md)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/movebench-plan.md (the whole of sections b to f once, then the row of this phase in section g and the Built notes of the phases before it), and look at the pictures in claude/movebench-mock/ (README.md lists them; the .html files beside it hold every drawn size and colour). Read cards c-movebench-10 and t-movebench-plan in data/board.json: Tom's answer and note on t-movebench-plan come first, and a change he typed that touches this phase is applied to the plan and the mock before you build. Your first push is the commit board: start c-movebench-10. Phase 10 (sections e.2, e.3 and d.1 row 4). The eight object actions (fly, drop, cross, rain, place, hover, surround, pop) with their fields; the objects grid; New object (Tom types what it is); tools/art-library/stage-prompts.js in the shape of gate-prompts.js builds the Art Library entry under Props > Battle stage from his words and the asset pattern of claude/move-staging-plan.md section 5 (no model writes the prompt, nothing is generated); tools/movebench/apply.py adds the entry when a saved draft names an object with none; the tile shows NO PICTURE YET with Open in the Art Library (art.html?open= with the entry id); trace and, if needed, connect the art-bake Action to tools/clip-bake/bake_stage.py for this entry kind (h.3 says this link was not traced); the pink dashed box of the object's size on its real path, preview only, with the tag PINK BOXES ARE NOT FINAL. Tests as the phase row lists. Rules that hold for every phase: the preview and the game run the same engine files, never a second implementation; a move with no spec plays the defaults and the battle rules never wait on an animation; no painted poses in battle; never weaken art-factory/PIPELINE_LOCK.json or the lock files; no API key on any page; images only in the Art Library; no step may make a video or spend money without Tom's tap, and a session never runs a paid generation; phone first, at 466 x 657, 678 x 445, 951 x 648 and 669 x 869; purge what the phase replaces and grep for zero references. Look at every picture your tests write before you push. Run python3 tools/smoke.py. Add a short Built notes block for this phase under section g of claude/movebench-plan.md (what was built, what differs from the plan and why, what the next phase must know), update docs/BATTLE_GUIDE.md, write the docs/CHANGES.md heading and run bump_tags. Build name movebench10. This phase hands Tom nothing to judge: test every fact yourself and put the pictures in docs/CHANGES.md. The next card, c-movebench-11, starts when this build ships. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Added by c-movebench-design: phase 10 of claude/movebench-plan.md section g."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Unblocked: Move Workbench 9: stage editor: words and accents is done."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Built as movebench10: eight object steps, objects grid, New object, Art Library entry from his words (stage-prompts.js, move-apply), art-bake reaches bake_stage.py, pink box in the preview only. Tests pass; the golden record is unchanged. Nothing for Tom to judge."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Shipped as movebench10: the Move Workbench has the eight steps that use an object, an objects grid, New object, and a pink box until the picture exists"
-    }
-   ],
-   "done": "2026-11-27"
-  },
-  {
    "id": "c-movebench-11",
    "tag": "movebench11",
    "lane": "claude",
@@ -8015,222 +7743,6 @@
     {
      "d": "2026-11-27",
      "t": "Shipped as movebench11: the Move Workbench has lasting things, a counter video and its effects, and a Capstone's set piece"
-    }
-   ],
-   "done": "2026-11-27"
-  },
-  {
-   "id": "c-movebench-12",
-   "tag": "movebench12",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "title": "Move Workbench 12: the spec names the video",
-   "next": "Shipped as movebench12: the spec names the video, the rows hold no video, and the Workbench trims a video. Use this one works as before. Move Workbench 13 starts by itself.",
-   "blocks": [
-    "c-movebench-13"
-   ],
-   "after": "nothing for Tom: c-movebench-13",
-   "created": "2026-11-26",
-   "changed": "2026-11-27",
-   "auto": true,
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukETPEFvyNWmZVZeXym",
-    "opening": "not started"
-   },
-   "prompt": {
-    "what": "Which video an animation plays moves into its settings file, for moves, monster attacks, wind-ups and body states, and you can trim a video's first and last picture. Use this one works as before.",
-    "before": [
-     "Nothing to do first. It starts by itself when Move Workbench 11 ships; if it does not, open a NEW conversation, choose Claude Sonnet 5.5, set effort to medium, and paste the prompt."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: the next phase of a written plan, tests catch mistakes; none of the three Fable conditions holds)",
-    "effort": "medium (the steps, files and tests are written in claude/movebench-plan.md)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/movebench-plan.md (the whole of sections b to f once, then the row of this phase in section g and the Built notes of the phases before it), and look at the pictures in claude/movebench-mock/ (README.md lists them; the .html files beside it hold every drawn size and colour). Read cards c-movebench-12 and t-movebench-plan in data/board.json: Tom's answer and note on t-movebench-plan come first, and a change he typed that touches this phase is applied to the plan and the mock before you build. Your first push is the commit board: start c-movebench-12. Phase 12 (b.5 step 4, risk 4). b3PlayMove, engine/b3-clips.js and b3cOf read body.clip, body.motion, body.pair and body.trim from msLive for moves, attacks, wind-ups and body states; tools/guidegen/use_take.py writes the spec file (and runs tools/movebench/bundle.py) in place of editing kit and monster rows; the Trim control (first and last picture, by dragging the ends of the Video lane). Delete anim and wind from every row of data/b3-kit-*.js and data/b3-foes-ch*.js and B3_BODY_CLIPS with its comment block from data/b3-clips.js (B3_VIDEO_ONLY stays). tools/movebench/golden_test.py must match value for value; tools/guidegen/apply_test.py, take_test.py, tools/video_only_test.py, tools/b3_test.py new1 to new5, node tools/b3-sim.js check. If the golden cannot be matched in two tries, stop: leave the rows as they are, write why, and hand on (the editing features do not depend on this phase). Rules that hold for every phase: the preview and the game run the same engine files, never a second implementation; a move with no spec plays the defaults and the battle rules never wait on an animation; no painted poses in battle; never weaken art-factory/PIPELINE_LOCK.json or the lock files; no API key on any page; images only in the Art Library; no step may make a video or spend money without Tom's tap, and a session never runs a paid generation; phone first, at 466 x 657, 678 x 445, 951 x 648 and 669 x 869; purge what the phase replaces and grep for zero references. Look at every picture your tests write before you push. Run python3 tools/smoke.py. Add a short Built notes block for this phase under section g of claude/movebench-plan.md (what was built, what differs from the plan and why, what the next phase must know), update docs/BATTLE_GUIDE.md, write the docs/CHANGES.md heading and run bump_tags. Build name movebench12. This phase hands Tom nothing to judge: test every fact yourself and put the pictures in docs/CHANGES.md. The next card, c-movebench-13, starts when this build ships. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Added by c-movebench-design: phase 12 of claude/movebench-plan.md section g."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Unblocked: Move Workbench 11: lasting objects, answers, set pieces is done."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Built by claude: the spec's body.clip, motion, pair, trim and until are what the game plays; anim, wind and B3_BODY_CLIPS are deleted; use_take and wanbake write the spec; the Trim control is in the Workbench. Golden test matched value for value (219, 0 differ)."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Shipped as movebench12: which video an animation plays is in its settings file, and the Workbench can trim a video's first and last picture"
-    }
-   ],
-   "done": "2026-11-27"
-  },
-  {
-   "id": "c-movebench-13",
-   "tag": "movebench13",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "title": "Move Workbench 13: start picture, held and worn",
-   "next": "Shipped as movebench13: Start picture row (Holds one thing, Wears, standard or own picture), the Library entry start-<who>-<move> made from the Hero with only the hands edited, startPic on a video row, the seven two-held-prop lines gone. Nothing paid ran. Next: Move Workbench 14 starts by itself.",
-   "blocks": [
-    "c-movebench-14"
-   ],
-   "after": "nothing for Tom: c-movebench-14",
-   "created": "2026-11-26",
-   "changed": "2026-11-27",
-   "auto": true,
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukEMoNYqpzg4HGAzdZf",
-    "opening": "not started"
-   },
-   "prompt": {
-    "what": "Each move can have its own start picture: you say the one thing that is held and what is worn, make the picture in the Art Library, and Make this video uses it.",
-    "before": [
-     "Nothing to do first. It starts by itself when Move Workbench 12 ships; if it does not, open a NEW conversation, choose Claude Sonnet 5.5, set effort to medium, and paste the prompt."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: the next phase of a written plan, tests catch mistakes; none of the three Fable conditions holds)",
-    "effort": "medium (the steps, files and tests are written in claude/movebench-plan.md)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/movebench-plan.md (the whole of sections b to f once, then the row of this phase in section g and the Built notes of the phases before it), and look at the pictures in claude/movebench-mock/ (README.md lists them; the .html files beside it hold every drawn size and colour). Read cards c-movebench-13 and t-movebench-plan in data/board.json: Tom's answer and note on t-movebench-plan come first, and a change he typed that touches this phase is applied to the plan and the mock before you build. Your first push is the commit board: start c-movebench-13. Phase 13 (b.2 start, e.2 last paragraph, risk 5). Holds (one thing) and Wears on the Body video section, with the line that a video can hold one thing only. The Art Library entry start- plus who and move under Characters > Battle start pictures, made from the Hero picture with only the hand band edited: read scripts/benchmark_run.py (lock_hero_pixels) and CLAUDE.md Direct-Hero start frames first, reuse that code, change no lock file, and scripts/verify_lock.py must pass untouched. A video row may carry its own start picture: tools/guidegen/store.py gains that one allowed field and the worker uses it. Remove the seven two-held-prop lines from the To do screen and rewrite card t-guidecross-decide to the four decisions that are left. Tests: tools/guidegen/store_test.py, worker_test.py, tools/movebench/spec_test.py (one held prop), tools/movebench/page_test.py. If the Library cannot run the hand-band edit, stop and say so on the card. Rules that hold for every phase: the preview and the game run the same engine files, never a second implementation; a move with no spec plays the defaults and the battle rules never wait on an animation; no painted poses in battle; never weaken art-factory/PIPELINE_LOCK.json or the lock files; no API key on any page; images only in the Art Library; no step may make a video or spend money without Tom's tap, and a session never runs a paid generation; phone first, at 466 x 657, 678 x 445, 951 x 648 and 669 x 869; purge what the phase replaces and grep for zero references. Look at every picture your tests write before you push. Run python3 tools/smoke.py. Add a short Built notes block for this phase under section g of claude/movebench-plan.md (what was built, what differs from the plan and why, what the next phase must know), update docs/BATTLE_GUIDE.md, write the docs/CHANGES.md heading and run bump_tags. Build name movebench13. This phase hands Tom nothing to judge: test every fact yourself and put the pictures in docs/CHANGES.md. The next card, c-movebench-14, starts when this build ships. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Added by c-movebench-design: phase 13 of claude/movebench-plan.md section g."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Unblocked: Move Workbench 12: the spec names the video is done."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "movebench13 built: Start picture row on the Workbench, 8 two-prop moves seeded (one held, rest worn), Art Library entry start-<who>-<move> via ownstart.py with lock_hero_pixels and Gate 1 unchanged, startPic on video rows, t-guidecross-decide rewritten to four. Tests passed: start_test, ownstart_test, spec_test, apply_test, store_test, worker_test, page_test, golden_test. Not run: any paid generation; a real model's hand edit (a drawn stand-in was used). Pre-existing failures left: tools/battle_guide_test.py (manifest_crosswalk has no MANIFESTS) and tools/board_test.py (#bcopy timeout), both fail on HEAD without this change."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Shipped as movebench13: each move can say what it holds (one thing) and what it wears, and have its own start picture made from the Hero with only the hands edited"
-    }
-   ],
-   "done": "2026-11-27"
-  },
-  {
-   "id": "c-movebench-14",
-   "tag": "movebench14",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "title": "Move Workbench 14: monster attacks get effects and stage",
-   "next": "Built and tested by machine (movebench14). Nothing for Tom. Next card: c-movebench-15.",
-   "blocks": [
-    "c-movebench-15"
-   ],
-   "after": "nothing for Tom: c-movebench-15",
-   "created": "2026-11-26",
-   "changed": "2026-11-27",
-   "auto": true,
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFhHBWjuLeCZDLcBjK",
-    "opening": "\"Read CLAUDE.md, claude/handoff-rules.md and claude/movebench-plan.md, then build Move Workbench 14\""
-   },
-   "prompt": {
-    "what": "Monster attacks can have effects, stage steps, a freeze on the hit and a shake, set on the same page as family moves.",
-    "before": [
-     "Nothing to do first. It starts by itself when Move Workbench 13 ships; if it does not, open a NEW conversation, choose Claude Sonnet 5.5, set effort to medium, and paste the prompt."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: the next phase of a written plan, tests catch mistakes; none of the three Fable conditions holds)",
-    "effort": "medium (the steps, files and tests are written in claude/movebench-plan.md)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/movebench-plan.md (the whole of sections b to f once, then the row of this phase in section g and the Built notes of the phases before it), and look at the pictures in claude/movebench-mock/ (README.md lists them; the .html files beside it hold every drawn size and colour). Read cards c-movebench-14 and t-movebench-plan in data/board.json: Tom's answer and note on t-movebench-plan come first, and a change he typed that touches this phase is applied to the plan and the mock before you build. Your first push is the commit board: start c-movebench-14. Phase 14 (a.6, the monster attack row). Remove the rule that a foe's move draws nothing (b3vMeta in engine/b3-vfx.js, b3gRowFor in engine/b3-stage.js): a monster attack with a spec arms its effects and hit stop at its hit and plays its stage steps, with targets and anchors mirrored for a mover that stands on the left. The page shows Timing, Stage, Effects and Sound for attacks. A new golden for attacks that have a spec; tools/b3_vfx_test.py, tools/b3_hitstop_test.py, tools/b3_test.py new1 to new5. An attack with no spec must play exactly as before. Rules that hold for every phase: the preview and the game run the same engine files, never a second implementation; a move with no spec plays the defaults and the battle rules never wait on an animation; no painted poses in battle; never weaken art-factory/PIPELINE_LOCK.json or the lock files; no API key on any page; images only in the Art Library; no step may make a video or spend money without Tom's tap, and a session never runs a paid generation; phone first, at 466 x 657, 678 x 445, 951 x 648 and 669 x 869; purge what the phase replaces and grep for zero references. Look at every picture your tests write before you push. Run python3 tools/smoke.py. Add a short Built notes block for this phase under section g of claude/movebench-plan.md (what was built, what differs from the plan and why, what the next phase must know), update docs/BATTLE_GUIDE.md, write the docs/CHANGES.md heading and run bump_tags. Build name movebench14. This phase hands Tom nothing to judge: test every fact yourself and put the pictures in docs/CHANGES.md. The next card, c-movebench-15, starts when this build ships. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Added by c-movebench-design: phase 14 of claude/movebench-plan.md section g."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Unblocked: Move Workbench 13: start picture, held and worn is done."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Session started on this card (Sonnet 5.5, medium)."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Built movebench14: a monster attack with settings plays effects, freeze, shake and stage steps (mirrored); the Workbench page sets them. Golden unchanged (219, 0 differ); new golden_acts.json; page test at four phone layouts passed. Nothing for Tom to judge. Next: c-movebench-15."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Shipped as movebench14: monster attacks can have effects, stage steps, a freeze and a shake, set on the Workbench page like a family move"
-    }
-   ],
-   "done": "2026-11-27"
-  },
-  {
-   "id": "c-movebench-15",
-   "tag": "movebench15",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "title": "Move Workbench 15: Family Ruckus",
-   "next": "Built: Double Team and Full Family Ruckus are listed under Family Ruckus and have Timing, Stage, Effects and Sound on the Workbench page; they play on the spend beat before the two members' moves. Ships as movebench15. Nothing for Tom to judge.",
-   "blocks": [
-    "c-movebench-16"
-   ],
-   "after": "nothing for Tom: c-movebench-16",
-   "created": "2026-11-26",
-   "changed": "2026-11-27",
-   "auto": true,
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFUh8sJasfXzMouUXk",
-    "opening": "not started"
-   },
-   "prompt": {
-    "what": "Double Team and Full Family Ruckus get their own two rows in the list, with stage steps, effects and sound played at the moment the two members link up.",
-    "before": [
-     "Nothing to do first. It starts by itself when Move Workbench 14 ships; if it does not, open a NEW conversation, choose Claude Sonnet 5.5, set effort to medium, and paste the prompt."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: the next phase of a written plan, tests catch mistakes; none of the three Fable conditions holds)",
-    "effort": "medium (the steps, files and tests are written in claude/movebench-plan.md)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/movebench-plan.md (the whole of sections b to f once, then the row of this phase in section g and the Built notes of the phases before it), and look at the pictures in claude/movebench-mock/ (README.md lists them; the .html files beside it hold every drawn size and colour). Read cards c-movebench-15 and t-movebench-plan in data/board.json: Tom's answer and note on t-movebench-plan come first, and a change he typed that touches this phase is applied to the plan and the mock before you build. Your first push is the commit board: start c-movebench-15. Phase 15 (a.6, the Family Ruckus row). Two animations, ruckus:double and ruckus:full (files data/moves/ruckus-double.json and ruckus-full.json), listed under Family Ruckus in the Animations tab; their stage, effects and sound play on the ruckusSpend beat in engine/b3-play.js, before the two members' own moves; migrate the library set piece setpiece_gym_bleachers_and_ruckus_crest with its modes (ruckus_50_link, ruckus_100_crest) as their first effect. The preview plays the spend with two members. tools/movebench/preview_test.py plays both; tools/b3_test.py. Rules that hold for every phase: the preview and the game run the same engine files, never a second implementation; a move with no spec plays the defaults and the battle rules never wait on an animation; no painted poses in battle; never weaken art-factory/PIPELINE_LOCK.json or the lock files; no API key on any page; images only in the Art Library; no step may make a video or spend money without Tom's tap, and a session never runs a paid generation; phone first, at 466 x 657, 678 x 445, 951 x 648 and 669 x 869; purge what the phase replaces and grep for zero references. Look at every picture your tests write before you push. Run python3 tools/smoke.py. Add a short Built notes block for this phase under section g of claude/movebench-plan.md (what was built, what differs from the plan and why, what the next phase must know), update docs/BATTLE_GUIDE.md, write the docs/CHANGES.md heading and run bump_tags. Build name movebench15. This phase hands Tom nothing to judge: test every fact yourself and put the pictures in docs/CHANGES.md. The next card, c-movebench-16, starts when this build ships. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Added by c-movebench-design: phase 15 of claude/movebench-plan.md section g."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Unblocked: Move Workbench 14: monster attacks get effects and stage is done."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Built movebench15: ruckus:double and ruckus:full (spec files, Guide rows, engine link on the spend beat, preview with two members). Golden unchanged (219, 0 differ); ruckus_test, acts, spec, page, preview, apply, b3_test pass. stage_test and objects_test fail the same lines before this build (a 'start' key in the expected diff); not touched. Nothing for Tom to judge. Next: c-movebench-16."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Shipped as movebench15: the two Family Ruckus spends (Double Team, Full Family Ruckus) can have effects, stage steps, a freeze and a shake, set on the Workbench page"
     }
    ],
    "done": "2026-11-27"
@@ -8341,29 +7853,6 @@
    ]
   },
   {
-   "id": "b-board-nightwin",
-   "tag": "board-nightwin",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-27",
-   "theme": "Game Shell",
-   "title": "the night shift starts queued cards until 6 am and writes Last night at 7 am",
-   "next": "Done: the night shift starts queued cards until 6 am and writes Last night at 7 am",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukDjjTT12gnCoXtVe6r",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-27",
-     "t": "Shipped as board-nightwin. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-27",
-   "changed": "2026-11-27"
-  },
-  {
    "id": "c-questbanner",
    "tag": "questbanner1",
    "lane": "claude",
@@ -8459,263 +7948,6 @@
      "t": "Made by c-movebench-11 (movebench11): lasting things, when it answers and the set piece."
     }
    ]
-  },
-  {
-   "id": "c-b3story",
-   "tag": "b3story",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle System",
-   "title": "Battle screen: storybook look proposal, every case drawn",
-   "next": "Proposal built: battle-story.html (ADMIN > Battle system > Battle screen: storybook proposal), plan claude/b3story-plan.md. Hands you the card Battle screen: pick what to do with the storybook proposal.",
-   "blocks": [],
-   "created": "2026-11-27",
-   "changed": "2026-11-27",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukCgK3r6u7c5CU21MGw",
-    "opening": "\"Read CLAUDE.md, claude/handoff-rules.md, claude/battleux-plan.md, claude/b3look-plan.md and claude/battleux-mock2/assessment.md\""
-   },
-   "prompt": {
-    "what": "Turns your storybook mockup into a tappable proposal of the battle screen at the four real screen sizes, with every case the mockup left out. The moves stay beside the character whose turn it is and the controls stay over the scene, as you asked. Then hands you one card to approve it.",
-    "before": [
-     "Try the prototype and answer the card Try the battle screen prototype on the Duo (All good, or Something is wrong with your notes)."
-    ],
-    "model": "Claude Opus 5.5 (row D: a look you judge by taste, and a miss costs you review time; none of the three Fable conditions holds)",
-    "effort": "high (a whole screen with 15 cases at four screen sizes has to be worked out; the assessment lists what to solve, not how)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/battleux-plan.md, claude/b3look-plan.md and claude/battleux-mock2/assessment.md, and look at Tom's picture claude/battleux-mock2/tom-mockup-2026-11-27.jpg (his mockup of a storybook look for the battle screen) and the same picture at the Duo's width beside it. Read card c-b3story in data/board.json; a note of Tom's on it comes first. Tom tried a lightweight prototype first (claude/battleux-mock2/proto-plan.md, page battle-proto.html): read his notes and answer on card t-b3proto-try and on any fix card of it before anything else, and treat what he said there as overruling section 7 where they differ. Your first push is the commit board: start c-b3story. This is a proposal, not a build of the game's battle screen. Tom's two fixed points come first (11-27 17:03, the assessment's section 6): the moves appear beside the family member whose turn it is, as a dynamic bar in the manner of Clair Obscur: Expedition 33, and most of the screen's controls lie over the scene, so the scene keeps the whole screen and nothing pushes it up, down or to the side. Do not move the moves back into a side strip or a band under the scene. Solve the problems that come with an overlay inside those two points: where the bar sits when the acting member stands in a different spot or near an edge, what it covers with five monsters on the field, whether it hides while a move plays, how it reads on any background, and what an upright phone does. Section 7 of the assessment holds a proposed solution for each of these and for the findings that still stand; Tom has read them. Start from them, draw them, and change one only where the drawing shows it fails, saying so in the plan. The upright phone is the lowest priority and is drawn last. Then keep the six ideas of the assessment's section 1 (the painted storybook look, the result of the move shown on the aimed monster, a plate per monster, the wide Combo bar with both marks, the party row along the bottom, the Basic set apart) and solve every row of its sections 2, 3 and 4. Keep the rules Tom approved on 11-21 and 11-22 unless the plan argues a change in one line: one list of moves with nothing hidden behind a tab, the first tap shows and the second tap uses, a tap on a monster aims, every picture has its word next to it, every fact shown once, the Details switch hides details everywhere, no text under 12.5 px on a phone, tap targets of 44 px. No rule, number or engine file of the battle changes. Build it the way the first redesign was proposed (claude/battleux-plan.md, source claude/battleux-mock/src/): a tappable mock in which the bar moves to whoever is up (show at least Grace, Tom and Deedee taking a turn), source in claude/battleux-mock2/src/, published as one page on the site with a button under ADMIN, using real move names and lines from data/b3-kit-*.js and the real scene pictures. It must open at the real screens, the Duo unfolded held sideways (951 x 648) first, then desktop, the Duo folded upright and sideways, the iPhone upright (393 x 852) and sideways (852 x 393), and it must be able to show each of these states: one monster and five monsters (3 in Front, 2 in Back); a move aimed at one monster, at every monster, at one family member, at the whole family, at the floor; a monster winding up with a family member marked; a monster with statuses and a Flustered one; the Combo bar at 65% with Double Team offered and at 100% with Family Ruckus; a family member knocked out with Pick-Me-Up; a free Skill list; a move playing with the battle text; the end of the fight with Continue; Details on and off; Rose Mode; a party of three with Nara. The frames are CSS first. List in the plan every painted piece that would have to come from the Art Library (never an outside image tool) and do not make one. The storybook look is for the battle screen only; the menu keeps its look, and the plan says in one table what the menu would need if Tom wants it to follow. Check contrast on a night and an indoor background as well as the pond. Look at a screenshot of every state at every size before pushing, and add a layout check like tools/b3_layout_test.py for the mock (fails when the highlighted move is off the screen, a name is cut, text is under 12.5 px on a phone or a tap target is under 44 px). Write claude/b3story-plan.md: what the screen is, a table of every call you made that Tom can overrule, the purge rule for the mock page, and the build cards with model and effort chosen by the logic in claude/handoff-rules.md. The card you ship hands Tom ONE decide card, t-b3story-decide (ask decide, the first choice yours and marked Recommended), created in the same push; it blocks the first build card. Build name b3story. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "history": [
-    {
-     "d": "2026-11-27",
-     "t": "Added by board-b3story. Tom, 11-27 16:02, with a picture of a storybook-style battle screen: \"Assess this mockup of a revision to the battle UI. What edge cases or use cases is it missing? What problems might it have.\" The assessment is claude/battleux-mock2/assessment.md and the picture is saved beside it. Assessing session: https://claude.ai/code/session_01RXeukCdSRAhwGRhiJnAWHZ"
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Tom, 17:03, on the assessment: \"one thing that I really do like is the actions appearing kind of like to the left of the character, and that sort of more of a dynamic bar. It reminds me of Expedition 33. And I like to keep that in some way, shape, or form. I like that most of the UI is overlay and not pushing the screen up or down or to the side\". The prompt now makes these two fixed points; the assessment's layout row 1 is rewritten from a problem to things to solve (section 6). Build board-b3story2."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Tom, 17:51: \"Propose a solution for each one including viewport specific hi for portrait although I would deprioritize this\". Section 7 of claude/battleux-mock2/assessment.md now holds one proposed solution per open point (bar position, five monsters, hiding during a move, backgrounds, sizes on the Duo, the upright phone last) and per standing finding; the prompt starts from them. Build board-b3story3."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Tom, 19:45: \"Can you plan for a super lightweight prototype to see how I like it and why issues I find?\" This card now waits on t-b3proto-try; the prototype (c-b3proto) is built first. Build board-b3proto-plan."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Started at 21:45 from the pasted prompt. Card t-b3proto-try has no note or answer from Tom, so the proposal starts without prototype notes (Tom can paste them in this conversation). Section 7 of claude/battleux-mock2/assessment.md had been removed by the movebench15 push (19:04, a stale copy of the file); restored from board-b3story3 (6b02215)."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Tom (11-27 22:39 and 22:41), after trying the prototype: the look and feel is not final, so most of it cannot be judged (list beside the character, Use button, how it feels, backgrounds, Details, legibility). Not findings: the fold-away speed (the animations are placeholders and fast), and five monsters standing on the battlefield (that is how the game already works; the prototype's small boxes were only a shortcut). The one thing that worked: first tap then Use. Direction: judge the real storybook look, not a plain-CSS prototype. 'I just tested something that doesn't matter because almost every test relies on the look and feel.'"
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Tom (11-27 22:41): 'we're not changing the way party is displayed from the final game right? Why did this prototype change so many things about monster and party layout when it was just supposed to be about the [bar]'. Prompt now says party and monster positions stay as in the game's current battle and the prototype's arrangement is not a proposal."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Built as build b3story: the tappable storybook mock, drawn on the game's own arrangement of the family and the monsters (Tom's 22:52 addition, read before anything was pushed), at the six real screens with every state the card listed (source claude/battleux-mock2/src/, check tools/b3story_test.py passes at every size, every state looked at), and claude/b3story-plan.md (what the screen is, section 7 drawn with what changed, every row of sections 2 to 4, the Details table, the menu table, 13 Art Library pieces listed and none made, contrast, 18 calls, weak spots, build cards). No rule, number or engine file changed. Hands to t-b3story-decide."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Shipped as b3story: the storybook battle screen proposal to tap through: the moves open beside whoever is up, every case drawn at the six real screen sizes"
-    }
-   ],
-   "after": "t-b3story-decide",
-   "done": "2026-11-27"
-  },
-  {
-   "id": "b-board-b3story",
-   "tag": "board-b3story",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-27",
-   "theme": "Battle System",
-   "title": "Tom's storybook mockup of the battle screen was assessed, and a board card holds the proposal that comes next",
-   "next": "Done: Tom's storybook mockup of the battle screen was assessed, and a board card holds the proposal that comes next",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukCdSRAhwGRhiJnAWHZ",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-27",
-     "t": "Shipped as board-b3story. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-27",
-   "changed": "2026-11-27"
-  },
-  {
-   "id": "b-board-b3story2",
-   "tag": "board-b3story2",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-27",
-   "theme": "Battle System",
-   "title": "the battle screen proposal card now keeps the moves beside the acting character and the controls over the scene",
-   "next": "Done: the battle screen proposal card now keeps the moves beside the acting character and the controls over the scene",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukCdSRAhwGRhiJnAWHZ",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-27",
-     "t": "Shipped as board-b3story2. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-27",
-   "changed": "2026-11-27"
-  },
-  {
-   "id": "b-board-b3story3",
-   "tag": "board-b3story3",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-27",
-   "theme": "Battle System",
-   "title": "a proposed solution for each open point of the storybook battle screen is written down for the proposal session",
-   "next": "Done: a proposed solution for each open point of the storybook battle screen is written down for the proposal session",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukCdSRAhwGRhiJnAWHZ",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-27",
-     "t": "Shipped as board-b3story3. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-27",
-   "changed": "2026-11-27"
-  },
-  {
-   "id": "c-b3proto",
-   "tag": "b3proto",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle System",
-   "auto": true,
-   "title": "Battle screen: a lightweight prototype to try",
-   "next": "Builds one page with a fake fight so you can feel the two things you want kept: the list of moves beside the character whose turn it is, and controls that lie over the scene. Plan: claude/battleux-mock2/proto-plan.md. Tap the card and press START (or Copy prompt into a NEW conversation on Claude Sonnet 5.5, effort medium). It then hands you the card Try the battle screen prototype on the Duo.",
-   "blocks": [
-    "t-b3proto-try"
-   ],
-   "after": "t-b3proto-try",
-   "created": "2026-11-27",
-   "changed": "2026-11-27",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukE21G668MNVQvNAKtP",
-    "opening": "not started"
-   },
-   "prompt": {
-    "what": "Builds a one-page fake fight you can tap through on the Duo: the list of moves beside whoever's turn it is, Use, the list folding away, 1 or 5 monsters, three backgrounds, and a Note button. No rules and no change to the game's battle.",
-    "before": [
-     "Nothing to do first. Press START on the card; if it does not start, open a NEW conversation, choose Claude Sonnet 5.5, set effort to medium, and paste the prompt."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: the plan writes every part and the checks; a test catches mistakes; none of the three Fable conditions holds)",
-    "effort": "medium (the steps are known and the piece is one page)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/battleux-mock2/proto-plan.md (the plan you are building, follow it row by row) and section 7 of claude/battleux-mock2/assessment.md, and look at Tom's picture claude/battleux-mock2/tom-mockup-2026-11-27.jpg. Read card c-b3proto in data/board.json; a note of Tom's on it comes first. Your first push is the commit board: start c-b3proto. Build the lightweight prototype exactly as the plan's section 1 says and nothing from its section 2: one page battle-proto.html with a button under ADMIN > Battle system, a fake fight with no battle engine, the list of moves beside the member whose turn it is, first tap opens a row and the gold Use button uses it, the list folds away while the move plays, the Try chip (Monsters 1 or 5, Background pond, night or indoor, Details), and the Note button with Copy my notes. Read move names, Pep prices, flavors and lines from the data/b3-kit files; do not change any battle, rule or engine file. The still pictures are for this page only. Do the plan's section 3 checks yourself before pushing: look at every screenshot at 951 x 648 and 1440 x 900, write tools/b3proto_test.py and make it pass, run tools/admin_hub_test.py and tools/smoke.py. Tom is not asked whether a button exists or a round plays; he is asked only the five questions of section 4. Card t-b3proto-try already exists and is your after: rewrite its next and steps only if what you built differs from them, and add the page's address. Write what you built and any call you made under a Built heading in the plan. Build name b3proto. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "history": [
-    {
-     "d": "2026-11-27",
-     "t": "Added by board-b3proto-plan. Tom, 19:45: \"Can you plan for a super lightweight prototype to see how I like it and why issues I find?\" Plan: claude/battleux-mock2/proto-plan.md. Planning session: https://claude.ai/code/session_01RXeukCdSRAhwGRhiJnAWHZ"
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Built as build b3proto (page battle-proto.html, test tools/b3proto_test.py passes at 951 x 648 and 1440 x 900, screenshots looked at). No note from Tom was on this card. Section 7 of assessment.md is not in the repo (file ends at section 6), so the build follows the plan's section 1 and assessment section 6. The calls made are under Built in claude/battleux-mock2/proto-plan.md. The card closes from the b3proto heading in docs/CHANGES.md; the next card is t-b3proto-try."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Shipped as b3proto: a one-page fake fight to try the battle screen on the Duo: the moves list beside whoever acts, tap a row then Use, 1 or 5 monsters, three backgrounds, a Note button"
-    }
-   ],
-   "done": "2026-11-27"
-  },
-  {
-   "id": "t-b3proto-try",
-   "title": "Try the battle screen prototype on the Duo",
-   "theme": "Battle System",
-   "lane": "tom",
-   "col": "done",
-   "ask": "play",
-   "where": "phone",
-   "next": "Waits on the card Battle screen: a lightweight prototype to try. Then: open ADMIN > Battle system > Battle screen prototype (the page is https://trivituso81.github.io/adventures-of-tom/battle-proto.html) on the Duo held sideways, play two rounds, try 5 monsters and the night and indoor backgrounds under the Try button at the top right, tap Note for anything that bothers you, then Copy my notes. Press All good (the full proposal, card Battle screen: storybook look proposal, every case drawn, can then start), or Something is wrong and paste your notes (a fix of the prototype starts by itself).",
-   "steps": [
-    "Open ADMIN > Battle system > Battle screen prototype (https://trivituso81.github.io/adventures-of-tom/battle-proto.html) on the Duo, unfolded and held sideways.",
-    "Play two rounds: tap a move, then its gold Use button. Watch the list move from Grace to Tom to Deedee to Rose.",
-    "Tap the Try button at the top right: switch Monsters to 5, then Background to night and to indoor.",
-    "Judge five things: (1) does the list beside the character feel right as it moves; (2) is anything you want to see covered; (3) can you read and tap it comfortably; (4) is first tap, then Use, clear; (5) when the list folds away during a move, do you lose your place.",
-    "Each time something bothers you, tap Note and type it. At the end tap Copy my notes.",
-    "Press All good, or Something is wrong and paste your notes."
-   ],
-   "blocks": [
-    "c-b3story"
-   ],
-   "first": "Waits on the card Battle screen: a lightweight prototype to try.",
-   "created": "2026-11-27",
-   "changed": "2026-11-27",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukE21G668MNVQvNAKtP",
-    "opening": "\"Assess this mockup of a revision to the battle UI.\""
-   },
-   "history": [
-    {
-     "d": "2026-11-27",
-     "t": "Added by board-b3proto-plan with card c-b3proto. Tom, 19:45: \"Can you plan for a super lightweight prototype to see how I like it and why issues I find?\""
-    },
-    {
-     "d": "2026-11-27",
-     "t": "b3proto built: the page address added to next and step 1; the Try chip is a button labeled Try at the top right (beside Note and Exit)."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Unblocked: Battle screen: a lightweight prototype to try is done."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Retired by b3story: the full proposal (battle-story.html) shipped before any note or answer was on this card, and it covers everything the prototype did and more. If you have prototype notes, put them in the note of the card Battle screen: pick what to do with the storybook proposal (t-b3story-decide)."
-    }
-   ],
-   "done": "2026-11-27",
-   "retired": true
-  },
-  {
-   "id": "b-board-b3proto-plan",
-   "tag": "board-b3proto-plan",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-27",
-   "theme": "Battle System",
-   "title": "a plan and two cards for a lightweight battle screen prototype Tom can try before the full proposal",
-   "next": "Done: a plan and two cards for a lightweight battle screen prototype Tom can try before the full proposal",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukCdSRAhwGRhiJnAWHZ",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-27",
-     "t": "Shipped as board-b3proto-plan. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-27",
-   "changed": "2026-11-27"
   },
   {
    "id": "t-movebench-16-try",
@@ -8818,75 +8050,6 @@
    ]
   },
   {
-   "id": "b-board-b3proto-fb",
-   "tag": "board-b3proto-fb",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-27",
-   "theme": "Battle System",
-   "title": "Tom's answers after trying the battle screen prototype are written on the prototype card and on the proposal card",
-   "next": "Done: Tom's answers after trying the battle screen prototype are written on the prototype card and on the proposal card",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukE21G668MNVQvNAKtP",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-27",
-     "t": "Shipped as board-b3proto-fb. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-27",
-   "changed": "2026-11-27"
-  },
-  {
-   "id": "b-board-b3proto-fb2",
-   "tag": "board-b3proto-fb2",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-27",
-   "theme": "Game Shell",
-   "title": "the note on Tom's prototype answers is corrected: only \"the look and feel is not final\" stands",
-   "next": "Done: the note on Tom's prototype answers is corrected: only \"the look and feel is not final\" stands",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukE21G668MNVQvNAKtP",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-27",
-     "t": "Shipped as board-b3proto-fb2. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-27",
-   "changed": "2026-11-27"
-  },
-  {
-   "id": "b-board-b3proto-fb3",
-   "tag": "board-b3proto-fb3",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-27",
-   "theme": "Game Shell",
-   "title": "the proposal card now says the party and monsters stay where the game puts them",
-   "next": "Done: the proposal card now says the party and monsters stay where the game puts them",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukE21G668MNVQvNAKtP",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-27",
-     "t": "Shipped as board-b3proto-fb3. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-27",
-   "changed": "2026-11-27"
-  },
-  {
    "id": "c-wideframe",
    "tag": "wideframe1",
    "lane": "claude",
@@ -8953,29 +8116,6 @@
    ]
   },
   {
-   "id": "b-board-wideframe",
-   "tag": "board-wideframe",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-27",
-   "theme": "Game Shell",
-   "title": "one card for a wider video frame on moves with a reaching arm",
-   "next": "Done: one card for a wider video frame on moves with a reaching arm",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukF5T9H671xWNXfKgbv",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-27",
-     "t": "Shipped as board-wideframe. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-27",
-   "changed": "2026-11-27"
-  },
-  {
    "id": "c-stageapproach",
    "tag": "stageapproach1",
    "lane": "claude",
@@ -9020,67 +8160,6 @@
     "opening": "not started"
    },
    "done": "2026-11-28"
-  },
-  {
-   "id": "b-board-stageapproach",
-   "tag": "board-stageapproach",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-27",
-   "theme": "Game Shell",
-   "title": "one card to make Runs to the monster work on moves with stage steps",
-   "next": "Done: one card to make Runs to the monster work on moves with stage steps",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukF5T9H671xWNXfKgbv",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-27",
-     "t": "Shipped as board-stageapproach. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-27",
-   "changed": "2026-11-27"
-  },
-  {
-   "id": "t-b3story-decide",
-   "title": "Battle screen: pick what to do with the storybook proposal",
-   "theme": "Battle System",
-   "lane": "tom",
-   "col": "done",
-   "ask": "decide",
-   "next": "Retired: the storybook proposal is being rebuilt to match your mockup exactly. Nothing to do here; a new decide card follows that rebuild.",
-   "choices": [
-    "Build it as shown (Recommended)",
-    "Build it, and make the menu follow the storybook look",
-    "Change something first (say what in the note)"
-   ],
-   "leads": [
-    "The next session builds this screen into the new battle with CSS frames; the menu keeps its look.",
-    "The same build, then one more card restyles the menu to match (plan section 5).",
-    "Nothing is built yet: a session on Opus changes the proposal from your note, and this card comes back to you."
-   ],
-   "blocks": [],
-   "created": "2026-11-27",
-   "changed": "2026-11-27",
-   "chat": {
-    "url": "",
-    "opening": "\"Read CLAUDE.md, claude/handoff-rules.md, claude/battleux-plan.md\""
-   },
-   "history": [
-    {
-     "d": "2026-11-27",
-     "t": "Added by b3story with the proposal (claude/b3story-plan.md)."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Retired by b3storyx. Tom, 11-27 23:28, on the mock that build b3story made: \"It looks nothing like the mockup. ... identify a way to mock this exactly as it is in the mockup. You just have to tap the ability a second time after it's focused to execute it.\" The proposal is being rebuilt to match his picture (card Battle screen: mock it exactly as the mockup), so there is nothing to decide or build from the first one."
-    }
-   ],
-   "done": "2026-11-27",
-   "retired": true
   },
   {
    "id": "c-b3story1",
@@ -9594,7 +8673,7 @@
    "id": "c-guidetakes",
    "tag": "guidetakes1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "auto": true,
    "title": "Battle Guide: show every take of an animation",
@@ -9604,9 +8683,9 @@
    ],
    "after": "t-guidetakes-try",
    "created": "2026-11-28",
-   "changed": "2026-11-28",
+   "changed": "2026-11-30",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM",
+    "url": "https://claude.ai/code/cse_01RXeukF3yr62JxwtpKmsHuQ",
     "opening": "not started"
    },
    "prompt": {
@@ -9622,8 +8701,17 @@
     {
      "d": "2026-11-28",
      "t": "New card. Tom (13:10): \"How come you know how many takes there have been and I don't\"."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Started by the night shift."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
-   ]
+   ],
+   "started_at": "2026-11-30T08:07:54+00:00"
   },
   {
    "id": "t-guidetakes-try",
@@ -12563,7 +11651,7 @@
    "id": "c-b3story-fine",
    "tag": "b3storyf",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle screen: fine tune the mock to your new comp (11-29)",
    "next": "Done: the mock now follows your 11-29 comp (the 23:42 version, without the Pet Peeve chip and with Pushed back! as a starburst) at 951 x 648: one wooden list with the BASIC badge and a banner per Vibe, Pep coins, the move's line on a paper note beside the list, the 21 DAMAGE burst, no plate under the monster, the Combo bar bottom left, the cards bottom right. 41 of 43 measured things are within 12 px of the comp; the last two (a long move name on three lines) are on card Battle screen: fine tune the last rows to the 11-29 comp. Hands you the card Battle screen: is the 11-29 mock on the right track?",
@@ -12597,9 +11685,14 @@
     {
      "d": "2026-11-30",
      "t": "Built as b3storyf: Fine tune 2 in claude/b3story-plan.md (43 measured rows, 11 text changes, the rules that could not be matched, 5 calls); 11 pieces cut from the comp by cut_fine.py; 5 pieces of the 11-27 picture purged. tools/b3story_test.py now holds the mock to the comp (12 px) and fails on rows F4 and F7 only, flagged known_fail in tools/night/tests.json until c-b3story-fine1. Side by side: claude/battleux-mock2/compare-fine.jpg. Retired t-b3storyx-decide; c-b3story1 now waits on t-b3storyf-play."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as b3storyf: the storybook battle screen mock fine tuned to Tom's 11-29 comp: one wooden list with Vibe banners, Pep coins, the note beside it, the damage burst, the Combo bar bottom left"
     }
    ],
-   "after": "t-b3storyf-decide"
+   "after": "t-b3storyf-decide",
+   "done": "2026-11-30"
   },
   {
    "id": "t-b3storyf-decide",
@@ -12707,10 +11800,13 @@
    "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
    "title": "Battle screen: fine tune the mock to your new comp (11-29)",
    "first": "2026-11-29T23:30:51-08:00",
-   "last": "2026-11-29T23:30:51-08:00",
-   "tags": [],
+   "last": "2026-11-30T00:07:01-08:00",
+   "tags": [
+    "b3storyf"
+   ],
    "cards": [
-    "c-b3story-fine"
+    "c-b3story-fine",
+    "c-b3story"
    ]
   },
   {
@@ -20244,8 +19340,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "eecb0447191a7084c905507d87d4f424695737c2",
- "synced_at": "2026-11-30T07:31:37+00:00",
+ "synced": "bee77e64a985f441ce998302663e05ce11bb324c",
+ "synced_at": "2026-11-30T08:07:56+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -20383,6 +19479,11 @@
      "id": "c-night-clean",
      "at": "2026-11-30T07:12:53+00:00",
      "kind": "standing"
+    },
+    {
+     "id": "c-guidetakes",
+     "at": "2026-11-30T08:07:54+00:00",
+     "kind": "queued"
     }
    ]
   },
