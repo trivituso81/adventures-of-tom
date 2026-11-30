@@ -12089,6 +12089,39 @@
    "blocks": [],
    "created": "2026-11-29",
    "changed": "2026-11-29"
+  },
+  {
+   "id": "c-animux-plan",
+   "tag": "animux-plan",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Design: edit a clip yourself in the Battle Guide, and a clearer animation screen on the Duo held sideways",
+   "next": "In progress in the chat that opened it: look at the screen at the Duo's size, write the plan and the drawings, hand Tom one decide card.",
+   "blocks": [],
+   "after": "t-animux-decide",
+   "created": "2026-11-29",
+   "changed": "2026-11-29",
+   "chat": {
+    "url": "",
+    "opening": "\"I want to try generating an animation by myself and then give it back to you as a test\""
+   },
+   "prompt": {
+    "what": "Design only: the plan and drawings for a clip editor and a Duo landscape layout of the Move Workbench.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Fable 5.2 (row E3: Tom chose Fable for this chat)",
+    "effort": "medium (design of one screen)",
+    "text": "Read CLAUDE.md and card c-animux-plan in data/board.json, then claude/animux-plan.md. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Tom (19:53): \"Design a feature in the animation area where I can do this all myself. Also refactor the current UI and UX for iPhone Duo landscape as right now it's cluttered and hard to use and navigate and the preview animation is hard to see\""
+    }
+   ]
   }
  ],
  "sessions": [
