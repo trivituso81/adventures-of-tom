@@ -98,7 +98,7 @@ with sync_playwright() as pw:
           return {slot:[slot.left,slot.top,slot.width,slot.height],secs,sec:[sec.left,sec.top],bot:[bot.top,bot.bottom,bot.height],top:[top.top,top.bottom],frame:[fr.left,fr.top,fr.width,fr.height],onTop:!!hit&&hit.id==='benchframe',
             h2:h2&&h2.textContent,back:back&&[back.width,back.height],stat:stat&&stat.textContent,sw:document.documentElement.scrollWidth,iw:innerWidth,ih:innerHeight,wbsw:q('#wb').scrollWidth,wbcw:q('#wb').clientWidth,
             video:!!q('#s-video #cv'),prompt:!!q('#s-video #gprompt'),note:!!q('#ntxt'),stageMsg:!!q('#stage'),gen:!!q('#s-video #gen')}; }""")
-        if L['secs'][:5] != ['s-video', 's-timing', 's-stage', 's-effects', 's-sound']: fail('%s: the sections are %s, not Body video, Timing, Stage, Effects, Sound' % (name, L['secs']))
+        if L['secs'][:6] != ['s-video', 's-edit', 's-timing', 's-stage', 's-effects', 's-sound']: fail('%s: the sections are %s, not Body video, Edit clip, Timing, Stage, Effects, Sound' % (name, L['secs']))   # animux2: Edit clip follows Body video
         if L['h2'] != 'Kettlebell Swing': fail('%s: the top bar names %r' % (name, L['h2']))
         if not L['back'] or L['back'][1] < 36: fail('%s: the Back button is missing or too small (%s)' % (name, L['back']))
         if not L['stat']: fail('%s: no status word in the top bar' % name)
@@ -325,7 +325,7 @@ with sync_playwright() as pw:
     pg = br.new_page(viewport={'width': 951, 'height': 648}); watch(pg)
     pg.goto(BASE + '/battle-guide.html#anims/body:tom:guard'); pg.wait_for_selector('#wb', timeout=90000)
     if pg.locator('#s-timing button[data-wb]').count() != 0: fail('a body state shows timing controls')
-    if [s for s in pg.evaluate("()=>[...document.querySelectorAll('#wbsecs .wbcol > section')].map(s=>s.id)")][:2] != ['s-video', 's-timing']: fail('a body state lost its Body video or Timing section')
+    if [s for s in pg.evaluate("()=>[...document.querySelectorAll('#wbsecs .wbcol > section')].map(s=>s.id)")][:3] != ['s-video', 's-edit', 's-timing']: fail('a body state lost its Body video or Timing section')
     pg.close()
     # movebench14: a monster attack has Timing (the hit, the freeze, the shake), Stage, Effects and Sound, and none of the family-only rows; at every layout
     for name, w, h in [z for z in SIZES[:4] if not os.environ.get('ONLY') or z[0] == os.environ['ONLY']]:
@@ -334,7 +334,7 @@ with sync_playwright() as pw:
         pg.goto(BASE + '/battle-guide.html#anims/act:mudling:mud_pie'); pg.wait_for_selector('#wb', timeout=90000)
         pg.wait_for_timeout(500)
         secs = pg.evaluate("()=>[...document.querySelectorAll('#wbsecs .wbcol > section')].map(s=>s.id)")
-        if secs[:5] != ['s-video', 's-timing', 's-stage', 's-effects', 's-sound']: fail('attack %s: the sections are %s' % (name, secs))
+        if secs[:6] != ['s-video', 's-edit', 's-timing', 's-stage', 's-effects', 's-sound']: fail('attack %s: the sections are %s' % (name, secs))
         rows = pg.evaluate("()=>[...document.querySelectorAll('#s-timing [data-row]')].map(r=>r.dataset.row)")
         if rows != ['hit', 'freeze', 'shake']: fail('attack %s: the Timing rows are %s, not hit, freeze, shake' % (name, rows))
         for bad in ('answer', 'lasting', 'setpiece'):

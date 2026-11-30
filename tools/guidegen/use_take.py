@@ -109,8 +109,13 @@ def _use(req, state, root, G, tag):
     if own:
         base = 'art/raw/clips/own-%s-t%d' % (c['id'], int(req['take'])); rel = base + '.mp4'; k = 2
         while os.path.exists(os.path.join(root, rel)): rel = '%s-%d.mp4' % (base, k); k += 1
-        stamp_for = lambda words: '%s (your upload, take %s; %s)' % (rel, req['take'], words)
-        rev_label = 'your upload, take %s' % req['take']; notes.append('your own video, saved as %s' % rel)
+        if t.get('edit'):   # animux2: an edit says so in the stamp, with what was changed
+            import edit_clip
+            try: ew = edit_clip.words(t['edit'])
+            except Exception: ew = 'your edit of take %s' % t['edit'].get('of')
+            stamp_for = lambda words: '%s (edited by Tom, take %s: %s; %s)' % (rel, req['take'], ew, words)
+        else: stamp_for = lambda words: '%s (your upload, take %s; %s)' % (rel, req['take'], words)
+        rev_label = ('your edit, take %s' if t.get('edit') else 'your upload, take %s') % req['take']; notes.append('your own %s, saved as %s' % ('edit' if t.get('edit') else 'video', rel))
         lib = [e for e in arts['entries'] if (e.get('clip') or {}).get('id') == c['id'] and e.get('status') == 'approved' and e.get('versions')]
         if lib:   # an approved Art Library clip of the same id would be cut again from its own newest file by art-bake (stale_clips): the upload becomes its newest version
             day, at = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d'), int(time.time() * 1000)

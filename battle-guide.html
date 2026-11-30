@@ -239,6 +239,27 @@ a.play.fight{background:var(--surface);border:1px solid var(--accent);color:var(
 .wb-nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
 .wb-nav button{flex:none;min-height:38px;padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px;background:var(--surface);border:1px solid var(--line)}
 .wb-nav button b{color:var(--accent);margin-left:4px}
+/* animux2: Edit clip */
+.ed-pick{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.ed-pick button[aria-pressed=true]{background:var(--gold,#f5c542);color:#111;border-color:transparent}
+.ed-prev{display:flex;gap:10px;align-items:center;margin:4px 0 8px}.ed-prev canvas{background:#ff00ff;border-radius:10px;max-height:150px;width:auto;max-width:42%;image-rendering:auto}
+.ed-prev .ed-info{flex:1;min-width:0;font-size:13px;line-height:1.35}.ed-lab{font-weight:700;display:block;margin-bottom:2px}
+.ed-strip{overflow-x:auto;padding:2px 0 6px;margin:0 0 6px;-webkit-overflow-scrolling:touch}.ed-in{position:relative;height:96px;touch-action:pan-x}
+.ed-in canvas{position:absolute;left:0;top:0;height:50px;display:block}
+.ed-dim{position:absolute;top:0;height:50px;background:rgba(10,12,20,.62);pointer-events:none}
+.ed-hand{position:absolute;top:-2px;width:14px;height:54px;margin-left:-7px;background:#f5c542;border-radius:6px;cursor:ew-resize;touch-action:none;z-index:3}
+.ed-hand:after{content:"";position:absolute;left:5px;top:12px;width:4px;height:30px;border-left:1px solid #5a4500;border-right:1px solid #5a4500}
+.ed-head{position:absolute;top:0;width:2px;height:56px;background:#fff;z-index:2;pointer-events:none;box-shadow:0 0 0 1px #000}
+.ed-hit{position:absolute;top:0;width:0;height:0;z-index:2;pointer-events:none}.ed-hit i{position:absolute;top:0;left:-1px;width:3px;height:50px;background:#ff5a4d}.ed-hit b{position:absolute;top:50px;left:-12px;font-size:10px;color:#ff5a4d}
+.ed-part{position:absolute;top:58px;height:34px;border-radius:7px;background:#2c3550;border:1px solid #4a557a;font-size:11px;line-height:1.15;overflow:hidden;padding:2px 4px;box-sizing:border-box;color:#e8ecf8}
+.ed-part.sel{border-color:#f5c542}.ed-part.del{background:repeating-linear-gradient(135deg,#3a2227 0 6px,#2a171b 6px 12px);color:#e9aab2;text-decoration:line-through}
+.ed-hold{position:absolute;top:58px;height:34px;border-radius:7px;background:repeating-linear-gradient(45deg,#6b5a1c 0 5px,#4a3e12 5px 10px);border:1px solid #9c8630;font-size:10px;padding:2px 3px;box-sizing:border-box;color:#fff3c4;overflow:hidden}
+.ed-btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.ed-btns button.gold{background:var(--gold,#f5c542);color:#111;border-color:transparent}
+.ed-parts{display:grid;gap:6px;margin:8px 0}.ed-row{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:10px}
+.ed-row.sel{border-color:#f5c542}.ed-row.del{opacity:.7}.ed-row input[type=text]{min-width:0;width:100%;box-sizing:border-box}
+.ed-row .sub{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:12px}.ed-row select{max-width:100%}
+.ed-len{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.ed-len div{padding:6px 8px;border:1px solid var(--line);border-radius:10px;font-size:12px}.ed-len b{display:block;font-size:15px}
+.ed-note{font-size:12px;line-height:1.4;margin:3px 0}.ed-msg{margin:8px 0;padding:8px 10px;border-radius:10px;font-size:13px}.ed-msg.good{background:#15301f}.ed-msg.bad{background:#3a1d1d}
+@media(max-width:559px){.ed-prev canvas{max-height:110px}.ed-len b{font-size:14px}}
 .wbs{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
 .wbs>h3.wbh{margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .wbs>h3.wbh .wbcount{font-size:12px;letter-spacing:0;text-transform:none;font-weight:700}
@@ -1093,14 +1114,14 @@ function qPicSrc(who){   // the start picture to show: the file on main, or the 
 // ---- the status line of plan section 5.1, word for word ----
 function qAhead(it){return qItems().filter(x=>x.state==='queued'&&x.lane===it.lane&&(String(x.at)+x.id)<(String(it.at)+it.id)).length;}
 function qLine(it,ctx){   // ctx: sheet (all the buttons), list or act (a decision opens the sheet)
-  const pic=isPic(it),up=it.kind==='upload',own=it.kind==='video'&&it.route==='own',U=it.use||null,an=ANIM_BY[it.anim],price=pic?0.15:own?0:((an&&vidPrice(an,G(an)))||0.5);
+  const pic=isPic(it),up=it.kind==='upload',own=it.kind==='video'&&it.route==='own',ew=own&&!!it.edit,U=it.use||null,an=ANIM_BY[it.anim],price=pic?0.15:own?0:((an&&vidPrice(an,G(an)))||0.5);
   const o={t:'',since:'',cls:'wait',btns:[]},mk=(a,l)=>({a,l});
   if(it.state==='queued'){
     const worker=qItems().some(x=>x.lane===it.lane&&(x.state==='making'||x.state==='checking')),ahead=qAhead(it);
     o.t=Date.now()-tms(it.since)>90000&&!worker?'Queued. GitHub is slow to start. It will start by itself.':ahead?'Queued. '+ahead+' ahead of it.':'Queued. Starts in under a minute.';
     o.btns=[mk('cancel','Cancel (free)')];
-  }else if(it.state==='making'){o.t=up?'Checking your picture. About 30 seconds. ':own?'Checking your video. About 3 minutes. ':pic?'Making the picture. About 1 minute. ':'Making the video. About 2 minutes. ';o.since=it.since;}
-  else if(it.state==='checking'){o.t=up?'Checking your picture. About 30 seconds. ':own?'Checking your video. About 3 minutes. ':pic?'Made. Checking it. About 1 minute. ':'Made. Checking it. About 4 minutes. ';o.since=it.since;}
+  }else if(it.state==='making'){o.t=up?'Checking your picture. About 30 seconds. ':own?(ew?'Checking your edit. About 3 minutes. ':'Checking your video. About 3 minutes. '):pic?'Making the picture. About 1 minute. ':'Making the video. About 2 minutes. ';o.since=it.since;}
+  else if(it.state==='checking'){o.t=up?'Checking your picture. About 30 seconds. ':own?(ew?'Checking your edit. About 3 minutes. ':'Checking your video. About 3 minutes. '):pic?'Made. Checking it. About 1 minute. ':'Made. Checking it. About 4 minutes. ';o.since=it.since;}
   else if(it.state==='cancelled'){o.t='Cancelled. Nothing was spent.';}
   else if(it.state==='failed'){
     o.cls='bad';o.t='Failed: '+[it.why,it.do].filter(Boolean).join(' ');const d=String(it.do||'');
@@ -1117,16 +1138,17 @@ function qLine(it,ctx){   // ctx: sheet (all the buttons), list or act (a decisi
     }else if(qUseNow(it)){o.t='Putting it in the game. About 4 minutes. ';o.since=U.since||U.at;}
     else if(U&&U.state==='live'){o.cls='good';o.t='In the game (build '+(U.build||'')+'). Close and reopen the game to see it.';}
     else if(U&&U.state==='failed'){o.cls='bad';o.t='Not in the game: '+(U.why||'')+' Tap Use this one again.';o.btns=[mk('use','Use this one')];}
-    else if(own){o.cls='good';o.t='Your video is checked and cut. Watch it here.';o.btns=[mk('use','Use this one'),mk('vupload','Upload a different one'),mk('left','Keep the old one')];}
+    else if(own){o.cls='good';o.t=ew?'Your edit is checked and cut. Watch it here.':'Your video is checked and cut. Watch it here.';o.btns=[mk('use','Use this one'),mk('vupload','Upload a different one'),mk('left','Keep the old one')];}
     else{o.cls='good';o.t='Ready. Watch it here.';o.btns=[mk('use','Use this one'),mk('again','Make another ('+money(price)+')'),mk('left','Keep the old one')];}
   }
   // guideclear1: the second line says when it was asked for or made and what it cost, so a wait is never mistaken for nothing happening and an old take never for a new one
   const asked=whenWords(it.at),tk=!pic&&(((it.result||{}).n)||it.take)?'Take '+(((it.result||{}).n)||it.take):'';
   if(it.state==='queued')o.when=asked?'Asked '+asked+'. Nothing is charged until it starts.':'';
-  else if(it.state==='making'||it.state==='checking')o.when=up?'':own?[tk?tk+'.':'','Your upload. Free.'].filter(Boolean).join(' '):[tk?tk+'.':'',asked?'Asked '+asked+'.':'',money(it.cost||price)+', charged once.',pic?'':'Usually ready 6 to 8 minutes after the tap. Nothing more to tap.'].filter(Boolean).join(' ');
+  else if(it.state==='making'||it.state==='checking')o.when=up?'':own?[tk?tk+'.':'',ew?'Your edit. Free.':'Your upload. Free.'].filter(Boolean).join(' '):[tk?tk+'.':'',asked?'Asked '+asked+'.':'',money(it.cost||price)+', charged once.',pic?'':'Usually ready 6 to 8 minutes after the tap. Nothing more to tap.'].filter(Boolean).join(' ');
   else if(it.state==='failed')o.when=asked?'Asked '+asked+'.':'';
-  else if(it.state==='done'&&madeWords(it.since))o.when=up?'Checked '+madeWords(it.since)+'.':own?(tk?tk+', your upload, checked ':'Checked ')+madeWords(it.since)+'. Free.':(tk?tk+', made ':'Made ')+madeWords(it.since)+'.'+(pic||!it.cost?'':' '+money(it.cost)+'.');
+  else if(it.state==='done'&&madeWords(it.since))o.when=up?'Checked '+madeWords(it.since)+'.':own?(tk?tk+(ew?', your edit, checked ':', your upload, checked '):'Checked ')+madeWords(it.since)+'. Free.':(tk?tk+', made ':'Made ')+madeWords(it.since)+'.'+(pic||!it.cost?'':' '+money(it.cost)+'.');
   if(ctx!=='sheet'&&o.btns.some(b=>b.a==='use'))o.btns=[mk('open','Open it')];
+  if(ctx==='sheet'&&it.state==='done'&&!pic&&it.result&&it.result.js&&!qUseNow(it))o.btns.push(mk('edit','Edit this clip'));   // animux2
   if(ctx==='act')o.btns=o.btns.filter(b=>b.a!=='upload'&&b.a!=='goback');
   if(ctx!=='sheet')o.btns=o.btns.filter(b=>b.a!=='vupload');   // picking a video and its confirm are on the animation's own page   // picking a file and its confirm are on the person's screen
   return o;
@@ -1467,10 +1489,11 @@ function qAct(t){
   else if(a==='retry'){if(it.kind==='video'&&it.route==='own')qVupRetry(it,key);else if(it.kind==='video')qMakeVideo(ANIM_BY[it.anim],it,key);else if(it.kind==='upload')qUpRetry(it,key);else qMakePicture(it.who,it,key);}
   else if(a==='use')askUse(it,t);
   else if(a==='left')keepOld();
+  else if(a==='edit')edFromRow(it);
   else if(a==='open'){if($('sheet').dataset.mode==='act')closeSheet();if(isPic(it))go('anims',it.who);else openPlayer(it.anim);}
 }
 // ---- the take that belongs to the animation's newest row plays in its sheet as soon as the row is done ----
-const qTake=it=>{const r=it.result||{};return {own:it.route==='own',n:r.n||it.take,js:r.js||'',img:r.img||'',frames:r.frames||0,kb:r.kb||0,words:r.words||'',gate:r.gate||null,cost:it.cost||0,note:it.note||'',prompt:it.prompt||'',status:'new',row:it.id,at:it.at||'',made:it.since||''};};
+const qTake=it=>{const r=it.result||{};return {own:it.route==='own',edit:it.edit||null,n:r.n||it.take,js:r.js||'',img:r.img||'',frames:r.frames||0,kb:r.kb||0,words:r.words||'',gate:r.gate||null,cost:it.cost||0,note:it.note||'',prompt:it.prompt||'',status:'new',row:it.id,at:it.at||'',made:it.since||''};};
 function qTakeSync(a){
   const el=$('gtake');if(!el)return;
   const rows=qVid(a.id).filter(i=>!goneCancel(i)),lr=rows[rows.length-1],A=takesOf(a);let key='',t=null,n=0;
@@ -1779,10 +1802,10 @@ async function showTake(a,t){
   if(t.status==='still'){el.innerHTML='<div class="take" id="gtakecard"><h3>Take '+t.n+' hardly moves</h3><p>'+esc(t.why)+' It cost '+money(t.cost)+'. Change the prompt (write what to add above, then Update the prompt) and try again.</p></div>';return;}
   const hold=t.gate&&t.gate.hold;
   const tw=takeWhen(t);   // guideclear1: which take this is and when, over the picture
-  let h='<div class="take" id="gtakecard"><h3>Take '+t.n+' ('+(t.own||t.route==='own'?'your upload, free':money(t.cost))+')</h3>'+(tw?'<p class="twhen" id="gtwhen">'+esc(tw)+'</p>':'')+'<div class="cmp"><div><div class="lab">'+(a.clip?'Now in the game':'Now: standard motion')+'</div><div class="box"><canvas id="cvc" width="2" height="2"></canvas></div></div><div><div class="lab" id="gnewlab">New take '+t.n+'</div><div class="box" id="gnewbox"><canvas id="cvn" width="2" height="2"></canvas><div class="tload" id="gtload">Loading take '+t.n+'...</div></div></div></div>'
+  let h='<div class="take" id="gtakecard"><h3>Take '+t.n+' ('+(t.edit?'your edit of take '+t.edit.of+', free':t.own||t.route==='own'?'your upload, free':money(t.cost))+')</h3>'+(tw?'<p class="twhen" id="gtwhen">'+esc(tw)+'</p>':'')+'<div class="cmp"><div><div class="lab">'+(a.clip?'Now in the game':'Now: standard motion')+'</div><div class="box"><canvas id="cvc" width="2" height="2"></canvas></div></div><div><div class="lab" id="gnewlab">New take '+t.n+'</div><div class="box" id="gnewbox"><canvas id="cvn" width="2" height="2"></canvas><div class="tload" id="gtload">Loading take '+t.n+'...</div></div></div></div>'
     +'<p class="gate'+(hold?' hold':'')+'" id="ggate">'+esc((t.gate&&t.gate.words)||'The clip gate did not run on this take.')+'</p>'
     +'<p class="hint">'+t.frames+' pictures, '+t.kb+' KB, cut as '+esc(t.words)+'. This is exactly how the game would play it.'+(t.note?' Made with your note: '+esc(t.note):'')+'</p>'
-    +(t.row?'':'<div class="row3"><button type="button" class="gold" id="guse">Use this one</button><button type="button" id="gtry">Try again with a note</button><button type="button" id="gold">Keep the old one</button></div>')+'<div id="guseconf"></div></div>';
+    +(t.row?'':'<div class="row3"><button type="button" class="gold" id="guse">Use this one</button><button type="button" id="gtry">Try again with a note</button><button type="button" id="gedclip">Edit this clip</button><button type="button" id="gold">Keep the old one</button></div>')+'<div id="guseconf"></div></div>';
   el.innerHTML=h;const items=[];
   // guideclear1: the box says it is loading (a take is two big files read from GitHub), and a take that did not load can be loaded again for free; it is never a reason to make another
   const slow=setTimeout(()=>{const l=$('gtload');if(l&&GCUR.t===t)l.textContent='Still loading take '+t.n+'. It is a big file. Give it up to a minute.';},8000);
@@ -2423,10 +2446,11 @@ function wbSpecCounts(a){
 }
 // animux1: the sections are shown one at a time in the panel (the wide layout of movebench16 shows them all). A tab of the rail holds one or more sections; a tab with
 // more than one has a row of small tabs over the panel (Stage: Stage, Set piece. Effects: Effects, Lasts, Answers. Note: Note, Details).
-const WB_GROUP={video:['video'],timing:['timing'],stage:['stage','setpiece'],effects:['effects','lasting','answer'],sound:['sound'],versions:['versions'],note:['note','mani']};
+const WB_GROUP={video:['video'],edit:['edit'],timing:['timing'],stage:['stage','setpiece'],effects:['effects','lasting','answer'],sound:['sound'],versions:['versions'],note:['note','mani']};
 const WB_SUBWORD={stage:'nav.stage',setpiece:'nav.setpiece',effects:'nav.effects',lasting:'nav.lasting',answer:'nav.answer',note:'nav.note',mani:'nav.details'};
 const WB_ICON={
   video:'<path d="M8 5v14l11-7z" fill="currentColor"/>',
+  edit:'<path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M15 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   timing:'<circle cx="12" cy="13.5" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 13.5V9.5M9.5 3h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   stage:'<rect x="3.5" y="5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 14h17M9 5v9M15 5v9" fill="none" stroke="currentColor" stroke-width="2"/>',
   effects:'<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" fill="currentColor"/>',
@@ -2438,6 +2462,7 @@ function wbHtml(a,videoHtml){
   const RK=a.kind==='ruckus',C=wbHas(a)?wbSpecCounts(a):null;   // movebench15: the Family Ruckus has no body video, so no Body video section
   const nav=[];   // [tab, word, count, id of the count badge]
   if(!RK)nav.push(['video','nav.video',0,'']);
+  if(!RK)nav.push(['edit','nav.edit',0,'']);   // animux2
   nav.push(['timing','nav.timing',0,'']);
   if(C)nav.push(['stage','nav.stage',C.stage,'wbnavstage']);
   if(C)nav.push(['effects','nav.effects',C.effects,'wbnavfx']);   // the Effects count is repainted by wbFxCounts
@@ -2452,7 +2477,7 @@ function wbHtml(a,videoHtml){
    +'<div class="wb-body" id="wbbody"><div class="wb-prev" id="wbprev">'+benchBox(a)+'<div class="wbpink" id="wbpink" hidden>'+esc(W('fx.p.pink_tag'))+'</div></div><div class="wb-secs" id="wbsecs">'
    +'<nav class="wb-nav" id="wbnav" aria-label="'+esc(W('page.jump'))+'">'+nav.map(n=>'<button type="button" data-wbgo="'+n[0]+'" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">'+WB_ICON[n[0]]+'</svg><span>'+esc(W(n[1]))+'</span><b'+(n[3]?' id="'+n[3]+'"':'')+'>'+(n[2]||'')+'</b></button>').join('')+'</nav>'
    +'<div class="wb-sub" id="wbsubtabs" hidden></div>'
-   +'<div class="wbcol" id="wbcA">'+(RK?'':'<section class="wbs" id="s-video"><h3 class="wbh"><span>'+esc(W('sections.video'))+'</span></h3>'+videoHtml+wbStartHtml(a)+wbFrameHtml()+wbTrimHtml()+'</section>')
+   +'<div class="wbcol" id="wbcA">'+(RK?'':'<section class="wbs" id="s-video"><h3 class="wbh"><span>'+esc(W('sections.video'))+'</span></h3>'+videoHtml+wbStartHtml(a)+wbFrameHtml()+wbTrimHtml()+'</section><section class="wbs" id="s-edit"><h3 class="wbh"><span>'+esc(W('sections.edit'))+'</span></h3><div id="edroot"></div></section>')
    +'<section class="wbs" id="s-timing"><h3 class="wbh"><span>'+esc(W('sections.timing'))+'</span></h3>'+wbTimingHtml(a)+'</section></div><div class="wbcol" id="wbcB">'
    +wbStageSection(a)+wbLastingSection(a)+wbFxSection(a)+wbAnswerSection(a)+wbSetSection(a)+wbSoundSection(a)+'</div><div class="wbcol" id="wbcC"><section class="wbs" id="s-versions"><h3 class="wbh"><span>'+esc(W('sections.versions'))+'</span></h3><p class="hint" id="wbfinline" style="margin:0 0 8px"></p>'
    +'<button type="button" data-wb="versions">'+esc(W('versions.show'))+'</button><div id="wbvers"></div></section><section class="wbs" id="s-note">'+noteForm(a)+'</section>'+(maniOf(a)?'<section class="wbs" id="s-mani">'+manifestBlock(maniOf(a))+'</section>':'')
@@ -2461,7 +2486,7 @@ function wbHtml(a,videoHtml){
 // animux1: show one section (the panel), mark its tab on the rail and paint the small tabs of its group.
 function wbShow(sec){
   const g=Object.keys(WB_GROUP).find(k=>WB_GROUP[k].indexOf(sec)>=0);if(!g||!$('s-'+sec))return false;
-  WB.sec=sec;
+  WB.sec=sec;edEnter(sec);
   document.querySelectorAll('#wbsecs section.wbs').forEach(x=>x.classList.toggle('on',x.id==='s-'+sec));
   document.querySelectorAll('#wbnav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.wbgo===g?'true':'false'));
   const have=WB_GROUP[g].filter(x=>$('s-'+x)),bar=$('wbsubtabs');
@@ -3500,6 +3525,188 @@ async function openPlayer(animId){
   }catch(e){const m=S.querySelector('#stage .msg');if(m){m.textContent=e.message;m.classList.add('err');}}
 }
 
+// ---------- animux2: Edit clip ----------
+// An edit is a recipe over the pictures a take already has (tools/guidegen/edit_clip.py is the same arithmetic; tools/guidegen/edit_golden.json holds the cases both must give word for word).
+// Nothing is made in the browser: the preview draws the take's own pictures in the recipe's order, Save adds one free video row (route own, `edit`), the job cuts the new video.
+const ED={a:null,n:0,want:0,D:null,img:null,rc:null,u:[],head:0,on:false,mode:'edit',ph:'after',k:0,acc:0,last:0,raf:0,busy:false,msg:'',mcls:'',load:0,prevWho:null,tick:66,cw:28,drag:null,srcs:[]};
+const ED_SPEEDS=[0.5,0.75,1,1.5,2,3],ED_SPEEDW={0.5:'half',0.75:'three quarters',1:'1x',1.5:'one and a half',2:'2x',3:'3x'},ED_HOLDS=[0,0.25,0.5,1];
+function edSeqOf(rc){   // the pictures to play, in order (the same list tools/guidegen/edit_clip.py edit_seq gives)
+  const seq=[];
+  for(const p of rc.parts){if(p.del)continue;const a=Math.max(p.from,rc.lo),b=Math.min(p.to,rc.hi);if(a>b)continue;const cnt=b-a+1,m=Math.max(1,Math.floor(cnt/p.speed+0.5));
+    for(let j=0;j<m;j++)seq.push(a+Math.min(cnt-1,Math.floor(j*p.speed)));
+    for(let h=0;h<p.hold;h++)seq.push(seq[seq.length-1]);}
+  return seq;
+}
+const edHoldTicks=s=>Math.round(s*1000/ED.tick);
+const edHoldSecs=p=>{const s=ED_HOLDS.find(x=>edHoldTicks(x)===p.hold);return s==null?0:s;};
+function edRecipe(){const r=ED.rc;return {of:ED.n,n:ED.D.n,lo:r.lo,hi:r.hi,hit:r.hit,tick:ED.tick,parts:r.parts.map(p=>({from:p.from,to:p.to,speed:p.speed,hold:p.hold,name:p.name||'',del:!!p.del}))};}
+function edSources(a){
+  const out={};
+  ((takesOf(a).takes)||[]).forEach(t=>{if(t.status==='new'&&t.js)out[t.n]={n:t.n,js:t.js,img:t.img,own:t.route==='own',edit:!!t.edit};});
+  qTakesOf(a.id).forEach(it=>{if(it.state==='done'&&it.result&&it.result.js){const t=qTake(it);if(!out[t.n])out[t.n]={n:t.n,js:t.js,img:t.img,own:t.own,edit:!!it.edit};}});
+  return Object.values(out).sort((x,y)=>y.n-x.n);
+}
+function edEnter(sec){
+  if(sec==='edit'){
+    if(ED.prevWho==null&&typeof BENCH!=='undefined')ED.prevWho=BENCH.who||'whole';
+    if(typeof BENCH!=='undefined'&&BENCH.who!=='body')benchWho('body');   // the stage shows the body video while he edits
+    edOpen(WB.a);
+  }else{
+    edStop();
+    if(ED.prevWho!=null){if(ED.prevWho!=='body'&&typeof BENCH!=='undefined'&&BENCH.who==='body')benchWho(ED.prevWho);ED.prevWho=null;}
+  }
+}
+async function edOpen(a){
+  if(!a||!$('edroot'))return;
+  if(ED.a!==a){edStop();Object.assign(ED,{a,n:0,D:null,img:null,rc:null,u:[],head:0,msg:'',mcls:'',mode:'edit',ph:'after'});}
+  try{await loadTakes();}catch(e){}
+  ED.srcs=edSources(a);
+  const want=ED.want&&ED.srcs.some(s=>s.n===ED.want)?ED.want:(ED.n&&ED.srcs.some(s=>s.n===ED.n)?ED.n:(ED.srcs[0]||{}).n||0);ED.want=0;
+  if(want&&(want!==ED.n||!ED.D))return edPick(want);
+  edPaint();
+}
+async function edPick(n){
+  const a=ED.a,src=ED.srcs.find(s=>s.n===n);if(!a||!src)return;
+  edStop();ED.n=n;ED.D=null;ED.img=null;ED.rc=null;ED.u=[];ED.msg='';ED.mcls='';const tok=++ED.load;edPaint();
+  try{
+    const r=await loadTakeClip(src);if(tok!==ED.load||ED.a!==a)return;
+    ED.D=r.D;ED.img=r.img;const D=r.D;ED.tick=D.n>1?Math.max(16,Math.round((D.ms[D.n-1]-D.ms[0])/(D.n-1))):66;
+    ED.rc={lo:0,hi:D.n-1,hit:D.impact!=null?D.impact:null,parts:[{from:0,to:D.n-1,speed:1,hold:0,name:'',del:false}]};ED.head=ED.rc.hit!=null?ED.rc.hit:0;
+    edPaint();edPlay(true);
+  }catch(e){if(tok!==ED.load)return;ED.msg=W('edit.loadfail',{n});ED.mcls='bad';edPaint();}
+}
+const edClone=()=>JSON.stringify(ED.rc);
+function edPush(){ED.u.push(edClone());if(ED.u.length>60)ED.u.shift();}
+function edHtml(){
+  const a=ED.a;if(!ED.srcs.length)return '<p class="hint">'+esc(W('edit.none'))+'</p>';
+  const pick='<div class="ed-pick" role="group" aria-label="'+esc(W('edit.pick'))+'">'+ED.srcs.map(s=>'<button type="button" data-ed="pick" data-n="'+s.n+'" aria-pressed="'+(s.n===ED.n?'true':'false')+'">Take '+s.n+(s.edit?' (your edit)':s.own?' (your upload)':'')+'</button>').join('')+'</div>';
+  if(!ED.D||!ED.rc)return pick+(ED.msg?'<div class="ed-msg '+ED.mcls+'" id="edmsg">'+esc(ED.msg)+'</div>':'<p class="hint" id="edload">'+esc(W('edit.loading',{n:ED.n}))+'</p>');
+  const D=ED.D,r=ED.rc,cw=ED.cw,seq=edSeqOf(r),W_=D.n*cw;
+  const secs=n=>Math.round(n*ED.tick/100)/10;
+  let h=pick+'<div class="ed-prev"><canvas id="edcv" width="'+Math.round(D.w*D.k)+'" height="'+Math.round(D.h*D.k)+'" aria-label="Preview of the edit"></canvas><div class="ed-info"><span class="ed-lab" id="edlab"></span><span id="edclock"></span><span class="hint" style="display:block;margin-top:4px">'+esc(W('edit.trim_hint'))+'</span></div></div>'
+   +'<div class="ed-btns"><button type="button" data-ed="play" id="edplay">'+esc(W(ED.on?'edit.pause':'edit.play'))+'</button><button type="button" data-ed="split">'+esc(W('edit.split'))+'</button>'
+   +(D.impact!=null?'<button type="button" data-ed="hit">'+esc(W('edit.hit'))+'</button>':'')+'<button type="button" data-ed="ba" aria-pressed="'+(ED.mode==='ba'?'true':'false')+'">'+esc(W('edit.ba'))+'</button>'
+   +'<button type="button" data-ed="undo"'+(ED.u.length?'':' disabled')+'>'+esc(W('edit.undo'))+'</button><button type="button" data-ed="reset">'+esc(W('edit.reset'))+'</button></div>'
+   +'<div class="ed-strip" id="edstrip"><div class="ed-in" id="edin" style="width:'+W_+'px"><canvas id="edthumbs" width="'+W_+'" height="50" style="width:'+W_+'px"></canvas>'
+   +'<div class="ed-dim" id="eddim0"></div><div class="ed-dim" id="eddim1"></div>';
+  r.parts.forEach((p,i)=>{const w=(p.to-p.from+1)*cw-2,sel=ED.head>=p.from&&ED.head<=p.to;
+    h+='<div class="ed-part'+(p.del?' del':'')+(sel?' sel':'')+'" data-ed="selpart" data-i="'+i+'" style="left:'+(p.from*cw)+'px;width:'+w+'px">'+esc(p.name||W('edit.part',{n:i+1}))+'<br>'+(p.del?esc(W('edit.del')+'d'):esc(ED_SPEEDW[p.speed]))+'</div>';
+    if(p.hold&&!p.del)h+='<div class="ed-hold" style="left:'+(p.from*cw)+'px;top:94px;height:16px;width:'+Math.min(w,Math.max(40,p.hold*cw*0.6))+'px">hold</div>';});
+  h+='<div class="ed-hit" id="edhit"><i></i><b>HIT</b></div><div class="ed-head" id="edhead"></div><div class="ed-hand" id="edh0" data-h="lo" role="slider" aria-label="Start of the clip"></div><div class="ed-hand" id="edh1" data-h="hi" role="slider" aria-label="End of the clip"></div></div></div>';
+  h+='<div class="ed-parts">'+r.parts.map((p,i)=>{const sel=ED.head>=p.from&&ED.head<=p.to;
+    return '<div class="ed-row'+(sel?' sel':'')+(p.del?' del':'')+'" data-i="'+i+'"><div><input type="text" maxlength="40" data-ed="name" data-i="'+i+'" value="'+esc(p.name||'')+'" placeholder="'+esc(W('edit.part',{n:i+1}))+'" aria-label="Name of part '+(i+1)+'"></div><div><button type="button" data-ed="del" data-i="'+i+'"'+(r.parts.length<2&&!p.del?' disabled':'')+'>'+esc(W(p.del?'edit.undel':'edit.del'))+'</button></div>'
+     +'<div class="sub"><span>'+esc(W('edit.pics',{a:p.from+1,b:p.to+1}))+'</span><label>'+esc(W('edit.speed'))+' <select data-ed="speed" data-i="'+i+'"'+(p.del?' disabled':'')+'>'+ED_SPEEDS.map(v=>'<option value="'+v+'"'+(v===p.speed?' selected':'')+'>'+esc(ED_SPEEDW[v])+'</option>').join('')+'</select></label>'
+     +'<label>'+esc(W('edit.hold'))+' <select data-ed="hold" data-i="'+i+'"'+(p.del?' disabled':'')+'>'+ED_HOLDS.map((v,j)=>'<option value="'+v+'"'+(v===edHoldSecs(p)?' selected':'')+'>'+esc(W('edit.hold'+j))+'</option>').join('')+'</select></label></div></div>';}).join('')+'</div>';
+  const before=D.n*ED.tick/1000,now=seq.length*ED.tick/1000,sg=typeof wbStage==='function'?wbStage(ED.a):null,B=sg&&sg.budget?sg.budget:0,tl=BENCH.tl&&BENCH.tl.id===ED.a.id?BENCH.tl:null,whole=tl?Math.max(0,tl.len-before+now):now;
+  const dlt=Math.round((now-before)*10)/10,tg=B?(Math.abs(whole-B)<0.05?W('edit.ontarget'):whole>B?W('edit.over',{s:Math.round((whole-B)*10)/10}):W('edit.under',{s:Math.round((B-whole)*10)/10})):W('edit.notarget');
+  h+='<div class="ed-len" id="edlen"><div>'+esc(W('edit.before_len'))+'<b id="edbefore">'+wbFmt(Math.round(before*10)/10)+' s</b></div><div>'+esc(W('edit.now_len'))+'<b id="ednow">'+wbFmt(Math.round(now*10)/10)+' s</b>'+(dlt?(dlt>0?'+':'')+dlt+' s':'')+'</div><div>'+esc(W('edit.target'))+'<b id="edtarget">'+(B?wbFmt(B)+' s':'-')+'</b><span id="edover">'+esc(tg)+'</span></div></div>';
+  const mid=r.parts.some((p,i)=>p.del&&i>0&&i<r.parts.length-1&&r.parts.slice(0,i).some(q=>!q.del)&&r.parts.slice(i+1).some(q=>!q.del));
+  h+='<div id="ednotes">'+(r.parts.some(p=>!p.del&&p.speed<0.75)?'<p class="ed-note">'+esc(W('edit.limit_slow'))+'</p>':'')+(r.parts.some(p=>!p.del&&p.hold)?'<p class="ed-note">'+esc(W('edit.limit_hold'))+'</p>':'')+(mid?'<p class="ed-note">'+esc(W('edit.limit_del'))+'</p>':'')
+   +'<p class="ed-note">'+esc(W('edit.limit_cut'))+'</p><p class="ed-note">'+esc(W('edit.limit_all'))+'</p></div>';
+  const nn=nextTake(ED.a);
+  h+=(ED.msg?'<div class="ed-msg '+ED.mcls+'" id="edmsg">'+esc(ED.msg)+'</div>':'')+'<div class="ed-btns"><button type="button" class="gold" data-ed="save" id="edsave"'+(ED.busy||seq.length<4?' disabled':'')+'>'+esc(ED.busy?W('edit.saving'):W('edit.save',{n:nn}))+'</button></div>';
+  return h;
+}
+function edPaint(){
+  const root=$('edroot');if(!root)return;const keep=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.ed==='name'?{i:document.activeElement.dataset.i,s:document.activeElement.selectionStart}:null;
+  const st=$('edstrip'),sx=st?st.scrollLeft:0;root.innerHTML=edHtml();
+  if(ED.D&&ED.rc){edThumbs();edPos();const s2=$('edstrip');if(s2)s2.scrollLeft=sx;edDraw(ED.head);}
+  if(keep){const el=root.querySelector('input[data-i="'+keep.i+'"]');if(el){el.focus();try{el.setSelectionRange(keep.s,keep.s);}catch(e){}}}
+}
+function edThumbs(){
+  const cv=$('edthumbs'),D=ED.D,img=ED.img;if(!cv||!D||!img)return;const g=cv.getContext('2d'),cw=ED.cw,fw=D.w*D.k,fh=D.h*D.k,s=Math.min((cw-2)/fw,48/fh);
+  g.fillStyle='#ff00ff';g.fillRect(0,0,cv.width,cv.height);
+  for(let i=0;i<D.n;i++){const r=D.rects[i];g.save();g.beginPath();g.rect(i*cw+1,1,cw-2,48);g.clip();g.drawImage(img,r[0],r[1],r[2],r[3],i*cw+1+r[4]*s+((cw-2)-fw*s)/2,1+r[5]*s,r[2]*s,r[3]*s);g.restore();}
+}
+function edPos(){   // handles, dimmed ends, playhead and the hit marker follow the recipe (no repaint)
+  const r=ED.rc,cw=ED.cw,D=ED.D;if(!r||!D)return;const set=(id,f)=>{const e=$(id);if(e)f(e.style);};
+  set('edh0',s=>{s.left=(r.lo*cw)+'px';});set('edh1',s=>{s.left=((r.hi+1)*cw)+'px';});
+  set('eddim0',s=>{s.left='0px';s.width=(r.lo*cw)+'px';});set('eddim1',s=>{s.left=((r.hi+1)*cw)+'px';s.width=((D.n-r.hi-1)*cw)+'px';});
+  set('edhead',s=>{s.left=(ED.head*cw+cw/2-1)+'px';});
+  const hi=$('edhit');if(hi){hi.hidden=r.hit==null;hi.style.left=(r.hit==null?0:r.hit*cw+cw/2)+'px';}
+}
+function edDraw(i){
+  const cv=$('edcv'),D=ED.D,img=ED.img;if(!cv||!D||!img)return;i=Math.max(0,Math.min(D.n-1,i));const g=cv.getContext('2d'),r=D.rects[i];
+  g.clearRect(0,0,cv.width,cv.height);groundAt(g,D,D.ms[i]);g.drawImage(img,r[0],r[1],r[2],r[3],r[4],r[5],r[2],r[3]);
+  const lab=$('edlab'),ck=$('edclock');
+  if(lab)lab.textContent=ED.mode==='ba'?W(ED.ph==='before'?'edit.before':'edit.after'):'';
+  if(ck)ck.textContent='Picture '+(i+1)+' of '+D.n+(ED.rc&&ED.rc.hit===i?' · the hit lands here':'');
+}
+function edList(){const D=ED.D;if(ED.mode==='ba'&&ED.ph==='before')return Array.from({length:D.n},(_,i)=>i);return edSeqOf(ED.rc);}
+function edPlay(on){
+  cancelAnimationFrame(ED.raf);ED.on=!!on;const b=$('edplay');if(b)b.textContent=W(ED.on?'edit.pause':'edit.play');
+  if(!ED.on||!ED.D)return;ED.k=0;ED.acc=0;ED.last=performance.now();
+  const tick=now=>{
+    if(!ED.on||!$('edcv'))return;const dt=Math.min(100,now-ED.last);ED.last=now;ED.acc+=dt;
+    let list=edList();while(ED.acc>=ED.tick){ED.acc-=ED.tick;ED.k++;if(ED.k>=list.length){ED.k=0;if(ED.mode==='ba')ED.ph=ED.ph==='before'?'after':'before';list=edList();}}
+    const pi=list[Math.min(ED.k,list.length-1)];ED.head=pi;edDraw(pi);edPos();ED.raf=requestAnimationFrame(tick);
+  };
+  ED.raf=requestAnimationFrame(tick);
+}
+function edStop(){cancelAnimationFrame(ED.raf);ED.on=false;}
+function edChanged(){ED.msg='';ED.mcls='';edPaint();if(ED.on)edPlay(true);}
+function edAct(t){
+  const k=t.dataset.ed,r=ED.rc,i=+t.dataset.i;
+  if(k==='pick'){edPick(+t.dataset.n);return;}
+  if(!r||!ED.D)return;
+  if(k==='play'){edPlay(!ED.on);return;}
+  if(k==='ba'){ED.mode=ED.mode==='ba'?'edit':'ba';ED.ph='before';edChanged();edPlay(true);return;}
+  if(k==='undo'){const s=ED.u.pop();if(s){ED.rc=JSON.parse(s);edChanged();}return;}
+  if(k==='reset'){edPush();ED.rc={lo:0,hi:ED.D.n-1,hit:ED.D.impact!=null?ED.D.impact:null,parts:[{from:0,to:ED.D.n-1,speed:1,hold:0,name:'',del:false}]};edChanged();return;}
+  if(k==='split'){
+    edStop();const p=r.parts.findIndex(x=>ED.head>=x.from&&ED.head<=x.to),q=r.parts[p];
+    if(!q||ED.head<=q.from){ED.msg=W('edit.splitno');ED.mcls='bad';edPaint();return;}
+    edPush();r.parts.splice(p,1,Object.assign({},q,{to:ED.head-1,hold:0}),Object.assign({},q,{from:ED.head,name:''}));edChanged();return;
+  }
+  if(k==='hit'){
+    const seq=edSeqOf(r);if(ED.D.impact==null){ED.msg=W('edit.hitnone');ED.mcls='bad';edPaint();return;}
+    if(!seq.includes(ED.head)){ED.msg=W('edit.hitno');ED.mcls='bad';edPaint();return;}
+    edPush();r.hit=ED.head;ED.msg=W('edit.hitset',{n:ED.head+1});ED.mcls='good';edPaint();return;
+  }
+  if(k==='del'){edPush();r.parts[i].del=!r.parts[i].del;edChanged();return;}
+  if(k==='selpart'){ED.head=r.parts[i].from;edStop();edPaint();return;}
+  if(k==='save'){edSave();return;}
+}
+function edField(t){
+  const r=ED.rc;if(!r)return;const k=t.dataset.ed,i=+t.dataset.i;
+  if(k==='name'){r.parts[i].name=t.value.slice(0,40);return;}   // the name needs no repaint and no undo step
+  if(k==='speed'){edPush();r.parts[i].speed=+t.value;edChanged();}
+  if(k==='hold'){edPush();r.parts[i].hold=edHoldTicks(+t.value);edChanged();}
+}
+async function edSave(){
+  const a=ED.a,r=ED.rc;if(!a||!r||ED.busy)return;
+  const rcp=edRecipe(),seq=edSeqOf(r);if(seq.length<4)return;
+  let hitNote='';if(rcp.hit!=null&&!seq.includes(rcp.hit)){rcp.hit=null;hitNote=' The hit was on a picture you removed, so the cutter finds the hit itself.';}
+  if(!(lsGet(TOKEN)||Q.get('gh'))){ED.msg=W('edit.notoken');ED.mcls='bad';edPaint();return;}
+  ED.busy=true;edPaint();let n=0;
+  try{
+    await loadTakes();const g=G(a)||{},slug=(g.slug||slugOf(a.id)).replace(/[^A-Za-z0-9_-]/g,'-');n=nextTake(a);const id='e-'+slug+'-t'+n;
+    await qAdd([{id,kind:'video',lane:'vid',route:'own',anim:a.id,who:a.owner,take:n,replay:'',edit:rcp,note:'Your edit of take '+rcp.of,cap:0,cost:0}],'guide: add '+id);
+    qPoke();ED.msg=W('edit.saved',{n,of:rcp.of})+hitNote;ED.mcls='good';
+  }catch(e){ED.msg=(e instanceof QRefused)?W('edit.refused'):W('edit.failed');ED.mcls='bad';if(e instanceof QRefused)qRead();}
+  finally{ED.busy=false;edPaint();if(ED.on)edPlay(true);}
+}
+function edFromRow(it){ED.want=+((it.result||{}).n||it.take)||0;if(WB.a&&WB.a.id===it.anim){wbShow('edit');wbScroll();}else{WB.sec='edit';openPlayer(it.anim);}}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-ed]');if(!t||t.tagName==='SELECT'||t.tagName==='INPUT')return;edAct(t);});
+document.addEventListener('change',e=>{const t=e.target.closest&&e.target.closest('select[data-ed],input[data-ed]');if(t)edField(t);});
+document.addEventListener('input',e=>{const t=e.target.closest&&e.target.closest('input[data-ed="name"]');if(t)edField(t);});
+// the strip: tap or drag to put the playhead on a picture; drag a yellow handle to trim
+document.addEventListener('pointerdown',e=>{
+  const inn=e.target.closest&&e.target.closest('#edin');if(!inn||!ED.rc)return;const x=ev=>Math.max(0,ev.clientX-inn.getBoundingClientRect().left);
+  const hd=e.target.closest('.ed-hand');
+  if(hd){edPush();ED.drag={h:hd.dataset.h,el:hd,push:true};try{hd.setPointerCapture(e.pointerId);}catch(_){}edStop();e.preventDefault();return;}
+  if(e.target.closest('.ed-part'))return;
+  edStop();ED.drag={h:'head'};ED.head=Math.min(ED.D.n-1,Math.floor(x(e)/ED.cw));edDraw(ED.head);edPos();
+});
+document.addEventListener('pointermove',e=>{
+  const d=ED.drag,inn=$('edin');if(!d||!inn||!ED.rc)return;const px=Math.max(0,e.clientX-inn.getBoundingClientRect().left),r=ED.rc;
+  if(d.h==='head'){ED.head=Math.min(ED.D.n-1,Math.floor(px/ED.cw));edDraw(ED.head);edPos();}
+  else if(d.h==='lo'){r.lo=Math.max(0,Math.min(r.hi-1,Math.round(px/ED.cw)));edPos();}
+  else if(d.h==='hi'){r.hi=Math.min(ED.D.n-1,Math.max(r.lo+1,Math.round(px/ED.cw)-1));edPos();}
+});
+const edUp=()=>{const d=ED.drag;ED.drag=null;if(d&&d.h!=='head'){ED.msg='';edPaint();}else if(d)edPaint();};
+document.addEventListener('pointerup',edUp);document.addEventListener('pointercancel',edUp);
+
 // ---------- a note becomes a card on the board ----------
 // Same save as board.html: read data/board.json from GitHub (through the blob when it is over 1 MB), change it, write it back, try again on a clash.
 async function ghBoard(tok){
@@ -3646,6 +3853,7 @@ document.addEventListener('click',e=>{
   if(t.id==='gdisc'){$('gres').innerHTML='';if(PL.a){delete PRA[PL.a.id];prSave();}return;}
   if(t.id==='gtreload'){if(GCUR.a&&GCUR.t)showTake(GCUR.a,GCUR.t);return;}
   if(t.id==='guse'){askUse();return;}
+  if(t.id==='gedclip'){if(GCUR.t&&GCUR.t.n){ED.want=GCUR.t.n;wbShow('edit');wbScroll();}return;}
   if(t.id==='gusecan'){$('guseconf').innerHTML='';return;}
   if(t.id==='guseyes'){doUse();return;}
   if(t.id==='gtry'){tryAgain();return;}

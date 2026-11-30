@@ -67,7 +67,9 @@ def process(row, state, G, outdir, key=None, gate_fn=None, cap=0.08, use_gate=Tr
         if not marks:
             take.update(status='still', why=take.get('why') or 'The video hardly moves, so there is nothing to cut.')
         else:
+            if row.get('hit_s') is not None and kind == 'strike' and marks.get('hit') is not None: marks['hit'] = round(min(max(float(row['hit_s']), marks['first']), marks['last']), 3)   # animux2: the hit Tom set in Edit clip
             take['marks'] = marks
+            if row.get('edit'): take['edit'] = row['edit']
             gm = marks if kind != 'guard' else {'first': marks['first'] / RC.FPS, 'last': marks['last'] / RC.FPS}
             if use_gate:
                 try: take['gate'] = (gate_fn or default_gate)(entry, vid, gm, key, cap)

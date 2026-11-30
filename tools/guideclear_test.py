@@ -95,7 +95,7 @@ with sync_playwright() as p:
     pg.wait_for_function("document.getElementById('cvn')&&document.getElementById('cvn').width>10", timeout=30000)
     check('C3 the picture shows and the loading words are gone', pg.locator('#gtload').count() == 0)
     L = pg.evaluate(LINE, 'v6')
-    check('C2 the line: "Ready. Watch it here." with its three buttons', L['t'] == 'Ready. Watch it here.' and L['b'] == ['Use this one', 'Make another ($0.50)', 'Keep the old one'], L)
+    check('C2 the line: "Ready. Watch it here." with its three buttons', L['t'] == 'Ready. Watch it here.' and L['b'] == ['Use this one', 'Make another ($0.50)', 'Keep the old one', 'Edit this clip'], L)
     check('C2 the second line says which take and when it was made', re.match(r'^Take 6, made today \d{1,2}:\d\d [AP]M \(4 minutes ago\)\. \$0\.50\.$', L['w']), L)
     tw = pg.locator('#gtwhen').inner_text()
     check('C2 the take card says the same over the picture', re.match(r'^Take 6, made today \d{1,2}:\d\d [AP]M \(4 minutes ago\)\.$', tw), tw)

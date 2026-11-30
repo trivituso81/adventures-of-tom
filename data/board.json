@@ -12211,9 +12211,9 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Build Edit clip in the Battle Guide",
-   "next": "Session started: Tom said to continue here (22:22) without waiting for the look at the new screen. Building section 3 of claude/animux-plan.md.",
+   "next": "Built and pushed as animux2: Edit clip in the Battle Guide (rail tab after Video, and Edit this clip on a take). Trim, split, speed, hold, delete, set the hit, before / after, length and target, save as a new free take. The worker cuts it from the recipe. Tom's look is on t-animuxedit. No next Claude card is written yet.",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "t-animuxedit",
    "created": "2026-11-29",
    "changed": "2026-11-29",
    "prompt": {
@@ -12241,6 +12241,10 @@
     {
      "d": "2026-11-29",
      "t": "Session started. Tom (22:22): \"You can just continue the work here\", so Edit clip is built before his look at t-animuxplay and without a recorded answer on t-animux-decide."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Built Edit clip (section 3 of claude/animux-plan.md): recipe, editor on the rail, free take cut by the worker, tests E1-E6 and P1-P6. Tom's look is t-animuxedit."
     }
    ],
    "chat": {
@@ -12375,9 +12379,9 @@
    "col": "up",
    "ask": "play",
    "where": "phone",
-   "fyi": false,
+   "fyi": true,
    "first": "Nothing: build animux1 is pushed.",
-   "next": "Duo held sideways: RELOAD on the title, then ADMIN > BATTLE GUIDE > Animations, open Tom's Lounge Pass Flex. Look for: the preview is big and easy to see; tap Preview the whole move, then Whole move and Body only; the tabs down the right side (Video, Timing, Stage, Effects, Sound, Saves, Note) show one section at a time; Undo, Reset, Save draft and Finished are at the top. Then fold the Duo and open the same move upright: the tabs sit in one row under the small player. Tap All good, or Something is wrong with what to change. Edit clip (c-animux2) is built after this.",
+   "next": "Duo held sideways: RELOAD on the title, then ADMIN > BATTLE GUIDE > Animations, open Tom's Lounge Pass Flex. Look for: the preview is big and easy to see; tap Preview the whole move, then Whole move and Body only; the tabs down the right side (Video, Timing, Stage, Effects, Sound, Saves, Note) show one section at a time; Undo, Reset, Save draft and Finished are at the top. Then fold the Duo and open the same move upright: the tabs sit in one row under the small player. Tap All good, or Something is wrong with what to change. Edit clip is built too (look at it on t-animuxedit).",
    "steps": [
     "Duo held sideways: RELOAD on the title, then ADMIN > BATTLE GUIDE > Animations > Tom > Lounge Pass Flex.",
     "Tap Preview the whole move. Is the picture big enough to see? Tap Body only, then Whole move.",
@@ -12385,15 +12389,17 @@
     "Duo folded, upright: open the same move. Scroll down and tap the tabs; the small player stays on top, and Timeline brings the big stage back.",
     "Tap All good, or Something is wrong with what to change."
    ],
-   "blocks": [
-    "c-animux2"
-   ],
+   "blocks": [],
    "created": "2026-11-29",
    "changed": "2026-11-29",
    "history": [
     {
      "d": "2026-11-29",
      "t": "Added by c-animux1: your look at the new animation screen on the Duo."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "No longer blocks anything: Tom said 'You can just continue the work here', so c-animux2 was built before this look."
     }
    ]
   },
@@ -12511,6 +12517,34 @@
     }
    ],
    "done": "2026-11-29"
+  },
+  {
+   "id": "t-animuxedit",
+   "title": "Try Edit clip on a take on the Duo",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "first": "Nothing: build animux2 is pushed.",
+   "next": "Duo held sideways: RELOAD on the title, then ADMIN > BATTLE GUIDE > Animations, open a move that has a made take (any of Tom's Lounge Pass Flex takes). Tap Edit clip in the column on the right. Look for: the take's pictures in a filmstrip with two yellow handles; Split here, a speed and a hold on a part, Delete, Hit lands here, Before / after; Before, Now and Move target lengths; then Save as take N (free). Wait about 3 minutes, tap the Video tab: the new take says 'your edit of take N'. Tap Use this one only if you want it in the game. Then fold the Duo and open Edit clip upright: the strip scrolls sideways and Save is reachable. Tap All good, or Something is wrong with what to change.",
+   "steps": [
+    "Duo held sideways: RELOAD on the title, then ADMIN > BATTLE GUIDE > Animations > Tom > Lounge Pass Flex, then tap Edit clip in the column on the right.",
+    "Drag the left yellow handle in a bit, tap Split here on a picture in the middle, set that part to 2x, tap Hit lands here on a picture you keep, then tap Before / after. Does it play the take and then your version?",
+    "Tap Save as take N (free). In the green line it says the take is on its way. Wait 3 minutes, tap the Video tab: a take that says 'your edit of take N'. Press Play on it.",
+    "Duo folded, upright: tap Edit clip. The small player stays on top, the strip scrolls sideways and Save as take is reachable by scrolling.",
+    "Tap All good, or Something is wrong with what to change."
+   ],
+   "blocks": [],
+   "created": "2026-11-29",
+   "changed": "2026-11-29",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Added by c-animux2: your try of Edit clip on the Duo."
+    }
+   ]
   }
  ],
  "sessions": [
