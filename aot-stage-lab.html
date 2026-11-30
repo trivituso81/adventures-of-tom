@@ -155,10 +155,16 @@ function tryAutoLoadClip(move) {
   const base = `art-factory/staging/${cid}/battle_move_draft_${move.id}`;
   const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
   const url = isSafari ? `${base}/safari_hvc1.mp4` : `${base}/preview.webm`;
+  // shipfast1 (2026-11-30): art-factory/staging is left off the published site (it is 960 MB), so the clip comes from GitHub (main, fresh seconds after a push) first, the site copy second.
+  const srcs = ['https://raw.githubusercontent.com/trivituso81/adventures-of-tom/main/' + url, url];
+  let si = 0;
   $('metaClip').textContent = 'Checking clip...';
   vid.onloadeddata = () => { hasRealVideo = true; $('metaClip').textContent = 'Live Clip: ' + url.split('/').pop(); };
-  vid.onerror = () => { hasRealVideo = false; $('metaClip').textContent = 'Placeholder Actor (no clip yet)'; };
-  vid.src = url;
+  vid.onerror = () => {
+    if (++si < srcs.length) { vid.src = srcs[si]; vid.load(); return; }
+    hasRealVideo = false; $('metaClip').textContent = 'Placeholder Actor (no clip yet)';
+  };
+  vid.src = srcs[0];
   vid.load();
 }
 
