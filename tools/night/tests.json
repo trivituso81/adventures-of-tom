@@ -1575,6 +1575,12 @@
    "minutes": 1
   },
   {
+   "id": "ship_test",
+   "cmd": "python3 -I tools/ship_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
    "id": "script_studio_e2e_test",
    "cmd": "python3 -I tools/script-studio/e2e_test.py",
    "group": "g1",
