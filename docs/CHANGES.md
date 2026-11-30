@@ -1,3 +1,8 @@
+## guideuse-46336196280 (2026-11-30): Soup-Dumpling Squeeze (grace) now plays a video chosen in the Battle Guide
+
+Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.
+- Soup-Dumpling Squeeze (`move:soup_dumpling_squeeze`, rev 5): Wan job grace-squeeze is now rev 5 (prompt file tools/art-library/prompts/wan-grace-squeeze-v5.txt); clip grace_squeeze cut (48 pictures, 0 to 141 step 3, impact 111, 1.5x); move:soup_dumpling_squeeze plays clip grace_squeeze (data/moves/move-soup-dumpling-squeeze.json)
+
 ## guideuse-46331876712 (2026-11-30): Lamb-Tuck Ankle Tackle (rose), The Floor Is Lava! (rose), "Giddyup, Tata!" Launch (rose), Double-Lamby Return-Cart Blitz (rose) now plays a video chosen in the Battle Guide
 
 Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.

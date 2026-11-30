@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:soup_dumpling_squeeze",
- "rev": 1,
+ "rev": 2,
  "live": {
   "body": {
    "clip": "grace_squeeze",
@@ -31,6 +31,12 @@
    "at": "2026-11-26T22:00:00-08:00",
    "by": "migration",
    "what": "written from the tables the engine reads today"
+  },
+  {
+   "rev": 2,
+   "at": "2026-11-30T01:42:50Z",
+   "by": "claude",
+   "what": "move:soup_dumpling_squeeze: video grace_squeeze from the Battle Guide"
   }
  ]
 }
