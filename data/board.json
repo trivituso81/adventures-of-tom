@@ -12314,7 +12314,7 @@
    "id": "c-kidsize2",
    "tag": "kidsize2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Characters",
    "night": false,
    "title": "Everyone else at their real heights in battle",
@@ -12338,6 +12338,10 @@
     {
      "d": "2026-11-29",
      "t": "Built kidsize2: BATTLE_SIZE for amy, deedee, boppy, tnb, justin, olivia, nara; battle_height_test covers all."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as kidsize2: everyone else stands at their real height in battle too"
     }
    ],
    "prompt": {
@@ -12349,7 +12353,8 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and card c-kidsize2 in data/board.json. Set BATTLE_SIZE in data/battle-size.js for amy, deedee, boppy, tnb, justin, olivia and nara so each is drawn at real height (data/heights.json) against Tom's idle video; check with python3 tools/battle_height_test.py --browser, smoke, push as kidsize2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-kidsizeplay"
+   "after": "t-kidsizeplay",
+   "done": "2026-11-29"
   }
  ],
  "sessions": [
@@ -12357,9 +12362,10 @@
    "url": "https://claude.ai/code/session_01RXeukH6P1oeJBqppvWwyJ6",
    "title": "Grace and Rose at their real heights in battle",
    "first": "2026-11-29T20:57:03-08:00",
-   "last": "2026-11-29T21:18:33-08:00",
+   "last": "2026-11-29T21:23:09-08:00",
    "tags": [
-    "kidsize1"
+    "kidsize1",
+    "kidsize2"
    ],
    "cards": [
     "c-kidsize",
@@ -19865,8 +19871,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "3c145bdf7f604d716977c6a4cf22adb998f9d2d8",
- "synced_at": "2026-11-30T05:19:25+00:00",
+ "synced": "6c1a711891d81067ec862cd00642d3dd10791d5d",
+ "synced_at": "2026-11-30T05:24:05+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
