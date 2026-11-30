@@ -482,3 +482,10 @@ Weak spot, left to card c-b3story-fine1: with five monsters (state five) the ful
 - The Basic's price shows the Pep it gives as coins. Coins on the highlighted row are filled like every other row. A move that cannot be afforded shows no "Needs n more Pep" sentence.
 - Still open (card c-b3story-fine1): the big plate in the five-monster state covers Log Lump's small plate.
 
+### F9. Second review list, 11-30 (build b3storyq)
+
+- Tom's review list asked for a list 36 to 44 px wider than his comp. It is 40 px wider, to the left, only beside one monster (`D.bar.wider` in app.js). The test's `WIDER` and `moved` shift the comp's left edge for rows F4 to F7, F15, F16, F18, F19, F21, F23 and F26; the F1 table keeps the comp's own numbers.
+- The note (F14) is centred on its row and 5 px taller at the bottom; the test allows its bottom edge 10 px lower than the comp.
+- Party cards are 5 px taller (D.cards y 560, h 75). Preview pills stay inside their card.
+- New mock state `lowpep` (Grace with 2 Pep).
+

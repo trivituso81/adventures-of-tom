@@ -139,6 +139,16 @@ def plan_rows():
             rect = lambda t: [float(v) for v in t.split(',')] if t.count(',') == 3 else None
             out[c[0]] = {'thing': c[1], 'duo': rect(c[3]), 'held': [k.strip() for k in c[8].replace('all', 'l,t,r,b').split(',') if k.strip() in ('l', 't', 'r', 'b', 'cx', 'cy')]}
     return out
+# Tom 11-30: the list is 40 px wider than his comp, to the left (names fit on fewer lines). The comp's x for the list's left side moves by that much:
+# pieces on the spine move whole, rows and the frame only at their left edge. The Vibe banners are 6 px wider (the Vibe name fits inside).
+WIDER = 40
+SPINE = {'F15': (-WIDER, -WIDER), 'F19': (-WIDER - 6, -WIDER), 'F4': (-WIDER - 6, -WIDER), 'F26': (-WIDER, -WIDER)}
+LEFT = ('F5', 'F6', 'F7', 'F16', 'F18', 'F21', 'F23')
+def moved(k, r):
+    if k in SPINE: return [r[0] + SPINE[k][0], r[1], r[2] + SPINE[k][1], r[3]]
+    if k in LEFT: return [r[0] - WIDER, r[1], r[2], r[3]]
+    if k == 'F14': return [r[0], r[1], r[2], r[3] + 10]   # Tom 11-30: the note is centred on its row and has more room under its last line
+    return r
 def edges(r): return {'l': r[0], 't': r[1], 'r': r[2], 'b': r[3], 'cx': (r[0] + r[2]) / 2, 'cy': (r[1] + r[3]) / 2}
 def exact_check(pg):
     rows = plan_rows()
@@ -151,7 +161,7 @@ def exact_check(pg):
     for k, row in rows.items():
         if not ok(k in got, f'fine {k} {row["thing"]}: on the screen'): continue
         if not ok(row['duo'] is not None and row['held'], f'fine {k}: the table gives the comp position and the edges held'): continue
-        a, m = edges(got[k]), edges(row['duo'])
+        a, m = edges(got[k]), edges(moved(k, row['duo']))
         bad = [(e, round(a[e]), m[e]) for e in row['held'] if abs(a[e] - m[e]) > TOL]; worst = max([worst] + [abs(a[e] - m[e]) for e in row['held']])
         ok(not bad, f'fine {k} {row["thing"]}: within {TOL} px of Tom\'s 11-29 comp ({bad})')
     print(f'INFO fine: {len(rows)} rows checked at 951 x 648 against the 11-29 comp, the largest distance is {worst:.1f} px')

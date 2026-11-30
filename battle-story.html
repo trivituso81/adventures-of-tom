@@ -193,27 +193,28 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .rl .fr{inset:-3px 0}
 .bdg{position:absolute;left:-53px;top:50%;width:54px;height:40px;margin-top:-20px;display:flex;align-items:center;justify-content:center;background:url(battle-story/ui/badge.webp) center/100% 100% no-repeat;z-index:3;pointer-events:none}
 .bdg b{margin-top:-3px;font:800 12.5px/1 var(--text);letter-spacing:.2px;text-transform:uppercase;color:#f3f7ea;text-shadow:0 1px 1px #0d3a22}
-.vb{position:absolute;left:-53px;top:0;bottom:0;width:53px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:32px;z-index:3;pointer-events:none}
+.vb{position:absolute;left:-59px;top:0;bottom:0;width:59px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:32px;z-index:3;pointer-events:none}
 .vb.v2{padding-top:26px}
 .vb .fr{inset:0}
 .vb .art{display:block;width:38px;height:34px;margin-bottom:2px}
 .vb .art img,.vb .art svg{width:100%;height:100%;object-fit:contain;display:block}
-.vb b{display:block;width:62px;margin:0 -4.5px;transform:scaleX(.84);text-align:center;font:800 12.5px/1.12 var(--text);letter-spacing:-.4px;color:#fff;text-shadow:0 1px 2px rgba(40,15,0,.9),0 0 3px rgba(40,15,0,.6);overflow-wrap:normal}
+.vb b{display:block;width:62px;margin:0 -1.5px;transform:scaleX(.8);text-align:center;font:800 12.5px/1.12 var(--text);letter-spacing:-.4px;color:#fff;text-shadow:0 1px 2px rgba(40,15,0,.9),0 0 3px rgba(40,15,0,.6);overflow-wrap:normal}
 .row{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:4px;align-items:center;min-height:44px;padding:5px 5px 5px 6px;cursor:pointer;text-align:left}
 .fr.f-row{inset:3px 0;background:linear-gradient(#fbf4e1,#f4e7c8);border:1.5px solid #a9834a;border-radius:6px;box-shadow:inset 0 0 0 1px #fffaec}
 .row .ic{grid-column:1;width:20px;height:20px}
 .row .ic svg{width:20px;height:20px;display:block}
 .row .ic .em{font-size:20px;line-height:24px;white-space:nowrap}
 .row .nm{grid-column:2;display:flow-root;font:700 12.5px/16px var(--text);letter-spacing:-.45px;min-width:0}
-.row .pc2{float:right;height:16px;margin-left:4px;display:inline-flex;align-items:center;gap:2px;letter-spacing:-.3px;font:600 12.5px/16px var(--text);color:#6a4a2c;white-space:nowrap}
+.row .pc2{float:right;height:16px;margin-left:12px;display:inline-flex;align-items:center;gap:2px;letter-spacing:-.3px;font:600 12.5px/16px var(--text);color:#6a4a2c;white-space:nowrap}
 .pc2 .cns{display:inline-flex;gap:1.5px}
 .pc2 .cns i{width:9px;height:9px;border-radius:50%;border:1.4px solid #8c5a1c;background:transparent}
 .pc2 .cns i.on{background:radial-gradient(circle at 38% 32%,#ffe9a0,#e0a428 60%,#b07a14);border-color:#7a4d12}
-.row.hi .pc2 .cns i{border-color:#5a3a12}.row.hi .pc2 .cns i.on{background:radial-gradient(circle at 38% 32%,#fff,#ffe89a 55%,#d9a030);box-shadow:0 0 0 .6px #5a3a12}
+.row.hi .pc2 .cns i{border-color:#5a3a12}.row.hi .pc2 .cns i.on{background:radial-gradient(circle at 38% 32%,#ffe9a0,#e0a428 60%,#b07a14);border-color:#6a3f0c;box-shadow:0 0 0 1.5px #fffbe6,0 0 0 2.3px rgba(90,58,18,.75)}.row.hi .pc2 .cns{gap:3.5px;margin-right:1px}
 .pc2.no{color:var(--coral)}.pc2.no .cns i:not(.on){border-color:var(--coral)}
 .pc2.up{color:var(--green);font-weight:700}.pc2.up b{font:900 15px/1 var(--text)}
 .pc2.free{color:var(--green);font-weight:800}.pc2.cmb{color:#8a5a06;font-weight:800}
-.row .wk{float:right;clear:right;height:16px;margin-left:3px;letter-spacing:-.3px;display:inline-flex;align-items:center;gap:2px;font:600 12.5px/16px var(--text);color:#a8322a;white-space:nowrap}
+.row .wk{float:right;clear:right;height:16px;margin-left:12px;letter-spacing:-.3px;display:inline-flex;align-items:center;gap:2px;font:600 12.5px/16px var(--text);color:#a8322a;white-space:nowrap}
+#bar.nw .row .pc2{margin-left:4px}#bar.nw .row .wk{margin-left:3px}
 .row .wk .hrt{width:14px;height:13px}
 .row .tag.rec{float:right;clear:right;margin:1px 0 0 6px}
 .row .kd{grid-column:2/4;font:500 12.5px/1.2 var(--text);color:#5d4128}
@@ -228,7 +229,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .dsc.open{cursor:pointer}
 .dsc:not(.open){margin-top:-4px;background:none;box-shadow:none;padding:0 11px 3px 32px;color:var(--ink2)}
 /* the note beside the list (wide screens): the move's line on paper with rolled ends, the flavor's word on the dark plaque at its top */
-.row .dsc.side{position:absolute;left:250px;top:-11px;width:191px;min-height:66px;margin:0;padding:18px 15px 16px;background:none;box-shadow:none;border-radius:0;text-align:center;z-index:2;font:500 13px/1.2 var(--text);letter-spacing:-.2px}
+.row .dsc.side{position:absolute;left:calc(100% + 36px);top:50%;translate:0 -50%;width:191px;min-height:66px;margin:0;padding:18px 15px 21px;background:none;box-shadow:none;border-radius:0;text-align:center;z-index:2;font:500 13px/1.2 var(--text);letter-spacing:-.2px}
 .row .dsc.side .tx{position:relative;z-index:1;display:block}
 .nplq{position:absolute;left:50%;top:-2px;transform:translateX(-50%);height:20px;padding:0 13px;display:flex;align-items:center;gap:5px;z-index:2;white-space:nowrap}
 .nplq svg{width:14px;height:14px;flex:none}
@@ -296,6 +297,9 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .pc.aim{background:linear-gradient(var(--lamp),#f5dd95);box-shadow:0 0 0 3px var(--gold),0 2px 5px rgba(30,15,5,.5)}
 .pc .ch{position:absolute;right:4px;top:-11px;display:flex;gap:3px}
 .pc .fc2{position:absolute;left:50%;top:-15px;transform:translateX(-50%);white-space:nowrap;z-index:3}
+/* wide screens: the forecast pills stay inside their own card's width, stacked above it (Tom 11-30: they ran onto the next card) */
+#app.wide .pc .fc2{left:-2px;right:-2px;top:auto;bottom:calc(100% - 5px);transform:none;white-space:normal;display:flex;flex-direction:column-reverse;align-items:center;gap:2px;z-index:6}
+#app.wide .pc .fc2 .sc{white-space:normal;text-align:center;max-width:100%;line-height:14px;padding:1px 7px;box-shadow:0 1px 2px rgba(30,15,5,.4)}
 .pc.ko{background:linear-gradient(#e4dccb,#cfc4ae)}
 .pc.ko .f img{filter:grayscale(1)}
 .pc.ko .n{color:#5d5040}
@@ -355,13 +359,13 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 
 /* ================= party cards on wide screens, as the 11-29 comp: four cards on the right, the acting one raised in gold with its face inside ================= */
 #app.wide #cards{gap:5px;align-items:flex-end}
-#app.wide .pc{flex:1 1 0;height:56px;padding:3px 6px 4px 7px;grid-template-columns:30px minmax(0,1fr);column-gap:4px;row-gap:0;align-content:start}
+#app.wide .pc{flex:1 1 0;height:61px;padding:3px 6px 4px 7px;grid-template-columns:30px minmax(0,1fr);column-gap:4px;row-gap:0;align-content:start}
 #app.wide .pc .f{width:38px;height:38px;margin:-10px 0 0 -10px}
 #app.wide .pc .n{font:800 15.5px/1.1 var(--text)}
 #app.wide .pc .ht{font:500 14px/1.05 var(--text)}
 #app.wide .pc>.hp{grid-column:1/3;height:6px;margin-top:3px}
 #app.wide .pc .p{grid-column:1/3;font-size:13px;margin-top:2px}
-#app.wide .pc.now{flex:0 0 110px;height:70px;transform:none;padding:6px 7px 4px 6px;grid-template-columns:36px minmax(0,1fr);border:2px solid #e2b246;background:linear-gradient(#fff6d6,#f6e2a8);box-shadow:0 0 12px 4px rgba(255,205,80,.75),inset 0 0 0 1.5px #fff2c0,0 2px 5px rgba(30,15,5,.5)}
+#app.wide .pc.now{flex:0 0 110px;height:75px;transform:none;padding:6px 7px 4px 6px;grid-template-columns:36px minmax(0,1fr);border:2px solid #e2b246;background:linear-gradient(#fff6d6,#f6e2a8);box-shadow:0 0 12px 4px rgba(255,205,80,.75),inset 0 0 0 1.5px #fff2c0,0 2px 5px rgba(30,15,5,.5)}
 #app.wide .pc.now .f{width:35px;height:35px;margin:0}
 #app.wide .pc.now .p{margin-top:-3px}
 #app.wide .pc.now .n,#app.wide .pc.now .ht{justify-self:center;color:#8a5a1c}
@@ -422,16 +426,16 @@ body:not(.app){font-family:'Figtree',system-ui,sans-serif;background:#2b1a33;col
 </div>
 
 </div>
-<script src="data/b3-rules.js?v=b3storyh"></script>
-<script src="data/b3-status.js?v=b3storyh"></script>
-<script src="data/b3-kit-grace.js?v=b3storyh"></script>
-<script src="data/b3-kit-tom.js?v=b3storyh"></script>
-<script src="data/b3-kit-rose.js?v=b3storyh"></script>
-<script src="data/b3-kit-deedee.js?v=b3storyh"></script>
-<script src="data/b3-kit-tnb.js?v=b3storyh"></script>
-<script src="data/b3-kit-nara.js?v=b3storyh"></script>
-<script src="data/b3-foes-ch01.js?v=b3storyh"></script>
-<script src="data/b3-ux-words.js?v=b3storyh"></script>
+<script src="data/b3-rules.js?v=b3storyq"></script>
+<script src="data/b3-status.js?v=b3storyq"></script>
+<script src="data/b3-kit-grace.js?v=b3storyq"></script>
+<script src="data/b3-kit-tom.js?v=b3storyq"></script>
+<script src="data/b3-kit-rose.js?v=b3storyq"></script>
+<script src="data/b3-kit-deedee.js?v=b3storyq"></script>
+<script src="data/b3-kit-tnb.js?v=b3storyq"></script>
+<script src="data/b3-kit-nara.js?v=b3storyq"></script>
+<script src="data/b3-foes-ch01.js?v=b3storyq"></script>
+<script src="data/b3-ux-words.js?v=b3storyq"></script>
 <script>
 // The storybook battle screen, tappable mock (cards c-b3story and c-b3story-exact; plan claude/b3story-plan.md, "Exact to the mockup"). NOT the game: no battle engine, fixed sample numbers.
 // Real data: move names, prices, flavors, short lines, descriptions, statuses and monsters come from the game's data files (data/b3-*.js), loaded
@@ -492,6 +496,7 @@ function base(o){
 }
 const STATES=[
   {id:'start',n:'One monster, Grace’s turn',d:'The Basic is highlighted when a turn opens; it is aimed already, so one tap uses it.',f(){S=base({id:'start'});}},
+  {id:'lowpep',n:'Grace low on Pep (2)',d:'Grace has 2 Pep: the moves she cannot pay for are dimmed, with gold coins for the Pep she has and empty coral rings for what is missing.',f(){S=base({id:'lowpep'});S.mem.grace.pep=2;}},
   {id:'tom',n:'Tom’s turn',d:'Tom’s turn: his name heads the list, his card is raised and his face leads the turn bar.',f(){S=base({id:'tom',actor:'tom'});S.mem.grace.pep=6;}},
   {id:'deedee',n:'Deedee’s turn',d:'Deedee’s turn: the list keeps its place beside the family.',f(){S=base({id:'deedee',actor:'deedee'});S.combo=42;}},
   {id:'five',n:'Five monsters (3 Front, 2 Back)',d:'Each monster has a small plate under it; the aimed one’s full plate sits bottom left.',f(){S=base({id:'five',foes:FIVE()});}},
@@ -596,7 +601,7 @@ const ratio={};
 function safe(){const q=(Q.get('safe')||'').split(',').map(Number);const pr=$('probe'),cs=getComputedStyle(pr);
   const env=[cs.paddingTop,cs.paddingRight,cs.paddingBottom,cs.paddingLeft].map(parseFloat);
   return q.length===4&&q.every(n=>!isNaN(n))?{t:q[0],r:q[1],b:q[2],l:q[3]}:{t:env[0]||0,r:env[1]||0,b:env[2]||0,l:env[3]||0};}
-const D={turns:{x:12,y:15,w:446,h:63},toolsR:18,bar:{x:373,w:280,top:76,bottom:476},plate:{x:96,y:466,w:255},mi:{x:127,y:473,w:238},combo:{x:35,y:546,w:390,h:96},cards:{x:460,y:565,w:435,h:70}};
+const D={turns:{x:12,y:15,w:446,h:63},toolsR:18,bar:{x:373,w:280,top:76,bottom:476,wider:40},plate:{x:96,y:466,w:255},mi:{x:127,y:473,w:238},combo:{x:35,y:546,w:390,h:96},cards:{x:460,y:560,w:435,h:75}};
 // the family's spots (centre x, feet y) and heights, from the picture; three members take the first, second and a spot between the third and fourth
 const SLOT={4:[[710,435],[766,465],[827,482],[877,504]],3:[[710,435],[768,465],[852,493]],2:[[710,435],[766,465]],1:[[710,435]]};
 const FAM_H={grace:155,tom:175,rose:117,deedee:159,tnb:175,nara:97};
@@ -613,6 +618,8 @@ function geo(){
     Object.assign(g,{mode:'wide',z,W,H,dx,dy,ks:1,LX:40,RX:920+dx,BY:505+dy,x0:8,x1:W-8,y0:8,y1:H-8,TB:77});
     g.scene={x:0,y:0,w:W,h:H};g.turns=Object.assign({},D.turns);g.tools={r:W-D.toolsR,y:0};
     g.bar={x:D.bar.x+dx,w:D.bar.w,top:D.bar.top+dy,bottom:D.bar.bottom+dy};
+    // Tom 11-30: the list is 40 px wider than his comp, to the left, so names fit. Only beside one monster (five reach further right), and then it ends above the monster's HP bar.
+    if(S&&S.foes.filter(f=>!f.out).length===1){g.bar.x-=D.bar.wider;g.bar.w+=D.bar.wider;g.bar.top+=3;g.bar.bottom=Math.min(g.bar.bottom,D.mi.y+dy-9);}
     g.plate={x:D.plate.x,y:D.plate.y+dy,w:D.plate.w};g.mi={x:D.mi.x,y:D.mi.y+dy,w:D.mi.w};g.combo={x:D.combo.x+dx,y:D.combo.y+dy,w:D.combo.w,h:D.combo.h};
     g.cards={x:D.cards.x+dx,y:D.cards.y+dy,w:D.cards.w,h:D.cards.h};g.strips=true;return g;}
   const x0=sf.l+pad,x1=RW-sf.r-pad,y0=sf.t+pad,y1=RH-sf.b-pad;Object.assign(g,{x0,x1,y0,y1,TB:44});
@@ -895,7 +902,7 @@ function showBar(slide){
   const r=g.up?{x:g.sheet.x+6,w:g.sheet.w-12,top:g.sheet.y,bottom:g.sheet.y+g.sheet.h}:g.bar;let scr;
   // wide screens: the move's line sits on a paper note beside the list, tied to the gold band (the comp), when the whole list fits without scrolling
   for(const side of g.mode==='wide'?[true,false]:[false]){S.side=side;
-    bar.innerHTML=barHtml();bar.className=side?'side':'';bar.style.display='flex';bar.style.visibility='hidden';scr=bar.querySelector('.scr');
+    bar.innerHTML=barHtml();bar.className=(side?'side':'')+(r.w<300?' nw':'');/* nw: the narrow list (several monsters) keeps the small gap before the price */bar.style.display='flex';bar.style.visibility='hidden';scr=bar.querySelector('.scr');
     Object.assign(bar.style,{left:r.x+'px',width:r.w+'px',top:r.top+'px',maxHeight:(r.bottom-r.top)+'px',height:g.up?(r.bottom-r.top)+'px':'auto'});
     if(!side||scr.scrollHeight<=scr.clientHeight+1)break;}
   // rows sit inside sections, so the highlighted row is measured against the scroll box

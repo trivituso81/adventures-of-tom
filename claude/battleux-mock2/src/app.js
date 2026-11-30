@@ -57,6 +57,7 @@ function base(o){
 }
 const STATES=[
   {id:'start',n:'One monster, Grace’s turn',d:'The Basic is highlighted when a turn opens; it is aimed already, so one tap uses it.',f(){S=base({id:'start'});}},
+  {id:'lowpep',n:'Grace low on Pep (2)',d:'Grace has 2 Pep: the moves she cannot pay for are dimmed, with gold coins for the Pep she has and empty coral rings for what is missing.',f(){S=base({id:'lowpep'});S.mem.grace.pep=2;}},
   {id:'tom',n:'Tom’s turn',d:'Tom’s turn: his name heads the list, his card is raised and his face leads the turn bar.',f(){S=base({id:'tom',actor:'tom'});S.mem.grace.pep=6;}},
   {id:'deedee',n:'Deedee’s turn',d:'Deedee’s turn: the list keeps its place beside the family.',f(){S=base({id:'deedee',actor:'deedee'});S.combo=42;}},
   {id:'five',n:'Five monsters (3 Front, 2 Back)',d:'Each monster has a small plate under it; the aimed one’s full plate sits bottom left.',f(){S=base({id:'five',foes:FIVE()});}},
@@ -161,7 +162,7 @@ const ratio={};
 function safe(){const q=(Q.get('safe')||'').split(',').map(Number);const pr=$('probe'),cs=getComputedStyle(pr);
   const env=[cs.paddingTop,cs.paddingRight,cs.paddingBottom,cs.paddingLeft].map(parseFloat);
   return q.length===4&&q.every(n=>!isNaN(n))?{t:q[0],r:q[1],b:q[2],l:q[3]}:{t:env[0]||0,r:env[1]||0,b:env[2]||0,l:env[3]||0};}
-const D={turns:{x:12,y:15,w:446,h:63},toolsR:18,bar:{x:373,w:280,top:76,bottom:476},plate:{x:96,y:466,w:255},mi:{x:127,y:473,w:238},combo:{x:35,y:546,w:390,h:96},cards:{x:460,y:565,w:435,h:70}};
+const D={turns:{x:12,y:15,w:446,h:63},toolsR:18,bar:{x:373,w:280,top:76,bottom:476,wider:40},plate:{x:96,y:466,w:255},mi:{x:127,y:473,w:238},combo:{x:35,y:546,w:390,h:96},cards:{x:460,y:560,w:435,h:75}};
 // the family's spots (centre x, feet y) and heights, from the picture; three members take the first, second and a spot between the third and fourth
 const SLOT={4:[[710,435],[766,465],[827,482],[877,504]],3:[[710,435],[768,465],[852,493]],2:[[710,435],[766,465]],1:[[710,435]]};
 const FAM_H={grace:155,tom:175,rose:117,deedee:159,tnb:175,nara:97};
@@ -178,6 +179,8 @@ function geo(){
     Object.assign(g,{mode:'wide',z,W,H,dx,dy,ks:1,LX:40,RX:920+dx,BY:505+dy,x0:8,x1:W-8,y0:8,y1:H-8,TB:77});
     g.scene={x:0,y:0,w:W,h:H};g.turns=Object.assign({},D.turns);g.tools={r:W-D.toolsR,y:0};
     g.bar={x:D.bar.x+dx,w:D.bar.w,top:D.bar.top+dy,bottom:D.bar.bottom+dy};
+    // Tom 11-30: the list is 40 px wider than his comp, to the left, so names fit. Only beside one monster (five reach further right), and then it ends above the monster's HP bar.
+    if(S&&S.foes.filter(f=>!f.out).length===1){g.bar.x-=D.bar.wider;g.bar.w+=D.bar.wider;g.bar.top+=3;g.bar.bottom=Math.min(g.bar.bottom,D.mi.y+dy-9);}
     g.plate={x:D.plate.x,y:D.plate.y+dy,w:D.plate.w};g.mi={x:D.mi.x,y:D.mi.y+dy,w:D.mi.w};g.combo={x:D.combo.x+dx,y:D.combo.y+dy,w:D.combo.w,h:D.combo.h};
     g.cards={x:D.cards.x+dx,y:D.cards.y+dy,w:D.cards.w,h:D.cards.h};g.strips=true;return g;}
   const x0=sf.l+pad,x1=RW-sf.r-pad,y0=sf.t+pad,y1=RH-sf.b-pad;Object.assign(g,{x0,x1,y0,y1,TB:44});
@@ -460,7 +463,7 @@ function showBar(slide){
   const r=g.up?{x:g.sheet.x+6,w:g.sheet.w-12,top:g.sheet.y,bottom:g.sheet.y+g.sheet.h}:g.bar;let scr;
   // wide screens: the move's line sits on a paper note beside the list, tied to the gold band (the comp), when the whole list fits without scrolling
   for(const side of g.mode==='wide'?[true,false]:[false]){S.side=side;
-    bar.innerHTML=barHtml();bar.className=side?'side':'';bar.style.display='flex';bar.style.visibility='hidden';scr=bar.querySelector('.scr');
+    bar.innerHTML=barHtml();bar.className=(side?'side':'')+(r.w<300?' nw':'');/* nw: the narrow list (several monsters) keeps the small gap before the price */bar.style.display='flex';bar.style.visibility='hidden';scr=bar.querySelector('.scr');
     Object.assign(bar.style,{left:r.x+'px',width:r.w+'px',top:r.top+'px',maxHeight:(r.bottom-r.top)+'px',height:g.up?(r.bottom-r.top)+'px':'auto'});
     if(!side||scr.scrollHeight<=scr.clientHeight+1)break;}
   // rows sit inside sections, so the highlighted row is measured against the scroll box

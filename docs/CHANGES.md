@@ -14,6 +14,21 @@ Card c-bgtest-fix. Test only, plus one page fix. Full game test skipped (Battle 
 
 Card c-guidetakes. Tom (11-28 13:10): "How come you know how many takes there have been and I don't". A line under the status line says how many takes, the total spent, how many today and which is in the game; under the take card a Takes list shows each take (number, when, cost, the check in short words, In the game / Showing) and a tap shows that take for free. Decision buttons stay on the newest ready take. Page only (`battle-guide.html`); nothing is spent. Full game test skipped under the Battle Guide rule; ran `guideclear_test.py` (T1 to T5 pass; C1 failed before this build), `movebench/page_test.py`, `board_check.py`. Pictures looked at: `tools/shots/guidetakes-list.png`, `guidetakes-older.png`, `guidetakes-landscape.png`. `battle_guide_test.py` still stops at its line 198 from an older phase, not fixed.
 
+## b3storyq (2026-11-30): battle screen mock, second review list: a wider list, brighter coins, the note centred, tidier cards, a low Pep state
+
+Tom (11-30 10:05) pasted a second review list of six points. Mock only (`battle-story.html`, built from `claude/battleux-mock2/src/`). The game's own battle screen and rules are unchanged.
+
+| Review point | What changed |
+|---|---|
+| 1. Coins blend into the gold row | Filled coins on the highlighted row have a cream ring and a dark edge, with more space between them. |
+| 2. Note sits too high, tight at the bottom | The note is centred on its row (the band meets the middle of the scroll rod) and has 5 px more under its last line. |
+| 3. Widen the list 36 to 44 px | 40 px wider, to the left, beside one monster (`D.bar.wider`). At least 12 px between a name and its price. Medium names take one line. With several monsters the list keeps its old width, because they stand where the extra width would go. |
+| 4. "Collector" touches the plaque edge | The Vibe banners are 6 px wider and the name sits inside the trim. |
+| 5. Party cards | The preview pills (for example "Goes right after Grace") stay inside their own card's width, stacked above it. All four cards are 5 px taller, so the Pep row sits inside the frame and the acting member's Pep pill hangs clear of it. |
+| 6. Low Pep state | New mock state "Grace low on Pep (2)": moves she cannot pay for are dimmed, with gold coins for the Pep she has and empty coral rings for the rest. |
+
+The list is now wider than the 11-29 comp on purpose. `tools/b3story_test.py` moves the comp's left edge for the list pieces by 40 px (`WIDER`, `moved`) and still holds everything to 12 px. It passes in full at all six sizes (largest distance 11 px).
+
 ## b3storyh (2026-11-30): the battle screen mock shows damage and Pushed back! only when the hit lands, plus eight review fixes to the list
 
 Tom (11-30 09:20): "Why is the damage and pushback sitting as static? They should only happen after a hit lands on them as needed. No complicated logic or needing to stick exactly to the battle system but I wan to test every element of this mock". Then (09:28) a review list of eight points on the list of moves.
