@@ -18371,8 +18371,21 @@
    "group": "Battle effects"
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vfx-timeline-chevrons-v1.png",
+     "date": "2026-11-30",
+     "from": "v1",
+     "at": 1796003218866,
+     "srv": "prop-vfx-timeline-chevrons@20261129T180251",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vfx-timeline-chevrons",
    "tab": "Props",
