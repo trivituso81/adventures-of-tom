@@ -80,11 +80,13 @@
    "auto": "Automatic",
    "back_to_auto": "Back to automatic",
    "staged_label": "The hit lands",
-   "staged_hint_mark": "the hit is the moment \"{mark}\"{pic}; change it in Stage and objects, Name this moment",
+   "staged_hint_mark": "the hit is the moment \"{mark}\"{pic}. Stop the preview where it should land and tap Set to where the preview is; - and + move it one picture. Steps at that moment move with it",
    "staged_hint_pic": ", picture {n} of the body video",
-   "staged_hint_step": "the hit is step {n} in Stage and objects; change it there",
+   "staged_hint_step": "the hit is step {n} in Stage and objects. Stop the preview where it should land and tap Set to where the preview is",
    "unit": "s",
-   "none": "No hit in this move"
+   "none": "No hit in this move",
+   "pic_less": "The hit, one picture earlier",
+   "pic_more": "The hit, one picture later"
   },
   "freeze": {
    "label": "Freeze on the hit",

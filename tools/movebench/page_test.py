@@ -289,7 +289,9 @@ with sync_playwright() as pw:
     open_anim(pg, 'move:lounge_pass_flex')
     if pg.locator('#wbhit').count() != 0 or pg.locator('#wbhitval').count() != 1: fail('a staged move (Lounge Pass Flex) does not show its hit read-only')
     hint = pg.evaluate("()=>document.getElementById('wbhithint').textContent")
-    if 'swat' not in hint or 'picture 24' not in hint or 'Stage and objects' not in hint: fail('the staged hit does not say where it comes from in words he can act on (the swat moment, picture 24, where to change it): %r' % hint)
+    if 'swat' not in hint or 'picture 24' not in hint or 'Set to where the preview is' not in hint: fail('the staged hit does not say where it comes from in words he can act on (the swat moment, picture 24, how to move it): %r' % hint)
+    for sel in ('[data-wb="hitmark"]', '[data-wb="hitmark-"]', '[data-wb="hitmark+"]'):
+        if pg.locator(sel).count() != 1: fail('hitmark1: the staged hit row has no %s button' % sel)
     rl = run_of(pg)
     # stageapproach1: every Timing control shown on a staged move changes the run the preview reports (Lounge Pass Flex runs in place until he picks Runs to the monster)
     if rl['runInSec'] is not None: fail('Lounge Pass Flex runs in at first (%s s) although its approach is automatic' % rl['runInSec'])
@@ -306,6 +308,27 @@ with sync_playwright() as pw:
         if not (r and r['shakePx'] == v): fail('staged Screen shake %s: the preview reports %s px, expected %d' % (lab, r and r['shakePx'], v))
     r = change(pg, '[data-wb="hitStop:7"]', 'staged freeze Long')
     if not (r and near(r['holdSec'], 7 / 24, .02)): fail('Lounge Pass Flex freeze Long reports %s s' % (r and r['holdSec']))
+    # hitmark1: the staged hit moves from Timing: + and - one picture, Set to where the preview is, and the words step at the moment moves with it; Undo puts it back
+    mk = lambda: pg.evaluate("()=>{const m=(WB.draft.body&&WB.draft.body.marks)||{};return m.swat||null;}")
+    ms = pg.evaluate("()=>wbTrimOf().C.ms")
+    h0 = run_of(pg)['hit']
+    r = change(pg, '[data-wb="hitmark+"]', 'staged hit one picture later')
+    if mk() != {'pic': 25} or not (r and near(r['hit'], h0 + (ms[25] - ms[24]) / 1000, .03)): fail('hitmark1: + did not move the hit one picture later: swat %s, hit %s, expected 25 and %s' % (mk(), r and r['hit'], h0 + (ms[25] - ms[24]) / 1000))
+    r = change(pg, '[data-wb="hitmark-"]', 'staged hit one picture earlier')
+    if mk() != {'pic': 24} or not (r and near(r['hit'], h0, .03)): fail('hitmark1: - did not move the hit back: swat %s, hit %s, expected 24 and %s' % (mk(), r and r['hit'], h0))
+    r0 = run_of(pg); off = (r0.get('off') or 0) + (r0.get('runInSec') or 0)   # the video starts after the run to the monster
+    pg.evaluate('()=>{window.__old=BENCH.tl;}')   # the playhead held where a finger dragged it, then the button (a click with no pointer, so the drag is not ended first)
+    pg.evaluate("(t)=>{BENCH.drag=true;BENCH.dragT=t;document.querySelector('[data-wb=\"hitmark\"]').click();BENCH.drag=false;}", off + (ms[12] - ms[0]) / 1000 + .01)
+    try: pg.wait_for_function('()=>BENCH.tl&&BENCH.tl!==window.__old&&BENCH.tl.run', timeout=90000)
+    except Exception: fail('hitmark1: Set to where the preview is: the preview did not report a new run')
+    r = run_of(pg)
+    want = off + (ms[12] - ms[0]) / 1000
+    if mk() != {'pic': 12} or not (r and near(r['hit'], want, .05)): fail('hitmark1: Set to where the preview is put the hit on %s at %s s, expected picture 12 at %s s' % (mk(), r and r['hit'], want))
+    hint = pg.evaluate("()=>document.getElementById('wbhithint').textContent")
+    if 'picture 12' not in hint: fail('hitmark1: the hint does not follow the moved hit: %r' % hint)
+    r = change(pg, '#wbundo', 'staged hit Undo')
+    if mk() != {'pic': 24} or not (r and near(r['hit'], h0, .03)): fail('hitmark1: Undo did not put the hit back on picture 24: %s, hit %s' % (mk(), r and r['hit']))
+    pg.screenshot(path=os.path.join(OUT, 'page-staged-hitmark.png'))
     sec = pg.evaluate("()=>[...document.querySelectorAll('#s-stage .fxm b, #s-effects .fxm b, #s-sound li')].map(l=>l.textContent)")
     if not any('NOT ON THE LIST' in x for x in sec) or not any('Brass rings' in x for x in sec) or not any('ding' in x for x in sec): fail('the Stage and Sound lists and the Effects list do not show what the spec holds: %s' % sec[:4])
     pg.screenshot(path=os.path.join(OUT, 'page-staged-lounge-pass-flex.png'))

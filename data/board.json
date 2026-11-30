@@ -9343,9 +9343,9 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Move Workbench: the hit of a staged move could not be moved",
-   "next": "Being built in this conversation: Set to where the preview is, plus one picture earlier and later, on The hit lands for a staged move.",
+   "next": "Built and shipped as hitmark1: The hit lands, in Timing, now moves a staged move's hit. Set to where the preview is puts it on the picture the preview is on; - and + move it one picture; the words step and anything else at that moment move with it. Nothing for Tom to check (tested); he uses it when he wants. Edit clip still renumbers the pictures of a new take, so the hit picture can be wrong on an edited take: card c-editmarks.",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "nothing for Tom: c-editmarks",
    "created": "2026-11-28",
    "changed": "2026-11-30",
    "chat": {
@@ -9377,6 +9377,10 @@
     {
      "d": "2026-11-30",
      "t": "Session started from Tom's chat (10:24): \"You can execute this work\". Tom (10:17): \"I can't figure out how to speed up the part before the hit or change when the hit animation should begin\"."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as hitmark1. Also fixed: Name this moment put the moment 0.55 s late on a move that runs to the monster (the run was counted as part of the video)."
     }
    ],
    "rescue": {
@@ -12037,6 +12041,38 @@
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30"
+  },
+  {
+   "id": "c-editmarks",
+   "tag": "editmarks1",
+   "title": "Edit clip: keep the hit on the right picture",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "up",
+   "next": "An edited take (Edit clip: speed, delete, trim) has fewer or different pictures, but a staged move's named moments (Lounge Pass Flex: swat, picture 24) keep their old picture numbers, so after Use this one the hit and the words land on the wrong picture. Make Use this one of an edited take carry the moments over through the recipe.",
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Added by hitmark1. Tom (10:17): \"I can't figure out how to speed up the part before the hit or change when the hit animation should begin\". Found while answering: speeding up the start in Edit clip would leave the hit pinned to the old picture 24."
+    }
+   ],
+   "prompt": {
+    "what": "Makes an edited take keep a staged move's hit and named moments on the same moment of the motion when it is put in the game.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the steps are not written; the session works out where Use this one should map the pictures)",
+    "effort": "medium (one mapping through a recipe that already exists, tests exist)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-editmarks in data/board.json with its history. Your first push is the commit board: start c-editmarks. In the Battle Guide, Edit clip saves a recipe on the take (battle-guide.html edSave, tools/guidegen/edit_clip.py edit_seq gives the picture order). A staged move names moments by picture (the move file in data/moves/ body.marks {pic}, read by engine/b3-stage.js b3gMarkMs; body.sound.at is a picture too). When Use this one puts an edited take in the game (tools/guidegen/apply.py, use_take.py), map every {pic} mark and the sound picture of that move through the recipe to the first place that picture plays in the new take (a picture the edit removed goes to the nearest kept one, and the history line says so). Test it on move:lounge_pass_flex with a recipe that plays pictures 0 to 23 at 2x: swat must land on the new picture of old picture 24. Add the case to tools/guidegen/apply_test.py, run it and python3 -I tools/movebench/page_test.py. Build tag editmarks1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [

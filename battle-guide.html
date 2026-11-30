@@ -2437,9 +2437,12 @@ function wbPaint(){
     vf.textContent=(fin?W('save.finished_line',{date:wbDate(fin.at),build:fin.build||W('save.not_yet')}):W('save.never'))+(fin&&fin.rev<WB.file.rev&&lg?' '+W('save.latest_change',{who:W('versions.'+(lg.by==='tom'?'you':lg.by==='claude'?'claude':'migration')),what:lg.what}):'');}
   const hc=$('wbhitc');
   if(hc){
-    if(wbStaged()){const c=(WB.draft||WB.base).timing.contact,si=stgList().findIndex(s=>s.id===c.step);hc.innerHTML='<span class="wbval" id="wbhitval">'+(run&&run.hit!=null?esc(wbFmt(run.hit)+' '+W('timing.hit.unit')):'')+'</span>';
-      const mk=c.mark!=null?stgMarks()[c.mark]:null;   // stageapproach1: say where the staged hit comes from in words he can act on
-      $('wbhithint').textContent=c.mark!=null?W('timing.hit.staged_hint_mark',{mark:c.mark,pic:mk&&mk.pic!=null?W('timing.hit.staged_hint_pic',{n:mk.pic}):''}):W('timing.hit.staged_hint_step',{n:si>=0?si+1:(+c.step+1)||'?'});}
+    if(wbStaged()){const c=(WB.draft||WB.base).timing.contact,si=stgList().findIndex(s=>s.id===c.step),hp=c.mark!=null?wbHitPic():null,T=hp!=null?wbTrimOf():null;
+      hc.innerHTML='<span class="wbval" id="wbhitval">'+(run&&run.hit!=null?esc(wbFmt(run.hit)+' '+W('timing.hit.unit')):'')+'</span>'   // hitmark1: the staged hit moves from here
+        +'<button type="button" class="wbc" data-wb="hitmark">'+esc(W('timing.hit.set'))+'</button>'
+        +(hp!=null?'<button type="button" class="wbc wbstep" data-wb="hitmark-" aria-label="'+esc(W('timing.hit.pic_less'))+'"'+(hp<=T.from?' disabled':'')+'>-</button><button type="button" class="wbc wbstep" data-wb="hitmark+" aria-label="'+esc(W('timing.hit.pic_more'))+'"'+(hp>=T.to?' disabled':'')+'>+</button>':'');
+      // stageapproach1: say where the staged hit comes from in words he can act on
+      $('wbhithint').textContent=c.mark!=null?W('timing.hit.staged_hint_mark',{mark:c.mark,pic:hp!=null?W('timing.hit.staged_hint_pic',{n:hp}):''}):W('timing.hit.staged_hint_step',{n:si>=0?si+1:(+c.step+1)||'?'});}
     else{
       const auto=t.contact==null||t.contact==='auto',shown=run&&run.hit!=null?wbFmt(run.hit):'';
       hc.innerHTML='<input type="number" class="wbnum" id="wbhit" min="0" max="14" step="0.05" inputmode="decimal" aria-label="'+esc(W('timing.hit.label'))+'" value="'+esc(shown)+'"><span class="hint">'+esc(W('timing.hit.unit'))+'</span>'
@@ -2595,6 +2598,8 @@ function wbClick(e){
   if(f==='pace'){const o=WA('timing.pace.options').find(x=>x.k===v);if(o)wbEdit({approachSec:o.in,returnSec:o.out});return;}
   if(f==='gap'){const o=WA('timing.gap.options').find(x=>x.k===v);if(o)wbEdit({gap:o.v});return;}
   if(f==='hitauto')return wbEdit({contact:null});
+  if(f==='hitmark')return wbHitMarkNow();
+  if(f==='hitmark-'||f==='hitmark+'){const p=wbHitPic();if(p!=null)wbHitMove(p+(f==='hitmark+'?1:-1));return;}
   if(f==='hitset'){const m=wbMoment();if(m==null)return;return wbEdit({contact:{sec:Math.max(0,Math.min(12,Math.round((m-wbClipStart())*100)/100))}});}
 }
 document.addEventListener('click',wbClick);
@@ -2841,6 +2846,9 @@ function stgRun(){const r=wbRun();return r&&r.staged?r:null;}
 function stgTimes(){if(WB.stgScope==='setpiece')return null;const r=stgRun(),l=stgList();return r&&r.steps&&r.steps.length===l.length?r.steps:null;}
 // seconds from the start of the move at the preview's moment (the preview clock starts a little before the move)
 function stgNowSec(){const m=wbMoment(),r=wbRun();if(m==null)return null;const off=r&&r.off!=null?r.off:0;return Math.max(0,stgR(m-off));}
+// hitmark1: where the preview is in the VIDEO (a named moment is a picture or a share of the video): a run to the monster comes before the video, so it is taken off too.
+// A step at a time keeps stgNowSec: those times count from the start of the stage, run included (tools/movebench/stage_test.py).
+function stgClipSec(){const m=wbMoment(),r=wbRun();if(m==null)return null;const off=(r&&r.off!=null?r.off:0)+(r&&r.runInSec?r.runInSec:0);return Math.max(0,stgR(m-off));}
 function stgOrder(l){const t=stgTimes();return l.map((s,i)=>i).sort((a,b)=>t?(t[a]-t[b]||a-b):a-b);}
 // ---- the sentence ----
 function stgSentence(s){
@@ -3070,7 +3078,7 @@ function stgAct(b){
   }
   if(a==='setnow'){const t=stgNowSec();if(t==null)return;wbEditStage(l=>{l[k].at=t===0?0:t;});return wbStagePaint();}
   if(a==='name'){
-    const inp=$('stgname'),msg=$('stgnamemsg'),nm=String(inp&&inp.value||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,16),r=wbRun(),t=stgNowSec();
+    const inp=$('stgname'),msg=$('stgnamemsg'),nm=String(inp&&inp.value||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,16),r=wbRun(),t=stgClipSec();
     if(!nm){if(msg)msg.textContent=W('stage.name_bad');return;}
     if(stgMarks()[nm]!=null){if(msg)msg.textContent=W('stage.name_taken');return;}
     if(!r||!r.clipSec||t==null){if(msg)msg.textContent=W('stage.name_novideo');return;}
@@ -3247,6 +3255,31 @@ document.addEventListener('pointerup',wbTrimEnd,true);document.addEventListener(
 function wbEditMarks(fn){
   const m=wbClone((WB.draft.body&&WB.draft.body.marks)||{});fn(m);
   WB.draft.body=Object.assign({},WB.draft.body||{});if(Object.keys(m).length)WB.draft.body.marks=m;else delete WB.draft.body.marks;
+}
+// ---------- hitmark1: the hit of a staged move moves from Timing ----------
+// A staged move's hit is a named moment (timing.contact {mark}) or a step ({step}). Set to where the preview is moves that moment to the picture the preview is on (written as {pic},
+// a picture of the whole video, so a Trim leaves it on the same picture, engine/b3-stage.js b3gMarkMs); - and + move it one picture. A step hit gets the preview's time instead.
+// Every step that happens at that moment (the words, a sound) moves with it.
+function wbHitPic(){   // the picture of the whole video the hit moment is on, or null
+  const c=(((WB.draft||WB.base)||{}).timing||{}).contact,T=wbTrimOf();if(!c||c.mark==null||!T)return null;const m=stgMarks()[c.mark];if(!m)return null;
+  if(m.pic!=null)return Math.max(T.from,Math.min(T.to,m.pic));
+  const ms=T.C.ms,m0=ms[T.from],end=T.to+1<T.n?ms[T.to+1]:T.C.dur,want=m.f!=null?m.f*(end-m0):m.ms!=null?m.ms:null;if(want==null)return null;
+  let p=T.from;for(let i=T.from;i<=T.to;i++){if(ms[i]-m0<=want+0.5)p=i;else break;}return p;
+}
+function wbHitPicNow(){   // the picture the preview is on, or null
+  const T=wbTrimOf(),t=stgClipSec();if(!T||t==null)return null;const ms=T.C.ms,m0=ms[T.from],want=t*1000;
+  let p=T.from;for(let i=T.from;i<=T.to;i++){if(ms[i]-m0<=want+0.5)p=i;else break;}return p;
+}
+function wbHitMove(pic){
+  const c=(WB.draft||WB.base).timing.contact,T=wbTrimOf();if(!c||c.mark==null||!T)return;pic=Math.max(T.from,Math.min(T.to,Math.round(pic)));
+  const cur=stgMarks()[c.mark];if(cur&&cur.pic===pic&&Object.keys(cur).length===1)return;
+  WB.undo.push(JSON.stringify(WB.draft));if(WB.undo.length>60)WB.undo.shift();WB.fxk=null;WB.confirm=false;WB.msg=null;
+  wbEditMarks(m=>{m[c.mark]={pic};});wbSend();wbPaint();benchReplay();
+}
+function wbHitMarkNow(){
+  const c=(WB.draft||WB.base).timing.contact;if(!c)return;
+  if(c.mark!=null){const p=wbHitPicNow();if(p!=null)wbHitMove(p);return;}
+  if(c.step!=null){const t=stgNowSec();if(t==null)return;wbEditStage(l=>{const s=l.find(x=>x.id===c.step);if(s)s.at=t===0?0:t;});benchReplay();}
 }
 // ---------- movebench11: lasting things, when it answers, the set piece ----------
 // Three more parts of a spec (plan b.2): stage.lasting (a thing that stays while a status is on someone), answer (the counter video and the effects that play with it) and
