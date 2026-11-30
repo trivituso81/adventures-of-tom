@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:giddyup_tata_launch",
- "rev": 4,
+ "rev": 5,
  "live": {
   "body": {
    "clip": "rose_giddyup",
@@ -151,6 +151,12 @@
    "at": "2026-11-28T21:46:32-08:00",
    "by": "tom",
    "what": "finished with no change"
+  },
+  {
+   "rev": 5,
+   "at": "2026-11-30T01:01:07Z",
+   "by": "claude",
+   "what": "move:giddyup_tata_launch: video rose_giddyup from the Battle Guide"
   }
  ]
 }

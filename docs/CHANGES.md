@@ -1,3 +1,11 @@
+## guideuse-46331876712 (2026-11-30): Lamb-Tuck Ankle Tackle (rose), The Floor Is Lava! (rose), "Giddyup, Tata!" Launch (rose), Double-Lamby Return-Cart Blitz (rose) now plays a video chosen in the Battle Guide
+
+Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.
+- Lamb-Tuck Ankle Tackle (`move:lamb_tuck_ankle_tackle`, rev 3): Wan job rose-tacklelunge is now rev 3 (prompt file tools/art-library/prompts/wan-rose-tacklelunge-v3.txt); clip rose_tackle cut (50 pictures, 0 to 147 step 3, impact 66, 1.5x); move:lamb_tuck_ankle_tackle plays clip rose_tackle (data/moves/move-lamb-tuck-ankle-tackle.json)
+- The Floor Is Lava! (`move:the_floor_is_lava`, rev 3): Wan job rose-lavahop is now rev 3 (prompt file tools/art-library/prompts/wan-rose-lavahop-v3.txt); clip rose_lava cut (46 pictures, 0 to 135 step 3, impact 57, 1.5x); move:the_floor_is_lava plays clip rose_lava (data/moves/move-the-floor-is-lava.json)
+- "Giddyup, Tata!" Launch (`move:giddyup_tata_launch`, rev 10): Wan job rose-giddyup is now rev 10 (prompt file tools/art-library/prompts/wan-rose-giddyup-v10.txt); clip rose_giddyup cut (46 pictures, 0 to 135 step 3, impact 105, 1.5x); move:giddyup_tata_launch plays clip rose_giddyup (data/moves/move-giddyup-tata-launch.json)
+- Double-Lamby Return-Cart Blitz (`move:double_lamby_return_cart_blitz`, rev 3): Wan job rose-doublelamby is now rev 3 (prompt file tools/art-library/prompts/wan-rose-doublelamby-v3.txt); clip rose_doublelamby cut (48 pictures, 0 to 141 step 3, impact 72, 1.5x); script tag added to index.html; move:double_lamby_return_cart_blitz plays clip rose_doublelamby (data/moves/move-double-lamby-return-cart-blitz.json)
+
 ## movespec-46330878880 (2026-11-30): 1 animation finished in the Move Workbench is now in the game
 
 Card c-movebench-6. Put in the game by the move-apply Action from what Tom tapped Finished on in the Battle Guide: `move:the_floor_is_lava`. Not seen on the phone yet.

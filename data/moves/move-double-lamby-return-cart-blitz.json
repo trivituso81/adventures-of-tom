@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:double_lamby_return_cart_blitz",
- "rev": 4,
+ "rev": 5,
  "live": {
   "body": {
    "clip": "rose_doublelamby",
@@ -16,7 +16,8 @@
     "hero": {
      "f": 0.85
     }
-   }
+   },
+   "until": "rose_doublelamby"
   },
   "timing": {
    "contact": {
@@ -244,6 +245,12 @@
    "at": "2026-11-28T21:47:11-08:00",
    "by": "tom",
    "what": "finished with no change"
+  },
+  {
+   "rev": 5,
+   "at": "2026-11-30T01:01:26Z",
+   "by": "claude",
+   "what": "move:double_lamby_return_cart_blitz: video rose_doublelamby from the Battle Guide"
   }
  ]
 }

@@ -1,10 +1,10 @@
 {
  "v": 1,
  "id": "move:lamb_tuck_ankle_tackle",
- "rev": 4,
+ "rev": 5,
  "live": {
   "body": {
-   "clip": "rose_tacklelunge",
+   "clip": "rose_tackle",
    "motion": "strike",
    "marks": {
     "dash": {
@@ -93,6 +93,12 @@
    "at": "2026-11-28T21:48:57-08:00",
    "by": "tom",
    "what": "finished with no change"
+  },
+  {
+   "rev": 5,
+   "at": "2026-11-30T01:00:32Z",
+   "by": "claude",
+   "what": "move:lamb_tuck_ankle_tackle: video rose_tackle from the Battle Guide"
   }
  ]
 }
