@@ -12,7 +12,7 @@
 // A gate in a map spec points at its site with `art: '<site>'` (data/maps-le.js, data/maps-la.js, data/bonus-nine-scoops.js). The picture shows
 // locked while any gate that names the site still matches its `cond`, and open once none does. It is drawn in the actors' depth order, behind
 // everyone standing on or south of the rectangle, so it never covers a character. Test: python3 tools/gate_art_test.py
-const GATE_V='gatelayer1';
+const GATE_V='artbake1643';
 // Pictures baked so far (bake_gate_art.py rewrites this line; the game asks for no other file, so a picture still waiting in the Art Library is never fetched).
 const GATE_HAVE=['backlot-stage7-locked','backlot-stage7-open','blvd-studio-locked','blvd-studio-open','blvd-trail-locked','jpark-barn-locked','jpark-barn-open','jpark-oak-locked','row-amyhouse-locked','row-amyhouse-open','row-pier-locked','stage7-catwalk-locked','town-hollow-locked','town-school-locked','town-school-open'];
 const GATE_ART={

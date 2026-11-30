@@ -1,3 +1,10 @@
+## 2026-11-30 (1): Art Library bake, prop-gate-town-school-open (`artbake1643`, made by the art-bake Action)
+
+- Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
+- prop-gate-town-school-open: background keyed from the corner colour rgb(92, 90, 57)
+- prop-gate-town-school-open: `bake_gate_art.py town-school open` ran from art/raw/props/prop-gate-town-school-open-v2.png
+- Not seen on the phone yet. If something is stale, press RELOAD on the title screen first.
+
 ## guideuse-46336196280 (2026-11-30): Soup-Dumpling Squeeze (grace) now plays a video chosen in the Battle Guide
 
 Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.
