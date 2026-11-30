@@ -11979,7 +11979,7 @@
    "id": "c-b3story-qa3",
    "tag": "b3storyr",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle screen mock: third review list (list follows member)",
    "next": "Done: the list moves toward the acting member (up to 55 px on the Duo) with a small pointer, the gold row fills its whole row, moves that cost too much show muted gold coins and coral rings, the note is centred with more room, and the cards' Pep row sits clear of the border. Nothing for you on this card.",
@@ -12006,9 +12006,14 @@
     {
      "d": "2026-11-30",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as b3storyr: battle screen mock, third review list: the list follows the acting member, full-height gold row, clearer shortfall coins"
     }
    ],
-   "after": "nothing for Tom: c-b3story-fine1"
+   "after": "nothing for Tom: c-b3story-fine1",
+   "done": "2026-11-30"
   },
   {
    "id": "t-svc-voice-gen",
@@ -12049,11 +12054,12 @@
    "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
    "title": "Battle screen: fine tune the mock to your new comp (11-29)",
    "first": "2026-11-29T23:30:51-08:00",
-   "last": "2026-11-30T10:45:38-08:00",
+   "last": "2026-11-30T10:54:57-08:00",
    "tags": [
     "b3storyf",
     "b3storyh",
-    "b3storyq"
+    "b3storyq",
+    "b3storyr"
    ],
    "cards": [
     "c-b3story-fine",
@@ -19642,8 +19648,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "fb506c58ec309af53c7f95e41db9b8f5cafb8995",
- "synced_at": "2026-11-30T18:46:21+00:00",
+ "synced": "5e551b7dd35f5af3605cff70df9eed21a84fd212",
+ "synced_at": "2026-11-30T18:55:58+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
