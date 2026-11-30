@@ -11674,6 +11674,37 @@
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30"
+  },
+  {
+   "id": "c-b3portplan",
+   "tag": "b3portplan",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle System",
+   "title": "Battle screen: split the game build into checked steps",
+   "next": "In progress: Tom approved the mock. This writes the step by step port plan with its checks and the cards that carry it out.",
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
+    "opening": "\"good - go ahead and close the play card and build this storybook look into the game's battle screen\""
+   },
+   "prompt": {
+    "what": "Writes the plan that splits the storybook battle screen's game build into small checked steps, and the cards for them.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: a plan and cards from a finished mock)",
+    "effort": "medium (the design is finished)",
+    "text": "Tom approved the storybook mock (build b3storys). Read CLAUDE.md, claude/handoff-rules.md and claude/b3story-plan.md, then carry on from this card's next and history. Build name b3portplan. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Added by this session's push. Tom, 11-30 14:41: \"good - go ahead and close the play card and build this storybook look into the game's battle screen. Feel free to create cards or tasks that we can assign to lesser models to deliver this, while ensuring that we meet the same level of quality as we've just spent iterating for quite a while\""
+    }
+   ],
+   "after": "nothing for Tom: c-b3port1"
   }
  ],
  "sessions": [
