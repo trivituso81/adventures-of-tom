@@ -152,8 +152,8 @@ function plateFoe(){if(S.look&&S.look.f)return foeBy(S.look.f);const a=aimedFoes
   if(S.lastFoe&&foeBy(S.lastFoe)&&!foeBy(S.lastFoe).out)return foeBy(S.lastFoe);return liveFoes()[0]||S.foes[0];}
 
 // ---------------------------------------------------------------- geometry
-// Where everything stands comes from Tom's mockup picture (claude/battleux-mock2/tom-mockup-2026-11-27.jpg), measured at 951 px wide and
-// written down in the plan's table "Exact to the mockup". The picture is 951 x 713; the Duo is 951 x 648, so the 65 px that go are sky:
+// Where everything stands comes from Tom's comp of 11-29 (claude/battleux-mock2/tom-mockup-2026-11-29.jpg; it replaced the 11-27 picture),
+// measured at 951 px wide and written down in the plan's table "Fine tune 2". The picture is 951 x 713; the Duo is 951 x 648, so the 65 px that go are sky:
 // the turn bar and the tools keep their distance from the top, everything else keeps its distance from the bottom.
 // The numbers below are that 951 x 648 design. A wider or taller screen keeps the left group (turn bar, monsters, plate) on the left and the
 // right group (tools, list, family, Combo bar, party cards) on the right; a screen bigger both ways shows the design scaled up as one piece.
@@ -161,13 +161,15 @@ const ratio={};
 function safe(){const q=(Q.get('safe')||'').split(',').map(Number);const pr=$('probe'),cs=getComputedStyle(pr);
   const env=[cs.paddingTop,cs.paddingRight,cs.paddingBottom,cs.paddingLeft].map(parseFloat);
   return q.length===4&&q.every(n=>!isNaN(n))?{t:q[0],r:q[1],b:q[2],l:q[3]}:{t:env[0]||0,r:env[1]||0,b:env[2]||0,l:env[3]||0};}
-const D={turns:{x:12,y:13,w:513,h:64},toolsR:22,bar:{x:396,w:284,top:130,bottom:481},plate:{x:96,y:466,w:255},combo:{x:440,y:483,w:420,h:88},cards:{x:430,y:571,w:434,h:66}};
+const D={turns:{x:12,y:15,w:446,h:63},toolsR:18,bar:{x:373,w:280,top:76,bottom:476},plate:{x:96,y:466,w:255},mi:{x:127,y:473,w:238},combo:{x:35,y:546,w:390,h:96},cards:{x:460,y:565,w:435,h:70}};
 // the family's spots (centre x, feet y) and heights, from the picture; three members take the first, second and a spot between the third and fourth
-const SLOT={4:[[715,432],[768,460],[830,475],[879,501]],3:[[715,432],[770,460],[852,492]],2:[[715,432],[768,460]],1:[[715,432]]};
-const FAM_H={grace:169,tom:182,rose:126,deedee:169,tnb:182,nara:104};
+const SLOT={4:[[710,435],[766,465],[827,482],[877,504]],3:[[710,435],[768,465],[852,493]],2:[[710,435],[766,465]],1:[[710,435]]};
+const FAM_H={grace:155,tom:175,rose:117,deedee:159,tnb:175,nara:97};
 // the monsters: one stands where The Big One stands in the picture; more than one share that ground, Front row nearer the family
-const FOE_W={bigone:324},FOE_ONE=[214,447],FOE_F={1:[[300,400]],2:[[320,300],[262,430]],3:[[330,245],[228,330],[330,415]]},FOE_B={1:[[118,340]],2:[[112,270],[118,400]]};
-const FOE_HOVER={skeeter:14},RING_AT={bigone:[.52,.587]};
+const FOE_W={bigone:311},FOE_ONE=[188,452],FOE_F={1:[[300,400]],2:[[320,300],[262,430]],3:[[330,245],[228,330],[330,415]]},FOE_B={1:[[118,340]],2:[[112,270],[118,400]]};
+const FOE_HOVER={skeeter:14};
+// the forecast on one big monster, as the 11-29 comp draws it: the damage burst at the top right of its head, the chips across its belly (share of its box)
+const BURST_AT={bigone:[.855,.016]},CHIPS_AT={bigone:[.813,.704]};   // the 11-29 comp (23:42): the damage burst top right of the head, Pushed back! as a starburst on the belly
 function geo(){
   const RW=innerWidth,RH=innerHeight,sf=safe(),up=RH>RW,short=!up&&RH<500,pad=8,gap=6;
   const g={up,short,sf,pad,gap,z:1,W:RW,H:RH};
@@ -176,7 +178,7 @@ function geo(){
     Object.assign(g,{mode:'wide',z,W,H,dx,dy,ks:1,LX:40,RX:920+dx,BY:505+dy,x0:8,x1:W-8,y0:8,y1:H-8,TB:77});
     g.scene={x:0,y:0,w:W,h:H};g.turns=Object.assign({},D.turns);g.tools={r:W-D.toolsR,y:0};
     g.bar={x:D.bar.x+dx,w:D.bar.w,top:D.bar.top+dy,bottom:D.bar.bottom+dy};
-    g.plate={x:D.plate.x,y:D.plate.y+dy,w:D.plate.w};g.combo={x:D.combo.x+dx,y:D.combo.y+dy,w:D.combo.w,h:D.combo.h};
+    g.plate={x:D.plate.x,y:D.plate.y+dy,w:D.plate.w};g.mi={x:D.mi.x,y:D.mi.y+dy,w:D.mi.w};g.combo={x:D.combo.x+dx,y:D.combo.y+dy,w:D.combo.w,h:D.combo.h};
     g.cards={x:D.cards.x+dx,y:D.cards.y+dy,w:D.cards.w,h:D.cards.h};g.strips=true;return g;}
   const x0=sf.l+pad,x1=RW-sf.r-pad,y0=sf.t+pad,y1=RH-sf.b-pad;Object.assign(g,{x0,x1,y0,y1,TB:44});
   if(up){
@@ -222,9 +224,17 @@ function stChip(id){const s=B3_STATUS[id];if(!s)return '';const bad=s.kind==='de
 // the damage ring of the picture: a dark disc in two gold rings with four gold points (drawn, not cut: the picture's ring is half under its chips)
 const RING_SVG=(()=>{const sp=(a,l)=>`<path transform="rotate(${a})" d="M0,${-l} L3.3,-36 L0,-27.5 L-3.3,-36Z" fill="#f6dc93" stroke="#8d6a22" stroke-width=".7"/>`;
   return `<svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="36" fill="#5d4a36"/><circle r="36" fill="none" stroke="#3a2815" stroke-width="5.2"/><circle r="36" fill="none" stroke="#dcb65c" stroke-width="3.2"/><circle r="30.5" fill="none" stroke="#cfa651" stroke-width="1.5"/>${sp(0,49)}${sp(90,49)}${sp(180,49)}${sp(270,49)}${sp(45,45)}</svg>`;})();
+// the damage burst of the 11-29 comp: the number and the word in thick orange letters, with spark strokes around them (drawn, not cut: the comp paints the number)
+const BURST_SVG=(()=>{let l='';for(const [a,r0,r1] of [[-62,44,58],[-38,46,62],[-12,46,56],[28,44,58],[58,42,54],[150,40,52],[172,42,56],[200,40,50]]){const t=a*Math.PI/180;
+  l+=`<path d="M${(Math.cos(t)*r0).toFixed(1)} ${(Math.sin(t)*r0*.85).toFixed(1)}L${(Math.cos(t)*r1).toFixed(1)} ${(Math.sin(t)*r1*.85).toFixed(1)}"/>`;}
+  return `<svg viewBox="-60 -50 120 100" aria-hidden="true"><g stroke="#f08a1c" stroke-width="3.2" stroke-linecap="round" fill="none">${l}</g></svg>`;})();
+const STAR_SVG=(()=>{let d='';for(let i=0;i<24;i++){const r=i%2?33:50,t=(i/24)*Math.PI*2-Math.PI/2;d+=(i?'L':'M')+(Math.cos(t)*r*1.42).toFixed(1)+' '+(Math.sin(t)*r).toFixed(1);}
+  return `<svg viewBox="-74 -52 148 104" preserveAspectRatio="none" aria-hidden="true"><path d="${d}Z" fill="#f2a12a" stroke="#9a2a12" stroke-width="3.4" stroke-linejoin="round"/><path d="${d}Z" transform="scale(.74)" fill="#ffd34f"/></svg>`;})();
+const HEART_FULL='<svg class="hrt" viewBox="0 0 18 16" aria-hidden="true"><path d="M9 15C2 10 1 6 1 4.5 1 2.5 2.8 1 4.8 1 6.6 1 8 2 9 3.4 10 2 11.4 1 13.2 1 15.2 1 17 2.5 17 4.5 17 6 16 10 9 15z" fill="#c8362c"/></svg>';
+const HEART='<svg class="hrt" viewBox="0 0 18 16" aria-hidden="true"><path d="M9 15C2 10 1 6 1 4.5 1 2.5 2.8 1 4.8 1 6.6 1 8 2 9 3.4 10 2 11.4 1 13.2 1 15.2 1 17 2.5 17 4.5 17 6 16 10 9 15z" fill="#c2453a" stroke="#6b1f18" stroke-width="1.1"/><path d="M9.6 3.2 7.6 7l2.6 1.6-2 4" fill="none" stroke="#f6e2c8" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 const ringHtml=(n,word,cls)=>`<div class="dring${cls||''}">${RING_SVG}<b>${n}</b><span>${word}</span></div>`;
 const CREST='<svg viewBox="0 0 28 32" aria-hidden="true"><path d="M2 3h24v13c0 8-6 12-12 14C8 28 2 24 2 16z" fill="#c9a24e" stroke="#4a3013" stroke-width="1.6"/><path d="M5.2 6h17.6v10c0 6-4.6 9.200-8.800 10.800C9.800 25.200 5.200 22 5.200 16z" fill="#e4c477" stroke="#8d6a22" stroke-width=".8"/></svg>';
-function fcTags(s,f,c){const tags=[];if(c.peeve)tags.push(['gold','1.5x '+W.peeveTag]);if(c.resist)tags.push(['bad',fill(W.resist,{flavor:flavWord(s)})]);if(c.ko)tags.push(['gold',W.ko]);if(c.brk)tags.push(['gold',W.brk]);
+function fcTags(s,f,c,onMon){const tags=[];if(c.peeve&&!onMon)tags.push(['gold','1.5x '+W.peeveTag]);if(c.resist)tags.push(['bad',fill(W.resist,{flavor:flavWord(s)})]);if(c.ko)tags.push(['gold',W.ko]);if(c.brk)tags.push(['gold',W.brk]);
   if(c.push)tags.push(['','Pushed back']);if(c.cancel)tags.push(['good',fill(W.cancels,{name:f.wind.name})]);
   if(c.pips&&S.det&&!c.brk)tags.push(['',fill(W.pips,{n:c.pips,left:f.pips-c.pips})]);if(S.det)for(const l of c.leaves)tags.push(['','Leaves '+l]);return tags;}
 // the forecast sits on the monster itself when the monster is big enough to carry it (the picture); a small monster's forecast stays on its plate
@@ -250,8 +260,9 @@ function renderUnits(g){
     if(af.includes(f)&&many){const rw=Math.min(p.w*.8,p.slot*.9);h+=`<div class="ring${af.length>1?' dash':''}" style="left:${p.cx-rw/2-sc.x}px;top:${p.feet-11-sc.y}px;width:${rw}px;height:22px;z-index:${Math.round(p.feet)-1}"></div>`;
       if(af.length===1)h+=`<div class="arrow" style="left:${p.cx-sc.x}px;top:${p.y-28-sc.y}px;z-index:900"></div>`;}
     if(af.length===1&&af[0]===f&&s&&S.phase==='turn'&&onBody(g,p)){const c=fcFoe(s,f);
-      if(c.dmg||c.cancel||c.push){const at=RING_AT[f.id]||[.5,.55],tags=fcTags(s,f,c);
-        h+=`<div class="fcx" style="left:${p.x+p.w*at[0]-sc.x}px;top:${p.y+p.h*at[1]-sc.y}px">${ringHtml(c.dmg,'damage')}<div class="chs">${tags.map(t=>`<span class="cp ${t[0]}">${esc(t[1])}</span>`).join('')}</div></div>`;}}
+      if(c.dmg||c.cancel||c.push){const b=BURST_AT[f.id]||[.8,.05],ca=CHIPS_AT[f.id]||[.5,.55],tags=fcTags(s,f,c,1);
+        h+=`<div class="fcx" style="left:${p.x-sc.x}px;top:${p.y-sc.y}px">`+(c.dmg?`<div class="burst" style="left:${p.w*b[0]}px;top:${p.h*b[1]}px">${BURST_SVG}<b>${c.dmg}</b><span>Damage</span></div>`:'')
+          +(tags.length?`<div class="chs" style="left:${p.w*ca[0]}px;top:${p.h*ca[1]}px">${tags.map(t=>`<span class="cp ${t[0]}">${STAR_SVG}<b>${esc(t[1])}!</b></span>`).join('')}</div>`:'')+'</div>';}}
     if(f.flu)h+=`<div class="stars" style="left:${p.cx-sc.x}px;top:${p.y-6-sc.y}px;z-index:901"><i></i><i></i><i></i></div>`;
     if(f.wind&&S.phase!=='end'){h+=`<div class="wind" style="left:${p.x+p.w*.12-sc.x}px;top:${p.y+4-sc.y}px;z-index:902">Winding up: <b>${esc(f.wind.name)}</b></div>`;}
     if(g.up||(g.short&&S.foes.length>1)){const c=af.length>1&&s?fcFoe(s,f):null;h+=`<span class="ulet" style="left:${p.x+2-sc.x}px;top:${p.y+p.h*.35-sc.y}px;z-index:903"><span class="lt">${f.key}</span>${c&&g.up&&c.dmg?`<span class="dm${c.peeve?' pv':''}">${c.dmg}</span>`:''}</span>`;}
@@ -276,9 +287,12 @@ function renderTurns(g){
     let seen=0,at=toks.length;for(let j=0;j<toks.length;j++){if(seen===landing(s)){at=j;break;}if(toks[j].t)seen++;}
     if(toks[at]&&toks[at].r)at++;toks.splice(at,0,{t:'m:'+S.actor,ghost:1});
     for(const f of aimedFoes()){const c=fcFoe(s,f);if(c.push){const i=toks.findIndex((x,j)=>j>0&&!x.ghost&&x.t==='f:'+f.key);if(i>0){const [x]=toks.splice(i,1);x.pushed=1;toks.splice(Math.min(i+2,toks.length),0,x);}}}}
-  let n=0,cut=toks.length;for(let j=0;j<toks.length;j++){if(toks[j].t)n++;if(n===max){cut=j+1;break;}}
   const gi=toks.findIndex(x=>x.ghost),ri=toks.findIndex(x=>x.r);
-  if(gi>=cut)toks=toks.slice(0,cut-1).concat([toks[gi]]);else if(gi>ri)toks=toks.slice(0,gi+1);else toks=toks.slice(0,cut);   // as the picture: the bar ends at the landing face when it lies past the ribbon
+  if(g.mode==='wide'&&gi>0){const out=[];let n=0,rib=null;   // as the 11-29 comp: four faces, the Round ribbon if the landing lies past it, the dashed arrow, the landing face
+    for(let j=0;j<gi;j++){const x=toks[j];if(x.r){if(n<4)out.push(x);else rib=rib||x;continue;}if(n<4){out.push(x);n++;}}
+    if(rib&&!out.some(x=>x.r))out.push(rib);out.push(toks[gi]);toks=out;}
+  else{let n=0,cut=toks.length;for(let j=0;j<toks.length;j++){if(toks[j].t)n++;if(n===max){cut=j+1;break;}}
+    if(gi>=cut)toks=toks.slice(0,cut-1).concat([toks[gi]]);else if(gi>ri)toks=toks.slice(0,gi+1);else toks=toks.slice(0,cut);}   // the bar ends at the landing face when it lies past the ribbon
   while(toks.length&&toks[toks.length-1].r)toks.pop();
   let h=FR('f-scroll');
   toks.forEach((x,i)=>{if(x.r){h+=`<span class="rnd">Round<b>${x.r}</b></span>`;return;}
@@ -294,7 +308,7 @@ function renderTurns(g){
 function renderTools(g){
   const el=$('tools');el.style.right=(g.W-g.tools.r)+'px';el.style.top=g.tools.y+'px';
   const tb=(attr,inner,href)=>href?`<a class="tb" href="${href}"><i class="str"></i><span class="tgf">${FR('f-tag')}<b>${inner}</b></span></a>`:`<button class="tb" type="button" ${attr}><i class="str"></i><span class="tgf">${FR('f-tag')}<b>${inner}</b></span></button>`;
-  const mock=Q.has('bare')?'':`<button class="tb mock" type="button" data-mock="1"><span class="tgf"><b>Mock states</b></span></button>`;
+  const mock=Q.has('bare')?'':`<button class="tb mock" type="button" data-mock="1"><span class="tgf">${FR('f-tag')}<b>Mock states</b></span></button>`;
   const det=tb('data-det="1"',`${W.details}<span class="tg${S.det?' on':''}"></span>`);
   el.innerHTML=mock+(g.up?det:tb('data-speed="1"',S.speed+'x')+det+tb('',W.exit,'admin.html'));
 }
@@ -319,6 +333,12 @@ function renderPlate(g){
     el.className='pl';delete el.dataset.foe;el.innerHTML=h;placePlate(el,g);return;}
   const f=plateFoe();if(!f){el.style.display='none';return;}const F=B3_FOES[f.id],p=foePos(g)[f.key];
   const c=s&&af.length===1&&af[0]===f?fcFoe(s,f):null,body=c&&onBody(g,p);
+  if(g.mode==='wide'&&liveFoes().length===1&&(!c||body)){   // the 11-29 comp: no plate under one monster; its HP bar, Composure coins and Pet Peeves sit on the ground
+    const pr=f.maxPips?(f.flu?`<span class="sc bad">Flustered: takes 35% more</span>`:pipsHtml(f,c?c.pips:0)):'';
+    const pv=(F.peeves||[]).length?`${HEART}<span class="mw">${W.peeves}</span>`+F.peeves.map(x=>`<span class="mf">${flIcon(x)}<span class="mw">${B3_FLAVORS[x].name}</span></span>`).join(''):`<span class="mw">${W.noPeeves}</span>`;
+    el.className='mi';el.dataset.foe=f.key;el.innerHTML=`<div class="mhp">${hpBar(f)}${S.det?`<b>${f.hp} / ${f.max} HP</b>`:''}</div><div class="mrw">${pr}${f.st.map(stChip).join('')}</div>`
+      +`<div class="mrw pv">${pv}${(F.resists||[]).map(r=>`<span class="sc bad">${fill(W.resist,{flavor:B3_FLAVORS[r].name})}</span>`).join('')}</div>`;
+    Object.assign(el.style,{left:g.mi.x+'px',top:g.mi.y+'px',width:g.mi.w+'px',height:'auto'});return;}
   const back=f.row==='back'&&S.foes.length>1?`<span class="sc">${W.backRow}</span>`:'',hpTxt=`${f.hp}${S.det?' / '+f.max:''} HP`;
   h+=`<span class="crest">${CREST}<b>${f.key}</b></span><div class="top"><span>${esc(F.name)}</span>${back}</div><div class="hl">${hpBar(f)}<b>${hpTxt}</b></div>`;
   const pipRow=f.maxPips?(f.flu?`<span class="sc bad">Flustered: takes 35% more</span>`:`<span class="lab">Composure</span>${pipsHtml(f,c?c.pips:0)}`):'';
@@ -336,14 +356,15 @@ function placePlate(el,g){const r=g.plate;el.style.left=r.x+'px';el.style.width=
   if(g.up){el.style.top=r.y+'px';el.style.height=r.h+'px';return;}
   // the picture's home is under the monster; when several monsters stand there, the plate moves under the turn bar
   const hit=Object.values(foePos(g)).some(p=>p.x<r.x+r.w&&p.x+p.w>r.x&&p.ground+50>r.y)&&liveFoes().length>1;
-  el.style.top=(hit?g.turns.y+g.turns.h+10:Math.min(r.y,g.H-6-hh))+'px';}
+  el.style.top=(hit?g.turns.y+g.turns.h+10:Math.min(r.y,g.H-6-hh,g.combo.y-8-hh))+'px';}   // never over the Combo bar, which sits under the monsters now (11-29 comp)
 function comboChip(s,cls,small){const on=S.combo>=s.combo&&!S.free,hi=S.hi===s.id;   // small screens: the name only (the gauge beside it shows the mark)
   return `<button class="cchip${on?' on':''}${hi?' hi':''} ${cls}" type="button" ${on?`data-sk="${s.id}"`:'disabled'}><span class="cv">${small?'':s.combo+'% · '}${esc(s.name)}</span></button>`;}
 function renderCombo(g){
   const el=$('combo');if(S.phase==='end'){el.style.display='none';return;}el.style.display='';
   const c=S.combo;
   if(g.mode==='wide'){el.className='wd'+(c>=100?' full':'');
-    el.innerHTML=`<div class="gz">${FR('f-gauge')}<div class="ch"><u style="width:${c}%"></u><s></s></div></div><div class="cpl">${FR('f-cplaque')}<b>Combo ${c}%</b></div>`+comboChip(RUCK.ruckus_double,'c1')+comboChip(RUCK.ruckus_full,'c2');}
+    el.innerHTML=`<div class="gz"><div class="ch"><u style="width:${c}%"></u></div><i class="pin p1"></i><i class="pin p2"></i></div><div class="cpl">${FR('f-cribbon')}<b>Combo</b></div><div class="cmd"><b>${c}%</b></div>`
+      +comboChip(RUCK.ruckus_double,'c1',1)+comboChip(RUCK.ruckus_full,'c2',1);}
   else{el.className='pn cmp'+(c>=100?' full':'');
     el.innerHTML=`<div class="ct">Combo ${c}%<div class="trk"><u style="width:${c}%"></u><s style="left:50%"></s></div></div>`+comboChip(RUCK.ruckus_double,'c1',1)+comboChip(RUCK.ruckus_full,'c2',1);}
   place(el,g.combo);
@@ -359,7 +380,7 @@ function renderCards(g){
     else if(S.det&&!m.ko)p=`<div class="p">${W.pepWord} ${m.pep}</div>`;
     const chips=[];if(m.marked)chips.push(`<span class="sc bad">${W.marked}</span>`);if(m.next)chips.push(`<span class="sc bad">${W.nextTarget}</span>`);if(m.ko)chips.push(`<span class="sc bad">${W.knockedOut}</span>`);
     const fc=aim&&s?fcMem(s,m):[],back=S.det&&!g.short&&B3_RULES.rowByLean[B3_VIBES[KIT[id].pri.id].lean]==='back';
-    h+=`<div class="pc${now?' now':''}${aim?' aim':''}${m.ko?' ko':''}" data-mem="${id}"><div class="f"><img src="${face(id)}" alt=""></div>`
+    h+=`<div class="pc${now?' now':''}${aim?' aim':''}${m.ko?' ko':''}" data-mem="${id}">${now&&wide?'<i class="tri"></i>':''}<div class="f"><img src="${face(id)}" alt=""></div>`
       +`<div class="n">${esc(B3_CAST[id].name)}${back?`<em>${W.back}</em>`:''}</div>`
       +`<div class="ht">${S.det?m.hp+'/'+m.max:m.hp+' HP'}</div>${hpBar(m)}${p}`
       +(S.det&&m.st.length&&!m.ko?`<div class="st">${m.st.map(stChip).join('')}</div>`:'')
@@ -397,36 +418,57 @@ function renderSheet(g){const el=$('sheet');if(!S.sheet){el.className='';return;
 }
 
 // ---------------------------------------------------------------- the list of moves (the picture's middle: the name, the Basic card, the tab, the framed list)
+function priceHtml(s,r){   // the 11-29 comp: the price as Pep coins (gold when Grace has them, empty when she does not), the Basic as an up arrow
+  if(r.free)return `<span class="pc2 free">${W.free}</span>`;
+  if(s.slot==='basic')return `<span class="pc2 up"><b>↑</b>${W.pepWord}</span>`;
+  if(s.slot==='ruckus')return `<span class="pc2 cmb">${s.combo}%</span>`;
+  const have=S.mem[S.actor].pep,hi=S.hi===s.id;let h='';for(let i=0;i<s.pep;i++)h+=`<i class="${hi?'rg':i<have?'on':''}"></i>`;
+  return `<span class="pc2${s.pep>have?' no':''}"><span class="cns">${h}</span>${W.pepWord}</span>`;}
 function rowHtml(r){
-  const s=r.s,hi=S.hi===s.id,why=whyNot(s),fl=flavs(s),af=aimedFoes();
+  const s=r.s,hi=S.hi===s.id,why=whyNot(s),fl=flavs(s),af=aimedFoes(),side=S.side;
   let peeve=false,resist=false;
   if(hi&&af.length){peeve=af.some(f=>fcFoe(s,f).peeve);resist=!peeve&&af.length===1&&fcFoe(s,af[0]).resist;}
   else if(basePower(s))peeve=liveFoes().some(f=>fcFoe(s,f).peeve);
-  const price=r.free?`<span class="pp free">${W.free}</span>`:s.slot==='basic'?`<span class="pp gain">+${gain(s)} ${W.pepWord}</span>`:s.slot==='ruckus'?`<span class="pp combo">${s.combo}%</span>`:`<span class="pp${why?' no':''}">${s.pep} ${W.pepWord}</span>`;
-  const tags=(peeve?`<span class="tag">${W.peeveTag}</span>`:'')+(resist?`<span class="tag">${fill(W.resist,{flavor:''}).trim()}</span>`:'')+(S.rose&&rec()&&rec().id===s.id?`<span class="tag rec">${W.recTag}</span>`:'');
+  const wk=peeve?`<span class="wk">Weak! ${HEART_FULL} ${B3_RULES.peeve}x</span>`:resist?`<span class="wk">${esc(fill(W.resist,{flavor:''}).trim())}</span>`:S.rose&&rec()&&rec().id===s.id?`<span class="tag rec">${W.recTag}</span>`:'';
   const ic=S.rose?`<span class="em">${fl.map(f=>EMO[f]).join('')}</span>`:flIcon(fl[0]||'support');
   const kind=s.slot==='ruckus'?esc(kindWord(s)):esc(flavWord(s))+' '+esc(kindWord(s));
-  const kd=why&&!hi?`<span class="why">${esc(why)}</span>`:`${kind}${tags}`;
-  const line=hi||S.det?`<div class="dsc${hi?' open':''}" data-for="${s.id}">${esc((hi&&S.det?s.desc:s.short)||'')}${hi&&why?` <b class="why">${esc(why[0].toUpperCase()+why.slice(1))}.</b>`:''}</div>`:'';
-  return `<div class="row${hi?' hi':''}${why?' poor':''}${r.basic?' basic':''}${s.slot==='ruckus'?' combo':''}${r.free?' free':''}" data-sk="${s.id}" role="button" aria-pressed="${hi}">`
-    +FR(hi?'f-banner':r.basic?'f-basic':'f-row')+(r.basic?`<span class="plq">${FR('f-plaque')}<b>Basic attack</b></span>`:'')
-    +`<span class="ic">${ic}</span><span class="nm">${esc(s.name)}</span>${price}<span class="kd">${kd}</span></div>`+line;
+  const txt=esc((hi&&S.det?s.desc:s.short)||'')+(hi&&why?` <b class="why">${esc(why[0].toUpperCase()+why.slice(1))}.</b>`:'');
+  const plq=`<span class="nplq">${FR('f-nplaque')}${flIcon(fl[0]||'support')}<b>${esc(s.slot==='ruckus'?kindWord(s):flavWord(s))}</b></span>`;
+  const note=hi&&side?`<div class="dsc open side" data-for="${s.id}">${FR('f-note')}${plq}<span class="tx">${txt}</span></div>`:'';
+  const line=!note&&(hi||S.det)?`<div class="dsc${hi?' open':''}" data-for="${s.id}">${hi?txt:esc(s.short||'')}</div>`:'';
+  return `<div class="row${hi?' hi':''}${why?' poor':''}${r.basic?' basic':''}${s.slot==='ruckus'?' combo':''}${r.free?' free':''}${wk?' haswk':''}" data-sk="${s.id}" role="button" aria-pressed="${hi}">`
+    +FR(hi?'f-band':'f-row')+`<span class="ic">${ic}</span><span class="nm">${priceHtml(s,r)}${wk}${esc(s.name)}</span>`
+    +(S.det?`<span class="kd">${kind}</span>`:'')+note+`</div>`+line;
 }
-function barHtml(){const k=KIT[S.actor],L=list();let top='',rows='';
-  for(const r of L){if(r.basic)top+=rowHtml(r);else if(r.grp){if(!r.free)rows+=`<div class="grp">${esc(r.grp)}</div>`;}else rows+=rowHtml(r);}
-  const tab=S.free?`<span class="vtab free">${esc(L[0].grp)}</span>`:`<span class="vtab"><i>★</i>${esc(k.pri.name)}</span>`;
-  return `<div class="ttl" data-t="${esc(k.name)}">${esc(k.name)}</div>${top}<div class="vt">${tab}</div><div class="pnl">${FR('f-panel')}<div class="scr">${rows}</div></div>`
+// the sections of the list, as the 11-29 comp draws them: a badge or a Vibe banner on the wooden spine, then the section's moves; a rail between sections
+const VIBE_ART=(()=>{const o={};o[KIT.grace.pri.id]='vban1-art';o[KIT.grace.sec.id]='vban2-art';return o;})();
+const STAR_ART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7L12 17.4 5.8 21l1.6-7L2 9.3l7.1-.7z" fill="#fff1c2" stroke="#6b4518" stroke-width="1.3"/></svg>';
+function sections(){const k=KIT[S.actor],out=[];let cur=null;
+  for(const r of list()){
+    if(r.grp!=null){const g=r.grp;cur=g===W.group.ruckus?{badge:'Combo',rows:[]}:g===W.group.any?{badge:'Anyone',rows:[]}:r.free?{badge:'Free',rows:[],note:g}:{vibe:2,v:k.sec,rows:[]};out.push(cur);continue;}
+    if(r.basic){out.push({badge:W.basicWord||'Basic',rows:[r]});cur={vibe:1,v:k.pri,rows:[]};out.push(cur);continue;}
+    if(!cur){cur={badge:'Free',rows:[]};out.push(cur);}cur.rows.push(r);}
+  return out.filter(x=>x.rows.length);}
+function secHtml(x){const spine=x.vibe?`<span class="vb v${x.vibe}">${FR('f-vban'+x.vibe)}<i class="art">${VIBE_ART[x.v.id]?`<img src="battle-story/ui/${VIBE_ART[x.v.id]}.webp" alt="">`:STAR_ART}</i><b>${esc(x.v.name)}</b></span>`
+  :`<span class="bdg"><b>${esc(x.badge)}</b></span>`;
+  return `<div class="sec${x.vibe?' sv sv'+x.vibe:' sb'}">${spine}${x.rows.map(rowHtml).join('')}</div>`;}
+function barHtml(){const k=KIT[S.actor];
+  return `<div class="ttl" data-t="${esc(k.name)}">${esc(k.name)}</div><div class="pnl">${FR('f-wood')}<div class="scr">${sections().map(secHtml).join(`<i class="rl">${FR('f-rail')}</i>`)}</div></div>`
     +(S.keys&&!S.g.up?'<div class="keys">Up and down: move. Left and right: aim. Enter: use.</div>':'');}
 function showBar(slide){
   const bar=$('bar'),g=S.g;const wasShown=bar.classList.contains('show');
-  bar.innerHTML=barHtml();bar.className='';bar.style.display='flex';bar.style.visibility='hidden';
-  const scr=bar.querySelector('.scr'),r=g.up?{x:g.sheet.x+6,w:g.sheet.w-12,top:g.sheet.y,bottom:g.sheet.y+g.sheet.h}:g.bar;
-  Object.assign(bar.style,{left:r.x+'px',width:r.w+'px',top:r.top+'px',maxHeight:(r.bottom-r.top)+'px',height:g.up?(r.bottom-r.top)+'px':'auto'});
+  const r=g.up?{x:g.sheet.x+6,w:g.sheet.w-12,top:g.sheet.y,bottom:g.sheet.y+g.sheet.h}:g.bar;let scr;
+  // wide screens: the move's line sits on a paper note beside the list, tied to the gold band (the comp), when the whole list fits without scrolling
+  for(const side of g.mode==='wide'?[true,false]:[false]){S.side=side;
+    bar.innerHTML=barHtml();bar.className=side?'side':'';bar.style.display='flex';bar.style.visibility='hidden';scr=bar.querySelector('.scr');
+    Object.assign(bar.style,{left:r.x+'px',width:r.w+'px',top:r.top+'px',maxHeight:(r.bottom-r.top)+'px',height:g.up?(r.bottom-r.top)+'px':'auto'});
+    if(!side||scr.scrollHeight<=scr.clientHeight+1)break;}
+  // rows sit inside sections, so the highlighted row is measured against the scroll box
   const hiEl=scr.querySelector('.row.hi'),ds=scr.querySelector('.dsc.open');
-  if(hiEl){const top=hiEl.offsetTop-6,bot=(ds||hiEl).offsetTop+(ds||hiEl).offsetHeight+8;if(bot>scr.scrollTop+scr.clientHeight)scr.scrollTop=bot-scr.clientHeight;if(top<scr.scrollTop)scr.scrollTop=top;}
+  if(hiEl){const sr=scr.getBoundingClientRect(),y0=sr.top-scr.scrollTop,top=hiEl.getBoundingClientRect().top-y0-6,bot=(ds&&!S.side?ds:hiEl).getBoundingClientRect().bottom-y0+8;if(bot>scr.scrollTop+scr.clientHeight)scr.scrollTop=bot-scr.clientHeight;if(top<scr.scrollTop)scr.scrollTop=top;}
   const upd=()=>{const m=bar.querySelector('.more');const left=scr.scrollHeight-scr.clientHeight-scr.scrollTop>6;if(left&&!m){const e=document.createElement('span');e.className='more';e.textContent='More below';bar.querySelector('.pnl').appendChild(e);}else if(!left&&m)m.remove();};upd();scr.onscroll=upd;
   bar.style.visibility='';bar.style.display='';
-  bar.classList.add('show');if(slide===null&&wasShown)bar.style.animation='none';else bar.style.animation='';
+  bar.classList.add('show');if(S.side)bar.classList.add('side');if(slide===null&&wasShown)bar.style.animation='none';else bar.style.animation='';
 }
 
 // ---------------------------------------------------------------- playing a turn
@@ -508,7 +550,7 @@ function renderMock(){const el=$('mockp');if(!el.classList.contains('on'))return
   const g=S.g;el.style.right=(g.W-g.x1)+'px';el.style.top=(g.y0+52)+'px';}
 function startApp(){
   const ids=Object.keys(HP0).concat(['bigone','mudling','skeeter','grump','toad','log']);
-  Promise.all(ids.map(id=>new Promise(r=>{const i=new Image();i.onload=()=>{ratio[id]=i.naturalWidth/i.naturalHeight;r();};i.onerror=r;i.src=`battle-story/${id}.webp`;}))).then(()=>{
+  Promise.all(ids.map(id=>new Promise(r=>{const i=new Image();i.onload=()=>{ratio[id]=i.naturalWidth/i.naturalHeight;r();};i.onerror=r;i.src=`battle-story/${id}.webp`;})).concat([document.fonts.load('700 13px Figtree'),document.fonts.load('900 34px Fraunces')].map(p=>p.catch(()=>0)))).then(()=>{   // fonts first: whether the list fits beside its note depends on the letters' width
     setState(Q.get('st')||'start');document.body.classList.add('ready');});
   addEventListener('resize',()=>{if(S)render(true);});
 }

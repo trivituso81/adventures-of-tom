@@ -166,19 +166,23 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | battleux-mock/src/view.html | <div class="vw"> | 2026-11-29 |
 | battleux-mock/src/view.js | function startViewer(){ | 2026-11-29 |
 | battleux-mock2/assessment.md | Battle screen, storybook mockup: assessment (board-b3story, 2026-11-27) | 2026-11-27 |
-| battleux-mock2/compare-exact.jpg | ���� JFIF      �� C  | 2026-11-29 |
+| battleux-mock2/compare-fine.jpg | ���� JFIF      �� C  |  |
 | battleux-mock2/proto-plan.md | Battle screen prototype: the plan (board-b3proto-plan, 2026-11-27) | 2026-11-27 |
-| battleux-mock2/src/app.css | /* The storybook battle screen, mock (cards c-b3story and c-b3story-exact, plan claude/b3story-plan.md, "Exact | 2026-11-29 |
+| battleux-mock2/src/app.css | /* The storybook battle screen, mock (cards c-b3story, c-b3story-exact and c-b3story-fine, plan claude/b3story | 2026-11-29 |
 | battleux-mock2/src/app.js | // The storybook battle screen, tappable mock (cards c-b3story and c-b3story-exact; plan claude/b3story-plan.m | 2026-11-29 |
-| battleux-mock2/src/build.py | Builds battle-story.html (the storybook battle screen proposal, cards c-b3story and c-b3story-exact) from the  | 2026-11-29 |
+| battleux-mock2/src/build.py | Builds battle-story.html (the storybook battle screen proposal, cards c-b3story, c-b3story-exact and c-b3story | 2026-11-29 |
 | battleux-mock2/src/cut.py | Cuts the still pictures the storybook mock shows (card c-b3story) from the magenta start pictures in art/clips | 2026-11-29 |
+| battleux-mock2/src/cut_fine.py | Cuts the painted pieces of Tom's 11-29 comp (claude/battleux-mock2/tom-mockup-2026-11-29.jpg) for the storyboo | 2026-11-29 |
 | battleux-mock2/src/cut_ui.py | Cuts the painted frames of the storybook mock out of Tom's own mockup picture (card c-b3story-exact, plan clau | 2026-11-29 |
 | battleux-mock2/src/shell.html | <!doctype html> | 2026-11-29 |
 | battleux-mock2/src/ui.css | /* written by cut_ui.py: the painted frames cut from Tom's mockup, as nine-slices */ | 2026-11-29 |
+| battleux-mock2/src/ui2.css | /* written by cut_fine.py: the painted pieces cut from Tom's 11-29 comp, as nine-slices */ |  |
 | battleux-mock2/src/view.css | body:not(.app){font-family:'Figtree',system-ui,sans-serif;background:#2b1a33;color:#fff1d6;overflow:auto;heigh | 2026-11-29 |
 | battleux-mock2/src/view.html | <header id="vh"><h1>Battle screen: the storybook look <small>proposal, rebuilt to match Tom's mockup (card c-b | 2026-11-29 |
 | battleux-mock2/src/view.js | function startViewer(){ | 2026-11-29 |
 | battleux-mock2/tom-mockup-2026-11-27.jpg | ���� JFIF      �� C  | 2026-11-29 |
+| battleux-mock2/tom-mockup-2026-11-29-at-duo-width-951.jpg | ���� JFIF      �� C  |  |
+| battleux-mock2/tom-mockup-2026-11-29.jpg | ���� JFIF      �� C 	 |  |
 | battleux-mock2/tom-mockup-at-duo-width-951.jpg | ���� JFIF      �� C  | 2026-11-29 |
 | battleux-plan.md | Battle screen redesign: the proposal (battleux-plan, 2026-11-21) | 2026-11-21 |
 | bestiary-v10-gemini-draft-part1.md | THE ADVENTURES OF TOM: PURE v10 BESTIARY & ENCOUNTER DIRECTORY (`bestiary-v10.md`) | 2026-11-29 |

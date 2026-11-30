@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""tools/b3story_test.py: layout check of the storybook battle screen proposal (battle-story.html, cards c-b3story and c-b3story-exact, plan claude/b3story-plan.md).
-Exact to the mockup (b3storyx): at 951 x 648, in the state of Tom's picture (aim_one), every row P1 to P32 of the plan's table "Exact to the mockup"
-is read from the plan itself and checked: each edge of the element within 12 px of the table's "Now" column, and each edge the row says is kept from
-the picture within 12 px of the table's "On the Duo" column. Also: no Use button anywhere; a tap on a move highlights it and a tap on the highlighted
+"""tools/b3story_test.py: layout check of the storybook battle screen proposal (battle-story.html, cards c-b3story, c-b3story-exact and c-b3story-fine, plan claude/b3story-plan.md).
+Fine tune 2 (b3storyf): at 951 x 648, in the state of Tom's comp (aim_one), every measured row F1.. of the plan's table "Fine tune 2" is read from the
+plan itself and checked: each edge the row's "Held" column names within 12 px of Tom's 11-29 comp (claude/battleux-mock2/tom-mockup-2026-11-29.jpg)
+moved to the Duo (the table's "Comp on the Duo" column). It fails on purpose until the rows left to card c-b3story-fine1 are matched. Also: no Use button anywhere; a tap on a move highlights it and a tap on the highlighted
 move uses it; a tap on a monster aims at it.
 Own server on 8863. Opens the mock at the six real screens of the plan and every state, and fails when:
   the highlighted move is off the screen (or hidden inside the list's scroll), a name is cut (move, monster, family member), text is under 12.5 px
@@ -114,38 +114,43 @@ def contrast_check(pg, tag, path):
     ok(contrast(ink, paper) >= 7, f'{tag}: ink on parchment {contrast(ink, paper):.1f}:1')
     ok(contrast(dim, paper) >= 3, f'{tag}: dimmed row text {contrast(dim, paper):.1f}:1')
 
-# ---- Exact to the mockup: the plan's table is the measure (rows P1..P32), this is where each row is found on the page
+# ---- Fine tune 2: the plan's table is the measure (rows F1..), this is where each row is found on the page.
+# Every edge the table's "Held" column names must be within 12 px of the "Comp on the Duo" column (Tom's 11-29 comp moved to 951 x 648).
+# Rows with no selector here (removed pieces, the mock-only tag) are not measured.
 PLAN = os.path.join(ROOT, 'claude', 'b3story-plan.md')
-ROWS = {'P1': '#turns', 'P2': '#turns .tf.now', 'P3': '#turns .rnd', 'P4': '#turns .tf.ghost', 'P5': '#tools [data-speed] .tgf', 'P6': '#tools [data-det] .tgf', 'P7': '#tools a .tgf',
-        'P8': '#bar .ttl', 'P9': '#bar .row.basic', 'P10': '#bar .plq', 'P11': '#bar .vtab', 'P12': '#bar .pnl', 'P13': '#bar .scr .row', 'P14': '#bar .row.hi .fr', 'P15': '#bar .dsc.open',
-        'P16': '.u.foe', 'P17': '.fcx .dring', 'P18': '.fcx .cp', 'P19': '#plate', 'P20': '#combo .cpl', 'P21': '#combo .gz', 'P22': '#combo .c1 .cv', 'P23': '#combo .c2 .cv',
-        'P24': '.pc:nth-child(1)', 'P25': '.pc:nth-child(2)', 'P26': '.pc:nth-child(3)', 'P27': '.pc:nth-child(4)', 'P28': '.pc .pf',
-        'P29': '#fig-grace', 'P30': '#fig-tom', 'P31': '#fig-rose', 'P32': '#fig-deedee'}
+ROWS = {'F1': '#combo .cmd', 'F2': '#bar .nplq', 'F4': '#bar .vb.v2', 'F5': '#bar .rl',
+        'F6': '#bar .sv2 .row', 'F7': '#bar .sv2 .row:last-child', 'F10': '#combo .gz', 'F11': '#combo .cpl',
+        'F12': '#combo .c2 .cv', 'F13': '#combo .c1 .cv', 'F14': '#bar .dsc.open', 'F15': '#bar .bdg',
+        'F16': '#bar .row.hi>.fr', 'F17': '.fcx .burst', 'F18': '#bar .pnl', 'F19': '#bar .vb.v1',
+        'F20': '#plate .pv', 'F21': '#bar .sv1 .row', 'F22': '#turns', 'F23': '#bar .row.basic',
+        'F24': '#turns .rnd', 'F25': '#turns .tf.ghost', 'F26': '#bar .ttl', 'F27': '#plate .pips',
+        'F28': '.fcx .cp', 'F29': '.u.foe', 'F30': '.pc .pf', 'F31': '.pc:nth-child(1)',
+        'F32': '.pc:nth-child(2)', 'F33': '.pc:nth-child(4)', 'F34': '.pc:nth-child(3)', 'F35': '#plate .mhp .hp',
+        'F36': '#fig-grace', 'F37': '#fig-rose', 'F38': '#fig-deedee', 'F39': '#fig-tom',
+        'F40': '#tools [data-speed] .tgf', 'F41': '#tools [data-det] .tgf', 'F42': '#tools a .tgf', 'F43': '#turns span:nth-of-type(2)',
+        'F44': '#turns .tf.now'}
 TOL = 12
 def plan_rows():
     out = {}
     for line in open(PLAN, encoding='utf-8'):
         c = [x.strip() for x in line.strip().strip('|').split('|')]
-        if len(c) >= 7 and c[0] in ROWS:
+        if len(c) >= 10 and c[0] in ROWS:
             rect = lambda t: [float(v) for v in t.split(',')] if t.count(',') == 3 else None
-            out[c[0]] = {'thing': c[1], 'duo': rect(c[3]), 'now': rect(c[5]), 'kept': [k.strip() for k in c[6].replace('all', 'l,t,r,b').split(',') if k.strip() in ('l', 't', 'r', 'b', 'cx', 'cy')]}
+            out[c[0]] = {'thing': c[1], 'duo': rect(c[3]), 'held': [k.strip() for k in c[8].replace('all', 'l,t,r,b').split(',') if k.strip() in ('l', 't', 'r', 'b', 'cx', 'cy')]}
     return out
 def edges(r): return {'l': r[0], 't': r[1], 'r': r[2], 'b': r[3], 'cx': (r[0] + r[2]) / 2, 'cy': (r[1] + r[3]) / 2}
 def exact_check(pg):
     rows = plan_rows()
-    ok(len(rows) == len(ROWS), f'exact: the plan table has every row P1 to P{len(ROWS)} ({len(rows)} found)')
+    ok(len(rows) == len(ROWS), f'fine: the plan table "Fine tune 2" has every measured row ({len(rows)} of {len(ROWS)} found)')
     got = pg.evaluate("(sel) => { const o = {}; for (const k in sel) { const e = document.querySelector(sel[k]); if (e) { const r = e.getBoundingClientRect(); o[k] = [r.left, r.top, r.right, r.bottom]; } } return o; }", ROWS)
     worst = 0
     for k, row in rows.items():
-        if not ok(k in got, f'exact {k} {row["thing"]}: on the screen'): continue
-        a = edges(got[k])
-        if ok(row['now'] is not None, f'exact {k}: the table gives the Now position'):
-            n = edges(row['now']); d = max(abs(a[e] - n[e]) for e in 'ltrb'); worst = max(worst, d)
-            ok(d <= TOL, f'exact {k} {row["thing"]}: within {TOL} px of the table ({[round(v) for v in got[k]]} against {row["now"]}, off by {d:.0f})')
-        if row['duo'] is not None and row['kept']:
-            m = edges(row['duo']); bad = [(e, round(a[e]), m[e]) for e in row['kept'] if abs(a[e] - m[e]) > TOL]
-            ok(not bad, f'exact {k} {row["thing"]}: the edges kept from the picture are within {TOL} px of it ({bad})')
-    print(f'INFO exact: {len(rows)} rows checked at 951 x 648, the largest distance from the table is {worst:.1f} px')
+        if not ok(k in got, f'fine {k} {row["thing"]}: on the screen'): continue
+        if not ok(row['duo'] is not None and row['held'], f'fine {k}: the table gives the comp position and the edges held'): continue
+        a, m = edges(got[k]), edges(row['duo'])
+        bad = [(e, round(a[e]), m[e]) for e in row['held'] if abs(a[e] - m[e]) > TOL]; worst = max([worst] + [abs(a[e] - m[e]) for e in row['held']])
+        ok(not bad, f'fine {k} {row["thing"]}: within {TOL} px of Tom\'s 11-29 comp ({bad})')
+    print(f'INFO fine: {len(rows)} rows checked at 951 x 648 against the 11-29 comp, the largest distance is {worst:.1f} px')
 
 def tap_check(pg, tag):
     # a tap highlights (the gold banner), a tap on the highlighted move uses it; there is no Use button; a tap on a monster aims at it
@@ -153,7 +158,7 @@ def tap_check(pg, tag):
     ok(pg.evaluate("document.querySelectorAll('[data-use], .use').length") == 0, f'{tag}: no Use button')
     hi0 = pg.evaluate("window.__STORY.S.hi")
     row = pg.query_selector('#bar .scr .row:not(.hi):not(.poor)'); sk = row.get_attribute('data-sk'); row.click(); pg.wait_for_timeout(150)
-    st = pg.evaluate("[window.__STORY.S.hi, window.__STORY.S.phase, !!document.querySelector('#bar .row.hi .f-banner'), document.querySelector('#bar .row.hi').dataset.sk]")
+    st = pg.evaluate("[window.__STORY.S.hi, window.__STORY.S.phase, !!document.querySelector('#bar .row.hi>.f-band'), document.querySelector('#bar .row.hi').dataset.sk]")
     ok(st[0] == sk and st[0] != hi0 and st[1] == 'turn' and st[2] and st[3] == sk, f'{tag}: the first tap highlights the move as the gold banner and does not use it ({st})')
     pg.click('#bar .row.hi'); pg.wait_for_timeout(250)
     ok(pg.evaluate("window.__STORY.S.phase") == 'playing', f'{tag}: a tap on the highlighted move uses it')

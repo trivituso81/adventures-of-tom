@@ -348,3 +348,129 @@ Not from the picture because the game's art is the game's: The Big One and the f
 | c-b3story1 (rewritten) | Builds this version into the game's new battle (Battle 3 only): the arrangement of E1 at 951 x 648 and its scaled and packed forms, the look of E2, the taps of E3; purges the old deck and tray; rewrites `tools/b3_layout_test.py` with this plan's checks. Where the party and the monsters stand in a fight changes to the picture's arrangement (E1 P16, P29 to P32), which is the one thing here that touches `engine/b3-play.js` | Sonnet 5.5, high (row C) |
 | c-b3story2 | Scene marks, Rose Mode, keys; retires t-battleuxplay; the purge rule at the top of this plan, which now also covers `battle-story/ui/`, `battle-story/compare-exact.jpg`, `cut_ui.py` and `ui.css` if the game has its own copies of the frames | Sonnet 5.5, medium (row B) |
 | t-b3storyplay | Tom plays three fights on the Duo and one on the iPhone, after c-b3story2 | Tom (play) |
+
+## Fine tune 2 (b3storyf, 2026-11-29; this section wins over "Exact to the mockup" where they differ)
+
+Card c-b3story-fine, build b3storyf. Tom, 11-29 23:28, with a new comp: "Tom's updated comp is attached to this message. It replaces claude/battleux-mock2/tom-mockup-2026-11-27.jpg as the target." Then 23:42, with a second version of it: "Removed the pet peeve banner over the enemy and changed the style of the pushed back." The 23:42 version is the target and is the file `claude/battleux-mock2/tom-mockup-2026-11-29.jpg` (951 px wide: `tom-mockup-2026-11-29-at-duo-width-951.jpg`, made as the 11-27 one: Lanczos, JPEG 90). The two versions differ only on the monster's chips; everything else was measured on both and is the same within 2 px. Still a proposal: no rule, number or engine file of the battle changed.
+
+What was compared: the 11-27 picture, the new comp and the mock that build b3storyx made, at 951 x 648, state aim_one (the other states the comp shows are the same state). The side by side picture of the result is `claude/battleux-mock2/compare-fine.jpg` (a copy is on the site: `battle-story/compare-fine.jpg`). It replaces `compare-exact.jpg` of section E (both copies deleted).
+
+How to read: positions are left, top, right, bottom in screen px at 951 wide. The comp is 951 x 713; the Duo is 951 x 648; as before, the turn bar and the tools keep their distance from the top and everything else from the bottom (65 px of sky go). "Off" is the largest distance of a held edge from the comp, before this build and now. "Held" names the edges the test holds within 12 px of the comp (all, or l, t, r, b, cx). `tools/b3story_test.py` reads this table. Rows are sorted by how far the mock was from the comp, new pieces first.
+
+### F1. Where each thing is and how big (measured in px)
+
+| # | Thing | Comp (951 x 713) | Comp on the Duo (951 x 648) | Mock before (b3storyx) | Mock now (b3storyf) | Off before → now | Kind | Held | Left to, and notes |
+|---|---|---|---|---|---|---|---|---|---|
+| F1 | Combo medallion (65%) | 220,611,277,667 | 220,546,277,602 | none | 220,546,277,602 | new → 0 | new piece; drawn in the page | all | done. The percentage moves off the plaque into a gold disc. |
+| F2 | Plaque on the note (flavor word) | 730,273,807,291 | 730,208,807,226 | none | 719,210,818,230 | new → 4 | new piece to cut (nplaque.webp); change of text | t,b,cx | done. RACKET with the flavor picture. Wider than the comp: the picture and the word at 13 px. |
+| F3 | Pet Peeve chip on the monster | none | none | 239,333,358,355 | none | gone → gone | removed | - | done. Tom 11-29 23:42 took it out. The fact stays once: Weak! 1.5x on the row. |
+| F4 | Vibe 2 banner (2, picture, Craft Artist) | 370,390,420,515 | 370,325,420,450 | none | 367,321,420,467 | new → 17 | new piece to cut (vban2.webp, vban2-art.webp) | all | c-b3story-fine1. Replaces the line "Secondary: Craft Artist" in the list. |
+| F5 | Rail between Basic and Vibe 1 | 374,233,656,249 | 374,168,656,184 | none | 370,169,657,179 | new → 5 | new piece to cut (rail.webp) | all | done |
+| F6 | First Vibe 2 row (Open-String Violin Screech) | 423,393,637,435 | 423,328,637,370 | none | 423,321,637,365 | new → 7 | position | all | done. Was below the fold of the scroll. |
+| F7 | Last row (Masterpiece Portrait Makeover) | 423,478,637,517 | 423,413,637,452 | none | 423,409,637,467 | new → 15 | position | all | c-b3story-fine1. Was below the fold. |
+| F8 | Tool: Mock states (mock only) | 627,18,720,45 | 627,18,720,45 | none | none | new → not checked | change of style | - | -. Drawn as a tag, as the comp. Not checked: the test opens the page without it. |
+| F9 | Monster plate (frame, name, HP number) | none | none | 96,466,351,590 | none | gone → gone | removed | - | done. Under one monster on a wide screen the comp has no plate. With several monsters, and on short and upright screens, the plate stays (nothing in the comp says otherwise). |
+| F10 | Combo gauge (track, gold fill, two pins) | 35,657,372,680 | 35,592,372,615 | 440,487,860,551 | 35,592,372,615 | 488 → 0 | position and size; drawn in the page | all | done. Moved from over the party cards to the bottom left, under the monster. |
+| F11 | Combo ribbon (COMBO) | 107,620,302,655 | 107,555,302,590 | 592,483,708,515 | 107,555,302,590 | 485 → 0 | new piece to cut (cribbon.webp) | all | done. The cream ribbon with curled tails replaces the dark plaque; COMBO in the serif. |
+| F12 | Family Ruckus mark | 306,685,422,707 | 306,620,422,642 | 666,541,838,564 | 306,620,425,641 | 416 → 3 | position; change of text | all | done. Same. |
+| F13 | Double Team mark | 151,685,260,707 | 151,620,260,642 | 508,541,661,564 | 151,620,258,641 | 401 → 2 | position; change of text | all | done. Cream pill, the name only ("50% ·" dropped: the pin on the gauge shows where). |
+| F14 | Note with the move's line | 673,276,864,336 | 673,211,864,271 | 412,366,664,412 | 673,212,864,272 | 261 → 1 | new piece to cut (note.webp); position | all | done. Beside the list on paper with rolled ends, tied to the gold band, over the family. Falls back under the row when the list has to scroll. |
+| F15 | BASIC badge on the spine | 369,197,420,232 | 369,132,420,167 | 475,164,603,192 | 368,127,422,167 | 183 → 5 | new piece to cut (badge.webp) | all | done. Replaces the BASIC ATTACK plaque and the tilted card. |
+| F16 | Gold band of the highlighted move, with its tail | 419,290,880,330 | 419,225,880,265 | 378,310,698,371 | 419,226,880,264 | 182 → 1 | new piece to cut (band.webp) | all | done. One row tall, from the spine to past the note; the folded tail shows right of the note. |
+| F17 | Damage forecast on the monster | 262,178,336,258 | 262,113,336,193 | 170,266,270,366 | 258,110,338,194 | 173 → 4 | new piece; drawn in the page; change of text | all | done. The ring becomes a comic burst, 21 DAMAGE, at the top right of the head. |
+| F18 | List frame (wood, spine, rails) | 373,182,653,527 | 373,117,653,462 | 396,260,680,481 | 373,117,653,471 | 143 → 9 | new piece to cut (wood.webp, rail.webp); position and size | all | done. One frame for all seven moves; no tab, no scroll at 951 x 648. |
+| F19 | Vibe 1 banner (1, picture, Squishy Collector) | 370,247,420,368 | 370,182,420,303 | 407,240,558,264 | 367,179,420,311 | 138 → 8 | new piece to cut (vban1.webp, vban1-art.webp) | all | done. Replaces the Vibe tab. The picture is cut too (Grace only; others get a star). |
+| F20 | Pet Peeve pictures | 127,581,203,602 | 127,516,203,537 | 108,560,318,580 | 127,520,365,541 | 115 → 4 | cannot match (picture with word) | l,t,b | done. Each picture keeps its word: Pet Peeves, Razzle, Racket. The comp has the pictures only. |
+| F21 | First Vibe 1 row (NeeDoh Stretch Pass) | 423,248,637,283 | 423,183,637,218 | 408,266,668,312 | 423,179,637,223 | 94 → 5 | position and size; change of text | all | done. Price as Pep coins; no kind line. |
+| F22 | Turn bar: the scroll | 12,15,458,78 | 12,15,458,78 | 12,13,525,77 | 12,15,458,78 | 67 → 0 | size | all | done. Shorter: four faces before the ribbon. |
+| F23 | Basic row | 423,198,637,234 | 423,133,637,169 | 395,171,681,235 | 423,125,637,169 | 66 → 8 | position and size; change of text | all | done. A plain row in the frame, price "↑ Pep" in green. |
+| F24 | Turn bar: Round ribbon | 229,20,268,76 | 229,20,268,76 | 281,17,331,81 | 230,20,269,76 | 63 → 1 | position and size | all | done |
+| F25 | Turn bar: landing face | 377,17,437,77 | 377,17,437,77 | 439,15,499,75 | 377,17,437,77 | 62 → 0 | position | all | done |
+| F26 | Name over the list | 380,145,483,173 | 380,80,483,108 | 404,130,509,164 | 380,76,485,110 | 56 → 4 | position | all | done. The letters; the element is 34 px tall around them. |
+| F27 | Composure coins | 127,561,222,574 | 127,496,222,509 | 180,515,276,529 | 127,499,223,512 | 54 → 3 | position | all | done |
+| F28 | Pushed back! on the monster | 223,383,350,472 | 223,318,350,407 | 239,333,358,355 | 223,315,348,409 | 52 → 3 | change of style; drawn in the page | all | done. Tom 11-29 23:42: a starburst, tilted, on the belly. Any other forecast word (cancels, knocks out, Composure break) uses the same burst. |
+| F29 | The Big One | 50,213,327,517 | 50,148,327,452 | 52,130,376,447 | 33,148,344,452 | 49 → 0 | cannot match (the game's own picture) | t,b,cx | done. Same height and centre; the game's picture is wider than the comp's drawing. |
+| F30 | Pep pill under the acting card | 479,696,556,710 | 479,631,556,645 | 442,628,522,647 | 472,626,558,644 | 37 → 7 | position | all | done |
+| F31 | Grace's card (acting, gold) | 460,630,570,700 | 460,565,570,635 | 430,570,534,631 | 460,565,570,635 | 36 → 0 | position and size | all | done. Gold frame and glow, face inside, a pointer on top. |
+| F32 | Tom's card | 570,644,675,700 | 570,579,675,635 | 540,576,644,637 | 575,579,678,635 | 31 → 5 | position | all | done |
+| F33 | Deedee's card | 789,644,895,700 | 789,579,895,635 | 760,576,864,637 | 792,579,895,635 | 31 → 3 | position | all | done |
+| F34 | Rose's card | 680,644,784,700 | 680,579,784,635 | 650,576,754,637 | 683,579,787,635 | 30 → 3 | position | all | done |
+| F35 | Monster HP bar | 127,538,260,556 | 127,473,260,491 | 148,500,281,508 | 127,473,260,491 | 27 → 0 | position and size | all | done. 18 px tall, dark edge. The number shows with Details on. |
+| F36 | Grace | 680,345,740,500 | 680,280,740,435 | 680,263,750,432 | 678,280,742,435 | 17 → 2 | size | all | done. The family is about 7% smaller. |
+| F37 | Rose | 807,430,847,547 | 807,365,847,482 | 808,349,852,475 | 807,365,847,482 | 16 → 0 | size | all | done |
+| F38 | Deedee | 847,410,907,569 | 847,345,907,504 | 849,332,909,501 | 848,345,906,504 | 13 → 1 | size | all | done |
+| F39 | Tom | 735,355,797,530 | 735,290,797,465 | 735,278,801,460 | 735,290,797,465 | 12 → 0 | size | all | done |
+| F40 | Tool: 1x | 733,18,771,45 | 733,18,771,45 | 724,17,762,47 | 728,17,762,45 | 9 → 9 | position | all | done |
+| F41 | Tool: Details | 782,18,882,45 | 782,18,882,45 | 773,17,877,47 | 777,17,879,45 | 9 → 5 | position | all | done |
+| F42 | Tool: Exit | 890,18,933,45 | 890,18,933,45 | 885,17,929,47 | 890,17,932,45 | 5 → 1 | position | all | done |
+| F43 | Turn bar: first small face | 95,28,135,68 | 95,28,135,68 | 98,26,136,64 | 95,27,135,67 | 4 → 1 | size | all | done. 40 px faces. |
+| F44 | Turn bar: big face of who is up | 30,17,90,77 | 30,17,90,77 | 30,15,90,75 | 30,17,90,77 | 2 → 0 | none | all | done |
+
+### F2. What the words say (change of text)
+
+| # | Was | Comp, and now |
+|---|---|---|
+| W1 | A price pill "3 Pep" | Pep coins and the word Pep: gold coins for Pep Grace has, empty rings for Pep she lacks (coral when she cannot pay), rings on the gold band |
+| W2 | The Basic's "+2 PEP" pill | A green up arrow and Pep. How much shows in the pill under her card ("4 → 6 Pep") |
+| W3 | A Pet Peeve tag and a kind line ("Racket skill") under each name | "Weak! ♥ 1.5x" in red under the price when the move hits a Pet Peeve; no kind line (the flavor word is on the note's plaque, and on every row with Details on) |
+| W4 | "needs 2 more Pep" on the row | The empty coins say it; the note adds "Needs 2 more Pep." when that move is highlighted |
+| W5 | The move's line under the gold banner | On the paper note beside the list, under a dark plaque with the flavor picture and word (RACKET) |
+| W6 | COMBO 65% on one plaque | COMBO on the cream ribbon, 65% in the gold medallion |
+| W7 | "50% · DOUBLE TEAM", "100% · FAMILY RUCKUS" | DOUBLE TEAM, FAMILY RUCKUS (the pins on the gauge mark 50% and 100%) |
+| W8 | The ring "21 damage" and chips "1.5X PET PEEVE", "PUSHED BACK" | The burst 21 DAMAGE; one starburst PUSHED BACK! (Tom 23:42 removed the Pet Peeve chip) |
+| W9 | The plate: name, HP number, Composure, Pet Peeves | No plate under one monster: the HP bar, the coins, the Pet Peeves (the HP number with Details on) |
+| W10 | Five faces before the ribbon | Four faces, the ribbon, the dashed arrow, the landing face |
+| W11 | Tom 132 HP | The 23:42 comp also says 132 (the 23:28 one said 152) |
+
+### F3. Where the comp could not be matched without breaking a rule
+
+| Rule | Where | One line |
+|---|---|---|
+| Text at least 12.5 px on a phone | Names in the list | The comp's letters are narrower than Figtree at 13 px, so names it shows on one line take two (the price and the Weak! line float right, so the second line runs beside them). One name, Masterpiece Portrait Makeover, takes three: rows F4 and F7, left to card c-b3story-fine1 |
+| Tap targets of 44 px | Rows | The comp's rows are 36 to 41 px apart; the mock's are 44 (the painted row is 38 inside its 44 px tap area), so the frame is 9 px taller |
+| Every picture with its word | Pet Peeves under the monster (F row "Pet Peeve pictures") | The comp shows three pictures with no words; each keeps its word |
+| Every picture with its word | The flavor picture on each row | Call X10 below: the comp drops the word from the rows; the word is on the note's plaque for the highlighted move and on every row with Details on |
+| The game's own pictures | The Big One | Same height and centre as the comp; the game's picture is wider than the comp's drawing (and has no splash) |
+| No tabs hiding moves | | Kept, and easier: the comp has no tabs at all, all seven moves show in one frame |
+| Every fact shown once | | Kept, and easier: the Pet Peeve is now said once on the row (W8) |
+
+### F4. The pieces cut from the comp (`python3 -I claude/battleux-mock2/src/cut_fine.py`, into `battle-story/ui/`, rules in `ui2.css`)
+
+| Piece | File | Used for |
+|---|---|---|
+| The wooden frame with its spine | wood.webp | The list |
+| The rail with bolts | rail.webp | Between sections |
+| The green badge | badge.webp | BASIC (and COMBO, ANYONE, FREE when those sections show) |
+| The gold and maroon banners with the number medallions | vban1.webp, vban2.webp | Vibe 1 and Vibe 2 |
+| The dumpling and the brush pictures | vban1-art.webp, vban2-art.webp | Grace's two Vibes (other members get a star until the Art Library makes theirs) |
+| The gold band with the folded tail | band.webp | The highlighted move |
+| The paper note with rolled ends, and its dark plaque | note.webp, nplaque.webp | The move's line, the flavor word |
+| The cream ribbon | cribbon.webp | COMBO |
+
+Drawn in the page: the damage burst, the starburst, the Combo medallion, gauge and pins, the cream marks, the HP bar, the gold acting card. Purged (the 11-29 comp replaced them; their cut code is gone from cut_ui.py): basic.webp, plaque.webp, banner.webp, comboplaque.webp, gauge.webp. Each piece would later be one Art Library entry, as section E4 says.
+
+### F5. Calls Claude made that Tom can overrule
+
+| # | Call | The other way |
+|---|---|---|
+| X10 | Rows show the flavor picture without its word (as the comp); the word is on the note's plaque and on every row with Details on | A short flavor word under each name (rows grow, the list scrolls) |
+| X11 | The note sits beside the highlighted row even when that row is low in the list, over the family | The note stays at one height above the family's heads, the band's tail bending to it |
+| X12 | With several monsters, and on short and upright screens, the old plate stays (the comp shows one monster at 951 only) | The plateless look everywhere |
+| X13 | Muffin-Tin Crown (a status the monster carries) shows beside the coins; the comp has none | Statuses only with Details on |
+| X14 | When the list cannot fit beside the note (a Combo or Pick-Me-Up section added), the note goes back under the row and the list scrolls | Keep the note beside and let the frame grow down over the field |
+
+### F6. The other sizes
+
+The comp is drawn at 951 only. The five other sizes use the same new pieces (the frame, spine, banners, coins, Weak! line) and keep their own arrangement from section E7: the Combo box, the plate and the inline note. They were checked for the rules (text size, taps, nothing cut, nothing off screen), not against the comp.
+
+Weak spot, left to card c-b3story-fine1: with five monsters (state five) the full plate of the aimed monster had to move above the Combo bar, which now sits under the monsters, and there it covers Log Lump's small plate.
+
+### F7. Cards
+
+| Card | Does | Model, effort |
+|---|---|---|
+| t-b3storyf-decide | Tom looks at compare-fine.jpg and the mock on the Duo and answers: finish the last rows, make the frames in the Art Library first, or change something first. Blocks c-b3story-fine1 | Tom (decide) |
+| c-b3story-fine1 | Batch 1 of 1 of the rows left over: F4 and F7 (the name on three lines), and the five-monster plate (F6). Then the test passes with no failure and the known_fail flag goes | Sonnet 5.5, high |
+| t-b3storyf-play | After c-b3story-fine1: Tom plays the mock on the Duo beside his comp; All good starts the build in the game. Blocks c-b3story1 | Tom (play) |
+| c-b3story1 | Builds the 11-29 version in the game (Fine tune 2 wins over E1 to E8); waits on t-b3storyf-play | Sonnet 5.5, high |
+| t-b3storyx-decide | Retired: it asked about the 11-27 version | |

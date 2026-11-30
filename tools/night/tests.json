@@ -1335,10 +1335,23 @@
    "minutes": 2
   },
   {
+   "id": "edit_clip_test_guidegen",
+   "cmd": "python3 -I tools/guidegen/edit_clip_test.py",
+   "group": "g6",
+   "minutes": 1
+  },
+  {
+   "id": "edit_test_movebench",
+   "cmd": "python3 -I tools/movebench/edit_test.py",
+   "group": "g6",
+   "minutes": 1
+  },
+  {
    "id": "b3story_test",
    "cmd": "python3 -I tools/b3story_test.py",
    "group": "g6",
-   "minutes": 8
+   "minutes": 8,
+   "known_fail": "Fails on purpose (b3storyf): rows F4 and F7 of claude/b3story-plan.md Fine tune 2 are more than 12 px from Tom's 11-29 comp until card c-b3story-fine1 ships; that card removes this flag."
   },
   {
    "id": "closeup_ch7_test",

@@ -101,20 +101,6 @@ a = paint_out(a, [(8, 5, 33, 24)], 'x'); A = rgba(a, al); h, w = A.shape[:2]; c 
 sl = atlas('tag', A, [(0, c), (P(8), P(13)), (w - c, w)], [(0, c), (h // 2 - 3, h // 2 + 3), (h - c, h)]); rule('.f-tag', 'tag', sl, 1.15)
 a = reg(902, 0, 920, 18.5); al = warm(a); save('string', a, al)
 
-# ---------------------------------------------------------------- 4. the Basic card and its plaque (the picture tilts them 2.8 degrees: levelled here, tilted again in CSS)
-big = Image.fromarray(reg(440, 215, 700, 310)).rotate(2.8, resample=Image.BICUBIC); a = np.asarray(big).copy()
-card = a[P(22):P(77), P(12):P(240)].copy()                           # card body: x 16.5..235.5, y 26..72.5 in the levelled crop
-al = np.minimum(poly(card.shape, [(6.5, 4), (221.5, 4), (223.5, 6), (223.5, 48.5), (221.5, 50.5), (6.5, 50.5), (4.5, 48.5), (4.5, 6)], 0.8), warm(card, 5))
-cc = np.median(card[P(38):P(46), P(18):P(24)].reshape(-1, 3), 0).astype(np.uint8); card[P(10):P(45), P(16):P(212)] = cc     # the words out: plain parchment
-A = rgba(card, al); h, w = A.shape[:2]; c = P(15); L = A[:, :c]
-A = np.concatenate([L, A[:, P(38):P(58)], L[:, ::-1]], 1)             # the +2 PEP pill covers the right end in the picture, so the right end is the left end mirrored
-sl = atlas('basic', A, [(0, c), (c, c + P(20)), (c + P(20), 2 * c + P(20))], [(0, c), (P(24), P(30)), (h - c, h)]); rule('.f-basic', 'basic', sl, 1.0)
-pl = a[P(10):P(43), P(70):P(186)].copy()                             # the plaque: x 76..177, y 15..37
-al = poly(pl.shape, [(12, 5), (100, 5), (107, 15.5), (100, 26.5), (12, 26.5), (5.5, 15.5)])
-pl[P(10):P(22.5), P(16):P(96)] = cc; A = rgba(pl, al); L = A[:, :P(20)]
-put('plaque', np.concatenate([L, A[:, P(40):P(48)], L[:, ::-1]], 1))
-CSS.append('.f-plaque{border-style:solid;border-color:transparent;border-width:0 %spx;border-image:url(battle-story/ui/plaque.webp) 0 %d fill / 0 %spx stretch}' % (round(P(20) / K * 1.1, 1), P(20), round(P(20) / K * 1.1, 1)))
-
 # ---------------------------------------------------------------- 5. the moves panel (maroon frame, cream inside). Its top edge is under the tabs in the picture, so the top is the bottom mirrored.
 a = reg(449, 460, 686, 523); h, w = a.shape[:2]
 al = poly(a.shape, [(6.5, -5), (233.5, -5), (233.5, 53), (230, 56.5), (10, 56.5), (6.5, 53)], 0.8)   # the frame is x 455.5..682.5, bottom 516.5
@@ -122,13 +108,6 @@ cream = np.median(a[P(44):P(46), P(60):P(160)].reshape(-1, 3), 0).astype(np.uint
 A = rgba(a, al); c = P(15); A = np.concatenate([A[::-1][:c], A], 0); h = A.shape[0]
 sl = atlas('panel', A, [(0, c), (w // 2 - 6, w // 2 + 6), (w - c, w)], [(0, c), (c + P(10), c + P(18)), (h - c, h)]); rule('.f-panel', 'panel', sl, 1.0)
 CSS.append(':root{--cream:rgb(%d,%d,%d)}' % tuple(int(v) for v in cream))
-
-# ---------------------------------------------------------------- 6. the gold highlight banner with its folded tails
-a = reg(438, 380, 697, 434)                                   # band x 459..676.5, y 387..427; tails to x 444 and 692.5
-al = np.maximum(poly(a.shape, [(21, 7.5), (238, 6.5), (238.5, 46.5), (21, 47.5)], 0.7),
-                np.maximum(poly(a.shape, [(6, 20.5), (22, 19.5), (22, 53), (6, 53.5), (14.5, 37)], 0.7), poly(a.shape, [(238, 14), (254.5, 13.5), (247, 31), (254.5, 49.5), (238, 49.5)], 0.7)))
-a = paint_out(a, [(30, 0, 232, 54)], 'x'); A = rgba(a, al); h, w = A.shape[:2]; put('banner', A)
-sl = (P(12), P(27), h - P(40), P(27)); rule('.f-banner', 'banner', sl, 1.0)
 
 # ---------------------------------------------------------------- 7. the monster's plate (ornate gold frame)
 a = reg(112, 522, 334, 630); al = grab(a, inset=(4, 3), fg=[(12, 14, 210, 94)])
@@ -138,29 +117,10 @@ pc = np.median(a[P(63):P(74), P(140):P(190)].reshape(-1, 3), 0).astype(np.uint8)
 a[P(16):P(93), P(22):P(201)] = cv2.GaussianBlur(a, (0, 0), 3)[P(16):P(93), P(22):P(201)]; A = rgba(a, al); h, w = A.shape[:2]; c = P(22)
 sl = atlas('plate', A, [(0, c), (c, w - c), (w - c, w)], [(0, c), (h // 2 - 5, h // 2 + 5), (h - c, h)]); rule('.f-plate', 'plate', sl, 1.0)
 
-# ---------------------------------------------------------------- 8. the Combo gauge: frame (ornate ends, crown), the dark channel, the gold fill, and the plaque over it
-g = reg(440, 548, 860, 616); alg = grab(g, inset=(4, 2), fg=[(36, 34, 358, 50), (372, 26, 402, 56), (150, 6, 270, 28)])
-pq = g[:P(32), P(106):P(310)].copy(); alq = alg[:P(32), P(106):P(310)].copy()     # the plaque with its curls: x 546..750, y 548..580
-alq[P(30.5):] = 0; A = rgba(pq, alq); L = A[:, :P(46)]                # symmetric: the left curl and cap, a clean strip of the dark body, the left mirrored
-put('comboplaque', np.concatenate([L, A[:, P(44):P(46)], L[:, ::-1]], 1))
-CSS.append('.f-cplaque{border-style:solid;border-color:transparent;border-width:0 %spx;border-image:url(battle-story/ui/comboplaque.webp) 0 %d fill / 0 %spx stretch}' % (round(P(46) / K, 1), P(46), round(P(46) / K, 1)))
-yy, xx = np.mgrid[:g.shape[0], :g.shape[1]]; med = ((xx - P(378)) ** 2 + (yy - P(41.5)) ** 2) < P(24) ** 2
-crown = (xx > P(364)) & (xx < P(392)) & (yy > P(6)) & (yy < P(26)); body = (xx < P(356)) | med | crown
-alg = np.where(body, alg, 0).astype(np.uint8)
-circ = lambda cx, cy, r: ((xx - P(cx)) ** 2 + (yy - P(cy)) ** 2) < P(r) ** 2      # the left end's curls, stem and point, as shapes
-curl = circ(16, 34, 6.3) | circ(16, 48, 6.3) | circ(29, 24, 6.8) | circ(29, 58, 6.8) | ((xx > P(23.5)) & (xx < P(35)) & (yy > P(20)) & (yy < P(62))) | ((xx > P(7)) & (xx < P(26)) & (yy > P(38)) & (yy < P(44)))
-curl = (curl * 255).astype(np.uint8); curl = np.maximum(curl, poly(g.shape, [(3, 41), (9, 37), (9, 45)], 0.1))
-alg = cv2.GaussianBlur(np.maximum(alg, curl), (0, 0), 0.8)
-top = P(4); A = rgba(g, alg)[top:]                                   # the gauge frame without the plaque's top rows
-Lw = P(34); Rx = P(352)                                              # left tile to x 474; right tile from x 792 (the crown)
-left = A[:, :Lw]; mid = A[:, P(300):P(340)]; right = A[:, Rx:]
-put('gauge', np.concatenate([left, mid, right], 1))
-CSS.append('.f-gauge{border-style:solid;border-color:transparent;border-width:0 %spx 0 %spx;border-image:url(battle-story/ui/gauge.webp) 0 %d 0 %d fill / 0 %spx 0 %spx stretch}'
-           % (round(right.shape[1] / K, 1), round(Lw / K, 1), right.shape[1], Lw, round(right.shape[1] / K, 1), round(Lw / K, 1)))
-print('gauge: %.1f px tall; channel y %.1f to %.1f; left tile %.1f px, right tile %.1f px' % (A.shape[0] / K, 580 - 548 - top / K, 600 - 548 - top / K, Lw / K, right.shape[1] / K))
+# ---------------------------------------------------------------- 8. the gold fill of the Combo bar (its frame, plaque and marks are from the 11-29 comp: cut_fine.py and the page)
 save('fill', reg(482, 581, 560, 599))
 
-# The damage ring on the monster is drawn in the page (SVG): the picture's own ring is half under its chips.
+# The damage ring on a plate is drawn in the page (SVG). The pieces of the 11-29 comp are cut by cut_fine.py.
 
 open(os.path.join(H, 'ui.css'), 'w').write('/* written by cut_ui.py: the painted frames cut from Tom\'s mockup, as nine-slices */\n' + '\n'.join(CSS) + '\n')
 print(len(CSS), 'rules;', sorted(os.listdir(OUT)))

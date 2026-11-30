@@ -1,0 +1,9 @@
+/* written by cut_fine.py: the painted pieces cut from Tom's 11-29 comp, as nine-slices */
+.f-wood{border-style:solid;border-color:transparent;border-width:17.9px 17.1px 13.1px 49.0px;border-image:url(battle-story/ui/wood.webp) 45 43 33 123 fill / 17.9px 17.1px 13.1px 49.0px stretch}
+.f-rail{border-style:solid;border-color:transparent;border-width:0 19.1px 0 48.2px;border-image:url(battle-story/ui/rail.webp) 0 48 0 121 fill / 0 19.1px 0 48.2px stretch}
+.f-vban1{border-style:solid;border-color:transparent;border-width:33.1px 10.0px 23.9px 10.0px;border-image:url(battle-story/ui/vban1.webp) 83 25 60 25 fill / 33.1px 10.0px 23.9px 10.0px stretch}
+.f-vban2{border-style:solid;border-color:transparent;border-width:25.1px 10.0px 23.1px 10.0px;border-image:url(battle-story/ui/vban2.webp) 63 25 58 25 fill / 25.1px 10.0px 23.1px 10.0px stretch}
+.f-band{border-style:solid;border-color:transparent;border-width:0 24.3px 0 10.0px;border-image:url(battle-story/ui/band.webp) 0 61 0 25 fill / 0 24.3px 0 10.0px stretch}
+.f-note{border-style:solid;border-color:transparent;border-width:19.9px 21.1px 13.9px 21.9px;border-image:url(battle-story/ui/note.webp) 50 53 35 55 fill / 19.9px 21.1px 13.9px 21.9px stretch}
+.f-nplaque{border-style:solid;border-color:transparent;border-width:0 13.1px;border-image:url(battle-story/ui/nplaque.webp) 0 33 fill / 0 13.1px stretch}
+.f-cribbon{border-style:solid;border-color:transparent;border-width:0 35.8px;border-image:url(battle-story/ui/cribbon.webp) 0 90 fill / 0 35.8px stretch}
