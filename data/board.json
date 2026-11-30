@@ -12025,29 +12025,6 @@
    "done": "2026-11-30"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-11-30",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-30",
-   "changed": "2026-11-30"
-  },
-  {
    "id": "c-editmarks",
    "tag": "editmarks1",
    "title": "Edit clip: keep the hit on the right picture",
@@ -12078,6 +12055,29 @@
     "effort": "medium (one mapping through a recipe that already exists, tests exist)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-editmarks in data/board.json with its history. Your first push is the commit board: start c-editmarks. In the Battle Guide, Edit clip saves a recipe on the take (battle-guide.html edSave, tools/guidegen/edit_clip.py edit_seq gives the picture order). A staged move names moments by picture (the move file in data/moves/ body.marks {pic}, read by engine/b3-stage.js b3gMarkMs; body.sound.at is a picture too). When Use this one puts an edited take in the game (tools/guidegen/apply.py, use_take.py), map every {pic} mark and the sound picture of that move through the recipe to the first place that picture plays in the new take (a picture the edit removed goes to the nearest kept one, and the history line says so). Test it on move:lounge_pass_flex with a recipe that plays pictures 0 to 23 at 2x: swat must land on the new picture of old picture 24. Add the case to tools/guidegen/apply_test.py, run it and python3 -I tools/movebench/page_test.py. Build tag editmarks1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30"
   }
  ],
  "sessions": [
