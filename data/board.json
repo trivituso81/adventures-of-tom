@@ -11962,7 +11962,7 @@
    "id": "c-candy-plan",
    "tag": "candycrusher-plan",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "night": false,
    "title": "Three proposals: Rose's Sugar Rush becomes Candy Crusher",
@@ -11991,9 +11991,14 @@
     {
      "d": "2026-11-30",
      "t": "Wrote three sets against the real kit (data/b3-kit-rose.js): same effects, new names, candies and animations. Added t-candy-pick and c-candycrusher. Retired the three stopped video cards of the old Sugar Rush moves."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as candycrusher-plan: three proposals to turn Rose's Sugar Rush into Candy Crusher; nothing in the game changed"
     }
    ],
-   "after": "t-candy-pick"
+   "after": "t-candy-pick",
+   "done": "2026-11-30"
   },
   {
    "id": "t-candy-pick",
@@ -12095,8 +12100,10 @@
    "url": "https://claude.ai/code/session_01RXeukEnZtn9D7dTE1TGSNX",
    "title": "Three proposals: Rose's Sugar Rush becomes Candy Crusher",
    "first": "2026-11-30T15:15:27-08:00",
-   "last": "2026-11-30T15:15:27-08:00",
-   "tags": [],
+   "last": "2026-11-30T15:17:35-08:00",
+   "tags": [
+    "candycrusher-plan"
+   ],
    "cards": [
     "c-candy-plan"
    ]
@@ -19721,8 +19728,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "335328dfb9fd973457b29f093b5f5ac6acff3aeb",
- "synced_at": "2026-11-30T23:16:29+00:00",
+ "synced": "c3ec95e2aeae262bd0f2e4f8e9557f6c020acd94",
+ "synced_at": "2026-11-30T23:18:23+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
