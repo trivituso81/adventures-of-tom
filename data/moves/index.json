@@ -48,7 +48,7 @@
  "body:rose:hit":{"status":"todo","slug":"body-rose-hit","owner":"rose","rev":2},
  "body:rose:dodge":{"status":"todo","slug":"body-rose-dodge","owner":"rose","rev":3},
  "body:rose:ko":{"status":"todo","slug":"body-rose-ko","owner":"rose","rev":3},
- "body:rose:victory":{"status":"todo","slug":"body-rose-victory","owner":"rose","rev":3},
+ "body:rose:victory":{"status":"finished","slug":"body-rose-victory","owner":"rose","rev":4,"finished":{"rev":4,"at":"2026-11-29T16:43:45-08:00","build":null}},
  "body:rose:run":{"status":"todo","slug":"body-rose-run","owner":"rose","rev":2},
  "body:rose:give":{"status":"todo","slug":"body-rose-give","owner":"rose","rev":3},
  "body:rose:cast":{"status":"todo","slug":"body-rose-cast","owner":"rose","rev":3},
