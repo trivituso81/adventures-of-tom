@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:the_floor_is_lava",
- "rev": 4,
+ "rev": 5,
  "live": {
   "body": {
    "clip": "rose_lavahop",
@@ -96,7 +96,7 @@
      "kind": "prop",
      "bg": "magenta",
      "size": {
-      "h": 0.3
+      "h": 0.5
      },
      "entry": "stage-rose-cushion",
      "prompt": "tools/art-library/prompts/stage-rose-cushion-v1.txt"
@@ -111,10 +111,10 @@
  },
  "draft": null,
  "finished": {
-  "rev": 4,
-  "at": "2026-11-28T21:49:19-08:00",
+  "rev": 5,
+  "at": "2026-11-29T16:46:09-08:00",
   "by": "tom",
-  "build": "movespec-46227354657"
+  "build": null
  },
  "log": [
   {
@@ -140,6 +140,12 @@
    "at": "2026-11-28T21:49:19-08:00",
    "by": "tom",
    "what": "finished with no change"
+  },
+  {
+   "rev": 5,
+   "at": "2026-11-29T16:46:09-08:00",
+   "by": "tom",
+   "what": "Objects of this move: Floor cushion"
   }
  ]
 }
