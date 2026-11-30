@@ -7,8 +7,8 @@
 (function() {
   if(typeof OLIVIA_BT==='undefined'||(typeof OLIVIA_BT_OFF!=='undefined'&&OLIVIA_BT_OFF)) return;
   const BT=OLIVIA_BT;
-  if(typeof BATTLE_SIZE!=='undefined') BATTLE_SIZE.olivia=BATTLE_SIZE.olivia||.62;   // idle figure 97 rows x 2 x .62 = about 120 px (Amy 125, Deedee 130, Tom 130): a grown woman a touch under Tom
-  const SZ=(typeof BATTLE_SIZE!=='undefined'&&BATTLE_SIZE.olivia)||.62;
+  if(typeof BATTLE_SIZE!=='undefined') BATTLE_SIZE.olivia=BATTLE_SIZE.olivia||.642;   // real height 5'8 next to Tom (data/battle-size.js, kidsize2)
+  const SZ=(typeof BATTLE_SIZE!=='undefined'&&BATTLE_SIZE.olivia)||.642;
   const pal={}; let n=0;
   const sp={pal,scale:2*SZ,hires:true,noShift:true,eyeAt:new Map(),handAt:new Map(),skin:'#e8b894'};
   const lum=c=>{ const h=pal[c]; if(!h) return 0; return parseInt(h.slice(1,3),16)*.3+parseInt(h.slice(3,5),16)*.59+parseInt(h.slice(5,7),16)*.11; };

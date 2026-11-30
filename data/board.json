@@ -12285,7 +12285,7 @@
   },
   {
    "id": "t-kidsizeplay",
-   "title": "Look at Grace and Rose's new size in battle",
+   "title": "Look at everyone's new size in battle",
    "theme": "Characters",
    "lane": "tom",
    "col": "up",
@@ -12295,7 +12295,7 @@
     "fight": "new",
     "i": 0
    },
-   "next": "Open the game, press RELOAD on the title screen, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. Look at Grace and Rose next to Tom: Grace should reach about his chest, Rose about his belt. If their faces now read too small, tap Something is wrong and say which one.",
+   "next": "Open the game, press RELOAD on the title screen, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. Everyone now stands at their real height next to Tom: Justin a little taller, Grace about his chest, Rose and Nara about his belt. If anyone's face now reads too small, tap Something is wrong and say who.",
    "blocks": [],
    "created": "2026-11-29",
    "changed": "2026-11-29",
@@ -12303,6 +12303,10 @@
     {
      "d": "2026-11-29",
      "t": "Added by c-kidsize (build kidsize1)."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "kidsize2 resized the rest of the family; this card now covers everyone."
     }
    ]
   },
@@ -12317,7 +12321,7 @@
    "blocks": [],
    "created": "2026-11-29",
    "changed": "2026-11-29",
-   "next": "Set Amy, Deedee, Boppy, TNB, Justin, Olivia and Nara's battle size from their real heights against Tom, as kidsize1 did for Grace and Rose.",
+   "next": "Shipped as build kidsize2: every family member at real height in battle (2 px per inch next to Tom). Look on Tom card t-kidsizeplay.",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukH6P1oeJBqppvWwyJ6",
     "opening": "\"Fix the rest of the characters so their heights are correct in battle\""
@@ -12330,6 +12334,10 @@
     {
      "d": "2026-11-29",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Built kidsize2: BATTLE_SIZE for amy, deedee, boppy, tnb, justin, olivia, nara; battle_height_test covers all."
     }
    ],
    "prompt": {
@@ -12340,7 +12348,8 @@
     "model": "Claude Sonnet 5.5 (row B: written steps, a test catches mistakes)",
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and card c-kidsize2 in data/board.json. Set BATTLE_SIZE in data/battle-size.js for amy, deedee, boppy, tnb, justin, olivia and nara so each is drawn at real height (data/heights.json) against Tom's idle video; check with python3 tools/battle_height_test.py --browser, smoke, push as kidsize2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "after": "t-kidsizeplay"
   }
  ],
  "sessions": [

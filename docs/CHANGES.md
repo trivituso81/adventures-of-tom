@@ -1,3 +1,19 @@
+## kidsize2 (2026-11-29): everyone else stands at their real height in battle too
+
+Card c-kidsize2. Tom (11-29 21:12): "Fix the rest of the characters so their heights are correct in battle". Same rule as kidsize1: 2 px per inch next to Tom, measured on what the new battle draws (the idle video; the painted idle for Justin, Olivia and Nara, who have no idle video).
+
+| Who | Real | Before | Now |
+|---|---|---|---|
+| Amy, Deedee | 5'5 | 131 px | 130 px |
+| Boppy | 5'7 | 135 px | 134 px |
+| TNB | 5'10 | 141 px | 140 px |
+| Justin | 6'4 | 153 px | 152 px |
+| Olivia | 5'8 | 131 px | 136 px |
+| Nara | 42 in (Tom's waist) | 97 px | 84 px |
+
+- `data/battle-size.js` now holds every member's battle size (Justin, Olivia and Nara read theirs from it; Nara's splash size stays NARA_SIZE 1.15).
+- `tools/battle_height_test.py` covers every member with a kit, 2% tolerance; `--browser` also measures the painted three. Looked at in NEW 1 in portrait (Tom, Justin, Olivia, Nara) and landscape (Amy, Boppy, TNB, Rose). Not seen on the phone yet.
+
 ## kidsize1 (2026-11-29): Grace and Rose stand at their real heights in battle
 
 Card c-kidsize. Tom (11-29 20:35): "In battle, why does Grace look so much larger than Rose?"; (20:56) "Fix it". Cause: the battle sizes of the two girls were set by hand on 11-01 and 11-06 ("so the kids read as bigger next to Tom"), before the real heights rule, and the battle videos are drawn at those sizes.
