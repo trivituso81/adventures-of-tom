@@ -18138,8 +18138,21 @@
    "group": "Battle effects"
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 1,
+     "file": "art/raw/props/prop-vfx-drench-splash-v2.png",
+     "date": "2026-11-30",
+     "from": "v1",
+     "at": 1796003006623,
+     "srv": "prop-vfx-drench-splash@20261129T173356",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vfx-drench-splash",
    "tab": "Props",
