@@ -502,3 +502,93 @@ Weak spot, left to card c-b3story-fine1: with five monsters (state five) the ful
 - What a hit shows is drawn in `#fx`, above every plate. `nudgeStrips` moves a small plate up when the big plate would cover it.
 - Open: with five monsters the nudged small plates sit on Log Lump and Bog Toad. A tidier five-monster arrangement is not designed yet.
 
+## Port to the game (b3portplan, 2026-11-30; this section says HOW the approved mock is built into Battle 3)
+
+Tom, 11-30 14:41, on the mock at build b3storys after four review rounds: "good - go ahead and close the play card and build this storybook look into the game's battle screen. Feel free to create cards or tasks that we can assign to lesser models to deliver this, while ensuring that we meet the same level of quality as we've just spent iterating for quite a while". He added: keep the five-monster plates as they are and make a separate follow-up card; check at all six sizes that the Pep pill under the acting card never leaves the screen; and make sure an early Vibe with only 1 or 2 moves keeps a clean plaque.
+
+The old single card c-b3story1 is retired. Five cards carry the build, in order, each small enough to follow written steps: c-b3port1 to c-b3port5. Then c-b3story2 (marks, Rose Mode, the purge of the mock) and Tom's one play card. c-b3story-five is the later five-monster pass.
+
+### G1. What "the same quality" means: the mock is the measure
+
+The mock (`battle-story.html`, source `claude/battleux-mock2/src/app.js`, `app.css`, `ui.css`, `ui2.css`) is the spec for the look, the sizes and the behaviour. Sections E, F and F8 to F11 of this plan say why each thing is the way it is. Nobody redesigns anything during the port. Where the game cannot do what the mock does, the session stops and writes the reason on its card instead of inventing a variant.
+
+Every port card passes these gates before it pushes:
+
+| Gate | What it is |
+|---|---|
+| Parity check | `python3 tools/b3port_test.py --stage <n>` (built by c-b3port1, section G3). It opens the mock and the game side by side in the same state and fails when a row of that stage's table is more than 6 px from the mock at 951 x 648, or when a computed style named in the row (font size, weight, colour, border picture) differs. Stages already shipped stay in the run, so a later card cannot undo an earlier one. |
+| The review list | Every line of G4 that the card's part touches is checked by a test, not by eye. A line with no test yet gets one in `tools/b3port_test.py` in the same push. |
+| Pictures | The session makes `claude/battleux-mock2/port/stage<n>.jpg`: the mock on the left, the game on the right, at 951 x 648 in the stage's states, and looks at it before pushing. It also looks at the game at the other five sizes and the rotated iPhone. |
+| No rule changes | `node tools/b3-sim.js check` passes unchanged. `python3 tools/b3_test.py` and `python3 tools/smoke.py` pass. Every number on the screen comes from `b3Preview` and `b3Matchups`. New words go in `data/b3-ux-words.js` only. |
+| Purge | What the card's part replaces is deleted in the same push (CSS, helpers, words), and a grep for the old names finds nothing. |
+| Stop-loss | Two misses the same way: stop, write "ended without shipping" with the reason on the card. Do not weaken a gate to pass it. A gate changes only by Tom's word. |
+
+### G2. How the game's screen is put together now, and what changes
+
+Facts (read on 2026-11-30):
+
+| Thing | Where | Fact |
+|---|---|---|
+| The page | `index.html` line 1320, `#battle` > `#b3-app` | Children: `#b3-bar` (turn ticks `#b3-ticks`, tools `#b3-tools`), `#b3-tray`, `#b3-side` (`#b3-party`, `#b3-deck` with `#b3-dh` and `#b3-rows`), `#b3-sheet`, `#b3-msg`. |
+| The layout | `b3-deck.css`, scoped to `#battle.v3` | A grid: bar, scene, side strip, tray. The canvas sits in the scene cell. This grid is what the storybook look replaces. |
+| The list | `engine/b3-deck.js` | `B3.deck` (built by `b3DeckBuild`: each entry has `id`, `S`, `name`, `grp` basic, main, pocket, any or ruckus, `can`, `cost`, `opts`, `rec`), highlighted entry `B3.sel`, aim `B3.aimK`. `b3RenderDeck` writes the rows, `b3RenderParty` the cards, `b3RenderTray` the tray, `b3Select`, `b3Use`, `b3Pick`, `b3TapUnit` are the taps. `b3PvCompute` and `b3FcChips` hold the forecast. |
+| The turn bar | `engine/b3-ui.js` `b3RenderBar` | Draws the ticks. |
+| Who stands where | `engine/b3-play.js` | The family and the monsters are drawn on the canvas `#battle-canvas` (1152 x 648 px, drawn in 576 x 324 units: `btCanvasPt` in `engine/bt-shell.js`). The family: `b3PartyHome` from `BATTLE_POS1` to `BATTLE_POS4` (`engine/battle-state.js`), times 3. Monsters: `b3LayoutFoes` (tables `fx`, `fy`, `bx`, `by`, `B3_GAP_SPOTS`). `b3Spot(key)` and `b3FoeBox(key)` give a unit's place; `btCanvasPt` turns a screen point into a canvas point. |
+| Hits | `engine/b3-play.js` `b3Show`, `b3Pop` | A hit's numbers are canvas pops today. |
+
+What the port does to that structure:
+
+1. The canvas fills the whole battle screen (cover, pinned to the bottom, as the mock's backdrop does), and everything else lies over it. The grid goes.
+2. One function in a new file `engine/b3-story.js` (loaded after `engine/b3-deck.js`) is the game's copy of the mock's `geo()`: from the battle box's width and height it returns the mode (`wide`, `short`, `up`), the scale `z`, and the boxes of the turn bar, tools, list, plate, Combo bar and cards, with the same constants `D` as the mock. `b3StoryPlace()` writes them as CSS variables and classes on `#b3-app` and runs on every render and resize. The rotated stage needs nothing extra: it rotates `#battle`, so the box it measures is already the turned one.
+3. The canvas spots of the family and of one monster move so that, on the Duo, they land where the mock's `SLOT`, `FAM_H`, `FOE_ONE`, `FOE_F` and `FOE_B` tables put them. The sum: screen x = canvas x times k minus crop, where k = max(W / 576, H / 324) and crop = (576 k minus W) / 2; screen y = H minus (324 minus canvas y) times k. On the Duo k is 2 and crop is 100.5. So a mock x of 710 is canvas x 405.25, and a mock ground line of 435 is canvas y 217.5. Today the family stands at canvas x 417 to 516, ground 240 to 318, which is why the spots must move. Check the sum against a screenshot before changing every table. Change the numbers in `BATTLE_POS1` to `BATTLE_POS4` only through a Battle 3 table of their own in `engine/b3-play.js` (battle 2 keeps its spots).
+4. New DOM uses the mock's own class names inside `#b3-app`, so the mock's CSS carries over with only its id prefixes changed: the list is `#b3-list` (the mock's `#bar`: `.pnl`, `.scr`, `.sec`, `.row`, `.vb`, `.bdg`, `.rl`, `.dsc`, `.nplq`, `.beak`, `.ttl`), the turn bar `#b3-turns` (`#turns`), tools `#b3-tools` (`#tools`), cards `#b3-cards` (`#cards .pc`), Combo bar `#b3-combo` (`#combo`), the big plate `#b3-plate` (`#plate`), small plates `#b3-strips` (`#strips .ms`), hit layer `#b3-fx` (`#fx`), caption `#b3-cap`. The new CSS file is `b3-story.css`, scoped `#battle.v3`; `b3-deck.css` shrinks as its parts are replaced and is deleted when empty.
+5. The cut frames are copied once from `battle-story/ui/` to `art/ui/battle/` (c-b3port1), and Fraunces to `fonts/`. No picture is generated.
+
+### G3. The parity check (`tools/b3port_test.py`, built by c-b3port1)
+
+- It serves the repo, opens the mock in one page and the game in another at the same size, and puts both in the same state. Mock states are `?st=` ids. Game states: Battle Lab NEW BATTLE fight NEW 6 (The Big One, index 5) for the one-monster states, NEW 1 (index 0) for two monsters, NEW 10 (index 9) for long names, opened the way `tools/b3_layout_test.py` opens them (same seed), with the party's Pep and the highlighted move set through `window.__LE` hooks that c-b3port1 adds (`__LE.b3Set({pep:{grace:4}, sel:'crunchy_sugar_cube_pop'})`).
+- One table `ROWS` per stage: a key, the mock selector, the game selector, the edges to compare, the styles to compare, the states and sizes. It starts as the `ROWS` of `tools/b3story_test.py` with the selector prefixes of G2 point 4.
+- Tolerance: 6 px per compared edge at 951 x 648; at the other sizes the checks are the ones `tools/b3story_test.py` makes (nothing off the screen, nothing cut, no overlap that the mock does not have).
+- It prints one line per failed row with both rectangles, and `ALL PASS` at the end. It gets a row in `tools/night/tests.json`.
+- It dies with the mock: c-b3story2 turns its measurements into fixed numbers in `tools/b3_layout_test.py` before deleting the mock.
+
+### G4. The review list: what Tom's four rounds settled (builds b3storyh, b3storyq, b3storyr, b3storys)
+
+| No. | What must be true in the game | Card |
+|---|---|---|
+| R1 | The damage burst and the Pushed back! starburst show only when the hit lands, stay about 1.5 seconds, and are gone when the next turn opens. Nothing sits on a monster while a move is chosen. | 4 |
+| R2 | Bursts are drawn above every plate. | 4 |
+| R3 | The Basic's price is its Pep gain as gold coins, then the green arrow and "Pep". | 2 |
+| R4 | Move names are 12.5 px, never more than two lines. Beside one monster the list is 40 px wider than the comp and names like Soup-Dumpling Squeeze take one line, with at least 12 px between a name and its price. With several monsters the list keeps its home width and the small gap. | 2 |
+| R5 | Each row has a bronze outline (1.5 px, #a9834a). | 2 |
+| R6 | The highlighted row's gold band fills the row from divider to divider and runs unbroken to the note. Its coins are filled when she has the Pep, with a cream ring and a dark edge. | 2 |
+| R7 | The note is centred on its row (4 px high of centre), with 27 px under its last line and 15 px at the sides, and never leaves the screen. | 2 |
+| R8 | A Vibe's name sits inside its plaque's trim. A Vibe with 1 or 2 moves still has a clean plaque: the crest and the name fit, nothing is squeezed or cut (Tom 11-30 14:41). If a section is shorter than the crest and name need, the section gets that least height. | 2 |
+| R9 | A move she cannot pay for: the name dimmed, the Pep she has as muted gold coins with a soft border, the Pep she is short as bright coral rings (2.3 px). No "Needs n more Pep" sentence. | 2 |
+| R10 | The list steps right for each member in turn, sharing the room it has (0, 18, 37, 55 px on the Duo with four), slides 180 ms on a turn change, never covers the acting member or anyone to the right, and may cover members to the left (approved 11-30 12:09). | 2 |
+| R11 | A walnut and brass pointer on the list's right edge sits at the acting member's shoulder height, and hides where the gold band meets it. | 2 |
+| R12 | Party cards: the Pep row ends 5 px above the card's bottom edge, the tenth dot is clear of the right border, the preview pills stay inside their own card's width, stacked. | 3 |
+| R13 | The acting member's Pep pill hangs 8 px under her Pep row and is fully on the screen at all six sizes and on the rotated iPhone (Tom 11-30 14:41). | 3 |
+| R14 | A tap on a party card aims an ally move at that member, also when the list covers her on the field. | 3 |
+| R15 | The big plate covers no small plate (the small plate moves up, clear of it). Kept as it is until c-b3story-five. | 3 |
+| R16 | The red Round ribbon shows on the turn bar only when the highlighted move's landing spot is in the next round. | 1 |
+| R17 | A tap highlights a move, a tap on the highlighted move uses it, the Basic opens highlighted so one tap uses it, there is no Use button. | 2 |
+
+### G5. The five port cards
+
+| Card | Build | What it builds | Mock states it must match | Model and effort |
+|---|---|---|---|---|
+| c-b3port1 | b3port1 | The frame: full-screen canvas, `engine/b3-story.js` with the game's `geo`, the standing spots (G2 point 3), the cut frames and the font copied, the turn bar and tools in the storybook look (R16), the `__LE.b3Set` hooks, and `tools/b3port_test.py` with stage 1's rows. The old list, tray and cards still work, laid over the new frame in their old look. | start, tom, five | Sonnet 5.5, high (the engine path is not written and crosses several files) |
+| c-b3port2 | b3port2 | The list: `#b3-list` replaces `#b3-deck` (frame, BASIC badge, Vibe sections and plaques, rows, prices, Weak! tag, gold band, note, pointer, the steps per member, the taps). R3 to R11, R17. Purges the old deck rows, the Use bar and their CSS. | start, lowpep, tom, rose, deedee, aim_one, aim_mem, ko, free, combo65, nara | Sonnet 5.5, medium |
+| c-b3port3 | b3port3 | The party cards, the Combo bar with its marks, the monster info under one monster, the big plate and small plates with the nudge. R12 to R15. Purges the old party strip and the Combos meter. | start, aim_mem, aim_fam, five, aim_all, combo65, combo100, status, windup | Sonnet 5.5, medium |
+| c-b3port4 | b3port4 | What a turn shows: the hit layer (R1, R2), the caption box, the Details table, All details, the end panel. Purges the tray and what is left of the old CSS; deletes `b3-deck.css` if empty. | playing, aim_one (tap to hit), aim_all (tap to hit), end, details on | Sonnet 5.5, medium |
+| c-b3port5 | b3port5 | The packed forms for short sideways and upright screens (plan E7, F6), the rotated iPhone, `tools/b3_layout_test.py` rewritten on the new screen, the parts of `tools/b3_test.py` that drive the deck, `claude/battleux-mock2/compare-game.jpg` (NEW 6 beside Tom's 11-29 comp), and a Built section at the end of this plan. | every state at the six sizes | Sonnet 5.5, medium |
+
+Order and waiting: each card waits on the one before it; c-b3story2 waits on c-b3port5. Cards 2 to 5 start by themselves when the card before ships. Tom has nothing to do until the play card that c-b3story2 writes.
+
+Battle animations are out of scope (standing rule). The standing spots move, so c-b3port1 runs `python3 tools/battle_guide_test.py` and the clip tests, keeps every seam working, retunes nothing, and writes one card in the Battle Animations theme listing any move that no longer lines up.
+
+### G6. The five-monster pass (card c-b3story-five, later)
+
+Tom, 11-30 14:41: "Keep what you have for now so we don't block the build, and create a separate follow-up card for a cleaner 5-monster helper-plate pass later." Today the nudged small plates of Log Lump and Bog Toad sit on those monsters. The card works out a tidier arrangement in the game after the port ships and hands Tom one play card.
+

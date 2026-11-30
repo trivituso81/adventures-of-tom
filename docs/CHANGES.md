@@ -22,6 +22,16 @@ Card c-bgtest-fix. Test only, plus one page fix. Full game test skipped (Battle 
 
 Card c-guidetakes. Tom (11-28 13:10): "How come you know how many takes there have been and I don't". A line under the status line says how many takes, the total spent, how many today and which is in the game; under the take card a Takes list shows each take (number, when, cost, the check in short words, In the game / Showing) and a tap shows that take for free. Decision buttons stay on the newest ready take. Page only (`battle-guide.html`); nothing is spent. Full game test skipped under the Battle Guide rule; ran `guideclear_test.py` (T1 to T5 pass; C1 failed before this build), `movebench/page_test.py`, `board_check.py`. Pictures looked at: `tools/shots/guidetakes-list.png`, `guidetakes-older.png`, `guidetakes-landscape.png`. `battle_guide_test.py` still stops at its line 198 from an older phase, not fixed.
 
+## b3portplan (2026-11-30): the storybook battle screen's game build, split into five checked steps
+
+Tom (11-30 14:41) approved the mock at build b3storys: "good - go ahead and close the play card and build this storybook look into the game's battle screen. Feel free to create cards or tasks that we can assign to lesser models to deliver this, while ensuring that we meet the same level of quality as we've just spent iterating for quite a while".
+
+No game file changed in this build. It is the plan and the cards:
+
+- `claude/b3story-plan.md`, new section "Port to the game" (G1 to G6): how the game's battle screen is put together today, what changes, the gates every card must pass (a parity check that measures the game against the mock to 6 px, the review list of 17 lines from Tom's four rounds, side by side pictures, no rule changes, purge, stop-loss), and the five stages.
+- Board: the play card is closed on his word. The single build card c-b3story1 is retired. New: c-b3port1 (frame and standing spots, Sonnet 5.5 high), then c-b3port2 to c-b3port5 (list of moves; cards, Combo bar and plates; hits, caption, Details and end; small screens and tests), each Sonnet 5.5 medium and starting by itself when the one before ships. c-b3story2 (marks, Rose Mode, purge of the mock) now waits on c-b3port5. c-b3story-five is the later five-monster plate pass he asked for.
+- His two notes are in the plan: the Pep pill must stay on the screen at all six sizes (review line R13, card 3), and a Vibe with 1 or 2 moves must keep a clean plaque (R8, card 2).
+
 ## b3storys (2026-11-30): battle screen mock, fourth review list: the list steps right for each member, damage bursts above every plate
 
 Tom (11-30 12:09) pasted his decisions on the open points of b3storyr and a fourth list. Mock only (`battle-story.html`, built from `claude/battleux-mock2/src/`). The game's own battle screen and rules are unchanged.
