@@ -1,3 +1,11 @@
+## board-shipfast (2026-11-29): why two conversations delay the phone, measured, and two fix cards
+
+Card c-shipfast-plan. Tom (11-29 23:07): "When I have multiple conversations in this project running in parallel sometimes they conflict or cause 5-10 minutes delay in deployment." Planning only: nothing in the game, publish.yml or the push steps changed.
+
+- Measured from the last 100 publish runs: a publish is 3.3 to 4.3 minutes for a 2.03 GB site (art-factory is 1.25 GB of it and the game reads none), and publishes run one at a time, so a push landing during another waits up to about 8 minutes. Every build also edits the same four files, so close finishes always conflict.
+- New cards: c-shipfast1 (leave unused folders off the site), c-shipfast2 (`tools/ship.py`, one command that rebases, resolves the known conflicts, stamps and pushes once). Plan and numbers: `claude/next-addendum-shipfast.md`.
+- Full game test skipped: board and docs only.
+
 ## animux1 (2026-11-29): the Battle Guide's animation screen shows one stage, one timeline and one section at a time (Duo held sideways)
 
 Card c-animux1. Tom (11-29): "refactor the current UI and UX for iPhone Duo landscape as right now it's cluttered and hard to use and navigate and the preview animation is hard to see". Layout is section 2 of `claude/animux-plan.md`; the table of every control and where it went is `claude/animux1-controls.md`. Edit clip is not in this build (card c-animux2).

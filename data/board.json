@@ -12410,6 +12410,98 @@
    "blocks": [],
    "created": "2026-11-29",
    "changed": "2026-11-29"
+  },
+  {
+   "id": "c-shipfast1",
+   "tag": "shipfast1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Project Ops",
+   "night": true,
+   "auto": true,
+   "title": "Faster publish: leave unused folders off the site",
+   "next": "A new version takes about 4 minutes to reach the phone because 2 GB is uploaded each time, and 1.25 GB of that is the art-factory folder the game never reads. This leaves off what no page reads. Starts by itself tonight, or press START.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-11-29",
+   "changed": "2026-11-29",
+   "chat": {
+    "url": "",
+    "opening": ""
+   },
+   "prompt": {
+    "what": "Makes each publish to the phone about half as long, so two conversations finishing together wait less.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in the plan, the 404 comparison catches mistakes)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md, claude/next-addendum-shipfast.md and claude/next-addendum-pubfast1.md, then card c-shipfast1 in data/board.json. Your first push is the commit board: start c-shipfast1. Build shipfast1 exactly as the section 'shipfast1' of claude/next-addendum-shipfast.md says (steps 1 to 5): find what the game and the admin pages really load from art-factory, tools and docs, leave the rest off the site in .github/workflows/publish.yml, add claude/** to its paths-ignore, prove the trimmed site has the same 404 list as the full one, push, then read the real publish run and write the new size and times into that note and docs/WORKFLOW.md. Do not change the concurrency block, the deploy job or the art/raw rules. Run python3 tools/workflow_check.py and python3 tools/smoke.py. Write the docs/CHANGES.md heading for build shipfast1, run bump_tags, push once. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "New card. Tom (23:07): \"When I have multiple conversations in this project running in parallel sometimes they conflict or cause 5-10 minutes delay in deployment. Can you tell me if there is a way to avoid such delays\". Measured: a publish is 3.3 to 4.3 min for a 2.03 GB site, one at a time, so two close pushes take up to 8. Plan: claude/next-addendum-shipfast.md."
+    }
+   ]
+  },
+  {
+   "id": "c-shipfast2",
+   "tag": "shipfast2",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Project Ops",
+   "night": true,
+   "auto": true,
+   "title": "One command that ships a build without hand-fixed conflicts",
+   "next": "Every build edits the same four files, so two conversations that finish together always collide and the second one fixes it by hand. This adds one command that rebases, fixes those known collisions, stamps and pushes once. Starts by itself tonight, or press START.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-11-29",
+   "changed": "2026-11-29",
+   "chat": {
+    "url": "",
+    "opening": ""
+   },
+   "prompt": {
+    "what": "Stops parallel conversations from spending minutes and credits on the same four file collisions, and from publishing twice per build.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps and the test cases are written in the plan)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md, claude/next.md sections 'Rules that still hold' (the rebase bullet), 'Gotchas' and 'Push procedure', and claude/next-addendum-shipfast.md, then card c-shipfast2 in data/board.json. Your first push is the commit board: start c-shipfast2. Build shipfast2 exactly as the section 'shipfast2' of claude/next-addendum-shipfast.md says: tools/ship.py and tools/ship_test.py (local bare remotes, every case listed there must pass), then rewrite the Push procedure and rebase text of claude/next.md in the repo and say in your reply that the Project copy of claude/next.md needs the same text (a START run cannot write the Project), and the 'Build label' section of CLAUDE.md. Use tools/ship.py for this build's own push as its first real run. Tools and docs only, the game does not change: run python3 tools/ship_test.py, python3 tools/board_check.py and python3 tools/smoke.py. Write the docs/CHANGES.md heading for build shipfast2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "New card. Tom (23:07): \"When I have multiple conversations in this project running in parallel sometimes they conflict or cause 5-10 minutes delay in deployment. Can you tell me if there is a way to avoid such delays\". Measured: a publish is 3.3 to 4.3 min for a 2.03 GB site, one at a time, so two close pushes take up to 8. Plan: claude/next-addendum-shipfast.md."
+    }
+   ]
+  },
+  {
+   "id": "c-shipfast-plan",
+   "tag": "board-shipfast",
+   "lane": "claude",
+   "col": "done",
+   "theme": "Project Ops",
+   "title": "Why parallel conversations delay the phone: measured, two fixes carded",
+   "next": "Done. Plan in claude/next-addendum-shipfast.md; the builds are c-shipfast1 and c-shipfast2.",
+   "blocks": [],
+   "after": "nothing for Tom: c-shipfast1",
+   "created": "2026-11-29",
+   "changed": "2026-11-29",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDBqKnV8Vtu9FdGAZU",
+    "opening": "\"When I have multiple conversations in this project running in parallel\""
+   },
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "New card. Tom (23:07): \"When I have multiple conversations in this project running in parallel sometimes they conflict or cause 5-10 minutes delay in deployment. Can you tell me if there is a way to avoid such delays\". Measured: a publish is 3.3 to 4.3 min for a 2.03 GB site, one at a time, so two close pushes take up to 8. Plan: claude/next-addendum-shipfast.md."
+    }
+   ],
+   "done": "2026-11-29"
   }
  ],
  "sessions": [
