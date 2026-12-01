@@ -8151,12 +8151,11 @@
     "n": 2
    },
    "use": {
-    "state": "applying",
+    "state": "failed",
     "at": "2026-12-01T04:21:29Z",
-    "since": "2026-12-01T04:21:29Z",
+    "since": "2026-12-01T04:24:43Z",
     "build": "",
-    "why": "",
-    "run": 46575163910
+    "why": "A later take of this animation was chosen."
    },
    "left": false,
    "dry": false,
