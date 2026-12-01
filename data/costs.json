@@ -1774,6 +1774,24 @@
    "source": "guide-work run",
    "at": "2026-12-01T05:22:28Z",
    "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46581696979"
+  },
+  {
+   "service": "fal",
+   "date": "2026-11-30",
+   "amount": 3.3,
+   "what": "wan-gen Action: rose-jol-lick, rose-jol-whack, rose-dtm-bite, rose-dtm-fling, rose-dtm-guilty, stage-rose-sugarburst, stage-rose-scoop, stage-rose-dtmcutin",
+   "source": "wan-gen run",
+   "at": "2026-12-01T07:48:44Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46599821733"
+  },
+  {
+   "service": "xai",
+   "date": "2026-11-30",
+   "amount": 0.0444,
+   "what": "wan-gen bulk look checks: t-movefile1-make",
+   "source": "wan-gen run",
+   "at": "2026-12-01T07:48:44Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46599821733"
   }
  ],
  "balances": [
