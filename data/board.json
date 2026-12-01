@@ -12969,7 +12969,7 @@
    "id": "c-tomguardloop",
    "tag": "tomguardloop1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Tom's guard loop: hands stay up until the guard ends",
@@ -12994,6 +12994,10 @@
     {
      "d": "2026-11-30",
      "t": "New card, built in the conversation Tom is in. Tom (17:17): \"he's starting to put his hands down at the end of the animation. he should only put his hands down once the animation ends.\""
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   }
@@ -13007,6 +13011,16 @@
    "tags": [],
    "cards": [
     "c-gracestage"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukEzT29Mecw4P6QUt7u",
+   "title": "Tom's guard loop: hands stay up until the guard ends",
+   "first": "2026-11-30T17:22:08-08:00",
+   "last": "2026-11-30T17:22:08-08:00",
+   "tags": [],
+   "cards": [
+    "c-tomguardloop"
    ]
   },
   {
@@ -20748,8 +20762,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "1ad7e689beb89ae52f36b071eb5f227a5f7a2814",
- "synced_at": "2026-12-01T01:21:16+00:00",
+ "synced": "89570fa85ed87804b131e4f60a312064ff72f0df",
+ "synced_at": "2026-12-01T01:23:10+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
