@@ -13760,7 +13760,7 @@
    "id": "c-b3story-v",
    "tag": "b3storyv",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle screen mock: selected move and details, new comp",
    "next": "Shipped as b3storyv: the list beside the acting member, the turn title, the gold selected row and its detail scroll with Use. Tom looks at it on card t-b3storyv-play.",
@@ -13793,8 +13793,13 @@
     {
      "d": "2026-12-01",
      "t": "Tom, 12-01 01:40: \"it should say DD's turn, Tom's turn, Grace's turn... underneath... Choose an ability\". Built with the comp as b3storyv."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as b3storyv: the battle screen mock shows the selected move as a gold row with a detail scroll and a Use button, beside whoever's turn it is"
     }
-   ]
+   ],
+   "done": "2026-12-01"
   },
   {
    "id": "c-ownclips3",
@@ -13951,7 +13956,7 @@
    "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
    "title": "Battle screen: fine tune the mock to your new comp (11-29)",
    "first": "2026-11-29T23:30:51-08:00",
-   "last": "2026-12-01T02:13:39-08:00",
+   "last": "2026-12-01T02:15:32-08:00",
    "tags": [
     "b3storyf",
     "b3storyh",
@@ -13963,7 +13968,8 @@
     "b3storyt2",
     "b3storyua",
     "b3storyu",
-    "b3storyu2"
+    "b3storyu2",
+    "b3storyv"
    ],
    "cards": [
     "c-b3story-fine",
@@ -21886,8 +21892,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "37c1290f48284ee22dbd2400eb7e9e2224a0d334",
- "synced_at": "2026-12-01T10:14:31+00:00",
+ "synced": "d33ee0a789c705aa45d88c9d8f5ed731f08c5991",
+ "synced_at": "2026-12-01T10:16:41+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
