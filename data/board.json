@@ -11062,6 +11062,10 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom (12-01 08:23): \"report the rows of the list of moves as WAITING for c-b3port2b instead of failing, in tools/b3port_test.py\". Shipped as board-b3portw (test only): the 29 stage 2 parity rows print WAITING for c-b3port2b, every other row stays strict. This card's build is not shipped by that push; it stays with the conversation that claimed it."
     }
    ],
    "auto": true,
