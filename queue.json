@@ -8180,7 +8180,7 @@
    "run": 46575644572,
    "fal": null,
    "tries": 1,
-   "cost": 0.0,
+   "cost": 0,
    "why": "",
    "do": "",
    "result": {
@@ -8198,13 +8198,19 @@
       "edge"
      ],
      "vision_ran": false,
-     "spent": 0.0,
+     "spent": 0,
      "error": null,
      "words": "The clip gate flags this take: edge: 18 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)."
     },
     "n": 2
    },
-   "use": null,
+   "use": {
+    "state": "wanted",
+    "at": "2026-12-01T04:33:12Z",
+    "since": "2026-12-01T04:33:12Z",
+    "build": "",
+    "why": ""
+   },
    "left": false,
    "dry": false,
    "replay": "uploads/vid-move-glitter-brush-flick-t2-1796099126.mp4",
