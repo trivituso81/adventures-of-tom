@@ -13438,7 +13438,7 @@
    "title": "Thrown things: the game draws the object, not the video",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "next": "In progress: NeeDoh Stretch Pass is the first move rebuilt this way (the toy leaves Grace's hand as a game object, flies to the family member, and the result shows on them when it lands).",
    "blocks": [],
    "created": "2026-11-30",
@@ -13461,6 +13461,10 @@
     {
      "d": "2026-11-30",
      "t": "Tom (19:30, with a screen recording of NeeDoh Stretch Pass): \"We need a different approach for moves like this - because transitions between the animation and an enemy or to another player are looking bad. Also, why is there no indicator on the effect his move has on Tom?\""
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   }
@@ -13474,6 +13478,16 @@
    "tags": [],
    "cards": [
     "c-gracestage"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukFD4o9Jq5qQyG3qJCs",
+   "title": "Thrown things: the game draws the object, not the video",
+   "first": "2026-11-30T19:39:14-08:00",
+   "last": "2026-11-30T19:39:14-08:00",
+   "tags": [],
+   "cards": [
+    "c-throwstage1"
    ]
   },
   {
@@ -21296,8 +21310,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "8392005cdcd123f5b5b388703386090b88a33dc2",
- "synced_at": "2026-12-01T03:36:21+00:00",
+ "synced": "beaf0209793d0e6a1c00ad0d736f93206646a441",
+ "synced_at": "2026-12-01T03:40:00+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
