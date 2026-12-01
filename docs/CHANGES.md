@@ -1,3 +1,6 @@
+## board-partsflow-unblock (2026-12-01): phase 2 no longer waits for Tom to read the two plans
+
+Tom (10:56): reading the plans "feels very manual" and held up the process. c-partsflow2 starts now; t-partsflow1-read is an fyi card.
 ## board-b3port3retry (2026-12-01): card c-b3port3 is started again for Tom, who asked Claude to do board steps himself
 
 Board only, no game file changed. Same result as tapping Start again on the Stuck twice card t-stuck-b3port3: the stalled card forgets its rescue and starts, and the Stuck twice card closes.

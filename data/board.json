@@ -14276,11 +14276,11 @@
    "id": "c-partsflow2",
    "tag": "partsflow2",
    "lane": "claude",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle Animations",
    "night": false,
    "title": "Parts flow 2: the Pictures step",
-   "next": "Waits on Tom reading two drafted plans (card t-partsflow1-read). Builds step 2 of the Build tab: every picture a move needs, shared per character, made or uploaded one at a time with the price shown, resized for free. Then for Tom: Tom makes the pictures for one move from the tab. Plan: claude/parts-flow-plan.md section 8.",
+   "next": "Builds step 2 of the Build tab: every picture a move needs, shared per character, made or uploaded one at a time with the price shown, resized for free. Proven on Just One Lick (its plan is already approved); the plans of Pelt 'Em With Nerds and Candy Share & Smack are read by Tom before he pays for their pictures, not before this is built. Plan: claude/parts-flow-plan.md section 8.",
    "blocks": [
     "c-partsflow3"
    ],
@@ -14311,9 +14311,12 @@
     {
      "d": "2026-12-01",
      "t": "The defaults file and the Settings screen (plan section 5a) are built here, not in phase 1: phase 1 started at 09:01, before section 5a was written at 10:00. Tom (10:16): \"but phase 1 is already in progress\"."
+    },
+    {
+     "at": "2026-12-01 10:58",
+     "text": "Tom (10:56): reading the plans \"feels very manual... I'm going to hold up the whole process\". No longer waits on t-partsflow1-read; it is an fyi card."
     }
-   ],
-   "waiting_on": "tom"
+   ]
   },
   {
    "id": "c-partsflow3",
@@ -14647,10 +14650,8 @@
    "theme": "Battle Animations",
    "ask": "play",
    "title": "Read two drafted plans in the Build tab",
-   "next": "Press RELOAD in the Battle Guide (ADMIN > BATTLE GUIDE). Open Animations > Family > Rose > Pelt ’Em With Nerds, tap Build (the first tab) and read the four parts. You should see: take the box of Nerds out of her pocket, shake one candy into her mouth (plays 3 times), hop once (plays 3 times), put the box back (the take-out played backward), each with its length, and a bar that stays under the first skill limit of 5 s. Then open Candy Share & Smack and read its plan the same way. For each: change a line that is wrong, or tap Rewrite the plan with a note, then tap Approve plan and Save draft. All good if both read like the moves you want; Something is wrong if not (say what, in your words). Just One Lick shows as already approved. Nothing here costs money. When you are done, c-partsflow2 (the Pictures step) can start.",
-   "blocks": [
-    "c-partsflow2"
-   ],
+   "next": "Not blocking anything. Whenever you like, before you pay for pictures of these two moves: ADMIN > BATTLE GUIDE > Animations > Family > Rose > Pelt 'Em With Nerds > Build, read the four parts, Approve plan, Save draft; same for Candy Share & Smack. Nothing here costs money.",
+   "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01",
    "chat": {
@@ -14661,8 +14662,13 @@
     {
      "d": "2026-12-01",
      "t": "Added by c-partsflow1: the one judgement of looks and feel the phase names (do the drafted plans read like the moves he wants)."
+    },
+    {
+     "at": "2026-12-01 10:58",
+     "text": "Made fyi: Tom said it holds up the process."
     }
-   ]
+   ],
+   "fyi": true
   },
   {
    "id": "t-stuck-b3port3",
