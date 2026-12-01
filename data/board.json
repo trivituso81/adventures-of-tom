@@ -14420,6 +14420,10 @@
     {
      "d": "2026-12-01",
      "t": "Shipped as partsflow3: step 3 of the Build tab, a video for each part of a move, with free checks on every take"
+    },
+    {
+     "d": "2026-12-01",
+     "t": "The test move for Tom is Chocolate Sharesies, not Three Nerds (already built by hand as Nerds Toss, c-nerdstoss1)."
     }
    ],
    "after": "t-partsflow3-videos",
@@ -15183,8 +15187,8 @@
    "col": "up",
    "theme": "Battle Animations",
    "ask": "play",
-   "title": "Make Nerds part by part in Videos, then play the move",
-   "next": "Not blocking anything (phase 4 starts without it). Costs about $0.70 per video, your tap only (4 parts is about $2.80 if every first try is right). Open ADMIN > BATTLE GUIDE > Animations > Family > Rose > Pelt 'Em With Nerds > Build. If it says Not approved yet, tap Approve plan, then Save draft. In step 2 the Nerds picture must say Have it (if not, finish card t-partsflow2-pictures first). Tap chip 3 Videos. On Part 1 tap Make this video ($0.70). Wait about 3 minutes: the card shows the video and the checks as plain lines. Watch it. A line starting Look closely says what is off (size, position, background, join). If the video is right, tap Use this one (it goes into the game in about 4 minutes), then do the next part the same way, in order. If it is not right, tap Make another or Make it again, same seed. When every part says In the game, open ADMIN > Battle Lab, start a fight with Rose and use Pelt 'Em With Nerds. Tell the next session how many tries each part took, and which checks were wrong when the video looked right (or right when it looked wrong). If anything does not work, tap Something is wrong on this card and say what you saw.",
+   "title": "Make Chocolate Sharesies part by part, then play it",
+   "next": "Not blocking anything (phase 4 starts without it). Costs about $0.06 for the chocolate bar picture plus about $0.70 per video, your taps only (4 parts is about $2.86 if every first try is right). Open ADMIN > BATTLE GUIDE > Animations > Family > Rose > Chocolate Sharesies > Build. Read the four part lines, change any that is wrong, then tap Approve plan and Save draft. In step 2 Pictures, under 'Rose holding a chocolate bar', tap Make this picture ($0.06), look at it, tap Use this one and wait about 4 minutes until it says In the game. Tap chip 3 Videos. On Part 1 tap Make this video ($0.70). Wait about 3 minutes: the card shows the video and the checks as plain lines. Watch it. A line starting Look closely says what is off (size, position, background, join). If the video is right, tap Use this one (it goes into the game in about 4 minutes), then do the next part the same way, in order. If it is not right, tap Make another or Make it again, same seed. When every part says In the game, open ADMIN > Battle Lab, start a fight with Rose and use Chocolate Sharesies. Tell the next session how many tries each part took, and which checks were wrong when the video looked right (or right when it looked wrong). If anything does not work, tap Something is wrong on this card and say what you saw.",
    "blocks": [],
    "fyi": true,
    "created": "2026-12-01",
@@ -15197,6 +15201,10 @@
     {
      "d": "2026-12-01",
      "t": "Added by c-partsflow3: the one judgement the phase names (videos made part by part, played in the Battle Lab). Made fyi because Tom (10:56) said steps that wait on him hold up the process."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Move chosen: Chocolate Sharesies (move:giddyup_tata_launch). The plan named Three Nerds, but nerdstoss1 built Nerds Toss by hand from Tom's own videos while phase 3 was being built, so that move has nothing left to test."
     }
    ],
    "prompt": ""

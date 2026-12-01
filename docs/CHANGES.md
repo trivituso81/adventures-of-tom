@@ -1,3 +1,7 @@
+## board-partsflow3card (2026-12-01): the Tom card of phase 3 names Chocolate Sharesies, because Nerds Toss was built by hand meanwhile
+
+Board and plan text only, no game file changed. `t-partsflow3-videos` asked for Three Nerds, but `nerdstoss1` built that move from Tom's own videos while phase 3 was written, so the card now walks Tom through Chocolate Sharesies (bar picture, then four videos).
+
 ## partsflow3 (2026-12-01): step 3 of the Build tab, a video for each part of a move, with free checks on every take
 
 Card c-partsflow3, phase 3 of `claude/parts-flow-plan.md`. No video was made and nothing was paid; the first paid video is Tom's tap (card t-partsflow3-videos). No file the game loads through index.html changed except a clip script when a take is used later.
