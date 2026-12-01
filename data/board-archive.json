@@ -12471,6 +12471,21 @@
    ]
   },
   {
+   "id": "c-movebench-16",
+   "title": "Move Workbench 16: wide monitor layout and clean-up",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "movebench16",
+   "done": "2026-11-27",
+   "history": [
+    {
+     "d": "2026-11-27",
+     "t": "Shipped as movebench16: the Move Workbench gets the wide monitor (Admin Dashboard layout Animations), and the old Move Lab is deleted"
+    }
+   ]
+  },
+  {
    "id": "c-movebench-5",
    "title": "Move Workbench 5: the workbench page and Timing",
    "theme": "Battle Animations",
