@@ -4,7 +4,8 @@ Run from anywhere:  python3 tools/ship_test.py
 Cases: S1 clean push, S2 main moved with CHANGES, stamp, history and tag conflicts (both entries kept, mine on top, one stamp, tag check passes),
 S3 main moves again between the rebase and the push (second try wins), S4 a conflict in an unknown file exits 2 with the tree left clean,
 S5 a real change in index.html (not only tags) is not taken from upstream, S6 refusals (dirty tree, no heading, unfinished pick),
-S7 a stamp commit the session already made is dropped, S8 attribution lines reach the stamp commit, S9 markers never reach a commit."""
+S7 a stamp commit the session already made is dropped, S8 attribution lines reach the stamp commit, S9 markers never reach a commit,
+S11 a board card change of the session is merged card by card onto a board that moved (shipmerge1)."""
 import os, shutil, subprocess, sys, tempfile
 
 SHIP = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ship.py')
@@ -177,6 +178,26 @@ def main():
         bare, url = world(tmp, 's10'); a = clone(tmp, url, 's10a'); m = session(a, 'mine', {'feature.txt': 'f1\n'}); before = sh(bare, 'rev-parse', 'main')
         rc, o = ship(a, 'mine', None, '--dry-run')
         ok('S10 dry run pushes nothing and restores the tree', rc == 0 and sh(bare, 'rev-parse', 'main') == before and sh(a, 'rev-parse', 'HEAD') == m and not sh(a, 'status', '--porcelain'), o)
+
+        # S11 (shipmerge1) the session's board card change is merged onto a board that moved, not dropped
+        import json
+        bare, url = world(tmp, 's11'); a0 = clone(tmp, url, 's11seed')
+        brd = lambda cards: json.dumps({'version': 1, 'cards': cards}, indent=1) + '\n'
+        c1 = {'id': 'c1', 'col': 'up', 'next': 'old', 'history': [{'d': '1', 't': 'made'}]}
+        commit(a0, {'data/board.json': brd([c1, {'id': 'c2', 'col': 'up'}])}, 'board'); sh(a0, 'push', '-q', 'origin', 'HEAD:main')
+        a = clone(tmp, url, 's11a'); b = clone(tmp, url, 's11b')
+        mine1 = dict(c1, next='shipped', after='t1', history=c1['history'] + [{'d': '2', 't': 'mine'}])
+        session(a, 'mine', {'feature.txt': 'f1\n', 'data/board.json': brd([mine1, {'id': 'c2', 'col': 'up'}, {'id': 't1', 'ask': 'play'}])})
+        up1 = dict(c1, col='prog', history=c1['history'] + [{'d': '2', 't': 'job'}])
+        other_build(b, 'other', {'data/board.json': brd([up1, {'id': 'c2', 'col': 'done'}, {'id': 'x9'}])})
+        rc, o = ship(a, 'mine')
+        try: got = {c['id']: c for c in json.loads(remote_file(bare, 'data/board.json'))['cards']}
+        except ValueError: got = {}
+        g1 = got.get('c1', {})
+        ok('S11 ship exits 0 and says the board was merged', rc == 0 and 'merged this build' in o and 'taken from upstream' not in o, o)
+        ok('S11 the session card keeps its after and next, and upstream\'s column', g1.get('after') == 't1' and g1.get('next') == 'shipped' and g1.get('col') == 'prog', g1)
+        ok('S11 both history lines are kept, upstream\'s first', [h['t'] for h in g1.get('history', [])] == ['made', 'job', 'mine'], g1)
+        ok('S11 new cards of both sides are there and an untouched card is upstream\'s', 't1' in got and 'x9' in got and got.get('c2', {}).get('col') == 'done', sorted(got))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print('\nship_test: %d checks, %d failed' % (N[0], len(FAILS)))

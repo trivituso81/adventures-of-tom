@@ -1,3 +1,11 @@
+## shipmerge1 (2026-11-30): the ship tool keeps a build's board card when another conversation pushes first
+
+Card c-shipmerge. Tom (11-30 16:48, after gracestage1 took 9 minutes): "now fix whatever issue caused this to take 10 minutes instead of 1".
+- Cause (fact): `tools/ship.py` resolved a conflict in data/board.json by taking upstream. The board changes with nearly every push, so the shipping card's change (its `after`, its Tom card) was dropped, `board_check.py --push` then stopped the push, and the whole change had to be redone on the newest main. It happened twice in a row, about 4 of the 9 minutes.
+- Fix: `merge_board` in tools/ship.py merges card by card from the three versions git holds in the conflict: upstream's board, plus every field the session changed on a card since the base, the session's new history lines at the end, and the session's new cards. It falls back to taking upstream, and says so, when a side does not load, the session changed something outside `cards`, or upstream removed a card the session changed.
+- Test: case S11 in tools/ship_test.py (32 checks, 0 failed).
+- CLAUDE.md: two lines added (gracestage1: prompts asked for in chat are given in chat first, and where a hand-written move prompt is saved; shipmerge1).
+- Not run: the full game test. Only tools/ship.py, its test, CLAUDE.md, the board and this file changed; nothing the game loads.
 ## gracestage1 (2026-11-30): Grace's ten moves and her Glue Trap counter have written video prompts in the Battle Guide
 
 Card c-gracestage. Tom (11-30 16:29): "why are grace's animation prompts so terribly boring?" and (16:36) "i want you to write them".

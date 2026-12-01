@@ -11,20 +11,23 @@ What it does, in order:
   3. Up to --tries times: fetch the newest main, put the session's commits on top of it (cherry-pick, same result as `rebase --onto`).
      A conflict is resolved only in the known files:
        docs/CHANGES.md   keep both, the session's entry on top (line-start markers never stay)
-       data/build-history.js, data/voice-index.json, data/board.json   take upstream
+       data/build-history.js, data/voice-index.json   take upstream
+       data/board.json   merged card by card: upstream's board plus the fields and history lines this session changed and its new cards
+                         (shipmerge1); taken from upstream only when that merge is not possible
        engine/main.js, index.html   take upstream when the two sides differ only in the build stamp or the ?v= tags
      Any other conflicted file: the pick is aborted, the tree goes back to where it was, the file names are printed, exit 2.
   4. bump_tags.py <tag> --base origin/main, board_check.py --push <tag>, ONE stamp commit, ONE push. A refused push (main moved)
      drops the stamp commit and goes back to step 3.
   5. Prints the pushed commit and the publish run's id.
 If the rebase brought in upstream changes to a file the session also changed, the file names are printed so the session can decide to retest.
-If a card edit in data/board.json was taken from upstream, it says so: re-apply your card change and ship again.
+If data/board.json could not be merged and was taken from upstream, it says so: re-apply your card change and ship again.
 Exit codes: 0 pushed, 1 refused or push failed, 2 conflict in an unknown file."""
-import argparse, os, re, shutil, subprocess, sys, time
+import argparse, json, os, re, shutil, subprocess, sys, time
 
 ROOT = None
 CHANGES = 'docs/CHANGES.md'
-TAKE_UP = ('data/build-history.js', 'data/voice-index.json', 'data/board.json')
+BOARD = 'data/board.json'
+TAKE_UP = ('data/build-history.js', 'data/voice-index.json', BOARD)
 NORM = ('engine/main.js', 'index.html')
 STAMP3 = ('data/build-history.js', 'engine/main.js', 'index.html')
 TRAILER = re.compile(r'^(Co-Authored-By|Claude-Session):', re.I)
@@ -81,13 +84,48 @@ def pick_for(path):
     return both if path == CHANGES else tags_only
 
 
+def merge_board(path):
+    """shipmerge1: the board changes with nearly every push, so a session's card change conflicts nearly every time. Instead of taking upstream
+    (which dropped the shipping card's `after` and stopped the push), merge card by card: start from upstream, then for each card the session
+    changed since the base, lay the session's changed fields on upstream's card (history: the session's new lines are added at the end), and add
+    the session's new cards. Returns False (caller takes upstream and says so) when a side does not load or the session changed anything else."""
+    try:
+        base, up, mine = [json.loads(git('show', ':%d:%s' % (n, BOARD)).stdout) for n in (1, 2, 3)]
+        raw_up = git('show', ':2:' + BOARD).stdout
+        if any(base.get(k) != mine.get(k) for k in set(base) | set(mine) if k != 'cards'): return False
+        bc = {c['id']: c for c in base['cards']}; uc = {c['id']: c for c in up['cards']}
+        for c in mine['cards']:
+            b = bc.get(c['id'])
+            if b == c: continue
+            u = uc.get(c['id'])
+            if b is None:
+                if u is None: up['cards'].append(c)
+                continue
+            if u is None: return False                      # the session changed a card upstream removed or archived
+            for k in set(c) | set(b):
+                if c.get(k) == b.get(k): continue
+                if k == 'history':
+                    u['history'] = list(u.get('history') or []) + [h for h in c.get('history') or [] if h not in (b.get('history') or []) and h not in (u.get('history') or [])]
+                elif k in c: u[k] = c[k]
+                else: u.pop(k, None)
+        m = re.match(r'\{\n( +)"', raw_up)
+        text = json.dumps(up, indent=len(m.group(1)) if m else None, ensure_ascii='\\u' in raw_up) + ('\n' if raw_up.endswith('\n') else '')
+        open(path, 'w', encoding='utf-8').write(text)
+        say('data/board.json: merged this build\'s card changes onto the newest board')
+        return True
+    except (ValueError, KeyError, TypeError, SystemExit):
+        return False
+
+
 def resolve_conflicts(notes):
     files = [f for f in out('diff', '--name-only', '--diff-filter=U').split('\n') if f]
     for f in files:
         p = os.path.join(ROOT, f)
-        if f in TAKE_UP:
+        if f == BOARD and merge_board(p):
+            pass
+        elif f in TAKE_UP:
             if git('checkout', '--ours', '--', f, check=False).returncode: raise Unknown(f)
-            if f == 'data/board.json': notes.add(f)
+            if f == BOARD: notes.add(f)
         elif f == CHANGES or f in NORM:
             if not os.path.exists(p): raise Unknown(f)
             text = open(p, encoding='utf-8').read()
