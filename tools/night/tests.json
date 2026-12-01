@@ -35,25 +35,134 @@
   }
  ],
  "tests": [
-  {"id": "movebench_preview_test", "cmd": "python3 -I tools/movebench/preview_test.py", "group": "g1", "minutes": 4, "outdir": true},
-  {"id": "movebench_realfight_test", "cmd": "python3 -I tools/movebench/realfight_test.py", "group": "g1", "minutes": 2, "outdir": true},
-  {"id": "movebench_spec_test", "cmd": "python3 -I tools/movebench/spec_test.py", "group": "g1", "minutes": 1},
-  {"id": "movebench_fx_test", "cmd": "python3 -I tools/movebench/fx_test.py", "group": "g1", "minutes": 4, "outdir": true},
-  {"id": "movebench_watchfit_test", "cmd": "python3 -I tools/movebench/watchfit_test.py", "group": "g1", "minutes": 3, "outdir": true},
-  {"id": "movebench_final_test", "cmd": "python3 -I tools/movebench/final_test.py", "group": "g1", "minutes": 3, "outdir": true},
-  {"id": "movebench_stage_test", "cmd": "python3 -I tools/movebench/stage_test.py", "group": "g1", "minutes": 8, "outdir": true},
-  {"id": "movebench_lasting_test", "cmd": "python3 -I tools/movebench/lasting_test.py", "group": "g1", "minutes": 8, "outdir": true},
-  {"id": "movebench_objects_test", "cmd": "python3 -I tools/movebench/objects_test.py", "group": "g1", "minutes": 8, "outdir": true},
-  {"id": "art-library__stage_bake_test", "cmd": "python3 -I tools/art-library/stage_bake_test.py", "group": "g1", "minutes": 1},
-  {"id": "movebench_page_test", "cmd": "python3 -I tools/movebench/page_test.py", "group": "g1", "minutes": 6, "outdir": true},
-  {"id": "movebench_apply_test", "cmd": "python3 -I tools/movebench/apply_test.py", "group": "g1", "minutes": 3},
-  {"id": "movebench_trim_test", "cmd": "python3 -I tools/movebench/trim_test.py", "group": "g1", "minutes": 2, "outdir": true},
-  {"id": "movebench_start_test", "cmd": "python3 -I tools/movebench/start_test.py", "group": "g1", "minutes": 2, "outdir": true},
-  {"id": "movebench_ownstart_test", "cmd": "python3 -I tools/movebench/ownstart_test.py", "group": "g1", "minutes": 1},
-  {"id": "movebench_golden_test", "cmd": "python3 -I tools/movebench/golden_test.py", "group": "g1", "minutes": 3, "outdir": true},
-  {"id": "movebench_acts_test", "cmd": "python3 -I tools/movebench/acts_test.py", "group": "g1", "minutes": 4, "outdir": true},
-  {"id": "movebench_ruckus_test", "cmd": "python3 -I tools/movebench/ruckus_test.py", "group": "g1", "minutes": 3, "outdir": true},
-  {"id": "benchmark_run_test", "cmd": "python3 -I tools/benchmark_run_test.py", "group": "g1", "minutes": 1},
+  {
+   "id": "movebench_preview_test",
+   "cmd": "python3 -I tools/movebench/preview_test.py",
+   "group": "g1",
+   "minutes": 4,
+   "outdir": true
+  },
+  {
+   "id": "movebench_realfight_test",
+   "cmd": "python3 -I tools/movebench/realfight_test.py",
+   "group": "g1",
+   "minutes": 2,
+   "outdir": true
+  },
+  {
+   "id": "movebench_spec_test",
+   "cmd": "python3 -I tools/movebench/spec_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
+   "id": "movebench_fx_test",
+   "cmd": "python3 -I tools/movebench/fx_test.py",
+   "group": "g1",
+   "minutes": 4,
+   "outdir": true
+  },
+  {
+   "id": "movebench_watchfit_test",
+   "cmd": "python3 -I tools/movebench/watchfit_test.py",
+   "group": "g1",
+   "minutes": 3,
+   "outdir": true
+  },
+  {
+   "id": "movebench_final_test",
+   "cmd": "python3 -I tools/movebench/final_test.py",
+   "group": "g1",
+   "minutes": 3,
+   "outdir": true
+  },
+  {
+   "id": "movebench_stage_test",
+   "cmd": "python3 -I tools/movebench/stage_test.py",
+   "group": "g1",
+   "minutes": 8,
+   "outdir": true
+  },
+  {
+   "id": "movebench_lasting_test",
+   "cmd": "python3 -I tools/movebench/lasting_test.py",
+   "group": "g1",
+   "minutes": 8,
+   "outdir": true
+  },
+  {
+   "id": "movebench_objects_test",
+   "cmd": "python3 -I tools/movebench/objects_test.py",
+   "group": "g1",
+   "minutes": 8,
+   "outdir": true
+  },
+  {
+   "id": "art-library__stage_bake_test",
+   "cmd": "python3 -I tools/art-library/stage_bake_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
+   "id": "movebench_page_test",
+   "cmd": "python3 -I tools/movebench/page_test.py",
+   "group": "g1",
+   "minutes": 6,
+   "outdir": true
+  },
+  {
+   "id": "movebench_apply_test",
+   "cmd": "python3 -I tools/movebench/apply_test.py",
+   "group": "g1",
+   "minutes": 3
+  },
+  {
+   "id": "movebench_trim_test",
+   "cmd": "python3 -I tools/movebench/trim_test.py",
+   "group": "g1",
+   "minutes": 2,
+   "outdir": true
+  },
+  {
+   "id": "movebench_start_test",
+   "cmd": "python3 -I tools/movebench/start_test.py",
+   "group": "g1",
+   "minutes": 2,
+   "outdir": true
+  },
+  {
+   "id": "movebench_ownstart_test",
+   "cmd": "python3 -I tools/movebench/ownstart_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
+   "id": "movebench_golden_test",
+   "cmd": "python3 -I tools/movebench/golden_test.py",
+   "group": "g1",
+   "minutes": 3,
+   "outdir": true
+  },
+  {
+   "id": "movebench_acts_test",
+   "cmd": "python3 -I tools/movebench/acts_test.py",
+   "group": "g1",
+   "minutes": 4,
+   "outdir": true
+  },
+  {
+   "id": "movebench_ruckus_test",
+   "cmd": "python3 -I tools/movebench/ruckus_test.py",
+   "group": "g1",
+   "minutes": 3,
+   "outdir": true
+  },
+  {
+   "id": "benchmark_run_test",
+   "cmd": "python3 -I tools/benchmark_run_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
   {
    "id": "amber_test",
    "cmd": "python3 -I tools/amber_test.py",
@@ -1663,24 +1772,31 @@
    "group": "g6",
    "minutes": 1
   },
- {
-  "id": "vfx_paint_test",
-  "cmd": "python3 -I tools/vfx_paint_test.py",
-  "group": "g2",
-  "minutes": 1,
-  "outdir": true
- },
- {
-  "id": "guidevup_test",
-  "cmd": "python3 -I tools/guidevup_test.py",
-  "group": "g2",
-  "minutes": 1
- },
- {
-  "id": "guidequeue_test",
-  "cmd": "python3 -I tools/guidequeue_test.py",
-  "group": "g2",
-  "minutes": 1
- }
-]
+  {
+   "id": "vfx_paint_test",
+   "cmd": "python3 -I tools/vfx_paint_test.py",
+   "group": "g2",
+   "minutes": 1,
+   "outdir": true
+  },
+  {
+   "id": "guidevup_test",
+   "cmd": "python3 -I tools/guidevup_test.py",
+   "group": "g2",
+   "minutes": 1
+  },
+  {
+   "id": "guidequeue_test",
+   "cmd": "python3 -I tools/guidequeue_test.py",
+   "group": "g2",
+   "minutes": 1
+  },
+  {
+   "id": "run_always_test",
+   "cmd": "python3 -I tools/run_always_test.py",
+   "group": "g1",
+   "minutes": 6,
+   "outdir": false
+  }
+ ]
 }

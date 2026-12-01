@@ -1,3 +1,11 @@
+## runalways1 (2026-11-30): a family member who crosses to a monster is always drawn running, out and back, and a test fails if it ever glides
+
+Card c-runalways1. Tom (11-30 19:15): "how do we ensure that any move where a character approaches the enemy is preceded and followed by a run and never glide".
+- Moves played from a clip already ran out and back; moves with no clip (a path: Deedee's Hand Me My Glasses Scrub, Rose's Tattered Lamby Boomerang) did not: every moving stretch of the path started on a windup or strike key, and a stretch shows the pose of its first key, so the figure slid to the monster and slid home in that pose. Now any stretch that moves the body starts on a run key (`b3PlayMove`, `engine/b3-play.js`).
+- Every move of a family member now waits (2.5 s at most) for their run video, not only strikes.
+- New test `tools/run_always_test.py`: (1) each run video of Tom, Grace, Rose and Deedee, as the spec trims it, has movement in every step (a standing start fails); (2) in a real fight every move of the four is played and no crossing may draw the idle video (`b3cStandIn`), then again with the run video made to load 1 s late. It failed on Grace's untrimmed video, Deedee's Scrub and Rose's Boomerang before this change; FAILS: [] after. Added to `tools/night/tests.json`.
+- Not done: Amy, Boppy, TNB and the others are not video-only yet and still use painted frames; the test covers the four video-only members.
+
 ## labsolo3 (2026-11-30): Solo test handles a move that gives its user a free action
 
 Card c-labsolo. Test only, no game change. tools/solo_test.py now takes the free action Amy's Burpee Blitz gives her before using the next move (it had flagged the rest of her deck as blocked). Full run: every move of every Vibe of all ten fighters usable in Solo, none blocked.

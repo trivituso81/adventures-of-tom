@@ -329,9 +329,10 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Famil
   let PR=b3cPair(head);   // pairmove1: a two-person video when the partner is standing (engine/b3-clips.js)
   const AN=head.t==='act'?msAnimOf(head):null,own=AN?AN.clip:null,cid=PR?PR.clip:own;   // movebench12: the spec's body (clip, pair, sound, trim)
   if(cid&&BCLIPS[cid]&&!b3cReady(cid)&&(waited||0)<B3C.waitMax) { b3After(.1,()=>b3PlayMove(beats,done,mid,(waited||0)+.1)); return; }
-  // runwait1 (Tom 2026-11-30, Soup-Dumpling Squeeze: "why does Grace glide across the screen instead of run?"): a family member's strike also waits (2.5 s at most) for their RUN video, the
-  // one they cross the field in. Without it the crossing drew their idle video sliding along (a glide); the move's own clip being ready was all that was checked.
-  const RU=head.t==='act'&&head.shape==='strike'?b3Unit(B3.F,head.src):null,rid=RU&&RU.side==='party'?b3cOf(RU.id,'run'):null;
+  // runwait1 (Tom 2026-11-30: "any move where a character approaches the enemy is preceded and followed by a run and never glide"): every move a family member makes waits (2.5 s at most)
+  // for their RUN video, the one they cross the field in, as it does for the move's own video. Without it the crossing drew their idle video sliding along (a glide).
+  // Their run video is always loaded while they choose (b3cWanted), so this costs nothing once it is. tools/run_always_test.py fails if a crossing ever draws anything but the run video.
+  const RU=head.t==='act'?b3Unit(B3.F,head.src):null,rid=RU&&RU.side==='party'?b3cOf(RU.id,'run'):null;
   if(rid&&!b3cReady(rid)&&(waited||0)<B3C.waitMax) { b3cWant(rid,8000); b3After(.1,()=>b3PlayMove(beats,done,mid,(waited||0)+.1)); return; }
   if(head.t==='telegraph') { for(const b of beats) if(b.t!=='over') b3Show(b); B3P.fa[head.src].hold=B3P.t+.8; b3After(1.15,done); return; }
   const pre=beats.filter(b=>b.g==='pre'),post=beats.filter(b=>b.g==='post'&&b.t!=='over'),swings=beats.filter(b=>b.t==='swing');
@@ -414,6 +415,9 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Famil
       at(t+.16,reveal); t+=.3;
       if(k<hits.length-1) { keys.push({t:t+.1,x:z.sx+26,y:z.sb,f:B3_BODY.dash,hop:14}); t+=.1; } });
     keys.push({t:t+.24,x:home.cx,y:home.base,f:B3_BODY.idle});
+    // runalways1 (Tom 2026-11-30: "any move where a character approaches the enemy is preceded and followed by a run and never glide"): a path segment shows the pose of its FIRST key, so a
+    // segment that moves the body but starts on a windup, strike or idle key slid the figure along in that pose. A moving segment always starts on a run key.
+    for(let i=0;i<keys.length-1;i++) if(Math.abs(keys[i+1].x-keys[i].x)>1&&keys[i].f!==B3_BODY.dash&&keys[i].t+.01<keys[i+1].t) { keys.splice(i+1,0,{t:keys[i].t+.01,x:keys[i].x,y:keys[i].y,f:B3_BODY.dash}); i++; }
     for(const q of keys) q.t*=K;
     B3P.body[src]={kind:'path',keys,t0:B3P.t,dur:(t+.24)*K};
     finish(t+.2); return;
