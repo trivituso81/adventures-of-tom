@@ -4,11 +4,11 @@
 // row, timed to marks on the body clip) and, for a Capstone, a SET PIECE (the row's `setpiece`: dim, the stage fills the screen, restore).
 // Drawing and timing only: nothing here changes the fight (Battle 3 resolved the whole result before this plays). A move whose row exists but whose body clip or
 // assets are not ready plays what the move plays today (b3PlayMove). Times in a row are seconds at 1x on the BATTLE CLOCK: B3_TEMPO is not applied.
-// The only stage actions are those of plan 4.1: fly hover drop cross rain surround place pop words foe shake flash dim glow sfx. No move has code of its own.
+// The only stage actions are those of plan 4.1: fly hover drop cross rain surround place pop words foe shake flash dim glow sfx (and, since movefile1 and candystagea: freeze cutin say status guest). No move has code of its own.
 // Assets (data/stage/*.js, baked by tools/clip-bake/bake_stage.py) are lazy atlases named clip_stage_<owner>-<name>: they are asked for through B3C.need like a clip,
 // so they count toward the clip memory limit (b3cLoaded) and are released with the clips.
 // Field: the monsters stand on the LEFT, the party on the right; a fighter faces left.
-const B3G={at:null,stand:{},A:{},els:[],ins:[],words:[],cutins:[],dim:{from:0,to:0,t0:0,dur:0},shake:null,glows:[],run:null,hits:0};
+const B3G={at:null,stand:{},A:{},els:[],ins:[],words:[],cutins:[],dim:{from:0,to:0,t0:0,dur:0},shake:null,glows:[],run:null,hits:0,guest:null,held:[]};
 const B3G_KEEP=9000;   // ms an asset stays wanted after it was last asked for
 
 // The baked stage assets (data/stage/*.js, written by tools/clip-bake/bake_stage.py) call b3gDefine; those files load right after this one (index.html).
@@ -27,6 +27,11 @@ const b3gBench=()=>!!(typeof B3!=='undefined'&&B3.active&&B3.cfg&&B3.cfg.bench);
 // movefile1: a move that is being assembled from parts (spec `assembling: true`) plays on stand-ins for the clips and pictures that are not made yet, in the Move Workbench and in the Battle Lab (cfg.lab), never in a story fight.
 const b3gAssembling=R=>!!(R&&R.assembling&&typeof B3!=='undefined'&&B3.active&&B3.cfg&&(B3.cfg.bench||B3.cfg.lab));
 const b3gPartsOf=R=>R&&R.parts&&R.parts.length?R.parts:null;   // movefile1: body.parts of the spec, in the order they play
+// candystagea: a guest is another person who stands beside the mover for part of a move (Ms. Cathy in Chocolate Sharesies). The move file's `stage.guests` describes her ({name, dx, dy, rows, hand, sparkle, tint, sparkle_scale}) and the step `guest`
+// (op arrive, play, sparkle, leave) moves her: she appears in a warm sparkle beside and behind the mover on the mover's own ground line, plays baked videos of herself (a clip named by the step, cut like a part's), and leaves in a sparkle.
+// She is not a party member: the rules never see her, she takes no turn and no hit. Her clips are ordinary baked clips (data/clips/), so they load, count toward the clip memory limit and are let go with the move's other clips.
+const b3gGuestClips=R=>{ const out=[]; for(const s of [].concat((R&&R.steps)||[],(R&&R.setpiece&&R.setpiece.steps)||[])) if(s.do==='guest'&&s.clip&&!out.includes(s.clip)) out.push(s.clip); return out; };
+const b3gHolds=R=>!!(R&&[].concat(R.steps||[],R.setpiece&&R.setpiece.steps||[]).some(s=>s.do==='status'));   // candystagea: the move shows its status beat itself, at a step (the buff lands when the first bar does)
 const b3gNoVideo=R=>!!(R&&R.body&&(R.nobody||(!BCLIPS[R.body.clip]&&(b3gBench()||b3gAssembling(R)))));   // movebench15: a row with no body at all (the Family Ruckus, R.nobody) always plays on the stand-in, in the game too
 // The stand-in for the missing clip: as long as the row's budget, with a picture every 1/24 s (a mark {pic:n} is n/24 s, never past 95% of the budget).
 function b3gStandIn(R) {
@@ -41,19 +46,20 @@ const b3gClipOf=R=>BCLIPS[R.body.clip]?b3cCut(BCLIPS[R.body.clip],R.body.cut):(b
 const b3gPink=()=>!!(typeof B3!=='undefined'&&B3.active&&B3.cfg&&B3.cfg.pink)||!!B3G.pinkRun;   // movefile1: pinkRun is on while an assembling move plays in the Battle Lab
 const b3gDefined0=R=>!!(R&&R.body&&(R.nobody?(b3gPink()||b3gAssetsOf(R).every(k=>B3G.A[k])):((BCLIPS[R.body.clip]&&(b3gPink()||b3gAssetsOf(R).every(k=>B3G.A[k])))||b3gNoVideo(R))));
 // movefile1: a row with parts is usable when every part's clip is baked (or stand-ins are allowed) and every picture is baked (or pink boxes are allowed).
-const b3gDefined=R=>{ const P=b3gPartsOf(R); if(!P) return b3gDefined0(R); if(!R.body) return false; const ok=b3gBench()||b3gAssembling(R); return (P.every(p=>BCLIPS[p.clip])||ok)&&(b3gPink()||b3gAssembling(R)||b3gAssetsOf(R).every(k=>B3G.A[k])); };
+const b3gDefined=R=>{ const P=b3gPartsOf(R); if(!P) return b3gDefined0(R); if(!R.body) return false; const ok=b3gBench()||b3gAssembling(R); return (P.every(p=>BCLIPS[p.clip])||ok)&&(b3gGuestClips(R).every(c=>BCLIPS[c])||ok)&&(b3gPink()||b3gAssembling(R)||b3gAssetsOf(R).every(k=>B3G.A[k])); };   // candystagea: a guest's clips must be baked too
 function b3gWarm(R) {
   const P=b3gPartsOf(R); if(P) for(const p of P) b3cWant(p.clip,B3G_KEEP); else b3cWant(R.body.clip,B3G_KEEP);
+  for(const c of b3gGuestClips(R)) b3cWant(c,B3G_KEEP);
   for(const k of b3gAssetsOf(R)) if(B3G.A[k]) B3C.need.set('stage_'+B3G.A[k].fk,performance.now()+B3G_KEEP);
 }
 // ownclips2: asked when a move is highlighted in the deck (b3Select), before it is used: an assembled move's clips are the parts', not the spec's one body clip, so they load while the player reads it
 // instead of after the press (a cold phone waited about a second for them). Returns the clip ids asked for.
-function b3gWarmMove(id) { try { const R=typeof msStageRow==='function'?msStageRow(id):null; if(!R||!b3gDefined(R)) return []; b3gWarm(R); const P=b3gPartsOf(R); return P?P.map(p=>p.clip).filter(Boolean):[R.body.clip]; } catch(e) { return []; } }
+function b3gWarmMove(id) { try { const R=typeof msStageRow==='function'?msStageRow(id):null; if(!R||!b3gDefined(R)) return []; b3gWarm(R); const P=b3gPartsOf(R); return (P?P.map(p=>p.clip).filter(Boolean):[R.body.clip]).concat(b3gGuestClips(R).filter(c=>BCLIPS[c])); } catch(e) { return []; } }
 // The move is over: its video and pictures are no longer asked for, so paintedTick lets them go 3 s later (a phone holds about 16 clip pictures; the next move's own are loading by then).
 // A lasting element that is still on screen asks again every frame (b3gWarmDef), so it keeps what it draws.
-function b3gLetGo(R) { const P=b3gPartsOf(R); if(P) for(const p of P) B3C.need.delete(p.clip); else B3C.need.delete(R.body.clip); for(const k of b3gAssetsOf(R)) if(B3G.A[k]) B3C.need.delete('stage_'+B3G.A[k].fk); }
+function b3gLetGo(R) { const P=b3gPartsOf(R); if(P) for(const p of P) B3C.need.delete(p.clip); else B3C.need.delete(R.body.clip); for(const c of b3gGuestClips(R)) B3C.need.delete(c); for(const k of b3gAssetsOf(R)) if(B3G.A[k]) B3C.need.delete('stage_'+B3G.A[k].fk); }
 const b3gReady0=R=>b3gDefined(R)&&(b3gNoVideo(R)||b3gPink()?b3gAssetsOf(R).every(k=>!B3G.A[k]||B3G.A[k].atlas.ready)&&(b3gNoVideo(R)||b3cReady(R.body.clip)):b3cReady(R.body.clip)&&b3gAssetsOf(R).every(k=>B3G.A[k].atlas.ready));
-const b3gReady=R=>{ const P=b3gPartsOf(R); if(!P) return b3gReady0(R); if(!b3gDefined(R)) return false; return P.every(p=>!BCLIPS[p.clip]||b3cReady(p.clip))&&b3gAssetsOf(R).every(k=>!B3G.A[k]||B3G.A[k].atlas.ready); };
+const b3gReady=R=>{ const P=b3gPartsOf(R); if(!P) return b3gReady0(R); if(!b3gDefined(R)) return false; return P.every(p=>!BCLIPS[p.clip]||b3cReady(p.clip))&&b3gGuestClips(R).every(c=>!BCLIPS[c]||b3cReady(c))&&b3gAssetsOf(R).every(k=>!B3G.A[k]||B3G.A[k].atlas.ready); };
 // The row of the move or attack this `act` beat plays, or null (a move or attack with no stage in its spec, a row that is not baked yet). movebench14: a monster's attack has one too, from its spec 'act:<monster>:<attack>'.
 function b3gRowFor(head) {
   if(!head||(head.t!=='act'&&head.t!=='ruckusSpend')||!head.id||!head.src) return null;   // movebench15: the Family Ruckus spend beat (a head made by b3RuckusHead in engine/b3-play.js) has a row too
@@ -122,6 +128,8 @@ function b3gPts(name,ctx) {
     case 'screen_right': return one(650,162);
     case 'top': return one(b3gHomeOf(src).cx,-50);
     case 'floor': return one(288,300);
+    case 'guest': { const g=B3G.guest; return g?one(g.x,g.base-g.H*.5):[]; }   // candystagea: the middle of the guest's body
+    case 'guest_hand': { const g=B3G.guest,hd=g&&g.D.hand; return g&&hd?one(g.x+(g.flip?-1:1)*hd[0]*g.sc,g.base-hd[1]*g.sc):[]; }   // where her baked clip holds the thing she throws (rows right of her middle, rows above her feet, before any turn)
     default: { const A=ctx.R&&ctx.R.anchors&&ctx.R.anchors[name]; if(!A) return []; const h=b3gHomeOf(src),hd=A; return one(h.cx-hd[0]*h.sc*h.dir,h.base-hd[1]*h.sc); }   // nerdstoss1: a point on the body the move file names (stage.anchors: rows left of the middle, rows above the feet), like `hand`
   }
 }
@@ -194,12 +202,33 @@ function b3gDo(a,ctx0,t0) {
   if(a.for_hit&&ctx0.hitTgts) { const k=a.for_hit-1,H=ctx0.hitTgts[k]; if(H&&H.length) ctx=Object.assign({},ctx0,{tgts:H,prevTgts:k>0?ctx0.hitTgts[k-1]:null}); }
   // nerdstoss1: `if_target_has: [status ids]` / `unless_target_has: [...]` run a step only when the monster of its hit (`for_hit`) carries one of those statuses, or none of them (Nerds Toss: a bigger gold pop and a louder crackle on a Toasty or Dazzled monster). The status is read from the view as the move starts.
   if((a.if_target_has||a.unless_target_has)&&!b3gTargetHas(ctx,a)) return;
+  if(a.if_carrier&&!ctx0.carrier) return;   // candystagea: a step for the one who got the buff runs only when someone did (the rules found no next family member: nobody)
   const R=ctx.R,now=B3P.t;
   const push=o=>{ B3G.ins.push(Object.assign({t0:t0==null?now:t0,key:null},o)); };
   switch(a.do) {
     case 'sfx': b3Sfx(a.sfx); break;
+    // candystagea: the status beats the move held back (b3PlayMove, env.held) show now: the buff lands on the one who caught the first bar.
+    case 'status': { const hb=B3G.held.splice(0); for(const b of hb) b3Show(b); if(hb.length&&typeof b3ViewSync==='function') b3ViewSync(); break; }
+    // candystagea: the guest (see b3gGuestClips). arrive: she stands in a warm sparkle; play: one of her baked videos (cut and speed like a part's; `face` turns her so a throw goes toward that anchor);
+    // sparkle: hides a join between two videos that do not end and start on the same pose; leave: a sparkle and gone. A clip not baked yet (the Workbench and the Lab only) is a pink box of her size.
+    case 'guest': {
+      const D=((R.guests||{})[a.guest]);
+      if(!D) break;
+      const sparkle=(x,y,k)=>{ const ob=D.sparkle; if(ob&&R.assets[ob]) push({kind:'pop',asset:ob,name:R.assets[ob].name,x,y,dur:.5,blend:'add',tint:D.tint||null,size:b3gScaled(b3gSize(ob,R.assets[ob].size,ctx),(D.sparkle_scale||3)*(k||1))}); };
+      if(a.op==='arrive') {
+        const h=b3gHome(ctx.src),sp=b3Sp(b3Unit(B3.F,ctx.src))||{scale:1,pal:{}};
+        const g=B3G.guest={src:ctx.src,key:a.guest,D,x:Math.max(46,Math.min(540,h.cx+(D.dx||0))),base:h.base+(D.dy||0),sc:sp.scale,pal:sp.pal,H:(D.rows||132.8)*sp.scale,t0:now,play:null,flip:false,leaving:null};
+        sparkle(g.x,g.base-g.H*.45); b3Sfx(a.sfx||'pickup'); break; }
+      const g=B3G.guest; if(!g||g.key!==a.guest) break;
+      if(a.op==='play') {
+        const C0=BCLIPS[a.clip]; let C=null; if(C0) C=b3cSpeed(b3cCut(C0,a.cut||null),a.speed);
+        g.play={C,t0:now,name:a.clip,missing:!C0,loop:!!(C0&&C0.kind==='loop')};
+        if(a.face) { const p=b3gPts(a.face,ctx)[0]; if(p) g.flip=p.x<g.x-6; }   // her baked throw goes toward the right of the picture; turned, it goes left
+      } else if(a.op==='sparkle') sparkle(g.x,g.base-g.H*.45,a.scale);
+      else if(a.op==='leave') { sparkle(g.x,g.base-g.H*.45); b3Sfx(a.sfx||'pickup'); g.leaving={t0:now,dur:.3}; }
+      break; }
     // nerdstoss1: the mover speaks one of their own lines (data/lines.js, kind `kind`), at this moment: a toss shouts its flavour as it lands. Plays the baked clip when there is one and speech synthesis until then.
-    case 'say': try { const u=b3Unit(B3.F,ctx.src); if(u&&a.kind&&typeof say==='function') say(u.id,a.kind); } catch(e) {} break;
+    case 'say': try { const u=b3Unit(B3.F,ctx.src); if(u&&a.kind&&typeof say==='function') say(a.who||u.id,a.kind); } catch(e) {} break;   // candystagea: `who` names another speaker of data/lines.js (Ms. Cathy)
     // movefile1: a freeze marker. The mover and the monsters of that moment are held on the picture they show for `ms` (the same hold a move's first hit has, engine/b3-vfx.js b3vHold), so each hit of a many-hit move can have its own.
     case 'freeze': try { if(typeof b3vHold==='function'&&ctx.head) b3vHold(Object.assign({},ctx.head,{tgts:ctx.tgts||ctx.head.tgts}),now,{hitStop:Math.max(1,Math.round((a.ms||70)/1000*24))}); } catch(e) {} break;
     // movefile1: a cut-in. A diagonal banner slides across the middle with a close-up picture of the mover (an object of the row) and the move's name; the mover's standing picture keeps breathing under it, so a join of two body clips can hide behind it.
@@ -308,7 +337,8 @@ function b3gPlay(R,env) {
   const head=env.head,src=head.src,PL=b3gPartsOf(R)?b3gPlan(R,head,env):null,CL=PL?PL.CL:b3gClipOf(R),standIn=PL?false:!!CL.standIn,fm=b3gIsFoe(src),home=fm?null:b3gHome(src),dur=PL?PL.total:CL.dur/1000,now=B3P.t;
   B3G.pinkRun=b3gAssembling(R);   // movefile1: pictures not made yet are pink boxes, in the Battle Lab as in the Workbench
   const tg0=env.hits.length?env.hits[0].swing.tgts:head.tgts||[];
-  const ctx={R,CL,src,head,tgts:tg0.length?tg0:(head.tgts||[]),hitTgts:env.hits.map(h=>h.swing.tgts||[]),attacker:null,carrier:null,O:0};
+  B3G.guest=null; B3G.held=(env.held||[]).slice();   // candystagea: status beats the move shows itself
+  const ctx={R,CL,src,head,tgts:tg0.length?tg0:(head.tgts||[]),hitTgts:env.hits.map(h=>h.swing.tgts||[]),attacker:null,carrier:B3G.held.length&&B3G.held[0].tgt?B3G.held[0].tgt:null,O:0};
   // BODY: the clip plays where the fighter stands, on the clip's own clock.
   // stageapproach1: how he gets there. The spec's `approach` is 'run' (the member crosses to the monster before the video starts and back after it), 'stay' or 'auto'; auto on a staged move stays in place, exactly as every staged move always played. The video's marks, the stage steps and the hit are measured from the video's start, so they all come O seconds later.
   const TMv=msTiming(head),tgA=env.hits.length&&env.hits[0].swing.tgts[0],travel=!PL&&!fm&&!standIn&&TMv.approach==='run'&&!!tgA&&tgA[0]==='f',O=travel?TMv.approachSec:0,back0=travel?TMv.returnSec:0;
@@ -348,7 +378,7 @@ function b3gPlay(R,env) {
   else b3After(lateT,()=>{ mark(); for(const b of env.late) b3Show(b); });
   const end=Math.max(O+dur+.1,lastEnd+.15,(env.hits.length?hitMoment(env.hits.length-1):lateT)+.3,R.setpiece?R.setpiece.dur:0);
   run.len=end;
-  b3After(end,()=>{ run.end=B3P.t-run.t0; b3gLetGo(R); B3G.at=null; B3G.pinkRun=false; env.finishNow(); });
+  b3After(end,()=>{ run.end=B3P.t-run.t0; b3gLetGo(R); B3G.at=null; B3G.pinkRun=false; B3G.guest=null; for(const b of B3G.held.splice(0)) b3Show(b); env.finishNow(); });
   return true;
 }
 
@@ -514,6 +544,16 @@ function b3gDrawGlows(t) {
     const c=g.color==='rainbow'?'hsl('+Math.round(t*180%360)+',90%,60%)':g.color,r=gfx.createRadialGradient(s.x,s.y,4,s.x,s.y,b3gH(g.key)*.85); r.addColorStop(0,c); r.addColorStop(1,'rgba(0,0,0,0)'); gfx.fillStyle=r; gfx.fillRect(s.x-80,s.y-80,160,160); gfx.restore(); }
 }
 // Called by b3Draw: before the monsters (the backdrop's dim) and after the things in flight (props, glows, words).
-function b3gDrawBack(t) { try { b3gReconcile(t); b3gDrawDim(t); } catch(e) { gameFault('stage',e); } }
+// candystagea: the guest, behind the party (she stands beside and behind the mover): her baked video at the mover's picture scale, mirrored when she faces the other way.
+function b3gDrawGuest(t) {
+  const g=B3G.guest; if(!g) return;
+  let al=Math.min(1,(t-g.t0)/.12); if(g.leaving) { const q=(t-g.leaving.t0)/g.leaving.dur; if(q>=1) { B3G.guest=null; return; } al*=1-q; }
+  const P=g.play; let fr=null;
+  if(P&&P.C) { const ms=Math.max(0,(t-P.t0)*1000); fr=P.loop?bclipLoopFrame(P.C,ms):b3cOnce(P.C,ms); }
+  if(fr) { if(g.flip) fr=b3cMirror(fr); const w=fr[0].length*g.sc,h=fr.length*g.sc,ft=feetOf(fr);
+    gfx.save(); gfx.globalAlpha=al; ellipse(g.x+ft.dx*g.sc,g.base-1,Math.max(ft.w*g.sc*.62,w*.3),5,'rgba(47,73,54,.34)'); drawSprite(fr,g.pal,Math.round(g.x-w/2),Math.round(g.base-h),g.sc,{flash:0}); gfx.restore(); }
+  else if(P&&P.missing&&b3gPink()) b3gDrawPink({name:(g.D.name||'Guest')+': '+P.name,size:{w:g.H*.4,h:g.H}},g.x,g.base-g.H/2,0,1,al);
+}
+function b3gDrawBack(t) { try { b3gReconcile(t); b3gDrawDim(t); b3gDrawGuest(t); } catch(e) { gameFault('stage',e); } }
 function b3gDrawFront(t) { try { b3gDrawEls(t); b3gDrawIns(t); b3gDrawGlows(t); b3gDrawCutins(t); b3gDrawWords(t); } catch(e) { gameFault('stage',e); } }
-function b3gReset() { B3G.pinkRun=false; B3G.cutins=[]; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.shake=null; B3G.run=null; }
+function b3gReset() { B3G.guest=null; B3G.held=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.shake=null; B3G.run=null; }

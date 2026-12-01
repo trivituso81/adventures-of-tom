@@ -343,7 +343,8 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Famil
   const hits=[]; for(const s of swings) hits.push({swing:s,beats:beats.filter(b=>b.g===s.g&&b.t!=='swing')});
   // A move with no hits (a pass, a ward, a revive) shows its effects when the pose lands, not before: only the cost shows at once.
   const late=swings.length?[]:pre.filter(b=>b.t!=='act'&&!(b.t==='pep'&&b.n<0));
-  for(const b of pre) if(!late.includes(b)) b3Show(b);
+  const held=(SR&&b3gReady(SR)&&typeof b3gHolds==='function'&&b3gHolds(SR))?pre.filter(b=>b.t==='status'):[];   // candystagea: a stage row with a `status` step shows these itself, when the buff lands
+  for(const b of pre) if(!late.includes(b)&&!held.includes(b)) b3Show(b);
   const src=head.src,who=b3Name(src);
   b3Say(who+(head.foe?' uses ':': ')+head.name+(head.free?', for free.':'.'));
   let shown=0;
@@ -358,7 +359,7 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Famil
   const shape=head.shape,foe=src[0]==='f',fl=B3_FLAVORS[head.flavor[0]]||B3_FLAVORS.support;
   // vfxfight1 (engine/b3-vfx.js): the move's library effects play from the moment its first hit lands; vfx(sec) arms them for `sec` seconds from now and says whether a library projectile will fly (then no default ball).
   const vfx=sec=>typeof b3vArm==='function'?b3vArm(head,own,sec,hits.length>0):false;   // hitstop1: a move with a hit also arms its hit stop for that moment
-  if(SR&&b3gReady(SR)) { b3gPlay(SR,{head,hits,late,reveal,finishNow,cue:vfx}); return; }   // movestage2: the row's body clip, stage steps and set piece (engine/b3-stage.js)
+  if(SR&&b3gReady(SR)) { b3gPlay(SR,{head,hits,late,reveal,finishNow,cue:vfx,held}); return; }   // movestage2: the row's body clip, stage steps and set piece (engine/b3-stage.js)
   // A video clip plays the move (the move's or act's row says which, engine/b3-clips.js). It plays at the clock's own pace, not B3_TEMPO's:
   // the hit shows on the clip's impact frame (a clip with no impact lands at `at` of its length). A family member crosses to the monster first.
   let CL=cid&&b3cReady(cid)?b3cCut(BCLIPS[cid],cid===own?AN.cut:null):null;

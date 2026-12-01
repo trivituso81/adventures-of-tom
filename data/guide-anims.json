@@ -3751,6 +3751,52 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "ask",
+     "clip": "rose_share_ask",
+     "own": true,
+     "job": null,
+     "made": false,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "smack",
+     "clip": "rose_share_smack",
+     "own": true,
+     "job": null,
+     "made": false,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [
+    {
+     "key": "rose/sugarburst",
+     "name": "Sugar crunch burst",
+     "entry": "stage-rose-sugarburst",
+     "made": true,
+     "promptFile": "tools/art-library/prompts/stage-rose-sugarburst-v1.txt",
+     "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA comic impact burst made of sugar: a round starburst with pointed rays in warm yellow, orange and white, with a handful of tiny rainbow sprinkles and candy crumbs flying outward from the middle. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the front. The whole burst is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The burst has no pink or purple shades, because they would be cut away with the background.\n\nNo people, no hands, no logos or badges, no text.",
+     "job": "stage-rose-sugarburst"
+    },
+    {
+     "key": "rose/chocosplat",
+     "name": "Melty chocolate splat",
+     "entry": "stage-rose-chocosplat",
+     "made": false,
+     "promptFile": "tools/art-library/prompts/stage-rose-chocosplat-v1.txt",
+     "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA big melty chocolate splat: a round, glossy puddle of dark brown melted chocolate with thick drips and a few round chocolate squares and crumbs flying outward from the middle, with three soft curls of white steam rising from the top. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the front. The whole splat and its steam are centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The splat has no pink or purple shades, because they would be cut away with the background.\n\nNo people, no hands, no logos or badges, no text.",
+     "job": null
+    }
+   ],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "pad": 0.65,

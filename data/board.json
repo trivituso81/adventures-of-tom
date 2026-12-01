@@ -12239,9 +12239,9 @@
    "theme": "Battle Animations",
    "tag": "candystage",
    "title": "Build Chocolate Sharesies and Ice Cream Fling",
-   "next": "Builds Rose's Chocolate Sharesies (version 3, with Ms. Cathy) and Ice Cream Fling (with \"Sharing is caring!\") as timelines of parts from the plans Tom approved on 12-01 in claude/candy-crusher-plan.md, once Tom has made their pictures and videos. Lollipop Whack stays as built; Nerds Toss is c-nerdstoss1 and c-nerdstoss2.",
+   "next": "Chocolate Sharesies is built as a timeline of parts (build candystagea): Rose's ask and smack, Ms. Cathy as a guest with two tossed bars, the buff, the splat and the knock. It plays in a real fight once the splat picture (card t-sharesies-splat) and Ms. Cathy's standing loop and wave videos are made (card c-sharesies-bake does that and the purge). Ice Cream Fling is still to build here: it needs pictures C and D and its videos from claude/candy-crusher-plan.md section 4, then a session on this card with the tag candystageb.",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "t-sharesies-splat",
    "created": "2026-11-30",
    "changed": "2026-12-01",
    "prompt": {
@@ -12281,6 +12281,10 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "candystagea: Chocolate Sharesies built from Tom's clips (see docs/CHANGES.md candystagea). Missing, so it does not play in a real fight yet: Ms. Cathy's standing loop and wave videos, and the melty chocolate splat picture (Art Library entry stage-rose-chocosplat, card t-sharesies-splat). The jog clip was not used. Old Giddyup pieces not purged yet (card c-sharesies-bake). Ice Cream Fling remains on this card."
     }
    ],
    "chat": {
@@ -15587,6 +15591,70 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "t-sharesies-splat",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "pictures",
+   "title": "Generate the melty chocolate splat for Chocolate Sharesies",
+   "next": "Open ADMIN > ART LIBRARY > Props > Battle stage, open the entry Melty chocolate splat (stage-rose-chocosplat), press Generate, then Approve if it is a glossy puddle of melted chocolate with drips, chocolate squares and curls of steam on flat magenta, or Reject. Approving starts Claude card c-sharesies-bake, which bakes it and puts Chocolate Sharesies in the game. That card also needs two short videos of Ms. Cathy (a standing loop and a wave goodbye); it says exactly how to make them in its before-steps.",
+   "done_when": {
+    "art_approved": [
+     "stage-rose-chocosplat"
+    ]
+   },
+   "links": [
+    {
+     "to": "art",
+     "ids": [
+      "stage-rose-chocosplat"
+     ],
+     "label": "Open the melty chocolate splat"
+    }
+   ],
+   "blocks": [
+    "c-sharesies-bake"
+   ],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Made by candystagea: the picture the smack of Chocolate Sharesies puts over the bar."
+    }
+   ]
+  },
+  {
+   "id": "c-sharesies-bake",
+   "tag": "sharesiesbake",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "title": "Finish Chocolate Sharesies: bake, wire, purge old Giddyup",
+   "next": "Waits on your approval of the melty chocolate splat (card t-sharesies-splat) and on two short videos of Ms. Cathy you attach to its first message. Then it bakes them, makes the move play in a real fight and removes the old Giddyup video, comet and ONE FOR YOU! words.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Made by candystagea."
+    }
+   ],
+   "prompt": {
+    "what": "Bakes the melty chocolate splat and Ms. Cathy's standing loop and wave videos, makes Chocolate Sharesies play in a real fight, retires the old Giddyup pieces, and hands Tom a play card.",
+    "before": [
+     "Approve the splat in ADMIN > ART LIBRARY (card t-sharesies-splat); that is what starts this card.",
+     "Make two short videos of Ms. Cathy like the share video: (1) standing still, facing right with her hands down, 1.5 to 2 seconds that end where they start; (2) waving goodbye with one hand, then back to standing. Use her standing picture as the first frame and keep the background flat magenta. Attach both to the first message of the new conversation."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the move file and tests are written, cutting a clip is a known recipe)",
+    "effort": "medium (steps are known; two clips to cut and a purge to grep)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and cards c-sharesies-bake, c-candycrusher-stage and t-sharesies-splat in data/board.json, then docs/CHANGES.md \"candystagea\" and docs/MOVE_FILES.md (the guest rows). Your first push is the commit board: start c-sharesies-bake. Finish Rose's Chocolate Sharesies (data/moves/move-giddyup-tata-launch.json) so it plays in a real fight. (1) The splat: Tom approved Art Library entry stage-rose-chocosplat; the art-bake Action bakes it to data/stage/rose-chocosplat.js and art/stage/rose-chocosplat.webp; check both exist on main and add the script tag in index.html (?v=sharesiesbake). (2) Ms. Cathy's two videos Tom attached (a standing loop, then a wave goodbye): cut each with tools/clip-bake/bake_clip.py exactly the way candystagea cut cathy-share (python3 tools/clip-bake/bake_clip.py with the mp4 path, the clip name, then cathy and --fig-rows 132.8, the clip names the move file already uses are cathy_stand and cathy_wave; the stand clip is a loop, so use the loop settings of an existing loop such as a monster idle), copy the mp4s to art/raw/clips/own-cathy-*.mp4, resize and clean the background to exact #FF00FF for free, look at every sheet, check each first and last picture against the end of cathy_share (join must be the same pose or hidden behind a sparkle), add the script tags. Do not stand in a still picture. (3) Tune the timeline in the move file (the wave step and the leave step) so the whole move runs 7.0 s or less in the Workbench and the 6.9 s now is kept near 7. (4) Prove it plays in a real fight: python3 -I tools/movebench/assembly_test.py (change the check that says the real game plays the move it was into one that says it plays the parts), then look at frames in portrait and landscape. (5) Purge, then grep for leftovers: the old Giddyup video (rose_giddyup: art/clips, data/clips, script tag, Wan job and prompt, the body.clip and body.until of the move file if nothing reads them), the comet (rose/comet object, stage-rose-comet entry and prompt, art and data files), the ONE FOR YOU! words, and the old draft plan for this move. Record it in docs/CHANGES.md. (6) Keep every rule, number and id. Run node tools/b3-sim.js check, python3 tools/clip-audit/unused_voice.py, python3 tools/smoke.py and python3 tools/board_check.py. Ship build sharesiesbake with python3 tools/ship.py sharesiesbake. End with a Tom play card (ask animations, jump to Rose's fight) that says: Play Chocolate Sharesies and look at Ms. Cathy, the two bars, the splat and the length, and set after on this card to that card. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [

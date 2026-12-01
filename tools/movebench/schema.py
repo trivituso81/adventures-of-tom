@@ -7,7 +7,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB=os.path.join(ROOT,'data','stage2','vfx-library-v11.json')
 EXTRA_FX=['vfx_red_stud_led_ping']
 MOTIONS=['strike','cast','throw','give']
-STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','cutin','say']   # movefile1; nerdstoss1: say (the mover speaks one of their lines): freeze (a hold on one hit) and cutin (the close-up banner)
+STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','cutin','say','status','guest']   # candystagea: status (the move shows its held status beat now) and guest (another person stands beside the mover and plays her own videos); movefile1; nerdstoss1: say (the mover speaks one of their lines): freeze (a hold on one hit) and cutin (the close-up banner)
 ON_WORDS=['auto','target','each_target','self','each_ally','field']
 APPROACH=['auto','stay','run']
 SECTIONS=['start','body','timing','stage','effects','answer','note','assembly']
@@ -111,9 +111,23 @@ def check_effects(lst,path,C,E,W):
 def check_stage(st,path,C,E,W):
     if not isinstance(st,dict): E.append(path+': must be an object'); return
     for k in st:
-        if k not in ('steps','lasting','setpiece','objects','anchors'): E.append('%s: unknown field %s'%(path,k))
+        if k not in ('steps','lasting','setpiece','objects','anchors','guests'): E.append('%s: unknown field %s'%(path,k))
     an=st.get('anchors')   # nerdstoss1: named points on the body, [rows left of the middle, rows above the feet], that a step can name in `on` or `from` like `hand`
     if an is not None and not(isinstance(an,dict) and len(an)<=8 and all(isinstance(k,str) and re.match(r'^[a-z][a-z_]*$',k) and isinstance(v,list) and len(v)==2 and all(isnum(x) and -20<=x<=120 for x in v) for k,v in an.items())): E.append(path+'.anchors: up to 8 names, each [rows left of the middle, rows above the feet]')
+    gs=st.get('guests')   # candystagea: a guest of the move (Ms. Cathy): where she stands beside the mover, how big her baked clips are, where her hand is, and the sparkle she comes and goes in
+    if gs is not None:
+        if not(isinstance(gs,dict) and len(gs)<=2): E.append(path+'.guests: up to 2 guests')
+        else:
+            for gid,g in gs.items():
+                q='%s.guests.%s'%(path,gid)
+                if not(isinstance(g,dict) and re.match(r'^[a-z][a-z_]*$',gid)): E.append(q+': must be an object named in lowercase letters'); continue
+                for k in g:
+                    if k not in ('name','dx','dy','rows','hand','sparkle','sparkle_scale','tint'): E.append('%s: unknown field %s'%(q,k))
+                if not isinstance(g.get('name'),str) or not g['name']: E.append(q+'.name: needs words')
+                for k,(lo,hi) in {'dx':(-120,120),'dy':(-40,40),'rows':(20,200),'sparkle_scale':(0.5,8)}.items():
+                    if k in g: _rng(g[k],lo,hi,q+'.'+k,E) if isnum(g[k]) else E.append(q+'.'+k+': a number')
+                if 'hand' in g and not(isinstance(g['hand'],list) and len(g['hand'])==2 and all(isnum(x) and -60<=x<=160 for x in g['hand'])): E.append(q+'.hand: [rows right of her middle, rows above her feet]')
+                if 'tint' in g and not(isinstance(g['tint'],str) and re.match(r'^#[0-9a-fA-F]{6}$',g['tint'])): E.append(q+'.tint: a colour like #ffe9a8')
     objs=st.get('objects') or {}
     if not isinstance(objs,dict): E.append(path+'.objects: must be an object'); objs={}
     refs=[]
@@ -135,6 +149,15 @@ def check_stage(st,path,C,E,W):
                 if kk in s and not(isinstance(s[kk],list) and s[kk] and all(isinstance(x,str) and x for x in s[kk])): E.append('%s.%s: a list of status ids'%(q,kk))
             if s.get('do')=='cutin' and not s.get('asset'): E.append(q+'.asset: a cut-in needs the object that is its close-up picture')
             if s.get('do')=='say' and not(isinstance(s.get('kind'),str) and s['kind']): E.append(q+'.kind: a say step names the line kind (a key of the mover in data/lines.js)')
+            if 'who' in s and not(s.get('do')=='say' and isinstance(s['who'],str) and re.match(r'^[a-z][a-z_]*$',s['who'])): E.append(q+'.who: only a say step has it, the id of another speaker of data/lines.js')
+            if 'if_carrier' in s and s['if_carrier'] is not True: E.append(q+'.if_carrier: true (the step runs only when a family member got the buff)')
+            if s.get('do')=='guest':   # candystagea
+                if s.get('op') not in ('arrive','play','sparkle','leave'): E.append(q+'.op: arrive, play, sparkle or leave')
+                if not(isinstance(gs,dict) and s.get('guest') in gs): E.append(q+'.guest: the id of a guest in stage.guests')
+                if s.get('op')=='play' and not(isinstance(s.get('clip'),str) and s['clip']): E.append(q+'.clip: a play step names her clip')
+                if 'face' in s and not(isinstance(s['face'],str) and re.match(r'^[a-z][a-z_]*$',s['face'])): E.append(q+'.face: an anchor name')
+                if 'speed' in s: _rng(s['speed'],0.25,4,q+'.speed',E) if isnum(s['speed']) else E.append(q+'.speed: a number')
+                if 'cut' in s and not isinstance(s['cut'],dict): E.append(q+'.cut: a cut like a part has')
             if s.get('do')=='sfx' and s.get('sfx') not in C['sounds']: E.append('%s.sfx: no sound named %r'%(q,s.get('sfx')))
             if s.get('asset'): refs.append((q,s['asset']))
     steps(st.get('steps',[]),path+'.steps')
@@ -183,13 +206,15 @@ def check_stage(st,path,C,E,W):
         q='%s.objects.%s'%(path,oid)
         if not isinstance(o,dict): E.append(q+': must be an object'); continue
         for k in o:
-            if k not in ('name','kind','bg','size','loop','entry','prompt','motion','words'): E.append('%s: unknown field %s'%(q,k))
+            if k not in ('name','kind','bg','size','loop','entry','prompt','motion','words','video'): E.append('%s: unknown field %s'%(q,k))
         if o.get('kind') not in ('prop','obj'): E.append(q+'.kind: prop or obj')
         if o.get('bg') not in ('magenta','black'): E.append(q+'.bg: magenta or black')
         sz=o.get('size')
         if not (isinstance(sz,dict) and len(sz)==1 and (isnum(sz.get('h')) or isnum(sz.get('sw')))): E.append(q+'.size: {h} or {sw}')
         if not isinstance(o.get('name'),str) or not o['name']: E.append(q+'.name: needs words')
-        if not isinstance(o.get('entry'),str) or not o['entry']: E.append(q+'.entry: needs an Art Library entry id')
+        if 'video' in o:   # candystagea: a thing cut from a frame of one of Tom's own videos (the thrown chocolate bar) has no Art Library entry; `video` says which
+            if not(isinstance(o['video'],str) and o['video']): E.append(q+'.video: the video and frame it was cut from')
+        elif not isinstance(o.get('entry'),str) or not o['entry']: E.append(q+'.entry: needs an Art Library entry id')
         if 'words' in o and not (isinstance(o['words'],str) and 1<=len(o['words'])<=140 and not re.search(r'[<>]',o['words'])): E.append(q+'.words: Tom\'s words about what it is, 1 to 140 letters')
     for q,a in refs:
         if a not in objs: E.append('%s: the object %r is not in objects'%(q,a))

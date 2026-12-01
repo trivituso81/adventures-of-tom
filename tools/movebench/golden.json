@@ -5572,7 +5572,7 @@
      "id": null,
      "sfx": null,
      "t": 1.217,
-     "text": "DON\u2019T TELL MOM!"
+     "text": "DON’T TELL MOM!"
     },
     {
      "amp": null,
@@ -6752,65 +6752,360 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.9,
+     "t": 5.7,
      "tgt": "f0"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.9,
+     "t": 5.7,
      "tgt": "f0"
     }
    ],
    "effects": [],
-   "end": 4.367,
+   "end": 7.517,
    "faults": [],
    "finished": true,
-   "hit": 2.9,
+   "hit": 5.69,
    "hold": [
     {
-     "dur": 0.208,
-     "t": 2.9,
+     "dur": 0.125,
+     "t": 5.7,
      "units": 2
     }
    ],
    "id": "move:giddyup_tata_launch",
    "kind": "move",
-   "len": 3.767,
+   "len": 6.917,
    "loaded": true,
-   "run": null,
+   "run": {
+    "budget": 7,
+    "hitAt": 5.674,
+    "marks": {
+     "ask.line": 0.153,
+     "smack.hit": 5.674
+    },
+    "noVideo": false
+   },
    "sound": [
     {
      "name": "intro",
      "t": 0
     },
     {
-     "name": "hitEnemy",
-     "t": 2.9
+     "name": "pickup",
+     "t": 0.817
+    },
+    {
+     "name": "whoosh",
+     "t": 2.533
+    },
+    {
+     "name": "ding",
+     "t": 2.917
+    },
+    {
+     "name": "whoosh",
+     "t": 3.65
+    },
+    {
+     "name": "pickup",
+     "t": 4
+    },
+    {
+     "name": "stun",
+     "t": 5.7
     },
     {
      "name": "hitEnemy",
-     "t": 2.9
+     "t": 5.7
+    },
+    {
+     "name": "hitEnemy",
+     "t": 5.7
+    },
+    {
+     "name": "pickup",
+     "t": 6.75
     }
    ],
-   "stage": [],
-   "ticks": [],
+   "stage": [
+    {
+     "amp": null,
+     "do": "say",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.067,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "guest",
+     "dur": null,
+     "id": "arrive",
+     "sfx": null,
+     "t": 0.817,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "guest",
+     "dur": null,
+     "id": "offer",
+     "sfx": null,
+     "t": 0.917,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "say",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 1.483,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "guest",
+     "dur": null,
+     "id": "toss1",
+     "sfx": null,
+     "t": 1.783,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "fly",
+     "dur": null,
+     "id": "bar1",
+     "sfx": null,
+     "t": 2.533,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "whoosh",
+     "t": 2.533,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "guest",
+     "dur": null,
+     "id": "sparkle2",
+     "sfx": null,
+     "t": 2.9,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "guest",
+     "dur": null,
+     "id": "toss2",
+     "sfx": null,
+     "t": 2.9,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "status",
+     "dur": null,
+     "id": "land1",
+     "sfx": null,
+     "t": 2.917,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 2.917,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "glow",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 2.917,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "words",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 2.917,
+     "text": "IN ON IT!"
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "ding",
+     "t": 2.917,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "fly",
+     "dur": null,
+     "id": "bar2",
+     "sfx": null,
+     "t": 3.65,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "whoosh",
+     "t": 3.65,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 4,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "pickup",
+     "t": 4,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "guest",
+     "dur": null,
+     "id": "stand",
+     "sfx": null,
+     "t": 4.017,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "say",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 4.05,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "freeze",
+     "dur": null,
+     "id": "hit",
+     "sfx": null,
+     "t": 5.7,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "stun",
+     "t": 5.7,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 5.7,
+     "text": null
+    },
+    {
+     "amp": 6,
+     "do": "shake",
+     "dur": 0.35,
+     "id": null,
+     "sfx": null,
+     "t": 5.7,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "foe",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 5.7,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "guest",
+     "dur": null,
+     "id": "wave",
+     "sfx": null,
+     "t": 5.95,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "guest",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 6.75,
+     "text": null
+    }
+   ],
+   "ticks": [
+    {
+     "name": "ask.line",
+     "t": 0.17
+    },
+    {
+     "name": "smack.hit",
+     "t": 5.69
+    }
+   ],
    "video": [
     {
      "a": 0.017,
-     "b": 0.55,
+     "b": 1.667,
+     "k": "video",
+     "label": "rose share ask"
+    },
+    {
+     "a": 4,
+     "b": 4.3,
      "k": "default",
      "label": "Runs in"
     },
     {
-     "a": 0.567,
-     "b": 3.75,
+     "a": 4.317,
+     "b": 5.883,
      "k": "video",
-     "label": "rose giddyup"
+     "label": "rose share smack"
     },
     {
-     "a": 3.767,
-     "b": 3.767,
+     "a": 5.9,
+     "b": 6.917,
      "k": "default",
      "label": "Runs home"
     }
