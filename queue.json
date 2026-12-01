@@ -7663,7 +7663,7 @@
    "run": 46546162785,
    "fal": null,
    "tries": 1,
-   "cost": 0.0,
+   "cost": 0,
    "why": "",
    "do": "",
    "result": {
@@ -7681,7 +7681,7 @@
       "hit_no_stumble"
      ],
      "vision_ran": false,
-     "spent": 0.0,
+     "spent": 0,
      "error": null,
      "words": "The clip gate flags this take: hit_no_stumble: the body moves back only 0% of the height (should stumble backwards)."
     },
@@ -7704,6 +7704,52 @@
      {
       "from": 0,
       "to": 48,
+      "speed": 1,
+      "hold": 0,
+      "name": "",
+      "del": false
+     }
+    ]
+   }
+  },
+  "e-body-grace-dodge-t2": {
+   "lane": "vid",
+   "anim": "body:grace:dodge",
+   "who": "grace",
+   "take": 2,
+   "route": "own",
+   "prompt": "",
+   "promptRev": 0,
+   "start": "",
+   "note": "Your edit of take 1",
+   "cap": 0,
+   "at": "2026-12-01T00:35:00Z",
+   "state": "queued",
+   "since": "2026-12-01T00:35:00Z",
+   "run": 0,
+   "fal": null,
+   "tries": 0,
+   "cost": 0,
+   "why": "",
+   "do": "",
+   "result": null,
+   "use": null,
+   "left": false,
+   "dry": false,
+   "replay": "",
+   "id": "e-body-grace-dodge-t2",
+   "kind": "video",
+   "edit": {
+    "of": 1,
+    "n": 61,
+    "lo": 19,
+    "hi": 60,
+    "hit": null,
+    "tick": 67,
+    "parts": [
+     {
+      "from": 0,
+      "to": 60,
       "speed": 1,
       "hold": 0,
       "name": "",
