@@ -10954,7 +10954,7 @@
    "id": "c-b3port2",
    "tag": "b3port2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle screen in the game 2: the list of moves",
    "next": "Built in b3port2: the storybook list of moves replaces the deck in Battle 3 (all Duo parity rows pass; R3 to R11, R17 to R23, R28 tested; hide-on-use tested). Waits on shipping.",
@@ -10997,15 +10997,20 @@
     {
      "d": "2026-12-01",
      "t": "Built by b3port2. Tom, 12-01 01:21: \"once an ability is executed, the ability frame needs to be immediately hidden so that the animation can play out and the frame is not displayed again until it's a playable character's turn\". The list already hides on any non-command state; a test now samples it through a whole move (check_taps, tools/b3port_test.py). Known red not from this card: stage 4 of b3_test.py fails on main too (name B3V is now the effects engine)."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as b3port2: the storybook list of moves in Battle 3: wooden frame, Basic badge, Vibe crests, coin prices, one gold ribbon, the pointer and the steps"
     }
    ],
-   "auto": true
+   "auto": true,
+   "done": "2026-12-01"
   },
   {
    "id": "c-b3port3",
    "tag": "b3port3",
    "lane": "claude",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle System",
    "title": "Battle screen in the game 3: cards, Combo bar, plates",
    "next": "Waits on the card Battle screen in the game 2: the list of moves. Then builds the party cards, the Combo bar and the monster plates. Starts by itself (Sonnet 5.5, effort medium).",
@@ -11014,7 +11019,7 @@
    ],
    "after": "nothing for Tom: c-b3port4",
    "created": "2026-11-30",
-   "changed": "2026-11-30",
+   "changed": "2026-12-01",
    "chat": {
     "url": "",
     "opening": "not started"
@@ -11036,9 +11041,12 @@
     {
      "d": "2026-12-01",
      "t": "Tom (12-01 01:21, said during b3port2): the moves frame hides at once when a move is used and shows again only on a family member's turn. b3port2 holds this with a test; keep it true when the cards and plates move."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Unblocked: Battle screen in the game 2: the list of moves is done."
     }
    ],
-   "waiting_on": "claude",
    "auto": true
   },
   {
@@ -13789,6 +13797,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukCuLdJ2TL6E3otEoSr",
+   "title": "Battle screen in the game 2: the list of moves",
+   "first": "2026-11-30T22:53:04-08:00",
+   "last": "2026-12-01T01:35:27-08:00",
+   "tags": [
+    "b3port2"
+   ],
+   "cards": [
+    "c-b3port2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFjtwitFsA26wRUP5b",
    "title": "Fix: Grace's guard holds her crossed arms",
    "first": "2026-11-30T20:33:30-08:00",
@@ -13826,16 +13846,6 @@
    "tags": [],
    "cards": [
     "c-gracestage"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCuLdJ2TL6E3otEoSr",
-   "title": "Battle screen in the game 2: the list of moves",
-   "first": "2026-11-30T22:53:04-08:00",
-   "last": "2026-11-30T22:53:04-08:00",
-   "tags": [],
-   "cards": [
-    "c-b3port2"
    ]
   },
   {
@@ -21711,8 +21721,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "213fccff009d6072fbaaa0cd60e9c65019ba029f",
- "synced_at": "2026-12-01T09:17:09+00:00",
+ "synced": "35fa2dcc321f26bc850ac48cca135e756dea5bb8",
+ "synced_at": "2026-12-01T09:36:19+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
