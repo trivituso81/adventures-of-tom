@@ -1,14 +1,38 @@
-# Cozy Rosie redesign (Tom 2026-12-01, card c-cozyrosie1)
+# Rose's moves: design rules and the approved Cozy Rosie plans (Tom 2026-12-01)
 
-Tom (10:16): "Lamby and Backup Lamby (never called tattered lamby) need to appear in every move. only one move should focus on a blanket fort." Rules in force: one action per clip, the game draws anything that leaves her hand, the six clip picture rules in CLAUDE.md, the length limits (Basic 4 s, Skill 1 5 s, Skill 2 7 s, Capstone 10 s). Effects are unchanged; names and words changed in build cozyrosie1.
+Status: Cozy Rosie names are in the game (build cozyrosie1). The animation plans and the new Capstone effect below are APPROVED by Tom but NOT built (he said "dont implement anything"). Card c-cozyrosie2 builds them when Tom says go.
 
-Hand chain for every Cozy move: Lamby (worn, well loved) in the NEAR hand, Backup Lamby (clean, brand new) in the FAR hand. One shared start picture: Rose holding both (not made yet; prop picture prompt `tools/art-library/prompts/hero-leftfacing-magenta-prop-v1.txt`).
+## Design rules Tom set in this review (apply to every move)
 
-| Move (id) | Name | Parts, in order | Second picture needed |
-|---|---|---|---|
-| pocket_pretzel_and_pat | Lamby Bop | 1 bop (at target, clip: bop once with Lamby); 2 home, raise Backup Lamby and squeeze once (clip); engine: "Baa!" bubble and a heart that flies to the most hurt ally, glow | no |
-| tattered_lamby_boomerang | Lamby Launch | 1 throw (home, clip, ends empty near hand); engine: Lamby flies and stays stuck on the monster. Next turn: 2 run and tackle to grab him back (at target, clip, the two hits, words "Give Lamby back!"); 3 hug both (home, clip, the shield glow) | Rose with only Backup Lamby (end of the throw) |
-| sofa_cushion_citadel | Fort Lamby | 1 set both lambs down and pat once (clip, ends empty-handed); engine: pillow fort around the family with both lambs on top as lookouts, shield glows | Rose empty-handed |
-| kingdom_of_ten_thousand_blankets | Lamby Group Hug | 1 squeeze both to her chest (clip); 2 hold them out toward the family (clip); engine: lambs grow huge and hug the chosen ally, hearts and glow. Next turn: engine warm wave across every monster | no |
+1. Names: short, cute, say what happens; not vague, not too literal, not long. Use the real word ("Nerds", "Chocolate", "Ice Cream", "Lamby").
+2. Length is a target, not just a limit: Basic 4 s, Skill 1 5 s, Skill 2 7 s, Capstone 10 s. A move that spans two turns gets the length per turn.
+3. Capstones are full-screen experiences: dim the battle, take over the screen, music, flashes, then return.
+4. The video stays simple: the body and the held props only, one action per clip. Everything else is drawn by the game (flights, glows, hearts, pillows, waves, tags). A bubble or anything added to the video is risk.
+5. Every move has a spoken line, and the clip shows the mouth moving (the voice is a game clip).
+6. Things drawn by the game must look right on every monster: nothing stuck to a monster's body (heads move inside their videos); use the ground line or the screen instead.
+7. Don't overlap vibes: no food in Cozy Rosie (Candy Crusher has it); no repeat of another kit's Capstone.
+8. Never say "tattered Lamby". Lamby (worn) is in the near hand, Backup Lamby (brand new) in the far hand, in every Cozy move. One shared start picture of Rose holding both.
+9. Wait for Tom's explicit "go" before building anything; a name pick is not approval of a set.
+10. Open (decide before the first paid clip): Tom's one-held-prop rule (11-25) versus two lambs. Recommendation: one paid test clip of Lamby Bop first.
 
-The main body clip's prompt of each move is in `data/guide-prompts.json` (rev 1). The other clips are written when the Build tab's Plan step exists (cards c-partsflow1 to 5).
+## Lamby Bop (Basic, about 2.5 s). Line: "Lamby bop!"
+| # | Part | Clip/game | s | What you see |
+|---|---|---|---|---|
+| 1 | dash to monster | game | 0.4 | runs over holding both lambs |
+| 2 | bop | clip | 1.2 | says "Lamby bop!", bops with Lamby (near hand) while raising Backup Lamby (far hand); hit freeze |
+| 3 | glow | game | 0.3 | Lamby glows on the hit, the glow streaks to Backup Lamby |
+| 4 | heart | game | 0.4 | a heart flies from Backup Lamby to the most hurt family member, who glows (tiny heal) |
+| 5 | dash home | game | 0.4 | runs back |
+
+## Lamby Launch (Skill 1, two turns). Lines: "Get 'em Lamby!", "Give him back!"
+This turn (about 3.2 s): hammer throw clip 2.5 s (Lamby held by one leg in the near hand, swung above her head twice, released; Backup Lamby at her side; near hand ends empty); game flight 0.4 s, bonk (light hit); game drop 0.3 s, he flops on the ground at the monster's feet; tag LAMBY DROPPED.
+Next turn, before she picks (about 2.2 s): dash 0.4; tackle clip 1.2 (2 hits; the ground Lamby disappears as her hands reach it); shield glow 0.3; dash home 0.4.
+Tag: name "Lamby Dropped", short LAMBY DROPPED, details: "Rose threw Lamby at this monster and he's sitting at its feet. At the start of Rose's next turn she runs over and tackles it to get him back: 2 more hits, plus a small shield for Rose."
+Pictures: start (both lambs), and Rose holding only Backup Lamby. The flying Lamby is cut free from the throw video.
+
+## Fort Lamby (Skill 2, about 7 s). Line: "Let's build a pillow fort, Lambys!"
+Hush 0.4 (dim, hum); call clip 2.4 (both lambs raised high, the line); glow 0.6; pillow rain 1.8 (glow bursts into lamb-shaped pillows that land one by one around each family member); fort rises 0.8 (wall around the family, two giant lamb pillows on top as lookouts); shields 0.6; settle 0.5 (fort sinks, FORT tag on each). Pictures: lamb pillow, giant lamb lookout pillow (paid, price shown first).
+
+## Lamby Group Hug (Capstone, 10 s, full screen). Line: "Group hug, Lambys!"
+Lights down 0.6 (warm dusk, heartbeat); squeeze clip 2.4; charge 0.8 (gold pulses, sparkles); lift off 1.0 (two lamb spirits, cut free from the clip, fly toward the viewer and grow); the big hug 2.0 (hoof in hoof, arms wide, filling the screen, light rays, swell, flash); hearts 1.4 (hearts stream to every family member at once, heals and shields, debuffs puff away); home 1.2 (lambs shrink back into her arms); lights up 0.6 (HUG tag). Next turn: a golden warmth ring rolls across every monster (the hit).
+NEW EFFECT (option B "Big Squeeze", approved): every family member heals 30%, debuffs cleared, a shield of 20% of their HP; the warm wave on every monster at the start of her next turn. Chosen because the shields feed Mint-Condition Backup and Emergency Stuffy Swap, and A (revive) repeats Deedee's To the Moon & Back. Numbers to be confirmed with node tools/b3-sim.js.

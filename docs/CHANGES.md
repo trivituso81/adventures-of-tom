@@ -97,6 +97,10 @@ Card c-rosehold1. Tom (12-01 01:05): "Looks like Rose also has this issue. Can y
 
 The wan-gen Action made them (wanbulk, tools/art-library/wangen.py --bulk), measured them (height, feet, flat background, edges, last picture against first) and had a vision model check the motion and the person (tools/art-library/wanqa.py), then baked each with the settings stored on its job and wired it (tools/art-library/wanbake.py): rose-dtm-guilty, stage-rose-sugarburst, stage-rose-scoop. Nobody has watched them yet; the card asks Tom to.
 
+## board-cozyplan (2026-12-01): Rose's approved Cozy Rosie plans saved; nothing built
+
+Tom approved the four Cozy Rosie animation plans and a new Capstone effect (heal 30%, clear, 20% shield for everyone, then the warm wave) but said not to build them. Saved in `claude/cozy-rosie-plan.md` with the design rules from the review; card c-cozyrosie2 builds them on his go. Board and docs only, so the full game test was skipped (Battle Guide rule).
+
 ## cozyrosie1 (2026-12-01): Rose's Cozy Rosie moves are Lamby Bop, Lamby Launch, Fort Lamby and Lamby Group Hug
 
 Tom (10:16): Lamby and Backup Lamby in every move, never "tattered", one fort move only, more creative; (10:17) no snacks (Candy Crusher has them); (10:18) Lamby Bop. Names and words only, every rule the same: Pocket Pretzel & Pat is Lamby Bop, Tattered Lamby Boomerang is Lamby Launch, Sofa-Cushion Citadel is Fort Lamby, Kingdom of Ten-Thousand Blankets is Lamby Group Hug; the status Blanket Castle is Lamby Hug. Main clip prompts in `data/guide-prompts.json` (rev 1; Lamby in the near hand, Backup Lamby in the far hand), parts plan in `claude/cozy-rosie-plan.md`. The manifest crosswalk now maps the four by id.
