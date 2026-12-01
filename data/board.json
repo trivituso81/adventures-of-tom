@@ -15202,7 +15202,7 @@
    "id": "c-nerdstoss2",
    "tag": "nerdstoss2",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Nerds Toss: bake the Nerd and put the move in the real game",
@@ -15227,6 +15227,10 @@
     {
      "d": "2026-12-01",
      "t": "Unblocked: Approve the Nerd candy picture (three Nerds in one picture) is done."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -15237,6 +15241,10 @@
     "model": "Claude Sonnet 5.5 (row B: the bake tool, the move file and the purge list are written, tests catch mistakes)",
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md, then cards c-nerdstoss1 and t-nerdstoss1-art in data/board.json and the nerdstoss1 entry of docs/CHANGES.md. Your first push is the commit \"board: start c-nerdstoss2\". Tom approved the one Art Library picture stage-rose-nerds, a row of three Nerds (look at the approved file in art/raw/props first; if it is not approved, stop and say so). 1. The art-bake Action cuts it into three pieces by itself (art_bake.bake_stage, bake_stage.py --part): check that data/stage/rose-nerdgrape.js, rose-nerdstrawberry.js and rose-nerdlemon.js and their script tags in index.html exist (if not, run python3 tools/art-library/art_bake.py for that entry), and look at each cut piece on its own. If a piece has holes or a ragged edge from the magenta cut, say so and stop. 2. Now every clip and picture of Nerds Toss (data/moves/move-the-floor-is-lava.json, the assembly) is baked, so the real game plays the parts: play it in a real Battle 3 fight with Rose (python3 tools/kit_test.py rose --only=the_floor_is_lava --speed2, look at the contact sheet, and a fight with a Toasty or Dazzled monster to see the gold pop). Check each join (the sparkle hides it), the Nerd's size and flight from Rose's far hand to the monster of each hit, the landing pop, knock-back and shake, the four lines, and the length (limit 5 s). If something is off, change ONE thing and say which. Do not change a rule, number or id. 3. Purge once it plays in a real fight: the old rose_lava body use in this move, the rose/cushion object and its steps, the THREE NERDS! words, the old line floor_is_lava in data/lines.js if nothing plays it (python3 tools/clip-audit/unused_voice.py must show 0), the draft plan for this move in data/guide-plans.json (replace with the approved plan in the move file); after the purge the failing lines of python3 -I tools/movebench/spec_test.py about move:the_floor_is_lava (budget, hit stop, stage steps) should be gone, check; then grep for every old name and confirm zero leftovers. 4. Run python3 -I tools/movebench/assembly_test.py, python3 tools/smoke.py, node tools/b3-sim.js check, ship with python3 tools/ship.py nerdstoss2. End with one Tom card (id t-nerdstoss2-play, ask play, with a jump to a fight with Rose; put its id in this card's `after`): play Nerds Toss and say whether it feels bigger and funnier than before. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukEToY4Ky9JWnh6Lgve",
+    "opening": "unknown"
    }
   },
   {
@@ -15435,6 +15443,21 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukEToY4Ky9JWnh6Lgve",
+   "title": "Nerds Toss: built from Tom's two videos",
+   "first": "2026-12-01T13:07:50-08:00",
+   "last": "2026-12-01T14:50:33-08:00",
+   "tags": [
+    "nerdstoss1",
+    "nerdstoss1b",
+    "nerdstoss1c"
+   ],
+   "cards": [
+    "c-nerdstoss1",
+    "c-nerdstoss2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
    "title": "Build Chocolate Sharesies and Ice Cream Fling",
    "first": "2026-12-01T14:47:20-08:00",
@@ -15460,20 +15483,6 @@
     "c-partsflow3",
     "b-board-partsflow3card",
     "c-partsflow4"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEToY4Ky9JWnh6Lgve",
-   "title": "Nerds Toss: built from Tom's two videos",
-   "first": "2026-12-01T13:07:50-08:00",
-   "last": "2026-12-01T14:26:12-08:00",
-   "tags": [
-    "nerdstoss1",
-    "nerdstoss1b",
-    "nerdstoss1c"
-   ],
-   "cards": [
-    "c-nerdstoss1"
    ]
   },
   {
@@ -23572,8 +23581,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "8f487c94d67952d1d86ae0b32384e1864a5ecea4",
- "synced_at": "2026-12-01T22:48:03+00:00",
+ "synced": "90321d9cd4453f0e3a435a95cabc7d5b555d6358",
+ "synced_at": "2026-12-01T22:52:05+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
