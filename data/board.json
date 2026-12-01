@@ -15066,7 +15066,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Nerds Toss: built from Tom's two videos",
-   "next": "Builds Rose's Nerds Toss (Candy Crusher Skill 1, move key the_floor_is_lava) as a timeline of parts from Tom's two videos (nerds-take-out, nerds-fastball): take-out (Present), three tosses with the game flying one Nerd each (purple, pink, yellow), the take-out played backward to put the box away. One Art Library entry for the Nerd candy pebble, four voice lines, purge of the old lava pieces. Then Tom approves the Nerd picture (card t-nerdstoss1-art) and a follow-up Claude card bakes and wires it.",
+   "next": "Built by nerdstoss1: Rose's Nerds Toss is now five parts made from Tom's two videos (Present, three Tosses, Put away = the take-out played backward) with the game flying one purple, pink and yellow Nerd to the monster of each hit, a gold pop on Toasty and Dazzled, and four spoken lines. It plays in the Move Workbench now and in a real fight once the Nerd picture is approved and baked (card t-nerdstoss1-art, then c-nerdstoss2).",
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01",
@@ -15091,8 +15091,77 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "nerdstoss1: assembly written (5 parts, 4.7 s, limit 5 s), two clips baked (rose_nerds_take, rose_nerds_toss, new bake_clip --stand), engine got tint, scale, say, if_target_has and stage.anchors, one Art Library entry stage-rose-nerd (not generated), four Rose lines. Old rose_lava, rose/cushion and THREE NERDS! are kept until the Nerd is baked and the move plays in a real fight (card c-nerdstoss2)."
+    }
+   ],
+   "after": "t-nerdstoss1-art"
+  },
+  {
+   "id": "t-nerdstoss1-art",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "pictures",
+   "title": "Approve the Nerd candy picture for Nerds Toss",
+   "next": "Open ADMIN > ART LIBRARY > Props > Battle stage, find the entry stage-rose-nerd (or tap Open the Nerd picture on this card), press Generate, then Approve or Reject. You should see one pale grey-white candy pebble on flat magenta, no hand, no text; the game paints it purple, pink and yellow. Reject with a note if it looks like a whole box or a coloured candy. Approving it moves Claude card c-nerdstoss2 (bake it and put Nerds Toss in the real game) to Up next, where you copy its prompt.",
+   "blocks": [
+    "c-nerdstoss2"
+   ],
+   "done_when": {
+    "art_approved": [
+     "stage-rose-nerd"
+    ]
+   },
+   "links": [
+    {
+     "to": "art",
+     "ids": [
+      "stage-rose-nerd"
+     ],
+     "label": "Open the Nerd picture"
+    }
+   ],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Made by nerdstoss1: the Nerd picture is the one thing Nerds Toss still waits on."
     }
    ]
+  },
+  {
+   "id": "c-nerdstoss2",
+   "tag": "nerdstoss2",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Nerds Toss: bake the Nerd and put the move in the real game",
+   "next": "Waits on your approval of the Nerd candy picture (card t-nerdstoss1-art). Then it bakes the Nerd, checks Nerds Toss in a real fight (including a Toasty or Dazzled monster), removes the old lava pieces and hands you a play card.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Made by nerdstoss1."
+    }
+   ],
+   "prompt": {
+    "what": "Bakes the approved Nerd picture, plays Nerds Toss in a real fight, and purges the old lava pieces.",
+    "before": [
+     "In ADMIN > ART LIBRARY > Props > Battle stage, Generate and Approve stage-rose-nerd (card t-nerdstoss1-art). Approving it moves this card to Up next; nothing else to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the bake tool, the move file and the purge list are written, tests catch mistakes)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md, then cards c-nerdstoss1 and t-nerdstoss1-art in data/board.json and the nerdstoss1 entry of docs/CHANGES.md. Your first push is the commit \"board: start c-nerdstoss2\". Tom approved the Art Library picture stage-rose-nerd (look at the approved file in art/raw/props first; if it is not approved, stop and say so). 1. Bake it: python3 tools/clip-bake/bake_stage.py for rose/nerd into data/stage/rose-nerd.js (the move file sets its size, h 0.16), add its script tag to index.html, and look at the baked picture on its own and tinted purple, pink and yellow. 2. Now every clip and picture of Nerds Toss (data/moves/move-the-floor-is-lava.json, the assembly) is baked, so the real game plays the parts: play it in a real Battle 3 fight with Rose (python3 tools/kit_test.py rose --only=the_floor_is_lava --speed2, look at the contact sheet, and a fight with a Toasty or Dazzled monster to see the gold pop). Check each join (the sparkle hides it), the Nerd's size and flight from Rose's far hand to the monster of each hit, the landing pop, knock-back and shake, the four lines, and the length (limit 5 s). If something is off, change ONE thing and say which. Do not change a rule, number or id. 3. Purge once it plays in a real fight: the old rose_lava body use in this move, the rose/cushion object and its steps, the THREE NERDS! words, the old line floor_is_lava in data/lines.js if nothing plays it (python3 tools/clip-audit/unused_voice.py must show 0), the draft plan for this move in data/guide-plans.json (replace with the approved plan in the move file), then grep for every old name and confirm zero leftovers. 4. Run python3 -I tools/movebench/assembly_test.py, python3 tools/smoke.py, node tools/b3-sim.js check, ship with python3 tools/ship.py nerdstoss2. End with one Tom card (id t-nerdstoss2-play, ask play, with a jump to a fight with Rose; put its id in this card's `after`): play Nerds Toss and say whether it feels bigger and funnier than before. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [

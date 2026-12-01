@@ -7,7 +7,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB=os.path.join(ROOT,'data','stage2','vfx-library-v11.json')
 EXTRA_FX=['vfx_red_stud_led_ping']
 MOTIONS=['strike','cast','throw','give']
-STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','cutin']   # movefile1: freeze (a hold on one hit) and cutin (the close-up banner)
+STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','cutin','say']   # movefile1; nerdstoss1: say (the mover speaks one of their lines): freeze (a hold on one hit) and cutin (the close-up banner)
 ON_WORDS=['auto','target','each_target','self','each_ally','field']
 APPROACH=['auto','stay','run']
 SECTIONS=['start','body','timing','stage','effects','answer','note','assembly']
@@ -111,7 +111,9 @@ def check_effects(lst,path,C,E,W):
 def check_stage(st,path,C,E,W):
     if not isinstance(st,dict): E.append(path+': must be an object'); return
     for k in st:
-        if k not in ('steps','lasting','setpiece','objects'): E.append('%s: unknown field %s'%(path,k))
+        if k not in ('steps','lasting','setpiece','objects','anchors'): E.append('%s: unknown field %s'%(path,k))
+    an=st.get('anchors')   # nerdstoss1: named points on the body, [rows left of the middle, rows above the feet], that a step can name in `on` or `from` like `hand`
+    if an is not None and not(isinstance(an,dict) and len(an)<=8 and all(isinstance(k,str) and re.match(r'^[a-z][a-z_]*$',k) and isinstance(v,list) and len(v)==2 and all(isnum(x) and -20<=x<=120 for x in v) for k,v in an.items())): E.append(path+'.anchors: up to 8 names, each [rows left of the middle, rows above the feet]')
     objs=st.get('objects') or {}
     if not isinstance(objs,dict): E.append(path+'.objects: must be an object'); objs={}
     refs=[]
@@ -121,12 +123,18 @@ def check_stage(st,path,C,E,W):
         for i,s in enumerate(lst):
             q='%s[%d]'%(p,i)
             if not isinstance(s,dict): E.append(q+': must be an object'); continue
-            if s.get('do') not in STAGE_DO: E.append('%s.do: %r is not one of the 17 actions'%(q,s.get('do')))
+            if s.get('do') not in STAGE_DO: E.append('%s.do: %r is not one of the 18 actions'%(q,s.get('do')))
             if 'at' in s and not at_ok(s['at']): E.append(q+'.at: seconds, a mark name, {pic}, {mark, plus} or {step, plus}')
             for k,(lo,hi) in STEP_RANGE.items():
                 if k in s and isnum(s[k]): _rng(s[k],lo,hi,q+'.'+k,E)
             if 'for_hit' in s and not(isint(s['for_hit']) and 1<=s['for_hit']<=12): E.append(q+'.for_hit: a whole number from 1 to 12 (the hit this step is aimed at)')
+            # nerdstoss1: a step may be drawn in a colour (tint), at a share of its object's size (scale), and run only on a monster that has, or has not, one of some statuses
+            if 'tint' in s and not(isinstance(s['tint'],str) and re.match(r'^#[0-9a-fA-F]{6}$',s['tint'])): E.append(q+'.tint: a colour like #9b5de5')
+            if 'scale' in s and not(isnum(s['scale']) and 0.1<=s['scale']<=4): E.append(q+'.scale: a number from 0.1 to 4 (the share of the object size)')
+            for kk in ('if_target_has','unless_target_has'):
+                if kk in s and not(isinstance(s[kk],list) and s[kk] and all(isinstance(x,str) and x for x in s[kk])): E.append('%s.%s: a list of status ids'%(q,kk))
             if s.get('do')=='cutin' and not s.get('asset'): E.append(q+'.asset: a cut-in needs the object that is its close-up picture')
+            if s.get('do')=='say' and not(isinstance(s.get('kind'),str) and s['kind']): E.append(q+'.kind: a say step names the line kind (a key of the mover in data/lines.js)')
             if s.get('do')=='sfx' and s.get('sfx') not in C['sounds']: E.append('%s.sfx: no sound named %r'%(q,s.get('sfx')))
             if s.get('asset'): refs.append((q,s['asset']))
     steps(st.get('steps',[]),path+'.steps')
@@ -160,7 +168,7 @@ def check_stage(st,path,C,E,W):
             if not isinstance(th,dict): E.append(q+'.then: must be an object')
             else:
                 if th.get('beat') not in ('react','intercept'): E.append(q+'.then.beat: react or intercept')
-                if 'do' in th and th['do'] not in STAGE_DO: E.append('%s.then.do: %r is not one of the 17 actions'%(q,th['do']))
+                if 'do' in th and th['do'] not in STAGE_DO: E.append('%s.then.do: %r is not one of the 18 actions'%(q,th['do']))
                 for k,(lo,hi) in STEP_RANGE.items():
                     if k in th and isnum(th[k]): _rng(th[k],lo,hi,q+'.then.'+k,E)
                 if th.get('asset'): refs.append((q+'.then',th['asset']))

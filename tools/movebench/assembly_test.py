@@ -39,6 +39,23 @@ with sync_playwright() as pw:
     check("Don't Tell Mom: six things fly, six freezes, no cut-in, a flash", len(steps_of(b, 'fly')) == 6 and len(steps_of(b, 'freeze')) == 6 and len(steps_of(b, 'cutin')) == 0 and len(steps_of(b, 'flash')) == 1, [s['do'] for s in b['stage']])
     check("Don't Tell Mom: the smile comes after the last hit", b['run']['marks']['guilty.smile'] > hb[-1], hb)
     check("Don't Tell Mom: the last freeze is the longest", b['hold'][-1]['dur'] > max(h['dur'] for h in b['hold'][:-1]), b['hold'])
+    # nerdstoss1: Nerds Toss, built from Tom's two videos (take-out, fastball): present, three tosses, the take-out played backward
+    NT = 'move:the_floor_is_lava'; c = pg.evaluate('(id)=>B3BENCH.golden(id)', NT); hc = [x['t'] for x in c['beats']]; mc = c['run']['marks']
+    check('Nerds Toss plays', c.get('finished') and not c.get('faults'), c)
+    check('Nerds Toss: three hits, in order, each after its own toss', len(hc) == 3 and hc[0] < hc[1] < hc[2] and mc['toss1.release'] < hc[0] and mc['toss2.release'] < hc[1] and mc['toss3.release'] < hc[2], (hc, mc))
+    check('Nerds Toss: five parts in order (present, three tosses, put away)', mc['present.box'] < mc['present.line'] < mc['toss1.release'] < mc['toss2.release'] < mc['toss3.release'] < mc['putaway.gone'], mc)
+    fl = [s for s in c['stage'] if s['do'] == 'fly']
+    check('Nerds Toss: three Nerds fly, one at each release', [s['id'] for s in fl] == ['nerd1', 'nerd2', 'nerd3'] and all(abs(fl[i]['t'] - mc['toss%d.release' % (i + 1)]) < .1 for i in range(3)), (fl, mc))
+    check('Nerds Toss: a freeze and a knock at each landing, the third with a shake', len(steps_of(c, 'freeze')) == 3 and len(steps_of(c, 'foe')) == 3 and len(steps_of(c, 'shake')) >= 1 and min(steps_of(c, 'shake')) > steps_of(c, 'freeze')[2] - .05, c['stage'])
+    check('Nerds Toss: the four lines are said (Have some Nerds, then one per toss, each after its landing)', len(steps_of(c, 'say')) == 4 and steps_of(c, 'say')[1] >= steps_of(c, 'freeze')[0] and steps_of(c, 'say')[3] >= steps_of(c, 'freeze')[2], steps_of(c, 'say'))
+    check('Nerds Toss: 4 to 5 s long (the first skill target and limit is 5 s, Tom 2026-12-01)', 4 <= c['len'] <= 5, c['len'])
+    sp = json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-the-floor-is-lava.json')))['live']['assembly']['stage']['steps']
+    tint = {s['id']: s['tint'] for s in sp if s.get('do') == 'fly'}
+    check('Nerds Toss: the Nerds are purple, pink and yellow', len(set(tint.values())) == 3 and tint['nerd1'] == '#a56bff' and tint['nerd2'] == '#ff6fae' and tint['nerd3'] == '#ffd23f', tint)
+    bon = [s for s in sp if s.get('do') == 'pop' and s.get('if_target_has')]; nor = [s for s in sp if s.get('do') == 'pop' and s.get('unless_target_has')]
+    check('Nerds Toss: a Toasty or Dazzled monster gets a bigger gold pop (and a louder crackle) than a plain one', len(bon) == 3 and len(nor) == 3 and all(b['tint'] == '#ffc933' and b['scale'] > n['scale'] and b['if_target_has'] == ['toasty', 'dazzled'] for b, n in zip(bon, nor)), (bon, nor))
+    pl = pg.evaluate("()=>{const R=msStageRow('move:the_floor_is_lava'); return {parts:!!(R&&R.parts), plain:!!msLive('move:the_floor_is_lava').body}}")
+    check('Nerds Toss: the Nerd picture is not made yet, so the real game plays the move it was until it is baked', not pl['parts'] and pl['plain'], pl)
     check("Don't Tell Mom: 6 to 10 s long (the Capstone limit is 10 s, Tom 2026-12-01; a limit, not a target)", 6 <= b['len'] <= 10, b['len'])
     # ownclips2: highlighting the move asks for every part's clip ahead of the press (a cold phone waited about a second after it)
     wm = pg.evaluate("()=>{B3C.need.clear(); const got=b3gWarmMove('move:lamb_tuck_ankle_tackle'); return {got, asked:[...B3C.need.keys()].filter(k=>k.indexOf('rose_jol')===0).sort()};}")

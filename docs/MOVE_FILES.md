@@ -27,6 +27,9 @@ Tom (2026-11-30): "A move is a timeline of parts, not one video." This is the fo
 | Sprite movement | `timing.approach: "run"` with `approachSec` and `returnSec`: the member crosses to the monster before the first part that is `at: target`, and back after the last. Parts `at: home` never move her |
 | Screen effects, cut-in | stage steps `dim`, `flash`, `shake`, `words`, and `cutin` (a banded still of the character with words, `asset`, `text`, `dur`, `color`) |
 | Prop movement | stage step `fly` from `hand` (or `prev_target`: where the last hit landed) to `target`, with `for_hit` naming which hit it belongs to, so a thing that ricochets lands on the monster of THAT hit |
+| Flavour and size (nerdstoss1) | a `pop` or `fly` step may carry `tint` (a colour like `#a56bff`: the picture's own light and dark are kept and its colour is replaced, so one grey Nerd is a purple, pink and yellow one) and `scale` (a share of the object's size); `if_target_has` / `unless_target_has` (status ids) run a step only when the monster of its `for_hit` has one of them, or none (Nerds Toss: a bigger gold pop on a Toasty or Dazzled monster) |
+| Speech (nerdstoss1) | stage step `say` with `kind`: the mover says that line of `data/lines.js` (baked clip if its text is the same, else speech synthesis) |
+| Points on the body (nerdstoss1) | `stage.anchors`: up to 8 names, each `[rows left of the middle, rows above the feet]` like `body.hand`; a step names one in `on` (the box in Rose's hands, the pocket) |
 | Effects | stage steps `pop` (a still picture), `sfx`, `words`, `foe`, `glow`, the library effects of the move's `effects` section |
 | Hit and freeze markers | `timing.hits`: the moment of each hit (seconds, a part's mark such as `whack.hit` and `whack.hit#2` for the second play, or `{step, plus}`); step `freeze` (`ms`, `for_hit`) holds the picture for that long at 24 frames a second |
 

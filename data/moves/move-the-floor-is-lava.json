@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:the_floor_is_lava",
- "rev": 8,
+ "rev": 9,
  "live": {
   "body": {
    "clip": "rose_lava",
@@ -107,6 +107,681 @@
   "start": {
    "picture": "standard",
    "held": "a small box of Nerds candy"
+  },
+  "assembly": {
+   "assembling": true,
+   "budget": 5.0,
+   "parts": [
+    {
+     "id": "present",
+     "clip": "rose_nerds_take",
+     "at": "home",
+     "budget": 1.21,
+     "cut": {
+      "n": 45,
+      "lo": 0,
+      "hi": 44,
+      "hit": null,
+      "parts": [
+       {
+        "from": 0,
+        "to": 17,
+        "speed": 4,
+        "hold": 0
+       },
+       {
+        "from": 18,
+        "to": 32,
+        "speed": 2.2,
+        "hold": 0
+       },
+       {
+        "from": 33,
+        "to": 44,
+        "speed": 2,
+        "hold": 0
+       }
+      ]
+     },
+     "marks": {
+      "box": {
+       "f": 0.333
+      },
+      "line": {
+       "f": 0.667
+      }
+     },
+     "action": "Rose takes the oversized Nerds box from her hoodie pocket and holds it out toward the monsters, mouth moving",
+     "first": "hero"
+    },
+    {
+     "id": "toss1",
+     "clip": "rose_nerds_toss",
+     "at": "home",
+     "budget": 0.87,
+     "cut": {
+      "n": 25,
+      "lo": 0,
+      "hi": 24,
+      "hit": null,
+      "parts": [
+       {
+        "from": 0,
+        "to": 8,
+        "speed": 4,
+        "hold": 0
+       },
+       {
+        "from": 9,
+        "to": 17,
+        "speed": 2,
+        "hold": 0
+       },
+       {
+        "from": 18,
+        "to": 24,
+        "speed": 1.2,
+        "hold": 0
+       }
+      ]
+     },
+     "marks": {
+      "release": {
+       "f": 0.923
+      }
+     },
+     "action": "Her far hand plucks one Nerd from the box and flicks it; the part ends as the Nerd leaves the hand"
+    },
+    {
+     "id": "toss2",
+     "clip": "rose_nerds_toss",
+     "at": "home",
+     "budget": 0.74,
+     "cut": {
+      "n": 25,
+      "lo": 9,
+      "hi": 24,
+      "hit": null,
+      "parts": [
+       {
+        "from": 0,
+        "to": 8,
+        "speed": 4,
+        "hold": 0
+       },
+       {
+        "from": 9,
+        "to": 17,
+        "speed": 2,
+        "hold": 0
+       },
+       {
+        "from": 18,
+        "to": 24,
+        "speed": 1.2,
+        "hold": 0
+       }
+      ]
+     },
+     "marks": {
+      "start": {
+       "f": 0
+      },
+      "release": {
+       "f": 0.909
+      }
+     },
+     "action": "The same pluck and flick again for the second Nerd",
+     "reuse": "toss1"
+    },
+    {
+     "id": "toss3",
+     "clip": "rose_nerds_toss",
+     "at": "home",
+     "budget": 0.74,
+     "cut": {
+      "n": 25,
+      "lo": 9,
+      "hi": 24,
+      "hit": null,
+      "parts": [
+       {
+        "from": 0,
+        "to": 8,
+        "speed": 4,
+        "hold": 0
+       },
+       {
+        "from": 9,
+        "to": 17,
+        "speed": 2,
+        "hold": 0
+       },
+       {
+        "from": 18,
+        "to": 24,
+        "speed": 1.2,
+        "hold": 0
+       }
+      ]
+     },
+     "marks": {
+      "start": {
+       "f": 0
+      },
+      "release": {
+       "f": 0.909
+      }
+     },
+     "action": "The same pluck and flick again for the third Nerd",
+     "reuse": "toss1"
+    },
+    {
+     "id": "putaway",
+     "clip": "rose_nerds_take",
+     "at": "home",
+     "budget": 0.67,
+     "reverse": true,
+     "cut": {
+      "n": 45,
+      "lo": 0,
+      "hi": 31,
+      "hit": null,
+      "parts": [
+       {
+        "from": 0,
+        "to": 17,
+        "speed": 4,
+        "hold": 0
+       },
+       {
+        "from": 18,
+        "to": 32,
+        "speed": 3,
+        "hold": 0
+       },
+       {
+        "from": 33,
+        "to": 44,
+        "speed": 1,
+        "hold": 0
+       }
+      ]
+     },
+     "marks": {
+      "start": {
+       "f": 0
+      },
+      "gone": {
+       "f": 0.4
+      }
+     },
+     "action": "The take-out played backward: the box goes back into her pocket and she is standing again",
+     "reuse": "present"
+    }
+   ],
+   "plan": {
+    "approved": "2026-12-01T00:00:00-08:00",
+    "by": "tom",
+    "drafted": "2026-12-01",
+    "note": "Tom's approved plan of 12-01 (card c-nerdstoss1), made from his own two videos: take-out (Present) and fastball (the three tosses). His 'there is no take-out video' is now a video, so the Appear and Vanish sparkles stay and the take-out played backward puts the box away.",
+    "engine": [
+     "A small candy sparkle where the box comes out of the pocket and where it goes back in (the sugar burst, small).",
+     "ONE Nerd per toss, drawn several times real size: purple, pink, yellow; it flies from the far hand to the monster of that hit.",
+     "On landing: a freeze, a crackle, a candy pop tinted to the Nerd and a small knock-back; the third is a little bigger with a shake.",
+     "On a Toasty or Dazzled monster the pop is bigger and gold with a louder crackle (the 25 percent bonus made visible).",
+     "Rose says the four lines: Have some Nerds!, Grape!, Strawberry!, Lemon!"
+    ]
+   },
+   "timing": {
+    "approach": "stay",
+    "hits": [
+     {
+      "step": "nerd1",
+      "plus": 0.42
+     },
+     {
+      "step": "nerd2",
+      "plus": 0.42
+     },
+     {
+      "step": "nerd3",
+      "plus": 0.42
+     }
+    ]
+   },
+   "stage": {
+    "steps": [
+     {
+      "at": "present.box",
+      "do": "pop",
+      "asset": "rose/sugarburst",
+      "on": "pocket",
+      "scale": 0.5,
+      "tint": "#ffe9a8",
+      "hold": 0.3
+     },
+     {
+      "at": "present.box",
+      "do": "sfx",
+      "sfx": "pickup"
+     },
+     {
+      "at": "present.line",
+      "do": "say",
+      "kind": "nerds_have"
+     },
+     {
+      "id": "nerd1",
+      "at": "toss1.release",
+      "do": "fly",
+      "asset": "rose/nerd",
+      "from": "hand",
+      "to": "target",
+      "for_hit": 1,
+      "dur": 0.42,
+      "arc": 36,
+      "spin": 2,
+      "tint": "#a56bff"
+     },
+     {
+      "at": "toss1.release",
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": {
+       "step": "nerd1",
+       "plus": 0.42
+      },
+      "do": "freeze",
+      "ms": 70,
+      "for_hit": 1
+     },
+     {
+      "at": {
+       "step": "nerd1",
+       "plus": 0.42
+      },
+      "do": "sfx",
+      "sfx": "stun",
+      "for_hit": 1
+     },
+     {
+      "at": {
+       "step": "nerd1",
+       "plus": 0.42
+      },
+      "do": "pop",
+      "asset": "rose/sugarburst",
+      "on": "target",
+      "scale": 1.0,
+      "tint": "#b98cff",
+      "hold": 0.45,
+      "for_hit": 1,
+      "unless_target_has": [
+       "toasty",
+       "dazzled"
+      ]
+     },
+     {
+      "at": {
+       "step": "nerd1",
+       "plus": 0.42
+      },
+      "do": "pop",
+      "asset": "rose/sugarburst",
+      "on": "target",
+      "scale": 1.7,
+      "tint": "#ffc933",
+      "hold": 0.6,
+      "for_hit": 1,
+      "if_target_has": [
+       "toasty",
+       "dazzled"
+      ]
+     },
+     {
+      "at": {
+       "step": "nerd1",
+       "plus": 0.42
+      },
+      "do": "sfx",
+      "sfx": "ding",
+      "for_hit": 1,
+      "if_target_has": [
+       "toasty",
+       "dazzled"
+      ]
+     },
+     {
+      "at": {
+       "step": "nerd1",
+       "plus": 0.42
+      },
+      "do": "foe",
+      "react": "knock",
+      "px": 8,
+      "for_hit": 1
+     },
+     {
+      "at": {
+       "step": "nerd1",
+       "plus": 0.42
+      },
+      "do": "say",
+      "kind": "nerds_grape"
+     },
+     {
+      "at": "toss2.start",
+      "do": "pop",
+      "asset": "rose/sugarburst",
+      "on": "refill",
+      "scale": 0.5,
+      "tint": "#ffe9a8",
+      "hold": 0.3
+     },
+     {
+      "id": "nerd2",
+      "at": "toss2.release",
+      "do": "fly",
+      "asset": "rose/nerd",
+      "from": "hand",
+      "to": "target",
+      "for_hit": 2,
+      "dur": 0.42,
+      "arc": 36,
+      "spin": 2,
+      "tint": "#ff6fae"
+     },
+     {
+      "at": "toss2.release",
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": {
+       "step": "nerd2",
+       "plus": 0.42
+      },
+      "do": "freeze",
+      "ms": 70,
+      "for_hit": 2
+     },
+     {
+      "at": {
+       "step": "nerd2",
+       "plus": 0.42
+      },
+      "do": "sfx",
+      "sfx": "stun",
+      "for_hit": 2
+     },
+     {
+      "at": {
+       "step": "nerd2",
+       "plus": 0.42
+      },
+      "do": "pop",
+      "asset": "rose/sugarburst",
+      "on": "target",
+      "scale": 1.0,
+      "tint": "#ff93c2",
+      "hold": 0.45,
+      "for_hit": 2,
+      "unless_target_has": [
+       "toasty",
+       "dazzled"
+      ]
+     },
+     {
+      "at": {
+       "step": "nerd2",
+       "plus": 0.42
+      },
+      "do": "pop",
+      "asset": "rose/sugarburst",
+      "on": "target",
+      "scale": 1.7,
+      "tint": "#ffc933",
+      "hold": 0.6,
+      "for_hit": 2,
+      "if_target_has": [
+       "toasty",
+       "dazzled"
+      ]
+     },
+     {
+      "at": {
+       "step": "nerd2",
+       "plus": 0.42
+      },
+      "do": "sfx",
+      "sfx": "ding",
+      "for_hit": 2,
+      "if_target_has": [
+       "toasty",
+       "dazzled"
+      ]
+     },
+     {
+      "at": {
+       "step": "nerd2",
+       "plus": 0.42
+      },
+      "do": "foe",
+      "react": "knock",
+      "px": 8,
+      "for_hit": 2
+     },
+     {
+      "at": {
+       "step": "nerd2",
+       "plus": 0.42
+      },
+      "do": "say",
+      "kind": "nerds_strawberry"
+     },
+     {
+      "at": "toss3.start",
+      "do": "pop",
+      "asset": "rose/sugarburst",
+      "on": "refill",
+      "scale": 0.5,
+      "tint": "#ffe9a8",
+      "hold": 0.3
+     },
+     {
+      "id": "nerd3",
+      "at": "toss3.release",
+      "do": "fly",
+      "asset": "rose/nerd",
+      "from": "hand",
+      "to": "target",
+      "for_hit": 3,
+      "dur": 0.42,
+      "arc": 36,
+      "spin": 2,
+      "tint": "#ffd23f"
+     },
+     {
+      "at": "toss3.release",
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": {
+       "step": "nerd3",
+       "plus": 0.42
+      },
+      "do": "freeze",
+      "ms": 90,
+      "for_hit": 3
+     },
+     {
+      "at": {
+       "step": "nerd3",
+       "plus": 0.42
+      },
+      "do": "sfx",
+      "sfx": "stun",
+      "for_hit": 3
+     },
+     {
+      "at": {
+       "step": "nerd3",
+       "plus": 0.42
+      },
+      "do": "pop",
+      "asset": "rose/sugarburst",
+      "on": "target",
+      "scale": 1.25,
+      "tint": "#ffe27a",
+      "hold": 0.45,
+      "for_hit": 3,
+      "unless_target_has": [
+       "toasty",
+       "dazzled"
+      ]
+     },
+     {
+      "at": {
+       "step": "nerd3",
+       "plus": 0.42
+      },
+      "do": "pop",
+      "asset": "rose/sugarburst",
+      "on": "target",
+      "scale": 2.12,
+      "tint": "#ffc933",
+      "hold": 0.6,
+      "for_hit": 3,
+      "if_target_has": [
+       "toasty",
+       "dazzled"
+      ]
+     },
+     {
+      "at": {
+       "step": "nerd3",
+       "plus": 0.42
+      },
+      "do": "sfx",
+      "sfx": "ding",
+      "for_hit": 3,
+      "if_target_has": [
+       "toasty",
+       "dazzled"
+      ]
+     },
+     {
+      "at": {
+       "step": "nerd3",
+       "plus": 0.42
+      },
+      "do": "foe",
+      "react": "knock",
+      "px": 12,
+      "for_hit": 3
+     },
+     {
+      "at": {
+       "step": "nerd3",
+       "plus": 0.42
+      },
+      "do": "shake",
+      "amp": 2,
+      "dur": 0.15,
+      "for_hit": 3,
+      "unless_target_has": [
+       "toasty",
+       "dazzled"
+      ]
+     },
+     {
+      "at": {
+       "step": "nerd3",
+       "plus": 0.42
+      },
+      "do": "shake",
+      "amp": 3,
+      "dur": 0.2,
+      "for_hit": 3,
+      "if_target_has": [
+       "toasty",
+       "dazzled"
+      ]
+     },
+     {
+      "at": {
+       "step": "nerd3",
+       "plus": 0.42
+      },
+      "do": "say",
+      "kind": "nerds_lemon"
+     },
+     {
+      "at": "putaway.start",
+      "do": "pop",
+      "asset": "rose/sugarburst",
+      "on": "box",
+      "scale": 0.55,
+      "tint": "#ffe9a8",
+      "hold": 0.3
+     },
+     {
+      "at": "putaway.gone",
+      "do": "pop",
+      "asset": "rose/sugarburst",
+      "on": "pocket",
+      "scale": 0.5,
+      "tint": "#ffe9a8",
+      "hold": 0.3
+     },
+     {
+      "at": "putaway.gone",
+      "do": "sfx",
+      "sfx": "pickup"
+     }
+    ],
+    "objects": {
+     "rose/sugarburst": {
+      "name": "Sugar crunch burst",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.42
+      },
+      "entry": "stage-rose-sugarburst",
+      "prompt": "tools/art-library/prompts/stage-rose-sugarburst-v1.txt"
+     },
+     "rose/nerd": {
+      "name": "Nerd candy",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.16
+      },
+      "entry": "stage-rose-nerd",
+      "prompt": "tools/art-library/prompts/stage-rose-nerd-v1.txt",
+      "words": "One Nerds candy pebble in pale grey-white, drawn several times its real size; the game tints it purple, pink or yellow."
+     }
+    },
+    "anchors": {
+     "pocket": [
+      10,
+      40
+     ],
+     "box": [
+      22,
+      54
+     ],
+     "refill": [
+      20,
+      57
+     ]
+    }
+   }
   }
  },
  "draft": null,
@@ -164,6 +839,12 @@
    "at": "2026-12-01T03:20:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
+  },
+  {
+   "rev": 9,
+   "at": "2026-12-01T21:30:00Z",
+   "by": "claude",
+   "what": "nerdstoss1: Nerds Toss as a timeline of parts from Tom's two videos (take-out, fastball): present, three tosses, take-out played backward; the game flies a purple, pink and yellow Nerd; Toasty and Dazzled show a bigger gold pop"
   }
  ]
 }

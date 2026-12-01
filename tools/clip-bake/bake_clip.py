@@ -43,7 +43,11 @@ picture). Frame numbers count the video's own frames from 0.
   --detach        F0:F1: (ownclips1) in video frames F0 to F1 anything that is not the person and touches the left or right edge of the picture
                   is painted out before the cut (a stray object a video model drifted in from the side).
   --k             atlas pixels per sprite row (4: the standing figure is fig-rows x 4 pixels tall)
-The first kept frame must be the standing pose: its outline sets the figure's height, feet line and middle.
+  --stand         VIDEO:F: (nerdstoss1) take the standing outline (height, feet line, middle) from video frame F of ANOTHER video of the same person
+                  made from the same start picture, instead of from this clip's first kept frame. For a clip whose first picture is not the
+                  standing pose (the toss starts holding the box out, so its own outline is wider and off to one side): the figure is then
+                  the same size and in the same place as in the video that starts standing.
+The first kept frame must be the standing pose: its outline sets the figure's height, feet line and middle (unless --stand names another).
 """
 import sys, os, io, json, argparse, subprocess, tempfile, glob
 from PIL import Image
@@ -172,7 +176,7 @@ def main():
     ap.add_argument('--fig-rows', type=float, required=True); ap.add_argument('--speed', type=float, default=1)
     ap.add_argument('--k', type=int, default=4); ap.add_argument('--fps', type=float, default=30)
     ap.add_argument('--stamp', default=''); ap.add_argument('--tag', default='clip0'); ap.add_argument('--quality', type=int, default=86); ap.add_argument('--sheet', default='')
-    ap.add_argument('--below', type=int, default=0); ap.add_argument('--ground', default=''); ap.add_argument('--erase', default=''); ap.add_argument('--detach', default='')
+    ap.add_argument('--below', type=int, default=0); ap.add_argument('--ground', default=''); ap.add_argument('--erase', default=''); ap.add_argument('--detach', default=''); ap.add_argument('--stand', default='')
     A = ap.parse_args()
     root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     tmp = tempfile.mkdtemp()
@@ -203,7 +207,14 @@ def main():
         return key(a)
     keyed = [prep(i) for i in picks]
     # The standing pose (first kept frame) sets height, feet line and middle.
-    ys, xs = np.where(keyed[0][..., 3] > 128)
+    ref = keyed[0]
+    if A.stand:                                  # --stand VIDEO:F: the standing outline comes from a frame of another video
+        sv, sf = A.stand.rsplit(':', 1)
+        rt = tempfile.mkdtemp()
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sv, '-vf', 'select=eq(n\\,%d)' % int(sf), '-frames:v', '1', f'{rt}/s.png'], check=True)
+        ref = key(np.asarray(Image.open(f'{rt}/s.png').convert('RGB')))
+        if ref.shape != keyed[0].shape: sys.exit('--stand: the two videos are not the same size')
+    ys, xs = np.where(ref[..., 3] > 128)
     top, feet, mid = ys.min(), ys.max() + 1, (xs.min() + xs.max() + 1) / 2
     px_per_row = (feet - top) / A.fig_rows
     u = np.zeros(keyed[0].shape[:2], bool)

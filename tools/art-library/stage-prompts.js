@@ -34,14 +34,18 @@ No people, no hands, no logos or badges, ${L ? `no other words. The lettering re
 // Every object of every spec file that has Tom's words: {key, entry, name, words, owner}. The draft is newer than the live part, so it wins.
 function collect(root) {
   const dir = path.join(root || ROOT, 'data', 'moves'), out = {};
+  let jobs = {}; try { jobs = JSON.parse(fs.readFileSync(path.join(root || ROOT, 'tools', 'art-library', 'wangen-jobs.json'), 'utf8')); } catch (e) {}   // nerdstoss1: a picture that already has a wan-gen job (the 15 made that way) gets no Library entry
   let files = []; try { files = fs.readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'index.json').sort(); } catch (e) { return []; }
   for (const f of files) {
     let d; try { d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch (e) { continue; }
     for (const part of [d.live, d.draft]) {
-      const objs = part && part.stage && part.stage.objects; if (!objs || typeof objs !== 'object') continue;
+      for (const objs of [part && part.stage && part.stage.objects, part && part.assembly && part.assembly.stage && part.assembly.stage.objects]) {   // nerdstoss1: a move made of parts keeps its objects in its assembly
+      if (!objs || typeof objs !== 'object') continue;
       for (const [key, o] of Object.entries(objs)) {
-        if (!o || typeof o !== 'object' || !KEY.test(key) || !clean(o.words) || !ENTRY.test(String(o.entry || ''))) continue;
-        out[o.entry] = { key, entry: o.entry, name: String(o.name || key.split('/')[1]), words: clean(o.words), owner: key.split('/')[0], kind: 'prop', bg: 'magenta', move: d.id };
+        if (!o || typeof o !== 'object' || !KEY.test(key) || !clean(o.words) || !ENTRY.test(String(o.entry || '')) || jobs[o.entry]) continue;
+        let text = ''; if (typeof o.prompt === 'string' && /^tools\/art-library\/prompts\/[a-z0-9-]+\.txt$/.test(o.prompt)) { try { text = fs.readFileSync(path.join(root || ROOT, o.prompt), 'utf8').trim(); } catch (e) {} }   // nerdstoss1: a hand-written prompt file named by the object wins over the fixed pattern, so a rerun never rewords it
+        out[o.entry] = { text, key, entry: o.entry, name: String(o.name || key.split('/')[1]), words: clean(o.words), owner: key.split('/')[0], kind: 'prop', bg: 'magenta', move: d.id };
+      }
       }
     }
   }
@@ -49,7 +53,7 @@ function collect(root) {
 }
 const entryOf = o => ({
   id: o.entry, tab: 'Props', group: 'Battle stage', title: `Battle stage object: ${o.name} (${o.owner}, ${String(o.move || '').replace(/^move:/, '').replace(/_/g, ' ')})`,
-  ar: '1:1', refs: [], prompt: prompt(o), stage: { key: o.key, kind: 'prop', bg: 'magenta', px: 384 },
+  ar: '1:1', refs: [], prompt: o.text ? o.text + '\n' : prompt(o), stage: { key: o.key, kind: 'prop', bg: 'magenta', px: 384 },
 });
 const entries = collect(ROOT).map(entryOf);
 

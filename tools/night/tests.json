@@ -1805,6 +1805,18 @@
    "cmd": "python3 -I tools/partsflow_purge_test.py",
    "group": "g3",
    "minutes": 1
+  },
+  {
+   "id": "guidegen_propfit_test",
+   "cmd": "python3 -I tools/guidegen/propfit_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
+   "id": "guidegen_defaults_test",
+   "cmd": "python3 -I tools/guidegen/defaults_test.py",
+   "group": "g1",
+   "minutes": 1
   }
  ]
 }

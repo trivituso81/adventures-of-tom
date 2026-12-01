@@ -122,7 +122,7 @@ function b3gPts(name,ctx) {
     case 'screen_right': return one(650,162);
     case 'top': return one(b3gHomeOf(src).cx,-50);
     case 'floor': return one(288,300);
-    default: return [];
+    default: { const A=ctx.R&&ctx.R.anchors&&ctx.R.anchors[name]; if(!A) return []; const h=b3gHomeOf(src),hd=A; return one(h.cx-hd[0]*h.sc*h.dir,h.base-hd[1]*h.sc); }   // nerdstoss1: a point on the body the move file names (stage.anchors: rows left of the middle, rows above the feet), like `hand`
   }
 }
 const b3gPt=(name,ctx)=>(b3gPts(name,ctx)[0]||{x:288,y:162});
@@ -165,8 +165,25 @@ function b3gDraw1(key,x,y,sz,ms,o) {
   if(o&&o.sq) gfx.scale(1,o.sq);
   gfx.globalAlpha=Math.max(0,Math.min(1,o&&o.alpha!=null?o.alpha:1));
   if(o&&o.blend==='add') gfx.globalCompositeOperation='lighter';
-  gfx.drawImage(A.atlas.img,R[0],R[1],R[2],R[3],-sz.w/2+R[4]*sx,-sz.h/2+R[5]*sy,R[2]*sx,R[3]*sy);
+  gfx.drawImage(o&&o.tint?b3gTinted(A,o.tint):A.atlas.img,R[0],R[1],R[2],R[3],-sz.w/2+R[4]*sx,-sz.h/2+R[5]*sy,R[2]*sx,R[3]*sy);
   gfx.restore(); return true;
+}
+
+// nerdstoss1: does the monster this step is aimed at carry one of the step's `if_target_has` statuses (or, for `unless_target_has`, none of them)?
+const b3gScaled=(sz,k)=>k>0&&k!==1?{w:sz.w*k,h:sz.h*k}:sz;   // nerdstoss1: a step may draw its picture at a share of the object's size (the small sparkle is the sugar burst at .5)
+function b3gTargetHas(ctx,a) {
+  const ids=a.if_target_has||a.unless_target_has,k=(ctx.tgts||[])[0],vu=k&&B3.view&&B3.view.u&&B3.view.u[k],st=(vu&&vu.st)||[];
+  const has=Array.isArray(ids)&&ids.some(id=>st.includes(id));
+  return a.if_target_has?has:!has;
+}
+// nerdstoss1: a picture of the stage object recoloured to `hex` (the picture's own light and dark are kept, its colour is replaced): one purple, pink or yellow Nerd from one grey Nerd, a sugar burst tinted per flavour. Cached per atlas and colour.
+const B3G_TINT={};
+function b3gTinted(A,hex) {
+  const k=A.fk+'|'+hex,c=B3G_TINT[k]; if(c&&c.src===A.atlas.img) return c.cv;
+  const img=A.atlas.img,cv=document.createElement('canvas'); cv.width=img.width; cv.height=img.height; const x=cv.getContext('2d');
+  x.drawImage(img,0,0); x.globalCompositeOperation='color'; x.fillStyle=hex; x.fillRect(0,0,cv.width,cv.height);
+  x.globalCompositeOperation='destination-in'; x.drawImage(img,0,0);
+  B3G_TINT[k]={src:img,cv}; return cv;
 }
 
 // ---------- stage actions ----------
@@ -175,10 +192,14 @@ function b3gDo(a,ctx0,t0) {
   let ctx=ctx0;
   // movefile1: `for_hit: n` (1 to 12) aims a step at the monster the n-th hit lands on (and `prev_target` at the one before it), so a ricochet visits each monster its hit visits.
   if(a.for_hit&&ctx0.hitTgts) { const k=a.for_hit-1,H=ctx0.hitTgts[k]; if(H&&H.length) ctx=Object.assign({},ctx0,{tgts:H,prevTgts:k>0?ctx0.hitTgts[k-1]:null}); }
+  // nerdstoss1: `if_target_has: [status ids]` / `unless_target_has: [...]` run a step only when the monster of its hit (`for_hit`) carries one of those statuses, or none of them (Nerds Toss: a bigger gold pop and a louder crackle on a Toasty or Dazzled monster). The status is read from the view as the move starts.
+  if((a.if_target_has||a.unless_target_has)&&!b3gTargetHas(ctx,a)) return;
   const R=ctx.R,now=B3P.t;
   const push=o=>{ B3G.ins.push(Object.assign({t0:t0==null?now:t0,key:null},o)); };
   switch(a.do) {
     case 'sfx': b3Sfx(a.sfx); break;
+    // nerdstoss1: the mover speaks one of their own lines (data/lines.js, kind `kind`), at this moment: a toss shouts its flavour as it lands. Plays the baked clip when there is one and speech synthesis until then.
+    case 'say': try { const u=b3Unit(B3.F,ctx.src); if(u&&a.kind&&typeof say==='function') say(u.id,a.kind); } catch(e) {} break;
     // movefile1: a freeze marker. The mover and the monsters of that moment are held on the picture they show for `ms` (the same hold a move's first hit has, engine/b3-vfx.js b3vHold), so each hit of a many-hit move can have its own.
     case 'freeze': try { if(typeof b3vHold==='function'&&ctx.head) b3vHold(Object.assign({},ctx.head,{tgts:ctx.tgts||ctx.head.tgts}),now,{hitStop:Math.max(1,Math.round((a.ms||70)/1000*24))}); } catch(e) {} break;
     // movefile1: a cut-in. A diagonal banner slides across the middle with a close-up picture of the mover (an object of the row) and the move's name; the mover's standing picture keeps breathing under it, so a join of two body clips can hide behind it.
@@ -199,7 +220,7 @@ function b3gDo(a,ctx0,t0) {
       for(const k of aim) if(B3P.fa[k]) B3P.fa[k].stage={t0:now,dur:a.react==='squash'?.5:.55,kind:a.react||'knock',px:a.px||14}; break; }
     case 'pop': {
       const pts=a.on==='floor'?[{x:288,y:300}]:b3gPts(a.on,ctx),sz=k=>b3gSize(a.asset,R.assets[a.asset].size,ctx);
-      for(const p of pts) push({kind:'pop',asset:a.asset,name:(R.assets[a.asset]||{}).name,x:p.x,y:p.y,dur:a.hold||.8,blend:a.blend,size:sz()}); break; }
+      for(const p of pts) push({kind:'pop',asset:a.asset,name:(R.assets[a.asset]||{}).name,x:p.x,y:p.y,dur:a.hold||.8,blend:a.blend,tint:a.tint||null,size:b3gScaled(sz(),a.scale)}); break; }
     case 'place': case 'hover': case 'surround': {   // movebench10: the three lasting actions as timed steps: the object stands in front of, floats over or closes around each one for `hold` seconds
       const asset=a.asset; if(!asset||!R.assets[asset]) break;
       const sz=b3gSize(asset,R.assets[asset].size,ctx);
@@ -215,7 +236,7 @@ function b3gDo(a,ctx0,t0) {
         const y=a.lane?b3gLane(a.lane,ctx):b3gPt(a.from,ctx).y; const f=b3gPt(a.from||'screen_right',ctx),tt=b3gPt(a.stop||a.to||'screen_left',ctx);
         from={x:f.x,y}; to={x:tt.x,y}; }
       else { from=fromP; to=toP; if(toName==='top') to={x:from.x,y:-60}; }
-      const o={kind:a.do,asset,name:(R.assets[asset]||{}).name,from,to,dur:a.dur||.4,arc:a.arc||0,spin:a.spin||0,blend:a.blend,size:sz,back:a.back||null,skid:a.skid||0,id:a.id};
+      const o={kind:a.do,asset,name:(R.assets[asset]||{}).name,from,to,dur:a.dur||.4,arc:a.arc||0,spin:a.spin||0,blend:a.blend,tint:a.tint||null,size:b3gScaled(sz,a.scale),back:a.back||null,skid:a.skid||0,id:a.id};
       if(a.back===true) o.back={to:a.from||'self_front'}; else if(a.back&&a.back.to) o.back={to:a.back.to,at:a.back.at};
       if(a.hide&&ctx.el) ctx.el.hideUntil=now+(a.dur||.4)*(o.back?2:1)+.2;
       if(o.back) { o.backTo=b3gPt(o.back.to,ctx);
@@ -427,7 +448,7 @@ function b3gDrawIns(t) {
       const out=e<i.dur,hd=i.hold||0,held=!out&&e<i.dur+hd; const q=out?b3gEase(e/i.dur):held?1:b3gEase((e-i.dur-hd)/i.dur);
       if(out) ({x,y}=b3gPosOf(i,q)); else if(held) { x=i.to.x; y=i.to.y; } else { const f=i.to,t2=i.backTo||i.from; x=f.x+(t2.x-f.x)*q; y=f.y+(t2.y-f.y)*q-Math.sin(Math.PI*q)*(i.arc||0); }
       rot=i.spin?i.spin*Math.PI*2*(e/total):0; }
-    if(!b3gDraw1(i.asset,x,y,i.size,e*1000,{blend:i.blend,alpha,rot,sq,flip})&&b3gPink()&&!B3G.A[i.asset]) b3gDrawPink(i,x,y,rot,sq,alpha);
+    if(!b3gDraw1(i.asset,x,y,i.size,e*1000,{blend:i.blend,alpha,rot,sq,flip,tint:i.tint})&&b3gPink()&&!B3G.A[i.asset]) b3gDrawPink(i,x,y,rot,sq,alpha);
     keep.push(i);
   }
   B3G.ins=keep.filter(i=>t-i.t0<=(i.back?i.dur*2+(i.hold||0):i.dur)+(i.kind==='pop'?0:.05)||t<i.t0);

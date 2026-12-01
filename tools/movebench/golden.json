@@ -5572,7 +5572,7 @@
      "id": null,
      "sfx": null,
      "t": 1.217,
-     "text": "DON’T TELL MOM!"
+     "text": "DON\u2019T TELL MOM!"
     },
     {
      "amp": null,
@@ -10364,46 +10364,61 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 1.283,
+     "t": 2.45,
      "tgt": "f1"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 1.633,
+     "t": 3.2,
      "tgt": "f1"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 1.983,
+     "t": 3.933,
      "tgt": "f1"
     }
    ],
    "effects": [],
-   "end": 3.867,
+   "end": 5.3,
    "faults": [],
    "finished": true,
-   "hit": 1.279,
+   "hit": 2.45,
    "hold": [
     {
-     "dur": 0.125,
-     "t": 1.279,
-     "units": 3
+     "dur": 0.083,
+     "t": 2.45,
+     "units": 2
+    },
+    {
+     "dur": 0.083,
+     "t": 3.2,
+     "units": 2
+    },
+    {
+     "dur": 0.083,
+     "t": 3.933,
+     "units": 2
     }
    ],
    "id": "move:the_floor_is_lava",
    "kind": "move",
-   "len": 3.267,
+   "len": 4.7,
    "loaded": true,
    "run": {
-    "budget": 3.5,
-    "hitAt": 1.262,
+    "budget": 5,
+    "hitAt": 2.433,
     "marks": {
-     "gasp": 0.46,
-     "hop1": 1.012,
-     "hop2": 1.534,
-     "hop3": 2.055
+     "present.box": 0.403,
+     "present.line": 0.807,
+     "putaway.gone": 3.828,
+     "putaway.start": 3.56,
+     "toss1.release": 2.013,
+     "toss2.release": 2.753,
+     "toss2.start": 2.08,
+     "toss3.release": 3.493,
+     "toss3.start": 2.82
     },
     "noVideo": false
    },
@@ -10413,47 +10428,58 @@
      "t": 0
     },
     {
-     "name": "thud",
-     "t": 1.033
+     "name": "pickup",
+     "t": 0.433
+    },
+    {
+     "name": "whoosh",
+     "t": 2.033
+    },
+    {
+     "name": "stun",
+     "t": 2.45
     },
     {
      "name": "hitEnemy",
-     "t": 1.283
+     "t": 2.45
     },
     {
-     "name": "thud",
-     "t": 1.567
+     "name": "whoosh",
+     "t": 2.783
+    },
+    {
+     "name": "stun",
+     "t": 3.2
     },
     {
      "name": "hitEnemy",
-     "t": 1.633
+     "t": 3.2
+    },
+    {
+     "name": "whoosh",
+     "t": 3.517
+    },
+    {
+     "name": "pickup",
+     "t": 3.85
+    },
+    {
+     "name": "stun",
+     "t": 3.933
     },
     {
      "name": "hitEnemy",
-     "t": 1.983
-    },
-    {
-     "name": "thud",
-     "t": 2.083
+     "t": 3.933
     }
    ],
    "stage": [
     {
      "amp": null,
-     "do": "words",
+     "do": "pop",
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 0.483,
-     "text": "THREE NERDS!"
-    },
-    {
-     "amp": null,
-     "do": "drop",
-     "dur": null,
-     "id": "hop1",
-     "sfx": null,
-     "t": 1.033,
+     "t": 0.433,
      "text": null
     },
     {
@@ -10461,8 +10487,89 @@
      "do": "sfx",
      "dur": null,
      "id": null,
-     "sfx": "thud",
-     "t": 1.033,
+     "sfx": "pickup",
+     "t": 0.433,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "say",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.833,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "fly",
+     "dur": null,
+     "id": "nerd1",
+     "sfx": null,
+     "t": 2.033,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "whoosh",
+     "t": 2.033,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 2.1,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "freeze",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 2.45,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "stun",
+     "t": 2.45,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 2.45,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 2.45,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "ding",
+     "t": 2.45,
      "text": null
     },
     {
@@ -10471,16 +10578,25 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 1.283,
+     "t": 2.45,
      "text": null
     },
     {
      "amp": null,
-     "do": "drop",
+     "do": "say",
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 1.567,
+     "t": 2.45,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "fly",
+     "dur": null,
+     "id": "nerd2",
+     "sfx": null,
+     "t": 2.783,
      "text": null
     },
     {
@@ -10488,17 +10604,26 @@
      "do": "sfx",
      "dur": null,
      "id": null,
-     "sfx": "thud",
-     "t": 1.567,
+     "sfx": "whoosh",
+     "t": 2.783,
      "text": null
     },
     {
      "amp": null,
-     "do": "drop",
+     "do": "pop",
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 2.083,
+     "t": 2.85,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "freeze",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.2,
      "text": null
     },
     {
@@ -10506,37 +10631,221 @@
      "do": "sfx",
      "dur": null,
      "id": null,
-     "sfx": "thud",
-     "t": 2.083,
+     "sfx": "stun",
+     "t": 3.2,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.2,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.2,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "ding",
+     "t": 3.2,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "foe",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.2,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "say",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.2,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "fly",
+     "dur": null,
+     "id": "nerd3",
+     "sfx": null,
+     "t": 3.517,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "whoosh",
+     "t": 3.517,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.583,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.85,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "pickup",
+     "t": 3.85,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "freeze",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.933,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "stun",
+     "t": 3.933,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.933,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.933,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "ding",
+     "t": 3.933,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "foe",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.933,
+     "text": null
+    },
+    {
+     "amp": 2,
+     "do": "shake",
+     "dur": 0.15,
+     "id": null,
+     "sfx": null,
+     "t": 3.933,
+     "text": null
+    },
+    {
+     "amp": 3,
+     "do": "shake",
+     "dur": 0.2,
+     "id": null,
+     "sfx": null,
+     "t": 3.933,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "say",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.933,
      "text": null
     }
    ],
    "ticks": [
     {
-     "name": "gasp",
-     "t": 0.477
+     "name": "present.box",
+     "t": 0.42
     },
     {
-     "name": "hop1",
-     "t": 1.029
+     "name": "present.line",
+     "t": 0.824
     },
     {
-     "name": "hop2",
-     "t": 1.55
+     "name": "toss1.release",
+     "t": 2.03
     },
     {
-     "name": "hop3",
-     "t": 2.072
+     "name": "toss2.start",
+     "t": 2.097
+    },
+    {
+     "name": "toss2.release",
+     "t": 2.769
+    },
+    {
+     "name": "toss3.start",
+     "t": 2.837
+    },
+    {
+     "name": "toss3.release",
+     "t": 3.509
+    },
+    {
+     "name": "putaway.start",
+     "t": 3.577
+    },
+    {
+     "name": "putaway.gone",
+     "t": 3.845
     }
    ],
-   "video": [
-    {
-     "a": 0.017,
-     "b": 3.2,
-     "k": "video",
-     "label": "rose lava"
-    }
-   ],
+   "video": [],
    "wind": []
   },
   "move:the_ghost_one_that_looks_back": {
