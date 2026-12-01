@@ -18972,8 +18972,24 @@
    "group": "Battle effects"
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vfx-pier-leviathan-v1.png",
+     "date": "2026-12-01",
+     "from": "v1",
+     "at": 1796083354494,
+     "srv": "prop-vfx-pier-leviathan@20261129T180745",
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.857,
+     "qaFail": [
+      "p1",
+      "p8"
+     ]
+    }
+   ],
    "rejects": [],
    "id": "prop-vfx-pier-leviathan",
    "tab": "Props",
