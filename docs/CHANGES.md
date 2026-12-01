@@ -1,3 +1,8 @@
+## guideuse-46575413019 (2026-12-01): Crunchy Sugar-Cube Pop (grace) now plays a video chosen in the Battle Guide
+
+Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.
+- Crunchy Sugar-Cube Pop (`move:crunchy_sugar_cube_pop`, rev 5): Wan job grace-cubepop is now rev 5 (prompt file tools/art-library/prompts/wan-grace-cubepop-v5.txt); clip grace_cubepop cut (50 pictures, 0 to 147 step 3, impact 63, 1.5x); move:crunchy_sugar_cube_pop plays clip grace_cubepop (data/moves/move-crunchy-sugar-cube-pop.json)
+
 ## throwstage1 (2026-11-30): NeeDoh Stretch Pass: the toy flies from Grace's hand to the family member, and the result shows on them when it lands
 
 Card c-throwstage1. Tom (11-30 19:30, with a screen recording): "We need a different approach for moves like this - because transitions between the animation and an enemy or to another player are looking bad. Also, why is there no indicator on the effect his move has on Tom?"

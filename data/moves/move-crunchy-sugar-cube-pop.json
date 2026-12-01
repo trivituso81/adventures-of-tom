@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:crunchy_sugar_cube_pop",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
    "clip": "grace_cubepop",
@@ -38,6 +38,12 @@
    "at": "2026-11-30T20:21:43-08:00",
    "by": "tom",
    "what": "finished with no change"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-01T04:29:30Z",
+   "by": "claude",
+   "what": "move:crunchy_sugar_cube_pop: video grace_cubepop from the Battle Guide"
   }
  ]
 }

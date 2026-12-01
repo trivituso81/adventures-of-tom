@@ -1852,6 +1852,11 @@
    "rev": 2,
    "source": "model-draft",
    "model": "claude-fable-5-2 (gracestage1, written in chat for Tom)"
+  },
+  "move:crunchy_sugar_cube_pop": {
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: SUGAR-CUBE POP\nFrom her starting relaxed stance, she takes a small neon blue cube-shaped squishy toy out of her hoodie pocket, holds it up beside her ear and squeezes it once with both hands so it crunches and squishes out between her fingers, with a big grin. She opens her hand, tucks the toy back into her hoodie pocket and returns to her starting relaxed stance.",
+   "rev": 5,
+   "source": "used"
   }
  }
 }
