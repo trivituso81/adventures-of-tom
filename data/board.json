@@ -13397,29 +13397,6 @@
    "done": "2026-11-30"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-11-30",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-30",
-   "changed": "2026-11-30"
-  },
-  {
    "id": "c-runalways1",
    "tag": "runalways1",
    "title": "Always run, never glide, when a family member crosses to a monster",
@@ -13526,29 +13503,6 @@
    ]
   },
   {
-   "id": "svc-voice-gen",
-   "service": "voice-gen",
-   "lane": "elevenlabs",
-   "col": "prog",
-   "theme": "Tools",
-   "title": "voice-gen is running",
-   "next": "voice-gen is running",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46573081334",
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-11-30",
-     "t": "voice-gen started."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-30",
-   "changed": "2026-11-30"
-  },
-  {
    "id": "c-throwstage2",
    "tag": "throwstage2",
    "title": "Thrown things in the other moves that have a video",
@@ -13612,7 +13566,7 @@
    "id": "c-b3story-u2",
    "tag": "b3storyu2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle screen mock: crests whole and drawn clean",
    "next": "Shipped as b3storyu2: the crests and the BASIC badge are whole on the left, and the two banners are drawn clean.",
@@ -13641,8 +13595,13 @@
     {
      "d": "2026-11-30",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as b3storyu2: the battle screen mock's two Vibe crests are whole and drawn clean"
     }
-   ]
+   ],
+   "done": "2026-11-30"
   },
   {
    "id": "b-guideuse-46575413019",
@@ -13837,6 +13796,29 @@
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30"
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30"
   }
  ],
  "sessions": [
@@ -13848,6 +13830,40 @@
    "tags": [],
    "cards": [
     "c-gracestage"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
+   "title": "Battle screen: fine tune the mock to your new comp (11-29)",
+   "first": "2026-11-29T23:30:51-08:00",
+   "last": "2026-11-30T20:45:40-08:00",
+   "tags": [
+    "b3storyf",
+    "b3storyh",
+    "b3storyq",
+    "b3storyr",
+    "b3storys",
+    "b3portplan",
+    "b3storyt",
+    "b3storyt2",
+    "b3storyua",
+    "b3storyu",
+    "b3storyu2"
+   ],
+   "cards": [
+    "c-b3story-fine",
+    "c-b3story",
+    "c-b3story-hit",
+    "c-b3story-qa2",
+    "c-b3story-qa3",
+    "c-b3story-qa4",
+    "c-b3portplan",
+    "c-b3story1",
+    "c-b3story-t",
+    "c-b3story-t2",
+    "c-b3story-u",
+    "c-b3port1",
+    "c-b3story-u2"
    ]
   },
   {
@@ -13894,39 +13910,6 @@
    ],
    "cards": [
     "c-gracehold1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
-   "title": "Battle screen: fine tune the mock to your new comp (11-29)",
-   "first": "2026-11-29T23:30:51-08:00",
-   "last": "2026-11-30T20:31:38-08:00",
-   "tags": [
-    "b3storyf",
-    "b3storyh",
-    "b3storyq",
-    "b3storyr",
-    "b3storys",
-    "b3portplan",
-    "b3storyt",
-    "b3storyt2",
-    "b3storyua",
-    "b3storyu"
-   ],
-   "cards": [
-    "c-b3story-fine",
-    "c-b3story",
-    "c-b3story-hit",
-    "c-b3story-qa2",
-    "c-b3story-qa3",
-    "c-b3story-qa4",
-    "c-b3portplan",
-    "c-b3story1",
-    "c-b3story-t",
-    "c-b3story-t2",
-    "c-b3story-u",
-    "c-b3port1",
-    "c-b3story-u2"
    ]
   },
   {
@@ -21714,8 +21697,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "cc342e6def1f792375a53a477c1b9ecdad3e30b5",
- "synced_at": "2026-12-01T04:45:02+00:00",
+ "synced": "138d8218ba0c403c7493e1ecef92ee8d9725b41e",
+ "synced_at": "2026-12-01T04:46:40+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
