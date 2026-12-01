@@ -1,0 +1,56 @@
+{
+ "card": "t-movefile1-make",
+ "build": "wanbulk-tmovefile1make-46599821733",
+ "rows": [
+  {
+   "what": "rose-jol-lick",
+   "rev": 1,
+   "state": "stopped",
+   "retried": true
+  },
+  {
+   "what": "rose-jol-whack",
+   "rev": 1,
+   "state": "stopped",
+   "retried": true
+  },
+  {
+   "what": "rose-dtm-bite",
+   "rev": 1,
+   "state": "stopped",
+   "retried": true
+  },
+  {
+   "what": "rose-dtm-fling",
+   "rev": 1,
+   "state": "stopped",
+   "retried": true
+  },
+  {
+   "what": "rose-dtm-guilty",
+   "rev": 1,
+   "state": "passed",
+   "retried": false
+  },
+  {
+   "what": "stage-rose-sugarburst",
+   "rev": 1,
+   "state": "passed",
+   "retried": false
+  },
+  {
+   "what": "stage-rose-scoop",
+   "rev": 1,
+   "state": "passed",
+   "retried": false
+  },
+  {
+   "what": "stage-rose-dtmcutin",
+   "rev": 1,
+   "state": "stopped",
+   "retried": true
+  }
+ ],
+ "spent_fal": 3.3,
+ "spent_xai": 0.0444
+}

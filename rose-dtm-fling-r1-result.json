@@ -1,0 +1,182 @@
+{
+ "what": "rose-dtm-fling",
+ "rev": 1,
+ "verdict": "stopped",
+ "file": "rose-dtm-fling-a2-r1.mp4",
+ "attempts": [
+  {
+   "name": "rose-dtm-fling",
+   "file": "rose-dtm-fling-r1.mp4",
+   "pad": 0.8,
+   "failed": [
+    "feet",
+    "edge"
+   ],
+   "evidence": [
+    "feet: lowest row of the figure in every picture: first picture row 1127; at most 44 px (3.4 percent of the frame height) away (14 pictures over); limit 1 percent",
+    "edge: the figure touches the left/right edge in 10 of 90 pictures (video frames 28 to 34, 45 to 47)"
+   ],
+   "checks": {
+    "n": 90,
+    "fps": 30.0,
+    "w": 720,
+    "h": 1280,
+    "checks": [
+     {
+      "id": "height",
+      "ok": true,
+      "v": 0.0,
+      "limit": 0.02,
+      "say": "standing height 974 px first, 974 px last (0.0 percent apart; limit 2 percent)"
+     },
+     {
+      "id": "feet",
+      "ok": false,
+      "v": 0.0344,
+      "limit": 0.01,
+      "frames": [
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36
+      ],
+      "say": "lowest row of the figure in every picture: first picture row 1127; at most 44 px (3.4 percent of the frame height) away (14 pictures over); limit 1 percent"
+     },
+     {
+      "id": "bg",
+      "ok": true,
+      "v": 5.93,
+      "limit": 15.0,
+      "say": "background far from the figure: colour (252, 20, 247) (20 away from magenta), spread at most 5.9 (limit 15), 0.14 percent of it off colour (limit 1), colour moved at most 13 (limit 40)"
+     },
+     {
+      "id": "edge",
+      "ok": false,
+      "v": 10,
+      "limit": 0,
+      "frames": [
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       45,
+       46,
+       47
+      ],
+      "sides": [
+       "left",
+       "right"
+      ],
+      "say": "the figure touches the left/right edge in 10 of 90 pictures (video frames 28 to 34, 45 to 47)"
+     },
+     {
+      "id": "ends",
+      "ok": true,
+      "v": 0.7,
+      "limit": 3.0,
+      "say": "last picture against the first: 0.70 of 255 (limit under 3)"
+     }
+    ]
+   },
+   "vision": null,
+   "look_checks": "not run (a measurement failed first)"
+  },
+  {
+   "name": "rose-dtm-fling-a2",
+   "file": "rose-dtm-fling-a2-r1.mp4",
+   "pad": 0.8,
+   "failed": [
+    "feet",
+    "edge"
+   ],
+   "evidence": [
+    "feet: lowest row of the figure in every picture: first picture row 1127; at most 56 px (4.4 percent of the frame height) away (15 pictures over); limit 1 percent",
+    "edge: the figure touches the left edge in 3 of 90 pictures (video frames 45 to 47)"
+   ],
+   "checks": {
+    "n": 90,
+    "fps": 30.0,
+    "w": 720,
+    "h": 1280,
+    "checks": [
+     {
+      "id": "height",
+      "ok": true,
+      "v": 0.0,
+      "limit": 0.02,
+      "say": "standing height 974 px first, 974 px last (0.0 percent apart; limit 2 percent)"
+     },
+     {
+      "id": "feet",
+      "ok": false,
+      "v": 0.0437,
+      "limit": 0.01,
+      "frames": [
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35
+      ],
+      "say": "lowest row of the figure in every picture: first picture row 1127; at most 56 px (4.4 percent of the frame height) away (15 pictures over); limit 1 percent"
+     },
+     {
+      "id": "bg",
+      "ok": true,
+      "v": 5.71,
+      "limit": 15.0,
+      "say": "background far from the figure: colour (252, 20, 247) (20 away from magenta), spread at most 5.7 (limit 15), 0.15 percent of it off colour (limit 1), colour moved at most 13 (limit 40)"
+     },
+     {
+      "id": "edge",
+      "ok": false,
+      "v": 3,
+      "limit": 0,
+      "frames": [
+       45,
+       46,
+       47
+      ],
+      "sides": [
+       "left"
+      ],
+      "say": "the figure touches the left edge in 3 of 90 pictures (video frames 45 to 47)"
+     },
+     {
+      "id": "ends",
+      "ok": true,
+      "v": 0.69,
+      "limit": 3.0,
+      "say": "last picture against the first: 0.69 of 255 (limit under 3)"
+     }
+    ]
+   },
+   "vision": null,
+   "look_checks": "not run (a measurement failed first)"
+  }
+ ],
+ "at": "2026-12-01T07:48:44Z",
+ "evidence": [
+  "feet: lowest row of the figure in every picture: first picture row 1127; at most 56 px (4.4 percent of the frame height) away (15 pictures over); limit 1 percent",
+  "edge: the figure touches the left edge in 3 of 90 pictures (video frames 45 to 47)"
+ ],
+ "why": "failed twice: feet, edge"
+}

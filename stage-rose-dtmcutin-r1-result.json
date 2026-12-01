@@ -1,0 +1,116 @@
+{
+ "what": "stage-rose-dtmcutin",
+ "rev": 1,
+ "verdict": "stopped",
+ "file": "stage-rose-dtmcutin-a2-r1.png",
+ "attempts": [
+  {
+   "name": "stage-rose-dtmcutin",
+   "file": "stage-rose-dtmcutin-r1.png",
+   "pad": null,
+   "failed": [
+    "bg",
+    "margin"
+   ],
+   "evidence": [
+    "bg: the edge of the picture is 84.8 percent the flat magenta asked for (needs 97)",
+    "margin: the object keeps 0.0 percent of room to the nearest edge (needs 2.0)"
+   ],
+   "checks": {
+    "n": null,
+    "fps": null,
+    "w": 1024,
+    "h": 1024,
+    "checks": [
+     {
+      "id": "bg",
+      "ok": false,
+      "v": 84.8,
+      "limit": 97.0,
+      "say": "the edge of the picture is 84.8 percent the flat magenta asked for (needs 97)"
+     },
+     {
+      "id": "size",
+      "ok": true,
+      "v": 0.666,
+      "limit": 0.015,
+      "say": "the object fills 66.6 percent of the picture (needs 1.5)"
+     },
+     {
+      "id": "margin",
+      "ok": false,
+      "v": 0.0,
+      "limit": 0.02,
+      "say": "the object keeps 0.0 percent of room to the nearest edge (needs 2.0)"
+     },
+     {
+      "id": "centre",
+      "ok": true,
+      "v": 0.017,
+      "limit": 0.3,
+      "say": "the object is 2 percent of the picture off centre (limit 30)"
+     }
+    ]
+   },
+   "vision": null,
+   "look_checks": "not run (a measurement failed first)"
+  },
+  {
+   "name": "stage-rose-dtmcutin-a2",
+   "file": "stage-rose-dtmcutin-a2-r1.png",
+   "pad": null,
+   "failed": [
+    "bg",
+    "margin"
+   ],
+   "evidence": [
+    "bg: the edge of the picture is 86.8 percent the flat magenta asked for (needs 97)",
+    "margin: the object keeps 0.0 percent of room to the nearest edge (needs 2.0)"
+   ],
+   "checks": {
+    "n": null,
+    "fps": null,
+    "w": 1024,
+    "h": 1024,
+    "checks": [
+     {
+      "id": "bg",
+      "ok": false,
+      "v": 86.8,
+      "limit": 97.0,
+      "say": "the edge of the picture is 86.8 percent the flat magenta asked for (needs 97)"
+     },
+     {
+      "id": "size",
+      "ok": true,
+      "v": 0.658,
+      "limit": 0.015,
+      "say": "the object fills 65.8 percent of the picture (needs 1.5)"
+     },
+     {
+      "id": "margin",
+      "ok": false,
+      "v": 0.0,
+      "limit": 0.02,
+      "say": "the object keeps 0.0 percent of room to the nearest edge (needs 2.0)"
+     },
+     {
+      "id": "centre",
+      "ok": true,
+      "v": 0.034,
+      "limit": 0.3,
+      "say": "the object is 3 percent of the picture off centre (limit 30)"
+     }
+    ]
+   },
+   "vision": null,
+   "look_checks": "not run (a measurement failed first)"
+  }
+ ],
+ "at": "2026-12-01T07:46:31Z",
+ "evidence": [
+  "bg: the edge of the picture is 86.8 percent the flat magenta asked for (needs 97)",
+  "margin: the object keeps 0.0 percent of room to the nearest edge (needs 2.0)"
+ ],
+ "why": "failed twice: bg, margin"
+}

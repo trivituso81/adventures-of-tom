@@ -1,0 +1,190 @@
+{
+ "what": "rose-jol-whack",
+ "rev": 1,
+ "verdict": "stopped",
+ "file": "rose-jol-whack-a2-r1.mp4",
+ "attempts": [
+  {
+   "name": "rose-jol-whack",
+   "file": "rose-jol-whack-r1.mp4",
+   "pad": 0.8,
+   "failed": [
+    "edge",
+    "p1"
+   ],
+   "evidence": [
+    "edge: the figure touches the left edge in 2 of 90 pictures (video frames 34 to 35)",
+    "p1: Reading the pictures in order, does the video show the main action of this description well enough to be used as this battle move in a game? (Action shows arm wind back and punch, not upper body swing whack to left)"
+   ],
+   "checks": {
+    "n": 90,
+    "fps": 30.0,
+    "w": 720,
+    "h": 1280,
+    "checks": [
+     {
+      "id": "height",
+      "ok": true,
+      "v": 0.0,
+      "limit": 0.02,
+      "say": "standing height 974 px first, 974 px last (0.0 percent apart; limit 2 percent)"
+     },
+     {
+      "id": "feet",
+      "ok": true,
+      "v": 0.0008,
+      "limit": 0.01,
+      "frames": [],
+      "say": "lowest row of the figure in every picture: first picture row 1127; at most 1 px (0.1 percent of the frame height) away; limit 1 percent"
+     },
+     {
+      "id": "bg",
+      "ok": true,
+      "v": 4.02,
+      "limit": 15.0,
+      "say": "background far from the figure: colour (253, 20, 247) (20 away from magenta), spread at most 4.0 (limit 15), 0.16 percent of it off colour (limit 1), colour moved at most 11 (limit 40)"
+     },
+     {
+      "id": "edge",
+      "ok": false,
+      "v": 2,
+      "limit": 0,
+      "frames": [
+       34,
+       35
+      ],
+      "sides": [
+       "left"
+      ],
+      "say": "the figure touches the left edge in 2 of 90 pictures (video frames 34 to 35)"
+     },
+     {
+      "id": "ends",
+      "ok": true,
+      "v": 0.69,
+      "limit": 3.0,
+      "say": "last picture against the first: 0.69 of 255 (limit under 3)"
+     }
+    ]
+   },
+   "vision": {
+    "score": 0.5,
+    "yes": 1,
+    "of": 2,
+    "model": "grok-4.20-0309-non-reasoning",
+    "runs": 3,
+    "spent": 0.0051,
+    "items": [
+     {
+      "id": "f_same",
+      "q": "Is it the same person in every picture, with the same face, hair, outfit and drawing style as in the start picture (Image 2)? Say no if the face, hair, outfit or the colours of skin and clothes change.",
+      "kind": "fixed",
+      "yes": true,
+      "why": "Consistent character across all frames"
+     },
+     {
+      "id": "p1",
+      "q": "Reading the pictures in order, does the video show the main action of this description well enough to be used as this battle move in a game? \"With a fierce, determined face and her eyes fixed on the target in front of her, she winds one arm back, then swings her whole upper body forward to the left in one low whack, both feet planted. She makes the whack once, without repeating it, then straightens back up into her starting relaxed stance and holds that stance for the rest of the clip. Her hands are empty.\"  Small differences do NOT matter: how many strokes, steps or waves, exactly where an object comes from or goes, the exact pose, or the order of small details. Say no only if the main action is missing, a clearly different action happens instead, the person flips, spins round, falls or turns away from the camera, or the action keeps repeating over and over.",
+      "kind": "prompt",
+      "yes": false,
+      "why": "Action shows arm wind back and punch, not upper body swing whack to left"
+     }
+    ]
+   },
+   "look_checks": "run"
+  },
+  {
+   "name": "rose-jol-whack-a2",
+   "file": "rose-jol-whack-a2-r1.mp4",
+   "pad": 0.8,
+   "failed": [
+    "feet",
+    "edge"
+   ],
+   "evidence": [
+    "feet: lowest row of the figure in every picture: first picture row 1127; at most 58 px (4.5 percent of the frame height) away (40 pictures over); limit 1 percent",
+    "edge: the figure touches the left/right edge in 9 of 90 pictures (video frames 29 to 33, 39 to 42)"
+   ],
+   "checks": {
+    "n": 90,
+    "fps": 30.0,
+    "w": 720,
+    "h": 1280,
+    "checks": [
+     {
+      "id": "height",
+      "ok": true,
+      "v": 0.0,
+      "limit": 0.02,
+      "say": "standing height 974 px first, 974 px last (0.0 percent apart; limit 2 percent)"
+     },
+     {
+      "id": "feet",
+      "ok": false,
+      "v": 0.0453,
+      "limit": 0.01,
+      "frames": [
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35
+      ],
+      "say": "lowest row of the figure in every picture: first picture row 1127; at most 58 px (4.5 percent of the frame height) away (40 pictures over); limit 1 percent"
+     },
+     {
+      "id": "bg",
+      "ok": true,
+      "v": 3.12,
+      "limit": 15.0,
+      "say": "background far from the figure: colour (253, 20, 247) (20 away from magenta), spread at most 3.1 (limit 15), 0.00 percent of it off colour (limit 1), colour moved at most 12 (limit 40)"
+     },
+     {
+      "id": "edge",
+      "ok": false,
+      "v": 9,
+      "limit": 0,
+      "frames": [
+       29,
+       30,
+       31,
+       32,
+       33,
+       39,
+       40,
+       41,
+       42
+      ],
+      "sides": [
+       "left",
+       "right"
+      ],
+      "say": "the figure touches the left/right edge in 9 of 90 pictures (video frames 29 to 33, 39 to 42)"
+     },
+     {
+      "id": "ends",
+      "ok": true,
+      "v": 0.69,
+      "limit": 3.0,
+      "say": "last picture against the first: 0.69 of 255 (limit under 3)"
+     }
+    ]
+   },
+   "vision": null,
+   "look_checks": "not run (a measurement failed first)"
+  }
+ ],
+ "at": "2026-12-01T07:44:55Z",
+ "evidence": [
+  "feet: lowest row of the figure in every picture: first picture row 1127; at most 58 px (4.5 percent of the frame height) away (40 pictures over); limit 1 percent",
+  "edge: the figure touches the left/right edge in 9 of 90 pictures (video frames 29 to 33, 39 to 42)"
+ ],
+ "why": "failed twice: feet, edge"
+}
