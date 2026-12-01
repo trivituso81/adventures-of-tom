@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-11-29",
+ "updated": "2026-12-01",
  "timezone": "America/Los_Angeles",
  "about": "Every charge is taken from a receipt in email. Dates and times are Pacific time. Amounts are US dollars.",
  "services": [
@@ -1720,6 +1720,15 @@
    "source": "guide-work run",
    "at": "2026-11-30T07:38:17Z",
    "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46374581899"
+  },
+  {
+   "service": "xai",
+   "date": "2026-12-01",
+   "amount": 0.5988,
+   "what": "Art Library pictures and their QA checks made on xAI by the art-gen Action (banner-join-amy, banner-join-deedee, banner-leave-amy, banner-leave-deedee, banner-leave-boppy, banner-join-boppy, banner-join-tnb, banner-leave-tnb, banner-join-justin, banner-leave-justin)",
+   "source": "art-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/46545726286",
+   "at": "2026-12-01T00:33:24Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46545726286"
   }
  ],
  "balances": [
