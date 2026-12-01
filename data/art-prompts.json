@@ -19058,8 +19058,23 @@
    "group": "Battle effects"
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vfx-driverless-suv-v1.png",
+     "date": "2026-12-01",
+     "from": "v1",
+     "at": 1796083378403,
+     "srv": "prop-vfx-driverless-suv@20261129T180836",
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.929,
+     "qaFail": [
+      "f_paint"
+     ]
+    }
+   ],
    "rejects": [],
    "id": "prop-vfx-driverless-suv",
    "tab": "Props",
