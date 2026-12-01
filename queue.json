@@ -6658,7 +6658,13 @@
     },
     "n": 1
    },
-   "use": null,
+   "use": {
+    "state": "wanted",
+    "at": "2026-12-01T03:06:28Z",
+    "since": "2026-12-01T03:06:28Z",
+    "build": "",
+    "why": ""
+   },
    "left": false,
    "dry": false,
    "replay": "",
@@ -8119,7 +8125,7 @@
    "run": 46564624883,
    "fal": null,
    "tries": 1,
-   "cost": 0.0,
+   "cost": 0,
    "why": "",
    "do": "",
    "result": {
@@ -8137,7 +8143,7 @@
       "edge"
      ],
      "vision_ran": false,
-     "spent": 0.0,
+     "spent": 0,
      "error": null,
      "words": "The clip gate flags this take: edge: 6 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)."
     },
