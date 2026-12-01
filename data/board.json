@@ -11016,7 +11016,7 @@
    "id": "c-b3port3",
    "tag": "b3port3",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle System",
    "title": "Battle screen in the game 3: cards, Combo bar, plates",
    "next": "Rescue chose START NEXT: the first conversation shipped nothing. Prompt now also names plan section I5 (R29 to R35). Starts by itself (Sonnet 5.5, effort medium).",
@@ -11077,6 +11077,10 @@
      "d": "2026-12-01",
      "t": "Tom (12-01): \"Carry on with c-b3port3 as the card says and ship it.\" New conversation started on the newest main (build board-b3portw).",
      "at": "2026-12-01T16:50:56.135698+00:00"
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Stuck twice: The rescue started 8:28 AM and went quiet for 2 hours. Waiting on Tom (card t-stuck-b3port3)."
     }
    ],
    "auto": true,
@@ -11086,7 +11090,8 @@
     "why": "Quiet: the conversation may have stopped",
     "url": "https://claude.ai/code/cse_01RXeukFDGh8AQUCoxc3ZQfg",
     "prev": "https://claude.ai/code/session_01RXeukG2rfCMBrSmRwfZASp"
-   }
+   },
+   "waiting_on": "tom"
   },
   {
    "id": "c-b3port4",
@@ -14489,29 +14494,6 @@
    "done": "2026-12-01"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-01",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-01",
-   "changed": "2026-12-01"
-  },
-  {
    "id": "b-movespec-46707989901",
    "tag": "movespec-46707989901",
    "lane": "claude",
@@ -14671,6 +14653,57 @@
      "t": "Added by c-partsflow1: the one judgement of looks and feel the phase names (do the drafted plans read like the moves he wants)."
     }
    ]
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
+  },
+  {
+   "id": "t-stuck-b3port3",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle System",
+   "ask": "unstick",
+   "unstick": {
+    "card": "c-b3port3",
+    "kind": "stuck"
+   },
+   "title": "Stuck twice: Battle screen in the game 3: cards, Combo bar,",
+   "next": "Card c-b3port3 (Battle screen in the game 3: cards, Combo bar, plates) stalled again after its one automatic rescue. The rescue started 8:28 AM and went quiet for 2 hours. Tap Start again to give it a fresh session, or Not needed to retire it.",
+   "blocks": [
+    "c-b3port3"
+   ],
+   "chat": {
+    "url": "",
+    "opening": "board"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added by board-sync: card c-b3port3 stalled after its rescue"
+    }
+   ],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
@@ -22754,8 +22787,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "49c4163372d7d62c2f1d699ecbd48815434d8e41",
- "synced_at": "2026-12-01T18:50:31+00:00",
+ "synced": "4b112c1dce4fad450d113d0ce13ce8581ae7b375",
+ "synced_at": "2026-12-01T18:51:25+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
