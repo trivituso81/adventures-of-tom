@@ -69,6 +69,10 @@ Card c-rosehold1. Tom (12-01 01:05): "Looks like Rose also has this issue. Can y
 
 The wan-gen Action made them (wanbulk, tools/art-library/wangen.py --bulk), measured them (height, feet, flat background, edges, last picture against first) and had a vision model check the motion and the person (tools/art-library/wanqa.py), then baked each with the settings stored on its job and wired it (tools/art-library/wanbake.py): rose-dtm-guilty, stage-rose-sugarburst, stage-rose-scoop. Nobody has watched them yet; the card asks Tom to.
 
+## movenames3 (2026-12-01): Rose's Candy Crusher names are final; Ice Cream Fling has no banner
+
+Tom (09:54 to 09:58) picked the names: Lollipop Whack (Basic), Nerds Toss (Skill 1), Chocolate Sharesies (Skill 2), Ice Cream Fling (Capstone). "remove the dont tell mom banner from this move": the cut-in step and its whoosh are gone from the Capstone's parts, the close-up picture job `stage-rose-dtmcutin` is deleted with its stop and pause cards, and the make card now lists 3 clips and 2 pictures. The words shown at the hit now say LOLLIPOP WHACK! and ICE CREAM FLING!.
+
 ## movenames2 (2026-12-01): Rose's Candy Crusher names are shorter and cuter
 
 Tom (08:57): movenames1's names were too literal and too long; Lollipop Whack is fine. Now: Lollipop Whack (Basic), Nerd Storm (Skill 1), Choco Sharesies (Skill 2), Brain Freeze Fling (Capstone). Names only.

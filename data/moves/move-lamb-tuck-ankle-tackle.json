@@ -48,7 +48,7 @@
     {
      "at": "hit2",
      "do": "words",
-     "text": "JUST ONE LICK!",
+     "text": "LOLLIPOP WHACK!",
      "where": "over:target",
      "size": 2,
      "color": "#ffe08a",
@@ -185,7 +185,7 @@
      {
       "at": "whack.hit#2",
       "do": "words",
-      "text": "JUST ONE LICK!",
+      "text": "LOLLIPOP WHACK!",
       "where": "over:target",
       "size": 2,
       "color": "#ffe08a",

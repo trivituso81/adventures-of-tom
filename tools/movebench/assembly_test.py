@@ -2,7 +2,7 @@
 """movebench/assembly_test.py (movefile1): a move made of parts (docs/MOVE_FILES.md) plays as its file says. Plays Just One Lick and Don't Tell Mom in the bench's stub fight with the clips and pictures
 not made yet standing in, and checks:
   - Just One Lick: a lick part, a whack part played twice; two hits, each at its own whack mark with a freeze, a burst and a knock; the words at the second; the move is 1.7 to 4.3 s long;
-  - Don't Tell Mom: three parts (bite, fling, guilty smile), a cut-in, six hits one after the other each with a freeze, and a bigger last hit; the move is 6 to 7.3 s long;
+  - Don't Tell Mom: three parts (bite, fling, guilty smile), no cut-in (Tom 2026-12-01), six hits one after the other each with a freeze, and a bigger last hit; the move is 6 to 7.3 s long;
   - the order of the parts and of the hits, no game fault, and `freeze` holds for the length the file says (24 fps frames);
   - in the real game (no Workbench, no Lab) the plain clip row plays while the clips are not made, and so it does when the parts are taken away from the file;
   - the Workbench shows the parts section with a prompt for each clip and, in portrait and landscape, a picture of the preview in the middle of each move (tools/shots/movebench/).
@@ -36,8 +36,8 @@ with sync_playwright() as pw:
     check("Don't Tell Mom: six hits, in order", len(hb) == 6 and all(hb[i] < hb[i + 1] for i in range(5)), hb)
     check("Don't Tell Mom: three parts in order", b['run']['marks']['bite.chomp'] < b['run']['marks']['fling.release'] < b['run']['marks']['guilty.smile'], b['run']['marks'])
     check("Don't Tell Mom: the first thing flies at the release", abs(steps_of(b, 'fly')[0] - b['run']['marks']['fling.release']) < .1, (steps_of(b, 'fly'), b['run']['marks']))
-    check("Don't Tell Mom: six things fly, six freezes, a cut-in, a flash", len(steps_of(b, 'fly')) == 6 and len(steps_of(b, 'freeze')) == 6 and len(steps_of(b, 'cutin')) == 1 and len(steps_of(b, 'flash')) == 1, [s['do'] for s in b['stage']])
-    check("Don't Tell Mom: the cut-in is before the first hit and the smile after the last", steps_of(b, 'cutin')[0] < hb[0] and b['run']['marks']['guilty.smile'] > hb[-1], (steps_of(b, 'cutin'), hb))
+    check("Don't Tell Mom: six things fly, six freezes, no cut-in, a flash", len(steps_of(b, 'fly')) == 6 and len(steps_of(b, 'freeze')) == 6 and len(steps_of(b, 'cutin')) == 0 and len(steps_of(b, 'flash')) == 1, [s['do'] for s in b['stage']])
+    check("Don't Tell Mom: the smile comes after the last hit", b['run']['marks']['guilty.smile'] > hb[-1], hb)
     check("Don't Tell Mom: the last freeze is the longest", b['hold'][-1]['dur'] > max(h['dur'] for h in b['hold'][:-1]), b['hold'])
     check("Don't Tell Mom: 6 to 7.3 s long (the Guide's target for a Capstone is 6.2 to 7.2)", 6 <= b['len'] <= 7.3, b['len'])
     # ownclips2: highlighting the move asks for every part's clip ahead of the press (a cold phone waited about a second after it)
@@ -59,7 +59,7 @@ with sync_playwright() as pw:
             p2.wait_for_selector('#wbstg', state='attached', timeout=90000)
             if tag == 'upright':
                 n = p2.evaluate("()=>document.querySelectorAll('#s-parts .wbpart').length"); pr = p2.evaluate("()=>[...document.querySelectorAll('#s-parts .wbpartpr')].filter(x=>x.textContent.indexOf('MOTION')>=0).length")
-                check(id + ': the Workbench lists the parts (clips and stills), each clip with its prompt (Just One Lick: the four clips are your own videos, so none has a prompt)', n == (6 if id == DTM else 5) and pr == (3 if id == DTM else 0), (n, pr))
+                check(id + ': the Workbench lists the parts (clips and stills), each clip with its prompt (Just One Lick: the four clips are your own videos, so none has a prompt)', n == 5 and pr == (3 if id == DTM else 0), (n, pr))
             p2.wait_for_selector('#bnstart', state='visible', timeout=90000); p2.click('#bnstart')
             p2.wait_for_function("()=>{const c=document.getElementById('bnplay');return c&&c.textContent==='Pause';}", timeout=120000)
             p2.wait_for_timeout(int(hit_wait * 1000))

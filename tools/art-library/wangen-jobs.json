@@ -3017,31 +3017,6 @@
   },
   "why": "movefile1 (Tom 2026-11-30): a picture the game draws from the move file. Same job shape as stage-rose-lamby: one picture, flat magenta background, keyed and baked by the stage baker."
  },
- "stage-rose-dtmcutin": {
-  "rev": 1,
-  "kind": "image",
-  "endpoint": "google/nano-banana-2.1/edit",
-  "est": 0.15,
-  "prompt_file": "tools/art-library/prompts/closeup-cutin-magenta-v1.txt",
-  "images": {
-   "image_urls": [
-    "art/raw/characters/rose-hero-v1.png"
-   ]
-  },
-  "input": {
-   "aspect_ratio": "1:1",
-   "resolution": "1K",
-   "num_images": 1,
-   "output_format": "png"
-  },
-  "stage": {
-   "key": "rose/dtmcutin",
-   "kind": "prop",
-   "bg": "magenta",
-   "px": 512
-  },
-  "why": "movefile1 (Tom 2026-11-30): the close-up of Rose for the Don't Tell Mom cut-in banner. The generic close-up prompt with Rose's hero picture attached (the way start-rose carries her look); one picture, flat magenta background, keyed and baked by the stage baker."
- },
  "rose-dtm-bite": {
   "rev": 1,
   "kind": "video",
