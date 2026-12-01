@@ -80,7 +80,6 @@
 #battle.v3 #b3-app .bx-pc .ctr{position:absolute;right:-3px;bottom:-3px;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:var(--gold);color:var(--ink);font:800 10px/15px var(--disp);text-align:center}
 
 /* ---- deck header: Pep and the Combos gauge ---- */
-#battle.v3 #b3-app #b3-deck{flex:1;min-height:0;display:flex;flex-direction:column;border-top:1.5px solid var(--rule)}
 #battle.v3 #b3-app #b3-dh{padding:6px 8px 6px 10px;display:grid;grid-template-columns:minmax(0,1fr);gap:5px;flex:none}
 #battle.v3 #b3-app #b3-dh .bx-sw{display:none}
 #battle.v3 #b3-app .bx-meter{display:flex;align-items:center;gap:6px;min-width:0}
@@ -95,46 +94,6 @@
 #battle.v3 #b3-app .bx-meter.rk .track i{display:block;height:100%;border-radius:9px;background:var(--gold);box-shadow:inset 0 0 0 1.5px var(--goldink)}
 #battle.v3 #b3-app .bx-meter.rk .track::after{content:"";position:absolute;left:50%;top:-3px;width:2px;height:15px;background:var(--ink);opacity:.55}
 
-/* ---- the moves: the menu's rows on the page (.m2-br, .m2-kr) ---- */
-#battle.v3 #b3-app #b3-rows{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 6px 6px 8px;display:flex;flex-direction:column;gap:0;scrollbar-width:none}
-#battle.v3 #b3-app #b3-rows::-webkit-scrollbar{display:none}
-#battle.v3 #b3-app .bx-grp{font:700 12.5px/1 var(--text);color:var(--soft);padding:7px 2px 3px;flex:none;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
-#battle.v3 #b3-app .bx-grp::after{content:"";flex:1;border-top:1.5px solid var(--rule)}
-#battle.v3 #b3-app .bx-grp.bx-free{color:var(--goldink);font-size:13px}
-#battle.v3 #b3-app .bx-mv{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:2px 7px;align-items:center;width:100%;min-height:44px;padding:5px 5px 5px 4px;border-radius:12px;background:transparent;position:relative;flex:none;color:var(--ink);border-bottom:1.5px solid var(--rule)}
-#battle.v3 #b3-app .bx-mv .fl{grid-row:1/3;display:flex;flex-direction:column;gap:2px;align-self:center}
-#battle.v3 #b3-app .bx-mv .nm{font:700 14px/1.12 var(--disp);font-stretch:84%;letter-spacing:-.005em;overflow-wrap:break-word}
-#battle.v3 #b3-app .bx-mv .sub{grid-column:2/4;display:flex;flex-wrap:wrap;gap:2px 5px;align-items:center;font:600 12px/1.15 var(--text);color:var(--soft)}
-#battle.v3 #b3-app .bx-mv .sub .tag{font:700 11.5px/1.2 var(--text);font-style:normal;border-radius:99px;padding:1px 6px}
-#battle.v3 #b3-app .bx-mv .sub .tag.pv{background:var(--goodbg);color:var(--goodink)}
-#battle.v3 #b3-app .bx-mv .sub .tag.rt{background:var(--lamp);color:var(--ink);display:inline-flex;align-items:center;gap:3px}
-#battle.v3 #b3-app .bx-mv .fl img.bi{width:26px;height:26px;flex:none}
-#battle.v3 #b3-app .bx-mv .sub .dr{display:inline-flex;align-items:center;gap:1px}
-#battle.v3 #b3-app .bx-mv .sub .dr img{width:13px;height:13px}
-#battle.v3 #b3-app .bx-mv .sub .need{color:var(--coral);font-weight:700}
-#battle.v3 #b3-app .bx-mv .cost{grid-row:1;grid-column:3;align-self:start;display:flex;align-items:baseline;gap:2px;font:800 15px/1 var(--disp);color:var(--ink);white-space:nowrap;padding-top:1px}
-#battle.v3 #b3-app .bx-mv .cost small{font:600 12px var(--text);color:var(--soft)}
-#battle.v3 #b3-app .bx-mv .cost.gain,#battle.v3 #b3-app .bx-mv .cost.gain small{color:var(--green)}
-#battle.v3 #b3-app .bx-mv .cost.free{font:700 13px/1 var(--text);color:var(--green)}
-#battle.v3 #b3-app .bx-mv .cost.rk{color:var(--goldink)}
-#battle.v3 #b3-app .bx-mv .short{grid-column:2/4;font:400 12.5px/1.25 var(--text);color:var(--ink)}
-#battle.v3 #b3-app .bx-mv.no .nm,#battle.v3 #b3-app .bx-mv.no .cost,#battle.v3 #b3-app .bx-mv.no .fl{opacity:.5}
-#battle.v3 #b3-app .bx-mv.sel{background:var(--lamp);box-shadow:inset 0 0 0 2px var(--selrim);border-bottom-color:transparent}
-#battle.v3 #b3-app .bx-mv.ruck .nm{color:var(--goldink)}
-/* USE: the menu's main button (.m2-btn.on), an ink pill */
-#battle.v3 #b3-app .bx-mv .use{grid-column:1/4;display:none;margin-top:4px;height:34px;border-radius:17px;background:var(--ink);color:var(--cream);font:800 15px/34px var(--disp);text-align:center}
-#battle.v3 #b3-app .bx-mv .use small{font:600 12px var(--text);opacity:.8;margin-left:7px}
-#battle.v3 #b3-app .bx-mv.sel .use{display:block}
-#battle.v3 #b3-app .bx-mv.sel .sub .need{display:none}
-#battle.v3 #b3-app .bx-mv.sel .short{display:none}
-#battle.v3 #b3-app .bx-mv.sel.no .use{background:transparent;color:var(--coral);box-shadow:inset 0 0 0 1.5px var(--coral);font:700 13px/34px var(--text)}
-#battle.v3 #b3-app .bx-mv.rec{box-shadow:inset 0 0 0 2px var(--gold),0 0 0 2px var(--gold);animation:bx-glow 1.1s ease-in-out infinite}
-#battle.v3 #b3-app .bx-mv.sel.rec{box-shadow:inset 0 0 0 2px var(--selrim),0 0 0 2px var(--gold)}
-@keyframes bx-glow{50%{box-shadow:inset 0 0 0 2px var(--gold),0 0 0 4px var(--gold)}}
-#battle.v3 #b3-app .kb{display:none}
-#battle.v3 #b3-app.keys .kb{display:inline-block;font:700 11px/1 var(--text);font-style:normal;color:var(--soft);box-shadow:inset 0 0 0 1px rgba(43,26,51,.35);border-radius:4px;padding:1px 4px;margin-right:5px;vertical-align:1px}
-#battle.v3 #b3-app #b3-deck.busy #b3-rows{opacity:.45;pointer-events:none}
-#battle.v3 #b3-app #b3-deck.busy #b3-dh{opacity:.7}
 
 /* ---- tray: a paper page under the scene ---- */
 #battle.v3 #b3-app #b3-tray{grid-area:tray;min-height:0;min-width:0;display:grid;grid-template-columns:minmax(0,1.2fr) 18px minmax(0,1fr);gap:10px;padding:9px 14px 8px;background:var(--paper);box-shadow:inset 0 2px 0 var(--deep);overflow:hidden}
@@ -184,15 +143,6 @@
 #battle.v3 #b3-app #b3-dh{padding:9px 10px 8px 12px;gap:7px}
 #battle.v3 #b3-app .bx-meter .pips i,#battle.v3 #b3-app .bx-meter.rk .track{height:11px}
 #battle.v3 #b3-app .bx-meter b{font-size:16px}
-#battle.v3 #b3-app #b3-rows{padding:4px 9px 9px 12px}
-#battle.v3 #b3-app .bx-grp{font-size:13.5px}
-#battle.v3 #b3-app .bx-mv{grid-template-columns:30px minmax(0,1fr) auto;padding:7px 9px 7px 6px;gap:3px 10px;min-height:52px}
-#battle.v3 #b3-app .bx-mv .fc{width:30px;height:30px;font-size:16px}
-#battle.v3 #b3-app .bx-mv .nm{font-size:17.5px}
-#battle.v3 #b3-app .bx-mv .sub{font-size:13.5px}
-#battle.v3 #b3-app .bx-mv .short{font-size:14px}
-#battle.v3 #b3-app .bx-mv .cost{font-size:18px}
-#battle.v3 #b3-app .bx-mv .use{height:40px;line-height:40px;font-size:17px;border-radius:20px}
 #battle.v3 #b3-app #b3-tray{padding:16px 22px;gap:16px;grid-template-columns:minmax(0,1.2fr) 24px minmax(0,1fr)}
 #battle.v3 #b3-app .act p{font-size:17px}
 #battle.v3 #b3-app .bx-chip{font-size:14px;padding:3px 10px}
@@ -233,15 +183,8 @@
 #battle.v3 #b3-app .tgt .k.info,#battle.v3 #b3-app .tgt .k.dx{display:none}
 #battle.v3 #b3-app #b3-tray.open .tgt .k.info{display:flex}
 #battle.v3 #b3-app.det #b3-tray.open .tgt .k.dx{display:flex}
-#battle.v3 #b3-app #b3-deck{grid-area:deck;background:var(--paper)}
 #battle.v3 #b3-app #b3-dh{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:10px;padding:2px 8px}
 #battle.v3 #b3-app #b3-dh .bx-sw{display:flex}
-#battle.v3 #b3-app #b3-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;align-items:stretch;gap:4px;padding:4px 6px 6px}
-#battle.v3 #b3-app .bx-grp{display:none}
-#battle.v3 #b3-app .bx-mv{min-height:50px;align-content:start;border-bottom:0;box-shadow:inset 0 0 0 1.5px var(--rule)}
-#battle.v3 #b3-app .bx-mv.sel{box-shadow:inset 0 0 0 2px var(--selrim)}
-#battle.v3 #b3-app .bx-mv .use{height:32px;line-height:32px;font-size:14px}
-#battle.v3 #b3-app .bx-mv .use small{display:none}
 #battle.v3 #b3-app #b3-tray .logline{font-size:15px}
 }
 @container (orientation:portrait) and (max-height:720px){
@@ -252,9 +195,6 @@
 #battle.v3 #b3-app .act p{font-size:13px}
 #battle.v3 #b3-app #b3-dh{padding:2px 8px}
 #battle.v3 #b3-app .bx-sw{min-height:32px}
-#battle.v3 #b3-app .bx-mv{min-height:46px;padding:4px 5px 4px 4px}
-#battle.v3 #b3-app .bx-mv .nm{font-size:13.5px}
-#battle.v3 #b3-app .bx-mv .use{height:28px;line-height:28px;margin-top:3px}
 }
 /* ================= phone on its side: no room under the scene, the tray is a paper caption on the sky ================= */
 @container (orientation:landscape) and (max-height:430px){
@@ -278,12 +218,6 @@
 #battle.v3 #b3-app .bx-pc .l2 .pp,#battle.v3 #b3-app.det .bx-pc .l2 .pp.dx{display:none}
 #battle.v3 #b3-app #b3-dh{padding:4px 6px 3px 8px;gap:3px}
 #battle.v3 #b3-app .bx-meter b{font-size:12.5px}
-#battle.v3 #b3-app .bx-mv{min-height:40px;padding:3px 4px}
-#battle.v3 #b3-app .bx-mv .fc{width:22px;height:22px;font-size:12px}
-#battle.v3 #b3-app .bx-mv .nm{font-size:13px}
-#battle.v3 #b3-app .bx-mv .sub{font-size:12px}
-#battle.v3 #b3-app .bx-mv .cost{font-size:14px}
-#battle.v3 #b3-app .bx-mv .use{height:28px;line-height:28px;margin-top:3px;font-size:14px}
 #battle.v3 #b3-app #b3-tray.log{grid-template-columns:1fr}
 #battle.v3 #b3-app #b3-tray .logline{font-size:13px}
 #battle.v3 #b3-app #b3-tray .logline small{display:none}
@@ -303,10 +237,6 @@
 #battle.v3 #b3-app .bx-pc .nm{font-size:13px}
 #battle.v3 #b3-app .bx-hp{height:6px}
 #battle.v3 #b3-app #b3-dh{padding:4px 8px 4px 10px;gap:3px}
-#battle.v3 #b3-app .bx-grp{padding:4px 2px 2px}
-#battle.v3 #b3-app .bx-mv{min-height:40px;padding:3px 4px}
-#battle.v3 #b3-app .bx-mv .nm{font-size:13px}
-#battle.v3 #b3-app .bx-mv .use{height:28px;line-height:28px;margin-top:3px;font-size:14px}
 #battle.v3 #b3-app .bx-sw{min-height:30px}
 #battle.v3 #b3-app #b3-tray:not(.open) .act p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 #battle.v3 #b3-app #b3-tray:not(.open) .tgt .k{flex-wrap:nowrap;overflow:hidden}}

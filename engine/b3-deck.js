@@ -1,7 +1,7 @@
 'use strict';
 // engine/b3-deck.js: Battle 3's screen (build battleux1, plan claude/battleux-plan.md section 3).
-// One list of moves, "the deck", at the right (upright: under the party). The first tap on a move highlights it, a tap on the highlighted
-// move (its USE bar) uses it, on every device. A tap on a monster or a family member aims the highlighted move; it never uses it.
+// One list of moves, "the deck" (drawn by b3RenderList in engine/b3-book.js, the storybook list). The first tap on a move highlights it, a tap on the highlighted
+// move uses it, on every device (no Use button). A tap on a monster or a family member aims the highlighted move; it never uses it.
 // The tray under the scene reads as one sentence: what the move does, an arrow, the target and what the move would do there. While a move or a
 // monster plays, the tray is the battle log. The words this screen adds live in data/b3-ux-words.js (B3_KIND, B3_SIZE,
 // B3_FORECAST, B3_RUCKUS); a move's one plain line is its `short` field in data/b3-kit-*.js. Layout: b3-deck.css, scoped to #battle.v3.
@@ -157,52 +157,22 @@ function bxKind(x) {
   return S.flavor.map(f=>B3_FLAVORS[f].name).join(' and ')+' '+k;
 }
 
-// ---------- The deck, drawn ----------
-function b3RenderDeck() {
-  const box=$('b3-rows'),head=$('b3-dh'); if(!box||!head||!B3.F) return;
+// ---------- The deck header, drawn: the Pep of whoever is up (what the highlighted move would spend or give) and the Combos gauge ----------
+// The list of moves itself is drawn by b3RenderList (engine/b3-book.js). This header stays until card c-b3port3 puts the Pep on the party cards and the Combos on the Combo bar.
+function b3RenderHead() {
+  const head=$('b3-dh'); if(!head||!B3.F) return;
   const u=B3.actor||B3.F.party.find(p=>p.key===B3.turnOf)||B3.F.party[0],cmd=B3.active&&battle.state==='command'&&B3.ui==='deck',e=cmd?b3Entry():null,W=B3_FORECAST;
   const v=B3.view.u[u.key],pep=v?v.pep:u.pep,det=b3Details();
-  // The deck header: the Pep of whoever is up, with what the highlighted move would spend or give, and the Combos gauge.
   let spend=0,gain=0; if(e&&e.can.ok) { if(e.S&&e.S.slot==='basic') gain=B3_RULES.pep.basic; else if(e.S) spend=e.cost; }
   let pips=''; for(let i=0;i<B3_RULES.pep.max;i++) pips+='<i class="'+(i<pep-spend?'on':i<pep?'spend':i<pep+gain?'gain':'')+'"></i>';
   const rk=Math.round(B3.view.ruckus||0);
   head.innerHTML='<div class="bx-meter" id="b3-pepm"><span class="lab">'+W.pepWord+'</span><span class="pips">'+pips+'</span><b>'+(spend?pep+' → '+(pep-spend):gain?pep+' → '+Math.min(B3_RULES.pep.max,pep+gain):pep)+'</b></div>'+
     '<div class="bx-meter rk" id="b3-rkm"><span class="lab">'+W.combos+'</span><span class="track"><i style="width:'+Math.min(100,rk)+'%"></i></span><b>'+rk+'%</b></div>'+bxSwitch(det);
-  const free=b3Granted()===u;
-  let h=free?'<div class="bx-grp bx-free">'+bxW(W.freeFor,{who:btEsc(u.name)})+'</div>':'',grp='';
-  const has=g=>B3.deck.some(x=>x.grp===g),vn=id=>B3_VIBES[id]?'<span class="dx">· '+btEsc(B3_VIBES[id].name)+'</span>':'';
-  const gname={ruckus:W.group.ruckus,main:W.group.main+vn(u.vibe),pocket:W.group.pocket+vn(u.pocket)+vn(u.pocket2),any:W.group.any};
-  (B3.ui==='done'?[]:B3.deck).forEach((x,i)=>{   // the fight is over: no moves, only Continue in the tray
-    if(x.grp!==grp) { grp=x.grp; if(x.grp!=='basic'&&!free&&(x.grp!=='main'||has('pocket')||has('ruckus')||has('any'))) h+='<div class="bx-grp">'+gname[x.grp]+'</div>'; }
-    const S=x.S,sel=cmd&&i===B3.sel,lack=!x.can.ok&&S&&x.cost>pep&&B3.actor,need=S?x.cost-pep:0,why=btEsc(lack?bxW(W.needMore,{n:need}):x.can.why);
-    const rose=b3pOn();   // Rose Mode (engine/b3-pictures.js): the flavor is its emoji picture, the price is drops, the recommended move says so with a star
-    const fl=x.ruckus?(rose?bpIcon('b3_ruckus',28):'<span class="fc gold">'+BX_IC.razzle+'</span>'):rose?S.flavor.map(f=>bpIcon(B3P_FLAV[f],28)).join(''):S.flavor.map(bxFlIcon).join('');
-    const pv=x.can.ok&&bxPeeve(x,sel,u)?'<i class="tag pv">'+W.peeveTag+'</i>':'';
-    const dr=rose&&!x.ruckus?'<span class="dr">'+b3pDrops(S.slot==='basic'?0:x.cost,13)+'</span>':'';
-    const cost=x.ruckus?'<span class="cost rk">'+x.P.cost+'%</span>':S.slot==='basic'?'<span class="cost gain">'+'+'+B3_RULES.pep.basic+' <small>'+W.pepWord+'</small></span>':x.cost?'<span class="cost">'+x.cost+' <small>'+W.pepWord+'</small></span>':'<span class="cost free">'+W.free+'</span>';
-    const rt=rose&&x.rec?'<i class="tag rt">'+bpIcon('b3_star',14)+W.recTag+'</i>':'';
-    const short=x.ruckus?B3_RUCKUS[x.ruckus].short:(S.short||'');
-    const useTxt=x.can.ok?W.use+'<small>'+(B3.keys?W.useKey:W.useTap)+'</small>':why;
-    h+='<button type="button" class="bx-mv'+(sel?' sel':'')+(x.can.ok?'':' no')+(x.ruckus?' ruck':'')+(x.rec?' rec':'')+'" data-i="'+i+'" data-id="'+btEsc(x.id)+'">'+
-      '<span class="fl">'+fl+'</span><span class="nm"><i class="kb">'+(i+1)+'</i>'+btEsc(x.name)+'</span>'+cost+
-      '<span class="sub"><span class="kd">'+btEsc(bxKind(x))+'</span>'+dr+pv+rt+(x.can.ok?'':'<span class="need">'+why+'</span>')+'</span>'+
-      (det&&short?'<span class="short dx">'+btEsc(short)+'</span>':'')+'<span class="use">'+useTxt+'</span></button>';
-  });
-  box.innerHTML=h; $('b3-deck').classList.toggle('busy',!cmd);
+  head.classList.toggle('busy',!cmd);
   $('b3-app').classList.toggle('keys',!!B3.keys); $('b3-app').classList.toggle('det',det);
-  b3DeckScroll();
 }
 // The DETAILS switch, the menu's switch (.m2-tog's look): one in the turn bar on wide screens, one in the deck header when held upright.
 const bxSwitch=on=>'<button type="button" class="bx-sw'+(on?' on':'')+'" data-tool="details" role="switch" aria-checked="'+on+'" aria-pressed="'+on+'"><span>'+B3_FORECAST.details+'</span><i></i></button>';
-// Keep the highlighted move inside the deck's box. Called again at the end of b3Render, because the tray (drawn after the deck) can change the deck's height.
-function b3DeckScroll() {
-  const box=$('b3-rows'),sel=box&&box.querySelector('.bx-mv.sel'); if(!sel) return;
-  // Layout offsets, not screen rectangles: on the rotated stage the screen rectangles are turned a quarter, the scroll is not.
-  if(box.clientHeight<=0||sel.offsetParent!==box) return;
-  const top=sel.offsetTop,bot=top+sel.offsetHeight;
-  if(bot>box.scrollTop+box.clientHeight) box.scrollTop=bot-box.clientHeight+6; else if(top<box.scrollTop) box.scrollTop=Math.max(0,top-6);
-}
-
 // ---------- Party cards: face, name, HP bar and HP; MARKED or NEXT TARGET. Details: Pep (not for whoever is up: the deck header has it),
 // status chips (3 at most), BACK, the Portable Counter, the shield and the "/max" of HP ----------
 function b3RenderParty() {
@@ -364,7 +334,7 @@ function b3Key(e) {
   if(c==='KeyL') { if(!e.repeat) toggleLayout(); return; }
   if(c==='KeyF') { if(!e.repeat) b3Speed(); return; }
   B3.keys=true;
-  if(c==='KeyI') { if(!e.repeat) { b3IKey(); b3RenderDeck(); } return; }
+  if(c==='KeyI') { if(!e.repeat) b3IKey(); return; }
   const dg=/^(Digit|Numpad)([1-9])$/.exec(c);
   if(dg) { e.preventDefault(); if(!e.repeat&&B3.ui==='deck'&&battle.state==='command'&&!B3.sheet) b3Select(Number(dg[2])-1); return; }
   if(dirs[c]) { e.preventDefault(); b3Dir(dirs[c]); }
@@ -402,7 +372,7 @@ const b3UnitAt=(cx,cy)=>{ const q=btCanvasPt(cx,cy); if(!q||!q.inside) return nu
 (function b3Wire() {
   const app=$('b3-app'),cv=$('battle-canvas'); if(!app||!cv) return;
   // A pointer takes over from the keys. Patch the hint in place: rebuilding the rows here would replace the row under the finger before the click lands on it.
-  app.addEventListener('pointerdown',()=>{ if(!B3.keys) return; B3.keys=false; if(!B3.active) return; app.classList.remove('keys'); document.querySelectorAll('#b3-rows .bx-mv .use small').forEach(n=>{ n.textContent=B3_FORECAST.useTap; }); },true);
+  app.addEventListener('pointerdown',()=>{ if(!B3.keys) return; B3.keys=false; if(!B3.active) return; app.classList.remove('keys'); const k=document.querySelector('#b3-list .keys'); if(k) k.remove(); },true);
   app.addEventListener('click',e=>{
     if(!B3.active) return;
     const tool=e.target.closest('[data-tool]');
@@ -412,7 +382,7 @@ const b3UnitAt=(cx,cy)=>{ const q=btCanvasPt(cx,cy); if(!q||!q.inside) return nu
     if(e.target.closest('[data-close]')) { b3Back(); return; }
     const sh=e.target.closest('[data-sheet]'); if(sh) { b3OpenSheet(sh.dataset.sheet); return; }
     if(e.target.closest('#b3-sheet')) return;
-    const mv=e.target.closest('.bx-mv[data-i]'); if(mv) { b3Pick(Number(mv.dataset.i)); return; }
+    const mv=e.target.closest('#b3-list [data-i]'); if(mv) { b3Pick(Number(mv.dataset.i)); return; }
     const pc=e.target.closest('.bx-pc[data-i]'); if(pc) { b3TapUnit(B3.F.party[Number(pc.dataset.i)]); return; }
     if(e.target.closest('#b3-tray')) { const T=$('b3-tray'); T.classList.toggle('open'); return; }
   });

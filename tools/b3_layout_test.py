@@ -37,14 +37,14 @@ fails=[]; shots=[]
 CHECK="""()=>{
   const out={bad:[],n:0}; const bat=document.getElementById('battle').getBoundingClientRect();
   const inside=(r,b,slack)=>r.left>=b.left-slack&&r.right<=b.right+slack&&r.top>=b.top-slack&&r.bottom<=b.bottom+slack;
-  const box=document.getElementById('b3-deck'),rows=document.getElementById('b3-rows'),tray=document.getElementById('b3-tray');
+  const rows=document.querySelector('#b3-list .scr')||document.getElementById('b3-list'),tray=document.getElementById('b3-tray');
   const vis=e=>{ const c=getComputedStyle(e); return c.display!=='none'&&c.visibility!=='hidden'&&e.getBoundingClientRect().width>0; };
   // the deck's scroll box: the element that actually scrolls the rows
   let sc=rows; for(let e=rows;e&&e!==document.body;e=e.parentElement){ if(e.scrollHeight>e.clientHeight+1&&/auto|scroll/.test(getComputedStyle(e).overflowY)){ sc=e; break; } }
   const sb=sc.getBoundingClientRect(),res=[];
-  const rowEls=[...document.querySelectorAll('#b3-rows .bx-mv')];
+  const rowEls=[...document.querySelectorAll('#b3-list .pnl .row[data-i]')];
   const names=rowEls.map(r=>{ const n=r.querySelector('.nm'); return n?n.textContent.trim():''; });
-  const sel=rowEls.findIndex(r=>r.classList.contains('sel'));
+  const sel=rowEls.findIndex(r=>r.classList.contains('hi'));
   const nameCut=rowEls.map((r,i)=>{ const n=r.querySelector('.nm'); if(!n) return null; const rg=document.createRange(); rg.selectNodeContents(n); const t=rg.getBoundingClientRect(),b=n.getBoundingClientRect();
     return t.right>b.right+1||t.bottom>b.bottom+1||n.scrollWidth>n.clientWidth+1||n.scrollHeight>n.clientHeight+1?names[i]:null; });
   const trayText=tray?(tray.scrollHeight>tray.clientHeight+1||tray.scrollWidth>tray.clientWidth+1):false;
@@ -84,11 +84,10 @@ LOOK="""(det)=>{
     if(want!==got) bad.push('the scene shows badges ['+got+'] for '+f.name+', its Pet Peeves are ['+want+']'); }
   if(tray.querySelector('.tgt .lab')&&!tray.querySelector('.tgt.look')) bad.push('the tray says Pet Peeves again');
   // Rose Mode (b3p): the rows carry pictures, with the recommended move starred (set by the test on turn 0 of the first fight)
-  if(window.__bxRose) { const rows=[...document.querySelectorAll('#b3-rows .bx-mv')];
-    if(rows.some(r=>!r.querySelector('.fl img.bi'))) bad.push('Rose Mode: a move has no picture');
-    if(rows.some(r=>!r.classList.contains('ruck')&&!r.querySelector('.sub .dr img'))) bad.push('Rose Mode: a price has no drops');
-    if(rows.some(r=>r.classList.contains('rec'))&&!rows.some(r=>r.classList.contains('rec')&&r.querySelector('.tag.rt img'))) bad.push('Rose Mode: the recommended move has no star and word');
-    if(det===0) for(const el of document.querySelectorAll('#b3-rows .bx-mv .dx')) if(shown(el)) bad.push('Rose Mode, DETAILS off: a detail shows'); }
+  if(window.__bxRose) { const rows=[...document.querySelectorAll('#b3-list .pnl .row[data-i]')];
+    if(rows.some(r=>!r.querySelector('.ic .em img'))) bad.push('Rose Mode: a move has no picture');
+    if(rows.some(r=>!r.querySelector('.pc2'))) bad.push('Rose Mode: a move has no price');
+    if(rows.some(r=>r.classList.contains('rec'))&&!rows.some(r=>r.classList.contains('rec')&&r.querySelector('.tag.rec'))) bad.push('Rose Mode: the recommended move has no tag'); }
   return bad;
 }"""
 SPY="""()=>{ if(!window.__bxBSpy){ window.__bxBSpy=window.b3PeeveBadges; window.b3PeeveBadges=function(f){ const r=window.__bxBSpy.apply(this,arguments); if(window.__bxBadges) window.__bxBadges[f.key]=r; return r; }; } window.__bxBadges={};
@@ -99,7 +98,7 @@ def look(pg,det,pt):
 def end_check(pg,name):
     """Finish the fight with a win: the tray adds only what the win paid and Continue, the deck holds no moves."""
     pg.evaluate("()=>{ for(const f of B3.F.foes) f.hp=0; const c={beats:[],g:'end',actor:null,ledger:{}}; b3KoCheck(B3.F,c); b3CheckOver(B3.F); b3Finish(); }"); pg.wait_for_timeout(300)
-    v=pg.evaluate("()=>({tray:document.getElementById('b3-tray').innerText,rows:document.querySelectorAll('#b3-rows .bx-mv').length,go:!!document.querySelector('#b3-tray [data-done]')})")
+    v=pg.evaluate("()=>({tray:document.getElementById('b3-tray').innerText,rows:document.querySelectorAll('#b3-list .pnl .row[data-i]').length,go:!!document.querySelector('#b3-tray [data-done]')})")
     if 'wins' in v['tray']: fails.append(f'{name} end: the tray repeats the win the scene shows: {v["tray"][:60]}')
     if v['rows']: fails.append(f'{name} end: {v["rows"]} moves are still in the deck')
     if not v['go']: fails.append(f'{name} end: no Continue')

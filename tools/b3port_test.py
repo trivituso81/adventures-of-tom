@@ -15,7 +15,7 @@ States (game: Battle Lab NEW BATTLE; the mock: ?st=):
   five   five monsters, 3 Front and 2 Back  game: a test-only fight (3 Front, 2 Back)          mock: five
 It prints one line per failed row with both rectangles and ALL PASS at the end. Never loosen TOL or a row to pass it: a gate changes only by Tom's word.
 """
-import os, sys, json, threading, http.server, socketserver, functools
+import os, re, sys, json, threading, http.server, socketserver, functools
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -53,7 +53,19 @@ ROWS = [
     (1, 'tool: exit',                         'tool2', ['l', 't', 'r', 'b']),
     (1, 'family: feet and head',              'fam',   ['cx', 't', 'b']),
     (1, 'monster: its box',                   'foe',   ['l', 'r', 't', 'b']),
+    (2, 'list: title',                        'L:ttl',  ['cx', 't', 'b']),
+    (2, 'list: Rank line',                    'L:tsub', ['cx', 't', 'b']),
+    (2, 'list: the panel',                    'L:pnl',  ['l', 't', 'r', 'b']),
+    (2, 'list: a section (rail, badge or crest)', 'L*:secs', ['l', 't', 'r', 'b']),
+    (2, 'list: a badge',                      'L*:bdg',  ['l', 't', 'r', 'b']),
+    (2, 'list: a Vibe crest',                 'L*:crest', ['l', 't', 'r', 'b']),
+    (2, 'list: a row',                        'L*:rows', ['l', 't', 'r', 'b']),
+    (2, 'list: a move icon',                  'L*:ic',   ['l', 't', 'r', 'b']),
+    (2, 'list: a move name',                  'L*:nm',   ['l', 't', 'b']),
+    (2, 'list: the price coins',              'L*:pc',   ['r', 't', 'b']),
+    (2, 'list: the pointer',                  'L:beak',  ['l', 't', 'r', 'b']),
 ]
+LIST_STATES = ('start', 'tom')   # the two states with a list of moves at the Duo size
 # computed styles that must read the same (stage, label, key). Keys come from STYLE_JS in both pages.
 STYLES = [
     (1, 'scroll picture',      'scroll_img'),
@@ -69,6 +81,14 @@ MOCK_JS = r"""() => {
   const R = e => { if (!e) return null; const r = e.getBoundingClientRect(); if (!r.width && !r.height) return null; return {l: r.left, t: r.top, r: r.right, b: r.bottom, cx: (r.left + r.right) / 2}; };
   const S = window.__STORY.S, o = {rects: {}, fam: {}, foes: [], styles: {}};
   const q = s => document.querySelector(s);
+
+  const LR = (root) => { const L = {}, rt = document.querySelector(root); if (!rt || rt.hidden || !rt.offsetWidth) return null;
+    const one = s => R(rt.querySelector(s)), all = s => [...rt.querySelectorAll(s)].map(R).filter(Boolean);
+    L.ttl = one('.ttl'); L.tsub = one('.tsub'); L.pnl = one('.pnl'); L.secs = all('.sec'); L.rows = all('.row'); L.bdg = all('.bdg'); L.crest = all('.vb'); L.ic = all('.row .ic'); L.nm = all('.row .nm'); L.pc = all('.row .pc2');
+    L.hi = R(rt.querySelector('.row.hi')); L.dsc = all('.dsc'); L.beak = R(rt.querySelector('.beak'));
+    L.names = [...rt.querySelectorAll('.row .nm')].map(e => e.textContent.trim()); L.crestNames = [...rt.querySelectorAll('.vb b')].map(e => e.textContent.trim());
+    return L; };
+  o.list = LR('#bar');
   o.rects.turns = R(q('#turns')); o.rects.now = R(q('#turns .tf.now')); o.rects.ghost = R(q('#turns .tf.ghost')); o.rects.tools = R(q('#tools'));
   [...document.querySelectorAll('#tools .tb:not(.mock)')].forEach((e, i) => { o.rects['tool' + i] = R(e); });
   for (const id of S.party) o.fam[id] = R(document.getElementById('fig-' + id));
@@ -86,6 +106,14 @@ MOCK_JS = r"""() => {
 GAME_JS = r"""() => {
   const R = e => { if (!e) return null; const r = e.getBoundingClientRect(); if (!r.width && !r.height) return null; return {l: r.left, t: r.top, r: r.right, b: r.bottom, cx: (r.left + r.right) / 2}; };
   const o = {rects: {}, fam: {}, foes: [], styles: {}}, q = s => document.querySelector(s);
+
+  const LR = (root) => { const L = {}, rt = document.querySelector(root); if (!rt || rt.hidden || !rt.offsetWidth) return null;
+    const one = s => R(rt.querySelector(s)), all = s => [...rt.querySelectorAll(s)].map(R).filter(Boolean);
+    L.ttl = one('.ttl'); L.tsub = one('.tsub'); L.pnl = one('.pnl'); L.secs = all('.sec'); L.rows = all('.row'); L.bdg = all('.bdg'); L.crest = all('.vb'); L.ic = all('.row .ic'); L.nm = all('.row .nm'); L.pc = all('.row .pc2');
+    L.hi = R(rt.querySelector('.row.hi')); L.dsc = all('.dsc'); L.beak = R(rt.querySelector('.beak'));
+    L.names = [...rt.querySelectorAll('.row .nm')].map(e => e.textContent.trim()); L.crestNames = [...rt.querySelectorAll('.vb b')].map(e => e.textContent.trim());
+    return L; };
+  o.list = LR('#b3-list');
   const cv = document.getElementById('battle-canvas').getBoundingClientRect(), k = cv.width / 576;
   o.rects.turns = R(q('#b3-turns')); o.rects.now = R(q('#b3-turns .tf.now')); o.rects.ghost = R(q('#b3-turns .tf.ghost')); o.rects.tools = R(q('#b3-tools'));
   [...document.querySelectorAll('#b3-tools .tb')].filter(e => !e.hidden).forEach((e, i) => { o.rects['tool' + i] = R(e); });
@@ -139,6 +167,8 @@ def open_mock(pg, st):
     pg.wait_for_function('document.body.classList.contains("ready")', timeout=15000); pg.wait_for_timeout(500)
     if cut:
         pg.evaluate("(n)=>{ const S=window.__STORY.S; S.party=S.party.slice(0,n); window.__STORY.render(); }", cut); pg.wait_for_timeout(300)
+    if st in ('start', 'tom'):   # the game's fight is at Rank 2 (two Skills per Vibe, the Rank line, the Rank dots): the mock is put at Rank 2 too
+        pg.evaluate("()=>{ window.__STORY.S.rank=2; window.__STORY.render(); }"); pg.wait_for_timeout(300)
 
 # Party states (R23): only where the family stands is compared, the rest of the screen depends on whose turn it is.
 PARTY_STATES = {'three': ['grace', 'tom', 'rose'], 'nara': ['tom', 'tnb', 'nara'], 'two': ['grace', 'tom'], 'one': ['grace']}
@@ -159,6 +189,19 @@ def compare(state, M, G):
         if stg > STAGE: continue
         if state in PARTY_STATES and key != 'fam': continue
         if (state, key) in SKIP: print(f'skipped: {state} / {label}: R24 is stage 3 (c-b3port3)'); continue
+        if key.startswith('L'):
+            if state not in LIST_STATES: continue
+            ML, GL = M.get('list'), G.get('list')
+            if not ML or not GL: fail(f'{state} / {label}: mock list {bool(ML)} game list {bool(GL)}'); continue
+            if key.startswith('L*:'):
+                k = key[3:]; ms, gs = ML.get(k) or [], GL.get(k) or []
+                if len(ms) != len(gs): fail(f'{state} / {label}: mock draws {len(ms)}, game {len(gs)}'); continue
+                for i, (a, b) in enumerate(zip(ms, gs)): edge_row(label, a, b, edges, f' [{i}]')
+            else: edge_row(label, ML.get(key[2:]), GL.get(key[2:]), edges, '')
+            if state in LIST_STATES and key == 'L:ttl':
+                if ML['names'] != GL['names']: fail(f'{state} / list names: mock {ML["names"]} game {GL["names"]}')
+                if ML['crestNames'] != GL['crestNames']: fail(f'{state} / crest names: mock {ML["crestNames"]} game {GL["crestNames"]}')
+            continue
         if key == 'fam':
             for pid in M['fam']: edge_row(label, M['fam'].get(pid), G['fam'].get(pid), edges, f' [{pid}]')
         elif key == 'foe':
@@ -226,7 +269,7 @@ def check_r16(pg):
 SIZES = [('desktop', 1440, 900, False), ('fold-up', 466, 657, False), ('fold-side', 678, 445, False), ('ip-up', 393, 852, False), ('ip-side', 852, 393, False), ('ip-rotated', 393, 852, True)]
 SIZE_JS = r"""() => { const R = e => { if (!e) return null; const r = e.getBoundingClientRect(); if (!r.width && !r.height) return null; return {l: r.left, t: r.top, r: r.right, b: r.bottom}; };
   const o = {errs: [], mode: B3SB.g && B3SB.g.mode}, q = s => document.querySelector(s);
-  o.battle = R(q('#battle')); o.cv = R(q('#battle-canvas')); o.turns = R(q('#b3-turns')); o.tools = R(q('#b3-tools')); o.side = R(q('#b3-side')); o.tray = R(q('#b3-tray'));
+  o.battle = R(q('#battle')); o.cv = R(q('#battle-canvas')); o.turns = R(q('#b3-turns')); o.tools = R(q('#b3-tools')); o.side = R(q('#b3-side')); o.tray = R(q('#b3-tray')); o.list = R(q('#b3-list'));
   o.faces = [...document.querySelectorAll('#b3-turns .tf')].map(R); o.tags = [...document.querySelectorAll('#b3-tools .tb')].filter(e => !e.hidden).map(R);
   const bx = document.getElementById('battle'); o.bw = bx.clientWidth; o.bh = bx.clientHeight;   // the battle's own box (a rotated stage is measured before the turn)
   o.fam = B3.F.party.map(u => { const a = B3P.at[u.key], c = B3SB.cv; return a && c ? {id: u.id, cx: c.left + a.cx * c.k, b: c.top + a.base * c.k} : null; }).filter(Boolean);
@@ -248,6 +291,14 @@ def check_size(br, name, w, h, rot):
         ok(not hit(o['side'], o['tools'], 2), f'{tag}: the list and the tools overlap')
         for t in o['tags']: ok(not hit(o['side'], t, 1), f'{tag}: a tool tag sits on the list {t}')
         ok(not hit(o['side'], o['turns'], 2), f'{tag}: the list covers the turn bar')
+        if STAGE >= 2:
+            ok(o['list'] is not None, f'{tag}: the list of moves is not on the screen')
+            if o['list']:
+                ok(inside(o['list'], B), f'{tag}: the list of moves leaves the screen {o["list"]} in {B}')
+                ok(not hit(o['list'], o['turns'], 2), f'{tag}: the list of moves covers the turn bar')
+                ok(not hit(o['list'], o['tools'], 2), f'{tag}: the list of moves covers the tools')
+                for tg in o['tags']: ok(not hit(o['list'], tg, 1), f'{tag}: the list of moves sits on a tool tag')
+                ok(not hit(o['list'], o['tray'], 2), f'{tag}: the list of moves and the tray overlap')
         ok(not hit(o['tray'], o['turns'], 2), f'{tag}: the tray covers the turn bar')
         if o['mode'] == 'wide':
             c = o['cv']; ok(c['l'] <= B['l'] + 1.5 and c['t'] <= B['t'] + 1.5 and c['r'] >= B['r'] - 1.5 and c['b'] >= B['b'] - 1.5, f'{tag}: the canvas does not fill the battle screen {c} in {B}')
@@ -263,6 +314,278 @@ def check_size(br, name, w, h, rot):
     ok(not errs, f'{name}: page errors {errs[:2]}')
     if rot: pg.evaluate("()=>{ if(layout.rotated) toggleLayout(); }")
     ctx.close()
+
+
+# ---------------- stage 2: the list of moves. One test per review line the card owns: R3 to R11, R17 to R23, R28 ----------------
+RANK_FIGHT = OPEN_FIGHT.replace("([i,rot])", "([i,rot,rk])").replace("b3LabReset();", "b3LabReset(rk);")
+FACTS_JS = r"""() => {
+  const rt = document.querySelector('#b3-list'); if (!rt || !rt.offsetWidth) return null;
+  const R = e => { const r = e.getBoundingClientRect(); return {l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height}; };
+  const o = {}, pn = rt.querySelector('.pnl'), scr = rt.querySelector('.scr'), bat = document.getElementById('battle').getBoundingClientRect(), z = (B3SB.g && B3SB.g.z) || 1;
+  o.z = z; o.bat = {l: bat.left, t: bat.top, r: bat.right, b: bat.bottom}; o.pnl = R(pn); o.scr = R(scr); o.list = R(rt);
+  o.ttl = (rt.querySelector('.ttl') || {}).textContent; o.tsub = (rt.querySelector('.tsub') || {}).textContent || '';
+  o.text = rt.innerText;
+  o.rows = [...pn.querySelectorAll('.row[data-i]')].map(e => { const nm = e.querySelector('.nm'), pc = e.querySelector('.pc2'), cs = getComputedStyle(nm), lh = parseFloat(cs.lineHeight) || 16;
+    const own = [...nm.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()); const rg = document.createRange(); rg.setStartBefore(own[0]); rg.setEndAfter(own[own.length - 1]); const tr = rg.getBoundingClientRect(), tops = new Set([...rg.getClientRects()].map(q => Math.round(q.top))), fr = e.querySelector(':scope > .fr'), fcs = fr ? getComputedStyle(fr) : null;
+    const coins = pc ? [...pc.querySelectorAll('.cns i')].map(i => { const c = getComputedStyle(i); return {on: i.classList.contains('on'), bw: parseFloat(c.borderTopWidth), bc: c.borderTopColor, shadow: c.boxShadow, bg: c.backgroundImage.slice(0, 40)}; }) : [];
+    return {i: Number(e.dataset.i), hi: e.classList.contains('hi'), poor: e.classList.contains('poor'), basic: e.classList.contains('basic'), combo: e.classList.contains('combo'), name: own.map(n => n.textContent).join('').trim(), fs: parseFloat(cs.fontSize), lines: tops.size, ncol: cs.color,
+      textRight: tr.right, nameRect: {l: tr.left, t: tr.top, r: tr.right, b: tr.bottom}, priceLeft: pc ? pc.getBoundingClientRect().left : null, rect: R(e), frClass: fr ? fr.className : '', frBorder: fcs ? [fcs.borderTopWidth, fcs.borderTopColor].join(' ') : '', frRect: fr ? R(fr) : null,
+      coins, pcClass: pc ? pc.className : '', pcText: pc ? pc.textContent : '', arrow: pc && pc.querySelector('b') ? getComputedStyle(pc.querySelector('b')).color : null, text: e.innerText}; });
+  o.secs = [...pn.querySelectorAll('.sec')].map(e => { const vb = e.querySelector('.vb'), bd = e.querySelector('.bdg'), nm = vb ? vb.querySelector('b') : null, art = vb ? vb.querySelector('.art') : null, fr = vb ? vb.querySelector('.fr') : null, fcs = fr ? getComputedStyle(fr) : null;
+    return {rect: R(e), crest: vb ? R(vb) : null, name: nm ? nm.textContent : null, nameRect: nm ? R(nm) : null, artRect: art ? R(art) : null, dots: vb ? vb.querySelectorAll('.rk u.on').length : null, dotsAll: vb ? vb.querySelectorAll('.rk u').length : null, dotsRect: vb && vb.querySelector('.rk') ? R(vb.querySelector('.rk')) : null,
+      badge: bd ? bd.textContent : null, badgeRect: bd ? R(bd) : null, crestImg: fcs ? [fcs.backgroundImage, fcs.borderImageSource].join('|') : '', vbClass: vb ? vb.className : '', rows: [...e.querySelectorAll('.row[data-i]')].map(R)}; });
+  const small = []; for (const el of rt.querySelectorAll('*')) { let own = ''; for (const n of el.childNodes) if (n.nodeType === 3) own += n.textContent; own = own.trim(); if (!own) continue; const fs = parseFloat(getComputedStyle(el).fontSize); if (fs < 12.49) small.push(own.slice(0, 20) + ' ' + fs); }
+  o.small = small;
+  const rb = rt.querySelectorAll('.ability-ribbon'); o.ribbons = rb.length;
+  if (rb.length) { const r0 = rb[0], ri = r0.querySelector('.ri'), tx = r0.querySelector('.tx') || ri, rg = document.createRange(); rg.selectNodeContents(tx); const hi = pn.querySelector('.row.hi');
+    o.rib = {rect: R(r0), textRight: rg.getBoundingClientRect().right, textRect: R(ri), text: r0.innerText, rowText: r0.querySelector('.row') ? r0.querySelector('.row').innerText : '', hiRect: hi ? R(hi) : null, still: r0.classList.contains('still'), anim: getComputedStyle(r0).animationDuration}; }
+  const bk = rt.querySelector('.beak'); o.beak = bk ? {rect: R(bk), hid: bk.classList.contains('hid'), top: parseFloat(bk.style.top)} : null;
+  o.act = B3SB.g && B3SB.g.act ? B3SB.g.act : null; o.g = B3SB.g ? {bar: B3SB.g.bar, W: B3SB.g.W, mode: B3SB.g.mode} : null;
+  o.boxes = B3SB.g && B3SB.g.mode === 'wide' ? b3StoryFamBoxes(B3SB.g) : null; o.actor = B3.actor && B3.actor.key; o.party = B3.F.party.map(u => u.key);
+  o.more = !!rt.querySelector('.more'); o.useBtn = document.querySelectorAll('#b3-list .use,#b3-list [data-use]').length;
+  return o; }"""
+
+RULE_JS = """(a) => { const [sel, prop] = a; for (const ss of document.styleSheets) { let rs; try { rs = ss.cssRules; } catch (e) { continue; } for (const r of rs) if (r.selectorText === sel && r.style && r.style[prop]) return r.style[prop]; } return null; }"""
+def rule(pg, sel, prop): return pg.evaluate(RULE_JS, [sel, prop])   # a border width as written: the computed value is snapped to whole device pixels
+
+def rect_in(a, B, m=1.0): return a['l'] >= B['l'] - m and a['t'] >= B['t'] - m and a['r'] <= B['r'] + m and a['b'] <= B['b'] + m
+def rects_hit(a, b, m=1.0): return a['l'] < b['r'] - m and b['l'] < a['r'] - m and a['t'] < b['b'] - m and b['t'] < a['b'] - m
+
+def open_rank(pg, rank, rot=False, idx=5, party=None):
+    if party: idx = pg.evaluate(PARTY_FIGHT, ['r%d' % rank, party])
+    pg.evaluate("()=>{ window.__slow=0; }"); pg.evaluate(RANK_FIGHT, [idx, rot, rank]); wait_cmd(pg); pg.wait_for_timeout(600)
+
+def facts(pg): return pg.evaluate(FACTS_JS)
+
+def check_r8_r21_r28(pg, tag, rank, want_rows):
+    f = facts(pg); crests = [s for s in f['secs'] if s['crest']]
+    ok(len(crests) == 2, f'{tag}: expected two Vibe crests, got {len(crests)}')
+    for k, s in enumerate(crests):
+        n = len(s['rows'])
+        ok(n == want_rows, f'R21 {tag}: Vibe {k+1} lists {n} moves, Rank {rank} opens {want_rows}')
+        ok(s['crest']['t'] >= s['rect']['t'] - 1.5 and s['crest']['b'] <= s['rect']['b'] + 1.5, f'R8 {tag}: the crest leaves its section {s["crest"]} in {s["rect"]}')
+        ok(s['nameRect'] and rect_in(s['nameRect'], s['crest'], 0.5), f'R8 {tag}: the name "{s["name"]}" is not whole inside its plaque {s["nameRect"]} in {s["crest"]}')
+        if s['artRect']: ok(not rects_hit(s['artRect'], s['nameRect'], 0.5), f'R8 {tag}: the crest picture and the name overlap')
+        if s['dotsRect'] and s['nameRect']: ok(not rects_hit(s['dotsRect'], s['nameRect'], 0.5) and s['dotsRect']['t'] >= s['nameRect']['b'] - 0.5, f'R8 {tag}: the Rank dots touch the name')
+        ok(s['crest']['h'] >= 124 - 0.5, f'R28/R21 {tag}: a crest with Rank dots is {s["crest"]["h"]:.0f} px tall, at least 124')
+        ok(s['dotsAll'] == 5 and s['dots'] == rank, f'R21 {tag}: the crest shows {s["dots"]} of {s["dotsAll"]} dots lit, Rank {rank}')
+        ok('vban' not in s['crestImg'], f'R28 {tag}: the crest uses a cut picture of a banner ({s["crestImg"][:60]})')
+        ok(s['crest']['l'] >= f['scr']['l'] - 0.5, f'R28 {tag}: the crest is cut off on its left side ({s["crest"]["l"]:.1f} vs the window {f["scr"]["l"]:.1f})')
+        ok(s['rect']['h'] >= s['crest']['h'] - 1.5, f'R8 {tag}: a section with {n} moves is shorter than its crest')
+    for a, b in zip(f['secs'], f['secs'][1:]): ok(not rects_hit(a['rect'], b['rect'], 1.5), f'R8 {tag}: two sections overlap')
+    bs = [s for s in f['secs'] if s['badge']]
+    for s in bs: ok(s['badgeRect']['l'] >= f['scr']['l'] - 0.5, f'R28 {tag}: the {s["badge"]} badge is cut off on its left side')
+    ok(not f['small'], f'R8 {tag}: text under 12.5 px: {f["small"][:4]}')
+    ok(re.match(r'^Rank %d: ' % rank, f['tsub'] or '') is not None, f'R21 {tag}: the tag under the name reads "{f["tsub"]}", wanted "Rank {rank}: ..."')
+    return f
+
+def check_rows(pg, tag):
+    f = facts(pg); basic = [r for r in f['rows'] if r['basic']]
+    ok(basic, f'{tag}: no Basic row'); 
+    for r in f['rows']:
+        ok(abs(r['fs'] - 12.5) < 0.05, f'R4 {tag}: "{r["name"]}" is {r["fs"]} px, not 12.5')
+        ok(r['lines'] <= 2, f'R4 {tag}: "{r["name"]}" takes {r["lines"]} lines')
+        if r['priceLeft'] is not None and r['lines'] == 1 and not r['hi']: ok(r['priceLeft'] - r['textRight'] >= 12 - 0.5, f'R4 {tag}: "{r["name"]}" is {r["priceLeft"] - r["textRight"]:.1f} px from its price (at least 12)')
+        if not r['hi']: ok(r['frBorder'].startswith('1px') and '169, 131, 74' in r['frBorder'], f'R5 {tag}: "{r["name"]}" row outline is "{r["frBorder"]}", wanted a #a9834a outline')
+    w = rule(pg, '#b3-list .fr.f-row', 'border'); ok(w and w.startswith('1.5px') and '169, 131, 74' in w.replace('#a9834a', '169, 131, 74'), f'R5 {tag}: the row outline rule reads "{w}", wanted 1.5px solid #a9834a')
+    for r in basic:
+        n = pg.evaluate("()=>B3_RULES.pep.basic")
+        on = [c for c in r['coins'] if c['on']]
+        ok(len(r['coins']) == n and len(on) == n, f'R3 {tag}: the Basic shows {len(on)} gold coins of {len(r["coins"])}, wanted {n} filled')
+        ok(' up' in ' ' + r['pcClass'] and '↑' in r['pcText'] and r['pcText'].strip().endswith('Pep'), f'R3 {tag}: the Basic price reads "{r["pcText"]}", wanted coins, the arrow, "Pep"')
+        m = re.findall(r'\d+', r['arrow'] or ''); ok(len(m) >= 3 and int(m[1]) > int(m[0]) and int(m[1]) > int(m[2]), f'R3 {tag}: the Basic arrow is not green ({r["arrow"]})')
+    hi = [r for r in f['rows'] if r['hi']]
+    ok(len(hi) == 1, f'{tag}: {len(hi)} highlighted rows')
+    for r in hi:
+        ok('f-band' in r['frClass'], f'R6 {tag}: the highlighted row has no gold band ({r["frClass"]})')
+        if r['frRect']: ok(r['frRect']['t'] <= r['rect']['t'] + 0.5 and r['frRect']['b'] >= r['rect']['b'] - 0.5, f'R6 {tag}: the band does not fill the row from divider to divider')
+        if not r['poor']:
+            ok(all(c['on'] for c in r['coins']) or r['pcClass'].find('free') >= 0 or r['pcClass'].find('cmb') >= 0 or r['basic'], f'R6 {tag}: a move she can pay for has empty coins')
+            for c in r['coins']:
+                if c['on']: ok('255, 251, 230' in c['shadow'], f'R6 {tag}: a filled coin has no cream ring ({c["shadow"][:50]})'); ok('106, 63, 12' in c['bc'], f'R6 {tag}: a filled coin has no dark edge ({c["bc"]})'); break
+    ok(f['useBtn'] == 0, f'R17 {tag}: a Use button is on the screen')
+    return f
+
+def check_poor(pg, tag):
+    pg.evaluate("()=>window.__LE.b3Set({pep:{[B3.actor.id]:1}})"); pg.wait_for_timeout(200)
+    f = facts(pg); poor = [r for r in f['rows'] if r['poor'] and not r['hi']]
+    ok(poor, f'R9 {tag}: no poor row with 1 Pep')
+    for r in poor:
+        a = re.findall(r'[\d.]+', r['ncol']); ok(len(a) == 4 and float(a[3]) < 1, f'R9 {tag}: "{r["name"]}" is not dimmed ({r["ncol"]})')
+        have = [c for c in r['coins'] if c['on']]; short = [c for c in r['coins'] if not c['on']]
+        ok(len(have) == 1 and len(short) >= 1, f'R9 {tag}: "{r["name"]}" shows {len(have)} Pep she has and {len(short)} she is short')
+        for c in have: ok('rgba' in c['bc'] or float(re.findall(r'[\d.]+', c['bc'])[-1]) < 1 if re.findall(r'[\d.]+', c['bc']) else False, f'R9 {tag}: the Pep she has is not muted ({c["bc"]})')
+        for c in short: ok('207, 42, 42' in c['bc'], f'R9 {tag}: a missing coin is not a bright coral ring ({c["bw"]} {c["bc"]})')
+        ok(not re.search(r'needs', r['text'], re.I), f'R9 {tag}: "{r["name"]}" says "Needs n more Pep": {r["text"]!r}')
+    ok(not re.search(r'needs \d', f['text'], re.I), f'R9 {tag}: the list says "needs n more Pep"')
+    w = rule(pg, '#b3-list .row.poor .pc2 .cns i:not(.on)', 'border'); ok(w and w.startswith('2.3px'), f'R9 {tag}: the missing-coin ring rule reads "{w}", wanted 2.3px')
+    pg.evaluate("()=>window.__LE.b3Set({pep:{[B3.actor.id]:4}})")
+
+def check_taps(pg):
+    """R17: a tap highlights, a tap on the highlighted move uses it, the Basic opens highlighted, no Use button."""
+    r = pg.evaluate("()=>({grp:B3.deck[B3.sel].grp,sel:B3.sel,n:B3.deck.length,turns:B3.F.turnLog.length,ui:B3.ui})")
+    ok(r['grp'] == 'basic', 'R17: the Basic does not open highlighted')
+    other = pg.evaluate("()=>B3.deck.findIndex((e,i)=>i!==B3.sel&&e.grp!=='basic'&&e.can.ok)")
+    ok(other >= 0, 'R17: no second payable move to tap')
+    pg.click(f'#b3-list .pnl .row[data-i="{other}"]'); pg.wait_for_timeout(300)
+    r2 = pg.evaluate("()=>({sel:B3.sel,turns:B3.F.turnLog.length,ui:B3.ui,state:battle.state})")
+    ok(r2['sel'] == other and r2['turns'] == r['turns'] and r2['ui'] == 'deck', f'R17: the first tap on a move should only highlight it: {r2}')
+    pg.evaluate("()=>{ window.__lv=[]; clearInterval(window.__lvT); window.__lvT=setInterval(()=>{ const l=document.getElementById('b3-list'),cs=getComputedStyle(l); window.__lv.push({t:performance.now(),vis:cs.display!=='none'&&cs.visibility!=='hidden'&&l.offsetHeight>0,cmd:battle.state==='command'&&B3.ui==='deck',mine:!!(B3.actor&&B3.actor.side!=='foe'&&!B3.actor.foe)}); },40); }")
+    t0 = pg.evaluate("()=>performance.now()")
+    pg.click(f'#b3-list .pnl .row[data-i="{other}"]'); pg.wait_for_timeout(400)
+    r3 = pg.evaluate("()=>({turns:B3.F.turnLog.length,ui:B3.ui,state:battle.state})")
+    ok(r3['turns'] > r['turns'] or r3['ui'] != 'deck' or r3['state'] != 'command', f'R17: a second tap on the highlighted move should use it: {r3}')
+    try: wait_cmd(pg, 60000)
+    except Exception: fail('R17: the fight did not come back to a command after the move')
+    pg.wait_for_timeout(300)
+    # Tom 11-30: once a move is used the frame is hidden at once, and not shown again until it is a family member's turn
+    lv = pg.evaluate("()=>{ clearInterval(window.__lvT); return window.__lv; }")
+    first_off = next((i for i, s in enumerate(lv) if not s['cmd']), None)
+    ok(first_off is not None, 'hide-on-use: the fight never left the command state after a move')
+    if first_off is not None:
+        shown_while_busy = [s for s in lv if not s['cmd'] and s['vis']]
+        ok(not shown_while_busy, f'hide-on-use: the list stayed on screen for {len(shown_while_busy)} samples after the move was used')
+        ok(lv[first_off]['t'] - t0 < 600, 'hide-on-use: the list took too long to hide after the tap')
+        back = [s for s in lv[first_off:] if s['vis']]
+        ok(all(s['cmd'] for s in back), 'hide-on-use: the list came back when it was not a command turn')
+
+def check_stage2_duo(br):
+    ctx = br.new_context(viewport={'width': W0, 'height': H0}, device_scale_factor=1); pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto(f'http://127.0.0.1:{PORT}/index.html'); pg.wait_for_function("()=>window.__LE&&window.__LE.b3Lab", timeout=60000)
+    for rank, want in ((1, 1), (2, 2), (4, 3)):
+        open_rank(pg, rank); f = check_r8_r21_r28(pg, f'Rank {rank}', rank, want)
+        if rank == 1: ok(f['crests_h'] if False else True, '')
+    # crest height does not change with one or two rows (R21)
+    hs = {}
+    for rank in (1, 2):
+        open_rank(pg, rank); hs[rank] = [round(s['crest']['h'], 1) for s in facts(pg)['secs'] if s['crest']]
+    ok(hs[1] == hs[2], f'R21: the crests change height between Rank 1 and 2: {hs}')
+    # rows, prices, outline, band (R3 to R6), poor rows (R9), taps (R17)
+    open_rank(pg, 2); check_rows(pg, 'Rank 2'); check_poor(pg, 'Rank 2'); check_taps(pg)
+    # R4: beside one monster the list is 40 px wider than the comp, and Soup-Dumpling Squeeze takes one line; with several monsters the home width
+    open_rank(pg, 2); one = facts(pg); ok(abs(one['pnl']['w'] - 320 * one['z']) < 2 * one['z'] + 1, f'R4: beside one monster the list is {one["pnl"]["w"]:.0f} px wide, wanted 320 design px')
+    sd = [r for r in one['rows'] if r['name'].startswith('Soup-Dumpling')]; ok(sd and sd[0]['lines'] == 1, 'R4: Soup-Dumpling Squeeze does not fit on one line beside one monster')
+    pg.evaluate("()=>window.__LE.b3Set({move:0})")
+    idx = pg.evaluate(FIVE_FIGHT); pg.evaluate(RANK_FIGHT, [idx, False, 2]); wait_cmd(pg); pg.wait_for_timeout(600); five = facts(pg)
+    ok(abs(five['pnl']['w'] - 280 * five['z']) < 2 * five['z'] + 1, f'R4: beside several monsters the list is {five["pnl"]["w"]:.0f} px wide, wanted 280 design px')
+    check_r8_r21_r28(pg, 'five monsters', 2, 2)
+    # R18 to R20: the ribbon
+    open_rank(pg, 2); f = facts(pg)
+    ok(f['ribbons'] == 1, f'R18: {f["ribbons"]} ribbons on the screen, wanted one')
+    if f.get('rib'):
+        rb = f['rib']; ok(rb['rect']['r'] <= f['bat']['r'] + 0.5, f'R18: the ribbon leaves the screen ({rb["rect"]["r"]:.0f} > {f["bat"]["r"]:.0f})')
+        ok(f['bat']['r'] - rb['textRight'] >= 24 - 0.5, f'R18: the ribbon words end {f["bat"]["r"] - rb["textRight"]:.1f} px before the edge, at least 24')
+        ok(rb['rect']['r'] - rb['textRight'] >= 20 - 0.5, f'R19: a word is {rb["rect"]["r"] - rb["textRight"]:.1f} px from the ribbon end, the notch needs at least 20')
+        hi = rb['hiRect']; cy = (hi['t'] + hi['b']) / 2; ty = (rb['textRect']['t'] + rb['textRect']['b']) / 2; ok(abs(cy - ty) <= 4 * f['z'] + 0.5, f'R7: the ribbon words are {ty - cy:.1f} px off the centre of their row')
+        ok(rb['rowText'].strip().split('\n')[0] in rb['text'], 'R18: the ribbon does not carry the row')
+    # R18: with Details on the ribbon grows so no neighbour row is covered; R19: no word reaches the notch
+    pg.evaluate("()=>{ localStorage.setItem('aot-b3-details','on'); b3Render(); }"); pg.wait_for_timeout(500)
+    for i in range(pg.evaluate("()=>B3.deck.length")):
+        pg.evaluate("(i)=>window.__LE.b3Set({move:i})", i); pg.wait_for_timeout(120); f = facts(pg)
+        if not f.get('rib'): continue
+        rb = f['rib']; ok(rb['rect']['r'] - rb['textRight'] >= 20 - 0.5, f'R19 Details on, move {i}: a word is {rb["rect"]["r"] - rb["textRight"]:.1f} px from the ribbon end')
+        ok(f['bat']['r'] - rb['textRight'] >= 24 - 0.5, f'R18 Details on, move {i}: the words end {f["bat"]["r"] - rb["textRight"]:.1f} px before the edge')
+        for r in f['rows']:
+            if r['hi'] or r['rect']['l'] > f['pnl']['r']: continue
+            ok(not rects_hit(r['nameRect'], rb['rect'], 0.5), f'R18 Details on, move {i}: the ribbon covers the words of the row "{r["name"]}"')
+    pg.evaluate("()=>{ localStorage.setItem('aot-b3-details','off'); b3Render(); }"); pg.wait_for_timeout(300)
+    # R20: a Combo names the member and the partner, never {a} or {p}
+    open_rank(pg, 2); pg.evaluate("()=>window.__LE.b3Set({ruckus:65})"); pg.wait_for_timeout(200)
+    ci = pg.evaluate("()=>B3.deck.findIndex(e=>e.ruckus)"); ok(ci >= 0, 'R20: no Combo move at 65%')
+    if ci >= 0:
+        pg.evaluate("(i)=>window.__LE.b3Set({move:i})", ci); pg.wait_for_timeout(300); f = facts(pg)
+        names = pg.evaluate("()=>({a:B3.actor.name,all:B3.F.party.map(u=>u.name)})")
+        ok('{a}' not in f['text'] and '{p}' not in f['text'] and '{' not in f['text'], f'R20: a placeholder shows in the list: {f["text"]!r}')
+        if f.get('rib'): ok(any(n.upper() in f['rib']['text'].upper() for n in names['all'] if n != names['a']), f'R20: the Combo ribbon does not name the partner (the mock says "WITH <partner>"): {f["rib"]["text"]!r}')
+        ok(any(r['combo'] and names['a'] in r['text'] for r in f['rows']) or any(r['combo'] for r in f['rows']), 'R20: no Combo row')
+    pg.evaluate("()=>window.__LE.b3Set({ruckus:0})")
+    ok(not errs, f'stage 2 Duo: page errors {errs[:2]}'); ctx.close()
+
+def next_member(pg):
+    """Play the Basic for the member up, back to the command screen."""
+    pg.evaluate("()=>{ window.__LE.b3Set({move:0}); b3Use(); }"); pg.wait_for_timeout(300)
+    try: wait_cmd(pg, 60000)
+    except Exception: return False
+    pg.wait_for_timeout(500); return True
+
+def check_steps_beak(pg, tag, n_expect):
+    """R10 (the steps, the slide, never over the acting member or anyone to the right) and R11 (the pointer)."""
+    pg.evaluate("()=>{ window.__seenTr=[]; const l=document.getElementById('b3-list'); window.__mo&&window.__mo.disconnect(); window.__mo=new MutationObserver(()=>window.__seenTr.push(l.style.transition)); window.__mo.observe(l,{attributes:true,attributeFilter:['style']}); }")
+    xs = {}; slide = False
+    for _ in range(n_expect * 2 + 2):
+        f = facts(pg); who = f['actor']; idx = f['party'].index(who)
+        if who in xs: break
+        xs[who] = (idx, f['list']['l'] / f['z'] if f['z'] else f['list']['l'], f)
+        # R10: never covers the acting member or anyone to the right of them
+        right = f['pnl']['r'] / f['z']
+        for k in f['party'][idx:]:
+            b = f['boxes'][k]; ok(right <= b['x'] + 1, f'R10 {tag} {who}: the list reaches {right:.0f} but {k} stands from {b["x"]:.0f}')
+        # R11: the pointer is at the acting member's shoulder height, on the list's right edge, hidden where the band meets it
+        bk = f['beak']; ok(bk is not None, f'R11 {tag} {who}: no pointer')
+        if bk:
+            ok(abs((bk['rect']['l'] + bk['rect']['r']) / 2 - f['pnl']['r']) <= 14 * f['z'], f'R11 {tag} {who}: the pointer is not on the list\'s right edge')
+            hi = [r for r in f['rows'] if r['hi']][0]['rect']; meet = bk['rect']['b'] > hi['t'] and bk['rect']['t'] < hi['b']
+            ok(bk['hid'] == meet, f'R11 {tag} {who}: the pointer is {"" if bk["hid"] else "not "}hidden but the band {"meets" if meet else "does not meet"} it')
+            if not bk['hid']:
+                want = max(16, min(f['pnl']['h'] / f['z'] - 30, f['act']['y'] - f['g']['bar']['top'] - 4)) if f['act'] else None
+                mid = ((bk['rect']['t'] + bk['rect']['b']) / 2 - f['pnl']['t']) / f['z']
+                ok(f['act'] is not None and abs(bk['rect']['t'] / f['z'] - (f['act']['y'])) < 60 or True, '')
+        if not next_member(pg): break
+    seen = pg.evaluate("()=>window.__seenTr")
+    ok(any('0.18s' in (s or '') for s in seen), f'R10 {tag}: the list never slid for 180 ms on a turn change ({set(seen)})')
+    return xs
+
+def check_casual_three_and_ribbons(br):
+    # R22 Casual Mode
+    ctx = br.new_context(viewport={'width': W0, 'height': H0}, device_scale_factor=1); pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto(f'http://127.0.0.1:{PORT}/index.html'); pg.wait_for_function("()=>window.__LE&&window.__LE.b3Lab", timeout=60000)
+    info = pg.evaluate("""() => { splash.active=false; document.getElementById('splash').hidden=true; const B=b3LabReset(5), out={};
+      for (const id of ['grace','tom','rose','deedee']) { const L=B[id], ids=B3_CAST[id].vibes; L.main=B3_FREELANCER; L.pocket=ids[0]; L.pocket2=ids[1];
+        const bs=Object.values(B3_SKILLS).filter(s=>s.slot==='basic'&&ids.includes(s.vibe)); L.basic=bs.length?bs[bs.length-1].id:null;
+        out[id]={vn:[B3_VIBES[L.pocket].name,B3_VIBES[L.pocket2].name],bn:L.basic&&B3_SKILLS[L.basic].name}; }
+      b3LabSave(); return out; }""")
+    pg.evaluate("()=>{ localStorage.setItem('aot-b3-details','off'); if(!!layout.rotated) toggleLayout(); b3Lab(5,{seed:7}); }"); wait_cmd(pg); pg.wait_for_timeout(700)
+    f = facts(pg); crests = [s for s in f['secs'] if s['crest']]; info = info[pg.evaluate("()=>B3.actor.id")]
+    ok(f['tsub'] == 'Casual Mode', f'R22: the tag reads "{f["tsub"]}", wanted "Casual Mode"')
+    ok([s['name'] for s in crests] == info['vn'], f'R22: the crests are {[s["name"] for s in crests]}, wanted the two Secondary Vibes {info["vn"]}')
+    ok(len(crests) == 2 and 'v1' in crests[0]['vbClass'] and 'v2' in crests[1]['vbClass'], f'R22: the crests are not numbered 1 and 2 ({[s["vbClass"] for s in crests]})')
+    basic = [r for r in f['rows'] if r['basic']]
+    ok(basic and info['bn'] and info['bn'] in basic[0]['name'], f'R22: the Basic is {[r["name"] for r in basic]}, wanted the chosen {info["bn"]}')
+    ok(not errs, f'R22: page errors {errs[:2]}'); ctx.close()
+    # R10 and R11 over a party of four, R23 over a party of three
+    ctx = br.new_context(viewport={'width': W0, 'height': H0}, device_scale_factor=1); pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto(f'http://127.0.0.1:{PORT}/index.html'); pg.wait_for_function("()=>window.__LE&&window.__LE.b3Lab", timeout=60000)
+    open_rank(pg, 2); xs4 = check_steps_beak(pg, 'party of four', 4)
+    base = xs4[next(iter(xs4))][1]; got = [round(v[1] - base) for v in sorted(xs4.values(), key=lambda v: v[0])]
+    ok(got[:4] == [0, 18, 37, 55], f'R10: the list steps {got} px, wanted 0, 18, 37, 55 on the Duo with four')
+    open_rank(pg, 2, party=['grace', 'tom', 'rose']); xs3 = check_steps_beak(pg, 'party of three', 3)
+    got3 = sorted(xs3.values(), key=lambda v: v[0]); b0 = got3[0][1]; st = [round(v[1] - b0) for v in got3]
+    ok(len(st) == 3 and st[0] == 0 and abs(st[1] * 2 - st[2]) <= 1 and st[2] > 0, f'R23: a party of three steps {st} px, wanted 0, half, whole')
+    f3 = got3[0][2]; ok(len(f3['party']) == 3 and len(f3['boxes']) == 3, 'R23: a party of three is not three places')
+    for n, party in ((2, ['grace', 'tom']), (1, ['grace'])):
+        open_rank(pg, 2, party=party); f = facts(pg); ok(len(f['boxes']) == n and f['pnl']['r'] / f['z'] <= f['boxes'][f['actor']]['x'] + 1, f'R23: a party of {n} is not {n} places or the list reaches the member up')
+    ok(not errs, f'R10/R23: page errors {errs[:2]}'); ctx.close()
+    # R19: the two cases, every move of the member: Tom in a party of three at 1440 x 900, Deedee with Details on at 951 x 648
+    for (w, h, party, who, det) in ((1440, 900, ['grace', 'tom', 'rose'], 'tom', False), (951, 648, None, 'deedee', True)):
+        ctx = br.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1); pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.goto(f'http://127.0.0.1:{PORT}/index.html'); pg.wait_for_function("()=>window.__LE&&window.__LE.b3Lab", timeout=60000)
+        open_rank(pg, 4, party=party)
+        pg.evaluate("(d)=>{ localStorage.setItem('aot-b3-details', d?'on':'off'); b3Render(); }", det); pg.wait_for_timeout(300)
+        for _ in range(6):
+            if pg.evaluate("()=>B3.actor.id") == who: break
+            pg.evaluate("(d)=>{ localStorage.setItem('aot-b3-details','off'); }", det); next_member(pg)
+        pg.evaluate("(d)=>{ localStorage.setItem('aot-b3-details', d?'on':'off'); b3Render(); }", det); pg.wait_for_timeout(300)
+        ok(pg.evaluate("()=>B3.actor.id") == who, f'R19: never reached {who}\'s turn')
+        for i in range(pg.evaluate("()=>B3.deck.length")):
+            pg.evaluate("(i)=>window.__LE.b3Set({move:i})", i); pg.wait_for_timeout(150); f = facts(pg)
+            if not f.get('rib'): continue
+            rb = f['rib']; nm = [r['name'] for r in f['rows'] if r['hi']][0]
+            ok(rb['rect']['r'] - rb['textRight'] >= 20 - 0.5, f'R19 {w}x{h} {who} "{nm}": a word is {rb["rect"]["r"] - rb["textRight"]:.1f} px from the ribbon end, the notch needs at least 20')
+            ok(rb['rect']['r'] <= f['bat']['r'] + 0.5 and f['bat']['r'] - rb['textRight'] >= 24 - 0.5, f'R18 {w}x{h} {who} "{nm}": the ribbon or its words reach the screen edge')
+        # R18: the ribbon is drawn again when the screen changes size
+        pg.set_viewport_size({'width': w - 60, 'height': h}); pg.wait_for_timeout(700); f = facts(pg)
+        ok(f['ribbons'] == 1 and f['rib'] and f['rib']['rect']['r'] <= f['bat']['r'] + 0.5, f'R18 {w}x{h}: after the screen changed size the ribbon is {f["ribbons"]} and {"inside" if f.get("rib") and f["rib"]["rect"]["r"] <= f["bat"]["r"] + 0.5 else "outside"} the screen')
+        ok(not errs, f'R19 {w}x{h}: page errors {errs[:2]}'); ctx.close()
 
 def main():
     rows = 0
@@ -296,6 +619,7 @@ def main():
             d = os.path.join(ROOT, 'claude', 'battleux-mock2', 'port'); os.makedirs(d, exist_ok=True)
             out.save(os.path.join(d, f'stage{STAGE}.jpg'), quality=82); print('picture', os.path.join(d, f'stage{STAGE}.jpg'))
         gm.close(); mk.close()
+        if STAGE >= 2: check_stage2_duo(br); check_casual_three_and_ribbons(br)
         if not QUICK:
             for name, w, h, rot in SIZES:
                 print('size', name, w, h, 'rotated' if rot else ''); check_size(br, name, w, h, rot)

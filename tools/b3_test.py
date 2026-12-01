@@ -101,7 +101,7 @@ def hand_fight(pg,idx,fid):
         if who=='grace' and not did['skill'] and st['pep']>=3:
             # A move by touch (battleux1): the first tap highlights it and the tray says what it does, a tap on a family card aims it, the second tap uses it.
             i=pg.evaluate("()=>B3.deck.findIndex(e=>e.grp!=='basic'&&!e.ruckus&&e.can.ok&&e.opts.some(o=>o.label==='Rose'))")
-            row=f'#b3-rows .bx-mv[data-i="{i}"]'
+            row=f'#b3-list .pnl .row[data-i="{i}"]'
             pg.click(row); pg.wait_for_timeout(250); frames.append(shot(pg))
             nm=pg.evaluate("()=>B3.deck[B3.sel].name"); does=pg.evaluate("()=>{ const S=B3.deck[B3.sel].S; return (b3Details()?S.desc:S.short||S.desc).slice(0,30); }")
             if pg.evaluate("()=>B3.sel")!=i or state(pg)['ui']!='deck': fails.append(f'{fid} hand: the first tap on a move did not just highlight it')
@@ -130,7 +130,7 @@ def hand_fight(pg,idx,fid):
                 if many:
                     tap_foe(pg,tgt['key']); did['tapfoe']=True; pg.wait_for_timeout(200)
                     if pg.evaluate("()=>b3AimOpt().key")!=tgt['key']: fails.append(f"{fid} hand: tapping {tgt['key']} on the picture did not aim at it")
-                pg.click(f'#b3-rows .bx-mv[data-i="{pg.evaluate("()=>B3.sel")}"]'); pg.wait_for_timeout(200)
+                pg.click(f'#b3-list .pnl .row[data-i="{pg.evaluate("()=>B3.sel")}"]'); pg.wait_for_timeout(200)
             if expect_slip and not did['slip']:
                 bar0=pg.evaluate("()=>B3.view.bar.map(e=>e.k)")
                 for k in range(12): pg.wait_for_timeout(230); slip.append(shot(pg))
@@ -594,8 +594,8 @@ def s5(pg): return pg.evaluate("""()=>{ const F=B3.F,P={}; for(const p of F.part
     foe:Object.keys(f.st),hp:f.hp,tom:Object.keys(P.tom.st),grace:Object.keys(P.grace.st),rose:Object.keys(P.rose.st),deedee:Object.keys(P.deedee.st),
     cert:P.tom.counters.certificate||0,roseWait:P.rose.wait,roseTurns:P.rose.turns,clock:F.clock,chips:[0,1,2,3].map(chips),
     ctr:(document.querySelector('#b3-party .bx-pc[data-i="1"] .ctr')||{}).textContent||'',
-    rows:[...document.querySelectorAll('#b3-rows .bx-mv .nm')].map(e=>e.textContent.replace(/^\\d+/,'').replace(/^★ /,'')),costs:[...document.querySelectorAll('#b3-rows .bx-mv .cost')].map(e=>e.textContent),
-    free:(document.querySelector('#b3-rows .bx-free')||{}).textContent||'',back:!!document.querySelector('#b3-app [data-back]'),msg:document.getElementById('b3-msg').textContent,
+    rows:[...document.querySelectorAll('#b3-list .pnl .row .nm')].map(e=>e.textContent.replace(/^\\d+/,'').replace(/^★ /,'')),costs:[...document.querySelectorAll('#b3-list .pnl .row .pc2')].map(e=>e.textContent),
+    free:((document.querySelector('#b3-list .bdg.free,#b3-list .bdg')||{}).textContent||'')+' for '+((document.querySelector('#b3-list .ttl')||{}).textContent||''),back:!!document.querySelector('#b3-app [data-back]'),msg:document.getElementById('b3-msg').textContent,
     bar:[...document.querySelectorAll('#b3-bar .bt-tk')].map(e=>e.dataset.k+(e.classList.contains('now')?'!':'')+(e.classList.contains('ghost')?'?':''))}; }""")
 def pick_row(pg,name):
     """With a free Skill's deck open: highlight a row and use it (Enter)."""
@@ -641,7 +641,7 @@ def stage5(pg,lab):
     pg.wait_for_function("()=>window.__LE.battle.state==='command'&&B3.actor&&B3.ui==='deck'&&!!b3Granted()",timeout=20000); pg.wait_for_timeout(300)
     v=s5(pg); f=shot(pg); f.save(os.path.join(OUT,'b3-s5-free-portrait.png')); caps.append(f)
     need(v['actor']=='rose' and v['grant']=='p2',f"the free Skill should be Rose's to pick: actor {v['actor']}, grant {v['grant']}")
-    need(v['free']=='Free Skill for Rose' and not v['back'],f"the list should be headed Free Skill for Rose with no Back row: '{v['free']}', back {v['back']}")
+    need(v['free']=='Free for Rose' and not v['back'],f"the list should be the Free section under Rose's name with no Back row: '{v['free']}', back {v['back']}")
     need(v['rows']==['Three Nerds','One For You, One For Me','Tattered Lamby Boomerang','Sofa-Cushion Citadel'] and all(c=='Free' for c in v['costs']),f"Rose's free choices: {v['rows']} {v['costs']}")
     need(v['bar'][0]=='p2#1!' and not any(k.endswith('?') for k in v['bar']),f"the bar shows Rose picking, with no ghost (a free Skill moves nobody): {v['bar']}")
     need('Free from Grace' in v['msg'],f"the message line should say it is free: {v['msg']}")
@@ -700,9 +700,9 @@ def stage5(pg,lab):
     pg.keyboard.press('KeyI'); pg.wait_for_timeout(300); fr.append(R(shot(pg))); pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
     use(pg,'Colossal Diamond-Gold Dumpling','Rose'); fr+=[R(f) for f in burst(pg,2,400)]
     pg.wait_for_function("()=>window.__LE.battle.state==='command'&&B3.actor&&B3.ui==='deck'&&!!b3Granted()",timeout=20000); pg.wait_for_timeout(300); v=s5(pg); f=R(shot(pg)); f.save(os.path.join(OUT,'b3-s5-free-landscape.png')); fr.append(f)
-    need(v['actor']=='rose' and v['free']=='Free Skill for Rose',f"landscape: the free Skill list should open for Rose: {v['actor']} '{v['free']}'")
-    vis=pg.evaluate("()=>{ const h=document.querySelector('#b3-rows .bx-free'),b=document.getElementById('b3-side').getBoundingClientRect(),r=h.getBoundingClientRect(); return r.width>0&&r.height>0&&r.top>=b.top-1&&r.bottom<=b.bottom+1&&r.left>=b.left-1&&r.right<=b.right+1; }")
-    need(vis,'landscape: the FREE SKILL heading is not inside the deck box')
+    need(v['actor']=='rose' and v['free']=='Free for Rose',f"landscape: the free Skill list should open for Rose: {v['actor']} '{v['free']}'")
+    vis=pg.evaluate("()=>{ const h=document.querySelector('#b3-list .bdg'),b=document.getElementById('battle').getBoundingClientRect(),r=h.getBoundingClientRect(); return r.width>0&&r.height>0&&r.top>=b.top-1&&r.bottom<=b.bottom+1&&r.left>=b.left-1&&r.right<=b.right+1; }")
+    need(vis,'landscape: the Free badge is not inside the screen')
     pick_row(pg,'One For You, One For Me'); aim(pg,None); fr+=[R(f) for f in burst(pg,3,400)]; wait_cmd(pg); pg.wait_for_timeout(250)
     need(s5(pg)['actor']=='deedee','landscape: the turn order should carry on with Deedee after the free Skill')
     pg.evaluate(S5_PREP); use(pg,'Fifty-Year Dust Tsunami'); fr+=[R(f) for f in burst(pg,3,400)]; wait_cmd(pg); pg.wait_for_timeout(250); fr.append(R(shot(pg)))
@@ -818,8 +818,8 @@ def stage5c(pg,lab,landscape=False):
 
 def s6(pg): return pg.evaluate("""()=>{ const F=B3.F; return {ui:B3.ui,actor:B3.actor&&B3.actor.id,ruckus:F.ruckus,view:B3.view.ruckus,turns:F.turnLog.length,
     btn:(document.querySelector('#b3-rkm b')||{}).textContent||'',fill:(document.querySelector('#b3-rkm .track i')||{style:{}}).style.cssText||'',
-    rows:[...document.querySelectorAll('#b3-rows .bx-mv.ruck .nm')].map(e=>e.textContent.replace(/^\\d+/,'')),costs:[...document.querySelectorAll('#b3-rows .bx-mv.ruck .cost')].map(e=>e.textContent),
-    gold:[...document.querySelectorAll('#b3-rows .bx-mv')].map(e=>e.classList.contains('ruck')),msg:document.getElementById('b3-msg').textContent,
+    rows:[...document.querySelectorAll('#b3-list .pnl .row.combo .nm')].map(e=>e.textContent.replace(/^\\d+/,'')),costs:[...document.querySelectorAll('#b3-list .pnl .row.combo .pc2')].map(e=>e.textContent),
+    gold:[...document.querySelectorAll('#b3-list .pnl .row')].map(e=>e.classList.contains('combo')),msg:document.getElementById('b3-msg').textContent,
     pep:F.party.map(p=>p.pep),next:F.units.slice().sort(b3Before).map(u=>u.key).slice(0,5),log:B3.log.slice(-40).join(' | '),stored:localStorage.getItem('aot-b3-ruckus')}; }""")
 def stage6(pg,lab,landscape=False):
     S='stage 6'+(' landscape' if landscape else '')+': '; caps=[]; idx=lab.index('new6')
@@ -902,7 +902,7 @@ def stage16(pg,lab,landscape=False):
         nm=info['skin'] or 'Family Ruckus'
         need(info['deck']==nm,f"{label}: the Family Ruckus row should read {nm}: {info}")
         pg.keyboard.press('Digit2'); pg.wait_for_timeout(300)
-        row=pg.evaluate("()=>{ const r=document.querySelector('#b3-rows .bx-mv.sel .nm'); return r?r.innerText:''; }"); tray=pg.evaluate("()=>(document.querySelector('#b3-tray')||{}).innerText||''")
+        row=pg.evaluate("()=>{ const r=document.querySelector('#b3-list .pnl .row.hi .nm'); return r?r.innerText:''; }"); tray=pg.evaluate("()=>(document.querySelector('#b3-tray')||{}).innerText||''")
         need(nm in row and nm not in tray,f"{label}: the highlighted row should name {nm} and the tray should not repeat it (b3look): {row} | {tray[:120]}"); caps.append(R(shot(pg)))
         pg.keyboard.press('Enter')
         seen=False; w=[]
@@ -931,10 +931,10 @@ def tray_full(pg,key):
     T=(pg.inner_text('#b3-tray')+' '+pg.inner_text('#b3-sheet')).lower()
     pg.keyboard.press('Escape'); pg.wait_for_timeout(120); return T
 def s7(pg): return pg.evaluate("""()=>{ const q=sel=>[...document.querySelectorAll(sel)];
-    return {ui:B3.ui,sel:B3.sel,actor:B3.actor&&B3.actor.id,turns:B3.F.turnLog.length,over:B3.F.over,rec:q('#b3-rows .bx-mv.rec').length,recAt:q('#b3-rows .bx-mv').findIndex(e=>e.classList.contains('rec')),
+    return {ui:B3.ui,sel:B3.sel,actor:B3.actor&&B3.actor.id,turns:B3.F.turnLog.length,over:B3.F.over,rec:B3.deck.filter(e=>e.rec).length,recAt:(()=>{ const h=document.querySelector('#b3-list .pnl .row.hi[data-i]'); return h?Number(h.dataset.i):-1; })(),recTag:(()=>{ const r=document.querySelector('#b3-list .pnl .row[data-i="'+B3.deck.findIndex(e=>e.rec)+'"]'); return !!(r&&r.querySelector('.tag.rec,.wk')); })(),
       deckRec:B3.deck.findIndex(e=>e.rec),n:B3.deck.length,look:B3.look,sheet:B3.sheet,aim:B3.aimK,say:document.getElementById('b3-msg').textContent,
       tray:document.getElementById('b3-tray').innerText,keys:document.getElementById('b3-app').classList.contains('keys'),det:document.getElementById('b3-app').classList.contains('det'),
-      useBtn:q('#b3-rows .bx-mv.sel .use').length,logTail:B3.log.slice(-6).join(' | ')}; }""")
+      useBtn:q('#b3-list .use').length,logTail:B3.log.slice(-6).join(' | ')}; }""")
 def stage7(pg,lab,landscape=False):
     """The deck's behaviour (battleux1): the first tap shows and the second uses (mouse too), the recommended move in Rose Mode, the keys and the pad,
     the aim, the DETAILS switch and the bar's tools. The pictures on the deck are battleux3's."""
@@ -948,7 +948,7 @@ def stage7(pg,lab,landscape=False):
     start(pg,idx,{'seed':SEED},keep=True); wait_cmd(pg); pg.evaluate(POKE_ROWS); pg.evaluate(S5_PREP); pg.wait_for_timeout(400); pg.mouse.move(2,2)
     # 1. the deck opens on the recommended move (Rose Mode), one row glowing
     v=s7(pg); caps.append(R(shot(pg)))
-    need(v['ui']=='deck' and v['rec']==1 and v['recAt']==v['sel']==v['deckRec'],f"the deck should open on the one recommended move: {v['ui']} rec {v['rec']} at {v['recAt']} sel {v['sel']}")
+    need(v['ui']=='deck' and v['rec']==1 and v['recAt']==v['sel']==v['deckRec'] and v['recTag'],f"the deck should open on the one recommended move: {v['ui']} rec {v['rec']} at {v['recAt']} sel {v['sel']}")
     # 2. keys: Up and Down move the highlight and use nothing; a number key highlights; the tray follows
     n0=v['turns']; sel0=v['sel']
     pg.keyboard.press('ArrowDown'); pg.wait_for_timeout(200); v=s7(pg)
@@ -956,8 +956,8 @@ def stage7(pg,lab,landscape=False):
     pg.keyboard.press('ArrowUp'); pg.wait_for_timeout(150); need(s7(pg)['sel']==sel0,'Up goes back one row')
     pg.keyboard.press('Digit1'); pg.wait_for_timeout(150); need(s7(pg)['sel']==0 and s7(pg)['turns']==n0,'Digit1 highlights the first move and uses nothing')
     # 3. a click: the first shows (the tray says what it does), the second on the same move uses it. A mouse is a tap like any other.
-    pg.mouse.move(2,2); i=1 if v['n']>1 else 0
-    row=f'#b3-rows .bx-mv[data-i="{i}"]'; pg.click(row); pg.wait_for_timeout(300); v=s7(pg)
+    pg.mouse.move(2,2); i=pg.evaluate("()=>{ const r=[...document.querySelectorAll('#b3-list .pnl .row[data-i]')].find(e=>!e.classList.contains('hi')&&!e.classList.contains('combo')); return r?Number(r.dataset.i):0; }")   # a Combo is a row only while it is highlighted (the list shows what the mock shows)
+    row=f'#b3-list .pnl .row[data-i="{i}"]'; pg.click(row); pg.wait_for_timeout(300); v=s7(pg)
     need(v['sel']==i and v['turns']==n0 and not v['keys'],f"the first click highlights and uses nothing: sel {v['sel']} turns {v['turns']} keys {v['keys']}")
     need(pg.evaluate("()=>{ const e=b3Entry(),S=e.S; return e.ruckus?B3_RUCKUS[e.ruckus].short:(b3Details()?S.desc:S.short||S.desc); }")[:30] in v['tray'],'the tray says what the highlighted move does'); caps.append(R(shot(pg)))
     # 4. the aim: left and right step through the targets, a tap on a monster aims at it, a tap on a family card shows that member
@@ -1521,7 +1521,7 @@ with sync_playwright() as pw:
         if pg.evaluate("()=>b3Entry().opts.length")>1:
             tap_foe(pg,key); pg.wait_for_timeout(250); fr.append(shot(pg))
             if pg.evaluate("()=>b3AimOpt().key")!=key: fails.append(f"{fid} landscape: tapping the enemy on the picture did not aim at it")
-        pg.click(f'#b3-rows .bx-mv[data-i="{pg.evaluate("()=>B3.sel")}"]')   # the second tap uses the highlighted Basic
+        pg.click(f'#b3-list .pnl .row[data-i="{pg.evaluate("()=>B3.sel")}"]')   # the second tap uses the highlighted Basic
         pg.wait_for_timeout(900); fr.append(shot(pg)); wait_cmd(pg); pg.wait_for_timeout(250)
         if state(pg)['actor'] in(first,None) or pg.evaluate("()=>B3.F.turnLog.length")<2: fails.append(f"{fid} landscape: the second tap did not use {first}'s Basic (now {state(pg)['actor']})")
         pg.keyboard.press('KeyI'); pg.wait_for_timeout(250); fr.append(shot(pg)); pg.keyboard.press('Escape'); pg.wait_for_timeout(150)

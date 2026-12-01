@@ -7,6 +7,7 @@
 //                (the row already says who with: B3_FORECAST.withP).
 //   B3_FORECAST  what the tray says will happen, one line per thing the preview (engine/b3-preview.js) can report.
 //                {n} {left} {max} {name} {who} {flavor} are filled in by engine/b3-deck.js.
+// c-b3port2: the list of moves (engine/b3-book.js b3RenderList) says Weak! on a Pet Peeve row and has no Use bar, so the Use words are gone.
 // b3look (claude/b3look-plan.md) put these in the menu's words: Combos, Primary, Secondary, sentence case, nothing said twice.
 // battleux2 wrote the one-line `short` of every family move into data/b3-kit-*.js (checked by node tools/b3-sim.js check) and edited these words.
 const B3_KIND={basic:'basic',s1:'skill',s2:'skill',cap:'capstone',revive:'revive'};
@@ -38,17 +39,11 @@ const B3_FORECAST={
   ko0:'KO',
   knockedOut:'Knocked out',
   nothingOn:'Nothing on {name} right now.',
-  freeFor:'Free Skill for {who}',
   freeFrom:'Free from {who}.',
   family:'The family',
-  use:'Use',
-  useTap:'tap again',
-  useKey:'Enter',
-  needMore:'needs {n} more Pep',
   fullList:'All details',
   close:'Close',
   cont:'Continue',
-  group:{ruckus:'Combos',main:'Primary',pocket:'Secondary',any:'Anyone'},
   pepWord:'Pep',
   combos:'Combos',
   turns:'Turns',
@@ -58,7 +53,15 @@ const B3_FORECAST={
   details:'Details',
   exit:'Exit',
   winNow:'Win now',
-  free:'Free'
+  needMore:'needs {n} more Pep',   // the mock's whyNot still reads these two (battle-story.html loads this file)
+  group:{ruckus:'Combos',main:'Primary',pocket:'Secondary',any:'Anyone'},
+  free:'Free',
+  badge:{basic:'Basic',combo:'Combo',any:'Anyone',free:'Free'},   // the badges on the list's wooden spine (card c-b3port2)
+  weak:'Weak!',
+  casual:'Casual Mode',
+  rankTag:'Rank {n}: {sub}',
+  keysHint:'Up and down: move. Left and right: aim. Enter: use.',
+  moreBelow:'More below'
 };
 const B3_RUCKUS={
   double:{short:'Both Basics on one monster, extra strong.',desc:'{a} and {p}, who is next on the turn bar, both use their Basic on one monster at +50% power. No Pep, and {p} still gets their own turn.'},
