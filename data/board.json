@@ -12202,8 +12202,7 @@
   {
    "id": "c-candycrusher-stage",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "claude",
+   "col": "up",
    "theme": "Battle Animations",
    "tag": "candystage",
    "title": "Candy Crusher: treat effects on Rose's four new videos",
@@ -12233,6 +12232,10 @@
     {
      "d": "2026-12-01",
      "t": "Retargeted by c-nerdstoss1: the Nerds part (Nerds Toss) is built by card c-nerdstoss1 from Tom's own videos; this card keeps the other three moves."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Unblocked: Make Rose's four Candy Crusher videos, Parts flow 3: a video per part, with automatic checks is done."
     }
    ]
   },
@@ -14365,7 +14368,7 @@
    "id": "c-partsflow3",
    "tag": "partsflow3",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Parts flow 3: a video per part, with automatic checks",
@@ -14413,15 +14416,20 @@
     {
      "d": "2026-12-01",
      "t": "Built by this session (tag partsflow3). No paid run was made. Hands to Tom card t-partsflow3-videos (fyi)."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as partsflow3: step 3 of the Build tab, a video for each part of a move, with free checks on every take"
     }
    ],
-   "after": "t-partsflow3-videos"
+   "after": "t-partsflow3-videos",
+   "done": "2026-12-01"
   },
   {
    "id": "c-partsflow4",
    "tag": "partsflow4",
    "lane": "claude",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle Animations",
    "night": false,
    "title": "Parts flow 4: Assemble, a speed per part",
@@ -14452,9 +14460,12 @@
     {
      "d": "2026-12-01",
      "t": "Phase 3 shipped: a part take carries `join` (to_next stand, hidden or jump, px, checked) on the part of the move file once Use this one is tapped; phase 4 reads it for the join check of Assemble."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Unblocked: Parts flow 3: a video per part, with automatic checks is done."
     }
-   ],
-   "waiting_on": "claude"
+   ]
   },
   {
    "id": "c-partsflow5",
@@ -15262,6 +15273,20 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFoDcKBKFCLpGycgGP",
+   "title": "Parts flow 2: the Pictures step",
+   "first": "2026-12-01T12:40:13-08:00",
+   "last": "2026-12-01T14:09:02-08:00",
+   "tags": [
+    "partsflow2",
+    "partsflow3"
+   ],
+   "cards": [
+    "c-partsflow2",
+    "c-partsflow3"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukEToY4Ky9JWnh6Lgve",
    "title": "Nerds Toss: built from Tom's two videos",
    "first": "2026-12-01T13:07:50-08:00",
@@ -15272,19 +15297,6 @@
    ],
    "cards": [
     "c-nerdstoss1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFoDcKBKFCLpGycgGP",
-   "title": "Parts flow 2: the Pictures step",
-   "first": "2026-12-01T12:40:13-08:00",
-   "last": "2026-12-01T13:03:27-08:00",
-   "tags": [
-    "partsflow2"
-   ],
-   "cards": [
-    "c-partsflow2",
-    "c-partsflow3"
    ]
   },
   {
@@ -23371,8 +23383,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "3c60ed7cc9e03ca380064a197aafdcf74ca41bab",
- "synced_at": "2026-12-01T22:03:49+00:00",
+ "synced": "8afc10bd0a48785f9d68df1617229a8b1255862d",
+ "synced_at": "2026-12-01T22:09:55+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
