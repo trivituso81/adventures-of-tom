@@ -13465,6 +13465,11 @@
     {
      "d": "2026-11-30",
      "t": "Tom (23:58): \"Pause all automatic retries ... Do not fix anything. Report only.\" The wan-gen workflow is disabled so no paid try can start; this session must not start a try. Tom decides after he has looked at the frames."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "ended without shipping: Tom's 23:58 pause (no try, report only) still holds and wan-gen is disabled. Frames of the 2nd video (a2): Rose steps forward and sideways (feet leave the spot, 4.5 percent away), leans and swings an arm low, face fierce; main action reads as a whack, but the feet slide and the figure touches the edge in 9 of 90 pictures. 1st video: edge in 2 pictures only, but vision said the action is a punch, not a left whack. Nothing changed in the job, nothing baked. Tom decides: accept a2, or one change (the prompt sentence 'both feet planted' is the likely cause) and tap again.",
+     "at": "2026-12-01T08:10:00Z"
     }
    ],
    "prompt": {
