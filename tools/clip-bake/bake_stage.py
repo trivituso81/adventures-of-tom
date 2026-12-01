@@ -30,6 +30,29 @@ def _clip_bake():
 def file_key(k): return k.replace('/', '-')
 
 
+def cut_flood(a):
+    """nerdstoss2: a picture that holds several candies on flat magenta. The body-clip key (bake_clip.key) reads distance from magenta, so a red or pink candy goes half see-through. Here only the magenta that touches the picture's edge is background; everything the candies enclose stays solid. Soft 1 px edge, magenta pulled out of the rim."""
+    from scipy import ndimage as ndi
+    a = a.astype(float)
+    corners = np.concatenate([a[:30, :30].reshape(-1, 3), a[:30, -30:].reshape(-1, 3)])
+    bg = np.median(corners, 0)
+    d = np.sqrt(((a - bg) ** 2).sum(2))
+    lab, n = ndi.label(d < 70)
+    edge_labs = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    back = np.isin(lab, list(edge_labs))
+    fg = ndi.binary_fill_holes(~back)
+    lab2, n2 = ndi.label(fg)
+    if n2 > 1:
+        sizes = ndi.sum(fg, lab2, range(1, n2 + 1)); fg = np.isin(lab2, 1 + np.where(sizes >= max(400, sizes.max() * .02))[0])
+    alpha = ndi.grey_erosion(fg.astype(float), size=(3, 3))
+    alpha = ndi.gaussian_filter(alpha, .8)
+    rgb = a.copy()
+    rim = ndi.binary_dilation(alpha < .98, iterations=3) & fg
+    spill = np.clip(np.minimum(rgb[..., 0], rgb[..., 2]) - rgb[..., 1] - 12, 0, None) * rim * (d < 140)
+    rgb[..., 0] -= spill * .9; rgb[..., 2] -= spill * .9
+    return np.dstack([np.clip(rgb, 0, 255).astype('uint8'), np.clip(alpha * 255, 0, 255).astype('uint8')])
+
+
 def cut(a, bg, bake_clip):
     """RGBA array from an RGB picture: magenta is keyed (the body-clip key), black is crushed and kept opaque."""
     if bg == 'magenta': return bake_clip.key(a)
@@ -76,7 +99,7 @@ def main():
         if not allf: sys.exit('no pictures in %s' % A.src)
         last = len(allf) - (1 if A.loop and len(allf) > 2 else 0)   # a loop's last picture is the first again
         picks = list(range(0, last, max(1, A.step))); files = allf
-    keyed = [cut(np.asarray(Image.open(files[i] if A.kind == 'obj' else files[0]).convert('RGB')), A.bg, bc) for i in picks]
+    keyed = [cut_flood(np.asarray(Image.open(files[0]).convert('RGB'))) if A.of > 1 else cut(np.asarray(Image.open(files[i] if A.kind == 'obj' else files[0]).convert('RGB')), A.bg, bc) for i in picks]
     if A.of > 1:
         if A.kind != 'prop' or not 1 <= A.part <= A.of: sys.exit('--part is 1 to --of, and only a prop picture holds several things')
         keyed = [only_part(keyed[0], A.part, A.of)]

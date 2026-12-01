@@ -55,5 +55,16 @@ check('once all three are baked it is no longer stale', AB.stale_stage([ES]) == 
 im2 = Image.new('RGB', (900, 400), (255, 0, 255)); ImageDraw.Draw(im2).ellipse((100, 100, 500, 300), fill=(200, 30, 40)); im2.save(T + '/art/raw/props/stage-rose-bad-v1.png')
 try: AB.bake_stage(dict(ES, id='stage-rose-bad'), 'art/raw/props/stage-rose-bad-v1.png'); check('refused a picture that holds one thing when three were asked for', False)
 except SystemExit: check('refused a picture that holds one thing when three were asked for', True)
+# nerdstoss2: a candy whose colour is close to the magenta (a strawberry red) stays solid, and the three are still three things
+im3 = Image.new('RGB', (900, 400), (236, 40, 140)); d3 = ImageDraw.Draw(im3)
+for x, col in ((60, (90, 60, 200)), (350, (225, 45, 70)), (640, (250, 220, 30))):
+    d3.polygon([(x, 200), (x + 60, 110), (x + 160, 130), (x + 200, 230), (x + 120, 310), (x + 40, 290)], fill=col); d3.ellipse((x + 80, 170, x + 110, 200), fill=(236, 70, 120))
+im3.save(T + '/art/raw/props/stage-rose-near-v1.png')
+EN = {'id': 'stage-rose-near', 'status': 'approved', 'stage': {'keys': ['rose/neara', 'rose/nearb', 'rose/nearc'], 'kind': 'prop', 'bg': 'magenta', 'px': 256}, 'versions': [{'file': 'art/raw/props/stage-rose-near-v1.png'}]}
+try:
+    AB.bake_stage(EN, 'art/raw/props/stage-rose-near-v1.png')
+    wb = Image.open(T + '/art/stage/rose-nearb.webp').convert('RGBA'); a = [wb.getpixel((x, y))[3] for x in range(wb.width // 4, wb.width * 3 // 4, 3) for y in range(wb.height // 3, wb.height * 2 // 3, 3)]
+    check('a red close to the magenta key is still solid in the middle (no see-through holes), and three things are found', min(a) > 240, min(a))
+except SystemExit as e: check('a red close to the magenta key is still solid in the middle (no see-through holes), and three things are found', False, str(e))
 shutil.rmtree(T, ignore_errors=True)
 print('FAILS:', fails); sys.exit(1 if fails else 0)

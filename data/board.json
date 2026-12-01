@@ -15214,9 +15214,9 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Nerds Toss: bake the Nerd and put the move in the real game",
-   "next": "Waits on your approval of the Nerd candy picture (card t-nerdstoss1-art). Then it checks the three cut-out Nerds, tries Nerds Toss in a real fight (including a Toasty or Dazzled monster), removes the old lava pieces and hands you a play card.",
+   "next": "Nerds Toss now plays as the five-part move in a real fight (4.9 s, three separate Nerd pictures, the gold pop for a Toasty or Dazzled monster, the old lava pieces of this move removed). Shipped as nerdstoss2. The old Nerds video, the cushion picture and the lava pool the engine drew under her still exist and are removed by card c-nerdstoss-purge.",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "t-nerdstoss2-play",
    "created": "2026-12-01",
    "changed": "2026-12-01",
    "history": [
@@ -15239,6 +15239,10 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "nerdstoss2: the art-bake run failed on the red Nerd (its colour is close to the magenta, so the old key made it half see-through and the picture counted as four things). New edge-connected background removal in bake_stage.py (only for a picture of several things); all three Nerds baked solid. Tom (14:50): \"ok i approved the nerds image. are you able to finish this now?\". Nerd size raised from .16 to .26 (one change: a dot in flight). Old plain row of the move (body rose_lava, timing, cushion steps and object, THREE NERDS! words) and its rule-draft plan removed; spec_test and assembly_test now judge a move with an assembly by its assembly."
     }
    ],
    "prompt": {
@@ -15399,6 +15403,54 @@
     }
    ],
    "prompt": ""
+  },
+  {
+   "id": "t-nerdstoss2-play",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "play",
+   "fyi": true,
+   "where": "phone",
+   "title": "Play Nerds Toss in a real fight",
+   "next": "Press RELOAD on the title (if it still looks old, close the home-screen app and open it again). Open ADMIN > BATTLE GUIDE > Animations > Family > Rose, tap In a fight beside Nerds Toss, and pick Nerds Toss on Rose's first turn. You should see her pull out a box of Nerds (sparkle, \"Have some Nerds!\"), then three tosses: a violet, a red and a yellow Nerd each fly from her hand to a monster and land with a pop and a knock-back, the third bigger with a shake, and she says Grape!, Strawberry! and Lemon! Then she puts the box away. It runs about 5 seconds. Judge only how it feels: do the Nerds read as candy at phone size, and is it bigger and funnier than Lollipop Whack? Press All good, or Something is wrong and say what you saw.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added by c-nerdstoss2 (build nerdstoss2). Already tested by the session, so not asked of you: the length (4.9 s), the three hits in order, each Nerd its own picture, the joins hidden behind sparkles, and the bigger gold pop on a Toasty or Dazzled monster."
+    }
+   ]
+  },
+  {
+   "id": "c-nerdstoss-purge",
+   "tag": "nerdstosspurge",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "title": "Purge what the old Floor Is Lava left behind",
+   "next": "Removes the old Floor Is Lava video (rose_lava), its Art Library entry, the lava pool the engine draws under her, and the old cushion picture with its Wan job and history, now that Nerds Toss plays from its own parts. Needs nothing from you.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Made by nerdstoss2: the move file no longer uses these, but each one is tied to an Art Library entry, a Wan job, its history or engine code, so it is its own change."
+    }
+   ],
+   "prompt": {
+    "what": "Removes the pieces the old Floor Is Lava left in the game and the tools, now that nothing plays them.",
+    "before": [
+     "Nothing: this card needs nothing from you first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the list is written and the tests catch a missed reference)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md, card c-nerdstoss-purge in data/board.json and the nerdstoss2 entry of docs/CHANGES.md. Your first push is the commit \"board: start c-nerdstoss-purge\". Nerds Toss (data/moves/move-the-floor-is-lava.json) now plays from its own parts and its file no longer names any of the old pieces. Remove, following the standing rule Purge replaced files completely: (1) the old video: data/clips/rose-lava.js, art/clips/rose-lava.webp and its script tag in index.html; its Art Library entry clip-rose-lava in data/art-prompts.json; the Wan jobs and prompt files wan-rose-lava-v1, v2, v3 and wan-rose-lavahop-v5 (tools/art-library/prompts/ and wangen-jobs.json) if nothing else uses them. Keep every file under art/raw/ (CLAUDE.md: approved sources stay). (2) the lava pool the engine drew under her: engine/clip-ground.js, its call bclipGround in engine/b3-play.js, the two mentions in battle-guide.html and ENG_OK in tools/battle_guide_test.py; keep the `below` field in engine/clips.js only if another baked clip still uses it. (3) the old cushion: data/stage/rose-cushion.js, art/stage/rose-cushion.webp and its script tag, the Wan job stage-rose-cushion and its prompt files (stage-rose-cushion-v1.txt, hero-leftfacing-magenta-cushion-v1.txt, wan-rose-cushion-hop-v1.txt) and the mentions in tools/guidegen/build_map.js; leave rose-cushionwall, which another move uses. Do NOT touch Battle 2: Rm.floor_is_lava in engine/rose-moves.js and the line floor_is_lava in data/lines.js stay until Battle 2 retires (unused_voice.py must still show 0 for its checks 1, 2, 3 and 5). Then grep every old name (rose_lava, rose-lava, clip-rose-lava, rose-cushion but not rose-cushionwall, bclipGround, clip-ground) and confirm zero references outside docs/CHANGES.md, claude/, data/board*.json, data/costs.json, data/video-history.json and the build history; run node tools/guidegen/build_map.js, python3 tools/movebench/bundle.py, python3 -I tools/movebench/assembly_test.py, python3 tools/battle_guide_test.py, node tools/b3-sim.js check and python3 tools/smoke.py, then ship build nerdstosspurge. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [

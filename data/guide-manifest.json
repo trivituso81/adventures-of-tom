@@ -371,7 +371,7 @@
     "inManifest": true,
     "inGame": true,
     "staged": true,
-    "clipWired": true,
+    "clipWired": false,
     "effectsBuilt": true,
     "sfxWired": false
    },

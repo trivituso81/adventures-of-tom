@@ -58,6 +58,12 @@ G=game(); M=json.load(open(os.path.join(ROOT,'data','guide-manifest.json'),encod
 mby={m['moveId']:m for m in M['moves'] if m.get('moveId')}
 byid={d['id']:d for d in docs.values()}
 def live(aid): d=byid.get(aid); return (d or {}).get('live') or {}
+def only_assembly(L):
+    """nerdstoss2: a move whose plain row was purged because every clip and picture of its assembly is baked (`live.stage` is empty, `live.assembly` holds the move). Its steps, timing and budget are the assembly's."""
+    return bool(L.get('assembly')) and not any((L.get('stage') or {}).get(k) for k in ('steps','lasting','setpiece'))
+def eff(L):
+    if not only_assembly(L): return L.get('stage') or {}, L.get('timing') or {}
+    A=L['assembly']; return A.get('stage') or {}, dict(A.get('timing') or {}, budget=A.get('budget'))
 for sid,S in G['SKILLS'].items():
     aid='move:'+sid
     if aid not in A: notes.append('%s is not in data/guide-anims.json (the page lists it, its file is data/moves/move-pick-me-up.json)'%aid); continue
@@ -65,7 +71,7 @@ for sid,S in G['SKILLS'].items():
     if ('anim' in S): fail('%s: the kit row still has `anim` (movebench12: its spec body holds which video plays)'%aid)
     has=bool('stage' in L or mrow or (L.get('body') or {}).get('clip'))
     if has and aid not in byid: fail('%s has something today and no file'%aid)
-    if 'stage' in L:   # movebench8: the stage is the spec's own (the old staging table is gone); check it hangs together
+    if 'stage' in L and not only_assembly(L):   # movebench8: the stage is the spec's own (the old staging table is gone); check it hangs together
         st=L['stage']; b=L.get('body') or {}; t=L.get('timing') or {}
         if not (st.get('steps') or st.get('lasting') or st.get('setpiece')): fail('%s: a stage with no steps, lasting thing or set piece'%aid)
         if not b.get('clip'): fail('%s: a stage and no body.clip (the video it plays over)'%aid)
@@ -127,19 +133,20 @@ else:
             exp=[e['fx'] for e in L.get('effects',[])]; got=[x['id'] for c in g['effects'][:1] for x in c['fx']]
             if exp!=got: fail('%s: spec effects %s but the game armed %s'%(aid,exp,got)); bad+=1
             for c in g['effects'][:1]:
-                if c['impactMs']!=(L.get('timing') or {}).get('impactMs'): fail('%s: impactMs %s but the game armed %s'%(aid,(L.get('timing') or {}).get('impactMs'),c['impactMs'])); bad+=1
+                if c['impactMs']!=eff(L)[1].get('impactMs'): fail('%s: impactMs %s but the game armed %s'%(aid,eff(L)[1].get('impactMs'),c['impactMs'])); bad+=1
                 for x in c['fx']:
                     sp=next((e for e in L.get('effects',[]) if e['fx']==x['id']),{}).get('params')
                     if (sp or None)!=(x['params'] or None): fail('%s: %s params %s but the game armed %s'%(aid,x['id'],sp,x['params'])); bad+=1
-            hs=(L.get('timing') or {}).get('hitStop',0); hold=g['hold'][0]['dur'] if g['hold'] else 0
-            nohit=bool((L.get('timing') or {}).get('noHit'))
+            st0,tm0=eff(L)
+            hs=tm0.get('hitStop',0); hold=g['hold'][0]['dur'] if g['hold'] else 0
+            nohit=bool(tm0.get('noHit'))
             if nohit and hold: fail('%s: spec says no hit but the game holds a hit stop of %s s'%(aid,hold)); bad+=1
             elif not nohit and hs and abs(min(0.5,hs/24)-hold)>0.0011: fail('%s: hit stop %s frames but the game holds %s s'%(aid,hs,hold)); bad+=1
             fired=collections.Counter(s['do'] for s in g['stage'])
             if fired:
-                st=L.get('stage') or {}; spec=collections.Counter(s['do'] for s in (st.get('steps') or [])+((st.get('setpiece') or {}).get('steps') or []))
+                st=st0; spec=collections.Counter(s['do'] for s in (st.get('steps') or [])+((st.get('setpiece') or {}).get('steps') or []))
                 if any(spec[k]<n for k,n in fired.items()): fail('%s: the game fired stage steps %s that the spec does not hold (%s)'%(aid,dict(fired),dict(spec))); bad+=1
-            row=(L.get('timing') or {}).get('budget')
+            row=tm0.get('budget')
             if g['run'] and g['run']['budget']!=row: fail('%s: budget %s but the game ran %s'%(aid,row,g['run']['budget'])); bad+=1
         if g['kind'] in('act','state') and not (g['kind']=='act' and not L.get('body')):
             pass

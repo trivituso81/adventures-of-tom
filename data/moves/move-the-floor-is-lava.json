@@ -1,108 +1,13 @@
 {
  "v": 1,
  "id": "move:the_floor_is_lava",
- "rev": 12,
+ "rev": 13,
  "live": {
   "body": {
-   "clip": "rose_lava",
-   "motion": "strike",
-   "marks": {
-    "gasp": {
-     "f": 0.15
-    },
-    "hop1": {
-     "f": 0.33
-    },
-    "hop2": {
-     "f": 0.5
-    },
-    "hop3": {
-     "f": 0.67
-    }
-   },
-   "until": "rose_lava"
+   "motion": "strike"
   },
-  "timing": {
-   "contact": {
-    "mark": "hop1"
-   },
-   "budget": 3.5,
-   "impactMs": 1150,
-   "hitStop": 3
-  },
-  "stage": {
-   "steps": [
-    {
-     "at": "gasp",
-     "do": "words",
-     "text": "THREE NERDS!",
-     "where": "over:self",
-     "size": 2,
-     "color": "#ff9a4a",
-     "hold": 1
-    },
-    {
-     "id": "hop1",
-     "at": "hop1",
-     "do": "drop",
-     "asset": "rose/cushion",
-     "onto": "target",
-     "dur": 0.25,
-     "hit": true
-    },
-    {
-     "at": "hop2",
-     "do": "drop",
-     "asset": "rose/cushion",
-     "onto": "target",
-     "dur": 0.25,
-     "hit": true
-    },
-    {
-     "at": "hop3",
-     "do": "drop",
-     "asset": "rose/cushion",
-     "onto": "target",
-     "dur": 0.25,
-     "hit": true
-    },
-    {
-     "at": "hop1",
-     "do": "sfx",
-     "sfx": "thud"
-    },
-    {
-     "at": "hop2",
-     "do": "sfx",
-     "sfx": "thud"
-    },
-    {
-     "at": "hop3",
-     "do": "sfx",
-     "sfx": "thud"
-    },
-    {
-     "at": {
-      "step": "hop1",
-      "plus": 0.25
-     },
-     "do": "foe",
-     "react": "squash"
-    }
-   ],
-   "objects": {
-    "rose/cushion": {
-     "name": "Floor cushion",
-     "kind": "prop",
-     "bg": "magenta",
-     "size": {
-      "h": 0.5
-     },
-     "entry": "stage-rose-cushion",
-     "prompt": "tools/art-library/prompts/stage-rose-cushion-v1.txt"
-    }
-   }
-  },
+  "timing": {},
+  "stage": {},
   "effects": [],
   "start": {
    "picture": "standard",
@@ -757,7 +662,7 @@
       "kind": "prop",
       "bg": "magenta",
       "size": {
-       "h": 0.16
+       "h": 0.26
       },
       "entry": "stage-rose-nerds",
       "prompt": "tools/art-library/prompts/stage-rose-nerds-v1.txt",
@@ -768,7 +673,7 @@
       "kind": "prop",
       "bg": "magenta",
       "size": {
-       "h": 0.16
+       "h": 0.26
       },
       "entry": "stage-rose-nerds",
       "prompt": "tools/art-library/prompts/stage-rose-nerds-v1.txt",
@@ -779,7 +684,7 @@
       "kind": "prop",
       "bg": "magenta",
       "size": {
-       "h": 0.16
+       "h": 0.26
       },
       "entry": "stage-rose-nerds",
       "prompt": "tools/art-library/prompts/stage-rose-nerds-v1.txt",
@@ -882,6 +787,12 @@
    "at": "2026-12-01T22:50:00Z",
    "by": "claude",
    "what": "nerdstoss1c: the held box pose at the end of Present plays at 3x (was 2x): with the 0.12 s pad the engine adds to each baked part the move ran 5.05 s, over the 5 s limit"
+  },
+  {
+   "rev": 13,
+   "at": "2026-12-01T15:00:00-08:00",
+   "by": "claude",
+   "what": "nerdstoss2: the three Nerd pictures are baked and the move plays as an assembly in a real fight, so the old plain row is gone (body rose_lava and its marks, timing, the cushion steps and object, THREE NERDS words)"
   }
  ]
 }
