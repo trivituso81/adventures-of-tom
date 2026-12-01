@@ -13066,29 +13066,6 @@
    "done": "2026-11-30"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-11-30",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-30",
-   "changed": "2026-11-30"
-  },
-  {
    "id": "c-editretry",
    "tag": "editretry1",
    "title": "Fix: a failed clip edit shows upload words and no Try again",
@@ -13148,7 +13125,7 @@
    "id": "c-deskedit2",
    "tag": "deskedit2",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Animation studio: five tabs, clear saving, Final mark",
@@ -13170,8 +13147,16 @@
     {
      "d": "2026-11-30",
      "t": "New card from Tom's messages (11-30 18:00): \"the flow of the animation studio in the battle guide is still totally confusing. tons of empty useless tabs and then. everything shoved into 1 or 2 tabs. its toally unclear what the save as take does vs save draft finished and when does something show up in the preview? i should be able to preview something immediately after editing it so i can tweak and preview tweak and preview.\" and (18:10): \"its also impossible for me to know when an animation is final and locked in - i need a way to flag as final just for my own purposes and then clearly see that final label in the animation list\""
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Started: the conversation claimed this card."
     }
-   ]
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukCkULKNGpM3TWqgPmf",
+    "opening": "unknown"
+   }
   },
   {
    "id": "c-cutdraft",
@@ -13201,6 +13186,29 @@
      "t": "Added by c-deskedit2: the part of Tom's 11-30 ask (\"preview something immediately after editing it\") that needs the game's clip code, kept out of the Battle Guide only push."
     }
    ]
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30"
   }
  ],
  "sessions": [
@@ -13212,6 +13220,19 @@
    "tags": [],
    "cards": [
     "c-gracestage"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukCkULKNGpM3TWqgPmf",
+   "title": "Animation editing on a desktop: one section, takes tab",
+   "first": "2026-11-30T16:12:09-08:00",
+   "last": "2026-11-30T18:37:03-08:00",
+   "tags": [
+    "deskedit1"
+   ],
+   "cards": [
+    "c-deskedit",
+    "c-deskedit2"
    ]
   },
   {
@@ -13369,18 +13390,6 @@
    ],
    "cards": [
     "c-animux1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCkULKNGpM3TWqgPmf",
-   "title": "Animation editing on a desktop: one section, takes tab",
-   "first": "2026-11-30T16:12:09-08:00",
-   "last": "2026-11-30T16:16:15-08:00",
-   "tags": [
-    "deskedit1"
-   ],
-   "cards": [
-    "c-deskedit"
    ]
   },
   {
@@ -20991,8 +21000,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "7fbd0f3e84bc3f03445583ccf34919a9ef3dfdea",
- "synced_at": "2026-12-01T02:36:51+00:00",
+ "synced": "29b5ec4b8d2b295deb1392f8cdc194b7e1836959",
+ "synced_at": "2026-12-01T02:38:33+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
