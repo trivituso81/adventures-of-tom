@@ -13041,7 +13041,7 @@
    "id": "c-labsolo",
    "tag": "labsolo2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Tools",
    "title": "Battle Lab: Solo on the new battle, old fights removed",
    "next": "Shipped in labsolo2: Solo has a stand-in teammate (Tom, or Grace for Tom) who never takes a turn, and every move of every Vibe can be used at every turn.",
@@ -13080,10 +13080,15 @@
     {
      "d": "2026-11-30",
      "t": "Shipped labsolo2: stand-in teammate, full Pep, counters and rests every turn. solo_test used all 7 moves of every Vibe for all ten fighters; none blocked."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as labsolo2: Solo has a stand-in teammate, so every move can be used and its animation seen"
     }
    ],
    "blocks": [],
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "done": "2026-11-30"
   },
   {
    "id": "c-editretry",
@@ -13403,6 +13408,19 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukDuScDTneLUzDpezAY",
+   "title": "Battle Lab: Solo on the new battle, old fights removed",
+   "first": "2026-11-30T17:32:49-08:00",
+   "last": "2026-11-30T19:21:32-08:00",
+   "tags": [
+    "labsolo1",
+    "labsolo2"
+   ],
+   "cards": [
+    "c-labsolo"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukE8Qxrr7kdGzWrvtJm",
    "title": "Grace moves: remove generic effects, video plays alone",
    "first": "2026-11-30T19:03:06-08:00",
@@ -13481,18 +13499,6 @@
    "cards": [
     "c-deskedit",
     "c-deskedit2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDuScDTneLUzDpezAY",
-   "title": "Battle Lab: Solo on the new battle, old fights removed",
-   "first": "2026-11-30T17:32:49-08:00",
-   "last": "2026-11-30T18:36:03-08:00",
-   "tags": [
-    "labsolo1"
-   ],
-   "cards": [
-    "c-labsolo"
    ]
   },
   {
@@ -21218,8 +21224,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "57237a048c8f8002864dc8a5d052ec9c00105396",
- "synced_at": "2026-12-01T03:18:59+00:00",
+ "synced": "9682d41a89b9432017a02cef1fd7a3cd10ff22da",
+ "synced_at": "2026-12-01T03:22:21+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
