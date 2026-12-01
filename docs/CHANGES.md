@@ -1,3 +1,7 @@
+## board-b3port4split (2026-12-01): card c-b3port4 split into three parts after the third try pushed nothing
+
+Board only, no game file changed. Stage 4 of the battle screen port (callouts, caption, Details, end panel, pick-your-four, tray purge, new parity rows) is more than one Sonnet 5.5 medium session. c-b3port4 is now part a (hit layer); new cards c-b3port4b (caption and Details) and c-b3port4c (end panel, tray purge) follow it; c-b3port5 waits on 4c.
+
 ## candystagea (2026-12-01): Chocolate Sharesies is a timeline of parts with Ms. Cathy as a guest; her wave, her standing loop and the melty splat are not made yet
 
 Card c-candycrusher-stage (Chocolate Sharesies only; Ice Cream Fling stays on the card). Rose's Skill 2 (move `giddyup_tata_launch`) now has an `assembly` in `data/moves/move-giddyup-tata-launch.json`, built from Tom's plan version 3 (`claude/candy-crusher-plan.md` section 3) and his own clips. It runs 6.9 s in the Workbench (limit 7 s). The real game plays it only when every clip and picture is baked; until then the move plays the Giddyup video it played before, so nothing changes for a phone.

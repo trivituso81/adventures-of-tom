@@ -11105,16 +11105,16 @@
   },
   {
    "id": "c-b3port4",
-   "tag": "b3port4",
+   "tag": "b3port4a",
    "lane": "claude",
-   "col": "prog",
+   "col": "up",
    "theme": "Battle System",
-   "title": "Battle screen in the game 4: hits, caption, Details, end",
-   "next": "Waits on the card Battle screen in the game 3: cards, Combo bar, plates. Then builds the hit bursts, the caption, Details and the end panel. Starts by itself (Sonnet 5.5, effort medium).",
+   "title": "Battle screen in the game 4a: hit layer",
+   "next": "Builds the hit layer only (bursts, callouts). Split from the old card 4 because one session cannot do all of it. Starts by itself (Sonnet 5.5, effort medium).",
    "blocks": [
-    "c-b3port5"
+    "c-b3port4b"
    ],
-   "after": "nothing for Tom: c-b3port5",
+   "after": "nothing for Tom: c-b3port4b",
    "created": "2026-11-30",
    "changed": "2026-12-01",
    "chat": {
@@ -11122,13 +11122,13 @@
     "opening": "not started"
    },
    "prompt": {
-    "what": "Builds what a turn shows into the new battle: damage bursts when a hit lands, the caption box, the Details table and the end panel, and removes the old tray.",
+    "what": "Part a of the game's battle screen stage 4: Hit layer: bursts and callouts.",
     "before": [
      "Nothing to do first. It starts by itself when the card before it ships; if it does not, open a NEW conversation, choose Claude Sonnet 5.5, set effort to medium, and paste the prompt."
     ],
     "model": "Claude Sonnet 5.5 (row B: the steps are written in the plan's section Port to the game and in the Built notes of the cards before, the mock is the spec, and the parity check catches mistakes)",
     "effort": "medium (the steps are known)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/b3story-plan.md: the section Port to the game (G1 to G6) is what you follow, and sections Fine tune 2 with F8 to F11 say why each thing looks the way it does. The mock is the measure: battle-story.html, source claude/battleux-mock2/src/ (app.js, app.css, ui.css, ui2.css). Do not redesign anything; where the game cannot do what the mock does, stop and write the reason on this card. Battle 3 only (#battle.v3); battle 2 is untouched; no rule, number or move changes. Then read card c-b3port4 in data/board.json. Your first push is the commit board: start c-b3port4. Read the Built notes of stages 1 to 3. Build stage 4 of G5: #b3-fx, the hit layer above every plate: when a hit's beat lands (b3Show in engine/b3-play.js) the monster gets the mock's burst (the damage number and DAMAGE) and starburst chips (Pushed back!, and the other tags fcTags gives), placed from b3FoeBox as the mock places them (BURST_AT, CHIPS_AT for The Big One, the default elsewhere, smaller on small monsters), for about 1.5 seconds, gone when the next turn opens; the canvas damage pop on a monster is removed, pops on the family stay. Then the caption box (#b3-cap), the Details table and All details (plan section 4), and the end panel. Review list lines R1 and R2, each with a test that plays a real turn in NEW 6 and in a five-monster fight. Purge the tray and everything left of the old look; delete b3-deck.css if nothing in it is used and grep for every old id and class. Before pushing, pass every gate of G1: python3 tools/b3port_test.py --stage 4 (all stages up to this one), a test for every line of the review list G4 marked with this card's number, the picture claude/battleux-mock2/port/stage4.jpg (mock left, game right, 951 x 648, this card's states) which you look at, a look at the game at the other five sizes and the rotated iPhone, node tools/b3-sim.js check, python3 tools/b3_test.py, python3 tools/smoke.py, and the purge with a grep. Never loosen a gate to pass it. Two misses the same way: stop and write \"ended without shipping\" with the reason. Write a short Built note for this stage at the end of the plan (what the next card must know). Build name b3port4; this card's after is nothing for Tom: c-b3port5. Added 11-30 after Tom signed off the two mock passes: also read plan sections H, I and I3 (review lines R18 to R27); they were settled after this prompt was written and win over G where they differ. The mock source also has callouts.js and callouts.css. The new engine file is engine/b3-book.js with b3-book.css (engine/b3-story.js already exists and is something else). Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/b3story-plan.md: the section Port to the game (G1 to G6) is what you follow, and sections Fine tune 2 with F8 to F11 say why each thing looks the way it does. The mock is the measure: battle-story.html, source claude/battleux-mock2/src/ (app.js, app.css, ui.css, ui2.css). Do not redesign anything; where the game cannot do what the mock does, stop and write the reason on this card. Battle 3 only (#battle.v3); battle 2 is untouched; no rule, number or move changes. Then read card c-b3port4 in data/board.json. Your first push is the commit board: start c-b3port4. Read the Built notes of stages 1 to 3 (and of the earlier parts of 4). Build only the first part of stage 4 (G5): #b3-fx, the hit layer above every plate, as the mock's callouts.js and callouts.css draw it (the engine file is engine/b3-book.js, styles b3-book.css; port CO_T, coNum, coStamp, coPill, coGag, coStatuses, coPep, coCombo, coPips, coCharge, coMark and coHit, placed from b3FoeBox/b3Spot). Wire b3Show in engine/b3-play.js so a landed hit gives the monster the number and DAMAGE burst and the chips fcTags gives (R1, R2, R25), gone when the next turn opens; remove the canvas damage pop on a monster (pops on the family stay or move to the card per R25). Review lines R1, R2, R25, R26 order of beats, each with a test that plays a real turn in NEW 6 and in a five-monster fight. Do NOT build the caption, Details, end panel or repick page, and do not delete the tray or b3-deck.css yet. Before pushing, pass: python3 tools/b3port_test.py --stage 4 (rows for the part you build, plus every earlier stage), a test for each review line named, the picture claude/battleux-mock2/port/stage4a.jpg (mock left, game right, 951 x 648) which you look at, node tools/b3-sim.js check, python3 tools/b3_test.py, python3 tools/smoke.py, and a grep that proves what you purged is gone. Python with Playwright here is python3.13 with PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers (if the browser is missing, link the installed chromium-NNNN folders to the version name it asks for). Never loosen a gate to pass it. Two misses the same way: stop and write \"ended without shipping\" with the reason. Write a short Built note at the end of claude/b3story-plan.md (what the next card must know). Attach trivituso81/adventures-of-tom with push access (add_repo). Build name b3port4a; this card's after is nothing for Tom: c-b3port4b. Added 11-30 after Tom signed off the two mock passes: also read plan sections H, I and I3 (review lines R18 to R27) and I5 (R29 to R35); they win over G where they differ. The mock source also has callouts.js and callouts.css."
    },
    "history": [
     {
@@ -11166,10 +11166,13 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "This session ended without shipping: stage 4 as written (callouts, caption, Details, end panel, pick-your-four, tray purge, new stage 4 parity rows, six size checks) is several sessions of work, and the two earlier tries and this one all stopped at that wall (third miss the same way). Split into c-b3port4 (hit layer), c-b3port4b (caption and Details) and c-b3port4c (end panel, pick-your-four, tray purge), each one Sonnet 5.5 medium session. No code changed."
     }
    ],
-   "auto": true,
-   "started_at": "2026-12-01T23:28:02+00:00"
+   "auto": true
   },
   {
    "id": "c-b3port5",
@@ -11178,7 +11181,7 @@
    "col": "wait",
    "theme": "Battle System",
    "title": "Battle screen in the game 5: small screens and the tests",
-   "next": "Waits on the card Battle screen in the game 4: hits, caption, Details, end. Then finishes the small screens and rewrites the tests. Starts by itself (Sonnet 5.5, effort medium).",
+   "next": "Waits on the card Battle screen in the game 4c: end panel, pick-your-four, tray purge. Then finishes the small screens and rewrites the tests. Starts by itself (Sonnet 5.5, effort medium).",
    "blocks": [
     "c-b3story2"
    ],
@@ -15655,6 +15658,78 @@
     "effort": "medium (steps are known; two clips to cut and a purge to grep)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and cards c-sharesies-bake, c-candycrusher-stage and t-sharesies-splat in data/board.json, then docs/CHANGES.md \"candystagea\" and docs/MOVE_FILES.md (the guest rows). Your first push is the commit board: start c-sharesies-bake. Finish Rose's Chocolate Sharesies (data/moves/move-giddyup-tata-launch.json) so it plays in a real fight. (1) The splat: Tom approved Art Library entry stage-rose-chocosplat; the art-bake Action bakes it to data/stage/rose-chocosplat.js and art/stage/rose-chocosplat.webp; check both exist on main and add the script tag in index.html (?v=sharesiesbake). (2) Ms. Cathy's two videos Tom attached (a standing loop, then a wave goodbye): cut each with tools/clip-bake/bake_clip.py exactly the way candystagea cut cathy-share (python3 tools/clip-bake/bake_clip.py with the mp4 path, the clip name, then cathy and --fig-rows 132.8, the clip names the move file already uses are cathy_stand and cathy_wave; the stand clip is a loop, so use the loop settings of an existing loop such as a monster idle), copy the mp4s to art/raw/clips/own-cathy-*.mp4, resize and clean the background to exact #FF00FF for free, look at every sheet, check each first and last picture against the end of cathy_share (join must be the same pose or hidden behind a sparkle), add the script tags. Do not stand in a still picture. (3) Tune the timeline in the move file (the wave step and the leave step) so the whole move runs 7.0 s or less in the Workbench and the 6.9 s now is kept near 7. (4) Prove it plays in a real fight: python3 -I tools/movebench/assembly_test.py (change the check that says the real game plays the move it was into one that says it plays the parts), then look at frames in portrait and landscape. (5) Purge, then grep for leftovers: the old Giddyup video (rose_giddyup: art/clips, data/clips, script tag, Wan job and prompt, the body.clip and body.until of the move file if nothing reads them), the comet (rose/comet object, stage-rose-comet entry and prompt, art and data files), the ONE FOR YOU! words, and the old draft plan for this move. Record it in docs/CHANGES.md. (6) Keep every rule, number and id. Run node tools/b3-sim.js check, python3 tools/clip-audit/unused_voice.py, python3 tools/smoke.py and python3 tools/board_check.py. Ship build sharesiesbake with python3 tools/ship.py sharesiesbake. End with a Tom play card (ask animations, jump to Rose's fight) that says: Play Chocolate Sharesies and look at Ms. Cathy, the two bars, the splat and the length, and set after on this card to that card. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "c-b3port4b",
+   "tag": "b3port4b",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle System",
+   "title": "Battle screen in the game 4b: caption and Details",
+   "next": "Waits on the card before it (c-b3port4). Starts by itself (Sonnet 5.5, effort medium).",
+   "blocks": [
+    "c-b3port4c"
+   ],
+   "after": "nothing for Tom: c-b3port4c",
+   "created": "2026-11-30",
+   "changed": "2026-12-01",
+   "prompt": {
+    "what": "Part b of the game's battle screen stage 4: Caption, Details table, All details.",
+    "before": [
+     "Nothing to do first. It starts by itself when the card before it ships; if it does not, open a NEW conversation, choose Claude Sonnet 5.5, set effort to medium, and paste the prompt."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in the plan's section Port to the game and in the Built notes of the cards before, the mock is the spec, and the parity check catches mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/b3story-plan.md: the section Port to the game (G1 to G6) is what you follow, and sections Fine tune 2 with F8 to F11 say why each thing looks the way it does. The mock is the measure: battle-story.html, source claude/battleux-mock2/src/ (app.js, app.css, ui.css, ui2.css). Do not redesign anything; where the game cannot do what the mock does, stop and write the reason on this card. Battle 3 only (#battle.v3); battle 2 is untouched; no rule, number or move changes. Then read card c-b3port4b in data/board.json. Your first push is the commit board: start c-b3port4b. Read the Built notes of stages 1 to 3 (and of the earlier parts of 4). Build only the second part of stage 4: the caption box #b3-cap (plan section 4 and the mock's caption), the Details table and All details switch, wired to the game's own forecast (b3PvCompute, b3FcChips). Review lines for Details in G4 and I5 (R32 with Details on). Read the Built note of c-b3port4a first. Do not build the end panel or repick page and do not delete the tray yet. Before pushing, pass: python3 tools/b3port_test.py --stage 4 (rows for the part you build, plus every earlier stage), a test for each review line named, the picture claude/battleux-mock2/port/stage4b.jpg (mock left, game right, 951 x 648) which you look at, node tools/b3-sim.js check, python3 tools/b3_test.py, python3 tools/smoke.py, and a grep that proves what you purged is gone. Python with Playwright here is python3.13 with PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers (if the browser is missing, link the installed chromium-NNNN folders to the version name it asks for). Never loosen a gate to pass it. Two misses the same way: stop and write \"ended without shipping\" with the reason. Write a short Built note at the end of claude/b3story-plan.md (what the next card must know). Attach trivituso81/adventures-of-tom with push access (add_repo). Build name b3port4b; this card's after is nothing for Tom: c-b3port4c. Added 11-30 after Tom signed off the two mock passes: also read plan sections H, I and I3 (review lines R18 to R27) and I5 (R29 to R35); they win over G where they differ. The mock source also has callouts.js and callouts.css."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added by the c-b3port4 session: the old card 4 was split into three parts."
+    }
+   ],
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "waiting_on": "claude",
+   "auto": true
+  },
+  {
+   "id": "c-b3port4c",
+   "tag": "b3port4c",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle System",
+   "title": "Battle screen in the game 4c: end panel, tray purge",
+   "next": "Waits on the card before it (c-b3port4b). Starts by itself (Sonnet 5.5, effort medium).",
+   "blocks": [
+    "c-b3port5"
+   ],
+   "after": "nothing for Tom: c-b3port5",
+   "created": "2026-11-30",
+   "changed": "2026-12-01",
+   "prompt": {
+    "what": "Part c of the game's battle screen stage 4: End panel, pick-your-four, tray purge.",
+    "before": [
+     "Nothing to do first. It starts by itself when the card before it ships; if it does not, open a NEW conversation, choose Claude Sonnet 5.5, set effort to medium, and paste the prompt."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in the plan's section Port to the game and in the Built notes of the cards before, the mock is the spec, and the parity check catches mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/b3story-plan.md: the section Port to the game (G1 to G6) is what you follow, and sections Fine tune 2 with F8 to F11 say why each thing looks the way it does. The mock is the measure: battle-story.html, source claude/battleux-mock2/src/ (app.js, app.css, ui.css, ui2.css). Do not redesign anything; where the game cannot do what the mock does, stop and write the reason on this card. Battle 3 only (#battle.v3); battle 2 is untouched; no rule, number or move changes. Then read card c-b3port4c in data/board.json. Your first push is the commit board: start c-b3port4c. Read the Built notes of stages 1 to 3 (and of the earlier parts of 4). Build only the third part of stage 4: the end panel (the mock's end state, hiding the cards and Combo bar under it), R26 knock-out order and Pick-Me-Up under Anyone, the pick-your-four page of engine/b3-repick.js (R27, eight tiles, bench faces loaded before it opens), then purge the old tray (#b3-tray, b3RenderTray, b3Say's tray calls and its CSS), delete b3-deck.css if nothing in it is used, and grep for every old id and class. Read the Built notes of c-b3port4a and c-b3port4b first. Before pushing, pass: python3 tools/b3port_test.py --stage 4 (rows for the part you build, plus every earlier stage), a test for each review line named, the picture claude/battleux-mock2/port/stage4c.jpg (mock left, game right, 951 x 648) which you look at, node tools/b3-sim.js check, python3 tools/b3_test.py, python3 tools/smoke.py, and a grep that proves what you purged is gone. Python with Playwright here is python3.13 with PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers (if the browser is missing, link the installed chromium-NNNN folders to the version name it asks for). Never loosen a gate to pass it. Two misses the same way: stop and write \"ended without shipping\" with the reason. Write a short Built note at the end of claude/b3story-plan.md (what the next card must know). Attach trivituso81/adventures-of-tom with push access (add_repo). Build name b3port4c; this card's after is nothing for Tom: c-b3port5. Added 11-30 after Tom signed off the two mock passes: also read plan sections H, I and I3 (review lines R18 to R27) and I5 (R29 to R35); they win over G where they differ. The mock source also has callouts.js and callouts.css."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added by the c-b3port4 session: the old card 4 was split into three parts."
+    }
+   ],
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "waiting_on": "claude",
+   "auto": true
   }
  ],
  "sessions": [
