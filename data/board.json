@@ -14538,6 +14538,29 @@
    ],
    "after": "t-movefile1-play",
    "done": "2026-12-01"
+  },
+  {
+   "id": "b-board-partsdefaults2",
+   "tag": "board-partsdefaults2",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-01",
+   "theme": "Game Shell",
+   "title": "the settings file and Settings screen move from phase 1 to phase 2 of the parts flow plan; nothing in the game changed",
+   "next": "Done: the settings file and Settings screen move from phase 1 to phase 2 of the parts flow plan; nothing in the game changed",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukErne92E1i87HZCNk1",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-partsdefaults2. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
@@ -14574,6 +14597,31 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukErne92E1i87HZCNk1",
+   "title": "Candy Crusher video lengths: 3, 4, 5 and 7 seconds",
+   "first": "2026-11-30T20:37:17-08:00",
+   "last": "2026-12-01T10:17:40-08:00",
+   "tags": [
+    "candylen",
+    "candyfit",
+    "board-animreset",
+    "candylick",
+    "board-partsflow",
+    "board-partsdefaults",
+    "board-partsdefaults2"
+   ],
+   "cards": [
+    "c-candylen",
+    "c-candyfit",
+    "c-animreset",
+    "b-board-animreset",
+    "c-candylick",
+    "b-board-partsflow",
+    "b-board-partsdefaults",
+    "b-board-partsdefaults2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGgDhhHTfXpR58dLnc",
    "title": "Assembled moves: prove Just One Lick and Don't Tell Mom",
    "first": "2026-11-30T21:45:48-08:00",
@@ -14595,29 +14643,6 @@
     "c-movenames1",
     "c-movenames2",
     "c-movenames3"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukErne92E1i87HZCNk1",
-   "title": "Candy Crusher video lengths: 3, 4, 5 and 7 seconds",
-   "first": "2026-11-30T20:37:17-08:00",
-   "last": "2026-12-01T10:00:34-08:00",
-   "tags": [
-    "candylen",
-    "candyfit",
-    "board-animreset",
-    "candylick",
-    "board-partsflow",
-    "board-partsdefaults"
-   ],
-   "cards": [
-    "c-candylen",
-    "c-candyfit",
-    "c-animreset",
-    "b-board-animreset",
-    "c-candylick",
-    "b-board-partsflow",
-    "b-board-partsdefaults"
    ]
   },
   {
@@ -22615,8 +22640,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "e3cb020d4a5bf3797bbc55827e89b1c60bc723df",
- "synced_at": "2026-12-01T18:07:52+00:00",
+ "synced": "108af77e4836f78c0c7680cc157c8b396c23e2d8",
+ "synced_at": "2026-12-01T18:18:38+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
