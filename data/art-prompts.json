@@ -18518,8 +18518,21 @@
    "group": "Battle effects"
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vfx-tsunami-water-v1.png",
+     "date": "2026-12-01",
+     "from": "v1",
+     "at": 1796083283279,
+     "srv": "prop-vfx-tsunami-water@20261129T180403",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vfx-tsunami-water",
    "tab": "Props",
