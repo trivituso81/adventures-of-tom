@@ -12240,7 +12240,7 @@
    "id": "c-deskedit",
    "tag": "deskedit1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Animation editing on a desktop: one section, takes tab",
@@ -12270,12 +12270,17 @@
     {
      "d": "2026-11-30",
      "t": "Built deskedit1. battle_guide_test FAILS: []; page_test new checks pass at 1320 x 680 and 1589 x 1440 (its other fails are the same before this change). Full game test skipped under the Battle Guide rule. Hands to t-deskeditplay."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as deskedit1: editing an animation on a computer shows the preview and one section at a time; the takes have their own tab"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukCkULKNGpM3TWqgPmf",
     "opening": "unknown"
-   }
+   },
+   "done": "2026-11-30"
   },
   {
    "id": "t-deskeditplay",
@@ -12330,6 +12335,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukCkULKNGpM3TWqgPmf",
+   "title": "Animation editing on a desktop: one section, takes tab",
+   "first": "2026-11-30T16:12:09-08:00",
+   "last": "2026-11-30T16:16:15-08:00",
+   "tags": [
+    "deskedit1"
+   ],
+   "cards": [
+    "c-deskedit"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDCGsRu6j2BvmWpvTs",
    "title": "Build the clearer animation screen (Duo sideways)",
    "first": "2026-11-30T16:14:20-08:00",
@@ -12337,16 +12354,6 @@
    "tags": [],
    "cards": [
     "c-animux1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCkULKNGpM3TWqgPmf",
-   "title": "Animation editing on a desktop: one section, takes tab",
-   "first": "2026-11-30T16:12:09-08:00",
-   "last": "2026-11-30T16:12:09-08:00",
-   "tags": [],
-   "cards": [
-    "c-deskedit"
    ]
   },
   {
@@ -20011,8 +20018,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "1ee061b0b72c4e9869336b3b0b1854549211f9e0",
- "synced_at": "2026-12-01T00:15:10+00:00",
+ "synced": "cf0ca900d35e7a42ecfc5ada9fd508caca5ac733",
+ "synced_at": "2026-12-01T00:16:47+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
