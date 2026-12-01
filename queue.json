@@ -8163,6 +8163,35 @@
    "id": "v-move-crunchy-sugar-cube-pop-t2",
    "kind": "video",
    "flip": false
+  },
+  "v-move-glitter-brush-flick-t2": {
+   "lane": "vid",
+   "anim": "move:glitter_brush_flick",
+   "who": "grace",
+   "take": 2,
+   "route": "own",
+   "prompt": "",
+   "promptRev": 0,
+   "start": "",
+   "note": "Your own video",
+   "cap": 0,
+   "at": "2026-12-01T04:25:31Z",
+   "state": "queued",
+   "since": "2026-12-01T04:25:31Z",
+   "run": 0,
+   "fal": null,
+   "tries": 0,
+   "cost": 0,
+   "why": "",
+   "do": "",
+   "result": null,
+   "use": null,
+   "left": false,
+   "dry": false,
+   "replay": "uploads/vid-move-glitter-brush-flick-t2-1796099126.mp4",
+   "id": "v-move-glitter-brush-flick-t2",
+   "kind": "video",
+   "flip": false
   }
  }
 }
