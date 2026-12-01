@@ -12336,7 +12336,7 @@
    "id": "c-pizza-plan",
    "tag": "pizzavibe-plan",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "night": false,
    "title": "Three proposals: TNB's Scream King becomes a pizza Vibe",
@@ -12365,9 +12365,14 @@
     {
      "d": "2026-11-30",
      "t": "Wrote three sets against the real kit (data/b3-kit-tnb.js, Vibe tnb_scream): same effects, new names and animations, each move matched to the pizza that fits what it does. Added t-pizza-pick and c-pizzavibe. No open card was about a video of the old four moves, so none was retired."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as pizzavibe-plan: three proposals to turn TNB's Scream King into a pizza Vibe; nothing in the game changed"
     }
    ],
-   "after": "t-pizza-pick"
+   "after": "t-pizza-pick",
+   "done": "2026-11-30"
   },
   {
    "id": "t-pizza-pick",
@@ -12436,8 +12441,10 @@
    "url": "https://claude.ai/code/session_01RXeukGzwb35z5AxJBsn8Y4",
    "title": "Three proposals: TNB's Scream King becomes a pizza Vibe",
    "first": "2026-11-30T16:18:32-08:00",
-   "last": "2026-11-30T16:18:32-08:00",
-   "tags": [],
+   "last": "2026-11-30T16:20:04-08:00",
+   "tags": [
+    "pizzavibe-plan"
+   ],
    "cards": [
     "c-pizza-plan"
    ]
@@ -20126,8 +20133,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "ac7622b38c00ad248a1d902387f135b6e3324c36",
- "synced_at": "2026-12-01T00:19:19+00:00",
+ "synced": "4fe18faf1d5bd52df1d4a6f32cdad9c6a6be5ed0",
+ "synced_at": "2026-12-01T00:20:56+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
