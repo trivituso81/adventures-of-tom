@@ -13104,6 +13104,16 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGToavMpY1ysuHP1Wz",
+   "title": "board-editretry: card for failed clip edits; correct editclipbg note",
+   "first": "2026-11-30T17:58:19-08:00",
+   "last": "2026-11-30T17:58:19-08:00",
+   "tags": [
+    "board-editretry"
+   ],
+   "cards": []
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
    "title": "Battle screen: fine tune the mock to your new comp (11-29)",
    "first": "2026-11-29T23:30:51-08:00",
@@ -20866,8 +20876,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "fa0de7fe4e248fe923a167ee12e740b91341e7d8",
- "synced_at": "2026-12-01T01:56:50+00:00",
+ "synced": "390c225909d3f82716b01af08fe0a1ee72c5af04",
+ "synced_at": "2026-12-01T01:59:11+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
