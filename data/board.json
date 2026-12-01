@@ -13901,7 +13901,7 @@
    "lane": "tom",
    "ask": "play",
    "where": "phone",
-   "col": "up",
+   "col": "wait",
    "theme": "Battle System",
    "title": "Battle screen mock: selected move and detail scroll",
    "next": "Open https://trivituso81.github.io/adventures-of-tom/battle-story.html?v=b3storyv on the desktop and on the Duo unfolded sideways. Press the states Start of a turn, Tom, Rose and Deedee, tap the top, a middle and the bottom move in each, and turn Details on once. All good starts the game card c-b3port2b.",
@@ -13914,8 +13914,14 @@
     {
      "d": "2026-12-01",
      "t": "Added by b3storyv (card c-b3story-v)."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom: something is wrong: While staying aligned to the right in the same way the frame should be increased by 25% Sent to Claude as card c-fix-b3storyv-play; this card waits on it and comes back to you when the fix ships.",
+     "at": "2026-12-01T16:48:05.449Z"
     }
-   ]
+   ],
+   "waiting_on": "claude"
   },
   {
    "id": "t-wanpause-stage-rose-dtmcutin",
@@ -14011,6 +14017,65 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "c-fix-b3storyv-play",
+   "tag": "fix-b3storyv-play",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "theme": "Battle System",
+   "title": "Fix: Battle screen mock: selected move and detail",
+   "next": "You reported a problem on Battle screen mock: selected move and detail scroll. Claude starts the fix by itself. Latest: While staying aligned to the right in the same way the frame should be increased by 25%",
+   "blocks": [
+    "t-b3storyv-play"
+   ],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "reports": [
+    {
+     "at": "2026-12-01T16:48:04.778Z",
+     "card": "t-b3storyv-play",
+     "title": "Battle screen mock: selected move and detail scroll",
+     "ask": "play",
+     "words": "While staying aligned to the right in the same way the frame should be increased by 25%",
+     "shot": "",
+     "asked": "Open https://trivituso81.github.io/adventures-of-tom/battle-story.html?v=b3storyv on the desktop and on the Duo unfolded sideways. Press the states Start of a turn, Tom, Rose and Deedee, tap the top, a middle and the bottom move in each, and turn Details on once. All good starts the game card c-b3port2b."
+    }
+   ],
+   "chat": {
+    "url": "",
+    "opening": "Something is wrong on t-b3storyv-play"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Made by Something is wrong on t-b3storyv-play.",
+     "at": "2026-12-01T16:48:05.449Z"
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom reported on t-b3storyv-play: While staying aligned to the right in the same way the frame should be increased by 25%",
+     "at": "2026-12-01T16:48:05.449Z"
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Auto-start: Tom reported a problem, so this fix starts by itself.",
+     "at": "2026-12-01T16:48:05.449Z"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the problems you reported on Battle screen mock: selected move and detail scroll.",
+    "before": [
+     "Nothing to do first. Your words and screenshot are on the card."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a fix from your report, the cause is not known yet)",
+    "effort": "medium (one report, a small piece of work)",
+    "text": "Read CLAUDE.md. You can read only the repo: there is no claude/ folder, so do not look for the Project docs. Read cards c-fix-b3storyv-play and t-b3storyv-play in data/board.json, history included. Your first push is the commit board: start c-fix-b3storyv-play.\n\nTom tested and found problems:\n1. Card t-b3storyv-play (Battle screen mock: selected move and detail scroll, ask play). He was asked: Open https://trivituso81.github.io/adventures-of-tom/battle-story.html?v=b3storyv on the desktop and on the Duo unfolded sideways. Press the states Start of a turn, Tom, Rose and Deedee, tap the top, a middle and the bottom move in each, and turn Details on once. All good starts the game card c-b3port2b. He wrote: While staying aligned to the right in the same way the frame should be increased by 25%\n\nAlso run python3 tools/reports.py list (docs/REPORTS.md): an in-game pencil report filed since 2026-12-01T16:48:04.778Z about the same thing belongs to this fix. Fix it here and mark it with python3 tools/reports.py done and its id.\n\nFor each problem: reproduce it, fix it, test, and look at the frames in portrait and landscape. A problem you cannot fix without Tom: write why, and the one thing needed, as a history line on his card. Before you push, rewrite the next step of card t-b3storyv-play to say exactly what to look at again (shipping moves it back to Tom), keep after set to t-b3storyv-play, and give the build fix-b3storyv-play a docs/CHANGES.md heading; the entry quotes his words. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "t-b3storyv-play",
+   "auto": true,
+   "start": true
   }
  ],
  "sessions": [
