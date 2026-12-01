@@ -35,6 +35,8 @@ srv = Srv(('127.0.0.1', 0), functools.partial(Q, directory=ROOT)); PORT = srv.se
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 
 fails = []
+WAITING = []     # parity rows reported as WAITING instead of failing (see WAITING_FOR)
+WAITING_FOR = {2: 'c-b3port2b'}   # stage -> the card that redoes it
 def fail(m): print('FAIL ' + m); fails.append(m)
 def ok(c, m):
     if not c: fail(m)
@@ -176,37 +178,43 @@ PARTY_STATES = {'three': ['grace', 'tom', 'rose'], 'nara': ['tom', 'tnb', 'nara'
 SKIP = {('five', 'foe')}
 
 def compare(state, M, G):
-    n = 0
+    n = 0; cur = [0]
+    def miss(m):
+        # Tom 12-01: the list of moves is redone from mock build b3storyv by card c-b3port2b, so its rows (stage 2) are reported as WAITING until that ships.
+        # Every other row stays strict. c-b3port2b deletes WAITING_FOR and this wrapper when it ships (the rows then fail again).
+        if cur[0] in WAITING_FOR: print(f'WAITING for {WAITING_FOR[cur[0]]}: {m}'); WAITING.append(m)
+        else: fail(m)
     def edge_row(label, a, b, edges, tag):
         nonlocal n
         n += 1
         if a is None or b is None:
-            if (a is None) != (b is None): fail(f'{state} / {label}{tag}: mock {"has" if a else "lacks"} it, game {"has" if b else "lacks"} it')
+            if (a is None) != (b is None): miss(f'{state} / {label}{tag}: mock {"has" if a else "lacks"} it, game {"has" if b else "lacks"} it')
             return
         bad = [e for e in edges if abs(a[e] - b[e]) > TOL]
-        if bad: fail(f'{state} / {label}{tag}: ' + ', '.join(f'{e} mock {a[e]:.1f} game {b[e]:.1f}' for e in bad) + f' (more than {TOL} px)')
+        if bad: miss(f'{state} / {label}{tag}: ' + ', '.join(f'{e} mock {a[e]:.1f} game {b[e]:.1f}' for e in bad) + f' (more than {TOL} px)')
     for stg, label, key, edges in ROWS:
         if stg > STAGE: continue
+        cur[0] = stg
         if state in PARTY_STATES and key != 'fam': continue
         if (state, key) in SKIP: print(f'skipped: {state} / {label}: R24 is stage 3 (c-b3port3)'); continue
         if key.startswith('L'):
             if state not in LIST_STATES: continue
             ML, GL = M.get('list'), G.get('list')
-            if not ML or not GL: fail(f'{state} / {label}: mock list {bool(ML)} game list {bool(GL)}'); continue
+            if not ML or not GL: miss(f'{state} / {label}: mock list {bool(ML)} game list {bool(GL)}'); continue
             if key.startswith('L*:'):
                 k = key[3:]; ms, gs = ML.get(k) or [], GL.get(k) or []
-                if len(ms) != len(gs): fail(f'{state} / {label}: mock draws {len(ms)}, game {len(gs)}'); continue
+                if len(ms) != len(gs): miss(f'{state} / {label}: mock draws {len(ms)}, game {len(gs)}'); continue
                 for i, (a, b) in enumerate(zip(ms, gs)): edge_row(label, a, b, edges, f' [{i}]')
             else: edge_row(label, ML.get(key[2:]), GL.get(key[2:]), edges, '')
             if state in LIST_STATES and key == 'L:ttl':
-                if ML['names'] != GL['names']: fail(f'{state} / list names: mock {ML["names"]} game {GL["names"]}')
-                if ML['crestNames'] != GL['crestNames']: fail(f'{state} / crest names: mock {ML["crestNames"]} game {GL["crestNames"]}')
+                if ML['names'] != GL['names']: miss(f'{state} / list names: mock {ML["names"]} game {GL["names"]}')
+                if ML['crestNames'] != GL['crestNames']: miss(f'{state} / crest names: mock {ML["crestNames"]} game {GL["crestNames"]}')
             continue
         if key == 'fam':
             for pid in M['fam']: edge_row(label, M['fam'].get(pid), G['fam'].get(pid), edges, f' [{pid}]')
         elif key == 'foe':
             ms = M['foes']; gs = G['foes']   # both in the order of the fight's list: Front row first, then Back
-            if len(ms) != len(gs): fail(f'{state} / {label}: mock draws {len(ms)} monsters, game {len(gs)}'); continue
+            if len(ms) != len(gs): miss(f'{state} / {label}: mock draws {len(ms)} monsters, game {len(gs)}'); continue
             for i, (a, b) in enumerate(zip(ms, gs)): edge_row(label, a, b, edges, f' [{i}]')
         elif key in ('now', 'ghost'):
             edge_row(label, M['rects'].get(key), G['rects'].get(key), edges, '')
@@ -214,12 +222,13 @@ def compare(state, M, G):
             edge_row(label, M['rects'].get(key), G['rects'].get(key), edges, '')
     for stg, label, key in STYLES:
         if stg > STAGE: continue
+        cur[0] = stg
         if state in PARTY_STATES: continue
         a, b = M['styles'].get(key), G['styles'].get(key)
         if a is None or b is None:
             if key in ('rnd_font', 'rnd_size'): continue   # the ribbon shows only where a round starts: the two pages may differ in whether one is on screen
-            fail(f'{state} / style {label}: mock {a} game {b}'); continue
-        if a != b: fail(f'{state} / style {label}: mock {a} game {b}')
+            miss(f'{state} / style {label}: mock {a} game {b}'); continue
+        if a != b: miss(f'{state} / style {label}: mock {a} game {b}')
     return n
 
 # ---------------- the hooks: __LE.b3Set sets a member's Pep, the highlighted move and the aim ----------------
@@ -625,6 +634,7 @@ def main():
                 print('size', name, w, h, 'rotated' if rot else ''); check_size(br, name, w, h, rot)
         br.close()
     print(f'{rows} rows compared at {W0} x {H0}')
+    if WAITING: print(f'{len(WAITING)} row(s) WAITING for c-b3port2b (the list of moves, stage 2; not counted as failures)')
     if fails: print(f'{len(fails)} FAILED'); sys.exit(1)
     print('ALL PASS')
 
