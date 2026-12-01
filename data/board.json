@@ -11154,9 +11154,14 @@
     {
      "d": "2026-12-01",
      "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Start again (15:27): the 14:44 START ran but its conversation pushed nothing in 30 minutes, so the card went back to Up next. Restarted by Claude on Tom's word (10:56: \"you do it\"), same model and effort."
     }
    ],
-   "auto": true
+   "auto": true,
+   "start": true
   },
   {
    "id": "c-b3port5",

@@ -1,3 +1,7 @@
+## board-b3port4retry (2026-12-01): card c-b3port4 is started once more after its first START pushed nothing
+
+Board only, no game file changed. Same effect as Start again, same model and effort (Sonnet 5.5, medium).
+
 ## partsflow5 (2026-12-01): one Build tab for every animation, and the Video tab folded into it
 
 Card c-partsflow5, phase 5 (the last) of `claude/parts-flow-plan.md`. Build is now the first tab of every animation in the Battle Guide except the Family Ruckus. An animation with no written plan (a standard pose, a monster's attack, a move nobody has planned) shows a plan of one part: its own line, the standard picture it starts and ends on, nothing to approve, step 4 marked Not needed. The old Video rail tab is gone: Build has three small tabs, Plan, Videos (the takes, Make another, Upload my own video) and Pictures and settings (the old New video settings). The rail is five tabs: Build, Cut, Timing, Effects & sound, More.
