@@ -12340,7 +12340,7 @@
    "theme": "Battle System",
    "night": false,
    "title": "Three proposals: TNB's Scream King becomes a pizza Vibe",
-   "next": "Writing three pizza sets for TNB's third Vibe against the real kit (data/b3-kit-tnb.js): same effects, new names, descriptions and animations.",
+   "next": "Shipped as pizzavibe-plan: three sets in claude/pizza-vibe-proposals.md (A Homemade, B Pizza Tour, C Toppings). Tom's pick on t-pizza-pick starts the build c-pizzavibe.",
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30",
@@ -12361,6 +12361,72 @@
     {
      "d": "2026-11-30",
      "t": "Tom (16:14): \"TNB wants to redo his horror themed vibe into a pizza themed vibe. we can keep the battle effects and vibe paradigm the same, but replacing the names, descriptions and animations to fit this theme. he enjoys making his own pizza, dominoes for a quick cheap bite, pizzana for fancy pizza, chicago style vs new york style pizzas ... propose 3 sets of abilities that each have a different take\""
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Wrote three sets against the real kit (data/b3-kit-tnb.js, Vibe tnb_scream): same effects, new names and animations, each move matched to the pizza that fits what it does. Added t-pizza-pick and c-pizzavibe. No open card was about a video of the old four moves, so none was retired."
+    }
+   ],
+   "after": "t-pizza-pick"
+  },
+  {
+   "id": "t-pizza-pick",
+   "title": "Pick TNB's pizza Vibe set",
+   "theme": "Battle System",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "Three sets of new names and animations for TNB's horror Vibe (Scream King) are in the chat that made this card, and in the repo at claude/pizza-vibe-proposals.md. Every effect stays the same in all three. Tap one answer; it starts Claude card c-pizzavibe, Build TNB's pizza Vibe: new names and four video prompts. To mix rows from different sets, pick the closest set and write the swaps in the note.",
+   "choices": [
+    "Set B: Pizza Tour (Recommended)",
+    "Set A: Homemade",
+    "Set C: Toppings",
+    "Change the proposals first"
+   ],
+   "leads": [
+    "Domino's box, New York fold, Chicago deep dish, Pizzana served like a waiter. Built as written, with any swaps from your note.",
+    "Flour clap, dough toss, oven timer, the finished pie on the peel. Built as written, with any swaps from your note.",
+    "Parmesan in the eyes, red pepper sneeze, garlic breath, a slice piled with everything. Built as written, with any swaps from your note.",
+    "Nothing is built. Write what to change in the note; the sets are redone."
+   ],
+   "blocks": [
+    "c-pizzavibe"
+   ],
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Added by c-pizza-plan."
+    }
+   ]
+  },
+  {
+   "id": "c-pizzavibe",
+   "tag": "pizzavibe",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle System",
+   "night": false,
+   "title": "Build TNB's pizza Vibe: new names and four video prompts",
+   "next": "Waits on Tom's pick (t-pizza-pick). Then build the picked set from claude/pizza-vibe-proposals.md: rename Scream King, put in the names and descriptions, write the four new video prompts. Tom makes the videos himself; this card starts no video run.",
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "prompt": {
+    "what": "Renames TNB's Scream King Vibe to the pizza set you picked: names, descriptions, the status name, Battle Guide rows. Writes the four new video prompts. Makes no videos: you make those yourself. No effect or number changes.",
+    "before": [
+     "Tap your pick on the board card Pick TNB's pizza Vibe set (ADMIN > BOARD)."
+    ],
+    "model": "Claude Opus 5.5 (row D: four video prompts and final wording, judged by taste)",
+    "effort": "medium (the set is chosen and the steps are written in the proposals file)",
+    "text": "Read CLAUDE.md and card c-pizzavibe in data/board.json (Tom's pick and note are in its history and on t-pizza-pick), then claude/pizza-vibe-proposals.md: build the picked set from its table and the section What the build changes. Your first push is the commit board: start c-pizzavibe. Keep every effect, number and id. Write the in-game descriptions as plain sentences: what the move does, nothing decorative. Write the four new video prompts and replace the old four moves' prompts and job rows, but start no video run: Tom makes the videos himself in the Battle Guide. Add one Tom animations card that names the four moves to make in ADMIN > BATTLE GUIDE. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Added by c-pizza-plan. Waits on t-pizza-pick."
     }
    ]
   }

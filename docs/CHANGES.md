@@ -6,6 +6,10 @@ Card c-deskedit. Tom (11-30 15:44, a screenshot of Lounge Pass Flex in a desktop
 - The Video tab is now Setup: prompt and notes, start picture, Holds, Wears, Room for a reaching arm, the cut.
 - The Admin Dashboard's Animations layout shows the same screen in its 1589 pane (the list beside the workbench is gone; Back returns to it). Card t-movebench-16-try is retired.
 - Tests: `tools/battle_guide_test.py` FAILS: []; `tools/movebench/page_test.py` adds the size 1320 x 680 and the new checks pass; its 10 remaining fails (the staged run-in numbers of Lounge Pass Flex and the Finished counts) fail the same way on the page before this change. `tools/guideclear_test.py` and `tools/guidequeue_test.py` also stop the same way before and after. `tools/guidevup_test.py` passes.
+## pizzavibe-plan (2026-11-30): three proposals to turn TNB's Scream King into a pizza Vibe; nothing in the game changed
+
+Tom (11-30 16:14): "TNB wants to redo his horror themed vibe into a pizza themed vibe. we can keep the battle effects and vibe paradigm the same, but replacing the names, descriptions and animations ... propose 3 sets". Three sets are in claude/pizza-vibe-proposals.md: A Homemade, B Pizza Tour (recommended: Domino's, New York, Chicago, Pizzana, cheap to fancy by Pep cost), C Toppings. Every effect, number and damage flavor stays. Board: c-pizza-plan shipped, t-pizza-pick added for Tom, c-pizzavibe waits on it. Docs and board only; full game test skipped under the Battle Guide and docs rule.
+
 ## 2026-12-01 (3): Art Library bake, prop-gate-jpark-barn-open (`artbake1696`, made by the art-bake Action)
 
 - Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).

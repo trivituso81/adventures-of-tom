@@ -839,6 +839,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | part2-remap.md | Chapters 10 to 20 re-mapped onto the story thread (PROPOSED 2026-11-13, waiting for Tom's OK) | 2026-11-13 |
 | pending-baker-status.md | Pending Baker: MERGED AND LIVE (2026-10-27, game v323) | 2026-10-27 |
 | pending-my-action.md | Pending Tom's action (REPLACED by the Admin BOARD, 2026-11-19, board1) | 2026-11-19 |
+| pizza-vibe-proposals.md | TNB's pizza Vibe: three proposals to replace Scream King (2026-11-30) | 2026-11-30 |
 | portrait-crop-tool.md | Portrait Crop Tool: build spec (Tom 2026-11-06 07:51) | 2026-11-06 |
 | portrait-style.md | Adventures of Tom: menu portrait style (updated 2026-10-19, watercolor set) | 2026-10-19 |
 | project-cleanup-plan.md | Project cleanup plan (2026-11-14, written by the housekeeping session) | 2026-11-14 |
