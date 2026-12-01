@@ -11680,7 +11680,7 @@
    "id": "c-b3port1",
    "tag": "b3port1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle System",
    "title": "Battle screen in the game 1: frame and standing spots",
    "next": "Nothing of stage 1 was ever pushed (no engine/b3-book.js, no tools/b3port_test.py on main; the first conversation left only board commits). Start a NEW conversation: Sonnet 5.5, effort high, paste the prompt. Read plan sections H, I, I3 as the prompt says.",
@@ -11691,7 +11691,7 @@
    "created": "2026-11-30",
    "changed": "2026-11-30",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukD1TEv8x2Mc9yp5mBn",
+    "url": "https://claude.ai/code/session_01RXeukD1TEv8x2Mc9yp5mBn",
     "opening": "not started"
    },
    "prompt": {
@@ -11735,6 +11735,10 @@
     {
      "d": "2026-12-01",
      "t": "Rescue (START NEXT): the first conversation pushed nothing for this card; the work is high effort so not a rescue or night job. Prompt unchanged; card back to Up next for a fresh Sonnet 5.5 high conversation."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "rescue": {
@@ -13958,6 +13962,16 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukD1TEv8x2Mc9yp5mBn",
+   "title": "Battle screen in the game 1: frame and standing spots",
+   "first": "2026-12-01T05:18:24Z",
+   "last": "2026-12-01T05:18:40Z",
+   "tags": [],
+   "cards": [
+    "c-b3port1"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukE3UK6Qe2XMrJx3EhH",
    "title": "Grace's ten unwritten moves: real video prompts",
@@ -21838,8 +21852,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "fcb88b9c06d7750cda08d2f45ab8f952d4d1c2ad",
- "synced_at": "2026-12-01T05:14:08+00:00",
+ "synced": "12d32f3f4bc240fcebadeace1d65e13b62572339",
+ "synced_at": "2026-12-01T05:19:21+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
