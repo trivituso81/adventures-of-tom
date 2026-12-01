@@ -14518,7 +14518,7 @@
    "id": "c-partsflow5",
    "tag": "partsflow5",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Parts flow 5: one flow, leftovers removed",
@@ -14527,7 +14527,7 @@
    "created": "2026-12-01",
    "changed": "2026-12-01",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukFoDcKBKFCLpGycgGP",
     "opening": "not started"
    },
    "prompt": {
@@ -14547,6 +14547,10 @@
     {
      "d": "2026-12-01",
      "t": "Unblocked: Parts flow 4: Assemble, a speed per part is done."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   },
@@ -15443,6 +15447,25 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFoDcKBKFCLpGycgGP",
+   "title": "Parts flow 2: the Pictures step",
+   "first": "2026-12-01T12:40:13-08:00",
+   "last": "2026-12-01T14:52:42-08:00",
+   "tags": [
+    "partsflow2",
+    "partsflow3",
+    "board-partsflow3card",
+    "partsflow4"
+   ],
+   "cards": [
+    "c-partsflow2",
+    "c-partsflow3",
+    "b-board-partsflow3card",
+    "c-partsflow4",
+    "c-partsflow5"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukEToY4Ky9JWnh6Lgve",
    "title": "Nerds Toss: built from Tom's two videos",
    "first": "2026-12-01T13:07:50-08:00",
@@ -15465,24 +15488,6 @@
    "tags": [],
    "cards": [
     "c-candycrusher-stage"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFoDcKBKFCLpGycgGP",
-   "title": "Parts flow 2: the Pictures step",
-   "first": "2026-12-01T12:40:13-08:00",
-   "last": "2026-12-01T14:47:07-08:00",
-   "tags": [
-    "partsflow2",
-    "partsflow3",
-    "board-partsflow3card",
-    "partsflow4"
-   ],
-   "cards": [
-    "c-partsflow2",
-    "c-partsflow3",
-    "b-board-partsflow3card",
-    "c-partsflow4"
    ]
   },
   {
@@ -23581,8 +23586,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "90321d9cd4453f0e3a435a95cabc7d5b555d6358",
- "synced_at": "2026-12-01T22:52:05+00:00",
+ "synced": "bc612f95002385e0c91b6347cda268678cb7167e",
+ "synced_at": "2026-12-01T22:53:33+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
