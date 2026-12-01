@@ -227,8 +227,8 @@
    "check": {
     "inManifest": true,
     "inGame": true,
-    "staged": false,
-    "clipWired": false,
+    "staged": true,
+    "clipWired": true,
     "effectsBuilt": true,
     "sfxWired": false
    }
@@ -1734,7 +1734,7 @@
     "inManifest": true,
     "inGame": true,
     "staged": false,
-    "clipWired": false,
+    "clipWired": true,
     "effectsBuilt": true,
     "sfxWired": false
    }

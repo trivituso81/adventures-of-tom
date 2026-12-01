@@ -1,3 +1,7 @@
+## candylick2 (2026-11-30): Just One Lick's prompt says one lick, once
+
+Card c-candylick2. Take 3 (v-move-lamb-tuck-ankle-tackle-t3) kept her look, her spot and the lollipop but licked about three times (tongue in and out across strip frames 17 to 25). ONE change in `wan-rose-tacklelunge-v7.txt` (replaces v6): "gives it one big lick with a huge grin" became "licks it once with a huge grin, without repeating the lick", the count wording of the approved Boop prompt. Everything else word for word: the pocket pause, length, model, start picture and pad are unchanged. Job rose-tacklelunge rev 7; `data/guide-anims.json` rebuilt; `data/guide-manifest.json` regenerated (it was already stale on main: two clips now wired). No video was made. Full game test skipped under the Battle Guide rule; `tools/guidequeue_test.py` times out on main with or without this change.
+
 ## candylick (2026-11-30): Just One Lick's video prompt is rebuilt from the take that passed
 
 Card c-candylick. The MOTION is the Lamb-Tuck Ankle Tackle prompt that is in the game with only the prop (a lollipop from her hoodie pocket) and one lick changed. The job is back to 5 s made and 2x bake speed, the settings of that take (candylen had set 3 s and 1x). `wan-rose-tacklelunge-v6.txt` replaces v5. No video was made. Full game test skipped under the Battle Guide rule.
