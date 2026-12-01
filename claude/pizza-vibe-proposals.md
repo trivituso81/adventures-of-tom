@@ -51,7 +51,7 @@ Theme: TNB makes his own pizza. The four moves are the four steps of making one,
 
 Tom (11-30 16:38): "i like set b but can we make it funnier?" Kept: the four pizzas, their order (cheap to fancy by Pep cost), every effect. Changed: the names and the gag in each move. Each row now has one joke, and it is in what you see, because these moves have no spoken lines. The first version of this set is in git history (build pizzavibe-plan).
 
-Vibe name: Slice King (a title for the person, like every other Vibe name; changed 12-01 from a pun name Tom rejected).
+Vibe name: Pizza King (a title for the person, like every other Vibe name; changed 12-01 from a pun name Tom rejected).
 
 | Slot | New name | Which pizza | What the move does (unchanged) | What you see, in order | The joke |
 |---|---|---|---|---|---|
