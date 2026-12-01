@@ -13726,6 +13726,43 @@
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30"
+  },
+  {
+   "id": "c-candylen",
+   "tag": "candylen",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Candy Crusher video lengths: 3, 4, 5 and 7 seconds",
+   "next": "Shipped as candylen: Rose's four Candy Crusher video jobs are 3 s (Just One Lick), 4 s (Three Nerds), 5 s (One For You, One For Me) and 7 s (Don't Tell Mom), by the ladder in claude/move-staging-plan.md section 3, and bake at normal speed.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukErne92E1i87HZCNk1",
+    "opening": "\"give me the prompts for Rose's candy crusher set - in copy paste blocks\""
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Tom (20:34): \"wtf is wrong with you that disregarded the rules and made them all 5 seconds\"; \"wasting my time and money\". Rule: canon-addendum 2026-11-21, basics about 2 to 3 s, bigger moves up to about 5 s at normal speed. Jobs were all 5 s and baked at 2x or 1.5x."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Tom (20:36): \"capstones are not 5 seconds\". Ladder found in claude/move-staging-plan.md section 3 (Tom 10:09): Basic 2 to 3 s, Skill 1 3 to 4 s, Skill 2 4 to 5 s, Capstone 6 to 8 s. Jobs set to 3, 4, 5, 7."
+    }
+   ],
+   "prompt": {
+    "what": "Sets the four Candy Crusher video jobs to the lengths of the staging ladder and normal bake speed.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: written steps)",
+    "effort": "low (one known edit)",
+    "text": "Read CLAUDE.md and card c-candylen in data/board.json. Your first push is the commit board: start c-candylen. Set duration and bake speed of rose-tacklelunge, rose-lavahop, rose-giddyup, rose-doublelamby in tools/art-library/wangen-jobs.json as the card says. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [

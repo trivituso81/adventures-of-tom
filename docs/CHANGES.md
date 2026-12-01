@@ -1,3 +1,11 @@
+## candylen (2026-11-30): Rose's four Candy Crusher videos get the right lengths
+
+Card c-candylen. Tom (11-30 20:34 and 20:36): the four were all 5 seconds, and "capstones are not 5 seconds".
+
+- Cause (fact): every video job in `wangen-jobs.json` was set to 5 s, and these four baked at 2x or 1.5x speed. The ladder in `claude/move-staging-plan.md` section 3 (Tom 10:09) was not applied.
+- Fix: `rose-tacklelunge` (Just One Lick) 3 s, `rose-lavahop` (Three Nerds) 4 s, `rose-giddyup` (One For You, One For Me) 5 s, `rose-doublelamby` (Don't Tell Mom) 7 s, each baked at normal speed (1). Nothing else in the jobs changed. No video was made.
+- Tests: `board_check.py` and `build_map.js --check` pass. The full game test was skipped under the Battle Guide rule (only the jobs file and the board changed).
+
 ## guardhold1 (2026-11-30): Grace's guard holds her crossed arms until the guard ends
 
 Card c-gracehold1. Tom (11-30 20:22): "when Grace goes into block/defence, she keeps swapping in out and out of the pose. she needs to hold her arms crossed in front of her face until the defence is over."

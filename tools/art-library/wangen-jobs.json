@@ -897,7 +897,7 @@
    "kind": "strike",
    "fps": 24,
    "step": 2,
-   "speed": 1.5,
+   "speed": 1,
    "fig_rows": 83
   },
   "wire": {
@@ -2308,7 +2308,7 @@
   "input": {
    "resolution": "720p",
    "aspect_ratio": "9:16",
-   "duration": 5,
+   "duration": 4,
    "audio": false,
    "enable_prompt_expansion": true,
    "seed": 81
@@ -2322,7 +2322,7 @@
    "kind": "strike",
    "fps": 24,
    "step": 4,
-   "speed": 2,
+   "speed": 1,
    "fig_rows": 83
   },
   "wire": {
@@ -2350,7 +2350,7 @@
   "input": {
    "resolution": "720p",
    "aspect_ratio": "9:16",
-   "duration": 5,
+   "duration": 7,
    "audio": false,
    "enable_prompt_expansion": true,
    "seed": 81
@@ -2363,7 +2363,7 @@
    "kind": "strike",
    "fps": 24,
    "step": 4,
-   "speed": 2,
+   "speed": 1,
    "fig_rows": 83
   },
   "wire": {
@@ -2880,7 +2880,7 @@
   "input": {
    "resolution": "720p",
    "aspect_ratio": "9:16",
-   "duration": 5,
+   "duration": 3,
    "audio": false,
    "enable_prompt_expansion": true,
    "seed": 81
@@ -2893,7 +2893,7 @@
    "kind": "strike",
    "fps": 24,
    "step": 4,
-   "speed": 2,
+   "speed": 1,
    "fig_rows": 83
   },
   "wire": {
