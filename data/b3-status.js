@@ -256,7 +256,7 @@ const B3_STATUS={
   // The Big One wears Deedee's muffin tin: +15% Attack and Mend 3%. It is one buff, so any buff strip knocks the whole crown off.
   muffin_crown:{id:'muffin_crown',name:'Muffin-Tin Crown',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'atk',kind:'crown',v:.15}],flags:[],regen:.03,noSteal:true,
     short:'CROWN',color:'#f2d36b',weight:6,desc:'Wearing Deedee\u2019s muffin tin: 15% more Attack, and it heals a little at the start of each turn. Any buff strip knocks it off.'},
-  // ---- Kit statuses: Cozy Rosie and Registered Nut (stage 5c) ----
+  // ---- Kit statuses: Lamby Lover and Registered Nut (stage 5c) ----
   // Lamby Launch: a picture that Lamby is out on the monster. The tackle itself is the `later` effect of the Skill; this
   // mark ends when Rose's next turn begins (the same moment the tackle lands).
   lamby_stuck:{id:'lamby_stuck',name:'Lamby Is Out',kind:'mark',group:null,dur:{n:1,unit:'srcBegin'},mods:[],flags:[],

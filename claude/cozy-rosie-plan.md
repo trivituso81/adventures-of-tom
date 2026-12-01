@@ -1,6 +1,8 @@
-# Rose's moves: design rules and the approved Cozy Rosie plans (Tom 2026-12-01)
+# Rose's moves: design rules and the approved Lamby Lover plans (Tom 2026-12-01)
 
-Status: Cozy Rosie names are in the game (build cozyrosie1). The animation plans and the new Capstone effect below are APPROVED by Tom but NOT built (he said "dont implement anything"). Card c-cozyrosie2 builds them when Tom says go.
+The vibe was renamed from Cozy Rosie to Lamby Lover (Tom 11:30, build lambylover1). "Cozy Rosie" stays as the family's nickname for Rose in dialogue.
+
+Status: the move names are in the game (build cozyrosie1). The animation plans and the new Capstone effect below are APPROVED by Tom but NOT built (he said "dont implement anything"). Card c-cozyrosie2 builds them when Tom says go.
 
 ## Design rules Tom set in this review (apply to every move)
 
@@ -13,7 +15,8 @@ Status: Cozy Rosie names are in the game (build cozyrosie1). The animation plans
 7. Don't overlap vibes: no food in Cozy Rosie (Candy Crusher has it); no repeat of another kit's Capstone.
 8. Never say "tattered Lamby". Lamby (worn) is in the near hand, Backup Lamby (brand new) in the far hand, in every Cozy move. One shared start picture of Rose holding both.
 9. Wait for Tom's explicit "go" before building anything; a name pick is not approval of a set.
-10. Open (decide before the first paid clip): Tom's one-held-prop rule (11-25) versus two lambs. Recommendation: one paid test clip of Lamby Bop first.
+10. Open: Lamby Bop heals ONE family member as today (Claude's recommendation; Tom approved the plan without answering this explicitly).
+11. Open (decide before the first paid clip): Tom's one-held-prop rule (11-25) versus two lambs. Recommendation: one paid test clip of Lamby Bop first.
 
 ## Lamby Bop (Basic, about 2.5 s). Line: "Lamby bop!"
 | # | Part | Clip/game | s | What you see |
@@ -24,7 +27,7 @@ Status: Cozy Rosie names are in the game (build cozyrosie1). The animation plans
 | 4 | heart | game | 0.4 | a heart flies from Backup Lamby to the most hurt family member, who glows (tiny heal) |
 | 5 | dash home | game | 0.4 | runs back |
 
-## Lamby Launch (Skill 1, two turns). Lines: "Get 'em Lamby!", "Give him back!"
+## Lamby Launch (Skill 1, two turns). Lengths: each turn may run up to 5 s. Lines: "Get 'em Lamby!", "Give him back!"
 This turn (about 3.2 s): hammer throw clip 2.5 s (Lamby held by one leg in the near hand, swung above her head twice, released; Backup Lamby at her side; near hand ends empty); game flight 0.4 s, bonk (light hit); game drop 0.3 s, he flops on the ground at the monster's feet; tag LAMBY DROPPED.
 Next turn, before she picks (about 2.2 s): dash 0.4; tackle clip 1.2 (2 hits; the ground Lamby disappears as her hands reach it); shield glow 0.3; dash home 0.4.
 Tag: name "Lamby Dropped", short LAMBY DROPPED, details: "Rose threw Lamby at this monster and he's sitting at its feet. At the start of Rose's next turn she runs over and tackles it to get him back: 2 more hits, plus a small shield for Rose."

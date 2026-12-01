@@ -1,6 +1,6 @@
 'use strict';
 // data/b3-kit-rose.js — Battle 3 kit: Rose (spec section 3.3). Built so far: all of Candy Crusher (called Sugar Rush until candycrusher, 2026-11-30; stage 5a wrote its Trait, both
-// Quirks and its Grand Capstone); Cozy Rosie's Basic. Trait and Quirk rows marked `soon:true` have a name and a sentence but
+// Quirks and its Grand Capstone); Lamby Lover's Basic. Trait and Quirk rows marked `soon:true` have a name and a sentence but
 // no rule yet (stage 5b).
 // A multi-hit move's `power` is the whole move's power, shared evenly by its hits (my call: the spec gives one tier per move).
 B3_CAST.rose={id:'rose',name:'Rose',vibes:['rose_sugar','rose_cozy','rose_prank'],stat:{hp:1,atk:1,def:1,spd:1}};
@@ -46,8 +46,8 @@ B3_QUIRKS.its_our_longboard_now={id:'its_our_longboard_now',vibe:'rose_sugar',na
   on:'actionEnd',carrier:'source',landed:3,effects:[{op:'status',id:'our_longboard',to:'self'}],
   desc:'When Rose lands 3 or more hits in one turn, she gets 25% more Speed until her next turn.'};
 
-// ---- Cozy Rosie (second Sig Vibe) ----
-B3_VIBES.rose_cozy={id:'rose_cozy',owner:'rose',name:'Cozy Rosie',sig:2,lean:'support',
+// ---- Lamby Lover (second Sig Vibe; was Cozy Rosie until 2026-12-01) ----
+B3_VIBES.rose_cozy={id:'rose_cozy',owner:'rose',name:'Lamby Lover',sig:2,lean:'support',
   subtitles:['Blanket Burrito','Fort Architect','Keeper of the Two Lambies'],
   trait:'well_loved_original',basic:'pocket_pretzel_and_pat',skills:['tattered_lamby_boomerang','sofa_cushion_citadel','kingdom_of_ten_thousand_blankets'],
   quirks:['mint_condition_backup','emergency_stuffy_swap'],counter:null};

@@ -14750,7 +14750,7 @@
    "col": "wait",
    "theme": "Battle Animations",
    "night": false,
-   "title": "Build the approved Cozy Rosie move plans",
+   "title": "Build the approved Lamby Lover move plans",
    "next": "Waits for Tom's go. Plans and the new Capstone effect are in claude/cozy-rosie-plan.md; decide the two-lamb test first.",
    "blocks": [],
    "created": "2026-12-01",
@@ -14828,6 +14828,40 @@
     "effort": "medium (one conversation over four known moves; the rules it applies are written)",
     "text": "Read CLAUDE.md and card c-pizzaworkshop in data/board.json, then claude/pizza-vibe-proposals.md, claude/pizzavibe-build.md and the four spec files named in its section 3.6. Workshop TNB's four Pizza King abilities with Tom, one at a time, in this order: Still Counts as Dinner, You Gotta Fold It, Chicago Cheese Pull, Compliments of the Chef. For each one, first put a proposal in the chat: the whole move beat by beat with seconds, the length of the body clip, which parts are the video of TNB and which parts the game draws (the thing in his hand, anything thrown, stretched or served, cheese, grease, glow, splat, bow, hit flash), what the monster does, and the total length. Follow CLAUDE.md sections \"A move is a timeline of parts\" and \"A thing that leaves the hand is drawn by the game\", and the hand and prop rules of 2026-12-01 00:38. Tom changes it in chat; change only what he names, one change at a time, and say what was kept. Ask one short question at a time, never a list of options. When all four are agreed, write them to claude/pizza-workshop.md, update the four video motions and sections 3, 3.6 and 4 of claude/pizzavibe-build.md to match (python3 tools/guidegen/draft.py check_motion must still pass for every motion), rewrite the next and prompt of card c-pizzavibe, add the file to claude/INDEX.md with python3 tools/claude_index.py, and ship build pizzaworkshop (docs and board only, so skip tools/smoke.py). Change no game code, no effect, no number and no id. Make no video and no picture run. Your first push is the commit board: start c-pizzaworkshop. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "c-lambylover1",
+   "tag": "lambylover1",
+   "lane": "claude",
+   "col": "done",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Rename Rose's Cozy Rosie vibe to Lamby Lover",
+   "next": "Shipped as lambylover1: the vibe is Lamby Lover; the move design rules from the review are a standing rule in CLAUDE.md; the plan file is complete.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGgDhhHTfXpR58dLnc",
+    "opening": "\"rename the vibe to Lamby Lover\""
+   },
+   "prompt": {
+    "what": "Builds the move file format and writes two Rose moves in it.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the design is not written yet)",
+    "effort": "high (a new format designed and built in one session, nothing written to follow)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-movefile1 in data/board.json. Your first push is the commit board: start c-movefile1. Build the move file format and the two Rose move files as the card says. Start no paid run. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (11:30): \"youve saved all the information and decisions in this chat for the Cozy Rosie vibe? if not do it, either way rename the vibe to Lamby Lover\"."
+    }
+   ],
+   "after": "t-movefile1-play",
+   "done": "2026-12-01"
   }
  ],
  "sessions": [

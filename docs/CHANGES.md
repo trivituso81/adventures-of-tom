@@ -101,6 +101,10 @@ Card c-rosehold1. Tom (12-01 01:05): "Looks like Rose also has this issue. Can y
 
 The wan-gen Action made them (wanbulk, tools/art-library/wangen.py --bulk), measured them (height, feet, flat background, edges, last picture against first) and had a vision model check the motion and the person (tools/art-library/wanqa.py), then baked each with the settings stored on its job and wired it (tools/art-library/wanbake.py): rose-dtm-guilty, stage-rose-sugarburst, stage-rose-scoop. Nobody has watched them yet; the card asks Tom to.
 
+## lambylover1 (2026-12-01): Rose's second vibe is Lamby Lover (was Cozy Rosie); move design rules saved
+
+Tom (11:30): rename the vibe to Lamby Lover and make sure every decision from the review is saved. The vibe name changed in `data/b3-kit-rose.js`; "Cozy Rosie" stays as the family's nickname for Rose in story lines (they are spoken and recorded, so unchanged). The rules Tom set while reviewing the moves are a new standing section in CLAUDE.md ("Designing a move"), and the move lengths are now targets; `claude/cozy-rosie-plan.md` records every plan and the two open questions.
+
 ## board-cozyplan (2026-12-01): Rose's approved Cozy Rosie plans saved; nothing built
 
 Tom approved the four Cozy Rosie animation plans and a new Capstone effect (heal 30%, clear, 20% shield for everyone, then the warm wave) but said not to build them. Saved in `claude/cozy-rosie-plan.md` with the design rules from the review; card c-cozyrosie2 builds them on his go. Board and docs only, so the full game test was skipped (Battle Guide rule).

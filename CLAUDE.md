@@ -151,10 +151,22 @@ Tom (11-30 21:42, card c-movefile1): "A move is a timeline of parts, not one vid
 Tom (12-01 08:44), after making Just One Lick himself from one prop picture and three one-action videos: "I think we have a new paradigm that we can use to reinvent the ability creation flow in the battle guide animations tab." Plan, architecture and phases: `claude/parts-flow-plan.md` (cards c-partsflow1 to c-partsflow5); a session that works on how a battle animation is made reads it first.
 
 - **The flow:** Plan (the parts list, one action per part, approved before anything is paid for), Pictures (every picture the move needs, before any video), Videos (one per part), Assemble (the parts in order, a speed per part, replayed at once). Then Timing, Effects and sound, Finished and Final as they are. It is a Build tab of the Move Workbench over the `assembly` section above, not a second system, and "stitch" means a timeline of separate parts, never one merged video file.
-- **Lengths (replaces the ladder of 11-30).** The most a move may run on screen at normal speed: Basic 4 s, first skill 5 s, second skill 7 s, Capstone 10 s (Tom: "ability one can take five seconds, ability two can take seven seconds, and that the final move can take 10 seconds"; 08:52: "I'm fine with the basic duration of four seconds"). A limit, not a target.
+- **Lengths (replaces the ladder of 11-30).** The most a move may run on screen at normal speed: Basic 4 s, first skill 5 s, second skill 7 s, Capstone 10 s (Tom: "ability one can take five seconds, ability two can take seven seconds, and that the final move can take 10 seconds"; 08:52: "I'm fine with the basic duration of four seconds"). These are TARGETS, not just limits (Tom 11:17 to 11:19: "of course i want it to feel bigger, thats the point of me saying it should be 7 seconds"; "capstones should always be 10 seconds"). A move that spans two turns gets the length per turn.
 - **Money:** one paid thing per tap, its price shown first, no automatic re-roll of a family move's picture or video, a running total on the tab. Resizing, rekeying and recutting are done by the tool for free, never by a new generation.
 - **The art factory pipeline is purged** (Tom 08:52: "I'm fine with you replacing the pipeline"; card c-partsflow1, 12-01): `scripts/`, its five workflows, the Pipeline Lock section and everything in `art-factory/` except `refs/` (the approved Hero pictures) are gone. It matted every video before checking it and cost about $130 for 3 usable of 126. Never rebuild it; `python3 -I tools/guidegen/purge_test.py` fails if a name of it comes back. Tom's two rules from it, One held prop and Direct-Hero start frames, are now under "Clip pictures" above. What it left that other things read moved to `data/stage2/` (the VFX library, the three Stage 2 manifests, the held-prop packets) and `tools/movebench/herolock.py`.
 - Rule 4 of "A move is a timeline of parts" (no editor) was replaced by this: the editor is the Build tab. There is still no separate studio page.
+
+## Designing a move (standing rule, Tom 2026-12-01, the Lamby Lover review)
+
+Tom reviewed Rose's moves one at a time on 12-01; the rules he set, in force for every move design. Worked example and the full record: `claude/cozy-rosie-plan.md`.
+
+- **Names:** short, cute, say what happens; not vague, not too literal, not long; the real word for a thing ("Nerds", "Chocolate", "Ice Cream", "Lamby").
+- **Every move has a spoken line**, and its clip shows the mouth moving (the voice is a game clip; the video is silent).
+- **The video stays simple:** the body and the held props, one action per clip. Everything else is drawn by the game (flights, glows, hearts, waves, tags). Anything extra in a video is risk.
+- **Game-drawn things must look right on every monster:** nothing stuck on a monster's body (its head moves inside its video); use the ground line or the screen.
+- **Capstones are full-screen experiences** (dim the battle, take over the screen, music, flashes, then return) and run the full 10 s.
+- **No overlap between vibes or kits** (no food outside Candy Crusher; no Capstone that repeats another kit's).
+- **Review one move at a time and wait for an explicit "go" before building**; a name pick is not approval of a set.
 
 ## Battle Guide pushes skip the full game test (standing rule, Tom 2026-11-28)
 
