@@ -8217,6 +8217,36 @@
    "id": "v-move-glitter-brush-flick-t2",
    "kind": "video",
    "flip": false
+  },
+  "v-move-lamb-tuck-ankle-tackle-t2": {
+   "lane": "vid",
+   "anim": "move:lamb_tuck_ankle_tackle",
+   "who": "rose",
+   "take": 2,
+   "route": "wan",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: JUST ONE LICK\nShe holds a round swirl lollipop in one hand. She licks it once, then makes one quick low lunge to the left with both feet planted. She licks it a second time and makes a second quick low lunge to the left. She returns to her starting relaxed stance. Her other hand stays empty.",
+   "promptRev": 3,
+   "start": "rose",
+   "note": "",
+   "cap": 1,
+   "at": "2026-12-01T04:49:19Z",
+   "state": "queued",
+   "since": "2026-12-01T04:49:19Z",
+   "run": 0,
+   "fal": null,
+   "tries": 0,
+   "cost": 0,
+   "why": "",
+   "do": "",
+   "result": null,
+   "use": null,
+   "left": false,
+   "dry": false,
+   "replay": "",
+   "id": "v-move-lamb-tuck-ankle-tackle-t2",
+   "kind": "video",
+   "startPic": "",
+   "pad": 0.8
   }
  }
 }
