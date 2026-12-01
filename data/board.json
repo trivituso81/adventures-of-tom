@@ -13906,10 +13906,10 @@
    "lane": "tom",
    "ask": "play",
    "where": "phone",
-   "col": "wait",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle screen mock: selected move and detail scroll",
-   "next": "Open https://trivituso81.github.io/adventures-of-tom/battle-story.html?v=b3storyv on the desktop and on the Duo unfolded sideways. Press the states Start of a turn, Tom, Rose and Deedee, tap the top, a middle and the bottom move in each, and turn Details on once. All good starts the game card c-b3port2b.",
+   "next": "Done: you said the mock is fine as it looks, so no check was needed. The game card c-b3port2b can start.",
    "blocks": [
     "c-b3port2b"
    ],
@@ -13924,9 +13924,14 @@
      "d": "2026-12-01",
      "t": "Tom: something is wrong: While staying aligned to the right in the same way the frame should be increased by 25% Sent to Claude as card c-fix-b3storyv-play; this card waits on it and comes back to you when the fix ships.",
      "at": "2026-12-01T16:48:05.449Z"
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom (12-01 08:59): \"why do I need to look at something when the mock was fine? ... I'm happy with how the mock currently looks.\" Counted as All good; c-b3port2b is released."
     }
    ],
-   "waiting_on": "claude"
+   "done": "2026-12-01",
+   "answer": "All good"
   },
   {
    "id": "t-wanpause-stage-rose-dtmcutin",

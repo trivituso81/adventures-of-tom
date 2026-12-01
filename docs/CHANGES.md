@@ -1,3 +1,7 @@
+## board-b3storyvok (2026-12-01): Tom's okay on the battle screen mock is recorded, so the game card c-b3port2b can start
+
+Board only, no game file changed. Tom (12-01 08:59): "why do I need to look at something when the mock was fine? ... I'm happy with how the mock currently looks." Card t-b3storyv-play is Done with the answer All good; c-b3port2b (auto) starts when the board job runs. Stage 4 (c-b3port4) now waits only on c-b3port3 and c-b3port2b.
+
 ## board-partsflow (2026-12-01): the plan for making battle animations from parts in the Battle Guide, and new move length limits; nothing in the game changed
 
 Tom (12-01 08:44 and 08:52). `claude/parts-flow-plan.md` is the architecture and the five phases (cards c-partsflow1 to c-partsflow5): Plan, Pictures, Videos, Assemble as a Build tab of the Move Workbench over the `assembly` section of movefile1. CLAUDE.md gets the section "The parts flow and move lengths": limits on screen of 4 s (Basic), 5 s, 7 s and 10 s (Capstone), one paid thing per tap with no automatic re-roll for family moves, and the art factory pipeline and its Pipeline Lock retired (purged by phase 1; never run until then). `claude/canon-addendum.md` has the same in one line. No code, page or game file changed, so no test was run beyond the board check.
