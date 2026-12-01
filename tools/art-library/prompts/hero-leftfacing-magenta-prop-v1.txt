@@ -1,0 +1,16 @@
+IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.
+
+ATTACH: the start picture of the character (the reference). Nothing else.
+
+FIELDS (the session fills these four from the move's action chain before the picture is made; Tom never does): {PROP} = what the prop looks like, {NEAR_OR_FAR} = near hand or far hand, {HEIGHT} = where it is held, {OTHER_HAND} = what the other hand does.
+
+WHAT THIS IS
+The attached picture, copied exactly: the same character, the same face, the same head size compared to the body, the same hair, the same clothes, shoes and accessories, the same colors, the same proportions, the same hand-drawn colored pencil and ink drawing style, the same facing, the same flat pure magenta (hex FF00FF) background, edge to edge. The character is exactly the same size and in exactly the same place in the picture as in the attached picture. Do not redesign, restyle or move anything.
+
+WHAT TO CHANGE (only this)
+She holds {PROP} in her {NEAR_OR_FAR}, {HEIGHT}. Her other hand {OTHER_HAND}. The near hand is the hand closest to the viewer and the far hand is the other one. Nothing else changes.
+
+EDGES
+Crisp, clean outlines all the way around the character and the prop so the figure can be cut out from the flat background. No glow, no blur, no soft halo, no shadow on the ground, no text, no other props, no other people.
+
+Family friendly for ages 6 and up.

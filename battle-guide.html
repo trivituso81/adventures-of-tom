@@ -2979,7 +2979,7 @@ const stgDir=s=>((s.from||'screen_right')==='screen_left')?'lr':'rl';
 function wbPartsSection(a){
   const g=GUIDE&&GUIDE.anims&&GUIDE.anims[a.id];if(!g||!g.parts||!g.parts.length)return '';
   const row=(t,name,made,sub,pr,pf)=>'<li class="wbpart"><b>'+esc(name)+'</b> <span class="wbpartstat">'+esc(made?W('parts.made'):W('parts.standin'))+'</span> <span class="hint">'+esc(sub)+'</span>'+(pr?'<details><summary>'+esc(W('parts.prompt'))+'</summary><pre class="wbpartpr">'+esc(pr)+'</pre><p class="hint">'+esc(pf||'')+'</p></details>':'')+'</li>';
-  const clips=g.parts.map(q=>row('clip',q.id+' ('+q.clip+')',q.made,(q.seconds?q.seconds+' s':'')+(q.speed?' at '+q.speed+'x':'')+(q.plays?', played '+q.plays+' times':'')+(q.price?', about $'+q.price.toFixed(2):''),q.prompt,q.promptFile)).join('');
+  const clips=g.parts.map(q=>row('clip',q.id+' ('+q.clip+')',q.made,(q.seconds?q.seconds+' s':'')+(q.speed?' at '+q.speed+'x':'')+(q.plays?', played '+q.plays+' times':'')+(q.reverse?', played backward':'')+(q.own?', your own video':'')+(q.price?', about $'+q.price.toFixed(2):''),q.prompt,q.promptFile)).join('');
   const st=(g.stills||[]).map(q=>row('still',q.name+' ('+q.key+')',q.made,q.entry,q.prompt,q.promptFile)).join('');
   return '<section class="wbs" id="s-parts"><h3 class="wbh"><span>'+esc(W('sections.parts'))+'</span></h3><p class="hint" style="margin:0 0 6px">'+esc(W('parts.note'))+'</p><ul class="wbpartlist" style="list-style:none;margin:0;padding:0">'+clips+st+'</ul></section>';
 }

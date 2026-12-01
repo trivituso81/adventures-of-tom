@@ -13,7 +13,7 @@ Tom (2026-11-30): "A move is a timeline of parts, not one video." This is the fo
 "assembly": {
   "assembling": true,            // stand-ins in the Workbench and the Battle Lab for what is not made yet
   "budget": 2.4,                 // seconds the move is meant to run (the stand-ins' total)
-  "parts": [ {id, clip, budget, at, plays, start, marks, cut} ... ],
+  "parts": [ {id, clip, budget, at, plays, start, marks, cut, reverse} ... ],
   "timing": {approach, approachSec, returnSec, gap, hits: [moment, ...]},
   "stage": {steps, setpiece, objects}   // exactly the move's own stage section (docs: claude/move-staging-plan.md)
 }
@@ -29,6 +29,8 @@ Tom (2026-11-30): "A move is a timeline of parts, not one video." This is the fo
 | Hit and freeze markers | `timing.hits`: the moment of each hit (seconds, a part's mark such as `whack.hit` and `whack.hit#2` for the second play, or `{step, plus}`); step `freeze` (`ms`, `for_hit`) holds the picture for that long at 24 frames a second |
 
 A moment (`at`) is a number of seconds, a name (`<part id>.<mark>`, `<part id>.<mark>#<n>` for the nth play, a step `id`), or `{step|mark, plus}`.
+
+`reverse: true` (ownclips1) plays the part's clip backward, last picture to first, each held as long as it was held going forward: Just One Lick puts the lollipop away by playing the pocket clip in reverse. A part at `home` may come after the parts at the monster: it plays after the run home. Several parts may name the same clip.
 
 ## What plays when
 

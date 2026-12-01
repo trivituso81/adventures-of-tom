@@ -63,12 +63,18 @@
   },
   "assembly": {
    "assembling": true,
-   "budget": 2.4,
+   "budget": 3.1,
    "parts": [
+    {
+     "id": "pull",
+     "clip": "rose_jol_pull",
+     "budget": 0.42,
+     "at": "home"
+    },
     {
      "id": "lick",
      "clip": "rose_jol_lick",
-     "budget": 0.8,
+     "budget": 0.5,
      "at": "home",
      "marks": {
       "lick": {
@@ -79,14 +85,21 @@
     {
      "id": "whack",
      "clip": "rose_jol_whack",
-     "budget": 0.55,
+     "budget": 0.42,
      "at": "target",
      "plays": 2,
      "marks": {
       "hit": {
-       "f": 0.5
+       "f": 1.0
       }
      }
+    },
+    {
+     "id": "unpull",
+     "clip": "rose_jol_pull",
+     "budget": 0.42,
+     "at": "home",
+     "reverse": true
     }
    ],
    "timing": {
@@ -176,7 +189,7 @@
       "where": "over:target",
       "size": 2,
       "color": "#ffe08a",
-      "hold": 0.9
+      "hold": 0.5
      }
     ],
     "objects": {

@@ -3501,27 +3501,54 @@
    "missing": "",
    "parts": [
     {
+     "id": "pull",
+     "clip": "rose_jol_pull",
+     "own": true,
+     "job": null,
+     "made": false,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
      "id": "lick",
      "clip": "rose_jol_lick",
-     "job": "rose-jol-lick",
+     "own": true,
+     "job": null,
      "made": false,
-     "promptFile": "tools/art-library/prompts/wan-rose-jol-lick-v1.txt",
-     "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: JUST ONE LICK, THE LICK\nShe pulls a round swirl lollipop from her hoodie pocket, looks at it with a huge grin, and licks it once, without repeating the lick. She tucks the lollipop back into her pocket, returns to her starting relaxed stance, and holds that stance for the rest of the clip.",
-     "seconds": 3,
-     "speed": 3.75,
-     "price": 0.3
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
     },
     {
      "id": "whack",
      "clip": "rose_jol_whack",
-     "job": "rose-jol-whack",
+     "own": true,
+     "job": null,
      "made": false,
-     "promptFile": "tools/art-library/prompts/wan-rose-jol-whack-v1.txt",
-     "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: JUST ONE LICK, THE WHACK\nWith a fierce, determined face and her eyes fixed on the target in front of her, she winds one arm back, then swings her whole upper body forward to the left in one low whack, both feet planted. She makes the whack once, without repeating it, then straightens back up into her starting relaxed stance and holds that stance for the rest of the clip. Her hands are empty.",
-     "seconds": 3,
-     "speed": 5.5,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
      "plays": 2,
-     "price": 0.3
+     "price": null
+    },
+    {
+     "id": "unpull",
+     "clip": "rose_jol_pull",
+     "own": true,
+     "reverse": true,
+     "job": null,
+     "made": false,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
     }
    ],
    "stills": [
@@ -3529,7 +3556,7 @@
      "key": "rose/sugarburst",
      "name": "Sugar crunch burst",
      "entry": "stage-rose-sugarburst",
-     "made": false,
+     "made": true,
      "promptFile": "tools/art-library/prompts/stage-rose-sugarburst-v1.txt",
      "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA comic impact burst made of sugar: a round starburst with pointed rays in warm yellow, orange and white, with a handful of tiny rainbow sprinkles and candy crumbs flying outward from the middle. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the front. The whole burst is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The burst has no pink or purple shades, because they would be cut away with the background.\n\nNo people, no hands, no logos or badges, no text.",
      "job": "stage-rose-sugarburst"
@@ -3696,7 +3723,7 @@
      "key": "rose/scoop",
      "name": "Sprinkle scoop",
      "entry": "stage-rose-scoop",
-     "made": false,
+     "made": true,
      "promptFile": "tools/art-library/prompts/stage-rose-scoop-v1.txt",
      "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne round scoop of vanilla ice cream covered in rainbow sprinkles, with one small melting drip at the bottom. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the front. The whole scoop is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The scoop is cream colored, with no pink or purple shades except the small sprinkles.\n\nNo cone, no bowl, no people, no hands, no logos or badges, no text.",
      "job": "stage-rose-scoop"
@@ -3705,7 +3732,7 @@
      "key": "rose/sugarburst",
      "name": "Sugar crunch burst",
      "entry": "stage-rose-sugarburst",
-     "made": false,
+     "made": true,
      "promptFile": "tools/art-library/prompts/stage-rose-sugarburst-v1.txt",
      "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA comic impact burst made of sugar: a round starburst with pointed rays in warm yellow, orange and white, with a handful of tiny rainbow sprinkles and candy crumbs flying outward from the middle. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the front. The whole burst is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The burst has no pink or purple shades, because they would be cut away with the background.\n\nNo people, no hands, no logos or badges, no text.",
      "job": "stage-rose-sugarburst"

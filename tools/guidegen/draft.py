@@ -44,6 +44,7 @@ Rules (all of them):
 6. Plain words, no em dashes, none of: 16-bit, 32-bit, SNES, pixel art, retro, sprite, Final Fantasy.
 7. Words such as racket, clobber, drench, razzle, sizzle, melee, ground sweep, guard stance and announced are the game's labels for the kind of hit. They are never objects, props or actions: do not use them. Picture the move from its NAME and what it does.
 8. A move that is a buff, shield or support (no hit) is shown as a clear gesture of that idea (hands raised, a prop held up), not as an attack.
+9. A prop is held in ONE named hand, chosen by the most natural motion (a prop from a pocket is held in the hand beside that pocket). Name hands by position: "near hand" is the one closest to the viewer, "far hand" is the other; never left or right. Say what the other hand does. Use the same hand in every clip of the move.
 
 Reply with JSON only: {"motion": "the new MOTION body only, the sentences, without the MOTION: line"}"""
 

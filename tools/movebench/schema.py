@@ -193,7 +193,7 @@ def check_parts(parts,path,C,E,W):
         q='%s[%d]'%(path,i)
         if not isinstance(p,dict): E.append(q+': must be an object'); continue
         for k in p:
-            if k not in ('id','clip','until','marks','budget','at','plays','start','cut'): E.append('%s: unknown field %s'%(q,k))
+            if k not in ('id','clip','until','marks','budget','at','plays','start','cut','reverse'): E.append('%s: unknown field %s'%(q,k))
         if not(isinstance(p.get('id'),str) and re.match(r'^[a-z0-9]+$',p['id'])): E.append(q+'.id: letters and numbers, no dots (a mark is named part.mark)')
         elif p['id'] in seen: E.append(q+'.id: used twice')
         else: seen.add(p['id'])
@@ -204,7 +204,7 @@ def check_parts(parts,path,C,E,W):
         if 'budget' in p: _rng(p['budget'],0.3,4,q+'.budget',E)
         else: E.append(q+'.budget: the seconds its stand-in lasts (0.3 to 4)')
         if p.get('at','home') not in ('home','target'): E.append(q+'.at: home or target')
-        if p.get('at')=='home' and lastAt=='target': E.append(q+'.at: a part at home cannot follow a part at the monster (the run home comes after the last one)')
+        if 'reverse' in p and not isinstance(p['reverse'],bool): E.append(q+'.reverse: true or false (the clip played backward)')
         lastAt=p.get('at','home')
         if 'plays' in p and not(isint(p['plays']) and 1<=p['plays']<=4): E.append(q+'.plays: 1 to 4 (one video played that many times in a row)')
         if 'start' in p: _rng(p['start'],0,10,q+'.start',E)

@@ -13229,12 +13229,10 @@
    "theme": "Battle Animations",
    "ask": "animations",
    "fyi": true,
-   "title": "Make 5 clips and 3 pictures for Rose's two moves ($2)",
+   "title": "Make 3 clips and 3 pictures for Don't Tell Mom (paused)",
    "next": "Open ADMIN > BOARD, open this card and tap Generate all 8 (5 clips and 3 pictures, about $2), then Tap again to confirm. About 5 to 15 minutes later the card says they were made and put in the game; Claude checks each clip and picture itself and tries a miss once more. Until all 8 are in, the real game plays the old Just One Lick and Don't Tell Mom videos. To see a prompt first: ADMIN > BATTLE GUIDE > Family > Rose > Just One Lick (or Don't Tell Mom) > Parts of this move.",
    "wan": {
     "jobs": [
-     "rose-jol-lick",
-     "rose-jol-whack",
      "rose-dtm-bite",
      "rose-dtm-fling",
      "rose-dtm-guilty",
@@ -13270,6 +13268,10 @@
     {
      "d": "2026-12-01",
      "t": "wan-gen bulk run 46599821733: 8 made (3 passed and in the game, build wanbulk-tmovefile1make-46599821733, 5 stopped)."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom (00:27): made the Just One Lick lick and whack clips himself on fal; they are installed (build ownclips1), so their two jobs and stop cards are retired. wan-gen is paused (Tom 23:58) and stays paused until Tom says."
     }
    ],
    "wgen": {
@@ -13354,7 +13356,7 @@
    "ask": "play",
    "fyi": true,
    "title": "Play Just One Lick and Don't Tell Mom as assembled moves",
-   "next": "Press RELOAD. Open ADMIN > BATTLE GUIDE > Family > Rose > Just One Lick, tap See it in a fight, and pick Just One Lick on Rose's first turn. Then the same for Don't Tell Mom (a Capstone: it needs Rose's Vibe at Rank 4, the Lab sets that for you). Right now the clips are stand-ins (Rose keeps her idle video while a clip would play) and the pictures are pink boxes, so look at the order and the timing only: Just One Lick should be a pause for the lick, a dash to the monster, two hits, a dash home (about 2.7 s); Don't Tell Mom should be a bite, a cut-in banner with the words, six hits one after another moving monster to monster with a bigger sixth, a flash, then a pause for the smile (about 7 s). After the 8 are made (card t-movefile1-make) play both again. All good if the timing reads well; Something is wrong with what you saw.",
+   "next": "Press RELOAD. Open ADMIN > BATTLE GUIDE > Family > Rose > Just One Lick, tap See it in a fight, and pick Just One Lick on Rose's first turn. You should see her pull the lollipop from her pocket (fast), lick it, dash to the monster, whack twice (a freeze at each hit), dash back and put it away (the pocket clip in reverse). All four clips are your own videos. Then look at Don't Tell Mom: its clips are still stand-ins.",
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30",
@@ -13366,111 +13368,12 @@
     {
      "d": "2026-11-30",
      "t": "Added by c-movefile1 (build movefile1). Tom (21:42): \"give Tom one card with the exact screen path to ... play both moves in the Battle Lab\"."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Updated by c-ownclips1: Just One Lick now plays your lick, whack and pocket videos (pocket first, played backward last)."
     }
    ]
-  },
-  {
-   "id": "c-wanstop-rose-jol-lick-r1",
-   "lane": "claude",
-   "col": "prog",
-   "theme": "Battle Animations",
-   "tag": "wanstop-rose-jol-lick-r1",
-   "title": "Fix the stopped video rose-jol-lick",
-   "next": "The bulk run stopped rose-jol-lick (failed twice: p1) after a re-roll. This card starts by itself: it changes one thing in the job and starts the next try. Nothing for Tom.",
-   "blocks": [],
-   "after": "nothing for Tom: end",
-   "auto": true,
-   "wan_card": "t-movefile1-make",
-   "created": "2026-12-01",
-   "changed": "2026-12-01",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukDkemb36iiCNzo3F8h",
-    "opening": "added by the wan-gen job"
-   },
-   "history": [
-    {
-     "d": "2026-12-01",
-     "t": "ended without shipping: Tom's pause (11-30 23:58, report only, no tries) still holds, so no new try and nothing baked. Looked at both videos: both are the right person and clean on every measured check (height, feet, background, edge, ends). Try 1 (a1): lollipop appears in her hand with no visible pull from the pocket, held and not clearly licked, no tuck back. Try 2 (a2): she does pull the lollipop from the hoodie, shows it with a big grin, then puts it back at the end, but the lick itself is not clear. Try 2 is the closer one. Tom decides: accept a2 as is (bake, wire), or one more try with a changed lick sentence."
-    },
-    {
-     "d": "2026-12-01",
-     "t": "Added by the wan-gen job (46599821733): rose-jol-lick stopped at rev 1. attempt 1 (pad 0.8) p1; attempt 2 (pad 0.8) p1. This animation has used 2 of its 4 tries ($0.60 of $3.20). Evidence: p1: Reading the pictures in order, does the video show the main action of this description well enough to be used as this battle move in a game? (Lollipop appears from nowhere, no pulling from pocket "
-    },
-    {
-     "d": "2026-11-30",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-30",
-     "t": "Tom (23:58): \"Pause all automatic retries ... Do not fix anything. Report only.\" The wan-gen workflow is disabled so no paid try can start; this session must not start a try. Tom decides after he has looked at the frames."
-    },
-    {
-     "d": "2026-12-01",
-     "t": "Started: the conversation claimed this card."
-    }
-   ],
-   "prompt": {
-    "what": "Finds the cause of one video the checks stopped, changes one thing in its job and starts the next try.",
-    "before": [
-     "Nothing: the evidence is in the result file on branch wangen."
-    ],
-    "model": "Claude Sonnet 5.5 (wanauto1: the automatic route; one change from measured evidence)",
-    "effort": "medium (one video; the checks say what failed)",
-    "text": "Read CLAUDE.md (section wanauto1) and claude/handoff-rules.md, then card c-wanstop-rose-jol-lick-r1 in data/board.json, claude/video-battle-plan.md sections 4.4, 4.12 and 4.14 and the job rose-jol-lick (rev 1) in tools/art-library/wangen-jobs.json. The wan-gen Action stopped this video after its own checks, a re-roll included: failed twice: p1. Evidence: p1: Reading the pictures in order, does the video show the main action of this description well enough to be used as this battle move in a game? (Lollipop appears from nowhere, no pulling from pocket . This animation has used 2 of its 4 tries ($0.60 of $3.20). Its files are on branch wangen: rose-jol-lick-r1-result.json (every check with numbers and the look-check answers) and the videos rose-jol-lick-r1.mp4, rose-jol-lick-a2-r1.mp4. First look at the pictures yourself (ffmpeg contact sheet of each video) and say in one line what really happens. Then change ONE thing in the job by that cause (the prompt sentence that causes it, the pad, or the start picture), keeping everything else (CLAUDE.md, Fix a miss with the smallest change), raise rev by one and say in `why` what was kept and what changed. But first: if a video does the move's main action and reads as the move (Tom 2026-11-21: it does not have to be perfect in every single way, it has to complete the overall purpose and theme), accept it instead of trying again: bake and wire it with tools/art-library/wanbake.py (bake() and wire() with the job's own settings), add its job to the open Tom watch card (field wanwatch) or make one, write the CHANGES heading and push, and start no new try. Only the measured faults that break the game picture (cut off at the edge, background not flat, feet sliding, a different person) always need a new try. Never make a painted pose and never run wangen.py yourself. Start the next try in the same push: set `wgen` on card t-movefile1-make to {\"want\": true, \"at\": now, \"n\": 1, \"est\": 0.30, \"auto\": true}, keep the job in its `wan.jobs`, write the CHANGES heading `## wanstop-rose-jol-lick-r1` and run bump_tags, and make the LAST commit of the push have exactly the subject `board: wan generate t-movefile1-make` (that starts the wan-gen Action). Your first push is the commit board: start c-wanstop-rose-jol-lick-r1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "started_at": "2026-12-01T07:59:00+00:00"
-  },
-  {
-   "id": "c-wanstop-rose-jol-whack-r1",
-   "lane": "claude",
-   "col": "prog",
-   "theme": "Battle Animations",
-   "tag": "wanstop-rose-jol-whack-r1",
-   "title": "Fix the stopped video rose-jol-whack",
-   "next": "The bulk run stopped rose-jol-whack (failed twice: feet, edge) after a re-roll. This card starts by itself: it changes one thing in the job and starts the next try. Nothing for Tom.",
-   "blocks": [],
-   "after": "nothing for Tom: end",
-   "auto": true,
-   "wan_card": "t-movefile1-make",
-   "created": "2026-12-01",
-   "changed": "2026-12-01",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukGVkRgJpo5EQbJqrTy",
-    "opening": "added by the wan-gen job"
-   },
-   "history": [
-    {
-     "d": "2026-12-01",
-     "t": "Added by the wan-gen job (46599821733): rose-jol-whack stopped at rev 1. attempt 1 (pad 0.8) edge, p1; attempt 2 (pad 0.8) feet, edge. This animation has used 2 of its 4 tries ($0.60 of $3.20). Evidence: feet: lowest row of the figure in every picture: first picture row 1127; at most 58 px (4.5 percent of the frame height) away (40 pictures over); limit 1 percent; edge: the figure touches the left/right edge in 9 of 90 pictures (video frames 29 to 33, 39 to 42)"
-    },
-    {
-     "d": "2026-11-30",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-30",
-     "t": "Tom (23:58): \"Pause all automatic retries ... Do not fix anything. Report only.\" The wan-gen workflow is disabled so no paid try can start; this session must not start a try. Tom decides after he has looked at the frames."
-    },
-    {
-     "d": "2026-12-01",
-     "t": "ended without shipping: Tom's 23:58 pause (no try, report only) still holds and wan-gen is disabled. Frames of the 2nd video (a2): Rose steps forward and sideways (feet leave the spot, 4.5 percent away), leans and swings an arm low, face fierce; main action reads as a whack, but the feet slide and the figure touches the edge in 9 of 90 pictures. 1st video: edge in 2 pictures only, but vision said the action is a punch, not a left whack. Nothing changed in the job, nothing baked. Tom decides: accept a2, or one change (the prompt sentence 'both feet planted' is the likely cause) and tap again.",
-     "at": "2026-12-01T08:10:00Z"
-    },
-    {
-     "d": "2026-12-01",
-     "t": "Started: the conversation claimed this card."
-    }
-   ],
-   "prompt": {
-    "what": "Finds the cause of one video the checks stopped, changes one thing in its job and starts the next try.",
-    "before": [
-     "Nothing: the evidence is in the result file on branch wangen."
-    ],
-    "model": "Claude Sonnet 5.5 (wanauto1: the automatic route; one change from measured evidence)",
-    "effort": "medium (one video; the checks say what failed)",
-    "text": "Read CLAUDE.md (section wanauto1) and claude/handoff-rules.md, then card c-wanstop-rose-jol-whack-r1 in data/board.json, claude/video-battle-plan.md sections 4.4, 4.12 and 4.14 and the job rose-jol-whack (rev 1) in tools/art-library/wangen-jobs.json. The wan-gen Action stopped this video after its own checks, a re-roll included: failed twice: feet, edge. Evidence: feet: lowest row of the figure in every picture: first picture row 1127; at most 58 px (4.5 percent of the frame height) away (40 pictures over); limit 1 percent; edge: the figure touches the left/right edge in 9 of 90 pictures (video frames 29 to 33, 39 to 42). This animation has used 2 of its 4 tries ($0.60 of $3.20). Its files are on branch wangen: rose-jol-whack-r1-result.json (every check with numbers and the look-check answers) and the videos rose-jol-whack-r1.mp4, rose-jol-whack-a2-r1.mp4. First look at the pictures yourself (ffmpeg contact sheet of each video) and say in one line what really happens. Then change ONE thing in the job by that cause (the prompt sentence that causes it, the pad, or the start picture), keeping everything else (CLAUDE.md, Fix a miss with the smallest change), raise rev by one and say in `why` what was kept and what changed. But first: if a video does the move's main action and reads as the move (Tom 2026-11-21: it does not have to be perfect in every single way, it has to complete the overall purpose and theme), accept it instead of trying again: bake and wire it with tools/art-library/wanbake.py (bake() and wire() with the job's own settings), add its job to the open Tom watch card (field wanwatch) or make one, write the CHANGES heading and push, and start no new try. Only the measured faults that break the game picture (cut off at the edge, background not flat, feet sliding, a different person) always need a new try. Never make a painted pose and never run wangen.py yourself. Start the next try in the same push: set `wgen` on card t-movefile1-make to {\"want\": true, \"at\": now, \"n\": 1, \"est\": 0.30, \"auto\": true}, keep the job in its `wan.jobs`, write the CHANGES heading `## wanstop-rose-jol-whack-r1` and run bump_tags, and make the LAST commit of the push have exactly the subject `board: wan generate t-movefile1-make` (that starts the wan-gen Action). Your first push is the commit board: start c-wanstop-rose-jol-whack-r1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "started_at": "2026-12-01T07:59:00+00:00"
   },
   {
    "id": "c-wanstop-rose-dtm-bite-r1",
@@ -13708,6 +13611,40 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "c-ownclips1",
+   "tag": "ownclips1",
+   "lane": "claude",
+   "col": "done",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Install Tom's own Just One Lick clips",
+   "next": "Shipped as ownclips1: your lick, whack and pocket videos installed; Just One Lick plays pocket, lick, dash, whack twice, dash back, pocket in reverse; whack speck removed.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGgDhhHTfXpR58dLnc",
+    "opening": "\"I made these clips myself on fal.ai for Rose's Just One Lick\""
+   },
+   "prompt": {
+    "what": "Builds the move file format and writes two Rose moves in it.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the design is not written yet)",
+    "effort": "high (a new format designed and built in one session, nothing written to follow)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-movefile1 in data/board.json. Your first push is the commit board: start c-movefile1. Build the move file format and the two Rose move files as the card says. Start no paid run. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (00:27 and 00:38): \"Install the clips and assemble Just One Lick\"; \"Add [the pocket clip] to the start of Just One Lick, played fast, and play it in reverse at the end\"."
+    }
+   ],
+   "after": "t-movefile1-play",
+   "done": "2026-12-01"
   }
  ],
  "sessions": [

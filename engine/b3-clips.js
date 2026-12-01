@@ -53,6 +53,16 @@ function b3cCut(C,K) {
   if(C.rise!=null) V.rise=pmap[Math.max(0,Math.min(C.n-1,C.rise))]; if(C.lower!=null) V.lower=pmap[Math.max(0,Math.min(C.n-1,C.lower))];
   return cache[key]=V;
 }
+// ownclips1: a clip played backward (a part with reverse:true: the lollipop going back into the pocket is the pocket clip run in reverse). Same pictures, last to first,
+// each held as long as it was held going forward; no hit and no rise or lower of its own. The same object comes back for the same clip.
+function b3cRev(C) {
+  if(!C||C.standIn) return C; if(C._rev) return C._rev;
+  const n=C.n,d=[]; for(let i=0;i<n;i++) d.push(i+1<n?C.ms[i+1]-C.ms[i]:Math.max(1,C.dur-C.ms[i]));
+  const ms=[0],seq=[]; for(let k=0;k<n;k++) seq.push(n-1-k);
+  for(let k=1;k<n;k++) ms.push(ms[k-1]+d[seq[k-1]]);
+  const V=Object.assign({},C,{frames:seq.map(i=>C.frames[i]),ms,dur:ms[n-1]+d[seq[n-1]],impact:null,rise:null,lower:null,seq,pmap:seq.slice().reverse(),_tr:null,_rev:null,rev:true});
+  return C._rev=V;
+}
 // Where a picture number of the clip (a named moment's `pic`, a sound's `at`) is in the clip the game plays: the same number for a clip that was not cut.
 const b3cPos=(C,pic)=>C&&C.pmap?C.pmap[Math.max(0,Math.min(C.pmap.length-1,pic))]:pic;
 // The cut a body state's spec names.

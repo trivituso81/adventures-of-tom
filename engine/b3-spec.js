@@ -51,7 +51,7 @@ const MS_ROWS=new WeakMap();
 function msAssemblyRow(s) {
   const A=s.assembly; if(!A||!Array.isArray(A.parts)||!A.parts.length) return null;
   const st=A.stage||{},at=A.timing||{};
-  const parts=A.parts.map(p=>({id:String(p.id),clip:msStr(p.clip)||null,marks:p.marks||{},budget:typeof p.budget==='number'&&p.budget>0?p.budget:1,at:p.at==='target'?'target':'home',plays:p.plays>1?Math.min(4,p.plays|0):1,start:typeof p.start==='number'?p.start:null,cut:p.cut||null}));
+  const parts=A.parts.map(p=>({id:String(p.id),clip:msStr(p.clip)||null,marks:p.marks||{},budget:typeof p.budget==='number'&&p.budget>0?p.budget:1,at:p.at==='target'?'target':'home',plays:p.plays>1?Math.min(4,p.plays|0):1,start:typeof p.start==='number'?p.start:null,cut:p.cut||null,reverse:p.reverse===true}));
   return {body:{clip:parts[0].clip,marks:{},hand:(s.body&&s.body.hand)||null,cut:null},parts,hitsAt:Array.isArray(at.hits)&&at.hits.length?at.hits:null,assembling:A.assembling!==false,timing:at,budget:typeof A.budget==='number'?A.budget:3,steps:st.steps||null,lasting:null,setpiece:st.setpiece||null,assets:st.objects||{}};
 }
 function msStageRow(id) {

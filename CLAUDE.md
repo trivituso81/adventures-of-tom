@@ -180,6 +180,19 @@ ADMIN > ART LIBRARY > Clips: an entry with a `clip` field (`tools/art-library/cl
 
 Tom (11-19): build a quality gate "before any re-make" and spend nothing until it flags the clips he rejected. `tools/clip-gate/gate.py` judges a battle clip the way the game plays it, with measured checks from his chapter 1 review notes; `vision.py` adds an xAI vision checklist (only the questions under `hold` in `vision-policy.json` hold a clip) and runs in the `clip-gate` Action (branch `clipgate`, never merge it); `clip-gen` runs the whole gate on each fresh video and holds a failing clip. Replay: 34 of his 44 rejected clips flagged, 1 of 23 approved (plan section 4.5 in `claude/clip-gate-plan.md`). Before re-making any clip, run the gate on it; for his invented moves his CHAPTER 1 REVIEW of the re-made clip is the check. A loop with `wrap: true` plays forward only; a drift-only rejected clip is made again unchanged by listing it in `REMAKE` in `clip-prompts.js`. Tests: `vision_test.py`, `gate_test.py`, `replay.py`.
 
+## Clip pictures: first and last frame, props and hands (standing rule, Tom 2026-12-01 00:38)
+
+Tom (12-01), after his own fal tests of Just One Lick beat the pipeline's videos: six rules for every clip session, in his order.
+
+1. **The last frame is a hard rule; the prompt is only a suggestion.** When a clip misbehaves, check the first and last pictures sent (what they show, where the figure stands, how big it is) before rewording the prompt.
+2. **Before making any picture of a character holding a prop, decide the whole action chain for that move:** which hand takes, holds and uses the prop in every clip of the move (take it out, hold it, use it, put it away).
+3. **The holding hand is the one the most natural motion would use.** A prop that comes out of a pocket is held in the hand beside that pocket.
+4. **Name the hand by position, never left or right** (the family faces left, so left and right flip with the view): "near hand" is the one closest to the viewer, "far hand" is the other. Always say what the other hand does.
+5. **Keep the same hand in every clip that shares a picture.**
+6. **First and last pictures must have the same size and position for the character** (the pipeline sends one picture as both; a picture that is not the same size as the start picture is rescaled as one whole piece, nothing redrawn, before it is sent).
+
+Where this lives in the tools: the picture prompt for a character holding a prop is `tools/art-library/prompts/hero-leftfacing-magenta-prop-v1.txt` (its four fields are filled by the session from the move's chain, never by Tom); the Battle Guide's motion prompt writer (`tools/guidegen/draft.py`, rule 9) names the hand the same way.
+
 ## Fix a miss with the smallest change (standing rule, Tom 2026-11-18)
 
 Tom (11-18 15:12), after Claude rewrote one video prompt three times and each rewrite missed a new way: "youre overcorrecting, swinging like a pendulum between extremes and it's really unimpressive and disspointing... this is costing me Fable credits and API credits from xai. i need you to correct this behavior going forwad immediately." This applies to every kind of work (prompts, dialogue, art, code), not only prompts:

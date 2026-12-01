@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """movebench/assembly_test.py (movefile1): a move made of parts (docs/MOVE_FILES.md) plays as its file says. Plays Just One Lick and Don't Tell Mom in the bench's stub fight with the clips and pictures
 not made yet standing in, and checks:
-  - Just One Lick: a lick part, a whack part played twice; two hits, each at its own whack mark with a freeze, a burst and a knock; the words at the second; the move is 2 to 2.8 s long;
+  - Just One Lick: a lick part, a whack part played twice; two hits, each at its own whack mark with a freeze, a burst and a knock; the words at the second; the move is 1.7 to 3.6 s long;
   - Don't Tell Mom: three parts (bite, fling, guilty smile), a cut-in, six hits one after the other each with a freeze, and a bigger last hit; the move is 6 to 7.3 s long;
   - the order of the parts and of the hits, no game fault, and `freeze` holds for the length the file says (24 fps frames);
   - in the real game (no Workbench, no Lab) the plain clip row plays while the clips are not made, and so it does when the parts are taken away from the file;
@@ -30,7 +30,7 @@ with sync_playwright() as pw:
     check('Just One Lick: the lick comes before the first hit', mk['lick.lick'] < hits[0], mk)
     check('Just One Lick: a freeze, a burst and a knock at each hit', len(steps_of(a, 'freeze')) == 2 and len(steps_of(a, 'pop')) == 2 and len(steps_of(a, 'foe')) == 2, a['stage'])
     check('Just One Lick: the words land with the second hit', [s['t'] for s in a['stage'] if s['do'] == 'words'] == [steps_of(a, 'freeze')[1]], a['stage'])
-    check('Just One Lick: 2 to 2.8 s long (the Guide\'s target for a Basic is 1.7 to 2.7)', 2 <= a['len'] <= 2.8, a['len'])
+    check('Just One Lick: 1.7 to 3.6 s long (a Basic is 1.7 to 2.7; the pocket clip at both ends, Tom 2026-12-01, adds about a second)', 1.7 <= a['len'] <= 3.6, a['len'])
     check("Don't Tell Mom plays", b.get('finished') and not b.get('faults'), b)
     hb = [x['t'] for x in b['beats']]
     check("Don't Tell Mom: six hits, in order", len(hb) == 6 and all(hb[i] < hb[i + 1] for i in range(5)), hb)
@@ -43,8 +43,10 @@ with sync_playwright() as pw:
     # the file without its parts is the move it was: the plain row (one clip) answers, not the parts
     r = pg.evaluate("""()=>{const out={}; for(const id of ['move:lamb_tuck_ankle_tackle','move:double_lamby_return_cart_blitz']){ const R=msStageRow(id); out[id]={parts:!!(R&&R.parts), assembling:!!(R&&R.assembling)};
       const s=JSON.parse(JSON.stringify(msLive(id))); delete s.assembly; msSet(id,s); const P=msStageRow(id); out[id].plain={parts:!!(P&&P.parts), clip:P&&P.body&&P.body.clip}; msReset(); } return out;}""")
+    check(DTM + ': outside the Workbench and the Lab (the real game) its clips are not all made, so the plain clip row answers', not r[DTM]['parts'] and not r[DTM]['assembling'] and r[DTM]['plain']['clip'], r[DTM])
+    # ownclips1: Just One Lick has all its clips (Tom's own videos) and its still, so the real game plays the assembly
+    check(JOL + ': every clip and still is baked, so the real game plays the parts', r[JOL]['parts'] and r[JOL]['assembling'], r[JOL])
     for id in (JOL, DTM):
-        check(id + ': outside the Workbench and the Lab (the real game) the clips are not made, so the plain clip row answers', not r[id]['parts'] and not r[id]['assembling'] and r[id]['plain']['clip'], r[id])
         check(id + ': without its parts the plain clip row plays', not r[id]['plain']['parts'] and r[id]['plain']['clip'], r[id])
     # the Workbench: the parts section and a picture of each move in the middle, in both orientations
     for (w, h, tag) in ((466, 657, 'upright'), (951, 648, 'sideways')):
@@ -54,7 +56,7 @@ with sync_playwright() as pw:
             p2.wait_for_selector('#wbstg', state='attached', timeout=90000)
             if tag == 'upright':
                 n = p2.evaluate("()=>document.querySelectorAll('#s-parts .wbpart').length"); pr = p2.evaluate("()=>[...document.querySelectorAll('#s-parts .wbpartpr')].filter(x=>x.textContent.indexOf('MOTION')>=0).length")
-                check(id + ': the Workbench lists the parts (clips and stills), each clip with its prompt', n == (6 if id == DTM else 3) and pr == (3 if id == DTM else 2), (n, pr))
+                check(id + ': the Workbench lists the parts (clips and stills), each clip with its prompt (Just One Lick: the four clips are your own videos, so none has a prompt)', n == (6 if id == DTM else 5) and pr == (3 if id == DTM else 0), (n, pr))
             p2.wait_for_selector('#bnstart', state='visible', timeout=90000); p2.click('#bnstart')
             p2.wait_for_function("()=>{const c=document.getElementById('bnplay');return c&&c.textContent==='Pause';}", timeout=120000)
             p2.wait_for_timeout(int(hit_wait * 1000))

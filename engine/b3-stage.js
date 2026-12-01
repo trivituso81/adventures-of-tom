@@ -254,7 +254,7 @@ function b3gPlan(R,head,env) {
   let t=0,lastTarget=-1,there=false,CL0=null;
   R.parts.forEach((p,i)=>{ if(p.at==='target') lastTarget=i; });
   R.parts.forEach((p,i)=>{
-    const baked=!!BCLIPS[p.clip],CLp=baked?b3cCut(BCLIPS[p.clip],p.cut||null):b3gStandInFor(p),dur=CLp.dur/1000,stand=!!CLp.standIn;
+    const baked=!!BCLIPS[p.clip],CLp=baked?(p.reverse?b3cRev(b3cCut(BCLIPS[p.clip],p.cut||null)):b3cCut(BCLIPS[p.clip],p.cut||null)):b3gStandInFor(p),dur=CLp.dur/1000,stand=!!CLp.standIn;
     if(!CL0) CL0=CLp;
     if(p.start!=null) t=Math.max(t,p.start);
     const travel=!fm&&!stand&&p.at==='target'&&onFoe&&TM.approach!=='stay';

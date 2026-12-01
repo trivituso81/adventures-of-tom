@@ -40,6 +40,8 @@ picture). Frame numbers count the video's own frames from 0.
                   thing the person throws or passes: the video shows it until it leaves the hand (frame F), and from there the game draws
                   it as a stage object that flies to whoever it is for (claude/move-staging-plan.md section 2: anything that leaves the
                   hand is not in the video). Only lime is known; a new colour is a new rule in erase_thing.
+  --detach        F0:F1: (ownclips1) in video frames F0 to F1 anything that is not the person and touches the left or right edge of the picture
+                  is painted out before the cut (a stray object a video model drifted in from the side).
   --k             atlas pixels per sprite row (4: the standing figure is fig-rows x 4 pixels tall)
 The first kept frame must be the standing pose: its outline sets the figure's height, feet line and middle.
 """
@@ -102,6 +104,22 @@ def erase_thing(a, colour='lime'):
     out = a.copy(); out[m] = (255, 0, 255)
     return out
 
+def detach_edge_specks(a):
+    """ownclips1: an RGB picture with anything that is not the person and touches the picture's left or right edge painted out
+    (a video model sometimes drifts a stray object in from the side). The person is the largest painted piece; a piece
+    is removed with a 4 px margin for its outline, painted the picture's own background colour so key() takes it away."""
+    f = a.astype(float)
+    bg = np.median(np.concatenate([f[:30, :30].reshape(-1, 3), f[:30, -30:].reshape(-1, 3)]), 0)
+    m = np.sqrt(((f - bg) ** 2).sum(2)) > 60
+    lab, n = ndi.label(m)
+    if n < 2: return a
+    sizes = ndi.sum(m, lab, range(1, n + 1)); big = int(np.argmax(sizes)) + 1
+    edge = set(np.unique(np.r_[lab[:, 0], lab[:, -1]])) - {0, big}
+    if not edge: return a
+    kill = ndi.binary_dilation(np.isin(lab, list(edge)), iterations=4)
+    out = a.copy(); out[kill] = bg.round().astype('uint8')
+    return out
+
 def pack(sizes, pad=2, max_w=2560):
     """Shelf-pack boxes (w, h), tallest first, at the sheet width that gives the smallest picture. Returns (W, H, [(x, y), ...]).
     A clip frame is mostly empty (the room an outstretched arm needs in a few pictures), so packing the trimmed
@@ -154,7 +172,7 @@ def main():
     ap.add_argument('--fig-rows', type=float, required=True); ap.add_argument('--speed', type=float, default=1)
     ap.add_argument('--k', type=int, default=4); ap.add_argument('--fps', type=float, default=30)
     ap.add_argument('--stamp', default=''); ap.add_argument('--tag', default='clip0'); ap.add_argument('--quality', type=int, default=86); ap.add_argument('--sheet', default='')
-    ap.add_argument('--below', type=int, default=0); ap.add_argument('--ground', default=''); ap.add_argument('--erase', default='')
+    ap.add_argument('--below', type=int, default=0); ap.add_argument('--ground', default=''); ap.add_argument('--erase', default=''); ap.add_argument('--detach', default='')
     A = ap.parse_args()
     root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     tmp = tempfile.mkdtemp()
@@ -177,7 +195,13 @@ def main():
         rise_i, lower_i = picks.index(A.rise_end), picks.index(A.lower_start)
     er_col, er_from = (A.erase.split(':')[0], int(A.erase.split(':')[1])) if A.erase else ('', 1 << 30)   # --erase: a thrown thing is painted out from that video frame on
     if A.erase and not (A.first < er_from <= A.last): sys.exit(f'--erase must start inside the clip: {A.erase}')
-    keyed = [key(erase_thing(np.asarray(Image.open(files[i]).convert('RGB')), er_col) if i >= er_from else np.asarray(Image.open(files[i]).convert('RGB'))) for i in picks]
+    dt = tuple(int(x) for x in A.detach.split(':')) if A.detach else (1 << 30, -1)
+    def prep(i):
+        a = np.asarray(Image.open(files[i]).convert('RGB'))
+        if i >= er_from: a = erase_thing(a, er_col)
+        if dt[0] <= i <= dt[1]: a = detach_edge_specks(a)
+        return key(a)
+    keyed = [prep(i) for i in picks]
     # The standing pose (first kept frame) sets height, feet line and middle.
     ys, xs = np.where(keyed[0][..., 3] > 128)
     top, feet, mid = ys.min(), ys.max() + 1, (xs.min() + xs.max() + 1) / 2
