@@ -10854,7 +10854,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Build the clearer animation screen (Duo sideways)",
-   "next": "Built and pushed as animux1: the animation screen below the wide layout is one stage, one timeline and one section at a time, with a rail of tabs and the actions in the top bar (claude/animux1-controls.md lists every control and where it went). Tom looks at it on the Duo (t-animuxplay). Edit clip (c-animux2) is next and is not part of this build.",
+   "next": "Watch fix shipped as watchfit1: on a wide desktop browser the stage now fits the screen with nothing cut off (tested at six sizes, tools/movebench/watchfit_test.py). Tom looks at it in his desktop browser (t-animuxplay covers the Duo).",
    "blocks": [],
    "after": "t-animuxplay",
    "created": "2026-11-29",
@@ -10892,6 +10892,10 @@
     {
      "d": "2026-11-30",
      "t": "Done by the board: docs/CHANGES.md has the heading for animux1."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as watchfit1: Watch on the Move Workbench fits a wide desktop browser (clip box starts as the whole window, stage width worked out from the real height of what is under it). Six sizes checked, page_test fail count unchanged."
     }
    ],
    "chat": {
