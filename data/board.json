@@ -14029,7 +14029,7 @@
    "id": "c-fix-b3storyv-play",
    "tag": "fix-b3storyv-play",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "fix": true,
    "theme": "Battle System",
    "title": "Fix: Battle screen mock: selected move and detail",
@@ -14051,7 +14051,7 @@
     }
    ],
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukGS7eE2zJJYjsZXGGm",
+    "url": "https://claude.ai/code/session_01RXeukGS7eE2zJJYjsZXGGm",
     "opening": "Something is wrong on t-b3storyv-play"
    },
    "history": [
@@ -14077,6 +14077,14 @@
     {
      "d": "2026-12-01",
      "t": "Fix: the ability list beside one monster is 25% wider, right edge unchanged (Tom: \"While staying aligned to the right in the same way the frame should be increased by 25%\"). Read as the list frame's width; several monsters keep the old width."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as fix-b3storyv-play: the ability list in the battle screen mock is 25% wider, right edge unchanged"
     }
    ],
    "prompt": {
@@ -14090,7 +14098,8 @@
    },
    "after": "t-b3storyv-play",
    "auto": true,
-   "started_at": "2026-12-01T16:49:22+00:00"
+   "started_at": "2026-12-01T16:49:22+00:00",
+   "done": "2026-12-01"
   },
   {
    "id": "c-movenames1",
@@ -14434,6 +14443,18 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukGS7eE2zJJYjsZXGGm",
+   "title": "Fix: Battle screen mock: selected move and detail",
+   "first": "2026-12-01T17:08:11Z",
+   "last": "2026-12-01T17:08:35Z",
+   "tags": [
+    "fix-b3storyv-play"
+   ],
+   "cards": [
+    "c-fix-b3storyv-play"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukFDGh8AQUCoxc3ZQfg",
    "title": "Battle screen in the game 3: cards, Combo bar, plates",
@@ -22492,8 +22513,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "61d7cc8060a801fdc9b5147bd9172ac83b3b437d",
- "synced_at": "2026-12-01T17:06:23+00:00",
+ "synced": "2e4b1859e8f936146dd71fe4585a93978c011580",
+ "synced_at": "2026-12-01T17:09:29+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
