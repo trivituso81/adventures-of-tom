@@ -28951,8 +28951,21 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/characters/banner-join-deedee-v1.png",
+     "date": "2026-12-01",
+     "from": "v1",
+     "at": 1796165619223,
+     "srv": "banner-join-deedee@20261201T003119",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "banner-join-deedee",
    "tab": "Characters",
