@@ -11741,10 +11741,10 @@
    "id": "c-b3port1",
    "tag": "b3port1",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle System",
    "title": "Battle screen in the game 1: frame and standing spots",
-   "next": "First of five. Builds the frame: full-screen scene, standing spots, turn bar and tools, and the check that measures the game against the mock. Then: tap the card, Copy prompt, NEW conversation on Claude Sonnet 5.5, effort high.",
+   "next": "On hold: you asked for two more mock passes (b3storyt, then b3storyu) before anything is built into the game. This card waits on your sign-off of the second pass.",
    "blocks": [
     "c-b3port2"
    ],
@@ -11772,8 +11772,13 @@
     {
      "d": "2026-11-30",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "On hold. Tom, 11-30 16:08: keep the game build \"on hold until our 2-pass mock sign-off (b3storyt -> b3storyu) finishes\". A conversation had claimed this card at his paste; it must be stopped. Whatever it pushed is listed in docs/CHANGES.md under b3storyt."
     }
-   ]
+   ],
+   "waiting_on": "tom"
   },
   {
    "id": "c-b3port2",
@@ -12252,6 +12257,37 @@
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30"
+  },
+  {
+   "id": "c-b3story-t",
+   "tag": "b3storyt",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle System",
+   "title": "Battle screen mock pass 1: formations and combat callouts",
+   "next": "In progress: pass 1 of two on the mock before the game build: 2 to 5 monster formations with a pinned boss plate and foot pills, and the combat callouts (numbers, stamps, status pills, stage ribbon) with test buttons.",
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
+    "opening": "\"We are locking the remaining Battle 3 (v11) UI/UX edge cases\""
+   },
+   "prompt": {
+    "what": "Builds pass 1 of the mock sign-off: monster formations with plates that never cover a monster, and the full combat callout choreography with test buttons.",
+    "before": [
+     "Nothing to do first. Tom pasted the spec in the conversation that built b3storys."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the formation geometry and the callout system are worked out in the mock; none of the three Fable conditions holds)",
+    "effort": "high (two new systems in one page)",
+    "text": "Tom pasted the pass 1 spec in the b3storys conversation. Read CLAUDE.md, claude/b3story-plan.md (sections Fine tune 2, F8 to F11, Port to the game, and H) and tools/b3story_test.py, then carry on from this card's next and history. Build name b3storyt. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Added by this session's push. Tom, 11-30 16:08: \"We are locking the remaining Battle 3 (v11) UI/UX edge cases and floating combat callout choreography in the standalone mock BEFORE porting anything into the live game engine.\" Two mock passes (b3storyt, then b3storyu) before the game build. Duo unfolded sideways and desktop only."
+    }
+   ],
+   "after": "nothing for Tom: end"
   }
  ],
  "sessions": [
