@@ -1,3 +1,7 @@
+## candylick (2026-11-30): Just One Lick's video prompt is rebuilt from the take that passed
+
+Card c-candylick. The MOTION is the Lamb-Tuck Ankle Tackle prompt that is in the game with only the prop (a lollipop from her hoodie pocket) and one lick changed. The job is back to 5 s made and 2x bake speed, the settings of that take (candylen had set 3 s and 1x). `wan-rose-tacklelunge-v6.txt` replaces v5. No video was made. Full game test skipped under the Battle Guide rule.
+
 ## board-animreset (2026-11-30): a card for a fresh approach to battle videos; nothing in the game changed
 
 Card c-animreset and the note `claude/next-addendum-animreset.md`: the record of 203 videos (27 good, 73 rejected, most for framing, feet and background, not the motion wording) and the steps of the next session.
