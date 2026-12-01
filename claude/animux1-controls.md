@@ -1,6 +1,6 @@
 # animux1: every control of the Move Workbench and where it goes (2026-11-29)
 
-Written before the build, checked after it against the page (a dump of every button, input and select of the open workbench, old layout against new: nothing lost, see "Check" at the end). Layout is section 2 of `claude/animux-plan.md`: one stage, one timeline, one section at a time, a rail of tabs. The wide dashboard layout (`data-wide`, movebench16) is unchanged: all sections stay visible in two columns, the rail is hidden there.
+Written before the build, checked after it against the page (a dump of every button, input and select of the open workbench, old layout against new: nothing lost, see "Check" at the end). Layout is section 2 of `claude/animux-plan.md`: one stage, one timeline, one section at a time, a rail of tabs. deskedit1 (2026-11-30): the wide dashboard layout of movebench16 is deleted; this layout is used at every size, the takes are a tab of their own (Takes) and the Video tab is named Setup (docs/BATTLE_GUIDE.md).
 
 ## Where things are now
 
@@ -27,7 +27,7 @@ Written before the build, checked after it against the page (a dump of every but
 | Body player Play, its speeds, its slider | Hidden duplicates; the transport and the clock row drive them |
 | Then a monster answers | Clock row |
 | Video: Make a video, Make another, takes with Use this one, Delete, start picture, Holds, Wears, Room for a reaching arm | Rail tab Video |
-| Video: the prompt, What should change, Update the prompt | Rail tab Video, behind the Prompt and notes button (open in the wide layout) |
+| Video: the prompt, What should change, Update the prompt | Rail tab Video, behind the Prompt and notes button |
 | Timing: The hit lands, Freeze on the hit, Screen shake, Gap between hits, Run in and the other timing buttons | Rail tab Timing |
 | Stage and objects: Add a step, each step with Change, the object form | Rail tab Stage |
 | Set piece (old Lasts chip) | Rail tab Stage, sub tab Set piece |

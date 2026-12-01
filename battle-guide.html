@@ -191,7 +191,9 @@ ol.steps li{margin:4px 0}
 .gen .cmp .box{background:linear-gradient(#17343d 0,#17343d 78%,#0d2228 78%,#0d2228 100%);border-radius:12px;display:flex;justify-content:center;align-items:flex-end;height:min(34vh,260px);overflow:hidden}
 .gen .cmp canvas{max-width:100%;max-height:100%}
 .gen .cmp .box{position:relative}.gen .tload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:13px;font-weight:700;color:#cfe3e8}
-.gen .gtcnt{margin:4px 0 6px;font-size:14px;font-weight:700}.gen .gtl h3{margin:10px 0 4px}.gen .tkrow{display:block;width:100%;text-align:left;min-height:44px;margin:4px 0;padding:8px 10px;border-radius:10px;font-size:13px;line-height:1.35}.gen .tkrow[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.gen .tkrow b{font-size:14px}.gen .tkmk{display:inline-block;margin-left:6px;padding:0 6px;border-radius:8px;font-size:11px;font-weight:700;background:var(--accent);color:#06222a}.gen .tkold{font-size:13px;margin:4px 0}
+.gen .gtcnt{margin:4px 0 6px;font-size:14px;font-weight:700}.gen .gtl h3{margin:10px 0 4px}.gen .tkrow{display:block;width:100%;text-align:left;min-height:44px;margin:4px 0;padding:8px 10px;border-radius:10px;font-size:13px;line-height:1.35}.gen .tkrow[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.gen .tkrow b{font-size:14px}.gen .tkmk.new{background:none;border:1px solid var(--accent);color:var(--accent)}
+/* deskedit1: the takes are a row of small buttons (one tap shows a take); when it was made, its price and what the check said are on the take's card under the row */
+.gen .gtl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.gen .gtl .tkrow{display:inline-flex;align-items:center;gap:6px;width:auto;margin:0;padding:6px 12px}.gen .gtl .tkrow .tkd,.gen .gtl .tkrow .shw{display:none}.gen .gtl .tkrow .tkmk{margin-left:0}.gen .gtl .tkrow:disabled .tkd.tks{display:inline;font-size:12px}.gen .tkmk{display:inline-block;margin-left:6px;padding:0 6px;border-radius:8px;font-size:11px;font-weight:700;background:var(--accent);color:#06222a}.gen .tkold{font-size:13px;margin:4px 0}
 .gen .tfail{align-self:center;padding:12px;text-align:center;font-size:13px;color:#cfe3e8}.gen .tfail button{min-height:44px;margin-top:8px}.gen .twhen{margin:2px 0 6px;font-size:13px;font-weight:700}
 .gen .gate{font-size:14px;margin:6px 0}.gen .gate.hold{color:var(--prob-text)}
 .gen .row3{display:flex;flex-direction:column;gap:8px;margin-top:8px}
@@ -351,20 +353,7 @@ a.play.fight{background:var(--surface);border:1px solid var(--accent);color:var(
 }
 @media (min-width:800px) and (min-aspect-ratio:1/1){ .wb-body{grid-template-columns:58% minmax(0,1fr)} }
 @media (min-width:900px) and (min-aspect-ratio:1/1){ .wb-body{grid-template-columns:67% minmax(0,1fr)} }
-/* movebench16: the wide layout (the Admin Dashboard's Animations pane, 1300 px or wider and wider than tall). The animation list stays on the left (300 px, the owners column steps aside), the workbench fills the rest: the preview, its bar and Earlier versions in the middle, the sections in two columns on the right. */
 .wbcol{display:contents}
-@media (min-width:1300px) and (min-aspect-ratio:1/1) and (min-height:560px){
- body[data-wbwide] #list{display:none}
- body[data-wbwide] #detail .anim.on{outline:2px solid var(--accent);border-radius:12px}
- body[data-wbwide] #detail{flex:none;width:300px;padding:0 10px 24px;border-right:1px solid var(--line)}
- #sheet[data-mode=bench][data-wide]{left:var(--wbl,300px);top:var(--wbt,100px);bottom:0;right:0;width:auto;height:auto}
- #sheet[data-mode=bench][data-wide] .wb-body{grid-template-columns:minmax(400px,44%) minmax(0,1fr)}
- #sheet[data-mode=bench][data-wide] .wb-secs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;align-content:start;padding:0 14px 14px}
- #sheet[data-mode=bench][data-wide] .wb-nav{grid-column:1 / -1;flex-wrap:wrap;overflow:visible;min-height:50px}
- #sheet[data-mode=bench][data-wide] .wbcol{display:block;min-width:0}
- #sheet[data-mode=bench][data-wide] #wbcC{grid-column:1 / -1}
- #sheet[data-mode=bench][data-wide] .wb-prev #s-versions{margin-top:12px;padding-bottom:6px}
-}
 
 /* animux1 (Tom 2026-11-29: the animation screen was cluttered and hard to use, and the preview hard to see). One stage, one timeline, one section at a time (claude/animux-plan.md section 2).
    The top bar holds Back, the name, the status and Undo, Reset, Save draft, Finished (there is no bottom bar). The stage, its transport and the timeline are on the left; a rail of tabs picks the section the panel shows.
@@ -424,52 +413,59 @@ body.wbwatch .wb-prev #wbpink{display:none}
 .wb-sub button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .wb-sub button b{color:inherit;margin-left:5px;font-size:12px}
 .wb-nav b:empty,.wb-sub b:empty{display:none}
-#sheet[data-wide] .wb-sub{display:none}
-#sheet[data-wide] .wb-nav svg{display:none}
-#sheet[data-mode=bench]:not([data-wide]) .wb-secs{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);align-content:start;padding:0;min-height:0;overflow:hidden}
-#sheet[data-mode=bench]:not([data-wide]) .wbcol{display:contents}
-#sheet[data-mode=bench]:not([data-wide]) .wb-nav{grid-column:1;grid-row:1;display:flex;flex-direction:row;gap:6px;overflow-x:auto;padding:8px 12px 6px;scrollbar-width:none;border-bottom:1px solid var(--line)}
-#sheet[data-mode=bench]:not([data-wide]) .wb-nav button{flex:none;position:relative;display:flex;flex-direction:row;align-items:center;gap:6px;min-height:44px;padding:4px 14px;border-radius:999px;font-weight:700;font-size:14px}
-#sheet[data-mode=bench]:not([data-wide]) .wb-nav button svg{width:20px;height:20px}
-#sheet[data-mode=bench]:not([data-wide]) .wb-nav button b{margin:0;min-width:18px;padding:0 5px;height:18px;line-height:18px;border-radius:9px;background:var(--accent);color:var(--on-accent);font-size:11px;text-align:center}
-#sheet[data-mode=bench]:not([data-wide]) .wb-nav button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-#sheet[data-mode=bench]:not([data-wide]) .wb-nav button[aria-pressed=true] b{background:var(--on-accent);color:var(--accent)}
+#sheet[data-mode=bench] .wb-secs{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);align-content:start;padding:0;min-height:0;overflow:hidden}
+#sheet[data-mode=bench] .wbcol{display:contents}
+#sheet[data-mode=bench] .wb-nav{grid-column:1;grid-row:1;display:flex;flex-direction:row;gap:6px;overflow-x:auto;padding:8px 12px 6px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+#sheet[data-mode=bench] .wb-nav button{flex:none;position:relative;display:flex;flex-direction:row;align-items:center;gap:6px;min-height:44px;padding:4px 14px;border-radius:999px;font-weight:700;font-size:14px}
+#sheet[data-mode=bench] .wb-nav button svg{width:20px;height:20px}
+#sheet[data-mode=bench] .wb-nav button b{margin:0;min-width:18px;padding:0 5px;height:18px;line-height:18px;border-radius:9px;background:var(--accent);color:var(--on-accent);font-size:11px;text-align:center}
+#sheet[data-mode=bench] .wb-nav button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+#sheet[data-mode=bench] .wb-nav button[aria-pressed=true] b{background:var(--on-accent);color:var(--accent)}
 @media (max-width:559px){   /* animux1: the folded Duo upright: all seven tabs fit, icon over word, no sideways scroll */
- #sheet[data-mode=bench]:not([data-wide]) .wb-prev{padding:4px 12px 0}
- #sheet[data-mode=bench]:not([data-wide]) .wb-prev .bctl{gap:6px;margin-top:6px}
- #sheet[data-mode=bench]:not([data-wide]) .wb-prev .brow{margin-top:2px}
- #sheet[data-mode=bench]:not([data-wide]) .wb-nav{overflow-x:visible;gap:3px;padding:6px 6px 4px}
- #sheet[data-mode=bench]:not([data-wide]) .wb-nav button{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:2px;padding:4px 0;min-height:52px;border-radius:12px;font-size:11px;line-height:1.1}
- #sheet[data-mode=bench]:not([data-wide]) .wb-nav button b{position:absolute;top:2px;left:calc(50% + 6px);min-width:16px;height:16px;line-height:16px;font-size:10px}
+ #sheet[data-mode=bench] .wb-prev{padding:4px 12px 0}
+ #sheet[data-mode=bench] .wb-prev .bctl{gap:6px;margin-top:6px}
+ #sheet[data-mode=bench] .wb-prev .brow{margin-top:2px}
+ #sheet[data-mode=bench] .wb-nav{overflow-x:visible;gap:3px;padding:6px 6px 4px}
+ #sheet[data-mode=bench] .wb-nav button{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:2px;padding:4px 0;min-height:52px;border-radius:12px;font-size:11px;line-height:1.1}
+ #sheet[data-mode=bench] .wb-nav button b{position:absolute;top:2px;left:calc(50% + 6px);min-width:16px;height:16px;line-height:16px;font-size:10px}
 }
-#sheet[data-mode=bench]:not([data-wide]) .wb-sub{grid-column:1;grid-row:2}
+#sheet[data-mode=bench] .wb-sub{grid-column:1;grid-row:2}
 #s-video .gpnbtn{width:100%;min-height:44px;margin:10px 0 6px;font-weight:700}
 #s-video .gpn{display:none}#s-video .gpn.open{display:block}
-#sheet[data-wide] #s-video .gpnbtn{display:none}#sheet[data-wide] #s-video .gpn{display:block}
-#sheet[data-mode=bench]:not([data-wide]) .wbs{display:none;grid-column:1;grid-row:3;margin:0;border:0;border-radius:0;background:none;padding:10px 12px 16px;min-height:0;overflow-y:auto;overscroll-behavior:contain}
-#sheet[data-mode=bench]:not([data-wide]) .wbs.on{display:block}
+#sheet[data-mode=bench] .wbs{display:none;grid-column:1;grid-row:3;margin:0;border:0;border-radius:0;background:none;padding:10px 12px 16px;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+#sheet[data-mode=bench] .wbs.on{display:block}
 @media (min-width:800px) and (min-aspect-ratio:1/1){
- #sheet[data-mode=bench]:not([data-wide]) .wb-secs{grid-template-columns:78px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
- #sheet[data-mode=bench]:not([data-wide]) .wb-nav{grid-column:1;grid-row:1 / span 2;flex-direction:column;gap:2px;overflow-x:hidden;overflow-y:auto;padding:4px 0;border-bottom:0;border-right:1px solid var(--line)}
- #sheet[data-mode=bench]:not([data-wide]) .wb-nav button{width:100%;min-height:62px;flex-direction:column;justify-content:center;gap:3px;border-radius:0;border:0;padding:6px 2px;font-size:13px;line-height:1.1}
- #sheet[data-mode=bench]:not([data-wide]) .wb-nav button svg{width:24px;height:24px}
- #sheet[data-mode=bench]:not([data-wide]) .wb-nav button b{position:absolute;top:4px;left:calc(50% + 8px)}
- #sheet[data-mode=bench]:not([data-wide]) .wb-nav button[aria-pressed=true]{background:var(--well);color:var(--text);box-shadow:inset 3px 0 0 var(--accent)}
- #sheet[data-mode=bench]:not([data-wide]) .wb-nav button[aria-pressed=true] b{background:var(--accent);color:var(--on-accent)}
- #sheet[data-mode=bench]:not([data-wide]) .wb-sub{grid-column:2;grid-row:1}
- #sheet[data-mode=bench]:not([data-wide]) .wbs{grid-column:2;grid-row:2}
+ #sheet[data-mode=bench] .wb-secs{grid-template-columns:78px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ #sheet[data-mode=bench] .wb-nav{grid-column:1;grid-row:1 / span 2;flex-direction:column;gap:2px;overflow-x:hidden;overflow-y:auto;padding:4px 0;border-bottom:0;border-right:1px solid var(--line)}
+ #sheet[data-mode=bench] .wb-nav button{width:100%;min-height:62px;flex-direction:column;justify-content:center;gap:3px;border-radius:0;border:0;padding:6px 2px;font-size:13px;line-height:1.1}
+ #sheet[data-mode=bench] .wb-nav button svg{width:24px;height:24px}
+ #sheet[data-mode=bench] .wb-nav button b{position:absolute;top:4px;left:calc(50% + 8px)}
+ #sheet[data-mode=bench] .wb-nav button[aria-pressed=true]{background:var(--well);color:var(--text);box-shadow:inset 3px 0 0 var(--accent)}
+ #sheet[data-mode=bench] .wb-nav button[aria-pressed=true] b{background:var(--accent);color:var(--on-accent)}
+ #sheet[data-mode=bench] .wb-sub{grid-column:2;grid-row:1}
+ #sheet[data-mode=bench] .wbs{grid-column:2;grid-row:2}
  /* the panel is about 240 px wide here: segments wrap into a grid, a card puts its button beside its picture and its words under both */
- #sheet[data-mode=bench]:not([data-wide]) .wb-sub{padding:8px 8px 0;gap:4px}
- #sheet[data-mode=bench]:not([data-wide]) .wb-sub button{padding:0 10px;font-size:13px}
- #sheet[data-mode=bench]:not([data-wide]) .wbs{padding:10px 10px 16px}
- #sheet[data-mode=bench]:not([data-wide]) .wbs .wbseg{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:4px;width:100%;border:0;background:none}
- #sheet[data-mode=bench]:not([data-wide]) .wbs .wbseg button{border:1px solid var(--line);border-radius:10px;padding:0 6px}
- #sheet[data-mode=bench]:not([data-wide]) .wbs .fxtop{flex-wrap:wrap}
- #sheet[data-mode=bench]:not([data-wide]) .wbs .fxm{order:3;flex:1 1 100%}
- #sheet[data-mode=bench]:not([data-wide]) .wbs .fxch{order:2;margin-left:auto}
- #sheet[data-mode=bench]:not([data-wide]) .wbs .wbrow .wc{justify-content:flex-start}
- #sheet[data-mode=bench]:not([data-wide]) .gen .cmp{flex-direction:column}
- #sheet[data-mode=bench]:not([data-wide]) .gen .cmp .box{height:min(34vh,200px)}
+ #sheet[data-mode=bench] .wb-sub{padding:8px 8px 0;gap:4px}
+ #sheet[data-mode=bench] .wb-sub button{padding:0 10px;font-size:13px}
+ #sheet[data-mode=bench] .wbs{padding:10px 10px 16px}
+ #sheet[data-mode=bench] .wbs .wbseg{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:4px;width:100%;border:0;background:none}
+ #sheet[data-mode=bench] .wbs .wbseg button{border:1px solid var(--line);border-radius:10px;padding:0 6px}
+ #sheet[data-mode=bench] .wbs .fxtop{flex-wrap:wrap}
+ #sheet[data-mode=bench] .wbs .fxm{order:3;flex:1 1 100%}
+ #sheet[data-mode=bench] .wbs .fxch{order:2;margin-left:auto}
+ #sheet[data-mode=bench] .wbs .wbrow .wc{justify-content:flex-start}
+ #sheet[data-mode=bench] .gen .cmp{flex-direction:column}
+ #sheet[data-mode=bench] .gen .cmp .box{height:min(34vh,200px)}
+}
+/* deskedit1 (Tom 2026-11-30, on a desktop browser: "way more info than i need to see... 4 columns... i need to go into an edit mode that shows the preview and allows me to easily navigate through the different edit options").
+   A desktop window gets the same editing screen as the Duo: the animation fills the window, the preview and its timeline on the left, the rail of tabs and ONE section on the right (the old two-column wide layout of movebench16 is gone).
+   The stage is sized by the window's height so Play, the speeds and the whole timeline are on screen with it; the section column is wide enough for two players side by side. */
+@media (min-width:1100px) and (min-aspect-ratio:1/1){
+ #sheet[data-mode=bench] .wb-body{grid-template-columns:minmax(0,1fr) clamp(440px,38%,660px)}
+ #sheet[data-mode=bench] .wb-prev .bslot{width:min(100%,max(380px,calc((100vh - 330px)*16/9)))}
+ #sheet[data-mode=bench] .wbs{padding:12px 16px 20px}
+ #sheet[data-mode=bench] .gen .cmp{flex-direction:row}
+ #sheet[data-mode=bench] .gen .cmp .box{height:min(30vh,240px)}
 }
 
 .mani{border-top:1px solid var(--line);margin-top:6px}
@@ -1192,9 +1188,17 @@ function qUpConfirm(who,nm,P,key){
   if(P.busy)return '<div class="qconf"><p class="hint">Sending your picture...</p></div>';
   return '<div class="qconf"><img class="qprev" alt="Your picture of '+esc(nm)+'" src="'+esc(P.url)+'"><p>Use this picture for every video of '+esc(nm)+'? It is used exactly as it is.</p><span class="qbtns"><button type="button" class="gold" data-qa="upuse" data-qid="'+esc(who)+'" data-qkey="'+esc(key)+'">Use it</button><button type="button" data-qa="upno" data-qid="'+esc(who)+'" data-qkey="'+esc(key)+'">Cancel</button></span></div>';
 }
+const qRowN=it=>+(((it.result||{}).n)||it.take)||0;
+function qDefN(a){   // the take the two players show when none is picked (the same choice qTakeSync makes): the newest row when it is ready, none while it is in the line, else the newest take on file
+  const r=qVid(a.id).filter(i=>!goneCancel(i)),lr=r[r.length-1];if(lr)return lr.state==='done'?qRowN(lr):0;
+  const A=takesOf(a),last=A.takes[A.takes.length-1];return !A.stop&&last?last.n:0;
+}
+const qShownN=a=>{const pk=GPICK[a.id];return pk?pk.n:qDefN(a);};
 function qSheetHtml(a,g){   // inside an animation's sheet: the status line and its one action, or what is missing first
   const key='anim:'+a.id,cur=qCur(a.id);let h='';
-  const all=()=>{const t=qTakesOf(a.id);return (t.length?t:cur?[cur]:[]).map(it=>qLineHtml(it,'sheet',key)).join('');};
+  // deskedit1: a ready take that waits for a decision shows its line and buttons only while it is the take on show (the one picked in the list, else the newest); the others are one tap away in the list
+  const shown=qShownN(a),rdy=it=>it.state==='done'&&!qUseNow(it)&&!(it.use&&(it.use.state==='live'||it.use.state==='failed'));
+  const all=()=>{const t=qTakesOf(a.id);return (t.length?t:cur?[cur]:[]).filter(it=>!rdy(it)||qRowN(it)===shown).map(it=>qLineHtml(it,'sheet',key)).join('');};
   if(g.route!=='wan'&&g.canMake){h+=all();h+=qMakeBtn(a,g,cur,'sheet')+qErrHtml(key);}
   if(g.route==='wan'){
     if(!qStartReadyA(a))h+='<div class="qline"><span class="qtext">'+esc(ownStartPath(a)?W('start.needs_own'):'Needs the start picture first.')+'</span></div>'+(ownStartPath(a)?'':qPicBlock(a.owner,'sheet'));
@@ -1517,17 +1521,17 @@ function takeCount(a){
 }
 function takeListHtml(a){
   if(!GT)return '';const L=takeList(a);if(L.length<1)return '';
-  const shown=GCUR.a===a&&GCUR.t?GCUR.t.n:0,top=L.filter(e=>e.t)[0];
-  let h='<h3>Takes</h3>';
+  const shown=GCUR.a===a&&GCUR.t?GCUR.t.n:0,wait={};
+  qTakesOf(a.id).forEach(i=>{if(i.state==='done'&&!(i.use&&i.use.state))wait[qRowN(i)]=1;});
+  let h='';
   h+=L.map(e=>{const when=e.at?(e.st==='done'||e.st==='still'?'made ':'asked for ')+madeWords(e.at):'',tag=TK_ST[e.st]||'',cost=e.own?'free':money(e.cost);
-    const mk=(e.game?' <span class="tkmk">In the game</span>':'')+(shown===e.n&&!(e.st==='queued'||e.st==='making'||e.st==='checking')?' <span class="tkmk">Showing</span>':'');
-    return '<button type="button" class="tkrow" data-tk="'+e.n+'" aria-pressed="'+(shown===e.n)+'"'+(e.t?'':' disabled')+'><b>Take '+e.n+'</b>'+mk+'<br>'+esc([tag,when,cost].filter(Boolean).join(', '))+(e.words&&e.st!=='failed'||e.st==='failed'&&e.words?'<br>'+esc(tkShort(e.words)):'')+'</button>';}).join('');
+    const mk=(e.game?' <span class="tkmk">In the game</span>':'')+(wait[e.n]?' <span class="tkmk new">Not decided</span>':'')+(shown===e.n&&!(e.st==='queued'||e.st==='making'||e.st==='checking')?' <span class="tkmk shw">Showing</span>':'');
+    return '<button type="button" class="tkrow" data-tk="'+e.n+'" aria-pressed="'+(shown===e.n)+'"'+(e.t?'':' disabled')+'><b>Take '+e.n+'</b>'+mk+'<span class="tkd'+(e.t?'':' tks')+'">'+esc([tag,when,cost].filter(Boolean).join(', '))+'</span>'+(e.words?'<span class="tkd'+(e.st==='done'?' tkw':'')+'">'+esc(tkShort(e.words))+'</span>':'')+'</button>';}).join('');
   return h;
 }
 function pickTake(n){
   const a=PL.a;if(!a)return;const e=takeList(a).filter(x=>x.n===n)[0];if(!e||!e.t)return;
-  const nw=takeList(a).filter(x=>x.t)[0];
-  if(nw&&nw.n===n)delete GPICK[a.id];else GPICK[a.id]={n,base:null};
+  if(qDefN(a)===n)delete GPICK[a.id];else GPICK[a.id]={n,base:null};   // deskedit1: any ready take can be picked, also the newest ready one while another is in the line
   const el=$('gtake');if(el)el.dataset.key='';qPaint();const g=$('gtake');if(g&&g.scrollIntoView)g.scrollIntoView({block:'nearest'});
 }
 function qTakeSync(a){
@@ -1538,8 +1542,8 @@ function qTakeSync(a){
   else{const last=A.takes[A.takes.length-1];if(A.stop)key='stop';else if(last){t=last;n=last.n;key=(LMEM[a.id+':'+n]?'left:':'file:')+n;}}
   let older=0;const pk=GPICK[a.id];
   if(pk){const L=takeList(a),e=L.filter(x=>x.n===pk.n)[0],nw=L.filter(x=>x.t)[0];
-    if(pk.base!==null&&pk.base!==key||!e||!e.t||!nw||nw.n===pk.n)delete GPICK[a.id];
-    else{pk.base=key;older=nw.n;t=e.t;n=e.n;key='pick:'+n+':'+pk.base;}}
+    if(pk.base!==null&&pk.base!==key||!e||!e.t||!nw||(n&&n===pk.n))delete GPICK[a.id];
+    else{pk.base=key;older=nw.n!==pk.n?nw.n:0;t=e.t;n=e.n;key='pick:'+n+':'+pk.base;}}
   if(el.dataset.key===key)return;
   el.dataset.key=key;
   if(!key){MP.on=false;el.innerHTML='';GCUR.t=null;return;}
@@ -1573,7 +1577,7 @@ function animsHtml(id){
 // ---------- the player ----------
 // Plays a clip the way the game holds it: one packed picture (D.src) and, per frame, where it sits in the picture (x,y,w,h) and inside the full frame (ox,oy).
 const PL={a:null,D:null,img:null,t:0,last:0,on:false,speed:1,raf:0,hold:0};
-function closeSheet(){document.body.classList.remove('wbwatch');wbWideOff();clearTimeout(WB.poll);benchPause();MP.on=false;GCUR.tok++;delete $('sheet').dataset.mode;$('sheet').classList.remove('open');$('dim').classList.remove('open');PL.on=false;cancelAnimationFrame(PL.raf);PL.a=null;}
+function closeSheet(){document.body.classList.remove('wbwatch');clearTimeout(WB.poll);benchPause();MP.on=false;GCUR.tok++;delete $('sheet').dataset.mode;$('sheet').classList.remove('open');$('dim').classList.remove('open');PL.on=false;cancelAnimationFrame(PL.raf);PL.a=null;}
 function clipLen(D){return D.kind==='loop'&&!D.wrap?2*D.dur:D.dur+(D.kind==='loop'?0:700);}   // a one-shot holds its last picture a moment, then repeats
 function frameAt(D,t){
   let ms=t;if(D.kind==='loop'){ms=D.wrap?t%D.dur:(t%(2*D.dur));if(!D.wrap&&ms>=D.dur)ms=2*D.dur-ms-1;}else ms=Math.min(t,D.dur-1);
@@ -1841,7 +1845,7 @@ async function showTake(a,t,older){
   if(t.status==='failed'){el.innerHTML='<div class="take" id="gtakecard"><h3>Take '+t.n+' did not come back</h3><p>'+esc(t.why||'The generator made no video.')+' Spent '+money(t.cost)+'.</p><p class="hint">Tap Generate this video to try again.</p></div>';return;}
   if(t.status==='still'){el.innerHTML='<div class="take" id="gtakecard"><h3>Take '+t.n+' hardly moves</h3><p>'+esc(t.why)+' It cost '+money(t.cost)+'. Change the prompt (write what to add above, then Update the prompt) and try again.</p></div>';return;}
   const hold=t.gate&&t.gate.hold;
-  const tw=takeWhen(t),olw=older?'<p class="tkold" id="gtold"><b>This is take '+t.n+', an older take.</b> The buttons act on take '+older+', the newest one that is ready. Tap take '+older+' in the list to see it.</p>':'';   // guideclear1: which take this is and when, over the picture
+  const tw=takeWhen(t),olw=older?'<p class="tkold" id="gtold"><b>This is take '+t.n+', an older take.</b> Take '+older+' is the newest one that is ready.</p>':'';   // guideclear1: which take this is and when, over the picture
   let h='<div class="take" id="gtakecard"><h3>Take '+t.n+' ('+(t.edit?'your edit of take '+t.edit.of+', free':t.own||t.route==='own'?'your upload, free':money(t.cost))+')</h3>'+(tw?'<p class="twhen" id="gtwhen">'+esc(tw)+'</p>':'')+olw+'<div class="cmp"><div><div class="lab">'+(a.clip?'Now in the game':'Now: standard motion')+'</div><div class="box"><canvas id="cvc" width="2" height="2"></canvas></div></div><div><div class="lab" id="gnewlab">New take '+t.n+'</div><div class="box" id="gnewbox"><canvas id="cvn" width="2" height="2"></canvas><div class="tload" id="gtload">Loading take '+t.n+'...</div></div></div></div>'
     +'<p class="gate'+(hold?' hold':'')+'" id="ggate">'+esc((t.gate&&t.gate.words)||'The clip gate did not run on this take.')+'</p>'
     +'<p class="hint">'+t.frames+' pictures, '+t.kb+' KB, cut as '+esc(t.words)+'. This is exactly how the game would play it.'+(t.note?' Made with your note: '+esc(t.note):'')+'</p>'
@@ -1899,11 +1903,14 @@ async function initMake(a){
   qPaint();
 }
 const STAGE_TIER={basic:'Basic: a gag in the body',s1:'Skill 1: one stage element',s2:'Skill 2: a bigger, lasting stage',cap:'Capstone: full-screen set piece'};   // movestage1, claude/move-staging-plan.md section 3
+// deskedit1 (Tom 2026-11-30: "the takes doesn't need to be persistently displayed. it can be like video, edit clip, etc."): the takes are a tab of their own.
+// The line of takes being made, the take picked in the list with its buttons, Make another and Upload my own video, the count, the two players and the list.
+function genTakes(a){const g=GUIDE&&G(a);return g&&(g.route==='wan'||g.canMake)?'<div class="gen" id="gent"><p class="gtcnt" id="gtcnt" hidden></p><div class="gtl" id="gtl"></div><div id="gq"></div><div id="gtake"></div></div>':'';}
 function genBlock(a){
   if(!GUIDE)return '<div class="gen"><h3>Prompt</h3><p class="hint" id="gstate">The prompt list could not be loaded. Close this and open it again in a minute.</p></div>';
   const g=G(a);if(!g)return '<div class="gen"><h3>Prompt</h3><p class="hint" id="gstate">This animation is not in the prompt list yet. Ask Claude to rebuild it (node tools/guidegen/build_map.js).</p></div>';
   const sg=wbStage(a),src=SRC_WORDS[g.promptSource]||g.promptSource,draft=/draft/.test(g.promptSource),fam=g.route==='wan';
-  let h='<div class="gen" id="gen">'+((fam||g.canMake)?'<div id="gq"></div><p class="gtcnt" id="gtcnt" hidden></p><div id="gtake"></div><div class="gtl" id="gtl"></div>':'')+'<button type="button" class="gpnbtn" id="gpnbtn" aria-expanded="false">Prompt and notes</button><div class="gpn" id="gpn"><h3>Prompt</h3>';   // animux1: the prompt, What should change and Update are one tap away, not a long scroll (the wide layout shows them in place)
+  let h='<div class="gen" id="gen"><button type="button" class="gpnbtn" id="gpnbtn" aria-expanded="false">Prompt and notes</button><div class="gpn" id="gpn"><h3>Prompt</h3>';   // animux1: the prompt, What should change and Update are one tap away, not a long scroll (the wide layout shows them in place)
   h+='<div class="meta" id="gmeta"><span class="chip">'+(draft?'DRAFT':'Prompt v'+(g.promptRev||0))+'</span>'+(sg?'<span class="chip" id="gstage">'+esc(STAGE_TIER[sg.tier]||sg.tier)+', about '+sg.budget+' s</span>':'')+'<span class="chip">'+esc(g.route==='wan'?'Wan 3.0':'xAI Grok lite')+'</span><span class="chip">$'+vidPrice(a,g).toFixed(2)+' a try</span><span class="chip" id="gtk">Takes made: ...</span><span class="chip" id="gsp">Spent: ...</span><span class="chip" id="gtd" hidden></span></div>';
   h+='<p class="hint" id="gsrc">'+esc(src)+(g.madeBy?' ('+esc(g.madeBy)+')':'')+(g.video?'. It made the video above.':'. This animation has no video yet.')+'</p>';
   if(!g.canMake&&!g.canStart&&g.missing)h+='<div class="cant" id="gcant"><b>Cannot be made yet.</b> '+esc(g.missing)+'</div>';
@@ -2489,9 +2496,10 @@ function wbSpecCounts(a){
 }
 // animux1: the sections are shown one at a time in the panel (the wide layout of movebench16 shows them all). A tab of the rail holds one or more sections; a tab with
 // more than one has a row of small tabs over the panel (Stage: Stage, Set piece. Effects: Effects, Lasts, Answers. Note: Note, Details).
-const WB_GROUP={video:['video'],edit:['edit'],timing:['timing'],stage:['stage','setpiece'],effects:['effects','lasting','answer'],sound:['sound'],versions:['versions'],note:['note','mani']};
+const WB_GROUP={takes:['takes'],video:['video'],edit:['edit'],timing:['timing'],stage:['stage','setpiece'],effects:['effects','lasting','answer'],sound:['sound'],versions:['versions'],note:['note','mani']};
 const WB_SUBWORD={stage:'nav.stage',setpiece:'nav.setpiece',effects:'nav.effects',lasting:'nav.lasting',answer:'nav.answer',note:'nav.note',mani:'nav.details'};
 const WB_ICON={
+  takes:'<rect x="3" y="5" width="13" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 19h12a2 2 0 0 0 2-2V9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 8v4l3.5-2z" fill="currentColor"/>',
   video:'<path d="M8 5v14l11-7z" fill="currentColor"/>',
   edit:'<path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M15 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   timing:'<circle cx="12" cy="13.5" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 13.5V9.5M9.5 3h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
@@ -2504,6 +2512,8 @@ const WB_ICON={
 function wbHtml(a,videoHtml){
   const RK=a.kind==='ruckus',C=wbHas(a)?wbSpecCounts(a):null;   // movebench15: the Family Ruckus has no body video, so no Body video section
   const nav=[];   // [tab, word, count, id of the count badge]
+  const TK=RK?'':genTakes(a);
+  if(TK)nav.push(['takes','nav.takes',0,'']);   // deskedit1
   if(!RK)nav.push(['video','nav.video',0,'']);
   if(!RK)nav.push(['edit','nav.edit',0,'']);   // animux2
   nav.push(['timing','nav.timing',0,'']);
@@ -2520,7 +2530,7 @@ function wbHtml(a,videoHtml){
    +'<div class="wb-body" id="wbbody"><div class="wb-prev" id="wbprev">'+benchBox(a)+'<div class="wbpink" id="wbpink" hidden>'+esc(W('fx.p.pink_tag'))+'</div></div><div class="wb-secs" id="wbsecs">'
    +'<nav class="wb-nav" id="wbnav" aria-label="'+esc(W('page.jump'))+'">'+nav.map(n=>'<button type="button" data-wbgo="'+n[0]+'" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">'+WB_ICON[n[0]]+'</svg><span>'+esc(W(n[1]))+'</span><b'+(n[3]?' id="'+n[3]+'"':'')+'>'+(n[2]||'')+'</b></button>').join('')+'</nav>'
    +'<div class="wb-sub" id="wbsubtabs" hidden></div>'
-   +'<div class="wbcol" id="wbcA">'+(RK?'':'<section class="wbs" id="s-video"><h3 class="wbh"><span>'+esc(W('sections.video'))+'</span></h3>'+videoHtml+wbStartHtml(a)+wbFrameHtml()+wbTrimHtml()+'</section><section class="wbs" id="s-edit"><h3 class="wbh"><span>'+esc(W('sections.edit'))+'</span></h3><div id="edroot"></div></section>')
+   +'<div class="wbcol" id="wbcA">'+(TK?'<section class="wbs" id="s-takes"><h3 class="wbh"><span>'+esc(W('sections.takes'))+'</span></h3>'+TK+'</section>':'')+(RK?'':'<section class="wbs" id="s-video"><h3 class="wbh"><span>'+esc(W('sections.video'))+'</span></h3>'+videoHtml+wbStartHtml(a)+wbFrameHtml()+wbTrimHtml()+'</section><section class="wbs" id="s-edit"><h3 class="wbh"><span>'+esc(W('sections.edit'))+'</span></h3><div id="edroot"></div></section>')
    +'<section class="wbs" id="s-timing"><h3 class="wbh"><span>'+esc(W('sections.timing'))+'</span></h3>'+wbTimingHtml(a)+'</section></div><div class="wbcol" id="wbcB">'
    +wbStageSection(a)+wbLastingSection(a)+wbFxSection(a)+wbAnswerSection(a)+wbSetSection(a)+wbSoundSection(a)+'</div><div class="wbcol" id="wbcC"><section class="wbs" id="s-versions"><h3 class="wbh"><span>'+esc(W('sections.versions'))+'</span></h3><p class="hint" id="wbfinline" style="margin:0 0 8px"></p>'
    +'<button type="button" data-wb="versions">'+esc(W('versions.show'))+'</button><div id="wbvers"></div></section><section class="wbs" id="s-note">'+noteForm(a)+'</section>'+(maniOf(a)?'<section class="wbs" id="s-mani">'+manifestBlock(maniOf(a))+'</section>':'')
@@ -2538,38 +2548,14 @@ function wbShow(sec){
 }
 // A control inside a section that is not on show (used by the tests, which tap the tab the way Tom would): show its section first.
 function wbBig(){const pv=$('wbprev'),bd=$('wbbody');WB.pin=false;WB.small=false;if(pv)pv.classList.remove('small');if(bd)bd.scrollTop=0;}   // animux1: upright, the big stage and timeline again
-function wbShowFor(el){const s=el&&el.closest&&el.closest('section.wbs'),S=$('sheet');if(s&&S&&!S.dataset.wide&&!s.classList.contains('on'))wbShow(s.id.slice(2));const pvv=el&&el.closest&&el.closest('#wbprev');if(pvv&&pvv.classList.contains('small')&&!el.getClientRects().length)wbBig();const g=el&&el.closest&&el.closest('#gpn');if(g&&!g.classList.contains('open'))gpnToggle();}
+function wbShowFor(el){const s=el&&el.closest&&el.closest('section.wbs'),S=$('sheet');if(s&&S&&!s.classList.contains('on'))wbShow(s.id.slice(2));const pvv=el&&el.closest&&el.closest('#wbprev');if(pvv&&pvv.classList.contains('small')&&!el.getClientRects().length)wbBig();const g=el&&el.closest&&el.closest('#gpn');if(g&&!g.classList.contains('open'))gpnToggle();}
 function gpnToggle(){const g=$('gpn'),b=$('gpnbtn');if(!g)return;const o=!g.classList.contains('open');g.classList.toggle('open',o);if(b)b.setAttribute('aria-expanded',o?'true':'false');}
-// movebench16: the wide layout. Inside the Admin Dashboard's Animations pane (1589 wide) the sheet starts where the animation list ends, so the list stays on screen and a tap on another animation opens it. Earlier versions moves under the preview in this layout and back in every other one.
-const WB_WIDE='(min-width:1300px) and (min-aspect-ratio:1/1) and (min-height:560px)';
-function wbWideOff(){
-  const S=$('sheet');document.body.removeAttribute('data-wbwide');if(S){delete S.dataset.wide;S.style.removeProperty('--wbl');S.style.removeProperty('--wbt');}
-  const v=$('s-versions'),c=$('wbcC');if(v&&c&&v.parentElement!==c)c.insertBefore(v,c.firstChild);
-}
-function wbWide(){
-  const S=$('sheet');if(!S||S.dataset.mode!=='bench'||!S.classList.contains('open'))return;
-  let on=matchMedia(WB_WIDE).matches;
-  if(on){document.body.setAttribute('data-wbwide','');const d=$('detail').getBoundingClientRect();if(d.width<50)on=false;else{S.dataset.wide='1';S.style.setProperty('--wbl',Math.round(d.right)+'px');S.style.setProperty('--wbt',Math.round(d.top)+'px');}}
-  if(!on){wbWideOff();$('dim').classList.add('open');return;}
-  $('dim').classList.remove('open');
-  const v=$('s-versions'),pv=$('wbprev');if(v&&pv&&v.parentElement!==pv)pv.appendChild(v);
-  document.querySelectorAll('#detail .anim.on').forEach(r=>r.classList.remove('on'));
-  const cb=WB.a&&document.querySelector('#detail button.play[data-anim="'+WB.a.id+'"]'),cur=cb&&cb.closest('.anim');if(cur)cur.classList.add('on');
-}
-addEventListener('resize',()=>{if($('sheet')&&$('sheet').dataset.mode==='bench')wbWide();});
-// The scroller of the sections: the column on the right when the page is wider than tall, else the whole body.
-function wbScroller(){const c=$('wbsecs');return c&&getComputedStyle(c).overflowY==='auto'?c:$('wbbody');}
-function wbGo(id){
-  const S=$('sheet'),sec=WB_GROUP[id]?(WB.sec&&WB_GROUP[id].indexOf(WB.sec)>=0?WB.sec:WB_GROUP[id][0]):id;
-  if(S&&!S.dataset.wide){   // animux1: one section at a time. Landscape: the panel starts at its top. Upright: the page scrolls to the tabs, under the small player.
-    if(!wbShow(sec))return;const p=$('s-'+sec);if(p)p.scrollTop=0;
-    const bd=$('wbbody'),nv=$('wbnav');if(bd&&nv&&getComputedStyle(bd).display!=='grid'){
-      WB.pin=true;WB.small=true;$('wbprev').classList.add('small');   // a tap on a tab always brings the small player, so the section is never under the big one
-      bd.scrollTop=0;}
-    return;}
-  const sc=wbScroller(),el=$('s-'+sec);if(!sc||!el)return;
-  const to=()=>{const pv=sc===$('wbbody')?$('wbprev').offsetHeight:0;sc.scrollTo({top:Math.max(0,sc.scrollTop+el.getBoundingClientRect().top-sc.getBoundingClientRect().top-pv-6),behavior:'auto'});};
-  to();wbScroll();to();   // the preview shrinks to the small player on the way down: aim again with its new height
+function wbGo(id){   // animux1, deskedit1: one section at a time at every size. Landscape: the panel starts at its top. Upright: the page scrolls to the tabs, under the small player.
+  const sec=WB_GROUP[id]?(WB.sec&&WB_GROUP[id].indexOf(WB.sec)>=0?WB.sec:WB_GROUP[id][0]):id;
+  if(!wbShow(sec))return;const p=$('s-'+sec);if(p)p.scrollTop=0;
+  const bd=$('wbbody'),nv=$('wbnav');if(bd&&nv&&getComputedStyle(bd).display!=='grid'){
+    WB.pin=true;WB.small=true;$('wbprev').classList.add('small');   // a tap on a tab always brings the small player, so the section is never under the big one
+    bd.scrollTop=0;}
 }
 // Upright: the preview becomes a small player once the page is scrolled to the settings, and is full size again at the top (with some play so it does not flicker).
 function wbScroll(){
@@ -3582,7 +3568,7 @@ async function openPlayer(animId){
   const stage=msg=>'<div id="stage"><canvas id="cv" width="2" height="2"></canvas><div id="hitflag">HIT</div>'+(msg?'<div class="msg">'+msg+'</div>':'')+'</div>';
   const S=$('sheet');S.dataset.mode='bench';S.classList.add('open');$('dim').classList.add('open');S.scrollTop=0;
   wbOpen(a);WB.small=false;
-  const done=()=>{WB.pin=false;WB.small=false;wbWide();benchAttach(a);initMake(a);wbShow(WB.sec&&$('s-'+WB.sec)?WB.sec:($('s-video')?'video':'timing'));wbPaint();wbAllPaint();wbScroll();wbSend();wbLoadFile(a);const bd=$('wbbody');if(bd)bd.scrollTop=0;};
+  const done=()=>{WB.pin=false;WB.small=false;$('dim').classList.add('open');benchAttach(a);initMake(a);wbShow(WB.sec&&$('s-'+WB.sec)?WB.sec:($('s-takes')?'takes':$('s-video')?'video':'timing'));wbPaint();wbAllPaint();wbScroll();wbSend();wbLoadFile(a);const bd=$('wbbody');if(bd)bd.scrollTop=0;};
   if(a.kind==='ruckus'){S.innerHTML=wbHtml(a,'');done();return;}   // movebench15: nothing to play and nothing to make: the preview, then Timing, Stage, Effects and Sound
   if(!a.clip){
     S.innerHTML=wbHtml(a,stage(a.kind==='state'?'No video yet. In a fight this moment shows one of their other videos until its own is made.':a.kind==='answer'?'No video yet. When what the move left behind answers a hit, the answer plays without the counter video.':'No video yet. In a fight this '+(a.kind==='act'?'attack':'move')+' uses the standard '+(a.shape?words(a.shape)+' ':'')+'motion every move shares.')+genBlock(a));

@@ -836,6 +836,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     pg.click('#guseyes'); pg.wait_for_function("(()=>{const e=document.querySelector('#gq .qline[data-rid]');return e&&/Putting it in the game/.test(e.innerText)})()", timeout=30000)
     RW = QS['doc']['items'].get('v-move-lounge-pass-flex-t2') or {}
     check('G14 an older take with no row: ONE save makes a finished row for it with use wanted, the take number and the prompt it was made from', len(QS['puts']) == n0 + 1 and RW.get('state') == 'done' and RW.get('take') == 2 and RW.get('prompt') == 'the prompt of take 2' and (RW.get('use') or {}).get('state') == 'wanted' and (RW.get('use') or {}).get('at') and (RW.get('result') or {}).get('n') == 2 and QS['puts'][-1]['msg'] == 'guide: use v-move-lounge-pass-flex-t2 [skip ci]', (QS['puts'][-1:], RW))
+    wait_posts(1)   # deskedit1: the line is painted by the save; the poke goes out right after it
     check('G14 the page poked the apply job once (event guide-apply) and no request file on main was written', DISP['posts'] == [{'event_type': 'guide-apply'}], DISP['posts'])
     pg.click('#bclose')
     q_reset()   # the row that Use made for the older take goes: the next case is an older take with no row
@@ -852,6 +853,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     pg.click('#gq [data-qa=use]'); pg.wait_for_selector('#guseyes'); pg.click('#guseyes'); wait_line('Putting it in the game.')
     U1 = QS['doc']['items']['u1']
     check('G13 Use this one is ONE save on the take\'s row (use wanted with the time of the tap), commit "guide: use u1"', len(QS['puts']) == 1 and U1['use']['state'] == 'wanted' and U1['use']['at'] and QS['puts'][0]['msg'] == 'guide: use u1 [skip ci]', (QS['puts'], U1.get('use')))
+    wait_posts(1)   # deskedit1: the line is painted by the save; the poke goes out right after it
     check('G13 the page poked the apply job (event guide-apply), not the worker, and wrote no request file', DISP['posts'] == [{'event_type': 'guide-apply'}] and not RQ['data/clip-requests.json']['puts'], DISP['posts'])
     check('G13 wanted: "Putting it in the game. About 4 minutes. " with a clock and no button', uline()[0] == 'Putting it in the game. About 4 minutes. ' and uline()[2] == [] and clock_ok(uline()[1], 0, 20), uline())
     wset('u1', use=dict(U1['use'], state='applying', run=77)); pg.wait_for_timeout(700)

@@ -550,15 +550,15 @@ The Animations tab lists Double Team and Full Family Ruckus under Family Ruckus 
 
 ## The workbench's rail (animux1, 2026-11-29)
 
-Card c-animux1; plan `claude/animux-plan.md` section 2; every control and where it went: `claude/animux1-controls.md`. Below the wide layout the workbench is one stage, one timeline and one section at a time.
+Card c-animux1; plan `claude/animux-plan.md` section 2; every control and where it went: `claude/animux1-controls.md`. At every size (deskedit1) the workbench is one stage, one timeline and one section at a time.
 
 | Part | What it does |
 |---|---|
 | Stage and transport | A 16:9 stage (`benchBox`) with Play or Pause, steps, speeds, Loop, Mute and the Whole move or Body only switch (`benchWho`, `benchBodyKey`) under it; the corner button is Watch (`benchWatch`, full screen). The clock row holds the clock and Then a monster answers; the frame slider shows in Body only. |
 | Timeline | The Video, Stage, Effects and Sound lanes, the HIT mark, trim handles and a filmstrip (`benchFilm`). A tap on a lane opens its tab. |
-| Rail | `#wbnav`: Video, Timing, Stage, Effects, Sound, Saves, Note. `WB_GROUP` says which sections share a tab (Stage and Set piece, Effects and Lasts and Answers, Note and Details); `wbShow(sec)` opens one, `wbShowFor(el)` opens the one that holds an element, `wbGo(id)` is the old jump. Only one `.wbs` is on screen; in the wide layout (`data-wide`) all are, in two columns, and there is no rail. |
+| Rail | `#wbnav`: Takes, Setup (the video tab), Edit clip, Timing, Stage, Effects, Sound, Saves, Note. `WB_GROUP` says which sections share a tab (Stage and Set piece, Effects and Lasts and Answers, Note and Details); `wbShow(sec)` opens one, `wbShowFor(el)` opens the one that holds an element, `wbGo(id)` is a tap on a tab. Only one `.wbs` is on screen, at every size. |
 | Top bar | Back, name, status chip, Undo, Reset, Save draft, Finished and Not yet (`.wb-acts`). There is no bottom bar. |
-| Prompt and notes | The prompt, What should change and Update the prompt of the Video tab are behind a button (`gpnToggle`); shown in place in the wide layout. |
+| Prompt and notes | The prompt, What should change and Update the prompt of the Video tab are behind a button (`gpnToggle`). |
 | Tests | `tools/movebench/railshim.py` (imported by the section tests) opens a section's tab before a test taps a control in it. `tools/movebench/page_test.py` has the rail checks. A new test that taps a control in a workbench section imports the shim. |
 
 ## The Animations layout and the clean-up (movebench16, 2026-11-27)
@@ -568,9 +568,9 @@ The last phase of `claude/movebench-plan.md`.
 | Part | What it does |
 |---|---|
 | The layout | `dashboard.html` has a third layout, Animations (`LAYOUTS` row `anim`): pane widths 420 (Board), 951 (the game, Duo open sideways, the All four strip), 1589 (the Battle Guide, opened on `battle-guide.html#anims/tom`, named Battle Guide: Animations, with the keys) and 440 (Admin). Switching to it puts the Guide on its Animations tab by a hash change only (the Guide keeps what it loaded) and never restarts the game; switching back keeps the Guide where it is. The layout row may carry `p3` (the page and name of pane 3) and `keys` (the pane that takes the keys). |
-| The workbench, wide | The sheet's wide layout (`WB_WIDE`: 1300 px or wider, wider than tall, 560 or taller; `wbWide`, `wbWideOff` in `battle-guide.html`): the owners column steps aside, the animation list is 300 px and stays on screen with the open animation marked, the workbench starts where the list ends (a tap on another animation in the list opens it; the dimmer is off), the preview, its bar and Earlier versions are in the middle (`#s-versions` moves under `#wbprev` and back), the sections are in two columns (`#wbcA` Body video and Timing, `#wbcB` Stage, Lasting, Effects, When it answers, Set piece and Sound; `#wbcC` Saved versions, the note and the Manifest panel, across the bottom), and the jump chips run across both. Under 1300 px, as in the All four pane (829 wide), nothing changes: the three wrappers are `display:contents`. |
+| The workbench, wide | Replaced by deskedit1 (2026-11-30, section "A desktop window" below): the list beside the workbench and the two columns of sections are gone; in the 1589 pane the animation fills the pane. |
 | Deleted | `engine/b3-movelab.js`, `b3-movelab.css`, the MOVE LAB: TOM row of `data/b3-lab.js` (it was last, so no other fight number moved; `data/battle-lab-index.json` is rewritten), `tools/movestage_lab_test.py`, the What is done block (`manBlock`), the NOTE OPEN badge and an unused helper of the old sheet. Grep for `b3ml`, `b3-movelab` and `movelab` is zero outside `docs/CHANGES.md`, `claude/` and the board's history. |
-| Tests | `python3 tools/dashboard_test.py` (the layout at 3440 x 1328 and 3440 x 1440: widths, the game size and address, keys, the Guide's tab, a workbench opened inside the 1589 pane, back to All four), `python3 tools/movebench/page_test.py` (the sixth size 1589 x 1440: list 300 wide, the workbench beside it, two columns, versions under the preview, a tap on another animation; picture `page-dash-animations-1589x1440-wide.png`; and 829 x 1440 unchanged). |
+| Tests | `python3 tools/dashboard_test.py` (the layout at 3440 x 1328 and 3440 x 1440: widths, the game size and address, keys, the Guide's tab, a workbench opened inside the 1589 pane fills it and shows one section, back to All four), `python3 -I tools/movebench/page_test.py` (sizes 1589 x 1440 and 1320 x 680: the animation fills the window, the timeline is on screen, the rail is a column, one section; picture `page-desktop-window-1320x680-desk.png`). |
 
 ## Edit clip (animux2, 2026-11-29)
 
@@ -582,3 +582,16 @@ The rail's `Edit clip` (and `Edit this clip` on a finished take) trims, splits, 
 - **After it is saved**: the take card says "your edit of take N, free". `Use this one` puts it in the game as any take; its cut stamp says "edited by Tom" and lists what changed (`edit_clip.words`).
 - **Limits said on the screen**: slower than three quarters repeats pictures (choppy), a hold freezes him, a removed middle part jumps unless the poses match, the saved take is cut again so its ends can differ by a picture or two, the editor cannot change the acting.
 - **Tests**: `python3 -I tools/guidegen/edit_clip_test.py`, `python3 -I tools/movebench/edit_test.py`.
+
+## A desktop window: one section at a time, takes in their own tab (deskedit1, 2026-11-30)
+
+Card c-deskedit. Tom, on a desktop browser: "there are 4 columns of info. i need to go into an edit mode that shows the preview and allows me to easily navigate through the different edit options. the jump buttons ... jumps within a giant scrollable list when i just want to toggle between them. and the takes doesn't need to be presistnetly displayed."
+
+| Part | How it works |
+|---|---|
+| One layout | The wide layout of movebench16 is deleted (`WB_WIDE`, `wbWide`, `wbWideOff`, `wbScroller`, `data-wide`, `data-wbwide`, the jump branch of `wbGo`). Every size uses the animux1 screen: the animation fills the window, a rail of tabs, one section. |
+| Desktop sizes | 1100 px or wider and wider than tall: the section column is 440 to 660 px (38%), the stage is sized from the window's height (`(100vh - 330px) * 16 / 9`, never under 380 px) so Play, the speeds and the whole timeline are on screen, and a take's two players sit side by side. |
+| Takes tab | `genTakes(a)` (section `#s-takes`, first tab, the one an animation opens on): the count, the takes as a row of small buttons (`#gtl`), the line and buttons of the take on show, Make another and Upload my own video (`#gq`), then the two players (`#gtake`). |
+| One take's buttons | A ready take that waits for a decision shows its line (Use this one, Keep the old one, Edit this clip) only while it is the take on show (`qShownN`: the one picked in the row, else the newest when it is ready). Takes being made, failed takes and a take going into the game always show their line. Any ready take can be picked, also while another is in the line (`qDefN`, `pickTake`). A take with no decision carries the mark Not decided. |
+| Setup tab | The old Video tab without the takes: Prompt and notes, the start picture, Holds, Wears, Room for a reaching arm, the cut. Its tab key is still `video` (`#s-video`). |
+| Tests | `python3 -I tools/movebench/page_test.py`, `python3 tools/battle_guide_test.py`, `python3 tools/movebench/edit_test.py`, `python3 tools/dashboard_test.py`. |

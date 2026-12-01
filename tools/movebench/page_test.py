@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """movebench/page_test.py (movebench5): the Move Workbench page (battle-guide.html, claude/movebench-plan.md sections d.1, d.2, d.6).
 Opening an animation in the Battle Guide shows the workbench: top bar, the preview, Body video, Timing, and read-only Stage, Effects and Sound. This test FAILS when:
-  - in any of the five layouts (466 x 657 phone upright, 678 x 445 folded sideways, 951 x 648 open sideways, 669 x 869 open upright, 829 x 1440 the Admin Dashboard's All four pane, and movebench16: 1589 x 1440 its Animations pane) the top bar, the preview
+  - in any of the five layouts (466 x 657 phone upright, 678 x 445 folded sideways, 951 x 648 open sideways, 669 x 869 open upright, 829 x 1440 the Admin Dashboard's All four pane, 1589 x 1440 its Animations pane and, deskedit1, 1320 x 680 a desktop window) the top bar, the preview
     box (16:9, fully on screen, at least 300 px wide), the sections in order (Body video, Timing, Stage, Effects, Sound), the bottom bar or a Timing control is missing, cut off, covered or too small, the page
     scrolls sideways, the sections are not beside the preview when the page is wider than tall (or 760 px wide) and under it when it is not, or, upright, the preview does not become a small player
     that stays on the screen (frame on its box, nothing over it) while a Timing setting is changed;
@@ -33,7 +33,7 @@ srv = Srv(('127.0.0.1', 0), functools.partial(Q, directory=ROOT)); PORT = srv.se
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 BASE = 'http://127.0.0.1:%d' % PORT
 FORBID = re.compile(r'api\.github\.com/.*dispatches|fal\.(ai|run)|queue\.fal|api\.x\.ai|(^|\.)x\.ai/', re.I)
-SIZES = [('phone-upright', 466, 657), ('folded-sideways', 678, 445), ('open-sideways', 951, 648), ('open-upright', 669, 869), ('dash-all-four', 829, 1440), ('dash-animations', 1589, 1440)]
+SIZES = [('phone-upright', 466, 657), ('folded-sideways', 678, 445), ('open-sideways', 951, 648), ('open-upright', 669, 869), ('dash-all-four', 829, 1440), ('dash-animations', 1589, 1440), ('desktop-window', 1320, 680)]
 fails = []; notes = []; sent = []
 def fail(m): fails.append(m); print('FAIL', m, flush=True)
 def watch(pg):
@@ -98,7 +98,7 @@ with sync_playwright() as pw:
           return {slot:[slot.left,slot.top,slot.width,slot.height],secs,sec:[sec.left,sec.top],bot:[bot.top,bot.bottom,bot.height],top:[top.top,top.bottom],frame:[fr.left,fr.top,fr.width,fr.height],onTop:!!hit&&hit.id==='benchframe',
             h2:h2&&h2.textContent,back:back&&[back.width,back.height],stat:stat&&stat.textContent,sw:document.documentElement.scrollWidth,iw:innerWidth,ih:innerHeight,wbsw:q('#wb').scrollWidth,wbcw:q('#wb').clientWidth,
             video:!!q('#s-video #cv'),prompt:!!q('#s-video #gprompt'),note:!!q('#ntxt'),stageMsg:!!q('#stage'),gen:!!q('#s-video #gen')}; }""")
-        if L['secs'][:6] != ['s-video', 's-edit', 's-timing', 's-stage', 's-effects', 's-sound']: fail('%s: the sections are %s, not Body video, Edit clip, Timing, Stage, Effects, Sound' % (name, L['secs']))   # animux2: Edit clip follows Body video
+        if L['secs'][:7] != ['s-takes', 's-video', 's-edit', 's-timing', 's-stage', 's-effects', 's-sound']: fail('%s: the sections are %s, not Takes, Video setup, Edit clip, Timing, Stage, Effects, Sound' % (name, L['secs']))   # animux2: Edit clip follows Body video
         if L['h2'] != 'Kettlebell Swing': fail('%s: the top bar names %r' % (name, L['h2']))
         if not L['back'] or L['back'][1] < 36: fail('%s: the Back button is missing or too small (%s)' % (name, L['back']))
         if not L['stat']: fail('%s: no status word in the top bar' % name)
@@ -119,53 +119,38 @@ with sync_playwright() as pw:
             tabs=[...document.querySelectorAll('#wbnav [data-wbgo]')].map(b=>b.dataset.wbgo),
             acts=['wbundo','wbreset','wbsave','wbfin','wbno'].map(id=>!!document.getElementById(id)&&!!document.getElementById(id).closest('.wb-top')),
             shown=[...document.querySelectorAll('#wbsecs .wbcol > section')].filter(vis).map(s=>s.id);
-          return {noBottom:!q('.wb-bottom'),tabs,acts,shown,wide:q('#sheet').dataset.wide==='1',pressed:[...document.querySelectorAll('#wbnav [aria-pressed=true]')].length,
+          return {noBottom:!q('.wb-bottom'),tabs,acts,shown,pressed:[...document.querySelectorAll('#wbnav [aria-pressed=true]')].length,
                   tl:vis(q('#bnbar'))&&vis(q('#bnrow')),stage:vis(q('#benchframe')),ctl:['bnplay','bnloop','bnmute'].every(id=>vis(document.getElementById(id)))}; }""")
         if not RL['noBottom']: fail('%s: the old bottom bar is still on the page' % name)
         if not all(RL['acts']): fail('%s: Undo, Reset, Save draft, Finished and Not yet are not all in the top bar: %s' % (name, RL['acts']))
         if not (RL['tl'] and RL['stage'] and RL['ctl']): fail('%s: the stage, the transport (Play, Loop, Mute) and the timeline are not all on screen: %s' % (name, RL))
-        if not RL['wide']:
-            if len(RL['tabs']) < 6 or RL['tabs'][:1] != ['video']: fail('%s: the rail of tabs is %s' % (name, RL['tabs']))
-            if len(RL['shown']) != 1: fail('%s: %d sections are on screen at once (%s), expected one' % (name, len(RL['shown']), RL['shown']))
-            if RL['pressed'] != 1: fail('%s: %d rail tabs are marked as the open one' % (name, RL['pressed']))
-            if not side:   # upright: a finger scrolls down to the tabs, the small player takes the top, the tabs sit under it (the page scrolls for a tap on a tab the same way)
-                pg.evaluate("()=>{const b=document.getElementById('wbbody');b.scrollTop=300;b.dispatchEvent(new Event('scroll'));wbGo('video')}"); pg.wait_for_function("()=>document.getElementById('wbprev').classList.contains('small')", timeout=5000); pg.wait_for_timeout(500)
-            for tab in ('timing', 'stage', 'effects', 'sound', 'versions', 'note', 'video'):
-                pg.click('#wbnav [data-wbgo=%s]' % tab); pg.wait_for_timeout(150)
-                SH = pg.evaluate("""()=>[...document.querySelectorAll('#wbsecs .wbcol > section')].filter(s=>s.getClientRects().length>0).map(s=>s.id)""")
-                if tab == 'note': ok = SH == ['s-note'] or SH == ['s-note', 's-mani'] or SH[:1] == ['s-note']
-                else: ok = SH[:1] == ['s-' + tab]
-                if not ok: fail('%s: the %s tab shows %s' % (name, tab, SH))
+        if len(RL['tabs']) < 6 or RL['tabs'][:2] != ['video', 'edit'] and RL['tabs'][:3] != ['takes', 'video', 'edit']: fail('%s: the rail of tabs is %s' % (name, RL['tabs']))
+        if len(RL['shown']) != 1: fail('%s: %d sections are on screen at once (%s), expected one' % (name, len(RL['shown']), RL['shown']))
+        if RL['pressed'] != 1: fail('%s: %d rail tabs are marked as the open one' % (name, RL['pressed']))
+        if not side:   # upright: a finger scrolls down to the tabs, the small player takes the top, the tabs sit under it (the page scrolls for a tap on a tab the same way)
+            pg.evaluate("()=>{const b=document.getElementById('wbbody');b.scrollTop=300;b.dispatchEvent(new Event('scroll'));wbGo('video')}"); pg.wait_for_function("()=>document.getElementById('wbprev').classList.contains('small')", timeout=5000); pg.wait_for_timeout(500)
+        for tab in ('timing', 'stage', 'effects', 'sound', 'versions', 'note', 'video') + (('takes',) if 'takes' in RL['tabs'] else ()):
+            pg.click('#wbnav [data-wbgo=%s]' % tab); pg.wait_for_timeout(150)
+            SH = pg.evaluate("""()=>[...document.querySelectorAll('#wbsecs .wbcol > section')].filter(s=>s.getClientRects().length>0).map(s=>s.id)""")
+            if tab == 'note': ok = SH == ['s-note'] or SH == ['s-note', 's-mani'] or SH[:1] == ['s-note']
+            else: ok = SH[:1] == ['s-' + tab]
+            if not ok: fail('%s: the %s tab shows %s' % (name, tab, SH))
         pg.screenshot(path=os.path.join(OUT, 'page-%s-%dx%d-top.png' % (name, w, h)))
-        # movebench16: the wide layout (1300 px or wider, wider than tall): the list stays on the left at 300 px, the preview and Earlier versions in the middle, the sections in two columns; at 829 wide the list is under the page
-        WD = pg.evaluate("""()=>{ const q=s=>document.querySelector(s),r=e=>e&&e.getBoundingClientRect(),d=r(q('#detail')),sh=r(q('#sheet')),pv=r(q('#wbprev')),ver=q('#s-versions'),vid=r(q('#s-video')),stg=r(q('#s-stage')),tim=r(q('#s-timing')),nav=r(q('#wbnav')),sec=r(q('#wbsecs')),
-          on=q('#detail .anim.on'),lst=q('#list'),dim=q('#dim');
-          return {wide:document.body.hasAttribute('data-wbwide')&&q('#sheet').dataset.wide==='1',detail:d&&[d.left,d.top,d.width],sheetLeft:sh.left,sheetTop:sh.top,prev:[pv.left,pv.width],verIn:!!ver&&!!ver.closest('#wbprev'),vid:vid&&[vid.left,vid.width],stg:stg&&[stg.left,stg.width],tim:tim&&[tim.left,tim.top],
-          nav:nav&&[nav.left,nav.width],sec:[sec.left,sec.width],on:on?on.textContent.slice(0,30):null,listHidden:getComputedStyle(lst).display==='none',dim:dim.classList.contains('open'),h2:q('.wb-top h2').textContent}; }""")
-        if w >= 1300:
-            if not WD['wide']: fail('%s: the wide layout is not on (%s)' % (name, WD))
-            else:
-                if abs(WD['detail'][2] - 300) > 2: fail('%s: the animation list is %.0f px wide, not 300' % (name, WD['detail'][2]))
-                if abs(WD['sheetLeft'] - (WD['detail'][0] + WD['detail'][2])) > 2 or abs(WD['sheetTop'] - WD['detail'][1]) > 2: fail('%s: the workbench does not start where the list ends (%s)' % (name, WD))
-                if not WD['on']: fail('%s: the open animation is not marked in the list' % name)
-                if not WD['verIn']: fail('%s: Earlier versions is not under the preview' % name)
-                if not (WD['vid'][0] + WD['vid'][1] <= WD['stg'][0] + 2 and WD['stg'][0] >= WD['prev'][0] + WD['prev'][1] and abs(WD['tim'][0] - WD['vid'][0]) < 2): fail('%s: the sections are not in two columns (%s)' % (name, WD))
-                if WD['dim']: fail('%s: the dimmer covers the list' % name)
-                if not WD['listHidden']: fail('%s: the owners column did not step aside' % name)
-                if abs(WD['nav'][1] - WD['sec'][1]) > 30: fail('%s: the jump chips do not span both columns (%s)' % (name, WD))
-                pg.screenshot(path=os.path.join(OUT, 'page-%s-%dx%d-wide.png' % (name, w, h)))
-                # a tap on another animation in the list opens it and moves the mark
-                other = pg.evaluate("()=>{const b=[...document.querySelectorAll('#detail button.play')].find(x=>x.dataset.anim!==document.querySelector('.wb').dataset.id&&x.dataset.anim.startsWith('move:')&&x.dataset.anim!=='move:kettlebell_swing');return b&&b.dataset.anim}")
-                if not other: fail('%s: no other move in the list to tap' % name)
-                else:
-                    pg.evaluate("(id)=>document.querySelector('#detail button.play[data-anim=\"'+id+'\"]').click()", other)
-                    pg.wait_for_function("(id)=>{const b=document.querySelector('#detail .anim.on button.play');return b&&b.dataset.anim===id&&document.querySelector('.wb-top h2').textContent!=='Kettlebell Swing'}", arg=other, timeout=30000)
-                    pg.wait_for_timeout(500)
-                pg.screenshot(path=os.path.join(OUT, 'page-%s-%dx%d-wide-other.png' % (name, w, h)))
-                open_anim(pg, 'move:kettlebell_swing'); pg.wait_for_timeout(600)   # the rest of the checks run on the first animation, started again
-        else:
-            if WD['wide'] or WD['verIn']: fail('%s: the wide layout is on at %d px (%s)' % (name, w, WD))
-            if not WD['dim'] and w < 560: fail('%s: the dimmer is missing' % name)
+        # deskedit1: a desktop window (1100 px or wider, wider than tall) is the same editing screen: the animation fills the window (no list beside it), the preview with its transport and whole timeline
+        # on screen without scrolling, the rail and ONE section beside it. The old wide layout (a list, the preview and two columns of sections) is gone.
+        WD = pg.evaluate("""()=>{ const q=s=>document.querySelector(s),r=e=>e&&e.getBoundingClientRect(),sh=r(q('#sheet')),pv=r(q('#wbprev')),bar=r(q('#bnbar')),sec=r(q('#wbsecs')),nav=r(q('#wbnav')),slot=r(q('#benchslot'));
+          return {wide:document.body.hasAttribute('data-wbwide')||q('#sheet').dataset.wide==='1',sheet:[sh.left,sh.top,sh.width,sh.height],bar:[bar.top,bar.bottom],sec:[sec.left,sec.width],nav:[nav.left,nav.width,nav.height],slot:[slot.width,slot.height],
+                  ver:!!q('#s-versions').closest('#wbprev'),dim:q('#dim').classList.contains('open'),ih:innerHeight,iw:innerWidth,takes:!!q('#s-takes'),inTakes:!!q('#s-takes #gq')&&!!q('#s-takes #gtl')&&!!q('#s-takes #gtake'),inVideo:!!q('#s-video #gq')||!!q('#s-video #gtl')}; }""")
+        if WD['wide'] or WD['ver']: fail('%s: the old wide layout is back (%s)' % (name, WD))
+        if WD['takes'] and (not WD['inTakes'] or WD['inVideo']): fail('%s: the takes are not in their own tab (%s)' % (name, WD))
+        if w >= 1100 and w > h:
+            if abs(WD['sheet'][0]) > 1 or abs(WD['sheet'][2] - WD['iw']) > 1 or abs(WD['sheet'][3] - WD['ih']) > 1: fail('%s: the animation does not fill the window (%s)' % (name, WD['sheet']))
+            if WD['bar'][1] > WD['ih'] + 1: fail('%s: the timeline ends at %.0f, under the window (%d): the stage is too tall' % (name, WD['bar'][1], WD['ih']))
+            if WD['slot'][0] < 380: fail('%s: the stage is only %.0f px wide' % (name, WD['slot'][0]))
+            if not (440 - 1 <= WD['sec'][1] <= 660 + 1): fail('%s: the section column is %.0f px wide (440 to 660)' % (name, WD['sec'][1]))
+            if WD['nav'][1] > 90 or WD['nav'][2] < 300: fail('%s: the rail is not a column (%s)' % (name, WD['nav']))
+            pg.screenshot(path=os.path.join(OUT, 'page-%s-%dx%d-desk.png' % (name, w, h)))
+        elif not WD['dim'] and w < 560: fail('%s: the dimmer is missing' % name)
         # every Timing control can be reached and tapped: scrolled to, on screen, nothing over it, big enough
         pg.click('[data-wbgo=timing]'); pg.wait_for_timeout(500)
         C = pg.evaluate("""()=>{ const out=[],bar={top:innerHeight,bottom:innerHeight,height:0};
@@ -348,7 +333,7 @@ with sync_playwright() as pw:
     pg = br.new_page(viewport={'width': 951, 'height': 648}); watch(pg)
     pg.goto(BASE + '/battle-guide.html#anims/body:tom:guard'); pg.wait_for_selector('#wb', timeout=90000)
     if pg.locator('#s-timing button[data-wb]').count() != 0: fail('a body state shows timing controls')
-    if [s for s in pg.evaluate("()=>[...document.querySelectorAll('#wbsecs .wbcol > section')].map(s=>s.id)")][:3] != ['s-video', 's-edit', 's-timing']: fail('a body state lost its Body video or Timing section')
+    if [s for s in pg.evaluate("()=>[...document.querySelectorAll('#wbsecs .wbcol > section')].map(s=>s.id)")][:4] != ['s-takes', 's-video', 's-edit', 's-timing']: fail('a body state lost its Takes, Video setup or Timing section')
     pg.close()
     # movebench14: a monster attack has Timing (the hit, the freeze, the shake), Stage, Effects and Sound, and none of the family-only rows; at every layout
     for name, w, h in [z for z in SIZES[:4] if not os.environ.get('ONLY') or z[0] == os.environ['ONLY']]:
@@ -357,7 +342,7 @@ with sync_playwright() as pw:
         pg.goto(BASE + '/battle-guide.html#anims/act:mudling:mud_pie'); pg.wait_for_selector('#wb', timeout=90000)
         pg.wait_for_timeout(500)
         secs = pg.evaluate("()=>[...document.querySelectorAll('#wbsecs .wbcol > section')].map(s=>s.id)")
-        if secs[:6] != ['s-video', 's-edit', 's-timing', 's-stage', 's-effects', 's-sound']: fail('attack %s: the sections are %s' % (name, secs))
+        if [x for x in secs if x != 's-takes'][:6] != ['s-video', 's-edit', 's-timing', 's-stage', 's-effects', 's-sound']: fail('attack %s: the sections are %s' % (name, secs))
         rows = pg.evaluate("()=>[...document.querySelectorAll('#s-timing [data-row]')].map(r=>r.dataset.row)")
         if rows != ['hit', 'freeze', 'shake']: fail('attack %s: the Timing rows are %s, not hit, freeze, shake' % (name, rows))
         for bad in ('answer', 'lasting', 'setpiece'):

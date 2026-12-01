@@ -45,7 +45,7 @@
   "target": "(target {lo} to {hi} s)"
  },
  "sections": {
-  "video": "Body video",
+  "video": "Video setup",
   "timing": "Timing",
   "stage": "Stage and objects",
   "effects": "Effects",
@@ -54,10 +54,11 @@
   "versions": "Saved versions",
   "lasting": "Lasting things",
   "setpiece": "Set piece",
-  "edit": "Edit clip"
+  "edit": "Edit clip",
+  "takes": "Takes"
  },
  "nav": {
-  "video": "Video",
+  "video": "Setup",
   "timing": "Timing",
   "stage": "Stage",
   "effects": "Effects",
@@ -68,7 +69,8 @@
   "setpiece": "Set piece",
   "note": "Note",
   "details": "Details",
-  "edit": "Edit clip"
+  "edit": "Edit clip",
+  "takes": "Takes"
  },
  "timing": {
   "note_draft": "Changes play in the preview at once. Save draft keeps them; Finished puts them in the game.",

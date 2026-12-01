@@ -121,12 +121,13 @@ def strip_geometry(pg, tag, H, errs):
     ok(pg.evaluate("(()=>{var e=document.getElementById('sg');return e.scrollWidth<=e.clientWidth})()") and pg.evaluate("document.documentElement.scrollWidth<=innerWidth"), '%s: Animations layout: nothing scrolls sideways' % tag)
     ok(geval(pg, "location.pathname") == game_src, '%s: Animations layout: the game was not restarted' % tag)
     pg.evaluate("__DASH.P[3].frame.contentWindow.openPlayer('move:kettlebell_swing')")
-    pg.wait_for_function("()=>{var w=__DASH.P[3].frame.contentWindow;return w.document.body.hasAttribute('data-wbwide')&&w.document.getElementById('sheet').dataset.wide==='1'}", timeout=60000)
+    pg.wait_for_function("()=>{var w=__DASH.P[3].frame.contentWindow,s=w.document.getElementById('sheet');return s.dataset.mode==='bench'&&!!w.document.querySelector('#wbsecs section.wbs.on')}", timeout=60000)
     pg.wait_for_timeout(800)
-    WB = pg.evaluate("""()=>{var w=__DASH.P[3].frame.contentWindow,d=w.document,r=e=>e.getBoundingClientRect();return {iw:w.innerWidth,detail:r(d.getElementById('detail')).width,sheetLeft:r(d.getElementById('sheet')).left,
-      vid:r(d.getElementById('s-video')).left,stg:r(d.getElementById('s-stage')).left,prevW:r(d.getElementById('wbprev')).width,ver:!!d.getElementById('s-versions').closest('#wbprev'),sw:d.documentElement.scrollWidth}}""")
-    ok(abs(WB['iw'] - 1589) <= 2 and abs(WB['detail'] - 300) <= 2 and abs(WB['sheetLeft'] - 300) <= 2, '%s: Animations layout: the workbench opens beside a 300 px list in the 1589 px pane (%s)' % (tag, WB))
-    ok(WB['stg'] > WB['vid'] + 100 and WB['ver'] and WB['prevW'] >= 400 and WB['sw'] <= WB['iw'] + 1, '%s: Animations layout: preview, two columns of sections and Earlier versions under the preview (%s)' % (tag, WB))
+    # deskedit1: in the 1589 px pane the animation fills the pane: the preview, the rail of tabs and ONE section (the list beside it and the two columns of sections are gone)
+    WB = pg.evaluate("""()=>{var w=__DASH.P[3].frame.contentWindow,d=w.document,r=e=>e.getBoundingClientRect();return {iw:w.innerWidth,sheet:[r(d.getElementById('sheet')).left,r(d.getElementById('sheet')).width],
+      shown:[...d.querySelectorAll('#wbsecs section.wbs')].filter(s=>s.getClientRects().length>0).length,prevW:r(d.getElementById('wbprev')).width,secW:r(d.getElementById('wbsecs')).width,ver:!!d.getElementById('s-versions').closest('#wbprev'),sw:d.documentElement.scrollWidth}}""")
+    ok(abs(WB['iw'] - 1589) <= 2 and abs(WB['sheet'][0]) <= 1 and abs(WB['sheet'][1] - 1589) <= 2, '%s: Animations layout: the workbench fills the 1589 px pane (%s)' % (tag, WB))
+    ok(WB['shown'] == 1 and not WB['ver'] and WB['prevW'] >= 900 and 440 <= WB['secW'] <= 661 and WB['sw'] <= WB['iw'] + 1, '%s: Animations layout: the preview, the rail and one section (%s)' % (tag, WB))
     pg.screenshot(path=os.path.join(SHOTS, 'dashboard-animations-%d.png' % H))
     pg.evaluate("__DASH.P[3].frame.contentWindow.closeSheet()")
     pg.click('#lay-all'); settle(pg, 2500)
@@ -144,7 +145,7 @@ def take_me_there(pg, ctx, errs, board_standin):
     chapter), a phone card and cards that must not be listed: the strip lists three, Take me there works from the strip and from the Board pane."""
     real = real_board(); cards = open_jump_cards(real)
     ok(len(cards) >= 1, 'dash3: the real board has at least one open Tom play card with a jump (%s)' % [c['id'] for c in cards])
-    ok(not [c['id'] for c in real['cards'] if c.get('lane') == 'tom' and c.get('ask') == 'play' and c.get('col') not in ('done', 'wait') and not c.get('backlog') and not c.get('jump') and c.get('where') != 'phone' and c['id'] not in ('t-dash3-try', 't-dash4-try', 't-movebench-16-try')],
+    ok(not [c['id'] for c in real['cards'] if c.get('lane') == 'tom' and c.get('ask') == 'play' and c.get('col') not in ('done', 'wait') and not c.get('backlog') and not c.get('jump') and c.get('where') != 'phone' and c['id'] not in ('t-dash3-try', 't-dash4-try', 't-deskeditplay')],
        'dash3: every open Tom play card has a jump or the mark where phone (the two dashboard cards need neither)')
     for c in cards:
         j = c['jump']

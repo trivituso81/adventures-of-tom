@@ -62,7 +62,7 @@ with sync_playwright() as p:
     pg.goto(URL); pg.evaluate("localStorage.setItem('aot-gh-token','x')")
     pg.goto(URL); pg.reload(); pg.wait_for_selector('#detail [data-anim="%s"]' % IDLE, timeout=30000); pg.click('#detail [data-anim="%s"]' % IDLE); pg.wait_for_selector('#wbnav', timeout=30000)
     tabs = pg.eval_on_selector_all('#wbnav button', 'a=>a.map(b=>b.dataset.wbgo)')
-    check('P1 the rail has Edit clip right after Video', tabs[:2] == ['video', 'edit'], tabs)
+    check('P1 the rail has Edit clip right after Takes and Setup (the video tab)', tabs[:3] == ['takes', 'video', 'edit'], tabs)
     pg.click('#wbnav [data-wbgo=edit]'); pg.wait_for_selector('#edcv', timeout=30000)
     chips = pg.eval_on_selector_all('#edroot .ed-pick button', 'a=>a.map(b=>b.textContent+"|"+b.getAttribute("aria-pressed"))')
     check('P1 the section lists the takes (newest first, an upload says so) and has the newest chosen', chips == ['Take 3|true', 'Take 2 (your upload)|false'], chips)
