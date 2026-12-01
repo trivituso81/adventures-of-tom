@@ -13659,29 +13659,6 @@
    "changed": "2026-11-30"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-01",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-01",
-   "changed": "2026-12-01"
-  },
-  {
    "id": "t-wanpause-rose-dtm-fling",
    "lane": "tom",
    "col": "up",
@@ -13708,6 +13685,29 @@
     "url": "https://claude.ai/code/cse_01RXeukGHtHtWCd4FYwirr6t",
     "opening": "rescue of c-wanstop-rose-dtm-fling-r1"
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
