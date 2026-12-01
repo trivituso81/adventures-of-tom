@@ -13886,7 +13886,7 @@
    "auto": true,
    "waiting_on": "tom",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukFnDLbtDuFgLw49f1s",
     "opening": "not started"
    }
   },
@@ -13982,6 +13982,29 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "b-board-pizzaname2",
+   "tag": "board-pizzaname2",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-01",
+   "theme": "Game Shell",
+   "title": "TNB's pizza Vibe will be named Pizza King; nothing in the game changed",
+   "next": "Done: TNB's pizza Vibe will be named Pizza King; nothing in the game changed",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGzwb35z5AxJBsn8Y4",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-pizzaname2. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
@@ -14009,14 +14032,15 @@
    "url": "https://claude.ai/code/session_01RXeukGzwb35z5AxJBsn8Y4",
    "title": "Three proposals: TNB's Scream King becomes a pizza Vibe",
    "first": "2026-11-30T16:18:32-08:00",
-   "last": "2026-12-01T08:27:49-08:00",
+   "last": "2026-12-01T08:36:20-08:00",
    "tags": [
     "pizzavibe-plan",
     "board-pizzafunny",
     "board-pizzarows",
     "board-pizzapick",
     "board-pizzabuildplan",
-    "board-pizzaname"
+    "board-pizzaname",
+    "board-pizzaname2"
    ],
    "cards": [
     "c-pizza-plan",
@@ -14024,7 +14048,22 @@
     "b-board-pizzarows",
     "b-board-pizzapick",
     "b-board-pizzabuildplan",
-    "b-board-pizzaname"
+    "b-board-pizzaname",
+    "b-board-pizzaname2"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukFnDLbtDuFgLw49f1s",
+   "title": "Battle screen in the game 2b: selected move and scroll",
+   "first": "2026-12-01T08:34:37-08:00",
+   "last": "2026-12-01T08:35:17-08:00",
+   "tags": [
+    "b3port_test",
+    "board-b3portw"
+   ],
+   "cards": [
+    "c-b3port2b",
+    "c-b3port3"
    ]
   },
   {
@@ -22005,8 +22044,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "485da5a73a5d580c15c51d144b446b86fc4940a7",
- "synced_at": "2026-12-01T16:34:28+00:00",
+ "synced": "04c022944f6c4016b96f86c39663ac27de977763",
+ "synced_at": "2026-12-01T16:36:26+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
