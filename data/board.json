@@ -11107,7 +11107,7 @@
    "id": "c-b3port4",
    "tag": "b3port4a",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle System",
    "title": "Battle screen in the game 4a: hit layer",
    "next": "Builds the hit layer only (bursts, callouts). Split from the old card 4 because one session cannot do all of it. Starts by itself (Sonnet 5.5, effort medium).",
@@ -11118,7 +11118,7 @@
    "created": "2026-11-30",
    "changed": "2026-12-01",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukDjwcN9UMEsXzkwBeU",
+    "url": "https://claude.ai/code/cse_01RXeukF7ALs2p3s2M5LwrjP",
     "opening": "not started"
    },
    "prompt": {
@@ -11170,9 +11170,21 @@
     {
      "d": "2026-12-01",
      "t": "This session ended without shipping: stage 4 as written (callouts, caption, Details, end panel, pick-your-four, tray purge, new stage 4 parity rows, six size checks) is several sessions of work, and the two earlier tries and this one all stopped at that wall (third miss the same way). Split into c-b3port4 (hit layer), c-b3port4b (caption and Details) and c-b3port4c (end panel, pick-your-four, tray purge), each one Sonnet 5.5 medium session. No code changed."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Rescue started (A session ended without shipping). One automatic session decides: finish it, back to Tom, start next, or retire."
     }
    ],
-   "auto": true
+   "auto": true,
+   "rescue": {
+    "at": "2026-12-01T23:37:20+00:00",
+    "n": 1,
+    "why": "A session ended without shipping",
+    "url": "https://claude.ai/code/cse_01RXeukF7ALs2p3s2M5LwrjP",
+    "prev": "https://claude.ai/code/session_01RXeukDjwcN9UMEsXzkwBeU"
+   },
+   "started_at": "2026-12-01T23:37:20+00:00"
   },
   {
    "id": "c-b3port5",
@@ -12288,10 +12300,14 @@
     {
      "d": "2026-12-01",
      "t": "candystagea: Chocolate Sharesies built from Tom's clips (see docs/CHANGES.md candystagea). Missing, so it does not play in a real fight yet: Ms. Cathy's standing loop and wave videos, and the melty chocolate splat picture (Art Library entry stage-rose-chocosplat, card t-sharesies-splat). The jog clip was not used. Old Giddyup pieces not purged yet (card c-sharesies-bake). Ice Cream Fling remains on this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Part shipped as candystagea: Chocolate Sharesies is a timeline of parts with Ms. Cathy as a guest; her wave, her standing loop and the melty splat are not made yet"
     }
    ],
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukHJPZzu8EkZ8yBiDGX",
+    "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
     "opening": "unknown"
    }
   },
@@ -15730,17 +15746,43 @@
    },
    "waiting_on": "claude",
    "auto": true
+  },
+  {
+   "id": "b-board-b3port4split",
+   "tag": "board-b3port4split",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-01",
+   "theme": "Game Shell",
+   "title": "card c-b3port4 split into three parts after the third try pushed nothing",
+   "next": "Done: card c-b3port4 split into three parts after the third try pushed nothing",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDjwcN9UMEsXzkwBeU",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-b3port4split. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
   {
    "url": "https://claude.ai/code/session_01RXeukDjwcN9UMEsXzkwBeU",
-   "title": "Battle screen in the game 4: hits, caption, Details, end",
+   "title": "Battle screen in the game 4a: hit layer",
    "first": "2026-12-01T23:31:31Z",
-   "last": "2026-12-01T23:31:31Z",
-   "tags": [],
+   "last": "2026-12-01T23:37:01Z",
+   "tags": [
+    "board-b3port4split"
+   ],
    "cards": [
-    "c-b3port4"
+    "c-b3port4",
+    "b-board-b3port4split"
    ]
   },
   {
@@ -15789,6 +15831,18 @@
    ],
    "cards": [
     "c-fix-b3storyv-play"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
+   "title": "Build Chocolate Sharesies and Ice Cream Fling",
+   "first": "2026-12-01T14:47:20-08:00",
+   "last": "2026-12-01T15:36:24-08:00",
+   "tags": [
+    "candystagea"
+   ],
+   "cards": [
+    "c-candycrusher-stage"
    ]
   },
   {
@@ -15874,16 +15928,6 @@
    "title": "Build Chocolate Sharesies and Ice Cream Fling",
    "first": "2026-12-01T15:11:08-08:00",
    "last": "2026-12-01T15:11:08-08:00",
-   "tags": [],
-   "cards": [
-    "c-candycrusher-stage"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
-   "title": "Build Chocolate Sharesies and Ice Cream Fling",
-   "first": "2026-12-01T14:47:20-08:00",
-   "last": "2026-12-01T14:47:20-08:00",
    "tags": [],
    "cards": [
     "c-candycrusher-stage"
@@ -23960,8 +24004,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "d8bd1f4f2bb4631eaa01dd9e6575a4f51cd2b75d",
- "synced_at": "2026-12-01T23:32:28+00:00",
+ "synced": "c6e8b99dde3a90db86baab56a868f726f88a8b6e",
+ "synced_at": "2026-12-01T23:37:21+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
