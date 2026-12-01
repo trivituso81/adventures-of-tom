@@ -1,3 +1,7 @@
+## board-histfix (2026-12-01): the board job works again after history lines with the wrong keys stopped it
+
+Board and board tool only, no game file changed. From 10:58 am the board job crashed on every push (KeyError 't' in `r3_heading`) because the partsflow session wrote four history lines as `{at, text}` instead of `{d, t}`. No card moved after that (c-b3port2b stayed In progress after it shipped as b3port2b). The four lines are fixed in `data/board.json`, and `Board.__init__` now reads any such line, so one bad line cannot stop the job again.
+
 ## partsflow2 (2026-12-01): the Pictures step of the Build tab, the Settings screen, and a new kind of picture row
 
 Card c-partsflow2, phase 2 of `claude/parts-flow-plan.md` (Tom 12-01 08:44 and 09:04: the settings of his own run are the defaults, changeable in the admin). No picture or video was made and nothing was paid; the first picture is Tom's tap.

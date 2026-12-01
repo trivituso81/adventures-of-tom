@@ -72,6 +72,11 @@ class Board:
     def __init__(self, data, today, archived=None):
         self.b, self.today, self.log = data, today, []
         self.arch = archived or []   # bigboard1: stubs of archived Done cards (read only here: a tag on one still counts as a card)
+        for _c in self.b.get('cards', []) + self.arch:   # histfix1: a history line written as {at, text} is read as {d, t}
+            for _i, _h in enumerate(_c.get('history', [])):
+                if isinstance(_h, str): _h = _c['history'][_i] = {'d': '', 't': _h}
+                if 't' not in _h: _h['t'] = _h.pop('text', '')
+                if 'd' not in _h: _h['d'] = str(_h.pop('at', ''))[:10]
         self.b.setdefault('sessions', [])
         self.b.setdefault('seen', {'reports': [], 'takes': []})
 

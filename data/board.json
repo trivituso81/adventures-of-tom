@@ -14330,12 +14330,12 @@
      "t": "The defaults file and the Settings screen (plan section 5a) are built here, not in phase 1: phase 1 started at 09:01, before section 5a was written at 10:00. Tom (10:16): \"but phase 1 is already in progress\"."
     },
     {
-     "at": "2026-12-01 10:58",
-     "text": "Tom (10:56): reading the plans \"feels very manual... I'm going to hold up the whole process\". No longer waits on t-partsflow1-read; it is an fyi card."
+     "t": "Tom (10:56): reading the plans \"feels very manual... I'm going to hold up the whole process\". No longer waits on t-partsflow1-read; it is an fyi card.",
+     "d": "2026-12-01"
     },
     {
-     "at": "2026-12-01 12:00",
-     "text": "Built as partsflow2 (Settings tab, Pictures step, prop rows). No picture made, nothing paid. Tom judges the first picture on t-partsflow2-pictures, which does not block phase 3."
+     "t": "Built as partsflow2 (Settings tab, Pictures step, prop rows). No picture made, nothing paid. Tom judges the first picture on t-partsflow2-pictures, which does not block phase 3.",
+     "d": "2026-12-01"
     }
    ],
    "after": "t-partsflow2-pictures"
@@ -14378,8 +14378,8 @@
      "t": "Tom (09:04): the settings of his own run are the defaults, \"overrideable and configurable by the user in our admin interface\". Written as section 5a of the plan (board-partsdefaults)."
     },
     {
-     "at": "2026-12-01 12:00",
-     "text": "Phase 2 shipped. Pictures are at art/clips/start/<who>-<id>.png (a prop row on branch guidegen until Use this one); the Settings file data/guide-defaults.json already holds the video block, read by nothing until this phase."
+     "t": "Phase 2 shipped. Pictures are at art/clips/start/<who>-<id>.png (a prop row on branch guidegen until Use this one); the Settings file data/guide-defaults.json already holds the video block, read by nothing until this phase.",
+     "d": "2026-12-01"
     }
    ],
    "waiting_on": "claude"
@@ -14690,8 +14690,8 @@
      "t": "Added by c-partsflow1: the one judgement of looks and feel the phase names (do the drafted plans read like the moves he wants)."
     },
     {
-     "at": "2026-12-01 10:58",
-     "text": "Made fyi: Tom said it holds up the process."
+     "t": "Made fyi: Tom said it holds up the process.",
+     "d": "2026-12-01"
     }
    ],
    "fyi": true
