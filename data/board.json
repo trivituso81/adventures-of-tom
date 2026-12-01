@@ -13196,7 +13196,7 @@
    "id": "c-cutdraft",
    "tag": "cutdraft1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Cuts and takes play in the whole move at once",
@@ -13204,7 +13204,7 @@
    "blocks": [],
    "after": "t-cutdraftplay",
    "created": "2026-11-30",
-   "changed": "2026-12-01",
+   "changed": "2026-11-30",
    "prompt": {
     "what": "Makes a cut part of the animation's draft so it plays in the whole-move preview at once, and lets a take be previewed in the whole move before it is used.",
     "before": [
@@ -13226,12 +13226,17 @@
     {
      "d": "2026-12-01",
      "t": "Built as cutdraft1; c-editmarks and c-editretry closed by it, t-animuxedit (Try Edit clip) removed because Edit clip no longer exists."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as cutdraft1: a cut is part of the animation's draft and plays in the whole move at once; a take can be watched in the whole move before Use this one"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukGz6zFeNebb2Lo5N36",
     "opening": "unknown"
-   }
+   },
+   "done": "2026-11-30"
   },
   {
    "id": "c-grace-noeffects",
@@ -13515,10 +13520,22 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGz6zFeNebb2Lo5N36",
+   "title": "Cuts and takes play in the whole move at once",
+   "first": "2026-11-30T18:51:29-08:00",
+   "last": "2026-11-30T20:04:16-08:00",
+   "tags": [
+    "cutdraft1"
+   ],
+   "cards": [
+    "c-cutdraft"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
    "title": "Battle screen: fine tune the mock to your new comp (11-29)",
    "first": "2026-11-29T23:30:51-08:00",
-   "last": "2026-11-30T19:49:55-08:00",
+   "last": "2026-11-30T20:03:35-08:00",
    "tags": [
     "b3storyf",
     "b3storyh",
@@ -13596,16 +13613,6 @@
    "cards": [
     "c-grace-noeffects",
     "c-nofx-all"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGz6zFeNebb2Lo5N36",
-   "title": "Cuts and takes play in the whole move at once",
-   "first": "2026-11-30T18:51:29-08:00",
-   "last": "2026-11-30T18:51:29-08:00",
-   "tags": [],
-   "cards": [
-    "c-cutdraft"
    ]
   },
   {
@@ -21345,8 +21352,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "b4b5059bb7c6e0fc0eaf591384b37a7c00f675e9",
- "synced_at": "2026-12-01T03:50:47+00:00",
+ "synced": "1ae6de6ecceaf0dbf9f447e2163ded635c24fae0",
+ "synced_at": "2026-12-01T04:04:27+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
