@@ -33220,9 +33220,21 @@
    "promptRev": 2
   },
   {
-   "status": "draft",
+   "status": "rejected",
    "versions": [],
-   "rejects": [],
+   "rejects": [
+    {
+     "date": "2026-12-01",
+     "note": "They don't look like nerd candy",
+     "from": "v1",
+     "at": 1796164449454,
+     "srv": "stage-rose-nerds@20261201T222748",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "id": "stage-rose-nerds",
    "tab": "Props",
    "group": "Battle stage",
