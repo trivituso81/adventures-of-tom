@@ -16103,6 +16103,63 @@
     "opening": "unknown"
    },
    "done": "2026-12-01"
+  },
+  {
+   "id": "c-deckfit1",
+   "tag": "deckfit1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Battle deck: drop the Rank line, fit without scroll",
+   "next": "Tom (12-01 15:37): remove the Rank N pill under Choose an ability, move the frame up, no vertical scroll in the Duo view. Built and tested; ships as deckfit1. Then for Tom: FYI card t-deckfit1-fyi.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFoDcKBKFCLpGycgGP",
+    "opening": "not started"
+   },
+   "after": "t-deckfit1-fyi",
+   "prompt": {
+    "what": "Removes the Rank pill from the battle ability list and raises the list so a long list needs no vertical scroll in the Duo view.",
+    "before": [
+     "Nothing to do first. Open a NEW conversation, choose the model and effort below, and paste the prompt."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: a small layout change, tests catch mistakes)",
+    "effort": "medium (one file of layout, a test measures it)",
+    "text": "Read CLAUDE.md and claude/handoff-rules.md, then card c-deckfit1 in data/board.json. Your first push is the commit board: start c-deckfit1. In engine/b3-book.js remove the Rank N pill (.tsub) under Choose an ability and raise the ability list (b3StoryGeo) so Rose with seven rows needs no scroll at 951x648. Run python3 tools/b3_layout_test.py and python3 tools/smoke.py and look at the screens. Start no paid run. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (15:37): \"that doesnt belong there, remove it, and shift the ability frame up. then shift everything up a bit higher. there should be no need for a vertical scroll in this viewport\""
+    }
+   ]
+  },
+  {
+   "id": "t-deckfit1-fyi",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "play",
+   "title": "Check Rose's ability list fits (FYI)",
+   "fyi": true,
+   "next": "Not blocking anything. Costs nothing. Open a story fight on your phone in the Duo view, wait for Rose's turn. Under Choose an ability there should be no Rank pill, the list should start a little higher, and every row should show with no More below. Press All good, or Something is wrong and say what you saw.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "",
+    "opening": "added by c-deckfit1"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added by c-deckfit1: the FYI for the Rank line removal and the higher list."
+    }
+   ],
+   "prompt": ""
   }
  ],
  "sessions": [
