@@ -1729,6 +1729,15 @@
    "source": "art-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/46545726286",
    "at": "2026-12-01T00:33:24Z",
    "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46545726286"
+  },
+  {
+   "service": "xai",
+   "date": "2026-12-01",
+   "amount": 0.3521,
+   "what": "Art Library pictures and their QA checks made on xAI by the art-gen Action (banner-join-nara, banner-join-olivia, banner-leave-olivia, banner-leave-tom, banner-join-tom, banner-leave-nara)",
+   "source": "art-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/46545839591",
+   "at": "2026-12-01T00:35:11Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46545839591"
   }
  ],
  "balances": [
