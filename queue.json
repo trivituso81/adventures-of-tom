@@ -8307,6 +8307,36 @@
    "kind": "video",
    "startPic": "",
    "pad": 0.65
+  },
+  "v-move-double-lamby-return-cart-blitz-t2": {
+   "lane": "vid",
+   "anim": "move:double_lamby_return_cart_blitz",
+   "who": "rose",
+   "take": 2,
+   "route": "wan",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: DON'T TELL MOM\nShe holds an ice cream cone covered in rainbow sprinkles in one hand. She looks at the cone with wide eyes and a huge grin, then takes one huge bite. Her whole body shivers once from head to toe. She bounces up and down on the spot six times in a row, each bounce higher than the last, with her free arm thrown up in the air. After the sixth bounce she lands, stands still with a small guilty smile, and holds that pose for the rest of the clip with the cone at her side.",
+   "promptRev": 3,
+   "start": "rose",
+   "note": "",
+   "cap": 1,
+   "at": "2026-12-01T04:49:40Z",
+   "state": "queued",
+   "since": "2026-12-01T04:49:40Z",
+   "run": 0,
+   "fal": null,
+   "tries": 0,
+   "cost": 0,
+   "why": "",
+   "do": "",
+   "result": null,
+   "use": null,
+   "left": false,
+   "dry": false,
+   "replay": "",
+   "id": "v-move-double-lamby-return-cart-blitz-t2",
+   "kind": "video",
+   "startPic": "",
+   "pad": 0.8
   }
  }
 }
