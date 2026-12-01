@@ -2,7 +2,7 @@
 // Tom says in the Move Workbench which ONE thing his person holds in a move and what is worn (data/moves/<slug>.json, start.held and start.worn, in the draft or the live part) and presses
 // Make the start picture. This file turns every spec with start.picture "own" into ONE Art Library entry, `start-<who>-<move>`, whose prompt is a fixed edit instruction with his words in it.
 // No model writes the prompt and nothing is generated here: Tom presses Generate and Approve in the Library; the art-bake Action then runs tools/movebench/ownstart.py (the Direct-Hero
-// rule: scripts/benchmark_run.py register_edit, lock_hero_pixels and gate1_measured, unchanged) and writes art/clips/start/<who>-<move>.png. The reference picture of the entry is the person's
+// rule: tools/movebench/herolock.py register_edit, lock_hero_pixels and gate1_measured, unchanged) and writes art/clips/start/<who>-<move>.png. The reference picture of the entry is the person's
 // standard start picture on exact grey (art/raw/startref/<who>-grey.png, made by ownstart.py when the entry is added). Only the hand band of the answer is used, so the head, the face and the
 // body proportions stay the standard picture's own pixels.
 // Run directly (node tools/art-library/start-prompts.js [--root DIR]) to add or refresh only these entries in data/art-prompts.json: approved status, versions and rejects are kept, an approved

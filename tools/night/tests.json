@@ -165,12 +165,6 @@
    "outdir": true
   },
   {
-   "id": "benchmark_run_test",
-   "cmd": "python3 -I tools/benchmark_run_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
    "id": "amber_test",
    "cmd": "python3 -I tools/amber_test.py",
    "group": "g1",
@@ -1749,12 +1743,6 @@
    "minutes": 1
   },
   {
-   "id": "idle_recipe_test",
-   "cmd": "python3 -I tools/idle_recipe_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
    "id": "guideclear_test",
    "cmd": "python3 -I tools/guideclear_test.py",
    "group": "g6",
@@ -1798,6 +1786,25 @@
    "group": "g1",
    "minutes": 6,
    "outdir": false
+  },
+  {
+   "id": "movebench_build_test",
+   "cmd": "python3 -I tools/movebench/build_test.py",
+   "group": "g1",
+   "minutes": 3,
+   "outdir": true
+  },
+  {
+   "id": "guidegen__plan_test",
+   "cmd": "python3 -I tools/guidegen/plan_test.py",
+   "group": "g3",
+   "minutes": 1
+  },
+  {
+   "id": "partsflow_purge_test",
+   "cmd": "python3 -I tools/partsflow_purge_test.py",
+   "group": "g3",
+   "minutes": 1
   }
  ]
 }

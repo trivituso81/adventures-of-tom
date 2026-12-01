@@ -1,4 +1,4 @@
-# pass1draft1 (issue 16): the Art Factory Pass-1 draft videos baked by tools/clip-bake/bake_factory.py play in a real Battle Lab fight.
+# pass1draft1 (issue 16): the Pass-1 draft videos baked into data/clips/pf-*.js play in a real Battle Lab fight. (partsflow1: the factory baker bake_factory.py was purged, so the table of the seven wired moves lives here.)
 # For each wired move it opens index.html?go=new&i=<fight>&move=<skill> (the Battle Guide's "See it in a fight": the owner opens the fight with
 # that move) and fails on:
 #   P1 the move's row does not name its clip, or the clip is not defined
@@ -11,8 +11,17 @@ from playwright.sync_api import sync_playwright
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 OUT = os.environ.get('OUT', os.path.join(HERE, 'shots')); os.makedirs(OUT, exist_ok=True)
-sys.path.insert(0, os.path.join(HERE, 'clip-bake'))
-from bake_factory import PREVIEW, clip_id
+PREVIEW = {
+    'grace-sc-cap':    ('grace', 'grace', 'colossal_diamond_gold_dumpling', 'give', 1.0),
+    'tnb-cer-s1':      ('tnb', 'tnb', 'center_the_bowl', 'give', 1.0),
+    'tnb-cer-cap':     ('tnb', 'tnb', 'grand_amphora_masterpiece', 'cast', 1.0),
+    'amy-fq-basic':    ('amy', 'amy', 'kettlebell_swing', 'strike', 1.0),
+    'amy-fq-s1':       ('amy', 'amy', 'burpee_blitz', 'strike', 1.0),
+    'justin-bb-basic': ('justin', 'justin', 'stud_finder_beep_and_knock', 'strike', 1.0),
+    'deedee-nf-cap':   ('deedee', 'deedee', 'fifty_year_dust_tsunami', 'cast', 1.0),
+}
+def clip_id(packet):
+    return 'pf-' + packet                          # data/clips/pf-<packet>.js, game key pf_<packet with _>
 
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass

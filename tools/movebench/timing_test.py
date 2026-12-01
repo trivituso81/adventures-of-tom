@@ -21,7 +21,7 @@ run('engine/b3-spec.js'); run('engine/b3-vfx.js'); run('engine/vfx-library.js');
 const bad=[]; let calls=0; const log=[];
 const mk=()=>new Proxy({},{get(t,k){ if(k in t) return t[k]; if(k==='createLinearGradient'||k==='createRadialGradient') return ()=>({addColorStop(){}}); return (...a)=>{ calls++; if(k==='translate'||k==='arc') log.push([k,...a]); for(const v of a) if(typeof v==='number'&&!isFinite(v)) bad.push(k+'('+a.join(',')+')'); }; },set(t,k,v){ t[k]=v; if(typeof v==='number'&&!isFinite(v)) bad.push(k+'='+v); return true; }});
 ctx.__g=mk();
-const lib=JSON.parse(fs.readFileSync(path.join(R,'art-factory/aot-stage2c-vfx-library-v11.json'),'utf8')).assets.map(a=>a.id);
+const lib=JSON.parse(fs.readFileSync(path.join(R,'data/stage2/vfx-library-v11.json'),'utf8')).assets.map(a=>a.id);
 out.lib=lib; out.registered=lib.map(id=>E("typeof P1_VFX['"+id+"']")); out.lens=lib.map(id=>E("(()=>{const L=P1_VFX_MS['"+id+"'];return typeof L==='function'?L(null):L;})()"));
 out.self=E("Object.keys(P1_VFX_SELF)");
 const variants={

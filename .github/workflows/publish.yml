@@ -76,9 +76,6 @@ jobs:
             !/tools/sprite-bake/src/
             !/art/raw/
             !/claude/
-            !/art-factory/staging/
-            !/art-factory/benchmark/
-            !/art-factory/sandbox-*/
       - name: Size of the site
         run: du -sh --exclude=.git . && git log --oneline -1
       - uses: actions/upload-pages-artifact@v3

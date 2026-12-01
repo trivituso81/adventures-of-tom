@@ -15,7 +15,7 @@ Tom, 2026-11-28: "why do the sfx on moves look so bad". His brief for the card:
 
 | Finding | Where |
 |---|---|
-| The library never meant code art. Its own `artAsset` field says painted: clobber "Procedural canvas/shader star + 3 gouache impact smear frames", drench "Hand-painted water fan sprites + glossy droplet particles (tintable)", Porsche "Hand-painted 2D side-3/4 Porsche SUV sprite + additive LED headlight cones". Code drawing was the placeholder that shipped (vfxlib1 to vfxlib3). | `art-factory/aot-stage2c-vfx-library-v11.json` |
+| The library never meant code art. Its own `artAsset` field says painted: clobber "Procedural canvas/shader star + 3 gouache impact smear frames", drench "Hand-painted water fan sprites + glossy droplet particles (tintable)", Porsche "Hand-painted 2D side-3/4 Porsche SUV sprite + additive LED headlight cones". Code drawing was the placeholder that shipped (vfxlib1 to vfxlib3). | `data/stage2/vfx-library-v11.json` |
 | The painted effect sheets made before (138 `-fx-` sheets) came back as stickers: a flat yellow comic star, a flat white swoosh, a cartoon dust puff. Cause: their prompt (`fxHead`) said "painted as solid shapes with crisp edges, never faint haze" and "no cast shadow". That wording is what this plan reverses. | `tools/art-library/amy-prompts.js`, `art/raw/characters/amy-fx-kettlebell-swing-v1.png` |
 | Those sheets were cut with a magenta key (`bake_amy_fx.py`). A soft glow keyed against magenta leaves a pink fringe, so the generator was told to avoid glow. | `tools/sprite-bake/bake_amy_fx.py` |
 | Painted pictures are already drawn by one hook: `PROPART.draw(id,x,y,{h})` loads `art/props/<id>.webp` on first use. | `engine/prop-art.js`, `docs/PROP_ART.md` |

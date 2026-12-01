@@ -1,0 +1,209 @@
+{
+ "plans": {
+  "move:the_floor_is_lava": {
+   "rev": 1,
+   "source": "rule-draft",
+   "at": "2026-12-01T17:45:21Z",
+   "note": "",
+   "plan": {
+    "parts": [
+     {
+      "id": "take",
+      "action": "Take the small box of Nerds candy out of her pocket with the near hand",
+      "at": "home",
+      "plays": 1,
+      "first": "hero",
+      "last": "nerds",
+      "budget": 0.5
+     },
+     {
+      "id": "shake",
+      "action": "Shake one tiny candy into her mouth",
+      "at": "home",
+      "plays": 3,
+      "first": "nerds",
+      "last": "nerds",
+      "budget": 0.6
+     },
+     {
+      "id": "hop",
+      "action": "Hop once on the spot",
+      "at": "home",
+      "plays": 3,
+      "first": "nerds",
+      "last": "nerds",
+      "budget": 0.6
+     },
+     {
+      "id": "putaway",
+      "action": "Put the small box of Nerds candy back in her pocket (the take-out played backward)",
+      "at": "home",
+      "plays": 1,
+      "first": "nerds",
+      "last": "hero",
+      "budget": 0.5,
+      "reuse": "take",
+      "reverse": true
+     }
+    ],
+    "pictures": [
+     {
+      "id": "hero",
+      "who": "rose",
+      "hand": "none",
+      "file": "art/clips/start/rose-hero.png"
+     },
+     {
+      "id": "nerds",
+      "who": "rose",
+      "holds": "a small box of Nerds candy",
+      "hand": "near",
+      "other_hand": "stays open and empty"
+     }
+    ],
+    "engine": [
+     "3 hits: the game works out each hit and draws what happens to the monster",
+     "The move's name on the screen, the sounds and the effects come from the Effects and sound tab"
+    ],
+    "note": "An action that comes back plays again back to back as one part (a plan has at most 6 parts), so the order is not the same as the prompt's. The prompt said each repeat is higher than the one before. One video plays the same height each time."
+   },
+   "errors": [],
+   "warnings": [],
+   "length": 4.6
+  },
+  "move:giddyup_tata_launch": {
+   "rev": 1,
+   "source": "rule-draft",
+   "at": "2026-12-01T17:45:21Z",
+   "note": "",
+   "plan": {
+    "parts": [
+     {
+      "id": "take",
+      "action": "Take the chocolate bar out of her pocket with the near hand",
+      "at": "home",
+      "plays": 1,
+      "first": "hero",
+      "last": "bar",
+      "budget": 0.5
+     },
+     {
+      "id": "snap",
+      "action": "Snap off one piece and toss it gently (the part ends as it leaves the hand)",
+      "at": "home",
+      "plays": 1,
+      "first": "bar",
+      "last": "bar",
+      "budget": 0.6
+     },
+     {
+      "id": "eat",
+      "action": "Eat the rest of the bar in one bite",
+      "at": "home",
+      "plays": 1,
+      "first": "bar",
+      "last": "hero",
+      "budget": 0.6
+     },
+     {
+      "id": "crouch",
+      "action": "Crouch and leap straight up once, hugging her knees in a tight cannonball at the top of the jump and land on her feet",
+      "at": "home",
+      "plays": 1,
+      "first": "hero",
+      "last": "hero",
+      "budget": 0.6
+     }
+    ],
+    "pictures": [
+     {
+      "id": "hero",
+      "who": "rose",
+      "hand": "none",
+      "file": "art/clips/start/rose-hero.png"
+     },
+     {
+      "id": "bar",
+      "who": "rose",
+      "holds": "a chocolate bar",
+      "hand": "near",
+      "other_hand": "stays open and empty"
+     }
+    ],
+    "engine": [
+     "1 hit: the game works out each hit and draws what happens to the monster",
+     "The thing that leaves her hand flies on its own: the game draws it, never the video",
+     "The move's name on the screen, the sounds and the effects come from the Effects and sound tab"
+    ],
+    "note": ""
+   },
+   "errors": [],
+   "warnings": [],
+   "length": 2.3
+  },
+  "move:lamb_tuck_ankle_tackle": {
+   "rev": 1,
+   "source": "file",
+   "at": "2026-12-01T17:26:30Z",
+   "note": "Tom made these pictures and videos himself (12-01). The plan is read from the move file.",
+   "plan": {
+    "parts": [
+     {
+      "id": "pull",
+      "action": "Pull the lollipop out of her hoodie pocket with the near hand",
+      "at": "home",
+      "plays": 1,
+      "first": "hero",
+      "last": "lollipop",
+      "budget": 0.6
+     },
+     {
+      "id": "lick",
+      "action": "Lick the lollipop once with a huge grin",
+      "at": "home",
+      "plays": 1,
+      "first": "lollipop",
+      "last": "lollipop",
+      "budget": 0.9
+     },
+     {
+      "id": "whack",
+      "action": "Swing the lollipop down in a low whack at the monster",
+      "at": "target",
+      "plays": 2,
+      "first": "lollipop",
+      "last": "lollipop",
+      "budget": 0.42
+     },
+     {
+      "id": "unpull",
+      "action": "Put the lollipop back in her pocket (the pocket clip played backward)",
+      "at": "home",
+      "plays": 1,
+      "first": "lollipop",
+      "last": "hero",
+      "budget": 0.6,
+      "reverse": true
+     }
+    ],
+    "pictures": [
+     {
+      "id": "hero",
+      "who": "rose",
+      "hand": "none",
+      "file": "art/clips/start/rose-hero.png"
+     },
+     {
+      "id": "lollipop",
+      "who": "rose",
+      "holds": "a round swirl lollipop",
+      "hand": "near",
+      "other_hand": "stays open and empty"
+     }
+    ],
+    "engine": [],
+    "note": ""
+   }
+  }
+ }
+}

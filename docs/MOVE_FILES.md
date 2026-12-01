@@ -13,7 +13,9 @@ Tom (2026-11-30): "A move is a timeline of parts, not one video." This is the fo
 "assembly": {
   "assembling": true,            // stand-ins in the Workbench and the Battle Lab for what is not made yet
   "budget": 2.4,                 // seconds the move is meant to run (the stand-ins' total)
-  "parts": [ {id, clip, budget, at, plays, start, marks, cut, reverse} ... ],
+  "parts": [ {id, clip, budget, at, plays, start, marks, cut, reverse, action, first, last, make, reuse, edited} ... ],
+  "plan": {approved, by, drafted, note, engine},   // partsflow1: the Build tab's plan step (never read by the game)
+  "pictures": [ {id, who, holds, hand, other_hand, file} ... ],
   "timing": {approach, approachSec, returnSec, gap, hits: [moment, ...]},
   "stage": {steps, setpiece, objects}   // exactly the move's own stage section (docs: claude/move-staging-plan.md)
 }
@@ -31,6 +33,22 @@ Tom (2026-11-30): "A move is a timeline of parts, not one video." This is the fo
 A moment (`at`) is a number of seconds, a name (`<part id>.<mark>`, `<part id>.<mark>#<n>` for the nth play, a step `id`), or `{step|mark, plus}`.
 
 `reverse: true` (ownclips1) plays the part's clip backward, last picture to first, each held as long as it was held going forward: Just One Lick puts the lollipop away by playing the pocket clip in reverse. A part at `home` may come after the parts at the monster: it plays after the run home. Several parts may name the same clip.
+
+## The plan fields and the length limits (partsflow1, 2026-12-01)
+
+The Build tab of the Move Workbench keeps its plan in the same `assembly` section; the game never reads these fields (the schema checks them, `check_plan` and `check_pictures` in `tools/movebench/schema.py`):
+
+| Field | Meaning |
+|---|---|
+| `assembly.plan` | `{approved: <ISO time or null>, by: "tom", drafted, note, engine}`. Approve plan writes `approved`. An edit to a part clears it and marks that part `edited`; approving again clears the marks. `engine` lists up to 6 lines of what the game draws by itself; `note` is the plan writer's note. |
+| `assembly.pictures[]` | `{id, who, holds, hand: near or far or none, other_hand, file}`. `hero` is the character's standard picture and always exists. A hand is named by position (near is the one closest to the viewer), never left or right. |
+| `parts[].action` | The one action of the part in plain words, as approved. |
+| `parts[].first`, `last` | Picture ids the part starts and ends on (same size and place, rule 6 of "Clip pictures"). |
+| `parts[].make` | `{seconds, model}`: what to ask the video model for (later phases). |
+| `parts[].reuse` | The id of an earlier part whose video this part plays again (the put-away is the take-out played backward: `reuse` plus `reverse`). |
+| `parts[].edited` | ISO time of a change after approval. |
+
+Length limits (Tom 2026-12-01), the most a move may run on screen at normal speed: **Basic 4 s, first skill 5 s, second skill 7 s, Capstone 10 s.** A limit, not a target. The Workbench's length bar and the Build tab's bar turn yellow over it; nothing is cut or blocked. `plan_length` in `tools/guidegen/plan.py` is the planned length: every part's seconds times its plays, plus 0.4 s when any part is at the monster. The old 2 to 3, 3 to 4, 4 to 5 and 6 to 8 s ladder is gone.
 
 ## What plays when
 

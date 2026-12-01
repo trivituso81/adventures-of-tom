@@ -3,10 +3,10 @@
   - tools/art-library/start-prompts.js makes an entry for a spec whose start picture is standard or holds and wears nothing, or makes an entry whose prompt names two held things, or reads a
     held thing that is a list; an own start spec does not make ONE entry `start-<who>-<slug>` (tab Characters, group Battle start pictures, the grey reference, a `startpic` field);
   - an approved entry's prompt is reworded when the words change, or a rerun adds a second entry;
-  - tools/movebench/ownstart.py does not turn each of the 10 standard start pictures into an exact #808080 reference that passes the factory's own Gate 1;
+  - tools/movebench/ownstart.py does not turn each of the 10 standard start pictures into an exact #808080 reference that passes the Direct-Hero Gate 1;
   - art_bake.bake_start does not write art/clips/start/<who>-<slug>.png with the head and the body outside the hand band equal to the standard picture, the hand band showing the Library's picture,
     and a flat magenta background that tools/art-library/startpic.py's measured checks accept; a picture whose head was redrawn is not refused with plain words and nothing written; an odd entry is not refused;
-  - a lock file (art-factory/PIPELINE_LOCK.json, scripts/qa_gate_v2.py, scripts/verify_lock.py, scripts/benchmark_run.py) differs from git's copy, or scripts/verify_lock.py does not pass.
+  - tools/movebench/herolock.py (the Direct-Hero lock: register_edit, lock_hero_pixels, gate1_measured) differs from git's copy.
 Usage (repo root): python3 -I tools/movebench/ownstart_test.py   Pictures: tools/shots/movebench/ownstart-*.png"""
 import importlib.util, json, os, shutil, subprocess, sys, tempfile
 import numpy as np
@@ -18,9 +18,8 @@ def check(n, ok, d=''):
     print(('ok   ' if ok else 'FAIL ') + n, '' if ok else d)
     if not ok: fails.append(n)
 T = tempfile.mkdtemp(prefix='ownstart-')
-for d in ('tools/clip-bake', 'tools/art-library', 'tools/movebench', 'scripts'): shutil.copytree(os.path.join(ROOT, d), os.path.join(T, d), ignore=shutil.ignore_patterns('__pycache__', 'node_modules', 'shots'))
-os.makedirs(T + '/data/moves'); os.makedirs(T + '/art/clips/start'); os.makedirs(T + '/art/raw/startref'); os.makedirs(T + '/art/raw/characters'); os.makedirs(T + '/art-factory')
-shutil.copy(ROOT + '/art-factory/PIPELINE_LOCK.json', T + '/art-factory/')
+for d in ('tools/clip-bake', 'tools/art-library', 'tools/movebench'): shutil.copytree(os.path.join(ROOT, d), os.path.join(T, d), ignore=shutil.ignore_patterns('__pycache__', 'node_modules', 'shots'))
+os.makedirs(T + '/data/moves'); os.makedirs(T + '/art/clips/start'); os.makedirs(T + '/art/raw/startref'); os.makedirs(T + '/art/raw/characters')
 json.dump({'version': 1, 'entries': [{'id': 'x', 'tab': 'Props', 'group': 'g', 'title': 't', 'prompt': 'p', 'status': 'draft', 'versions': [], 'rejects': []}]}, open(T + '/data/art-prompts.json', 'w'))
 for who in ('tom', 'deedee'): shutil.copy(ROOT + '/art/clips/start/%s-hero.png' % who, T + '/art/clips/start/')
 def spec(slug, mid, start):
@@ -54,7 +53,7 @@ for who in ('tom', 'grace', 'rose', 'deedee', 'amy', 'boppy', 'justin', 'olivia'
     ref, box = O.grey_ref(who, T, out=T + '/art/raw/startref/%s-grey.png' % who)
     a = np.asarray(Image.open(ref).convert('RGB')); B = O._bench(T)
     g = B.gate1_measured(ref, ref, box)
-    check('%s: the grey reference is an exact #808080 background and passes the factory Gate 1' % who, g['passed'] and g['border_exact_808080_fraction'] == 1.0, g)
+    check('%s: the grey reference is an exact #808080 background and passes the Direct-Hero Gate 1' % who, g['passed'] and g['border_exact_808080_fraction'] == 1.0, g)
 
 # ---- the bake: the Library's picture is the reference with a mop drawn in the hand band (and, for the bad one, a new head)
 spec_ok = {'id': 'start-deedee-wet-floor-hazard', 'status': 'approved', 'startpic': {'who': 'deedee', 'slug': 'wet-floor-hazard', 'move': 'move:wet_floor_hazard', 'bg': 'grey'}, 'versions': [{'file': 'art/raw/characters/start-deedee-wet-floor-hazard-v1.png'}]}
@@ -95,9 +94,7 @@ for bad, why in ((dict(spec_ok, id='start-tom-other'), 'an id that does not matc
     try: AB.bake_start(bad, 'art/raw/characters/start-deedee-wet-floor-hazard-v1.png'); check('refused ' + why, False)
     except SystemExit: check('refused ' + why, True)
 
-# ---- the lock files are untouched
-for f in ('art-factory/PIPELINE_LOCK.json', 'scripts/qa_gate_v2.py', 'scripts/verify_lock.py', 'scripts/benchmark_run.py'):
-    r = subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', f], cwd=ROOT); check('%s is as git has it' % f, r.returncode == 0)
-r = subprocess.run([sys.executable, 'scripts/verify_lock.py'], cwd=ROOT, capture_output=True, text=True); check('scripts/verify_lock.py passes', r.returncode == 0, (r.stdout + r.stderr)[-300:])
+# ---- the lock is untouched (herolock.py is the one copy; git's copy is the reference once it is committed)
+r = subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', 'tools/movebench/herolock.py'], cwd=ROOT); check('tools/movebench/herolock.py is as git has it', r.returncode == 0)
 shutil.rmtree(T, ignore_errors=True)
 print('FAILS:', fails); sys.exit(1 if fails else 0)

@@ -10,7 +10,7 @@ def check(n, ok, d=''):
 r = subprocess.run([sys.executable, '-I', os.path.join(R, 'tools/guidegen/manifest_crosswalk.py'), '--check'], capture_output=True, text=True)
 check('data/guide-manifest.json is current', r.returncode == 0, r.stdout)
 d = json.load(open(os.path.join(R, 'data/guide-manifest.json'), encoding='utf-8'))
-want = sum(len(json.load(open(os.path.join(R, 'art-factory/aot-stage2-pass%d-manifest-24fps.json' % i)))['moves']) for i in (1, 2, 3))
+want = sum(len(json.load(open(os.path.join(R, 'data/stage2/manifest-pass%d-24fps.json' % i)))['moves']) for i in (1, 2, 3))
 check('every manifest move is in the file', len(d['moves']) == want, (len(d['moves']), want))
 check('only the two team moves with no game skill are unmatched', sorted(d['unmatched']) == ['univ-double-team: Double Team', 'univ-full-ruckus: Full Family Ruckus'], d['unmatched'])
 check('every game family move has a manifest entry', d['gameMovesWithNoManifestEntry'] == [], d['gameMovesWithNoManifestEntry'])

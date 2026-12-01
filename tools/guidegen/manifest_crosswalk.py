@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """manifest_crosswalk.py (card c-rosestage, 2026-11-26): ties every move of the three Stage 2A manifests to its game move, and every effect the
 moves name to an asset of the Stage 2C VFX library, then writes data/guide-manifest.json for the Battle Guide's Manifest panel.
-Inputs: art-factory/aot-stage2-pass{1,2,3}-manifest-24fps.json, art-factory/aot-stage2c-vfx-library-v11.json, the game's data/b3-*.js (through
+Inputs: data/stage2/manifest-pass{1,2,3}-24fps.json, data/stage2/vfx-library-v11.json, the game's data/b3-*.js (through
 tools/guidegen/build_map.js), the stage sections of the move specs (data/move-specs.js). Nothing here spends money. The manifests' stylePrefix and negativePrompt (a green screen and
 "gouache") are NOT copied: the pipeline lock bans them (CLAUDE.md), only the motion text and the engine spec are used.
 Run: python3 -I tools/guidegen/manifest_crosswalk.py [--check]"""
@@ -34,14 +34,14 @@ js = "const B=require(%r);const G=B.loadGame();process.stdout.write(JSON.stringi
 G = json.loads(subprocess.run(['node', '-e', js], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
 skills = {k: s for k, s in G['S'].items() if (s.get('vibe') and (G['V'].get(s['vibe']) or {}).get('owner')) or s.get('common')}   # the three team moves (Pick-Me-Up, Double Team, Full Family Ruckus) are common skills
 by_name = {norm(s['name']): k for k, s in skills.items()}
-lib = {a['id']: a for a in J('art-factory/aot-stage2c-vfx-library-v11.json')['assets']}
+lib = {a['id']: a for a in J('data/stage2/vfx-library-v11.json')['assets']}
 used_by = {}
 for a in lib.values():
     for m in a['usedBy']: used_by.setdefault(m, []).append(a['id'])
 # movebench4: the contact moment, hit stop, shake and effect settings of a move are in its spec (data/moves/<slug>.json, engine/b3-spec.js), not in this file.
 moves, unmatched = [], []
 for p in ('pass1', 'pass2', 'pass3'):
-    for m in J('art-factory/aot-stage2-%s-manifest-24fps.json' % p)['moves']:
+    for m in J('data/stage2/manifest-%s-24fps.json' % p)['moves']:
         gid = RENAMED.get(m['id']) or by_name.get(norm(m['name']))
         e = m['engineSpec']; w = m['wanClip']
         motion = w['positivePrompt'].split(']', 1)[1].strip() if ']' in w['positivePrompt'] else w['positivePrompt']

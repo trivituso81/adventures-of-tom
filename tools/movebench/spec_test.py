@@ -173,10 +173,10 @@ for sec in ('when','on','sound'):
 if '\u2014' in open(os.path.join(ROOT,'data','movebench-fx.json'),encoding='utf8').read(): fail('data/movebench-fx.json holds an em dash')
 if set(FXJ['fx'])!=set(C['fx'])-set(schema.EXTRA_FX): fail('movebench-fx.json and the library name different effects')
 notes.append('movebench7: %d effects, %d settings with a control kind and words'%(nfx,nset))
-# movebench13: ONE held prop (Pipeline Lock, WO-01H). A start picture holds one thing; everything else a move needs is worn. Every move the factory packets give more than one
+# movebench13: ONE held prop (CLAUDE.md, One held prop, WO-01H). A start picture holds one thing; everything else a move needs is worn. Every move the held-prop packets (data/stage2/move-packets-pass1.json) give more than one
 # held prop has a start section with one held thing and the rest worn; no start section anywhere holds a list or more than 3 worn things; and a bad one is refused.
 import re as _re
-_pk=json.load(open(os.path.join(ROOT,'art-factory','move-packets-pass1.json'),encoding='utf8'))
+_pk=json.load(open(os.path.join(ROOT,'data','stage2','move-packets-pass1.json'),encoding='utf8'))
 _pk=_pk if isinstance(_pk,list) else (_pk.get('moves') or list(_pk.values()))
 _two=0
 for m in _pk:
@@ -201,6 +201,21 @@ _bad['live']['start']={'picture':'own','held':['mop','sign']}
 if not schema.validate(_bad,C)[0]: fail('a start section that holds a list was not refused')
 _bad['live']['start']={'picture':'own','held':'mop','worn':[{'what':'a','where':'b'}]*4}
 if not schema.validate(_bad,C)[0]: fail('a start section that wears 4 things was not refused')
+# partsflow1: the plan fields of an assembly (claude/parts-flow-plan.md section 4). Good ones pass; each bad one is refused.
+_pa=json.loads(json.dumps(next(d for d in docs.values() if (d.get('live') or {}).get('assembly')))); _A=_pa['live']['assembly']
+def _plan_probe(name,edit,refuse):
+    d=json.loads(json.dumps(_pa)); edit(d['live']['assembly']); E,_W=schema.validate(d,C)
+    if bool(E)!=refuse: fail('partsflow1 %s: %s'%(name,'was not refused' if refuse else 'was refused: '+str(E[:2])))
+_pics=[{'id':'hero','who':'rose','hand':'none','file':'art/clips/start/rose-hero.png'},{'id':'pop','who':'rose','holds':'a lollipop','hand':'near','other_hand':'stays open and empty'}]
+def _good(a): a['pictures']=_pics; a['plan']={'approved':'2026-12-01T10:00:00Z','by':'tom'}; a['parts'][0].update({'action':'Pull the lollipop out of her pocket with the near hand','first':'hero','last':'pop','make':{'seconds':3,'model':'wan'}}); a['parts'][-1].update({'reuse':a['parts'][0]['id'],'edited':'2026-12-01T10:05:00Z'})
+_plan_probe('a plan with pictures, an approval, actions, first and last, make, reuse and edited',_good,False)
+_plan_probe('an approval that is not by tom',lambda a:(_good(a),a['plan'].update({'by':'claude'})),True)
+_plan_probe('a plan field nobody knows',lambda a:(_good(a),a['plan'].update({'x':1})),True)
+_plan_probe('a picture hand named left',lambda a:(_good(a),a['pictures'][1].update({'hand':'left'})),True)
+_plan_probe('a part that starts on a picture that is not listed',lambda a:(_good(a),a['parts'][0].update({'first':'nope'})),True)
+_plan_probe('reuse of a part that is not earlier',lambda a:(_good(a),a['parts'][0].update({'reuse':a['parts'][-1]['id']})),True)
+_plan_probe('make seconds above 5',lambda a:(_good(a),a['parts'][0].update({'make':{'seconds':9}})),True)
+_plan_probe('an action of two letters',lambda a:(_good(a),a['parts'][0].update({'action':'Go'})),True)
 notes.append('movebench13: %d start sections, %d moves of the packets with two or more props'%(_nstart,_two))
 if warns:
     notes.append('named and not there yet (%d): %s'%(len(warns),'; '.join(sorted(set(w.split(': ',1)[1] for w in warns))[:6])))

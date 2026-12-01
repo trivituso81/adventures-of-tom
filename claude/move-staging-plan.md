@@ -20,20 +20,20 @@ Not the fix: rewording those prompts. A better sentence still makes a person on 
 |---|---|---|---|
 | **Body** | A Wan video of the person acting only: the gesture, the face, the timing of the joke | wan-gen (Wan 3.0, start picture as first and last frame), baked by bake_clip.py as today | A small thing that stays in the hand may be in the video (a cartridge, a pass). Anything that leaves the hand is NOT in the video: the hand throws empty and the stage draws the thing. No glow, no effect, nothing beyond the person. Ends where it began |
 | **Stage** | What the engine draws across the battlefield, from one staging row of the move (`B3_STAGE[move id]`, data/b3-stage.js), timed to marks on the body clip | engine (new, card c-movestage-build) | Rigid props are separate pictures. Things that move by themselves are short object-only videos with no person in them. What the monster does is a reaction of the monster's own video picture (knocked back, squashed, covered, its hit clip). Screen shake, flash, dim, glow, words on screen |
-| **Set piece** | Capstones only. A full-screen moment of 6 to 8 seconds: the battlefield dims, the body clip plays, the stage takes the whole screen | engine, from the same row's `setpiece` | Built only from the same stage actions and assets; never one generated video of the whole scene (a person in an effects video breaks every check of the body layer) |
+| **Set piece** | Capstones only. A full-screen moment (partsflow1: at most 10 seconds): the battlefield dims, the body clip plays, the stage takes the whole screen | engine, from the same row's `setpiece` | Built only from the same stage actions and assets; never one generated video of the whole scene (a person in an effects video breaks every check of the body layer) |
 
 Monster reactions never use a painted pose: the engine moves, squashes or tints the picture the monster's own video is showing at that moment (its idle or hit clip), the way the lunge and shake of b3-play.js already do (CLAUDE.md "No painted poses in battle").
 
 Why the stage lives in its own file, not in the kit row: battle animation is out of scope for the battle system (CLAUDE.md, Tom 2026-11-19). The kit files keep the rules; data/b3-stage.js keeps what the player sees, like data/b3-clips.js does for body clips. Nothing in the rules reads it.
 
-## 3. The ladder (the rule for every Vibe)
+## 3. The ladder (the rule for every Vibe; lengths replaced by claude/parts-flow-plan.md section 5, Tom 2026-12-01: Basic 4 s, first skill 5 s, second skill 7 s, Capstone 10 s, the most a move may run, a limit and not a target)
 
 | Rank | Slot | What it adds | Time budget at 1x (Tom 10:09) |
 |---|---|---|---|
-| Rank 1 | Basic | A quick gag in the body. Accents only: words on screen, a sound, a tiny shake. No prop on the field | about 2 to 3 s |
-| Rank 1 | Skill 1 | The body plus ONE stage element (one prop or one object video doing one thing) | about 3 to 4 s |
-| Rank 2 | Skill 2 | A bigger stage element, or one that lasts on the field while its status lasts and answers when the status goes off | about 4 to 5 s |
-| Rank 4 | Capstone | The set piece: the whole screen, the most stunning thing that Vibe does | 6 to 8 s |
+| Rank 1 | Basic | A quick gag in the body. Accents only: words on screen, a sound, a tiny shake. No prop on the field | at most 4 s |
+| Rank 1 | Skill 1 | The body plus ONE stage element (one prop or one object video doing one thing) | at most 5 s |
+| Rank 2 | Skill 2 | A bigger stage element, or one that lasts on the field while its status lasts and answers when the status goes off | at most 7 s |
+| Rank 4 | Capstone | The set piece: the whole screen, the most stunning thing that Vibe does | at most 10 s |
 
 Each step must be visibly bigger than the one before; the Lab review (card c-movestage-build) plays the four of a Vibe in a row so this is judged by eye. The battle speed button (2x) still halves every time for the player. `budget` in each row is the target; the engine does not cut a move that runs over, the Lab shows its real length beside the budget.
 
@@ -97,7 +97,7 @@ Prompts for assets follow the image and video prompt rule (clean, each thing onc
 | 5 | Phone memory: object videos count as clip pictures (b3_test s8 limit: 16 held at once). A Capstone may hold several | Konami Code set piece: count in b3_test s8 |
 | 6 | Dimming and restoring the backdrop, and drawing the stage over and under the right units | Tarmac Porsche Transfer in the Lab |
 | 7 | Rigid props at small size keep clean edges after the magenta key | Carry-on, controller |
-| 8 | A body clip is at most 5 s of source; a set piece is 6 to 8 s. The stage fills the rest | Both Capstones |
+| 8 | A body clip is at most 5 s of source; a set piece may run up to 10 s (partsflow1). The stage fills the rest | Both Capstones |
 
 ## 6. The Battle Guide (built in movestage1)
 

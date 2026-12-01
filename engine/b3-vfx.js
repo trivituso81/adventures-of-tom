@@ -26,7 +26,7 @@ const P1_VFX={   // (g,x,y,u,z,p): z scales the effect so it reads on a phone; p
     for(let k=0;k<8;k++){ const a=k*Math.PI/4,r0=(10+u*14)*z,r1=(24+u*40)*z; g.beginPath(); g.moveTo(x+Math.cos(a)*r0,y+Math.sin(a)*r0); g.lineTo(x+Math.cos(a)*r1,y+Math.sin(a)*r1); g.stroke(); } g.restore(); },
   vfx_red_stud_led_ping:(g,x,y,u,z)=>{ g.save(); g.globalAlpha=1-u; g.fillStyle='#ff3030'; g.beginPath(); g.arc(x,y,(5+u*4)*z,0,7); g.fill(); g.strokeStyle='#ff3030'; g.lineWidth=3*z; g.beginPath(); g.arc(x,y,(8+u*30)*z,0,7); g.stroke(); g.restore(); }
 };
-// P1_VFX_LAYER: where in a fight's draw order an effect belongs, the library's own `layer` (art-factory/aot-stage2c-vfx-library-v11.json; tools/movebench/timing_test.py checks the two agree):
+// P1_VFX_LAYER: where in a fight's draw order an effect belongs, the library's own `layer` (data/stage2/vfx-library-v11.json; tools/movebench/timing_test.py checks the two agree):
 // ground_decal and behind_units draw under the units, unit_overlay over them, foreground_sweep over the whole field and screen_lighting last, under the numbers. An id with no layer is a unit_overlay.
 const P1_LAYERS=['ground_decal','behind_units','unit_overlay','foreground_sweep','screen_lighting'];
 P1_VFX_LAYER.vfx_red_stud_led_ping='unit_overlay';

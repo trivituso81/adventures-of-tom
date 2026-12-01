@@ -17,6 +17,7 @@ a local bare git remote plays GitHub. The run is the real script on a depth 1 cl
   B10 wanauto1: budget() counts one animation's videos since its auto_from (4 tries, $3.20) and every video of the day ($15)
   B11 wanauto1: an animation out of tries gets one Tom decide card instead of a Claude card
   B14 wanfeedback1: a run that crashes before writing its result still tells the card why
+  B21 partsflow1: a family move (guide-anims move:/answer: jobs) is made once per tap, never re-rolled; a stop makes one Tom card, no Claude card that starts a paid try
   B13 wanpurpose1: the motion check asks one question about the move's main action, not one strict question per sentence
   B12 wanstuck1: Tom's "Give it 4 more tries" answer resets that job's count; the card names the run's card
   B16 fix-pairmove1-gen-2: after "Give it 4 more tries", a rev stopped before the answer goes to a Claude stop card instead of "already"
@@ -507,6 +508,17 @@ if all(os.path.exists('%s/%s.mp4' % (rv, v)) for v in ('rose-giddyup-r4', 'deede
     ok('rose-giddyup-r4: FAILS edge' in o and not re.search(r'rose-giddyup-r4: FAILS .*feet', o), 'B8 Rose Giddyup r4 fails the edge check and only that (plan 4.10)', o[:600])
     ok(re.search(r'deedee-wetfloor-r4: FAILS edge\n', o) and re.search(r'feet +ok .*9\.5 percent', o), 'B8 Deedee Wet Floor r4: the mop sits 9.5 percent below her feet, inside the job\'s feet limit of 10 percent (wanch5, Tom\'s Yes on t-wanch4-wetfloor), so it fails the edge check only (plan 4.10, 4.13)', o[600:1500])
 else: print('SKIP B8: the stored r4 videos are not in /tmp/wb')
+
+# ------------------------------------------------------------------ B21 partsflow1: a family move is made once per tap, never re-rolled, and no Claude card starts a try
+fam = wanbulk.family_jobs(ROOT)
+ok('rose-giddyup' in fam and 'deedee-wetfloor' in fam and 'tom-idle' not in fam and 'rose-idle' not in fam and 'skeeter-bite' not in fam,
+   'B21 family_jobs holds the jobs of the family moves (animations move: and answer:, and their parts) and no standard pose or monster', sorted(fam)[:6])
+ok(wanbulk.is_family_move('rose-giddyup', {}, ROOT) and not wanbulk.is_family_move('tom-idle', {}, ROOT) and not wanbulk.is_family_move('t-feet', {}, ROOT),
+   'B21 is_family_move: Rose Giddyup yes, a standard pose and a test job no')
+fc = wanbulk.family_stop_card({'what': 'rose-giddyup', 'rev': 11, 'why': 'failed: edge', 'evidence': ['edge: touches the left edge']}, '2026-12-01', 'r1', 'c-card')
+ok(fc['lane'] == 'tom' and fc['ask'] == 'decide' and fc['fyi'] and fc['id'] == 't-wanpause-rose-giddyup-r11' and not fc.get('auto') and not fc.get('start') and len(fc['choices']) == 2
+   and fc['choices'][0].endswith('(Recommended)') and len(fc['leads']) == 2 and '\u2014' not in json.dumps(fc) and fc['wan_card'] == 'c-card',
+   'B21 a stopped family move gets one Tom decide card and no Claude card with auto or start', fc)
 
 srv.shutdown(); xai.terminate(); shutil.rmtree(tmp, ignore_errors=True)
 print('ALL PASS' if not fails else '%d FAILED: %s' % (len(fails), ', '.join(fails)))

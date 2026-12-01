@@ -4,7 +4,7 @@
 # ctx() builds the lists a file is checked against: the 37 library effects and their params, the sounds of engine/audio.js, the baked clips, the animations of the Guide.
 import json, os, re
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-LIB=os.path.join(ROOT,'art-factory','aot-stage2c-vfx-library-v11.json')
+LIB=os.path.join(ROOT,'data','stage2','vfx-library-v11.json')
 EXTRA_FX=['vfx_red_stud_led_ping']
 MOTIONS=['strike','cast','throw','give']
 STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','cutin']   # movefile1: freeze (a hold on one hit) and cutin (the close-up banner)
@@ -193,7 +193,7 @@ def check_parts(parts,path,C,E,W):
         q='%s[%d]'%(path,i)
         if not isinstance(p,dict): E.append(q+': must be an object'); continue
         for k in p:
-            if k not in ('id','clip','until','marks','budget','at','plays','start','cut','reverse'): E.append('%s: unknown field %s'%(q,k))
+            if k not in ('id','clip','until','marks','budget','at','plays','start','cut','reverse','action','first','last','make','reuse','edited'): E.append('%s: unknown field %s'%(q,k))
         if not(isinstance(p.get('id'),str) and re.match(r'^[a-z0-9]+$',p['id'])): E.append(q+'.id: letters and numbers, no dots (a mark is named part.mark)')
         elif p['id'] in seen: E.append(q+'.id: used twice')
         else: seen.add(p['id'])
@@ -205,6 +205,18 @@ def check_parts(parts,path,C,E,W):
         else: E.append(q+'.budget: the seconds its stand-in lasts (0.3 to 4)')
         if p.get('at','home') not in ('home','target'): E.append(q+'.at: home or target')
         if 'reverse' in p and not isinstance(p['reverse'],bool): E.append(q+'.reverse: true or false (the clip played backward)')
+        # partsflow1 (claude/parts-flow-plan.md section 4): the plan's words for the part, the pictures it starts and ends on and what to ask the video model for
+        if 'action' in p and not(isinstance(p['action'],str) and 3<=len(p['action'])<=200): E.append(q+'.action: ONE action in plain words, 3 to 200 letters')
+        for k in ('first','last'):
+            if k in p and not(isinstance(p[k],str) and re.match(r'^[a-z0-9_]+$',p[k])): E.append('%s.%s: a picture id of assembly.pictures (letters, numbers, underscores)'%(q,k))
+        if 'reuse' in p and not(isinstance(p['reuse'],str) and p['reuse'] in seen and p['reuse']!=p.get('id')): E.append(q+'.reuse: the id of an EARLIER part whose video this part plays again')
+        if 'edited' in p and not(isinstance(p['edited'],str) and re.match(r'^\d{4}-\d\d-\d\dT',p['edited'])): E.append(q+'.edited: an ISO time (the part was changed after the plan was approved)')
+        if 'make' in p:
+            mk=p['make']
+            if not(isinstance(mk,dict) and set(mk)<= {'seconds','model'}): E.append(q+'.make: {seconds, model}')
+            else:
+                if 'seconds' in mk: _rng(mk['seconds'],1,5,q+'.make.seconds',E)
+                if 'model' in mk and mk['model'] not in ('wan','grok'): E.append(q+'.make.model: wan or grok')
         lastAt=p.get('at','home')
         if 'plays' in p and not(isint(p['plays']) and 1<=p['plays']<=4): E.append(q+'.plays: 1 to 4 (one video played that many times in a row)')
         if 'start' in p: _rng(p['start'],0,10,q+'.start',E)
@@ -219,7 +231,7 @@ def check_assembly(A,path,C,E,W):
     stage: steps, set piece and objects exactly as the move's own stage section. assembling: true plays stand-ins for the clips and pictures that are not made yet (Workbench and Battle Lab)."""
     if not isinstance(A,dict): E.append(path+': must be an object'); return
     for k in A:
-        if k not in ('assembling','budget','parts','timing','stage'): E.append('%s: unknown field %s'%(path,k))
+        if k not in ('assembling','budget','parts','timing','stage','plan','pictures'): E.append('%s: unknown field %s'%(path,k))
     if 'assembling' in A and not isinstance(A['assembling'],bool): E.append(path+'.assembling: true or false')
     if 'budget' in A: _rng(A['budget'],1,12,path+'.budget',E)
     if 'parts' not in A: E.append(path+'.parts: the clips of the move, in the order they play'); 
@@ -238,6 +250,46 @@ def check_assembly(A,path,C,E,W):
                 h=t['hits']
                 if not(isinstance(h,list) and 1<=len(h)<=12 and all(at_ok(x) for x in h)): E.append(p+'.hits: 1 to 12 moments, one per hit: seconds, a name like whack.hit#2, {step, plus} or {mark, plus}')
     if A.get('stage') is not None: check_stage(A['stage'],path+'.stage',C,E,W)
+    if 'plan' in A: check_plan(A['plan'],path+'.plan',E)
+    if 'pictures' in A: check_pictures(A['pictures'],path+'.pictures',E)
+    ids={x.get('id') for x in (A.get('pictures') or []) if isinstance(x,dict)}|{'hero'}
+    for i,p in enumerate(A.get('parts') or []):
+        if isinstance(p,dict):
+            for k in ('first','last'):
+                if isinstance(p.get(k),str) and p[k] not in ids and 'pictures' in A: E.append('%s.parts[%d].%s: %s is not in assembly.pictures'%(path,i,k,p[k]))
+def check_plan(P,path,E):
+    """partsflow1: the plan step. approved is the time Tom approved the plan (ISO) or null; by is tom. An edit to a part after approval clears it (the page does that)."""
+    if not isinstance(P,dict): E.append(path+': must be an object'); return
+    for k in P:
+        if k not in ('approved','by','note','drafted','engine'): E.append('%s: unknown field %s'%(path,k))
+    ap=P.get('approved')
+    if ap is not None and not(isinstance(ap,str) and re.match(r'^\d{4}-\d\d-\d\dT',ap)): E.append(path+'.approved: an ISO time or null')
+    if 'by' in P and P['by']!='tom': E.append(path+'.by: tom')
+    if ap and P.get('by')!='tom': E.append(path+'.by: an approved plan says by tom')
+    for k in ('note','drafted'):
+        if k in P and not isinstance(P[k],str): E.append('%s.%s: a text'%(path,k))
+    if 'engine' in P and not(isinstance(P['engine'],list) and len(P['engine'])<=6 and all(isinstance(x,str) and len(x)<=160 for x in P['engine'])): E.append(path+'.engine: up to 6 lines of what the game draws by itself')
+def check_pictures(L,path,E):
+    """partsflow1: the pictures a move needs. A picture belongs to the character (file art/clips/start/<who>-<id>.png); `hero` is the standard start picture and always exists."""
+    if not isinstance(L,list) or len(L)>8: E.append(path+': a list of up to 8 pictures'); return
+    seen=set()
+    for i,x in enumerate(L):
+        q='%s[%d]'%(path,i)
+        if not isinstance(x,dict): E.append(q+': must be an object'); continue
+        for k in x:
+            if k not in ('id','who','holds','hand','other_hand','file'): E.append('%s: unknown field %s'%(q,k))
+        if not(isinstance(x.get('id'),str) and re.match(r'^[a-z0-9_]+$',x['id'])): E.append(q+'.id: letters, numbers and underscores'); continue
+        if x['id'] in seen: E.append(q+'.id: used twice')
+        seen.add(x['id'])
+        if not(isinstance(x.get('who'),str) and re.match(r'^[a-z0-9]+$',x['who'])): E.append(q+'.who: a character id')
+        h=x.get('holds')
+        if h is not None and not(isinstance(h,str) and len(h)<=60): E.append(q+'.holds: ONE held thing, at most 60 letters (CLAUDE.md, One held prop)')
+        if x.get('hand','none') not in ('near','far','none'): E.append(q+'.hand: near, far or none (never left or right; the family faces left, CLAUDE.md Clip pictures rule 4)')
+        if h and x.get('hand','none')=='none': E.append(q+'.hand: a held thing needs near or far')
+        if x.get('hand','none')!='none' and 'other_hand' not in x: E.append(q+'.other_hand: say what the other hand does (rule 4)')
+        if 'other_hand' in x and not(isinstance(x['other_hand'],str) and len(x['other_hand'])<=80): E.append(q+'.other_hand: a text of at most 80 letters')
+        f=x.get('file')
+        if f is not None and not(isinstance(f,str) and f=='art/clips/start/%s-%s.png'%(x.get('who'),x['id'])): E.append(q+'.file: art/clips/start/<who>-<id>.png')
 def check_section_set(S,path,C,E,W):
     if not isinstance(S,dict): E.append(path+': must be an object or null'); return
     for k in S:
@@ -249,7 +301,7 @@ def check_section_set(S,path,C,E,W):
         else:
             if s.get('picture','standard') not in ('standard','own'): E.append(p+'.picture: standard or own')
             h=s.get('held')
-            if h is not None and not (isinstance(h,str) and len(h)<=60): E.append(p+'.held: ONE thing, a text of at most 60 letters, never a list (Pipeline Lock, One held prop)')
+            if h is not None and not (isinstance(h,str) and len(h)<=60): E.append(p+'.held: ONE thing, a text of at most 60 letters, never a list (CLAUDE.md, One held prop)')
             w=s.get('worn',[])
             if not isinstance(w,list) or len(w)>3 or any(not(isinstance(x,dict) and isinstance(x.get('what'),str) and isinstance(x.get('where'),str)) for x in w): E.append(p+'.worn: up to 3 of {what, where}')
             if 'entry' in s and not isinstance(s['entry'],str): E.append(p+'.entry: an Art Library entry id')

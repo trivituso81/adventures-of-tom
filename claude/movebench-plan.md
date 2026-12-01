@@ -55,7 +55,7 @@ Derived from the files named in each row. "Tom" in the last column means he can 
 | The prompt of the video | Wan job prompt files `tools/art-library/prompts/wan-*.txt` named in `tools/art-library/wangen-jobs.json`; monster entries in `tools/art-library/clip-prompts.js`; drafts in `data/guide-prompts.json`; his own edit in this browser (`aot-guide-work`) | Sessions; Tom | Yes: Edit this prompt, Update the prompt from a note |
 | The model, length, size and seed of a try | `routes` in `data/guide-anims.json`: Wan 3.0, 5 s, 720p, seed 81, $0.50 (family); xAI Grok lite, 3 s, 480p, $0.07 (monsters) | `tools/guidegen/build_map.js` | No (fixed, and stays fixed) |
 | The start picture of a person | `art/clips/start/<who>-hero.png`, rows in `queue.json` on branch `guideq` | Tom (Make the start picture, Upload my own) | Yes, one per person |
-| A start picture made for one move, what is held, what is worn | `art-factory/start-frame-queue-pass1.json` (27 moves flagged, 22 prop kits), `held_props`, `expected_prop`, `prop_kit_id` in `art-factory/move-packets-pass1.json` | Factory sessions | **No** (7 two-held-prop decisions wait on card `t-guidecross-decide`) |
+| A start picture made for one move, what is held, what is worn | `art-factory/start-frame-queue-pass1.json` (27 moves flagged, 22 prop kits), `held_props`, `expected_prop`, `prop_kit_id` in `data/stage2/move-packets-pass1.json` | Factory sessions | **No** (7 two-held-prop decisions wait on card `t-guidecross-decide`) |
 | Room around the figure in the video (`pad`, `shift`), feet in the air (`airborne`), ends in a held pose (`returns:false`) | The job's row in `wangen-jobs.json` | Sessions | No |
 | How the video is cut into the clip: first and last picture, every n-th picture, playback speed, the hit picture, pace changes | `tools/guidegen/recipe.json` (8 recipes by kind), per job `bake` in `wangen-jobs.json`, written into `data/clips/<id>.js` (`ms`, `impact`, `first`, `last`, `rise`, `lower`, `wrap`) by `tools/clip-bake/bake_clip.py` | The bake | No |
 | Size of the figure on the field | `figRows` (`tools/guidegen/figrows.json`), `BATTLE_SPRITES[id].scale`; monsters: `B3_FOE_LOOK`, `B3_BOSS_SIZE=2.5` | Code and bake | No |
@@ -73,7 +73,7 @@ Derived from the files named in each row. "Tom" in the last column means he can 
 | Running to the monster and back | A move's own clip aimed at a monster: 0.55 s out, 0.5 s back (`b3PlayMove`). A staged move stays home. Review: `approach` in pass1-meta, `P1_SLIDE_MS=350` | Code | No |
 | Time between the hits of a many-hit move | 0.35 s (`b3PlayMove`, `b3gPlay`) | Code | No |
 | When an answer (a ward, a counter) plays after the hit | 0.3, 0.34 and 0.5 s times `B3_TEMPO` (`react` in `b3PlayMove`) | Code | No |
-| How long a move should take | `budget` in the `B3_STAGE` row (the ladder: Basic 2 to 3 s, Skill 1 3 to 4, Skill 2 4 to 5, Capstone 6 to 8); the Move Lab shows the real length beside it | Session | No |
+| How long a move should take | `budget` in the `B3_STAGE` row (the designed length; the limit by slot is Basic 4 s, Skill 1 5, Skill 2 7, Capstone 10, partsflow1); the Move Lab shows the real length beside it | Session | No |
 | Named moments of the body clip | `body.marks` in the row (`{pic:n}` or `{f:share}`) | Session | No |
 | The manifest's three beats and its path (`beatsSec`, `translationPath`: 13 kinds, 77 moves stay in place, 31 approach) | The three manifests | Manifest | Read only (Manifest panel) |
 
@@ -179,7 +179,7 @@ There is no playback speed field. The lock allows native speed only; slow motion
 | `approach` | word | `auto`, `stay`, `run` | `auto` (today's rule) | How he gets there: Stays in place, Runs to the monster |
 | `approachSec`, `returnSec` | number | 0.2 to 1.2 | 0.55, 0.5 | under "Runs to the monster": Quick, Normal, Slow |
 | `gap` | number | 0.15 to 0.8 s | 0.35 | Time between hits (many-hit moves only) |
-| `budget` | number | seconds | from the ladder by tier | derived, shown as "target" |
+| `budget` | number | seconds | from the ladder by tier | designed length; the page shows the slot's limit, partsflow1 |
 
 **`stage`** (family moves; monster attacks and Ruckus from phases 14 and 15). Who sets: Tom. The shape is today's `B3_STAGE` row, unchanged, so migration is a copy:
 
@@ -194,7 +194,7 @@ There is no playback speed field. The lock allows native speed only; slow motion
 
 | Field | Type | Range | Default |
 |---|---|---|---|
-| `fx` | effect id | the 37 ids of `art-factory/aot-stage2c-vfx-library-v11.json`, or `vfx_red_stud_led_ping` | required |
+| `fx` | effect id | the 37 ids of `data/stage2/vfx-library-v11.json`, or `vfx_red_stud_led_ping` | required |
 | `at` | `"contact"`, `{plus: seconds}`, `{mark}`, `{sec}` | plus -2 to 6 | `contact` |
 | `on` | word | `auto`, `target`, `each_target`, `self`, `each_ally`, `field` | `auto` (today's tables `B3V_EACH`, `B3V_ALLY`, `P1_VFX_SELF`, kept as each effect's default) |
 | `params` | object | the names and ranges the library entry's `params` lists | the drawer's defaults |

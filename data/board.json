@@ -12153,16 +12153,16 @@
   {
    "id": "t-candycrusher-anims",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "title": "Make Rose's four Candy Crusher videos",
-   "next": "Open ADMIN > BATTLE GUIDE > Family > Rose and make these videos, one at a time: Three Nerds, One For You and One For Me. (Just One Lick and Don't Tell Mom are made as parts by card t-movefile1-make.) On each one tap Make this video ($0.50 each, Kling for One For You, One For Me), watch it, then tap Use this one. The new prompts are already in each one. Until you use a take, the old video keeps playing. When these are in, this card starts c-candycrusher-stage (the treat effects).",
+   "next": "Retired: replaced by the Build tab: the plans for Rose's Candy Crusher moves (Pelt ’Em With Nerds, Candy Share & Smack) are drafted there (card t-partsflow1-read) and the videos are made part by part in phases 2 and 3.",
    "blocks": [
     "c-candycrusher-stage"
    ],
    "created": "2026-11-30",
-   "changed": "2026-11-30",
+   "changed": "2026-12-01",
    "chat": {
     "url": "",
     "opening": "\"Read CLAUDE.md and card c-candycrusher in data/board.json\""
@@ -12175,22 +12175,27 @@
     {
      "d": "2026-11-30",
      "t": "c-movefile1: Just One Lick and Don't Tell Mom are now assembled moves made by card t-movefile1-make; they are no longer made here."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Retired by partsflow1: replaced by the Build tab: the plans for Rose's Candy Crusher moves (Pelt ’Em With Nerds, Candy Share & Smack) are drafted there (card t-partsflow1-read) and the videos are made part by part in phases 2 and 3."
     }
-   ]
+   ],
+   "done": "2026-12-01"
   },
   {
    "id": "c-candycrusher-stage",
    "lane": "claude",
    "col": "wait",
-   "waiting_on": "tom",
+   "waiting_on": "claude",
    "theme": "Battle Animations",
    "tag": "candystage",
    "title": "Candy Crusher: treat effects on Rose's four new videos",
-   "next": "Waits on Tom's four videos (card t-candycrusher-anims). Then replaces the old moves' stage pieces (cushions, lava pool, flying Lambies, comet) with treat effects and sets the marks on the new videos.",
+   "next": "Waits on the card Parts flow 3 (c-partsflow3): when Rose's Candy Crusher videos are made part by part in the Build tab, this replaces the old moves' stage pieces (cushions, lava pool, flying Lambies, comet) with treat effects and sets the marks on the new videos.",
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-11-30",
-   "changed": "2026-11-30",
+   "changed": "2026-12-01",
    "prompt": {
     "what": "Replaces the stage pieces left from Rose's old Sugar Rush moves (cushion drops and lava pool, flying Lambies, the comet) with Candy Crusher treat effects on the four videos you made, and sets each move's marks on its new video.",
     "before": [
@@ -12204,6 +12209,10 @@
     {
      "d": "2026-11-30",
      "t": "Added by candycrusher: the stage pieces of the old moves were kept so the old videos still play right until Tom makes the new ones."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Rewired by partsflow1: it no longer waits on the retired card t-candycrusher-anims; it waits on c-partsflow3."
     }
    ]
   },
@@ -13292,12 +13301,12 @@
   {
    "id": "t-movefile1-make",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "fyi": true,
    "title": "Make 3 clips and 2 pictures for Ice Cream Fling (paused)",
-   "next": "Open ADMIN > BOARD, open this card and tap Generate all 8 (5 clips and 3 pictures, about $2), then Tap again to confirm. About 5 to 15 minutes later the card says they were made and put in the game; Claude checks each clip and picture itself and tries a miss once more. Until all 8 are in, the real game plays the old Just One Lick and Don't Tell Mom videos. To see a prompt first: ADMIN > BATTLE GUIDE > Family > Rose > Just One Lick (or Don't Tell Mom) > Parts of this move.",
+   "next": "Retired: the old way of making a move (one pipeline job per clip, automatic re-rolls) is replaced by the Build tab of the Move Workbench (claude/parts-flow-plan.md). Don't Tell Mom is remade part by part in the Build tab.",
    "wan": {
     "jobs": [
      "rose-dtm-bite",
@@ -13338,6 +13347,10 @@
     {
      "d": "2026-12-01",
      "t": "Tom (00:27): made the Just One Lick lick and whack clips himself on fal; they are installed (build ownclips1), so their two jobs and stop cards are retired. wan-gen is paused (Tom 23:58) and stays paused until Tom says."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Retired by partsflow1: the old way of making a move (one pipeline job per clip, automatic re-rolls) is replaced by the Build tab of the Move Workbench (claude/parts-flow-plan.md). Don't Tell Mom is remade part by part in the Build tab."
     }
    ],
    "wgen": {
@@ -13412,7 +13425,8 @@
       "stage-rose-dtmcutin": 1
      }
     }
-   }
+   },
+   "done": "2026-12-01"
   },
   {
    "id": "t-movefile1-play",
@@ -13444,11 +13458,11 @@
   {
    "id": "c-wanstop-rose-dtm-bite-r1",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "tag": "wanstop-rose-dtm-bite-r1",
    "title": "Fix the stopped video rose-dtm-bite",
-   "next": "The bulk run stopped rose-dtm-bite (failed twice: p1) after a re-roll. This card starts by itself: it changes one thing in the job and starts the next try. Nothing for Tom.",
+   "next": "Retired: the old way of making a move (one pipeline job per clip, automatic re-rolls) is replaced by the Build tab of the Move Workbench (claude/parts-flow-plan.md). Don't Tell Mom is remade part by part in the Build tab.",
    "blocks": [],
    "after": "nothing for Tom: end",
    "auto": true,
@@ -13475,6 +13489,10 @@
     {
      "d": "2026-12-01",
      "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Retired by partsflow1: the old way of making a move (one pipeline job per clip, automatic re-rolls) is replaced by the Build tab of the Move Workbench (claude/parts-flow-plan.md). Don't Tell Mom is remade part by part in the Build tab."
     }
    ],
    "prompt": {
@@ -13485,16 +13503,17 @@
     "model": "Claude Sonnet 5.5 (wanauto1: the automatic route; one change from measured evidence)",
     "effort": "medium (one video; the checks say what failed)",
     "text": "Read CLAUDE.md (section wanauto1) and claude/handoff-rules.md, then card c-wanstop-rose-dtm-bite-r1 in data/board.json, claude/video-battle-plan.md sections 4.4, 4.12 and 4.14 and the job rose-dtm-bite (rev 1) in tools/art-library/wangen-jobs.json. The wan-gen Action stopped this video after its own checks, a re-roll included: failed twice: p1. Evidence: p1: Reading the pictures in order, does the video show the main action of this description well enough to be used as this battle move in a game? (Ice cream stays visible; no bite, shiver, or return to. This animation has used 2 of its 4 tries ($0.60 of $3.20). Its files are on branch wangen: rose-dtm-bite-r1-result.json (every check with numbers and the look-check answers) and the videos rose-dtm-bite-r1.mp4, rose-dtm-bite-a2-r1.mp4. First look at the pictures yourself (ffmpeg contact sheet of each video) and say in one line what really happens. Then change ONE thing in the job by that cause (the prompt sentence that causes it, the pad, or the start picture), keeping everything else (CLAUDE.md, Fix a miss with the smallest change), raise rev by one and say in `why` what was kept and what changed. But first: if a video does the move's main action and reads as the move (Tom 2026-11-21: it does not have to be perfect in every single way, it has to complete the overall purpose and theme), accept it instead of trying again: bake and wire it with tools/art-library/wanbake.py (bake() and wire() with the job's own settings), add its job to the open Tom watch card (field wanwatch) or make one, write the CHANGES heading and push, and start no new try. Only the measured faults that break the game picture (cut off at the edge, background not flat, feet sliding, a different person) always need a new try. Never make a painted pose and never run wangen.py yourself. Start the next try in the same push: set `wgen` on card t-movefile1-make to {\"want\": true, \"at\": now, \"n\": 1, \"est\": 0.30, \"auto\": true}, keep the job in its `wan.jobs`, write the CHANGES heading `## wanstop-rose-dtm-bite-r1` and run bump_tags, and make the LAST commit of the push have exactly the subject `board: wan generate t-movefile1-make` (that starts the wan-gen Action). Your first push is the commit board: start c-wanstop-rose-dtm-bite-r1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-01"
   },
   {
    "id": "c-wanstop-rose-dtm-fling-r1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "tag": "wanstop-rose-dtm-fling-r1",
    "title": "Fix the stopped video rose-dtm-fling",
-   "next": "Waiting on Tom's decision (card t-wanpause-rose-dtm-fling): accept the fling video as it is, try once more, or leave it. His 11-30 23:58 pause still holds, so no try was started.",
+   "next": "Retired: the old way of making a move (one pipeline job per clip, automatic re-rolls) is replaced by the Build tab of the Move Workbench (claude/parts-flow-plan.md). Don't Tell Mom is remade part by part in the Build tab.",
    "blocks": [],
    "after": "nothing for Tom: end",
    "auto": true,
@@ -13535,6 +13554,10 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Retired by partsflow1: the old way of making a move (one pipeline job per clip, automatic re-rolls) is replaced by the Build tab of the Move Workbench (claude/parts-flow-plan.md). Don't Tell Mom is remade part by part in the Build tab."
     }
    ],
    "prompt": {
@@ -13554,16 +13577,17 @@
     "url": "https://claude.ai/code/cse_01RXeukGHtHtWCd4FYwirr6t",
     "prev": "https://claude.ai/code/cse_01RXeukFzz3wE2bQHMTWneXE"
    },
-   "quiet": true
+   "quiet": true,
+   "done": "2026-12-01"
   },
   {
    "id": "c-wanstop-stage-rose-dtmcutin-r1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "tag": "wanstop-stage-rose-dtmcutin-r1",
    "title": "Fix the stopped video stage-rose-dtmcutin",
-   "next": "Waiting on Tom's decision (card t-wanpause-stage-rose-dtmcutin): try once more or leave it. His 11-30 23:58 pause still holds, so no try was started.",
+   "next": "Retired: the old way of making a move (one pipeline job per clip, automatic re-rolls) is replaced by the Build tab of the Move Workbench (claude/parts-flow-plan.md). Don't Tell Mom is remade part by part in the Build tab.",
    "blocks": [],
    "after": "nothing for Tom: end",
    "auto": true,
@@ -13608,6 +13632,10 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Retired by partsflow1: the old way of making a move (one pipeline job per clip, automatic re-rolls) is replaced by the Build tab of the Move Workbench (claude/parts-flow-plan.md). Don't Tell Mom is remade part by part in the Build tab."
     }
    ],
    "prompt": {
@@ -13627,7 +13655,8 @@
     "url": "https://claude.ai/code/cse_01RXeukFHukQQym2Xrg4Gjsh",
     "prev": "https://claude.ai/code/session_01RXeukExPjyUMdDn3Z5UB4B"
    },
-   "quiet": true
+   "quiet": true,
+   "done": "2026-12-01"
   },
   {
    "id": "b-wanbulk-tmovefile1make-46599821733",
@@ -13655,11 +13684,11 @@
   {
    "id": "t-wanpause-rose-dtm-fling",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "title": "Rose's Don't Tell Mom fling video: accept or retry",
-   "next": "Your pause of 11-30 23:58 (report only) still holds and wan-gen is disabled, so no try was started. Frames of both tries (branch wangen, rose-dtm-fling-r1.mp4 and rose-dtm-fling-a2-r1.mp4): Rose turns, winds up, flings her arm out empty, hops with both feet off the ground and settles back to her stand. The move is there. The feet check fails only because the move itself hops (3.4 to 4.4 percent above the start row, limit 1); the edge check fails in 3 frames (45 to 47) where the arm reaches the left edge. Tap one answer. This card blocks c-wanstop-rose-dtm-fling-r1.",
+   "next": "Retired: the old way of making a move (one pipeline job per clip, automatic re-rolls) is replaced by the Build tab of the Move Workbench (claude/parts-flow-plan.md). Don't Tell Mom is remade part by part in the Build tab.",
    "choices": [
     "Accept it as it is: bake and wire it (Recommended)",
     "Try once more with one prompt sentence keeping both feet planted",
@@ -13678,7 +13707,14 @@
    "chat": {
     "url": "https://claude.ai/code/cse_01RXeukGHtHtWCd4FYwirr6t",
     "opening": "rescue of c-wanstop-rose-dtm-fling-r1"
-   }
+   },
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Retired by partsflow1: the old way of making a move (one pipeline job per clip, automatic re-rolls) is replaced by the Build tab of the Move Workbench (claude/parts-flow-plan.md). Don't Tell Mom is remade part by part in the Build tab."
+    }
+   ]
   },
   {
    "id": "c-ownclips1",
@@ -13958,11 +13994,11 @@
   {
    "id": "t-wanpause-stage-rose-dtmcutin",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "title": "Rose's Don't Tell Mom cut-in picture: retry or leave it",
-   "next": "Your pause of 11-30 23:58 (report only) still holds and wan-gen is disabled, so no try was started. Both tries (branch wangen, stage-rose-dtmcutin-r1.png and stage-rose-dtmcutin-a2-r1.png) show a close-up of Rose's head and shoulders filling the picture, hair and ruffles cut by the edges (room to the edge 0.0 percent, needs 2; magenta background 85 to 87 percent, needs 97). It is not usable as a cut-out stage object. Tap one answer. This card blocks c-wanstop-stage-rose-dtmcutin-r1.",
+   "next": "Retired: the old way of making a move (one pipeline job per clip, automatic re-rolls) is replaced by the Build tab of the Move Workbench (claude/parts-flow-plan.md). Don't Tell Mom is remade part by part in the Build tab.",
    "choices": [
     "Try once more with one prompt sentence: whole figure smaller, clear magenta border (Recommended)",
     "Leave the cut-in without this picture for now"
@@ -13979,7 +14015,14 @@
    "chat": {
     "url": "https://claude.ai/code/cse_01RXeukFHukQQym2Xrg4Gjsh",
     "opening": "rescue of c-wanstop-stage-rose-dtmcutin-r1"
-   }
+   },
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Retired by partsflow1: the old way of making a move (one pipeline job per clip, automatic re-rolls) is replaced by the Build tab of the Move Workbench (claude/parts-flow-plan.md). Don't Tell Mom is remade part by part in the Build tab."
+    }
+   ]
   },
   {
    "id": "b-board-pizzaname",
@@ -14168,9 +14211,9 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Parts flow 1: new lengths, old pipeline out, the Plan step",
-   "next": "Ready to start. Sets the new length limits everywhere, purges the art factory pipeline, turns off automatic re-rolls for family moves, and builds the Build tab with its first step: the parts list Tom approves. Then for Tom: Tom reads two drafted plans (Three Nerds; One For You, One For Me) in the Build tab. Plan: claude/parts-flow-plan.md section 8.",
+   "next": "Built and tested: the new length limits everywhere, the art factory pipeline purged, family moves made one video per tap, and the Build tab with step 1 (the Plan) working, steps 2 to 4 shown as locked chips. Three plans are in it: Just One Lick (approved, from its file), Pelt ’Em With Nerds and Candy Share & Smack (drafted). Waits on Tom reading the two drafted plans (card t-partsflow1-read). Plan: claude/parts-flow-plan.md, Built note in section 10.",
    "blocks": [
-    "c-partsflow2"
+    "t-partsflow1-read"
    ],
    "created": "2026-12-01",
    "changed": "2026-12-01",
@@ -14203,8 +14246,13 @@
     {
      "d": "2026-12-01",
      "t": "Tom (09:04): the settings of his own run are the defaults, \"overrideable and configurable by the user in our admin interface\". Written as section 5a of the plan (board-partsdefaults)."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Built phase 1 (build partsflow1): see claude/parts-flow-plan.md section 10 and docs/CHANGES.md. No paid run was started."
     }
-   ]
+   ],
+   "after": "t-partsflow1-read"
   },
   {
    "id": "c-partsflow2",
@@ -14214,7 +14262,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Parts flow 2: the Pictures step",
-   "next": "Waits on the card Parts flow 1. Builds the defaults file and its Settings screen (plan section 5a), then step 2 of the Build tab: every picture a move needs, shared per character, made or uploaded one at a time with the price shown, resized for free. Then for Tom: Tom makes the pictures for one move from the tab. Plan: claude/parts-flow-plan.md section 8.",
+   "next": "Waits on Tom reading two drafted plans (card t-partsflow1-read). Builds step 2 of the Build tab: every picture a move needs, shared per character, made or uploaded one at a time with the price shown, resized for free. Then for Tom: Tom makes the pictures for one move from the tab. Plan: claude/parts-flow-plan.md section 8.",
    "blocks": [
     "c-partsflow3"
    ],
@@ -14247,7 +14295,7 @@
      "t": "The defaults file and the Settings screen (plan section 5a) are built here, not in phase 1: phase 1 started at 09:01, before section 5a was written at 10:00. Tom (10:16): \"but phase 1 is already in progress\"."
     }
    ],
-   "waiting_on": "claude"
+   "waiting_on": "tom"
   },
   {
    "id": "c-partsflow3",
@@ -14259,7 +14307,8 @@
    "title": "Parts flow 3: a video per part, with automatic checks",
    "next": "Waits on the card Parts flow 2. Builds step 3: one video per part from its first and last picture, and the free checks on every take (size, background, first and last picture, joins, length, phone memory). Then for Tom: Tom makes Three Nerds part by part and plays it in the Battle Lab. Plan: claude/parts-flow-plan.md section 8.",
    "blocks": [
-    "c-partsflow4"
+    "c-partsflow4",
+    "c-candycrusher-stage"
    ],
    "created": "2026-12-01",
    "changed": "2026-12-01",
@@ -14595,6 +14644,30 @@
    ],
    "after": "t-movefile1-play",
    "done": "2026-12-01"
+  },
+  {
+   "id": "t-partsflow1-read",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "play",
+   "title": "Read two drafted plans in the Build tab",
+   "next": "Press RELOAD in the Battle Guide (ADMIN > BATTLE GUIDE). Open Animations > Family > Rose > Pelt ’Em With Nerds, tap Build (the first tab) and read the four parts. You should see: take the box of Nerds out of her pocket, shake one candy into her mouth (plays 3 times), hop once (plays 3 times), put the box back (the take-out played backward), each with its length, and a bar that stays under the first skill limit of 5 s. Then open Candy Share & Smack and read its plan the same way. For each: change a line that is wrong, or tap Rewrite the plan with a note, then tap Approve plan and Save draft. All good if both read like the moves you want; Something is wrong if not (say what, in your words). Just One Lick shows as already approved. Nothing here costs money. When you are done, c-partsflow2 (the Pictures step) can start.",
+   "blocks": [
+    "c-partsflow2"
+   ],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "",
+    "opening": "added by c-partsflow1"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added by c-partsflow1: the one judgement of looks and feel the phase names (do the drafted plans read like the moves he wants)."
+    }
+   ]
   }
  ],
  "sessions": [

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tools/movebench/fxparams.py (movebench7): reads art-factory/aot-stage2c-vfx-library-v11.json and the defaults each drawer in engine/vfx-library.js starts with, and writes
+"""tools/movebench/fxparams.py (movebench7): reads data/stage2/vfx-library-v11.json and the defaults each drawer in engine/vfx-library.js starts with, and writes
 data/movebench-fx.json: per effect its name, layer, colour, summary and each setting's kind, range, choices and default. The Effects section of the Move Workbench (battle-guide.html) is built
 from this file alone, so a new library entry reaches the page with its settings and nothing is typed into the page. The plain words of every effect, setting and choice are in
 data/movebench-words.json (spec_test.py fails when one is missing).
@@ -75,7 +75,7 @@ def build():
             params[n] = q
         fx[a['id']] = {'name': a['name'], 'category': a['category'], 'layer': a['layer'], 'color': a['color'], 'summary': a['summary'], 'params': params}
     sounds = sorted(schema.sound_names())
-    return {'v': 1, 'note': 'Written by tools/movebench/fxparams.py from art-factory/aot-stage2c-vfx-library-v11.json and engine/vfx-library.js. Do not edit by hand.', 'fx': fx, 'sounds': sounds}
+    return {'v': 1, 'note': 'Written by tools/movebench/fxparams.py from data/stage2/vfx-library-v11.json and engine/vfx-library.js. Do not edit by hand.', 'fx': fx, 'sounds': sounds}
 def text(doc): return json.dumps(doc, indent=1, ensure_ascii=False) + '\n'
 if __name__ == '__main__':
     doc = build(); t = text(doc)

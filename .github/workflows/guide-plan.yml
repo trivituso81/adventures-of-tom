@@ -1,0 +1,81 @@
+name: guide-plan
+
+# partsflow1 (claude/parts-flow-plan.md, phase 1). REWRITE in the Build tab of the Battle Guide's Move Workbench (battle-guide.html) commits
+# data/guide-plan-requests.json with the message "guide: plan <animation id>". That push runs this job: it empties the request list on main BEFORE it pays,
+# asks an xAI text model (tools/guidegen/plan.py, the repo secret XAI_API_KEY that guide-reconcile already uses) to change the plan by Tom's note with the smallest
+# change, checks the answer in code (one action per part, hands named near or far, the planned length against the move's limit), sends a broken answer back
+# once, and keeps one answer per animation on the branch `guidegen` (plan/<slug>.json; never main, never served). The page reads the answer from there.
+# A rewrite costs a fraction of a cent (capped at $0.05 a request). First drafts are free and are written by rules (plan.py --draft), not by this job.
+# By hand: `dry_run` (default true) lists what would be asked and calls nothing. A ten minute timer and a repository dispatch (event type guide-plan) start it
+# too, so a dropped push run loses nothing. The concurrency sits on the JOB in a group of its own (wanstuck1).
+on:
+  push:
+    branches: [main]
+    paths: ['data/guide-plan-requests.json']
+  repository_dispatch:
+    types: [guide-plan]
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      model:
+        description: 'xAI text model id. Empty: the dearest non-reasoning text model in the list.'
+        required: false
+        default: ''
+      dry_run:
+        description: 'true: list what would be asked, call nothing, spend nothing.'
+        required: false
+        default: 'true'
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    if: "github.event_name != 'push' || startsWith(github.event.head_commit.message, 'guide: plan ')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: "guide-plan"
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Anything to answer?
+        id: look
+        run: |
+          n=$(curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/main/data/guide-plan-requests.json?t=$(date +%s)" | python3 -c "import json,sys; print(len(json.load(sys.stdin).get('requests') or []))" || echo 0)
+          echo "requests on main: $n"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$n" = "0" ]; then echo "go=no" >> "$GITHUB_OUTPUT"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.look.outputs.go == 'yes'
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+        if: steps.look.outputs.go == 'yes'
+      - run: mkdir -p "$RUNNER_TEMP/guidegen"
+        if: steps.look.outputs.go == 'yes'
+      - name: Rewrite the plans
+        if: steps.look.outputs.go == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          MODEL: ${{ inputs.model }}
+          DRY: ${{ inputs.dry_run }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -o pipefail
+          ARGS=(--requests --out "$RUNNER_TEMP/guidegen")
+          [ -n "$MODEL" ] && ARGS+=(--model "$MODEL")
+          [ "$EVENT" = "workflow_dispatch" ] && [ "$DRY" = "true" ] && ARGS+=(--dry-run)
+          python3 -I tools/guidegen/plan.py "${ARGS[@]}" 2>&1 | tee "$RUNNER_TEMP/plan.log"
+          { echo '### guide-plan'; echo '```'; tail -60 "$RUNNER_TEMP/plan.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the answers on the guidegen branch
+        if: ${{ inputs.dry_run != 'true' && always() && steps.look.outputs.go == 'yes' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -n "$(ls -A "$RUNNER_TEMP/guidegen" 2>/dev/null)" ] || { echo "nothing to save"; exit 0; }
+          python3 -I tools/guidegen/keep.py "$RUNNER_TEMP/guidegen" --msg "guidegen: plan answers (run ${{ github.run_id }}) [skip ci]"

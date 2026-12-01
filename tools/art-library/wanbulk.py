@@ -35,6 +35,33 @@ def settings(jobs):
             'tries': int(au.get('tries', 4)), 'job_dollars': float(au.get('job_dollars', 3.2)), 'day_dollars': (None if ('day_dollars' in au and au['day_dollars'] is None) else float(au.get('day_dollars', 15)))}   # null = no daily limit (Tom 2026-11-22)
 
 
+# ------------------------------------------------------------------ partsflow1: family moves are made one video per tap
+_FAMILY = {}
+
+
+def family_jobs(repo):
+    """partsflow1 (Tom 2026-12-01, claude/parts-flow-plan.md section 5 and 7 row 2): the jobs that make a video or a picture of a FAMILY MOVE (an animation `move:` or
+    `answer:` of data/guide-anims.json, or one of its parts). Standard poses and monsters are not in it. For these there is no
+    automatic re-roll and no Claude card that starts a paid try by itself: one tap makes one video, the checks tell Tom what failed, and Tom decides."""
+    if repo in _FAMILY: return _FAMILY[repo]
+    out = set()
+    try:
+        g = json.load(open(os.path.join(repo, 'data', 'guide-anims.json'), encoding='utf-8'))
+        for k, an in (g.get('anims') or {}).items():
+            if k.startswith(('move:', 'answer:')):
+                if an.get('job'): out.add(an['job'])
+                for pt in an.get('parts') or []:
+                    if pt.get('job'): out.add(pt['job'])
+    except (OSError, ValueError):
+        pass
+    _FAMILY[repo] = out
+    return out
+
+
+def is_family_move(what, job, repo):
+    return what in family_jobs(repo)
+
+
 # ------------------------------------------------------------------ wanauto1: the budget of one animation and of one day
 def _base(name):
     """The job a ledger call belongs to: rose-giddyup-a2 (a retry) counts for rose-giddyup."""
@@ -94,7 +121,8 @@ def pipeline(what, job, ctx):
     if job.get('once'): return once_pipeline(what, job, ctx)
     seq = pad_seq(job, ctx['pads']); skip = wanqa.skips(job); attempts = []
     cfg = ctx.get('cfg') or settings({})
-    for n in range(2):
+    rounds = 1 if is_family_move(what, job, getattr(a, 'repo', '') or '') else 2   # partsflow1: a family move is made once per tap, never re-rolled by the Action
+    for n in range(rounds):
         # wanauto1: a second video at the same rev. Failed ONLY the edge check -> the next smaller pad (as before); failed anything else -> a re-roll
         # with every setting the same (the video model is partly random: the same prompt often passes on the next try).
         pad = seq[0]
@@ -138,7 +166,7 @@ def pipeline(what, job, ctx):
             r = {'what': what, 'rev': rev, 'verdict': 'passed', 'file': file, 'n': m['n'], 'fps': m['fps'], 'attempts': attempts, 'at': now_iso(), 'skipped_checks': sorted(skip), 'merged': None}
             write_result(out, what, rev, r)
             return {'what': what, 'rev': rev, 'state': 'passed', 'result': r, 'retried': n > 0}
-        if n == 0:
+        if n == 0 and rounds > 1:
             if wanqa.edge_only(f) and len(seq) > 1: log('%s: only the edge check failed, so it is made once more with pad %s.' % (what, seq[1]))
             else: log('%s: failed %s, so it is made once more with every setting the same (a re-roll).' % (what, ', '.join(f)))
             continue
@@ -297,6 +325,21 @@ def stop_card(r, job, card, run, today, bud=None, cfg=None):
             'prompt': {'what': 'Finds the cause of one video the checks stopped, changes one thing in its job and starts the next try.',
                        'before': ['Nothing: the evidence is in the result file on branch wangen.'],
                        'model': 'Claude Sonnet 5.5 (wanauto1: the automatic route; one change from measured evidence)', 'effort': 'medium (one video; the checks say what failed)', 'text': text}}
+
+
+def family_stop_card(r, today, run, wan_card=''):
+    """partsflow1: a family move's video failed its checks. No Claude card and nothing starts by itself (the old stop card started a paid try on its own). One Tom card,
+    per job and rev, that says what failed and where he decides. It blocks nothing."""
+    w, rev = r['what'], r['rev']
+    ev = '; '.join(e[:160] for e in (r.get('evidence') or []))[:500]
+    return {'id': 't-wanpause-%s-r%d' % (w, rev), 'lane': 'tom', 'col': 'up', 'theme': 'Battle Animations', 'ask': 'decide', 'fyi': True,
+            'title': ('The video %s failed its checks' % w)[:60],
+            'next': 'The Action made %s once and did not start another (a family move is made one video per tap, Tom 2026-12-01). It failed: %s. Nothing is spent until you tap.' % (w, ev or r.get('why') or 'see the result file on branch wangen'),
+            'choices': ['Look at it in the Battle Guide and decide (Recommended)', 'Leave it for now'],
+            'leads': ['Open ADMIN > BATTLE GUIDE > Animations, pick the move, and play the take. Make another there ($0.50) only if you want one more try.',
+                      'The move keeps playing what it played before.'],
+            'blocks': [], 'wan_card': wan_card, 'created': today, 'changed': today, 'chat': {'url': '', 'opening': 'added by the wan-gen job'},
+            'history': [{'d': today, 't': 'Added by the wan-gen job (%s): %s failed its checks at rev %d; no automatic second try for a family move.' % (run, w, rev)}]}
 
 
 def gaveup_card(w, rev, why, last, today, run, cfg, wan_card=''):
@@ -473,7 +516,9 @@ def run(a, jobs, state, lock, save, fal, key, spent0):
             added = []
             for r in stopped:
                 bud = budget(r['what'], jobs[r['what']], state, cfg)
-                if bud['job_ok']:
+                if is_family_move(r["what"], jobs[r["what"]], a.repo):
+                    sc = family_stop_card(r['result'], today, run_id, c['id'])
+                elif bud['job_ok']:
                     sc = stop_card(r['result'], jobs[r['what']], c, run_id, today, bud, cfg)
                 else:
                     sc = gaveup_card(r['what'], r['rev'], 'used %d tries ($%.2f)' % (bud['tries'], bud['spent']), r['result']['attempts'][-1], today, run_id, cfg, c['id'])

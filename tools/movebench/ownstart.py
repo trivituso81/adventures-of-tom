@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """tools/movebench/ownstart.py (movebench13): a start picture made for ONE move, with the one held prop in the hand and the worn things on the clothes.
 
-The Direct-Hero rule (CLAUDE.md, Battle Animation Pipeline Lock): a start frame keeps the approved picture's pixels and a picture model may edit ONLY the hand band
-(arms, hands, belt, what they hold). The factory already has that code, in scripts/benchmark_run.py: `register_edit`, `lock_hero_pixels` and `gate1_measured`. This file
+The Direct-Hero rule (CLAUDE.md, "Clip pictures"): a start frame keeps the approved picture's pixels and a picture model may edit ONLY the hand band
+(arms, hands, belt, what they hold). That code is in tools/movebench/herolock.py: `register_edit`, `lock_hero_pixels` and `gate1_measured`. This file
 CALLS them, unchanged, and only adds the two things the Battle Guide's route needs around them: its start pictures are the person's standard start picture on flat
-magenta (art/clips/start/<who>-hero.png, the first and last frame of every Wan video of that person), while the factory's code works on exact #808080 grey.
+magenta (art/clips/start/<who>-hero.png, the first and last frame of every Wan video of that person), while the lock works on exact #808080 grey.
 
   grey_ref(who, root)                       the person's standard start picture with its magenta background set to exact #808080: the picture the Art Library entry is edited from
                                             (art/raw/startref/<who>-grey.png, handed to the generator as the entry's reference), and the Hero pixels everything is checked against
@@ -12,7 +12,7 @@ magenta (art/clips/start/<who>-hero.png, the first and last frame of every Wan v
                                             everywhere outside the hand band (lock_hero_pixels), Gate 1 measured (the head differs from the reference by at most 0.5), then the grey
                                             background back to flat magenta. Writes `out` (art/clips/start/<who>-<move>.png). Raises StartPicError with plain words when a check fails.
 
-Nothing here calls a model or spends money. The lock files (art-factory/PIPELINE_LOCK.json, scripts/qa_gate_v2.py, scripts/verify_lock.py) are not touched.
+Nothing here calls a model or spends money.
 Run: python3 -I tools/movebench/ownstart.py ref <who> | finish <who> <edited.png> <out.png>"""
 import os, sys
 
@@ -29,9 +29,9 @@ class StartPicError(Exception):
 
 
 def _bench(root):
-    sys.path.insert(0, os.path.join(root, 'scripts'))
-    import benchmark_run
-    return benchmark_run
+    sys.path.insert(0, os.path.join(root, 'tools', 'movebench'))
+    import herolock
+    return herolock
 
 
 def _bg_mask(a, dist=MAG_DIST):

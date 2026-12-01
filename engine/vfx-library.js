@@ -1,5 +1,5 @@
 'use strict';
-// engine/vfx-library.js (vfxlib1, 2026-11-26): the first 8 effects of the Stage 2C shared VFX library (art-factory/aot-stage2c-vfx-library-v11.json),
+// engine/vfx-library.js (vfxlib1, 2026-11-26): the first 8 effects of the Stage 2C shared VFX library (data/stage2/vfx-library-v11.json),
 // in the library's order: clobber_impact, sizzle_wave, drench_splash, razzle_beam_arc, racket_rings, detonation_pops, composure_break, heal_cleanse.
 // Each one is drawn in code on a Canvas (no painted frames), takes the params its library entry lists, and has defaults so a move that names no
 // params still draws. Signature (g,x,y,u,z,p): g the canvas, x,y the middle of the unit it lands on, u 0..1 through the effect's own length
@@ -518,7 +518,7 @@ Object.assign(P1_VFX_MS,{setpiece_black_porsche_suv:vlPorscheMs,setpiece_delta_o
 // The set-pieces that draw on the member playing the clip, not on the foe.
 for(const id of ['setpiece_delta_one_pod_doors','setpiece_giant_sky_controller','setpiece_3tier_sparkler_cake','setpiece_diamond_gold_dumpling','setpiece_giant_easel_portrait','setpiece_broadway_spotlights','setpiece_sofa_cushion_fort','setpiece_blanket_kingdom_castle','setpiece_8seat_sunday_table','setpiece_rising_full_moon','setpiece_rikers_iron_gates','setpiece_sentient_ghost_pepper','setpiece_eighth_dining_chair']) P1_VFX_SELF[id]=true;
 
-// vfxfight1 (2026-11-26): each effect's layer, the library's own `layer` field (art-factory/aot-stage2c-vfx-library-v11.json). A real Battle 3 fight draws an effect at its layer's point in the draw order
+// vfxfight1 (2026-11-26): each effect's layer, the library's own `layer` field (data/stage2/vfx-library-v11.json). A real Battle 3 fight draws an effect at its layer's point in the draw order
 // (engine/b3-vfx.js: ground_decal and behind_units under the units, unit_overlay over them, foreground_sweep over the field, screen_lighting last).
 // tools/movebench/timing_test.py checks this table against the library file, so a layer changed there and not here fails the test.
 for(const id of ['vfx_core_clobber_impact','vfx_core_detonation_pops','vfx_core_composure_break','vfx_core_heal_cleanse','vfx_core_shield_ward','vfx_core_timeline_chevrons','vfx_core_status_debuff_badges','setpiece_delta_one_pod_doors','setpiece_sofa_cushion_fort','setpiece_rikers_iron_gates','setpiece_leaning_grand_amphora']) P1_VFX_LAYER[id]='unit_overlay';

@@ -2,7 +2,7 @@
 """movebench/assembly_test.py (movefile1): a move made of parts (docs/MOVE_FILES.md) plays as its file says. Plays Just One Lick and Don't Tell Mom in the bench's stub fight with the clips and pictures
 not made yet standing in, and checks:
   - Just One Lick: a lick part, a whack part played twice; two hits, each at its own whack mark with a freeze, a burst and a knock; the words at the second; the move is 1.7 to 4.3 s long;
-  - Don't Tell Mom: three parts (bite, fling, guilty smile), no cut-in (Tom 2026-12-01), six hits one after the other each with a freeze, and a bigger last hit; the move is 6 to 7.3 s long;
+  - Don't Tell Mom: three parts (bite, fling, guilty smile), no cut-in (Tom 2026-12-01), six hits one after the other each with a freeze, and a bigger last hit; the move is 6 to 10 s long (the Capstone limit);
   - the order of the parts and of the hits, no game fault, and `freeze` holds for the length the file says (24 fps frames);
   - in the real game (no Workbench, no Lab) the plain clip row plays while the clips are not made, and so it does when the parts are taken away from the file;
   - the Workbench shows the parts section with a prompt for each clip and, in portrait and landscape, a picture of the preview in the middle of each move (tools/shots/movebench/).
@@ -30,7 +30,7 @@ with sync_playwright() as pw:
     check('Just One Lick: the lick comes before the first hit', mk['lick.lick'] < hits[0], mk)
     check('Just One Lick: a freeze, a burst and a knock at each hit', len(steps_of(a, 'freeze')) == 2 and len(steps_of(a, 'pop')) == 2 and len(steps_of(a, 'foe')) == 2, a['stage'])
     check('Just One Lick: the words land with the second hit', [s['t'] for s in a['stage'] if s['do'] == 'words'] == [steps_of(a, 'freeze')[1]], a['stage'])
-    check('Just One Lick: 1.7 to 4.3 s long (a Basic is 1.7 to 2.7; the pocket clip at both ends, Tom 2026-12-01, adds about a second)', 1.7 <= a['len'] <= 4.3, a['len'])
+    check('Just One Lick: 1.7 to 4.3 s long (the Basic limit is 4 s, Tom 2026-12-01; the pocket clip at both ends makes it about 3.9 s, and the approach run is not counted in the limit)', 1.7 <= a['len'] <= 4.3, a['len'])
     check("Don't Tell Mom plays", b.get('finished') and not b.get('faults'), b)
     hb = [x['t'] for x in b['beats']]
     check("Don't Tell Mom: six hits, in order", len(hb) == 6 and all(hb[i] < hb[i + 1] for i in range(5)), hb)
@@ -39,7 +39,7 @@ with sync_playwright() as pw:
     check("Don't Tell Mom: six things fly, six freezes, no cut-in, a flash", len(steps_of(b, 'fly')) == 6 and len(steps_of(b, 'freeze')) == 6 and len(steps_of(b, 'cutin')) == 0 and len(steps_of(b, 'flash')) == 1, [s['do'] for s in b['stage']])
     check("Don't Tell Mom: the smile comes after the last hit", b['run']['marks']['guilty.smile'] > hb[-1], hb)
     check("Don't Tell Mom: the last freeze is the longest", b['hold'][-1]['dur'] > max(h['dur'] for h in b['hold'][:-1]), b['hold'])
-    check("Don't Tell Mom: 6 to 7.3 s long (the Guide's target for a Capstone is 6.2 to 7.2)", 6 <= b['len'] <= 7.3, b['len'])
+    check("Don't Tell Mom: 6 to 10 s long (the Capstone limit is 10 s, Tom 2026-12-01; a limit, not a target)", 6 <= b['len'] <= 10, b['len'])
     # ownclips2: highlighting the move asks for every part's clip ahead of the press (a cold phone waited about a second after it)
     wm = pg.evaluate("()=>{B3C.need.clear(); const got=b3gWarmMove('move:lamb_tuck_ankle_tackle'); return {got, asked:[...B3C.need.keys()].filter(k=>k.indexOf('rose_jol')===0).sort()};}")
     check(JOL + ': highlighting it asks for the pocket, lick and whack clips before the press', wm['asked'] == ['rose_jol_lick', 'rose_jol_pull', 'rose_jol_whack'], wm)

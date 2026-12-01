@@ -1,6 +1,6 @@
 {
  "v": 1,
- "note": "Written by tools/movebench/fxparams.py from art-factory/aot-stage2c-vfx-library-v11.json and engine/vfx-library.js. Do not edit by hand.",
+ "note": "Written by tools/movebench/fxparams.py from data/stage2/vfx-library-v11.json and engine/vfx-library.js. Do not edit by hand.",
  "fx": {
   "vfx_core_clobber_impact": {
    "name": "Clobber Kinetic Impact Burst",

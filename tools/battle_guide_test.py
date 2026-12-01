@@ -222,9 +222,9 @@ with sync_playwright() as p:
     br = p.chromium.launch(executable_path=os.environ.get('CHROMIUM') or None)
     # guidecross1 (card c-guide-crosswalk): the manifest crosswalk. A move or effect of the three Stage 2 manifests that is missing from data/guide-manifest.json fails here. It runs first so a crash later in this long file cannot skip it.
     # manifest_crosswalk.py is a script (it writes its file when imported) and keeps its inputs inline, so the test names the same files itself
-    MANIFESTS = ['aot-stage2-pass%d-manifest-24fps.json' % n for n in (1, 2, 3)]; LIBRARY = 'aot-stage2c-vfx-library-v11.json'
+    MANIFESTS = ['manifest-pass%d-24fps.json' % n for n in (1, 2, 3)]; LIBRARY = 'vfx-library-v11.json'
     DOC_BEGIN = '<!-- manifest-crosswalk:begin'; DOC_END = '<!-- manifest-crosswalk:end'
-    AFD = os.path.join(ROOT, 'art-factory')
+    AFD = os.path.join(ROOT, 'data', 'stage2')
     MAN = [json.load(open(os.path.join(AFD, f), encoding='utf-8')) for f in MANIFESTS]
     LIBD = json.load(open(os.path.join(AFD, LIBRARY), encoding='utf-8'))
     XM = json.load(open(os.path.join(ROOT, 'data', 'guide-manifest.json'), encoding='utf-8'))

@@ -264,7 +264,10 @@ a.play.fight{background:var(--surface);border:1px solid var(--accent);color:var(
 .ed-parts{display:grid;gap:6px;margin:8px 0}.ed-row{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:10px}
 .ed-row.sel{border-color:#f5c542}.ed-row.del{opacity:.7}.ed-row input[type=text]{min-width:0;width:100%;box-sizing:border-box}
 .ed-row .sub{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:12px}.ed-row select{max-width:100%}
-.ed-len{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.ed-len div{padding:6px 8px;border:1px solid var(--line);border-radius:10px;font-size:12px}.ed-len b{display:block;font-size:15px}
+.bldchips{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px}.bldchips .chip{flex-direction:column;align-items:flex-start;gap:0;border-radius:12px;padding:6px 10px;white-space:normal}.bldchips .chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.bldchips .chip.lock{opacity:.65}.bldchips .lk{font-weight:500;font-size:11px;white-space:nowrap}
+.bldparts{list-style:none;margin:8px 0;padding:0;display:grid;gap:10px}.bldpart{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card)}.bldph{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}.bldact{width:100%;box-sizing:border-box}.bldrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.bldpic{margin:6px 0 0}
+.bldstatus b{font-size:16px}.bldstatus.ok b{color:#7fd69a}.bldbar{height:8px;border-radius:6px;background:var(--well);border:1px solid var(--line);overflow:hidden;margin:6px 0 4px}.bldbar i{display:block;height:100%;background:var(--good)}.bldlen.over .bldbar i{background:var(--accent)}.bldlen.over span{color:var(--accent)}.bldlist{margin:6px 0 0;padding-left:18px}.chip.edit{border-color:var(--accent);color:var(--accent)}.bldredo{margin:0 0 8px}
+.ed-len{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.ed-len div{padding:6px 8px;border:1px solid var(--line);border-radius:10px;font-size:12px}.ed-len b{display:block;font-size:15px}.lenover{color:var(--accent);font-weight:700}
 .ed-note{font-size:12px;line-height:1.4;margin:3px 0}.ed-msg{margin:8px 0;padding:8px 10px;border-radius:10px;font-size:13px}.ed-msg.good{background:#15301f}.ed-msg.bad{background:#3a1d1d}
 @media(max-width:559px){.ed-prev canvas{max-height:110px}.ed-len b{font-size:14px}}
 .wbs{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
@@ -552,6 +555,7 @@ const CLIPS={};            // clip id -> its data, once its file is loaded
 const CLIP_SRC={};         // clip id -> the address of its data file, read from index.html
 function bclipDefine(id,D){CLIPS[id]=D;}
 let FXD=null,FX_P=null;   // movebench7: data/movebench-fx.json
+let PLANS=null,PLANS_P=null;   // partsflow1: data/guide-plans.json
 let WORDS=null,WORDS_P=null;   // movebench5: data/movebench-words.json, every label of the workbench
 let MANI=null,MANI_P=null;   // guidecross1: data/guide-manifest.json (tools/guidegen/manifest_crosswalk.py)
 let BUILD='',BOARD_DOC=null,GUIDE=null,GUIDE_P=null,PLAN_DOC=null,INDEX_SRCS=[];   // GUIDE: data/guide-anims.json (guidegen1a): per animation its prompt, start picture, price and what is missing
@@ -580,6 +584,7 @@ async function boot(){
     GUIDE_P=fetch('data/guide-anims.json?t='+Date.now(),{cache:'no-store'}).then(x=>x.json()).then(j=>{GUIDE=j;try{if(typeof buildAnims==='function'&&B3_CAST)buildAnims();if(/^#anims\/answer:/.test(decodeURIComponent(location.hash))&&typeof route==='function')route();}catch(e){}moveRefresh();try{if(tab==='anims'&&sel&&typeof renderDetailKeep==='function')renderDetailKeep();}catch(e){}}).catch(()=>{});
     finalLoad();moveIdxLoad();   // movebench6: data/moves/index.json, the statuses and the list's progress
     fetch('data/guide-manifest.json?t='+Date.now(),{cache:'no-store'}).then(x=>x.ok?x.json():null).then(j=>{if(j){j.by={};j.moves.forEach(m=>{if(m.moveId)j.by[m.moveId]=m;});MAN=j;}}).catch(()=>{});   // manifest1
+    PLANS_P=fetch('data/guide-plans.json?t='+Date.now(),{cache:'no-store'}).then(x=>x.ok?x.json():null).then(j=>{PLANS=j;return j;}).catch(()=>null);   // partsflow1: the plans (tools/guidegen/plan.py)
     fetch('data/guide-words.json?t='+Date.now(),{cache:'no-store'}).then(x=>x.ok?x.json():null).then(j=>{GWORDS=j;}).catch(()=>{});   // guideflow5: the words of each failure (X1 and X2 are the page's own)
     MANI_P=fetch('data/guide-manifest.json?t='+Date.now(),{cache:'no-store'}).then(x=>x.ok?x.json():null).then(j=>{MANI=(j&&j.summary&&j.bySkill)?j:null;try{if(tab==='anims'&&sel&&typeof renderDetailKeep==='function')renderDetailKeep();}catch(e){}return j;}).catch(()=>null);
     PLAN_DOC=await fetch('data/guide-planned.json?t='+Date.now(),{cache:'no-store'}).then(x=>x.ok?x.json():null).catch(()=>null);   // battleguide2: everything planned and not built (tools/guide_planned.py)
@@ -2304,7 +2309,9 @@ function wbStoreRead(){try{const j=JSON.parse(localStorage.getItem(WB_KEY)||'nul
 function wbStoreWrite(id,live,base){const st=wbStoreRead();if(live==null)delete st.drafts[id];else st.drafts[id]={live,base:base||null,at:Date.now()};try{localStorage.setItem(WB_KEY,JSON.stringify(st));}catch(e){}}
 const wbSpecOf=id=>{try{return typeof msLive==='function'?msLive(id):null;}catch(e){return null;}};
 // movebench8: a move with a stage section in its spec: its tier (the kit row's slot) and its budget in seconds (timing.budget)
-const wbStage=a=>{try{if(!a||a.kind!=='move')return null;const sp=wbSpecOf(a.id);if(!sp||!sp.stage)return null;const S=B3_SKILLS[a.id.replace(/^move:/,'')];return {tier:S&&S.slot,budget:sp.timing&&sp.timing.budget};}catch(e){return null;}};
+// partsflow1 (Tom 2026-12-01, claude/parts-flow-plan.md section 5): the most a move may run on screen at normal speed, by slot. A limit, not a target: the bar turns yellow over it and nothing is cut.
+const WB_LIMIT={basic:4,s1:5,s2:7,cap:10};
+const wbStage=a=>{try{if(!a||a.kind!=='move')return null;const sp=wbSpecOf(a.id);if(!sp||!sp.stage)return null;const S=B3_SKILLS[a.id.replace(/^move:/,'')];return {tier:S&&S.slot,budget:sp.timing&&sp.timing.budget,limit:S&&WB_LIMIT[S.slot]||0};}catch(e){return null;}};
 // The Timing fields Tom changed since the saved version: {field: value, or null when it went back to automatic}. His changes are kept as this list, so a save that meets a newer file
 // (a second device, a session) puts them on top of it instead of overwriting it (plan f.3).
 function wbDiff(){
@@ -2316,6 +2323,7 @@ function wbDiff(){
   if(JSON.stringify(stgMarks())!==JSON.stringify(bm))o.marks=wbClone(stgMarks());
   {const bt=(WB.base&&WB.base.body&&WB.base.body.cut)||null,dt=(WB.draft&&WB.draft.body&&WB.draft.body.cut)||null;if(JSON.stringify(dt)!==JSON.stringify(bt))o.cut=dt?wbClone(dt):null;}   // cutdraft1: the cut of the video (trim, parts, speed, holds, the hit) is one field
   {const bf=(WB.base&&WB.base.body&&WB.base.body.frame)||null,df=(WB.draft&&WB.draft.body&&WB.draft.body.frame)||null;if(df!==bf)o.frame=df;}   // wideframe1: the video's frame shape is one field
+  if(typeof bldChanged==='function'&&bldChanged())o.plan=bldPick(WB.draft&&WB.draft.assembly);   // partsflow1: the plan (parts' words, pictures, approval) is one field
   if(JSON.stringify(stGet())!==JSON.stringify((WB.base&&WB.base.start)||null))o.start=stGet()?wbClone(stGet()):null;   // movebench13: the start picture's settings are one field
   if(JSON.stringify(stgObjs())!==JSON.stringify((WB.base&&WB.base.stage&&WB.base.stage.objects)||{}))o.objects=wbClone(stgObjs());   // movebench10: the objects of the move are one field too
   {const bl=(WB.base&&WB.base.stage&&WB.base.stage.lasting)||[];if(JSON.stringify(lsList())!==JSON.stringify(bl))o.lasting=wbClone(lsList());   // movebench11: lasting things, the set piece and the answer are one field each
@@ -2357,6 +2365,9 @@ function wbRebase(fresh){
     {const mySt=stGet()?wbClone(stGet()):null;if('start' in mine){if(mySt)WB.draft.start=mySt;else delete WB.draft.start;}else{if(fresh.start)WB.draft.start=wbClone(fresh.start);else delete WB.draft.start;}}
     if('answer' in mine){if(myAn)WB.draft.answer=myAn;else delete WB.draft.answer;}else{if(fresh.answer)WB.draft.answer=wbClone(fresh.answer);else delete WB.draft.answer;}
     const myCut=(WB.draft.body&&WB.draft.body.cut)||null,myFrame=(WB.draft.body&&WB.draft.body.frame)||null,bd=fresh.body?wbClone(fresh.body):{};if('frame' in mine){if(myFrame)bd.frame=myFrame;else delete bd.frame;}if('marks' in mine){if(Object.keys(myMarks).length)bd.marks=myMarks;else delete bd.marks;}if('cut' in mine){if(myCut)bd.cut=wbClone(myCut);else delete bd.cut;}WB.draft.body=bd;}
+  {const myPl=bldChanged()?bldPick(WB.draft.assembly):null;   // partsflow1: the plan is the one field of the assembly this page edits
+    if(myPl){const sec={assembly:fresh.assembly?wbClone(fresh.assembly):undefined};bldMergePlan(sec,wbClone(myPl));WB.draft.assembly=sec.assembly;}
+    else if(fresh.assembly)WB.draft.assembly=wbClone(fresh.assembly);else delete WB.draft.assembly;}
   WB.base=wbClone(fresh);
 }
 // Send the draft to the frame (null when it is what the game plays: the frame puts its own table's back).
@@ -2383,6 +2394,7 @@ function wbReset(){WB.undo.push(JSON.stringify(WB.draft));WB.draft=wbClone(WB.ba
 function wbWhat(ch){
   const lab={hitStop:'timing.freeze.label',shake:'timing.shake.label',approach:'timing.approach.label',approachSec:'timing.pace.label',returnSec:'timing.pace.label',gap:'timing.gap.label',contact:'timing.hit.label'},p=[];
   for(const f in ch){const x=ch[f];let v;
+    if(f==='plan'){p.push(W('build.plan_h')+': '+(x&&x.plan&&x.plan.approved?W('build.approved_btn'):W('build.st_none')));continue;}
     if(f==='effects'){p.push(W('fx.p.title')+': '+(x&&x.length?x.map(e=>fxName(e.fx)+(e.off?' ('+W('fx.p.off')+')':'')).join(', '):W('fx.p.empty')));continue;}
     if(f==='steps'){p.push(W('sections.stage')+': '+(x&&x.length?x.map(s=>stgSentence(s)).join('; '):W('stage.empty')));continue;}
     if(f==='objects'){p.push(W('stage.o.title')+': '+(x&&Object.keys(x).length?Object.values(x).map(o=>o.name).join(', '):'-'));continue;}
@@ -2400,6 +2412,152 @@ function wbWhat(ch){
     const l=W(lab[f]);if(!p.some(q=>q.startsWith(l+':')))p.push(l+': '+v);}
   return p.join('; ');
 }
+function bldMergePlan(sec,pl){   // partsflow1: put the plan on the file's assembly; every field of a part that the plan does not own (clip, marks, cut, start) stays as it is
+  const A=Object.assign({assembling:false},sec.assembly||{}),old={};(A.parts||[]).forEach(q=>old[q.id]=q);
+  A.parts=pl.parts.map(q=>{const o=old[q.id]||{},r=Object.assign({},o,q);if(!(r.plays>1))delete r.plays;['reuse','reverse','edited','make'].forEach(k=>{if(r[k]===undefined||r[k]===null||r[k]===false)delete r[k];});return r;});
+  if(pl.pictures&&pl.pictures.length)A.pictures=pl.pictures;else delete A.pictures;
+  if(pl.plan)A.plan=pl.plan;else delete A.plan;
+  if(typeof A.budget!=='number')A.budget=Math.max(1,Math.min(12,Math.round(bldLen(A.parts)*10)/10));
+  sec.assembly=A;
+}
+// ---------------------------------------------------------------- partsflow1: the Build tab (claude/parts-flow-plan.md sections 3 to 5 and 8)
+// Step 1, the Plan: one action for each part, read from data/guide-plans.json (written by tools/guidegen/plan.py, free) or from the move's own file. Tom reads it, changes a
+// line, approves it. The plan is saved in the move's draft as assembly.plan, assembly.pictures and each part's action, first, last (the game never reads them).
+// Rewrite sends his note to the guide-plan Action (under a cent); the answer is kept on branch guidegen and shown here with Use this plan or Keep mine.
+// Steps 2 to 4 are locked chips that say what they will do. A plan edit clears the approval. Nothing here costs money.
+const BLD_PARTF=['id','action','at','plays','first','last','budget','reuse','reverse','edited','make'];
+const bldHas=a=>!!(a&&a.id&&String(a.id).indexOf('move:')===0&&PLANS&&PLANS.plans&&PLANS.plans[a.id]);
+const bldLen=parts=>Math.round(((parts||[]).reduce((t,q)=>t+(+q.budget||0)*(+q.plays||1),0)+((parts||[]).some(q=>q.at==='target')?.4:0))*100)/100;
+function bldPick(A){
+  if(!A||!A.parts||!A.parts.length)return null;
+  return {parts:A.parts.map(q=>{const o={};BLD_PARTF.forEach(k=>{if(q[k]!==undefined&&q[k]!==null)o[k]=q[k];});return o;}),pictures:A.pictures||[],plan:A.plan||null};
+}
+function bldChanged(){return JSON.stringify(bldPick(WB.draft&&WB.draft.assembly))!==JSON.stringify(bldPick(WB.base&&WB.base.assembly));}
+// The plan on screen: the draft's own (once Tom has touched it, or a move built by hand) else the written proposal.
+function bldWork(){
+  const a=WB.a,A=WB.draft&&WB.draft.assembly,E=a&&PLANS&&PLANS.plans&&PLANS.plans[a.id];if(!E)return null;
+  if(A&&A.parts&&A.parts.length&&(A.plan||!E.plan||E.source==='file')){
+    const pk=bldPick(A),built=!A.plan&&A.parts.every(q=>q.clip),ep={};((E.plan&&E.plan.parts)||[]).forEach(q=>ep[q.id]=q);
+    pk.parts.forEach(q=>{const e=ep[q.id]||{};['action','first','last'].forEach(k=>{if(q[k]===undefined&&e[k]!==undefined)q[k]=e[k];});});   // a move built by hand: the words come from its plan entry
+    return {parts:pk.parts,pictures:pk.pictures.length?pk.pictures:(E.plan.pictures||[]),plan:Object.assign({engine:E.plan.engine,note:E.plan.note},A.plan||{}),built,source:A.plan?'saved':E.source,at:E.at};
+  }
+  const p=wbClone(E.plan);return {parts:p.parts,pictures:p.pictures||[],plan:{engine:p.engine,note:p.note,approved:null},built:false,proposed:true,source:E.source,at:E.at};
+}
+function bldSlot(){const a=WB.a,S=a&&typeof B3_SKILLS!=='undefined'&&B3_SKILLS[String(a.id).replace(/^move:/,'')];return S&&S.slot||'';}
+function bldSet(fn,edited){   // change the plan: one undo step, the approval is cleared, the changed part is marked
+  const cur=bldWork();if(!cur)return;const p=wbClone({parts:cur.parts,pictures:cur.pictures,plan:cur.plan}),now=new Date().toISOString();
+  fn(p);
+  if(p.plan&&p.plan.approved){p.plan.approved=null;delete p.plan.by;}
+  if(edited){const q=p.parts.find(x=>x.id===edited);if(q)q.edited=now;}
+  WB.undo.push(JSON.stringify(WB.draft));if(WB.undo.length>60)WB.undo.shift();WB.confirm=false;WB.msg=null;
+  p.plan=Object.assign({},p.plan,{drafted:(p.plan&&p.plan.drafted)||now});
+  bldMergePlan(WB.draft,p);wbSend();wbPaint();bldPaint();
+}
+function bldStatus(w){
+  if(w.plan&&w.plan.approved)return {k:'ok',t:W('build.st_ok',{date:String(w.plan.approved).slice(0,10)})};
+  if(w.built)return {k:'ok',t:W('build.st_built')};
+  return {k:'none',t:W('build.st_none')};
+}
+function bldPartHtml(q,i,w){
+  const ed=!!q.edited,pics=['hero'].concat((w.pictures||[]).map(x=>x.id).filter(x=>x!=='hero'));
+  const opt=(arr,cur)=>arr.map(x=>'<option value="'+esc(x[0])+'"'+(String(x[0])===String(cur)?' selected':'')+'>'+esc(x[1])+'</option>').join('');
+  const picName=id=>{const x=(w.pictures||[]).find(y=>y.id===id);return id==='hero'?W('build.pic_std'):W('build.pic_with',{what:(x&&x.holds)||id});};
+  return '<li class="bldpart" data-part="'+esc(q.id)+'"><div class="bldph"><b>'+esc(W('build.part',{n:i+1}))+'</b>'
+    +(q.reuse?'<span class="chip">'+esc(W('build.reuse',{part:w.parts.findIndex(x=>x.id===q.reuse)+1}))+'</span>':'')
+    +(q.reverse?'<span class="chip">'+esc(W('build.reverse'))+'</span>':'')
+    +(q.clip?'<span class="chip">'+esc(W('build.made'))+'</span>':'')
+    +(ed?'<span class="chip edit">'+esc(W('build.edited'))+'</span>':'')+'</div>'
+    +'<textarea class="bldact" rows="2" data-bldf="action" data-part="'+esc(q.id)+'" aria-label="'+esc(W('build.part',{n:i+1}))+'">'+esc(q.action||'')+'</textarea>'
+    +'<div class="bldrow"><label><select data-bldf="at" data-part="'+esc(q.id)+'">'+opt([['home',W('build.at_home')],['target',W('build.at_target')]],q.at||'home')+'</select></label>'
+    +'<label><select data-bldf="plays" data-part="'+esc(q.id)+'">'+opt([1,2,3,4].map(n=>[n,n===1?W('build.plays_one'):W('build.plays_n',{n})]),q.plays||1)+'</select></label>'
+    +'<span class="hint">'+esc(W('build.secs',{s:Math.round((+q.budget||0)*(+q.plays||1)*10)/10}))+'</span></div>'
+    +'<p class="hint bldpic">'+esc(W('build.starts',{pic:picName(q.first||'hero'),last:picName(q.last||q.first||'hero')}))+'</p></li>';
+}
+const bldRedo=a=>bldHas(a)?'<p class="bldredo"><button type="button" data-bld="redo" id="bldredo">'+esc(W('build.redo'))+'</button></p>':'';
+function bldSection(a){
+  return '<section class="wbs" id="s-build"><h3 class="wbh"><span>'+esc(W('sections.build'))+'</span><span class="wbcount" id="bldstat"></span></h3><div id="bldbody"></div></section>';
+}
+function bldPaint(){
+  const host=$('bldbody'),a=WB.a;if(!host||!a)return;
+  const w=bldWork();if(!w){host.innerHTML='<p class="hint">'+esc(W('build.none'))+'</p>';return;}
+  const st=bldStatus(w),lim=WB_LIMIT[bldSlot()]||0,len=bldLen(w.parts),over=lim&&len>lim,slot=bldSlot();
+  const SN={basic:'Basic',s1:'first skill',s2:'second skill',cap:'Capstone'};
+  let h='<ol class="bldchips"><li class="chip on" aria-current="step">1 '+esc(W('build.step1'))+'</li>'
+   +[[2,W('build.step2'),W('build.lock2')],[3,W('build.step3'),W('build.lock3')],[4,W('build.step4'),W('build.lock4')]].map(x=>'<li class="chip lock" title="'+esc(x[2])+'">'+x[0]+' '+esc(x[1])+'<span class="lk">'+esc(W('build.locked'))+'</span></li>').join('')+'</ol>';
+  h+='<p class="hint bldsrc">'+esc(w.built?W('build.source_file'):w.source==='model-draft'?W('build.source_model'):W('build.source_draft'))+'</p>';
+  h+='<div class="bldstatus '+st.k+'" id="bldst"><b>'+esc(st.t)+'</b></div>';
+  h+='<div class="bldlen'+(over?' over':'')+'" id="bldlen"><div class="bldbar"><i style="width:'+Math.min(100,lim?len/lim*100:100)+'%"></i></div><span>'+esc(lim?(over?W('build.len_over',{len:len,over:Math.round((len-lim)*100)/100,slot:SN[slot]||slot,limit:lim}):W('build.len',{len:len,slot:SN[slot]||slot,limit:lim})):W('build.len_nolimit',{len:len}))+'</span></div>';
+  h+='<p class="hint">'+esc(W('build.plan_hint'))+'</p><ol class="bldparts">'+w.parts.map((q,i)=>bldPartHtml(q,i,w)).join('')+'</ol>';
+  const pics=(w.pictures||[]).filter(x=>x.id!=='hero');
+  h+='<div class="card"><div class="k">'+esc(W('build.pics_h'))+'</div><ul class="bldlist">'+(w.pictures||[]).map(x=>'<li>'+esc(x.id==='hero'?W('build.pic_hero',{who:x.who||''}):W('build.pic_holds',{who:x.who||'',holds:x.holds||'',hand:x.hand||'',other:x.other_hand||''}))+'</li>').join('')+'</ul></div>';
+  const eng=(w.plan&&w.plan.engine)||[];if(eng.length)h+='<div class="card"><div class="k">'+esc(W('build.game_h'))+'</div><ul class="bldlist">'+eng.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+  const nt=(w.plan&&w.plan.note)||'';if(nt)h+='<div class="card"><div class="k">'+esc(W('build.note_h'))+'</div><p>'+esc(nt)+'</p></div>';
+  h+='<p><button type="button" class="gold" data-bld="approve" id="bldapprove"'+(w.plan&&w.plan.approved||w.built?' disabled':'')+'>'+esc(w.plan&&w.plan.approved||w.built?W('build.approved_btn'):W('build.approve'))+'</button></p>';
+  h+='<div class="card" id="bldrw"><div class="k">'+esc(W('build.rewrite_h'))+'</div><textarea id="bldnote" rows="3" placeholder="'+esc(W('build.rewrite_ph'))+'"></textarea><p><button type="button" data-bld="rewrite" id="bldrewrite">'+esc(W('build.rewrite_btn'))+'</button></p><p class="err" id="blderr"></p><div id="bldres"></div></div>';
+  host.innerHTML=h;
+  const c=$('bldstat');if(c)c.textContent=w.plan&&w.plan.approved||w.built?'✓':'';
+  bldShow();
+}
+// ---- Rewrite: the request, the wait and the answer
+let BQ=[],BA={};try{BQ=JSON.parse(lsGet('aot-guide-bq')||'[]')||[];BA=JSON.parse(lsGet('aot-guide-ba')||'{}')||{};}catch(e){BQ=[];BA={};}
+const bldSave=()=>{saveLS('aot-guide-bq',BQ);saveLS('aot-guide-ba',BA);};
+async function bldRewrite(){
+  const a=WB.a,w=bldWork(),note=cleanWords(($('bldnote')||{}).value),err=$('blderr'),btn=$('bldrewrite');if(!a||!w)return;
+  if(!note){err.textContent=W('build.rewrite_empty');return;}
+  const at=new Date().toISOString();btn.disabled=true;err.textContent='';
+  try{
+    await ghRequest('data/guide-plan-requests.json','guide: plan '+a.id,d=>{d.requests.push({id:a.id,at,note,plan:{parts:w.parts,pictures:w.pictures,engine:(w.plan&&w.plan.engine)||[],note:(w.plan&&w.plan.note)||''},cap:0.05});});
+    BQ.push({id:a.id,at,note});delete BA[a.id];bldSave();$('bldnote').value='';
+  }catch(e){err.textContent=W('build.rewrite_fail',{why:e.message});}
+  btn.disabled=false;bldShow();setTimeout(bldPoll,Q.get('fast')?300:3000);
+}
+let BLT=0,BLBUSY=false;
+async function bldPoll(){
+  clearTimeout(BLT);if(!BQ.length||BLBUSY)return;BLBUSY=true;const tok=lsGet(TOKEN);
+  for(const id of [...new Set(BQ.map(x=>x.id))]){
+    const g=await ghGetJson('plan/'+slugOf(id)+'.json','guidegen',tok,'',true).catch(()=>null),ans=g&&g.doc;
+    BQ.filter(x=>x.id===id).forEach(x=>{
+      if(ans&&ans.at&&String(ans.at)>=String(x.at)){BQ=BQ.filter(y=>y!==x);if(ans.at===x.at)BA[id]={ans,note:x.note,got:new Date().toISOString()};}
+      else if(Date.now()-tms(x.at)>PR_WAIT){BQ=BQ.filter(y=>y!==x);BA[id]={late:true,note:x.note,got:new Date().toISOString()};}
+    });
+  }
+  bldSave();BLBUSY=false;bldShow();if(BQ.length)BLT=setTimeout(bldPoll,Q.get('fast')?300:5000);
+}
+function bldShow(){
+  const res=$('bldres'),a=WB.a;if(!res||!a)return;
+  const wait=BQ.filter(x=>x.id===a.id),A=BA[a.id];
+  if(wait.length){res.innerHTML='<p class="hint" id="bldwait">'+esc(W('build.rewrite_wait'))+'</p>';return;}
+  if(!A){res.innerHTML='';return;}
+  if(A.late){res.innerHTML='<p class="err">'+esc(W('build.rewrite_late'))+'</p>';return;}
+  const r=A.ans;
+  if(!r.ok||!r.plan){res.innerHTML='<p class="err" id="bldbad">'+esc(W('build.rewrite_check',{why:(r.why||[]).join(' ')}))+'</p>';return;}
+  res.innerHTML='<div class="lines" id="bldans"><p><b>'+esc(W('build.kept'))+':</b> '+esc(r.kept||'')+'</p><p><b>'+esc(W('build.changed'))+':</b> '+esc(r.changed||'')+'</p></div>'
+   +'<p class="hint">'+esc(W('build.use_hint'))+'</p><p><button type="button" class="gold" data-bld="use" id="blduse">'+esc(W('build.use'))+'</button> <button type="button" class="ghost" data-bld="keep" id="bldkeep">'+esc(W('build.keep'))+'</button></p>';
+}
+function bldAct(b){
+  const k=b.dataset.bld,a=WB.a;if(!a)return;
+  if(k==='redo'){wbShow('build');return;}
+  if(k==='approve'){const w=bldWork();if(!w||!w.parts.length)return;
+    const p={parts:wbClone(w.parts).map(q=>{delete q.edited;return q;}),pictures:w.pictures,plan:Object.assign({},w.plan,{approved:new Date().toISOString(),by:'tom'})};
+    WB.undo.push(JSON.stringify(WB.draft));if(WB.undo.length>60)WB.undo.shift();WB.confirm=false;WB.msg=null;bldMergePlan(WB.draft,p);wbSend();wbPaint();bldPaint();return;}
+  if(k==='rewrite')return bldRewrite();
+  if(k==='keep'){delete BA[a.id];bldSave();return bldShow();}
+  if(k==='use'){const A=BA[a.id];if(!A||!A.ans||!A.ans.plan)return;const np=A.ans.plan;
+    bldSet(p=>{p.parts=wbClone(np.parts);p.pictures=wbClone(np.pictures||[]);p.plan=Object.assign({},p.plan,{engine:np.engine||[],note:np.note||''});},null);delete BA[a.id];bldSave();bldShow();return;}
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bld]');if(b&&WB.a&&b.tagName==='BUTTON')bldAct(b);});
+document.addEventListener('change',e=>{
+  const t=e.target;if(!t||!t.dataset||!t.dataset.bldf||!WB.a)return;const id=t.dataset.part,f=t.dataset.bldf;
+  const w=bldWork(),cur=w&&w.parts.find(x=>x.id===id);if(!cur)return;
+  const now=f==='action'?cleanWords(t.value).slice(0,200):f==='at'?(t.value==='target'?'target':'home'):Math.max(1,Math.min(4,+t.value||1));
+  if(f==='action'&&now.length<3)return;
+  if(now===(f==='action'?cur.action:f==='at'?(cur.at||'home'):(cur.plays||1)))return;   // nothing changed: no undo step, no cleared approval
+  bldSet(p=>{const q=p.parts.find(x=>x.id===id);if(!q)return;
+    if(f==='action'){const v=cleanWords(t.value);if(v.length>=3)q.action=v.slice(0,200);}
+    else if(f==='at')q.at=t.value==='target'?'target':'home';
+    else if(f==='plays')q.plays=Math.max(1,Math.min(4,+t.value||1));
+    if(!(q.plays>1))delete q.plays;},id);
+});
 function wbMerge(cur,ch,kind,now,replayed){
   const d=wbClone(cur);d.v=1;d.id=d.id||WB.id;
   const sec=wbClone((d.draft!=null?d.draft:d.live)||{});const t=Object.assign({},sec.timing||{});
@@ -2412,6 +2570,7 @@ function wbMerge(cur,ch,kind,now,replayed){
   if('setpiece' in ch){const st=Object.assign({},sec.stage||{});if(ch.setpiece)st.setpiece=wbClone(ch.setpiece);else delete st.setpiece;if(Object.keys(st).length||sec.stage)sec.stage=st;}
   if('answer' in ch){if(ch.answer)sec.answer=wbClone(ch.answer);else delete sec.answer;}
   if('start' in ch){if(ch.start)sec.start=wbClone(ch.start);else delete sec.start;}   // movebench13
+  if('plan' in ch&&ch.plan)bldMergePlan(sec,wbClone(ch.plan));   // partsflow1
   if('frame' in ch){sec.body=Object.assign({},sec.body||{});if(ch.frame)sec.body.frame=ch.frame;else delete sec.body.frame;}
   if('cut' in ch){sec.body=Object.assign({},sec.body||{});if(ch.cut)sec.body.cut=wbClone(ch.cut);else delete sec.body.cut;}
   if('marks' in ch){sec.body=Object.assign({},sec.body||{});if(Object.keys(ch.marks||{}).length)sec.body.marks=wbClone(ch.marks);else delete sec.body.marks;}
@@ -2591,7 +2750,7 @@ function wbSubline(){
   const el=$('wbsub'),a=WB.a;if(!el||!a)return;const g=typeof G==='function'?G(a):null,tl=BENCH.tl&&BENCH.tl.id===a.id?BENCH.tl:null;
   const sg=wbStage(a),tier=sg&&sg.tier?W('tier.'+sg.tier):W('kind.'+a.kind);let t=a.kind==='ruckus'?W('ruckus.sub'):tier+'.';
   if(tl)t+=' '+W('runs.line',{len:wbFmt(tl.len)});
-  if(sg&&sg.budget){const b=sg.budget;t+=' '+W('runs.target',{lo:Math.max(0,Math.round((b-1)*10)/10),hi:b});}
+  if(sg&&sg.limit){t+=' '+W('runs.target',{hi:sg.limit});if(tl&&tl.len>sg.limit+0.05)t+=' '+W('runs.over',{s:Math.round((tl.len-sg.limit)*10)/10});}
   el.textContent=t;
 }
 function wbSpecCounts(a){
@@ -2604,10 +2763,11 @@ function wbSpecCounts(a){
 // deskedit2 (Tom 2026-11-30: "tons of empty useless tabs and then everything shoved into 1 or 2 tabs"): five tabs, by what he is doing.
 // Video (the takes, or the settings of a new video), Cut, Timing, On top (words and objects, effects, sound and the rarer ones, one under the other) and More (saved versions, the note, details).
 // A tab in WB_HOST shows all its sections at once inside one host section; the others show one section, with a small switch when the tab has two.
-const WB_GROUP={video:['takes','video'],cut:['edit'],timing:['timing'],layers:['stage','effects','sound','lasting','answer','setpiece'],more:['versions','note','mani']};
+const WB_GROUP={build:['build'],video:['takes','video'],cut:['edit'],timing:['timing'],layers:['stage','effects','sound','lasting','answer','setpiece'],more:['versions','note','mani']};
 const WB_HOST={layers:'layers',more:'more'};
-const WB_SUBWORD={takes:'nav.takes',video:'nav.video',stage:'nav.stage',setpiece:'nav.setpiece',effects:'nav.effects',lasting:'nav.lasting',answer:'nav.answer',note:'nav.note',mani:'nav.details'};
+const WB_SUBWORD={build:'nav.tab_build',takes:'nav.takes',video:'nav.video',stage:'nav.stage',setpiece:'nav.setpiece',effects:'nav.effects',lasting:'nav.lasting',answer:'nav.answer',note:'nav.note',mani:'nav.details'};
 const WB_ICON={
+  build:'<path d="M5 4h14v4H5zM5 10h9v4H5zM5 16h14v4H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
   cut:'<path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   layers:'<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" fill="currentColor"/>',
   more:'<circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/>',
@@ -2625,6 +2785,7 @@ function wbHtml(a,videoHtml){
   const RK=a.kind==='ruckus',C=wbHas(a)?wbSpecCounts(a):null;   // movebench15: the Family Ruckus has no body video, so no Body video section
   const nav=[];   // [tab, word, count, id of the count badge]
   const TK=RK?'':genTakes(a);
+  if(bldHas(a))nav.push(['build','nav.tab_build',0,'']);   // partsflow1: the first tab of a move
   if(!RK)nav.push(['video','nav.tab_video',0,'']);
   if(!RK)nav.push(['cut','nav.tab_cut',0,'']);
   nav.push(['timing','nav.timing',0,'']);
@@ -2638,7 +2799,7 @@ function wbHtml(a,videoHtml){
    +'<div class="wb-body" id="wbbody"><div class="wb-prev" id="wbprev">'+benchBox(a)+'<div class="wbpink" id="wbpink" hidden>'+esc(W('fx.p.pink_tag'))+'</div><p class="wbmodel" id="wbmodel">'+esc(W('page.model'))+'</p></div><div class="wb-secs" id="wbsecs">'
    +'<nav class="wb-nav" id="wbnav" aria-label="'+esc(W('page.jump'))+'">'+nav.map(n=>'<button type="button" data-wbgo="'+n[0]+'" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">'+WB_ICON[n[0]]+'</svg><span>'+esc(W(n[1]))+'</span><b'+(n[3]?' id="'+n[3]+'"':'')+'>'+(n[2]||'')+'</b></button>').join('')+'</nav>'
    +'<div class="wb-sub" id="wbsubtabs" hidden></div>'
-   +'<div class="wbcol" id="wbcA">'+(TK?'<section class="wbs" id="s-takes"><h3 class="wbh"><span>'+esc(W('sections.takes'))+'</span></h3>'+TK+'</section>':'')+(RK?'':'<section class="wbs" id="s-video"><h3 class="wbh"><span>'+esc(W('sections.video'))+'</span></h3>'+videoHtml+wbStartHtml(a)+wbFrameHtml()+'</section>'+wbPartsSection(a)
+   +'<div class="wbcol" id="wbcA">'+(bldHas(a)?bldSection(a):'')+(TK?'<section class="wbs" id="s-takes"><h3 class="wbh"><span>'+esc(W('sections.takes'))+'</span></h3>'+bldRedo(a)+TK+'</section>':'')+(RK?'':'<section class="wbs" id="s-video"><h3 class="wbh"><span>'+esc(W('sections.video'))+'</span></h3>'+(TK?'':bldRedo(a))+videoHtml+wbStartHtml(a)+wbFrameHtml()+'</section>'+wbPartsSection(a)
    +'<section class="wbs" id="s-edit"><h3 class="wbh"><span>'+esc(W('sections.edit'))+'</span></h3><p class="hint cuthint">'+esc(W('cut.hint'))+'</p><div id="edroot"></div></section>')
    +'<section class="wbs" id="s-timing"><h3 class="wbh"><span>'+esc(W('sections.timing'))+'</span></h3>'+wbTimingHtml(a)+'</section></div><div class="wbcol" id="wbcB">'
    +'<section class="wbs wbhost" id="s-layers"><b id="wbnavstage" hidden></b><b id="wbnavfx" hidden></b><b id="wbnavsound" hidden></b>'+wbStageSection(a)+wbFxSection(a)+wbSoundSection(a)+wbLastingSection(a)+wbAnswerSection(a)+wbSetSection(a)+'</section></div><div class="wbcol" id="wbcC"><section class="wbs wbhost" id="s-more"><section class="wbs" id="s-versions"><h3 class="wbh"><span>'+esc(W('sections.versions'))+'</span></h3><p class="hint" id="wbfinline" style="margin:0 0 8px"></p>'
@@ -2811,7 +2972,7 @@ function fxPickerHtml(){
   const ids=FXD?Object.keys(FXD.fx):[];
   return '<div class="fxpick"><p class="hint" style="margin:0 0 6px">'+esc(W('fx.p.adding'))+'</p><div class="fxgrid">'+ids.map(id=>'<button type="button" class="fxtile" data-fx="pick" data-v="'+esc(id)+'">'+fxSample(id)+'<b>'+esc(fxName(id))+'</b></button>').join('')+'</div><button type="button" data-fx="pickno">'+esc(W('fx.p.cancel'))+'</button></div>';
 }
-function wbAllPaint(){wbFramePaint();wbStartPaint();wbFxPaint();wbStagePaint();wbSoundPaint();wbLsPaint();wbAnPaint();wbSpPaint();}
+function wbAllPaint(){bldPaint();wbFramePaint();wbStartPaint();wbFxPaint();wbStagePaint();wbSoundPaint();wbLsPaint();wbAnPaint();wbSpPaint();}
 function wbFxPaint(){
   const el=$('wbfx');if(!el||!WB.a||!FXD)return;
   const l=fxList();if(WB.fxOpen>=l.length)WB.fxOpen=-1;
@@ -3536,7 +3697,7 @@ function wbStgScopeHtml(){
 }
 
 // ---- movebench13: the start picture of a move: ONE held thing, the rest worn ----
-// A video model holds one thing at a time (Pipeline Lock, WO-01H): a second prop is worn, clipped flat on the belt, and its effect is a Battle Lab effect. The picture is made from the
+// A video model holds one thing at a time (CLAUDE.md, One held prop, WO-01H): a second prop is worn, clipped flat on the belt, and its effect is a Battle Lab effect. The picture is made from the
 // Hero picture with only the hand band edited, in the Art Library (entry start-<who>-<move>); this section writes the settings, the move-apply job adds the entry.
 const stGet=()=>((WB.draft&&WB.draft.start)||null);
 const stApplicable=a=>a&&a.kind==='move'&&!!a.owner;
@@ -3660,11 +3821,12 @@ async function openPlayer(animId){takePvOff();
   if(!GUIDE&&GUIDE_P)await GUIDE_P;
   if(!MANI&&MANI_P)await MANI_P;
   if(!WORDS&&WORDS_P)await WORDS_P;
+  if(!PLANS&&PLANS_P)await PLANS_P;
   const a=ANIM_BY[animId];if(!a)return;PL.a=a;PL.on=false;cancelAnimationFrame(PL.raf);PL.D=null;PL.img=null;PL.t=0;PL.speed=1;
   const stage=msg=>'<div id="stage"><canvas id="cv" width="2" height="2"></canvas><div id="hitflag">HIT</div>'+(msg?'<div class="msg">'+msg+'</div>':'')+'</div>';
   const S=$('sheet');S.dataset.mode='bench';S.classList.add('open');$('dim').classList.add('open');S.scrollTop=0;
   wbOpen(a);WB.small=false;
-  const done=()=>{WB.pin=false;WB.small=false;$('dim').classList.add('open');benchAttach(a);initMake(a);wbShow(WB.sec&&$('s-'+WB.sec)?WB.sec:($('s-takes')?'takes':$('s-video')?'video':'timing'));wbPaint();wbAllPaint();wbScroll();wbSend();wbLoadFile(a);const bd=$('wbbody');if(bd)bd.scrollTop=0;};
+  const done=()=>{WB.pin=false;WB.small=false;$('dim').classList.add('open');benchAttach(a);initMake(a);wbShow($('s-build')&&!a.video?'build':WB.sec&&$('s-'+WB.sec)?WB.sec:($('s-takes')?'takes':$('s-video')?'video':'timing'));wbPaint();wbAllPaint();wbScroll();wbSend();wbLoadFile(a);const bd=$('wbbody');if(bd)bd.scrollTop=0;};
   if(a.kind==='ruckus'){S.innerHTML=wbHtml(a,'');done();return;}   // movebench15: nothing to play and nothing to make: the preview, then Timing, Stage, Effects and Sound
   if(!a.clip){
     S.innerHTML=wbHtml(a,stage(a.kind==='state'?'No video yet. In a fight this moment shows one of their other videos until its own is made.':a.kind==='answer'?'No video yet. When what the move left behind answers a hit, the answer plays without the counter video.':'No video yet. In a fight this '+(a.kind==='act'?'attack':'move')+' uses the standard '+(a.shape?words(a.shape)+' ':'')+'motion every move shares.')+genBlock(a));
@@ -3765,9 +3927,9 @@ function edHtml(){
     return '<div class="ed-row'+(sel?' sel':'')+(p.del?' del':'')+'" data-i="'+i+'"><div><input type="text" maxlength="40" data-ed="name" data-i="'+i+'" value="'+esc(p.name||'')+'" placeholder="'+esc(W('edit.part',{n:i+1}))+'" aria-label="Name of part '+(i+1)+'"></div><div><button type="button" data-ed="del" data-i="'+i+'"'+(r.parts.length<2&&!p.del?' disabled':'')+'>'+esc(W(p.del?'edit.undel':'edit.del'))+'</button></div>'
      +'<div class="sub"><span>'+esc(W('edit.pics',{a:p.from+1,b:p.to+1}))+'</span><label>'+esc(W('edit.speed'))+' <select data-ed="speed" data-i="'+i+'"'+(p.del?' disabled':'')+'>'+ED_SPEEDS.map(v=>'<option value="'+v+'"'+(v===p.speed?' selected':'')+'>'+esc(ED_SPEEDW[v])+'</option>').join('')+'</select></label>'
      +'<label>'+esc(W('edit.hold'))+' <select data-ed="hold" data-i="'+i+'"'+(p.del?' disabled':'')+'>'+ED_HOLDS.map((v,j)=>'<option value="'+v+'"'+(v===edHoldSecs(p)?' selected':'')+'>'+esc(W('edit.hold'+j))+'</option>').join('')+'</select></label></div></div>';}).join('')+'</div>';
-  const before=D.n*ED.tick/1000,now=seq.length*ED.tick/1000,sg=typeof wbStage==='function'?wbStage(ED.a):null,B=sg&&sg.budget?sg.budget:0,tl=BENCH.tl&&BENCH.tl.id===ED.a.id?BENCH.tl:null,whole=tl?tl.len:now;
-  const dlt=Math.round((now-before)*10)/10,tg=B?(Math.abs(whole-B)<0.05?W('edit.ontarget'):whole>B?W('edit.over',{s:Math.round((whole-B)*10)/10}):W('edit.under',{s:Math.round((B-whole)*10)/10})):W('edit.notarget');
-  h+='<div class="ed-len" id="edlen"><div>'+esc(W('edit.before_len'))+'<b id="edbefore">'+wbFmt(Math.round(before*10)/10)+' s</b></div><div>'+esc(W('edit.now_len'))+'<b id="ednow">'+wbFmt(Math.round(now*10)/10)+' s</b>'+(dlt?(dlt>0?'+':'')+dlt+' s':'')+'</div><div>'+esc(W('edit.target'))+'<b id="edtarget">'+(B?wbFmt(B)+' s':'-')+'</b><span id="edover">'+esc(tg)+'</span></div></div>';
+  const before=D.n*ED.tick/1000,now=seq.length*ED.tick/1000,sg=typeof wbStage==='function'?wbStage(ED.a):null,B=sg&&sg.limit?sg.limit:0,tl=BENCH.tl&&BENCH.tl.id===ED.a.id?BENCH.tl:null,whole=tl?tl.len:now;
+  const dlt=Math.round((now-before)*10)/10,tg=B?(whole>B+0.05?W('edit.over',{s:Math.round((whole-B)*10)/10}):W('edit.ontarget')):W('edit.notarget');
+  h+='<div class="ed-len" id="edlen"><div>'+esc(W('edit.before_len'))+'<b id="edbefore">'+wbFmt(Math.round(before*10)/10)+' s</b></div><div>'+esc(W('edit.now_len'))+'<b id="ednow">'+wbFmt(Math.round(now*10)/10)+' s</b>'+(dlt?(dlt>0?'+':'')+dlt+' s':'')+'</div><div>'+esc(W('edit.target'))+'<b id="edtarget">'+(B?wbFmt(B)+' s':'-')+'</b><span id="edover"'+(B&&whole>B+0.05?' class="lenover"':'')+'>'+esc(tg)+'</span></div></div>';
   const mid=r.parts.some((p,i)=>p.del&&i>0&&i<r.parts.length-1&&r.parts.slice(0,i).some(q=>!q.del)&&r.parts.slice(i+1).some(q=>!q.del));
   h+='<div id="ednotes">'+(r.parts.some(p=>!p.del&&p.speed<0.75)?'<p class="ed-note">'+esc(W('edit.limit_slow'))+'</p>':'')+(r.parts.some(p=>!p.del&&p.hold)?'<p class="ed-note">'+esc(W('edit.limit_hold'))+'</p>':'')+(mid?'<p class="ed-note">'+esc(W('edit.limit_del'))+'</p>':'')
    +'<p class="ed-note">'+esc(W('edit.limit_all'))+'</p></div>';
