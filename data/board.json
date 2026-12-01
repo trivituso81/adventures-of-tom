@@ -11010,10 +11010,10 @@
    "id": "c-b3port3",
    "tag": "b3port3",
    "lane": "claude",
-   "col": "prog",
+   "col": "up",
    "theme": "Battle System",
    "title": "Battle screen in the game 3: cards, Combo bar, plates",
-   "next": "Waits on the card Battle screen in the game 2: the list of moves. Then builds the party cards, the Combo bar and the monster plates. Starts by itself (Sonnet 5.5, effort medium).",
+   "next": "Rescue chose START NEXT: the first conversation shipped nothing. Prompt now also names plan section I5 (R29 to R35). Starts by itself (Sonnet 5.5, effort medium).",
    "blocks": [
     "c-b3port4"
    ],
@@ -11031,7 +11031,7 @@
     ],
     "model": "Claude Sonnet 5.5 (row B: the steps are written in the plan's section Port to the game and in the Built notes of the cards before, the mock is the spec, and the parity check catches mistakes)",
     "effort": "medium (the steps are known)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/b3story-plan.md: the section Port to the game (G1 to G6) is what you follow, and sections Fine tune 2 with F8 to F11 say why each thing looks the way it does. The mock is the measure: battle-story.html, source claude/battleux-mock2/src/ (app.js, app.css, ui.css, ui2.css). Do not redesign anything; where the game cannot do what the mock does, stop and write the reason on this card. Battle 3 only (#battle.v3); battle 2 is untouched; no rule, number or move changes. Then read card c-b3port3 in data/board.json. Your first push is the commit board: start c-b3port3. Read the Built notes of stages 1 and 2. Build stage 3 of G5: #b3-cards (the mock's renderCards: wide cards, the acting card gold with its triangle, HP bar, Pep dots with spend and gain, the Pep pill, the preview pills, a tap aims), #b3-combo (the gauge with its pins, the medallion, the Double Team and Family Ruckus marks, a tap on a lit mark uses it), the monster info under one monster, #b3-plate and #b3-strips with nudgeStrips. Review list lines R12 to R15, each with a test. For R13 the test measures the Pep pill at all six sizes and on the rotated iPhone and fails if any part of it is outside the battle screen or closer than 8 px to the Pep row above it. Keep the five-monster plates exactly as the mock has them (card c-b3story-five changes them later). Purge the old party strip, the Combos meter and their CSS. Before pushing, pass every gate of G1: python3 tools/b3port_test.py --stage 3 (all stages up to this one), a test for every line of the review list G4 marked with this card's number, the picture claude/battleux-mock2/port/stage3.jpg (mock left, game right, 951 x 648, this card's states) which you look at, a look at the game at the other five sizes and the rotated iPhone, node tools/b3-sim.js check, python3 tools/b3_test.py, python3 tools/smoke.py, and the purge with a grep. Never loosen a gate to pass it. Two misses the same way: stop and write \"ended without shipping\" with the reason. Write a short Built note for this stage at the end of the plan (what the next card must know). Build name b3port3; this card's after is nothing for Tom: c-b3port4. Added 11-30 after Tom signed off the two mock passes: also read plan sections H, I and I3 (review lines R18 to R27); they were settled after this prompt was written and win over G where they differ. The mock source also has callouts.js and callouts.css. The new engine file is engine/b3-book.js with b3-book.css (engine/b3-story.js already exists and is something else). Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/b3story-plan.md: the section Port to the game (G1 to G6) is what you follow, and sections Fine tune 2 with F8 to F11 say why each thing looks the way it does. The mock is the measure: battle-story.html, source claude/battleux-mock2/src/ (app.js, app.css, ui.css, ui2.css). Do not redesign anything; where the game cannot do what the mock does, stop and write the reason on this card. Battle 3 only (#battle.v3); battle 2 is untouched; no rule, number or move changes. Then read card c-b3port3 in data/board.json. Your first push is the commit board: start c-b3port3. Read the Built notes of stages 1 and 2. Build stage 3 of G5: #b3-cards (the mock's renderCards: wide cards, the acting card gold with its triangle, HP bar, Pep dots with spend and gain, the Pep pill, the preview pills, a tap aims), #b3-combo (the gauge with its pins, the medallion, the Double Team and Family Ruckus marks, a tap on a lit mark uses it), the monster info under one monster, #b3-plate and #b3-strips with nudgeStrips. Review list lines R12 to R15, each with a test. For R13 the test measures the Pep pill at all six sizes and on the rotated iPhone and fails if any part of it is outside the battle screen or closer than 8 px to the Pep row above it. Keep the five-monster plates exactly as the mock has them (card c-b3story-five changes them later). Purge the old party strip, the Combos meter and their CSS. Before pushing, pass every gate of G1: python3 tools/b3port_test.py --stage 3 (all stages up to this one), a test for every line of the review list G4 marked with this card's number, the picture claude/battleux-mock2/port/stage3.jpg (mock left, game right, 951 x 648, this card's states) which you look at, a look at the game at the other five sizes and the rotated iPhone, node tools/b3-sim.js check, python3 tools/b3_test.py, python3 tools/smoke.py, and the purge with a grep. Never loosen a gate to pass it. Two misses the same way: stop and write \"ended without shipping\" with the reason. Write a short Built note for this stage at the end of the plan (what the next card must know). Build name b3port3; this card's after is nothing for Tom: c-b3port4. Added 11-30 after Tom signed off the two mock passes: also read plan sections H, I and I3 (review lines R18 to R27); they were settled after this prompt was written and win over G where they differ. The mock source also has callouts.js and callouts.css. The new engine file is engine/b3-book.js with b3-book.css (engine/b3-story.js already exists and is something else). Attach trivituso81/adventures-of-tom with push access (add_repo). Rescue note 12-01: the first conversation pushed nothing but its start commit. Also read plan section I5 (R29 to R35, built by b3storyv): the move list now sits directly LEFT of the member whose turn it is, with a pointer and a hanging scroll, so place the cards and Combo bar around that and keep R29 and R33 true (the scroll never lies on a party card). Work in small steps and push at each green gate; if a gate cannot pass, write 'ended without shipping' with the reason."
    },
    "history": [
     {
@@ -11053,6 +11053,11 @@
     {
      "d": "2026-12-01",
      "t": "Rescue started (Quiet: the conversation may have stopped). One automatic session decides: finish it, back to Tom, start next, or retire."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Rescue: first conversation pushed only its start commit; prompt updated with plan section I5 and the card returned to Up next.",
+     "at": "2026-12-01T16:33:34.807968+00:00"
     }
    ],
    "auto": true,
@@ -11062,8 +11067,7 @@
     "why": "Quiet: the conversation may have stopped",
     "url": "https://claude.ai/code/cse_01RXeukFDGh8AQUCoxc3ZQfg",
     "prev": "https://claude.ai/code/session_01RXeukG2rfCMBrSmRwfZASp"
-   },
-   "started_at": "2026-12-01T16:28:41+00:00"
+   }
   },
   {
    "id": "c-b3port4",
