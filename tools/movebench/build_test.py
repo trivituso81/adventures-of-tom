@@ -13,7 +13,15 @@ B9 Make this picture adds ONE prop row to the queue (the picture, the prompt wit
 B10 Upload my own saves the file on branch guidegen and adds a prop row with `upload`; a row that is done shows Use this one, which asks for the picture to be put in the game; a failed row says why and offers Try again;
 B11 Settings for this one changes only this move (assembly.settings.picture), shows the new price, and Back to the character and the defaults removes it; the draft passes the schema;
 B12 the Settings tab lists Pictures and Videos, a change is saved to data/guide-defaults.json on main, a value the model does not accept is not sent;
-B13 nothing scrolls sideways and no page error at phone, Duo and desktop sizes."""
+B13 nothing scrolls sideways and no page error at phone, Duo and desktop sizes.
+partsflow3 (Step 3, Videos):
+B14 step 3 is locked until the plan is approved and saved and says why; once open there is one card for each part with its first and last picture, the price of its video and a prompt that is the template with the part's action; nothing is made by looking;
+B15 Make this video adds ONE video row for that part (part, first, last, who, the resolved settings, the prompt, the join to the next part, a cap) and a second tap makes no second row;
+B16 a done row shows the checks as plain lines (a failed one starts with Look closely), the seed, and Use this one, Watch it, Make it again with the same seed, Make another, Upload my own video;
+B17 Use this one asks for the take to be put in the game (use wanted); Make it again with the same seed adds a row that carries that seed; Upload my own saves the file on branch guidegen and adds an own row with the part;
+B18 Settings for this one changes only this part (parts[].settings), the price follows, the plan stays approved, an unsaved change locks step 3 until Save draft, and Back to the move's values removes it;
+B19 the schema accepts parts[].join {to_next, px, checked} and refuses a join that is not one of stand, hidden, jump;
+B20 nothing scrolls sideways and no page error at phone, Duo and desktop sizes."""
 import os, sys, re, json, base64, threading, http.server, socketserver, functools
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -91,7 +99,7 @@ with sync_playwright() as p:
         tab(pg)
         chips = pg.evaluate("[...document.querySelectorAll('.bldchips .chip')].map(c=>[c.innerText.replace(/\\s+/g,' '),c.classList.contains('on'),c.classList.contains('lock'),c.title])")
         check('B1 %s: four step chips, step 1 on' % name, len(chips) == 4 and chips[0][1] and chips[0][0].startswith('1 Plan') and not any(c[1] for c in chips[1:]), chips)
-        check('B1 %s: steps 2 to 4 are locked and say what they will do' % name, all(c[2] and len(c[3]) > 40 for c in chips[1:]) and 'Approve the plan first' in chips[1][0] and all('Not open yet' in c[0] for c in chips[2:]), chips)
+        check('B1 %s: steps 2 to 4 are locked and say what they will do' % name, all(c[2] and len(c[3]) > 40 for c in chips[1:]) and 'Approve the plan first' in chips[1][0] and 'Approve the plan first' in chips[2][0] and 'Not open yet' in chips[3][0], chips)
         check('B1 %s: no page text sideways' % name, pg.evaluate("(()=>{const s=document.getElementById('sheet')||document.body;return s.scrollWidth<=s.clientWidth+1})()"))
         # B2
         check('B2 %s: a first draft says Not approved yet' % name, 'Not approved yet' in txt(pg, '#bldst'))
@@ -213,6 +221,80 @@ with sync_playwright() as p:
             check('B12 a video length the model does not accept is not sent', 'whole number from 2 to 30' in txt(pg, '#detail') and FILES[('main', 'data/guide-defaults.json')]['doc']['defaults']['video']['duration'] == 5, txt(pg, '#detail')[-200:])
         check('B13 %s: the Settings screen does not scroll sideways' % name, pg.evaluate("(()=>{const s=document.getElementById('detail');return !s||s.scrollWidth<=s.clientWidth+1})()"))
         check('B13 %s: no page error in the new screens' % name, not errs, errs)
+
+        # B14 .. B20 (partsflow3)
+        fput('guideq', 'queue.json', {'v': 1, 'items': {}}); fput('guidegen', 'takes.json', {'anims': {}})
+        open_move(pg, JOLID); tab(pg); pg.wait_for_selector('#bldvids .bldvidc', timeout=20000)
+        try: pg.wait_for_function("document.querySelectorAll('#bldvids .bldvidc [data-bldva=make]').length==4", timeout=10000)
+        except Exception: pass
+        vc = pg.evaluate("[...document.querySelectorAll('#bldvids .bldvidc')].map(c=>c.innerText.replace(/\\s+/g,' '))")
+        check('B14 %s: Just One Lick has a card for each of its four parts, each with its price' % name, len(vc) == 4 and all('Make this video ($0.70)' in c for c in vc), vc)
+        check('B14 %s: each card shows the first and the last picture side by side' % name, all('First picture' in c and 'Last picture' in c for c in vc) and pg.locator('#bldvids .bldpair img').count() == 8)
+        check('B14 %s: chip 3 is on' % name, pg.evaluate("document.getElementById('bldchip3').classList.contains('on')"))
+        check('B14 %s: nothing was made by looking' % name, not FILES[('guideq', 'queue.json')]['doc']['items'])
+        if name == 'phone':
+            pr = pg.evaluate("document.querySelector('#bldvids .bldvidc .bldprompt').textContent")
+            check('B14 the prompt is the template with the part\'s action and the length from the settings', 'Pull the lollipop out of her hoodie pocket' in pr and 'about 5 seconds' in pr and '{' not in pr and 'MOTION:' in pr and 'flat magenta' in pr and ' left hand' not in pr.lower(), pr[:400])
+            open_move(pg, LAVA); tab(pg); pg.wait_for_selector('#bldvids .bldvidc', timeout=20000); pg.wait_for_timeout(400)   # approved earlier in this test and not saved: the page keeps the draft
+            check('B14 an approved plan that is not saved yet keeps the videos shut and says Save draft', 'Save draft first' in txt(pg, '#bldvids') and pg.locator('#bldvids [data-bldva=make]').count() == 0, txt(pg, '#bldvids')[:300])
+            open_move(pg, JOLID); tab(pg); pg.wait_for_selector('#bldvids [data-bldva=make]', timeout=20000)
+            pg.click('#bldvids [data-bldva=make] >> nth=0'); pg.wait_for_timeout(1500)
+            items = FILES[('guideq', 'queue.json')]['doc']['items']; it = list(items.values())[0] if items else {}
+            check('B15 one tap adds ONE video row for the pull part with its pictures, settings, prompt and join', len(items) == 1 and it.get('kind') == 'video' and it.get('part') == 'pull' and it.get('first') == 'hero' and it.get('last') == 'lollipop' and it.get('who') == 'rose'
+                  and it.get('route') == 'wan' and it['settings']['endpoint'] == 'alibaba/wan-3.0-prime/image-to-video' and it['settings']['duration'] == 5 and 'Pull the lollipop' in it['prompt'] and it['next'] == {'first': 'lollipop', 'same': True, 'hidden': False}
+                  and it['lastPart'] is False and it['take'] == 1 and it['anim'] == JOLID and 0 < it['cap'] <= 2, it)
+            pg.wait_for_timeout(500)
+            c0 = pg.evaluate("document.querySelectorAll('#bldvids .bldvidc')[0].innerText.replace(/\\s+/g,' ')")
+            check('B15 the card says it is in line and offers no second Make; the other cards still do', 'In line' in c0 and 'Make this video' not in c0 and pg.locator('#bldvids [data-bldva=make]').count() == 3, c0)
+            rid = list(items)[0]
+            ck = [{'id': 'first', 'ok': True, 'say': 'The video starts on the first picture (within 15 px).'}, {'id': 'last', 'ok': False, 'say': 'The video ends 65 px left of where the last picture it was given puts the person.'},
+                  {'id': 'join', 'ok': True, 'say': 'This part ends where the next one starts: the same picture, within 15 px.'}]
+            fput('guidegen', 'takes.json', {'anims': {JOLID + '#pull': {'takes': [{'n': 1, 'at': items[rid]['at'], 'video': 'takes/x/t1.mp4', 'marks': {'first': 1, 'last': 60}, 'checks': ck, 'join': {'to_next': 'stand', 'px': 3, 'checked': True}, 'request': {'seed': 4242}}], 'spent': 0.7}}})
+            FILES[('guideq', 'queue.json')]['doc']['items'][rid].update({'state': 'done', 'cost': 0.7, 'result': {'n': 1}, 'request': {'seed': 4242}})
+            pg.evaluate("qRead()"); pg.wait_for_selector('#bldvids [data-bldva=use]', timeout=15000); pg.wait_for_timeout(500)
+            c0 = pg.evaluate("document.querySelectorAll('#bldvids .bldvidc')[0].innerText.replace(/\\s+/g,' ')")
+            check('B16 a done row shows the checks as plain lines and the failed one says Look closely', 'Look closely: The video ends 65 px left' in c0 and 'starts on the first picture' in c0 and 'Seed 4242' in c0, c0)
+            check('B16 it offers Use this one, Watch it, Make it again with the same seed, Make another and Upload a different one', all(w_ in c0 for w_ in ('Use this one', 'Watch it', 'Make it again, same seed ($0.70)', 'Make another ($0.70)', 'Upload a different one')), c0)
+            check('B16 the running total is what the row cost', '$0.70' in txt(pg, '#bldvspent'), txt(pg, '#bldvspent'))
+            pg.click('#bldvids [data-bldva=use] >> nth=0'); pg.wait_for_timeout(1200)
+            u = FILES[('guideq', 'queue.json')]['doc']['items'][rid].get('use') or {}
+            check('B17 Use this one asks for the take to be put in the game (use wanted) and the page says so', u.get('state') == 'wanted' and 'Putting it in the game' in txt(pg, '#bldvids'), (u, txt(pg, '#bldvids')[:200]))
+            FILES[('guideq', 'queue.json')]['doc']['items'][rid]['use'] = None; pg.evaluate("qRead()"); pg.wait_for_selector('#bldvids [data-bldva=same]', timeout=10000)
+            pg.click('#bldvids [data-bldva=same] >> nth=0'); pg.wait_for_timeout(1500)
+            rows = [i for i in FILES[('guideq', 'queue.json')]['doc']['items'].values() if i['id'] != rid]
+            check('B17 Make it again, same seed adds a second row, take 2, carrying seed 4242' , len(rows) == 1 and rows[0]['take'] == 2 and rows[0].get('seed') == 4242 and rows[0]['part'] == 'pull', rows)
+            FILES[('guideq', 'queue.json')]['doc']['items'] = {}; fput('guidegen', 'takes.json', {'anims': {}}); pg.evaluate("qRead()"); pg.wait_for_timeout(600)
+            with pg.expect_file_chooser() as fc: pg.click('#bldvids [data-bldva=up] >> nth=1')
+            fc.value.set_files({'name': 'lick.mp4', 'mimeType': 'video/mp4', 'buffer': b'\x00\x00\x00\x18ftypmp42' + b'\x00' * 64})
+            pg.wait_for_timeout(2200)
+            ups = [k for k in FILES if k[0] == 'guidegen' and k[1].startswith('uploads/vid-') and 'lick' in k[1]]
+            rows = [i for i in FILES[('guideq', 'queue.json')]['doc']['items'].values() if i.get('replay')]
+            check('B17 Upload my own saves the file on branch guidegen and adds an own row for the lick part', len(ups) == 1 and len(rows) == 1 and rows[0]['route'] == 'own' and rows[0]['part'] == 'lick' and rows[0]['replay'] == ups[0][1] and rows[0]['cap'] == 0 and rows[0]['first'] == 'lollipop', (ups, rows))
+            FILES[('guideq', 'queue.json')]['doc']['items'] = {}; pg.evaluate("qRead()"); pg.wait_for_timeout(600)
+            pg.evaluate("document.querySelector('[data-k=vset-pull]').open=true")
+            pg.fill('[data-bldvset="pull|duration"]', '3'); pg.dispatch_event('[data-bldvset="pull|duration"]', 'change'); pg.wait_for_timeout(500)
+            A = asm(pg); q0 = next(q for q in A['parts'] if q['id'] == 'pull')
+            check('B18 Settings for this one writes only this part (parts[].settings.duration 3)', q0.get('settings') == {'duration': 3} and all('settings' not in q for q in A['parts'] if q['id'] != 'pull'), q0)
+            c0 = pg.evaluate("document.querySelectorAll('#bldvids .bldvidc')[0].innerText.replace(/\\s+/g,' ')")
+            check('B18 the price follows the setting ($0.42 for 3 s) and the plan stays approved', 'cost $0.42' in c0 or '$0.42' in c0, c0)
+            check('B18 the plan is still built/approved (no Not approved yet)', 'Not approved yet' not in txt(pg, '#bldst'), txt(pg, '#bldst'))
+            check('B18 an unsaved change keeps Make shut and says Save draft first', 'Save draft first' in txt(pg, '#bldvids') and pg.locator('#bldvids [data-bldva=make]').count() == 0, txt(pg, '#bldvids')[:200])
+            E, W = [], []; schema.check_assembly(A, 'assembly', schema.ctx(), E, W)
+            check('B18 the settings the page writes pass the move file schema', not [e for e in E if 'settings' in e], E)
+            pg.evaluate("document.querySelector('[data-k=vset-pull]').open=true"); pg.click('#bldvids [data-bldva=setreset] >> nth=0'); pg.wait_for_timeout(500)
+            check('B18 Back to the move\'s values removes it and step 3 opens again', not any('settings' in q for q in asm(pg)['parts']) and pg.locator('#bldvids [data-bldva=make]').count() == 4, asm(pg)['parts'][0])
+            # B19 the schema
+            ok_ = copy_ = json.loads(json.dumps(A)); jq = ok_['parts'][0]; jq['join'] = {'to_next': 'stand', 'px': 3, 'checked': True}
+            E1, W1 = [], []; schema.check_assembly(ok_, 'assembly', schema.ctx(), E1, W1)
+            jq['join'] = {'to_next': 'teleport', 'px': 3, 'checked': True}
+            E2, W2 = [], []; schema.check_assembly(ok_, 'assembly', schema.ctx(), E2, W2)
+            jq['join'] = {'to_next': 'jump', 'px': -4}
+            E3, W3 = [], []; schema.check_assembly(ok_, 'assembly', schema.ctx(), E3, W3)
+            check('B19 a join of stand, hidden or jump with a whole px passes the schema', not [e for e in E1 if 'join' in e or 'unknown field' in e], E1)
+            check('B19 a join that is not stand, hidden or jump, or has a negative distance, is refused', any('join' in e for e in E2) and any('join' in e for e in E3), (E2, E3))
+        check('B20 %s: step 3 does not scroll sideways' % name, pg.evaluate("(()=>{const s=document.getElementById('sheet')||document.body;return s.scrollWidth<=s.clientWidth+1})()"))
+        pg.screenshot(path='/tmp/build3-%s.png' % name, full_page=False)
+        check('B20 %s: no page error in step 3' % name, not errs, errs)
         # B4
         open_move(pg, LAVA)
         pg.evaluate("ANIM_BY['move:the_floor_is_lava'].video=''; openPlayer('move:the_floor_is_lava')"); pg.wait_for_timeout(1500)

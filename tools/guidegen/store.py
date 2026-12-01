@@ -207,6 +207,11 @@ FIELDS = {'run', 'fal', 'svc', 'tries', 'cost', 'why', 'do', 'result', 'note', '
 # partsflow2: kind `prop` is one picture of a character holding a prop (picture: its id in the move's assembly.pictures, upload: a file Tom sent instead of making one).
 # It is NOT a start picture: the hero logic of the pic lane (the newest picture or upload of a person is applied by itself) never sees it; it is used only when Tom taps Use this one.
 KINDS = {'picture': 'pic', 'upload': 'pic', 'prop': 'pic', 'video': 'vid'}
+
+
+def akey(it):
+    """partsflow3: where a row's takes are kept in takes.json and where a use request names it: the animation id, or `<animation id>#<part id>` for one part of a move."""
+    return '%s#%s' % (it['anim'], it['part']) if it.get('part') else it['anim']
 PIC_ID = re.compile(r'^[a-z0-9_]+$')
 FINISHED = ('done', 'failed', 'cancelled')
 
@@ -265,6 +270,11 @@ def add(item):
         pid = item.get('picture') or ''
         if not (PIC_ID.match(pid) and pid != 'hero'): raise Refused('a prop row names its picture (letters, numbers, underscores, not hero)')
         if not item.get('who'): raise Refused('a prop row needs who')
+    if item['kind'] == 'video' and item.get('part'):   # partsflow3: one video of one part of a move, made from its first and its last picture
+        for k in ('part', 'first', 'last'):
+            if not PIC_ID.match(str(item.get(k) or '')): raise Refused('a part video names its %s (letters, numbers, underscores)' % k)
+        if not item.get('who'): raise Refused('a part video needs who')
+        if (item.get('route') or 'wan') != 'wan' and not item.get('replay'): raise Refused('a part video is made on the family route (wan) or uploaded')
     sp = item.get('startPic') or ''
     if sp and not (item['kind'] == 'video' and re.match(r'^art/clips/start/[a-z0-9]+-[a-z0-9-]+\.png$', sp) and not sp.endswith('-hero.png')):
         raise Refused('startPic must be a move start picture of a video row: art/clips/start/<who>-<move>.png')   # movebench13: the one new field a row may carry

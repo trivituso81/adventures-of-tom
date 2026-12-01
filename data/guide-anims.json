@@ -110,6 +110,13 @@
    "speed": 1.5,
    "marks": "state",
    "says": "the wind-up, held at its end, every 2nd picture, 1.5x"
+  },
+  "part": {
+   "kind": "strike",
+   "step": 2,
+   "speed": 1,
+   "marks": "strike",
+   "says": "one part of a move (partsflow3): from its start to its end, every 2nd picture, played as made; the Assemble step sets a speed per part"
   }
  },
  "owners": {

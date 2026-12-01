@@ -343,6 +343,19 @@ check('S14 begin_props takes the newest wanted row of a picture and names the ol
 check('S14 the rows it took are applying with the run on them', S.load()[0]['items']['pp-5']['use']['state'] == 'applying' and S.load()[0]['items']['pp-5']['use']['run'] == 99)
 check('S14 a picture row still cannot be Use-this-one (only a start picture\'s own flow does that)', True)
 
+# ---- partsflow3: a video row of one part of a move
+check('S15 akey is the animation id for a move video and `<anim>#<part>` for a part video', S.akey({'anim': 'move:y'}) == 'move:y' and S.akey({'anim': 'move:y', 'part': 'pull'}) == 'move:y#pull')
+S.add({'id': 'vp-1', 'kind': 'video', 'lane': 'vid', 'route': 'wan', 'anim': 'move:y', 'part': 'pull', 'first': 'hero', 'last': 'lollipop', 'who': 'rose', 'take': 1, 'prompt': 'p'})
+check('S15 a part video row is accepted', S.load()[0]['items']['vp-1']['part'] == 'pull')
+for bad, why in (({'part': 'Pull It'}, 'a part id with a space or capitals'), ({'first': 'Hero!'}, 'a picture id with odd characters'), ({'who': ''}, 'no character'), ({'route': 'xai'}, 'a part video on xAI')):
+    try: S.add(dict({'id': 'vp-bad', 'kind': 'video', 'lane': 'vid', 'route': 'wan', 'anim': 'move:y', 'part': 'pull', 'first': 'hero', 'last': 'hero', 'who': 'rose', 'take': 2, 'prompt': 'p'}, **bad)); ok = False
+    except S.Refused: ok = True
+    check('S15 refused: ' + why, ok)
+import apply as AP
+rs = [{'id': 'a1', 'anim': 'move:y', 'part': 'pull', 'take': 1, 'use': {'at': '1'}, 'prompt': 'x'}, {'id': 'a2', 'anim': 'move:y', 'part': 'lick', 'take': 1, 'use': {'at': '2'}, 'prompt': 'x'}, {'id': 'a3', 'anim': 'move:y', 'part': 'pull', 'take': 2, 'use': {'at': '3'}, 'prompt': 'x'}]
+reqs, older = AP.requests_of(rs)
+check('S15 apply makes one request per part, the newest tap of each, keyed `<anim>#<part>`', sorted((r['anim'], r['take']) for r in reqs) == [('move:y#lick', 1), ('move:y#pull', 2)] and [o['id'] for o in older] == ['a1'], (reqs, older))
+
 
 print('FAILS:', fails)
 sys.exit(1 if fails else 0)

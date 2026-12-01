@@ -634,3 +634,14 @@ Plan: `claude/parts-flow-plan.md` sections 5a and 8. Step 2 opens when the plan 
 **Settings tab** (ADMIN > BATTLE GUIDE > Settings): Pictures and Videos. Shows `data/guide-defaults.json` (Tom's own fal run is the default) and a block per character; a change saves to main one value at a time, checked against `allowed` first (`defaults.py check`). Videos read their settings from phase 3. Lookup order for any setting: part, move, character, defaults (`defaults.resolve`).
 
 Tests: `python3 -I tools/guidegen/defaults_test.py`, `propfit_test.py`, `store_test.py` (S14), `worker_test.py` (T13), `apply_test.py` (A10), `python3 -I tools/movebench/build_test.py` (B8 to B13), `spec_test.py`.
+
+## The Build tab, step 3: Videos (partsflow3, 2026-12-01)
+
+Plan: `claude/parts-flow-plan.md` sections 5a, 6 and 8. Chip 3 turns on with the plan. One card for each part: the first and last picture side by side, the prompt (what will be sent), the price of ONE video with the settings shown, Make this video, Upload my own video, Settings for this one (this part only, `parts[].settings`). A card is shut, and says why, until the plan is approved and saved (Save draft, because the worker reads the move file on main), and until the part's pictures are in the game.
+
+- **Make this video** adds one `video` row (`part`, `first`, `last`, `who`, the resolved `settings`, the `prompt`, `next` {first, same, hidden} and `lastPart` for the join check, cap 2). The worker (`run_part_video`) sends the first and last picture as the first and last frame on one 720x1280 magenta canvas (`wangen.fit_frames`), on the Prime endpoint by default, with a random seed that is saved on the take. **Make it again, same seed** adds a row that carries that seed. Nothing is re-rolled by itself.
+- **The checks** (`tools/guidegen/partcheck.py`) run free on every take, made or uploaded, and are shown as lines on the take: first picture, last picture, size, background, join, length, phone memory. A line that starts Look closely says what is off; none of them blocks Use this one.
+- **Use this one** cuts the part's clip and wires the part of the move file to it (`use_take._use_part`); the game plays an assembly only when every part has a clip.
+- Rows and takes of a part are keyed `<animation id>#<part id>`; they never show among the move's own takes on the Video tab.
+- Tests: `tools/guidegen/partcheck_test.py`, `join_test.py`, `worker_test.py` T14, `take_test.py` T8, `store_test.py` S15, `tools/movebench/build_test.py` B14 to B20.
+

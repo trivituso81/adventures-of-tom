@@ -38,4 +38,5 @@ check('D15 a bad character value makes the file fail its check', any('rose' in e
 t = doc['prices']['picture']
 check('D16 one picture costs what fal publishes: $0.0613 at 2K medium (the default), $0.0415 at 1K, $0.1354 at 4K, more with high thinking', abs(D.picture_price(p, doc) - 0.0613) < 1e-9 and abs(D.picture_price({'resolution': '1K', 'thinking_level': 'medium'}, doc) - 0.0415) < 1e-9 and abs(D.picture_price({'resolution': '4K', 'thinking_level': 'medium'}, doc) - 0.1354) < 1e-9 and D.picture_price({'resolution': '2K', 'thinking_level': 'high'}, doc) > D.picture_price(p, doc), t)
 check('D17 a 5 second video at the defaults has a price', D.video_price(v, doc) > 0, D.video_price(v, doc))
+check('D18 partsflow3: the file holds the phone memory limit of a move (megabytes, measured) and the part checks read it', isinstance((doc.get('limits') or {}).get('move_memory_mb'), (int, float)) and 10 <= doc['limits']['move_memory_mb'] <= 100, doc.get('limits'))
 print('\nFAILS:', fails); sys.exit(1 if fails else 0)

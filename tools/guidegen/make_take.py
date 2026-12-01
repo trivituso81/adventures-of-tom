@@ -48,17 +48,20 @@ def default_gate(entry, video, marks, key, cap):
 
 def process(row, state, G, outdir, key=None, gate_fn=None, cap=0.08, use_gate=True, quiet=False):
     """One generator row -> one take in state['anims'][anim]. Returns the take."""
-    a = G['guide']['anims'].get(row['anim'])
-    if not a: raise ValueError('no animation %s in data/guide-anims.json' % row['anim'])
+    anim, _, part = row['anim'].partition('#')   # partsflow3: `<animation id>#<part id>` is one part of a move; its takes are kept under that whole key
+    a = G['guide']['anims'].get(anim)
+    if not a: raise ValueError('no animation %s in data/guide-anims.json' % anim)
     A = state.setdefault('anims', {}).setdefault(row['anim'], {'takes': [], 'spent': 0.0, 'stop': False, 'stopWhy': ''})
-    slug = a['slug']; n = int(row['take'])
+    slug = a['slug'] + ('-' + part if part else ''); n = int(row['take'])
     take = {'n': n, 'at': row.get('at') or time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'route': row.get('route') or a['route'], 'prompt': row.get('prompt') or '',
             'promptRev': row.get('promptRev', 0), 'note': row.get('note') or '', 'cost': round(float(row.get('cost') or 0), 4), 'status': 'new', 'gate': None}
     A['takes'] = [t for t in A['takes'] if t['n'] != n]
     if row.get('error') or not row.get('video') or not os.path.exists(row['video']):
         take.update(status='failed', why=str(row.get('error') or 'the generator made no video')[:300])
     else:
-        entry = RC.entry_for(dict(a, prompt=take['prompt'] or a['prompt']), G, existing=EXISTING.get(a.get('entry') or ''), root=G.get('root') or ROOT); kind = entry['clip']['kind']
+        if part: entry = RC.part_entry(anim, a, part, G, root=G.get('root') or ROOT, prompt=take['prompt'])
+        else: entry = RC.entry_for(dict(a, prompt=take['prompt'] or a['prompt']), G, existing=EXISTING.get(a.get('entry') or ''), root=G.get('root') or ROOT)
+        kind = entry['clip']['kind']
         folder = os.path.join(outdir, 'takes', slug); os.makedirs(folder, exist_ok=True)
         vid = os.path.join(folder, 't%d.mp4' % n); shutil.copyfile(row['video'], vid)
         take['video'] = 'takes/%s/t%d.mp4' % (slug, n)

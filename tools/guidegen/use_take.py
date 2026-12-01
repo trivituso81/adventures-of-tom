@@ -91,7 +91,38 @@ def use(req, state, root, G, tag):
         _rollback(root, snap); raise
 
 
+def _use_part(req, state, root, G, tag):
+    """partsflow3: Use this one on a take of ONE PART of a move (req.anim is `<animation id>#<part id>`). The video is kept as art/raw/clips/part-<clip>-t<n>.mp4, cut with the `part` recipe
+    (every 2nd picture, played as made; the Assemble step sets a speed per part) into data/clips/<clip>.js, and the part of the move's file (the draft's, else the live one) plays that clip and
+    records the join the take's checks measured. No Wan job, prompt file or Art Library entry is written: the take holds the request it was made with. A part that already had a clip keeps its
+    name, so the new take is cut over it and nothing is left behind."""
+    anim, part = req['anim'].split('#', 1)
+    a = G['guide']['anims'].get(anim)
+    if not a: raise RuntimeError('no animation %s' % anim)
+    A = (state.get('anims') or {}).get(req['anim']) or {}
+    t = next((x for x in A.get('takes', []) if x['n'] == int(req['take'])), None)
+    if not t or not t.get('video') or not t.get('marks'): raise RuntimeError('take %s of part %s of %s has no video and marks to use' % (req['take'], part, anim))
+    vsrc = os.path.join(state['_dir'], t['video'])
+    if not os.path.exists(vsrc): raise RuntimeError('the video of take %s is not on the branch any more' % req['take'])
+    entry = RC.part_entry(anim, a, part, G, root=root, prompt=(req.get('prompt') or t.get('prompt') or '').strip()); c = entry['clip']
+    clip_key = RC.part_clip_key(root, anim, a, part)
+    base = 'art/raw/clips/part-%s-t%d' % (c['id'], int(req['take'])); rel = base + '.mp4'; k = 2
+    while os.path.exists(os.path.join(root, rel)): rel = '%s-%d.mp4' % (base, k); k += 1
+    os.makedirs(os.path.dirname(os.path.join(root, rel)), exist_ok=True); shutil.copyfile(vsrc, os.path.join(root, rel))
+    args, words, kept = RC.bake_args(entry, os.path.join(root, rel), t['marks'])
+    stamp = '%s (%s part %s, take %s; %s)' % (rel, anim, part, req['take'], words)
+    r = subprocess.run([sys.executable, '-I', os.path.join(root, 'tools', 'clip-bake', 'bake_clip.py'), os.path.join(root, rel), c['id'], c['owner'], *args, '--stamp', stamp], capture_output=True, text=True, cwd=root)
+    if r.returncode: raise RuntimeError('the baker failed: ' + (r.stderr or r.stdout)[-300:])
+    notes = ['part %s: take %s saved as %s' % (part, req['take'], rel), 'clip %s cut (%d pictures, %s)' % (clip_key, len(kept), words)]
+    if ensure_script_tag(root, c['id']): notes.append('script tag added to index.html')
+    notes += SW.set_part_clip(root, anim, part, clip_key, join=t.get('join'), slug=a.get('slug'))
+    t['used'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    return {'anim': req['anim'], 'name': '%s, %s' % (a['name'], part), 'owner': a['owner'], 'clip': clip_key, 'rev': 'take %s' % req['take'], 'notes': notes, 'files': [rel], 'clip_id': c['id'],
+            'clip_files': ['art/clips/%s.webp' % c['id'], 'data/clips/%s.js' % c['id']]}
+
+
 def _use(req, state, root, G, tag):
+    if '#' in req['anim']: return _use_part(req, state, root, G, tag)
     a = G['guide']['anims'].get(req['anim'])
     if not a: raise RuntimeError('no animation %s' % req['anim'])
     A = (state.get('anims') or {}).get(req['anim']) or {}

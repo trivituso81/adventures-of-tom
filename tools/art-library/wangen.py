@@ -98,6 +98,45 @@ def fit_frame(png_bytes, size):
     return b.getvalue(), how
 
 
+def fit_frames(pngs, size, wide=False):
+    """partsflow3: SEVERAL pictures of one part (its first and its last) placed on an exact WxH magenta frame the SAME way. fit_frame decides for each picture whether to
+    cut the sides or pad the top and bottom from where the figure stands; two pictures of one part could then be framed differently and the video model would be handed
+    a figure that jumps. Here the decision is made from the union of the figures of every picture, so the scale and the shift are the same for all of them.
+    Returns (list of PNG bytes, the words for the log). Nothing is redrawn."""
+    from PIL import Image
+    import numpy as np
+    W, H = size
+    ims = [Image.open(io.BytesIO(b)).convert('RGB') for b in pngs]
+    if len({im.size for im in ims}) != 1: raise SystemExit('the pictures of one part are not the same size (%s); set them on the standard picture first' % ', '.join('%dx%d' % im.size for im in ims))
+    w0, h0 = ims[0].size
+    arrs = [np.asarray(im).astype(int) for im in ims]
+    bgs = [np.median(np.concatenate([a[:20, :20].reshape(-1, 3), a[:20, -20:].reshape(-1, 3)]), 0) for a in arrs]
+    xs = np.concatenate([np.where((np.sqrt(((a - bg) ** 2).sum(2)) > 90).any(0))[0] for a, bg in zip(arrs, bgs)]) if arrs else []
+    s = H / h0; nw = round(w0 * s); outs = []
+    if wide:
+        if nw > W: raise SystemExit('the pictures are wider than the %dx%d frame' % (W, H))
+        for im, bg in zip(ims, bgs):
+            out = Image.new('RGB', (W, H), tuple(int(v) for v in bg)); out.paste(im.resize((nw, H), Image.LANCZOS), ((W - nw) // 2, 0)); outs.append(out)
+        how = 'height filled, padded %d px left and right' % ((W - nw) // 2)
+    else:
+        cut_ok = False
+        if nw >= W and len(xs):
+            cut = (nw - W) / 2; l, r = xs.min() * s - cut, xs.max() * s - cut
+            cut_ok = l >= .04 * W and r <= .96 * W
+        if cut_ok:
+            for im in ims: outs.append(im.resize((nw, H), Image.LANCZOS).crop((round(cut), 0, round(cut) + W, H)))
+            how = 'height filled, %d px cut from each side' % round(cut)
+        else:
+            s2 = W / w0; nh = round(h0 * s2)
+            for im, bg in zip(ims, bgs):
+                out = Image.new('RGB', (W, H), tuple(int(v) for v in bg)); out.paste(im.resize((W, nh), Image.LANCZOS), (0, (H - nh) // 2)); outs.append(out)
+            how = 'width filled, padded top and bottom'
+    res = []
+    for o in outs:
+        b = io.BytesIO(); o.save(b, 'PNG'); res.append(b.getvalue())
+    return res, how
+
+
 def pad_frame(png_bytes, k):
     """wanch1: the framed picture shrunk to k of its size, centred, on the same magenta, so a wide or high move has room inside the video
     (arms spread, a jump, a long reach). The figure's proportions do not change; the bake sizes the clip by its first picture anyway."""
@@ -147,8 +186,18 @@ def build(job, repo):
         if job.get('pad'): frame, how = pad_frame(frame, float(job['pad'])), how + ', then shrunk to %d%% on the same magenta (pad)' % round(100 * float(job['pad']))
         if job.get('shift'):
             frame, dx = shift_frame(frame, float(job['shift'])); how += ', then moved %d px right (shift)' % dx
+        last = None
+        if job.get('last_frame'):   # partsflow3: a part's last picture is not its first: both go through ONE framing so the figure stands in the same place in both
+            q = os.path.join(repo, job['last_frame'])
+            if not os.path.exists(q): raise SystemExit('last picture %s is not in the repo' % job['last_frame'])
+            if job['fit'] == 'asis' or job.get('pad') or job.get('shift'): raise SystemExit('a part with a last picture is framed once, with no pad or shift')
+            (frame, last), how = fit_frames([open(p, 'rb').read(), open(q, 'rb').read()], (W, H), job.get('frame_mode') == 'wide')
         say('frame: %s -> %s, %s' % (job['frame'], ('%dx%d' % (W, H)) if W else 'as it is', how))
-        for k in job.get('frame_fields') or ['start_image_url']: body[k] = data_uri(frame)
+        if last is not None:
+            ff = job.get('frame_fields') or ['start_image_url', 'end_image_url']
+            body[ff[0]] = data_uri(frame); body[ff[1]] = data_uri(last)
+        else:
+            for k in job.get('frame_fields') or ['start_image_url']: body[k] = data_uri(frame)
     return body, frame
 
 

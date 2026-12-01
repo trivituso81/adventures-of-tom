@@ -201,7 +201,7 @@ def check_parts(parts,path,C,E,W):
         q='%s[%d]'%(path,i)
         if not isinstance(p,dict): E.append(q+': must be an object'); continue
         for k in p:
-            if k not in ('id','clip','until','marks','budget','at','plays','start','cut','reverse','action','first','last','make','reuse','edited','settings'): E.append('%s: unknown field %s'%(q,k))
+            if k not in ('id','clip','until','marks','budget','at','plays','start','cut','reverse','action','first','last','make','reuse','edited','settings','join'): E.append('%s: unknown field %s'%(q,k))
         if not(isinstance(p.get('id'),str) and re.match(r'^[a-z0-9]+$',p['id'])): E.append(q+'.id: letters and numbers, no dots (a mark is named part.mark)')
         elif p['id'] in seen: E.append(q+'.id: used twice')
         else: seen.add(p['id'])
@@ -218,6 +218,9 @@ def check_parts(parts,path,C,E,W):
         for k in ('first','last'):
             if k in p and not(isinstance(p[k],str) and re.match(r'^[a-z0-9_]+$',p[k])): E.append('%s.%s: a picture id of assembly.pictures (letters, numbers, underscores)'%(q,k))
         if 'settings' in p: _settings(p['settings'],'video',q+'.settings',E)   # partsflow2: this part's own video settings
+        if 'join' in p:   # partsflow3: written by the tool from a take's checks (parts-flow-plan.md section 6)
+            j=p['join']
+            if not(isinstance(j,dict) and set(j)<= {'to_next','px','checked'} and j.get('to_next') in ('stand','hidden','jump') and (not 'px' in j or (isint(j['px']) and j['px']>=0)) and (not 'checked' in j or isinstance(j['checked'],bool))): E.append(q+'.join: {to_next: stand|hidden|jump, px: whole number, checked: true or false}')
         if 'reuse' in p and not(isinstance(p['reuse'],str) and p['reuse'] in seen and p['reuse']!=p.get('id')): E.append(q+'.reuse: the id of an EARLIER part whose video this part plays again')
         if 'edited' in p and not(isinstance(p['edited'],str) and re.match(r'^\d{4}-\d\d-\d\dT',p['edited'])): E.append(q+'.edited: an ISO time (the part was changed after the plan was approved)')
         if 'make' in p:

@@ -44,7 +44,7 @@ def git(root, *a, check=True):
 def requests_of(rows):
     """One request per animation: the newest tap. Returns (requests, older rows that a newer tap replaced)."""
     by = {}
-    for r in sorted(rows, key=lambda r: ((r.get('use') or {}).get('at') or '', r['id'])): by.setdefault(r['anim'], []).append(r)
+    for r in sorted(rows, key=lambda r: ((r.get('use') or {}).get('at') or '', r['id'])): by.setdefault(store.akey(r), []).append(r)   # partsflow3: one request per part of a move (key `<anim>#<part>`)
     reqs, older = [], []
     for anim, rs in by.items():
         new = rs[-1]; older += rs[:-1]

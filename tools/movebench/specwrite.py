@@ -84,6 +84,30 @@ def set_start(root, anim_id, picture='standard', held=None, worn=None, entry=Non
     return ['%s start picture %s (%s)' % (anim_id, picture, rel)]
 
 
+def set_part_clip(root, anim_id, part_id, clip_key, join=None, slug=None, why='from the Battle Guide'):
+    """partsflow3: a part of a move plays the clip a take was cut to (and records the join the take's checks measured). The part is looked for in the draft's assembly first (a move
+    being built or redone: the game keeps playing what it played until Finished), then in the live one. A part that is in neither is an error: the plan was never saved to the move's file.
+    Returns notes."""
+    if not IDRE.match(anim_id): raise RuntimeError('%r is not the id of an animation' % anim_id)
+    f = os.path.join(root, 'data', 'moves', (slug or slug_of(root, anim_id)) + '.json')
+    if not os.path.exists(f): raise RuntimeError('the move %s has no file yet: open its Build tab and tap Save draft first' % anim_id)
+    d = json.load(open(f, encoding='utf-8'))
+    for sec in ('draft', 'live'):
+        S = d.get(sec) or {}
+        part = next((p for p in ((S.get('assembly') or {}).get('parts') or []) if p.get('id') == part_id), None)
+        if part: break
+    else: raise RuntimeError('the part %s is not in the file of %s: open its Build tab and tap Save draft first' % (part_id, anim_id))
+    part['clip'] = clip_key
+    part.pop('edited', None)
+    if join: part['join'] = {k: join[k] for k in ('to_next', 'px', 'checked') if k in join}
+    else: part.pop('join', None)
+    d['rev'] = int(d.get('rev') or 0) + 1
+    d['log'] = ((d.get('log') or []) + [{'rev': d['rev'], 'at': _now(), 'by': 'claude', 'what': '%s: part %s plays clip %s %s' % (anim_id, part_id, clip_key, why)}])[-20:]
+    open(f, 'w', encoding='utf-8').write(json.dumps(d, indent=1, ensure_ascii=False) + '\n')
+    _bundle(root)
+    return ['%s part %s plays clip %s (%s, %s)' % (anim_id, part_id, clip_key, os.path.relpath(f, root), sec)]
+
+
 if __name__ == '__main__':
     import argparse
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0]); ap.add_argument('anim'); ap.add_argument('--clip'); ap.add_argument('--root', default=ROOT0)

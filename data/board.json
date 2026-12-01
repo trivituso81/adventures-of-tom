@@ -14369,7 +14369,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Parts flow 3: a video per part, with automatic checks",
-   "next": "Waits on the card Parts flow 2. Builds step 3 (its first change: the Guide's video route sends ONE picture as first and last frame today; per part it must read `first` and `last` from the row, plan section 9 item 2): one video per part from its first and last picture, and the free checks on every take (size, background, first and last picture, joins, length, phone memory). Then for Tom: Tom makes Three Nerds part by part and plays it in the Battle Lab. Plan: claude/parts-flow-plan.md section 8.",
+   "next": "Built (tag partsflow3): step 3 Videos of the Build tab, one video per part from its first and last picture (Prime endpoint, 720x1280 magenta frames, recorded seed, request saved on the take), the free checks on every take (size, background, first and last picture, join, length, phone memory) in tools/guidegen/partcheck.py, Use this one cuts the part's clip (use_take._use_part) and records the join. Hands to Tom: card t-partsflow3-videos. Plan: claude/parts-flow-plan.md section 10.",
    "blocks": [
     "c-partsflow4",
     "c-candycrusher-stage"
@@ -14409,8 +14409,13 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Built by this session (tag partsflow3). No paid run was made. Hands to Tom card t-partsflow3-videos (fyi)."
     }
-   ]
+   ],
+   "after": "t-partsflow3-videos"
   },
   {
    "id": "c-partsflow4",
@@ -14443,6 +14448,10 @@
     {
      "d": "2026-12-01",
      "t": "Tom (08:44): \"I think we have a new paradigm that we can use to reinvent the ability creation flow in the battle guide animations tab\"; (08:52) \"Go ahead and write the architecture and phase instructions.\" Plan written as claude/parts-flow-plan.md."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Phase 3 shipped: a part take carries `join` (to_next stand, hidden or jump, px, checked) on the part of the move file once Use this one is tapped; phase 4 reads it for the join check of Assemble."
     }
    ],
    "waiting_on": "claude"
@@ -15179,6 +15188,30 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md, then cards c-nerdstoss1 and t-nerdstoss1-art in data/board.json and the nerdstoss1 entry of docs/CHANGES.md. Your first push is the commit \"board: start c-nerdstoss2\". Tom approved the three Art Library pictures stage-rose-nerdgrape, stage-rose-nerdstrawberry and stage-rose-nerdlemon (look at each approved file in art/raw/props first; if one is not approved, stop and say which). 1. Bake them: python3 tools/clip-bake/bake_stage.py for rose/nerdgrape, rose/nerdstrawberry and rose/nerdlemon into data/stage/rose-nerdgrape.js and so on (the move file sets their size, h 0.16), add their script tags to index.html, and look at each baked picture on its own. If a baked Nerd has holes or a ragged edge from the magenta cut, say so and stop. 2. Now every clip and picture of Nerds Toss (data/moves/move-the-floor-is-lava.json, the assembly) is baked, so the real game plays the parts: play it in a real Battle 3 fight with Rose (python3 tools/kit_test.py rose --only=the_floor_is_lava --speed2, look at the contact sheet, and a fight with a Toasty or Dazzled monster to see the gold pop). Check each join (the sparkle hides it), the Nerd's size and flight from Rose's far hand to the monster of each hit, the landing pop, knock-back and shake, the four lines, and the length (limit 5 s). If something is off, change ONE thing and say which. Do not change a rule, number or id. 3. Purge once it plays in a real fight: the old rose_lava body use in this move, the rose/cushion object and its steps, the THREE NERDS! words, the old line floor_is_lava in data/lines.js if nothing plays it (python3 tools/clip-audit/unused_voice.py must show 0), the draft plan for this move in data/guide-plans.json (replace with the approved plan in the move file); after the purge the failing lines of python3 -I tools/movebench/spec_test.py about move:the_floor_is_lava (budget, hit stop, stage steps) should be gone, check; then grep for every old name and confirm zero leftovers. 4. Run python3 -I tools/movebench/assembly_test.py, python3 tools/smoke.py, node tools/b3-sim.js check, ship with python3 tools/ship.py nerdstoss2. End with one Tom card (id t-nerdstoss2-play, ask play, with a jump to a fight with Rose; put its id in this card's `after`): play Nerds Toss and say whether it feels bigger and funnier than before. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-partsflow3-videos",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "play",
+   "title": "Make Nerds part by part in Videos, then play the move",
+   "next": "Not blocking anything (phase 4 starts without it). Costs about $0.70 per video, your tap only (4 parts is about $2.80 if every first try is right). Open ADMIN > BATTLE GUIDE > Animations > Family > Rose > Pelt 'Em With Nerds > Build. If it says Not approved yet, tap Approve plan, then Save draft. In step 2 the Nerds picture must say Have it (if not, finish card t-partsflow2-pictures first). Tap chip 3 Videos. On Part 1 tap Make this video ($0.70). Wait about 3 minutes: the card shows the video and the checks as plain lines. Watch it. A line starting Look closely says what is off (size, position, background, join). If the video is right, tap Use this one (it goes into the game in about 4 minutes), then do the next part the same way, in order. If it is not right, tap Make another or Make it again, same seed. When every part says In the game, open ADMIN > Battle Lab, start a fight with Rose and use Pelt 'Em With Nerds. Tell the next session how many tries each part took, and which checks were wrong when the video looked right (or right when it looked wrong). If anything does not work, tap Something is wrong on this card and say what you saw.",
+   "blocks": [],
+   "fyi": true,
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "",
+    "opening": "added by c-partsflow3"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added by c-partsflow3: the one judgement the phase names (videos made part by part, played in the Battle Lab). Made fyi because Tom (10:56) said steps that wait on him hold up the process."
+    }
+   ],
+   "prompt": ""
   }
  ],
  "sessions": [

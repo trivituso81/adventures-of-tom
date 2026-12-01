@@ -237,6 +237,24 @@ try:
     check('T7 an upload of a monster clip with an approved Art Library entry becomes its newest version, so art-bake never cuts the old one back', e['versions'][-1]['from'] == 'guide-own' and e['versions'][-1]['file'] == res['files'][0] and e['id'] not in AB.stale_clips(ents), (e['versions'][-1], res['notes']))
 except Exception as x: check('T7 the monster upload and art-bake agree', False, repr(x))
 
+# ---------------------------------------------------------------- T8 (partsflow3): Use this one on a take of ONE PART of a move
+PA = 'move:lamb_tuck_ankle_tackle'
+MT.process(row(PA + '#lick', 41, MOVING, route='wan', prompt='WHAT THIS IS: x. MOTION: Lick the lollipop once with a huge grin.', cost=0.7), state_json, G2, outdir, gate_fn=gate_ok, quiet=True)
+tk8 = next(t for t in state_json['anims'][PA + '#lick']['takes'] if t['n'] == 41)
+check('T8 a part take is kept under `<animation>#<part>` with a folder of its own', tk8['video'].startswith('takes/') and 'lick' in tk8['video'] and PA not in state_json['anims'], tk8['video'])
+tk8['join'] = {'to_next': 'hidden', 'px': 0, 'checked': True}; json.dump(state_json, open(os.path.join(outdir, 'takes.json'), 'w')); state_json['_dir'] = outdir
+jb0 = open(root + '/tools/art-library/wangen-jobs.json').read(); gp0 = open(root + '/data/guide-prompts.json').read() if os.path.exists(root + '/data/guide-prompts.json') else ''
+ap0 = open(root + '/data/art-prompts.json').read(); sp0 = spec('move-lamb-tuck-ankle-tackle')
+res = use(PA + '#lick', 41)
+sp1 = spec('move-lamb-tuck-ankle-tackle'); pl = next(q for q in (sp1['draft'] if 'draft' in sp1 and (sp1['draft'] or {}).get('assembly') else sp1['live'])['assembly']['parts'] if q['id'] == 'lick')
+check('T8 the part keeps its clip name and the clip is cut over it, with a stamp that names the part and the take', pl['clip'] == 'rose_jol_lick' and 'part lick, take 41' in open(root + '/data/clips/rose-jol-lick.js').read(), (pl, res['notes']))
+check('T8 the video is kept as part-<clip>-t<n>.mp4 and the take is marked used', res['files'][0].endswith('part-rose-jol-lick-t41.mp4') and os.path.exists(root + '/' + res['files'][0]) and tk8.get('used'), res['files'])
+check('T8 the join the checks measured is written on the part (to_next, px, checked)', pl.get('join') == {'to_next': 'hidden', 'px': 0, 'checked': True}, pl)
+check('T8 no Wan job, no used prompt and no Art Library entry is written for a part', open(root + '/tools/art-library/wangen-jobs.json').read() == jb0 and (open(root + '/data/guide-prompts.json').read() if os.path.exists(root + '/data/guide-prompts.json') else '') == gp0 and open(root + '/data/art-prompts.json').read() == ap0)
+check('T8 the move file still passes its schema and the other parts are untouched', [q['clip'] for q in (sp1['live'])['assembly']['parts']] == [q['clip'] for q in sp0['live']['assembly']['parts']], [q.get('clip') for q in sp1['live']['assembly']['parts']])
+try: use(PA + '#nope', 41); check('T8 a part that is not in the move file says so', False)
+except Exception as x: check('T8 a part that is not in the move file says so', 'nope' in str(x) or 'take' in str(x) or 'Save' in str(x), x)
+
 shutil.rmtree(TMP, ignore_errors=True)
 print('FAILS:', fails)
 sys.exit(1 if fails else 0)

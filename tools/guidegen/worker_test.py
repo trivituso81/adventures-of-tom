@@ -634,4 +634,46 @@ try: S.add(row('pp-bad', 'prop', who='tom', picture='hero')); ok = False
 except S.Refused: ok = True
 check('T13 a prop row may not name the hero picture', ok)
 
+# ---------------- T14 (partsflow3): a video of ONE PART of a move ----------------
+class PFal(Fal):   # the stand-in that keeps the bodies it was sent
+    def __init__(self, *a, **k): super().__init__(*a, **k); self.bodies = []
+    def send(self, endpoint, body): self.bodies.append((endpoint, body)); return super().send(endpoint, body)
+PANIM = 'move:lamb_tuck_ankle_tackle'; PKEY = PANIM + '#pull'
+def prow(id, take=1, **k):
+    d = dict(anim=PANIM, part='pull', first='hero', last='hero', who='rose', take=take, route='wan', prompt='WHAT THIS IS: test. MOTION: Pull the lollipop out of her pocket. It happens once.', cap=2, settings=None,
+             speed=1, lastPart=True)
+    d.update(k); return row(id, 'video', **d)
+def pvreset(): reset(); gh.branches['guidegen']['startpics/rose-hero.png'] = GOOD
+def ptake(n=1):
+    G_ = gh.branches['guidegen']; tk = json.loads(G_['takes.json']) if 'takes.json' in G_ else {}
+    return next((t for t in ((tk.get('anims') or {}).get(PKEY) or {}).get('takes') or [] if t['n'] == n), None)
+pvreset(); S.add(prow('vp-rose-test-pull-t1')); pf = PFal(); pf.vids = [MV]; rc = vworker(pf).run(); r = doc()['items']['vp-rose-test-pull-t1']; tk = ptake()
+check('T14 a part video goes to done and the take is kept under `<animation>#<part>`', rc == 0 and r['state'] == 'done' and tk and tk.get('part') == 'pull' and r['anim'] == PANIM, (r, tk))
+ep, body = (pf.bodies or [(None, {})])[0]
+check('T14 one fal send on the Prime endpoint with the first and the last picture as frames, both 720x1280', len(pf.bodies) == 1 and ep == 'alibaba/wan-3.0-prime/image-to-video' and 'start_image_url' in body and 'end_image_url' in body
+      and all(Image.open(io.BytesIO(base64.b64decode(body[k].split(',', 1)[1]))).size == (720, 1280) for k in ('start_image_url', 'end_image_url')), (ep, sorted(body)))
+check('T14 the defaults of section 5a are in the request: 5 s, 720p, 9:16, no audio, no thinking, prompt expansion on, safety checker on', all(body.get(k) == v for k, v in (('duration', 5), ('resolution', '720p'), ('aspect_ratio', '9:16'), ('audio', False), ('enable_thinking', False), ('enable_prompt_expansion', True), ('enable_safety_checker', True))), body)
+check('T14 the seed is random per take and recorded: the same number is on the row\'s request and on the take', isinstance(body.get('seed'), int) and r['request']['seed'] == body['seed'] and tk['request']['seed'] == body['seed'], (body.get('seed'), r.get('request')))
+check('T14 the full request is saved on the take: endpoint, settings, prompt, pictures, price', tk and tk['request']['endpoint'] == ep and tk['request']['settings']['duration'] == 5 and 'Pull the lollipop' in tk['request']['prompt'] and tk['request']['first'] == 'hero' and tk['request']['est'] > 0, tk and tk.get('request'))
+check('T14 the charge is the price of the settings (5 s at the 720p rate), recorded on the row', abs(r['cost'] - 0.7) < 1e-6, r['cost'])
+ids_ = {c['id']: c for c in (tk or {}).get('checks') or []}
+check('T14 the take shows the free checks: first, last, size, background, length, join, memory', {'first', 'last', 'size', 'background', 'length', 'join', 'memory'} <= set(ids_), sorted(ids_))
+check('T14 the last part says it has no join', ids_.get('join', {}).get('ok') is None and 'last part' in ids_.get('join', {}).get('say', ''), ids_.get('join'))
+check('T14 a part\'s take makes no xAI look check (its checks are free) and is marked free', not (tk or {}).get('gate', {}) or not (tk['gate'] or {}).get('vision_ran'), tk and tk.get('gate'))
+pvreset(); S.add(prow('vp-rose-test-pull-t2', take=2, seed=1234, first='hero', last='hero')); pf = PFal(); pf.vids = [MV]; vworker(pf).run()
+check('T14 a row that carries a seed is made with that seed (Make it again, same seed)', pf.bodies and pf.bodies[0][1].get('seed') == 1234, pf.bodies and pf.bodies[0][1].get('seed'))
+pvreset(); S.add(prow('vp-rose-test-pull-t3', take=3, settings={'endpoint': 'alibaba/wan-3.0/image-to-video', 'duration': 3, 'resolution': '480p', 'aspect_ratio': '9:16', 'audio': False, 'enable_thinking': False, 'enable_prompt_expansion': True, 'enable_safety_checker': True})); pf = PFal(); pf.vids = [MV]; vworker(pf).run(); r = doc()['items']['vp-rose-test-pull-t3']
+check('T14 settings saved on the row are used and priced: plain Wan, 3 s, 480p', pf.bodies and pf.bodies[0][0] == 'alibaba/wan-3.0/image-to-video' and pf.bodies[0][1].get('duration') == 3 and r['request']['est'] < 0.7, (pf.bodies and pf.bodies[0][0], r.get('request')))
+pvreset(); S.add(prow('vp-rose-test-pull-t4', take=4, last='lollipop')); pf = PFal(); pf.vids = [MV]; vworker(pf).run(); r = doc()['items']['vp-rose-test-pull-t4']
+check('T14 a picture of the part that is not in the game fails in words and sends nothing', r['state'] == 'failed' and not pf.bodies and 'picture' in (r['why'] + r['do']).lower(), r)
+pvreset(); S.add(prow('vp-rose-test-pull-t5', take=5, settings={'endpoint': 'alibaba/wan-3.0-prime/image-to-video', 'duration': 5, 'resolution': '8K', 'aspect_ratio': '9:16', 'audio': False, 'enable_thinking': False, 'enable_prompt_expansion': True, 'enable_safety_checker': True})); pf = PFal(); pf.vids = [MV]; vworker(pf).run(); r = doc()['items']['vp-rose-test-pull-t5']
+check('T14 a setting the model does not accept fails the row and sends nothing', r['state'] == 'failed' and not pf.bodies, r)
+pvreset(); S.add(prow('vp-rose-test-pull-t6', take=6, cap=0.1)); pf = PFal(); pf.vids = [MV]; vworker(pf).run(); r = doc()['items']['vp-rose-test-pull-t6']
+check('T14 a row whose cap is below the price fails with X22 and sends nothing', r['state'] == 'failed' and not pf.bodies and r['why'] == S.WORDS['X22']['why'], r)
+pvreset(); gh.branches['guidegen']['uploads/vid-own-part.mp4'] = MV
+S.add(prow('vp-rose-test-pull-t7', take=7, route='own', replay='uploads/vid-own-part.mp4', prompt='', note='Your own video', cap=0)); NoCall.calls = 0; mw = vworker(NoCall()); mw.run(); r = doc()['items']['vp-rose-test-pull-t7']; tk = ptake(7)
+check('T14 a video Tom made himself for a part is checked for free, with the same checks, kept under the part\'s key', r['state'] == 'done' and r['cost'] == 0 and NoCall.calls == 0 and tk and {c['id'] for c in tk['checks']} >= {'first', 'size', 'join'}, (r, tk and tk.get('checks')))
+pvreset(); S.add(vrow('v-tnb-idle-t9', take=9)); S.add(prow('vp-rose-test-pull-t8', take=8, dry=True)); pf = PFal(); pf.vids = [MV]; vworker(pf).run()
+check('T14 the move\'s own video row (no part) is made as before, on the old endpoint, beside a part row', doc()['items']['v-tnb-idle-t9']['state'] == 'done' and any(b[0] == 'alibaba/wan-3.0/image-to-video' for b in pf.bodies), [b[0] for b in pf.bodies])
+
 print('\nFAILS:', fails); sys.exit(1 if fails else 0)

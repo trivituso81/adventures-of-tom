@@ -266,6 +266,7 @@ a.play.fight{background:var(--surface);border:1px solid var(--accent);color:var(
 .ed-row .sub{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:12px}.ed-row select{max-width:100%}
 .bldchips{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px}.bldchips .chip{flex-direction:column;align-items:flex-start;gap:0;border-radius:12px;padding:6px 10px;white-space:normal}.bldchips .chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.bldchips .chip.lock{opacity:.65}.bldchips .lk{font-weight:500;font-size:11px;white-space:nowrap}
 .bldstep{margin:14px 0}.bldh2{margin:0 0 6px;font-size:16px}.bldspent{margin:6px 0 10px}.bldpic{margin:10px 0}.bldrow2{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.bldrow2>div{flex:1;min-width:0}.bldthumb{width:84px;height:84px;object-fit:contain;border-radius:10px;background:#ff00ff;border:1px solid var(--line);flex:none}.bldthumb.ph{display:block;background:var(--well)}
+.bldpair{display:flex;gap:10px;margin:6px 0}.bldpair figure{margin:0;flex:1;text-align:center}.bldpair .bldthumb{width:100%;max-width:120px;aspect-ratio:9/16;object-fit:contain;background:#f0f}.bldvid{display:block;width:100%;max-width:240px;margin:6px 0;background:#f0f}.bldchecks li.bad{color:var(--accent);font-weight:700}.bldchecks li.none{opacity:.7}.bldvlock{margin:4px 0}
 .bldline{margin:0 0 4px;font-size:14px}.bldrow2.bad .bldline{color:var(--accent)}.bldwhat{margin:8px 0}.bldwhat summary{cursor:pointer;font-weight:700;font-size:13px}.bldprompt{white-space:pre-wrap;font-size:12px;line-height:1.4;background:var(--well);border:1px solid var(--line);border-radius:10px;padding:8px;margin:6px 0}
 .bldset{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;margin:8px 0;font-size:13px}.bldset .hint{grid-column:1/-1;margin:0}.bldset select,.bldset input{min-height:40px;background:var(--well);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:0 8px;font:inherit;max-width:100%}.bldset span:first-child{font-weight:700}.bldfit{font-size:12px;margin:4px 0}
 .bldparts{list-style:none;margin:8px 0;padding:0;display:grid;gap:10px}.bldpart{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card)}.bldph{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}.bldact{width:100%;box-sizing:border-box}.bldrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.bldpic{margin:6px 0 0}
@@ -506,7 +507,7 @@ button[data-working]::after{content:"";display:inline-block;width:11px;height:11
  <a class="hb" href="battle-lab.html" title="Open the Battle Lab">Lab</a>
  <a class="hb" href="admin.html" title="Back to Admin">Admin</a>
 </header>
-<button type="button" id="actbar" hidden></button><div id="qbar" hidden></div><input type="file" id="upfile" accept="image/png,image/jpeg,image/webp" hidden><input type="file" id="bldpicfile" accept="image/png,image/jpeg,image/webp" hidden><input type="file" id="upvidfile" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm" hidden>
+<button type="button" id="actbar" hidden></button><div id="qbar" hidden></div><input type="file" id="upfile" accept="image/png,image/jpeg,image/webp" hidden><input type="file" id="bldvidfile" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm" hidden><input type="file" id="bldpicfile" accept="image/png,image/jpeg,image/webp" hidden><input type="file" id="upvidfile" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm" hidden>
 <div id="searchbar" hidden><input type="search" id="q" placeholder="Search moves, monsters, statuses, rules" autocomplete="off"><div id="sflt"><button type="button" class="chip" data-sf="all" aria-pressed="true">All</button><button type="button" class="chip" data-sf="plan" aria-pressed="false">Planned</button></div></div>
 <nav id="tabs" role="tablist"></nav>
 <div id="panes"><div id="list"><div id="boot">Loading the game's battle data...</div></div><div id="detail"></div></div>
@@ -1134,7 +1135,7 @@ const qWorking=i=>i.state==='queued'||i.state==='making'||i.state==='checking'||
 const qActive=()=>qItems().some(qWorking);
 const qEvery=()=>qActive()?5000:30000;
 const byTake=(x,y)=>(x.take||0)-(y.take||0)||String(x.at).localeCompare(String(y.at))||String(x.id).localeCompare(String(y.id));
-const qVid=id=>qItems().filter(i=>i.kind==='video'&&i.anim===id).sort(byTake);
+const qVid=id=>qItems().filter(i=>i.kind==='video'&&i.anim===id&&!i.part).sort(byTake);   // partsflow3: a part's video belongs to the Build tab, not to the animation's own takes
 const qPics=who=>qItems().filter(i=>isPic(i)&&i.who===who).sort((x,y)=>String(x.at).localeCompare(String(y.at))||String(x.id).localeCompare(String(y.id)));
 const goneCancel=i=>i.state==='cancelled'&&Date.now()-tms(i.since)>60000;   // a cancelled row leaves the screen after a minute
 function qCur(id){   // the row an animation shows: its newest, unless that one was cancelled a while ago or Tom chose Keep the old one
@@ -1182,6 +1183,18 @@ function qLine(it,ctx){   // ctx: sheet (all the buttons), list or act (a decisi
     else if(qUseNow(it)){o.t=W('build.p_putting');o.since=U.since||U.at;}
     else if(U&&U.state==='live'){o.cls='good';o.t=W('build.p_live');}
     else{o.cls='good';o.t=W('build.p_done');o.btns=[mk('open',W('build.p_open'))];}
+    return o;
+  }
+  if(it.kind==='video'&&it.part){   // partsflow3: a video of ONE PART of a move; the move's Videos step has the buttons, this line only tells where it stands
+    const U=it.use||null;
+    if(it.state==='queued'){o.t=W('build.v_queued');o.btns=[mk('cancel',W('build.p_cancel'))];}
+    else if(it.state==='making')o.t=W('build.v_making');
+    else if(it.state==='checking')o.t=W('build.v_checking');
+    else if(it.state==='cancelled')o.t=W('build.v_cancelled');
+    else if(it.state==='failed'){o.cls='bad';o.t=W('build.v_failed',{why:[it.why,it.do].filter(Boolean).join(' ')});o.btns=[mk('open',W('build.p_open'))];}
+    else if(qUseNow(it)){o.t=W('build.v_putting');o.since=U.since||U.at;}
+    else if(U&&U.state==='live'){o.cls='good';o.t=W('build.v_live');}
+    else{o.cls='good';o.t=W('build.v_done');o.btns=[mk('open',W('build.p_open'))];}
     return o;
   }
   if(it.state==='queued'){
@@ -1358,7 +1371,7 @@ function qActHtml(){
   if(!rows.length)return pr||'<p class="hint">Nothing is being made.</p>';
   return pr+rows.map(i=>{
     const an=ANIM_BY[i.anim],who=i.who||(an&&an.owner)||'',pic=isPic(i),key='act:'+i.id;
-    const nm=pic?ownerName(who)+': start picture':i.kind==='prop'?ownerName(who)+': picture for '+(an?an.name:i.anim):ownerName(who)+': '+(an?an.name:i.anim);
+    const nm=pic?ownerName(who)+': start picture':i.kind==='prop'?ownerName(who)+': picture for '+(an?an.name:i.anim):i.part?ownerName(who)+': video of '+i.part.replace(/_/g,' ')+', '+(an?an.name:i.anim):ownerName(who)+': '+(an?an.name:i.anim);
     return '<div class="card qact"><button type="button" class="qname" '+(pic?'data-go="anims" data-id="'+esc(who)+'"':'data-anim="'+esc(i.anim)+'"')+'>'+esc(nm)+'</button>'+qLineHtml(i,'act',key)+qErrHtml(key)+'</div>';
   }).join('');
 }
@@ -1381,7 +1394,7 @@ function qPaint(){   // every status line on the screen is changed where it stan
     if(PL.a&&$('gtl')){const c=$('gtcnt'),x=takeCount(PL.a);if(c){c.hidden=!x;if(c.textContent!==x)c.textContent=x;}qSetH($('gtl'),takeListHtml(PL.a));}
     const gw=$('gtwhen');if(gw&&GCUR.t){const x=takeWhen(GCUR.t);if(x&&gw.textContent!==x)gw.textContent=x;}
   }
-  if($('bldpics')&&typeof bldPicsPaint==='function')bldPicsPaint();   // partsflow2: the Pictures step follows the queue
+  if($('bldpics')&&typeof bldPicsPaint==='function')bldPicsPaint();if($('bldvids')&&typeof bldVidsPaint==='function')bldVidsPaint();   // partsflow2: the Pictures step follows the queue
   qClocks();
 }
 // ---- the one reader ----
@@ -2446,7 +2459,7 @@ function bldMergePlan(sec,pl){   // partsflow1: put the plan on the file's assem
 // line, approves it. The plan is saved in the move's draft as assembly.plan, assembly.pictures and each part's action, first, last (the game never reads them).
 // Rewrite sends his note to the guide-plan Action (under a cent); the answer is kept on branch guidegen and shown here with Use this plan or Keep mine.
 // Steps 2 to 4 are locked chips that say what they will do. A plan edit clears the approval. Nothing here costs money.
-const BLD_PARTF=['id','action','at','plays','first','last','budget','reuse','reverse','edited','make'];
+const BLD_PARTF=['id','action','at','plays','first','last','budget','reuse','reverse','edited','make','settings'];
 const bldHas=a=>!!(a&&a.id&&String(a.id).indexOf('move:')===0&&PLANS&&PLANS.plans&&PLANS.plans[a.id]);
 const bldLen=parts=>Math.round(((parts||[]).reduce((t,q)=>t+(+q.budget||0)*(+q.plays||1),0)+((parts||[]).some(q=>q.at==='target')?.4:0))*100)/100;
 function bldPick(A){
@@ -2506,7 +2519,8 @@ function bldPaint(){
   const okPlan=!!(w.plan&&w.plan.approved||w.built);
   let h='<ol class="bldchips"><li class="chip on" aria-current="step">1 '+esc(W('build.step1'))+'</li>'
    +(okPlan?'<li class="chip on" id="bldchip2" data-bldgo="bldpics" title="'+esc(W('build.step2_tip'))+'">2 '+esc(W('build.step2'))+'</li>':'<li class="chip lock" id="bldchip2" title="'+esc(W('build.lock2'))+'">2 '+esc(W('build.step2'))+'<span class="lk">'+esc(W('build.locked2'))+'</span></li>')
-   +[[3,W('build.step3'),W('build.lock3')],[4,W('build.step4'),W('build.lock4')]].map(x=>'<li class="chip lock" title="'+esc(x[2])+'">'+x[0]+' '+esc(x[1])+'<span class="lk">'+esc(W('build.locked'))+'</span></li>').join('')+'</ol>';
+   +(okPlan?'<li class="chip on" id="bldchip3" data-bldgo="bldvids" title="'+esc(W('build.step3_tip'))+'">3 '+esc(W('build.step3'))+'</li>':'<li class="chip lock" id="bldchip3" title="'+esc(W('build.lock3'))+'">3 '+esc(W('build.step3'))+'<span class="lk">'+esc(W('build.locked2'))+'</span></li>')
+   +[[4,W('build.step4'),W('build.lock4')]].map(x=>'<li class="chip lock" title="'+esc(x[2])+'">'+x[0]+' '+esc(x[1])+'<span class="lk">'+esc(W('build.locked'))+'</span></li>').join('')+'</ol>';
   h+='<p class="hint bldsrc">'+esc(w.built?W('build.source_file'):w.source==='model-draft'?W('build.source_model'):W('build.source_draft'))+'</p>';
   h+='<div class="bldstatus '+st.k+'" id="bldst"><b>'+esc(st.t)+'</b></div>';
   h+='<div class="bldlen'+(over?' over':'')+'" id="bldlen"><div class="bldbar"><i style="width:'+Math.min(100,lim?len/lim*100:100)+'%"></i></div><span>'+esc(lim?(over?W('build.len_over',{len:len,over:Math.round((len-lim)*100)/100,slot:SN[slot]||slot,limit:lim}):W('build.len',{len:len,slot:SN[slot]||slot,limit:lim})):W('build.len_nolimit',{len:len}))+'</span></div>';
@@ -2516,11 +2530,11 @@ function bldPaint(){
   const eng=(w.plan&&w.plan.engine)||[];if(eng.length)h+='<div class="card"><div class="k">'+esc(W('build.game_h'))+'</div><ul class="bldlist">'+eng.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
   const nt=(w.plan&&w.plan.note)||'';if(nt)h+='<div class="card"><div class="k">'+esc(W('build.note_h'))+'</div><p>'+esc(nt)+'</p></div>';
   h+='<p><button type="button" class="gold" data-bld="approve" id="bldapprove"'+(w.plan&&w.plan.approved||w.built?' disabled':'')+'>'+esc(w.plan&&w.plan.approved||w.built?W('build.approved_btn'):W('build.approve'))+'</button></p>';
-  h+='<section class="bldstep" id="bldpics"></section>';
+  h+='<section class="bldstep" id="bldpics"></section><section class="bldstep" id="bldvids"></section>';
   h+='<div class="card" id="bldrw"><div class="k">'+esc(W('build.rewrite_h'))+'</div><textarea id="bldnote" rows="3" placeholder="'+esc(W('build.rewrite_ph'))+'"></textarea><p><button type="button" data-bld="rewrite" id="bldrewrite">'+esc(W('build.rewrite_btn'))+'</button></p><p class="err" id="blderr"></p><div id="bldres"></div></div>';
   host.innerHTML=h;
   const c=$('bldstat');if(c)c.textContent=w.plan&&w.plan.approved||w.built?'✓':'';
-  bldShow();bldPicsPaint();
+  bldShow();bldPicsPaint();bldVidsPaint();
 }
 // ---- Rewrite: the request, the wait and the answer
 let BQ=[],BA={};try{BQ=JSON.parse(lsGet('aot-guide-bq')||'[]')||[];BA=JSON.parse(lsGet('aot-guide-ba')||'{}')||{};}catch(e){BQ=[];BA={};}
@@ -2590,8 +2604,8 @@ document.addEventListener('change',e=>{
 let GDEF=null,GDEF_P=null,BPT='';
 function bldDefLoad(){
   if(GDEF_P)return GDEF_P;
-  GDEF_P=Promise.all([fetch('data/guide-defaults.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()),fetch('tools/art-library/prompts/hero-leftfacing-magenta-prop-v2.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.text())])
-    .then(([d,x])=>{GDEF=d;BPT=x;try{bldPicsPaint();if(tab==='settings'&&sel)renderDetailKeep();}catch(e){}}).catch(()=>{GDEF_P=null;});
+  GDEF_P=Promise.all([fetch('data/guide-defaults.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()),fetch('tools/art-library/prompts/hero-leftfacing-magenta-prop-v2.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()),fetch('tools/art-library/prompts/wan-part-v1.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.text())])
+    .then(([d,x,v])=>{GDEF=d;BPT=x;BVT=v;try{bldPicsPaint();bldVidsPaint();if(tab==='settings'&&sel)renderDetailKeep();}catch(e){}}).catch(()=>{GDEF_P=null;});
   return GDEF_P;
 }
 const BLD_PSET=['resolution','thinking_level','aspect_ratio','output_format','safety_tolerance'];
@@ -2754,6 +2768,185 @@ document.addEventListener('change',e=>{
   const t=e.target;if(!t||!WB.a)return;
   if(t.id==='bldpicfile'){const f=t.files&&t.files[0];t.value='';bldUpChosen(f);return;}
   if(t.dataset&&t.dataset.bldset)bldSetSetting(t.dataset.bldset,t.value);
+});
+// ---------------------------------------------------------------- partsflow3: Step 3, Videos (claude/parts-flow-plan.md sections 5a, 6 and 8)
+// One card for each part of the saved plan. The video starts on the part's first picture and ends on its last picture (both sent to the video model as frames), is made on
+// the endpoint and settings of data/guide-defaults.json (part, move, character, defaults) and is kept as a take under `<animation id>#<part id>`. The worker (tools/guidegen/worker.py
+// run_part_video) measures it for free (tools/guidegen/partcheck.py) and the take shows the checks as plain lines. Use this one cuts the part's clip and points the part of the move's
+// file at it. ONE video per tap, its price first, never a second try on its own.
+let BVT='';
+const bldVKey=q=>WB.a.id+'#'+q.id;
+const bldVRows=(a,q)=>qItems().filter(i=>i.kind==='video'&&i.anim===a.id&&i.part===q.id&&!goneCancel(i)).sort(byTake);
+const bldVTakes=(a,q)=>((GT&&GT.anims&&GT.anims[a.id+'#'+q.id])||{takes:[]}).takes||[];
+function bldVResolve(q,who){   // part, move, character, defaults (tools/guidegen/defaults.py resolve is the same rule)
+  const w=bldWork(),mv=(w&&w.settings&&w.settings.video)||{},ch=((GDEF.characters||{})[who]||{}).video||{},pt=q.settings||{},df=GDEF.defaults.video,vals={},from={};
+  Object.keys(df).forEach(k=>{const L=[['part',pt],['move',mv],['character',ch],['default',df]].find(l=>l[1][k]!==undefined&&l[1][k]!==null);vals[k]=L[1][k];from[k]=L[0];});
+  return {vals,from};
+}
+const bldVPrice=v=>+((((GDEF.prices.video_per_second||{})[v.endpoint]||{})[v.resolution]||0)*(+v.duration||0)).toFixed(4);
+function bldVPrompt(q,who,S){   // the three-part pattern of the approved prompts: what this is, camera and background, the motion (one action, once, length written from the settings)
+  const his={tom:'his',tnb:'his',boppy:'his',justin:'his',nara:'its'}[who]||'her',she={his:'He',its:'It'}[his]||'She';
+  let act=String(q.action||'').trim();if(act&&!/[.!?]$/.test(act))act+='.';
+  const f={SHE:she,HIS:his,ACTION:act,SECS:String(S.duration)};let o=BVT;Object.keys(f).forEach(k=>{o=o.split('{'+k+'}').join(f[k]);});return o.trim();
+}
+function bldVWho(w,id){const x=(w.pictures||[]).find(y=>y.id===id);return (x&&x.who)||WB.a.owner;}
+function bldVGate(w){   // null when videos can be made, else the words that say what they wait for
+  if(!(w.plan&&w.plan.approved||w.built))return W('build.step3_wait');
+  const A=WB.base&&WB.base.assembly;if(bldChanged()||!A||!(A.parts||[]).length||!w.parts.every(q=>A.parts.some(p=>p.id===q.id)))return W('build.step3_save');
+  return null;
+}
+function bldVWatchSrc(t){   // the take's video, read once from branch guidegen when Watch it is tapped
+  if(!t||!t.video)return '';const k='v:'+t.video+'@'+t.at;if(k in PICURL)return PICURL[k]==='x'?'':PICURL[k];return '';
+}
+function bldVWatch(path,at){
+  const k='v:'+path+'@'+at;if(k in PICURL)return;PICURL[k]='';
+  ghGetB64(path,'guidegen').then(b=>{const u=atob(b),a=new Uint8Array(u.length);for(let i=0;i<u.length;i++)a[i]=u.charCodeAt(i);PICURL[k]=URL.createObjectURL(new Blob([a],{type:'video/mp4'}));bldVidsPaint();}).catch(()=>{PICURL[k]='x';bldVidsPaint();});
+}
+let BVLOAD=0;
+function bldVRowHtml(q,row,S,price,key){
+  const at='data-bldvp="'+esc(q.id)+'" data-bldvr="'+esc(row.id)+'"',mk=(a,l,g)=>'<button type="button"'+(g?' class="gold"':'')+' data-bldva="'+a+'" '+at+'>'+esc(l)+'</button>';
+  let t='',cls='wait',btns='';
+  if(row.state==='queued'){t=W('build.v_queued');btns=mk('cancel',W('build.p_cancel'));}
+  else if(row.state==='making')t=W('build.v_making');
+  else if(row.state==='checking')t=W('build.v_checking');
+  else if(row.state==='cancelled')t=W('build.v_cancelled');
+  else if(row.state==='failed'){cls='bad';t=W('build.v_failed',{why:[row.why,row.do].filter(Boolean).join(' ')});btns=mk('make',W('build.v_try',{price:money(price)}))+mk('up',W('build.v_upload'));}
+  else if(row.state==='done'){
+    cls='good';const U=row.use||null,tk=bldVTakes(WB.a,q).find(x=>x.n===(+((row.result||{}).n)||row.take));
+    if(!tk&&!BVLOAD){BVLOAD=1;loadTakes().then(()=>{BVLOAD=0;bldVidsPaint();}).catch(()=>{BVLOAD=0;});}
+    const live=U&&U.state==='live',own=row.route==='own',ok=!!(tk&&tk.marks&&tk.video);
+    if(bldUseNow(row))t=W('build.v_putting');
+    else if(live)t=W('build.v_live');
+    else{t=W(own?'build.v_done_own':'build.v_done');if(U&&U.state==='failed')t=W('build.v_notlive',{why:U.why||''});
+      btns=(ok?mk('use',W('build.v_use'),1):'')+(ok?mk('watch',W('build.v_watch')):'')+(!own&&row.settings?mk('same',W('build.v_again_seed',{price:money(price)})):'')+mk('make',W('build.v_another',{price:money(price)}))+mk('up',W('build.v_upload_other'));}
+    const src=ok?bldVWatchSrc(tk):'',seed=(row.request||{}).seed!==undefined?(row.request||{}).seed:(tk&&tk.request&&tk.request.seed);
+    const chk=(tk&&tk.checks)||[];
+    return '<div class="bldrow2 '+cls+'" data-row="'+esc(row.id)+'"><div><p class="bldline">'+esc(t)+(seed!==undefined&&seed!==null?' <span class="hint">'+esc(W('build.v_seed',{seed}))+'</span>':'')+'</p>'
+      +(src?'<video class="bldvid" controls loop muted playsinline src="'+esc(src)+'"></video>':'')
+      +(chk.length&&!live?'<div class="k">'+esc(W('build.v_checks_h'))+'</div><ul class="bldlist bldfit bldchecks">'+chk.map(c=>'<li class="'+(c.ok===false?'bad':c.ok===null?'none':'ok')+'">'+esc((c.ok===false?W('build.v_look')+' ':'')+c.say)+'</li>').join('')+'</ul>':'')
+      +(btns?'<p class="qbtns">'+btns+'</p>':'')+qErrHtml(key)+'</div></div>';
+  }
+  return '<div class="bldrow2 '+cls+'" data-row="'+esc(row.id)+'"><div><p class="bldline">'+esc(t)+'</p>'+(btns?'<p class="qbtns">'+btns+'</p>':'')+qErrHtml(key)+'</div></div>';
+}
+function bldVSettingsHtml(q,S){
+  const al=GDEF.allowed.video,own=q.settings||{};
+  const row=k=>{const a=al[k],cur=S.vals[k],df=GDEF.defaults.video[k];let ctl;
+    if(Array.isArray(a))ctl='<select data-bldvset="'+esc(q.id)+'|'+k+'">'+a.map(v=>'<option value="'+esc(String(v))+'"'+(String(v)===String(cur)?' selected':'')+'>'+esc(gsFmt('video',k,v)+(String(v)===String(df)?' ('+W('settings.default_word')+')':''))+'</option>').join('')+'</select>';
+    else ctl='<input type="number" inputmode="numeric" min="'+a.min+'" max="'+a.max+'" data-bldvset="'+esc(q.id)+'|'+k+'" value="'+esc(String(cur))+'" style="width:84px">';
+    return '<label class="bldset"><span>'+esc(W('settings.names.'+k))+'</span>'+ctl+'<span class="hint">'+esc(S.from[k]==='part'?W('build.set_from_part'):S.from[k]==='move'?W('build.set_from_move'):S.from[k]==='character'?W('build.set_from_char'):W('build.set_from_default'))+'</span></label>';};
+  return '<details class="bldwhat" data-k="vset-'+esc(q.id)+'"><summary>'+esc(W('build.v_set_h'))+'</summary><p class="hint">'+esc(W('build.v_set_hint',{price:money(bldVPrice(S.vals))}))+'</p>'+Object.keys(al).map(row).join('')
+    +'<p><button type="button" data-bldva="setreset" data-bldvp="'+esc(q.id)+'"'+(Object.keys(own).length?'':' disabled')+'>'+esc(W('build.v_set_reset'))+'</button></p></details>';
+}
+function bldVCard(q,i,w){
+  const who=bldVWho(w,q.first||'hero'),f=q.first||'hero',l=q.last||f,fp=bldPicPath(bldVWho(w,f),f),lp=bldPicPath(bldVWho(w,l),l),key='bldvid:'+q.id;
+  const haveF=ownHave(fp)===true,haveL=ownHave(lp)===true,gate=bldVGate(w),rows=bldVRows(WB.a,q);
+  const S=bldVResolve(q,who),price=bldVPrice(S.vals),busy=rows.some(r=>r.state==='queued'||r.state==='making'||r.state==='checking');
+  const shown=rows.filter(r=>r.state!=='done'||!(r.use&&r.use.state==='live')||true);
+  let h='<div class="card bldvidc" data-vpart="'+esc(q.id)+'"><div class="k">'+esc(W('build.v_part',{n:i+1,action:q.action||''}))+'</div>'
+    +'<div class="bldpair"><figure><img class="bldthumb" alt="" src="'+(haveF?esc(fp):'')+'"><figcaption class="hint">'+esc(W('build.v_pic_first'))+'</figcaption></figure><figure><img class="bldthumb" alt="" src="'+(haveL?esc(lp):'')+'"><figcaption class="hint">'+esc(W('build.v_pic_last'))+'</figcaption></figure></div>';
+  const missing=[haveF?'':f,haveL||l===f&&haveF?'':l].filter(Boolean);
+  if(gate)h+='<p class="hint bldvlock">'+esc(gate)+'</p>';
+  else if(missing.length)h+='<p class="hint bldvlock">'+esc(W('build.v_wait_pics',{pics:missing.join(', ')}))+'</p>';
+  h+=shown.map(r=>bldVRowHtml(q,r,S,price,key)).join('');
+  if(!gate&&!missing.length&&!busy&&!rows.some(r=>r.state==='done'&&!(r.use&&r.use.state==='live'))){
+    const at='data-bldvp="'+esc(q.id)+'"';
+    h+='<p class="qbtns"><button type="button" class="gold" data-bldva="make" '+at+'>'+esc(W('build.v_make',{price:money(price)}))+'</button><button type="button" data-bldva="up" '+at+'>'+esc(W('build.v_upload'))+'</button></p>'+qErrHtml(key);
+  }
+  let pr='';try{pr=bldVPrompt(q,who,S.vals);}catch(e){}
+  h+='<details class="bldwhat" data-k="vwhat-'+esc(q.id)+'"><summary>'+esc(W('build.v_sent'))+'</summary><pre class="bldprompt" id="bldvpr-'+esc(q.id)+'">'+esc(pr)+'</pre><p class="hint">'+esc(W('build.v_sent_with',{endpoint:S.vals.endpoint,res:S.vals.resolution,secs:S.vals.duration}))+'</p></details>'+bldVSettingsHtml(q,S);
+  return h+'</div>';
+}
+function bldVSpent(a){return qItems().filter(i=>i.kind==='video'&&i.anim===a.id&&i.part).reduce((n,i)=>n+(+i.cost||0),0);}
+function bldVidsPaint(){
+  const host=$('bldvids'),a=WB.a;if(!host||!a)return;
+  const w=bldWork();if(!w)return;
+  if(!(w.plan&&w.plan.approved||w.built)){host.innerHTML='<div class="card"><div class="k">3 '+esc(W('build.step3'))+'</div><p class="hint">'+esc(W('build.step3_wait'))+'</p></div>';return;}
+  if(!GDEF||!BVT){host.innerHTML='<p class="hint">'+esc(W('build.step2_loading'))+'</p>';bldDefLoad();return;}
+  let h='<h4 class="bldh2">3 '+esc(W('build.step3'))+'</h4><p class="hint">'+esc(W('build.step3_hint'))+'</p><p class="bldspent" id="bldvspent"><b>'+esc(W('build.v_spent',{money:money(bldVSpent(a))}))+'</b></p>'
+    +w.parts.map((q,i)=>bldVCard(q,i,w)).join('');
+  if(host.dataset.h===h)return;
+  const open=[...host.querySelectorAll('details[open]')].map(d=>d.dataset.k),playing=[...host.querySelectorAll('video')].some(v=>!v.paused);
+  if(playing&&host.dataset.h&&h.replace(/<p class="qbtns">.*?<\/p>/g,'')===host.dataset.h.replace(/<p class="qbtns">.*?<\/p>/g,''))return;
+  host.dataset.h=h;host.innerHTML=h;
+  host.querySelectorAll('details').forEach(d=>{if(open.includes(d.dataset.k))d.open=true;});
+}
+// ---- the taps
+async function bldVNextTake(a,q){await loadTakes();return Math.max(0,...bldVTakes(a,q).map(t=>t.n),...qItems().filter(i=>i.kind==='video'&&i.anim===a.id&&i.part===q.id).map(i=>i.take||0))+1;}
+function bldVJoin(w,q){const i=w.parts.findIndex(x=>x.id===q.id),nx=w.parts[i+1],f=q.first||'hero',l=q.last||f;
+  if(!nx)return {lastPart:true};const nf=nx.first||'hero';return {lastPart:false,next:{first:nf,same:nf===l,hidden:(nx.at||'home')!==(q.at||'home')}};}
+async function bldMakeVid(pid,seedFrom){
+  const a=WB.a,w=bldWork(),q=w&&w.parts.find(x=>x.id===pid),key='bldvid:'+pid;if(!q||!GDEF||!BVT)return;
+  if(bldVGate(w)){qErr(key,bldVGate(w));return;}
+  if(QBUSY['vp:'+a.id+pid])return;QBUSY['vp:'+a.id+pid]=1;
+  try{
+    if(!(lsGet(TOKEN)||Q.get('gh'))){qErr(key,W_X2);return;}
+    const f=q.first||'hero',l=q.last||f,who=bldVWho(w,f),S=bldVResolve(q,who),n=await bldVNextTake(a,q),J=bldVJoin(w,q);
+    const id='vp-'+who+'-'+slugOf(a.id).replace(/^move-/,'').slice(0,40)+'-'+pid.replace(/_/g,'-')+'-t'+n;
+    const row={id,kind:'video',lane:'vid',route:'wan',anim:a.id,part:pid,first:f,last:l,who,take:n,prompt:bldVPrompt(q,who,S.vals),settings:S.vals,note:'',cap:2,speed:1,lastPart:J.lastPart};
+    if(J.next)row.next=J.next;if(seedFrom!==undefined&&seedFrom!==null)row.seed=seedFrom;
+    await qAdd([row],'guide: add '+id);qPoke();
+  }catch(e){if(!(e instanceof QRefused))qErr(key,e.message===W_X2?W_X2:W_X1);else qRead();}
+  finally{QBUSY['vp:'+a.id+pid]=0;bldVidsPaint();}
+}
+async function bldUseVid(rid){
+  const key='bldvid:'+((qItems().find(i=>i.id===rid)||{}).part||'');
+  try{
+    await storeUpdate(doc=>{const r=doc.items[rid];if(!r||r.kind!=='video'||r.state!=='done')throw new QRefused('not ready');const u=r.use;if(u&&(u.state==='wanted'||u.state==='applying'||u.state==='live'))return;
+      r.use={state:'wanted',at:nowIso(),since:nowIso(),build:'',why:''};},'guide: use '+rid);
+    qPokeApply();
+  }catch(e){qErr(key,e instanceof QRefused?W_X1:(e.message===W_X2?W_X2:W_X1));}
+  bldVidsPaint();
+}
+let BVUP='';
+function bldVidPick(pid){BVUP=pid;const f=$('bldvidfile');f.value='';f.click();}
+async function bldVidUp(file){
+  const pid=BVUP,a=WB.a,w=bldWork(),q=w&&w.parts.find(x=>x.id===pid),key='bldvid:'+pid;if(!file||!q)return;
+  if(bldVGate(w)){qErr(key,bldVGate(w));return;}
+  if(!/^video\//.test(file.type||'')&&!/\.(mp4|mov|m4v|webm)$/i.test(file.name||'')){qErr(key,W_VUP1);return;}
+  if(file.size>VUP_MAX){qErr(key,W_VUP2);return;}
+  if(QBUSY['vpup:'+a.id+pid])return;QBUSY['vpup:'+a.id+pid]=1;
+  try{
+    const tok=lsGet(TOKEN);if(!tok&&!Q.get('gh')){qErr(key,W_X2);return;}
+    const f=q.first||'hero',l=q.last||f,who=bldVWho(w,f),n=await bldVNextTake(a,q),J=bldVJoin(w,q),secs=Math.floor(Date.now()/1000);
+    const ext=((file.name||'').split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'')||'mp4',slug=(slugOf(a.id).replace(/^move-/,'')+'-'+pid).replace(/[^A-Za-z0-9_-]/g,'-');
+    const path='uploads/vid-'+slug+'-t'+n+'-'+secs+'.'+ext,u=new Uint8Array(await file.arrayBuffer());let b='';
+    for(let i=0;i<u.length;i+=0x8000)b+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));
+    const r=await fetch(GH()+'/repos/'+REPO+'/contents/'+path,{method:'PUT',headers:{Authorization:'Bearer '+(tok||'test'),Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({message:'guide: upload video '+slug+' [skip ci]',content:btoa(b),branch:'guidegen'})});
+    if(!r.ok)throw new Error('GitHub '+r.status);
+    const id='vp-'+who+'-'+slug.slice(0,50)+'-t'+n,row={id,kind:'video',lane:'vid',route:'own',anim:a.id,part:pid,first:f,last:l,who,take:n,replay:path,flip:false,note:'Your own video',cap:0,speed:1,lastPart:J.lastPart};
+    if(J.next)row.next=J.next;
+    await qAdd([row],'guide: add '+id);qPoke();
+  }catch(e){if(!(e instanceof QRefused))qErr(key,W_X1);else qRead();}
+  finally{QBUSY['vpup:'+a.id+pid]=0;bldVidsPaint();}
+}
+function bldVPartOfDraft(pid){const A=WB.draft&&WB.draft.assembly;return A&&(A.parts||[]).find(x=>x.id===pid)||null;}
+function bldVChange(pid,fn){   // a video setting of one part: written straight onto the part in the draft (one undo step); it is not a change of the plan, so an approval stays
+  const q=bldVPartOfDraft(pid);if(!q)return false;
+  WB.undo.push(JSON.stringify(WB.draft));if(WB.undo.length>60)WB.undo.shift();WB.confirm=false;WB.msg=null;
+  const s=Object.assign({},q.settings||{});fn(s);if(Object.keys(s).length)q.settings=s;else delete q.settings;
+  wbSend();wbPaint();bldPaint();const d=document.querySelector('[data-k="vset-'+pid+'"]');if(d)d.open=true;return true;
+}
+function bldVSetSetting(pid,k,v){   // this part's own value: stored only when it differs from what the move, the character and the defaults give
+  const w=bldWork();if(!w||!GDEF)return;const q=w.parts.find(x=>x.id===pid),al=GDEF.allowed.video[k];if(!q||!al)return;
+  let val;if(Array.isArray(al)){val=al.find(x=>String(x)===String(v));if(val===undefined)return;}else{val=Math.round(+v);if(!(val>=al.min&&val<=al.max))return;}
+  const who=bldVWho(w,q.first||'hero'),was=bldVResolve(q,who).vals[k];if(String(was)===String(val))return;
+  const low=bldVResolve(Object.assign({},q,{settings:{}}),who).vals[k];
+  bldVChange(pid,s=>{if(String(val)===String(low))delete s[k];else s[k]=val;});
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-bldva]');
+  if(!b||!WB.a||b.tagName!=='BUTTON')return;
+  const k=b.dataset.bldva,pid=b.dataset.bldvp,rid=b.dataset.bldvr,row=rid&&qItems().find(i=>i.id===rid);
+  if(k==='make')bldMakeVid(pid);else if(k==='same')bldMakeVid(pid,row&&row.request&&row.request.seed!==undefined?row.request.seed:((bldVTakes(WB.a,{id:pid}).find(t=>t.n===row.take)||{}).request||{}).seed);
+  else if(k==='up')bldVidPick(pid);else if(k==='use')bldUseVid(rid);
+  else if(k==='watch'){const tk=bldVTakes(WB.a,{id:pid}).find(t=>t.n===(+((row.result||{}).n)||row.take));if(tk&&tk.video)bldVWatch(tk.video,tk.at);}
+  else if(k==='cancel'){if(row)qCancel(row,'bldvid:'+pid);}
+  else if(k==='setreset'){const q=bldVPartOfDraft(pid);if(q&&q.settings)bldVChange(pid,s=>{Object.keys(s).forEach(x=>delete s[x]);});}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;if(!t||!WB.a)return;
+  if(t.id==='bldvidfile'){const f=t.files&&t.files[0];t.value='';bldVidUp(f);return;}
+  if(t.dataset&&t.dataset.bldvset){const [pid,k]=t.dataset.bldvset.split('|');bldVSetSetting(pid,k,t.value);}
 });
 // ---------------------------------------------------------------- partsflow2: the Settings screen (plan section 5a): the defaults of data/guide-defaults.json and one block per character
 // Edited here, saved to main (one value per change, checked against the file's `allowed` list before it is sent). The Build tab's own panel changes one move only.

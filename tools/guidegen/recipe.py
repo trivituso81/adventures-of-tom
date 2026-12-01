@@ -52,6 +52,31 @@ def entry_for(rec, G, existing=None, root=ROOT):
     return {'id': rec.get('entry') or 'clip-%s-%s' % (owner, tail), 'clip': c, 'title': rec['name'], 'prompt': rec['prompt']}
 
 
+def move_file(root, anim_id):
+    """The spec file of a move (data/moves/<slug>.json) read as a dict, or None."""
+    try:
+        slug = json.load(open(os.path.join(root, 'data', 'moves', 'index.json'), encoding='utf-8'))['anims'].get(anim_id, {}).get('slug')
+        return json.load(open(os.path.join(root, 'data', 'moves', (slug or re.sub(r'[:_]', '-', anim_id)) + '.json'), encoding='utf-8'))
+    except (OSError, ValueError, KeyError): return None
+
+
+def part_clip_key(root, anim_id, a, part_id):
+    """partsflow3: the clip a part plays. A part that already has one keeps it (the new take is cut over the same clip, so nothing is left behind); else the name is made from the
+    character, the move and the part: rose_lamb_tuck_ankle_tackle_lick. The draft's part is read first, then the live one."""
+    d = move_file(root, anim_id) or {}
+    for sec in ('draft', 'live'):
+        for p in (((d.get(sec) or {}).get('assembly') or {}).get('parts') or []):
+            if p.get('id') == part_id and p.get('clip'): return p['clip']
+    tail = re.sub(r'^move-', '', a.get('slug') or '').replace('-', '_')
+    return '%s_%s_%s' % (a['owner'], tail, part_id)
+
+
+def part_entry(anim_id, a, part_id, G, root=ROOT, prompt=''):
+    """The entry the gate and the baker expect for one part of a move: the move's record with the `part` recipe (one action, every 2nd picture, played as made) and the part's own clip."""
+    clip = part_clip_key(root, anim_id, a, part_id)
+    return entry_for(dict(a, recipe='part', clip=clip, newClip=clip, entry=None, prompt=prompt or a.get('prompt') or '', name='%s: %s' % (a['name'], part_id)), G, existing=None, root=root)
+
+
 def probe_fps(video):
     """The video's frame rate. ffprobe when there is one; else the "N fps" line of `ffmpeg -i` (the guide-use runner had ffmpeg
     from imageio-ffmpeg and no ffprobe, and the whole use failed with "No such file: ffprobe", guideusefix1)."""

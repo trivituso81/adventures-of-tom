@@ -1,0 +1,5 @@
+WHAT THIS IS: A short video that starts on the first picture and ends on the last picture. The character is exactly the one in the pictures: the same face, proportions, outfit and painted style, never redrawn.
+
+CAMERA AND BACKGROUND: The camera is locked and does not move. {SHE} faces the same way as in the first picture and {HIS} feet stay planted on the same spot. The background is flat magenta (#FF00FF) in every frame. Silent.
+
+MOTION: {ACTION} It happens once, takes about {SECS} seconds, and ends in the pose of the last picture, held until the end.

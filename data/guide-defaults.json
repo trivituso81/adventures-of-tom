@@ -140,5 +140,10 @@
    }
   },
   "video_note": "Prime: fal's published rate. Plain Wan 3.0: the rate the Guide has used (wangen-jobs.json tom-idle)."
+ },
+ "limits": {
+  "about": "partsflow3 (plan section 6): the numbers the free checks of a take compare with. A check that goes over a limit turns yellow on the take and blocks nothing.",
+  "move_memory_mb": 40,
+  "move_memory_note": "Decoded size of the atlas pictures of every clip one move loads at once (width x height x 4 bytes). Measured 2026-12-01 on the 34 moves that have a clip: median 10.8 MB, most 23.5 MB (Just One Lick, 3 clips). 40 MB is about 1.7 times the largest, so a 10 s capstone made of several parts can reach it but not triple it unseen."
  }
 }

@@ -37,6 +37,10 @@ NO_XAI_RECIPE = ('There is no recipe for this monster video yet.', 'Send a note 
 XAI_STOP = ('The video service refused the request.', 'Check the key and the balance at xAI, then tap Try again.')
 NO_PROP_PROMPT = ('This picture has no prompt.', 'Send a note to Claude from this sheet.')
 BAD_SETTINGS = ('A setting of this picture is not one the model accepts.', 'Open Settings for this one, tap Reset, then Make this picture again.')
+BAD_VSETTINGS = ('A setting of this video is not one the model accepts.', 'Open Settings for this one, tap Reset, then Make this video again.')
+NO_PART_PIC = ('A picture of this part is not in the game yet.', 'Make it in step 2 (Pictures), tap Use this one, wait for it to be ready, then tap Make this video again.')
+NO_PART_PROMPT = ('This video has no prompt.', 'Send a note to Claude from this sheet.')
+PART_CAP = 2.0                 # partsflow3: the most one part video may cost (a 5 s part at 1080p on Prime is $1.40); the price is shown on the button before the tap
 XAI_CAP = 0.15                 # guideflow8 (D17): the most one monster video may cost
 NO_REPLAY = ('The stored video for this free test was not found.', '')
 VID_TEMPLATE = 'tom-idle'      # the proven Wan settings every Guide video copies (720p, 5 s, seed 81, first and last frame the start picture)
@@ -544,6 +548,7 @@ class Worker:
             store.set_state(it['id'], 'checking', actor='worker', cost=0)
             return self.finish_video(it, p, 0.0)
         if route == 'xai': return self.run_xai(it)
+        if it.get('part'): return self.run_part_video(it)   # partsflow3: one part of a move, from its first and its last picture
         who = it.get('start') or it.get('who') or ''
         if it.get('startPic'):   # movebench13: a move's own start picture (Hero hands edited), made in the Art Library and baked to main
             frame = os.path.join(self.repo, it['startPic'])
@@ -562,6 +567,11 @@ class Worker:
         cap = min(float(it.get('cap') or VID_CAP), VID_CAP)
         est = wangen.estimate(job)
         if est > cap + 1e-9: return self.fail_code(it, 'X22')   # X22
+        return self.wan_attempts(it, job, cap, rid)
+
+    def wan_attempts(self, it, job, cap, rid, request=None):
+        """The paid call and its one automatic retry (nothing is charged for a call that made no video), then the checks and the save. Shared by a move's video and a part's video."""
+        import wangen
         state = {'spent': 0.0, 'calls': [], 'pending': {}}
         what = 'vid-' + rid
         rep = {}
@@ -584,7 +594,45 @@ class Worker:
         spent = float(state['spent'])
         store.set_state(it['id'], 'checking', actor='worker', cost=round(spent, 4))
         with self.lock: self.spent['fal'] += spent
-        self.finish_video(it, os.path.join(out, rep['file']), spent)
+        if request is not None: request = dict(request, request_id=(state['calls'][-1]['rid'] if state['calls'] else ''), charged=round(spent, 4))
+        self.finish_video(it, os.path.join(out, rep['file']), spent, request=request)
+
+    # ---- a part of a move (partsflow3): the same call as a move's video, with a first and a last picture and the settings of the defaults file ----
+    def part_picture(self, who, pid):
+        """The file of a picture of a character: the standard one (hero) is the newest start picture, any other is art/clips/start/<who>-<id>.png on main (Use this one put it there)."""
+        if pid == 'hero': return self.start_picture(who)
+        p = os.path.join(self.repo, 'art', 'clips', 'start', '%s-%s.png' % (who, pid))
+        return p if os.path.exists(p) else None
+
+    def video_settings(self, it):
+        """The settings this video is made with: the ones the row was saved with (the page resolved them: part, move, character, defaults), else the file's defaults."""
+        import defaults
+        doc = defaults.load(os.path.join(self.repo, 'data', 'guide-defaults.json'))
+        s = {k: v for k, v in (it.get('settings') or {}).items() if not k.startswith('_')} or {k: v for k, v in defaults.resolve('video', it.get('who'), None, None, doc).items() if not k.startswith('_')}
+        return s, defaults.bad_values(doc.get('allowed'), 'video', s), doc
+
+    def run_part_video(self, it):
+        import wangen, defaults, partcheck, random
+        who = it.get('who') or ''
+        first, last = self.part_picture(who, it.get('first') or ''), self.part_picture(who, it.get('last') or '')
+        if not first or not last: return self.fail_row(it, NO_PART_PIC)
+        prompt = (it.get('prompt') or '').strip()
+        if not prompt: return self.fail_row(it, NO_PART_PROMPT)
+        S, bad, doc = self.video_settings(it)
+        if bad: return self.fail_row(it, BAD_VSETTINGS)
+        price = defaults.video_price(S, doc)
+        cap = min(float(it.get('cap') or PART_CAP), PART_CAP)
+        if price > cap + 1e-9: return self.fail_code(it, 'X22')
+        rid = re.sub(r'[^A-Za-z0-9_-]', '-', it['id'])
+        seed = int(it['seed']) if str(it.get('seed') or '').isdigit() and 0 <= int(it['seed']) <= 2147483647 else random.SystemRandom().randint(0, 2147483647)   # a new performance per take; recorded on the take
+        pf = os.path.join(self.tmp, rid + '-prompt.txt'); open(pf, 'w', encoding='utf-8').write(prompt + '\n')
+        W, H, wide = partcheck.frame_size(S['aspect_ratio'], S['resolution'])
+        inp = {k: S[k] for k in ('resolution', 'aspect_ratio', 'duration', 'audio', 'enable_thinking', 'enable_prompt_expansion', 'enable_safety_checker')}; inp['seed'] = seed
+        job = {'rev': 1, 'kind': 'video', 'endpoint': S['endpoint'], 'est_per_s': doc['prices']['video_per_second'][S['endpoint']], 'prompt_file': pf, 'frame': first, 'last_frame': last,
+               'fit': '%dx%d' % (W, H), 'frame_fields': ['start_image_url', 'end_image_url'], 'input': inp}
+        if wide: job['frame_mode'] = 'wide'
+        req = {'endpoint': S['endpoint'], 'settings': S, 'seed': seed, 'prompt': prompt, 'first': it.get('first'), 'last': it.get('last'), 'est': price}
+        return self.wan_attempts(it, job, cap, rid, request=req)
 
     # ---- a video Tom made himself (guidevup1): measured checks only, nothing is paid ----
     def run_own_video(self, it):
@@ -665,23 +713,53 @@ class Worker:
         with self.lock: self.spent['fal'] += state['spent']
         self.fail_code(it, code, cost=round(state['spent'], 4))
 
-    def finish_video(self, it, path, spent, route=None):
+    def part_checks(self, it, take, sd, video):
+        """partsflow3: the free checks of a part's take (tools/guidegen/partcheck.py, plan section 6) on the pictures the part named, the next part's first picture and the move's phone memory.
+        Returns (checks, join). Never raises: a check that cannot run says so on the take."""
+        import partcheck
+        try:
+            who = it.get('who') or ''
+            fp, lp = self.part_picture(who, it.get('first') or ''), self.part_picture(who, it.get('last') or '')
+            if not fp or not lp: return [{'id': 'first', 'ok': None, 'say': 'A picture of this part is not in the game, so the position checks did not run.'}], None
+            nxt = it.get('next') or {}
+            np_ = self.part_picture(who, nxt.get('first') or '') if nxt.get('first') else None
+            m = partcheck.probe(video) or {}
+            asp, res = partcheck.aspect_res_of(m.get('w') or 720, m.get('h') or 1280)
+            mem = None
+            if take.get('img') and os.path.exists(os.path.join(sd, take['img'])):
+                mem = partcheck.move_memory_mb(self.repo, it['anim'], it['part'], partcheck.atlas_mb(os.path.join(sd, take['img'])))
+            try: limit = float((json.load(open(os.path.join(self.repo, 'data', 'guide-defaults.json'), encoding='utf-8')).get('limits') or {}).get('move_memory_mb') or partcheck.MEM_LIMIT_MB)
+            except (OSError, ValueError): limit = partcheck.MEM_LIMIT_MB
+            out = partcheck.run(video, open(fp, 'rb').read(), open(lp, 'rb').read(), asp, res, next_first_png=(open(np_, 'rb').read() if np_ else None), same_next=bool(nxt.get('same')),
+                                hidden=bool(nxt.get('hidden')), speed=float(it.get('speed') or 1), memory=mem, limit_mb=limit, last_part=bool(it.get('lastPart')))
+            return out['checks'], out['join']
+        except Exception as x:
+            return [{'id': 'first', 'ok': None, 'say': 'The checks of this part could not run (%s: %s). Look at the take yourself.' % (type(x).__name__, str(x)[:120])}], None
+
+    def finish_video(self, it, path, spent, route=None, request=None):
         """The checks and the save for ONE video, right away: make_take (marks, clip gate with its 7 minute limit, preview), then the take and the mp4 are kept on guidegen and
         confirmed there. X9 when it hardly moves, X16 when the save fails twice, X10 (the gate holds it) is still done."""
         import make_take
         rid = re.sub(r'[^A-Za-z0-9_-]', '-', it['id'])
         rd = os.path.join(self.tmp, 'res-' + rid); sd = os.path.join(self.tmp, 'take-' + rid); os.makedirs(rd, exist_ok=True); os.makedirs(sd, exist_ok=True)
-        row = {'anim': it['anim'], 'take': int(it.get('take') or 0), 'video': os.path.abspath(path), 'prompt': it.get('prompt') or '', 'promptRev': it.get('promptRev', 0), 'route': route or it.get('route') or 'wan',
-               'cost': round(spent, 4), 'at': it.get('at'), 'note': it.get('note') or '', 'free': bool(it.get('replay'))}   # a replay (a stored video) is a free test: the clip gate's measured checks run, its xAI look check does not
+        key = store.akey(it)   # partsflow3: a part's takes are kept under `<animation id>#<part id>`
+        row = {'anim': key, 'take': int(it.get('take') or 0), 'video': os.path.abspath(path), 'prompt': it.get('prompt') or '', 'promptRev': it.get('promptRev', 0), 'route': route or it.get('route') or 'wan',
+               'cost': round(spent, 4), 'at': it.get('at'), 'note': it.get('note') or '', 'free': bool(it.get('replay') or it.get('part'))}   # a part's take never makes the xAI look check: its checks are free   # a replay (a stored video) is a free test: the clip gate's measured checks run, its xAI look check does not
         rf = os.path.join(rd, 'guide-results.json'); json.dump({'results': [row]}, open(rf, 'w'))
         args = ['--results', rf, '--state', sd, '--quiet'] + (['--no-gate'] if self.no_gate else [])
         make_take.main(args)
         tk = os.path.join(sd, 'takes.json')
         take = None
         if os.path.exists(tk):
-            A = (json.load(open(tk, encoding='utf-8')).get('anims') or {}).get(it['anim']) or {}
+            doc = json.load(open(tk, encoding='utf-8')); A = (doc.get('anims') or {}).get(key) or {}
             take = next((t for t in A.get('takes', []) if t['n'] == row['take']), None)
         if not take: return self.fail_row(it, ('The video came back but checking it did not finish.', 'Tap Try again.'), cost=round(spent, 4))
+        if it.get('part'):   # partsflow3: the free checks and the record of the request go on the take before it is kept
+            take['part'] = it['part']; take['first'] = it.get('first'); take['last'] = it.get('last')
+            if take.get('video') and take['status'] in ('new', 'still'):
+                take['checks'], take['join'] = self.part_checks(it, take, sd, os.path.join(sd, take['video']))
+            if request: take['request'] = request
+            open(tk, 'w', encoding='utf-8').write(json.dumps(doc, indent=1, ensure_ascii=False) + '\n')
         files = [take.get(k) for k in ('video', 'js', 'img') if take.get(k)]
         ok = False
         for _ in range(2):
@@ -691,8 +769,8 @@ class Worker:
         if not ok: return self.fail_code(it, 'X16', cost=round(spent, 4))
         if take['status'] == 'still': return self.fail_code(it, 'X9', cost=round(spent, 4))   # X9: the video is kept, the row says it hardly moves
         if take['status'] != 'new': return self.fail_row(it, ((take.get('why') or 'The video could not be checked.')[:160], 'Tap Try again.'), cost=round(spent, 4))
-        res = {k: take.get(k) for k in ('js', 'img', 'frames', 'kb', 'words', 'gate')}; res['n'] = take['n']
-        store.set_state(it['id'], 'done', actor='worker', result=res, cost=round(spent, 4))
+        res = {k: take.get(k) for k in ('js', 'img', 'frames', 'kb', 'words', 'gate', 'checks', 'join') if take.get(k) is not None}; res['n'] = take['n']
+        store.set_state(it['id'], 'done', actor='worker', result=res, cost=round(spent, 4), **({'request': request} if request else {}))   # a part's row keeps the request too (the seed for Make it again)
 
     def keep_dir(self, d, msg):
         import keep
