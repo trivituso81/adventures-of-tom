@@ -14119,6 +14119,29 @@
    ],
    "after": "t-movefile1-play",
    "done": "2026-12-01"
+  },
+  {
+   "id": "b-board-chainstart",
+   "tag": "board-chainstart",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-01",
+   "theme": "Game Shell",
+   "title": "a card set to start by itself now starts the moment the Claude card before it ships",
+   "next": "Done: a card set to start by itself now starts the moment the Claude card before it ships",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFnDLbtDuFgLw49f1s",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-chainstart. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
@@ -14140,6 +14163,42 @@
    "tags": [],
    "cards": [
     "c-wanstop-stage-rose-dtmcutin-r1"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukFnDLbtDuFgLw49f1s",
+   "title": "Battle screen in the game 2b: selected move and scroll",
+   "first": "2026-12-01T08:34:37-08:00",
+   "last": "2026-12-01T08:55:58-08:00",
+   "tags": [
+    "b3port_test",
+    "board-b3portw",
+    "board-chainstart"
+   ],
+   "cards": [
+    "c-b3port2b",
+    "c-b3port3",
+    "b-board-chainstart"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGgDhhHTfXpR58dLnc",
+   "title": "Assembled moves: prove Just One Lick and Don't Tell Mom",
+   "first": "2026-11-30T21:45:48-08:00",
+   "last": "2026-12-01T08:55:12-08:00",
+   "tags": [
+    "movefile1",
+    "ownclips1",
+    "ownclips2",
+    "ownclips3",
+    "movenames1"
+   ],
+   "cards": [
+    "c-movefile1",
+    "c-ownclips1",
+    "c-ownclips2",
+    "c-ownclips3",
+    "c-movenames1"
    ]
   },
   {
@@ -14165,20 +14224,6 @@
     "b-board-pizzabuildplan",
     "b-board-pizzaname",
     "b-board-pizzaname2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFnDLbtDuFgLw49f1s",
-   "title": "Battle screen in the game 2b: selected move and scroll",
-   "first": "2026-12-01T08:34:37-08:00",
-   "last": "2026-12-01T08:35:17-08:00",
-   "tags": [
-    "b3port_test",
-    "board-b3portw"
-   ],
-   "cards": [
-    "c-b3port2b",
-    "c-b3port3"
    ]
   },
   {
@@ -14284,24 +14329,6 @@
    "tags": [],
    "cards": [
     "c-b3port3"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGgDhhHTfXpR58dLnc",
-   "title": "Assembled moves: prove Just One Lick and Don't Tell Mom",
-   "first": "2026-11-30T21:45:48-08:00",
-   "last": "2026-12-01T01:40:45-08:00",
-   "tags": [
-    "movefile1",
-    "ownclips1",
-    "ownclips2",
-    "ownclips3"
-   ],
-   "cards": [
-    "c-movefile1",
-    "c-ownclips1",
-    "c-ownclips2",
-    "c-ownclips3"
    ]
   },
   {
@@ -22159,8 +22186,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "168b56b95b7d9541f9c75985a2471df1fea6db89",
- "synced_at": "2026-12-01T16:52:49+00:00",
+ "synced": "e79151d717edaca6e6ab849dc6e74ad260980ce3",
+ "synced_at": "2026-12-01T16:56:11+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
