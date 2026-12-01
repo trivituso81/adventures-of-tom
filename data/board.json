@@ -13517,7 +13517,7 @@
   {
    "id": "c-wanstop-stage-rose-dtmcutin-r1",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "tag": "wanstop-stage-rose-dtmcutin-r1",
    "title": "Fix the stopped video stage-rose-dtmcutin",
@@ -13529,7 +13529,7 @@
    "created": "2026-12-01",
    "changed": "2026-12-01",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukFHukQQym2Xrg4Gjsh",
+    "url": "https://claude.ai/code/session_01RXeukFHukQQym2Xrg4Gjsh",
     "opening": "added by the wan-gen job"
    },
    "history": [
@@ -13562,6 +13562,10 @@
      "d": "2026-12-01",
      "at": "2026-12-01T10:18:45Z",
      "t": "Rescue outcome BACK TO YOU: Tom's pause (11-30 23:58, report only) still holds and wan-gen is disabled, so no try was started and nothing was changed in the job. Added Tom card t-wanpause-stage-rose-dtmcutin that blocks this one; the card waits on Tom."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -13580,8 +13584,7 @@
     "why": "Quiet: the conversation may have stopped",
     "url": "https://claude.ai/code/cse_01RXeukFHukQQym2Xrg4Gjsh",
     "prev": "https://claude.ai/code/session_01RXeukExPjyUMdDn3Z5UB4B"
-   },
-   "waiting_on": "tom"
+   }
   },
   {
    "id": "b-wanbulk-tmovefile1make-46599821733",
@@ -13926,6 +13929,16 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukFHukQQym2Xrg4Gjsh",
+   "title": "Fix the stopped video stage-rose-dtmcutin",
+   "first": "2026-12-01T10:18:50Z",
+   "last": "2026-12-01T10:18:50Z",
+   "tags": [],
+   "cards": [
+    "c-wanstop-stage-rose-dtmcutin-r1"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukGHtHtWCd4FYwirr6t",
    "title": "Fix the stopped video rose-dtm-fling",
@@ -21924,8 +21937,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "d33ee0a789c705aa45d88c9d8f5ed731f08c5991",
- "synced_at": "2026-12-01T10:16:41+00:00",
+ "synced": "cd49ddd08e10a009576fb6b7bdc78dcbd50109ea",
+ "synced_at": "2026-12-01T10:19:46+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
