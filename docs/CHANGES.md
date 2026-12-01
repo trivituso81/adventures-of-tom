@@ -1,3 +1,7 @@
+## movespec-46551729507 (2026-12-01): 1 animation finished in the Move Workbench is now in the game
+
+Card c-movebench-6. Put in the game by the move-apply Action from what Tom tapped Finished on in the Battle Guide: `body:grace:victory`. Not seen on the phone yet.
+
 ## candycrusher (2026-11-30): Rose's Sugar Rush is now Candy Crusher, with new move names, plain descriptions and four new video prompts
 
 Card c-candycrusher. Tom (11-30 15:39): "let's do set c"; (15:46) "i dont need it to make the new videos - i will do that myself. but it should update everything else as you said including writing the prompts". Set C (Mom Said One) from claude/candycrusher-proposals.md. Every effect, number, target, cost and id is unchanged (`node tools/b3-sim.js check`: 5575 checks, 0 fails).
