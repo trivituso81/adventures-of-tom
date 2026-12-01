@@ -12480,7 +12480,7 @@
    "url": "https://claude.ai/code/session_01RXeukG3UcFeZAKUS6dhFA5",
    "title": "Grace's ten unwritten moves: real body prompts and staging",
    "first": "2026-11-30T16:33:17-08:00",
-   "last": "2026-11-30T16:33:17-08:00",
+   "last": "2026-11-30T16:37:03-08:00",
    "tags": [],
    "cards": [
     "c-gracestage"
@@ -20184,8 +20184,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "c426f37592cb339493a62cd48c3e77cad935022d",
- "synced_at": "2026-12-01T00:34:13+00:00",
+ "synced": "631f37f7f4bdeb0fc6362053a599f84329c62396",
+ "synced_at": "2026-12-01T00:37:51+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
