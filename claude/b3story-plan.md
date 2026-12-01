@@ -680,7 +680,24 @@ Tom, 11-30 17:52: "Replace the 3-mode Ability Note / Vertical Gold Strip with ON
 
 Also in part a: the big page's side column scrolls. Not changed, with the reason in docs/CHANGES.md: The Big One's pips (6 on the screen) and Rose's Vibe name (Candy Crusher is the current one).
 
-### I2. Still to do in pass 2
+### I2. Part b (b3storyu, 11-30): the five cases and three ribbon fixes
 
-Ranks 1 to 3, a 3-member party, KO and Pick-Me-Up, Casual Mode, the chapter 20 Tag-In, each with a button on the Test bar and the big page, and a check.
+Tom, 11-30 18:49: "go - build the five Pass 2 cases (Ranks, 3-member party, KO, Casual Mode, Tag-In)." Mock only, Duo unfolded and desktop. Each case is a button in the Test bar's "Pass 2 cases" group and in the big page's "Pass 2 cases" group, and has a check in `tools/b3story_test.py` (`pass2_check`).
 
+| Case | What the mock shows | Where the rule comes from |
+|---|---|---|
+| Ranks 1, 2, 3 | `S.rank`: Rank 1 has the Basic and Skill 1 of each Vibe, Rank 2 adds Skill 2, Rank 3 adds no row (Quirk A is a passive) and changes the Subtitle. A dark tag under the name reads "Rank 3: Dumpling Squeezer"; five small dots on each crest show the Rank. A crest keeps its height with one row, so the name and dots stay inside it. | `B3_RULES.rankUnlock`, `subtitleRank` |
+| A party of three | State `three` (Grace, Tom, Rose): three spots, three cards, the list steps right once per place. | `SLOT[3]` |
+| Knock-out and Pick-Me-Up | State `ko` (as before) plus the preview `ko`: the monster's hit, "Knocked out!" (slate stamp), the figure lies grey, the card greys; then the quiet banner "Pick-Me-Up", Tom's card pays 4 Pep, "+29" in green and "Back up!" (gold stamp). | `B3_RULES.pickMeUp` (4 Pep, 25% HP) |
+| Casual Mode | State `casual`: tag "Casual Mode" under the name; the chosen Basic, then two Secondary Vibes as crests 1 and 2 (Craft Artist, Stage Performer). No row for a Vibe of her own. | `B3_RULES.casual` (the Freelancer) |
+| The last fight: pick your four | No rule in the repo is called "Tag-In"; the chapter 20 rule is spec 2.1 "the player picks the 4 again at each phase change" (game: `engine/b3-repick.js`). State `tagin` and preview `tag`: a panel "Pick your four" with eight tiles (face, name, IN NOW or FRESH, HP, Pep), a tick on the chosen four, Continue (or "Pick 2 more"). A newcomer takes the spot of someone who left, arrives at full HP with 4 Pep and waits at the back of the turn bar; the others keep HP and Pep. The banner "Amy and Boppy tag in!" plays with the list folded, then the turn is handed back. The Big One stands in for the last boss; Amy, Boppy and Justin were cut from their start pictures for this (`cut.py amy boppy justin`). |
+
+Ribbon fixes (Tom's three notes):
+
+| Note | Fix |
+|---|---|
+| Raw `{a}` and `{p}` in the Combo ribbons | The ribbon's line is filled with the acting member's and the partner's names (`rowHtml`). |
+| Details on: words clipped at the notch, tall ribbon over the neighbour rows | With Details on the ribbon is 12 px longer before the notch (the words end at least 24 px before the right edge). When the words need more height than the row, the highlighted row gets a margin above and below, so the neighbours move apart and nothing lies under the ribbon; the list scrolls so the whole ribbon stays in its window. "More below" sits above the ribbon. |
+| Ribbon truncated after a screen tab switch | The frame draws again when its size changes (ResizeObserver) and once the fonts are ready. |
+
+Carry to the port (review list G4): R18 ranks tag and dots; R19 three-member spots; R20 knock-out order of callouts; R21 Casual Mode crests; R22 pick-your-four panel in the storybook look; R23 ribbon row growth with Details on.

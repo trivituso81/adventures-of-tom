@@ -98,13 +98,24 @@ const DEMOS={
   foe:{n:'Monster turn: Marked',f(){if(!bossOf())setForm('boss');const k=bossOf().key,who=S.party[1]||S.party[0];
     coStage(4200,()=>{coCharge(k,'Swamp Chomp');coAt(500,()=>coMark(who));
       coAt(1900,()=>{coNum(who,18,{fl:'clobber',sub:'Shield took 12'});coAt(CO_T.stamp,()=>coStamp(who,'Not today','slate',0));const f=foeBy(k);f.wind=null;S.mem[who].marked=false;S.mem[who].hp=Math.max(1,S.mem[who].hp-18);render(true);});
-      coAt(2700,()=>coPep(who,1));});}}};
+      coAt(2700,()=>coPep(who,1));});}},
+  /* pass 2: a knock-out, then Pick-Me-Up (B3_RULES.pickMeUp: 4 Pep, back with a quarter of their HP) */
+  ko:{n:'Knock-out and Pick-Me-Up',p2:1,f(){coClear();S=base({id:'ko',actor:'tom'});S.mem.tom.pep=5;S.mem.rose.hp=16;const k=S.foes[0].key,P=B3_RULES.pickMeUp;
+    coStage(5200,()=>{coCharge(k,'Swamp Chomp');
+      coAt(900,()=>{coNum('rose',16,{fl:'clobber'});foeBy(k).wind=null;S.mem.rose.hp=0;S.mem.rose.ko=true;S.mem.rose.st=[];render(true);coAt(CO_T.stamp,()=>coStamp('rose','Knocked out!','slate',0));});
+      coAt(2600,()=>{coRibbon(B3_SKILLS.pick_me_up.name,'quiet');coPep('tom',-P.pep);});
+      coAt(3300,()=>{const m=S.mem.rose,n=Math.round(m.max*P.hp);m.ko=false;m.hp=n;render(true);coNum('rose',n,{heal:true});coAt(CO_T.stamp,()=>coStamp('rose','Back up!','gold',0));});});}},
+  tag:{n:'Phase change: pick your four',p2:1,f(){coClear();S=base({id:'tagin'});const k=S.foes[0].key;S.foes[0].hp=Math.round(S.foes[0].max*.66)+30;
+    coStage(2500,()=>{coHit({key:k,num:30,fl:'racket',sub:'The rest is lost'},0);coAt(700,()=>coRibbon('Phase 2','herald'));});
+    coAt(2550,()=>{repickOpen(2);render(true);});}}};
 function renderDev(){const p=$('devp'),pill=$('devpill');if(!p)return;const g=S.g||geo(),on=g.mode==='wide'&&!Q.has('bare');pill.style.display=on?'':'none';if(!on){p.classList.remove('on');return;}
   const live=S.form||(S.foes.length===1?'boss':'');
   p.innerHTML='<h4>Formation</h4><div class="sg">'+Object.keys(FORMS).map(k=>`<button type="button" data-form="${k}"${live===k?' class="on"':''}>${FORMS[k].n}</button>`).join('')+'</div>'
-    +'<h4>Callouts</h4><div class="sg">'+Object.keys(DEMOS).map(k=>`<button type="button" data-demo="${k}">${DEMOS[k].n}</button>`).join('')+'</div>';}
+    +'<h4>Callouts</h4><div class="sg">'+Object.keys(DEMOS).filter(k=>!DEMOS[k].p2).map(k=>`<button type="button" data-demo="${k}">${DEMOS[k].n}</button>`).join('')+'</div>'
+    +'<h4>Pass 2 cases</h4><div class="sg">'+STATES.filter(x=>x.p2).map(x=>`<button type="button" data-p2="${x.id}"${S.state===x.id?' class="on"':''}>${x.n}</button>`).join('')+Object.keys(DEMOS).filter(k=>DEMOS[k].p2).map(k=>`<button type="button" data-demo="${k}">${DEMOS[k].n}</button>`).join('')+'</div>';}
 document.addEventListener('click',e=>{const t=e.target;
   if(t.closest('#devpill')){$('devp').classList.toggle('on');renderDev();e.stopPropagation();return;}
   const f=t.closest('[data-form]');if(f){setForm(f.dataset.form);renderDev();e.stopPropagation();return;}
+  const p2=t.closest('[data-p2]');if(p2){coClear();setState(p2.dataset.p2);e.stopPropagation();return;}
   const d=t.closest('[data-demo]');if(d){DEMOS[d.dataset.demo].f();e.stopPropagation();return;}},true);
 Object.assign(window.__STORY,{coHit,coSweep,coNum,coStamp,coPill,coGag,coRibbon,coCombo,coPep,coPips,coCharge,coMark,coClear,setForm,DEMOS,FORMS,bossOf,CO_T});

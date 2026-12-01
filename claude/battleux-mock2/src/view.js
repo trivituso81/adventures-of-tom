@@ -15,14 +15,15 @@ function startViewer(){
   function draw(){
     const D=DEV[cur];
     $('tabs').innerHTML=DEV.map((d,i)=>`<button class="${i===cur?'on':''}" data-d="${i}">${d.n}<small>${d.s}</small></button>`).join('');
-    $('states').innerHTML=window.__STORY.STATES.map(s=>`<button class="${s.id===st?'on':''}" data-s="${s.id}">${s.n}</button>`).join('');
+    $('states').innerHTML=window.__STORY.STATES.filter(s=>!s.p2).map(s=>`<button class="${s.id===st?'on':''}" data-s="${s.id}">${s.n}</button>`).join('');
     const sw=(k,v,l,on)=>`<button class="${on?'on':''}" data-w="${k}:${v}">${l}</button>`;
     $('sws').innerHTML=`<span class="lab">Details</span>${sw('det',0,'Off',!det)}${sw('det',1,'On',det)}<span class="lab">Rose Mode</span>${sw('rose',0,'Off',!rose)}${sw('rose',1,'On',rose)}<span class="lab">Background</span>${BG.map(b=>sw('bg',b[0],b[1],bg===b[0])).join('')}`;
     $('sdesc').textContent=(window.__STORY.STATES.find(s=>s.id===st)||{}).d||'';
     // formations and callout previews: the Duo unfolded and the desktop only (pass 1)
     const wide=D.id==='duo'||D.id==='desk',F=window.__STORY.FORMS,DM=window.__STORY.DEMOS,none='<p>For the Duo unfolded and the desktop.</p>';
     $('forms').innerHTML=wide?Object.keys(F).map(k=>`<button class="${form===k?'on':''}" data-f="${k}">${F[k].n}</button>`).join(''):none;
-    $('demos').innerHTML=wide?Object.keys(DM).map(k=>`<button data-m="${k}">${DM[k].n}</button>`).join(''):none;
+    $('demos').innerHTML=wide?Object.keys(DM).filter(k=>!DM[k].p2).map(k=>`<button data-m="${k}">${DM[k].n}</button>`).join(''):none;
+    $('p2s').innerHTML=wide?window.__STORY.STATES.filter(s=>s.p2).map(s=>`<button class="${s.id===st&&!form?'on':''}" data-s="${s.id}">${s.n}</button>`).join('')+Object.keys(DM).filter(k=>DM[k].p2).map(k=>`<button data-m="${k}">${DM[k].n}</button>`).join(''):none;
     // a state change is made inside the frame; the frame is loaded again only for another screen or switch (no blank frame between states)
     const u0=`?frame=1&bare=1&det=${det}&rose=${rose}&bg=${bg}${D.q}`+D.id,W=fr.contentWindow,live=fr.dataset.u===u0&&W&&W.__STORY&&W.document.body.classList.contains('ready');
     if(quiet){$('cap').textContent=D.c;fit();return;}

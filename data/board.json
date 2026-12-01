@@ -11704,7 +11704,7 @@
    "col": "wait",
    "theme": "Battle System",
    "title": "Battle screen in the game 1: frame and standing spots",
-   "next": "On hold: you asked for two more mock passes (b3storyt, then b3storyu) before anything is built into the game. This card waits on the card Battle screen mock pass 2 and your sign-off of it.",
+   "next": "On hold until Tom signs off pass 2 of the mock on card t-b3storyu-play. Before starting, add plan sections H and I of claude/b3story-plan.md (review lines R18 to R23) to the review list.",
    "blocks": [
     "c-b3port2"
    ],
@@ -12562,11 +12562,11 @@
    "col": "prog",
    "theme": "Battle System",
    "title": "Battle screen mock pass 2: ranks, three members, KO, Casual",
-   "next": "Part a is shipped (build b3storyua): the highlighted move is one ribbon, and the big page's side column scrolls. Still to do: Ranks 1 to 3, a 3-member party, KO and Pick-Me-Up, Casual Mode and the chapter 20 Tag-In. Then: tap the card, Copy prompt, NEW conversation on Claude Sonnet 5.5, effort high.",
+   "next": "Shipped as b3storyu: Ranks 1 to 3, a party of three, the knock-out and Pick-Me-Up, Casual Mode, the last fight's pick-your-four, and the three ribbon fixes. Tom looks at it on card t-b3storyu-play.",
    "blocks": [
     "c-b3port1"
    ],
-   "after": "nothing for Tom: c-b3port1",
+   "after": "t-b3storyu-play",
    "created": "2026-11-30",
    "changed": "2026-11-30",
    "chat": {
@@ -12598,6 +12598,10 @@
     {
      "d": "2026-11-30",
      "t": "Part shipped as b3storyua: battle screen mock, start of pass 2: the highlighted move is one ribbon; the side column scrolls"
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Tom, 11-30 18:49: \"go - build the five Pass 2 cases (Ranks, 3-member party, KO, Casual Mode, Tag-In)... Candy Crusher + 6 pips are settled.\" Built as b3storyu with his three ribbon fixes. No rule named Tag-In is in the repo; the mock shows the chapter 20 rule, pick the four again at each phase change."
     }
    ]
   },
@@ -13319,6 +13323,27 @@
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30"
+  },
+  {
+   "id": "t-b3storyu-play",
+   "lane": "tom",
+   "ask": "play",
+   "where": "phone",
+   "col": "up",
+   "theme": "Battle System",
+   "title": "Battle screen mock pass 2: look at the five cases",
+   "next": "Open https://trivituso81.github.io/adventures-of-tom/battle-story.html on the desktop, and on the Duo unfolded sideways. In the group Pass 2 cases press each button: Rank 1, Rank 2, Rank 3, A party of three, Casual Mode, Last fight: pick your four again, Knock-out and Pick-Me-Up, Phase change: pick your four. Then turn Details on and look at Family Ruckus, Sofa-Cushion Citadel and \"Bring a Jacket!\" Ward. All good starts the game build (card c-b3port1).",
+   "blocks": [
+    "c-b3port1"
+   ],
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Added by b3storyu (card c-b3story-u). Tom, 11-30 16:08: keep the game build on hold until the 2-pass mock sign-off."
+    }
+   ]
   }
  ],
  "sessions": [

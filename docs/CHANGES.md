@@ -1,3 +1,20 @@
+## b3storyu (2026-11-30): the battle screen mock shows Ranks, a party of three, a knock-out, Casual Mode and the last fight's pick-your-four
+
+Card c-b3story-u, part b. Tom (11-30 18:49): "go - build the five Pass 2 cases (Ranks, 3-member party, KO, Casual Mode, Tag-In)... Fold these 3 small ribbon polish fixes into your next push alongside the Pass 2 cases". Mock only (`battle-story.html`, built from `claude/battleux-mock2/src/`), for the Duo unfolded and the desktop. No game file changed.
+
+| Case | What you see | Button |
+|---|---|---|
+| Ranks 1 to 3 | Rank 1: the Basic and one Skill per Vibe. Rank 2: two Skills. Rank 3: the same rows, a new Subtitle under the name ("Rank 3: Dumpling Squeezer"). Five dots on each crest show the Rank. | Rank 1, Rank 2, Rank 3 |
+| A party of three | Grace, Tom and Rose: three spots, three cards, the list steps right per place. | A party of three |
+| Knock-out and Pick-Me-Up | The hit, "Knocked out!", the grey figure and card; then the Pick-Me-Up banner, Tom pays 4 Pep, "+29", "Back up!". | Knock-out and Pick-Me-Up |
+| Casual Mode | "Casual Mode" under Grace's name, her chosen Basic, and two Secondary Vibes as the two crests. | Casual Mode (Grace) |
+| Last fight: pick your four | The repo has no rule named Tag-In; this is the chapter 20 rule "pick the four again at each phase change". A panel with eight tiles, a tick on four, Continue; newcomers walk in fresh and wait at the back of the turn bar. | Last fight: pick your four again; Phase change: pick your four |
+
+The buttons are in the Test bar and on the big page, each in a group named Pass 2 cases.
+
+Ribbon fixes: the Combo ribbons name the two members instead of `{a}` and `{p}`; with Details on the words end at least 24 px before the notch and the highlighted row grows so no neighbour row is covered; the open ribbon is drawn again when the screen size changes.
+
+Checked: `python3 tools/b3story_test.py` passes (new `pass2_check`, `resize_check` and viewer checks); frames looked at in `tools/shots/` and by hand at 951 x 648 and 1440 x 900.
 ## squeezefix1 (2026-11-30): Grace now runs to the monster instead of gliding
 
 Card c-squeezefix1. Tom (11-30 18:57): "for soup dumpling squeeze why does grace glide across the screen instead of run?" (the blue ball half of the same question was removed by gracenofx1).

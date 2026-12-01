@@ -505,25 +505,50 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .ability-ribbon .curl{position:absolute;top:-3px;bottom:-3px;left:0;width:10px;border-radius:5px;background:linear-gradient(90deg,#7a4e10,#ffeeb0 38%,#f0b93a 62%,#6a3f0c);box-shadow:1px 0 2px rgba(30,15,5,.4);animation:ribcurl .22s cubic-bezier(.22,1,.36,1) forwards}
 @keyframes ribcurl{0%{left:0;opacity:1}94%{opacity:1}100%{left:calc(100% - 24px);opacity:0}}
 
+/* ---------- pass 2 (b3storyu): Ranks, Casual Mode, the last fight's pick-your-four ---------- */
+.vb .rk{display:flex;gap:2.5px;margin-top:3px}
+.vb .rk u{width:7px;height:7px;border-radius:50%;background:rgba(40,15,0,.45);box-shadow:inset 0 0 0 1px rgba(255,241,194,.75);text-decoration:none}
+.vb .rk u.on{background:#ffe08a;box-shadow:inset 0 0 0 1px #6b4518,0 0 3px rgba(255,224,138,.8)}
+.tsub{align-self:flex-start;margin:-4px 0 6px 9px;padding:2px 9px 3px;border-radius:9px;background:rgba(58,32,10,.86);color:#ffe9b0;font:800 12.5px/1.2 var(--text);letter-spacing:.2px;white-space:nowrap}
+#repick{position:absolute;display:none;padding:18px 20px 16px;z-index:40;text-align:center}
+#repick.on{display:block;animation:capin .25s}
+#repick h3{margin:0 0 2px;font:900 26px/1.1 var(--disp)}
+#repick .rps{margin:0 0 10px;font:600 14px/1.3 var(--text)}
+#repick .rpg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#repick .rpt{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:44px;padding:8px 4px 7px;border-radius:12px;border:2px solid rgba(107,69,24,.35);background:rgba(255,248,226,.6);color:var(--ink);cursor:pointer}
+#repick .rpt .f{width:52px;height:52px;border-radius:50%;overflow:hidden;border:2px solid #6b4518;margin-bottom:2px}
+#repick .rpt .f img{width:100%;height:100%;object-fit:cover;display:block}
+#repick .rpt b{font:800 15px/1.15 var(--text)}
+#repick .rpt em{font:800 12.5px/1.2 var(--text);font-style:normal;text-transform:uppercase;letter-spacing:.4px;color:#6d5a3a}
+#repick .rpt em.fr2{color:#1f6b3a}
+#repick .rpt .rh{font:600 12.5px/1.25 var(--text)}
+#repick .rpt.on{border-color:#b8791a;background:linear-gradient(#fff3c9,#f7d98a);box-shadow:0 2px 0 #8d5d14}
+#repick .rpt.dim{opacity:.55}
+#repick .rpt .ck{position:absolute;right:6px;top:6px;width:20px;height:20px;border-radius:50%;background:#2f7d46;box-shadow:0 0 0 2px #fff8dc}
+#repick .rpt .ck:after{content:"";position:absolute;left:6px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+#repick .cont{margin-top:12px;min-height:46px;width:100%;border-radius:23px;background:var(--ink);color:var(--paper);font:800 17px/1 var(--text)}
+#repick .cont[disabled]{opacity:.5}
+#bar.rib .pnl .more{z-index:7}
+
 body:not(.app){font-family:'Figtree',system-ui,sans-serif;background:#2b1a33;color:#fff1d6;overflow:auto;height:auto}
 #viewer{max-width:1700px;margin:0 auto;padding:14px 18px 30px}
 #vh h1{margin:0 0 4px;font:800 26px/1.15 'Fraunces',Georgia,serif}#vh h1 small{font:600 15px 'Figtree';opacity:.75;margin-left:8px}
 #vh p{margin:0 0 12px;font-size:15px;line-height:1.4;max-width:900px}
 #vmain{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}#vleft{min-width:0}
 #tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-#tabs button,#states button,#sws button,#forms button,#demos button{min-height:44px;padding:4px 12px;border-radius:10px;border:1.5px solid #fff1d633;background:#fff1d614;color:#fff1d6;font:600 14px/1.15 'Figtree';text-align:left;cursor:pointer}
+#tabs button,#states button,#sws button,#forms button,#demos button,#p2s button{min-height:44px;padding:4px 12px;border-radius:10px;border:1.5px solid #fff1d633;background:#fff1d614;color:#fff1d6;font:600 14px/1.15 'Figtree';text-align:left;cursor:pointer}
 #tabs button small{display:block;font-size:12.5px;opacity:.75}
-#tabs button.on,#states button.on,#sws button.on{background:#f2b632;color:#2b1a10;border-color:#f2b632}
+#tabs button.on,#states button.on,#sws button.on,#p2s button.on{background:#f2b632;color:#2b1a10;border-color:#f2b632}
 #stage{position:relative;background:#1a1020;border-radius:12px;padding:8px;overflow:hidden}
 #dev{transform-origin:0 0;border-radius:6px;overflow:hidden;box-shadow:0 0 0 2px #000,0 8px 30px #0008}
 #fr{border:0;width:100%;height:100%;display:block;background:#1a130d}
 #cap{font-size:14px;opacity:.85;margin:8px 2px}
 #vside h2{font:800 17px/1.2 'Fraunces',Georgia,serif;margin:4px 0 6px}
-#states,#sws,#forms,#demos{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}#forms p,#demos p{margin:0;font-size:14px;opacity:.8}#forms button.on{background:#f2b632;color:#2b1a10;border-color:#f2b632}
+#states,#sws,#forms,#demos,#p2s{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}#forms p,#demos p,#p2s p{margin:0;font-size:14px;opacity:.8}#forms button.on{background:#f2b632;color:#2b1a10;border-color:#f2b632}
 #sws .lab{width:100%;font-size:13px;opacity:.8;margin-top:2px}
 #sdesc{font-size:14px;line-height:1.4;background:#fff1d614;border-radius:10px;padding:10px}
 #vside{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow-y:auto;padding-right:4px}
-#vside h2{margin:2px 0 4px}#states,#sws,#forms,#demos{gap:5px;margin-bottom:8px}
+#vside h2{margin:2px 0 4px}#states,#sws,#forms,#demos,#p2s{gap:5px;margin-bottom:8px}
 #vside button{min-height:38px;padding:3px 10px;font-size:13.5px}
 
 </style>
@@ -532,16 +557,17 @@ body:not(.app){font-family:'Figtree',system-ui,sans-serif;background:#2b1a33;col
 <div id="appwrap" hidden>
 <div id="app"><div id="scene"><img id="bg" alt=""><div id="units"></div></div>
 <div id="turns"></div><div id="tools"></div><div id="strips"></div><div id="plate"></div><div id="bar"></div><div id="fx"></div><div id="co"></div>
-<div id="caption" class="pn"></div><div id="combo"></div><div id="cards"></div><div id="endp"></div><div id="sheet"></div><div id="mockp"></div><button id="devpill" type="button">Test</button><div id="devp"></div><div id="probe"></div></div>
+<div id="caption" class="pn"></div><div id="combo"></div><div id="cards"></div><div id="endp"></div><div id="repick"></div><div id="sheet"></div><div id="mockp"></div><button id="devpill" type="button">Test</button><div id="devp"></div><div id="probe"></div></div>
 </div>
 <div id="viewer" hidden>
-<header id="vh"><h1>Battle screen: the storybook look <small>mock, pass 1 of two before the game build (b3storyt)</small></h1>
+<header id="vh"><h1>Battle screen: the storybook look <small>mock, pass 2 of two before the game build (b3storyu)</small></h1>
 <p>Tap the screen inside the frame: tap a move to highlight it (the gold banner), then tap it again to use it; tap a monster or a family card to aim. The turns go Grace, Tom, then a monster, Deedee, Rose. Nothing here changes the game.</p></header>
 <div id="vmain">
   <div id="vleft"><div id="tabs"></div><div id="stage"><div id="dev"><iframe id="fr" title="The mock"></iframe></div></div><p id="cap"></p></div>
   <aside id="vside">
     <h2>Formation</h2><div id="forms"></div>
     <h2>Callout previews</h2><div id="demos"></div>
+    <h2>Pass 2 cases</h2><div id="p2s"></div>
     <h2>States</h2><div id="states"></div>
     <h2>Switches</h2><div id="sws"></div>
     <p id="sdesc"></p>
@@ -549,16 +575,19 @@ body:not(.app){font-family:'Figtree',system-ui,sans-serif;background:#2b1a33;col
 </div>
 
 </div>
-<script src="data/b3-rules.js?v=b3storyua"></script>
-<script src="data/b3-status.js?v=b3storyua"></script>
-<script src="data/b3-kit-grace.js?v=b3storyua"></script>
-<script src="data/b3-kit-tom.js?v=b3storyua"></script>
-<script src="data/b3-kit-rose.js?v=b3storyua"></script>
-<script src="data/b3-kit-deedee.js?v=b3storyua"></script>
-<script src="data/b3-kit-tnb.js?v=b3storyua"></script>
-<script src="data/b3-kit-nara.js?v=b3storyua"></script>
-<script src="data/b3-foes-ch01.js?v=b3storyua"></script>
-<script src="data/b3-ux-words.js?v=b3storyua"></script>
+<script src="data/b3-rules.js?v=b3storyu"></script>
+<script src="data/b3-status.js?v=b3storyu"></script>
+<script src="data/b3-kit-grace.js?v=b3storyu"></script>
+<script src="data/b3-kit-tom.js?v=b3storyu"></script>
+<script src="data/b3-kit-rose.js?v=b3storyu"></script>
+<script src="data/b3-kit-deedee.js?v=b3storyu"></script>
+<script src="data/b3-kit-tnb.js?v=b3storyu"></script>
+<script src="data/b3-kit-nara.js?v=b3storyu"></script>
+<script src="data/b3-kit-amy.js?v=b3storyu"></script>
+<script src="data/b3-kit-boppy.js?v=b3storyu"></script>
+<script src="data/b3-kit-justin.js?v=b3storyu"></script>
+<script src="data/b3-foes-ch01.js?v=b3storyu"></script>
+<script src="data/b3-ux-words.js?v=b3storyu"></script>
 <script>
 // The storybook battle screen, tappable mock (cards c-b3story and c-b3story-exact; plan claude/b3story-plan.md, "Exact to the mockup"). NOT the game: no battle engine, fixed sample numbers.
 // Real data: move names, prices, flavors, short lines, descriptions, statuses and monsters come from the game's data files (data/b3-*.js), loaded
@@ -566,7 +595,7 @@ body:not(.app){font-family:'Figtree',system-ui,sans-serif;background:#2b1a33;col
 'use strict';
 const $=id=>document.getElementById(id);
 const Q=new URLSearchParams(location.search);
-const HP0={grace:115,tom:132,rose:115,deedee:115,tnb:115,nara:115};       // level 2 (B3_LEVELS) with the Guard lean on Tom
+const HP0={grace:115,tom:132,rose:115,deedee:115,tnb:115,nara:115,amy:115,boppy:132,justin:124};       // level 2 (B3_LEVELS) with the Guard lean on Tom
 const INCH={grace:50,tom:71,rose:40,deedee:65,tnb:70,nara:42};               // data/heights.json
 const DMG={light:14,standard:22,heavy:34,capstone:48};                       // sample damage by the size word
 const PCT={tiny:.05,small:.10,standard:.20,party:.15};
@@ -586,7 +615,7 @@ const RUCK={
   ruckus_full:{id:'ruckus_full',name:'Family Ruckus',slot:'ruckus',pep:0,combo:100,power:'capstone',hits:2,target:'foe',composure:2,effects:[{op:'damage'}],short:B3_RUCKUS.full.short,desc:B3_RUCKUS.full.desc}};
 const sk=id=>RUCK[id]||B3_SKILLS[id];
 const partner=()=>{const t=S.turn.slice(1).find(x=>x[0]==='m'&&!S.mem[x.slice(2)].ko);return t?t.slice(2):S.actor;};
-function flavs(s){if(s.slot==='ruckus'){const a=[].concat(KIT[S.actor].basic.flavor),b=[].concat(KIT[partner()].basic.flavor);return [...new Set(a.concat(b))];}return [].concat(s.flavor||[]);}
+function flavs(s){if(s.slot==='ruckus'){const a=[].concat(ak().basic.flavor),b=[].concat(KIT[partner()].basic.flavor);return [...new Set(a.concat(b))];}return [].concat(s.flavor||[]);}
 function aimKind(s){const t=s.target;
   if(t==='foe'||t==='foe_row'||t==='either')return 'foe'; if(t==='all_foes')return 'all'; if(t==='random_foes')return 'random';
   if(t==='ally'||t==='family'||t==='family_or_ko')return 'mem'; if(t==='ko_ally')return 'ko'; if(t==='field')return 'floor';
@@ -603,7 +632,7 @@ function foe(key,id,row,o){const F=B3_FOES[id];const hp=F.hp3||F.hp;return Objec
 const ONE=()=>[foe('A','bigone','front',{hp:418})];
 const FIVE=()=>[foe('A','mudling','front'),foe('B','grump','front'),foe('C','toad','front'),foe('D','skeeter','back'),foe('E','log','back')];
 const FOUR=['grace','tom','rose','deedee'];                      // standing order, left to right (Deedee stands in the Back row)
-const ORDER={grace:0,tom:1,deedee:2,rose:3,tnb:1,nara:2};       // turn order of the mock fight
+const ORDER={grace:0,tom:1,deedee:2,rose:3,tnb:1,nara:2,amy:1.5,boppy:2.5,justin:3.5};       // turn order of the mock fight
 function base(o){
   const party=o.party||FOUR,m={};for(const id of party)m[id]=mem(id);
   const s={party,mem:m,foes:o.foes||ONE(),turn:o.turn||null,actor:o.actor||party[0],round:1,roundAt:4,combo:30,hi:null,aim:null,lastFoe:null,free:null,
@@ -637,6 +666,12 @@ const STATES=[
   {id:'ko',n:'Rose knocked out: Pick-Me-Up',d:'Pick-Me-Up appears for everyone; it aims at Rose’s card.',f(){S=base({id:'ko',actor:'tom'});S.mem.rose.ko=true;S.mem.rose.hp=0;S.mem.tom.pep=5;S.hi='pick_me_up';}},
   {id:'free',n:'A free Skill (from Grace)',d:'Grace’s Colossal Diamond-Gold Dumpling: Deedee may use one Skill of 4 Pep or less, free, now.',f(){S=base({id:'free',actor:'deedee'});S.free={from:'grace',max:4};S.mem.deedee.pep=5;S.hi='hand_me_my_glasses_scrub';}},
   {id:'playing',n:'A move playing, with the battle text',d:'The list folds away while a move plays; one caption line says what happened.',f(){S=base({id:'playing'});S.phase='playing';S.caption='Grace uses Crunchy Sugar-Cube Pop!';S.cap2='Racket is a Pet Peeve: Composure down 1.';S.foes[0].hp=397;S.foes[0].pips=5;S.mem.grace.pep=1;S.combo=42;S.hits=[{key:'A',dmg:21,tags:[['','Pushed back']]}];}},
+  {id:'rank1',p2:1,n:'Rank 1: one Skill per Vibe',d:'Both of Grace’s Vibes at Rank 1: the Basic and Skill 1 of each. Five small dots on each crest show the Rank.',f(){S=base({id:'rank1'});S.rank=1;}},
+  {id:'rank2',p2:1,n:'Rank 2: two Skills per Vibe',d:'Rank 2 opens Skill 2 of each Vibe.',f(){S=base({id:'rank2'});S.rank=2;}},
+  {id:'rank3',p2:1,n:'Rank 3: Quirk A, new Subtitle',d:'Rank 3 opens the first Quirk (a passive, so no new row) and the second Subtitle under her name. The big Skill comes at Rank 4.',f(){S=base({id:'rank3'});S.rank=3;}},
+  {id:'three',p2:1,n:'A party of three',d:'Grace, Tom and Rose: three spots on the field, three cards, and the list steps right once per place.',f(){S=base({id:'three',party:['grace','tom','rose'],actor:'tom'});}},
+  {id:'casual',p2:1,n:'Casual Mode (Grace)',d:'Every Vibe mastered: Grace picks one Basic and two Secondary Vibes. No Vibe of her own, so both crests are Secondary Vibes.',f(){S=base({id:'casual'});S.casual={grace:{basic:'soup_dumpling_squeeze',pockets:['grace_craft','grace_stage']}};}},
+  {id:'tagin',p2:1,n:'Last fight: pick your four again',d:'At each phase change of the last fight the player picks the four again. The Big One stands in for the last boss here.',f(){S=base({id:'tagin'});S.foes[0].hp=Math.round(S.foes[0].max*.66);S.mem.rose.hp=41;S.mem.rose.pep=7;S.mem.deedee.hp=88;S.mem.deedee.pep=2;S.mem.tom.hp=97;S.mem.grace.pep=6;repickOpen(2);}},
   {id:'end',n:'End of the fight',d:'What the win paid, and Continue.',f(){S=base({id:'end'});S.foes[0].hp=0;S.foes[0].out=true;S.phase='end';}},
   {id:'nara',n:'A party of three with Nara',d:'Tom, TNB and Nara: three family members on the picture’s first three spots.',f(){S=base({id:'nara',party:['tom','tnb','nara'],actor:'nara'});S.combo=20;}},
 ];
@@ -645,13 +680,22 @@ function setState(id){const st=STATES.find(x=>x.id===id)||STATES[0];st.f();S.sta
   render(true);}
 
 // ---------------------------------------------------------------- the list of moves for the acting member
+/* Rank r of a Vibe (B3_RULES.rankUnlock): Skill 1 at Rank 1, Skill 2 at Rank 2, the Capstone at Rank 4. Casual Mode (B3_RULES.casual, the Freelancer):
+   a chosen Basic and two Secondary Vibes, no Vibe of its own. */
+function rankN(r){const u=B3_RULES.rankUnlock;return (r>=u.s1?1:0)+(r>=u.s2?1:0)+(r>=u.cap?1:0);}
+function ak(id){id=id||S.actor;const k=KIT[id],c=S.casual&&S.casual[id];
+  if(c){const v=c.pockets.map(x=>B3_VIBES[x]),sk2=x=>x.skills.map(z=>B3_SKILLS[z]).filter(Boolean);
+    return {id,name:k.name,casual:true,pri:v[0],sec:v[1],basic:B3_SKILLS[c.basic],priSk:sk2(v[0]),secSk:sk2(v[1])};}
+  if(S.rank){const n=rankN(S.rank);return Object.assign({},k,{priSk:k.priSk.slice(0,n),secSk:k.secSk.slice(0,n)});}
+  return k;}
 function list(){
-  const k=KIT[S.actor],out=[];
+  const k=ak(),out=[];
   if(S.free){out.push({grp:fill(W.freeFrom,{who:B3_CAST[S.free.from].name}).replace(/\.$/,''),free:1});
     for(const s of k.priSk.concat(k.secSk))if(s.pep<=S.free.max)out.push({s,free:1});return out;}
   if(RUCK[S.hi]){out.push({grp:W.group.ruckus});out.push({s:RUCK[S.hi]});}   // a Combo lives on the Combo bar's marks; while one is highlighted it shows here as the banner
   if(S.party.some(id=>S.mem[id].ko)){out.push({grp:W.group.any});out.push({s:B3_SKILLS.pick_me_up});}
   out.push({s:k.basic,basic:1});for(const s of k.priSk)out.push({s});
+  if(!k.secSk.length)return out;
   out.push({grp:W.group.pocket+': '+k.sec.name});for(const s of k.secSk)out.push({s});
   return out;
 }
@@ -661,7 +705,7 @@ function cost(s){return S.free||s.slot==='basic'||s.slot==='ruckus'?0:s.pep;}
 function gain(s){return s.slot==='basic'?B3_RULES.pep.basic:0;}
 function whyNot(s){if(s.slot==='ruckus')return S.combo>=s.combo?null:'needs '+s.combo+'% Combos';
   const p=S.mem[S.actor].pep;if(cost(s)>p)return fill(W.needMore,{n:cost(s)-p});return null;}
-function startHi(){const ms=moves();if(S.rose){const r=rec();if(r)return r.id;}return (S.free?ms[0]:KIT[S.actor].basic).id;}
+function startHi(){const ms=moves();if(S.rose){const r=rec();if(r)return r.id;}return (S.free?ms[0]:ak().basic).id;}
 function rec(){let best=null,bd=-1;for(const s of moves()){if(whyNot(s))continue;const k=aimKind(s);if(k!=='foe'&&k!=='all')continue;
   const d=liveFoes().reduce((a,f)=>{const c=fcFoe(s,f);return Math.max(a,c.dmg*(c.peeve?1.4:1));},0);if(d>bd){bd=d;best=s;}}return best;}
 
@@ -728,7 +772,7 @@ function safe(){const q=(Q.get('safe')||'').split(',').map(Number);const pr=$('p
 const D={turns:{x:12,y:15,w:446,h:63},toolsR:18,bar:{x:373,w:280,top:76,bottom:476,wider:40},plate:{x:96,y:466,w:255},mi:{x:127,y:473,w:238},combo:{x:35,y:546,w:390,h:96},cards:{x:460,y:554,w:435,h:78}};
 // the family's spots (centre x, feet y) and heights, from the picture; three members take the first, second and a spot between the third and fourth
 const SLOT={4:[[710,435],[766,465],[827,482],[877,504]],3:[[710,435],[768,465],[852,493]],2:[[710,435],[766,465]],1:[[710,435]]};
-const FAM_H={grace:155,tom:175,rose:117,deedee:159,tnb:175,nara:97};
+const FAM_H={grace:155,tom:175,rose:117,deedee:159,tnb:175,nara:97,amy:163,boppy:167,justin:184};
 // the monsters: one stands where The Big One stands in the picture; more than one share that ground, Front row nearer the family
 const FOE_W={bigone:311},FOE_ONE=[188,452],FOE_F={1:[[300,400]],2:[[320,300],[262,430]],3:[[330,245],[228,330],[330,415]]},FOE_B={1:[[118,340]],2:[[112,270],[118,400]]};
 const FOE_HOVER={skeeter:14};
@@ -834,7 +878,7 @@ function render(full){
   Object.assign(app.style,{width:g.W+'px',height:g.H+'px',transform:g.z===1?'':'scale('+g.z+')'});
   const sc=$('scene');Object.assign(sc.style,{left:g.scene.x+'px',top:g.scene.y+'px',width:g.scene.w+'px',height:g.scene.h+'px'});
   if($('bg').dataset.bg!==S.bg){$('bg').src=BGS[S.bg][0];$('bg').dataset.bg=S.bg;}
-  renderUnits(g);renderTurns(g);renderTools(g);renderStrips(g);renderPlate(g);nudgeStrips();renderCombo(g);renderCards(g);renderCaption(g);renderEnd(g);renderSheet(g);renderMock();renderDev();
+  renderUnits(g);renderTurns(g);renderTools(g);renderStrips(g);renderPlate(g);nudgeStrips();renderCombo(g);renderCards(g);renderCaption(g);renderEnd(g);renderRepick(g);renderSheet(g);renderMock();renderDev();
   if(S.phase==='turn')showBar(full?'none':null);else $('bar').className='';
 }
 function place(el,r){Object.assign(el.style,{left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px'});}
@@ -920,7 +964,7 @@ function renderStrips(g){
   box.innerHTML=h;
 }
 function renderPlate(g){
-  const el=$('plate');if(S.phase==='end'){el.style.display='none';return;}el.style.display='';
+  const el=$('plate');if(S.phase==='end'||S.phase==='repick'){el.style.display='none';return;}el.style.display='';
   const s=S.hi&&S.phase==='turn'?sk(S.hi):null,k=s?aimKind(s):null,af=aimedFoes();let h=FR('f-plate');
   if(s&&(k==='all'||k==='random')&&af.length>1&&g.mode!=='wide'){   /* wide screens: the pinned plate and the pills stay as they are (b3storyt2) */
     const cs=af.map(f=>fcFoe(s,f)),ds=cs.map(c=>c.dmg),lo=Math.min(...ds),hi=Math.max(...ds),np=cs.filter(c=>c.peeve).length;
@@ -1010,6 +1054,34 @@ function renderEnd(g){
   const w=Math.min(390,g.W-2*g.pad-g.sf.l-g.sf.r);el.style.width=w+'px';el.style.left=(g.W/2-w/2)+'px';el.style.top='0px';
   el.style.top=Math.max(g.y0,(g.H-el.offsetHeight)/2)+'px';
 }
+// The last fight (spec 2.1, engine/b3-repick.js): at each phase change the player picks the four again. A newcomer arrives at full HP with 4 Pep;
+// one who was in the fight returns with the HP and Pep they left with.
+const BENCH=['tnb','amy','boppy','justin'];
+function repickOpen(n){S.phase='repick';S.hi=null;S.aim=null;S.rp={n,pick:S.party.slice(),was:S.party.slice(),all:S.party.concat(BENCH.filter(id=>!S.party.includes(id)))};
+  for(const id of S.rp.all)if(!S.mem[id])S.mem[id]=mem(id,{fresh:true});}
+function renderRepick(g){
+  const el=$('repick');if(S.phase!=='repick'){el.className='';return;}const R=S.rp,full=R.pick.length===4;
+  el.className='on';el.innerHTML=FR('f-panel')+`<h3>Pick your four</h3><p class="rps">Phase ${R.n} of 3. Tap one of your four to take them out, then tap who comes in.<br>Anyone new arrives at full HP with 4 Pep.</p><div class="rpg">`
+    +R.all.map(id=>{const m=S.mem[id],on=R.pick.includes(id),tag=m.fresh?'Fresh':R.was.includes(id)?'In now':'Bench';
+      return `<button type="button" class="rpt${on?' on':''}${!on&&full?' dim':''}" data-rp="${id}" aria-pressed="${on}"><span class="f"><img src="${face(id)}" alt=""></span><b>${esc(B3_CAST[id].name)}</b>`
+        +`<em class="${m.fresh?'fr2':''}">${tag}</em><span class="rh">${m.hp}/${m.max} HP</span><span class="rh">${m.pep} ${W.pepWord}</span>${on?'<i class="ck"></i>':''}</button>`;}).join('')
+    +`</div><button class="cont" type="button" data-rpgo="1"${full?'':' disabled'}>${full?W.cont:'Pick '+(4-R.pick.length)+' more'}</button>`;
+  const w=Math.min(600,g.W-2*g.pad-g.sf.l-g.sf.r);el.style.width=w+'px';el.style.left=(g.W/2-w/2)+'px';el.style.top='0px';
+  el.style.top=Math.max(g.y0,(g.H-el.offsetHeight)/2)+'px';
+}
+function repickTap(id){const R=S.rp,i=R.pick.indexOf(id);if(i>=0)R.pick.splice(i,1);else if(R.pick.length<4)R.pick.push(id);render(true);}
+function repickGo(){const R=S.rp;if(R.pick.length!==4)return;const inn=R.pick.filter(id=>!R.was.includes(id));
+  /* a newcomer takes the place of someone who left, so the ones who stay keep their spots */
+  const gone=R.was.filter(id=>!R.pick.includes(id)),seats=R.was.map(id=>R.pick.includes(id)?id:null),q=inn.slice();S.party=seats.map(x=>x||q.shift());
+  for(const id of inn)S.mem[id].fresh=false;for(const id of gone)S.mem[id].st=[];
+  if(!S.party.includes(S.actor))S.actor=S.party[0];
+  const foes=S.foes.filter(f=>!f.out).map(f=>'f:'+f.key),ms=S.party.filter(id=>!inn.includes(id)).map(id=>'m:'+id).sort((x,y)=>ORDER[x.slice(2)]-ORDER[y.slice(2)]);
+  const a=ms.indexOf('m:'+S.actor),rot=ms.slice(a).concat(ms.slice(0,a));S.turn=[rot[0]].concat(foes,rot.slice(1),inn.map(id=>'m:'+id));   /* newcomers wait at the back of the bar */
+  /* the walk-in plays with the list folded away (like every other banner), then the turn is handed back */
+  const go=()=>{S.phase='turn';S.hi=startHi();S.aim=defaultAim(sk(S.hi));render(true);};S.rp=null;S.tagged=inn.slice();
+  if(S.g.mode==='wide'&&window.__STORY.coRibbon){S.phase='playing';S.caption='';render(true);const nm=inn.map(id=>B3_CAST[id].name);
+    window.__STORY.coRibbon(nm.length?nm.join(' and ')+(nm.length>1?' tag in!':' tags in!'):'Same four!','herald');setTimeout(go,1500/(S.speed||1));}
+  else go();}
 function renderSheet(g){const el=$('sheet');if(!S.sheet){el.className='';return;}
   const x=S.sheet;let h='';
   if(x.f){const f=foeBy(x.f),F=B3_FOES[f.id];h=`<h4>${esc(F.name)}</h4><div class="er"><span>HP</span><b>${f.hp} / ${f.max}</b></div><div class="er"><span>Composure</span><b>${f.pips} of ${f.maxPips}</b></div>`
@@ -1037,7 +1109,7 @@ function rowHtml(r){
   const wk=peeve?`<span class="wk">Weak! ${HEART_FULL} ${B3_RULES.peeve}x</span>`:resist?`<span class="wk">${esc(fill(W.resist,{flavor:''}).trim())}</span>`:S.rose&&rec()&&rec().id===s.id?`<span class="tag rec">${W.recTag}</span>`:'';
   const ic=S.rose?`<span class="em">${fl.map(f=>EMO[f]).join('')}</span>`:flIcon(fl[0]||'support');
   const kind=s.slot==='ruckus'?esc(kindWord(s)):esc(flavWord(s))+' '+esc(kindWord(s));
-  const txt=esc((hi&&S.det?s.desc:s.short)||'')+(hi&&why&&s.slot==='ruckus'?` <b class="why">${esc(why[0].toUpperCase()+why.slice(1))}.</b>`:'');
+  const txt=esc(fill((hi&&S.det?s.desc:s.short)||'',{a:B3_CAST[S.actor].name,p:B3_CAST[partner()].name}))+(hi&&why&&s.slot==='ruckus'?` <b class="why">${esc(why[0].toUpperCase()+why.slice(1))}.</b>`:'');
   if(hi)S.rib={plq:`<span class="rp">${flIcon(fl[0]||'support')}<b>${esc(s.slot==='ruckus'?kindWord(s):flavWord(s))}</b></span>`,txt};   // what the ribbon says beside the list
   const note='';
   const line=side!=='rib'&&(hi||S.det)?`<div class="dsc${hi?' open':''}" data-for="${s.id}">${hi?txt:esc(s.short||'')}</div>`:side==='rib'&&S.det&&!hi?`<div class="dsc" data-for="${s.id}">${esc(s.short||'')}</div>`:'';
@@ -1048,17 +1120,18 @@ function rowHtml(r){
 // the sections of the list, as the 11-29 comp draws them: a badge or a Vibe banner on the wooden spine, then the section's moves; a rail between sections
 const VIBE_ART=(()=>{const o={};o[KIT.grace.pri.id]='vban1-art';o[KIT.grace.sec.id]='vban2-art';return o;})();
 const STAR_ART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7L12 17.4 5.8 21l1.6-7L2 9.3l7.1-.7z" fill="#fff1c2" stroke="#6b4518" stroke-width="1.3"/></svg>';
-function sections(){const k=KIT[S.actor],out=[];let cur=null;
+function sections(){const k=ak(),out=[];let cur=null;
   for(const r of list()){
     if(r.grp!=null){const g=r.grp;cur=g===W.group.ruckus?{badge:'Combo',rows:[]}:g===W.group.any?{badge:'Anyone',rows:[]}:r.free?{badge:'Free',rows:[],note:g}:{vibe:2,v:k.sec,rows:[]};out.push(cur);continue;}
     if(r.basic){out.push({badge:W.basicWord||'Basic',rows:[r]});cur={vibe:1,v:k.pri,rows:[]};out.push(cur);continue;}
     if(!cur){cur={badge:'Free',rows:[]};out.push(cur);}cur.rows.push(r);}
   return out.filter(x=>x.rows.length);}
-function secHtml(x){const spine=x.vibe?`<span class="vb v${x.vibe}">${FR('f-vban'+x.vibe)}<i class="art">${VIBE_ART[x.v.id]?`<img src="battle-story/ui/${VIBE_ART[x.v.id]}.webp" alt="">`:STAR_ART}</i><b>${esc(x.v.name)}</b></span>`
+function secHtml(x){const spine=x.vibe?`<span class="vb v${x.vibe}">${FR('f-vban'+x.vibe)}<i class="art">${VIBE_ART[x.v.id]?`<img src="battle-story/ui/${VIBE_ART[x.v.id]}.webp" alt="">`:STAR_ART}</i><b>${esc(x.v.name)}</b>${S.rank?`<i class="rk" title="Rank ${S.rank}">${[1,2,3,4,5].map(i=>`<u class="${i<=S.rank?'on':''}"></u>`).join('')}</i>`:''}</span>`
   :`<span class="bdg"><b>${esc(x.badge)}</b></span>`;
   return `<div class="sec${x.vibe?' sv sv'+x.vibe:' sb'}">${spine}${x.rows.map(rowHtml).join('')}</div>`;}
-function barHtml(){const k=KIT[S.actor];
-  return `<div class="ttl" data-t="${esc(k.name)}">${esc(k.name)}</div><div class="pnl">${FR('f-wood')}<div class="scr">${sections().map(secHtml).join(`<i class="rl">${FR('f-rail')}</i>`)}</div></div>`
+function barHtml(){const k=ak();
+  const sub=k.casual?'Casual Mode':S.rank?'Rank '+S.rank+(S.rank>=B3_RULES.rankUnlock.quirkA?': '+k.pri.subtitles[1]:': '+k.pri.subtitles[0]):'';
+  return `<div class="ttl" data-t="${esc(k.name)}">${esc(k.name)}</div>${sub?`<div class="tsub">${esc(sub)}</div>`:''}<div class="pnl">${FR('f-wood')}<div class="scr">${sections().map(secHtml).join(`<i class="rl">${FR('f-rail')}</i>`)}</div></div>`
     +(S.keys&&!S.g.up?'<div class="keys">Up and down: move. Left and right: aim. Enter: use.</div>':'');}
 // The ribbon of the highlighted move (wide screens). One strip, as tall as its row plus 4 px above and below, laid over the list:
 // [picture][name][price, Weak!] | a dashed brass seam on the frame's right border | [flavor pill][the move's line], ending in a swallowtail.
@@ -1071,13 +1144,14 @@ function placeRibbon(bar,scr,g,r,moved){
   const left=(H.left-B.left)/z-4,top=(H.top-B.top)/z-4,rowW=H.width/z,rowH=H.height/z,seam=(P.right-B.left)/z-left-4,avail=g.W-8-(r.x+(P.right-B.left)/z)-2;
   const rb=document.createElement('div');rb.className='ability-ribbon';
   const c=hi.cloneNode(true);c.classList.add('ribrow');c.removeAttribute('data-sk');c.removeAttribute('aria-pressed');c.removeAttribute('role');const fr=c.querySelector('.fr');if(fr)fr.remove();
-  rb.innerHTML=`<div class="rbg"></div><i class="seam" style="left:${seam}px"></i><div class="rx" style="left:${seam+9}px;width:${Math.max(120,avail-9-20)}px"><span class="ri">${S.rib.plq}<span class="tx">${S.rib.txt}</span></span></div><i class="curl"></i>`;
-  c.style.width=rowW+'px';rb.insertBefore(c,rb.children[1]);
+  rb.innerHTML=`<div class="rbg"></div><i class="seam" style="left:${seam}px"></i><div class="rx" style="left:${seam+9}px;width:${Math.max(120,avail-9-(S.det?32:20))}px"><span class="ri">${S.rib.plq}<span class="tx">${S.rib.txt}</span></span></div><i class="curl"></i>`;
+  c.style.width=rowW+'px';c.style.margin='0';delete c.dataset.grown;rb.insertBefore(c,rb.children[1]);
   Object.assign(rb.style,{left:left+'px',top:top+'px',height:(rowH+8)+'px'});bar.appendChild(rb);
   // as wide as its words need, never past the screen; taller only when the words need more than the row's height (Details on)
-  const rx=rb.querySelector('.rx'),ri=rx.querySelector('.ri');rx.style.width='max-content';const need=Math.min(rx.offsetWidth+2,Math.max(120,avail-9-20));rx.style.width=need+'px';
-  const extra=Math.max(0,ri.offsetHeight-(rowH+8)+6);if(extra){rb.style.top=(top-extra/2)+'px';rb.style.height=(rowH+8+extra)+'px';c.style.top=(4+extra/2)+'px';}
-  rb.style.width=(seam+9+need+22)+'px';
+  const rx=rb.querySelector('.rx'),ri=rx.querySelector('.ri');rx.style.width='max-content';const need=Math.min(rx.offsetWidth+2,Math.max(120,avail-9-(S.det?32:20)));rx.style.width=need+'px';
+  const extra=Math.max(0,ri.offsetHeight-(rowH+8)+6);if(extra&&!hi.dataset.grown){hi.dataset.grown=1;hi.style.marginTop=hi.style.marginBottom=(Math.ceil(extra/2)+4)+'px';{const m=Math.ceil(extra/2)+6,h2=hi.getBoundingClientRect(),s2=scr.getBoundingClientRect(),b0=(h2.bottom-s2.top)/z+m-scr.clientHeight;if(b0>0)scr.scrollTop+=b0;const t0=(hi.getBoundingClientRect().top-s2.top)/z-m;if(t0<0)scr.scrollTop+=t0;}return placeRibbon(bar,scr,g,r,moved);}
+  if(hi.dataset.grown){const mg=(parseFloat(hi.style.marginTop)||4)-4;rb.style.top=(top-mg)+'px';rb.style.height=(rowH+8+2*mg)+'px';c.style.top=(4+mg)+'px';}
+  rb.style.width=(seam+9+need+(S.det?34:22))+'px';
   const key=S.actor+':'+S.hi+':'+S.state;if(moved||S.ribKey===key)rb.classList.add('still');S.ribKey=key;
 }
 function showBar(slide){
@@ -1166,6 +1240,7 @@ document.addEventListener('click',e=>{
   if(t.closest('[data-speed]')){S.speed=PREF.speed=S.speed===1?2:1;render(true);return;}
   if(t.closest('[data-close]')){S.sheet=null;render(true);return;}
   if(t.closest('[data-cont]')){S=null;setState('start');return;}
+  {const rp=t.closest('[data-rp]');if(rp){repickTap(rp.dataset.rp);return;}if(t.closest('[data-rpgo]')){repickGo();return;}}
   const r=t.closest('[data-sk]')||(t.closest('.dsc.open')&&{dataset:{sk:t.closest('.dsc.open').dataset.for}});if(r){S.keys=false;tapMove(r.dataset.sk);return;}
   const pl=t.closest('#plate');if(pl&&pl.dataset.foe&&S.look&&S.look.f){S.sheet={f:S.look.f};render(true);return;}
   const f=t.closest('[data-foe]');if(f){tapFoe(f.dataset.foe);return;}
@@ -1187,6 +1262,10 @@ function startApp(){
   Promise.all(ids.map(id=>new Promise(r=>{const i=new Image();i.onload=()=>{ratio[id]=i.naturalWidth/i.naturalHeight;r();};i.onerror=r;i.src=`battle-story/${id}.webp`;})).concat([document.fonts.load('700 13px Figtree'),document.fonts.load('900 34px Fraunces')].map(p=>p.catch(()=>0)))).then(()=>{   // fonts first: whether the list fits beside its note depends on the letters' width
     setState(Q.get('st')||'start');document.body.classList.add('ready');});
   addEventListener('resize',()=>{if(S)render(true);});
+  /* the open ribbon is measured again whenever the screen or the letters change (a screen-size tab, a late font) */
+  let rw=0,rh=0;const reRib=()=>{if(!S||!S.g||(innerWidth===rw&&innerHeight===rh))return;rw=innerWidth;rh=innerHeight;render(true);};
+  if(window.ResizeObserver)new ResizeObserver(()=>requestAnimationFrame(reRib)).observe(document.documentElement);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(S)render(true);});
 }
 window.__STORY={get S(){return S},STATES,setState,useMove,tapMove,pick,tapFoe,tapMem,render,geo,moves,list,fcFoe,famPos,foePos,D};
 // ---------------------------------------------------------------- b3storyt: the combat callouts (Tom 11-30 16:08)
@@ -1289,14 +1368,25 @@ const DEMOS={
   foe:{n:'Monster turn: Marked',f(){if(!bossOf())setForm('boss');const k=bossOf().key,who=S.party[1]||S.party[0];
     coStage(4200,()=>{coCharge(k,'Swamp Chomp');coAt(500,()=>coMark(who));
       coAt(1900,()=>{coNum(who,18,{fl:'clobber',sub:'Shield took 12'});coAt(CO_T.stamp,()=>coStamp(who,'Not today','slate',0));const f=foeBy(k);f.wind=null;S.mem[who].marked=false;S.mem[who].hp=Math.max(1,S.mem[who].hp-18);render(true);});
-      coAt(2700,()=>coPep(who,1));});}}};
+      coAt(2700,()=>coPep(who,1));});}},
+  /* pass 2: a knock-out, then Pick-Me-Up (B3_RULES.pickMeUp: 4 Pep, back with a quarter of their HP) */
+  ko:{n:'Knock-out and Pick-Me-Up',p2:1,f(){coClear();S=base({id:'ko',actor:'tom'});S.mem.tom.pep=5;S.mem.rose.hp=16;const k=S.foes[0].key,P=B3_RULES.pickMeUp;
+    coStage(5200,()=>{coCharge(k,'Swamp Chomp');
+      coAt(900,()=>{coNum('rose',16,{fl:'clobber'});foeBy(k).wind=null;S.mem.rose.hp=0;S.mem.rose.ko=true;S.mem.rose.st=[];render(true);coAt(CO_T.stamp,()=>coStamp('rose','Knocked out!','slate',0));});
+      coAt(2600,()=>{coRibbon(B3_SKILLS.pick_me_up.name,'quiet');coPep('tom',-P.pep);});
+      coAt(3300,()=>{const m=S.mem.rose,n=Math.round(m.max*P.hp);m.ko=false;m.hp=n;render(true);coNum('rose',n,{heal:true});coAt(CO_T.stamp,()=>coStamp('rose','Back up!','gold',0));});});}},
+  tag:{n:'Phase change: pick your four',p2:1,f(){coClear();S=base({id:'tagin'});const k=S.foes[0].key;S.foes[0].hp=Math.round(S.foes[0].max*.66)+30;
+    coStage(2500,()=>{coHit({key:k,num:30,fl:'racket',sub:'The rest is lost'},0);coAt(700,()=>coRibbon('Phase 2','herald'));});
+    coAt(2550,()=>{repickOpen(2);render(true);});}}};
 function renderDev(){const p=$('devp'),pill=$('devpill');if(!p)return;const g=S.g||geo(),on=g.mode==='wide'&&!Q.has('bare');pill.style.display=on?'':'none';if(!on){p.classList.remove('on');return;}
   const live=S.form||(S.foes.length===1?'boss':'');
   p.innerHTML='<h4>Formation</h4><div class="sg">'+Object.keys(FORMS).map(k=>`<button type="button" data-form="${k}"${live===k?' class="on"':''}>${FORMS[k].n}</button>`).join('')+'</div>'
-    +'<h4>Callouts</h4><div class="sg">'+Object.keys(DEMOS).map(k=>`<button type="button" data-demo="${k}">${DEMOS[k].n}</button>`).join('')+'</div>';}
+    +'<h4>Callouts</h4><div class="sg">'+Object.keys(DEMOS).filter(k=>!DEMOS[k].p2).map(k=>`<button type="button" data-demo="${k}">${DEMOS[k].n}</button>`).join('')+'</div>'
+    +'<h4>Pass 2 cases</h4><div class="sg">'+STATES.filter(x=>x.p2).map(x=>`<button type="button" data-p2="${x.id}"${S.state===x.id?' class="on"':''}>${x.n}</button>`).join('')+Object.keys(DEMOS).filter(k=>DEMOS[k].p2).map(k=>`<button type="button" data-demo="${k}">${DEMOS[k].n}</button>`).join('')+'</div>';}
 document.addEventListener('click',e=>{const t=e.target;
   if(t.closest('#devpill')){$('devp').classList.toggle('on');renderDev();e.stopPropagation();return;}
   const f=t.closest('[data-form]');if(f){setForm(f.dataset.form);renderDev();e.stopPropagation();return;}
+  const p2=t.closest('[data-p2]');if(p2){coClear();setState(p2.dataset.p2);e.stopPropagation();return;}
   const d=t.closest('[data-demo]');if(d){DEMOS[d.dataset.demo].f();e.stopPropagation();return;}},true);
 Object.assign(window.__STORY,{coHit,coSweep,coNum,coStamp,coPill,coGag,coRibbon,coCombo,coPep,coPips,coCharge,coMark,coClear,setForm,DEMOS,FORMS,bossOf,CO_T});
 
@@ -1319,14 +1409,15 @@ function startViewer(){
   function draw(){
     const D=DEV[cur];
     $('tabs').innerHTML=DEV.map((d,i)=>`<button class="${i===cur?'on':''}" data-d="${i}">${d.n}<small>${d.s}</small></button>`).join('');
-    $('states').innerHTML=window.__STORY.STATES.map(s=>`<button class="${s.id===st?'on':''}" data-s="${s.id}">${s.n}</button>`).join('');
+    $('states').innerHTML=window.__STORY.STATES.filter(s=>!s.p2).map(s=>`<button class="${s.id===st?'on':''}" data-s="${s.id}">${s.n}</button>`).join('');
     const sw=(k,v,l,on)=>`<button class="${on?'on':''}" data-w="${k}:${v}">${l}</button>`;
     $('sws').innerHTML=`<span class="lab">Details</span>${sw('det',0,'Off',!det)}${sw('det',1,'On',det)}<span class="lab">Rose Mode</span>${sw('rose',0,'Off',!rose)}${sw('rose',1,'On',rose)}<span class="lab">Background</span>${BG.map(b=>sw('bg',b[0],b[1],bg===b[0])).join('')}`;
     $('sdesc').textContent=(window.__STORY.STATES.find(s=>s.id===st)||{}).d||'';
     // formations and callout previews: the Duo unfolded and the desktop only (pass 1)
     const wide=D.id==='duo'||D.id==='desk',F=window.__STORY.FORMS,DM=window.__STORY.DEMOS,none='<p>For the Duo unfolded and the desktop.</p>';
     $('forms').innerHTML=wide?Object.keys(F).map(k=>`<button class="${form===k?'on':''}" data-f="${k}">${F[k].n}</button>`).join(''):none;
-    $('demos').innerHTML=wide?Object.keys(DM).map(k=>`<button data-m="${k}">${DM[k].n}</button>`).join(''):none;
+    $('demos').innerHTML=wide?Object.keys(DM).filter(k=>!DM[k].p2).map(k=>`<button data-m="${k}">${DM[k].n}</button>`).join(''):none;
+    $('p2s').innerHTML=wide?window.__STORY.STATES.filter(s=>s.p2).map(s=>`<button class="${s.id===st&&!form?'on':''}" data-s="${s.id}">${s.n}</button>`).join('')+Object.keys(DM).filter(k=>DM[k].p2).map(k=>`<button data-m="${k}">${DM[k].n}</button>`).join(''):none;
     // a state change is made inside the frame; the frame is loaded again only for another screen or switch (no blank frame between states)
     const u0=`?frame=1&bare=1&det=${det}&rose=${rose}&bg=${bg}${D.q}`+D.id,W=fr.contentWindow,live=fr.dataset.u===u0&&W&&W.__STORY&&W.document.body.classList.contains('ready');
     if(quiet){$('cap').textContent=D.c;fit();return;}

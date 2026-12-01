@@ -251,6 +251,88 @@ def pass1_check(pg, tag):
     ok(seen['brk'][1] and seen['foe'][1], f'{tag}: the charging pennant shows on the monster\'s plate during a wind-up')
     pg.evaluate("window.__STORY.setForm('boss')")
 
+# Pass 2 (b3storyu, Tom 11-30 18:49): Ranks, a party of three, a knock-out and Pick-Me-Up, Casual Mode, the last fight's pick-your-four, and the three ribbon fixes.
+RIB_JS = """(()=>{const R=e=>{const r=e.getBoundingClientRect();return {l:r.left,t:r.top,r:r.right,b:r.bottom}};
+  const rb=document.querySelector('#bar .ability-ribbon');if(!rb)return null;const a=R(rb),hi=document.querySelector('#bar .scr .row.hi'),z=window.__STORY.S.g.z||1;
+  const rg=document.createRange();rg.selectNodeContents(rb.querySelector('.tx'));const tx=[...rg.getClientRects()],tr=Math.max(...tx.map(r=>r.right)),tb=Math.max(...tx.map(r=>r.bottom)),tt=Math.min(...tx.map(r=>r.top));
+  const cover=[...document.querySelectorAll('#bar .scr .row:not(.hi)')].map(R).filter(r=>r.b>a.t+1&&r.t<a.b-1).length;
+  return {text:rb.querySelector('.tx').textContent,notch:(a.r-tr)/z,in:tt>=a.t&&tb<=a.b,right:a.r<=innerWidth+1,cover,lines:Math.round((tb-tt)/(14*z))}})()"""
+P2_JS = """(()=>{const R=e=>{const r=e.getBoundingClientRect();return {l:r.left,t:r.top,r:r.right,b:r.bottom,w:r.width,h:r.height}},S=window.__STORY.S,q=s=>[...document.querySelectorAll(s)];
+  const hit=(a,b)=>a.l<b.r-1&&b.l<a.r-1&&a.t<b.b-1&&b.t<a.b-1;
+  const cards=q('#cards .pc').map(R),figs=q('#scene .u.mem').map(R),secs=q('#bar .sec.sv').map(e=>{const v=e.querySelector('.vb'),b=v.querySelector('b'),rk=v.querySelector('.rk');
+    return {rows:e.querySelectorAll('.row').length,name:b.textContent,inside:R(b).b<=R(v).b+1&&(!rk||R(rk).b<=R(v).b+1)&&b.scrollWidth<=b.clientWidth+1,on:rk?rk.querySelectorAll('.on').length:null}});
+  return {party:S.party.length,cards:cards.length,cardHit:cards.some((a,i)=>cards.some((b,j)=>j>i&&hit(a,b))),cardsOn:cards.every(c=>c.l>=0&&c.r<=innerWidth+1&&c.b<=innerHeight+1),
+    figs:figs.length,secs,sub:(document.querySelector('#bar .tsub')||{}).textContent||'',rows:q('#bar .scr .row').map(e=>e.dataset.sk),badges:q('#bar .bdg b').map(e=>e.textContent),
+    turn:q('#turns .tf').length,bar:document.querySelector('#bar').classList.contains('show')?R(document.querySelector('#bar .pnl')):null}})()"""
+
+def pass2_check(pg, tag):
+    sq = '&det=0'
+    # Ranks 1 to 3: Skill 1 at Rank 1, Skill 2 at Rank 2, no new row at Rank 3 (Quirk A), and a crest that stays clean with one or two moves
+    for r, n, sub in ((1, 1, 'Rank 1: NeeDoh Molder'), (2, 2, 'Rank 2: NeeDoh Molder'), (3, 2, 'Rank 3: Dumpling Squeezer')):
+        open_state(pg, f'rank{r}'); g = pg.evaluate(P2_JS)
+        ok([x['rows'] for x in g['secs']] == [n, n] and all(x['on'] == r for x in g['secs']), f'{tag} Rank {r}: {n} Skill(s) in each Vibe and {r} lit dot(s) on each crest ({g["secs"]})')
+        ok(all(x['inside'] for x in g['secs']) and g['sub'] == sub, f'{tag} Rank {r}: the Vibe name and the dots stay inside the crest; the line under her name reads "{sub}" ({g["sub"]})')
+    # a party of three
+    open_state(pg, 'three'); g = pg.evaluate(P2_JS)
+    ok(g['party'] == 3 and g['cards'] == 3 and g['figs'] == 3 and not g['cardHit'] and g['cardsOn'], f'{tag} party of three: three figures and three cards, none on another, all on the screen ({g["cards"]}, {g["figs"]})')
+    xs = []
+    for who in ('grace', 'tom', 'rose'):
+        pg.evaluate(f"(()=>{{const T=window.__STORY,S=T.S;S.actor='{who}';S.turn=['m:{who}'].concat(S.turn.filter(x=>x!=='m:{who}'));S.hi=null;S.aim=null;T.render(true);}})()"); pg.wait_for_timeout(350)
+        b = pg.evaluate(P2_JS)['bar']; xs.append(round(b['l']) if b else None)
+    ok(None not in xs and xs[0] < xs[1] < xs[2], f'{tag} party of three: the list steps right for each place ({xs})')
+    # a knock-out: Pick-Me-Up heads the list under Anyone, the card and the figure show it, and the preview brings her back with a quarter of her HP
+    open_state(pg, 'ko'); g = pg.evaluate(P2_JS)
+    k = pg.evaluate("[document.querySelectorAll('#cards .pc.ko').length,document.querySelectorAll('#scene .u.mem.ko').length,document.querySelectorAll('#turns .tf.ko').length]")
+    ok(g['rows'][0] == 'pick_me_up' and g['badges'][0] == 'Anyone' and k == [1, 1, 1], f'{tag} knock-out: Pick-Me-Up is first under Anyone; one card, one figure and one turn-bar face are knocked out ({g["rows"][:2]}, {g["badges"]}, {k})')
+    pg.evaluate("window.__STORY.DEMOS.ko.f()"); seen = set(); hp = []
+    for i in range(48):
+        pg.wait_for_timeout(120)
+        v = pg.evaluate("[[...document.querySelectorAll('#co .stamp b')].map(e=>e.textContent),[...document.querySelectorAll('#co .rib')].map(e=>e.textContent),window.__STORY.S.mem.rose.ko,window.__STORY.S.mem.rose.hp,window.__STORY.S.mem.tom.pep,window.__STORY.S.phase]")
+        seen.update(v[0]); seen.update(v[1]); hp.append((v[2], v[3]))
+    ok({'Knocked out!', 'Back up!'} <= seen and any('Pick-Me-Up' in x for x in seen) and (True, 0) in hp and v[2] is False and v[3] == 29 and v[4] == 1 and v[5] == 'turn',
+       f'{tag} knock-out preview: Knocked out!, the Pick-Me-Up banner and Back up! show; Rose returns with 29 HP, Tom pays 4 Pep, the turn is handed back ({sorted(seen)}, {v[2:]})')
+    # Casual Mode: a chosen Basic and two Secondary Vibes
+    open_state(pg, 'casual'); g = pg.evaluate(P2_JS)
+    ok(g['sub'] == 'Casual Mode' and [x['name'] for x in g['secs']] == ['Craft Artist', 'Stage Performer'] and g['rows'][0] == 'soup_dumpling_squeeze' and len(g['rows']) == 7 and all(x['inside'] for x in g['secs']),
+       f'{tag} Casual Mode: the chosen Basic, then Craft Artist and Stage Performer with three Skills each ({g["sub"]}, {g["secs"]}, {g["rows"]})')
+    # the last fight: pick your four again
+    open_state(pg, 'tagin')
+    J = "(()=>{const q=s=>[...document.querySelectorAll(s)],R=e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]};const p=R(document.querySelector('#repick'));return {tiles:q('#repick .rpt').length,on:q('#repick .rpt.on').map(e=>e.dataset.rp),tags:q('#repick .rpt em').map(e=>e.textContent),dis:document.querySelector('[data-rpgo]').disabled,go:document.querySelector('[data-rpgo]').textContent,in:p[0]>=0&&p[1]>=0&&p[2]<=innerWidth&&p[3]<=innerHeight,small:q('#repick .rpt').filter(e=>e.getBoundingClientRect().height<44).length,bar:document.querySelector('#bar').classList.contains('show')}})()"
+    g = pg.evaluate(J)
+    ok(g['tiles'] == 8 and g['on'] == ['grace', 'tom', 'rose', 'deedee'] and g['tags'] == ['In now'] * 4 + ['Fresh'] * 4 and not g['dis'] and g['in'] and not g['small'] and not g['bar'],
+       f'{tag} pick your four: eight tiles on the screen, the four in the fight ticked, the bench Fresh, Continue ready, the list closed ({g})')
+    pg.click('[data-rp="amy"]'); a = pg.evaluate(J)['on']
+    pg.click('[data-rp="rose"]'); pg.click('[data-rp="deedee"]'); g = pg.evaluate(J)
+    ok(len(a) == 4 and len(g['on']) == 2 and g['dis'] and g['go'] == 'Pick 2 more', f'{tag} pick your four: a fifth cannot be ticked; with two out, Continue waits and says Pick 2 more ({a}, {g["go"]})')
+    pg.click('[data-rp="amy"]'); pg.click('[data-rp="boppy"]'); pg.click('[data-rpgo]'); pg.wait_for_timeout(500)
+    v = pg.evaluate("[window.__STORY.S.party,[...document.querySelectorAll('#co .rib')].map(e=>e.textContent),window.__STORY.S.phase]")
+    pg.wait_for_timeout(1500); g = pg.evaluate(P2_JS)
+    w = pg.evaluate("(()=>{const S=window.__STORY.S;return [S.phase,S.mem.amy.hp,S.mem.amy.pep,S.mem.boppy.hp,S.mem.tom.hp,S.mem.grace.pep,S.turn.slice(-2)]})()")
+    ok(v[0] == ['grace', 'tom', 'amy', 'boppy'] and any('Amy and Boppy tag in' in x for x in v[1]) and v[2] == 'playing', f'{tag} pick your four: Amy and Boppy take the two places that were left, with a banner while the list is folded ({v})')
+    ok(w == ['turn', 115, 4, 132, 97, 6, ['m:amy', 'm:boppy']] and g['cards'] == 4 and g['figs'] == 4 and not g['cardHit'], f'{tag} pick your four: newcomers at full HP with 4 Pep at the back of the turn bar, the others as they were, four cards and figures ({w})')
+    # ribbon fix 1: a Combo's line names the two members
+    for st in ('combo65', 'combo100'):
+        for det in ('0', '1'):
+            open_state(pg, st, '&det=' + det); pg.evaluate("(()=>{const T=window.__STORY,m=T.S.state==='combo65'?'ruckus_double':'ruckus_full';if(T.S.hi!==m)T.tapMove(m);})()"); pg.wait_for_timeout(450)
+            t = pg.evaluate("[...document.querySelectorAll('#bar .ability-ribbon .tx,#bar .row')].map(e=>e.textContent).join(' ')")
+            ok('{' not in t, f'{tag} {st} details {det}: no {{a}} or {{p}} blank is left in the list or the ribbon')
+            if det == '1': ok(pg.evaluate(RIB_JS)['text'].split(' ')[0] in ('Tom', 'Deedee', 'Grace', 'Rose'), f'{tag} {st}: the ribbon starts with the acting member\'s name')
+    # ribbon fix 2: Details on, the words stop at least 24 px before the right edge (the notch is 14 px deep) and no other row lies under the ribbon
+    for st, mv in (('combo100', 'ruckus_full'), ('deedee', None), ('deedee', 'bring_a_jacket_ward'), ('rose', 'sofa_cushion_citadel'), ('start', None), ('tom', None)):
+        open_state(pg, st, '&det=1')
+        if mv:
+            ids = pg.evaluate("window.__STORY.moves().map(s=>s.id)"); mv = mv if mv in ids else next((i for i in ids if mv.split('_')[0] in i), ids[-1])
+            pg.evaluate(f"window.__STORY.S.hi==='{mv}'||window.__STORY.tapMove('{mv}')"); pg.wait_for_timeout(450)
+        g = pg.evaluate(RIB_JS)
+        ok(g and g['notch'] >= 24 and g['in'] and g['right'] and g['cover'] == 0, f'{tag} details on, {st} {mv or "first move"}: {g and g["lines"]} line(s), {g and g["notch"]} px before the edge, inside the ribbon, no neighbour row under it ({g})')
+
+def resize_check(pg):
+    # ribbon fix 3: the open ribbon is measured again when the screen changes size without a reload
+    pg.set_viewport_size({'width': 951, 'height': 648}); open_state(pg, 'free'); a = pg.evaluate(RIB_JS)
+    pg.set_viewport_size({'width': 1440, 'height': 900}); pg.wait_for_timeout(500); b = pg.evaluate(RIB_JS)
+    pg.set_viewport_size({'width': 951, 'height': 648}); pg.wait_for_timeout(500); c = pg.evaluate(RIB_JS)
+    ok(all(x and x['right'] and x['in'] and x['notch'] >= 12 for x in (a, b, c)) and a['lines'] == b['lines'], f'resize: the open ribbon fits at 951, at 1440 and back at 951 without a tap ({a}, {b}, {c})')
+
 def tap_check(pg, tag):
     # a tap highlights (the gold banner), a tap on the highlighted move uses it; there is no Use button; a tap on a monster aims at it
     open_state(pg, 'start')
@@ -352,6 +434,8 @@ def main():
                     open_state(pg, 'aim_one'); exact_check(pg); tap_check(pg, size)
                 if size == 'duo' or size == 'desk':
                     open_state(pg, 'start'); pass1_check(pg, size)
+                    pass2_check(pg, size)
+                    if size == 'duo': resize_check(pg)
                 ok(not errs, f'{size}: no page errors ({errs[:3]})')
                 pg.close()
             # the viewer page on a big screen lists the six screens, Duo first
@@ -371,6 +455,18 @@ def main():
             pg.set_viewport_size({'width': 1700, 'height': 1000}); pg.wait_for_timeout(300)
             pg.click('#forms button[data-f="five"]'); pg.wait_for_timeout(400); pg.click('#demos button[data-m="ban"]'); pg.wait_for_timeout(700)
             ok(pg.frames[1].evaluate("[window.__STORY.S.foes.length,document.querySelectorAll('#co .rib').length]") == [5, 1], 'viewer: a formation button and a preview button work inside the frame')
+            # b3storyu: the pass 2 cases have their own group on the big page and in the Test bar, and the ribbon is right after a screen tab switch
+            v = pg.evaluate("[...document.querySelectorAll('#p2s button')].map(b=>b.dataset.s||b.dataset.m)")
+            ok(v == ['rank1', 'rank2', 'rank3', 'three', 'casual', 'tagin', 'ko', 'tag'], f'viewer: the Pass 2 group lists the cases ({v})')
+            pg.click('#p2s button[data-s="casual"]'); pg.wait_for_timeout(500); ok(pg.frames[1].evaluate("(document.querySelector('#bar .tsub')||{}).textContent") == 'Casual Mode', 'viewer: a Pass 2 button changes the frame')
+            pg.click('#states button[data-s="free"]'); pg.wait_for_timeout(500); pg.click('#tabs button[data-d="1"]'); pg.wait_for_timeout(2200); g = pg.frames[1].evaluate(RIB_JS)
+            ok(g and g['right'] and g['in'] and g['notch'] >= 12, f'viewer: after a switch from the Duo tab to the Desktop tab the open ribbon is whole ({g})')
+            pg.click('#tabs button[data-d="0"]'); pg.wait_for_timeout(1500)
+            f = pg.frames[1]; pg.goto(f'http://localhost:{PORT}/battle-story.html?frame=1'); pg.wait_for_timeout(1200); pg.set_viewport_size({'width': 951, 'height': 648}); pg.wait_for_timeout(400)
+            pg.click('#devpill'); v = pg.evaluate("[...document.querySelectorAll('#devp [data-p2],#devp [data-demo]')].map(b=>b.dataset.p2||b.dataset.demo)")
+            ok(v[-8:] == ['rank1', 'rank2', 'rank3', 'three', 'casual', 'tagin', 'ko', 'tag'], f'Test bar: the Pass 2 group lists the cases ({v})')
+            pg.click('#devp [data-p2="three"]'); pg.wait_for_timeout(400); ok(pg.evaluate("window.__STORY.S.party.length") == 3, 'Test bar: a Pass 2 button changes the fight')
+            pg.set_viewport_size({'width': 1700, 'height': 1000}); pg.goto(f'http://localhost:{PORT}/battle-story.html'); pg.wait_for_timeout(1500)
             pg.screenshot(path=os.path.join(SHOTS, 'b3story-viewer.png'))
             b.close()
     finally:

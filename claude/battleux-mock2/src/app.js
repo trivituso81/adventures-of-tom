@@ -4,7 +4,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const Q=new URLSearchParams(location.search);
-const HP0={grace:115,tom:132,rose:115,deedee:115,tnb:115,nara:115};       // level 2 (B3_LEVELS) with the Guard lean on Tom
+const HP0={grace:115,tom:132,rose:115,deedee:115,tnb:115,nara:115,amy:115,boppy:132,justin:124};       // level 2 (B3_LEVELS) with the Guard lean on Tom
 const INCH={grace:50,tom:71,rose:40,deedee:65,tnb:70,nara:42};               // data/heights.json
 const DMG={light:14,standard:22,heavy:34,capstone:48};                       // sample damage by the size word
 const PCT={tiny:.05,small:.10,standard:.20,party:.15};
@@ -24,7 +24,7 @@ const RUCK={
   ruckus_full:{id:'ruckus_full',name:'Family Ruckus',slot:'ruckus',pep:0,combo:100,power:'capstone',hits:2,target:'foe',composure:2,effects:[{op:'damage'}],short:B3_RUCKUS.full.short,desc:B3_RUCKUS.full.desc}};
 const sk=id=>RUCK[id]||B3_SKILLS[id];
 const partner=()=>{const t=S.turn.slice(1).find(x=>x[0]==='m'&&!S.mem[x.slice(2)].ko);return t?t.slice(2):S.actor;};
-function flavs(s){if(s.slot==='ruckus'){const a=[].concat(KIT[S.actor].basic.flavor),b=[].concat(KIT[partner()].basic.flavor);return [...new Set(a.concat(b))];}return [].concat(s.flavor||[]);}
+function flavs(s){if(s.slot==='ruckus'){const a=[].concat(ak().basic.flavor),b=[].concat(KIT[partner()].basic.flavor);return [...new Set(a.concat(b))];}return [].concat(s.flavor||[]);}
 function aimKind(s){const t=s.target;
   if(t==='foe'||t==='foe_row'||t==='either')return 'foe'; if(t==='all_foes')return 'all'; if(t==='random_foes')return 'random';
   if(t==='ally'||t==='family'||t==='family_or_ko')return 'mem'; if(t==='ko_ally')return 'ko'; if(t==='field')return 'floor';
@@ -41,7 +41,7 @@ function foe(key,id,row,o){const F=B3_FOES[id];const hp=F.hp3||F.hp;return Objec
 const ONE=()=>[foe('A','bigone','front',{hp:418})];
 const FIVE=()=>[foe('A','mudling','front'),foe('B','grump','front'),foe('C','toad','front'),foe('D','skeeter','back'),foe('E','log','back')];
 const FOUR=['grace','tom','rose','deedee'];                      // standing order, left to right (Deedee stands in the Back row)
-const ORDER={grace:0,tom:1,deedee:2,rose:3,tnb:1,nara:2};       // turn order of the mock fight
+const ORDER={grace:0,tom:1,deedee:2,rose:3,tnb:1,nara:2,amy:1.5,boppy:2.5,justin:3.5};       // turn order of the mock fight
 function base(o){
   const party=o.party||FOUR,m={};for(const id of party)m[id]=mem(id);
   const s={party,mem:m,foes:o.foes||ONE(),turn:o.turn||null,actor:o.actor||party[0],round:1,roundAt:4,combo:30,hi:null,aim:null,lastFoe:null,free:null,
@@ -75,6 +75,12 @@ const STATES=[
   {id:'ko',n:'Rose knocked out: Pick-Me-Up',d:'Pick-Me-Up appears for everyone; it aims at Rose’s card.',f(){S=base({id:'ko',actor:'tom'});S.mem.rose.ko=true;S.mem.rose.hp=0;S.mem.tom.pep=5;S.hi='pick_me_up';}},
   {id:'free',n:'A free Skill (from Grace)',d:'Grace’s Colossal Diamond-Gold Dumpling: Deedee may use one Skill of 4 Pep or less, free, now.',f(){S=base({id:'free',actor:'deedee'});S.free={from:'grace',max:4};S.mem.deedee.pep=5;S.hi='hand_me_my_glasses_scrub';}},
   {id:'playing',n:'A move playing, with the battle text',d:'The list folds away while a move plays; one caption line says what happened.',f(){S=base({id:'playing'});S.phase='playing';S.caption='Grace uses Crunchy Sugar-Cube Pop!';S.cap2='Racket is a Pet Peeve: Composure down 1.';S.foes[0].hp=397;S.foes[0].pips=5;S.mem.grace.pep=1;S.combo=42;S.hits=[{key:'A',dmg:21,tags:[['','Pushed back']]}];}},
+  {id:'rank1',p2:1,n:'Rank 1: one Skill per Vibe',d:'Both of Grace’s Vibes at Rank 1: the Basic and Skill 1 of each. Five small dots on each crest show the Rank.',f(){S=base({id:'rank1'});S.rank=1;}},
+  {id:'rank2',p2:1,n:'Rank 2: two Skills per Vibe',d:'Rank 2 opens Skill 2 of each Vibe.',f(){S=base({id:'rank2'});S.rank=2;}},
+  {id:'rank3',p2:1,n:'Rank 3: Quirk A, new Subtitle',d:'Rank 3 opens the first Quirk (a passive, so no new row) and the second Subtitle under her name. The big Skill comes at Rank 4.',f(){S=base({id:'rank3'});S.rank=3;}},
+  {id:'three',p2:1,n:'A party of three',d:'Grace, Tom and Rose: three spots on the field, three cards, and the list steps right once per place.',f(){S=base({id:'three',party:['grace','tom','rose'],actor:'tom'});}},
+  {id:'casual',p2:1,n:'Casual Mode (Grace)',d:'Every Vibe mastered: Grace picks one Basic and two Secondary Vibes. No Vibe of her own, so both crests are Secondary Vibes.',f(){S=base({id:'casual'});S.casual={grace:{basic:'soup_dumpling_squeeze',pockets:['grace_craft','grace_stage']}};}},
+  {id:'tagin',p2:1,n:'Last fight: pick your four again',d:'At each phase change of the last fight the player picks the four again. The Big One stands in for the last boss here.',f(){S=base({id:'tagin'});S.foes[0].hp=Math.round(S.foes[0].max*.66);S.mem.rose.hp=41;S.mem.rose.pep=7;S.mem.deedee.hp=88;S.mem.deedee.pep=2;S.mem.tom.hp=97;S.mem.grace.pep=6;repickOpen(2);}},
   {id:'end',n:'End of the fight',d:'What the win paid, and Continue.',f(){S=base({id:'end'});S.foes[0].hp=0;S.foes[0].out=true;S.phase='end';}},
   {id:'nara',n:'A party of three with Nara',d:'Tom, TNB and Nara: three family members on the picture’s first three spots.',f(){S=base({id:'nara',party:['tom','tnb','nara'],actor:'nara'});S.combo=20;}},
 ];
@@ -83,13 +89,22 @@ function setState(id){const st=STATES.find(x=>x.id===id)||STATES[0];st.f();S.sta
   render(true);}
 
 // ---------------------------------------------------------------- the list of moves for the acting member
+/* Rank r of a Vibe (B3_RULES.rankUnlock): Skill 1 at Rank 1, Skill 2 at Rank 2, the Capstone at Rank 4. Casual Mode (B3_RULES.casual, the Freelancer):
+   a chosen Basic and two Secondary Vibes, no Vibe of its own. */
+function rankN(r){const u=B3_RULES.rankUnlock;return (r>=u.s1?1:0)+(r>=u.s2?1:0)+(r>=u.cap?1:0);}
+function ak(id){id=id||S.actor;const k=KIT[id],c=S.casual&&S.casual[id];
+  if(c){const v=c.pockets.map(x=>B3_VIBES[x]),sk2=x=>x.skills.map(z=>B3_SKILLS[z]).filter(Boolean);
+    return {id,name:k.name,casual:true,pri:v[0],sec:v[1],basic:B3_SKILLS[c.basic],priSk:sk2(v[0]),secSk:sk2(v[1])};}
+  if(S.rank){const n=rankN(S.rank);return Object.assign({},k,{priSk:k.priSk.slice(0,n),secSk:k.secSk.slice(0,n)});}
+  return k;}
 function list(){
-  const k=KIT[S.actor],out=[];
+  const k=ak(),out=[];
   if(S.free){out.push({grp:fill(W.freeFrom,{who:B3_CAST[S.free.from].name}).replace(/\.$/,''),free:1});
     for(const s of k.priSk.concat(k.secSk))if(s.pep<=S.free.max)out.push({s,free:1});return out;}
   if(RUCK[S.hi]){out.push({grp:W.group.ruckus});out.push({s:RUCK[S.hi]});}   // a Combo lives on the Combo bar's marks; while one is highlighted it shows here as the banner
   if(S.party.some(id=>S.mem[id].ko)){out.push({grp:W.group.any});out.push({s:B3_SKILLS.pick_me_up});}
   out.push({s:k.basic,basic:1});for(const s of k.priSk)out.push({s});
+  if(!k.secSk.length)return out;
   out.push({grp:W.group.pocket+': '+k.sec.name});for(const s of k.secSk)out.push({s});
   return out;
 }
@@ -99,7 +114,7 @@ function cost(s){return S.free||s.slot==='basic'||s.slot==='ruckus'?0:s.pep;}
 function gain(s){return s.slot==='basic'?B3_RULES.pep.basic:0;}
 function whyNot(s){if(s.slot==='ruckus')return S.combo>=s.combo?null:'needs '+s.combo+'% Combos';
   const p=S.mem[S.actor].pep;if(cost(s)>p)return fill(W.needMore,{n:cost(s)-p});return null;}
-function startHi(){const ms=moves();if(S.rose){const r=rec();if(r)return r.id;}return (S.free?ms[0]:KIT[S.actor].basic).id;}
+function startHi(){const ms=moves();if(S.rose){const r=rec();if(r)return r.id;}return (S.free?ms[0]:ak().basic).id;}
 function rec(){let best=null,bd=-1;for(const s of moves()){if(whyNot(s))continue;const k=aimKind(s);if(k!=='foe'&&k!=='all')continue;
   const d=liveFoes().reduce((a,f)=>{const c=fcFoe(s,f);return Math.max(a,c.dmg*(c.peeve?1.4:1));},0);if(d>bd){bd=d;best=s;}}return best;}
 
@@ -166,7 +181,7 @@ function safe(){const q=(Q.get('safe')||'').split(',').map(Number);const pr=$('p
 const D={turns:{x:12,y:15,w:446,h:63},toolsR:18,bar:{x:373,w:280,top:76,bottom:476,wider:40},plate:{x:96,y:466,w:255},mi:{x:127,y:473,w:238},combo:{x:35,y:546,w:390,h:96},cards:{x:460,y:554,w:435,h:78}};
 // the family's spots (centre x, feet y) and heights, from the picture; three members take the first, second and a spot between the third and fourth
 const SLOT={4:[[710,435],[766,465],[827,482],[877,504]],3:[[710,435],[768,465],[852,493]],2:[[710,435],[766,465]],1:[[710,435]]};
-const FAM_H={grace:155,tom:175,rose:117,deedee:159,tnb:175,nara:97};
+const FAM_H={grace:155,tom:175,rose:117,deedee:159,tnb:175,nara:97,amy:163,boppy:167,justin:184};
 // the monsters: one stands where The Big One stands in the picture; more than one share that ground, Front row nearer the family
 const FOE_W={bigone:311},FOE_ONE=[188,452],FOE_F={1:[[300,400]],2:[[320,300],[262,430]],3:[[330,245],[228,330],[330,415]]},FOE_B={1:[[118,340]],2:[[112,270],[118,400]]};
 const FOE_HOVER={skeeter:14};
@@ -272,7 +287,7 @@ function render(full){
   Object.assign(app.style,{width:g.W+'px',height:g.H+'px',transform:g.z===1?'':'scale('+g.z+')'});
   const sc=$('scene');Object.assign(sc.style,{left:g.scene.x+'px',top:g.scene.y+'px',width:g.scene.w+'px',height:g.scene.h+'px'});
   if($('bg').dataset.bg!==S.bg){$('bg').src=BGS[S.bg][0];$('bg').dataset.bg=S.bg;}
-  renderUnits(g);renderTurns(g);renderTools(g);renderStrips(g);renderPlate(g);nudgeStrips();renderCombo(g);renderCards(g);renderCaption(g);renderEnd(g);renderSheet(g);renderMock();renderDev();
+  renderUnits(g);renderTurns(g);renderTools(g);renderStrips(g);renderPlate(g);nudgeStrips();renderCombo(g);renderCards(g);renderCaption(g);renderEnd(g);renderRepick(g);renderSheet(g);renderMock();renderDev();
   if(S.phase==='turn')showBar(full?'none':null);else $('bar').className='';
 }
 function place(el,r){Object.assign(el.style,{left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px'});}
@@ -358,7 +373,7 @@ function renderStrips(g){
   box.innerHTML=h;
 }
 function renderPlate(g){
-  const el=$('plate');if(S.phase==='end'){el.style.display='none';return;}el.style.display='';
+  const el=$('plate');if(S.phase==='end'||S.phase==='repick'){el.style.display='none';return;}el.style.display='';
   const s=S.hi&&S.phase==='turn'?sk(S.hi):null,k=s?aimKind(s):null,af=aimedFoes();let h=FR('f-plate');
   if(s&&(k==='all'||k==='random')&&af.length>1&&g.mode!=='wide'){   /* wide screens: the pinned plate and the pills stay as they are (b3storyt2) */
     const cs=af.map(f=>fcFoe(s,f)),ds=cs.map(c=>c.dmg),lo=Math.min(...ds),hi=Math.max(...ds),np=cs.filter(c=>c.peeve).length;
@@ -448,6 +463,34 @@ function renderEnd(g){
   const w=Math.min(390,g.W-2*g.pad-g.sf.l-g.sf.r);el.style.width=w+'px';el.style.left=(g.W/2-w/2)+'px';el.style.top='0px';
   el.style.top=Math.max(g.y0,(g.H-el.offsetHeight)/2)+'px';
 }
+// The last fight (spec 2.1, engine/b3-repick.js): at each phase change the player picks the four again. A newcomer arrives at full HP with 4 Pep;
+// one who was in the fight returns with the HP and Pep they left with.
+const BENCH=['tnb','amy','boppy','justin'];
+function repickOpen(n){S.phase='repick';S.hi=null;S.aim=null;S.rp={n,pick:S.party.slice(),was:S.party.slice(),all:S.party.concat(BENCH.filter(id=>!S.party.includes(id)))};
+  for(const id of S.rp.all)if(!S.mem[id])S.mem[id]=mem(id,{fresh:true});}
+function renderRepick(g){
+  const el=$('repick');if(S.phase!=='repick'){el.className='';return;}const R=S.rp,full=R.pick.length===4;
+  el.className='on';el.innerHTML=FR('f-panel')+`<h3>Pick your four</h3><p class="rps">Phase ${R.n} of 3. Tap one of your four to take them out, then tap who comes in.<br>Anyone new arrives at full HP with 4 Pep.</p><div class="rpg">`
+    +R.all.map(id=>{const m=S.mem[id],on=R.pick.includes(id),tag=m.fresh?'Fresh':R.was.includes(id)?'In now':'Bench';
+      return `<button type="button" class="rpt${on?' on':''}${!on&&full?' dim':''}" data-rp="${id}" aria-pressed="${on}"><span class="f"><img src="${face(id)}" alt=""></span><b>${esc(B3_CAST[id].name)}</b>`
+        +`<em class="${m.fresh?'fr2':''}">${tag}</em><span class="rh">${m.hp}/${m.max} HP</span><span class="rh">${m.pep} ${W.pepWord}</span>${on?'<i class="ck"></i>':''}</button>`;}).join('')
+    +`</div><button class="cont" type="button" data-rpgo="1"${full?'':' disabled'}>${full?W.cont:'Pick '+(4-R.pick.length)+' more'}</button>`;
+  const w=Math.min(600,g.W-2*g.pad-g.sf.l-g.sf.r);el.style.width=w+'px';el.style.left=(g.W/2-w/2)+'px';el.style.top='0px';
+  el.style.top=Math.max(g.y0,(g.H-el.offsetHeight)/2)+'px';
+}
+function repickTap(id){const R=S.rp,i=R.pick.indexOf(id);if(i>=0)R.pick.splice(i,1);else if(R.pick.length<4)R.pick.push(id);render(true);}
+function repickGo(){const R=S.rp;if(R.pick.length!==4)return;const inn=R.pick.filter(id=>!R.was.includes(id));
+  /* a newcomer takes the place of someone who left, so the ones who stay keep their spots */
+  const gone=R.was.filter(id=>!R.pick.includes(id)),seats=R.was.map(id=>R.pick.includes(id)?id:null),q=inn.slice();S.party=seats.map(x=>x||q.shift());
+  for(const id of inn)S.mem[id].fresh=false;for(const id of gone)S.mem[id].st=[];
+  if(!S.party.includes(S.actor))S.actor=S.party[0];
+  const foes=S.foes.filter(f=>!f.out).map(f=>'f:'+f.key),ms=S.party.filter(id=>!inn.includes(id)).map(id=>'m:'+id).sort((x,y)=>ORDER[x.slice(2)]-ORDER[y.slice(2)]);
+  const a=ms.indexOf('m:'+S.actor),rot=ms.slice(a).concat(ms.slice(0,a));S.turn=[rot[0]].concat(foes,rot.slice(1),inn.map(id=>'m:'+id));   /* newcomers wait at the back of the bar */
+  /* the walk-in plays with the list folded away (like every other banner), then the turn is handed back */
+  const go=()=>{S.phase='turn';S.hi=startHi();S.aim=defaultAim(sk(S.hi));render(true);};S.rp=null;S.tagged=inn.slice();
+  if(S.g.mode==='wide'&&window.__STORY.coRibbon){S.phase='playing';S.caption='';render(true);const nm=inn.map(id=>B3_CAST[id].name);
+    window.__STORY.coRibbon(nm.length?nm.join(' and ')+(nm.length>1?' tag in!':' tags in!'):'Same four!','herald');setTimeout(go,1500/(S.speed||1));}
+  else go();}
 function renderSheet(g){const el=$('sheet');if(!S.sheet){el.className='';return;}
   const x=S.sheet;let h='';
   if(x.f){const f=foeBy(x.f),F=B3_FOES[f.id];h=`<h4>${esc(F.name)}</h4><div class="er"><span>HP</span><b>${f.hp} / ${f.max}</b></div><div class="er"><span>Composure</span><b>${f.pips} of ${f.maxPips}</b></div>`
@@ -475,7 +518,7 @@ function rowHtml(r){
   const wk=peeve?`<span class="wk">Weak! ${HEART_FULL} ${B3_RULES.peeve}x</span>`:resist?`<span class="wk">${esc(fill(W.resist,{flavor:''}).trim())}</span>`:S.rose&&rec()&&rec().id===s.id?`<span class="tag rec">${W.recTag}</span>`:'';
   const ic=S.rose?`<span class="em">${fl.map(f=>EMO[f]).join('')}</span>`:flIcon(fl[0]||'support');
   const kind=s.slot==='ruckus'?esc(kindWord(s)):esc(flavWord(s))+' '+esc(kindWord(s));
-  const txt=esc((hi&&S.det?s.desc:s.short)||'')+(hi&&why&&s.slot==='ruckus'?` <b class="why">${esc(why[0].toUpperCase()+why.slice(1))}.</b>`:'');
+  const txt=esc(fill((hi&&S.det?s.desc:s.short)||'',{a:B3_CAST[S.actor].name,p:B3_CAST[partner()].name}))+(hi&&why&&s.slot==='ruckus'?` <b class="why">${esc(why[0].toUpperCase()+why.slice(1))}.</b>`:'');
   if(hi)S.rib={plq:`<span class="rp">${flIcon(fl[0]||'support')}<b>${esc(s.slot==='ruckus'?kindWord(s):flavWord(s))}</b></span>`,txt};   // what the ribbon says beside the list
   const note='';
   const line=side!=='rib'&&(hi||S.det)?`<div class="dsc${hi?' open':''}" data-for="${s.id}">${hi?txt:esc(s.short||'')}</div>`:side==='rib'&&S.det&&!hi?`<div class="dsc" data-for="${s.id}">${esc(s.short||'')}</div>`:'';
@@ -486,17 +529,18 @@ function rowHtml(r){
 // the sections of the list, as the 11-29 comp draws them: a badge or a Vibe banner on the wooden spine, then the section's moves; a rail between sections
 const VIBE_ART=(()=>{const o={};o[KIT.grace.pri.id]='vban1-art';o[KIT.grace.sec.id]='vban2-art';return o;})();
 const STAR_ART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7L12 17.4 5.8 21l1.6-7L2 9.3l7.1-.7z" fill="#fff1c2" stroke="#6b4518" stroke-width="1.3"/></svg>';
-function sections(){const k=KIT[S.actor],out=[];let cur=null;
+function sections(){const k=ak(),out=[];let cur=null;
   for(const r of list()){
     if(r.grp!=null){const g=r.grp;cur=g===W.group.ruckus?{badge:'Combo',rows:[]}:g===W.group.any?{badge:'Anyone',rows:[]}:r.free?{badge:'Free',rows:[],note:g}:{vibe:2,v:k.sec,rows:[]};out.push(cur);continue;}
     if(r.basic){out.push({badge:W.basicWord||'Basic',rows:[r]});cur={vibe:1,v:k.pri,rows:[]};out.push(cur);continue;}
     if(!cur){cur={badge:'Free',rows:[]};out.push(cur);}cur.rows.push(r);}
   return out.filter(x=>x.rows.length);}
-function secHtml(x){const spine=x.vibe?`<span class="vb v${x.vibe}">${FR('f-vban'+x.vibe)}<i class="art">${VIBE_ART[x.v.id]?`<img src="battle-story/ui/${VIBE_ART[x.v.id]}.webp" alt="">`:STAR_ART}</i><b>${esc(x.v.name)}</b></span>`
+function secHtml(x){const spine=x.vibe?`<span class="vb v${x.vibe}">${FR('f-vban'+x.vibe)}<i class="art">${VIBE_ART[x.v.id]?`<img src="battle-story/ui/${VIBE_ART[x.v.id]}.webp" alt="">`:STAR_ART}</i><b>${esc(x.v.name)}</b>${S.rank?`<i class="rk" title="Rank ${S.rank}">${[1,2,3,4,5].map(i=>`<u class="${i<=S.rank?'on':''}"></u>`).join('')}</i>`:''}</span>`
   :`<span class="bdg"><b>${esc(x.badge)}</b></span>`;
   return `<div class="sec${x.vibe?' sv sv'+x.vibe:' sb'}">${spine}${x.rows.map(rowHtml).join('')}</div>`;}
-function barHtml(){const k=KIT[S.actor];
-  return `<div class="ttl" data-t="${esc(k.name)}">${esc(k.name)}</div><div class="pnl">${FR('f-wood')}<div class="scr">${sections().map(secHtml).join(`<i class="rl">${FR('f-rail')}</i>`)}</div></div>`
+function barHtml(){const k=ak();
+  const sub=k.casual?'Casual Mode':S.rank?'Rank '+S.rank+(S.rank>=B3_RULES.rankUnlock.quirkA?': '+k.pri.subtitles[1]:': '+k.pri.subtitles[0]):'';
+  return `<div class="ttl" data-t="${esc(k.name)}">${esc(k.name)}</div>${sub?`<div class="tsub">${esc(sub)}</div>`:''}<div class="pnl">${FR('f-wood')}<div class="scr">${sections().map(secHtml).join(`<i class="rl">${FR('f-rail')}</i>`)}</div></div>`
     +(S.keys&&!S.g.up?'<div class="keys">Up and down: move. Left and right: aim. Enter: use.</div>':'');}
 // The ribbon of the highlighted move (wide screens). One strip, as tall as its row plus 4 px above and below, laid over the list:
 // [picture][name][price, Weak!] | a dashed brass seam on the frame's right border | [flavor pill][the move's line], ending in a swallowtail.
@@ -509,13 +553,14 @@ function placeRibbon(bar,scr,g,r,moved){
   const left=(H.left-B.left)/z-4,top=(H.top-B.top)/z-4,rowW=H.width/z,rowH=H.height/z,seam=(P.right-B.left)/z-left-4,avail=g.W-8-(r.x+(P.right-B.left)/z)-2;
   const rb=document.createElement('div');rb.className='ability-ribbon';
   const c=hi.cloneNode(true);c.classList.add('ribrow');c.removeAttribute('data-sk');c.removeAttribute('aria-pressed');c.removeAttribute('role');const fr=c.querySelector('.fr');if(fr)fr.remove();
-  rb.innerHTML=`<div class="rbg"></div><i class="seam" style="left:${seam}px"></i><div class="rx" style="left:${seam+9}px;width:${Math.max(120,avail-9-20)}px"><span class="ri">${S.rib.plq}<span class="tx">${S.rib.txt}</span></span></div><i class="curl"></i>`;
-  c.style.width=rowW+'px';rb.insertBefore(c,rb.children[1]);
+  rb.innerHTML=`<div class="rbg"></div><i class="seam" style="left:${seam}px"></i><div class="rx" style="left:${seam+9}px;width:${Math.max(120,avail-9-(S.det?32:20))}px"><span class="ri">${S.rib.plq}<span class="tx">${S.rib.txt}</span></span></div><i class="curl"></i>`;
+  c.style.width=rowW+'px';c.style.margin='0';delete c.dataset.grown;rb.insertBefore(c,rb.children[1]);
   Object.assign(rb.style,{left:left+'px',top:top+'px',height:(rowH+8)+'px'});bar.appendChild(rb);
   // as wide as its words need, never past the screen; taller only when the words need more than the row's height (Details on)
-  const rx=rb.querySelector('.rx'),ri=rx.querySelector('.ri');rx.style.width='max-content';const need=Math.min(rx.offsetWidth+2,Math.max(120,avail-9-20));rx.style.width=need+'px';
-  const extra=Math.max(0,ri.offsetHeight-(rowH+8)+6);if(extra){rb.style.top=(top-extra/2)+'px';rb.style.height=(rowH+8+extra)+'px';c.style.top=(4+extra/2)+'px';}
-  rb.style.width=(seam+9+need+22)+'px';
+  const rx=rb.querySelector('.rx'),ri=rx.querySelector('.ri');rx.style.width='max-content';const need=Math.min(rx.offsetWidth+2,Math.max(120,avail-9-(S.det?32:20)));rx.style.width=need+'px';
+  const extra=Math.max(0,ri.offsetHeight-(rowH+8)+6);if(extra&&!hi.dataset.grown){hi.dataset.grown=1;hi.style.marginTop=hi.style.marginBottom=(Math.ceil(extra/2)+4)+'px';{const m=Math.ceil(extra/2)+6,h2=hi.getBoundingClientRect(),s2=scr.getBoundingClientRect(),b0=(h2.bottom-s2.top)/z+m-scr.clientHeight;if(b0>0)scr.scrollTop+=b0;const t0=(hi.getBoundingClientRect().top-s2.top)/z-m;if(t0<0)scr.scrollTop+=t0;}return placeRibbon(bar,scr,g,r,moved);}
+  if(hi.dataset.grown){const mg=(parseFloat(hi.style.marginTop)||4)-4;rb.style.top=(top-mg)+'px';rb.style.height=(rowH+8+2*mg)+'px';c.style.top=(4+mg)+'px';}
+  rb.style.width=(seam+9+need+(S.det?34:22))+'px';
   const key=S.actor+':'+S.hi+':'+S.state;if(moved||S.ribKey===key)rb.classList.add('still');S.ribKey=key;
 }
 function showBar(slide){
@@ -604,6 +649,7 @@ document.addEventListener('click',e=>{
   if(t.closest('[data-speed]')){S.speed=PREF.speed=S.speed===1?2:1;render(true);return;}
   if(t.closest('[data-close]')){S.sheet=null;render(true);return;}
   if(t.closest('[data-cont]')){S=null;setState('start');return;}
+  {const rp=t.closest('[data-rp]');if(rp){repickTap(rp.dataset.rp);return;}if(t.closest('[data-rpgo]')){repickGo();return;}}
   const r=t.closest('[data-sk]')||(t.closest('.dsc.open')&&{dataset:{sk:t.closest('.dsc.open').dataset.for}});if(r){S.keys=false;tapMove(r.dataset.sk);return;}
   const pl=t.closest('#plate');if(pl&&pl.dataset.foe&&S.look&&S.look.f){S.sheet={f:S.look.f};render(true);return;}
   const f=t.closest('[data-foe]');if(f){tapFoe(f.dataset.foe);return;}
@@ -625,5 +671,9 @@ function startApp(){
   Promise.all(ids.map(id=>new Promise(r=>{const i=new Image();i.onload=()=>{ratio[id]=i.naturalWidth/i.naturalHeight;r();};i.onerror=r;i.src=`battle-story/${id}.webp`;})).concat([document.fonts.load('700 13px Figtree'),document.fonts.load('900 34px Fraunces')].map(p=>p.catch(()=>0)))).then(()=>{   // fonts first: whether the list fits beside its note depends on the letters' width
     setState(Q.get('st')||'start');document.body.classList.add('ready');});
   addEventListener('resize',()=>{if(S)render(true);});
+  /* the open ribbon is measured again whenever the screen or the letters change (a screen-size tab, a late font) */
+  let rw=0,rh=0;const reRib=()=>{if(!S||!S.g||(innerWidth===rw&&innerHeight===rh))return;rw=innerWidth;rh=innerHeight;render(true);};
+  if(window.ResizeObserver)new ResizeObserver(()=>requestAnimationFrame(reRib)).observe(document.documentElement);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(S)render(true);});
 }
 window.__STORY={get S(){return S},STATES,setState,useMove,tapMove,pick,tapFoe,tapMem,render,geo,moves,list,fcFoe,famPos,foePos,D};

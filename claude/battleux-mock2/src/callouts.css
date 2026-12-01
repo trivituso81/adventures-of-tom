@@ -115,3 +115,28 @@
 .ability-ribbon .ri .why{color:#8f1d1d}
 .ability-ribbon .curl{position:absolute;top:-3px;bottom:-3px;left:0;width:10px;border-radius:5px;background:linear-gradient(90deg,#7a4e10,#ffeeb0 38%,#f0b93a 62%,#6a3f0c);box-shadow:1px 0 2px rgba(30,15,5,.4);animation:ribcurl .22s cubic-bezier(.22,1,.36,1) forwards}
 @keyframes ribcurl{0%{left:0;opacity:1}94%{opacity:1}100%{left:calc(100% - 24px);opacity:0}}
+
+/* ---------- pass 2 (b3storyu): Ranks, Casual Mode, the last fight's pick-your-four ---------- */
+.vb .rk{display:flex;gap:2.5px;margin-top:3px}
+.vb .rk u{width:7px;height:7px;border-radius:50%;background:rgba(40,15,0,.45);box-shadow:inset 0 0 0 1px rgba(255,241,194,.75);text-decoration:none}
+.vb .rk u.on{background:#ffe08a;box-shadow:inset 0 0 0 1px #6b4518,0 0 3px rgba(255,224,138,.8)}
+.tsub{align-self:flex-start;margin:-4px 0 6px 9px;padding:2px 9px 3px;border-radius:9px;background:rgba(58,32,10,.86);color:#ffe9b0;font:800 12.5px/1.2 var(--text);letter-spacing:.2px;white-space:nowrap}
+#repick{position:absolute;display:none;padding:18px 20px 16px;z-index:40;text-align:center}
+#repick.on{display:block;animation:capin .25s}
+#repick h3{margin:0 0 2px;font:900 26px/1.1 var(--disp)}
+#repick .rps{margin:0 0 10px;font:600 14px/1.3 var(--text)}
+#repick .rpg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#repick .rpt{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:44px;padding:8px 4px 7px;border-radius:12px;border:2px solid rgba(107,69,24,.35);background:rgba(255,248,226,.6);color:var(--ink);cursor:pointer}
+#repick .rpt .f{width:52px;height:52px;border-radius:50%;overflow:hidden;border:2px solid #6b4518;margin-bottom:2px}
+#repick .rpt .f img{width:100%;height:100%;object-fit:cover;display:block}
+#repick .rpt b{font:800 15px/1.15 var(--text)}
+#repick .rpt em{font:800 12.5px/1.2 var(--text);font-style:normal;text-transform:uppercase;letter-spacing:.4px;color:#6d5a3a}
+#repick .rpt em.fr2{color:#1f6b3a}
+#repick .rpt .rh{font:600 12.5px/1.25 var(--text)}
+#repick .rpt.on{border-color:#b8791a;background:linear-gradient(#fff3c9,#f7d98a);box-shadow:0 2px 0 #8d5d14}
+#repick .rpt.dim{opacity:.55}
+#repick .rpt .ck{position:absolute;right:6px;top:6px;width:20px;height:20px;border-radius:50%;background:#2f7d46;box-shadow:0 0 0 2px #fff8dc}
+#repick .rpt .ck:after{content:"";position:absolute;left:6px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+#repick .cont{margin-top:12px;min-height:46px;width:100%;border-radius:23px;background:var(--ink);color:var(--paper);font:800 17px/1 var(--text)}
+#repick .cont[disabled]{opacity:.5}
+#bar.rib .pnl .more{z-index:7}
