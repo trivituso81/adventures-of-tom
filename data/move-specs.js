@@ -77,7 +77,7 @@ const MOVE_SPECS={
  "body:rose:dodge":{"body":{"clip":"rose_dodge","cut":{"n":58,"lo":17,"hi":57,"parts":[{"from":0,"to":57,"speed":1,"hold":0,"name":"","del":false}]}}},
  "body:rose:give":{"body":{"clip":"rose_give","cut":{"n":52,"lo":17,"hi":51,"parts":[{"from":0,"to":51,"speed":1,"hold":0,"name":"","del":false}]}}},
  "body:rose:guard":{"body":{"clip":"rose_guard","cut":{"n":65,"lo":11,"hi":64,"parts":[{"from":0,"to":64,"speed":1,"hold":0,"name":"","del":false}]}}},
- "body:rose:hit":{"body":{"clip":"rose_hit","cut":{"n":55,"lo":10,"hi":54,"parts":[{"from":0,"to":54,"speed":1,"hold":0,"name":"","del":false}]}}},
+ "body:rose:hit":{"body":{"clip":"rose_hit","cut":{"n":55,"lo":10,"hi":54,"parts":[{"from":0,"to":54,"speed":1.5,"hold":0,"name":"","del":false}]}}},
  "body:rose:idle":{"body":{"clip":"rose_idle"}},
  "body:rose:ko":{"body":{"clip":"rose_ko","cut":{"n":75,"lo":11,"hi":74,"parts":[{"from":0,"to":74,"speed":1,"hold":0,"name":"","del":false}]}}},
  "body:rose:run":{"body":{"clip":"rose_run","cut":{"n":75,"lo":18,"hi":37,"parts":[{"from":0,"to":74,"speed":1,"hold":0,"name":"","del":false}]}}},

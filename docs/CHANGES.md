@@ -1,3 +1,7 @@
+## movespec-46707989901 (2026-12-01): 1 animation finished in the Move Workbench is now in the game
+
+Card c-movebench-6. Put in the game by the move-apply Action from what Tom tapped Finished on in the Battle Guide: `body:rose:hit`. Not seen on the phone yet.
+
 ## fix-b3storyv-play (2026-12-01): the ability list in the battle screen mock is 25% wider, right edge unchanged
 
 Card c-fix-b3storyv-play (Tom's report on t-b3storyv-play): "While staying aligned to the right in the same way the frame should be increased by 25%". Read as the list frame's width, beside one monster only (400 px instead of 320 at the design size); its right edge stays 24 px left of whoever's turn it is, so the list grows to the left and now lies over the right side of the monster. Beside several monsters the width is unchanged (the pills' lane has no room). Mock only (`battle-story.html`); no game file changed. Kept: everything else. Changed: `geo()` width, the narrow-list thresholds (300 to 375). `tools/b3story_test.py`: the fine rows move their left edges by the growth, and the "covers a monster's face" check allows 40 px. `python3 tools/b3story_test.py --quick`: ALL PASS. Full game test skipped (Battle Guide rule: mock page only).
