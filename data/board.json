@@ -13378,7 +13378,7 @@
   {
    "id": "c-wanstop-rose-dtm-bite-r1",
    "lane": "claude",
-   "col": "prog",
+   "col": "up",
    "theme": "Battle Animations",
    "tag": "wanstop-rose-dtm-bite-r1",
    "title": "Fix the stopped video rose-dtm-bite",
@@ -13388,9 +13388,9 @@
    "auto": true,
    "wan_card": "t-movefile1-make",
    "created": "2026-12-01",
-   "changed": "2026-11-30",
+   "changed": "2026-12-01",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukDiz4g91P8jyUNuTzp",
+    "url": "",
     "opening": "added by the wan-gen job"
    },
    "history": [
@@ -13405,6 +13405,10 @@
     {
      "d": "2026-11-30",
      "t": "Tom (23:58): \"Pause all automatic retries ... Do not fix anything. Report only.\" The wan-gen workflow is disabled so no paid try can start; this session must not start a try. Tom decides after he has looked at the frames."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
     }
    ],
    "prompt": {
@@ -13415,8 +13419,7 @@
     "model": "Claude Sonnet 5.5 (wanauto1: the automatic route; one change from measured evidence)",
     "effort": "medium (one video; the checks say what failed)",
     "text": "Read CLAUDE.md (section wanauto1) and claude/handoff-rules.md, then card c-wanstop-rose-dtm-bite-r1 in data/board.json, claude/video-battle-plan.md sections 4.4, 4.12 and 4.14 and the job rose-dtm-bite (rev 1) in tools/art-library/wangen-jobs.json. The wan-gen Action stopped this video after its own checks, a re-roll included: failed twice: p1. Evidence: p1: Reading the pictures in order, does the video show the main action of this description well enough to be used as this battle move in a game? (Ice cream stays visible; no bite, shiver, or return to. This animation has used 2 of its 4 tries ($0.60 of $3.20). Its files are on branch wangen: rose-dtm-bite-r1-result.json (every check with numbers and the look-check answers) and the videos rose-dtm-bite-r1.mp4, rose-dtm-bite-a2-r1.mp4. First look at the pictures yourself (ffmpeg contact sheet of each video) and say in one line what really happens. Then change ONE thing in the job by that cause (the prompt sentence that causes it, the pad, or the start picture), keeping everything else (CLAUDE.md, Fix a miss with the smallest change), raise rev by one and say in `why` what was kept and what changed. But first: if a video does the move's main action and reads as the move (Tom 2026-11-21: it does not have to be perfect in every single way, it has to complete the overall purpose and theme), accept it instead of trying again: bake and wire it with tools/art-library/wanbake.py (bake() and wire() with the job's own settings), add its job to the open Tom watch card (field wanwatch) or make one, write the CHANGES heading and push, and start no new try. Only the measured faults that break the game picture (cut off at the edge, background not flat, feet sliding, a different person) always need a new try. Never make a painted pose and never run wangen.py yourself. Start the next try in the same push: set `wgen` on card t-movefile1-make to {\"want\": true, \"at\": now, \"n\": 1, \"est\": 0.30, \"auto\": true}, keep the job in its `wan.jobs`, write the CHANGES heading `## wanstop-rose-dtm-bite-r1` and run bump_tags, and make the LAST commit of the push have exactly the subject `board: wan generate t-movefile1-make` (that starts the wan-gen Action). Your first push is the commit board: start c-wanstop-rose-dtm-bite-r1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "started_at": "2026-12-01T07:59:00+00:00"
+   }
   },
   {
    "id": "c-wanstop-rose-dtm-fling-r1",
@@ -13707,6 +13710,20 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGgDhhHTfXpR58dLnc",
+   "title": "Assembled moves: prove Just One Lick and Don't Tell Mom",
+   "first": "2026-11-30T21:45:48-08:00",
+   "last": "2026-12-01T00:54:19-08:00",
+   "tags": [
+    "movefile1",
+    "ownclips1"
+   ],
+   "cards": [
+    "c-movefile1",
+    "c-ownclips1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukE3UK6Qe2XMrJx3EhH",
    "title": "Grace's ten unwritten moves: real video prompts",
    "first": "2026-12-01T00:48:37Z",
@@ -13714,18 +13731,6 @@
    "tags": [],
    "cards": [
     "c-gracestage"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGgDhhHTfXpR58dLnc",
-   "title": "Assembled moves: prove Just One Lick and Don't Tell Mom",
-   "first": "2026-11-30T21:45:48-08:00",
-   "last": "2026-12-01T00:00:13-08:00",
-   "tags": [
-    "movefile1"
-   ],
-   "cards": [
-    "c-movefile1"
    ]
   },
   {
@@ -21623,8 +21628,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "5b34650336784d910d92215d6d17eaac46022370",
- "synced_at": "2026-12-01T08:12:35+00:00",
+ "synced": "4b5f26b29e3096a21c07995b993386187d8174c4",
+ "synced_at": "2026-12-01T08:55:22+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
