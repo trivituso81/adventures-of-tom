@@ -1,3 +1,10 @@
+## 2026-12-01 (3): Art Library bake, prop-gate-jpark-barn-open (`artbake1696`, made by the art-bake Action)
+
+- Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
+- prop-gate-jpark-barn-open: background keyed from the corner colour rgb(112, 98, 93)
+- prop-gate-jpark-barn-open: `bake_gate_art.py jpark-barn open` ran from art/raw/props/prop-gate-jpark-barn-open-v2.png
+- Not seen on the phone yet. If something is stale, press RELOAD on the title screen first.
+
 ## 2026-12-01 (2): Art Library bake, prop-gate-jpark-barn-open (`artbake1693`, made by the art-bake Action)
 
 - Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
