@@ -1,3 +1,25 @@
+## b3storyt2 (2026-11-30): battle screen mock, pass 1 fixes from Tom's review
+
+Tom (11-30 17:18): "PASS 1 UI/UX REVIEW - NEEDS FIXES (battle-story.html?v=b3storyt)". Mock only (`battle-story.html`, built from `claude/battleux-mock2/src/`). No game file changed.
+
+| Review point | Cause | Fix |
+|---|---|---|
+| The page shows only the 6 screen buttons and the States list; no formations or previews | The Test bar lives inside the mock's own screen and is hidden in the clean view the big-screen page uses | The big-screen page has its own Formation (4) and Callout previews (5) buttons above States, for the Duo unfolded and the Desktop |
+| The side column disappears on the Desktop tab | The 1440 px frame pushed the column off the screen | The frame's column may shrink; the side column stays |
+| Monster E has no pill in "Aimed at every monster" | Log Lump (4 Composure pips) owns the full plate, and the plate was hidden while every monster was aimed at | The pinned plate stays in that state |
+| A dashed ring above COMBO, away from its monster | An old style clash: the ring's class "dash" was also the turn bar arrow's class, which pushed each ring down by the rings before it | The ring's class is "rdash"; every ring is at its monster's feet |
+| D's pill overlaps A's; B's pill grazes its feet | Every aimed pill grew to show its name | A pill shows the name only when it alone is aimed at; pills sit 10 px under the feet |
+| 7 Composure pips on The Big One | Not reproduced: the data and the screen have 6 in every state | A test now counts them in every state |
+| No Round divider in the turn bar | b3storyt removed the red pennant on wide screens | The divider is back as warm parchment with a brass edge. As before it shows when the highlighted move lands in the next round. A new round is still announced by the stage ribbon |
+| No gag bubbles or stage banners | They were behind the Test bar he could not reach | Reachable from the big-screen page now |
+| A gold triangle overlaps the x of "Weak! 1.5x" on the Double Team row | It is the notched end of the row's gold band, not the shoulder pointer | A highlighted row whose note is folded under it keeps 17 px clear of the band's end |
+| The note lies across Grace, Tom and Rose | The note sat at its row's height, where the family stands | The note is lifted clear of every head under it (8 px above), the gold band ends at the note's side, and a gold strip ties the row to the note. The 11-29 comp's own row is unchanged |
+| A frame without the list on "Rose's turn" | The big-screen page loaded the frame again for every state, and the list faded in | A state is switched inside the frame, and the list shows at once |
+
+Not added: a 1114 x 705 screen size. The Duo unfolded is 951 x 648 in this project's measurements.
+
+`tools/b3story_test.py` passes in full, with a new check for each row above.
+
 ## tomguardloop1 (2026-11-30): Tom's guard keeps his arms up for the whole hold; they come down only when the guard ends
 
 Tom (17:17): "he's starting to put his hands down at the end of the animation. he should only put his hands down once the animation ends."

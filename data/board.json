@@ -12518,7 +12518,7 @@
    "col": "up",
    "theme": "Battle System",
    "title": "Battle screen mock pass 1: look at formations and callouts",
-   "next": "On the Duo held sideways open https://trivituso81.github.io/adventures-of-tom/battle-story.html?v=b3storyt and tap Test in the bottom right corner. Try the four formations and the five callout previews. Look at: where the monsters stand, the pinned boss plate, the foot pills, and how the numbers, stamps, pills and ribbons read and time. All good unblocks the card Battle screen mock pass 2: ranks, three members, KO, Casual.",
+   "next": "On the desktop or the Duo held sideways open https://trivituso81.github.io/adventures-of-tom/battle-story.html?v=b3storyt2. On the big page use the Formation and Callout previews buttons at the right; on the Duo tap Test in the bottom right corner. Look at: where the monsters stand, the pinned boss plate, the foot pills, how the numbers, stamps, pills and ribbons read and time, and the note lifted above the family. All good unblocks the card Battle screen mock pass 2: ranks, three members, KO, Casual.",
    "blocks": [
     "c-b3story-u"
    ],
@@ -12528,6 +12528,10 @@
     {
      "d": "2026-11-30",
      "t": "Added by b3storyt (card c-b3story-t). Tom, 11-30 16:08: \"Deploy battle-story.html?v=b3storyt, verify on Duo unfolded landscape and desktop landscape with screenshots, and share the link + summary.\""
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Tom reviewed pass 1 in the conversation (11-30 17:18, \"PASS 1 UI/UX REVIEW - NEEDS FIXES\"); build b3storyt2 (card c-b3story-t2) holds the fixes. Look again."
     }
    ]
   },
@@ -12868,7 +12872,7 @@
    "col": "prog",
    "theme": "Battle System",
    "title": "Battle screen mock pass 1: fixes from your review",
-   "next": "In progress: your pass 1 review: the Test controls on the big-screen page, pills in the five-monster states, the Round divider, the pointer on a Combo row, the note covering the family, and the flicker on a state switch.",
+   "next": "Done: the big-screen page has the Formation and Callout preview buttons (also on the Desktop tab), every monster keeps a pill or the plate, rings sit at the feet, the Round divider is back in parchment, the note is lifted clear of the family, and states switch without a blank frame. Your look is the card Battle screen mock pass 1: look at formations and callouts.",
    "created": "2026-11-30",
    "changed": "2026-11-30",
    "chat": {
@@ -12894,7 +12898,7 @@
      "t": "Started: the conversation claimed this card."
     }
    ],
-   "after": "nothing for Tom: end"
+   "after": "t-b3storyt-play"
   },
   {
    "id": "b-movespec-46551729507",

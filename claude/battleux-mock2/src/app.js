@@ -281,7 +281,7 @@ function renderUnits(g){
   const am=aimedMems(),af=aimedFoes(),s=S.hi?sk(S.hi):null,many=liveFoes().length>1;
   for(const f of S.foes){if(f.out)continue;const p=op[f.key];
     h+=`<div class="u foe" data-foe="${f.key}" style="left:${p.x-sc.x}px;top:${p.y-sc.y}px;width:${p.w}px;height:${p.h}px;z-index:${Math.round(p.feet)}"><img src="battle-story/${f.id}.webp" alt="${esc(B3_FOES[f.id].name)}"></div>`;
-    if(af.includes(f)&&many){const rw=Math.min(p.w*.8,p.slot*.9);h+=`<div class="ring${af.length>1?' dash':''}" style="left:${p.cx-rw/2-sc.x}px;top:${p.feet-11-sc.y}px;width:${rw}px;height:22px;z-index:${Math.round(p.feet)-1}"></div>`;
+    if(af.includes(f)&&many){const rw=Math.min(p.w*.8,p.slot*.9);h+=`<div class="ring${af.length>1?' rdash':''}" style="left:${p.cx-rw/2-sc.x}px;top:${p.feet-11-sc.y}px;width:${rw}px;height:22px;z-index:${Math.round(p.feet)-1}"></div>`;
       if(af.length===1)h+=`<div class="arrow" style="left:${p.cx-sc.x}px;top:${p.y-28-sc.y}px;z-index:900"></div>`;}
     const ht=S.hits.find(x=>x.key===f.key);   // Tom 11-30: the burst and the starburst are what a hit did, so they show when it lands, never while a move is chosen
     if(ht){{const big=onBody(g,p),kk=big?1:Math.max(.5,Math.min(1,p.w/230)),c=ht,b=big&&BURST_AT[f.id]||[.8,.05],ca=big&&CHIPS_AT[f.id]||[.62,.62],tags=big?ht.tags:ht.tags.slice(0,1);
@@ -317,7 +317,6 @@ function renderTurns(g){
     if(rib&&!out.some(x=>x.r))out.push(rib);out.push(toks[gi]);toks=out;}
   else{let n=0,cut=toks.length;for(let j=0;j<toks.length;j++){if(toks[j].t)n++;if(n===max){cut=j+1;break;}}
     if(gi>=cut)toks=toks.slice(0,cut-1).concat([toks[gi]]);else if(gi>ri)toks=toks.slice(0,gi+1);else toks=toks.slice(0,cut);}   // the bar ends at the landing face when it lies past the ribbon
-  if(g.mode==='wide')toks=toks.filter(x=>!x.r);   // b3storyt: on wide screens a new round is announced by the stage ribbon, not by a red pennant in the turn bar
   while(toks.length&&toks[toks.length-1].r)toks.pop();
   let h=FR('f-scroll');
   toks.forEach((x,i)=>{if(x.r){h+=`<span class="rnd">Round<b>${x.r}</b></span>`;return;}
@@ -346,27 +345,26 @@ function renderStrips(g){
     const pe=g.short||S.foes.length>=4?'':`<div class="ln">${(F.peeves||[]).map(flChip).join('')}</div>`;
     h+=`<div class="ms pn${tgt?' tgt':''}" data-foe="${f.key}" style="left:${Math.max(g.x0,p.cx-w/2)}px;top:${p.ground+3}px;width:${w}px"><div class="nm"><span class="lt">${f.key}</span><span class="nt">${esc(F.name)}</span></div>${hpLine}${pe}${f.st.length&&S.det&&!g.short?`<div class="ln">${f.st.map(stChip).join('')}</div>`:''}</div>`;}
   if(g.mode==='wide'&&S.foes.length>1&&S.phase!=='end'){h='';const boss=bossOf(),lim=sxL(g,FORM.right);
-    for(const f of S.foes){if(f.out||f===boss)continue;const p=op[f.key],F=B3_FOES[f.id],tgt=af.includes(f)||(S.look&&S.look.f===f.key);
+    for(const f of S.foes){if(f.out||f===boss)continue;const p=op[f.key],F=B3_FOES[f.id],tgt=af.includes(f)||(S.look&&S.look.f===f.key),named=(af.length===1&&af[0]===f)||(S.look&&S.look.f===f.key);
       const pv=(F.peeves||[]).slice(0,f.row==='back'?1:2).map(x=>`<i class="pvi">${flIcon(x)}</i>`).join('');
-      const w=tgt?null:(p.back?90:78),x=tgt?null:Math.max(g.x0+4,Math.min(lim-(w||0),p.cx-(w||0)/2));
-      h+=`<div class="fp${tgt?' tgt':''}${p.back?' bk':''}${f.wind?' chg':''}" data-foe="${f.key}" data-cx="${p.cx}" style="${tgt?`left:${p.cx}px;transform:translateX(-50%)`:`left:${x}px;width:${w}px`};top:${p.feet+8}px">`
+      const w=named?null:(p.back?90:78),x=named?null:Math.max(g.x0+4,Math.min(lim-(w||0),p.cx-(w||0)/2));
+      h+=`<div class="fp${tgt?' tgt':''}${named?' nmd':''}${p.back?' bk':''}${f.wind?' chg':''}" data-foe="${f.key}" data-cx="${p.cx}" style="${named?`left:${p.cx}px;transform:translateX(-50%)`:`left:${x}px;width:${w}px`};top:${p.feet+10}px">`
         +(f.wind?`<span class="pen">!! CHARGING: <b>${esc(f.wind.name)}</b></span>`:'')
-        +`<span class="lt">${f.key}</span>${p.back?'<b class="bkt">Back</b>':''}${tgt?`<span class="fn">${esc(F.name)}</span>`:''}${hpBar(f)}${pv}</div>`;}
+        +`<span class="lt">${f.key}</span>${p.back?'<b class="bkt">Back</b>':''}${named?`<span class="fn">${esc(F.name)}</span>`:''}${hpBar(f)}${pv}</div>`;}
     box.innerHTML=h;
     // an aimed pill is wider (it shows the name): keep it inside the stage
-    for(const e of box.querySelectorAll('.fp.tgt')){const hw=e.offsetWidth/2,cx=+e.dataset.cx;e.style.left=Math.max(g.x0+4+hw,Math.min(lim-hw,cx))+'px';}
+    for(const e of box.querySelectorAll('.fp.nmd')){const hw=e.offsetWidth/2,cx=+e.dataset.cx;e.style.left=Math.max(g.x0+4+hw,Math.min(lim-hw,cx))+'px';}
     return;}
   box.innerHTML=h;
 }
 function renderPlate(g){
   const el=$('plate');if(S.phase==='end'){el.style.display='none';return;}el.style.display='';
   const s=S.hi&&S.phase==='turn'?sk(S.hi):null,k=s?aimKind(s):null,af=aimedFoes();let h=FR('f-plate');
-  if(s&&(k==='all'||k==='random')&&af.length>1){
+  if(s&&(k==='all'||k==='random')&&af.length>1&&g.mode!=='wide'){   /* wide screens: the pinned plate and the pills stay as they are (b3storyt2) */
     const cs=af.map(f=>fcFoe(s,f)),ds=cs.map(c=>c.dmg),lo=Math.min(...ds),hi=Math.max(...ds),np=cs.filter(c=>c.peeve).length;
     h+=`<div class="top wide2"><span>${k==='all'?'Every monster':'Random monsters'}</span></div><div class="rw">${k==='random'?esc(s.hits+' hops, each on a random monster'):g.up?'Each monster shows its own damage.':'Each small plate shows its own damage.'}</div>`
      +`<div class="rw">${np?`<span class="sc gold">Pet Peeve on ${np} of ${af.length}</span>`:''}</div>`
      +`<div class="fc">${ringHtml(lo===hi?lo:lo+'–'+hi,'each',lo===hi?'':' rng')}</div>`;
-    if(g.mode==='wide'){el.style.display='none';return;}
     el.className='pl';delete el.dataset.foe;el.innerHTML=h;placePlate(el,g);return;}
   const pin=g.mode==='wide'&&S.foes.length>1;   // b3storyt: with several monsters only a boss has a full plate, pinned in the upper-left lane
   const f=pin?bossOf():plateFoe();if(!f){el.style.display='none';return;}const F=B3_FOES[f.id],p=foePos(g)[f.key];
@@ -516,11 +514,19 @@ function showBar(slide){
   const pn=bar.querySelector('.pnl');
   if(g.act&&pn){const bk=document.createElement('i');bk.className='beak';const y=g.act.y-r.top-pn.offsetTop;bk.style.top=Math.max(16,Math.min(pn.offsetHeight-30,y))+'px';pn.appendChild(bk);
     const hr=bar.querySelector('.row.hi'),br=bk.getBoundingClientRect(),rr=hr&&hr.getBoundingClientRect();if(rr&&br.bottom>rr.top&&br.top<rr.bottom)bk.classList.add('hid');}   /* the gold band of the highlighted row takes the pointer's place when they meet */
+  bar.classList.remove('lift');const nt=bar.querySelector('.row.hi>.dsc.side');
+  if(nt&&g.mode==='wide'){const z=g.z||1,nr=nt.getBoundingClientRect(),row=nt.parentElement,rr=row.getBoundingClientRect();let top=1e9;
+    for(const id of S.party){const e=document.getElementById('fig-'+id);if(!e)continue;const q=e.getBoundingClientRect();if(q.right>nr.left+6&&q.left<nr.right-6)top=Math.min(top,q.top);}
+    const lim=$('app').getBoundingClientRect().top+(g.tools.y+34)*z,sh=Math.min((nr.bottom-(top-8*z))/z,(nr.top-lim)/z);
+    if(sh>14){   /* the 11-29 comp's own row lets the note's foot touch the hair by a few px; that stays */
+      nt.style.translate=`0 calc(-50% - 4px - ${sh}px)`;bar.classList.add('lift');
+      const nb=(nr.bottom-rr.top)/z-sh,h=row.offsetHeight-nb+8;   /* from just inside the note's foot down to the foot of the row's band */
+      if(h>10){const c=document.createElement('i');c.className='brg';c.style.top=(nb-8)+'px';c.style.height=h+'px';row.appendChild(c);}}}
   /* a turn change slides the list from where it stood to the new member (180 ms) */
   const ox=parseFloat(bar.dataset.x),nx=r.x;bar.dataset.x=nx;
   bar.style.visibility='';bar.style.display='';
   if(slide==='slide'&&ox&&Math.abs(ox-nx)>1){bar.style.transition='none';bar.style.left=ox+'px';void bar.offsetWidth;bar.style.transition='left .18s ease-out';bar.style.left=nx+'px';}else bar.style.transition='none';
-  bar.classList.add('show');if(S.side)bar.classList.add('side');if(slide===null&&wasShown)bar.style.animation='none';else bar.style.animation='';
+  bar.classList.add('show');if(S.side)bar.classList.add('side');if(slide==='none'||(slide===null&&wasShown))bar.style.animation='none';else bar.style.animation='';   /* a state switch shows the list at once: no fade-in frame without it */
 }
 
 // ---------------------------------------------------------------- playing a turn

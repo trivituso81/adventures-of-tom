@@ -384,7 +384,7 @@ How to read: positions are left, top, right, bottom in screen px at 951 wide. Th
 | F21 | First Vibe 1 row (NeeDoh Stretch Pass) | 423,248,637,283 | 423,183,637,218 | 408,266,668,312 | 423,179,637,223 | 94 → 5 | position and size; change of text | all | done. Price as Pep coins; no kind line. |
 | F22 | Turn bar: the scroll | 12,15,458,78 | 12,15,458,78 | 12,13,525,77 | 12,15,458,78 | 67 → 0 | size | all | done. Shorter: four faces before the ribbon. |
 | F23 | Basic row | 423,198,637,234 | 423,133,637,169 | 395,171,681,235 | 423,125,637,169 | 66 → 8 | position and size; change of text | all | done. A plain row in the frame, price "↑ Pep" in green. |
-| F24 | Turn bar: Round ribbon | 229,20,268,76 | 229,20,268,76 | 281,17,331,81 | 230,20,269,76 | 63 → 1 | position and size | all | retired 11-30 (b3storyt): a new round is a stage ribbon under the turn bar |
+| F24 | Turn bar: Round ribbon | 229,20,268,76 | 229,20,268,76 | 281,17,331,81 | 230,20,269,76 | 63 → 1 | position and size | all | done; warm parchment on wide screens since b3storyt2 |
 | F25 | Turn bar: landing face | 377,17,437,77 | 377,17,437,77 | 439,15,499,75 | 377,17,437,77 | 62 → 0 | position | all | done |
 | F26 | Name over the list | 380,145,483,173 | 380,80,483,108 | 404,130,509,164 | 380,76,485,110 | 56 → 4 | position | all | done. The letters; the element is 34 px tall around them. |
 | F27 | Composure coins | 127,561,222,574 | 127,496,222,509 | 180,515,276,529 | 127,499,223,512 | 54 → 3 | position | all | done |
@@ -655,4 +655,12 @@ A small "Test" pill in the bottom right corner on wide screens (not in the clean
 - The Tombo plaque in the sampler says "Family Ruckus!" (the mock has no Tombo data).
 - The pill sits 8 px under the feet. The mock draws no shadow ellipse under a monster, so "6 px under the shadow" has nothing to measure from.
 - The 56 status words are not each previewed. Their look follows from their kind (H2, look C); the previews show a Prime and a debuff.
+
+### H6. Pass 1 fixes (b3storyt2, Tom's review of 11-30 17:18)
+
+- The big-screen page (the viewer) carries the Formation and Callout preview buttons; states switch inside the frame.
+- With every monster aimed at, the pinned plate stays and pills stay compact. A pill shows its monster's name only when it alone is aimed at.
+- The note beside the list is lifted clear of the family (`lift`, the gold strip `.brg`); a lift of 14 px or less is left alone so the 11-29 comp's row stays as painted.
+- The Round divider is back in the turn bar on wide screens, in warm parchment (F24 is measured again).
+- The aim ring's class is `rdash`. The class `dash` belongs to the turn bar's arrow.
 

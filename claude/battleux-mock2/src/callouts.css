@@ -6,7 +6,7 @@
 .fp .pvi{flex:none;width:12px;height:12px;display:inline-flex}.fp .pvi svg{width:12px;height:12px}
 .fp .bkt{flex:none;padding:0 3px;border-radius:3px 3px 6px 6px;background:linear-gradient(#7a5226,#4a2d14);color:#f3d88a;border:1px solid #c79a3a;font:800 12.5px/13px var(--text);letter-spacing:-.2px;text-transform:uppercase;transform:scaleX(.82);margin:0 -3px}
 .fp .fn{flex:none;font:800 12.5px/16px var(--text);color:#2b1a10;letter-spacing:-.2px}
-.fp.tgt{border-color:#b8860b;box-shadow:0 0 0 1.5px #ffd65a,0 0 8px 2px rgba(255,214,90,.7);z-index:5;height:20px}.fp.tgt .hp{min-width:44px}
+.fp.tgt{border-color:#b8860b;box-shadow:0 0 0 1.5px #ffd65a,0 0 8px 2px rgba(255,214,90,.7);z-index:5}.fp.nmd{height:20px}.fp.nmd .hp{min-width:44px}
 /* the wind-up: a pennant docked to the monster's own plate or pill until it fires or is interrupted */
 .fp .pen,.pl .pen{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:3px;padding:1px 8px;border-radius:4px;background:linear-gradient(#ffcf5a,#f09a1c);border:1.5px solid #6a3f0c;color:#3b1d06;font:800 12.5px/16px var(--text);white-space:nowrap;animation:penpulse .7s ease-in-out infinite alternate;box-shadow:0 1px 3px rgba(30,15,5,.5)}
 .pl .pen{left:auto;right:8px;bottom:auto;top:-11px;transform:none;margin:0}
@@ -95,3 +95,10 @@
 #devp .sg button{min-height:40px;padding:0 9px;border:1.5px solid #5b3a8c;border-radius:8px;background:#fff;font:600 12.5px/1.15 var(--text);text-align:left}
 #devp .sg button.on{background:#5b3a8c;color:#fff}
 .mi{position:absolute}.mi .pen{position:absolute;left:0;top:-24px;padding:1px 8px;border-radius:4px;background:linear-gradient(#ffcf5a,#f09a1c);border:1.5px solid #6a3f0c;color:#3b1d06;font:800 12.5px/16px var(--text);white-space:nowrap;animation:penpulse .7s ease-in-out infinite alternate;box-shadow:0 1px 3px rgba(30,15,5,.5)}
+/* b3storyt2: the note is lifted clear of the family; the gold band then ends at the note's side and a gold strip runs up to the note */
+#bar.side.lift .row.hi>.fr{inset:0 -40px 0 -4px}
+.row .brg{position:absolute;left:calc(100% + 15px);width:17px;z-index:1;background:linear-gradient(90deg,#b9791a,#f6cf5a 30%,#ffe89a 50%,#f0b62e 72%,#a86a12);border-left:1.5px solid #6a3f0c;border-right:1.5px solid #6a3f0c;box-shadow:0 1px 3px rgba(30,15,5,.4);pointer-events:none}
+/* a highlighted row whose note is folded under it: its words keep clear of the band's notched end */
+#bar:not(.side) .row.hi{padding-right:17px}
+/* the Round divider in the turn bar, wide screens: warm parchment with brass edges (the red pennant is gone) */
+#app.wide .rnd{background:linear-gradient(#f8efd6,#e4d2a4);border:1.5px solid #b98a2e;border-top-width:3px;border-radius:2px;color:#4a2d14;height:50px;padding-top:6px;box-sizing:border-box;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}

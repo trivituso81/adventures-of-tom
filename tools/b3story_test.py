@@ -124,8 +124,7 @@ ROWS = {'F1': '#combo .cmd', 'F2': '#bar .nplq', 'F4': '#bar .vb.v2', 'F5': '#ba
         'F12': '#combo .c2 .cv', 'F13': '#combo .c1 .cv', 'F14': '#bar .dsc.open', 'F15': '#bar .bdg',
         'F16': '#bar .row.hi>.fr', 'F17': '.fcx .burst', 'F18': '#bar .pnl', 'F19': '#bar .vb.v1',
         'F20': '#plate .pv', 'F21': '#bar .sv1 .row', 'F22': '#turns', 'F23': '#bar .row.basic',
-        'F25': '#turns .tf.ghost',   # F24 (the red Round pennant in the turn bar) is retired: Tom 11-30 16:08, a new round is a stage ribbon
-        'F26': '#bar .ttl', 'F27': '#plate .pips',
+        'F24': '#turns .rnd', 'F25': '#turns .tf.ghost', 'F26': '#bar .ttl', 'F27': '#plate .pips',
         'F28': '.fcx .cp', 'F29': '.u.foe', 'F30': '.pc .pf', 'F31': '.pc:nth-child(1)',
         'F32': '.pc:nth-child(2)', 'F33': '.pc:nth-child(4)', 'F34': '.pc:nth-child(3)', 'F35': '#plate .mhp .hp',
         'F36': '#fig-grace', 'F37': '#fig-rose', 'F38': '#fig-deedee', 'F39': '#fig-tom',
@@ -177,7 +176,9 @@ PASS1_JS = """()=>{const R=e=>{const r=e.getBoundingClientRect();return {l:r.lef
  const tb=R(document.querySelector('#turns')),bar=document.querySelector('#bar .pnl'),br=bar?R(bar):null,cb=R(document.querySelector('#combo'));
  return {on,n:sp.length,pills:pills.length,plate,turns:tb,off:pl.filter(p=>p.l<0||p.r>innerWidth||p.b>cb.t+1||(br&&p.r>br.l-40&&p!==plate)).map(p=>p.k),
   backTags:document.querySelectorAll('#strips .fp.bk .bkt').length,backPills:document.querySelectorAll('#strips .fp.bk').length,old:document.querySelectorAll('#strips .ms').length,
-  pennant:document.querySelectorAll('#turns .rb,#turns .rib,#turns .rnd').length}}"""
+  pillHits:pills.filter((a,i)=>pills.some((b,j)=>j>i&&a.l<b.r-1&&a.r>b.l+1&&a.t<b.b-1&&a.b>b.t+1)).map(p=>p.k),
+  bare:sp.filter(s=>!pills.some(p=>p.k===s.k)&&!(P&&plate&&P.dataset.foe===s.k)).map(s=>s.k),
+  rings:[...document.querySelectorAll('#units .ring:not(.ally)')].map(e=>{const r=e.getBoundingClientRect();return sp.some(s=>Math.abs((r.top+r.bottom)/2-s.b)<16&&Math.abs((r.left+r.right)/2-(s.l+s.r)/2)<16)}).filter(x=>!x).length}}"""
 CO_JS = """()=>{const out=[];for(const e of document.querySelectorAll('#co .co:not(.out):not(.flash):not(.spark)')){const r=e.getBoundingClientRect();out.push({c:e.className.replace('co ','').split(' ')[0],t:e.textContent.trim(),l:r.left,tp:r.top,r:r.right,b:r.bottom});}
  const tb=document.querySelector('#turns').getBoundingClientRect(),P=document.querySelector('#plate'),pr=P&&P.offsetHeight&&getComputedStyle(P).display!=='none'?P.getBoundingClientRect():null;
  const hit=(a,b)=>b&&a.l<b.right-1&&a.r>b.left+1&&a.tp<b.bottom-1&&a.b>b.top+1;
@@ -192,7 +193,30 @@ def pass1_check(pg, tag):
             ok(g['pills'] == n - (1 if boss else 0), f'{t}: a foot pill for every monster without a full plate ({g["pills"]})')
             ok(g['backTags'] == g['backPills'] and (g['backPills'] > 0), f'{t}: every Back row pill carries the BACK tag ({g["backTags"]} of {g["backPills"]})')
             ok((g['plate'] is not None) == boss and (not boss or (g['plate']['t'] >= g['turns']['b'] and g['plate']['l'] < 40)), f'{t}: the full plate is pinned in the upper-left lane under the turn bar ({g["plate"]})')
-        ok(g['pennant'] == 0, f'{t}: no red Round pennant in the turn bar')
+    # b3storyt2 (Tom's review, 11-30 17:18): aimed at every monster, every monster keeps a pill or the plate, pills do not touch each other, rings sit at the feet
+    open_state(pg, 'aim_all'); g = pg.evaluate(PASS1_JS)
+    ok(not g['bare'] and not g['pillHits'] and not g['on'] and g['rings'] == 0, f'{tag} aimed at every monster: a pill or the plate for each ({g["bare"]}), no pill on another ({g["pillHits"]}) or on a monster ({g["on"]}), every ring at its monster\'s feet ({g["rings"]} off)')
+    # The Big One has 6 Composure pips in every state
+    bad = []
+    for st in pg.evaluate("window.__STORY.STATES.map(s=>s.id)"):
+        open_state(pg, st); n = pg.evaluate("(()=>{const f=window.__STORY.S.foes.find(f=>f.id==='bigone');return f?[f.maxPips,document.querySelectorAll('#plate[data-foe=\"'+f.key+'\"] .pip').length]:null})()")
+        if n and (n[0] != 6 or n[1] not in (0, 6)): bad.append((st, n))
+    ok(not bad, f'{tag}: The Big One has 6 Composure pips in every state ({bad})')
+    # the note beside the list never lies on a family member; a Combo row's words keep clear of the band's notched end
+    hits = []
+    for st in ('start', 'tom', 'rose', 'deedee', 'aim_mem'):
+        open_state(pg, st)
+        for i in range(pg.evaluate("document.querySelectorAll('#bar .row').length")):
+            pg.evaluate(f"document.querySelectorAll('#bar .row')[{i}].click()"); pg.wait_for_timeout(60)
+            if pg.evaluate("window.__STORY.S.phase") != 'turn': open_state(pg, st); continue
+            h = pg.evaluate("(()=>{const n=document.querySelector('#bar .row.hi>.dsc.side');if(!n)return [];const a=n.getBoundingClientRect();return [...document.querySelectorAll('#units .u.mem')].filter(e=>{const r=e.getBoundingClientRect(),ix=r.width*.12;return a.left<r.right-ix&&a.right>r.left+ix&&a.top<r.bottom-4&&a.bottom>r.top+8}).map(e=>e.dataset.mem)})()")
+            if h: hits.append((st, i, h))
+    ok(not hits, f'{tag}: the note beside the list never lies on a family member ({hits[:5]})')
+    open_state(pg, 'combo65')
+    ok(pg.evaluate("(()=>{const r=document.querySelector('#bar .row.hi'),w=r&&r.querySelector('.wk'),f=r&&r.querySelector('.fr');if(!w||!f)return true;return w.getBoundingClientRect().right<=f.getBoundingClientRect().right-14})()"), f'{tag}: on a highlighted Combo row the Weak! tag keeps clear of the band\'s notched end')
+    # a state switch shows the list at once
+    pg.evaluate("window.__STORY.setState('rose')")
+    ok(pg.evaluate("getComputedStyle(document.querySelector('#bar')).opacity") == '1', f'{tag}: a state switch shows the list at once (no frame without it)')
     # an aimed pill names its monster
     pg.evaluate("(()=>{window.__STORY.setForm('pack');window.__STORY.pick('crunchy_sugar_cube_pop');window.__STORY.tapFoe('C')})()"); pg.wait_for_timeout(200)
     ok(pg.evaluate("(document.querySelector('#strips .fp.tgt .fn')||{}).textContent") == 'Bog Toad', f'{tag}: the aimed pill shows the monster\'s name')
@@ -331,6 +355,13 @@ def main():
             pg.goto(f'http://localhost:{PORT}/battle-story.html'); pg.wait_for_timeout(1500)
             tabs = pg.evaluate("[...document.querySelectorAll('#tabs button')].map(b=>b.textContent)")
             ok(len(tabs) == 6 and tabs[0].startswith('Duo unfolded'), f'viewer: six screens, the Duo unfolded first ({tabs[:2]})')
+            # b3storyt2: the formation and preview buttons are on this page too, also on the Desktop tab, and the side column stays on the screen
+            for d in (0, 1):
+                pg.click(f'#tabs button[data-d="{d}"]'); pg.wait_for_timeout(1800)
+                v = pg.evaluate("[document.querySelector('#vside').getBoundingClientRect().right<=innerWidth+1,document.querySelectorAll('#forms button').length,document.querySelectorAll('#demos button').length,document.querySelectorAll('#states button').length]")
+                ok(v[0] and v[1] == 4 and v[2] == 5 and v[3] >= 18, f'viewer tab {d}: the side column is on the screen with 4 formations, 5 previews and the states ({v})')
+            pg.click('#forms button[data-f="five"]'); pg.wait_for_timeout(400); pg.click('#demos button[data-m="ban"]'); pg.wait_for_timeout(700)
+            ok(pg.frames[1].evaluate("[window.__STORY.S.foes.length,document.querySelectorAll('#co .rib').length]") == [5, 1], 'viewer: a formation button and a preview button work inside the frame')
             pg.screenshot(path=os.path.join(SHOTS, 'b3story-viewer.png'))
             b.close()
     finally:

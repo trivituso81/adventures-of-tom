@@ -39,6 +39,7 @@
   {"id": "movebench_realfight_test", "cmd": "python3 -I tools/movebench/realfight_test.py", "group": "g1", "minutes": 2, "outdir": true},
   {"id": "movebench_spec_test", "cmd": "python3 -I tools/movebench/spec_test.py", "group": "g1", "minutes": 1},
   {"id": "movebench_fx_test", "cmd": "python3 -I tools/movebench/fx_test.py", "group": "g1", "minutes": 4, "outdir": true},
+  {"id": "movebench_watchfit_test", "cmd": "python3 -I tools/movebench/watchfit_test.py", "group": "g1", "minutes": 3, "outdir": true},
   {"id": "movebench_stage_test", "cmd": "python3 -I tools/movebench/stage_test.py", "group": "g1", "minutes": 8, "outdir": true},
   {"id": "movebench_lasting_test", "cmd": "python3 -I tools/movebench/lasting_test.py", "group": "g1", "minutes": 8, "outdir": true},
   {"id": "movebench_objects_test", "cmd": "python3 -I tools/movebench/objects_test.py", "group": "g1", "minutes": 8, "outdir": true},
