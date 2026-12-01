@@ -13024,7 +13024,7 @@
    "id": "c-labsolo",
    "tag": "labsolo1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Tools",
    "title": "Battle Lab: Solo on the new battle, old fights removed",
    "next": "Shipped in labsolo1: ADMIN > BATTLE LAB > SOLO (or Solo on battle-lab.html) picks a fighter, then a Vibe, and fights The Big One on the new battle with its videos. The old battle 2 Lab fights are gone and the category is now Test fights.",
@@ -13051,10 +13051,15 @@
     {
      "d": "2026-11-30",
      "t": "Shipped labsolo1: Solo on Battle 3 (fighter, then Vibe; both Vibes mastered; full Pep; no HP lost; monster stays up; EXIT back to the Vibe list). Removed the battle 2 Lab (boss fights, Chapter 1 review, clip tests, tryouts) and its code and tests. Renamed New battle system to Test fights. solo_test passed for all ten fighters."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as labsolo1: Battle Lab Solo now plays on the new battle with its videos; the old battle 2 Lab fights are gone"
     }
    ],
    "blocks": [],
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "done": "2026-11-30"
   },
   {
    "id": "t-svc-voice-gen",
@@ -13148,6 +13153,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukDuScDTneLUzDpezAY",
+   "title": "Battle Lab: Solo on the new battle, old fights removed",
+   "first": "2026-11-30T17:32:49-08:00",
+   "last": "2026-11-30T18:36:03-08:00",
+   "tags": [
+    "labsolo1"
+   ],
+   "cards": [
+    "c-labsolo"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukG3UcFeZAKUS6dhFA5",
    "title": "Grace's ten unwritten moves: real video prompts",
    "first": "2026-11-30T16:33:17-08:00",
@@ -13203,16 +13220,6 @@
     "board-editretry"
    ],
    "cards": []
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDuScDTneLUzDpezAY",
-   "title": "Battle Lab: Solo on the new battle, old fights removed",
-   "first": "2026-11-30T17:32:49-08:00",
-   "last": "2026-11-30T17:32:49-08:00",
-   "tags": [],
-   "cards": [
-    "c-labsolo"
-   ]
   },
   {
    "url": "https://claude.ai/code/session_01RXeukEzT29Mecw4P6QUt7u",
@@ -20922,8 +20929,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "525a703f7c529df6c2c408b79597c8c4d8615201",
- "synced_at": "2026-12-01T02:20:36+00:00",
+ "synced": "7fbd0f3e84bc3f03445583ccf34919a9ef3dfdea",
+ "synced_at": "2026-12-01T02:36:51+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
