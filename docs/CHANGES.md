@@ -1,3 +1,13 @@
+## deskedit2 (2026-11-30): the animation studio has five tabs, the preview starts on your first change, and you can mark an animation Final
+
+Card c-deskedit2. Tom (11-30 18:00): "the flow of the animation studio in the battle guide is still totally confusing. tons of empty useless tabs and then. everything shoved into 1 or 2 tabs. its toally unclear what the save as take does vs save draft finished and when does something show up in the preview? i should be able to preview something immediately after editing it so i can tweak and preview tweak and preview." (18:10): "i need a way to flag as final just for my own purposes and then clearly see that final label in the animation list". Battle Guide only (`battle-guide.html`, `data/movebench-words.json`, the new `data/guide-final.json`, tests, docs, the board); the full game test was skipped under the Battle Guide rule.
+- Nine tabs became five: Video (Takes, or New video settings), Cut, Timing, Effects & sound (words and objects, effects and sound one under the other) and More (saved versions, the note).
+- Cut: Quick trim moved here from the old Setup tab (it plays at once and is saved with the draft); under it the editor for speeding up, holding or deleting parts, whose button now reads Make take N from this cut (free), with the three steps written above it. The tab no longer switches the big picture to Body only.
+- The first change you make starts the preview by itself; every change after replays it. One line under the preview says what each save does.
+- Final: a Mark final button under the animation's name. A marked animation shows FINAL in the animation list with a yellow edge. It is your own mark: nothing in the game changes and nothing is locked. Kept in `data/guide-final.json`.
+- NOT done: a cut or a new take still shows in the whole move only after Use this one (minutes). That needs the game's clip code and is card c-cutdraft.
+- Tests: `tools/movebench/final_test.py` (new) FAILS: []; `tools/movebench/edit_test.py` FAILS: []; `tools/battle_guide_test.py` only C11 (the manifest file is old on main, the same before this change); `tools/movebench/page_test.py` only its data fails (Lounge Pass Flex hit numbers, Finished counts), the same before this change. Three checks in the Battle Guide test now wait for the poke before they count it.
+
 ## labsolo1 (2026-11-30): Battle Lab Solo now plays on the new battle with its videos; the old battle 2 Lab fights are gone
 
 Card c-labsolo. Tom (17:27): "in battle lab, make sure the Solo feature supports the newest battle system and animations. everything else outside of New Battle System is no longer needed, and New Battle System should be renamed as the name will no longer be relevant."

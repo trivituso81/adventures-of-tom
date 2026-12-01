@@ -12303,13 +12303,13 @@
    "col": "up",
    "ask": "play",
    "fyi": true,
-   "first": "Nothing: build deskedit1 is pushed.",
-   "next": "On your computer open ADMIN > BATTLE GUIDE > Family > Tom, then tap Lounge Pass Flex (reload the page first so it says build deskedit1 at the top). The animation fills the window. Tap Preview the whole move: the picture, Play, the speeds and the whole timeline are on screen without scrolling. Tap Takes, Setup, Edit clip, Timing, Stage, Effects, Sound, Saves and Note in the column of tabs. Each tap swaps the panel on the right; nothing scrolls to a place in a long list. In Takes, tap a take in the row of small buttons: its two players and its Use this one, Keep the old one and Edit this clip buttons show for that take only. Press All good, or Something is wrong and say what you saw.",
+   "first": "Nothing: build deskedit2 is pushed.",
+   "next": "On your computer open ADMIN > BATTLE GUIDE > Animations > Tom, then tap Lounge Pass Flex (reload first so the top says build deskedit2). The column of tabs now has five: Video, Cut, Timing, Effects & sound, More. Tap each one. In Timing tap Short, Medium or Long under Freeze on the hit: the preview starts by itself and replays after every change. Under the name tap Mark final, then tap the back arrow: Lounge Pass Flex shows FINAL in the list. Press All good, or Something is wrong and say what you saw.",
    "steps": [
-    "On your computer open ADMIN > BATTLE GUIDE > Family > Tom, then tap Lounge Pass Flex (reload the page first so it says build deskedit1 at the top).",
-    "The animation fills the window. Tap Preview the whole move: the picture, Play, the speeds and the whole timeline are on screen without scrolling.",
-    "Tap Takes, Setup, Edit clip, Timing, Stage, Effects, Sound, Saves and Note in the column of tabs. Each tap swaps the panel on the right; nothing scrolls to a place in a long list.",
-    "In Takes, tap a take in the row of small buttons: its two players and its Use this one, Keep the old one and Edit this clip buttons show for that take only.",
+    "On your computer open ADMIN > BATTLE GUIDE > Animations > Tom, then tap Lounge Pass Flex (reload first so the top says build deskedit2).",
+    "The column of tabs now has five: Video, Cut, Timing, Effects & sound, More. Tap each one.",
+    "In Timing tap Short, Medium or Long under Freeze on the hit: the preview starts by itself and replays after every change.",
+    "Under the name tap Mark final, then tap the back arrow: Lounge Pass Flex shows FINAL in the list.",
     "Press All good, or Something is wrong and say what you saw."
    ],
    "blocks": [],
@@ -12319,6 +12319,10 @@
     {
      "d": "2026-11-30",
      "t": "Added by c-deskedit: your look at the animation screen in a desktop browser."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Rewritten by c-deskedit2 after Tom's 11-30 18:00 note that the studio was still confusing: five tabs, the preview starting by itself, the Final mark."
     }
    ]
   },
@@ -13129,7 +13133,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Animation studio: five tabs, clear saving, Final mark",
-   "next": "Being built in the conversation Tom opened: nine tabs become five, the first change starts the preview, the words say what each save does, and a Final mark of his own shows in the animation list.",
+   "next": "Built and pushed as deskedit2: five tabs (Video, Cut, Timing, Effects & sound, More), the first change starts the preview, one line says what each save does, and Mark final puts FINAL on the animation in the list. Not done: a cut or a new take still shows in the whole move only after Use this one; that is card c-cutdraft. Tom looks at it on the card Look at animation editing on your computer (t-deskeditplay).",
    "blocks": [],
    "after": "t-deskeditplay",
    "created": "2026-11-30",
@@ -13151,6 +13155,10 @@
     {
      "d": "2026-11-30",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Built deskedit2. final_test and edit_test FAILS: []; battle_guide_test only C11 and page_test only its data fails, both the same before this change. Full game test skipped under the Battle Guide rule. Hands to t-deskeditplay; next Claude card c-cutdraft."
     }
    ],
    "chat": {

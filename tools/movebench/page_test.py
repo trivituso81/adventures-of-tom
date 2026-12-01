@@ -98,7 +98,7 @@ with sync_playwright() as pw:
           return {slot:[slot.left,slot.top,slot.width,slot.height],secs,sec:[sec.left,sec.top],bot:[bot.top,bot.bottom,bot.height],top:[top.top,top.bottom],frame:[fr.left,fr.top,fr.width,fr.height],onTop:!!hit&&hit.id==='benchframe',
             h2:h2&&h2.textContent,back:back&&[back.width,back.height],stat:stat&&stat.textContent,sw:document.documentElement.scrollWidth,iw:innerWidth,ih:innerHeight,wbsw:q('#wb').scrollWidth,wbcw:q('#wb').clientWidth,
             video:!!q('#s-video #cv'),prompt:!!q('#s-video #gprompt'),note:!!q('#ntxt'),stageMsg:!!q('#stage'),gen:!!q('#s-video #gen')}; }""")
-        if L['secs'][:7] != ['s-takes', 's-video', 's-edit', 's-timing', 's-stage', 's-effects', 's-sound']: fail('%s: the sections are %s, not Takes, Video setup, Edit clip, Timing, Stage, Effects, Sound' % (name, L['secs']))   # animux2: Edit clip follows Body video
+        if L['secs'][:6] != ['s-takes', 's-video', 's-edit', 's-timing', 's-layers', 's-more']: fail('%s: the sections are %s, not Takes, New video settings, Cut, Timing, Stage, Effects, Sound' % (name, L['secs']))   # animux2: Edit clip follows Body video
         if L['h2'] != 'Kettlebell Swing': fail('%s: the top bar names %r' % (name, L['h2']))
         if not L['back'] or L['back'][1] < 36: fail('%s: the Back button is missing or too small (%s)' % (name, L['back']))
         if not L['stat']: fail('%s: no status word in the top bar' % name)
@@ -124,16 +124,15 @@ with sync_playwright() as pw:
         if not RL['noBottom']: fail('%s: the old bottom bar is still on the page' % name)
         if not all(RL['acts']): fail('%s: Undo, Reset, Save draft, Finished and Not yet are not all in the top bar: %s' % (name, RL['acts']))
         if not (RL['tl'] and RL['stage'] and RL['ctl']): fail('%s: the stage, the transport (Play, Loop, Mute) and the timeline are not all on screen: %s' % (name, RL))
-        if len(RL['tabs']) < 6 or RL['tabs'][:2] != ['video', 'edit'] and RL['tabs'][:3] != ['takes', 'video', 'edit']: fail('%s: the rail of tabs is %s' % (name, RL['tabs']))
+        if RL['tabs'] not in (['video', 'cut', 'timing', 'layers', 'more'], ['video', 'cut', 'timing', 'more'], ['timing', 'layers', 'more'], ['timing', 'more']): fail('%s: the rail of tabs is %s' % (name, RL['tabs']))
         if len(RL['shown']) != 1: fail('%s: %d sections are on screen at once (%s), expected one' % (name, len(RL['shown']), RL['shown']))
         if RL['pressed'] != 1: fail('%s: %d rail tabs are marked as the open one' % (name, RL['pressed']))
         if not side:   # upright: a finger scrolls down to the tabs, the small player takes the top, the tabs sit under it (the page scrolls for a tap on a tab the same way)
             pg.evaluate("()=>{const b=document.getElementById('wbbody');b.scrollTop=300;b.dispatchEvent(new Event('scroll'));wbGo('video')}"); pg.wait_for_function("()=>document.getElementById('wbprev').classList.contains('small')", timeout=5000); pg.wait_for_timeout(500)
-        for tab in ('timing', 'stage', 'effects', 'sound', 'versions', 'note', 'video') + (('takes',) if 'takes' in RL['tabs'] else ()):
+        for tab in [t for t in ('timing', 'layers', 'more', 'cut', 'video') if t in RL['tabs']]:
             pg.click('#wbnav [data-wbgo=%s]' % tab); pg.wait_for_timeout(150)
             SH = pg.evaluate("""()=>[...document.querySelectorAll('#wbsecs .wbcol > section')].filter(s=>s.getClientRects().length>0).map(s=>s.id)""")
-            if tab == 'note': ok = SH == ['s-note'] or SH == ['s-note', 's-mani'] or SH[:1] == ['s-note']
-            else: ok = SH[:1] == ['s-' + tab]
+            ok = len(SH) == 1 and SH[0] in {'timing': ['s-timing'], 'layers': ['s-layers'], 'more': ['s-more'], 'cut': ['s-edit'], 'video': ['s-takes', 's-video']}[tab]
             if not ok: fail('%s: the %s tab shows %s' % (name, tab, SH))
         pg.screenshot(path=os.path.join(OUT, 'page-%s-%dx%d-top.png' % (name, w, h)))
         # deskedit1: a desktop window (1100 px or wider, wider than tall) is the same editing screen: the animation fills the window (no list beside it), the preview with its transport and whole timeline
@@ -342,7 +341,7 @@ with sync_playwright() as pw:
         pg.goto(BASE + '/battle-guide.html#anims/act:mudling:mud_pie'); pg.wait_for_selector('#wb', timeout=90000)
         pg.wait_for_timeout(500)
         secs = pg.evaluate("()=>[...document.querySelectorAll('#wbsecs .wbcol > section')].map(s=>s.id)")
-        if [x for x in secs if x != 's-takes'][:6] != ['s-video', 's-edit', 's-timing', 's-stage', 's-effects', 's-sound']: fail('attack %s: the sections are %s' % (name, secs))
+        if [x for x in secs if x != 's-takes'][:5] != ['s-video', 's-edit', 's-timing', 's-layers', 's-more']: fail('attack %s: the sections are %s' % (name, secs))
         rows = pg.evaluate("()=>[...document.querySelectorAll('#s-timing [data-row]')].map(r=>r.dataset.row)")
         if rows != ['hit', 'freeze', 'shake']: fail('attack %s: the Timing rows are %s, not hit, freeze, shake' % (name, rows))
         for bad in ('answer', 'lasting', 'setpiece'):

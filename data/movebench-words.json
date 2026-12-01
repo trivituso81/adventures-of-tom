@@ -14,7 +14,8 @@
   "preview_off": "This animation has no preview yet.",
   "the_old": "The game plays: ",
   "reset_hint": "Put back the version the game plays",
-  "none_hint": "The game plays this animation as it is saved."
+  "none_hint": "The game plays this animation as it is saved.",
+  "model": "The preview plays your latest changes at once. Save draft keeps them. Finished puts them in the game. A new take or cut needs Use this one first."
  },
  "kind": {
   "move": "Move",
@@ -45,7 +46,7 @@
   "target": "(target {lo} to {hi} s)"
  },
  "sections": {
-  "video": "Video setup",
+  "video": "Settings for a new video",
   "timing": "Timing",
   "stage": "Stage and objects",
   "effects": "Effects",
@@ -54,11 +55,12 @@
   "versions": "Saved versions",
   "lasting": "Lasting things",
   "setpiece": "Set piece",
-  "edit": "Edit clip",
-  "takes": "Takes"
+  "edit": "Speed up, hold or delete parts",
+  "takes": "Takes",
+  "cut_quick": "Quick trim"
  },
  "nav": {
-  "video": "Setup",
+  "video": "New video settings",
   "timing": "Timing",
   "stage": "Stage",
   "effects": "Effects",
@@ -70,7 +72,11 @@
   "note": "Note",
   "details": "Details",
   "edit": "Edit clip",
-  "takes": "Takes"
+  "takes": "Takes",
+  "tab_video": "Video",
+  "tab_cut": "Cut",
+  "tab_layers": "Effects & sound",
+  "tab_more": "More"
  },
  "timing": {
   "note_draft": "Changes play in the preview at once. Save draft keeps them; Finished puts them in the game.",
@@ -2024,7 +2030,7 @@
   "after": "After: your edit",
   "undo": "Undo",
   "reset": "Start over",
-  "save": "Save as take {n} (free)",
+  "save": "Make take {n} from this cut (free)",
   "saving": "Saving...",
   "saved": "Take {n} is on its way: checked for free, about 3 minutes. It shows under Video as \"your edit of take {of}\". Then Use this one as always.",
   "refused": "That take number was just used. Tap Save again.",
@@ -2059,5 +2065,17 @@
   "limit_all": "The editor cannot change the acting.",
   "loading": "Loading take {n}...",
   "loadfail": "Take {n} did not load here. Nothing was spent."
+ },
+ "cut": {
+  "quick_hint": "Drops pictures from the start or the end. It plays in the preview at once and is saved with Save draft and Finished, like Timing.",
+  "deep_hint": "This makes a new take from the take you pick. Your cut plays in the small player below at once. To see it in the whole move: tap Make take, wait about 3 minutes, then tap Use this one on that take under Video."
+ },
+ "final": {
+  "tag": "★ FINAL",
+  "on": "★ Final",
+  "off": "☆ Mark final",
+  "hint": "Your own mark that this animation is done. It shows in the animation list. It changes nothing in the game and locks nothing; tap again to take it off.",
+  "notoken": "Marked on this device only: this browser has no GitHub token. Open the Board, tap the three dots and paste it there, then tap the mark twice.",
+  "failed": "Marked on this device only: the save did not go through. Tap the mark twice to try again."
  }
 }

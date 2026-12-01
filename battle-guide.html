@@ -116,6 +116,12 @@ textarea{min-height:92px;resize:vertical}
 .anim{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 12px;margin:0 0 8px;min-height:60px}
 .anim .t{flex:1 1 auto;min-width:0}
 .anim .t b{display:block;font-size:15px}
+/* deskedit2: his own Final mark, in the list and on the open animation */
+.finaltag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:800;letter-spacing:.04em;vertical-align:2px}
+.anim.isfinal{border-color:var(--accent)}
+#wbfinal{display:inline-flex;align-items:center;min-height:34px;margin-top:4px;padding:2px 12px;border-radius:999px;font-size:12.5px;font-weight:700}
+#wbfinal[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:800}
+.wbfinalmsg{margin:4px 12px 0;font-size:12.5px;color:var(--accent)}
 .anim .t>span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
 .badge{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--well);border:1px solid var(--line);color:var(--muted)}
 .badge.v{color:#0d2b18;background:var(--good);border-color:var(--good)}
@@ -435,6 +441,12 @@ body.wbwatch .wb-prev #s-versions{display:none}
 #s-video .gpn{display:none}#s-video .gpn.open{display:block}
 #sheet[data-mode=bench] .wbs{display:none;grid-column:1;grid-row:3;margin:0;border:0;border-radius:0;background:none;padding:10px 12px 16px;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 #sheet[data-mode=bench] .wbs.on{display:block}
+/* deskedit2: a host tab (Effects and sound, More) shows its sections one under the other; the host is the one scroller */
+#sheet[data-mode=bench] .wbs.wbhost{position:relative}
+#sheet[data-mode=bench] .wbs.wbhost>.wbs{display:block;overflow:visible;padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid var(--line)}
+#sheet[data-mode=bench] .wbs.wbhost>.wbs:last-child{border-bottom:0;margin-bottom:0}
+.wbh.cuth2{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.hint.cuthint{margin:0 0 8px}
+.wbmodel{font-size:12.5px;line-height:1.35;color:var(--muted);margin:8px 2px 0}.wb-prev.small .wbmodel{display:none}
 @media (min-width:800px) and (min-aspect-ratio:1/1){
  #sheet[data-mode=bench] .wb-secs{grid-template-columns:78px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
  #sheet[data-mode=bench] .wb-nav{grid-column:1;grid-row:1 / span 2;flex-direction:column;gap:2px;overflow-x:hidden;overflow-y:auto;padding:4px 0;border-bottom:0;border-right:1px solid var(--line)}
@@ -463,7 +475,7 @@ body.wbwatch .wb-prev #s-versions{display:none}
    The stage is sized by the window's height so Play, the speeds and the whole timeline are on screen with it; the section column is wide enough for two players side by side. */
 @media (min-width:1100px) and (min-aspect-ratio:1/1){
  #sheet[data-mode=bench] .wb-body{grid-template-columns:minmax(0,1fr) clamp(440px,38%,660px)}
- #sheet[data-mode=bench] .wb-prev .bslot{width:min(100%,max(380px,calc((100vh - 330px)*16/9)))}
+ #sheet[data-mode=bench] .wb-prev .bslot{width:min(100%,max(380px,calc((100vh - 366px)*16/9)))}
  #sheet[data-mode=bench] .wbs{padding:12px 16px 20px}
  #sheet[data-mode=bench] .gen .cmp{flex-direction:row}
  #sheet[data-mode=bench] .gen .cmp .box{height:min(30vh,240px)}
@@ -568,7 +580,7 @@ async function boot(){
     fetch(BOARD+'?t='+Date.now(),{cache:'no-store'}).then(x=>x.json()).then(j=>{BOARD_DOC=j;moveRefresh();}).catch(()=>{});
     fetch('data/notify.json?t='+Date.now(),{cache:'no-store'}).then(x=>x.json()).then(j=>{NOTIFY=j;moveRefresh();}).catch(()=>{});   // startpics10: the phone notification topic
     GUIDE_P=fetch('data/guide-anims.json?t='+Date.now(),{cache:'no-store'}).then(x=>x.json()).then(j=>{GUIDE=j;try{if(typeof buildAnims==='function'&&B3_CAST)buildAnims();if(/^#anims\/answer:/.test(decodeURIComponent(location.hash))&&typeof route==='function')route();}catch(e){}moveRefresh();try{if(tab==='anims'&&sel&&typeof renderDetailKeep==='function')renderDetailKeep();}catch(e){}}).catch(()=>{});
-    moveIdxLoad();   // movebench6: data/moves/index.json, the statuses and the list's progress
+    finalLoad();moveIdxLoad();   // movebench6: data/moves/index.json, the statuses and the list's progress
     fetch('data/guide-manifest.json?t='+Date.now(),{cache:'no-store'}).then(x=>x.ok?x.json():null).then(j=>{if(j){j.by={};j.moves.forEach(m=>{if(m.moveId)j.by[m.moveId]=m;});MAN=j;}}).catch(()=>{});   // manifest1
     fetch('data/guide-words.json?t='+Date.now(),{cache:'no-store'}).then(x=>x.ok?x.json():null).then(j=>{GWORDS=j;}).catch(()=>{});   // guideflow5: the words of each failure (X1 and X2 are the page's own)
     MANI_P=fetch('data/guide-manifest.json?t='+Date.now(),{cache:'no-store'}).then(x=>x.ok?x.json():null).then(j=>{MANI=(j&&j.summary&&j.bySkill)?j:null;try{if(tab==='anims'&&sel&&typeof renderDetailKeep==='function')renderDetailKeep();}catch(e){}return j;}).catch(()=>null);
@@ -799,6 +811,42 @@ function renderList(){
 // data/moves/index.json. This page adds the three that live in other data (Waiting on a video: his row in the queue; Waiting on a picture: a start picture being made; Waiting on
 // Claude: an open c-anim card). The words are in data/movebench-words.json.
 let MOVEIDX=null,MF='all';
+// deskedit2 (Tom 2026-11-30: "i need a way to flag as final just for my own purposes and then clearly see that final label in the animation list"). Final is his own mark: it changes nothing in the game
+// and locks nothing. It is kept in data/guide-final.json on main ({v, final:{<animation id>:{at}}}), and in this browser at once (aot-guide-final) until the file is read back with the same answer.
+const FINAL={doc:null,key:'aot-guide-final',msg:''};
+function finalLocal(){try{return JSON.parse(localStorage.getItem(FINAL.key)||'{}')||{};}catch(e){return {};}}
+function finalKeep(l){try{localStorage.setItem(FINAL.key,JSON.stringify(l));}catch(e){}}
+function isFinal(id){const l=finalLocal();if(l[id])return !!l[id].on;return !!(FINAL.doc&&FINAL.doc.final&&FINAL.doc.final[id]);}
+const finalTag=a=>isFinal(a.id)?' <span class="finaltag">'+esc(W('final.tag'))+'</span>':'';
+function finalPaint(){
+  const b=$('wbfinal');if(b&&typeof WB!=='undefined'&&WB.a){const on=isFinal(WB.a.id);b.setAttribute('aria-pressed',on?'true':'false');b.textContent=W(on?'final.on':'final.off');b.title=W('final.hint');}
+  const m=$('wbfinalmsg');if(m){m.textContent=FINAL.msg;m.hidden=!FINAL.msg;}
+  moveRefresh();try{if(tab==='anims'&&sel&&typeof renderDetailKeep==='function')renderDetailKeep();}catch(e){}   // the list behind the open animation shows the mark at once
+}
+async function finalLoad(){
+  try{
+    let j=null;const tok=lsGet(TOKEN);
+    if(tok||Q.get('gh')){try{const g=await ghGetJson('data/guide-final.json','main',tok);j=g&&g.doc;}catch(e){}}
+    if(!j){const r=await fetch('data/guide-final.json?t='+Date.now(),{cache:'no-store'});if(r.ok)j=await r.json();}
+    if(j&&j.final){FINAL.doc=j;const l=finalLocal();let ch=false;for(const k in l){if(!!j.final[k]===!!l[k].on&&!l[k].unsent){delete l[k];ch=true;}}if(ch)finalKeep(l);finalPaint();}
+  }catch(e){}
+}
+async function finalToggle(id){
+  const on=!isFinal(id),at=new Date().toISOString(),l=finalLocal();l[id]={on,at,unsent:true};finalKeep(l);FINAL.msg='';finalPaint();
+  const tok=lsGet(TOKEN);if(!tok&&!Q.get('gh')){FINAL.msg=W('final.notoken');finalPaint();return;}
+  try{
+    for(let tries=0;;tries++){
+      const g=(await ghGetJson('data/guide-final.json','main',tok))||{sha:null,doc:{v:1,final:{}}};const doc=g.doc&&g.doc.final?g.doc:{v:1,final:{}};
+      const mine=finalLocal();for(const k in mine){if(!mine[k].unsent)continue;if(mine[k].on)doc.final[k]={at:mine[k].at};else delete doc.final[k];}   // every mark this browser still owes, in one save
+      const body={message:'guide: final marks [skip ci]',content:b64t(JSON.stringify(doc,null,1)+'\n'),branch:'main'};if(g.sha)body.sha=g.sha;
+      const w=await fetch(GH()+'/repos/'+REPO+'/contents/data/guide-final.json',{method:'PUT',headers:{Authorization:'Bearer '+(tok||'test'),Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify(body)});
+      if(w.status===409&&tries<3)continue;
+      if(!w.ok)throw new Error('GitHub '+w.status);
+      FINAL.doc=doc;const l2=finalLocal();for(const k in l2){if(l2[k].unsent&&!!doc.final[k]===!!l2[k].on)delete l2[k].unsent;}finalKeep(l2);break;
+    }
+  }catch(e){FINAL.msg=W('final.failed');}
+  finalPaint();
+}
 const MS_GROUP={all:null,todo:['todo'],inprogress:['inprogress','changed'],waiting:['waitvideo','waitpicture','waitclaude'],finished:['finished'],novideo:['novideo']};
 async function moveIdxLoad(){
   try{
@@ -1560,7 +1608,7 @@ function openActivity(){
 }
 function animRow(a){
   const st=moveStatus(a);
-  return '<div class="anim"><span class="t"><b>'+esc(a.name)+'</b> <span class="mst" data-mst="'+st+'"><i class="sdot s-'+st+'"></i><span class="sword">'+esc(moveStatusText(a,st))+'</span></span><div class="qrow" data-qrow="'+esc(a.id)+'"></div></span>'+playBtn(a.id,true)+'</div>';
+  return '<div class="anim'+(isFinal(a.id)?' isfinal':'')+'"><span class="t"><b>'+esc(a.name)+finalTag(a)+'</b> <span class="mst" data-mst="'+st+'"><i class="sdot s-'+st+'"></i><span class="sword">'+esc(moveStatusText(a,st))+'</span></span><div class="qrow" data-qrow="'+esc(a.id)+'"></div></span>'+playBtn(a.id,true)+'</div>';
 }
 function animsHtml(id){
   const A=animsOf(id),f=animFilter,show=A.filter(a=>f==='all'||(f==='work'?qBusy(a):(f==='video')===a.video)).filter(moveMatch);
@@ -2278,6 +2326,8 @@ function wbSend(){
   const sp=wbSpecOf(WB.id)||{},ml=sp.timing||{},t=(WB.draft&&WB.draft.timing)||{},differs=WB_FIELDS.some(f=>JSON.stringify(t[f])!==JSON.stringify(ml[f]))||JSON.stringify((WB.draft&&WB.draft.effects)||[])!==JSON.stringify(sp.effects||[])
     ||JSON.stringify(stgStage())!==JSON.stringify((sp.stage&&sp.stage.steps)||[])||JSON.stringify(lsList())!==JSON.stringify((sp.stage&&sp.stage.lasting)||[])||JSON.stringify(spGet())!==JSON.stringify((sp.stage&&sp.stage.setpiece)||null)||JSON.stringify(anGet())!==JSON.stringify(sp.answer||null)||JSON.stringify(stGet())!==JSON.stringify(sp.start||null)||JSON.stringify(stgObjs())!==JSON.stringify((sp.stage&&sp.stage.objects)||{})||JSON.stringify(stgMarks())!==JSON.stringify((sp.body&&sp.body.marks)||{})||JSON.stringify((WB.draft&&WB.draft.body&&WB.draft.body.trim)||null)!==JSON.stringify((sp.body&&sp.body.trim)||null)||((WB.draft&&WB.draft.body&&WB.draft.body.frame)||null)!==((sp.body&&sp.body.frame)||null);
   benchSend({bench:'spec',id:WB.id,live:differs?WB.draft:null});
+  // deskedit2 (Tom 2026-11-30: "i should be able to preview something immediately after editing it"): the first change he makes starts the preview by itself; after that every change replays it (bnSpecSet)
+  const sl=document.getElementById('benchslot');if(WB.undo&&WB.undo.length&&sl&&sl.dataset.on!=='1'&&sl.dataset.anim===WB.id&&BENCH.who!=='body')benchStart();
 }
 function wbEdit(patch){
   WB.undo.push(JSON.stringify(WB.draft));if(WB.undo.length>60)WB.undo.shift();WB.confirm=false;WB.msg=null;
@@ -2448,7 +2498,7 @@ function wbTimingHtml(a){
 }
 // Redraw what the controls show, in place (the sheet is not rebuilt, so nothing the Body video section holds is lost).
 function wbPaint(){
-  const a=WB.a;if(!a||!$('wb'))return;wbTrimPaint();
+  const a=WB.a;if(!a||!$('wb'))return;wbTrimPaint();{const fb=$('wbfinal');if(fb){const on=isFinal(a.id);fb.setAttribute('aria-pressed',on?'true':'false');fb.textContent=W(on?'final.on':'final.off');fb.title=W('final.hint');}}
   const n=wbChanges(),run=wbRun(),t=(WB.draft&&WB.draft.timing)||{};
   const ms=moveStatus(a),st=$('wbstat');if(st){st.textContent=n?W('status.changed'):moveStatusText(a,ms);st.className='wbstat'+(n?' chg':ms==='novideo'?' nov':'');st.dataset.status=n?'unsaved':ms;}
   const un=$('wbunsaved'),bt=wbBarText();if(un){un.className='wbu'+(bt.err?' err':'')+((WB.msg||WB.confirm)?' live':'');un.innerHTML='<b>'+esc(bt.b)+'</b>'+(bt.s?'<span>'+esc(bt.s)+'</span>':'');}
@@ -2512,9 +2562,16 @@ function wbSpecCounts(a){
 }
 // animux1: the sections are shown one at a time in the panel (the wide layout of movebench16 shows them all). A tab of the rail holds one or more sections; a tab with
 // more than one has a row of small tabs over the panel (Stage: Stage, Set piece. Effects: Effects, Lasts, Answers. Note: Note, Details).
-const WB_GROUP={takes:['takes'],video:['video'],edit:['edit'],timing:['timing'],stage:['stage','setpiece'],effects:['effects','lasting','answer'],sound:['sound'],versions:['versions'],note:['note','mani']};
-const WB_SUBWORD={stage:'nav.stage',setpiece:'nav.setpiece',effects:'nav.effects',lasting:'nav.lasting',answer:'nav.answer',note:'nav.note',mani:'nav.details'};
+// deskedit2 (Tom 2026-11-30: "tons of empty useless tabs and then everything shoved into 1 or 2 tabs"): five tabs, by what he is doing.
+// Video (the takes, or the settings of a new video), Cut, Timing, On top (words and objects, effects, sound and the rarer ones, one under the other) and More (saved versions, the note, details).
+// A tab in WB_HOST shows all its sections at once inside one host section; the others show one section, with a small switch when the tab has two.
+const WB_GROUP={video:['takes','video'],cut:['edit'],timing:['timing'],layers:['stage','effects','sound','lasting','answer','setpiece'],more:['versions','note','mani']};
+const WB_HOST={layers:'layers',more:'more'};
+const WB_SUBWORD={takes:'nav.takes',video:'nav.video',stage:'nav.stage',setpiece:'nav.setpiece',effects:'nav.effects',lasting:'nav.lasting',answer:'nav.answer',note:'nav.note',mani:'nav.details'};
 const WB_ICON={
+  cut:'<path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  layers:'<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" fill="currentColor"/>',
+  more:'<circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/>',
   takes:'<rect x="3" y="5" width="13" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 19h12a2 2 0 0 0 2-2V9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 8v4l3.5-2z" fill="currentColor"/>',
   video:'<path d="M8 5v14l11-7z" fill="currentColor"/>',
   edit:'<path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M15 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -2529,42 +2586,41 @@ function wbHtml(a,videoHtml){
   const RK=a.kind==='ruckus',C=wbHas(a)?wbSpecCounts(a):null;   // movebench15: the Family Ruckus has no body video, so no Body video section
   const nav=[];   // [tab, word, count, id of the count badge]
   const TK=RK?'':genTakes(a);
-  if(TK)nav.push(['takes','nav.takes',0,'']);   // deskedit1
-  if(!RK)nav.push(['video','nav.video',0,'']);
-  if(!RK)nav.push(['edit','nav.edit',0,'']);   // animux2
+  if(!RK)nav.push(['video','nav.tab_video',0,'']);
+  if(!RK)nav.push(['cut','nav.tab_cut',0,'']);
   nav.push(['timing','nav.timing',0,'']);
-  if(C)nav.push(['stage','nav.stage',C.stage,'wbnavstage']);
-  if(C)nav.push(['effects','nav.effects',C.effects,'wbnavfx']);   // the Effects count is repainted by wbFxCounts
-  if(C)nav.push(['sound','nav.sound',C.sound,'wbnavsound']);
-  nav.push(['versions','nav.versions',0,'']);
-  nav.push(['note','nav.note',0,'']);
+  if(C)nav.push(['layers','nav.tab_layers',(C.stage||0)+(C.effects||0)+(C.sound||0),'wbnavlayers']);   // one count: steps, effects and sounds (wbLayerCount)
+  nav.push(['more','nav.tab_more',0,'']);
   return '<div class="wb" id="wb" data-kind="'+esc(a.kind)+'"><div class="wb-top"><button type="button" class="back" id="bclose" aria-label="'+esc(W('page.back'))+'">&lsaquo; '+esc(ownerName(a.owner))+'</button>'
-   +'<div class="wt"><h2>'+esc(a.name)+'</h2><p class="wsub" id="wbsub"></p></div><span class="wbstat" id="wbstat"></span>'
+   +'<div class="wt"><h2>'+esc(a.name)+'</h2><p class="wsub" id="wbsub"></p><button type="button" id="wbfinal" data-wb="final" aria-pressed="false"></button></div><span class="wbstat" id="wbstat"></span>'
    +'<div class="wb-acts"><button type="button" id="wbundo" data-wb="undo">'+esc(W('page.undo'))+'</button><button type="button" id="wbreset" data-wb="reset" title="'+esc(W('page.reset_hint'))+'">'+esc(W('page.reset'))+'</button>'
    +'<button type="button" id="wbsave" data-wb="save">'+esc(W('save.draft'))+'</button><button type="button" id="wbfin" data-wb="fin">'+esc(W('save.finished'))+'</button><button type="button" id="wbno" data-wb="no" hidden>'+esc(W('save.not_yet_btn'))+'</button></div></div>'
-   +'<div class="wbu" id="wbunsaved"></div>'
-   +'<div class="wb-body" id="wbbody"><div class="wb-prev" id="wbprev">'+benchBox(a)+'<div class="wbpink" id="wbpink" hidden>'+esc(W('fx.p.pink_tag'))+'</div></div><div class="wb-secs" id="wbsecs">'
+   +'<div class="wbu" id="wbunsaved"></div><p class="wbfinalmsg" id="wbfinalmsg" hidden></p>'
+   +'<div class="wb-body" id="wbbody"><div class="wb-prev" id="wbprev">'+benchBox(a)+'<div class="wbpink" id="wbpink" hidden>'+esc(W('fx.p.pink_tag'))+'</div><p class="wbmodel" id="wbmodel">'+esc(W('page.model'))+'</p></div><div class="wb-secs" id="wbsecs">'
    +'<nav class="wb-nav" id="wbnav" aria-label="'+esc(W('page.jump'))+'">'+nav.map(n=>'<button type="button" data-wbgo="'+n[0]+'" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">'+WB_ICON[n[0]]+'</svg><span>'+esc(W(n[1]))+'</span><b'+(n[3]?' id="'+n[3]+'"':'')+'>'+(n[2]||'')+'</b></button>').join('')+'</nav>'
    +'<div class="wb-sub" id="wbsubtabs" hidden></div>'
-   +'<div class="wbcol" id="wbcA">'+(TK?'<section class="wbs" id="s-takes"><h3 class="wbh"><span>'+esc(W('sections.takes'))+'</span></h3>'+TK+'</section>':'')+(RK?'':'<section class="wbs" id="s-video"><h3 class="wbh"><span>'+esc(W('sections.video'))+'</span></h3>'+videoHtml+wbStartHtml(a)+wbFrameHtml()+wbTrimHtml()+'</section><section class="wbs" id="s-edit"><h3 class="wbh"><span>'+esc(W('sections.edit'))+'</span></h3><div id="edroot"></div></section>')
+   +'<div class="wbcol" id="wbcA">'+(TK?'<section class="wbs" id="s-takes"><h3 class="wbh"><span>'+esc(W('sections.takes'))+'</span></h3>'+TK+'</section>':'')+(RK?'':'<section class="wbs" id="s-video"><h3 class="wbh"><span>'+esc(W('sections.video'))+'</span></h3>'+videoHtml+wbStartHtml(a)+wbFrameHtml()+'</section>'
+   +'<section class="wbs" id="s-edit"><h3 class="wbh"><span>'+esc(W('sections.cut_quick'))+'</span></h3><p class="hint cuthint">'+esc(W('cut.quick_hint'))+'</p>'+wbTrimHtml()+'<h3 class="wbh cuth2"><span>'+esc(W('sections.edit'))+'</span></h3><p class="hint cuthint">'+esc(W('cut.deep_hint'))+'</p><div id="edroot"></div></section>')
    +'<section class="wbs" id="s-timing"><h3 class="wbh"><span>'+esc(W('sections.timing'))+'</span></h3>'+wbTimingHtml(a)+'</section></div><div class="wbcol" id="wbcB">'
-   +wbStageSection(a)+wbLastingSection(a)+wbFxSection(a)+wbAnswerSection(a)+wbSetSection(a)+wbSoundSection(a)+'</div><div class="wbcol" id="wbcC"><section class="wbs" id="s-versions"><h3 class="wbh"><span>'+esc(W('sections.versions'))+'</span></h3><p class="hint" id="wbfinline" style="margin:0 0 8px"></p>'
-   +'<button type="button" data-wb="versions">'+esc(W('versions.show'))+'</button><div id="wbvers"></div></section><section class="wbs" id="s-note">'+noteForm(a)+'</section>'+(maniOf(a)?'<section class="wbs" id="s-mani">'+manifestBlock(maniOf(a))+'</section>':'')
+   +'<section class="wbs wbhost" id="s-layers"><b id="wbnavstage" hidden></b><b id="wbnavfx" hidden></b><b id="wbnavsound" hidden></b>'+wbStageSection(a)+wbFxSection(a)+wbSoundSection(a)+wbLastingSection(a)+wbAnswerSection(a)+wbSetSection(a)+'</section></div><div class="wbcol" id="wbcC"><section class="wbs wbhost" id="s-more"><section class="wbs" id="s-versions"><h3 class="wbh"><span>'+esc(W('sections.versions'))+'</span></h3><p class="hint" id="wbfinline" style="margin:0 0 8px"></p>'
+   +'<button type="button" data-wb="versions">'+esc(W('versions.show'))+'</button><div id="wbvers"></div></section><section class="wbs" id="s-note">'+noteForm(a)+'</section>'+(maniOf(a)?'<section class="wbs" id="s-mani">'+manifestBlock(maniOf(a))+'</section>':'')+'</section>'
    +'</div></div></div></div>';
 }
 // animux1: show one section (the panel), mark its tab on the rail and paint the small tabs of its group.
 function wbShow(sec){
   const g=Object.keys(WB_GROUP).find(k=>WB_GROUP[k].indexOf(sec)>=0);if(!g||!$('s-'+sec))return false;
-  WB.sec=sec;edEnter(sec);
-  document.querySelectorAll('#wbsecs section.wbs').forEach(x=>x.classList.toggle('on',x.id==='s-'+sec));
+  WB.sec=sec;edEnter(sec);const host=WB_HOST[g];
+  document.querySelectorAll('#wbsecs section.wbs').forEach(x=>{if(!x.parentNode.closest('section.wbs'))x.classList.toggle('on',x.id==='s-'+(host||sec));});   // a section inside a host is always open
+  if(host){const el=$('s-'+sec),h=$('s-'+host);if(el&&h&&sec!==WB_GROUP[g][0])h.scrollTop=Math.max(0,el.offsetTop-8);}
   document.querySelectorAll('#wbnav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.wbgo===g?'true':'false'));
-  const have=WB_GROUP[g].filter(x=>$('s-'+x)),bar=$('wbsubtabs');
+  const have=host?[]:WB_GROUP[g].filter(x=>$('s-'+x)),bar=$('wbsubtabs');
   if(bar){bar.hidden=have.length<2;bar.innerHTML=have.length<2?'':have.map(x=>'<button type="button" data-wbgo="'+x+'" aria-pressed="'+(x===sec?'true':'false')+'">'+esc(W(WB_SUBWORD[x]))+(x==='lasting'?'<b id="wbnavlasting">'+(lsList().length||'')+'</b>':'')+'</button>').join('');}
   return true;
 }
 // A control inside a section that is not on show (used by the tests, which tap the tab the way Tom would): show its section first.
 function wbBig(){const pv=$('wbprev'),bd=$('wbbody');WB.pin=false;WB.small=false;if(pv)pv.classList.remove('small');if(bd)bd.scrollTop=0;}   // animux1: upright, the big stage and timeline again
-function wbShowFor(el){const s=el&&el.closest&&el.closest('section.wbs'),S=$('sheet');if(s&&S&&!s.classList.contains('on'))wbShow(s.id.slice(2));const pvv=el&&el.closest&&el.closest('#wbprev');if(pvv&&pvv.classList.contains('small')&&!el.getClientRects().length)wbBig();const g=el&&el.closest&&el.closest('#gpn');if(g&&!g.classList.contains('open'))gpnToggle();}
+function wbLayerCount(){const b=$('wbnavlayers');if(!b)return;const n=['wbnavstage','wbnavfx','wbnavsound'].reduce((t,k)=>t+(+(($(k)||{}).textContent)||0),0);b.textContent=n||'';}   // deskedit2: steps, effects and sounds in one count
+function wbShowFor(el){const s=el&&el.closest&&el.closest('section.wbs:not(.wbhost)'),S=$('sheet');if(s&&S&&!s.getClientRects().length)wbShow(s.id.slice(2));const pvv=el&&el.closest&&el.closest('#wbprev');if(pvv&&pvv.classList.contains('small')&&!el.getClientRects().length)wbBig();const g=el&&el.closest&&el.closest('#gpn');if(g&&!g.classList.contains('open'))gpnToggle();}
 function gpnToggle(){const g=$('gpn'),b=$('gpnbtn');if(!g)return;const o=!g.classList.contains('open');g.classList.toggle('open',o);if(b)b.setAttribute('aria-expanded',o?'true':'false');}
 function wbGo(id){   // animux1, deskedit1: one section at a time at every size. Landscape: the panel starts at its top. Upright: the page scrolls to the tabs, under the small player.
   const sec=WB_GROUP[id]?(WB.sec&&WB_GROUP[id].indexOf(WB.sec)>=0?WB.sec:WB_GROUP[id][0]):id;
@@ -2586,6 +2642,7 @@ function wbClick(e){
   if(b.dataset.wbver){wbBringBack(b.dataset.wbver);return;}
   if(b.dataset.wbgo){wbGo(b.dataset.wbgo);return;}
   const k=b.dataset.wb,i=k.indexOf(':'),f=i<0?k:k.slice(0,i),v=i<0?'':k.slice(i+1);
+  if(f==='final'){if(WB.a)finalToggle(WB.a.id);return;}   // deskedit2
   if(f==='trim')return wbTrimStep(v);
   if(f==='undo')return wbUndo();if(f==='reset')return wbReset();
   if(f==='save')return wbSave('draft');
@@ -2725,7 +2782,7 @@ function wbFxPaint(){
 }
 function wbFxCounts(){
   const l=fxList(),c=$('wbfxcount');if(c)c.textContent=l.length===1?W('fx.p.count_one'):W('fx.p.count_many',{n:l.length});
-  const nb=$('wbnavfx');if(nb)nb.textContent=l.length||'';
+  const nb=$('wbnavfx');if(nb)nb.textContent=l.length||'';wbLayerCount();
   const pk=$('wbpink');if(pk)pk.hidden=!l.some(e=>!e.off&&!fxHas(e.fx));
 }
 function fxSetParam(i,n,val,key){
@@ -3034,6 +3091,7 @@ function wbStgCounts(){
   if(c)c.textContent=l.length===1?W('stage.count_one'):W('stage.count_many',{n:l.length});if(nb)nb.textContent=l.length||'';
   if(sc)sc.textContent=S===1?W('sound.sec.count_one'):W('sound.sec.count_many',{n:S});if(sb)sb.textContent=S||'';
   const nv=$('wbstgnov');if(nv){const r=wbRun();nv.hidden=!(l.length&&r&&r.noVideoRun);}
+  wbLayerCount();
 }
 function stgPlay(name){
   const msg=$('sndmsg');
@@ -3603,7 +3661,7 @@ async function openPlayer(animId){
 // ---------- animux2: Edit clip ----------
 // An edit is a recipe over the pictures a take already has (tools/guidegen/edit_clip.py is the same arithmetic; tools/guidegen/edit_golden.json holds the cases both must give word for word).
 // Nothing is made in the browser: the preview draws the take's own pictures in the recipe's order, Save adds one free video row (route own, `edit`), the job cuts the new video.
-const ED={a:null,n:0,want:0,D:null,img:null,rc:null,u:[],head:0,on:false,mode:'edit',ph:'after',k:0,acc:0,last:0,raf:0,busy:false,msg:'',mcls:'',load:0,prevWho:null,tick:66,cw:28,drag:null,srcs:[]};
+const ED={a:null,n:0,want:0,D:null,img:null,rc:null,u:[],head:0,on:false,mode:'edit',ph:'after',k:0,acc:0,last:0,raf:0,busy:false,msg:'',mcls:'',load:0,tick:66,cw:28,drag:null,srcs:[]};
 const ED_SPEEDS=[0.5,0.75,1,1.5,2,3],ED_SPEEDW={0.5:'half',0.75:'three quarters',1:'1x',1.5:'one and a half',2:'2x',3:'3x'},ED_HOLDS=[0,0.25,0.5,1];
 function edSeqOf(rc){   // the pictures to play, in order (the same list tools/guidegen/edit_clip.py edit_seq gives)
   const seq=[];
@@ -3621,16 +3679,7 @@ function edSources(a){
   qTakesOf(a.id).forEach(it=>{if(it.state==='done'&&it.result&&it.result.js){const t=qTake(it);if(!out[t.n])out[t.n]={n:t.n,js:t.js,img:t.img,own:t.own,edit:!!it.edit};}});
   return Object.values(out).sort((x,y)=>y.n-x.n);
 }
-function edEnter(sec){
-  if(sec==='edit'){
-    if(ED.prevWho==null&&typeof BENCH!=='undefined')ED.prevWho=BENCH.who||'whole';
-    if(typeof BENCH!=='undefined'&&BENCH.who!=='body')benchWho('body');   // the stage shows the body video while he edits
-    edOpen(WB.a);
-  }else{
-    edStop();
-    if(ED.prevWho!=null){if(ED.prevWho!=='body'&&typeof BENCH!=='undefined'&&BENCH.who==='body')benchWho(ED.prevWho);ED.prevWho=null;}
-  }
-}
+function edEnter(sec){if(sec==='edit')edOpen(WB.a);else edStop();}   // deskedit2: the stage stays on what he chose (the whole move shows the quick trim at once); the cut plays in its own small player
 async function edOpen(a){
   if(!a||!$('edroot'))return;
   if(ED.a!==a){edStop();Object.assign(ED,{a,n:0,D:null,img:null,rc:null,u:[],head:0,msg:'',mcls:'',mode:'edit',ph:'after'});}

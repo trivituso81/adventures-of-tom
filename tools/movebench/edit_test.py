@@ -62,11 +62,11 @@ with sync_playwright() as p:
     pg.goto(URL); pg.evaluate("localStorage.setItem('aot-gh-token','x')")
     pg.goto(URL); pg.reload(); pg.wait_for_selector('#detail [data-anim="%s"]' % IDLE, timeout=30000); pg.click('#detail [data-anim="%s"]' % IDLE); pg.wait_for_selector('#wbnav', timeout=30000)
     tabs = pg.eval_on_selector_all('#wbnav button', 'a=>a.map(b=>b.dataset.wbgo)')
-    check('P1 the rail has Edit clip right after Takes and Setup (the video tab)', tabs[:3] == ['takes', 'video', 'edit'], tabs)
-    pg.click('#wbnav [data-wbgo=edit]'); pg.wait_for_selector('#edcv', timeout=30000)
+    check('P1 the rail has Cut right after Video', tabs[:2] == ['video', 'cut'], tabs)
+    pg.click('#wbnav [data-wbgo=cut]'); pg.wait_for_selector('#edcv', timeout=30000)
     chips = pg.eval_on_selector_all('#edroot .ed-pick button', 'a=>a.map(b=>b.textContent+"|"+b.getAttribute("aria-pressed"))')
     check('P1 the section lists the takes (newest first, an upload says so) and has the newest chosen', chips == ['Take 3|true', 'Take 2 (your upload)|false'], chips)
-    check('P1 the stage is on Body only while he edits', pg.evaluate("BENCH.who==='body'"))
+    check('P1 the stage stays on what he chose while he edits (deskedit2: the cut plays in its own player)', pg.evaluate("BENCH.who!=='body'"))
     # P2 the golden cases
     G = json.load(open(os.path.join(ROOT, 'tools', 'guidegen', 'edit_golden.json')))
     bad = [c['name'] for c in G if pg.evaluate("rc=>edSeqOf(rc)", c['rc']) != c['seq']]
@@ -92,6 +92,7 @@ with sync_playwright() as p:
     pg.click('#edroot [data-ed=undo]'); check('P3 Undo brings the part back', st()['seq'] == 10 and pg.evaluate("ED.rc.parts[1].del")==False)
     # trim by dragging the handles
     box = lambda sel: pg.locator(sel).bounding_box()
+    pg.locator('#edh0').scroll_into_view_if_needed(); pg.wait_for_timeout(150)   # deskedit2: Quick trim sits above the editor, so the filmstrip can start under the fold
     h0, h1 = box('#edh0'), box('#edh1'); y = h0['y'] + 20
     pg.mouse.move(h0['x'] + 7, y); pg.mouse.down(); pg.mouse.move(h0['x'] + 7 + 2 * 28, y, steps=4); pg.mouse.up()
     pg.mouse.move(h1['x'] + 7, y); pg.mouse.down(); pg.mouse.move(h1['x'] + 7 - 1 * 28, y, steps=4); pg.mouse.up()
@@ -115,7 +116,7 @@ with sync_playwright() as p:
     pg.click('#edroot [data-ed=undo]'); check('P3 and Undo undoes Start over', st()['lo'] == 2)
     # P4 save
     check('P4 nothing was written yet', not S['puts'] and not S['other'] and not S['disp'], (S['puts'], S['other']))
-    check('P4 the button names the next take and says free', pg.inner_text('#edsave') == 'Save as take 4 (free)', pg.inner_text('#edsave'))
+    check('P4 the button names the next take and says free', pg.inner_text('#edsave') == 'Make take 4 from this cut (free)', pg.inner_text('#edsave'))
     pg.click('#edsave'); pg.wait_for_function("document.getElementById('edmsg')&&/on its way/.test(document.getElementById('edmsg').textContent)", timeout=20000)
     rows = list(S['q']['items'].values())
     check('P4 exactly one row was written', len(rows) == 1 and len(S['puts']) == 1, (len(rows), S['puts']))
@@ -137,8 +138,8 @@ with sync_playwright() as p:
     # P6 sizes
     for w, h in SIZES:
         pg.set_viewport_size({'width': w, 'height': h}); pg.wait_for_timeout(400)
-        pg.click('#wbnav [data-wbgo=edit]'); pg.wait_for_selector('#edcv'); pg.evaluate("edStop()"); pg.wait_for_timeout(200)
-        info = pg.evaluate("""()=>{const d=document.documentElement,tab=document.querySelector('#wbnav [data-wbgo=edit]').getBoundingClientRect();
+        pg.click('#wbnav [data-wbgo=cut]'); pg.wait_for_selector('#edcv'); pg.evaluate("edStop()"); pg.wait_for_timeout(200)
+        info = pg.evaluate("""()=>{const d=document.documentElement,tab=document.querySelector('#wbnav [data-wbgo=cut]').getBoundingClientRect();
           const bad=[...document.querySelectorAll('#edroot button,#edroot select,#edroot input')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+1||r.left<-1)}).map(e=>e.textContent||e.dataset.ed);
           return {over:d.scrollWidth-innerWidth,tabIn:tab.left>=-1&&tab.right<=innerWidth+1,bad}}""")
         check('P6 %dx%d: no sideways scroll, the Edit clip tab and every control are inside the screen' % (w, h), info['over'] <= 1 and info['tabIn'] and not info['bad'], info)
