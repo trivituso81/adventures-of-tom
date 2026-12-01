@@ -7500,10 +7500,10 @@
    "title": "Try the Animations layout on the wide monitor",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "play",
    "fyi": true,
-   "next": "Open the Admin Dashboard on the wide monitor and switch Layout to Animations. Open three animations from the list, play each preview and change one setting in each. Press All good, or Something is wrong and say what you saw.",
+   "next": "Retired: the wide layout this card asked you to try (a list, the preview and two columns of sections) is replaced by deskedit1. Look at the new screen on the card Look at animation editing on your computer.",
    "steps": [
     "Open the Admin Dashboard on the wide monitor and switch Layout to Animations.",
     "Open three animations from the list, play each preview and change one setting in each.",
@@ -7511,7 +7511,7 @@
    ],
    "blocks": [],
    "created": "2026-11-27",
-   "changed": "2026-11-27",
+   "changed": "2026-11-30",
    "chat": {
     "url": "",
     "opening": "Move Workbench phase 16"
@@ -7520,8 +7520,13 @@
     {
      "d": "2026-11-27",
      "t": "Made by c-movebench-16 (movebench16): the Animations layout of the Admin Dashboard."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Retired by c-deskedit: Tom (11-30) called that layout \"an absolute mess\" with \"4 columns of info\"; it is removed."
     }
-   ]
+   ],
+   "done": "2026-11-30"
   },
   {
    "id": "t-movebench-bulkvideo",
@@ -12295,6 +12300,62 @@
     }
    ],
    "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-deskedit",
+   "tag": "deskedit1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Animation editing on a desktop: one section, takes tab",
+   "next": "Being built in the conversation Tom opened: on a desktop window the animation fills the window (preview and timeline on the left, a rail of tabs and one section on the right), the takes get a tab of their own, and the old wide layout with its list and two columns of sections is removed.",
+   "blocks": [],
+   "after": "t-deskeditplay",
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "prompt": {
+    "what": "Makes the Battle Guide's animation screen on a desktop browser show the preview and one section at a time, with the takes in their own tab.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Fable 5.2 (the session Tom was already in)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md and card c-deskedit in data/board.json. Your first push is the commit board: start c-deskedit. In battle-guide.html the animation screen at desktop sizes shows one section at a time with the rail of tabs, and the takes are a tab of their own. Test: python3 -I tools/movebench/page_test.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "New card from Tom's message (11-30 15:44, with a screenshot of Lounge Pass Flex on a desktop browser): \"this design is an absolute mess - when editing a video im seeing way more info than i need to see. there are 4 columns of info. i need to go into an edit mode that shows the preview and allows me to easily navigate through the different edit options. the jump buttons like video and edit clip are very annoying that it jumps within a giant scrollable list when i just want to toggle between them. and the takes doesn't need to be presistnetly displayed.\""
+    }
+   ]
+  },
+  {
+   "id": "t-deskeditplay",
+   "title": "Look at animation editing on your computer",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "fyi": true,
+   "first": "Nothing: build deskedit1 is pushed.",
+   "next": "On your computer open ADMIN > BATTLE GUIDE > Family > Tom, then tap Lounge Pass Flex (reload the page first so it says build deskedit1 at the top). The animation fills the window. Tap Preview the whole move: the picture, Play, the speeds and the whole timeline are on screen without scrolling. Tap Takes, Setup, Edit clip, Timing, Stage, Effects, Sound, Saves and Note in the column of tabs. Each tap swaps the panel on the right; nothing scrolls to a place in a long list. In Takes, tap a take in the row of small buttons: its two players and its Use this one, Keep the old one and Edit this clip buttons show for that take only. Press All good, or Something is wrong and say what you saw.",
+   "steps": [
+    "On your computer open ADMIN > BATTLE GUIDE > Family > Tom, then tap Lounge Pass Flex (reload the page first so it says build deskedit1 at the top).",
+    "The animation fills the window. Tap Preview the whole move: the picture, Play, the speeds and the whole timeline are on screen without scrolling.",
+    "Tap Takes, Setup, Edit clip, Timing, Stage, Effects, Sound, Saves and Note in the column of tabs. Each tap swaps the panel on the right; nothing scrolls to a place in a long list.",
+    "In Takes, tap a take in the row of small buttons: its two players and its Use this one, Keep the old one and Edit this clip buttons show for that take only.",
+    "Press All good, or Something is wrong and say what you saw."
+   ],
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Added by c-deskedit: your look at the animation screen in a desktop browser."
+    }
+   ]
   }
  ],
  "sessions": [
