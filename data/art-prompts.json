@@ -18887,8 +18887,23 @@
    "group": "Battle effects"
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vfx-dinner-table-v1.png",
+     "date": "2026-12-01",
+     "from": "v1",
+     "at": 1796083337245,
+     "srv": "prop-vfx-dinner-table@20261129T180720",
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.933,
+     "qaFail": [
+      "p4"
+     ]
+    }
+   ],
    "rejects": [],
    "id": "prop-vfx-dinner-table",
    "tab": "Props",
