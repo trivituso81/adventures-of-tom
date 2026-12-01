@@ -1,3 +1,25 @@
+## 2026-12-01 (5): Art Library bake, 16 entries (`artbake1701`, made by the art-bake Action)
+
+- Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
+- banner-join-amy: `bake_party_banner.py ` ran from art/raw/characters/banner-join-amy-v1.png
+- banner-leave-amy: `bake_party_banner.py ` ran from art/raw/characters/banner-leave-amy-v1.png
+- banner-join-deedee: `bake_party_banner.py ` ran from art/raw/characters/banner-join-deedee-v1.png
+- banner-leave-deedee: `bake_party_banner.py ` ran from art/raw/characters/banner-leave-deedee-v1.png
+- banner-join-boppy: `bake_party_banner.py ` ran from art/raw/characters/banner-join-boppy-v1.png
+- banner-leave-boppy: `bake_party_banner.py ` ran from art/raw/characters/banner-leave-boppy-v1.png
+- banner-join-tnb: `bake_party_banner.py ` ran from art/raw/characters/banner-join-tnb-v1.png
+- banner-leave-tnb: `bake_party_banner.py ` ran from art/raw/characters/banner-leave-tnb-v1.png
+- banner-join-justin: `bake_party_banner.py ` ran from art/raw/characters/banner-join-justin-v1.png
+- banner-leave-justin: `bake_party_banner.py ` ran from art/raw/characters/banner-leave-justin-v1.png
+- banner-join-olivia: `bake_party_banner.py ` ran from art/raw/characters/banner-join-olivia-v1.png
+- banner-leave-olivia: `bake_party_banner.py ` ran from art/raw/characters/banner-leave-olivia-v1.png
+- banner-join-nara: `bake_party_banner.py ` ran from art/raw/characters/banner-join-nara-v1.png
+- banner-leave-nara: `bake_party_banner.py ` ran from art/raw/characters/banner-leave-nara-v1.png
+- banner-join-tom: `bake_party_banner.py ` ran from art/raw/characters/banner-join-tom-v1.png
+- banner-leave-tom: `bake_party_banner.py ` ran from art/raw/characters/banner-leave-tom-v1.png
+- FAILED to bake stage-rose-nerds (art/raw/props/stage-rose-nerds-v1.png): art_bake: bake_stage.py failed for stage-rose-nerds (rose/nerdgrape)
+- Not seen on the phone yet. If something is stale, press RELOAD on the title screen first.
+
 ## 2026-12-01 (4): Art Library bake, banner-join-amy (`artbake1700`, made by the art-bake Action)
 
 - Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
