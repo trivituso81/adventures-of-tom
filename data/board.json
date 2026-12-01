@@ -13918,7 +13918,7 @@
    "id": "c-candylick2",
    "tag": "candylick2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Just One Lick: one lick, not three",
@@ -13947,9 +13947,14 @@
     {
      "d": "2026-11-30",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as candylick2: Just One Lick's prompt says one lick, once"
     }
    ],
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "done": "2026-11-30"
   },
   {
    "id": "t-svc-voice-gen",
@@ -13998,10 +14003,12 @@
   },
   {
    "url": "https://claude.ai/code/session_01RXeukFSPUm1WRiCJoqCEDu",
-   "title": "Just One Lick: fix the lick count (take 3 licked about three times)",
+   "title": "Just One Lick: one lick, not three",
    "first": "2026-11-30T21:29:54-08:00",
-   "last": "2026-11-30T21:29:54-08:00",
-   "tags": [],
+   "last": "2026-11-30T21:39:55-08:00",
+   "tags": [
+    "candylick2"
+   ],
    "cards": [
     "c-candylick2"
    ]
@@ -21876,8 +21883,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "d084bd403027e99a587d482a99e602154f3ea8ec",
- "synced_at": "2026-12-01T05:30:54+00:00",
+ "synced": "84a646ec0a12cf2eb5bf525b642da04ad18be313",
+ "synced_at": "2026-12-01T05:40:45+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
