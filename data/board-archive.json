@@ -12587,6 +12587,363 @@
      "t": "Retired by b3storyx. Tom, 11-27 23:28, on the mock that build b3story made: \"It looks nothing like the mockup. ... identify a way to mock this exactly as it is in the mockup. You just have to tap the ability a second time after it's focused to execute it.\" The proposal is being rebuilt to match his picture (card Battle screen: mock it exactly as the mockup), so there is nothing to decide or build from the first one."
     }
    ]
+  },
+  {
+   "id": "b-board-guiderule",
+   "title": "Battle Guide pushes skip the full game test",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-guiderule",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as board-guiderule. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-idlehist",
+   "title": "the idle history page has take 7 and a correction",
+   "theme": "Voice Clips",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-idlehist",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as board-idlehist. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-guideuse-46225575023",
+   "title": "Lounge Pass Flex (tom) now plays a video chosen in the Battle Guide",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideuse-46225575023",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as guideuse-46225575023. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-guideuse-46232869401",
+   "title": "Idle (standing and breathing) (grace), Guard (grace), Idle (standing and breathing) (boppy) now plays a video chosen in the Battle Guide",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideuse-46232869401",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as guideuse-46232869401. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-guideuse-46234390540",
+   "title": "Getting hit (grace), Dodge (grace), Knocked out (grace), Victory (grace) now plays a video chosen in the Battle Guide",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideuse-46234390540",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as guideuse-46234390540. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-guideuse-46235339115",
+   "title": "Idle (standing and breathing) (tom) now plays a video chosen in the Battle Guide",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideuse-46235339115",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as guideuse-46235339115. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-movespec-46220236063",
+   "title": "1 animation finished in the Move Workbench is now in the game",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "movespec-46220236063",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as movespec-46220236063. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-movespec-46227123603",
+   "title": "2 animations finished in the Move Workbench are now in the game",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "movespec-46227123603",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as movespec-46227123603. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-movespec-46227354657",
+   "title": "1 animation finished in the Move Workbench is now in the game",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "movespec-46227354657",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as movespec-46227354657. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-trimall1",
+   "title": "the other body videos start at their first movement (broken, see trimall2)",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "trimall1",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as trimall1. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "c-guardfast",
+   "title": "Guards come up and go down twice as fast",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guardfast1",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as guardfast1: every guard comes up and goes down twice as fast"
+    }
+   ]
+  },
+  {
+   "id": "c-guideseed",
+   "title": "Battle Guide: a new take is a new performance (new seed)",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideseed1",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "guideseed1b: the automatic session's guideseed1 set a field nothing reads (job seed, not the input seed), so the seed sent stayed 81. Fixed and worker_test run before any take was made."
+    }
+   ]
+  },
+  {
+   "id": "c-idlebreath",
+   "title": "Tom idle: the recut does not move; match the old breath",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "idlebreath1",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as idlebreath1: Tom's battle idle breathes again, the size and speed of the old one, and one page holds the whole idle history"
+    }
+   ]
+  },
+  {
+   "id": "c-idlerecut",
+   "title": "Tom idle: recut take 6 as a slow breath",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "idlerecut1",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as idlerecut1: Tom's battle idle is one slow breath, cut from take 6 of the Battle Guide"
+    }
+   ]
+  },
+  {
+   "id": "c-idletake7",
+   "title": "Tom idle: cut take 7 with breath and blink",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "idletake7",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Retired, not wanted: measured in the conversation Tom was in. Row 8 of claude/idle-history.md."
+    }
+   ]
+  },
+  {
+   "id": "c-idlewan2",
+   "title": "Art Factory idle: send the approved picture frame",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "idlewan2",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Retired, not wanted. Tom answered Recut on t-idlerecut-decide (2026-11-28 13:26)."
+    }
+   ]
+  },
+  {
+   "id": "c-loungehold",
+   "title": "Lounge Pass Flex: he drops the card",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "loungehold1",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as loungehold1: the Lounge Pass Flex prompt no longer says the card is swatted down"
+    }
+   ]
+  },
+  {
+   "id": "c-runwarm",
+   "title": "He glides in instead of running (run video not loaded)",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "runwarm1",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as runwarm1: a family member runs in to a move instead of sliding"
+    }
+   ]
+  },
+  {
+   "id": "c-tapfeel",
+   "title": "Battle Guide: buttons answer at once; takes save fast",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "tapfeel1",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as tapfeel1: Battle Guide buttons answer a tap at once, and a finished take is saved in seconds instead of four minutes"
+    }
+   ]
+  },
+  {
+   "id": "c-useseen",
+   "title": "Battle Guide: Use this one looked dead",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "useseen1",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as useseen1: Use this one in the Battle Guide now asks its question right under the button"
+    }
+   ]
+  },
+  {
+   "id": "c-vfxpaint1",
+   "title": "Painted move effects: plan and 3 proof entries",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "vfxpaint1",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as vfxpaint1: plan for painted move effects and four proof pictures to generate"
+    }
+   ]
+  },
+  {
+   "id": "t-idlerecut-decide",
+   "title": "Tom idle sighs: recut take 6 slow, or keep making videos",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Tom answered in the chat (2026-11-28 13:26): \"Recut take 6 slow and put it in the game\". Unblocks c-idlerecut; c-idlewan2 (keep making videos) is not wanted."
+    }
+   ]
+  },
+  {
+   "id": "t-idletake7",
+   "title": "Make one new take of Tom's idle",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Tom made take 7 (16:08). Measured in the chat: the same performance as takes 2 to 6."
+    }
+   ]
+  },
+  {
+   "id": "t-loungehold-take",
+   "title": "Make one new take of Lounge Pass Flex",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Tom made take 7 (16:08) and said (16:50): \"I will use this, but I still feel that it is inferior to the previous version with the old hero, and I just don't know why\". He keeps the card in his hand in take 7."
+    }
+   ]
   }
  ]
 }
