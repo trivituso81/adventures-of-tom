@@ -129,7 +129,7 @@ function b3Listen(F,u,L,ev,beats,useKey,statusId,name) {
     return;
   }
   if(!statusId&&L.show) beats.push({t:'passive',src:u.key,id:L.pid||L.id,name,g:ev.g});
-  // A status the hit uses up may be held for the rest of a multi-hit move (Twin-Lamb Relay, engine/b3-custom.js): its
+  // A status the hit uses up may be held for the rest of a multi-hit move (Sticky Fingers, engine/b3-custom.js): its
   // effects then run at a share of their strength on the later hits, and it comes off when the move ends.
   const relay=statusId&&L.consume?b3RelayUse(F,ev,u,statusId):null;
   // A status's effects run with the event's source as the actor (Squished pays the attacker); a passive's run as its holder.

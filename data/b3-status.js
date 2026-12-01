@@ -73,7 +73,7 @@ const B3_STATUS={
     short:'SQUISHED',color:'#f5b8d0',weight:2,desc:'The next family member other than Grace to hit it gains 1 Pep.'},
   stress_melted:{id:'stress_melted',name:'Stress Melted',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'spd',kind:'needoh',v:.20}],flags:[],
     short:'SPEED UP',color:'#9be39a',weight:4,desc:'20% faster.'},
-  giddyup:{id:'giddyup',name:'Giddyup!',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'atk',kind:'giddyup',v:.20}],flags:[],
+  giddyup:{id:'giddyup',name:'In On It',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'atk',kind:'giddyup',v:.20}],flags:[],
     short:'ATTACK UP',color:'#ffb38a',weight:4,desc:'20% more Attack.'},
   windexed:{id:'windexed',name:'Windex In The Eyes',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'acc',kind:'windex',v:-.15}],flags:[],
     short:'WINDEX',color:'#8fd0ff',weight:4,desc:'Each of its attacks has a 15% chance to miss.'},
@@ -87,14 +87,14 @@ const B3_STATUS={
   // Slow-Rise Memory Foam: until Grace's next turn begins.
   memory_foam:{id:'memory_foam',name:'Memory Foam',kind:'buff',group:null,dur:{n:1,unit:'begin'},mods:[{stat:'eva',kind:'memoryFoam',v:.15}],flags:[],
     short:'DODGY',color:'#9be39a',weight:4,desc:'Grace springs back into shape: she dodges 15% of attacks.'},
-  // "It's OUR Longboard Now": until Rose's next turn begins, so it shortens the wait she has just started.
-  our_longboard:{id:'our_longboard',name:'OUR Longboard',kind:'buff',group:null,dur:{n:1,unit:'begin'},mods:[{stat:'spd',kind:'longboard',v:.25}],flags:[],
-    short:'SPEED UP',color:'#9be39a',weight:4,desc:'Rose is on the longboard: 25% faster.'},
+  // Sugar Zoomies: until Rose's next turn begins, so it shortens the wait she has just started.
+  our_longboard:{id:'our_longboard',name:'Zoomies',kind:'buff',group:null,dur:{n:1,unit:'begin'},mods:[{stat:'spd',kind:'longboard',v:.25}],flags:[],
+    short:'SPEED UP',color:'#9be39a',weight:4,desc:'25% faster.'},
   // Car-Crumb Vacuum: the whole family, 1 turn each.
   crumb_free:{id:'crumb_free',name:'Not A Crumb',kind:'buff',group:null,dur:{n:1,unit:'turn'},mods:[{stat:'atk',kind:'crumbFree',v:.15}],flags:[],
     short:'ATTACK UP',color:'#ffb38a',weight:4,desc:'Deedee got every crumb: 15% more Attack.'},
   // Spit Shine: a rider on the monster. The mod counts only for a Clobber hit by a family member other than Deedee, and that
-  // hit uses the mark up (Rose's Twin-Lamb Relay holds it for her later hits at 40%: engine/b3-custom.js).
+  // hit uses the mark up (Rose's Sticky Fingers holds it for her later hits at 40%: engine/b3-custom.js).
   spit_shine:{id:'spit_shine',name:'Spit Shine',kind:'mark',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'taken',kind:'spitShine',v:.30,when:{flavor:'clobber',by:'otherAlly'}}],flags:[],
     on:{afterHit:{carrier:'target',by:'otherAlly',flavor:'clobber',effects:[],consume:true}},
     short:'SHINED',color:'#8fd0ff',weight:3,desc:'Polished up by Deedee: the next Clobber hit from someone else in the family does 30% more damage.'},

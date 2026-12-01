@@ -4,7 +4,7 @@
 // A Trait or Quirk row switches one on with `custom:'<name>'` and keeps its numbers in the row's `n`; a unit carries them in
 // `custom` ({name: numbers}). B3_CUSTOM lists every one-off this file knows, so the data check can catch a misspelt name.
 const B3_CUSTOM={
-  twinLambRelay:'Rose, Sugar Rush, Quirk A: riders are held for the later hits of a multi-hit move, at a share of their strength',
+  twinLambRelay:'Rose, Candy Crusher, Quirk A (Sticky Fingers): riders are held for the later hits of a multi-hit move, at a share of their strength',
   cleanBill:'Deedee, Registered Nut, Trait: half of any healing past full HP becomes a Clean Bill Shield (a share of the overheal, capped at a share of Max HP)',
   doubleCoat:'Grace, Craft Artist, Quirk B: a Razzle move after a Racket move (or the other way round) takes a free Composure pip off',
   wetClay:'TNB, Ceramicist, Trait: his clay shields soak extra Clobber damage, and a Sizzle hit fires one into Fired Glaze that reflects part of what it soaks',
@@ -65,7 +65,7 @@ function b3GoldBall(F,c) {
   a.lastHit=hit.map(t=>t.key);
 }
 
-// ---------- Twin-Lamb Relay (spec 3.3: "multi-hit skills trigger weapon/elemental enchantments on every hit at 40% power") ----------
+// ---------- Sticky Fingers (called Twin-Lamb Relay in the spec; spec 3.3: "multi-hit skills trigger weapon/elemental enchantments on every hit at 40% power") ----------
 // An "enchantment" here is a RIDER: something another family member left on a monster that the next hit uses up. In data that
 // is a status whose afterHit listener says consume:true (Grace's Squished, Deedee's Spit Shine), with its effects and any mods
 // that carry a `when`.

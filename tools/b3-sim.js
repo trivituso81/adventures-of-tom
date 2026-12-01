@@ -189,7 +189,7 @@ function check() {
   noCrit(()=>{ const {F,u}=fresh('mudling','grace'); const f=U(F,'f0'); f.hp=f.maxHp=9999; act(F,u,'soup_dumpling_squeeze','f0'); ok(!!f.st.squished,'Squished is on');
     F.acting=u; const p=u.pep; act(F,u,'t_racket','f0'); ok(!!f.st.squished&&u.pep===p,'Grace herself does not cash it');
     const rose=F.party[2]; F.acting=rose; const rp=rose.pep; act(F,rose,'t_racket','f0'); ok(!f.st.squished&&rose.pep===rp+1,'Rose gains 1 Pep and the mark is used up'); });
-  // 16. Rose: two hits, and The Floor Is Lava! bonus on a Toasty monster
+  // 16. Rose: two hits, and the Three Nerds bonus on a Toasty monster
   noCrit(()=>{ const {F,u}=fresh('mudling','rose'); const f0=U(F,'f0'),f1=U(F,'f1'); f0.hp=f0.maxHp=f1.hp=f1.maxHp=9999;
     let r=act(F,u,'lamb_tuck_ankle_tackle','f0'); ok(r.beats.filter(b=>b.t==='hit').length===2,'Ankle Tackle hits twice');
     G('b3AddStatus')(F,f0,'toasty',{src:u}); F.acting=u; u.pep=10; r=act(F,u,'the_floor_is_lava','*');

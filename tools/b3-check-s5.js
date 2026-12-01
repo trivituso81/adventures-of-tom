@@ -1,7 +1,7 @@
 // tools/b3-check-s5.js — Battle 3 rule tests for stage 5a: the Traits, the Quirks and the Grand Capstones of the four first Sig
-// Vibes (Frequent Flier, Squishy Collector, Sugar Rush, Neat Freak), and the general pieces they needed: listeners with
+// Vibes (Frequent Flier, Squishy Collector, Candy Crusher, Neat Freak), and the general pieces they needed: listeners with
 // conditions, mods with `when` and `per`, the ops taunt, grant and ruckus, a strip that clears a floor, a ledger that is paid in
-// passes, the granted action, and the one-off Twin-Lamb Relay. `node tools/b3-sim.js check` runs it after stages 1 to 4.
+// passes, the granted action, and the one-off Sticky Fingers. `node tools/b3-sim.js check` runs it after stages 1 to 4.
 // T is what tools/b3-sim.js hands over: G (reads a name out of the rules sandbox), ok(cond, what), near, play, noCrit.
 // These groups use real loadouts (no cfg.plain).
 'use strict';
@@ -125,7 +125,7 @@ module.exports=function(T) {
     ok(near(grace.wait,120*100/stat(grace,'spd')),'Grace waits a Capstone\'s Recovery');
     ok(J(skillsOf(F,rose).map(S=>S.id))===J(['the_floor_is_lava','giddyup_tata_launch','tattered_lamby_boomerang','sofa_cushion_citadel'])&&G('b3Cost')(F,rose,SK.giddyup_tata_launch)===0,'Rose may pick a Skill of 4 Pep or less, free: '+J(skillsOf(F,rose).map(S=>S.id)));
     ok(!act(F,rose,rose.basic,'f0').ok,'not her Basic'); ok(!!F.grant,'a refused pick leaves the door open');
-    const r=act(F,rose,'giddyup_tata_launch','f0'); ok(r.ok&&has(r.beats,'act',x=>x.free)&&hits(r.beats,f0.key).length===2,'she uses "Giddyup, Tata!" Launch at once');
+    const r=act(F,rose,'giddyup_tata_launch','f0'); ok(r.ok&&has(r.beats,'act',x=>x.free)&&hits(r.beats,f0.key).length===2,'she uses One For You, One For Me at once');
     ok(rose.pep===5&&near(rose.wait,w)&&rose.turns===turns,'it costs nothing, and her place on the bar and her turn count do not move: Pep '+rose.pep+', wait '+rose.wait);
     ok(has(r.beats,'grantEnd')&&!has(r.beats,'endTurn')&&F.grant===null,'the free action closes without ending a turn');
     ok(rose.granted===1,'it was her one granted action this round');
@@ -138,9 +138,9 @@ module.exports=function(T) {
   noCrit(()=>{ const {F,grace,rose,f0,f1}=fight(4); next(F); grace.pep=10; f0.hp=f0.maxHp=1; f1.hp=0; f1.ko=true;
     act(F,grace,'colossal_diamond_gold_dumpling',rose.key); const r=act(F,rose,'giddyup_tata_launch','f0'); ok(F.over==='win'&&has(r.beats,'over',x=>x.result==='win'),'a free Skill can win the fight'); });
 
-  // 91. Bouncy Physics: +2% Family Ruckus for each hit of a move that hits more than once
+  // 91. Can't Sit Still: +2% Family Ruckus for each hit of a move that hits more than once
   noCrit(()=>{ const {F,rose,tom,f0}=fight(1); ok(F.ruckus===0,'the gauge starts empty');
-    let b=go(F,rose,'lamb_tuck_ankle_tackle','f0'); ok(F.ruckus===5&&b.filter(x=>x.t==='ruckus'&&x.why==='trait').length===2&&b.filter(x=>x.why==='hits').length===1,'two hits: 2% each from Bouncy Physics and 1% for the second hit: '+F.ruckus);
+    let b=go(F,rose,'lamb_tuck_ankle_tackle','f0'); ok(F.ruckus===5&&b.filter(x=>x.t==='ruckus'&&x.why==='trait').length===2&&b.filter(x=>x.why==='hits').length===1,'two hits: 2% each from Can’t Sit Still and 1% for the second hit: '+F.ruckus);
     rose.pep=10; go(F,rose,'the_floor_is_lava','*'); ok(F.ruckus===13,'three more hits: 3 x 2% and 2 x 1%: '+F.ruckus);
     go(F,rose,'t_clobber','f0'); ok(F.ruckus===13,'a move that hits once adds nothing'); go(F,tom,'t_multi','f0'); ok(F.ruckus===15,'Tom\u2019s three hits add only the 1% each for hits 2 and 3, not Rose\u2019s Trait: '+F.ruckus);
     F.ruckus=99; go(F,rose,'lamb_tuck_ankle_tackle','f0'); ok(F.ruckus===100,'the gauge stops at 100'); });
@@ -155,7 +155,7 @@ module.exports=function(T) {
     h=hits(go(F,tom,'t_clobber','f0'))[0]; ok(h.dmg===base,'the hit after that is back to normal: '+h.dmg);
     add(F,f0,'drenched',{src:tom}); ok(!f0.st.spit_shine,'Drenched from someone else is not shined'); });
 
-  // 93. Twin-Lamb Relay: a rider is held for the later hits of Rose's multi-hit move, at 40%
+  // 93. Sticky Fingers: a rider is held for the later hits of Rose's multi-hit move, at 40%
   noCrit(()=>{ const run=q=>{ const {F,deedee,rose,f0}=fight(5,{deedee:['spit_shine'],rose:q},'bigone'); go(F,deedee,'windex_spritz','f0'); rose.pep=10; const b=go(F,rose,'the_floor_is_lava','*'); return {b,f0,rose,d:hits(b,f0.key).map(x=>x.dmg)}; };
     const A=run(['twin_lamb_relay']),B=run([]),per=stat(A.rose,'atk')/3*100/117,want=k=>Math.round(per*k);
     ok(J(B.d)===J([want(1.3),want(1),want(1)]),'without the Quirk only the first hop gets Spit Shine: '+J(B.d));
@@ -166,15 +166,15 @@ module.exports=function(T) {
   noCrit(()=>{ const {F,deedee,rose,f0}=fight(5,{deedee:['spit_shine'],rose:['twin_lamb_relay']},'bigone'); go(F,deedee,'windex_spritz','f0');
     const h=hits(go(F,rose,'t_clobber','f0'))[0]; ok(h.dmg===Math.round(stat(rose,'atk')*100/117*1.3)&&!f0.st.spit_shine,'a move that hits once uses the rider up as usual'); });
 
-  // 94. Double-Lamby Return-Cart Blitz: six ricochets, capstone power shared; on a Flustered monster each hit is 10% more than the last
+  // 94. Don't Tell Mom: six hits, capstone power shared; on a Flustered monster each hit is 10% more than the last
   noCrit(()=>{ const {F,rose,f0}=fight(4,null,'bigone'); rose.pep=10; const per=stat(rose,'atk')*2.2/6*100/117;
     const b=go(F,rose,'double_lamby_return_cart_blitz','*'),d=hits(b,f0.key).map(x=>x.dmg);
-    ok(d.length===6&&d.every(x=>x===Math.round(per)),'six hits of capstone power shared: '+J(d)); ok(rose.pep===4&&near(rose.wait,120),'6 Pep, Recovery 120'); ok(F.ruckus===17,'Bouncy Physics counts all six, and five hits after the first add 1% each: '+F.ruckus);
+    ok(d.length===6&&d.every(x=>x===Math.round(per)),'six hits of capstone power shared: '+J(d)); ok(rose.pep===4&&near(rose.wait,120),'6 Pep, Recovery 120'); ok(F.ruckus===17,'Can’t Sit Still counts all six, and five hits after the first add 1% each: '+F.ruckus);
     add(F,f0,'flustered',{src:rose}); rose.pep=10; const d2=hits(go(F,rose,'double_lamby_return_cart_blitz','*'),f0.key).map(x=>x.dmg),want=[1,2,3,4,5,6].map(k=>Math.round(per*(1+.1*k)*1.35));
     ok(J(d2)===J(want),'on a Flustered monster: +10% for the 1st up to +60% for the 6th (and Flustered\'s own 35%): '+J(d2)+' want '+J(want)); });
   noCrit(()=>{ const {F,rose,f0,f1}=fight(4); rose.pep=10; const b=go(F,rose,'double_lamby_return_cart_blitz','*'); ok(hits(b).length===6&&hits(b,f0.key).length>0&&hits(b,f1.key).length>0,'the six ricochet between the monsters'); });
 
-  // 95. "It's OUR Longboard Now": 3 hits landed in one turn give 25% Speed until her next turn begins
+  // 95. Sugar Zoomies: 3 hits landed in one turn give 25% Speed until her next turn begins
   noCrit(()=>{ const {F,rose,f0}=fight(5,{rose:['its_our_longboard_now']});
     go(F,rose,'lamb_tuck_ankle_tackle','f0'); ok(!rose.st.our_longboard&&near(rose.wait,80),'two hits are not enough: wait '+rose.wait);
     rose.pep=10; go(F,rose,'the_floor_is_lava','*'); ok(!!rose.st.our_longboard&&near(rose.wait,100*100/125),'three hits: she is back up the bar sooner: wait '+rose.wait);

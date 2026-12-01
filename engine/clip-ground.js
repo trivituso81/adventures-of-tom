@@ -1,7 +1,7 @@
 'use strict';
 // engine/clip-ground.js (rose-lava-xftr, 2026-11-21): something the game draws on the ground under a fighter while a clip plays.
 // Video models would not keep Rose's lava inside the frame (Wan rev 1 to 4, Kling r1: it ran to both side edges), so her
-// The Floor Is Lava! video has no lava and the game draws the pool here, UNDER her and her cushion. An effect, not a pose.
+// The old Floor Is Lava! video (still the clip of Three Nerds, the_floor_is_lava, until Tom makes the Candy Crusher video) has no lava and the game draws the pool here, UNDER her and her cushion. An effect, not a pose.
 // The clip file carries D.ground {kind:'lava', from, full, to} in clip ms (tools/clip-bake/bake_clip.py --ground).
 // Shared by the game (engine/b3-play.js) and the Battle Guide player (battle-guide.html), so both show the same pool.
 // bclipGround(g, D, ms, cx, feetY, u): g a 2D context, cx and feetY the fighter's middle and feet line, u pixels per sprite row.

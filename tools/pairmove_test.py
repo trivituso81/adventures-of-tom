@@ -1,5 +1,6 @@
-# pairmove1 (Tom 2026-11-21 20:07): Rose's "Giddyup, Tata!" Launch can play ONE video that shows Rose and Tom together (anim.pair on the move
-# row in data/b3-kit-rose.js). Usage (repo root): python3 -I tools/pairmove_test.py      prints FAILS: [] when all pass.
+# pairmove1 (Tom 2026-11-21 20:07): a move can play ONE video that shows two family members together (body.pair in the move's spec, engine/b3-clips.js).
+# candycrusher (2026-11-30): no move names a pair any more (Rose's Skill 2 hands a chocolate now, no shoulder ride), so this test puts the pair on
+# the spec of that move (move:giddyup_tata_launch, One For You, One For Me) in the page itself, to keep the engine feature tested. Usage (repo root): python3 -I tools/pairmove_test.py      prints FAILS: [] when all pass.
 #   P1 no two-person clip yet: the move plays Rose's own clip (rose_giddyup) on Rose; Tom is left alone
 #   P2 a two-person clip exists and Tom is standing: Tom's body plays it at Tom's spot, Rose is hidden (not drawn) for its length, the hit lands
 #      after the clip's impact frame, both stand at home again afterwards, no page errors
@@ -35,11 +36,14 @@ with sync_playwright() as pw:
     pg.goto(f'http://127.0.0.1:{port}/index.html'); pg.wait_for_function('()=>window.__LE&&window.__LE.b3Start',timeout=180000); pg.wait_for_timeout(1500)
     pg.evaluate("()=>{ B7.speed=1; b7SetDiff('grace'); b3LabReset(); splash.active=false; document.getElementById('splash').hidden=true; }")
     pg.evaluate(SETUP)
+    PAIR="()=>{ const k='move:giddyup_tata_launch',l=JSON.parse(JSON.stringify(msLive(k))); l.body.pair={with:'tom',clip:'tom_rose_giddyup'}; msSet(k,l); }"
+    pg.evaluate(PAIR)
     def step(dt):
         while dt>1e-6:
             c=min(1/30,dt); pg.evaluate("(dt)=>window.__step(dt)",c); dt-=c
     def start():
         pg.evaluate("()=>{ splash.active=false; document.getElementById('splash').hidden=true; b3Lab(0,{seed:5,party:['tom','rose'],formation:null,foes:[{id:'grump',row:'front'}]}); }")
+        pg.evaluate(PAIR)
         pg.evaluate("()=>{ window.__slow=1; }"); pg.wait_for_function("()=>window.__LE.battle.state==='command'&&B3.actor",timeout=40000)
         pg.evaluate("()=>{ b3cWant('rose_giddyup',60000); }"); pg.wait_for_function("()=>bclipReady('rose_giddyup')",timeout=60000)
     def play():
@@ -54,7 +58,7 @@ with sync_playwright() as pw:
     def leave(): pg.evaluate("()=>{ window.__slow=1; }"); pg.click('#b3-exit'); pg.wait_for_timeout(700)
 
     need(pg.evaluate("()=>{ const a=msAnimOf({t:'act',id:'giddyup_tata_launch',src:'p0'}); return !!a&&a.clip==='rose_giddyup'&&a.pair&&a.pair.with==='tom'&&a.pair.clip==='tom_rose_giddyup'; }"),
-         'the move row names the solo clip and the two-person clip')
+         'the move (with the pair the test put on it) names the solo clip and the two-person clip')
     # P1: no two-person clip
     start(); has=pg.evaluate("()=>!!BCLIPS.tom_rose_giddyup")
     if not has:

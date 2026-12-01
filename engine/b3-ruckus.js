@@ -5,7 +5,7 @@
 // Gains (numbers in B3_RULES.ruckus):
 //   Mix        +5   two different allies hit the same monster with two different flavors inside one round. Counted once per monster per round.
 //   Detonation +8   any Detonation a family member sets off. Gamer's Intuition's +5 is extra on top, as the spec prints it.
-//   Extra hits +1   each hit after the first of a multi-hit move that lands (Bouncy Physics' +2 per hit is extra on top).
+//   Extra hits +1   each hit after the first of a multi-hit move that lands (Can't Sit Still's +2 per hit is extra on top).
 //   Break      +15  a family member's action Breaks a monster.
 // Spends (Dual Ruckus): on an ally's turn, when the next unit on the turn bar is also a family member, the two may spend the gauge in
 // place of the first ally's action. It costs no Pep and the partner keeps their own coming turn (their wait is not touched).

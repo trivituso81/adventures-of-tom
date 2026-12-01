@@ -10,7 +10,21 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 J = lambda p: json.load(open(os.path.join(ROOT, p), encoding='utf-8'))
 OUT = os.path.join(ROOT, 'data', 'guide-manifest.json')
 # the game's names win where a manifest name differs in more than punctuation (Tom: the game is canon)
-RENAMED = {'rose-sr-cap': 'double_lamby_return_cart_blitz', 'nara-ap-s2': 'vacuum_cleaner_bolt', 'boppy-ba-s1': 'lead_sinker_boat_slam'}
+RENAMED = {'rose-sr-cap': 'double_lamby_return_cart_blitz', 'nara-ap-s2': 'vacuum_cleaner_bolt', 'boppy-ba-s1': 'lead_sinker_boat_slam',
+           'rose-sr-basic': 'lamb_tuck_ankle_tackle', 'rose-sr-s1': 'the_floor_is_lava', 'rose-sr-s2': 'giddyup_tata_launch'}
+# candycrusher (Tom 2026-11-30, Set C Mom Said One, claude/candycrusher-proposals.md): Rose's first Vibe is Candy Crusher and its four moves are new
+# treats. The manifests (pipeline files) keep the old words; these rows take the game's name and Vibe, the Set C steps as the motion and the treat
+# effects instead. Timing, beats and library assets stay the manifest's. `reworded` tells the Battle Guide test the effects were replaced on purpose.
+REWORDED = {
+    'rose-sr-basic': {'motion': 'Rose licks a lollipop once and lunges at the monster, then licks it a second time and lunges again.',
+                      'effects': ['vfx_lollipop_lick_sparkle', 'vfx_clobber_double_dust_star']},
+    'rose-sr-s1': {'motion': 'Rose eats one Nerd from the box and jumps on a monster, then a second and a third, each jump higher than the one before.',
+                   'effects': ['vfx_nerds_pop_burst', 'vfx_clobber_3hit_pops']},
+    'rose-sr-s2': {'motion': 'Rose tosses a piece of chocolate to the next family member (their Attack goes up), eats the rest, then jumps, curls into a ball and lands on the monster.',
+                   'effects': ['vfx_ally_atk_up_ring', 'vfx_chocolate_piece_toss', 'vfx_clobber_sizzle_burst']},
+    'rose-sr-cap': {'motion': 'Rainbow sprinkles pour onto Rose\'s ice cream cone, she takes one huge bite, bounces from monster to monster six times, then lands and stands still with a guilty smile.',
+                    'effects': ['vfx_rainbow_sprinkle_pour', 'vfx_rainbow_sprinkle_trail', 'vfx_clobber_6hit_escalating_stars']},
+}
 def norm(s):
     s = re.sub(r"['\u2018\u2019`]", '', s)   # straight and curly apostrophes are the same letter: Don't = Don\u2019t
     s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()
@@ -41,6 +55,9 @@ for p in ('pass1', 'pass2', 'pass3'):
                          'clipWired': bool(sk and G['SP'].get(gid)),   # movebench12: the move's spec names a video (body.clip); a staged move's stage plays over that same video
                          'effectsBuilt': bool(m['id'] in used_by) and all(lib[a]['buildStatus'] != 'todo' for a in used_by.get(m['id'], [])),
                          'sfxWired': False}}          # no SFX files exist; the library names hooks only
+        rw = REWORDED.get(m['id'])
+        if rw and sk:
+            rec.update(name=sk['name'], vibe=(G['V'].get(sk.get('vibe')) or {}).get('name', rec['vibe']), motion=rw['motion'], effects=list(rw['effects']), reworded=True)
         moves.append(rec)
         if not gid: unmatched.append(m['id'] + ': ' + m['name'])
 mi = {m['moveId'] for m in moves if m['moveId']}

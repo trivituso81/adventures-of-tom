@@ -21,8 +21,8 @@
 #      screen. The Speed poke is there because a lone boss that acts once a round cannot out-pace four people using Pick-Me-Up
 #      on each other: at 20x HP the simulator's fight against The Big One runs about 420 turns before the family loses.
 #   4. Landscape: a turn by hand, frames of a whole fight, and EXIT back to the list.
-#   5. Stage 2, once, on the Pond Grump fight (portrait, then a short pass in landscape): Zone One Blockade, "Giddyup, Tata!"
-#      Launch and Wet-Floor Hazard from the SKILLS list; a monster slips and Tom's ward answers; the full status list opens by
+#   5. Stage 2, once, on the Pond Grump fight (portrait, then a short pass in landscape): Zone One Blockade, One For You,
+#      One For Me and Wet-Floor Hazard from the SKILLS list; a monster slips and Tom's ward answers; the full status list opens by
 #      tapping a party card and a monster, and shows every status when the card can only show 3; Pick-Me-Up revives; Suite Door
 #      Slide takes a hit for Grace; Crunchy Sugar-Cube Pop cancels a wind-up. Monsters are aimed by pokes so every run shows each.
 #   6. Stage 3, once, on The Big One (portrait, then a short pass in landscape): Composure pips show under the boss and a Pet Peeve
@@ -39,7 +39,7 @@
 #      Diamond-Gold Dumpling opens the FREE SKILL list for Rose (no way back out of it, FREE on every row) and Rose's free Skill
 #      plays without moving her on the bar; Deedee's Fifty-Year Dust Tsunami scrubs the Crown, leaves the boss Drenched and
 #      Shined and the family with Attack up; Tom's Tarmac Porsche Transfer puts ALL EYES on him and the boss then aims at him;
-#      Rose's Double-Lamby Return-Cart Blitz lands six hits and gives her Speed; Tom steps in for Grace, stamps a Certificate
+#      Rose's Don't Tell Mom lands six hits and gives her Speed; Tom steps in for Grace, stamps a Certificate
 #      (the number on his portrait) and answers with Million-Miler Status; Controller Toss cashes the Certificates; Deedee's
 #      Scrub on the Drenched boss shows Spotless Floor's extra pip.
 #   7. A battle 2 fight still starts and shows its own screen afterwards.
@@ -202,9 +202,9 @@ def stage2_fight(pg,idx):
     pg.keyboard.press('Enter'); fr+=burst(pg,4); wait_cmd(pg)
     if not pg.evaluate("()=>B3.view.u.p1.st.includes('zone_one')&&B3.F.party[1].pep===2"): fails.append(S+'Zone One Blockade is not on Tom, or did not cost 2 Pep')
     if 'BLOCKADE' not in pg.evaluate("()=>document.querySelector('#b3-party .bx-pc[data-i=\"1\"]').textContent"): fails.append(S+"Tom's card does not carry the BLOCKADE chip")
-    # Rose: "Giddyup, Tata!" Launch on the first monster
-    skill(pg,'"Giddyup, Tata!" Launch'); pg.keyboard.press('Enter'); pg.wait_for_timeout(220); pg.keyboard.press('Enter'); fr+=burst(pg,7); wait_cmd(pg)
-    if not pg.evaluate("()=>B3.view.u.p3.st.includes('giddyup')&&B3.view.u.f0.st.includes('toasty')"): fails.append(S+'Giddyup did not buff Deedee or leave Toasty')
+    # Rose: One For You, One For Me on the first monster
+    skill(pg,'One For You, One For Me'); pg.keyboard.press('Enter'); pg.wait_for_timeout(220); pg.keyboard.press('Enter'); fr+=burst(pg,7); wait_cmd(pg)
+    if not pg.evaluate("()=>B3.view.u.p3.st.includes('giddyup')&&B3.view.u.f0.st.includes('toasty')"): fails.append(S+'One For You, One For Me did not buff Deedee or leave Toasty')
     # Deedee: Wet-Floor Hazard, then the Mudling's melee Wobble at Tom
     skill(pg,'Wet-Floor Hazard'); pg.keyboard.press('Enter'); fr+=burst(pg,4)
     for _ in range(40):
@@ -642,14 +642,14 @@ def stage5(pg,lab):
     v=s5(pg); f=shot(pg); f.save(os.path.join(OUT,'b3-s5-free-portrait.png')); caps.append(f)
     need(v['actor']=='rose' and v['grant']=='p2',f"the free Skill should be Rose's to pick: actor {v['actor']}, grant {v['grant']}")
     need(v['free']=='Free Skill for Rose' and not v['back'],f"the list should be headed Free Skill for Rose with no Back row: '{v['free']}', back {v['back']}")
-    need(v['rows']==['The Floor Is Lava!','"Giddyup, Tata!" Launch','Tattered Lamby Boomerang','Sofa-Cushion Citadel'] and all(c=='Free' for c in v['costs']),f"Rose's free choices: {v['rows']} {v['costs']}")
+    need(v['rows']==['Three Nerds','One For You, One For Me','Tattered Lamby Boomerang','Sofa-Cushion Citadel'] and all(c=='Free' for c in v['costs']),f"Rose's free choices: {v['rows']} {v['costs']}")
     need(v['bar'][0]=='p2#1!' and not any(k.endswith('?') for k in v['bar']),f"the bar shows Rose picking, with no ghost (a free Skill moves nobody): {v['bar']}")
     need('Free from Grace' in v['msg'],f"the message line should say it is free: {v['msg']}")
     need('so_satisfying' in v['deedee'] and 'SATISFYING' in v['chips'][3],f"Sensory Satisfying: Deedee is next after Grace and should carry it: {v['deedee']} {v['chips'][3]}")
     pg.keyboard.press('Escape'); pg.wait_for_timeout(200); need(pg.evaluate("()=>B3.ui==='deck'&&!!b3Granted()&&b3Entry().can.ok"),'Esc should not leave the free Skill deck')
     w0=v['roseWait']-0; c0=v['clock']; t0=v['turns']
-    # Rose takes The Floor Is Lava! (Clobber leaves no Prime, so the Tsunami that follows leaves the boss Drenched; the landscape pass takes the Launch)
-    pick_row(pg,'The Floor Is Lava!'); aim(pg,None); caps+=burst(pg,4,330); wait_cmd(pg); pg.wait_for_timeout(300); v=s5(pg)
+    # Rose takes Three Nerds (Clobber leaves no Prime, so the Tsunami that follows leaves the boss Drenched; the landscape pass takes One For You, One For Me)
+    pick_row(pg,'Three Nerds'); aim(pg,None); caps+=burst(pg,4,330); wait_cmd(pg); pg.wait_for_timeout(300); v=s5(pg)
     need(v['grant'] is None and v['roseTurns']==0,f"after the free Skill the door is closed and it was not Rose's turn: grant {v['grant']}, Rose's turns {v['roseTurns']}")
     need(abs((v['roseWait']+v['clock'])-(w0+c0))<1e-6,f"Rose keeps her place on the bar: due at {w0+c0:.2f} before, {v['roseWait']+v['clock']:.2f} after")
     need(v['actor']=='deedee',f"the turn order carries on with Deedee: {v['actor']}")
@@ -663,12 +663,12 @@ def stage5(pg,lab):
     pg.evaluate(S5_PREP); h0=s5(pg)['hp']; use(pg,'Tarmac Porsche Transfer'); caps+=burst(pg,4,330); wait_cmd(pg); pg.wait_for_timeout(300); v=s5(pg); caps.append(shot(pg))
     need('high_beams' in v['tom'] and 'ALL EYES' in v['chips'][1],f"High Beams should be on Tom with its chip: {v['tom']} {v['chips'][1]}")
     need(v['hp']<h0,'the Porsche should hurt the boss')
-    # Rose: Double-Lamby Return-Cart Blitz
+    # Rose: Don't Tell Mom
     if turn_of(pg,'rose',S):
         pg.evaluate("()=>{ B3.F.ruckus=40; }"); r0=s5(pg)['ruckus']; pg.evaluate("()=>{ window.__s5hits=0; if(!window.__s5wrap){ window.__s5wrap=1; const os=b3Show; b3Show=function(b){ if(b.t==='hit'&&b.tgt==='f0'&&b.src==='p2') window.__s5hits++; return os.apply(this,arguments); }; } }")
-        use(pg,'Double-Lamby Return-Cart Blitz'); caps+=burst(pg,7,360); wait_cmd(pg); pg.wait_for_timeout(300); v=s5(pg); caps.append(shot(pg))
+        use(pg,'Don’t Tell Mom'); caps+=burst(pg,7,360); wait_cmd(pg); pg.wait_for_timeout(300); v=s5(pg); caps.append(shot(pg))
         n=pg.evaluate("()=>window.__s5hits"); need(n==6,f'the Blitz should show six hits on the boss: {n}')
-        need(v['ruckus']>=r0+12,f"Bouncy Physics: six hits should add 12% to the gauge: {r0} to {v['ruckus']}")
+        need(v['ruckus']>=r0+12,f"Can't Sit Still: six hits should add 12% to the gauge: {r0} to {v['ruckus']}")
     # The boss has had its first turn by now, with High Beams on Tom: whatever it used, it aimed at Tom
     aimed=pg.evaluate("()=>Object.values(B3.F.foes[0].lastAim||{}).map(x=>x.key)")
     need(len(aimed)>0 and all(k=='p1' for k in aimed),f'with High Beams on Tom the boss should aim at Tom (p1): {aimed}')
@@ -703,7 +703,7 @@ def stage5(pg,lab):
     need(v['actor']=='rose' and v['free']=='Free Skill for Rose',f"landscape: the free Skill list should open for Rose: {v['actor']} '{v['free']}'")
     vis=pg.evaluate("()=>{ const h=document.querySelector('#b3-rows .bx-free'),b=document.getElementById('b3-side').getBoundingClientRect(),r=h.getBoundingClientRect(); return r.width>0&&r.height>0&&r.top>=b.top-1&&r.bottom<=b.bottom+1&&r.left>=b.left-1&&r.right<=b.right+1; }")
     need(vis,'landscape: the FREE SKILL heading is not inside the deck box')
-    pick_row(pg,'"Giddyup, Tata!" Launch'); aim(pg,None); fr+=[R(f) for f in burst(pg,3,400)]; wait_cmd(pg); pg.wait_for_timeout(250)
+    pick_row(pg,'One For You, One For Me'); aim(pg,None); fr+=[R(f) for f in burst(pg,3,400)]; wait_cmd(pg); pg.wait_for_timeout(250)
     need(s5(pg)['actor']=='deedee','landscape: the turn order should carry on with Deedee after the free Skill')
     pg.evaluate(S5_PREP); use(pg,'Fifty-Year Dust Tsunami'); fr+=[R(f) for f in burst(pg,3,400)]; wait_cmd(pg); pg.wait_for_timeout(250); fr.append(R(shot(pg)))
     pg.click('#b3-exit'); pg.wait_for_timeout(500)

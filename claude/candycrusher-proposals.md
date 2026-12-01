@@ -2,7 +2,7 @@
 
 Tom (11-30 15:11): "I feel that Rose's Sugar Rush vibe needs tweaking. first off it should be called Candy Crusher. The moves should all have a theme around her eating a different candy which energizes her - the move should be themed around her having an energy burst from the sugar and going a little wild/cooky. right now all he sugar rush moves are mundane and not related to anything (random). we don't need to change the effects the moves make or the vibe's paradigm, just the animations, names, descriptions. give me 3 proposal sets, each with a subset theme of this."
 
-Status: proposals only. Nothing in the game changed. Tom picks on card t-candy-pick; card c-candycrusher builds the pick.
+Status: BUILT 2026-11-30 as Set C in build `candycrusher` (card c-candycrusher). Prompts are on the jobs rose-tacklelunge v4, rose-lavahop v4, rose-giddyup v11, rose-doublelamby v4; the two-person job tom-rose-giddyup is deleted. Tom makes the videos (card t-candycrusher-anims); the treat effects and stage are card c-candycrusher-stage.
 
 ## What stays the same (facts, from data/b3-kit-rose.js)
 

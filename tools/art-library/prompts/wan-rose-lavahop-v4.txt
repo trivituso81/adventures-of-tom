@@ -6,5 +6,5 @@ A 2D sprite animation of the exact character in the attached first-frame image, 
 CAMERA AND BACKGROUND
 Locked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.
 
-MOTION: DOUBLE LAMBY
-She holds her worn Lamby plush in one hand and raises it high over her head with a solemn face, then tucks her chin and bounces forward onto the balls of her feet twice, like a pinball about to launch. She springs upright with the plush held high for one second in a proud hero pose, then lowers it and returns to her starting relaxed stance. Her other hand stays empty.
+MOTION: THREE NERDS
+She holds a small box of Nerds candy in one hand. She shakes one tiny candy into her mouth and hops once on the spot. She shakes a second candy into her mouth and hops higher. She shakes a third candy into her mouth and hops highest of all. She lands on her feet and holds her starting relaxed stance, the box at her side. Her other hand stays empty.

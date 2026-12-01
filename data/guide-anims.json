@@ -10,8 +10,7 @@
  "unmapped": {
   "jobs": [
    "rose-cushion-kling",
-   "tom-idle-r1replay",
-   "tom-rose-giddyup"
+   "tom-idle-r1replay"
   ],
   "entries": [
    "rose-sleep",
@@ -3483,18 +3482,19 @@
   "move:lamb_tuck_ankle_tackle": {
    "owner": "rose",
    "kind": "move",
-   "name": "Lamb-Tuck Ankle Tackle",
+   "name": "Just One Lick",
    "clip": "rose_tackle",
    "video": true,
    "newClip": "rose_tackle",
    "route": "wan",
    "job": "rose-tacklelunge",
    "entry": "clip-rose-tackle",
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: LAMB-TUCK ANKLE TACKLE\nShe tucks her worn Lamby plush under one arm like a football, drops one shoulder into a low running-back crouch, and makes two quick low tackle crouches to the left, bending at the knees and hips with both feet planted, Lamby held tight under her arm. She hops lightly back onto her starting spot and returns to her starting relaxed stance. Her free hand stays open.",
-   "promptSource": "used",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: JUST ONE LICK\nShe holds a round swirl lollipop in one hand. She licks it once, then makes one quick low lunge to the left with both feet planted. She licks it a second time and makes a second quick low lunge to the left. She returns to her starting relaxed stance and holds it, the lollipop at her side. Her other hand stays empty.",
+   "promptSource": "job",
    "promptRev": 3,
-   "promptFile": null,
+   "promptFile": "tools/art-library/prompts/wan-rose-tacklelunge-v4.txt",
    "madeBy": "wan job rose-tacklelunge rev 3",
+   "madeNote": "made by rev 3",
    "start": "art/clips/start/rose-hero.png",
    "canStart": false,
    "canMake": true,
@@ -3505,7 +3505,7 @@
    "recipe": "strike",
    "figRows": 83,
    "brief": {
-    "name": "Lamb-Tuck Ankle Tackle",
+    "name": "Just One Lick",
     "kind": "move",
     "owner": "rose",
     "desc": "Two quick Clobber hits on one monster.",
@@ -3514,12 +3514,7 @@
     ],
     "shape": "strike",
     "target": "one monster",
-    "does": "Two quick Clobber hits on one monster. (2 hits)",
-    "listRow": {
-     "clip": "Own",
-     "body": "Low pounce, Lamby under one arm (engine plays 2 hits)",
-     "engine": ""
-    }
+    "does": "Two quick Clobber hits on one monster. (2 hits)"
    },
    "what": "move lamb_tuck_ankle_tackle in data/b3-kit-rose.js",
    "slug": "move-lamb-tuck-ankle-tackle"
@@ -3527,18 +3522,19 @@
   "move:the_floor_is_lava": {
    "owner": "rose",
    "kind": "move",
-   "name": "The Floor Is Lava!",
+   "name": "Three Nerds",
    "clip": "rose_lava",
    "video": true,
    "newClip": "rose_lava",
    "route": "wan",
    "job": "rose-lavahop",
    "entry": "clip-rose-lava",
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: THE FLOOR IS LAVA\nShe gasps and looks down at her sneakers, then crouches like a coiled spring. She hops three times in a row on the spot, lifting her knees high and swinging her arms, with a fierce determined face. After the third hop she lands on her toes and holds her starting relaxed stance. Her free hand stays empty.",
-   "promptSource": "used",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: THREE NERDS\nShe holds a small box of Nerds candy in one hand. She shakes one tiny candy into her mouth and hops once on the spot. She shakes a second candy into her mouth and hops higher. She shakes a third candy into her mouth and hops highest of all. She lands on her feet and holds her starting relaxed stance, the box at her side. Her other hand stays empty.",
+   "promptSource": "job",
    "promptRev": 3,
-   "promptFile": null,
+   "promptFile": "tools/art-library/prompts/wan-rose-lavahop-v4.txt",
    "madeBy": "wan job rose-lavahop rev 3",
+   "madeNote": "made by rev 3",
    "start": "art/clips/start/rose-hero.png",
    "canStart": false,
    "canMake": true,
@@ -3549,21 +3545,16 @@
    "recipe": "strike",
    "figRows": 83,
    "brief": {
-    "name": "The Floor Is Lava!",
+    "name": "Three Nerds",
     "kind": "move",
     "owner": "rose",
-    "desc": "Three Clobber hops onto random monsters. Each hop hits 25% harder on a Toasty or Dazzled monster.",
+    "desc": "Three Clobber hits, each on a random monster. Each hit is 25% harder on a Toasty or Dazzled monster.",
     "flavor": [
      "clobber"
     ],
     "shape": "strike",
     "target": "random monsters",
-    "does": "Three Clobber hops onto random monsters. Each hop hits 25% harder on a Toasty or Dazzled monster. (3 hits)",
-    "listRow": {
-     "clip": "Own",
-     "body": "One hop (engine plays it 3 times across foes)",
-     "engine": "Cushion marks"
-    }
+    "does": "Three Clobber hits, each on a random monster. Each hit is 25% harder on a Toasty or Dazzled monster. (3 hits)"
    },
    "what": "move the_floor_is_lava in data/b3-kit-rose.js",
    "slug": "move-the-floor-is-lava"
@@ -3571,18 +3562,19 @@
   "move:giddyup_tata_launch": {
    "owner": "rose",
    "kind": "move",
-   "name": "\"Giddyup, Tata!\" Launch",
+   "name": "One For You, One For Me",
    "clip": "rose_giddyup",
    "video": true,
    "newClip": "rose_giddyup",
    "route": "wan",
    "job": "rose-giddyup",
    "entry": "clip-rose-giddyup",
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: GIDDYUP LAUNCH\nFrom her starting relaxed stance, she circles one hand above her head like a cowgirl shouting giddyup, then crouches and leaps straight up once, hugging her knees in a tight cannonball at the top of the jump, and lands on her feet. Without jumping again, she returns to her starting relaxed stance.",
-   "promptSource": "used",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: ONE FOR YOU, ONE FOR ME\nShe holds a chocolate bar in one hand. She snaps off one piece and tosses it gently to her right, out of the picture, then eats the rest of the bar in one bite. She crouches and leaps straight up once, hugging her knees in a tight cannonball at the top of the jump, and lands on her feet. Without jumping again, she returns to her starting relaxed stance.",
+   "promptSource": "job",
    "promptRev": 10,
-   "promptFile": null,
+   "promptFile": "tools/art-library/prompts/wan-rose-giddyup-v11.txt",
    "madeBy": "wan job rose-giddyup rev 10",
+   "madeNote": "made by rev 10",
    "start": "art/clips/start/rose-hero.png",
    "canStart": false,
    "canMake": true,
@@ -3593,22 +3585,17 @@
    "recipe": "strike",
    "figRows": 83,
    "brief": {
-    "name": "\"Giddyup, Tata!\" Launch",
+    "name": "One For You, One For Me",
     "kind": "move",
     "owner": "rose",
-    "desc": "Rose climbs the next family member in line: they get 20% more Attack for 2 turns. Then she cannonballs one monster for a heavy Sizzle and Clobber hit.",
+    "desc": "The next family member in line gets 20% more Attack for 2 turns. Then one heavy Sizzle and Clobber hit on one monster.",
     "flavor": [
      "sizzle",
      "clobber"
     ],
     "shape": "strike",
     "target": "one monster",
-    "does": "Rose climbs the next family member in line: they get 20% more Attack for 2 turns. Then she cannonballs one monster for a heavy Sizzle and Clobber hit. (1 hit)",
-    "listRow": {
-     "clip": "Own + painted extra",
-     "body": "Cannonball jump",
-     "engine": "Painted Rose-on-Tom's-shoulders picture for the climb"
-    }
+    "does": "The next family member in line gets 20% more Attack for 2 turns. Then one heavy Sizzle and Clobber hit on one monster. (1 hit)"
    },
    "what": "move giddyup_tata_launch in data/b3-kit-rose.js",
    "slug": "move-giddyup-tata-launch"
@@ -3616,18 +3603,19 @@
   "move:double_lamby_return_cart_blitz": {
    "owner": "rose",
    "kind": "move",
-   "name": "Double-Lamby Return-Cart Blitz",
+   "name": "Don’t Tell Mom",
    "clip": "rose_doublelamby",
    "video": true,
    "newClip": "rose_doublelamby",
    "route": "wan",
    "job": "rose-doublelamby",
    "entry": null,
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: DOUBLE LAMBY\nShe holds her worn Lamby plush in one hand and raises it high over her head with a solemn face, then tucks her chin and dips her knees twice with both feet flat on the ground, like a pinball about to launch. She springs upright with the plush held high for one second in a proud hero pose, then lowers it and returns to her starting relaxed stance. Her other hand stays empty.",
-   "promptSource": "used",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: DON'T TELL MOM\nShe holds an ice cream cone covered in rainbow sprinkles in one hand and takes one huge bite. She bounces up and down on the spot six times in a row, quick and springy. After the sixth bounce she lands, stands still with a small guilty smile, and holds that pose for the rest of the clip with the cone at her side. Her other hand stays empty.",
+   "promptSource": "job",
    "promptRev": 3,
-   "promptFile": null,
+   "promptFile": "tools/art-library/prompts/wan-rose-doublelamby-v4.txt",
    "madeBy": "wan job rose-doublelamby rev 3",
+   "madeNote": "made by rev 3",
    "start": "art/clips/start/rose-hero.png",
    "canStart": false,
    "canMake": true,
@@ -3638,16 +3626,16 @@
    "recipe": "strike",
    "figRows": 83,
    "brief": {
-    "name": "Double-Lamby Return-Cart Blitz",
+    "name": "Don’t Tell Mom",
     "kind": "move",
     "owner": "rose",
-    "desc": "Six Clobber ricochets onto random monsters. On a Flustered monster each one hits harder than the last: 10% more for the 1st, up to 60% more for the 6th.",
+    "desc": "Six Clobber hits, each on a random monster. On a Flustered monster each hit is harder than the last: 10% more for the 1st, up to 60% more for the 6th.",
     "flavor": [
      "clobber"
     ],
     "shape": "strike",
     "target": "random monsters",
-    "does": "Six Clobber ricochets onto random monsters. On a Flustered monster each one hits harder than the last: 10% more for the 1st, up to 60% more for the 6th. (6 hits)"
+    "does": "Six Clobber hits, each on a random monster. On a Flustered monster each hit is harder than the last: 10% more for the 1st, up to 60% more for the 6th. (6 hits)"
    },
    "what": "move double_lamby_return_cart_blitz in data/b3-kit-rose.js",
    "slug": "move-double-lamby-return-cart-blitz"

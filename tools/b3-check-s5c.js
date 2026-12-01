@@ -41,7 +41,7 @@ module.exports=function(T) {
   noCrit(()=>{ const {F,rose}=fight(); rose.pep=3; roundStart(F,[]); ok(F.round===2&&rose.pep===4,'round 2: +1 Pep: '+rose.pep);
     roundStart(F,[]); ok(F.round===3&&rose.pep===4,'round 3: nothing: '+rose.pep); const b=[]; roundStart(F,b); ok(F.round===4&&rose.pep===5&&has(b,'passive',x=>x.id==='well_loved_original'),'round 4: +1 again and the screen says so: '+rose.pep); });
   noCrit(()=>{ const {F,grace}=fight(); grace.pep=3; roundStart(F,[]); ok(grace.pep===3,'only Rose, and only when it is her Main Vibe\'s Trait: Grace '+grace.pep); });
-  noCrit(()=>{ const F=NF({party:LAB,level:2,seed:5,formation:'mudling',loadouts:book({},[])}),rose=F.party.find(p=>p.id==='rose'); rose.pep=3; roundStart(F,[]); ok(rose.pep===3,'Sugar Rush as Main: nothing'); });
+  noCrit(()=>{ const F=NF({party:LAB,level:2,seed:5,formation:'mudling',loadouts:book({},[])}),rose=F.party.find(p=>p.id==='rose'); rose.pep=3; roundStart(F,[]); ok(rose.pep===3,'Candy Crusher as Main: nothing'); });
 
   // 116. Tattered Lamby Boomerang: a light Clobber throw, Lamby stuck on the monster, and the tackle when Rose's next turn begins
   noCrit(()=>{ const {F,rose,f0,f1}=fight(); rose.pep=5; const b=go(F,rose,'tattered_lamby_boomerang','f0'),h=hits(b,'f0');

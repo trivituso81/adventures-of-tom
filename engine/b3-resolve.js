@@ -281,7 +281,7 @@ function b3Hit(F,c,t,per,flavors,e,single) {
   const mc=ta?0:b3MissChance(a); if(mc>0&&b3Rand(F)<mc) { B.push({t:'miss',src:a.key,tgt:t.key,why:'acc',g:c.g}); return; }
   // A pierce hit (Stunt-Double Squirrel Intercept) ignores Evasion and shields. A hit that is part of a party-wide act is `wide`.
   const ev=pierce||ta?0:b3Evasion(t,!single,{F,c,a,t,fl:flavors[0]}); if(ev>0&&b3Rand(F)<ev) { B.push({t:'miss',src:a.key,tgt:t.key,why:'dodge',g:c.g}); b3Fire(F,'dodge',{src:a,tgt:t,g:c.g},B); return; }
-  c.landed=(c.landed||0)+1;   // hits this action has landed so far ("It's OUR Longboard Now")
+  c.landed=(c.landed||0)+1;   // hits this action has landed so far (Sugar Zoomies)
   // Family Ruckus: each hit after the first of a multi-hit move that lands (engine/b3-ruckus.js).
   if(a.side==='party'&&t.side==='foe'&&e.power==null&&c.skill&&b3HitsOf(a,c.skill)>1&&(c.hitNo||0)>=1) b3RuckusAdd(F,B,c.g,B3_RULES.ruckus.extraHit,a.key,'hits');
   // One crit roll per hit: base rate, the attacker's own bonus, and what the target gives away (Dazzled).
@@ -414,7 +414,7 @@ function b3Act(F,u,skillId,optKey) {
   b3Fire(F,'actionDeclared',{src:u,g:'pre'},beats);
   b3RunEffects(F,c,S.target==='either'&&O.ally?S.allyEffects:S.effects);   // Baby-Wipe Swipe: a family member gets the ally branch
   c.g='post';
-  b3RelayEnd(F,c);       // riders Twin-Lamb Relay held for the later hits come off now
+  b3RelayEnd(F,c);       // riders Sticky Fingers held for the later hits come off now
   b3SpendCounters(F,c);  // counters a bonus cashed in (Upgrade Certificate) go back to 0
   // A Skill's own printed Composure number, on every monster it hit (or aimed at, when it deals no damage).
   if(S.composure) for(const t of (c.hit.length?c.hit:c.targets)) b3Pips(c,t,S.composure);

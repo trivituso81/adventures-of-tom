@@ -6,7 +6,7 @@
   "gameFamilyMoves": 121,
   "gameMovesWithNoManifestEntry": 0,
   "libraryAssets": 37,
-  "effectNamesUsed": 276
+  "effectNamesUsed": 277
  },
  "unmatched": [
   "univ-double-team: Double Team",
@@ -309,9 +309,9 @@
    "manifestId": "rose-sr-basic",
    "pass": "pass1",
    "owner": "Rose",
-   "vibe": "Sugar Rush",
+   "vibe": "Candy Crusher",
    "tier": "Basic Action",
-   "name": "Lamb-Tuck Ankle Tackle",
+   "name": "Just One Lick",
    "moveId": "lamb_tuck_ankle_tackle",
    "seconds": 2.7,
    "frames": 65,
@@ -322,8 +322,9 @@
    ],
    "contactSec": 1,
    "hitStopFrames": 3,
-   "motion": "Rose (six-year-old) tucks her worn tattered plush Lamby securely under one arm like a football, drops her shoulder in a fierce running-back crouch, performs two rapid low tackle-step lunges in-place, then hops lightly back to idle.",
+   "motion": "Rose licks a lollipop once and lunges at the monster, then licks it a second time and lunges again.",
    "effects": [
+    "vfx_lollipop_lick_sparkle",
     "vfx_clobber_double_dust_star"
    ],
    "libraryAssets": [
@@ -337,15 +338,16 @@
     "clipWired": true,
     "effectsBuilt": true,
     "sfxWired": false
-   }
+   },
+   "reworded": true
   },
   {
    "manifestId": "rose-sr-s1",
    "pass": "pass1",
    "owner": "Rose",
-   "vibe": "Sugar Rush",
+   "vibe": "Candy Crusher",
    "tier": "Skill 1",
-   "name": "The Floor Is Lava!",
+   "name": "Three Nerds",
    "moveId": "the_floor_is_lava",
    "seconds": 3.5,
    "frames": 85,
@@ -356,10 +358,9 @@
    ],
    "contactSec": 1.15,
    "hitStopFrames": 3,
-   "motion": "Rose clutches tattered Lamby tightly, gasps looking down at her sneakers, crouches like a coiled spring, performs three crisp rhythmic high-knee rebound hops in-place with fierce determination, and lands neatly on her toes back in idle.",
+   "motion": "Rose eats one Nerd from the box and jumps on a monster, then a second and a third, each jump higher than the one before.",
    "effects": [
-    "vfx_floor_molten_lava_pool",
-    "vfx_floating_sofa_cushions",
+    "vfx_nerds_pop_burst",
     "vfx_clobber_3hit_pops"
    ],
    "libraryAssets": [
@@ -373,15 +374,16 @@
     "clipWired": true,
     "effectsBuilt": true,
     "sfxWired": false
-   }
+   },
+   "reworded": true
   },
   {
    "manifestId": "rose-sr-s2",
    "pass": "pass1",
    "owner": "Rose",
-   "vibe": "Sugar Rush",
+   "vibe": "Candy Crusher",
    "tier": "Skill 2",
-   "name": "\"Giddyup, Tata!\" Launch",
+   "name": "One For You, One For Me",
    "moveId": "giddyup_tata_launch",
    "seconds": 4.4,
    "frames": 105,
@@ -392,10 +394,10 @@
    ],
    "contactSec": 2.35,
    "hitStopFrames": 5,
-   "motion": "Rose snaps tiny aviator goggles onto tattered Lamby, hops enthusiastically upward tapping an ally shoulder gesture, curls tightly into a compact airborne cannonball tuck in-place, then uncurls and sticks a crisp sneaker landing back to idle.",
+   "motion": "Rose tosses a piece of chocolate to the next family member (their Attack goes up), eats the rest, then jumps, curls into a ball and lands on the monster.",
    "effects": [
     "vfx_ally_atk_up_ring",
-    "vfx_sizzle_friction_comet",
+    "vfx_chocolate_piece_toss",
     "vfx_clobber_sizzle_burst"
    ],
    "libraryAssets": [
@@ -410,15 +412,16 @@
     "clipWired": true,
     "effectsBuilt": true,
     "sfxWired": false
-   }
+   },
+   "reworded": true
   },
   {
    "manifestId": "rose-sr-cap",
    "pass": "pass1",
    "owner": "Rose",
-   "vibe": "Sugar Rush",
+   "vibe": "Candy Crusher",
    "tier": "Grand Capstone",
-   "name": "Double-Lamby Pinball Blitz",
+   "name": "Don’t Tell Mom",
    "moveId": "double_lamby_return_cart_blitz",
    "seconds": 7.2,
    "frames": 173,
@@ -429,9 +432,10 @@
    ],
    "contactSec": 2.3,
    "hitStopFrames": 4,
-   "motion": "Rose holds worn tattered Lamby in her left hand and spotless white Backup Lamby in her right, hoists both Lambies skyward in solemn twin-plushie focus, tucks both Lambies forward into a rapid tucked pinball roll cycle in-place, then springs upright holding both Lambies high in a 1-second hero pose before settling to idle.",
+   "motion": "Rainbow sprinkles pour onto Rose's ice cream cone, she takes one huge bite, bounces from monster to monster six times, then lands and stands still with a guilty smile.",
    "effects": [
-    "vfx_twin_lamby_speed_ribbons",
+    "vfx_rainbow_sprinkle_pour",
+    "vfx_rainbow_sprinkle_trail",
     "vfx_clobber_6hit_escalating_stars"
    ],
    "libraryAssets": [
@@ -445,7 +449,8 @@
     "clipWired": true,
     "effectsBuilt": true,
     "sfxWired": false
-   }
+   },
+   "reworded": true
   },
   {
    "manifestId": "amy-fq-basic",

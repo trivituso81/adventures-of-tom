@@ -6,5 +6,5 @@ A 2D sprite animation of the exact character in the attached first-frame image, 
 CAMERA AND BACKGROUND
 Locked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.
 
-MOTION: GIDDYUP LAUNCH
-From her starting relaxed stance, she twirls one hand above her head like a cowgirl shouting giddyup, then crouches and leaps straight up once, hugging her knees in a tight cannonball at the top of the jump, and lands on her feet. Without jumping again, she returns to her starting relaxed stance.
+MOTION: DON'T TELL MOM
+She holds an ice cream cone covered in rainbow sprinkles in one hand and takes one huge bite. She bounces up and down on the spot six times in a row, quick and springy. After the sixth bounce she lands, stands still with a small guilty smile, and holds that pose for the rest of the clip with the cone at her side. Her other hand stays empty.

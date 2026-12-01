@@ -167,7 +167,7 @@ module.exports=function(T) {
     G('b3EndStatus')(F,sk,'guard_stance'); add(F,sk,'jitterflight',{src:sk}); add(F,sk,'mend',{src:sk}); mine(F,u); u.pep=10; h=hits(act(F,u,'hand_me_my_glasses_scrub',sk.key).beats)[0];
     ok(h.dmg===Math.round(26*100/114*1.5*.8)&&!sk.st.mend,'two buffs scrubbed: +50%: '+h.dmg);
     mine(F,u); u.pep=10; h=hits(act(F,u,'hand_me_my_glasses_scrub',sk.key).beats)[0]; ok(h.dmg===Math.round(26*100/114*.8),'no buff, no bonus: '+h.dmg); });
-  // 40. "Giddyup, Tata!" Launch: +20% Attack for the next family member in line, then a heavy Sizzle and Clobber hit
+  // 40. One For You, One For Me: +20% Attack for the next family member in line, then a heavy Sizzle and Clobber hit
   noCrit(()=>{ const {F,u,P,f0}=upTo({party:BASE,formation:'mudling'},'rose'); tough(F); u.pep=4;
     const f1=F.foes[1],r=act(F,u,'giddyup_tata_launch','f1'),h=hits(r.beats);
     ok(r.ok&&u.pep===0,'Giddyup costs 4 Pep'); ok(!!P.deedee.st.giddyup&&near(G('b3Stat')(P.deedee,'atk'),26*1.2),'the next family member in line (Deedee) gets +20% Attack');

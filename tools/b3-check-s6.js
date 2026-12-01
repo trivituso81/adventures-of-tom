@@ -10,7 +10,7 @@ module.exports=function(T) {
     ['b3NewFight','b3Next','b3Act','B3_SKILLS','b3AddStatus','b3Stat','b3NewLoadout','b3Auto','b3RuckusPlan','b3Ruckus','b3AutoRuckus','b3KoCheck','b3Options'].map(G);
   const PARTY=['grace','tom','rose','deedee'],J=x=>JSON.stringify(x),RULES=G('B3_RULES'),R=RULES.ruckus,PW=RULES.power;
   const bad0=J(G('b3CheckData')());
-  // The Sig Vibes as the party walks in with them: Grace Squishy Collector, Tom Frequent Flier, Rose Sugar Rush, Deedee Neat Freak.
+  // The Sig Vibes as the party walks in with them: Grace Squishy Collector, Tom Frequent Flier, Rose Candy Crusher, Deedee Neat Freak.
   const fight=(cfg)=>{ const B={}; for(const id of PARTY) B[id]=newL(id,5);
     const F=NF(Object.assign({party:PARTY,level:2,seed:5,formation:'mudling',loadouts:B},cfg||{}));
     const P={}; for(const p of F.party) { P[p.id]=p; p.hp=p.maxHp=Math.max(p.maxHp,400); }
@@ -55,7 +55,7 @@ module.exports=function(T) {
     b=go(F,tom,'t6_multi','f0'); ok(gain(b,'hits')===2&&F.ruckus===2,'three hits: the second and third add 1 each: '+F.ruckus); });
   noCrit(()=>{ const {F,tom,f0}=fight(); SK.t6_multi.flavor=['clobber','racket']; const b=go(F,tom,'t6_multi','f0'); SK.t6_multi.flavor=['clobber'];
     ok(gain(b,'hits')===2,'a two-flavor hit counts once, not once per flavor part: '+gain(b,'hits')); });
-  noCrit(()=>{ const {F,tom,rose,f0}=fight(); const mu=has(go(F,rose,'lamb_tuck_ankle_tackle','f0'),'ruckus'); ok(F.ruckus===5,'Rose’s Basic (2 hits): 2 x 2% from Bouncy Physics and 1% for the second hit: '+F.ruckus); });
+  noCrit(()=>{ const {F,tom,rose,f0}=fight(); const mu=has(go(F,rose,'lamb_tuck_ankle_tackle','f0'),'ruckus'); ok(F.ruckus===5,'Rose’s Basic (2 hits): 2 x 2% from Can’t Sit Still and 1% for the second hit: '+F.ruckus); });
   noCrit(()=>{ const {F,tom,f0}=fight(); f0.maxPips=f0.pips=1; f0.peeves=['clobber']; const b=go(F,tom,'t6_clobber','f0'); ok(f0.pips===0&&has(b,'break')&&gain(b,'break')===15&&F.ruckus===15,'a Break fills 15: '+F.ruckus); });
   noCrit(()=>{ const {F,tom,f0}=fight({ruckus:95}); add(F,f0,'dazzled',{src:tom}); const b=go(F,tom,'t6_racket','f0'); ok(F.ruckus===100,'the gauge stops at 100: '+F.ruckus); });
   noCrit(()=>{ const {F,grace,tom,f0}=fight(); f0.maxPips=f0.pips=1; go(F,tom,'t6_clobber','f0'); f0.peeves=['racket']; const b=go(F,grace,'t6_racket','f0');

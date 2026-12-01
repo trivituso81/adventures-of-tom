@@ -6,5 +6,5 @@ A 2D sprite animation of the exact character in the attached first-frame image, 
 CAMERA AND BACKGROUND
 Locked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.
 
-MOTION: LAMB-TUCK ANKLE TACKLE
-She tucks her worn Lamby plush under one arm like a football, drops one shoulder into a low running-back crouch, and makes two quick low tackle lunges to the left on the spot. She hops lightly back onto her starting spot and returns to her starting relaxed stance. Her free hand stays open.
+MOTION: ONE FOR YOU, ONE FOR ME
+She holds a chocolate bar in one hand. She snaps off one piece and tosses it gently to her right, out of the picture, then eats the rest of the bar in one bite. She crouches and leaps straight up once, hugging her knees in a tight cannonball at the top of the jump, and lands on her feet. Without jumping again, she returns to her starting relaxed stance.

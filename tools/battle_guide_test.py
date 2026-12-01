@@ -243,7 +243,7 @@ with sync_playwright() as p:
             if not r.get('motion'): bad.append('move ' + m['id'] + ' has no motion text')
             if bool(m['reactiveCounterClip']) != bool(r.get('counterClip')): bad.append('move ' + m['id'] + ' lost its counter clip flag')
             names = set(r.get('effects', []))
-            for raw in m['engineSpec']['vfxPrimitives']:
+            for raw in ([] if r.get('reworded') else m['engineSpec']['vfxPrimitives']):   # candycrusher: a reworded row (REWORDED in manifest_crosswalk.py) replaced its effects on purpose
                 for t in re.findall(r'vfx_[a-z0-9_]+', raw)[:1]:
                     if t not in names: bad.append('move ' + m['id'] + ' is missing effect ' + t)
             for a in r.get('libraryAssets', []):

@@ -297,7 +297,7 @@ ix = main_file('index.html')
 ok('data/clips/t-pass.js' in ix and 'data/clips/t-edge.js' in ix and ix.count('data/clips/t-pass.js') == 1, 'B1 index.html loads both new clip files once', ix)
 ok("bclipDefine(\"t_pass\"" in main_file('data/clips/t-pass.js') and 'wanbulk t-wan run' in main_file('data/clips/t-pass.js'), 'B1 the clip file is the real baker output (key t_pass) with a Baked from stamp')
 def spec_live(f): return json.loads(main_file('data/moves/' + f))['live']['body']
-ok(spec_live('move-lamb-tuck-ankle-tackle.json').get('clip') == 't_pass' and "t_pass" in main_file('data/move-specs.js'), 'B1 the spec of the Lamb-Tuck Ankle Tackle now names t_pass (movebench12: the kit row holds no video)', spec_live('move-lamb-tuck-ankle-tackle.json'))
+ok(spec_live('move-lamb-tuck-ankle-tackle.json').get('clip') == 't_pass' and "t_pass" in main_file('data/move-specs.js'), 'B1 the spec of Just One Lick (lamb_tuck_ankle_tackle) now names t_pass (movebench12: the kit row holds no video)', spec_live('move-lamb-tuck-ankle-tackle.json'))
 ok(spec_live('body-rose-dance.json').get('clip') == 't_edge', 'B2 the spec body:rose:dance names t_edge (a body state wired)', spec_live('body-rose-dance.json'))
 ok(sh('git', '--git-dir', bare, 'log', '--format=%s', '-3', 'main').stdout.count('wan: 2 battle videos from board card t-wan baked and wired') == 1, 'B1 one commit for the whole run')
 ok(open(os.path.join(repo1, 'bump.log')).read().strip().startswith('wanbulk-twan-'), 'B1 bump_tags was called with the build name')
