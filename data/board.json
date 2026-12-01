@@ -13296,6 +13296,29 @@
     }
    ],
    "done": "2026-11-30"
+  },
+  {
+   "id": "b-guideuse-46566079146",
+   "tag": "guideuse-46566079146",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-11-30",
+   "theme": "Battle System",
+   "title": "Glitter-Brush Flick (grace) now plays a video chosen in the Battle Guide",
+   "next": "Done: Glitter-Brush Flick (grace) now plays a video chosen in the Battle Guide",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as guideuse-46566079146. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30"
   }
  ],
  "sessions": [
@@ -13307,6 +13330,18 @@
    "tags": [],
    "cards": [
     "c-gracestage"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGuC4Z1JyNh6PjdoNL",
+   "title": "Fix: Grace glides instead of running to the monster",
+   "first": "2026-11-30T19:13:19-08:00",
+   "last": "2026-11-30T19:13:47-08:00",
+   "tags": [
+    "squeezefix1"
+   ],
+   "cards": [
+    "c-squeezefix1"
    ]
   },
   {
@@ -21110,8 +21145,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "045887d42ad843353f7c32c5ce91ac6a47cb3a95",
- "synced_at": "2026-12-01T03:04:36+00:00",
+ "synced": "9b199f6b5acee45d7f3dd25ceec8cb40a68c0134",
+ "synced_at": "2026-12-01T03:14:35+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
