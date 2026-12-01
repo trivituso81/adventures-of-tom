@@ -8230,8 +8230,8 @@
    "note": "",
    "cap": 1,
    "at": "2026-12-01T04:49:19Z",
-   "state": "checking",
-   "since": "2026-12-01T04:52:32Z",
+   "state": "done",
+   "since": "2026-12-01T04:54:08Z",
    "run": 46578501273,
    "fal": {
     "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -8244,7 +8244,23 @@
    "cost": 0.5,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/move-lamb-tuck-ankle-tackle/t2.js",
+    "img": "takes/move-lamb-tuck-ankle-tackle/t2.webp",
+    "frames": 50,
+    "kb": 768,
+    "words": "0 to 147 step 3, impact 63, 1.5x",
+    "gate": {
+     "hold": false,
+     "reasons": [],
+     "faults": [],
+     "vision_ran": true,
+     "spent": 0.0064,
+     "error": null,
+     "words": "The clip gate found nothing wrong."
+    },
+    "n": 2
+   },
    "use": null,
    "left": false,
    "dry": false,
