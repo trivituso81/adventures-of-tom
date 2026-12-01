@@ -1792,6 +1792,15 @@
    "source": "wan-gen run",
    "at": "2026-12-01T07:48:44Z",
    "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46599821733"
+  },
+  {
+   "service": "xai",
+   "date": "2026-12-01",
+   "amount": 0.0477,
+   "what": "Art Library pictures and their QA checks made on xAI by the art-gen Action (stage-rose-nerd)",
+   "source": "art-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/46752873095",
+   "at": "2026-12-01T21:48:40Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46752873095"
   }
  ],
  "balances": [
