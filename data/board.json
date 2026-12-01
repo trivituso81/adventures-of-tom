@@ -13731,7 +13731,7 @@
    "id": "c-candylen",
    "tag": "candylen",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Candy Crusher video lengths: 3, 4, 5 and 7 seconds",
@@ -13752,6 +13752,14 @@
     {
      "d": "2026-11-30",
      "t": "Tom (20:36): \"capstones are not 5 seconds\". Ladder found in claude/move-staging-plan.md section 3 (Tom 10:09): Basic 2 to 3 s, Skill 1 3 to 4 s, Skill 2 4 to 5 s, Capstone 6 to 8 s. Jobs set to 3, 4, 5, 7."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as candylen: Rose's four Candy Crusher videos get the right lengths"
     }
    ],
    "prompt": {
@@ -13762,7 +13770,8 @@
     "model": "Claude Sonnet 5.5 (row B: written steps)",
     "effort": "low (one known edit)",
     "text": "Read CLAUDE.md and card c-candylen in data/board.json. Your first push is the commit board: start c-candylen. Set duration and bake speed of rose-tacklelunge, rose-lavahop, rose-giddyup, rose-doublelamby in tools/art-library/wangen-jobs.json as the card says. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-11-30"
   }
  ],
  "sessions": [
@@ -13774,6 +13783,18 @@
    "tags": [],
    "cards": [
     "c-gracestage"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukErne92E1i87HZCNk1",
+   "title": "Candy Crusher video lengths: 3, 4, 5 and 7 seconds",
+   "first": "2026-11-30T20:37:17-08:00",
+   "last": "2026-11-30T20:37:44-08:00",
+   "tags": [
+    "candylen"
+   ],
+   "cards": [
+    "c-candylen"
    ]
   },
   {
@@ -21626,8 +21647,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "a6fc3c7da7b0268e4dd94cd10791435a0239b084",
- "synced_at": "2026-12-01T04:37:08+00:00",
+ "synced": "24bbe5107f1bb00e68352b1d93e5a7177e99a557",
+ "synced_at": "2026-12-01T04:38:02+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
