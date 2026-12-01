@@ -8,7 +8,7 @@
 // Assets (data/stage/*.js, baked by tools/clip-bake/bake_stage.py) are lazy atlases named clip_stage_<owner>-<name>: they are asked for through B3C.need like a clip,
 // so they count toward the clip memory limit (b3cLoaded) and are released with the clips.
 // Field: the monsters stand on the LEFT, the party on the right; a fighter faces left.
-const B3G={at:null,stand:{},A:{},els:[],ins:[],words:[],dim:{from:0,to:0,t0:0,dur:0},shake:null,glows:[],run:null,hits:0};
+const B3G={at:null,stand:{},A:{},els:[],ins:[],words:[],cutins:[],dim:{from:0,to:0,t0:0,dur:0},shake:null,glows:[],run:null,hits:0};
 const B3G_KEEP=9000;   // ms an asset stays wanted after it was last asked for
 
 // The baked stage assets (data/stage/*.js, written by tools/clip-bake/bake_stage.py) call b3gDefine; those files load right after this one (index.html).
@@ -24,7 +24,10 @@ const b3gAssetsOf=R=>Object.keys(R.assets||{});
 // movebench2: cfg.bench is set only by the Move Workbench preview fight (engine/b3-bench.js). There, a row whose body video is not made yet plays its stage steps,
 // effects, freeze, shake and sounds over the mover's idle video, and the pictures of its marks fall at 24 pictures a second inside its budget. The game never sets it.
 const b3gBench=()=>!!(typeof B3!=='undefined'&&B3.active&&B3.cfg&&B3.cfg.bench);
-const b3gNoVideo=R=>!!(R&&R.body&&(R.nobody||(!BCLIPS[R.body.clip]&&b3gBench())));   // movebench15: a row with no body at all (the Family Ruckus, R.nobody) always plays on the stand-in, in the game too
+// movefile1: a move that is being assembled from parts (spec `assembling: true`) plays on stand-ins for the clips and pictures that are not made yet, in the Move Workbench and in the Battle Lab (cfg.lab), never in a story fight.
+const b3gAssembling=R=>!!(R&&R.assembling&&typeof B3!=='undefined'&&B3.active&&B3.cfg&&(B3.cfg.bench||B3.cfg.lab));
+const b3gPartsOf=R=>R&&R.parts&&R.parts.length?R.parts:null;   // movefile1: body.parts of the spec, in the order they play
+const b3gNoVideo=R=>!!(R&&R.body&&(R.nobody||(!BCLIPS[R.body.clip]&&(b3gBench()||b3gAssembling(R)))));   // movebench15: a row with no body at all (the Family Ruckus, R.nobody) always plays on the stand-in, in the game too
 // The stand-in for the missing clip: as long as the row's budget, with a picture every 1/24 s (a mark {pic:n} is n/24 s, never past 95% of the budget).
 function b3gStandIn(R) {
   const key=R.body.clip+'|'+(R.budget||3); if(B3G.stand[key]) return B3G.stand[key];
@@ -35,16 +38,19 @@ const b3gClipOf=R=>BCLIPS[R.body.clip]?b3cCut(BCLIPS[R.body.clip],R.body.cut):(b
 // A row is usable when its body clip and every asset are baked into this build (otherwise the move plays what it plays today).
 // movebench10: in the workbench preview only (cfg.pink, set by engine/b3-bench.js; never by the game or the golden recorder) an object with no baked picture is a pink dashed box of its size, so a row whose picture is
 // not made yet still plays its stage. The game plays a row only when every picture is baked, as before.
-const b3gPink=()=>!!(typeof B3!=='undefined'&&B3.active&&B3.cfg&&B3.cfg.pink);
-const b3gDefined=R=>!!(R&&R.body&&(R.nobody?(b3gPink()||b3gAssetsOf(R).every(k=>B3G.A[k])):((BCLIPS[R.body.clip]&&(b3gPink()||b3gAssetsOf(R).every(k=>B3G.A[k])))||b3gNoVideo(R))));
+const b3gPink=()=>!!(typeof B3!=='undefined'&&B3.active&&B3.cfg&&B3.cfg.pink)||!!B3G.pinkRun;   // movefile1: pinkRun is on while an assembling move plays in the Battle Lab
+const b3gDefined0=R=>!!(R&&R.body&&(R.nobody?(b3gPink()||b3gAssetsOf(R).every(k=>B3G.A[k])):((BCLIPS[R.body.clip]&&(b3gPink()||b3gAssetsOf(R).every(k=>B3G.A[k])))||b3gNoVideo(R))));
+// movefile1: a row with parts is usable when every part's clip is baked (or stand-ins are allowed) and every picture is baked (or pink boxes are allowed).
+const b3gDefined=R=>{ const P=b3gPartsOf(R); if(!P) return b3gDefined0(R); if(!R.body) return false; const ok=b3gBench()||b3gAssembling(R); return (P.every(p=>BCLIPS[p.clip])||ok)&&(b3gPink()||b3gAssembling(R)||b3gAssetsOf(R).every(k=>B3G.A[k])); };
 function b3gWarm(R) {
-  b3cWant(R.body.clip,B3G_KEEP);
+  const P=b3gPartsOf(R); if(P) for(const p of P) b3cWant(p.clip,B3G_KEEP); else b3cWant(R.body.clip,B3G_KEEP);
   for(const k of b3gAssetsOf(R)) if(B3G.A[k]) B3C.need.set('stage_'+B3G.A[k].fk,performance.now()+B3G_KEEP);
 }
 // The move is over: its video and pictures are no longer asked for, so paintedTick lets them go 3 s later (a phone holds about 16 clip pictures; the next move's own are loading by then).
 // A lasting element that is still on screen asks again every frame (b3gWarmDef), so it keeps what it draws.
-function b3gLetGo(R) { B3C.need.delete(R.body.clip); for(const k of b3gAssetsOf(R)) if(B3G.A[k]) B3C.need.delete('stage_'+B3G.A[k].fk); }
-const b3gReady=R=>b3gDefined(R)&&(b3gNoVideo(R)||b3gPink()?b3gAssetsOf(R).every(k=>!B3G.A[k]||B3G.A[k].atlas.ready)&&(b3gNoVideo(R)||b3cReady(R.body.clip)):b3cReady(R.body.clip)&&b3gAssetsOf(R).every(k=>B3G.A[k].atlas.ready));
+function b3gLetGo(R) { const P=b3gPartsOf(R); if(P) for(const p of P) B3C.need.delete(p.clip); else B3C.need.delete(R.body.clip); for(const k of b3gAssetsOf(R)) if(B3G.A[k]) B3C.need.delete('stage_'+B3G.A[k].fk); }
+const b3gReady0=R=>b3gDefined(R)&&(b3gNoVideo(R)||b3gPink()?b3gAssetsOf(R).every(k=>!B3G.A[k]||B3G.A[k].atlas.ready)&&(b3gNoVideo(R)||b3cReady(R.body.clip)):b3cReady(R.body.clip)&&b3gAssetsOf(R).every(k=>B3G.A[k].atlas.ready));
+const b3gReady=R=>{ const P=b3gPartsOf(R); if(!P) return b3gReady0(R); if(!b3gDefined(R)) return false; return P.every(p=>!BCLIPS[p.clip]||b3cReady(p.clip))&&b3gAssetsOf(R).every(k=>!B3G.A[k]||B3G.A[k].atlas.ready); };
 // The row of the move or attack this `act` beat plays, or null (a move or attack with no stage in its spec, a row that is not baked yet). movebench14: a monster's attack has one too, from its spec 'act:<monster>:<attack>'.
 function b3gRowFor(head) {
   if(!head||(head.t!=='act'&&head.t!=='ruckusSpend')||!head.id||!head.src) return null;   // movebench15: the Family Ruckus spend beat (a head made by b3RuckusHead in engine/b3-play.js) has a row too
@@ -102,6 +108,7 @@ function b3gPts(name,ctx) {
     case 'target': return (ctx.tgts||[]).slice(0,1).map(k=>{ const s=sp(k); return {x:s.x,y:s.y}; });
     case 'each_target': return (ctx.tgts||[]).map(k=>{ const s=sp(k); return {x:s.x,y:s.y}; });
     case 'above_target': return (ctx.tgts||[]).slice(0,1).map(k=>{ const s=sp(k); return {x:s.x,y:s.top-30}; });
+    case 'prev_target': return ctx.prevTgts&&ctx.prevTgts.length?(k=>{ const s=sp(k); return one(s.x,s.y); })(ctx.prevTgts[0]):b3gPts('hand',ctx);   // movefile1: where the step before this one (the previous hit) landed; the hand for the first
     case 'attacker': return ctx.attacker?(k=>{ const s=sp(k); return one(s.x,s.y); })(ctx.attacker):[];
     case 'carrier': return ctx.carrier?(k=>{ const s=sp(k); return one(s.x,s.y); })(ctx.carrier):[];
     case 'above_carrier': return ctx.carrier?(k=>{ const s=sp(k); return one(s.x,s.top-26); })(ctx.carrier):[];
@@ -161,11 +168,18 @@ function b3gDraw1(key,x,y,sz,ms,o) {
 
 // ---------- stage actions ----------
 // Each action is run at a moment (b3gDo) with the move's context and pushes what to draw (B3G.ins) or changes the screen (dim, shake, flash).
-function b3gDo(a,ctx,t0) {
+function b3gDo(a,ctx0,t0) {
+  let ctx=ctx0;
+  // movefile1: `for_hit: n` (1 to 12) aims a step at the monster the n-th hit lands on (and `prev_target` at the one before it), so a ricochet visits each monster its hit visits.
+  if(a.for_hit&&ctx0.hitTgts) { const k=a.for_hit-1,H=ctx0.hitTgts[k]; if(H&&H.length) ctx=Object.assign({},ctx0,{tgts:H,prevTgts:k>0?ctx0.hitTgts[k-1]:null}); }
   const R=ctx.R,now=B3P.t;
   const push=o=>{ B3G.ins.push(Object.assign({t0:t0==null?now:t0,key:null},o)); };
   switch(a.do) {
     case 'sfx': b3Sfx(a.sfx); break;
+    // movefile1: a freeze marker. The mover and the monsters of that moment are held on the picture they show for `ms` (the same hold a move's first hit has, engine/b3-vfx.js b3vHold), so each hit of a many-hit move can have its own.
+    case 'freeze': try { if(typeof b3vHold==='function'&&ctx.head) b3vHold(Object.assign({},ctx.head,{tgts:ctx.tgts||ctx.head.tgts}),now,{hitStop:Math.max(1,Math.round((a.ms||70)/1000*24))}); } catch(e) {} break;
+    // movefile1: a cut-in. A diagonal banner slides across the middle with a close-up picture of the mover (an object of the row) and the move's name; the mover's standing picture keeps breathing under it, so a join of two body clips can hide behind it.
+    case 'cutin': { const o=R.assets[a.asset]; B3G.cutins.push({t0:now,dur:a.dur||1.6,asset:a.asset,name:(o||{}).name||'cut-in',text:a.text||'',color:a.color||'#fff1cb',size:b3gSize(a.asset,(o&&o.size)||{sw:.38},ctx)}); break; }
     case 'shake': B3G.shake={t0:now,dur:a.dur||.3,amp:a.amp||3}; break;
     case 'flash':
       if(a.on==='carrier'&&ctx.carrier) B3G.glows.push({key:ctx.carrier,t0:now,dur:a.dur||.3,color:a.color||'#ffffff'});
@@ -224,25 +238,67 @@ function b3gFoeOffset(key,t) {
   return {dx:-S.px*Math.sin(Math.PI*Math.min(1,q)*.5+(q>.5?Math.PI*.5*(q-.5)*0:0))*(q<.5?1:2*(1-q)),dy:0,sq:1};
 }
 
+// ---------- a row with parts (movefile1) ----------
+// A move's body is a list of parts, each ONE action of one video (the spec's body.parts: id, clip, marks, budget, at, plays, start). They play one after another on the mover: a part with at:'home' where the mover stands, a part
+// with at:'target' after the run to the monster (the run video, timing.approachSec) and, after the last of them, the run home (timing.returnSec). A part with plays: 2 plays its video twice in a row (one video, two hits). A part
+// with `start` waits until that second (the cut-in covers the wait). Every part's marks become named moments of the whole move, `<part id>.<mark>` (the second play's `<part id>.<mark>#2`), so a stage step or a hit can say
+// "at whack.hit#2". A part whose clip is not made yet plays as a stand-in as long as its `budget`: the mover stays on the idle video and the marks fall at 24 pictures a second (an {f} mark at that share of the budget).
+function b3gStandInFor(p) {
+  const key='part|'+p.id+'|'+p.budget; if(B3G.stand[key]) return B3G.stand[key];
+  const dur=Math.round(p.budget*1000),n=Math.max(2,Math.round(dur/1000*24)),ms=[]; for(let i=0;i<n;i++) ms.push(Math.min(i*1000/24,dur*.95));
+  return B3G.stand[key]={id:null,dur,n,ms,standIn:true};
+}
+function b3gPlan(R,head,env) {
+  const src=head.src,fm=b3gIsFoe(src),home=fm?null:b3gHome(src),TM=Object.assign({},msTiming(head),R.timing||{}),now=B3P.t;   // the assembly's own timing (approachSec, returnSec, gap) wins over the spec's
+  const tgA=env.hits.length&&env.hits[0].swing.tgts[0],onFoe=!!tgA&&tgA[0]==='f',marks={},plays=[];
+  let t=0,lastTarget=-1,there=false,CL0=null;
+  R.parts.forEach((p,i)=>{ if(p.at==='target') lastTarget=i; });
+  R.parts.forEach((p,i)=>{
+    const baked=!!BCLIPS[p.clip],CLp=baked?b3cCut(BCLIPS[p.clip],p.cut||null):b3gStandInFor(p),dur=CLp.dur/1000,stand=!!CLp.standIn;
+    if(!CL0) CL0=CLp;
+    if(p.start!=null) t=Math.max(t,p.start);
+    const travel=!fm&&!stand&&p.at==='target'&&onFoe&&TM.approach!=='stay';
+    for(let pl=1;pl<=p.plays;pl++) {
+      const T0=travel&&!there?TM.approachSec:0,back=travel&&i===lastTarget&&pl===p.plays?TM.returnSec:0,pad=stand?0:.12;
+      let jx,jy; if(travel) { const st=b3cStand(src,CLp,tgA); jx=st.x; jy=st.y; } else if(!fm) { jx=home.cx; jy=home.base; }
+      plays.push({at:t,p,CL:CLp,stand,dur,T0,back,pad,jx,jy,travel});
+      for(const m in (p.marks||{})) { const ms=b3gMarkMs({body:{marks:p.marks}},CLp,m); if(ms!=null) marks[p.id+'.'+m+(pl>1?'#'+pl:'')]=t+T0+ms/1000; }
+      if(travel) there=true;
+      t+=T0+dur+pad+back;
+    }
+  });
+  return {marks,total:t,CL:CL0,plays,begin() {
+    for(const q of plays) {
+      const go=()=>{ if(q.stand) return;
+        if(fm) { B3P.fa[src].cl={id:q.p.clip,C:q.CL,t0:B3P.t,dur:q.dur}; return; }
+        if(q.travel) B3G.at={key:src,cx:q.jx,base:q.jy};
+        B3P.body[src]={kind:'cmove',t0:B3P.t,T0:q.T0,jx:q.jx,jy:q.jy,C:q.CL,back:q.back,dur:q.T0+q.dur+q.pad+q.back}; };
+      if(q.at<=.001) go(); else b3After(q.at,go);
+    }
+  }};
+}
+
 // ---------- playing a move's row (b3PlayMove hands over here) ----------
 // env: the pieces of b3PlayMove: head, hits, late, reveal, finishNow, cue (arms the move's library effects). Returns true when the row plays the move.
 function b3gPlay(R,env) {
-  const head=env.head,src=head.src,CL=b3gClipOf(R),standIn=!!CL.standIn,fm=b3gIsFoe(src),home=fm?null:b3gHome(src),dur=CL.dur/1000,now=B3P.t;
+  const head=env.head,src=head.src,PL=b3gPartsOf(R)?b3gPlan(R,head,env):null,CL=PL?PL.CL:b3gClipOf(R),standIn=PL?false:!!CL.standIn,fm=b3gIsFoe(src),home=fm?null:b3gHome(src),dur=PL?PL.total:CL.dur/1000,now=B3P.t;
+  B3G.pinkRun=b3gAssembling(R);   // movefile1: pictures not made yet are pink boxes, in the Battle Lab as in the Workbench
   const tg0=env.hits.length?env.hits[0].swing.tgts:head.tgts||[];
-  const ctx={R,CL,src,tgts:tg0.length?tg0:(head.tgts||[]),attacker:null,carrier:null,O:0};
+  const ctx={R,CL,src,head,tgts:tg0.length?tg0:(head.tgts||[]),hitTgts:env.hits.map(h=>h.swing.tgts||[]),attacker:null,carrier:null,O:0};
   // BODY: the clip plays where the fighter stands, on the clip's own clock.
   // stageapproach1: how he gets there. The spec's `approach` is 'run' (the member crosses to the monster before the video starts and back after it), 'stay' or 'auto'; auto on a staged move stays in place, exactly as every staged move always played. The video's marks, the stage steps and the hit are measured from the video's start, so they all come O seconds later.
-  const TMv=msTiming(head),tgA=env.hits.length&&env.hits[0].swing.tgts[0],travel=!fm&&!standIn&&TMv.approach==='run'&&!!tgA&&tgA[0]==='f',O=travel?TMv.approachSec:0,back0=travel?TMv.returnSec:0;
+  const TMv=msTiming(head),tgA=env.hits.length&&env.hits[0].swing.tgts[0],travel=!PL&&!fm&&!standIn&&TMv.approach==='run'&&!!tgA&&tgA[0]==='f',O=travel?TMv.approachSec:0,back0=travel?TMv.returnSec:0;
   B3G.at=null;
-  if(!standIn) { if(fm) B3P.fa[src].cl={id:R.body.clip,C:CL,t0:now,dur};
+  if(PL) PL.begin();   // movefile1: the parts play one after another (b3gPlan)
+  else if(!standIn) { if(fm) B3P.fa[src].cl={id:R.body.clip,C:CL,t0:now,dur};
     else if(travel) { const st=b3cStand(src,CL,tgA); B3G.at={key:src,cx:st.x,base:st.y}; B3P.body[src]={kind:'cmove',t0:now,T0:O,jx:st.x,jy:st.y,C:CL,back:back0,dur:O+dur+.12+back0}; }   // b3cStand and the cmove body are the plain clip's own (engine/b3-play.js)
     else B3P.body[src]={kind:'cmove',t0:now,T0:0,jx:home.cx,jy:home.base,C:CL,back:0,dur:dur+.12}; }   // a stand-in leaves the mover on the idle video; a monster plays it where it stands (movebench14)
   // STAGE: the steps of the row and, for a Capstone, of its set piece, each at its moment.
-  const ids={},steps=[].concat(R.steps||[],R.setpiece?R.setpiece.steps:[]);
-  const marks={}; for(const m in (R.body.marks||{})) marks[m]=(b3gMarkMs(R,CL,m)||0)/1000+O;
+  const ids=Object.assign({},PL?PL.marks:{}),steps=[].concat(R.steps||[],R.setpiece?R.setpiece.steps:[]);
+  const marks=Object.assign({},PL?PL.marks:{}); for(const m in (R.body.marks||{})) marks[m]=(b3gMarkMs(R,CL,m)||0)/1000+O;
   // movebench9: where `at:{hit:true}` lands. A hit named by a mark is that mark; a row that names none (a move whose spec has steps but leaves the contact automatic) hits where its clip does.
   const hitName0=R.hit==='late'?R.late:R.hit; let hit0=null;
-  if(hitName0&&marks[hitName0]!=null) hit0=marks[hitName0]; else if(!hitName0) { try { hit0=b3cLandAt(CL,msTiming(head))+O; } catch(e) { hit0=null; } }
+  if(hitName0&&marks[hitName0]!=null) hit0=marks[hitName0]; else if(!hitName0&&!R.hitsAt) { try { hit0=b3cLandAt(CL,msTiming(head))+O; } catch(e) { hit0=null; } }
   if(hit0!=null) ids.$hit=hit0;
   let hitT=null,lastEnd=dur+O;
   for(const s of steps) { const T=b3gAt(R,CL,s.at,ids,O); if(s.id) ids[s.id]=T; s._T=T; lastEnd=Math.max(lastEnd,T+(s.dur||s.hold||0)); }
@@ -253,18 +309,22 @@ function b3gPlay(R,env) {
   for(const s of steps) if(s.id&&s.id===hitName&&hitT!=null) { if(s.hit===true) hitT=s._T+(s.dur||0); else if(s.hit==='first') hitT=s._T+(s.dur||2)*.3+.15; }
   const lateT=!hitName&&hit0!=null?hit0:b3gAt(R,CL,(hitName==='late'?R.late:hitName)||0,ids,O);
   if(hitT==null) hitT=lateT;
+  // movefile1: timing.hits names the moment of each hit (a part's mark, a step and some seconds after it, or seconds), so hits need not be evenly spaced; the first is the move's hit.
+  const hitsAt=R.hitsAt&&env.hits.length?R.hitsAt.map(a=>b3gAt(R,CL,a,ids,O)):null;
+  if(hitsAt) hitT=hitsAt[0];
+  const gp=(R.timing&&R.timing.gap)||msTiming(head).gap,hitMoment=k=>hitsAt?(k<hitsAt.length?hitsAt[k]:hitsAt[hitsAt.length-1]+(k-hitsAt.length+1)*gp):hitT+k*gp;
   const run=B3G.run={id:head.id,t0:now,hitAt:env.hits.length?hitT:lateT,hitReal:null,marks,ids:Object.assign({},ids),setpiece:!!R.setpiece,budget:R.budget,end:null,len:null,noVideo:standIn&&!R.nobody,clipSec:dur};
   ctx.ids=ids; ctx.O=O;
-  if(env.cue) env.cue(env.hits.length?hitT:lateT);   // vfxfight1: the move's library effects play from the hit's moment (engine/b3-vfx.js)
+  if(env.cue&&!PL) env.cue(env.hits.length?hitT:lateT);   // movefile1: a move of parts has its freezes, shakes and effects as steps   // vfxfight1: the move's library effects play from the hit's moment (engine/b3-vfx.js)
   for(const s of steps) { b3After(s._T,()=>{ ctx.stepT=s._T; b3gDo(s,ctx); }); }
   // THE HIT (or, for a move with no hit, its effects) shows at its moment.
   const reveal=env.reveal,mark=()=>{ if(run.hitReal==null) run.hitReal=B3P.t-run.t0; };
   const gap=msTiming(head).gap;   // movebench4: the time between hits of a many-hit move is the spec's `gap`
-  if(env.hits.length) env.hits.forEach((h,k)=>b3After(hitT+k*gap,()=>{ mark(); reveal(); }));
+  if(env.hits.length) env.hits.forEach((h,k)=>b3After(hitMoment(k),()=>{ mark(); reveal(); }));
   else b3After(lateT,()=>{ mark(); for(const b of env.late) b3Show(b); });
-  const end=Math.max(O+dur+.1,lastEnd+.15,(env.hits.length?hitT+Math.max(0,env.hits.length-1)*gap:lateT)+.3,R.setpiece?R.setpiece.dur:0);
+  const end=Math.max(O+dur+.1,lastEnd+.15,(env.hits.length?hitMoment(env.hits.length-1):lateT)+.3,R.setpiece?R.setpiece.dur:0);
   run.len=end;
-  b3After(end,()=>{ run.end=B3P.t-run.t0; b3gLetGo(R); B3G.at=null; env.finishNow(); });
+  b3After(end,()=>{ run.end=B3P.t-run.t0; b3gLetGo(R); B3G.at=null; B3G.pinkRun=false; env.finishNow(); });
   return true;
 }
 
@@ -407,6 +467,23 @@ function b3gDrawWords(t) {
   }
   B3G.words=keep;
 }
+// movefile1: the cut-in banner: a slanted band across the middle (it slides in from the left in .22 s and out in the last .2 s), light streaks along it, the close-up on its left and the words on its right.
+function b3gDrawCutins(t) {
+  B3G.cutins=B3G.cutins.filter(c=>t-c.t0<c.dur+.05);
+  for(const c of B3G.cutins) {
+    const e=Math.max(0,t-c.t0),inq=b3gEase(Math.min(1,e/.22)),outq=c.dur-e<.2?Math.max(0,(c.dur-e)/.2):1,al=Math.min(1,inq*1.6)*outq,sk=26,y0=92,y1=232;
+    gfx.save(); gfx.globalAlpha=al; gfx.translate((1-inq)*-640,0);
+    gfx.beginPath(); gfx.moveTo(-10,y0+sk); gfx.lineTo(586,y0-sk); gfx.lineTo(586,y1-sk); gfx.lineTo(-10,y1+sk); gfx.closePath();
+    gfx.fillStyle='rgba(38,18,10,.86)'; gfx.fill(); gfx.save(); gfx.clip();
+    gfx.strokeStyle='rgba(255,226,160,.22)'; gfx.lineWidth=2;
+    for(let k=0;k<16;k++) { const x=((k*53+e*820)%760)-90,y=y0-sk+((k*37)%(y1-y0+2*sk)); gfx.beginPath(); gfx.moveTo(x,y); gfx.lineTo(x+70,y-9); gfx.stroke(); }
+    gfx.restore(); gfx.strokeStyle='#ffe7a8'; gfx.lineWidth=3; gfx.beginPath(); gfx.moveTo(-10,y0+sk); gfx.lineTo(586,y0-sk); gfx.moveTo(-10,y1+sk); gfx.lineTo(586,y1-sk); gfx.stroke();
+    const px=130-(1-inq)*40,py=162+(1-(px/576))*0-4+Math.sin(e*5)*1.5;
+    if(!b3gDraw1(c.asset,px,py,c.size,e*1000,{alpha:al})&&b3gPink()&&!B3G.A[c.asset]) b3gDrawPink({name:c.name,size:c.size},px,py,0,1,al);
+    if(c.text) b3Text(c.text,392,152-(1-inq)*10,c.color,3);
+    gfx.restore();
+  }
+}
 function b3gDrawGlows(t) {
   B3G.glows=B3G.glows.filter(g=>t-g.t0<g.dur);
   for(const g of B3G.glows) { const s=b3Spot(g.key),q=(t-g.t0)/g.dur; gfx.save(); gfx.globalCompositeOperation='lighter'; gfx.globalAlpha=Math.min(.55,(1-q)*1.2);
@@ -414,5 +491,5 @@ function b3gDrawGlows(t) {
 }
 // Called by b3Draw: before the monsters (the backdrop's dim) and after the things in flight (props, glows, words).
 function b3gDrawBack(t) { try { b3gReconcile(t); b3gDrawDim(t); } catch(e) { gameFault('stage',e); } }
-function b3gDrawFront(t) { try { b3gDrawEls(t); b3gDrawIns(t); b3gDrawGlows(t); b3gDrawWords(t); } catch(e) { gameFault('stage',e); } }
-function b3gReset() { B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.shake=null; B3G.run=null; }
+function b3gDrawFront(t) { try { b3gDrawEls(t); b3gDrawIns(t); b3gDrawGlows(t); b3gDrawCutins(t); b3gDrawWords(t); } catch(e) { gameFault('stage',e); } }
+function b3gReset() { B3G.pinkRun=false; B3G.cutins=[]; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.shake=null; B3G.run=null; }

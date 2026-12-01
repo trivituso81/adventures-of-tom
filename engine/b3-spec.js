@@ -44,8 +44,21 @@ function msEffects(head) {
 // A move is staged when its spec has a `stage` section. msStageRow answers the row engine/b3-stage.js plays, built from the spec: {body:{clip,marks,hand}, budget, hit, late, steps, lasting, setpiece, assets}.
 // `hit` is the mark or step id of timing.contact; a move with no hit of its own (timing.noHit) shows its results at that moment, which is hit 'late' with `late` naming it.
 // The row is kept for as long as the spec object is the same one, so msSet (a draft in the preview) makes a new one. null for a move with no stage.
+// movefile1: a spec may also carry `assembly`, the same move made of parts (docs/MOVE_FILES.md): assembly.parts (one action of one video each, in play order), assembly.timing (approachSec, returnSec, hits: the moment of each hit),
+// assembly.stage (steps, setpiece, objects) and `assembling` (stand-ins in the Workbench and the Battle Lab for what is not made yet). msStageRow answers that row while it can play (every clip and picture baked, or stand-ins
+// allowed) and otherwise the plain row above it, so a move whose clips are not made yet plays what it played before.
 const MS_ROWS=new WeakMap();
+function msAssemblyRow(s) {
+  const A=s.assembly; if(!A||!Array.isArray(A.parts)||!A.parts.length) return null;
+  const st=A.stage||{},at=A.timing||{};
+  const parts=A.parts.map(p=>({id:String(p.id),clip:msStr(p.clip)||null,marks:p.marks||{},budget:typeof p.budget==='number'&&p.budget>0?p.budget:1,at:p.at==='target'?'target':'home',plays:p.plays>1?Math.min(4,p.plays|0):1,start:typeof p.start==='number'?p.start:null,cut:p.cut||null}));
+  return {body:{clip:parts[0].clip,marks:{},hand:(s.body&&s.body.hand)||null,cut:null},parts,hitsAt:Array.isArray(at.hits)&&at.hits.length?at.hits:null,assembling:A.assembling!==false,timing:at,budget:typeof A.budget==='number'?A.budget:3,steps:st.steps||null,lasting:null,setpiece:st.setpiece||null,assets:st.objects||{}};
+}
 function msStageRow(id) {
+  const base=msStageRow0(id); if(!base) return null;
+  const alt=base.alt; return alt&&typeof b3gDefined==='function'&&b3gDefined(alt)?alt:base;
+}
+function msStageRow0(id) {
   const s=msLive(id); if(!s||!s.stage) return null;
   let R=MS_ROWS.get(s); if(R) return R;
   const b=s.body||{},t=s.timing||{},st=s.stage,c=t.contact,name=c&&typeof c==='object'?(c.mark||c.step||null):null;
@@ -53,6 +66,7 @@ function msStageRow(id) {
   R={body:{clip:b.clip||null,marks:b.marks||{},hand:b.hand||null,cut:msCutOf(id)},budget:typeof t.budget==='number'?t.budget:(nobody?1:3),steps:st.steps||null,lasting:st.lasting||null,setpiece:st.setpiece||null,assets:st.objects||{}};
   if(nobody) R.nobody=true;
   if(name) { if(t.noHit) { R.hit='late'; R.late=name; } else R.hit=name; }
+  const alt=msAssemblyRow(s); if(alt) R.alt=alt;
   MS_ROWS.set(s,R); return R;
 }
 // The spec ids that have a stage, in the table's order.

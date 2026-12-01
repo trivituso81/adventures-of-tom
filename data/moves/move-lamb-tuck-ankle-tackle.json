@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:lamb_tuck_ankle_tackle",
- "rev": 7,
+ "rev": 8,
  "live": {
   "body": {
    "clip": "rose_tackle",
@@ -60,6 +60,139 @@
   "start": {
    "picture": "standard",
    "held": "a round swirl lollipop"
+  },
+  "assembly": {
+   "assembling": true,
+   "budget": 2.4,
+   "parts": [
+    {
+     "id": "lick",
+     "clip": "rose_jol_lick",
+     "budget": 0.8,
+     "at": "home",
+     "marks": {
+      "lick": {
+       "f": 0.45
+      }
+     }
+    },
+    {
+     "id": "whack",
+     "clip": "rose_jol_whack",
+     "budget": 0.55,
+     "at": "target",
+     "plays": 2,
+     "marks": {
+      "hit": {
+       "f": 0.5
+      }
+     }
+    }
+   ],
+   "timing": {
+    "approach": "run",
+    "approachSec": 0.2,
+    "returnSec": 0.2,
+    "hits": [
+     "whack.hit",
+     "whack.hit#2"
+    ]
+   },
+   "stage": {
+    "steps": [
+     {
+      "at": "lick.lick",
+      "do": "sfx",
+      "sfx": "pickup"
+     },
+     {
+      "at": "whack.hit",
+      "do": "freeze",
+      "ms": 70,
+      "for_hit": 1
+     },
+     {
+      "at": "whack.hit",
+      "do": "sfx",
+      "sfx": "bonk"
+     },
+     {
+      "at": "whack.hit",
+      "do": "shake",
+      "amp": 2,
+      "dur": 0.15
+     },
+     {
+      "at": "whack.hit",
+      "do": "pop",
+      "asset": "rose/sugarburst",
+      "on": "target",
+      "hold": 0.45,
+      "for_hit": 1
+     },
+     {
+      "at": "whack.hit",
+      "do": "foe",
+      "react": "knock",
+      "px": 8,
+      "for_hit": 1
+     },
+     {
+      "at": "whack.hit#2",
+      "do": "freeze",
+      "ms": 90,
+      "for_hit": 1
+     },
+     {
+      "at": "whack.hit#2",
+      "do": "sfx",
+      "sfx": "bonk"
+     },
+     {
+      "at": "whack.hit#2",
+      "do": "shake",
+      "amp": 3,
+      "dur": 0.15
+     },
+     {
+      "at": "whack.hit#2",
+      "do": "pop",
+      "asset": "rose/sugarburst",
+      "on": "target",
+      "hold": 0.45,
+      "for_hit": 1
+     },
+     {
+      "at": "whack.hit#2",
+      "do": "foe",
+      "react": "knock",
+      "px": 16,
+      "for_hit": 1
+     },
+     {
+      "at": "whack.hit#2",
+      "do": "words",
+      "text": "JUST ONE LICK!",
+      "where": "over:target",
+      "size": 2,
+      "color": "#ffe08a",
+      "hold": 0.9
+     }
+    ],
+    "objects": {
+     "rose/sugarburst": {
+      "name": "Sugar crunch burst",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.42
+      },
+      "entry": "stage-rose-sugarburst",
+      "prompt": "tools/art-library/prompts/stage-rose-sugarburst-v1.txt",
+      "words": "A comic starburst of sugar and rainbow sprinkles that pops where the lollipop lands."
+     }
+    }
+   }
   }
  },
  "draft": null,
@@ -111,6 +244,12 @@
    "at": "2026-12-01T03:20:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
+  },
+  {
+   "rev": 8,
+   "at": "2026-12-01T05:58:04Z",
+   "by": "claude",
+   "what": "movefile1: the move as parts: one lick video, the run, one whack video played twice (a hit each); the game draws the burst, the freeze and the knock-back. The old video plays until the new ones are made."
   }
  ]
 }

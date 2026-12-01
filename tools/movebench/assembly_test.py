@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""movebench/assembly_test.py (movefile1): a move made of parts (docs/MOVE_FILES.md) plays as its file says. Plays Just One Lick and Don't Tell Mom in the bench's stub fight with the clips and pictures
+not made yet standing in, and checks:
+  - Just One Lick: a lick part, a whack part played twice; two hits, each at its own whack mark with a freeze, a burst and a knock; the words at the second; the move is 2 to 2.8 s long;
+  - Don't Tell Mom: three parts (bite, fling, guilty smile), a cut-in, six hits one after the other each with a freeze, and a bigger last hit; the move is 6 to 7.3 s long;
+  - the order of the parts and of the hits, no game fault, and `freeze` holds for the length the file says (24 fps frames);
+  - in the real game (no Workbench, no Lab) the plain clip row plays while the clips are not made, and so it does when the parts are taken away from the file;
+  - the Workbench shows the parts section with a prompt for each clip and, in portrait and landscape, a picture of the preview in the middle of each move (tools/shots/movebench/).
+Run (repo root): python3 -I tools/movebench/assembly_test.py [outdir]"""
+import json, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, HERE)
+import golden
+from playwright.sync_api import sync_playwright
+OUT = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else os.path.join(ROOT, 'tools', 'shots', 'movebench'); os.makedirs(OUT, exist_ok=True)
+fails = []
+def check(n, ok, d=''):
+    print(('ok   ' if ok else 'FAIL ') + n + ('' if ok else '  ' + str(d)[:300]))
+    if not ok: fails.append(n)
+JOL, DTM = 'move:lamb_tuck_ankle_tackle', 'move:double_lamby_return_cart_blitz'
+def steps_of(r, do): return [s['t'] for s in r.get('stage', []) if s['do'] == do]
+with sync_playwright() as pw:
+    srv = golden.serve(); base = 'http://127.0.0.1:%d' % srv.server_address[1]
+    br = pw.chromium.launch(**golden.launch_kw()); pg = golden.boot(br, base)
+    a = pg.evaluate('(id)=>B3BENCH.golden(id)', JOL); b = pg.evaluate('(id)=>B3BENCH.golden(id)', DTM)
+    check('Just One Lick plays', a.get('finished') and not a.get('faults'), a)
+    hits = [x['t'] for x in a['beats']]
+    check('Just One Lick: two hits, in order', len(hits) == 2 and hits[0] < hits[1], hits)
+    mk = a['run']['marks']
+    check('Just One Lick: the hits are the two whack marks', abs(hits[0] - mk['whack.hit']) < .05 and abs(hits[1] - mk['whack.hit#2']) < .05, (hits, mk))
+    check('Just One Lick: the lick comes before the first hit', mk['lick.lick'] < hits[0], mk)
+    check('Just One Lick: a freeze, a burst and a knock at each hit', len(steps_of(a, 'freeze')) == 2 and len(steps_of(a, 'pop')) == 2 and len(steps_of(a, 'foe')) == 2, a['stage'])
+    check('Just One Lick: the words land with the second hit', [s['t'] for s in a['stage'] if s['do'] == 'words'] == [steps_of(a, 'freeze')[1]], a['stage'])
+    check('Just One Lick: 2 to 2.8 s long (the Guide\'s target for a Basic is 1.7 to 2.7)', 2 <= a['len'] <= 2.8, a['len'])
+    check("Don't Tell Mom plays", b.get('finished') and not b.get('faults'), b)
+    hb = [x['t'] for x in b['beats']]
+    check("Don't Tell Mom: six hits, in order", len(hb) == 6 and all(hb[i] < hb[i + 1] for i in range(5)), hb)
+    check("Don't Tell Mom: three parts in order", b['run']['marks']['bite.chomp'] < b['run']['marks']['fling.release'] < b['run']['marks']['guilty.smile'], b['run']['marks'])
+    check("Don't Tell Mom: the first thing flies at the release", abs(steps_of(b, 'fly')[0] - b['run']['marks']['fling.release']) < .1, (steps_of(b, 'fly'), b['run']['marks']))
+    check("Don't Tell Mom: six things fly, six freezes, a cut-in, a flash", len(steps_of(b, 'fly')) == 6 and len(steps_of(b, 'freeze')) == 6 and len(steps_of(b, 'cutin')) == 1 and len(steps_of(b, 'flash')) == 1, [s['do'] for s in b['stage']])
+    check("Don't Tell Mom: the cut-in is before the first hit and the smile after the last", steps_of(b, 'cutin')[0] < hb[0] and b['run']['marks']['guilty.smile'] > hb[-1], (steps_of(b, 'cutin'), hb))
+    check("Don't Tell Mom: the last freeze is the longest", b['hold'][-1]['dur'] > max(h['dur'] for h in b['hold'][:-1]), b['hold'])
+    check("Don't Tell Mom: 6 to 7.3 s long (the Guide's target for a Capstone is 6.2 to 7.2)", 6 <= b['len'] <= 7.3, b['len'])
+    # the file without its parts is the move it was: the plain row (one clip) answers, not the parts
+    r = pg.evaluate("""()=>{const out={}; for(const id of ['move:lamb_tuck_ankle_tackle','move:double_lamby_return_cart_blitz']){ const R=msStageRow(id); out[id]={parts:!!(R&&R.parts), assembling:!!(R&&R.assembling)};
+      const s=JSON.parse(JSON.stringify(msLive(id))); delete s.assembly; msSet(id,s); const P=msStageRow(id); out[id].plain={parts:!!(P&&P.parts), clip:P&&P.body&&P.body.clip}; msReset(); } return out;}""")
+    for id in (JOL, DTM):
+        check(id + ': outside the Workbench and the Lab (the real game) the clips are not made, so the plain clip row answers', not r[id]['parts'] and not r[id]['assembling'] and r[id]['plain']['clip'], r[id])
+        check(id + ': without its parts the plain clip row plays', not r[id]['plain']['parts'] and r[id]['plain']['clip'], r[id])
+    # the Workbench: the parts section and a picture of each move in the middle, in both orientations
+    for (w, h, tag) in ((466, 657, 'upright'), (951, 648, 'sideways')):
+        for id, nm, hit_wait in ((JOL, 'jol', 1.3), (DTM, 'dtm', 3.6)):
+            p2 = br.new_page(viewport={'width': w, 'height': h}); errs = []; p2.on('pageerror', lambda e: errs.append(str(e)[:200]))
+            p2.goto(base + '/battle-guide.html#anims/' + id)
+            p2.wait_for_selector('#wbstg', state='attached', timeout=90000)
+            if tag == 'upright':
+                n = p2.evaluate("()=>document.querySelectorAll('#s-parts .wbpart').length"); pr = p2.evaluate("()=>[...document.querySelectorAll('#s-parts .wbpartpr')].filter(x=>x.textContent.indexOf('MOTION')>=0).length")
+                check(id + ': the Workbench lists the parts (clips and stills), each clip with its prompt', n == (6 if id == DTM else 3) and pr == (3 if id == DTM else 2), (n, pr))
+            p2.wait_for_selector('#bnstart', state='visible', timeout=90000); p2.click('#bnstart')
+            p2.wait_for_function("()=>{const c=document.getElementById('bnplay');return c&&c.textContent==='Pause';}", timeout=120000)
+            p2.wait_for_timeout(int(hit_wait * 1000))
+            p2.screenshot(path=os.path.join(OUT, 'assembly-%s-%s.png' % (nm, tag)))
+            check(id + ' ' + tag + ': no page error', not errs, errs); p2.close()
+    br.close()
+print('FAILS:' if fails else 'all passed', fails if fails else '')
+sys.exit(1 if fails else 0)

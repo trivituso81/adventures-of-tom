@@ -2976,5 +2976,275 @@
    "enable_prompt_expansion": true,
    "seed": 81
   }
+ },
+ "stage-rose-sugarburst": {
+  "rev": 1,
+  "kind": "image",
+  "endpoint": "google/nano-banana-2.1",
+  "est": 0.15,
+  "prompt_file": "tools/art-library/prompts/stage-rose-sugarburst-v1.txt",
+  "input": {
+   "aspect_ratio": "1:1",
+   "resolution": "1K",
+   "num_images": 1,
+   "output_format": "png"
+  },
+  "stage": {
+   "key": "rose/sugarburst",
+   "kind": "prop",
+   "bg": "magenta",
+   "px": 256
+  },
+  "why": "movefile1 (Tom 2026-11-30): a picture the game draws from the move file. Same job shape as stage-rose-lamby: one picture, flat magenta background, keyed and baked by the stage baker."
+ },
+ "stage-rose-scoop": {
+  "rev": 1,
+  "kind": "image",
+  "endpoint": "google/nano-banana-2.1",
+  "est": 0.15,
+  "prompt_file": "tools/art-library/prompts/stage-rose-scoop-v1.txt",
+  "input": {
+   "aspect_ratio": "1:1",
+   "resolution": "1K",
+   "num_images": 1,
+   "output_format": "png"
+  },
+  "stage": {
+   "key": "rose/scoop",
+   "kind": "prop",
+   "bg": "magenta",
+   "px": 256
+  },
+  "why": "movefile1 (Tom 2026-11-30): a picture the game draws from the move file. Same job shape as stage-rose-lamby: one picture, flat magenta background, keyed and baked by the stage baker."
+ },
+ "stage-rose-dtmcutin": {
+  "rev": 1,
+  "kind": "image",
+  "endpoint": "google/nano-banana-2.1/edit",
+  "est": 0.15,
+  "prompt_file": "tools/art-library/prompts/closeup-cutin-magenta-v1.txt",
+  "images": {
+   "image_urls": [
+    "art/raw/characters/rose-hero-v1.png"
+   ]
+  },
+  "input": {
+   "aspect_ratio": "1:1",
+   "resolution": "1K",
+   "num_images": 1,
+   "output_format": "png"
+  },
+  "stage": {
+   "key": "rose/dtmcutin",
+   "kind": "prop",
+   "bg": "magenta",
+   "px": 512
+  },
+  "why": "movefile1 (Tom 2026-11-30): the close-up of Rose for the Don't Tell Mom cut-in banner. The generic close-up prompt with Rose's hero picture attached (the way start-rose carries her look); one picture, flat magenta background, keyed and baked by the stage baker."
+ },
+ "rose-jol-lick": {
+  "rev": 1,
+  "kind": "video",
+  "endpoint": "alibaba/wan-3.0/image-to-video",
+  "est_per_s": {
+   "480p": 0.05,
+   "720p": 0.1,
+   "1080p": 0.15
+  },
+  "prompt_file": "tools/art-library/prompts/wan-rose-jol-lick-v1.txt",
+  "frame": "art/clips/start/rose-hero.png",
+  "fit": "720x1280",
+  "frame_fields": [
+   "start_image_url",
+   "end_image_url"
+  ],
+  "input": {
+   "resolution": "720p",
+   "aspect_ratio": "9:16",
+   "duration": 3,
+   "audio": false,
+   "enable_prompt_expansion": true,
+   "seed": 81
+  },
+  "pad": 0.8,
+  "why": "movefile1 (Tom 2026-11-30): one single-action clip of an assembled move (docs/MOVE_FILES.md). 3 s from the standard start picture, starting and ending on it. WHAT THIS IS and CAMERA AND BACKGROUND are word for word those of the prompt of rose-tacklelunge; only MOTION is new. Played at 3.75x it lasts 0.8 s in the move.",
+  "bake": {
+   "id": "rose-jol-lick",
+   "owner": "rose",
+   "kind": "strike",
+   "fps": 24,
+   "step": 4,
+   "speed": 3.75,
+   "fig_rows": 83
+  },
+  "wire": {
+   "stage": {
+    "move": "lamb_tuck_ankle_tackle"
+   }
+  }
+ },
+ "rose-jol-whack": {
+  "rev": 1,
+  "kind": "video",
+  "endpoint": "alibaba/wan-3.0/image-to-video",
+  "est_per_s": {
+   "480p": 0.05,
+   "720p": 0.1,
+   "1080p": 0.15
+  },
+  "prompt_file": "tools/art-library/prompts/wan-rose-jol-whack-v1.txt",
+  "frame": "art/clips/start/rose-hero.png",
+  "fit": "720x1280",
+  "frame_fields": [
+   "start_image_url",
+   "end_image_url"
+  ],
+  "input": {
+   "resolution": "720p",
+   "aspect_ratio": "9:16",
+   "duration": 3,
+   "audio": false,
+   "enable_prompt_expansion": true,
+   "seed": 81
+  },
+  "pad": 0.8,
+  "why": "movefile1 (Tom 2026-11-30): one single-action clip of an assembled move (docs/MOVE_FILES.md). 3 s from the standard start picture, starting and ending on it. WHAT THIS IS and CAMERA AND BACKGROUND are word for word those of the prompt of rose-tacklelunge; only MOTION is new. Played at 5.5x it lasts 0.55 s; the move plays it twice, a hit each.",
+  "bake": {
+   "id": "rose-jol-whack",
+   "owner": "rose",
+   "kind": "strike",
+   "fps": 24,
+   "step": 4,
+   "speed": 5.5,
+   "fig_rows": 83
+  },
+  "wire": {
+   "stage": {
+    "move": "lamb_tuck_ankle_tackle"
+   }
+  }
+ },
+ "rose-dtm-bite": {
+  "rev": 1,
+  "kind": "video",
+  "endpoint": "alibaba/wan-3.0/image-to-video",
+  "est_per_s": {
+   "480p": 0.05,
+   "720p": 0.1,
+   "1080p": 0.15
+  },
+  "prompt_file": "tools/art-library/prompts/wan-rose-dtm-bite-v1.txt",
+  "frame": "art/clips/start/rose-hero.png",
+  "fit": "720x1280",
+  "frame_fields": [
+   "start_image_url",
+   "end_image_url"
+  ],
+  "input": {
+   "resolution": "720p",
+   "aspect_ratio": "9:16",
+   "duration": 3,
+   "audio": false,
+   "enable_prompt_expansion": true,
+   "seed": 81
+  },
+  "pad": 0.8,
+  "why": "movefile1 (Tom 2026-11-30): one single-action clip of an assembled move (docs/MOVE_FILES.md). 3 s from the standard start picture, starting and ending on it. WHAT THIS IS and CAMERA AND BACKGROUND are word for word those of the prompt of rose-tacklelunge; only MOTION is new. Played at 1.67x it lasts 1.8 s. One held prop, the cone.",
+  "bake": {
+   "id": "rose-dtm-bite",
+   "owner": "rose",
+   "kind": "strike",
+   "fps": 24,
+   "step": 4,
+   "speed": 1.67,
+   "fig_rows": 83
+  },
+  "wire": {
+   "stage": {
+    "move": "double_lamby_return_cart_blitz"
+   }
+  }
+ },
+ "rose-dtm-fling": {
+  "rev": 1,
+  "kind": "video",
+  "endpoint": "alibaba/wan-3.0/image-to-video",
+  "est_per_s": {
+   "480p": 0.05,
+   "720p": 0.1,
+   "1080p": 0.15
+  },
+  "prompt_file": "tools/art-library/prompts/wan-rose-dtm-fling-v1.txt",
+  "frame": "art/clips/start/rose-hero.png",
+  "fit": "720x1280",
+  "frame_fields": [
+   "start_image_url",
+   "end_image_url"
+  ],
+  "input": {
+   "resolution": "720p",
+   "aspect_ratio": "9:16",
+   "duration": 3,
+   "audio": false,
+   "enable_prompt_expansion": true,
+   "seed": 81
+  },
+  "pad": 0.8,
+  "why": "movefile1 (Tom 2026-11-30): one single-action clip of an assembled move (docs/MOVE_FILES.md). 3 s from the standard start picture, starting and ending on it. WHAT THIS IS and CAMERA AND BACKGROUND are word for word those of the prompt of rose-tacklelunge; only MOTION is new. Played at 2.1x it lasts 1.4 s. The hand throws EMPTY: the game draws the scoop and its ricochets from the hand (a thing that leaves the hand is drawn by the game).",
+  "bake": {
+   "id": "rose-dtm-fling",
+   "owner": "rose",
+   "kind": "strike",
+   "fps": 24,
+   "step": 4,
+   "speed": 2.1,
+   "fig_rows": 83
+  },
+  "wire": {
+   "stage": {
+    "move": "double_lamby_return_cart_blitz"
+   }
+  }
+ },
+ "rose-dtm-guilty": {
+  "rev": 1,
+  "kind": "video",
+  "endpoint": "alibaba/wan-3.0/image-to-video",
+  "est_per_s": {
+   "480p": 0.05,
+   "720p": 0.1,
+   "1080p": 0.15
+  },
+  "prompt_file": "tools/art-library/prompts/wan-rose-dtm-guilty-v1.txt",
+  "frame": "art/clips/start/rose-hero.png",
+  "fit": "720x1280",
+  "frame_fields": [
+   "start_image_url",
+   "end_image_url"
+  ],
+  "input": {
+   "resolution": "720p",
+   "aspect_ratio": "9:16",
+   "duration": 3,
+   "audio": false,
+   "enable_prompt_expansion": true,
+   "seed": 81
+  },
+  "pad": 0.8,
+  "why": "movefile1 (Tom 2026-11-30): one single-action clip of an assembled move (docs/MOVE_FILES.md). 3 s from the standard start picture, starting and ending on it. WHAT THIS IS and CAMERA AND BACKGROUND are word for word those of the prompt of rose-tacklelunge; only MOTION is new. Played at 1.67x it lasts 1.8 s.",
+  "bake": {
+   "id": "rose-dtm-guilty",
+   "owner": "rose",
+   "kind": "strike",
+   "fps": 24,
+   "step": 4,
+   "speed": 1.67,
+   "fig_rows": 83
+  },
+  "wire": {
+   "stage": {
+    "move": "double_lamby_return_cart_blitz"
+   }
+  }
  }
 }

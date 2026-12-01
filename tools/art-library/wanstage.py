@@ -209,7 +209,9 @@ def wire_stage(root, job):
     if not a: raise BakeError('data/guide-anims.json has no animation move:%s' % mv)
     try: spec = json.load(open(os.path.join(root, 'data', 'moves', a['slug'] + '.json'), encoding='utf-8'))
     except OSError: raise BakeError('data/moves/%s.json does not exist' % a['slug'])
-    clip = (((spec.get('live') or {}).get('body')) or {}).get('clip')
-    bid = job.get('bake', {}).get('id') or ''
-    if not clip or clip != bid.replace('-', '_'): raise BakeError('the spec of %s names clip %s, not the clip of this job (%s)' % (mv, clip, bid.replace('-', '_')))
+    live = spec.get('live') or {}; clip = (live.get('body') or {}).get('clip')
+    bid = (job.get('bake', {}).get('id') or '').replace('-', '_')
+    parts = [p.get('clip') for p in (((live.get('assembly') or {}).get('parts')) or [])]   # movefile1: a part of an assembled move names its clip in assembly.parts
+    if bid in parts: return 'the spec of %s plays clip %s as a part (nothing else edited)' % (mv, bid)
+    if not clip or clip != bid: raise BakeError('the spec of %s names clip %s (parts: %s), not the clip of this job (%s)' % (mv, clip, ', '.join(parts) or 'none', bid))
     return 'the spec of %s plays clip %s (nothing else edited)' % (mv, clip)

@@ -1,0 +1,17 @@
+IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.
+
+ATTACH: the hero picture of the character (the reference). Nothing else.
+
+WHAT THIS IS
+A big close-up of the same character, for a comic cut-in banner in a family role-playing game. Keep EXACTLY this character: the same face, the same hair, the same clothes, the same colors, the same proportions of the head, and the same hand-drawn colored pencil and ink drawing style with soft shading and fine pencil lines. Do not redesign, restyle or simplify anything about the character. Not pixel art, not 3D, not anime, not a photo.
+
+WHAT TO DRAW
+Head and shoulders only. The head fills most of the picture. The character turns toward the RIGHT of the image in a three-quarter view and looks out of the picture with wide shining eyes, raised eyebrows and a huge proud grin.
+
+BACKGROUND AND FRAMING
+One flat, solid, pure magenta color (hex FF00FF) across the whole image, edge to edge. No paper texture, no gradient and no shadow. The character must not contain any magenta or pink-purple shades of that color. The whole head and both shoulders are visible, centered, with a clear margin of magenta on every side.
+
+EDGES
+Crisp, clean outlines all the way around so the figure can be cut out from the flat background. No glow, no blur, no soft halo, no extra objects, no text, no props, no other people.
+
+Family friendly for ages 6 and up.

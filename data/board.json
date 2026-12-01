@@ -12900,7 +12900,7 @@
    "theme": "Battle Animations",
    "ask": "animations",
    "title": "Make Rose's four Candy Crusher videos",
-   "next": "Open ADMIN > BATTLE GUIDE > Family > Rose and make these four videos, one at a time: Just One Lick, Three Nerds, One For You, One For Me, and Don't Tell Mom. On each one tap Make this video ($0.50 each, Kling for One For You, One For Me), watch it, then tap Use this one. The new prompts are already in each one. Until you use a take, the old video keeps playing. When all four are in, this card starts c-candycrusher-stage (the treat effects).",
+   "next": "Open ADMIN > BATTLE GUIDE > Family > Rose and make these videos, one at a time: Three Nerds, One For You and One For Me. (Just One Lick and Don't Tell Mom are made as parts by card t-movefile1-make.) On each one tap Make this video ($0.50 each, Kling for One For You, One For Me), watch it, then tap Use this one. The new prompts are already in each one. Until you use a take, the old video keeps playing. When these are in, this card starts c-candycrusher-stage (the treat effects).",
    "blocks": [
     "c-candycrusher-stage"
    ],
@@ -12914,6 +12914,10 @@
     {
      "d": "2026-11-30",
      "t": "Added by candycrusher. Tom (11-30 15:46): \"i dont need it to make the new videos - i will do that myself\"."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "c-movefile1: Just One Lick and Don't Tell Mom are now assembled moves made by card t-movefile1-make; they are no longer made here."
     }
    ]
   },
@@ -13990,7 +13994,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Assembled moves: prove Just One Lick and Don't Tell Mom",
-   "next": "In progress. Builds a move file format the battle engine plays (body clips, sprite movement, screen effects and cut-in, prop movement, effects, hit and freeze markers), writes Rose's Just One Lick (basic) and Don't Tell Mom (capstone) as move files with stand-ins, and puts the clip and still prompts in the Battle Guide.",
+   "next": "Shipped as movefile1: the move file format (docs/MOVE_FILES.md), Rose's Just One Lick and Don't Tell Mom written in it with stand-ins, five clip prompts and three still prompts in the Battle Guide. Tom's cards: t-movefile1-make (make the 8, one tap), t-movefile1-play (play both).",
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30",
@@ -14015,9 +14019,13 @@
     {
      "d": "2026-11-30",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Built: `assembly` section of the move spec (parts, hits, freeze, cut-in, per-hit fly); both moves written; 5 clip jobs and 3 still jobs; Parts of this move in the Workbench; tests: assembly_test (new), golden re-recorded for the two moves. Wrote t-movefile1-make and t-movefile1-play."
     }
    ],
-   "after": "nothing for Tom: end"
+   "after": "t-movefile1-make"
   },
   {
    "id": "t-svc-voice-gen",
@@ -14041,6 +14049,67 @@
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30"
+  },
+  {
+   "id": "t-movefile1-make",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "fyi": true,
+   "title": "Make 5 clips and 3 pictures for Rose's two moves ($2)",
+   "next": "Open ADMIN > BOARD, open this card and tap Generate all 8 (5 clips and 3 pictures, about $2), then Tap again to confirm. About 5 to 15 minutes later the card says they were made and put in the game; Claude checks each clip and picture itself and tries a miss once more. Until all 8 are in, the real game plays the old Just One Lick and Don't Tell Mom videos. To see a prompt first: ADMIN > BATTLE GUIDE > Family > Rose > Just One Lick (or Don't Tell Mom) > Parts of this move.",
+   "wan": {
+    "jobs": [
+     "rose-jol-lick",
+     "rose-jol-whack",
+     "rose-dtm-bite",
+     "rose-dtm-fling",
+     "rose-dtm-guilty",
+     "stage-rose-sugarburst",
+     "stage-rose-scoop",
+     "stage-rose-dtmcutin"
+    ],
+    "cap": 4,
+    "watch": false,
+    "watch_note": "Tom judges them by playing both moves in the Battle Lab (card t-movefile1-play)."
+   },
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGgDhhHTfXpR58dLnc",
+    "opening": "\"Read data/board.json and claude/handoff-rules.md first. Add a Claude card 'Assembled moves'\""
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Added by c-movefile1 (build movefile1). Tom (21:42): \"List the single-action clips and still pictures each move needs ... use stand-ins until Tom generates them\"."
+    }
+   ]
+  },
+  {
+   "id": "t-movefile1-play",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "play",
+   "fyi": true,
+   "title": "Play Just One Lick and Don't Tell Mom as assembled moves",
+   "next": "Press RELOAD. Open ADMIN > BATTLE GUIDE > Family > Rose > Just One Lick, tap See it in a fight, and pick Just One Lick on Rose's first turn. Then the same for Don't Tell Mom (a Capstone: it needs Rose's Vibe at Rank 4, the Lab sets that for you). Right now the clips are stand-ins (Rose keeps her idle video while a clip would play) and the pictures are pink boxes, so look at the order and the timing only: Just One Lick should be a pause for the lick, a dash to the monster, two hits, a dash home (about 2.7 s); Don't Tell Mom should be a bite, a cut-in banner with the words, six hits one after another moving monster to monster with a bigger sixth, a flash, then a pause for the smile (about 7 s). After the 8 are made (card t-movefile1-make) play both again. All good if the timing reads well; Something is wrong with what you saw.",
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGgDhhHTfXpR58dLnc",
+    "opening": "\"Read data/board.json and claude/handoff-rules.md first. Add a Claude card 'Assembled moves'\""
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Added by c-movefile1 (build movefile1). Tom (21:42): \"give Tom one card with the exact screen path to ... play both moves in the Battle Lab\"."
+    }
+   ]
   }
  ],
  "sessions": [

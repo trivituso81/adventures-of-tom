@@ -50,6 +50,13 @@
    "outdir": true
   },
   {
+   "id": "movebench_assembly_test",
+   "cmd": "python3 -I tools/movebench/assembly_test.py",
+   "group": "g1",
+   "minutes": 3,
+   "outdir": true
+  },
+  {
    "id": "movebench_spec_test",
    "cmd": "python3 -I tools/movebench/spec_test.py",
    "group": "g1",

@@ -5386,31 +5386,25 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.683,
+     "t": 3.25,
      "tgt": "f0"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 3.033,
+     "t": 3.533,
      "tgt": "f0"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 3.383,
+     "t": 3.833,
      "tgt": "f0"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 3.733,
-     "tgt": "f0"
-    },
-    {
-     "b": "hit",
-     "phase": "move",
-     "t": 4.083,
+     "t": 4.133,
      "tgt": "f0"
     },
     {
@@ -5418,31 +5412,62 @@
      "phase": "move",
      "t": 4.433,
      "tgt": "f0"
+    },
+    {
+     "b": "hit",
+     "phase": "move",
+     "t": 4.733,
+     "tgt": "f0"
     }
    ],
    "effects": [],
-   "end": 7.85,
+   "end": 7.7,
    "faults": [],
    "finished": true,
-   "hit": 2.667,
+   "hit": 3.247,
    "hold": [
     {
-     "dur": 0.167,
-     "t": 2.667,
+     "dur": 0.042,
+     "t": 3.25,
+     "units": 2
+    },
+    {
+     "dur": 0.042,
+     "t": 3.533,
+     "units": 2
+    },
+    {
+     "dur": 0.042,
+     "t": 3.833,
+     "units": 2
+    },
+    {
+     "dur": 0.042,
+     "t": 4.133,
+     "units": 2
+    },
+    {
+     "dur": 0.042,
+     "t": 4.433,
+     "units": 2
+    },
+    {
+     "dur": 0.125,
+     "t": 4.733,
      "units": 2
     }
    ],
    "id": "move:double_lamby_return_cart_blitz",
    "kind": "move",
-   "len": 7.25,
+   "len": 7.1,
    "loaded": true,
    "run": {
-    "budget": 7.2,
-    "hitAt": 2.65,
+    "budget": 7.1,
+    "hitAt": 3.23,
     "marks": {
-     "hero": 2.72,
-     "hoist": 0.576,
-     "launch": 1.056
+     "bite.chomp": 0.99,
+     "fling.release": 2.93,
+     "guilty.smile": 6.09
     },
     "noVideo": false
    },
@@ -5453,27 +5478,23 @@
     },
     {
      "name": "charge",
-     "t": 0.6
+     "t": 0.017
+    },
+    {
+     "name": "boing",
+     "t": 1.017
+    },
+    {
+     "name": "whoosh",
+     "t": 1.217
     },
     {
      "name": "ding",
-     "t": 2.333
+     "t": 3.25
     },
     {
      "name": "hitEnemy",
-     "t": 2.683
-    },
-    {
-     "name": "ding",
-     "t": 2.933
-    },
-    {
-     "name": "hitEnemy",
-     "t": 3.033
-    },
-    {
-     "name": "hitEnemy",
-     "t": 3.383
+     "t": 3.25
     },
     {
      "name": "ding",
@@ -5481,15 +5502,27 @@
     },
     {
      "name": "hitEnemy",
-     "t": 3.733
+     "t": 3.533
+    },
+    {
+     "name": "ding",
+     "t": 3.833
     },
     {
      "name": "hitEnemy",
-     "t": 4.083
+     "t": 3.833
     },
     {
      "name": "ding",
      "t": 4.133
+    },
+    {
+     "name": "hitEnemy",
+     "t": 4.133
+    },
+    {
+     "name": "ding",
+     "t": 4.433
     },
     {
      "name": "hitEnemy",
@@ -5500,8 +5533,8 @@
      "t": 4.733
     },
     {
-     "name": "ding",
-     "t": 5.333
+     "name": "hitEnemy",
+     "t": 4.733
     }
    ],
    "stage": [
@@ -5520,16 +5553,52 @@
      "dur": null,
      "id": null,
      "sfx": "charge",
-     "t": 0.6,
+     "t": 0.017,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "boing",
+     "t": 1.017,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "cutin",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 1.217,
+     "text": "DON’T TELL MOM!"
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "whoosh",
+     "t": 1.217,
      "text": null
     },
     {
      "amp": null,
      "do": "fly",
      "dur": null,
-     "id": "r1",
+     "id": "s1",
      "sfx": null,
-     "t": 2.333,
+     "t": 2.95,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "freeze",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.25,
      "text": null
     },
     {
@@ -5538,7 +5607,16 @@
      "dur": null,
      "id": null,
      "sfx": "ding",
-     "t": 2.333,
+     "t": 3.25,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.25,
      "text": null
     },
     {
@@ -5547,39 +5625,30 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 2.633,
+     "t": 3.25,
      "text": null
     },
     {
-     "amp": null,
-     "do": "words",
-     "dur": null,
+     "amp": 3,
+     "do": "shake",
+     "dur": 0.15,
      "id": null,
      "sfx": null,
-     "t": 2.75,
-     "text": "DON\u2019T TELL MOM!"
+     "t": 3.25,
+     "text": null
     },
     {
      "amp": null,
      "do": "fly",
      "dur": null,
-     "id": null,
+     "id": "s2",
      "sfx": null,
-     "t": 2.933,
+     "t": 3.25,
      "text": null
     },
     {
      "amp": null,
-     "do": "sfx",
-     "dur": null,
-     "id": null,
-     "sfx": "ding",
-     "t": 2.933,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "fly",
+     "do": "freeze",
      "dur": null,
      "id": null,
      "sfx": null,
@@ -5597,7 +5666,97 @@
     },
     {
      "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.533,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "foe",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.533,
+     "text": null
+    },
+    {
+     "amp": 3,
+     "do": "shake",
+     "dur": 0.15,
+     "id": null,
+     "sfx": null,
+     "t": 3.533,
+     "text": null
+    },
+    {
+     "amp": null,
      "do": "fly",
+     "dur": null,
+     "id": "s3",
+     "sfx": null,
+     "t": 3.55,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "freeze",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.833,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "ding",
+     "t": 3.833,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.833,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "foe",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.833,
+     "text": null
+    },
+    {
+     "amp": 3,
+     "do": "shake",
+     "dur": 0.15,
+     "id": null,
+     "sfx": null,
+     "t": 3.833,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "fly",
+     "dur": null,
+     "id": "s4",
+     "sfx": null,
+     "t": 3.85,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "freeze",
      "dur": null,
      "id": null,
      "sfx": null,
@@ -5611,6 +5770,69 @@
      "id": null,
      "sfx": "ding",
      "t": 4.133,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 4.133,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "foe",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 4.133,
+     "text": null
+    },
+    {
+     "amp": 3,
+     "do": "shake",
+     "dur": 0.15,
+     "id": null,
+     "sfx": null,
+     "t": 4.133,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "fly",
+     "dur": null,
+     "id": "s5",
+     "sfx": null,
+     "t": 4.15,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "freeze",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 4.433,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "ding",
+     "t": 4.433,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 4.433,
      "text": null
     },
     {
@@ -5623,8 +5845,26 @@
      "text": null
     },
     {
+     "amp": 3,
+     "do": "shake",
+     "dur": 0.15,
+     "id": null,
+     "sfx": null,
+     "t": 4.433,
+     "text": null
+    },
+    {
      "amp": null,
      "do": "fly",
+     "dur": null,
+     "id": "s6",
+     "sfx": null,
+     "t": 4.45,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "freeze",
      "dur": null,
      "id": null,
      "sfx": null,
@@ -5642,20 +5882,11 @@
     },
     {
      "amp": null,
-     "do": "fly",
+     "do": "pop",
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 5.333,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "sfx",
-     "dur": null,
-     "id": null,
-     "sfx": "ding",
-     "t": 5.333,
+     "t": 4.733,
      "text": null
     },
     {
@@ -5664,16 +5895,34 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 5.633,
+     "t": 4.733,
      "text": null
     },
     {
-     "amp": 5,
+     "amp": 12,
      "do": "shake",
      "dur": 0.5,
      "id": null,
      "sfx": null,
-     "t": 5.633,
+     "t": 4.733,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "flash",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 4.733,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "rain",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 4.733,
      "text": null
     },
     {
@@ -5682,32 +5931,34 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 6.633,
+     "t": 5.133,
      "text": null
+    },
+    {
+     "amp": null,
+     "do": "words",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 6.033,
+     "text": "SHHH!"
     }
    ],
    "ticks": [
     {
-     "name": "hoist",
-     "t": 0.593
+     "name": "bite.chomp",
+     "t": 1.007
     },
     {
-     "name": "launch",
-     "t": 1.073
+     "name": "fling.release",
+     "t": 2.947
     },
     {
-     "name": "hero",
-     "t": 2.737
+     "name": "guilty.smile",
+     "t": 6.107
     }
    ],
-   "video": [
-    {
-     "a": 0.017,
-     "b": 3.333,
-     "k": "video",
-     "label": "rose doublelamby"
-    }
-   ],
+   "video": [],
    "wind": []
   },
   "move:dropped_screw_toolbox_punt": {
@@ -7611,39 +7862,44 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 1.25,
+     "t": 1.1,
      "tgt": "f0"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 1.6,
+     "t": 1.65,
      "tgt": "f0"
     }
    ],
    "effects": [],
-   "end": 4.117,
+   "end": 3.317,
    "faults": [],
    "finished": true,
-   "hit": 1.25,
+   "hit": 1.092,
    "hold": [
     {
-     "dur": 0.125,
-     "t": 1.25,
+     "dur": 0.083,
+     "t": 1.1,
+     "units": 2
+    },
+    {
+     "dur": 0.083,
+     "t": 1.65,
      "units": 2
     }
    ],
    "id": "move:lamb_tuck_ankle_tackle",
    "kind": "move",
-   "len": 3.517,
+   "len": 2.717,
    "loaded": true,
    "run": {
-    "budget": 2.7,
-    "hitAt": 1.233,
+    "budget": 2.4,
+    "hitAt": 1.075,
     "marks": {
-     "dash": 0.733,
-     "hit1": 1.233,
-     "hit2": 1.866
+     "lick.lick": 0.36,
+     "whack.hit": 1.075,
+     "whack.hit#2": 1.625
     },
     "noVideo": false
    },
@@ -7653,20 +7909,24 @@
      "t": 0
     },
     {
-     "name": "thud",
-     "t": 1.25
+     "name": "pickup",
+     "t": 0.383
+    },
+    {
+     "name": "bonk",
+     "t": 1.1
     },
     {
      "name": "hitEnemy",
-     "t": 1.25
+     "t": 1.1
+    },
+    {
+     "name": "bonk",
+     "t": 1.65
     },
     {
      "name": "hitEnemy",
-     "t": 1.6
-    },
-    {
-     "name": "thud",
-     "t": 1.883
+     "t": 1.65
     }
    ],
    "stage": [
@@ -7675,8 +7935,26 @@
      "do": "sfx",
      "dur": null,
      "id": null,
-     "sfx": "thud",
-     "t": 1.25,
+     "sfx": "pickup",
+     "t": 0.383,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "freeze",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 1.1,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "bonk",
+     "t": 1.1,
      "text": null
     },
     {
@@ -7685,7 +7963,34 @@
      "dur": 0.15,
      "id": null,
      "sfx": null,
-     "t": 1.25,
+     "t": 1.1,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 1.1,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "foe",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 1.1,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "freeze",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 1.65,
      "text": null
     },
     {
@@ -7693,8 +7998,35 @@
      "do": "sfx",
      "dur": null,
      "id": null,
-     "sfx": "thud",
-     "t": 1.883,
+     "sfx": "bonk",
+     "t": 1.65,
+     "text": null
+    },
+    {
+     "amp": 3,
+     "do": "shake",
+     "dur": 0.15,
+     "id": null,
+     "sfx": null,
+     "t": 1.65,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 1.65,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "foe",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 1.65,
      "text": null
     },
     {
@@ -7703,32 +8035,25 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 1.883,
+     "t": 1.65,
      "text": "JUST ONE LICK!"
     }
    ],
    "ticks": [
     {
-     "name": "dash",
-     "t": 0.75
+     "name": "lick.lick",
+     "t": 0.377
     },
     {
-     "name": "hit1",
-     "t": 1.25
+     "name": "whack.hit",
+     "t": 1.092
     },
     {
-     "name": "hit2",
-     "t": 1.883
+     "name": "whack.hit#2",
+     "t": 1.642
     }
    ],
-   "video": [
-    {
-     "a": 0.017,
-     "b": 3.467,
-     "k": "video",
-     "label": "rose tackle"
-    }
-   ],
+   "video": [],
    "wind": []
   },
   "move:lead_sinker_boat_slam": {

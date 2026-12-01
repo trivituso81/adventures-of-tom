@@ -140,6 +140,10 @@ Tom (11-30 19:30, NeeDoh Stretch Pass): "We need a different approach for moves 
 - The result of a move with no hit shows when the thing lands, on whoever it lands on: name a step at the landing as `timing.contact` and put the receiver's `glow` (`on: target`) there.
 - Worked example: `data/moves/move-needoh-stretch-pass.json`, docs/CHANGES.md "throwstage1".
 
+## A move is a timeline of parts (standing rule, Tom 2026-11-30)
+
+Tom (11-30 21:42, card c-movefile1): "A move is a timeline of parts, not one video." Format: the `assembly` section of a move's spec file (`docs/MOVE_FILES.md`). Body clips are ONE action each, 1.5 to 3 seconds, starting and ending on the start picture; never two body clips back to back in view (join at the standing pose or hide the join behind a dash, a flash or a cut-in). Every named move gets its own signature single-action clips (no generic strike clips for a named move). Thrown, shared and bouncing things, effects, damage and freezes are drawn by the engine from the move file, never by a video. No studio page and no editor: extend the engine and the Battle Guide. The real game plays an assembly only when every clip and still of it is baked; until then the move's own `body` clip plays. First two: Rose's Just One Lick and Don't Tell Mom. Test: `python3 -I tools/movebench/assembly_test.py`.
+
 ## Battle Guide pushes skip the full game test (standing rule, Tom 2026-11-28)
 
 Tom (11-28 22:34): "Why does a prompt text tweak require a full game test"; (22:35) "Not just prompts but anything in battle guide". A one sentence prompt change had taken 25 minutes, 10 of them `tools/smoke.py`, which could not have caught anything in it.

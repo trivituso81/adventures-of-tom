@@ -7,14 +7,14 @@ ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB=os.path.join(ROOT,'art-factory','aot-stage2c-vfx-library-v11.json')
 EXTRA_FX=['vfx_red_stud_led_ping']
 MOTIONS=['strike','cast','throw','give']
-STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx']
+STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','cutin']   # movefile1: freeze (a hold on one hit) and cutin (the close-up banner)
 ON_WORDS=['auto','target','each_target','self','each_ally','field']
 APPROACH=['auto','stay','run']
-SECTIONS=['start','body','timing','stage','effects','answer','note']
+SECTIONS=['start','body','timing','stage','effects','answer','note','assembly']
 WHO_PARAMS={'chainTargets','dualFlavor','targetIds','targetId','allyIds','targetAllyIds','targetAllyId','startPos','endPos','targetEnemyId','rewindAllyId','offenderEnemyId'}
 # the ranges of plan section b.2 for a stage step's numbers
 STEP_RANGE={'dur':(0.05,6),
-  'hold':(0.1,8),'in':(0.05,4),'out':(0.05,4),'arc':(0,120),'amp':(0,12),'amount':(0,0.95),'size':(1,4),'px':(0,40),'n':(1,40)}
+  'hold':(0.1,8),'ms':(20,500),'in':(0.05,4),'out':(0.05,4),'arc':(0,120),'amp':(0,12),'amount':(0,0.95),'size':(1,4),'px':(0,40),'n':(1,40)}
 LASTING_DO=['place','hover','surround','glow']
 EM_DASH=chr(0x2014)
 def split_top(s):
@@ -121,10 +121,12 @@ def check_stage(st,path,C,E,W):
         for i,s in enumerate(lst):
             q='%s[%d]'%(p,i)
             if not isinstance(s,dict): E.append(q+': must be an object'); continue
-            if s.get('do') not in STAGE_DO: E.append('%s.do: %r is not one of the 15 actions'%(q,s.get('do')))
+            if s.get('do') not in STAGE_DO: E.append('%s.do: %r is not one of the 17 actions'%(q,s.get('do')))
             if 'at' in s and not at_ok(s['at']): E.append(q+'.at: seconds, a mark name, {pic}, {mark, plus} or {step, plus}')
             for k,(lo,hi) in STEP_RANGE.items():
                 if k in s and isnum(s[k]): _rng(s[k],lo,hi,q+'.'+k,E)
+            if 'for_hit' in s and not(isint(s['for_hit']) and 1<=s['for_hit']<=12): E.append(q+'.for_hit: a whole number from 1 to 12 (the hit this step is aimed at)')
+            if s.get('do')=='cutin' and not s.get('asset'): E.append(q+'.asset: a cut-in needs the object that is its close-up picture')
             if s.get('do')=='sfx' and s.get('sfx') not in C['sounds']: E.append('%s.sfx: no sound named %r'%(q,s.get('sfx')))
             if s.get('asset'): refs.append((q,s['asset']))
     steps(st.get('steps',[]),path+'.steps')
@@ -158,7 +160,7 @@ def check_stage(st,path,C,E,W):
             if not isinstance(th,dict): E.append(q+'.then: must be an object')
             else:
                 if th.get('beat') not in ('react','intercept'): E.append(q+'.then.beat: react or intercept')
-                if 'do' in th and th['do'] not in STAGE_DO: E.append('%s.then.do: %r is not one of the 15 actions'%(q,th['do']))
+                if 'do' in th and th['do'] not in STAGE_DO: E.append('%s.then.do: %r is not one of the 17 actions'%(q,th['do']))
                 for k,(lo,hi) in STEP_RANGE.items():
                     if k in th and isnum(th[k]): _rng(th[k],lo,hi,q+'.then.'+k,E)
                 if th.get('asset'): refs.append((q+'.then',th['asset']))
@@ -183,6 +185,59 @@ def check_stage(st,path,C,E,W):
         if 'words' in o and not (isinstance(o['words'],str) and 1<=len(o['words'])<=140 and not re.search(r'[<>]',o['words'])): E.append(q+'.words: Tom\'s words about what it is, 1 to 140 letters')
     for q,a in refs:
         if a not in objs: E.append('%s: the object %r is not in objects'%(q,a))
+def check_parts(parts,path,C,E,W):
+    """movefile1: body.parts, the clips of a move in the order they play. Each is ONE action of one video."""
+    if not isinstance(parts,list) or not 1<=len(parts)<=6: E.append(path+': a list of 1 to 6 parts'); return
+    seen=set(); lastAt='home'
+    for i,p in enumerate(parts):
+        q='%s[%d]'%(path,i)
+        if not isinstance(p,dict): E.append(q+': must be an object'); continue
+        for k in p:
+            if k not in ('id','clip','until','marks','budget','at','plays','start','cut'): E.append('%s: unknown field %s'%(q,k))
+        if not(isinstance(p.get('id'),str) and re.match(r'^[a-z0-9]+$',p['id'])): E.append(q+'.id: letters and numbers, no dots (a mark is named part.mark)')
+        elif p['id'] in seen: E.append(q+'.id: used twice')
+        else: seen.add(p['id'])
+        c=p.get('clip')
+        if c is not None:
+            if not isinstance(c,str): E.append(q+'.clip: a clip id or null')
+            elif c not in C['clips']: W.append('%s.clip: %s is not baked in data/clips/ (the part plays as a stand-in)'%(q,c))
+        if 'budget' in p: _rng(p['budget'],0.3,4,q+'.budget',E)
+        else: E.append(q+'.budget: the seconds its stand-in lasts (0.3 to 4)')
+        if p.get('at','home') not in ('home','target'): E.append(q+'.at: home or target')
+        if p.get('at')=='home' and lastAt=='target': E.append(q+'.at: a part at home cannot follow a part at the monster (the run home comes after the last one)')
+        lastAt=p.get('at','home')
+        if 'plays' in p and not(isint(p['plays']) and 1<=p['plays']<=4): E.append(q+'.plays: 1 to 4 (one video played that many times in a row)')
+        if 'start' in p: _rng(p['start'],0,10,q+'.start',E)
+        m=p.get('marks',{})
+        if not isinstance(m,dict) or len(m)>8: E.append(q+'.marks: up to 8')
+        else:
+            for n,v in m.items():
+                if not re.match(r'^[a-z0-9_]+$',n): E.append('%s.marks.%s: letters, numbers and underscores'%(q,n))
+                if not(isinstance(v,dict) and (isint(v.get('pic')) and v['pic']>=0 and len(v)==1 or isnum(v.get('f')) and 0<=v['f']<=1 and len(v)==1)): E.append('%s.marks.%s: {pic:n} or {f:0..1}'%(q,n))
+def check_assembly(A,path,C,E,W):
+    """movefile1: the move made of parts (docs/MOVE_FILES.md). parts: one action of one video each, in play order. timing: approach, approachSec, returnSec, gap and hits (the moment of each hit).
+    stage: steps, set piece and objects exactly as the move's own stage section. assembling: true plays stand-ins for the clips and pictures that are not made yet (Workbench and Battle Lab)."""
+    if not isinstance(A,dict): E.append(path+': must be an object'); return
+    for k in A:
+        if k not in ('assembling','budget','parts','timing','stage'): E.append('%s: unknown field %s'%(path,k))
+    if 'assembling' in A and not isinstance(A['assembling'],bool): E.append(path+'.assembling: true or false')
+    if 'budget' in A: _rng(A['budget'],1,12,path+'.budget',E)
+    if 'parts' not in A: E.append(path+'.parts: the clips of the move, in the order they play'); 
+    else: check_parts(A['parts'],path+'.parts',C,E,W)
+    t=A.get('timing')
+    if t is not None:
+        p=path+'.timing'
+        if not isinstance(t,dict): E.append(p+': must be an object')
+        else:
+            for k in t:
+                if k not in ('approach','approachSec','returnSec','gap','hits'): E.append('%s: unknown field %s'%(p,k))
+            if 'approach' in t and t['approach'] not in APPROACH: E.append(p+'.approach: auto, stay or run')
+            for k,lo,hi in (('approachSec',.15,1.2),('returnSec',.15,1.2),('gap',.15,.8)):
+                if k in t: _rng(t[k],lo,hi,p+'.'+k,E)
+            if 'hits' in t:
+                h=t['hits']
+                if not(isinstance(h,list) and 1<=len(h)<=12 and all(at_ok(x) for x in h)): E.append(p+'.hits: 1 to 12 moments, one per hit: seconds, a name like whack.hit#2, {step, plus} or {mark, plus}')
+    if A.get('stage') is not None: check_stage(A['stage'],path+'.stage',C,E,W)
 def check_section_set(S,path,C,E,W):
     if not isinstance(S,dict): E.append(path+': must be an object or null'); return
     for k in S:
@@ -274,6 +329,7 @@ def check_section_set(S,path,C,E,W):
             if a.get('clip') is not None and not isinstance(a['clip'],str): E.append(p+'.clip: a clip id or null')
             elif isinstance(a.get('clip'),str) and a['clip'] not in C['clips']: W.append('%s.clip: %s is not baked'%(p,a['clip']))
             check_effects(a.get('effects',[]),p+'.effects',C,E,W)
+    if S.get('assembly') is not None: check_assembly(S['assembly'],path+'.assembly',C,E,W)
     n=S.get('note')
     if n is not None and not(isinstance(n,str) and len(n)<=500): E.append(path+'.note: text of at most 500 letters')
 def check_act(S,path,E):

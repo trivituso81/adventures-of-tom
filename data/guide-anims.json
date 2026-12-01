@@ -3499,6 +3499,42 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "lick",
+     "clip": "rose_jol_lick",
+     "job": "rose-jol-lick",
+     "made": false,
+     "promptFile": "tools/art-library/prompts/wan-rose-jol-lick-v1.txt",
+     "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: JUST ONE LICK, THE LICK\nShe pulls a round swirl lollipop from her hoodie pocket, looks at it with a huge grin, and licks it once, without repeating the lick. She tucks the lollipop back into her pocket, returns to her starting relaxed stance, and holds that stance for the rest of the clip.",
+     "seconds": 3,
+     "speed": 3.75,
+     "price": 0.3
+    },
+    {
+     "id": "whack",
+     "clip": "rose_jol_whack",
+     "job": "rose-jol-whack",
+     "made": false,
+     "promptFile": "tools/art-library/prompts/wan-rose-jol-whack-v1.txt",
+     "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: JUST ONE LICK, THE WHACK\nWith a fierce, determined face and her eyes fixed on the target in front of her, she winds one arm back, then swings her whole upper body forward to the left in one low whack, both feet planted. She makes the whack once, without repeating it, then straightens back up into her starting relaxed stance and holds that stance for the rest of the clip. Her hands are empty.",
+     "seconds": 3,
+     "speed": 5.5,
+     "plays": 2,
+     "price": 0.3
+    }
+   ],
+   "stills": [
+    {
+     "key": "rose/sugarburst",
+     "name": "Sugar crunch burst",
+     "entry": "stage-rose-sugarburst",
+     "made": false,
+     "promptFile": "tools/art-library/prompts/stage-rose-sugarburst-v1.txt",
+     "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA comic impact burst made of sugar: a round starburst with pointed rays in warm yellow, orange and white, with a handful of tiny rainbow sprinkles and candy crumbs flying outward from the middle. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the front. The whole burst is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The burst has no pink or purple shades, because they would be cut away with the background.\n\nNo people, no hands, no logos or badges, no text.",
+     "job": "stage-rose-sugarburst"
+    }
+   ],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "pad": 0.8,
@@ -3620,6 +3656,70 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "bite",
+     "clip": "rose_dtm_bite",
+     "job": "rose-dtm-bite",
+     "made": false,
+     "promptFile": "tools/art-library/prompts/wan-rose-dtm-bite-v1.txt",
+     "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: DON'T TELL MOM, THE BITE\nShe brings an ice cream cone covered in rainbow sprinkles out from behind her back in one hand. She looks at the cone with wide eyes and a huge grin, then takes one huge bite. Her whole body shivers once from head to toe. She puts the cone back behind her back, returns to her starting stance with empty hands, and holds that stance for the rest of the clip.",
+     "seconds": 3,
+     "speed": 1.67,
+     "price": 0.3
+    },
+    {
+     "id": "fling",
+     "clip": "rose_dtm_fling",
+     "job": "rose-dtm-fling",
+     "made": false,
+     "promptFile": "tools/art-library/prompts/wan-rose-dtm-fling-v1.txt",
+     "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: DON'T TELL MOM, THE FLING\nWith a huge excited grin and her eyes fixed on the target in front of her, she winds her right arm back and throws one big overhand pitch to the left with her whole body behind it. Her hand opens at the end of the throw and is empty. She holds the follow-through for a moment, then returns to her starting stance and holds it for the rest of the clip. Her hands are empty.",
+     "seconds": 3,
+     "speed": 2.1,
+     "price": 0.3
+    },
+    {
+     "id": "guilty",
+     "clip": "rose_dtm_guilty",
+     "job": "rose-dtm-guilty",
+     "made": false,
+     "promptFile": "tools/art-library/prompts/wan-rose-dtm-guilty-v1.txt",
+     "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: DON'T TELL MOM, THE GUILTY SMILE\nShe glances to one side and back, then puts one finger to her lips. She lowers her hand, stands still in her starting stance with a small guilty smile, and holds that pose for the rest of the clip. Her hands are empty.",
+     "seconds": 3,
+     "speed": 1.67,
+     "price": 0.3
+    }
+   ],
+   "stills": [
+    {
+     "key": "rose/scoop",
+     "name": "Sprinkle scoop",
+     "entry": "stage-rose-scoop",
+     "made": false,
+     "promptFile": "tools/art-library/prompts/stage-rose-scoop-v1.txt",
+     "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne round scoop of vanilla ice cream covered in rainbow sprinkles, with one small melting drip at the bottom. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the front. The whole scoop is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The scoop is cream colored, with no pink or purple shades except the small sprinkles.\n\nNo cone, no bowl, no people, no hands, no logos or badges, no text.",
+     "job": "stage-rose-scoop"
+    },
+    {
+     "key": "rose/sugarburst",
+     "name": "Sugar crunch burst",
+     "entry": "stage-rose-sugarburst",
+     "made": false,
+     "promptFile": "tools/art-library/prompts/stage-rose-sugarburst-v1.txt",
+     "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA comic impact burst made of sugar: a round starburst with pointed rays in warm yellow, orange and white, with a handful of tiny rainbow sprinkles and candy crumbs flying outward from the middle. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the front. The whole burst is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The burst has no pink or purple shades, because they would be cut away with the background.\n\nNo people, no hands, no logos or badges, no text.",
+     "job": "stage-rose-sugarburst"
+    },
+    {
+     "key": "rose/dtmcutin",
+     "name": "Rose close-up",
+     "entry": "stage-rose-dtmcutin",
+     "made": false,
+     "promptFile": "tools/art-library/prompts/closeup-cutin-magenta-v1.txt",
+     "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the hero picture of the character (the reference). Nothing else.\n\nWHAT THIS IS\nA big close-up of the same character, for a comic cut-in banner in a family role-playing game. Keep EXACTLY this character: the same face, the same hair, the same clothes, the same colors, the same proportions of the head, and the same hand-drawn colored pencil and ink drawing style with soft shading and fine pencil lines. Do not redesign, restyle or simplify anything about the character. Not pixel art, not 3D, not anime, not a photo.\n\nWHAT TO DRAW\nHead and shoulders only. The head fills most of the picture. The character turns toward the RIGHT of the image in a three-quarter view and looks out of the picture with wide shining eyes, raised eyebrows and a huge proud grin.\n\nBACKGROUND AND FRAMING\nOne flat, solid, pure magenta color (hex FF00FF) across the whole image, edge to edge. No paper texture, no gradient and no shadow. The character must not contain any magenta or pink-purple shades of that color. The whole head and both shoulders are visible, centered, with a clear margin of magenta on every side.\n\nEDGES\nCrisp, clean outlines all the way around so the figure can be cut out from the flat background. No glow, no blur, no soft halo, no extra objects, no text, no props, no other people.\n\nFamily friendly for ages 6 and up.",
+     "job": "stage-rose-dtmcutin"
+    }
+   ],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "pad": 0.8,

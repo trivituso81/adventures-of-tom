@@ -324,12 +324,19 @@ function build() {
     const newClip = stg && !stg.keep ? stg.clip : a.clip ? a.clip : stg ? stg.clip : ent ? under(ent.key) : a.kind === 'state' ? a.owner + '_' + a.state : a.kind === 'wind' ? a.owner + '_' + a.id.split(':')[2] + '_wind' : a.kind === 'answer' ? a.owner + '_' + a.src.id + '_counter' : a.owner + '_' + (a.kind === 'move' ? a.src.id : a.id.split(':')[2]);
     const lr = a.kind === 'move' ? rows[norm(a.name)] : null;
     const start = ow.start;
+    // movefile1: a move made of parts (docs/MOVE_FILES.md) lists each clip it needs with its own prompt, and the stills the game draws; the page shows them on the move's Workbench
+    const asm = sp && sp.assembly && Array.isArray(sp.assembly.parts) ? sp.assembly : null;
+    const parts = asm ? asm.parts.map(q => { const jb = S.jobs[dash(q.clip)] || null, pf = jb && jb.prompt_file && exists(jb.prompt_file) ? jb.prompt_file : null;
+      if (jb) used.jobs.add(dash(q.clip));
+      return { id: q.id, clip: q.clip, job: jb ? dash(q.clip) : null, made: exists('data/clips/' + q.clip + '.js'), promptFile: pf, prompt: pf ? rd(pf).trim() : '', seconds: jb && jb.input ? jb.input.duration : null, speed: jb && jb.bake ? jb.bake.speed : null, plays: q.plays > 1 ? q.plays : undefined, price: jb && jb.input && jb.est_per_s ? Math.round(jb.input.duration * (jb.est_per_s[(jb.input.resolution || '720p')] || .1) * 100) / 100 : null }; }) : null;
+    const stills = asm ? Object.entries((asm.stage && asm.stage.objects) || {}).filter(([k, o]) => o && o.entry).map(([k, o]) => { const jb = S.jobs[o.entry] || null; if (jb) used.jobs.add(o.entry);
+      return { key: k, name: o.name, entry: o.entry, made: exists('data/stage/' + k.replace('/', '-') + '.js'), promptFile: o.prompt || null, prompt: o.prompt && exists(o.prompt) ? rd(o.prompt).trim() : '', job: jb ? o.entry : null }; }) : null;
     anims[a.id] = {
       owner: a.owner, kind: a.kind, name: a.name, state: a.state || undefined, clip: a.clip || null, video: !!clipFile,
       newClip, route: ow.route, job, entry: ent ? ent.e.id : null, prompt, promptSource: source, promptRev: rev, promptFile,
       madeBy: made ? (made.route === 'wan' ? 'wan job ' + made.job + ' rev ' + made.rev : 'entry clip-' + made.entry + ' v' + made.rev) : null, laterTries: laterTries || undefined, madeNote: madeNote || undefined,
       start, canStart: !start && !!ow.canStart, startWho: !start && ow.canStart ? a.owner : undefined, startCost: !start && ow.canStart ? ow.startCost : undefined, canMake: !!start && ow.figRows != null, missing: !start ? ow.missing : ow.figRows == null ? 'The sprite height (figRows) of ' + ow.name + ' is not known yet, so a take cannot be cut into a clip.' : '',
-      price, priceNote, pad: pad || undefined, recipe: rname, figRows: ow.figRows, brief: briefOf(a, lr), what: a.what, slug: slug(a.id),
+      parts: parts || undefined, stills: stills || undefined, price, priceNote, pad: pad || undefined, recipe: rname, figRows: ow.figRows, brief: briefOf(a, lr), what: a.what, slug: slug(a.id),
     };
   }
   // jobs and entries that match no animation of the guide (listed, so a drift is seen in the test and the plan)

@@ -56,7 +56,8 @@
   "lasting": "Lasting things",
   "setpiece": "Set piece",
   "edit": "Speed up, hold or delete parts",
-  "takes": "Takes"
+  "takes": "Takes",
+  "parts": "Parts of this move"
  },
  "nav": {
   "video": "New video settings",
@@ -2060,5 +2061,11 @@
   "words": "Take {n} is playing here. It is not in the game yet. Use this one puts it there.",
   "back": "Show the video that is in the game",
   "fail": "Take {n} did not load here, so it cannot play in the move. Nothing was spent."
+ },
+ "parts": {
+  "note": "This move is made of parts: each clip below is one action of the character, and the game draws the rest (the dash, the thrown things, the effects, the freezes). A part that is not made yet plays as a stand-in.",
+  "made": "made",
+  "standin": "stand-in until made",
+  "prompt": "Prompt"
  }
 }

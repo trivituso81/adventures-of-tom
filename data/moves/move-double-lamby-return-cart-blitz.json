@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:double_lamby_return_cart_blitz",
- "rev": 7,
+ "rev": 8,
  "live": {
   "body": {
    "clip": "rose_doublelamby",
@@ -202,6 +202,547 @@
   "start": {
    "picture": "standard",
    "held": "an ice cream cone covered in rainbow sprinkles"
+  },
+  "assembly": {
+   "assembling": true,
+   "budget": 7.1,
+   "parts": [
+    {
+     "id": "bite",
+     "clip": "rose_dtm_bite",
+     "budget": 1.8,
+     "at": "home",
+     "marks": {
+      "chomp": {
+       "f": 0.55
+      }
+     }
+    },
+    {
+     "id": "fling",
+     "clip": "rose_dtm_fling",
+     "budget": 1.4,
+     "at": "home",
+     "start": 2.3,
+     "marks": {
+      "release": {
+       "f": 0.45
+      }
+     }
+    },
+    {
+     "id": "guilty",
+     "clip": "rose_dtm_guilty",
+     "budget": 1.8,
+     "at": "home",
+     "start": 5.1,
+     "marks": {
+      "smile": {
+       "f": 0.55
+      }
+     }
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "hits": [
+     {
+      "step": "s1",
+      "plus": 0.3
+     },
+     {
+      "step": "s2",
+      "plus": 0.27
+     },
+     {
+      "step": "s3",
+      "plus": 0.27
+     },
+     {
+      "step": "s4",
+      "plus": 0.27
+     },
+     {
+      "step": "s5",
+      "plus": 0.27
+     },
+     {
+      "step": "s6",
+      "plus": 0.27
+     }
+    ]
+   },
+   "stage": {
+    "steps": [
+     {
+      "at": 0,
+      "do": "dim",
+      "amount": 0.65,
+      "in": 0.4
+     },
+     {
+      "at": 0,
+      "do": "sfx",
+      "sfx": "charge"
+     },
+     {
+      "at": "bite.chomp",
+      "do": "sfx",
+      "sfx": "boing"
+     },
+     {
+      "at": 1.2,
+      "do": "cutin",
+      "asset": "rose/dtmcutin",
+      "text": "DON’T TELL MOM!",
+      "dur": 1.5,
+      "color": "#fff1cb"
+     },
+     {
+      "at": 1.2,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "id": "s1",
+      "at": "fling.release",
+      "do": "fly",
+      "asset": "rose/scoop",
+      "from": "hand",
+      "to": "target",
+      "for_hit": 1,
+      "arc": 40,
+      "spin": 2,
+      "dur": 0.3
+     },
+     {
+      "at": {
+       "step": "s1",
+       "plus": 0.3
+      },
+      "do": "freeze",
+      "ms": 45,
+      "for_hit": 1
+     },
+     {
+      "at": {
+       "step": "s1",
+       "plus": 0.3
+      },
+      "do": "sfx",
+      "sfx": "ding"
+     },
+     {
+      "at": {
+       "step": "s1",
+       "plus": 0.3
+      },
+      "do": "pop",
+      "asset": "rose/sugarburst",
+      "on": "target",
+      "hold": 0.4,
+      "for_hit": 1
+     },
+     {
+      "at": {
+       "step": "s1",
+       "plus": 0.3
+      },
+      "do": "foe",
+      "react": "knock",
+      "px": 10,
+      "for_hit": 1
+     },
+     {
+      "at": {
+       "step": "s1",
+       "plus": 0.3
+      },
+      "do": "shake",
+      "amp": 3,
+      "dur": 0.15
+     },
+     {
+      "id": "s2",
+      "at": {
+       "step": "s1",
+       "plus": 0.3
+      },
+      "do": "fly",
+      "asset": "rose/scoop",
+      "from": "prev_target",
+      "to": "target",
+      "for_hit": 2,
+      "arc": 46,
+      "spin": 2,
+      "dur": 0.27
+     },
+     {
+      "at": {
+       "step": "s2",
+       "plus": 0.27
+      },
+      "do": "freeze",
+      "ms": 45,
+      "for_hit": 2
+     },
+     {
+      "at": {
+       "step": "s2",
+       "plus": 0.27
+      },
+      "do": "sfx",
+      "sfx": "ding"
+     },
+     {
+      "at": {
+       "step": "s2",
+       "plus": 0.27
+      },
+      "do": "pop",
+      "asset": "rose/sugarburst",
+      "on": "target",
+      "hold": 0.4,
+      "for_hit": 2
+     },
+     {
+      "at": {
+       "step": "s2",
+       "plus": 0.27
+      },
+      "do": "foe",
+      "react": "knock",
+      "px": 10,
+      "for_hit": 2
+     },
+     {
+      "at": {
+       "step": "s2",
+       "plus": 0.27
+      },
+      "do": "shake",
+      "amp": 3,
+      "dur": 0.15
+     },
+     {
+      "id": "s3",
+      "at": {
+       "step": "s2",
+       "plus": 0.3
+      },
+      "do": "fly",
+      "asset": "rose/scoop",
+      "from": "prev_target",
+      "to": "target",
+      "for_hit": 3,
+      "arc": 46,
+      "spin": 2,
+      "dur": 0.27
+     },
+     {
+      "at": {
+       "step": "s3",
+       "plus": 0.27
+      },
+      "do": "freeze",
+      "ms": 45,
+      "for_hit": 3
+     },
+     {
+      "at": {
+       "step": "s3",
+       "plus": 0.27
+      },
+      "do": "sfx",
+      "sfx": "ding"
+     },
+     {
+      "at": {
+       "step": "s3",
+       "plus": 0.27
+      },
+      "do": "pop",
+      "asset": "rose/sugarburst",
+      "on": "target",
+      "hold": 0.4,
+      "for_hit": 3
+     },
+     {
+      "at": {
+       "step": "s3",
+       "plus": 0.27
+      },
+      "do": "foe",
+      "react": "knock",
+      "px": 10,
+      "for_hit": 3
+     },
+     {
+      "at": {
+       "step": "s3",
+       "plus": 0.27
+      },
+      "do": "shake",
+      "amp": 3,
+      "dur": 0.15
+     },
+     {
+      "id": "s4",
+      "at": {
+       "step": "s3",
+       "plus": 0.3
+      },
+      "do": "fly",
+      "asset": "rose/scoop",
+      "from": "prev_target",
+      "to": "target",
+      "for_hit": 4,
+      "arc": 46,
+      "spin": 2,
+      "dur": 0.27
+     },
+     {
+      "at": {
+       "step": "s4",
+       "plus": 0.27
+      },
+      "do": "freeze",
+      "ms": 45,
+      "for_hit": 4
+     },
+     {
+      "at": {
+       "step": "s4",
+       "plus": 0.27
+      },
+      "do": "sfx",
+      "sfx": "ding"
+     },
+     {
+      "at": {
+       "step": "s4",
+       "plus": 0.27
+      },
+      "do": "pop",
+      "asset": "rose/sugarburst",
+      "on": "target",
+      "hold": 0.4,
+      "for_hit": 4
+     },
+     {
+      "at": {
+       "step": "s4",
+       "plus": 0.27
+      },
+      "do": "foe",
+      "react": "knock",
+      "px": 10,
+      "for_hit": 4
+     },
+     {
+      "at": {
+       "step": "s4",
+       "plus": 0.27
+      },
+      "do": "shake",
+      "amp": 3,
+      "dur": 0.15
+     },
+     {
+      "id": "s5",
+      "at": {
+       "step": "s4",
+       "plus": 0.3
+      },
+      "do": "fly",
+      "asset": "rose/scoop",
+      "from": "prev_target",
+      "to": "target",
+      "for_hit": 5,
+      "arc": 46,
+      "spin": 2,
+      "dur": 0.27
+     },
+     {
+      "at": {
+       "step": "s5",
+       "plus": 0.27
+      },
+      "do": "freeze",
+      "ms": 45,
+      "for_hit": 5
+     },
+     {
+      "at": {
+       "step": "s5",
+       "plus": 0.27
+      },
+      "do": "sfx",
+      "sfx": "ding"
+     },
+     {
+      "at": {
+       "step": "s5",
+       "plus": 0.27
+      },
+      "do": "pop",
+      "asset": "rose/sugarburst",
+      "on": "target",
+      "hold": 0.4,
+      "for_hit": 5
+     },
+     {
+      "at": {
+       "step": "s5",
+       "plus": 0.27
+      },
+      "do": "foe",
+      "react": "knock",
+      "px": 10,
+      "for_hit": 5
+     },
+     {
+      "at": {
+       "step": "s5",
+       "plus": 0.27
+      },
+      "do": "shake",
+      "amp": 3,
+      "dur": 0.15
+     },
+     {
+      "id": "s6",
+      "at": {
+       "step": "s5",
+       "plus": 0.3
+      },
+      "do": "fly",
+      "asset": "rose/scoop",
+      "from": "prev_target",
+      "to": "target",
+      "for_hit": 6,
+      "arc": 46,
+      "spin": 2,
+      "dur": 0.27
+     },
+     {
+      "at": {
+       "step": "s6",
+       "plus": 0.27
+      },
+      "do": "freeze",
+      "ms": 140,
+      "for_hit": 6
+     },
+     {
+      "at": {
+       "step": "s6",
+       "plus": 0.27
+      },
+      "do": "sfx",
+      "sfx": "ding"
+     },
+     {
+      "at": {
+       "step": "s6",
+       "plus": 0.27
+      },
+      "do": "pop",
+      "asset": "rose/sugarburst",
+      "on": "target",
+      "hold": 0.4,
+      "for_hit": 6
+     },
+     {
+      "at": {
+       "step": "s6",
+       "plus": 0.27
+      },
+      "do": "foe",
+      "react": "knock",
+      "px": 24,
+      "for_hit": 6
+     },
+     {
+      "at": {
+       "step": "s6",
+       "plus": 0.27
+      },
+      "do": "shake",
+      "amp": 12,
+      "dur": 0.5
+     },
+     {
+      "at": {
+       "step": "s6",
+       "plus": 0.27
+      },
+      "do": "flash",
+      "color": "#ffffff",
+      "dur": 0.12
+     },
+     {
+      "at": {
+       "step": "s6",
+       "plus": 0.27
+      },
+      "do": "rain",
+      "asset": "rose/scoop",
+      "n": 10,
+      "dur": 0.8
+     },
+     {
+      "at": 5.1,
+      "do": "dim",
+      "amount": 0,
+      "out": 0.45
+     },
+     {
+      "at": 6.0,
+      "do": "words",
+      "text": "SHHH!",
+      "where": "over:self",
+      "size": 2,
+      "color": "#fff1cb",
+      "hold": 0.7
+     }
+    ],
+    "objects": {
+     "rose/scoop": {
+      "name": "Sprinkle scoop",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.2
+      },
+      "entry": "stage-rose-scoop",
+      "prompt": "tools/art-library/prompts/stage-rose-scoop-v1.txt",
+      "words": "One scoop of ice cream covered in rainbow sprinkles that ricochets from monster to monster."
+     },
+     "rose/sugarburst": {
+      "name": "Sugar crunch burst",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.42
+      },
+      "entry": "stage-rose-sugarburst",
+      "prompt": "tools/art-library/prompts/stage-rose-sugarburst-v1.txt",
+      "words": "A comic starburst of sugar and rainbow sprinkles that pops where the lollipop lands."
+     },
+     "rose/dtmcutin": {
+      "name": "Rose close-up",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "sw": 0.38
+      },
+      "entry": "stage-rose-dtmcutin",
+      "prompt": "tools/art-library/prompts/closeup-cutin-magenta-v1.txt",
+      "words": "A big close-up of Rose with a wide-eyed sugar grin, for the cut-in banner."
+     }
+    }
+   }
   }
  },
  "draft": null,
@@ -253,6 +794,12 @@
    "at": "2026-12-01T03:20:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
+  },
+  {
+   "rev": 8,
+   "at": "2026-12-01T05:58:04Z",
+   "by": "claude",
+   "what": "movefile1: the move as the five acts of a capstone: bite, cut-in, one fling, six ricochets of a scoop (a hit each), a last big hit, a guilty smile. The old video plays until the new ones are made."
   }
  ]
 }
