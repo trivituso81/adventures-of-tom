@@ -13407,7 +13407,7 @@
    "created": "2026-12-01",
    "changed": "2026-12-01",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukDkemb36iiCNzo3F8h",
+    "url": "https://claude.ai/code/session_01RXeukDkemb36iiCNzo3F8h",
     "opening": "added by the wan-gen job"
    },
    "history": [
@@ -13426,6 +13426,10 @@
     {
      "d": "2026-11-30",
      "t": "Tom (23:58): \"Pause all automatic retries ... Do not fix anything. Report only.\" The wan-gen workflow is disabled so no paid try can start; this session must not start a try. Tom decides after he has looked at the frames."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -13452,9 +13456,9 @@
    "auto": true,
    "wan_card": "t-movefile1-make",
    "created": "2026-12-01",
-   "changed": "2026-11-30",
+   "changed": "2026-12-01",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukGVkRgJpo5EQbJqrTy",
+    "url": "https://claude.ai/code/session_01RXeukGVkRgJpo5EQbJqrTy",
     "opening": "added by the wan-gen job"
    },
    "history": [
@@ -13474,6 +13478,10 @@
      "d": "2026-12-01",
      "t": "ended without shipping: Tom's 23:58 pause (no try, report only) still holds and wan-gen is disabled. Frames of the 2nd video (a2): Rose steps forward and sideways (feet leave the spot, 4.5 percent away), leans and swings an arm low, face fierce; main action reads as a whack, but the feet slide and the figure touches the edge in 9 of 90 pictures. 1st video: edge in 2 pictures only, but vision said the action is a punch, not a left whack. Nothing changed in the job, nothing baked. Tom decides: accept a2, or one change (the prompt sentence 'both feet planted' is the likely cause) and tap again.",
      "at": "2026-12-01T08:10:00Z"
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -13586,9 +13594,9 @@
    "auto": true,
    "wan_card": "t-movefile1-make",
    "created": "2026-12-01",
-   "changed": "2026-11-30",
+   "changed": "2026-12-01",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukExPjyUMdDn3Z5UB4B",
+    "url": "https://claude.ai/code/session_01RXeukExPjyUMdDn3Z5UB4B",
     "opening": "added by the wan-gen job"
    },
    "history": [
@@ -13603,6 +13611,10 @@
     {
      "d": "2026-11-30",
      "t": "Tom (23:58): \"Pause all automatic retries ... Do not fix anything. Report only.\" The wan-gen workflow is disabled so no paid try can start; this session must not start a try. Tom decides after he has looked at the frames."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -13641,6 +13653,36 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukExPjyUMdDn3Z5UB4B",
+   "title": "Fix the stopped video stage-rose-dtmcutin",
+   "first": "2026-12-01T08:02:03Z",
+   "last": "2026-12-01T08:02:03Z",
+   "tags": [],
+   "cards": [
+    "c-wanstop-stage-rose-dtmcutin-r1"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukDkemb36iiCNzo3F8h",
+   "title": "Fix the stopped video rose-jol-lick",
+   "first": "2026-12-01T08:01:31Z",
+   "last": "2026-12-01T08:01:31Z",
+   "tags": [],
+   "cards": [
+    "c-wanstop-rose-jol-lick-r1"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGVkRgJpo5EQbJqrTy",
+   "title": "Fix the stopped video rose-jol-whack",
+   "first": "2026-12-01T08:01:23Z",
+   "last": "2026-12-01T08:01:23Z",
+   "tags": [],
+   "cards": [
+    "c-wanstop-rose-jol-whack-r1"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukD1TEv8x2Mc9yp5mBn",
    "title": "Battle screen in the game 1: frame and standing spots",
@@ -21568,8 +21610,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "e158ef619ac517e60c7b06ff86ed99ff3595c766",
- "synced_at": "2026-12-01T08:01:15+00:00",
+ "synced": "bac6b7df0269164a0cdb479af87c50da91b7a8ee",
+ "synced_at": "2026-12-01T08:02:10+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
