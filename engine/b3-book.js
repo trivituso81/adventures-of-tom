@@ -362,7 +362,7 @@ function b3PlaceScroll(bar,scr,g,r,rib,det,moved) {
   Object.assign(d.style,{left:(right-w)+'px',width:w+'px',top:top+'px'});
   // measured from its laid-out size: the drop-down animation starts squashed
   const d0=d.getBoundingClientRect(),dr={left:d0.left,right:d0.left+d.offsetWidth*z,top:d0.top,bottom:d0.top+d.offsetHeight*z}; let lim=innerHeight-6;
-  for(const e of document.querySelectorAll('#b3-party .bx-pc')) { const c=e.getBoundingClientRect(); if(c.width&&dr.right>c.left+2&&dr.left<c.right-2) lim=Math.min(lim,c.top-6); }
+  for(const e of document.querySelectorAll('#b3-cards .pc')) { const c=e.getBoundingClientRect(); if(c.width&&dr.right>c.left+2&&dr.left<c.right-2) lim=Math.min(lim,c.top-6); }
   if(dr.bottom>lim) { top=Math.max(4-B.top/z,top-(dr.bottom-lim)/z); d.style.top=top+'px'; }
   const key=B3.actor.key+':'+B3.sel+':'+B3.F.turnLog.length+':'+det; if(moved||BL.key===key) d.classList.add('still'); BL.key=key;
 }
