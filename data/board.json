@@ -12757,7 +12757,16 @@
      "d": "2026-11-30",
      "t": "Tom, after gracestage1 took 9 minutes: \"now fix whatever issue caused this to take 10 minutes instead of 1\". Cause: tools/ship.py takes data/board.json from upstream on a conflict, which drops the shipped card's `after`, so board_check.py --push stops the push; it happened twice in a row."
     }
-   ]
+   ],
+   "prompt": {
+    "what": "Makes tools/ship.py merge a session's board card change onto the newest board instead of dropping it, with a test.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Fable 5.2 (row E, condition 3: Tom asked this conversation to fix it)",
+    "effort": "medium (one known cause, one file and its test)",
+    "text": "Board card c-shipmerge. In tools/ship.py a conflict in data/board.json is resolved by taking upstream, which drops the shipping card's change. Merge it card by card instead (base, upstream, session), add a case to tools/ship_test.py, ship as shipmerge1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
