@@ -1,6 +1,6 @@
 {
  "about": "videohist1: every battle video the wan-gen Action made (branch wangen), why it passed or was rejected, and whether it is in the game. Built by tools/videohist/build.py.",
- "built": "2026-12-01T03:13Z",
+ "built": "2026-12-01T04:32Z",
  "videos": [
   {
    "file": "deedee-cast-r3.mp4",
@@ -580,12 +580,12 @@
    "attempt": 2,
    "at": "2026-11-22T05:01:29.319128Z",
    "price": 0.5,
-   "verdict": "in_game",
+   "verdict": "rejected",
    "reasons": [
     "The motion check said no to: \"From her starting relaxed stance, she takes a small neon blue cube-shaped squishy toy out of her hoodie pocket, holds it up beside her ear and squeezes it once with both hands so it crunches and squishes out between her \" Its reason: sequence shows multiple takes, toy appears and disappears inconsistently",
     "The motion check said no to: \"She opens her hand, tucks the toy back into her hoodie pocket and returns to her starting relaxed stance.\" Its reason: tucking back into pocket not shown clearly or once"
    ],
-   "in_game": "grace-cubepop",
+   "in_game": null,
    "strip": "art/video-history/grace-cubepop-a2-r4.webp",
    "pad": null,
    "model": "alibaba"
