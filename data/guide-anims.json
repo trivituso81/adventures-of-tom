@@ -3761,7 +3761,7 @@
   "move:pocket_pretzel_and_pat": {
    "owner": "rose",
    "kind": "move",
-   "name": "Pocket Pretzel & Pat",
+   "name": "Lamby Bop",
    "clip": "rose_pretzel",
    "video": false,
    "newClip": "rose_pretzel",
@@ -3783,21 +3783,16 @@
    "recipe": "strike",
    "figRows": 83,
    "brief": {
-    "name": "Pocket Pretzel & Pat",
+    "name": "Lamby Bop",
     "kind": "move",
     "owner": "rose",
-    "desc": "Light Clobber bonk with Lamby. Then a pocket pretzel for whoever in the family is hurt the most: a tiny heal.",
+    "desc": "Rose bops a monster with Lamby: a light Clobber hit. Then Backup Lamby sends a little \"Baa!\" heart to whoever in the family is hurt the most: a tiny heal.",
     "flavor": [
      "clobber"
     ],
     "shape": "strike",
     "target": "one monster",
-    "does": "Light Clobber bonk with Lamby. Then a pocket pretzel for whoever in the family is hurt the most: a tiny heal. (1 hit)",
-    "listRow": {
-     "clip": "Own + Give",
-     "body": "Bonk with Lamby",
-     "engine": "Pretzel to the ally"
-    }
+    "does": "Rose bops a monster with Lamby: a light Clobber hit. Then Backup Lamby sends a little \"Baa!\" heart to whoever in the family is hurt the most: a tiny heal. (1 hit)"
    },
    "what": "move pocket_pretzel_and_pat in data/b3-kit-rose.js",
    "slug": "move-pocket-pretzel-and-pat"
@@ -3805,7 +3800,7 @@
   "move:tattered_lamby_boomerang": {
    "owner": "rose",
    "kind": "move",
-   "name": "Tattered Lamby Boomerang",
+   "name": "Lamby Launch",
    "clip": "rose_boomerang",
    "video": false,
    "newClip": "rose_boomerang",
@@ -3827,21 +3822,16 @@
    "recipe": "strike",
    "figRows": 83,
    "brief": {
-    "name": "Tattered Lamby Boomerang",
+    "name": "Lamby Launch",
     "kind": "move",
     "owner": "rose",
-    "desc": "Rose throws scruffy Lamby at a monster: a light Clobber hit. When her next turn begins she tackles it to get him back: two quick Clobber hits, and a small shield on her.",
+    "desc": "Rose throws Lamby at a monster: a light Clobber hit, and Lamby stays stuck on it. When her next turn begins she tackles it to get him back: two quick Clobber hits, then a hug with both Lambies gives her a small shield.",
     "flavor": [
      "clobber"
     ],
     "shape": "strike",
     "target": "one monster",
-    "does": "Rose throws scruffy Lamby at a monster: a light Clobber hit. When her next turn begins she tackles it to get him back: two quick Clobber hits, and a small shield on her. (1 hit)",
-    "listRow": {
-     "clip": "Own",
-     "body": "Throw",
-     "engine": "Lamby in flight; the \"Give Lamby Back!\" tackle reuses the Ankle Tackle clip"
-    }
+    "does": "Rose throws Lamby at a monster: a light Clobber hit, and Lamby stays stuck on it. When her next turn begins she tackles it to get him back: two quick Clobber hits, then a hug with both Lambies gives her a small shield. (1 hit)"
    },
    "what": "move tattered_lamby_boomerang in data/b3-kit-rose.js",
    "slug": "move-tattered-lamby-boomerang"
@@ -3849,7 +3839,7 @@
   "move:sofa_cushion_citadel": {
    "owner": "rose",
    "kind": "move",
-   "name": "Sofa-Cushion Citadel",
+   "name": "Fort Lamby",
    "clip": "rose_citadel",
    "video": false,
    "newClip": "rose_citadel",
@@ -3871,21 +3861,16 @@
    "recipe": "strike",
    "figRows": 83,
    "brief": {
-    "name": "Sofa-Cushion Citadel",
+    "name": "Fort Lamby",
     "kind": "move",
     "owner": "rose",
-    "desc": "Cushions and blankets make a fort: every family member gets a shield of 25% of their HP and cannot be pushed back on the turn bar for 3 turns. Rose needs 3 rounds before she can build it again.",
+    "desc": "Rose sets Lamby and Backup Lamby down as lookouts on a pillow fort: every family member gets a shield of 25% of their HP and cannot be pushed back on the turn bar for 3 turns. Rose needs 3 rounds before she can build it again.",
     "flavor": [
      "support"
     ],
     "shape": "give",
     "target": "themself",
-    "does": "Cushions and blankets make a fort: every family member gets a shield of 25% of their HP and cannot be pushed back on the turn bar for 3 turns. Rose needs 3 rounds before she can build it again.",
-    "listRow": {
-     "clip": "Cast",
-     "body": "",
-     "engine": "Pillow fort over the party"
-    }
+    "does": "Rose sets Lamby and Backup Lamby down as lookouts on a pillow fort: every family member gets a shield of 25% of their HP and cannot be pushed back on the turn bar for 3 turns. Rose needs 3 rounds before she can build it again."
    },
    "what": "move sofa_cushion_citadel in data/b3-kit-rose.js",
    "slug": "move-sofa-cushion-citadel"
@@ -3893,7 +3878,7 @@
   "move:kingdom_of_ten_thousand_blankets": {
    "owner": "rose",
    "kind": "move",
-   "name": "Kingdom of Ten-Thousand Blankets",
+   "name": "Lamby Group Hug",
    "clip": "rose_kingdom",
    "video": false,
    "newClip": "rose_kingdom",
@@ -3915,16 +3900,16 @@
    "recipe": "strike",
    "figRows": 83,
    "brief": {
-    "name": "Kingdom of Ten-Thousand Blankets",
+    "name": "Lamby Group Hug",
     "kind": "move",
     "owner": "rose",
-    "desc": "A star-lit blanket castle: one family member heals 60% of their HP and every debuff on them clears. When Rose’s next turn begins, a wave of Sizzle warmth hits every monster.",
+    "desc": "Lamby and Backup Lamby grow huge and hug one family member: they heal 60% of their HP and every debuff on them clears. When Rose’s next turn begins, the warmth of the hug rolls out as a Sizzle wave that hits every monster.",
     "flavor": [
      "sizzle"
     ],
     "shape": "give",
     "target": "the whole family",
-    "does": "A star-lit blanket castle: one family member heals 60% of their HP and every debuff on them clears. When Rose’s next turn begins, a wave of Sizzle warmth hits every monster."
+    "does": "Lamby and Backup Lamby grow huge and hug one family member: they heal 60% of their HP and every debuff on them clears. When Rose’s next turn begins, the warmth of the hug rolls out as a Sizzle wave that hits every monster."
    },
    "what": "move kingdom_of_ten_thousand_blankets in data/b3-kit-rose.js",
    "slug": "move-kingdom-of-ten-thousand-blankets"

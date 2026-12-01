@@ -257,16 +257,16 @@ const B3_STATUS={
   muffin_crown:{id:'muffin_crown',name:'Muffin-Tin Crown',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'atk',kind:'crown',v:.15}],flags:[],regen:.03,noSteal:true,
     short:'CROWN',color:'#f2d36b',weight:6,desc:'Wearing Deedee\u2019s muffin tin: 15% more Attack, and it heals a little at the start of each turn. Any buff strip knocks it off.'},
   // ---- Kit statuses: Cozy Rosie and Registered Nut (stage 5c) ----
-  // Tattered Lamby Boomerang: a picture that Lamby is out on the monster. The tackle itself is the `later` effect of the Skill; this
+  // Lamby Launch: a picture that Lamby is out on the monster. The tackle itself is the `later` effect of the Skill; this
   // mark ends when Rose's next turn begins (the same moment the tackle lands).
   lamby_stuck:{id:'lamby_stuck',name:'Lamby Is Out',kind:'mark',group:null,dur:{n:1,unit:'srcBegin'},mods:[],flags:[],
     short:'LAMBY OUT',color:'#d9b8f0',weight:3,desc:'Rose threw Lamby at it. When Rose\u2019s next turn begins, she tackles it to get him back.'},
-  // Kingdom of Ten-Thousand Blankets: the castle stands until Rose's next turn begins, when its warmth wave goes off (a `later` effect).
-  blanket_castle:{id:'blanket_castle',name:'Blanket Castle',kind:'buff',group:null,dur:{n:1,unit:'begin'},mods:[],flags:[],
-    short:'CASTLE',color:'#ffd27a',weight:5,desc:'A blanket castle guarded by two giant Lambies. When Rose\u2019s next turn begins, a wave of Sizzle warmth hits every monster.'},
-  // Sofa-Cushion Citadel: nothing on the family can be pushed back on the turn bar while the fort stands (the shield is its own thing).
+  // Lamby Group Hug: the hug lasts until Rose's next turn begins, when its warmth wave goes off (a `later` effect).
+  blanket_castle:{id:'blanket_castle',name:'Lamby Hug',kind:'buff',group:null,dur:{n:1,unit:'begin'},mods:[],flags:[],
+    short:'HUG',color:'#ffd27a',weight:5,desc:'Two giant Lambies are hugging this family member. When Rose\u2019s next turn begins, the warmth rolls out as a Sizzle wave that hits every monster.'},
+  // Fort Lamby: nothing on the family can be pushed back on the turn bar while the fort stands (the shield is its own thing).
   pillow_fort:{id:'pillow_fort',name:'Pillow Fort',kind:'buff',group:null,dur:{n:3,unit:'turn'},mods:[],flags:['pushImmune'],
-    short:'FORT',color:'#c9d8f0',weight:6,desc:'Cushion fort with two Lambies on lookout: this family member cannot be pushed back on the turn bar.'},
+    short:'FORT',color:'#c9d8f0',weight:6,desc:'Pillow fort with Lamby and Backup Lamby on lookout: this family member cannot be pushed back on the turn bar.'},
   // "Bring a Jacket!" Ward: 20% of Max HP back in all over 3 turns (7% a turn: my call, the spec says "20% HP regen (3t)"), and the
   // first knock-out is held at 1 HP. The `survive` flag is used up the first time it saves someone; the regen goes on.
   jacket:{id:'jacket',name:'Extra Jacket',kind:'buff',group:null,dur:{n:3,unit:'turn'},mods:[],flags:['survive'],regen:.07,
@@ -466,7 +466,7 @@ Object.assign(B3_STATUS,{
     short:'BOOPED',color:'#f9a8c9',weight:2,desc:'10% slower for a turn.'},
   nose_swift:{id:'nose_swift',name:'Sneaky Swift',kind:'buff',group:null,dur:{n:1,unit:'turn'},mods:[{stat:'spd',kind:'boop',v:.10}],flags:[],
     short:'SWIFT',color:'#f9c6dc',weight:2,desc:'10% faster for a turn.'},
-  // Backup-Lamby Bait & Switch: Rose and tattered Lamby hide until her next turn begins.
+  // Backup-Lamby Bait & Switch: Rose and Lamby hide until her next turn begins.
   lamby_hide:{id:'lamby_hide',name:'Hiding',kind:'buff',group:null,dur:{n:1,unit:'begin'},mods:[],flags:['untargetable'],
     short:'HIDING',color:'#e8d8f2',weight:7,desc:'Hiding behind the bait: monsters cannot aim at her until her next turn.'},
   // Mega Whoopee-Cushion Trap: embarrassed monsters land only the first hit of a multi-hit act; a Boss is also shaken (25% less Attack).

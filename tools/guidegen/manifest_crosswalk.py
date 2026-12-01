@@ -11,7 +11,8 @@ J = lambda p: json.load(open(os.path.join(ROOT, p), encoding='utf-8'))
 OUT = os.path.join(ROOT, 'data', 'guide-manifest.json')
 # the game's names win where a manifest name differs in more than punctuation (Tom: the game is canon)
 RENAMED = {'rose-sr-cap': 'double_lamby_return_cart_blitz', 'nara-ap-s2': 'vacuum_cleaner_bolt', 'boppy-ba-s1': 'lead_sinker_boat_slam',
-           'rose-sr-basic': 'lamb_tuck_ankle_tackle', 'rose-sr-s1': 'the_floor_is_lava', 'rose-sr-s2': 'giddyup_tata_launch'}
+           'rose-sr-basic': 'lamb_tuck_ankle_tackle', 'rose-sr-s1': 'the_floor_is_lava', 'rose-sr-s2': 'giddyup_tata_launch',
+           'rose-cr-basic': 'pocket_pretzel_and_pat', 'rose-cr-s1': 'tattered_lamby_boomerang', 'rose-cr-s2': 'sofa_cushion_citadel', 'rose-cr-cap': 'kingdom_of_ten_thousand_blankets'}
 # candycrusher (Tom 2026-11-30, Set C Mom Said One, claude/candycrusher-proposals.md): Rose's first Vibe is Candy Crusher and its four moves are new
 # treats. The manifests (pipeline files) keep the old words; these rows take the game's name and Vibe, the Set C steps as the motion and the treat
 # effects instead. Timing, beats and library assets stay the manifest's. `reworded` tells the Battle Guide test the effects were replaced on purpose.

@@ -642,7 +642,7 @@ def stage5(pg,lab):
     v=s5(pg); f=shot(pg); f.save(os.path.join(OUT,'b3-s5-free-portrait.png')); caps.append(f)
     need(v['actor']=='rose' and v['grant']=='p2',f"the free Skill should be Rose's to pick: actor {v['actor']}, grant {v['grant']}")
     need(v['free']=='Free for Rose' and not v['back'],f"the list should be the Free section under Rose's name with no Back row: '{v['free']}', back {v['back']}")
-    need(v['rows']==['Nerds Toss','Chocolate Sharesies','Tattered Lamby Boomerang','Sofa-Cushion Citadel'] and all(c=='Free' for c in v['costs']),f"Rose's free choices: {v['rows']} {v['costs']}")
+    need(v['rows']==['Nerds Toss','Chocolate Sharesies','Lamby Launch','Fort Lamby'] and all(c=='Free' for c in v['costs']),f"Rose's free choices: {v['rows']} {v['costs']}")
     need(v['bar'][0]=='p2#1!' and not any(k.endswith('?') for k in v['bar']),f"the bar shows Rose picking, with no ghost (a free Skill moves nobody): {v['bar']}")
     need('Free from Grace' in v['msg'],f"the message line should say it is free: {v['msg']}")
     need('so_satisfying' in v['deedee'] and 'SATISFYING' in v['chips'][3],f"Sensory Satisfying: Deedee is next after Grace and should carry it: {v['deedee']} {v['chips'][3]}")
@@ -800,14 +800,14 @@ def stage5c(pg,lab,landscape=False):
     pg.keyboard.press('KeyI'); pg.wait_for_timeout(300); txt=pg.evaluate("()=>document.getElementById('b3-sheet').innerText")
     need('Well-Loved Original' in txt and 'Mint-Condition Backup' in txt and 'Emergency Stuffy Swap' in txt,f"Rose's list should name her Trait and both Quirks: {txt[:300]}")
     pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
-    use(pg,'Sofa-Cushion Citadel'); wait_cmd(pg); pg.wait_for_timeout(500); v=s5c(pg); caps.append(R(shot(pg)))
+    use(pg,'Fort Lamby'); wait_cmd(pg); pg.wait_for_timeout(500); v=s5c(pg); caps.append(R(shot(pg)))
     if not landscape: R(shot(pg)).save(os.path.join(OUT,'b3-s5c-citadel-portrait.png'))
     need(all(x>0 for x in v['shield']) and all(v['fort']),f"Citadel should put a shield and a pillow fort on all four: {v['shield']} {v['fort']}")
     if not turn_of(pg,'deedee',S): return
     use(pg,'"Bring a Jacket!" Ward'); wait_cmd(pg); pg.wait_for_timeout(500); v=s5c(pg); caps.append(R(shot(pg)))
     need(sum(v['jacket'])==2,f"the Ward should put a jacket on exactly two family members: {v['jacket']}")
     if not turn_of(pg,'rose',S): return
-    use(pg,'Tattered Lamby Boomerang'); wait_cmd(pg); pg.wait_for_timeout(500); v=s5c(pg); caps.append(R(shot(pg)))
+    use(pg,'Lamby Launch'); wait_cmd(pg); pg.wait_for_timeout(500); v=s5c(pg); caps.append(R(shot(pg)))
     need('lamby_stuck' in v['foe'] and v['later']>=1,f"the Boomerang should leave Lamby stuck on the boss with the tackle waiting: {v['foe']} {v['later']}")
     for _ in range(6):
         if 'Give Lamby Back!' in s5c(pg)['log']: break
