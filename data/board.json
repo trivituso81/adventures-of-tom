@@ -14433,7 +14433,7 @@
    "id": "c-partsflow4",
    "tag": "partsflow4",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Parts flow 4: Assemble, a speed per part",
@@ -14444,7 +14444,7 @@
    "created": "2026-12-01",
    "changed": "2026-12-01",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukFoDcKBKFCLpGycgGP",
     "opening": "not started"
    },
    "prompt": {
@@ -14468,6 +14468,10 @@
     {
      "d": "2026-12-01",
      "t": "Unblocked: Parts flow 3: a video per part, with automatic checks is done."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   },
@@ -15307,7 +15311,7 @@
    "url": "https://claude.ai/code/session_01RXeukFoDcKBKFCLpGycgGP",
    "title": "Parts flow 2: the Pictures step",
    "first": "2026-12-01T12:40:13-08:00",
-   "last": "2026-12-01T14:11:27-08:00",
+   "last": "2026-12-01T14:13:53-08:00",
    "tags": [
     "partsflow2",
     "partsflow3",
@@ -15316,7 +15320,8 @@
    "cards": [
     "c-partsflow2",
     "c-partsflow3",
-    "b-board-partsflow3card"
+    "b-board-partsflow3card",
+    "c-partsflow4"
    ]
   },
   {
@@ -23416,8 +23421,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "e8ccb6c33511a56fcd4431db5eb093ac4641e7f1",
- "synced_at": "2026-12-01T22:12:20+00:00",
+ "synced": "bc36363ad47b7a48a00e2fd7422af1ced58a6a7e",
+ "synced_at": "2026-12-01T22:14:49+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
