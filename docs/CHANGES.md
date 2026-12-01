@@ -1,3 +1,9 @@
+## guideuse-46558429528 (2026-12-01): Victory (grace), NeeDoh Stretch Pass (grace) now plays a video chosen in the Battle Guide
+
+Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.
+- Victory (`body:grace:victory`, your edit, take 3): your own edit, saved as art/raw/clips/own-grace-victory-t3.mp4; clip grace_victory cut (24 pictures, 0 to 46 step 2); body:grace:victory plays clip grace_victory (data/moves/body-grace-victory.json)
+- NeeDoh Stretch Pass (`move:needoh_stretch_pass`, your upload, take 2): your own video, saved as art/raw/clips/own-grace-needoh-stretch-pass-t2.mp4; clip grace_needoh_stretch_pass cut (62 pictures, 0 to 122 step 2, impact 90, 1.5x); move:needoh_stretch_pass plays clip grace_needoh_stretch_pass (data/moves/move-needoh-stretch-pass.json)
+
 ## b3storyua (2026-11-30): battle screen mock, start of pass 2: the highlighted move is one ribbon; the side column scrolls
 
 Tom (11-30 17:52), after signing off the rest of pass 1: "Fix these 4 items as you start Pass 2 (b3storyu)". Mock only (`battle-story.html`, built from `claude/battleux-mock2/src/`). No game file changed. This is part a of card c-b3story-u; the five pass 2 cases (Ranks 1 to 3, a 3-member party, KO and Pick-Me-Up, Casual Mode, the chapter 20 Tag-In) are not started.
