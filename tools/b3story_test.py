@@ -272,6 +272,11 @@ def pass2_check(pg, tag):
         open_state(pg, f'rank{r}'); g = pg.evaluate(P2_JS)
         ok([x['rows'] for x in g['secs']] == [n, n] and all(x['on'] == r for x in g['secs']), f'{tag} Rank {r}: {n} Skill(s) in each Vibe and {r} lit dot(s) on each crest ({g["secs"]})')
         ok(all(x['inside'] for x in g['secs']) and g['sub'] == sub, f'{tag} Rank {r}: the Vibe name and the dots stay inside the crest; the line under her name reads "{sub}" ({g["sub"]})')
+    # b3storyu2 (Tom 11-30 20:29): the crests and the BASIC badge are whole on the left, and the banners are drawn (no cut picture)
+    for st in ('start', 'rose', 'casual'):
+        open_state(pg, st)
+        v = pg.evaluate("(()=>{const s=document.querySelector('#bar .scr').getBoundingClientRect();const e=[...document.querySelectorAll('#bar .vb,#bar .bdg')];return [e.length,e.filter(x=>x.getBoundingClientRect().left<s.left-.5).length,[...document.querySelectorAll('#bar .vb .fr')].filter(x=>!/svg/.test(getComputedStyle(x).backgroundImage)||getComputedStyle(x).borderImageSource!=='none').length,[...document.querySelectorAll('#bar .vb .fr')].map(x=>getComputedStyle(x,':after').content).join('')]})()")
+        ok(v[0] >= 3 and v[1] == 0 and v[2] == 0 and v[3] == '"1""2"', f'{tag} {st}: the badge and both crests are whole on the left and drawn, numbered 1 and 2 ({v})')
     # a party of three
     open_state(pg, 'three'); g = pg.evaluate(P2_JS)
     ok(g['party'] == 3 and g['cards'] == 3 and g['figs'] == 3 and not g['cardHit'] and g['cardsOn'], f'{tag} party of three: three figures and three cards, none on another, all on the screen ({g["cards"]}, {g["figs"]})')

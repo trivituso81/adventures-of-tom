@@ -535,9 +535,9 @@ function sections(){const k=ak(),out=[];let cur=null;
     if(r.basic){out.push({badge:W.basicWord||'Basic',rows:[r]});cur={vibe:1,v:k.pri,rows:[]};out.push(cur);continue;}
     if(!cur){cur={badge:'Free',rows:[]};out.push(cur);}cur.rows.push(r);}
   return out.filter(x=>x.rows.length);}
-function secHtml(x){const spine=x.vibe?`<span class="vb v${x.vibe}">${FR('f-vban'+x.vibe)}<i class="art">${VIBE_ART[x.v.id]?`<img src="battle-story/ui/${VIBE_ART[x.v.id]}.webp" alt="">`:STAR_ART}</i><b>${esc(x.v.name)}</b>${S.rank?`<i class="rk" title="Rank ${S.rank}">${[1,2,3,4,5].map(i=>`<u class="${i<=S.rank?'on':''}"></u>`).join('')}</i>`:''}</span>`
+function secHtml(x){const spine=x.vibe?`<span class="vb v${x.vibe}">${FR('f-crest')}<i class="art">${VIBE_ART[x.v.id]?`<img src="battle-story/ui/${VIBE_ART[x.v.id]}.webp" alt="">`:STAR_ART}</i><b>${esc(x.v.name)}</b>${S.rank?`<i class="rk" title="Rank ${S.rank}">${[1,2,3,4,5].map(i=>`<u class="${i<=S.rank?'on':''}"></u>`).join('')}</i>`:''}</span>`
   :`<span class="bdg"><b>${esc(x.badge)}</b></span>`;
-  return `<div class="sec${x.vibe?' sv sv'+x.vibe:' sb'}">${spine}${x.rows.map(rowHtml).join('')}</div>`;}
+  return `<div class="sec${x.vibe?' sv sv'+x.vibe+(S.rank?' rkd':''):' sb'}">${spine}${x.rows.map(rowHtml).join('')}</div>`;}
 function barHtml(){const k=ak();
   const sub=k.casual?'Casual Mode':S.rank?'Rank '+S.rank+(S.rank>=B3_RULES.rankUnlock.quirkA?': '+k.pri.subtitles[1]:': '+k.pri.subtitles[0]):'';
   return `<div class="ttl" data-t="${esc(k.name)}">${esc(k.name)}</div>${sub?`<div class="tsub">${esc(sub)}</div>`:''}<div class="pnl">${FR('f-wood')}<div class="scr">${sections().map(secHtml).join(`<i class="rl">${FR('f-rail')}</i>`)}</div></div>`

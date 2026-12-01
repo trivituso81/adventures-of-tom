@@ -441,7 +441,7 @@ How to read: positions are left, top, right, bottom in screen px at 951 wide. Th
 | The wooden frame with its spine | wood.webp | The list |
 | The rail with bolts | rail.webp | Between sections |
 | The green badge | badge.webp | BASIC (and COMBO, ANYONE, FREE when those sections show) |
-| The gold and maroon banners with the number medallions | vban1.webp, vban2.webp | Vibe 1 and Vibe 2 |
+| The gold and maroon banners with the number medallions | drawn in `callouts.css` since b3storyu2 (the cut pieces vban1.webp and vban2.webp are deleted) | Vibe 1 and Vibe 2 |
 | The dumpling and the brush pictures | vban1-art.webp, vban2-art.webp | Grace's two Vibes (other members get a star until the Art Library makes theirs) |
 | The gold band with the folded tail | band.webp | The highlighted move |
 | The paper note with rolled ends, and its dark plaque | note.webp, nplaque.webp | The move's line, the flavor word |
@@ -720,3 +720,11 @@ Tom, 11-30 19:48: "pass 2 good - start the game build." Sections H and I were se
 | R27 | The last fight's pick-your-four page (`engine/b3-repick.js`) gets the panel of I2: eight tiles (face, name, IN NOW, BENCH or FRESH, HP, Pep), a tick on the chosen, Continue or "Pick n more", then the tag-in banner with the list folded. Rules untouched (`b3Repick`). The bench faces are loaded before the panel opens, so no tile circle is blank on first paint (Tom 11-30 19:48). | 4 |
 
 Not ported: the Test pill, the big page and its buttons (mock only). Card c-b3story-five is retired: H1 is the five-monster pass, and card 3 builds it.
+
+### I4. The crests are drawn, not cut (b3storyu2, 11-30 20:29)
+
+Tom: "the crests are cut off on the elft side, the craft artist cresit background color is all strange". Two faults, both older than pass 2: the list's scrolling window clipped 9 px off the left of the crests and the BASIC badge, and the banner pieces cut from the comp carried a smeared strip (brown stripes on the maroon one) where the comp's words had been painted out. Now the window reaches 12 px further left, and each banner is an SVG picture in `callouts.css` (gold for crest 1, maroon for crest 2, a cream medallion with the number), sharp at every size.
+
+| No. | What must be true in the game | Card |
+|---|---|---|
+| R28 | The two Vibe crests are the drawn banners of `callouts.css` (block b3storyu2), never a cut picture, and the crests and the BASIC badge are whole on their left side. With Rank dots a crest is at least 124 px tall with a slightly smaller picture, so the dots sit above its point and two one-row Vibes still fit without scrolling on the Duo. | 2 |

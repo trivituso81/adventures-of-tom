@@ -64,18 +64,14 @@ a = reg(368, 195, 422, 235)
 al = poly(a.shape, [(2, 8), (5, 5), (24, 5), (27, 2), (30, 5), (49, 5), (52, 8), (51, 19), (52, 30), (49, 33), (30, 33), (27, 39), (24, 33), (5, 33), (2, 30), (3, 19)], 0.7)
 a = paint(a, [(9, 9, 46, 28)], 'x'); put('badge', rgba(a, al))
 
-# ---------------------------------------------------------------- 4. the two Vibe banners on the spine (number medallion kept, picture and words painted out; the picture is cut on its own)
+# ---------------------------------------------------------------- 4. the two Vibe banners on the spine (only the picture is cut; the banner is drawn in CSS since b3storyu2)
 def banner(name, x0, y0, x1, y1, art, words, cut):
     a = reg(x0, y0, x1, y1); w, h = x1 - x0, y1 - y0
     em = reg(*art); ring = np.concatenate([em[:3].reshape(-1, 3), em[-3:].reshape(-1, 3), em[:, :3].reshape(-1, 3), em[:, -3:].reshape(-1, 3)])
     d = np.abs(em.astype(int) - np.median(ring, 0)).sum(2)
     eal = np.clip((d - 60) * 3, 0, 255).astype(np.uint8); eal = cv2.GaussianBlur(cv2.morphologyEx(eal, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), (0, 0), 0.8)
     put(name + '-art', rgba(em, eal))
-    a = paint(a, [(6, art[1] - y0 - 2, w - 6, words - y0)], 'y')
-    al = np.maximum(poly(a.shape, [(2, 13), (w / 2 - 12, 13), (w / 2 - 12, 1), (w / 2 + 12, 1), (w / 2 + 12, 13), (w - 2, 13), (w - 1.5, h - 14), (w / 2, h - 1), (1.5, h - 14)], 0.6), 0)
-    A = rgba(a, al); top = P(cut[0] - y0); bot = P(cut[1] - y0)
-    sl = nine(name, A, [(0, P(10)), (P(10), P(w - 10)), (P(w - 10), P(w))], [(0, top), (top + P(12), top + P(18)), (bot, P(h))])
-    rule('.f-' + name, name, sl)
+    # b3storyu2: only the picture is cut. The banner itself is drawn in callouts.css (the cut banner carried a smear where the words had been painted out).
 banner('vban1', 367, 245, 420, 370, (374, 279, 412, 316), 346, (278, 346))
 banner('vban2', 367, 389, 420, 516, (381, 417, 413, 461), 493, (414, 493))
 

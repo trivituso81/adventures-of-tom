@@ -1,3 +1,13 @@
+## b3storyu2 (2026-11-30): the battle screen mock's two Vibe crests are whole and drawn clean
+
+Card c-b3story-u2. Tom (11-30 20:29): "the crests are cut off on the elft side, the craft artist cresit background color is all strange". Mock only (`battle-story.html`). No game file changed.
+
+- The list's window cut 9 px off the left of both crests and the BASIC badge. It reaches 12 px further left now, so they are whole.
+- The banners were pieces cut from the comp picture, with a smeared strip (brown stripes on the maroon one) where the comp's words had been painted out. Each banner is now drawn: gold for crest 1, maroon for crest 2, a cream medallion with the number. Sharp on the desktop too. The cut pieces `vban1.webp` and `vban2.webp` are deleted.
+- With Rank dots a crest is 124 px tall with a slightly smaller picture, so the dots sit above the banner's point and Rank 1 still fits without scrolling.
+
+Checked: `python3 tools/b3story_test.py` passes with a new check (badge and crests whole on the left, drawn, numbered 1 and 2); frames looked at on the Duo unfolded and the desktop. The full game test was not run: only the mock page, its source and its test changed. Plan: `claude/b3story-plan.md` I4 (review line R28 for the game build).
+
 ## candyfit (2026-11-30): Rose's Candy Crusher prompts fit their video lengths
 
 Card c-candyfit. Tom (11-30 20:38): "now give me prompts that are appropriate for each duration".

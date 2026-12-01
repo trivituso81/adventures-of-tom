@@ -383,8 +383,6 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 /* written by cut_fine.py: the painted pieces cut from Tom's 11-29 comp, as nine-slices */
 .f-wood{border-style:solid;border-color:transparent;border-width:17.9px 17.1px 13.1px 49.0px;border-image:url(battle-story/ui/wood.webp) 45 43 33 123 fill / 17.9px 17.1px 13.1px 49.0px stretch}
 .f-rail{border-style:solid;border-color:transparent;border-width:0 19.1px 0 48.2px;border-image:url(battle-story/ui/rail.webp) 0 48 0 121 fill / 0 19.1px 0 48.2px stretch}
-.f-vban1{border-style:solid;border-color:transparent;border-width:33.1px 10.0px 23.9px 10.0px;border-image:url(battle-story/ui/vban1.webp) 83 25 60 25 fill / 33.1px 10.0px 23.9px 10.0px stretch}
-.f-vban2{border-style:solid;border-color:transparent;border-width:25.1px 10.0px 23.1px 10.0px;border-image:url(battle-story/ui/vban2.webp) 63 25 58 25 fill / 25.1px 10.0px 23.1px 10.0px stretch}
 .f-band{border-style:solid;border-color:transparent;border-width:0 24.3px 0 10.0px;border-image:url(battle-story/ui/band.webp) 0 61 0 25 fill / 0 24.3px 0 10.0px stretch}
 .f-cribbon{border-style:solid;border-color:transparent;border-width:0 35.8px;border-image:url(battle-story/ui/cribbon.webp) 0 90 fill / 0 35.8px stretch}
 /* ---------------------------------------------------------------- b3storyt: foot pills, the pinned boss plate, the callout layer, the test bar */
@@ -506,8 +504,12 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 @keyframes ribcurl{0%{left:0;opacity:1}94%{opacity:1}100%{left:calc(100% - 24px);opacity:0}}
 
 /* ---------- pass 2 (b3storyu): Ranks, Casual Mode, the last fight's pick-your-four ---------- */
-.vb .rk{display:flex;gap:2.5px;margin-top:3px}
-.vb .rk u{width:7px;height:7px;border-radius:50%;background:rgba(40,15,0,.45);box-shadow:inset 0 0 0 1px rgba(255,241,194,.75);text-decoration:none}
+.vb .rk{display:flex;gap:2px;margin-top:3px}
+.sec.sv.rkd{min-height:124px}
+.sec.sv.rkd .vb{padding-top:27px}
+.sec.sv.rkd .vb .art{height:27px;margin-bottom:0}
+.sec.sv.rkd .vb .rk{margin-top:2px}
+.vb .rk u{width:6px;height:6px;border-radius:50%;background:rgba(40,15,0,.45);box-shadow:inset 0 0 0 1px rgba(255,241,194,.75);text-decoration:none}
 .vb .rk u.on{background:#ffe08a;box-shadow:inset 0 0 0 1px #6b4518,0 0 3px rgba(255,224,138,.8)}
 .tsub{align-self:flex-start;margin:-4px 0 6px 9px;padding:2px 9px 3px;border-radius:9px;background:rgba(58,32,10,.86);color:#ffe9b0;font:800 12.5px/1.2 var(--text);letter-spacing:.2px;white-space:nowrap}
 #repick{position:absolute;display:none;padding:18px 20px 16px;z-index:40;text-align:center}
@@ -529,6 +531,18 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #repick .cont{margin-top:12px;min-height:46px;width:100%;border-radius:23px;background:var(--ink);color:var(--paper);font:800 17px/1 var(--text)}
 #repick .cont[disabled]{opacity:.5}
 #bar.rib .pnl .more{z-index:7}
+
+/* ---------- b3storyu2 (Tom 11-30 20:29: "the crests are cut off on the left side, the craft artist crest background color is all strange") ----------
+   The crests are drawn (two SVG pictures and a medallion), no longer cut from the comp: the cut pieces carried a smeared strip where the comp's words had been painted out.
+   The list's window reaches 12 px further left, so the crests and the BASIC badge are whole. */
+.scr{margin-left:-12px;padding-left:65px}
+.vb .fr{inset:0;background:center/100% 100% no-repeat}
+.vb.v1 .fr{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 59 132' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f3cd62'/%3E%3Cstop offset='.5' stop-color='%23dba42e'/%3E%3Cstop offset='1' stop-color='%23b97c17'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M3 11H56V114L29.5 130L3 114Z' fill='url(%23g)' stroke='%236b4518' stroke-width='2' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M7.5 15H51.5V111.5L29.5 124.5L7.5 111.5Z' fill='none' stroke='%23ffeaa6' stroke-width='1.3' stroke-linejoin='round' vector-effect='non-scaling-stroke' opacity='.9'/%3E%3C/svg%3E")}
+.vb.v2 .fr{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 59 132' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23df86a6'/%3E%3Cstop offset='.5' stop-color='%23bd5a84'/%3E%3Cstop offset='1' stop-color='%238b3562'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M3 11H56V114L29.5 130L3 114Z' fill='url(%23g)' stroke='%2354193a' stroke-width='2' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M7.5 15H51.5V111.5L29.5 124.5L7.5 111.5Z' fill='none' stroke='%23ffd3e2' stroke-width='1.3' stroke-linejoin='round' vector-effect='non-scaling-stroke' opacity='.9'/%3E%3C/svg%3E")}
+.vb .fr:after{position:absolute;left:50%;top:-5px;width:34px;height:34px;margin-left:-17px;display:flex;align-items:center;justify-content:center;font:900 17px/1 var(--disp);color:#4a2c0c;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M17 1l3 4 4.6-1.6.6 4.9 4.9.6L28.5 13.5 33 17l-4.5 3.5 1.6 4.6-4.9.6-.6 4.9L20 29l-3 4-3-4-4.6 1.6-.6-4.9-4.9-.6L5.500 20.500 1 17l4.500-3.500L3.900 8.900l4.900-.6.6-4.900L14 5z' fill='%23c8a873' stroke='%236b4518' stroke-width='1.3' stroke-linejoin='round'/%3E%3Ccircle cx='17' cy='17' r='10.500' fill='%23f7edd2' stroke='%238d6a22' stroke-width='1.200'/%3E%3C/svg%3E")}
+.vb.v1 .fr:after{content:"1"}
+.vb.v2 .fr:after{content:"2"}
 
 body:not(.app){font-family:'Figtree',system-ui,sans-serif;background:#2b1a33;color:#fff1d6;overflow:auto;height:auto}
 #viewer{max-width:1700px;margin:0 auto;padding:14px 18px 30px}
@@ -560,7 +574,7 @@ body:not(.app){font-family:'Figtree',system-ui,sans-serif;background:#2b1a33;col
 <div id="caption" class="pn"></div><div id="combo"></div><div id="cards"></div><div id="endp"></div><div id="repick"></div><div id="sheet"></div><div id="mockp"></div><button id="devpill" type="button">Test</button><div id="devp"></div><div id="probe"></div></div>
 </div>
 <div id="viewer" hidden>
-<header id="vh"><h1>Battle screen: the storybook look <small>mock, pass 2 of two before the game build (b3storyu)</small></h1>
+<header id="vh"><h1>Battle screen: the storybook look <small>mock, pass 2 of two before the game build (b3storyu2)</small></h1>
 <p>Tap the screen inside the frame: tap a move to highlight it (the gold banner), then tap it again to use it; tap a monster or a family card to aim. The turns go Grace, Tom, then a monster, Deedee, Rose. Nothing here changes the game.</p></header>
 <div id="vmain">
   <div id="vleft"><div id="tabs"></div><div id="stage"><div id="dev"><iframe id="fr" title="The mock"></iframe></div></div><p id="cap"></p></div>
@@ -575,19 +589,19 @@ body:not(.app){font-family:'Figtree',system-ui,sans-serif;background:#2b1a33;col
 </div>
 
 </div>
-<script src="data/b3-rules.js?v=b3storyu"></script>
-<script src="data/b3-status.js?v=b3storyu"></script>
-<script src="data/b3-kit-grace.js?v=b3storyu"></script>
-<script src="data/b3-kit-tom.js?v=b3storyu"></script>
-<script src="data/b3-kit-rose.js?v=b3storyu"></script>
-<script src="data/b3-kit-deedee.js?v=b3storyu"></script>
-<script src="data/b3-kit-tnb.js?v=b3storyu"></script>
-<script src="data/b3-kit-nara.js?v=b3storyu"></script>
-<script src="data/b3-kit-amy.js?v=b3storyu"></script>
-<script src="data/b3-kit-boppy.js?v=b3storyu"></script>
-<script src="data/b3-kit-justin.js?v=b3storyu"></script>
-<script src="data/b3-foes-ch01.js?v=b3storyu"></script>
-<script src="data/b3-ux-words.js?v=b3storyu"></script>
+<script src="data/b3-rules.js?v=b3storyu2"></script>
+<script src="data/b3-status.js?v=b3storyu2"></script>
+<script src="data/b3-kit-grace.js?v=b3storyu2"></script>
+<script src="data/b3-kit-tom.js?v=b3storyu2"></script>
+<script src="data/b3-kit-rose.js?v=b3storyu2"></script>
+<script src="data/b3-kit-deedee.js?v=b3storyu2"></script>
+<script src="data/b3-kit-tnb.js?v=b3storyu2"></script>
+<script src="data/b3-kit-nara.js?v=b3storyu2"></script>
+<script src="data/b3-kit-amy.js?v=b3storyu2"></script>
+<script src="data/b3-kit-boppy.js?v=b3storyu2"></script>
+<script src="data/b3-kit-justin.js?v=b3storyu2"></script>
+<script src="data/b3-foes-ch01.js?v=b3storyu2"></script>
+<script src="data/b3-ux-words.js?v=b3storyu2"></script>
 <script>
 // The storybook battle screen, tappable mock (cards c-b3story and c-b3story-exact; plan claude/b3story-plan.md, "Exact to the mockup"). NOT the game: no battle engine, fixed sample numbers.
 // Real data: move names, prices, flavors, short lines, descriptions, statuses and monsters come from the game's data files (data/b3-*.js), loaded
@@ -1126,9 +1140,9 @@ function sections(){const k=ak(),out=[];let cur=null;
     if(r.basic){out.push({badge:W.basicWord||'Basic',rows:[r]});cur={vibe:1,v:k.pri,rows:[]};out.push(cur);continue;}
     if(!cur){cur={badge:'Free',rows:[]};out.push(cur);}cur.rows.push(r);}
   return out.filter(x=>x.rows.length);}
-function secHtml(x){const spine=x.vibe?`<span class="vb v${x.vibe}">${FR('f-vban'+x.vibe)}<i class="art">${VIBE_ART[x.v.id]?`<img src="battle-story/ui/${VIBE_ART[x.v.id]}.webp" alt="">`:STAR_ART}</i><b>${esc(x.v.name)}</b>${S.rank?`<i class="rk" title="Rank ${S.rank}">${[1,2,3,4,5].map(i=>`<u class="${i<=S.rank?'on':''}"></u>`).join('')}</i>`:''}</span>`
+function secHtml(x){const spine=x.vibe?`<span class="vb v${x.vibe}">${FR('f-crest')}<i class="art">${VIBE_ART[x.v.id]?`<img src="battle-story/ui/${VIBE_ART[x.v.id]}.webp" alt="">`:STAR_ART}</i><b>${esc(x.v.name)}</b>${S.rank?`<i class="rk" title="Rank ${S.rank}">${[1,2,3,4,5].map(i=>`<u class="${i<=S.rank?'on':''}"></u>`).join('')}</i>`:''}</span>`
   :`<span class="bdg"><b>${esc(x.badge)}</b></span>`;
-  return `<div class="sec${x.vibe?' sv sv'+x.vibe:' sb'}">${spine}${x.rows.map(rowHtml).join('')}</div>`;}
+  return `<div class="sec${x.vibe?' sv sv'+x.vibe+(S.rank?' rkd':''):' sb'}">${spine}${x.rows.map(rowHtml).join('')}</div>`;}
 function barHtml(){const k=ak();
   const sub=k.casual?'Casual Mode':S.rank?'Rank '+S.rank+(S.rank>=B3_RULES.rankUnlock.quirkA?': '+k.pri.subtitles[1]:': '+k.pri.subtitles[0]):'';
   return `<div class="ttl" data-t="${esc(k.name)}">${esc(k.name)}</div>${sub?`<div class="tsub">${esc(sub)}</div>`:''}<div class="pnl">${FR('f-wood')}<div class="scr">${sections().map(secHtml).join(`<i class="rl">${FR('f-rail')}</i>`)}</div></div>`
