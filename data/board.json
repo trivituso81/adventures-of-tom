@@ -13545,6 +13545,11 @@
     {
      "d": "2026-11-30",
      "t": "Tom (23:58): \"Pause all automatic retries ... Do not fix anything. Report only.\" The wan-gen workflow is disabled so no paid try can start; this session must not start a try. Tom decides after he has looked at the frames."
+    },
+    {
+     "d": "2026-12-01",
+     "at": "2026-12-01T08:30:00Z",
+     "t": "Session ended without shipping: Tom's 23:58 pause (report only, no fix, wan-gen disabled) still stands. I looked at the frames of both tries: Rose does the move (turns, winds up, flings her arm out empty, steps and hops with both feet off the ground, settles back to her standing pose), so the main action is there. The feet check fails because the move itself hops (feet 3.4 to 4.4 percent above the start row, limit 1); the edge touch is 3 frames at 45 to 47 (try 2) where an arm reaches the edge. Next change once Tom lifts the pause: either accept it by purpose (bake and wire with the job's own settings) or one prompt sentence keeping both feet planted. Nothing changed in the job; no try started."
     }
    ],
    "prompt": {
