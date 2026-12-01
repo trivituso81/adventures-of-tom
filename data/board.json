@@ -13517,11 +13517,11 @@
   {
    "id": "c-wanstop-stage-rose-dtmcutin-r1",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "tag": "wanstop-stage-rose-dtmcutin-r1",
    "title": "Fix the stopped video stage-rose-dtmcutin",
-   "next": "The bulk run stopped stage-rose-dtmcutin (failed twice: bg, margin) after a re-roll. This card starts by itself: it changes one thing in the job and starts the next try. Nothing for Tom.",
+   "next": "Waiting on Tom's decision (card t-wanpause-stage-rose-dtmcutin): try once more or leave it. His 11-30 23:58 pause still holds, so no try was started.",
    "blocks": [],
    "after": "nothing for Tom: end",
    "auto": true,
@@ -13557,6 +13557,11 @@
     {
      "d": "2026-12-01",
      "t": "Rescue started (Quiet: the conversation may have stopped). One automatic session decides: finish it, back to Tom, start next, or retire."
+    },
+    {
+     "d": "2026-12-01",
+     "at": "2026-12-01T10:18:45Z",
+     "t": "Rescue outcome BACK TO YOU: Tom's pause (11-30 23:58, report only) still holds and wan-gen is disabled, so no try was started and nothing was changed in the job. Added Tom card t-wanpause-stage-rose-dtmcutin that blocks this one; the card waits on Tom."
     }
    ],
    "prompt": {
@@ -13575,7 +13580,8 @@
     "why": "Quiet: the conversation may have stopped",
     "url": "https://claude.ai/code/cse_01RXeukFHukQQym2Xrg4Gjsh",
     "prev": "https://claude.ai/code/session_01RXeukExPjyUMdDn3Z5UB4B"
-   }
+   },
+   "waiting_on": "tom"
   },
   {
    "id": "b-wanbulk-tmovefile1make-46599821733",
@@ -13891,6 +13897,32 @@
      "t": "Added by b3storyv (card c-b3story-v)."
     }
    ]
+  },
+  {
+   "id": "t-wanpause-stage-rose-dtmcutin",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "title": "Rose's Don't Tell Mom cut-in picture: retry or leave it",
+   "next": "Your pause of 11-30 23:58 (report only) still holds and wan-gen is disabled, so no try was started. Both tries (branch wangen, stage-rose-dtmcutin-r1.png and stage-rose-dtmcutin-a2-r1.png) show a close-up of Rose's head and shoulders filling the picture, hair and ruffles cut by the edges (room to the edge 0.0 percent, needs 2; magenta background 85 to 87 percent, needs 97). It is not usable as a cut-out stage object. Tap one answer. This card blocks c-wanstop-stage-rose-dtmcutin-r1.",
+   "choices": [
+    "Try once more with one prompt sentence: whole figure smaller, clear magenta border (Recommended)",
+    "Leave the cut-in without this picture for now"
+   ],
+   "leads": [
+    "Needs you to turn wan-gen back on first; then one Claude session changes that one sentence and starts one try (about $0.15).",
+    "The move keeps its stand-in until a later card picks it up. Nothing is spent."
+   ],
+   "blocks": [
+    "c-wanstop-stage-rose-dtmcutin-r1"
+   ],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "https://claude.ai/code/cse_01RXeukFHukQQym2Xrg4Gjsh",
+    "opening": "rescue of c-wanstop-stage-rose-dtmcutin-r1"
+   }
   }
  ],
  "sessions": [
