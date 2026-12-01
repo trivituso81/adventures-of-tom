@@ -2423,7 +2423,7 @@
    "promptSource": "used",
    "promptRev": 2,
    "promptFile": null,
-   "madeBy": "wan job grace-hit rev 2",
+   "madeBy": null,
    "start": "art/clips/start/grace-hero.png",
    "canStart": false,
    "canMake": true,

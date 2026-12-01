@@ -1,3 +1,8 @@
+## guideuse-46546441999 (2026-12-01): Getting hit (grace) now plays a video chosen in the Battle Guide
+
+Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.
+- Getting hit (`body:grace:hit`, your edit, take 2): your own edit, saved as art/raw/clips/own-grace-hit-t2.mp4; clip grace_hit cut (30 pictures, 0 to 58 step 2, 1.5x); body:grace:hit plays clip grace_hit (data/moves/body-grace-hit.json)
+
 ## watchfit1 (2026-11-30): Watch on the Move Workbench now fits a wide desktop browser
 
 - Tom (screenshot, 2026-11-30): on a wide desktop browser, Watch showed the stage cut off, with a dead band on top and left and Tom's head clipped.
