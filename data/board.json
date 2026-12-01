@@ -13602,6 +13602,11 @@
    "history": [
     {
      "d": "2026-12-01",
+     "at": "2026-12-01T08:02:18Z",
+     "t": "Session ended without shipping: Tom's 23:58 pause (report only, no fix, wan-gen disabled) still stands. Both pictures (branch wangen) are a close-up of Rose's head and shoulders filling the picture, hair and ruffles cut by the edges (margin 0.0 percent, background 85 to 87 percent magenta). Cause: framing too tight for a cut-out stage object. Next change once Tom lifts the pause: one prompt sentence asking for the whole figure smaller with a clear magenta border. Nothing changed in the job."
+    },
+    {
+     "d": "2026-12-01",
      "t": "Added by the wan-gen job (46599821733): stage-rose-dtmcutin stopped at rev 1. attempt 1 (pad none) bg, margin; attempt 2 (pad none) bg, margin. This animation has used 2 of its 4 tries ($0.30 of $3.20). Evidence: bg: the edge of the picture is 86.8 percent the flat magenta asked for (needs 97); margin: the object keeps 0.0 percent of room to the nearest edge (needs 2.0)"
     },
     {
