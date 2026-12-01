@@ -12539,8 +12539,7 @@
    "id": "c-b3story-u",
    "tag": "b3storyu",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle System",
    "title": "Battle screen mock pass 2: ranks, three members, KO, Casual",
    "next": "Waits on your look at pass 1. Then adds to the mock: Ranks 1 to 3, a 3-member party, KO and Pick-Me-Up, Casual Mode and the chapter 20 Tag-In, plus your notes on pass 1. Then: tap the card, Copy prompt, NEW conversation on Claude Sonnet 5.5, effort high.",
@@ -12551,7 +12550,7 @@
    "created": "2026-11-30",
    "changed": "2026-11-30",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
     "opening": "not started"
    },
    "prompt": {
@@ -12567,6 +12566,10 @@
     {
      "d": "2026-11-30",
      "t": "Added by b3storyt. Tom, 11-30 16:08: \"Hold Ranks 1-3, 3-member party, KO/Pick-Me-Up, Casual Mode, and Ch. 20 Tag-In for b3storyu right after I review b3storyt.\""
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   },
@@ -13067,7 +13070,7 @@
    "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
    "title": "Battle screen: fine tune the mock to your new comp (11-29)",
    "first": "2026-11-29T23:30:51-08:00",
-   "last": "2026-11-30T17:36:16-08:00",
+   "last": "2026-11-30T17:56:03-08:00",
    "tags": [
     "b3storyf",
     "b3storyh",
@@ -13088,7 +13091,8 @@
     "c-b3portplan",
     "c-b3story1",
     "c-b3story-t",
-    "c-b3story-t2"
+    "c-b3story-t2",
+    "c-b3story-u"
    ]
   },
   {
@@ -20825,8 +20829,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "3960f870ea158a81dca09e44a5d46b4ac5b14472",
- "synced_at": "2026-12-01T01:37:04+00:00",
+ "synced": "fa0de7fe4e248fe923a167ee12e740b91341e7d8",
+ "synced_at": "2026-12-01T01:56:50+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
