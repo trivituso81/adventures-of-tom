@@ -8266,8 +8266,8 @@
    "note": "",
    "cap": 1,
    "at": "2026-12-01T04:49:31Z",
-   "state": "checking",
-   "since": "2026-12-01T04:52:39Z",
+   "state": "done",
+   "since": "2026-12-01T04:53:56Z",
    "run": 46578501273,
    "fal": {
     "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -8280,7 +8280,27 @@
    "cost": 0.5,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/move-the-floor-is-lava/t2.js",
+    "img": "takes/move-the-floor-is-lava/t2.webp",
+    "frames": 49,
+    "kb": 773,
+    "words": "0 to 144 step 3, impact 108, 1.5x",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "edge: 3 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)"
+     ],
+     "faults": [
+      "edge"
+     ],
+     "vision_ran": true,
+     "spent": 0.0076,
+     "error": null,
+     "words": "The clip gate flags this take: edge: 3 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)."
+    },
+    "n": 2
+   },
    "use": null,
    "left": false,
    "dry": false,
