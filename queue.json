@@ -8277,6 +8277,36 @@
    "kind": "video",
    "startPic": "",
    "pad": 0.8
+  },
+  "v-move-giddyup-tata-launch-t3": {
+   "lane": "vid",
+   "anim": "move:giddyup_tata_launch",
+   "who": "rose",
+   "take": 3,
+   "route": "wan",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: ONE FOR YOU, ONE FOR ME\nShe holds a chocolate bar in one hand. She snaps off one piece and tosses it gently to her right, out of the picture, then eats the rest of the bar in one bite. She crouches and leaps straight up once, hugging her knees in a tight cannonball at the top of the jump, and lands on her feet. Without jumping again, she returns to her starting relaxed stance.",
+   "promptRev": 10,
+   "start": "rose",
+   "note": "",
+   "cap": 1,
+   "at": "2026-12-01T04:49:36Z",
+   "state": "queued",
+   "since": "2026-12-01T04:49:36Z",
+   "run": 0,
+   "fal": null,
+   "tries": 0,
+   "cost": 0,
+   "why": "",
+   "do": "",
+   "result": null,
+   "use": null,
+   "left": false,
+   "dry": false,
+   "replay": "",
+   "id": "v-move-giddyup-tata-launch-t3",
+   "kind": "video",
+   "startPic": "",
+   "pad": 0.65
   }
  }
 }
