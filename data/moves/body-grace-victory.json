@@ -1,18 +1,22 @@
 {
  "v": 1,
  "id": "body:grace:victory",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
-   "clip": "grace_victory"
+   "clip": "grace_victory",
+   "trim": {
+    "from": 11,
+    "to": 74
+   }
   }
  },
  "draft": null,
  "finished": {
-  "rev": 2,
-  "at": "2026-11-28T21:35:04-08:00",
+  "rev": 4,
+  "at": "2026-11-30T17:14:30-08:00",
   "by": "tom",
-  "build": "movespec-46227354657"
+  "build": null
  },
  "log": [
   {
@@ -32,6 +36,12 @@
    "at": "2026-11-29T06:42:47Z",
    "by": "claude",
    "what": "body:grace:victory: video grace_victory from the Battle Guide"
+  },
+  {
+   "rev": 4,
+   "at": "2026-11-30T17:14:30-08:00",
+   "by": "tom",
+   "what": "Trim: pictures 12 to 75"
   }
  ]
 }
