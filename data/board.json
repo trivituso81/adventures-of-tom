@@ -11680,10 +11680,10 @@
    "id": "c-b3port1",
    "tag": "b3port1",
    "lane": "claude",
-   "col": "prog",
+   "col": "up",
    "theme": "Battle System",
    "title": "Battle screen in the game 1: frame and standing spots",
-   "next": "Being built in the conversation that claimed it at 14:55 (Sonnet 5.5, high); Tom saw it in its final tests at 20:03. Do not start a second conversation on this card. Before it pushes it takes the newest main (the mock is now b3storyu) and reads plan section I3.",
+   "next": "Nothing of stage 1 was ever pushed (no engine/b3-book.js, no tools/b3port_test.py on main; the first conversation left only board commits). Start a NEW conversation: Sonnet 5.5, effort high, paste the prompt. Read plan sections H, I, I3 as the prompt says.",
    "blocks": [
     "c-b3port2"
    ],
@@ -11731,6 +11731,10 @@
     {
      "d": "2026-11-30",
      "t": "Rescue started (Quiet: the conversation may have stopped). One automatic session decides: finish it, back to Tom, start next, or retire."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Rescue (START NEXT): the first conversation pushed nothing for this card; the work is high effort so not a rescue or night job. Prompt unchanged; card back to Up next for a fresh Sonnet 5.5 high conversation."
     }
    ],
    "rescue": {
@@ -11740,7 +11744,7 @@
     "url": "https://claude.ai/code/cse_01RXeukD1TEv8x2Mc9yp5mBn",
     "prev": "https://claude.ai/code/session_01RXeukG3P9oVhvt7jBkMDJw"
    },
-   "started_at": "2026-12-01T05:14:06+00:00"
+   "night": false
   },
   {
    "id": "c-b3port2",
