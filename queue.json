@@ -7887,12 +7887,11 @@
     "n": 2
    },
    "use": {
-    "state": "applying",
+    "state": "live",
     "at": "2026-12-01T02:07:55Z",
-    "since": "2026-12-01T02:07:55Z",
-    "build": "",
-    "why": "",
-    "run": 46558429528
+    "since": "2026-12-01T02:12:10Z",
+    "build": "guideuse-46558429528",
+    "why": ""
    },
    "left": false,
    "dry": false,
