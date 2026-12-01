@@ -23,9 +23,14 @@ const B3SB_FAM_H={grace:155,tom:175,rose:117,deedee:159,tnb:175,nara:97};
 const B3SB_FAM_W={grace:.4176,tom:.3574,rose:.3456,deedee:.3588,tnb:.3897,nara:.6338};
 // The monsters: one stands where The Big One stands in the comp; more than one share that ground, Front row nearer the family.
 // FOE_W is the width of the one monster the comp draws (The Big One). FOE_ONE_MAX caps a single other boss at that width.
-const B3SB_FOE_W={bigone:311},B3SB_FOE_ONE=[188,452],B3SB_FOE_F={1:[[300,400]],2:[[320,300],[262,430]],3:[[330,245],[228,330],[330,415]]},B3SB_FOE_B={1:[[118,340]],2:[[112,270],[118,400]]};
+const B3SB_FOE_W={bigone:311},B3SB_FOE_ONE=[188,452];
 const B3SB_FOE_HOVER=14;   // the comp's lift of a hovering monster (FOE_HOVER.skeeter)
-const B3SB_WANT={one:150,front:104,back:96},B3SB_FOE_ONE_MAX=311;
+const B3SB_WANT={one:150},B3SB_FOE_ONE_MAX=311;
+// H1 (b3storyt; design px at 951 x 648, a spot is the middle of the feet): the formations of several monsters. right: where the list's plaques begin.
+const B3SB_FORM={right:310,
+  f:{1:[[258,420]],2:[[262,335],[246,488]],3:[[264,300],[210,404],[264,512]]},
+  b:{1:[[96,404]],2:[[98,318],[84,472]]},
+  boss:{at:[170,414],w:128,f:{1:[[268,480]],2:[[268,322],[266,496]],3:[[268,322],[266,496],[268,410]]},b:{1:[[62,402]],2:[[62,304],[58,476]]}}};
 const B3SB_BACK_STEP=14;   // a member whose row changed after the fight began steps this many canvas units back (or forward): Gate Change still shows on the field
 
 // ---------- geometry (the mock's geo(), with the battle's own state in place of the mock's) ----------
@@ -93,6 +98,10 @@ function b3StoryBox(g,B) {
 function b3StoryPlace() {
   const B=$('battle'),app=$('b3-app'),layer=$('b3-bar'); if(!B3SB.on||!B||!app||!layer||!B.clientWidth||!B.clientHeight) return null;
   const sf=b3StorySafe(),g=b3StoryGeo(B.clientWidth,B.clientHeight,sf);
+  if(g.mode==='up') {   // the canvas is 16:9 and the mock's scene row 2:1: the plate, cards, Combo bar and the list's sheet start under the picture where it really ends, so nothing covers a monster
+    const st=B.querySelector('#b3-app .battle-stage'),d=st?st.offsetTop+st.offsetHeight-(g.scene.y+g.scene.h):0;
+    if(d>0) { g.plate.y+=d; g.cards.y+=d; g.combo.y+=d; g.sheet.y+=d; g.sheet.h=Math.max(60,g.sheet.h-d); g.scene.h+=d; }
+  }
   B3SB.g=g;
   // the layer that holds the turn bar and the tools: the design, scaled by z, over the whole screen
   Object.assign(layer.style,{left:'0px',top:'0px',width:g.W+'px',height:g.H+'px',transform:g.z===1?'':'scale('+g.z+')'});
@@ -100,18 +109,25 @@ function b3StoryPlace() {
   B3SB.stage=g.mode==='wide';   // short and upright screens keep the old arrangement of the scene and the standing spots until card c-b3port5 (the packed forms); only the turn bar and tools are the storybook's
   // short and upright screens keep the old grid: its bar row is made as tall as the new turn bar, and on a short screen the tools stand left of the old side column
   if(g.mode==='wide') app.style.removeProperty('--bx-barh'); else app.style.setProperty('--bx-barh',Math.ceil((g.turns.y+g.turns.h+4)*g.z)+'px');
-  const sd0=$('b3-side'); let toolsR=g.tools.r;
-  if(g.mode==='short'&&sd0&&sd0.offsetWidth>0) toolsR=Math.min(toolsR,g.W-(B.clientWidth-sd0.offsetLeft)/g.z-8);
+  let toolsR=g.tools.r;
   const tl=$('b3-tools'); if(tl) Object.assign(tl.style,{right:(g.W-toolsR)+'px',top:g.tools.y+'px',left:'auto'});
   if(g.mode!=='wide'&&tl&&tl.offsetWidth>0) g.turns.w=Math.max(120,Math.floor(toolsR-tl.offsetWidth/g.z-g.turns.x-8));   // short and upright: the turn bar fills the room up to the tools (more faces, so a boss's wind-up badge stays on it) and stops short of them
   // the old list and tray, laid over the frame in their own look: the list where the comp's list stands, the tray along the bottom (wide) or the bottom strip (short)
   const sd=$('b3-side'),ty=$('b3-tray');
-  if(g.mode!=='wide') { sd.style.cssText=''; ty.style.cssText=''; }
+  if(g.mode!=='wide') {
+    // short and upright screens (card c-b3port5 packs them): the list is docked where the mock puts it (the sheet under the combo on an upright screen, the list's own place on a short one);
+    // the old tray (card c-b3port4 replaces it) is a short band over the scene's bottom (upright) or over the list's place (short), hidden while a move is chosen except for a reason
+    const r=g.mode==='up'?g.sheet:{x:g.bar.x,y:g.bar.top,w:g.bar.w,h:Math.max(60,g.bar.bottom-g.bar.top)};
+    sd.style.cssText='display:flex;flex-direction:column;min-height:0;min-width:0;grid-area:1/1/-1/-1;position:absolute;left:'+r.x+'px;top:'+r.y+'px;width:'+r.w+'px;height:'+r.h+'px;right:auto;bottom:auto;z-index:21';
+    const bot=g.mode==='up'?g.scene.y+g.scene.h-8:g.bar.bottom-8,tw=g.mode==='up'?g.x1-g.x0:Math.max(250,g.bar.w),tl=g.mode==='up'?g.x0:g.bar.x+g.bar.w-tw;
+    ty.style.cssText='grid-area:1/1/-1/-1;position:absolute;left:'+tl+'px;width:'+tw+'px;bottom:'+(B.clientHeight-bot)+'px;top:auto;right:auto;height:auto;min-height:0;max-height:70px;overflow:auto;z-index:25';
+  }
   else {
-    const z=g.z,bw=B.clientWidth,bh=B.clientHeight,c=g.cards,hd=46,left=Math.round(c.x*z);   // the old party strip and the deck header stand where the mock's cards will (card c-b3port3 replaces them)
-    sd.style.cssText='left:'+left+'px;top:'+Math.round((c.y-hd)*z)+'px;width:'+Math.round(c.w*z)+'px;height:'+Math.round((c.h+hd)*z)+'px;right:auto;bottom:auto;display:flex;flex-direction:column';
-    const tw=left-8-Math.round(12*z),th=Math.min(150,Math.round(150*z));
-    ty.style.cssText='left:'+Math.round(12*z)+'px;bottom:'+Math.round(8*z)+'px;width:'+tw+'px;height:auto;min-height:'+th+'px;max-height:'+Math.round(bh*.5)+'px;top:auto;right:auto';   // the old tray grows upward to hold its text (All details)
+    // b3port3: the party cards, the Combo bar and the plates stand where the mock's do, so the old side strip is empty (the list is in the design layer) and the old tray
+    // (card c-b3port4 replaces it) is a short band to the right of the turn bar: the battle log, a reason a move cannot be used, and Continue. It is hidden while a move is chosen.
+    const z=g.z,tl2=$('b3-tools'),tr=g.turns.x+g.turns.w+14,tleft=g.tools.r-(tl2&&tl2.offsetWidth?tl2.offsetWidth:190)-10;
+    sd.style.cssText='display:none';
+    ty.style.cssText='left:'+Math.round(tr*z)+'px;top:'+Math.round(6*z)+'px;width:'+Math.max(80,Math.round((tleft-tr)*z))+'px;height:auto;min-height:0;max-height:'+Math.round(68*z)+'px;overflow:auto;right:auto;bottom:auto';
   }
   // the canvas: cover, pinned to the bottom of its box
   const st=app.querySelector('.battle-stage'),cv=$('battle-canvas'),box=b3StoryBox(g,B);
@@ -167,17 +183,22 @@ function b3StoryFoes() {
   const z=g.z,fr=F.foes.filter(f=>f.row!=='back'&&B3P.foe[f.key]&&!f.add),bk=F.foes.filter(f=>f.row==='back'&&B3P.foe[f.key]&&!f.add),n=fr.length+bk.length;
   const put=(f,at,want,one)=>{ const L=B3P.foe[f.key]; if(!L) return;
     const rel=(L.def.shrink||1)*(b3Look(f).size||(f.D&&f.D.size)||(f.D&&f.D.role==='boss'&&!f.add?B3_BOSS_SIZE:1)),spW=L.def.sprite[0].length;
-    let wd=B3SB_FOE_W[f.id]&&one?B3SB_FOE_W[f.id]:want*rel; if(one&&!B3SB_FOE_W[f.id]) wd=Math.min(wd,B3SB_FOE_ONE_MAX);
+    let wd=one?(B3SB_FOE_W[f.id]?B3SB_FOE_W[f.id]:Math.min(want*rel,B3SB_FOE_ONE_MAX)):want;   // several monsters: every one is as wide as the mock draws it (H1), a boss wider
+    let cx=g.sxL(at[0]);
+    if(!one) { const wp=wd*g.ks,lim=g.sxL(B3SB_FORM.right); let x=cx-wp/2; if(x+wp>lim) x=lim-wp; if(x<g.x0+6) x=g.x0+6; cx=x+wp/2; }
     // a hovering monster (a Skeeter Swarm) is lifted by the comp's amount (FOE_HOVER, 14 design px); the game's own hover (b3FoeBox) is added on top of py, so it is taken back out here
-    const hovU=(B3_FOE_LOOK[L.def.id]||{}).hover||0,hovMock=hovU?B3SB_FOE_HOVER*g.ks*z:0,w=b3StoryW(g.sxL(at[0])*z,g.syB(at[1])*z-hovMock);
+    const hovU=(B3_FOE_LOOK[L.def.id]||{}).hover||0,hovMock=hovU?B3SB_FOE_HOVER*g.ks*z:0,w=b3StoryW((one?g.sxL(at[0]):cx)*z,g.syB(at[1])*z-hovMock);
     L.px=w.x; L.py=w.y+hovU; L.sc=(wd*g.ks*z/B3SB.cv.k)/spW; };
   if(n===1) { put(fr[0]||bk[0],B3SB_FOE_ONE,B3SB_WANT.one,true); return; }
-  fr.forEach((f,k)=>put(f,B3SB_FOE_F[Math.min(3,fr.length)][k%3],B3SB_WANT.front,false));
-  bk.forEach((f,k)=>put(f,B3SB_FOE_B[Math.min(2,bk.length)][k%2],B3SB_WANT.back,false));
+  // H1 (wide screens, more than one monster): a Front column near the centre and a Back column to the left, a little higher and at 90%; a living Front-row boss stands between them
+  const boss=fr.find(f=>b3Alive(f)&&f.D&&f.D.role==='boss')||null,T=boss?B3SB_FORM.boss:B3SB_FORM,fr2=fr.filter(f=>f!==boss),wf=boss?84:96;
+  if(boss) put(boss,B3SB_FORM.boss.at,B3SB_FORM.boss.w,false);
+  fr2.forEach((f,k)=>put(f,(T.f[Math.min(3,fr2.length)]||T.f[2])[k%3],wf,false));
+  bk.forEach((f,k)=>put(f,T.b[Math.min(2,bk.length)][k%2],wf*.9,false));
 }
 function b3StoryOn(on) {
   B3SB.on=!!on; B3SB.key=''; B3SB.fam={};
-  if(!on) { if(B3SB.ro) { B3SB.ro.disconnect(); B3SB.ro=null; } return; }
+  if(!on) { if(B3SB.ro) { B3SB.ro.disconnect(); B3SB.ro=null; } for(const id of ['b3-side','b3-tray']) { const e=$(id); if(e) e.style.cssText=''; } return; }   // (the inline places of the list host and the tray must not outlive the fight: battle 2 hides them by stylesheet)
   if(typeof ResizeObserver!=='undefined'&&!B3SB.ro) { B3SB.ro=new ResizeObserver(()=>{ if(B3SB.on&&B3.active) b3Render(); }); B3SB.ro.observe($('battle')); }
 }
 
@@ -186,7 +207,7 @@ function b3StoryOn(on) {
 function b3Set(o) {
   o=o||{}; const F=B3.F; if(!F||!B3.active) return false;
   if(o.pep) for(const k of Object.keys(o.pep)) { const u=F.party.find(x=>x.id===k||x.key===k); if(!u) continue; u.pep=Math.max(0,Math.min(B3_RULES.pep.max,o.pep[k])); const v=B3.view&&B3.view.u&&B3.view.u[u.key]; if(v) v.pep=u.pep; }
-  // Test states for the list (card c-b3port2): a member knocked out (the Anyone section), the Combos gauge, a granted free Skill. Used by tools/b3port_test.py only.
+  // Test states (cards c-b3port2 and c-b3port3): a member knocked out (the Anyone section), the Combo gauge, a granted free Skill. Used by tools/b3port_test.py only.
   if(o.ko) for(const k of o.ko) { const u=F.party.find(x=>x.id===k||x.key===k); if(!u) continue; u.hp=0; u.ko=true; const v=B3.view&&B3.view.u&&B3.view.u[u.key]; if(v) { v.hp=0; v.ko=true; } }
   if(o.ruckus!=null) { F.ruckus=o.ruckus; if(B3.view) B3.view.ruckus=o.ruckus; }
   if(o.free!=null) F.grant=o.free?{key:B3.actor.key,by:F.party.find(x=>x!==B3.actor).key,maxPep:o.free.maxPep||6,free:!!o.free.free,basic:false}:null;
@@ -205,7 +226,7 @@ function b3Set(o) {
 // Where it lives: a wide screen puts it in the design layer #b3-bar at the mock's own place (b3StoryGeo's g.bar); a short or upright screen keeps it in the old
 // grid's side column (#b3-side), until card c-b3port5 gives those screens their packed forms.
 // A group of the deck: basic is the BASIC row, main the first Vibe, pocket the second, any (Pick-Me-Up) and ruckus (a Combo) a badge of their own; a Combo
-// shows only while it is highlighted (a Combo is chosen on the Combo bar's marks, card c-b3port3). A free Skill's list is one Free section.
+// shows only while it is highlighted (a Combo is chosen on the Combo bar's marks, b3RenderCombo). A free Skill's list is one Free section.
 // ================================================================================================================================
 const BL={x:null,actor:null,key:'',shown:false};
 const blFR=c=>'<i class="fr '+c+'"></i>';
@@ -351,4 +372,187 @@ function b3ListHome(g) {
   const want=g&&g.mode==='wide'?$('b3-bar'):$('b3-lw'); if(want&&el.parentNode!==want) { want.appendChild(el); BL.x=null; }
 }
 
-window.addEventListener('DOMContentLoaded',()=>{ if(window.__LE) Object.assign(window.__LE,{b3Set,B3SB,b3StoryGeo,b3StoryPlace,b3RenderList}); });
+// ================================================================================================================================
+// Card c-b3port3 (plan "Port to the game" G2 point 4 and G4 R12 to R15, I3 R23 and R24, H1): the party cards (#b3-cards), the Combo bar (#b3-combo), the monster
+// info under one monster, the big plate (#b3-plate) and the small plates and foot pills (#b3-strips). They are the mock's own (battle-story.html: renderCards,
+// renderCombo, renderPlate, placePlate, renderStrips, nudgeStrips, foePos), with the class names of the mock and the rules in b3-book.css. Every number comes from
+// the rules (B3.view, B3.pvNow = b3Preview); nothing here changes a rule. All of it is laid in the design layer #b3-bar, in design pixels (z scales it).
+// ================================================================================================================================
+const BC={lastFoe:null};
+const bcLetter=x=>x.f.letter||String.fromCharCode(65+B3.F.foes.indexOf(x.f));
+const bcHpBar=(hp,max)=>{ const r=max?Math.max(0,hp)/max:0; return '<div class="hp'+(r<=B3_RULES.lowHp?' low':'')+'"><u style="width:'+Math.max(0,100*r)+'%"></u></div>'; };
+const bcFlChip=f=>'<span class="fl">'+blFlIcon(f)+btEsc(B3_FLAVORS[f].name)+'</span>';
+const bcPips=(maxPips,pips,go)=>{ let h='<span class="pips">'; for(let i=0;i<maxPips;i++) { const live=i<pips; h+='<i class="pip'+(live?'':' gone')+(live&&go&&i>=pips-go?' go':'')+'"></i>'; } return h+'</span>'; };
+const bcStChip=(id,cls)=>{ const s=B3_STATUS[id]; if(!s) return ''; const bad=s.kind==='debuff'||s.kind==='mark'; return '<span class="sc'+(bad?' bad':s.kind==='buff'||s.kind==='stance'?' good':'')+(cls?' '+cls:'')+'" title="'+btEsc(s.name)+'">'+btEsc(s.name)+'</span>'; };
+const bcHeart='<svg class="hrt" viewBox="0 0 18 16" aria-hidden="true"><path d="M9 15C2 10 1 6 1 4.5 1 2.5 2.8 1 4.8 1 6.6 1 8 2 9 3.4 10 2 11.4 1 13.2 1 15.2 1 17 2.5 17 4.5 17 6 16 10 9 15z" fill="#c2453a" stroke="#6b1f18" stroke-width="1.1"/><path d="M9.6 3.2 7.6 7l2.6 1.6-2 4" fill="none" stroke="#f6e2c8" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+const bcCrest='<svg viewBox="0 0 28 32" aria-hidden="true"><path d="M2 3h24v13c0 8-6 12-12 14C8 28 2 24 2 16z" fill="#c9a24e" stroke="#4a3013" stroke-width="1.6"/><path d="M5.2 6h17.6v10c0 6-4.6 9.200-8.800 10.800C9.800 25.200 5.200 22 5.200 16z" fill="#e4c477" stroke="#8d6a22" stroke-width=".8"/></svg>';
+const bcRing=(()=>{ const sp=(a,l)=>'<path transform="rotate('+a+')" d="M0,'+(-l)+' L3.3,-36 L0,-27.5 L-3.3,-36Z" fill="#f6dc93" stroke="#8d6a22" stroke-width=".7"/>';
+  return '<svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="36" fill="#5d4a36"/><circle r="36" fill="none" stroke="#3a2815" stroke-width="5.2"/><circle r="36" fill="none" stroke="#dcb65c" stroke-width="3.2"/><circle r="30.5" fill="none" stroke="#cfa651" stroke-width="1.5"/>'+sp(0,49)+sp(90,49)+sp(180,49)+sp(270,49)+sp(45,45)+'</svg>'; })();
+const bcRingHtml=(n,word,cls)=>'<div class="dring'+(cls||'')+'">'+bcRing+'<b>'+n+'</b><span>'+word+'</span></div>';
+const bcPlace=(el,r)=>{ el.style.left=r.x+'px'; el.style.top=r.y+'px'; el.style.width=r.w+'px'; el.style.height=r.h+'px'; };
+// The classes the old deck header set on the app (keys: the keyboard hint; det: DETAILS is on).
+function bcAppClasses() { const app=$('b3-app'); if(!app) return; app.classList.toggle('keys',!!B3.keys); app.classList.toggle('det',b3Details()); }
+
+// A monster as the plates read it, from the view (what is on the screen, not the rules' own state).
+function bcFoes() {
+  const out=[]; if(!B3.F||!B3.view) return out;
+  for(const f of B3.F.foes) { const v=B3.view.u[f.key]; if(!v||!B3P.foe[f.key]) continue;
+    const ch=B3.view.charge[f.key];
+    out.push({f,key:f.key,name:f.name,hp:Math.max(0,v.hp),max:v.maxHp,pips:v.pips||0,maxPips:v.maxPips||0,flu:(v.st||[]).includes('flustered'),st:(v.st||[]).filter(x=>x!=='flustered'&&B3_STATUS[x]),
+      row:f.row,wind:ch?{name:ch}:null,out:!!v.ko||v.hp<=0,peeves:b3Peeves(f),resists:f.resists||[],boss:!!(f.D&&f.D.role==='boss')}); }
+  return out;
+}
+// The forecast of the highlighted move on one monster: what the mock's fcFoe gives, read from b3Preview.
+function bcFcFoe(P,x) {
+  if(!P) return null; const T=P.tgts[x.key],pp=P.pips.filter(p=>p.tgt===x.key),cn=P.interrupts.includes(x.key); if(!T&&!pp.length&&!cn) return null;
+  const n=pp.reduce((a,p)=>a+p.n,0);
+  return {dmg:Math.round((T&&T.dmg)||0),peeve:!!(T&&T.peeve),resist:!!(T&&T.resist),ko:!!(T&&T.ko),pips:Math.max(0,n),brk:P.breaks.includes(x.key),
+    push:P.moves.some(m=>m.tgt===x.key&&m.kind==='push'),cancel:cn,leaves:P.adds.filter(a=>a.tgt===x.key&&B3_STATUS[a.id]).map(a=>B3_STATUS[a.id].name)};
+}
+function bcFcTags(P,x,c,onMon,det) {
+  const W=B3_FORECAST,t=[],fl=P.flavor.map(f=>B3_FLAVORS[f].name).join('/');
+  if(c.peeve&&!onMon) t.push(['gold','1.5x '+W.peeveTag]); if(c.resist) t.push(['bad',bxW(W.resist,{flavor:fl})]); if(c.ko) t.push(['gold',W.ko]); if(c.brk) t.push(['gold',W.brk]);
+  if(c.push) t.push(['','Pushed back']); if(c.cancel) t.push(['good',bxW(W.cancels,{name:x.wind?x.wind.name:'its wind-up'})]);
+  if(c.pips&&det&&!c.brk) t.push(['',bxW(W.pips,{n:c.pips,left:x.pips-c.pips})]); if(det) for(const l of c.leaves) t.push(['','Leaves '+l]);
+  return t;
+}
+// What the highlighted move does for a family member it reaches (the mock's fcMem): pills over the card.
+function bcFcMem(P,u,det) {
+  const o=[],W=B3_FORECAST; if(!P) return o; const k=u.key;
+  for(const h of P.heals.filter(x=>x.tgt===k)) o.push(['good',h.n>0?bxW(W.heal,{n:h.n}):W.fullHp]);
+  for(const s of P.shields.filter(x=>x.tgt===k)) o.push(['good',bxW(W.shield,{n:s.n})]);
+  if(P.revives.includes(k)) o.push(['good',W.revive]);
+  if(det) for(const a of P.adds.filter(x=>x.tgt===k)) { const S=B3_STATUS[a.id]; if(S&&(S.kind==='buff'||S.kind==='stance')) o.push(['good',S.name]); }
+  return o;
+}
+
+// ---------- the party cards (R12 to R14, R23) ----------
+function b3RenderCards() {
+  const el=$('b3-cards'),g=B3SB.g; if(!el||!g||!B3.F||!B3.view) return;
+  const W=B3_FORECAST,det=b3Details(),wide=g.mode==='wide',over=!!B3.F.over,cmd=B3.active&&battle.state==='command'&&B3.ui==='deck';
+  const e=cmd?b3Entry():null,P=cmd&&B3.pvNow?B3.pvNow.P:null,aimed=b3AimUnits(),act=B3.actor;
+  let spend=0,gain=0; if(e&&e.can.ok) { if(e.S&&e.S.slot==='basic') gain=B3_RULES.pep.basic; else if(e.S) spend=e.cost; }
+  el.style.display=''; el.classList.toggle('two',!!g.two); const app=$('b3-app'); if(app) app.classList.toggle('sb-two',!!g.two&&g.mode==='up');
+  let h='';
+  B3.F.party.forEach((u,i)=>{
+    const v=B3.view.u[u.key],ko=!!v.ko,now=u===act&&!over,aim=aimed.includes(u.key),pep=v.pep,max=B3_RULES.pep.max;
+    const sp=now?spend:0,gn=now?gain:0,after=Math.max(0,Math.min(max,pep-sp+gn));
+    let p='',pf='';
+    if((now||wide)&&!ko) { let pp='<span class="pp2">'; for(let k=0;k<max;k++) pp+='<i class="'+(k<pep-sp?'on':k<pep?'spend':k<after?'gain':'')+'"></i>'; pp+='</span>';
+      p='<div class="p">'+W.pepWord+' '+pp+(wide?'':'<span>'+(after!==pep?pep+'→'+after:pep)+'</span>')+'</div>';
+      if(now&&wide) pf='<span class="pf'+(after<pep?' dn':'')+'">'+(after!==pep?pep+' → '+after+' '+W.pepWord:pep+' '+W.pepWord)+'</span>'; }
+    else if(det&&!ko) p='<div class="p">'+W.pepWord+' '+pep+'</div>';
+    const mk=b3ViewMarked(u.key)&&!ko,nx=!mk&&b3ViewAimed(u.key)&&!ko,chips=[];
+    if(mk&&!wide) chips.push('<span class="sc bad st mk">'+W.marked+'</span>'); if(nx) chips.push('<span class="sc bad st nx">'+W.nextTarget+'</span>'); if(ko) chips.push('<span class="sc bad">'+W.knockedOut+'</span>');
+    const fc=aim&&P?bcFcMem(P,u,det):[],back=det&&!g.short&&u.row==='back',ctr=v.ctr?'<b class="ctr" title="'+btEsc(Object.values(u.counterInfo)[0].name)+' '+v.ctr+'">'+v.ctr+'</b>':'';
+    const sts=ko?'':b3ViewIcons(u.key).slice(0,mk||nx?2:3).map(id=>bcStChip(id,'st')).join('');   // a Mark or a Next target takes the third icon's place: a card never shows more than 3
+    h+='<div class="pc'+(now?' now':'')+(aim?' aim':'')+(ko?' ko':'')+'" data-i="'+i+'" data-key="'+u.key+'" data-mem="'+u.id+'" role="button">'+(now&&wide?'<i class="tri"></i>':'')+(mk&&wide?'<span class="seal" title="Marked"><i></i><b class="sr-only st mk">'+W.marked+'</b></span>':'')
+      +'<div class="f">'+bxFace(u)+ctr+'</div><div class="n">'+btEsc(u.name)+(back?'<em>'+W.back+'</em>':'')+'</div>'
+      +'<div class="ht">'+(det?Math.max(0,v.hp)+'/'+v.maxHp:Math.max(0,v.hp)+' HP')+(v.sh&&!ko?'<span class="sh"> +'+v.sh+'</span>':'')+'</div>'+bcHpBar(v.hp,v.maxHp)+p
+      +(sts?'<div class="sts dx">'+sts+'</div>':'')+(chips.length?'<div class="ch">'+chips.join('')+'</div>':'')
+      +(fc.length?'<div class="fc2">'+fc.slice(0,2).map(t=>'<span class="sc '+t[0]+'">'+btEsc(t[1])+'</span>').join(' ')+'</div>':'')+pf+'</div>';
+  });
+  el.innerHTML=h; bcPlace(el,g.cards);
+  if(wide) { el.style.height='auto'; el.style.top='auto'; el.style.bottom=(g.H-g.cards.y-g.cards.h)+'px'; } else el.style.bottom='auto';
+}
+
+// ---------- the Combo bar (R13's neighbour; the gauge, the medallion, the Double Team and Family Ruckus marks) ----------
+function b3RenderCombo() {
+  const el=$('b3-combo'),g=B3SB.g; if(!el||!g||!B3.F||!B3.view) return;
+  const c=Math.max(0,Math.min(100,Math.round(B3.view.ruckus||0))),wide=g.mode==='wide',cmd=B3.active&&battle.state==='command'&&B3.ui==='deck',small=1;
+  el.style.display='';   // (the mock hides the bar at the end of the fight under its end panel: card c-b3port4 builds that panel)
+  const chip=(k,cls)=>{ const i=cmd?B3.deck.findIndex(x=>x.ruckus===k):-1,on=i>=0&&B3.deck[i].can.ok,hi=on&&B3.sel===i,name=b3RuckusName(k);
+    return '<button class="cchip'+(on?' on':'')+(hi?' hi':'')+' '+cls+'" type="button" '+(on?'data-i="'+i+'" data-ruckus="'+k+'"':'disabled')+'><span class="cv">'+(small?'':'')+btEsc(name)+'</span></button>'; };
+  if(wide) { el.className='wd'+(c>=100?' full':'');
+    el.innerHTML='<div class="gz"><div class="ch"><u style="width:'+c+'%"></u></div><i class="pin p1"></i><i class="pin p2"></i></div><div class="cpl">'+blFR('f-cribbon')+'<b>Combo</b></div><div class="cmd"><b>'+c+'%</b></div>'+chip('double','c1')+chip('full','c2'); }
+  else { el.className='pn cmp'+(c>=100?' full':'');
+    el.innerHTML='<div class="ct">Combo '+c+'%<div class="trk"><u style="width:'+c+'%"></u><s style="left:50%"></s></div></div>'+chip('double','c1')+chip('full','c2'); }
+  bcPlace(el,g.combo);
+}
+
+// ---------- where each monster stands, in design pixels (the mock's foePos) ----------
+function bcFoePos(g) {
+  const out={},c=B3SB.cv,z=g.z; if(!c) return out;
+  for(const f of B3.F.foes) { if(!B3P.foe[f.key]) continue;
+    const b=b3FoeBox(f.key),hv=(B3_FOE_LOOK[B3P.foe[f.key].def.id]||{}).hover?B3SB_FOE_HOVER*g.ks:0,w=b.w*c.k/z,h=b.h*c.k/z,cx=(c.left+b.x*c.k)/z,feet=(c.top+b.y*c.k)/z;
+    out[f.key]={x:cx-w/2,y:feet-h,w,h,cx,feet,ground:feet+hv,back:f.row==='back'}; }
+  return out;
+}
+const bcBossOf=all=>all.find(x=>!x.out&&(x.boss||x.maxPips>=4))||null;
+const bcOnBody=p=>p.h>=190&&p.w>=190;
+
+// ---------- the monsters' plates: info under one monster, the pinned plate, small plates, foot pills (R15 replaced by R24) ----------
+function b3RenderPlates() {
+  const g=B3SB.g,pl=$('b3-plate'),box=$('b3-strips'); if(!pl||!box||!g||!B3.F||!B3.view) return;
+  const over=!!B3.F.over,W=B3_FORECAST,det=b3Details(),all=bcFoes(),live=all.filter(x=>!x.out),pos=bcFoePos(g);
+  const cmd=B3.active&&battle.state==='command'&&B3.ui==='deck',P=cmd&&B3.pvNow?B3.pvNow.P:null,e=cmd?b3Entry():null,aimedK=b3AimUnits();
+  const af=all.filter(x=>aimedK.includes(x.key)),lookF=B3.look&&all.find(x=>x.key===B3.look)||null;
+  if(af.length===1) BC.lastFoe=af[0].key;
+  const pf=lookF||(af.length===1?af[0]:(all.find(x=>x.key===BC.lastFoe&&!x.out)||live[0]||all[0]));
+  box.innerHTML=''; pl.className=''; pl.style.display='none'; pl.removeAttribute('data-foe');
+  if(over||B3.ui==='repick') return;
+  const many=all.length>1,fcOf=x=>af.includes(x)?bcFcFoe(P,x):null;
+  // small plates (short sideways screens, and the upright one has none: g.strips)
+  let h='';
+  if(g.strips&&many&&g.mode!=='wide') for(const x of live) { const p=pos[x.key]; if(!p) continue; const main=pf===x&&af.length<=1; if(main) continue;
+    const tgt=af.includes(x),w=all.length>=4?118:Math.max(124,Math.min(170,p.w*.8)),c=tgt?fcOf(x):null,fc=c&&c.dmg?'<span class="dm'+(c.peeve?' pv':'')+'">'+c.dmg+'</span>':'';
+    const hpLine='<div class="ln">'+bcHpBar(x.hp,x.max)+fc+'</div>'+(x.maxPips?'<div class="ln">'+(x.flu?'<span class="sc bad">Flustered</span>':bcPips(x.maxPips,x.pips,c?c.pips:0))+'</div>':'');
+    const pe=g.short||all.length>=4?'':'<div class="ln">'+x.peeves.map(bcFlChip).join('')+'</div>';
+    h+='<div class="ms pn'+(tgt?' aimd':'')+'" data-foe="'+x.key+'" style="left:'+Math.max(g.x0,p.cx-w/2)+'px;top:'+(p.ground+3)+'px;width:'+w+'px"><div class="nm"><span class="lt">'+bcLetter(x)+'</span><span class="nt">'+btEsc(x.name)+'</span></div>'+hpLine+pe
+      +(x.st.length&&det&&!g.short?'<div class="ln">'+x.st.map(bcStChip).join('')+'</div>':'')+'</div>'; }
+  if(g.mode==='wide'&&many) {   // foot pills (H1): a brass pill 8 px under every monster that has no full plate
+    h=''; const boss=bcBossOf(all),lim=g.sxL(310);
+    for(const x of live) { if(x===boss) continue; const p=pos[x.key]; if(!p) continue;
+      const tgt=af.includes(x)||(lookF&&lookF.key===x.key),named=(af.length===1&&af[0]===x)||(lookF&&lookF.key===x.key);
+      const pv=x.peeves.slice(0,x.row==='back'?1:2).map(k=>'<i class="pvi">'+blFlIcon(k)+'</i>').join(''),w=named?null:(p.back?90:78),xx=named?null:Math.max(g.x0+4,Math.min(lim-(w||0),p.cx-(w||0)/2));
+      h+='<div class="fp'+(tgt?' aimd':'')+(named?' nmd':'')+(p.back?' bk':'')+(x.wind?' chg':'')+'" data-foe="'+x.key+'" data-cx="'+p.cx+'" style="'+(named?'left:'+p.cx+'px;transform:translateX(-50%)':'left:'+xx+'px;width:'+w+'px')+';top:'+(p.feet+10)+'px">'
+        +(x.wind?'<span class="pen">!! CHARGING: <b>'+btEsc(x.wind.name)+'</b></span>':'')+'<span class="lt">'+bcLetter(x)+'</span>'+(p.back?'<b class="bkt">Back</b>':'')+(named?'<span class="fn">'+btEsc(x.name)+'</span>':'')+bcHpBar(x.hp,x.max)+pv+'</div>'; }
+  }
+  box.innerHTML=h;
+  if(g.mode==='wide'&&many) { const lim=g.sxL(310); for(const q of box.querySelectorAll('.fp.nmd')) { const hw=q.offsetWidth/2,cx=+q.dataset.cx; q.style.left=Math.max(g.x0+4+hw,Math.min(lim-hw,cx))+'px'; } }
+  // the big plate
+  const k=e&&af.length>1?(/random/.test((e.S&&e.S.target)||'')?'random':'all'):null;
+  if(k&&g.mode!=='wide') {
+    const cs=af.map(x=>bcFcFoe(P,x)||{dmg:0,peeve:false}),ds=cs.map(c=>c.dmg),lo=Math.min(...ds),hi=Math.max(...ds),np=cs.filter(c=>c.peeve).length;
+    pl.style.display=''; pl.className='pl'; pl.innerHTML=blFR('f-plate')+'<div class="top wide2"><span>'+(k==='all'?'Every monster':'Random monsters')+'</span></div><div class="rw">'+(g.mode==='up'?'Each monster shows its own damage.':'Each small plate shows its own damage.')+'</div>'
+      +'<div class="rw">'+(np?'<span class="sc gold">Pet Peeve on '+np+' of '+af.length+'</span>':'')+'</div><div class="fcr">'+bcRingHtml(lo===hi?lo:lo+'–'+hi,'each',lo===hi?'':' rng')+'</div>';
+    bcPlacePlate(pl,g); return; }
+  const pin=g.mode==='wide'&&many,f=pin?bcBossOf(all):pf; if(!f) return;
+  const p=pos[f.key]; if(!p) return;
+  const c=af.length===1&&af[0]===f?bcFcFoe(P,f):null,body=c&&bcOnBody(p),pv=f.peeves;
+  pl.style.display='';
+  if(g.mode==='wide'&&live.length===1&&(!c||body)) {   // the 11-29 comp: no plate under one monster; its HP bar, Composure coins and Pet Peeves sit on the ground
+    const pr=f.maxPips?(f.flu?'<span class="sc bad">Flustered: takes 35% more</span>':bcPips(f.maxPips,f.pips,c?c.pips:0)):'';
+    const pvh=pv.length?bcHeart+'<span class="mw">'+W.peeves+'</span>'+pv.map(x=>'<span class="mf">'+blFlIcon(x)+'<span class="mw">'+btEsc(B3_FLAVORS[x].name)+'</span></span>').join(''):'<span class="mw">'+W.noPeeves+'</span>';
+    pl.className='mi'; pl.dataset.foe=f.key;
+    pl.innerHTML=(f.wind?'<span class="pen">!! CHARGING: <b>'+btEsc(f.wind.name)+'</b></span>':'')+'<div class="mhp">'+bcHpBar(f.hp,f.max)+(det?'<b>'+f.hp+' / '+f.max+' HP</b>':'')+'</div><div class="mrw">'+pr+f.st.map(bcStChip).join('')+'</div>'
+      +'<div class="mrw pv">'+pvh+f.resists.map(r=>'<span class="sc bad">'+bxW(W.resist,{flavor:B3_FLAVORS[r].name})+'</span>').join('')+'</div>';
+    Object.assign(pl.style,{left:g.mi.x+'px',top:g.mi.y+'px',width:g.mi.w+'px',height:'auto'}); return; }
+  const back=f.row==='back'&&many?'<span class="sc">'+W.backRow+'</span>':'',hpTxt=f.hp+(det?' / '+f.max:'')+' HP';
+  let s=blFR('f-plate')+'<span class="crest">'+bcCrest+'<b>'+bcLetter(f)+'</b></span><div class="top"><span>'+btEsc(f.name)+'</span>'+back+'</div><div class="hl">'+bcHpBar(f.hp,f.max)+'<b>'+hpTxt+'</b></div>';
+  const pipRow=f.maxPips?(f.flu?'<span class="sc bad">Flustered: takes 35% more</span>':'<span class="plb">Composure</span>'+bcPips(f.maxPips,f.pips,c?c.pips:0)):'';
+  if(g.mode==='wide') { s+='<div class="rw">'+pipRow+'</div>'; if(f.st.length) s+='<div class="rw">'+f.st.map(bcStChip).join('')+'</div>'; }
+  else s+='<div class="rw">'+pipRow+f.st.map(bcStChip).join('')+'</div>';
+  s+='<div class="rw"><span class="plb">'+(pv.length?W.peeves+':':W.noPeeves)+'</span>'+pv.map(bcFlChip).join('')+f.resists.map(r=>'<span class="sc bad">'+bxW(W.resist,{flavor:B3_FLAVORS[r].name})+'</span>').join('')+'</div>';
+  if(c&&!body&&(c.dmg||c.cancel||c.push)) { s+='<div class="fcr">'+bcRingHtml(c.dmg,'damage')+'</div>'; const tags=bcFcTags(P,f,c,false,det); if(tags.length) s+='<div class="fcl">'+tags.map(t=>'<span class="sc '+t[0]+'">'+btEsc(t[1])+'</span>').join('')+'</div>'; }
+  if(lookF&&lookF===f&&e&&!af.includes(f)) s+='<div class="note">'+(B3.lookNo||W.noAim)+'. Tap here for '+W.fullList+'.</div>';
+  if(pin&&f.wind) s+='<span class="pen">!! CHARGING: <b>'+btEsc(f.wind.name)+'</b></span>';
+  pl.className='pl'+(c&&!body?' hasfc':'')+(pin?' pin':''); pl.dataset.foe=f.key; pl.innerHTML=s; bcPlacePlate(pl,g);
+  if(!pin) bcNudge(pl,box);
+}
+function bcPlacePlate(el,g) {
+  const r=g.plate; el.style.left=r.x+'px'; el.style.width=r.w+'px'; el.style.height='auto'; el.style.top='0px'; const hh=el.offsetHeight,pos=bcFoePos(g),live=B3.F.foes.filter(f=>b3Alive(f)&&pos[f.key]);
+  if(g.short) { el.style.top=Math.max(g.y0+g.TB+4,r.bottom-hh)+'px'; return; }
+  if(g.up) { el.style.top=r.y+'px'; el.style.height=r.h+'px'; return; }
+  if(g.mode==='wide'&&B3.F.foes.length>1) { el.style.left=g.turns.x+'px'; el.style.top=(g.turns.y+g.turns.h+8)+'px'; return; }   // the boss's plate has its own lane under the turn bar
+  const hit=Object.values(pos).some(p=>p.x<r.x+r.w&&p.x+p.w>r.x&&p.ground+50>r.y)&&live.length>1;
+  el.style.top=(hit?g.turns.y+g.turns.h+10:Math.min(r.y,g.H-6-hh,g.combo.y-8-hh))+'px';
+}
+// the big plate keeps its place; a small plate that would lie under it moves up, clear of it, onto its own monster's feet
+function bcNudge(pl,box) {
+  const g=B3SB.g; if(!pl||pl.style.display==='none'||!pl.offsetHeight||(g&&g.mode==='wide')) return;
+  const L=pl.offsetLeft,T=pl.offsetTop,R=L+pl.offsetWidth,B=T+pl.offsetHeight;
+  for(const m of box.querySelectorAll('.ms')) { const l=m.offsetLeft,t=m.offsetTop; if(l<R&&l+m.offsetWidth>L&&t<B&&t+m.offsetHeight>T) m.style.top=(T-3-m.offsetHeight)+'px'; }
+}
+
+window.addEventListener('DOMContentLoaded',()=>{ if(window.__LE) Object.assign(window.__LE,{b3Set,B3SB,b3StoryGeo,b3StoryPlace,b3RenderList,b3RenderCards,b3RenderCombo,b3RenderPlates}); });

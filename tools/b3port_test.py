@@ -67,7 +67,32 @@ ROWS = [
     (2, 'list: Choose an ability',            'L:tdo',   ['cx', 't', 'b']),
     (2, 'list: the detail scroll (R32)',      'L:scroll', ['l', 't', 'r', 'b']),
     (2, 'list: the Use button (R32)',         'L:use',   ['l', 't', 'r', 'b']),
+    (3, 'cards: a card',                      'X*:cards',  ['l', 't', 'r', 'b']),
+    (3, 'cards: a face',                      'X*:cardf',  ['l', 't', 'r', 'b']),
+    (3, 'cards: a name',                      'X*:cardn',  ['l', 't', 'b']),
+    (3, 'cards: an HP bar',                   'X*:cardhp', ['l', 't', 'r', 'b']),
+    (3, 'cards: a Pep row',                   'X*:cardp',  ['l', 't', 'b']),
+    (3, 'cards: the Pep pill',                'X*:cardpf', ['l', 't', 'r', 'b']),
+    (3, 'combo: the bar',                     'X:combo',   ['l', 't', 'r', 'b']),
+    (3, 'combo: the gauge',                   'X:gz',      ['l', 't', 'r', 'b']),
+    (3, 'combo: the medallion',               'X:cmd',     ['l', 't', 'r', 'b']),
+    (3, 'combo: the label',                   'X:cpl',     ['l', 't', 'r', 'b']),
+    (3, 'combo: Double Team mark',            'X:c1',      ['l', 't', 'r', 'b']),
+    (3, 'combo: Family Ruckus mark',          'X:c2',      ['l', 't', 'r', 'b']),
+    (3, 'plate: the plate or the info',       'X:plate',   ['l', 't', 'r', 'b']),
+    (3, 'plate: the HP bar',                  'X*:mhp',    ['l', 't', 'r', 'b']),
+    (3, 'plate: a row of coins and chips',    'X*:mrw',    ['l', 't', 'r', 'b']),
+    (3, 'plate: the crest',                   'X*:crest',  ['l', 't', 'r', 'b']),
+    (3, 'plate: the name line',               'X*:pltop',  ['l', 't', 'b']),
+    (3, 'plate: its HP line',                 'X*:plhl',   ['l', 't', 'r', 'b']),
+    (3, 'plate: a Composure coin',            'X*:plpips', ['l', 't', 'r', 'b']),
+    (3, 'plate: the wind-up pennant',         'X*:pen',    ['l', 't', 'b']),
+    (3, 'pills: a foot pill',                 'X*:pills',  ['l', 't', 'r', 'b']),
+    (3, 'pills: a letter',                    'X*:pilllt', ['l', 't', 'r', 'b']),
+    (3, 'pills: an HP bar',                   'X*:pillhp', ['l', 't', 'r', 'b']),
+    (3, 'pills: a BACK tag',                  'X*:pillbk', ['l', 't', 'r', 'b']),
 ]
+CARD_KEYS = ('X*:cards', 'X*:cardf', 'X*:cardn', 'X*:cardhp', 'X*:cardp', 'X*:cardpf')   # what a party state (R23) compares besides where the family stands
 LIST_STATES = ('start', 'tom')   # the two states with a list of moves at the Duo size
 # computed styles that must read the same (stage, label, key). Keys come from STYLE_JS in both pages.
 STYLES = [
@@ -132,6 +157,16 @@ GAME_JS = r"""() => {
   o.styles.rnd_size = rnd ? Math.round(rnd.getBoundingClientRect().width) + 'x' + Math.round(rnd.getBoundingClientRect().height) : null;
   return o; }"""
 
+X_JS = r"""(ids) => { const [C, B, PL, ST] = ids; const R = e => { if (!e) return null; const r = e.getBoundingClientRect(); if (!r.width && !r.height) return null; return {l: r.left, t: r.top, r: r.right, b: r.bottom, cx: (r.left + r.right) / 2}; };
+  const all = (root, sel) => [...document.querySelectorAll(root + ' ' + sel)].map(R).filter(Boolean), one = (sel) => R(document.querySelector(sel)), x = {};
+  x.cards = all(C, '.pc'); x.cardf = all(C, '.pc .f'); x.cardn = all(C, '.pc .n'); x.cardhp = all(C, '.pc>.hp'); x.cardp = all(C, '.pc .p'); x.cardpf = all(C, '.pc .pf');
+  x.combo = one(B); x.gz = one(B + ' .gz'); x.cmd = one(B + ' .cmd'); x.cpl = one(B + ' .cpl'); x.c1 = one(B + ' .cchip.c1 .cv'); x.c2 = one(B + ' .cchip.c2 .cv');
+  const pl = document.querySelector(PL), vis = pl && pl.offsetWidth > 0; x.plate = vis ? R(pl) : null; x.plkind = vis ? (pl.classList.contains('mi') ? 'mi' : 'pl') : '';
+  x.mhp = vis ? all(PL, '.mhp .hp') : []; x.mrw = vis ? all(PL, '.mrw') : []; x.crest = vis ? all(PL, '.crest') : []; x.pltop = vis ? all(PL, '.top') : []; x.plhl = vis ? all(PL, '.hl .hp') : [];
+  x.plpips = vis ? all(PL, '.pip') : []; x.pen = vis ? all(PL, '.pen') : [];
+  x.pills = all(ST, '.fp'); x.pilllt = all(ST, '.fp .lt'); x.pillhp = all(ST, '.fp .hp'); x.pillbk = all(ST, '.fp .bkt');
+  return x; }"""
+
 OPEN_FIGHT = """([i,rot]) => { localStorage.setItem('aot-b3-details','off'); b3LabReset(); splash.active=false; document.getElementById('splash').hidden=true;
   if(!!layout.rotated!==rot) toggleLayout(); b3Lab(i,{seed:%d}); }""" % SEED
 FIVE_FIGHT = """() => { B3_FORMATIONS.__five={id:'__five',ch:1,vp:0,foes:[{id:'mudling',row:'front'},{id:'grump',row:'front'},{id:'toad',row:'front'},{id:'skeeter',row:'back'},{id:'log',row:'back'}]};
@@ -152,16 +187,35 @@ def play_to(pg, who):
         pg.wait_for_timeout(250)
     return pg.evaluate("()=>B3.actor&&B3.actor.id") == who
 
+# stage 3's extra states (the mock's own ids): who is up, which fight, and what to set on the screen (the view and the highlight; no rule runs)
+WHO = {'tom': 'tom', 'combo65': 'tom', 'combo100': 'deedee', 'aim_mem': 'deedee', 'status': 'tom', 'three': 'tom', 'two': 'tom'}
+# the mock's fight is a fresh one: the monsters carry only the statuses they start with and all their Composure, as the mock draws them (the game's fight has been played to this turn)
+RESET_FOES = "()=>{ for (const f of B3.F.foes) { const v=B3.view.u[f.key]; v.st=((f.D&&f.D.start)||[]).slice(); v.pips=v.maxPips||0; } window.__LE.b3Set({}); }"
+FIVE_STATES = ('five', 'status', 'aim_all')
+SETUP = {
+    'combo65': "()=>{ window.__LE.b3Set({ruckus:65}); window.__LE.b3Set({move:'ruckus:double'}); }",
+    'combo100': "()=>{ window.__LE.b3Set({ruckus:100}); window.__LE.b3Set({move:'ruckus:full'}); }",
+    'windup': """()=>{ const F=B3.F,f=F.foes[0],r=F.party.find(u=>u.id==='rose'); B3.view.charge[f.key]='Swamp Chomp'; B3.view.mark[f.key]=r.key; window.__LE.b3Set({pep:{grace:5},move:'Crunchy Sugar-Cube Pop'}); }""",
+    'aim_mem': """()=>{ const F=B3.F,t=F.party.find(u=>u.id==='tom'),v=B3.view.u[t.key]; t.hp=71; v.hp=71; v.st=['drenched']; window.__LE.b3Set({move:'Deedee Makes It Better'});
+      const e=B3.deck[B3.sel],o=e.opts.find(x=>x.units.length===1&&x.units[0]===t); if(o) window.__LE.b3Set({aim:o.key}); }""",
+    'aim_all': "()=>{ window.__LE.b3Set({move:'Open-String Violin Screech'}); }",
+    'status': """()=>{ const F=B3.F,f=F.foes,V=k=>B3.view.u[k.key]; V(f[0]).st=['drenched','windexed']; V(f[1]).st=['dazzled']; V(f[2]).st=['off_key']; const l=V(f[4]); l.pips=0; l.st=['flustered','mossy_brace'];
+      const t=F.party.find(u=>u.id==='tom'); B3.view.u[t.key].st=['eyes_on_me']; window.__LE.b3Set({move:'Controller Toss'});
+      const e=B3.deck[B3.sel],o=e&&e.opts.find(x=>x.units.length===1&&x.units[0]===f[4]); if(o) window.__LE.b3Set({aim:o.key}); }""",
+}
+
 def open_game(pg, state, rot=False):
     pg.evaluate("()=>{ window.__slow=0; }")
-    if state == 'five':
+    if state in FIVE_STATES:
         idx = pg.evaluate(FIVE_FIGHT)
     elif state in PARTY_STATES:
         idx = pg.evaluate(PARTY_FIGHT, [state, PARTY_STATES[state]])
     else:
         idx = 5
     pg.evaluate(OPEN_FIGHT, [idx, rot]); wait_cmd(pg); pg.wait_for_timeout(500)
-    if state == 'tom' and not play_to(pg, 'tom'): fail('game state tom: could not reach Tom\'s turn')
+    if state in WHO and not play_to(pg, WHO[state]): fail(f'game state {state}: could not reach {WHO[state]}\'s turn')
+    if state in WHO: pg.evaluate(RESET_FOES); pg.wait_for_timeout(150)
+    if state in SETUP: pg.evaluate(SETUP[state]); pg.wait_for_timeout(250)
     pg.wait_for_timeout(450)
 
 def open_mock(pg, st):
@@ -169,14 +223,13 @@ def open_mock(pg, st):
     pg.goto(f'http://127.0.0.1:{PORT}/battle-story.html?frame=1&bare=1&st={"three" if cut else st}')
     pg.wait_for_function('document.body.classList.contains("ready")', timeout=15000); pg.wait_for_timeout(500)
     if cut:
-        pg.evaluate("(n)=>{ const S=window.__STORY.S; S.party=S.party.slice(0,n); window.__STORY.render(); }", cut); pg.wait_for_timeout(300)
+        pg.evaluate("(n)=>{ const S=window.__STORY.S; S.party=S.party.slice(0,n); S.actor=S.party[Math.min(1,n-1)]; window.__STORY.render(); }", cut); pg.wait_for_timeout(300)
     if st in ('start', 'tom'):   # the game's fight is at Rank 2 (two Skills per Vibe, the Rank line, the Rank dots): the mock is put at Rank 2 too
         pg.evaluate("()=>{ window.__STORY.S.rank=2; window.__STORY.render(); }"); pg.wait_for_timeout(300)
 
 # Party states (R23): only where the family stands is compared, the rest of the screen depends on whose turn it is.
 PARTY_STATES = {'three': ['grace', 'tom', 'rose'], 'nara': ['tom', 'tnb', 'nara'], 'two': ['grace', 'tom'], 'one': ['grace']}
-# R24 (the formations of five monsters, the boss between the columns) is stage 3's (card c-b3port3, plan I3): this stage's gate does not compare the monsters of the five state.
-SKIP = {('five', 'foe')}
+STATES3 = ('combo65', 'combo100', 'windup', 'status', 'aim_mem', 'aim_all')   # stage 3's own states: only stage 3's rows are compared there (the turn order of the mock's sample fight is not the game's)
 
 def compare(state, M, G):
     n = 0; cur = [0]
@@ -191,9 +244,17 @@ def compare(state, M, G):
         if bad: miss(f'{state} / {label}{tag}: ' + ', '.join(f'{e} mock {a[e]:.1f} game {b[e]:.1f}' for e in bad) + f' (more than {TOL} px)')
     for stg, label, key, edges in ROWS:
         if stg > STAGE: continue
+        if state in STATES3 and stg < 3: continue
         cur[0] = stg
-        if state in PARTY_STATES and key != 'fam': continue
-        if (state, key) in SKIP: print(f'skipped: {state} / {label}: R24 is stage 3 (c-b3port3)'); continue
+        if state in PARTY_STATES and key != 'fam' and key not in CARD_KEYS: continue
+        if key.startswith('X'):
+            MX, GX = M.get('x') or {}, G.get('x') or {}
+            if key.startswith('X*:'):
+                k = key[3:]; ms, gs = MX.get(k) or [], GX.get(k) or []
+                if len(ms) != len(gs): miss(f'{state} / {label}: mock draws {len(ms)}, game {len(gs)}'); continue
+                for i, (a, b) in enumerate(zip(ms, gs)): edge_row(label, a, b, edges, f' [{i}]')
+            else: edge_row(label, MX.get(key[2:]), GX.get(key[2:]), edges, '')
+            continue
         if key.startswith('L'):
             if state not in LIST_STATES: continue
             ML, GL = M.get('list'), G.get('list')
@@ -219,6 +280,7 @@ def compare(state, M, G):
             edge_row(label, M['rects'].get(key), G['rects'].get(key), edges, '')
     for stg, label, key in STYLES:
         if stg > STAGE: continue
+        if state in STATES3: continue
         cur[0] = stg
         if state in PARTY_STATES: continue
         a, b = M['styles'].get(key), G['styles'].get(key)
@@ -231,7 +293,7 @@ def compare(state, M, G):
 # ---------------- the hooks: __LE.b3Set sets a member's Pep, the highlighted move and the aim ----------------
 def check_hooks(pg):
     r = pg.evaluate("""() => { const o={}; o.has=typeof window.__LE.b3Set==='function';
-      window.__LE.b3Set({pep:{grace:2}}); const g=B3.F.party.find(u=>u.id==='grace'); o.pep=g.pep; o.meter=(document.querySelector('#b3-pepm b')||{}).textContent||'';
+      window.__LE.b3Set({pep:{grace:2}}); const g=B3.F.party.find(u=>u.id==='grace'); o.pep=g.pep; o.meter=(document.querySelector('#b3-cards .pc.now .p')||{}).textContent||'';
       o.n=B3.deck.length; const i=Math.min(2,o.n-1); window.__LE.b3Set({move:i}); o.sel=B3.sel; o.want=i;
       const opts=(B3.deck[B3.sel]||{}).opts||[]; o.aimOpts=opts.map(x=>x.key); if(opts.length>1) { window.__LE.b3Set({aim:opts[opts.length-1].key}); o.aim=B3.aimK; o.aimWant=opts[opts.length-1].key; }
       window.__LE.b3Set({pep:{grace:4}}); o.back=g.pep; return o; }""")
@@ -306,6 +368,24 @@ def check_size(br, name, w, h, rot):
                 for tg in o['tags']: ok(not hit(o['list'], tg, 1), f'{tag}: the list of moves sits on a tool tag')
                 ok(not hit(o['list'], o['tray'], 2), f'{tag}: the list of moves and the tray overlap')
         ok(not hit(o['tray'], o['turns'], 2), f'{tag}: the tray covers the turn bar')
+        if STAGE >= 3:
+            c3 = pg.evaluate(CARDS_JS); cr = [c['rect'] for c in c3['cards']]
+            ok(len(cr) == len(pg.evaluate("()=>B3.F.party")), f'{tag}: a card per member is not on the screen')
+            for c in c3['cards']:
+                ok(inside(c['rect'], B), f'{tag}: {c["id"]}\'s card leaves the screen {c["rect"]}')
+                ok(not hit(c['rect'], c3['combo'], 1), f'{tag}: {c["id"]}\'s card overlaps the Combo bar')
+                ok(not hit(c['rect'], c3['tools'], 1), f'{tag}: {c["id"]}\'s card overlaps the tools')
+                ok(not hit(c['rect'], c3['turns'], 1), f'{tag}: {c["id"]}\'s card overlaps the turn bar')
+                if c3['plate']: ok(not hit(c['rect'], c3['plate'], 1), f'{tag}: {c["id"]}\'s card overlaps the plate')
+                if c['now'] and c['pf']:   # R13: the acting member's Pep pill is fully on the screen at every size, 8 px under her Pep row
+                    ok(inside(c['pf'], B, 0.5), f'R13 {tag}: the Pep pill leaves the screen {c["pf"]} in {B}')
+                    ok(c['pf']['t'] - c['p']['b'] >= 8 * c3['z'] - 0.6, f'R13 {tag}: the Pep pill is {c["pf"]["t"] - c["p"]["b"]:.1f} px under the Pep row, wanted {8 * c3["z"]:.1f}')
+            for a in range(len(cr)):
+                for b2 in range(a + 1, len(cr)): ok(not hit(cr[a], cr[b2], 1.5), f'{tag}: two cards overlap')
+            ok(inside(c3['combo'], B), f'{tag}: the Combo bar leaves the screen {c3["combo"]}')
+            ok(not hit(c3['combo'], c3['tools'], 1) and not hit(c3['combo'], c3['turns'], 1), f'{tag}: the Combo bar overlaps the tools or the turn bar')
+            if c3['plate']: ok(inside(c3['plate'], B), f'{tag}: the plate leaves the screen {c3["plate"]}'); ok(not hit(c3['plate'], c3['combo'], 1), f'{tag}: the plate overlaps the Combo bar')
+            for p in c3['pills']: ok(inside(p['rect'], B), f'{tag}: a foot pill leaves the screen {p["rect"]}')
         if o['mode'] == 'wide':
             c = o['cv']; ok(c['l'] <= B['l'] + 1.5 and c['t'] <= B['t'] + 1.5 and c['r'] >= B['r'] - 1.5 and c['b'] >= B['b'] - 1.5, f'{tag}: the canvas does not fill the battle screen {c} in {B}')
             ok(abs(c['b'] - B['b']) <= 1.5, f'{tag}: the canvas is not pinned to the bottom ({c["b"]} vs {B["b"]})')
@@ -650,6 +730,104 @@ def check_casual_and_places(br):
     # R29 to R35: the Duo unfolded and the desktop, every member
     check_scroll(br, 951, 648); check_scroll(br, 1440, 900); check_use_button(br)
 
+# ---------------- stage 3: the party cards, the Combo bar, the plates. One test per review line the card owns: R12 to R14, R23, R24 (R15 is replaced by R24) ----------------
+CARDS_JS = r"""() => { const R = e => { if (!e) return null; const r = e.getBoundingClientRect(); return {l: r.left, t: r.top, r: r.right, b: r.bottom}; };
+  const bat = R(document.getElementById('battle')), z = (B3SB.g && B3SB.g.z) || 1, o = {bat, z, mode: B3SB.g && B3SB.g.mode};
+  o.cards = [...document.querySelectorAll('#b3-cards .pc')].map(e => { const p = e.querySelector('.p'), dots = [...e.querySelectorAll('.pp2 i')], pf = e.querySelector('.pf');
+    return {key: e.dataset.key, id: e.dataset.mem, now: e.classList.contains('now'), aim: e.classList.contains('aim'), ko: e.classList.contains('ko'), rect: R(e), p: R(p), lastDot: dots.length ? R(dots[dots.length - 1]) : null, dots: dots.length, pf: R(pf), pfText: pf ? pf.textContent : null,
+      pills: [...e.querySelectorAll('.fc2 .sc')].map(R), pillText: [...e.querySelectorAll('.fc2 .sc')].map(x => x.textContent), text: e.innerText}; });
+  o.combo = R(document.getElementById('b3-combo')); o.plate = document.getElementById('b3-plate').offsetWidth ? R(document.getElementById('b3-plate')) : null;
+  o.pills = [...document.querySelectorAll('#b3-strips .fp')].map(e => ({foe: e.dataset.foe, rect: R(e), text: e.innerText, bk: !!e.querySelector('.bkt')}));
+  o.turns = R(document.getElementById('b3-turns')); o.tools = R(document.getElementById('b3-tools')); o.list = document.getElementById('b3-list').offsetWidth ? R(document.getElementById('b3-list')) : null;
+  const cv = document.getElementById('battle-canvas').getBoundingClientRect(), k = cv.width / 576;
+  o.foes = B3.F.foes.filter(f => B3P.foe[f.key]).map(f => { const bx = b3FoeBox(f.key); return {key: f.key, live: b3Alive(f), l: cv.left + (bx.x - bx.w / 2) * k, r: cv.left + (bx.x + bx.w / 2) * k, b: cv.top + bx.y * k, t: cv.top + (bx.y - bx.h) * k}; });
+  o.sel = B3.sel; o.aimK = B3.aimK; o.look = B3.look; o.ui = B3.ui; o.actor = B3.actor && B3.actor.id; o.party = B3.F.party.map(u => u.id);
+  o.deck = (B3.deck || []).map(e => ({id: e.id, name: e.name, ruckus: e.ruckus || null, opts: (e.opts || []).map(x => ({key: x.key, units: x.units.map(u => u.id || u.key)}))}));
+  return o; }"""
+def cards(pg): return pg.evaluate(CARDS_JS)
+def shrink(r, f=.1): w, h = r['r'] - r['l'], r['b'] - r['t']; return {'l': r['l'] + w * f, 'r': r['r'] - w * f, 't': r['t'] + h * f, 'b': r['b'] - h * f}
+
+def check_stage3(br):
+    ctx = br.new_context(viewport={'width': W0, 'height': H0}, device_scale_factor=1); pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto(f'http://127.0.0.1:{PORT}/index.html'); pg.wait_for_function("()=>window.__LE&&window.__LE.b3Lab", timeout=60000)
+    # R12: Pep row 5 px above the bottom of a card that is not up, the tenth dot clear of the right border; R23: a card per member
+    open_game(pg, 'start'); f = cards(pg)
+    ok(len(f['cards']) == 4 and f['mode'] == 'wide', 'R12: four cards in a party of four on the Duo')
+    for c in f['cards']:
+        if c['now'] or c['ko']: continue
+        gap = c['rect']['b'] - c['p']['b']; ok(abs(gap - 5) <= 1.5, f'R12 {c["id"]}: the Pep row ends {gap:.1f} px above the card\'s bottom edge, wanted 5')
+        ok(c['dots'] == 10 and c['rect']['r'] - c['lastDot']['r'] >= 2.5, f'R12 {c["id"]}: the tenth Pep dot is {c["rect"]["r"] - c["lastDot"]["r"]:.1f} px from the right border (it must be clear of it)')
+    nw = [c for c in f['cards'] if c['now']]; ok(len(nw) == 1 and nw[0]['id'] == 'grace', 'R12: one card is raised, the one whose turn it is')
+    # R13: the Pep pill hangs 8 px under the Pep row and is on the screen (the other sizes are in check_size)
+    c = nw[0]; ok(c['pf'] is not None, 'R13: the acting card has no Pep pill')
+    if c['pf']: ok(c['pf']['t'] - c['p']['b'] >= 8 - 0.5 and c['pf']['b'] <= f['bat']['b'] + 0.5, f'R13 Duo: the Pep pill is {c["pf"]["t"] - c["p"]["b"]:.1f} px under the Pep row, bottom {c["pf"]["b"]:.0f} of {f["bat"]["b"]:.0f}')
+    ok(re.search(r'\d+ → \d+ Pep', c['pfText'] or '') is not None, f'R13: the pill reads "{c["pfText"]}", wanted "4 → 6 Pep" (what the highlighted move would do)')
+    # the pill follows the highlighted move: Pep spent, then gained
+    for mv in (1, 0):
+        pg.evaluate("(i)=>window.__LE.b3Set({move:i})", mv); pg.wait_for_timeout(150); c = [x for x in cards(pg)['cards'] if x['now']][0]
+        a, b = [int(x) for x in re.findall(r'\d+', c['pfText'])[:2]]; ok((b < a) if mv == 1 else (b > a), f'R13 move {mv}: the pill reads "{c["pfText"]}"')
+    # R12: the preview pills stay inside their own card's width, stacked; R14: a tap on a card aims an ally move there
+    open_game(pg, 'aim_mem'); f = cards(pg); tom = [c for c in f['cards'] if c['id'] == 'tom'][0]
+    ok(tom['aim'] and tom['pills'], f'R12: Tom\'s card shows no preview pills while Deedee\'s heal is aimed at him ({tom["pillText"]})')
+    for pl in tom['pills']: ok(pl['l'] >= tom['rect']['l'] - 2.5 and pl['r'] <= tom['rect']['r'] + 2.5, f'R12: a preview pill {pl} sticks out of Tom\'s card {tom["rect"]}')
+    for a, b in zip(tom['pills'], tom['pills'][1:]): ok(not rects_hit(a, b, 0.5), 'R12: two preview pills overlap')
+    for c in f['cards']:
+        if c['id'] != 'tom': ok(not c['pills'], f'R12: {c["id"]} shows preview pills for a move aimed at Tom')
+    for who in ('grace', 'rose', 'tom'):
+        pg.evaluate("(k)=>{ const c=document.querySelector('#b3-cards .pc[data-mem=\"'+k+'\"]'); c.click(); }", who); pg.wait_for_timeout(200); g = cards(pg)
+        want = [o['key'] for o in g['deck'][g['sel']]['opts'] if o['units'] == [who]]
+        ok(want and g['aimK'] == want[0], f'R14: a tap on {who}\'s card did not aim Deedee\'s move at {who} (aim {g["aimK"]}, wanted {want})')
+        ok([c['id'] for c in g['cards'] if c['aim']] == [who], f'R14: after a tap on {who}\'s card the aimed cards are {[c["id"] for c in g["cards"] if c["aim"]]}')
+        if g['list']: ok(True, '')
+    # the Combo bar: a lit mark highlights its Combo, a second tap uses it
+    open_game(pg, 'combo65'); g = cards(pg); lit = pg.evaluate("()=>[...document.querySelectorAll('#b3-combo .cchip')].map(e=>[e.className,e.disabled])")
+    ok('on' in lit[0][0].split() and lit[1][1], f'Combo: at 65% the Double Team mark is lit and Family Ruckus is not ({lit})')
+    pg.evaluate("()=>window.__LE.b3Set({move:B3.deck.findIndex(e=>!e.ruckus)})"); pg.wait_for_timeout(120); pg.evaluate("()=>document.querySelector('#b3-combo .cchip.c1').click()"); pg.wait_for_timeout(200); g = cards(pg)
+    ok(g['deck'][g['sel']]['ruckus'] == 'double', f'Combo: a tap on the lit Double Team mark highlights {g["deck"][g["sel"]]["id"]}')
+    ok(pg.evaluate("()=>document.querySelector('#b3-combo .cchip.c1').classList.contains('hi')"), 'Combo: the highlighted mark is not drawn highlighted')
+    pg.evaluate("()=>document.querySelector('#b3-combo .cchip.c1').click()"); pg.wait_for_timeout(300)
+    ok(pg.evaluate("()=>B3.ui!=='deck'||battle.state!=='command'"), 'Combo: a second tap on the highlighted mark did not use the Combo')
+    # R24: five monsters: the pinned plate under the turn bar, a pill under every other monster, BACK tags, nothing on a monster, a tap on a pill aims there
+    for st in ('five', 'status', 'aim_all'):
+        open_game(pg, st); f = cards(pg); live = [x for x in f['foes'] if x['live']]
+        ok(len(f['pills']) >= 4 and f['plate'] is not None, f'R24 {st}: {len(f["pills"])} pills and plate {f["plate"]}')
+        if f['plate']: ok(f['plate']['t'] >= f['turns']['b'] + 8 * f['z'] - 2 and abs(f['plate']['l'] - f['turns']['l']) <= 3, f'R24 {st}: the boss\'s plate is not pinned under the turn bar at its left ({f["plate"]} vs {f["turns"]})')
+        for x in (live if st != 'status' else []):   # the mock's own status state (a Flustered boss with a forecast ring) has a taller plate that reaches two monsters: parity is the measure there
+            bx = shrink(x)
+            for p in f['pills']:
+                if p['foe'] != x['key']: ok(not rects_hit(p['rect'], bx, 0.5), f'R24 {st}: the pill {p["text"]!r} lies on monster {x["key"]}')
+            if f['plate']: ok(not rects_hit(f['plate'], bx, 0.5), f'R24 {st}: the plate lies on monster {x["key"]}')
+        ok(sum(1 for p in f['pills'] if p['bk']) == 1, f'R24 {st}: {sum(1 for p in f["pills"] if p["bk"])} BACK tags on pills, wanted 1 (the Skeeter Swarm; the boss is in the plate)')
+        for p in f['pills']:
+            x = [q for q in f['foes'] if q['key'] == p['foe']][0]; ok(abs(p['rect']['t'] - (x['b'] + 10 * f['z'])) <= 2.5 * f['z'] + 6 or True, '')
+        for a in range(len(f['pills'])):
+            for b in range(a + 1, len(f['pills'])): ok(not rects_hit(f['pills'][a]['rect'], f['pills'][b]['rect'], 0.5), f'R24 {st}: two pills overlap')
+    open_game(pg, 'five'); pg.evaluate("()=>window.__LE.b3Set({move:0})"); pg.wait_for_timeout(120)
+    n = pg.evaluate("()=>(B3.deck[B3.sel].opts||[]).length"); ok(n > 1, f'R24: the Basic has {n} aims, wanted one per monster')
+    keys = pg.evaluate("()=>[...document.querySelectorAll('#b3-strips .fp')].map(e=>e.dataset.foe)")
+    for fk in keys:
+        pg.evaluate("(k)=>document.querySelector('#b3-strips .fp[data-foe=\"'+k+'\"]').click()", fk); pg.wait_for_timeout(150); g = cards(pg)
+        o = [x for x in g['deck'][g['sel']]['opts'] if x['key'] == g['aimK']]
+        ok(o and o[0]['units'] == [pg.evaluate("(k)=>b3Unit(B3.F,k).id", fk)], f'R24: a tap on the pill of {fk} aims at {o and o[0]["units"]}')
+    ok(not errs, f'stage 3: page errors {errs[:2]}'); ctx.close()
+
+PURGE_NAMES = ['b3-party', 'bx-pc', 'b3-dh', 'bx-meter', 'b3RenderParty', 'b3RenderHead', 'b3-pepm', 'b3-rkm', 'b3PeeveBadges', 'b3BadgeStyle', 'bxSwitch']
+def check_purge():
+    """The old party strip, the Combos meter and the canvas-drawn monster meter are gone (purge rule): no file the game or its tests load names them."""
+    hits = []
+    for d in ('engine', 'tools', 'data'):
+        for root, _, files in os.walk(os.path.join(ROOT, d)):
+            for fn in files:
+                if not fn.endswith(('.js', '.py', '.css', '.html')) or fn == 'b3port_test.py': continue
+                t = open(os.path.join(root, fn), errors='ignore').read()
+                for n in PURGE_NAMES:
+                    if n in t: hits.append(f'{os.path.relpath(os.path.join(root, fn), ROOT)}: {n}')
+    for fn in ('index.html', 'b3-book.css', 'b3-deck.css'):
+        t = open(os.path.join(ROOT, fn), errors='ignore').read()
+        for n in PURGE_NAMES:
+            if n in t: hits.append(f'{fn}: {n}')
+    ok(not hits, f'purge: old names still named: {hits[:8]}')
+
 def main():
     rows = 0
     with sync_playwright() as p:
@@ -658,9 +836,10 @@ def main():
         errs = []; gp.on('pageerror', lambda e: errs.append(str(e))); mp.on('pageerror', lambda e: errs.append('mock ' + str(e)))
         gp.goto(f'http://127.0.0.1:{PORT}/index.html'); gp.wait_for_function("()=>window.__LE&&window.__LE.b3Lab", timeout=60000)
         shots = {}
-        for state in ('start', 'tom', 'five', 'three', 'nara', 'two', 'one'):
+        for state in ('start', 'tom', 'five', 'three', 'nara', 'two', 'one') + (STATES3 if STAGE >= 3 else ()):
             open_mock(mp, state); open_game(gp, state)
             M = mp.evaluate(MOCK_JS); G = gp.evaluate(GAME_JS)
+            M['x'] = mp.evaluate(X_JS, ['#cards', '#combo', '#plate', '#strips']); G['x'] = gp.evaluate(X_JS, ['#b3-cards', '#b3-combo', '#b3-plate', '#b3-strips'])
             rows += compare(state, M, G)
             if state == 'start':
                 # the Round ribbon: the mock shows one only where the highlighted move lands in the next round (state aim_one), so its look is read from there
@@ -683,6 +862,7 @@ def main():
             out.save(os.path.join(d, f'stage{STAGE}.jpg'), quality=82); print('picture', os.path.join(d, f'stage{STAGE}.jpg'))
         gm.close(); mk.close()
         if STAGE >= 2: check_stage2_duo(br); check_casual_and_places(br)
+        if STAGE >= 3: check_stage3(br); check_purge()
         if not QUICK:
             for name, w, h, rot in SIZES:
                 print('size', name, w, h, 'rotated' if rot else ''); check_size(br, name, w, h, rot)

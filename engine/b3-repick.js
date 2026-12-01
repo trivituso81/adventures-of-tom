@@ -51,7 +51,7 @@ function b3RepickDone() {
 function b3RepickPlay(beats) {
   b3Play(beats,()=>{
     if(!B3.active) return;
-    b3ViewSync(); b3LayoutFoes(); b3RenderParty(); b3RenderBar();
+    b3ViewSync(); b3LayoutFoes(); b3RenderCards(); b3RenderBar();
     if(typeof paintedFightReady==='function') paintedTick();
     const t0=performance.now(),go=()=>{ if(!B3.active) return; if(typeof paintedFightReady==='function'&&!paintedFightReady()&&performance.now()-t0<5000) { b3After(.1,go); return; } b3Flow(); };
     go();

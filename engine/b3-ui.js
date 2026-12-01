@@ -202,7 +202,7 @@ function b3RenderBar(moved) {
 
 function b3Render() {
   if(!B3.F||!B3.view) return;
-  b3StoryPlace(); b3DeckRefresh(); b3PvCompute(); b3RenderBar(); b3RenderParty(); b3RenderHead(); b3RenderList(); b3RenderTray(); b3RenderSheet(); b3SyncTools();
+  b3StoryPlace(); b3DeckRefresh(); b3PvCompute(); b3RenderBar(); b3RenderCards(); b3RenderCombo(); b3RenderPlates(); bcAppClasses(); b3RenderList(); b3RenderTray(); b3RenderSheet(); b3SyncTools();
 }
 
 // WIN NOW (admin option, OPTIONS page, B7.skipBtn): every foe goes down at the next safe moment (between actions) and the fight ends on the

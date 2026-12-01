@@ -31,7 +31,7 @@ def start(pg,fid):
     pg.evaluate("([i])=>{ b3LabReset(); splash.active=false; document.getElementById('splash').hidden=true; b3Lab(B3_LAB.findIndex(L=>L.id===i),{seed:7}); }",[fid])
     wait_cmd(pg); pg.wait_for_timeout(300)
     pg.evaluate("()=>{ B7.speed=2; }")
-PREP="""()=>{ for(const p of B3.F.party) { p.pep=10; if(!p.ko) p.hp=p.maxHp; } for(const f of B3.F.foes) { f.hp=f.maxHp=99999; if(!f.broken&&!f.flusterTurn) { f.pips=f.maxPips; f.pipLock=false; } } b3RenderParty(); }"""
+PREP="""()=>{ for(const p of B3.F.party) { p.pep=10; if(!p.ko) p.hp=p.maxHp; } for(const f of B3.F.foes) { f.hp=f.maxHp=99999; if(!f.broken&&!f.flusterTurn) { f.pips=f.maxPips; f.pipLock=false; } } b3RenderCards(); }"""
 def canvas(pg,rot):
     r=pg.evaluate("()=>{ const b=document.getElementById('battle-canvas').getBoundingClientRect(); return {x:b.x,y:b.y,width:b.width,height:b.height}; }")
     im=Image.open(io.BytesIO(pg.screenshot(clip=r))).convert('RGB')

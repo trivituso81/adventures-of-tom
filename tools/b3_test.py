@@ -201,7 +201,7 @@ def stage2_fight(pg,idx):
     if names!=['Zone One Blockade','Suite Door Slide']: fails.append(S+f"Tom's SKILLS list: {names}")
     pg.keyboard.press('Enter'); fr+=burst(pg,4); wait_cmd(pg)
     if not pg.evaluate("()=>B3.view.u.p1.st.includes('zone_one')&&B3.F.party[1].pep===2"): fails.append(S+'Zone One Blockade is not on Tom, or did not cost 2 Pep')
-    if 'BLOCKADE' not in pg.evaluate("()=>document.querySelector('#b3-party .bx-pc[data-i=\"1\"]').textContent"): fails.append(S+"Tom's card does not carry the BLOCKADE chip")
+    if 'BLOCKADE' not in pg.evaluate("()=>document.querySelector('#b3-cards .pc[data-i=\"1\"]').textContent"): fails.append(S+"Tom's card does not carry the BLOCKADE chip")
     # Rose: One For You, One For Me on the first monster
     skill(pg,'Chocolate Sharesies'); pg.keyboard.press('Enter'); pg.wait_for_timeout(220); pg.keyboard.press('Enter'); fr+=burst(pg,7); wait_cmd(pg)
     if not pg.evaluate("()=>B3.view.u.p3.st.includes('giddyup')&&B3.view.u.f0.st.includes('toasty')"): fails.append(S+'One For You, One For Me did not buff Deedee or leave Toasty')
@@ -217,7 +217,7 @@ def stage2_fight(pg,idx):
     if 'Tom: Zone One Blockade!' not in L: fails.append(S+"Tom's ward did not answer: "+L[-300:])
     if pg.evaluate("()=>B3.view.haz[0]&&B3.view.haz[0].uses")!=1: fails.append(S+'the wet floor should have 1 slip left')
     # What a unit carries: Tom's card puts him in the tray, I opens the full list as a sheet, the arrows step through everyone, Esc closes it
-    pg.click('#b3-party .bx-pc[data-i="1"]'); pg.wait_for_timeout(300); info.append(shot(pg)); T=pg.inner_text('#b3-tray')
+    pg.click('#b3-cards .pc[data-i="1"]'); pg.wait_for_timeout(300); info.append(shot(pg)); T=pg.inner_text('#b3-tray')
     if pg.evaluate("()=>[B3.ui,B3.look]")!=['deck','p1'] or 'zone one blockade' not in T.lower(): fails.append(S+"tapping Tom's card did not show him in the tray: "+T[:200])
     pg.keyboard.press('KeyI'); pg.wait_for_timeout(250); T=pg.inner_text('#b3-sheet')
     if pg.evaluate("()=>B3.sheet")!='p1' or 'Zone One Blockade' not in T or 'turn' not in T: fails.append(S+"I did not open Tom's full list: "+T[:200])
@@ -238,8 +238,8 @@ def stage2_fight(pg,idx):
     if pg.evaluate("()=>B3.sheet"): fails.append(S+'the I key did not close the list')
     # The 3-icon rule: six statuses on Grace, 3 chips on her card, all six in her list
     pg.evaluate("()=>{ const g=B3.F.party[0]; for(const id of ['drenched','slow','fatigue','windexed','stress_melted','giddyup']) b3AddStatus(B3.F,g,id,{}); b3ViewSync(); b3Render(); }")
-    chips=pg.evaluate("()=>document.querySelectorAll('#b3-party .bx-pc[data-i=\"0\"] .st').length")
-    pg.click('#b3-party .bx-pc[data-i="0"]'); pg.wait_for_timeout(250); info.append(shot(pg))
+    chips=pg.evaluate("()=>document.querySelectorAll('#b3-cards .pc[data-i=\"0\"] .st').length")
+    pg.click('#b3-cards .pc[data-i="0"]'); pg.wait_for_timeout(250); info.append(shot(pg))
     pg.keyboard.press('KeyI'); pg.wait_for_timeout(250)
     rows=pg.evaluate("()=>document.querySelectorAll('#b3-sheet .sh-r').length")
     if chips!=3 or rows!=6: fails.append(S+f'six statuses should show 3 icons and 6 list rows, got {chips} and {rows}')
@@ -291,7 +291,7 @@ def stage2_land(pg,idx):
     pg.evaluate("()=>{ b3AddStatus(B3.F,B3.F.party[1],'t_taunt',{}); B3.F.foes[1].actIx=0; B3.F.foes[0].actIx=0; }")
     fr+=burst(pg,14,330,rot=rot); wait_cmd(pg)
     if 'Tom: Zone One Blockade!' not in log(pg): fails.append(S+"Tom's ward did not answer")
-    pg.click('#b3-party .bx-pc[data-i="1"]'); pg.wait_for_timeout(300); fr.append(R(shot(pg)))
+    pg.click('#b3-cards .pc[data-i="1"]'); pg.wait_for_timeout(300); fr.append(R(shot(pg)))
     if pg.evaluate("()=>B3.look")!='p1': fails.append(S+"tapping Tom's card did not show him in the tray")
     tap_foe(pg,'f1'); pg.wait_for_timeout(300); fr.append(R(shot(pg)))
     if pg.evaluate("()=>b3AimOpt().key")!='f1': fails.append(S+'tapping a monster did not aim the Basic at it')
@@ -317,7 +317,7 @@ def hold(pg,ticks=160):
     """Keeps the boss's next turn back until the whole family has had a turn (they all act inside 100 ticks)."""
     pg.evaluate("(n)=>{ B3.F.foes[0].wait=n; b3Render(); }",ticks); pg.wait_for_timeout(100)
 def breaks(pg): return pg.evaluate("()=>window.__s3.brk")
-def marked(pg): return pg.evaluate("()=>({mark:B3.view.mark.f0||null,charge:B3.view.charge.f0||null,chip:document.querySelector('#b3-party .bx-pc[data-i=\"2\"]').innerText.toUpperCase().includes('MARKED'),real:B3.F.foes[0].mark,rc:B3.F.foes[0].charge&&B3.F.foes[0].charge.id})")
+def marked(pg): return pg.evaluate("()=>({mark:B3.view.mark.f0||null,charge:B3.view.charge.f0||null,chip:document.querySelector('#b3-cards .pc[data-i=\"2\"]').innerText.toUpperCase().includes('MARKED'),real:B3.F.foes[0].mark,rc:B3.F.foes[0].charge&&B3.F.foes[0].charge.id})")
 def stage3_fight(pg,idx):
     """Portrait, The Big One. Composure, the Mark and its three answers, a Break, and adds. Monsters are aimed by pokes."""
     S='stage 3: '; fr=[]; brk=[]; info=[]
@@ -336,7 +336,7 @@ def stage3_fight(pg,idx):
     if m!={'mark':'p2','charge':'Swamp Chomp','chip':True,'real':'p2','rc':'swamp_chomp'}: fails.append(S+f'after Big Glare the screen should show Rose Marked for Swamp Chomp: {m}')
     if not pg.evaluate("()=>!!document.querySelector('#b3-bar .bt-tk.foe .bt-int')"): fails.append(S+'the boss has no wind-up badge on the turn bar')
     hold(pg)
-    pg.click('#b3-party .bx-pc[data-i="2"]'); pg.wait_for_timeout(300); info.append(shot(pg)); T=tray_full(pg,'p2')
+    pg.click('#b3-cards .pc[data-i="2"]'); pg.wait_for_timeout(300); info.append(shot(pg)); T=tray_full(pg,'p2')
     if 'marked' not in T or 'swamp chomp' not in T: fails.append(S+"Rose's tray does not say who Marked her: "+T[:200])
     tap_foe(pg,'f0'); pg.wait_for_timeout(300); info.append(shot(pg)); T=tray_full(pg,'f0')
     if 'composure' not in T or 'winding up swamp chomp' not in T or 'rose' not in T: fails.append(S+"the boss's tray does not show Composure and the wind-up: "+T[:260])
@@ -415,7 +415,7 @@ def stage3_land(pg,idx):
     fr.append(R(shot(pg)))
     glare_at_rose(pg,S,[],1); hold(pg,95); fr.append(R(shot(pg))); m=marked(pg)
     if not(m['mark']=='p2' and m['chip']): fails.append(S+f'Rose is not shown Marked: {m}')
-    pg.click('#b3-party .bx-pc[data-i="2"]'); pg.wait_for_timeout(300); fr.append(R(shot(pg)))
+    pg.click('#b3-cards .pc[data-i="2"]'); pg.wait_for_timeout(300); fr.append(R(shot(pg)))
     if pg.evaluate("()=>B3.look")!='p2': fails.append(S+"tapping Rose's card did not show her in the tray")
     pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
     pg.evaluate("()=>{ const f=B3.F.foes[0]; f.pips=1; f.pipLock=false; b3ViewSync(); b3Render(); }")
@@ -515,7 +515,7 @@ def stage4(pg,lab):
     ff.append(shot(pg))
     sk=pg.evaluate("()=>B3.deck.filter(e=>e.grp!=='basic'&&!e.ruckus).map(e=>e.name+(e.grp==='pocket'?' [POCKET]':''))")
     need(sk==['Controller Toss','Winged Shell Lock-On','Zone One Blockade [POCKET]','Suite Door Slide [POCKET]'],f'the SKILLS list should be the Main Vibe\'s two Skills, then the Pocket Vibe\'s two, tagged: {sk}')
-    pg.click('#b3-party .bx-pc[data-i="1"]'); pg.wait_for_timeout(300); pg.keyboard.press('KeyI'); pg.wait_for_timeout(300); ff.append(shot(pg))
+    pg.click('#b3-cards .pc[data-i="1"]'); pg.wait_for_timeout(300); pg.keyboard.press('KeyI'); pg.wait_for_timeout(300); ff.append(shot(pg))
     inf=pg.evaluate("()=>document.getElementById('b3-sheet').textContent")
     need('Gamer Geek' in inf and 'RANK 2' in inf and 'Striker Lean' in inf and 'Frequent Flier' in inf,f'tapping Tom should show his Vibes: {inf[:200]}')
     frows=pg.evaluate("()=>B3.F.party.map(p=>p.id+':'+p.row+':'+p.vibe)")
@@ -589,11 +589,11 @@ S5_BOOK="""()=>{ const B=b3LabReset(5),Q={tom:['upgrade_certificate','million_mi
   for(const id in Q) Q[id].forEach((q,i)=>b3SetQuirk(id,B[id],i,q)); b3LabSave(); return Object.keys(Q).map(id=>B[id].quirks.join('+')); }"""
 # Before each scripted family turn: full Pep and HP for the family, and the boss's pips topped up so a Break never gets in the way.
 S5_PREP="""()=>{ for(const p of B3.F.party) { p.pep=10; if(!p.ko) p.hp=p.maxHp; } const f=B3.F.foes[0]; if(!f.broken&&!f.flusterTurn) { f.pips=f.maxPips; f.pipLock=false; } b3ViewSync(); b3Render(); }"""
-def s5(pg): return pg.evaluate("""()=>{ const F=B3.F,P={}; for(const p of F.party) P[p.id]=p; const f=F.foes[0],chips=i=>[...document.querySelectorAll('#b3-party .bx-pc[data-i="'+i+'"] .st')].map(e=>e.textContent);
+def s5(pg): return pg.evaluate("""()=>{ const F=B3.F,P={}; for(const p of F.party) P[p.id]=p; const f=F.foes[0],chips=i=>[...document.querySelectorAll('#b3-cards .pc[data-i="'+i+'"] .st')].map(e=>e.textContent);
   return {ui:B3.ui,actor:B3.actor&&B3.actor.id,grant:F.grant&&F.grant.key,turns:F.turnLog.length,ruckus:F.ruckus,pips:f.pips,
     foe:Object.keys(f.st),hp:f.hp,tom:Object.keys(P.tom.st),grace:Object.keys(P.grace.st),rose:Object.keys(P.rose.st),deedee:Object.keys(P.deedee.st),
     cert:P.tom.counters.certificate||0,roseWait:P.rose.wait,roseTurns:P.rose.turns,clock:F.clock,chips:[0,1,2,3].map(chips),
-    ctr:(document.querySelector('#b3-party .bx-pc[data-i="1"] .ctr')||{}).textContent||'',
+    ctr:(document.querySelector('#b3-cards .pc[data-i="1"] .ctr')||{}).textContent||'',
     rows:[...document.querySelectorAll('#b3-list .pnl .row .nm')].map(e=>e.textContent.replace(/^\\d+/,'').replace(/^★ /,'')),costs:[...document.querySelectorAll('#b3-list .pnl .row .pc2')].map(e=>e.textContent),
     free:((document.querySelector('#b3-list .bdg.free,#b3-list .bdg')||{}).textContent||'')+' for '+((document.querySelector('#b3-list .ttl')||{}).textContent||''),back:!!document.querySelector('#b3-app [data-back]'),msg:document.getElementById('b3-msg').textContent,
     bar:[...document.querySelectorAll('#b3-bar .bt-tk')].map(e=>e.dataset.k+(e.classList.contains('now')?'!':'')+(e.classList.contains('ghost')?'?':''))}; }""")
@@ -607,7 +607,7 @@ def aim(pg,label):
     o=pg.evaluate("""(label)=>{ const e=b3Entry(); if(!e) return null; const i=e.opts.findIndex(o=>o.label===label); if(i<0) return null; const u=e.opts[i].units[0]; return {foe:u.side==='foe',key:u.key,i:B3.F.party.indexOf(u)}; }""",label)
     if not o: fails.append(f'aim: {label} is not one of the targets of the highlighted move'); return
     if o['foe']: tap_foe(pg,o['key'])
-    else: pg.click(f'#b3-party .bx-pc[data-i="{o["i"]}"]')
+    else: pg.click(f'#b3-cards .pc[data-i="{o["i"]}"]')
     pg.wait_for_timeout(200)
 def use(pg,name,target=None):
     """Highlights a move, aims it (a tap) when a target is named, and uses it (Enter)."""
@@ -629,7 +629,7 @@ def stage5(pg,lab):
     start(pg,idx,{'seed':SEED},keep=True); wait_cmd(pg); pg.evaluate(POKE_ROWS); pg.evaluate(S5_PREP); pg.wait_for_timeout(300)
     v=s5(pg); caps.append(shot(pg))
     need(v['actor']=='grace',f"Grace should open at Rank 5: {v['actor']}")
-    need('guard_stance' in v['tom'] and 'GUARD' in v['chips'][1],f"Priority Boarding: Tom should start in Guard Stance with its chip on his card: {v['tom']} {v['chips'][1]}")
+    need('guard_stance' in v['tom'] and 'Guard Stance' in v['chips'][1],f"Priority Boarding: Tom should start in Guard Stance with its chip on his card: {v['tom']} {v['chips'][1]}")
     # The list a tap opens names the Trait and the Quirks
     pg.keyboard.press('KeyI'); pg.wait_for_timeout(300); txt=pg.evaluate("()=>document.getElementById('b3-sheet').innerText"); f=shot(pg); f.save(os.path.join(OUT,'b3-s5-info-portrait.png')); caps.append(f)
     need('Sensory Satisfying' in txt and 'TRAIT' in txt and 'Slow-Rise Memory Foam' in txt and 'Ultra-Rare Limited Edition' in txt and 'QUIRK' in txt,f"Grace's list should name her Trait and both Quirks: {txt[:300]}")
@@ -645,7 +645,7 @@ def stage5(pg,lab):
     need(v['rows']==['Nerds Toss','Chocolate Sharesies','Lamby Launch','Fort Lamby'] and all(c=='Free' for c in v['costs']),f"Rose's free choices: {v['rows']} {v['costs']}")
     need(v['bar'][0]=='p2#1!' and not any(k.endswith('?') for k in v['bar']),f"the bar shows Rose picking, with no ghost (a free Skill moves nobody): {v['bar']}")
     need('Free from Grace' in v['msg'],f"the message line should say it is free: {v['msg']}")
-    need('so_satisfying' in v['deedee'] and 'SATISFYING' in v['chips'][3],f"Sensory Satisfying: Deedee is next after Grace and should carry it: {v['deedee']} {v['chips'][3]}")
+    need('so_satisfying' in v['deedee'] and 'So Satisfying' in v['chips'][3],f"Sensory Satisfying: Deedee is next after Grace and should carry it: {v['deedee']} {v['chips'][3]}")
     pg.keyboard.press('Escape'); pg.wait_for_timeout(200); need(pg.evaluate("()=>B3.ui==='deck'&&!!b3Granted()&&b3Entry().can.ok"),'Esc should not leave the free Skill deck')
     w0=v['roseWait']-0; c0=v['clock']; t0=v['turns']
     # Rose takes Three Nerds (Clobber leaves no Prime, so the Tsunami that follows leaves the boss Drenched; the landscape pass takes One For You, One For Me)
@@ -661,7 +661,7 @@ def stage5(pg,lab):
     need(v['actor']=='tom',f"Tom is up after Deedee: {v['actor']}")
     # Tom: Tarmac Porsche Transfer
     pg.evaluate(S5_PREP); h0=s5(pg)['hp']; use(pg,'Tarmac Porsche Transfer'); caps+=burst(pg,4,330); wait_cmd(pg); pg.wait_for_timeout(300); v=s5(pg); caps.append(shot(pg))
-    need('high_beams' in v['tom'] and 'ALL EYES' in v['chips'][1],f"High Beams should be on Tom with its chip: {v['tom']} {v['chips'][1]}")
+    need('high_beams' in v['tom'] and 'High Beams' in v['chips'][1],f"High Beams should be on Tom with its chip: {v['tom']} {v['chips'][1]}")
     need(v['hp']<h0,'the Porsche should hurt the boss')
     # Rose: Don't Tell Mom
     if turn_of(pg,'rose',S):
@@ -719,8 +719,8 @@ S5B_HOOK="""()=>{ window.__b5=[]; if(!window.__b5w) { window.__b5w=1; const os=b
 def s5b(pg): return pg.evaluate("""()=>{ const F=B3.F,f=F.foes[0],I=f.intent,P={}; for(const p of F.party) P[p.id]=p;
   return {intent:I&&{act:I.act,aim:I.aim,kind:I.kind,name:I.name},lock:f.aimLock&&f.aimLock.key,viewAim:B3.view.aim[f.key]||null,acts:(window.__b5||[]).slice(),foe:Object.keys(f.st),pips:f.pips,
     tom:Object.keys(P.tom.st),grace:Object.keys(P.grace.st),haz:B3.view.haz.map(h=>h.id),hazText:F.hazards.map(h=>h.id),
-    chips:[...document.querySelectorAll('#b3-party .bx-pc')].map(e=>[...e.querySelectorAll('.st')].map(x=>x.textContent)),
-    cards:[...document.querySelectorAll('#b3-party .bx-pc')].map(e=>!!e.querySelector('.nx')),log:B3.log.slice(-60).join(' | ')}; }""")
+    chips:[...document.querySelectorAll('#b3-cards .pc')].map(e=>[...e.querySelectorAll('.st')].map(x=>x.textContent)),
+    cards:[...document.querySelectorAll('#b3-cards .pc')].map(e=>!!e.querySelector('.nx')),log:B3.log.slice(-60).join(' | ')}; }""")
 def stage5b(pg,lab,landscape=False):
     S='stage 5b'+(' landscape' if landscape else '')+': '; caps=[]; idx=lab.index('new6')
     rot=landscape and pg.evaluate("()=>layout.rotated")
@@ -742,7 +742,7 @@ def stage5b(pg,lab,landscape=False):
     need(v['intent'] and v['intent']['aim'] and v['intent']['kind']=='strike' and v['lock']==v['intent']['aim'],f"Cartridge Blow should show and hold the boss's next aim: {v['intent']} {v['lock']}")
     ai=['p0','p1','p2','p3'].index(v['intent']['aim']) if v['intent'] and v['intent']['aim'] else -1
     need(v['viewAim']==(v['intent'] or {}).get('aim') and ai>=0 and v['cards'][ai] and sum(v['cards'])==1,f"exactly the aimed family member's card should say NEXT TARGET: {v['cards']} {v['viewAim']}")
-    need(ai>=0 and 'NEXT TARGET' in v['chips'][ai],f"the chip text: {v['chips']}")
+    need(ai>=0 and 'Next target' in v['chips'][ai],f"the chip text: {v['chips']}")
     if not landscape: R(shot(pg)).save(os.path.join(OUT,'b3-s5b-aim-portrait.png'))
     shown=(v['intent'] or {}).get('aim'); n0=len(v['acts'])
     for _ in range(8):
@@ -817,7 +817,7 @@ def stage5c(pg,lab,landscape=False):
     sheet(caps,3 if landscape else 3,os.path.join(OUT,'b3-s5c'+('-land' if landscape else '')+'.png'),scale=.55)
 
 def s6(pg): return pg.evaluate("""()=>{ const F=B3.F; return {ui:B3.ui,actor:B3.actor&&B3.actor.id,ruckus:F.ruckus,view:B3.view.ruckus,turns:F.turnLog.length,
-    btn:(document.querySelector('#b3-rkm b')||{}).textContent||'',fill:(document.querySelector('#b3-rkm .track i')||{style:{}}).style.cssText||'',
+    btn:(((document.querySelector('#b3-combo .cmd b')||document.querySelector('#b3-combo .ct')||{}).textContent||'').match(/\\d+%/)||[''])[0],fill:(document.querySelector('#b3-combo .ch u,#b3-combo .trk u')||{style:{}}).style.cssText||'',
     rows:[...document.querySelectorAll('#b3-list .pnl .row.combo .nm')].map(e=>e.textContent.replace(/^\\d+/,'')),costs:[...document.querySelectorAll('#b3-list .pnl .row.combo .pc2')].map(e=>e.textContent),
     gold:[...document.querySelectorAll('#b3-list .pnl .row')].map(e=>e.classList.contains('combo')),msg:document.getElementById('b3-msg').textContent,
     pep:F.party.map(p=>p.pep),next:F.units.slice().sort(b3Before).map(u=>u.key).slice(0,5),log:B3.log.slice(-40).join(' | '),stored:localStorage.getItem('aot-b3-ruckus')}; }""")
@@ -967,7 +967,7 @@ def stage7(pg,lab,landscape=False):
         pg.keyboard.press('ArrowLeft'); pg.wait_for_timeout(200); need(s7(pg)['aim']==a0,'Left steps it back')
         other=pg.evaluate("()=>{ const o=b3Entry().opts.find(o=>o.key!==B3.aimK); return o&&o.units[0].key; }")
         if other: tap_foe(pg,other); pg.wait_for_timeout(250); need(s7(pg)['aim']==other,f'a tap on {other} aims the move at it')
-    pg.click('#b3-party .bx-pc[data-i="1"]'); pg.wait_for_timeout(250); need(s7(pg)['look']=='p1' or s7(pg)['aim']=='p1','a tap on a family card shows or aims at that member')
+    pg.click('#b3-cards .pc[data-i="1"]'); pg.wait_for_timeout(250); need(s7(pg)['look']=='p1' or s7(pg)['aim']=='p1','a tap on a family card shows or aims at that member')
     pg.keyboard.press('Escape'); pg.wait_for_timeout(150); need(s7(pg)['look'] is None,'Esc puts the shown member away')
     # 5. I opens the full list, I again closes it; the pad's Y does the same; B closes
     pg.keyboard.press('KeyI'); pg.wait_for_timeout(250); need(s7(pg)['sheet'] is not None,'I opens the list for whoever is up'); caps.append(R(shot(pg)))
@@ -1017,7 +1017,7 @@ def s9b(pg): return pg.evaluate("""()=>{ const F=B3.F,P={}; for(const p of F.par
   return {actor:B3.actor&&B3.actor.id,ui:B3.ui,sh:F.party.map(p=>(p.shields||[]).map(x=>({amt:Math.round(x.amt),clay:!!x.clay,glaze:x.glaze||0}))),
     haz:F.hazards.map(h=>h.id+':'+h.side+':'+h.uses),st:F.party.map(p=>Object.keys(p.st)),foe:Object.keys(f.st),hp:F.party.map(p=>p.hp),maxHp:F.party.map(p=>p.maxHp),
     ruckus:F.ruckus,mult:F.party.map(p=>p.st.e_bike?p.st.e_bike.mult||1:0),foeHp:F.foes.map(x=>x.hp),log:B3.log.slice(-80).join(' | '),
-    tags:[...document.querySelectorAll('#b3-party .bx-pc')].map(e=>e.innerText.replace(/\\n/g,' '))}; }""")
+    tags:[...document.querySelectorAll('#b3-cards .pc')].map(e=>e.innerText.replace(/\\n/g,' '))}; }""")
 def stage10(pg,lab,landscape=False):
     S='stage 10'+(' landscape' if landscape else '')+': '; caps=[]
     rot=landscape and pg.evaluate("()=>layout.rotated")
@@ -1131,7 +1131,7 @@ def stage21(pg,lab,landscape=False):
     need(f['vibe']=='freelancer' and f['lean'] is None and f['traits']==3 and f['basic']==f['want']==other,f'the fight should use Casual Mode and the picked Basic: {f}')
     need(f['groups']==['pocket'],f'every Skill of a Freelancer comes through a Pocket Vibe: {f}')
     caps.append(R(shot(pg)))
-    pg.click('#b3-party .bx-pc[data-i="1"]'); pg.wait_for_timeout(300); pg.keyboard.press('KeyI'); pg.wait_for_timeout(300)
+    pg.click('#b3-cards .pc[data-i="1"]'); pg.wait_for_timeout(300); pg.keyboard.press('KeyI'); pg.wait_for_timeout(300)
     inf=pg.evaluate("()=>document.getElementById('b3-sheet').textContent")
     need('Freelancer' in inf and 'No Lean' in inf and 'Priority Boarding' in inf and "Gamer's Intuition" in inf.replace('\u2019',"'"),f'tapping Tom should name Freelancer and all three Traits: {inf[:260]}')
     caps.append(R(shot(pg)))

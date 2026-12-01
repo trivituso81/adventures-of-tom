@@ -49,7 +49,7 @@ CHECK="""()=>{
     return t.right>b.right+1||t.bottom>b.bottom+1||n.scrollWidth>n.clientWidth+1||n.scrollHeight>n.clientHeight+1?names[i]:null; });
   const trayText=tray?(tray.scrollHeight>tray.clientHeight+1||tray.scrollWidth>tray.clientWidth+1):false;
   const parts={};
-  for(const id of ['b3-bar','b3-tray','b3-side','b3-party']){ const e=document.getElementById(id); if(e&&vis(e)){ const r=e.getBoundingClientRect(); parts[id]=inside(r,bat,1.5); } }
+  for(const id of ['b3-bar','b3-tray','b3-side','b3-cards','b3-combo','b3-plate']){ const e=document.getElementById(id); if(e&&vis(e)){ const r=e.getBoundingClientRect(); parts[id]=inside(r,bat,1.5); } }
   const cv=document.getElementById('battle-canvas').getBoundingClientRect();
   return {sel,n:rowEls.length,names,nameCut,trayOver:trayText,trayScroll:tray?[tray.scrollHeight,tray.clientHeight]:null,parts,
     scene:[0,Math.round(layout.rotated?cv.height:cv.width),Math.round(layout.rotated?cv.width:cv.height)],   // a rotated stage reports its boxes turned: swap them back
@@ -72,16 +72,17 @@ LOOK="""(det)=>{
   for(const c of tray.querySelectorAll('.bx-chip')) { const t=c.textContent.trim();
     if(/^Pet Peeve( |$)|turn bar|next turn|^\\d+ of \\d+ Composure|^HP |Winding up|^Marked$|^Pocket/i.test(t)) bad.push('a tray chip repeats a fact shown elsewhere: '+t); }
   if(/next turn: /i.test(tt)) bad.push('the tray repeats the next turn in words');
-  const up=document.querySelector('#b3-party .bx-pc.up'); if(up&&up.querySelector('.pp')) bad.push('the up member\u2019s card repeats the Pep of the deck header');
   // the scene: record what is written on the canvas for a few frames
   const W=window.__bxDrawn||[]; window.__bxDrawn=null;
   for(const w of W) { if(/^(MARKED|NEXT TARGET)$/.test(w)) bad.push('the scene writes '+w+' over a family member (their card says it)');
     if(!det&&B3.F.foes.some(f=>b3ViewIcons(f.key).some(id=>B3_STATUS[id].short===w&&id!=='flustered'))) bad.push('DETAILS off: the scene writes the status '+w); }
-  // battleux3: every live monster with a Pet Peeve shows one badge per Pet Peeve under it (the words are the flavors' names), badges are drawn
-  // whatever DETAILS says, and the tray never says the target's Pet Peeves again.
-  const B=window.__bxBadges||{};
-  for(const f of B3.F.foes) if(f.hp>0) { const want=b3Peeves(f).map(k=>B3_FLAVORS[k].name).join(','),got=(B[f.key]||[]).join(',');
-    if(want!==got) bad.push('the scene shows badges ['+got+'] for '+f.name+', its Pet Peeves are ['+want+']'); }
+  // battleux3, b3port3: the monster whose plate is shown (the info under the only monster, or the pinned or aimed plate) names every one of its Pet Peeves, whatever DETAILS says;
+  // a monster with a foot pill shows one little picture for each (two at most, one in the Back row); the tray never says the target's Pet Peeves again.
+  const pl=document.getElementById('b3-plate'),pf=pl&&pl.dataset.foe&&B3.F.foes.find(f=>f.key===pl.dataset.foe);
+  if(pf&&pf.hp>0&&pl.offsetWidth>0) { const want=b3Peeves(pf).map(k=>B3_FLAVORS[k].name).sort().join(','),got=[...pl.querySelectorAll('.mf .mw,.fl')].map(e=>e.textContent.trim()).sort().join(',');
+    if(want!==got) bad.push('the plate shows Pet Peeves ['+got+'] for '+pf.name+', they are ['+want+']'); }
+  for(const p of document.querySelectorAll('#b3-strips .fp')) { const f=B3.F.foes.find(x=>x.key===p.dataset.foe),n=Math.min(b3Peeves(f).length,f.row==='back'?1:2),g=p.querySelectorAll('.pvi').length;
+    if(f&&n!==g) bad.push('the pill of '+f.name+' shows '+g+' Pet Peeve pictures, wanted '+n); }
   if(tray.querySelector('.tgt .lab')&&!tray.querySelector('.tgt.look')) bad.push('the tray says Pet Peeves again');
   // Rose Mode (b3p): the rows carry pictures, with the recommended move starred (set by the test on turn 0 of the first fight)
   if(window.__bxRose) { const rows=[...document.querySelectorAll('#b3-list .pnl .row[data-i]')];
@@ -90,8 +91,7 @@ LOOK="""(det)=>{
     if(rows.some(r=>r.classList.contains('rec'))&&!rows.some(r=>r.classList.contains('rec')&&r.querySelector('.tag.rec'))) bad.push('Rose Mode: the recommended move has no tag'); }
   return bad;
 }"""
-SPY="""()=>{ if(!window.__bxBSpy){ window.__bxBSpy=window.b3PeeveBadges; window.b3PeeveBadges=function(f){ const r=window.__bxBSpy.apply(this,arguments); if(window.__bxBadges) window.__bxBadges[f.key]=r; return r; }; } window.__bxBadges={};
-  if(!window.__bxSpy){ window.__bxSpy=window.b3Text; window.b3Text=function(t){ if(window.__bxDrawn) window.__bxDrawn.push(String(t)); return window.__bxSpy.apply(this,arguments); }; } window.__bxDrawn=[]; }"""
+SPY="""()=>{ if(!window.__bxSpy){ window.__bxSpy=window.b3Text; window.b3Text=function(t){ if(window.__bxDrawn) window.__bxDrawn.push(String(t)); return window.__bxSpy.apply(this,arguments); }; } window.__bxDrawn=[]; }"""
 def look(pg,det,pt):
     pg.evaluate(SPY); pg.wait_for_timeout(120)
     for b in pg.evaluate(LOOK,det): fails.append(f'{pt}: {b}')

@@ -10,7 +10,7 @@
 // engine/battle.js calls b3Update and engine/battle-draw.js calls b3Draw while battle.v3 is set.
 //
 // Reactions (a ward's answer) play after the move that set them off, one at a time; what a turn's end writes comes last.
-// Composure: an Elite or a Boss wears its pips under its HP meter. A Break shows BREAK!, the monster slumps with stars over its
+// Composure: an Elite or a Boss has its pips on its plate (engine/b3-book.js b3RenderPlates). A Break shows BREAK!, the monster slumps with stars over its
 // head and its face on the turn bar tips over; a Marked family member wears a red arrow and a MARKED chip on their card.
 //
 // Two animation kinds per move: the default is built here from the move's shape (its spec's body.motion) with frames every character already has.
@@ -227,7 +227,7 @@ function b3Show(b) {
   else if(b.t==='rowTrade') {
     // Gate Change: two family members swap rows. Their spots follow `u.row` on the next frame (b3PartyHome); the cards say Back or not.
     b3Sfx('thud'); b3Pop(b.a,b.rowA==='back'?'TO THE BACK':'TO THE FRONT','#ffd27a',{sc:2}); b3Pop(b.b,b.rowB==='back'?'TO THE BACK':'TO THE FRONT','#ffd27a',{sc:2});
-    b3Say(b3Name(b.a)+' and '+b3Name(b.b)+' trade rows.'); if(typeof b3RenderParty==='function') b3RenderParty();
+    b3Say(b3Name(b.a)+' and '+b3Name(b.b)+' trade rows.'); b3RenderCards();
   }
   else if(b.t==='hazardOn') { V.haz=V.haz.filter(h=>!(h.id===b.id&&h.side===b.side)); V.haz.push({id:b.id,side:b.side,uses:b.uses}); b3Word(B3_HAZARDS[b.id].name.toUpperCase(),B3_HAZARDS[b.id].color); }
   else if(b.t==='hazardTrip') { const h=V.haz.find(x=>x.id===b.id),H=B3_HAZARDS[b.id]; if(h) h.uses=b.left; b3Pop(b.tgt,H.pop||'SLIPPED!',H.color); b3Sfx('thud'); if(b.tgt[0]==='f') b3cFoeClip(b.tgt,'slip'); b3Say(b3Name(b.tgt)+' '+(H.verb||'slips on')+' the '+H.name.toLowerCase()+'.'); }
@@ -250,7 +250,7 @@ function b3Show(b) {
   else if(b.t==='grant') { b3Pop(b.tgt,'FREE SKILL!','#ffe27a'); b3Sfx('combo'); b3Say(b3Name(b.tgt)+' gets a free Skill from '+b3Name(b.src)+'. It does not use up '+b3Name(b.tgt)+'’s turn.'); }
   else if(b.t==='grantEnd') { V.bar=b.bar; b3RenderBar(); }
   // The Family Ruckus (stage 6): the gauge moves (the RUCKUS button is its bar), a Mix is named, and a spend is announced.
-  else if(b.t==='ruckus') { V.ruckus=b.v; if(b.n>0&&b.src) b3Pop(b.src,'RUCKUS +'+b.n+'%','#ffd36b'); b3RenderHead(); }
+  else if(b.t==='ruckus') { V.ruckus=b.v; if(b.n>0&&b.src) b3Pop(b.src,'RUCKUS +'+b.n+'%','#ffd36b'); b3RenderCombo(); }
   else if(b.t==='mix') { b3Pop(b.tgt,'MIX!','#ffe27a',{sc:2}); b3Sfx('combo'); b3Say('A Mix: '+b3Name(b.src)+' hit '+b3Name(b.tgt)+' with a different flavor than their teammate.'); }
   // A Full Family Ruckus with a live Tombo skin (engine/b3-skins.js) shows the skin's name and plays the pair's recorded lines; the result is the rule's.
   else if(b.t==='ruckusSpend') { const sk=b.kind==='full'?b3SkinForUnits(B3.F,b.src,b.partner):null,nm=sk?sk.name:b.name;
@@ -280,7 +280,7 @@ function b3Show(b) {
     else { B3P.body[b.tgt]={kind:'ko',t0:now,dur:1e9}; b3Sfx('thud'); b3Say(b3Name(b.tgt)+' is knocked out.'); }
   }
   else if(b.t==='endTurn') { V.bar=b.bar; b3RenderBar(); }
-  b3RenderParty();
+  b3RenderCards();
 }
 
 // ---------- Playing a list of beats ----------
@@ -350,7 +350,7 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Famil
   // Every time below is written at the old quick pace and stretched by B3_TEMPO (K): at(), the body's keys and poses, things in flight.
   const K=B3_TEMPO,at=(s,fn)=>b3After(s*K,fn);
   const reveal=()=>{ const h=hits[shown++]; if(h) for(const b of h.beats) b3Show(b); };
-  const wrap=()=>{ if(mid) { b3After(.25,done); return; } for(const b of tail) b3Show(b); b3ViewSync(); b3RenderParty(); b3After(.6,done); };
+  const wrap=()=>{ if(mid) { b3After(.25,done); return; } for(const b of tail) b3Show(b); b3ViewSync(); b3RenderCards(); b3After(.6,done); };
   const react=i=>{ const R=reacts[i]; if(!R) { wrap(); return; }
     b3Show(R.beats[0]); b3After(.34*K,()=>{ for(const b of R.beats.slice(1)) b3Show(b); b3After(.5*K,()=>react(i+1)); }); };
   const finishNow=()=>{ while(shown<hits.length) reveal(); for(const b of post) b3Show(b); if(reacts.length) b3After(.3*K,()=>react(0)); else wrap(); };
@@ -483,23 +483,6 @@ function b3Draw() {
     gfx.globalAlpha=q>.8?(1-q)/.2:1; b3Text(w.text,288,34+i*26,w.color,sc); gfx.globalAlpha=1; });
   gfx=ctx;
 }
-// battleux3: a monster's Pet Peeves as flavor badges under its HP bar and pips, in the menu's look (colors read from the shared variables of m2.css).
-// Always shown (not a detail): the picture-and-word is the one place the scene says what a monster dislikes. Returns the words drawn (the layout test reads them).
-let b3BadgeSt=null;
-function b3BadgeStyle() { if(!b3BadgeSt) { const cs=getComputedStyle($('b3-app')||document.body),g=(k,d)=>(cs.getPropertyValue(k)||'').trim()||d; b3BadgeSt={ink:g('--ink','#2B1A33'),cream:g('--cream','#FFF1D6'),font:g('--disp',"system-ui,sans-serif")}; } return b3BadgeSt; }
-function b3PeeveBadges(f,cx,y) {
-  const pv=b3Peeves(f); if(!pv.length) return [];
-  const St=b3BadgeStyle(),h=12,gap=3,words=pv.map(k=>B3_FLAVORS[k].name);
-  gfx.save(); gfx.font='700 9px '+St.font; gfx.textAlign='left'; gfx.textBaseline='middle';
-  const ws=words.map(w=>Math.ceil(gfx.measureText(w).width)+h+3),tot=ws.reduce((a,b)=>a+b,0)+gap*(pv.length-1);
-  let x=Math.round(Math.max(2,Math.min(cx-tot/2,576-2-tot)));
-  pv.forEach((k,i)=>{ const w=ws[i],r=h/2;
-    gfx.beginPath(); gfx.moveTo(x+r,y); gfx.lineTo(x+w-r,y); gfx.arc(x+w-r,y+r,r,-Math.PI/2,Math.PI/2); gfx.lineTo(x+r,y+h); gfx.arc(x+r,y+r,r,Math.PI/2,Math.PI*1.5); gfx.closePath();
-    gfx.fillStyle=St.cream; gfx.globalAlpha=.94; gfx.fill(); gfx.globalAlpha=1;
-    gfx.beginPath(); gfx.arc(x+r,y+r,r-1.5,0,Math.PI*2); gfx.fillStyle=B3_FLAVORS[k].color; gfx.fill(); gfx.lineWidth=1; gfx.strokeStyle=St.ink; gfx.stroke();
-    gfx.fillStyle=St.ink; gfx.fillText(words[i],x+h+1,y+r+.5); x+=w+gap; });
-  gfx.restore(); return words;
-}
 function b3DrawFoe(f,t,picked) {
   const L=B3P.foe[f.key],A=B3P.fa[f.key],vu=B3.view.u[f.key],def=L.def,R0=def.sprite,FR=def.frames,sc=L.sc;
   const dying=A.die!=null,dc=dying?b3cGet(f.id,'die',9000):null;   // a defeated clip plays out, then the monster fades (engine/b3-clips.js)
@@ -525,22 +508,11 @@ function b3DrawFoe(f,t,picked) {
   else if(breath&&!A.lunge&&!shake&&!holding&&!fl&&!CFr) { gfx.save(); gfx.translate(L.px,L.py); gfx.scale(1,1+breath); gfx.translate(-L.px,-L.py); drawSprite(R,def.pal,x,y,sc,{flash,alpha}); gfx.restore(); }
   else drawSprite(R,def.pal,x,y,sc,{flash,alpha});
   if(dying) return;
-  // HP meter and letter under the feet; the wind-up and (DETAILS on) statuses over the head.
-  const np=vu.maxPips||0,bw=Math.max(40,Math.min(64,sw*.7)),bx=Math.round(L.px-bw/2),byy=Math.min(L.py+9,324-12-(np?9:0)-(b3Peeves(f).length?13:0)),r=vu.hp/vu.maxHp;
-  btMeter(bx,byy,bw,7,r,r<=.25?BT_METER.crit:r<=.5?BT_METER.low:BT_METER.hp);
-  if(f.letter) btMeterTag(bx-10,byy+5,f.letter);
-  // Composure pips under the HP meter: gold while it holds, empty as they are knocked off, all red-rimmed while it is Flustered.
-  if(np) { const pw=Math.max(5,Math.min(10,Math.floor((bw-(np-1)*2)/np))),x0=Math.round(L.px-(np*pw+(np-1)*2)/2),py=byy+10,pop=A.pipAt!=null&&t-A.pipAt<.35;
-    for(let i=0;i<np;i++) { const on=i<vu.pips,px=x0+i*(pw+2);
-      rect(px-1,py-1,pw+2,7,fl?'#a8443c':'#0b0d12'); rect(px,py,pw,5,on?(pop?'#ffffff':'#ffd27a'):'#3a3340'); if(on) rect(px,py,pw,1,'#fff1cb'); } }
-  b3PeeveBadges(f,L.px,byy+(np?19:10));   // (the HP meter is lifted by 13 when a badge row must fit under the pips)
+  // The HP meter, Composure pips, Pet Peeves, wind-up and statuses are the plates' (b3port3: engine/b3-book.js b3RenderPlates), not drawn on the field.
   const top=L.py-R0.length*sc+bob;
   // Stars circle a Flustered monster's head.
   if(fl) for(let k=0;k<3;k++) { const a=t*3.4+k*2.094,xx=L.px+Math.cos(a)*sw*.3,yy=top+2+Math.sin(a)*4; rect(Math.round(xx)-2,Math.round(yy)-2,5,5,'#141a22'); rect(Math.round(xx)-1,Math.round(yy)-1,3,3,k%2?'#fff1cb':'#ffe27a'); }
-  let sy=top-14;
-  if(B3.view.charge[f.key]) { const yy=sy-Math.round(Math.abs(Math.sin(t*6))*3); b3Text('!! '+B3.view.charge[f.key],L.px,yy,'#ff8f80',2); sy-=14; }
-  // Its statuses are a detail (b3look: shown while DETAILS is on); Flustered is left off, the stars and the turn bar's badge show it.
-  if(b3Details()) for(const id of b3ViewIcons(f.key).filter(x=>x!=='flustered')) { const S=B3_STATUS[id]; b3Text(S.short,L.px,sy,S.color,2); sy-=13; }
+  const sy=top-14;
   if(picked) b3Arrow(L.px,sy-2-Math.round(Math.abs(Math.sin(t*6))*5),b3AimColor());
 }
 // ---------- The dodge slide (wanch2a: the painted body states are gone; Tom, Grace, Rose and Deedee are videos only, B3_VIDEO_ONLY) ----------

@@ -157,43 +157,6 @@ function bxKind(x) {
   return S.flavor.map(f=>B3_FLAVORS[f].name).join(' and ')+' '+k;
 }
 
-// ---------- The deck header, drawn: the Pep of whoever is up (what the highlighted move would spend or give) and the Combos gauge ----------
-// The list of moves itself is drawn by b3RenderList (engine/b3-book.js). This header stays until card c-b3port3 puts the Pep on the party cards and the Combos on the Combo bar.
-function b3RenderHead() {
-  const head=$('b3-dh'); if(!head||!B3.F) return;
-  const u=B3.actor||B3.F.party.find(p=>p.key===B3.turnOf)||B3.F.party[0],cmd=B3.active&&battle.state==='command'&&B3.ui==='deck',e=cmd?b3Entry():null,W=B3_FORECAST;
-  const v=B3.view.u[u.key],pep=v?v.pep:u.pep,det=b3Details();
-  let spend=0,gain=0; if(e&&e.can.ok) { if(e.S&&e.S.slot==='basic') gain=B3_RULES.pep.basic; else if(e.S) spend=e.cost; }
-  let pips=''; for(let i=0;i<B3_RULES.pep.max;i++) pips+='<i class="'+(i<pep-spend?'on':i<pep?'spend':i<pep+gain?'gain':'')+'"></i>';
-  const rk=Math.round(B3.view.ruckus||0);
-  head.innerHTML='<div class="bx-meter" id="b3-pepm"><span class="lab">'+W.pepWord+'</span><span class="pips">'+pips+'</span><b>'+(spend?pep+' → '+(pep-spend):gain?pep+' → '+Math.min(B3_RULES.pep.max,pep+gain):pep)+'</b></div>'+
-    '<div class="bx-meter rk" id="b3-rkm"><span class="lab">'+W.combos+'</span><span class="track"><i style="width:'+Math.min(100,rk)+'%"></i></span><b>'+rk+'%</b></div>'+bxSwitch(det);
-  head.classList.toggle('busy',!cmd);
-  $('b3-app').classList.toggle('keys',!!B3.keys); $('b3-app').classList.toggle('det',det);
-}
-// The DETAILS switch, the menu's switch (.m2-tog's look): one in the turn bar on wide screens, one in the deck header when held upright.
-const bxSwitch=on=>'<button type="button" class="bx-sw'+(on?' on':'')+'" data-tool="details" role="switch" aria-checked="'+on+'" aria-pressed="'+on+'"><span>'+B3_FORECAST.details+'</span><i></i></button>';
-// ---------- Party cards: face, name, HP bar and HP; MARKED or NEXT TARGET. Details: Pep (not for whoever is up: the deck header has it),
-// status chips (3 at most), BACK, the Portable Counter, the shield and the "/max" of HP ----------
-function b3RenderParty() {
-  const box=$('b3-party'); if(!box||!B3.F||!B3.view) return;
-  const aimed=b3AimUnits(),W=B3_FORECAST;
-  box.innerHTML=B3.F.party.map((u,i)=>{
-    const v=B3.view.u[u.key],r=Math.max(0,v.hp)/v.maxHp,ko=v.ko,up=u===B3.actor&&battle.state==='command'&&B3.ui==='deck';
-    const cls='bx-pc'+(up?' up':'')+(ko?' ko':'')+(aimed.includes(u.key)?' aim':'')+(B3.look===u.key?' look':'');
-    const pips=up?'':'<span class="pp dx" aria-label="Pep '+v.pep+' of 10">'+Array.from({length:B3_RULES.pep.max},(_,k)=>'<i'+(k<v.pep?' class="on"':'')+'></i>').join('')+'<b>'+v.pep+'</b></span>';
-    // A Mark is not a status, but the card says it first, always: it is a threat to act on. It takes the third icon's place so a card never shows more than 3.
-    const mk=b3ViewMarked(u.key)&&!ko,nx=!mk&&b3ViewAimed(u.key)&&!ko;
-    const st=(mk?'<i class="st mk" title="A monster’s wound-up attack is aimed here">'+W.marked+'</i>':nx?'<i class="st nx" title="A monster’s next attack is aimed here (Cartridge Blow)">'+W.nextTarget+'</i>':'')+
-      b3ViewIcons(u.key).slice(0,mk||nx?2:3).map(id=>'<i class="st dx" title="'+btEsc(B3_STATUS[id].name)+'">'+B3_STATUS[id].short+'</i>').join('');
-    const ctr=v.ctr?'<b class="ctr dx" title="'+btEsc(Object.values(u.counterInfo)[0].name)+' '+v.ctr+'">'+v.ctr+'</b>':'';
-    return '<button type="button" class="'+cls+'" data-i="'+i+'" data-key="'+u.key+'"><span class="pt">'+bxFace(u)+ctr+'</span>'+
-      '<span class="l1"><b class="nm">'+btEsc(u.name)+'</b>'+(u.row==='back'?'<i class="rt dx" title="'+W.backRow+'">'+W.back+'</i>':'')+st+
-      '<i class="hpn">'+(ko?W.ko0:Math.max(0,v.hp)+'<span class="dx">/'+v.maxHp+'</span>')+(v.sh&&!ko?'<em class="dx" title="Shield '+v.sh+'">+'+v.sh+'</em>':'')+'</i></span>'+
-      '<span class="l2"><span class="bx-hp'+(r<=.25?' low':'')+'"><i style="width:'+Math.round(r*100)+'%"></i></span>'+pips+'</span></button>';
-  }).join('');
-}
-
 // ---------- The tray: what the highlighted move does (left), who it is aimed at and what it does there (right) ----------
 // The move's name, price, flavor and kind are on its row, the target's HP, Composure, statuses and wind-up on the scene, a member's on their card,
 // the turn order on the bar: none of them is said again here (claude/b3look-plan.md, inventory).
@@ -222,7 +185,7 @@ function b3RenderTray() {
   const e=b3Entry();
   if(battle.state!=='command'||B3.ui!=='deck'||!u||!e) { T.className='log'; T.innerHTML='<div class="logline">'+btEsc(B3.say||'')+'</div>'; return; }
   const open=T.classList.contains('open')&&T.dataset.m===B3.sel+'|'+B3.aimK;
-  T.className=open?'open':''; T.dataset.m=B3.sel+'|'+B3.aimK;
+  T.className=(open?'open':'')+(B3.note?' note':''); T.dataset.m=B3.sel+'|'+B3.aimK;
   const S=e.S,pv=B3.pvNow,P=pv&&pv.P,o=b3AimOpt();
   const size=!S||!S.power?'':S.hits>1?bxW(B3_SIZE.hits,{n:S.hits}):B3_SIZE[S.power];
   const desc=e.ruckus?bxW(B3_RUCKUS[e.ruckus].desc,{a:btEsc(u.name),p:btEsc(e.P.partner.name)}):(S.desc||'');
@@ -383,7 +346,10 @@ const b3UnitAt=(cx,cy)=>{ const q=btCanvasPt(cx,cy); if(!q||!q.inside) return nu
     const sh=e.target.closest('[data-sheet]'); if(sh) { b3OpenSheet(sh.dataset.sheet); return; }
     if(e.target.closest('#b3-sheet')) return;
     const mv=e.target.closest('#b3-list [data-i]'); if(mv) { b3Pick(Number(mv.dataset.i)); return; }
-    const pc=e.target.closest('.bx-pc[data-i]'); if(pc) { b3TapUnit(B3.F.party[Number(pc.dataset.i)]); return; }
+    const pc=e.target.closest('#b3-cards .pc[data-i]'); if(pc) { b3TapUnit(B3.F.party[Number(pc.dataset.i)]); return; }
+    const ck=e.target.closest('#b3-combo [data-i]'); if(ck) { b3Pick(Number(ck.dataset.i)); return; }
+    const fp=e.target.closest('#b3-strips [data-foe]'); if(fp) { const t=b3Unit(B3.F,fp.dataset.foe); if(t) b3TapUnit(t); return; }
+    const bp=e.target.closest('#b3-plate[data-foe]'); if(bp) { if(B3.look) b3OpenSheet(B3.look); return; }
     if(e.target.closest('#b3-tray')) { const T=$('b3-tray'); T.classList.toggle('open'); return; }
   });
   // A tap on the picture: a monster or a family member.

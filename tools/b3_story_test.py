@@ -106,7 +106,7 @@ with sync_playwright() as pw:
     check('HP carries in as each member\'s own share (Rose half, Tom full)',abs(st['rose']-.5)<.03 and st['tom']>.97,st)
     body=ev(pg,"()=>document.getElementById('battle').innerText")
     check('no WARMTH command, no Warmth bar, no HEART meter on the screen',not any(w in body.upper() for w in('WARMTH','HEART')),body[:200])
-    check('the deck has the Basic first and the Pep and RUCKUS meters',ev(pg,"()=>B3.deck[0].grp==='basic'&&!!document.getElementById('b3-pepm')&&!!document.getElementById('b3-rkm')"))
+    check('the deck has the Basic first and the Pep dots on the acting card and the Combo bar',ev(pg,"()=>B3.deck[0].grp==='basic'&&!!document.querySelector('#b3-cards .pc.now .pp2')&&!!document.getElementById('b3-combo')"))
     # play a few turns by hand and read the tips
     tips=[]
     def hand_turns(n):
