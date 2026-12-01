@@ -29177,8 +29177,21 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/characters/banner-leave-justin-v1.png",
+     "date": "2026-12-01",
+     "from": "v1",
+     "at": 1796165709580,
+     "srv": "banner-leave-justin@20261201T003312",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "banner-leave-justin",
    "tab": "Characters",
