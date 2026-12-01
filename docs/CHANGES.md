@@ -1,3 +1,9 @@
+## 2026-12-01 (7): Art Library bake, stage-rose-chocosplat (`artbake1719`, made by the art-bake Action)
+
+- Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
+- stage-rose-chocosplat: stage object `rose/chocosplat` baked from art/raw/props/stage-rose-chocosplat-v1.png. rose/chocosplat prop pictures 1 box px 373 384 sheet (375, 386) in memory mb 0.58 kb 37
+- Not seen on the phone yet. If something is stale, press RELOAD on the title screen first.
+
 ## board-b3port4split (2026-12-01): card c-b3port4 split into three parts after the third try pushed nothing
 
 Board only, no game file changed. Stage 4 of the battle screen port (callouts, caption, Details, end panel, pick-your-four, tray purge, new parity rows) is more than one Sonnet 5.5 medium session. c-b3port4 is now part a (hit layer); new cards c-b3port4b (caption and Details) and c-b3port4c (end panel, tray purge) follow it; c-b3port5 waits on 4c.
