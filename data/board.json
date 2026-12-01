@@ -10190,7 +10190,7 @@
    "title": "Look at everyone's new size in battle",
    "theme": "Characters",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "play",
    "fyi": true,
    "jump": {
@@ -10200,7 +10200,7 @@
    "next": "Open the game, press RELOAD on the title screen, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. Everyone now stands at their real height next to Tom: Justin a little taller, Grace about his chest, Rose and Nara about his belt. If anyone's face now reads too small, tap Something is wrong and say who.",
    "blocks": [],
    "created": "2026-11-29",
-   "changed": "2026-11-29",
+   "changed": "2026-12-01",
    "history": [
     {
      "d": "2026-11-29",
@@ -10209,8 +10209,14 @@
     {
      "d": "2026-11-29",
      "t": "kidsize2 resized the rest of the family; this card now covers everyone."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom: all good.",
+     "at": "2026-12-01T16:47:29.345Z"
     }
-   ]
+   ],
+   "done": "2026-12-01"
   },
   {
    "id": "c-kidsize2",
