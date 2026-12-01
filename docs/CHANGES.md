@@ -1,3 +1,12 @@
+## tomguardloop1 (2026-11-30): Tom's guard keeps his arms up for the whole hold; they come down only when the guard ends
+
+Tom (17:17): "he's starting to put his hands down at the end of the animation. he should only put his hands down once the animation ends."
+
+- Cause (fact): the guard video's marks were found automatically (`guard_marks` in `tools/guidegen/recipe.py`). Its "hold" started at picture 16, while the arms were still rising (they are fully crossed from picture 21), and ran to picture 52, where the lowering has begun. The game plays the hold forward and back, so every pass dipped into half-raised arms.
+- Fix: `data/clips/tom-guard.js` re-cut from the same video `art/raw/clips/wan-tom-guard-v2.mp4` with the hold set by hand: video frame 44 (picture 22) to 104 (picture 52 starts the lowering). Same 65 pictures, same atlas; only `rise` 16 to 22 and `lower` 53 to 52 changed. The Move Workbench trim (pictures 7 to 64) is unchanged.
+- Check: the old marks re-cut byte for byte before the change. Simulating `b3cGuardMs` over 20 s of guarding shows only pictures 21 to 51 after the rise (all within the held pose's own wobble). `clip_test`, `video_only_test`, smoke (its only other failure, `tools/movebench/watchfit_test.py` missing from `tools/night/tests.json`, came with guideuse-46551814933 and is not this build).
+- Not changed: TNB's, Grace's, Rose's and Deedee's guards, and the automatic detector.
+
 ## guideuse-46551814933 (2026-12-01): NeeDoh Stretch Pass (grace) now plays a video chosen in the Battle Guide
 
 Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.
