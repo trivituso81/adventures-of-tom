@@ -11671,9 +11671,9 @@
    "next": "Tom picked Set B, funnier version. Every exact word and step is in claude/pizzavibe-build.md: carry it out (names, descriptions, status name, four video prompts, Battle Guide rows, the card for Tom's four videos). No video run.",
    "blocks": [],
    "created": "2026-11-30",
-   "changed": "2026-11-30",
+   "changed": "2026-12-01",
    "prompt": {
-    "what": "Carries out the written build file: renames TNB's Scream King Vibe to Crust Issues, puts in the Set B names and descriptions, saves the four video prompts, and adds your card to make the four videos. Makes no videos. No effect or number changes.",
+    "what": "Carries out the written build file: renames TNB's Scream King Vibe to Slice King, puts in the Set B names and descriptions, saves the four video prompts, and adds your card to make the four videos. Makes no videos. No effect or number changes.",
     "before": [
      "Nothing to do first."
     ],
@@ -11697,6 +11697,10 @@
     {
      "d": "2026-11-30",
      "t": "Tom (20:24): \"let's plan the instructions that a lesser model can then execute\". claude/pizzavibe-build.md written with every name, description and video prompt in full (the four motions pass draft.check_motion). Card resized from Opus 5.5 medium to Sonnet 5.5 medium, row B (build board-pizzabuildplan)."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom (08:25): \"Crust issues doesn't match the nomenclature of vibe names\". Every Vibe name is a title for the person (Scream King, Star Baker, Home Cook, Candy Crusher). The Vibe name is now Slice King in claude/pizzavibe-build.md and claude/pizza-vibe-proposals.md (build board-pizzaname). Nothing else changed."
     }
    ]
   },

@@ -1,6 +1,6 @@
-# Build instructions: TNB's pizza Vibe, Crust Issues (card c-pizzavibe, build tag pizzavibe)
+# Build instructions: TNB's pizza Vibe, Slice King (card c-pizzavibe, build tag pizzavibe)
 
-Written 2026-11-30 by the planning session (Fable) so that a smaller model can carry it out. Tom (11-30 20:24): "let's plan the instructions that a lesser model can then execute". Every word the player or a video generator reads is written out below. Copy it exactly. Do not reword, improve or add to it. If a step cannot be done as written, stop and say which step and why (see Stop rules).
+Vibe name changed 2026-12-01 from the first pick to Slice King (Tom 08:25: the first name "doesn't match the nomenclature of vibe names"; every other Vibe is a title for the person, such as Scream King, Star Baker, Home Cook, Candy Crusher). Written 2026-11-30 by the planning session (Fable) so that a smaller model can carry it out. Tom (11-30 20:24): "let's plan the instructions that a lesser model can then execute". Every word the player or a video generator reads is written out below. Copy it exactly. Do not reword, improve or add to it. If a step cannot be done as written, stop and say which step and why (see Stop rules).
 
 Tom's pick: Set B, funnier version, in claude/pizza-vibe-proposals.md. This file is the build order; that file is the background.
 
@@ -23,7 +23,7 @@ Write apostrophes the way the file already does (`\u2019`). Change only the fiel
 
 | Row | Field | New value |
 |---|---|---|
-| `B3_VIBES.tnb_scream` | `name` | Crust Issues |
+| `B3_VIBES.tnb_scream` | `name` | Slice King |
 | `B3_VIBES.tnb_scream` | `subtitles` | Has a Coupon, Has a Guy, Has a Reservation |
 | `B3_TRAITS.dont_look_behind_you` | `name` | The Usual (no quote marks around it) |
 | `B3_TRAITS.dont_look_behind_you` | `desc` | unchanged |
@@ -44,7 +44,7 @@ Write apostrophes the way the file already does (`\u2019`). Change only the fiel
 | `B3_QUIRKS.sequel_hook` | `name` | Tenth One's Free |
 | `B3_QUIRKS.sequel_hook` | `desc` | unchanged |
 
-Comments in that block: the section line becomes `Crust Issues (third Vibe, stage 19; sig 0). Pizza Vibe since build pizzavibe; the ids keep their older names.` Reword the other comments in the block so they use the new names (The Usual, Compliments of the Chef, Tenth One's Free). Keep what each comment explains.
+Comments in that block: the section line becomes `Slice King (third Vibe, stage 19; sig 0). Pizza Vibe since build pizzavibe; the ids keep their older names.` Reword the other comments in the block so they use the new names (The Usual, Compliments of the Chef, Tenth One's Free). Keep what each comment explains.
 
 ### 2.2 `data/b3-status.js`, row `spooked`
 
@@ -54,11 +54,11 @@ Comments in that block: the section line becomes `Crust Issues (third Vibe, stag
 
 | File | What to change |
 |---|---|
-| `engine/b3-core.js` | The four comments near `b3TgtWeak` and `b3ModWhen`: Scream King's Trait to Crust Issues' Trait; Forty-Seven Rewatches to Eats While Walking; Don't Look Behind You to The Usual; (Spooked) to (Greased). |
-| `engine/b3-hooks.js` | The `tgtWeak` comment: Scream King to Crust Issues. |
-| `tools/b3-sim.js` | The stage 19 comment that lists the ten third Vibes: Scream King to Crust Issues. |
-| `tools/b3-check-s19.js` | Comments and the text inside `ok(..., '...')` messages for TNB's group: use the new names (Crust Issues, The Usual, You Gotta Fold It, Greased, Eats While Walking, Compliments of the Chef). Every id and every check stays. |
-| `docs/BATTLE3.md` | The row `TNB | Scream King` becomes `TNB | Crust Issues`. |
+| `engine/b3-core.js` | The four comments near `b3TgtWeak` and `b3ModWhen`: Scream King's Trait to Slice King's Trait; Forty-Seven Rewatches to Eats While Walking; Don't Look Behind You to The Usual; (Spooked) to (Greased). |
+| `engine/b3-hooks.js` | The `tgtWeak` comment: Scream King to Slice King. |
+| `tools/b3-sim.js` | The stage 19 comment that lists the ten third Vibes: Scream King to Slice King. |
+| `tools/b3-check-s19.js` | Comments and the text inside `ok(..., '...')` messages for TNB's group: use the new names (Slice King, The Usual, You Gotta Fold It, Greased, Eats While Walking, Compliments of the Chef). Every id and every check stays. |
+| `docs/BATTLE3.md` | The row `TNB | Scream King` becomes `TNB | Slice King`. |
 | `docs/BATTLE_GUIDE.md` | The four `tnb-sk-*` rows carry the old names. First search the repo for the tool that writes that table (search for `held-prop queue`). If a tool writes it, run the tool. If none does, change only the four names by hand. |
 
 Then search `data/*.js data/*.json data/moves engine tools docs *.html` for: `Scream King`, `Flashlight Under Chin`, `Popcorn Jump-Scare`, `Go In The Basement`, `Mask Reveal`, `Look Behind You`, `Forty-Seven Rewatches`, `Sequel Hook`, `Spooked`. What may remain: the files listed in section 0, `docs/CHANGES.md` history, and `data/guide-anims.json` and `data/guide-manifest.json` until step 5 rebuilds them. Anything else: change it to the new name.
@@ -135,12 +135,12 @@ Then run the crosswalk the way its header says, so `data/guide-manifest.json` is
 ## 5. Board, canon and change log
 
 1. `claude/canon-addendum.md` in the repo AND the Project doc of the same path (the same text in both), one new line at the end of its list:
-   `- 2026-11-30 (Tom, 16:14 to 16:55, card c-pizzavibe): TNB's third Vibe is Crust Issues (was Scream King). Set B "Pizza Tour": each move is a pizza he really eats, cheap to fancy. Moves: Still Counts as Dinner (Domino's), You Gotta Fold It (New York slice), Chicago Cheese Pull (deep dish), Compliments of the Chef (Pizzana); Trait The Usual; Quirks Eats While Walking, Tenth One's Free; ranks Has a Coupon, Has a Guy, Has a Reservation; the status Spooked is now Greased. Effects and numbers unchanged. Each move must be about the pizza itself, not a side prop. Horror stays in his Battle 2 moves and the story.`
+   `- 2026-11-30 (Tom, 16:14 to 16:55, card c-pizzavibe): TNB's third Vibe is Slice King (was Scream King). Set B "Pizza Tour": each move is a pizza he really eats, cheap to fancy. Moves: Still Counts as Dinner (Domino's), You Gotta Fold It (New York slice), Chicago Cheese Pull (deep dish), Compliments of the Chef (Pizzana); Trait The Usual; Quirks Eats While Walking, Tenth One's Free; ranks Has a Coupon, Has a Guy, Has a Reservation; the status Spooked is now Greased. Effects and numbers unchanged. Each move must be about the pizza itself, not a side prop. Horror stays in his Battle 2 moves and the story.`
 2. Two new cards in `data/board.json` (copy the field shapes of `t-candycrusher-anims` and `c-candycrusher-stage`):
-   - `t-pizzavibe-anims`: lane tom, col up, theme Battle Animations, ask animations, title `Make TNB's four Crust Issues videos`, blocks `["c-pizzavibe-stage"]`, next: `Open ADMIN > BATTLE GUIDE > Family > TNB and make these four videos, one at a time: Still Counts as Dinner, You Gotta Fold It, Chicago Cheese Pull, and Compliments of the Chef. On each one tap Make this video, watch it, then tap Use this one. The new prompts are already in each one. Each video shows only TNB and the pizza in his hands: the glow, the grease, the flying cheese and the splat on the monster are added afterwards by card c-pizzavibe-stage, which this card starts when all four are in.`
-   - `c-pizzavibe-stage`: lane claude, col wait, waiting_on tom, theme Battle Animations, tag `pizzastage`, title `Crust Issues: pizza effects on TNB's four new videos`, after `nothing for Tom: end`, next: `Waits on Tom's four videos (card t-pizzavibe-anims). Then sets the marks on each video and adds the effects: gold glow from the box, grease puddle, the cheese whip across the monsters with the tug on the next family member, the pizza splat.` Its `prompt`: what `Sets each move's marks on the video you made and adds the pizza effects on top.`; before `["Make and use the four videos in ADMIN > BATTLE GUIDE > Family > TNB (card t-pizzavibe-anims). Nothing else to do first."]`; model `Claude Opus 5.5 (row D: effect looks and object picture prompts, judged by taste)`; effort `medium (the effects are listed in claude/pizza-vibe-proposals.md and the stage system is built)`; text `Read CLAUDE.md and card c-pizzavibe-stage in data/board.json, then claude/pizza-vibe-proposals.md (Set B and How each move is put together) and docs/BATTLE_GUIDE.md. Your first push is the commit board: start c-pizzavibe-stage. TNB's four Crust Issues moves (data/moves/move-flashlight-under-chin.json, move-flying-popcorn-jump-scare.json, move-dont-go-in-the-basement.json, move-act-three-mask-reveal.json) now play the videos Tom made in the Battle Guide. Look at each video's frames, set the marks on them, and add the stage effects of Set B: the gold glow from the box, the grease puddle under the monster, the cheese string that whips across every monster and tugs the next family member forward, the pizza splat on the monster's face. Keep every rule, number and id. Test with node tools/b3-sim.js check, python3 tools/battle_guide_test.py and python3 tools/smoke.py, look at the frames in portrait and landscape, then ship build pizzastage. Attach trivituso81/adventures-of-tom with push access (add_repo).`
+   - `t-pizzavibe-anims`: lane tom, col up, theme Battle Animations, ask animations, title `Make TNB's four Slice King videos`, blocks `["c-pizzavibe-stage"]`, next: `Open ADMIN > BATTLE GUIDE > Family > TNB and make these four videos, one at a time: Still Counts as Dinner, You Gotta Fold It, Chicago Cheese Pull, and Compliments of the Chef. On each one tap Make this video, watch it, then tap Use this one. The new prompts are already in each one. Each video shows only TNB and the pizza in his hands: the glow, the grease, the flying cheese and the splat on the monster are added afterwards by card c-pizzavibe-stage, which this card starts when all four are in.`
+   - `c-pizzavibe-stage`: lane claude, col wait, waiting_on tom, theme Battle Animations, tag `pizzastage`, title `Slice King: pizza effects on TNB's four new videos`, after `nothing for Tom: end`, next: `Waits on Tom's four videos (card t-pizzavibe-anims). Then sets the marks on each video and adds the effects: gold glow from the box, grease puddle, the cheese whip across the monsters with the tug on the next family member, the pizza splat.` Its `prompt`: what `Sets each move's marks on the video you made and adds the pizza effects on top.`; before `["Make and use the four videos in ADMIN > BATTLE GUIDE > Family > TNB (card t-pizzavibe-anims). Nothing else to do first."]`; model `Claude Opus 5.5 (row D: effect looks and object picture prompts, judged by taste)`; effort `medium (the effects are listed in claude/pizza-vibe-proposals.md and the stage system is built)`; text `Read CLAUDE.md and card c-pizzavibe-stage in data/board.json, then claude/pizza-vibe-proposals.md (Set B and How each move is put together) and docs/BATTLE_GUIDE.md. Your first push is the commit board: start c-pizzavibe-stage. TNB's four Slice King moves (data/moves/move-flashlight-under-chin.json, move-flying-popcorn-jump-scare.json, move-dont-go-in-the-basement.json, move-act-three-mask-reveal.json) now play the videos Tom made in the Battle Guide. Look at each video's frames, set the marks on them, and add the stage effects of Set B: the gold glow from the box, the grease puddle under the monster, the cheese string that whips across every monster and tugs the next family member forward, the pizza splat on the monster's face. Keep every rule, number and id. Test with node tools/b3-sim.js check, python3 tools/battle_guide_test.py and python3 tools/smoke.py, look at the frames in portrait and landscape, then ship build pizzastage. Attach trivituso81/adventures-of-tom with push access (add_repo).`
    - On `c-pizzavibe`: `after` is `t-pizzavibe-anims`; rewrite `next` to one line saying what shipped; add a history line.
-3. `docs/CHANGES.md`: a heading `## pizzavibe (<date>): TNB's Scream King is now Crust Issues, a pizza Vibe, with new move names, descriptions and four video prompts`, then the list of what changed in the shape of the `## candycrusher` entry (names, prompts, specs, Battle Guide rows, board, tests run with their results, and "No video run started").
+3. `docs/CHANGES.md`: a heading `## pizzavibe (<date>): TNB's Scream King is now Slice King, a pizza Vibe, with new move names, descriptions and four video prompts`, then the list of what changed in the shape of the `## candycrusher` entry (names, prompts, specs, Battle Guide rows, board, tests run with their results, and "No video run started").
 
 ## 6. Tests (all must pass before shipping; this build changes game files, so the full test runs)
 
@@ -164,4 +164,4 @@ Then commit and `python3 tools/ship.py pizzavibe`.
 
 ## 8. The reply to Tom
 
-First line: what was done and the build name. Then his exact next step: `Open ADMIN > BOARD and tap the card Make TNB's four Crust Issues videos.` Then at most five lines of what changed. Last line: `Theme: Battle System. Pending your action: yes.`
+First line: what was done and the build name. Then his exact next step: `Open ADMIN > BOARD and tap the card Make TNB's four Slice King videos.` Then at most five lines of what changed. Last line: `Theme: Battle System. Pending your action: yes.`
