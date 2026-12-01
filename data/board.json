@@ -14090,7 +14090,7 @@
    },
    "blocks": [],
    "created": "2026-11-30",
-   "changed": "2026-11-30",
+   "changed": "2026-12-01",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukGgDhhHTfXpR58dLnc",
     "opening": "\"Read data/board.json and claude/handoff-rules.md first. Add a Claude card 'Assembled moves'\""
@@ -14107,10 +14107,16 @@
     }
    ],
    "wgen": {
-    "want": true,
+    "want": false,
     "at": "2026-12-01T07:36:58Z",
     "n": 8,
-    "est": 1.95
+    "est": 1.95,
+    "run": {
+     "state": "running",
+     "at": "2026-12-01T07:41:15Z",
+     "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46599821733",
+     "n": 8
+    }
    }
   },
   {
