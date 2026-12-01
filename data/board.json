@@ -14874,7 +14874,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Build the approved Lamby Lover move plans",
-   "next": "Waits for Tom's go. Plans and the new Capstone effect are in claude/cozy-rosie-plan.md; decide the two-lamb test first.",
+   "next": "Tom said go (12-01 15:16) and is making the pictures and clips himself in fal from claude/lamby-lover-make-sheet.md (card t-lamby-make). This card builds the four moves into the game from the files he sends, after clip 1 (Lamby Bop) settles the two-lamb question. Capstone effect and plans: claude/cozy-rosie-plan.md.",
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01",
@@ -14899,6 +14899,10 @@
     {
      "d": "2026-12-01",
      "t": "Unblocked by the board: nothing was left for it to wait on."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom (15:16): \"im ready to start manually producing animations for Rose's Lamby Lover vibe. can you give me the full details for each so i can explain to the image generator\". Make sheet written: claude/lamby-lover-make-sheet.md (order, settings, hand rule, 5 pictures, 5 clip prompts, parts tables). Nothing generated or built."
     }
    ],
    "after": "nothing for Tom: end"
@@ -15459,6 +15463,29 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md, card c-nerdstoss-purge in data/board.json and the nerdstoss2 entry of docs/CHANGES.md. Your first push is the commit \"board: start c-nerdstoss-purge\". Nerds Toss (data/moves/move-the-floor-is-lava.json) now plays from its own parts and its file no longer names any of the old pieces. Remove, following the standing rule Purge replaced files completely: (1) the old video: data/clips/rose-lava.js, art/clips/rose-lava.webp and its script tag in index.html; its Art Library entry clip-rose-lava in data/art-prompts.json; the Wan jobs and prompt files wan-rose-lava-v1, v2, v3 and wan-rose-lavahop-v5 (tools/art-library/prompts/ and wangen-jobs.json) if nothing else uses them. Keep every file under art/raw/ (CLAUDE.md: approved sources stay). (2) the lava pool the engine drew under her: engine/clip-ground.js, its call bclipGround in engine/b3-play.js, the two mentions in battle-guide.html and ENG_OK in tools/battle_guide_test.py; keep the `below` field in engine/clips.js only if another baked clip still uses it. (3) the old cushion: data/stage/rose-cushion.js, art/stage/rose-cushion.webp and its script tag, the Wan job stage-rose-cushion and its prompt files (stage-rose-cushion-v1.txt, hero-leftfacing-magenta-cushion-v1.txt, wan-rose-cushion-hop-v1.txt) and the mentions in tools/guidegen/build_map.js; leave rose-cushionwall, which another move uses. Do NOT touch Battle 2: Rm.floor_is_lava in engine/rose-moves.js and the line floor_is_lava in data/lines.js stay until Battle 2 retires (unused_voice.py must still show 0 for its checks 1, 2, 3 and 5). Then grep every old name (rose_lava, rose-lava, clip-rose-lava, rose-cushion but not rose-cushionwall, bclipGround, clip-ground) and confirm zero references outside docs/CHANGES.md, claude/, data/board*.json, data/costs.json, data/video-history.json and the build history; run node tools/guidegen/build_map.js, python3 tools/movebench/bundle.py, python3 -I tools/movebench/assembly_test.py, python3 tools/battle_guide_test.py, node tools/b3-sim.js check and python3 tools/smoke.py, then ship build nerdstosspurge. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-lamby-make",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "fyi": true,
+   "title": "Make Rose's Lamby Lover pictures and clips in fal",
+   "next": "Open claude/lamby-lover-make-sheet.md. Make picture P1 (Rose holding both lambs), then clip 1 (Lamby Bop) and check the near hand holds the grey patched Lamby and the far hand the white Backup Lamby in the first frame, last frame and between. If it holds, make P2 and clips 2 to 5, then pictures O1 to O3. Send each file you keep, with the fal seed and request id, to the session that builds c-cozyrosie2. First try of everything is about $3.80.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDX8SDjwhcH7HPTwPC",
+    "opening": "\"im ready to start manually producing animations for Rose's Lamby Lover vibe\""
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added with the make sheet. Tom (15:16): \"im ready to start manually producing animations for Rose's Lamby Lover vibe\". Fyi: his own process, nothing waits on it to start."
+    }
+   ]
   }
  ],
  "sessions": [

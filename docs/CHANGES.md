@@ -1,3 +1,7 @@
+## board-lambymake (2026-12-01): the make sheet for Rose's four Lamby Lover moves; nothing in the game changed
+
+Tom (15:16): "im ready to start manually producing animations for Rose's Lamby Lover vibe. can you give me the full details for each so i can explain to the image generator". `claude/lamby-lover-make-sheet.md` holds the order, the fal settings of his own run, the hand rule (Lamby in the near hand, Backup Lamby in the far hand), five pictures, five clip prompts and the parts of each move. Card c-cozyrosie2 notes his go and waits for his files; card t-lamby-make (fyi) is his to-do. Nothing was generated and no game file changed.
+
 ## nerdstoss2 (2026-12-01): Nerds Toss plays from its own parts in a real fight, and the Nerd cut works for a red candy
 
 Card c-nerdstoss2. Tom (14:50): "ok i approved the nerds image. are you able to finish this now?"
