@@ -45,7 +45,7 @@
  "move:grand_jete_spotlight_finale":{"status":"novideo","slug":"move-grand-jete-spotlight-finale","owner":"grace","rev":2},
  "body:rose:idle":{"status":"todo","slug":"body-rose-idle","owner":"rose","rev":1},
  "body:rose:guard":{"status":"todo","slug":"body-rose-guard","owner":"rose","rev":3},
- "body:rose:hit":{"status":"finished","slug":"body-rose-hit","owner":"rose","rev":3,"finished":{"rev":3,"at":"2026-12-01T09:51:15-08:00","build":null}},
+ "body:rose:hit":{"status":"finished","slug":"body-rose-hit","owner":"rose","rev":3,"finished":{"rev":3,"at":"2026-12-01T09:51:15-08:00","build":"movespec-46707989901"}},
  "body:rose:dodge":{"status":"todo","slug":"body-rose-dodge","owner":"rose","rev":3},
  "body:rose:ko":{"status":"todo","slug":"body-rose-ko","owner":"rose","rev":3},
  "body:rose:victory":{"status":"finished","slug":"body-rose-victory","owner":"rose","rev":4,"finished":{"rev":4,"at":"2026-11-29T16:43:45-08:00","build":"movespec-46227354657"}},
