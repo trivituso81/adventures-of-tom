@@ -13253,7 +13253,7 @@
     "text": "Read CLAUDE.md and docs/CHANGES.md entry gracenofx1. Only reopen if Tom reports a stand-in shape on a Grace video move. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukE8Qxrr7kdGzWrvtJm",
     "opening": "\"remove this and any generic effect\""
    },
    "history": [
@@ -13274,6 +13274,18 @@
    "tags": [],
    "cards": [
     "c-gracestage"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukE8Qxrr7kdGzWrvtJm",
+   "title": "Grace moves: remove generic effects, video plays alone",
+   "first": "2026-11-30T19:03:06-08:00",
+   "last": "2026-11-30T19:04:18-08:00",
+   "tags": [
+    "gracenofx1"
+   ],
+   "cards": [
+    "c-grace-noeffects"
    ]
   },
   {
@@ -21065,8 +21077,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "a231ab02ab01acdbbefa782bf0cd69bb06d65d05",
- "synced_at": "2026-12-01T02:52:31+00:00",
+ "synced": "045887d42ad843353f7c32c5ce91ac6a47cb3a95",
+ "synced_at": "2026-12-01T03:04:36+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
