@@ -178,6 +178,15 @@ check('R1: the answer is copied into the unblocked card', any('Answer from "Pick
 check('routines: START is switched on when the secrets exist', b['routines'][0]['enabled'] is True)
 check('R9: an auto card is started at once when Tom answered', fired == ['c-auto'] and c['col'] == 'prog' and c['chat']['url'].endswith('FIRED') and not c.get('start'), (fired, c['col']))
 check('R9: the history says it was started by START', any(h['t'].startswith('Started by START') for h in c['history']))
+# chainstart1: an auto card whose blocker is a Claude card starts the moment that card is done; without auto it waits
+def chain(auto):
+    b = mk(auto=auto); card(b, 't-d').update(lane='claude', ask=None, answer=None, tag='autoa', col='done'); card(b, 't-d').pop('ask'); card(b, 't-d').pop('answer'); card(b, 't-d')['prompt'] = PR; card(b, 't-d')['chat'] = {'url': 'x', 'opening': 'x'}; card(b, 't-d')['after'] = 'nothing for Tom: c-auto'; return b
+b = chain(True); fired.clear()
+bs.sync(b, [], None, None, None, NOW, fire, {'sonnet-medium': True})
+check('chainstart1: an auto card starts at once when the Claude card before it is done', fired == ['c-auto'] and card(b, 'c-auto')['col'] == 'prog' and any('the card before it shipped' in h['t'] for h in card(b, 'c-auto')['history']), (fired, card(b, 'c-auto')['col']))
+b = chain(False); fired.clear()
+bs.sync(b, [], None, None, None, NOW, fire, {'sonnet-medium': True})
+check('chainstart1: a card without auto still waits in Up next', not fired and card(b, 'c-auto')['col'] == 'up')
 b = mk(auto=False); fired.clear()
 bs.sync(b, [], None, None, None, NOW, fire, {'sonnet-medium': True})
 check('R9: a card without auto waits for the tap', not fired and card(b, 'c-auto')['col'] == 'up')

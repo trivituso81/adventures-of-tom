@@ -266,8 +266,10 @@ def r1_unblock(B):
             for k in blockers:
                 if k.get('answer'): B.hist(c, 'Answer from "%s": %s' % (k['title'], plain(k['answer'])))
                 if k.get('note'): B.hist(c, 'Note from "%s": %s' % (k['title'], plain(k['note'])))
-            if c.get('auto') and not c.get('backlog') and c.get('lane') == 'claude' and any(k.get('lane') == 'tom' for k in blockers):   # backlog1: a parked card never starts by itself
-                c['start'] = True; B.hist(c, 'Auto-start: Tom answered, so this card starts by itself.'); B.say('auto-start %s' % c['id'])
+            if c.get('auto') and not c.get('backlog') and c.get('lane') == 'claude':   # backlog1: a parked card never starts by itself
+                # chainstart1 (Tom 12-01: "start immediately; any other automated task you have always waits hours"): a card also starts at once when the Claude card it waited on shipped (before, only a Tom answer did, so a chain of cards sat in Up next until a tap or the night shift)
+                tom = any(k.get('lane') == 'tom' for k in blockers)
+                c['start'] = True; B.hist(c, 'Auto-start: %s, so this card starts by itself.' % ('Tom answered' if tom else 'the card before it shipped')); B.say('auto-start %s' % c['id'])
             B.say('unblocked %s' % c['id']); moved = True
 
 
