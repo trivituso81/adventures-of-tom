@@ -6598,12 +6598,11 @@
     "n": 1
    },
    "use": {
-    "state": "applying",
+    "state": "live",
     "at": "2026-12-01T04:26:04Z",
-    "since": "2026-12-01T04:26:04Z",
-    "build": "",
-    "why": "",
-    "run": 46575413019
+    "since": "2026-12-01T04:30:28Z",
+    "build": "guideuse-46575413019",
+    "why": ""
    },
    "left": false,
    "dry": false,
