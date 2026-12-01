@@ -6571,25 +6571,25 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 0.95,
+     "t": 1.983,
      "tgt": "f0"
     }
    ],
    "effects": [],
-   "end": 1.917,
+   "end": 3.417,
    "faults": [],
    "finished": true,
-   "hit": 0.95,
+   "hit": 1.983,
    "hold": [
     {
      "dur": 0.125,
-     "t": 0.937,
+     "t": 1.967,
      "units": 2
     }
    ],
    "id": "move:glitter_brush_flick",
    "kind": "move",
-   "len": 1.317,
+   "len": 2.817,
    "loaded": true,
    "run": null,
    "sound": [
@@ -6599,7 +6599,7 @@
     },
     {
      "name": "hitEnemy",
-     "t": 0.95
+     "t": 1.983
     }
    ],
    "stage": [],
@@ -6607,9 +6607,21 @@
    "video": [
     {
      "a": 0.017,
-     "b": 1.317,
+     "b": 0.55,
      "k": "default",
-     "label": "Default motion"
+     "label": "Runs in"
+    },
+    {
+     "a": 0.567,
+     "b": 2.817,
+     "k": "video",
+     "label": "grace glitter brush flick"
+    },
+    {
+     "a": 2.817,
+     "b": 2.817,
+     "k": "default",
+     "label": "Runs home"
     }
    ],
    "wind": []
