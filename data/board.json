@@ -13959,6 +13959,38 @@
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30"
+  },
+  {
+   "id": "c-candylick2",
+   "tag": "candylick2",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Just One Lick: fix the lick count (take 3 licked about three times)",
+   "next": "Changes ONE thing in the Just One Lick prompt so she licks once. Tom makes one take in the Battle Guide; the next session looks at its frames before anything else.",
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFSPUm1WRiCJoqCEDu",
+    "opening": "\"she licks about three times and pauses with her hands at her pocket. Change ONE thing ... to fix the lick count\""
+   },
+   "prompt": {
+    "what": "Saves a one-change fix of the Just One Lick prompt where the Battle Guide's Make reads it.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row E3: Tom chose this chat)",
+    "effort": "low (one known edit)",
+    "text": "Read CLAUDE.md and card c-candylick2 in data/board.json. Your first push is the commit board: start c-candylick2. Save the Just One Lick prompt fix as the card says. Start no paid run. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Tom (21:24) on take 3 (v-move-lamb-tuck-ankle-tackle-t3): \"It kept her look, her spot and the lollipop, but she licks about three times and pauses with her hands at her pocket. Change ONE thing ... to fix the lick count.\""
+    }
+   ]
   }
  ],
  "sessions": [
