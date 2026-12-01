@@ -86,7 +86,7 @@ def check_state(pg, tag, size, st):
         if g['hi']:
             ok(g['hi']['t'] >= -1 and g['hi']['b'] <= g['H'] + 1, f'{tag}: the highlighted move is on the screen')
             if g['scr']: ok(g['hi']['t'] >= g['scr']['t'] - 3 and g['hi']['b'] <= g['scr']['b'] + 3, f'{tag}: the highlighted move is not hidden in the list scroll')
-        ok(g['use'] == 0, f'{tag}: no Use button')
+        ok(g['use'] <= 1, f'{tag}: at most one Use button (in the detail scroll, wide screens)')
         if not g['up']:
             bar = g['bar']
             # short sideways screens (H < 500): the field is too small for a lane beside a 2.5x boss; the plan lists it as a weak spot (section 9)
@@ -145,6 +145,7 @@ def plan_rows():
 WIDER = 40
 SPINE = {'F15': (-WIDER, -WIDER), 'F19': (-WIDER - 6, -WIDER), 'F4': (-WIDER - 6, -WIDER), 'F26': (-WIDER, -WIDER)}
 LEFT = ('F5', 'F6', 'F7', 'F18', 'F21', 'F23')   # F2, F14 and F16 (the note and the band's tail of the 11-29 comp) are retired: Tom 11-30 17:52, one ribbon instead
+LISTK = tuple(SPINE) + LEFT; BELOW = ('F5', 'F21', 'F19', 'F4', 'F7', 'F6')   # list pieces, and the ones under the highlighted Basic row
 def moved(k, r):
     if k in SPINE: return [r[0] + SPINE[k][0], r[1], r[2] + SPINE[k][1], r[3]]
     if k in LEFT: return [r[0] - WIDER, r[1], r[2], r[3]]
@@ -158,11 +159,18 @@ def exact_check(pg):
     ok(pg.evaluate("document.querySelectorAll('.fcx, .burst, .chs').length") == 0, 'fine: no damage burst and no Pushed back! on the monster while a move is chosen')
     open_state(pg, 'playing'); got.update(pg.evaluate(JS, {k: ROWS[k] for k in HIT})); open_state(pg, 'aim_one')
     worst = 0
+    dy = got['F18'][1] - moved('F18', rows['F18']['duo'])[1]; grow = (got['F23'][3] - got['F23'][1]) - (rows['F23']['duo'][3] - rows['F23']['duo'][1])
+    ok(0 <= dy <= 12 and -2 <= grow <= 20, f'fine: the second title line moves the list down {dy:.0f} px (at most 12) and the highlighted row is {grow:.0f} px taller than the comp (at most 20)')
+    grow = max(0, grow)
     for k, row in rows.items():
         if not ok(k in got, f'fine {k} {row["thing"]}: on the screen'): continue
         if not ok(row['duo'] is not None and row['held'], f'fine {k}: the table gives the comp position and the edges held'): continue
-        a, m = edges(got[k]), edges(moved(k, row['duo']))
-        bad = [(e, round(a[e]), m[e]) for e in row['held'] if abs(a[e] - m[e]) > TOL]; worst = max([worst] + [abs(a[e] - m[e]) for e in row['held']])
+        exp = moved(k, row['duo'])
+        if k in LISTK and k != 'F26':   # b3storyv: the list sits a little lower (the title has a second line) and the highlighted row is taller (its name wraps beside the scroll)
+            exp = [exp[0], exp[1] + dy, exp[2], exp[3] + dy + (grow if k == 'F23' else grow / 2 if k == 'F15' else 0)]
+        held = [e for e in row['held'] if not (k == 'F26' and e in ('r', 'b', 'cx', 'cy'))]   # the name now reads "Grace's turn!": only its left and top are the comp's
+        a, m = edges(got[k]), edges(exp)
+        bad = [(e, round(a[e]), m[e]) for e in held if abs(a[e] - m[e]) > TOL]; worst = max([worst] + [abs(a[e] - m[e]) for e in held])
         ok(not bad, f'fine {k} {row["thing"]}: within {TOL} px of Tom\'s 11-29 comp ({bad})')
     print(f'INFO fine: {len(rows)} rows checked at 951 x 648 against the 11-29 comp, the largest distance is {worst:.1f} px')
 
@@ -201,23 +209,33 @@ def pass1_check(pg, tag):
         open_state(pg, st); n = pg.evaluate("(()=>{const f=window.__STORY.S.foes.find(f=>f.id==='bigone');return f?[f.maxPips,document.querySelectorAll('#plate[data-foe=\"'+f.key+'\"] .pip').length]:null})()")
         if n and (n[0] != 6 or n[1] not in (0, 6)): bad.append((st, n))
     ok(not bad, f'{tag}: The Big One has 6 Composure pips in every state ({bad})')
-    # b3storyu (Tom 11-30 17:52): the highlighted move is ONE ribbon on every row: over its row, 4 px taller above and below, running past the frame
-    # with the flavor pill and the move's line, inside the screen; nothing folds open in the list and nothing jumps above the row
+    # b3storyv (Tom 12-01, comp-1201-select): the highlighted row is gold and a detail scroll hangs from its right end: price, flavor pill, the
+    # line, a Use button of 44 px. On every row of seven states, Details off and on: inside the screen, never on a party card, the row's name whole.
     bad = []
-    for st in ('start', 'tom', 'rose', 'deedee', 'aim_mem', 'combo65', 'five'):
-        open_state(pg, st)
-        for i in range(pg.evaluate("document.querySelectorAll('#bar .scr .row').length")):
-            pg.evaluate(f"(document.querySelectorAll('#bar .scr .row')[{i}]||{{click(){{}}}}).click()"); pg.wait_for_timeout(60)
-            if pg.evaluate("window.__STORY.S.phase") != 'turn': open_state(pg, st); continue
-            r = pg.evaluate("""(()=>{const rb=document.querySelector('#bar .ability-ribbon'),hi=document.querySelector('#bar .scr .row.hi');if(!rb||!hi)return {none:1};
-              const a=rb.getBoundingClientRect(),h=hi.getBoundingClientRect(),z=window.__STORY.S.g.z||1,p=rb.querySelector('.rp b'),t=rb.querySelector('.tx'),x=rb.querySelector('.rx').getBoundingClientRect(),pn=document.querySelector('#bar .pnl').getBoundingClientRect();
-              return {dl:(a.left-h.left)/z,dt:(a.top-h.top)/z,db:(a.bottom-h.bottom)/z,h:a.height/z,r:a.right,w:innerWidth,pill:p?p.textContent:'',tx:t?t.textContent.length:0,past:x.left>=pn.right-2,
-                open:document.querySelectorAll('#bar .dsc.open,#bar .brg,#bar .dsc.side').length,anim:getComputedStyle(rb).animationName,cut:rb.querySelector('.ri').getBoundingClientRect().bottom>a.bottom+1}})()""")
-            if r.get('none') or abs(r['dl'] + 4) > 1.5 or abs(r['dt'] + 4) > 1.5 or abs(r['db'] - 4) > 1.5 or r['h'] > 66 or r['r'] > r['w'] - 6 or not r['pill'] or r['pill'].upper() == 'SKILL' or r['tx'] < 8 or not r['past'] or r['open'] or r['cut']:
-                bad.append((st, i, r))
-    ok(not bad, f'{tag}: the highlighted move is one ribbon over its row, inside the screen, with a flavor pill and the line past the frame ({bad[:3]})')
+    for det in ('0', '1'):
+        for st in ('start', 'tom', 'rose', 'deedee', 'aim_mem', 'combo65', 'five', 'lowpep'):
+            open_state(pg, st, '&det=' + det)
+            for i in range(pg.evaluate("document.querySelectorAll('#bar .scr .row').length")):
+                if pg.evaluate(f"(()=>{{const e=document.querySelectorAll('#bar .scr .row')[{i}];if(!e||e.classList.contains('hi'))return 0;e.click();return 1}})()"): pg.wait_for_timeout(260)
+                if pg.evaluate("window.__STORY.S.phase") != 'turn': open_state(pg, st, '&det=' + det); continue
+                r = pg.evaluate(RIB_JS)
+                if not r or not r['in'] or not r['right'] or r['cover'] or r['notch'] < 5 or not r['pill'] or r['pill'].upper() == 'SKILL' or len(r['text']) < 8 or r['use'] < 43.5 or not r['name'] or r['open'] or not r['hang']:
+                    bad.append((det, st, i, r))
+    ok(not bad, f'{tag}: every highlighted move has its detail scroll with a flavor pill, the line and a Use button, on the screen, off the party cards, its name whole ({bad[:3]})')
     open_state(pg, 'start'); pg.evaluate("document.querySelectorAll('#bar .scr .row')[2].click()")
-    ok(pg.evaluate("getComputedStyle(document.querySelector('#bar .ability-ribbon')).animationName") == 'unroll' and pg.evaluate("!!document.querySelector('#bar .ability-ribbon .curl')"), f'{tag}: the ribbon unrolls with its curl when another move is highlighted')
+    ok(pg.evaluate("getComputedStyle(document.querySelector('#bar .dscroll')).animationName") == 'dsdrop', f'{tag}: the scroll drops down when another move is highlighted')
+    pg.wait_for_timeout(300); pg.click('#bar .dscroll .use'); pg.wait_for_timeout(250)
+    ok(pg.evaluate("window.__STORY.S.phase") != 'turn' or pg.evaluate("!!window.__STORY.S.aim"), f'{tag}: Use plays the highlighted move (or asks for its target)')
+    open_state(pg, 'lowpep'); pg.evaluate("(()=>{const T=window.__STORY,m=T.moves().find(s=>s.pep>T.S.mem[T.S.actor].pep);T.tapMove(m.id)})()"); pg.wait_for_timeout(300)
+    ok(pg.evaluate("document.querySelector('#bar .dscroll .use').disabled") and pg.evaluate("(()=>{document.querySelector('#bar .dscroll .use').click();return window.__STORY.S.phase})()") == 'turn', f'{tag}: Use is greyed and does nothing for a move she cannot pay for')
+    # the title says whose turn it is, with the instruction under it; the list is directly left of the acting member with a pointer
+    for st, who in (('start', 'Grace'), ('tom', 'Tom'), ('rose', 'Rose'), ('deedee', 'Deedee')):
+        open_state(pg, st)
+        v = pg.evaluate("""(()=>{const R=e=>e.getBoundingClientRect(),S=window.__STORY.S,z=S.g.z||1,t=document.querySelector('#bar .ttl'),d=document.querySelector('#bar .tdo'),p=R(document.querySelector('#bar .pnl')),
+          m=R(document.querySelector('#scene .u.mem[data-id="'+S.actor+'"]')||[...document.querySelectorAll('#scene .u.mem')][S.party.indexOf(S.actor)]),bk=document.querySelector('#bar .beak'),b=bk&&R(bk),ct=getComputedStyle(t),cd=getComputedStyle(d);
+          return {t:t.textContent,d:d.textContent,under:R(d).top>=R(t).bottom-6,font:ct.fontFamily===cd.fontFamily,small:parseFloat(cd.fontSize)<=parseFloat(ct.fontSize)*.55,gap:(m.left-p.right)/z,beak:!!b&&b.width>8&&getComputedStyle(bk).display!=='none'&&b.left>=p.right-6&&b.right<=m.left+14,tt:R(t).top,tb:(R(document.querySelector('#turns')).bottom)}})()""")
+        ok(v['t'] == who + '’s turn!' and v['d'] == 'Choose an ability' and v['under'] and v['font'] and v['small'], f'{tag} {st}: the title reads "{who}’s turn!" with "Choose an ability" under it in the same font, much smaller ({v})')
+        ok(4 <= v['gap'] <= 44 and v['beak'], f'{tag} {st}: the list ends {round(v["gap"])} px left of {who}, with the pointer between them ({v})')
     # a state switch shows the list at once
     pg.evaluate("window.__STORY.setState('rose')")
     ok(pg.evaluate("getComputedStyle(document.querySelector('#bar')).opacity") == '1', f'{tag}: a state switch shows the list at once (no frame without it)')
@@ -253,10 +271,13 @@ def pass1_check(pg, tag):
 
 # Pass 2 (b3storyu, Tom 11-30 18:49): Ranks, a party of three, a knock-out and Pick-Me-Up, Casual Mode, the last fight's pick-your-four, and the three ribbon fixes.
 RIB_JS = """(()=>{const R=e=>{const r=e.getBoundingClientRect();return {l:r.left,t:r.top,r:r.right,b:r.bottom}};
-  const rb=document.querySelector('#bar .ability-ribbon');if(!rb)return null;const a=R(rb),hi=document.querySelector('#bar .scr .row.hi'),z=window.__STORY.S.g.z||1;
-  const rg=document.createRange();rg.selectNodeContents(rb.querySelector('.tx'));const tx=[...rg.getClientRects()],tr=Math.max(...tx.map(r=>r.right)),tb=Math.max(...tx.map(r=>r.bottom)),tt=Math.min(...tx.map(r=>r.top));
-  const cover=[...document.querySelectorAll('#bar .scr .row:not(.hi)')].map(R).filter(r=>r.b>a.t+1&&r.t<a.b-1).length;
-  return {text:rb.querySelector('.tx').textContent,notch:(a.r-tr)/z,in:tt>=a.t&&tb<=a.b,right:a.r<=innerWidth+1,cover,lines:Math.round((tb-tt)/(14*z))}})()"""
+  const rb=document.querySelector('#bar .dscroll');if(!rb)return null;const a=R(rb),hi=document.querySelector('#bar .scr .row.hi'),z=window.__STORY.S.g.z||1,h=R(hi),pn=R(document.querySelector('#bar .pnl'));
+  const rg=document.createRange();rg.selectNodeContents(rb.querySelector('.tx'));const tx=[...rg.getClientRects()],tr=Math.max(...tx.map(r=>r.right)),tl=Math.min(...tx.map(r=>r.left)),tb=Math.max(...tx.map(r=>r.bottom)),tt=Math.min(...tx.map(r=>r.top));
+  const ng=document.createRange();ng.selectNodeContents(hi.querySelector('.nm'));const nr=[...ng.getClientRects()].filter(r=>r.width>1);
+  const cover=[...document.querySelectorAll('#cards .pc')].map(R).filter(r=>r.b>a.t+1&&r.t<a.b-1&&r.r>a.l+1&&r.l<a.r-1).length,u=rb.querySelector('.use'),p=rb.querySelector('.rp b');
+  return {text:rb.querySelector('.tx').textContent,notch:Math.min(a.r-tr,tl-a.l)/z,in:tt>=a.t&&tb<=a.b,right:a.r<=innerWidth+1&&a.l>=0&&a.t>=0&&a.b<=innerHeight+1,cover,lines:Math.round((tb-tt)/(15*z)),
+    use:u.getBoundingClientRect().height/z,pill:p?p.textContent:'',name:nr.length>0&&nr.every(r=>r.right<=a.l+1),open:document.querySelectorAll('#bar .dsc.open,#bar .ability-ribbon').length,
+    hang:Math.abs(a.r-(pn.r-7*z))<3*z&&a.t<=h.b&&a.b>=h.t}})()"""
 P2_JS = """(()=>{const R=e=>{const r=e.getBoundingClientRect();return {l:r.left,t:r.top,r:r.right,b:r.bottom,w:r.width,h:r.height}},S=window.__STORY.S,q=s=>[...document.querySelectorAll(s)];
   const hit=(a,b)=>a.l<b.r-1&&b.l<a.r-1&&a.t<b.b-1&&b.t<a.b-1;
   const cards=q('#cards .pc').map(R),figs=q('#scene .u.mem').map(R),secs=q('#bar .sec.sv').map(e=>{const v=e.querySelector('.vb'),b=v.querySelector('b'),rk=v.querySelector('.rk');
@@ -319,9 +340,9 @@ def pass2_check(pg, tag):
     for st in ('combo65', 'combo100'):
         for det in ('0', '1'):
             open_state(pg, st, '&det=' + det); pg.evaluate("(()=>{const T=window.__STORY,m=T.S.state==='combo65'?'ruckus_double':'ruckus_full';if(T.S.hi!==m)T.tapMove(m);})()"); pg.wait_for_timeout(450)
-            t = pg.evaluate("[...document.querySelectorAll('#bar .ability-ribbon .tx,#bar .row')].map(e=>e.textContent).join(' ')")
-            ok('{' not in t, f'{tag} {st} details {det}: no {{a}} or {{p}} blank is left in the list or the ribbon')
-            if det == '1': ok(pg.evaluate(RIB_JS)['text'].split(' ')[0] in ('Tom', 'Deedee', 'Grace', 'Rose'), f'{tag} {st}: the ribbon starts with the acting member\'s name')
+            t = pg.evaluate("[...document.querySelectorAll('#bar .dscroll .tx,#bar .row')].map(e=>e.textContent).join(' ')")
+            ok('{' not in t, f'{tag} {st} details {det}: no {{a}} or {{p}} blank is left in the list or the scroll')
+            if det == '1': ok(pg.evaluate(RIB_JS)['text'].split(' ')[0] in ('Tom', 'Deedee', 'Grace', 'Rose'), f'{tag} {st}: the line in the scroll starts with the acting member\'s name')
     # ribbon fix 2: Details on, the words stop at least 24 px before the right edge (the notch is 14 px deep) and no other row lies under the ribbon
     for st, mv in (('combo100', 'ruckus_full'), ('deedee', None), ('deedee', 'bring_a_jacket_ward'), ('rose', 'sofa_cushion_citadel'), ('start', None), ('tom', None)):
         open_state(pg, st, '&det=1')
@@ -329,19 +350,19 @@ def pass2_check(pg, tag):
             ids = pg.evaluate("window.__STORY.moves().map(s=>s.id)"); mv = mv if mv in ids else next((i for i in ids if mv.split('_')[0] in i), ids[-1])
             pg.evaluate(f"window.__STORY.S.hi==='{mv}'||window.__STORY.tapMove('{mv}')"); pg.wait_for_timeout(450)
         g = pg.evaluate(RIB_JS)
-        ok(g and g['notch'] >= 24 and g['in'] and g['right'] and g['cover'] == 0, f'{tag} details on, {st} {mv or "first move"}: {g and g["lines"]} line(s), {g and g["notch"]} px before the edge, inside the ribbon, no neighbour row under it ({g})')
+        ok(g and g['notch'] >= 5 and g['in'] and g['right'] and g['cover'] == 0, f'{tag} details on, {st} {mv or "first move"}: {g and g["lines"]} line(s) inside the scroll, on the screen, off the party cards ({g})')
 
 def resize_check(pg):
     # ribbon fix 3: the open ribbon is measured again when the screen changes size without a reload
     pg.set_viewport_size({'width': 951, 'height': 648}); open_state(pg, 'free'); a = pg.evaluate(RIB_JS)
     pg.set_viewport_size({'width': 1440, 'height': 900}); pg.wait_for_timeout(500); b = pg.evaluate(RIB_JS)
     pg.set_viewport_size({'width': 951, 'height': 648}); pg.wait_for_timeout(500); c = pg.evaluate(RIB_JS)
-    ok(all(x and x['right'] and x['in'] and x['notch'] >= 12 for x in (a, b, c)) and a['lines'] == b['lines'], f'resize: the open ribbon fits at 951, at 1440 and back at 951 without a tap ({a}, {b}, {c})')
+    ok(all(x and x['right'] and x['in'] and x['hang'] and not x['cover'] for x in (a, b, c)), f'resize: the open scroll still hangs from its row at 951, at 1440 and back at 951 without a tap ({a}, {b}, {c})')
 
 def tap_check(pg, tag):
     # a tap highlights (the gold banner), a tap on the highlighted move uses it; there is no Use button; a tap on a monster aims at it
     open_state(pg, 'start')
-    ok(pg.evaluate("document.querySelectorAll('[data-use], .use').length") == 0, f'{tag}: no Use button')
+    ok(pg.evaluate("document.querySelectorAll('[data-use], .use').length") == pg.evaluate("document.querySelectorAll('#bar .dscroll').length"), f'{tag}: the only Use button is the one in the detail scroll')
     hi0 = pg.evaluate("window.__STORY.S.hi")
     row = pg.query_selector('#bar .scr .row:not(.hi):not(.poor)'); sk = row.get_attribute('data-sk'); row.click(); pg.wait_for_timeout(150)
     st = pg.evaluate("[window.__STORY.S.hi, window.__STORY.S.phase, !!document.querySelector('#bar .row.hi>.f-band'), document.querySelector('#bar .row.hi').dataset.sk]")
@@ -465,7 +486,7 @@ def main():
             ok(v == ['rank1', 'rank2', 'rank3', 'three', 'casual', 'tagin', 'ko', 'tag'], f'viewer: the Pass 2 group lists the cases ({v})')
             pg.click('#p2s button[data-s="casual"]'); pg.wait_for_timeout(500); ok(pg.frames[1].evaluate("(document.querySelector('#bar .tsub')||{}).textContent") == 'Casual Mode', 'viewer: a Pass 2 button changes the frame')
             pg.click('#states button[data-s="free"]'); pg.wait_for_timeout(500); pg.click('#tabs button[data-d="1"]'); pg.wait_for_timeout(2200); g = pg.frames[1].evaluate(RIB_JS)
-            ok(g and g['right'] and g['in'] and g['notch'] >= 12, f'viewer: after a switch from the Duo tab to the Desktop tab the open ribbon is whole ({g})')
+            ok(g and g['right'] and g['in'] and g['hang'], f'viewer: after a switch from the Duo tab to the Desktop tab the open scroll is whole ({g})')
             pg.click('#tabs button[data-d="0"]'); pg.wait_for_timeout(1500)
             f = pg.frames[1]; pg.goto(f'http://localhost:{PORT}/battle-story.html?frame=1'); pg.wait_for_timeout(1200); pg.set_viewport_size({'width': 951, 'height': 648}); pg.wait_for_timeout(400)
             pg.click('#devpill'); v = pg.evaluate("[...document.querySelectorAll('#devp [data-p2],#devp [data-demo]')].map(b=>b.dataset.p2||b.dataset.demo)")

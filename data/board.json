@@ -13763,14 +13763,11 @@
    "col": "prog",
    "theme": "Battle System",
    "title": "Battle screen mock: selected move and details, new comp",
-   "next": "Waits for Tom's go in the conversation that built the mock. Then builds his 12-01 comp into the mock: the list directly left of the acting member, the selected row with a drop-down detail scroll and a Use button, costs with numbers.",
-   "blocks": [
-    "c-b3port4"
-   ],
-   "after": "nothing for Tom: c-b3port4",
+   "next": "Shipped as b3storyv: the list beside the acting member, the turn title, the gold selected row and its detail scroll with Use. Tom looks at it on card t-b3storyv-play.",
+   "blocks": [],
+   "after": "t-b3storyv-play",
    "created": "2026-12-01",
    "changed": "2026-12-01",
-   "night": false,
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
     "opening": "not started"
@@ -13792,6 +13789,10 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom, 12-01 01:40: \"it should say DD's turn, Tom's turn, Grace's turn... underneath... Choose an ability\". Built with the comp as b3storyv."
     }
    ]
   },
@@ -13828,6 +13829,63 @@
    ],
    "after": "t-movefile1-play",
    "done": "2026-12-01"
+  },
+  {
+   "id": "c-b3port2b",
+   "tag": "b3port2b",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle System",
+   "title": "Battle screen in the game 2b: selected move and scroll",
+   "next": "Waits on Tom's look at the mock (card t-b3storyv-play). Then redoes the list in the game from mock build b3storyv: plan lines R29 to R35.",
+   "blocks": [
+    "c-b3port4"
+   ],
+   "after": "nothing for Tom: c-b3port4",
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "prompt": {
+    "what": "Changes the list of moves in the game's battle screen to Tom's 12-01 look: beside the acting member, with a detail scroll and a Use button.",
+    "before": [
+     "Nothing to do first. It starts by itself when the card before it ships; if it does not, open a NEW conversation, choose Claude Sonnet 5.5, set effort to medium, and paste the prompt."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in the plan's section Port to the game and in the Built notes of the cards before, the mock is the spec, and the parity check catches mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md. Then read claude/b3story-plan.md sections G (the port rules and the parity check tools/b3port_test.py), I3, I4 and I5, and look at the picture claude/battleux-mock2/comp/comp-1201-select.jpg. Your first push is the commit \"board: start c-b3port2b\". The mock battle-story.html (build b3storyv, source claude/battleux-mock2/src/app.js placeScroll, barHtml, priceHtml, geo; styles at the end of callouts.css) is the reference. In the game (engine/b3-book.js, b3-book.css) replace the unrolling ribbon that b3port2 built with lines R29 to R35 of section I5: the list directly left of the acting member with its pointer, the title that reads the member's name and \"'s turn!\" with \"Choose an ability\" under it, the gold highlighted row, the detail scroll with the price, flavor pill, line and Use button, the scroll kept off the party cards and the screen edge, and the number in every price. Remove the ribbon code and its tests completely (purge rule). Add rows for R29 to R35 to tools/b3port_test.py for the Duo unfolded (951 x 648) and the desktop (1440 x 900), all four members, the top, middle and bottom row, Details off and on. Do not touch the small screens (card c-b3port5) or the callouts (card c-b3port4). Run python3 tools/b3port_test.py, python3 tools/b3_test.py and python3 tools/smoke.py, look at the frames, write the docs/CHANGES.md heading \"## b3port2b\" and ship with python3 tools/ship.py b3port2b. Battle animations are out of scope. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added by b3storyv: Tom's 12-01 comp replaces the ribbon that stage 2 (b3port2) built."
+    }
+   ],
+   "auto": true,
+   "waiting_on": "tom",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   }
+  },
+  {
+   "id": "t-b3storyv-play",
+   "lane": "tom",
+   "ask": "play",
+   "where": "phone",
+   "col": "up",
+   "theme": "Battle System",
+   "title": "Battle screen mock: selected move and detail scroll",
+   "next": "Open https://trivituso81.github.io/adventures-of-tom/battle-story.html?v=b3storyv on the desktop and on the Duo unfolded sideways. Press the states Start of a turn, Tom, Rose and Deedee, tap the top, a middle and the bottom move in each, and turn Details on once. All good starts the game card c-b3port2b.",
+   "blocks": [
+    "c-b3port2b"
+   ],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added by b3storyv (card c-b3story-v)."
+    }
+   ]
   }
  ],
  "sessions": [

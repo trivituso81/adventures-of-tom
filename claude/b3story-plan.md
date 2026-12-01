@@ -750,3 +750,20 @@ Tom: "the crests are cut off on the elft side, the craft artist cresit backgroun
 - **Hooks.** `__LE.b3Set({ko:[ids], ruckus:n, free:{maxPep,free}})` set the states for the Anyone, Combo and Free sections. `RANK_FIGHT` in `tools/b3port_test.py` opens a fight at a given Rank (`b3LabReset(rank)`), which is how the one-move and two-move Vibe states are made.
 - **Limits.** The five-monster list is checked for width (280) and its crests and text, not row for row against the mock (the mock's five state has no Rank). Short and upright sizes show the list in the old side column: tested to stay on screen and clear of the turn bar, tools and tray only.
 - **Checks.** `python3 tools/b3port_test.py --stage 2` (`--quick` for the Duo only, `--picture` writes `claude/battleux-mock2/port/stage2.jpg`).
+
+### I5. The selected move and its details (b3storyv, 12-01)
+
+Tom, 12-01 01:35, with the picture `claude/battleux-mock2/comp/comp-1201-select.jpg`: "I have a change to the way to show details, and the selected ability state... the position of the ability frame, which is critical to this and how it always appears to the left of the character whose turn it is, and that there's an arrow pointer". And 01:40: "it should say DD's turn, Tom's turn, Grace's turn, etc, and it should always be followed by an exclamation point. In the same font, but much smaller, underneath... instructional text that says Choose an ability". This replaces the unrolling ribbon (I1, R18 and R19) and the shared steps of the list (F10). Wide screens only.
+
+| No. | What must be true in the game | Card |
+|---|---|---|
+| R29 | The list sits directly LEFT of the member whose turn it is: its right edge 24 px from their figure (never left of its home spot, x 373 + width). It may cover the members further left, never the acting member. A brass pointer on the frame's right edge, at the acting member's shoulder height, always shows. A turn change still slides the list (180 ms). | 2b |
+| R30 | The title reads "<Name>'s turn!" (28 px, the title font) and under it "Choose an ability" in the same font at 14 px. The Rank or Casual Mode tag sits under that. | 2b |
+| R31 | The highlighted row is the gold band with small sparkles and a bold brown name. Its price is not drawn on the row; its name wraps beside the scroll and is never cut. | 2b |
+| R32 | A parchment scroll hangs from the highlighted row's right end, its right side 7 px inside the frame's right edge, its top at the row's top: the price coins with the number (or the Combo's %), the Weak! line, a dark flavor pill, the move's line centred (the full rules with Details on), a gold Use button 44 px tall, and a rolled bottom edge. 108 px wide; 132 px with Details on in the full-width list. It drops open in 200 ms when another move is highlighted. | 2b |
+| R33 | The scroll may hang below the frame. It never lies on a party card and never leaves the screen: when it would, it slides up along the frame's edge. The list never grows or pushes rows apart for it (the row growth of R18 is gone). | 2b |
+| R34 | Use plays the highlighted move (or starts aiming), the same as a second tap on the row. For a move the member cannot pay for it is grey and does nothing. | 2b |
+| R35 | Every price shows its number after the coins: "3 Pep", "5 Pep". The Basic keeps its coins and up arrow. | 2b |
+
+The Combo names of R20, the Rank rows of R21, Casual Mode (R22) and the drawn crests (R28) stand. The mock's checks: `pass1_check` (the scroll on every row of eight states with Details off and on; Use; title; position and pointer per member) in `tools/b3story_test.py`.
+

@@ -166,7 +166,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | battleux-mock/src/view.html | <div class="vw"> | 2026-12-01 |
 | battleux-mock/src/view.js | function startViewer(){ | 2026-12-01 |
 | battleux-mock2/assessment.md | Battle screen, storybook mockup: assessment (board-b3story, 2026-11-27) | 2026-11-27 |
-| battleux-mock2/comp/comp-1201-select.jpg | ���� JFIF      �� C  |  |
+| battleux-mock2/comp/comp-1201-select.jpg | ���� JFIF      �� C  | 2026-12-01 |
 | battleux-mock2/compare-fine.jpg | ���� JFIF      �� C  | 2026-12-01 |
 | battleux-mock2/port/stage1.jpg | ���� JFIF      �� C 				 | 2026-11-30 |
 | battleux-mock2/port/stage2.jpg | ���� JFIF      �� C 				 | 2026-12-01 |

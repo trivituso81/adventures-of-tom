@@ -205,11 +205,10 @@ function geo(){
     g.bar={x:D.bar.x+dx,w:D.bar.w,top:D.bar.top+dy,bottom:D.bar.bottom+dy};
     // Tom 11-30: the list is 40 px wider than his comp, to the left, so names fit. Only beside one monster (five reach further right), and then it ends above the monster's HP bar.
     if(S&&S.foes.filter(f=>!f.out).length===1){g.bar.x-=D.bar.wider;g.bar.w+=D.bar.wider;g.bar.top+=3;g.bar.bottom=Math.min(g.bar.bottom,D.mi.y+dy-9);}
-    /* Tom 11-30: the list steps right for each member in turn. The room it has (from its home spot to where the note beside it,
-       227 px past the frame, would leave the screen) is shared evenly over the party's places: 0, 18, 37, 55 px on the Duo.
-       It never reaches the acting member. */
-    if(S&&S.mem&&S.mem[S.actor]){const fa=famPos(g)[S.actor],home=g.bar.x+g.bar.w,i=S.party.indexOf(S.actor),n=S.party.length;
-      if(fa){const room=Math.max(0,W-16-227-home),right=Math.max(home,Math.min(fa.x-24,home+Math.round(room*(n>1?i/(n-1):0))));g.bar.x=right-g.bar.w;g.act={x:fa.x,y:fa.y+fa.h*.34};}}
+    /* Tom 12-01 (comp-1201-select): the list always sits directly LEFT of the member whose turn it is, 24 px from them, with a pointer
+       to them. It may cover the members further left; it never covers the acting member. (This replaces the shared steps of 11-30.) */
+    if(S&&S.mem&&S.mem[S.actor]){const fa=famPos(g)[S.actor],home=g.bar.x+g.bar.w;
+      if(fa){const right=Math.max(home,fa.x-24);g.bar.x=right-g.bar.w;g.act={x:fa.x,y:fa.y+fa.h*.34};}}
     g.plate={x:D.plate.x,y:D.plate.y+dy,w:D.plate.w};g.mi={x:D.mi.x,y:D.mi.y+dy,w:D.mi.w};g.combo={x:D.combo.x+dx,y:D.combo.y+dy,w:D.combo.w,h:D.combo.h};
     g.cards={x:D.cards.x+dx,y:D.cards.y+dy,w:D.cards.w,h:D.cards.h};g.strips=true;return g;}
   const x0=sf.l+pad,x1=RW-sf.r-pad,y0=sf.t+pad,y1=RH-sf.b-pad;Object.assign(g,{x0,x1,y0,y1,TB:44});
@@ -509,7 +508,7 @@ function priceHtml(s,r){   // the 11-29 comp: the price as Pep coins (gold when 
   if(s.slot==='basic')return `<span class="pc2 up"><span class="cns">${'<i class="on"></i>'.repeat(gain(s))}</span><b>↑</b>${W.pepWord}</span>`;   // the coins say how much Pep the Basic gives
   if(s.slot==='ruckus')return `<span class="pc2 cmb">${s.combo}%</span>`;
   const have=S.mem[S.actor].pep;let h='';for(let i=0;i<s.pep;i++)h+=`<i class="${i<have?'on':''}"></i>`;
-  return `<span class="pc2${s.pep>have?' no':''}"><span class="cns">${h}</span>${W.pepWord}</span>`;}
+  return `<span class="pc2${s.pep>have?' no':''}"><span class="cns">${h}</span>${s.pep} ${W.pepWord}</span>`;}
 function rowHtml(r){
   const s=r.s,hi=S.hi===s.id,why=whyNot(s),fl=flavs(s),af=aimedFoes(),side=S.side;
   let peeve=false,resist=false;
@@ -519,7 +518,7 @@ function rowHtml(r){
   const ic=S.rose?`<span class="em">${fl.map(f=>EMO[f]).join('')}</span>`:flIcon(fl[0]||'support');
   const kind=s.slot==='ruckus'?esc(kindWord(s)):esc(flavWord(s))+' '+esc(kindWord(s));
   const txt=esc(fill((hi&&S.det?s.desc:s.short)||'',{a:B3_CAST[S.actor].name,p:B3_CAST[partner()].name}))+(hi&&why&&s.slot==='ruckus'?` <b class="why">${esc(why[0].toUpperCase()+why.slice(1))}.</b>`:'');
-  if(hi)S.rib={plq:`<span class="rp">${flIcon(fl[0]||'support')}<b>${esc(s.slot==='ruckus'?kindWord(s):flavWord(s))}</b></span>`,txt};   // what the ribbon says beside the list
+  if(hi)S.rib={plq:`<span class="rp">${flIcon(fl[0]||'support')}<b>${esc(s.slot==='ruckus'?kindWord(s):flavWord(s))}</b></span>`,txt,top:priceHtml(s,r)+wk,id:s.id,poor:!!why};   // what the detail scroll under the highlighted row says
   const note='';
   const line=side!=='rib'&&(hi||S.det)?`<div class="dsc${hi?' open':''}" data-for="${s.id}">${hi?txt:esc(s.short||'')}</div>`:side==='rib'&&S.det&&!hi?`<div class="dsc" data-for="${s.id}">${esc(s.short||'')}</div>`:'';
   return `<div class="row${hi?' hi':''}${why?' poor':''}${r.basic?' basic':''}${s.slot==='ruckus'?' combo':''}${r.free?' free':''}${wk?' haswk':''}" data-sk="${s.id}" role="button" aria-pressed="${hi}">`
@@ -540,35 +539,35 @@ function secHtml(x){const spine=x.vibe?`<span class="vb v${x.vibe}">${FR('f-cres
   return `<div class="sec${x.vibe?' sv sv'+x.vibe+(S.rank?' rkd':''):' sb'}">${spine}${x.rows.map(rowHtml).join('')}</div>`;}
 function barHtml(){const k=ak();
   const sub=k.casual?'Casual Mode':S.rank?'Rank '+S.rank+(S.rank>=B3_RULES.rankUnlock.quirkA?': '+k.pri.subtitles[1]:': '+k.pri.subtitles[0]):'';
-  return `<div class="ttl" data-t="${esc(k.name)}">${esc(k.name)}</div>${sub?`<div class="tsub">${esc(sub)}</div>`:''}<div class="pnl">${FR('f-wood')}<div class="scr">${sections().map(secHtml).join(`<i class="rl">${FR('f-rail')}</i>`)}</div></div>`
+  const ttl=S.g&&S.g.mode==='wide'?k.name+'’s turn!':k.name;
+  return `<div class="ttl" data-t="${esc(ttl)}">${esc(ttl)}</div>${S.g&&S.g.mode==='wide'?`<div class="tdo" data-t="Choose an ability">Choose an ability</div>`:''}${sub?`<div class="tsub">${esc(sub)}</div>`:''}<div class="pnl">${FR('f-wood')}<div class="scr">${sections().map(secHtml).join(`<i class="rl">${FR('f-rail')}</i>`)}</div></div>`
     +(S.keys&&!S.g.up?'<div class="keys">Up and down: move. Left and right: aim. Enter: use.</div>':'');}
-// The ribbon of the highlighted move (wide screens). One strip, as tall as its row plus 4 px above and below, laid over the list:
-// [picture][name][price, Weak!] | a dashed brass seam on the frame's right border | [flavor pill][the move's line], ending in a swallowtail.
-// It unrolls left to right (220 ms) when another move is highlighted. It never jumps above the row and nothing folds open inside the list.
-function placeRibbon(bar,scr,g,r,moved){
-  const old=bar.querySelector('.ability-ribbon');if(old)old.remove();const hi=scr.querySelector('.row.hi'),pn=bar.querySelector('.pnl');
+// The detail scroll of the highlighted move (wide screens; Tom 12-01, comp-1201-select). The highlighted row is gold; a parchment scroll hangs
+// from its right end, inside the frame's right edge: the price and Weak! line, the flavor pill, the move's line (the full rules with Details on)
+// and a Use button. It may hang below the frame, never onto the party cards or off the screen. It replaces the unrolling ribbon of 11-30.
+function placeScroll(bar,scr,g,r,moved){
+  const old=bar.querySelector('.dscroll');if(old)old.remove();const hi=scr.querySelector('.row.hi');
   if(g.mode!=='wide'||!hi||!S.rib||S.phase!=='turn')return;
-  const z=g.z||1,B=bar.getBoundingClientRect(),H=hi.getBoundingClientRect(),P=pn.getBoundingClientRect(),SC=scr.getBoundingClientRect();
-  if(H.bottom<SC.top+8||H.top>SC.bottom-8)return;   // scrolled out of the list's window
-  const left=(H.left-B.left)/z-4,top=(H.top-B.top)/z-4,rowW=H.width/z,rowH=H.height/z,seam=(P.right-B.left)/z-left-4,avail=g.W-8-(r.x+(P.right-B.left)/z)-2;
-  const rb=document.createElement('div');rb.className='ability-ribbon';
-  const c=hi.cloneNode(true);c.classList.add('ribrow');c.removeAttribute('data-sk');c.removeAttribute('aria-pressed');c.removeAttribute('role');const fr=c.querySelector('.fr');if(fr)fr.remove();
-  rb.innerHTML=`<div class="rbg"></div><i class="seam" style="left:${seam}px"></i><div class="rx" style="left:${seam+9}px;width:${Math.max(120,avail-9-(S.det?32:20))}px"><span class="ri">${S.rib.plq}<span class="tx">${S.rib.txt}</span></span></div><i class="curl"></i>`;
-  c.style.width=rowW+'px';c.style.margin='0';delete c.dataset.grown;rb.insertBefore(c,rb.children[1]);
-  Object.assign(rb.style,{left:left+'px',top:top+'px',height:(rowH+8)+'px'});bar.appendChild(rb);
-  // as wide as its words need, never past the screen; taller only when the words need more than the row's height (Details on)
-  const rx=rb.querySelector('.rx'),ri=rx.querySelector('.ri');rx.style.width='max-content';const need=Math.min(rx.offsetWidth+2,Math.max(120,avail-9-(S.det?32:20)));rx.style.width=need+'px';
-  const extra=Math.max(0,ri.offsetHeight-(rowH+8)+6);if(extra&&!hi.dataset.grown){hi.dataset.grown=1;hi.style.marginTop=hi.style.marginBottom=(Math.ceil(extra/2)+4)+'px';{const m=Math.ceil(extra/2)+6,h2=hi.getBoundingClientRect(),s2=scr.getBoundingClientRect(),b0=(h2.bottom-s2.top)/z+m-scr.clientHeight;if(b0>0)scr.scrollTop+=b0;const t0=(hi.getBoundingClientRect().top-s2.top)/z-m;if(t0<0)scr.scrollTop+=t0;}return placeRibbon(bar,scr,g,r,moved);}
-  if(hi.dataset.grown){const mg=(parseFloat(hi.style.marginTop)||4)-4;rb.style.top=(top-mg)+'px';rb.style.height=(rowH+8+2*mg)+'px';c.style.top=(4+mg)+'px';}
-  rb.style.width=(seam+9+need+(S.det?34:22))+'px';
-  const key=S.actor+':'+S.hi+':'+S.state;if(moved||S.ribKey===key)rb.classList.add('still');S.ribKey=key;
+  const z=g.z||1,B=bar.getBoundingClientRect(),H=hi.getBoundingClientRect(),SR=scr.getBoundingClientRect(),P=bar.querySelector('.pnl').getBoundingClientRect();
+  if(H.bottom<SR.top+6||H.top>SR.bottom-6)return;   /* the row is scrolled out of the list's window */
+  const d=document.createElement('div');d.className='dscroll'+(S.rib.poor?' poor':'');
+  d.innerHTML=`<i class="dbg"></i><div class="dtop">${S.rib.top}</div>${S.rib.plq}<p class="tx">${S.rib.txt}</p><button type="button" class="use" data-use="${S.rib.id}"${S.rib.poor?' disabled':''}>Use</button><i class="curl"></i>`;
+  bar.appendChild(d);
+  const w=S.det&&r.w>=300?132:108,right=(P.right-B.left)/z-7;let top=(H.top-B.top)/z-2;
+  Object.assign(d.style,{left:(right-w)+'px',width:w+'px',top:top+'px'});
+  /* it never reaches the party cards or the screen's bottom: it slides up along the frame's edge instead */
+  /* measured from its laid-out size: the drop-down animation starts squashed */
+  const d0=d.getBoundingClientRect(),dr={left:d0.left,right:d0.left+d.offsetWidth*z,top:d0.top,bottom:d0.top+d.offsetHeight*z};let lim=innerHeight-6;
+  for(const e of document.querySelectorAll('#cards .pc,#cards .pp,#cards .fc2')){const c=e.getBoundingClientRect();if(c.width&&dr.right>c.left+2&&dr.left<c.right-2)lim=Math.min(lim,c.top-6);}
+  if(dr.bottom>lim){top=Math.max(4-B.top/z,top-(dr.bottom-lim)/z);d.style.top=top+'px';}
+  const key=S.actor+':'+S.hi+':'+S.state+':'+S.det;if(moved||S.ribKey===key)d.classList.add('still');S.ribKey=key;
 }
 function showBar(slide){
   const bar=$('bar'),g=S.g;const wasShown=bar.classList.contains('show');
   const r=g.up?{x:g.sheet.x+6,w:g.sheet.w-12,top:g.sheet.y,bottom:g.sheet.y+g.sheet.h}:g.bar;let scr;
-  // wide screens: the highlighted move is ONE gold ribbon that runs from its name out past the frame with the flavor and the move's line (Tom 11-30 17:52)
+  // wide screens: the highlighted move's details hang from its row as a scroll (placeScroll); S.side 'rib' keeps the note out of the list itself
   S.rib=null;for(const side of g.mode==='wide'?['rib']:[false]){S.side=side;
-    bar.innerHTML=barHtml();bar.className=(side?'rib':'')+(r.w<300?' nw':'');/* nw: the narrow list (several monsters) keeps the small gap before the price */bar.style.display='flex';bar.style.visibility='hidden';scr=bar.querySelector('.scr');
+    bar.innerHTML=barHtml();bar.className=(side?'rib':'')+(S.det?' det':'')+(r.w<300?' nw':'');/* nw: the narrow list (several monsters) keeps the small gap before the price */bar.style.display='flex';bar.style.visibility='hidden';scr=bar.querySelector('.scr');
     Object.assign(bar.style,{left:r.x+'px',width:r.w+'px',top:r.top+'px',maxHeight:(r.bottom-r.top)+'px',height:g.up?(r.bottom-r.top)+'px':'auto'});
     break;}
   // rows sit inside sections, so the highlighted row is measured against the scroll box
@@ -578,13 +577,13 @@ function showBar(slide){
   /* the pointer on the frame's right edge, at the acting member's shoulder height (wide screens) */
   const pn=bar.querySelector('.pnl');
   if(g.act&&pn){const bk=document.createElement('i');bk.className='beak';const y=g.act.y-r.top-pn.offsetTop;bk.style.top=Math.max(16,Math.min(pn.offsetHeight-30,y))+'px';pn.appendChild(bk);
-    const hr=bar.querySelector('.row.hi'),br=bk.getBoundingClientRect(),rr=hr&&hr.getBoundingClientRect();if(rr&&br.bottom>rr.top&&br.top<rr.bottom)bk.classList.add('hid');}   /* the gold band of the highlighted row takes the pointer's place when they meet */
-  placeRibbon(bar,scr,g,r);const so=scr.onscroll;scr.onscroll=()=>{so&&so();placeRibbon(bar,scr,g,r,true);};
+}
+  placeScroll(bar,scr,g,r);const so=scr.onscroll;scr.onscroll=()=>{so&&so();placeScroll(bar,scr,g,r,true);};
   /* a turn change slides the list from where it stood to the new member (180 ms) */
   const ox=parseFloat(bar.dataset.x),nx=r.x;bar.dataset.x=nx;
   bar.style.visibility='';bar.style.display='';
   if(slide==='slide'&&ox&&Math.abs(ox-nx)>1){bar.style.transition='none';bar.style.left=ox+'px';void bar.offsetWidth;bar.style.transition='left .18s ease-out';bar.style.left=nx+'px';}else bar.style.transition='none';
-  bar.classList.add('show');if(S.side)bar.classList.add('rib');if(slide==='none'||(slide===null&&wasShown))bar.style.animation='none';else bar.style.animation='';   /* a state switch shows the list at once: no fade-in frame without it */
+  bar.classList.add('show');if(S.side)bar.classList.add('rib');if(S.det)bar.classList.add('det');if(slide==='none'||(slide===null&&wasShown))bar.style.animation='none';else bar.style.animation='';   /* a state switch shows the list at once: no fade-in frame without it */
 }
 
 // ---------------------------------------------------------------- playing a turn
@@ -650,6 +649,7 @@ document.addEventListener('click',e=>{
   if(t.closest('[data-close]')){S.sheet=null;render(true);return;}
   if(t.closest('[data-cont]')){S=null;setState('start');return;}
   {const rp=t.closest('[data-rp]');if(rp){repickTap(rp.dataset.rp);return;}if(t.closest('[data-rpgo]')){repickGo();return;}}
+  {const u=t.closest('[data-use]');if(u){S.keys=false;if(!u.disabled)tapMove(u.dataset.use);return;}if(t.closest('.dscroll'))return;}
   const r=t.closest('[data-sk]')||(t.closest('.dsc.open')&&{dataset:{sk:t.closest('.dsc.open').dataset.for}});if(r){S.keys=false;tapMove(r.dataset.sk);return;}
   const pl=t.closest('#plate');if(pl&&pl.dataset.foe&&S.look&&S.look.f){S.sheet={f:S.look.f};render(true);return;}
   const f=t.closest('[data-foe]');if(f){tapFoe(f.dataset.foe);return;}
