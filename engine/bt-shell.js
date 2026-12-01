@@ -3,11 +3,10 @@
 // Everything Battle 3 used to borrow from the first battle engine (engine/battle2*.js) lives here under bt names, moved and not copied; the
 // battle files that are still loaded call these names too.
 //   BT.result   how the last fight ended ('win', 'lose', 'flee', 'shell', 'run'): the story's {battle} step and the boss flag read it.
-//   BT.lab      the Battle Lab scenery flags the backdrop reads (set while the old Lab fights play).
 //   BT.oldFight the fight door's second choice, set by the old path while it is still loaded.
 //   startBattle the ONE fight door: map monsters (engine/overworld.js) and the story's {battle} step (engine/story.js) both call it.
 //   bt...       painted meters, escape, thumbnails, portraits, screen to canvas, flipped monsters, the purse.
-const BT={result:null,lab:null,oldFight:null};
+const BT={result:null,oldFight:null};
 
 // ---------- The fight door ----------
 // Battle 3 takes the fight when it has a plan for it (engine/b3-story.js b3sStart: the ADMIN switch, the party, a formation). Anything else

@@ -535,7 +535,7 @@ function startFight(kind,i,name){
 // ---- dash3: Take me there. A play card's `jump` (docs/DASHBOARD.md "Take me there", checked by tools/board_check.py) is one of
 //   {chapter:N}                       the game's own chapter jump (N 1 to 20, or "B" for the bonus), as the strip's chapter buttons do
 //   {chapter:N, map:'id', flags:[..]} the same, then the game is put on that map (`__LE.go`) with those story flags set (`setFlag`)
-//   {fight:'new'|'lab', i:N}          a test fight of data/battle-lab-index.json (b3 for new, b2 for lab), as the strip's fight list does
+//   {fight:'new', i:N}                a test fight of data/battle-lab-index.json (b3), as the strip's fight list does
 function afterChapter(n,then){   // wait until the chapter is up (the title is gone and the game has a map), then place the game
  var t0=Date.now(),iv=setInterval(function(){
   var up=gEval("typeof STORY==='object'&&STORY.mode==='full'&&STORY.chapter==="+n+"&&!splash.active&&!!__LE.map");
@@ -554,8 +554,8 @@ function afterChapter(n,then){   // wait until the chapter is up (the title is g
 function takeMeThere(j){
  if(!j||typeof j!=='object')return false;
  if(j.fight){
-  var kind=j.fight==='lab'?'lab':'new',list=(kind==='lab'?(labIndex&&labIndex.b2):(labIndex&&labIndex.b3))||[],e=list.filter(function(x){return x.i===j.i;})[0];
-  startFight(kind,j.i,e?e.name:'Test fight '+j.i);return true;
+  var list=(labIndex&&labIndex.b3)||[],e=list.filter(function(x){return x.i===j.i;})[0];
+  startFight('new',j.i,e?e.name:'Test fight '+j.i);return true;
  }
  if(j.chapter!=null){jumpChapter(j.chapter,(j.map||(j.flags&&j.flags.length))?j:null);return true;}
  return false;
@@ -669,13 +669,12 @@ function placeStrip(){
 function renderFights(){
  if(!labIndex)return;
  var fl=$('fl');fl.innerHTML='';
- var b3=labIndex.b3||[],b2=labIndex.b2||[],list=showAll?b3:b3.slice(0,5);
+ var b3=labIndex.b3||[],list=showAll?b3:b3.slice(0,5);
  function row(kind,e){
   var b=sbtn('ft','<span class="a"></span>',function(){startFight(kind,e.i,e.name);},'ft-'+kind+e.i);
   b.firstChild.textContent=e.name;b.setAttribute('data-f',kind+e.i);fl.appendChild(b);
  }
  list.forEach(function(e){row('new',e);});
- if(showAll&&b2.length){fl.appendChild(el('div','sh','Old Battle Lab fights'));b2.forEach(function(e){row('lab',e);});}
  var more=el('button','lk',showAll?'Show the first five':'Show all '+b3.length+' test fights');more.type='button';more.id='ft-more';
  more.onclick=function(){showAll=!showAll;renderFights();stripState();};fl.appendChild(more);
 }

@@ -6,13 +6,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 OUT = os.path.join(ROOT, 'tools', 'night', 'tests.json')
 NGROUPS = 6
 HEAVY = {'tools/b3_test.py': 60, 'tools/cut_natural_test.py': 8, 'tools/art-library/clipgen_test.py': 3, 'tools/voice-learn/voicegen_test.py': 2,
-         'tools/wanproof_test.py': 10, 'tools/clip_review_test.py': 5, 'tools/ch7_test.py': 6, 'tools/closeup_test.py': 4}
+         'tools/wanproof_test.py': 10, 'tools/ch7_test.py': 6, 'tools/closeup_test.py': 4}
 KNOWN = {'tools/ch20_test.py': 'on the failing list in claude/next.md', 'tools/ch17_test.py': 'on the failing list in claude/next.md',
          'tools/griffith_test.py': 'on the failing list in claude/next.md', 'tools/quest_test.py': 'on the failing list in claude/next.md',
          'tools/rooms_test.py': 'on the failing list in claude/next.md (tomsuite)', 'tools/grands_walk_test.py': 'on the failing list in claude/next.md',
          'tools/art-library/test.py': 'on the failing list in claude/next.md', 'tools/terminal_test.py': 'on the failing list in claude/next.md',
-         'tools/sw_test.py': 'checks 3 and 4a fail (claude/next.md)', 'tools/clip_kinds_test.py': 'failing since b3s8 (claude/next.md)',
-         'tools/clip_review_test.py': 'failing since b3s8 (claude/next.md)'}
+         'tools/sw_test.py': 'checks 3 and 4a fail (claude/next.md)'}
 SKIP = {'tools/reaction_test.py': 'harness that needs a cases file, not a test on its own',
         'tools/boss_stage_test.py': 'harness that needs a cases file (about 40 minutes), not a nightly test',
         'tools/boss_finale_test.py': 'harness that needs a cases file, not a test on its own'}

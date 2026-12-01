@@ -1264,35 +1264,3 @@ const B2_TOMBOS=[
     desc:'The long table seats everyone, and each place sets off a little light that joins the rest into one big heart. No damage: every enemy warms up, the party heals 40%, loses its debuffs, and gets 3 VP.'}
 ];
 
-// ---- Battle Lab: test fights reached from the title screen until the full game opens. ----
-// Battle Lab: one fight per chapter boss, chapters 1 to 20 (chapter 20 has two). Paged in engine/splash.js. Chapter 18's boss cannot be beaten by design.
-const B2_LAB=[
-  {ch:0,name:'CHAPTER 1 REVIEW',sub:'Watch chapter 1\'s battle clips in a real fight: tap PLAY on a clip (or PLAY ALL) and send REDO with a note on what looks wrong. Mudling, Pond Grump, Bog Toad and Log Lump wait on the field.',clip:true,review:'Chapter 1',party:['tom','grace','rose','deedee'],level:12,foes:[['mudling','front'],['grump','front'],['toad','front'],['log','front']]},
-  {ch:0,name:'CHAPTER 1 REVIEW: THE BIG ONE',sub:'The same review with The Big One on the field: its idle and its attack clips.',clip:true,review:'Chapter 1',party:['tom','grace','rose','deedee'],level:12,foes:[['bigone','front']]},
-  {ch:0,name:'CLIP TEST: ROSE',sub:'Animation test. Pick ATTACK, then Boop: Rose plays her video-made Boop. The Mudling moves on its own.',clip:true,clips:['rose_boop','rose_sleep','mudling_idle'],party:['tom','grace','rose'],level:12,foes:[['irongill','front'],['mudling','front']]},
-  {ch:0,name:'JUSTIN’S TRYOUT',sub:'Test fight. Tom, Grace, Rose and Justin, every move unlocked.',party:['tom','grace','rose','justin'],level:12,foes:[['irongill','front']]},
-  {ch:0,name:'SOLO',sub:'Test fight. Pick anyone, alone, every move unlocked. Nobody can be hurt. Leave with EXIT.',solo:true,party:['justin'],level:12,foes:[['irongill','front']]},
-  {ch:0,name:'OLIVIA\u2019S TRYOUT',sub:'Test fight. Tom, Grace, Rose and Olivia, every move unlocked.',party:['tom','grace','rose','olivia'],level:12,foes:[['irongill','front']]},
-  {ch:1,name:'THE BIG ONE',sub:'Chapter 1. Tom, Grace, Rose and Deedee.',party:['tom','grace','rose','deedee'],level:4,foes:[['bigone','front']]},
-  {ch:2,name:'THE BIG SHAKE',sub:'Chapter 2. Tom, TNB and Nara.',party:['tom','tnb','nara'],level:4,la:true,foes:[['bigshake','front']]},
-  {ch:3,name:'OLD IRON-GILL',sub:'Chapter 3. Tom, Grace, Rose and Boppy.',party:['tom','grace','rose','boppy'],level:6,foes:[['irongill','front']]},
-  {ch:4,name:'THE DIRECTOR’S CUT',sub:'Chapter 4. Tom, TNB and Nara.',party:['tom','tnb','nara'],level:7,la:true,studio:true,foes:[['directorscut','front']]},
-  {ch:5,name:'THE RED PEN',sub:'Chapter 5. Tom, Grace, Rose and Amy.',party:['tom','grace','rose','amy'],level:8,school:true,cafe:true,foes:[['redpen','front']]},
-  {ch:6,name:'CHAIRMAN CHEEKS',sub:'Chapter 6. Tom, TNB and Nara.',party:['tom','tnb','nara'],level:9,la:true,oak:true,crown:true,foes:[['chairman','front']]},
-  {ch:7,name:'THE UNREAD',sub:'Chapter 7. Tom, Grace and Rose.',party:['tom','grace','rose'],level:10,stacks:true,readroom:true,foes:[['unread','front']]},
-  {ch:8,name:'OLD IRONBELLY',sub:'Chapter 8. Tom, TNB and Nara.',party:['tom','tnb','nara'],level:11,la:true,barn:true,boiler:true,foes:[['ironbelly','front']]},
-  {ch:9,name:'THE MIRRORBALL',sub:'Chapter 9. Tom, Deedee and Boppy.',party:['tom','deedee','boppy'],level:12,club:true,dome:true,foes:[['mirrorball','front']]},
-  {ch:10,name:'THE LAST CALL',sub:'Chapter 10. Tom, Grace, Rose and Amy.',party:['tom','grace','rose','amy'],level:13,term:true,gate:true,foes:[['lastcall','front']]},
-  {ch:11,name:'FINAL CALL',sub:'Chapter 11. Tom, Grace, Rose and Amy.',party:['tom','grace','rose','amy'],level:14,term:true,gate:true,foes:[['finalcall','front']]},
-  {ch:12,name:'GRIDLOCK PRIME',sub:'Chapter 12. Tom, Grace, Rose and Amy.',party:['tom','grace','rose','amy'],level:15,la:true,foes:[['gridlockprime','front']]},
-  {ch:13,name:'DRILL WORM',sub:'Chapter 13. Tom, Amy, TNB and Nara.',party:['tom','amy','tnb','nara'],level:17,la:true,foes:[['drillworm','front']]},
-  {ch:14,name:'WARDEN BOPPY',sub:'Chapter 14. Tom, Amy, Grace and Rose.',party:['tom','amy','grace','rose'],level:19,foes:[['warden','front']]},
-  {ch:15,name:'HUSH-9 FINAL FORM',sub:'Chapter 15. Tom, Amy, Grace and Rose.',party:['tom','amy','grace','rose'],level:20,foes:[['hush9final','front']]},
-  {ch:16,name:'MARLOWE TRANSFORMED',sub:'Chapter 16. Tom, Amy, TNB and Nara.',party:['tom','amy','tnb','nara'],level:22,la:true,foes:[['marlowe16','front']]},
-  {ch:17,name:'THE TWIN LENSES',sub:'Chapter 17. Tom, Grace, Rose and Amy.',party:['tom','grace','rose','amy'],level:24,la:true,foes:[['twinlens','front']]},
-  {ch:18,name:'JULIAN VANCE',sub:'Chapter 18. Survival fight, cannot be won. Tom, Grace, Rose and Amy.',party:['tom','grace','rose','amy'],level:25,la:true,foes:[['vance','front']]},
-  {ch:19,name:'THE OBLIVION CENSOR',sub:'Chapter 19. Tom, Grace, Rose and Amy.',party:['tom','grace','rose','amy'],level:25,la:true,foes:[['censor','front']]},
-  {ch:20,name:'THE CHRONOS-LEVIATHAN',sub:'Chapter 20. Tom, Grace, Rose and Amy.',party:['tom','grace','rose','amy'],level:27,foes:[['leviathan','front']]},
-  {ch:20,name:'JULIAN, LAST FIGHT',sub:'Chapter 20. Tom, Grace, Rose and Amy.',party:['tom','grace','rose','amy'],level:27,foes:[['julian','front']]}
-];
-const B2_LAB_BAG=['bandage','bandage','juice','lemonade','balloon','cushion','goldstar','whistle'];

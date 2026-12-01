@@ -1,71 +1,72 @@
-# SOLO test (Battle Lab > SOLO): the fighter picker lists every playable member, a solo fight starts with just that member,
-# HP never drops for either side, RUN does nothing, and the EXIT button at the top is the only way out (it returns to the picker).
-# Usage (repo root):  python3 tools/solo_test.py     (env CHROMIUM = chromium binary, optional; IDS=justin,olivia to limit)
-import threading, http.server, socketserver, functools, os
+# Battle Lab SOLO test (labsolo1): Solo runs on Battle 3 (the battle with the videos), not on battle 2.
+# For every fighter Solo offers: pick the fighter, then each Vibe from the splash lists; the fight starts with that member alone against
+# The Big One, the picked Vibe is the Primary and the next one the Secondary, both mastered, so every Skill of both is in the deck.
+# Then every move in the deck is used once (Pep must be full at every turn), the monster's turns land, nobody in the family loses HP,
+# The Big One never goes below 1 HP, and EXIT comes back to that fighter's Vibe list with the same Vibe picked.
+# Saves tools/shots/solo-<id>-portrait.png (and landscape for Tom).
+# Usage (repo root):  python3 tools/solo_test.py     (env CHROMIUM = chromium binary, optional; IDS=tom,grace to limit; VIBES=all for every Vibe, default the first)
+import threading, http.server, socketserver, functools, os, sys
 from playwright.sync_api import sync_playwright
-HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
-SHOTS=os.path.join(HERE,'shots'); os.makedirs(SHOTS,exist_ok=True)
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SHOTS=os.path.join(ROOT,'tools','shots'); os.makedirs(SHOTS,exist_ok=True)
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
-socketserver.TCPServer.allow_reuse_address=True
-srv=socketserver.TCPServer(('127.0.0.1',0),functools.partial(Q,directory=ROOT)); port=srv.server_address[1]
-threading.Thread(target=srv.serve_forever,daemon=True).start()
+class Srv(socketserver.ThreadingTCPServer): daemon_threads=True; allow_reuse_address=True
+srv=Srv(('127.0.0.1',0),functools.partial(Q,directory=ROOT)); threading.Thread(target=srv.serve_forever,daemon=True).start(); port=srv.server_address[1]
 fails=[]
-def wait_cmd(pg): pg.wait_for_function("()=>window.__LE.battle.state==='command'&&window.__LE.B2.actor&&window.__LE.B2.actor.side==='party'",timeout=40000)
+def need(c,msg):
+    if not c: fails.append(msg); print('FAIL',msg)
+STATE="""()=>({act:B3.active,ui:B3.ui,state:battle.state,actor:B3.actor&&B3.actor.id,party:B3.F.party.map(u=>[u.id,u.hp,u.maxHp,u.pep,u.vibe,u.pocket,u.skills.length]),
+  foes:B3.F.foes.map(f=>[f.id,f.hp,f.maxHp]),solo:!!B3.cfg.solo,turns:B3.F.turnLog.length,over:B3.F.over,deck:B3.deck.map(e=>[e.id,e.can.ok,e.cost])})"""
+def wait_turn(pg,ms=90000):
+    pg.wait_for_function("()=>B3.active&&battle.state==='command'&&B3.ui==='deck'&&!!B3.actor",timeout=ms)
+kw={}
+if os.environ.get('CHROMIUM'): kw['executable_path']=os.environ['CHROMIUM']
 with sync_playwright() as pw:
-    kw={'args':['--headless=new','--no-proxy-server']}
-    if os.environ.get('CHROMIUM'): kw['executable_path']=os.environ['CHROMIUM']
     br=pw.chromium.launch(**kw)
     pg=br.new_page(viewport={'width':430,'height':860}); errs=[]
-    pg.on('pageerror',lambda e: errs.append(str(e))); pg.on('console',lambda m: errs.append(m.text) if m.type=='error' else None)
-    pg.goto(f'http://127.0.0.1:{port}/index.html'); pg.wait_for_function('()=>window.__LE&&window.__LE.b2Start'); pg.wait_for_timeout(1500)
-    names=pg.evaluate("()=>B2_LAB.map(l=>l.name)"); print('lab entries:',names[:5])
-    if 'SOLO' not in names: fails.append('no SOLO entry')
-    if any('SOLO' in n and n!='SOLO' for n in names): fails.append('old *SOLO entries still listed: '+str(names))
-    idx=names.index('SOLO')
-    pg.evaluate(f"()=>{{ splash.active=true; document.getElementById('splash').hidden=false; splash.labPage=Math.floor({idx}/SPLASH_LAB_PER); splashSetMode('lab'); splashPick(splash.list.findIndex(c=>c.name==='SOLO')); }}")   # by name: NEW BATTLE (Battle 3) sits first on every Lab page
-    pg.wait_for_timeout(500)
-    mode=pg.evaluate("()=>splash.mode"); picker=pg.evaluate("()=>splash.list.map(c=>c.name)")
-    print('mode',mode,'picker',picker)
-    if mode!='solo': fails.append('SOLO did not open the picker: '+mode)
-    for need in ('JUSTIN','OLIVIA','TOM','GRACE','ROSE','AMY','DEEDEE','BOPPY','TNB','NARA','BACK'):
-        if need not in picker: fails.append('picker lacks '+need)
-    pg.screenshot(path=os.path.join(SHOTS,'solo-picker-portrait.png'))
-    ids=os.environ.get('IDS'); ids=ids.split(',') if ids else pg.evaluate("()=>SPLASH_SOLO_CAST")
-    for n,who in enumerate(ids):
-        pg.evaluate(f"()=>{{ splash.active=true; document.getElementById('splash').hidden=false; splashSetMode('solo'); splash.soloIdx={idx}; }}")
-        pg.evaluate(f"()=>splashLab({idx},'{who}')"); wait_cmd(pg); pg.wait_for_timeout(400)
-        info=pg.evaluate("()=>({party:B2.party.map(p=>p.id),foes:B2.foes.length,solo:!!B2.cfg.solo,exit:!document.getElementById('b7-exit').hidden})")
-        print(who,info)
-        if info['party']!=[who]: fails.append(f'{who}: party is {info["party"]}')
-        if not info['solo'] or not info['exit']: fails.append(f'{who}: solo/exit flags {info}')
-        # hurt everybody as hard as possible: hp must not move and the fight must not end
-        pg.evaluate("()=>{ for(const u of B2.units){ u.hp=0; u.hp-=9999; u.dead=false; } }")
-        st=pg.evaluate("()=>({p:B2.party[0].hp,pm:B2.party[0].maxHp,f:B2.foes[0].hp,fm:B2.foes[0].maxHp,live:b2LiveFoes().length,active:B2.active})")
-        if st['p']!=st['pm'] or st['f']!=st['fm'] or not st['live'] or not st['active']: fails.append(f'{who}: hp not locked {st}')
-        # play a few turns with the keyboard: Attack, first move, confirm target
-        for t in range(3):
-            wait_cmd(pg)
-            for _ in range(3): pg.keyboard.press('Enter'); pg.wait_for_timeout(350)
-            pg.wait_for_timeout(2500)
-            try: wait_cmd(pg)
-            except Exception as e: fails.append(f'{who}: no command after turn {t}'); break
-        st=pg.evaluate("()=>({p:B2.party[0].hp,pm:B2.party[0].maxHp,f:B2.foes[0].hp,fm:B2.foes[0].maxHp,active:B2.active,round:B2.round})")
-        print('  after turns',st)
-        if st['p']!=st['pm'] or st['f']!=st['fm'] or not st['active']: fails.append(f'{who}: hp or fight changed {st}')
-        # RUN does nothing; bag has no EXIT LAB row
-        steps=pg.evaluate("()=>b2RunSteps(B2.actor).length"); 
-        if not pg.evaluate("()=>B2.active"): fails.append(f'{who}: RUN ended the fight')
-        if who in ('justin','olivia','tom'):
-            pg.screenshot(path=os.path.join(SHOTS,f'solo-{who}-portrait.png'))
-        # EXIT at the top ends it and returns to the picker
-        pg.click('#b7-exit'); pg.wait_for_function("()=>!window.__LE.B2.active",timeout=15000); pg.wait_for_timeout(900)
-        back=pg.evaluate("()=>({mode:splash.mode,active:splash.active})"); print('  after exit',back)
-        if back['mode']!='solo' or not back['active']: fails.append(f'{who}: exit did not return to the picker {back}')
-    # landscape look at the picker and a fight
-    pg.evaluate("()=>{ document.documentElement.classList.add('landscape'); }"); pg.set_viewport_size({'width':860,'height':430}); pg.wait_for_timeout(500)
-    pg.screenshot(path=os.path.join(SHOTS,'solo-picker-landscape.png'))
-    print('errors:',errs[:5])
-    if errs: fails.append('console errors: '+str(errs[:3]))
+    pg.on('pageerror',lambda e: errs.append('page error: '+str(e)))
+    pg.goto(f'http://127.0.0.1:{port}/index.html?go=solo'); pg.wait_for_function("()=>window.__LE&&window.__LE.b3LabSolo&&typeof splash==='object'&&splash.mode==='solo'",timeout=180000); pg.wait_for_timeout(800)
+    cast=pg.evaluate("()=>b3SoloCast()"); names=pg.evaluate("()=>splash.list.map(c=>c.name)"); print('Solo fighters:',names)
+    need(len(cast)>=10 and names[-1]=='BACK' and len(names)==len(cast)+1,f'?go=solo opens the fighter list, one row per fighter with a Battle 3 kit: {names}')
+    pg.screenshot(path=os.path.join(SHOTS,'solo-picker.png'))
+    want=[x for x in os.environ.get('IDS','').split(',') if x] or cast
+    for k,id in enumerate(cast):
+        if id not in want: continue
+        pg.evaluate("(i)=>{ const el=document.getElementById('splash'); el.hidden=false; el.classList.remove('out'); splash.active=true; splashSetMode('solo'); splashPick(i); }",k); pg.wait_for_timeout(300)
+        vibes=pg.evaluate("(id)=>B3_CAST[id].vibes",id); rows=pg.evaluate("()=>splash.list.map(c=>c.name)")
+        need(pg.evaluate("()=>splash.mode")=='soloVibe' and len(rows)==len(vibes)+1,f'{id}: the fighter row opens the Vibe list: {rows}')
+        picks=range(len(vibes)) if os.environ.get('VIBES')=='all' else [0]
+        for vi in picks:
+            pg.evaluate("(i)=>{ B7.speed=2; splashPick(i); }",vi)
+            wait_turn(pg); pg.wait_for_timeout(400)
+            s=pg.evaluate(STATE); u=s['party'][0]
+            need(s['solo'] and len(s['party'])==1 and u[0]==id and [f[0] for f in s['foes']]==['bigone'],f'{id}/{vibes[vi]}: alone against The Big One on Battle 3 ({s["party"]}, {s["foes"]})')
+            nxt=vibes[(vi+1)%len(vibes)]
+            need(u[4]==vibes[vi] and u[5]==nxt,f'{id}/{vibes[vi]}: Primary {vibes[vi]} and Secondary {nxt} ({u[4]}, {u[5]})')
+            allsk=pg.evaluate("([a,b])=>[...new Set([...B3_VIBES[a].skills,...B3_VIBES[b].skills])].filter(x=>B3_SKILLS[x]&&B3_SKILLS[x].built!==false)",[vibes[vi],nxt])
+            deck=[e[0] for e in s['deck']]
+            need(all(x in deck for x in allsk),f'{id}/{vibes[vi]}: every Skill of both Vibes is in the deck (missing {[x for x in allsk if x not in deck]})')
+            hp0=u[1]; used=0
+            if vi==0 and k==0: pg.screenshot(path=os.path.join(SHOTS,f'solo-{id}-portrait.png'))
+            for mv in [e[0] for e in s['deck'] if not e[0].startswith('ruckus:')]:
+                wait_turn(pg); st=pg.evaluate(STATE)
+                need(st['party'][0][3]==pg.evaluate("()=>B3_RULES.pep.max"),f'{id}: Pep is full at the start of the turn ({st["party"][0][3]})')
+                ok=pg.evaluate("(mv)=>{ const e=B3.deck.find(x=>x.id===mv); if(!e||!e.can.ok) return 'skip:'+(e?e.can.why:'not in deck'); const o=b3AimOpts(e)[0]||e.opts[0]; return b3Commit(mv,o?o.key:null)?'ok':'refused'; }",mv)
+                if ok=='ok': used+=1
+                elif not ok.startswith('skip'): need(False,f'{id}: {mv} was refused')
+            wait_turn(pg); st=pg.evaluate(STATE)
+            need(used>=2,f'{id}/{vibes[vi]}: at least two moves played ({used})')
+            need(st['turns']>used,f'{id}/{vibes[vi]}: The Big One took turns too ({st["turns"]} turns logged)')
+            need(st['party'][0][1]==hp0 and st['party'][0][1]==st['party'][0][2],f'{id}/{vibes[vi]}: nobody lost HP ({st["party"][0][1]}/{st["party"][0][2]})')
+            need(st['foes'][0][1]>=1 and not st['over'],f'{id}/{vibes[vi]}: The Big One is still standing and the fight goes on ({st["foes"]}, over {st["over"]})')
+            if k==0 and vi==0:
+                pg.evaluate("()=>window.__LE.toggleLayout()"); pg.wait_for_timeout(900); pg.screenshot(path=os.path.join(SHOTS,f'solo-{id}-landscape.png'))
+                pg.evaluate("()=>window.__LE.toggleLayout()"); pg.wait_for_timeout(500)
+            pg.click('#b3-exit'); pg.wait_for_function("()=>!B3.active&&splash.active",timeout=20000); pg.wait_for_timeout(300)
+            back=pg.evaluate("()=>({mode:splash.mode,sel:splash.sel,who:splash.soloWho})")
+            need(back=={'mode':'soloVibe','sel':vi,'who':id},f'{id}/{vibes[vi]}: EXIT comes back to the Vibe list on the same Vibe ({back})')
+            print(id,vibes[vi],'moves',used,'turns',st['turns'],'hp',st['party'][0][1],'foe',st['foes'][0][1])
+    need(not errs,f'no page errors {errs[:3]}')
     br.close()
-print('FAILS:',fails if fails else 'none'); raise SystemExit(1 if fails else 0)
+print('FAILS:',fails)
+raise SystemExit(1 if fails else 0)

@@ -14,7 +14,7 @@ precondition goes in the optional field `first` and `next` starts with the actio
 is the repo's data/board.json and git can read origin/main; otherwise every open card is checked.
 dash3 (docs/DASHBOARD.md "Take me there"): `jump` and `where` are only for a Tom card with ask play. `where` is "phone" (a check that needs touch, sound timing or speed;
 the board shows On your phone and the dashboard offers no Take me there), and a card with it has no `jump`. `jump` is {chapter: 1 to 20 or "B", map?: a map id (the dashboard test proves it opens),
-flags?: [story flag names]} or {fight: "new"|"lab", i: an `i` of data/battle-lab-index.json (b3 for new, b2 for lab)}; exactly one of chapter or fight, and map and flags only with chapter.
+flags?: [story flag names]} or {fight: "new", i: an `i` of the b3 list of data/battle-lab-index.json}; exactly one of chapter or fight, and map and flags only with chapter.
 Run: python3 tools/board_check.py [path]
      python3 tools/board_check.py --push <tag> [path]   the build being pushed must be on a card (tag equal, a part of it, or named in a history line)"""
 import json, os, re, sys
@@ -207,9 +207,9 @@ for c in d['cards']:
         if 'flags' in j and not (isinstance(j['flags'], list) and j['flags'] and all(isinstance(x, str) and x for x in j['flags'])): bad.append('%s: jump flags is a non-empty list of story flag names' % n)
         if ch == 'B' and ('map' in j or 'flags' in j): bad.append('%s: the bonus jump takes no map or flags' % n)
     else:
-        if j['fight'] not in ('new', 'lab'): bad.append('%s: jump fight is "new" or "lab"' % n)
-        elif not (isinstance(j.get('i'), int) and not isinstance(j.get('i'), bool) and j['i'] in {e.get('i') for e in LAB.get('b3' if j['fight'] == 'new' else 'b2', [])}):
-            bad.append('%s: jump i %r is not a test fight of data/battle-lab-index.json (%s)' % (n, j.get('i'), 'b3' if j['fight'] == 'new' else 'b2'))
+        if j['fight'] != 'new': bad.append('%s: jump fight is "new" (labsolo1: the old Battle Lab fights are gone)' % n)
+        elif not (isinstance(j.get('i'), int) and not isinstance(j.get('i'), bool) and j['i'] in {e.get('i') for e in LAB.get('b3', [])}):
+            bad.append('%s: jump i %r is not a test fight of data/battle-lab-index.json (b3)' % (n, j.get('i')))
         if 'map' in j or 'flags' in j: bad.append('%s: map and flags go with chapter, not fight' % n)
 if push_tag:
     def on_card(c):

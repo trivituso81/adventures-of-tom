@@ -48,7 +48,9 @@ summary i{margin-left:auto;font-style:normal;font-size:12px;color:#b9b3e6;font-w
 <script>
 // battle-lab.html (battlelab2): the Battle Lab's own address and page. Like admin.html it loads no game code: the difficulty toggles sit at
 // the top, every fight is one link, and a tap opens index.html straight into that fight (splashGoTool in engine/splash.js).
-// Fights sit in collapsed categories and subcategories. The fight names come from data/battle-lab-index.json (node tools/battle_lab_index.js). Default difficulty is HARD.
+// SOLO sits on top (index.html?go=solo opens its fighter picker); the test fights sit in one collapsed category, a subcategory per chapter.
+// labsolo1 (2026-11-30): the old battle 2 fights (boss fights, Chapter 1 review, clip tests, tryouts) are gone, and the category that held the
+// new battle's fights is now Test fights. The fight names come from data/battle-lab-index.json (node tools/battle_lab_index.js). Default difficulty is HARD.
 var DIFFS=[['rose','EASY','Softer monsters'],['grace','MEDIUM','As designed'],['director','HARD','Tougher monsters']],KEY='aot-diff';
 function get(){try{var d=localStorage.getItem(KEY);return DIFFS.some(function(x){return x[0]===d;})?d:null;}catch(e){return null;}}
 var PICK=null;
@@ -86,15 +88,10 @@ function build(d){
   if(x){(byCh[x[1]]=byCh[x[1]]||[]).push(a);}else{other.push(a);}});
  var nb=Object.keys(byCh).sort(function(a,b){return a-b;}).map(function(c){return ['Chapter '+c,byCh[c]];});
  nb.push(['Other fights and states',other]);
- cat(m,'New battle system',nb);
- var rev=[],clip=[],tri=[],boss={};
- d.b2.forEach(function(L){
-  var a=link(L.name,L.sub,'lab&i='+L.i,'f-lab'+L.i);
-  if(L.ch===0){(/^CHAPTER/.test(L.name)?rev:/^CLIP/.test(L.name)?clip:tri).push(a);}
-  else{var k=Math.floor((L.ch-1)/5);(boss[k]=boss[k]||[]).push(a);}
- });
- cat(m,'Tests and reviews',[['Chapter 1 review',rev],['Clip tests',clip],['Tryouts and solo',tri]]);
- cat(m,'Boss fights, chapters 1 to 20',Object.keys(boss).sort().map(function(k){return ['Chapters '+(k*5+1)+' to '+(k*5+5),boss[k]];}));
+ var g=el('div','grid');g.style.marginBottom='10px';
+ g.appendChild(link('Solo','Pick anyone, then a Vibe: alone against The Big One, every move open. Nobody gets hurt. Leave with EXIT.','solo','f-solo'));
+ m.appendChild(g);
+ cat(m,'Test fights',nb);
 }
 toggles();
 fetch('data/battle-lab-index.json?t='+Date.now()).then(function(r){return r.json();}).then(build)

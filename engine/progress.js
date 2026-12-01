@@ -4,7 +4,7 @@
 //   Option 3 (data/abilities.js): Stamp Points (2, +1 every even level, plus member.spBonus from side quests) stamp
 //     the 12 path slots; Polish Points (every odd level from 3) rank slots up; Remix Tickets (every even level from 28,
 //     plus member.ticketBonus) unlock each slot's other version; Loadouts at 27; Mastery at 50. Free respec.
-//   Kits: b6Kit(id) is the basic move, the signature special and the stamped path skills (Battle Lab: everything).
+//   Kits: b6Kit(id) is the basic move, the signature special and the stamped path skills (cfg.allSkills, for the kit tests: everything).
 //   Perks: gear perks (Keepsake Charms), merged by b6Perks and read by the battle. Passive stamps were retired.
 //   The Family Group Chat: b6Sync raises every member to Tom's total XP after each fight (shared story XP).
 //   The Stampcard screen (renderStampsTab) is the one view the old menu shell (engine/menu.js) still draws.
@@ -223,14 +223,14 @@ function b6Trim(m) {
 // ---------- The battle kit and perks ----------
 // The basic move, the signature special and the stamped path skills (A1 to A6, then B1 to B6). Each is the move its
 // slot plays (data/abilities.js play) with its Polish rank: rank 2+ sets polish (x1.15, read by engine/battle2.js),
-// rank 3 takes 1 VP off (minimum 1). all: every move at rank 1 (Battle Lab).
+// rank 3 takes 1 VP off (minimum 1). all: every move at rank 1 (the kit tests).
 function b8Polished(s,rank) {
   if(!s||rank<2) return s;
   return Object.assign({},s,{polish:B8.polishMult,rank,vp:rank>=3&&s.vp>1?s.vp-1:s.vp});
 }
 function b6Kit(id,all) {
   const k=b2Kit(id),m=memberById(id);
-  // Battle Lab: everything at rank 1. A character with Option 3 moves built shows its slots in order, Primary versions.
+  // all (the kit tests): everything at rank 1. A character with Option 3 moves built shows its slots in order, Primary versions.
   if(all||!m) {
     if(!k.o3) return k;
     const skills=[]; for(const sl of B8_SLOTS) { const s=b8Move(id,sl,'p'); if(s&&!skills.includes(s)) skills.push(s); }

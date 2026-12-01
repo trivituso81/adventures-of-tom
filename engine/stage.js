@@ -33,7 +33,7 @@ ST.unwarp=(X,Y)=>{ const A=typeof B2!=='undefined'&&B2.aim; if(!A) return [X,Y];
   if(w>1) { w=1; x=X-A.dx; } else if(w<0) { w=0; x=X; }
   return [x,Y-A.dy*w]; };
 // Frames: a sprite key, 'run' (left-facing run cycle), 'runR' (right-facing), 'walk'/'walkR' (slower), or a function
-// (u,t) that returns a key or a frame (ST.clip(id).f plays a clip: engine/clips.js).
+// (u,t) that returns a key or a frame.
 function frameOf(sp,f,u,t) {
   if(typeof f==='function') f=f(u,t);
   if(!f) return null;

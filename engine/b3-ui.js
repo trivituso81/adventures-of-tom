@@ -11,7 +11,7 @@
 // cfg: party (ids), level or levels, formation (a B3_FORMATIONS id) or foes, bg (a backdrop key), seed, lab (true in the
 // Battle Lab: EXIT shows), auto (true: the simple player picks every move, for tests), hpPct and mods (tests), onEnd(result),
 // loadouts ({id: loadout}: each member's Vibes, Quirks, VP and row, engine/b3-progress.js) or rank (every Vibe at that Rank),
-// award(F) (called once on a win; returns the line the win screen adds, for example the Vibe Points earned).
+// award(F) (called once on a win; returns the line the win screen adds, for example the Vibe Points earned), solo (Battle Lab SOLO: full Pep each turn, no HP lost, the monster stays up).
 // first (the Battle Guide's "See it in a fight": a move or a monster act to open with, see b3FirstSet), keepLoadout (member ids whose loadout Rose Mode leaves as given).
 // Story fights add onTurn(unit) (a tip when a family member's turn opens) and beforeEnd(result, go) (called on CONTINUE after a win; the
 // story shows its victory card and calls go() to close the fight).
@@ -26,7 +26,7 @@ function b3Start(cfg) {
     for(const id of cfg.party) if(typeof b3HasKit==='function'&&b3HasKit(id)) loadouts[id]=(cfg.keepLoadout||[]).includes(id)&&src[id]?src[id]:b3RoseLoadout(id,src[id]||b3NewLoadout(id,cfg.rank));   // keepLoadout: the Battle Guide's "See it in a fight" needs this member's Vibe as set
   }
   B3.F=b3NewFight({party:cfg.party,level:cfg.level,levels:cfg.levels,formation:cfg.formation,foes:cfg.foes,seed:cfg.seed,hpPct:cfg.hpPct,hpShare:cfg.hpShare,gear:cfg.gear,rows:cfg.rows,setup:cfg.setup,reserve:cfg.reserve,
-    loadouts,rank:cfg.rank,plain:cfg.plain,mods,ruckus:cfg.ruckus});
+    loadouts,rank:cfg.rank,plain:cfg.plain,mods,ruckus:cfg.ruckus,solo:cfg.solo});
   b3FirstSet();
   b3PlayReset(); b3ViewSync(); b3LayoutFoes();
   B3.view.bar=b3BarSnap(B3.F,null,0);
@@ -100,6 +100,7 @@ function b3Flow() {
     const u=N.unit;
     if(u.side==='foe') { b3Play(b3FoeTurn(B3.F,u),()=>{ if(!B3.active) return; if(b3Over()) b3Finish(); else b3Flow(); }); return; }
     B3.actor=u;
+    if(B3.cfg.solo) { u.pep=B3_RULES.pep.max; if(B3.view&&B3.view.u[u.key]) B3.view.u[u.key].pep=u.pep; }   // Battle Lab SOLO: Pep is full at every turn, so any move can be tried
     if(B3.cfg.first&&b3FirstTurn(u)) return;   // the Battle Guide's "See it in a fight": this member opens with the move asked for, then the fight is the player's
     if(B3.cfg.auto) { const rk=B3.cfg.autoRuckus?b3AutoRuckus(B3.F,u):null; if(rk) { b3Commit('ruckus:'+rk.kind,rk.target); return; } const p=b3Auto(B3.F,u); b3Commit(p.skill,p.target); return; }
     b3OpenDeck();

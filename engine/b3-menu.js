@@ -8,10 +8,10 @@
 //               Story fights on Battle 3 (engine/b3-story.js, the ADMIN switch) pay Vibe Points into it. A late joiner (TNB, Nara, Boppy) has
 //               no loadout until the story recruits them.
 //   THE LAB'S:  kept on this device (localStorage 'aot-b3-lab'), because the Battle Lab runs from the title screen with no save
-//               loaded. NEW BATTLE fights use it, a Lab win pays Vibe Points into it, and its page (the Battle Lab's VIBES AND RANKS, M2.lab) has a Rank picker.
+//               loaded. Battle Lab fights use it, a Lab win pays Vibe Points into it, and its page (the Battle Lab's VIBES AND RANKS, M2.lab) has a Rank picker.
 //               A change made on the menu's Vibes page is copied to it (Main, Pocket, row), so what Tom picks in the
 //               pause menu is what a Lab fight uses.
-// Two doors to the one Vibes page (engine/m2-vibes.js): the menu's Vibes tab (the save's book) and NEW BATTLE > VIBES AND RANKS (m2OpenLab, the Lab's book).
+// Two doors to the one Vibes page (engine/m2-vibes.js): the menu's Vibes tab (the save's book) and BATTLE LAB > VIBES AND RANKS (m2OpenLab, the Lab's book).
 
 // ---------- The save's book ----------
 const b3Member=id=>ALL_MEMBERS().find(m=>m.id===id)||null;

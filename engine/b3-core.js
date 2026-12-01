@@ -177,6 +177,7 @@ function b3NewFight(cfg) {
   for(const f of F.foes) for(const id of f.D.start) b3AddStatus(F,f,id,{src:f});
   b3Fire(F,'battleStart',{g:'pre'},F.opening);
   b3SetupStart(F);   // a story fight's own start: HP shares, an HP floor, statuses a member begins with (engine/b3-script.js)
+  if(cfg.solo) { for(const p of F.party) p.hpFloor=p.maxHp; for(const f of F.foes) f.hpFloor=1; }   // Battle Lab SOLO (engine/b3-lab.js): nobody loses HP, the monster never goes down
   return F;
 }
 function b3CheckOver(F) {

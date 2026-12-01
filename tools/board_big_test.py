@@ -79,7 +79,7 @@ finally:
 # --- the other readers: each reads a file through the contents API and must go on to the blob when `content` is empty
 def src(path): return open(os.path.join(ROOT, path), encoding='utf-8').read()
 for path, needle in [('board.html', 'async function ghBoard'), ('heads.html', "git/blobs/"), ('poses.html', "git/blobs/"), ('portraits.html', "git/blobs/"), ('music.html', "git/blobs/"),
-                     ('art.html', "git/blobs/"), ('script.html', "git/blobs/"), ('engine/voice-take.js', "git/blobs/"), ('engine/clip-review.js', "git/blobs/")]:
+                     ('art.html', "git/blobs/"), ('script.html', "git/blobs/"), ('engine/voice-take.js', "git/blobs/")]:
     check('%s reads big files by blob id' % path, needle in src(path))
 check('build-history reads the board with the raw media type (no size limit to 100 MB), not the base64 content', "buildGh('/contents/data/board.json?ref=main',true)" in src('engine/build-history.js') and "application/vnd.github.raw'" in src('engine/build-history.js'))
 print('board_big_test: %s' % ('FAILED: ' + ', '.join(fails) if fails else 'all passed'))

@@ -44,7 +44,7 @@ function b7Later(fn,ms) { return setTimeout(fn,(ms||0)/b7Speed()); }
 // WIN NOW (admin option): every foe goes down at the next safe moment (the end of the move in progress, or at once on Tom's turn) and the fight
 // ends on the normal victory card, so XP, coins and drops are earned as usual. b2Advance (engine/battle2.js) reads B7.skipNow.
 function b7SkipFight() {
-  if(!B7.skipBtn||!B2.active||(B2.cfg&&B2.cfg.lab)) return;
+  if(!B7.skipBtn||!B2.active) return;
   B7.skipNow=true;
   if(battle.state==='command') { B2.ui='busy'; b2Advance(); }
 }
@@ -273,9 +273,8 @@ function b7SyncTools() {
   const st=T.parentElement;
   T.style.top=(cv.offsetTop+6)+'px';
   T.style.right=Math.max(4,st.clientWidth-(cv.offsetLeft+cv.offsetWidth)+6)+'px';
-  const s=$('b7-speed'),a=$('b7-auto'),x=$('b7-exit'),w=$('b7-skip');
-  if(w) w.hidden=!(B7.skipBtn&&B2.cfg&&!B2.cfg.lab);   // WIN NOW: admin option, real fights only (report r-20261114-101320-06hx)
-  if(x) x.hidden=!(B2.cfg&&B2.cfg.lab);   // EXIT: Battle Lab fights only, back to boss select
+  const s=$('b7-speed'),a=$('b7-auto'),w=$('b7-skip');
+  if(w) w.hidden=!B7.skipBtn;   // WIN NOW: admin option (report r-20261114-101320-06hx)
   s.textContent=B7.speed+'x'; s.classList.toggle('on',B7.speed===2);
   a.textContent=B7.auto?'AUTO ON':'AUTO'; a.classList.toggle('on',B7.auto);
 }
@@ -545,9 +544,8 @@ function b7SetKey(code) {
   const st=document.querySelector('#battle .battle-stage'),cv=$('battle-canvas'),B=$('battle');
   if(!st||!cv||!B) return;
   const tools=document.createElement('div'); tools.id='b7-tools'; tools.className='b7-tools'; tools.hidden=true;
-  tools.innerHTML='<button type="button" id="b7-exit" class="exit" aria-label="Exit to boss select" hidden>EXIT</button><button type="button" id="b7-set-btn" class="gear" aria-label="Sound settings: music and voice volume"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M5.5 2.6 13 1v9.2a2.3 2.3 0 1 1-1.5-2.1V4.1L7 5.1v7.1a2.3 2.3 0 1 1-1.5-2.1z"/></svg></button><button type="button" id="b7-speed" aria-label="Battle speed">1x</button><button type="button" id="b7-auto" aria-label="Smart Repeat">AUTO</button><button type="button" id="b7-skip" aria-label="End the fight with a win" hidden>WIN NOW</button>';
+  tools.innerHTML='<button type="button" id="b7-set-btn" class="gear" aria-label="Sound settings: music and voice volume"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M5.5 2.6 13 1v9.2a2.3 2.3 0 1 1-1.5-2.1V4.1L7 5.1v7.1a2.3 2.3 0 1 1-1.5-2.1z"/></svg></button><button type="button" id="b7-speed" aria-label="Battle speed">1x</button><button type="button" id="b7-auto" aria-label="Smart Repeat">AUTO</button><button type="button" id="b7-skip" aria-label="End the fight with a win" hidden>WIN NOW</button>';
   st.appendChild(tools);
-  $('b7-exit').addEventListener('click',e=>{ e.stopPropagation(); if(typeof b2LabExit==='function') b2LabExit(); });   // Battle Lab only
   $('b7-set-btn').addEventListener('click',e=>{ e.stopPropagation(); b7SetToggle(); });
   $('b7-speed').addEventListener('click',e=>{ e.stopPropagation(); b7ToggleSpeed(); });
   $('b7-auto').addEventListener('click',e=>{ e.stopPropagation(); b7ToggleAuto(); });

@@ -14,7 +14,7 @@
 #   1. By hand, portrait, through the real screen (keys for Tom and Deedee, taps for Grace and Rose): BASIC, SKILLS, picking a
 #      target from the list, tapping an enemy on the picture, tapping a party card. Deedee's Windex Spritz then a Clobber hit
 #      must set off Hydro-Slip!, and the monster's face must move later on the turn bar. The fight is played to a win, and
-#      CONTINUE must land back on the NEW BATTLE list.
+#      CONTINUE must land back on the Battle Lab list.
 #   2. The same seed played by the simple player on screen gives the same turn order as `node tools/b3-sim.js <fight> 1 --seed=N`,
 #      and after every turn the first face on the bar is the unit that really acts next.
 #   3. A fight the party loses (2% HP against 20x monster HP, with the monsters poked to 6 times their Speed) reaches the lose
@@ -149,7 +149,7 @@ def hand_fight(pg,idx,fid):
         if not v and not(solo and k=='tapfoe') and not(fid=='new7' and k=='slip'): fails.append(f'{fid} hand: never used {k}')   # new7 has no Drench source (Deedee is out), so no slip is possible
     pg.click('#b3-app [data-done]'); pg.wait_for_timeout(700)
     back=pg.evaluate("()=>({mode:splash.mode,active:splash.active,hidden:document.getElementById('battle').hidden,b3:B3.active,v3:!!battle.v3,cls:document.getElementById('battle').className})")
-    if not(back['mode']=='lab3' and back['active'] and back['hidden'] and not back['b3'] and not back['v3']): fails.append(f'{fid} hand: CONTINUE did not land on the NEW BATTLE list: {back}')
+    if not(back['mode']=='lab' and back['active'] and back['hidden'] and not back['b3'] and not back['v3']): fails.append(f'{fid} hand: CONTINUE did not land on the Battle Lab list: {back}')
     frames.append(shot(pg))
     sheet(frames,6,os.path.join(OUT,f'b3-{fid}-hand.png'))
     if slip:
@@ -275,7 +275,7 @@ def stage2_fight(pg,idx):
     pg.wait_for_function("()=>B3.ui==='done'",timeout=60000); pg.wait_for_timeout(400); fr.append(shot(pg))
     if pg.evaluate("()=>B3.F.over")!='win': fails.append(S+'the fight did not end in a win')
     pg.click('#b3-app [data-done]'); pg.wait_for_timeout(600)
-    if pg.evaluate("()=>splash.mode")!='lab3': fails.append(S+'CONTINUE did not go back to the list')
+    if pg.evaluate("()=>splash.mode")!='lab': fails.append(S+'CONTINUE did not go back to the list')
     w=fr[0].size[0]; sheet([f.crop((0,0,w,300)) for f in fr],6,os.path.join(OUT,'b3-s2-moves.png'),scale=.75)
     sheet(info,5,os.path.join(OUT,'b3-s2-info.png'),scale=.6)
 def stage2_land(pg,idx):
@@ -296,7 +296,7 @@ def stage2_land(pg,idx):
     tap_foe(pg,'f1'); pg.wait_for_timeout(300); fr.append(R(shot(pg)))
     if pg.evaluate("()=>b3AimOpt().key")!='f1': fails.append(S+'tapping a monster did not aim the Basic at it')
     pg.keyboard.press('Escape'); pg.wait_for_timeout(150); pg.click('#b3-exit'); pg.wait_for_timeout(500)
-    if pg.evaluate("()=>splash.mode")!='lab3' or pg.evaluate("()=>B3.active"): fails.append(S+'EXIT did not go back to the list')
+    if pg.evaluate("()=>splash.mode")!='lab' or pg.evaluate("()=>B3.active"): fails.append(S+'EXIT did not go back to the list')
     sheet(fr,4,os.path.join(OUT,'b3-s2-land.png'),scale=.6)
     pg.evaluate("()=>{ toggleLayout(); }"); pg.wait_for_timeout(400)
 
@@ -401,7 +401,7 @@ def stage3_fight(pg,idx):
     pg.wait_for_function("()=>B3.ui==='done'",timeout=90000); pg.wait_for_timeout(400); fr.append(shot(pg))
     if pg.evaluate("()=>B3.F.over")!='win': fails.append(S+'the fight did not end in a win')
     pg.click('#b3-app [data-done]'); pg.wait_for_timeout(600)
-    if pg.evaluate("()=>splash.mode")!='lab3': fails.append(S+'CONTINUE did not go back to the list')
+    if pg.evaluate("()=>splash.mode")!='lab': fails.append(S+'CONTINUE did not go back to the list')
     w=fr[0].size[0]
     sheet([f.crop((0,0,w,300)) for f in fr][::2],6,os.path.join(OUT,'b3-s3-mark.png'),scale=.75)
     sheet([f.crop((0,0,w,300)) for f in brk],6,os.path.join(OUT,'b3-s3-break.png'),scale=.75)
@@ -428,7 +428,7 @@ def stage3_land(pg,idx):
     tap_foe(pg,'f0'); pg.wait_for_timeout(300); fr.append(R(shot(pg)))
     if pg.evaluate("()=>B3.look||b3AimOpt().key")!='f0': fails.append(S+'tapping the boss did not show or aim at it')
     pg.keyboard.press('Escape'); pg.wait_for_timeout(150); pg.click('#b3-exit'); pg.wait_for_timeout(500)
-    if pg.evaluate("()=>splash.mode")!='lab3' or pg.evaluate("()=>B3.active"): fails.append(S+'EXIT did not go back to the list')
+    if pg.evaluate("()=>splash.mode")!='lab' or pg.evaluate("()=>B3.active"): fails.append(S+'EXIT did not go back to the list')
     sheet(fr,4,os.path.join(OUT,'b3-s3-land.png'),scale=.6)
     pg.evaluate("()=>{ toggleLayout(); }"); pg.wait_for_timeout(400)
 
@@ -457,9 +457,9 @@ def stage4(pg,lab):
     def need(cond,what):
         if not cond: fails.append(S+what)
     # --- The Lab's door: NEW BATTLE > VIBES AND RANKS opens the Vibes page of the new menu on the Lab's book (card c-menu4) ---
-    pg.evaluate("()=>{ b3LabReset(); const el=document.getElementById('splash'); el.hidden=false; el.classList.remove('out'); splash.active=true; splashSetMode('lab3'); }"); pg.wait_for_timeout(300)
+    pg.evaluate("()=>{ b3LabReset(); const el=document.getElementById('splash'); el.hidden=false; el.classList.remove('out'); splash.active=true; splashSetMode('lab'); }"); pg.wait_for_timeout(300)
     names=pg.evaluate("()=>[...document.querySelectorAll('#splash .sp-choice .sp-name')].map(e=>e.textContent)")
-    need('VIBES AND RANKS' in names and names[-1]=='BACK',f'the NEW BATTLE list has no VIBES AND RANKS row: {names}')
+    need('VIBES AND RANKS' in names and names[-1]=='BACK',f'the Battle Lab list has no VIBES AND RANKS row: {names}')
     fr.append(shot(pg))
     pg.click('#splash .sp-choice:has-text("VIBES AND RANKS")'); pg.wait_for_timeout(600); v=vstate(pg); fr.append(shot(pg))
     need(v['open'] and v['lab'] and not v['hidden'] and v['tab']=='vibes',f'the Vibes page did not open from the Lab: {v}')
@@ -500,7 +500,7 @@ def stage4(pg,lab):
     fr.append(shot(pg))
     pg.evaluate("()=>m2Pad({B:true})"); pg.wait_for_timeout(450)
     back=pg.evaluate("()=>({open:M2.open,hidden:document.getElementById('m2').hidden,mode:splash.mode,name:(splash.list[splash.sel]||{}).name})")
-    need(not back['open'] and back['hidden'] and back['mode']=='lab3' and back['name']=='VIBES AND RANKS',f'B should close the page and land on VIBES AND RANKS: {back}')
+    need(not back['open'] and back['hidden'] and back['mode']=='lab' and back['name']=='VIBES AND RANKS',f'B should close the page and land on VIBES AND RANKS: {back}')
     # the old overlay and its names are gone
     gone=pg.evaluate("()=>['B3V','b3vOpen','b3vRender','b3vPad'].filter(n=>{ try { return eval('typeof '+n)!=='undefined'; } catch(e) { return false; } })")
     need(not gone,f'the old Vibes overlay is still defined: {gone}')
@@ -707,7 +707,7 @@ def stage5(pg,lab):
     need(s5(pg)['actor']=='deedee','landscape: the turn order should carry on with Deedee after the free Skill')
     pg.evaluate(S5_PREP); use(pg,'Fifty-Year Dust Tsunami'); fr+=[R(f) for f in burst(pg,3,400)]; wait_cmd(pg); pg.wait_for_timeout(250); fr.append(R(shot(pg)))
     pg.click('#b3-exit'); pg.wait_for_timeout(500)
-    if pg.evaluate("()=>splash.mode")!='lab3' or pg.evaluate("()=>B3.active"): fails.append(S+'landscape: EXIT did not go back to the list')
+    if pg.evaluate("()=>splash.mode")!='lab' or pg.evaluate("()=>B3.active"): fails.append(S+'landscape: EXIT did not go back to the list')
     sheet(fr,4,os.path.join(OUT,'b3-s5-land.png'))
     pg.evaluate("()=>{ toggleLayout(); b3LabReset(); B7.speed=1; }"); pg.wait_for_timeout(400)
 
@@ -1082,7 +1082,7 @@ def stage9c(pg,lab,landscape=False):
     # The pool on the Vibes screen: Nara arrives with the pool, unlocked until confirmed
     st=pg.evaluate("""()=>{ const B=b3LabBook(),L=B.nara; return {open:b3PoolOpen(L),total:L.pool&&L.pool.total,sum:b3VibeTotal('nara',L),tnb:!!B.tnb.pool}; }""")
     need(st['open'] and st['total']==st['sum'] and st['tnb'],f'the Lab book should hold the pool for late joiners: {st}')
-    pg.evaluate("()=>{ const el=document.getElementById('splash'); el.hidden=false; el.classList.remove('out'); splash.active=true; splashSetMode('lab3'); m2OpenLab(); M2.who='nara'; m2Render(); }"); pg.wait_for_timeout(500)
+    pg.evaluate("()=>{ const el=document.getElementById('splash'); el.hidden=false; el.classList.remove('out'); splash.active=true; splashSetMode('lab'); m2OpenLab(); M2.who='nara'; m2Render(); }"); pg.wait_for_timeout(500)
     txt=pg.evaluate("()=>document.getElementById('m2').innerText"); need('Vibe Points' in txt and pg.evaluate("()=>!!document.querySelector('#m2 .m2-pool')"),f"Nara's Vibes page should show the pool: {txt[:300]}")
     caps.append(R(shot(pg)))
     if not landscape: R(shot(pg)).save(os.path.join(OUT,'b3-s9c-pool-portrait.png'))
@@ -1096,7 +1096,7 @@ def stage21(pg,lab,landscape=False):
     R=lambda f: f.rotate(90,expand=True) if rot else f
     def need(cond,what):
         if not cond: fails.append(S+what)
-    pg.evaluate("()=>{ B7.speed=2; b3LabReset(4); const el=document.getElementById('splash'); el.hidden=false; el.classList.remove('out'); splash.active=true; splashSetMode('lab3'); m2OpenLab(); M2.who='tom'; M2.vibe=null; m2Render(); }"); pg.wait_for_timeout(500)
+    pg.evaluate("()=>{ B7.speed=2; b3LabReset(4); const el=document.getElementById('splash'); el.hidden=false; el.classList.remove('out'); splash.active=true; splashSetMode('lab'); m2OpenLab(); M2.who='tom'; M2.vibe=null; m2Render(); }"); pg.wait_for_timeout(500)
     st=pg.evaluate("()=>({free:!!document.querySelector('#m2 .m2-vcard.free'),cards:document.querySelectorAll('#m2 .m2-vcard').length,txt:(document.querySelector('#m2 .m2-fcount')||{}).innerText||'',open:!!document.querySelector('#m2 .m2-fcount.open')})")
     need(not st['free'] and not st['open'] and 'Freelancer' in st['txt'] and st['cards']==3,f'at Rank 4 Freelancer should show locked (a count, no card): {st}')
     caps.append(R(shot(pg)))
@@ -1143,7 +1143,7 @@ def stage21(pg,lab,landscape=False):
     need(won['over']=='win' and won['main']=='freelancer' and set(won['vp'].values())=={800},f'the win should leave Casual Mode on and give it no Vibe Points: {won}')
     pg.click('#b3-exit'); pg.wait_for_timeout(500)
     # back out: Primary on a real Vibe's card makes it Primary again
-    pg.evaluate("()=>{ const el=document.getElementById('splash'); el.hidden=false; el.classList.remove('out'); splash.active=true; splashSetMode('lab3'); m2OpenLab(); M2.who='tom'; m2Render(); }"); pg.wait_for_timeout(400)
+    pg.evaluate("()=>{ const el=document.getElementById('splash'); el.hidden=false; el.classList.remove('out'); splash.active=true; splashSetMode('lab'); m2OpenLab(); M2.who='tom'; m2Render(); }"); pg.wait_for_timeout(400)
     pg.click('#m2 [data-k="main-tom_gamer"]'); pg.wait_for_timeout(400)
     b=pg.evaluate("()=>{ const L=b3LabBook().tom; return {main:L.main,p:L.pocket,p2:L.pocket2,basic:L.basic}; }")
     need(b['main']=='tom_gamer' and b['p2'] is None and b['basic'] is None and b['p'] not in (None,'tom_gamer'),f'Primary on Gamer Geek should leave Casual Mode cleanly: {b}')
@@ -1487,12 +1487,10 @@ with sync_playwright() as pw:
     pg.on('pageerror',lambda e: errs.append('page error: '+str(e))); pg.on('console',lambda m: errs.append(m.text) if m.type=='error' else None)
     pg.goto(f'http://127.0.0.1:{port}/index.html'); pg.wait_for_function('()=>window.__LE&&window.__LE.b3Start',timeout=180000); pg.wait_for_timeout(1500)
     lab=pg.evaluate("()=>B3_LAB.map(L=>L.id)"); only=[a for a in sys.argv[1:] if a in('s3','s4','s5','s5b','s5c','s6','s7','s8','s9b','s9c','s10','s11','s12','s13a','s13b','s13c','s13','s16','s21')]; want=[a for a in sys.argv[1:] if not a.startswith('-') and a not in('s3','s4','s5','s5b','s5c','s6','s7','s8','s9b','s9c','s10','s11','s12','s13a','s13b','s13c','s13','s16','s21')] or ([] if only else lab)
-    # The way in: ADMIN > BATTLE LAB shows NEW BATTLE, which opens the list.
+    # The way in (labsolo1): ADMIN > BATTLE LAB is the list itself: SOLO first, then the test fights, VIBES AND RANKS, BACK.
     pg.evaluate("()=>{ splashSetMode('lab'); }"); pg.wait_for_timeout(200)
-    names=pg.evaluate("()=>[...document.querySelectorAll('#splash .sp-choice .sp-name')].map(e=>e.textContent)")
-    if not names or names[0]!='NEW BATTLE': fails.append(f'the Lab list does not start with NEW BATTLE: {names}')
-    pg.click('#splash .sp-choice[data-i="0"]'); pg.wait_for_timeout(600)
-    names=pg.evaluate("()=>[...document.querySelectorAll('#splash .sp-choice .sp-name')].map(e=>e.textContent)"); print('NEW BATTLE list:',names)
+    names=pg.evaluate("()=>[...document.querySelectorAll('#splash .sp-choice .sp-name')].map(e=>e.textContent)"); print('Battle Lab list:',names)
+    if not names or names[0]!='SOLO' or names[-1]!='BACK' or not all(L in names for L in pg.evaluate("()=>B3_LAB.map(L=>L.name)")): fails.append(f'the Lab list is not SOLO, the test fights, ..., BACK: {names}')
     shot(pg).save(os.path.join(OUT,'b3-lab-list.png'))
     for fid in want:
         if fid not in lab: fails.append(f'no Lab fight called {fid}'); continue
@@ -1515,7 +1513,7 @@ with sync_playwright() as pw:
         if R['over']!='lose': fails.append(f"{fid}: the fight set up to be lost ended {R['over']}")
         sheet(fr[-8:],4,os.path.join(OUT,f'b3-{fid}-lose.png'))
         pg.click('#b3-app [data-done]'); pg.wait_for_timeout(500)
-        if pg.evaluate("()=>splash.mode")!='lab3': fails.append(f'{fid}: CONTINUE after a loss did not go back to the list')
+        if pg.evaluate("()=>splash.mode")!='lab': fails.append(f'{fid}: CONTINUE after a loss did not go back to the list')
         # 4. landscape (the phone's own toggle: the stage turns a quarter turn)
         pg.evaluate("()=>{ B7.speed=1; toggleLayout(); }"); pg.wait_for_timeout(500)
         fr=[]; start(pg,idx,{'seed':SEED}); wait_cmd(pg); pg.wait_for_timeout(400); fr.append(shot(pg)); first=state(pg)['actor']
@@ -1528,7 +1526,7 @@ with sync_playwright() as pw:
         if state(pg)['actor'] in(first,None) or pg.evaluate("()=>B3.F.turnLog.length")<2: fails.append(f"{fid} landscape: the second tap did not use {first}'s Basic (now {state(pg)['actor']})")
         pg.keyboard.press('KeyI'); pg.wait_for_timeout(250); fr.append(shot(pg)); pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
         pg.click('#b3-exit'); pg.wait_for_timeout(500)
-        if pg.evaluate("()=>splash.mode")!='lab3' or pg.evaluate("()=>B3.active"): fails.append(f'{fid} landscape: EXIT did not go back to the list')
+        if pg.evaluate("()=>splash.mode")!='lab' or pg.evaluate("()=>B3.active"): fails.append(f'{fid} landscape: EXIT did not go back to the list')
         R=auto_fight(pg,idx,fid,{'seed':SEED},frames=fr,every=700)
         pg.evaluate("()=>b3Pick(0)"); pg.wait_for_timeout(400)
         rot=pg.evaluate("()=>layout.rotated")

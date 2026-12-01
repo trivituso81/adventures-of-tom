@@ -11,7 +11,7 @@ const B2={active:false,units:[],party:[],foes:[],actor:null,ui:'busy',sel:0,opts
 // ---------- Units ----------
 function b2PartyUnit(id,lvl,i,carry) {
   const mem=memberById(id),u=Object.create(mem),all=!!(B2.cfg&&B2.cfg.allSkills);
-  // F6: the kit is what the Stampcard holds (the Battle Lab knows everything); gear adds flat stats; perks from
+  // F6: the kit is what the Stampcard holds (cfg.allSkills, used by the kit tests: everything); gear adds flat stats; perks from
   // Keepsake Charms (engine/progress.js b6Perks).
   Object.assign(u,{side:'party',id,name:mem.name,lvl,idx:i,guard:false,st:{},turns:0,kit:b6Kit(id,all),perk:b6Perks(mem,all)});
   for(const k of B2_STAT_KEYS) u[k]=b2Stat(id,k,lvl)+statBonus(mem,k);
@@ -67,7 +67,7 @@ function b2Start(cfg) {
   B2.foes=[...front.map(f=>b2FoeUnit(f.id,'front',0,f.level)),...back.map(f=>b2FoeUnit(f.id,'back',0,f.level))];
   b2Letters();
   B2.units=[...B2.party,...B2.foes];
-  B2.bag=cfg.bag||B2_LAB_BAG.slice();
+  B2.bag=cfg.bag||[];
   B2.fx=[]; B2.lastSkill={}; B2.lastTarget=null; B2.actor=null; B2.pending=null;
   b2HeartStart(cfg); b6StartPerks();
   b2TraitsStart();   // engine/battle2-traits.js
@@ -77,7 +77,7 @@ function b2Start(cfg) {
   for(const f of B2.foes) if(f.D.first) f.ct=-1-f.idx;
   b2ResetStage();
   battle.active=true; battle.v2=true; battle.enemy=null; battle.monster=cfg.npc||null; battle.state='busy';
-  B2.active=true; BT.lab=B2;
+  B2.active=true;
   b2ShowUI(true); b2Render();
   sfx.intro();
   const first=B2.foes[0].def,n=B2.foes.length;
@@ -114,7 +114,7 @@ function b2ResetStage() {
 function b2End(result) {
   clearBattleQueue();
   b2HeartSave();   // engine/battle2-kind.js
-  B2.active=false; BT.lab=null; BT.result=result; B2.aim=null; B2.move=null;
+  B2.active=false; BT.result=result; B2.aim=null; B2.move=null;
   battle.active=false; battle.v2=false; battle.state='idle'; battle.enemy=null;
   b2ShowUI(false);
   $('battle').hidden=true;
@@ -126,24 +126,8 @@ function b2End(result) {
 }
 
 // ---------- Turn order ----------
-// Battle Lab fights (cfg.infinite): VP and the HEART meter are always full, so every move and Tombo can be tried freely.
-function b2Infinite() {
-  if(!B2.active||!B2.cfg||!B2.cfg.infinite) return;
-  for(const p of B2.party) p.vp=B2_VP.cap;
-  B2.heart=B2_HEART.cap;
-  if(B2.cfg.solo) for(const u of B2.units) b2Invincible(u);
-}
-// SOLO test fights: nobody can be hurt. hp becomes a property that always reads full and ignores every write, so no hit,
-// poison, drain or instant KO can end the fight; the only way out is the EXIT button (b2LabExit).
-function b2Invincible(u) {
-  if(!u||u._inv) return;
-  const top=Math.max(1,u.maxHp||u.hp||1);
-  Object.defineProperty(u,'hp',{get(){ return top; },set(){},configurable:true,enumerable:true});
-  u.maxHp=top; u.dead=false; u._inv=true;
-}
 function b2Advance() {
   if(!B2.active) return;
-  b2Infinite();
   if(B7.skipNow) { B7.skipNow=false; for(const c of b2LiveFoes()) { c.hp=0; b2FoeDown(c); } }   // WIN NOW (engine/feel.js b7SkipFight)
   if(B2.foes.some(f=>f.boss&&!b2Alive(f))) for(const c of b2LiveFoes()) if(c.D.inert) { c.hp=0; b2FoeDown(c); }   // buried acorns go with their boss
   if(!b2LiveFoes().length) return b2Win();
@@ -275,7 +259,7 @@ function b2Do(act,opt) {
   battle.state='busy'; B2.ui='busy'; B2.pending=null;
   // Tom's Diamond Medallion pays for a skill: free and instant (engine/battle2-traits.js).
   const diamond=b2Diamond(u,act);
-  u.vp=Math.max(0,u.vp-b2Cost(u,act)); b2Infinite();
+  u.vp=Math.max(0,u.vp-b2Cost(u,act));
   u.ct=b2Delay(u,diamond?'instant':(act.weight||'standard'));
   if(diamond) { u.miles=0; battle.texts.push({txt:'DIAMOND MEDALLION',x:96,y:30,color:'#9fe8ff',sc:2,t:0,dur:1.4}); }
   if(opt&&opt.primary&&!opt.ally) B2.lastTarget=opt.primary;
@@ -608,8 +592,6 @@ function b2ItemSteps(u,id,opt) {
 const b2Eats=(p,it)=>p.id!=='nara'||!!it.dogOk||!(it.heal||it.healAll||it.vp);
 function b2RunSteps(u) {
   // Battle Lab fights can always be left: EXIT LAB in the bag goes straight back to the lab list, even from a boss.
-  if(B2.cfg&&B2.cfg.solo) return [()=>{ b2Msg('No running in a test. Use EXIT at the top.'); sfx.blocked&&sfx.blocked(); },900];
-  if(B2.cfg&&B2.cfg.lab) return [()=>{ b2Msg('Leaving the Battle Lab.'); sfx.run(); },700,()=>b2End('run')];
   const boss=b2LiveFoes().find(f=>f.D.noRun);
   if(boss) return [()=>{ b2Msg(cap(boss.def.the)+' blocks the way out!'); sfx.blocked&&sfx.blocked(); },1000];
   return [()=>{ b2Msg('Everyone backs away slowly.'); sfx.run(); },900,()=>b2End('run')];
@@ -1481,12 +1463,3 @@ function b2StartMapFight(npc,opts={}) {
   b2Start({party:fighters.map(p=>p.id),levels,foes:form,bag,npc,carry:true,onEnd:null,tut:opts.tut||null});
 }
 BT.oldFight=b2StartMapFight;   // engine/bt-shell.js startBattle sends every fight Battle 3 does not take to this (removed with battle 2)
-
-// ---------- Battle Lab (title screen) ----------
-function b2Lab(i,who) {
-  const L=B2_LAB[i]; if(!L) return;
-  const solo=!!L.solo,party=solo?[who||L.party[0]]:L.party;
-  B2.labLA=!!L.la; B2.labStudio=!!L.studio; B2.labSchool=!!L.school; B2.labCafe=!!L.cafe; B2.labOak=!!L.oak; B2.labCrown=!!L.crown; B2.labStacks=!!L.stacks; B2.labRead=!!L.readroom; B2.labBarn=!!L.barn; B2.labBoiler=!!L.boiler; B2.labClub=!!L.club; B2.labDome=!!L.dome; B2.labTerm=!!L.term; B2.labGate=!!L.gate; B2.labClip=!!L.clip; B2.labClips=L.clips||null; B2.labReview=L.review||''; B2.clipShow=null;
-  b2Start({lab:true,solo,party,level:L.level,foes:L.foes,bag:B2_LAB_BAG.slice(),heart:100,infinite:true,tombos:'all',allSkills:true,onEnd:()=>{ B2.labLA=false; B2.labStudio=false; B2.labSchool=false; B2.labCafe=false; B2.labOak=false; B2.labCrown=false; B2.labStacks=false; B2.labRead=false; B2.labBarn=false; B2.labBoiler=false; B2.labClub=false; B2.labDome=false; B2.labTerm=false; B2.labGate=false; B2.labClip=false; B2.labClips=null; B2.labReview=''; B2.clipShow=null; if(typeof crvClose==='function') crvClose(); if(typeof splashToLab==='function') splashToLab(); }});
-  if(L.review&&typeof crvOpen==='function') crvOpen(L.review,L.name);   // CHAPTER n REVIEW (engine/clip-review.js)
-}

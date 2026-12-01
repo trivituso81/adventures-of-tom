@@ -93,7 +93,6 @@ const b2Aimed=f=>!!(B2.aim&&B2.aim.targets.includes(f));
 // lunges the attack frames play in order across the lunge; otherwise the stance. Enemies without frames always draw their stance.
 const B2_HURT_HOLD=700;
 function b2FoeFrame(f,R0) {
-  const SH=typeof bclipShowFrame==='function'?bclipShowFrame(f.id,battle.time):null; if(SH) return SH;   // a chapter review shows this monster's clip (engine/clips.js)
   const FR=f.def.frames; if(!FR) return R0;
   if(f.hold>0&&!(f.lunge>0)&&FR.attack.length) return FR.attack[0];   // wind-up (audit fix 2a): first attack frame held before the lunge
   if(f.lunge>0) { if(f.lunge>(f._lm||0)) f._lm=f.lunge; } else f._lm=0;
@@ -103,8 +102,7 @@ function b2FoeFrame(f,R0) {
   const now=performance.now(), hit=f.dying>=0||f.flash>0||f.shake>0||(aimed&&(battle.shakeEnemy>0||battle.enemyKnock>0));
   if(hit) { if(!f._hurtOn) { f._hurtOn=true; f._hurtUntil=now+B2_HURT_HOLD; } } else f._hurtOn=false;
   if(f._hurtOn||now<(f._hurtUntil||0)) return FR.hurt;
-  const L=typeof bclipFor==='function'?bclipFor(f.id,'loop'):null;   // a video-made idle loop (engine/clips.js); each monster starts at its own point
-  return L?bclipLoopFrame(L,now+f.idx*900):R0;
+  return R0;
 }
 const B2_FLYERS=BT_FLYERS;   // the list lives in data/bt-tables.js
 const B2_HOVER=14;
@@ -520,7 +518,7 @@ function b2RenderCmd() {
     box.innerHTML='<div class="b2-cross">'+tabBtn('attack','up')+tabBtn('warmth','left')+
       '<button type="button" class="b2-mid'+off+'" data-insp="1" aria-label="Inspect enemies">'+(img?'<img alt="" src="'+img+'">':'')+'<small>INSPECT</small></button>'+
       tabBtn('heal','right')+
-      '<button type="button" class="b2-x down'+off+'" data-d="down"><span class="ar"></span>BAG<small>'+B2.bag.length+' items'+(B2.cfg&&B2.cfg.lab&&!B2.cfg.solo?' · EXIT':'')+'</small></button></div>';
+      '<button type="button" class="b2-x down'+off+'" data-d="down"><span class="ar"></span>BAG<small>'+B2.bag.length+' items</small></button></div>';
     return;
   }
   const back='<button type="button" class="b2-btn b2-back" data-back="1"><span>Back</span><em>B / Esc</em></button>';
@@ -552,8 +550,7 @@ function b2BagList(u) {
   if(B2.crust) rows.push({name:B2.hot?'Hot Dish':'Warm Crust',role:'heal',sub:u.ateCrust?'Already had one this turn':'Free · '+B2.crust+' on the tray'+(B2.hot?' · heals more, cures one':''),crust:true,no:!!u.ateCrust});
   const lock=b7SnackLock(u);   // Director Mode: one snack per round
   for(const r of b2BagRows()) rows.push({name:r.it.icon+' '+b2Title(r.it.name),role:b2ItemRole(r.it),sub:r.sub+' · x'+r.n,item:r,lock,no:!!lock});
-  if(B2.cfg&&B2.cfg.lab&&!B2.cfg.solo) rows.push({name:'Exit Lab',sub:'Leave this fight and go back to the lab list',run:true});
-  else rows.push({name:'Run',sub:'Back away slowly',run:true});
+  rows.push({name:'Run',sub:'Back away slowly',run:true});
   return rows;
 }
 const b2ItemRole=it=>it.dmg?'dmg':it.confuse||it.atkDown?'debuff':it.pep||it.vp?'buff':'heal';
@@ -785,10 +782,3 @@ function b2TargetAt(cx,cy) {
   });
 })();
 
-// Battle Lab: the EXIT button (left of 1x and AUTO, engine/feel.js) leaves the fight at once, mid-animation too, back to the lab list.
-function b2LabExit() {
-  if(!B2.active||!B2.cfg||!B2.cfg.lab) return;
-  if(typeof sfx!=='undefined'&&sfx.select) sfx.select();
-  if(typeof stopSpeech==='function') stopSpeech();
-  b2End('run');
-}

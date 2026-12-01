@@ -6,7 +6,7 @@ const APPR_SLIDE=.18;
 // ---------- Battle backdrops ----------
 // The painted battle backgrounds live in bgs/ (1152x648 WebP, one per place; repainted 2026-11-01 to the layout in
 // claude/battle-background-spec.md: the floor starts about 65% down and is flat, matte and empty so characters stand ON it).
-// battleBgKey picks the picture from the map's ground (or, in the old Battle Lab, from the BT.lab flags). If a picture has not
+// battleBgKey picks the picture from the map's ground. If a picture has not
 // loaded yet a plain dark fill shows. BG_V is the cache tag: bump it whenever a picture in bgs/ changes, or phones keep the old one.
 const BG_V='bgs4';
 const BG_FILES={pond:'01-pond-town',griffith:'02-griffith-park',classroom:'03-school-classroom',cafe:'04-school-cafetorium',
@@ -32,7 +32,7 @@ function feetOf(rows) {
 }
 
 function battleBgKey() {
-  const g=currentMap&&currentMap.style&&currentMap.style.ground,L=BT.lab||{};
+  const g=currentMap&&currentMap.style&&currentMap.style.ground;
   // Story places that used to be code-drawn only (no picture): the Glass Tower, the Forever Engine, the sorting hall, the
   // subway, Terminal Infinity and the Flight Zero cabin. Chosen by ground and map id.
   if(g==='glass') {
@@ -47,24 +47,21 @@ function battleBgKey() {
   if(g==='sub') return currentMap.id==='subchamber'?'chamber':'subway';
   if(g==='inf') return 'infinity';
   if(g==='cabin') return 'cabin';
-  if(L.labLA||regionOf(currentMap)==='la') {
+  if(regionOf(currentMap)==='la') {
     if(g==='barn'||g==='boiler') return g;
     if(g==='lot'||g==='backlot') return 'lot';
     if(g==='stage') return 'stage';
     if(g==='park'||g==='oak'||g==='canopy') return g;
-    if(L.labBarn) return L.labBoiler?'boiler':'barn';
-    if(L.labStudio) return 'lot';
-    if(L.labOak) return L.labCrown?'canopy':'park';
     return 'griffith';
   }
-  if(g==='gate'||L.labGate) return 'gate';
-  if(g==='term'||L.labTerm) return 'term';
-  if(g==='dome'||(L.labClub&&L.labDome)) return 'dome';
-  if(g==='club'||L.labClub) return 'club';
-  if(g==='readroom'||(L.labStacks&&L.labRead)) return 'readroom';
-  if(g==='stacks'||L.labStacks) return 'stacks';
-  if(g==='cafe'||(L.labSchool&&L.labCafe)) return 'cafe';
-  if(g==='school'||g==='schoolyard'||L.labSchool) return 'classroom';
+  if(g==='gate') return 'gate';
+  if(g==='term') return 'term';
+  if(g==='dome') return 'dome';
+  if(g==='club') return 'club';
+  if(g==='readroom') return 'readroom';
+  if(g==='stacks') return 'stacks';
+  if(g==='cafe') return 'cafe';
+  if(g==='school'||g==='schoolyard') return 'classroom';
   // qa-coh05: Grump Hollow's woods (Art Library entry bg-29-grump-hollow). Until Tom approves that picture the file does not
   // exist, the image never loads, and the hollow keeps the pond picture.
   if(currentMap&&currentMap.id==='hollow') { const im=BG_IMG.hollow; if(im&&im.complete&&im.naturalWidth) return 'hollow'; }
@@ -134,16 +131,11 @@ function drawBattle() {
     else if(fx.koAt!=null) { fx.koAt=null; if(alive(m)) fx.hop=.35; }
     const koE=down?t-fx.koAt:0;
     let koSink=0;
-    const napClip=down&&typeof bclipFor==='function'?bclipFor(m.id,'state'):null;   // a video-made out-of-the-fight clip (engine/clips.js): played once, last picture held
-    if(napClip) frame=bclipFrameAt(napClip,koE*1000);
-    else if(down) {
+    if(down) {
       frame=koE<.16?sp.idle:koFrame(sp);
       koSink=koE<.16?Math.round(koE/.16*8):-Math.round(Math.max(0,Math.sin(Math.min(1,(koE-.16)/.3)*Math.PI))*5);
     }
-    const shownClip=!down&&typeof bclipShowFrame==='function'?bclipShowFrame(m.id,t):null;   // a chapter review shows this member's clip in place (engine/clips.js)
-    if(shownClip) frame=shownClip;
-    if(shownClip&&shownClip._paint&&/^clip_pf_/.test(shownClip._paint.a)) activeTint=null;   // a pass-1 video frame already has its real clothes: no outfit recolour (a getImageData pass per frame stalls iPhone Safari)
-    if(!down&&!shownClip&&battle.v2&&roseSeatBattle(m,i,frame,sp,fx,hurt,t)) { activeTint=null; return; }   // sitting on Tom (engine/rose-ride.js)
+    if(!down&&battle.v2&&roseSeatBattle(m,i,frame,sp,fx,hurt,t)) { activeTint=null; return; }   // sitting on Tom (engine/rose-ride.js)
     const w=frame[0].length*sp.scale,h=frame.length*sp.scale;
     let hop=cheering?Math.round(Math.abs(Math.sin(t*6))*20):dancing?Math.round(Math.abs(Math.sin(t*9))*16):(twirling?Math.round(Math.abs(Math.sin(t*9))*10):(silly?Math.round(Math.abs(Math.sin(t*10))*22):0));
     if(coaching) hop=Math.round(Math.abs(Math.sin(t*7))*14);
@@ -227,8 +219,7 @@ function drawBattle() {
     const x=cx-w/2-(punching&&!sp.noShift?sp.scale*3:0),y=base-h;
     battle.drawnAt[i]={cx,base,h,x,w};
     if(!noShadow) { const ft=feetOf(frameOverride||frame); ellipse(cx+ft.dx*sp.scale*pathSc,base-1,Math.max(ft.w*sp.scale*.62,w*.3)*pathSc,5*pathSc,'rgba(47,73,54,.34)'); };
-    if(napClip) drawSprite(frame,sp.pal,x,y,sp.scale,{flash:fx.flash>0});
-    else if(down) drawKnockedOut(m,i,sp,frame,x,y,cx,base,koE,t,fx);
+    if(down) drawKnockedOut(m,i,sp,frame,x,y,cx,base,koE,t,fx);
     else if(rot!==0||pathSc!==1||gwPose||((fx.pogo>0||fx.flop>0||fx.dismount>0||fx.rebound>0||fx.path)&&frameOverride)) {
       const fr2=gwPose?gwPose.fr:(frameOverride||sp.idle),w2=fr2[0].length*sp.scale,h2=fr2.length*sp.scale;
       gfx.save(); gfx.translate(cx,base-h2/2*pathSc+(gwPose&&!rot?gwPose.drop:0)); gfx.scale(pathSc,pathSc); gfx.rotate(rot);

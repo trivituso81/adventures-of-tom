@@ -247,16 +247,16 @@
    "minutes": 1
   },
   {
-   "id": "clip-gate__grab_test",
-   "cmd": "python3 -I tools/clip-gate/grab_test.py",
+   "id": "solo_test",
+   "cmd": "python3 -I tools/solo_test.py",
    "group": "g2",
-   "minutes": 1
+   "minutes": 8
   },
   {
-   "id": "clip_kinds_test",
-   "cmd": "python3 -I tools/clip_kinds_test.py",
-   "group": "g2",
-   "minutes": 2
+   "id": "movebench__watchfit_test",
+   "cmd": "python3 -I tools/movebench/watchfit_test.py",
+   "group": "g3",
+   "minutes": 1
   },
   {
    "id": "closeup_ch19_test",
@@ -755,12 +755,6 @@
    "minutes": 1
   },
   {
-   "id": "clip_test",
-   "cmd": "python3 -I tools/clip_test.py",
-   "group": "g4",
-   "minutes": 1
-  },
-  {
    "id": "closeup_ch13_test",
    "cmd": "python3 -I tools/closeup_ch13_test.py",
    "group": "g4",
@@ -883,12 +877,6 @@
    "cmd": "python3 -I tools/script_play_test.py",
    "group": "g4",
    "minutes": 5
-  },
-  {
-   "id": "solo_test",
-   "cmd": "python3 -I tools/solo_test.py",
-   "group": "g4",
-   "minutes": 2
   },
   {
    "id": "stampgrid_test",
@@ -1076,12 +1064,6 @@
    "cmd": "python3 -I tools/clip-gate/vision_test.py",
    "group": "g5",
    "minutes": 1
-  },
-  {
-   "id": "clip_review_test",
-   "cmd": "python3 -I tools/clip_review_test.py",
-   "group": "g5",
-   "minutes": 2
   },
   {
    "id": "closeup_ch2_test",
@@ -1402,12 +1384,6 @@
    "cmd": "python3 -I tools/gem_canon08_test.py",
    "group": "g6",
    "minutes": 3
-  },
-  {
-   "id": "lab_exit_test",
-   "cmd": "python3 -I tools/lab_exit_test.py",
-   "group": "g6",
-   "minutes": 1
   },
   {
    "id": "memamy_test",

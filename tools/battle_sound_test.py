@@ -1,4 +1,4 @@
-# Battle sound settings test: the gear button in a fight (Battle Lab style, cfg.lab) opens the MUSIC / VOICE panel;
+# Battle sound settings test: the gear button in a fight opens the MUSIC / VOICE panel;
 # taps, keys and the controller path change the levels, they persist, and the audio buses follow.
 # Usage (repo root): python3 tools/battle_sound_test.py     Env: CHROMIUM = chromium binary
 import threading, http.server, socketserver, functools, os
@@ -22,13 +22,12 @@ with sync_playwright() as pw:
     pg.on('pageerror',lambda e: errs.append(str(e))); pg.on('console',lambda m: errs.append(m.text) if m.type=='error' else None)
     pg.goto(f'http://127.0.0.1:{port}/index.html'); pg.wait_for_function('()=>window.__LE&&window.__LE.b2Start'); pg.wait_for_timeout(1200)
     pg.evaluate("""()=>{ const L=window.__LE; splash.active=false; document.getElementById('splash').hidden=true;
-      L.b2Start({lab:true,party:['tom','grace','rose','amy'],level:30,foes:[['mudling','front']],bag:[],heart:100,infinite:true,allSkills:true}); }""")
+      L.b2Start({party:['tom','grace','rose','amy'],level:30,foes:[['mudling','front']],bag:[],heart:100}); }""")
     pg.wait_for_function("()=>window.__LE.battle.state==='command'",timeout=40000)
     pg.mouse.click(215,430); pg.wait_for_timeout(200)   # first tap unlocks audio like a real player
     pg.evaluate("()=>audio()")
     vis=lambda sel: pg.evaluate("(s)=>{ const e=document.querySelector(s); if(!e||e.hidden) return false; const r=e.getBoundingClientRect(); return r.width>0&&r.height>0; }",sel)
-    check('gear button visible in Battle Lab fight',vis('#b7-set-btn'))
-    check('EXIT also visible (lab)',vis('#b7-exit'))
+    check('gear button visible in a battle 2 fight',vis('#b7-set-btn'))
     pg.screenshot(path=os.path.join(SHOTS,'sound-battle-closed.png'))
     pg.click('#b7-set-btn'); pg.wait_for_timeout(250)
     check('panel opens',vis('#b7-set-box'))
@@ -76,9 +75,9 @@ with sync_playwright() as pw:
     pg.keyboard.press('Escape')
     # options ride along in saves
     o=pg.evaluate("()=>b7Opts()"); check('saves carry voice level','volVoice' in o,o)
-    # leaving the lab closes everything
+    # leaving the fight closes everything
     pg.evaluate("()=>{ b7SetOpen(); }"); pg.wait_for_timeout(100)
-    pg.evaluate("()=>b2LabExit()"); pg.wait_for_timeout(1500)
+    pg.evaluate("()=>b2End('run')"); pg.wait_for_timeout(1500)
     check('panel gone after leaving fight',not vis('#b7-set-box'))
     real=[e for e in errs if 'AudioContext' not in e and 'autoplay' not in e.lower() and 'Failed to load resource' not in e]
     check('no page errors',not real,real[:4])

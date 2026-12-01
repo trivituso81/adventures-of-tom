@@ -29,7 +29,7 @@ Part of `dashboard.html` itself (not a frame): it reaches into the game frame fr
 | Mute game | Silences this game frame only and is never saved. Every game sound reaches the output through an audio node `connect()` call, so the dashboard puts one gain node of its own in front of each audio output of the frame (`installMute`, installed as the new page starts, so it also holds after a reload of the game); spoken lines still run but at volume 0, so the game's timing does not change. The button says Unmute game while muted. |
 | Report | Opens the game's pencil tab (`brpOpen`) and gives the game the keys. When the Report tab is off (ADMIN > Report tab) it says so under the buttons. |
 | Jump to a chapter | 1 to 20 and BONUS (Nine Scoops). From the title screen it calls the game's own `splashGo(chapterJump(n))`, the same call as the title's chapter list; from anywhere else it first starts the game fresh (a clean state is the only safe start) and runs the same call when the title is up. A chapter the game cannot open yet (`splashBuilt`) is dimmed. The chapter the game is in has a gold ring. Part 2 chapter 11 is the test jump (as if Part 1 were done), not "from your clear data". |
-| New battle test fights | The `b3` list of `data/battle-lab-index.json`: the first five, then Show all 27 test fights, which also lists the old Battle Lab fights (`b2`) under their own heading. A click opens `index.html?go=new&i=N` (`go=lab` for an old fight) in the game pane. The fight on screen is marked ON SCREEN and named in the pane header. |
+| New battle test fights | The `b3` list of `data/battle-lab-index.json`: the first five, then Show all test fights. A click opens `index.html?go=new&i=N` in the game pane. The fight on screen is marked ON SCREEN and named in the pane header. |
 | Keyboard help | The text from the drawing (All four: third column under Next for you; Battle: first column under the screen sizes). |
 
 Which part sits in which column is the layout's `place` list; moving a part keeps its state.
@@ -42,7 +42,7 @@ A Tom card with ask play can say where the game should be for the check. `tools/
 |---|---|
 | `jump: {chapter: N}` | N is 1 to 20 or "B" (the bonus). The game's own chapter jump, the same call as the strip's chapter buttons. |
 | `jump: {chapter: N, map: "id", flags: ["a", "b"]}` | The chapter jump, then (once the chapter is up) the game is put on that map (`__LE.go`) with those story flags set (`setFlag`). `map` is a key of the game's `worlds`; `flags` is a list of names. Not for "B". |
-| `jump: {fight: "new", i: N}` | A test fight: N is an `i` of `data/battle-lab-index.json` (b3 for new, b2 for `"lab"`). The same `index.html?go=` address as the strip's fight list, so the fight is marked ON SCREEN. |
+| `jump: {fight: "new", i: N}` | A test fight: N is an `i` of the `b3` list of `data/battle-lab-index.json`. The same `index.html?go=` address as the strip's fight list, so the fight is marked ON SCREEN. |
 | `where: "phone"` | The check needs touch, sound timing or speed (the dashboard runs Chrome, the phone runs Safari). The Board shows On your phone on the card; the dashboard offers no Take me there. A card with it has no `jump`. |
 | neither | A card whose spot the game cannot open, or a check of the dashboard itself. |
 

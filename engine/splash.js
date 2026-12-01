@@ -59,15 +59,14 @@ function splashWire(box) {
 }
 function splashGoTool(name,arg,extra) {
   const n=Number(arg);
-  // battle-lab.html (battlelab2): each fight on that page opens straight into the fight on the difficulty it saved: lab = an old
-  // Battle Lab fight (B2_LAB index; the SOLO row opens its fighter picker), new = a NEW BATTLE fight (B3_LAB index).
-  const fight={
-    'lab':()=>{ if(B2_LAB[n]&&B2_LAB[n].solo) { splash.labPage=0; splashSoloOpen(n); } else splashLab(n); },
-    'new':()=>b3LabGo(n,b3LabFirstOpt(extra)||undefined)};   // battle-guide.html's See it in a fight: &move=<skill id> or &act=<monster id>:<act id> (engine/b3-lab.js b3LabFirst)
-  if(name==='lab'||name==='new') { if((name==='lab'?B2_LAB:B3_LAB)[n]) { fight[name](); return; } }
+  // battle-lab.html (battlelab2): each fight on that page opens straight into the fight on the difficulty it saved: new = a Battle Lab
+  // fight (B3_LAB index), solo = the Solo fighter picker (engine/b3-lab.js).
+  // battle-guide.html's See it in a fight: &move=<skill id> or &act=<monster id>:<act id> (engine/b3-lab.js b3LabFirst)
+  if(name==='new'&&B3_LAB[n]) { b3LabGo(n,b3LabFirstOpt(extra)||undefined); return; }
   const tools={
+    'solo':()=>splashSetMode('solo'),
     'welcome-layout':()=>splashEditOpen(),
-    'battle-lab':()=>splashDifficulty(()=>{ splash.labPage=0; splashOpen('lab'); }),
+    'battle-lab':()=>splashDifficulty(()=>splashOpen('lab')),
     'block-break-lab':()=>splashGo(bbLabStart)};
   if(tools[name]) tools[name](); else splashSetMode('admin',0);
 }
@@ -80,12 +79,12 @@ function openAdminPage() {
 // Panel menus. Each choice carries its own action (act) or a locked reason (why).
 //   launch: START NEW / LOAD, plus a small ADMIN button.
 //   new:    a top bar (BACK, then the EASY / MEDIUM / HARD toggles), then chapters 1 to 20 and BONUS (Nine Scoops) in one list.
-//   admin:  DEMO / BATTLE LAB / BACK.          lab: the Battle Lab fights.
+//   admin:  DEMO / BATTLE LAB / BACK.          lab: the Battle Lab fights (engine/b3-lab.js).
 // Chapter 1 is a true new game; later chapters fast-forward the story (engine/chapter-select.js). Part 2 chapter 11
 // continues from the newest Part 1 clear data when there is one, or test-jumps there when there is none. A chapter starts
 // as soon as it is tapped, on the difficulty picked in the top bar (idea-welcomepage: no difficulty page in between;
 // idea-welcomepage2: no Start New warning either, even when an autosave exists: the new game replaces the autosave).
-const SPLASH_PARENT={new:'launch',admin:'launch',lab:'admin',solo:'lab'};
+const SPLASH_PARENT={new:'launch',admin:'launch',lab:'admin'};
 // RELOAD (welcome page, left of ADMIN): a hard reload for the iPhone home-screen app, which has no refresh button and can
 // hold on to old files. It re-downloads the page and every script (skipping the big baked voice files, which rarely change),
 // then reloads on a fresh address. Saves live in localStorage for this site, so they are kept.
@@ -192,40 +191,12 @@ const SPLASH_MODES={
     {name:'PORTRAIT CROPS',sub:'Choose how each face is cropped.',act:openPortraits},
     {name:'AREA BUILDER',sub:'See and fix where you can walk in any area.',act:openAreas},
     {name:'WELCOME LAYOUT',sub:'Size and place each character on this screen.',act:splashEditOpen},
-    {name:'BATTLE LAB',sub:'Boss fights from chapters 1 to 20.',act:()=>splashDifficulty(()=>{ splash.labPage=0; splashOpen('lab'); })},
+    {name:'BATTLE LAB',sub:'Test fights and Solo, with the battle videos.',act:()=>splashDifficulty(()=>splashOpen('lab'))},
     {name:'BLOCK BREAK LAB',sub:'Old Oak Park: the coin, the cracks, the colour coming back.',act:()=>splashGo(bbLabStart)},
     brpAdminItem(),
     {name:'DEMO',sub:'The original Long Island and Los Angeles.',act:openDemo},
     {name:'BACK',sub:'',cls:'back',act:splashBack}]},
-  // Boss fights, six to a page (pick a difficulty first). PREV and NEXT PAGE wrap around. engine/battle2.js b2Lab runs the fight.
-  lab:{get tab(){ return splashLabTab(); },cue:'A / Enter to fight. B / Esc to go back',choices:()=>{
-    const per=SPLASH_LAB_PER,pages=Math.ceil(B2_LAB.length/per),pg=Math.max(0,Math.min(pages-1,splash.labPage||0));
-    const from=pg*per,list=B2_LAB.slice(from,from+per).map((L,k)=>({name:L.name,sub:L.sub,act:()=>L.solo?splashSoloOpen(from+k):splashLab(from+k)}));
-    const nb=typeof B3_LAB!=='undefined'?1:0;   // NEW BATTLE: the Battle 3 fights (engine/b3-lab.js), first on every page
-    if(nb) list.unshift({name:'NEW BATTLE',sub:'The new battle system. '+B3_LAB.length+' test fights.',cls:'nav',to:'lab3'});
-    list.push({name:'PREV PAGE',sub:'Page '+(((pg+pages-1)%pages)+1)+' of '+pages+'.',cls:'nav',act:()=>splashLabPage(pg-1,per,per+nb)},
-              {name:'NEXT PAGE',sub:'Page '+(((pg+1)%pages)+1)+' of '+pages+'.',cls:'nav',act:()=>splashLabPage(pg+1,per,per+1+nb)},
-              {name:'BACK',sub:'',cls:'back',act:splashBack});
-    return list; }}
 };
-// SOLO test: pick any playable character, then fight alone with every move unlocked and nobody able to be hurt.
-// EXIT (top of the battle) returns to this picker. SPLASH_SOLO_CAST is every playable member, in family order.
-const SPLASH_SOLO_CAST=['tom','grace','rose','amy','deedee','boppy','tnb','nara','justin','olivia'];
-SPLASH_MODES.solo={tab:'Solo: pick a fighter',cue:'A / Enter to fight. B / Esc to go back',choices:()=>[
-  ...SPLASH_SOLO_CAST.map(id=>{ const m=memberById(id); return {name:m?m.name.toUpperCase():id.toUpperCase(),cast:[id],sub:'Alone vs Old Iron-Gill.',act:()=>splashLab(splash.soloIdx,id)}; }),
-  {name:'BACK',sub:'',cls:'back',act:splashBack}]};
-function splashSoloOpen(i) { splash.soloIdx=i; splashOpen('solo'); }
-const SPLASH_LAB_PER=6;
-function splashLabPage(p,per,sel) {
-  const pages=Math.ceil(B2_LAB.length/per); splash.labPage=(p+pages)%pages;
-  sfx.move(); splashSetMode('lab',sel);
-}
-// The tab names the difficulty and the chapters on this page.
-function splashLabTab() {
-  const per=SPLASH_LAB_PER,pg=splash.labPage||0,a=B2_LAB[pg*per],b=B2_LAB[Math.min(B2_LAB.length,pg*per+per)-1];
-  const d=(SPLASH_DIFF.find(x=>x.id===B7.diff)||{}).name||'';
-  return 'Battle Lab: '+d+'. Chapter'+(a.ch===b.ch?' '+a.ch:'s '+a.ch+' to '+b.ch);
-}
 function splashSetMode(mode,sel=0) {
   splash.mode=mode;
   const M=SPLASH_MODES[mode],el=$('splash'),box=el.querySelector('.sp-choices');
@@ -335,12 +306,6 @@ function titleAsk(name,text,options,cue) {
   splashSetMode('ask');
   if(!was) { splash.last=performance.now(); requestAnimationFrame(splashFrame); }
 }
-function splashLab(i,who) {
-  sfx.select(); unlockAudio(); splash.active=false; splash.soloBack=!!who;
-  const el=$('splash'); el.classList.add('out');
-  setTimeout(()=>{ if(!splash.active) el.hidden=true; },450);
-  b2Lab(i,who);
-}
 // The demo is its own frozen copy of the game in demo/, with its own saves (the le-save-* keys).
 function openDemo() {
   sfx.select(); splash.active=false;
@@ -400,13 +365,6 @@ function openPoses() {
   sfx.select(); splash.active=false;
   $('splash').classList.add('out');
   setTimeout(()=>{ location.href=new URL('poses.html',location.href).href; },250);
-}
-// After a Battle Lab fight: back to the title screen on the lab list.
-function splashToLab() {
-  const el=$('splash'); if(!el) return;
-  el.hidden=false; el.classList.remove('out');
-  splash.active=true; splashSetMode(splash.soloBack?'solo':'lab'); splash.soloBack=false;
-  splash.last=performance.now(); requestAnimationFrame(splashFrame);
 }
 // Fade the title screen out over the town and run next there.
 function splashLeave(next) {

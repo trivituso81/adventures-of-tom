@@ -882,7 +882,7 @@ function rulesTopics(){
     +'<tr><td><b>Composure</b></td><td>Elites and bosses have pips. At 0 they are Flustered: sent to the back of the bar and take '+pct(C.flusteredTaken)+' more damage.</td></tr>'
     +'<tr><td><b>Ruckus</b></td><td>Shared gauge. '+K.doubleTeam+'%: Double Team. '+K.full+'%: Full Family Ruckus.</td></tr>'
     +'<tr><td><b>Vibes</b></td><td>Each person wears a Main Vibe and a Pocket Vibe, plus 2 Quirks. Vibes rank up 1 to 5 with Vibe Points.</td></tr></table>'
-    +'<h3>Where to play it</h3>'+li(['<b>Battle Lab &gt; NEW BATTLE</b>: '+(typeof B3_LAB!=='undefined'?B3_LAB.length:'the')+' test fights, and VIBES AND RANKS to set loadouts. <a href="battle-lab.html">Open the Battle Lab</a>.',
+    +'<h3>Where to play it</h3>'+li(['<b>Battle Lab</b>: SOLO (anyone alone, every move open), '+(typeof B3_LAB!=='undefined'?B3_LAB.length:'the')+' test fights, and VIBES AND RANKS to set loadouts. <a href="battle-lab.html">Open the Battle Lab</a>.',
       '<b>Story</b>: chapter'+(B3_STORY.chapters.length===1?' ':'s ')+B3_STORY.chapters.join(', ')+' plays on the new battle (ADMIN &gt; Battle system &gt; Story battles).'+(planOf('chapter').length?' The rest is planned: see <a href="#rules/coming">What is coming</a>.':''),
       '<b>From this guide</b>: the In a fight button beside a move or a monster attack opens the game at a test fight on the new battle with that move used first.',
       '<b>In a fight</b>: tap anyone to see everything on them. Tap the i beside a Skill to read it. A first tap on a move previews it, a second tap uses it.'])});
@@ -955,7 +955,7 @@ function rulesTopics(){
      '<b>Main Vibe</b>: gives its Trait, its Basic, its unlocked Skills and its Lean.',
      '<b>Pocket Vibe</b>: adds a second Vibe\'s unlocked Skills only (not its Basic or Trait).',
      '<b>'+R.quirkSlots+' Quirk slots</b>: any Quirks the person has unlocked, from any of their Vibes.',
-     'Set them in the pause menu &gt; VIBES, or Battle Lab &gt; NEW BATTLE &gt; VIBES AND RANKS.',
+     'Set them in the pause menu &gt; VIBES, or Battle Lab &gt; VIBES AND RANKS.',
      'After every fight everyone earns Vibe Points (VP). The Main Vibe earns all of it, the Pocket Vibe '+pct(R.pocketVp)+'.',
      'The Battle Lab starts every Vibe at Rank '+R.labRank+'.'])
     +'<table><tr><th>Rank</th><th>VP</th><th>Unlocks</th></tr>'
@@ -965,7 +965,7 @@ function rulesTopics(){
     const t=B3_STORY.tips||{};return '<p class="hint">Fact: these are the tips the game shows in the message line, word for word.</p>'
      +Object.keys(t).map(k=>'<h3>'+esc(k==='basics'?'First fights':words(k))+'</h3>'+t[k].map(x=>'<div class="card"><p style="margin:0">'+esc(x.text)+'</p></div>').join('')).join('');}});
   T.push({id:'fights',title:'Test fights',sub:'Every Battle Lab fight',html:()=>
-    '<p>Battle Lab &gt; NEW BATTLE. <a href="battle-lab.html">Open the Battle Lab</a>.</p>'+(typeof B3_LAB!=='undefined'?B3_LAB.map(l=>'<div class="card"><h4>'+esc(l.name)+'</h4><p>'+esc(l.sub||'')+'</p><p class="hint">Party: '+(l.party||[]).map(ownerName).map(esc).join(', ')+(l.level?' · Level '+l.level:'')+'</p></div>').join(''):'')});
+    '<p>Battle Lab &gt; Test fights. <a href="battle-lab.html">Open the Battle Lab</a>.</p>'+(typeof B3_LAB!=='undefined'?B3_LAB.map(l=>'<div class="card"><h4>'+esc(l.name)+'</h4><p>'+esc(l.sub||'')+'</p><p class="hint">Party: '+(l.party||[]).map(ownerName).map(esc).join(', ')+(l.level?' · Level '+l.level:'')+'</p></div>').join(''):'')});
   T.push({id:'coming',title:'What is coming',sub:'Planned, not in the game yet',plan:true,html:comingHtml});
   return T;
 }

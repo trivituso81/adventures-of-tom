@@ -95,7 +95,7 @@ function m2NextLine() {
   try { if(typeof currentObjective!=='function') return ''; const o=currentObjective(); return o.complete?'Chapter complete':questShort(o.text); } catch(e) { return ''; }
 }
 function m2Top(d) {
-  if(M2.lab) return '<header class="m2-top"><div class="m2-place"><b>Battle Lab</b><span>Used in every NEW BATTLE fight</span></div><div class="m2-next"></div><div class="m2-meters"></div>'+
+  if(M2.lab) return '<header class="m2-top"><div class="m2-place"><b>Battle Lab</b><span>Used in every Battle Lab fight</span></div><div class="m2-next"></div><div class="m2-meters"></div>'+
     '<button type="button" class="m2-x" data-m2="close" data-k="close" aria-label="Back to the Battle Lab">'+m2Icon('x',20)+'</button></header>';
   const nxt=m2NextLine();
   const next=nxt?'<div class="m2-next">'+m2Icon('flag',d.compact?15:17)+'<span><em>Next</em>&nbsp; '+m2Esc(nxt)+'</span></div>':'<div class="m2-next"></div>';
@@ -168,7 +168,7 @@ function m2CloseLab() {
   M2.open=false; M2.lab=false; M2.pick=null;
   const r=M2.root; if(r) { r.hidden=true; r.classList.remove('m2-in'); }
   sfx.menuClose();
-  splashSetMode('lab3',Math.max(0,(splash.list||[]).findIndex(c=>c.vibes)));
+  splashSetMode('lab',Math.max(0,(splash.list||[]).findIndex(c=>c.vibes)));
 }
 function m2CloseNew() {
   if(!M2.open) return;

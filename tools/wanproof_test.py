@@ -155,9 +155,9 @@ with sync_playwright() as pw:
         tag='landscape' if land else 'portrait'
         if land: pg.evaluate("()=>{ toggleLayout(); }"); pg.wait_for_timeout(600)
         pg.evaluate("()=>{ window.__words=[]; if(!window.__bw){ window.__bw=b3Word; b3Word=function(t,c){ window.__words.push(t); return window.__bw(t,c); }; } }")
-        pg.evaluate("()=>{ splash.active=true; document.getElementById('splash').hidden=false; document.getElementById('splash').classList.remove('out'); splashSetMode('lab3'); }"); pg.wait_for_timeout(400)
+        pg.evaluate("()=>{ splash.active=true; document.getElementById('splash').hidden=false; document.getElementById('splash').classList.remove('out'); splashSetMode('lab'); }"); pg.wait_for_timeout(400)
         names=pg.evaluate("()=>[...document.querySelectorAll('#splash .sp-choice .sp-name')].map(e=>e.textContent)")
-        need(NAME in names,f'P6 the row is not on the NEW BATTLE list ({tag}): {names}')
+        need(NAME in names,f'P6 the row is not on the Battle Lab list ({tag}): {names}')
         if NAME not in names: continue
         pg.evaluate("(i)=>document.querySelectorAll('#splash .sp-choice')[i].click()",names.index(NAME))
         rot=land and pg.evaluate("()=>layout.rotated")
@@ -168,7 +168,7 @@ with sync_playwright() as pw:
                 pg.wait_for_timeout({'stance':600,'hold':2600,'hit':150,'down':500}[label])
                 f=shot(pg); (f.rotate(90,expand=True) if rot else f).save(os.path.join(OUT,f'wanproof-{tag}-{label}.png')); seen.append(want)
             except Exception: fails.append(f'P6 the row never showed {want} ({tag})')
-        try: pg.wait_for_function("()=>!B3.active&&splash.active&&splash.mode==='lab3'",timeout=60000)
+        try: pg.wait_for_function("()=>!B3.active&&splash.active&&splash.mode==='lab'",timeout=60000)
         except Exception: fails.append(f'P6 the row did not return to the list ({tag})')
         ws=pg.evaluate("()=>window.__words")
         need(sum(1 for x in ws if x=='GRACE: GUARD')==3 and sum(1 for x in ws if x=='GRACE: BRACED HIT')==3 and sum(1 for x in ws if x=='GRACE: GUARD DOWN')==3,f'P6 not three rounds ({tag}): {ws}')
