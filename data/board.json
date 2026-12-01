@@ -11107,7 +11107,7 @@
    "id": "c-b3port4",
    "tag": "b3port4",
    "lane": "claude",
-   "col": "prog",
+   "col": "up",
    "theme": "Battle System",
    "title": "Battle screen in the game 4: hits, caption, Details, end",
    "next": "Waits on the card Battle screen in the game 3: cards, Combo bar, plates. Then builds the hit bursts, the caption, Details and the end panel. Starts by itself (Sonnet 5.5, effort medium).",
@@ -11118,7 +11118,7 @@
    "created": "2026-11-30",
    "changed": "2026-12-01",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukCsgAag5FyNciK7Kvs",
+    "url": "",
     "opening": "not started"
    },
    "prompt": {
@@ -11150,10 +11150,13 @@
     {
      "d": "2026-12-01",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
     }
    ],
-   "auto": true,
-   "started_at": "2026-12-01T22:44:18+00:00"
+   "auto": true
   },
   {
    "id": "c-b3port5",
@@ -15210,7 +15213,7 @@
    "id": "c-nerdstoss2",
    "tag": "nerdstoss2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Nerds Toss: bake the Nerd and put the move in the real game",
@@ -15243,6 +15246,10 @@
     {
      "d": "2026-12-01",
      "t": "nerdstoss2: the art-bake run failed on the red Nerd (its colour is close to the magenta, so the old key made it half see-through and the picture counted as four things). New edge-connected background removal in bake_stage.py (only for a picture of several things); all three Nerds baked solid. Tom (14:50): \"ok i approved the nerds image. are you able to finish this now?\". Nerd size raised from .16 to .26 (one change: a dot in flight). Old plain row of the move (body rose_lava, timing, cushion steps and object, THREE NERDS! words) and its rule-draft plan removed; spec_test and assembly_test now judge a move with an assembly by its assembly."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as nerdstoss2: Nerds Toss plays from its own parts in a real fight, and the Nerd cut works for a red candy"
     }
    ],
    "prompt": {
@@ -15257,7 +15264,8 @@
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukEToY4Ky9JWnh6Lgve",
     "opening": "unknown"
-   }
+   },
+   "done": "2026-12-01"
   },
   {
    "id": "t-partsflow3-videos",
@@ -15503,6 +15511,22 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukEToY4Ky9JWnh6Lgve",
+   "title": "Nerds Toss: built from Tom's two videos",
+   "first": "2026-12-01T13:07:50-08:00",
+   "last": "2026-12-01T15:18:42-08:00",
+   "tags": [
+    "nerdstoss1",
+    "nerdstoss1b",
+    "nerdstoss1c",
+    "nerdstoss2"
+   ],
+   "cards": [
+    "c-nerdstoss1",
+    "c-nerdstoss2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukHJPZzu8EkZ8yBiDGX",
    "title": "Build Chocolate Sharesies and Ice Cream Fling",
    "first": "2026-12-01T15:11:08-08:00",
@@ -15529,21 +15553,6 @@
     "b-board-partsflow3card",
     "c-partsflow4",
     "c-partsflow5"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEToY4Ky9JWnh6Lgve",
-   "title": "Nerds Toss: built from Tom's two videos",
-   "first": "2026-12-01T13:07:50-08:00",
-   "last": "2026-12-01T14:50:33-08:00",
-   "tags": [
-    "nerdstoss1",
-    "nerdstoss1b",
-    "nerdstoss1c"
-   ],
-   "cards": [
-    "c-nerdstoss1",
-    "c-nerdstoss2"
    ]
   },
   {
@@ -23652,8 +23661,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "ec3b81f0be403bfaaf83ace5669c76616e91f25c",
- "synced_at": "2026-12-01T23:12:07+00:00",
+ "synced": "292b841217f26c96d65ed5fd5cc6bbe754dfebc1",
+ "synced_at": "2026-12-01T23:19:36+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
