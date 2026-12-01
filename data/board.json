@@ -12788,6 +12788,29 @@
    },
    "after": "nothing for Tom: end",
    "done": "2026-11-30"
+  },
+  {
+   "id": "b-board-pizzarows",
+   "tag": "board-pizzarows",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-11-30",
+   "theme": "Game Shell",
+   "title": "two rows of TNB's pizza Set B redone so they are about the pizza; nothing in the game changed",
+   "next": "Done: two rows of TNB's pizza Set B redone so they are about the pizza; nothing in the game changed",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGzwb35z5AxJBsn8Y4",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as board-pizzarows. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30"
   }
  ],
  "sessions": [
@@ -12802,6 +12825,22 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGzwb35z5AxJBsn8Y4",
+   "title": "Three proposals: TNB's Scream King becomes a pizza Vibe",
+   "first": "2026-11-30T16:18:32-08:00",
+   "last": "2026-11-30T16:52:55-08:00",
+   "tags": [
+    "pizzavibe-plan",
+    "board-pizzafunny",
+    "board-pizzarows"
+   ],
+   "cards": [
+    "c-pizza-plan",
+    "b-board-pizzafunny",
+    "b-board-pizzarows"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukG3UcFeZAKUS6dhFA5",
    "title": "Grace's ten unwritten moves: real video prompts",
    "first": "2026-11-30T16:33:17-08:00",
@@ -12813,20 +12852,6 @@
    "cards": [
     "c-gracestage",
     "c-shipmerge"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGzwb35z5AxJBsn8Y4",
-   "title": "Three proposals: TNB's Scream King becomes a pizza Vibe",
-   "first": "2026-11-30T16:18:32-08:00",
-   "last": "2026-11-30T16:46:45-08:00",
-   "tags": [
-    "pizzavibe-plan",
-    "board-pizzafunny"
-   ],
-   "cards": [
-    "c-pizza-plan",
-    "b-board-pizzafunny"
    ]
   },
   {
@@ -20519,8 +20544,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "806fea189316e5978e41d7c2cf0e7cf02be6e2a1",
- "synced_at": "2026-12-01T00:51:14+00:00",
+ "synced": "79fad2885e342b129b0a0b13e6bc393fc4dc171f",
+ "synced_at": "2026-12-01T00:53:43+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
