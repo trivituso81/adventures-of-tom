@@ -1,6 +1,6 @@
 {
  "about": "videohist1: every battle video the wan-gen Action made (branch wangen), why it passed or was rejected, and whether it is in the game. Built by tools/videohist/build.py.",
- "built": "2026-12-01T04:44Z",
+ "built": "2026-12-01T07:56Z",
  "videos": [
   {
    "file": "deedee-cast-r3.mp4",
@@ -1604,6 +1604,86 @@
    "model": "alibaba"
   },
   {
+   "file": "rose-dtm-bite-a2-r1.mp4",
+   "job": "rose-dtm-bite",
+   "rev": 1,
+   "attempt": 2,
+   "at": "2026-12-01T07:43:24.081689Z",
+   "price": 0.3,
+   "verdict": "rejected",
+   "reasons": [
+    "The motion check said no to: \"She brings an ice cream cone covered in rainbow sprinkles out from behind her back in one hand. She looks at the cone with wide eyes and a huge grin, then takes one huge bite. Her whole body shivers once from head to toe\" Its reason: Ice cream stays visible; no bite, shiver, or return to empty hands"
+   ],
+   "in_game": null,
+   "strip": "art/video-history/rose-dtm-bite-a2-r1.webp",
+   "pad": 0.8,
+   "model": "alibaba"
+  },
+  {
+   "file": "rose-dtm-bite-r1.mp4",
+   "job": "rose-dtm-bite",
+   "rev": 1,
+   "attempt": 1,
+   "at": "2026-12-01T07:41:18.614617Z",
+   "price": 0.3,
+   "verdict": "rejected",
+   "reasons": [
+    "The motion check said no to: \"She brings an ice cream cone covered in rainbow sprinkles out from behind her back in one hand. She looks at the cone with wide eyes and a huge grin, then takes one huge bite. Her whole body shivers once from head to toe\" Its reason: Ice cream appears and vanishes without clear bite or shiver; no return to start pose"
+   ],
+   "in_game": null,
+   "strip": "art/video-history/rose-dtm-bite-r1.webp",
+   "pad": 0.8,
+   "model": "alibaba"
+  },
+  {
+   "file": "rose-dtm-fling-a2-r1.mp4",
+   "job": "rose-dtm-fling",
+   "rev": 1,
+   "attempt": 2,
+   "at": "2026-12-01T07:46:58.498218Z",
+   "price": 0.3,
+   "verdict": "rejected",
+   "reasons": [
+    "Her feet left their spot on the floor.",
+    "Part of her went past the edge of the picture."
+   ],
+   "in_game": null,
+   "strip": "art/video-history/rose-dtm-fling-a2-r1.webp",
+   "pad": 0.8,
+   "model": "alibaba"
+  },
+  {
+   "file": "rose-dtm-fling-r1.mp4",
+   "job": "rose-dtm-fling",
+   "rev": 1,
+   "attempt": 1,
+   "at": "2026-12-01T07:44:56.720871Z",
+   "price": 0.3,
+   "verdict": "rejected",
+   "reasons": [
+    "Her feet left their spot on the floor.",
+    "Part of her went past the edge of the picture."
+   ],
+   "in_game": null,
+   "strip": "art/video-history/rose-dtm-fling-r1.webp",
+   "pad": 0.8,
+   "model": "alibaba"
+  },
+  {
+   "file": "rose-dtm-guilty-r1.mp4",
+   "job": "rose-dtm-guilty",
+   "rev": 1,
+   "attempt": 1,
+   "at": "2026-12-01T07:45:02.815722Z",
+   "price": 0.3,
+   "verdict": "in_game",
+   "reasons": [],
+   "in_game": "rose-dtm-guilty",
+   "strip": "art/video-history/rose-dtm-guilty-r1.webp",
+   "pad": 0.8,
+   "model": "alibaba"
+  },
+  {
    "file": "rose-giddyup-r8.mp4",
    "job": "rose-giddyup",
    "rev": 8,
@@ -1861,6 +1941,72 @@
    "in_game": null,
    "strip": "art/video-history/rose-idle-r1.webp",
    "pad": null,
+   "model": "alibaba"
+  },
+  {
+   "file": "rose-jol-lick-a2-r1.mp4",
+   "job": "rose-jol-lick",
+   "rev": 1,
+   "attempt": 2,
+   "at": "2026-12-01T07:43:12.185843Z",
+   "price": 0.3,
+   "verdict": "rejected",
+   "reasons": [
+    "The motion check said no to: \"She pulls a round swirl lollipop from her hoodie pocket, looks at it with a huge grin, and licks it once, without repeating the lick. She tucks the lollipop back into her pocket, returns to her starting relaxed stance, a\" Its reason: Lollipop appears from nowhere, no pulling from pocket or tucking back shown"
+   ],
+   "in_game": null,
+   "strip": "art/video-history/rose-jol-lick-a2-r1.webp",
+   "pad": 0.8,
+   "model": "alibaba"
+  },
+  {
+   "file": "rose-jol-lick-r1.mp4",
+   "job": "rose-jol-lick",
+   "rev": 1,
+   "attempt": 1,
+   "at": "2026-12-01T07:41:18.425687Z",
+   "price": 0.3,
+   "verdict": "rejected",
+   "reasons": [
+    "The motion check said no to: \"She pulls a round swirl lollipop from her hoodie pocket, looks at it with a huge grin, and licks it once, without repeating the lick. She tucks the lollipop back into her pocket, returns to her starting relaxed stance, a\" Its reason: Lollipop appears from nowhere, is held or licked in most frames, no tucking back into pocket"
+   ],
+   "in_game": null,
+   "strip": "art/video-history/rose-jol-lick-r1.webp",
+   "pad": 0.8,
+   "model": "alibaba"
+  },
+  {
+   "file": "rose-jol-whack-a2-r1.mp4",
+   "job": "rose-jol-whack",
+   "rev": 1,
+   "attempt": 2,
+   "at": "2026-12-01T07:43:09.543620Z",
+   "price": 0.3,
+   "verdict": "rejected",
+   "reasons": [
+    "Her feet left their spot on the floor.",
+    "Part of her went past the edge of the picture."
+   ],
+   "in_game": null,
+   "strip": "art/video-history/rose-jol-whack-a2-r1.webp",
+   "pad": 0.8,
+   "model": "alibaba"
+  },
+  {
+   "file": "rose-jol-whack-r1.mp4",
+   "job": "rose-jol-whack",
+   "rev": 1,
+   "attempt": 1,
+   "at": "2026-12-01T07:41:18.647483Z",
+   "price": 0.3,
+   "verdict": "rejected",
+   "reasons": [
+    "Part of her went past the edge of the picture.",
+    "The motion check said no to: \"With a fierce, determined face and her eyes fixed on the target in front of her, she winds one arm back, then swings her whole upper body forward to the left in one low whack, both feet planted. She makes the whack once,\" Its reason: Action shows arm wind back and punch, not upper body swing whack to left"
+   ],
+   "in_game": null,
+   "strip": "art/video-history/rose-jol-whack-r1.webp",
+   "pad": 0.8,
    "model": "alibaba"
   },
   {
@@ -3361,6 +3507,11 @@
   "rose-raspberry": "movestage3: body layer of a staged move (claude/move-staging-plan.md, stage section of its spec in data/moves/). Rose acting only; what leaves her hand is drawn by the stage. Pattern of tom-controller (wan-tom-controller-v1.txt). pad 0.8: arms reach wide or high.",
   "rose-baitswitch": "movestage3: body layer of a staged move (claude/move-staging-plan.md, stage section of its spec in data/moves/). Rose acting only; what leaves her hand is drawn by the stage. Pattern of tom-controller (wan-tom-controller-v1.txt). pad 0.8: arms reach wide or high.",
   "rose-whoopee": "movestage3: body layer of a staged move (claude/move-staging-plan.md, stage section of its spec in data/moves/). Rose acting only; what leaves her hand is drawn by the stage. Pattern of tom-controller (wan-tom-controller-v1.txt). pad 0.8: arms reach wide or high.",
-  "rose-tacklelunge": "candyfit (Tom 2026-11-30 20:38: prompts appropriate for each duration): MOTION fitted to 3 s: the held ending is cut; nothing else changed. Before that: candycrusher (Tom 2026-11-30, card c-candycrusher, Set C Mom Said One): new body prompt for Just One Lick (Candy Crusher Basic), written in the BOOP_APPROVED pattern: WHAT THIS IS and CAMERA AND BACKGROUND kept word for word from the prompt of the take the game plays, MOTION rewritten from the Set C steps in claude/candycrusher-proposals.md, one held prop (the treat). The old prompt files of this job are purged (git history keeps them). No run is started: Tom makes the video in ADMIN > BATTLE GUIDE. Model, start picture, pad, bake and wire unchanged."
+  "rose-tacklelunge": "candylick2 (Tom 2026-11-30, take 3 licked about three times): ONE change, the lick sentence now says once and without repeating the lick (the BOOP_APPROVED count wording); everything else word for word. Before that: candylick (Tom 2026-11-30): MOTION is now the prompt of the Lamb-Tuck take that is in the game with only the prop and one lick changed; length and bake speed back to 5 s at 2x, the settings of that take. Before that: candyfit (Tom 2026-11-30 20:38: prompts appropriate for each duration): MOTION fitted to 3 s: the held ending is cut; nothing else changed. Before that: candycrusher (Tom 2026-11-30, card c-candycrusher, Set C Mom Said One): new body prompt for Just One Lick (Candy Crusher Basic), written in the BOOP_APPROVED pattern: WHAT THIS IS and CAMERA AND BACKGROUND kept word for word from the prompt of the take the game plays, MOTION rewritten from the Set C steps in claude/candycrusher-proposals.md, one held prop (the treat). The old prompt files of this job are purged (git history keeps them). No run is started: Tom makes the video in ADMIN > BATTLE GUIDE. Model, start picture, pad, bake and wire unchanged.",
+  "rose-jol-lick": "movefile1 (Tom 2026-11-30): one single-action clip of an assembled move (docs/MOVE_FILES.md). 3 s from the standard start picture, starting and ending on it. WHAT THIS IS and CAMERA AND BACKGROUND are word for word those of the prompt of rose-tacklelunge; only MOTION is new. Played at 3.75x it lasts 0.8 s in the move.",
+  "rose-jol-whack": "movefile1 (Tom 2026-11-30): one single-action clip of an assembled move (docs/MOVE_FILES.md). 3 s from the standard start picture, starting and ending on it. WHAT THIS IS and CAMERA AND BACKGROUND are word for word those of the prompt of rose-tacklelunge; only MOTION is new. Played at 5.5x it lasts 0.55 s; the move plays it twice, a hit each.",
+  "rose-dtm-bite": "movefile1 (Tom 2026-11-30): one single-action clip of an assembled move (docs/MOVE_FILES.md). 3 s from the standard start picture, starting and ending on it. WHAT THIS IS and CAMERA AND BACKGROUND are word for word those of the prompt of rose-tacklelunge; only MOTION is new. Played at 1.67x it lasts 1.8 s. One held prop, the cone.",
+  "rose-dtm-fling": "movefile1 (Tom 2026-11-30): one single-action clip of an assembled move (docs/MOVE_FILES.md). 3 s from the standard start picture, starting and ending on it. WHAT THIS IS and CAMERA AND BACKGROUND are word for word those of the prompt of rose-tacklelunge; only MOTION is new. Played at 2.1x it lasts 1.4 s. The hand throws EMPTY: the game draws the scoop and its ricochets from the hand (a thing that leaves the hand is drawn by the game).",
+  "rose-dtm-guilty": "movefile1 (Tom 2026-11-30): one single-action clip of an assembled move (docs/MOVE_FILES.md). 3 s from the standard start picture, starting and ending on it. WHAT THIS IS and CAMERA AND BACKGROUND are word for word those of the prompt of rose-tacklelunge; only MOTION is new. Played at 1.67x it lasts 1.8 s."
  }
 }
