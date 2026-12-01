@@ -1,3 +1,11 @@
+## guardhold1 (2026-11-30): Grace's guard holds her crossed arms until the guard ends
+
+Card c-gracehold1. Tom (11-30 20:22): "when Grace goes into block/defence, she keeps swapping in out and out of the pose. she needs to hold her arms crossed in front of her face until the defence is over."
+
+- Cause (fact): the guard clip `grace_guard` was marked as holding from picture 16 to 59. The game loops the held stretch forward and back (`b3cGuardFrame`, `engine/b3-clips.js`), but Grace's arms only reach the crossed pose at picture 28 and start to come down at picture 54. Pictures 16 to 27 are the arms rising and 54 to 59 the arms lowering, so every loop swung her arms down and up again.
+- Fix: the clip is cut again from the same video with the hold from video frame 56 (picture 28) and the lowering from frame 108 (picture 54). While she guards the game now shows only pictures 28 to 53, all with the arms crossed in front of her face; the rise and the lowering still play once. Same video, same picture file (byte for byte), only the two marks in `data/clips/grace-guard.js` changed.
+- Looked at: a sheet of pictures 10 to 64 to pick the marks, and the sequence of pictures the game's own timing shows during a long guard (28 to 53 only).
+- Not done: Tom's, Rose's and TNB's guard clips were not checked for the same fault.
 ## guideuse-46575413019 (2026-12-01): Crunchy Sugar-Cube Pop (grace) now plays a video chosen in the Battle Guide
 
 Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.
