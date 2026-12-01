@@ -2289,13 +2289,13 @@
    "title": "Night cleanup: one bucket of cleanup every night",
    "theme": "Project Ops",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "next": "Standing card. Each night the night shift runs one of four buckets: unused files, old notes, a shorter working agreement, dead tests. It never goes to Done. Nothing for Tom to do; he reads the result on the card Last night.",
    "blocks": [],
    "created": "2026-11-21",
    "changed": "2026-11-30",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukG1dyoFFoT2THkMLTd",
     "opening": "not started"
    },
    "nightly": true,
@@ -2402,6 +2402,14 @@
     {
      "d": "2026-11-30",
      "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Started by the night shift."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -2416,7 +2424,8 @@
    "last_run": {
     "date": "2026-11-23",
     "build": ""
-   }
+   },
+   "started_at": "2026-12-01T07:19:39+00:00"
   },
   {
    "id": "c-night-qa",
@@ -13990,7 +13999,7 @@
    "id": "c-movefile1",
    "tag": "movefile1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Assembled moves: prove Just One Lick and Don't Tell Mom",
@@ -14023,9 +14032,14 @@
     {
      "d": "2026-11-30",
      "t": "Built: `assembly` section of the move spec (parts, hits, freeze, cut-in, per-hit fly); both moves written; 5 clip jobs and 3 still jobs; Parts of this move in the Workbench; tests: assembly_test (new), golden re-recorded for the two moves. Wrote t-movefile1-make and t-movefile1-play."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as movefile1: a move can be made of parts; Rose's Just One Lick and Don't Tell Mom are written that way"
     }
    ],
-   "after": "t-movefile1-make"
+   "after": "t-movefile1-make",
+   "done": "2026-11-30"
   },
   {
    "id": "t-svc-voice-gen",
@@ -14134,6 +14148,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGgDhhHTfXpR58dLnc",
+   "title": "Assembled moves: prove Just One Lick and Don't Tell Mom",
+   "first": "2026-11-30T21:45:48-08:00",
+   "last": "2026-11-30T23:18:48-08:00",
+   "tags": [
+    "movefile1"
+   ],
+   "cards": [
+    "c-movefile1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukCuLdJ2TL6E3otEoSr",
    "title": "Battle screen in the game 2: the list of moves",
    "first": "2026-11-30T22:53:04-08:00",
@@ -14154,16 +14180,6 @@
    "cards": [
     "c-b3port1",
     "c-b3port2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGgDhhHTfXpR58dLnc",
-   "title": "Assembled moves: prove Just One Lick and Don't Tell Mom",
-   "first": "2026-11-30T21:45:48-08:00",
-   "last": "2026-11-30T21:45:48-08:00",
-   "tags": [],
-   "cards": [
-    "c-movefile1"
    ]
   },
   {
@@ -22038,8 +22054,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "b8ec2c9511a4aebb997a7148a179f4da4c0c5578",
- "synced_at": "2026-12-01T06:53:51+00:00",
+ "synced": "5f591f70146b426001ed76d77b37edbe110fe3f1",
+ "synced_at": "2026-12-01T07:19:40+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -22187,6 +22203,13 @@
      "id": "c-bgtest-fix",
      "at": "2026-11-30T08:17:32+00:00",
      "kind": "queued"
+    }
+   ],
+   "2026-11-30": [
+    {
+     "id": "c-night-clean",
+     "at": "2026-12-01T07:19:39+00:00",
+     "kind": "standing"
     }
    ]
   },
