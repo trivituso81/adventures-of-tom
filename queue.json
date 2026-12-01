@@ -6659,12 +6659,11 @@
     "n": 1
    },
    "use": {
-    "state": "applying",
+    "state": "live",
     "at": "2026-12-01T03:06:28Z",
-    "since": "2026-12-01T03:06:28Z",
-    "build": "",
-    "why": "",
-    "run": 46566079146
+    "since": "2026-12-01T03:11:26Z",
+    "build": "guideuse-46566079146",
+    "why": ""
    },
    "left": false,
    "dry": false,
