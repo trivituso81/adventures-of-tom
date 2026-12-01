@@ -18721,8 +18721,21 @@
    "group": "Battle effects"
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vfx-blanket-castle-v1.png",
+     "date": "2026-12-01",
+     "from": "v1",
+     "at": 1796083206980,
+     "srv": "prop-vfx-blanket-castle@20261129T180638",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vfx-blanket-castle",
    "tab": "Props",
