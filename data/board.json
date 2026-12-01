@@ -12748,7 +12748,7 @@
    "id": "c-shipmerge",
    "tag": "shipmerge1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Project Ops",
    "title": "Ship tool keeps a session's board card when main moves",
    "next": "Shipped as shipmerge1: the ship tool merges a build's board card change onto the newest board (upstream's card plus the fields and history lines the session changed, and its new cards) instead of dropping it. Test S11 in tools/ship_test.py.",
@@ -12767,6 +12767,10 @@
     {
      "d": "2026-11-30",
      "t": "Built merge_board in tools/ship.py and case S11 in tools/ship_test.py (32 checks, 0 failed). Also wrote into CLAUDE.md where a hand-written prompt for a move with no video goes, so a session does not have to work it out."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as shipmerge1: the ship tool keeps a build's board card when another conversation pushes first"
     }
    ],
    "prompt": {
@@ -12778,7 +12782,8 @@
     "effort": "medium (one known cause, one file and its test)",
     "text": "Board card c-shipmerge. In tools/ship.py a conflict in data/board.json is resolved by taking upstream, which drops the shipping card's change. Merge it card by card instead (base, upstream, session), add a case to tools/ship_test.py, ship as shipmerge1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "done": "2026-11-30"
   }
  ],
  "sessions": [
@@ -12796,9 +12801,10 @@
    "url": "https://claude.ai/code/session_01RXeukG3UcFeZAKUS6dhFA5",
    "title": "Grace's ten unwritten moves: real video prompts",
    "first": "2026-11-30T16:33:17-08:00",
-   "last": "2026-11-30T16:49:32-08:00",
+   "last": "2026-11-30T16:50:57-08:00",
    "tags": [
-    "gracestage1"
+    "gracestage1",
+    "shipmerge1"
    ],
    "cards": [
     "c-gracestage",
@@ -20509,8 +20515,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "6315b0088c1dbfe7734b20ebc6f873cb1322dcad",
- "synced_at": "2026-12-01T00:49:34+00:00",
+ "synced": "806fea189316e5978e41d7c2cf0e7cf02be6e2a1",
+ "synced_at": "2026-12-01T00:51:14+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
