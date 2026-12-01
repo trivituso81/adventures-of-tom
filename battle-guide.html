@@ -406,6 +406,7 @@ body.wbwatch .wb-prev .brow{justify-content:center}
 body.wbwatch .wb-prev.small .brow{display:flex}
 body.wbwatch .wb-prev .bbar .ln[data-lane=video],body.wbwatch .wb-prev .bbar .ln[data-lane=wind]{height:30px}
 body.wbwatch .wb-prev #wbpink{display:none}
+body.wbwatch .wb-prev #s-versions{display:none}
 /* the rail and the panel */
 .wb-sub{display:flex;gap:6px;padding:8px 12px 0;overflow-x:auto;scrollbar-width:none}
 .wb-sub[hidden]{display:none}
@@ -2049,11 +2050,24 @@ function benchBodyKey(t){
 }
 // animux1: Watch. The stage, its transport and the clock bar fill the screen; the corner button of the stage opens it and closes it. The button floats over the frame (the frame floats over the stage).
 const OVER={raf:0};
+// watchfit1: in Watch the slot's width is worked out from what is really under it (transport, clock row, timeline, versions), so the stage never runs off the top.
+function benchFit(sl,w){
+  if(!w){if(sl.style.width)sl.style.width='';return;}
+  const p=document.getElementById('wbprev');if(!p)return;
+  const hh=e=>{const cs=getComputedStyle(e);return e.getBoundingClientRect().height+(parseFloat(cs.marginTop)||0)+(parseFloat(cs.marginBottom)||0);};
+  let tot=0;
+  for(const c of p.children){if(c===sl||c.hidden||getComputedStyle(c).display==='none')continue;if(c.classList.contains('bench'))continue;tot+=hh(c);}
+  const b=p.querySelector(':scope>.bench');
+  if(b)for(const c of b.children){if(c===sl||c.hidden||getComputedStyle(c).display==='none')continue;tot+=hh(c);}
+  const cs=getComputedStyle(p),pad=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0),padx=(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.paddingRight)||0);
+  const w2=Math.max(200,Math.min(p.clientWidth-padx,(innerHeight-pad-tot-4)*16/9));
+  const v=Math.round(w2)+'px';if(sl.style.width!==v)sl.style.width=v;
+}
 function overLoop(){
   const o=document.getElementById('benchover'),sl=document.getElementById('benchslot'),S=document.getElementById('sheet');
   if(!S||!S.classList.contains('open')||S.dataset.mode!=='bench'||!sl){if(o)o.hidden=true;OVER.raf=0;document.body.classList.remove('wbwatch');return;}
   OVER.raf=requestAnimationFrame(overLoop);if(!o)return;
-  const r=sl.getBoundingClientRect(),w=document.body.classList.contains('wbwatch');
+  const w=document.body.classList.contains('wbwatch');benchFit(sl,w);const r=sl.getBoundingClientRect();
   o.hidden=r.width<10;o.style.left=Math.round(r.right-52)+'px';o.style.top=Math.round(r.top+8)+'px';
   if(o.dataset.w!==(w?'1':'0')){o.dataset.w=w?'1':'0';o.setAttribute('aria-label',w?'Close full screen':'Watch full screen');o.innerHTML=w?'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';}
 }
@@ -2156,7 +2170,7 @@ function benchPlace(){
   const f=BENCH.fr;if(!f)return;BENCH.raf=requestAnimationFrame(benchPlace);benchHead();
   const sl=document.getElementById('benchslot'),S=document.getElementById('sheet');
   if(!sl||!S.classList.contains('open')||sl.dataset.on!=='1'||sl.dataset.body==='1'){if(f.style.display!=='none')f.style.display='none';return;}
-  const r=sl.getBoundingClientRect();let q=S.getBoundingClientRect();
+  const r=sl.getBoundingClientRect();let q=document.body.classList.contains('wbwatch')?{left:0,top:0,right:innerWidth,bottom:innerHeight}:S.getBoundingClientRect();
   for(let n=sl.parentElement;n&&n!==S;n=n.parentElement){const o=getComputedStyle(n).overflowY;if(o==='auto'||o==='scroll'||o==='hidden'){const c=n.getBoundingClientRect();q={left:Math.max(q.left,c.left),right:Math.min(q.right,c.right),top:Math.max(q.top,c.top),bottom:Math.min(q.bottom,c.bottom)};}if(n.id==='wbprev'&&document.body.classList.contains('wbwatch'))break;}   // movebench5: a column that scrolls inside the sheet cuts the frame too (animux1: not in Watch, where the stage fills the screen)
   const key=[r.left,r.top,r.width,r.height,q.top,q.bottom,q.left,q.right].map(Math.round).join(',');
   if(f.dataset.k!==key){f.dataset.k=key;f.style.left=r.left+'px';f.style.top=r.top+'px';f.style.width=r.width+'px';f.style.height=r.height+'px';
