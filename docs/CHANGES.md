@@ -1,3 +1,7 @@
+## wanbulk-tmovefile1make-46599821733 (2026-12-01): 3 battle videos made from board card t-movefile1-make passed their checks and were put in the game
+
+The wan-gen Action made them (wanbulk, tools/art-library/wangen.py --bulk), measured them (height, feet, flat background, edges, last picture against first) and had a vision model check the motion and the person (tools/art-library/wanqa.py), then baked each with the settings stored on its job and wired it (tools/art-library/wanbake.py): rose-dtm-guilty, stage-rose-sugarburst, stage-rose-scoop. Nobody has watched them yet; the card asks Tom to.
+
 ## movefile1 (2026-11-30): a move can be made of parts; Rose's Just One Lick and Don't Tell Mom are written that way
 
 Card c-movefile1. Tom (11-30 21:42): a move is a timeline of parts, not one video (the four rules are in CLAUDE.md and `docs/MOVE_FILES.md`).
