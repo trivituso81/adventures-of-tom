@@ -13055,6 +13055,16 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukDuScDTneLUzDpezAY",
+   "title": "Battle Lab: Solo on the new battle, old fights removed",
+   "first": "2026-11-30T17:32:49-08:00",
+   "last": "2026-11-30T17:32:49-08:00",
+   "tags": [],
+   "cards": [
+    "c-labsolo"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukEzT29Mecw4P6QUt7u",
    "title": "Tom's guard loop: hands stay up until the guard ends",
    "first": "2026-11-30T17:22:08-08:00",
@@ -20805,8 +20815,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "558188fa07933ec16a693699d05ebc67cb9d9f55",
- "synced_at": "2026-12-01T01:31:29+00:00",
+ "synced": "4dd153fe5eb0b7a51df525c090e95ee7a598d341",
+ "synced_at": "2026-12-01T01:33:40+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
