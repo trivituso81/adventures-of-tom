@@ -90,7 +90,7 @@ def check_state(pg, tag, size, st):
         if not g['up']:
             bar = g['bar']
             # short sideways screens (H < 500): the field is too small for a lane beside a 2.5x boss; the plan lists it as a weak spot (section 9)
-            if g['H'] >= 500: ok(not any(hit(bar, f, 2) for f in g['foes']), f'{tag}: the bar does not cover a monster\'s face')
+            if g['H'] >= 500: ok(not any(hit(bar, f, 40) for f in g['foes']), f'{tag}: the bar does not cover a monster\'s face (fix-b3storyv-play: Tom 12-01 made the list 25% wider to the left, so its edge may lie up to 40 px over the face edge)')
             ok(not any(hit(bar, o, 2) for o in g['others']), f'{tag}: the bar does not cover the plate, Combos, the party row, the turn bar or the tools')
             # Tom 11-30: the list stands beside whoever acts, so it may cover the members standing to the left of the acting one; never one to the right
             a = g['act']; ok(not any(hit(bar, w, 2) for w in g['waiting'] if not a or w['l'] >= a['l']), f'{tag}: the bar does not cover the face of a waiting family member to the right of the acting one')
@@ -145,6 +145,7 @@ def plan_rows():
 WIDER = 40
 SPINE = {'F15': (-WIDER, -WIDER), 'F19': (-WIDER - 6, -WIDER), 'F4': (-WIDER - 6, -WIDER), 'F26': (-WIDER, -WIDER)}
 LEFT = ('F5', 'F6', 'F7', 'F18', 'F21', 'F23')   # F2, F14 and F16 (the note and the band's tail of the 11-29 comp) are retired: Tom 11-30 17:52, one ribbon instead
+LIST_W = 320; SPINEK = tuple(SPINE)   # fix-b3storyv-play: the list's width beside one monster (280 + WIDER), grown 25%
 LISTK = tuple(SPINE) + LEFT; BELOW = ('F5', 'F21', 'F19', 'F4', 'F7', 'F6')   # list pieces, and the ones under the highlighted Basic row
 def moved(k, r):
     if k in SPINE: return [r[0] + SPINE[k][0], r[1], r[2] + SPINE[k][1], r[3]]
@@ -168,6 +169,9 @@ def exact_check(pg):
         exp = moved(k, row['duo'])
         if k in LISTK and k != 'F26':   # b3storyv: the list sits a little lower (the title has a second line) and the highlighted row is taller (its name wraps beside the scroll)
             exp = [exp[0], exp[1] + dy, exp[2], exp[3] + dy + (grow if k == 'F23' else grow / 2 if k == 'F15' else 0)]
+        if k in LISTK:   # fix-b3storyv-play (Tom 12-01): the list is 25% wider, its right edge unchanged: left edges move left by that growth, and so do the spine's right edges
+            dw = round(LIST_W * 0.25)
+            exp = [exp[0] - dw, exp[1], exp[2] - (dw if k in SPINEK else 0), exp[3]]
         held = [e for e in row['held'] if not (k == 'F26' and e in ('r', 'b', 'cx', 'cy'))]   # the name now reads "Grace's turn!": only its left and top are the comp's
         a, m = edges(got[k]), edges(exp)
         bad = [(e, round(a[e]), m[e]) for e in held if abs(a[e] - m[e]) > TOL]; worst = max([worst] + [abs(a[e] - m[e]) for e in held])

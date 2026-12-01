@@ -13925,7 +13925,7 @@
    "col": "done",
    "theme": "Battle System",
    "title": "Battle screen mock: selected move and detail scroll",
-   "next": "Done: you said the mock is fine as it looks, so no check was needed. The game card c-b3port2b can start.",
+   "next": "Open https://trivituso81.github.io/adventures-of-tom/battle-story.html?v=fix-b3storyv-play on the desktop and on the Duo unfolded sideways. Press Start of a turn, then Tom, Rose and Deedee. Look at the ability list: it should be 25% wider (about 80 px) with its right edge still 24 px left of whoever's turn it is, and its left edge now reaches over the monster's right side. Tap the top, a middle and the bottom move, turn Details on once. All good starts the game card c-b3port2b.",
    "blocks": [
     "c-b3port2b"
    ],
@@ -14073,6 +14073,10 @@
     {
      "d": "2026-12-01",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Fix: the ability list beside one monster is 25% wider, right edge unchanged (Tom: \"While staying aligned to the right in the same way the frame should be increased by 25%\"). Read as the list frame's width; several monsters keep the old width."
     }
    ],
    "prompt": {
