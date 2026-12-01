@@ -1,3 +1,10 @@
+## gracenofx1 (2026-11-30): Grace's three video moves play with no generic effects
+
+Card c-grace-noeffects. Tom (19:02): "why does some shitty blue ball come out of nowhere and hit the enemy", then "remove this and any generic effect".
+- Soup-Dumpling Squeeze showed the library's boomerang ball (`proj_boomerang_return`); every effect (impact burst, turn chevrons, ball) is removed from it, from Crunchy Sugar-Cube Pop (rings, chevrons) and from NeeDoh Stretch Pass (chevrons, green handoff circle). Their specs in `data/moves/` have `effects: []`; `data/move-specs.js` rebuilt.
+- Not changed: other people's moves, set pieces, the hit stop and timing.
+- Tests: `bundle.py --check` fresh. `spec_test.py` still shows 3 failures that were there before this change.
+
 ## deskedit2 (2026-11-30): the animation studio has five tabs, the preview starts on your first change, and you can mark an animation Final
 
 Card c-deskedit2. Tom (11-30 18:00): "the flow of the animation studio in the battle guide is still totally confusing. tons of empty useless tabs and then. everything shoved into 1 or 2 tabs. its toally unclear what the save as take does vs save draft finished and when does something show up in the preview? i should be able to preview something immediately after editing it so i can tweak and preview tweak and preview." (18:10): "i need a way to flag as final just for my own purposes and then clearly see that final label in the animation list". Battle Guide only (`battle-guide.html`, `data/movebench-words.json`, the new `data/guide-final.json`, tests, docs, the board); the full game test was skipped under the Battle Guide rule.

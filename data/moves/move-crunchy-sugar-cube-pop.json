@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:crunchy_sugar_cube_pop",
- "rev": 1,
+ "rev": 2,
  "live": {
   "body": {
    "clip": "grace_cubepop",
@@ -11,14 +11,7 @@
    "impactMs": 1950,
    "hitStop": 5
   },
-  "effects": [
-   {
-    "fx": "vfx_core_racket_rings"
-   },
-   {
-    "fx": "vfx_core_timeline_chevrons"
-   }
-  ]
+  "effects": []
  },
  "draft": null,
  "finished": null,
@@ -28,6 +21,12 @@
    "at": "2026-11-26T22:00:00-08:00",
    "by": "migration",
    "what": "written from the tables the engine reads today"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-01T03:10:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect; the body video plays alone"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:soup_dumpling_squeeze",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "clip": "grace_squeeze",
@@ -11,17 +11,7 @@
    "impactMs": 1250,
    "hitStop": 3
   },
-  "effects": [
-   {
-    "fx": "vfx_core_clobber_impact"
-   },
-   {
-    "fx": "vfx_core_timeline_chevrons"
-   },
-   {
-    "fx": "proj_boomerang_return"
-   }
-  ]
+  "effects": []
  },
  "draft": null,
  "finished": null,
@@ -37,6 +27,12 @@
    "at": "2026-11-30T01:42:50Z",
    "by": "claude",
    "what": "move:soup_dumpling_squeeze: video grace_squeeze from the Battle Guide"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-01T03:10:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect; the body video plays alone"
   }
  ]
 }

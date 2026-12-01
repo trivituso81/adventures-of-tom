@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:needoh_stretch_pass",
- "rev": 5,
+ "rev": 6,
  "live": {
   "body": {
    "motion": "give",
@@ -11,14 +11,7 @@
    "noHit": true,
    "impactMs": 1750
   },
-  "effects": [
-   {
-    "fx": "vfx_core_timeline_chevrons"
-   },
-   {
-    "fx": "proj_ally_handoff_party"
-   }
-  ]
+  "effects": []
  },
  "draft": null,
  "finished": {
@@ -57,6 +50,12 @@
    "at": "2026-12-01T02:10:29Z",
    "by": "claude",
    "what": "move:needoh_stretch_pass: video grace_needoh_stretch_pass from the Battle Guide"
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-01T03:10:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect; the body video plays alone"
   }
  ]
 }
