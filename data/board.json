@@ -10700,17 +10700,15 @@
    "where": "phone",
    "title": "Look at the painted move effects",
    "next": "Open ADMIN > BATTLE GUIDE, open each of these moves, and press the preview of the whole move: Windex Spritz (drench splash); Glitter-Brush Flick (razzle bolt); Lounge Pass Flex (racket rings); \"Don't Leave Me!\" Meltdown (detonation); Zone One Blockade (composure shatter); Pick-Me-Up (heal); Tarmac Porsche Transfer (the car); The Ghost One That Looks Back (pepper flame); To the Moon & Back (moon); Regional Championship Freestyle (gym fireworks). Look at the effect only: does it look painted like the battle, in the right place and size? Press All good, or Something is wrong and say which move and what looks off (too big, too small, flat, wrong place). Effects whose pictures you have not approved yet (clobber impact, and the 26 others) still look like the old flat shapes. Your answer unblocks card c-vfxpaint3 (fixes what you flag and converts more effects).",
-   "blocks": [
-    "c-vfxpaint3"
-   ],
+   "blocks": [],
    "created": "2026-11-29",
-   "changed": "2026-11-29"
+   "changed": "2026-11-29",
+   "fyi": true
   },
   {
    "id": "c-vfxpaint3",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "up",
    "theme": "Battle Animations",
    "tag": "vfxpaint3",
    "title": "Painted effects: fixes and more conversions",
@@ -10727,6 +10725,15 @@
     "model": "Claude Sonnet 5.5 (row B: wiring from a written plan with a working example in engine/vfx-library.js)",
     "effort": "medium (the bake tool and the engine module exist; this is more of the same)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, data/board.json and claude/vfxpaint-plan.md. Your first push is the commit \"board: start c-vfxpaint3\". Read card t-vfxpaint-play for what Tom flagged and fix exactly that by the smallest change. Then list the approved Battle effects pictures in art/raw/props (prop-vfx-*), add each one not yet in SRC of tools/sprite-bake/bake_vfx_paint.py, bake it, and draw it from engine/vfx-library.js with vpDraw or vpObject, deleting the code drawing it replaces (purge rule, no fallback). Add its need to VP_NEEDS in engine/vfx-paint.js and a case to tools/vfx_paint_test.py. Look at it in a real fight in portrait and landscape. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Tom (16:05): \"i approved the remaining battle effects in the art library, so implement them. i approve full repo access\". Started without his look at the first ten (t-vfxpaint-play): he chose to go ahead. Converting every approved Battle effects picture."
+    }
+   ],
+   "chat": {
+    "opening": "\"i approved the remaining battle effects in the art library, so implement them\""
    }
   },
   {
