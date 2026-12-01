@@ -7911,7 +7911,7 @@
    "run": 46557481472,
    "fal": null,
    "tries": 1,
-   "cost": 0.0,
+   "cost": 0,
    "why": "",
    "do": "",
    "result": {
@@ -7929,7 +7929,7 @@
       "ko_forward"
      ],
      "vision_ran": false,
-     "spent": 0.0,
+     "spent": 0,
      "error": null,
      "words": "The clip gate flags this take: ko_forward: ends 1% of the height in front of where it stood (falls forward, should fall backwards)."
     },
@@ -7953,6 +7953,52 @@
       "from": 0,
       "to": 71,
       "speed": 1,
+      "hold": 0,
+      "name": "",
+      "del": false
+     }
+    ]
+   }
+  },
+  "e-body-grace-victory-t3": {
+   "lane": "vid",
+   "anim": "body:grace:victory",
+   "who": "grace",
+   "take": 3,
+   "route": "own",
+   "prompt": "",
+   "promptRev": 0,
+   "start": "",
+   "note": "Your edit of take 1",
+   "cap": 0,
+   "at": "2026-12-01T02:03:23Z",
+   "state": "queued",
+   "since": "2026-12-01T02:03:23Z",
+   "run": 0,
+   "fal": null,
+   "tries": 0,
+   "cost": 0,
+   "why": "",
+   "do": "",
+   "result": null,
+   "use": null,
+   "left": false,
+   "dry": false,
+   "replay": "",
+   "id": "e-body-grace-victory-t3",
+   "kind": "video",
+   "edit": {
+    "of": 1,
+    "n": 75,
+    "lo": 11,
+    "hi": 72,
+    "hit": null,
+    "tick": 67,
+    "parts": [
+     {
+      "from": 0,
+      "to": 74,
+      "speed": 2,
       "hold": 0,
       "name": "",
       "del": false
