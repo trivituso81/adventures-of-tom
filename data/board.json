@@ -12736,6 +12736,28 @@
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30"
+  },
+  {
+   "id": "c-shipmerge",
+   "tag": "shipmerge1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Project Ops",
+   "title": "Ship tool keeps a session's board card when main moves",
+   "next": "When another conversation pushes while a build is shipping, the ship tool threw away this build's board card change and then stopped. It now merges the card change onto the newest board.",
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukG3UcFeZAKUS6dhFA5",
+    "opening": "\"why are grace's animation prompts so terribly boring?\""
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Tom, after gracestage1 took 9 minutes: \"now fix whatever issue caused this to take 10 minutes instead of 1\". Cause: tools/ship.py takes data/board.json from upstream on a conflict, which drops the shipped card's `after`, so board_check.py --push stops the push; it happened twice in a row."
+    }
+   ]
   }
  ],
  "sessions": [
