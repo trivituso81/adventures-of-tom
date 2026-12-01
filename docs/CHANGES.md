@@ -1,3 +1,6 @@
+## gracestage1d (2026-11-30): the prompt rule corrected: literal pictures, not stripped faces
+
+Card c-gracestage. gracestage1c wrote a rule into CLAUDE.md that banned feelings and face notes from video prompts. Tom (11-30 18:17): "i didnt tell you stop writing feelings and faces. i told you not to make subtle hints of thigns that an image generator would misnterpret like stucking out tongue in concenrtration". The rule now says: write what should literally be seen; indirect, novel-style details and similes fail, direct expressions and intent ("a fierce, determined face", eyes on the target) are wanted; an attack needs eyes on the target, a wind-up, the body going toward it and a held hit. Evidence: his Sugar-Cube Pop video from the stripped prompt read as a girl playing with a toy. CLAUDE.md and this file only; the eleven saved prompts in data/guide-prompts.json still hold the stripped gracestage1c text and are to be replaced when Tom approves new ones.
 ## guideuse-46558429528 (2026-12-01): Victory (grace), NeeDoh Stretch Pass (grace) now plays a video chosen in the Battle Guide
 
 Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.
