@@ -13907,7 +13907,7 @@
    "id": "c-b3port2b",
    "tag": "b3port2b",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle System",
    "title": "Battle screen in the game 2b: selected move and scroll",
    "next": "Waits on Tom's look at the mock (card t-b3storyv-play). Then redoes the list in the game from mock build b3storyv: plan lines R29 to R35.",
@@ -13954,14 +13954,18 @@
     {
      "d": "2026-12-01",
      "t": "Start again (10:55): the first START ran 10:01 and its conversation pushed nothing, so the card went back to Up next. Tom, 10:53, asked where it stood; one more START, same model and effort."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "auto": true,
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukCkCTYnbR7CrxEj2Yi",
     "opening": "not started"
    },
-   "start": true
+   "started_at": "2026-12-01T18:55:11+00:00"
   },
   {
    "id": "t-b3storyv-play",
@@ -14709,6 +14713,29 @@
    ],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "b-board-b3port2bretry",
+   "tag": "board-b3port2bretry",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-01",
+   "theme": "Game Shell",
+   "title": "card c-b3port2b is started once more after its first START ran but pushed nothing",
+   "next": "Done: card c-b3port2b is started once more after its first START ran but pushed nothing",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFnDLbtDuFgLw49f1s",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-b3port2bretry. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
@@ -14732,6 +14759,27 @@
    "tags": [],
    "cards": [
     "c-b3port3"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukFnDLbtDuFgLw49f1s",
+   "title": "Battle screen in the game 2b: selected move and scroll",
+   "first": "2026-12-01T08:34:37-08:00",
+   "last": "2026-12-01T10:54:19-08:00",
+   "tags": [
+    "b3port_test",
+    "board-b3portw",
+    "board-chainstart",
+    "board-b3storyvok",
+    "board-b3port2bretry"
+   ],
+   "cards": [
+    "c-b3port2b",
+    "c-b3port3",
+    "b-board-chainstart",
+    "t-b3storyv-play",
+    "b-board-b3storyvok",
+    "b-board-b3port2bretry"
    ]
   },
   {
@@ -14805,25 +14853,6 @@
     "b-board-partsflow",
     "b-board-partsdefaults",
     "b-board-partsdefaults2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFnDLbtDuFgLw49f1s",
-   "title": "Battle screen in the game 2b: selected move and scroll",
-   "first": "2026-12-01T08:34:37-08:00",
-   "last": "2026-12-01T09:00:14-08:00",
-   "tags": [
-    "b3port_test",
-    "board-b3portw",
-    "board-chainstart",
-    "board-b3storyvok"
-   ],
-   "cards": [
-    "c-b3port2b",
-    "c-b3port3",
-    "b-board-chainstart",
-    "t-b3storyv-play",
-    "b-board-b3storyvok"
    ]
   },
   {
@@ -22792,8 +22821,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "4b112c1dce4fad450d113d0ce13ce8581ae7b375",
- "synced_at": "2026-12-01T18:51:25+00:00",
+ "synced": "6d9fcf6bbe6b0df990e7f17ef7161744da9532f5",
+ "synced_at": "2026-12-01T18:55:13+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
