@@ -15362,6 +15362,20 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukEToY4Ky9JWnh6Lgve",
+   "title": "Nerds Toss: built from Tom's two videos",
+   "first": "2026-12-01T13:07:50-08:00",
+   "last": "2026-12-01T14:26:12-08:00",
+   "tags": [
+    "nerdstoss1",
+    "nerdstoss1b",
+    "nerdstoss1c"
+   ],
+   "cards": [
+    "c-nerdstoss1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDomYpGFBzYGVd2B6t",
    "title": "Save Tom's approved Candy Crusher move plans",
    "first": "2026-12-01T14:15:55-08:00",
@@ -15388,19 +15402,6 @@
     "c-partsflow3",
     "b-board-partsflow3card",
     "c-partsflow4"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEToY4Ky9JWnh6Lgve",
-   "title": "Nerds Toss: built from Tom's two videos",
-   "first": "2026-12-01T13:07:50-08:00",
-   "last": "2026-12-01T14:02:07-08:00",
-   "tags": [
-    "nerdstoss1",
-    "nerdstoss1b"
-   ],
-   "cards": [
-    "c-nerdstoss1"
    ]
   },
   {
@@ -23487,8 +23488,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "6fe4be9ad948694dec4a83759337c330be7fd707",
- "synced_at": "2026-12-01T22:17:17+00:00",
+ "synced": "1a9e6d2dda5280bf74ef462158f9274a9cb2ab2f",
+ "synced_at": "2026-12-01T22:27:26+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
