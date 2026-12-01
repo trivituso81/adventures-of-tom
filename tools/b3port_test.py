@@ -106,6 +106,8 @@ OPEN_FIGHT = """([i,rot]) => { localStorage.setItem('aot-b3-details','off'); b3L
 FIVE_FIGHT = """() => { B3_FORMATIONS.__five={id:'__five',ch:1,vp:0,foes:[{id:'mudling',row:'front'},{id:'grump',row:'front'},{id:'toad',row:'front'},{id:'skeeter',row:'back'},{id:'log',row:'back'}]};
   B3_LAB.push({id:'__five',name:'TEST FIVE',sub:'',party:['grace','tom','rose','deedee'],level:2,formation:'__five',bg:'pond'}); return B3_LAB.length-1; }"""
 
+PARTY_FIGHT = """([id,party]) => { B3_LAB.push({id:'__p_'+id,name:'TEST '+id,sub:'',party:party,level:2,formation:'bigone',bg:'pond'}); return B3_LAB.length-1; }"""
+
 def wait_cmd(pg, t=40000):
     pg.wait_for_function("()=>window.__LE.battle.state==='command'&&(B3.actor||B3.ui==='done')", timeout=t)
 
@@ -123,6 +125,8 @@ def open_game(pg, state, rot=False):
     pg.evaluate("()=>{ window.__slow=0; }")
     if state == 'five':
         idx = pg.evaluate(FIVE_FIGHT)
+    elif state in PARTY_STATES:
+        idx = pg.evaluate(PARTY_FIGHT, [state, PARTY_STATES[state]])
     else:
         idx = 5
     pg.evaluate(OPEN_FIGHT, [idx, rot]); wait_cmd(pg); pg.wait_for_timeout(500)
@@ -130,8 +134,16 @@ def open_game(pg, state, rot=False):
     pg.wait_for_timeout(450)
 
 def open_mock(pg, st):
-    pg.goto(f'http://127.0.0.1:{PORT}/battle-story.html?frame=1&bare=1&st={st}')
+    cut = {'two': 2, 'one': 1}.get(st)     # the mock has no state for a party of two or of one: take its party of three and cut it down
+    pg.goto(f'http://127.0.0.1:{PORT}/battle-story.html?frame=1&bare=1&st={"three" if cut else st}')
     pg.wait_for_function('document.body.classList.contains("ready")', timeout=15000); pg.wait_for_timeout(500)
+    if cut:
+        pg.evaluate("(n)=>{ const S=window.__STORY.S; S.party=S.party.slice(0,n); window.__STORY.render(); }", cut); pg.wait_for_timeout(300)
+
+# Party states (R23): only where the family stands is compared, the rest of the screen depends on whose turn it is.
+PARTY_STATES = {'three': ['grace', 'tom', 'rose'], 'nara': ['tom', 'tnb', 'nara'], 'two': ['grace', 'tom'], 'one': ['grace']}
+# R24 (the formations of five monsters, the boss between the columns) is stage 3's (card c-b3port3, plan I3): this stage's gate does not compare the monsters of the five state.
+SKIP = {('five', 'foe')}
 
 def compare(state, M, G):
     n = 0
@@ -145,6 +157,8 @@ def compare(state, M, G):
         if bad: fail(f'{state} / {label}{tag}: ' + ', '.join(f'{e} mock {a[e]:.1f} game {b[e]:.1f}' for e in bad) + f' (more than {TOL} px)')
     for stg, label, key, edges in ROWS:
         if stg > STAGE: continue
+        if state in PARTY_STATES and key != 'fam': continue
+        if (state, key) in SKIP: print(f'skipped: {state} / {label}: R24 is stage 3 (c-b3port3)'); continue
         if key == 'fam':
             for pid in M['fam']: edge_row(label, M['fam'].get(pid), G['fam'].get(pid), edges, f' [{pid}]')
         elif key == 'foe':
@@ -157,6 +171,7 @@ def compare(state, M, G):
             edge_row(label, M['rects'].get(key), G['rects'].get(key), edges, '')
     for stg, label, key in STYLES:
         if stg > STAGE: continue
+        if state in PARTY_STATES: continue
         a, b = M['styles'].get(key), G['styles'].get(key)
         if a is None or b is None:
             if key in ('rnd_font', 'rnd_size'): continue   # the ribbon shows only where a round starts: the two pages may differ in whether one is on screen
@@ -257,7 +272,7 @@ def main():
         errs = []; gp.on('pageerror', lambda e: errs.append(str(e))); mp.on('pageerror', lambda e: errs.append('mock ' + str(e)))
         gp.goto(f'http://127.0.0.1:{PORT}/index.html'); gp.wait_for_function("()=>window.__LE&&window.__LE.b3Lab", timeout=60000)
         shots = {}
-        for state in ('start', 'tom', 'five'):
+        for state in ('start', 'tom', 'five', 'three', 'nara', 'two', 'one'):
             open_mock(mp, state); open_game(gp, state)
             M = mp.evaluate(MOCK_JS); G = gp.evaluate(GAME_JS)
             rows += compare(state, M, G)
@@ -270,7 +285,7 @@ def main():
                 check_hooks(gp)
                 open_game(gp, 'start')
                 seen = check_r16(gp); print('R16 cases checked: with ribbon', seen['with'], 'without', seen['without'])
-            if PICTURE:
+            if PICTURE and state in ('start', 'tom', 'five', 'three'):
                 mp.screenshot(path=f'/tmp/b3port-{state}-mock.png'); gp.screenshot(path=f'/tmp/b3port-{state}-game.png'); shots[state] = 1
         ok(not errs, f'page errors: {errs[:3]}')
         if PICTURE:

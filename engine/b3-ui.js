@@ -172,7 +172,7 @@ function b3RenderBar(moved) {
     if(rib&&!out.some(x=>x.r)) out.push(rib); out.push(toks[gi]); toks=out;
   } else {
     let n=0,cut=toks.length; for(let j=0;j<toks.length;j++) { if(!toks[j].r) n++; if(n===max) { cut=j+1; break; } }
-    if(gi>=cut) toks=toks.slice(0,cut-1).concat([toks[gi]]); else if(gi>ri) toks=toks.slice(0,gi+1); else toks=toks.slice(0,cut);
+    if(gi>=cut) toks=toks.slice(0,cut-1).concat([toks[gi]]); else toks=toks.slice(0,cut);   // short and upright screens: faces up to the limit, the landing face among them (the bar does not stop at it, so a boss's wind-up or Break badge after it stays on the bar)
   }
   while(toks.length&&toks[toks.length-1].r) toks.pop();
   // Remember where each face was, so a face that changes place slides there (a push visibly moves the monster back).

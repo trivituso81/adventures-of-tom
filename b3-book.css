@@ -28,6 +28,9 @@
 #b3-turns .tf .bt-int.b3-pvb{background:var(--s-gold);color:var(--s-ink);font-size:10px;padding:0 3px}
 #b3-turns .rnd{flex:none;align-self:flex-start;width:39px;height:56px;margin:5px 0 0;padding-top:7px;background:url(art/ui/battle/ribbon.webp) center/100% 100% no-repeat;color:#fbe9cf;font:600 12.5px/1.05 var(--s-text);text-align:center;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));font-style:normal}
 #b3-turns .rnd b{display:block;font:700 20px/1.05 var(--s-text);position:static;color:#fbe9cf;text-shadow:none}
+/* the Round divider on a wide screen: warm parchment with brass edges, the red pennant is gone (mock build b3storyu, callouts.css) */
+.sb-wide #b3-turns .rnd{background:linear-gradient(#f8efd6,#e4d2a4);border:1.5px solid #b98a2e;border-top-width:3px;border-radius:2px;color:#4a2d14;height:50px;padding-top:6px;box-sizing:border-box;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.sb-wide #b3-turns .rnd b{color:inherit}
 #b3-turns .dash{flex:1 1 24px;min-width:22px;height:0;border-top:2.5px dashed #6a4a2a;position:relative;margin:0 7px}
 #b3-turns .dash:after{content:"";position:absolute;right:-2px;top:-7.5px;width:9px;height:9px;border-right:2.5px solid #6a4a2a;border-top:2.5px solid #6a4a2a;transform:rotate(45deg)}
 .sb-short #b3-turns,.sb-up #b3-turns{gap:5px;padding:0 24px 0 18px}
