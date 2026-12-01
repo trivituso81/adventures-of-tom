@@ -12502,6 +12502,10 @@
     {
      "d": "2026-11-30",
      "t": "Part shipped as gracestage1c: Grace's eleven move prompts rewritten as plain body mechanics"
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Part shipped as gracestage1d: the prompt rule corrected: literal pictures, not stripped faces"
     }
    ],
    "after": "t-gracestage-make",
@@ -13102,6 +13106,29 @@
      "t": "Made from Tom's question about the failed Grace Victory edit (17:52)."
     }
    ]
+  },
+  {
+   "id": "b-guideuse-46558429528",
+   "tag": "guideuse-46558429528",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-11-30",
+   "theme": "Battle System",
+   "title": "Victory (grace), NeeDoh Stretch Pass (grace) now plays a video chosen in the Battle Guide",
+   "next": "Done: Victory (grace), NeeDoh Stretch Pass (grace) now plays a video chosen in the Battle Guide",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as guideuse-46558429528. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30"
   }
  ],
  "sessions": [
@@ -13113,6 +13140,23 @@
    "tags": [],
    "cards": [
     "c-gracestage"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukG3UcFeZAKUS6dhFA5",
+   "title": "Grace's ten unwritten moves: real video prompts",
+   "first": "2026-11-30T16:33:17-08:00",
+   "last": "2026-11-30T18:19:31-08:00",
+   "tags": [
+    "gracestage1",
+    "shipmerge1",
+    "gracestage1b",
+    "gracestage1c",
+    "gracestage1d"
+   ],
+   "cards": [
+    "c-gracestage",
+    "c-shipmerge"
    ]
   },
   {
@@ -13199,22 +13243,6 @@
    ],
    "cards": [
     "c-editclipbg"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukG3UcFeZAKUS6dhFA5",
-   "title": "Grace's ten unwritten moves: real video prompts",
-   "first": "2026-11-30T16:33:17-08:00",
-   "last": "2026-11-30T16:59:33-08:00",
-   "tags": [
-    "gracestage1",
-    "shipmerge1",
-    "gracestage1b",
-    "gracestage1c"
-   ],
-   "cards": [
-    "c-gracestage",
-    "c-shipmerge"
    ]
   },
   {
@@ -20889,8 +20917,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "e6a8549d0d26ef35d71a397223dcc2337ee79929",
- "synced_at": "2026-12-01T02:10:41+00:00",
+ "synced": "525a703f7c529df6c2c408b79597c8c4d8615201",
+ "synced_at": "2026-12-01T02:20:36+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
