@@ -15618,7 +15618,7 @@
   {
    "id": "t-sharesies-splat",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "pictures",
    "title": "Generate the melty chocolate splat for Chocolate Sharesies",
@@ -15646,15 +15646,19 @@
     {
      "d": "2026-12-01",
      "t": "Made by candystagea: the picture the smack of Chocolate Sharesies puts over the bar."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Done by the board: you approved stage-rose-chocosplat in the Art Library."
     }
-   ]
+   ],
+   "done": "2026-12-01"
   },
   {
    "id": "c-sharesies-bake",
    "tag": "sharesiesbake",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "title": "Finish Chocolate Sharesies: bake, wire, purge old Giddyup",
    "next": "Waits on your approval of the melty chocolate splat (card t-sharesies-splat) and on two short videos of Ms. Cathy you attach to its first message. Then it bakes them, makes the move play in a real fight and removes the old Giddyup video, comet and ONE FOR YOU! words.",
@@ -15666,6 +15670,10 @@
     {
      "d": "2026-12-01",
      "t": "Made by candystagea."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -15677,6 +15685,10 @@
     "model": "Claude Sonnet 5.5 (row B: the move file and tests are written, cutting a clip is a known recipe)",
     "effort": "medium (steps are known; two clips to cut and a purge to grep)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and cards c-sharesies-bake, c-candycrusher-stage and t-sharesies-splat in data/board.json, then docs/CHANGES.md \"candystagea\" and docs/MOVE_FILES.md (the guest rows). Your first push is the commit board: start c-sharesies-bake. Finish Rose's Chocolate Sharesies (data/moves/move-giddyup-tata-launch.json) so it plays in a real fight. (1) The splat: Tom approved Art Library entry stage-rose-chocosplat; the art-bake Action bakes it to data/stage/rose-chocosplat.js and art/stage/rose-chocosplat.webp; check both exist on main and add the script tag in index.html (?v=sharesiesbake). (2) Ms. Cathy's two videos Tom attached (a standing loop, then a wave goodbye): cut each with tools/clip-bake/bake_clip.py exactly the way candystagea cut cathy-share (python3 tools/clip-bake/bake_clip.py with the mp4 path, the clip name, then cathy and --fig-rows 132.8, the clip names the move file already uses are cathy_stand and cathy_wave; the stand clip is a loop, so use the loop settings of an existing loop such as a monster idle), copy the mp4s to art/raw/clips/own-cathy-*.mp4, resize and clean the background to exact #FF00FF for free, look at every sheet, check each first and last picture against the end of cathy_share (join must be the same pose or hidden behind a sparkle), add the script tags. Do not stand in a still picture. (3) Tune the timeline in the move file (the wave step and the leave step) so the whole move runs 7.0 s or less in the Workbench and the 6.9 s now is kept near 7. (4) Prove it plays in a real fight: python3 -I tools/movebench/assembly_test.py (change the check that says the real game plays the move it was into one that says it plays the parts), then look at frames in portrait and landscape. (5) Purge, then grep for leftovers: the old Giddyup video (rose_giddyup: art/clips, data/clips, script tag, Wan job and prompt, the body.clip and body.until of the move file if nothing reads them), the comet (rose/comet object, stage-rose-comet entry and prompt, art and data files), the ONE FOR YOU! words, and the old draft plan for this move. Record it in docs/CHANGES.md. (6) Keep every rule, number and id. Run node tools/b3-sim.js check, python3 tools/clip-audit/unused_voice.py, python3 tools/smoke.py and python3 tools/board_check.py. Ship build sharesiesbake with python3 tools/ship.py sharesiesbake. End with a Tom play card (ask animations, jump to Rose's fight) that says: Play Chocolate Sharesies and look at Ms. Cathy, the two bars, the splat and the length, and set after on this card to that card. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
+    "opening": "unknown"
    }
   },
   {
@@ -15851,12 +15863,13 @@
    "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
    "title": "Build Chocolate Sharesies and Ice Cream Fling",
    "first": "2026-12-01T14:47:20-08:00",
-   "last": "2026-12-01T15:36:24-08:00",
+   "last": "2026-12-01T15:49:32-08:00",
    "tags": [
     "candystagea"
    ],
    "cards": [
-    "c-candycrusher-stage"
+    "c-candycrusher-stage",
+    "c-sharesies-bake"
    ]
   },
   {
@@ -24018,8 +24031,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "4728e00ab5e071aebaf64c59460c135e0b37b9d1",
- "synced_at": "2026-12-01T23:39:41+00:00",
+ "synced": "38869ed335cc43723b89fbe4b3f33ad63838528e",
+ "synced_at": "2026-12-01T23:50:10+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
