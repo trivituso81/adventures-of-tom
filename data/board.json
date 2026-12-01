@@ -13682,6 +13682,38 @@
    ],
    "after": "t-movefile1-play",
    "done": "2026-12-01"
+  },
+  {
+   "id": "c-rosehold1",
+   "tag": "guardhold2",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "fix": true,
+   "title": "Fix: Rose's guard holds her arms up until the guard ends",
+   "next": "Rose's guard clip held from picture 18 but her arms are only raised across her face from picture 28 to 52, so the hold swung them down and up. The hold is now pictures 28 to 52. Deedee's guard was checked: her arms are crossed for the whole hold, so it was left alone. Shipping as build guardhold2.",
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "after": "nothing for Tom: end",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFjtwitFsA26wRUP5b",
+    "opening": "Looks like Rose also has this issue. Can you check to see if DD does as well, and then fix both"
+   },
+   "prompt": {
+    "what": "Rose's guard holds her raised arms until the guard ends.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a fix from your report)",
+    "effort": "medium (one clip's marks)",
+    "text": "Read CLAUDE.md. Rose's guard clip (data/clips/rose-guard.js) holds pictures 28 to 52 only (hold 56, lowering 106 in video frames of art/raw/clips/wan-rose-guard-v2.mp4, fig-rows 83). Build guardhold2 is shipped; nothing further is needed unless Tom reports it again. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom: \"Looks like Rose also has this issue. Can you check to see if DD does as well, and then fix both\"; then: \"By this issue, I mean the blocking issue and then blocking unblocking, blocking. It should just stay blocking until the block is over\". Claude started this fix."
+    }
+   ]
   }
  ],
  "sessions": [
