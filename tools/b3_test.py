@@ -203,7 +203,7 @@ def stage2_fight(pg,idx):
     if not pg.evaluate("()=>B3.view.u.p1.st.includes('zone_one')&&B3.F.party[1].pep===2"): fails.append(S+'Zone One Blockade is not on Tom, or did not cost 2 Pep')
     if 'BLOCKADE' not in pg.evaluate("()=>document.querySelector('#b3-party .bx-pc[data-i=\"1\"]').textContent"): fails.append(S+"Tom's card does not carry the BLOCKADE chip")
     # Rose: One For You, One For Me on the first monster
-    skill(pg,'One For You, One For Me'); pg.keyboard.press('Enter'); pg.wait_for_timeout(220); pg.keyboard.press('Enter'); fr+=burst(pg,7); wait_cmd(pg)
+    skill(pg,'Candy Share & Smack'); pg.keyboard.press('Enter'); pg.wait_for_timeout(220); pg.keyboard.press('Enter'); fr+=burst(pg,7); wait_cmd(pg)
     if not pg.evaluate("()=>B3.view.u.p3.st.includes('giddyup')&&B3.view.u.f0.st.includes('toasty')"): fails.append(S+'One For You, One For Me did not buff Deedee or leave Toasty')
     # Deedee: Wet-Floor Hazard, then the Mudling's melee Wobble at Tom
     skill(pg,'Wet-Floor Hazard'); pg.keyboard.press('Enter'); fr+=burst(pg,4)
@@ -642,14 +642,14 @@ def stage5(pg,lab):
     v=s5(pg); f=shot(pg); f.save(os.path.join(OUT,'b3-s5-free-portrait.png')); caps.append(f)
     need(v['actor']=='rose' and v['grant']=='p2',f"the free Skill should be Rose's to pick: actor {v['actor']}, grant {v['grant']}")
     need(v['free']=='Free for Rose' and not v['back'],f"the list should be the Free section under Rose's name with no Back row: '{v['free']}', back {v['back']}")
-    need(v['rows']==['Three Nerds','One For You, One For Me','Tattered Lamby Boomerang','Sofa-Cushion Citadel'] and all(c=='Free' for c in v['costs']),f"Rose's free choices: {v['rows']} {v['costs']}")
+    need(v['rows']==['Pelt ’Em With Nerds','Candy Share & Smack','Tattered Lamby Boomerang','Sofa-Cushion Citadel'] and all(c=='Free' for c in v['costs']),f"Rose's free choices: {v['rows']} {v['costs']}")
     need(v['bar'][0]=='p2#1!' and not any(k.endswith('?') for k in v['bar']),f"the bar shows Rose picking, with no ghost (a free Skill moves nobody): {v['bar']}")
     need('Free from Grace' in v['msg'],f"the message line should say it is free: {v['msg']}")
     need('so_satisfying' in v['deedee'] and 'SATISFYING' in v['chips'][3],f"Sensory Satisfying: Deedee is next after Grace and should carry it: {v['deedee']} {v['chips'][3]}")
     pg.keyboard.press('Escape'); pg.wait_for_timeout(200); need(pg.evaluate("()=>B3.ui==='deck'&&!!b3Granted()&&b3Entry().can.ok"),'Esc should not leave the free Skill deck')
     w0=v['roseWait']-0; c0=v['clock']; t0=v['turns']
     # Rose takes Three Nerds (Clobber leaves no Prime, so the Tsunami that follows leaves the boss Drenched; the landscape pass takes One For You, One For Me)
-    pick_row(pg,'Three Nerds'); aim(pg,None); caps+=burst(pg,4,330); wait_cmd(pg); pg.wait_for_timeout(300); v=s5(pg)
+    pick_row(pg,'Pelt ’Em With Nerds'); aim(pg,None); caps+=burst(pg,4,330); wait_cmd(pg); pg.wait_for_timeout(300); v=s5(pg)
     need(v['grant'] is None and v['roseTurns']==0,f"after the free Skill the door is closed and it was not Rose's turn: grant {v['grant']}, Rose's turns {v['roseTurns']}")
     need(abs((v['roseWait']+v['clock'])-(w0+c0))<1e-6,f"Rose keeps her place on the bar: due at {w0+c0:.2f} before, {v['roseWait']+v['clock']:.2f} after")
     need(v['actor']=='deedee',f"the turn order carries on with Deedee: {v['actor']}")
@@ -666,7 +666,7 @@ def stage5(pg,lab):
     # Rose: Don't Tell Mom
     if turn_of(pg,'rose',S):
         pg.evaluate("()=>{ B3.F.ruckus=40; }"); r0=s5(pg)['ruckus']; pg.evaluate("()=>{ window.__s5hits=0; if(!window.__s5wrap){ window.__s5wrap=1; const os=b3Show; b3Show=function(b){ if(b.t==='hit'&&b.tgt==='f0'&&b.src==='p2') window.__s5hits++; return os.apply(this,arguments); }; } }")
-        use(pg,'Don’t Tell Mom'); caps+=burst(pg,7,360); wait_cmd(pg); pg.wait_for_timeout(300); v=s5(pg); caps.append(shot(pg))
+        use(pg,'Sprinkle Cone Bite & Fling'); caps+=burst(pg,7,360); wait_cmd(pg); pg.wait_for_timeout(300); v=s5(pg); caps.append(shot(pg))
         n=pg.evaluate("()=>window.__s5hits"); need(n==6,f'the Blitz should show six hits on the boss: {n}')
         need(v['ruckus']>=r0+12,f"Can't Sit Still: six hits should add 12% to the gauge: {r0} to {v['ruckus']}")
     # The boss has had its first turn by now, with High Beams on Tom: whatever it used, it aimed at Tom
@@ -703,7 +703,7 @@ def stage5(pg,lab):
     need(v['actor']=='rose' and v['free']=='Free for Rose',f"landscape: the free Skill list should open for Rose: {v['actor']} '{v['free']}'")
     vis=pg.evaluate("()=>{ const h=document.querySelector('#b3-list .bdg'),b=document.getElementById('battle').getBoundingClientRect(),r=h.getBoundingClientRect(); return r.width>0&&r.height>0&&r.top>=b.top-1&&r.bottom<=b.bottom+1&&r.left>=b.left-1&&r.right<=b.right+1; }")
     need(vis,'landscape: the Free badge is not inside the screen')
-    pick_row(pg,'One For You, One For Me'); aim(pg,None); fr+=[R(f) for f in burst(pg,3,400)]; wait_cmd(pg); pg.wait_for_timeout(250)
+    pick_row(pg,'Candy Share & Smack'); aim(pg,None); fr+=[R(f) for f in burst(pg,3,400)]; wait_cmd(pg); pg.wait_for_timeout(250)
     need(s5(pg)['actor']=='deedee','landscape: the turn order should carry on with Deedee after the free Skill')
     pg.evaluate(S5_PREP); use(pg,'Fifty-Year Dust Tsunami'); fr+=[R(f) for f in burst(pg,3,400)]; wait_cmd(pg); pg.wait_for_timeout(250); fr.append(R(shot(pg)))
     pg.click('#b3-exit'); pg.wait_for_timeout(500)

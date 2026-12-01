@@ -47,6 +47,10 @@ Card c-rosehold1. Tom (12-01 01:05): "Looks like Rose also has this issue. Can y
 
 The wan-gen Action made them (wanbulk, tools/art-library/wangen.py --bulk), measured them (height, feet, flat background, edges, last picture against first) and had a vision model check the motion and the person (tools/art-library/wanqa.py), then baked each with the settings stored on its job and wired it (tools/art-library/wanbake.py): rose-dtm-guilty, stage-rose-sugarburst, stage-rose-scoop. Nobody has watched them yet; the card asks Tom to.
 
+## movenames1 (2026-12-01): Rose's four Candy Crusher moves are named for what they do
+
+Tom (08:37): the names are too vague; they should say what happens, in a cuter way. Names only, no rule or number changed: Just One Lick is Lollipop Lick & Whack, Three Nerds is Pelt ’Em With Nerds, One For You, One For Me is Candy Share & Smack, Don’t Tell Mom is Sprinkle Cone Bite & Fling. Changed in `data/b3-kit-rose.js` and `tools/b3_test.py`; the Guide map and manifest were rebuilt. Her other moves (Cozy Rosie, Prankster) were not touched. Move ids, notes and older docs keep the old names. No spoken line used a move name.
+
 ## ownclips3 (2026-12-01): the pocket clip in Just One Lick takes 0.6 s
 
 Tom (01:31): "make the pocket pull out just a little bit slower ... .6 seconds". The pocket clip was 0.42 s and is 0.6 s (rebaked at speed 8.6, pace 3.35). The same clip plays backward at the end, so both ends are 0.6 s. The whole move is 4.22 s (was 3.85 s; Basic target 2.7 s); the test limit is now 4.3 s.

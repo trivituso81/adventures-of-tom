@@ -14085,6 +14085,40 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "c-movenames1",
+   "tag": "movenames1",
+   "lane": "claude",
+   "col": "done",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Rose's four Candy Crusher moves renamed to say what they do",
+   "next": "Shipped as movenames1: Just One Lick is Lollipop Lick & Whack, Three Nerds is Pelt ’Em With Nerds, One For You, One For Me is Candy Share & Smack, Don’t Tell Mom is Sprinkle Cone Bite & Fling.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGgDhhHTfXpR58dLnc",
+    "opening": "\"The names of all her moves are too vague\""
+   },
+   "prompt": {
+    "what": "Builds the move file format and writes two Rose moves in it.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the design is not written yet)",
+    "effort": "high (a new format designed and built in one session, nothing written to follow)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-movefile1 in data/board.json. Your first push is the commit board: start c-movefile1. Build the move file format and the two Rose move files as the card says. Start no paid run. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (08:37): \"The names of all her moves are too vague ... they need to more accurately describe what is happening in the move in a cuter way\"."
+    }
+   ],
+   "after": "t-movefile1-play",
+   "done": "2026-12-01"
   }
  ],
  "sessions": [
