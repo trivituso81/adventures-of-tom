@@ -7862,7 +7862,7 @@
    "run": 46553943331,
    "fal": null,
    "tries": 1,
-   "cost": 0.0,
+   "cost": 0,
    "why": "",
    "do": "",
    "result": {
@@ -7880,7 +7880,7 @@
       "edge"
      ],
      "vision_ran": false,
-     "spent": 0.0,
+     "spent": 0,
      "error": null,
      "words": "The clip gate flags this take: edge: 12 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)."
     },
@@ -7893,6 +7893,52 @@
    "id": "v-move-needoh-stretch-pass-t2",
    "kind": "video",
    "flip": false
+  },
+  "e-body-tom-ko-t3": {
+   "lane": "vid",
+   "anim": "body:tom:ko",
+   "who": "tom",
+   "take": 3,
+   "route": "own",
+   "prompt": "",
+   "promptRev": 0,
+   "start": "",
+   "note": "Your edit of take 2",
+   "cap": 0,
+   "at": "2026-12-01T01:58:12Z",
+   "state": "queued",
+   "since": "2026-12-01T01:58:12Z",
+   "run": 0,
+   "fal": null,
+   "tries": 0,
+   "cost": 0,
+   "why": "",
+   "do": "",
+   "result": null,
+   "use": null,
+   "left": false,
+   "dry": false,
+   "replay": "",
+   "id": "e-body-tom-ko-t3",
+   "kind": "video",
+   "edit": {
+    "of": 2,
+    "n": 72,
+    "lo": 0,
+    "hi": 57,
+    "hit": null,
+    "tick": 44,
+    "parts": [
+     {
+      "from": 0,
+      "to": 71,
+      "speed": 1,
+      "hold": 0,
+      "name": "",
+      "del": false
+     }
+    ]
+   }
   }
  }
 }
