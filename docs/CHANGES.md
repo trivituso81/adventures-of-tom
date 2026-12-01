@@ -1,3 +1,7 @@
+## board-partsdefaults2 (2026-12-01): the settings file and Settings screen move from phase 1 to phase 2 of the parts flow plan; nothing in the game changed
+
+Tom (12-01 10:16): "but phase 1 is already in progress". Phase 1 (c-partsflow1) started at 09:01, an hour before section 5a was added to `claude/parts-flow-plan.md`, so its row is back to what that session read, and phase 2 builds `data/guide-defaults.json` and the Settings screen first.
+
 ## board-partsdefaults (2026-12-01): the settings of Tom's own picture and clips are written into the parts flow plan as the defaults, each one changeable in an admin Settings screen; nothing in the game changed
 
 Tom (12-01 09:04 and 09:59). `claude/parts-flow-plan.md` section 5a: the picture edit (`google/nano-banana-2.1/edit`, 2K) and the video settings (`alibaba/wan-3.0-prime/image-to-video`, 5 s, 720p, 9:16, no audio, prompt expansion on, first and last picture), the free steps before and after, the prices, where a setting is looked up (part, move, character, defaults), and that every take records its full request and seed. Phases 1 to 3 name it. Plan only: no code, page or game file changed.

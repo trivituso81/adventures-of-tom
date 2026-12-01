@@ -14214,7 +14214,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Parts flow 2: the Pictures step",
-   "next": "Waits on the card Parts flow 1. Builds step 2 of the Build tab: every picture a move needs, shared per character, made or uploaded one at a time with the price shown, resized for free. Then for Tom: Tom makes the pictures for one move from the tab. Plan: claude/parts-flow-plan.md section 8.",
+   "next": "Waits on the card Parts flow 1. Builds the defaults file and its Settings screen (plan section 5a), then step 2 of the Build tab: every picture a move needs, shared per character, made or uploaded one at a time with the price shown, resized for free. Then for Tom: Tom makes the pictures for one move from the tab. Plan: claude/parts-flow-plan.md section 8.",
    "blocks": [
     "c-partsflow3"
    ],
@@ -14241,6 +14241,10 @@
     {
      "d": "2026-12-01",
      "t": "Tom (09:04): the settings of his own run are the defaults, \"overrideable and configurable by the user in our admin interface\". Written as section 5a of the plan (board-partsdefaults)."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "The defaults file and the Settings screen (plan section 5a) are built here, not in phase 1: phase 1 started at 09:01, before section 5a was written at 10:00. Tom (10:16): \"but phase 1 is already in progress\"."
     }
    ],
    "waiting_on": "claude"
