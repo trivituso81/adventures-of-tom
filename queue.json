@@ -8322,8 +8322,8 @@
    "note": "",
    "cap": 1,
    "at": "2026-12-01T04:49:36Z",
-   "state": "checking",
-   "since": "2026-12-01T04:52:34Z",
+   "state": "done",
+   "since": "2026-12-01T04:54:01Z",
    "run": 46578501273,
    "fal": {
     "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -8336,7 +8336,29 @@
    "cost": 0.5,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/move-giddyup-tata-launch/t3.js",
+    "img": "takes/move-giddyup-tata-launch/t3.webp",
+    "frames": 47,
+    "kb": 689,
+    "words": "0 to 138 step 3, impact 108, 1.5x",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "vision p_same: Hair, headband, and outfit change style and color between pictures.; Outfit and hair change between pictures; some show different clothing and hair flow.",
+      "vision p_parts: Hands change shape when holding/eating chocolate; eyes change in some frames.; Hands change shape when holding/eating chocolate; eyes change in some frames."
+     ],
+     "faults": [
+      "p_parts",
+      "p_same"
+     ],
+     "vision_ran": true,
+     "spent": 0.0111,
+     "error": null,
+     "words": "The clip gate flags this take: vision p_same: Hair, headband, and outfit change style and color between pictures.; Outfit and hair change between pictures; some show different clothing and hair flow.; vision p_parts: Hands change shape when holding/eating chocolate; eyes change in some frames.; Hands change shape when holding/eating chocolate; eyes change in some frames.."
+    },
+    "n": 3
+   },
    "use": null,
    "left": false,
    "dry": false,
