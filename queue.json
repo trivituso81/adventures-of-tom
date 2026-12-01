@@ -7977,7 +7977,7 @@
    "run": 46558149834,
    "fal": null,
    "tries": 1,
-   "cost": 0.0,
+   "cost": 0,
    "why": "",
    "do": "",
    "result": {
@@ -7991,13 +7991,19 @@
      "reasons": [],
      "faults": [],
      "vision_ran": false,
-     "spent": 0.0,
+     "spent": 0,
      "error": null,
      "words": "The clip gate found nothing wrong (the measured checks only; the look check did not run)."
     },
     "n": 3
    },
-   "use": null,
+   "use": {
+    "state": "wanted",
+    "at": "2026-12-01T02:05:35Z",
+    "since": "2026-12-01T02:05:35Z",
+    "build": "",
+    "why": ""
+   },
    "left": false,
    "dry": false,
    "replay": "",
