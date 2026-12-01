@@ -13973,29 +13973,6 @@
    "changed": "2026-12-01"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-01",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-01",
-   "changed": "2026-12-01"
-  },
-  {
    "id": "b-board-pizzaname2",
    "tag": "board-pizzaname2",
    "lane": "claude",
@@ -14022,7 +13999,7 @@
    "id": "c-fix-b3storyv-play",
    "tag": "fix-b3storyv-play",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "fix": true,
    "theme": "Battle System",
    "title": "Fix: Battle screen mock: selected move and detail",
@@ -14044,7 +14021,7 @@
     }
    ],
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukGS7eE2zJJYjsZXGGm",
     "opening": "Something is wrong on t-b3storyv-play"
    },
    "history": [
@@ -14062,6 +14039,10 @@
      "d": "2026-12-01",
      "t": "Auto-start: Tom reported a problem, so this fix starts by itself.",
      "at": "2026-12-01T16:48:05.449Z"
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -14075,7 +14056,30 @@
    },
    "after": "t-b3storyv-play",
    "auto": true,
-   "start": true
+   "started_at": "2026-12-01T16:49:22+00:00"
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
@@ -22116,8 +22120,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "a38b06bceee2aa6044308cee5da98b092308833b",
- "synced_at": "2026-12-01T16:37:28+00:00",
+ "synced": "99a8167111f8f3b63f0e68aa6548d87d665ab3bf",
+ "synced_at": "2026-12-01T16:49:24+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
