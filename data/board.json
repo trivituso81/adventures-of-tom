@@ -13662,6 +13662,38 @@
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30"
+  },
+  {
+   "id": "c-gracehold1",
+   "tag": "guardhold1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "title": "Fix: Grace's guard holds her crossed arms",
+   "next": "Grace's guard clip was marked as holding from picture 16, but her arms are only crossed from picture 28, so the hold swung her arms down and up. The hold is now pictures 28 to 53 (arms crossed all the way); the rise and lowering play once. Shipping as build guardhold1.",
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "after": "nothing for Tom: end",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFjtwitFsA26wRUP5b",
+    "opening": "when Grace goes into block/defence, she keeps swapping in out and out of the pose"
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Tom: \"when Grace goes into block/defence, she keeps swapping in out and out of the pose. she needs to hold her arms crossed in front of her face until the defence is over.\" Claude started this fix."
+    }
+   ],
+   "fix": true,
+   "prompt": {
+    "what": "Grace's guard holds the crossed arms until the guard ends.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a fix from your report)",
+    "effort": "medium (one clip's marks)",
+    "text": "Read CLAUDE.md. Grace's guard clip (data/clips/grace-guard.js) holds pictures 28 to 53 only (hold 56, lowering 108 in video frames of art/raw/clips/wan-video-v2.mp4). Build guardhold1 is shipped; nothing further is needed unless Tom reports it again. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
