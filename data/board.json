@@ -5501,47 +5501,6 @@
    ]
   },
   {
-   "id": "c-rosestage",
-   "tag": "rosestage1",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "title": "Rose's twelve moves: staging rows and body videos",
-   "next": "Writes the staging rows, body prompts and prop pictures for all twelve of Rose's moves so Generate works for them, then the wan-gen Action makes the videos and pictures inside the auto limits.",
-   "blocks": [],
-   "created": "2026-11-26",
-   "changed": "2026-11-26",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukEQEES7HckHBnqBmQg",
-    "opening": "\"are you missing plans for some of the battle animations?\" and \"why dont i get the button to create the animation\""
-   },
-   "prompt": {
-    "what": "Writes the staging rows (data/b3-stage.js), body prompts, prop prompts and wan jobs for Rose's twelve moves, following claude/move-staging-plan.md and Tom's eight rows.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Sonnet 5.5 (row C: new rows with a written pattern and tests)",
-    "effort": "medium",
-    "text": "Read CLAUDE.md, claude/move-staging-plan.md and data/b3-stage.js (Tom's eight rows). Rose's twelve moves already have rows, body prompts (tools/art-library/prompts/wan-rose-*-v1.txt), prop prompts (stage-rose-*-v1.txt) and jobs in tools/art-library/wangen-jobs.json. Check them against the plan, run python3 -I tools/movestage_test.py and python3 tools/guidegen/build_map.js, and fix anything the tests or the videos show. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Tom (about Rose's special moves): \"Waits for staging. ... Its staging row is not written yet, so no video can be made for it.\" and \"why dont i get the button to create the animation\". Cause: only Tom's eight moves had staging rows. Added rows for Rose's twelve, ten new body prompts plus one replacement for the tackle (the old tackle prompt pulls Lamby from behind her back), eight prop pictures, and build_map now uses a row's own body job when the row makes a new body."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Shipped as rosestage1: Rose's twelve moves have staging rows, so Generate works for them"
-    }
-   ],
-   "after": "t-rosestage-lab",
-   "done": "2026-11-26"
-  },
-  {
    "id": "t-rosestage-lab",
    "lane": "tom",
    "col": "done",
@@ -12050,7 +12009,7 @@
    "id": "c-candycrusher",
    "tag": "candycrusher",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "night": false,
    "title": "Build Candy Crusher: new names and four video prompts",
@@ -12091,13 +12050,18 @@
     {
      "d": "2026-11-30",
      "t": "candycrusher shipped: names and descriptions in data/b3-kit-rose.js and data/b3-status.js (buffs In On It, Zoomies), Battle Guide rows and manifest crosswalk, four prompts (wan-rose-tacklelunge-v4, wan-rose-lavahop-v4, wan-rose-giddyup-v11, wan-rose-doublelamby-v4), start picture held thing set to the treat, stage words renamed, the two-person Giddyup video removed from the move. No video run. The stage objects of the old moves (cushions, lava pool, flying Lambies, comet) still play until card c-candycrusher-stage."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as candycrusher: Rose's Sugar Rush is now Candy Crusher, with new move names, plain descriptions and four new video prompts"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukDf8tQeVDunKnEB7BM",
     "opening": "\"Read CLAUDE.md and card c-candycrusher in data/board.json\""
    },
-   "after": "t-candycrusher-anims"
+   "after": "t-candycrusher-anims",
+   "done": "2026-11-30"
   },
   {
    "id": "b-guideuse-46532129479",
@@ -12956,6 +12920,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukDf8tQeVDunKnEB7BM",
+   "title": "Build Candy Crusher: new names and four video prompts",
+   "first": "2026-11-30T15:51:08-08:00",
+   "last": "2026-11-30T17:06:05-08:00",
+   "tags": [
+    "candycrusher"
+   ],
+   "cards": [
+    "c-candycrusher"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukXeukE",
    "title": "Fix: Grace dodge clip edit failed the background check",
    "first": "2026-11-30T17:02:41-08:00",
@@ -13071,16 +13047,6 @@
    ],
    "cards": [
     "c-deskedit"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDf8tQeVDunKnEB7BM",
-   "title": "Build Candy Crusher: new names and four video prompts",
-   "first": "2026-11-30T15:51:08-08:00",
-   "last": "2026-11-30T15:51:08-08:00",
-   "tags": [],
-   "cards": [
-    "c-candycrusher"
    ]
   },
   {
@@ -20691,8 +20657,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "f3047707108fa3c46fb883098d2d6cae24d073e1",
- "synced_at": "2026-12-01T01:04:24+00:00",
+ "synced": "f7f14cac31a9186ef4295e3ef1751cebe20c8205",
+ "synced_at": "2026-12-01T01:06:57+00:00",
  "routines": [
   {
    "id": "sonnet-medium",

@@ -11993,6 +11993,21 @@
    ]
   },
   {
+   "id": "c-rosestage",
+   "title": "Rose's twelve moves: staging rows and body videos",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "rosestage1",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as rosestage1: Rose's twelve moves have staging rows, so Generate works for them"
+    }
+   ]
+  },
+  {
    "id": "c-smokefix2",
    "title": "Fix the two failures smoke shows on main",
    "theme": "Tools",
