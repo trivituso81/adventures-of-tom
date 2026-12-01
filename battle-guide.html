@@ -156,8 +156,6 @@ textarea{min-height:92px;resize:vertical}
 .bbar .ln .tr{position:relative;flex:1 1 auto;height:100%;background:#12272e;border-radius:5px}
 .bbar .ln .it{position:absolute;top:2px;bottom:2px;border-radius:4px;font-size:10px;font-weight:700;line-height:16px;padding:0 4px;color:#08161a;white-space:nowrap;overflow:hidden;box-sizing:border-box}
 .bbar .ln.body .it{background:var(--body)}.bbar .ln.stage .it{background:var(--stage)}.bbar .ln.fx .it{background:var(--fx)}.bbar .ln.snd .it{background:var(--snd);border-radius:7px}
-.bbar .ln .trh{position:absolute;top:0;bottom:0;width:16px;margin-left:-8px;z-index:4;cursor:ew-resize;touch-action:none;background:linear-gradient(90deg,transparent 6px,#fff 6px,#fff 10px,transparent 10px);border-radius:3px}
-.bbar .ln .trh:hover,.bbar .ln .trh:focus{background:linear-gradient(90deg,transparent 4px,#ffd24a 4px,#ffd24a 12px,transparent 12px)}
 .wbtrimtx{font-weight:700;margin-right:6px}
 .bbar .ln .it.need{background:repeating-linear-gradient(45deg,#ff5bd2,#ff5bd2 5px,#c23a9c 5px,#c23a9c 10px);color:#fff}
 .bbar .ln .it.hold{background:repeating-linear-gradient(90deg,#3d6f8a,#3d6f8a 4px,#2c5468 4px,#2c5468 8px);color:#d6efff}
@@ -249,7 +247,7 @@ a.play.fight{background:var(--surface);border:1px solid var(--accent);color:var(
 .wb-nav button{flex:none;min-height:38px;padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px;background:var(--surface);border:1px solid var(--line)}
 .wb-nav button b{color:var(--accent);margin-left:4px}
 /* animux2: Edit clip */
-.ed-pick{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.ed-pick button[aria-pressed=true]{background:var(--gold,#f5c542);color:#111;border-color:transparent}
+/*cutdraft1:takepv*/.tkpv{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px;padding:8px 10px;border-radius:10px;background:#3a2f12;border:1px solid #f5c542;color:#ffe9a8;font-size:13px;line-height:1.35}.tkpv[hidden]{display:none}.tkpv button{margin-left:auto}
 .ed-prev{display:flex;gap:10px;align-items:center;margin:4px 0 8px}.ed-prev canvas{background:#ff00ff;border-radius:10px;max-height:150px;width:auto;max-width:42%;image-rendering:auto}
 .ed-prev .ed-info{flex:1;min-width:0;font-size:13px;line-height:1.35}.ed-lab{font-weight:700;display:block;margin-bottom:2px}
 .ed-strip{overflow-x:auto;padding:2px 0 6px;margin:0 0 6px;-webkit-overflow-scrolling:touch}.ed-in{position:relative;height:96px;touch-action:pan-x}
@@ -1194,7 +1192,6 @@ function qLine(it,ctx){   // ctx: sheet (all the buttons), list or act (a decisi
   else if(it.state==='failed')o.when=asked?'Asked '+asked+'.':'';
   else if(it.state==='done'&&madeWords(it.since))o.when=up?'Checked '+madeWords(it.since)+'.':own?(tk?tk+(ew?', your edit, checked ':', your upload, checked '):'Checked ')+madeWords(it.since)+'. Free.':(tk?tk+', made ':'Made ')+madeWords(it.since)+'.'+(pic||!it.cost?'':' '+money(it.cost)+'.');
   if(ctx!=='sheet'&&o.btns.some(b=>b.a==='use'))o.btns=[mk('open','Open it')];
-  if(ctx==='sheet'&&it.state==='done'&&!pic&&it.result&&it.result.js&&!qUseNow(it))o.btns.push(mk('edit','Edit this clip'));   // animux2
   if(ctx==='act')o.btns=o.btns.filter(b=>b.a!=='upload'&&b.a!=='goback');
   if(ctx!=='sheet')o.btns=o.btns.filter(b=>b.a!=='vupload');   // picking a video and its confirm are on the animation's own page   // picking a file and its confirm are on the person's screen
   return o;
@@ -1544,7 +1541,6 @@ function qAct(t){
   else if(a==='retry'){if(it.kind==='video'&&it.route==='own')qVupRetry(it,key);else if(it.kind==='video')qMakeVideo(ANIM_BY[it.anim],it,key);else if(it.kind==='upload')qUpRetry(it,key);else qMakePicture(it.who,it,key);}
   else if(a==='use')askUse(it,t);
   else if(a==='left')keepOld();
-  else if(a==='edit')edFromRow(it);
   else if(a==='open'){if($('sheet').dataset.mode==='act')closeSheet();if(isPic(it))go('anims',it.who);else openPlayer(it.anim);}
 }
 // ---- the take that belongs to the animation's newest row plays in its sheet as soon as the row is done ----
@@ -1582,6 +1578,7 @@ function pickTake(n){
   const a=PL.a;if(!a)return;const e=takeList(a).filter(x=>x.n===n)[0];if(!e||!e.t)return;
   if(qDefN(a)===n)delete GPICK[a.id];else GPICK[a.id]={n,base:null};   // deskedit1: any ready take can be picked, also the newest ready one while another is in the line
   const el=$('gtake');if(el)el.dataset.key='';qPaint();const g=$('gtake');if(g&&g.scrollIntoView)g.scrollIntoView({block:'nearest'});
+  takePvPick(a,e);   // cutdraft1: the take plays in the whole move too
 }
 function qTakeSync(a){
   const el=$('gtake');if(!el)return;
@@ -1882,12 +1879,16 @@ async function ghGetB64(path,ref){
   if(!c.replace(/\s/g,'')){const b=await fetch(GH()+'/repos/'+REPO+'/git/blobs/'+j.sha+'?t='+Date.now(),{cache:'no-store',headers:H});if(!b.ok)throw new Error('GitHub '+b.status);c=(await b.json()).content||'';}
   return c.replace(/\s/g,'');
 }
-async function loadTakeClip(t){
-  const js=t64(await ghGetB64(t.js,'guidegen')),wb=atob(await ghGetB64(t.img,'guidegen'));let D=null;
-  new Function('bclipDefine',js)((id,d)=>{D=d;});if(!D)throw new Error('The take file did not hold a clip.');
-  const u8=new Uint8Array(wb.length);for(let i=0;i<wb.length;i++)u8[i]=wb.charCodeAt(i);
-  const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=()=>no(new Error('The take picture did not load.'));img.src=URL.createObjectURL(new Blob([u8],{type:'image/webp'}));});
-  return {D,img};
+const TKCLIP={};   // the takes this page has read (a take is two big files read from GitHub): take file -> its clip numbers, picture and a blob address of the picture
+function loadTakeClip(t){
+  const key=t.js+'|'+t.img;if(TKCLIP[key])return TKCLIP[key];
+  return TKCLIP[key]=(async()=>{
+    const js=t64(await ghGetB64(t.js,'guidegen')),wb=atob(await ghGetB64(t.img,'guidegen'));let D=null;
+    new Function('bclipDefine',js)((id,d)=>{D=d;});if(!D)throw new Error('The take file did not hold a clip.');
+    const u8=new Uint8Array(wb.length);for(let i=0;i<wb.length;i++)u8[i]=wb.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([u8],{type:'image/webp'})),img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=()=>no(new Error('The take picture did not load.'));img.src=url;});
+    return {D,img,url};
+  })().catch(e=>{delete TKCLIP[key];throw e;});
 }
 const takeWhen=t=>{const w=t.made?'made '+madeWords(t.made):t.at?'asked for '+madeWords(t.at):'';return w?'Take '+t.n+', '+w+'.':'';};
 async function showTake(a,t,older){
@@ -1900,7 +1901,7 @@ async function showTake(a,t,older){
   let h='<div class="take" id="gtakecard"><h3>Take '+t.n+' ('+(t.edit?'your edit of take '+t.edit.of+', free':t.own||t.route==='own'?'your upload, free':money(t.cost))+')</h3>'+(tw?'<p class="twhen" id="gtwhen">'+esc(tw)+'</p>':'')+olw+'<div class="cmp"><div><div class="lab">'+(a.clip?'Now in the game':'Now: standard motion')+'</div><div class="box"><canvas id="cvc" width="2" height="2"></canvas></div></div><div><div class="lab" id="gnewlab">New take '+t.n+'</div><div class="box" id="gnewbox"><canvas id="cvn" width="2" height="2"></canvas><div class="tload" id="gtload">Loading take '+t.n+'...</div></div></div></div>'
     +'<p class="gate'+(hold?' hold':'')+'" id="ggate">'+esc((t.gate&&t.gate.words)||'The clip gate did not run on this take.')+'</p>'
     +'<p class="hint">'+t.frames+' pictures, '+t.kb+' KB, cut as '+esc(t.words)+'. This is exactly how the game would play it.'+(t.note?' Made with your note: '+esc(t.note):'')+'</p>'
-    +(t.row||older?'':'<div class="row3"><button type="button" class="gold" id="guse">Use this one</button><button type="button" id="gtry">Try again with a note</button><button type="button" id="gedclip">Edit this clip</button><button type="button" id="gold">Keep the old one</button></div>')+'<div id="guseconf"></div></div>';
+    +(t.row||older?'':'<div class="row3"><button type="button" class="gold" id="guse">Use this one</button><button type="button" id="gtry">Try again with a note</button><button type="button" id="gold">Keep the old one</button></div>')+'<div id="guseconf"></div></div>';
   el.innerHTML=h;const items=[];
   // guideclear1: the box says it is loading (a take is two big files read from GitHub), and a take that did not load can be loaded again for free; it is never a reason to make another
   const slow=setTimeout(()=>{const l=$('gtload');if(l&&GCUR.t===t)l.textContent='Still loading take '+t.n+'. It is a big file. Give it up to a minute.';},8000);
@@ -1934,7 +1935,7 @@ async function doUse(){   // guideflow7: Use this one marks the take's row (use:
       r.use={state:'wanted',at:nowIso(),since:nowIso(),build:'',why:''};
     },'guide: use '+id);
   }catch(e){box.innerHTML='<p class="err">'+esc(e instanceof QRefused?'That take is already on its way to the game.':e.message===W_X2?W_X2:'Could not send. Nothing was changed. Tap again.')+'</p>';return;}
-  box.innerHTML='';qPokeApply();qPaint();
+  box.innerHTML='';takePvStop();qPokeApply();qPaint();
 }
 function tryAgain(){
   const a=GCUR.a,t=GCUR.t;if(!a||!t)return;const n=$('gnote');if(n){n.scrollIntoView({block:'center'});n.focus();}
@@ -1946,7 +1947,7 @@ async function keepOld(){   // Keep the old one: the row says left (the page sho
     try{await storeUpdate(doc=>{const r=doc.items[t.row];if(!r||r.state!=='done')throw new QRefused('not ready');r.left=true;},'guide: left '+t.row);}
     catch(e){qErr('anim:'+a.id,e instanceof QRefused?'That take is not ready to leave.':W_X1);return;}
   }else LMEM[a.id+':'+t.n]=1;
-  MP.on=false;const el=$('gtake');if(el)el.dataset.key='';qPaint();
+  MP.on=false;takePvStop();const el=$('gtake');if(el)el.dataset.key='';qPaint();
 }
 async function initMake(a){
   GCUR.tok++;MP.on=false;if(!$('gtake'))return;
@@ -2060,7 +2061,7 @@ function benchBox(a){
   if(!benchOk(a))return '';const w=benchWord(a);
   const tag=a.kind==='ruckus'?W('ruckus.tag'):a.kind==='move'||a.kind==='act'?'THE WHOLE '+w.toUpperCase():a.kind==='wind'?'THE WIND-UP':'THIS BODY STATE';
   const go=a.kind==='ruckus'?W('ruckus.preview'):a.kind==='move'||a.kind==='act'?'Preview the whole '+w:a.kind==='wind'?'Preview the wind-up':'Preview this body state';
-  return '<div class="bench" id="bench"><div class="btag">PREVIEW: '+tag+', PLAYED BY THE GAME</div>'
+  return '<div class="bench" id="bench"><div class="btag">PREVIEW: '+tag+', PLAYED BY THE GAME</div><div class="tkpv" id="tkpv" hidden></div>'
    +'<div class="bslot" id="benchslot" data-anim="'+esc(a.id)+'" data-on="0" data-body="0"><button type="button" class="bgo" id="bnstart">'+go+'</button><div class="bmsg" id="bnmsg"></div></div>'
    +'<div class="ctl bctl" id="bnctl" hidden><button type="button" id="bnplay">Pause</button><button type="button" class="bbig" id="bnbig" title="Back to the big stage and the timeline">Timeline</button>'
    +'<button type="button" class="bst" id="bnstepb" title="Back one picture" aria-label="Back one picture">&lsaquo; 1</button><button type="button" class="bst" id="bnstepf" title="Forward one picture" aria-label="Forward one picture">1 &rsaquo;</button>'
@@ -2130,16 +2131,16 @@ function benchWatch(on){
   document.body.classList.toggle('wbwatch',on);
   if(on&&sl.dataset.on!=='1'&&sl.dataset.body!=='1')benchStart();
 }
-// animux1: the Video lane as a filmstrip of the pictures of the video (the same pictures the body player draws), over the trimmed range.
+// animux1: the Video lane as a filmstrip of the pictures of the video (the same pictures the body player draws), over the pictures the cut plays.
 function benchFilm(){
   const ln=document.querySelector('#bnlanes .ln[data-lane="video"]')||document.querySelector('#bnlanes .ln[data-lane="wind"]');
   if(!ln||typeof WB==='undefined'||!WB.a||PL.a!==WB.a||!PL.D||!PL.img)return;
-  const D=PL.D,T=wbTrimOf(),from=T&&T.n===D.n?T.from:0,to=T&&T.n===D.n?T.to:D.n-1;
+  const D=PL.D,T=wbCutOf(),seq=T&&T.n===D.n?T.view.seq:Array.from({length:D.n},(_,i)=>i);
   ln.querySelectorAll('.it').forEach(sg=>{
     if(sg.dataset.k!=='video')return;const w=sg.clientWidth,h=sg.clientHeight;if(w<24||h<16)return;
     let cv=sg.querySelector('canvas.film');if(!cv){sg.textContent='';cv=document.createElement('canvas');cv.className='film';sg.appendChild(cv);}
     cv.width=w;cv.height=h;const g=cv.getContext('2d'),fw=D.w*D.k,fh=D.h*D.k,sc=h/fh,cw=Math.max(16,fw*sc*.45),n=Math.max(1,Math.floor(w/cw));
-    for(let k=0;k<n;k++){const r=D.rects[Math.round(from+(to-from)*(n===1?0:k/(n-1)))];if(!r)continue;const x0=k*(w/n)+(w/n-fw*sc)/2;g.drawImage(PL.img,r[0],r[1],r[2],r[3],x0+r[4]*sc,r[5]*sc,r[2]*sc,r[3]*sc);}
+    for(let k=0;k<n;k++){const r=D.rects[seq[Math.round((seq.length-1)*(n===1?0:k/(n-1)))]];if(!r)continue;const x0=k*(w/n)+(w/n-fw*sc)/2;g.drawImage(PL.img,r[0],r[1],r[2],r[3],x0+r[4]*sc,r[5]*sc,r[2]*sc,r[3]*sc);}
   });
 }
 // After the sheet is built: show this animation's state (a frame that is still on another animation is paused and hidden).
@@ -2147,7 +2148,7 @@ function benchAttach(a){
   const sl=document.getElementById('benchslot');if(!sl)return;
   const on=BENCH.fr&&BENCH.id===a.id;sl.dataset.on=on?'1':'0';BENCH.who='whole';BENCH.stageHome=null;BENCH.scrubHome=null;document.body.classList.remove('wbwatch');
   if(BENCH.fr&&!on)benchSend({bench:'pause'});
-  overAttach();benchUi();
+  overAttach();takePvBanner();benchUi();
 }
 function benchSend(m){try{if(BENCH.fr&&BENCH.fr.contentWindow)BENCH.fr.contentWindow.postMessage(m,location.origin);}catch(e){}}
 function benchFrame(){
@@ -2159,7 +2160,46 @@ function benchStart(){
   const sl=document.getElementById('benchslot');if(!sl)return;const id=sl.dataset.anim;
   BENCH.want=id;BENCH.id=id;BENCH.st=null;BENCH.tl=null;benchBarRender();sl.dataset.on='1';benchFrame();benchPlay();benchUi();
 }
-function benchPlay(){if(BENCH.ready&&BENCH.want){if(typeof WB!=='undefined'&&WB.a&&WB.id===BENCH.want)benchSend({bench:'spec',id:WB.id,live:wbChanges()?WB.draft:null});benchSend({bench:'play',id:BENCH.want,speed:BENCH.speed,loop:BENCH.loop,mute:BENCH.mute,answer:BENCH.answer});BENCH.want='';}}
+// ---------- cutdraft1: a take plays in the whole move before Use this one ----------
+// Tom (2026-11-30): "i should be able to preview something immediately after editing it". Tapping a take under Video plays that take in the whole-move preview: the frame is given the take's clip in place of the one the game has
+// (bench:'take', engine/b3-bench.js bnTake), and the words over the preview say which take is playing and that it is not in the game yet. The cut belongs to the video in the game, so it is left out while a take plays.
+const TKPV={on:false,a:null,n:0,clip:'',D:null,url:'',orig:null,sent:false,dirty:null,busy:0};
+const takePvOn=()=>!!(TKPV.on&&TKPV.a&&WB.a===TKPV.a);
+function takePvLive(){const d=wbClone(WB.draft||{});d.body=Object.assign({},d.body||{});delete d.body.cut;if(!d.body.clip)d.body.clip=TKPV.clip;return d;}
+function benchLive(){return takePvOn()?takePvLive():(wbChanges()?WB.draft:null);}
+function takePvSync(){   // the frame has the clip the preview wants: the take while one plays, the game's own again after
+  if(!BENCH.ready)return;
+  if(takePvOn()){if(!TKPV.sent&&TKPV.D){benchSend({bench:'take',clip:TKPV.clip,D:Object.assign({},TKPV.D,{src:TKPV.url+'#take'})});TKPV.sent=true;}}
+  else if(TKPV.dirty){benchSend({bench:'take',clip:TKPV.dirty.clip,D:TKPV.dirty.D});TKPV.dirty=null;}
+}
+function takePvBanner(){
+  const el=document.getElementById('tkpv');if(!el)return;const on=takePvOn();el.hidden=!on;
+  el.innerHTML=on?'<span>'+esc(W('takepv.words',{n:TKPV.n}))+'</span><button type="button" data-tkpv="off">'+esc(W('takepv.back'))+'</button>':'';
+}
+function takePvOff(){   // turned off: the frame is given the game's clip again the next time it is told anything
+  if(TKPV.on&&TKPV.sent)TKPV.dirty={clip:TKPV.clip,D:TKPV.orig||null};
+  TKPV.on=false;TKPV.sent=false;TKPV.busy++;takePvBanner();
+}
+function takePvStop(){const was=takePvOn();takePvOff();takePvSync();if(was&&WB.a){wbSend();benchReplay();}}
+async function takePvStart(a,t){
+  const tok=++TKPV.busy;
+  try{
+    const r=await loadTakeClip(t);if(tok!==TKPV.busy||WB.a!==a)return;
+    let clip=(WB.draft&&WB.draft.body&&WB.draft.body.clip)||a.clip||'';
+    if(clip&&!CLIPS[clip]&&CLIP_SRC[clip]){try{await loadClip(clip);}catch(e){}}
+    if(tok!==TKPV.busy||WB.a!==a)return;
+    if(!clip)clip='takepv_'+String(a.id).replace(/[^A-Za-z0-9]/g,'_');
+    if(!(TKPV.on&&TKPV.a===a&&TKPV.clip===clip))TKPV.orig=CLIPS[clip]||null;
+    Object.assign(TKPV,{on:true,a,n:t.n,clip,D:r.D,url:r.url,sent:false,dirty:null});
+    takePvBanner();
+    if(BENCH.who==='body')benchWho('whole');
+    else if(BENCH.ready&&document.getElementById('benchslot')&&document.getElementById('benchslot').dataset.on==='1'){wbSend();benchReplay();}
+    else benchStart();
+  }catch(e){if(tok===TKPV.busy){const b=document.getElementById('tkpv');if(b){b.hidden=false;b.textContent=W('takepv.fail',{n:t.n});}}}
+}
+function takePvPick(a,e){if(WB.a!==a)return;if(e.game){if(takePvOn())takePvStop();return;}takePvStart(a,e.t);}
+document.addEventListener('click',ev=>{const b=ev.target&&ev.target.closest&&ev.target.closest('[data-tkpv]');if(b)takePvStop();});
+function benchPlay(){if(BENCH.ready&&BENCH.want){takePvSync();if(typeof WB!=='undefined'&&WB.a&&WB.id===BENCH.want)benchSend({bench:'spec',id:WB.id,live:benchLive()});benchSend({bench:'play',id:BENCH.want,speed:BENCH.speed,loop:BENCH.loop,mute:BENCH.mute,answer:BENCH.answer});BENCH.want='';}}
 function benchToggle(){const s=BENCH.st&&BENCH.st.state;if(s==='playing')benchSend({bench:'pause'});else if(s==='paused'||s==='ended')benchSend({bench:'resume'});}
 function benchPause(){if(BENCH.fr&&BENCH.st&&BENCH.st.state==='playing')benchSend({bench:'pause'});}
 function benchSpeed(v){BENCH.speed=v;benchSend({bench:'speed',v});benchUi();}
@@ -2176,8 +2216,7 @@ function benchBarRender(){
     +L.segs.map(g=>'<span class="it'+(g.k==='need'||g.pink?' need':g.k==='hold'?' hold':'')+'" data-k="'+esc(g.k||'')+'" data-a="'+g.a.toFixed(3)+'" data-b="'+g.b.toFixed(3)+'" style="left:'+(g.a/len*100).toFixed(2)+'%;width:'+Math.max(1.6,(g.b-g.a)/len*100).toFixed(2)+'%">'+esc(g.label)+'</span>').join('')+'</span></div>').join('');
   const hw=document.getElementById('bnhw'),ht=document.getElementById('bnhit');
   if(ht){ht.hidden=tl.hit==null;if(tl.hit!=null)ht.style.left=(tl.hit/len*100)+'%';}
-  benchTrimHandles();
-  hw.querySelectorAll('i').forEach(n=>n.remove());
+    hw.querySelectorAll('i').forEach(n=>n.remove());
   (tl.ticks||[]).forEach(k=>{const i=document.createElement('i');i.style.left=(k.t/len*100)+'%';i.title=k.name;hw.appendChild(i);});
   const sc=document.getElementById('bnsc');if(sc)sc.innerHTML=[0,.25,.5,.75,1].map(f=>'<span>'+(len*f).toFixed(1)+' s</span>').join('');
   bar.hidden=document.getElementById('benchslot').dataset.on!=='1';
@@ -2198,7 +2237,7 @@ function benchDrag(e){
   if(!BENCH.seekRaf)BENCH.seekRaf=requestAnimationFrame(()=>{BENCH.seekRaf=0;benchSend({bench:'seek',t:BENCH.seekWant});});
 }
 function benchRemove(){
-  if(!BENCH.fr)return;cancelAnimationFrame(BENCH.raf);BENCH.raf=0;BENCH.fr.remove();BENCH.fr=null;BENCH.ready=false;BENCH.st=null;BENCH.tl=null;BENCH.drag=false;BENCH.id='';BENCH.want='';
+  if(!BENCH.fr)return;cancelAnimationFrame(BENCH.raf);BENCH.raf=0;BENCH.fr.remove();BENCH.fr=null;BENCH.ready=false;TKPV.sent=false;TKPV.dirty=null;BENCH.st=null;BENCH.tl=null;BENCH.drag=false;BENCH.id='';BENCH.want='';
 }
 function benchUi(){
   const sl=document.getElementById('benchslot');if(!sl)return;
@@ -2230,11 +2269,11 @@ function benchPlace(){
 addEventListener('message',e=>{
   if(e.origin!==location.origin||!BENCH.fr||e.source!==BENCH.fr.contentWindow)return;
   const m=e.data;if(!m||typeof m.bench!=='string')return;
-  if(m.bench==='ready'){BENCH.ready=true;BENCH.boot=m;benchPlay();}
+  if(m.bench==='ready'){BENCH.ready=true;BENCH.boot=m;TKPV.sent=false;benchPlay();}
   else if(m.bench==='status'){BENCH.st=m;BENCH.stAt=performance.now();benchUi();}
   else if(m.bench==='timeline'&&m.id===BENCH.id){BENCH.tl=m;benchBarRender();benchUi();if(typeof wbPaint==='function')wbPaint();}
 });
-document.addEventListener('pointerdown',e=>{const bar=e.target.closest&&e.target.closest('#bnbar');if(!bar||!BENCH.tl)return;BENCH.tapIt=e.target.closest('.it')&&!e.target.closest('.trh')?e.target.closest('.it'):null;BENCH.tapX=e.clientX;BENCH.drag=true;benchDrag(e);try{bar.setPointerCapture(e.pointerId);}catch(_){}});
+document.addEventListener('pointerdown',e=>{const bar=e.target.closest&&e.target.closest('#bnbar');if(!bar||!BENCH.tl)return;BENCH.tapIt=e.target.closest('.it')?e.target.closest('.it'):null;BENCH.tapX=e.clientX;BENCH.drag=true;benchDrag(e);try{bar.setPointerCapture(e.pointerId);}catch(_){}});
 document.addEventListener('pointermove',e=>{if(BENCH.drag)benchDrag(e);});
 function benchDragEnd(e){if(!BENCH.drag)return;BENCH.drag=false;
   {const it=BENCH.tapIt;BENCH.tapIt=null;if(it&&e&&typeof e.clientX==='number'&&Math.abs(e.clientX-BENCH.tapX)<8&&typeof wbGo==='function'){const ln=it.closest('.ln'),id=ln&&ln.dataset.lane;   // animux1: a tap on an item of the bar opens the section that holds it
@@ -2275,7 +2314,7 @@ function wbDiff(){
   const bs=(WB.base&&WB.base.stage&&WB.base.stage.steps)||[],bm=(WB.base&&WB.base.body&&WB.base.body.marks)||{};   // movebench9: the stage steps are one field, and so are the named moments
   if(JSON.stringify(stgStage())!==JSON.stringify(bs))o.steps=wbClone(stgStage());
   if(JSON.stringify(stgMarks())!==JSON.stringify(bm))o.marks=wbClone(stgMarks());
-  {const bt=(WB.base&&WB.base.body&&WB.base.body.trim)||null,dt=(WB.draft&&WB.draft.body&&WB.draft.body.trim)||null;if(JSON.stringify(dt)!==JSON.stringify(bt))o.trim=dt?wbClone(dt):null;}   // movebench12: the first and last picture of the video are one field
+  {const bt=(WB.base&&WB.base.body&&WB.base.body.cut)||null,dt=(WB.draft&&WB.draft.body&&WB.draft.body.cut)||null;if(JSON.stringify(dt)!==JSON.stringify(bt))o.cut=dt?wbClone(dt):null;}   // cutdraft1: the cut of the video (trim, parts, speed, holds, the hit) is one field
   {const bf=(WB.base&&WB.base.body&&WB.base.body.frame)||null,df=(WB.draft&&WB.draft.body&&WB.draft.body.frame)||null;if(df!==bf)o.frame=df;}   // wideframe1: the video's frame shape is one field
   if(JSON.stringify(stGet())!==JSON.stringify((WB.base&&WB.base.start)||null))o.start=stGet()?wbClone(stGet()):null;   // movebench13: the start picture's settings are one field
   if(JSON.stringify(stgObjs())!==JSON.stringify((WB.base&&WB.base.stage&&WB.base.stage.objects)||{}))o.objects=wbClone(stgObjs());   // movebench10: the objects of the move are one field too
@@ -2317,15 +2356,15 @@ function wbRebase(fresh){
     if(fresh.stage||'steps' in mine||'objects' in mine||'lasting' in mine||'setpiece' in mine){const st=fresh.stage?wbClone(fresh.stage):{};if('steps' in mine)st.steps=mySteps;if('lasting' in mine){if(myLs.length)st.lasting=myLs;else delete st.lasting;}if('setpiece' in mine){if(mySp)st.setpiece=mySp;else delete st.setpiece;}if('objects' in mine){if(Object.keys(myObjs).length)st.objects=myObjs;else delete st.objects;}WB.draft.stage=st;}else delete WB.draft.stage;
     {const mySt=stGet()?wbClone(stGet()):null;if('start' in mine){if(mySt)WB.draft.start=mySt;else delete WB.draft.start;}else{if(fresh.start)WB.draft.start=wbClone(fresh.start);else delete WB.draft.start;}}
     if('answer' in mine){if(myAn)WB.draft.answer=myAn;else delete WB.draft.answer;}else{if(fresh.answer)WB.draft.answer=wbClone(fresh.answer);else delete WB.draft.answer;}
-    const myTrim=(WB.draft.body&&WB.draft.body.trim)||null,myFrame=(WB.draft.body&&WB.draft.body.frame)||null,bd=fresh.body?wbClone(fresh.body):{};if('frame' in mine){if(myFrame)bd.frame=myFrame;else delete bd.frame;}if('marks' in mine){if(Object.keys(myMarks).length)bd.marks=myMarks;else delete bd.marks;}if('trim' in mine){if(myTrim)bd.trim=wbClone(myTrim);else delete bd.trim;}WB.draft.body=bd;}
+    const myCut=(WB.draft.body&&WB.draft.body.cut)||null,myFrame=(WB.draft.body&&WB.draft.body.frame)||null,bd=fresh.body?wbClone(fresh.body):{};if('frame' in mine){if(myFrame)bd.frame=myFrame;else delete bd.frame;}if('marks' in mine){if(Object.keys(myMarks).length)bd.marks=myMarks;else delete bd.marks;}if('cut' in mine){if(myCut)bd.cut=wbClone(myCut);else delete bd.cut;}WB.draft.body=bd;}
   WB.base=wbClone(fresh);
 }
 // Send the draft to the frame (null when it is what the game plays: the frame puts its own table's back).
 function wbSend(){
   const n=wbChanges();wbStoreWrite(WB.id,n?WB.draft:null,n?WB.base:null);
   const sp=wbSpecOf(WB.id)||{},ml=sp.timing||{},t=(WB.draft&&WB.draft.timing)||{},differs=WB_FIELDS.some(f=>JSON.stringify(t[f])!==JSON.stringify(ml[f]))||JSON.stringify((WB.draft&&WB.draft.effects)||[])!==JSON.stringify(sp.effects||[])
-    ||JSON.stringify(stgStage())!==JSON.stringify((sp.stage&&sp.stage.steps)||[])||JSON.stringify(lsList())!==JSON.stringify((sp.stage&&sp.stage.lasting)||[])||JSON.stringify(spGet())!==JSON.stringify((sp.stage&&sp.stage.setpiece)||null)||JSON.stringify(anGet())!==JSON.stringify(sp.answer||null)||JSON.stringify(stGet())!==JSON.stringify(sp.start||null)||JSON.stringify(stgObjs())!==JSON.stringify((sp.stage&&sp.stage.objects)||{})||JSON.stringify(stgMarks())!==JSON.stringify((sp.body&&sp.body.marks)||{})||JSON.stringify((WB.draft&&WB.draft.body&&WB.draft.body.trim)||null)!==JSON.stringify((sp.body&&sp.body.trim)||null)||((WB.draft&&WB.draft.body&&WB.draft.body.frame)||null)!==((sp.body&&sp.body.frame)||null);
-  benchSend({bench:'spec',id:WB.id,live:differs?WB.draft:null});
+    ||JSON.stringify(stgStage())!==JSON.stringify((sp.stage&&sp.stage.steps)||[])||JSON.stringify(lsList())!==JSON.stringify((sp.stage&&sp.stage.lasting)||[])||JSON.stringify(spGet())!==JSON.stringify((sp.stage&&sp.stage.setpiece)||null)||JSON.stringify(anGet())!==JSON.stringify(sp.answer||null)||JSON.stringify(stGet())!==JSON.stringify(sp.start||null)||JSON.stringify(stgObjs())!==JSON.stringify((sp.stage&&sp.stage.objects)||{})||JSON.stringify(stgMarks())!==JSON.stringify((sp.body&&sp.body.marks)||{})||JSON.stringify((WB.draft&&WB.draft.body&&WB.draft.body.cut)||null)!==JSON.stringify((sp.body&&sp.body.cut)||null)||((WB.draft&&WB.draft.body&&WB.draft.body.frame)||null)!==((sp.body&&sp.body.frame)||null);
+  takePvSync();benchSend({bench:'spec',id:WB.id,live:takePvOn()?takePvLive():differs?WB.draft:null});
   // deskedit2 (Tom 2026-11-30: "i should be able to preview something immediately after editing it"): the first change he makes starts the preview by itself; after that every change replays it (bnSpecSet)
   const sl=document.getElementById('benchslot');if(WB.undo&&WB.undo.length&&sl&&sl.dataset.on!=='1'&&sl.dataset.anim===WB.id&&BENCH.who!=='body')benchStart();
 }
@@ -2352,7 +2391,7 @@ function wbWhat(ch){
     if(f==='answer'){p.push(W('sections.answer')+': '+(x?(x.clip?W('an.what_clip')+(x.effects&&x.effects.length?', ':''):'')+(x.effects&&x.effects.length?x.effects.map(e=>fxName(e.fx)).join(', '):''):'-'));continue;}
     if(f==='start'){p.push(W('start.label')+': '+stSentence(x));continue;}
     if(f==='frame'){p.push(W('video.frame.label')+': '+(x?W('video.frame.on'):W('video.frame.off')));continue;}
-    if(f==='trim'){p.push(W('timing.trim.label')+': '+(x?W('timing.trim.what',{from:x.from+1,to:x.to+1}):W('timing.trim.whole')));continue;}
+    if(f==='cut'){p.push(W('cut.label')+': '+(x?W('cut.what',{kept:edSeqOf(x).length,n:x.n,from:x.lo+1,to:x.hi+1}):W('cut.whole')));continue;}
     if(f==='marks'){p.push(W('stage.name_label')+': '+(x&&Object.keys(x).length?Object.keys(x).join(', '):'-'));continue;}
     if(x==null)v=W('save.automatic');
     else if(f==='hitStop')v=W('timing.freeze.frames',{n:x});else if(f==='shake')v=W('timing.shake.px',{n:x});
@@ -2364,7 +2403,7 @@ function wbWhat(ch){
 function wbMerge(cur,ch,kind,now,replayed){
   const d=wbClone(cur);d.v=1;d.id=d.id||WB.id;
   const sec=wbClone((d.draft!=null?d.draft:d.live)||{});const t=Object.assign({},sec.timing||{});
-  for(const f in ch){if(f==='effects'||f==='steps'||f==='marks'||f==='objects'||f==='lasting'||f==='setpiece'||f==='answer'||f==='trim'||f==='frame'||f==='start')continue;if(ch[f]==null)delete t[f];else t[f]=wbClone(ch[f]);}
+  for(const f in ch){if(f==='effects'||f==='steps'||f==='marks'||f==='objects'||f==='lasting'||f==='setpiece'||f==='answer'||f==='cut'||f==='frame'||f==='start')continue;if(ch[f]==null)delete t[f];else t[f]=wbClone(ch[f]);}
   if(Object.keys(t).length)sec.timing=t;else delete sec.timing;
   if('effects' in ch)sec.effects=wbClone(ch.effects||[]);
   if('steps' in ch){const had=!!sec.stage,st=Object.assign({},sec.stage||{});st.steps=wbClone(ch.steps||[]);if(!st.steps.length&&!had)delete sec.stage;else sec.stage=st;}
@@ -2374,7 +2413,7 @@ function wbMerge(cur,ch,kind,now,replayed){
   if('answer' in ch){if(ch.answer)sec.answer=wbClone(ch.answer);else delete sec.answer;}
   if('start' in ch){if(ch.start)sec.start=wbClone(ch.start);else delete sec.start;}   // movebench13
   if('frame' in ch){sec.body=Object.assign({},sec.body||{});if(ch.frame)sec.body.frame=ch.frame;else delete sec.body.frame;}
-  if('trim' in ch){sec.body=Object.assign({},sec.body||{});if(ch.trim)sec.body.trim=wbClone(ch.trim);else delete sec.body.trim;}
+  if('cut' in ch){sec.body=Object.assign({},sec.body||{});if(ch.cut)sec.body.cut=wbClone(ch.cut);else delete sec.body.cut;}
   if('marks' in ch){sec.body=Object.assign({},sec.body||{});if(Object.keys(ch.marks||{}).length)sec.body.marks=wbClone(ch.marks);else delete sec.body.marks;}
   d.rev=(d.rev||0)+1;
   const what=(wbWhat(ch)||W(kind==='finished'?'save.what_finished':'save.what_draft'))+(replayed?' ('+W('save.merged')+')':'');
@@ -2461,7 +2500,7 @@ async function wbBringBack(sha){
     WB_FIELDS.forEach(f=>{if(t[f]===undefined)delete WB.draft.timing[f];else WB.draft.timing[f]=wbClone(t[f]);});
     if(src.effects===undefined)delete WB.draft.effects;else WB.draft.effects=wbClone(src.effects);
     {const sst=(src.stage&&src.stage.steps)||[];stgWrite(wbClone(sst));if(!sst.length&&!(src.stage))delete WB.draft.stage;
-      const so=(src.stage&&src.stage.objects)||{};if(Object.keys(so).length){WB.draft.stage=Object.assign({},WB.draft.stage||{});WB.draft.stage.objects=wbClone(so);}else if(WB.draft.stage){delete WB.draft.stage.objects;}const bd=Object.assign({},WB.draft.body||{}),mk=(src.body&&src.body.marks)||{};if(Object.keys(mk).length)bd.marks=wbClone(mk);else delete bd.marks;if(src.body&&src.body.trim)bd.trim=wbClone(src.body.trim);else delete bd.trim;if(src.body&&src.body.frame)bd.frame=src.body.frame;else delete bd.frame;WB.draft.body=bd;}
+      const so=(src.stage&&src.stage.objects)||{};if(Object.keys(so).length){WB.draft.stage=Object.assign({},WB.draft.stage||{});WB.draft.stage.objects=wbClone(so);}else if(WB.draft.stage){delete WB.draft.stage.objects;}const bd=Object.assign({},WB.draft.body||{}),mk=(src.body&&src.body.marks)||{};if(Object.keys(mk).length)bd.marks=wbClone(mk);else delete bd.marks;if(src.body&&src.body.cut)bd.cut=wbClone(src.body.cut);else delete bd.cut;if(src.body&&src.body.frame)bd.frame=src.body.frame;else delete bd.frame;WB.draft.body=bd;}
     wbSend();wbAllPaint();wbMsg(W('versions.brought'),false,W('versions.brought_hint'));
   }catch(e){wbMsg(W('versions.failed',{why:e.message}),true);}
 }
@@ -2498,7 +2537,7 @@ function wbTimingHtml(a){
 }
 // Redraw what the controls show, in place (the sheet is not rebuilt, so nothing the Body video section holds is lost).
 function wbPaint(){
-  const a=WB.a;if(!a||!$('wb'))return;wbTrimPaint();{const fb=$('wbfinal');if(fb){const on=isFinal(a.id);fb.setAttribute('aria-pressed',on?'true':'false');fb.textContent=W(on?'final.on':'final.off');fb.title=W('final.hint');}}
+  const a=WB.a;if(!a||!$('wb'))return;wbCutEnsure();edResync();{const fb=$('wbfinal');if(fb){const on=isFinal(a.id);fb.setAttribute('aria-pressed',on?'true':'false');fb.textContent=W(on?'final.on':'final.off');fb.title=W('final.hint');}}
   const n=wbChanges(),run=wbRun(),t=(WB.draft&&WB.draft.timing)||{};
   const ms=moveStatus(a),st=$('wbstat');if(st){st.textContent=n?W('status.changed'):moveStatusText(a,ms);st.className='wbstat'+(n?' chg':ms==='novideo'?' nov':'');st.dataset.status=n?'unsaved':ms;}
   const un=$('wbunsaved'),bt=wbBarText();if(un){un.className='wbu'+(bt.err?' err':'')+((WB.msg||WB.confirm)?' live':'');un.innerHTML='<b>'+esc(bt.b)+'</b>'+(bt.s?'<span>'+esc(bt.s)+'</span>':'');}
@@ -2510,7 +2549,7 @@ function wbPaint(){
     vf.textContent=(fin?W('save.finished_line',{date:wbDate(fin.at),build:fin.build||W('save.not_yet')}):W('save.never'))+(fin&&fin.rev<WB.file.rev&&lg?' '+W('save.latest_change',{who:W('versions.'+(lg.by==='tom'?'you':lg.by==='claude'?'claude':'migration')),what:lg.what}):'');}
   const hc=$('wbhitc');
   if(hc){
-    if(wbStaged()){const c=(WB.draft||WB.base).timing.contact,si=stgList().findIndex(s=>s.id===c.step),hp=c.mark!=null?wbHitPic():null,T=hp!=null?wbTrimOf():null;
+    if(wbStaged()){const c=(WB.draft||WB.base).timing.contact,si=stgList().findIndex(s=>s.id===c.step),hp=c.mark!=null?wbHitPic():null,T=hp!=null?wbCutOf():null;
       hc.innerHTML='<span class="wbval" id="wbhitval">'+(run&&run.hit!=null?esc(wbFmt(run.hit)+' '+W('timing.hit.unit')):'')+'</span>'   // hitmark1: the staged hit moves from here
         +'<button type="button" class="wbc" data-wb="hitmark">'+esc(W('timing.hit.set'))+'</button>'
         +(hp!=null?'<button type="button" class="wbc wbstep" data-wb="hitmark-" aria-label="'+esc(W('timing.hit.pic_less'))+'"'+(hp<=T.from?' disabled':'')+'>-</button><button type="button" class="wbc wbstep" data-wb="hitmark+" aria-label="'+esc(W('timing.hit.pic_more'))+'"'+(hp>=T.to?' disabled':'')+'>+</button>':'');
@@ -2600,7 +2639,7 @@ function wbHtml(a,videoHtml){
    +'<nav class="wb-nav" id="wbnav" aria-label="'+esc(W('page.jump'))+'">'+nav.map(n=>'<button type="button" data-wbgo="'+n[0]+'" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">'+WB_ICON[n[0]]+'</svg><span>'+esc(W(n[1]))+'</span><b'+(n[3]?' id="'+n[3]+'"':'')+'>'+(n[2]||'')+'</b></button>').join('')+'</nav>'
    +'<div class="wb-sub" id="wbsubtabs" hidden></div>'
    +'<div class="wbcol" id="wbcA">'+(TK?'<section class="wbs" id="s-takes"><h3 class="wbh"><span>'+esc(W('sections.takes'))+'</span></h3>'+TK+'</section>':'')+(RK?'':'<section class="wbs" id="s-video"><h3 class="wbh"><span>'+esc(W('sections.video'))+'</span></h3>'+videoHtml+wbStartHtml(a)+wbFrameHtml()+'</section>'
-   +'<section class="wbs" id="s-edit"><h3 class="wbh"><span>'+esc(W('sections.cut_quick'))+'</span></h3><p class="hint cuthint">'+esc(W('cut.quick_hint'))+'</p>'+wbTrimHtml()+'<h3 class="wbh cuth2"><span>'+esc(W('sections.edit'))+'</span></h3><p class="hint cuthint">'+esc(W('cut.deep_hint'))+'</p><div id="edroot"></div></section>')
+   +'<section class="wbs" id="s-edit"><h3 class="wbh"><span>'+esc(W('sections.edit'))+'</span></h3><p class="hint cuthint">'+esc(W('cut.hint'))+'</p><div id="edroot"></div></section>')
    +'<section class="wbs" id="s-timing"><h3 class="wbh"><span>'+esc(W('sections.timing'))+'</span></h3>'+wbTimingHtml(a)+'</section></div><div class="wbcol" id="wbcB">'
    +'<section class="wbs wbhost" id="s-layers"><b id="wbnavstage" hidden></b><b id="wbnavfx" hidden></b><b id="wbnavsound" hidden></b>'+wbStageSection(a)+wbFxSection(a)+wbSoundSection(a)+wbLastingSection(a)+wbAnswerSection(a)+wbSetSection(a)+'</section></div><div class="wbcol" id="wbcC"><section class="wbs wbhost" id="s-more"><section class="wbs" id="s-versions"><h3 class="wbh"><span>'+esc(W('sections.versions'))+'</span></h3><p class="hint" id="wbfinline" style="margin:0 0 8px"></p>'
    +'<button type="button" data-wb="versions">'+esc(W('versions.show'))+'</button><div id="wbvers"></div></section><section class="wbs" id="s-note">'+noteForm(a)+'</section>'+(maniOf(a)?'<section class="wbs" id="s-mani">'+manifestBlock(maniOf(a))+'</section>':'')+'</section>'
@@ -2643,7 +2682,6 @@ function wbClick(e){
   if(b.dataset.wbgo){wbGo(b.dataset.wbgo);return;}
   const k=b.dataset.wb,i=k.indexOf(':'),f=i<0?k:k.slice(0,i),v=i<0?'':k.slice(i+1);
   if(f==='final'){if(WB.a)finalToggle(WB.a.id);return;}   // deskedit2
-  if(f==='trim')return wbTrimStep(v);
   if(f==='undo')return wbUndo();if(f==='reset')return wbReset();
   if(f==='save')return wbSave('draft');
   if(f==='fin'){if(!WB.confirm){WB.confirm=true;WB.msg=null;return wbPaint();}return wbSave('finished');}
@@ -3253,27 +3291,26 @@ document.addEventListener('input',e=>{const t=e.target;if(!t||!WB.a||!WB.objForm
   if(t.id==='obwhat'){WB.objForm.words=t.value;const s=$('obshort');if(s&&!WB.objForm.shortEdit){s.value=obShortName(t.value);WB.objForm.short=s.value;}}
   if(t.id==='obshort'){WB.objForm.shortEdit=true;WB.objForm.short=t.value;}});
 function stgNewId(l){let n=1;const ids=new Set(l.map(s=>s.id));while(ids.has('s'+n))n++;return 's'+n;}
-// ---------- movebench12: Trim (the first and last picture of the video; spec body.trim {from,to}, 0-based, both kept) ----------
-// Written like the moments (marks): into the draft body, and the frame plays it through the same engine (b3cTrimmed, engine/b3-clips.js). Dragging the two ends of the Video lane
-// moves them one picture at a time; the Trim row says the same in words and has + and - buttons for a finger that misses a handle.
-const wbTrimClip=()=>{const b=WB.draft&&WB.draft.body,id=b&&b.clip;return id&&CLIPS[id]&&CLIPS[id].ms?CLIPS[id]:null;};   // the clip's numbers (loaded by wbTrimEnsure; this page keeps only the numbers)
-const TRIMLOAD={};
-function wbTrimEnsure(){const b=WB.draft&&WB.draft.body,id=b&&b.clip;if(!id||CLIPS[id]||!CLIP_SRC[id]||TRIMLOAD[id])return;TRIMLOAD[id]=1;addScript(CLIP_SRC[id]).then(()=>{wbTrimPaint();benchBarRender();}).catch(()=>{});}
-function wbTrimOf(){const C=wbTrimClip();if(!C)return null;const n=C.ms.length,t=WB.draft.body.trim;return {C,n,from:t?t.from:0,to:t?t.to:n-1,set:!!t};}
-function wbSetTrim(from,to,quiet){
-  const T=wbTrimOf();if(!T)return;from=Math.max(0,Math.min(from,T.n-2));to=Math.max(from+1,Math.min(to,T.n-1));
-  if(!quiet){WB.undo.push(JSON.stringify(WB.draft));if(WB.undo.length>60)WB.undo.shift();WB.confirm=false;WB.msg=null;}
-  const bd=Object.assign({},WB.draft.body||{});if(from<=0&&to>=T.n-1)delete bd.trim;else bd.trim={from,to};WB.draft.body=bd;
+// ---------- cutdraft1: the cut of the video in the game (spec body.cut; the Cut tab builds it, engine/b3-clips.js b3cCut plays it) ----------
+// Tom (2026-11-30): "i should be able to preview something immediately after editing it so i can tweak and preview tweak and preview". The cut is part of the draft like Timing: every change of it is sent to the
+// preview frame, which replays the whole move at once; Save draft keeps it and Finished puts it in the game. The cut belongs to the video that is in the game now (its picture count is in the cut).
+const wbCutClip=()=>{const b=WB.draft&&WB.draft.body,id=b&&b.clip;return id&&CLIPS[id]&&CLIPS[id].ms?CLIPS[id]:null;};   // the clip's numbers (loaded by wbCutEnsure; this page keeps only the numbers)
+const CUTLOAD={};
+function wbCutEnsure(){const b=WB.draft&&WB.draft.body,id=b&&b.clip;if(!id||CLIPS[id]||!CLIP_SRC[id]||CUTLOAD[id])return;CUTLOAD[id]=1;addScript(CLIP_SRC[id]).then(()=>{benchBarRender();if(WB.sec==='edit')edOpen(WB.a);}).catch(()=>{});}
+// The clip the game plays when the cut is applied: the same arithmetic as engine/b3-clips.js b3cCut (tools/movebench/cut_test.py plays both on the same cases): seq = the pictures in play order,
+// ms = when each one comes up, dur = the whole length, pmap = where each picture of the whole clip is in the cut.
+function edView(D,K){
+  const n=D.ms.length,id=()=>({seq:Array.from({length:n},(_,i)=>i),ms:D.ms.slice(),dur:D.dur,pmap:Array.from({length:n},(_,i)=>i)});
+  if(!K||K.n!==n)return id();
+  const seq=edSeqOf(K);if(seq.length<2||seq.some(i=>!(i>=0&&i<n))||(seq.length===n&&seq.every((v,i)=>v===i)))return id();
+  const tick=n>1?Math.max(16,Math.round((D.ms[n-1]-D.ms[0])/(n-1))):66,ms=[];
+  for(let k=0;k<seq.length;k++)ms.push(k===0?0:ms[k-1]+(seq[k]===seq[k-1]+1?D.ms[seq[k]]-D.ms[seq[k-1]]:tick));
+  const last=seq[seq.length-1],dLast=last+1<n?D.ms[last+1]-D.ms[last]:Math.max(1,D.dur-D.ms[last]),kept=[],pmap=[];
+  seq.forEach((v,k)=>{if(kept[v]==null)kept[v]=k;});const have=[];for(let i=0;i<n;i++)if(kept[i]!=null)have.push(i);
+  for(let i=0;i<n;i++){if(kept[i]!=null){pmap.push(kept[i]);continue;}if(i>have[have.length-1]){pmap.push(seq.length-1);continue;}let b=have[0];for(const h of have)if(Math.abs(h-i)<Math.abs(b-i))b=h;pmap.push(kept[b]);}
+  return {seq,ms,dur:ms[ms.length-1]+dLast,pmap};
 }
-function wbTrimPaint(){
-  const el=$('wbtrim');if(!el)return;wbTrimEnsure();const T=wbTrimOf();
-  if(!T){el.innerHTML='<span class="hint">'+esc(W('timing.trim.novideo'))+'</span>';return;}
-  const b=(k,txt,lab,dis)=>'<button type="button" data-wb="trim:'+k+'" aria-label="'+esc(lab)+'"'+(dis?' disabled':'')+'>'+txt+'</button>';
-  el.innerHTML='<span class="wbtrimtx" id="wbtrimtx">'+esc(T.set?W('timing.trim.what',{from:T.from+1,to:T.to+1})+' ('+W('timing.trim.of',{n:T.n})+')':W('timing.trim.whole')+' ('+W('timing.trim.of',{n:T.n})+')')+'</span> '
-   +'<span class="hint">'+esc(W('timing.trim.first'))+'</span> '+b('from-','&minus;',W('timing.trim.first_less'),T.from<=0)+b('from+','+',W('timing.trim.first_more'),T.from>=T.to-1)+' <span class="hint">'+esc(W('timing.trim.last'))+'</span> '+b('to-','&minus;',W('timing.trim.last_less'),T.to<=T.from+1)+b('to+','+',W('timing.trim.last_more'),T.to>=T.n-1)+' '
-   +b('reset',esc(W('timing.trim.reset')),W('timing.trim.reset'),!T.set);
-}
-function wbTrimHtml(){return '<div class="wbrow" data-row="trim"><div class="wl"><b>'+esc(W('timing.trim.label'))+'</b><span>'+esc(W('timing.trim.hint'))+'</span></div><div class="wc" id="wbtrim"></div></div>';}
+function wbCutOf(){const C=wbCutClip();if(!C)return null;const n=C.ms.length,k=WB.draft.body.cut,K=k&&k.n===n?k:null;return {C,n,from:K?K.lo:0,to:K?K.hi:n-1,set:!!K,K,view:edView(C,K)};}
 // ---------- wideframe1: Room for a reaching arm (spec body.frame 'wide'; the video is made in a square frame, the figure the same height; tools/guidegen/worker.py) ----------
 const wbFrameOn=()=>!!(WB.draft&&WB.draft.body&&WB.draft.body.frame==='wide');
 function wbFrameHtml(){return '<div class="wbrow" data-row="frame"><div class="wl"><b>'+esc(W('video.frame.label'))+'</b><span>'+esc(W('video.frame.hint'))+'</span></div><div class="wc" id="wbframe"></div></div>';}
@@ -3288,30 +3325,7 @@ document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.targ
   const bd=Object.assign({},WB.draft.body||{});if(want)bd.frame='wide';else delete bd.frame;WB.draft.body=bd;
   wbSend();wbPaint();wbFramePaint();
 });
-function wbTrimStep(v){
-  const T=wbTrimOf();if(!T)return;let f=T.from,t=T.to;
-  if(v==='from-')f--;else if(v==='from+')f++;else if(v==='to-')t--;else if(v==='to+')t++;else if(v==='reset'){f=0;t=T.n-1;}
-  wbSetTrim(f,t);wbSend();wbPaint();benchReplay();
-}
 function benchReplay(){if(BENCH.ready&&WB.a&&WB.id===BENCH.id){BENCH.want=WB.id;benchPlay();}}
-// The two ends sit on the first piece of the Video lane; the pointer moves them by the lane's own scale (seconds), so a drag of one second moves a second of picture.
-let TRIMDRAG=null;
-function benchTrimHandles(){
-  const el=document.getElementById('bnlanes');if(!el||typeof WB==='undefined'||!WB.a||WB.id!==BENCH.id||!BENCH.tl)return;
-  const T=wbTrimOf();if(!T)return;const ln=el.querySelector('.ln[data-lane="video"]')||el.querySelector('.ln[data-lane="wind"]');if(!ln)return;
-  const segs=[...ln.querySelectorAll('.it')].filter(s=>s.dataset.k==='video');if(!segs.length)return;const sg=segs.reduce((m,s)=>parseFloat(s.dataset.a)<parseFloat(m.dataset.a)?s:m,segs[0]),tr=ln.querySelector('.tr'),len=BENCH.tl.len||1;
-  const a=parseFloat(sg.dataset.a),b=parseFloat(sg.dataset.b);
-  [['from',a,W('timing.trim.first_end')],['to',b,W('timing.trim.last_end')]].forEach(h=>{const i=document.createElement('span');i.className='trh';i.dataset.trim=h[0];i.style.left=(h[1]/len*100)+'%';i.title=h[2];i.setAttribute('role','slider');i.setAttribute('aria-label',h[2]);tr.appendChild(i);});
-}
-document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('.trh');if(!h||typeof WB==='undefined'||!WB.a)return;const T=wbTrimOf(),tr=h.parentNode;if(!T||!BENCH.tl)return;
-  e.stopPropagation();e.preventDefault();WB.undo.push(JSON.stringify(WB.draft));WB.confirm=false;WB.msg=null;
-  TRIMDRAG={end:h.dataset.trim,x0:e.clientX,w:tr.getBoundingClientRect().width||1,len:BENCH.tl.len||1,from:T.from,to:T.to,ms:T.C.ms,n:T.n,moved:false};try{h.setPointerCapture(e.pointerId);}catch(_){}
-},true);
-document.addEventListener('pointermove',e=>{if(!TRIMDRAG)return;const D=TRIMDRAG,dt=(e.clientX-D.x0)/D.w*D.len,ms=D.ms,at=D.end==='from'?ms[D.from]:ms[D.to],want=at+dt*1000;let k=0,best=1e9;
-  for(let i=0;i<ms.length;i++){const d=Math.abs(ms[i]-want);if(d<best){best=d;k=i;}}
-  if(D.end==='from')wbSetTrim(k,D.to,true);else wbSetTrim(D.from,k,true);D.moved=true;wbTrimPaint();},true);
-function wbTrimEnd(){if(!TRIMDRAG)return;const m=TRIMDRAG.moved;TRIMDRAG=null;if(m){wbSend();wbPaint();benchReplay();}else{WB.undo.pop();}}
-document.addEventListener('pointerup',wbTrimEnd,true);document.addEventListener('pointercancel',wbTrimEnd,true);
 function wbEditMarks(fn){
   const m=wbClone((WB.draft.body&&WB.draft.body.marks)||{});fn(m);
   WB.draft.body=Object.assign({},WB.draft.body||{});if(Object.keys(m).length)WB.draft.body.marks=m;else delete WB.draft.body.marks;
@@ -3321,17 +3335,17 @@ function wbEditMarks(fn){
 // a picture of the whole video, so a Trim leaves it on the same picture, engine/b3-stage.js b3gMarkMs); - and + move it one picture. A step hit gets the preview's time instead.
 // Every step that happens at that moment (the words, a sound) moves with it.
 function wbHitPic(){   // the picture of the whole video the hit moment is on, or null
-  const c=(((WB.draft||WB.base)||{}).timing||{}).contact,T=wbTrimOf();if(!c||c.mark==null||!T)return null;const m=stgMarks()[c.mark];if(!m)return null;
+  const c=(((WB.draft||WB.base)||{}).timing||{}).contact,T=wbCutOf();if(!c||c.mark==null||!T)return null;const m=stgMarks()[c.mark];if(!m)return null;
   if(m.pic!=null)return Math.max(T.from,Math.min(T.to,m.pic));
-  const ms=T.C.ms,m0=ms[T.from],end=T.to+1<T.n?ms[T.to+1]:T.C.dur,want=m.f!=null?m.f*(end-m0):m.ms!=null?m.ms:null;if(want==null)return null;
-  let p=T.from;for(let i=T.from;i<=T.to;i++){if(ms[i]-m0<=want+0.5)p=i;else break;}return p;
+  const V=T.view,want=m.f!=null?m.f*V.dur:m.ms!=null?m.ms:null;if(want==null)return null;
+  let k=0;for(let i=0;i<V.ms.length;i++){if(V.ms[i]<=want+0.5)k=i;else break;}return V.seq[k];
 }
 function wbHitPicNow(){   // the picture the preview is on, or null
-  const T=wbTrimOf(),t=stgClipSec();if(!T||t==null)return null;const ms=T.C.ms,m0=ms[T.from],want=t*1000;
-  let p=T.from;for(let i=T.from;i<=T.to;i++){if(ms[i]-m0<=want+0.5)p=i;else break;}return p;
+  const T=wbCutOf(),t=stgClipSec();if(!T||t==null)return null;const V=T.view,want=t*1000;
+  let k=0;for(let i=0;i<V.ms.length;i++){if(V.ms[i]<=want+0.5)k=i;else break;}return V.seq[k];
 }
 function wbHitMove(pic){
-  const c=(WB.draft||WB.base).timing.contact,T=wbTrimOf();if(!c||c.mark==null||!T)return;pic=Math.max(T.from,Math.min(T.to,Math.round(pic)));
+  const c=(WB.draft||WB.base).timing.contact,T=wbCutOf();if(!c||c.mark==null||!T)return;pic=Math.max(T.from,Math.min(T.to,Math.round(pic)));
   const cur=stgMarks()[c.mark];if(cur&&cur.pic===pic&&Object.keys(cur).length===1)return;
   WB.undo.push(JSON.stringify(WB.draft));if(WB.undo.length>60)WB.undo.shift();WB.fxk=null;WB.confirm=false;WB.msg=null;
   wbEditMarks(m=>{m[c.mark]={pic};});wbSend();wbPaint();benchReplay();
@@ -3634,7 +3648,7 @@ function sndAct(b){
   if(a==='rm'){const li=b.closest('li');if(!li||li.dataset.src!=='stage')return;const i=+li.dataset.i;wbEditStage(l=>{l.splice(i,1);});WB.stgOpen=-1;wbStagePaint();wbSoundPaint();}
 }
 
-async function openPlayer(animId){
+async function openPlayer(animId){takePvOff();
   if(!GUIDE&&GUIDE_P)await GUIDE_P;
   if(!MANI&&MANI_P)await MANI_P;
   if(!WORDS&&WORDS_P)await WORDS_P;
@@ -3658,12 +3672,13 @@ async function openPlayer(animId){
   }catch(e){const m=S.querySelector('#stage .msg');if(m){m.textContent=e.message;m.classList.add('err');}}
 }
 
-// ---------- animux2: Edit clip ----------
-// An edit is a recipe over the pictures a take already has (tools/guidegen/edit_clip.py is the same arithmetic; tools/guidegen/edit_golden.json holds the cases both must give word for word).
-// Nothing is made in the browser: the preview draws the take's own pictures in the recipe's order, Save adds one free video row (route own, `edit`), the job cuts the new video.
-const ED={a:null,n:0,want:0,D:null,img:null,rc:null,u:[],head:0,on:false,mode:'edit',ph:'after',k:0,acc:0,last:0,raf:0,busy:false,msg:'',mcls:'',load:0,tick:66,cw:28,drag:null,srcs:[]};
+// ---------- cutdraft1: the Cut tab ----------
+// A cut is a recipe over the pictures of the video that is in the game (spec body.cut; engine/b3-clips.js b3cCut is the same arithmetic, tools/movebench/cut_golden.json holds the cases both must give word for word).
+// It is part of the draft: every change is written into WB.draft.body.cut and sent to the preview frame, which replays the whole move at once. Save draft keeps it, Finished puts it in the game.
+// Nothing is made on a server and no take is made: the draft is the one place the cut lives, and this editor reads it back from there (edResync).
+const ED={a:null,clip:'',D:null,img:null,rc:null,u:[],head:0,on:false,mode:'edit',ph:'after',k:0,acc:0,last:0,raf:0,msg:'',mcls:'',load:0,tick:66,cw:28,drag:null};
 const ED_SPEEDS=[0.5,0.75,1,1.5,2,3],ED_SPEEDW={0.5:'half',0.75:'three quarters',1:'1x',1.5:'one and a half',2:'2x',3:'3x'},ED_HOLDS=[0,0.25,0.5,1];
-function edSeqOf(rc){   // the pictures to play, in order (the same list tools/guidegen/edit_clip.py edit_seq gives)
+function edSeqOf(rc){   // the pictures to play, in order (the same list engine/b3-clips.js b3cCutSeq gives)
   const seq=[];
   for(const p of rc.parts){if(p.del)continue;const a=Math.max(p.from,rc.lo),b=Math.min(p.to,rc.hi);if(a>b)continue;const cnt=b-a+1,m=Math.max(1,Math.floor(cnt/p.speed+0.5));
     for(let j=0;j<m;j++)seq.push(a+Math.min(cnt-1,Math.floor(j*p.speed)));
@@ -3672,42 +3687,63 @@ function edSeqOf(rc){   // the pictures to play, in order (the same list tools/g
 }
 const edHoldTicks=s=>Math.round(s*1000/ED.tick);
 const edHoldSecs=p=>{const s=ED_HOLDS.find(x=>edHoldTicks(x)===p.hold);return s==null?0:s;};
-function edRecipe(){const r=ED.rc;return {of:ED.n,n:ED.D.n,lo:r.lo,hi:r.hi,hit:r.hit,tick:ED.tick,parts:r.parts.map(p=>({from:p.from,to:p.to,speed:p.speed,hold:p.hold,name:p.name||'',del:!!p.del}))};}
-function edSources(a){
-  const out={};
-  ((takesOf(a).takes)||[]).forEach(t=>{if(t.status==='new'&&t.js)out[t.n]={n:t.n,js:t.js,img:t.img,own:t.route==='own',edit:!!t.edit};});
-  qTakesOf(a.id).forEach(it=>{if(it.state==='done'&&it.result&&it.result.js){const t=qTake(it);if(!out[t.n])out[t.n]={n:t.n,js:t.js,img:t.img,own:t.own,edit:!!it.edit};}});
-  return Object.values(out).sort((x,y)=>y.n-x.n);
+const edFresh=D=>({lo:0,hi:D.n-1,hit:D.impact!=null?D.impact:null,parts:[{from:0,to:D.n-1,speed:1,hold:0,name:'',del:false}]});
+// The recipe the draft keeps for the editor's state, or null when the cut changes nothing (the whole video, one part at 1x, the hit where the video has it).
+function edCutOf(){
+  const r=ED.rc,D=ED.D;if(!r||!D)return null;
+  const p=r.parts[0],same=r.parts.length===1&&!p.del&&p.speed===1&&!p.hold&&r.lo===0&&r.hi===D.n-1&&(r.hit==null||r.hit===D.impact);
+  if(same)return null;
+  const k={n:D.n,lo:r.lo,hi:r.hi,parts:r.parts.map(q=>({from:q.from,to:q.to,speed:q.speed,hold:q.hold,name:q.name||'',del:!!q.del}))};
+  if(r.hit!=null&&r.hit!==D.impact)k.hit=r.hit;
+  return k;
 }
-function edEnter(sec){if(sec==='edit')edOpen(WB.a);else edStop();}   // deskedit2: the stage stays on what he chose (the whole move shows the quick trim at once); the cut plays in its own small player
+// The editor's state from the draft (the draft is the one place the cut lives). A cut made on a video of another picture count is not read: the game ignores it too.
+function edFromDraft(){
+  const D=ED.D,K=WB.draft&&WB.draft.body&&WB.draft.body.cut;if(!D)return null;
+  if(!K||K.n!==D.n||!Array.isArray(K.parts))return edFresh(D);
+  return {lo:K.lo,hi:K.hi,hit:K.hit!=null?K.hit:(D.impact!=null?D.impact:null),parts:K.parts.map(q=>({from:q.from,to:q.to,speed:q.speed,hold:q.hold,name:q.name||'',del:!!q.del}))};
+}
+const edStale=()=>{const K=WB.draft&&WB.draft.body&&WB.draft.body.cut;return !!(K&&ED.D&&K.n!==ED.D.n);};
+// Write the editor's state into the draft and replay the whole move. quiet: only keep it (a part's name changes nothing that plays).
+function edCommit(quiet){
+  if(!ED.a||!WB.a||WB.a!==ED.a||!ED.D||!ED.rc)return;
+  const k=edCutOf(),bd=Object.assign({},WB.draft.body||{}),cur=bd.cut||null;
+  if(JSON.stringify(k)===JSON.stringify(cur))return;
+  WB.undo.push(JSON.stringify(WB.draft));if(WB.undo.length>60)WB.undo.shift();WB.confirm=false;WB.msg=null;
+  if(k)bd.cut=k;else delete bd.cut;WB.draft.body=bd;
+  if(quiet){const n=wbChanges();wbStoreWrite(WB.id,n?WB.draft:null,n?WB.base:null);wbPaint();return;}
+  if(takePvOn())takePvOff();   // a take that is not in the game has no cut: the game's own video plays so the cut shows
+  wbSend();wbPaint();benchReplay();
+}
+// The draft changed somewhere else (Undo, Start over, the file was read): take the cut from it.
+function edResync(){
+  if(!ED.D||ED.drag||WB.sec!=='edit'||!ED.a||ED.a!==WB.a)return;
+  const rc=edFromDraft(),nn=r=>JSON.stringify(Object.assign({},r,{parts:r.parts.map(q=>Object.assign({},q,{name:''}))}));if(!ED.rc||nn(rc)===nn(ED.rc))return;   // a part's name alone is not a change
+  ED.rc=rc;ED.u=[];if(ED.head>=ED.D.n)ED.head=0;edPaint();
+}
+function edEnter(sec){if(sec==='edit')edOpen(WB.a);else edStop();}   // the cut plays in the whole move at once; the editor's own small player shows its pictures
 async function edOpen(a){
   if(!a||!$('edroot'))return;
-  if(ED.a!==a){edStop();Object.assign(ED,{a,n:0,D:null,img:null,rc:null,u:[],head:0,msg:'',mcls:'',mode:'edit',ph:'after'});}
-  try{await loadTakes();}catch(e){}
-  ED.srcs=edSources(a);
-  const want=ED.want&&ED.srcs.some(s=>s.n===ED.want)?ED.want:(ED.n&&ED.srcs.some(s=>s.n===ED.n)?ED.n:(ED.srcs[0]||{}).n||0);ED.want=0;
-  if(want&&(want!==ED.n||!ED.D))return edPick(want);
-  edPaint();
-}
-async function edPick(n){
-  const a=ED.a,src=ED.srcs.find(s=>s.n===n);if(!a||!src)return;
-  edStop();ED.n=n;ED.D=null;ED.img=null;ED.rc=null;ED.u=[];ED.msg='';ED.mcls='';const tok=++ED.load;edPaint();
-  try{
-    const r=await loadTakeClip(src);if(tok!==ED.load||ED.a!==a)return;
-    ED.D=r.D;ED.img=r.img;const D=r.D;ED.tick=D.n>1?Math.max(16,Math.round((D.ms[D.n-1]-D.ms[0])/(D.n-1))):66;
-    ED.rc={lo:0,hi:D.n-1,hit:D.impact!=null?D.impact:null,parts:[{from:0,to:D.n-1,speed:1,hold:0,name:'',del:false}]};ED.head=ED.rc.hit!=null?ED.rc.hit:0;
-    edPaint();edPlay(true);
-  }catch(e){if(tok!==ED.load)return;ED.msg=W('edit.loadfail',{n});ED.mcls='bad';edPaint();}
+  if(ED.a!==a){edStop();Object.assign(ED,{a,clip:'',D:null,img:null,rc:null,u:[],head:0,msg:'',mcls:'',mode:'edit',ph:'after'});}
+  const id=(WB.draft&&WB.draft.body&&WB.draft.body.clip)||a.clip||'';
+  if(!id||(!CLIPS[id]&&!CLIP_SRC[id])){ED.clip='';ED.D=null;ED.rc=null;edPaint();return;}
+  if(ED.clip!==id||!ED.D){
+    edStop();ED.clip=id;ED.D=null;ED.img=null;ED.rc=null;ED.u=[];ED.msg='';ED.mcls='';const tok=++ED.load;edPaint();
+    try{const r=await loadClip(id);if(tok!==ED.load||ED.a!==a)return;ED.D=r.D;ED.img=r.img;const D=r.D;ED.tick=D.n>1?Math.max(16,Math.round((D.ms[D.n-1]-D.ms[0])/(D.n-1))):66;
+      ED.rc=edFromDraft();ED.head=ED.rc.hit!=null?ED.rc.hit:0;edPaint();edPlay(true);}
+    catch(e){if(tok!==ED.load)return;ED.msg=W('edit.loadfail');ED.mcls='bad';edPaint();}
+    return;
+  }
+  ED.rc=edFromDraft();edPaint();
 }
 const edClone=()=>JSON.stringify(ED.rc);
 function edPush(){ED.u.push(edClone());if(ED.u.length>60)ED.u.shift();}
 function edHtml(){
-  const a=ED.a;if(!ED.srcs.length)return '<p class="hint">'+esc(W('edit.none'))+'</p>';
-  const pick='<div class="ed-pick" role="group" aria-label="'+esc(W('edit.pick'))+'">'+ED.srcs.map(s=>'<button type="button" data-ed="pick" data-n="'+s.n+'" aria-pressed="'+(s.n===ED.n?'true':'false')+'">Take '+s.n+(s.edit?' (your edit)':s.own?' (your upload)':'')+'</button>').join('')+'</div>';
-  if(!ED.D||!ED.rc)return pick+(ED.msg?'<div class="ed-msg '+ED.mcls+'" id="edmsg">'+esc(ED.msg)+'</div>':'<p class="hint" id="edload">'+esc(W('edit.loading',{n:ED.n}))+'</p>');
+  if(!ED.clip)return '<p class="hint">'+esc(W('edit.none'))+'</p>';
+  if(!ED.D||!ED.rc)return ED.msg?'<div class="ed-msg '+ED.mcls+'" id="edmsg">'+esc(ED.msg)+'</div>':'<p class="hint" id="edload">'+esc(W('edit.loading'))+'</p>';
   const D=ED.D,r=ED.rc,cw=ED.cw,seq=edSeqOf(r),W_=D.n*cw;
-  const secs=n=>Math.round(n*ED.tick/100)/10;
-  let h=pick+'<div class="ed-prev"><canvas id="edcv" width="'+Math.round(D.w*D.k)+'" height="'+Math.round(D.h*D.k)+'" aria-label="Preview of the edit"></canvas><div class="ed-info"><span class="ed-lab" id="edlab"></span><span id="edclock"></span><span class="hint" style="display:block;margin-top:4px">'+esc(W('edit.trim_hint'))+'</span></div></div>'
+  let h='<p class="hint ed-which">'+esc(W('edit.which',{clip:ED.clip}))+(edStale()?' '+esc(W('edit.stale',{n:WB.draft.body.cut.n,m:D.n})):'')+'</p>'
+   +'<div class="ed-prev"><canvas id="edcv" width="'+Math.round(D.w*D.k)+'" height="'+Math.round(D.h*D.k)+'" aria-label="Preview of the cut"></canvas><div class="ed-info"><span class="ed-lab" id="edlab"></span><span id="edclock"></span><span class="hint" style="display:block;margin-top:4px">'+esc(W('edit.trim_hint'))+'</span></div></div>'
    +'<div class="ed-btns"><button type="button" data-ed="play" id="edplay">'+esc(W(ED.on?'edit.pause':'edit.play'))+'</button><button type="button" data-ed="split">'+esc(W('edit.split'))+'</button>'
    +(D.impact!=null?'<button type="button" data-ed="hit">'+esc(W('edit.hit'))+'</button>':'')+'<button type="button" data-ed="ba" aria-pressed="'+(ED.mode==='ba'?'true':'false')+'">'+esc(W('edit.ba'))+'</button>'
    +'<button type="button" data-ed="undo"'+(ED.u.length?'':' disabled')+'>'+esc(W('edit.undo'))+'</button><button type="button" data-ed="reset">'+esc(W('edit.reset'))+'</button></div>'
@@ -3721,14 +3757,13 @@ function edHtml(){
     return '<div class="ed-row'+(sel?' sel':'')+(p.del?' del':'')+'" data-i="'+i+'"><div><input type="text" maxlength="40" data-ed="name" data-i="'+i+'" value="'+esc(p.name||'')+'" placeholder="'+esc(W('edit.part',{n:i+1}))+'" aria-label="Name of part '+(i+1)+'"></div><div><button type="button" data-ed="del" data-i="'+i+'"'+(r.parts.length<2&&!p.del?' disabled':'')+'>'+esc(W(p.del?'edit.undel':'edit.del'))+'</button></div>'
      +'<div class="sub"><span>'+esc(W('edit.pics',{a:p.from+1,b:p.to+1}))+'</span><label>'+esc(W('edit.speed'))+' <select data-ed="speed" data-i="'+i+'"'+(p.del?' disabled':'')+'>'+ED_SPEEDS.map(v=>'<option value="'+v+'"'+(v===p.speed?' selected':'')+'>'+esc(ED_SPEEDW[v])+'</option>').join('')+'</select></label>'
      +'<label>'+esc(W('edit.hold'))+' <select data-ed="hold" data-i="'+i+'"'+(p.del?' disabled':'')+'>'+ED_HOLDS.map((v,j)=>'<option value="'+v+'"'+(v===edHoldSecs(p)?' selected':'')+'>'+esc(W('edit.hold'+j))+'</option>').join('')+'</select></label></div></div>';}).join('')+'</div>';
-  const before=D.n*ED.tick/1000,now=seq.length*ED.tick/1000,sg=typeof wbStage==='function'?wbStage(ED.a):null,B=sg&&sg.budget?sg.budget:0,tl=BENCH.tl&&BENCH.tl.id===ED.a.id?BENCH.tl:null,whole=tl?Math.max(0,tl.len-before+now):now;
+  const before=D.n*ED.tick/1000,now=seq.length*ED.tick/1000,sg=typeof wbStage==='function'?wbStage(ED.a):null,B=sg&&sg.budget?sg.budget:0,tl=BENCH.tl&&BENCH.tl.id===ED.a.id?BENCH.tl:null,whole=tl?tl.len:now;
   const dlt=Math.round((now-before)*10)/10,tg=B?(Math.abs(whole-B)<0.05?W('edit.ontarget'):whole>B?W('edit.over',{s:Math.round((whole-B)*10)/10}):W('edit.under',{s:Math.round((B-whole)*10)/10})):W('edit.notarget');
   h+='<div class="ed-len" id="edlen"><div>'+esc(W('edit.before_len'))+'<b id="edbefore">'+wbFmt(Math.round(before*10)/10)+' s</b></div><div>'+esc(W('edit.now_len'))+'<b id="ednow">'+wbFmt(Math.round(now*10)/10)+' s</b>'+(dlt?(dlt>0?'+':'')+dlt+' s':'')+'</div><div>'+esc(W('edit.target'))+'<b id="edtarget">'+(B?wbFmt(B)+' s':'-')+'</b><span id="edover">'+esc(tg)+'</span></div></div>';
   const mid=r.parts.some((p,i)=>p.del&&i>0&&i<r.parts.length-1&&r.parts.slice(0,i).some(q=>!q.del)&&r.parts.slice(i+1).some(q=>!q.del));
   h+='<div id="ednotes">'+(r.parts.some(p=>!p.del&&p.speed<0.75)?'<p class="ed-note">'+esc(W('edit.limit_slow'))+'</p>':'')+(r.parts.some(p=>!p.del&&p.hold)?'<p class="ed-note">'+esc(W('edit.limit_hold'))+'</p>':'')+(mid?'<p class="ed-note">'+esc(W('edit.limit_del'))+'</p>':'')
-   +'<p class="ed-note">'+esc(W('edit.limit_cut'))+'</p><p class="ed-note">'+esc(W('edit.limit_all'))+'</p></div>';
-  const nn=nextTake(ED.a);
-  h+=(ED.msg?'<div class="ed-msg '+ED.mcls+'" id="edmsg">'+esc(ED.msg)+'</div>':'')+'<div class="ed-btns"><button type="button" class="gold" data-ed="save" id="edsave"'+(ED.busy||seq.length<4?' disabled':'')+'>'+esc(ED.busy?W('edit.saving'):W('edit.save',{n:nn}))+'</button></div>';
+   +'<p class="ed-note">'+esc(W('edit.limit_all'))+'</p></div>';
+  h+=(ED.msg?'<div class="ed-msg '+ED.mcls+'" id="edmsg">'+esc(ED.msg)+'</div>':'');
   return h;
 }
 function edPaint(){
@@ -3768,15 +3803,15 @@ function edPlay(on){
   ED.raf=requestAnimationFrame(tick);
 }
 function edStop(){cancelAnimationFrame(ED.raf);ED.on=false;}
-function edChanged(){ED.msg='';ED.mcls='';edPaint();if(ED.on)edPlay(true);}
+// A change of the cut: kept in the draft and the whole move replays (edCommit), the editor's own player starts again.
+function edChanged(){ED.msg='';ED.mcls='';edCommit();edPaint();if(ED.on)edPlay(true);}
 function edAct(t){
   const k=t.dataset.ed,r=ED.rc,i=+t.dataset.i;
-  if(k==='pick'){edPick(+t.dataset.n);return;}
   if(!r||!ED.D)return;
   if(k==='play'){edPlay(!ED.on);return;}
-  if(k==='ba'){ED.mode=ED.mode==='ba'?'edit':'ba';ED.ph='before';edChanged();edPlay(true);return;}
+  if(k==='ba'){ED.mode=ED.mode==='ba'?'edit':'ba';ED.ph='before';edPaint();edPlay(true);return;}
   if(k==='undo'){const s=ED.u.pop();if(s){ED.rc=JSON.parse(s);edChanged();}return;}
-  if(k==='reset'){edPush();ED.rc={lo:0,hi:ED.D.n-1,hit:ED.D.impact!=null?ED.D.impact:null,parts:[{from:0,to:ED.D.n-1,speed:1,hold:0,name:'',del:false}]};edChanged();return;}
+  if(k==='reset'){edPush();ED.rc=edFresh(ED.D);edChanged();return;}
   if(k==='split'){
     edStop();const p=r.parts.findIndex(x=>ED.head>=x.from&&ED.head<=x.to),q=r.parts[p];
     if(!q||ED.head<=q.from){ED.msg=W('edit.splitno');ED.mcls='bad';edPaint();return;}
@@ -3785,36 +3820,21 @@ function edAct(t){
   if(k==='hit'){
     const seq=edSeqOf(r);if(ED.D.impact==null){ED.msg=W('edit.hitnone');ED.mcls='bad';edPaint();return;}
     if(!seq.includes(ED.head)){ED.msg=W('edit.hitno');ED.mcls='bad';edPaint();return;}
-    edPush();r.hit=ED.head;ED.msg=W('edit.hitset',{n:ED.head+1});ED.mcls='good';edPaint();return;
+    edPush();r.hit=ED.head;edCommit();ED.msg=W('edit.hitset',{n:ED.head+1});ED.mcls='good';edPaint();return;
   }
   if(k==='del'){edPush();r.parts[i].del=!r.parts[i].del;edChanged();return;}
   if(k==='selpart'){ED.head=r.parts[i].from;edStop();edPaint();return;}
-  if(k==='save'){edSave();return;}
 }
 function edField(t){
   const r=ED.rc;if(!r)return;const k=t.dataset.ed,i=+t.dataset.i;
-  if(k==='name'){r.parts[i].name=t.value.slice(0,40);return;}   // the name needs no repaint and no undo step
+  if(k==='name'){r.parts[i].name=t.value.slice(0,40);return;}   // the name needs no repaint, no undo step and no replay
   if(k==='speed'){edPush();r.parts[i].speed=+t.value;edChanged();}
   if(k==='hold'){edPush();r.parts[i].hold=edHoldTicks(+t.value);edChanged();}
 }
-async function edSave(){
-  const a=ED.a,r=ED.rc;if(!a||!r||ED.busy)return;
-  const rcp=edRecipe(),seq=edSeqOf(r);if(seq.length<4)return;
-  let hitNote='';if(rcp.hit!=null&&!seq.includes(rcp.hit)){rcp.hit=null;hitNote=' The hit was on a picture you removed, so the cutter finds the hit itself.';}
-  if(!(lsGet(TOKEN)||Q.get('gh'))){ED.msg=W('edit.notoken');ED.mcls='bad';edPaint();return;}
-  ED.busy=true;edPaint();let n=0;
-  try{
-    await loadTakes();const g=G(a)||{},slug=(g.slug||slugOf(a.id)).replace(/[^A-Za-z0-9_-]/g,'-');n=nextTake(a);const id='e-'+slug+'-t'+n;
-    await qAdd([{id,kind:'video',lane:'vid',route:'own',anim:a.id,who:a.owner,take:n,replay:'',edit:rcp,note:'Your edit of take '+rcp.of,cap:0,cost:0}],'guide: add '+id);
-    qPoke();ED.msg=W('edit.saved',{n,of:rcp.of})+hitNote;ED.mcls='good';
-  }catch(e){ED.msg=(e instanceof QRefused)?W('edit.refused'):W('edit.failed');ED.mcls='bad';if(e instanceof QRefused)qRead();}
-  finally{ED.busy=false;edPaint();if(ED.on)edPlay(true);}
-}
-function edFromRow(it){ED.want=+((it.result||{}).n||it.take)||0;if(WB.a&&WB.a.id===it.anim){wbShow('edit');wbScroll();}else{WB.sec='edit';openPlayer(it.anim);}}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-ed]');if(!t||t.tagName==='SELECT'||t.tagName==='INPUT')return;edAct(t);});
-document.addEventListener('change',e=>{const t=e.target.closest&&e.target.closest('select[data-ed],input[data-ed]');if(t)edField(t);});
+document.addEventListener('change',e=>{const t=e.target.closest&&e.target.closest('select[data-ed],input[data-ed]');if(!t)return;edField(t);if(t.dataset.ed==='name')edCommit(true);});
 document.addEventListener('input',e=>{const t=e.target.closest&&e.target.closest('input[data-ed="name"]');if(t)edField(t);});
-// the strip: tap or drag to put the playhead on a picture; drag a yellow handle to trim
+// the strip: tap or drag to put the playhead on a picture; drag a yellow handle to trim (the trim is kept, and the whole move replays, when the finger lifts)
 document.addEventListener('pointerdown',e=>{
   const inn=e.target.closest&&e.target.closest('#edin');if(!inn||!ED.rc)return;const x=ev=>Math.max(0,ev.clientX-inn.getBoundingClientRect().left);
   const hd=e.target.closest('.ed-hand');
@@ -3828,7 +3848,7 @@ document.addEventListener('pointermove',e=>{
   else if(d.h==='lo'){r.lo=Math.max(0,Math.min(r.hi-1,Math.round(px/ED.cw)));edPos();}
   else if(d.h==='hi'){r.hi=Math.min(ED.D.n-1,Math.max(r.lo+1,Math.round(px/ED.cw)-1));edPos();}
 });
-const edUp=()=>{const d=ED.drag;ED.drag=null;if(d&&d.h!=='head'){ED.msg='';edPaint();}else if(d)edPaint();};
+const edUp=()=>{const d=ED.drag;ED.drag=null;if(!d)return;if(d.h!=='head'){ED.msg='';edCommit();}edPaint();};
 document.addEventListener('pointerup',edUp);document.addEventListener('pointercancel',edUp);
 
 // ---------- a note becomes a card on the board ----------
@@ -3978,7 +3998,6 @@ document.addEventListener('click',e=>{
   if(t.dataset.tk){pickTake(+t.dataset.tk);return;}
   if(t.id==='gtreload'){if(GCUR.a&&GCUR.t)showTake(GCUR.a,GCUR.t);return;}
   if(t.id==='guse'){askUse();return;}
-  if(t.id==='gedclip'){if(GCUR.t&&GCUR.t.n){ED.want=GCUR.t.n;wbShow('edit');wbScroll();}return;}
   if(t.id==='gusecan'){$('guseconf').innerHTML='';return;}
   if(t.id==='guseyes'){doUse();return;}
   if(t.id==='gtry'){tryAgain();return;}

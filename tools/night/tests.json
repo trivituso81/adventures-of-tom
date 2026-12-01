@@ -117,8 +117,8 @@
    "minutes": 3
   },
   {
-   "id": "movebench_trim_test",
-   "cmd": "python3 -I tools/movebench/trim_test.py",
+   "id": "movebench_cut_test",
+   "cmd": "python3 -I tools/movebench/cut_test.py",
    "group": "g1",
    "minutes": 2,
    "outdir": true
@@ -1426,18 +1426,6 @@
    "cmd": "python3 -I tools/b3proto_test.py",
    "group": "g6",
    "minutes": 2
-  },
-  {
-   "id": "edit_clip_test_guidegen",
-   "cmd": "python3 -I tools/guidegen/edit_clip_test.py",
-   "group": "g6",
-   "minutes": 1
-  },
-  {
-   "id": "final_test_movebench",
-   "cmd": "python3 -I tools/movebench/final_test.py",
-   "group": "g6",
-   "minutes": 1
   },
   {
    "id": "edit_test_movebench",

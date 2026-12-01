@@ -5,9 +5,20 @@
  "live": {
   "body": {
    "clip": "tom_hit",
-   "trim": {
-    "from": 16,
-    "to": 39
+   "cut": {
+    "n": 48,
+    "lo": 16,
+    "hi": 39,
+    "parts": [
+     {
+      "from": 0,
+      "to": 47,
+      "speed": 1,
+      "hold": 0,
+      "name": "",
+      "del": false
+     }
+    ]
    }
   }
  },

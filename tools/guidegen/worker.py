@@ -127,7 +127,6 @@ VID_MIN_TALL = 0.45            # looser than a start picture's 0.60: a wide (squ
 BAD_VIDEO = ('That file could not be read as a video.', 'Send an MP4, MOV or WebM, then tap Upload my own video.')
 VID_LONG = ('The video is longer than 12 seconds.', 'Cut it to the move itself, then tap Upload my own video.')
 VID_SHORT = ('The video is shorter than half a second.', 'Send the whole move, then tap Upload my own video.')
-EDIT_BG_NEAR = 100   # editclipbg1: limit for the corner colour of an edited take (uploads keep startpic.BG_NEAR, 60)
 VID_BG = ('The background is not one flat magenta.', 'Make the video on a plain magenta background (FF00FF), or send one with a see-through background, then tap Upload my own video.')
 VID_EDGE = ('In the first picture the figure touches the edge of the frame.', 'Start the video with a little empty space around the person, then tap Upload my own video.')
 VID_SMALL = ('The person is too small in the first picture.', 'Make the person fill more of the frame, then tap Upload my own video.')
@@ -513,7 +512,6 @@ class Worker:
         flipped when Tom ticked Flip it, a see-through background filled with flat magenta), its first, middle and last pictures are measured like an
         uploaded start picture, and then it runs the very same take checks as a generated video (finish_video: marks, the clip gate's measured checks,
         the preview). The take is free and says it was uploaded (route own)."""
-        if it.get('edit'): return self.run_edit_video(it)   # animux2: Edit clip, a recipe on a take already kept
         rel = it.get('replay') or ''
         if not re.match(r'^uploads/vid-[A-Za-z0-9_-]+\.(mp4|mov|webm|m4v)$', rel): return self.fail_row(it, BAD_VIDEO)
         data = read_guidegen(rel)
@@ -526,37 +524,6 @@ class Worker:
         if pair: return self.fail_row(it, pair)
         pair = measure_video(out)
         if pair: return self.fail_row(it, pair)
-        self.finish_video(it, out, 0.0, route='own')
-
-    # ---- Edit clip (animux2): a recipe over the pictures of a take that is already kept; nothing is paid, the source take is never changed ----
-    def run_edit_video(self, it):
-        """The recipe (row `edit`, tools/guidegen/edit_clip.py) is turned into the list of the source take's pictures to play (the same list the page previewed), a new video is
-        written from the source take's mp4 (the video frames each picture stands for, in that order), made playable like an upload, measured, and then it runs the same take
-        checks as any video (finish_video). The hit Tom set is passed to the cutter. The new take is free, says it is his edit, and the source take's files are not touched."""
-        import edit_clip, make_take, recipe as RC
-        ed = it['edit']; rid = re.sub(r'[^A-Za-z0-9_-]', '-', it['id'])
-        raw = read_guidegen('takes.json')
-        try: A = ((json.loads(raw.decode('utf-8')) if raw else {}).get('anims') or {}).get(it['anim']) or {}
-        except ValueError: A = {}
-        src_t = next((t for t in A.get('takes', []) if t['n'] == ed.get('of')), None)
-        if not src_t or not src_t.get('video') or not src_t.get('marks'): return self.fail_row(it, ('The take you edited is not on the server any more.', 'Open the take and edit it again.'))
-        data = read_guidegen(src_t['video'])
-        if not data: return self.fail_row(it, ('The video of the take you edited was not found on the server.', 'Open the take and edit it again.'))
-        store.set_state(it['id'], 'checking', actor='worker', cost=0)
-        src = os.path.join(self.tmp, rid + '-source.mp4'); open(src, 'wb').write(data)
-        G = RC.load(); a = G['guide']['anims'][it['anim']]
-        entry = RC.entry_for(dict(a, prompt=a['prompt']), G, existing=make_take.EXISTING.get(a.get('entry') or ''), root=G.get('root') or make_take.ROOT)
-        try:
-            args, _w, kept = RC.bake_args(entry, src, src_t['marks'])
-            rc = edit_clip.check(ed, n=len(kept)); seq, hit_at = edit_clip.edit_seq(rc)
-            step = int(args[args.index('--step') + 1]); fps = RC.probe_fps(src)
-            out = os.path.join(self.tmp, rid + '-edit.mp4')
-            edit_clip.render(src, kept, step, seq, out, fps=fps)
-        except (edit_clip.BadRecipe, ValueError) as x: return self.fail_row(it, (str(x)[:200], 'Open the take and edit it again.'))
-        except Exception as x: return self.fail_row(it, ('The edit could not be cut into a video (%s).' % str(x)[:120], 'Tap Try again.'))
-        pair = measure_video(out, EDIT_BG_NEAR)   # editclipbg1: the take being edited was already accepted; Wan's magenta drifts to about 65 off FF00FF mid-clip, so an edit gets a wider limit than an upload
-        if pair: return self.fail_row(it, pair)
-        it = dict(it, note=edit_clip.words(rc), hit_s=(None if hit_at is None else round(hit_at * step / fps, 3)))
         self.finish_video(it, out, 0.0, route='own')
 
     # ---- a monster video (guideflow8, D17): the same row, states and checks as a family video; only the call that makes the video differs ----
@@ -625,7 +592,7 @@ class Worker:
         rid = re.sub(r'[^A-Za-z0-9_-]', '-', it['id'])
         rd = os.path.join(self.tmp, 'res-' + rid); sd = os.path.join(self.tmp, 'take-' + rid); os.makedirs(rd, exist_ok=True); os.makedirs(sd, exist_ok=True)
         row = {'anim': it['anim'], 'take': int(it.get('take') or 0), 'video': os.path.abspath(path), 'prompt': it.get('prompt') or '', 'promptRev': it.get('promptRev', 0), 'route': route or it.get('route') or 'wan',
-               'cost': round(spent, 4), 'at': it.get('at'), 'note': it.get('note') or '', 'free': bool(it.get('replay') or it.get('edit')), 'hit_s': it.get('hit_s'), 'edit': it.get('edit')}   # a replay (a stored video) is a free test: the clip gate's measured checks run, its xAI look check does not
+               'cost': round(spent, 4), 'at': it.get('at'), 'note': it.get('note') or '', 'free': bool(it.get('replay'))}   # a replay (a stored video) is a free test: the clip gate's measured checks run, its xAI look check does not
         rf = os.path.join(rd, 'guide-results.json'); json.dump({'results': [row]}, open(rf, 'w'))
         args = ['--results', rf, '--state', sd, '--quiet'] + (['--no-gate'] if self.no_gate else [])
         make_take.main(args)

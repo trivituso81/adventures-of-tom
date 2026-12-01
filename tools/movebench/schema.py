@@ -204,7 +204,7 @@ def check_section_set(S,path,C,E,W):
         if not isinstance(b,dict): E.append(p+': must be an object')
         else:
             for k in b:
-                if k not in ('clip','until','motion','trim','marks','pair','hand','sound','frame','expand'): E.append('%s: unknown field %s'%(p,k))
+                if k not in ('clip','until','motion','cut','marks','pair','hand','sound','frame','expand'): E.append('%s: unknown field %s'%(p,k))
             c=b.get('clip')
             if c is not None:
                 if not isinstance(c,str): E.append(p+'.clip: a clip id or null')
@@ -216,9 +216,15 @@ def check_section_set(S,path,C,E,W):
             if 'motion' in b and b['motion'] not in MOTIONS: E.append('%s.motion: %r is not one of %s'%(p,b['motion'],MOTIONS))
             if 'frame' in b and b['frame'] not in ('tall','wide'): E.append(p+'.frame: tall or wide (wide is a square video frame with room for a reaching arm)')
             if 'expand' in b and b['expand'] is not False: E.append(p+'.expand: false or absent (false sends the prompt to the video model word for word, with its prompt expansion off)')
-            if b.get('trim') is not None:
-                t=b['trim']
-                if not(isinstance(t,dict) and isint(t.get('from')) and isint(t.get('to')) and 0<=t['from']<t['to']): E.append(p+'.trim: {from, to} pictures, from below to')
+            if b.get('cut') is not None:   # cutdraft1: the Cut tab's recipe (engine/b3-spec.js msCutOf, engine/b3-clips.js b3cCut)
+                k=b['cut']
+                if not(isinstance(k,dict) and isint(k.get('n')) and isint(k.get('lo')) and isint(k.get('hi')) and 0<=k['lo']<=k['hi']<k['n'] and (k.get('hit') is None or isint(k['hit'])) and isinstance(k.get('parts'),list) and k['parts']): E.append(p+'.cut: {n, lo, hi, hit, parts} (the pictures of the video kept and the parts of it)')
+                else:
+                    nxt=0; okc=True
+                    for q in k['parts']:
+                        if not(isinstance(q,dict) and isint(q.get('from')) and isint(q.get('to')) and q['from']==nxt and q['from']<=q['to']<k['n'] and isnum(q.get('speed')) and .25<=q['speed']<=4 and isint(q.get('hold')) and 0<=q['hold']<=60): okc=False; break
+                        nxt=q['to']+1
+                    if not okc or nxt!=k['n']: E.append(p+'.cut.parts: parts that follow one another over every picture 0..n-1, each with a speed (0.25 to 4) and a hold (0 to 60 pictures)')
             m=b.get('marks',{})
             if not isinstance(m,dict) or len(m)>12: E.append(p+'.marks: up to 12')
             else:

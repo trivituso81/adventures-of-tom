@@ -5,9 +5,20 @@
  "live": {
   "body": {
    "clip": "rose_ko",
-   "trim": {
-    "from": 11,
-    "to": 74
+   "cut": {
+    "n": 75,
+    "lo": 11,
+    "hi": 74,
+    "parts": [
+     {
+      "from": 0,
+      "to": 74,
+      "speed": 1,
+      "hold": 0,
+      "name": "",
+      "del": false
+     }
+    ]
    }
   }
  },

@@ -8,7 +8,7 @@ and tools/art-library/wanbake.py (the board's bulk videos).
 
   set_clip(root, anim_id, clip_key, slug=None, why='')   the animation plays this clip from now on. A staged move (its spec has a `stage`) also gets `until`, the video it
                                                          plays while its stage is not ready (the old kit row's clip); any other animation drops `until` (it plays the clip).
-  set_trim(root, anim_id, first, last, slug=None)        the first and last picture that play (or None to play the whole clip)
+  set_cut(root, anim_id, cut=None, slug=None)            the cut of the video, the Cut tab's recipe (or None to play the whole clip)
 
 Both return a list of plain notes. Nothing here makes a video or spends money."""
 import json, os, re, subprocess, sys, time
@@ -55,17 +55,19 @@ def edit_body(root, anim_id, fn, what, slug=None):
 def set_clip(root, anim_id, clip_key, slug=None, why='from the Battle Guide'):
     def fn(body, live):
         body['clip'] = clip_key
+        body.pop('cut', None)                               # cutdraft1: a cut is made on the pictures of one video; a new video plays whole until it is cut
         if live.get('stage'): body['until'] = clip_key      # the stage plays the clip when it is ready; until then the move plays it alone, as the kit row did
         else: body.pop('until', None)
     rel = edit_body(root, anim_id, fn, '%s: video %s %s' % (anim_id, clip_key, why), slug)
     return ['%s plays clip %s (%s)' % (anim_id, clip_key, rel)]
 
 
-def set_trim(root, anim_id, first, last, slug=None):
+def set_cut(root, anim_id, cut=None, slug=None):
+    """cutdraft1: the cut of the video (the Cut tab's recipe {n, lo, hi, hit, parts}); None plays the whole video."""
     def fn(body, live):
-        if first is None or last is None: body.pop('trim', None)
-        else: body['trim'] = {'from': int(first), 'to': int(last)}
-    what = '%s: trim %s' % (anim_id, 'off' if first is None or last is None else 'pictures %d to %d' % (int(first), int(last)))
+        if cut is None: body.pop('cut', None)
+        else: body['cut'] = cut
+    what = '%s: cut %s' % (anim_id, 'off' if cut is None else 'pictures %d to %d of %d' % (cut['lo'], cut['hi'], cut['n']))
     rel = edit_body(root, anim_id, fn, what, slug)
     return ['%s %s (%s)' % (anim_id, what.split(': ', 1)[1], rel)]
 
@@ -84,10 +86,9 @@ def set_start(root, anim_id, picture='standard', held=None, worn=None, entry=Non
 
 if __name__ == '__main__':
     import argparse
-    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0]); ap.add_argument('anim'); ap.add_argument('--clip'); ap.add_argument('--trim', nargs=2, type=int); ap.add_argument('--root', default=ROOT0)
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0]); ap.add_argument('anim'); ap.add_argument('--clip'); ap.add_argument('--root', default=ROOT0)
     a = ap.parse_args()
     if a.clip: print('\n'.join(set_clip(a.root, a.anim, a.clip)))
-    if a.trim: print('\n'.join(set_trim(a.root, a.anim, *a.trim)))
 
 
 def set_frame(root, anim_id, frame, slug=None):

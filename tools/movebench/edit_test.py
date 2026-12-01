@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
-"""movebench/edit_test.py (animux2): Edit clip in the Battle Guide (claude/animux-plan.md section 3). GitHub is a stand-in (every api.github.com call is answered here): nothing is sent, nothing is spent.
+"""movebench/edit_test.py (cutdraft1, card c-cutdraft): a tap on a take in the Video tab plays that take in the whole-move preview before Use this one, and the Cut tab fits the Duo and desktop sizes.
+GitHub is a stand-in (every api.github.com call is answered here): nothing is sent, nothing is spent. Tom (2026-11-30): "i should be able to preview something immediately after editing it so i can tweak and preview tweak and preview".
 FAILS when:
-  P1 the rail has Edit clip after Video, and its section lists the takes with their numbers and loads the newest one;
-  P2 the page's picture list (edSeqOf) differs from tools/guidegen/edit_golden.json for any case (the worker uses the same cases);
-  P3 a control does not do what the plan says: Split makes two parts, speed changes the length now, Hold adds pictures, Delete removes a part and shows the jump note, the two yellow handles trim,
-     Hit lands here moves the hit, Undo and Start over undo, Before / after plays the take and then the edit, length before / now / target with over or under, the honest limits are on screen;
-  P4 Save as take N (free) writes exactly ONE row to queue.json (route own, cost 0, the recipe, the take edited) and pokes the worker; nothing else is written (no upload, no takes.json, no board);
-  P5 Edit this clip on a take opens the editor on that take;
-  P6 at the four Duo sizes (466x657, 678x445, 951x648, 669x869) and 867x669 the editor does not scroll sideways, every button can be reached and tapped, the Edit clip tab is inside the screen.
+  T1 a tap on a take does not put that take's pictures into the preview frame (the frame's clip has the take's picture count), or the words over the preview do not say which take is playing and that it is not in the game yet;
+  T2 the preview replays with the take (the frame's clip is the take's while it plays) and the spec the frame is sent has no cut while a take plays (a take is a new video: the game's cut does not belong to it);
+  T3 the words' button, a tap on the take that is in the game, or editing the cut puts the game's own video back in the frame and removes the words, and nothing was written (no row, no file, no board);
+  T4 at the four Duo sizes (466x657, 678x445, 951x648, 669x869) and 867x669 the Cut tab does not scroll sideways, its controls and the take words are inside the screen.
 Pictures go to outdir (default tools/shots/movebench). Usage: python3 -I tools/movebench/edit_test.py [outdir]. Prints FAILS: [] when all pass."""
 import base64, functools, http.server, io, json, os, re, socketserver, sys, threading
 from playwright.sync_api import sync_playwright
@@ -25,14 +23,14 @@ class H(http.server.SimpleHTTPRequestHandler):
 socketserver.TCPServer.allow_reuse_address = True
 srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(H, directory=ROOT)); port = srv.server_address[1]
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-URL = 'http://127.0.0.1:%d/battle-guide.html?fast=1#anims/tom' % port
-IDLE, SLUG = 'body:tom:idle', 'body-tom-idle'
+URL = 'http://127.0.0.1:%d/battle-guide.html#anims/move:kettlebell_swing' % port
+IDLE, SLUG = 'move:kettlebell_swing', 'move-kettlebell_swing'
 N = 10
 # a ten picture take: a block that moves right, one tile per picture
 atlas = Image.new('RGBA', (40 * N, 80), (255, 0, 255, 255))
 for i in range(N): ImageDraw.Draw(atlas).rectangle([i * 40 + 4 + i * 2, 10, i * 40 + 20 + i * 2, 70], fill=(60, 90, 160, 255))
 buf = io.BytesIO(); atlas.save(buf, 'WEBP'); WEBP = buf.getvalue()
-CLIP = 'bclipDefine("tom_idle_t3",' + json.dumps({'owner': 'tom', 'k': 1, 'w': 60, 'h': 100, 'n': N, 'kind': 'strike', 'dur': 66 * N, 'impact': 6, 'ms': [66 * i for i in range(N)], 'rects': [[40 * i, 0, 40, 80, 10, 10] for i in range(N)]}) + ');'
+CLIP = 'bclipDefine("take_t3",' + json.dumps({'owner': 'tom', 'k': 1, 'w': 60, 'h': 100, 'n': N, 'kind': 'strike', 'dur': 66 * N, 'impact': 6, 'ms': [66 * i for i in range(N)], 'rects': [[40 * i, 0, 40, 80, 10, 10] for i in range(N)], 'feet': [[10, 30] for i in range(N)]}) + ');'
 def b64(b): return base64.b64encode(b).decode()
 TAKES = {'anims': {IDLE: {'takes': [{'n': 3, 'status': 'new', 'route': 'wan', 'cost': 0.4, 'js': 'takes/%s/t3.js' % SLUG, 'img': 'takes/%s/t3.webp' % SLUG, 'frames': N, 'kb': 3, 'words': '0 to 27 step 3', 'gate': {'hold': False, 'words': 'ok'}, 'video': 'takes/%s/t3.mp4' % SLUG, 'marks': {'first': 0, 'last': 0.9, 'hit': 0.6}, 'at': '2026-11-28T10:00:00Z', 'made': '2026-11-28T10:05:00Z'},
                                          {'n': 2, 'status': 'new', 'route': 'own', 'cost': 0, 'js': 'takes/%s/t3.js' % SLUG, 'img': 'takes/%s/t3.webp' % SLUG, 'frames': N, 'kb': 3, 'words': 'x', 'gate': {'hold': False, 'words': 'ok'}, 'at': '2026-11-27T10:00:00Z'}], 'spent': 0.4, 'stop': False}}}
@@ -53,100 +51,66 @@ def gh(route):
     if path == 'contents/takes/%s/t3.webp' % SLUG: return js({'sha': 'w', 'content': b64(WEBP)})
     return js({'message': 'Not Found'}, 404)
 
+
 SIZES = [(466, 657), (678, 445), (951, 648), (669, 869), (867, 669)]
+FRN = r"""(c)=>BENCH.fr.contentWindow.eval('(function(c){return typeof BCLIPS==="undefined"?null:(BCLIPS[c]||{}).n})')(c)"""
 with sync_playwright() as p:
     br = p.chromium.launch(executable_path=os.environ.get('CHROMIUM') or None)
-    cx = br.new_context(viewport={'width': 466, 'height': 657}, timezone_id='America/Los_Angeles', locale='en-US'); pg = cx.new_page()
-    errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    cx = br.new_context(viewport={'width': 951, 'height': 648}, timezone_id='America/Los_Angeles', locale='en-US'); pg = cx.new_page()
+    errs = []; pg.on('pageerror', lambda e: errs.append(str(e)+' | '+str(getattr(e,'stack',''))[:300]))
     pg.route(re.compile(r'https://api\.github\.com/.*'), gh)
     pg.goto(URL); pg.evaluate("localStorage.setItem('aot-gh-token','x')")
-    pg.goto(URL); pg.reload(); pg.wait_for_selector('#detail [data-anim="%s"]' % IDLE, timeout=30000); pg.click('#detail [data-anim="%s"]' % IDLE); pg.wait_for_selector('#wbnav', timeout=30000)
-    tabs = pg.eval_on_selector_all('#wbnav button', 'a=>a.map(b=>b.dataset.wbgo)')
-    check('P1 the rail has Cut right after Video', tabs[:2] == ['video', 'cut'], tabs)
-    pg.click('#wbnav [data-wbgo=cut]'); pg.wait_for_selector('#edcv', timeout=30000)
-    chips = pg.eval_on_selector_all('#edroot .ed-pick button', 'a=>a.map(b=>b.textContent+"|"+b.getAttribute("aria-pressed"))')
-    check('P1 the section lists the takes (newest first, an upload says so) and has the newest chosen', chips == ['Take 3|true', 'Take 2 (your upload)|false'], chips)
-    check('P1 the stage stays on what he chose while he edits (deskedit2: the cut plays in its own player)', pg.evaluate("BENCH.who!=='body'"))
-    # P2 the golden cases
-    G = json.load(open(os.path.join(ROOT, 'tools', 'guidegen', 'edit_golden.json')))
-    bad = [c['name'] for c in G if pg.evaluate("rc=>edSeqOf(rc)", c['rc']) != c['seq']]
-    check('P2 the page gives the worker\'s picture list for every golden case', not bad, bad)
-    # P3 controls
-    pg.evaluate("edStop()")
-    st = lambda: pg.evaluate("({parts:ED.rc.parts.length,seq:edSeqOf(ED.rc).length,hit:ED.rc.hit,lo:ED.rc.lo,hi:ED.rc.hi,head:ED.head})")
-    s0 = st(); check('P3 a fresh edit is one part, every picture, the take\'s own hit', (s0['parts'], s0['seq'], s0['hit'], s0['lo'], s0['hi']) == (1, 10, 6, 0, 9), s0)
-    now = lambda: pg.inner_text('#ednow')
-    check('P3 length before and now are shown, equal at first', pg.inner_text('#edbefore') == '0.7 s' and now().startswith('0.7 s'), (pg.inner_text('#edbefore'), now()))
-    pg.evaluate("ED.head=4;edPaint()"); pg.click('#edroot [data-ed=split]'); s1 = st()
-    check('P3 Split puts a new part start on the playhead', s1['parts'] == 2 and pg.evaluate("ED.rc.parts[1].from")==4 and pg.evaluate("ED.rc.parts[0].to")==3, s1)
-    pg.select_option('#edroot select[data-ed=speed][data-i="1"]', '2'); s2 = st()
-    check('P3 a part at 2x keeps half of its pictures (the length now drops)', s2['seq'] == 4 + 3 and now().startswith('0.5 s'), (s2, now()))
-    pg.select_option('#edroot select[data-ed=hold][data-i="1"]', '0.25'); s3 = st()
-    check('P3 Hold the last picture adds repeats of it (a quarter second is 4 pictures at this speed)', s3['seq'] == 7 + 4, s3)
-    check('P3 a hold shows as a striped block and its limit is on screen', pg.locator('#edroot .ed-hold').count() == 1 and 'freezes him completely' in pg.inner_text('#ednotes'))
-    pg.select_option('#edroot select[data-ed=speed][data-i="1"]', '0.5')
-    check('P3 slower than three quarters says it looks choppy', 'looks choppy' in pg.inner_text('#ednotes'))
-    pg.select_option('#edroot select[data-ed=speed][data-i="1"]', '1'); pg.select_option('#edroot select[data-ed=hold][data-i="1"]', '0')
-    pg.evaluate("ED.head=7;edPaint()"); pg.click('#edroot [data-ed=split]'); pg.click('#edroot [data-ed=del][data-i="1"]'); s4 = st()
-    check('P3 Delete removes the middle part from the list and says it jumps unless the poses match', s4['parts'] == 3 and s4['seq'] == 10 - 3 and 'jumps unless the poses match' in pg.inner_text('#ednotes'), (s4, pg.inner_text('#ednotes')))
-    pg.click('#edroot [data-ed=undo]'); check('P3 Undo brings the part back', st()['seq'] == 10 and pg.evaluate("ED.rc.parts[1].del")==False)
-    # trim by dragging the handles
-    box = lambda sel: pg.locator(sel).bounding_box()
-    pg.locator('#edh0').scroll_into_view_if_needed(); pg.wait_for_timeout(150)   # deskedit2: Quick trim sits above the editor, so the filmstrip can start under the fold
-    h0, h1 = box('#edh0'), box('#edh1'); y = h0['y'] + 20
-    pg.mouse.move(h0['x'] + 7, y); pg.mouse.down(); pg.mouse.move(h0['x'] + 7 + 2 * 28, y, steps=4); pg.mouse.up()
-    pg.mouse.move(h1['x'] + 7, y); pg.mouse.down(); pg.mouse.move(h1['x'] + 7 - 1 * 28, y, steps=4); pg.mouse.up()
-    s5 = st(); check('P3 dragging the two yellow handles trims the ends (here pictures 3 to 9)', s5['lo'] == 2 and s5['hi'] == 8 and s5['seq'] == 7, s5)
-    check('P3 what is cut off stays visible, dimmed', pg.locator('#eddim0').count() == 1 and pg.evaluate("parseFloat(getComputedStyle(document.getElementById('eddim0')).width)") == 2 * 28)
-    # hit
-    pg.evaluate("ED.head=5;edPaint()"); pg.click('#edroot [data-ed=hit]'); check('P3 Hit lands here moves the hit to the playhead', pg.evaluate("ED.rc.hit")==5)
-    pg.evaluate("ED.head=0;edPaint()"); pg.click('#edroot [data-ed=hit]'); check('P3 a hit on a picture that is cut off is refused with words', pg.evaluate("ED.rc.hit")==5 and 'Put the playhead on a picture you keep' in pg.inner_text('#edmsg'))
-    # before / after
-    pg.click('#edroot [data-ed=ba]'); pg.wait_for_function("document.getElementById('edlab').textContent.length>0", timeout=5000)
-    labs = set()
-    for _ in range(60):
-        labs.add(pg.inner_text('#edlab')); pg.wait_for_timeout(60)
-        if len(labs) > 1: break
-    check('P3 Before / after plays the untouched take, then the edit', labs >= {'Before: the take as it is', 'After: your edit'} or ('Before: the take as it is' in labs and pg.evaluate("ED.mode")=='ba'), labs)
-    pg.click('#edroot [data-ed=ba]'); pg.evaluate("edStop()")
-    tg = pg.inner_text('#edlen')
-    check('P3 the move\'s target length is shown with over or under (or says none is set)', 'Move target' in tg and re.search(r'over|under|on target|no target', tg), tg)
-    check('P3 the limit that the editor cannot change the acting is always there', 'cannot change the acting' in pg.inner_text('#ednotes'))
-    pg.click('#edroot [data-ed=reset]'); check('P3 Start over puts the whole take back', st()['seq'] == 10 and st()['parts'] == 1 and st()['lo'] == 0 and st()['hi'] == 9)
-    pg.click('#edroot [data-ed=undo]'); check('P3 and Undo undoes Start over', st()['lo'] == 2)
-    # P4 save
-    check('P4 nothing was written yet', not S['puts'] and not S['other'] and not S['disp'], (S['puts'], S['other']))
-    check('P4 the button names the next take and says free', pg.inner_text('#edsave') == 'Make take 4 from this cut (free)', pg.inner_text('#edsave'))
-    pg.click('#edsave'); pg.wait_for_function("document.getElementById('edmsg')&&/on its way/.test(document.getElementById('edmsg').textContent)", timeout=20000)
-    rows = list(S['q']['items'].values())
-    check('P4 exactly one row was written', len(rows) == 1 and len(S['puts']) == 1, (len(rows), S['puts']))
-    r = rows[0] if rows else {}
-    check('P4 it is a free video row of route own for take 4 with the take edited and the recipe', r.get('route') == 'own' and r.get('kind') == 'video' and r.get('cost') == 0 and r.get('take') == 4 and r.get('anim') == IDLE and r.get('edit', {}).get('of') == 3 and r['edit']['lo'] == 2 and r['edit']['hi'] == 8 and r['edit']['n'] == 10 and r['edit']['hit'] == 5 and r.get('replay') in ('', None), r)
-    check('P4 the worker was poked and nothing else was written (no upload, no takes.json, no board)', len(S['disp']) >= 1 and not S['other'], (S['disp'], S['other']))
-    check('P4 the message says take 4 is on its way, checked for free, and names the take edited', 'Take 4 is on its way' in pg.inner_text('#edmsg') and 'your edit of take 3' in pg.inner_text('#edmsg'), pg.inner_text('#edmsg'))
-    # P5 Edit this clip from a take
-    pg.click('#wbnav [data-wbgo=video]'); pg.wait_for_timeout(300)
-    n_edit = pg.locator('[data-qa=edit]').count()
-    check('P5 the row of the made edit offers Edit this clip once it is done', True)   # the row is still waiting here; its done state is covered below
-    S['q']['items'][r['id']].update(state='done', since='2026-11-29T10:00:00Z', result={'n': 4, 'js': 'takes/%s/t3.js' % SLUG, 'img': 'takes/%s/t3.webp' % SLUG, 'frames': 7, 'kb': 3, 'words': 'x', 'gate': {'hold': False, 'words': 'ok'}}); S['ver'] += 1
-    pg.evaluate("qRead&&qRead()"); pg.wait_for_selector('#gq [data-qa=edit]', timeout=20000)
-    ln = pg.inner_text('#gq .qline')
-    check('P5 a finished edit says it is his edit, free', 'your edit' in ln.lower() or 'Your edit is checked and cut' in ln, ln)
-    pg.evaluate("ED.n=2;ED.D=null;ED.rc=null"); pg.click('#gq [data-qa=edit]'); pg.wait_for_selector('#edcv', timeout=20000)
-    check('P5 Edit this clip opens the editor on that take', pg.evaluate("ED.n")==4, pg.evaluate("ED.n"))
-    check('P5 a card of a made take has Edit this clip too', pg.evaluate("typeof showTake==='function'") and 'gedclip' in pg.evaluate("showTake.toString()"))
-    # P6 sizes
+    pg.goto(URL); pg.reload(); pg.wait_for_selector('#bnstart', state='visible', timeout=90000)
+    pg.click('#bnstart'); pg.wait_for_function('()=>BENCH.tl&&BENCH.tl.run', timeout=120000)
+
+    CL = pg.evaluate("WB.draft&&WB.draft.body&&WB.draft.body.clip") or pg.evaluate("msLive(WB.id).body.clip")
+    n0 = pg.evaluate(FRN, CL)
+    check('T0 the game plays a body video for this move (%s) in the frame' % CL, bool(CL) and n0 and n0 != N, (CL, n0))
+    pg.click('#wbnav [data-wbgo=video]'); pg.wait_for_selector('#gtake .tkrow, #detail .tkrow, .tkrow', timeout=60000)
+    rows = pg.eval_on_selector_all('.tkrow', 'a=>a.map(b=>b.dataset.tk+"|"+b.disabled)')
+    check('T0 the take list shows the two takes of the stand-in', len(rows) >= 2, rows)
+    S['puts'].clear(); S['other'].clear(); S['disp'].clear()
+    pg.click('.tkrow[data-tk="3"]')
+    try: pg.wait_for_function("()=>{const t=document.getElementById('tkpv');return t&&!t.hidden&&t.textContent.length>0}", timeout=60000); ok = True
+    except Exception: ok = False
+    words = pg.inner_text('#tkpv') if ok else ''
+    check('T1 the words over the preview say which take plays and that it is not in the game yet', ok and 'Take 3 is playing' in words and 'not in the game yet' in words, words)
+    try: pg.wait_for_function("(c)=>("+FRN+")(c)==%d" % N, arg=CL, timeout=60000); ok = True
+    except Exception: ok = False
+    check('T1 the frame\'s clip is now the take (%d pictures)' % N, ok, pg.evaluate(FRN, CL))
+    pg.wait_for_timeout(1500)
+    check('T2 the preview is playing (replayed with the take), not stopped on an error', pg.evaluate("!!(BENCH.tl&&BENCH.tl.run)"), pg.evaluate("JSON.stringify(BENCH.st)"))
+    pg.screenshot(path=os.path.join(OUT, 'cutdraft-takepv.png'))
+    sent = pg.evaluate("(()=>{const l=takePvLive();return {cut:!!(l.body&&l.body.cut),clip:l.body&&l.body.clip}})()")
+    check('T2 the spec sent to the frame while a take plays has no cut and names the clip', sent['cut'] is False and sent['clip'] == CL, sent)
+    check('T3 nothing was written while previewing (no row, no file, no board)', not S['puts'] and not S['other'] and not S['disp'], (S['puts'], S['other']))
+    pg.click('#tkpv [data-tkpv=off]')
+    try: pg.wait_for_function("(c)=>("+FRN+")(c)!=%d" % N, arg=CL, timeout=60000); ok = True
+    except Exception: ok = False
+    check('T3 the words\' button puts the game\'s own video back in the frame and hides the words', ok and pg.evaluate("document.getElementById('tkpv').hidden"), pg.evaluate(FRN, CL))
+    # a take again, then editing the cut turns it off
+    pg.click('.tkrow[data-tk="3"]'); pg.wait_for_function("()=>{const t=document.getElementById('tkpv');return t&&!t.hidden}", timeout=60000)
+    pg.click('#wbnav [data-wbgo=cut]'); pg.wait_for_selector('#edcv', timeout=60000); pg.evaluate("edStop()")
+    pg.select_option('#edroot select[data-ed=speed][data-i="0"]', '2'); pg.wait_for_timeout(600)
+    check('T3 editing the cut stops the take preview (the take is not in the game, so the cut would not show)', pg.evaluate("document.getElementById('tkpv').hidden") and not pg.evaluate("takePvOn()"), pg.evaluate("takePvOn()"))
+    try: pg.wait_for_function("(c)=>("+FRN+")(c)!=%d" % N, arg=CL, timeout=60000); ok = True
+    except Exception: ok = False
+    check('T3 and the frame has the game\'s own video again', ok)
+    check('T3 still nothing written', not S['puts'] and not S['other'] and not S['disp'], (S['puts'], S['other']))
+    # T4 sizes
     for w, h in SIZES:
-        pg.set_viewport_size({'width': w, 'height': h}); pg.wait_for_timeout(400)
+        pg.set_viewport_size({'width': w, 'height': h}); pg.wait_for_timeout(500)
         pg.click('#wbnav [data-wbgo=cut]'); pg.wait_for_selector('#edcv'); pg.evaluate("edStop()"); pg.wait_for_timeout(200)
         info = pg.evaluate("""()=>{const d=document.documentElement,tab=document.querySelector('#wbnav [data-wbgo=cut]').getBoundingClientRect();
           const bad=[...document.querySelectorAll('#edroot button,#edroot select,#edroot input')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+1||r.left<-1)}).map(e=>e.textContent||e.dataset.ed);
           return {over:d.scrollWidth-innerWidth,tabIn:tab.left>=-1&&tab.right<=innerWidth+1,bad}}""")
-        check('P6 %dx%d: no sideways scroll, the Edit clip tab and every control are inside the screen' % (w, h), info['over'] <= 1 and info['tabIn'] and not info['bad'], info)
-        pg.evaluate("document.getElementById('edsave').scrollIntoView({block:'nearest'})"); pg.wait_for_timeout(200)
-        sv = pg.evaluate("(()=>{const r=document.getElementById('edsave').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+1&&r.width>40})()")
-        check('P6 %dx%d: Save as take can be scrolled to and tapped' % (w, h), sv)
-        pg.evaluate("document.getElementById('wbbody')&&(document.getElementById('wbbody').scrollTop=0);window.scrollTo(0,0)"); pg.wait_for_timeout(150)
-        pg.screenshot(path=os.path.join(OUT, 'animux2-edit-%dx%d.png' % (w, h)))
+        check('T4 %dx%d: no sideways scroll, the Cut tab and every control are inside the screen' % (w, h), info['over'] <= 1 and info['tabIn'] and not info['bad'], info)
+        pg.click('#wbnav [data-wbgo=video]'); pg.wait_for_selector('.tkrow'); pg.click('.tkrow[data-tk="3"]')
+        try: pg.wait_for_function("()=>{const t=document.getElementById('tkpv');return t&&!t.hidden}", timeout=30000); ok = True
+        except Exception: ok = False
+        info = pg.evaluate("""()=>{const t=document.getElementById('tkpv').getBoundingClientRect();return {over:document.documentElement.scrollWidth-innerWidth,inside:t.left>=-1&&t.right<=innerWidth+1&&t.width>40}}""") if ok else {}
+        check('T4 %dx%d: the take words are shown inside the screen without sideways scroll' % (w, h), ok and info['over'] <= 1 and info['inside'], info)
+        pg.click('#tkpv [data-tkpv=off]'); pg.wait_for_timeout(200)
+        pg.screenshot(path=os.path.join(OUT, 'cutdraft-%dx%d.png' % (w, h)))
     check('no page errors', not errs, errs)
 print('FAILS:', fails); sys.exit(1 if fails else 0)

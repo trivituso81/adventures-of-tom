@@ -5,9 +5,20 @@
  "live": {
   "body": {
    "clip": "tom_guard",
-   "trim": {
-    "from": 7,
-    "to": 64
+   "cut": {
+    "n": 65,
+    "lo": 7,
+    "hi": 64,
+    "parts": [
+     {
+      "from": 0,
+      "to": 64,
+      "speed": 1,
+      "hold": 0,
+      "name": "",
+      "del": false
+     }
+    ]
    }
   }
  },

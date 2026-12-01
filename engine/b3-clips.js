@@ -15,27 +15,55 @@ const B3C_KEEP=4500;   // ms a clip stays wanted after it was last asked for
 function b3cOver(owner) { const O=B3C.over; return O&&typeof B3!=='undefined'&&B3.active&&B3.F===O.F?O.map[owner]||null:null; }
 // The clip id for an owner (a family member's or a monster's id) in a state, or null.
 function b3cOf(owner,state) { const V=b3cOver(owner),id=(V&&V[state])||msStateClip(owner,state); return id&&BCLIPS[id]?id:null; }
-// movebench12: a spec may trim a clip ({from,to}: the first and last picture that play). The trimmed clip is a view that shares the pictures (cached on the clip), so every user of a clip (a move, a state, a wind-up) draws the same
-// pictures and the same length. A trim that keeps every picture, or one that names pictures the clip does not have, answers the clip itself.
-function b3cTrimmed(C,T) {
-  if(!C||!T||typeof T.from!=='number'||typeof T.to!=='number') return C;
-  const f=Math.max(0,Math.min(C.n-1,T.from)),t=Math.max(f,Math.min(C.n-1,T.to));
-  if(f===0&&t===C.n-1) return C;
-  const key=f+'-'+t,cache=C._tr||(C._tr={}); if(cache[key]) return cache[key];
-  const m0=C.ms[f],end=t+1<C.n?C.ms[t+1]:C.dur,sh=v=>v==null?v:Math.max(0,Math.min(t-f,v-f));
-  const V=Object.assign({},C,{n:t-f+1,ms:C.ms.slice(f,t+1).map(x=>x-m0),frames:C.frames.slice(f,t+1),dur:end-m0,impact:C.impact==null?null:Math.max(0,Math.min(t-f,C.impact-f)),trimmed:{from:f,to:t},_tr:null});
-  if(C.rise!=null) V.rise=sh(C.rise); if(C.lower!=null) V.lower=sh(C.lower);
+// cutdraft1 (Tom 2026-11-30: "i should be able to preview something immediately after editing it"): a spec may cut a clip (`body.cut`, the recipe the Cut tab of the Battle Guide builds):
+//   {n, lo, hi, hit, parts:[{from,to,speed,hold,name,del}]}  n is how many pictures the clip had when the cut was made, lo and hi the first and last picture kept, parts cover 0..n-1 one after
+//   the other (speed 0.5 to 3 plays the part's pictures slower or faster, hold repeats the part's last picture that many times, del drops the part), hit the picture the hit lands on (absent: the clip's own).
+// The cut clip is a view that shares the pictures (cached on the clip), so every user of a clip (a move, a state, a wind-up) draws the same pictures and the same length. A cut of another picture count
+// than the clip has now (a new take was put in the game) or one that keeps every picture in order answers the clip itself. This is the ONE arithmetic: battle-guide.html edSeqOf is a copy of
+// b3cCutSeq, and tools/movebench/cut_golden.json holds the cases both must give word for word.
+function b3cCutSeq(K) {
+  const seq=[];
+  for(const p of K.parts) {
+    if(p.del) continue;
+    const a=Math.max(p.from,K.lo),b=Math.min(p.to,K.hi); if(a>b) continue;
+    const cnt=b-a+1,m=Math.max(1,Math.floor(cnt/p.speed+0.5));
+    for(let j=0;j<m;j++) seq.push(a+Math.min(cnt-1,Math.floor(j*p.speed)));
+    for(let h=0;h<p.hold;h++) seq.push(seq[seq.length-1]);
+  }
+  return seq;
+}
+// How long one picture plays when the cut changes the speed or repeats one: the clip's average (the Cut tab says the same, ED.tick).
+const b3cCutTick=C=>C.n>1?Math.max(16,Math.round((C.ms[C.n-1]-C.ms[0])/(C.n-1))):66;
+function b3cCut(C,K) {
+  if(!C||!K||K.n!==C.n||!Array.isArray(K.parts)) return C;
+  const key=JSON.stringify(K),cache=C._tr||(C._tr={}); if(cache[key]) return cache[key];
+  const seq=b3cCutSeq(K);
+  if(seq.length<2||seq.some(i=>!(i>=0&&i<C.n))||(seq.length===C.n&&seq.every((v,i)=>v===i))) return cache[key]=C;
+  const tick=b3cCutTick(C),ms=[],m0=C.ms[seq[0]];
+  for(let k=0;k<seq.length;k++) ms.push(k===0?0:ms[k-1]+(seq[k]===seq[k-1]+1?C.ms[seq[k]]-C.ms[seq[k-1]]:tick));   // a picture that follows its own at normal speed keeps its own spacing (a cut that only trims changes no time)
+  const last=seq[seq.length-1],dLast=last+1<C.n?C.ms[last+1]-C.ms[last]:Math.max(1,C.dur-C.ms[last]);
+  // where an original picture number is in the cut: its first place, the nearest kept picture when it was cut away, the first picture before the first kept one, the last after the last
+  const kept=[],pmap=[]; seq.forEach((v,k)=>{ if(kept[v]==null) kept[v]=k; });
+  const have=[]; for(let i=0;i<C.n;i++) if(kept[i]!=null) have.push(i);
+  for(let i=0;i<C.n;i++) { if(kept[i]!=null) { pmap.push(kept[i]); continue; }
+    if(i>have[have.length-1]) { pmap.push(seq.length-1); continue; }
+    let best=have[0]; for(const h of have) if(Math.abs(h-i)<Math.abs(best-i)) best=h; pmap.push(kept[best]); }
+  const V=Object.assign({},C,{n:seq.length,ms,frames:seq.map(i=>C.frames[i]),dur:ms[ms.length-1]+dLast,cut:K,seq,pmap,_tr:null});
+  V.impact=K.hit!=null&&seq.includes(K.hit)?seq.indexOf(K.hit):C.impact==null?null:pmap[Math.max(0,Math.min(C.n-1,C.impact))];
+  if(C.rise!=null) V.rise=pmap[Math.max(0,Math.min(C.n-1,C.rise))]; if(C.lower!=null) V.lower=pmap[Math.max(0,Math.min(C.n-1,C.lower))];
   return cache[key]=V;
 }
-// The trim a body state's spec names.
-const b3cStateTrim=(owner,state)=>msTrimOf('body:'+owner+':'+state);
+// Where a picture number of the clip (a named moment's `pic`, a sound's `at`) is in the clip the game plays: the same number for a clip that was not cut.
+const b3cPos=(C,pic)=>C&&C.pmap?C.pmap[Math.max(0,Math.min(C.pmap.length-1,pic))]:pic;
+// The cut a body state's spec names.
+const b3cStateCut=(owner,state)=>msCutOf('body:'+owner+':'+state);
 // A guard clip (kind guard, wanproof; every fight since wanch1): the owner's guard comes up, holds and goes down from the one video.
-function b3cGuardClip(u) { const id=b3cOf(u.id,'guard'),C=id&&BCLIPS[id]; return C&&C.kind==='guard'?b3cTrimmed(C,b3cStateTrim(u.id,'guard')):null; }
+function b3cGuardClip(u) { const id=b3cOf(u.id,'guard'),C=id&&BCLIPS[id]; return C&&C.kind==='guard'?b3cCut(C,b3cStateCut(u.id,'guard')):null; }
 const b3cReady=id=>!!id&&!!BCLIPS[id]&&bclipReady(id);
 // Ask for a clip to be loaded (and kept for a few seconds). True when the clip exists at all.
 function b3cWant(id,ms) { if(!id||!BCLIPS[id]) return false; B3C.need.set(id,performance.now()+(ms||B3C_KEEP)); return true; }
 // The clip of an owner's state if it is loaded now (asking for it either way), else null.
-function b3cGet(owner,state,ms) { const id=b3cOf(owner,state); if(!id) return null; b3cWant(id,ms); return bclipReady(id)?b3cTrimmed(BCLIPS[id],b3cStateTrim(owner,state)):null; }
+function b3cGet(owner,state,ms) { const id=b3cOf(owner,state); if(!id) return null; b3cWant(id,ms); return bclipReady(id)?b3cCut(BCLIPS[id],b3cStateCut(owner,state)):null; }
 // What the fight wants loaded right now (engine/clips.js bclipWanted): every fighter's idle loop, the guard video of whoever is guarding,
 // plus what was asked for lately.
 function b3cWanted() {
@@ -162,7 +190,7 @@ function b3cFoeFrame(f,A,vu,t,hurtish) {
   const id=f.id;
   if(A.die!=null) { const C=b3cGet(id,'die',9000); if(C) return {fr:b3cOnce(C,(t-A.die)*1000),dur:C.dur/1000}; return null; }
   const cl=A.cl; if(cl&&t<cl.t0+cl.dur+.05) { const C=cl.C||BCLIPS[cl.id]; b3cWant(cl.id,3000); if(C&&bclipReady(cl.id)) return {fr:b3cOnce(C,(t-cl.t0)*1000)}; }
-  if(A.windId&&!(vu.st.includes('flustered'))) { const C=b3cTrimmed(BCLIPS[A.windId],A.windTrim); b3cWant(A.windId,5000); if(C&&bclipReady(A.windId)) { if(A.windT0==null) A.windT0=t; return {fr:b3cOnce(C,(t-A.windT0)*1000)}; } }
+  if(A.windId&&!(vu.st.includes('flustered'))) { const C=b3cCut(BCLIPS[A.windId],A.windCut); b3cWant(A.windId,5000); if(C&&bclipReady(A.windId)) { if(A.windT0==null) A.windT0=t; return {fr:b3cOnce(C,(t-A.windT0)*1000)}; } }
   if(vu.st.includes('flustered')) { const C=b3cGet(id,'flustered',9000); if(C) return {fr:b3cOnce(C,(t-(A.flusT==null?t:A.flusT))*1000)}; return null; }
   const I=b3cGet(id,'idle',9000);
   return I?{fr:bclipLoopFrame(I,t*1000+f.slot*900)}:null;

@@ -1,3 +1,13 @@
+## cutdraft1 (2026-12-01): a cut is part of the animation's draft and plays in the whole move at once; a take can be watched in the whole move before Use this one
+
+Card c-cutdraft. Tom (11-30): "i should be able to preview something immediately after editing it so i can tweak and preview tweak and preview". Before, a cut (speed, hold, delete parts) was made into a new take (about 3 minutes) and then Use this one (about 4 more) before it showed in the whole move.
+- The Cut tab now edits the draft of the video that is in the game (`body.cut` in the move's settings file). Every change replays the whole move at once; Undo, Reset, Save draft and Finished are the workbench's own. The trim handles are the first and last handle of the same strip. The engine plays the cut as a view that shares the pictures (`b3cCut`, `engine/b3-clips.js`), and the hit, the named moments and the sound pictures are mapped through it (`b3cPos`).
+- A tap on a take in the Video tab plays that take in the whole-move preview, with words over it: "Take N is playing here. It is not in the game yet. Use this one puts it there." and a button to show the video that is in the game. Editing the cut turns it off. Nothing is written while previewing.
+- Removed (purge): Make take from this cut, Edit this clip, Quick trim and the lane handles, the `edit` rows of `tools/guidegen` (`edit_clip.py`, `edit_clip_test.py`, `run_edit_video`, the store check), `body.trim` (the 23 trims in `data/moves/` are cuts now and play the same pictures), `trim_test.py` (now `tools/movebench/cut_test.py`). Old takes made by Edit clip keep their note "your edit of take N".
+- Closed: c-editmarks, c-editretry (their cause is gone). Removed: t-animuxedit (Try Edit clip).
+- A new video put in the game drops the old cut (it belongs to the old pictures): `specwrite.set_clip`.
+- Tests: `tools/movebench/cut_test.py` (new) FAILS: []; `tools/movebench/edit_test.py` (rewritten: take preview and sizes) FAILS: []; full smoke and the other movebench tests are listed in the build's reply. `spec_test.py` and `page_test.py` fail on the same data lines as before this change (Lounge Pass Flex hit numbers, the hit stop, factory prop counts).
+
 ## runalways1 (2026-11-30): a family member who crosses to a monster is always drawn running, out and back, and a test fails if it ever glides
 
 Card c-runalways1. Tom (11-30 19:15): "how do we ensure that any move where a character approaches the enemy is preceded and followed by a run and never glide".

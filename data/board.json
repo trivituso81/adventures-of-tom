@@ -10901,7 +10901,7 @@
    "title": "Build Edit clip in the Battle Guide",
    "next": "Built and pushed as animux2: Edit clip in the Battle Guide (rail tab after Video, and Edit this clip on a take). Trim, split, speed, hold, delete, set the hit, before / after, length and target, save as a new free take. The worker cuts it from the recipe. Tom's look is on t-animuxedit. No next Claude card is written yet.",
    "blocks": [],
-   "after": "t-animuxedit",
+   "after": "nothing for Tom: c-cutdraft",
    "created": "2026-11-29",
    "changed": "2026-11-29",
    "prompt": {
@@ -10937,6 +10937,10 @@
     {
      "d": "2026-11-29",
      "t": "Shipped as animux2: Edit clip in the Battle Guide: trim, split, speed, hold, delete and set the hit on a take, saved as a new free take"
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Its look card t-animuxedit was removed by cutdraft1: Edit clip no longer exists (the Cut tab edits the draft)."
     }
    ],
    "chat": {
@@ -11074,7 +11078,7 @@
    "where": "phone",
    "fyi": true,
    "first": "Nothing: build animux1 is pushed.",
-   "next": "Duo held sideways: RELOAD on the title, then ADMIN > BATTLE GUIDE > Animations, open Tom's Lounge Pass Flex. Look for: the preview is big and easy to see; tap Preview the whole move, then Whole move and Body only; the tabs down the right side (Video, Timing, Stage, Effects, Sound, Saves, Note) show one section at a time; Undo, Reset, Save draft and Finished are at the top. Then fold the Duo and open the same move upright: the tabs sit in one row under the small player. Tap All good, or Something is wrong with what to change. Edit clip is built too (look at it on t-animuxedit).",
+   "next": "Duo held sideways: RELOAD on the title, then ADMIN > BATTLE GUIDE > Animations, open Tom's Lounge Pass Flex. Look for: the preview is big and easy to see; tap Preview the whole move, then Whole move and Body only; the tabs down the right side (Video, Timing, Stage, Effects, Sound, Saves, Note) show one section at a time; Undo, Reset, Save draft and Finished are at the top. Then fold the Duo and open the same move upright: the tabs sit in one row under the small player. Tap All good, or Something is wrong with what to change.",
    "steps": [
     "Duo held sideways: RELOAD on the title, then ADMIN > BATTLE GUIDE > Animations > Tom > Lounge Pass Flex.",
     "Tap Preview the whole move. Is the picture big enough to see? Tap Body only, then Whole move.",
@@ -11213,34 +11217,6 @@
     }
    ],
    "done": "2026-11-29"
-  },
-  {
-   "id": "t-animuxedit",
-   "title": "Try Edit clip on a take on the Duo",
-   "theme": "Battle Animations",
-   "lane": "tom",
-   "col": "up",
-   "ask": "play",
-   "where": "phone",
-   "fyi": true,
-   "first": "Nothing: build animux2 is pushed.",
-   "next": "Duo held sideways: RELOAD on the title, then ADMIN > BATTLE GUIDE > Animations, open a move that has a made take (any of Tom's Lounge Pass Flex takes). Tap Edit clip in the column on the right. Look for: the take's pictures in a filmstrip with two yellow handles; Split here, a speed and a hold on a part, Delete, Hit lands here, Before / after; Before, Now and Move target lengths; then Save as take N (free). Wait about 3 minutes, tap the Video tab: the new take says 'your edit of take N'. Tap Use this one only if you want it in the game. Then fold the Duo and open Edit clip upright: the strip scrolls sideways and Save is reachable. Tap All good, or Something is wrong with what to change.",
-   "steps": [
-    "Duo held sideways: RELOAD on the title, then ADMIN > BATTLE GUIDE > Animations > Tom > Lounge Pass Flex, then tap Edit clip in the column on the right.",
-    "Drag the left yellow handle in a bit, tap Split here on a picture in the middle, set that part to 2x, tap Hit lands here on a picture you keep, then tap Before / after. Does it play the take and then your version?",
-    "Tap Save as take N (free). In the green line it says the take is on its way. Wait 3 minutes, tap the Video tab: a take that says 'your edit of take N'. Press Play on it.",
-    "Duo folded, upright: tap Edit clip. The small player stays on top, the strip scrolls sideways and Save as take is reachable by scrolling.",
-    "Tap All good, or Something is wrong with what to change."
-   ],
-   "blocks": [],
-   "created": "2026-11-29",
-   "changed": "2026-11-29",
-   "history": [
-    {
-     "d": "2026-11-29",
-     "t": "Added by c-animux2: your try of Edit clip on the Duo."
-    }
-   ]
   },
   {
    "id": "c-b3story-fine",
@@ -11585,8 +11561,8 @@
    "title": "Edit clip: keep the hit on the right picture",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "up",
-   "next": "An edited take (Edit clip: speed, delete, trim) has fewer or different pictures, but a staged move's named moments (Lounge Pass Flex: swat, picture 24) keep their old picture numbers, so after Use this one the hit and the words land on the wrong picture. Make Use this one of an edited take carry the moments over through the recipe.",
+   "col": "done",
+   "next": "Closed by cutdraft1: the cause is gone (a cut is part of the draft, the hit and named moments are mapped through it by the engine).",
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30",
@@ -11603,6 +11579,10 @@
     {
      "d": "2026-11-30",
      "t": "c-cutdraft removes the cause (a cut stops being a new take). Do c-cutdraft instead of this card; it closes this one."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Closed by cutdraft1: a cut is part of the draft now (body.cut) and no longer a new take, so there is no edited take whose hit and named moments need carrying over. The engine maps them through the cut (pmap in engine/b3-clips.js), tested in tools/movebench/cut_test.py."
     }
    ],
    "prompt": {
@@ -11613,7 +11593,8 @@
     "model": "Claude Sonnet 5.5 (row C: the steps are not written; the session works out where Use this one should map the pictures)",
     "effort": "medium (one mapping through a recipe that already exists, tests exist)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-editmarks in data/board.json with its history. Your first push is the commit board: start c-editmarks. In the Battle Guide, Edit clip saves a recipe on the take (battle-guide.html edSave, tools/guidegen/edit_clip.py edit_seq gives the picture order). A staged move names moments by picture (the move file in data/moves/ body.marks {pic}, read by engine/b3-stage.js b3gMarkMs; body.sound.at is a picture too). When Use this one puts an edited take in the game (tools/guidegen/apply.py, use_take.py), map every {pic} mark and the sound picture of that move through the recipe to the first place that picture plays in the new take (a picture the edit removed goes to the nearest kept one, and the history line says so). Test it on move:lounge_pass_flex with a recipe that plays pictures 0 to 23 at 2x: swat must land on the new picture of old picture 24. Add the case to tools/guidegen/apply_test.py, run it and python3 -I tools/movebench/page_test.py. Build tag editmarks1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-01"
   },
   {
    "id": "c-b3story-qa4",
@@ -13110,9 +13091,9 @@
    "title": "Fix: a failed clip edit shows upload words and no Try again",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "night": false,
-   "next": "A failed Edit clip row says \"Make the video on a plain magenta background... tap Upload my own video\" and offers only Upload my own video, which is wrong for an edit Tom made in the editor. Give failed edits their own words and a free Try again that re-runs the same recipe.",
+   "next": "Closed by cutdraft1: there are no Edit clip rows any more.",
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30",
@@ -13134,8 +13115,13 @@
     {
      "d": "2026-11-30",
      "t": "Made from Tom's question about the failed Grace Victory edit (17:52)."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Closed by cutdraft1: Edit clip rows and the Make take button are deleted, so a failed edit row can no longer happen."
     }
-   ]
+   ],
+   "done": "2026-12-01"
   },
   {
    "id": "b-guideuse-46558429528",
@@ -13214,11 +13200,11 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Cuts and takes play in the whole move at once",
-   "next": "Not started. Today a cut (speed up, hold or delete parts) becomes a new take: about 3 minutes, then Use this one, about 4 more, before it shows in the whole move, and the hit can land on the wrong picture after. This card makes the cut part of the draft, so it plays in the whole-move preview at once and is saved by Save draft and Finished like Timing; Make take from this cut goes away. It also lets a tap on a take play that take in the whole move before Use this one.",
+   "next": "Built and tested (build cutdraft1): a cut is part of the draft (body.cut) and the whole-move preview replays with it at once; a tap on a take plays it in the whole move before Use this one; Make take from this cut, the edit rows and Quick trim are removed. Waits on Tom's look (t-cutdraftplay).",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "t-cutdraftplay",
    "created": "2026-11-30",
-   "changed": "2026-11-30",
+   "changed": "2026-12-01",
    "prompt": {
     "what": "Makes a cut part of the animation's draft so it plays in the whole-move preview at once, and lets a take be previewed in the whole move before it is used.",
     "before": [
@@ -13236,6 +13222,10 @@
     {
      "d": "2026-11-30",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Built as cutdraft1; c-editmarks and c-editretry closed by it, t-animuxedit (Try Edit clip) removed because Edit clip no longer exists."
     }
    ],
    "chat": {
@@ -13481,6 +13471,34 @@
     {
      "d": "2026-11-30",
      "t": "Started: the conversation claimed this card."
+    }
+   ]
+  },
+  {
+   "id": "t-cutdraftplay",
+   "title": "Cut a clip and watch the whole move change at once",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "fyi": true,
+   "first": "Nothing: build cutdraft1 is pushed.",
+   "next": "Open ADMIN > BATTLE GUIDE > Animations > Tom > Lounge Pass Flex (reload first so the top says build cutdraft1). Tap the Cut tab, change the speed of the part from 1x to 2x: the whole-move preview restarts by itself and is shorter. Drag a yellow handle in: the preview restarts again. Tap Undo twice: it goes back to the original. Then tap the Video tab and tap a take: the preview plays that take with words over it saying which take it is and that it is not in the game yet. Press All good, or Something is wrong and say what you did and what you saw.",
+   "steps": [
+    "Reload the game page so the top says build cutdraft1, then open ADMIN > BATTLE GUIDE > Animations > Tom > Lounge Pass Flex.",
+    "Tap the Cut tab. In the list of parts set the speed to 2x. The whole-move preview should restart on its own and be shorter, with nothing made first.",
+    "Drag the left yellow handle in a few pictures. The preview restarts again and starts later in the clip.",
+    "Tap Undo twice (top of the screen). The cut goes away and the preview is the original length. Then tap Save draft only if you want to keep a cut.",
+    "Tap the Video tab and tap Take 1, then another take. The preview plays that take. The words over it say which take is playing and that it is not in the game yet. Tap the button in the words to see the video that is in the game again.",
+    "Press All good, or Something is wrong and say what you did and what you saw."
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added by c-cutdraft. Tom (11-30): \"i should be able to preview something immediately after editing it so i can tweak and preview tweak and preview\"."
     }
    ]
   }

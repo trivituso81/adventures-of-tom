@@ -31,7 +31,7 @@ with sync_playwright() as p:
         pg.click('#wbnav [data-wbgo=more]'); pg.wait_for_timeout(200)
         check('F1 %dx%d: More shows saved versions and the note' % (w, h), pg.evaluate(vis + "(['s-versions','s-note','s-stage'])") == ['s-versions', 's-note'])
         pg.click('#wbnav [data-wbgo=cut]'); pg.wait_for_timeout(200)
-        check('F1 %dx%d: Cut holds the quick trim and the editor' % (w, h), pg.evaluate("!!document.querySelector('#s-edit [data-row=trim]')&&!!document.querySelector('#s-edit #edroot')&&!document.querySelector('#s-video [data-row=trim]')"))
+        check('F1 %dx%d: Cut holds the editor and no quick trim' % (w, h), pg.evaluate("!document.querySelector('[data-row=trim]')&&!!document.querySelector('#s-edit #edroot')"))
         check('F1 %dx%d: nothing scrolls sideways' % (w, h), pg.evaluate("(()=>{const s=document.getElementById('sheet');return s.scrollWidth<=s.clientWidth+1})()"))
         pg.click('#wbnav [data-wbgo=timing]'); pg.wait_for_timeout(200)
         check('F2 %dx%d: the preview is off before a change' % (w, h), pg.evaluate("document.getElementById('benchslot').dataset.on") != '1')

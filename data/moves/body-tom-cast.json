@@ -5,9 +5,20 @@
  "live": {
   "body": {
    "clip": "tom_cast",
-   "trim": {
-    "from": 8,
-    "to": 69
+   "cut": {
+    "n": 70,
+    "lo": 8,
+    "hi": 69,
+    "parts": [
+     {
+      "from": 0,
+      "to": 69,
+      "speed": 1,
+      "hold": 0,
+      "name": "",
+      "del": false
+     }
+    ]
    }
   }
  },

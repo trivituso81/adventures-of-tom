@@ -487,6 +487,15 @@ function bnSend() { const st=bnStatus(); try { const el=document.getElementById(
   try { if(parent&&parent!==window) parent.postMessage(st,location.origin); } catch(e) {} }
 function bnSendTl() { try { if(BN.tl&&parent&&parent!==window) parent.postMessage(BN.tl,location.origin); } catch(e) {} }
 // movebench5: the page sends a draft of a spec; it goes into the same table the game's data/move-specs.js fills (msSet) and the move plays again from the start. null puts the file's own back.
+// cutdraft1 (Tom 2026-11-30): a take that is not in the game yet plays in the whole move before "Use this one". {bench:'take', clip, D}: the page gives the clip id the spec plays and the clip file of the take (its picture is a blob address of the page,
+// same origin); D null takes the clip away, and the page sends the game's own clip file to put it back. Nothing is saved: the frame is thrown away with the page. The spec message or Play that follows plays it again.
+function bnTake(m) {
+  const id=String(m.clip||''); if(!id||typeof bclipDefine!=='function') return;
+  const old=PAINTED['clip_'+id]; if(old&&typeof paintedRelease==='function') paintedRelease(old);
+  if(m.D&&typeof m.D==='object'&&Array.isArray(m.D.rects)&&typeof m.D.src==='string') bclipDefine(id,m.D);
+  else { delete BCLIPS[id]; delete PAINTED['clip_'+id]; }
+  BN.tlKey='';
+}
 function bnSpecSet(id,live) {
   if(!id||typeof msSet!=='function') return;
   msSet(id,live==null?null:live);
@@ -502,6 +511,7 @@ window.addEventListener('message',ev=>{
   else if(m.bench==='answer') bnAnswerSet(m.on);
   else if(m.bench==='seek') bnSeek(m.t); else if(m.bench==='step') bnStep(m.d);
   else if(m.bench==='spec') bnSpecSet(m.id,m.live);
+  else if(m.bench==='take') bnTake(m);
   else if(m.bench==='sfx') { BN.sfxLog=(BN.sfxLog||[]).concat([String(m.name)]); if(!BN.mute) b3Sfx(String(m.name)); }   // movebench9: the page's Play button for a sound
   else if(m.bench==='stop') bnStop(); else if(m.bench==='ask') { bnSend(); bnSendTl(); }
 });

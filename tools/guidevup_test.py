@@ -119,7 +119,7 @@ with sync_playwright() as p:
     # V6
     wset('v-body-tom-idle-t1', state='done', since=iso(0), result={'n': 1, 'js': 'takes/body-tom-idle/t1.js', 'img': 'takes/body-tom-idle/t1.webp', 'frames': 24, 'kb': 300, 'words': 'a loop', 'gate': {'hold': False, 'words': 'The clip gate found nothing wrong.'}})
     pg.wait_for_function("document.querySelector('#gq .qline[data-state=done]')", timeout=20000); L = pg.evaluate(LINE, 'v-body-tom-idle-t1')
-    check('V6 done: the line and its buttons (Edit this clip, animux2, comes last)', L['t'] == 'Your video is checked and cut. Watch it here.' and L['b'] == ['Use this one', 'Upload a different one', 'Keep the old one', 'Edit this clip'] and 'your upload' in L['w'], L)
+    check('V6 done: the line and its buttons', L['t'] == 'Your video is checked and cut. Watch it here.' and L['b'] == ['Use this one', 'Upload a different one', 'Keep the old one'] and 'your upload' in L['w'], L)
     pg.wait_for_selector('#gtakecard h3', timeout=20000)
     check('V6 the take card says it is your upload and free', pg.locator('#gtakecard h3').text_content() == 'Take 1 (your upload, free)', pg.locator('#gtakecard h3').inner_text())
     check('V6 while its line has the buttons, the plain Upload my own video button steps aside', pg.locator(VB).count() == 0)

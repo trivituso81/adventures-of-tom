@@ -6,7 +6,7 @@
 //   msReset()   puts every file's own back
 // movebench4: the engine reads the timing and the effects from this table (engine/b3-vfx.js, engine/b3-play.js, engine/b3-stage.js, engine/b3-clips.js through msTiming and msEffects below). Phases 8 and 12 move the stage and the clips onto it,
 // each under tools/movebench/golden_test.py.
-// movebench12: which video an animation plays is the spec's `body` (msClipOf, msMotion, msPairOf, msTrimOf, msAnimOf, msStateClip, msWindClip below): a move, an attack, a wind-up ('wind:<monster>:<act>') or a body state ('body:<owner>:<state>').
+// movebench12: which video an animation plays is the spec's `body` (msClipOf, msMotion, msPairOf, msCutOf, msAnimOf, msStateClip, msWindClip below): a move, an attack, a wind-up ('wind:<monster>:<act>') or a body state ('body:<owner>:<state>').
 const MS={by:Object.assign({},typeof MOVE_SPECS!=='undefined'?MOVE_SPECS:{}),n:typeof MOVE_SPECS!=='undefined'?Object.keys(MOVE_SPECS).length:0};
 function msLive(id) { const s=MS.by[String(id)]; return s?s:null; }
 function msSet(id,live) {
@@ -50,7 +50,7 @@ function msStageRow(id) {
   let R=MS_ROWS.get(s); if(R) return R;
   const b=s.body||{},t=s.timing||{},st=s.stage,c=t.contact,name=c&&typeof c==='object'?(c.mark||c.step||null):null;
   const nobody=id.slice(0,7)==='ruckus:';   // movebench15: the Family Ruckus has no body video of its own (each member plays their own move), so its stage runs on a stand-in of its budget (1 s unless the spec says)
-  R={body:{clip:b.clip||null,marks:b.marks||{},hand:b.hand||null,trim:msTrimOf(id)},budget:typeof t.budget==='number'?t.budget:(nobody?1:3),steps:st.steps||null,lasting:st.lasting||null,setpiece:st.setpiece||null,assets:st.objects||{}};
+  R={body:{clip:b.clip||null,marks:b.marks||{},hand:b.hand||null,cut:msCutOf(id)},budget:typeof t.budget==='number'?t.budget:(nobody?1:3),steps:st.steps||null,lasting:st.lasting||null,setpiece:st.setpiece||null,assets:st.objects||{}};
   if(nobody) R.nobody=true;
   if(name) { if(t.noHit) { R.hit='late'; R.late=name; } else R.hit=name; }
   MS_ROWS.set(s,R); return R;
@@ -68,8 +68,7 @@ function msAnswer(id) {
 }
 
 // ---------- which video plays (movebench12) ----------
-// The `body` of a spec (section b.2): clip (the video's id in data/clips/), motion (strike, cast, throw or give: the default motion while there is no clip), pair ({with, clip}: a two-person video), trim ({from, to}: the first
-// and last picture that play), sound ({at: picture, sfx}) and until (the baked video a move plays while its `clip` is not baked yet, or, for a staged move, while its stage is not ready: so a move keeps the video it had until the new one is made). Nothing here ever waits: no spec, no body or
+// The `body` of a spec (section b.2): clip (the video's id in data/clips/), motion (strike, cast, throw or give: the default motion while there is no clip), pair ({with, clip}: a two-person video), cut (the recipe of the Cut tab, see engine/b3-clips.js b3cCut), sound ({at: picture, sfx}) and until (the baked video a move plays while its `clip` is not baked yet, or, for a staged move, while its stage is not ready: so a move keeps the video it had until the new one is made). Nothing here ever waits: no spec, no body or
 // a clip that is not baked answer null and the game plays the default motion or the stand-in, as before.
 const MS_MOTIONS=['strike','cast','throw','give'];
 function msBodyOf(id) { const s=msLive(id),b=s&&s.body; return b&&typeof b==='object'?b:null; }
@@ -84,13 +83,19 @@ function msClipOf(id) {
 }
 function msMotion(id) { const b=msBodyOf(id),m=b&&b.motion; return MS_MOTIONS.includes(m)?m:null; }
 function msPairOf(id) { const b=msBodyOf(id),p=b&&b.pair; return p&&typeof p==='object'&&msStr(p.with)&&msStr(p.clip)?{with:p.with,clip:p.clip}:null; }
-function msTrimOf(id) { const b=msBodyOf(id),t=b&&b.trim; return t&&typeof t==='object'&&Number.isInteger(t.from)&&Number.isInteger(t.to)&&t.from>=0&&t.to>t.from?{from:t.from,to:t.to}:null; }
-// What a move beat plays (what the row's `anim` was): {kind:'clip', clip, pair, sound, trim, own}, or null when the animation has no clip. `own` is the clip the move's own `clip` names (the pair video is separate).
+// cutdraft1: the cut of a body (engine/b3-clips.js b3cCut): the Cut tab's recipe, checked so a bad one is the whole clip instead of a broken move. null for none or a recipe the engine cannot read.
+function msCutOf(id) {
+  const b=msBodyOf(id),k=b&&b.cut; if(!k||typeof k!=='object'||!Array.isArray(k.parts)||!k.parts.length) return null;
+  const I=Number.isInteger; if(!I(k.n)||!I(k.lo)||!I(k.hi)||k.lo<0||k.hi<k.lo||k.hi>=k.n||(k.hit!=null&&!I(k.hit))) return null;
+  let nxt=0; for(const p of k.parts) { if(!p||!I(p.from)||!I(p.to)||p.from!==nxt||p.to<p.from||p.to>=k.n||typeof p.speed!=='number'||!(p.speed>=.25&&p.speed<=4)||!I(p.hold)||p.hold<0||p.hold>60) return null; nxt=p.to+1; }
+  return nxt===k.n?{n:k.n,lo:k.lo,hi:k.hi,hit:k.hit==null?null:k.hit,parts:k.parts.map(p=>({from:p.from,to:p.to,speed:p.speed,hold:p.hold,del:!!p.del}))}:null;
+}
+// What a move beat plays (what the row's `anim` was): {kind:'clip', clip, pair, sound, cut, own}, or null when the animation has no clip. `own` is the clip the move's own `clip` names (the pair video is separate).
 function msAnimOf(head) {
   const id=head&&head.via==='ruckus'?null:msIdOf(head); if(!id) return null;   // a Family Ruckus move plays its default motion, as it always did
   const clip=msClipOf(id); if(!clip) return null;
   const b=msBodyOf(id),sn=b&&b.sound&&typeof b.sound==='object'&&msStr(b.sound.sfx)&&typeof b.sound.at==='number'?b.sound:null;
-  return {kind:'clip',clip,pair:msPairOf(id),sound:sn,trim:msTrimOf(id)};
+  return {kind:'clip',clip,pair:msPairOf(id),sound:sn,cut:msCutOf(id)};
 }
 // The default motion a move plays while it has no clip: its `motion`, else null (the caller says strike).
 const msShapeOf=skillId=>msMotion('move:'+skillId);

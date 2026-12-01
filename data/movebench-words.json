@@ -15,7 +15,7 @@
   "the_old": "The game plays: ",
   "reset_hint": "Put back the version the game plays",
   "none_hint": "The game plays this animation as it is saved.",
-  "model": "The preview plays your latest changes at once. Save draft keeps them. Finished puts them in the game. A new take or cut needs Use this one first."
+  "model": "The preview plays your latest changes at once, a cut included. Save draft keeps them. Finished puts them in the game. To watch a take that is not in the game yet, tap it under Video; Use this one puts it in the game."
  },
  "kind": {
   "move": "Move",
@@ -56,8 +56,7 @@
   "lasting": "Lasting things",
   "setpiece": "Set piece",
   "edit": "Speed up, hold or delete parts",
-  "takes": "Takes",
-  "cut_quick": "Quick trim"
+  "takes": "Takes"
  },
  "nav": {
   "video": "New video settings",
@@ -221,23 +220,6 @@
    "run": "ran in {s} s",
    "norun": "did not run in",
    "gap": "{s} s between hits"
-  },
-  "trim": {
-   "label": "Trim",
-   "hint": "the first and last picture of the video that play",
-   "what": "pictures {from} to {to}",
-   "whole": "the whole video",
-   "of": "of {n}",
-   "novideo": "This animation has no video yet.",
-   "first_less": "first picture, one earlier",
-   "first_more": "first picture, one later",
-   "last_less": "last picture, one earlier",
-   "last_more": "last picture, one later",
-   "reset": "Whole video",
-   "first_end": "Drag: first picture of the video",
-   "last_end": "Drag: last picture of the video",
-   "first": "first",
-   "last": "last"
   },
   "ruckus": {
    "note": "Each of the two members plays their own move. This is what plays at the moment they link up, before those two moves.",
@@ -2019,8 +2001,7 @@
   }
  },
  "edit": {
-  "none": "No take to edit yet. Make a video or upload your own under Video, then come back.",
-  "pick": "Edit which take",
+  "none": "This animation has no video in the game yet. Make one under Video and tap Use this one, then cut it here.",
   "play": "Play",
   "pause": "Pause",
   "split": "Split here",
@@ -2030,12 +2011,6 @@
   "after": "After: your edit",
   "undo": "Undo",
   "reset": "Start over",
-  "save": "Make take {n} from this cut (free)",
-  "saving": "Saving...",
-  "saved": "Take {n} is on its way: checked for free, about 3 minutes. It shows under Video as \"your edit of take {of}\". Then Use this one as always.",
-  "refused": "That take number was just used. Tap Save again.",
-  "notoken": "This browser has no GitHub token, so it cannot save. Open the Board, tap the three dots and paste it there.",
-  "failed": "The edit did not save. Nothing was spent. Tap Save again.",
   "before_len": "Before",
   "now_len": "Now",
   "target": "Move target",
@@ -2061,14 +2036,17 @@
   "limit_slow": "Slower than three quarters repeats pictures, so it looks choppy.",
   "limit_hold": "A hold freezes him completely.",
   "limit_del": "A removed middle part jumps unless the poses match.",
-  "limit_cut": "The saved take is cut again from your video, so it can differ by a picture or two at the ends.",
   "limit_all": "The editor cannot change the acting.",
-  "loading": "Loading take {n}...",
-  "loadfail": "Take {n} did not load here. Nothing was spent."
+  "loading": "Loading the video...",
+  "loadfail": "The video did not load here. Nothing was changed.",
+  "which": "You are cutting the video that is in the game ({clip}).",
+  "stale": "The cut saved in this draft was made on a video of {n} pictures and the video in the game has {m}, so the game ignores it. Any change you make here replaces it."
  },
  "cut": {
-  "quick_hint": "Drops pictures from the start or the end. It plays in the preview at once and is saved with Save draft and Finished, like Timing.",
-  "deep_hint": "This makes a new take from the take you pick. Your cut plays in the small player below at once. To see it in the whole move: tap Make take, wait about 3 minutes, then tap Use this one on that take under Video."
+  "hint": "A cut plays in the preview as soon as you make it. Save draft keeps it and Finished puts it in the game. A new video put in the game plays whole until you cut it.",
+  "label": "Cut",
+  "what": "{kept} pictures play, from {from} to {to} of {n}",
+  "whole": "the whole video"
  },
  "final": {
   "tag": "★ FINAL",
@@ -2077,5 +2055,10 @@
   "hint": "Your own mark that this animation is done. It shows in the animation list. It changes nothing in the game and locks nothing; tap again to take it off.",
   "notoken": "Marked on this device only: this browser has no GitHub token. Open the Board, tap the three dots and paste it there, then tap the mark twice.",
   "failed": "Marked on this device only: the save did not go through. Tap the mark twice to try again."
+ },
+ "takepv": {
+  "words": "Take {n} is playing here. It is not in the game yet. Use this one puts it there.",
+  "back": "Show the video that is in the game",
+  "fail": "Take {n} did not load here, so it cannot play in the move. Nothing was spent."
  }
 }

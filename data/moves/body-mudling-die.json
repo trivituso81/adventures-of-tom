@@ -5,9 +5,20 @@
  "live": {
   "body": {
    "clip": "mudling_defeated",
-   "trim": {
-    "from": 13,
-    "to": 30
+   "cut": {
+    "n": 31,
+    "lo": 13,
+    "hi": 30,
+    "parts": [
+     {
+      "from": 0,
+      "to": 30,
+      "speed": 1,
+      "hold": 0,
+      "name": "",
+      "del": false
+     }
+    ]
    }
   }
  },

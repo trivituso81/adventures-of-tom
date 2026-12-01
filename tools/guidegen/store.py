@@ -254,12 +254,6 @@ def add(item):
     sp = item.get('startPic') or ''
     if sp and not (item['kind'] == 'video' and re.match(r'^art/clips/start/[a-z0-9]+-[a-z0-9-]+\.png$', sp) and not sp.endswith('-hero.png')):
         raise Refused('startPic must be a move start picture of a video row: art/clips/start/<who>-<move>.png')   # movebench13: the one new field a row may carry
-    if item.get('edit'):   # animux2: an edit of a take is a recipe on a free own row; a recipe the cutter cannot read is refused here, before it waits in line
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        import edit_clip
-        if not (item['kind'] == 'video' and item.get('route') == 'own' and not item.get('cost') and not item.get('replay')): raise Refused('an edit is a free video row of route own')
-        try: edit_clip.check(item['edit'])
-        except edit_clip.BadRecipe as x: raise Refused(str(x))
     it = {'lane': KINDS[item['kind']], 'who': '', 'take': 0, 'route': '', 'prompt': '', 'promptRev': 0, 'start': '', 'startPic': '', 'note': '', 'cap': 0, 'at': now(),
           'state': 'queued', 'since': '', 'run': 0, 'fal': None, 'svc': None, 'tries': 0, 'cost': 0, 'why': '', 'do': '', 'result': None, 'use': None, 'left': False, 'dry': False, 'replay': ''}
     it.update(item)

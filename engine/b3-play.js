@@ -268,7 +268,7 @@ function b3Show(b) {
   else if(b.t==='telegraph') {
     V.charge[b.src]=b.name; b3Pop(b.src,'!!','#ff8f80',{sc:4}); b3Sfx('charge');
     const WC=b.src[0]==='f'?b3cWindOf(b):null;
-    if(WC) { B3P.fa[b.src].windId=WC; B3P.fa[b.src].windTrim=msTrimOf('wind:'+b3Unit(B3.F,b.src).id+':'+b.id); B3P.fa[b.src].windT0=null; b3cWant(WC,9000); }   // the monster holds its wound-up picture until the act fires
+    if(WC) { B3P.fa[b.src].windId=WC; B3P.fa[b.src].windCut=msCutOf('wind:'+b3Unit(B3.F,b.src).id+':'+b.id); B3P.fa[b.src].windT0=null; b3cWant(WC,9000); }   // the monster holds its wound-up picture until the act fires
     if(b.mark) { V.mark[b.src]=b.mark; b3Pop(b.mark,'MARKED','#ff8f80',{sc:2}); b3Say(b3Name(b.src)+' has Marked '+b3Name(b.mark)+'. '+b.name+' lands on '+b3Name(b.mark)+' on its next turn.'); }
     else b3Say(b3Name(b.src)+' is winding up '+b.name+'. It lands on its next turn.');
   }
@@ -327,7 +327,7 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Famil
   const SR=typeof b3gRowFor==='function'?b3gRowFor(head):null;   // movestage2: a staged move (its spec's stage section, engine/b3-spec.js msStageRow) waits for its body clip and stage assets like any clip, then plays its row
   if(SR) { b3gWarm(SR); if(!b3gReady(SR)&&(waited||0)<B3C.waitMax) { b3After(.1,()=>b3PlayMove(beats,done,mid,(waited||0)+.1)); return; } }
   let PR=b3cPair(head);   // pairmove1: a two-person video when the partner is standing (engine/b3-clips.js)
-  const AN=head.t==='act'?msAnimOf(head):null,own=AN?AN.clip:null,cid=PR?PR.clip:own;   // movebench12: the spec's body (clip, pair, sound, trim)
+  const AN=head.t==='act'?msAnimOf(head):null,own=AN?AN.clip:null,cid=PR?PR.clip:own;   // movebench12: the spec's body (clip, pair, sound, cut)
   if(cid&&BCLIPS[cid]&&!b3cReady(cid)&&(waited||0)<B3C.waitMax) { b3After(.1,()=>b3PlayMove(beats,done,mid,(waited||0)+.1)); return; }
   // runwait1 (Tom 2026-11-30: "any move where a character approaches the enemy is preceded and followed by a run and never glide"): every move a family member makes waits (2.5 s at most)
   // for their RUN video, the one they cross the field in, as it does for the move's own video. Without it the crossing drew their idle video sliding along (a glide).
@@ -360,8 +360,8 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Famil
   if(SR&&b3gReady(SR)) { b3gPlay(SR,{head,hits,late,reveal,finishNow,cue:vfx}); return; }   // movestage2: the row's body clip, stage steps and set piece (engine/b3-stage.js)
   // A video clip plays the move (the move's or act's row says which, engine/b3-clips.js). It plays at the clock's own pace, not B3_TEMPO's:
   // the hit shows on the clip's impact frame (a clip with no impact lands at `at` of its length). A family member crosses to the monster first.
-  let CL=cid&&b3cReady(cid)?b3cTrimmed(BCLIPS[cid],cid===own?AN.trim:null):null;
-  if(!CL&&PR) { PR=null; CL=own&&b3cReady(own)?b3cTrimmed(BCLIPS[own],AN.trim):null; }   // the two-person video did not load in time: the move's own video
+  let CL=cid&&b3cReady(cid)?b3cCut(BCLIPS[cid],cid===own?AN.cut:null):null;
+  if(!CL&&PR) { PR=null; CL=own&&b3cReady(own)?b3cCut(BCLIPS[own],AN.cut):null; }   // the two-person video did not load in time: the move's own video
   if(CL&&PR) {
     // pairmove1: the partner's body plays the video at the partner's spot, the mover is hidden; the hit lands as the mover springs off (impact frame),
     // carried to the monster by a short arc.
@@ -385,7 +385,7 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Famil
       B3P.body[src]={kind:'cmove',t0:B3P.t,T0,jx,jy,C:CL,back:back0,dur:T0+dur+.12+back0};
     }
     vfx(T0+land);
-    const SN=AN&&AN.sound; if(SN&&CL.ms[SN.at-(CL.trimmed?CL.trimmed.from:0)]!=null) b3After(T0+CL.ms[SN.at-(CL.trimmed?CL.trimmed.from:0)]/1000,()=>b3Sfx(SN.sfx));   // a sound on a given clip picture (data/b3-sfx.js)
+    const SN=AN&&AN.sound; if(SN&&CL.ms[b3cPos(CL,SN.at)]!=null) b3After(T0+CL.ms[b3cPos(CL,SN.at)]/1000,()=>b3Sfx(SN.sfx));   // a sound on a given clip picture (data/b3-sfx.js)
     if(hits.length) hits.forEach((h,k)=>b3After(T0+land+k*gap,reveal)); else b3After(T0+land,()=>{ for(const b of late) b3Show(b); });
     b3After(Math.max(T0+dur+.1,T0+land+Math.max(0,hits.length-1)*gap+.25),finishNow); return;
   }

@@ -4,7 +4,7 @@
 #     sounds of engine/audio.js, finished.by only ever tom), holds an em dash, or is not named by the slug the Guide gives its animation id;
 #   - data/move-specs.js is not what the files give (bundle.py --check);
 #   - an animation that has something today (a stage, a manifest row, a video in the Guide's map) has no file; (movebench12) a kit row, a monster row or data/b3-clips.js still holds `anim`, `wind` or B3_BODY_CLIPS;
-#     a body.until names a clip that is not baked, or a trim that is not two pictures of the clip;
+#     a body.until names a clip that is not baked, or a cut that is not made for the clip's picture count;
 #   - engine/b3-spec.js is not loaded after data/move-specs.js, or msLive, msSet and msReset do not answer as documented (checked in node, no browser);
 #   - (movebench7) data/movebench-fx.json is not what fxparams.py gives; a setting of any of the 37 effects has no control kind or no words in data/movebench-words.json (fx.params, fx.choices),
 #     an effect has no name or line of words, or a drawer's default is outside its own range;
@@ -88,8 +88,9 @@ if G.get('BODY_CLIPS') is not None: fail('B3_BODY_CLIPS still exists in data/b3-
 for aid,d in byid.items():
     b=(d.get('live') or {}).get('body') or {}
     if b.get('until') is not None and b['until'] not in C['clips']: fail('%s: body.until %s is not baked'%(aid,b['until']))
-    if b.get('trim') is not None and b['clip'] in C['clips']:
-        n=len(re.findall(r'^\s*\[',open(os.path.join(ROOT,'data','clips',b['clip'].replace('_','-')+'.js'),encoding='utf8').read(),re.M)) if False else None
+    if b.get('cut') is not None and b['clip'] in C['clips']:   # cutdraft1: a cut names the clip's picture count
+        n=int(re.search(r'"n"\s*:\s*(\d+)',open(os.path.join(ROOT,'data','clips',b['clip'].replace('_','-')+'.js'),encoding='utf8').read()).group(1))
+        if b['cut']['n']!=n: fail('%s: body.cut was made for a video of %d pictures and %s has %d'%(aid,b['cut']['n'],b['clip'],n))
 for aid,v in A.items():
     if v.get('video') and v.get('clip') and aid.split(':')[0] in('move','act','wind','body') and aid not in byid: fail('%s has a video (%s) and no file'%(aid,v['clip']))
 c=collections.Counter(aid.split(':')[0] for aid in byid); notes.append('files by kind: '+', '.join('%s %d'%(k,n) for k,n in sorted(c.items())))
