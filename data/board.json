@@ -13869,7 +13869,7 @@
    "id": "c-b3port2b",
    "tag": "b3port2b",
    "lane": "claude",
-   "col": "prog",
+   "col": "up",
    "theme": "Battle System",
    "title": "Battle screen in the game 2b: selected move and scroll",
    "next": "Waits on Tom's look at the mock (card t-b3storyv-play). Then redoes the list in the game from mock build b3storyv: plan lines R29 to R35.",
@@ -13908,14 +13908,17 @@
     {
      "d": "2026-12-01",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
     }
    ],
    "auto": true,
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukG2xrpW6ywwve4tUyf",
+    "url": "",
     "opening": "not started"
-   },
-   "started_at": "2026-12-01T17:01:07+00:00"
+   }
   },
   {
    "id": "t-b3storyv-play",
@@ -14452,6 +14455,52 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "b-movespec-46707989901",
+   "tag": "movespec-46707989901",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-01",
+   "theme": "Battle Animations",
+   "title": "1 animation finished in the Move Workbench is now in the game",
+   "next": "Done: 1 animation finished in the Move Workbench is now in the game",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as movespec-46707989901. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
+  },
+  {
+   "id": "b-board-partsdefaults",
+   "tag": "board-partsdefaults",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-01",
+   "theme": "Battle Animations",
+   "title": "the settings of Tom's own picture and clips are written into the parts flow plan as the defaults, each one changeable in an admin Settings s",
+   "next": "Done: the settings of Tom's own picture and clips are written into the parts flow plan as the defaults, each one changeable in an admin Settings screen; nothing in the game changed",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukErne92E1i87HZCNk1",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-partsdefaults. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
@@ -14485,6 +14534,29 @@
    "tags": [],
    "cards": [
     "c-wanstop-stage-rose-dtmcutin-r1"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukErne92E1i87HZCNk1",
+   "title": "Candy Crusher video lengths: 3, 4, 5 and 7 seconds",
+   "first": "2026-11-30T20:37:17-08:00",
+   "last": "2026-12-01T10:00:34-08:00",
+   "tags": [
+    "candylen",
+    "candyfit",
+    "board-animreset",
+    "candylick",
+    "board-partsflow",
+    "board-partsdefaults"
+   ],
+   "cards": [
+    "c-candylen",
+    "c-candyfit",
+    "c-animreset",
+    "b-board-animreset",
+    "c-candylick",
+    "b-board-partsflow",
+    "b-board-partsdefaults"
    ]
   },
   {
@@ -14536,27 +14608,6 @@
     "b-board-chainstart",
     "t-b3storyv-play",
     "b-board-b3storyvok"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukErne92E1i87HZCNk1",
-   "title": "Candy Crusher video lengths: 3, 4, 5 and 7 seconds",
-   "first": "2026-11-30T20:37:17-08:00",
-   "last": "2026-12-01T08:57:14-08:00",
-   "tags": [
-    "candylen",
-    "candyfit",
-    "board-animreset",
-    "candylick",
-    "board-partsflow"
-   ],
-   "cards": [
-    "c-candylen",
-    "c-candyfit",
-    "c-animreset",
-    "b-board-animreset",
-    "c-candylick",
-    "b-board-partsflow"
    ]
   },
   {
@@ -22525,8 +22576,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "2e4b1859e8f936146dd71fe4585a93978c011580",
- "synced_at": "2026-12-01T17:09:29+00:00",
+ "synced": "81df1507f9f78e6420f7dba387fce4f8a4f10f21",
+ "synced_at": "2026-12-01T18:01:36+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
