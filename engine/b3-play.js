@@ -70,7 +70,7 @@ function b3ViewIcons(key) {
 
 // ---------- Where everyone stands (576 x 324) ----------
 // Someone in the Back row stands a little further from the monsters.
-function b3PartyHome(u) { const T=[null,BATTLE_POS1,BATTLE_POS2,BATTLE_POS3][B3.F.party.length]||BATTLE_POS4,p=T[u.slot]; return {cx:p.x*3+(u.row==='back'?14:0),base:p.base*3}; }
+function b3PartyHome(u) { const sh=b3StoryHome(u); if(sh) return sh; const T=[null,BATTLE_POS1,BATTLE_POS2,BATTLE_POS3][B3.F.party.length]||BATTLE_POS4,p=T[u.slot]; return {cx:p.x*3+(u.row==='back'?14:0),base:p.base*3}; }
 // Enemy slots: the front row stands around the old centre spot, the back row behind it further left. Slots stay put when someone falls.
 function b3LayoutFoes() {
   const F=B3.F,fr=F.foes.filter(f=>f.row!=='back'),bk=F.foes.filter(f=>f.row==='back'),n=F.foes.length,want=[0,96,80,68,60][n]||60;
@@ -81,6 +81,7 @@ function b3LayoutFoes() {
   // A helper of a linked foe (data/b3-foes-ch13.js `helperLink`) stands in the gap between the boss and the family, not behind the boss: the boss is drawn 2.5 times large and would hide it,
   // and knocking the helper out is the point of the fight. Every other Back foe keeps its slot.
   let hk=0; bk.forEach((f,k)=>{ const g=b3HelperOf(F,f)?B3_GAP_SPOTS[hk++%2]:null; place(f,g?g[0]:(bx[bk.length]||bx[2])[k%2],g?g[1]:(by[bk.length]||by[2])[k%2],.9); });
+  if(B3SB.on) { B3SB.key=''; b3StoryPlace(); }   // b3port1: the monsters stand where the storybook comp puts them (engine/b3-book.js)
 }
 // The spots of a linked helper (the Drill Worm's Wired Relay Hushling): right of the boss, in front of it (a lower y draws later), left of the family.
 const B3_GAP_SPOTS=[[322,300],[312,236]];
@@ -106,7 +107,7 @@ function b3FoeBox(key) { const L=B3P.foe[key],R=L.def.sprite,w=R[0].length*L.sc,
 function b3Spot(key) {
   const u=b3Unit(B3.F,key);
   if(u.side==='foe') { const b=b3FoeBox(key); return {x:b.x,y:b.y-b.h*.5,top:b.y-b.h,base:b.y,sx:Math.min(430,b.x+b.w*.5+34),sb:Math.max(190,Math.min(312,B3P.foe[key].py+4))}; }
-  const h=b3PartyHome(u),sp=BATTLE_SPRITES[u.id],H=sp.idle.length*sp.scale;
+  const h=b3PartyHome(u),sp=b3Sp(u),H=sp.idle.length*sp.scale;
   return {x:h.cx,y:h.base-H*.5,top:h.base-H,base:h.base,sx:h.cx-58,sb:h.base};
 }
 
@@ -560,7 +561,7 @@ function b3KoDraw(u,sp,cx,base,t,koE) {
 // Is this family member (by key) standing in a guard video right now?
 function b3GuardShown(key) { const u=b3Unit(B3.F,key); return !!(u&&b3cGuardClip(u)&&b3cGuarding(u)); }
 function b3DrawMember(u,t,picked) {
-  const sp=BATTLE_SPRITES[u.id],home=b3PartyHome(u),vu=B3.view.u[u.key],A=B3P.body[u.key];
+  const sp=b3Sp(u),home=b3PartyHome(u),vu=B3.view.u[u.key],A=B3P.body[u.key];
   let cx=home.cx,base=home.base,fk=B3_BODY.idle,flash=false,hop=0,CF=null,gnd=null;
   if(vu.ko) {
     const KF=b3cMemberFrame(u,vu,t,A);   // a knock-out clip plays once and its last picture is held (engine/b3-clips.js)
@@ -610,7 +611,7 @@ function b3DrawMember(u,t,picked) {
   if(gnd) bclipGround(gfx,gnd[0],gnd[1],cx,base,sp.scale);   // rose-lava-xftr: the lava pool the game draws under her (engine/clip-ground.js)
   ellipse(cx+ft.dx*sp.scale,base-1,Math.max(ft.w*sp.scale*.62,w*.3),5,'rgba(47,73,54,.34)');
   const x=Math.round(cx-w/2),y=Math.round(base-h+bl-hop);
-  B3P.at[u.key]={cx:Math.round(cx),base:Math.round(base),h:Math.round(h)};   // vfxfight1: where a library effect lands on this member
+  B3P.at[u.key]={cx:Math.round(cx),base:Math.round(base),h:Math.round(h),top:Math.round(y)};   // vfxfight1: where a library effect lands on this member
   const idle=fk===B3_BODY.idle&&!CF&&!msStateClip(u.id,'idle'),breath=idle?(.5+.5*Math.sin(t*1.7+u.slot*1.3))*.008:0;
   activeKneelCut=frame===sp.kneel&&!sp.noShift?Math.round(sp.idle.length*.62):0;
   if(breath) { gfx.save(); gfx.translate(cx,base); gfx.scale(1,1+breath); gfx.translate(-cx,-base); drawSprite(frame,sp.pal,x,y,sp.scale,{flash}); gfx.restore(); }

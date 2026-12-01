@@ -91,7 +91,7 @@ function b3cMirror(fr) {
 }
 // Where a clip fighter stands to land a move on a monster: the clip's leading point (a fist, a spray) on the monster's near side.
 function b3cStand(src,C,tgtKey) {
-  const sc=(BATTLE_SPRITES[C.owner]||{scale:1}).scale,z=b3Spot(tgtKey),b=B3P.foe[tgtKey]?b3FoeBox(tgtKey):null;
+  const sc=((BATTLE_SPRITES[C.owner]||{scale:1}).scale)*b3StoryFigKId(C.owner),z=b3Spot(tgtKey),b=B3P.foe[tgtKey]?b3FoeBox(tgtKey):null;
   const tipX=b?b.x+b.w*.5-8:z.x,tipY=z.y,dx=C.reach?C.reach[0]*sc:0,up=C.reach?C.reach[1]*sc:0;
   return {x:Math.min(548,Math.max(z.sx-30,tipX+dx)),y:Math.max(z.sb-12,Math.min(z.sb+6,tipY+up))};
 }

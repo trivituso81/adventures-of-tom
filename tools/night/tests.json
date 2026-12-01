@@ -1434,6 +1434,12 @@
    "minutes": 1
   },
   {
+   "id": "b3port_test",
+   "cmd": "python3 -I tools/b3port_test.py --stage 1",
+   "group": "g6",
+   "minutes": 4
+  },
+  {
    "id": "b3story_test",
    "cmd": "python3 -I tools/b3story_test.py",
    "group": "g6",

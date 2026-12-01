@@ -66,12 +66,12 @@ function b3gAt(R,CL,at,ids,O) {   // stageapproach1: O is the run-in, in seconds
 }
 // movebench14: a monster's attack plays a stage too. It stands on the left and faces right, so everything that is "in front of", "behind", "at the hand", "the other side" or "the way across" is mirrored for it: b3gIsFoe, b3gHomeOf, b3gDir.
 const b3gIsFoe=key=>!!key&&key[0]==='f';
-function b3gH(key) { const u=b3Unit(B3.F,key); if(u.side==='foe'&&B3P.foe[key]) return b3FoeBox(key).h; const sp=BATTLE_SPRITES[u.id]; return sp?sp.idle.length*sp.scale:60; }
+function b3gH(key) { const u=b3Unit(B3.F,key); if(u.side==='foe'&&B3P.foe[key]) return b3FoeBox(key).h; const sp=b3Sp(u); return sp?sp.idle.length*sp.scale:60; }
 const b3gHome=key=>b3PartyHome(b3Unit(B3.F,key));
 // Where a unit stands and which way it faces: {cx, base, sc, dir}; dir is 1 for a family member (faces left, toward the monsters) and -1 for a monster (faces right), so `cx - 38*dir` is in front of either.
 function b3gHomeOf(key) {
   if(b3gIsFoe(key)&&B3P.foe[key]) { const b=b3FoeBox(key); return {cx:b.x,base:B3P.foe[key].py,sc:B3P.foe[key].sc,dir:-1}; }
-  const h=B3G.at&&B3G.at.key===key?{cx:B3G.at.cx,base:B3G.at.base}:b3gHome(key),sp=BATTLE_SPRITES[b3Unit(B3.F,key).id]||{scale:1}; return {cx:h.cx,base:h.base,sc:sp.scale,dir:1};   // stageapproach1: a member who ran to the monster holds the hand and the front where he stands now
+  const h=B3G.at&&B3G.at.key===key?{cx:B3G.at.cx,base:B3G.at.base}:b3gHome(key),sp=b3Sp(b3Unit(B3.F,key))||{scale:1}; return {cx:h.cx,base:h.base,sc:sp.scale,dir:1};   // stageapproach1: a member who ran to the monster holds the hand and the front where he stands now
 }
 const b3gDir=key=>b3gIsFoe(key)?-1:1;
 // The other units on the mover's side that are up: family members for a family member, standing monsters for a monster.

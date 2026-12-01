@@ -52,6 +52,7 @@ const B3_FORECAST={
   pepWord:'Pep',
   combos:'Combos',
   turns:'Turns',
+  round:'Round',
   withP:'With {p}',
   skinWith:'{name} with {p}',
   details:'Details',

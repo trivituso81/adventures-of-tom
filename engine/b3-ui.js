@@ -48,6 +48,7 @@ function b3ShowUI(on) {
   B.classList.toggle('v3',on); B.classList.remove('v2');   // v3 marks Battle 3's own screen (b3-deck.css); battle 2 keeps v2
   $('b3-bar').hidden=!on;
   if(on) B.hidden=false;
+  b3StoryOn(on);   // the storybook frame (engine/b3-book.js): the canvas fills the screen, the turn bar and tools are laid over it
   b3SyncTools();
 }
 function b3End(result) {
@@ -152,29 +153,44 @@ function b3OpenDeck() {
 
 // ---------- The turn bar: the next 8 turns, a divider where a round ends, a ghost where the actor will land ----------
 function b3RenderBar(moved) {
-  const box=$('b3-ticks'); if(!box||!B3.F) return;
+  const box=$('b3-turns'); if(!box||!B3.F) return;
   let list;
   // A free Skill does not move anyone: the bar is the plain forecast, with the family member who is picking shown first.
   if(B3.active&&battle.state==='command'&&B3.actor&&B3.ui!=='done'&&b3Granted()===B3.actor) list=[{k:B3.actor.key,now:true,div:0,ghost:false},...b3Forecast(B3.F,8,{}).map(e=>({k:e.u.key,now:false,div:e.div,ghost:false}))];
   else if(B3.active&&battle.state==='command'&&B3.actor&&B3.ui!=='done'&&B3.pvNow&&B3.pvNow.P&&B3.pvNow.P.bar.length) {
     // What the highlighted move would really do to the bar: the actor now, then the bar as it stands after the move (the actor's next turn is the ghost).
-    let g=false; list=[{k:B3.actor.key,now:true,div:0,ghost:false},...B3.pvNow.P.bar.slice(0,8).map(e=>{ const gh=!g&&e.k===B3.actor.key; if(gh) g=true; return {k:e.k,now:false,div:e.div,ghost:gh}; })];
+    let g=false; list=[{k:B3.actor.key,now:true,div:0,ghost:false},...B3.pvNow.P.bar.map(e=>{ const gh=!g&&e.k===B3.actor.key; if(gh) g=true; return {k:e.k,now:false,div:e.div,ghost:gh}; })];
   }
   else if(B3.active&&battle.state==='command'&&B3.actor&&B3.ui!=='done') list=b3Forecast(B3.F,9,{actor:B3.actor,recovery:b3PreviewRecovery(),ghost:true}).map(e=>({k:e.u.key,now:e.now,div:e.div,ghost:e.ghost}));
   else list=B3.view.bar||[];
+  // The pieces, as the storybook comp draws them (b3story-plan R16): faces, and a Round ribbon where a new round starts.
+  let toks=[]; list.forEach(e=>{ if(e.div) toks.push({r:e.div}); toks.push(e); });
+  const g=B3SB.g,wide=g&&g.mode==='wide',max=wide?7:(g?Math.max(3,Math.min(9,Math.floor(g.turns.w*(g.mode==='short'?6/296:5/200)))):5),gi=toks.findIndex(x=>x.ghost),ri=toks.findIndex(x=>x.r);
+  if(wide&&gi>0) {   // the comp: four faces, the Round ribbon only when the landing face lies past it (the highlighted move lands in the next round), the dashed arrow, the landing face
+    const out=[]; let n=0,rib=null;
+    for(let j=0;j<gi;j++) { const x=toks[j]; if(x.r) { if(n<4) out.push(x); else rib=rib||x; continue; } if(n<4) { out.push(x); n++; } }
+    if(rib&&!out.some(x=>x.r)) out.push(rib); out.push(toks[gi]); toks=out;
+  } else {
+    let n=0,cut=toks.length; for(let j=0;j<toks.length;j++) { if(!toks[j].r) n++; if(n===max) { cut=j+1; break; } }
+    if(gi>=cut) toks=toks.slice(0,cut-1).concat([toks[gi]]); else if(gi>ri) toks=toks.slice(0,gi+1); else toks=toks.slice(0,cut);
+  }
+  while(toks.length&&toks[toks.length-1].r) toks.pop();
   // Remember where each face was, so a face that changes place slides there (a push visibly moves the monster back).
   const was={}; box.querySelectorAll('.bt-tk[data-k]').forEach(el=>{ was[el.dataset.k]=[el.offsetLeft,el.offsetTop]; });
   const seen={};
-  box.innerHTML='<span class="bt-rib-lbl">'+B3_FORECAST.turns+'</span>'+list.map(e=>{
+  box.innerHTML='<i class="fr f-scroll"></i>'+toks.map(e=>{
+    if(e.r) return '<i class="rnd b3-div" title="'+B3_FORECAST.round+' '+e.r+' starts here">'+B3_FORECAST.round+'<b>'+e.r+'</b></i>';
     const u=b3Unit(B3.F,e.k),n=seen[e.k]=(seen[e.k]||0)+1,key=e.k+'#'+n,foe=u.side==='foe';
     const flus=foe&&n===1&&((B3.view.u[e.k]||{}).st||[]).includes('flustered');
     const pm=n===1&&B3.pvNow&&B3.pvNow.P&&battle.state==='command'?B3.pvNow.moved[e.k]:null;
-    const cls='bt-tk '+(foe?'foe':'pty')+(e.now?' now':'')+(e.ghost?' ghost':'')+(moved===e.k&&n===1?' b3-moved':'')+(pm?' b3-pvm':'')+(flus?' b3-flus':'');
+    const now=!!e.now;
+    const cls='tf bt-tk '+(foe?'foe':'pty')+(now?' now':'')+(e.ghost?' ghost':'')+(moved===e.k&&n===1?' b3-moved':'')+(pm?' b3-pvm':'')+(flus?' b3-flus':'');
     const img=foe?btThumb(u.D&&u.D.art||u.id):btPortrait(u.id);
-    const badge=pm?'<i class="bt-int b3-pvb" title="'+(pm.kind==='push'?'Pushed back ':'Pulled forward ')+pm.n+' ticks">'+(pm.kind==='push'?'\u25B6':'\u25C0')+'</i>':flus?'<i class="bt-int b3-brk" title="Flustered">BREAK</i>':foe&&n===1&&B3.view.charge[e.k]?'<i class="bt-int all" title="Winding up '+btEsc(B3.view.charge[e.k])+'">!!</i>':'';
-    return (e.div?'<i class="b3-div" title="Round '+e.div+' starts here"><b>'+e.div+'</b></i>':'')+
+    const badge=pm?'<i class="bt-int b3-pvb" title="'+(pm.kind==='push'?'Pushed back ':'Pulled forward ')+pm.n+' ticks">'+(pm.kind==='push'?'▶':'◀')+'</i>':flus?'<i class="bt-int b3-brk" title="Flustered">BREAK</i>':foe&&n===1&&B3.view.charge[e.k]?'<i class="bt-int all" title="Winding up '+btEsc(B3.view.charge[e.k])+'">!</i>':'';
+    return (e.ghost?'<i class="dash"></i>':'')+
       '<div class="'+cls+'" data-k="'+key+'" title="'+btEsc(u.name)+'">'+(img?'<img alt="" src="'+img+'">':'<span>'+btEsc(u.name.charAt(0))+'</span>')+(u.letter?'<b>'+u.letter+'</b>':'')+badge+'</div>';
   }).join('');
+  if(g) Object.assign(box.style,{left:g.turns.x+'px',top:g.turns.y+'px',height:g.turns.h+'px',width:wide?g.turns.w+'px':'auto',maxWidth:g.turns.w+'px'});
   box.querySelectorAll('.bt-tk[data-k]').forEach(el=>{
     const p=was[el.dataset.k]; if(!p) return;
     const dx=p[0]-el.offsetLeft,dy=p[1]-el.offsetTop; if(Math.abs(dx)<1&&Math.abs(dy)<1) return;
@@ -186,7 +202,7 @@ function b3RenderBar(moved) {
 
 function b3Render() {
   if(!B3.F||!B3.view) return;
-  b3DeckRefresh(); b3PvCompute(); b3RenderBar(); b3RenderParty(); b3RenderDeck(); b3RenderTray(); b3RenderSheet(); b3SyncTools(); b3DeckScroll();
+  b3StoryPlace(); b3DeckRefresh(); b3PvCompute(); b3RenderBar(); b3RenderParty(); b3RenderDeck(); b3RenderTray(); b3RenderSheet(); b3SyncTools(); b3DeckScroll();
 }
 
 // WIN NOW (admin option, OPTIONS page, B7.skipBtn): every foe goes down at the next safe moment (between actions) and the fight ends on the
@@ -211,7 +227,7 @@ function b3SyncTools() {
   T.hidden=!B3.active; if(!B3.active) return;
   $('b3-exit').hidden=!(B3.cfg&&B3.cfg.lab);
   $('b3-skip').hidden=!(B7.skipBtn&&B3.cfg&&!B3.cfg.lab);   // WIN NOW: real fights only
-  const s=$('b3-speed'); s.textContent=B7.speed+'x'; s.classList.toggle('on',B7.speed===2);
+  const s=$('b3-speed'); s.querySelector('b').textContent=B7.speed+'x'; s.classList.toggle('on',B7.speed===2);
   const d=$('b3-sw'); if(d) { const on=b3Details(); d.classList.toggle('on',on); d.setAttribute('aria-pressed',on); d.setAttribute('aria-checked',on); }
 }
 function b3Speed() { b7ToggleSpeed(); b3SyncTools(); b3Say('Battle speed '+B7.speed+'x.'); }

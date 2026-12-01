@@ -1,0 +1,60 @@
+/* b3-book.css (cards c-b3port1 to c-b3port5; plan claude/b3story-plan.md "Port to the game"): the storybook battle screen's painted frames and pieces, Battle 3 only (#battle.v3).
+   The measure is the approved mock (battle-story.html, source claude/battleux-mock2/src/app.css, ui.css). Colours here are the mock's own and are named --s-*,
+   because the game's menu colours (--cream, --coral, --green) are other values. Pictures: art/ui/battle/ (cut from the mock's battle-story/ui/). Geometry: engine/b3-book.js. */
+@font-face{font-family:'Fraunces';src:url('fonts/fraunces.woff2') format('woff2');font-weight:100 900;font-display:swap}
+#battle.v3 #b3-app{--s-paper:#f6ead0;--s-ink:#2e1c10;--s-gold:#f0bb3c;--s-green:#2f7d4a;--s-coral:#b4503f;--s-disp:'Fraunces',Georgia,serif;--s-text:'Figtree',system-ui,sans-serif}
+/* painted frames: nine-slice pictures laid behind a box (the mock's .fr and f-* classes) */
+#b3-app .fr{position:absolute;inset:0;pointer-events:none;z-index:0}
+#b3-app .fr~*{position:relative;z-index:1}
+#b3-app .f-scroll{border-style:solid;border-color:transparent;border-width:0 28.3px 0 25.9px;border-image:url(art/ui/battle/scroll.webp) 0 71 0 65 fill / 0 28.3px 0 25.9px round}
+#b3-app .f-tag{border-style:solid;border-color:transparent;border-width:8.2px;border-image:url(art/ui/battle/tag.webp) 18 18 18 18 fill / 8.2px 8.2px 8.2px 8.2px stretch}
+/* the layer that holds the turn bar and the tools: the mock's design, scaled by z (engine/b3-book.js b3StoryPlace), over the whole battle screen */
+#battle.v3 #b3-app #b3-bar{position:absolute;left:0;top:0;display:block;padding:0;gap:0;overflow:visible;pointer-events:none;transform-origin:0 0;z-index:22;color:var(--s-ink);font-family:var(--s-text)}
+#battle.v3 #b3-app #b3-bar[hidden]{display:none}
+#battle.v3 #b3-app #b3-bar>*{pointer-events:auto}
+/* turn bar: the scroll */
+#b3-turns{position:absolute;display:flex;align-items:center;gap:5px;padding:0 21px 0 18px;white-space:nowrap;z-index:22}
+#b3-turns .fr{inset:-5px -7px -9px -6px}
+#b3-turns .tf{position:relative;flex:none;width:40px;height:40px;border-radius:50%;border:2.5px solid #b98a3c;box-shadow:0 0 0 1.5px #4a2f14,inset 0 0 0 1px #4a2f14;background:#f3e6c3;transition:none}
+#b3-turns .tf img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+#b3-turns .tf>span{display:flex;width:100%;height:100%;align-items:center;justify-content:center;font:800 16px var(--s-disp);color:var(--s-ink)}
+#b3-turns .tf.now,#b3-turns .tf.ghost{width:60px;height:60px;border-width:3px}
+#b3-turns .tf.b3-pvm{box-shadow:0 0 0 1.5px #4a2f14,0 0 0 4.5px var(--s-coral)}
+#b3-turns .tf.b3-moved{box-shadow:0 0 0 1.5px #4a2f14,0 0 0 4.5px var(--s-gold),0 0 9px 4px var(--s-gold);z-index:2}
+#b3-turns .tf.b3-flus img{transform:rotate(-16deg);filter:saturate(.45)}
+#b3-turns .tf b{position:absolute;left:-2px;bottom:-4px;font:800 12px/1 var(--s-text);color:var(--s-ink);text-shadow:0 0 2px #fff,0 0 2px #fff}
+#b3-turns .tf .bt-int{position:absolute;right:-6px;top:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--s-coral);color:#fff;font:800 13px/20px var(--s-text);text-align:center;border:1.5px solid #fff;padding:0 4px;box-shadow:none;font-style:normal}
+#b3-turns .tf .bt-int.b3-brk{background:#e7a019;font-size:9px;padding:0 3px}
+#b3-turns .tf .bt-int.b3-pvb{background:var(--s-gold);color:var(--s-ink);font-size:10px;padding:0 3px}
+#b3-turns .rnd{flex:none;align-self:flex-start;width:39px;height:56px;margin:5px 0 0;padding-top:7px;background:url(art/ui/battle/ribbon.webp) center/100% 100% no-repeat;color:#fbe9cf;font:600 12.5px/1.05 var(--s-text);text-align:center;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));font-style:normal}
+#b3-turns .rnd b{display:block;font:700 20px/1.05 var(--s-text);position:static;color:#fbe9cf;text-shadow:none}
+#b3-turns .dash{flex:1 1 24px;min-width:22px;height:0;border-top:2.5px dashed #6a4a2a;position:relative;margin:0 7px}
+#b3-turns .dash:after{content:"";position:absolute;right:-2px;top:-7.5px;width:9px;height:9px;border-right:2.5px solid #6a4a2a;border-top:2.5px solid #6a4a2a;transform:rotate(45deg)}
+.sb-short #b3-turns,.sb-up #b3-turns{gap:5px;padding:0 24px 0 18px}
+.sb-short #b3-turns .tf,.sb-up #b3-turns .tf{width:28px;height:28px;border-width:2px}
+.sb-short #b3-turns .tf.now,.sb-short #b3-turns .tf.ghost,.sb-up #b3-turns .tf.now,.sb-up #b3-turns .tf.ghost{width:38px;height:38px}
+/* tools: hanging tags (Speed, Details, Exit, Win now) */
+#b3-tools{position:absolute;display:flex;gap:10px;align-items:flex-start;z-index:24}
+#b3-tools[hidden]{display:none}
+#b3-tools [hidden]{display:none}
+#b3-tools .tb{position:relative;min-width:44px;height:52px;padding:17px 0 0;display:flex;justify-content:center;align-items:flex-start;color:#3d2817;cursor:pointer;font:inherit;background:none;border:0;margin:0}
+#b3-tools .tb .str{position:absolute;left:50%;top:0;width:18px;height:18.5px;margin-left:-9px;background:url(art/ui/battle/string.webp) center top/100% 100% no-repeat}
+#b3-tools .tgf{position:relative;height:28px;min-width:34px;padding:0 9px;display:flex;align-items:center;justify-content:center}
+#b3-tools .tgf .fr{inset:-2px}
+#b3-tools .tgf b{display:flex;align-items:center;gap:7px;font:700 13.5px/1 var(--s-text);white-space:nowrap}
+#b3-tools .tb.on .tgf b{color:#7a4a00}
+#b3-tools .tg{width:34px;height:17px;border-radius:9px;background:#5a4030;position:relative;border:1.5px solid #3a2414;flex:none}
+#b3-tools .tg:after{content:"";position:absolute;left:0;top:-1px;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1b8,#c99a3c);border:1px solid #3a2414;transition:left .15s}
+#b3-tools .tb.on .tg{background:var(--s-green)}
+#b3-tools .tb.on .tg:after{left:16px}
+#battle.v3 #b3-app #b3-tools:focus-within{outline:none}
+#b3-tools .tb:focus-visible{outline:3px solid #fff0bf;outline-offset:1px}
+/* upright: the Details switch lives in the deck's header (b3-deck.css), so the tag is not shown there */
+.sb-up #b3-tools #b3-sw{display:none}
+/* the canvas fills the battle screen on a wide screen; the old list, tray and cards are laid over it (their own look, until the next cards).
+   Short and upright screens keep the old grid until card c-b3port5 (the packed forms). */
+#battle.v3 #b3-app.sb-wide{background:#1a130d}
+#battle.v3 #b3-app.sb-wide .battle-stage{z-index:0}
+#battle.v3 #b3-app.sb-wide #b3-side{grid-area:1/1/-1/-1;position:absolute;z-index:21;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(20,10,5,.5)}
+#battle.v3 #b3-app.sb-wide #b3-tray{grid-area:1/1/-1/-1;position:absolute;z-index:21;border-radius:12px;box-shadow:0 4px 14px rgba(20,10,5,.5);align-self:auto;margin:0}
+#battle.v3 #b3-app.sb-wide #b3-sheet{z-index:30}
