@@ -8101,6 +8101,35 @@
      }
     ]
    }
+  },
+  "v-move-crunchy-sugar-cube-pop-t2": {
+   "lane": "vid",
+   "anim": "move:crunchy_sugar_cube_pop",
+   "who": "grace",
+   "take": 2,
+   "route": "own",
+   "prompt": "",
+   "promptRev": 0,
+   "start": "",
+   "note": "Your own video",
+   "cap": 0,
+   "at": "2026-12-01T02:54:42Z",
+   "state": "queued",
+   "since": "2026-12-01T02:54:42Z",
+   "run": 0,
+   "fal": null,
+   "tries": 0,
+   "cost": 0,
+   "why": "",
+   "do": "",
+   "result": null,
+   "use": null,
+   "left": false,
+   "dry": false,
+   "replay": "uploads/vid-move-crunchy-sugar-cube-pop-t2-1796093677.mp4",
+   "id": "v-move-crunchy-sugar-cube-pop-t2",
+   "kind": "video",
+   "flip": false
   }
  }
 }
