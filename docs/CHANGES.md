@@ -1,3 +1,10 @@
+## 2026-12-01 (6): Art Library bake, banner-leave-tom (`artbake1716`, made by the art-bake Action)
+
+- Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
+- banner-leave-tom: `bake_party_banner.py ` ran from art/raw/characters/banner-leave-tom-v1.png
+- FAILED to bake stage-rose-nerds (art/raw/props/stage-rose-nerds-v1.png): art_bake: bake_stage.py failed for stage-rose-nerds (rose/nerdgrape)
+- Not seen on the phone yet. If something is stale, press RELOAD on the title screen first.
+
 ## 2026-12-01 (5): Art Library bake, 16 entries (`artbake1701`, made by the art-bake Action)
 
 - Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
