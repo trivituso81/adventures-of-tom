@@ -15231,6 +15231,29 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "b-board-partsflow3card",
+   "tag": "board-partsflow3card",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-01",
+   "theme": "Game Shell",
+   "title": "the Tom card of phase 3 names Chocolate Sharesies, because Nerds Toss was built by hand meanwhile",
+   "next": "Done: the Tom card of phase 3 names Chocolate Sharesies, because Nerds Toss was built by hand meanwhile",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFoDcKBKFCLpGycgGP",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-partsflow3card. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
@@ -15284,14 +15307,16 @@
    "url": "https://claude.ai/code/session_01RXeukFoDcKBKFCLpGycgGP",
    "title": "Parts flow 2: the Pictures step",
    "first": "2026-12-01T12:40:13-08:00",
-   "last": "2026-12-01T14:09:02-08:00",
+   "last": "2026-12-01T14:11:27-08:00",
    "tags": [
     "partsflow2",
-    "partsflow3"
+    "partsflow3",
+    "board-partsflow3card"
    ],
    "cards": [
     "c-partsflow2",
-    "c-partsflow3"
+    "c-partsflow3",
+    "b-board-partsflow3card"
    ]
   },
   {
@@ -23391,8 +23416,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "8afc10bd0a48785f9d68df1617229a8b1255862d",
- "synced_at": "2026-12-01T22:09:55+00:00",
+ "synced": "e8ccb6c33511a56fcd4431db5eb093ac4641e7f1",
+ "synced_at": "2026-12-01T22:12:20+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
