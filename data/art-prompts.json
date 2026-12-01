@@ -29113,8 +29113,21 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/characters/banner-leave-tnb-v1.png",
+     "date": "2026-12-01",
+     "from": "v1",
+     "at": 1796165657490,
+     "srv": "banner-leave-tnb@20261201T003235",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "banner-leave-tnb",
    "tab": "Characters",
