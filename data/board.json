@@ -13603,6 +13603,38 @@
    ],
    "created": "2026-11-30",
    "changed": "2026-11-30"
+  },
+  {
+   "id": "c-b3story-u2",
+   "tag": "b3storyu2",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle System",
+   "title": "Battle screen mock: crests whole and drawn clean",
+   "next": "Fix the two Vibe crests in the mock: cut off on the left, and the maroon one has a smeared background.",
+   "blocks": [],
+   "after": "nothing for Tom: c-b3port1",
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
+    "opening": "not started"
+   },
+   "prompt": {
+    "what": "Fixes the two Vibe crests in the battle screen mock.",
+    "before": [
+     "Nothing: it is being done in the conversation where Tom reported it."
+    ],
+    "model": "Claude Fable 5.2 (in the conversation that built the mock)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md and claude/b3story-plan.md section I4, then card c-b3story-u2 in data/board.json. Fix the crests in claude/battleux-mock2/src/ and ship as b3storyu2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Tom, 11-30 20:29: \"the crests are cut off on the elft side, the craft artist cresit background color is all strange\"."
+    }
+   ]
   }
  ],
  "sessions": [
