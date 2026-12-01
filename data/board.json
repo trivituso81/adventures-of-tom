@@ -11021,7 +11021,7 @@
    "created": "2026-11-30",
    "changed": "2026-12-01",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukG2rfCMBrSmRwfZASp",
+    "url": "https://claude.ai/code/cse_01RXeukFDGh8AQUCoxc3ZQfg",
     "opening": "not started"
    },
    "prompt": {
@@ -11049,9 +11049,21 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Rescue started (Quiet: the conversation may have stopped). One automatic session decides: finish it, back to Tom, start next, or retire."
     }
    ],
-   "auto": true
+   "auto": true,
+   "rescue": {
+    "at": "2026-12-01T16:28:41+00:00",
+    "n": 1,
+    "why": "Quiet: the conversation may have stopped",
+    "url": "https://claude.ai/code/cse_01RXeukFDGh8AQUCoxc3ZQfg",
+    "prev": "https://claude.ai/code/session_01RXeukG2rfCMBrSmRwfZASp"
+   },
+   "started_at": "2026-12-01T16:28:41+00:00"
   },
   {
    "id": "c-b3port4",
@@ -13588,7 +13600,8 @@
     "why": "Quiet: the conversation may have stopped",
     "url": "https://claude.ai/code/cse_01RXeukFHukQQym2Xrg4Gjsh",
     "prev": "https://claude.ai/code/session_01RXeukExPjyUMdDn3Z5UB4B"
-   }
+   },
+   "quiet": true
   },
   {
    "id": "b-wanbulk-tmovefile1make-46599821733",
@@ -13930,6 +13943,29 @@
     "url": "https://claude.ai/code/cse_01RXeukFHukQQym2Xrg4Gjsh",
     "opening": "rescue of c-wanstop-stage-rose-dtmcutin-r1"
    }
+  },
+  {
+   "id": "b-board-pizzaname",
+   "tag": "board-pizzaname",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-01",
+   "theme": "Game Shell",
+   "title": "TNB's pizza Vibe will be named Slice King; nothing in the game changed",
+   "next": "Done: TNB's pizza Vibe will be named Slice King; nothing in the game changed",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGzwb35z5AxJBsn8Y4",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-pizzaname. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
@@ -13941,6 +13977,28 @@
    "tags": [],
    "cards": [
     "c-wanstop-stage-rose-dtmcutin-r1"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGzwb35z5AxJBsn8Y4",
+   "title": "Three proposals: TNB's Scream King becomes a pizza Vibe",
+   "first": "2026-11-30T16:18:32-08:00",
+   "last": "2026-12-01T08:27:49-08:00",
+   "tags": [
+    "pizzavibe-plan",
+    "board-pizzafunny",
+    "board-pizzarows",
+    "board-pizzapick",
+    "board-pizzabuildplan",
+    "board-pizzaname"
+   ],
+   "cards": [
+    "c-pizza-plan",
+    "b-board-pizzafunny",
+    "b-board-pizzarows",
+    "b-board-pizzapick",
+    "b-board-pizzabuildplan",
+    "b-board-pizzaname"
    ]
   },
   {
@@ -14144,26 +14202,6 @@
     "c-animreset",
     "b-board-animreset",
     "c-candylick"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGzwb35z5AxJBsn8Y4",
-   "title": "Three proposals: TNB's Scream King becomes a pizza Vibe",
-   "first": "2026-11-30T16:18:32-08:00",
-   "last": "2026-11-30T20:36:12-08:00",
-   "tags": [
-    "pizzavibe-plan",
-    "board-pizzafunny",
-    "board-pizzarows",
-    "board-pizzapick",
-    "board-pizzabuildplan"
-   ],
-   "cards": [
-    "c-pizza-plan",
-    "b-board-pizzafunny",
-    "b-board-pizzarows",
-    "b-board-pizzapick",
-    "b-board-pizzabuildplan"
    ]
   },
   {
@@ -21941,8 +21979,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "cd49ddd08e10a009576fb6b7bdc78dcbd50109ea",
- "synced_at": "2026-12-01T10:19:46+00:00",
+ "synced": "c0956c0fd6f3472989a1af7d43a01227f31307c7",
+ "synced_at": "2026-12-01T16:28:42+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
