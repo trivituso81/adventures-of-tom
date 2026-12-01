@@ -13964,7 +13964,7 @@
    "id": "c-candylick2",
    "tag": "candylick2",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Just One Lick: fix the lick count (take 3 licked about three times)",
@@ -13989,6 +13989,10 @@
     {
      "d": "2026-11-30",
      "t": "Tom (21:24) on take 3 (v-move-lamb-tuck-ankle-tackle-t3): \"It kept her look, her spot and the lollipop, but she licks about three times and pauses with her hands at her pocket. Change ONE thing ... to fix the lick count.\""
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   }
@@ -14012,6 +14016,16 @@
    "tags": [],
    "cards": [
     "c-gracestage"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukFSPUm1WRiCJoqCEDu",
+   "title": "Just One Lick: fix the lick count (take 3 licked about three times)",
+   "first": "2026-11-30T21:29:54-08:00",
+   "last": "2026-11-30T21:29:54-08:00",
+   "tags": [],
+   "cards": [
+    "c-candylick2"
    ]
   },
   {
@@ -21884,8 +21898,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "12d32f3f4bc240fcebadeace1d65e13b62572339",
- "synced_at": "2026-12-01T05:19:21+00:00",
+ "synced": "d084bd403027e99a587d482a99e602154f3ea8ec",
+ "synced_at": "2026-12-01T05:30:54+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
