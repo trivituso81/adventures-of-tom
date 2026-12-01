@@ -22371,8 +22371,8 @@
  "night": {
   "enabled": true,
   "max": 5,
-  "from": 23,
-  "to": 6,
+  "from": 24,
+  "to": -1,
   "fixes_until": 7,
   "tz": "America/Los_Angeles",
   "log": {
