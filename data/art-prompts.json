@@ -18302,8 +18302,21 @@
    "group": "Battle effects"
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 2,
+     "file": "art/raw/props/prop-vfx-detonation-pops-v3.png",
+     "date": "2026-12-01",
+     "from": "v1",
+     "at": 1796083264734,
+     "srv": "prop-vfx-detonation-pops@20261129T180200",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vfx-detonation-pops",
    "tab": "Props",
