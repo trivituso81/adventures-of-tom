@@ -11708,10 +11708,10 @@
    "id": "c-b3port1",
    "tag": "b3port1",
    "lane": "claude",
-   "col": "up",
+   "col": "wait",
    "theme": "Battle System",
    "title": "Battle screen in the game 1: frame and standing spots",
-   "next": "On hold: you asked for two more mock passes (b3storyt, then b3storyu) before anything is built into the game. This card waits on your sign-off of the second pass.",
+   "next": "On hold: you asked for two more mock passes (b3storyt, then b3storyu) before anything is built into the game. This card waits on the card Battle screen mock pass 2 and your sign-off of it.",
    "blocks": [
     "c-b3port2"
    ],
@@ -11748,7 +11748,8 @@
      "d": "2026-11-30",
      "t": "Unblocked by the board: nothing was left for it to wait on."
     }
-   ]
+   ],
+   "waiting_on": "claude"
   },
   {
    "id": "c-b3port2",
@@ -12212,7 +12213,7 @@
    "col": "prog",
    "theme": "Battle System",
    "title": "Battle screen mock pass 1: formations and combat callouts",
-   "next": "In progress: pass 1 of two on the mock before the game build: 2 to 5 monster formations with a pinned boss plate and foot pills, and the combat callouts (numbers, stamps, status pills, stage ribbon) with test buttons.",
+   "next": "Done: pass 1 is in the mock. Formations with a pinned boss plate and foot pills, and the combat callouts (numbers, stamps, status pills, stage ribbon, meter news on its meter) with a Test bar. Your look is the card Battle screen mock pass 1: look at formations and callouts.",
    "created": "2026-11-30",
    "changed": "2026-11-30",
    "chat": {
@@ -12238,7 +12239,7 @@
      "t": "Started: the conversation claimed this card."
     }
    ],
-   "after": "nothing for Tom: end"
+   "after": "t-b3storyt-play"
   },
   {
    "id": "c-deskedit",
@@ -12473,6 +12474,62 @@
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30"
+  },
+  {
+   "id": "t-b3storyt-play",
+   "lane": "tom",
+   "ask": "play",
+   "where": "phone",
+   "col": "up",
+   "theme": "Battle System",
+   "title": "Battle screen mock pass 1: look at formations and callouts",
+   "next": "On the Duo held sideways open https://trivituso81.github.io/adventures-of-tom/battle-story.html?v=b3storyt and tap Test in the bottom right corner. Try the four formations and the five callout previews. Look at: where the monsters stand, the pinned boss plate, the foot pills, and how the numbers, stamps, pills and ribbons read and time. All good unblocks the card Battle screen mock pass 2: ranks, three members, KO, Casual.",
+   "blocks": [
+    "c-b3story-u"
+   ],
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Added by b3storyt (card c-b3story-t). Tom, 11-30 16:08: \"Deploy battle-story.html?v=b3storyt, verify on Duo unfolded landscape and desktop landscape with screenshots, and share the link + summary.\""
+    }
+   ]
+  },
+  {
+   "id": "c-b3story-u",
+   "tag": "b3storyu",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle System",
+   "title": "Battle screen mock pass 2: ranks, three members, KO, Casual",
+   "next": "Waits on your look at pass 1. Then adds to the mock: Ranks 1 to 3, a 3-member party, KO and Pick-Me-Up, Casual Mode and the chapter 20 Tag-In, plus your notes on pass 1. Then: tap the card, Copy prompt, NEW conversation on Claude Sonnet 5.5, effort high.",
+   "blocks": [
+    "c-b3port1"
+   ],
+   "after": "nothing for Tom: c-b3port1",
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "prompt": {
+    "what": "Builds pass 2 of the mock sign-off: Ranks 1 to 3, a 3-member party, KO and Pick-Me-Up, Casual Mode and the chapter 20 Tag-In, plus Tom's notes on pass 1.",
+    "before": [
+     "Finish your card Battle screen mock pass 1: your look at formations and callouts (All good, or Something is wrong with your notes). Then open a NEW conversation, choose Claude Sonnet 5.5, set effort to high, and paste the prompt."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: how each of the five cases looks in the storybook screen has to be worked out; none of the three Fable conditions holds)",
+    "effort": "high (five new cases designed and built in one page)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/b3story-plan.md (sections Fine tune 2, F8 to F11, G and H; H is pass 1 and its rules stay locked), then card c-b3story-u in data/board.json and the note and answer on Tom's card t-b3storyt-play. Your first push is the commit board: start c-b3story-u. Mock only (claude/battleux-mock2/src/, built by build.py into battle-story.html): do not touch engine/b3-play.js, data/b3-status.js or any game file. Duo unfolded sideways (951 x 648) and desktop (1440 x 900) only; the short and upright layouts keep what they have. First apply Tom's notes on pass 1, each by the smallest change. Then add to the mock, each with a preset or a trigger in the Test bar and a check in tools/b3story_test.py: (1) Ranks 1 to 3: how a move's rank shows in the list and what a Vibe with fewer unlocked moves looks like; (2) a 3-member party: where three stand, three cards, the list's steps; (3) a knocked-out member and Pick-Me-Up: the field figure, the card, the list of the member who can revive, the callouts; (4) Casual Mode: what changes on the screen; (5) the chapter 20 Tag-In. Read data/b3-rules.js, data/b3-kit-*.js, engine/b3-progress.js and docs/BATTLE3.md for the facts of each (ranks, Pick-Me-Up, Casual, Tag-In) before drawing anything, and write what you found and decided as section I of the plan. Keep every locked rule of F8 to F11 and H. Run python3 tools/b3story_test.py and python3 tools/smoke.py, look at screenshots at both sizes. Create Tom's play card t-b3storyu-play in the same push (ask play, where phone, blocks c-b3port1): what to look at, by Test bar button. When Tom signs that card off, the next session adds the lines of H and I to the review list G4 and to cards c-b3port1 to c-b3port5 before the game build starts. Build name b3storyu; set this card's after to t-b3storyu-play in that push. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Added by b3storyt. Tom, 11-30 16:08: \"Hold Ranks 1-3, 3-member party, KO/Pick-Me-Up, Casual Mode, and Ch. 20 Tag-In for b3storyu right after I review b3storyt.\""
+    }
+   ]
   }
  ],
  "sessions": [
