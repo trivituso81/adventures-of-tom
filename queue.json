@@ -8452,8 +8452,8 @@
    "note": "",
    "cap": 1,
    "at": "2026-12-01T05:16:03Z",
-   "state": "checking",
-   "since": "2026-12-01T05:19:21Z",
+   "state": "done",
+   "since": "2026-12-01T05:20:19Z",
    "run": 46581696979,
    "fal": {
     "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -8466,7 +8466,29 @@
    "cost": 0.5,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/move-lamb-tuck-ankle-tackle/t3.js",
+    "img": "takes/move-lamb-tuck-ankle-tackle/t3.webp",
+    "frames": 48,
+    "kb": 715,
+    "words": "0 to 141 step 3, impact 105, 1.5x",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "vision p_same: Facial expressions, hair position, and body poses change across frames.; Face, eyes, mouth, and hair change shape and expression across frames.",
+      "vision p_parts: Eyes change shape and expression; hands change shape when holding lollipop.; Eyes, mouth, and hand shapes change; skin color varies slightly."
+     ],
+     "faults": [
+      "p_parts",
+      "p_same"
+     ],
+     "vision_ran": true,
+     "spent": 0.0109,
+     "error": null,
+     "words": "The clip gate flags this take: vision p_same: Facial expressions, hair position, and body poses change across frames.; Face, eyes, mouth, and hair change shape and expression across frames.; vision p_parts: Eyes change shape and expression; hands change shape when holding lollipop.; Eyes, mouth, and hand shapes change; skin color varies slightly.."
+    },
+    "n": 3
+   },
    "use": null,
    "left": false,
    "dry": false,
