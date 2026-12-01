@@ -7906,15 +7906,35 @@
    "note": "Your edit of take 2",
    "cap": 0,
    "at": "2026-12-01T01:58:12Z",
-   "state": "checking",
-   "since": "2026-12-01T01:58:57Z",
+   "state": "done",
+   "since": "2026-12-01T01:59:36Z",
    "run": 46557481472,
    "fal": null,
    "tries": 1,
-   "cost": 0,
+   "cost": 0.0,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/body-tom-ko/t3.js",
+    "img": "takes/body-tom-ko/t3.webp",
+    "frames": 58,
+    "kb": 1006,
+    "words": "0 to 114 step 2, 1.5x",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "ko_forward: ends 1% of the height in front of where it stood (falls forward, should fall backwards)"
+     ],
+     "faults": [
+      "ko_forward"
+     ],
+     "vision_ran": false,
+     "spent": 0.0,
+     "error": null,
+     "words": "The clip gate flags this take: ko_forward: ends 1% of the height in front of where it stood (falls forward, should fall backwards)."
+    },
+    "n": 3
+   },
    "use": null,
    "left": false,
    "dry": false,
