@@ -767,3 +767,11 @@ Tom, 12-01 01:35, with the picture `claude/battleux-mock2/comp/comp-1201-select.
 
 The Combo names of R20, the Rank rows of R21, Casual Mode (R22) and the drawn crests (R28) stand. The mock's checks: `pass1_check` (the scroll on every row of eight states with Details off and on; Use; title; position and pointer per member) in `tools/b3story_test.py`.
 
+### Built: c-b3port2b (b3port2b, 2026-12-01): the selected move and its detail scroll in the game
+
+- **Where it is.** `b3PlaceScroll` (replaces `b3PlaceRibbon`) and the title lines in `b3RenderList`, `engine/b3-book.js`; the geometry in `b3StoryGeo` (R29 and the 25 percent of fix-b3storyv-play); CSS block `b3port2b` in `b3-book.css` (the mock's block b3storyv with `#b3-list`); words `turnOf`, `choose`, `use` in `B3_FORECAST` (`data/b3-ux-words.js`).
+- **The 25 percent.** Tom's fix card on the mock (fix-b3storyv-play, "the frame should be increased by 25%") made the list beside one monster 400 px wide (320 times 1.25, right edge unchanged). The game now does the same; with several monsters it stays 280.
+- **Use.** The scroll's Use button carries the row's `data-i`, so the game's own click handler plays it (`b3Pick` on the highlighted row, then `b3Use`); a move the member cannot pay for has the button `disabled`.
+- **Purged.** `b3PlaceRibbon`, the ribbon CSS and keyframes, the row growth (`dataset.grown`), the pointer's `hid` class, the shared steps of the list (R10, R23 as written for the steps) and the ribbon tests. The rows of stage 2 are strict again (the WAITING wrapper is gone).
+- **Checks.** `python3 tools/b3port_test.py --stage 2`: parity rows for the list, the scroll, Use and Choose an ability; `check_scroll` (R29 to R35, every member, top, middle and bottom row, Details off and on, at 951 x 648 and 1440 x 900); `check_use_button` (R34).
+
