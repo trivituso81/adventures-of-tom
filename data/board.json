@@ -12443,7 +12443,7 @@
    "id": "c-gracestage",
    "tag": "gracestage1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "title": "Grace's ten unwritten moves: real body prompts and staging",
    "next": "Ten of Grace's twelve moves (and her Glue Trap counter) have no written video prompt. The Battle Guide shows a stock filler sentence for them (hand something over, toss, push both palms, lunge). This card writes a real prompt and staging for each one from Grace herself: squishies, bedazzle gun, violin, drawing, gymnastics. Nothing for Tom until it ships.",
@@ -12459,7 +12459,7 @@
     "before": [
      "Nothing to do first."
     ],
-    "model": "Claude Opus 5.5 (row D: video prompts Tom judges by taste)",
+    "model": "Claude Fable 5.2 (row E, condition 3: Tom asked this conversation to write them)",
     "effort": "medium (the pattern and the steps are written: Rose's session and the staging plan)",
     "text": "Board card c-gracestage. Read CLAUDE.md, claude/move-staging-plan.md, claude/grace-moves-feedback.md, claude/move-fun-review.md, data/b3-kit-grace.js and the rosestage1 entry in docs/CHANGES.md. In data/guide-anims.json eleven Grace rows have promptSource rule-draft: needoh_stretch_pass, colossal_diamond_gold_dumpling, glitter_brush_flick, open_string_violin_screech, bedazzle_gun_glue_trap and its answer, masterpiece_portrait_makeover, five_six_seven_eight, jazz_hands_cartwheel, good_scrunchie_pirouette, grand_jete_spotlight_finale. Those are stock sentences from personDraft in tools/guidegen/build_map.js, not written prompts. For each one write a body prompt file (tools/art-library/prompts/, named like wan-grace-squeeze-v5.txt, version v1) in the pattern of the approved wan-grace-squeeze-v5.txt and Rose's wan-rose-*-v1.txt, a job in tools/art-library/wangen-jobs.json, and the stage section of its spec in data/moves/, following the ladder in the staging plan (each rank visibly bigger, the last move of each Vibe a set piece). Every motion must be something a real 9 year old would do and must come from Grace: her squishies (orange rubber duck, purple highland cow, pink glitter dice, the Sparkling Diamond Gold Dumpling Squishy), her bedazzle gun, first-year violin, drawing, gymnastics. The joke is in the body and face, said once, with a number of times and a held end pose; no left or right, nothing behind her back, one held prop at most, anything that leaves her hand is drawn by the stage. Make no video and start no paid run. Run node tools/guidegen/build_map.js --check, python3 -I tools/movestage_test.py and python3 tools/battle_guide_test.py; the full game test is skipped only if no file index.html loads changed. Ship as gracestage1 with a Tom card (ask animations) that lists the ten moves to make in ADMIN > BATTLE GUIDE > Grace. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
@@ -12467,6 +12467,10 @@
     {
      "d": "2026-11-30",
      "t": "Tom: \"why are grace's animation prompts so terribly boring?\" Cause (fact): 11 of her 13 move rows in data/guide-anims.json are rule-draft, the stock sentence build_map.js writes when nobody wrote a prompt (4 with \"thrusts both palms forward as if casting a spell\", 5 with \"lunges forward once ... as if making the move\", 2 with \"hand something over\" or \"tossing something small\"). Only Soup-Dumpling Squeeze and Crunchy Sugar-Cube Pop were written. Rose got her twelve in rosestage1; Grace never had that session. Card added."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Tom, same conversation: \"i want you to write them\". This conversation does the card."
     }
    ]
   }
