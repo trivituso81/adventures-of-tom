@@ -13431,6 +13431,38 @@
     }
    ],
    "done": "2026-11-30"
+  },
+  {
+   "id": "c-throwstage1",
+   "tag": "throwstage1",
+   "title": "Thrown things: the game draws the object, not the video",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "up",
+   "next": "In progress: NeeDoh Stretch Pass is the first move rebuilt this way (the toy leaves Grace's hand as a game object, flies to the family member, and the result shows on them when it lands).",
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Rebuild NeeDoh Stretch Pass so the toy is drawn by the game from Grace's hand to the family member, and the result shows on that member when it lands.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Fable 5.2 (started by Tom in chat)",
+    "effort": "medium",
+    "text": "Read docs/CHANGES.md entry throwstage1 and claude/move-staging-plan.md section 2. Open data/moves/move-needoh-stretch-pass.json and play the move in the Move Workbench preview (python3 -I tools/movebench/preview_test.py). Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFD4o9Jq5qQyG3qJCs",
+    "opening": "\"We need a different approach for moves like this\""
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Tom (19:30, with a screen recording of NeeDoh Stretch Pass): \"We need a different approach for moves like this - because transitions between the animation and an enemy or to another player are looking bad. Also, why is there no indicator on the effect his move has on Tom?\""
+    }
+   ]
   }
  ],
  "sessions": [
