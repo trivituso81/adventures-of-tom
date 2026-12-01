@@ -15062,7 +15062,7 @@
    "id": "c-nerdstoss1",
    "tag": "nerdstoss1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Nerds Toss: built from Tom's two videos",
@@ -15095,9 +15095,14 @@
     {
      "d": "2026-12-01",
      "t": "nerdstoss1: assembly written (5 parts, 4.7 s, limit 5 s), two clips baked (rose_nerds_take, rose_nerds_toss, new bake_clip --stand), engine got tint, scale, say, if_target_has and stage.anchors, one Art Library entry stage-rose-nerd (not generated), four Rose lines. Old rose_lava, rose/cushion and THREE NERDS! are kept until the Nerd is baked and the move plays in a real fight (card c-nerdstoss2)."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as nerdstoss1: Nerds Toss is a timeline of parts built from Tom's two videos"
     }
    ],
-   "after": "t-nerdstoss1-art"
+   "after": "t-nerdstoss1-art",
+   "done": "2026-12-01"
   },
   {
    "id": "t-nerdstoss1-art",
@@ -15215,8 +15220,10 @@
    "url": "https://claude.ai/code/session_01RXeukEToY4Ky9JWnh6Lgve",
    "title": "Nerds Toss: built from Tom's two videos",
    "first": "2026-12-01T13:07:50-08:00",
-   "last": "2026-12-01T13:07:50-08:00",
-   "tags": [],
+   "last": "2026-12-01T13:46:46-08:00",
+   "tags": [
+    "nerdstoss1"
+   ],
    "cards": [
     "c-nerdstoss1"
    ]
@@ -23318,8 +23325,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "be1e9a39372fc9b651c5ef21eeb2a29ac6036132",
- "synced_at": "2026-12-01T21:08:43+00:00",
+ "synced": "b3d7b4db9afdb4c1678427298b8ce4edad4750ee",
+ "synced_at": "2026-12-01T21:47:41+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
