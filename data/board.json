@@ -15062,7 +15062,7 @@
    "id": "c-nerdstoss1",
    "tag": "nerdstoss1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Nerds Toss: built from Tom's two videos",
@@ -15087,6 +15087,10 @@
     {
      "d": "2026-12-01",
      "t": "Tom (13:02): approved plan for Nerds Toss, two videos attached; \"you can just reverse the take out animation for her to put it away at the end of the move\"."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   }
@@ -15136,6 +15140,16 @@
    "tags": [],
    "cards": [
     "c-b3port3"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukEToY4Ky9JWnh6Lgve",
+   "title": "Nerds Toss: built from Tom's two videos",
+   "first": "2026-12-01T13:07:50-08:00",
+   "last": "2026-12-01T13:07:50-08:00",
+   "tags": [],
+   "cards": [
+    "c-nerdstoss1"
    ]
   },
   {
@@ -23235,8 +23249,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "1d8784f4ea81d8f1484acb827e5efbdd115967a7",
- "synced_at": "2026-12-01T21:04:35+00:00",
+ "synced": "be1e9a39372fc9b651c5ef21eeb2a29ac6036132",
+ "synced_at": "2026-12-01T21:08:43+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
