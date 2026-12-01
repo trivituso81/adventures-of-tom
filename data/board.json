@@ -12515,6 +12515,10 @@
     {
      "d": "2026-11-30",
      "t": "Part shipped as gracestage1b: Five-Six-Seven-Eight! prompt cut to fit a Basic's 2 to 3 seconds"
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Part shipped as gracestage1c: Grace's eleven move prompts rewritten as plain body mechanics"
     }
    ],
    "after": "t-gracestage-make",
@@ -12861,6 +12865,22 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukG3UcFeZAKUS6dhFA5",
+   "title": "Grace's ten unwritten moves: real video prompts",
+   "first": "2026-11-30T16:33:17-08:00",
+   "last": "2026-11-30T16:59:33-08:00",
+   "tags": [
+    "gracestage1",
+    "shipmerge1",
+    "gracestage1b",
+    "gracestage1c"
+   ],
+   "cards": [
+    "c-gracestage",
+    "c-shipmerge"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGzwb35z5AxJBsn8Y4",
    "title": "Three proposals: TNB's Scream King becomes a pizza Vibe",
    "first": "2026-11-30T16:18:32-08:00",
@@ -12876,21 +12896,6 @@
     "b-board-pizzafunny",
     "b-board-pizzarows",
     "b-board-pizzapick"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukG3UcFeZAKUS6dhFA5",
-   "title": "Grace's ten unwritten moves: real video prompts",
-   "first": "2026-11-30T16:33:17-08:00",
-   "last": "2026-11-30T16:55:35-08:00",
-   "tags": [
-    "gracestage1",
-    "shipmerge1",
-    "gracestage1b"
-   ],
-   "cards": [
-    "c-gracestage",
-    "c-shipmerge"
    ]
   },
   {
@@ -20583,8 +20588,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "c7ff78047a4211aa3fa32ff93dbf08e36fc667ef",
- "synced_at": "2026-12-01T00:58:19+00:00",
+ "synced": "3e75e2cf8fd91c2703578376bc947971a0b03934",
+ "synced_at": "2026-12-01T01:00:23+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
