@@ -13223,29 +13223,6 @@
    "done": "2026-11-30"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-11-30",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-30",
-   "changed": "2026-11-30"
-  },
-  {
    "id": "t-movefile1-make",
    "lane": "tom",
    "col": "up",
@@ -13655,6 +13632,29 @@
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30"
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
@@ -13662,7 +13662,7 @@
    "url": "https://claude.ai/code/session_01RXeukExPjyUMdDn3Z5UB4B",
    "title": "Fix the stopped video stage-rose-dtmcutin",
    "first": "2026-12-01T08:02:03Z",
-   "last": "2026-12-01T08:02:03Z",
+   "last": "2026-12-01T08:02:18Z",
    "tags": [],
    "cards": [
     "c-wanstop-stage-rose-dtmcutin-r1"
@@ -21615,8 +21615,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "bac6b7df0269164a0cdb479af87c50da91b7a8ee",
- "synced_at": "2026-12-01T08:02:10+00:00",
+ "synced": "24c0657c09d23ac826a6b5b99329f3001859bc1e",
+ "synced_at": "2026-12-01T08:04:24+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
