@@ -1,3 +1,13 @@
+## guardhold2 (2026-12-01): Rose's guard holds her raised arms until the guard ends
+
+Card c-rosehold1. Tom (12-01 01:05): "Looks like Rose also has this issue. Can you check to see if DD does as well, and then fix both"; "It should just stay blocking until the block is over".
+
+- Cause (fact, same as guardhold1): `rose_guard` was marked as holding from picture 18 to 60. Her arms are only raised across her face from picture 28 to 52, and the game loops the held stretch forward and back, so every loop dropped her arms and raised them again.
+- Fix: cut again from the same video with the hold from video frame 56 (picture 28) and the lowering from frame 106 (picture 53). While she guards the game shows only pictures 28 to 52, all with the arms up. The picture file is byte for byte the same; only the two marks in `data/clips/rose-guard.js` changed.
+- Deedee checked, not changed: her arms are crossed in front of her face in every picture of her hold (16 to 35), so her guard does not drop and rise.
+- Looked at: a sheet of every picture of Rose's and Deedee's guard clips, and the sequence of pictures the game's timing shows during a long guard (Rose 28 to 52).
+- Not done: TNB's guard was not checked.
+
 ## wanbulk-tmovefile1make-46599821733 (2026-12-01): 3 battle videos made from board card t-movefile1-make passed their checks and were put in the game
 
 The wan-gen Action made them (wanbulk, tools/art-library/wangen.py --bulk), measured them (height, feet, flat background, edges, last picture against first) and had a vision model check the motion and the person (tools/art-library/wanqa.py), then baked each with the settings stored on its job and wired it (tools/art-library/wanbake.py): rose-dtm-guilty, stage-rose-sugarburst, stage-rose-scoop. Nobody has watched them yet; the card asks Tom to.
