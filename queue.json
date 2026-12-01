@@ -8175,15 +8175,35 @@
    "note": "Your own video",
    "cap": 0,
    "at": "2026-12-01T04:25:31Z",
-   "state": "checking",
-   "since": "2026-12-01T04:26:16Z",
+   "state": "done",
+   "since": "2026-12-01T04:26:53Z",
    "run": 46575644572,
    "fal": null,
    "tries": 1,
-   "cost": 0,
+   "cost": 0.0,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/move-glitter-brush-flick/t2.js",
+    "img": "takes/move-glitter-brush-flick/t2.webp",
+    "frames": 57,
+    "kb": 1214,
+    "words": "0 to 112 step 2, impact 46, 1.5x",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "edge: 18 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)"
+     ],
+     "faults": [
+      "edge"
+     ],
+     "vision_ran": false,
+     "spent": 0.0,
+     "error": null,
+     "words": "The clip gate flags this take: edge: 18 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)."
+    },
+    "n": 2
+   },
    "use": null,
    "left": false,
    "dry": false,
