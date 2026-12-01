@@ -8,18 +8,18 @@ B3_VIBES.rose_sugar={id:'rose_sugar',owner:'rose',name:'Candy Crusher',sig:1,lea
   subtitles:['Just One','Okay Three','Who’s Counting'],
   trait:'bouncy_physics',basic:'lamb_tuck_ankle_tackle',skills:['the_floor_is_lava','giddyup_tata_launch','double_lamby_return_cart_blitz'],
   quirks:['twin_lamb_relay','its_our_longboard_now'],counter:null};
-B3_SKILLS.lamb_tuck_ankle_tackle={id:'lamb_tuck_ankle_tackle',vibe:'rose_sugar',slot:'basic',name:'Lollipop Lick & Whack',pep:0,flavor:['clobber'],power:'light',hits:2,
+B3_SKILLS.lamb_tuck_ankle_tackle={id:'lamb_tuck_ankle_tackle',vibe:'rose_sugar',slot:'basic',name:'Lollipop Whack',pep:0,flavor:['clobber'],power:'light',hits:2,
   target:'foe',tags:[],composure:0,effects:[{op:'damage'}],line:null,
   short:'Two quick hits on one monster.',
   desc:'Two quick Clobber hits on one monster.'};
-B3_SKILLS.the_floor_is_lava={id:'the_floor_is_lava',vibe:'rose_sugar',slot:'s1',name:'Pelt ’Em With Nerds',pep:3,flavor:['clobber'],power:'standard',hits:3,
+B3_SKILLS.the_floor_is_lava={id:'the_floor_is_lava',vibe:'rose_sugar',slot:'s1',name:'Nerd Storm',pep:3,flavor:['clobber'],power:'standard',hits:3,
   target:'random_foes',tags:[],composure:0,effects:[{op:'damage',bonus:{if:'targetHas',ids:['toasty','dazzled'],add:.25}}],line:null,
   short:'Three hits on random monsters.',
   desc:'Three Clobber hits, each on a random monster. Each hit is 25% harder on a Toasty or Dazzled monster.'};
 // One For You, One For Me: the spec's header says Sizzle and its text says "heavy Clobber + Sizzle friction", so it is a two-flavor
 // move, Sizzle first (it leaves Toasty), heavy in total. My calls: the family member Rose shares with is the next one due on the
 // turn bar, and their +20% Attack lasts the common 2 turns.
-B3_SKILLS.giddyup_tata_launch={id:'giddyup_tata_launch',vibe:'rose_sugar',slot:'s2',name:'Candy Share & Smack',pep:4,flavor:['sizzle','clobber'],power:'heavy',hits:1,
+B3_SKILLS.giddyup_tata_launch={id:'giddyup_tata_launch',vibe:'rose_sugar',slot:'s2',name:'Choco Sharesies',pep:4,flavor:['sizzle','clobber'],power:'heavy',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'status',id:'giddyup',to:'nextAlly'},{op:'damage'}],line:null,
   short:'Powers up the next family member, then a heavy hit.',
   desc:'The next family member in line gets 20% more Attack for 2 turns. Then one heavy Sizzle and Clobber hit on one monster.'};
@@ -27,7 +27,7 @@ B3_SKILLS.giddyup_tata_launch={id:'giddyup_tata_launch',vibe:'rose_sugar',slot:'
 // Don't Tell Mom (Grand Capstone): six hits on random monsters, capstone power shared by the six.
 // "+10% escalating dmg/hit vs Flustered": a hit that lands on a Flustered monster is 10% stronger for every hit of the move so
 // far (the 1st +10%, the 6th +60%).
-B3_SKILLS.double_lamby_return_cart_blitz={id:'double_lamby_return_cart_blitz',vibe:'rose_sugar',slot:'cap',name:'Sprinkle Cone Bite & Fling',pep:6,flavor:['clobber'],power:'capstone',hits:6,
+B3_SKILLS.double_lamby_return_cart_blitz={id:'double_lamby_return_cart_blitz',vibe:'rose_sugar',slot:'cap',name:'Brain Freeze Fling',pep:6,flavor:['clobber'],power:'capstone',hits:6,
   target:'random_foes',tags:[],composure:0,effects:[{op:'damage',bonus:{if:'targetHas',ids:['flustered'],add:.10,grow:true}}],line:null,
   short:'Six hits on random monsters.',
   desc:'Six Clobber hits, each on a random monster. On a Flustered monster each hit is harder than the last: 10% more for the 1st, up to 60% more for the 6th.'};

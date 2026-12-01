@@ -3482,7 +3482,7 @@
   "move:lamb_tuck_ankle_tackle": {
    "owner": "rose",
    "kind": "move",
-   "name": "Lollipop Lick & Whack",
+   "name": "Lollipop Whack",
    "clip": "rose_tackle",
    "video": true,
    "newClip": "rose_tackle",
@@ -3568,7 +3568,7 @@
    "recipe": "strike",
    "figRows": 83,
    "brief": {
-    "name": "Lollipop Lick & Whack",
+    "name": "Lollipop Whack",
     "kind": "move",
     "owner": "rose",
     "desc": "Two quick Clobber hits on one monster.",
@@ -3585,7 +3585,7 @@
   "move:the_floor_is_lava": {
    "owner": "rose",
    "kind": "move",
-   "name": "Pelt ’Em With Nerds",
+   "name": "Nerd Storm",
    "clip": "rose_lava",
    "video": true,
    "newClip": "rose_lava",
@@ -3608,7 +3608,7 @@
    "recipe": "strike",
    "figRows": 83,
    "brief": {
-    "name": "Pelt ’Em With Nerds",
+    "name": "Nerd Storm",
     "kind": "move",
     "owner": "rose",
     "desc": "Three Clobber hits, each on a random monster. Each hit is 25% harder on a Toasty or Dazzled monster.",
@@ -3625,7 +3625,7 @@
   "move:giddyup_tata_launch": {
    "owner": "rose",
    "kind": "move",
-   "name": "Candy Share & Smack",
+   "name": "Choco Sharesies",
    "clip": "rose_giddyup",
    "video": true,
    "newClip": "rose_giddyup",
@@ -3648,7 +3648,7 @@
    "recipe": "strike",
    "figRows": 83,
    "brief": {
-    "name": "Candy Share & Smack",
+    "name": "Choco Sharesies",
     "kind": "move",
     "owner": "rose",
     "desc": "The next family member in line gets 20% more Attack for 2 turns. Then one heavy Sizzle and Clobber hit on one monster.",
@@ -3666,7 +3666,7 @@
   "move:double_lamby_return_cart_blitz": {
    "owner": "rose",
    "kind": "move",
-   "name": "Sprinkle Cone Bite & Fling",
+   "name": "Brain Freeze Fling",
    "clip": "rose_doublelamby",
    "video": true,
    "newClip": "rose_doublelamby",
@@ -3753,7 +3753,7 @@
    "recipe": "strike",
    "figRows": 83,
    "brief": {
-    "name": "Sprinkle Cone Bite & Fling",
+    "name": "Brain Freeze Fling",
     "kind": "move",
     "owner": "rose",
     "desc": "Six Clobber hits, each on a random monster. On a Flustered monster each hit is harder than the last: 10% more for the 1st, up to 60% more for the 6th.",
