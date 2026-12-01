@@ -13129,7 +13129,7 @@
    "id": "c-deskedit2",
    "tag": "deskedit2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Animation studio: five tabs, clear saving, Final mark",
@@ -13159,12 +13159,17 @@
     {
      "d": "2026-11-30",
      "t": "Built deskedit2. final_test and edit_test FAILS: []; battle_guide_test only C11 and page_test only its data fails, both the same before this change. Full game test skipped under the Battle Guide rule. Hands to t-deskeditplay; next Claude card c-cutdraft."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as deskedit2: the animation studio has five tabs, the preview starts on your first change, and you can mark an animation Final"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukCkULKNGpM3TWqgPmf",
     "opening": "unknown"
-   }
+   },
+   "done": "2026-11-30"
   },
   {
    "id": "c-cutdraft",
@@ -13234,9 +13239,10 @@
    "url": "https://claude.ai/code/session_01RXeukCkULKNGpM3TWqgPmf",
    "title": "Animation editing on a desktop: one section, takes tab",
    "first": "2026-11-30T16:12:09-08:00",
-   "last": "2026-11-30T18:37:03-08:00",
+   "last": "2026-11-30T18:39:16-08:00",
    "tags": [
-    "deskedit1"
+    "deskedit1",
+    "deskedit2"
    ],
    "cards": [
     "c-deskedit",
@@ -21008,8 +21014,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "29b5ec4b8d2b295deb1392f8cdc194b7e1836959",
- "synced_at": "2026-12-01T02:38:33+00:00",
+ "synced": "2491b2bcef823422de13fdf06e1e1a443d741ad9",
+ "synced_at": "2026-12-01T02:40:07+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
