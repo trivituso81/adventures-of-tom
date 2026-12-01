@@ -131,6 +131,15 @@ Tom (11-20 12:11): "I'm extremely unhappy with the painted battle poses for the 
 
 Tom: reviewing battle animations is not part of the battle system; he handles it as a separate task, because the mechanics and the animations have no direct dependency (Battle 3 resolves the whole result first and plays it as beats; a clip only calls `reveal(share)` and the rules never wait on it). For every battle system session (stages 9 to 23, balance, story switches): never ask Tom to review, judge or approve a battle animation or clip, not at a milestone, in a closing reply or on a card; never wait on an animation to finish a stage (a move uses `anim:{kind:'default'}` until an animation task changes its row); do not build, wire, tune or fix clips or animation timing as part of a stage, only keep the seam working (the `anim` and `wind` fields default sensibly, a hit lands with or without its clip). Tom judges mechanics only at Milestones A to D: fun, pace, readable screen and turn bar, fight length, kits that feel like the family. An animation note arriving in a battle session becomes a card in the Battle Animations theme and is not acted on there. Details: `claude/battle-scope.md` in the Project.
 
+## A thing that leaves the hand is drawn by the game (standing rule, Tom 2026-11-30)
+
+Tom (11-30 19:30, NeeDoh Stretch Pass): "We need a different approach for moves like this - because transitions between the animation and an enemy or to another player are looking bad." A body video is a box around the person: a thing thrown or passed inside it is cut at the box's edge and never reaches anyone.
+
+- The video may show the thing only until it leaves the hand. Cut the clip with `--erase <colour>:<video frame of the release>` (`tools/clip-bake/bake_clip.py`; lime is the one colour known, a new colour is a new rule in `erase_thing`) and look at the sheet.
+- The thing itself is a stage object cut from a frame of that same video (never a generic ball), baked with `tools/clip-bake/bake_stage.py`, and the move's spec gets a `release` mark, a `hand` point and a `fly` step from `hand` to `target` (claude/move-staging-plan.md sections 2 and 4).
+- The result of a move with no hit shows when the thing lands, on whoever it lands on: name a step at the landing as `timing.contact` and put the receiver's `glow` (`on: target`) there.
+- Worked example: `data/moves/move-needoh-stretch-pass.json`, docs/CHANGES.md "throwstage1".
+
 ## Battle Guide pushes skip the full game test (standing rule, Tom 2026-11-28)
 
 Tom (11-28 22:34): "Why does a prompt text tweak require a full game test"; (22:35) "Not just prompts but anything in battle guide". A one sentence prompt change had taken 25 minutes, 10 of them `tools/smoke.py`, which could not have caught anything in it.

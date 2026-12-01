@@ -1,3 +1,16 @@
+## throwstage1 (2026-11-30): NeeDoh Stretch Pass: the toy flies from Grace's hand to the family member, and the result shows on them when it lands
+
+Card c-throwstage1. Tom (11-30 19:30, with a screen recording): "We need a different approach for moves like this - because transitions between the animation and an enemy or to another player are looking bad. Also, why is there no indicator on the effect his move has on Tom?"
+
+- Cause of the bad transition (fact): the toy was part of Grace's video. A video is a box around her, so the toy was cut at the box's edge, dropped to the ground beside her and vanished; it never reached Tom. The three layer rule of claude/move-staging-plan.md section 2 (anything that leaves the hand is drawn by the game, not the video) was never applied to this move, and gracenofx1 had removed the generic ball.
+- The approach, for this move and the ones like it: the video shows the thing only until it leaves the hand. From that picture on the baker paints it out (`--erase lime:<video frame>`, new in `tools/clip-bake/bake_clip.py`, function `erase_thing`), and the game draws the thing itself as a stage object that flies from the hand to whoever the move is for, wherever they stand.
+- NeeDoh Stretch Pass: the clip is cut again with the toy erased from video frame 90 (picture 45); without the option the baker still writes the old files byte for byte. The toy is the stage object `grace/needoh`, cut from frame 87 of Tom's own video (`art/raw/stage/grace-needoh.png`), so it is the same toy at the same size. Spec rev 7 (`data/moves/move-needoh-stretch-pass.json`): mark `release` at picture 45, hand point, step `pass` (fly, hand to target, .55 s, over her head) and step `land`.
+- Cause of the missing indicator (fact): there was one, the words UP NEXT and SPEED UP over Tom in small green letters for 1.1 s, shown at the moment of the throw and over green trees. A family member's statuses are otherwise only chips on their card, and those show only with Details on. In a Solo test the stand-in is not on the turn bar, so the bar could not show the jump either.
+- Now the result shows when the toy lands: the words rise over the receiver at that moment and the receiver glows green for .9 s (`glow` takes `on: target`, `engine/b3-stage.js`). The words themselves and the cards are unchanged.
+- `tools/movebench/golden.json`: this one move re-recorded (it stores the stage steps).
+- Looked at: the move played in the test fight, 28 pictures from the wind-up to the end (the toy in the video and the toy of the game sit at the same place and size at the handover).
+- Not done: the other moves that pass or throw something and have a video but no stage (Glitter-Brush Flick, Colossal Diamond-Gold Dumpling, Center the Bowl) are card c-throwstage2. A lasting mark on a family member who carries a status is a screen decision for Tom, asked in the chat.
+
 ## cutdraft1 (2026-12-01): a cut is part of the animation's draft and plays in the whole move at once; a take can be watched in the whole move before Use this one
 
 Card c-cutdraft. Tom (11-30): "i should be able to preview something immediately after editing it so i can tweak and preview tweak and preview". Before, a cut (speed, hold, delete parts) was made into a new take (about 3 minutes) and then Use this one (about 4 more) before it showed in the whole move.

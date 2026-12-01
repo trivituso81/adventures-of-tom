@@ -13450,17 +13450,17 @@
    "theme": "Battle Animations",
    "lane": "claude",
    "col": "prog",
-   "next": "In progress: NeeDoh Stretch Pass is the first move rebuilt this way (the toy leaves Grace's hand as a game object, flies to the family member, and the result shows on them when it lands).",
+   "next": "Shipped as throwstage1: in NeeDoh Stretch Pass the toy leaves Grace's hand as a game object, flies over her head to the family member and lands on them; UP NEXT and SPEED UP rise over them and they glow green at that moment. The toy no longer drops to the ground.",
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30",
-   "after": "nothing for Tom: end",
+   "after": "nothing for Tom: c-throwstage2",
    "prompt": {
-    "what": "Rebuild NeeDoh Stretch Pass so the toy is drawn by the game from Grace's hand to the family member, and the result shows on that member when it lands.",
+    "what": "Nothing more to do: shipped as throwstage1. The other moves of this kind are card c-throwstage2.",
     "before": [
      "Nothing to do first."
     ],
-    "model": "Claude Fable 5.2 (started by Tom in chat)",
+    "model": "Claude Fable 5.2 (the session Tom was already in)",
     "effort": "medium",
     "text": "Read docs/CHANGES.md entry throwstage1 and claude/move-staging-plan.md section 2. Open data/moves/move-needoh-stretch-pass.json and play the move in the Move Workbench preview (python3 -I tools/movebench/preview_test.py). Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
@@ -13476,6 +13476,10 @@
     {
      "d": "2026-11-30",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Causes found (facts): the toy was inside Grace's video box, so it was cut at the edge and fell beside her; the result words showed at the throw, small, green over trees, and a family member's status chips show only with Details on. Rebuilt with a new baker option (--erase) and a stage object cut from Tom's own video. Rule added to CLAUDE.md."
     }
    ]
   },
@@ -13529,6 +13533,38 @@
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30"
+  },
+  {
+   "id": "c-throwstage2",
+   "tag": "throwstage2",
+   "title": "Thrown things in the other moves that have a video",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "up",
+   "next": "Look at the videos of the moves that pass or throw something and have no stage (Glitter-Brush Flick, Colossal Diamond-Gold Dumpling, Center the Bowl) and rebuild each one that shows a thing leaving the hand the way NeeDoh Stretch Pass was rebuilt.",
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Apply the thrown-thing rule to the other family moves that have a video and no stage.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row C: each video must be looked at frame by frame)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md section \"A thing that leaves the hand is drawn by the game\" and docs/CHANGES.md entry throwstage1 (the worked example is data/moves/move-needoh-stretch-pass.json). For each of move:glitter_brush_flick, move:colossal_diamond_gold_dumpling and move:center_the_bowl: make a contact sheet of the raw video named in the \"Baked from\" line of its data/clips file and look at it. If a thing leaves the hand in the video: cut the clip again with the same settings plus --erase from the release frame (first cut it once with no change and confirm the files come out byte for byte; if the thing is not lime, add its colour to erase_thing in tools/clip-bake/bake_clip.py), cut the thing from an earlier frame onto flat magenta, bake it with tools/clip-bake/bake_stage.py, add its script tag to index.html after the other data/stage tags, and give the spec a release mark, a hand point, a fly step from hand to target, a landing step named as timing.contact and, for a move aimed at a family member, a glow on target. Run python3 -I tools/movebench/bundle.py, play the move in bench.html and look at the pictures at the handover and the landing, re-record only that move in tools/movebench/golden.json, run python3 -I tools/movebench/stage_test.py and python3 tools/smoke.py, write the docs/CHANGES.md heading throwstage2 and ship with python3 tools/ship.py throwstage2. A move whose video shows nothing leaving the hand is left alone and named in the entry. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "added by c-throwstage1"
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Added by c-throwstage1. Tom (19:30): \"We need a different approach for moves like this\"."
+    }
+   ]
   }
  ],
  "sessions": [

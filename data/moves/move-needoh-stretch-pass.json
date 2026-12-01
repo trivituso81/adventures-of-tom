@@ -1,17 +1,73 @@
 {
  "v": 1,
  "id": "move:needoh_stretch_pass",
- "rev": 6,
+ "rev": 7,
  "live": {
   "body": {
    "motion": "give",
-   "clip": "grace_needoh_stretch_pass"
+   "clip": "grace_needoh_stretch_pass",
+   "until": "grace_needoh_stretch_pass",
+   "marks": {
+    "release": {
+     "pic": 45
+    }
+   },
+   "hand": [
+    22,
+    43
+   ]
   },
   "timing": {
    "noHit": true,
+   "contact": {
+    "step": "land"
+   },
+   "budget": 3.8,
    "impactMs": 1750
   },
-  "effects": []
+  "effects": [],
+  "stage": {
+   "steps": [
+    {
+     "id": "pass",
+     "at": "release",
+     "do": "fly",
+     "asset": "grace/needoh",
+     "from": "hand",
+     "to": "target",
+     "arc": 64,
+     "spin": 1,
+     "dur": 0.55
+    },
+    {
+     "id": "land",
+     "at": {
+      "step": "pass",
+      "plus": 0.55
+     },
+     "do": "glow",
+     "on": "target",
+     "color": "#9be39a",
+     "dur": 0.9
+    },
+    {
+     "at": "release",
+     "do": "sfx",
+     "sfx": "whoosh"
+    }
+   ],
+   "objects": {
+    "grace/needoh": {
+     "name": "NeeDoh alien toy",
+     "kind": "prop",
+     "bg": "magenta",
+     "size": {
+      "h": 0.23
+     },
+     "entry": "stage-grace-needoh"
+    }
+   }
+  }
  },
  "draft": null,
  "finished": {
@@ -56,6 +112,12 @@
    "at": "2026-12-01T03:10:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect; the body video plays alone"
+  },
+  {
+   "rev": 7,
+   "at": "2026-12-01T03:42:07Z",
+   "by": "claude",
+   "what": "Tom 11-30: the toy is a stage object that flies from her hand to the family member; the result shows when it lands"
   }
  ]
 }

@@ -172,7 +172,7 @@ function b3gDo(a,ctx,t0) {
       else B3P.flash={t0:now,dur:a.dur||.3,color:a.color||'#ffffff',a:.55};
       break;
     case 'dim': { const cur=b3gDimAt(now); B3G.dim={from:cur,to:a.amount||0,t0:now,dur:Math.max(.01,a.in||a.out||.3)}; break; }
-    case 'glow': { const ks=a.on==='self'?[ctx.src]:a.on==='carrier'&&ctx.carrier?[ctx.carrier]:[ctx.src]; for(const k of ks) B3G.glows.push({key:k,t0:now,dur:a.dur||1,color:a.color||'#ffd27a'}); break; }
+    case 'glow': { const ks=a.on==='target'||a.on==='each_target'?b3gKeysOf(a.on,ctx):a.on==='self'?[ctx.src]:a.on==='carrier'&&ctx.carrier?[ctx.carrier]:[ctx.src]; for(const k of ks) B3G.glows.push({key:k,t0:now,dur:a.dur||1,color:a.color||'#ffd27a'}); break; }   // throwstage1: on 'target' the glow is on whoever the move is for (the one a passed thing lands on)
     case 'words': {
       const where=b3gWordsAt(a.where,ctx); const sc=a.size||2;
       if(a.glyphs) { const p=where[0]||{x:288,y:162}; B3G.words.push({glyphs:a.glyphs,x:p.x,y:p.y,sc,color:a.color||'#fff1cb',t0:now,each:a.each||.2,hold:a.hold||.6}); }

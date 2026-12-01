@@ -36,6 +36,10 @@ picture). Frame numbers count the video's own frames from 0.
                   feet (Rose's couch cushion). Written as D.below; the game lowers the frame by that many rows (engine/clips.js rows._below)
   --ground        lava:F0:F1:F2: (rose-lava-xftr) the game draws a lava pool under the fighter (engine/clip-ground.js): it starts to
                   spread at video frame F0, is full at F1 and is gone at F2. Written as D.ground {kind, from, full, to} in clip ms
+  --erase         lime:F: (throwstage1) from video frame F on, a lime green thing is painted out of every kept picture before the cut. For a
+                  thing the person throws or passes: the video shows it until it leaves the hand (frame F), and from there the game draws
+                  it as a stage object that flies to whoever it is for (claude/move-staging-plan.md section 2: anything that leaves the
+                  hand is not in the video). Only lime is known; a new colour is a new rule in erase_thing.
   --k             atlas pixels per sprite row (4: the standing figure is fig-rows x 4 pixels tall)
 The first kept frame must be the standing pose: its outline sets the figure's height, feet line and middle.
 """
@@ -71,6 +75,32 @@ def key(a):
     spill = np.clip(np.minimum(rgb[..., 0], rgb[..., 2]) - rgb[..., 1] - 12, 0, None) * edge
     rgb[..., 0] -= spill * .9; rgb[..., 2] -= spill * .9
     return np.dstack([np.clip(rgb, 0, 255), alpha * 255]).astype('uint8')
+
+def erase_thing(a, colour='lime'):
+    """throwstage1: an RGB picture with one thrown thing of a known colour painted flat magenta (so key() removes it). The thing is found by its
+    colour; its dark eyes, glints and outline are whatever else lies inside its outline (the hull of the coloured part, grown a little) that is
+    not the person: her browns, oranges and skin and her lilac clothes are kept, so hair that hangs in front of the thing stays."""
+    if colour != 'lime': sys.exit('--erase knows lime only: %s' % colour)
+    from PIL import ImageDraw
+    from scipy.spatial import ConvexHull
+    r, g, b = [a[..., i].astype(int) for i in range(3)]
+    thing = (g > 110) & (g > r * 1.18) & (g > b * 1.5)
+    lab, n = ndi.label(thing)
+    if not n: return a
+    sizes = ndi.sum(thing, lab, range(1, n + 1)); big = np.isin(lab, 1 + np.where(sizes >= 300)[0])
+    if not big.any(): return a
+    ys, xs = np.where(ndi.binary_dilation(big, iterations=2) ^ ndi.binary_erosion(big)); pts = np.c_[xs, ys]
+    try: hv = pts[ConvexHull(pts).vertices]
+    except Exception: hv = pts
+    im = Image.new('L', (a.shape[1], a.shape[0]), 0); ImageDraw.Draw(im).polygon([tuple(map(int, q)) for q in hv], fill=1)
+    hull = ndi.binary_dilation(np.asarray(im) > 0, iterations=9)
+    mx = np.maximum(np.maximum(r, g), b)
+    magenta = (r > 200) & (b > 200) & (g < 90)
+    person = (((r > g + 14) & (g >= b - 4) & (mx > 70)) | ((b > g + 6) & (r > g + 6) & ~magenta & (mx > 95))) & ~thing
+    person = ndi.binary_opening(person, iterations=2)      # a few warm pixels on the thing itself do not save it
+    m = (hull & ~person) | ndi.binary_dilation(big, iterations=3)
+    out = a.copy(); out[m] = (255, 0, 255)
+    return out
 
 def pack(sizes, pad=2, max_w=2560):
     """Shelf-pack boxes (w, h), tallest first, at the sheet width that gives the smallest picture. Returns (W, H, [(x, y), ...]).
@@ -124,7 +154,7 @@ def main():
     ap.add_argument('--fig-rows', type=float, required=True); ap.add_argument('--speed', type=float, default=1)
     ap.add_argument('--k', type=int, default=4); ap.add_argument('--fps', type=float, default=30)
     ap.add_argument('--stamp', default=''); ap.add_argument('--tag', default='clip0'); ap.add_argument('--quality', type=int, default=86); ap.add_argument('--sheet', default='')
-    ap.add_argument('--below', type=int, default=0); ap.add_argument('--ground', default='')
+    ap.add_argument('--below', type=int, default=0); ap.add_argument('--ground', default=''); ap.add_argument('--erase', default='')
     A = ap.parse_args()
     root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     tmp = tempfile.mkdtemp()
@@ -145,7 +175,9 @@ def main():
     if A.kind == 'guard':
         if A.rise_end not in picks or A.lower_start not in picks or not A.rise_end < A.lower_start: sys.exit(f'--rise-end and --lower-start must be kept frames, rise first: {picks}')
         rise_i, lower_i = picks.index(A.rise_end), picks.index(A.lower_start)
-    keyed = [key(np.asarray(Image.open(files[i]).convert('RGB'))) for i in picks]
+    er_col, er_from = (A.erase.split(':')[0], int(A.erase.split(':')[1])) if A.erase else ('', 1 << 30)   # --erase: a thrown thing is painted out from that video frame on
+    if A.erase and not (A.first < er_from <= A.last): sys.exit(f'--erase must start inside the clip: {A.erase}')
+    keyed = [key(erase_thing(np.asarray(Image.open(files[i]).convert('RGB')), er_col) if i >= er_from else np.asarray(Image.open(files[i]).convert('RGB'))) for i in picks]
     # The standing pose (first kept frame) sets height, feet line and middle.
     ys, xs = np.where(keyed[0][..., 3] > 128)
     top, feet, mid = ys.min(), ys.max() + 1, (xs.min() + xs.max() + 1) / 2
@@ -203,7 +235,7 @@ def main():
     key_id = A.id.replace('-', '_')
     with open(f'{root}/data/clips/{A.id}.js', 'w') as f:
         f.write("'use strict';\n// data/clips/%s.js: GENERATED by tools/clip-bake/bake_clip.py; do not hand-edit. Read by engine/clips.js.\n" % A.id)
-        f.write('// Source frames %d to %d of the video, every %d, %s, played at %sx.\n' % (A.first, A.last, A.step, 'impact at video frame %d' % A.impact if A.kind == 'strike' else 'kind guard: hold from video frame %d, lowering from %d' % (A.rise_end, A.lower_start) if A.kind == 'guard' else 'kind ' + A.kind, A.speed) + ('// Pace changes (video frame:step:speed): %s\n' % A.pace if A.pace else '') + ('// Loop plays forward only.\n' if A.wrap else '') + ('// Baked from: %s\n' % A.stamp.replace('\n', ' ') if A.stamp else ''))
+        f.write('// Source frames %d to %d of the video, every %d, %s, played at %sx.\n' % (A.first, A.last, A.step, 'impact at video frame %d' % A.impact if A.kind == 'strike' else 'kind guard: hold from video frame %d, lowering from %d' % (A.rise_end, A.lower_start) if A.kind == 'guard' else 'kind ' + A.kind, A.speed) + ('// Pace changes (video frame:step:speed): %s\n' % A.pace if A.pace else '') + ('// Loop plays forward only.\n' if A.wrap else '') + ('// Erased: a %s thing from video frame %d on (the game draws it as a stage object).\n' % (er_col, er_from) if A.erase else '') + ('// Baked from: %s\n' % A.stamp.replace('\n', ' ') if A.stamp else ''))
         f.write('bclipDefine(%s,%s);\n' % (json.dumps(key_id), json.dumps(D, separators=(',', ':'))))
     print(key_id, 'frames', n, 'frame px', fw, fh, 'rows', W, H, 'sheet', sheet.size, 'in memory mb', round(sw * sh * 4 / 1e6, 1), '(as a grid %s)' % round(n * fw * fh * 4 / 1e6, 1), 'kb', os.path.getsize(out) // 1024, 'dur ms', D['dur'], 'kind', A.kind, 'impact ms', ms[ii], 'reach', reach)
     if A.sheet:                                  # a contact sheet on grey, for looking at the cutout: every full frame in a grid

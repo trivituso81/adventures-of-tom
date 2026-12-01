@@ -8478,28 +8478,72 @@
   "move:needoh_stretch_pass": {
    "beats": [],
    "effects": [],
-   "end": 4.183,
+   "end": 4.75,
    "faults": [],
    "finished": true,
-   "hit": null,
+   "hit": 3.067,
    "hold": [],
    "id": "move:needoh_stretch_pass",
    "kind": "move",
-   "len": 3.583,
+   "len": 4.15,
    "loaded": true,
-   "run": null,
+   "run": {
+    "budget": 3.8,
+    "hitAt": 3.05,
+    "marks": {
+     "release": 2.5
+    },
+    "noVideo": false
+   },
    "sound": [
     {
      "name": "intro",
      "t": 0
     },
     {
-     "name": "jumpWhistle",
+     "name": "whoosh",
      "t": 2.533
+    },
+    {
+     "name": "jumpWhistle",
+     "t": 3.083
     }
    ],
-   "stage": [],
-   "ticks": [],
+   "stage": [
+    {
+     "amp": null,
+     "do": "fly",
+     "dur": null,
+     "id": "pass",
+     "sfx": null,
+     "t": 2.533,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "whoosh",
+     "t": 2.533,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "glow",
+     "dur": null,
+     "id": "land",
+     "sfx": null,
+     "t": 3.083,
+     "text": null
+    }
+   ],
+   "ticks": [
+    {
+     "name": "release",
+     "t": 2.517
+    }
+   ],
    "video": [
     {
      "a": 0.017,
