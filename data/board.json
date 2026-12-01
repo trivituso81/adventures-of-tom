@@ -63,7 +63,7 @@
    "title": "Fix: Grace dodge clip edit failed the background check",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "next": "Shipped as editclipbg1: an edit of a take already accepted now allows the background drift Wan videos have. Tom taps Try again on the failed Dodge edit in the Battle Guide.",
    "blocks": [],
    "created": "2026-11-30",
@@ -79,15 +79,20 @@
     "text": "Read CLAUDE.md and docs/CHANGES.md entry editclipbg1. If the Battle Guide row e-body-grace-dodge-t2 (or its retry) still shows Failed after Tom tapped Try again, read the row on branch guideq and the take on branch guidegen, measure the three pictures the worker samples (tools/guidegen/worker.py measure_video), find what fails and change one thing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukXeukE",
     "opening": "\"im not doing anything - fix this now\""
    },
    "history": [
     {
      "d": "2026-11-30",
      "t": "Tom (16:48): \"im not doing anything - fix this now\" about the failed Dodge edit e-body-grace-dodge-t2. Cause: the take's magenta drifts to about 65 off FF00FF mid-clip, and edits were held to the upload limit of 60. Chat link blank: no session link in context."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as editclipbg1: saving an edit of an accepted take no longer fails on Wan's background drift"
     }
-   ]
+   ],
+   "done": "2026-11-30"
   },
   {
    "id": "c-ch2build",
@@ -12897,6 +12902,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukXeukE",
+   "title": "Fix: Grace dodge clip edit failed the background check",
+   "first": "2026-11-30T17:02:41-08:00",
+   "last": "2026-11-30T17:03:36-08:00",
+   "tags": [
+    "editclipbg1"
+   ],
+   "cards": [
+    "c-editclipbg"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukG3UcFeZAKUS6dhFA5",
    "title": "Grace's ten unwritten moves: real video prompts",
    "first": "2026-11-30T16:33:17-08:00",
@@ -20620,8 +20637,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "3e75e2cf8fd91c2703578376bc947971a0b03934",
- "synced_at": "2026-12-01T01:00:23+00:00",
+ "synced": "f3047707108fa3c46fb883098d2d6cae24d073e1",
+ "synced_at": "2026-12-01T01:04:24+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
