@@ -10649,7 +10649,7 @@
   {
    "id": "t-vfxpaint-play",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "play",
    "where": "phone",
@@ -10658,7 +10658,14 @@
    "blocks": [],
    "created": "2026-11-29",
    "changed": "2026-11-29",
-   "fyi": true
+   "fyi": true,
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Retired by vfxpaint3: folded into t-vfxpaint3-play, which covers these ten and every effect added since."
+    }
+   ]
   },
   {
    "id": "c-vfxpaint3",
@@ -10667,9 +10674,9 @@
    "theme": "Battle Animations",
    "tag": "vfxpaint3",
    "title": "Painted effects: fixes and more conversions",
-   "next": "Waits on Tom's look at the first ten painted effects (card t-vfxpaint-play). Then fixes what he flagged and converts every effect whose picture he has approved since.",
+   "next": "Shipped as vfxpaint3: all 40 approved Battle effects pictures are baked and drawn in fights. Every library effect except the three projectiles and Michael's sprint now draws painted pictures. Tom looks at them on card t-vfxpaint3-play.",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "t-vfxpaint3-play",
    "created": "2026-11-29",
    "changed": "2026-11-30",
    "prompt": {
@@ -10693,6 +10700,10 @@
     {
      "d": "2026-11-30",
      "t": "Shipped as vfxpaint3: every battle effect you approved is now drawn from its painted picture"
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as vfxpaint3: every approved painted effect is drawn in the game (CHANGES vfxpaint3)."
     }
    ],
    "chat": {
@@ -12563,6 +12574,56 @@
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30"
+  },
+  {
+   "id": "t-vfxpaint3-play",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "play",
+   "where": "phone",
+   "title": "Look at the painted battle effects",
+   "next": "Open ADMIN > BATTLE GUIDE > Animations, open each of these moves and press Preview the whole move: Tarmac Porsche Transfer (Tom, the car); Colossal Diamond-Gold Dumpling (Grace, the steamer); To the Moon & Back and Full-House Sunday Dinner (Deedee, the moon and the table); Jumbotron Instant Replay (Justin); Warden's Iron Gate (Boppy); Lamb-Tuck Ankle Tackle (Rose, the impact); Wooden-Spoon Taste Test (Deedee, the heat wave); Lounge Pass Flex (Tom, the pink rings); Windex Spritz (the splash). Look at the effect only: painted like the battle, right place, right size? Press All good, or Something is wrong and name the move and what looks off (too big, too small, flat, wrong place). Two things I already know: a faint pink glow around the white SUV's roof light, and the pink rings on Lounge Pass Flex are large. Your answer unblocks card c-vfxpaint4.",
+   "blocks": [
+    "c-vfxpaint4"
+   ],
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Made by vfxpaint3."
+    }
+   ]
+  },
+  {
+   "id": "c-vfxpaint4",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "tag": "vfxpaint4",
+   "title": "Painted effects: fix what Tom flags",
+   "next": "Waits on Tom's look at the painted effects (card t-vfxpaint3-play). Then fixes exactly what he flags, by the smallest change.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "prompt": {
+    "what": "Fix what Tom flagged in the painted battle effects (size, place, look), one small change per note.",
+    "before": [
+     "Look at the painted battle effects (card t-vfxpaint3-play) and press All good or Something is wrong with your notes."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the bake tool, the drawer and the test exist; this is tuning sizes and places from written notes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, data/board.json and claude/vfxpaint-plan.md. Your first push is the commit \"board: start c-vfxpaint4\". Read Tom's note on card t-vfxpaint3-play (and its reports) and fix exactly what he flagged in engine/vfx-library.js or tools/sprite-bake/bake_vfx_paint.py, by the smallest change (one change per note, keep everything he did not name). If he says All good with no notes, fix only the two known leftovers named on that card: the pink glow around the driverless SUV roof light (bake key) and the size of the racket rings on Lounge Pass Flex. Run python3 tools/vfx_paint_test.py and python3 tools/b3_vfx_test.py, look at the sheets, run python3 tools/smoke.py, and look at each changed effect in portrait and landscape before pushing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Made by vfxpaint3."
+    }
+   ]
   }
  ],
  "sessions": [
