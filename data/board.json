@@ -12964,6 +12964,38 @@
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30"
+  },
+  {
+   "id": "c-tomguardloop",
+   "tag": "tomguardloop1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Tom's guard loop: hands stay up until the guard ends",
+   "next": "Re-cut tom_guard with the held stretch inside the fully raised pictures (hold from video frame 44, lowering from 104), so the loop never dips into the rise or the lowering.",
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukEzT29Mecw4P6QUt7u",
+    "opening": "\"im looking at Tom's guard stance in the battle lab and it's not looping right\""
+   },
+   "prompt": {
+    "what": "Re-cuts Tom's guard video so the looping part only uses pictures where his arms are fully up.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: cause had to be found)",
+    "effort": "medium (one clip, small change)",
+    "text": "Read CLAUDE.md and card c-tomguardloop in data/board.json. Your first push is the commit board: start c-tomguardloop. Re-bake data/clips/tom-guard.js from art/raw/clips/wan-tom-guard-v2.mp4 with tools/clip-bake/bake_clip.py, rise-end 44 and lower-start 104 (other arguments as in the file header). Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "New card, built in the conversation Tom is in. Tom (17:17): \"he's starting to put his hands down at the end of the animation. he should only put his hands down once the animation ends.\""
+    }
+   ]
   }
  ],
  "sessions": [
