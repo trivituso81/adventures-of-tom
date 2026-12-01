@@ -1,0 +1,97 @@
+/* ---------------------------------------------------------------- b3storyt: foot pills, the pinned boss plate, the callout layer, the test bar */
+/* a regular monster's foot pill: a slim brass-rimmed bar under its feet (HP, up to two Pet Peeve pictures, BACK for the Back row) */
+.fp{position:absolute;display:flex;align-items:center;gap:3px;height:19px;padding:0 5px 0 2px;box-sizing:border-box;border-radius:9px;background:linear-gradient(#fbf2d8,#ecd9a8);border:1.5px solid #8a6218;box-shadow:0 0 0 1px #e9c873 inset,0 1px 2px rgba(30,15,5,.45);white-space:nowrap;cursor:pointer}
+.fp .lt{flex:none;width:15px;height:15px;border-radius:50%;background:#4a2d14;color:#ffe9a8;font:800 12.5px/15px var(--text);text-align:center}
+.fp .hp{flex:1 1 auto;min-width:26px;height:6px}
+.fp .pvi{flex:none;width:12px;height:12px;display:inline-flex}.fp .pvi svg{width:12px;height:12px}
+.fp .bkt{flex:none;padding:0 3px;border-radius:3px 3px 6px 6px;background:linear-gradient(#7a5226,#4a2d14);color:#f3d88a;border:1px solid #c79a3a;font:800 12.5px/13px var(--text);letter-spacing:-.2px;text-transform:uppercase;transform:scaleX(.82);margin:0 -3px}
+.fp .fn{flex:none;font:800 12.5px/16px var(--text);color:#2b1a10;letter-spacing:-.2px}
+.fp.tgt{border-color:#b8860b;box-shadow:0 0 0 1.5px #ffd65a,0 0 8px 2px rgba(255,214,90,.7);z-index:5;height:20px}.fp.tgt .hp{min-width:44px}
+/* the wind-up: a pennant docked to the monster's own plate or pill until it fires or is interrupted */
+.fp .pen,.pl .pen{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:3px;padding:1px 8px;border-radius:4px;background:linear-gradient(#ffcf5a,#f09a1c);border:1.5px solid #6a3f0c;color:#3b1d06;font:800 12.5px/16px var(--text);white-space:nowrap;animation:penpulse .7s ease-in-out infinite alternate;box-shadow:0 1px 3px rgba(30,15,5,.5)}
+.pl .pen{left:auto;right:8px;bottom:auto;top:-11px;transform:none;margin:0}
+@keyframes penpulse{from{filter:brightness(1)}to{filter:brightness(1.18);box-shadow:0 0 8px 2px rgba(255,170,40,.75)}}
+/* Composure pips on the boss's tray: crack and pop out; shimmer gold on a refill; FLUSTERED! is cracked brass */
+.pip.crack{animation:pipcrack .36s ease-in forwards}
+@keyframes pipcrack{0%{transform:none}35%{transform:scale(1.35) rotate(-14deg);filter:brightness(1.6)}100%{transform:translateY(-14px) scale(.3) rotate(40deg);opacity:0}}
+.pip.shim{animation:pipshim .5s ease-out backwards}
+@keyframes pipshim{0%{transform:scale(.4);opacity:0;box-shadow:0 0 10px 5px #ffe07a}100%{transform:none;box-shadow:inset 0 0 0 1px rgba(255,240,180,.5)}}
+.sc.bad.flu{background:repeating-linear-gradient(115deg,#d9b25a 0 9px,#b98a2e 9px 11px);color:#3b1d06;border-color:#6a3f0c;animation:flu .28s 3}
+@keyframes flu{50%{transform:translateX(2px) rotate(1.5deg)}}
+/* a marked family member: a crimson crosshair wax seal on her card */
+.pc .seal{position:absolute;right:-5px;top:-7px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#e25a4a,#a31d18 65%,#6e0f0c);border:1.5px solid #4a0a08;box-shadow:0 1px 2px rgba(30,15,5,.6);z-index:4}
+.pc .seal::before,.pc .seal::after{content:'';position:absolute;left:50%;top:50%;background:#ffe3d8}
+.pc .seal::before{width:12px;height:1.6px;margin:-.8px 0 0 -6px}.pc .seal::after{width:1.6px;height:12px;margin:-6px 0 0 -.8px}
+.pc .seal i{position:absolute;inset:4px;border:1.5px solid #ffe3d8;border-radius:50%}
+.pp2.pulse{animation:peppulse .5s ease-out}
+@keyframes peppulse{0%{transform:scale(1)}40%{transform:scale(1.35);filter:brightness(1.5)}100%{transform:none}}
+/* ---- the callout layer: above every plate, monster and list */
+#co{position:absolute;left:0;top:0;width:0;height:0;z-index:990;pointer-events:none}
+.co{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;transition:opacity .24s,transform .24s}
+.co.out{opacity:0;transform:translate(-50%,-90%)}
+/* A. the number on the torso: hand-lettered, walnut ink outline, tinted by the move's flavor */
+.co.num{animation:conum .34s cubic-bezier(.2,1.5,.4,1) backwards;text-align:center}
+.co.num b{position:relative;display:block;font:900 34px/1 var(--display,'Fraunces'),serif;color:var(--c);-webkit-text-stroke:5px #3b220f;paint-order:stroke fill;letter-spacing:-.5px}
+.co.num.big b{font-size:46px}.co.num.sm b{font-size:27px;-webkit-text-stroke-width:4px}.co.num.sm.big b{font-size:34px}.co.num.sm .sun{width:78px;height:78px;margin:-39px 0 0 -39px}
+.co.num .sun{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px}.co.num .sun svg{width:100%;height:100%}
+.co.num .ph{position:absolute;right:-13px;top:-10px;width:18px;height:18px;transform:rotate(14deg)}.co.num .ph svg{width:18px;height:18px}
+.co.num em{position:relative;display:block;margin-top:1px;font:800 12.5px/1.1 var(--text);font-style:normal;letter-spacing:.6px;text-transform:uppercase;color:#eef0ee;-webkit-text-stroke:3px #454b52;paint-order:stroke fill}
+@keyframes conum{0%{opacity:0;transform:translate(-50%,-30%) scale(.3)}60%{opacity:1;transform:translate(-50%,-56%) scale(1.15)}100%{transform:translate(-50%,-50%)}}
+.co.miss{transform:translate(-50%,-50%) rotate(-6deg);padding:3px 11px;background:linear-gradient(#f4ecd6,#e3d6b4);border:1.5px dashed #6b5a3a;border-radius:3px;color:#5a4c33;animation:comiss .3s ease-out backwards}
+.co.miss b{font:800 15px/1 var(--text);letter-spacing:1.5px;text-transform:uppercase}
+.co.miss i{position:absolute;left:-12px;top:50%;width:9px;height:2px;background:#6b5a3a;box-shadow:0 -5px 0 #6b5a3a,0 5px 0 #6b5a3a;opacity:.7}
+.co.miss.out{transform:translate(-80%,-50%) rotate(-6deg)}
+@keyframes comiss{from{opacity:0;transform:translate(-20%,-50%) rotate(-6deg)}}
+/* B. the angled comic stamp over the head: gold-amber for disruption, slate-ivory for guts, blocks and intercepts */
+.co.stamp{transform:translate(-50%,-50%) rotate(var(--r,-3deg));padding:3px 10px 4px;border:2px solid #3b220f;border-radius:3px 7px 4px 8px;box-shadow:2px 2px 0 #3b220f;animation:costamp .22s cubic-bezier(.2,1.6,.4,1) backwards}
+.co.stamp b{font:900 14px/1 var(--display,'Fraunces'),serif;letter-spacing:.5px;text-transform:uppercase}
+.co.stamp.gold{background:linear-gradient(#ffe38a,#f2b03a);color:#4a2406}.co.stamp.slate{background:linear-gradient(#f3f1e8,#c9ccd0);color:#2c3540}
+.co.stamp.out{transform:translate(-50%,-90%) rotate(var(--r,-3deg))}
+@keyframes costamp{from{opacity:0;transform:translate(-50%,-50%) rotate(var(--r,-3deg)) scale(1.9)}}
+/* a move's gag word: a cream speech burst with a small tail */
+.co.gag{padding:4px 11px 5px;background:#fff8e6;border:2px solid #3b220f;border-radius:14px 16px 13px 15px;animation:costamp .2s ease-out backwards;--r:-2deg;transform:translate(-50%,-50%) rotate(-2deg)}
+.co.gag b{font:900 15px/1 var(--display,'Fraunces'),serif;color:#3b220f;text-transform:uppercase}
+.co.gag i{position:absolute;left:38%;bottom:-8px;width:10px;height:10px;background:#fff8e6;border:solid #3b220f;border-width:0 2px 2px 0;transform:rotate(38deg) skew(12deg)}
+/* C. the slim status pill, 20 px tall: an ink dot and a word; rises into place */
+.co.pill{height:20px;box-sizing:border-box;padding:0 8px 0 6px;display:flex;align-items:center;gap:5px;border-radius:10px;background:linear-gradient(#fbf2d8,#ecd9a8);border:1.5px solid #8a6218;box-shadow:0 1px 2px rgba(30,15,5,.45);animation:copill .3s ease-out backwards}
+.co.pill i{width:8px;height:8px;border-radius:50%;background:#6b4420}
+.co.pill b{font:800 12.5px/1 var(--text);letter-spacing:.4px;text-transform:uppercase;color:#3b220f}
+.co.pill.prime{background:linear-gradient(color-mix(in srgb,var(--c) 28%,#fff8e6),color-mix(in srgb,var(--c) 52%,#f2dfae));border-color:color-mix(in srgb,var(--c) 70%,#3b220f)}
+.co.pill.debuff{border-color:#8e1f3c}.co.pill.debuff b{color:#7a1733}.co.pill.debuff i{background:#8e1f3c}
+.co.pill.buff{border-color:#1f7a4c;box-shadow:0 0 0 1px #d9b25a inset,0 1px 2px rgba(30,15,5,.45)}.co.pill.buff b{color:#17603b}.co.pill.buff i{background:#1f9a5c}
+.co.pill.info{background:linear-gradient(#f6ead0,#e2cfa2);border-color:#5a3a1a}
+@keyframes copill{from{opacity:0;transform:translate(-50%,40%)}}
+/* D. the stage ribbon under the turn bar */
+.co.rib{transform:translate(-50%,0);transform-origin:50% 0;display:flex;align-items:center;animation:corib .3s ease-out backwards}
+.co.rib.out{transform:translate(-50%,-60%)}
+@keyframes corib{from{opacity:0;transform:translate(-50%,0) scaleX(.6)}}
+.co.rib b{display:block;text-transform:uppercase;font:800 15px/1 var(--display,'Fraunces'),serif;letter-spacing:1.6px}
+.co.rib.quiet{padding:5px 26px 6px;background:linear-gradient(#f8efd6,#e7d7ad);border-top:2px solid #b98a2e;border-bottom:2px solid #b98a2e;color:#4a2d14;box-shadow:0 2px 4px rgba(30,15,5,.4);clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%,10px 50%)}
+.co.rib.herald{padding:8px 30px 9px;background:linear-gradient(#fff0a8,#f0b62e 55%,#b9791a);border:2.5px solid #4a2d14;border-radius:6px;color:#3b1d06;box-shadow:0 0 0 2px #ffe38a,0 3px 8px rgba(30,15,5,.55);animation:coherald .36s cubic-bezier(.2,1.6,.4,1) backwards}
+.co.rib.herald b{font-size:21px;letter-spacing:1px;font-weight:900}
+@keyframes coherald{from{opacity:0;transform:translate(-50%,0) scale(1.3)}}
+.co.rib.redacted{padding:5px 16px;border:3px solid #b5231c;border-radius:4px;color:#b5231c;background:rgba(255,246,238,.82);transform:translate(-50%,0) rotate(-7deg);transform-origin:50% 50%;margin-top:14px;animation:costampR .2s ease-out backwards;mix-blend-mode:multiply}
+.co.rib.redacted b{font:900 22px/1 var(--text);letter-spacing:4px}.co.rib.redacted.out{transform:translate(-50%,-30%) rotate(-7deg)}
+@keyframes costampR{from{opacity:0;transform:translate(-50%,0) rotate(-7deg) scale(1.3)}}
+.co.rib.still{padding:6px 22px 7px;background:linear-gradient(#e9c873,#a9802a);border:2px solid #3b220f;border-radius:3px;color:#2b1a10;box-shadow:0 0 0 2px #f6e2a0 inset,0 3px 7px rgba(30,15,5,.5)}
+.co.rib.ice{padding:6px 22px 7px;background:linear-gradient(#f2fbff,#a9d8ee);border:2px solid #2c5e7a;border-radius:8px;color:#17405a}
+.co.flash{left:0;top:0;width:100vw;height:100vh;transform:none;background:#fff;animation:coflash .7s ease-out forwards;outline:26px solid rgba(20,12,6,.85);outline-offset:-40px}
+@keyframes coflash{0%{opacity:.95}100%{opacity:0}}
+/* meter news */
+.co.spark{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffe07a 35%,rgba(255,200,60,0) 70%);animation:cospark .5s ease-out forwards}
+@keyframes cospark{from{transform:translate(-50%,-50%) scale(.3)}to{transform:translate(-50%,-50%) scale(2.1);opacity:0}}
+.co.mtr b{font:900 17px/1 var(--display,'Fraunces'),serif;color:#ffd65a;-webkit-text-stroke:3.5px #3b220f;paint-order:stroke fill}
+.co.mtr em{font:900 14px/1 var(--display,'Fraunces'),serif;font-style:normal;color:#fff3c4;-webkit-text-stroke:3px #3b220f;paint-order:stroke fill;text-transform:uppercase}
+.co.mtr{transform:translate(0,-50%);animation:comtr .3s ease-out backwards}.co.mtr.out{transform:translate(12px,-50%)}
+@keyframes comtr{from{opacity:0;transform:translate(-10px,-50%)}}
+.co.coin{display:flex;align-items:center;gap:2px;animation:copill .3s ease-out backwards}
+.co.coin i{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#ffeaa0,#d59a22 60%,#a87412);border:1.2px solid #5a3d14}
+.co.coin b{font:900 14px/1 var(--text);color:#fff3c4;-webkit-text-stroke:3px #3b220f;paint-order:stroke fill}.co.coin.dn b{color:#ffd0c4}
+/* ---- the test bar: a tiny pill in the corner; its panel folds away when a preview starts, so pictures stay clean */
+#devpill{position:absolute;right:4px;bottom:4px;z-index:995;min-width:44px;height:22px;padding:0 8px;border:1.5px dashed #5b3a8c;border-radius:11px;background:rgba(243,238,251,.92);color:#3d2466;font:800 12.5px/19px var(--text)}
+#devp{position:absolute;right:4px;bottom:30px;z-index:995;display:none;width:300px;padding:8px 9px 4px;background:#f3eefb;border:2px dashed #5b3a8c;border-radius:10px;box-shadow:var(--shadow)}
+#devp.on{display:block}#devp h4{margin:0 0 5px;font:800 13px/1.2 var(--text);color:#3d2466}
+#devp .sg{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+#devp .sg button{min-height:40px;padding:0 9px;border:1.5px solid #5b3a8c;border-radius:8px;background:#fff;font:600 12.5px/1.15 var(--text);text-align:left}
+#devp .sg button.on{background:#5b3a8c;color:#fff}
+.mi{position:absolute}.mi .pen{position:absolute;left:0;top:-24px;padding:1px 8px;border-radius:4px;background:linear-gradient(#ffcf5a,#f09a1c);border:1.5px solid #6a3f0c;color:#3b1d06;font:800 12.5px/16px var(--text);white-space:nowrap;animation:penpulse .7s ease-in-out infinite alternate;box-shadow:0 1px 3px rgba(30,15,5,.5)}

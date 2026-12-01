@@ -124,7 +124,8 @@ ROWS = {'F1': '#combo .cmd', 'F2': '#bar .nplq', 'F4': '#bar .vb.v2', 'F5': '#ba
         'F12': '#combo .c2 .cv', 'F13': '#combo .c1 .cv', 'F14': '#bar .dsc.open', 'F15': '#bar .bdg',
         'F16': '#bar .row.hi>.fr', 'F17': '.fcx .burst', 'F18': '#bar .pnl', 'F19': '#bar .vb.v1',
         'F20': '#plate .pv', 'F21': '#bar .sv1 .row', 'F22': '#turns', 'F23': '#bar .row.basic',
-        'F24': '#turns .rnd', 'F25': '#turns .tf.ghost', 'F26': '#bar .ttl', 'F27': '#plate .pips',
+        'F25': '#turns .tf.ghost',   # F24 (the red Round pennant in the turn bar) is retired: Tom 11-30 16:08, a new round is a stage ribbon
+        'F26': '#bar .ttl', 'F27': '#plate .pips',
         'F28': '.fcx .cp', 'F29': '.u.foe', 'F30': '.pc .pf', 'F31': '.pc:nth-child(1)',
         'F32': '.pc:nth-child(2)', 'F33': '.pc:nth-child(4)', 'F34': '.pc:nth-child(3)', 'F35': '#plate .mhp .hp',
         'F36': '#fig-grace', 'F37': '#fig-rose', 'F38': '#fig-deedee', 'F39': '#fig-tom',
@@ -166,6 +167,61 @@ def exact_check(pg):
         bad = [(e, round(a[e]), m[e]) for e in row['held'] if abs(a[e] - m[e]) > TOL]; worst = max([worst] + [abs(a[e] - m[e]) for e in row['held']])
         ok(not bad, f'fine {k} {row["thing"]}: within {TOL} px of Tom\'s 11-29 comp ({bad})')
     print(f'INFO fine: {len(rows)} rows checked at 951 x 648 against the 11-29 comp, the largest distance is {worst:.1f} px')
+
+# Pass 1 (b3storyt, Tom 11-30 16:08), on the Duo unfolded and the desktop only: formations with a pinned boss plate and foot pills,
+# and the combat callouts with their timing rules.
+PASS1_JS = """()=>{const R=e=>{const r=e.getBoundingClientRect();return {l:r.left,t:r.top,r:r.right,b:r.bottom,k:e.dataset.foe||e.id}};
+ const sp=[...document.querySelectorAll('#units .u.foe')].map(R),pills=[...document.querySelectorAll('#strips .fp')].map(R),P=document.querySelector('#plate');
+ const plate=P&&P.offsetHeight&&getComputedStyle(P).display!=='none'?R(P):null,pl=pills.concat(plate?[plate]:[]),on=[];
+ for(const p of pl)for(const s of sp){const ix=(s.r-s.l)*.1,iy=(s.b-s.t)*.1;if(Math.min(p.r,s.r-ix)-Math.max(p.l,s.l+ix)>0&&Math.min(p.b,s.b-iy)-Math.max(p.t,s.t+iy)>0)on.push((p.k||'plate')+' on '+s.k);}
+ const tb=R(document.querySelector('#turns')),bar=document.querySelector('#bar .pnl'),br=bar?R(bar):null,cb=R(document.querySelector('#combo'));
+ return {on,n:sp.length,pills:pills.length,plate,turns:tb,off:pl.filter(p=>p.l<0||p.r>innerWidth||p.b>cb.t+1||(br&&p.r>br.l-40&&p!==plate)).map(p=>p.k),
+  backTags:document.querySelectorAll('#strips .fp.bk .bkt').length,backPills:document.querySelectorAll('#strips .fp.bk').length,old:document.querySelectorAll('#strips .ms').length,
+  pennant:document.querySelectorAll('#turns .rb,#turns .rib,#turns .rnd').length}}"""
+CO_JS = """()=>{const out=[];for(const e of document.querySelectorAll('#co .co:not(.out):not(.flash):not(.spark)')){const r=e.getBoundingClientRect();out.push({c:e.className.replace('co ','').split(' ')[0],t:e.textContent.trim(),l:r.left,tp:r.top,r:r.right,b:r.bottom});}
+ const tb=document.querySelector('#turns').getBoundingClientRect(),P=document.querySelector('#plate'),pr=P&&P.offsetHeight&&getComputedStyle(P).display!=='none'?P.getBoundingClientRect():null;
+ const hit=(a,b)=>b&&a.l<b.right-1&&a.r>b.left+1&&a.tp<b.bottom-1&&a.b>b.top+1;
+ return {all:out,off:out.filter(o=>o.l<-1||o.r>innerWidth+1||o.tp<-1).map(o=>o.t),rib:out.filter(o=>o.c==='rib'&&(hit(o,tb)||hit(o,pr))).map(o=>o.t),
+  crown:(()=>{const m={};for(const o of out)if(o.c==='stamp'||o.c==='pill'||o.c==='gag'){const k=Math.round((o.l+o.r)/2/40);m[k]=(m[k]||0)+1;}return Math.max(0,...Object.values(m));})()}}"""
+def pass1_check(pg, tag):
+    for form, n, boss in (('boss', 1, True), ('three', 3, False), ('five', 5, True), ('pack', 5, True)):
+        pg.evaluate(f"window.__STORY.setForm('{form}')"); pg.wait_for_timeout(250); g = pg.evaluate(PASS1_JS); t = f'{tag} formation {form}'
+        ok(g['n'] == n and not g['on'], f'{t}: no plate or pill lies on a monster ({g["on"]})')
+        ok(not g['off'] and g['old'] == 0, f'{t}: every pill is on the stage, above the Combo bar and clear of the list ({g["off"]}, old plates {g["old"]})')
+        if n > 1:
+            ok(g['pills'] == n - (1 if boss else 0), f'{t}: a foot pill for every monster without a full plate ({g["pills"]})')
+            ok(g['backTags'] == g['backPills'] and (g['backPills'] > 0), f'{t}: every Back row pill carries the BACK tag ({g["backTags"]} of {g["backPills"]})')
+            ok((g['plate'] is not None) == boss and (not boss or (g['plate']['t'] >= g['turns']['b'] and g['plate']['l'] < 40)), f'{t}: the full plate is pinned in the upper-left lane under the turn bar ({g["plate"]})')
+        ok(g['pennant'] == 0, f'{t}: no red Round pennant in the turn bar')
+    # an aimed pill names its monster
+    pg.evaluate("(()=>{window.__STORY.setForm('pack');window.__STORY.pick('crunchy_sugar_cube_pop');window.__STORY.tapFoe('C')})()"); pg.wait_for_timeout(200)
+    ok(pg.evaluate("(document.querySelector('#strips .fp.tgt .fn')||{}).textContent") == 'Bog Toad', f'{tag}: the aimed pill shows the monster\'s name')
+    # the previews: sample every 80 ms
+    seen = {}
+    for demo, need in (('sink', {'gag': 'BOOP!', 'num': '84!', 'stamp': 'PUSHED BACK!', 'pill': 'TOASTY', 'rib': 'PANIC BOIL!', 'mtr': '+10% MIX!', 'coin': '-4'}),
+                       ('aoe', {'num': '22', 'miss': 'DODGE', 'stamp': 'SLIPPED!'}), ('brk', {'stamp': 'INTERRUPTED!', 'rib': 'BREAK!'}),
+                       ('ban', {'rib': 'STILL FRAME'}), ('foe', {'stamp': 'NOT TODAY', 'coin': '+1'})):
+        pg.evaluate("window.__STORY.setForm('boss')"); pg.evaluate(f"window.__STORY.DEMOS['{demo}'].f()")
+        got, first, bad, crown, pen = {}, {}, [], 0, False
+        for i in range(190):
+            c = pg.evaluate(CO_JS); now = i * 80
+            for o in c['all']:
+                key = (o['c'], o['t'].upper().replace('\n', ' ')); got[key] = 1; first.setdefault(key, now)
+            bad += c['off'] + c['rib']; crown = max(crown, c['crown']); pen = pen or pg.evaluate("!!document.querySelector('#plate .pen, #strips .pen')")
+            if pg.evaluate("window.__STORY.S.phase") == 'turn' and i > 5: break
+            pg.wait_for_timeout(80)
+        texts = {k[0]: [x[1] for x in got if x[0] == k[0]] for k in got}
+        ok(all(any(v in x for x in texts.get(k, [])) for k, v in need.items()), f'{tag} preview {demo}: shows {need} (got {texts})')
+        ok(not bad, f'{tag} preview {demo}: every callout stays on the screen and no ribbon touches the turn bar or the boss plate ({bad[:4]})')
+        ok(crown <= 2, f'{tag} preview {demo}: at most two things over one head at once ({crown})')
+        ok(not any('PET PEEVE' in k[1] or 'PIP' in k[1] or 'RUCKUS +' in k[1] for k in got), f'{tag} preview {demo}: no PET PEEVE, pip or Ruckus words float over a monster')
+        ok(pg.evaluate("window.__STORY.S.phase") == 'turn' and pg.evaluate("document.querySelectorAll('#co .co').length") == 0, f'{tag} preview {demo}: ends with the turn handed back and the layer empty')
+        seen[demo] = (first, pen)
+    f = seen['sink'][0]; t = lambda c, s: next((v for k, v in f.items() if k[0] == c and s in k[1]), None)
+    ok(t('gag', 'BOOP') is not None and t('num', '84') - t('gag', 'BOOP') >= 160 and t('stamp', 'PUSHED') >= t('num', '84') and t('pill', 'TOASTY') > t('stamp', 'PUSHED') and t('pill', 'WEAKENED') > t('pill', 'TOASTY'),
+       f'{tag} preview sink: gag word, then number, then stamp, then the Prime pill, then the next pill ({ {k: v for k, v in f.items()} })')
+    ok(seen['brk'][1] and seen['foe'][1], f'{tag}: the charging pennant shows on the monster\'s plate during a wind-up')
+    pg.evaluate("window.__STORY.setForm('boss')")
 
 def tap_check(pg, tag):
     # a tap highlights (the gold banner), a tap on the highlighted move uses it; there is no Use button; a tap on a monster aims at it
@@ -266,6 +322,8 @@ def main():
                     play_turns(pg, size)
                 if size == 'duo':
                     open_state(pg, 'aim_one'); exact_check(pg); tap_check(pg, size)
+                if size == 'duo' or size == 'desk':
+                    open_state(pg, 'start'); pass1_check(pg, size)
                 ok(not errs, f'{size}: no page errors ({errs[:3]})')
                 pg.close()
             # the viewer page on a big screen lists the six screens, Duo first

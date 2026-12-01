@@ -1,3 +1,19 @@
+## b3storyt (2026-11-30): battle screen mock, pass 1 of two before the game build: monster formations and combat callouts
+
+Tom (11-30 16:08): "We are locking the remaining Battle 3 (v11) UI/UX edge cases and floating combat callout choreography in the standalone mock BEFORE porting anything into the live game engine." Mock only (`battle-story.html`, built from `claude/battleux-mock2/src/`, new files `callouts.js` and `callouts.css`). No game file changed. For the Duo unfolded sideways and the desktop only.
+
+| Part | What is in the mock now |
+|---|---|
+| Formations | With more than one monster: a Front column near the centre, a Back column to the left, a little higher and at 90% size; a boss stands between them. The boss's full plate is pinned under the turn bar at the left. Every other monster has a slim foot pill under its feet (letter, HP, Pet Peeve pictures, a BACK tag in the Back row; the name when aimed). No plate or pill lies on a monster. |
+| Callouts | One top layer with four looks: the number on the torso tinted by flavor (bigger on a sunburst for a crit or a Pet Peeve), angled stamps over the head (gold for disruption, slate for blocks), slim status pills, and a ribbon under the turn bar (quiet parchment or a gilded plaque, plus the REDACTED stamp and the STILL FRAME flash). |
+| Meter news | Combo news sparks on the Combo bar, Pep news pulses on the party card, Composure pips crack on the boss's own tray, a wind-up is a pulsing "!! CHARGING" pennant on the monster's plate, MARKED leaves a wax seal on the member's card. PET PEEVE as a floating word is cut. |
+| Timing | Gag word 250 ms before the number; stamp at 160 ms; first pill at 320 ms; at most two things over one head; a hit on several runs left to right 60 ms apart. |
+| Test bar | A "Test" pill in the bottom right corner: 4 formations and 5 previews. It folds away when a preview starts. |
+| Turn bar | On wide screens the red Round pennant is gone; a new round is a quiet stage ribbon. |
+
+The game build is on hold (card c-b3port1 waits on pass 2). The plan's section H has the rules; it also corrects a file name in the port plan (`engine/b3-story.js` already exists, so the new file is `engine/b3-book.js`).
+
+`tools/b3story_test.py` passes in full, with new checks on the Duo and the desktop: every formation (nothing on a monster, pills on the stage, the plate pinned), and every preview sampled every 80 ms (the right words, nothing off the screen, no ribbon on the turn bar or the plate, at most two things over a head, the order gag, number, stamp, pill).
 ## guideuse-46546441999 (2026-12-01): Getting hit (grace) now plays a video chosen in the Battle Guide
 
 Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.

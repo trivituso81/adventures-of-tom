@@ -170,6 +170,14 @@ const FAM_H={grace:155,tom:175,rose:117,deedee:159,tnb:175,nara:97};
 // the monsters: one stands where The Big One stands in the picture; more than one share that ground, Front row nearer the family
 const FOE_W={bigone:311},FOE_ONE=[188,452],FOE_F={1:[[300,400]],2:[[320,300],[262,430]],3:[[330,245],[228,330],[330,415]]},FOE_B={1:[[118,340]],2:[[112,270],[118,400]]};
 const FOE_HOVER={skeeter:14};
+// b3storyt, wide screens with more than one monster (design px at 951 x 648; a spot is the middle of the feet).
+// The upper-left lane under the turn bar is kept free for the boss's plate, so nobody stands above y 205. right: where the list's plaques begin.
+const FORM={right:310,
+  f:{1:[[258,420]],2:[[262,335],[246,488]],3:[[264,300],[210,404],[264,512]]},
+  b:{1:[[96,404]],2:[[98,318],[84,472]]},
+  boss:{at:[170,414],w:128,f:{1:[[268,480]],2:[[268,322],[266,496]],3:[[268,322],[266,496],[268,410]]},b:{1:[[62,402]],2:[[62,304],[58,476]]}}};
+// the monster that gets the full plate: a boss, or an elite with 4 or more Composure pips
+function bossOf(){return S.foes.find(f=>!f.out&&(B3_FOES[f.id].role==='boss'||f.maxPips>=4))||null;}
 // what a landed hit shows on one big monster, placed as the 11-29 comp draws it: the damage burst at the top right of its head, the chips across its belly (share of its box)
 const BURST_AT={bigone:[.855,.016]},CHIPS_AT={bigone:[.813,.704]};   // the 11-29 comp (23:42): the damage burst top right of the head, Pushed back! as a starburst on the belly
 function geo(){
@@ -212,6 +220,13 @@ function foePos(g){const out={},F=S.foes,fr=F.filter(f=>f.row!=='back'),bk=F.fil
   const put=(f,at,want)=>{const r=ratio[f.id]||1,w=(FOE_W[f.id]&&F.length===1?FOE_W[f.id]:want)*g.ks,h=w/r,hov=(FOE_HOVER[f.id]||0)*g.ks,cx=sxL(g,at[0]),gy=syB(g,at[1]);
     out[f.key]={x:cx-w/2,y:gy-h-hov,w,h,cx,feet:gy-hov,slot:w,ground:gy};};
   if(F.length===1){put(F[0],FOE_ONE,150);return out;}
+  if(g.mode==='wide'){   // Tom 11-30 (b3storyt): a Front column near the centre, a Back column to the left, a little higher and at 90%; a boss stands between them
+    const boss=F.find(f=>!f.out&&f.row!=='back'&&B3_FOES[f.id].role==='boss')||null,T=boss?FORM.boss:FORM,fr2=fr.filter(f=>f!==boss),wf=boss?84:96;
+    if(boss)put(boss,FORM.boss.at,FORM.boss.w);
+    fr2.forEach((f,k)=>put(f,(T.f[Math.min(3,fr2.length)]||T.f[2])[k%3],wf));
+    bk.forEach((f,k)=>put(f,(T.b[Math.min(2,bk.length)])[k%2],wf*.9));
+    for(const f of F){const o=out[f.key];if(o){o.back=f.row==='back';const lim=sxL(g,FORM.right);if(o.x+o.w>lim){o.x=lim-o.w;o.cx=o.x+o.w/2;}if(o.x<g.x0+6){o.x=g.x0+6;o.cx=o.x+o.w/2;}}}
+    return out;}
   fr.forEach((f,k)=>put(f,(FOE_F[Math.min(3,fr.length)])[k%3],104));
   bk.forEach((f,k)=>put(f,(FOE_B[Math.min(2,bk.length)])[k%2],96));
   return out;}
@@ -257,7 +272,7 @@ function render(full){
   Object.assign(app.style,{width:g.W+'px',height:g.H+'px',transform:g.z===1?'':'scale('+g.z+')'});
   const sc=$('scene');Object.assign(sc.style,{left:g.scene.x+'px',top:g.scene.y+'px',width:g.scene.w+'px',height:g.scene.h+'px'});
   if($('bg').dataset.bg!==S.bg){$('bg').src=BGS[S.bg][0];$('bg').dataset.bg=S.bg;}
-  renderUnits(g);renderTurns(g);renderTools(g);renderStrips(g);renderPlate(g);nudgeStrips();renderCombo(g);renderCards(g);renderCaption(g);renderEnd(g);renderSheet(g);renderMock();
+  renderUnits(g);renderTurns(g);renderTools(g);renderStrips(g);renderPlate(g);nudgeStrips();renderCombo(g);renderCards(g);renderCaption(g);renderEnd(g);renderSheet(g);renderMock();renderDev();
   if(S.phase==='turn')showBar(full?'none':null);else $('bar').className='';
 }
 function place(el,r){Object.assign(el.style,{left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px'});}
@@ -273,7 +288,7 @@ function renderUnits(g){
         fx+=`<div class="fcx${S.state==='playing'?'':' land'}" style="left:${p.x}px;top:${p.y}px">`+(c.dmg?`<div class="burst" style="--k:${kk};left:${p.w*b[0]}px;top:${p.h*b[1]}px">${BURST_SVG}<b>${c.dmg}</b><span>Damage</span></div>`:'')
           +(tags.length?`<div class="chs" style="--k:${kk};left:${p.w*ca[0]}px;top:${p.h*ca[1]}px">${tags.map(t=>`<span class="cp ${t[0]}">${STAR_SVG}<b>${esc(t[1])}!</b></span>`).join('')}</div>`:'')+'</div>';}}
     if(f.flu)h+=`<div class="stars" style="left:${p.cx-sc.x}px;top:${p.y-6-sc.y}px;z-index:901"><i></i><i></i><i></i></div>`;
-    if(f.wind&&S.phase!=='end'){h+=`<div class="wind" style="left:${p.x+p.w*.12-sc.x}px;top:${p.y+4-sc.y}px;z-index:902">Winding up: <b>${esc(f.wind.name)}</b></div>`;}
+    if(f.wind&&S.phase!=='end'&&g.mode!=='wide'){h+=`<div class="wind" style="left:${p.x+p.w*.12-sc.x}px;top:${p.y+4-sc.y}px;z-index:902">Winding up: <b>${esc(f.wind.name)}</b></div>`;}
     if(g.up||(g.short&&S.foes.length>1)){const c=af.length>1&&s?fcFoe(s,f):null;h+=`<span class="ulet" style="left:${p.x+2-sc.x}px;top:${p.y+p.h*.35-sc.y}px;z-index:903"><span class="lt">${f.key}</span>${c&&g.up&&c.dmg?`<span class="dm${c.peeve?' pv':''}">${c.dmg}</span>`:''}</span>`;}
   }
   if(s&&S.phase==='turn'&&aimKind(s)==='floor'){const ps=Object.values(op),l=Math.min(...ps.map(p=>p.x))-10,r=Math.max(...ps.map(p=>p.x+p.w))+10,fe=ps.map(p=>p.ground),top=Math.min(...fe)-18,bot=Math.max(...fe)+14;
@@ -302,6 +317,7 @@ function renderTurns(g){
     if(rib&&!out.some(x=>x.r))out.push(rib);out.push(toks[gi]);toks=out;}
   else{let n=0,cut=toks.length;for(let j=0;j<toks.length;j++){if(toks[j].t)n++;if(n===max){cut=j+1;break;}}
     if(gi>=cut)toks=toks.slice(0,cut-1).concat([toks[gi]]);else if(gi>ri)toks=toks.slice(0,gi+1);else toks=toks.slice(0,cut);}   // the bar ends at the landing face when it lies past the ribbon
+  if(g.mode==='wide')toks=toks.filter(x=>!x.r);   // b3storyt: on wide screens a new round is announced by the stage ribbon, not by a red pennant in the turn bar
   while(toks.length&&toks[toks.length-1].r)toks.pop();
   let h=FR('f-scroll');
   toks.forEach((x,i)=>{if(x.r){h+=`<span class="rnd">Round<b>${x.r}</b></span>`;return;}
@@ -329,6 +345,17 @@ function renderStrips(g){
     const hpLine=`<div class="ln">${hpBar(f)}${fc}</div>`+(f.maxPips?`<div class="ln">${f.flu?'<span class="sc bad">Flustered</span>':pipsHtml(f,c?c.pips:0)}</div>`:'');
     const pe=g.short||S.foes.length>=4?'':`<div class="ln">${(F.peeves||[]).map(flChip).join('')}</div>`;
     h+=`<div class="ms pn${tgt?' tgt':''}" data-foe="${f.key}" style="left:${Math.max(g.x0,p.cx-w/2)}px;top:${p.ground+3}px;width:${w}px"><div class="nm"><span class="lt">${f.key}</span><span class="nt">${esc(F.name)}</span></div>${hpLine}${pe}${f.st.length&&S.det&&!g.short?`<div class="ln">${f.st.map(stChip).join('')}</div>`:''}</div>`;}
+  if(g.mode==='wide'&&S.foes.length>1&&S.phase!=='end'){h='';const boss=bossOf(),lim=sxL(g,FORM.right);
+    for(const f of S.foes){if(f.out||f===boss)continue;const p=op[f.key],F=B3_FOES[f.id],tgt=af.includes(f)||(S.look&&S.look.f===f.key);
+      const pv=(F.peeves||[]).slice(0,f.row==='back'?1:2).map(x=>`<i class="pvi">${flIcon(x)}</i>`).join('');
+      const w=tgt?null:(p.back?90:78),x=tgt?null:Math.max(g.x0+4,Math.min(lim-(w||0),p.cx-(w||0)/2));
+      h+=`<div class="fp${tgt?' tgt':''}${p.back?' bk':''}${f.wind?' chg':''}" data-foe="${f.key}" data-cx="${p.cx}" style="${tgt?`left:${p.cx}px;transform:translateX(-50%)`:`left:${x}px;width:${w}px`};top:${p.feet+8}px">`
+        +(f.wind?`<span class="pen">!! CHARGING: <b>${esc(f.wind.name)}</b></span>`:'')
+        +`<span class="lt">${f.key}</span>${p.back?'<b class="bkt">Back</b>':''}${tgt?`<span class="fn">${esc(F.name)}</span>`:''}${hpBar(f)}${pv}</div>`;}
+    box.innerHTML=h;
+    // an aimed pill is wider (it shows the name): keep it inside the stage
+    for(const e of box.querySelectorAll('.fp.tgt')){const hw=e.offsetWidth/2,cx=+e.dataset.cx;e.style.left=Math.max(g.x0+4+hw,Math.min(lim-hw,cx))+'px';}
+    return;}
   box.innerHTML=h;
 }
 function renderPlate(g){
@@ -339,13 +366,15 @@ function renderPlate(g){
     h+=`<div class="top wide2"><span>${k==='all'?'Every monster':'Random monsters'}</span></div><div class="rw">${k==='random'?esc(s.hits+' hops, each on a random monster'):g.up?'Each monster shows its own damage.':'Each small plate shows its own damage.'}</div>`
      +`<div class="rw">${np?`<span class="sc gold">Pet Peeve on ${np} of ${af.length}</span>`:''}</div>`
      +`<div class="fc">${ringHtml(lo===hi?lo:lo+'–'+hi,'each',lo===hi?'':' rng')}</div>`;
+    if(g.mode==='wide'){el.style.display='none';return;}
     el.className='pl';delete el.dataset.foe;el.innerHTML=h;placePlate(el,g);return;}
-  const f=plateFoe();if(!f){el.style.display='none';return;}const F=B3_FOES[f.id],p=foePos(g)[f.key];
+  const pin=g.mode==='wide'&&S.foes.length>1;   // b3storyt: with several monsters only a boss has a full plate, pinned in the upper-left lane
+  const f=pin?bossOf():plateFoe();if(!f){el.style.display='none';return;}const F=B3_FOES[f.id],p=foePos(g)[f.key];
   const c=s&&af.length===1&&af[0]===f?fcFoe(s,f):null,body=c&&onBody(g,p);
   if(g.mode==='wide'&&liveFoes().length===1&&(!c||body)){   // the 11-29 comp: no plate under one monster; its HP bar, Composure coins and Pet Peeves sit on the ground
     const pr=f.maxPips?(f.flu?`<span class="sc bad">Flustered: takes 35% more</span>`:pipsHtml(f,c?c.pips:0)):'';
     const pv=(F.peeves||[]).length?`${HEART}<span class="mw">${W.peeves}</span>`+F.peeves.map(x=>`<span class="mf">${flIcon(x)}<span class="mw">${B3_FLAVORS[x].name}</span></span>`).join(''):`<span class="mw">${W.noPeeves}</span>`;
-    el.className='mi';el.dataset.foe=f.key;el.innerHTML=`<div class="mhp">${hpBar(f)}${S.det?`<b>${f.hp} / ${f.max} HP</b>`:''}</div><div class="mrw">${pr}${f.st.map(stChip).join('')}</div>`
+    el.className='mi';el.dataset.foe=f.key;el.innerHTML=(f.wind?`<span class="pen">!! CHARGING: <b>${esc(f.wind.name)}</b></span>`:'')+`<div class="mhp">${hpBar(f)}${S.det?`<b>${f.hp} / ${f.max} HP</b>`:''}</div><div class="mrw">${pr}${f.st.map(stChip).join('')}</div>`
       +`<div class="mrw pv">${pv}${(F.resists||[]).map(r=>`<span class="sc bad">${fill(W.resist,{flavor:B3_FLAVORS[r].name})}</span>`).join('')}</div>`;
     Object.assign(el.style,{left:g.mi.x+'px',top:g.mi.y+'px',width:g.mi.w+'px',height:'auto'});return;}
   const back=f.row==='back'&&S.foes.length>1?`<span class="sc">${W.backRow}</span>`:'',hpTxt=`${f.hp}${S.det?' / '+f.max:''} HP`;
@@ -358,16 +387,18 @@ function renderPlate(g){
     h+=`<div class="fc">${ringHtml(c.dmg,'damage')}</div>`;const tags=fcTags(s,f,c);
     if(tags.length)h+=`<div class="fcl">${tags.map(t=>`<span class="sc ${t[0]}">${esc(t[1])}</span>`).join('')}</div>`;}
   if(S.look&&S.look.f===f.key&&s&&!af.includes(f))h+=`<div class="note">${W.noAim}. Tap here for ${W.fullList}.</div>`;
-  el.className='pl'+(c&&!body?' hasfc':'');el.dataset.foe=f.key;el.innerHTML=h;placePlate(el,g);
+  if(pin&&f.wind)h+=`<span class="pen">!! CHARGING: <b>${esc(f.wind.name)}</b></span>`;
+  el.className='pl'+(c&&!body?' hasfc':'')+(pin?' pin':'');el.dataset.foe=f.key;el.innerHTML=h;placePlate(el,g);
 }
 function placePlate(el,g){const r=g.plate;el.style.left=r.x+'px';el.style.width=r.w+'px';el.style.height='auto';el.style.top='0px';const hh=el.offsetHeight;
   if(g.short){el.style.top=Math.max(g.y0+g.TB+4,r.bottom-hh)+'px';return;}
   if(g.up){el.style.top=r.y+'px';el.style.height=r.h+'px';return;}
+  if(g.mode==='wide'&&S.foes.length>1){el.style.left=g.turns.x+'px';el.style.top=(g.turns.y+g.turns.h+8)+'px';return;}   // b3storyt: the boss's plate has its own lane
   // the picture's home is under the monster; when several monsters stand there, the plate moves under the turn bar
   const hit=Object.values(foePos(g)).some(p=>p.x<r.x+r.w&&p.x+p.w>r.x&&p.ground+50>r.y)&&liveFoes().length>1;
   el.style.top=(hit?g.turns.y+g.turns.h+10:Math.min(r.y,g.H-6-hh,g.combo.y-8-hh))+'px';}   // never over the Combo bar, which sits under the monsters now (11-29 comp)
 // the big plate keeps its place; a small plate that would lie under it moves up, clear of it, onto its own monster's feet (Tom 11-30)
-function nudgeStrips(){const pl=$('plate');if(!pl||pl.style.display==='none'||!pl.offsetHeight)return;
+function nudgeStrips(){const pl=$('plate');if(!pl||pl.style.display==='none'||!pl.offsetHeight||(S.g&&S.g.mode==='wide'))return;
   const L=pl.offsetLeft,T=pl.offsetTop,R=L+pl.offsetWidth,B=T+pl.offsetHeight;
   for(const m of document.querySelectorAll('#strips .ms')){const l=m.offsetLeft,t=m.offsetTop;
     if(l<R&&l+m.offsetWidth>L&&t<B&&t+m.offsetHeight>T)m.style.top=(T-3-m.offsetHeight)+'px';}}
@@ -392,9 +423,9 @@ function renderCards(g){
       p=`<div class="p">${W.pepWord} ${pp}${wide?'':`<span>${after!==m.pep?m.pep+'→'+after:m.pep}</span>`}</div>`;
       if(now&&wide)pf=`<span class="pf${after<m.pep?' dn':''}">${after!==m.pep?m.pep+' → '+after+' '+W.pepWord:m.pep+' '+W.pepWord}</span>`;}
     else if(S.det&&!m.ko)p=`<div class="p">${W.pepWord} ${m.pep}</div>`;
-    const chips=[];if(m.marked)chips.push(`<span class="sc bad">${W.marked}</span>`);if(m.next)chips.push(`<span class="sc bad">${W.nextTarget}</span>`);if(m.ko)chips.push(`<span class="sc bad">${W.knockedOut}</span>`);
+    const chips=[];if(m.marked&&!wide)chips.push(`<span class="sc bad">${W.marked}</span>`);if(m.next)chips.push(`<span class="sc bad">${W.nextTarget}</span>`);if(m.ko)chips.push(`<span class="sc bad">${W.knockedOut}</span>`);
     const fc=aim&&s?fcMem(s,m):[],back=S.det&&!g.short&&B3_RULES.rowByLean[B3_VIBES[KIT[id].pri.id].lean]==='back';
-    h+=`<div class="pc${now?' now':''}${aim?' aim':''}${m.ko?' ko':''}" data-mem="${id}">${now&&wide?'<i class="tri"></i>':''}<div class="f"><img src="${face(id)}" alt=""></div>`
+    h+=`<div class="pc${now?' now':''}${aim?' aim':''}${m.ko?' ko':''}" data-mem="${id}">${now&&wide?'<i class="tri"></i>':''}${m.marked&&wide?'<span class="seal" title="Marked"><i></i></span>':''}<div class="f"><img src="${face(id)}" alt=""></div>`
       +`<div class="n">${esc(B3_CAST[id].name)}${back?`<em>${W.back}</em>`:''}</div>`
       +`<div class="ht">${S.det?m.hp+'/'+m.max:m.hp+' HP'}</div>${hpBar(m)}${p}`
       +(S.det&&m.st.length&&!m.ko?`<div class="st">${m.st.map(stChip).join('')}</div>`:'')
@@ -518,7 +549,7 @@ async function useMove(id){
   S.pops=[];S.hits=[];next(s);
 }
 function next(s){
-  const a=S.turn.shift();S.turn.push(a);S.roundAt--;if(S.roundAt<=0){S.round++;S.roundAt=S.turn.length;}
+  const a=S.turn.shift();S.turn.push(a);S.roundAt--;if(S.roundAt<=0){S.round++;S.roundAt=S.turn.length;if(S.g&&S.g.mode==='wide')coRibbon('Round '+S.round,'quiet');}
   const t=S.turn[0];
   if(t[0]==='f'){S.prev=S.actor;foeTurn(foeBy(t.slice(2)));return;}
   S.prev=S.actor;S.actor=t.slice(2);if(S.mem[S.actor].ko){next(null);return;}

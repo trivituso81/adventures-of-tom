@@ -384,7 +384,7 @@ How to read: positions are left, top, right, bottom in screen px at 951 wide. Th
 | F21 | First Vibe 1 row (NeeDoh Stretch Pass) | 423,248,637,283 | 423,183,637,218 | 408,266,668,312 | 423,179,637,223 | 94 → 5 | position and size; change of text | all | done. Price as Pep coins; no kind line. |
 | F22 | Turn bar: the scroll | 12,15,458,78 | 12,15,458,78 | 12,13,525,77 | 12,15,458,78 | 67 → 0 | size | all | done. Shorter: four faces before the ribbon. |
 | F23 | Basic row | 423,198,637,234 | 423,133,637,169 | 395,171,681,235 | 423,125,637,169 | 66 → 8 | position and size; change of text | all | done. A plain row in the frame, price "↑ Pep" in green. |
-| F24 | Turn bar: Round ribbon | 229,20,268,76 | 229,20,268,76 | 281,17,331,81 | 230,20,269,76 | 63 → 1 | position and size | all | done |
+| F24 | Turn bar: Round ribbon | 229,20,268,76 | 229,20,268,76 | 281,17,331,81 | 230,20,269,76 | 63 → 1 | position and size | all | retired 11-30 (b3storyt): a new round is a stage ribbon under the turn bar |
 | F25 | Turn bar: landing face | 377,17,437,77 | 377,17,437,77 | 439,15,499,75 | 377,17,437,77 | 62 → 0 | position | all | done |
 | F26 | Name over the list | 380,145,483,173 | 380,80,483,108 | 404,130,509,164 | 380,76,485,110 | 56 → 4 | position | all | done. The letters; the element is 34 px tall around them. |
 | F27 | Composure coins | 127,561,222,574 | 127,496,222,509 | 180,515,276,529 | 127,499,223,512 | 54 → 3 | position | all | done |
@@ -539,9 +539,9 @@ Facts (read on 2026-11-30):
 What the port does to that structure:
 
 1. The canvas fills the whole battle screen (cover, pinned to the bottom, as the mock's backdrop does), and everything else lies over it. The grid goes.
-2. One function in a new file `engine/b3-story.js` (loaded after `engine/b3-deck.js`) is the game's copy of the mock's `geo()`: from the battle box's width and height it returns the mode (`wide`, `short`, `up`), the scale `z`, and the boxes of the turn bar, tools, list, plate, Combo bar and cards, with the same constants `D` as the mock. `b3StoryPlace()` writes them as CSS variables and classes on `#b3-app` and runs on every render and resize. The rotated stage needs nothing extra: it rotates `#battle`, so the box it measures is already the turned one.
+2. One function in a new file `engine/b3-book.js` (loaded after `engine/b3-deck.js`) is the game's copy of the mock's `geo()`: from the battle box's width and height it returns the mode (`wide`, `short`, `up`), the scale `z`, and the boxes of the turn bar, tools, list, plate, Combo bar and cards, with the same constants `D` as the mock. `b3StoryPlace()` writes them as CSS variables and classes on `#b3-app` and runs on every render and resize. The rotated stage needs nothing extra: it rotates `#battle`, so the box it measures is already the turned one.
 3. The canvas spots of the family and of one monster move so that, on the Duo, they land where the mock's `SLOT`, `FAM_H`, `FOE_ONE`, `FOE_F` and `FOE_B` tables put them. The sum: screen x = canvas x times k minus crop, where k = max(W / 576, H / 324) and crop = (576 k minus W) / 2; screen y = H minus (324 minus canvas y) times k. On the Duo k is 2 and crop is 100.5. So a mock x of 710 is canvas x 405.25, and a mock ground line of 435 is canvas y 217.5. Today the family stands at canvas x 417 to 516, ground 240 to 318, which is why the spots must move. Check the sum against a screenshot before changing every table. Change the numbers in `BATTLE_POS1` to `BATTLE_POS4` only through a Battle 3 table of their own in `engine/b3-play.js` (battle 2 keeps its spots).
-4. New DOM uses the mock's own class names inside `#b3-app`, so the mock's CSS carries over with only its id prefixes changed: the list is `#b3-list` (the mock's `#bar`: `.pnl`, `.scr`, `.sec`, `.row`, `.vb`, `.bdg`, `.rl`, `.dsc`, `.nplq`, `.beak`, `.ttl`), the turn bar `#b3-turns` (`#turns`), tools `#b3-tools` (`#tools`), cards `#b3-cards` (`#cards .pc`), Combo bar `#b3-combo` (`#combo`), the big plate `#b3-plate` (`#plate`), small plates `#b3-strips` (`#strips .ms`), hit layer `#b3-fx` (`#fx`), caption `#b3-cap`. The new CSS file is `b3-story.css`, scoped `#battle.v3`; `b3-deck.css` shrinks as its parts are replaced and is deleted when empty.
+4. New DOM uses the mock's own class names inside `#b3-app`, so the mock's CSS carries over with only its id prefixes changed: the list is `#b3-list` (the mock's `#bar`: `.pnl`, `.scr`, `.sec`, `.row`, `.vb`, `.bdg`, `.rl`, `.dsc`, `.nplq`, `.beak`, `.ttl`), the turn bar `#b3-turns` (`#turns`), tools `#b3-tools` (`#tools`), cards `#b3-cards` (`#cards .pc`), Combo bar `#b3-combo` (`#combo`), the big plate `#b3-plate` (`#plate`), small plates `#b3-strips` (`#strips .ms`), hit layer `#b3-fx` (`#fx`), caption `#b3-cap`. The new CSS file is `b3-book.css`, scoped `#battle.v3`; `b3-deck.css` shrinks as its parts are replaced and is deleted when empty.
 5. The cut frames are copied once from `battle-story/ui/` to `art/ui/battle/` (c-b3port1), and Fraunces to `fonts/`. No picture is generated.
 
 ### G3. The parity check (`tools/b3port_test.py`, built by c-b3port1)
@@ -578,7 +578,7 @@ What the port does to that structure:
 
 | Card | Build | What it builds | Mock states it must match | Model and effort |
 |---|---|---|---|---|
-| c-b3port1 | b3port1 | The frame: full-screen canvas, `engine/b3-story.js` with the game's `geo`, the standing spots (G2 point 3), the cut frames and the font copied, the turn bar and tools in the storybook look (R16), the `__LE.b3Set` hooks, and `tools/b3port_test.py` with stage 1's rows. The old list, tray and cards still work, laid over the new frame in their old look. | start, tom, five | Sonnet 5.5, high (the engine path is not written and crosses several files) |
+| c-b3port1 | b3port1 | The frame: full-screen canvas, `engine/b3-book.js` with the game's `geo`, the standing spots (G2 point 3), the cut frames and the font copied, the turn bar and tools in the storybook look (R16), the `__LE.b3Set` hooks, and `tools/b3port_test.py` with stage 1's rows. The old list, tray and cards still work, laid over the new frame in their old look. | start, tom, five | Sonnet 5.5, high (the engine path is not written and crosses several files) |
 | c-b3port2 | b3port2 | The list: `#b3-list` replaces `#b3-deck` (frame, BASIC badge, Vibe sections and plaques, rows, prices, Weak! tag, gold band, note, pointer, the steps per member, the taps). R3 to R11, R17. Purges the old deck rows, the Use bar and their CSS. | start, lowpep, tom, rose, deedee, aim_one, aim_mem, ko, free, combo65, nara | Sonnet 5.5, medium |
 | c-b3port3 | b3port3 | The party cards, the Combo bar with its marks, the monster info under one monster, the big plate and small plates with the nudge. R12 to R15. Purges the old party strip and the Combos meter. | start, aim_mem, aim_fam, five, aim_all, combo65, combo100, status, windup | Sonnet 5.5, medium |
 | c-b3port4 | b3port4 | What a turn shows: the hit layer (R1, R2), the caption box, the Details table, All details, the end panel. Purges the tray and what is left of the old CSS; deletes `b3-deck.css` if empty. | playing, aim_one (tap to hit), aim_all (tap to hit), end, details on | Sonnet 5.5, medium |
@@ -591,4 +591,68 @@ Battle animations are out of scope (standing rule). The standing spots move, so 
 ### G6. The five-monster pass (card c-b3story-five, later)
 
 Tom, 11-30 14:41: "Keep what you have for now so we don't block the build, and create a separate follow-up card for a cleaner 5-monster helper-plate pass later." Today the nudged small plates of Log Lump and Bog Toad sit on those monsters. The card works out a tidier arrangement in the game after the port ships and hands Tom one play card.
+
+## H. Two more mock passes before the game build (b3storyt, 2026-11-30)
+
+Tom, 11-30 16:08: "We are locking the remaining Battle 3 (v11) UI/UX edge cases and floating combat callout choreography in the standalone mock BEFORE porting anything into the live game engine." The game build (G, cards c-b3port1 to c-b3port5) is on hold until he signs off pass 2. Pass 1 is build b3storyt, pass 2 will be b3storyu (Ranks 1 to 3, a 3-member party, KO and Pick-Me-Up, Casual Mode, the chapter 20 Tag-In). Both passes are for the Duo unfolded sideways and the desktop only; the short and upright layouts keep what they had and get nothing new.
+
+Correction to G2: the new engine file was named `engine/b3-story.js`, which already exists (Battle 3 in the story, stage 15). It is `engine/b3-book.js` and `b3-book.css` now, in every line of G.
+
+After pass 2 is signed off, G4 (the review list) and the five port cards get the lines of H1 to H4 added before c-b3port1 starts.
+
+### H1. Formations (wide screens, more than one monster)
+
+| Thing | Rule | Where |
+|---|---|---|
+| Columns | A Front column near the centre and a Back column to the left, a little higher and at 90% size. A boss (role boss) stands between them. Nobody stands above y 205, so the upper-left lane is free. Spots: `FORM` in app.js. | `foePos` |
+| Full plate | Only a boss, or an elite with 4 or more Composure pips (`bossOf`). Pinned under the turn bar at the left (x 12, y 86). With one monster the 11-29 comp's layout stays (HP, Composure and Pet Peeves on the ground under it). | `renderPlate`, `placePlate` |
+| Foot pill | Every other monster: a brass-rimmed pill 8 px under its feet with its letter, HP bar, up to two Pet Peeve pictures (one in the Back row) and a BACK tag for the Back row. An aimed pill also shows the name. No pill or plate may lie on a monster (tested with each monster's box drawn in by 10%). | `renderStrips`, class `fp` |
+| Text size | The letter and BACK are 12.5 px (BACK is squeezed to 82% width), because the mock's rule is no text under 12.5 px. Tom asked for a tiny micro-badge; this is the smallest that keeps the rule. | callouts.css |
+| Presets | 1 Boss, 3 Mixed (2 Front, 1 Back), 5 Boss + Helpers, Bog Toad + 4 Pack. | `FORMS` in callouts.js |
+
+### H2. Callouts: four looks in one top layer (`#co`), and what goes where
+
+| Look | What it is | Words |
+|---|---|---|
+| A, on the torso | The number: Fraunces, walnut outline, tinted by the move's flavor (Clobber brick, Sizzle tangerine, Drench cerulean, Razzle marigold, Racket berry, Support and heals emerald). A crit or a Pet Peeve hit is 1.35 times the size on a sunburst, with a small cracked heart on a Pet Peeve. Smaller on a small monster. | n, n!, +n. Under it at 0.8 size, pewter: RESIST, SHIELD TOOK n. Instead of it, a tilted chalk stamp: MISS, DODGE. |
+| B, stamp over the head (slot 1) | Angled comic badge, no scroll curls. Gold-amber for disruption, slate-ivory for guts, blocks and intercepts. | Gold: PUSHED BACK!, PULLED UP, UP NEXT, INTERRUPTED!, LOST IT!, STUNNED!, FROZEN!, SLIPPED!, STUCK!, MARKED!. Slate: SHIELD BROKE, NOT TODAY, NO (status), HELD ON!, STEPS IN, AMPHORA TOOK IT, REDIRECTED TO TOM, BRACED HIT, GUARD UP, GUARD DOWN. |
+| B, gag word | A cream speech burst with a tail, 250 ms before the number, gone when the stamp comes. | A move's own words (`do:'words'`): BOOP!, TACKLED!, NOT ON THE LIST, PBBBBBT!, LOCKED ON, NOTHING PERSONAL, PLEASE WAIT TO BE CALLED. |
+| C, pill over the head (slot 2) | 20 px parchment and brass tag with an ink dot. Prime: filled in its flavor's colour. Debuff: plum-crimson. Buff or shield: brass-emerald. Info: walnut and cream. | Primes TOASTY, DRENCHED, DAZZLED (always shown). Every status name of `data/b3-status.js`. Info: TO THE BACK, TO THE FRONT, IN!, LOST (x), CLEARED (x), CRACKED, FORESEEN, NEXT: (attack), FRAMED, STILL: -n PEP, SLOW, FREE SKILL!, BACK UP!, ANSWER, SHIELD +n, FIRED GLAZE, ALL BETTER, passive names. |
+| D, stage ribbon | Hung under the turn bar in the middle of the screen, right of the boss plate when there is one. Quiet parchment ribbon, or a gilded plaque. | Quiet: ROUND n (the red pennant in the turn bar is gone on wide screens), PHASE 2, PHASE 3, lens swaps, a hazard placed (WET FLOOR, GRAND AMPHORA, GLUE TRAP), a wide move's name. Plaque: BREAK!, the six Detonations, a Tombo's name, (hazard) BREAKS!, YOU WIN!, KNOCKED OUT. Twists: REDACTED (red rubber stamp), STILL FRAME (viewfinder flash and brass plaque), ICE SHELL, RUN!. |
+
+Never over a monster:
+
+| News | Goes to |
+|---|---|
+| PET PEEVE | Cut. The row's Weak! 1.5x and the cracked heart on the number say it. |
+| RUCKUS +n%, MIX! | A spark and the words on the Combo bar, at the fill's edge. |
+| +n PEP, -n PEP | A pulse on the member's Pep dots and a small coin with the number over the card. |
+| -n PIPS, COMPOSURE BACK | The boss's own pips: they crack and pop out, or shimmer gold on a refill. At zero the tray reads Flustered in cracked brass. |
+| !! (a wind-up) | A pulsing amber pennant "!! CHARGING: (move)" docked to the monster's plate or pill until it fires or is interrupted. |
+| MARKED | The stamp once, then a crimson crosshair wax seal on that member's party card. |
+| A status the three overhead icons already show | No word, except the three Primes. |
+
+### H3. Timing (`CO_T` in callouts.js)
+
+| Rule | Value |
+|---|---|
+| Gag word before the number | 250 ms |
+| Number and ribbon | 0 ms |
+| Stamp | +160 ms |
+| First pill | +320 ms; with a stamp there is one slot left, so a second pill follows when the first leaves |
+| At most over one head at once | 2 |
+| Three or more statuses at once | The first (a Prime first) and "+N more" |
+| A hit on several | Left to right, 60 ms apart |
+| Sideways limits | Never off the left edge; never over the open list |
+
+### H4. The test bar
+
+A small "Test" pill in the bottom right corner on wide screens (not in the clean `?bare=1` view). Its panel has the four formations and five previews: Kitchen-Sink Single Hit, 5-Target AoE Sweep, Break & Interrupt, Stage Banner Sampler, and Monster turn: Marked (added so MARKED, the wax seal, a slate stamp and +1 Pep can be seen). The panel folds away when a preview starts, and every preview starts from a fresh fight.
+
+### H5. Calls, and what pass 1 does not do
+
+- The ordinary tap-to-use turn keeps the b3storys burst ("21 DAMAGE" on a dark disc, from the 11-29 comp). The new number look A plays only in the previews. Tom decides which one the game gets.
+- The Tombo plaque in the sampler says "Family Ruckus!" (the mock has no Tombo data).
+- The pill sits 8 px under the feet. The mock draws no shadow ellipse under a monster, so "6 px under the shadow" has nothing to measure from.
+- The 56 status words are not each previewed. Their look follows from their kind (H2, look C); the previews show a Prime and a debuff.
 
