@@ -15116,7 +15116,7 @@
   {
    "id": "t-nerdstoss1-art",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "pictures",
    "title": "Approve the Nerd candy picture (three Nerds in one picture)",
@@ -15152,15 +15152,19 @@
     {
      "d": "2026-12-01",
      "t": "Tom (14:04): \"there's no reason I should have to create three separate images. This should be one image ... and then you can cut them out\". Now ONE entry, stage-rose-nerds, a row of three Nerds; the tool cuts it into three pieces (art_bake and bake_stage --part)."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Done by the board: you decided every picture. Approved: none. Rejected: stage-rose-nerds."
     }
-   ]
+   ],
+   "done": "2026-12-01"
   },
   {
    "id": "c-nerdstoss2",
    "tag": "nerdstoss2",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "up",
    "theme": "Battle Animations",
    "night": false,
    "title": "Nerds Toss: bake the Nerd and put the move in the real game",
@@ -15181,6 +15185,10 @@
     {
      "d": "2026-12-01",
      "t": "The three Nerds are ONE Art Library picture (stage-rose-nerds) that art_bake cuts into rose/nerdgrape, rose/nerdstrawberry and rose/nerdlemon."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Unblocked: Approve the Nerd candy picture (three Nerds in one picture) is done."
     }
    ],
    "prompt": {
@@ -23488,8 +23496,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "1a9e6d2dda5280bf74ef462158f9274a9cb2ab2f",
- "synced_at": "2026-12-01T22:27:26+00:00",
+ "synced": "53741f14531dcd8a0a3547ed0e9f6d42f731c96c",
+ "synced_at": "2026-12-01T22:35:11+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
