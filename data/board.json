@@ -11016,7 +11016,7 @@
    "id": "c-b3port3",
    "tag": "b3port3",
    "lane": "claude",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle System",
    "title": "Battle screen in the game 3: cards, Combo bar, plates",
    "next": "Rescue chose START NEXT: the first conversation shipped nothing. Prompt now also names plan section I5 (R29 to R35). Starts by itself (Sonnet 5.5, effort medium).",
@@ -11081,17 +11081,14 @@
     {
      "d": "2026-12-01",
      "t": "Stuck twice: The rescue started 8:28 AM and went quiet for 2 hours. Waiting on Tom (card t-stuck-b3port3)."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Start again (11:00), done by Claude on Tom's word (10:56: \"im not doing anything in the board. you do it\"). Same effect as the Start again tap on t-stuck-b3port3."
     }
    ],
    "auto": true,
-   "rescue": {
-    "at": "2026-12-01T16:28:41+00:00",
-    "n": 1,
-    "why": "Quiet: the conversation may have stopped",
-    "url": "https://claude.ai/code/cse_01RXeukFDGh8AQUCoxc3ZQfg",
-    "prev": "https://claude.ai/code/session_01RXeukG2rfCMBrSmRwfZASp"
-   },
-   "waiting_on": "tom"
+   "start": true
   },
   {
    "id": "c-b3port4",
@@ -14670,7 +14667,7 @@
   {
    "id": "t-stuck-b3port3",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle System",
    "ask": "unstick",
    "unstick": {
@@ -14690,10 +14687,15 @@
     {
      "d": "2026-12-01",
      "t": "Added by board-sync: card c-b3port3 stalled after its rescue"
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Closed by Claude: Tom asked Claude to restart c-b3port3 himself."
     }
    ],
    "created": "2026-12-01",
-   "changed": "2026-12-01"
+   "changed": "2026-12-01",
+   "done": "2026-12-01"
   },
   {
    "id": "b-board-b3port2bretry",

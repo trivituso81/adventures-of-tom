@@ -1,3 +1,7 @@
+## board-b3port3retry (2026-12-01): card c-b3port3 is started again for Tom, who asked Claude to do board steps himself
+
+Board only, no game file changed. Same result as tapping Start again on the Stuck twice card t-stuck-b3port3: the stalled card forgets its rescue and starts, and the Stuck twice card closes.
+
 ## board-b3port2bretry (2026-12-01): card c-b3port2b is started once more after its first START ran but pushed nothing
 
 Board only, no game file changed. The board returned c-b3port2b to Up next at 10:01 ("Not running: START fired the task but its conversation pushed nothing in 30 minutes"). Same effect as Tom's Start again tap, same model and effort (Sonnet 5.5, medium). Card c-b3port3 is not touched: it is Stuck twice and waits on Tom's card t-stuck-b3port3.
