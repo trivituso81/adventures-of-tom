@@ -11086,10 +11086,7 @@
      "t": "Also waits on c-b3story-v: Tom's 12-01 comp changes how the selected move and Details show, which this stage builds."
     }
    ],
-   "waiting_on": [
-    "claude",
-    "c-b3story-v"
-   ],
+   "waiting_on": "claude",
    "auto": true
   },
   {
