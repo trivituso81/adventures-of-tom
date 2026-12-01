@@ -39,6 +39,14 @@
     "art/raw/characters/tom-hero-v2.png"
    ],
    "at": 1796085051424
+  },
+  {
+   "id": "banner-leave-nara",
+   "prompt": "IMAGE REQUEST: ONE SINGLE PAINTING. Return exactly one wide image, nothing else.\n\nWHAT THIS IS\nA party banner for \"The Adventures of Tom\", a family role-playing game. The dog is the exact dog in the attached picture: same face, fur, markings and painted style.\n\nLAYOUT\nA wide horizontal banner. The dog fills the right third, seen from the front, head and front paws, facing the viewer. The left two thirds is a plain painted ribbon of warm cream parchment with a thin gold edge, left empty for words the game adds. No words or letters anywhere.\n\nPOSE\nSitting, one front paw raised in a goodbye wave, head tilted.\n\nSTYLE\nHand-painted, visible brushwork, matte surfaces, rich warm colors, warm golden light from the upper left. No thick outlines. Not pixel art, not 16-bit, not photorealistic, not 3D.",
+   "refs": [
+    "art/raw/characters/nara-hero-v1.png"
+   ],
+   "at": 1796085046007
   }
  ]
 }
