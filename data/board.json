@@ -14764,10 +14764,10 @@
    "id": "c-cozyrosie2",
    "tag": "cozyrosie2",
    "lane": "claude",
-   "col": "todo",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
-   "title": "Build the approved Cozy Rosie plans (Lamby Bop, Launch, Fort, Group Hug)",
+   "title": "Build the approved Cozy Rosie move plans",
    "next": "Waits for Tom's go. Plans and the new Capstone effect are in claude/cozy-rosie-plan.md; decide the two-lamb test first.",
    "blocks": [],
    "created": "2026-12-01",
@@ -14791,7 +14791,8 @@
      "t": "Tom (10:59 to 11:24): approved Lamby Bop, Lamby Launch, Fort Lamby, Lamby Group Hug and effect B; \"dont implement anything\"."
     }
    ],
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "waiting_on": "tom"
   }
  ],
  "sessions": [
