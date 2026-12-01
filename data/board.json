@@ -12450,7 +12450,7 @@
    "created": "2026-11-30",
    "changed": "2026-11-30",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukG3UcFeZAKUS6dhFA5",
+    "url": "https://claude.ai/code/cse_01RXeukE3UK6Qe2XMrJx3EhH",
     "opening": "\"why are grace's animation prompts so terribly boring?\""
    },
    "prompt": {
@@ -12474,9 +12474,21 @@
     {
      "d": "2026-11-30",
      "t": "Wrote 11 MOTION parts into data/guide-prompts.json (source model-draft, rev 1) on the head of the approved wan-grace-squeeze-v5.txt, and rebuilt data/guide-anims.json. Not done: stage sections and Wan jobs (a job needs the spec's body.clip, which is a game file; the Battle Guide makes the take from the prompt without one). build_map_test.py fails on one Lounge Pass Flex check before and after this change."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Rescue started (Its note starts with Shipped but the card is open). One automatic session decides: finish it, back to Tom, start next, or retire."
     }
    ],
-   "after": "t-gracestage-make"
+   "after": "t-gracestage-make",
+   "rescue": {
+    "at": "2026-12-01T00:44:35+00:00",
+    "n": 1,
+    "why": "Its note starts with Shipped but the card is open",
+    "url": "https://claude.ai/code/cse_01RXeukE3UK6Qe2XMrJx3EhH",
+    "prev": "https://claude.ai/code/session_01RXeukG3UcFeZAKUS6dhFA5"
+   },
+   "started_at": "2026-12-01T00:44:35+00:00"
   },
   {
    "id": "t-svc-voice-gen",
@@ -12599,7 +12611,11 @@
      "d": "2026-11-30",
      "t": "Made by vfxpaint3."
     }
-   ]
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
+    "opening": "unknown"
+   }
   },
   {
    "id": "c-vfxpaint4",
@@ -12628,7 +12644,11 @@
      "d": "2026-11-30",
      "t": "Made by vfxpaint3."
     }
-   ]
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
+    "opening": "unknown"
+   }
   },
   {
    "id": "t-gracestage-make",
@@ -12649,14 +12669,47 @@
     }
    ],
    "build": "gracestage1"
+  },
+  {
+   "id": "b-movespec-46547007859",
+   "tag": "movespec-46547007859",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-11-30",
+   "theme": "Battle Animations",
+   "title": "1 animation finished in the Move Workbench is now in the game",
+   "next": "Done: 1 animation finished in the Move Workbench is now in the game",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as movespec-46547007859. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30"
   }
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukG3UcFeZAKUS6dhFA5",
+   "title": "Grace's ten unwritten moves: real video prompts",
+   "first": "2026-11-30T16:33:17-08:00",
+   "last": "2026-11-30T16:44:12-08:00",
+   "tags": [],
+   "cards": [
+    "c-gracestage"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
    "title": "Painted move effects: plan and 3 proof entries",
    "first": "2026-11-28T22:22:53-08:00",
-   "last": "2026-11-30T16:42:38-08:00",
+   "last": "2026-11-30T16:43:11-08:00",
    "tags": [
     "vfxpaint1",
     "board-vfxgen",
@@ -12669,7 +12722,9 @@
     "t-vfxpaint-gen",
     "t-vfxpaint-gen2",
     "c-vfxpaint2",
-    "c-vfxpaint3"
+    "c-vfxpaint3",
+    "c-vfxpaint4",
+    "t-vfxpaint3-play"
    ]
   },
   {
@@ -12696,16 +12751,6 @@
     "c-b3portplan",
     "c-b3story1",
     "c-b3story-t"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukG3UcFeZAKUS6dhFA5",
-   "title": "Grace's ten unwritten moves: real body prompts and staging",
-   "first": "2026-11-30T16:33:17-08:00",
-   "last": "2026-11-30T16:37:03-08:00",
-   "tags": [],
-   "cards": [
-    "c-gracestage"
    ]
   },
   {
@@ -20362,8 +20407,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "ed4b75b7050da8244a071217b7c3fb4e86c88bda",
- "synced_at": "2026-12-01T00:42:54+00:00",
+ "synced": "d03ee0bd3331684bb61b24fd82a105fdb9dc79c4",
+ "synced_at": "2026-12-01T00:44:37+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
