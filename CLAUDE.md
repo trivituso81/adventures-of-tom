@@ -144,6 +144,16 @@ Tom (11-30 19:30, NeeDoh Stretch Pass): "We need a different approach for moves 
 
 Tom (11-30 21:42, card c-movefile1): "A move is a timeline of parts, not one video." Format: the `assembly` section of a move's spec file (`docs/MOVE_FILES.md`). Body clips are ONE action each, 1.5 to 3 seconds, starting and ending on the start picture; never two body clips back to back in view (join at the standing pose or hide the join behind a dash, a flash or a cut-in). Every named move gets its own signature single-action clips (no generic strike clips for a named move). Thrown, shared and bouncing things, effects, damage and freezes are drawn by the engine from the move file, never by a video. No studio page and no editor: extend the engine and the Battle Guide. The real game plays an assembly only when every clip and still of it is baked; until then the move's own `body` clip plays. First two: Rose's Just One Lick and Don't Tell Mom. Test: `python3 -I tools/movebench/assembly_test.py`.
 
+## The parts flow and move lengths (standing rule, Tom 2026-12-01)
+
+Tom (12-01 08:44), after making Just One Lick himself from one prop picture and three one-action videos: "I think we have a new paradigm that we can use to reinvent the ability creation flow in the battle guide animations tab." Plan, architecture and phases: `claude/parts-flow-plan.md` (cards c-partsflow1 to c-partsflow5); a session that works on how a battle animation is made reads it first.
+
+- **The flow:** Plan (the parts list, one action per part, approved before anything is paid for), Pictures (every picture the move needs, before any video), Videos (one per part), Assemble (the parts in order, a speed per part, replayed at once). Then Timing, Effects and sound, Finished and Final as they are. It is a Build tab of the Move Workbench over the `assembly` section above, not a second system, and "stitch" means a timeline of separate parts, never one merged video file.
+- **Lengths (replaces the ladder of 11-30).** The most a move may run on screen at normal speed: Basic 4 s, first skill 5 s, second skill 7 s, Capstone 10 s (Tom: "ability one can take five seconds, ability two can take seven seconds, and that the final move can take 10 seconds"; 08:52: "I'm fine with the basic duration of four seconds"). A limit, not a target.
+- **Money:** one paid thing per tap, its price shown first, no automatic re-roll of a family move's picture or video, a running total on the tab. Resizing, rekeying and recutting are done by the tool for free, never by a new generation.
+- **The art factory pipeline is retired** (Tom 08:52: "I'm fine with you replacing the pipeline"): `scripts/`, `art-factory/`, its five workflows and the Pipeline Lock section at the end of this file. Never run it. Card c-partsflow1 purges it; until then the section below is history, except its paragraphs One held prop and Direct-Hero start frames (the head and face are never redrawn from text), which are Tom's rules and stay in force.
+- Rule 4 of "A move is a timeline of parts" (no editor) is replaced: the editor is the Build tab. There is still no separate studio page.
+
 ## Battle Guide pushes skip the full game test (standing rule, Tom 2026-11-28)
 
 Tom (11-28 22:34): "Why does a prompt text tweak require a full game test"; (22:35) "Not just prompts but anything in battle guide". A one sentence prompt change had taken 25 minutes, 10 of them `tools/smoke.py`, which could not have caught anything in it.
@@ -347,7 +357,7 @@ The game must be served over http. Opening `index.html` as a file will not work.
 
 `window.__LE` exposes the engine to tests and to you in the browser console (`__LE.b2Start`, `__LE.B2`, `__LE.go(mapId)`, `__LE.setFlag`, `__LE.chapterJump`). Extend it in `engine/main.js` or at the end of the file that owns the thing.
 
-## Battle Animation Pipeline Lock (standing rule, Board order for card c-justinbb9, 2026-11-25)
+## Battle Animation Pipeline Lock (RETIRED by Tom 2026-12-01; history until c-partsflow1 purges it, see "The parts flow and move lengths")
 
 The Hero PNGs in `art-factory/refs/` are the sole visual authority for every battle animation: about 3 heads tall proportions, fine dark-brown ink contours, visible colored-pencil hatching and grain, warm highlights. Flat `#808080` mid-grey is the default background and `#5B6E8C` is the background for grey or silver props.
 

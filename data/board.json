@@ -14142,6 +14142,178 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "c-partsflow1",
+   "tag": "partsflow1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Parts flow 1: new lengths, old pipeline out, the Plan step",
+   "next": "Ready to start. Sets the new length limits everywhere, purges the art factory pipeline, turns off automatic re-rolls for family moves, and builds the Build tab with its first step: the parts list Tom approves. Then for Tom: Tom reads two drafted plans (Three Nerds; One For You, One For Me) in the Build tab. Plan: claude/parts-flow-plan.md section 8.",
+   "blocks": [
+    "c-partsflow2"
+   ],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "prompt": {
+    "what": "Sets the new length limits everywhere, purges the art factory pipeline, turns off automatic re-rolls for family moves, and builds the Build tab with its first step: the parts list Tom approves. One conversation, one build.",
+    "before": [
+     "Nothing to do first. Open a NEW conversation, choose the model and effort below, and paste the prompt."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a new tool feature whose design is in the plan but whose code is not written)",
+    "effort": "high (a new tab and a plan writer are designed and built in one session)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/parts-flow-plan.md, then card c-partsflow1 in data/board.json. Your first push is the commit board: start c-partsflow1. Build phase 1 exactly as section 8 of the plan says, inside the rules of its sections 3 to 7. First confirm the items of section 9 that concern this phase and correct the plan in the same push if one is wrong. Run the phase's tests and look at the screens at phone and desktop sizes before pushing. Add your Built note to section 10. Start no paid run. End with the one card for Tom the phase names. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (08:44): \"I think we have a new paradigm that we can use to reinvent the ability creation flow in the battle guide animations tab\"; (08:52) \"Go ahead and write the architecture and phase instructions.\" Plan written as claude/parts-flow-plan.md."
+    }
+   ]
+  },
+  {
+   "id": "c-partsflow2",
+   "tag": "partsflow2",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Parts flow 2: the Pictures step",
+   "next": "Waits on the card Parts flow 1. Builds step 2 of the Build tab: every picture a move needs, shared per character, made or uploaded one at a time with the price shown, resized for free. Then for Tom: Tom makes the pictures for one move from the tab. Plan: claude/parts-flow-plan.md section 8.",
+   "blocks": [
+    "c-partsflow3"
+   ],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "prompt": {
+    "what": "Builds step 2 of the Build tab: every picture a move needs, shared per character, made or uploaded one at a time with the price shown, resized for free. One conversation, one build.",
+    "before": [
+     "Nothing to do first. Open a NEW conversation, choose the model and effort below, and paste the prompt."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a new tool feature whose design is in the plan but whose code is not written)",
+    "effort": "high (queue, worker and page all change)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/parts-flow-plan.md, then card c-partsflow2 in data/board.json. Your first push is the commit board: start c-partsflow2. Build phase 2 exactly as section 8 of the plan says, inside the rules of its sections 3 to 7. First confirm the items of section 9 that concern this phase and correct the plan in the same push if one is wrong. Run the phase's tests and look at the screens at phone and desktop sizes before pushing. Add your Built note to section 10. Start no paid run. End with the one card for Tom the phase names. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (08:44): \"I think we have a new paradigm that we can use to reinvent the ability creation flow in the battle guide animations tab\"; (08:52) \"Go ahead and write the architecture and phase instructions.\" Plan written as claude/parts-flow-plan.md."
+    }
+   ],
+   "waiting_on": "claude"
+  },
+  {
+   "id": "c-partsflow3",
+   "tag": "partsflow3",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Parts flow 3: a video per part, with automatic checks",
+   "next": "Waits on the card Parts flow 2. Builds step 3: one video per part from its first and last picture, and the free checks on every take (size, background, first and last picture, joins, length, phone memory). Then for Tom: Tom makes Three Nerds part by part and plays it in the Battle Lab. Plan: claude/parts-flow-plan.md section 8.",
+   "blocks": [
+    "c-partsflow4"
+   ],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "prompt": {
+    "what": "Builds step 3: one video per part from its first and last picture, and the free checks on every take (size, background, first and last picture, joins, length, phone memory). One conversation, one build.",
+    "before": [
+     "Nothing to do first. Open a NEW conversation, choose the model and effort below, and paste the prompt."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a new tool feature whose design is in the plan but whose code is not written)",
+    "effort": "high (the checks have to be worked out against stored takes)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/parts-flow-plan.md, then card c-partsflow3 in data/board.json. Your first push is the commit board: start c-partsflow3. Build phase 3 exactly as section 8 of the plan says, inside the rules of its sections 3 to 7. First confirm the items of section 9 that concern this phase and correct the plan in the same push if one is wrong. Run the phase's tests and look at the screens at phone and desktop sizes before pushing. Add your Built note to section 10. Start no paid run. End with the one card for Tom the phase names. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (08:44): \"I think we have a new paradigm that we can use to reinvent the ability creation flow in the battle guide animations tab\"; (08:52) \"Go ahead and write the architecture and phase instructions.\" Plan written as claude/parts-flow-plan.md."
+    }
+   ],
+   "waiting_on": "claude"
+  },
+  {
+   "id": "c-partsflow4",
+   "tag": "partsflow4",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Parts flow 4: Assemble, a speed per part",
+   "next": "Waits on the card Parts flow 3. Builds step 4: the strip of parts with a speed and Play backward on each, replayed at once, the join marks and the length bar. Then for Tom: Tom retimes one move himself from the strip, on his phone. Plan: claude/parts-flow-plan.md section 8.",
+   "blocks": [
+    "c-partsflow5"
+   ],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "prompt": {
+    "what": "Builds step 4: the strip of parts with a speed and Play backward on each, replayed at once, the join marks and the length bar. One conversation, one build.",
+    "before": [
+     "Nothing to do first. Open a NEW conversation, choose the model and effort below, and paste the prompt."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a new tool feature whose design is in the plan but whose code is not written)",
+    "effort": "high (the engine reads a new speed per part)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/parts-flow-plan.md, then card c-partsflow4 in data/board.json. Your first push is the commit board: start c-partsflow4. Build phase 4 exactly as section 8 of the plan says, inside the rules of its sections 3 to 7. First confirm the items of section 9 that concern this phase and correct the plan in the same push if one is wrong. Run the phase's tests and look at the screens at phone and desktop sizes before pushing. Add your Built note to section 10. Start no paid run. End with the one card for Tom the phase names. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (08:44): \"I think we have a new paradigm that we can use to reinvent the ability creation flow in the battle guide animations tab\"; (08:52) \"Go ahead and write the architecture and phase instructions.\" Plan written as claude/parts-flow-plan.md."
+    }
+   ],
+   "waiting_on": "claude"
+  },
+  {
+   "id": "c-partsflow5",
+   "tag": "partsflow5",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Parts flow 5: one flow, leftovers removed",
+   "next": "Waits on the card Parts flow 4. Folds the old New video settings and bulk move cards into the Build tab, shows every one-video animation as a plan of one part, and rewrites the two docs as one flow. Then for Tom: Nothing to judge; an FYI of what was removed. Plan: claude/parts-flow-plan.md section 8.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "prompt": {
+    "what": "Folds the old New video settings and bulk move cards into the Build tab, shows every one-video animation as a plan of one part, and rewrites the two docs as one flow. One conversation, one build.",
+    "before": [
+     "Nothing to do first. Open a NEW conversation, choose the model and effort below, and paste the prompt."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: written steps, tests catch mistakes)",
+    "effort": "medium (the steps are written in the plan)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/parts-flow-plan.md, then card c-partsflow5 in data/board.json. Your first push is the commit board: start c-partsflow5. Build phase 5 exactly as section 8 of the plan says, inside the rules of its sections 3 to 7. First confirm the items of section 9 that concern this phase and correct the plan in the same push if one is wrong. Run the phase's tests and look at the screens at phone and desktop sizes before pushing. Add your Built note to section 10. Start no paid run. End with the one card for Tom the phase names. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (08:44): \"I think we have a new paradigm that we can use to reinvent the ability creation flow in the battle guide animations tab\"; (08:52) \"Go ahead and write the architecture and phase instructions.\" Plan written as claude/parts-flow-plan.md."
+    }
+   ],
+   "waiting_on": "claude"
   }
  ],
  "sessions": [
