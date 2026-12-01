@@ -11710,8 +11710,10 @@
    "theme": "Battle System",
    "night": false,
    "title": "Build TNB's pizza Vibe: new names and four video prompts",
-   "next": "Tom picked Set B, funnier version. Every exact word and step is in claude/pizzavibe-build.md: carry it out (names, descriptions, status name, four video prompts, Battle Guide rows, the card for Tom's four videos). No video run.",
-   "blocks": [],
+   "next": "Waits on c-pizzaworkshop (Tom's workshop of the four abilities). When it ships, claude/pizzavibe-build.md is updated to the agreed timings and this card's prompt is rewritten; then run it.",
+   "blocks": [
+    "c-pizzaworkshop"
+   ],
    "created": "2026-11-30",
    "changed": "2026-12-01",
    "prompt": {
@@ -11747,6 +11749,10 @@
     {
      "d": "2026-12-01",
      "t": "Tom (08:35) on Slice King: \"I think it's too vague. It needs to be more pizza specific. Slice could be a slice of pie or a slice of anything\". The Vibe name is now Pizza King (build board-pizzaname2). Two motions in claude/pizzavibe-build.md now name the holding hand as near hand and far hand, by the rule of 12-01 00:38."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom (11:31) chose to workshop each ability, duration and sub-animations first. Card c-pizzaworkshop goes before this build; its prompt is rewritten when the workshop ships."
     }
    ]
   },
@@ -14793,6 +14799,35 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "c-pizzaworkshop",
+   "tag": "pizzaworkshop",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle System",
+   "night": false,
+   "title": "Workshop TNB's four pizza abilities: timing and parts",
+   "next": "Tom wants to workshop each ability, its duration and its parts before the build. Go through the four with him in chat (beats, seconds, video versus game-drawn parts), write the result to claude/pizza-workshop.md, update claude/pizzavibe-build.md, then c-pizzavibe builds from it.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "after": "nothing for Tom: c-pizzavibe",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (11:31): \"id like to instead workshop each ability, their dureations, and their sub animations - give me the prompt, model and effort level to start this\". New card; c-pizzavibe waits on it so the build uses the agreed timings."
+    }
+   ],
+   "prompt": {
+    "what": "A working conversation with you: for each of the four abilities it proposes the whole move beat by beat (seconds, TNB's video versus what the game draws), you change it, and when all four are agreed it writes them down and updates the build file. No game change, no video.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: the beats, timings and jokes are judged by your taste, and a miss costs you video money later)",
+    "effort": "medium (one conversation over four known moves; the rules it applies are written)",
+    "text": "Read CLAUDE.md and card c-pizzaworkshop in data/board.json, then claude/pizza-vibe-proposals.md, claude/pizzavibe-build.md and the four spec files named in its section 3.6. Workshop TNB's four Pizza King abilities with Tom, one at a time, in this order: Still Counts as Dinner, You Gotta Fold It, Chicago Cheese Pull, Compliments of the Chef. For each one, first put a proposal in the chat: the whole move beat by beat with seconds, the length of the body clip, which parts are the video of TNB and which parts the game draws (the thing in his hand, anything thrown, stretched or served, cheese, grease, glow, splat, bow, hit flash), what the monster does, and the total length. Follow CLAUDE.md sections \"A move is a timeline of parts\" and \"A thing that leaves the hand is drawn by the game\", and the hand and prop rules of 2026-12-01 00:38. Tom changes it in chat; change only what he names, one change at a time, and say what was kept. Ask one short question at a time, never a list of options. When all four are agreed, write them to claude/pizza-workshop.md, update the four video motions and sections 3, 3.6 and 4 of claude/pizzavibe-build.md to match (python3 tools/guidegen/draft.py check_motion must still pass for every motion), rewrite the next and prompt of card c-pizzavibe, add the file to claude/INDEX.md with python3 tools/claude_index.py, and ship build pizzaworkshop (docs and board only, so skip tools/smoke.py). Change no game code, no effect, no number and no id. Make no video and no picture run. Your first push is the commit board: start c-pizzaworkshop. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [

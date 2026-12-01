@@ -1,3 +1,7 @@
+## board-pizzaworkshop-card (2026-12-01): a workshop of TNB's four pizza abilities comes before the build
+
+Board only, no game file changed. Tom (11:31): "id like to instead workshop each ability, their dureations, and their sub animations". New card c-pizzaworkshop (Opus 5.5, medium) goes through the four moves with him in chat; c-pizzavibe now waits on it so the build uses the agreed timings.
+
 ## board-partsflow-unblock (2026-12-01): phase 2 no longer waits for Tom to read the two plans
 
 Tom (10:56): reading the plans "feels very manual" and held up the process. c-partsflow2 starts now; t-partsflow1-read is an fyi card.
