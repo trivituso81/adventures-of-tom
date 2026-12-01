@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:the_floor_is_lava",
- "rev": 7,
+ "rev": 8,
  "live": {
   "body": {
    "clip": "rose_lava",
@@ -103,11 +103,7 @@
     }
    }
   },
-  "effects": [
-   {
-    "fx": "proj_ground_hazard_mat"
-   }
-  ],
+  "effects": [],
   "start": {
    "picture": "standard",
    "held": "a small box of Nerds candy"
@@ -162,6 +158,12 @@
    "at": "2026-11-30T23:56:44Z",
    "by": "claude",
    "what": "move:the_floor_is_lava: candycrusher (Set C): holds a small box of Nerds candy (one held prop, the treat), stage words THE FLOOR IS LAVA! -> THREE NERDS!"
+  },
+  {
+   "rev": 8,
+   "at": "2026-12-01T03:20:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
   }
  ]
 }

@@ -1,3 +1,10 @@
+## nofxall1 (2026-11-30): no battle animation plays a generic effect
+
+Card c-nofx-all. Tom (19:05): "i want generic effects removed from every single battle animation for every character".
+- 198 library effects (every `vfx_*` and `proj_*`: impact bursts, rings, spray, heal sparkles, turn arrows, shields, flying balls) are removed from the specs of 114 animations in `data/moves/`; `data/move-specs.js` rebuilt. Every move plays its body video, its stage steps, hit stop and shake only.
+- Kept: the 27 `setpiece_*` effects (each is art made for one move, for example the diamond dumpling and the leviathan), and all stage steps (words, sounds, flying pictures).
+- `tools/movebench/golden.json` re-recorded (220 animations, 0 errors) because it stores the effects the game arms.
+- Tests: `bundle.py --check` fresh; `spec_test.py` leaves the 2 failures it had before this change (hit stop of lounge_pass_flex, props of 8 factory packets).
 ## b3storyu (2026-11-30): the battle screen mock shows Ranks, a party of three, a knock-out, Casual Mode and the last fight's pick-your-four
 
 Card c-b3story-u, part b. Tom (11-30 18:49): "go - build the five Pass 2 cases (Ranks, 3-member party, KO, Casual Mode, Tag-In)... Fold these 3 small ribbon polish fixes into your next push alongside the Pass 2 cases". Mock only (`battle-story.html`, built from `claude/battleux-mock2/src/`), for the Duo unfolded and the desktop. No game file changed.

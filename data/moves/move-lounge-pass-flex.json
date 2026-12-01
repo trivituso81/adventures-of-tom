@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:lounge_pass_flex",
- "rev": 7,
+ "rev": 8,
  "live": {
   "body": {
    "clip": "tom_loungepass",
@@ -48,14 +48,7 @@
     }
    ]
   },
-  "effects": [
-   {
-    "fx": "vfx_core_racket_rings"
-   },
-   {
-    "fx": "vfx_core_status_debuff_badges"
-   }
-  ],
+  "effects": [],
   "start": {
    "picture": "standard",
    "held": "laminated Sky Club pass",
@@ -116,6 +109,12 @@
    "at": "2026-11-30T15:55:04-08:00",
    "by": "tom",
    "what": "Freeze on the hit: 4 frames; Name this moment: flash, swat; Trim: pictures 6 to 43"
+  },
+  {
+   "rev": 8,
+   "at": "2026-12-01T03:20:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
   }
  ]
 }

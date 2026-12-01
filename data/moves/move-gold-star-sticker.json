@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:gold_star_sticker",
- "rev": 1,
+ "rev": 2,
  "live": {
   "body": {
    "motion": "give"
@@ -10,14 +10,7 @@
    "noHit": true,
    "impactMs": 1900
   },
-  "effects": [
-   {
-    "fx": "vfx_core_razzle_beam_arc"
-   },
-   {
-    "fx": "vfx_core_status_debuff_badges"
-   }
-  ]
+  "effects": []
  },
  "draft": null,
  "finished": null,
@@ -27,6 +20,12 @@
    "at": "2026-11-26T22:00:00-08:00",
    "by": "migration",
    "what": "written from the tables the engine reads today"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-01T03:20:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
   }
  ]
 }

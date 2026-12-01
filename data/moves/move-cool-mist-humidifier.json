@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:cool_mist_humidifier",
- "rev": 1,
+ "rev": 2,
  "live": {
   "body": {
    "motion": "cast"
@@ -10,11 +10,7 @@
    "noHit": true,
    "impactMs": 1950
   },
-  "effects": [
-   {
-    "fx": "vfx_core_drench_splash"
-   }
-  ]
+  "effects": []
  },
  "draft": null,
  "finished": null,
@@ -24,6 +20,12 @@
    "at": "2026-11-26T22:00:00-08:00",
    "by": "migration",
    "what": "written from the tables the engine reads today"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-01T03:20:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
   }
  ]
 }

@@ -1325,6 +1325,12 @@
    "minutes": 1
   },
   {
+   "id": "final_test_movebench",
+   "cmd": "python3 -I tools/movebench/final_test.py",
+   "group": "g6",
+   "minutes": 1
+  },
+  {
    "id": "edit_test_movebench",
    "cmd": "python3 -I tools/movebench/edit_test.py",
    "group": "g6",

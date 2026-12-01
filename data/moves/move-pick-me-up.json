@@ -1,16 +1,12 @@
 {
  "v": 1,
  "id": "move:pick_me_up",
- "rev": 2,
+ "rev": 3,
  "live": {
   "timing": {
    "impactMs": 1750
   },
-  "effects": [
-   {
-    "fx": "vfx_core_heal_cleanse"
-   }
-  ],
+  "effects": [],
   "body": {
    "motion": "give"
   }
@@ -29,6 +25,12 @@
    "by": "claude",
    "at": "2026-11-27T13:07:53-08:00",
    "what": "movebench12: body.motion give (it was the row anim shape in data/b3-rules.js, now gone)"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-01T03:20:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
   }
  ]
 }

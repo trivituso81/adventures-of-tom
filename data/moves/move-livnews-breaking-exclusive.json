@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:livnews_breaking_exclusive",
- "rev": 1,
+ "rev": 2,
  "live": {
   "body": {
    "motion": "cast"
@@ -11,15 +11,6 @@
    "hitStop": 6
   },
   "effects": [
-   {
-    "fx": "vfx_core_composure_break"
-   },
-   {
-    "fx": "vfx_core_timeline_chevrons"
-   },
-   {
-    "fx": "vfx_core_status_debuff_badges"
-   },
    {
     "fx": "setpiece_michael_sprint_and_chopper",
     "params": {
@@ -36,6 +27,12 @@
    "at": "2026-11-26T22:00:00-08:00",
    "by": "migration",
    "what": "written from the tables the engine reads today"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-01T03:20:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
   }
  ]
 }

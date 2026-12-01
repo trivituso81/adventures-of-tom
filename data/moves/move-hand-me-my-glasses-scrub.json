@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:hand_me_my_glasses_scrub",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "clip": "deedee_scrub",
@@ -11,14 +11,7 @@
    "impactMs": 1950,
    "hitStop": 5
   },
-  "effects": [
-   {
-    "fx": "vfx_core_drench_splash"
-   },
-   {
-    "fx": "vfx_core_status_debuff_badges"
-   }
-  ],
+  "effects": [],
   "start": {
    "picture": "standard",
    "held": "wooden rolling pin",
@@ -44,6 +37,12 @@
    "at": "2026-11-27T23:31:19Z",
    "by": "claude",
    "what": "move:hand_me_my_glasses_scrub: start picture standard, holds wooden rolling pin, wears 1 (one held prop, the rest worn; Pipeline Lock, One held prop)"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-01T03:20:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
   }
  ]
 }

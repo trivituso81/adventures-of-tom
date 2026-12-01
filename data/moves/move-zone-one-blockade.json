@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:zone_one_blockade",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "clip": "tom_blockade",
@@ -89,17 +89,7 @@
     }
    }
   },
-  "effects": [
-   {
-    "fx": "vfx_core_clobber_impact"
-   },
-   {
-    "fx": "vfx_core_composure_break"
-   },
-   {
-    "fx": "vfx_core_shield_ward"
-   }
-  ],
+  "effects": [],
   "answer": {
    "clip": null,
    "effects": []
@@ -119,6 +109,12 @@
    "by": "claude",
    "at": "2026-11-27T13:10:03-08:00",
    "what": "movebench12: body.until = the clip: the video this staged move plays while its stage is not ready (the kit row named it)"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-01T03:20:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
   }
  ]
 }

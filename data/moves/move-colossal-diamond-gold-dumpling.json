@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:colossal_diamond_gold_dumpling",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
    "clip": "pf_grace_sc_cap",
@@ -16,9 +16,6 @@
   "effects": [
    {
     "fx": "setpiece_diamond_gold_dumpling"
-   },
-   {
-    "fx": "vfx_core_timeline_chevrons"
    }
   ]
  },
@@ -47,6 +44,12 @@
    "at": "2026-11-28T21:37:18-08:00",
    "by": "tom",
    "what": "finished with no change"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-01T03:20:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
   }
  ]
 }

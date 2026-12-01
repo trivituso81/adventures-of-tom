@@ -2329,6 +2329,30 @@
    "video": [],
    "wind": []
   },
+  "body:boppy:idle": {
+   "beats": [],
+   "effects": [],
+   "end": 3.617,
+   "faults": [],
+   "finished": true,
+   "hit": null,
+   "hold": [],
+   "id": "body:boppy:idle",
+   "kind": "state",
+   "len": 3.017,
+   "loaded": true,
+   "run": null,
+   "sound": [
+    {
+     "name": "intro",
+     "t": 0
+    }
+   ],
+   "stage": [],
+   "ticks": [],
+   "video": [],
+   "wind": []
+  },
   "body:deedee:cast": {
    "beats": [],
    "effects": [],
@@ -3913,22 +3937,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_racket_rings",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 3150,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -3976,22 +3985,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_racket_rings",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 3300,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -4039,28 +4033,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_drench_splash",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_heal_cleanse",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1050,
-     "src": "p0",
-     "t": 0.737,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 2.033,
    "faults": [],
    "finished": true,
@@ -4108,28 +4081,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_drench_splash",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_heal_cleanse",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1150,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -4170,28 +4122,7 @@
   },
   "move:backup_lamby_bait_and_switch": {
    "beats": [],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_racket_rings",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_timeline_chevrons",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1850,
-     "src": "p0",
-     "t": 0.6,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 3.15,
    "faults": [],
    "finished": true,
@@ -4273,18 +4204,6 @@
     {
      "fx": [
       {
-       "id": "vfx_core_razzle_beam_arc",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_timeline_chevrons",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
        "id": "setpiece_waymo_and_la_metro",
        "known": true,
        "layer": "foreground_sweep",
@@ -4339,28 +4258,7 @@
   },
   "move:bedazzle_gun_glue_trap": {
    "beats": [],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_sizzle_wave",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "proj_ground_hazard_mat",
-       "known": true,
-       "layer": "ground_decal",
-       "params": null
-      }
-     ],
-     "impactMs": 1850,
-     "src": "p0",
-     "t": 1.017,
-     "tgts": 2
-    }
-   ],
+   "effects": [],
    "end": 1.833,
    "faults": [],
    "finished": true,
@@ -4391,28 +4289,7 @@
   },
   "move:better_than_bobby_hype": {
    "beats": [],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_racket_rings",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_timeline_chevrons",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1500,
-     "src": "p0",
-     "t": 1.017,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.833,
    "faults": [],
    "finished": true,
@@ -4447,28 +4324,7 @@
   },
   "move:bring_a_jacket_ward": {
    "beats": [],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_heal_cleanse",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_shield_ward",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1900,
-     "src": "p0",
-     "t": 1.017,
-     "tgts": 2
-    }
-   ],
+   "effects": [],
    "end": 1.833,
    "faults": [],
    "finished": true,
@@ -4506,28 +4362,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_clobber_impact",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_timeline_chevrons",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1450,
-     "src": "p0",
-     "t": 3.567,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 6.1,
    "faults": [],
    "finished": true,
@@ -4593,22 +4428,7 @@
      "tgt": "f1"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_razzle_beam_arc",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1450,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -4660,28 +4480,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_racket_rings",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_status_debuff_badges",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1100,
-     "src": "p0",
-     "t": 1.267,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 3.217,
    "faults": [],
    "finished": true,
@@ -4773,28 +4572,7 @@
      "tgt": "p0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_shield_ward",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_heal_cleanse",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1650,
-     "src": "p0",
-     "t": 2.317,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 5.55,
    "faults": [],
    "finished": true,
@@ -4832,28 +4610,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_drench_splash",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "proj_boomerang_return",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1250,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -4901,22 +4658,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_racket_rings",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 3100,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -4964,12 +4706,6 @@
        "id": "setpiece_diamond_gold_dumpling",
        "known": true,
        "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_timeline_chevrons",
-       "known": true,
-       "layer": "unit_overlay",
        "params": null
       }
      ],
@@ -5020,22 +4756,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "proj_boomerang_return",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1450,
-     "src": "p0",
-     "t": 1.217,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 3.117,
    "faults": [],
    "finished": true,
@@ -5125,22 +4846,7 @@
   },
   "move:cool_mist_humidifier": {
    "beats": [],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_drench_splash",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1950,
-     "src": "p0",
-     "t": 1.017,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.833,
    "faults": [],
    "finished": true,
@@ -5178,28 +4884,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_racket_rings",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_timeline_chevrons",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1050,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -5253,22 +4938,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_clobber_impact",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1050,
-     "src": "p0",
-     "t": 0.737,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 2.85,
    "faults": [],
    "finished": true,
@@ -5313,28 +4983,7 @@
   },
   "move:cross_country_story_1970": {
    "beats": [],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_racket_rings",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_status_debuff_badges",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1950,
-     "src": "p0",
-     "t": 1.017,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.833,
    "faults": [],
    "finished": true,
@@ -5372,28 +5021,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_racket_rings",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_timeline_chevrons",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1950,
-     "src": "p0",
-     "t": 1.967,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 5.3,
    "faults": [],
    "finished": true,
@@ -5446,28 +5074,7 @@
   },
   "move:dairy_free_snack_pack": {
    "beats": [],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_heal_cleanse",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "proj_ally_handoff_party",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1900,
-     "src": "p0",
-     "t": 1.017,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.833,
    "faults": [],
    "finished": true,
@@ -5498,22 +5105,7 @@
   },
   "move:deedee_makes_it_better": {
    "beats": [],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_heal_cleanse",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1550,
-     "src": "p0",
-     "t": 1.017,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.833,
    "faults": [],
    "finished": true,
@@ -5551,22 +5143,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_clobber_impact",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1650,
-     "src": "p0",
-     "t": 0.737,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 2.033,
    "faults": [],
    "finished": true,
@@ -5607,34 +5184,7 @@
   },
   "move:diaper_bag_snack_drop": {
    "beats": [],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_heal_cleanse",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_timeline_chevrons",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "proj_ally_handoff_party",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1650,
-     "src": "p0",
-     "t": 1.017,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.833,
    "faults": [],
    "finished": true,
@@ -5678,28 +5228,7 @@
      "tgt": "f1"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_racket_rings",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_timeline_chevrons",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1950,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 2
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -5761,28 +5290,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_drench_splash",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_detonation_pops",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 3100,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -5834,28 +5342,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_razzle_beam_arc",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_composure_break",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1650,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -5933,23 +5420,8 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_clobber_impact",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 2300,
-     "src": "p0",
-     "t": 2.667,
-     "tgts": 1
-    }
-   ],
-   "end": 8.1,
+   "effects": [],
+   "end": 7.85,
    "faults": [],
    "finished": true,
    "hit": 2.667,
@@ -5962,17 +5434,17 @@
    ],
    "id": "move:double_lamby_return_cart_blitz",
    "kind": "move",
-   "len": 7.5,
+   "len": 7.25,
    "loaded": true,
    "run": {
     "budget": 7.2,
     "hitAt": 2.65,
     "marks": {
-     "hero": 6.12,
-     "hoist": 1.296,
-     "launch": 2.376
+     "hero": 2.72,
+     "hoist": 0.576,
+     "launch": 1.056
     },
-    "noVideo": true
+    "noVideo": false
    },
    "sound": [
     {
@@ -5981,7 +5453,7 @@
     },
     {
      "name": "charge",
-     "t": 1.317
+     "t": 0.6
     },
     {
      "name": "ding",
@@ -6048,7 +5520,7 @@
      "dur": null,
      "id": null,
      "sfx": "charge",
-     "t": 1.317,
+     "t": 0.6,
      "text": null
     },
     {
@@ -6077,6 +5549,15 @@
      "sfx": null,
      "t": 2.633,
      "text": null
+    },
+    {
+     "amp": null,
+     "do": "words",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 2.75,
+     "text": "DON\u2019T TELL MOM!"
     },
     {
      "amp": null,
@@ -6197,15 +5678,6 @@
     },
     {
      "amp": null,
-     "do": "words",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 6.15,
-     "text": "DOUBLE LAMBY!"
-    },
-    {
-     "amp": null,
      "do": "dim",
      "dur": null,
      "id": null,
@@ -6217,23 +5689,23 @@
    "ticks": [
     {
      "name": "hoist",
-     "t": 1.313
+     "t": 0.593
     },
     {
      "name": "launch",
-     "t": 2.393
+     "t": 1.073
     },
     {
      "name": "hero",
-     "t": 6.137
+     "t": 2.737
     }
    ],
    "video": [
     {
      "a": 0.017,
-     "b": 7.483,
-     "k": "need",
-     "label": "No video yet: standing video"
+     "b": 3.333,
+     "k": "video",
+     "label": "rose doublelamby"
     }
    ],
    "wind": []
@@ -6247,28 +5719,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_status_debuff_badges",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "proj_arc_single",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 3650,
-     "src": "p0",
-     "t": 0.737,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 2.033,
    "faults": [],
    "finished": true,
@@ -6309,28 +5760,7 @@
   },
   "move:e_bike_tag_along": {
    "beats": [],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_heal_cleanse",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "proj_ally_handoff_party",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1600,
-     "src": "p0",
-     "t": 1.017,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.833,
    "faults": [],
    "finished": true,
@@ -6364,18 +5794,6 @@
    "effects": [
     {
      "fx": [
-      {
-       "id": "vfx_core_composure_break",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_timeline_chevrons",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
       {
        "id": "setpiece_eighth_dining_chair",
        "known": true,
@@ -6442,28 +5860,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_racket_rings",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_status_debuff_badges",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1050,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -6518,18 +5915,6 @@
        "id": "setpiece_50yr_dust_tsunami",
        "known": true,
        "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_drench_splash",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_status_debuff_badges",
-       "known": true,
-       "layer": "unit_overlay",
        "params": null
       }
      ],
@@ -6628,28 +6013,7 @@
      "tgt": "p3"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_sizzle_wave",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_shield_ward",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 2000,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 2
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -6701,22 +6065,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_clobber_impact",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1050,
-     "src": "p0",
-     "t": 0.737,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 2.033,
    "faults": [],
    "finished": true,
@@ -6764,28 +6113,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_timeline_chevrons",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "proj_arc_single",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1550,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -6833,28 +6161,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_razzle_beam_arc",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_detonation_pops",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 3300,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -6902,22 +6209,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_razzle_beam_arc",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1150,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -6965,28 +6257,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_racket_rings",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "proj_arc_single",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1550,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -7034,22 +6305,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_timeline_chevrons",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 3150,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -7097,34 +6353,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_racket_rings",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_composure_break",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_status_debuff_badges",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1500,
-     "src": "p0",
-     "t": 0.737,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 2.033,
    "faults": [],
    "finished": true,
@@ -7168,12 +6397,6 @@
    "effects": [
     {
      "fx": [
-      {
-       "id": "vfx_core_heal_cleanse",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
       {
        "id": "setpiece_8seat_sunday_table",
        "known": true,
@@ -7230,34 +6453,7 @@
      "tgt": "f1"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_racket_rings",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_detonation_pops",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_timeline_chevrons",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1750,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 2
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -7305,52 +6501,31 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.4,
+     "t": 2.9,
      "tgt": "f0"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.4,
+     "t": 2.9,
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_sizzle_wave",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "proj_arc_single",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 2350,
-     "src": "p0",
-     "t": 2.4,
-     "tgts": 1
-    }
-   ],
-   "end": 4.183,
+   "effects": [],
+   "end": 4.367,
    "faults": [],
    "finished": true,
-   "hit": 2.4,
+   "hit": 2.9,
    "hold": [
     {
      "dur": 0.208,
-     "t": 2.4,
+     "t": 2.9,
      "units": 2
     }
    ],
    "id": "move:giddyup_tata_launch",
    "kind": "move",
-   "len": 3.583,
+   "len": 3.767,
    "loaded": true,
    "run": null,
    "sound": [
@@ -7360,11 +6535,11 @@
     },
     {
      "name": "hitEnemy",
-     "t": 2.4
+     "t": 2.9
     },
     {
      "name": "hitEnemy",
-     "t": 2.4
+     "t": 2.9
     }
    ],
    "stage": [],
@@ -7378,13 +6553,13 @@
     },
     {
      "a": 0.567,
-     "b": 3.567,
+     "b": 3.75,
      "k": "video",
      "label": "rose giddyup"
     },
     {
-     "a": 3.583,
-     "b": 3.583,
+     "a": 3.767,
+     "b": 3.767,
      "k": "default",
      "label": "Runs home"
     }
@@ -7400,22 +6575,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_razzle_beam_arc",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1000,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -7456,28 +6616,7 @@
   },
   "move:gold_star_sticker": {
    "beats": [],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_razzle_beam_arc",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_status_debuff_badges",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1900,
-     "src": "p0",
-     "t": 1.017,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.833,
    "faults": [],
    "finished": true,
@@ -7508,22 +6647,7 @@
   },
   "move:good_scrunchie_pirouette": {
    "beats": [],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_timeline_chevrons",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1900,
-     "src": "p0",
-     "t": 1.017,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.833,
    "faults": [],
    "finished": true,
@@ -7565,18 +6689,6 @@
        "id": "setpiece_leaning_grand_amphora",
        "known": true,
        "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_composure_break",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_razzle_beam_arc",
-       "known": true,
-       "layer": "foreground_sweep",
        "params": null
       }
      ],
@@ -7626,12 +6738,6 @@
    "effects": [
     {
      "fx": [
-      {
-       "id": "vfx_core_composure_break",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
       {
        "id": "setpiece_broadway_spotlights",
        "known": true,
@@ -7692,28 +6798,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_clobber_impact",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_heal_cleanse",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1000,
-     "src": "p0",
-     "t": 0.737,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 2.033,
    "faults": [],
    "finished": true,
@@ -7761,28 +6846,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_drench_splash",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_status_debuff_badges",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1950,
-     "src": "p0",
-     "t": 2.167,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 4.1,
    "faults": [],
    "finished": true,
@@ -7835,22 +6899,7 @@
   },
   "move:hang_fresh_drywall": {
    "beats": [],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_shield_ward",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1900,
-     "src": "p0",
-     "t": 1.017,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.833,
    "faults": [],
    "finished": true,
@@ -7888,28 +6937,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_racket_rings",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_status_debuff_badges",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1050,
-     "src": "p0",
-     "t": 0.737,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 2.033,
    "faults": [],
    "finished": true,
@@ -7957,28 +6985,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_racket_rings",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_status_debuff_badges",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1850,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -8019,34 +7026,7 @@
   },
   "move:its_nothing_its_fine_chomp": {
    "beats": [],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_sizzle_wave",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_heal_cleanse",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_shield_ward",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1550,
-     "src": "p0",
-     "t": 1.017,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.833,
    "faults": [],
    "finished": true,
@@ -8084,28 +7064,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_clobber_impact",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_timeline_chevrons",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1450,
-     "src": "p0",
-     "t": 0.737,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 2.033,
    "faults": [],
    "finished": true,
@@ -8150,22 +7109,7 @@
   },
   "move:jittery_shake_it_off": {
    "beats": [],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_drench_splash",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1350,
-     "src": "p0",
-     "t": 1.017,
-     "tgts": 2
-    }
-   ],
+   "effects": [],
    "end": 1.833,
    "faults": [],
    "finished": true,
@@ -8206,12 +7150,6 @@
    "effects": [
     {
      "fx": [
-      {
-       "id": "vfx_core_heal_cleanse",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
       {
        "id": "setpiece_stadium_jumbotron",
        "known": true,
@@ -8272,28 +7210,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_clobber_impact",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_status_debuff_badges",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1050,
-     "src": "p0",
-     "t": 3.567,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 6.3,
    "faults": [],
    "finished": true,
@@ -8349,18 +7266,6 @@
    "effects": [
     {
      "fx": [
-      {
-       "id": "vfx_core_sizzle_wave",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_heal_cleanse",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
       {
        "id": "setpiece_blanket_kingdom_castle",
        "known": true,
@@ -8531,18 +7436,6 @@
     {
      "fx": [
       {
-       "id": "vfx_core_razzle_beam_arc",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_composure_break",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
        "id": "setpiece_giant_sky_controller",
        "known": true,
        "layer": "ground_decal",
@@ -8706,56 +7599,41 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 1.017,
+     "t": 1.25,
      "tgt": "f0"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 1.367,
+     "t": 1.6,
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_clobber_impact",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1000,
-     "src": "p0",
-     "t": 1.016,
-     "tgts": 1
-    }
-   ],
-   "end": 3.5,
+   "effects": [],
+   "end": 4.117,
    "faults": [],
    "finished": true,
-   "hit": 1.016,
+   "hit": 1.25,
    "hold": [
     {
      "dur": 0.125,
-     "t": 1.016,
+     "t": 1.25,
      "units": 2
     }
    ],
    "id": "move:lamb_tuck_ankle_tackle",
    "kind": "move",
-   "len": 2.9,
+   "len": 3.517,
    "loaded": true,
    "run": {
     "budget": 2.7,
-    "hitAt": 0.999,
+    "hitAt": 1.233,
     "marks": {
-     "dash": 0.594,
-     "hit1": 0.999,
-     "hit2": 1.512
+     "dash": 0.733,
+     "hit1": 1.233,
+     "hit2": 1.866
     },
-    "noVideo": true
+    "noVideo": false
    },
    "sound": [
     {
@@ -8764,19 +7642,19 @@
     },
     {
      "name": "thud",
-     "t": 1.017
+     "t": 1.25
     },
     {
      "name": "hitEnemy",
-     "t": 1.017
+     "t": 1.25
     },
     {
      "name": "hitEnemy",
-     "t": 1.367
+     "t": 1.6
     },
     {
      "name": "thud",
-     "t": 1.533
+     "t": 1.883
     }
    ],
    "stage": [
@@ -8786,7 +7664,7 @@
      "dur": null,
      "id": null,
      "sfx": "thud",
-     "t": 1.017,
+     "t": 1.25,
      "text": null
     },
     {
@@ -8795,7 +7673,7 @@
      "dur": 0.15,
      "id": null,
      "sfx": null,
-     "t": 1.017,
+     "t": 1.25,
      "text": null
     },
     {
@@ -8804,7 +7682,7 @@
      "dur": null,
      "id": null,
      "sfx": "thud",
-     "t": 1.533,
+     "t": 1.883,
      "text": null
     },
     {
@@ -8813,30 +7691,30 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 1.533,
-     "text": "TACKLED!"
+     "t": 1.883,
+     "text": "JUST ONE LICK!"
     }
    ],
    "ticks": [
     {
      "name": "dash",
-     "t": 0.611
+     "t": 0.75
     },
     {
      "name": "hit1",
-     "t": 1.016
+     "t": 1.25
     },
     {
      "name": "hit2",
-     "t": 1.529
+     "t": 1.883
     }
    ],
    "video": [
     {
      "a": 0.017,
-     "b": 2.867,
-     "k": "need",
-     "label": "No video yet: standing video"
+     "b": 3.467,
+     "k": "video",
+     "label": "rose tackle"
     }
    ],
    "wind": []
@@ -8898,22 +7776,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_status_debuff_badges",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1150,
-     "src": "p0",
-     "t": 0.737,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 2.033,
    "faults": [],
    "finished": true,
@@ -8964,24 +7827,6 @@
    "effects": [
     {
      "fx": [
-      {
-       "id": "vfx_core_composure_break",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_timeline_chevrons",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_status_debuff_badges",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
       {
        "id": "setpiece_michael_sprint_and_chopper",
        "known": true,
@@ -9047,12 +7892,6 @@
    "effects": [
     {
      "fx": [
-      {
-       "id": "vfx_core_composure_break",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
       {
        "id": "setpiece_cattail_pier_leviathan",
        "known": true,
@@ -9159,53 +7998,32 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 1.9,
+     "t": 2.883,
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_racket_rings",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_status_debuff_badges",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1050,
-     "src": "p0",
-     "t": 1.884,
-     "tgts": 1
-    }
-   ],
-   "end": 3.767,
+   "effects": [],
+   "end": 5.15,
    "faults": [],
    "finished": true,
-   "hit": 1.884,
+   "hit": 2.867,
    "hold": [
     {
-     "dur": 0.125,
-     "t": 1.884,
+     "dur": 0.167,
+     "t": 2.867,
      "units": 2
     }
    ],
    "id": "move:lounge_pass_flex",
    "kind": "move",
-   "len": 3.167,
+   "len": 4.55,
    "loaded": true,
    "run": {
     "budget": 2.8,
-    "hitAt": 1.867,
+    "hitAt": 2.85,
     "marks": {
-     "flash": 0.6,
-     "swat": 1.867
+     "flash": 0.95,
+     "swat": 2.85
     },
     "noVideo": false
    },
@@ -9216,7 +8034,7 @@
     },
     {
      "name": "hitEnemy",
-     "t": 1.9
+     "t": 2.883
     }
    ],
    "stage": [
@@ -9226,26 +8044,38 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 1.9,
+     "t": 2.883,
      "text": "NOT ON THE LIST"
     }
    ],
    "ticks": [
     {
      "name": "flash",
-     "t": 0.617
+     "t": 0.967
     },
     {
      "name": "swat",
-     "t": 1.884
+     "t": 2.867
     }
    ],
    "video": [
     {
      "a": 0.017,
-     "b": 2.933,
+     "b": 0.55,
+     "k": "default",
+     "label": "Runs in"
+    },
+    {
+     "a": 0.567,
+     "b": 4.483,
      "k": "video",
      "label": "tom loungepass"
+    },
+    {
+     "a": 4.5,
+     "b": 4.55,
+     "k": "default",
+     "label": "Runs home"
     }
    ],
    "wind": []
@@ -9259,34 +8089,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_razzle_beam_arc",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_composure_break",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_status_debuff_badges",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1950,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -9337,18 +8140,6 @@
    "effects": [
     {
      "fx": [
-      {
-       "id": "vfx_core_razzle_beam_arc",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_status_debuff_badges",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
       {
        "id": "setpiece_giant_easel_portrait",
        "known": true,
@@ -9412,18 +8203,6 @@
    "effects": [
     {
      "fx": [
-      {
-       "id": "vfx_core_composure_break",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "proj_ground_hazard_mat",
-       "known": true,
-       "layer": "ground_decal",
-       "params": null
-      },
       {
        "id": "setpiece_mega_whoopee_cushion",
        "known": true,
@@ -9611,18 +8390,6 @@
     {
      "fx": [
       {
-       "id": "vfx_core_heal_cleanse",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_timeline_chevrons",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
        "id": "setpiece_michael_sprint_and_chopper",
        "known": true,
        "layer": "foreground_sweep",
@@ -9667,22 +8434,7 @@
   },
   "move:mom_arm_seatbelt_stop": {
    "beats": [],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_shield_ward",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1250,
-     "src": "p0",
-     "t": 1.017,
-     "tgts": 2
-    }
-   ],
+   "effects": [],
    "end": 1.833,
    "faults": [],
    "finished": true,
@@ -9713,36 +8465,15 @@
   },
   "move:needoh_stretch_pass": {
    "beats": [],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_timeline_chevrons",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "proj_ally_handoff_party",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1750,
-     "src": "p0",
-     "t": 1.017,
-     "tgts": 1
-    }
-   ],
-   "end": 1.833,
+   "effects": [],
+   "end": 4.183,
    "faults": [],
    "finished": true,
    "hit": null,
    "hold": [],
    "id": "move:needoh_stretch_pass",
    "kind": "move",
-   "len": 1.233,
+   "len": 3.583,
    "loaded": true,
    "run": null,
    "sound": [
@@ -9752,7 +8483,7 @@
     },
     {
      "name": "jumpWhistle",
-     "t": 1.017
+     "t": 2.533
     }
    ],
    "stage": [],
@@ -9760,9 +8491,9 @@
    "video": [
     {
      "a": 0.017,
-     "b": 1.233,
-     "k": "default",
-     "label": "Default motion"
+     "b": 3.567,
+     "k": "video",
+     "label": "grace needoh stretch pass"
     }
    ],
    "wind": []
@@ -9776,28 +8507,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_status_debuff_badges",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "proj_boomerang_return",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1750,
-     "src": "p0",
-     "t": 0.737,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 2.033,
    "faults": [],
    "finished": true,
@@ -9838,28 +8548,7 @@
   },
   "move:nobody_gets_past_me": {
    "beats": [],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_racket_rings",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_status_debuff_badges",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1550,
-     "src": "p0",
-     "t": 1.017,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.833,
    "faults": [],
    "finished": true,
@@ -9903,34 +8592,7 @@
      "tgt": "p0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_sizzle_wave",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_heal_cleanse",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_shield_ward",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1900,
-     "src": "p0",
-     "t": 1.017,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.833,
    "faults": [],
    "finished": true,
@@ -9974,34 +8636,7 @@
      "tgt": "f1"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_racket_rings",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_detonation_pops",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_status_debuff_badges",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1450,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 2
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -10046,22 +8681,7 @@
   },
   "move:pace_partner_run": {
    "beats": [],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_timeline_chevrons",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1850,
-     "src": "p0",
-     "t": 1.017,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.833,
    "faults": [],
    "finished": true,
@@ -10105,28 +8725,7 @@
      "tgt": "f1"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_sizzle_wave",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "proj_arc_single",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 2150,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 2
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -10178,28 +8777,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_heal_cleanse",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "proj_ally_handoff_party",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 950,
-     "src": "p0",
-     "t": 0.962,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 3.5,
    "faults": [],
    "finished": true,
@@ -10331,18 +8909,6 @@
     {
      "fx": [
       {
-       "id": "vfx_core_clobber_impact",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_composure_break",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
        "id": "setpiece_gym_bleachers_and_ruckus_crest",
        "known": true,
        "layer": "screen_lighting",
@@ -10416,28 +8982,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_clobber_impact",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_status_debuff_badges",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1650,
-     "src": "p0",
-     "t": 0.737,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 2.033,
    "faults": [],
    "finished": true,
@@ -10485,22 +9030,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_clobber_impact",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1050,
-     "src": "p0",
-     "t": 0.737,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 2.033,
    "faults": [],
    "finished": true,
@@ -10548,28 +9078,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_sizzle_wave",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "proj_arc_single",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1250,
-     "src": "p0",
-     "t": 0.737,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 2.033,
    "faults": [],
    "finished": true,
@@ -10610,28 +9119,7 @@
   },
   "move:sheet_pan_bribe": {
    "beats": [],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_heal_cleanse",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "proj_ally_handoff_party",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1600,
-     "src": "p0",
-     "t": 1.017,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.833,
    "faults": [],
    "finished": true,
@@ -10669,28 +9157,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_racket_rings",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_timeline_chevrons",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1000,
-     "src": "p0",
-     "t": 0.839,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 2.85,
    "faults": [],
    "finished": true,
@@ -10902,52 +9369,25 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.583,
+     "t": 3.05,
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_clobber_impact",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_timeline_chevrons",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "proj_boomerang_return",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1250,
-     "src": "p0",
-     "t": 2.567,
-     "tgts": 1
-    }
-   ],
-   "end": 4.167,
+   "effects": [],
+   "end": 4.5,
    "faults": [],
    "finished": true,
-   "hit": 2.583,
+   "hit": 3.05,
    "hold": [
     {
      "dur": 0.125,
-     "t": 2.567,
+     "t": 3.034,
      "units": 2
     }
    ],
    "id": "move:soup_dumpling_squeeze",
    "kind": "move",
-   "len": 3.567,
+   "len": 3.9,
    "loaded": true,
    "run": null,
    "sound": [
@@ -10957,7 +9397,7 @@
     },
     {
      "name": "hitEnemy",
-     "t": 2.583
+     "t": 3.05
     }
    ],
    "stage": [],
@@ -10971,13 +9411,13 @@
     },
     {
      "a": 0.567,
-     "b": 3.55,
+     "b": 3.883,
      "k": "video",
      "label": "grace squeeze"
     },
     {
-     "a": 3.567,
-     "b": 3.567,
+     "a": 3.9,
+     "b": 3.9,
      "k": "default",
      "label": "Runs home"
     }
@@ -10993,22 +9433,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_drench_splash",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1050,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -11056,28 +9481,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_drench_splash",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "proj_arc_single",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1150,
-     "src": "p0",
-     "t": 0.737,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 2.033,
    "faults": [],
    "finished": true,
@@ -11125,34 +9529,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_clobber_impact",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_red_stud_led_ping",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_status_debuff_badges",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1700,
-     "src": "p0",
-     "t": 2.867,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 5.4,
    "faults": [],
    "finished": true,
@@ -11224,22 +9601,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_clobber_impact",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 2550,
-     "src": "p0",
-     "t": 0.737,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 3.65,
    "faults": [],
    "finished": true,
@@ -11291,12 +9653,6 @@
    "effects": [
     {
      "fx": [
-      {
-       "id": "vfx_core_status_debuff_badges",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
       {
        "id": "setpiece_delta_one_pod_doors",
        "known": true,
@@ -11392,28 +9748,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_racket_rings",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_composure_break",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1450,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -11464,12 +9799,6 @@
    "effects": [
     {
      "fx": [
-      {
-       "id": "vfx_core_status_debuff_badges",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
       {
        "id": "setpiece_black_porsche_suv",
        "known": true,
@@ -11530,28 +9859,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_shield_ward",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "proj_boomerang_return",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1550,
-     "src": "p0",
-     "t": 1.272,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 4.3,
    "faults": [],
    "finished": true,
@@ -11675,63 +9983,48 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 1.433,
+     "t": 1.283,
      "tgt": "f1"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 1.783,
+     "t": 1.633,
      "tgt": "f1"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.133,
+     "t": 1.983,
      "tgt": "f1"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "proj_ground_hazard_mat",
-       "known": true,
-       "layer": "ground_decal",
-       "params": null
-      }
-     ],
-     "impactMs": 1150,
-     "src": "p0",
-     "t": 1.422,
-     "tgts": 2
-    }
-   ],
-   "end": 4.3,
+   "effects": [],
+   "end": 3.867,
    "faults": [],
    "finished": true,
-   "hit": 1.422,
+   "hit": 1.279,
    "hold": [
     {
      "dur": 0.125,
-     "t": 1.422,
+     "t": 1.279,
      "units": 3
     }
    ],
    "id": "move:the_floor_is_lava",
    "kind": "move",
-   "len": 3.7,
+   "len": 3.267,
    "loaded": true,
    "run": {
     "budget": 3.5,
-    "hitAt": 1.405,
+    "hitAt": 1.262,
     "marks": {
-     "gasp": 0.525,
-     "hop1": 1.155,
-     "hop2": 1.75,
-     "hop3": 2.345
+     "gasp": 0.46,
+     "hop1": 1.012,
+     "hop2": 1.534,
+     "hop3": 2.055
     },
-    "noVideo": true
+    "noVideo": false
    },
    "sound": [
     {
@@ -11740,27 +10033,27 @@
     },
     {
      "name": "thud",
-     "t": 1.183
+     "t": 1.033
     },
     {
      "name": "hitEnemy",
-     "t": 1.433
+     "t": 1.283
     },
     {
      "name": "thud",
-     "t": 1.783
+     "t": 1.567
     },
     {
      "name": "hitEnemy",
-     "t": 1.783
+     "t": 1.633
     },
     {
      "name": "hitEnemy",
-     "t": 2.133
+     "t": 1.983
     },
     {
      "name": "thud",
-     "t": 2.367
+     "t": 2.083
     }
    ],
    "stage": [
@@ -11770,8 +10063,8 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 0.55,
-     "text": "THE FLOOR IS LAVA!"
+     "t": 0.483,
+     "text": "THREE NERDS!"
     },
     {
      "amp": null,
@@ -11779,7 +10072,7 @@
      "dur": null,
      "id": "hop1",
      "sfx": null,
-     "t": 1.183,
+     "t": 1.033,
      "text": null
     },
     {
@@ -11788,7 +10081,7 @@
      "dur": null,
      "id": null,
      "sfx": "thud",
-     "t": 1.183,
+     "t": 1.033,
      "text": null
     },
     {
@@ -11797,7 +10090,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 1.433,
+     "t": 1.283,
      "text": null
     },
     {
@@ -11806,7 +10099,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 1.783,
+     "t": 1.567,
      "text": null
     },
     {
@@ -11815,7 +10108,7 @@
      "dur": null,
      "id": null,
      "sfx": "thud",
-     "t": 1.783,
+     "t": 1.567,
      "text": null
     },
     {
@@ -11824,7 +10117,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 2.367,
+     "t": 2.083,
      "text": null
     },
     {
@@ -11833,34 +10126,34 @@
      "dur": null,
      "id": null,
      "sfx": "thud",
-     "t": 2.367,
+     "t": 2.083,
      "text": null
     }
    ],
    "ticks": [
     {
      "name": "gasp",
-     "t": 0.542
+     "t": 0.477
     },
     {
      "name": "hop1",
-     "t": 1.172
+     "t": 1.029
     },
     {
      "name": "hop2",
-     "t": 1.767
+     "t": 1.55
     },
     {
      "name": "hop3",
-     "t": 2.362
+     "t": 2.072
     }
    ],
    "video": [
     {
      "a": 0.017,
-     "b": 3.667,
-     "k": "need",
-     "label": "No video yet: standing video"
+     "b": 3.2,
+     "k": "video",
+     "label": "rose lava"
     }
    ],
    "wind": []
@@ -11889,12 +10182,6 @@
    "effects": [
     {
      "fx": [
-      {
-       "id": "vfx_core_sizzle_wave",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
       {
        "id": "setpiece_sentient_ghost_pepper",
        "known": true,
@@ -11969,28 +10256,7 @@
      "tgt": "f1"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_sizzle_wave",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_shield_ward",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 2000,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 2
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -12038,18 +10304,6 @@
    "effects": [
     {
      "fx": [
-      {
-       "id": "vfx_core_sizzle_wave",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_heal_cleanse",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
       {
        "id": "setpiece_3tier_sparkler_cake",
        "known": true,
@@ -12103,24 +10357,6 @@
    "effects": [
     {
      "fx": [
-      {
-       "id": "vfx_core_sizzle_wave",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_composure_break",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_heal_cleanse",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
       {
        "id": "setpiece_rising_full_moon",
        "known": true,
@@ -12196,12 +10432,6 @@
    "effects": [
     {
      "fx": [
-      {
-       "id": "vfx_core_drench_splash",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
       {
        "id": "setpiece_cattail_pier_leviathan",
        "known": true,
@@ -12284,22 +10514,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_racket_rings",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1150,
-     "src": "p0",
-     "t": 0.737,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 2.033,
    "faults": [],
    "finished": true,
@@ -12353,22 +10568,7 @@
      "tgt": "f1"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "proj_ground_hazard_mat",
-       "known": true,
-       "layer": "ground_decal",
-       "params": null
-      }
-     ],
-     "impactMs": 1800,
-     "src": "p0",
-     "t": 0.737,
-     "tgts": 2
-    }
-   ],
+   "effects": [],
    "end": 2.033,
    "faults": [],
    "finished": true,
@@ -12420,22 +10620,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_razzle_beam_arc",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1150,
-     "src": "p0",
-     "t": 0.737,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 2.033,
    "faults": [],
    "finished": true,
@@ -12529,28 +10714,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_clobber_impact",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_status_debuff_badges",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1250,
-     "src": "p0",
-     "t": 0.737,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 2.033,
    "faults": [],
    "finished": true,
@@ -12591,34 +10755,7 @@
   },
   "move:warm_apple_muffins": {
    "beats": [],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_sizzle_wave",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_heal_cleanse",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "proj_ally_handoff_party",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1650,
-     "src": "p0",
-     "t": 1.017,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.833,
    "faults": [],
    "finished": true,
@@ -12665,18 +10802,6 @@
    "effects": [
     {
      "fx": [
-      {
-       "id": "vfx_core_razzle_beam_arc",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_heal_cleanse",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
       {
        "id": "setpiece_waymo_and_la_metro",
        "known": true,
@@ -12737,28 +10862,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_racket_rings",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_composure_break",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1550,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -12793,28 +10897,7 @@
   },
   "move:wet_floor_hazard": {
    "beats": [],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_drench_splash",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "proj_ground_hazard_mat",
-       "known": true,
-       "layer": "ground_decal",
-       "params": null
-      }
-     ],
-     "impactMs": 1650,
-     "src": "p0",
-     "t": 2.017,
-     "tgts": 2
-    }
-   ],
+   "effects": [],
    "end": 4.75,
    "faults": [],
    "finished": true,
@@ -12852,22 +10935,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "proj_arc_single",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1250,
-     "src": "p0",
-     "t": 0.737,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 2.033,
    "faults": [],
    "finished": true,
@@ -12915,22 +10983,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_drench_splash",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1000,
-     "src": "p0",
-     "t": 1.634,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 3.5,
    "faults": [],
    "finished": true,
@@ -12996,28 +11049,7 @@
      "tgt": "f1"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_drench_splash",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      },
-      {
-       "id": "vfx_core_timeline_chevrons",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1850,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 2
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -13069,22 +11101,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_razzle_beam_arc",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 1500,
-     "src": "p0",
-     "t": 0.937,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 1.917,
    "faults": [],
    "finished": true,
@@ -13132,22 +11149,7 @@
      "tgt": "f0"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_sizzle_wave",
-       "known": true,
-       "layer": "foreground_sweep",
-       "params": null
-      }
-     ],
-     "impactMs": 950,
-     "src": "p0",
-     "t": 0.737,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 2.033,
    "faults": [],
    "finished": true,
@@ -13188,34 +11190,7 @@
   },
   "move:zone_one_blockade": {
    "beats": [],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "vfx_core_clobber_impact",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_composure_break",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      },
-      {
-       "id": "vfx_core_shield_ward",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1300,
-     "src": "p0",
-     "t": 0.85,
-     "tgts": 1
-    }
-   ],
+   "effects": [],
    "end": 3.717,
    "faults": [],
    "finished": true,
@@ -13686,6 +11661,6 @@
    ]
   }
  },
- "count": 219,
+ "count": 220,
  "tol": 0.0011
 }

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:lamb_tuck_ankle_tackle",
- "rev": 6,
+ "rev": 7,
  "live": {
   "body": {
    "clip": "rose_tackle",
@@ -56,11 +56,7 @@
     }
    ]
   },
-  "effects": [
-   {
-    "fx": "vfx_core_clobber_impact"
-   }
-  ],
+  "effects": [],
   "start": {
    "picture": "standard",
    "held": "a round swirl lollipop"
@@ -109,6 +105,12 @@
    "at": "2026-11-30T23:56:44Z",
    "by": "claude",
    "what": "move:lamb_tuck_ankle_tackle: candycrusher (Set C): holds a round swirl lollipop (one held prop, the treat), stage words TACKLED! -> JUST ONE LICK!"
+  },
+  {
+   "rev": 7,
+   "at": "2026-12-01T03:20:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
   }
  ]
 }

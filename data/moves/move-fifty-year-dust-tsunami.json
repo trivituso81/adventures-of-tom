@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:fifty_year_dust_tsunami",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
    "clip": "pf_deedee_nf_cap",
@@ -15,12 +15,6 @@
   "effects": [
    {
     "fx": "setpiece_50yr_dust_tsunami"
-   },
-   {
-    "fx": "vfx_core_drench_splash"
-   },
-   {
-    "fx": "vfx_core_status_debuff_badges"
    }
   ],
   "start": {
@@ -66,6 +60,12 @@
    "at": "2026-11-27T23:31:19Z",
    "by": "claude",
    "what": "move:fifty_year_dust_tsunami: start picture standard, holds wooden-handle string mop, wears 1 (one held prop, the rest worn; Pipeline Lock, One held prop)"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-01T03:20:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
   }
  ]
 }

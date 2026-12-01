@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:wet_floor_hazard",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "clip": "deedee_wetfloor",
@@ -11,14 +11,7 @@
    "noHit": true,
    "impactMs": 1650
   },
-  "effects": [
-   {
-    "fx": "vfx_core_drench_splash"
-   },
-   {
-    "fx": "proj_ground_hazard_mat"
-   }
-  ],
+  "effects": [],
   "answer": {
    "clip": null,
    "effects": []
@@ -48,6 +41,12 @@
    "at": "2026-11-27T23:31:19Z",
    "by": "claude",
    "what": "move:wet_floor_hazard: start picture standard, holds wooden-handle string mop, wears 1 (one held prop, the rest worn; Pipeline Lock, One held prop)"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-01T03:20:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
   }
  ]
 }

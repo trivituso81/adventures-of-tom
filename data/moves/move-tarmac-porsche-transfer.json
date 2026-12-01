@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:tarmac_porsche_transfer",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
    "clip": "tom_porsche",
@@ -234,9 +234,6 @@
   },
   "effects": [
    {
-    "fx": "vfx_core_status_debuff_badges"
-   },
-   {
     "fx": "setpiece_black_porsche_suv"
    }
   ]
@@ -266,6 +263,12 @@
    "at": "2026-11-28T21:25:35-08:00",
    "by": "tom",
    "what": "finished with no change"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-01T03:20:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
   }
  ]
 }

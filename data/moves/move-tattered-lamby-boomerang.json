@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:tattered_lamby_boomerang",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
    "clip": "rose_boomerang",
@@ -99,14 +99,7 @@
     }
    }
   },
-  "effects": [
-   {
-    "fx": "vfx_core_shield_ward"
-   },
-   {
-    "fx": "proj_boomerang_return"
-   }
-  ]
+  "effects": []
  },
  "draft": null,
  "finished": {
@@ -133,6 +126,12 @@
    "at": "2026-11-28T21:50:16-08:00",
    "by": "tom",
    "what": "finished with no change"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-01T03:20:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
   }
  ]
 }

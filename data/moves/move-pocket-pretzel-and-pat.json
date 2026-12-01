@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:pocket_pretzel_and_pat",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "clip": "rose_pretzel",
@@ -52,14 +52,7 @@
     }
    ]
   },
-  "effects": [
-   {
-    "fx": "vfx_core_heal_cleanse"
-   },
-   {
-    "fx": "proj_ally_handoff_party"
-   }
-  ]
+  "effects": []
  },
  "draft": null,
  "finished": null,
@@ -75,6 +68,12 @@
    "at": "2026-11-27T12:00:00-08:00",
    "by": "claude",
    "what": "movebench8: body.clip is the video the stage plays over (the old staging row's clip)"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-01T03:20:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
   }
  ]
 }

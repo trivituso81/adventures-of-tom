@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:trophy_striper_haul",
- "rev": 1,
+ "rev": 2,
  "live": {
   "body": {
    "motion": "throw"
@@ -11,9 +11,6 @@
    "hitStop": 5
   },
   "effects": [
-   {
-    "fx": "vfx_core_drench_splash"
-   },
    {
     "fx": "setpiece_cattail_pier_leviathan",
     "params": {
@@ -30,6 +27,12 @@
    "at": "2026-11-26T22:00:00-08:00",
    "by": "migration",
    "what": "written from the tables the engine reads today"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-01T03:20:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
   }
  ]
 }

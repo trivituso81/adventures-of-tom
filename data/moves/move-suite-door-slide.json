@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:suite_door_slide",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "clip": "tom_suitedoor",
@@ -97,9 +97,6 @@
   },
   "effects": [
    {
-    "fx": "vfx_core_status_debuff_badges"
-   },
-   {
     "fx": "setpiece_delta_one_pod_doors"
    }
   ]
@@ -118,6 +115,12 @@
    "at": "2026-11-27T12:00:00-08:00",
    "by": "claude",
    "what": "movebench8: body.clip is the video the stage plays over (the old staging row's clip)"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-01T03:20:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
   }
  ]
 }

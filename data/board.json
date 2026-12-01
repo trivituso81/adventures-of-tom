@@ -13344,6 +13344,39 @@
      "t": "Added by b3storyu (card c-b3story-u). Tom, 11-30 16:08: keep the game build on hold until the 2-pass mock sign-off."
     }
    ]
+  },
+  {
+   "id": "c-nofx-all",
+   "tag": "nofxall1",
+   "title": "Remove generic effects from every battle animation",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "next": "Shipped as nofxall1: no move has a library effect (vfx_* or proj_*); set pieces stay.",
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Nothing more to do: shipped as nofxall1.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md and docs/CHANGES.md entry nofxall1. Only reopen if Tom reports a generic effect still showing or a set piece that broke. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "\"i want generic effects removed from every single battle animation for every character\""
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Tom (19:05): \"i want generic effects removed from every single battle animation for every character\". Removed 198 library effects (vfx_* and proj_*) from 114 animations; set pieces kept as they are specific art. Card c-grace-noeffects was the first three."
+    }
+   ],
+   "done": "2026-11-30"
   }
  ],
  "sessions": [

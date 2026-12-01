@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:grand_jete_spotlight_finale",
- "rev": 1,
+ "rev": 2,
  "live": {
   "body": {
    "motion": "strike"
@@ -11,9 +11,6 @@
    "hitStop": 7
   },
   "effects": [
-   {
-    "fx": "vfx_core_composure_break"
-   },
    {
     "fx": "setpiece_broadway_spotlights"
    }
@@ -27,6 +24,12 @@
    "at": "2026-11-26T22:00:00-08:00",
    "by": "migration",
    "what": "written from the tables the engine reads today"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-01T03:20:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
   }
  ]
 }

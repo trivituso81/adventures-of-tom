@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:hang_fresh_drywall",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "motion": "give"
@@ -10,11 +10,7 @@
    "noHit": true,
    "impactMs": 1900
   },
-  "effects": [
-   {
-    "fx": "vfx_core_shield_ward"
-   }
-  ],
+  "effects": [],
   "start": {
    "picture": "standard",
    "held": "cordless impact driver",
@@ -40,6 +36,12 @@
    "at": "2026-11-27T23:31:19Z",
    "by": "claude",
    "what": "move:hang_fresh_drywall: start picture standard, holds cordless impact driver, wears 1 (one held prop, the rest worn; Pipeline Lock, One held prop)"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-01T03:20:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
   }
  ]
 }

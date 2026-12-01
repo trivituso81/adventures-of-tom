@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:center_the_bowl",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "clip": "pf_tnb_cer_s1",
@@ -12,14 +12,7 @@
    "impactMs": 1650,
    "approach": "stay"
   },
-  "effects": [
-   {
-    "fx": "vfx_core_shield_ward"
-   },
-   {
-    "fx": "vfx_core_heal_cleanse"
-   }
-  ]
+  "effects": []
  },
  "draft": null,
  "finished": null,
@@ -35,6 +28,12 @@
    "at": "2026-11-26T22:21:00-08:00",
    "by": "claude",
    "what": "movebench4: the Pass-1 draft numbers (impact, shake, run-in, effects) now live only in this file; data/pass1-meta.js is deleted"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-01T03:20:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
   }
  ]
 }

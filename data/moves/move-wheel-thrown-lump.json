@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:wheel_thrown_lump",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "motion": "strike"
@@ -10,11 +10,7 @@
    "impactMs": 1250,
    "hitStop": 3
   },
-  "effects": [
-   {
-    "fx": "proj_arc_single"
-   }
-  ],
+  "effects": [],
   "start": {
    "picture": "standard",
    "held": "hefty lump of wet gray stoneware clay",
@@ -40,6 +36,12 @@
    "at": "2026-11-27T23:31:19Z",
    "by": "claude",
    "what": "move:wheel_thrown_lump: start picture standard, holds hefty lump of wet gray stoneware clay, wears 1 (one held prop, the rest worn; Pipeline Lock, One held prop)"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-01T03:20:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:glitter_brush_flick",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "motion": "throw",
@@ -11,11 +11,7 @@
    "impactMs": 1000,
    "hitStop": 3
   },
-  "effects": [
-   {
-    "fx": "vfx_core_razzle_beam_arc"
-   }
-  ]
+  "effects": []
  },
  "draft": null,
  "finished": null,
@@ -31,6 +27,12 @@
    "at": "2026-12-01T03:09:52Z",
    "by": "claude",
    "what": "move:glitter_brush_flick: video grace_glitter_brush_flick from the Battle Guide"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-01T03:40:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
   }
  ]
 }

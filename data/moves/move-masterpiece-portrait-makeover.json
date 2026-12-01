@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:masterpiece_portrait_makeover",
- "rev": 1,
+ "rev": 2,
  "live": {
   "body": {
    "motion": "cast"
@@ -11,12 +11,6 @@
    "hitStop": 6
   },
   "effects": [
-   {
-    "fx": "vfx_core_razzle_beam_arc"
-   },
-   {
-    "fx": "vfx_core_status_debuff_badges"
-   },
    {
     "fx": "setpiece_giant_easel_portrait"
    }
@@ -30,6 +24,12 @@
    "at": "2026-11-26T22:00:00-08:00",
    "by": "migration",
    "what": "written from the tables the engine reads today"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-01T03:20:00Z",
+   "by": "claude",
+   "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
   }
  ]
 }
