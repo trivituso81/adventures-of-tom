@@ -12210,7 +12210,7 @@
    "id": "c-b3story-t",
    "tag": "b3storyt",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle screen mock pass 1: formations and combat callouts",
    "next": "Done: pass 1 is in the mock. Formations with a pinned boss plate and foot pills, and the combat callouts (numbers, stamps, status pills, stage ribbon, meter news on its meter) with a Test bar. Your look is the card Battle screen mock pass 1: look at formations and callouts.",
@@ -12237,9 +12237,14 @@
     {
      "d": "2026-11-30",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as b3storyt: battle screen mock, pass 1 of two before the game build: monster formations and combat callouts"
     }
    ],
-   "after": "t-b3storyt-play"
+   "after": "t-b3storyt-play",
+   "done": "2026-11-30"
   },
   {
    "id": "c-deskedit",
@@ -12530,9 +12535,58 @@
      "t": "Added by b3storyt. Tom, 11-30 16:08: \"Hold Ranks 1-3, 3-member party, KO/Pick-Me-Up, Casual Mode, and Ch. 20 Tag-In for b3storyu right after I review b3storyt.\""
     }
    ]
+  },
+  {
+   "id": "b-guideuse-46546441999",
+   "tag": "guideuse-46546441999",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-11-30",
+   "theme": "Battle System",
+   "title": "Getting hit (grace) now plays a video chosen in the Battle Guide",
+   "next": "Done: Getting hit (grace) now plays a video chosen in the Battle Guide",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as guideuse-46546441999. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30"
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
+   "title": "Battle screen: fine tune the mock to your new comp (11-29)",
+   "first": "2026-11-29T23:30:51-08:00",
+   "last": "2026-11-30T16:41:33-08:00",
+   "tags": [
+    "b3storyf",
+    "b3storyh",
+    "b3storyq",
+    "b3storyr",
+    "b3storys",
+    "b3portplan",
+    "b3storyt"
+   ],
+   "cards": [
+    "c-b3story-fine",
+    "c-b3story",
+    "c-b3story-hit",
+    "c-b3story-qa2",
+    "c-b3story-qa3",
+    "c-b3story-qa4",
+    "c-b3portplan",
+    "c-b3story1",
+    "c-b3story-t"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukG3UcFeZAKUS6dhFA5",
    "title": "Grace's ten unwritten moves: real body prompts and staging",
@@ -12577,31 +12631,6 @@
    ],
    "cards": [
     "c-deskedit"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
-   "title": "Battle screen: fine tune the mock to your new comp (11-29)",
-   "first": "2026-11-29T23:30:51-08:00",
-   "last": "2026-11-30T16:10:59-08:00",
-   "tags": [
-    "b3storyf",
-    "b3storyh",
-    "b3storyq",
-    "b3storyr",
-    "b3storys",
-    "b3portplan"
-   ],
-   "cards": [
-    "c-b3story-fine",
-    "c-b3story",
-    "c-b3story-hit",
-    "c-b3story-qa2",
-    "c-b3story-qa3",
-    "c-b3story-qa4",
-    "c-b3portplan",
-    "c-b3story1",
-    "c-b3story-t"
    ]
   },
   {
@@ -20241,8 +20270,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "631f37f7f4bdeb0fc6362053a599f84329c62396",
- "synced_at": "2026-12-01T00:37:51+00:00",
+ "synced": "a0a351bfdfebb5e5f39c3064a9dbd4721ac6a4fd",
+ "synced_at": "2026-12-01T00:42:00+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
