@@ -19002,8 +19002,21 @@
    "group": "Battle effects"
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 1,
+     "file": "art/raw/props/prop-vfx-ghost-pepper-v2.png",
+     "date": "2026-12-01",
+     "from": "v1",
+     "at": 1796083362228,
+     "srv": "prop-vfx-ghost-pepper@20261129T180801",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vfx-ghost-pepper",
    "tab": "Props",
