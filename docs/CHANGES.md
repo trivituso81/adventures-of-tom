@@ -1,3 +1,8 @@
+## guideuse-46566079146 (2026-12-01): Glitter-Brush Flick (grace) now plays a video chosen in the Battle Guide
+
+Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.
+- Glitter-Brush Flick (`move:glitter_brush_flick`, rev 1): Wan job grace-glitter-brush-flick is now rev 1 (prompt file tools/art-library/prompts/wan-grace-glitter-brush-flick-v1.txt); clip grace_glitter_brush_flick cut (32 pictures, 0 to 93 step 3, impact 63, 1.5x); script tag added to index.html; move:glitter_brush_flick plays clip grace_glitter_brush_flick (data/moves/move-glitter-brush-flick.json)
+
 ## gracenofx1 (2026-11-30): Grace's three video moves play with no generic effects
 
 Card c-grace-noeffects. Tom (19:02): "why does some shitty blue ball come out of nowhere and hit the enemy", then "remove this and any generic effect".
