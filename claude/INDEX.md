@@ -790,6 +790,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | builds-mock.html | <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"> | 2026-12-01 |
 | builds-mock.png | �PNG | 2026-12-01 |
 | builds-plan.md | Build history redesign: UX audit and plan (2026-11-20, PLAN, not built) | 2026-11-20 |
+| candy-crusher-plan.md | Rose's Candy Crusher vibe: the approved move plans (Tom, 2026-12-01) | 2026-12-01 |
 | candycrusher-proposals.md | Candy Crusher: three proposals for Rose's Sugar Rush (2026-11-30) | 2026-11-30 |
 | cattail-pier-redo.md | Cattail Pier redo: prompt and install plan (written 2026-10-30) | 2026-10-30 |
 | ch3-redpen.md | Chapter 3 red pen pass (ch3lessons, 2026-11-21): the fresh reviewer's marks, kept as evidence | 2026-11-21 |

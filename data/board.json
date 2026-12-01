@@ -12205,20 +12205,20 @@
    "col": "up",
    "theme": "Battle Animations",
    "tag": "candystage",
-   "title": "Candy Crusher: treat effects on Rose's four new videos",
-   "next": "Waits on the card Parts flow 3 (c-partsflow3) for Rose's other three moves. The Nerds part (Nerds Toss, move key the_floor_is_lava) is now built by card c-nerdstoss1 from Tom's own videos and is no longer part of this card: when Rose's other videos are made part by part in the Build tab, this replaces their old stage pieces (flying Lambies, comet) with treat effects and sets the marks.",
+   "title": "Build Chocolate Sharesies and Ice Cream Fling",
+   "next": "Builds Rose's Chocolate Sharesies (version 3, with Ms. Cathy) and Ice Cream Fling (with \"Sharing is caring!\") as timelines of parts from the plans Tom approved on 12-01 in claude/candy-crusher-plan.md, once Tom has made their pictures and videos. Lollipop Whack stays as built; Nerds Toss is c-nerdstoss1 and c-nerdstoss2.",
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-11-30",
    "changed": "2026-12-01",
    "prompt": {
-    "what": "Replaces the stage pieces left from Rose's old Sugar Rush moves (the flying Lamby and Backup Lamby, the comet) with Candy Crusher treat effects on the videos you made, and sets each move's marks on its new video. Nerds Toss is built by card c-nerdstoss1 and is not part of this.",
+    "what": "Builds Chocolate Sharesies and Ice Cream Fling exactly as Tom approved them (parts, lines, game-drawn flights, glows, rain and full-screen Capstone), from the pictures and videos he makes, and retires the old Giddyup and Double Lamby pieces.",
     "before": [
-     "Make and use the four videos in ADMIN > BATTLE GUIDE > Family > Rose (card t-candycrusher-anims). Nothing else to do first."
+     "Make the pictures and videos each move lists in claude/candy-crusher-plan.md (Ice Cream Fling: pictures C and D first, from the WHAT TO CHANGE blocks in that file) and attach them to the first message."
     ],
-    "model": "Claude Opus 5.5 (row D: effect looks and object picture prompts, judged by taste)",
-    "effort": "medium (the treat effects are listed in claude/candycrusher-proposals.md and the stage system is built)",
-    "text": "Read CLAUDE.md and card c-candycrusher-stage in data/board.json, then claude/candycrusher-proposals.md (Set C and What the build changes, step 4) and docs/BATTLE_GUIDE.md. Your first push is the commit board: start c-candycrusher-stage. Rose's Candy Crusher moves (data/moves/move-lamb-tuck-ankle-tackle.json, move-giddyup-tata-launch.json, move-double-lamby-return-cart-blitz.json; Nerds Toss, move-the-floor-is-lava.json, is built by card c-nerdstoss1 and is not yours) now play the videos Tom made in the Battle Guide. Look at each new video's frames, set the marks (hits, jumps, bounces) on them, and replace the old moves' stage pieces (the flying Lamby and Backup Lamby, the comet) with treat effects that fit Set C: lollipop lick sparkle, a chocolate piece flying to the next family member, rainbow sprinkles pouring and trailing. Keep every effect, number and id of the rules. Purge what the old pieces leave behind. Test with node tools/b3-sim.js check, python3 tools/battle_guide_test.py and python3 tools/smoke.py, look at the frames in portrait and landscape, then ship build candystage. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "model": "Claude Sonnet 5.5 (row B: the plan is written in claude/candy-crusher-plan.md and the assembly tests catch mistakes)",
+    "effort": "high (two moves, a guest character with her own loop, a full-screen Capstone and a music cue to wire)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-candycrusher-stage in data/board.json, then claude/candy-crusher-plan.md (sections 3 and 4 are Tom's approved plans; follow them exactly), docs/MOVE_FILES.md and docs/CHANGES.md \"ownclips1\" and \"nerdstoss1\" (the worked examples of building a move from Tom's own pictures and videos). Your first push is the commit board: start c-candycrusher-stage. Build Chocolate Sharesies (move-giddyup-tata-launch.json) and Ice Cream Fling (move-double-lamby-return-cart-blitz.json) as timelines of parts from the pictures and videos Tom attached: resize each picture to rose-hero and clean the magenta for free, cut each video with tools/clip-bake/bake_clip.py, check every first and last picture before wiring, hide any join that is not the same pose behind a sparkle or dash. Everything thrown, passed or falling is drawn by the game; any other picture the plan needs (the chocolate splat with steam, the flying cone if it cannot be cut from the video) is an Art Library entry for Tom to generate. Wire the spoken lines in data/lines.js (speech synthesis until baked; Ms. Cathy has no ElevenLabs voice) and run tools/clip-audit/unused_voice.py. The ice cream truck jingle is a Music Library entry for Tom to make. Keep every rule, number and id. Purge the old Giddyup video, the comet, the ONE FOR YOU! words, the Double Lamby video and Lamby flights, the unused bite and fling prompts and rose-dtm-guilty once the new parts play. Test with python3 -I tools/movebench/assembly_test.py, python3 tools/kit_test.py rose --only=giddyup_tata_launch and --only=double_lamby_return_cart_blitz --speed2, node tools/b3-sim.js check and python3 tools/smoke.py, look at the frames in portrait and landscape, then ship build candystage. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
@@ -12236,6 +12236,10 @@
     {
      "d": "2026-12-01",
      "t": "Unblocked: Make Rose's four Candy Crusher videos, Parts flow 3: a video per part, with automatic checks is done."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Rewritten by candyplans1: Tom approved new plans for Chocolate Sharesies (Ms. Cathy brings the chocolate) and Ice Cream Fling (\"Sharing is caring!\") on 12-01, saved in claude/candy-crusher-plan.md; the old treat-effects brief is replaced."
     }
    ]
   },
@@ -15188,11 +15192,11 @@
   {
    "id": "t-partsflow3-videos",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "play",
    "title": "Make Chocolate Sharesies part by part, then play it",
-   "next": "Not blocking anything (phase 4 starts without it). Costs about $0.06 for the chocolate bar picture plus about $0.70 per video, your taps only (4 parts is about $2.86 if every first try is right). Open ADMIN > BATTLE GUIDE > Animations > Family > Rose > Chocolate Sharesies > Build. Read the four part lines, change any that is wrong, then tap Approve plan and Save draft. In step 2 Pictures, under 'Rose holding a chocolate bar', tap Make this picture ($0.06), look at it, tap Use this one and wait about 4 minutes until it says In the game. Tap chip 3 Videos. On Part 1 tap Make this video ($0.70). Wait about 3 minutes: the card shows the video and the checks as plain lines. Watch it. A line starting Look closely says what is off (size, position, background, join). If the video is right, tap Use this one (it goes into the game in about 4 minutes), then do the next part the same way, in order. If it is not right, tap Make another or Make it again, same seed. When every part says In the game, open ADMIN > Battle Lab, start a fight with Rose and use Chocolate Sharesies. Tell the next session how many tries each part took, and which checks were wrong when the video looked right (or right when it looked wrong). If anything does not work, tap Something is wrong on this card and say what you saw.",
+   "next": "Retired by candyplans1: it walked Tom through the old four-part draft of Chocolate Sharesies. Tom approved a new version with Ms. Cathy on 12-01 (claude/candy-crusher-plan.md section 3), which the Build tab's draft does not have; card c-candycrusher-stage builds it from his own pictures and videos.",
    "blocks": [],
    "fyi": true,
    "created": "2026-12-01",
@@ -15209,9 +15213,14 @@
     {
      "d": "2026-12-01",
      "t": "Move chosen: Chocolate Sharesies (move:giddyup_tata_launch). The plan named Three Nerds, but nerdstoss1 built Nerds Toss by hand from Tom's own videos while phase 3 was being built, so that move has nothing left to test."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Retired by candyplans1: the Chocolate Sharesies plan it used was replaced by Tom's approved version 3 (Ms. Cathy)."
     }
    ],
-   "prompt": ""
+   "prompt": "",
+   "done": "2026-12-01"
   },
   {
    "id": "b-board-partsflow3card",
@@ -15258,6 +15267,38 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "c-candyplans1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "tag": "candyplans1",
+   "title": "Save Tom's approved Candy Crusher move plans",
+   "next": "Saves the four Candy Crusher plans Tom approved on 12-01 to claude/candy-crusher-plan.md and points c-candycrusher-stage at them.",
+   "blocks": [],
+   "after": "nothing for Tom: c-candycrusher-stage",
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDomYpGFBzYGVd2B6t",
+    "opening": "review Rose's Candy Crusher vibe one move at a time"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (14:13): \"now you can save everything in this chat for the things that you said were pending\"."
+    }
+   ],
+   "prompt": {
+    "what": "Saves Tom's four approved Candy Crusher plans to the repo and points the build card at them.",
+    "before": [
+     "Nothing."
+    ],
+    "model": "Claude Haiku 5.5 (row A: writing down decisions already made)",
+    "effort": "low (one doc and two cards)",
+    "text": "Read CLAUDE.md, then write the Candy Crusher plans Tom approved on 12-01 into claude/candy-crusher-plan.md and point card c-candycrusher-stage at them; ship build candyplans1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [

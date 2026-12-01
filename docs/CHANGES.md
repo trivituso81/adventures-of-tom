@@ -1,3 +1,7 @@
+## candyplans1 (2026-12-01): Tom's approved plans for Rose's four Candy Crusher moves are saved
+
+Docs and board only, no game file changed. Tom reviewed Lollipop Whack, Nerds Toss, Chocolate Sharesies and Ice Cream Fling one at a time on 12-01; the plans he approved are in `claude/candy-crusher-plan.md` (parts, seconds, spoken lines, pictures and the WHAT TO CHANGE blocks for his generator). Lollipop Whack stays as built. Chocolate Sharesies is version 3: Rose asks "Miss Cathy, can I have a snack?", Ms. Cathy appears in a sparkle, tosses chocolate to the next family member and to Rose, Rose smacks the monster ("You get one too!"), Ms. Cathy waves goodbye at the end. Ice Cream Fling: an ice cream truck takeover, five scoops and the cone rain on the monsters, "Ice cream for EVERYBODY!" and "Sharing is caring!" (replacing "Don't tell Mom!"). Board: card c-candycrusher-stage now builds those two moves from the plan file; t-partsflow3-videos is retired (it walked Tom through the old Chocolate Sharesies draft).
+
 ## board-partsflow3card (2026-12-01): the Tom card of phase 3 names Chocolate Sharesies, because Nerds Toss was built by hand meanwhile
 
 Board and plan text only, no game file changed. `t-partsflow3-videos` asked for Three Nerds, but `nerdstoss1` built that move from Tom's own videos while phase 3 was written, so the card now walks Tom through Chocolate Sharesies (bar picture, then four videos).
