@@ -172,11 +172,11 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | battleux-mock2/src/app.js | // The storybook battle screen, tappable mock (cards c-b3story and c-b3story-exact; plan claude/b3story-plan.m | 2026-11-30 |
 | battleux-mock2/src/build.py | Builds battle-story.html (the storybook battle screen proposal, cards c-b3story, c-b3story-exact and c-b3story | 2026-11-30 |
 | battleux-mock2/src/callouts.css | /* ---------------------------------------------------------------- b3storyt: foot pills, the pinned boss plat | 2026-11-30 |
-| battleux-mock2/src/callouts.js | // ---------------------------------------------------------------- b3storyt: the combat callouts (Tom 11-30 1 | 2026-12-01 |
-| battleux-mock2/src/cut.py | Cuts the still pictures the storybook mock shows (card c-b3story) from the magenta start pictures in art/clips | 2026-12-01 |
+| battleux-mock2/src/callouts.js | // ---------------------------------------------------------------- b3storyt: the combat callouts (Tom 11-30 1 | 2026-11-30 |
+| battleux-mock2/src/cut.py | Cuts the still pictures the storybook mock shows (card c-b3story) from the magenta start pictures in art/clips | 2026-11-30 |
 | battleux-mock2/src/cut_fine.py | Cuts the painted pieces of Tom's 11-29 comp (claude/battleux-mock2/tom-mockup-2026-11-29.jpg) for the storyboo | 2026-11-29 |
 | battleux-mock2/src/cut_ui.py | Cuts the painted frames of the storybook mock out of Tom's own mockup picture (card c-b3story-exact, plan clau | 2026-12-01 |
-| battleux-mock2/src/shell.html | <!doctype html> | 2026-12-01 |
+| battleux-mock2/src/shell.html | <!doctype html> | 2026-11-30 |
 | battleux-mock2/src/ui.css | /* written by cut_ui.py: the painted frames cut from Tom's mockup, as nine-slices */ | 2026-12-01 |
 | battleux-mock2/src/ui2.css | /* written by cut_fine.py: the painted pieces cut from Tom's 11-29 comp, as nine-slices */ | 2026-11-30 |
 | battleux-mock2/src/view.css | body:not(.app){font-family:'Figtree',system-ui,sans-serif;background:#2b1a33;color:#fff1d6;overflow:auto;heigh | 2026-11-30 |

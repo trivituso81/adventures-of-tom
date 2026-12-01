@@ -701,3 +701,22 @@ Ribbon fixes (Tom's three notes):
 | Ribbon truncated after a screen tab switch | The frame draws again when its size changes (ResizeObserver) and once the fonts are ready. |
 
 Carry to the port (review list G4): R18 ranks tag and dots; R19 three-member spots; R20 knock-out order of callouts; R21 Casual Mode crests; R22 pick-your-four panel in the storybook look; R23 ribbon row growth with Details on.
+
+### I3. Signed off, and what the game build takes from H and I (2026-11-30 19:48)
+
+Tom, 11-30 19:48: "pass 2 good - start the game build." Sections H and I were settled after G was written. Where they differ from G they win. The review list G4 gains these lines; each port card tests the lines with its number.
+
+| No. | What must be true in the game | Card |
+|---|---|---|
+| R18 | The highlighted move is ONE gold ribbon that unrolls from its row out past the frame (I1). This replaces the note and the band-to-note of R6 and R7. With Details on the row grows so no neighbour row is covered, the list scrolls to keep the ribbon in its window, the words end at least 24 px before the right edge, and the ribbon is drawn again when the screen changes size. | 2 |
+| R19 | The ribbon's words have 6 px more right padding than the mock has (Tom 11-30 19:48), so no word reaches the inner point of the 14 px notch at mid-height. His two cases: Tom's Lounge Pass Flex in a party of three at 1440 x 900 ("Eyes On" lost its n), Deedee's Windex Spritz with Details on at 951 x 648 ("Drenched, and" touched the point). Test both. | 2 |
+| R20 | A Combo's ribbon and row name the acting member and the partner; no `{a}` or `{p}` is ever shown. | 2 |
+| R21 | The list shows only the Skills the Vibe's Rank has opened (`B3_RULES.rankUnlock`). A crest keeps its height with one or two rows. Each crest shows five dots lit to the Vibe's Rank, and a dark tag under the name reads "Rank n: Subtitle". In the game these always show (the Rank is real there); the parity check with the mock's pass 1 states leaves the dots and the tag out of its rows. | 2 |
+| R22 | Casual Mode: the tag reads "Casual Mode", the chosen Basic, then the two Secondary Vibes as crests 1 and 2. | 2 |
+| R23 | A party of three: three spots (`SLOT[3]`), three cards, the list steps right once per place. A party of two and of one use `SLOT[2]` and `SLOT[1]`. | 1 (spots), 2 (steps), 3 (cards) |
+| R24 | More than one monster: the formations of H1 (Front and Back columns, the boss between them, the boss's full plate pinned under the turn bar, a foot pill under every other monster, BACK tags). This replaces R15 and the small plates with the nudge. | 3 |
+| R25 | Callouts are the four looks of H2 in one top layer with the timing of H3: number, stamp, status pills (at most two, then +N MORE), stage banners; the charging pennant; the Marked seal on the card; Pep changes on the card's coins, Combo gain on the Combo bar, Composure on the boss's pips. No Pet Peeve popup. The quiet Round banner shows at the start of a round. | 4 |
+| R26 | A knock-out plays in this order: the number, "Knocked out!" (slate), the card greys; Pick-Me-Up heads the list under Anyone; on use the banner, the Pep paid on the card, the green number, "Back up!" (gold). The figure on the field stays what the game draws today (battle animations are out of scope; the mock's grey lying still is not ported). | 4 |
+| R27 | The last fight's pick-your-four page (`engine/b3-repick.js`) gets the panel of I2: eight tiles (face, name, IN NOW, BENCH or FRESH, HP, Pep), a tick on the chosen, Continue or "Pick n more", then the tag-in banner with the list folded. Rules untouched (`b3Repick`). The bench faces are loaded before the panel opens, so no tile circle is blank on first paint (Tom 11-30 19:48). | 4 |
+
+Not ported: the Test pill, the big page and its buttons (mock only). Card c-b3story-five is retired: H1 is the five-monster pass, and card 3 builds it.
