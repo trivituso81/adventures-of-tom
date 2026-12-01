@@ -12442,6 +12442,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukDCGsRu6j2BvmWpvTs",
+   "title": "Build the clearer animation screen (Duo sideways)",
+   "first": "2026-11-30T16:14:20-08:00",
+   "last": "2026-11-30T16:23:17-08:00",
+   "tags": [
+    "watchfit1"
+   ],
+   "cards": [
+    "c-animux1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGzwb35z5AxJBsn8Y4",
    "title": "Three proposals: TNB's Scream King becomes a pizza Vibe",
    "first": "2026-11-30T16:18:32-08:00",
@@ -12463,16 +12475,6 @@
    ],
    "cards": [
     "c-deskedit"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDCGsRu6j2BvmWpvTs",
-   "title": "Build the clearer animation screen (Duo sideways)",
-   "first": "2026-11-30T16:14:20-08:00",
-   "last": "2026-11-30T16:14:20-08:00",
-   "tags": [],
-   "cards": [
-    "c-animux1"
    ]
   },
   {
@@ -20137,8 +20139,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "4fe18faf1d5bd52df1d4a6f32cdad9c6a6be5ed0",
- "synced_at": "2026-12-01T00:20:56+00:00",
+ "synced": "81a8eb790c4db24d9727b85d395582e00ef4804a",
+ "synced_at": "2026-12-01T00:23:53+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
