@@ -15,7 +15,7 @@
   "the_old": "The game plays: ",
   "reset_hint": "Put back the version the game plays",
   "none_hint": "The game plays this animation as it is saved.",
-  "model": "The preview plays your latest changes at once, a cut included. Save draft keeps them. Finished puts them in the game. To watch a take that is not in the game yet, tap it under Video; Use this one puts it in the game."
+  "model": "The preview plays your latest changes at once, a cut included. Save draft keeps them. Finished puts them in the game. To watch a take that is not in the game yet, tap it under Videos; Use this one puts it in the game."
  },
  "kind": {
   "move": "Move",
@@ -62,7 +62,9 @@
   "build": "Build this animation"
  },
  "nav": {
-  "video": "New video settings",
+  "sub_plan": "Plan",
+  "sub_videos": "Videos",
+  "sub_pictures": "Pictures and settings",
   "timing": "Timing",
   "stage": "Stage",
   "effects": "Effects",
@@ -74,8 +76,6 @@
   "note": "Note",
   "details": "Details",
   "edit": "Edit clip",
-  "takes": "Takes",
-  "tab_video": "Video",
   "tab_cut": "Cut",
   "tab_layers": "Effects & sound",
   "tab_more": "More",
@@ -2005,7 +2005,7 @@
   }
  },
  "edit": {
-  "none": "This animation has no video in the game yet. Make one under Video and tap Use this one, then cut it here.",
+  "none": "This animation has no video in the game yet. Make one under Videos and tap Use this one, then cut it here.",
   "play": "Play",
   "pause": "Pause",
   "split": "Split here",
@@ -2204,6 +2204,14 @@
   "v_set_reset": "Back to the move, the character and the defaults",
   "v_nomore": "This is the last part. Nothing joins after it.",
   "set_from_part": "Set for this part",
+  "one_h": "One video, so a plan of one part",
+  "one_hint": "This animation is one video, so its plan is one part. Nothing here needs approving. Pictures and settings sets what the video starts from; Videos makes it and keeps every take. A plan with more parts is written only when you ask for one.",
+  "one_part": "Part 1",
+  "one_starts": "Starts and ends on the standard picture of {who}",
+  "one_go_pics": "Pictures and settings",
+  "one_go_vids": "Videos",
+  "one_na": "Not needed",
+  "one_lock4": "Assemble: not needed, there is only one part.",
   "step4_tip": "Assemble: go to the strip of the whole move",
   "lock4": "Assemble: the whole move plays from its parts, with a speed for each part and a mark on every join. It opens when the plan is approved.",
   "a_wait": "Approve the plan first (step 1). Then the whole move plays here from its parts.",

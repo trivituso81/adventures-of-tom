@@ -66,7 +66,7 @@ with sync_playwright() as p:
     CL = pg.evaluate("WB.draft&&WB.draft.body&&WB.draft.body.clip") or pg.evaluate("msLive(WB.id).body.clip")
     n0 = pg.evaluate(FRN, CL)
     check('T0 the game plays a body video for this move (%s) in the frame' % CL, bool(CL) and n0 and n0 != N, (CL, n0))
-    pg.click('#wbnav [data-wbgo=video]'); pg.wait_for_selector('#gtake .tkrow, #detail .tkrow, .tkrow', timeout=60000)
+    pg.click('#wbnav [data-wbgo=build]'); pg.click('#wbsubtabs [data-wbgo=takes]'); pg.wait_for_selector('#gtake .tkrow, #detail .tkrow, .tkrow', timeout=60000)
     rows = pg.eval_on_selector_all('.tkrow', 'a=>a.map(b=>b.dataset.tk+"|"+b.disabled)')
     check('T0 the take list shows the two takes of the stand-in', len(rows) >= 2, rows)
     S['puts'].clear(); S['other'].clear(); S['disp'].clear()
@@ -105,7 +105,7 @@ with sync_playwright() as p:
           const bad=[...document.querySelectorAll('#edroot button,#edroot select,#edroot input')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+1||r.left<-1)}).map(e=>e.textContent||e.dataset.ed);
           return {over:d.scrollWidth-innerWidth,tabIn:tab.left>=-1&&tab.right<=innerWidth+1,bad}}""")
         check('T4 %dx%d: no sideways scroll, the Cut tab and every control are inside the screen' % (w, h), info['over'] <= 1 and info['tabIn'] and not info['bad'], info)
-        pg.click('#wbnav [data-wbgo=video]'); pg.wait_for_selector('.tkrow'); pg.click('.tkrow[data-tk="3"]')
+        pg.click('#wbnav [data-wbgo=build]'); pg.click('#wbsubtabs [data-wbgo=takes]'); pg.wait_for_selector('.tkrow'); pg.click('.tkrow[data-tk="3"]')
         try: pg.wait_for_function("()=>{const t=document.getElementById('tkpv');return t&&!t.hidden}", timeout=30000); ok = True
         except Exception: ok = False
         info = pg.evaluate("""()=>{const t=document.getElementById('tkpv').getBoundingClientRect();return {over:document.documentElement.scrollWidth-innerWidth,inside:t.left>=-1&&t.right<=innerWidth+1&&t.width>40}}""") if ok else {}

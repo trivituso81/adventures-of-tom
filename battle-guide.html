@@ -2461,7 +2461,15 @@ function bldMergePlan(sec,pl){   // partsflow1: put the plan on the file's assem
 // Rewrite sends his note to the guide-plan Action (under a cent); the answer is kept on branch guidegen and shown here with Use this plan or Keep mine.
 // Steps 2 to 4 are locked chips that say what they will do. A plan edit clears the approval. Nothing here costs money.
 const BLD_PARTF=['id','action','at','plays','first','last','budget','reuse','reverse','edited','make','settings'];
-const bldHas=a=>!!(a&&a.id&&String(a.id).indexOf('move:')===0&&PLANS&&PLANS.plans&&PLANS.plans[a.id]);
+// partsflow5: every animation that can have a video has the Build tab. A move with a written plan shows it; any other one-video animation (a standard pose, a monster's attack, a move not planned yet)
+// shows a plan of ONE part made here from what the guide already knows (nothing is saved, nothing to approve; its file becomes an assembly only when a plan is approved for it).
+const bldHas=a=>!!(a&&a.id&&a.kind!=='ruckus');
+const bldOne=a=>!(a&&a.id&&PLANS&&PLANS.plans&&PLANS.plans[a.id]);
+function bldEntry(a){
+  const E=a&&PLANS&&PLANS.plans&&PLANS.plans[a.id];if(E)return E;if(!a||a.kind==='ruckus')return null;
+  const act=String((a.brief&&a.brief.desc)||a.name||'').replace(/\s+/g,' ').trim();
+  return {one:true,source:'one',at:'',plan:{engine:[],note:'',pictures:[{id:'hero',who:a.owner||''}],parts:[{id:'body',action:act,at:'home',plays:1,budget:0,first:'hero',last:'hero'}]}};
+}
 const bldLen=parts=>Math.round(((parts||[]).reduce((t,q)=>t+(+q.budget||0)*(+q.plays||1),0)+((parts||[]).some(q=>q.at==='target')?.4:0))*100)/100;
 function bldPick(A){
   if(!A||!A.parts||!A.parts.length)return null;
@@ -2470,7 +2478,7 @@ function bldPick(A){
 function bldChanged(){return JSON.stringify(bldPick(WB.draft&&WB.draft.assembly))!==JSON.stringify(bldPick(WB.base&&WB.base.assembly));}
 // The plan on screen: the draft's own (once Tom has touched it, or a move built by hand) else the written proposal.
 function bldWork(){
-  const a=WB.a,A=WB.draft&&WB.draft.assembly,E=a&&PLANS&&PLANS.plans&&PLANS.plans[a.id];if(!E)return null;
+  const a=WB.a,A=WB.draft&&WB.draft.assembly,E=bldEntry(a);if(!E)return null;
   if(A&&A.parts&&A.parts.length&&(A.plan||!E.plan||E.source==='file')){
     const pk=bldPick(A),built=!A.plan&&A.parts.every(q=>q.clip),ep={};((E.plan&&E.plan.parts)||[]).forEach(q=>ep[q.id]=q);
     pk.parts.forEach(q=>{const e=ep[q.id]||{};['action','first','last'].forEach(k=>{if(q[k]===undefined&&e[k]!==undefined)q[k]=e[k];});});   // a move built by hand: the words come from its plan entry
@@ -2508,13 +2516,25 @@ function bldPartHtml(q,i,w){
     +'<span class="hint">'+esc(W('build.secs',{s:Math.round((+q.budget||0)*(+q.plays||1)*10)/10}))+'</span></div>'
     +'<p class="hint bldpic">'+esc(W('build.starts',{pic:picName(q.first||'hero'),last:picName(q.last||q.first||'hero')}))+'</p></li>';
 }
-const bldRedo=a=>bldHas(a)?'<p class="bldredo"><button type="button" data-bld="redo" id="bldredo">'+esc(W('build.redo'))+'</button></p>':'';
+const bldRedo=a=>bldHas(a)&&!bldOne(a)?'<p class="bldredo"><button type="button" data-bld="redo" id="bldredo">'+esc(W('build.redo'))+'</button></p>':'';
 function bldSection(a){
   return '<section class="wbs" id="s-build"><h3 class="wbh"><span>'+esc(W('sections.build'))+'</span><span class="wbcount" id="bldstat"></span></h3><div id="bldbody"></div></section>';
+}
+function bldOneHtml(a,w){   // partsflow5: the plan of one part (nothing to approve; steps 2 and 3 are the two sub-tabs beside it)
+  const q=w.parts[0]||{},who=ownerName(a.owner);
+  return '<ol class="bldchips"><li class="chip on" aria-current="step">1 '+esc(W('build.step1'))+'</li>'
+   +'<li class="chip on" data-wbgo="video" title="'+esc(W('build.step2_tip'))+'">2 '+esc(W('build.step2'))+'</li>'
+   +'<li class="chip on" data-wbgo="takes" title="'+esc(W('build.step3_tip'))+'">3 '+esc(W('build.step3'))+'</li>'
+   +'<li class="chip lock" id="bldchip4" title="'+esc(W('build.one_lock4'))+'">4 '+esc(W('build.step4'))+'<span class="lk">'+esc(W('build.one_na'))+'</span></li></ol>'
+   +'<div class="bldstatus ok" id="bldst"><b>'+esc(W('build.one_h'))+'</b></div><p class="hint">'+esc(W('build.one_hint'))+'</p>'
+   +'<ol class="bldparts"><li class="bldpart" data-part="'+esc(q.id)+'"><div class="bldph"><b>'+esc(W('build.one_part'))+'</b>'+(a.video?'<span class="chip">'+esc(W('build.made'))+'</span>':'')+'</div><p class="bldact">'+esc(q.action||a.name)+'</p>'
+   +'<p class="hint bldpic">'+esc(W('build.one_starts',{who:who}))+'</p></li></ol>'
+   +'<p class="bldrow"><button type="button" data-wbgo="takes" id="bldonevid">'+esc(W('build.one_go_vids'))+'</button><button type="button" data-wbgo="video" id="bldonepic">'+esc(W('build.one_go_pics'))+'</button></p>';
 }
 function bldPaint(){
   const host=$('bldbody'),a=WB.a;if(!host||!a)return;
   const w=bldWork();if(!w){host.innerHTML='<p class="hint">'+esc(W('build.none'))+'</p>';return;}
+  if(bldOne(a)){host.innerHTML=bldOneHtml(a,w);const c0=$('bldstat');if(c0)c0.textContent='';return;}
   const st=bldStatus(w),lim=WB_LIMIT[bldSlot()]||0,len=bldLen(w.parts),over=lim&&len>lim,slot=bldSlot();
   const SN={basic:'Basic',s1:'first skill',s2:'second skill',cap:'Capstone'};
   const okPlan=!!(w.plan&&w.plan.approved||w.built);
@@ -3290,9 +3310,9 @@ function wbSpecCounts(a){
 // deskedit2 (Tom 2026-11-30: "tons of empty useless tabs and then everything shoved into 1 or 2 tabs"): five tabs, by what he is doing.
 // Video (the takes, or the settings of a new video), Cut, Timing, On top (words and objects, effects, sound and the rarer ones, one under the other) and More (saved versions, the note, details).
 // A tab in WB_HOST shows all its sections at once inside one host section; the others show one section, with a small switch when the tab has two.
-const WB_GROUP={build:['build'],video:['takes','video'],cut:['edit'],timing:['timing'],layers:['stage','effects','sound','lasting','answer','setpiece'],more:['versions','note','mani']};
+const WB_GROUP={build:['build','takes','video'],cut:['edit'],timing:['timing'],layers:['stage','effects','sound','lasting','answer','setpiece'],more:['versions','note','mani']};
 const WB_HOST={layers:'layers',more:'more'};
-const WB_SUBWORD={build:'nav.tab_build',takes:'nav.takes',video:'nav.video',stage:'nav.stage',setpiece:'nav.setpiece',effects:'nav.effects',lasting:'nav.lasting',answer:'nav.answer',note:'nav.note',mani:'nav.details'};
+const WB_SUBWORD={build:'nav.sub_plan',takes:'nav.sub_videos',video:'nav.sub_pictures',stage:'nav.stage',setpiece:'nav.setpiece',effects:'nav.effects',lasting:'nav.lasting',answer:'nav.answer',note:'nav.note',mani:'nav.details'};
 const WB_ICON={
   build:'<path d="M5 4h14v4H5zM5 10h9v4H5zM5 16h14v4H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
   cut:'<path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
@@ -3313,7 +3333,6 @@ function wbHtml(a,videoHtml){
   const nav=[];   // [tab, word, count, id of the count badge]
   const TK=RK?'':genTakes(a);
   if(bldHas(a))nav.push(['build','nav.tab_build',0,'']);   // partsflow1: the first tab of a move
-  if(!RK)nav.push(['video','nav.tab_video',0,'']);
   if(!RK)nav.push(['cut','nav.tab_cut',0,'']);
   nav.push(['timing','nav.timing',0,'']);
   if(C)nav.push(['layers','nav.tab_layers',(C.stage||0)+(C.effects||0)+(C.sound||0),'wbnavlayers']);   // one count: steps, effects and sounds (wbLayerCount)
@@ -3350,7 +3369,7 @@ function wbLayerCount(){const b=$('wbnavlayers');if(!b)return;const n=['wbnavsta
 function wbShowFor(el){const s=el&&el.closest&&el.closest('section.wbs:not(.wbhost)'),S=$('sheet');if(s&&S&&!s.getClientRects().length)wbShow(s.id.slice(2));const pvv=el&&el.closest&&el.closest('#wbprev');if(pvv&&pvv.classList.contains('small')&&!el.getClientRects().length)wbBig();const g=el&&el.closest&&el.closest('#gpn');if(g&&!g.classList.contains('open'))gpnToggle();}
 function gpnToggle(){const g=$('gpn'),b=$('gpnbtn');if(!g)return;const o=!g.classList.contains('open');g.classList.toggle('open',o);if(b)b.setAttribute('aria-expanded',o?'true':'false');}
 function wbGo(id){   // animux1, deskedit1: one section at a time at every size. Landscape: the panel starts at its top. Upright: the page scrolls to the tabs, under the small player.
-  const sec=WB_GROUP[id]?(WB.sec&&WB_GROUP[id].indexOf(WB.sec)>=0?WB.sec:WB_GROUP[id][0]):id;
+  const sec=WB_GROUP[id]&&WB_GROUP[id].indexOf(id)<0?(WB.sec&&WB_GROUP[id].indexOf(WB.sec)>=0?WB.sec:WB_GROUP[id][0]):id;   // partsflow5: a small tab named for its own section (Plan) opens that section
   if(!wbShow(sec))return;const p=$('s-'+sec);if(p)p.scrollTop=0;
   const bd=$('wbbody'),nv=$('wbnav');if(bd&&nv&&getComputedStyle(bd).display!=='grid'){
     WB.pin=true;WB.small=true;$('wbprev').classList.add('small');   // a tap on a tab always brings the small player, so the section is never under the big one

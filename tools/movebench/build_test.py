@@ -1,5 +1,5 @@
 """partsflow1: the Build tab of the Move Workbench (battle-guide.html, claude/parts-flow-plan.md section 8). Run: python3 -I tools/movebench/build_test.py
-B1 the tab is first in the rail of a move that has a plan and absent from one that has none; four step chips, step 1 on, steps 2 to 4 locked with words saying what they will do;
+B1 the tab is first in the rail of every animation that can have a video (a move with no written plan shows a plan of one part, B28); four step chips, step 1 on, steps 2 to 4 locked with words saying what they will do;
 B2 Just One Lick shows as approved with no edits; a first draft shows Not approved yet; the length bar names the limit (Basic 4, first skill 5) and turns yellow over it;
 B3 Approve plan writes assembly.plan.approved (by tom) into the draft and the status says so; an edit to a line clears it and marks the part; Undo brings it back;
 B4 a move with no video opens on Build; the Redo this animation button on the Video tab opens Build;
@@ -29,7 +29,10 @@ B23 Play backward sets parts[].reverse and clears it again; Move earlier and Mov
 B24 the join dots read the checks of step 3: stand and hidden green, jump yellow with its distance, none grey;
 B25 a part slowed until its pictures would look choppy offers Smoother (free): it sets parts[].smooth, says what happens at Finished and can be switched off; a part that is not slowed does not;
 B26 the draft with speed, smooth and a new order passes the move file schema; a speed outside 0.25 to 4 or a smooth that is not true or false is refused; the plan stays approved through all of it;
-B27 nothing scrolls sideways and no page error in step 4 at phone, Duo and desktop sizes."""
+B27 nothing scrolls sideways and no page error in step 4 at phone, Duo and desktop sizes.
+partsflow5 (one flow):
+B28 a move with no written plan, a standard pose and a monster's attack each show a plan of one part: no Approve, no Rewrite, step 4 says Not needed; B29 the Video tab is folded into the Build tab as its small tabs Plan, Videos, Pictures and settings;
+B30 every animation of data/guide-anims.json (all kinds but the Family Ruckus) has a plan of one part or a written plan, and opens on a working Build tab; B31 the words of the old tab (New video settings, the Video rail tab) are gone from the page and the words file."""
 import os, sys, re, json, base64, threading, http.server, socketserver, functools
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -103,10 +106,21 @@ with sync_playwright() as p:
         fput('guideq', 'queue.json', {'v': 1, 'items': {}})   # a clean line for every size (the page reads it at load)
         # B1
         open_move(pg, LP)
-        check('B1 %s: a move with no plan has no Build tab' % name, pg.evaluate("!document.querySelector('#wbnav [data-wbgo=build]')&&!document.getElementById('s-build')"))
+        # partsflow5: a move with no written plan still has the Build tab, as a plan of ONE part (nothing to approve), and there is no Video tab any more
+        tab(pg)
+        check('B28 %s: a move with no plan shows a plan of one part, with no Approve and no Rewrite' % name, pg.locator('#bldbody .bldpart').count() == 1 and 'One video, so a plan of one part' in txt(pg, '#bldst') and pg.locator('#bldapprove, #bldrewrite').count() == 0, txt(pg, '#bldbody')[:300])
+        check('B28 %s: step 4 says Not needed and steps 2 and 3 open the two small tabs' % name, 'Not needed' in txt(pg, '#bldchip4') and pg.locator('#bldbody [data-wbgo=video]').count() >= 1 and pg.locator('#bldbody [data-wbgo=takes]').count() >= 1)
+        subs = pg.evaluate("[...document.querySelectorAll('#wbsubtabs [data-wbgo]')].map(b=>b.innerText.trim())")
+        check('B29 %s: the Build tab has the small tabs Plan, Videos, Pictures and settings (the old Video tab is folded in)' % name, subs == ['Plan', 'Videos', 'Pictures and settings'], subs)
+        pg.click('#bldbody #bldonepic'); pg.wait_for_timeout(200)
+        check('B29 %s: Pictures and settings shows the new-video settings and Videos shows the takes' % name, pg.is_visible('#s-video') and not pg.is_visible('#s-build'))
+        pg.click('#wbsubtabs [data-wbgo=takes]'); pg.wait_for_timeout(200)
+        check('B29 %s: Videos shows the takes with Make another' % name, pg.is_visible('#s-takes') and 'Make another' in txt(pg, '#s-takes'), txt(pg, '#s-takes')[:200])
+        pg.click('#wbsubtabs [data-wbgo=build]'); pg.wait_for_timeout(200)
+        check('B29 %s: the small tab Plan opens the plan again' % name, pg.is_visible('#s-build') and not pg.is_visible('#s-takes'))
         open_move(pg, LAVA)
         tabs = pg.evaluate("[...document.querySelectorAll('#wbnav [data-wbgo]')].map(b=>b.dataset.wbgo)")
-        check('B1 %s: Build is the first tab' % name, tabs[0] == 'build' and len(tabs) == 6, tabs)
+        check('B1 %s: Build is the first tab' % name, tabs == ['build', 'cut', 'timing', 'layers', 'more'], tabs)
         tab(pg)
         chips = pg.evaluate("[...document.querySelectorAll('.bldchips .chip')].map(c=>[c.innerText.replace(/\\s+/g,' '),c.classList.contains('on'),c.classList.contains('lock'),c.title])")
         check('B1 %s: four step chips, step 1 on' % name, len(chips) == 4 and chips[0][1] and chips[0][0].startswith('1 Plan') and not any(c[1] for c in chips[1:]), chips)
@@ -379,7 +393,7 @@ with sync_playwright() as p:
         pg.evaluate("ANIM_BY['move:the_floor_is_lava'].video=''; openPlayer('move:the_floor_is_lava')"); pg.wait_for_timeout(1500)
         check('B4 %s: a move with no video opens on Build' % name, pg.evaluate("document.querySelector('#wbnav [data-wbgo=build]').getAttribute('aria-pressed')") == 'true')
         open_move(pg, LAVA)
-        pg.click('#wbnav [data-wbgo=video]'); pg.wait_for_selector('#bldredo', timeout=5000)
+        pg.click('#wbnav [data-wbgo=build]'); pg.click('#wbsubtabs [data-wbgo=takes]'); pg.wait_for_selector('#bldredo', timeout=5000)
         pg.click('#bldredo'); pg.wait_for_timeout(300)
         check('B4 %s: Redo this animation opens Build' % name, pg.evaluate("document.querySelector('#wbnav [data-wbgo=build]').getAttribute('aria-pressed')") == 'true' and pg.locator('#bldbody .bldparts').is_visible())
         check('B7 %s: no page error' % name, not errs, errs)
@@ -409,6 +423,14 @@ with sync_playwright() as p:
             fput('guidegen', 'plan/%s.json' % slug, {'id': LAVA, 'at': at2, 'note': 'x', 'ok': False, 'plan': None, 'why': ['part 2 has two actions'], 'spent': 0.01})
             pg.wait_for_selector('#bldbad', timeout=20000)
             check('B5 a broken answer shows why and changes nothing', 'part 2 has two actions' in txt(pg, '#bldbad') and pg.locator('.bldpart').count() == 3 and pg.locator('#blduse').count() == 0)
+        if name == 'desktop':
+            bad = pg.evaluate("(()=>{const out=[];for(const id of Object.keys(ANIM_BY)){const a=ANIM_BY[id];if(a.kind==='ruckus')continue;if(!bldHas(a)){out.push(id+' has no Build tab');continue;}const E=bldEntry(a);if(!E||!E.plan||!E.plan.parts||E.plan.parts.length<1||!E.plan.parts[0].action)out.push(id+' has no plan of one part');}return out;})()")
+            check('B30 every animation but the Family Ruckus has a Build tab with a plan', not bad and pg.evaluate("Object.keys(ANIM_BY).length") > 600, bad[:5])
+            for mid in ('body:tom:guard', 'act:mudling:mud_flick', 'move:lounge_pass_flex'):
+                open_move(pg, mid); tab(pg)
+                check('B30 %s opens on a working Build tab' % mid, pg.locator('#bldbody .bldpart').count() >= 1 and pg.locator('#wbnav [data-wbgo=build]').get_attribute('aria-pressed') == 'true', mid)
+            src = open(os.path.join(ROOT, 'battle-guide.html'), encoding='utf-8').read() + open(os.path.join(ROOT, 'data', 'movebench-words.json'), encoding='utf-8').read()
+            check('B31 the old tab\'s words are gone (New video settings, tab_video, nav.video)', not any(x in src for x in ('New video settings', 'tab_video', "'nav.video'", "'nav.takes'")), [x for x in ('New video settings', 'tab_video', "'nav.video'", "'nav.takes'") if x in src])
         check('B7 %s: nothing scrolls sideways' % name, pg.evaluate("(()=>{const s=document.getElementById('sheet');return !s||s.scrollWidth<=s.clientWidth+1})()"))
         check('B7 %s: no page error at the end' % name, not errs, errs)
         cx.close()

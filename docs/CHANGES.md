@@ -1,3 +1,12 @@
+## partsflow5 (2026-12-01): one Build tab for every animation, and the Video tab folded into it
+
+Card c-partsflow5, phase 5 (the last) of `claude/parts-flow-plan.md`. Build is now the first tab of every animation in the Battle Guide except the Family Ruckus. An animation with no written plan (a standard pose, a monster's attack, a move nobody has planned) shows a plan of one part: its own line, the standard picture it starts and ends on, nothing to approve, step 4 marked Not needed. The old Video rail tab is gone: Build has three small tabs, Plan, Videos (the takes, Make another, Upload my own video) and Pictures and settings (the old New video settings). The rail is five tabs: Build, Cut, Timing, Effects & sound, More.
+
+- **Nothing is written to a file** for a one-part animation: it is a view made on the page (`bldEntry`, `bldOneHtml`). A file becomes an assembly only when a plan with more parts is approved for it.
+- **Docs:** `docs/BATTLE_GUIDE.md` has one section, "The Build tab: one flow", in place of four partsflow sections; `docs/MOVE_FILES.md` rule 4 says the editor is the Build tab; the lines that named the Video tab say Videos or Pictures and settings.
+- **Board:** no bulk card for a family move was open (the one open `wan` card is Tom's idle, a standard pose); `t-cutdraftplay` now names Build > Videos; new FYI card `t-partsflow5-fyi`.
+- **Removed names:** `nav.video` ("New video settings"), `nav.takes`, `nav.tab_video`; `build_test.py` B31 fails if they return.
+- **Tests:** `build_test.py` B1 (changed), B28 to B31 (new); `page_test.py`, `final_test.py`, `edit_test.py` changed for the five-tab rail. No paid run was started. The full game test was skipped under the Battle Guide rule: no file the game loads through `index.html` changed.
 ## board-lambymake (2026-12-01): the make sheet for Rose's four Lamby Lover moves; nothing in the game changed
 
 Tom (15:16): "im ready to start manually producing animations for Rose's Lamby Lover vibe. can you give me the full details for each so i can explain to the image generator". `claude/lamby-lover-make-sheet.md` holds the order, the fal settings of his own run, the hand rule (Lamby in the near hand, Backup Lamby in the far hand), five pictures, five clip prompts and the parts of each move. Card c-cozyrosie2 notes his go and waits for his files; card t-lamby-make (fyi) is his to-do. Nothing was generated and no game file changed.

@@ -173,7 +173,7 @@ Changing a part's speed in step 4 changes how long each picture is held, so it r
 | Automatic re-rolls of family move videos (`_bulk.auto` in `wangen-jobs.json`, wanauto1) | Off for family moves (corrected in phase 1 to what was built): `is_family_move` and `family_jobs` in `tools/art-library/wanbulk.py` single out a job that makes a video or picture of a family member's move; the Action makes it once (`rounds` 1), a miss adds ONE Tom fyi card `t-wanpause-<job>-r<rev>` (no Claude card, nothing starts, nothing is spent). Standard poses and monsters keep wanauto1. | 1 |
 | The ladder numbers 2 to 3, 3 to 4, 4 to 5, 6 to 8 s (claude/move-staging-plan.md section 3, the Guide's words, test limits such as `assembly_test.py`) | Replaced by section 5's limits everywhere they are written. | 1 |
 | Rule 4 of movefile1 ("No studio page and no editor yet") | Replaced: the editor is the Build tab of the Move Workbench. Still no separate studio page. | 1 |
-| Video tab > New video settings (prompt, start picture, Holds, Wears, Room for a reaching arm) for a move | Folded into Plan, Pictures and Videos. The Takes view becomes the takes of the selected part. | 5 |
+| Video tab > New video settings (prompt, start picture, Holds, Wears, Room for a reaching arm) for a move | Done in phase 5: the Video rail tab is gone. Its two views are the small tabs Videos (the takes, Make another, Upload my own) and Pictures and settings (the new-video settings) of the Build tab, for every animation; a move with parts makes its parts' videos in step 3. | 5 |
 | The move-level start picture (movebench13) | Becomes `assembly.pictures`. | 2 |
 | The per-move play speed (bake `speed` on a job, 1.5x and 2x) | Becomes `parts[].speed`. | 4 |
 | Board bulk cards for a move's clips (Generate all N on a `wan` card) for family moves | Not used for moves once phase 3 ships; the Build tab is where a move is made. | 5 |
@@ -229,6 +229,8 @@ Each phase is one conversation, ships one build, and ends with at most one card 
 | Tests | `battle_guide_test.py`, `page_test.py`, `edit_test.py`, `final_test.py`, `build_test.py`, `dashboard_test.py`. |
 | Tom judges | Nothing new to judge; the card is an FYI of what was removed. |
 
+Corrected in phase 5 to what was built: "Every one-video animation shown as a plan of one part" is a view made on the page (`bldEntry`), not a file change: nothing is written to a file until a plan with more parts is approved for it. The Video rail tab became two small tabs of Build instead of being spread over the three steps, because a one-part animation has no plan to approve and its takes and settings are the same screens.
+
 ## 9. What each phase session must check before trusting this plan
 
 This plan was written from the docs and the change log, not from running the pages. A phase session confirms each of these before building on it, and corrects the plan in the same push if one is wrong:
@@ -238,6 +240,12 @@ This plan was written from the docs and the change log, not from running the pag
 3. That the repo's fal key can call `alibaba/wan-3.0-prime/image-to-video` and `google/nano-banana-2.1/edit` with section 5a's settings, by a dry request that costs nothing (phases 2 and 3). The limits themselves are in section 5a.
 4. What else reads `art-factory/refs/` and `scripts/` before the purge (phase 1).
 5. The open cards of the old way: `t-movefile1-make`, `t-candycrusher-anims`, the `c-wanstop-rose-dtm-*` cards, `c-candycrusher-stage` (phase 1 decides for each: carried into the new flow or retired, and says so).
+
+### What phase 5 found (section 9, answered)
+
+1. **The open cards of the old way.** The only open card with a `wan` block is `t-idlereplay` (Tom's own idle, a standard pose, not a move), so no bulk card for a family move was open. Nothing creates one for a move: `is_family_move` (phase 1) already stops the Action's re-roll and the Build tab makes a move's videos one per tap. `t-cutdraftplay` named the Video tab and was reworded to the Build tab's Videos.
+2. **How many animations have a plan.** Three (`data/guide-plans.json`), out of 686 in `data/guide-anims.json` (459 monster attacks, 120 moves, 90 body states, 10 wind-ups, 7 answers); the rest get a plan of one part from `bldEntry`.
+3. **The Video tab's sections are shared by every animation**, so folding them was a change of the rail and of `WB_GROUP`, not of the sections (`#s-takes`, `#s-video` keep their ids and their painters).
 
 ### What phase 4 found (section 9, answered)
 
@@ -302,6 +310,15 @@ Built: step 3 Videos of the Build tab, the part video row and its worker, the fr
 - **Tests.** New: `tools/guidegen/partcheck_test.py`, `tools/guidegen/join_test.py`; added cases: `worker_test.py` T14, `take_test.py` T8, `store_test.py` S15, `tools/movebench/build_test.py` B14 to B20.
 
 (Each phase adds its own, dated, here.)
+
+### Phase 5, c-partsflow5 (2026-12-01, build `partsflow5`)
+
+Built: the Build tab is the first tab of every animation but the Family Ruckus. An animation with no written plan shows a plan of one part (nothing to approve; chips 2 and 3 open the two small tabs, chip 4 says Not needed). The Video rail tab is gone: Build has the small tabs Plan, Videos and Pictures and settings. `docs/BATTLE_GUIDE.md` and `docs/MOVE_FILES.md` describe one flow (the four partsflow sections became one). No paid run was started. What Tom sees: card `t-partsflow5-fyi`.
+
+- **Where the code is.** `bldHas`, `bldOne`, `bldEntry`, `bldOneHtml`, `bldPaint` (the one-part branch), `WB_GROUP.build`, `wbGo` (a small tab named for its own section opens that section) in `battle-guide.html`; words `nav.sub_*` and `build.one_*` in `data/movebench-words.json`, with `nav.video`, `nav.takes` and `nav.tab_video` removed.
+- **Decisions made, one line each.** (1) A one-part plan is a page view, never written to a file, so no file of a monster, pose or move changes. (2) No Approve for it, because there is nothing to choose between. (3) The two sections of the old tab stay as they were (same ids and code) and become the small tabs, so Upload my own, Use this one and Redo keep working for every animation. (4) A move with parts keeps the whole-move takes under Videos as history; its parts' videos are made in step 3.
+- **Not done on purpose.** No part-level takes inside a one-part plan (its takes are the animation's own), and no change to Timing, Effects and sound, Stage and objects, Finished, Final, saved versions, notes to Claude, Upload my own, monsters' videos or standard poses.
+- **Tests.** `build_test.py` B1 (changed), B28 to B31 (new); `page_test.py`, `final_test.py`, `edit_test.py` changed for the five-tab rail (`page_test.py` still fails the 7 checks it failed on main before, and stops at `wbTrimOf`).
 
 ### Phase 4, c-partsflow4 (2026-12-01, build `partsflow4`)
 

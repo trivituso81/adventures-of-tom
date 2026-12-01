@@ -1,5 +1,5 @@
 """deskedit2: the five tabs of the animation studio and Tom's own Final mark (battle-guide.html). Run: python3 -I tools/movebench/final_test.py
-F1 the rail has five tabs (Video, Cut, Timing, Effects & sound, More); Effects & sound shows Stage, Effects and Sound one under the other; More shows Saved versions and the note;
+F1 the rail has five tabs (Build, Cut, Timing, Effects & sound, More); Effects & sound shows Stage, Effects and Sound one under the other; More shows Saved versions and the note;
 F2 the first change he makes starts the preview by itself;
 F3 Mark final turns into Final, the list row shows the FINAL label at once and after a reload (no token: kept in this browser, with words that say so)."""
 import os, sys, threading, http.server, socketserver, functools
@@ -24,7 +24,7 @@ with sync_playwright() as p:
         pg.goto('http://127.0.0.1:%d/battle-guide.html#anims/move:lounge_pass_flex' % PORT)
         pg.wait_for_selector('#wbnav', state='visible', timeout=90000); pg.wait_for_timeout(1200)
         tabs = pg.evaluate("[...document.querySelectorAll('#wbnav [data-wbgo]')].map(b=>b.dataset.wbgo)")
-        check('F1 %dx%d: five tabs' % (w, h), tabs == ['video', 'cut', 'timing', 'layers', 'more'], tabs)
+        check('F1 %dx%d: five tabs' % (w, h), tabs == ['build', 'cut', 'timing', 'layers', 'more'], tabs)
         vis = "(ids=>ids.filter(i=>{const e=document.getElementById(i);return e&&e.getClientRects().length>0}))"
         pg.click('#wbnav [data-wbgo=layers]'); pg.wait_for_timeout(200)
         check('F1 %dx%d: Effects & sound shows stage, effects and sound together' % (w, h), pg.evaluate(vis + "(['s-stage','s-effects','s-sound','s-timing','s-takes'])") == ['s-stage', 's-effects', 's-sound'])

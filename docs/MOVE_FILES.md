@@ -5,7 +5,7 @@ Tom (2026-11-30): "A move is a timeline of parts, not one video." This is the fo
 1. Body clips are ONE action each, 1.5 to 3 seconds, starting and ending on the character's start picture. Never play two body clips back to back in view: join at the standing pose or hide the join behind a dash, a flash or a cut-in.
 2. Every named move gets its own signature single-action clips that visibly show that move. No generic "strike_light" clips for a named move.
 3. Thrown, shared and bouncing things, effects, damage and freezes are drawn by the engine from the move file, never by a video (the "A thing that leaves the hand is drawn by the game" rule of CLAUDE.md).
-4. No studio page and no editor yet: the Battle Guide's Move Workbench plays it and lists its parts; the file is written by hand.
+4. No studio page: the editor is the Build tab of the Battle Guide's Move Workbench (docs/BATTLE_GUIDE.md "The Build tab: one flow"): Plan, Pictures, Videos and Assemble write this section. Every other animation (a standard pose, a monster's attack, a move with no plan) is the same tab as a plan of one part, and its file stays as it is until a plan with more parts is approved for it.
 
 ## The section
 

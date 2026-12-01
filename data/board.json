@@ -12853,7 +12853,7 @@
    "ask": "play",
    "fyi": true,
    "first": "Nothing: build cutdraft1 is pushed.",
-   "next": "Open ADMIN > BATTLE GUIDE > Animations > Tom > Lounge Pass Flex (reload first so the top says build cutdraft1). Tap the Cut tab, change the speed of the part from 1x to 2x: the whole-move preview restarts by itself and is shorter. Drag a yellow handle in: the preview restarts again. Tap Undo twice: it goes back to the original. Then tap the Video tab and tap a take: the preview plays that take with words over it saying which take it is and that it is not in the game yet. Press All good, or Something is wrong and say what you did and what you saw.",
+   "next": "Open ADMIN > BATTLE GUIDE > Animations > Tom > Lounge Pass Flex (reload first so the top says build cutdraft1). Tap the Cut tab, change the speed of the part from 1x to 2x: the whole-move preview restarts by itself and is shorter. Drag a yellow handle in: the preview restarts again. Tap Undo twice: it goes back to the original. Then tap the Build tab, then its small tab Videos, and tap a take: the preview plays that take with words over it saying which take it is and that it is not in the game yet. Press All good, or Something is wrong and say what you did and what you saw.",
    "steps": [
     "Reload the game page so the top says build cutdraft1, then open ADMIN > BATTLE GUIDE > Animations > Tom > Lounge Pass Flex.",
     "Tap the Cut tab. In the list of parts set the speed to 2x. The whole-move preview should restart on its own and be shorter, with nothing made first.",
@@ -12869,6 +12869,10 @@
     {
      "d": "2026-12-01",
      "t": "Added by c-cutdraft. Tom (11-30): \"i should be able to preview something immediately after editing it so i can tweak and preview tweak and preview\"."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "c-partsflow5: the Video tab is now the small tab Videos of the Build tab; the steps say so."
     }
    ]
   },
@@ -14529,7 +14533,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Parts flow 5: one flow, leftovers removed",
-   "next": "Waits on the card Parts flow 4. Folds the old New video settings and bulk move cards into the Build tab, shows every one-video animation as a plan of one part, and rewrites the two docs as one flow. Then for Tom: Nothing to judge; an FYI of what was removed. Plan: claude/parts-flow-plan.md section 8.",
+   "next": "Built: Build is the first tab of every animation (one with no written plan shows a plan of one part), the Video tab is the small tabs Videos and Pictures and settings of Build, and the two docs describe one flow. Then for Tom: an FYI of what changed, card t-partsflow5-fyi. Plan: claude/parts-flow-plan.md section 8.",
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01",
@@ -14558,8 +14562,13 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom (14:52): \"start phase 5\". Built as section 8 says, with the correction written in section 8 of the plan: the one-part plan is a page view, nothing is written to a file."
     }
-   ]
+   ],
+   "after": "t-partsflow5-fyi"
   },
   {
    "id": "b-board-partsflow",
@@ -15513,6 +15522,30 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "t-partsflow5-fyi",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "play",
+   "title": "See the one Build tab on any animation (FYI)",
+   "next": "Not blocking anything. Costs nothing. Open ADMIN > BATTLE GUIDE > Animations > Mudling > Mud Flick. The tabs down the side are Build, Cut, Timing, Effects & sound, More (there is no Video tab any more). Build opens on its small tab Videos (the takes, Make another, Upload my own video); tap the small tab Plan: you should see 'One video, so a plan of one part', Part 1, and 4 Assemble marked Not needed; tap Pictures and settings: the old New video settings are there. Then open Rose > Lollipop Whack: the Plan tab shows the full four-part plan as before. Press All good, or Something is wrong and say which animation and what you saw.",
+   "blocks": [],
+   "fyi": true,
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "",
+    "opening": "added by c-partsflow5"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added by c-partsflow5: the FYI the phase names (what was folded and removed). Made fyi because Tom (10:56) said steps that wait on him hold up the process."
+    }
+   ],
+   "prompt": ""
   }
  ],
  "sessions": [
