@@ -52,8 +52,8 @@ with sync_playwright() as pw:
             if vi==0 and k==0: pg.screenshot(path=os.path.join(SHOTS,f'solo-{id}-portrait.png'))
             for mv in [e[0] for e in s['deck'] if not e[0].startswith('ruckus:')]:
                 wait_turn(pg)
-                for _ in range(3):   # a free action granted to the stand-in (Grace's Colossal Dumpling) opens its deck first: take its first free Skill
-                    if pg.evaluate("(id)=>B3.actor&&B3.actor.id===id",id): break
+                for _ in range(3):   # a free action (Grace's Colossal Dumpling for the stand-in, Amy's Burpee Blitz for herself) opens its own deck first: take its first Skill
+                    if pg.evaluate("(id)=>B3.actor&&B3.actor.id===id&&!B3.F.grant",id): break
                     pg.evaluate("()=>{ const e=B3.deck.find(x=>x.can.ok); if(e){ const o=b3AimOpts(e)[0]||e.opts[0]; b3Commit(e.id,o?o.key:null); } }"); wait_turn(pg)
                 st=pg.evaluate(STATE)
                 need(st['party'][0][3]==pg.evaluate("()=>B3_RULES.pep.max"),f'{id}: Pep is full at the start of the turn ({st["party"][0][3]})')

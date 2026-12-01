@@ -1,3 +1,7 @@
+## labsolo3 (2026-11-30): Solo test handles a move that gives its user a free action
+
+Card c-labsolo. Test only, no game change. tools/solo_test.py now takes the free action Amy's Burpee Blitz gives her before using the next move (it had flagged the rest of her deck as blocked). Full run: every move of every Vibe of all ten fighters usable in Solo, none blocked.
+
 ## labsolo2 (2026-11-30): Solo has a stand-in teammate, so every move can be used and its animation seen
 
 Card c-labsolo. Tom (18:56), on labsolo1: "its mostly useless because of the ... NOBODY TO USE THAT ON RIGHT NOW ... NOW I HAVE NO WAY OF TESTING ANIMATIONS".
