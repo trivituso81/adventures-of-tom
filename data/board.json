@@ -12413,18 +12413,18 @@
    "theme": "Battle System",
    "night": false,
    "title": "Build TNB's pizza Vibe: new names and four video prompts",
-   "next": "Tom picked Set B, funnier version (Still Counts as Dinner, You Gotta Fold It, Chicago Cheese Pull, Compliments of the Chef; Vibe name Crust Issues). Build it from the Set B table in claude/pizza-vibe-proposals.md: names, descriptions, status name, Battle Guide rows, four video prompts. Tom makes the videos himself; this card starts no video run.",
+   "next": "Tom picked Set B, funnier version. Every exact word and step is in claude/pizzavibe-build.md: carry it out (names, descriptions, status name, four video prompts, Battle Guide rows, the card for Tom's four videos). No video run.",
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30",
    "prompt": {
-    "what": "Renames TNB's Scream King Vibe to Crust Issues and puts in Set B (funnier version): names, descriptions, the status name, Battle Guide rows. Writes the four new video prompts and says, per move, which part is the video and which part is an effect. Makes no videos: you make those yourself. No effect or number changes.",
+    "what": "Carries out the written build file: renames TNB's Scream King Vibe to Crust Issues, puts in the Set B names and descriptions, saves the four video prompts, and adds your card to make the four videos. Makes no videos. No effect or number changes.",
     "before": [
      "Nothing to do first."
     ],
-    "model": "Claude Opus 5.5 (row D: four video prompts and final wording, judged by taste)",
-    "effort": "medium (the set is chosen and the steps are written in the proposals file)",
-    "text": "Read CLAUDE.md and card c-pizzavibe in data/board.json, then claude/pizza-vibe-proposals.md: Tom picked Set B, funnier version; build from its table and the sections How each move is put together and What the build changes. Your first push is the commit board: start c-pizzavibe. Keep every effect, number and id. Write the in-game descriptions as plain sentences: what the move does, nothing decorative. Write the four new video prompts (TNB alone, one held thing, only his own motion) and replace the old four moves' prompts and job rows, but start no video run: Tom makes the videos himself in the Battle Guide. Add one Tom animations card that names the four moves to make in ADMIN > BATTLE GUIDE and says, per move, what the video shows and which effects go on top. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "model": "Claude Sonnet 5.5 (row B: every word and step is written in claude/pizzavibe-build.md, tests catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md and card c-pizzavibe in data/board.json, then carry out claude/pizzavibe-build.md step by step, in order. Copy every name, description and prompt exactly as written there; do not reword or add to them. Your first push is the commit board: start c-pizzavibe. Run every test in its section 6 and follow its Stop rules. Ship build pizzavibe. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
@@ -12438,6 +12438,10 @@
     {
      "d": "2026-11-30",
      "t": "Answer from \"Pick TNB's pizza Vibe set\": Set B, funnier version (Tom in the chat, 16:55: \"no idea how these animations will actually work in the game, but OK\"). His doubt is answered in the proposals file, section How each move is put together: the video is only TNB's own motion; the monster's side, the cheese and the tug are effects."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Tom (20:24): \"let's plan the instructions that a lesser model can then execute\". claude/pizzavibe-build.md written with every name, description and video prompt in full (the four motions pass draft.check_motion). Card resized from Opus 5.5 medium to Sonnet 5.5 medium, row B (build board-pizzabuildplan)."
     }
    ]
   },

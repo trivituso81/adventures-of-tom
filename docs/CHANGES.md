@@ -24,6 +24,10 @@ Card c-throwstage1. Tom (11-30 19:30, with a screen recording): "We need a diffe
 - Looked at: the move played in the test fight, 28 pictures from the wind-up to the end (the toy in the video and the toy of the game sit at the same place and size at the handover).
 - Not done: the other moves that pass or throw something and have a video but no stage (Glitter-Brush Flick, Colossal Diamond-Gold Dumpling, Center the Bowl) are card c-throwstage2. A lasting mark on a family member who carries a status is a screen decision for Tom, asked in the chat.
 
+## board-pizzabuildplan (2026-11-30): written build instructions for TNB's pizza Vibe, so a smaller model can build it; nothing in the game changed
+
+Tom (11-30 20:24): "let's plan the instructions that a lesser model can then execute". New file claude/pizzavibe-build.md: every name and description for Crust Issues, the four video prompts in full (each passes `draft.check_motion`, one held thing each), where each goes (kit, status, comments, `data/guide-prompts.json`, the four specs' `start.held`, the manifest crosswalk), the two follow-up cards, the tests and the stop rules. Card c-pizzavibe is now Sonnet 5.5 medium (row B). Two rows of How each move is put together in claude/pizza-vibe-proposals.md follow the written prompts (the cheese stretch is in the video; the Pizzana pizza stays in his hand). Fact found while planning: TNB's four moves have no video and no job today. Docs and board only; full game test skipped.
+
 ## cutdraft1 (2026-12-01): a cut is part of the animation's draft and plays in the whole move at once; a take can be watched in the whole move before Use this one
 
 Card c-cutdraft. Tom (11-30): "i should be able to preview something immediately after editing it so i can tweak and preview tweak and preview". Before, a cut (speed, hold, delete parts) was made into a new take (about 3 minutes) and then Use this one (about 4 more) before it showed in the whole move.

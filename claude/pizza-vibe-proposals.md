@@ -2,7 +2,7 @@
 
 Tom (11-30 16:14): "TNB wants to redo his horror themed vibe into a pizza themed vibe. we can keep the battle effects and vibe paradigm the same, but replacing the names, descriptions and animations to fit this theme. he enjoys making his own pizza, dominoes for a quick cheap bite, pizzana for fancy pizza, chicago style vs new york style pizzas, and anything else you can think of for this pizza them. propose 3 sets of abilities that each have a different take on how we can shape the abilities for this vibe."
 
-Status: Tom picked Set B, funnier version (11-30 16:55: "no idea how these animations will actually work in the game, but OK"). Nothing in the game changed yet. Card c-pizzavibe builds it.
+Status: Tom picked Set B, funnier version (11-30 16:55: "no idea how these animations will actually work in the game, but OK"). Nothing in the game changed yet. Card c-pizzavibe builds it from claude/pizzavibe-build.md, which holds every exact word.
 
 ## What stays the same (facts, from data/b3-kit-tnb.js)
 
@@ -79,8 +79,8 @@ A battle video shows TNB alone on a flat background. The monster and the rest of
 |---|---|---|---|
 | Still Counts as Dinner | Holds a box out, lifts the lid slowly, holds the pose. | Gold glow from the box, flash on the monster. | Easy. |
 | You Gotta Fold It | Holds up a big slice, folds it, one slapping swing. | Grease drip, puddle under the monster, the hit. | Easy. |
-| Compliments of the Chef | Carries a pizza on one raised hand, holds it out, pushes it forward, small bow. | A pizza splat on the monster's face, the hit. | Medium: the pizza has to leave his hand cleanly at the push. |
-| Chicago Cheese Pull | Lifts one slice and walks two steps backward, leaning as if something pulls. | The stretching cheese line, its snap across the monsters, the tug on the next family member (that slide is the game moving them on the turn bar and the field). | Hardest: the joke lives in the effect, not the video. If the cheese line reads badly, the fallback inside this same row is a shorter stretch that snaps straight back at the monsters. |
+| Compliments of the Chef | Carries a whole pizza on one raised palm, draws the arm back, pushes the pizza forward at face height, small bow. The pizza stays in his hand. | A pizza splat on the monster's face, the hit. | Easy. |
+| Chicago Cheese Pull | Holds one thick slice in both hands, pulls it apart so the cheese stretches between his hands, then thrusts both hands forward. Feet stay planted. | The cheese string whipping across the monsters, the tug on the next family member (the game moves them on the turn bar and the field). | Medium: the stretch is in the video now, so the effect only has to carry the snap. |
 
 ## Set C: Toppings (what goes on it)
 
