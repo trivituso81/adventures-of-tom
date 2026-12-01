@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:the_floor_is_lava",
- "rev": 10,
+ "rev": 12,
  "live": {
   "body": {
    "clip": "rose_lava",
@@ -116,7 +116,7 @@
      "id": "present",
      "clip": "rose_nerds_take",
      "at": "home",
-     "budget": 1.21,
+     "budget": 1.07,
      "cut": {
       "n": 45,
       "lo": 0,
@@ -138,17 +138,17 @@
        {
         "from": 33,
         "to": 44,
-        "speed": 2,
+        "speed": 3,
         "hold": 0
        }
       ]
      },
      "marks": {
       "box": {
-       "f": 0.333
+       "f": 0.375
       },
       "line": {
-       "f": 0.667
+       "f": 0.75
       }
      },
      "action": "Rose takes the oversized Nerds box from her hoodie pocket and holds it out toward the monsters, mouth moving",
@@ -753,36 +753,36 @@
       "prompt": "tools/art-library/prompts/stage-rose-sugarburst-v1.txt"
      },
      "rose/nerdgrape": {
-      "name": "Nerd candy, grape",
+      "name": "Grape Nerd",
       "kind": "prop",
       "bg": "magenta",
       "size": {
        "h": 0.16
       },
-      "entry": "stage-rose-nerdgrape",
-      "prompt": "tools/art-library/prompts/stage-rose-nerdgrape-v1.txt",
+      "entry": "stage-rose-nerds",
+      "prompt": "tools/art-library/prompts/stage-rose-nerds-v1.txt",
       "words": "One Nerds candy piece in violet-blue, drawn several times its real size."
      },
      "rose/nerdstrawberry": {
-      "name": "Nerd candy, strawberry",
+      "name": "Strawberry Nerd",
       "kind": "prop",
       "bg": "magenta",
       "size": {
        "h": 0.16
       },
-      "entry": "stage-rose-nerdstrawberry",
-      "prompt": "tools/art-library/prompts/stage-rose-nerdstrawberry-v1.txt",
+      "entry": "stage-rose-nerds",
+      "prompt": "tools/art-library/prompts/stage-rose-nerds-v1.txt",
       "words": "One Nerds candy piece in strawberry red, drawn several times its real size."
      },
      "rose/nerdlemon": {
-      "name": "Nerd candy, lemon",
+      "name": "Lemon Nerd",
       "kind": "prop",
       "bg": "magenta",
       "size": {
        "h": 0.16
       },
-      "entry": "stage-rose-nerdlemon",
-      "prompt": "tools/art-library/prompts/stage-rose-nerdlemon-v1.txt",
+      "entry": "stage-rose-nerds",
+      "prompt": "tools/art-library/prompts/stage-rose-nerds-v1.txt",
       "words": "One Nerds candy piece in lemon yellow, drawn several times its real size."
      }
     },
@@ -870,6 +870,18 @@
    "at": "2026-12-01T22:10:00Z",
    "by": "claude",
    "what": "nerdstoss1b: three separate Nerd pictures (grape, strawberry, lemon) instead of one grey picture tinted three ways (Tom 12-01: it did not look like a Nerd and wanted three pictures)"
+  },
+  {
+   "rev": 11,
+   "at": "2026-12-01T22:40:00Z",
+   "by": "claude",
+   "what": "nerdstoss1c: the three Nerds are ONE Art Library picture (a row of three) that the tool cuts apart (Tom 12-01: one image, then cut them out)"
+  },
+  {
+   "rev": 12,
+   "at": "2026-12-01T22:50:00Z",
+   "by": "claude",
+   "what": "nerdstoss1c: the held box pose at the end of Present plays at 3x (was 2x): with the 0.12 s pad the engine adds to each baked part the move ran 5.05 s, over the 5 s limit"
   }
  ]
 }

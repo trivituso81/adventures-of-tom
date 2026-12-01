@@ -15119,27 +15119,23 @@
    "col": "up",
    "theme": "Battle Animations",
    "ask": "pictures",
-   "title": "Approve the three Nerd candy pictures for Nerds Toss",
-   "next": "Open ADMIN > ART LIBRARY > Props > Battle stage, find the three entries stage-rose-nerdgrape, stage-rose-nerdstrawberry and stage-rose-nerdlemon (or tap Open the three Nerd pictures on this card), press Generate on each, then Approve or Reject each. You should see one small angular crystal of rock candy on flat magenta: violet-blue, red, and yellow, no hand, no text, no box. Reject with a note if one looks like a rock or a ball. Approving all three moves Claude card c-nerdstoss2 (bake them and put Nerds Toss in the real game) to Up next, where you copy its prompt.",
+   "title": "Approve the Nerd candy picture (three Nerds in one picture)",
+   "next": "Open ADMIN > ART LIBRARY > Props > Battle stage, find the entry stage-rose-nerds (or tap Open the Nerd picture on this card), press Generate, then Approve or Reject. You should see ONE picture with three separate Nerd candies in a row on flat magenta: violet-blue on the left, red in the middle, yellow on the right, each a small angular crystal of rock candy, not touching, no hand, no text. The tool cuts them apart for the game. Reject with a note if one looks like a rock or a ball, or if two touch. Approving it moves Claude card c-nerdstoss2 (put Nerds Toss in the real game) to Up next, where you copy its prompt.",
    "blocks": [
     "c-nerdstoss2"
    ],
    "done_when": {
     "art_approved": [
-     "stage-rose-nerdgrape",
-     "stage-rose-nerdstrawberry",
-     "stage-rose-nerdlemon"
+     "stage-rose-nerds"
     ]
    },
    "links": [
     {
      "to": "art",
      "ids": [
-      "stage-rose-nerdgrape",
-      "stage-rose-nerdstrawberry",
-      "stage-rose-nerdlemon"
+      "stage-rose-nerds"
      ],
-     "label": "Open the three Nerd pictures"
+     "label": "Open the Nerd picture"
     }
    ],
    "created": "2026-12-01",
@@ -15152,6 +15148,10 @@
     {
      "d": "2026-12-01",
      "t": "Tom (13:53): the first Nerd picture did not look like a Nerd and Nerds Toss needs three different pictures, not one tinted. Replaced by three entries (grape, strawberry, lemon) with a new prompt: an angular crystal of rock candy in its own colour."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom (14:04): \"there's no reason I should have to create three separate images. This should be one image ... and then you can cut them out\". Now ONE entry, stage-rose-nerds, a row of three Nerds; the tool cuts it into three pieces (art_bake and bake_stage --part)."
     }
    ]
   },
@@ -15164,7 +15164,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Nerds Toss: bake the Nerd and put the move in the real game",
-   "next": "Waits on your approval of the three Nerd candy pictures (card t-nerdstoss1-art). Then it bakes them, checks Nerds Toss in a real fight (including a Toasty or Dazzled monster), removes the old lava pieces and hands you a play card.",
+   "next": "Waits on your approval of the Nerd candy picture (card t-nerdstoss1-art). Then it checks the three cut-out Nerds, tries Nerds Toss in a real fight (including a Toasty or Dazzled monster), removes the old lava pieces and hands you a play card.",
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-12-01",
@@ -15177,6 +15177,10 @@
     {
      "d": "2026-12-01",
      "t": "The Nerd is now three pictures (rose/nerdgrape, rose/nerdstrawberry, rose/nerdlemon), each its own colour, so there is no tint on the Nerds."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "The three Nerds are ONE Art Library picture (stage-rose-nerds) that art_bake cuts into rose/nerdgrape, rose/nerdstrawberry and rose/nerdlemon."
     }
    ],
    "prompt": {
@@ -15186,7 +15190,7 @@
     ],
     "model": "Claude Sonnet 5.5 (row B: the bake tool, the move file and the purge list are written, tests catch mistakes)",
     "effort": "medium (steps are known)",
-    "text": "Read CLAUDE.md, then cards c-nerdstoss1 and t-nerdstoss1-art in data/board.json and the nerdstoss1 entry of docs/CHANGES.md. Your first push is the commit \"board: start c-nerdstoss2\". Tom approved the three Art Library pictures stage-rose-nerdgrape, stage-rose-nerdstrawberry and stage-rose-nerdlemon (look at each approved file in art/raw/props first; if one is not approved, stop and say which). 1. Bake them: python3 tools/clip-bake/bake_stage.py for rose/nerdgrape, rose/nerdstrawberry and rose/nerdlemon into data/stage/rose-nerdgrape.js and so on (the move file sets their size, h 0.16), add their script tags to index.html, and look at each baked picture on its own. If a baked Nerd has holes or a ragged edge from the magenta cut, say so and stop. 2. Now every clip and picture of Nerds Toss (data/moves/move-the-floor-is-lava.json, the assembly) is baked, so the real game plays the parts: play it in a real Battle 3 fight with Rose (python3 tools/kit_test.py rose --only=the_floor_is_lava --speed2, look at the contact sheet, and a fight with a Toasty or Dazzled monster to see the gold pop). Check each join (the sparkle hides it), the Nerd's size and flight from Rose's far hand to the monster of each hit, the landing pop, knock-back and shake, the four lines, and the length (limit 5 s). If something is off, change ONE thing and say which. Do not change a rule, number or id. 3. Purge once it plays in a real fight: the old rose_lava body use in this move, the rose/cushion object and its steps, the THREE NERDS! words, the old line floor_is_lava in data/lines.js if nothing plays it (python3 tools/clip-audit/unused_voice.py must show 0), the draft plan for this move in data/guide-plans.json (replace with the approved plan in the move file); after the purge the failing lines of python3 -I tools/movebench/spec_test.py about move:the_floor_is_lava (budget, hit stop, stage steps) should be gone, check; then grep for every old name and confirm zero leftovers. 4. Run python3 -I tools/movebench/assembly_test.py, python3 tools/smoke.py, node tools/b3-sim.js check, ship with python3 tools/ship.py nerdstoss2. End with one Tom card (id t-nerdstoss2-play, ask play, with a jump to a fight with Rose; put its id in this card's `after`): play Nerds Toss and say whether it feels bigger and funnier than before. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md, then cards c-nerdstoss1 and t-nerdstoss1-art in data/board.json and the nerdstoss1 entry of docs/CHANGES.md. Your first push is the commit \"board: start c-nerdstoss2\". Tom approved the one Art Library picture stage-rose-nerds, a row of three Nerds (look at the approved file in art/raw/props first; if it is not approved, stop and say so). 1. The art-bake Action cuts it into three pieces by itself (art_bake.bake_stage, bake_stage.py --part): check that data/stage/rose-nerdgrape.js, rose-nerdstrawberry.js and rose-nerdlemon.js and their script tags in index.html exist (if not, run python3 tools/art-library/art_bake.py for that entry), and look at each cut piece on its own. If a piece has holes or a ragged edge from the magenta cut, say so and stop. 2. Now every clip and picture of Nerds Toss (data/moves/move-the-floor-is-lava.json, the assembly) is baked, so the real game plays the parts: play it in a real Battle 3 fight with Rose (python3 tools/kit_test.py rose --only=the_floor_is_lava --speed2, look at the contact sheet, and a fight with a Toasty or Dazzled monster to see the gold pop). Check each join (the sparkle hides it), the Nerd's size and flight from Rose's far hand to the monster of each hit, the landing pop, knock-back and shake, the four lines, and the length (limit 5 s). If something is off, change ONE thing and say which. Do not change a rule, number or id. 3. Purge once it plays in a real fight: the old rose_lava body use in this move, the rose/cushion object and its steps, the THREE NERDS! words, the old line floor_is_lava in data/lines.js if nothing plays it (python3 tools/clip-audit/unused_voice.py must show 0), the draft plan for this move in data/guide-plans.json (replace with the approved plan in the move file); after the purge the failing lines of python3 -I tools/movebench/spec_test.py about move:the_floor_is_lava (budget, hit stop, stage steps) should be gone, check; then grep for every old name and confirm zero leftovers. 4. Run python3 -I tools/movebench/assembly_test.py, python3 tools/smoke.py, node tools/b3-sim.js check, ship with python3 tools/ship.py nerdstoss2. End with one Tom card (id t-nerdstoss2-play, ask play, with a jump to a fight with Rose; put its id in this card's `after`): play Nerds Toss and say whether it feels bigger and funnier than before. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
   },
   {

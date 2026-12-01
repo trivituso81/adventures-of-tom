@@ -42,6 +42,19 @@ def lit(c, bg):
     return (c[..., 3] > 40) if bg == 'magenta' else (c[..., :3].max(2) > LIT)
 
 
+def only_part(c, part, of):
+    """nerdstoss1c: one keyed picture (RGBA) that holds `of` separate things side by side (three Nerds in a row) -> the same picture with only the `part`-th thing from the left kept (the rest made clear).
+    Things are the big separate shapes of the cutout (a gap of 12 pixels or more apart); specks under 2 percent of the biggest are dropped. Stops when the count is not `of`."""
+    from scipy import ndimage as ndi
+    m = c[..., 3] > 40
+    lab, n = ndi.label(ndi.binary_dilation(m, iterations=6))
+    if n == 0: sys.exit('nothing is drawn in the picture')
+    sizes = ndi.sum(m, lab, range(1, n + 1)); keep = [i + 1 for i in range(n) if sizes[i] >= .02 * sizes.max()]
+    if len(keep) != of: sys.exit('the picture holds %d separate things and %d were asked for (they must not touch each other)' % (len(keep), of))
+    keep.sort(key=lambda i: ndi.center_of_mass(m, lab, i)[1])
+    out = c.copy(); out[..., 3] = np.where(lab == keep[part - 1], c[..., 3], 0)
+    return out
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('src'); ap.add_argument('key')
@@ -49,6 +62,7 @@ def main():
     ap.add_argument('--loop', action='store_true'); ap.add_argument('--step', type=int, default=3); ap.add_argument('--fps', type=float, default=24)
     ap.add_argument('--px', type=int, default=0); ap.add_argument('--tag', default='stage0'); ap.add_argument('--quality', type=int, default=86)
     ap.add_argument('--sheet', default=''); ap.add_argument('--root', default=ROOT)
+    ap.add_argument('--part', type=int, default=0); ap.add_argument('--of', type=int, default=1)   # nerdstoss1c: one picture holds --of separate things in a row; this bake keeps the --part-th from the left (1 to --of)
     A = ap.parse_args()
     if A.kind == 'prop' and A.bg != 'magenta': sys.exit('a prop is on magenta')
     bc = _clip_bake()
@@ -63,6 +77,9 @@ def main():
         last = len(allf) - (1 if A.loop and len(allf) > 2 else 0)   # a loop's last picture is the first again
         picks = list(range(0, last, max(1, A.step))); files = allf
     keyed = [cut(np.asarray(Image.open(files[i] if A.kind == 'obj' else files[0]).convert('RGB')), A.bg, bc) for i in picks]
+    if A.of > 1:
+        if A.kind != 'prop' or not 1 <= A.part <= A.of: sys.exit('--part is 1 to --of, and only a prop picture holds several things')
+        keyed = [only_part(keyed[0], A.part, A.of)]
     u = np.zeros(keyed[0].shape[:2], bool)
     for c in keyed: u |= lit(c, A.bg)
     ys, xs = np.where(u)

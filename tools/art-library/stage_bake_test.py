@@ -37,5 +37,23 @@ for bad, why in ((dict(E1, stage={'key': 'a/b/c', 'kind': 'prop', 'bg': 'magenta
     except SystemExit: check('refused ' + why, True)
 try: AB.bake_stage(E1, '../etc/passwd'); check('refused a path outside art/raw/', False)
 except SystemExit: check('refused a path outside art/raw/', True)
+# nerdstoss1c: one picture that holds three things in a row is cut into three assets, left to right
+im = Image.new('RGB', (900, 400), (255, 0, 255)); dr = ImageDraw.Draw(im)
+for x, col in ((60, (90, 60, 200)), (350, (200, 30, 40)), (640, (250, 220, 30))): dr.polygon([(x, 200), (x + 60, 110), (x + 160, 130), (x + 200, 230), (x + 120, 310), (x + 40, 290)], fill=col)
+im.save(T + '/art/raw/props/stage-rose-trio-v1.png')
+ES = {'id': 'stage-rose-trio', 'status': 'approved', 'stage': {'keys': ['rose/trioa', 'rose/triob', 'rose/trioc'], 'kind': 'prop', 'bg': 'magenta', 'px': 256}, 'versions': [{'file': 'art/raw/props/stage-rose-trio-v1.png'}]}
+check('a picture sheet is stale work until all three assets exist', AB.stale_stage([ES]) == {'stage-rose-trio'}, AB.stale_stage([ES]))
+AB.bake_stage(ES, 'art/raw/props/stage-rose-trio-v1.png')
+cols = []
+for k in ('trioa', 'triob', 'trioc'):
+    w = Image.open(T + '/art/stage/rose-%s.webp' % k).convert('RGBA'); c = w.getpixel((w.width // 2, w.height // 2)); cols.append(c)
+check('the three cutouts exist, one script tag each', all(os.path.exists(T + '/data/stage/rose-%s.js' % k) for k in ('trioa', 'triob', 'trioc')) and all(open(T + '/index.html', encoding='utf-8').read().count('data/stage/rose-%s.js' % k) == 1 for k in ('trioa', 'triob', 'trioc')))
+check('left to right they are blue, red, yellow, each a cutout holding only its own thing', cols[0][2] > cols[0][0] and cols[1][0] > 150 and cols[1][2] < 100 and cols[2][0] > 200 and cols[2][1] > 180 and cols[2][2] < 100, cols)
+widths = [Image.open(T + '/art/stage/rose-%s.webp' % k).width for k in ('trioa', 'triob', 'trioc')]
+check('each cutout is one thing, not the whole row', max(widths) < 300, widths)
+check('once all three are baked it is no longer stale', AB.stale_stage([ES]) == set())
+im2 = Image.new('RGB', (900, 400), (255, 0, 255)); ImageDraw.Draw(im2).ellipse((100, 100, 500, 300), fill=(200, 30, 40)); im2.save(T + '/art/raw/props/stage-rose-bad-v1.png')
+try: AB.bake_stage(dict(ES, id='stage-rose-bad'), 'art/raw/props/stage-rose-bad-v1.png'); check('refused a picture that holds one thing when three were asked for', False)
+except SystemExit: check('refused a picture that holds one thing when three were asked for', True)
 shutil.rmtree(T, ignore_errors=True)
 print('FAILS:', fails); sys.exit(1 if fails else 0)

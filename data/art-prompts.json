@@ -33223,51 +33223,19 @@
    "status": "draft",
    "versions": [],
    "rejects": [],
-   "id": "stage-rose-nerdgrape",
+   "id": "stage-rose-nerds",
    "tab": "Props",
    "group": "Battle stage",
-   "title": "Battle stage object: Nerd candy, grape (rose, the floor is lava)",
-   "ar": "1:1",
+   "title": "Battle stage objects: Grape Nerd, Strawberry Nerd, Lemon Nerd (rose, the floor is lava)",
+   "ar": "3:2",
    "refs": [],
-   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne single Nerds candy piece in solid deep violet-blue, a grape flavour piece, closer to blue than to pink: a small, hard, angular chunk of crunchy rock candy with flat chipped facets and a glossy, finely grainy sugar surface, like a tiny rough gemstone. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from slightly above, flat to the viewer. The whole candy is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The candy has no pink, magenta or purple in it, because those would be cut away with the background.\n\nNo people, no hands, no logos or badges, no text.\n",
+   "prompt": "ONE PICTURE OF THREE OBJECTS FOR A GAME.\n\nThree single Nerds candy pieces in a row, side by side, far apart, all the same size, each a small, hard, angular chunk of crunchy rock candy with flat chipped facets and a glossy, finely grainy sugar surface, like a tiny rough gemstone. On the left one deep violet-blue piece, in the middle one strong strawberry red piece, on the right one bright lemon yellow piece. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from slightly above, flat to the viewer. The three candies sit on one level line with a wide empty gap between them and a wide empty margin around them, and they do not touch. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. No candy has pink, magenta or purple in it, because those would be cut away with the background.\n\nNo people, no hands, no logos or badges, no text.\n",
    "stage": {
-    "key": "rose/nerdgrape",
-    "kind": "prop",
-    "bg": "magenta",
-    "px": 384
-   }
-  },
-  {
-   "status": "draft",
-   "versions": [],
-   "rejects": [],
-   "id": "stage-rose-nerdstrawberry",
-   "tab": "Props",
-   "group": "Battle stage",
-   "title": "Battle stage object: Nerd candy, strawberry (rose, the floor is lava)",
-   "ar": "1:1",
-   "refs": [],
-   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne single Nerds candy piece in solid strong strawberry red, a strawberry flavour piece, a true red with no pink in it: a small, hard, angular chunk of crunchy rock candy with flat chipped facets and a glossy, finely grainy sugar surface, like a tiny rough gemstone. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from slightly above, flat to the viewer. The whole candy is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The candy has no pink, magenta or purple in it, because those would be cut away with the background.\n\nNo people, no hands, no logos or badges, no text.\n",
-   "stage": {
-    "key": "rose/nerdstrawberry",
-    "kind": "prop",
-    "bg": "magenta",
-    "px": 384
-   }
-  },
-  {
-   "status": "draft",
-   "versions": [],
-   "rejects": [],
-   "id": "stage-rose-nerdlemon",
-   "tab": "Props",
-   "group": "Battle stage",
-   "title": "Battle stage object: Nerd candy, lemon (rose, the floor is lava)",
-   "ar": "1:1",
-   "refs": [],
-   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne single Nerds candy piece in solid bright lemon yellow, a lemon flavour piece: a small, hard, angular chunk of crunchy rock candy with flat chipped facets and a glossy, finely grainy sugar surface, like a tiny rough gemstone. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from slightly above, flat to the viewer. The whole candy is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The candy has no pink, magenta or purple in it, because those would be cut away with the background.\n\nNo people, no hands, no logos or badges, no text.\n",
-   "stage": {
-    "key": "rose/nerdlemon",
+    "keys": [
+     "rose/nerdgrape",
+     "rose/nerdstrawberry",
+     "rose/nerdlemon"
+    ],
     "kind": "prop",
     "bg": "magenta",
     "px": 384
