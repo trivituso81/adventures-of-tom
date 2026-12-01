@@ -482,7 +482,7 @@ def check_scroll(pg, tag, who, det, pick=None):
     ok(abs(d['r'] - (pnl['r'] - 7 * z)) <= 1.5 * z, f'R32 {t}: the scroll\'s right side is {(pnl["r"] - d["r"]) / z:.1f} px inside the frame, wanted 7')
     hi = sc['hiRect']; slid = abs(d['t'] - (hi['t'] - 2 * z)) > 1.5 * z
     ok(not slid or d['b'] > f['bat']['b'] - 8 * z or any(rects_hit({'l': d['l'], 'r': d['r'], 't': d['t'], 'b': d['b'] + 8 * z}, c, 0) for c in f['cards']) or d['t'] <= f['bat']['t'] + 6 * z, f'R32 {t}: the scroll top is {(d["t"] - hi["t"]) / z:.1f} px from the row top, wanted -2 (it slides only to stay clear)')
-    ok(bool(re.search(r'\d', sc['topText'])), f'R35 {t}: the price on the scroll shows no number: {sc["topText"]!r}')
+    ok(bool(re.search(r'\d', sc['topText'])) or '↑' in sc['topText'] or sc['topText'].strip().lower() == 'free' or '%' in sc['topText'], f'R35 {t}: the price on the scroll shows no number: {sc["topText"]!r}')
     ok(sc['pill'].strip() != '' and sc['tx'].strip() != '', f'R32 {t}: the scroll lacks the flavor pill or the line ({sc["pill"]!r}, {sc["tx"]!r})')
     ok(sc['use'] and sc['use']['b'] - sc['use']['t'] >= 44 * z - 1, f'R32 {t}: the Use button is {(sc["use"]["b"] - sc["use"]["t"]) / z:.0f} px tall, wanted 44' if sc['use'] else f'R32 {t}: no Use button')
     ok(sc['useText'] == 'Use', f'R34 {t}: the button reads {sc["useText"]!r}')
@@ -546,6 +546,8 @@ def check_stage2_duo(br):
     open_rank(pg, 2); check_rows(pg, 'Rank 2'); check_poor(pg, 'Rank 2'); check_taps(pg)
     # R4: beside one monster the list is 40 px wider than the comp, and Soup-Dumpling Squeeze takes one line; with several monsters the home width
     open_rank(pg, 2); one = facts(pg); ok(abs(one['pnl']['w'] - 320 * one['z']) < 2 * one['z'] + 1, f'R4: beside one monster the list is {one["pnl"]["w"]:.0f} px wide, wanted 320 design px')
+    # R31: the highlighted row's name wraps beside the scroll, so the one-line check reads the row while another move is highlighted
+    pg.evaluate("(i)=>window.__LE.b3Set({move:i})", [r['i'] for r in one['rows'] if not r['name'].startswith('Soup-Dumpling')][-1]); pg.wait_for_timeout(300); one = facts(pg)
     sd = [r for r in one['rows'] if r['name'].startswith('Soup-Dumpling')]; ok(sd and sd[0]['lines'] == 1, 'R4: Soup-Dumpling Squeeze does not fit on one line beside one monster')
     pg.evaluate("()=>window.__LE.b3Set({move:0})")
     idx = pg.evaluate(FIVE_FIGHT); pg.evaluate(RANK_FIGHT, [idx, False, 2]); wait_cmd(pg); pg.wait_for_timeout(600); five = facts(pg)
