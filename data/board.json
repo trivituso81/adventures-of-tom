@@ -11601,6 +11601,10 @@
     {
      "d": "2026-11-30",
      "t": "Added by hitmark1. Tom (10:17): \"I can't figure out how to speed up the part before the hit or change when the hit animation should begin\". Found while answering: speeding up the start in Edit clip would leave the hit pinned to the old picture 24."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "c-cutdraft removes the cause (a cut stops being a new take). Do c-cutdraft instead of this card; it closes this one."
     }
    ],
    "prompt": {
@@ -13139,6 +13143,64 @@
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30"
+  },
+  {
+   "id": "c-deskedit2",
+   "tag": "deskedit2",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Animation studio: five tabs, clear saving, Final mark",
+   "next": "Being built in the conversation Tom opened: nine tabs become five, the first change starts the preview, the words say what each save does, and a Final mark of his own shows in the animation list.",
+   "blocks": [],
+   "after": "t-deskeditplay",
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "prompt": {
+    "what": "Regroups the Battle Guide's animation studio into five tabs, makes the saving words clear and adds Tom's own Final mark.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Fable 5.2 (the session Tom was already in)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md and card c-deskedit2 in data/board.json. Your first push is the commit board: start c-deskedit2. In battle-guide.html the animation studio has five tabs (Video, Cut, Timing, Effects and sound, More), the first change starts the preview, and a Final mark kept in data/guide-final.json shows in the animation list. Test: python3 -I tools/movebench/final_test.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "New card from Tom's messages (11-30 18:00): \"the flow of the animation studio in the battle guide is still totally confusing. tons of empty useless tabs and then. everything shoved into 1 or 2 tabs. its toally unclear what the save as take does vs save draft finished and when does something show up in the preview? i should be able to preview something immediately after editing it so i can tweak and preview tweak and preview.\" and (18:10): \"its also impossible for me to know when an animation is final and locked in - i need a way to flag as final just for my own purposes and then clearly see that final label in the animation list\""
+    }
+   ]
+  },
+  {
+   "id": "c-cutdraft",
+   "tag": "cutdraft1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Cuts and takes play in the whole move at once",
+   "next": "Not started. Today a cut (speed up, hold or delete parts) becomes a new take: about 3 minutes, then Use this one, about 4 more, before it shows in the whole move, and the hit can land on the wrong picture after. This card makes the cut part of the draft, so it plays in the whole-move preview at once and is saved by Save draft and Finished like Timing; Make take from this cut goes away. It also lets a tap on a take play that take in the whole move before Use this one.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "prompt": {
+    "what": "Makes a cut part of the animation's draft so it plays in the whole-move preview at once, and lets a take be previewed in the whole move before it is used.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "high",
+    "text": "Read CLAUDE.md, the section Five tabs in docs/BATTLE_GUIDE.md and card c-cutdraft in data/board.json. Your first push is the commit board: start c-cutdraft. Tom (11-30): \"i should be able to preview something immediately after editing it so i can tweak and preview tweak and preview\". Today a cut made in the Cut tab (speed, hold, delete parts) becomes a new take (Make take, about 3 minutes, then Use this one, about 4 more) before it shows in the whole move, and the hit lands on the wrong picture after (card c-editmarks). Make the cut part of the animation's draft: store the recipe (the shape edRecipe in battle-guide.html builds) in the spec as body.cut; in engine/b3-clips.js build the cut clip as a view that shares the pictures, the way the trim view does, with the hit and the named moments mapped through it; the Cut tab then edits the draft of the take that is in the game, so the whole-move preview replays at once through the spec message the page already sends, Save draft keeps it and Finished puts it in the game. Then remove Make take from this cut, the edit rows of tools/guidegen (edit_clip.py and its tests), Quick trim as a separate control, and close c-editmarks. Also let a tap on a take in the Video tab play that take in the whole-move preview before Use this one (bench.html and engine/b3-bench.js only: redefine the clip in the frame with bclipDefine and replay; a trial on 11-30 showed this works), with words over the preview that say which take is playing and that it is not in the game yet. Engine files change, so run python3 tools/smoke.py and the tools/movebench tests one at a time. End with a look card for Tom. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Added by c-deskedit2: the part of Tom's 11-30 ask (\"preview something immediately after editing it\") that needs the game's clip code, kept out of the Battle Guide only push."
+    }
+   ]
   }
  ],
  "sessions": [
