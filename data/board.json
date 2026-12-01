@@ -12219,7 +12219,7 @@
   {
    "id": "c-candycrusher-stage",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "tag": "candystage",
    "title": "Build Chocolate Sharesies and Ice Cream Fling",
@@ -12257,8 +12257,16 @@
     {
      "d": "2026-12-01",
      "t": "Rewritten by candyplans1: Tom approved new plans for Chocolate Sharesies (Ms. Cathy brings the chocolate) and Ice Cream Fling (\"Sharing is caring!\") on 12-01, saved in claude/candy-crusher-plan.md; the old treat-effects brief is replaced."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
-   ]
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
+    "opening": "unknown"
+   }
   },
   {
    "id": "c-b3story-t2",
@@ -14454,7 +14462,7 @@
    "id": "c-partsflow4",
    "tag": "partsflow4",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Parts flow 4: Assemble, a speed per part",
@@ -14497,15 +14505,20 @@
     {
      "d": "2026-12-01",
      "t": "Tom (14:13): \"Can you start phase 4 now\". Built as partsflow4; the Tom card t-partsflow4-assemble (fyi, phone) names the one judgement the phase asks for."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as partsflow4: step 4 of the Build tab, the whole move from its parts with a speed for each part"
     }
    ],
-   "after": "t-partsflow4-assemble"
+   "after": "t-partsflow4-assemble",
+   "done": "2026-12-01"
   },
   {
    "id": "c-partsflow5",
    "tag": "partsflow5",
    "lane": "claude",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle Animations",
    "night": false,
    "title": "Parts flow 5: one flow, leftovers removed",
@@ -14530,9 +14543,12 @@
     {
      "d": "2026-12-01",
      "t": "Tom (08:44): \"I think we have a new paradigm that we can use to reinvent the ability creation flow in the battle guide animations tab\"; (08:52) \"Go ahead and write the architecture and phase instructions.\" Plan written as claude/parts-flow-plan.md."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Unblocked: Parts flow 4: Assemble, a speed per part is done."
     }
-   ],
-   "waiting_on": "claude"
+   ]
   },
   {
    "id": "b-board-partsflow",
@@ -15419,6 +15435,34 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
+   "title": "Build Chocolate Sharesies and Ice Cream Fling",
+   "first": "2026-12-01T14:47:20-08:00",
+   "last": "2026-12-01T14:47:20-08:00",
+   "tags": [],
+   "cards": [
+    "c-candycrusher-stage"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukFoDcKBKFCLpGycgGP",
+   "title": "Parts flow 2: the Pictures step",
+   "first": "2026-12-01T12:40:13-08:00",
+   "last": "2026-12-01T14:47:07-08:00",
+   "tags": [
+    "partsflow2",
+    "partsflow3",
+    "board-partsflow3card",
+    "partsflow4"
+   ],
+   "cards": [
+    "c-partsflow2",
+    "c-partsflow3",
+    "b-board-partsflow3card",
+    "c-partsflow4"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukEToY4Ky9JWnh6Lgve",
    "title": "Nerds Toss: built from Tom's two videos",
    "first": "2026-12-01T13:07:50-08:00",
@@ -15442,23 +15486,6 @@
    ],
    "cards": [
     "c-candyplans1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFoDcKBKFCLpGycgGP",
-   "title": "Parts flow 2: the Pictures step",
-   "first": "2026-12-01T12:40:13-08:00",
-   "last": "2026-12-01T14:13:53-08:00",
-   "tags": [
-    "partsflow2",
-    "partsflow3",
-    "board-partsflow3card"
-   ],
-   "cards": [
-    "c-partsflow2",
-    "c-partsflow3",
-    "b-board-partsflow3card",
-    "c-partsflow4"
    ]
   },
   {
@@ -23545,8 +23572,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "d53987d73a86abda66f6bfb686fa3fc929f19af8",
- "synced_at": "2026-12-01T22:44:18+00:00",
+ "synced": "8f487c94d67952d1d86ae0b32384e1864a5ecea4",
+ "synced_at": "2026-12-01T22:48:03+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
