@@ -11741,7 +11741,7 @@
    "id": "c-b3port1",
    "tag": "b3port1",
    "lane": "claude",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle System",
    "title": "Battle screen in the game 1: frame and standing spots",
    "next": "On hold: you asked for two more mock passes (b3storyt, then b3storyu) before anything is built into the game. This card waits on your sign-off of the second pass.",
@@ -11776,9 +11776,12 @@
     {
      "d": "2026-11-30",
      "t": "On hold. Tom, 11-30 16:08: keep the game build \"on hold until our 2-pass mock sign-off (b3storyt -> b3storyu) finishes\". A conversation had claimed this card at his paste; it must be stopped. Whatever it pushed is listed in docs/CHANGES.md under b3storyt."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Unblocked by the board: nothing was left for it to wait on."
     }
-   ],
-   "waiting_on": "tom"
+   ]
   },
   {
    "id": "c-b3port2",
@@ -12262,7 +12265,7 @@
    "id": "c-b3story-t",
    "tag": "b3storyt",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle System",
    "title": "Battle screen mock pass 1: formations and combat callouts",
    "next": "In progress: pass 1 of two on the mock before the game build: 2 to 5 monster formations with a pinned boss plate and foot pills, and the combat callouts (numbers, stamps, status pills, stage ribbon) with test buttons.",
@@ -12285,12 +12288,41 @@
     {
      "d": "2026-11-30",
      "t": "Added by this session's push. Tom, 11-30 16:08: \"We are locking the remaining Battle 3 (v11) UI/UX edge cases and floating combat callout choreography in the standalone mock BEFORE porting anything into the live game engine.\" Two mock passes (b3storyt, then b3storyu) before the game build. Duo unfolded sideways and desktop only."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "after": "nothing for Tom: end"
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
+   "title": "Battle screen: fine tune the mock to your new comp (11-29)",
+   "first": "2026-11-29T23:30:51-08:00",
+   "last": "2026-11-30T16:10:59-08:00",
+   "tags": [
+    "b3storyf",
+    "b3storyh",
+    "b3storyq",
+    "b3storyr",
+    "b3storys",
+    "b3portplan"
+   ],
+   "cards": [
+    "c-b3story-fine",
+    "c-b3story",
+    "c-b3story-hit",
+    "c-b3story-qa2",
+    "c-b3story-qa3",
+    "c-b3story-qa4",
+    "c-b3portplan",
+    "c-b3story1",
+    "c-b3story-t"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
    "title": "Painted move effects: plan and 3 proof entries",
@@ -12358,30 +12390,6 @@
    "tags": [],
    "cards": [
     "c-b3port1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
-   "title": "Battle screen: fine tune the mock to your new comp (11-29)",
-   "first": "2026-11-29T23:30:51-08:00",
-   "last": "2026-11-30T14:47:37-08:00",
-   "tags": [
-    "b3storyf",
-    "b3storyh",
-    "b3storyq",
-    "b3storyr",
-    "b3storys",
-    "b3portplan"
-   ],
-   "cards": [
-    "c-b3story-fine",
-    "c-b3story",
-    "c-b3story-hit",
-    "c-b3story-qa2",
-    "c-b3story-qa3",
-    "c-b3story-qa4",
-    "c-b3portplan",
-    "c-b3story1"
    ]
   },
   {
@@ -19952,8 +19960,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "84fa6237fbfcadca5793b3ccb57a89a7fc55396f",
- "synced_at": "2026-12-01T00:09:47+00:00",
+ "synced": "0641ad438762245c3d8309181b10a284fd29ad80",
+ "synced_at": "2026-12-01T00:11:48+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
