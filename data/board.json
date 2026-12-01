@@ -12257,11 +12257,11 @@
   {
    "id": "c-candycrusher-stage",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "tag": "candystage",
    "title": "Build Chocolate Sharesies and Ice Cream Fling",
-   "next": "Ice Cream Fling is built (candystageb, from your three videos; the truck jingle and its two new lines wait on you in card t-icecream-sound). Still to build: Chocolate Sharesies (version 3, with Ms. Cathy) as a timeline of parts from the plan in claude/candy-crusher-plan.md, once you have made its pictures and videos. Lollipop Whack stays as built; Nerds Toss is c-nerdstoss1 and c-nerdstoss2.",
+   "next": "Done: Chocolate Sharesies (candystagea) and Ice Cream Fling (candystageb) are built. What is left is yours: card t-icecream-sound (the truck jingle and two Rose lines), which starts c-icecream-sound.",
    "blocks": [],
    "after": "t-icecream-sound",
    "created": "2026-11-30",
@@ -12315,12 +12315,17 @@
     {
      "d": "2026-12-01",
      "t": "candystageb: Ice Cream Fling built as five parts from Tom's three videos (about 10 s, game-drawn tower, cone, five scoops, flash, shake and sprinkles). The old Double Lamby video, the Lamby flights and the unused Don't Tell Mom bite, fling and guilty pieces were purged. The card stays open for Chocolate Sharesies (candystagea)."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Both moves are built (candystagea, candystageb); closed. The jingle and the two lines are card t-icecream-sound."
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
     "opening": "unknown"
-   }
+   },
+   "done": "2026-12-01"
   },
   {
    "id": "c-b3story-t2",
