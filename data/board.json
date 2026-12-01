@@ -12442,7 +12442,7 @@
    "id": "c-gracestage",
    "tag": "gracestage1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Grace's ten unwritten moves: real video prompts",
    "next": "Shipped as gracestage1: the ten Grace moves and the Glue Trap counter that only had a stock filler prompt now have a written prompt each in the Battle Guide. No video was made and no staging was written; staging is set in the Move Workbench once a move has its video. Tom makes the videos on card t-gracestage-make.",
@@ -12478,6 +12478,10 @@
     {
      "d": "2026-11-30",
      "t": "Rescue started (Its note starts with Shipped but the card is open). One automatic session decides: finish it, back to Tom, start next, or retire."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as gracestage1: Grace's ten moves and her Glue Trap counter have written video prompts in the Battle Guide"
     }
    ],
    "after": "t-gracestage-make",
@@ -12488,7 +12492,8 @@
     "url": "https://claude.ai/code/cse_01RXeukE3UK6Qe2XMrJx3EhH",
     "prev": "https://claude.ai/code/session_01RXeukG3UcFeZAKUS6dhFA5"
    },
-   "started_at": "2026-12-01T00:44:35+00:00"
+   "started_at": "2026-12-01T00:44:35+00:00",
+   "done": "2026-11-30"
   },
   {
    "id": "t-svc-voice-gen",
@@ -12699,8 +12704,10 @@
    "url": "https://claude.ai/code/session_01RXeukG3UcFeZAKUS6dhFA5",
    "title": "Grace's ten unwritten moves: real video prompts",
    "first": "2026-11-30T16:33:17-08:00",
-   "last": "2026-11-30T16:44:12-08:00",
-   "tags": [],
+   "last": "2026-11-30T16:45:11-08:00",
+   "tags": [
+    "gracestage1"
+   ],
    "cards": [
     "c-gracestage"
    ]
@@ -20407,8 +20414,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "d03ee0bd3331684bb61b24fd82a105fdb9dc79c4",
- "synced_at": "2026-12-01T00:44:37+00:00",
+ "synced": "62836d79f5b3372c81fa63ee77be99fafee4b33b",
+ "synced_at": "2026-12-01T00:45:28+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
