@@ -12244,7 +12244,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Animation editing on a desktop: one section, takes tab",
-   "next": "Being built in the conversation Tom opened: on a desktop window the animation fills the window (preview and timeline on the left, a rail of tabs and one section on the right), the takes get a tab of their own, and the old wide layout with its list and two columns of sections is removed.",
+   "next": "Built and pushed as deskedit1: on a computer the animation fills the window (preview and whole timeline on the left, a column of tabs and one section on the right); the takes are a tab of their own with one row of takes and the buttons of the take on show; the Video tab is now Setup; the old wide layout is deleted. Tom looks at it on the card Look at animation editing on your computer (t-deskeditplay).",
    "blocks": [],
    "after": "t-deskeditplay",
    "created": "2026-11-30",
@@ -12266,6 +12266,10 @@
     {
      "d": "2026-11-30",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Built deskedit1. battle_guide_test FAILS: []; page_test new checks pass at 1320 x 680 and 1589 x 1440 (its other fails are the same before this change). Full game test skipped under the Battle Guide rule. Hands to t-deskeditplay."
     }
    ],
    "chat": {
