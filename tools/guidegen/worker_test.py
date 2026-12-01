@@ -597,4 +597,41 @@ check('T12 a missing upload fails with Upload my own video again', D['v-up-7']['
 _fo = os.path.join(VT, 'flip.mp4'); W.prepare_video(os.path.join(VT, 'own.mp4'), _fo, flip=True); _b = startpic.measure(W.video_frame(_fo, 0))['bbox']; _a = startpic.measure(W.video_frame(_kp, 0))['bbox']
 check('T12 Flip it mirrors the video (the figure moves to the other side)', _a and _b and abs((_a[0] + _b[2]) - 720) < 12, (_a, _b))
 
+# ---------------- T13 (partsflow2): a picture of a character holding a prop ----------------
+def prop(id, who='tom', pid='lollipop', **k):
+    d = {'pic': {'id': pid, 'who': who, 'holds': 'a round swirl lollipop', 'hand': 'near', 'other_hand': 'stays open and empty'}, 'prompt': 'PROMPT FOR ' + pid, 'settings': None}
+    d.update(k); S.add(row(id, 'prop', who=who, picture=pid, **d))
+BIGGER = png(pic(box=(360, 180, 672, 1320), size=(1016, 1520)))
+reset(); gh.branches['guidegen']['startpics/tom-hero.png'] = GOOD; prop('pp-tom-lollipop-1')
+fal = Fal([BIGGER]); go(worker(fal, NoCall()))
+r = doc()['items']['pp-tom-lollipop-1']
+kept = gh.branches['guidegen'].get('startpics/tom-lollipop.png')
+check('T13 a prop row goes to done and the picture is kept as startpics/<who>-<id>.png', r['state'] == 'done' and bool(kept) and r['result']['path'] == 'startpics/tom-lollipop.png', r)
+check('T13 the kept picture has exactly the standard picture\'s size (set as one piece, nothing redrawn)', kept and Image.open(io.BytesIO(kept)).size == (848, 1264), kept and Image.open(io.BytesIO(kept)).size)
+check('T13 one fal call, charged the price of the settings (about $0.06 at the file defaults)', fal.sent == 1 and r['cost'] > 0 and r['fal'] and r['fal']['endpoint'] == 'google/nano-banana-2.1/edit', (fal.sent, r['cost'], r['fal']))
+check('T13 the row says in words how it was set on the standard picture and what was checked', bool(r['result']['fit']) and all(c['ok'] for c in r['result']['checks']) and r['result']['main'] is False, r['result'])
+check('T13 the request is saved on the row: the endpoint, the settings, the prompt sent', r['request'] and r['request']['prompt'] == 'PROMPT FOR lollipop' and r['request']['settings']['resolution'] == '2K', r['request'])
+check('T13 the standard picture of the person was not touched', gh.branches['guidegen']['startpics/tom-hero.png'] == GOOD)
+reset(); gh.branches['guidegen']['startpics/tom-hero.png'] = GOOD; prop('pp-tom-lollipop-2', settings={'resolution': '4K', 'thinking_level': 'high', 'aspect_ratio': 'auto', 'output_format': 'png', 'safety_tolerance': '4', 'endpoint': 'google/nano-banana-2.1/edit', 'num_images': 1})
+fal = Fal([BIGGER]); go(worker(fal, NoCall())); r = doc()['items']['pp-tom-lollipop-2']
+check('T13 a row saved with its own settings is made with them and charged their price', r['state'] == 'done' and r['request']['settings']['resolution'] == '4K' and r['request']['est'] > .14, r.get('request'))
+reset(); gh.branches['guidegen']['startpics/tom-hero.png'] = GOOD; prop('pp-tom-lollipop-3', settings={'resolution': '8K'})
+fal = Fal([BIGGER]); go(worker(fal, NoCall())); r = doc()['items']['pp-tom-lollipop-3']
+check('T13 a value the model does not accept fails the row in words and sends nothing', r['state'] == 'failed' and fal.sent == 0, r)
+reset(); prop('pp-zed-lollipop-4', who='zed'); fal = Fal([BIGGER]); go(worker(fal, NoCall())); r = doc()['items']['pp-zed-lollipop-4']
+check('T13 no standard picture of the person: failed in words, nothing sent', r['state'] == 'failed' and fal.sent == 0, r)
+reset(); gh.branches['guidegen']['startpics/tom-hero.png'] = GOOD; prop('pp-tom-lollipop-5', cap=0.05); fal = Fal([BIGGER]); go(worker(fal, NoCall())); r = doc()['items']['pp-tom-lollipop-5']
+check('T13 a row whose cap is below the price fails with X22 and sends nothing', r['state'] == 'failed' and fal.sent == 0 and r['why'] == S.WORDS['X22']['why'], r)
+reset(); gh.branches['guidegen']['startpics/tom-hero.png'] = GOOD; prop('pp-tom-lollipop-6'); fal = Fal([PAPER]); go(worker(fal, NoCall())); r = doc()['items']['pp-tom-lollipop-6']
+check('T13 a paper background is made exactly magenta by the free fit and the row is done (no second paid try)', r['state'] == 'done' and fal.sent == 1, r)
+reset(); gh.branches['guidegen']['startpics/tom-hero.png'] = GOOD; gh.branches['guidegen']['uploads/prop-own.png'] = BIGGER
+prop('pu-tom-lollipop-1', upload='uploads/prop-own.png', prompt='', note='Your own picture', cap=0)
+NoCall.calls = 0; go(worker(NoCall(), NoCall())); r = doc()['items']['pu-tom-lollipop-1']; kept = gh.branches['guidegen'].get('startpics/tom-lollipop.png')
+check('T13 an uploaded prop picture is set to the standard size for free: no fal, no vision, cost 0, says own', r['state'] == 'done' and r['result']['own'] is True and r['cost'] == 0 and NoCall.calls == 0 and kept and Image.open(io.BytesIO(kept)).size == (848, 1264), r)
+reset(); gh.branches['guidegen']['startpics/tom-hero.png'] = GOOD; prop('pp-tom-lollipop-7', dry=True); fal = NoCall(); go(worker(fal, NoCall())); r = doc()['items']['pp-tom-lollipop-7']
+check('T13 a dry prop row walks to done and calls nothing', r['state'] == 'done' and NoCall.calls == 0, r)
+try: S.add(row('pp-bad', 'prop', who='tom', picture='hero')); ok = False
+except S.Refused: ok = True
+check('T13 a prop row may not name the hero picture', ok)
+
 print('\nFAILS:', fails); sys.exit(1 if fails else 0)

@@ -265,6 +265,9 @@ a.play.fight{background:var(--surface);border:1px solid var(--accent);color:var(
 .ed-row.sel{border-color:#f5c542}.ed-row.del{opacity:.7}.ed-row input[type=text]{min-width:0;width:100%;box-sizing:border-box}
 .ed-row .sub{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:12px}.ed-row select{max-width:100%}
 .bldchips{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px}.bldchips .chip{flex-direction:column;align-items:flex-start;gap:0;border-radius:12px;padding:6px 10px;white-space:normal}.bldchips .chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.bldchips .chip.lock{opacity:.65}.bldchips .lk{font-weight:500;font-size:11px;white-space:nowrap}
+.bldstep{margin:14px 0}.bldh2{margin:0 0 6px;font-size:16px}.bldspent{margin:6px 0 10px}.bldpic{margin:10px 0}.bldrow2{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.bldrow2>div{flex:1;min-width:0}.bldthumb{width:84px;height:84px;object-fit:contain;border-radius:10px;background:#ff00ff;border:1px solid var(--line);flex:none}.bldthumb.ph{display:block;background:var(--well)}
+.bldline{margin:0 0 4px;font-size:14px}.bldrow2.bad .bldline{color:var(--accent)}.bldwhat{margin:8px 0}.bldwhat summary{cursor:pointer;font-weight:700;font-size:13px}.bldprompt{white-space:pre-wrap;font-size:12px;line-height:1.4;background:var(--well);border:1px solid var(--line);border-radius:10px;padding:8px;margin:6px 0}
+.bldset{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;margin:8px 0;font-size:13px}.bldset .hint{grid-column:1/-1;margin:0}.bldset select,.bldset input{min-height:40px;background:var(--well);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:0 8px;font:inherit;max-width:100%}.bldset span:first-child{font-weight:700}.bldfit{font-size:12px;margin:4px 0}
 .bldparts{list-style:none;margin:8px 0;padding:0;display:grid;gap:10px}.bldpart{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card)}.bldph{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}.bldact{width:100%;box-sizing:border-box}.bldrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.bldpic{margin:6px 0 0}
 .bldstatus b{font-size:16px}.bldstatus.ok b{color:#7fd69a}.bldbar{height:8px;border-radius:6px;background:var(--well);border:1px solid var(--line);overflow:hidden;margin:6px 0 4px}.bldbar i{display:block;height:100%;background:var(--good)}.bldlen.over .bldbar i{background:var(--accent)}.bldlen.over span{color:var(--accent)}.bldlist{margin:6px 0 0;padding-left:18px}.chip.edit{border-color:var(--accent);color:var(--accent)}.bldredo{margin:0 0 8px}
 .ed-len{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.ed-len div{padding:6px 8px;border:1px solid var(--line);border-radius:10px;font-size:12px}.ed-len b{display:block;font-size:15px}.lenover{color:var(--accent);font-weight:700}
@@ -503,7 +506,7 @@ button[data-working]::after{content:"";display:inline-block;width:11px;height:11
  <a class="hb" href="battle-lab.html" title="Open the Battle Lab">Lab</a>
  <a class="hb" href="admin.html" title="Back to Admin">Admin</a>
 </header>
-<button type="button" id="actbar" hidden></button><div id="qbar" hidden></div><input type="file" id="upfile" accept="image/png,image/jpeg,image/webp" hidden><input type="file" id="upvidfile" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm" hidden>
+<button type="button" id="actbar" hidden></button><div id="qbar" hidden></div><input type="file" id="upfile" accept="image/png,image/jpeg,image/webp" hidden><input type="file" id="bldpicfile" accept="image/png,image/jpeg,image/webp" hidden><input type="file" id="upvidfile" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm" hidden>
 <div id="searchbar" hidden><input type="search" id="q" placeholder="Search moves, monsters, statuses, rules" autocomplete="off"><div id="sflt"><button type="button" class="chip" data-sf="all" aria-pressed="true">All</button><button type="button" class="chip" data-sf="plan" aria-pressed="false">Planned</button></div></div>
 <nav id="tabs" role="tablist"></nav>
 <div id="panes"><div id="list"><div id="boot">Loading the game's battle data...</div></div><div id="detail"></div></div>
@@ -749,7 +752,8 @@ const TABS=[
  ['family','Family','<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M14.5 20c0-2.6 1.2-5 3.5-5s4 2 4 5"/>'],
  ['monsters','Monsters','<path d="M5 20V10a7 7 0 0114 0v10l-2.3-2-2.4 2-2.3-2-2.3 2-2.4-2z"/><circle cx="9.5" cy="10" r="1"/><circle cx="14.5" cy="10" r="1"/>'],
  ['glossary','Statuses','<path d="M4 6h16M4 12h16M4 18h10"/>'],
- ['anims','Animations','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>']
+ ['anims','Animations','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>'],
+ ['settings','Settings','<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>']
 ];
 let RULES=[],tab='rules',sel='',vibeSel={},glossKind='',animFilter='all';
 function build(){
@@ -767,7 +771,7 @@ function route(){
   if(!sel&&wide()) sel=firstOf(tab);
   renderDetail();
 }
-function firstOf(t){return t==='rules'?RULES[0].id:t==='family'?Object.keys(B3_CAST)[0]:t==='monsters'?Object.keys(B3_FOES)[0]:t==='anims'?Object.keys(B3_CAST)[0]:'';}
+function firstOf(t){return t==='rules'?RULES[0].id:t==='family'?Object.keys(B3_CAST)[0]:t==='monsters'?Object.keys(B3_FOES)[0]:t==='anims'?Object.keys(B3_CAST)[0]:t==='settings'?'picture':'';}
 let routed=null;
 function go(t,id){const h='#'+t+(id?'/'+encodeURIComponent(id):'');if(location.hash!==h)location.hash=h;routed=location.hash;route();}
 addEventListener('hashchange',()=>{if(location.hash!==routed){routed=location.hash;route();}});
@@ -794,6 +798,8 @@ function renderList(){
     h='<div class="chips">'+['',...kinds,'hazard'].map(k=>'<button type="button" class="chip" data-kind="'+k+'" style="min-height:36px;'+(glossKind===k?'background:var(--accent);color:var(--on-accent)':'')+'">'+(k?cap(k)+'s':'All')+'</button>').join('')+'</div>';
     const rows=glossRows().filter(s=>!glossKind||s.kind===glossKind);
     h+='<div class="grp">'+rows.length+' entries</div>'+rows.map(s=>rowHtml('glossary',s.id,s.name,esc(s.desc||''),'','<span class="badge">'+esc(s.kind)+'</span>')).join('');
+  }else if(tab==='settings'){
+    h='<div class="grp">'+esc(W('settings.list_h'))+'</div>'+['picture','video'].map(k=>rowHtml('settings',k,W('settings.kind_'+k),esc(W('settings.kind_'+k+'_sub')))).join('');
   }else if(tab==='anims'){
     const tot=ANIMS.length,v=ANIMS.filter(a=>a.video).length,cn=moveCounts();
     h=(MANI?rowHtml('anims','todo','What Tom has to do',esc(MANI.summary.decide.reduce((n,g)=>n+(g.count?1:0),0)+' decisions waiting, '+MANI.counts.moves+' moves in the manifests'),''):'')+notifyHtml()+moveSummaryHtml(cn)+'<p class="hint" style="margin:0 2px 10px">'+v+' of '+tot+' animations are videos. Tap a name, play an animation, and send Claude a note on it.</p>';
@@ -906,6 +912,7 @@ function renderDetail(){
   else if(tab==='monsters'&&B3_FOES[sel]){title=B3_FOES[sel].name;h=foeHtml(sel);}
   else if(tab==='monsters'&&planOf('foe').some(x=>x.id===sel)){const P=planOf('foe').find(x=>x.id===sel);title=P.name+' (planned)';h=plannedFoeHtml(P);}
   else if(tab==='glossary'){const s=glossRows().find(x=>x.id===sel);if(s){title=s.name;h=statusHtml(s);}}
+  else if(tab==='settings'&&(sel==='picture'||sel==='video')){title=W('settings.kind_'+sel);h=setsHtml(sel);}
   else if(tab==='anims'&&sel==='todo'){title='What Tom has to do';h=todoHtml();}
   else if(tab==='anims'){title=ownerName(sel)+': animations';h=animsHtml(sel);}
   if(!h){D.classList.remove('open');D.innerHTML='';return;}
@@ -1146,7 +1153,7 @@ const qBusy=a=>{const c=qCur(a.id);return !!c&&c.state!=='cancelled'&&!(c.state=
 // movebench13: a move whose spec says it has its own start picture (Hero hands edited, made in the Art Library) is made from THAT picture: its file art/clips/start/<who>-<move>.png
 const ownStartPath=a=>{try{if(!a||a.kind!=='move')return '';const sp=wbSpecOf(a.id),t=sp&&sp.start;return t&&t.picture==='own'&&(t.held||(t.worn&&t.worn.length))?'art/clips/start/'+a.owner+'-'+slugOf(a.id).replace(/^move-/,'')+'.png':'';}catch(e){return '';}};
 const OWNHAVE={};
-function ownHave(path){if(!(path in OWNHAVE)){OWNHAVE[path]=null;fetch(path+'?t='+Date.now(),{method:'HEAD',cache:'no-store'}).then(r=>{OWNHAVE[path]=r.ok;}).catch(()=>{OWNHAVE[path]=false;}).then(()=>{try{if(typeof qPaint==='function')qPaint();if(typeof wbStartPaint==='function'&&WB.a)wbStartPaint();moveRefresh();}catch(e){}});}return OWNHAVE[path];}
+function ownHave(path){if(!(path in OWNHAVE)){OWNHAVE[path]=null;fetch(path+'?t='+Date.now(),{method:'HEAD',cache:'no-store'}).then(r=>{OWNHAVE[path]=r.ok;}).catch(()=>{OWNHAVE[path]=false;}).then(()=>{try{if(typeof qPaint==='function')qPaint();if(typeof bldPicsPaint==='function')bldPicsPaint();if(typeof wbStartPaint==='function'&&WB.a)wbStartPaint();moveRefresh();}catch(e){}});}return OWNHAVE[path];}
 const qStartReadyA=a=>{const p=ownStartPath(a);return p?ownHave(p)===true:qStartReady(a.owner);};
 function qStartReady(who){const o=(GUIDE&&GUIDE.owners&&GUIDE.owners[who])||{};return !!o.start||qPics(who).some(i=>i.state==='done');}   // D10: usable the moment its row is done
 function qPicSrc(who){   // the start picture to show: the file on main, or the one on branch guidegen when the row says so (read once, kept as a local picture)
@@ -1165,6 +1172,18 @@ function qAhead(it){return qItems().filter(x=>x.state==='queued'&&x.lane===it.la
 function qLine(it,ctx){   // ctx: sheet (all the buttons), list or act (a decision opens the sheet)
   const pic=isPic(it),up=it.kind==='upload',own=it.kind==='video'&&it.route==='own',ew=own&&!!it.edit,U=it.use||null,an=ANIM_BY[it.anim],price=pic?0.15:own?0:((an&&vidPrice(an,G(an)))||0.5);
   const o={t:'',since:'',cls:'wait',btns:[]},mk=(a,l)=>({a,l});
+  if(it.kind==='prop'){   // partsflow2: a picture of a character holding a prop; the move's Pictures step has the buttons, this line only tells where it stands
+    const U=it.use||null;
+    if(it.state==='queued'){o.t=W('build.p_queued');o.btns=[mk('cancel',W('build.p_cancel'))];}
+    else if(it.state==='making')o.t=W('build.p_making');
+    else if(it.state==='checking')o.t=W('build.p_checking');
+    else if(it.state==='cancelled')o.t=W('build.p_cancelled');
+    else if(it.state==='failed'){o.cls='bad';o.t=W('build.p_failed',{why:[it.why,it.do].filter(Boolean).join(' ')});o.btns=[mk('open',W('build.p_open'))];}
+    else if(qUseNow(it)){o.t=W('build.p_putting');o.since=U.since||U.at;}
+    else if(U&&U.state==='live'){o.cls='good';o.t=W('build.p_live');}
+    else{o.cls='good';o.t=W('build.p_done');o.btns=[mk('open',W('build.p_open'))];}
+    return o;
+  }
   if(it.state==='queued'){
     const worker=qItems().some(x=>x.lane===it.lane&&(x.state==='making'||x.state==='checking')),ahead=qAhead(it);
     o.t=Date.now()-tms(it.since)>90000&&!worker?'Queued. GitHub is slow to start. It will start by itself.':ahead?'Queued. '+ahead+' ahead of it.':'Queued. Starts in under a minute.';
@@ -1339,7 +1358,7 @@ function qActHtml(){
   if(!rows.length)return pr||'<p class="hint">Nothing is being made.</p>';
   return pr+rows.map(i=>{
     const an=ANIM_BY[i.anim],who=i.who||(an&&an.owner)||'',pic=isPic(i),key='act:'+i.id;
-    const nm=pic?ownerName(who)+': start picture':ownerName(who)+': '+(an?an.name:i.anim);
+    const nm=pic?ownerName(who)+': start picture':i.kind==='prop'?ownerName(who)+': picture for '+(an?an.name:i.anim):ownerName(who)+': '+(an?an.name:i.anim);
     return '<div class="card qact"><button type="button" class="qname" '+(pic?'data-go="anims" data-id="'+esc(who)+'"':'data-anim="'+esc(i.anim)+'"')+'>'+esc(nm)+'</button>'+qLineHtml(i,'act',key)+qErrHtml(key)+'</div>';
   }).join('');
 }
@@ -1362,6 +1381,7 @@ function qPaint(){   // every status line on the screen is changed where it stan
     if(PL.a&&$('gtl')){const c=$('gtcnt'),x=takeCount(PL.a);if(c){c.hidden=!x;if(c.textContent!==x)c.textContent=x;}qSetH($('gtl'),takeListHtml(PL.a));}
     const gw=$('gtwhen');if(gw&&GCUR.t){const x=takeWhen(GCUR.t);if(x&&gw.textContent!==x)gw.textContent=x;}
   }
+  if($('bldpics')&&typeof bldPicsPaint==='function')bldPicsPaint();   // partsflow2: the Pictures step follows the queue
   qClocks();
 }
 // ---- the one reader ----
@@ -2417,6 +2437,7 @@ function bldMergePlan(sec,pl){   // partsflow1: put the plan on the file's assem
   A.parts=pl.parts.map(q=>{const o=old[q.id]||{},r=Object.assign({},o,q);if(!(r.plays>1))delete r.plays;['reuse','reverse','edited','make'].forEach(k=>{if(r[k]===undefined||r[k]===null||r[k]===false)delete r[k];});return r;});
   if(pl.pictures&&pl.pictures.length)A.pictures=pl.pictures;else delete A.pictures;
   if(pl.plan)A.plan=pl.plan;else delete A.plan;
+  if(pl.settings&&Object.keys(pl.settings).length)A.settings=pl.settings;else if('settings' in pl||!A.settings)delete A.settings;   // partsflow2: the move's own picture and video settings
   if(typeof A.budget!=='number')A.budget=Math.max(1,Math.min(12,Math.round(bldLen(A.parts)*10)/10));
   sec.assembly=A;
 }
@@ -2430,7 +2451,7 @@ const bldHas=a=>!!(a&&a.id&&String(a.id).indexOf('move:')===0&&PLANS&&PLANS.plan
 const bldLen=parts=>Math.round(((parts||[]).reduce((t,q)=>t+(+q.budget||0)*(+q.plays||1),0)+((parts||[]).some(q=>q.at==='target')?.4:0))*100)/100;
 function bldPick(A){
   if(!A||!A.parts||!A.parts.length)return null;
-  return {parts:A.parts.map(q=>{const o={};BLD_PARTF.forEach(k=>{if(q[k]!==undefined&&q[k]!==null)o[k]=q[k];});return o;}),pictures:A.pictures||[],plan:A.plan||null};
+  return {parts:A.parts.map(q=>{const o={};BLD_PARTF.forEach(k=>{if(q[k]!==undefined&&q[k]!==null)o[k]=q[k];});return o;}),pictures:A.pictures||[],plan:A.plan||null,settings:A.settings||null};
 }
 function bldChanged(){return JSON.stringify(bldPick(WB.draft&&WB.draft.assembly))!==JSON.stringify(bldPick(WB.base&&WB.base.assembly));}
 // The plan on screen: the draft's own (once Tom has touched it, or a move built by hand) else the written proposal.
@@ -2439,13 +2460,13 @@ function bldWork(){
   if(A&&A.parts&&A.parts.length&&(A.plan||!E.plan||E.source==='file')){
     const pk=bldPick(A),built=!A.plan&&A.parts.every(q=>q.clip),ep={};((E.plan&&E.plan.parts)||[]).forEach(q=>ep[q.id]=q);
     pk.parts.forEach(q=>{const e=ep[q.id]||{};['action','first','last'].forEach(k=>{if(q[k]===undefined&&e[k]!==undefined)q[k]=e[k];});});   // a move built by hand: the words come from its plan entry
-    return {parts:pk.parts,pictures:pk.pictures.length?pk.pictures:(E.plan.pictures||[]),plan:Object.assign({engine:E.plan.engine,note:E.plan.note},A.plan||{}),built,source:A.plan?'saved':E.source,at:E.at};
+    return {parts:pk.parts,pictures:bldLegacyPic(pk.pictures.length?pk.pictures:(E.plan.pictures||[])),plan:Object.assign({engine:E.plan.engine,note:E.plan.note},A.plan||{}),settings:A.settings||null,built,source:A.plan?'saved':E.source,at:E.at};
   }
-  const p=wbClone(E.plan);return {parts:p.parts,pictures:p.pictures||[],plan:{engine:p.engine,note:p.note,approved:null},built:false,proposed:true,source:E.source,at:E.at};
+  const p=wbClone(E.plan);return {parts:p.parts,pictures:bldLegacyPic(p.pictures||[]),plan:{engine:p.engine,note:p.note,approved:null},settings:(A&&A.settings)||null,built:false,proposed:true,source:E.source,at:E.at};
 }
 function bldSlot(){const a=WB.a,S=a&&typeof B3_SKILLS!=='undefined'&&B3_SKILLS[String(a.id).replace(/^move:/,'')];return S&&S.slot||'';}
 function bldSet(fn,edited){   // change the plan: one undo step, the approval is cleared, the changed part is marked
-  const cur=bldWork();if(!cur)return;const p=wbClone({parts:cur.parts,pictures:cur.pictures,plan:cur.plan}),now=new Date().toISOString();
+  const cur=bldWork();if(!cur)return;const p=wbClone({parts:cur.parts,pictures:cur.pictures,plan:cur.plan,settings:cur.settings||null}),now=new Date().toISOString();
   fn(p);
   if(p.plan&&p.plan.approved){p.plan.approved=null;delete p.plan.by;}
   if(edited){const q=p.parts.find(x=>x.id===edited);if(q)q.edited=now;}
@@ -2482,8 +2503,10 @@ function bldPaint(){
   const w=bldWork();if(!w){host.innerHTML='<p class="hint">'+esc(W('build.none'))+'</p>';return;}
   const st=bldStatus(w),lim=WB_LIMIT[bldSlot()]||0,len=bldLen(w.parts),over=lim&&len>lim,slot=bldSlot();
   const SN={basic:'Basic',s1:'first skill',s2:'second skill',cap:'Capstone'};
+  const okPlan=!!(w.plan&&w.plan.approved||w.built);
   let h='<ol class="bldchips"><li class="chip on" aria-current="step">1 '+esc(W('build.step1'))+'</li>'
-   +[[2,W('build.step2'),W('build.lock2')],[3,W('build.step3'),W('build.lock3')],[4,W('build.step4'),W('build.lock4')]].map(x=>'<li class="chip lock" title="'+esc(x[2])+'">'+x[0]+' '+esc(x[1])+'<span class="lk">'+esc(W('build.locked'))+'</span></li>').join('')+'</ol>';
+   +(okPlan?'<li class="chip on" id="bldchip2" data-bldgo="bldpics" title="'+esc(W('build.step2_tip'))+'">2 '+esc(W('build.step2'))+'</li>':'<li class="chip lock" id="bldchip2" title="'+esc(W('build.lock2'))+'">2 '+esc(W('build.step2'))+'<span class="lk">'+esc(W('build.locked2'))+'</span></li>')
+   +[[3,W('build.step3'),W('build.lock3')],[4,W('build.step4'),W('build.lock4')]].map(x=>'<li class="chip lock" title="'+esc(x[2])+'">'+x[0]+' '+esc(x[1])+'<span class="lk">'+esc(W('build.locked'))+'</span></li>').join('')+'</ol>';
   h+='<p class="hint bldsrc">'+esc(w.built?W('build.source_file'):w.source==='model-draft'?W('build.source_model'):W('build.source_draft'))+'</p>';
   h+='<div class="bldstatus '+st.k+'" id="bldst"><b>'+esc(st.t)+'</b></div>';
   h+='<div class="bldlen'+(over?' over':'')+'" id="bldlen"><div class="bldbar"><i style="width:'+Math.min(100,lim?len/lim*100:100)+'%"></i></div><span>'+esc(lim?(over?W('build.len_over',{len:len,over:Math.round((len-lim)*100)/100,slot:SN[slot]||slot,limit:lim}):W('build.len',{len:len,slot:SN[slot]||slot,limit:lim})):W('build.len_nolimit',{len:len}))+'</span></div>';
@@ -2493,10 +2516,11 @@ function bldPaint(){
   const eng=(w.plan&&w.plan.engine)||[];if(eng.length)h+='<div class="card"><div class="k">'+esc(W('build.game_h'))+'</div><ul class="bldlist">'+eng.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
   const nt=(w.plan&&w.plan.note)||'';if(nt)h+='<div class="card"><div class="k">'+esc(W('build.note_h'))+'</div><p>'+esc(nt)+'</p></div>';
   h+='<p><button type="button" class="gold" data-bld="approve" id="bldapprove"'+(w.plan&&w.plan.approved||w.built?' disabled':'')+'>'+esc(w.plan&&w.plan.approved||w.built?W('build.approved_btn'):W('build.approve'))+'</button></p>';
+  h+='<section class="bldstep" id="bldpics"></section>';
   h+='<div class="card" id="bldrw"><div class="k">'+esc(W('build.rewrite_h'))+'</div><textarea id="bldnote" rows="3" placeholder="'+esc(W('build.rewrite_ph'))+'"></textarea><p><button type="button" data-bld="rewrite" id="bldrewrite">'+esc(W('build.rewrite_btn'))+'</button></p><p class="err" id="blderr"></p><div id="bldres"></div></div>';
   host.innerHTML=h;
   const c=$('bldstat');if(c)c.textContent=w.plan&&w.plan.approved||w.built?'✓':'';
-  bldShow();
+  bldShow();bldPicsPaint();
 }
 // ---- Rewrite: the request, the wait and the answer
 let BQ=[],BA={};try{BQ=JSON.parse(lsGet('aot-guide-bq')||'[]')||[];BA=JSON.parse(lsGet('aot-guide-ba')||'{}')||{};}catch(e){BQ=[];BA={};}
@@ -2538,7 +2562,7 @@ function bldAct(b){
   const k=b.dataset.bld,a=WB.a;if(!a)return;
   if(k==='redo'){wbShow('build');return;}
   if(k==='approve'){const w=bldWork();if(!w||!w.parts.length)return;
-    const p={parts:wbClone(w.parts).map(q=>{delete q.edited;return q;}),pictures:w.pictures,plan:Object.assign({},w.plan,{approved:new Date().toISOString(),by:'tom'})};
+    const p={parts:wbClone(w.parts).map(q=>{delete q.edited;return q;}),pictures:w.pictures,plan:Object.assign({},w.plan,{approved:new Date().toISOString(),by:'tom'}),settings:w.settings||null};
     WB.undo.push(JSON.stringify(WB.draft));if(WB.undo.length>60)WB.undo.shift();WB.confirm=false;WB.msg=null;bldMergePlan(WB.draft,p);wbSend();wbPaint();bldPaint();return;}
   if(k==='rewrite')return bldRewrite();
   if(k==='keep'){delete BA[a.id];bldSave();return bldShow();}
@@ -2557,6 +2581,229 @@ document.addEventListener('change',e=>{
     else if(f==='at')q.at=t.value==='target'?'target':'home';
     else if(f==='plays')q.plays=Math.max(1,Math.min(4,+t.value||1));
     if(!(q.plays>1))delete q.plays;},id);
+});
+// ---------------------------------------------------------------- partsflow2: Step 2, Pictures (claude/parts-flow-plan.md sections 3, 5 and 5a)
+// One card for every picture the approved plan needs. A picture belongs to the character: art/clips/start/<who>-<id>.png, shared by every move that names the same id.
+// A picture already on main shows as Have it and is not made again. A missing one has Make this picture with its price (ONE picture per tap, never a second try on its own) and
+// Upload my own. The row is kind `prop` in the queue (tools/guidegen/worker.py run_prop): made on fal from the character's standard picture with the settings of
+// data/guide-defaults.json (part, move, character, defaults), then set on the standard picture as one piece for free, kept on branch guidegen; Use this one puts it on main.
+let GDEF=null,GDEF_P=null,BPT='';
+function bldDefLoad(){
+  if(GDEF_P)return GDEF_P;
+  GDEF_P=Promise.all([fetch('data/guide-defaults.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()),fetch('tools/art-library/prompts/hero-leftfacing-magenta-prop-v2.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.text())])
+    .then(([d,x])=>{GDEF=d;BPT=x;try{bldPicsPaint();if(tab==='settings'&&sel)renderDetailKeep();}catch(e){}}).catch(()=>{GDEF_P=null;});
+  return GDEF_P;
+}
+const BLD_PSET=['resolution','thinking_level','aspect_ratio','output_format','safety_tolerance'];
+const bldPicPath=(who,id)=>'art/clips/start/'+who+'-'+id+'.png';
+function bldLegacyPic(list){   // a move that still has its own start picture (start.picture own, movebench13) shows it as one of the pictures; no move has one today
+  const s=WB.draft&&WB.draft.start;if(!s||s.picture!=='own'||!s.held||!WB.a)return list;
+  const id=slugOf(WB.a.id).replace(/^move-/,'').replace(/-/g,'_');
+  return list.some(x=>x.id===id)?list:list.concat([{id,who:WB.a.owner,holds:s.held,hand:'near',other_hand:'stays open and empty'}]);
+}
+function bldResolve(kind,who){   // part, move, character, defaults: the first one that has the value wins (tools/guidegen/defaults.py resolve is the same rule)
+  const w=bldWork(),mv=(w&&w.settings&&w.settings[kind])||{},ch=((GDEF.characters||{})[who]||{})[kind]||{},df=GDEF.defaults[kind],vals={},from={};
+  Object.keys(df).forEach(k=>{const L=[['move',mv],['character',ch],['default',df]].find(l=>l[1][k]!==undefined&&l[1][k]!==null);vals[k]=L[1][k];from[k]=L[0];});
+  return {vals,from};
+}
+const bldPicPrice=v=>{const t=GDEF.prices.picture;return +((t[v.thinking_level]||t.medium)[v.resolution]||0);};
+function bldPicPrompt(pic){   // what will be sent: the template of the tool with the plan's own words in its fields (tools/guidegen/propfit.py fill_prompt does the same; build_test checks they agree)
+  const his={tom:'his',tnb:'his',boppy:'his',justin:'his',nara:'its'}[pic.who]||'her',she={his:'He',its:'It'}[his]||'She';
+  const f={SHE:she,HIS:his,HIS_CAP:his.charAt(0).toUpperCase()+his.slice(1),PROP:pic.holds||'',NEAR_OR_FAR:(pic.hand||'')+' hand',HEIGHT:pic.height||'at chest height, in front of the body',OTHER_HAND:pic.other_hand||''};
+  let o=BPT;Object.keys(f).forEach(k=>{o=o.split('{'+k+'}').join(f[k]);});return o;
+}
+const bldPicRows=(a,pic)=>qItems().filter(i=>i.kind==='prop'&&i.who===pic.who&&i.picture===pic.id&&!goneCancel(i)).sort((x,y)=>String(x.at).localeCompare(String(y.at))||String(x.id).localeCompare(String(y.id)));
+const bldSpent=a=>qItems().filter(i=>i.kind==='prop'&&i.anim===a.id).reduce((n,i)=>n+(+i.cost||0)+((i.state==='making'||i.state==='checking')&&!(+i.cost)?(+((i.settings&&GDEF)?bldPicPrice(i.settings):0)):0),0);
+const bldUseNow=i=>!!(i.use&&(i.use.state==='wanted'||i.use.state==='applying'));
+function bldPicSrc(row){   // the made picture: read once from branch guidegen and kept as a local picture (it is on main only after Use this one)
+  const res=row.result||{};if(!res.path)return '';if(res.main)return bldPicPath(row.who,row.picture);
+  const k=res.path+'@'+row.at;if(k in PICURL)return PICURL[k]==='x'?'':PICURL[k];
+  PICURL[k]='';
+  ghGetB64(res.path,'guidegen').then(b=>{const u=atob(b),a=new Uint8Array(u.length);for(let i=0;i<u.length;i++)a[i]=u.charCodeAt(i);PICURL[k]=URL.createObjectURL(new Blob([a],{type:'image/png'}));bldPicsPaint();}).catch(()=>{PICURL[k]='x';});
+  return '';
+}
+function bldRowHtml(pic,row,price,key){
+  const at='data-bldp="'+esc(pic.id)+'" data-bldr="'+esc(row.id)+'"';let t='',cls='wait',btns='';
+  const mk=(a,l,g)=>'<button type="button"'+(g?' class="gold"':'')+' data-bldpa="'+a+'" '+at+'>'+esc(l)+'</button>';
+  if(row.state==='queued'){t=W('build.p_queued');btns=mk('cancel',W('build.p_cancel'));}
+  else if(row.state==='making'){t=W('build.p_making');}
+  else if(row.state==='checking'){t=W('build.p_checking');}
+  else if(row.state==='cancelled'){t=W('build.p_cancelled');}
+  else if(row.state==='failed'){cls='bad';t=W('build.p_failed',{why:[row.why,row.do].filter(Boolean).join(' ')});btns=mk('make',W('build.p_again',{price:money(price)}),0)+mk('up',W('build.p_upload'),0);}
+  else if(row.state==='done'){
+    cls='good';const U=row.use||null,src=bldPicSrc(row),res=row.result||{};
+    if(bldUseNow(row))t=W('build.p_putting');
+    else if(U&&U.state==='live'){t=W('build.p_live');}
+    else{t=W(res.own?'build.p_done_own':'build.p_done');btns=mk('use',W('build.p_use'),1)+mk('make',W('build.p_another',{price:money(price)}),0)+mk('up',W('build.p_upload_other'),0);
+      if(U&&U.state==='failed')t=W('build.p_notlive',{why:U.why||''});}
+    return '<div class="bldrow2 '+cls+'" data-row="'+esc(row.id)+'">'+(src?'<img class="bldthumb" alt="" src="'+esc(src)+'">':'<span class="bldthumb ph"></span>')+'<div><p class="bldline">'+esc(t)+'</p>'
+      +((res.fit||[]).length&&!(U&&U.state==='live')?'<ul class="bldlist bldfit">'+res.fit.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')
+      +((res.checks||[]).length&&!(U&&U.state==='live')?'<ul class="bldlist bldfit">'+res.checks.map(c=>'<li>'+esc((c.ok?'':W('build.p_check_bad')+' ')+c.say)+'</li>').join('')+'</ul>':'')
+      +(btns?'<p class="qbtns">'+btns+'</p>':'')+qErrHtml(key)+'</div></div>';
+  }
+  return '<div class="bldrow2 '+cls+'" data-row="'+esc(row.id)+'"><div><p class="bldline">'+esc(t)+'</p>'+(btns?'<p class="qbtns">'+btns+'</p>':'')+qErrHtml(key)+'</div></div>';
+}
+function bldPicCard(pic,w){
+  const who=pic.who||(WB.a&&WB.a.owner),key='bldpic:'+pic.id,path=bldPicPath(who,pic.id),have=ownHave(path)===true,rows=bldPicRows(WB.a,pic);
+  const S=bldResolve('picture',who),price=bldPicPrice(S.vals);
+  const showRows=rows.filter(r=>r.state!=='done'||!(r.use&&r.use.state==='live')||!have);
+  const busy=rows.some(r=>r.state==='queued'||r.state==='making'||r.state==='checking');
+  let h='<div class="card bldpic" data-pic="'+esc(pic.id)+'"><div class="k">'+esc(pic.id==='hero'?W('build.pic_hero',{who:ownerName(who)}):W('build.pic_title',{who:ownerName(who),holds:pic.holds||pic.id}))+'</div>';
+  if(pic.id!=='hero')h+='<p class="hint">'+esc(W('build.pic_hand',{hand:pic.hand==='far'?W('build.hand_far'):W('build.hand_near'),other:pic.other_hand||''}))+'</p>';
+  if(have)h+='<div class="bldrow2 good"><img class="bldthumb" alt="" src="'+esc(path)+'"><div><p class="bldline"><b>'+esc(W('build.p_have'))+'</b> '+esc(W('build.p_have_why'))+'</p></div></div>';
+  else if(pic.id==='hero')h+='<p class="bldline">'+esc(W('build.p_hero_missing'))+'</p>';
+  h+=showRows.map(r=>bldRowHtml(pic,r,price,key)).join('');
+  if(!have&&pic.id!=='hero'&&!busy&&!rows.some(r=>r.state==='done'&&!(r.use&&r.use.state==='live'))){
+    const at='data-bldp="'+esc(pic.id)+'"';
+    h+='<p class="qbtns"><button type="button" class="gold" data-bldpa="make" '+at+'>'+esc(W('build.p_make',{price:money(price)}))+'</button><button type="button" data-bldpa="up" '+at+'>'+esc(W('build.p_upload'))+'</button></p>'+qErrHtml(key);
+  }
+  if(pic.id!=='hero'){let pr='';try{pr=bldPicPrompt(Object.assign({who},pic));}catch(e){}
+    h+='<details class="bldwhat" data-k="what-'+esc(pic.id)+'"><summary>'+esc(W('build.p_sent'))+'</summary><pre class="bldprompt" id="bldpr-'+esc(pic.id)+'">'+esc(pr)+'</pre><p class="hint">'+esc(W('build.p_sent_with',{endpoint:S.vals.endpoint,res:S.vals.resolution,think:S.vals.thinking_level}))+'</p></details>';}
+  return h+'</div>';
+}
+function bldSettingsHtml(){
+  const w=bldWork(),a=WB.a,who=(w.pictures[0]&&w.pictures[0].who)||a.owner,S=bldResolve('picture',who),al=GDEF.allowed.picture;
+  const row=k=>{const cur=S.vals[k],df=GDEF.defaults.picture[k],isMove=S.from[k]==='move';
+    return '<label class="bldset"><span>'+esc(W('settings.names.'+k))+'</span><select data-bldset="'+k+'">'+al[k].map(v=>'<option value="'+esc(v)+'"'+(String(v)===String(cur)?' selected':'')+'>'+esc(String(v)+(String(v)===String(df)?' ('+W('settings.default_word')+')':''))+'</option>').join('')+'</select>'
+      +'<span class="hint">'+esc(isMove?W('build.set_from_move'):S.from[k]==='character'?W('build.set_from_char'):W('build.set_from_default'))+'</span></label>';};
+  return '<details class="bldwhat" id="bldsets" data-k="sets"><summary>'+esc(W('build.set_h'))+'</summary><p class="hint">'+esc(W('build.set_hint',{price:money(bldPicPrice(S.vals))}))+'</p>'+BLD_PSET.map(row).join('')
+    +'<p><button type="button" data-bldpa="setreset" id="bldsetreset"'+((w.settings&&w.settings.picture&&Object.keys(w.settings.picture).length)?'':' disabled')+'>'+esc(W('build.set_reset'))+'</button></p></details>';
+}
+function bldPicsPaint(){
+  const host=$('bldpics'),a=WB.a;if(!host||!a)return;
+  const w=bldWork();if(!w)return;
+  if(!(w.plan&&w.plan.approved||w.built)){host.innerHTML='<div class="card"><div class="k">2 '+esc(W('build.step2'))+'</div><p class="hint">'+esc(W('build.step2_wait'))+'</p></div>';return;}
+  if(!GDEF){host.innerHTML='<p class="hint">'+esc(W('build.step2_loading'))+'</p>';bldDefLoad();return;}
+  const pics=(w.pictures&&w.pictures.length?w.pictures:[{id:'hero',who:a.owner}]).map(x=>Object.assign({who:a.owner},x));
+  const need=pics.filter(x=>x.id!=='hero'&&ownHave(bldPicPath(x.who,x.id))!==true).length;
+  const sp=bldSpent(a);
+  let h='<h4 class="bldh2">2 '+esc(W('build.step2'))+'</h4><p class="hint">'+esc(W('build.step2_hint'))+'</p>'
+    +'<p class="bldspent" id="bldspent"><b>'+esc(W('build.spent',{money:money(sp)}))+'</b> '+esc(need?W('build.p_need',{n:need}):W('build.p_all'))+'</p>'+bldSettingsHtml();
+  h+=pics.map(x=>bldPicCard(x,w)).join('');
+  if(host.dataset.h===h)return;   // nothing changed: the thumbnails, the folds and the scroll are left alone (qPaint calls this on every status change)
+  const open=[...host.querySelectorAll('details[open]')].map(d=>d.dataset.k);
+  host.dataset.h=h;host.innerHTML=h;
+  host.querySelectorAll('details').forEach(d=>{if(open.includes(d.dataset.k))d.open=true;});
+}
+// ---- the taps
+async function bldMakePic(pid,retry){
+  const a=WB.a,w=bldWork(),pic=w&&w.pictures.find(x=>x.id===pid),key='bldpic:'+pid;if(!pic||!GDEF)return;
+  const who=pic.who||a.owner;if(QBUSY['prop:'+who+pid])return;QBUSY['prop:'+who+pid]=1;
+  try{
+    if(!(lsGet(TOKEN)||Q.get('gh'))){qErr(key,W_X2);return;}
+    const S=bldResolve('picture',who),secs=Math.floor(Date.now()/1000),id='pp-'+who+'-'+pid.replace(/_/g,'-')+'-'+secs;
+    await qAdd([{id,kind:'prop',lane:'pic',anim:a.id,who,picture:pid,pic:{id:pid,who,holds:pic.holds||'',hand:pic.hand||'none',other_hand:pic.other_hand||'',height:pic.height||''},prompt:bldPicPrompt(Object.assign({who},pic)),settings:S.vals,cap:0.3}],'guide: add '+id);
+    qPoke();
+  }catch(e){if(!(e instanceof QRefused))qErr(key,e.message===W_X2?W_X2:W_X1);else qRead();}
+  finally{QBUSY['prop:'+who+pid]=0;bldPicsPaint();}
+}
+async function bldUsePic(rid){
+  const key='bldpic:'+((qItems().find(i=>i.id===rid)||{}).picture||'');
+  try{
+    await storeUpdate(doc=>{const r=doc.items[rid];if(!r||r.kind!=='prop'||r.state!=='done')throw new QRefused('not ready');const u=r.use;if(u&&(u.state==='wanted'||u.state==='applying'||u.state==='live'))return;
+      r.use={state:'wanted',at:nowIso(),since:nowIso(),build:'',why:''};},'guide: use '+rid);
+    qPokeApply();
+  }catch(e){qErr(key,e instanceof QRefused?W_X1:(e.message===W_X2?W_X2:W_X1));}
+  bldPicsPaint();
+}
+let BLUP='';
+function bldPickFile(pid){BLUP=pid;const f=$('bldpicfile');f.value='';f.click();}
+async function bldUpChosen(file){
+  const pid=BLUP,a=WB.a,w=bldWork(),pic=w&&w.pictures.find(x=>x.id===pid),key='bldpic:'+pid;if(!file||!pic)return;
+  const who=pic.who||a.owner;
+  if(!/^image\//.test(file.type||'')){qErr(key,W_UP1);return;}
+  if(file.size>UP_MAX){qErr(key,W_UP3);return;}
+  if(QBUSY['propup:'+who+pid])return;QBUSY['propup:'+who+pid]=1;
+  try{
+    const tok=lsGet(TOKEN);if(!tok&&!Q.get('gh')){qErr(key,W_X2);return;}
+    const sub=(file.type.split('/')[1]||'png').toLowerCase().replace(/[^a-z0-9]/g,''),ext=sub==='jpeg'?'jpg':sub||'png',secs=Math.floor(Date.now()/1000);
+    const path='uploads/prop-'+who+'-'+pid.replace(/_/g,'-')+'-'+secs+'.'+ext,u=new Uint8Array(await file.arrayBuffer());let b='';
+    for(let i=0;i<u.length;i+=0x8000)b+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));
+    const r=await fetch(GH()+'/repos/'+REPO+'/contents/'+path,{method:'PUT',headers:{Authorization:'Bearer '+(tok||'test'),Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({message:'guide: upload '+who+' '+pid+' [skip ci]',content:btoa(b),branch:'guidegen'})});
+    if(!r.ok)throw new Error('GitHub '+r.status);
+    await qAdd([{id:'pu-'+who+'-'+pid.replace(/_/g,'-')+'-'+secs,kind:'prop',lane:'pic',anim:a.id,who,picture:pid,pic:{id:pid,who,holds:pic.holds||'',hand:pic.hand||'none',other_hand:pic.other_hand||''},upload:path,note:'Your own picture',cap:0}],'guide: add pu-'+who+'-'+pid+'-'+secs);
+    qPoke();
+  }catch(e){if(!(e instanceof QRefused))qErr(key,W_X1);else qRead();}
+  finally{QBUSY['propup:'+who+pid]=0;bldPicsPaint();}
+}
+function bldSetSetting(k,v){   // the move's own value; it is stored only when it differs from what the character and the defaults give, and dropped when it matches again
+  const w=bldWork();if(!w||!GDEF)return;const who=(w.pictures[0]&&w.pictures[0].who)||WB.a.owner,al=GDEF.allowed.picture[k];if(!al)return;
+  const val=al.find(x=>String(x)===String(v));if(val===undefined)return;
+  const A=WB.draft&&WB.draft.assembly;if(!A)return;
+  const lower=(((GDEF.characters||{})[who]||{}).picture||{})[k],base=lower!==undefined&&lower!==null?lower:GDEF.defaults.picture[k];
+  WB.undo.push(JSON.stringify(WB.draft));if(WB.undo.length>60)WB.undo.shift();WB.confirm=false;WB.msg=null;
+  const st=Object.assign({},A.settings||{}),pv=Object.assign({},st.picture||{});
+  if(String(val)===String(base))delete pv[k];else pv[k]=val;
+  if(Object.keys(pv).length)st.picture=pv;else delete st.picture;
+  if(Object.keys(st).length)A.settings=st;else delete A.settings;
+  wbSend();wbPaint();bldPaint();
+  const d=$('bldsets');if(d)d.open=true;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-bldpa]');
+  if(b&&WB.a&&b.tagName==='BUTTON'){
+    const k=b.dataset.bldpa,pid=b.dataset.bldp,rid=b.dataset.bldr;
+    if(k==='make')bldMakePic(pid);else if(k==='up')bldPickFile(pid);else if(k==='use')bldUsePic(rid);
+    else if(k==='cancel'){const it=qItems().find(i=>i.id===rid);if(it)qCancel(it,'bldpic:'+pid);}
+    else if(k==='setreset'){const A=WB.draft&&WB.draft.assembly;if(A&&A.settings){WB.undo.push(JSON.stringify(WB.draft));delete A.settings.picture;if(!Object.keys(A.settings).length)delete A.settings;wbSend();wbPaint();bldPaint();const d=$('bldsets');if(d)d.open=true;}}
+    return;
+  }
+  const g=e.target.closest&&e.target.closest('[data-bldgo]');if(g){const el=$(g.dataset.bldgo);if(el)el.scrollIntoView({block:'start',behavior:'smooth'});}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;if(!t||!WB.a)return;
+  if(t.id==='bldpicfile'){const f=t.files&&t.files[0];t.value='';bldUpChosen(f);return;}
+  if(t.dataset&&t.dataset.bldset)bldSetSetting(t.dataset.bldset,t.value);
+});
+// ---------------------------------------------------------------- partsflow2: the Settings screen (plan section 5a): the defaults of data/guide-defaults.json and one block per character
+// Edited here, saved to main (one value per change, checked against the file's `allowed` list before it is sent). The Build tab's own panel changes one move only.
+const GS={who:'',msg:{}};
+const gsFmt=(kind,k,v)=>typeof v==='boolean'?W(v?'settings.on':'settings.off'):String(v);
+function gsPrice(kind,vals){try{return kind==='picture'?money(bldPicPrice(vals)):money((+((GDEF.prices.video_per_second||{})[vals.endpoint]||{})[vals.resolution]||0)*(+vals.duration||0));}catch(e){return '';}}
+function setsHtml(kind){
+  if(!GDEF){bldDefLoad();return '<p class="hint">'+esc(W('build.step2_loading'))+'</p>';}
+  const al=GDEF.allowed[kind],df=GDEF.defaults[kind],who=GS.who,ch=who?((GDEF.characters||{})[who]||{})[kind]||{}:null,names=Object.keys(al);
+  const cast=Object.keys(B3_CAST||{});
+  let h='<h2>'+esc(W('settings.kind_'+kind))+'</h2><p class="hint">'+esc(W('settings.about_'+kind))+'</p>'
+    +'<label class="bldset"><span>'+esc(W('settings.scope'))+'</span><select data-gsscope="1"><option value="">'+esc(W('settings.everyone'))+'</option>'+cast.map(c=>'<option value="'+esc(c)+'"'+(c===who?' selected':'')+'>'+esc(ownerName(c))+'</option>').join('')+'</select></label>';
+  h+=names.map(k=>{
+    const a=al[k],cur=who?(ch[k]!==undefined?ch[k]:''):df[k],single=Array.isArray(a)&&a.length===1;
+    let ctl;
+    if(single)ctl='<b>'+esc(gsFmt(kind,k,a[0]))+'</b>';
+    else if(Array.isArray(a))ctl='<select data-gs="'+k+'" data-gskind="'+kind+'">'+(who?'<option value=""'+(cur===''?' selected':'')+'>'+esc(W('settings.same',{v:gsFmt(kind,k,df[k])}))+'</option>':'')+a.map(v=>'<option value="'+esc(String(v))+'"'+(cur!==''&&cur===v?' selected':'')+'>'+esc(gsFmt(kind,k,v)+(!who&&v===df[k]?'':''))+'</option>').join('')+'</select>';
+    else ctl='<input type="number" inputmode="numeric" min="'+a.min+'" max="'+a.max+'" data-gs="'+k+'" data-gskind="'+kind+'" value="'+(cur===''?'':esc(String(cur)))+'" placeholder="'+(who?esc(W('settings.same',{v:df[k]})):'')+'" style="width:96px">';
+    return '<label class="bldset"><span>'+esc(W('settings.names.'+k))+'</span>'+ctl+'<span class="hint">'+esc(W('settings.hint.'+k))+'</span></label>';
+  }).join('');
+  const eff=Object.assign({},df,ch||{});
+  h+='<p class="bldspent"><b>'+esc(W(kind==='picture'?'settings.price_pic':'settings.price_vid',{price:gsPrice(kind,eff)}))+'</b> '+esc(W('settings.price_note',{asof:String((GDEF.prices&&GDEF.prices.as_of)||'').split(',')[0]}))+'</p>';
+  if(GS.msg[kind])h+='<p class="err">'+esc(GS.msg[kind])+'</p>';
+  return h;
+}
+async function gsSave(kind,k,raw){
+  const al=GDEF&&GDEF.allowed[kind],a=al&&al[k];if(!a)return;const who=GS.who;let val;
+  if(raw===''&&who)val=undefined;
+  else if(Array.isArray(a)){val=a.find(x=>String(x)===String(raw));if(val===undefined){GS.msg[kind]=W('settings.bad');renderDetailKeep();return;}}
+  else{val=Number(raw);if(!Number.isInteger(val)||val<a.min||val>a.max){GS.msg[kind]=W('settings.bad_range',{min:a.min,max:a.max});renderDetailKeep();return;}}
+  GS.msg[kind]='';
+  try{
+    const tok=lsGet(TOKEN);if(!tok&&!Q.get('gh')){GS.msg[kind]=W_X2;renderDetailKeep();return;}
+    for(let tries=0;;tries++){
+      const g=await ghGetJson('data/guide-defaults.json','main',tok);if(!g)throw new Error('missing');const d=g.doc;
+      if(who){d.characters=d.characters||{};const c=d.characters[who]=d.characters[who]||{},b=c[kind]=c[kind]||{};if(val===undefined)delete b[k];else b[k]=val;if(!Object.keys(b).length)delete c[kind];if(!Object.keys(c).length)delete d.characters[who];}
+      else d.defaults[kind][k]=val;
+      const w=await fetch(GH()+'/repos/'+REPO+'/contents/data/guide-defaults.json',{method:'PUT',headers:{Authorization:'Bearer '+(tok||'test'),Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({message:'guide: settings '+kind+' '+k+(who?' for '+who:''),content:b64t(JSON.stringify(d,null,1)+'\n'),sha:g.sha,branch:'main'})});
+      if(w.status===409&&tries<3)continue;
+      if(!w.ok)throw new Error('GitHub '+w.status);
+      GDEF=d;break;
+    }
+    GS.msg[kind]=W('settings.saved');
+  }catch(e){GS.msg[kind]=W('settings.not_saved');}
+  renderDetailKeep();
+}
+document.addEventListener('change',e=>{
+  const t=e.target;if(!t||!t.dataset)return;
+  if(t.dataset.gsscope){GS.who=t.value;GS.msg={};renderDetailKeep();return;}
+  if(t.dataset.gs)gsSave(t.dataset.gskind,t.dataset.gs,t.value);
 });
 function wbMerge(cur,ch,kind,now,replayed){
   const d=wbClone(cur);d.v=1;d.id=d.id||WB.id;

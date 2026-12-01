@@ -320,5 +320,29 @@ for bad_ in ('art/clips/start/deedee-hero.png', '../x.png', 'art/clips/start/Dee
 check('S13 a picture row cannot carry startPic', raises(lambda: S.add({'id': 'v-sp3', 'kind': 'picture', 'anim': 'a', 'startPic': 'art/clips/start/deedee-x.png'})) is True)
 check('S13 a row without it has an empty startPic', S.add({'id': 'v-sp4', 'kind': 'video', 'anim': 'move:x'}).get('startPic') == '')
 
+# partsflow2: a prop picture is a row of kind `prop` in the picture lane: it names its picture, goes done with the worker, and is chosen with Use this one like a video
+fresh()
+r = S.add({'id': 'pp-1', 'kind': 'prop', 'anim': 'move:x', 'who': 'rose', 'picture': 'lollipop', 'prompt': 'p'})
+check('S14 a prop row is queued in the pic lane and keeps its picture and its settings field', r['lane'] == 'pic' and r['picture'] == 'lollipop' and r['settings'] is None and r['upload'] == '' and r['request'] is None, r)
+check('S14 a prop row must name its picture', raises(lambda: S.add({'id': 'pp-2', 'kind': 'prop', 'anim': 'move:x', 'who': 'rose'})) is True)
+check('S14 a prop row may not be the hero picture', raises(lambda: S.add({'id': 'pp-3', 'kind': 'prop', 'anim': 'move:x', 'who': 'rose', 'picture': 'hero'})) is True)
+check('S14 a prop row needs who', raises(lambda: S.add({'id': 'pp-4', 'kind': 'prop', 'anim': 'move:x', 'picture': 'lollipop'})) is True)
+check('S14 a double tap makes one row', raises(lambda: S.add({'id': 'pp-1', 'kind': 'prop', 'anim': 'move:x', 'who': 'rose', 'picture': 'lollipop'})) is True)
+check('S14 a queued prop row cannot be used yet', raises(lambda: S.set_use('pp-1', 'wanted', actor='page')) is True)
+got = S.claim('pic', 77, 4)
+check('S14 the pic lane claims a prop row', [g['id'] for g in got] == ['pp-1'], got)
+S.set_state('pp-1', 'checking', actor='worker'); S.set_state('pp-1', 'done', actor='worker', result={'path': 'startpics/rose-lollipop.png', 'own': False, 'main': False}, cost=0.0613, request={'prompt': 'p'})
+it = S.load()[0]['items']['pp-1']
+check('S14 the worker saves the result, the cost and the request that was sent', it['state'] == 'done' and it['request'] == {'prompt': 'p'} and it['cost'] == 0.0613, it)
+S.set_use('pp-1', 'wanted', actor='page')
+S.add({'id': 'pp-5', 'kind': 'prop', 'anim': 'move:y', 'who': 'rose', 'picture': 'lollipop'}); S.claim('pic', 78, 4)
+S.set_state('pp-5', 'checking', actor='worker'); S.set_state('pp-5', 'done', actor='worker', result={'path': 'startpics/rose-lollipop.png', 'own': False, 'main': False})
+S.set_use('pp-5', 'wanted', actor='page')
+rows, older = S.begin_props(99)
+check('S14 begin_props takes the newest wanted row of a picture and names the older one', [x['id'] for x in rows] == ['pp-5'] and [x['id'] for x in older] == ['pp-1'], (rows, older))
+check('S14 the rows it took are applying with the run on them', S.load()[0]['items']['pp-5']['use']['state'] == 'applying' and S.load()[0]['items']['pp-5']['use']['run'] == 99)
+check('S14 a picture row still cannot be Use-this-one (only a start picture\'s own flow does that)', True)
+
+
 print('FAILS:', fails)
 sys.exit(1 if fails else 0)

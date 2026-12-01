@@ -1,0 +1,14 @@
+IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.
+
+ATTACH: the start picture of the character (the reference). Nothing else.
+
+WHAT THIS IS
+The attached picture, kept identical: the same character, the same face, the same head size compared to the body, the same hair, the same clothes, shoes and accessories, the same colors, the same proportions, the same hand-drawn colored pencil and ink drawing style, the same facing, the same flat pure magenta (hex FF00FF) background, edge to edge. The character is exactly the same size and in exactly the same place in the picture as in the attached picture. Do not redesign, restyle or move anything.
+
+ADD ONLY ONE THING
+{SHE} holds {PROP} in {HIS} {NEAR_OR_FAR}, {HEIGHT}. {HIS_CAP} other hand {OTHER_HAND}. The near hand is the hand closest to the viewer and the far hand is the other one. Only the holding arm moves. Nothing else changes.
+
+EDGES
+Crisp, clean outlines all the way around the character and the held thing so the figure can be cut out from the flat background. No glow, no blur, no soft halo, no shadow on the ground, no text, no other props, no other people.
+
+Family friendly for ages 6 and up.

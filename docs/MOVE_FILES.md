@@ -47,6 +47,9 @@ The Build tab of the Move Workbench keeps its plan in the same `assembly` sectio
 | `parts[].make` | `{seconds, model}`: what to ask the video model for (later phases). |
 | `parts[].reuse` | The id of an earlier part whose video this part plays again (the put-away is the take-out played backward: `reuse` plus `reverse`). |
 | `parts[].edited` | ISO time of a change after approval. |
+| `assembly.settings` | partsflow2: `{picture: {...}, video: {...}}`, this move's own picture and video settings, only the values that differ from the character's and the defaults (`data/guide-defaults.json`). Looked up part, move, character, defaults. |
+| `parts[].settings` | partsflow2: this part's own video settings (phase 3 reads them). |
+| `assembly.pictures[].height` | partsflow2: where the held thing sits, in plain words (default "at chest height, in front of the body"); fills the prop picture prompt's `{HEIGHT}`. |
 
 Length limits (Tom 2026-12-01), the most a move may run on screen at normal speed: **Basic 4 s, first skill 5 s, second skill 7 s, Capstone 10 s.** A limit, not a target. The Workbench's length bar and the Build tab's bar turn yellow over it; nothing is cut or blocked. `plan_length` in `tools/guidegen/plan.py` is the planned length: every part's seconds times its plays, plus 0.4 s when any part is at the monster. The old 2 to 3, 3 to 4, 4 to 5 and 6 to 8 s ladder is gone.
 

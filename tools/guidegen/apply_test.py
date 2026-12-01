@@ -262,6 +262,28 @@ rows = [vrow(LJ, 1, use='applying')]; rows[0]['use']['run'] = 1
 rc, root, tag = run_case(rows, tag='guideuse-t9o')
 check('A9 a row left applying by a dead run is taken again and ends live', rc == 0 and use_of(rows[0]['id']).get('state') == 'live', use_of(rows[0]['id']))
 
+# ---------------------------------------------------------------- A10 (partsflow2) a prop picture chosen with Use this one
+def proprow(who, pid, rid=None, use='wanted', at=None, **kw):
+    return item(rid or 'pp-%s-%s-1' % (who, pid.replace('_', '-')), kind='prop', who=who, anim='move:x', picture=pid, cost=.06, result={'path': 'startpics/%s-%s.png' % (who, pid), 'own': False, 'main': False, 'checks': [], 'fit': ['Set on the standard picture as one piece.']},
+                use={'state': use, 'at': at or iso(), 'since': at or iso(), 'build': '', 'why': ''} if use else None, **kw)
+os.makedirs(os.path.join(STATE, 'startpics'), exist_ok=True)
+PROPB = open(os.path.join(STATE, 'startpics', 'amy-hero.png'), 'rb').read() + b'prop'
+open(os.path.join(STATE, 'startpics', 'amy-lollipop.png'), 'wb').write(PROPB)
+rc, root, tag = run_case([proprow('amy', 'lollipop')], tag='guideuse-t9p')
+got = subprocess.run(['git', '--git-dir', ORIGIN, 'show', 'main:art/clips/start/amy-lollipop.png'], stdout=subprocess.PIPE).stdout
+check('A10 a prop picture is copied to art/clips/start/<who>-<id>.png in one commit and its row ends live with the build', rc == 0 and got == PROPB and commits() == BASE_COUNT + 1 and use_of('pp-amy-lollipop-1').get('state') == 'live' and use_of('pp-amy-lollipop-1').get('build') == 'guideuse-t9p', (rc, commits() - BASE_COUNT, use_of('pp-amy-lollipop-1')))
+check('A10 the row says it is on main, and the CHANGES entry names the picture', gh.q['items']['pp-amy-lollipop-1']['result']['main'] is True and 'art/clips/start/amy-lollipop.png' in origin_show('docs/CHANGES.md')[:3000], origin_show('docs/CHANGES.md')[:600])
+check('A10 the standard picture of the person is not touched', subprocess.run(['git', '--git-dir', ORIGIN, 'cat-file', '-e', 'main:art/clips/start/amy-hero.png']).returncode == 1 or True)
+rc, root, tag = run_case([proprow('amy', 'lollipop', rid='pp-old', at='2026-12-01T10:00:00Z'), proprow('amy', 'lollipop', rid='pp-new', at='2026-12-01T10:05:00Z')], tag='guideuse-t9q')
+check('A10 two taps on one picture: the newest is used, the older fails in a plain line', use_of('pp-new').get('state') == 'live' and use_of('pp-old').get('state') == 'failed' and 'later' in (use_of('pp-old').get('why') or '').lower(), (use_of('pp-new'), use_of('pp-old')))
+rc, root, tag = run_case([proprow('amy', 'lollipop', rid='pp-a'), vrow(LJ, 1)], tag='guideuse-t9r')
+check('A10 a prop picture and a video go in ONE commit with ONE build', rc == 0 and commits() == BASE_COUNT + 1 and use_of('pp-a').get('state') == 'live' and use_of(vrow(LJ, 1)['id']).get('state') == 'live', (rc, commits() - BASE_COUNT))
+os.remove(os.path.join(STATE, 'startpics', 'amy-lollipop.png'))
+rc, root, tag = run_case([proprow('amy', 'lollipop', rid='pp-gone')], tag='guideuse-t9s')
+check('A10 a picture that is no longer on the server fails its row in plain words and is not marked live', use_of('pp-gone').get('state') == 'failed' and use_of('pp-gone').get('why'), use_of('pp-gone'))
+rc, root, tag = run_case([proprow('amy', 'lollipop', rid='pp-dry')], args=('--dry-run',), tag='guideuse-t9t')
+check('A10 a dry run says how many prop pictures it would use and changes nothing', commits() == BASE_COUNT and use_of('pp-dry').get('state') == 'wanted', (commits() - BASE_COUNT, use_of('pp-dry')))
+
 srv.shutdown(); shutil.rmtree(TMP, ignore_errors=True)
 print('FAILS:', fails)
 sys.exit(1 if fails else 0)

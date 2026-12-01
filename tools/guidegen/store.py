@@ -203,8 +203,11 @@ USE_ALLOWED = {
     ('applying', 'failed'): {'apply'},
     ('applying', 'wanted'): {'apply'},         # the job stopped, its row goes back to the list
 }
-FIELDS = {'run', 'fal', 'svc', 'tries', 'cost', 'why', 'do', 'result', 'note', 'prompt', 'promptRev', 'start', 'cap', 'replay', 'dry'}
-KINDS = {'picture': 'pic', 'upload': 'pic', 'video': 'vid'}
+FIELDS = {'run', 'fal', 'svc', 'tries', 'cost', 'why', 'do', 'result', 'note', 'prompt', 'promptRev', 'start', 'cap', 'replay', 'dry', 'request'}
+# partsflow2: kind `prop` is one picture of a character holding a prop (picture: its id in the move's assembly.pictures, upload: a file Tom sent instead of making one).
+# It is NOT a start picture: the hero logic of the pic lane (the newest picture or upload of a person is applied by itself) never sees it; it is used only when Tom taps Use this one.
+KINDS = {'picture': 'pic', 'upload': 'pic', 'prop': 'pic', 'video': 'vid'}
+PIC_ID = re.compile(r'^[a-z0-9_]+$')
 FINISHED = ('done', 'failed', 'cancelled')
 
 
@@ -214,13 +217,20 @@ def _name(anim):
 
 def _link(it):
     who = it.get('who') or ''
-    return SITE + 'battle-guide.html#anims/%s/%s' % (who, it['anim']) if it.get('kind') == 'video' else SITE + 'battle-guide.html#anims/%s' % who
+    return SITE + 'battle-guide.html#anims/%s/%s' % (who, it['anim']) if it.get('kind') in ('video', 'prop') else SITE + 'battle-guide.html#anims/%s' % who
 
 
 def _event(it, what, **x):
     """The one phone message for a change in plan 5.6, or None. what: ready, failed, live, notlive."""
     if it.get('kind') == 'video': nm = _name(it['anim'])
     else: nm = notify.label(it.get('who') or it['anim']).replace('Tnb', 'TNB')
+    if it.get('kind') == 'prop':   # partsflow2: a picture of a character holding a prop, for the videos of a move
+        what_ = (it.get('picture') or 'picture').replace('_', ' ')
+        why = (it.get('why') or '').strip(); do = (it.get('do') or '').strip()
+        if what == 'ready': return (nm + ': picture with ' + what_ + ' ready', 'Tap to look at it.', 'frame_with_picture')
+        if what == 'failed': return (nm + ': picture with ' + what_ + ' failed', (why + ' ' + do).strip(), 'x')
+        if what == 'live': return (nm + ': picture with ' + what_ + ' is ready for videos', 'It is on main.', 'white_check_mark')
+        if what == 'notlive': return (nm + ': picture with ' + what_ + ' is not ready', ((x.get('why') or why) + ' Tap Use this one again.').strip(), 'x')
     pic = it.get('kind') in ('picture', 'upload')
     why = (it.get('why') or '').strip(); do = (it.get('do') or '').strip()
     if what == 'ready':
@@ -251,10 +261,14 @@ def add(item):
     for k in ('id', 'kind', 'anim'):
         if not item.get(k): raise Refused('a row needs %s' % k)
     if item['kind'] not in KINDS: raise Refused('kind %s' % item['kind'])
+    if item['kind'] == 'prop':
+        pid = item.get('picture') or ''
+        if not (PIC_ID.match(pid) and pid != 'hero'): raise Refused('a prop row names its picture (letters, numbers, underscores, not hero)')
+        if not item.get('who'): raise Refused('a prop row needs who')
     sp = item.get('startPic') or ''
     if sp and not (item['kind'] == 'video' and re.match(r'^art/clips/start/[a-z0-9]+-[a-z0-9-]+\.png$', sp) and not sp.endswith('-hero.png')):
         raise Refused('startPic must be a move start picture of a video row: art/clips/start/<who>-<move>.png')   # movebench13: the one new field a row may carry
-    it = {'lane': KINDS[item['kind']], 'who': '', 'take': 0, 'route': '', 'prompt': '', 'promptRev': 0, 'start': '', 'startPic': '', 'note': '', 'cap': 0, 'at': now(),
+    it = {'lane': KINDS[item['kind']], 'who': '', 'picture': '', 'settings': None, 'upload': '', 'request': None, 'take': 0, 'route': '', 'prompt': '', 'promptRev': 0, 'start': '', 'startPic': '', 'note': '', 'cap': 0, 'at': now(),
           'state': 'queued', 'since': '', 'run': 0, 'fal': None, 'svc': None, 'tries': 0, 'cost': 0, 'why': '', 'do': '', 'result': None, 'use': None, 'left': False, 'dry': False, 'replay': ''}
     it.update(item)
     it['state'] = 'queued'; it['since'] = it['since'] or it['at']; it['use'] = None; it['lane'] = KINDS[it['kind']]
@@ -342,7 +356,7 @@ def set_use(id, state, actor='apply', **fields):
         cur = (it.get('use') or {}).get('state')
         who = USE_ALLOWED.get((cur, state))
         if who is None or actor not in who: raise Refused('%s cannot move the use of %s from %s to %s' % (actor, id, cur, state))
-        if state == 'wanted' and not (it['kind'] == 'video' and it['state'] == 'done'): raise Refused('only a done video can be used')
+        if state == 'wanted' and not (it['kind'] in ('video', 'prop') and it['state'] == 'done'): raise Refused('only a done video or a done prop picture can be used')
         u = {'state': state, 'at': (it.get('use') or {}).get('at') or now(), 'since': now(), 'build': fields.get('build', ''), 'why': fields.get('why', '')}
         if state == 'wanted': u['at'] = now(); u['build'] = u['why'] = ''
         if code: u['why'] = words(code, **fmt)[0]
@@ -398,8 +412,36 @@ def begin_apply(run, dry=False):
     return [json.loads(json.dumps(doc['items'][i['id']])) for i in vids if i['id'] in doc['items']], [json.loads(json.dumps(i)) for i in pics]
 
 
+def begin_props(run, dry=False):
+    """partsflow2, the prop pictures Tom chose with Use this one: in ONE update every done `prop` row whose use is wanted (or applying: its run died) becomes applying with the run
+    id on it. Only the newest wanted row of each (person, picture) counts; an older one is returned as `older` so the apply job can say a later take was chosen.
+    dry=True reads and writes nothing. Returns (rows, older), lists of row copies."""
+    rows, older = [], []
+
+    def pick(doc):
+        rows.clear(); older.clear(); by = {}
+        for i in sorted(doc['items'].values(), key=lambda r: ((r.get('use') or {}).get('at') or '', r['id'])):
+            u = i.get('use') or {}
+            if i['kind'] == 'prop' and i['state'] == 'done' and u.get('state') in ('wanted', 'applying') and not i.get('dry'): by.setdefault((i.get('who'), i.get('picture')), []).append(i)
+        for rs in by.values(): rows.append(rs[-1]); older.extend(rs[:-1])
+    if dry:
+        doc, _ = load(); pick(doc)
+        return [json.loads(json.dumps(i)) for i in rows], [json.loads(json.dumps(i)) for i in older]
+
+    def fn(doc):
+        pick(doc); t = now()
+        for i in rows + older:
+            u = i['use']; u['state'] = 'applying'; u['run'] = run; u['build'] = ''; u['why'] = ''
+            u.setdefault('at', t); u.setdefault('since', u['at'])
+    r0, o0 = begin_props(run, dry=True)
+    if not r0: return [], []
+    update(fn, 'guide: apply %s takes the prop pictures' % run)
+    doc, _ = load()
+    return [json.loads(json.dumps(doc['items'][i['id']])) for i in rows if i['id'] in doc['items']], [json.loads(json.dumps(doc['items'][i['id']])) for i in older if i['id'] in doc['items']]
+
+
 def mark_main(ids, build=''):
-    """A start picture that the apply job copied to main (and confirmed there) says so: result.main true. Only a done picture or upload row."""
+    """A start picture or prop picture that the apply job copied to main (and confirmed there) says so: result.main true. Only a done picture, upload or prop row."""
     ids = set(ids)
     if not ids: return []
     out = []
@@ -409,7 +451,7 @@ def mark_main(ids, build=''):
         for id in ids:
             it = doc['items'].get(id)
             if not it: continue
-            if it['kind'] not in ('picture', 'upload') or it['state'] != 'done': raise Refused('only a done picture can be marked as on main')
+            if it['kind'] not in ('picture', 'upload', 'prop') or it['state'] != 'done': raise Refused('only a done picture can be marked as on main')
             it['result'] = dict(it.get('result') or {}, main=True, build=build); out.append(id)
     update(fn, 'guide: on main %s' % ', '.join(sorted(ids))[:80])
     return sorted(out)

@@ -14297,7 +14297,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Parts flow 2: the Pictures step",
-   "next": "Builds step 2 of the Build tab: every picture a move needs, shared per character, made or uploaded one at a time with the price shown, resized for free. Proven on Just One Lick (its plan is already approved); the plans of Pelt 'Em With Nerds and Candy Share & Smack are read by Tom before he pays for their pictures, not before this is built. Plan: claude/parts-flow-plan.md section 8.",
+   "next": "Built as partsflow2: the Settings tab, step 2 Pictures (Have it, Make this picture with its price, Upload my own, Use this one, Settings for this one) and a new queue row kind `prop`. Nothing was generated or paid. Plan section 10 has the Built note; section 9 is answered (first and last pictures per part are phase 3's first change). Hands the one judgement to Tom on t-partsflow2-pictures (fyi, blocks nothing).",
    "blocks": [
     "c-partsflow3"
    ],
@@ -14332,8 +14332,13 @@
     {
      "at": "2026-12-01 10:58",
      "text": "Tom (10:56): reading the plans \"feels very manual... I'm going to hold up the whole process\". No longer waits on t-partsflow1-read; it is an fyi card."
+    },
+    {
+     "at": "2026-12-01 12:00",
+     "text": "Built as partsflow2 (Settings tab, Pictures step, prop rows). No picture made, nothing paid. Tom judges the first picture on t-partsflow2-pictures, which does not block phase 3."
     }
-   ]
+   ],
+   "after": "t-partsflow2-pictures"
   },
   {
    "id": "c-partsflow3",
@@ -14343,7 +14348,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Parts flow 3: a video per part, with automatic checks",
-   "next": "Waits on the card Parts flow 2. Builds step 3: one video per part from its first and last picture, and the free checks on every take (size, background, first and last picture, joins, length, phone memory). Then for Tom: Tom makes Three Nerds part by part and plays it in the Battle Lab. Plan: claude/parts-flow-plan.md section 8.",
+   "next": "Waits on the card Parts flow 2. Builds step 3 (its first change: the Guide's video route sends ONE picture as first and last frame today; per part it must read `first` and `last` from the row, plan section 9 item 2): one video per part from its first and last picture, and the free checks on every take (size, background, first and last picture, joins, length, phone memory). Then for Tom: Tom makes Three Nerds part by part and plays it in the Battle Lab. Plan: claude/parts-flow-plan.md section 8.",
    "blocks": [
     "c-partsflow4",
     "c-candycrusher-stage"
@@ -14371,6 +14376,10 @@
     {
      "d": "2026-12-01",
      "t": "Tom (09:04): the settings of his own run are the defaults, \"overrideable and configurable by the user in our admin interface\". Written as section 5a of the plan (board-partsdefaults)."
+    },
+    {
+     "at": "2026-12-01 12:00",
+     "text": "Phase 2 shipped. Pictures are at art/clips/start/<who>-<id>.png (a prop row on branch guidegen until Use this one); the Settings file data/guide-defaults.json already holds the video block, read by nothing until this phase."
     }
    ],
    "waiting_on": "claude"
@@ -14866,6 +14875,29 @@
    ],
    "after": "t-movefile1-play",
    "done": "2026-12-01"
+  },
+  {
+   "id": "t-partsflow2-pictures",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "play",
+   "title": "Make one picture in the Pictures step and say if it is right",
+   "next": "Not blocking anything (phase 3 starts without it). Costs about $0.06, your tap only. Open ADMIN > BATTLE GUIDE > Animations > Family > Rose > Pelt 'Em With Nerds > Build. If it says Not approved yet, tap Approve plan, then Save draft. Tap chip 2 Pictures. Under 'Rose holding a small box of Nerds candy' tap Make this picture ($0.06). Wait about a minute: the card shows the picture. Look at it: the Nerds box is in the near hand, the other hand is empty, Rose is the same size and in the same place as her standard picture, nothing else changed, the background is flat pink. If it is right, tap Use this one (it goes into the game in about 4 minutes) and tell the next session 'picture right on the first try'. If not, tap Something is wrong on this card and say what you saw.",
+   "blocks": [],
+   "fyi": true,
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "",
+    "opening": "added by c-partsflow2"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added by c-partsflow2: the one judgement of looks the phase names (are the pictures right on the first try). Made fyi because Tom (10:56) said steps that wait on him hold up the process."
+    }
+   ]
   }
  ],
  "sessions": [

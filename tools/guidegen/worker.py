@@ -35,6 +35,8 @@ NO_START = ('There is no start picture for this person yet.', 'Make the start pi
 NOT_YET = ('This kind of video is not made by this line.', 'Send a note to Claude from this sheet.')
 NO_XAI_RECIPE = ('There is no recipe for this monster video yet.', 'Send a note to Claude from this sheet.')
 XAI_STOP = ('The video service refused the request.', 'Check the key and the balance at xAI, then tap Try again.')
+NO_PROP_PROMPT = ('This picture has no prompt.', 'Send a note to Claude from this sheet.')
+BAD_SETTINGS = ('A setting of this picture is not one the model accepts.', 'Open Settings for this one, tap Reset, then Make this picture again.')
 XAI_CAP = 0.15                 # guideflow8 (D17): the most one monster video may cost
 NO_REPLAY = ('The stored video for this free test was not found.', '')
 VID_TEMPLATE = 'tom-idle'      # the proven Wan settings every Guide video copies (720p, 5 s, seed 81, first and last frame the start picture)
@@ -330,6 +332,7 @@ class Worker:
             if it.get('dry') or self.dry_run: return self.run_dry(it)
             if it['kind'] == 'upload': return self.run_upload(it)
             if it['kind'] == 'picture': return self.run_picture(it)
+            if it['kind'] == 'prop': return self.run_prop(it)
             if it['kind'] == 'video': return self.run_video(it)
             self.fail_row(it, ('This kind of request is not made by this line.', 'Send a note to Claude from this sheet.'))
         except Exception as x:   # a row that crashes the worker would hang as "making": it fails with the reason instead
@@ -342,6 +345,7 @@ class Worker:
         time.sleep(dry_wait()); store.set_state(it['id'], 'checking', actor='worker')
         time.sleep(dry_wait())
         res = ({'n': it.get('take', 0), 'js': '', 'img': '', 'frames': 0, 'kb': 0, 'words': '', 'gate': None, 'dry': True} if it['kind'] == 'video'
+               else {'path': '', 'fit': [], 'own': False, 'checks': [], 'main': False, 'dry': True} if it['kind'] == 'prop'
                else {'path': '', 'mirrored': False, 'own': False, 'checks': [], 'main': False, 'dry': True})
         store.set_state(it['id'], 'done', actor='worker', result=res, cost=0)
 
@@ -438,12 +442,88 @@ class Worker:
         if pair is not None: self.fail_row(it, pair, cost=round(cost, 4))
         else: self.fail_code(it, code[0], fmt=code[1] if len(code) > 1 else None, cost=round(cost, 4))
 
+    # ---- partsflow2: a picture of a character holding a prop, made or uploaded for the videos of one move ----
+    def hero_bytes(self, who):
+        """The standard start picture of a person: the newest on branch guidegen, else the one on main. None when there is none."""
+        p = self.start_picture(who)
+        return open(p, 'rb').read() if p else None
+
+    def prop_settings(self, it):
+        """The settings this picture is made with: the ones the row was saved with (the page resolved them: part, move, character, defaults), else the defaults of the file."""
+        import defaults
+        doc = defaults.load(os.path.join(self.repo, 'data', 'guide-defaults.json'))
+        s = {k: v for k, v in (it.get('settings') or {}).items() if not k.startswith('_')} or {k: v for k, v in defaults.resolve('picture', it.get('who'), None, None, doc).items() if not k.startswith('_')}
+        return s, defaults.bad_values(doc.get('allowed'), 'picture', s), defaults.picture_price(s, doc), doc
+
+    def run_prop(self, it):
+        import propfit, startpic
+        who = it.get('who') or ''; pid = it.get('picture') or ''
+        hero = self.hero_bytes(who)
+        if not hero: return self.fail_row(it, NO_START)
+        if it.get('upload'): return self.run_prop_upload(it, hero)
+        prompt = (it.get('prompt') or '').strip()
+        if not prompt: return self.fail_row(it, NO_PROP_PROMPT)
+        s, bad, price, doc = self.prop_settings(it)
+        if bad: return self.fail_row(it, BAD_SETTINGS)
+        cap = min(float(it.get('cap') or PIC_CAP), PIC_CAP)
+        if price > cap + 1e-9: return self.fail_code(it, 'X22')
+        rid = re.sub(r'[^A-Za-z0-9_-]', '-', it['id'])
+        pf = os.path.join(self.tmp, rid + '-prompt.txt'); open(pf, 'w', encoding='utf-8').write(prompt + '\n')
+        hp = os.path.join(self.tmp, rid + '-hero.png'); open(hp, 'wb').write(hero)
+        inp = {k: v for k, v in s.items() if k not in ('endpoint',)}
+        job = {'rev': 1, 'kind': 'image', 'endpoint': s['endpoint'], 'est': price, 'prompt_file': pf, 'images': {'image_urls': [hp]}, 'input': inp}
+        state = {'spent': 0.0, 'calls': [], 'pending': {}}
+        what = 'prop-' + rid
+        data, err, code = self.make_once(it, job, what, state, cap)
+        if data is None:
+            if code == 3: return self.finish_failed_pic(it, state, ('X22',), cost=state['spent'])
+            if CREDIT.search(err):
+                self.stop_claim = True
+                return self.finish_failed_pic(it, state, ('X5',), cost=state['spent'])
+            return self.finish_failed_pic(it, state, None, pair=NO_PIC, cost=state['spent'])
+        store.set_state(it['id'], 'checking', actor='worker', cost=round(state['spent'], 4))
+        req = {'endpoint': s['endpoint'], 'settings': s, 'prompt': prompt, 'est': price, 'request_id': (state['calls'][-1]['rid'] if state['calls'] else ''), 'charged': round(state['spent'], 4)}
+        self.finish_prop(it, data, hero, req, own=False, spent=state['spent'])
+
+    def run_prop_upload(self, it, hero):
+        rel = it.get('upload') or ''
+        data = read_guidegen(rel)
+        if not data: return self.fail_row(it, ('Your picture was not found on the server.', 'Tap Upload my own again.'))
+        store.set_state(it['id'], 'checking', actor='worker')
+        try: png, note = prepare_upload(data)
+        except Exception: return self.fail_row(it, BAD_PICTURE)
+        self.finish_prop(it, png, hero, {'upload': rel, 'note': note}, own=True, spent=0.0)
+
+    def finish_prop(self, it, png, hero, req, own, spent):
+        """The free steps after a picture exists (made or uploaded): the whole picture set on the standard picture as one piece, the background made exactly magenta, the measured
+        checks, kept on branch guidegen as startpics/<who>-<id>.png. Nothing is redrawn and nothing more is paid."""
+        import propfit, startpic
+        who = it.get('who') or ''; pid = it.get('picture') or ''
+        try: fitted, rep = propfit.fit(png, hero)
+        except Exception as x:
+            with self.lock: self.spent['fal'] += spent
+            return self.fail_row(it, ('The picture could not be set on the standard picture: %s.' % str(x)[:100], 'Make another or Upload my own.'), cost=round(spent, 4))
+        m = startpic.measure(fitted)
+        checks = [dict(id=c['id'], ok=c['ok'], say=c['say']) for c in m['checks']]
+        with self.lock: self.spent['fal'] += spent
+        if not m['ok']:
+            bad = {c['id'] for c in m['checks'] if not c['ok']}
+            if bad & {'magenta', 'figure'}: return self.fail_code(it, 'X13', cost=round(spent, 4))
+            if bad & {'flat', 'inside'}: return self.fail_code(it, 'X14', cost=round(spent, 4))
+            return self.fail_row(it, TOO_SMALL, cost=round(spent, 4))
+        rel = 'startpics/%s-%s.png' % (who, pid)
+        if not (keep_file(rel, fitted) or keep_file(rel, fitted)): return self.fail_code(it, 'X16', cost=round(spent, 4))
+        res = {'path': rel, 'own': bool(own), 'checks': checks, 'fit': propfit.say_report(rep), 'fit_numbers': rep, 'main': False}
+        store.set_state(it['id'], 'done', actor='worker', result=res, cost=round(spent, 4), request=req)
+
     # ---- a family video (guideflow4) ----
     def start_picture(self, who):
         """The path of the start picture to hand to fal: the newest one on branch guidegen (D10: usable the moment its row is done), else the one committed on main."""
         data = read_guidegen('startpics/%s-hero.png' % who) if who else None
         if data:
-            p = os.path.join(self.tmp, 'start-%s.png' % who); open(p, 'wb').write(data); return p
+            p = os.path.join(self.tmp, 'start-%s.png' % who)
+            part = '%s.%d.part' % (p, threading.get_ident()); open(part, 'wb').write(data); os.replace(part, p)   # four rows of one person read it at once: never a half-written file
+            return p
         p = os.path.join(self.repo, 'art', 'clips', 'start', '%s-hero.png' % who)
         return p if who and os.path.exists(p) else None
 

@@ -1,0 +1,144 @@
+{
+ "v": 1,
+ "about": "partsflow2 (plan claude/parts-flow-plan.md section 5a): the settings the Battle Guide uses to make a picture or a video. Tom's own fal run of 12-01 is the default; every value can be changed on ADMIN > BATTLE GUIDE > Settings (this file's defaults and one block per character), for one move (assembly.settings in its file) or for one part (parts[].settings). A value is looked up part, then move, then character, then these defaults, and the first one found wins. The Settings screen offers only the values in `allowed`. Pictures read this file from partsflow2; videos from partsflow3. Checked by python3 -I tools/guidegen/defaults.py check.",
+ "defaults": {
+  "picture": {
+   "endpoint": "google/nano-banana-2.1/edit",
+   "resolution": "2K",
+   "aspect_ratio": "auto",
+   "output_format": "png",
+   "num_images": 1,
+   "safety_tolerance": "4",
+   "thinking_level": "medium"
+  },
+  "video": {
+   "endpoint": "alibaba/wan-3.0-prime/image-to-video",
+   "duration": 5,
+   "resolution": "720p",
+   "aspect_ratio": "9:16",
+   "audio": false,
+   "enable_thinking": false,
+   "enable_prompt_expansion": true,
+   "enable_safety_checker": true
+  }
+ },
+ "characters": {},
+ "allowed": {
+  "picture": {
+   "endpoint": [
+    "google/nano-banana-2.1/edit"
+   ],
+   "resolution": [
+    "1K",
+    "2K",
+    "4K"
+   ],
+   "aspect_ratio": [
+    "auto",
+    "21:9",
+    "16:9",
+    "3:2",
+    "4:3",
+    "5:4",
+    "1:1",
+    "4:5",
+    "3:4",
+    "2:3",
+    "9:16"
+   ],
+   "output_format": [
+    "png",
+    "jpeg",
+    "webp"
+   ],
+   "num_images": [
+    1
+   ],
+   "safety_tolerance": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "thinking_level": [
+    "minimal",
+    "medium",
+    "high"
+   ]
+  },
+  "video": {
+   "endpoint": [
+    "alibaba/wan-3.0-prime/image-to-video",
+    "alibaba/wan-3.0/image-to-video"
+   ],
+   "duration": {
+    "min": 2,
+    "max": 30
+   },
+   "resolution": [
+    "480p",
+    "720p",
+    "1080p"
+   ],
+   "aspect_ratio": [
+    "adaptive",
+    "16:9",
+    "4:3",
+    "1:1",
+    "3:4",
+    "9:16"
+   ],
+   "audio": [
+    true,
+    false
+   ],
+   "enable_thinking": [
+    true,
+    false
+   ],
+   "enable_prompt_expansion": [
+    true,
+    false
+   ],
+   "enable_safety_checker": [
+    true,
+    false
+   ]
+  }
+ },
+ "prices": {
+  "as_of": "2026-10-07, fal's published rates (a picture edit with one reference picture and a short prompt; a longer prompt adds a little). The charge fal makes is recorded on every take and is what counts.",
+  "picture": {
+   "medium": {
+    "1K": 0.0415,
+    "2K": 0.0613,
+    "4K": 0.1354
+   },
+   "minimal": {
+    "1K": 0.0415,
+    "2K": 0.0613,
+    "4K": 0.1354
+   },
+   "high": {
+    "1K": 0.0493,
+    "2K": 0.0743,
+    "4K": 0.1468
+   }
+  },
+  "video_per_second": {
+   "alibaba/wan-3.0-prime/image-to-video": {
+    "480p": 0.068,
+    "720p": 0.14,
+    "1080p": 0.28
+   },
+   "alibaba/wan-3.0/image-to-video": {
+    "480p": 0.05,
+    "720p": 0.1,
+    "1080p": 0.15
+   }
+  },
+  "video_note": "Prime: fal's published rate. Plain Wan 3.0: the rate the Guide has used (wangen-jobs.json tom-idle)."
+ }
+}

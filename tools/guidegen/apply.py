@@ -65,13 +65,28 @@ def copy_pictures(root, state_dir, pics):
     return copied, same, missing
 
 
-def write_entry(root, tag, report, pics):
+def copy_props(root, state_dir, rows):
+    """partsflow2: each prop picture Tom chose goes to art/clips/start/<who>-<picture>.png (a picture belongs to the character; another move that names the same id reuses it).
+    Returns (copied, same, missing)."""
+    copied, same, missing = [], [], []
+    for r in rows:
+        src = os.path.join(state_dir, (r.get('result') or {}).get('path') or 'startpics/%s-%s.png' % (r['who'], r['picture']))
+        dst = os.path.join(root, 'art', 'clips', 'start', '%s-%s.png' % (r['who'], r['picture']))
+        if not os.path.exists(src): missing.append(r); continue
+        b = open(src, 'rb').read()
+        if os.path.exists(dst) and open(dst, 'rb').read() == b: same.append(r); continue
+        os.makedirs(os.path.dirname(dst), exist_ok=True); open(dst, 'wb').write(b); copied.append(r)
+    return copied, same, missing
+
+
+def write_entry(root, tag, report, pics, props=()):
     """The docs/CHANGES.md entry: use_take.write_changes for the videos (the build history reads its heading), plus a line for each new start picture."""
     done = bool((jread(report, {}) or {}).get('done'))
     if done: UT.write_changes(report, tag, root)
-    if not pics: return
+    if not pics and not props: return
     p = os.path.join(root, 'docs', 'CHANGES.md'); t = open(p, encoding='utf-8').read()
     lines = ['- start picture of %s is now in `art/clips/start/%s-hero.png`%s' % (r['who'], r['who'], ' (you uploaded it; used exactly as painted)' if r['kind'] == 'upload' else ' (it was flipped to face left)' if (r.get('result') or {}).get('mirrored') else '') for r in pics]
+    lines += ['- picture of %s with %s is now in `art/clips/start/%s-%s.png`%s' % (r['who'], r['picture'].replace('_', ' '), r['who'], r['picture'], ' (you uploaded it; set on the standard picture as one piece)' if (r.get('result') or {}).get('own') else '') for r in props]
     if done:
         i = t.index('\n\n## ', 4); t = t[:i] + '\n' + '\n'.join(lines) + t[i:]
     else:
@@ -134,8 +149,9 @@ def run(a):
     root = os.path.abspath(a.root); run_id = int(os.environ.get('GITHUB_RUN_ID') or 0); tag = a.tag or 'guideuse-%s' % (run_id or int(time.time()))
     out(a, pushed='false', tag=tag)
     vids, pics = store.begin_apply(run_id, dry=a.dry_run)
-    say('%d use row(s) and %d new start picture(s) found%s' % (len(vids), len(pics), ' (dry run: nothing is written to the store or pushed)' if a.dry_run else ''))
-    if not vids and not pics: return 0
+    props, props_older = store.begin_props(run_id, dry=a.dry_run)
+    say('%d use row(s), %d new start picture(s) and %d prop picture(s) found%s' % (len(vids), len(pics), len(props), ' (dry run: nothing is written to the store or pushed)' if a.dry_run else ''))
+    if not vids and not pics and not props: return 0
     tmp = a.tmp or tempfile.mkdtemp(prefix='guide-apply-'); os.makedirs(tmp, exist_ok=True)
     live = not a.dry_run
     by_row = {r['id']: r for r in vids}
@@ -143,6 +159,8 @@ def run(a):
     for r in older:
         if live: store.set_use(r['id'], 'failed', actor='apply', why='A later take of this animation was chosen.')
         by_row.pop(r['id'], None)
+    for r in props_older:
+        if not a.dry_run: store.set_use(r['id'], 'failed', actor='apply', why='A later picture was chosen.')
     failed = {}   # row id -> (code, reason)
     rf = os.path.join(tmp, 'apply-requests.json'); json.dump({'requests': reqs}, open(rf, 'w'), indent=1)
     state_report = os.path.join(a.state, 'use-report.json')
@@ -161,10 +179,17 @@ def run(a):
         say('NOT USED', rid, why)
         if live: store.set_use(rid, 'failed', actor='apply', code=code, fmt={'reason': why.rstrip('.')})
     ship_pics = copied
-    if not done and not ship_pics:
+    pcopied, psame, pmissing = copy_props(root, a.state, props)
+    for r in pmissing:
+        say('prop picture %s of %s is not on the branch guidegen' % (r['picture'], r['who']))
+        if live: store.set_use(r['id'], 'failed', actor='apply', why='The picture was not found on the server.')
+    if live:
+        for r in psame: store.set_use(r['id'], 'live', actor='apply', build='already there')
+        if psame: store.mark_main([r['id'] for r in psame], 'already there')
+    if not done and not ship_pics and not pcopied:
         if live and same: store.mark_main([r['id'] for r in same], 'already there')
         say('nothing to ship'); return 0
-    write_entry(root, tag, state_report, ship_pics)
+    write_entry(root, tag, state_report, ship_pics, pcopied)
     r = subprocess.run([sys.executable, os.path.join(root, 'tools', 'art-library', 'bump_tags.py'), tag, '--base', 'HEAD'], cwd=root, capture_output=True, text=True)
     if r.returncode: say('the stamp failed:', (r.stdout + r.stderr)[-300:])
     clip_ids = [d['clip_id'] for d in done.values() if d.get('clip_id')]
@@ -175,9 +200,13 @@ def run(a):
             if not live: continue
             if a.retry: store.set_use(rid, 'failed', actor='apply', code='X17')
             else: store.set_use(rid, 'wanted', actor='apply')
+        for r in pcopied:
+            if not live: continue
+            if a.retry: store.set_use(r['id'], 'failed', actor='apply', code='X17')
+            else: store.set_use(r['id'], 'wanted', actor='apply')
         if live and not a.retry: poke(True); say('every take goes back in the list and the job started itself once more')
         return 1
-    if a.dry_run: say('dry run done: %d take(s), %d picture(s) would be on main as build %s' % (len(done), len(ship_pics), tag)); return 0
+    if a.dry_run: say('dry run done: %d take(s), %d start picture(s) and %d prop picture(s) would be on main as build %s' % (len(done), len(ship_pics), len(pcopied), tag)); return 0
     out(a, pushed='true', tag=tag)
     for d in done.values():
         rid = row_of[d['anim']]; files = list(d.get('files') or []) + list(d.get('clip_files') or [])
@@ -190,6 +219,12 @@ def run(a):
         if on_main(f, a.branch): okp.append(r['id'])
         else: say('NOT ON MAIN', f)
     if okp or same: store.mark_main(okp + [r['id'] for r in same], tag)
+    okpp = []
+    for r in pcopied:
+        f = 'art/clips/start/%s-%s.png' % (r['who'], r['picture'])
+        if on_main(f, a.branch): store.set_use(r['id'], 'live', actor='apply', build=tag); okpp.append(r['id'])
+        else: say('NOT ON MAIN', f); store.set_use(r['id'], 'failed', actor='apply', code='X19')
+    if okpp: store.mark_main(okpp, tag)
     return 0
 
 

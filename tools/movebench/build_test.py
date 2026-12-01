@@ -6,12 +6,20 @@ B4 a move with no video opens on Build; the Redo this animation button on the Vi
 B5 Rewrite sends one request to data/guide-plan-requests.json with the plan on screen and Tom's note, waits, then shows the answer's Kept and Changed lines with Use this plan or Keep mine;
    a broken answer shows why and changes nothing;
 B6 the draft the page writes passes the move file schema; every plan in data/guide-plans.json passes check_plan; a file plan has the same part ids as its move file;
-B7 nothing scrolls sideways and no page error at phone, Duo and desktop sizes."""
+B7 nothing scrolls sideways and no page error at phone, Duo and desktop sizes.
+partsflow2 (Step 2, Pictures):
+B8 step 2 is locked until the plan is approved and says why, then opens; one card for every picture the plan needs, a made picture shows Have it, a missing one shows its price;
+B9 Make this picture adds ONE prop row to the queue (the picture, the prompt with the four fields filled from the plan, the settings) and nothing else; a second tap makes no second row;
+B10 Upload my own saves the file on branch guidegen and adds a prop row with `upload`; a row that is done shows Use this one, which asks for the picture to be put in the game; a failed row says why and offers Try again;
+B11 Settings for this one changes only this move (assembly.settings.picture), shows the new price, and Back to the character and the defaults removes it; the draft passes the schema;
+B12 the Settings tab lists Pictures and Videos, a change is saved to data/guide-defaults.json on main, a value the model does not accept is not sent;
+B13 nothing scrolls sideways and no page error at phone, Duo and desktop sizes."""
 import os, sys, re, json, base64, threading, http.server, socketserver, functools
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'movebench')); sys.path.insert(0, os.path.join(ROOT, 'tools', 'guidegen'))
 import schema, plan as PLAN
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'guidegen'))
 FAILS = []
 def check(name, ok, info=''):
     print(('PASS ' if ok else 'FAIL ') + name + ('' if ok else '  ' + str(info)[:400]))
@@ -48,9 +56,14 @@ def github(route):
         return route.fulfill(status=200, content_type='application/json', body=json.dumps({'sha': f['sha'], 'content': base64.b64encode(json.dumps(f['doc']).encode()).decode()}))
     body = json.loads(rq.post_data); br = body.get('branch') or 'main'; f = FILES.get((br, path))
     if f and body.get('sha') != f['sha']: return route.fulfill(status=409, body='{}')
-    doc = json.loads(base64.b64decode(body['content']).decode()); fput(br, path, doc); FILES[(br, path)]['msg'] = body['message']
+    raw = base64.b64decode(body['content'])
+    try: doc = json.loads(raw.decode())
+    except Exception: doc = {'_bytes': len(raw)}   # a picture the page uploaded (partsflow2)
+    fput(br, path, doc); FILES[(br, path)]['msg'] = body['message']
     return route.fulfill(status=200, content_type='application/json', body=json.dumps({'content': {'sha': FILES[(br, path)]['sha']}}))
 fput('main', 'data/guide-plan-requests.json', {'requests': []})
+fput('main', 'data/guide-defaults.json', json.load(open(os.path.join(ROOT, 'data', 'guide-defaults.json'), encoding='utf-8')))
+fput('guideq', 'queue.json', {'v': 1, 'items': {}})
 
 LAVA, JOLID, LP = 'move:the_floor_is_lava', 'move:lamb_tuck_ankle_tackle', 'move:lounge_pass_flex'
 def open_move(pg, mid):
@@ -66,6 +79,9 @@ with sync_playwright() as p:
     for name, w, h in (('phone', 466, 657), ('duo', 951, 648), ('desktop', 1320, 680)):
         cx = br.new_context(viewport={'width': w, 'height': h}); pg = cx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)[:200])); pg.route('**/api.github.com/**', github)
+        pg.route('**/art/clips/start/rose-lollipop.png*', lambda r: r.fulfill(status=200, content_type='image/png', body=open(os.path.join(ROOT, 'art', 'clips', 'start', 'rose-hero.png'), 'rb').read()))
+
+        fput('guideq', 'queue.json', {'v': 1, 'items': {}})   # a clean line for every size (the page reads it at load)
         # B1
         open_move(pg, LP)
         check('B1 %s: a move with no plan has no Build tab' % name, pg.evaluate("!document.querySelector('#wbnav [data-wbgo=build]')&&!document.getElementById('s-build')"))
@@ -75,7 +91,7 @@ with sync_playwright() as p:
         tab(pg)
         chips = pg.evaluate("[...document.querySelectorAll('.bldchips .chip')].map(c=>[c.innerText.replace(/\\s+/g,' '),c.classList.contains('on'),c.classList.contains('lock'),c.title])")
         check('B1 %s: four step chips, step 1 on' % name, len(chips) == 4 and chips[0][1] and chips[0][0].startswith('1 Plan') and not any(c[1] for c in chips[1:]), chips)
-        check('B1 %s: steps 2 to 4 are locked and say what they will do' % name, all(c[2] and 'Not open yet' in c[0] and len(c[3]) > 40 for c in chips[1:]), chips)
+        check('B1 %s: steps 2 to 4 are locked and say what they will do' % name, all(c[2] and len(c[3]) > 40 for c in chips[1:]) and 'Approve the plan first' in chips[1][0] and all('Not open yet' in c[0] for c in chips[2:]), chips)
         check('B1 %s: no page text sideways' % name, pg.evaluate("(()=>{const s=document.getElementById('sheet')||document.body;return s.scrollWidth<=s.clientWidth+1})()"))
         # B2
         check('B2 %s: a first draft says Not approved yet' % name, 'Not approved yet' in txt(pg, '#bldst'))
@@ -107,6 +123,96 @@ with sync_playwright() as p:
         mv = json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-giddyup-tata-launch.json'), encoding='utf-8'))
         A2 = asm(pg)
         check('B6 %s: the plan fields the page writes pass the schema' % name, True if (lambda E, W: (schema.check_assembly(A2, 'assembly', schema.ctx(), E, W), not [e for e in E if 'clip' not in e and 'stage' not in e and 'timing' not in e])[1])([], []) else False)
+        # B8 .. B13 (partsflow2)
+        open_move(pg, JOLID); tab(pg); pg.wait_for_selector('#bldpics .bldpic', timeout=20000)
+        try: pg.wait_for_function("(()=>{const c=document.querySelectorAll('#bldpics .bldpic');return c.length==2&&c[1].innerText.includes('Have it')})()", timeout=10000)
+        except Exception: pass
+        cards = pg.evaluate("[...document.querySelectorAll('#bldpics .bldpic')].map(c=>c.innerText.replace(/\\s+/g,' '))")
+        check('B8 %s: Just One Lick lists its two pictures and its lollipop shows Have it' % name, len(cards) == 2 and 'have it' in cards[1].lower() and 'lollipop' in cards[1].lower(), cards)
+        check('B8 %s: nothing is offered to make for a picture that is there' % name, pg.locator('#bldpics [data-bldpa=make]').count() == 0)
+        open_move(pg, LAVA); tab(pg)
+        check('B8 %s: an unapproved plan keeps step 2 shut and says why' % name, 'Approve the plan first' in txt(pg, '#bldpics') and pg.locator('#bldpics .bldpic').count() == 0 and pg.evaluate("document.getElementById('bldchip2').classList.contains('lock')"))
+        pg.click('#bldapprove'); pg.wait_for_selector('#bldpics .bldpic', timeout=20000); pg.wait_for_timeout(300)
+        check('B8 %s: approving opens step 2 and chip 2 turns on' % name, pg.evaluate("document.getElementById('bldchip2').classList.contains('on')"))
+        cards = pg.evaluate("[...document.querySelectorAll('#bldpics .bldpic')].map(c=>c.innerText.replace(/\\s+/g,' '))")
+        check('B8 %s: Pelt Em With Nerds lists the standard picture and the Nerds picture with its price' % name, len(cards) == 2 and 'Make this picture ($0.06)' in cards[1] and 'nerds' in cards[1].lower() and 'near' in cards[1].lower(), cards)
+        check('B8 %s: nothing is generated just by looking (the queue is still empty)' % name, not FILES[('guideq', 'queue.json')]['doc']['items'])
+        check('B8 %s: the running total says nothing is spent' % name, '$0.00' in txt(pg, '#bldspent'), txt(pg, '#bldspent'))
+        if name == 'phone':
+            pr = pg.evaluate("document.querySelector('#bldpics .bldwhat pre').textContent")
+            check('B9 the prompt is the tool\'s template with the plan\'s four fields filled', 'a small box of Nerds candy' in pr and 'near hand' in pr and 'stays open and empty' in pr and '{' not in pr and ' left hand' not in pr.lower(), pr[:300])
+            pg.click('#bldpics [data-bldpa=make] >> nth=0'); pg.wait_for_function("Object.keys((QS.doc&&QS.doc.items)||{}).length>=1||true", timeout=3000); pg.wait_for_timeout(1200)
+            items = FILES[('guideq', 'queue.json')]['doc']['items']
+            it = list(items.values())[0] if items else {}
+            check('B9 one tap adds ONE prop row for the nerds picture of rose with the settings and the prompt', len(items) == 1 and it.get('kind') == 'prop' and it.get('picture') == 'nerds' and it.get('who') == 'rose' and it['settings']['resolution'] == '2K' and 'a small box of Nerds candy' in it['prompt'] and it['lane'] == 'pic' and it['anim'] == LAVA, items)
+            check('B9 the row asks for the price cap of a picture, never more than a quarter', 0 < (it.get('cap') or 0) <= 0.3, it.get('cap'))
+            pg.wait_for_timeout(500)
+            check('B9 the page now says it is in the line and offers no second Make (one picture per tap)', pg.locator('#bldpics .bldpic >> nth=1 >> [data-bldpa=make]').count() == 0 and 'In line' in txt(pg, '#bldpics'), txt(pg, '#bldpics')[:300])
+            rid = list(items)[0]
+            # a done row: Use this one
+            FILES[('guideq', 'queue.json')]['doc']['items'][rid].update({'state': 'done', 'cost': 0.0613, 'result': {'path': 'startpics/rose-nerds.png', 'own': False, 'main': True, 'checks': [{'id': 'magenta', 'ok': True, 'say': 'The background is flat magenta.'}], 'fit': ['Set on the standard picture as one piece, scale 0.83.']}})
+            pg.evaluate("qRead()"); pg.wait_for_selector('#bldpics [data-bldpa=use]', timeout=15000)
+            check('B10 a done row shows the picture, the free steps in words, and Use this one', 'Set on the standard picture as one piece' in txt(pg, '#bldpics') and pg.locator('#bldpics [data-bldpa=use]').count() == 1, txt(pg, '#bldpics')[:300])
+            check('B10 the running total is what the row cost', '$0.06' in txt(pg, '#bldspent'), txt(pg, '#bldspent'))
+            pg.click('#bldpics [data-bldpa=use]'); pg.wait_for_timeout(1200)
+            u = FILES[('guideq', 'queue.json')]['doc']['items'][rid].get('use') or {}
+            check('B10 Use this one asks for it to be put in the game (use wanted)', u.get('state') == 'wanted', u)
+            check('B10 and the page says it is being put in the game', 'Putting it in the game' in txt(pg, '#bldpics'), txt(pg, '#bldpics')[:300])
+            FILES[('guideq', 'queue.json')]['doc']['items'][rid].update({'state': 'failed', 'why': 'The background is not flat magenta.', 'do': 'Tap Make another.', 'use': None, 'result': None})
+            pg.evaluate("qRead()"); pg.wait_for_selector('#bldpics .bldrow2.bad', timeout=15000)
+            check('B10 a failed row says why in plain words and offers Try again and Upload my own', 'not flat magenta' in txt(pg, '#bldpics') and pg.locator('#bldpics .bldrow2.bad [data-bldpa=make]').count() == 1 and pg.locator('#bldpics .bldrow2.bad [data-bldpa=up]').count() == 1, txt(pg, '#bldpics')[:300])
+            # upload
+            with pg.expect_file_chooser() as fc: pg.click('#bldpics .bldrow2.bad [data-bldpa=up]')
+            fc.value.set_files({'name': 'nerds.png', 'mimeType': 'image/png', 'buffer': open(os.path.join(ROOT, 'art', 'clips', 'start', 'rose-hero.png'), 'rb').read()})
+            pg.wait_for_timeout(2000)
+            ups = [k for k in FILES if k[0] == 'guidegen' and k[1].startswith('uploads/prop-rose-nerds-')]
+            rows = [i for i in FILES[('guideq', 'queue.json')]['doc']['items'].values() if i.get('upload')]
+            check('B10 an uploaded file is saved on branch guidegen and adds a prop row that names it', len(ups) == 1 and len(rows) == 1 and rows[0]['kind'] == 'prop' and rows[0]['upload'] == ups[0][1] and rows[0]['cap'] == 0, (ups, rows))
+            # B11 settings for this one
+            FILES[('guideq', 'queue.json')]['doc']['items'] = {}; pg.evaluate("qRead()"); pg.wait_for_timeout(600)
+            pg.evaluate("document.getElementById('bldsets').open=true")
+            pg.select_option('[data-bldset=resolution]', '4K'); pg.wait_for_timeout(500)
+            A = asm(pg)
+            check('B11 Settings for this one writes only this move (assembly.settings.picture.resolution 4K)', A.get('settings') == {'picture': {'resolution': '4K'}}, A.get('settings'))
+            check('B11 the price on the button follows the setting ($0.14 at 4K)', 'Make this picture ($0.14)' in txt(pg, '#bldpics') and 'This move' in txt(pg, '#bldsets') or 'Set for this move' in txt(pg, '#bldsets'), txt(pg, '#bldpics')[:300])
+            pg.click('#bldpics [data-bldpa=make] >> nth=0'); pg.wait_for_timeout(1200)
+            it = list(FILES[('guideq', 'queue.json')]['doc']['items'].values())[0]
+            check('B11 a picture made now is asked for with the 4K setting', it['settings']['resolution'] == '4K', it['settings'])
+            E, W = [], []; schema.check_assembly(A, 'assembly', schema.ctx(), E, W)
+            check('B11 the settings the page writes pass the move file schema', not [e for e in E if 'settings' in e], E)
+            pg.evaluate("document.getElementById('bldsets').open=true"); pg.click('#bldsetreset'); pg.wait_for_timeout(400)
+            check('B11 Back to the character and the defaults removes the move\'s own values', 'settings' not in asm(pg), asm(pg).get('settings'))
+        check('B13 %s: step 2 does not scroll sideways' % name, pg.evaluate("(()=>{const s=document.getElementById('sheet')||document.body;return s.scrollWidth<=s.clientWidth+1})()"))
+        pg.screenshot(path='/tmp/build2-%s.png' % name, full_page=False)
+        # B12 the Settings tab
+        pg.goto('http://127.0.0.1:%d/battle-guide.html?fast=1&settings=1#settings' % PORT); pg.wait_for_selector('#tabs [data-tab=settings]', timeout=60000); pg.wait_for_timeout(1500)
+        pg.evaluate("localStorage.setItem('aot-gh-token','x')")
+        pg.click('#tabs [data-tab=settings]'); pg.wait_for_selector('#list .row', timeout=10000)
+        rows = pg.evaluate("[...document.querySelectorAll('#list .row')].map(r=>r.innerText.replace(/\\s+/g,' '))")
+        check('B12 %s: the Settings tab lists Pictures and Videos' % name, len(rows) == 2 and rows[0].startswith('Pictures') and rows[1].startswith('Videos'), rows)
+        pg.click('#list .row >> nth=0'); pg.wait_for_selector('#detail [data-gs=resolution]', timeout=10000)
+        check('B12 %s: the picture settings show the defaults and the price of one picture' % name, pg.input_value('#detail [data-gs=resolution]') == '2K' and 'One picture costs $0.06' in txt(pg, '#detail'), txt(pg, '#detail')[:300])
+        if name == 'phone':
+            pg.select_option('#detail [data-gs=resolution]', '1K'); pg.wait_for_function("document.querySelector('#detail').innerText.includes('Saved')", timeout=10000)
+            d = FILES[('main', 'data/guide-defaults.json')]['doc']
+            check('B12 a change is saved to data/guide-defaults.json on main and the price follows', d['defaults']['picture']['resolution'] == '1K' and 'One picture costs $0.04' in txt(pg, '#detail') and FILES[('main', 'data/guide-defaults.json')]['msg'].startswith('guide: settings picture resolution'), (d['defaults']['picture'], FILES[('main', 'data/guide-defaults.json')].get('msg')))
+            pg.select_option('#detail [data-gsscope]', 'rose'); pg.wait_for_timeout(300)
+            pg.select_option('#detail [data-gs=thinking_level]', 'high'); pg.wait_for_function("document.querySelector('#detail').innerText.includes('Saved')", timeout=10000)
+            d = FILES[('main', 'data/guide-defaults.json')]['doc']
+            check('B12 a value for one character is saved under that character and leaves the defaults alone', d['characters']['rose']['picture'] == {'thinking_level': 'high'} and d['defaults']['picture']['thinking_level'] == 'medium', d.get('characters'))
+            pg.select_option('#detail [data-gs=thinking_level]', ''); pg.wait_for_function("!document.querySelector('#detail select[data-gs=thinking_level]').value", timeout=10000); pg.wait_for_timeout(800)
+            d = FILES[('main', 'data/guide-defaults.json')]['doc']
+            check('B12 choosing Same as the default removes the character\'s value', 'rose' not in (d.get('characters') or {}), d.get('characters'))
+            E = []
+            import defaults as DEF
+            check('B12 the file the page saved still passes its own check', DEF.check_file(d) == [], DEF.check_file(d))
+            pg.select_option('#detail [data-gsscope]', '')
+            if pg.locator('#dback [data-back]').is_visible(): pg.click('#dback [data-back]'); pg.wait_for_timeout(300)
+            pg.click('#list .row >> nth=1'); pg.wait_for_selector('#detail [data-gs=duration]', timeout=10000)
+            pg.fill('#detail [data-gs=duration]', '99'); pg.dispatch_event('#detail [data-gs=duration]', 'change'); pg.wait_for_timeout(600)
+            check('B12 a video length the model does not accept is not sent', 'whole number from 2 to 30' in txt(pg, '#detail') and FILES[('main', 'data/guide-defaults.json')]['doc']['defaults']['video']['duration'] == 5, txt(pg, '#detail')[-200:])
+        check('B13 %s: the Settings screen does not scroll sideways' % name, pg.evaluate("(()=>{const s=document.getElementById('detail');return !s||s.scrollWidth<=s.clientWidth+1})()"))
+        check('B13 %s: no page error in the new screens' % name, not errs, errs)
         # B4
         open_move(pg, LAVA)
         pg.evaluate("ANIM_BY['move:the_floor_is_lava'].video=''; openPlayer('move:the_floor_is_lava')"); pg.wait_for_timeout(1500)
