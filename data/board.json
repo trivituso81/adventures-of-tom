@@ -12547,7 +12547,7 @@
    "id": "c-b3story-u",
    "tag": "b3storyu",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle System",
    "title": "Battle screen mock pass 2: ranks, three members, KO, Casual",
    "next": "Part a is shipped (build b3storyua): the highlighted move is one ribbon, and the big page's side column scrolls. Still to do: Ranks 1 to 3, a 3-member party, KO and Pick-Me-Up, Casual Mode and the chapter 20 Tag-In. Then: tap the card, Copy prompt, NEW conversation on Claude Sonnet 5.5, effort high.",
@@ -12582,6 +12582,10 @@
     {
      "d": "2026-11-30",
      "t": "Tom, 11-30 17:52, signed off the rest of pass 1 (\"Confirmed good\") and wrote: \"Fix these 4 items as you start Pass 2 (b3storyu)\". Build b3storyua: the side column scrolls and the note is one ribbon. Not changed, with reasons in docs/CHANGES.md: the pip count (6 on the screen in Chrome and Firefox) and Rose's Vibe name (Candy Crusher is today's rename of Sugar Rush)."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Part shipped as b3storyua: battle screen mock, start of pass 2: the highlighted move is one ribbon; the side column scrolls"
     }
    ]
   },
@@ -13112,20 +13116,10 @@
    ]
   },
   {
-   "url": "https://claude.ai/code/session_01RXeukGToavMpY1ysuHP1Wz",
-   "title": "board-editretry: card for failed clip edits; correct editclipbg note",
-   "first": "2026-11-30T17:58:19-08:00",
-   "last": "2026-11-30T17:58:19-08:00",
-   "tags": [
-    "board-editretry"
-   ],
-   "cards": []
-  },
-  {
    "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
    "title": "Battle screen: fine tune the mock to your new comp (11-29)",
    "first": "2026-11-29T23:30:51-08:00",
-   "last": "2026-11-30T17:56:03-08:00",
+   "last": "2026-11-30T18:09:52-08:00",
    "tags": [
     "b3storyf",
     "b3storyh",
@@ -13134,7 +13128,8 @@
     "b3storys",
     "b3portplan",
     "b3storyt",
-    "b3storyt2"
+    "b3storyt2",
+    "b3storyua"
    ],
    "cards": [
     "c-b3story-fine",
@@ -13149,6 +13144,16 @@
     "c-b3story-t2",
     "c-b3story-u"
    ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGToavMpY1ysuHP1Wz",
+   "title": "board-editretry: card for failed clip edits; correct editclipbg note",
+   "first": "2026-11-30T17:58:19-08:00",
+   "last": "2026-11-30T17:58:19-08:00",
+   "tags": [
+    "board-editretry"
+   ],
+   "cards": []
   },
   {
    "url": "https://claude.ai/code/session_01RXeukDuScDTneLUzDpezAY",
@@ -20884,8 +20889,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "390c225909d3f82716b01af08fe0a1ee72c5af04",
- "synced_at": "2026-12-01T01:59:11+00:00",
+ "synced": "e6a8549d0d26ef35d71a397223dcc2337ee79929",
+ "synced_at": "2026-12-01T02:10:41+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
