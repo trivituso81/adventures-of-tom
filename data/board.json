@@ -14529,7 +14529,7 @@
    "id": "c-partsflow5",
    "tag": "partsflow5",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Parts flow 5: one flow, leftovers removed",
@@ -14566,9 +14566,14 @@
     {
      "d": "2026-12-01",
      "t": "Tom (14:52): \"start phase 5\". Built as section 8 says, with the correction written in section 8 of the plan: the one-part plan is a page view, nothing is written to a file."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as partsflow5: one Build tab for every animation, and the Video tab folded into it"
     }
    ],
-   "after": "t-partsflow5-fyi"
+   "after": "t-partsflow5-fyi",
+   "done": "2026-12-01"
   },
   {
    "id": "b-board-partsflow",
@@ -15598,6 +15603,26 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFoDcKBKFCLpGycgGP",
+   "title": "Parts flow 2: the Pictures step",
+   "first": "2026-12-01T12:40:13-08:00",
+   "last": "2026-12-01T15:25:17-08:00",
+   "tags": [
+    "partsflow2",
+    "partsflow3",
+    "board-partsflow3card",
+    "partsflow4",
+    "partsflow5"
+   ],
+   "cards": [
+    "c-partsflow2",
+    "c-partsflow3",
+    "b-board-partsflow3card",
+    "c-partsflow4",
+    "c-partsflow5"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDX8SDjwhcH7HPTwPC",
    "title": "Build the approved Lamby Lover move plans",
    "first": "2026-12-01T15:23:17-08:00",
@@ -15635,25 +15660,6 @@
    "tags": [],
    "cards": [
     "c-candycrusher-stage"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFoDcKBKFCLpGycgGP",
-   "title": "Parts flow 2: the Pictures step",
-   "first": "2026-12-01T12:40:13-08:00",
-   "last": "2026-12-01T14:52:42-08:00",
-   "tags": [
-    "partsflow2",
-    "partsflow3",
-    "board-partsflow3card",
-    "partsflow4"
-   ],
-   "cards": [
-    "c-partsflow2",
-    "c-partsflow3",
-    "b-board-partsflow3card",
-    "c-partsflow4",
-    "c-partsflow5"
    ]
   },
   {
@@ -23762,8 +23768,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "bea3947e59ed2e4d5e68d98143944eb5d0009a70",
- "synced_at": "2026-12-01T23:24:37+00:00",
+ "synced": "35baf15ce332afc8fe0bde666faf31d4124a8c0c",
+ "synced_at": "2026-12-01T23:25:30+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
