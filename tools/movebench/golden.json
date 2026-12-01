@@ -10364,61 +10364,61 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.45,
+     "t": 2.567,
      "tgt": "f1"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 3.2,
+     "t": 3.433,
      "tgt": "f1"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 3.933,
+     "t": 4.283,
      "tgt": "f1"
     }
    ],
    "effects": [],
-   "end": 5.3,
+   "end": 5.65,
    "faults": [],
    "finished": true,
-   "hit": 2.45,
+   "hit": 2.565,
    "hold": [
     {
      "dur": 0.083,
-     "t": 2.45,
+     "t": 2.567,
      "units": 2
     },
     {
      "dur": 0.083,
-     "t": 3.2,
+     "t": 3.433,
      "units": 2
     },
     {
      "dur": 0.083,
-     "t": 3.933,
+     "t": 4.283,
      "units": 2
     }
    ],
    "id": "move:the_floor_is_lava",
    "kind": "move",
-   "len": 4.7,
+   "len": 5.05,
    "loaded": true,
    "run": {
     "budget": 5,
-    "hitAt": 2.433,
+    "hitAt": 2.548,
     "marks": {
-     "present.box": 0.403,
-     "present.line": 0.807,
-     "putaway.gone": 3.828,
-     "putaway.start": 3.56,
-     "toss1.release": 2.013,
-     "toss2.release": 2.753,
-     "toss2.start": 2.08,
-     "toss3.release": 3.493,
-     "toss3.start": 2.82
+     "present.box": 0.401,
+     "present.line": 0.804,
+     "putaway.gone": 4.295,
+     "putaway.start": 4.027,
+     "toss1.release": 2.128,
+     "toss2.release": 2.984,
+     "toss2.start": 2.315,
+     "toss3.release": 3.84,
+     "toss3.start": 3.171
     },
     "noVideo": false
    },
@@ -10433,43 +10433,43 @@
     },
     {
      "name": "whoosh",
-     "t": 2.033
+     "t": 2.15
     },
     {
      "name": "stun",
-     "t": 2.45
+     "t": 2.567
     },
     {
      "name": "hitEnemy",
-     "t": 2.45
+     "t": 2.567
     },
     {
      "name": "whoosh",
-     "t": 2.783
+     "t": 3.017
     },
     {
      "name": "stun",
-     "t": 3.2
+     "t": 3.433
     },
     {
      "name": "hitEnemy",
-     "t": 3.2
+     "t": 3.433
     },
     {
      "name": "whoosh",
-     "t": 3.517
+     "t": 3.867
+    },
+    {
+     "name": "stun",
+     "t": 4.283
+    },
+    {
+     "name": "hitEnemy",
+     "t": 4.283
     },
     {
      "name": "pickup",
-     "t": 3.85
-    },
-    {
-     "name": "stun",
-     "t": 3.933
-    },
-    {
-     "name": "hitEnemy",
-     "t": 3.933
+     "t": 4.317
     }
    ],
    "stage": [
@@ -10506,7 +10506,7 @@
      "dur": null,
      "id": "nerd1",
      "sfx": null,
-     "t": 2.033,
+     "t": 2.15,
      "text": null
     },
     {
@@ -10515,7 +10515,7 @@
      "dur": null,
      "id": null,
      "sfx": "whoosh",
-     "t": 2.033,
+     "t": 2.15,
      "text": null
     },
     {
@@ -10524,7 +10524,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 2.1,
+     "t": 2.333,
      "text": null
     },
     {
@@ -10533,7 +10533,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 2.45,
+     "t": 2.567,
      "text": null
     },
     {
@@ -10542,7 +10542,7 @@
      "dur": null,
      "id": null,
      "sfx": "stun",
-     "t": 2.45,
+     "t": 2.567,
      "text": null
     },
     {
@@ -10551,7 +10551,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 2.45,
+     "t": 2.567,
      "text": null
     },
     {
@@ -10560,7 +10560,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 2.45,
+     "t": 2.567,
      "text": null
     },
     {
@@ -10569,7 +10569,7 @@
      "dur": null,
      "id": null,
      "sfx": "ding",
-     "t": 2.45,
+     "t": 2.567,
      "text": null
     },
     {
@@ -10578,7 +10578,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 2.45,
+     "t": 2.567,
      "text": null
     },
     {
@@ -10587,7 +10587,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 2.45,
+     "t": 2.567,
      "text": null
     },
     {
@@ -10596,7 +10596,7 @@
      "dur": null,
      "id": "nerd2",
      "sfx": null,
-     "t": 2.783,
+     "t": 3.017,
      "text": null
     },
     {
@@ -10605,7 +10605,7 @@
      "dur": null,
      "id": null,
      "sfx": "whoosh",
-     "t": 2.783,
+     "t": 3.017,
      "text": null
     },
     {
@@ -10614,7 +10614,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 2.85,
+     "t": 3.2,
      "text": null
     },
     {
@@ -10623,7 +10623,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 3.2,
+     "t": 3.433,
      "text": null
     },
     {
@@ -10632,7 +10632,7 @@
      "dur": null,
      "id": null,
      "sfx": "stun",
-     "t": 3.2,
+     "t": 3.433,
      "text": null
     },
     {
@@ -10641,7 +10641,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 3.2,
+     "t": 3.433,
      "text": null
     },
     {
@@ -10650,7 +10650,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 3.2,
+     "t": 3.433,
      "text": null
     },
     {
@@ -10659,7 +10659,7 @@
      "dur": null,
      "id": null,
      "sfx": "ding",
-     "t": 3.2,
+     "t": 3.433,
      "text": null
     },
     {
@@ -10668,7 +10668,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 3.2,
+     "t": 3.433,
      "text": null
     },
     {
@@ -10677,7 +10677,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 3.2,
+     "t": 3.433,
      "text": null
     },
     {
@@ -10686,7 +10686,7 @@
      "dur": null,
      "id": "nerd3",
      "sfx": null,
-     "t": 3.517,
+     "t": 3.867,
      "text": null
     },
     {
@@ -10695,7 +10695,7 @@
      "dur": null,
      "id": null,
      "sfx": "whoosh",
-     "t": 3.517,
+     "t": 3.867,
      "text": null
     },
     {
@@ -10704,25 +10704,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 3.583,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "pop",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 3.85,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "sfx",
-     "dur": null,
-     "id": null,
-     "sfx": "pickup",
-     "t": 3.85,
+     "t": 4.05,
      "text": null
     },
     {
@@ -10731,7 +10713,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 3.933,
+     "t": 4.283,
      "text": null
     },
     {
@@ -10740,7 +10722,7 @@
      "dur": null,
      "id": null,
      "sfx": "stun",
-     "t": 3.933,
+     "t": 4.283,
      "text": null
     },
     {
@@ -10749,7 +10731,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 3.933,
+     "t": 4.283,
      "text": null
     },
     {
@@ -10758,7 +10740,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 3.933,
+     "t": 4.283,
      "text": null
     },
     {
@@ -10767,7 +10749,7 @@
      "dur": null,
      "id": null,
      "sfx": "ding",
-     "t": 3.933,
+     "t": 4.283,
      "text": null
     },
     {
@@ -10776,7 +10758,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 3.933,
+     "t": 4.283,
      "text": null
     },
     {
@@ -10785,7 +10767,7 @@
      "dur": 0.15,
      "id": null,
      "sfx": null,
-     "t": 3.933,
+     "t": 4.283,
      "text": null
     },
     {
@@ -10794,7 +10776,7 @@
      "dur": 0.2,
      "id": null,
      "sfx": null,
-     "t": 3.933,
+     "t": 4.283,
      "text": null
     },
     {
@@ -10803,49 +10785,86 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 3.933,
+     "t": 4.283,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 4.317,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "pickup",
+     "t": 4.317,
      "text": null
     }
    ],
    "ticks": [
     {
      "name": "present.box",
-     "t": 0.42
+     "t": 0.418
     },
     {
      "name": "present.line",
-     "t": 0.824
+     "t": 0.82
     },
     {
      "name": "toss1.release",
-     "t": 2.03
+     "t": 2.145
     },
     {
      "name": "toss2.start",
-     "t": 2.097
+     "t": 2.332
     },
     {
      "name": "toss2.release",
-     "t": 2.769
+     "t": 3.001
     },
     {
      "name": "toss3.start",
-     "t": 2.837
+     "t": 3.188
     },
     {
      "name": "toss3.release",
-     "t": 3.509
+     "t": 3.857
     },
     {
      "name": "putaway.start",
-     "t": 3.577
+     "t": 4.044
     },
     {
      "name": "putaway.gone",
-     "t": 3.845
+     "t": 4.312
     }
    ],
-   "video": [],
+   "video": [
+    {
+     "a": 0.017,
+     "b": 1.333,
+     "k": "video",
+     "label": "rose nerds take"
+    },
+    {
+     "a": 1.35,
+     "b": 4.033,
+     "k": "video",
+     "label": "rose nerds toss"
+    },
+    {
+     "a": 4.05,
+     "b": 4.833,
+     "k": "video",
+     "label": "rose nerds take"
+    }
+   ],
    "wind": []
   },
   "move:the_ghost_one_that_looks_back": {

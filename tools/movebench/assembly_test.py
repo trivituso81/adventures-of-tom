@@ -50,8 +50,8 @@ with sync_playwright() as pw:
     check('Nerds Toss: the four lines are said (Have some Nerds, then one per toss, each after its landing)', len(steps_of(c, 'say')) == 4 and steps_of(c, 'say')[1] >= steps_of(c, 'freeze')[0] and steps_of(c, 'say')[3] >= steps_of(c, 'freeze')[2], steps_of(c, 'say'))
     check('Nerds Toss: 4 to 5 s long (the first skill target and limit is 5 s, Tom 2026-12-01)', 4 <= c['len'] <= 5, c['len'])
     sp = json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-the-floor-is-lava.json')))['live']['assembly']['stage']['steps']
-    tint = {s['id']: s['tint'] for s in sp if s.get('do') == 'fly'}
-    check('Nerds Toss: the Nerds are purple, pink and yellow', len(set(tint.values())) == 3 and tint['nerd1'] == '#a56bff' and tint['nerd2'] == '#ff6fae' and tint['nerd3'] == '#ffd23f', tint)
+    asset = {s['id']: s['asset'] for s in sp if s.get('do') == 'fly'}
+    check('Nerds Toss: each Nerd is its own picture (grape, strawberry, lemon), not one picture tinted', asset == {'nerd1': 'rose/nerdgrape', 'nerd2': 'rose/nerdstrawberry', 'nerd3': 'rose/nerdlemon'} and not any(s.get('tint') for s in sp if s.get('do') == 'fly'), asset)
     bon = [s for s in sp if s.get('do') == 'pop' and s.get('if_target_has')]; nor = [s for s in sp if s.get('do') == 'pop' and s.get('unless_target_has')]
     check('Nerds Toss: a Toasty or Dazzled monster gets a bigger gold pop (and a louder crackle) than a plain one', len(bon) == 3 and len(nor) == 3 and all(b['tint'] == '#ffc933' and b['scale'] > n['scale'] and b['if_target_has'] == ['toasty', 'dazzled'] for b, n in zip(bon, nor)), (bon, nor))
     pl = pg.evaluate("()=>{const R=msStageRow('move:the_floor_is_lava'); return {parts:!!(R&&R.parts), plain:!!msLive('move:the_floor_is_lava').body}}")

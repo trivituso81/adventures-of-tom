@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:the_floor_is_lava",
- "rev": 9,
+ "rev": 10,
  "live": {
   "body": {
    "clip": "rose_lava",
@@ -327,7 +327,7 @@
     "note": "Tom's approved plan of 12-01 (card c-nerdstoss1), made from his own two videos: take-out (Present) and fastball (the three tosses). His 'there is no take-out video' is now a video, so the Appear and Vanish sparkles stay and the take-out played backward puts the box away.",
     "engine": [
      "A small candy sparkle where the box comes out of the pocket and where it goes back in (the sugar burst, small).",
-     "ONE Nerd per toss, drawn several times real size: purple, pink, yellow; it flies from the far hand to the monster of that hit.",
+     "ONE Nerd per toss, several times real size, in its own colour (grape, strawberry, lemon), flying from the far hand to that hit's monster.",
      "On landing: a freeze, a crackle, a candy pop tinted to the Nerd and a small knock-back; the third is a little bigger with a shake.",
      "On a Toasty or Dazzled monster the pop is bigger and gold with a louder crackle (the 25 percent bonus made visible).",
      "Rose says the four lines: Have some Nerds!, Grape!, Strawberry!, Lemon!"
@@ -375,14 +375,13 @@
       "id": "nerd1",
       "at": "toss1.release",
       "do": "fly",
-      "asset": "rose/nerd",
+      "asset": "rose/nerdgrape",
       "from": "hand",
       "to": "target",
       "for_hit": 1,
       "dur": 0.42,
       "arc": 36,
-      "spin": 2,
-      "tint": "#a56bff"
+      "spin": 2
      },
      {
       "at": "toss1.release",
@@ -485,14 +484,13 @@
       "id": "nerd2",
       "at": "toss2.release",
       "do": "fly",
-      "asset": "rose/nerd",
+      "asset": "rose/nerdstrawberry",
       "from": "hand",
       "to": "target",
       "for_hit": 2,
       "dur": 0.42,
       "arc": 36,
-      "spin": 2,
-      "tint": "#ff6fae"
+      "spin": 2
      },
      {
       "at": "toss2.release",
@@ -595,14 +593,13 @@
       "id": "nerd3",
       "at": "toss3.release",
       "do": "fly",
-      "asset": "rose/nerd",
+      "asset": "rose/nerdlemon",
       "from": "hand",
       "to": "target",
       "for_hit": 3,
       "dur": 0.42,
       "arc": 36,
-      "spin": 2,
-      "tint": "#ffd23f"
+      "spin": 2
      },
      {
       "at": "toss3.release",
@@ -755,16 +752,38 @@
       "entry": "stage-rose-sugarburst",
       "prompt": "tools/art-library/prompts/stage-rose-sugarburst-v1.txt"
      },
-     "rose/nerd": {
-      "name": "Nerd candy",
+     "rose/nerdgrape": {
+      "name": "Nerd candy, grape",
       "kind": "prop",
       "bg": "magenta",
       "size": {
        "h": 0.16
       },
-      "entry": "stage-rose-nerd",
-      "prompt": "tools/art-library/prompts/stage-rose-nerd-v1.txt",
-      "words": "One Nerds candy pebble in pale grey-white, drawn several times its real size; the game tints it purple, pink or yellow."
+      "entry": "stage-rose-nerdgrape",
+      "prompt": "tools/art-library/prompts/stage-rose-nerdgrape-v1.txt",
+      "words": "One Nerds candy piece in violet-blue, drawn several times its real size."
+     },
+     "rose/nerdstrawberry": {
+      "name": "Nerd candy, strawberry",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.16
+      },
+      "entry": "stage-rose-nerdstrawberry",
+      "prompt": "tools/art-library/prompts/stage-rose-nerdstrawberry-v1.txt",
+      "words": "One Nerds candy piece in strawberry red, drawn several times its real size."
+     },
+     "rose/nerdlemon": {
+      "name": "Nerd candy, lemon",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.16
+      },
+      "entry": "stage-rose-nerdlemon",
+      "prompt": "tools/art-library/prompts/stage-rose-nerdlemon-v1.txt",
+      "words": "One Nerds candy piece in lemon yellow, drawn several times its real size."
      }
     },
     "anchors": {
@@ -845,6 +864,12 @@
    "at": "2026-12-01T21:30:00Z",
    "by": "claude",
    "what": "nerdstoss1: Nerds Toss as a timeline of parts from Tom's two videos (take-out, fastball): present, three tosses, take-out played backward; the game flies a purple, pink and yellow Nerd; Toasty and Dazzled show a bigger gold pop"
+  },
+  {
+   "rev": 10,
+   "at": "2026-12-01T22:10:00Z",
+   "by": "claude",
+   "what": "nerdstoss1b: three separate Nerd pictures (grape, strawberry, lemon) instead of one grey picture tinted three ways (Tom 12-01: it did not look like a Nerd and wanted three pictures)"
   }
  ]
 }
