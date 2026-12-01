@@ -1,10 +1,3 @@
 {
- "requests": [
-  {
-   "id": "stage-rose-chocosplat",
-   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA big melty chocolate splat: a round, glossy puddle of dark brown melted chocolate with thick drips and a few round chocolate squares and crumbs flying outward from the middle, with three soft curls of white steam rising from the top. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the front. The whole splat and its steam are centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The splat has no pink or purple shades, because they would be cut away with the background.\n\nNo people, no hands, no logos or badges, no text.",
-   "refs": [],
-   "at": 1796168913589
-  }
- ]
+ "requests": []
 }
