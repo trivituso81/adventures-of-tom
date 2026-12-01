@@ -13044,7 +13044,7 @@
    "col": "prog",
    "theme": "Tools",
    "title": "Battle Lab: Solo on the new battle, old fights removed",
-   "next": "In progress (labsolo2): Solo gets a stand-in teammate so moves that help a family member can be used; counters and rests are filled every turn.",
+   "next": "Shipped in labsolo2: Solo has a stand-in teammate (Tom, or Grace for Tom) who never takes a turn, and every move of every Vibe can be used at every turn.",
    "created": "2026-11-30",
    "changed": "2026-11-30",
    "chat": {
@@ -13076,6 +13076,10 @@
     {
      "d": "2026-11-30",
      "t": "Tom, 18:56, on labsolo1: \"its mostly useless because of the ... NOBODY TO USE THAT ON RIGHT NOW ... NOW I HAVE NO WAY OF TESTING ANIMATIONS\". Reopened for labsolo2."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped labsolo2: stand-in teammate, full Pep, counters and rests every turn. solo_test used all 7 moves of every Vibe for all ten fighters; none blocked."
     }
    ],
    "blocks": [],
