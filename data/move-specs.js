@@ -64,7 +64,7 @@ const MOVE_SPECS={
  "body:grace:guard":{"body":{"clip":"grace_guard"}},
  "body:grace:hit":{"body":{"clip":"grace_hit"}},
  "body:grace:idle":{"body":{"clip":"grace_idle"}},
- "body:grace:ko":{"body":{"clip":"grace_ko"}},
+ "body:grace:ko":{"body":{"clip":"grace_ko","trim":{"from":21,"to":74}}},
  "body:grace:run":{"body":{"clip":"grace_run"}},
  "body:grace:victory":{"body":{"clip":"grace_victory"}},
  "body:grump:idle":{"body":{"clip":"grump_idle"}},

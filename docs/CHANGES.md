@@ -1,3 +1,7 @@
+## movespec-46547007859 (2026-12-01): 1 animation finished in the Move Workbench is now in the game
+
+Card c-movebench-6. Put in the game by the move-apply Action from what Tom tapped Finished on in the Battle Guide: `body:grace:ko`. Not seen on the phone yet.
+
 ## b3storyt (2026-11-30): battle screen mock, pass 1 of two before the game build: monster formations and combat callouts
 
 Tom (11-30 16:08): "We are locking the remaining Battle 3 (v11) UI/UX edge cases and floating combat callout choreography in the standalone mock BEFORE porting anything into the live game engine." Mock only (`battle-story.html`, built from `claude/battleux-mock2/src/`, new files `callouts.js` and `callouts.css`). No game file changed. For the Duo unfolded sideways and the desktop only.
