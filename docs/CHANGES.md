@@ -1,3 +1,10 @@
+## 2026-12-01 (2): Art Library bake, prop-gate-jpark-barn-open (`artbake1693`, made by the art-bake Action)
+
+- Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
+- prop-gate-jpark-barn-open: background keyed from the corner colour rgb(112, 98, 93)
+- prop-gate-jpark-barn-open: `bake_gate_art.py jpark-barn open` ran from art/raw/props/prop-gate-jpark-barn-open-v2.png
+- Not seen on the phone yet. If something is stale, press RELOAD on the title screen first.
+
 ## movespec-46540791005 (2026-11-30): 1 animation finished in the Move Workbench is now in the game
 
 Card c-movebench-6. Put in the game by the move-apply Action from what Tom tapped Finished on in the Battle Guide: `move:lounge_pass_flex`. Not seen on the phone yet.
