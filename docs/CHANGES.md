@@ -16,6 +16,10 @@ Card c-rosehold1. Tom (12-01 01:05): "Looks like Rose also has this issue. Can y
 
 The wan-gen Action made them (wanbulk, tools/art-library/wangen.py --bulk), measured them (height, feet, flat background, edges, last picture against first) and had a vision model check the motion and the person (tools/art-library/wanqa.py), then baked each with the settings stored on its job and wired it (tools/art-library/wanbake.py): rose-dtm-guilty, stage-rose-sugarburst, stage-rose-scoop. Nobody has watched them yet; the card asks Tom to.
 
+## ownclips3 (2026-12-01): the pocket clip in Just One Lick takes 0.6 s
+
+Tom (01:31): "make the pocket pull out just a little bit slower ... .6 seconds". The pocket clip was 0.42 s and is 0.6 s (rebaked at speed 8.6, pace 3.35). The same clip plays backward at the end, so both ends are 0.6 s. The whole move is 4.22 s (was 3.85 s; Basic target 2.7 s); the test limit is now 4.3 s.
+
 ## ownclips2 (2026-12-01): Just One Lick's lick is slower and its clips load before the press
 
 Tom (01:06): "slow down the lick part of the animation". The lick plays at 2.2x (0.94 s, was 0.52 s); the whole move is 3.85 s (Basic target 2.7 s, so about 1.1 s over). Tom (01:07): "almost a one-second lag" after the press. Cause: an assembled move's clips are the parts' clips (pocket, lick, whack), but highlighting a move asked only for the spec's one body clip, so the parts loaded after the press. `b3gWarmMove` (`engine/b3-stage.js`) is now called from `b3Select` and asks for every part. Test: `assembly_test.py` (highlight asks for all three). Not measured on a real phone.

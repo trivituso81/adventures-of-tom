@@ -13774,6 +13774,40 @@
      "t": "Tom, 12-01 01:35: \"I have a change to the way to show details, and the selected ability state... the position of the ability frame, which is critical to this and how it always appears to the left of the character whose turn it is, and that there's an arrow pointer\". Analysed, not built yet; the comp is saved as claude/battleux-mock2/comp/comp-1201-select.jpg."
     }
    ]
+  },
+  {
+   "id": "c-ownclips3",
+   "tag": "ownclips3",
+   "lane": "claude",
+   "col": "done",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Slow the pocket clip in Just One Lick to 0.6 s",
+   "next": "Shipped as ownclips3: the pocket pull-out (and its reverse at the end) now takes 0.6 s, was 0.42 s; total move 4.22 s.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGgDhhHTfXpR58dLnc",
+    "opening": "\"make the pocket pull out just a little bit slower\""
+   },
+   "prompt": {
+    "what": "Builds the move file format and writes two Rose moves in it.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the design is not written yet)",
+    "effort": "high (a new format designed and built in one session, nothing written to follow)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-movefile1 in data/board.json. Your first push is the commit board: start c-movefile1. Build the move file format and the two Rose move files as the card says. Start no paid run. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (01:31): \"make the pocket pull out just a little bit slower ... .6 seconds\"."
+    }
+   ],
+   "after": "t-movefile1-play",
+   "done": "2026-12-01"
   }
  ],
  "sessions": [

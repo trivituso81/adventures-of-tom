@@ -63,12 +63,12 @@
   },
   "assembly": {
    "assembling": true,
-   "budget": 3.5,
+   "budget": 3.7,
    "parts": [
     {
      "id": "pull",
      "clip": "rose_jol_pull",
-     "budget": 0.42,
+     "budget": 0.6,
      "at": "home"
     },
     {
@@ -97,7 +97,7 @@
     {
      "id": "unpull",
      "clip": "rose_jol_pull",
-     "budget": 0.42,
+     "budget": 0.6,
      "at": "home",
      "reverse": true
     }
