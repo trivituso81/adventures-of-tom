@@ -12392,7 +12392,7 @@
     "Change the proposals first"
    ],
    "leads": [
-    "Still Counts as Dinner, You Gotta Fold It, Technically a Casserole, Say When. Built as written, with any swaps from your note.",
+    "Still Counts as Dinner, You Gotta Fold It, Chicago Cheese Pull, Compliments of the Chef. Built as written, with any swaps from your note.",
     "Flour clap, dough toss, oven timer, the finished pie on the peel. Built as written, with any swaps from your note.",
     "Parmesan in the eyes, red pepper sneeze, garlic breath, a slice piled with everything. Built as written, with any swaps from your note.",
     "Nothing is built. Write what to change in the note; the sets are redone."
@@ -12410,6 +12410,10 @@
     {
      "d": "2026-11-30",
      "t": "Tom (16:38): \"i like set b but can we make it funnier?\" Set B rewritten with one visual joke per move (Still Counts as Dinner, You Gotta Fold It, Technically a Casserole, Say When; Vibe name Crust Issues); pizzas, order and effects kept (build board-pizzafunny). Not yet a final pick: he has not seen the funnier version."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Tom (16:51): \"2 shouldnt be about the pan but rather the pizza. the capstone isnt really that fun or funny and its about the pepper instead of the pizza?\" Only those two rows of Set B changed: Skill 2 is Chicago Cheese Pull, the Capstone is Compliments of the Chef (build board-pizzarows)."
     }
    ]
   },

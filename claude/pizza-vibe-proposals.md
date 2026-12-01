@@ -57,18 +57,19 @@ Vibe name: Crust Issues.
 |---|---|---|---|---|---|
 | Basic | Still Counts as Dinner | Domino's | One light hit on one monster. Leaves it Dazzled. | 1. He holds a delivery box up to the monster. 2. He lifts the lid slowly, like it holds treasure. 3. A golden glow lights up the monster's face and it stares. | The cheapest pizza gets the grandest reveal. |
 | Skill 1 | You Gotta Fold It | New York slice | One light hit on one monster. For 2 turns its next hit misses 30% more and does 30% less, and a faster or Airborne family member always crits it. | 1. He holds up a slice bigger than his head. 2. He folds it in half and slaps the monster with it. 3. Orange grease runs out of the tip into a puddle under the monster, and it slips around in it. | The grease is the weapon. |
-| Skill 2 | Technically a Casserole | Chicago deep dish | One standard hit on every monster. The next family member due to act moves 20 ticks up the turn bar. | 1. He carries out a deep dish pan so heavy his knees bend. 2. He drops it flat with a clang that shakes every monster. 3. The next family member rushes up, because deep dish takes 45 minutes and they have been waiting. | The name, the weight, and the wait. |
-| Capstone | Say When | Pizzana (its cacio e pepe pizza, the one with the black pepper) | One heavy hit on one monster. 50% more on a monster carrying 2 or more debuffs. | 1. He sets a fancy pizza in front of the monster like a server. 2. He holds a giant pepper mill over it and starts grinding. 3. He never stops. The pepper buries the monster. With 2 or more debuffs, the pepper mill is twice as tall. | The monster can't say when. |
+| Skill 2 | Chicago Cheese Pull | Chicago deep dish | One standard hit on every monster. The next family member due to act moves 20 ticks up the turn bar. | 1. He lifts one thick slice out of a deep dish pizza. 2. The cheese stretches and will not break, so he keeps backing up. 3. The cheese snaps back with a loud twang and whips across every monster. 4. The other end of the cheese is stuck to the next family member and tugs them forward. | The cheese pull is a real pull: it pulls the next family member up the turn bar. |
+| Capstone | Compliments of the Chef | Pizzana | One heavy hit on one monster. 50% more on a monster carrying 2 or more debuffs. | 1. He carries a beautiful pizza out on one raised hand, the way he carries plates at the restaurant. 2. He holds it out and the monster leans in to smell it. 3. He pushes the whole pizza into its face. 4. He gives a small polite bow. With 2 or more debuffs, the pizza is twice as wide. | The fanciest pizza in the game is used as a pie in the face, with perfect manners. |
 | Trait | The Usual | Hits 30% harder and takes 1 more Composure pip if the monster carries a debuff or is slower than he is. | | | |
 | Quirk A | Eats While Walking | 20% more Evasion against a monster that carries a debuff. | | | |
 | Quirk B | Tenth One's Free | A knock-out or a Composure Break gives him 2 Pep back (once a round). | | | |
 | Rank titles | Has a Coupon, Has a Guy, Has a Reservation | | | | |
 | Status name | Greased (was Spooked) | | | | |
 
+Tom (11-30 16:51) on the first funnier version: "2 shouldnt be about the pan but rather the pizza. the capstone isnt really that fun or funny and its about the pepper instead of the pizza?" Only those two rows changed (build board-pizzarows): Skill 2 was Technically a Casserole (a heavy pan dropped), the Capstone was Say When (a pepper mill). Both are now about the pizza itself.
+
 Calls made in this version:
-- Technically a Casserole takes New York's side of the Chicago against New York argument. If TNB is on Chicago's side, the name becomes Worth the 45 Minutes and nothing else changes.
-- Pizzana's best known pizza is its cacio e pepe (checked 11-30 on pizzana.com), so the fancy move is the tableside pepper, which is also what a server does.
-- One held thing per video still holds: the box, the slice, the pan, the pepper mill. The pizza on the table in Say When, the grease and the pepper pile are Battle Guide effects.
+- Chicago Cheese Pull takes no side in the Chicago against New York argument.
+- One held thing per video still holds: the box, the New York slice, the deep dish slice, the Pizzana pizza. The grease, the stretching cheese and the tug on the next family member are Battle Guide effects.
 
 ## Set C: Toppings (what goes on it)
 
@@ -88,7 +89,7 @@ Theme: every move is one thing you put on a pizza, and that thing does to the mo
 
 ## Recommendation and calls made
 
-- Recommended: Set B. Reason: it is the only set that uses all four things Tom named (Domino's, New York, Chicago, Pizzana), the cheap to fancy order matches the Pep cost, and the Capstone uses TNB's real server job. The funnier version also fixes its weakest row: the next family member now moves up because they have waited 45 minutes for the deep dish.
+- Recommended: Set B. Reason: it is the only set that uses all four things Tom named (Domino's, New York, Chicago, Pizzana), the cheap to fancy order matches the Pep cost, and the Capstone uses TNB's real server job. The funnier version also fixes its weakest row: the next family member now moves up because the cheese pull tugs them.
 - Set A has the best Skill 2 (the DING is the noise and the reason to hurry). Set C has the tightest fit of picture to effect on every row (cheese in the eyes is Dazzled, the sneeze is the missing).
 - Sets can be mixed: any row can be swapped for the same row of another set.
 - Chicago against New York shows as Skill 1 and Skill 2 sitting side by side in Set B. No move says which one TNB thinks is better, because nobody has told a session which side he is on. The moves have no spoken lines today and none are added.

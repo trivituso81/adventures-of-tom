@@ -6,6 +6,10 @@ Card c-shipmerge. Tom (11-30 16:48, after gracestage1 took 9 minutes): "now fix 
 - Test: case S11 in tools/ship_test.py (32 checks, 0 failed).
 - CLAUDE.md: two lines added (gracestage1: prompts asked for in chat are given in chat first, and where a hand-written move prompt is saved; shipmerge1).
 - Not run: the full game test. Only tools/ship.py, its test, CLAUDE.md, the board and this file changed; nothing the game loads.
+## board-pizzarows (2026-11-30): two rows of TNB's pizza Set B redone so they are about the pizza; nothing in the game changed
+
+Tom (11-30 16:51): "2 shouldnt be about the pan but rather the pizza. the capstone isnt really that fun or funny and its about the pepper instead of the pizza?" In claude/pizza-vibe-proposals.md, Set B Skill 2 is now Chicago Cheese Pull (the cheese stretches, snaps back across every monster and tugs the next family member forward) and the Capstone is Compliments of the Chef (the Pizzana pizza, served into the monster's face, then a polite bow). The other rows are unchanged. Docs and board only; full game test skipped.
+
 ## gracestage1 (2026-11-30): Grace's ten moves and her Glue Trap counter have written video prompts in the Battle Guide
 
 Card c-gracestage. Tom (11-30 16:29): "why are grace's animation prompts so terribly boring?" and (16:36) "i want you to write them".
