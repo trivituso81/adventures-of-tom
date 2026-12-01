@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:crunchy_sugar_cube_pop",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "clip": "grace_cubepop",
@@ -14,7 +14,12 @@
   "effects": []
  },
  "draft": null,
- "finished": null,
+ "finished": {
+  "rev": 3,
+  "at": "2026-11-30T20:21:43-08:00",
+  "by": "tom",
+  "build": null
+ },
  "log": [
   {
    "rev": 1,
@@ -27,6 +32,12 @@
    "at": "2026-12-01T03:10:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect; the body video plays alone"
+  },
+  {
+   "rev": 3,
+   "at": "2026-11-30T20:21:43-08:00",
+   "by": "tom",
+   "what": "finished with no change"
   }
  ]
 }
