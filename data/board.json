@@ -11016,10 +11016,10 @@
    "id": "c-b3port3",
    "tag": "b3port3",
    "lane": "claude",
-   "col": "up",
+   "col": "wait",
    "theme": "Battle System",
    "title": "Battle screen in the game 3: cards, Combo bar, plates",
-   "next": "Rescue chose START NEXT: the first conversation shipped nothing. Prompt now also names plan section I5 (R29 to R35). Starts by itself (Sonnet 5.5, effort medium).",
+   "next": "Waits on c-b3port2b (the list's new place left of the acting member, R29 to R35, same files). Then builds the cards, Combo bar and plates around it. Starts by itself (Sonnet 5.5, effort medium).",
    "blocks": [
     "c-b3port4"
    ],
@@ -11085,10 +11085,15 @@
     {
      "d": "2026-12-01",
      "t": "Start again (11:00), done by Claude on Tom's word (10:56: \"im not doing anything in the board. you do it\"). Same effect as the Start again tap on t-stuck-b3port3."
+    },
+    {
+     "d": "2026-12-01",
+     "at": "2026-12-01T19:09:23.130619+00:00",
+     "t": "Ended without shipping: c-b3port2b is in progress in another conversation and rewrites the same files (engine/b3-book.js, b3-book.css, tools/b3port_test.py) and the list's place that the cards must sit around (R29, R33). Building both at once would collide, so this card waits behind it. Nothing was built or pushed beyond the start commit."
     }
    ],
    "auto": true,
-   "start": true
+   "waiting_on": "claude"
   },
   {
    "id": "c-b3port4",
@@ -13909,6 +13914,7 @@
    "title": "Battle screen in the game 2b: selected move and scroll",
    "next": "Waits on Tom's look at the mock (card t-b3storyv-play). Then redoes the list in the game from mock build b3storyv: plan lines R29 to R35.",
    "blocks": [
+    "c-b3port3",
     "c-b3port4"
    ],
    "after": "nothing for Tom: c-b3port4",
@@ -13959,6 +13965,11 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "at": "2026-12-01T19:09:23.130619+00:00",
+     "t": "c-b3port3 now waits on this card (same files; the cards sit around the list's new place, R29 and R33)."
     }
    ],
    "auto": true,
