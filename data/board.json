@@ -12450,10 +12450,10 @@
    "id": "c-gracestage",
    "tag": "gracestage1",
    "lane": "claude",
-   "col": "done",
+   "col": "up",
    "theme": "Battle Animations",
    "title": "Grace's ten unwritten moves: real video prompts",
-   "next": "Shipped as gracestage1: the ten Grace moves and the Glue Trap counter that only had a stock filler prompt now have a written prompt each in the Battle Guide. No video was made and no staging was written; staging is set in the Move Workbench once a move has its video. Tom makes the videos on card t-gracestage-make.",
+   "next": "Nothing landed on main: the earlier session's 11 prompts were never pushed (data/guide-prompts.json has no Grace entries; 11 Grace rows are still rule-draft; no gracestage1 heading in docs/CHANGES.md). Do the card's prompt from the top: write the 11 MOTION parts into data/guide-prompts.json on the head of wan-grace-squeeze-v5.txt, rebuild data/guide-anims.json, push once as gracestage1 and flip t-gracestage-make to Up next.",
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30",
@@ -12490,6 +12490,10 @@
     {
      "d": "2026-11-30",
      "t": "Shipped as gracestage1: Grace's ten moves and her Glue Trap counter have written video prompts in the Battle Guide"
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Rescue: the earlier note said Shipped but checked on main nothing shipped (no prompts, no CHANGES heading). Taste work, so START NEXT: card back to Up next with the note rewritten. Tom's card t-gracestage-make is held until this ships."
     }
    ],
    "after": "t-gracestage-make",
@@ -12500,7 +12504,6 @@
     "url": "https://claude.ai/code/cse_01RXeukE3UK6Qe2XMrJx3EhH",
     "prev": "https://claude.ai/code/session_01RXeukG3UcFeZAKUS6dhFA5"
    },
-   "started_at": "2026-12-01T00:44:35+00:00",
    "done": "2026-11-30"
   },
   {
@@ -12668,7 +12671,7 @@
    "title": "Make Grace's eleven move videos",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "wait",
    "ask": "animations",
    "fyi": true,
    "next": "Open ADMIN > BATTLE GUIDE > Animations > Grace and reload the page. Open each of these, read the MOTION part at the end of the PROMPT box, and press Make (the price, $0.50, is on the button): NeeDoh Stretch Pass, Colossal Diamond-Gold Dumpling, Glitter-Brush Flick, Open-String Violin Screech, Bedazzle-Gun Glue Trap, Bedazzle-Gun Glue Trap counter, Masterpiece Portrait Makeover, Five-Six-Seven-Eight!, Jazz-Hands Cartwheel, Good-Scrunchie Pirouette, Grand Jeté Spotlight Finale. You can queue all eleven; they wait in line. For a take you like, tap Use this one, then Yes, use it. If a prompt or a video is wrong, press Something is wrong here and say which move and what you saw. The three most likely to miss: the cartwheel, the scrunchie spin and the split leap (big body turns on one spot).",
@@ -12679,9 +12682,14 @@
     {
      "d": "2026-11-30",
      "t": "Added by c-gracestage."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Held: the prompts it points to are not on main yet (c-gracestage did not ship)."
     }
    ],
-   "build": "gracestage1"
+   "build": "gracestage1",
+   "waiting_on": "claude"
   },
   {
    "id": "b-movespec-46547007859",
