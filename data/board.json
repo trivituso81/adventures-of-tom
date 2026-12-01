@@ -13648,6 +13648,40 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "c-ownclips2",
+   "tag": "ownclips2",
+   "lane": "claude",
+   "col": "done",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Slow Just One Lick's lick; load every part before the press",
+   "next": "Shipped as ownclips2: the lick plays at 2.2x instead of 4x (0.94 s, was 0.52 s), total move 3.85 s; highlighting a move now loads every part's clip before the press, to cut the wait after the button.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGgDhhHTfXpR58dLnc",
+    "opening": "\"What's the total duration of the animation now\""
+   },
+   "prompt": {
+    "what": "Builds the move file format and writes two Rose moves in it.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the design is not written yet)",
+    "effort": "high (a new format designed and built in one session, nothing written to follow)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-movefile1 in data/board.json. Your first push is the commit board: start c-movefile1. Build the move file format and the two Rose move files as the card says. Start no paid run. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (01:06 and 01:07): \"slow down the lick part of the animation\"; \"almost a one-second lag from when the user presses the button to when the animation begins\"."
+    }
+   ],
+   "after": "t-movefile1-play",
+   "done": "2026-12-01"
   }
  ],
  "sessions": [

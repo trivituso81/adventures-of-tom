@@ -46,6 +46,9 @@ function b3gWarm(R) {
   const P=b3gPartsOf(R); if(P) for(const p of P) b3cWant(p.clip,B3G_KEEP); else b3cWant(R.body.clip,B3G_KEEP);
   for(const k of b3gAssetsOf(R)) if(B3G.A[k]) B3C.need.set('stage_'+B3G.A[k].fk,performance.now()+B3G_KEEP);
 }
+// ownclips2: asked when a move is highlighted in the deck (b3Select), before it is used: an assembled move's clips are the parts', not the spec's one body clip, so they load while the player reads it
+// instead of after the press (a cold phone waited about a second for them). Returns the clip ids asked for.
+function b3gWarmMove(id) { try { const R=typeof msStageRow==='function'?msStageRow(id):null; if(!R||!b3gDefined(R)) return []; b3gWarm(R); const P=b3gPartsOf(R); return P?P.map(p=>p.clip).filter(Boolean):[R.body.clip]; } catch(e) { return []; } }
 // The move is over: its video and pictures are no longer asked for, so paintedTick lets them go 3 s later (a phone holds about 16 clip pictures; the next move's own are loading by then).
 // A lasting element that is still on screen asks again every frame (b3gWarmDef), so it keeps what it draws.
 function b3gLetGo(R) { const P=b3gPartsOf(R); if(P) for(const p of P) B3C.need.delete(p.clip); else B3C.need.delete(R.body.clip); for(const k of b3gAssetsOf(R)) if(B3G.A[k]) B3C.need.delete('stage_'+B3G.A[k].fk); }

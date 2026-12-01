@@ -63,7 +63,7 @@
   },
   "assembly": {
    "assembling": true,
-   "budget": 3.1,
+   "budget": 3.5,
    "parts": [
     {
      "id": "pull",
@@ -74,7 +74,7 @@
     {
      "id": "lick",
      "clip": "rose_jol_lick",
-     "budget": 0.5,
+     "budget": 0.9,
      "at": "home",
      "marks": {
       "lick": {
