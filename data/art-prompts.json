@@ -18735,8 +18735,21 @@
    "group": "Battle effects"
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vfx-whoopee-cushion-v1.png",
+     "date": "2026-12-01",
+     "from": "v1",
+     "at": 1796083209306,
+     "srv": "prop-vfx-whoopee-cushion@20261129T180654",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vfx-whoopee-cushion",
    "tab": "Props",
