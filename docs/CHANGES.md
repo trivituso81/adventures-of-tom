@@ -1,3 +1,8 @@
+## guideuse-46576799195 (2026-12-01): Glitter-Brush Flick (grace) now plays a video chosen in the Battle Guide
+
+Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.
+- Glitter-Brush Flick (`move:glitter_brush_flick`, your upload, take 2): your own video, saved as art/raw/clips/own-grace-glitter-brush-flick-t2.mp4; clip grace_glitter_brush_flick cut (57 pictures, 0 to 112 step 2, impact 46, 1.5x); move:glitter_brush_flick plays clip grace_glitter_brush_flick (data/moves/move-glitter-brush-flick.json)
+
 ## candylen (2026-11-30): Rose's four Candy Crusher videos get the right lengths
 
 Card c-candylen. Tom (11-30 20:34 and 20:36): the four were all 5 seconds, and "capstones are not 5 seconds".
