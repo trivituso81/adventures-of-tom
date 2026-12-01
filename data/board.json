@@ -12261,9 +12261,9 @@
    "theme": "Battle Animations",
    "tag": "candystage",
    "title": "Build Chocolate Sharesies and Ice Cream Fling",
-   "next": "Chocolate Sharesies is built as a timeline of parts (build candystagea): Rose's ask and smack, Ms. Cathy as a guest with two tossed bars, the buff, the splat and the knock. It plays in a real fight once the splat picture (card t-sharesies-splat) and Ms. Cathy's standing loop and wave videos are made (card c-sharesies-bake does that and the purge). Ice Cream Fling is still to build here: it needs pictures C and D and its videos from claude/candy-crusher-plan.md section 4, then a session on this card with the tag candystageb.",
+   "next": "Ice Cream Fling is built (candystageb, from your three videos; the truck jingle and its two new lines wait on you in card t-icecream-sound). Still to build: Chocolate Sharesies (version 3, with Ms. Cathy) as a timeline of parts from the plan in claude/candy-crusher-plan.md, once you have made its pictures and videos. Lollipop Whack stays as built; Nerds Toss is c-nerdstoss1 and c-nerdstoss2.",
    "blocks": [],
-   "after": "t-sharesies-splat",
+   "after": "t-icecream-sound",
    "created": "2026-11-30",
    "changed": "2026-12-01",
    "prompt": {
@@ -12311,6 +12311,10 @@
     {
      "d": "2026-12-01",
      "t": "Part shipped as candystagea: Chocolate Sharesies is a timeline of parts with Ms. Cathy as a guest; her wave, her standing loop and the melty splat are not made yet"
+    },
+    {
+     "d": "2026-12-01",
+     "t": "candystageb: Ice Cream Fling built as five parts from Tom's three videos (about 10 s, game-drawn tower, cone, five scoops, flash, shake and sprinkles). The old Double Lamby video, the Lamby flights and the unused Don't Tell Mom bite, fling and guilty pieces were purged. The card stays open for Chocolate Sharesies (candystagea)."
     }
    ],
    "chat": {
@@ -15789,6 +15793,72 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "t-icecream-sound",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "voice",
+   "title": "Make the Ice Cream Fling jingle and two Rose lines",
+   "next": "1. Open ADMIN > MUSIC LIBRARY (or tap Open the truck jingle on this card), find the track icecream_truck (a 10 second tinkling music box ice cream truck tune, it says Not made yet), press Generate, listen, then Use the take you like. 2. Open ADMIN > VOICE LIBRARY (tap Open the Rose lines), search Ice cream for EVERYBODY and then Sharing is caring (both are Rose, in the No clip yet list), make a take of each, keep one per line, then press Send my takes to Claude. Until you do, Ice Cream Fling plays with no jingle and the stand-in voice for the two lines. Doing this starts Claude card c-icecream-sound, which wires them in and checks the move in a real fight.",
+   "blocks": [
+    "c-icecream-sound"
+   ],
+   "links": [
+    {
+     "to": "music",
+     "ids": [
+      "icecream_truck"
+     ],
+     "label": "Open the truck jingle"
+    },
+    {
+     "to": "voice",
+     "ids": {
+      "show": "none"
+     },
+     "label": "Open the Rose lines (No clip yet)"
+    }
+   ],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Created by candystageb (card c-candycrusher-stage): Ice Cream Fling is built and plays silent until the jingle exists, with two new Rose lines on the stand-in voice."
+    }
+   ]
+  },
+  {
+   "id": "c-icecream-sound",
+   "tag": "icecreamsound",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Ice Cream Fling: wire the jingle and voices",
+   "next": "Waits on your jingle and your two Rose takes (card t-icecream-sound). Then it wires them in, checks the move in a real fight and hands you a play card.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "prompt": {
+    "what": "Wires Tom's truck jingle and his two Rose voice takes into Ice Cream Fling and checks the move with sound in a real fight.",
+    "before": [
+     "Do the steps on card t-icecream-sound: make and Use the icecream_truck jingle in the Music Library, make and send takes of the two Rose lines in the Voice Library. Sending them moves this card to Up next."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written, the move is built and tests catch mistakes)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md, then cards c-candycrusher-stage and t-icecream-sound in data/board.json and the candystageb entry of docs/CHANGES.md. Your first push is the commit \"board: start c-icecream-sound\". Tom made the truck jingle (Music Library track icecream_truck, which was `pending: true` in tools/music-library/tracks.json) and sent takes of Rose's two new lines (ice_cream_everybody: \"Ice cream for EVERYBODY!\", sharing_caring: \"Sharing is caring!\" in data/lines.js). 1. Check what arrived: the jingle mp3 and its entry in music/manifest.json, the voice merge (a merge card or a voices-... build) for the two lines. If the jingle is not made, or a line has no take, stop, write \"ended without shipping\" with the reason and move this card back behind t-icecream-sound. 2. Jingle: remove `pending` from icecream_truck in tools/music-library/tracks.json, run node tools/music-library/make-index.js so MC_TRACKS holds it, and check the track is about 10 s (the move runs 9.98 s; if it is longer the engine cuts it at the move's end, say so). 3. Voices: if the Voice Library merge is not done, do it the way docs/VOICE_LIBRARY.md says (Tom's takes only; never edit baked data by hand). Run python3 tools/clip-audit/unused_voice.py (0 on all four checks, except the one known note about rose|Come on, Tata! Let's go!). 4. Play Rose's Ice Cream Fling (move key double_lamby_return_cart_blitz, data/moves/move-double-lamby-return-cart-blitz.json) in a real Battle 3 fight with several monsters, one Flustered, with python3 tools/kit_test.py rose --only=double_lamby_return_cart_blitz --speed2 and look at the contact sheet. Check from the log that the music step fires (mcMoveMusic), the battle track steps aside and comes back, and each line is spoken at its beat (the announce at the take-out, the proud line after the cone lands); if a beat is off change ONE thing in the move file (a step time) and say which. Do not change a rule, number or id. 5. Run python3 -I tools/movebench/assembly_test.py, node tools/b3-sim.js check, python3 tools/smoke.py, then ship with python3 tools/ship.py icecreamsound. End with one Tom card (id t-icecream-play, ask play, where phone because it needs sound; put its id in this card's `after`): play Ice Cream Fling on the phone and say whether the jingle, the two lines and the finish feel right. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Created by candystageb (card c-candycrusher-stage)."
+    }
+   ]
   }
  ],
  "sessions": [
