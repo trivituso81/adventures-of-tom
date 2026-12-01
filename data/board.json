@@ -14161,7 +14161,7 @@
    "changed": "2026-12-01",
    "chat": {
     "url": "",
-    "opening": "not started"
+    "opening": "\"Read CLAUDE.md, claude/handoff-rules.md and claude/parts-flow-plan.md, then card c-partsflow1 in data/board.json.\""
    },
    "prompt": {
     "what": "Sets the new length limits everywhere, purges the art factory pipeline, turns off automatic re-rolls for family moves, and builds the Build tab with its first step: the parts list Tom approves. One conversation, one build.",
@@ -14176,6 +14176,10 @@
     {
      "d": "2026-12-01",
      "t": "Tom (08:44): \"I think we have a new paradigm that we can use to reinvent the ability creation flow in the battle guide animations tab\"; (08:52) \"Go ahead and write the architecture and phase instructions.\" Plan written as claude/parts-flow-plan.md."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Session started (Sonnet 5.5, high): building phase 1 of claude/parts-flow-plan.md."
     }
    ]
   },
