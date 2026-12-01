@@ -51,10 +51,10 @@ function b3StoryGeo(RW,RH,sf) {
     // Tom 11-30: the list is 40 px wider than his comp, to the left, so names fit. Only beside one monster, and then it ends above the monster's HP bar.
     if(live===1) { g.bar.x-=D.bar.wider; g.bar.w+=D.bar.wider; g.bar.top+=3; g.bar.bottom=Math.min(g.bar.bottom,D.mi.y+dy-9); }
     g.sxL=X=>g.LX+(X-40)*g.ks; g.sxR=X=>g.RX-(920-X)*g.ks; g.syB=Y=>g.BY-(505-Y)*g.ks;
-    /* Tom 11-30: the list steps right for each member in turn: the room it has (from its home spot to where the note beside it, 227 px past the frame,
-       would leave the screen) is shared evenly over the party's places (0, 18, 37, 55 px on the Duo). It never reaches the acting member. */
-    if(B3.F&&B3.actor) { const fa=b3StoryFamBoxes(g)[B3.actor.key],home=g.bar.x+g.bar.w,i=B3.F.party.indexOf(B3.actor),n=B3.F.party.length;
-      if(fa) { const room=Math.max(0,W-16-227-home),right=Math.max(home,Math.min(fa.x-24,home+Math.round(room*(n>1?i/(n-1):0)))); g.bar.x=right-g.bar.w; g.act={x:fa.x,y:fa.y+fa.h*.34}; } }
+    /* Tom 12-01 (comp-1201-select, R29): the list always sits directly LEFT of the member whose turn it is, 24 px from them, with a pointer to them.
+       It may cover the members further left; it never covers the acting member and never stands left of its home spot. */
+    if(B3.F&&B3.actor) { const fa=b3StoryFamBoxes(g)[B3.actor.key],home=g.bar.x+g.bar.w;
+      if(fa) { const right=Math.max(home,fa.x-24); g.bar.x=right-g.bar.w; g.act={x:fa.x,y:fa.y+fa.h*.34}; } }
     g.plate={x:D.plate.x,y:D.plate.y+dy,w:D.plate.w};g.mi={x:D.mi.x,y:D.mi.y+dy,w:D.mi.w};g.combo={x:D.combo.x+dx,y:D.combo.y+dy,w:D.combo.w,h:D.combo.h};
     g.cards={x:D.cards.x+dx,y:D.cards.y+dy,w:D.cards.w,h:D.cards.h};g.strips=true;
     return g;
@@ -264,7 +264,7 @@ function b3RenderList() {
     if(x.S.slot==='basic') return '<span class="pc2 up"><span class="cns">'+'<i class="on"></i>'.repeat(B3_RULES.pep.basic)+'</span><b>↑</b>'+W.pepWord+'</span>';   // the coins say how much Pep the Basic gives
     if(!x.cost) return '<span class="pc2 free">'+W.free+'</span>';
     let h=''; for(let i=0;i<x.cost;i++) h+='<i class="'+(i<have?'on':'')+'"></i>';
-    return '<span class="pc2'+(x.cost>have?' no':'')+'"><span class="cns">'+h+'</span>'+W.pepWord+'</span>';
+    return '<span class="pc2'+(x.cost>have?' no':'')+'"><span class="cns">'+h+'</span>'+x.cost+' '+W.pepWord+'</span>';
   };
   const flavs=x=>{ if(!x.ruckus) return x.S.flavor.slice(); const a=B3_SKILLS[u.basic],b=B3_SKILLS[x.P.partner.basic]; return [...new Set([].concat(a?a.flavor:[],b?b.flavor:[]))]; };
   const row=(sec,r)=>{
@@ -278,7 +278,7 @@ function b3RenderList() {
     const short=x.ruckus?bxW(B3_RUCKUS[x.ruckus].short,names):(x.S.short||''),desc=x.ruckus?bxW(B3_RUCKUS[x.ruckus].desc,names):(x.S.desc||'');
     const kind=bxKind(x);
     const txt=btEsc(bxW((hi&&det?desc:short)||'',names));
-    if(hi) rib={plq:'<span class="rp">'+blFlIcon(fl[0]||'support')+'<b>'+btEsc(x.ruckus?bxW(W.withP,{p:x.P.partner.name}):x.S.flavor.map(f=>B3_FLAVORS[f].name).join(' and '))+'</b></span>',txt};
+    if(hi) rib={id:x.id,i,poor:!!why,top:price(x,r)+wk,plq:'<span class="rp">'+blFlIcon(fl[0]||'support')+'<b>'+btEsc(x.ruckus?bxW(W.withP,{p:x.P.partner.name}):x.S.flavor.map(f=>B3_FLAVORS[f].name).join(' and '))+'</b></span>',txt};
     const line=side!=='rib'&&(hi||det)?'<div class="dsc'+(hi?' open':'')+'" data-i="'+i+'">'+(hi?txt:btEsc(bxW(short,names)))+'</div>':side==='rib'&&det&&!hi?'<div class="dsc" data-i="'+i+'">'+btEsc(bxW(short,names))+'</div>':'';
     return '<div class="row'+(hi?' hi':'')+(why?' poor':'')+(basic?' basic':'')+(x.ruckus?' combo':'')+(r.free?' free':'')+(wk?' haswk':'')+'" data-i="'+i+'" data-id="'+btEsc(x.id)+'" role="button" aria-pressed="'+hi+'">'
       +blFR(hi?'f-band':'f-row')+'<span class="ic">'+ic+'</span><span class="nm">'+price(x,r)+wk+btEsc(x.name)+'</span>'+(det?'<span class="kd">'+btEsc(kind)+'</span>':'')+'</div>'+line;
@@ -292,11 +292,12 @@ function b3RenderList() {
   };
   const secs=blSections(u,free),casual=b3IsFree(u.vibe);
   const subTxt=casual?W.casual:bxW(W.rankTag,{n:u.rank||1,sub:b3Subtitle(b3VibeOf(u.vibe),u.rank||1)});
-  const frame='<div class="ttl" data-t="'+btEsc(u.name)+'">'+btEsc(u.name)+'</div>'+'<div class="tsub">'+btEsc(subTxt)+'</div>'+'<div class="pnl">'+blFR('f-wood')+'<div class="scr">'+secs.map(sec).join('<i class="rl">'+blFR('f-rail')+'</i>')+'</div></div>'
+  const ttl=wide?bxW(W.turnOf,{name:u.name}):u.name;
+  const frame='<div class="ttl" data-t="'+btEsc(ttl)+'">'+btEsc(ttl)+'</div>'+(wide?'<div class="tdo" data-t="'+btEsc(W.chooseAbility)+'">'+btEsc(W.chooseAbility)+'</div>':'')+'<div class="tsub">'+btEsc(subTxt)+'</div>'+'<div class="pnl">'+blFR('f-wood')+'<div class="scr">'+secs.map(sec).join('<i class="rl">'+blFR('f-rail')+'</i>')+'</div></div>'
     +(B3.keys&&!up?'<div class="keys">'+W.keysHint+'</div>':'');
   const wasShown=BL.shown,slide=BL.actor&&BL.actor!==u.key&&BL.x!=null?'slide':wasShown?null:'in';   // the mock slides from where the list stood (it stays where it was while a move plays)
   const r=up||g&&g.mode==='short'?null:g.bar;
-  el.innerHTML=frame; el.className=(side?'rib':'')+(r&&r.w<300?' nw':''); el.dataset.actor=u.key; BL.actor=u.key;
+  el.innerHTML=frame; el.className=(side?'rib':'')+(det?' det':'')+(r&&r.w<300?' nw':''); el.dataset.actor=u.key; BL.actor=u.key;
   el.style.display='flex'; el.style.visibility='hidden';
   const scr=el.querySelector('.scr');
   // a render that comes while the 180 ms slide is still running (the screen draws several times per turn) must not cut it short: it leaves the left edge alone
@@ -313,42 +314,35 @@ function b3RenderList() {
   upd(); scr.onscroll=upd;
   // the pointer on the frame's right edge, at the acting member's shoulder height (wide screens)
   const pn=el.querySelector('.pnl');
-  if(wide&&g.act&&pn) { const bk=document.createElement('i'); bk.className='beak'; const y=g.act.y-r.top-pn.offsetTop; bk.style.top=Math.max(16,Math.min(pn.offsetHeight-30,y))+'px'; pn.appendChild(bk);
-    const hr=el.querySelector('.row.hi'),br=bk.getBoundingClientRect(),rr=hr&&hr.getBoundingClientRect(); if(rr&&br.bottom>rr.top&&br.top<rr.bottom) bk.classList.add('hid'); }   // the gold band takes the pointer's place when they meet
-  BL.rib=rib; b3PlaceRibbon(el,scr,g,r,rib,det);
-  const so=scr.onscroll; scr.onscroll=()=>{ so&&so(); b3PlaceRibbon(el,scr,g,r,BL.rib,det,true); };
+  if(wide&&g.act&&pn) { const bk=document.createElement('i'); bk.className='beak'; const y=g.act.y-r.top-pn.offsetTop; bk.style.top=Math.max(16,Math.min(pn.offsetHeight-30,y))+'px'; pn.appendChild(bk); }   // R29: the pointer always shows
+  BL.rib=rib; b3PlaceScroll(el,scr,g,r,rib,det);
+  const so=scr.onscroll; scr.onscroll=()=>{ so&&so(); b3PlaceScroll(el,scr,g,r,BL.rib,det,true); };
   // a turn change slides the list from where it stood to the new member (180 ms)
   const ox=BL.x,nx=wide?r.x:null; BL.x=nx;
   el.style.visibility='';
   if(wide&&slide==='slide'&&ox!=null&&Math.abs(ox-nx)>1) { el.style.transition='none'; el.style.left=ox+'px'; void el.offsetWidth; el.style.transition='left .18s ease-out'; el.style.left=nx+'px'; BL.slideAt=performance.now(); }
   else if(!sliding) el.style.transition='none';
-  el.classList.add('show'); if(side) el.classList.add('rib');
+  el.classList.add('show'); if(side) el.classList.add('rib'); if(det) el.classList.add('det');
   el.style.animation=slide==='in'||slide==='slide'?'':'none'; BL.shown=true;
 }
-// The ribbon of the highlighted move (wide screens): one strip as tall as its row plus 4 px above and below, laid over the list: [picture][name][price, Weak!],
-// a dashed brass seam on the frame's right border, [flavor pill][the move's line], ending in a swallowtail. It unrolls left to right (220 ms) when another move is
-// highlighted. R19 (Tom 11-30 19:48): the words have 6 px more right room than the mock's, so no word reaches the 14 px notch.
-function b3PlaceRibbon(bar,scr,g,r,rib,det,moved) {
-  const old=bar.querySelector('.ability-ribbon'); if(old) old.remove(); const hi=scr.querySelector('.row.hi'),pn=bar.querySelector('.pnl');
+// The detail scroll of the highlighted move (wide screens; Tom 12-01, comp-1201-select, R31 to R34). The highlighted row is gold; a parchment scroll hangs from
+// its right end, 7 px inside the frame's right edge: the price and Weak! line, the flavor pill, the move's line (the full rules with Details on) and a Use button.
+// It may hang below the frame, never onto a party card or off the screen (it slides up along the frame's edge instead); the list never grows for it.
+function b3PlaceScroll(bar,scr,g,r,rib,det,moved) {
+  const old=bar.querySelector('.dscroll'); if(old) old.remove(); const hi=scr.querySelector('.row.hi');
   if(!g||g.mode!=='wide'||!hi||!rib) return;
-  const z=g.z||1,B=bar.getBoundingClientRect(),H=hi.getBoundingClientRect(),P=pn.getBoundingClientRect(),SC=scr.getBoundingClientRect();
-  if(H.bottom<SC.top+8||H.top>SC.bottom-8) return;   // scrolled out of the list's window
-  const left=(H.left-B.left)/z-4,top=(H.top-B.top)/z-4,rowW=H.width/z,rowH=H.height/z,seam=(P.right-B.left)/z-left-4,avail=g.W-8-(r.x+(P.right-B.left)/z)-2,pad=det?38:26,tail=det?40:28;
-  const rb=document.createElement('div'); rb.className='ability-ribbon';
-  const c=hi.cloneNode(true); c.classList.add('ribrow'); ['data-i','data-id','aria-pressed','role'].forEach(a=>c.removeAttribute(a)); const fr=c.querySelector('.fr'); if(fr) fr.remove();
-  rb.innerHTML='<div class="rbg"></div><i class="seam" style="left:'+seam+'px"></i><div class="rx" style="left:'+(seam+9)+'px;width:'+Math.max(120,avail-9-pad)+'px"><span class="ri">'+rib.plq+'<span class="tx">'+rib.txt+'</span></span></div><i class="curl"></i>';
-  c.style.width=rowW+'px'; c.style.margin='0'; delete c.dataset.grown; rb.insertBefore(c,rb.children[1]);
-  Object.assign(rb.style,{left:left+'px',top:top+'px',height:(rowH+8)+'px'}); bar.appendChild(rb);
-  // as wide as its words need, never past the screen; taller only when the words need more than the row's height (Details on)
-  const rx=rb.querySelector('.rx'),ri=rx.querySelector('.ri'); rx.style.width='max-content'; const need=Math.min(rx.offsetWidth+2,Math.max(120,avail-9-pad)); rx.style.width=need+'px';
-  const extra=Math.max(0,ri.offsetHeight-(rowH+8)+6);
-  if(extra&&!hi.dataset.grown) { hi.dataset.grown=1; hi.style.marginTop=hi.style.marginBottom=(Math.ceil(extra/2)+4)+'px';
-    const m=Math.ceil(extra/2)+6,h2=hi.getBoundingClientRect(),s2=scr.getBoundingClientRect(),b0=(h2.bottom-s2.top)/z+m-scr.clientHeight; if(b0>0) scr.scrollTop+=b0;
-    const t0=(hi.getBoundingClientRect().top-s2.top)/z-m; if(t0<0) scr.scrollTop+=t0;
-    return b3PlaceRibbon(bar,scr,g,r,rib,det,moved); }
-  if(hi.dataset.grown) { const mg=(parseFloat(hi.style.marginTop)||4)-4; rb.style.top=(top-mg)+'px'; rb.style.height=(rowH+8+2*mg)+'px'; c.style.top=(4+mg)+'px'; }
-  rb.style.width=(seam+9+need+tail)+'px';
-  const key=B3.actor.key+':'+B3.sel+':'+B3.F.turnLog.length; if(moved||BL.key===key) rb.classList.add('still'); BL.key=key;
+  const z=g.z||1,B=bar.getBoundingClientRect(),H=hi.getBoundingClientRect(),SR=scr.getBoundingClientRect(),P=bar.querySelector('.pnl').getBoundingClientRect();
+  if(H.bottom<SR.top+6||H.top>SR.bottom-6) return;   // the row is scrolled out of the list's window
+  const d=document.createElement('div'); d.className='dscroll'+(rib.poor?' poor':'');
+  d.innerHTML='<i class="dbg"></i><div class="dtop">'+rib.top+'</div>'+rib.plq+'<p class="tx">'+rib.txt+'</p><button type="button" class="use" data-i="'+rib.i+'"'+(rib.poor?' disabled':'')+'>'+B3_FORECAST.use+'</button><i class="curl"></i>';
+  bar.appendChild(d);
+  const w=det&&r.w>=300?132:108,right=(P.right-B.left)/z-7; let top=(H.top-B.top)/z-2;
+  Object.assign(d.style,{left:(right-w)+'px',width:w+'px',top:top+'px'});
+  // measured from its laid-out size: the drop-down animation starts squashed
+  const d0=d.getBoundingClientRect(),dr={left:d0.left,right:d0.left+d.offsetWidth*z,top:d0.top,bottom:d0.top+d.offsetHeight*z},BT=$('battle').getBoundingClientRect(); let lim=BT.bottom-6;
+  for(const e of document.querySelectorAll('#b3-party .bx-pc,#b3-cards .pc')) { const c=e.getBoundingClientRect(); if(c.width&&dr.right>c.left+2&&dr.left<c.right-2) lim=Math.min(lim,c.top-6); }
+  if(dr.bottom>lim) { top=Math.max(4-B.top/z,top-(dr.bottom-lim)/z); d.style.top=top+'px'; }
+  const key=B3.actor.key+':'+B3.sel+':'+B3.F.turnLog.length+':'+det; if(moved||BL.key===key) d.classList.add('still'); BL.key=key;
 }
 // Where the list lives: a wide screen puts it in the design layer; a short or upright screen keeps it in the old grid's side column.
 function b3ListHome(g) {

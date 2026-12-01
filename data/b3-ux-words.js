@@ -61,7 +61,10 @@ const B3_FORECAST={
   casual:'Casual Mode',
   rankTag:'Rank {n}: {sub}',
   keysHint:'Up and down: move. Left and right: aim. Enter: use.',
-  moreBelow:'More below'
+  moreBelow:'More below',
+  turnOf:'{name}’s turn!',   // the list's title on a wide screen (R30)
+  chooseAbility:'Choose an ability',
+  use:'Use'
 };
 const B3_RUCKUS={
   double:{short:'Both Basics on one monster, extra strong.',desc:'{a} and {p}, who is next on the turn bar, both use their Basic on one monster at +50% power. No Pep, and {p} still gets their own turn.'},
