@@ -11,7 +11,7 @@ function b3Before(a,b) {
   if(Math.abs(d)>1e-9) return d;
   return (b.pri-a.pri)||(a.side===b.side?0:(a.side==='party'?-1:1))||(a.slot-b.slot);
 }
-const b3TurnOrder=F=>b3LiveAll(F).sort(b3Before);
+const b3TurnOrder=F=>b3LiveAll(F).filter(u=>!u.standIn).sort(b3Before);   // a Battle Lab SOLO stand-in (engine/b3-core.js) never takes a turn
 // The wait a Base Recovery gives this unit right now. A Speed change while a unit is already waiting does not move it;
 // it changes the next Recovery (architecture section 6).
 function b3WaitFor(F,u,recovery) {
@@ -99,7 +99,7 @@ function b3FlusterMove(F,t,rec) {
 // An entry with `div` is the first turn of that round: the bar draws the divider before it.
 function b3Forecast(F,n,opt) {
   opt=opt||{};
-  const R=B3_RULES.round,L=b3LiveAll(F).map(u=>({u,w:u.wait,pri:u.pri,side:u.side,slot:u.slot})),out=[];
+  const R=B3_RULES.round,L=b3LiveAll(F).filter(u=>!u.standIn).map(u=>({u,w:u.wait,pri:u.pri,side:u.side,slot:u.slot})),out=[];
   const cmp=(a,b)=>b3Before({wait:a.w,pri:a.pri,side:a.side,slot:a.slot},{wait:b.w,pri:b.pri,side:b.side,slot:b.slot});
   const rnd=t=>Math.floor((t+1e-9)/R);
   let t=F.clock,ghost=false;

@@ -69,8 +69,8 @@ function b3LabGuardProof(opt) {   // opt.manual: set the fight up and play nothi
 }
 // SOLO (labsolo1, Tom 2026-11-30: "make sure the Solo feature supports the newest battle system and animations"): one family member alone
 // against The Big One, in this battle with its videos. Pick the fighter, then the Vibe: that Vibe is the Primary and the next one in the
-// member's list the Secondary, both mastered, so every Skill of both is open and three picks reach every move. Pep is full at the start of
-// every turn (cfg.solo, engine/b3-ui.js), nobody in the family loses HP and The Big One never goes below 1 HP (engine/b3-core.js), so the
+// member's list the Secondary, both mastered, so every Skill of both is open and three picks reach every move. At every turn Pep is full and
+// counters are full (b3SoloTurn), nobody in the family loses HP and The Big One never goes below 1 HP (engine/b3-core.js), so the
 // fight goes on until EXIT, which comes back to the Vibe list.
 const B3_SOLO={foe:'bigone',bg:'pond',level:2,order:['tom','grace','rose','amy','deedee','boppy','tnb','nara','justin','olivia']};
 const b3SoloCast=()=>[...B3_SOLO.order,...Object.keys(B3_CAST).filter(id=>!B3_SOLO.order.includes(id))].filter(id=>b3HasKit(id));
@@ -82,13 +82,28 @@ function b3SoloLoadout(id,vibe) {
   if(b3IsLate(id)) L.pool={total:M*vs.length,set:true};
   return L;
 }
+// labsolo2 (Tom 2026-11-30: "NOBODY TO USE THAT ON RIGHT NOW ... NOW I HAVE NO WAY OF TESTING ANIMATIONS"): a stand-in family member stands next to
+// the fighter (Tom, or Grace when the fighter is Tom). The stand-in never takes a turn and never loses HP (engine/b3-core.js, b3-timeline.js);
+// it is there so a move aimed at another family member (Suite Door Slide, NeeDoh Stretch Pass, Pace Partner Run...) has someone to land on.
+const b3SoloPartner=id=>id==='tom'?'grace':'tom';
 function b3LabSolo(id,vibe) {
   splash.solo={id,vibe};
-  b3LabGo(0,{party:[id],reserve:undefined,formation:null,foes:[{id:B3_SOLO.foe,row:'front'}],level:B3_SOLO.level,bg:B3_SOLO.bg,rows:undefined,
-    solo:true,loadouts:{[id]:b3SoloLoadout(id,vibe)},keepLoadout:[id],award:null});
+  const mate=b3SoloPartner(id),book=b3LabBook();
+  b3LabGo(0,{party:[id,mate],reserve:undefined,formation:null,foes:[{id:B3_SOLO.foe,row:'front'}],level:B3_SOLO.level,bg:B3_SOLO.bg,rows:undefined,
+    solo:true,loadouts:{[id]:b3SoloLoadout(id,vibe),[mate]:JSON.parse(JSON.stringify(book[mate]))},keepLoadout:[id],award:null});
+}
+// At the start of every turn in Solo: Pep full for everyone, no Skill resting, every Portable Counter full (Boppy's Leviathan needs 2 Whopper Tally),
+// and the once-a-round limits on the stand-in cleared, so every move in the deck can be used at any time.
+function b3SoloTurn() {
+  const F=B3.F;
+  for(const p of F.party) {
+    p.pep=B3_RULES.pep.max; p.cd={}; p.placed=false; p.granted=0;
+    for(const k in p.counterInfo) p.counters[k]=Math.max(p.counters[k]||0,p.counterInfo[k].max||0);
+  }
+  b3ViewSync();
 }
 SPLASH_MODES.solo={tab:'Solo: pick a fighter',cue:'A / Enter to pick. B / Esc to go back',
-  text:'One fighter alone against The Big One, every move open. Nobody gets hurt and it never ends: leave with EXIT.',
+  text:'One fighter against The Big One, every move ready at every turn. Tom (or Grace, for Tom) stands by for the moves that help a family member and never takes a turn. Nobody gets hurt; leave with EXIT.',
   choices:()=>[...b3SoloCast().map(id=>({name:B3_CAST[id].name.toUpperCase(),sub:B3_CAST[id].vibes.map(v=>B3_VIBES[v].name).join(', ')+'.',cast:[id],act:()=>{ splash.soloWho=id; splashOpen('soloVibe'); }})),
     {name:'BACK',sub:'',cls:'back',act:splashBack}]};
 SPLASH_MODES.soloVibe={get tab(){ const C=B3_CAST[splash.soloWho]; return 'Solo: '+(C?C.name:'')+', pick a Vibe'; },cue:'A / Enter to fight. B / Esc to go back',
@@ -111,9 +126,9 @@ SPLASH_MODES.lab={tab:'Battle Lab',cue:'A / Enter to fight. B / Esc to go back',
   text:'Solo, the test fights, and the Vibes they use. Everyone has a Main and a Pocket Vibe: change them under VIBES AND RANKS.',
   choices:()=>{ const r=b3LabRank();
     return [
-      {name:'SOLO',sub:'Pick anyone, alone against The Big One, every move open. Nobody gets hurt. Leave with EXIT.',cls:'nav',to:'solo'},
+      {name:'SOLO',sub:'Pick anyone and a Vibe: every move ready at every turn against The Big One, with a stand-in for the moves that help someone. Leave with EXIT.',cls:'nav',to:'solo'},
       {name:"PROOF: GRACE'S GUARD (VIDEO)",sub:'Grace against one Mudling. Her guard is a video made by Wan 3.0: watch it go up, take a hit and come down, three times (about 30 seconds). Then the list comes back.',cast:['grace'],act:()=>b3LabGuardProof()},
       ...B3_LAB.map((L,i)=>({name:L.name,sub:L.sub,cast:L.party,act:()=>b3LabGo(i)})),
       {name:'VIBES AND RANKS',sub:'Main and Pocket Vibe, Quirks and rows for these fights. '+(r?'Every Vibe is Rank '+r+'.':'The Vibes are at different Ranks.'),cls:'nav',vibes:true,act:()=>m2OpenLab()},
       {name:'BACK',sub:'',cls:'back',act:splashBack}]; }};
-window.addEventListener('DOMContentLoaded',()=>{ if(window.__LE) Object.assign(window.__LE,{B3,B3P,B3_LAB,b3Start,b3Lab,b3LabGo,b3LabGuardProof,b3LabSolo,b3SoloLoadout,b3SoloCast,b3End,b3Dir,b3A,b3Back,b3Pick,b3Use,b3Select,b3Commit,b3Auto,b3OpenSheet,b3TapUnit}); });
+window.addEventListener('DOMContentLoaded',()=>{ if(window.__LE) Object.assign(window.__LE,{B3,B3P,B3_LAB,b3Start,b3Lab,b3LabGo,b3LabGuardProof,b3LabSolo,b3SoloLoadout,b3SoloCast,b3SoloTurn,b3SoloPartner,b3End,b3Dir,b3A,b3Back,b3Pick,b3Use,b3Select,b3Commit,b3Auto,b3OpenSheet,b3TapUnit}); });

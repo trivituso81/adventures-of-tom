@@ -1,10 +1,11 @@
 # Battle Lab SOLO test (labsolo1): Solo runs on Battle 3 (the battle with the videos), not on battle 2.
-# For every fighter Solo offers: pick the fighter, then each Vibe from the splash lists; the fight starts with that member alone against
-# The Big One, the picked Vibe is the Primary and the next one the Secondary, both mastered, so every Skill of both is in the deck.
-# Then every move in the deck is used once (Pep must be full at every turn), the monster's turns land, nobody in the family loses HP,
-# The Big One never goes below 1 HP, and EXIT comes back to that fighter's Vibe list with the same Vibe picked.
+# For every fighter Solo offers: pick the fighter, then each Vibe from the splash lists; the fight starts with that member and a stand-in
+# (Tom, or Grace for Tom; labsolo2) against The Big One, the picked Vibe is the Primary and the next one the Secondary, both mastered, so
+# every Skill of both is in the deck. Then EVERY move in the deck must be usable and is used once (labsolo2: no "Nobody to use that on");
+# Pep is full at every turn, the stand-in never takes a turn, the monster's turns land, nobody in the family loses HP, The Big One never
+# goes below 1 HP, and EXIT comes back to that fighter's Vibe list with the same Vibe picked.
 # Saves tools/shots/solo-<id>-portrait.png (and landscape for Tom).
-# Usage (repo root):  python3 tools/solo_test.py     (env CHROMIUM = chromium binary, optional; IDS=tom,grace to limit; VIBES=all for every Vibe, default the first)
+# Usage (repo root):  python3 tools/solo_test.py     (env CHROMIUM = chromium binary, optional; IDS=tom,grace to limit; VIBES=first for only the first Vibe, default every Vibe)
 import threading, http.server, socketserver, functools, os, sys
 from playwright.sync_api import sync_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SHOTS=os.path.join(ROOT,'tools','shots'); os.makedirs(SHOTS,exist_ok=True)
@@ -35,12 +36,13 @@ with sync_playwright() as pw:
         pg.evaluate("(i)=>{ const el=document.getElementById('splash'); el.hidden=false; el.classList.remove('out'); splash.active=true; splashSetMode('solo'); splashPick(i); }",k); pg.wait_for_timeout(300)
         vibes=pg.evaluate("(id)=>B3_CAST[id].vibes",id); rows=pg.evaluate("()=>splash.list.map(c=>c.name)")
         need(pg.evaluate("()=>splash.mode")=='soloVibe' and len(rows)==len(vibes)+1,f'{id}: the fighter row opens the Vibe list: {rows}')
-        picks=range(len(vibes)) if os.environ.get('VIBES')=='all' else [0]
+        picks=[0] if os.environ.get('VIBES')=='first' else range(len(vibes))
         for vi in picks:
             pg.evaluate("(i)=>{ B7.speed=2; splashPick(i); }",vi)
             wait_turn(pg); pg.wait_for_timeout(400)
             s=pg.evaluate(STATE); u=s['party'][0]
-            need(s['solo'] and len(s['party'])==1 and u[0]==id and [f[0] for f in s['foes']]==['bigone'],f'{id}/{vibes[vi]}: alone against The Big One on Battle 3 ({s["party"]}, {s["foes"]})')
+            mate=pg.evaluate("(id)=>b3SoloPartner(id)",id)
+            need(s['solo'] and [p[0] for p in s['party']]==[id,mate] and pg.evaluate("()=>!B3.F.party[0].standIn&&B3.F.party[1].standIn") and [f[0] for f in s['foes']]==['bigone'],f'{id}/{vibes[vi]}: {id} with the stand-in {mate} against The Big One on Battle 3 ({s["party"]}, {s["foes"]})')
             nxt=vibes[(vi+1)%len(vibes)]
             need(u[4]==vibes[vi] and u[5]==nxt,f'{id}/{vibes[vi]}: Primary {vibes[vi]} and Secondary {nxt} ({u[4]}, {u[5]})')
             allsk=pg.evaluate("([a,b])=>[...new Set([...B3_VIBES[a].skills,...B3_VIBES[b].skills])].filter(x=>B3_SKILLS[x]&&B3_SKILLS[x].built!==false)",[vibes[vi],nxt])
@@ -49,15 +51,20 @@ with sync_playwright() as pw:
             hp0=u[1]; used=0
             if vi==0 and k==0: pg.screenshot(path=os.path.join(SHOTS,f'solo-{id}-portrait.png'))
             for mv in [e[0] for e in s['deck'] if not e[0].startswith('ruckus:')]:
-                wait_turn(pg); st=pg.evaluate(STATE)
+                wait_turn(pg)
+                for _ in range(3):   # a free action granted to the stand-in (Grace's Colossal Dumpling) opens its deck first: take its first free Skill
+                    if pg.evaluate("(id)=>B3.actor&&B3.actor.id===id",id): break
+                    pg.evaluate("()=>{ const e=B3.deck.find(x=>x.can.ok); if(e){ const o=b3AimOpts(e)[0]||e.opts[0]; b3Commit(e.id,o?o.key:null); } }"); wait_turn(pg)
+                st=pg.evaluate(STATE)
                 need(st['party'][0][3]==pg.evaluate("()=>B3_RULES.pep.max"),f'{id}: Pep is full at the start of the turn ({st["party"][0][3]})')
-                ok=pg.evaluate("(mv)=>{ const e=B3.deck.find(x=>x.id===mv); if(!e||!e.can.ok) return 'skip:'+(e?e.can.why:'not in deck'); const o=b3AimOpts(e)[0]||e.opts[0]; return b3Commit(mv,o?o.key:null)?'ok':'refused'; }",mv)
+                ok=pg.evaluate("(mv)=>{ const e=B3.deck.find(x=>x.id===mv); if(!e||!e.can.ok) return 'blocked:'+(e?e.can.why:'not in deck'); const o=b3AimOpts(e)[0]||e.opts[0]; return b3Commit(mv,o?o.key:null)?'ok':'refused'; }",mv)
                 if ok=='ok': used+=1
-                elif not ok.startswith('skip'): need(False,f'{id}: {mv} was refused')
+                else: need(False,f'{id}/{vibes[vi]}: {mv} could not be used ({ok})')
             wait_turn(pg); st=pg.evaluate(STATE)
             need(used>=2,f'{id}/{vibes[vi]}: at least two moves played ({used})')
             need(st['turns']>used,f'{id}/{vibes[vi]}: The Big One took turns too ({st["turns"]} turns logged)')
-            need(st['party'][0][1]==hp0 and st['party'][0][1]==st['party'][0][2],f'{id}/{vibes[vi]}: nobody lost HP ({st["party"][0][1]}/{st["party"][0][2]})')
+            need(pg.evaluate("()=>!B3.F.turnLog.includes(B3.F.party[1].key)"),f'{id}/{vibes[vi]}: the stand-in never took a turn')
+            need(all(p[1]==p[2] for p in st['party']) and st['party'][0][1]==hp0,f'{id}/{vibes[vi]}: nobody lost HP ({st["party"]})')
             need(st['foes'][0][1]>=1 and not st['over'],f'{id}/{vibes[vi]}: The Big One is still standing and the fight goes on ({st["foes"]}, over {st["over"]})')
             if k==0 and vi==0:
                 pg.evaluate("()=>window.__LE.toggleLayout()"); pg.wait_for_timeout(900); pg.screenshot(path=os.path.join(SHOTS,f'solo-{id}-landscape.png'))

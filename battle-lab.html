@@ -89,7 +89,7 @@ function build(d){
  var nb=Object.keys(byCh).sort(function(a,b){return a-b;}).map(function(c){return ['Chapter '+c,byCh[c]];});
  nb.push(['Other fights and states',other]);
  var g=el('div','grid');g.style.marginBottom='10px';
- g.appendChild(link('Solo','Pick anyone, then a Vibe: alone against The Big One, every move open. Nobody gets hurt. Leave with EXIT.','solo','f-solo'));
+ g.appendChild(link('Solo','Pick anyone, then a Vibe: every move ready at every turn against The Big One, with a stand-in for the moves that help someone. Nobody gets hurt. Leave with EXIT.','solo','f-solo'));
  m.appendChild(g);
  cat(m,'Test fights',nb);
 }

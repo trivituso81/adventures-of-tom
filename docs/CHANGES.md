@@ -1,3 +1,10 @@
+## labsolo2 (2026-11-30): Solo has a stand-in teammate, so every move can be used and its animation seen
+
+Card c-labsolo. Tom (18:56), on labsolo1: "its mostly useless because of the ... NOBODY TO USE THAT ON RIGHT NOW ... NOW I HAVE NO WAY OF TESTING ANIMATIONS".
+
+- Cause (fact): Solo had one fighter, so the moves aimed at another family member had no target: Suite Door Slide, Sheet Pan Bribe (Tom), NeeDoh Stretch Pass, Colossal Diamond-Gold Dumpling (Grace), Pace Partner Run (Amy), Only Off Your Plate (Nara), Hang Fresh Drywall (Justin). Boppy's Long Island Sound Leviathan was also blocked (it needs 2 Whopper Tally).
+- Fix: a stand-in stands next to the fighter (Tom, or Grace when the fighter is Tom). The stand-in never takes a turn (`standIn`, left out of the turn order and the turn bar in engine/b3-timeline.js) and never loses HP. At every turn (`b3SoloTurn`, engine/b3-lab.js) Pep is full for both, no Skill is resting, every Portable Counter is full and the once-a-round limits are cleared. A free action Grace's Dumpling grants opens the stand-in's deck, as in a real fight.
+- Check (fact): every move of every Vibe of all ten fighters was scanned in a Solo fight; none is blocked now. tools/solo_test.py now fails on any blocked move, uses every move of every Vibe for every fighter, and checks the stand-in never takes a turn.
 ## nofxall1 (2026-11-30): no battle animation plays a generic effect
 
 Card c-nofx-all. Tom (19:05): "i want generic effects removed from every single battle animation for every character".

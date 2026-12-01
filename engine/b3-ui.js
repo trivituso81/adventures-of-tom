@@ -100,7 +100,7 @@ function b3Flow() {
     const u=N.unit;
     if(u.side==='foe') { b3Play(b3FoeTurn(B3.F,u),()=>{ if(!B3.active) return; if(b3Over()) b3Finish(); else b3Flow(); }); return; }
     B3.actor=u;
-    if(B3.cfg.solo) { u.pep=B3_RULES.pep.max; if(B3.view&&B3.view.u[u.key]) B3.view.u[u.key].pep=u.pep; }   // Battle Lab SOLO: Pep is full at every turn, so any move can be tried
+    if(B3.cfg.solo) b3SoloTurn();   // Battle Lab SOLO (engine/b3-lab.js): every move ready at every turn
     if(B3.cfg.first&&b3FirstTurn(u)) return;   // the Battle Guide's "See it in a fight": this member opens with the move asked for, then the fight is the player's
     if(B3.cfg.auto) { const rk=B3.cfg.autoRuckus?b3AutoRuckus(B3.F,u):null; if(rk) { b3Commit('ruckus:'+rk.kind,rk.target); return; } const p=b3Auto(B3.F,u); b3Commit(p.skill,p.target); return; }
     b3OpenDeck();
