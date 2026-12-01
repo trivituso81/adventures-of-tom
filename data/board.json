@@ -15232,9 +15232,10 @@
    "url": "https://claude.ai/code/session_01RXeukEToY4Ky9JWnh6Lgve",
    "title": "Nerds Toss: built from Tom's two videos",
    "first": "2026-12-01T13:07:50-08:00",
-   "last": "2026-12-01T13:46:46-08:00",
+   "last": "2026-12-01T14:02:07-08:00",
    "tags": [
-    "nerdstoss1"
+    "nerdstoss1",
+    "nerdstoss1b"
    ],
    "cards": [
     "c-nerdstoss1"
@@ -23337,8 +23338,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "b3d7b4db9afdb4c1678427298b8ce4edad4750ee",
- "synced_at": "2026-12-01T21:47:41+00:00",
+ "synced": "3c60ed7cc9e03ca380064a197aafdcf74ca41bab",
+ "synced_at": "2026-12-01T22:03:49+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
