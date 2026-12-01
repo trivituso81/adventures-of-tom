@@ -8040,15 +8040,37 @@
    "note": "Your edit of take 1",
    "cap": 0,
    "at": "2026-12-01T02:06:29Z",
-   "state": "checking",
-   "since": "2026-12-01T02:06:38Z",
+   "state": "done",
+   "since": "2026-12-01T02:07:14Z",
    "run": 46558149834,
    "fal": null,
    "tries": 1,
-   "cost": 0,
+   "cost": 0.0,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/body-grace-dodge/t3.js",
+    "img": "takes/body-grace-dodge/t3.webp",
+    "frames": 42,
+    "kb": 760,
+    "words": "0 to 82 step 2",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "edge: 3 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)",
+      "dodge_forward: the body goes forward 6% of the height (should go back or to the side)"
+     ],
+     "faults": [
+      "dodge_forward",
+      "edge"
+     ],
+     "vision_ran": false,
+     "spent": 0.0,
+     "error": null,
+     "words": "The clip gate flags this take: edge: 3 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground); dodge_forward: the body goes forward 6% of the height (should go back or to the side)."
+    },
+    "n": 3
+   },
    "use": null,
    "left": false,
    "dry": false,
