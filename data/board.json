@@ -11699,10 +11699,10 @@
    "id": "c-b3port1",
    "tag": "b3port1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle System",
    "title": "Battle screen in the game 1: frame and standing spots",
-   "next": "Ready: Tom signed off both mock passes (11-30 19:48). Paste the prompt in a NEW conversation on Claude Sonnet 5.5, effort high. It builds the frame; cards 2 to 5 then start by themselves.",
+   "next": "Being built in the conversation that claimed it at 14:55 (Sonnet 5.5, high); Tom saw it in its final tests at 20:03. Do not start a second conversation on this card. Before it pushes it takes the newest main (the mock is now b3storyu) and reads plan section I3.",
    "blocks": [
     "c-b3port2"
    ],
@@ -11742,6 +11742,10 @@
     {
      "d": "2026-11-30",
      "t": "Off hold. Tom, 11-30 19:48: \"pass 2 good - start the game build.\" The prompt now names plan sections H, I and I3 (R18 to R27)."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Tom, 11-30 20:03, sent a screenshot: the first conversation is still running stage 1 (b3port test passes 40 rows, re-running layouts). Kept, not restarted."
     }
    ]
   },
