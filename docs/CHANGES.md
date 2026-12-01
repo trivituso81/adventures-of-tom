@@ -1,3 +1,20 @@
+## b3storyua (2026-11-30): battle screen mock, start of pass 2: the highlighted move is one ribbon; the side column scrolls
+
+Tom (11-30 17:52), after signing off the rest of pass 1: "Fix these 4 items as you start Pass 2 (b3storyu)". Mock only (`battle-story.html`, built from `claude/battleux-mock2/src/`). No game file changed. This is part a of card c-b3story-u; the five pass 2 cases (Ranks 1 to 3, a 3-member party, KO and Pick-Me-Up, Casual Mode, the chapter 20 Tag-In) are not started.
+
+| Item | Result |
+|---|---|
+| 1. The side column cut off the last States buttons | The column scrolls and stays on the screen (`#vside`: sticky, at most the window's height); its buttons are a little smaller. |
+| 2. "7 Composure pips on The Big One" | Not changed. The page draws 6: the mock reads `data/b3-foes-ch01.js` (pips 6), and the screen was counted in Chrome and in Firefox, on the big page, before and after the Kitchen-Sink hit (6, then 4 gold and 2 empty). The picture `big-one-pips-before-and-after.jpg` was sent to Tom. |
+| 3. One ribbon instead of the note, the lifted note and the folded line | On wide screens the highlighted move is one gold ribbon (`.ability-ribbon`, `placeRibbon` in app.js): it lies over its row, 4 px taller above and below, and runs past the frame with a dashed brass seam, a compact flavor pill and the move's line, ending in a swallowtail. It unrolls left to right in 220 ms with a curl on its leading edge when another move is highlighted. Nothing jumps above the row and nothing folds open in the list. With Details on, a long line makes the ribbon taller instead of cutting the words. |
+| 4. "Rose's Vibe 1 should be Sugar Rush" | Not changed. It is the other way round: the game's own kit file was renamed from Sugar Rush to Candy Crusher today on Tom's pick (builds board-candypick and candycrusher, 11-30), and the mock reads that file. |
+
+Purged with the note: `battle-story/ui/note.webp`, `nplaque.webp`, their rules in `ui2.css` and their cuts in `cut_fine.py`, the classes `nplq`, `dsc side`, `brg`, `lift`, and the lift code of b3storyt2. Rows F2, F14 and F16 of the comp table are retired.
+
+Fact to know: the ribbon is at its row's height, so on middle and lower rows it crosses the family where they stand, 48 px tall.
+
+`tools/b3story_test.py` passes in full, with new checks: one ribbon on every row of seven states (over its row, inside the screen, a flavor pill, the line past the frame, nothing folded open), the unroll, and the last States button reachable on a 700 px tall window.
+
 ## b3storyt2 (2026-11-30): battle screen mock, pass 1 fixes from Tom's review
 
 Tom (11-30 17:18): "PASS 1 UI/UX REVIEW - NEEDS FIXES (battle-story.html?v=b3storyt)". Mock only (`battle-story.html`, built from `claude/battleux-mock2/src/`). No game file changed.

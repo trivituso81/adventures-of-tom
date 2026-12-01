@@ -119,10 +119,10 @@ def contrast_check(pg, tag, path):
 # Every edge the table's "Held" column names must be within 12 px of the "Comp on the Duo" column (Tom's 11-29 comp moved to 951 x 648).
 # Rows with no selector here (removed pieces, the mock-only tag) are not measured.
 PLAN = os.path.join(ROOT, 'claude', 'b3story-plan.md')
-ROWS = {'F1': '#combo .cmd', 'F2': '#bar .nplq', 'F4': '#bar .vb.v2', 'F5': '#bar .rl',
+ROWS = {'F1': '#combo .cmd', 'F4': '#bar .vb.v2', 'F5': '#bar .rl',
         'F6': '#bar .sv2 .row', 'F7': '#bar .sv2 .row:last-child', 'F10': '#combo .gz', 'F11': '#combo .cpl',
-        'F12': '#combo .c2 .cv', 'F13': '#combo .c1 .cv', 'F14': '#bar .dsc.open', 'F15': '#bar .bdg',
-        'F16': '#bar .row.hi>.fr', 'F17': '.fcx .burst', 'F18': '#bar .pnl', 'F19': '#bar .vb.v1',
+        'F12': '#combo .c2 .cv', 'F13': '#combo .c1 .cv', 'F15': '#bar .bdg',
+        'F17': '.fcx .burst', 'F18': '#bar .pnl', 'F19': '#bar .vb.v1',
         'F20': '#plate .pv', 'F21': '#bar .sv1 .row', 'F22': '#turns', 'F23': '#bar .row.basic',
         'F24': '#turns .rnd', 'F25': '#turns .tf.ghost', 'F26': '#bar .ttl', 'F27': '#plate .pips',
         'F28': '.fcx .cp', 'F29': '.u.foe', 'F30': '.pc .pf', 'F31': '.pc:nth-child(1)',
@@ -144,11 +144,10 @@ def plan_rows():
 # pieces on the spine move whole, rows and the frame only at their left edge. The Vibe banners are 6 px wider (the Vibe name fits inside).
 WIDER = 40
 SPINE = {'F15': (-WIDER, -WIDER), 'F19': (-WIDER - 6, -WIDER), 'F4': (-WIDER - 6, -WIDER), 'F26': (-WIDER, -WIDER)}
-LEFT = ('F5', 'F6', 'F7', 'F16', 'F18', 'F21', 'F23')
+LEFT = ('F5', 'F6', 'F7', 'F18', 'F21', 'F23')   # F2, F14 and F16 (the note and the band's tail of the 11-29 comp) are retired: Tom 11-30 17:52, one ribbon instead
 def moved(k, r):
     if k in SPINE: return [r[0] + SPINE[k][0], r[1], r[2] + SPINE[k][1], r[3]]
     if k in LEFT: return [r[0] - WIDER, r[1], r[2], r[3]]
-    if k == 'F14': return [r[0], r[1], r[2], r[3] + 10]   # Tom 11-30: the note is centred on its row and has more room under its last line
     return r
 def edges(r): return {'l': r[0], 't': r[1], 'r': r[2], 'b': r[3], 'cx': (r[0] + r[2]) / 2, 'cy': (r[1] + r[3]) / 2}
 def exact_check(pg):
@@ -202,18 +201,23 @@ def pass1_check(pg, tag):
         open_state(pg, st); n = pg.evaluate("(()=>{const f=window.__STORY.S.foes.find(f=>f.id==='bigone');return f?[f.maxPips,document.querySelectorAll('#plate[data-foe=\"'+f.key+'\"] .pip').length]:null})()")
         if n and (n[0] != 6 or n[1] not in (0, 6)): bad.append((st, n))
     ok(not bad, f'{tag}: The Big One has 6 Composure pips in every state ({bad})')
-    # the note beside the list never lies on a family member; a Combo row's words keep clear of the band's notched end
-    hits = []
-    for st in ('start', 'tom', 'rose', 'deedee', 'aim_mem'):
+    # b3storyu (Tom 11-30 17:52): the highlighted move is ONE ribbon on every row: over its row, 4 px taller above and below, running past the frame
+    # with the flavor pill and the move's line, inside the screen; nothing folds open in the list and nothing jumps above the row
+    bad = []
+    for st in ('start', 'tom', 'rose', 'deedee', 'aim_mem', 'combo65', 'five'):
         open_state(pg, st)
-        for i in range(pg.evaluate("document.querySelectorAll('#bar .row').length")):
-            pg.evaluate(f"document.querySelectorAll('#bar .row')[{i}].click()"); pg.wait_for_timeout(60)
+        for i in range(pg.evaluate("document.querySelectorAll('#bar .scr .row').length")):
+            pg.evaluate(f"(document.querySelectorAll('#bar .scr .row')[{i}]||{{click(){{}}}}).click()"); pg.wait_for_timeout(60)
             if pg.evaluate("window.__STORY.S.phase") != 'turn': open_state(pg, st); continue
-            h = pg.evaluate("(()=>{const n=document.querySelector('#bar .row.hi>.dsc.side');if(!n)return [];const a=n.getBoundingClientRect();return [...document.querySelectorAll('#units .u.mem')].filter(e=>{const r=e.getBoundingClientRect(),ix=r.width*.12;return a.left<r.right-ix&&a.right>r.left+ix&&a.top<r.bottom-4&&a.bottom>r.top+8}).map(e=>e.dataset.mem)})()")
-            if h: hits.append((st, i, h))
-    ok(not hits, f'{tag}: the note beside the list never lies on a family member ({hits[:5]})')
-    open_state(pg, 'combo65')
-    ok(pg.evaluate("(()=>{const r=document.querySelector('#bar .row.hi'),w=r&&r.querySelector('.wk'),f=r&&r.querySelector('.fr');if(!w||!f)return true;return w.getBoundingClientRect().right<=f.getBoundingClientRect().right-14})()"), f'{tag}: on a highlighted Combo row the Weak! tag keeps clear of the band\'s notched end')
+            r = pg.evaluate("""(()=>{const rb=document.querySelector('#bar .ability-ribbon'),hi=document.querySelector('#bar .scr .row.hi');if(!rb||!hi)return {none:1};
+              const a=rb.getBoundingClientRect(),h=hi.getBoundingClientRect(),z=window.__STORY.S.g.z||1,p=rb.querySelector('.rp b'),t=rb.querySelector('.tx'),x=rb.querySelector('.rx').getBoundingClientRect(),pn=document.querySelector('#bar .pnl').getBoundingClientRect();
+              return {dl:(a.left-h.left)/z,dt:(a.top-h.top)/z,db:(a.bottom-h.bottom)/z,h:a.height/z,r:a.right,w:innerWidth,pill:p?p.textContent:'',tx:t?t.textContent.length:0,past:x.left>=pn.right-2,
+                open:document.querySelectorAll('#bar .dsc.open,#bar .brg,#bar .dsc.side').length,anim:getComputedStyle(rb).animationName,cut:rb.querySelector('.ri').getBoundingClientRect().bottom>a.bottom+1}})()""")
+            if r.get('none') or abs(r['dl'] + 4) > 1.5 or abs(r['dt'] + 4) > 1.5 or abs(r['db'] - 4) > 1.5 or r['h'] > 66 or r['r'] > r['w'] - 6 or not r['pill'] or r['pill'].upper() == 'SKILL' or r['tx'] < 8 or not r['past'] or r['open'] or r['cut']:
+                bad.append((st, i, r))
+    ok(not bad, f'{tag}: the highlighted move is one ribbon over its row, inside the screen, with a flavor pill and the line past the frame ({bad[:3]})')
+    open_state(pg, 'start'); pg.evaluate("document.querySelectorAll('#bar .scr .row')[2].click()")
+    ok(pg.evaluate("getComputedStyle(document.querySelector('#bar .ability-ribbon')).animationName") == 'unroll' and pg.evaluate("!!document.querySelector('#bar .ability-ribbon .curl')"), f'{tag}: the ribbon unrolls with its curl when another move is highlighted')
     # a state switch shows the list at once
     pg.evaluate("window.__STORY.setState('rose')")
     ok(pg.evaluate("getComputedStyle(document.querySelector('#bar')).opacity") == '1', f'{tag}: a state switch shows the list at once (no frame without it)')
@@ -360,6 +364,11 @@ def main():
                 pg.click(f'#tabs button[data-d="{d}"]'); pg.wait_for_timeout(1800)
                 v = pg.evaluate("[document.querySelector('#vside').getBoundingClientRect().right<=innerWidth+1,document.querySelectorAll('#forms button').length,document.querySelectorAll('#demos button').length,document.querySelectorAll('#states button').length]")
                 ok(v[0] and v[1] == 4 and v[2] == 5 and v[3] >= 18, f'viewer tab {d}: the side column is on the screen with 4 formations, 5 previews and the states ({v})')
+            # b3storyu: on a short window every States button is still reachable (the side column scrolls)
+            pg.set_viewport_size({'width': 1500, 'height': 700}); pg.wait_for_timeout(300)
+            v = pg.evaluate("(()=>{const s=document.querySelector('#vside'),b=[...document.querySelectorAll('#states button')].pop();b.scrollIntoView({block:'nearest'});const r=b.getBoundingClientRect();return [s.scrollHeight>s.clientHeight,r.top>=0&&r.bottom<=innerHeight+1]})()")
+            ok(v[1], f'viewer: the last States button can be reached on a 700 px tall window ({v})')
+            pg.set_viewport_size({'width': 1700, 'height': 1000}); pg.wait_for_timeout(300)
             pg.click('#forms button[data-f="five"]'); pg.wait_for_timeout(400); pg.click('#demos button[data-m="ban"]'); pg.wait_for_timeout(700)
             ok(pg.frames[1].evaluate("[window.__STORY.S.foes.length,document.querySelectorAll('#co .rib').length]") == [5, 1], 'viewer: a formation button and a preview button work inside the frame')
             pg.screenshot(path=os.path.join(SHOTS, 'b3story-viewer.png'))

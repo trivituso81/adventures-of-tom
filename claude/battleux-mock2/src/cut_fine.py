@@ -91,18 +91,7 @@ put('band', np.concatenate([left, mid, right], 1))
 CSS.append('.f-band{border-style:solid;border-color:transparent;border-width:0 %spx 0 %spx;border-image:url(battle-story/ui/band.webp) 0 %d 0 %d fill / 0 %spx 0 %spx stretch}'
            % (round(right.shape[1] / K, 1), round(left.shape[1] / K, 1), right.shape[1], left.shape[1], round(right.shape[1] / K, 1), round(left.shape[1] / K, 1)))
 
-# ---------------------------------------------------------------- 6. the paper note with rolled ends (the move's line), and the dark plaque on it (the flavor's word)
-a = reg(672, 270, 865, 342); w, h = 865 - 672, 342 - 270
-a = paint(a, [(55, 8, 138, 25)], 'x')                                 # the plaque out (it is a piece of its own)
-a = paint(a, [(24, 26, 170, 62)], 'x')                                # the two lines of words out
-al = poly(a.shape, [(1, 8), (21, 8), (21, 8.5), (172, 8.5), (172, 8), (192, 8), (192, 70), (172, 70), (172, 64.5), (21, 64.5), (21, 70), (1, 70)], 0.7)
-A = rgba(a, al)
-sl = nine('note', A, [(0, P(22)), (P(80), P(110)), (P(w - 21), P(w))], [(0, P(20)), (P(40), P(46)), (P(h - 14), P(h))]); rule('.f-note', 'note', sl)
-a = reg(727, 271, 810, 294)
-al = poly(a.shape, [(1.5, 11.5), (8.5, 2), (74.5, 2), (81.5, 11.5), (74.5, 21), (8.5, 21)], 0.6)
-a = paint(a, [(9, 4.5, 74, 18.5)], 'x'); A = rgba(a, al); L = A[:, :P(13)]
-put('nplaque', np.concatenate([L, A[:, P(40):P(44)], L[:, ::-1]], 1))
-CSS.append('.f-nplaque{border-style:solid;border-color:transparent;border-width:0 %spx;border-image:url(battle-story/ui/nplaque.webp) 0 %d fill / 0 %spx stretch}' % (round(P(13) / K, 1), P(13), round(P(13) / K, 1)))
+# (6, the paper note and its plaque, was removed in b3storyu: the highlighted move's line rides on the ribbon now)
 
 # ---------------------------------------------------------------- 7. the cream Combo ribbon (the gold medallion beside it is drawn in the page)
 a = reg(103, 616, 312, 662); w = 312 - 103

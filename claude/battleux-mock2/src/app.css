@@ -177,7 +177,6 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .scr{position:relative;z-index:1;flex:1 1 auto;min-height:0;padding:8px 16px 4px 53px;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain}
 .scr::-webkit-scrollbar{display:none}
 .scr>*{flex:none}
-#bar.side .scr{overflow:visible}
 .sec{position:relative;display:flex;flex-direction:column;margin-left:-3px}
 .sec.sv{min-height:118px;justify-content:flex-start}
 .rl{position:relative;display:block;height:10px;margin:0 -20px 0 -56px}
@@ -218,17 +217,10 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .row.poor .pc2 .cns i:not(.on){border:2.3px solid #cf2a2a;background:#fff6ee}
 .why{font:600 12.5px/1.2 var(--text);color:#8e2a17}
 .row.hi>.fr{inset:0 -12px 0 -4px}
-#bar.side .row.hi>.fr{inset:0 -243px 0 -4px}
 .row.hi.poor .ic{opacity:.85}.row.hi.poor .nm{color:rgba(43,26,16,.85)}
 .dsc{position:relative;margin:-2px 2px 3px;padding:6px 11px 7px;background:linear-gradient(#fdf6e2,#f8edd0);box-shadow:0 2px 3px rgba(90,60,20,.3);border-radius:0 0 4px 3px;font:500 13px/1.3 var(--text);color:var(--ink)}
 .dsc.open{cursor:pointer}
 .dsc:not(.open){margin-top:-4px;background:none;box-shadow:none;padding:0 11px 3px 32px;color:var(--ink2)}
-/* the note beside the list (wide screens): the move's line on paper with rolled ends, the flavor's word on the dark plaque at its top */
-.row .dsc.side{position:absolute;left:calc(100% + 36px);top:50%;translate:0 calc(-50% - 4px);width:191px;min-height:72px;margin:0;padding:18px 15px 27px;background:none;box-shadow:none;border-radius:0;text-align:center;z-index:2;font:500 13px/1.2 var(--text);letter-spacing:-.2px}
-.row .dsc.side .tx{position:relative;z-index:1;display:block}
-.nplq{position:absolute;left:50%;top:-2px;transform:translateX(-50%);height:20px;padding:0 13px;display:flex;align-items:center;gap:5px;z-index:2;white-space:nowrap}
-.nplq svg{width:14px;height:14px;flex:none}
-.nplq b{font:800 13px/1 var(--text);letter-spacing:.4px;text-transform:uppercase;color:#fbecd0}
 .pnl .more{position:absolute;left:50%;bottom:-9px;z-index:3;transform:translateX(-50%);padding:2px 10px;border-radius:9px;background:var(--ink);color:var(--paper);font:700 12.5px/16px var(--text);pointer-events:none;box-shadow:0 2px 4px rgba(0,0,0,.4);white-space:nowrap}
 #bar .keys{margin-top:3px;padding:2px 6px;border-radius:6px;background:rgba(251,243,220,.92);font:600 12.5px/1.2 var(--text);color:var(--ink2);text-align:center}
 /* ---------- caption ---------- */

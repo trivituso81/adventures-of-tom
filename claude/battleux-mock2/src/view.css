@@ -15,3 +15,6 @@ body:not(.app){font-family:'Figtree',system-ui,sans-serif;background:#2b1a33;col
 #states,#sws,#forms,#demos{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}#forms p,#demos p{margin:0;font-size:14px;opacity:.8}#forms button.on{background:#f2b632;color:#2b1a10;border-color:#f2b632}
 #sws .lab{width:100%;font-size:13px;opacity:.8;margin-top:2px}
 #sdesc{font-size:14px;line-height:1.4;background:#fff1d614;border-radius:10px;padding:10px}
+#vside{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow-y:auto;padding-right:4px}
+#vside h2{margin:2px 0 4px}#states,#sws,#forms,#demos{gap:5px;margin-bottom:8px}
+#vside button{min-height:38px;padding:3px 10px;font-size:13.5px}

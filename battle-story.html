@@ -187,7 +187,6 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .scr{position:relative;z-index:1;flex:1 1 auto;min-height:0;padding:8px 16px 4px 53px;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain}
 .scr::-webkit-scrollbar{display:none}
 .scr>*{flex:none}
-#bar.side .scr{overflow:visible}
 .sec{position:relative;display:flex;flex-direction:column;margin-left:-3px}
 .sec.sv{min-height:118px;justify-content:flex-start}
 .rl{position:relative;display:block;height:10px;margin:0 -20px 0 -56px}
@@ -228,17 +227,10 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .row.poor .pc2 .cns i:not(.on){border:2.3px solid #cf2a2a;background:#fff6ee}
 .why{font:600 12.5px/1.2 var(--text);color:#8e2a17}
 .row.hi>.fr{inset:0 -12px 0 -4px}
-#bar.side .row.hi>.fr{inset:0 -243px 0 -4px}
 .row.hi.poor .ic{opacity:.85}.row.hi.poor .nm{color:rgba(43,26,16,.85)}
 .dsc{position:relative;margin:-2px 2px 3px;padding:6px 11px 7px;background:linear-gradient(#fdf6e2,#f8edd0);box-shadow:0 2px 3px rgba(90,60,20,.3);border-radius:0 0 4px 3px;font:500 13px/1.3 var(--text);color:var(--ink)}
 .dsc.open{cursor:pointer}
 .dsc:not(.open){margin-top:-4px;background:none;box-shadow:none;padding:0 11px 3px 32px;color:var(--ink2)}
-/* the note beside the list (wide screens): the move's line on paper with rolled ends, the flavor's word on the dark plaque at its top */
-.row .dsc.side{position:absolute;left:calc(100% + 36px);top:50%;translate:0 calc(-50% - 4px);width:191px;min-height:72px;margin:0;padding:18px 15px 27px;background:none;box-shadow:none;border-radius:0;text-align:center;z-index:2;font:500 13px/1.2 var(--text);letter-spacing:-.2px}
-.row .dsc.side .tx{position:relative;z-index:1;display:block}
-.nplq{position:absolute;left:50%;top:-2px;transform:translateX(-50%);height:20px;padding:0 13px;display:flex;align-items:center;gap:5px;z-index:2;white-space:nowrap}
-.nplq svg{width:14px;height:14px;flex:none}
-.nplq b{font:800 13px/1 var(--text);letter-spacing:.4px;text-transform:uppercase;color:#fbecd0}
 .pnl .more{position:absolute;left:50%;bottom:-9px;z-index:3;transform:translateX(-50%);padding:2px 10px;border-radius:9px;background:var(--ink);color:var(--paper);font:700 12.5px/16px var(--text);pointer-events:none;box-shadow:0 2px 4px rgba(0,0,0,.4);white-space:nowrap}
 #bar .keys{margin-top:3px;padding:2px 6px;border-radius:6px;background:rgba(251,243,220,.92);font:600 12.5px/1.2 var(--text);color:var(--ink2);text-align:center}
 /* ---------- caption ---------- */
@@ -394,8 +386,6 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .f-vban1{border-style:solid;border-color:transparent;border-width:33.1px 10.0px 23.9px 10.0px;border-image:url(battle-story/ui/vban1.webp) 83 25 60 25 fill / 33.1px 10.0px 23.9px 10.0px stretch}
 .f-vban2{border-style:solid;border-color:transparent;border-width:25.1px 10.0px 23.1px 10.0px;border-image:url(battle-story/ui/vban2.webp) 63 25 58 25 fill / 25.1px 10.0px 23.1px 10.0px stretch}
 .f-band{border-style:solid;border-color:transparent;border-width:0 24.3px 0 10.0px;border-image:url(battle-story/ui/band.webp) 0 61 0 25 fill / 0 24.3px 0 10.0px stretch}
-.f-note{border-style:solid;border-color:transparent;border-width:19.9px 21.1px 13.9px 21.9px;border-image:url(battle-story/ui/note.webp) 50 53 35 55 fill / 19.9px 21.1px 13.9px 21.9px stretch}
-.f-nplaque{border-style:solid;border-color:transparent;border-width:0 13.1px;border-image:url(battle-story/ui/nplaque.webp) 0 33 fill / 0 13.1px stretch}
 .f-cribbon{border-style:solid;border-color:transparent;border-width:0 35.8px;border-image:url(battle-story/ui/cribbon.webp) 0 90 fill / 0 35.8px stretch}
 /* ---------------------------------------------------------------- b3storyt: foot pills, the pinned boss plate, the callout layer, the test bar */
 /* a regular monster's foot pill: a slim brass-rimmed bar under its feet (HP, up to two Pet Peeve pictures, BACK for the Back row) */
@@ -494,13 +484,26 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #devp .sg button{min-height:40px;padding:0 9px;border:1.5px solid #5b3a8c;border-radius:8px;background:#fff;font:600 12.5px/1.15 var(--text);text-align:left}
 #devp .sg button.on{background:#5b3a8c;color:#fff}
 .mi{position:absolute}.mi .pen{position:absolute;left:0;top:-24px;padding:1px 8px;border-radius:4px;background:linear-gradient(#ffcf5a,#f09a1c);border:1.5px solid #6a3f0c;color:#3b1d06;font:800 12.5px/16px var(--text);white-space:nowrap;animation:penpulse .7s ease-in-out infinite alternate;box-shadow:0 1px 3px rgba(30,15,5,.5)}
-/* b3storyt2: the note is lifted clear of the family; the gold band then ends at the note's side and a gold strip runs up to the note */
-#bar.side.lift .row.hi>.fr{inset:0 -40px 0 -4px}
-.row .brg{position:absolute;left:calc(100% + 15px);width:17px;z-index:1;background:linear-gradient(90deg,#b9791a,#f6cf5a 30%,#ffe89a 50%,#f0b62e 72%,#a86a12);border-left:1.5px solid #6a3f0c;border-right:1.5px solid #6a3f0c;box-shadow:0 1px 3px rgba(30,15,5,.4);pointer-events:none}
 /* a highlighted row whose note is folded under it: its words keep clear of the band's notched end */
-#bar:not(.side) .row.hi{padding-right:17px}
+#bar:not(.rib) .row.hi{padding-right:17px}
 /* the Round divider in the turn bar, wide screens: warm parchment with brass edges (the red pennant is gone) */
 #app.wide .rnd{background:linear-gradient(#f8efd6,#e4d2a4);border:1.5px solid #b98a2e;border-top-width:3px;border-radius:2px;color:#4a2d14;height:50px;padding-top:6px;box-sizing:border-box;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+/* ---------------------------------------------------------------- b3storyu: the highlighted move is ONE ribbon (Tom 11-30 17:52)
+   It lies over its row, 4 px taller above and below, and runs on past the frame with the flavor pill and the move's line. */
+#bar.rib .row.hi>.fr{inset:0 -4px 0 -4px}
+.ability-ribbon{position:absolute;z-index:6;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(30,15,5,.45));animation:unroll .22s cubic-bezier(.22,1,.36,1) backwards}
+.ability-ribbon.still{animation:none}.ability-ribbon.still .curl{display:none}
+@keyframes unroll{from{clip-path:inset(-12px 100% -12px -6px)}to{clip-path:inset(-12px -8px -12px -6px)}}
+.ability-ribbon .rbg{position:absolute;inset:0;background:linear-gradient(#ffeeb0 0,#f8d465 12%,#f0b93a 55%,#e0a22c 86%,#b9791a 100%);box-shadow:inset 0 1.5px 0 #fff6d0,inset 0 -1.5px 0 #8a5a12,inset 1.5px 0 0 #a8741a;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%)}
+.ability-ribbon .row{position:absolute;left:4px;top:4px;margin:0;box-sizing:border-box}
+.ability-ribbon .seam{position:absolute;top:4px;bottom:4px;width:0;border-left:1px dashed #7a5210;opacity:.85}
+.ability-ribbon .rx{position:absolute;top:0;bottom:0;display:flex;align-items:center}
+.ability-ribbon .ri{display:block;font:600 12.5px/14px var(--text);color:#2b1a10;letter-spacing:-.15px}
+.ability-ribbon .rp{display:inline-flex;align-items:center;gap:3px;height:15px;margin-right:6px;padding:0 6px 0 2px;border-radius:8px;background:linear-gradient(#5a3a1c,#3d2410);color:#ffe9a8;vertical-align:1px;box-shadow:0 0 0 1px #c79a3a}
+.ability-ribbon .rp svg{width:12px;height:12px;flex:none}.ability-ribbon .rp b{font:800 12.5px/15px var(--text);letter-spacing:.3px;text-transform:uppercase}
+.ability-ribbon .ri .why{color:#8f1d1d}
+.ability-ribbon .curl{position:absolute;top:-3px;bottom:-3px;left:0;width:10px;border-radius:5px;background:linear-gradient(90deg,#7a4e10,#ffeeb0 38%,#f0b93a 62%,#6a3f0c);box-shadow:1px 0 2px rgba(30,15,5,.4);animation:ribcurl .22s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes ribcurl{0%{left:0;opacity:1}94%{opacity:1}100%{left:calc(100% - 24px);opacity:0}}
 
 body:not(.app){font-family:'Figtree',system-ui,sans-serif;background:#2b1a33;color:#fff1d6;overflow:auto;height:auto}
 #viewer{max-width:1700px;margin:0 auto;padding:14px 18px 30px}
@@ -519,6 +522,9 @@ body:not(.app){font-family:'Figtree',system-ui,sans-serif;background:#2b1a33;col
 #states,#sws,#forms,#demos{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}#forms p,#demos p{margin:0;font-size:14px;opacity:.8}#forms button.on{background:#f2b632;color:#2b1a10;border-color:#f2b632}
 #sws .lab{width:100%;font-size:13px;opacity:.8;margin-top:2px}
 #sdesc{font-size:14px;line-height:1.4;background:#fff1d614;border-radius:10px;padding:10px}
+#vside{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow-y:auto;padding-right:4px}
+#vside h2{margin:2px 0 4px}#states,#sws,#forms,#demos{gap:5px;margin-bottom:8px}
+#vside button{min-height:38px;padding:3px 10px;font-size:13.5px}
 
 </style>
 </head>
@@ -543,16 +549,16 @@ body:not(.app){font-family:'Figtree',system-ui,sans-serif;background:#2b1a33;col
 </div>
 
 </div>
-<script src="data/b3-rules.js?v=b3storyt2"></script>
-<script src="data/b3-status.js?v=b3storyt2"></script>
-<script src="data/b3-kit-grace.js?v=b3storyt2"></script>
-<script src="data/b3-kit-tom.js?v=b3storyt2"></script>
-<script src="data/b3-kit-rose.js?v=b3storyt2"></script>
-<script src="data/b3-kit-deedee.js?v=b3storyt2"></script>
-<script src="data/b3-kit-tnb.js?v=b3storyt2"></script>
-<script src="data/b3-kit-nara.js?v=b3storyt2"></script>
-<script src="data/b3-foes-ch01.js?v=b3storyt2"></script>
-<script src="data/b3-ux-words.js?v=b3storyt2"></script>
+<script src="data/b3-rules.js?v=b3storyua"></script>
+<script src="data/b3-status.js?v=b3storyua"></script>
+<script src="data/b3-kit-grace.js?v=b3storyua"></script>
+<script src="data/b3-kit-tom.js?v=b3storyua"></script>
+<script src="data/b3-kit-rose.js?v=b3storyua"></script>
+<script src="data/b3-kit-deedee.js?v=b3storyua"></script>
+<script src="data/b3-kit-tnb.js?v=b3storyua"></script>
+<script src="data/b3-kit-nara.js?v=b3storyua"></script>
+<script src="data/b3-foes-ch01.js?v=b3storyua"></script>
+<script src="data/b3-ux-words.js?v=b3storyua"></script>
 <script>
 // The storybook battle screen, tappable mock (cards c-b3story and c-b3story-exact; plan claude/b3story-plan.md, "Exact to the mockup"). NOT the game: no battle engine, fixed sample numbers.
 // Real data: move names, prices, flavors, short lines, descriptions, statuses and monsters come from the game's data files (data/b3-*.js), loaded
@@ -1032,9 +1038,9 @@ function rowHtml(r){
   const ic=S.rose?`<span class="em">${fl.map(f=>EMO[f]).join('')}</span>`:flIcon(fl[0]||'support');
   const kind=s.slot==='ruckus'?esc(kindWord(s)):esc(flavWord(s))+' '+esc(kindWord(s));
   const txt=esc((hi&&S.det?s.desc:s.short)||'')+(hi&&why&&s.slot==='ruckus'?` <b class="why">${esc(why[0].toUpperCase()+why.slice(1))}.</b>`:'');
-  const plq=`<span class="nplq">${FR('f-nplaque')}${flIcon(fl[0]||'support')}<b>${esc(s.slot==='ruckus'?kindWord(s):flavWord(s))}</b></span>`;
-  const note=hi&&side?`<div class="dsc open side" data-for="${s.id}">${FR('f-note')}${plq}<span class="tx">${txt}</span></div>`:'';
-  const line=!note&&(hi||S.det)?`<div class="dsc${hi?' open':''}" data-for="${s.id}">${hi?txt:esc(s.short||'')}</div>`:'';
+  if(hi)S.rib={plq:`<span class="rp">${flIcon(fl[0]||'support')}<b>${esc(s.slot==='ruckus'?kindWord(s):flavWord(s))}</b></span>`,txt};   // what the ribbon says beside the list
+  const note='';
+  const line=side!=='rib'&&(hi||S.det)?`<div class="dsc${hi?' open':''}" data-for="${s.id}">${hi?txt:esc(s.short||'')}</div>`:side==='rib'&&S.det&&!hi?`<div class="dsc" data-for="${s.id}">${esc(s.short||'')}</div>`:'';
   return `<div class="row${hi?' hi':''}${why?' poor':''}${r.basic?' basic':''}${s.slot==='ruckus'?' combo':''}${r.free?' free':''}${wk?' haswk':''}" data-sk="${s.id}" role="button" aria-pressed="${hi}">`
     +FR(hi?'f-band':'f-row')+`<span class="ic">${ic}</span><span class="nm">${priceHtml(s,r)}${wk}${esc(s.name)}</span>`
     +(S.det?`<span class="kd">${kind}</span>`:'')+note+`</div>`+line;
@@ -1054,14 +1060,34 @@ function secHtml(x){const spine=x.vibe?`<span class="vb v${x.vibe}">${FR('f-vban
 function barHtml(){const k=KIT[S.actor];
   return `<div class="ttl" data-t="${esc(k.name)}">${esc(k.name)}</div><div class="pnl">${FR('f-wood')}<div class="scr">${sections().map(secHtml).join(`<i class="rl">${FR('f-rail')}</i>`)}</div></div>`
     +(S.keys&&!S.g.up?'<div class="keys">Up and down: move. Left and right: aim. Enter: use.</div>':'');}
+// The ribbon of the highlighted move (wide screens). One strip, as tall as its row plus 4 px above and below, laid over the list:
+// [picture][name][price, Weak!] | a dashed brass seam on the frame's right border | [flavor pill][the move's line], ending in a swallowtail.
+// It unrolls left to right (220 ms) when another move is highlighted. It never jumps above the row and nothing folds open inside the list.
+function placeRibbon(bar,scr,g,r,moved){
+  const old=bar.querySelector('.ability-ribbon');if(old)old.remove();const hi=scr.querySelector('.row.hi'),pn=bar.querySelector('.pnl');
+  if(g.mode!=='wide'||!hi||!S.rib||S.phase!=='turn')return;
+  const z=g.z||1,B=bar.getBoundingClientRect(),H=hi.getBoundingClientRect(),P=pn.getBoundingClientRect(),SC=scr.getBoundingClientRect();
+  if(H.bottom<SC.top+8||H.top>SC.bottom-8)return;   // scrolled out of the list's window
+  const left=(H.left-B.left)/z-4,top=(H.top-B.top)/z-4,rowW=H.width/z,rowH=H.height/z,seam=(P.right-B.left)/z-left-4,avail=g.W-8-(r.x+(P.right-B.left)/z)-2;
+  const rb=document.createElement('div');rb.className='ability-ribbon';
+  const c=hi.cloneNode(true);c.classList.add('ribrow');c.removeAttribute('data-sk');c.removeAttribute('aria-pressed');c.removeAttribute('role');const fr=c.querySelector('.fr');if(fr)fr.remove();
+  rb.innerHTML=`<div class="rbg"></div><i class="seam" style="left:${seam}px"></i><div class="rx" style="left:${seam+9}px;width:${Math.max(120,avail-9-20)}px"><span class="ri">${S.rib.plq}<span class="tx">${S.rib.txt}</span></span></div><i class="curl"></i>`;
+  c.style.width=rowW+'px';rb.insertBefore(c,rb.children[1]);
+  Object.assign(rb.style,{left:left+'px',top:top+'px',height:(rowH+8)+'px'});bar.appendChild(rb);
+  // as wide as its words need, never past the screen; taller only when the words need more than the row's height (Details on)
+  const rx=rb.querySelector('.rx'),ri=rx.querySelector('.ri');rx.style.width='max-content';const need=Math.min(rx.offsetWidth+2,Math.max(120,avail-9-20));rx.style.width=need+'px';
+  const extra=Math.max(0,ri.offsetHeight-(rowH+8)+6);if(extra){rb.style.top=(top-extra/2)+'px';rb.style.height=(rowH+8+extra)+'px';c.style.top=(4+extra/2)+'px';}
+  rb.style.width=(seam+9+need+22)+'px';
+  const key=S.actor+':'+S.hi+':'+S.state;if(moved||S.ribKey===key)rb.classList.add('still');S.ribKey=key;
+}
 function showBar(slide){
   const bar=$('bar'),g=S.g;const wasShown=bar.classList.contains('show');
   const r=g.up?{x:g.sheet.x+6,w:g.sheet.w-12,top:g.sheet.y,bottom:g.sheet.y+g.sheet.h}:g.bar;let scr;
-  // wide screens: the move's line sits on a paper note beside the list, tied to the gold band (the comp), when the whole list fits without scrolling
-  for(const side of g.mode==='wide'?[true,false]:[false]){S.side=side;
-    bar.innerHTML=barHtml();bar.className=(side?'side':'')+(r.w<300?' nw':'');/* nw: the narrow list (several monsters) keeps the small gap before the price */bar.style.display='flex';bar.style.visibility='hidden';scr=bar.querySelector('.scr');
+  // wide screens: the highlighted move is ONE gold ribbon that runs from its name out past the frame with the flavor and the move's line (Tom 11-30 17:52)
+  S.rib=null;for(const side of g.mode==='wide'?['rib']:[false]){S.side=side;
+    bar.innerHTML=barHtml();bar.className=(side?'rib':'')+(r.w<300?' nw':'');/* nw: the narrow list (several monsters) keeps the small gap before the price */bar.style.display='flex';bar.style.visibility='hidden';scr=bar.querySelector('.scr');
     Object.assign(bar.style,{left:r.x+'px',width:r.w+'px',top:r.top+'px',maxHeight:(r.bottom-r.top)+'px',height:g.up?(r.bottom-r.top)+'px':'auto'});
-    if(!side||scr.scrollHeight<=scr.clientHeight+1)break;}
+    break;}
   // rows sit inside sections, so the highlighted row is measured against the scroll box
   const hiEl=scr.querySelector('.row.hi'),ds=scr.querySelector('.dsc.open');
   if(hiEl){const sr=scr.getBoundingClientRect(),y0=sr.top-scr.scrollTop,top=hiEl.getBoundingClientRect().top-y0-6,bot=(ds&&!S.side?ds:hiEl).getBoundingClientRect().bottom-y0+8;if(bot>scr.scrollTop+scr.clientHeight)scr.scrollTop=bot-scr.clientHeight;if(top<scr.scrollTop)scr.scrollTop=top;}
@@ -1070,19 +1096,12 @@ function showBar(slide){
   const pn=bar.querySelector('.pnl');
   if(g.act&&pn){const bk=document.createElement('i');bk.className='beak';const y=g.act.y-r.top-pn.offsetTop;bk.style.top=Math.max(16,Math.min(pn.offsetHeight-30,y))+'px';pn.appendChild(bk);
     const hr=bar.querySelector('.row.hi'),br=bk.getBoundingClientRect(),rr=hr&&hr.getBoundingClientRect();if(rr&&br.bottom>rr.top&&br.top<rr.bottom)bk.classList.add('hid');}   /* the gold band of the highlighted row takes the pointer's place when they meet */
-  bar.classList.remove('lift');const nt=bar.querySelector('.row.hi>.dsc.side');
-  if(nt&&g.mode==='wide'){const z=g.z||1,nr=nt.getBoundingClientRect(),row=nt.parentElement,rr=row.getBoundingClientRect();let top=1e9;
-    for(const id of S.party){const e=document.getElementById('fig-'+id);if(!e)continue;const q=e.getBoundingClientRect();if(q.right>nr.left+6&&q.left<nr.right-6)top=Math.min(top,q.top);}
-    const lim=$('app').getBoundingClientRect().top+(g.tools.y+34)*z,sh=Math.min((nr.bottom-(top-8*z))/z,(nr.top-lim)/z);
-    if(sh>14){   /* the 11-29 comp's own row lets the note's foot touch the hair by a few px; that stays */
-      nt.style.translate=`0 calc(-50% - 4px - ${sh}px)`;bar.classList.add('lift');
-      const nb=(nr.bottom-rr.top)/z-sh,h=row.offsetHeight-nb+8;   /* from just inside the note's foot down to the foot of the row's band */
-      if(h>10){const c=document.createElement('i');c.className='brg';c.style.top=(nb-8)+'px';c.style.height=h+'px';row.appendChild(c);}}}
+  placeRibbon(bar,scr,g,r);const so=scr.onscroll;scr.onscroll=()=>{so&&so();placeRibbon(bar,scr,g,r,true);};
   /* a turn change slides the list from where it stood to the new member (180 ms) */
   const ox=parseFloat(bar.dataset.x),nx=r.x;bar.dataset.x=nx;
   bar.style.visibility='';bar.style.display='';
   if(slide==='slide'&&ox&&Math.abs(ox-nx)>1){bar.style.transition='none';bar.style.left=ox+'px';void bar.offsetWidth;bar.style.transition='left .18s ease-out';bar.style.left=nx+'px';}else bar.style.transition='none';
-  bar.classList.add('show');if(S.side)bar.classList.add('side');if(slide==='none'||(slide===null&&wasShown))bar.style.animation='none';else bar.style.animation='';   /* a state switch shows the list at once: no fade-in frame without it */
+  bar.classList.add('show');if(S.side)bar.classList.add('rib');if(slide==='none'||(slide===null&&wasShown))bar.style.animation='none';else bar.style.animation='';   /* a state switch shows the list at once: no fade-in frame without it */
 }
 
 // ---------------------------------------------------------------- playing a turn

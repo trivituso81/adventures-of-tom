@@ -362,7 +362,7 @@ How to read: positions are left, top, right, bottom in screen px at 951 wide. Th
 | # | Thing | Comp (951 x 713) | Comp on the Duo (951 x 648) | Mock before (b3storyx) | Mock now (b3storyf) | Off before → now | Kind | Held | Left to, and notes |
 |---|---|---|---|---|---|---|---|---|---|
 | F1 | Combo medallion (65%) | 220,611,277,667 | 220,546,277,602 | none | 220,546,277,602 | new → 0 | new piece; drawn in the page | all | done. The percentage moves off the plaque into a gold disc. |
-| F2 | Plaque on the note (flavor word) | 730,273,807,291 | 730,208,807,226 | none | 719,210,818,230 | new → 4 | new piece to cut (nplaque.webp); change of text | t,b,cx | done. RACKET with the flavor picture. Wider than the comp: the picture and the word at 13 px. |
+| F2 | Plaque on the note (flavor word) | 730,273,807,291 | 730,208,807,226 | none | 719,210,818,230 | new → 4 | new piece to cut (nplaque.webp); change of text | t,b,cx | retired 11-30 (b3storyu): the note and the band's tail became one ribbon |
 | F3 | Pet Peeve chip on the monster | none | none | 239,333,358,355 | none | gone → gone | removed | - | done. Tom 11-29 23:42 took it out. The fact stays once: Weak! 1.5x on the row. |
 | F4 | Vibe 2 banner (2, picture, Craft Artist) | 370,390,420,515 | 370,325,420,450 | none | 367,321,420,467 | new → 17 | new piece to cut (vban2.webp, vban2-art.webp) | all | c-b3story-fine1. Replaces the line "Secondary: Craft Artist" in the list. |
 | F5 | Rail between Basic and Vibe 1 | 374,233,656,249 | 374,168,656,184 | none | 370,169,657,179 | new → 5 | new piece to cut (rail.webp) | all | done |
@@ -374,9 +374,9 @@ How to read: positions are left, top, right, bottom in screen px at 951 wide. Th
 | F11 | Combo ribbon (COMBO) | 107,620,302,655 | 107,555,302,590 | 592,483,708,515 | 107,555,302,590 | 485 → 0 | new piece to cut (cribbon.webp) | all | done. The cream ribbon with curled tails replaces the dark plaque; COMBO in the serif. |
 | F12 | Family Ruckus mark | 306,685,422,707 | 306,620,422,642 | 666,541,838,564 | 306,620,425,641 | 416 → 3 | position; change of text | all | done. Same. |
 | F13 | Double Team mark | 151,685,260,707 | 151,620,260,642 | 508,541,661,564 | 151,620,258,641 | 401 → 2 | position; change of text | all | done. Cream pill, the name only ("50% ·" dropped: the pin on the gauge shows where). |
-| F14 | Note with the move's line | 673,276,864,336 | 673,211,864,271 | 412,366,664,412 | 673,212,864,272 | 261 → 1 | new piece to cut (note.webp); position | all | done. Beside the list on paper with rolled ends, tied to the gold band, over the family. Falls back under the row when the list has to scroll. |
+| F14 | Note with the move's line | 673,276,864,336 | 673,211,864,271 | 412,366,664,412 | 673,212,864,272 | 261 → 1 | new piece to cut (note.webp); position | all | retired 11-30 (b3storyu): the note and the band's tail became one ribbon |
 | F15 | BASIC badge on the spine | 369,197,420,232 | 369,132,420,167 | 475,164,603,192 | 368,127,422,167 | 183 → 5 | new piece to cut (badge.webp) | all | done. Replaces the BASIC ATTACK plaque and the tilted card. |
-| F16 | Gold band of the highlighted move, with its tail | 419,290,880,330 | 419,225,880,265 | 378,310,698,371 | 419,226,880,264 | 182 → 1 | new piece to cut (band.webp) | all | done. One row tall, from the spine to past the note; the folded tail shows right of the note. |
+| F16 | Gold band of the highlighted move, with its tail | 419,290,880,330 | 419,225,880,265 | 378,310,698,371 | 419,226,880,264 | 182 → 1 | new piece to cut (band.webp) | all | retired 11-30 (b3storyu): the note and the band's tail became one ribbon |
 | F17 | Damage forecast on the monster | 262,178,336,258 | 262,113,336,193 | 170,266,270,366 | 258,110,338,194 | 173 → 4 | new piece; drawn in the page; change of text | all | done. The ring becomes a comic burst, 21 DAMAGE, at the top right of the head. |
 | F18 | List frame (wood, spine, rails) | 373,182,653,527 | 373,117,653,462 | 396,260,680,481 | 373,117,653,471 | 143 → 9 | new piece to cut (wood.webp, rail.webp); position and size | all | done. One frame for all seven moves; no tab, no scroll at 951 x 648. |
 | F19 | Vibe 1 banner (1, picture, Squishy Collector) | 370,247,420,368 | 370,182,420,303 | 407,240,558,264 | 367,179,420,311 | 138 → 8 | new piece to cut (vban1.webp, vban1-art.webp) | all | done. Replaces the Vibe tab. The picture is cut too (Grace only; others get a star). |
@@ -663,4 +663,24 @@ A small "Test" pill in the bottom right corner on wide screens (not in the clean
 - The note beside the list is lifted clear of the family (`lift`, the gold strip `.brg`); a lift of 14 px or less is left alone so the 11-29 comp's row stays as painted.
 - The Round divider is back in the turn bar on wide screens, in warm parchment (F24 is measured again).
 - The aim ring's class is `rdash`. The class `dash` belongs to the turn bar's arrow.
+
+## I. Pass 2 (b3storyu)
+
+### I1. Part a (b3storyua, 11-30): the ribbon
+
+Tom, 11-30 17:52: "Replace the 3-mode Ability Note / Vertical Gold Strip with ONE Continuous Left-to-Right Unrolling Ribbon". This replaces the note of the 11-29 comp (rows F2, F14, F16), the lifted note of H6 and the folded line on wide screens.
+
+| Thing | Rule |
+|---|---|
+| What | One strip per highlighted move, `.ability-ribbon`, drawn over the list by `placeRibbon`: a copy of the row (picture, name, price, Weak!), a dashed brass seam on the frame's right border, the flavor pill (never the word Skill), the move's line, a swallowtail end. |
+| Size | Its row's height plus 4 px above and below. As wide as its words need, never past the screen's right edge less 8 px. With Details on it grows taller rather than cut words. |
+| Motion | Unrolls left to right in 220 ms (cubic-bezier .22, 1, .36, 1) with a 10 px curl on the leading edge, only when another move is highlighted. |
+| Known cost | On middle and lower rows it crosses the family at their height. |
+| Other sizes | Short and upright screens keep the folded line under the row. |
+
+Also in part a: the big page's side column scrolls. Not changed, with the reason in docs/CHANGES.md: The Big One's pips (6 on the screen) and Rose's Vibe name (Candy Crusher is the current one).
+
+### I2. Still to do in pass 2
+
+Ranks 1 to 3, a 3-member party, KO and Pick-Me-Up, Casual Mode, the chapter 20 Tag-In, each with a button on the Test bar and the big page, and a check.
 
