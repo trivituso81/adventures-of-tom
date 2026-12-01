@@ -13511,7 +13511,8 @@
     "why": "A session ended without shipping",
     "url": "https://claude.ai/code/cse_01RXeukGHtHtWCd4FYwirr6t",
     "prev": "https://claude.ai/code/cse_01RXeukFzz3wE2bQHMTWneXE"
-   }
+   },
+   "quiet": true
   },
   {
    "id": "c-wanstop-stage-rose-dtmcutin-r1",
@@ -13528,7 +13529,7 @@
    "created": "2026-12-01",
    "changed": "2026-12-01",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukExPjyUMdDn3Z5UB4B",
+    "url": "https://claude.ai/code/cse_01RXeukFHukQQym2Xrg4Gjsh",
     "opening": "added by the wan-gen job"
    },
    "history": [
@@ -13552,6 +13553,10 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Rescue started (Quiet: the conversation may have stopped). One automatic session decides: finish it, back to Tom, start next, or retire."
     }
    ],
    "prompt": {
@@ -13563,7 +13568,14 @@
     "effort": "medium (one video; the checks say what failed)",
     "text": "Read CLAUDE.md (section wanauto1) and claude/handoff-rules.md, then card c-wanstop-stage-rose-dtmcutin-r1 in data/board.json, claude/video-battle-plan.md sections 4.4, 4.12 and 4.14 and the job stage-rose-dtmcutin (rev 1) in tools/art-library/wangen-jobs.json. The wan-gen Action stopped this video after its own checks, a re-roll included: failed twice: bg, margin. Evidence: bg: the edge of the picture is 86.8 percent the flat magenta asked for (needs 97); margin: the object keeps 0.0 percent of room to the nearest edge (needs 2.0). This animation has used 2 of its 4 tries ($0.30 of $3.20). Its files are on branch wangen: stage-rose-dtmcutin-r1-result.json (every check with numbers and the look-check answers) and the videos stage-rose-dtmcutin-r1.png, stage-rose-dtmcutin-a2-r1.png. First look at the pictures yourself (ffmpeg contact sheet of each video) and say in one line what really happens. Then change ONE thing in the job by that cause (the prompt sentence that causes it, the pad, or the start picture), keeping everything else (CLAUDE.md, Fix a miss with the smallest change), raise rev by one and say in `why` what was kept and what changed. But first: if a video does the move's main action and reads as the move (Tom 2026-11-21: it does not have to be perfect in every single way, it has to complete the overall purpose and theme), accept it instead of trying again: bake and wire it with tools/art-library/wanbake.py (bake() and wire() with the job's own settings), add its job to the open Tom watch card (field wanwatch) or make one, write the CHANGES heading and push, and start no new try. Only the measured faults that break the game picture (cut off at the edge, background not flat, feet sliding, a different person) always need a new try. Never make a painted pose and never run wangen.py yourself. Start the next try in the same push: set `wgen` on card t-movefile1-make to {\"want\": true, \"at\": now, \"n\": 1, \"est\": 0.15, \"auto\": true}, keep the job in its `wan.jobs`, write the CHANGES heading `## wanstop-stage-rose-dtmcutin-r1` and run bump_tags, and make the LAST commit of the push have exactly the subject `board: wan generate t-movefile1-make` (that starts the wan-gen Action). Your first push is the commit board: start c-wanstop-stage-rose-dtmcutin-r1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "started_at": "2026-12-01T07:59:00+00:00"
+   "started_at": "2026-12-01T10:14:29+00:00",
+   "rescue": {
+    "at": "2026-12-01T10:14:29+00:00",
+    "n": 1,
+    "why": "Quiet: the conversation may have stopped",
+    "url": "https://claude.ai/code/cse_01RXeukFHukQQym2Xrg4Gjsh",
+    "prev": "https://claude.ai/code/session_01RXeukExPjyUMdDn3Z5UB4B"
+   }
   },
   {
    "id": "b-wanbulk-tmovefile1make-46599821733",
@@ -13748,7 +13760,7 @@
    "id": "c-b3story-v",
    "tag": "b3storyv",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle System",
    "title": "Battle screen mock: selected move and details, new comp",
    "next": "Waits for Tom's go in the conversation that built the mock. Then builds his 12-01 comp into the mock: the list directly left of the acting member, the selected row with a drop-down detail scroll and a Use button, costs with numbers.",
@@ -13776,6 +13788,10 @@
     {
      "d": "2026-12-01",
      "t": "Tom, 12-01 01:35: \"I have a change to the way to show details, and the selected ability state... the position of the ability frame, which is critical to this and how it always appears to the left of the character whose turn it is, and that there's an arrow pointer\". Analysed, not built yet; the comp is saved as claude/battleux-mock2/comp/comp-1201-select.jpg."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   },
@@ -13874,38 +13890,10 @@
    ]
   },
   {
-   "url": "https://claude.ai/code/session_01RXeukG2rfCMBrSmRwfZASp",
-   "title": "Battle screen in the game 3: cards, Combo bar, plates",
-   "first": "2026-12-01T01:47:09-08:00",
-   "last": "2026-12-01T01:47:09-08:00",
-   "tags": [],
-   "cards": [
-    "c-b3port3"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGgDhhHTfXpR58dLnc",
-   "title": "Assembled moves: prove Just One Lick and Don't Tell Mom",
-   "first": "2026-11-30T21:45:48-08:00",
-   "last": "2026-12-01T01:40:45-08:00",
-   "tags": [
-    "movefile1",
-    "ownclips1",
-    "ownclips2",
-    "ownclips3"
-   ],
-   "cards": [
-    "c-movefile1",
-    "c-ownclips1",
-    "c-ownclips2",
-    "c-ownclips3"
-   ]
-  },
-  {
    "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
    "title": "Battle screen: fine tune the mock to your new comp (11-29)",
    "first": "2026-11-29T23:30:51-08:00",
-   "last": "2026-12-01T01:38:03-08:00",
+   "last": "2026-12-01T02:13:39-08:00",
    "tags": [
     "b3storyf",
     "b3storyh",
@@ -13935,6 +13923,34 @@
     "c-b3story-u2",
     "c-b3story-v",
     "c-b3port4"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukG2rfCMBrSmRwfZASp",
+   "title": "Battle screen in the game 3: cards, Combo bar, plates",
+   "first": "2026-12-01T01:47:09-08:00",
+   "last": "2026-12-01T01:47:09-08:00",
+   "tags": [],
+   "cards": [
+    "c-b3port3"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGgDhhHTfXpR58dLnc",
+   "title": "Assembled moves: prove Just One Lick and Don't Tell Mom",
+   "first": "2026-11-30T21:45:48-08:00",
+   "last": "2026-12-01T01:40:45-08:00",
+   "tags": [
+    "movefile1",
+    "ownclips1",
+    "ownclips2",
+    "ownclips3"
+   ],
+   "cards": [
+    "c-movefile1",
+    "c-ownclips1",
+    "c-ownclips2",
+    "c-ownclips3"
    ]
   },
   {
@@ -21812,8 +21828,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "b55acbd53331c1b557ce814cc1aaa1d1e0056d3b",
- "synced_at": "2026-12-01T09:48:12+00:00",
+ "synced": "37c1290f48284ee22dbd2400eb7e9e2224a0d334",
+ "synced_at": "2026-12-01T10:14:31+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
