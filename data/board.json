@@ -11064,7 +11064,7 @@
    "created": "2026-11-30",
    "changed": "2026-12-01",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
     "opening": "not started"
    },
    "prompt": {
@@ -13836,6 +13836,42 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
+   "title": "Battle screen: fine tune the mock to your new comp (11-29)",
+   "first": "2026-11-29T23:30:51-08:00",
+   "last": "2026-12-01T01:38:03-08:00",
+   "tags": [
+    "b3storyf",
+    "b3storyh",
+    "b3storyq",
+    "b3storyr",
+    "b3storys",
+    "b3portplan",
+    "b3storyt",
+    "b3storyt2",
+    "b3storyua",
+    "b3storyu",
+    "b3storyu2"
+   ],
+   "cards": [
+    "c-b3story-fine",
+    "c-b3story",
+    "c-b3story-hit",
+    "c-b3story-qa2",
+    "c-b3story-qa3",
+    "c-b3story-qa4",
+    "c-b3portplan",
+    "c-b3story1",
+    "c-b3story-t",
+    "c-b3story-t2",
+    "c-b3story-u",
+    "c-b3port1",
+    "c-b3story-u2",
+    "c-b3story-v",
+    "c-b3port4"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukCuLdJ2TL6E3otEoSr",
    "title": "Battle screen in the game 2: the list of moves",
    "first": "2026-11-30T22:53:04-08:00",
@@ -13929,40 +13965,6 @@
     "c-animreset",
     "b-board-animreset",
     "c-candylick"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
-   "title": "Battle screen: fine tune the mock to your new comp (11-29)",
-   "first": "2026-11-29T23:30:51-08:00",
-   "last": "2026-11-30T20:45:40-08:00",
-   "tags": [
-    "b3storyf",
-    "b3storyh",
-    "b3storyq",
-    "b3storyr",
-    "b3storys",
-    "b3portplan",
-    "b3storyt",
-    "b3storyt2",
-    "b3storyua",
-    "b3storyu",
-    "b3storyu2"
-   ],
-   "cards": [
-    "c-b3story-fine",
-    "c-b3story",
-    "c-b3story-hit",
-    "c-b3story-qa2",
-    "c-b3story-qa3",
-    "c-b3story-qa4",
-    "c-b3portplan",
-    "c-b3story1",
-    "c-b3story-t",
-    "c-b3story-t2",
-    "c-b3story-u",
-    "c-b3port1",
-    "c-b3story-u2"
    ]
   },
   {
@@ -21760,8 +21762,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "35fa2dcc321f26bc850ac48cca135e756dea5bb8",
- "synced_at": "2026-12-01T09:36:19+00:00",
+ "synced": "ebd7716c156e908ad0d651283b0e012ad492e6ea",
+ "synced_at": "2026-12-01T09:39:29+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
