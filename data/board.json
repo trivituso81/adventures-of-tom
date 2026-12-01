@@ -64,7 +64,7 @@
    "theme": "Battle Animations",
    "lane": "claude",
    "col": "done",
-   "next": "Shipped as editclipbg1: an edit of a take already accepted now allows the background drift Wan videos have. Tom taps Try again on the failed Dodge edit in the Battle Guide.",
+   "next": "Shipped as editclipbg1 at 5:02 PM: an edit of a take already accepted now allows the background drift Wan videos have. Edits that failed before 5:02 PM (Grace Dodge, Grace Victory) have no Try again button; Tom saves the edit again. Follow-up c-editretry fixes the button.",
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30",
@@ -90,6 +90,10 @@
     {
      "d": "2026-11-30",
      "t": "Shipped as editclipbg1: saving an edit of an accepted take no longer fails on Wan's background drift"
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Tom (17:52): \"i dont understand what happened here\" about the failed Grace Victory edit e-body-grace-victory-t2 (asked 16:44, before the fix). Same drift cause; the stored take passes at the new limit 100 (measured). The note above said Tom taps Try again, but a failed edit shows only Upload my own video. New card c-editretry."
     }
    ],
    "done": "2026-11-30"
@@ -13053,6 +13057,39 @@
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30"
+  },
+  {
+   "id": "c-editretry",
+   "tag": "editretry1",
+   "title": "Fix: a failed clip edit shows upload words and no Try again",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "up",
+   "night": false,
+   "next": "A failed Edit clip row says \"Make the video on a plain magenta background... tap Upload my own video\" and offers only Upload my own video, which is wrong for an edit Tom made in the editor. Give failed edits their own words and a free Try again that re-runs the same recipe.",
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Failed Edit clip rows get edit-specific words and a free Try again button that re-queues the same edit recipe, instead of the upload-a-video message.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a small Battle Guide fix across the page and the worker, design not written)",
+    "effort": "medium (small piece, cause known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and docs/CHANGES.md entry editclipbg1. Problem (Tom, 2026-11-30 17:52, \"i dont understand what happened here\"): the Battle Guide row e-body-grace-victory-t2, an Edit clip of take 1, failed measure_video in tools/guidegen/worker.py run_edit_video and showed the upload words VID_BG (\"Make the video on a plain magenta background... tap Upload my own video\"). battle-guide.html qLine keeps only an Upload my own video button for every failed own-route video, and qVupRetry re-adds a row without the `edit` recipe, so an edit cannot be retried. Fix: (1) in run_edit_video, failures of measure_video use edit words (why says the edited clip failed the check, do ends with Tap Try again); (2) in qLine, a failed row with it.edit shows Try again (free) and no Upload my own video; (3) the retry action for a row with it.edit adds a new row with the same edit recipe and the next take number (same shape the editor's save writes). Add tests next to tools/guidevup_test.py and tools/edit_clip_test.py, run the tests in claude/next.md, push. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGToavMpY1ysuHP1Wz",
+    "opening": "\"i dont understand what happened here. i approve full repo access\""
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Made from Tom's question about the failed Grace Victory edit (17:52)."
+    }
+   ]
   }
  ],
  "sessions": [
