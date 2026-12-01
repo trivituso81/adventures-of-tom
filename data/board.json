@@ -10663,7 +10663,7 @@
   {
    "id": "c-vfxpaint3",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "tag": "vfxpaint3",
    "title": "Painted effects: fixes and more conversions",
@@ -10689,12 +10689,17 @@
     {
      "d": "2026-11-30",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as vfxpaint3: every battle effect you approved is now drawn from its painted picture"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
     "opening": "\"i approved the remaining battle effects in the art library, so implement them\""
-   }
+   },
+   "done": "2026-11-30"
   },
   {
    "id": "b-movespec-46330878880",
@@ -12562,6 +12567,26 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
+   "title": "Painted move effects: plan and 3 proof entries",
+   "first": "2026-11-28T22:22:53-08:00",
+   "last": "2026-11-30T16:42:38-08:00",
+   "tags": [
+    "vfxpaint1",
+    "board-vfxgen",
+    "board-vfxgen2",
+    "vfxpaint2",
+    "vfxpaint3"
+   ],
+   "cards": [
+    "c-vfxpaint1",
+    "t-vfxpaint-gen",
+    "t-vfxpaint-gen2",
+    "c-vfxpaint2",
+    "c-vfxpaint3"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
    "title": "Battle screen: fine tune the mock to your new comp (11-29)",
    "first": "2026-11-29T23:30:51-08:00",
@@ -12631,25 +12656,6 @@
    ],
    "cards": [
     "c-deskedit"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
-   "title": "Painted move effects: plan and 3 proof entries",
-   "first": "2026-11-28T22:22:53-08:00",
-   "last": "2026-11-30T16:08:20-08:00",
-   "tags": [
-    "vfxpaint1",
-    "board-vfxgen",
-    "board-vfxgen2",
-    "vfxpaint2"
-   ],
-   "cards": [
-    "c-vfxpaint1",
-    "t-vfxpaint-gen",
-    "t-vfxpaint-gen2",
-    "c-vfxpaint2",
-    "c-vfxpaint3"
    ]
   },
   {
@@ -20270,8 +20276,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "a0a351bfdfebb5e5f39c3064a9dbd4721ac6a4fd",
- "synced_at": "2026-12-01T00:42:00+00:00",
+ "synced": "ed4b75b7050da8244a071217b7c3fb4e86c88bda",
+ "synced_at": "2026-12-01T00:42:54+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
