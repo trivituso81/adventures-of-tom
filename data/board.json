@@ -13445,6 +13445,20 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGuC4Z1JyNh6PjdoNL",
+   "title": "Fix: Grace glides instead of running to the monster",
+   "first": "2026-11-30T19:13:19-08:00",
+   "last": "2026-11-30T19:35:32-08:00",
+   "tags": [
+    "squeezefix1",
+    "runalways1"
+   ],
+   "cards": [
+    "c-squeezefix1",
+    "c-runalways1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDuScDTneLUzDpezAY",
    "title": "Battle Lab: Solo on the new battle, old fights removed",
    "first": "2026-11-30T17:32:49-08:00",
@@ -13501,18 +13515,6 @@
     "c-b3story-t",
     "c-b3story-t2",
     "c-b3story-u"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGuC4Z1JyNh6PjdoNL",
-   "title": "Fix: Grace glides instead of running to the monster",
-   "first": "2026-11-30T19:13:19-08:00",
-   "last": "2026-11-30T19:13:47-08:00",
-   "tags": [
-    "squeezefix1"
-   ],
-   "cards": [
-    "c-squeezefix1"
    ]
   },
   {
@@ -21262,8 +21264,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "64c936ade2680030e0cbc2b76211967f4c4181c1",
- "synced_at": "2026-12-01T03:26:51+00:00",
+ "synced": "8392005cdcd123f5b5b388703386090b88a33dc2",
+ "synced_at": "2026-12-01T03:36:21+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
