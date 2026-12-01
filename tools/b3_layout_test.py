@@ -4,15 +4,15 @@
 #   - the highlighted move is not fully on screen (inside the deck's box and inside the battle screen), for the move the turn starts
 #     on, the last move and the move with the longest name;
 #   - a move's name is cut (the text does not fit its box, or it is clipped by an ellipsis or a box that is too short);
-#   - the tray's text overflows its box (the tray scrolls or is clipped), or the tray, the bar, the party strip or the deck stick out
+#   - the caption's text overflows its box (it scrolls or is clipped), or the caption, the bar, the party strip or the deck stick out
 #     of the battle screen;
 #   - the scene (canvas) is smaller than 3.4 allows, or the page itself scrolls.
 # b3look (claude/b3look-plan.md) adds, at every size and turn:
-#   - DETAILS off: no part marked as a detail (class dx) shows in the strip, the party or the tray, and the scene draws no monster status
+#   - DETAILS off: no part marked as a detail (class dx) shows in the strip or the party, and the scene draws no monster status
 #     (plan table c);
-#   - no fact from the plan's remove and merge rows shows twice: the highlighted move's name, price, flavor or kind in the tray, a Pet Peeve,
-#     pushes, the next turn, Composure, HP, a wind-up or a Mark as a tray chip, Pep on the card of whoever is up, MARKED, NEXT TARGET or the
-#     turn arrow over a family member on the scene; and at the end, "The family wins" in the tray (the scene says YOU WIN!) or moves left in the deck.
+#   - no fact from the plan's remove and merge rows shows twice: the highlighted move's name, price, flavor or kind, a Pet Peeve,
+#     pushes, the next turn, Composure, HP, a wind-up or a Mark, Pep on the card of whoever is up, MARKED, NEXT TARGET or the
+#     turn arrow over a family member on the scene; and at the end, moves left in the deck (the end panel has Continue).
 # Usage (repo root):  python3 tools/b3_layout_test.py          all sizes
 #                     python3 tools/b3_layout_test.py 393x852  one size
 # Env: OUT = folder for the screenshots (default tools/shots), SEED (default 7). Prints FAILS: [] when all pass.
@@ -37,7 +37,7 @@ fails=[]; shots=[]
 CHECK="""()=>{
   const out={bad:[],n:0}; const bat=document.getElementById('battle').getBoundingClientRect();
   const inside=(r,b,slack)=>r.left>=b.left-slack&&r.right<=b.right+slack&&r.top>=b.top-slack&&r.bottom<=b.bottom+slack;
-  const rows=document.querySelector('#b3-list .scr')||document.getElementById('b3-list'),tray=document.getElementById('b3-tray');
+  const rows=document.querySelector('#b3-list .scr')||document.getElementById('b3-list'),tray=document.getElementById('b3-cap');
   const vis=e=>{ const c=getComputedStyle(e); return c.display!=='none'&&c.visibility!=='hidden'&&e.getBoundingClientRect().width>0; };
   // the deck's scroll box: the element that actually scrolls the rows
   let sc=rows; for(let e=rows;e&&e!==document.body;e=e.parentElement){ if(e.scrollHeight>e.clientHeight+1&&/auto|scroll/.test(getComputedStyle(e).overflowY)){ sc=e; break; } }
@@ -49,7 +49,7 @@ CHECK="""()=>{
     return t.right>b.right+1||t.bottom>b.bottom+1||n.scrollWidth>n.clientWidth+1||n.scrollHeight>n.clientHeight+1?names[i]:null; });
   const trayText=tray?(tray.scrollHeight>tray.clientHeight+1||tray.scrollWidth>tray.clientWidth+1):false;
   const parts={};
-  for(const id of ['b3-bar','b3-tray','b3-side','b3-cards','b3-combo','b3-plate']){ const e=document.getElementById(id); if(e&&vis(e)){ const r=e.getBoundingClientRect(); parts[id]=inside(r,bat,1.5); } }
+  for(const id of ['b3-bar','b3-cap','b3-side','b3-cards','b3-combo','b3-plate']){ const e=document.getElementById(id); if(e&&vis(e)){ const r=e.getBoundingClientRect(); parts[id]=inside(r,bat,1.5); } }
   const cv=document.getElementById('battle-canvas').getBoundingClientRect();
   return {sel,n:rowEls.length,names,nameCut,trayOver:trayText,trayScroll:tray?[tray.scrollHeight,tray.clientHeight]:null,parts,
     scene:[0,Math.round(layout.rotated?cv.height:cv.width),Math.round(layout.rotated?cv.width:cv.height)],   // a rotated stage reports its boxes turned: swap them back
@@ -59,31 +59,20 @@ CHECK="""()=>{
     longest:names.reduce((a,n,i)=>n.length>(names[a]||'').length?i:a,0)};
 }"""
 LOOK="""(det)=>{
-  const bad=[],app=document.getElementById('b3-app'),tray=document.getElementById('b3-tray'),e=b3Entry();
+  const bad=[],app=document.getElementById('b3-app'),e=b3Entry();
   const shown=el=>{ const c=getComputedStyle(el); if(c.display==='none'||c.visibility==='hidden') return false; const r=el.getBoundingClientRect(); return r.width>0&&r.height>0; };
   if(app.classList.contains('det')!==!!det) bad.push('the screen does not follow the DETAILS setting');
-  if(!det) for(const el of document.querySelectorAll('#b3-side .dx,#b3-tray .dx')) if(shown(el)) bad.push('DETAILS off shows a detail: '+(el.className+' '+el.textContent).slice(0,60));
-  const tt=tray.innerText;
-  if(e&&!tray.classList.contains('log')) {
-    if(tt.includes(e.name)) bad.push('the tray repeats the move name '+e.name);
-    if(tray.querySelector('.act .bx-chip')) bad.push('the tray repeats the move flavor or kind as a chip');
-    if(tray.querySelector('.bx-hp')) bad.push('the tray repeats an HP bar');
-  }
-  for(const c of tray.querySelectorAll('.bx-chip')) { const t=c.textContent.trim();
-    if(/^Pet Peeve( |$)|turn bar|next turn|^\\d+ of \\d+ Composure|^HP |Winding up|^Marked$|^Pocket/i.test(t)) bad.push('a tray chip repeats a fact shown elsewhere: '+t); }
-  if(/next turn: /i.test(tt)) bad.push('the tray repeats the next turn in words');
   // the scene: record what is written on the canvas for a few frames
   const W=window.__bxDrawn||[]; window.__bxDrawn=null;
   for(const w of W) { if(/^(MARKED|NEXT TARGET)$/.test(w)) bad.push('the scene writes '+w+' over a family member (their card says it)');
     if(!det&&B3.F.foes.some(f=>b3ViewIcons(f.key).some(id=>B3_STATUS[id].short===w&&id!=='flustered'))) bad.push('DETAILS off: the scene writes the status '+w); }
   // battleux3, b3port3: the monster whose plate is shown (the info under the only monster, or the pinned or aimed plate) names every one of its Pet Peeves, whatever DETAILS says;
-  // a monster with a foot pill shows one little picture for each (two at most, one in the Back row); the tray never says the target's Pet Peeves again.
+  // a monster with a foot pill shows one little picture for each (two at most, one in the Back row).
   const pl=document.getElementById('b3-plate'),pf=pl&&pl.dataset.foe&&B3.F.foes.find(f=>f.key===pl.dataset.foe);
   if(pf&&pf.hp>0&&pl.offsetWidth>0) { const want=b3Peeves(pf).map(k=>B3_FLAVORS[k].name).sort().join(','),got=[...pl.querySelectorAll('.mf .mw,.fl')].map(e=>e.textContent.trim()).sort().join(',');
     if(want!==got) bad.push('the plate shows Pet Peeves ['+got+'] for '+pf.name+', they are ['+want+']'); }
   for(const p of document.querySelectorAll('#b3-strips .fp')) { const f=B3.F.foes.find(x=>x.key===p.dataset.foe),n=Math.min(b3Peeves(f).length,f.row==='back'?1:2),g=p.querySelectorAll('.pvi').length;
     if(f&&n!==g) bad.push('the pill of '+f.name+' shows '+g+' Pet Peeve pictures, wanted '+n); }
-  if(tray.querySelector('.tgt .lab')&&!tray.querySelector('.tgt.look')) bad.push('the tray says Pet Peeves again');
   // Rose Mode (b3p): the rows carry pictures, with the recommended move starred (set by the test on turn 0 of the first fight)
   if(window.__bxRose) { const rows=[...document.querySelectorAll('#b3-list .pnl .row[data-i]')];
     if(rows.some(r=>!r.querySelector('.ic .em img'))) bad.push('Rose Mode: a move has no picture');
@@ -96,10 +85,9 @@ def look(pg,det,pt):
     pg.evaluate(SPY); pg.wait_for_timeout(120)
     for b in pg.evaluate(LOOK,det): fails.append(f'{pt}: {b}')
 def end_check(pg,name):
-    """Finish the fight with a win: the tray adds only what the win paid and Continue, the deck holds no moves."""
+    """Finish the fight with a win: the end panel says what the win paid and has Continue, the deck holds no moves."""
     pg.evaluate("()=>{ for(const f of B3.F.foes) f.hp=0; const c={beats:[],g:'end',actor:null,ledger:{}}; b3KoCheck(B3.F,c); b3CheckOver(B3.F); b3Finish(); }"); pg.wait_for_timeout(300)
-    v=pg.evaluate("()=>({tray:document.getElementById('b3-tray').innerText,rows:document.querySelectorAll('#b3-list .pnl .row[data-i]').length,go:!!document.querySelector('#b3-tray [data-done]')})")
-    if 'wins' in v['tray']: fails.append(f'{name} end: the tray repeats the win the scene shows: {v["tray"][:60]}')
+    v=pg.evaluate("()=>({rows:document.querySelectorAll('#b3-list .pnl .row[data-i]').length,go:!!document.querySelector('#b3-end [data-done]')})")
     if v['rows']: fails.append(f'{name} end: {v["rows"]} moves are still in the deck')
     if not v['go']: fails.append(f'{name} end: no Continue')
 def wait_cmd(pg,t=40000): pg.wait_for_function("()=>window.__LE.battle.state==='command'&&(B3.actor||B3.ui==='done')",timeout=t)
@@ -127,7 +115,7 @@ def run_size(br,name,w,h,rot,fit,minscene):
                     elif not v['selRect']['inBattle']: fails.append(f'{pt}: the highlighted move is off the battle screen')
                     cut=[c for c in v['nameCut'] if c]
                     if cut: fails.append(f'{pt}: a move name is cut: {cut}')
-                    if v['trayOver']: fails.append(f'{pt}: the tray text overflows its box {v["trayScroll"]}')
+                    if v['trayOver']: fails.append(f'{pt}: the caption text overflows its box {v["trayScroll"]}')
                     for k,ok in v['parts'].items():
                         if not ok: fails.append(f'{pt}: {k} sticks out of the battle screen')
                     if v['pageScroll']: fails.append(f'{pt}: the page scrolls')

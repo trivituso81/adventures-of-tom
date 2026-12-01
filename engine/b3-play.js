@@ -121,12 +121,12 @@ function b3Pop(key,text,color,o) {
 }
 function b3Word(text,color) { B3P.words.push({text,color,t0:B3P.t,dur:1.35}); }
 function b3Sfx(k) { try { if(typeof sfx!=='undefined'&&sfx[k]) sfx[k](); } catch(e) {} }
-// A line for the battle log: the tray shows it while a move or a monster plays (engine/b3-deck.js); while the player picks, it is a note over the tray
+// A line for the battle log: the caption box shows it while a move or a monster plays (engine/b3-book.js b3RenderCap); while the player picks, it is a note in the same box
 // (a reason a move cannot be used, a story tip). #b3-msg is the same line for a screen reader.
 function b3Say(text) {
   const el=$('b3-msg'); if(el) el.textContent=text; B3.log.push(text); if(B3.log.length>60) B3.log.shift();
   B3.say=text; if(B3.ui==='deck'&&battle.state==='command') B3.note=text;
-  if(typeof b3RenderTray==='function'&&B3.F&&B3.view) b3RenderTray();
+  if(typeof b3RenderCap==='function'&&B3.F&&B3.view) b3RenderCap();
 }
 const b3Name=key=>b3Unit(B3.F,key).name;
 
@@ -135,12 +135,13 @@ function b3Show(b) {
   const V=B3.view,vu=b.tgt?V.u[b.tgt]:null,now=B3P.t;
   if((b.t==='react'||b.t==='intercept')&&typeof b3gBeat==='function') b3gBeat(b);   // movestage2: a lasting stage element answers (engine/b3-stage.js)
   if(b.t==='round') { b3Word('ROUND '+b.n,'#fff1cb'); }
-  else if(b.t==='turn') { V.bar=b.bar; B3.turnOf=b.who; b3RenderBar(); }
+  else if(b.t==='turn') { V.bar=b.bar; B3.turnOf=b.who; b3FxClear(); b3RenderBar(); }
   else if(b.t==='hit') {
     vu.hp=b.hp;
     const fl=B3_FLAVORS[b.flavor]||B3_FLAVORS.clobber;
-    b3Pop(b.tgt,String(b.dmg)+(b.crit?'!':''),fl.color,{sc:b.crit?4:3});
-    if(b.peeve) b3Pop(b.tgt,'PET PEEVE','#ffe27a',{sc:2}); else if(b.resist) b3Pop(b.tgt,'RESIST','#aeb6c6',{sc:2});
+    // card c-b3port4 (R1): a hit on a monster shows the mock's burst and starburst chips (#b3-fx), not a canvas number; the family's numbers stay canvas pops. No Pet Peeve line (the row's Weak! says it).
+    if(b.tgt[0]==='f') b3FxHit(b.tgt,b.dmg,b3FxTagsOf(b,vu)); else b3Pop(b.tgt,String(b.dmg)+(b.crit?'!':''),fl.color,{sc:b.crit?4:3});
+    if(b.tgt[0]!=='f') { if(b.peeve) b3Pop(b.tgt,'PET PEEVE','#ffe27a',{sc:2}); else if(b.resist) b3Pop(b.tgt,'RESIST','#aeb6c6',{sc:2}); }
     if(b.tick) b3Pop(b.tgt,B3_STATUS[b.tick].short,B3_STATUS[b.tick].color,{sc:2});
     if(b.soak) { vu.sh=b.sh; b3Pop(b.tgt,'SHIELD TOOK '+b.soak,'#9fd0ff',{sc:2}); }
     if(b.tgt[0]==='f') { const a=B3P.fa[b.tgt],hc=b3cFoeClip(b.tgt,'hit'); a.hurtUntil=now+.7; a.shakeUntil=now+(hc?0:.28); a.flashUntil=now+.09; b3Sfx('hitEnemy'); }
@@ -262,7 +263,7 @@ function b3Show(b) {
     b3Word(b.name,c); B3P.flash={color:c,t0:now,dur:.4}; b3Sfx('combo');
     b3Say(b.name+' '+b3Name(b.src)+' set off '+b3Name(b.tgt)+'’s '+B3_STATUS[b.prime].name+'.');
   }
-  else if(b.t==='push') { V.bar=b.bar; b3RenderBar(b.tgt); b3Pop(b.tgt,'PUSHED BACK','#ffb070',{sc:2}); }
+  else if(b.t==='push') { V.bar=b.bar; b3RenderBar(b.tgt); if(b.tgt[0]==='f') b3FxTag(b.tgt,'','Pushed back'); else b3Pop(b.tgt,'PUSHED BACK','#ffb070',{sc:2}); }
   else if(b.t==='pull') { V.bar=b.bar; b3RenderBar(b.tgt); b3Pop(b.tgt,b.placed?'UP NEXT':'PULLED UP','#9be39a',{sc:2}); b3Sfx('jumpWhistle'); }
   else if(b.t==='counter') { const cu=b3Unit(B3.F,b.tgt); if(cu&&Object.keys(cu.counterInfo||{})[0]===b.id) vu.ctr=b.v; }
   else if(b.t==='pep') { vu.pep=b.pep; if(b.g!=='pre') b3Pop(b.tgt,(b.n>0?'+':'')+b.n+' PEP',b.n>0?'#8dc4e6':'#ff9a8a',{sc:2}); }

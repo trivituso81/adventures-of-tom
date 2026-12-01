@@ -99,13 +99,13 @@ def hand_fight(pg,idx,fid):
         if len(frames)<10 or turn%4==0: frames.append(shot(pg))
         expect_slip=False
         if who=='grace' and not did['skill'] and st['pep']>=3:
-            # A move by touch (battleux1): the first tap highlights it and the tray says what it does, a tap on a family card aims it, the second tap uses it.
+            # A move by touch (battleux1): the first tap highlights it and the list says what it does, a tap on a family card aims it, the second tap uses it.
             i=pg.evaluate("()=>B3.deck.findIndex(e=>e.grp!=='basic'&&!e.ruckus&&e.can.ok&&e.opts.some(o=>o.label==='Rose'))")
             row=f'#b3-list .pnl .row[data-i="{i}"]'
             pg.click(row); pg.wait_for_timeout(250); frames.append(shot(pg))
             nm=pg.evaluate("()=>B3.deck[B3.sel].name"); does=pg.evaluate("()=>{ const S=B3.deck[B3.sel].S; return (b3Details()?S.desc:S.short||S.desc).slice(0,30); }")
             if pg.evaluate("()=>B3.sel")!=i or state(pg)['ui']!='deck': fails.append(f'{fid} hand: the first tap on a move did not just highlight it')
-            elif does not in pg.inner_text('#b3-tray'): fails.append(f'{fid} hand: the tray does not say what {nm} does after the first tap')
+            elif does not in pg.inner_text('#b3-list'): fails.append(f'{fid} hand: the list does not say what {nm} does after the first tap')
             else: did['card']=True
             aim(pg,'Rose'); frames.append(shot(pg))
             if pg.evaluate("()=>b3AimOpt().label")!='Rose' or state(pg)['turns']!=st['turns']: fails.append(f'{fid} hand: tapping Rose did not aim {nm} at her without using it')
@@ -201,7 +201,7 @@ def stage2_fight(pg,idx):
     if names!=['Zone One Blockade','Suite Door Slide']: fails.append(S+f"Tom's SKILLS list: {names}")
     pg.keyboard.press('Enter'); fr+=burst(pg,4); wait_cmd(pg)
     if not pg.evaluate("()=>B3.view.u.p1.st.includes('zone_one')&&B3.F.party[1].pep===2"): fails.append(S+'Zone One Blockade is not on Tom, or did not cost 2 Pep')
-    if 'BLOCKADE' not in pg.evaluate("()=>document.querySelector('#b3-cards .pc[data-i=\"1\"]').textContent"): fails.append(S+"Tom's card does not carry the BLOCKADE chip")
+    if 'blockade' not in pg.evaluate("()=>document.querySelector('#b3-cards .pc[data-i=\"1\"]').textContent").lower(): fails.append(S+"Tom's card does not carry the BLOCKADE chip")
     # Rose: One For You, One For Me on the first monster
     skill(pg,'Chocolate Sharesies'); pg.keyboard.press('Enter'); pg.wait_for_timeout(220); pg.keyboard.press('Enter'); fr+=burst(pg,7); wait_cmd(pg)
     if not pg.evaluate("()=>B3.view.u.p3.st.includes('giddyup')&&B3.view.u.f0.st.includes('toasty')"): fails.append(S+'One For You, One For Me did not buff Deedee or leave Toasty')
@@ -216,10 +216,9 @@ def stage2_fight(pg,idx):
     if 'slips on the wet floor' not in L: fails.append(S+'no monster slipped: '+L[-300:])
     if 'Tom: Zone One Blockade!' not in L: fails.append(S+"Tom's ward did not answer: "+L[-300:])
     if pg.evaluate("()=>B3.view.haz[0]&&B3.view.haz[0].uses")!=1: fails.append(S+'the wet floor should have 1 slip left')
-    # What a unit carries: Tom's card puts him in the tray, I opens the full list as a sheet, the arrows step through everyone, Esc closes it
-    pg.click('#b3-cards .pc[data-i="1"]'); pg.wait_for_timeout(300); info.append(shot(pg)); T=pg.inner_text('#b3-tray')
-    if pg.evaluate("()=>[B3.ui,B3.look]")!=['deck','p1'] or 'zone one blockade' not in T.lower(): fails.append(S+"tapping Tom's card did not show him in the tray: "+T[:200])
-    pg.keyboard.press('KeyI'); pg.wait_for_timeout(250); T=pg.inner_text('#b3-sheet')
+    # What a unit carries: a tap on Tom's card (the Basic cannot aim at him) opens his full list as a sheet (the mock's tapMem), the arrows step through everyone, Esc closes it
+    pg.click('#b3-cards .pc[data-i="1"]'); pg.wait_for_timeout(300); info.append(shot(pg)); T=pg.inner_text('#b3-sheet')
+    if pg.evaluate("()=>[B3.ui,B3.look]")!=['deck',None] or 'zone one blockade' not in T.lower(): fails.append(S+"tapping Tom's card did not open his full list: "+T[:200])
     if pg.evaluate("()=>B3.sheet")!='p1' or 'Zone One Blockade' not in T or 'turn' not in T: fails.append(S+"I did not open Tom's full list: "+T[:200])
     for _ in range(8):
         if pg.evaluate("()=>B3.sheet")=='f0': break
@@ -231,7 +230,7 @@ def stage2_fight(pg,idx):
     if pg.evaluate("()=>B3.sheet")=='f0': fails.append(S+'the down key did not step to the next unit')
     pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
     if pg.evaluate("()=>[B3.ui,B3.sheet]")!=['deck',None]: fails.append(S+'Esc did not close the list')
-    pg.keyboard.press('Escape'); pg.wait_for_timeout(150)   # puts Tom away from the tray
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
     pg.keyboard.press('KeyI'); pg.wait_for_timeout(150)
     if pg.evaluate("()=>[B3.ui,B3.sheet]")!=['deck',pg.evaluate("()=>B3.actor.key")]: fails.append(S+'the I key did not open the list on whoever is up')
     pg.keyboard.press('KeyI'); pg.wait_for_timeout(150)
@@ -239,8 +238,7 @@ def stage2_fight(pg,idx):
     # The 3-icon rule: six statuses on Grace, 3 chips on her card, all six in her list
     pg.evaluate("()=>{ const g=B3.F.party[0]; for(const id of ['drenched','slow','fatigue','windexed','stress_melted','giddyup']) b3AddStatus(B3.F,g,id,{}); b3ViewSync(); b3Render(); }")
     chips=pg.evaluate("()=>document.querySelectorAll('#b3-cards .pc[data-i=\"0\"] .st').length")
-    pg.click('#b3-cards .pc[data-i="0"]'); pg.wait_for_timeout(250); info.append(shot(pg))
-    pg.keyboard.press('KeyI'); pg.wait_for_timeout(250)
+    pg.click('#b3-cards .pc[data-i="0"]'); pg.wait_for_timeout(250); info.append(shot(pg))   # a card the move cannot aim at opens her full list
     rows=pg.evaluate("()=>document.querySelectorAll('#b3-sheet .sh-r').length")
     if chips!=3 or rows!=6: fails.append(S+f'six statuses should show 3 icons and 6 list rows, got {chips} and {rows}')
     pg.evaluate("()=>{ const g=B3.F.party[0]; for(const id of Object.keys(g.st)) b3EndStatus(B3.F,g,id); b3ViewSync(); b3Back(); b3Back(); }"); pg.wait_for_timeout(150)
@@ -292,7 +290,8 @@ def stage2_land(pg,idx):
     fr+=burst(pg,14,330,rot=rot); wait_cmd(pg)
     if 'Tom: Zone One Blockade!' not in log(pg): fails.append(S+"Tom's ward did not answer")
     pg.click('#b3-cards .pc[data-i="1"]'); pg.wait_for_timeout(300); fr.append(R(shot(pg)))
-    if pg.evaluate("()=>B3.look")!='p1': fails.append(S+"tapping Tom's card did not show him in the tray")
+    if pg.evaluate("()=>B3.sheet")!='p1': fails.append(S+"tapping Tom's card did not open his full list")
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
     tap_foe(pg,'f1'); pg.wait_for_timeout(300); fr.append(R(shot(pg)))
     if pg.evaluate("()=>b3AimOpt().key")!='f1': fails.append(S+'tapping a monster did not aim the Basic at it')
     pg.keyboard.press('Escape'); pg.wait_for_timeout(150); pg.click('#b3-exit'); pg.wait_for_timeout(500)
@@ -416,7 +415,7 @@ def stage3_land(pg,idx):
     glare_at_rose(pg,S,[],1); hold(pg,95); fr.append(R(shot(pg))); m=marked(pg)
     if not(m['mark']=='p2' and m['chip']): fails.append(S+f'Rose is not shown Marked: {m}')
     pg.click('#b3-cards .pc[data-i="2"]'); pg.wait_for_timeout(300); fr.append(R(shot(pg)))
-    if pg.evaluate("()=>B3.look")!='p2': fails.append(S+"tapping Rose's card did not show her in the tray")
+    if pg.evaluate("()=>B3.sheet")!='p2': fails.append(S+"tapping Rose's card did not open her full list")
     pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
     pg.evaluate("()=>{ const f=B3.F.foes[0]; f.pips=1; f.pipLock=false; b3ViewSync(); b3Render(); }")
     for turn in range(6):
@@ -527,7 +526,7 @@ def stage4(pg,lab):
         if pg.evaluate("()=>B3.ui")=='done': break
         pg.evaluate("()=>{ const p=b3Auto(B3.F,B3.actor); b3Commit(p.skill,p.target); }"); wait_cmd(pg,60000); pg.wait_for_timeout(120)
     pg.wait_for_timeout(500); ff.append(shot(pg))
-    won=pg.evaluate("()=>({over:B3.F.over,btn:(document.querySelector('#b3-tray small')||{}).textContent||'',msg:document.getElementById('b3-msg').textContent,vp:b3LabBook().tom.vp,g:b3LabBook().grace.vp})")
+    won=pg.evaluate("()=>({over:B3.F.over,btn:(document.querySelector('#b3-end .er span')||{}).textContent||'',msg:document.getElementById('b3-msg').textContent,vp:b3LabBook().tom.vp,g:b3LabBook().grace.vp})")
     need(won['over']=='win' and '+10 Vibe Points' in won['btn'] and '+10 Vibe Points' in won['msg'],f'a Lab win should say the Vibe Points it paid: {won}')
     need(won['vp']=={'tom_flier':65,'tom_gamer':70,'tom_baker':60} and won['g']=={'grace_squishy':70,'grace_craft':65,'grace_stage':60},f"10 VP to each Main Vibe and 5 to each Pocket Vibe: {won['vp']} {won['g']}")
     pg.click('#b3-app [data-done]'); pg.wait_for_timeout(600)
@@ -902,8 +901,8 @@ def stage16(pg,lab,landscape=False):
         nm=info['skin'] or 'Family Ruckus'
         need(info['deck']==nm,f"{label}: the Family Ruckus row should read {nm}: {info}")
         pg.keyboard.press('Digit2'); pg.wait_for_timeout(300)
-        row=pg.evaluate("()=>{ const r=document.querySelector('#b3-list .pnl .row.hi .nm'); return r?r.innerText:''; }"); tray=pg.evaluate("()=>(document.querySelector('#b3-tray')||{}).innerText||''")
-        need(nm in row and nm not in tray,f"{label}: the highlighted row should name {nm} and the tray should not repeat it (b3look): {row} | {tray[:120]}"); caps.append(R(shot(pg)))
+        row=pg.evaluate("()=>{ const r=document.querySelector('#b3-list .pnl .row.hi .nm'); return r?r.innerText:''; }"); tray=pg.evaluate("()=>(document.querySelector('#b3-cap')||{}).innerText||''")
+        need(nm in row and nm not in tray,f"{label}: the highlighted row should name {nm} and the caption should not repeat it (b3look): {row} | {tray[:120]}"); caps.append(R(shot(pg)))
         pg.keyboard.press('Enter')
         seen=False; w=[]
         for _ in range(14):
@@ -926,14 +925,14 @@ def stage16(pg,lab,landscape=False):
     pg.evaluate("()=>localStorage.removeItem('aot-b3-ruckus')")
 
 def tray_full(pg,key):
-    """The tray's one line plus the full list sheet for one unit (battleux1: the tray is one line, the sheet holds the long text), lower-cased."""
+    """The monster's plate plus the full list sheet for one unit (All details holds the long text), lower-cased."""
     pg.evaluate("(k)=>b3OpenSheet(k)",key); pg.wait_for_timeout(250)
-    T=(pg.inner_text('#b3-tray')+' '+pg.inner_text('#b3-sheet')).lower()
+    T=(pg.inner_text('#b3-plate')+' '+pg.inner_text('#b3-sheet')).lower()
     pg.keyboard.press('Escape'); pg.wait_for_timeout(120); return T
 def s7(pg): return pg.evaluate("""()=>{ const q=sel=>[...document.querySelectorAll(sel)];
     return {ui:B3.ui,sel:B3.sel,actor:B3.actor&&B3.actor.id,turns:B3.F.turnLog.length,over:B3.F.over,rec:B3.deck.filter(e=>e.rec).length,recAt:(()=>{ const h=document.querySelector('#b3-list .pnl .row.hi[data-i]'); return h?Number(h.dataset.i):-1; })(),recTag:(()=>{ const r=document.querySelector('#b3-list .pnl .row[data-i="'+B3.deck.findIndex(e=>e.rec)+'"]'); return !!(r&&r.querySelector('.tag.rec,.wk')); })(),
       deckRec:B3.deck.findIndex(e=>e.rec),n:B3.deck.length,look:B3.look,sheet:B3.sheet,aim:B3.aimK,say:document.getElementById('b3-msg').textContent,
-      tray:document.getElementById('b3-tray').innerText,keys:document.getElementById('b3-app').classList.contains('keys'),det:document.getElementById('b3-app').classList.contains('det'),
+      tray:document.getElementById('b3-list').innerText,keys:document.getElementById('b3-app').classList.contains('keys'),det:document.getElementById('b3-app').classList.contains('det'),
       useBtn:q('#b3-list .use').length,logTail:B3.log.slice(-6).join(' | ')}; }""")
 def stage7(pg,lab,landscape=False):
     """The deck's behaviour (battleux1): the first tap shows and the second uses (mouse too), the recommended move in Rose Mode, the keys and the pad,
@@ -959,7 +958,7 @@ def stage7(pg,lab,landscape=False):
     pg.mouse.move(2,2); i=pg.evaluate("()=>{ const r=[...document.querySelectorAll('#b3-list .pnl .row[data-i]')].find(e=>!e.classList.contains('hi')&&!e.classList.contains('combo')); return r?Number(r.dataset.i):0; }")   # a Combo is a row only while it is highlighted (the list shows what the mock shows)
     row=f'#b3-list .pnl .row[data-i="{i}"]'; pg.click(row); pg.wait_for_timeout(300); v=s7(pg)
     need(v['sel']==i and v['turns']==n0 and not v['keys'],f"the first click highlights and uses nothing: sel {v['sel']} turns {v['turns']} keys {v['keys']}")
-    need(pg.evaluate("()=>{ const e=b3Entry(),S=e.S; return e.ruckus?B3_RUCKUS[e.ruckus].short:(b3Details()?S.desc:S.short||S.desc); }")[:30] in v['tray'],'the tray says what the highlighted move does'); caps.append(R(shot(pg)))
+    need(pg.evaluate("()=>{ const e=b3Entry(),S=e.S; return e.ruckus?B3_RUCKUS[e.ruckus].short:(b3Details()?S.desc:S.short||S.desc); }")[:30] in v['tray'],'the list says what the highlighted move does'); caps.append(R(shot(pg)))
     # 4. the aim: left and right step through the targets, a tap on a monster aims at it, a tap on a family card shows that member
     pg.keyboard.press('Digit1'); pg.wait_for_timeout(150)
     if pg.evaluate("()=>b3Entry().opts.length")>1:
@@ -967,8 +966,8 @@ def stage7(pg,lab,landscape=False):
         pg.keyboard.press('ArrowLeft'); pg.wait_for_timeout(200); need(s7(pg)['aim']==a0,'Left steps it back')
         other=pg.evaluate("()=>{ const o=b3Entry().opts.find(o=>o.key!==B3.aimK); return o&&o.units[0].key; }")
         if other: tap_foe(pg,other); pg.wait_for_timeout(250); need(s7(pg)['aim']==other,f'a tap on {other} aims the move at it')
-    pg.click('#b3-cards .pc[data-i="1"]'); pg.wait_for_timeout(250); need(s7(pg)['look']=='p1' or s7(pg)['aim']=='p1','a tap on a family card shows or aims at that member')
-    pg.keyboard.press('Escape'); pg.wait_for_timeout(150); need(s7(pg)['look'] is None,'Esc puts the shown member away')
+    pg.click('#b3-cards .pc[data-i="1"]'); pg.wait_for_timeout(250); need(s7(pg)['sheet']=='p1' or s7(pg)['aim']=='p1','a tap on a family card opens that member\'s full list or aims at that member')
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(150); need(s7(pg)['sheet'] is None,'Esc puts the shown member away')
     # 5. I opens the full list, I again closes it; the pad's Y does the same; B closes
     pg.keyboard.press('KeyI'); pg.wait_for_timeout(250); need(s7(pg)['sheet'] is not None,'I opens the list for whoever is up'); caps.append(R(shot(pg)))
     pg.keyboard.press('KeyI'); pg.wait_for_timeout(200); need(s7(pg)['sheet'] is None,'I again closes it')

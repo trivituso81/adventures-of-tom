@@ -2,30 +2,16 @@
 // engine/b3-deck.js: Battle 3's screen (build battleux1, plan claude/battleux-plan.md section 3).
 // One list of moves, "the deck" (drawn by b3RenderList in engine/b3-book.js, the storybook list). The first tap on a move highlights it, a tap on the highlighted
 // move uses it, on every device (no Use button). A tap on a monster or a family member aims the highlighted move; it never uses it.
-// The tray under the scene reads as one sentence: what the move does, an arrow, the target and what the move would do there. While a move or a
-// monster plays, the tray is the battle log. The words this screen adds live in data/b3-ux-words.js (B3_KIND, B3_SIZE,
+// What the move does is the list's scroll and the plates (engine/b3-book.js). While a move or a monster plays, the caption box (#b3-cap) is the battle log. The words this screen adds live in data/b3-ux-words.js (B3_KIND, B3_SIZE,
 // B3_FORECAST, B3_RUCKUS); a move's one plain line is its `short` field in data/b3-kit-*.js. Layout: b3-deck.css, scoped to #battle.v3.
-// State: B3.deck (the entries), B3.sel (the highlighted entry), B3.aimK (the aimed option's key), B3.look (a unit shown in the tray that
-// is not the target), B3.sheet (a unit whose full list is open), B3.note (a line over the tray: a reason or a story tip), B3.say (the log line).
+// State: B3.deck (the entries), B3.sel (the highlighted entry), B3.aimK (the aimed option's key), B3.look (a monster shown on its plate that
+// is not the target), B3.sheet (a unit whose full list is open), B3.note (a line in the caption box: a reason or a story tip), B3.say (the log line).
 // B3.ui is 'busy' (a move or monster plays), 'deck' (the player picks) or 'done' (CONTINUE).
 // b3look (claude/b3look-plan.md): the menu's look, and every fact in one place. A part marked class "dx" is a detail: b3-deck.css shows it only
 // while DETAILS is on (#b3-app.det); a part marked "nd" shows only while it is off. Tones on chips: good (green), bad (coral), gold; flavor colors
 // on the flavor circles; nothing else is colored.
 
-const BX_IC={
-  clobber:'<svg class="ic" viewBox="0 0 16 16"><path d="M8 0l1.7 4.2L13.7 2.3 11.8 6.3 16 8l-4.2 1.7 1.9 4-4-1.9L8 16l-1.7-4.2-4 1.9 1.9-4L0 8l4.2-1.7-1.9-4 4 1.9z"/></svg>',
-  sizzle:'<svg class="ic" viewBox="0 0 16 16"><path d="M8.6 0c.5 2.6-.7 3.9-2 5.3C5.200 6.800 4 8.200 4 10.400 4 13.500 6 16 8 16s4-2.300 4-5.400c0-1.700-.7-2.900-1.400-3.900-.300 1.200-.9 1.800-1.700 2.100C9.600 6 10.300 2.500 8.600 0z"/></svg>',
-  drench:'<svg class="ic" viewBox="0 0 16 16"><path d="M8 0C6 3.400 3 6.600 3 10.200 3 13.400 5.200 16 8 16s5-2.600 5-5.800C13 6.600 10 3.400 8 0z"/></svg>',
-  razzle:'<svg class="ic" viewBox="0 0 16 16"><path d="M8 0l1.900 6.100L16 8l-6.100 1.900L8 16l-1.900-6.100L0 8l6.100-1.900z"/></svg>',
-  racket:'<svg class="ic" viewBox="0 0 16 16"><path d="M1 5.500h2.800L9 2v12L3.800 10.500H1z"/><path d="M11 5.200c1.300 1.500 1.300 4.100 0 5.600M12.900 3.300c2.300 2.600 2.300 6.800 0 9.400" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
-  support:'<svg class="ic" viewBox="0 0 16 16"><path d="M8 14.700C3.300 11.200 1 8.600 1 5.700 1 3.600 2.600 2 4.600 2c1.300 0 2.600.7 3.400 1.900C8.800 2.700 10.100 2 11.400 2 13.400 2 15 3.600 15 5.700c0 2.900-2.300 5.500-7 9z"/></svg>',
-  bolt:'<svg class="ic" viewBox="0 0 16 16"><path d="M9.500 0L2.500 9h4l-1 7 8-10h-4.300z"/></svg>'
-};
 const bxW=(s,o)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>o&&o[k]!=null?o[k]:'');
-// A chip: tone '' (plain), 'good', 'bad' or 'gold'; dx true marks it a detail. A flavor chip is its circle and its word.
-const bxChip=(t,tone,dx)=>'<span class="bx-chip'+(tone?' '+tone:'')+(dx?' dx':'')+'">'+t+'</span>';
-const bxFlIcon=f=>'<span class="fc" style="--c:'+B3_FLAVORS[f].color+'">'+BX_IC[f]+'</span>';
-const bxFl=f=>'<span class="bx-chip fl">'+bxFlIcon(f)+btEsc(B3_FLAVORS[f].name)+'</span>';
 const bxFace=u=>{ const im=u.side==='foe'?btThumb(u.D&&u.D.art||u.id):btPortrait(u.id); return im?'<img alt="" src="'+im+'">':'<b class="bx-ph">'+btEsc(u.name.charAt(0))+'</b>'; };
 const bxShare=u=>{ const v=B3.view&&B3.view.u[u.key]; return v?Math.max(0,v.hp)/v.maxHp:u.hp/u.maxHp; };
 
@@ -128,22 +114,6 @@ function b3PvCompute() {
   B3.pvC={k:ck,v}; B3.pvNow=v;
 }
 // What the highlighted move does to one unit it reaches. Kept: damage, knocks it out, BREAK, sets off, cancels, heals, shields, revives.
-// Details (DETAILS on): Composure lost and the statuses it leaves. Not here: Pet Peeve (the move's tag says it), pushes and pulls (the turn bar).
-function b3FcChips(P,t) {
-  const k=t.key,T=P.tgts[k],W=B3_FORECAST,c=[],foe=t.side==='foe';
-  if(T&&T.resist) c.push(bxChip(bxW(W.resist,{flavor:P.flavor.map(f=>B3_FLAVORS[f].name).join('/')}),'bad'));
-  if(T&&foe&&(T.dmg>0||T.ko)) c.push(T.ko?bxChip(W.ko,'gold'):bxChip(bxW(W.dmg,{n:Math.round(T.dmg)})));
-  const pp=P.pips.filter(x=>x.tgt===k);
-  if(pp.length) { const n=pp.reduce((a,x)=>a+x.n,0),last=pp[pp.length-1];
-    if(P.breaks.includes(k)) c.push(bxChip(W.brk,'gold')); else if(n>0) c.push(bxChip(bxW(W.pips,{n,left:last.left,max:last.max}),'',1)); }
-  for(const d of P.dets.filter(x=>x.tgt===k)) c.push(bxChip(bxW(W.det,{name:btEsc(d.name)}),'gold'));
-  if(P.interrupts.includes(k)) c.push(bxChip(bxW(W.cancels,{name:btEsc((B3.view.charge[k])||'its wind-up')}),'good'));
-  for(const h of P.heals.filter(x=>x.tgt===k)) c.push(h.n>0?bxChip(bxW(W.heal,{n:h.n}),'good'):bxChip(W.fullHp));
-  for(const s of P.shields.filter(x=>x.tgt===k)) c.push(bxChip(bxW(W.shield,{n:s.n}),'good'));
-  if(P.revives.includes(k)) c.push(bxChip(W.revive,'good'));
-  const seen={}; for(const a of P.adds.filter(x=>x.tgt===k)) { const S=B3_STATUS[a.id]; if(S&&!seen[a.id]) { seen[a.id]=1; c.push(bxChip(btEsc(S.name),'',1)); } }
-  return c;
-}
 // Does the highlighted move hit a Pet Peeve where it is aimed? Other rows: does any monster have it as a Pet Peeve (b3Matchups).
 function bxPeeve(x,sel,u) {
   if(!x.S) return false;
@@ -157,66 +127,7 @@ function bxKind(x) {
   return S.flavor.map(f=>B3_FLAVORS[f].name).join(' and ')+' '+k;
 }
 
-// ---------- The tray: what the highlighted move does (left), who it is aimed at and what it does there (right) ----------
-// The move's name, price, flavor and kind are on its row, the target's HP, Composure, statuses and wind-up on the scene, a member's on their card,
-// the turn order on the bar: none of them is said again here (claude/b3look-plan.md, inventory).
-const bxWho=t=>'<div class="h">'+bxFace(t)+'<b>'+btEsc(t.name)+'</b></div>';
-// What a unit carries, as chips (a monster's Pet Peeves first, then each status, a wind-up and a Mark), for a unit the player tapped to look at.
-function bxCarry(t) {
-  const W=B3_FORECAST,rows=b3Carried(B3.F,t).filter(r=>!['pips','vibe','trait','quirk'].includes(r.kind)&&r.kind!=='charge'&&r.kind!=='marked'),c=[];
-  if(t.side==='foe') { const pv=b3Peeves(t); c.push('<span class="lab">'+W.peeves+'</span>'+(pv.length?pv.map(bxFl).join(''):bxChip(W.noPeeves))); }
-  for(const r of rows) c.push(bxChip(btEsc(r.name)));
-  return c.join('');
-}
-function bxLookHtml(t,why) {
-  const rows=b3Carried(B3.F,t).filter(r=>['debuff','buff','stance','prime','mark','shield','hazard','counter','marked','charge','lens'].includes(r.kind)||r.kind==='pips'),W=B3_FORECAST;
-  return bxWho(t)+(why?'<div class="note"><b>'+btEsc(why)+'</b></div>':'')+'<div class="k info">'+bxCarry(t)+'</div>'+
-    '<div class="note">'+(rows.length?rows.slice(0,2).map(r=>'<b>'+btEsc(r.name)+':</b> '+btEsc(r.desc)).join(' '):bxW(W.nothingOn,{name:btEsc(t.name)}))+'</div>'+
-    '<div class="k"><button type="button" class="bx-chip btn" data-sheet="'+t.key+'">'+W.fullList+'</button></div>';
-}
-function b3RenderTray() {
-  const T=$('b3-tray'); if(!T||!B3.F||!B3.view) return;
-  const W=B3_FORECAST,u=B3.actor;
-  if(B3.ui==='done') {
-    // The scene already says YOU WIN! or KNOCKED OUT: the tray adds only what the win paid, or a scripted end's line, and Continue.
-    const over=B3.F.over,line=over==='win'?B3.won:over==='lose'?'':(B3.F.endLine||'');
-    T.className='log done'; T.innerHTML='<div class="logline">'+(line?'<small>'+btEsc(line)+'</small>':'')+'</div><button type="button" class="bx-go" data-done="1">'+W.cont+'</button>'; return;
-  }
-  const e=b3Entry();
-  if(battle.state!=='command'||B3.ui!=='deck'||!u||!e) { T.className='log'; T.innerHTML='<div class="logline">'+btEsc(B3.say||'')+'</div>'; return; }
-  const open=T.classList.contains('open')&&T.dataset.m===B3.sel+'|'+B3.aimK;
-  T.className=(open?'open':'')+(B3.note?' note':''); T.dataset.m=B3.sel+'|'+B3.aimK;
-  const S=e.S,pv=B3.pvNow,P=pv&&pv.P,o=b3AimOpt();
-  const size=!S||!S.power?'':S.hits>1?bxW(B3_SIZE.hits,{n:S.hits}):B3_SIZE[S.power];
-  const desc=e.ruckus?bxW(B3_RUCKUS[e.ruckus].desc,{a:btEsc(u.name),p:btEsc(e.P.partner.name)}):(S.desc||'');
-  const brief=e.ruckus?B3_RUCKUS[e.ruckus].short:(S.short||desc);
-  const a='<div class="act">'+(B3.note?'<p class="top">'+btEsc(B3.note)+'</p>':'')+(size?'<p class="size dx">'+btEsc(size)+'</p>':'')+
-    '<p class="full dx">'+btEsc(desc)+'</p><p class="brief nd">'+btEsc(brief)+'</p></div>';
-  const hint=b3AimOpts(e).length>1?'<div class="note">'+(o&&o.units[0]&&o.units[0].side!=='foe'?W.aimAlly:W.aimHint)+'</div>':'';
-  const bad=pv&&!pv.ok?bxChip(btEsc(pv.why),'bad'):'';
-  let t='';
-  const lookU=B3.look&&b3Unit(B3.F,B3.look);
-  if(lookU) t=bxLookHtml(lookU,B3.lookNo||W.noAim);
-  else if(!o||!o.units.length) t='<div class="h"><b>'+btEsc(e.ruckus?W.family:u.name)+'</b></div>'+(bad?'<div class="k">'+bad+'</div>':'');
-  else if(o.units.length===1) {
-    const x=o.units[0];
-    t=bxWho(x)+'<div class="k">'+(P?b3FcChips(P,x).join(''):'')+bad+'</div>'+hint;   // a monster's Pet Peeves are badges under it on the scene (battleux3), not said again here
-
-  } else {
-    t='<div class="h"><b>'+btEsc(o.label)+'</b></div>'+o.units.map(x=>'<div class="k"><span class="bx-chip nm">'+btEsc(x.name)+'</span>'+(P?b3FcChips(P,x).join(''):'')+'</div>').join('')+(bad?'<div class="k">'+bad+'</div>':'')+hint;
-  }
-  T.innerHTML=a+'<div class="arr" aria-hidden="true">→</div><div class="tgt'+(lookU?' look':'')+'">'+t+'</div>';
-}
-
-// ---------- The full list for one unit, a sheet over the tray ----------
-function b3RenderSheet() {
-  const box=$('b3-sheet'); if(!box) return;
-  const t=B3.sheet&&B3.F&&b3Unit(B3.F,B3.sheet);
-  box.hidden=!t; if(!t) { box.innerHTML=''; return; }
-  const v=B3.view.u[t.key],rows=b3Carried(B3.F,t),W=B3_FORECAST;
-  box.innerHTML='<div class="bx-sheet-in"><div class="sh-h"><b>'+btEsc(t.name)+'</b><span>'+(v.ko?W.knockedOut:'HP '+Math.max(0,v.hp)+' of '+v.maxHp+(v.sh?', shield '+v.sh:''))+'</span><button type="button" class="bx-chip btn" data-close="1">'+W.close+'</button></div>'+
-    (rows.length?rows.map(r=>'<div class="sh-r"><div class="sh-t"><span class="bx-chip">'+btEsc(r.short)+'</span><b>'+btEsc(r.name)+'</b>'+(r.left?'<i>'+btEsc(r.left)+'</i>':'')+'</div><p>'+btEsc(r.desc)+'</p></div>').join(''):'<div class="sh-r"><p>'+bxW(W.nothingOn,{name:btEsc(t.name)})+'</p></div>')+'</div>';
-}
+// ---------- All details: the sheet is drawn by b3RenderSheet (engine/b3-book.js) ----------
 function b3OpenSheet(key) {
   if(!B3.active||battle.state!=='command'||B3.ui!=='deck'||!b3Unit(B3.F,key)) return false;
   B3.sheet=key; b3Sfx('move'); b3Render(); return true;
@@ -224,8 +135,8 @@ function b3OpenSheet(key) {
 const b3SheetKeys=()=>[...B3.F.party,...b3Live(B3.F,'foe')].map(u=>u.key);
 
 // ---------- Choosing ----------
-function b3Nope(text) { b3Sfx('nope'); if(text) { B3.note=text; b3Say(text); b3RenderTray(); } }
-// Highlight a move (the first tap). It starts aimed (rule 3) and any unit shown in the tray is put away.
+function b3Nope(text) { b3Sfx('nope'); if(text) { B3.note=text; b3Say(text); } }
+// Highlight a move (the first tap). It starts aimed (rule 3) and any unit shown on the plate is put away.
 function b3Select(i) {
   if(!B3.active||battle.state!=='command'||B3.ui!=='deck'||!B3.deck[i]) return;
   const e=B3.deck[i]; B3.sel=i; B3.look=null; B3.note=''; B3.sheet=null; b3AimDefault(e); b3Sfx('move');
@@ -255,7 +166,7 @@ function b3Continue() {
   b3Sfx('select'); const over=B3.F.over;
   if(B3.cfg.beforeEnd&&over==='win'&&!B3.leaving) { B3.leaving=true; B3.cfg.beforeEnd(over,()=>{ B3.leaving=false; b3End(over); }); } else b3End(over);   // beforeEnd: the story's victory card, shown over the fight before it closes
 }
-// A tap on a monster or a family member (the picture, a party card): aim the highlighted move there when it can be aimed there, else show that unit in the tray.
+// A tap on a monster or a family member (the picture, a party card): aim the highlighted move there when it can be aimed there, else show that unit (a monster on its plate, a member as All details).
 function b3TapUnit(t) {
   if(!B3.active||battle.state!=='command'||B3.ui!=='deck'||!t) return;
   if(B3.sheet) { B3.sheet=t.key; b3Sfx('move'); b3Render(); return; }
@@ -263,15 +174,16 @@ function b3TapUnit(t) {
   if(os.length>1) { k=os.findIndex(o=>o.units[0]===t); if(k<0) k=os.findIndex(o=>o.units.includes(t)); }
   if(k>=0&&!os[k].no) { B3.aimK=os[k].key; B3.look=null; B3.note=''; b3Sfx('move'); b3Render(); return; }
   const why=k>=0?os[k].no:'';
+  if(t.side!=='foe') { B3.look=null; B3.lookNo=''; B3.note=''; B3.sheet=t.key; b3Sfx('move'); b3Render(); return; }   // a member the move cannot aim at: her All details, as the mock's tapMem does
   B3.look=(B3.look===t.key&&!why)?null:t.key; B3.lookNo=why; B3.note=''; b3Sfx('move'); b3Render();
 }
-// Esc, B, X: close the sheet, else put away the unit shown in the tray. A free Skill's deck has no way out.
+// Esc, B, X: close the sheet, else put away the monster shown on its plate. A free Skill's deck has no way out.
 function b3Back() {
   if(B3.ui!=='deck'||battle.state!=='command') return;
   if(B3.sheet) { B3.sheet=null; b3Sfx('move'); b3Render(); }
   else if(B3.look) { B3.look=null; b3Sfx('move'); b3Render(); }
 }
-// I and the pad's Y: the full list for the unit in the tray, else for the member whose turn it is.
+// I and the pad's Y: the full list for the monster on the plate, else for the member whose turn it is.
 function b3IKey() {
   if(B3.sheet) { b3Back(); return; }
   if(B3.ui==='deck'&&B3.actor) b3OpenSheet(B3.look||B3.actor.key);
@@ -350,7 +262,6 @@ const b3UnitAt=(cx,cy)=>{ const q=btCanvasPt(cx,cy); if(!q||!q.inside) return nu
     const ck=e.target.closest('#b3-combo [data-i]'); if(ck) { b3Pick(Number(ck.dataset.i)); return; }
     const fp=e.target.closest('#b3-strips [data-foe]'); if(fp) { const t=b3Unit(B3.F,fp.dataset.foe); if(t) b3TapUnit(t); return; }
     const bp=e.target.closest('#b3-plate[data-foe]'); if(bp) { if(B3.look) b3OpenSheet(B3.look); return; }
-    if(e.target.closest('#b3-tray')) { const T=$('b3-tray'); T.classList.toggle('open'); return; }
   });
   // A tap on the picture: a monster or a family member.
   cv.addEventListener('click',e=>{ if(!B3.active) return; const t=b3UnitAt(e.clientX,e.clientY); if(t) b3TapUnit(t); });

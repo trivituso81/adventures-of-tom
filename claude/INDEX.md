@@ -170,6 +170,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | battleux-mock2/compare-fine.jpg | ���� JFIF      �� C  | 2026-12-01 |
 | battleux-mock2/port/stage1.jpg | ���� JFIF      �� C 				 | 2026-12-01 |
 | battleux-mock2/port/stage2.jpg | ���� JFIF      �� C 				 | 2026-12-01 |
+| battleux-mock2/port/stage3.jpg | ���� JFIF      �� C 				 | 2026-12-01 |
 | battleux-mock2/proto-plan.md | Battle screen prototype: the plan (board-b3proto-plan, 2026-11-27) | 2026-11-27 |
 | battleux-mock2/src/app.css | /* The storybook battle screen, mock (cards c-b3story, c-b3story-exact and c-b3story-fine, plan claude/b3story | 2026-12-01 |
 | battleux-mock2/src/app.js | // The storybook battle screen, tappable mock (cards c-b3story and c-b3story-exact; plan claude/b3story-plan.m | 2026-12-01 |

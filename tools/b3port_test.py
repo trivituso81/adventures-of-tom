@@ -337,7 +337,7 @@ def check_r16(pg):
 SIZES = [('desktop', 1440, 900, False), ('fold-up', 466, 657, False), ('fold-side', 678, 445, False), ('ip-up', 393, 852, False), ('ip-side', 852, 393, False), ('ip-rotated', 393, 852, True)]
 SIZE_JS = r"""() => { const R = e => { if (!e) return null; const r = e.getBoundingClientRect(); if (!r.width && !r.height) return null; return {l: r.left, t: r.top, r: r.right, b: r.bottom}; };
   const o = {errs: [], mode: B3SB.g && B3SB.g.mode}, q = s => document.querySelector(s);
-  o.battle = R(q('#battle')); o.cv = R(q('#battle-canvas')); o.turns = R(q('#b3-turns')); o.tools = R(q('#b3-tools')); o.side = R(q('#b3-side')); o.tray = R(q('#b3-tray')); o.list = R(q('#b3-list'));
+  o.battle = R(q('#battle')); o.cv = R(q('#battle-canvas')); o.turns = R(q('#b3-turns')); o.tools = R(q('#b3-tools')); o.side = R(q('#b3-side')); o.cap = R(q('#b3-cap')); o.list = R(q('#b3-list'));
   o.faces = [...document.querySelectorAll('#b3-turns .tf')].map(R); o.tags = [...document.querySelectorAll('#b3-tools .tb')].filter(e => !e.hidden).map(R);
   const bx = document.getElementById('battle'); o.bw = bx.clientWidth; o.bh = bx.clientHeight;   // the battle's own box (a rotated stage is measured before the turn)
   o.fam = B3.F.party.map(u => { const a = B3P.at[u.key], c = B3SB.cv; return a && c ? {id: u.id, cx: c.left + a.cx * c.k, b: c.top + a.base * c.k} : null; }).filter(Boolean);
@@ -366,8 +366,6 @@ def check_size(br, name, w, h, rot):
                 ok(not hit(o['list'], o['turns'], 2), f'{tag}: the list of moves covers the turn bar')
                 ok(not hit(o['list'], o['tools'], 2), f'{tag}: the list of moves covers the tools')
                 for tg in o['tags']: ok(not hit(o['list'], tg, 1), f'{tag}: the list of moves sits on a tool tag')
-                ok(not hit(o['list'], o['tray'], 2), f'{tag}: the list of moves and the tray overlap')
-        ok(not hit(o['tray'], o['turns'], 2), f'{tag}: the tray covers the turn bar')
         if STAGE >= 3:
             c3 = pg.evaluate(CARDS_JS); cr = [c['rect'] for c in c3['cards']]
             ok(len(cr) == len(pg.evaluate("()=>B3.F.party")), f'{tag}: a card per member is not on the screen')
@@ -389,10 +387,8 @@ def check_size(br, name, w, h, rot):
         if o['mode'] == 'wide':
             c = o['cv']; ok(c['l'] <= B['l'] + 1.5 and c['t'] <= B['t'] + 1.5 and c['r'] >= B['r'] - 1.5 and c['b'] >= B['b'] - 1.5, f'{tag}: the canvas does not fill the battle screen {c} in {B}')
             ok(abs(c['b'] - B['b']) <= 1.5, f'{tag}: the canvas is not pinned to the bottom ({c["b"]} vs {B["b"]})')
-            ok(inside(o['side'], B), f'{tag}: the list leaves the screen {o["side"]}'); ok(inside(o['tray'], B), f'{tag}: the tray leaves the screen {o["tray"]}')
-            ok(not hit(o['side'], o['tray'], 2), f'{tag}: the list and the tray overlap')
+            ok(inside(o['side'], B), f'{tag}: the list leaves the screen {o["side"]}')
             ok(not hit(o['side'], o['turns'], 2), f'{tag}: the list covers the turn bar')
-            ok(not hit(o['tray'], o['tools'], 2), f'{tag}: the tray and the tools overlap')
             for m in o['fam']: ok(0 < m['cx'] < o['bw'] and m['b'] <= o['bh'] + 1, f'{tag}: {m["id"]} stands off the screen (x {m["cx"]:.0f} of {o["bw"]}, feet {m["b"]:.0f} of {o["bh"]})')
         else:
             ok(o['cv']['r'] - o['cv']['l'] > 0, f'{tag}: no canvas')
@@ -811,7 +807,7 @@ def check_stage3(br):
         ok(o and o[0]['units'] == [pg.evaluate("(k)=>b3Unit(B3.F,k).id", fk)], f'R24: a tap on the pill of {fk} aims at {o and o[0]["units"]}')
     ok(not errs, f'stage 3: page errors {errs[:2]}'); ctx.close()
 
-PURGE_NAMES = ['b3-party', 'bx-pc', 'b3-dh', 'bx-meter', 'b3RenderParty', 'b3RenderHead', 'b3-pepm', 'b3-rkm', 'b3PeeveBadges', 'b3BadgeStyle', 'bxSwitch']
+PURGE_NAMES = ['b3-tray', 'b3RenderTray', 'bxLookHtml', 'b3FcChips', 'bx-go', 'logline', 'bx-sheet-in', 'bxChip', 'b3-party', 'bx-pc', 'b3-dh', 'bx-meter', 'b3RenderParty', 'b3RenderHead', 'b3-pepm', 'b3-rkm', 'b3PeeveBadges', 'b3BadgeStyle', 'bxSwitch']
 def check_purge():
     """The old party strip, the Combos meter and the canvas-drawn monster meter are gone (purge rule): no file the game or its tests load names them."""
     hits = []
@@ -828,10 +824,204 @@ def check_purge():
             if n in t: hits.append(f'{fn}: {n}')
     ok(not hits, f'purge: old names still named: {hits[:8]}')
 
+# ---------------- stage 4: what a turn shows. R1 and R2 (the hit layer), the caption, All details, the end panel, the purge of the tray ----------------
+FX_MOCK_JS = r"""() => { const R = e => { if (!e) return null; const r = e.getBoundingClientRect(); if (!r.width && !r.height) return null; return {l: r.left, t: r.top, r: r.right, b: r.bottom, cx: (r.left + r.right) / 2}; };
+  const q = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)].map(R).filter(Boolean), fs = e => { if (!e) return null; const c = getComputedStyle(e); return [c.fontSize, c.fontWeight, c.fontFamily.split(',')[0]].join('|'); };
+  return {burst: all('#fx .burst'), chips: all('#fx .chs .cp'), cap: R(q('#caption.on')), end: R(q('#endp.on')), endH: R(q('#endp.on h3')), endBtn: R(q('#endp.on .cont')), sheet: R(q('#sheet.on')), sheetBtn: R(q('#sheet.on .cont')),
+    st: {burst: fs(q('#fx .burst b')), dmg: fs(q('#fx .burst span')), chip: fs(q('#fx .chs .cp b')), cap: fs(q('#caption.on')), endH: fs(q('#endp.on h3')), endBtn: fs(q('#endp.on .cont')), sheetH: fs(q('#sheet.on h4')), er: fs(q('#sheet.on .er span'))}}; }"""
+FX_GAME_JS = FX_MOCK_JS.replace("#fx ", "#b3-fx ").replace("#caption.on", "#b3-cap.on").replace("#endp.on", "#b3-end.on").replace("#sheet.on", "#b3-sheet.on")
+HOLD_PLAYING = """([n, tags]) => { const L = window.__LE; L.BF.hold = true; L.BF.hits = {}; const F = B3.F; B3.ui = 'busy'; battle.state = 'busy'; B3.look = null; B3.sheet = null; B3.note = ''; B3.say = 'Grace uses Crunchy Sugar-Cube Pop!';
+  L.b3FxHit(F.foes[0].key, 21, tags); b3Render(); }"""
+RELEASE = "()=>{ window.__LE.BF.hold=false; window.__LE.b3FxClear(); }"
+
+SHOTS4 = []
+def snap4(mp, gp, name):
+    if not PICTURE: return
+    a, b = f'/tmp/b3p4-{name}-mock.png', f'/tmp/b3p4-{name}-game.png'; mp.screenshot(path=a); gp.screenshot(path=b); SHOTS4.append((a, b))
+
+def rr(a, b): return a and b and all(abs(a[k] - b[k]) <= TOL for k in ('l', 't', 'r', 'b'))
+def cmp4(label, m, g, keys=('l', 't', 'r', 'b')):
+    if m is None or g is None: ok(m is None and g is None, f'{label}: mock {m} game {g}'); return 1
+    bad = [f'{k} {m[k]:.1f} vs {g[k]:.1f}' for k in keys if abs(m[k] - g[k]) > TOL]
+    ok(not bad, f'{label}: {", ".join(bad)} (mock {m}, game {g})'); return 1
+
+def check_hit_parity(mp, gp):
+    n = 0
+    for st, tags in (('start', [['', 'Pushed back']]), ('five', [['', 'Pushed back'], ['bad', 'Resists Racket']])):
+        open_mock(mp, 'playing' if st == 'start' else 'five')
+        mp.evaluate("""(t) => { const S = window.__STORY.S; S.phase = 'playing'; S.caption = 'Grace uses Crunchy Sugar-Cube Pop!'; S.cap2 = ''; S.state = 'playing'; S.hits = [{key: 'A', dmg: 21, tags: t}]; window.__STORY.render(); }""", [tags]); mp.wait_for_timeout(700)
+        open_game(gp, st); gp.evaluate(HOLD_PLAYING, [1, tags]); gp.wait_for_timeout(700)
+        M = mp.evaluate(FX_MOCK_JS); G = gp.evaluate(FX_GAME_JS); snap4(mp, gp, 'hit-' + st)
+        ok(len(M['burst']) == 1 and len(G['burst']) == 1, f'{st}: one burst in the mock ({len(M["burst"])}) and the game ({len(G["burst"])})')
+        for i in range(min(len(M['burst']), len(G['burst']))): n += cmp4(f'{st}: damage burst', M['burst'][i], G['burst'][i])
+        ok(len(M['chips']) == len(G['chips']), f'{st}: chips {len(M["chips"])} in the mock, {len(G["chips"])} in the game')
+        for i in range(min(len(M['chips']), len(G['chips']))): n += cmp4(f'{st}: chip {i}', M['chips'][i], G['chips'][i])
+        n += cmp4(f'{st}: caption', M['cap'], G['cap'])
+        for k in ('burst', 'dmg', 'chip', 'cap'): ok(M['st'][k] and M['st'][k] == G['st'][k], f'{st}: font of {k}: mock {M["st"][k]} game {G["st"][k]}')
+        gp.evaluate(RELEASE)
+    return n
+
+def check_end_sheet_parity(mp, gp):
+    n = 0
+    open_mock(mp, 'end'); M = mp.evaluate(FX_MOCK_JS)
+    open_game(gp, 'start'); gp.evaluate("()=>{ b3DoSkip(); }"); gp.wait_for_function("()=>B3.ui==='done'", timeout=60000); gp.wait_for_timeout(600); G = gp.evaluate(FX_GAME_JS)
+    snap4(mp, gp, 'end')
+    ok(M['end'] and G['end'], f'end panel shown: mock {bool(M["end"])} game {bool(G["end"])}')
+    if M['end'] and G['end']:
+        n += cmp4('end panel', M['end'], G['end'], ('l', 'r')); ok(abs(M['endH']['l'] - G['endH']['l']) <= TOL and abs((M['endH']['b'] - M['endH']['t']) - (G['endH']['b'] - G['endH']['t'])) <= TOL, 'end panel: the title box differs')
+        n += cmp4('end panel: Continue', M['endBtn'], G['endBtn'], ('l', 'r')); ok(abs((M['endBtn']['b'] - M['endBtn']['t']) - (G['endBtn']['b'] - G['endBtn']['t'])) <= 1.5, 'end panel: Continue is not 46 px tall')
+        for k in ('endH', 'endBtn'): ok(M['st'][k] == G['st'][k], f'end panel font {k}: mock {M["st"][k]} game {G["st"][k]}')
+        ok(abs((G['end']['t'] + G['end']['b']) / 2 - H0 / 2) <= 8, 'end panel: not centred in the screen')
+    G2 = gp.evaluate("()=>({txt: document.getElementById('b3-end').innerText, hid: ['b3-turns','b3-cards','b3-combo','b3-list'].map(i => { const e = document.getElementById(i); return e ? getComputedStyle(e).display : 'none'; })})")
+    ok('You win!' in G2['txt'] and 'Continue' in G2['txt'], f'end panel words: {G2["txt"]!r}')
+    ok(all(d == 'none' for d in G2['hid']), f'the turn bar, cards, Combo bar and list fold away under the end panel: {G2["hid"]}')
+    gp.evaluate("()=>{ document.getElementById('b3-end').querySelector('[data-done]').click(); }"); gp.wait_for_timeout(900)
+    ok(gp.evaluate("()=>!B3.active||B3.ui!=='done'"), 'Continue on the end panel does not end the fight')
+    # All details: a member's and a monster's sheet, as the mock draws one
+    for who, mst in (('m', {'m': 'grace'}), ('f', None)):
+        open_mock(mp, 'start')
+        mp.evaluate("""(who) => { const S = window.__STORY.S; S.sheet = who === 'm' ? {m: 'grace'} : {f: S.foes[0].key}; window.__STORY.render(true); }""", who if who == 'm' else 'f'); mp.wait_for_timeout(500)
+        open_game(gp, 'start'); gp.evaluate("""(who) => { b3OpenSheet(who === 'm' ? B3.F.party[0].key : B3.F.foes[0].key); }""", who); gp.wait_for_timeout(500)
+        M = mp.evaluate(FX_MOCK_JS); G = gp.evaluate(FX_GAME_JS); snap4(mp, gp, 'sheet-' + who)
+        ok(M['sheet'] and G['sheet'], f'sheet {who}: shown in the mock {bool(M["sheet"])} and the game {bool(G["sheet"])}')
+        if M['sheet'] and G['sheet']:
+            n += cmp4(f'sheet {who}', M['sheet'], G['sheet'], ('l', 'r')); n += cmp4(f'sheet {who}: Close', M['sheetBtn'], G['sheetBtn'], ('l', 'r'))
+            for k in ('sheetH', 'er'): ok(M['st'][k] == G['st'][k], f'sheet {who} font {k}: mock {M["st"][k]} game {G["st"][k]}')
+            rows = gp.evaluate("()=>document.querySelectorAll('#b3-sheet .sh-r').length"); want = gp.evaluate("(who)=>b3Carried(B3.F, who==='m'?B3.F.party[0]:B3.F.foes[0]).length", who)
+            ok(rows == max(1, want), f'sheet {who}: {rows} rows for {want} things carried')
+        gp.evaluate("()=>{ document.querySelector('#b3-sheet [data-close]').click(); }"); gp.wait_for_timeout(250)
+        ok(gp.evaluate("()=>B3.sheet===null&&document.getElementById('b3-sheet').hidden"), f'sheet {who}: Close does not close it')
+    return n
+
+TURN_WATCH = """() => { window.__w = {pops: [], fx: [], cap: [], t0: performance.now()}; const W = window.__w, op = window.b3Pop, ofx = window.b3FxHit;
+  window.b3Pop = function(key, text) { W.pops.push([key, String(text)]); return op.apply(this, arguments); };
+  window.b3FxHit = function(key, dmg) { W.fx.push([key, dmg, performance.now() - W.t0]); return ofx.apply(this, arguments); };
+  W.timer = setInterval(() => { const fx = document.getElementById('b3-fx'), cap = document.getElementById('b3-cap'); W.cap.push([performance.now() - W.t0, fx.children.length, B3.ui, cap.classList.contains('on') ? cap.textContent : '']); }, 40); }"""
+
+def check_real_turn(pg, label, five=False):
+    """R1 and R2 on a real turn: the burst shows when a hit on a monster lands, for about 1.5 s, is gone when the next turn opens, nothing sits on a monster while a move is chosen."""
+    open_game(pg, 'five' if five else 'start')
+    ok(pg.evaluate("()=>document.getElementById('b3-fx').children.length") == 0, f'{label} R1: something sits on a monster while a move is chosen')
+    pg.evaluate(TURN_WATCH); pg.evaluate("()=>{ window.__LE.BF.hold = false; b3Use(); }")
+    try: pg.wait_for_function("()=>window.__w.fx.length>0", timeout=60000)
+    except Exception: fail(f'{label} R1: no hit landed on a monster in the first turn'); return
+    pg.wait_for_timeout(300); shown = pg.evaluate("()=>{ const f = document.querySelector('#b3-fx .fcx'); return f ? {txt: f.innerText.replace(/\\s+/g,' ').trim(), burst: !!f.querySelector('.burst'), rect: f.querySelector('.burst') ? (r => ({l: r.left, t: r.top, r: r.right, b: r.bottom}))(f.querySelector('.burst').getBoundingClientRect()) : null} : null; }")
+    ok(shown and shown['burst'] and 'damage' in shown['txt'].lower(), f'{label} R1: no damage burst on the monster when its hit landed: {shown}')
+    wait_cmd(pg, 90000); pg.wait_for_timeout(300)
+    W = pg.evaluate("()=>{ clearInterval(window.__w.timer); return window.__w; }")
+    seen = [c for c in W['cap'] if c[1] > 0]
+    ok(seen, f'{label} R1: the burst was never seen')
+    if seen:
+        dur = (seen[-1][0] - seen[0][0]) / 1000
+        ok(0.3 <= dur <= 2.1, f'{label} R1: the burst stayed {dur:.2f} s (about 1.5 s, gone when the next turn opens)')
+        ok(all(c[2] != 'deck' for c in seen), f'{label} R1: the burst is still there when the next turn has opened ({[c for c in seen if c[2] == "deck"][:1]})')
+    ok(pg.evaluate("()=>document.getElementById('b3-fx').children.length") == 0, f'{label} R1: the burst is still there after the turn')
+    ok(not [p for p in W['pops'] if p[0][0] == 'f' and p[1][:1].isdigit()], f'{label} R1: a canvas number is drawn on a monster: {[p for p in W["pops"] if p[0][0] == "f" and p[1][:1].isdigit()][:2]}')
+    ok(not [p for p in W['pops'] if p[1] == 'PET PEEVE'], f'{label}: a Pet Peeve pop-up is drawn')
+    for _ in range(9):   # keep playing until a monster has hit a member: the family's numbers stay canvas pops
+        if [p for p in pg.evaluate('()=>window.__w.pops') if p[0][0] != 'f' and p[1][:1].isdigit()]: break
+        pg.evaluate("()=>{ window.__w.timer = window.__w.timer; b3Use(); }")
+        try: wait_cmd(pg, 90000)
+        except Exception: break
+        pg.wait_for_timeout(300)
+    W['pops'] = pg.evaluate('()=>window.__w.pops')
+    ok(not [p for p in W['pops'] if p[0][0] == 'f' and p[1][:1].isdigit()], f'{label} R1: a canvas number is drawn on a monster later in the fight')
+    famhits = [p for p in W['pops'] if p[0][0] != 'f' and p[1][:1].isdigit()]
+    ok(famhits, f'{label}: no canvas number was drawn on a family member in {len(W["pops"])} pops (the family\'s numbers stay)')
+    print(f'  {label}: burst seen {len(seen)} samples; the family got {len(famhits)} canvas numbers; caption samples {sum(1 for c in W["cap"] if c[3])}')
+    ok(any(c[3] for c in W['cap']), f'{label}: the caption never showed while the move played')
+    # R2: the layer is a sibling of the plates, above every one of them (and of the caption, the cards and the Combo bar)
+    z = pg.evaluate("""() => { const zi = id => { const e = document.getElementById(id); return e ? parseInt(getComputedStyle(e).zIndex) || 0 : -1; }; const fx = document.getElementById('b3-fx'); return {fx: zi('b3-fx'), others: ['b3-plate','b3-strips','b3-cards','b3-combo','b3-cap','b3-end','b3-sheet','b3-turns','b3-tools','b3-list'].map(i => [i, zi(i), document.getElementById(i).parentElement === fx.parentElement]), pe: getComputedStyle(fx).pointerEvents}; }""")
+    for i, zz, sib in z['others']: ok(z['fx'] > zz and sib, f'{label} R2: the hit layer (z {z["fx"]}) is not above #{i} (z {zz}, sibling {sib})')
+    ok(z['pe'] == 'none', f'{label}: the hit layer takes taps')
+
+RP_JS = r"""(pre) => { const R = e => { if (!e) return null; const r = e.getBoundingClientRect(); if (!r.width && !r.height) return null; return {l: r.left, t: r.top, r: r.right, b: r.bottom}; }, q = s => document.querySelector(s);
+  const p = q(pre + '.on'); if (!p) return null; const fs = e => { if (!e) return null; const c = getComputedStyle(e); return [c.fontSize, c.fontWeight].join('|'); };
+  return {panel: R(p), h3: R(p.querySelector('h3')), tiles: [...p.querySelectorAll('.rpt')].map(R), btn: R(p.querySelector('.cont')), btnText: p.querySelector('.cont').textContent, btnOff: p.querySelector('.cont').disabled,
+    names: [...p.querySelectorAll('.rpt b')].map(e => e.textContent), tags: [...p.querySelectorAll('.rpt em')].map(e => e.textContent), ticks: p.querySelectorAll('.rpt .ck').length,
+    imgs: [...p.querySelectorAll('.rpt img')].map(i => i.complete && i.naturalWidth > 0), st: {h3: fs(p.querySelector('h3')), name: fs(p.querySelector('.rpt b')), tag: fs(p.querySelector('.rpt em')), btn: fs(p.querySelector('.cont'))}}; }"""
+
+def check_repick(mp, gp):
+    """R27: the last fight's pick-your-four panel in the storybook look, with every face loaded on its first paint."""
+    n = 0
+    open_mock(mp, 'tagin'); M = mp.evaluate(RP_JS, ['#repick'])
+    open_game(gp, 'start')
+    gp.evaluate("()=>{ const F = B3.F; F.cfg.reserve = ['tnb', 'amy', 'boppy', 'justin']; F.repick = {phase: 2}; b3RepickStart(); }")
+    gp.wait_for_selector('#b3-repick.on', timeout=8000); G = gp.evaluate(RP_JS, ['#b3-repick']); gp.wait_for_timeout(300)
+    snap4(mp, gp, 'repick')
+    ok(M and G, f'pick your four: shown in the mock {bool(M)} and the game {bool(G)}')
+    if not (M and G): return 0
+    n += cmp4('pick your four: panel', M['panel'], G['panel'], ('l', 'r')); n += cmp4('pick your four: title', M['h3'], G['h3'], ('l', 'r'))
+    ok(len(M['tiles']) == len(G['tiles']) == 8, f'pick your four: {len(M["tiles"])} tiles in the mock, {len(G["tiles"])} in the game (eight wanted)')
+    for i in range(min(len(M['tiles']), len(G['tiles']))): n += cmp4(f'pick your four: tile {i}', M['tiles'][i], G['tiles'][i], ('l', 'r', 't', 'b')) if i < 4 else cmp4(f'pick your four: tile {i}', M['tiles'][i], G['tiles'][i], ('l', 'r'))
+    for k in ('h3', 'name', 'tag', 'btn'): ok(M['st'][k] == G['st'][k], f'pick your four: font {k}: mock {M["st"][k]} game {G["st"][k]}')
+    ok(all(G['imgs']) and len(G['imgs']) == 8, f'pick your four: a face is not loaded on first paint: {G["imgs"]}')
+    ok(G['ticks'] == 4 and not G['btnOff'] and G['btnText'] == 'Continue', f'pick your four: four ticks and Continue wanted, got {G["ticks"]} / {G["btnText"]!r}')
+    ok(G['tags'].count('In now') == 4 and G['tags'].count('Bench') == 4 or G['tags'].count('Fresh') == 4, f'pick your four: tags {G["tags"]}')
+    gp.evaluate("()=>{ document.querySelector('#b3-repick .rp-m.on').click(); }"); gp.wait_for_timeout(200); G2 = gp.evaluate(RP_JS, ['#b3-repick'])
+    ok(G2['ticks'] == 3 and G2['btnOff'] and G2['btnText'] == 'Pick 1 more', f'pick your four: after taking one out: {G2["ticks"]} ticks, {G2["btnText"]!r}, disabled {G2["btnOff"]}')
+    inside_ok = gp.evaluate("()=>{ const r = document.getElementById('b3-repick').getBoundingClientRect(), B = document.getElementById('battle').getBoundingClientRect(); return r.left >= B.left && r.right <= B.right && r.top >= B.top && r.bottom <= B.bottom; }")
+    ok(inside_ok, 'pick your four: the panel leaves the screen')
+    gp.evaluate("()=>{ b3RepickClose(); }")
+    return n
+
+def check_stage4(br):
+    ctx = br.new_context(viewport={'width': W0, 'height': H0}, device_scale_factor=1); pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    mk = br.new_context(viewport={'width': W0, 'height': H0}, device_scale_factor=1); mp = mk.new_page(); mp.on('pageerror', lambda e: errs.append('mock ' + str(e)))
+    pg.goto(f'http://127.0.0.1:{PORT}/index.html'); pg.wait_for_function("()=>window.__LE&&window.__LE.b3Lab", timeout=60000)
+    n = check_hit_parity(mp, pg); n += check_repick(mp, pg); n += check_end_sheet_parity(mp, pg); print(f'{n} stage 4 rects compared')
+    check_real_turn(pg, 'NEW 6'); check_real_turn(pg, 'five monsters', five=True)
+    # a reason a move cannot be used is the caption's line while the player picks; it goes when another move is chosen
+    open_game(pg, 'start'); pg.evaluate("()=>{ b3Nope('Grace needs more Pep.'); }"); pg.wait_for_timeout(300)
+    c = pg.evaluate("()=>{ const e = document.getElementById('b3-cap'); const r = e.getBoundingClientRect(); const B = document.getElementById('battle').getBoundingClientRect(); return {on: e.classList.contains('on'), txt: e.textContent, inside: r.left >= B.left && r.right <= B.right && r.top >= B.top && r.bottom <= B.bottom}; }")
+    ok(c['on'] and 'Pep' in c['txt'] and c['inside'], f'a reason is not the caption: {c}')
+    pg.evaluate("()=>{ b3Select(Math.min(1, B3.deck.length - 1)); }"); pg.wait_for_timeout(250)
+    ok(not pg.evaluate("()=>document.getElementById('b3-cap').classList.contains('on')"), 'the reason stays on the caption after another move is chosen')
+    # Details on: the plate and the cards say more (plan section 4); a tap on a member the move cannot aim at opens All details
+    pg.evaluate("()=>{ localStorage.setItem('aot-b3-details','on'); b3Render(); }"); pg.wait_for_timeout(300)
+    d = pg.evaluate("()=>({card: document.querySelector('#b3-cards .pc .ht').textContent, app: document.getElementById('b3-app').classList.contains('det')})")
+    ok(d['app'] and '/' in d['card'], f'Details on: a card reads "{d["card"]}" (wanted HP / max)')
+    pg.evaluate("()=>{ localStorage.setItem('aot-b3-details','off'); b3Render(); }")
+    ok(not errs, f'stage 4 page errors: {errs[:3]}')
+    if PICTURE and SHOTS4:
+        from PIL import Image
+        out = Image.new('RGB', (W0 * 2, H0 * len(SHOTS4)))
+        for i, (a, b) in enumerate(SHOTS4): out.paste(Image.open(a).convert('RGB'), (0, i * H0)); out.paste(Image.open(b).convert('RGB'), (W0, i * H0))
+        d = os.path.join(ROOT, 'claude', 'battleux-mock2', 'port'); os.makedirs(d, exist_ok=True); out.save(os.path.join(d, 'stage4.jpg'), quality=80); print('picture', os.path.join(d, 'stage4.jpg'))
+    ctx.close(); mk.close()
+
+def check_size4(br, name, w, h, rot):
+    """The caption, the end panel and All details at one of the other sizes: on the screen, clear of the turn bar and tools."""
+    ctx = br.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1); pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto(f'http://127.0.0.1:{PORT}/index.html'); pg.wait_for_function("()=>window.__LE&&window.__LE.b3Lab", timeout=60000)
+    for idx in (5, 0):
+        pg.evaluate(OPEN_FIGHT, [idx, rot]); wait_cmd(pg); pg.wait_for_timeout(400)
+        pg.evaluate(HOLD_PLAYING, [1, [['', 'Pushed back']]]); pg.wait_for_timeout(500)
+        o = pg.evaluate("""() => { const R = e => { if (!e) return null; const r = e.getBoundingClientRect(); if (!r.width && !r.height) return null; return {l: r.left, t: r.top, r: r.right, b: r.bottom}; }, q = s => document.querySelector(s);
+          return {B: R(q('#battle')), cap: R(q('#b3-cap.on')), turns: R(q('#b3-turns')), tools: R(q('#b3-tools')), burst: R(q('#b3-fx .burst')), chips: [...document.querySelectorAll('#b3-fx .cp')].map(R), cards: [...document.querySelectorAll('#b3-cards .pc')].map(R), combo: R(q('#b3-combo'))}; }""")
+        tag = f'{name} {w}x{h}{" rotated" if rot else ""} fight {idx}'; B = o['B']
+        ok(o['cap'] is not None and inside(o['cap'], B), f'{tag}: the caption is missing or leaves the screen {o["cap"]}')
+        ok(not hit(o['cap'], o['turns'], 2) and not hit(o['cap'], o['tools'], 2), f'{tag}: the caption covers the turn bar or the tools')
+        for c in o['cards']: ok(not hit(o['cap'], c, 2), f'{tag}: the caption covers a party card')
+        ok(not hit(o['cap'], o['combo'], 2), f'{tag}: the caption covers the Combo bar')
+        ok(o['burst'] is not None, f'{tag}: no burst')
+        pg.evaluate(RELEASE)
+        pg.evaluate("()=>{ b3DoSkip(); }"); pg.wait_for_function("()=>B3.ui==='done'", timeout=60000); pg.wait_for_timeout(400)
+        e = pg.evaluate("""() => { const r = document.getElementById('b3-end').getBoundingClientRect(), B = document.getElementById('battle').getBoundingClientRect(), b = document.querySelector('#b3-end .cont').getBoundingClientRect(); return {r: {l: r.left, t: r.top, r: r.right, b: r.bottom}, B: {l: B.left, t: B.top, r: B.right, b: B.bottom}, btn: b.height}; }""")
+        ok(inside(e['r'], e['B']), f'{tag}: the end panel leaves the screen {e["r"]}'); ok(e['btn'] >= 44, f'{tag}: Continue is {e["btn"]} px tall')
+    ok(not errs, f'{name}: page errors {errs[:2]}')
+    if rot: pg.evaluate("()=>{ if(layout.rotated) toggleLayout(); }")
+    ctx.close()
+
 def main():
     rows = 0
     with sync_playwright() as p:
         br = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+        if '--only4' in sys.argv:   # the checks of stage 4 alone, for a quick run while building it
+            check_stage4(br)
+            if '--sizes' in sys.argv:
+                for name, w, h, rot in SIZES: print('size', name); check_size4(br, name, w, h, rot)
+            br.close(); print('ALL PASS' if not fails else f'{len(fails)} FAILED'); sys.exit(1 if fails else 0)
         mk = br.new_context(viewport={'width': W0, 'height': H0}, device_scale_factor=1); mp = mk.new_page(); gm = br.new_context(viewport={'width': W0, 'height': H0}, device_scale_factor=1); gp = gm.new_page()
         errs = []; gp.on('pageerror', lambda e: errs.append(str(e))); mp.on('pageerror', lambda e: errs.append('mock ' + str(e)))
         gp.goto(f'http://127.0.0.1:{PORT}/index.html'); gp.wait_for_function("()=>window.__LE&&window.__LE.b3Lab", timeout=60000)
@@ -863,9 +1053,11 @@ def main():
         gm.close(); mk.close()
         if STAGE >= 2: check_stage2_duo(br); check_casual_and_places(br)
         if STAGE >= 3: check_stage3(br); check_purge()
+        if STAGE >= 4: check_stage4(br)
         if not QUICK:
             for name, w, h, rot in SIZES:
                 print('size', name, w, h, 'rotated' if rot else ''); check_size(br, name, w, h, rot)
+                if STAGE >= 4: check_size4(br, name, w, h, rot)
         br.close()
     print(f'{rows} rows compared at {W0} x {H0}')
     if fails: print(f'{len(fails)} FAILED'); sys.exit(1)

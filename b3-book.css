@@ -55,13 +55,11 @@
 #b3-tools .tb.on .tg:after{left:16px}
 #battle.v3 #b3-app #b3-tools:focus-within{outline:none}
 #b3-tools .tb:focus-visible{outline:3px solid #fff0bf;outline-offset:1px}
-/* the canvas fills the battle screen on a wide screen; the old list, tray and cards are laid over it (their own look, until the next cards).
+/* the canvas fills the battle screen on a wide screen; the list and the cards are laid over it (their own look, until the next cards).
    Short and upright screens keep the old grid until card c-b3port5 (the packed forms). */
 #battle.v3 #b3-app.sb-wide{background:#1a130d}
 #battle.v3 #b3-app.sb-wide .battle-stage{z-index:0}
 #battle.v3 #b3-app.sb-wide #b3-side{grid-area:1/1/-1/-1;position:absolute;z-index:21;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(20,10,5,.5)}
-#battle.v3 #b3-app.sb-wide #b3-tray{grid-area:1/1/-1/-1;position:absolute;z-index:21;border-radius:12px;box-shadow:0 4px 14px rgba(20,10,5,.5);align-self:auto;margin:0}
-#battle.v3 #b3-app.sb-wide #b3-sheet{z-index:30}
 
 /* ================= the list of moves (card c-b3port2): the mock's #bar, ported rule by rule from claude/battleux-mock2/src/app.css (the #bar block, the Rose, short, upright and pointer rules)
    and callouts.css (block b3storyu and b3storyu2: the ribbon, the Rank dots, the drawn crests). Ids changed to #b3-list; #app.wide, .short, .up are .sb-wide, .sb-short, .sb-up on #b3-app. ================= */
@@ -398,10 +396,6 @@
 #b3-app .pc .seal i{position:absolute;inset:4px;border:1.5px solid #ffe3d8;border-radius:50%}
 #b3-app .mi{position:absolute}
 #b3-app .mi .pen{position:absolute;left:0;top:-24px;padding:1px 8px;border-radius:4px;background:linear-gradient(#ffcf5a,#f09a1c);border:1.5px solid #6a3f0c;color:#3b1d06;font:800 12.5px/16px var(--s-text);white-space:nowrap;animation:b3c-penpulse .7s ease-in-out infinite alternate;box-shadow:0 1px 3px rgba(30,15,5,.5)}
-/* the old tray (until card c-b3port4 replaces it), on a wide screen: a short band beside the turn bar. Hidden while a move is chosen, except to give a reason. */
-#battle.v3 #b3-app #b3-tray{display:block;padding:6px 10px;font-size:12.5px;line-height:1.25;border-radius:12px;box-shadow:0 4px 14px rgba(20,10,5,.5)}
-#battle.v3 #b3-app #b3-tray:not(.log):not(.done):not(.note){display:none}
-#battle.v3 #b3-app #b3-tray.note>:not(.act),#battle.v3 #b3-app #b3-tray.note .act>:not(.top){display:none}
 #b3-app .fp.nmd{width:max-content}
 #battle.v3 #b3-app:not(.det) #b3-cards .dx{display:none}
 #b3-app .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -414,3 +408,56 @@
 #battle.v3 #b3-app.sb-up #b3-tools #b3-sw b>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* short and upright screens, until card c-b3port5 gives the field its packed spots: a plate may stand over part of a monster's picture, so a tap on it reaches the monster under it */
 #battle.v3 #b3-app.sb-short #b3-bar #b3-plate,#battle.v3 #b3-app.sb-up #b3-bar #b3-plate,#battle.v3 #b3-app.sb-short #b3-bar #b3-strips .ms,#battle.v3 #b3-app.sb-up #b3-bar #b3-strips .ms,#battle.v3 #b3-app.sb-short #b3-bar #b3-plate *,#battle.v3 #b3-app.sb-up #b3-bar #b3-plate *{pointer-events:none}
+
+/* ---------- b3port4: what a turn shows (the mock's .fcx, .burst, .chs, #caption, #endp, #sheet; ids are the game's) ---------- */
+#b3-fx{position:absolute;left:0;top:0;width:0;height:0;z-index:985;pointer-events:none}
+#b3-app .fcx{position:absolute;width:0;height:0;z-index:940;pointer-events:none}
+#b3-app .fcx .burst{position:absolute;width:80px;height:84px;transform:translate(-50%,-50%);scale:var(--k,1);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;pointer-events:none}
+#b3-app .fcx .burst svg{position:absolute;left:-28px;top:-14px;width:136px;height:112px}
+#b3-app .fcx .burst b,#b3-app .fcx .burst span{position:relative;font-style:italic;text-transform:uppercase;-webkit-text-stroke:5px #8a2a10;paint-order:stroke fill;color:#ffb21e;background:linear-gradient(#ffe25a 25%,#ff8d10 85%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 2px 1px rgba(60,15,0,.45))}
+#b3-app .fcx .burst b{font:900 64px/.88 var(--s-text);letter-spacing:-3px;transform:skewX(-6deg)}
+#b3-app .fcx .burst span{font:900 22px/1 var(--s-text);letter-spacing:-.4px;transform:rotate(-6deg);margin-top:0}
+#b3-app .fcx .chs{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;transform:translate(-50%,-50%) rotate(-12deg);scale:var(--k,1);pointer-events:none}
+#b3-app .fcx .chs .cp{position:relative;width:112px;height:72px;background:none;border:0;border-radius:0;box-shadow:none;display:flex;align-items:center;justify-content:center;padding:0 6px;text-align:center}
+#b3-app .fcx .chs .cp svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 2px 2px rgba(60,15,0,.4))}
+#b3-app .fcx .chs .cp b{position:relative;display:block;max-width:96px;white-space:normal;font:900 21px/.95 var(--s-text);text-transform:uppercase;color:#fff3d8;-webkit-text-stroke:4px #8a2210;paint-order:stroke fill;letter-spacing:-.2px}
+#b3-app .fcx.land .burst{animation:b3bang .34s cubic-bezier(.2,1.5,.4,1) backwards}
+#b3-app .fcx.land .chs{animation:b3bang .34s .22s cubic-bezier(.2,1.5,.4,1) backwards}
+@keyframes b3bang{0%{opacity:0;scale:calc(var(--k,1)*.25)}60%{opacity:1;scale:calc(var(--k,1)*1.2)}100%{scale:var(--k,1)}}
+#b3-cap{padding:8px 14px;font:700 15px/1.3 var(--s-text);text-align:center;display:none;z-index:25;color:var(--s-ink)}
+#b3-cap.on{display:block;animation:b3capin .18s ease-out}
+@keyframes b3capin{from{opacity:0;transform:translateY(6px)}}
+#b3-end,#b3-sheet{display:none;padding:22px 24px 20px;z-index:40;text-align:center;color:var(--s-ink)}
+#b3-sheet{z-index:45;max-height:calc(100% - 80px);overflow-y:auto;overscroll-behavior:contain}
+#b3-end.on,#b3-sheet.on{display:block;animation:b3capin .25s}
+#b3-sheet[hidden]{display:none}
+#b3-end h3,#b3-sheet h4{margin:0 0 8px;font:900 26px/1.1 var(--s-disp)}
+#b3-sheet h4{font-size:21px;text-align:left}
+#b3-sheet .er,#b3-end .er{display:flex;justify-content:space-between;gap:12px;padding:6px 2px;border-top:1px solid var(--s-rule);font:600 15px/1.3 var(--s-text);text-align:left}
+#b3-sheet .er b.d{white-space:normal;font-weight:500;text-align:right}
+#b3-end .er b{white-space:nowrap}
+#b3-end .cont,#b3-sheet .cont{margin-top:10px;min-height:46px;width:100%;border-radius:23px;background:var(--s-ink);color:var(--s-paper);font:800 17px/1 var(--s-text);text-align:center;cursor:pointer}
+#battle.v3 #b3-app #b3-bar>#b3-fx,#battle.v3 #b3-app #b3-bar>#b3-cap{pointer-events:none}
+#battle.v3 #b3-app.end :is(#b3-turns,#b3-cards,#b3-combo,#b3-plate,#b3-strips,#b3-list){display:none!important}
+/* b3port4: the last fight's "Pick your four" (the mock's #repick; engine/b3-repick.js) */
+#b3-repick{position:absolute;display:none;padding:18px 20px 16px;z-index:40;text-align:center}
+#b3-repick.on{display:block;animation:b3capin .25s}
+#b3-repick h3{margin:0 0 2px;font:900 26px/1.1 var(--s-disp)}
+#b3-repick .rps{margin:0 0 10px;font:600 14px/1.3 var(--s-text)}
+#b3-repick .rpg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#b3-repick .rpt{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:44px;padding:8px 4px 7px;border-radius:12px;border:2px solid rgba(107,69,24,.35);background:rgba(255,248,226,.6);color:var(--s-ink);cursor:pointer}
+#b3-repick .rpt .f{width:52px;height:52px;border-radius:50%;overflow:hidden;border:2px solid #6b4518;margin-bottom:2px}
+#b3-repick .rpt .f img{width:100%;height:100%;object-fit:cover;display:block}
+#b3-repick .rpt b{font:800 15px/1.15 var(--s-text)}
+#b3-repick .rpt em{font:800 12.5px/1.2 var(--s-text);font-style:normal;text-transform:uppercase;letter-spacing:.4px;color:#6d5a3a}
+#b3-repick .rpt em.fr2{color:#1f6b3a}
+#b3-repick .rpt .rh{font:600 12.5px/1.25 var(--s-text)}
+#b3-repick .rpt.on{border-color:#b8791a;background:linear-gradient(#fff3c9,#f7d98a);box-shadow:0 2px 0 #8d5d14}
+#b3-repick .rpt.dim{opacity:.55}
+#b3-repick .rpt .ck{position:absolute;right:6px;top:6px;width:20px;height:20px;border-radius:50%;background:#2f7d46;box-shadow:0 0 0 2px #fff8dc}
+#b3-repick .rpt .ck:after{content:"";position:absolute;left:6px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+#b3-repick .cont{margin-top:12px;min-height:46px;width:100%;border-radius:23px;background:var(--s-ink);color:var(--s-paper);font:800 17px/1 var(--s-text)}
+#b3-repick .cont[disabled]{opacity:.5}
+#b3-repick .rpt{font-family:var(--s-text)}
+#battle.v3 #b3-app #b3-bar>#b3-repick{pointer-events:auto}
+#b3-app .f-panel{border-style:solid;border-color:transparent;border-width:15.1px;border-image:url(art/ui/battle/panel.webp) 38 38 38 38 fill / 15.1px 15.1px 15.1px 15.1px stretch}

@@ -145,7 +145,7 @@ function b3Finish() {
 
 // ---------- The deck opens: the player picks (engine/b3-deck.js) ----------
 function b3OpenDeck() {
-  B3.ui='deck'; battle.state='command'; B3.deck=b3DeckBuild(); B3.sel=b3DeckStart(); B3.look=null; B3.lookNo=''; B3.sheet=null; B3.note='';
+  b3FxClear(); B3.ui='deck'; battle.state='command'; B3.deck=b3DeckBuild(); B3.sel=b3DeckStart(); B3.look=null; B3.lookNo=''; B3.sheet=null; B3.note='';
   b3AimDefault(B3.deck[B3.sel]);
   if(b3Granted()===B3.actor&&B3.F.grant.by) { const t=bxW(B3_FORECAST.freeFrom,{who:b3Name(B3.F.grant.by)}); B3.note=t; const el=$('b3-msg'); if(el) el.textContent=t; }   // a free Skill says whose it is
   b3Render();
@@ -202,7 +202,7 @@ function b3RenderBar(moved) {
 
 function b3Render() {
   if(!B3.F||!B3.view) return;
-  b3StoryPlace(); b3DeckRefresh(); b3PvCompute(); b3RenderBar(); b3RenderCards(); b3RenderCombo(); b3RenderPlates(); bcAppClasses(); b3RenderList(); b3RenderTray(); b3RenderSheet(); b3SyncTools();
+  b3StoryPlace(); b3DeckRefresh(); b3PvCompute(); b3RenderBar(); b3RenderCards(); b3RenderCombo(); b3RenderPlates(); bcAppClasses(); b3RenderList(); b3RenderCap(); b3RenderEnd(); b3RenderSheet(); b3RenderFx(); b3SyncTools();
 }
 
 // WIN NOW (admin option, OPTIONS page, B7.skipBtn): every foe goes down at the next safe moment (between actions) and the fight ends on the

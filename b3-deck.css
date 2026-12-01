@@ -3,157 +3,52 @@
    Markup: index.html #b3-app. Behaviour: engine/b3-deck.js.
    LOOK: the main menu's. Its colours and typefaces are declared once in m2.css on "#m2, #battle.v3 #b3-app"; every colour here is one of those
    variables (or the flavour colour set on an element as --c), none is copied. Plum dusk frames the scene and holds the turn bar; the party, the deck
-   and the tray are paper pages in plum ink. A class "dx" is a detail, shown only while DETAILS is on (#b3-app.det); "nd" shows only while it is off.
+   are paper pages in plum ink. 
    LAYOUT follows the size of #battle, not the window: the game turns the whole stage a quarter turn on an upright phone (html.rotated) and sizes
    it for the Duo, so media queries on the window would see the wrong shape. #battle.v3 is a size container and the breakpoints are @container. */
 #b3-app{display:contents}
-#battle:not(.v3) :is(#b3-bar,#b3-tray,#b3-side,#b3-sheet,#b3-msg){display:none}
+#battle:not(.v3) :is(#b3-bar,#b3-side,#b3-msg){display:none}
 #battle.v3{container-type:size}
 #battle.v3 #b3-app{position:absolute;inset:0;display:grid;overflow:hidden;
   background:var(--dusk);color:var(--ink);font:13px/1.25 var(--text);
   padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
-  --bx-barh:52px;--bx-side:188px;--bx-traymin:150px;
-  --bx-sidew:max(var(--bx-side),calc(100cqw - (100cqh - var(--bx-barh) - var(--bx-traymin)) * 16 / 9));
-  grid-template-columns:minmax(0,1fr) var(--bx-sidew);grid-template-rows:var(--bx-barh) auto minmax(0,1fr);grid-template-areas:"bar side" "scene side" "tray side"}
+  --bx-barh:52px;--bx-side:188px;--bx-restmin:150px;
+  --bx-sidew:max(var(--bx-side),calc(100cqw - (100cqh - var(--bx-barh) - var(--bx-restmin)) * 16 / 9));
+  grid-template-columns:minmax(0,1fr) var(--bx-sidew);grid-template-rows:var(--bx-barh) auto minmax(0,1fr);grid-template-areas:"bar side" "scene side" "rest side"}
 :where(#battle.v3 #b3-app) button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #battle.v3 #b3-app button:focus-visible{outline:3px solid var(--lamp);outline-offset:1px}
 #battle.v3 #b3-app svg.ic{width:1em;height:1em;display:inline-block;vertical-align:-.14em;fill:currentColor;flex:none}
-/* DETAILS: these two rules win over every layout rule (the doubled #battle), so a detail never shows while the switch is off, anywhere */
-#battle#battle.v3 #b3-app:not(.det) :is(#b3-side,#b3-tray) .dx{display:none}
-#battle#battle.v3 #b3-app.det :is(#b3-side,#b3-tray) .nd{display:none}
 
 /* ---- scene: the canvas, unchanged, at 16 to 9 ---- */
 #battle.v3 #b3-app .battle-stage{grid-area:scene;display:block;position:relative;flex:none;width:100%;max-height:none;padding:0;aspect-ratio:16/9;align-self:start;overflow:hidden;background:var(--dusk)}
 #battle.v3 #b3-app #battle-canvas{display:block;width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:16/9;margin:0}
 
 /* (the turn bar and the tools are in b3-book.css since b3port1) */
-/* ---- the DETAILS switch in the deck's header (upright): the menu's switch (.m2-tog), with its word beside it ---- */
 
-/* ---- chips: the menu's pills ---- */
-#battle.v3 #b3-app .bx-chip{display:inline-flex;align-items:center;gap:4px;font:600 12.5px/1.25 var(--text);border-radius:99px;padding:2px 8px;background:var(--shade);color:var(--ink);white-space:nowrap}
-#battle.v3 #b3-app .bx-chip.good{background:var(--goodbg);color:var(--goodink);font-weight:700}
-#battle.v3 #b3-app .bx-chip.bad{background:var(--badbg);color:var(--badink);font-weight:700}
-#battle.v3 #b3-app .bx-chip.gold{background:var(--gold);color:var(--ink);font-weight:800}
-#battle.v3 #b3-app .bx-chip.fl{padding-left:2px}
-#battle.v3 #b3-app .bx-chip .fc{width:18px;height:18px;font-size:10px}
-#battle.v3 #b3-app .bx-chip.btn{cursor:pointer;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(43,26,51,.45);font-weight:700;padding:5px 12px}
-#battle.v3 #b3-app .bx-chip.nm{font:700 13px/1.2 var(--disp);background:transparent;padding-left:0}
-/* a flavour circle: the menu's .m2-fl, the flavour colour behind an ink symbol */
-#battle.v3 #b3-app .fc{flex:none;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--c);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(43,26,51,.55);font-size:13px}
-#battle.v3 #b3-app .fc.gold{--c:var(--gold)}
-#battle.v3 #b3-app .lab{font:700 13px/1 var(--text);color:var(--soft)}
 
 /* ---- side: party + deck, a paper page with the book's gutter shadow on its left edge (.m2-page.r) ---- */
 #battle.v3 #b3-app #b3-side{grid-area:side;display:flex;flex-direction:column;min-height:0;min-width:0;background:linear-gradient(90deg,rgba(120,70,40,.20) 0,rgba(120,70,40,0) 14px),var(--paper)}
-/* whoever is up: the menu's ink ring (.m2-fc chosen); the aimed member: lamplight, the colour of what you picked; a member shown in the tray: shade */
-
-/* ---- tray: a paper page under the scene ---- */
-#battle.v3 #b3-app #b3-tray{grid-area:tray;min-height:0;min-width:0;display:grid;grid-template-columns:minmax(0,1.2fr) 18px minmax(0,1fr);gap:10px;padding:9px 14px 8px;background:var(--paper);box-shadow:inset 0 2px 0 var(--deep);overflow:hidden}
-#battle.v3 #b3-app #b3-tray .arr{align-self:center;color:var(--soft);font:700 18px var(--text);text-align:center}
-#battle.v3 #b3-app .act,#battle.v3 #b3-app .tgt{min-width:0;display:flex;flex-direction:column;gap:5px}
-#battle.v3 #b3-app .act .k,#battle.v3 #b3-app .tgt .k{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-#battle.v3 #b3-app .act p{margin:0;font:400 14.5px/1.35 var(--text);color:var(--ink)}
-#battle.v3 #b3-app .act p.size{font:700 12.5px/1.2 var(--text);color:var(--soft)}
-#battle.v3 #b3-app .act p.top{font:700 13px/1.25 var(--text);color:var(--goldink)}
-#battle.v3 #b3-app .tgt .h{display:flex;align-items:center;gap:8px;min-width:0}
-#battle.v3 #b3-app .tgt .h img,#battle.v3 #b3-app .tgt .h .bx-ph{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none;background:var(--shade);box-shadow:inset 0 0 0 1.5px rgba(43,26,51,.3);display:flex;align-items:center;justify-content:center}
-#battle.v3 #b3-app .tgt .h b{font:800 16px/1.1 var(--disp);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#battle.v3 #b3-app .tgt .note{font:500 12.5px/1.3 var(--text);color:var(--soft)}
-#battle.v3 #b3-app .tgt .note b{color:var(--ink)}
-#battle.v3 #b3-app .tgt .k .lab{align-self:center;font-size:12.5px}
-#battle.v3 #b3-app #b3-tray.log{grid-template-columns:1fr;align-content:center}
-#battle.v3 #b3-app #b3-tray .logline{font:700 17px/1.3 var(--disp);text-align:center;color:var(--ink);max-height:100%;overflow:hidden}
-#battle.v3 #b3-app #b3-tray .logline small{display:block;font:600 13px/1.3 var(--text);color:var(--soft);margin-top:4px}
-#battle.v3 #b3-app #b3-tray.done{grid-template-columns:minmax(0,1fr) auto;align-items:center}
-#battle.v3 #b3-app .bx-go{min-height:44px;padding:0 26px;border-radius:22px;background:var(--ink);color:var(--cream);font:800 16px/1 var(--disp);text-align:center}
-
-/* ---- the full list for one unit: a cream sheet over the scene and the tray (.m2-sheet) ---- */
-#battle.v3 #b3-app #b3-sheet{grid-area:2/1/4/2;z-index:6;overflow-y:auto;overscroll-behavior:contain;background:var(--cream);box-shadow:0 -6px 18px rgba(43,26,51,.28);padding:12px 14px;color:var(--ink)}
-#battle.v3 #b3-app #b3-sheet[hidden]{display:none}
-#battle.v3 #b3-app .bx-sheet-in{display:grid;gap:0;max-width:720px;margin:0 auto}
-#battle.v3 #b3-app .sh-h{display:flex;align-items:center;gap:10px;padding-bottom:8px}
-#battle.v3 #b3-app .sh-h b{font:800 22px/1.1 var(--disp);letter-spacing:-.015em}
-#battle.v3 #b3-app .sh-h span{font:600 13.5px/1 var(--text);color:var(--soft);margin-right:auto}
-#battle.v3 #b3-app .sh-r{border-top:1.5px solid var(--rule);padding:8px 0}
-#battle.v3 #b3-app .sh-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#battle.v3 #b3-app .sh-t b{font:700 16px/1.15 var(--disp)}
-#battle.v3 #b3-app .sh-t i{font:600 12.5px/1 var(--text);font-style:normal;color:var(--soft)}
-#battle.v3 #b3-app .sh-r p{margin:4px 0 0;font:400 14px/1.35 var(--text);color:var(--ink)}
-
 /* ================= desktop and big screens ================= */
 @container (min-width:1100px) and (min-height:640px){
-#battle.v3 #b3-app{font-size:15px;--bx-barh:62px;--bx-side:clamp(320px,26vw,400px);--bx-traymin:190px}
-#battle.v3 #b3-app #b3-tray{padding:16px 22px;gap:16px;grid-template-columns:minmax(0,1.2fr) 24px minmax(0,1fr)}
-#battle.v3 #b3-app .act p{font-size:17px}
-#battle.v3 #b3-app .bx-chip{font-size:14px;padding:3px 10px}
-#battle.v3 #b3-app .tgt .h b{font-size:20px}
-#battle.v3 #b3-app .tgt .h img,#battle.v3 #b3-app .tgt .h .bx-ph{width:40px;height:40px}
-#battle.v3 #b3-app .tgt .note{font-size:14px}
-#battle.v3 #b3-app #b3-tray .logline{font-size:22px}
+#battle.v3 #b3-app{font-size:15px;--bx-barh:62px;--bx-side:clamp(320px,26vw,400px);--bx-restmin:190px}
 }
 /* ================= held upright (phone, Duo folded) ================= */
 @container (orientation:portrait){
-#battle.v3 #b3-app #b3-sheet{grid-area:2/1/5/2}
-#battle.v3 #b3-app{--bx-barh:44px;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--bx-barh) auto auto auto minmax(0,1fr);grid-template-areas:"bar" "scene" "party" "tray" "deck"}
+#battle.v3 #b3-app{--bx-barh:44px;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--bx-barh) auto auto auto minmax(0,1fr);grid-template-areas:"bar" "scene" "party" "rest" "deck"}
 #battle.v3 #b3-app #b3-side{display:contents}
 /* upright the cards are a quarter of the width: face, name and the HP bar (the bar is the prominent one; the number is in All details) */
-#battle.v3 #b3-app #b3-tray{grid-template-columns:minmax(0,1fr);gap:4px;padding:6px 10px 5px;min-height:84px;align-content:start;box-shadow:inset 0 1.5px 0 var(--rule)}
-#battle.v3 #b3-app .act p.full{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#battle.v3 #b3-app #b3-tray.open .act p.full{-webkit-line-clamp:unset;display:block}
-#battle.v3 #b3-app .act p.size{display:none}
-#battle.v3 #b3-app .tgt .k{flex-wrap:nowrap;overflow:hidden}
-#battle.v3 #b3-app #b3-tray.open .tgt .k{flex-wrap:wrap}
-#battle.v3 #b3-app #b3-tray .arr{display:none}
-#battle.v3 #b3-app .act p{font-size:13.5px;line-height:1.3}
-#battle.v3 #b3-app .tgt{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:6px;border-top:1.5px solid var(--rule);padding-top:4px;overflow:hidden}
-#battle.v3 #b3-app #b3-tray.open .tgt{flex-wrap:wrap}
-#battle.v3 #b3-app .tgt .h{flex:none;gap:5px}
-#battle.v3 #b3-app .tgt .h img,#battle.v3 #b3-app .tgt .h .bx-ph{width:22px;height:22px}
-#battle.v3 #b3-app .tgt .h b{font-size:13.5px}
-#battle.v3 #b3-app .tgt .note{display:none}
-#battle.v3 #b3-app #b3-tray.open .tgt .note{display:block}
-#battle.v3 #b3-app .tgt .k.info,#battle.v3 #b3-app .tgt .k.dx{display:none}
-#battle.v3 #b3-app #b3-tray.open .tgt .k.info{display:flex}
-#battle.v3 #b3-app.det #b3-tray.open .tgt .k.dx{display:flex}
-#battle.v3 #b3-app #b3-tray .logline{font-size:15px}
 }
 @container (orientation:portrait) and (max-height:720px){
 #battle.v3 #b3-app{--bx-barh:38px;font-size:12px}
-#battle.v3 #b3-app #b3-tray{min-height:72px;padding:5px 10px 4px}
-#battle.v3 #b3-app .act p{font-size:13px}
 }
-/* ================= phone on its side: no room under the scene, the tray is a paper caption on the sky ================= */
+/* ================= phone on its side: no room under the scene, the caption box is on the sky ================= */
 @container (orientation:landscape) and (max-height:430px){
-#battle.v3 #b3-app #b3-sheet{grid-area:2/1/3/2}
 #battle.v3 #b3-app{--bx-barh:32px;--bx-side:204px;--bx-sidew:max(var(--bx-side),calc(100vw - var(--sl,0px) - var(--sr,0px) - (100vh - var(--bx-barh)) * 16 / 9));grid-template-rows:var(--bx-barh) minmax(0,1fr);grid-template-areas:"bar side" "scene side";font-size:12px}
-#battle.v3 #b3-app #b3-tray{grid-area:scene;align-self:start;z-index:3;margin:5px;border-radius:12px;background:var(--cream);box-shadow:0 4px 14px rgba(43,26,51,.35);padding:6px 10px;gap:8px;grid-template-columns:minmax(0,1.3fr) 12px minmax(0,1fr)}
-#battle.v3 #b3-app .act p{font-size:12.5px;line-height:1.25}
-#battle.v3 #b3-app .act p.full,#battle.v3 #b3-app .act p.size{display:none}
-#battle#battle.v3 #b3-app #b3-tray .act p.brief{display:block}
-#battle.v3 #b3-app .tgt .k.info,#battle.v3 #b3-app .tgt .k.dx,#battle.v3 #b3-app .tgt .note{display:none}
-#battle.v3 #b3-app .tgt .k{flex-wrap:nowrap;overflow:hidden}
-#battle.v3 #b3-app .tgt .h img,#battle.v3 #b3-app .tgt .h .bx-ph{width:20px;height:20px}
-#battle.v3 #b3-app .tgt .h b{font-size:13px}
-#battle.v3 #b3-app .tgt{gap:3px}
-#battle.v3 #b3-app #b3-tray .arr{font-size:13px}
-#battle.v3 #b3-app #b3-tray.log{grid-template-columns:1fr}
-#battle.v3 #b3-app #b3-tray .logline{font-size:13px}
-#battle.v3 #b3-app #b3-tray .logline small{display:none}
 }
-/* Duo folded on its side: a band exists, keep the tray under the scene but tighter */
+/* Duo folded on its side: a band exists, the band under the scene is tighter */
 @container (orientation:landscape) and (min-height:431px) and (max-width:760px){
-#battle.v3 #b3-app{--bx-barh:36px;--bx-side:184px;--bx-traymin:112px;font-size:12px}
-#battle.v3 #b3-app #b3-tray{padding:6px 10px;gap:6px}
-#battle.v3 #b3-app .act p{font-size:13px;line-height:1.25}
-#battle.v3 #b3-app .tgt .note,#battle.v3 #b3-app .tgt .k.info,#battle.v3 #b3-app .act p.size{display:none}
-#battle.v3 #b3-app #b3-tray:not(.open) .act p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-#battle.v3 #b3-app #b3-tray:not(.open) .tgt .k{flex-wrap:nowrap;overflow:hidden}}
-/* a member or monster the player tapped (not the move's target): what it carries, even where the tray is one line (after the
-   size rules on purpose: they hide .k.info and the note) */
-#battle.v3 #b3-app .tgt.look{flex-wrap:wrap}
-#battle.v3 #b3-app .tgt.look .k.info{display:flex;flex-wrap:wrap}
-#battle.v3 #b3-app .tgt.look .note{display:block}
-
+#battle.v3 #b3-app{--bx-barh:36px;--bx-side:184px;--bx-restmin:112px;font-size:12px}
+}
 /* ---- the story's victory card over a new-battle fight (engine/feel.js b7ShowCard, markup shared with battle 2, so only the look changes and only
    under #battle.v3): a paper card on a dusk veil, the menu's type, the XP bars in the menu's gold ---- */
 #battle.v3 .b7-card{background:color-mix(in srgb,var(--dusk) 62%,transparent)}
@@ -178,20 +73,3 @@
 #battle.v3 .b7-note.gold{color:var(--goldink)}
 #battle.v3 .b7-foot{font:600 13px var(--text);letter-spacing:0;color:var(--soft)}
 #battle.v3 .b7-tap{color:var(--soft)}
-
-/* ---- stage 22, chapter 20: pick your four again (engine/b3-repick.js). A paper page over the whole battle screen, the menu's colours ---- */
-#battle.v3 #b3-app #b3-repick{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;gap:10px;padding:14px 12px;overflow:auto;background:var(--dusk);color:var(--cream)}
-#battle.v3 #b3-app #b3-repick .rp-head{display:flex;flex-direction:column;gap:4px}
-#battle.v3 #b3-app #b3-repick .rp-ph{font:800 20px var(--disp);letter-spacing:.04em;color:var(--lamp)}
-#battle.v3 #b3-app #b3-repick .rp-sub{font:13px/1.3 var(--text);opacity:.9}
-#battle.v3 #b3-app #b3-repick .rp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px}
-#battle.v3 #b3-app #b3-repick .rp-m{display:flex;flex-direction:column;gap:2px;min-height:64px;padding:8px 10px;border-radius:10px;background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 2px transparent}
-#battle.v3 #b3-app #b3-repick .rp-m.on{box-shadow:inset 0 0 0 3px var(--lamp);background:var(--cream)}
-#battle.v3 #b3-app #b3-repick .rp-m.ko{opacity:.6}
-#battle.v3 #b3-app #b3-repick .rp-n{font:800 15px var(--disp)}
-#battle.v3 #b3-app #b3-repick .rp-t{font:700 11px var(--text);letter-spacing:.06em;opacity:.8}
-#battle.v3 #b3-app #b3-repick .rp-h,#battle.v3 #b3-app #b3-repick .rp-p{font:12px var(--text)}
-#battle.v3 #b3-app #b3-repick .rp-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
-#battle.v3 #b3-app #b3-repick .rp-count{font:700 13px var(--text)}
-#battle.v3 #b3-app #b3-repick .rp-go{min-width:132px;min-height:44px;padding:10px 16px;border-radius:12px;background:var(--lamp);color:var(--ink);font:800 15px var(--disp);text-align:center}
-#battle.v3 #b3-app #b3-repick .rp-go:disabled{opacity:.4;cursor:default}
