@@ -13869,7 +13869,7 @@
    "id": "c-b3port2b",
    "tag": "b3port2b",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle System",
    "title": "Battle screen in the game 2b: selected move and scroll",
    "next": "Waits on Tom's look at the mock (card t-b3storyv-play). Then redoes the list in the game from mock build b3storyv: plan lines R29 to R35.",
@@ -13892,14 +13892,30 @@
     {
      "d": "2026-12-01",
      "t": "Added by b3storyv: Tom's 12-01 comp replaces the ribbon that stage 2 (b3port2) built."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Unblocked: Battle screen mock: selected move and detail scroll is done."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Answer from \"Battle screen mock: selected move and detail scroll\": All good"
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Auto-start: Tom answered, so this card starts by itself."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "auto": true,
-   "waiting_on": "tom",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFnDLbtDuFgLw49f1s",
+    "url": "https://claude.ai/code/cse_01RXeukG2xrpW6ywwve4tUyf",
     "opening": "not started"
-   }
+   },
+   "started_at": "2026-12-01T17:01:07+00:00"
   },
   {
    "id": "t-b3storyv-play",
@@ -13931,7 +13947,11 @@
     }
    ],
    "done": "2026-12-01",
-   "answer": "All good"
+   "answer": "All good",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFnDLbtDuFgLw49f1s",
+    "opening": "unknown"
+   }
   },
   {
    "id": "t-wanpause-stage-rose-dtmcutin",
@@ -14342,6 +14362,29 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "b-board-b3storyvok",
+   "tag": "board-b3storyvok",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-01",
+   "theme": "Battle System",
+   "title": "Tom's okay on the battle screen mock is recorded, so the game card c-b3port2b can start",
+   "next": "Done: Tom's okay on the battle screen mock is recorded, so the game card c-b3port2b can start",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFnDLbtDuFgLw49f1s",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-b3storyvok. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
@@ -14366,6 +14409,25 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFnDLbtDuFgLw49f1s",
+   "title": "Battle screen in the game 2b: selected move and scroll",
+   "first": "2026-12-01T08:34:37-08:00",
+   "last": "2026-12-01T09:00:14-08:00",
+   "tags": [
+    "b3port_test",
+    "board-b3portw",
+    "board-chainstart",
+    "board-b3storyvok"
+   ],
+   "cards": [
+    "c-b3port2b",
+    "c-b3port3",
+    "b-board-chainstart",
+    "t-b3storyv-play",
+    "b-board-b3storyvok"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukErne92E1i87HZCNk1",
    "title": "Candy Crusher video lengths: 3, 4, 5 and 7 seconds",
    "first": "2026-11-30T20:37:17-08:00",
@@ -14384,22 +14446,6 @@
     "b-board-animreset",
     "c-candylick",
     "b-board-partsflow"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFnDLbtDuFgLw49f1s",
-   "title": "Battle screen in the game 2b: selected move and scroll",
-   "first": "2026-12-01T08:34:37-08:00",
-   "last": "2026-12-01T08:55:58-08:00",
-   "tags": [
-    "b3port_test",
-    "board-b3portw",
-    "board-chainstart"
-   ],
-   "cards": [
-    "c-b3port2b",
-    "c-b3port3",
-    "b-board-chainstart"
    ]
   },
   {
@@ -22388,8 +22434,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "e33fbf8f554b6c6b36f2ebb2f90db1187fe3f3de",
- "synced_at": "2026-12-01T16:58:18+00:00",
+ "synced": "79d935488ec850d2e92d50d8434f390f713a09b7",
+ "synced_at": "2026-12-01T17:01:08+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
