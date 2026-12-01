@@ -160,6 +160,15 @@ function mcJingle(id) {
   MC.jingle={id,end:c.currentTime+MC_TRACKS[id][1]+.25}; MC.jingleDone=true;
   return true;
 }
+// candystageb: a move's own music (the stage step `music`, Ice Cream Fling's truck jingle). It plays like a jingle for its length and the battle track comes back after it, but the fight is not over, so (unlike mcJingle) nothing stays quiet.
+// Returns true when it started (or was stopped), false when it cannot play yet: not loaded (it is asked for), no sound, or no mp3 yet (a track not in MC_TRACKS), so the move plays silent until the track exists.
+function mcMoveMusic(id,on) {
+  const c=sound.ctx; if(!c) return false;
+  if(!on) { if(MC.jingle&&MC.jingle.move) { MC.jingle.end=0; MC.jingle=null; } return true; }
+  if(!music.on||!sound.enabled||document.hidden||!mcOk(id)) return false;
+  if(!mcBuf(id)) { mcLoad(id); return false; }
+  MC.jingle={id,end:c.currentTime+MC_TRACKS[id][1]+.25,move:true}; return true;
+}
 { const w=sfx.win,l=sfx.lose;
   sfx.win=function() { if(MC.lastWant==='ns_boss'&&mcJingle('ns_win')) return; if(mcJingle('victory')) return; return w.apply(this,arguments); };
   sfx.lose=function() { if(mcJingle('defeat')) return; return l.apply(this,arguments); }; }
@@ -219,4 +228,4 @@ function clipTick() {
   return true;
 }
 
-if(window.__LE) Object.assign(window.__LE,{MC,MC_TRACKS,clipTick,clipWanted});
+if(window.__LE) Object.assign(window.__LE,{MC,MC_TRACKS,clipTick,clipWanted,mcMoveMusic});

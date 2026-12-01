@@ -7,14 +7,14 @@ ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB=os.path.join(ROOT,'data','stage2','vfx-library-v11.json')
 EXTRA_FX=['vfx_red_stud_led_ping']
 MOTIONS=['strike','cast','throw','give']
-STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','cutin','say','status','guest']   # candystagea: status (the move shows its held status beat now) and guest (another person stands beside the mover and plays her own videos); movefile1; nerdstoss1: say (the mover speaks one of their lines): freeze (a hold on one hit) and cutin (the close-up banner)
+STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','cutin','say','status','guest','spot','sprinkles','music']   # candystageb: spot (a spotlight on the mover), sprinkles (a rain of them over the whole screen), music (a Music Library track plays as a jingle); candystagea: status (the move shows its held status beat now) and guest (another person stands beside the mover and plays her own videos); movefile1; nerdstoss1: say (the mover speaks one of their lines): freeze (a hold on one hit) and cutin (the close-up banner)
 ON_WORDS=['auto','target','each_target','self','each_ally','field']
 APPROACH=['auto','stay','run']
 SECTIONS=['start','body','timing','stage','effects','answer','note','assembly']
 WHO_PARAMS={'chainTargets','dualFlavor','targetIds','targetId','allyIds','targetAllyIds','targetAllyId','startPos','endPos','targetEnemyId','rewindAllyId','offenderEnemyId'}
 # the ranges of plan section b.2 for a stage step's numbers
 STEP_RANGE={'dur':(0.05,6),
-  'hold':(0.1,8),'ms':(20,500),'in':(0.05,4),'out':(0.05,4),'arc':(0,120),'amp':(0,12),'amount':(0,0.95),'size':(1,4),'px':(0,40),'n':(1,40)}
+  'hold':(0.1,8),'ms':(20,500),'in':(0.05,4),'out':(0.05,4),'arc':(0,120),'amp':(0,12),'amount':(0,0.95),'size':(1,4),'px':(0,40),'n':(1,120)}
 LASTING_DO=['place','hover','surround','glow']
 EM_DASH=chr(0x2014)
 def split_top(s):
@@ -137,7 +137,7 @@ def check_stage(st,path,C,E,W):
         for i,s in enumerate(lst):
             q='%s[%d]'%(p,i)
             if not isinstance(s,dict): E.append(q+': must be an object'); continue
-            if s.get('do') not in STAGE_DO: E.append('%s.do: %r is not one of the 18 actions'%(q,s.get('do')))
+            if s.get('do') not in STAGE_DO: E.append('%s.do: %r is not one of the 21 actions'%(q,s.get('do')))
             if 'at' in s and not at_ok(s['at']): E.append(q+'.at: seconds, a mark name, {pic}, {mark, plus} or {step, plus}')
             for k,(lo,hi) in STEP_RANGE.items():
                 if k in s and isnum(s[k]): _rng(s[k],lo,hi,q+'.'+k,E)
@@ -148,6 +148,7 @@ def check_stage(st,path,C,E,W):
             for kk in ('if_target_has','unless_target_has'):
                 if kk in s and not(isinstance(s[kk],list) and s[kk] and all(isinstance(x,str) and x for x in s[kk])): E.append('%s.%s: a list of status ids'%(q,kk))
             if s.get('do')=='cutin' and not s.get('asset'): E.append(q+'.asset: a cut-in needs the object that is its close-up picture')
+            if s.get('do')=='music' and not(s.get('stop') is True or (isinstance(s.get('track'),str) and re.match(r'^[a-z0-9_]+$',s['track']))): E.append(q+'.track: a music step names a Music Library track id, or has stop: true')
             if s.get('do')=='say' and not(isinstance(s.get('kind'),str) and s['kind']): E.append(q+'.kind: a say step names the line kind (a key of the mover in data/lines.js)')
             if 'who' in s and not(s.get('do')=='say' and isinstance(s['who'],str) and re.match(r'^[a-z][a-z_]*$',s['who'])): E.append(q+'.who: only a say step has it, the id of another speaker of data/lines.js')
             if 'if_carrier' in s and s['if_carrier'] is not True: E.append(q+'.if_carrier: true (the step runs only when a family member got the buff)')
@@ -191,7 +192,7 @@ def check_stage(st,path,C,E,W):
             if not isinstance(th,dict): E.append(q+'.then: must be an object')
             else:
                 if th.get('beat') not in ('react','intercept'): E.append(q+'.then.beat: react or intercept')
-                if 'do' in th and th['do'] not in STAGE_DO: E.append('%s.then.do: %r is not one of the 18 actions'%(q,th['do']))
+                if 'do' in th and th['do'] not in STAGE_DO: E.append('%s.then.do: %r is not one of the 21 actions'%(q,th['do']))
                 for k,(lo,hi) in STEP_RANGE.items():
                     if k in th and isnum(th[k]): _rng(th[k],lo,hi,q+'.then.'+k,E)
                 if th.get('asset'): refs.append((q+'.then',th['asset']))

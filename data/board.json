@@ -5537,7 +5537,6 @@
      "stage-rose-whoopee",
      "rose-tacklelunge",
      "rose-lavahop",
-     "rose-doublelamby",
      "rose-pretzel",
      "rose-boomerang",
      "rose-citadel",
@@ -5586,6 +5585,10 @@
     {
      "d": "2026-11-30",
      "t": "Retired by candycrusher (c-candycrusher): the run ended on 2026-11-26, and three of its jobs (rose-tacklelunge, rose-lavahop, rose-doublelamby) are now Candy Crusher prompts that Tom makes himself in the Battle Guide. Rose's other moves are made in the Battle Guide too."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "candystageb: the Double Lamby and Don't Tell Mom video jobs were deleted from wangen-jobs.json (Ice Cream Fling is built from Tom's own videos), so 1 job name(s) were dropped from this retired card."
     }
    ],
    "wgen": {
@@ -13412,9 +13415,6 @@
    "next": "Retired: the old way of making a move (one pipeline job per clip, automatic re-rolls) is replaced by the Build tab of the Move Workbench (claude/parts-flow-plan.md). Don't Tell Mom is remade part by part in the Build tab.",
    "wan": {
     "jobs": [
-     "rose-dtm-bite",
-     "rose-dtm-fling",
-     "rose-dtm-guilty",
      "stage-rose-sugarburst",
      "stage-rose-scoop"
     ],
@@ -13454,6 +13454,10 @@
     {
      "d": "2026-12-01",
      "t": "Retired by partsflow1: the old way of making a move (one pipeline job per clip, automatic re-rolls) is replaced by the Build tab of the Move Workbench (claude/parts-flow-plan.md). Don't Tell Mom is remade part by part in the Build tab."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "candystageb: the Double Lamby and Don't Tell Mom video jobs were deleted from wangen-jobs.json (Ice Cream Fling is built from Tom's own videos), so 3 job name(s) were dropped from this retired card."
     }
    ],
    "wgen": {

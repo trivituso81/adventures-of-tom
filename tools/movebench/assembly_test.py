@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""movebench/assembly_test.py (movefile1): a move made of parts (docs/MOVE_FILES.md) plays as its file says. Plays Just One Lick and Don't Tell Mom in the bench's stub fight with the clips and pictures
-not made yet standing in, and checks:
+"""movebench/assembly_test.py (movefile1): a move made of parts (docs/MOVE_FILES.md) plays as its file says. Plays Just One Lick, Ice Cream Fling and Nerds Toss in the bench's stub fight, and checks:
   - Just One Lick: a lick part, a whack part played twice; two hits, each at its own whack mark with a freeze, a burst and a knock; the words at the second; the move is 1.7 to 4.3 s long;
-  - Don't Tell Mom: three parts (bite, fling, guilty smile), no cut-in (Tom 2026-12-01), six hits one after the other each with a freeze, and a bigger last hit; the move is 6 to 10 s long (the Capstone limit);
+  - Ice Cream Fling (candystageb): five parts from Tom's three videos, the game flies the tower and the cone off the top, five scoops and the cone are six hits each with a freeze, dusk and a spotlight, sprinkles; 9.5 to 10 s;
   - partsflow4: a speed per part (parts[].speed): the clip view, the row, and Just One Lick played with the lick part at 2 and at .5;
   - the order of the parts and of the hits, no game fault, and `freeze` holds for the length the file says (24 fps frames);
   - in the real game (no Workbench, no Lab) the plain clip row plays while the clips are not made, and so it does when the parts are taken away from the file;
@@ -32,14 +31,18 @@ with sync_playwright() as pw:
     check('Just One Lick: a freeze, a burst and a knock at each hit', len(steps_of(a, 'freeze')) == 2 and len(steps_of(a, 'pop')) == 2 and len(steps_of(a, 'foe')) == 2, a['stage'])
     check('Just One Lick: the words land with the second hit', [s['t'] for s in a['stage'] if s['do'] == 'words'] == [steps_of(a, 'freeze')[1]], a['stage'])
     check('Just One Lick: 1.7 to 4.3 s long (the Basic limit is 4 s, Tom 2026-12-01; the pocket clip at both ends makes it about 3.9 s, and the approach run is not counted in the limit)', 1.7 <= a['len'] <= 4.3, a['len'])
-    check("Don't Tell Mom plays", b.get('finished') and not b.get('faults'), b)
-    hb = [x['t'] for x in b['beats']]
-    check("Don't Tell Mom: six hits, in order", len(hb) == 6 and all(hb[i] < hb[i + 1] for i in range(5)), hb)
-    check("Don't Tell Mom: three parts in order", b['run']['marks']['bite.chomp'] < b['run']['marks']['fling.release'] < b['run']['marks']['guilty.smile'], b['run']['marks'])
-    check("Don't Tell Mom: the first thing flies at the release", abs(steps_of(b, 'fly')[0] - b['run']['marks']['fling.release']) < .1, (steps_of(b, 'fly'), b['run']['marks']))
-    check("Don't Tell Mom: six things fly, six freezes, no cut-in, a flash", len(steps_of(b, 'fly')) == 6 and len(steps_of(b, 'freeze')) == 6 and len(steps_of(b, 'cutin')) == 0 and len(steps_of(b, 'flash')) == 1, [s['do'] for s in b['stage']])
-    check("Don't Tell Mom: the smile comes after the last hit", b['run']['marks']['guilty.smile'] > hb[-1], hb)
-    check("Don't Tell Mom: the last freeze is the longest", b['hold'][-1]['dur'] > max(h['dur'] for h in b['hold'][:-1]), b['hold'])
+    check('Ice Cream Fling plays', b.get('finished') and not b.get('faults'), b)
+    hb = [x['t'] for x in b['beats']]; mb = b['run']['marks']; fb = [s for s in b['stage'] if s['do'] == 'fly']; dr = [s for s in b['stage'] if s['do'] == 'drop']
+    check('Ice Cream Fling: six hits, in order, each at the landing of its own thing (five scoops, then the cone)', len(hb) == 6 and all(hb[i] < hb[i + 1] for i in range(5)) and [s['id'] for s in dr] == ['s1', 's2', 's3', 's4', 's5', 'c6'] and all(dr[i]['t'] < hb[i] for i in range(6)), (hb, dr))
+    check('Ice Cream Fling: five parts in order (take out, announce, fling, cone too, proud)', mb['take.cone'] < mb['announce.line'] < mb['fling.release'] < mb['coneto.release'] < mb['coneto.end'] < mb['proud.line'], mb)
+    check('Ice Cream Fling: the game flies the scoop tower at the fling release and the empty cone at the cone release, off the top of the screen', [s['id'] for s in fb] == ['tower', 'conefly'] and abs(fb[0]['t'] - mb['fling.release']) < .1 and abs(fb[1]['t'] - mb['coneto.release']) < .1, (fb, mb))
+    check('Ice Cream Fling: the scoops come after the cone has gone, the cone last, and the proud part after the last hit', dr[0]['t'] >= mb['coneto.end'] - .05 and dr[5]['t'] > dr[4]['t'] and mb['proud.line'] > hb[-1], (dr, mb, hb))
+    check('Ice Cream Fling: six freezes, the last the longest, a white flash and the sprinkles at the last hit', len(steps_of(b, 'freeze')) == 12 and b['hold'][-1]['dur'] > max(h['dur'] for h in b['hold'][:-1]) and len(steps_of(b, 'flash')) == 1 and len(steps_of(b, 'sprinkles')) == 1 and abs(steps_of(b, 'flash')[0] - hb[-1]) < .1 and abs(steps_of(b, 'sprinkles')[0] - hb[-1]) < .1, (b['hold'], steps_of(b, 'flash'), steps_of(b, 'sprinkles'), hb))
+    check('Ice Cream Fling: dusk and a spotlight come on at the start and go off near the end; the jingle starts at 0; no cut-in; two lines are said', len(steps_of(b, 'spot')) == 2 and steps_of(b, 'spot')[0] < .1 and steps_of(b, 'spot')[1] > 9 and steps_of(b, 'music') and steps_of(b, 'music')[0] < .1 and not steps_of(b, 'cutin') and len(steps_of(b, 'say')) == 2, [(s['do'], s['t']) for s in b['stage'] if s['do'] in ('spot', 'music', 'cutin', 'say', 'dim')])
+    spec = pg.evaluate("()=>JSON.parse(JSON.stringify(msLive('move:double_lamby_return_cart_blitz').assembly.stage.steps))")
+    fl = [s for s in spec if s['do'] == 'pop' and s.get('if_target_has') == ['flustered']]; pl = [s for s in spec if s['do'] == 'pop' and s.get('unless_target_has') == ['flustered']]
+    check('Ice Cream Fling: on a Flustered monster each burst is bigger than the last, gold, and bigger than the plain one at the same hit', len(fl) == 6 and len(pl) == 6 and all(fl[i]['scale'] < fl[i + 1]['scale'] for i in range(5)) and all(f['scale'] > p['scale'] and f['tint'] == '#ffd34d' for f, p in zip(fl, pl)), (fl, pl))
+    check('Ice Cream Fling: 9.5 to 10 s long (the Capstone limit and target is 10 s, Tom 2026-12-01)', 9.5 <= b['len'] <= 10, b['len'])
     # nerdstoss1: Nerds Toss, built from Tom's two videos (take-out, fastball): present, three tosses, the take-out played backward
     NT = 'move:the_floor_is_lava'; c = pg.evaluate('(id)=>B3BENCH.golden(id)', NT); hc = [x['t'] for x in c['beats']]; mc = c['run']['marks']
     check('Nerds Toss plays', c.get('finished') and not c.get('faults'), c)
@@ -93,9 +96,10 @@ with sync_playwright() as pw:
     # the file without its parts is the move it was: the plain row (one clip) answers, not the parts
     r = pg.evaluate("""()=>{const out={}; for(const id of ['move:lamb_tuck_ankle_tackle','move:double_lamby_return_cart_blitz']){ const R=msStageRow(id); out[id]={parts:!!(R&&R.parts), assembling:!!(R&&R.assembling)};
       const s=JSON.parse(JSON.stringify(msLive(id))); delete s.assembly; msSet(id,s); const P=msStageRow(id); out[id].plain={parts:!!(P&&P.parts), clip:P&&P.body&&P.body.clip}; msReset(); } return out;}""")
-    check(DTM + ': outside the Workbench and the Lab (the real game) its clips are not all made, so the plain clip row answers', not r[DTM]['parts'] and not r[DTM]['assembling'] and r[DTM]['plain']['clip'], r[DTM])
+    # candystageb: Ice Cream Fling has all its clips (Tom's own videos) and pictures, so the real game plays the assembly
     # ownclips1: Just One Lick has all its clips (Tom's own videos) and its still, so the real game plays the assembly
-    check(JOL + ': every clip and still is baked, so the real game plays the parts', r[JOL]['parts'] and r[JOL]['assembling'], r[JOL])
+    for id in (JOL, DTM):
+        check(id + ': every clip and still is baked, so the real game plays the parts', r[id]['parts'] and r[id]['assembling'], r[id])
     for id in (JOL, DTM):
         check(id + ': without its parts the plain clip row plays', not r[id]['plain']['parts'] and r[id]['plain']['clip'], r[id])
     # the Workbench: the parts section and a picture of each move in the middle, in both orientations
@@ -106,7 +110,7 @@ with sync_playwright() as pw:
             p2.wait_for_selector('#wbstg', state='attached', timeout=90000)
             if tag == 'upright':
                 n = p2.evaluate("()=>document.querySelectorAll('#s-parts .wbpart').length"); pr = p2.evaluate("()=>[...document.querySelectorAll('#s-parts .wbpartpr')].filter(x=>x.textContent.indexOf('MOTION')>=0).length")
-                check(id + ': the Workbench lists the parts (clips and stills), each clip with its prompt (Just One Lick: the four clips are your own videos, so none has a prompt)', n == 5 and pr == (3 if id == DTM else 0), (n, pr))
+                check(id + ': the Workbench lists the parts (clips and stills), each clip with its prompt (Just One Lick and Ice Cream Fling: the clips are your own videos, so none has a prompt; 5 and 9 rows)', n == (9 if id == DTM else 5) and pr == 0, (n, pr))
             p2.wait_for_selector('#bnstart', state='visible', timeout=90000); p2.click('#bnstart')
             p2.wait_for_function("()=>{const c=document.getElementById('bnplay');return c&&c.textContent==='Pause';}", timeout=120000)
             p2.wait_for_timeout(int(hit_wait * 1000))

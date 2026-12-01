@@ -4,11 +4,11 @@
 // row, timed to marks on the body clip) and, for a Capstone, a SET PIECE (the row's `setpiece`: dim, the stage fills the screen, restore).
 // Drawing and timing only: nothing here changes the fight (Battle 3 resolved the whole result before this plays). A move whose row exists but whose body clip or
 // assets are not ready plays what the move plays today (b3PlayMove). Times in a row are seconds at 1x on the BATTLE CLOCK: B3_TEMPO is not applied.
-// The only stage actions are those of plan 4.1: fly hover drop cross rain surround place pop words foe shake flash dim glow sfx (and, since movefile1 and candystagea: freeze cutin say status guest). No move has code of its own.
+// The only stage actions are those of plan 4.1: fly hover drop cross rain surround place pop words foe shake flash dim glow sfx (and, since movefile1, candystagea and candystageb: freeze cutin say status guest spot sprinkles music). No move has code of its own.
 // Assets (data/stage/*.js, baked by tools/clip-bake/bake_stage.py) are lazy atlases named clip_stage_<owner>-<name>: they are asked for through B3C.need like a clip,
 // so they count toward the clip memory limit (b3cLoaded) and are released with the clips.
 // Field: the monsters stand on the LEFT, the party on the right; a fighter faces left.
-const B3G={at:null,stand:{},A:{},els:[],ins:[],words:[],cutins:[],dim:{from:0,to:0,t0:0,dur:0},shake:null,glows:[],run:null,hits:0,guest:null,held:[]};
+const B3G={at:null,stand:{},A:{},els:[],ins:[],words:[],cutins:[],dim:{from:0,to:0,t0:0,dur:0},spot:null,spr:[],shake:null,glows:[],run:null,hits:0,guest:null,held:[]};
 const B3G_KEEP=9000;   // ms an asset stays wanted after it was last asked for
 
 // The baked stage assets (data/stage/*.js, written by tools/clip-bake/bake_stage.py) call b3gDefine; those files load right after this one (index.html).
@@ -271,6 +271,12 @@ function b3gDo(a,ctx0,t0) {
       if(o.back) { o.backTo=b3gPt(o.back.to,ctx);
         if(o.back.at!=null&&ctx.ids) o.hold=Math.max(0,b3gAt(R,ctx.CL,o.back.at,ctx.ids,ctx.O)-(ctx.stepT||0)-o.dur); }   // the thing waits where it landed until the mark (a catch)
       push(o); break; }
+    // candystageb: a warm spotlight on the mover (Ice Cream Fling): a soft beam from the top of the screen and a pool of light on the ground, drawn over the dimmed backdrop and under the people. `amount` 0 to .95 is how bright (0 puts it out), `in` / `out` how long it takes.
+    case 'spot': { const cur=b3gSpotAt(now); B3G.spot={key:ctx.src,from:cur,to:a.amount||0,t0:now,dur:Math.max(.01,a.in||a.out||.4)}; break; }
+    // candystageb: rainbow sprinkles that rain down over the whole screen (the cone's hit): `n` of them (default 60) start over `dur` seconds (default 1.4) and each falls for about a second, tumbling.
+    case 'sprinkles': { const n=Math.min(120,a.n||60),dur=a.dur||1.4; for(let i=0;i<n;i++) B3G.spr.push({x:Math.random()*576,y0:-12-Math.random()*30,t0:now+Math.random()*dur,fall:.8+Math.random()*.5,hue:Math.round(Math.random()*360),rot:Math.random()*6.28,vr:(Math.random()-.5)*10,sway:(Math.random()-.5)*50,w:3+Math.random()*3}); break; }
+    // candystageb: a move's own music (Ice Cream Fling's truck jingle). `track` is a Music Library track id: it plays like a jingle (the battle track steps aside for its length), `stop: true` puts it out. A track with no mp3 yet plays nothing.
+    case 'music': { if(typeof mcMoveMusic!=='function') break; if(a.stop) { mcMoveMusic(null,false); break; } const tr=a.track; if(typeof MC_TRACKS!=='undefined'&&!MC_TRACKS[tr]) break; const go=k=>{ if(mcMoveMusic(tr,true)||k>=8) return; b3After(.25,()=>go(k+1)); }; if(tr) go(0); break; }
     case 'rain': {
       const ks=b3gOpponents(ctx.src),n=a.n||12,dur=a.dur||2,list=a.assets||[a.asset];
       const xs=ks.map(k=>b3Spot(k).x),x0=Math.min.apply(null,xs.concat([300]))-60,x1=Math.max.apply(null,xs.concat([200]))+60;
@@ -281,6 +287,7 @@ function b3gDo(a,ctx0,t0) {
     default: break;
   }
 }
+function b3gSpotAt(t) { const d=B3G.spot; if(!d) return 0; return d.from+(d.to-d.from)*b3gEase((t-d.t0)/d.dur); }
 function b3gDimAt(t) { const d=B3G.dim; if(!d.dur) return d.to; return d.from+(d.to-d.from)*b3gEase((t-d.t0)/d.dur); }
 function b3gShakeAt(t) { const s=B3G.shake; if(!s) return null; const q=(t-s.t0)/s.dur; if(q>=1) { B3G.shake=null; return null; } const k=s.amp*(1-q); return {x:Math.round((Math.random()-.5)*2*k),y:Math.round((Math.random()-.5)*2*k)}; }
 // A monster pushed back (knock) or squashed (squash) by the stage: b3DrawFoe adds this to where it stands.
@@ -378,7 +385,7 @@ function b3gPlay(R,env) {
   else b3After(lateT,()=>{ mark(); for(const b of env.late) b3Show(b); });
   const end=Math.max(O+dur+.1,lastEnd+.15,(env.hits.length?hitMoment(env.hits.length-1):lateT)+.3,R.setpiece?R.setpiece.dur:0);
   run.len=end;
-  b3After(end,()=>{ run.end=B3P.t-run.t0; b3gLetGo(R); B3G.at=null; B3G.pinkRun=false; B3G.guest=null; for(const b of B3G.held.splice(0)) b3Show(b); env.finishNow(); });
+  b3After(end,()=>{ run.end=B3P.t-run.t0; b3gLetGo(R); B3G.at=null; B3G.pinkRun=false; B3G.guest=null; for(const b of B3G.held.splice(0)) b3Show(b); try { if(steps.some(s=>s.do==='music')&&typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} env.finishNow(); });
   return true;
 }
 
@@ -438,6 +445,26 @@ function b3gAnswer(mid,b,attacker) {
 }
 
 // ---------- drawing ----------
+// candystageb: the spotlight (step `spot`): a soft beam from the top and a pool on the floor under the mover, added to the dimmed backdrop (it is drawn before the people, so she stands in it).
+function b3gDrawSpot(t) {
+  const d=B3G.spot; if(!d) return; const k=b3gSpotAt(t);
+  if(k<.01) { if(d.to<.01&&t-d.t0>=d.dur) B3G.spot=null; return; }
+  const sp=b3Spot(d.key); if(!sp) return; const x=sp.x,base=sp.base;
+  gfx.save(); gfx.globalCompositeOperation='lighter';
+  const g=gfx.createLinearGradient(0,0,0,base); g.addColorStop(0,'rgba(255,236,170,0)'); g.addColorStop(1,'rgba(255,236,170,'+(.32*k)+')');
+  gfx.fillStyle=g; gfx.beginPath(); gfx.moveTo(x-14,0); gfx.lineTo(x+14,0); gfx.lineTo(x+64,base+4); gfx.lineTo(x-64,base+4); gfx.closePath(); gfx.fill();
+  gfx.translate(x,base); gfx.scale(1,.28); const r=gfx.createRadialGradient(0,0,4,0,0,80); r.addColorStop(0,'rgba(255,236,170,'+(.6*k)+')'); r.addColorStop(1,'rgba(255,236,170,0)'); gfx.fillStyle=r; gfx.beginPath(); gfx.arc(0,0,80,0,Math.PI*2); gfx.fill();
+  gfx.restore();
+}
+// candystageb: the sprinkles of step `sprinkles`: small rainbow bars that fall and tumble across the whole screen, fading in the last tenth of their fall.
+function b3gDrawSprinkles(t) {
+  if(!B3G.spr.length) return;
+  const keep=[]; for(const p of B3G.spr) {
+    const e=t-p.t0; if(e<0) { keep.push(p); continue; } if(e>p.fall) continue;
+    const q=e/p.fall,x=p.x+Math.sin(q*5+p.rot)*p.sway*.3,y=p.y0+(340-p.y0)*q*q;
+    gfx.save(); gfx.translate(x,y); gfx.rotate(p.rot+p.vr*e); gfx.globalAlpha=q>.9?Math.max(0,(1-q)/.1):1; gfx.fillStyle='hsl('+p.hue+',90%,60%)'; gfx.fillRect(-p.w,-1.2,p.w*2,2.4); gfx.restore(); keep.push(p); }
+  B3G.spr=keep;
+}
 function b3gDrawDim(t) { const d=b3gDimAt(t); if(d>.001) { gfx.globalAlpha=Math.min(.95,d); rect(0,0,576,324,'#02030a'); gfx.globalAlpha=1; } }
 function b3gPosOf(i,q) {   // position of a flying instance at q (0 to 1) with the arc
   let x=i.from.x+(i.to.x-i.from.x)*q,y=i.from.y+(i.to.y-i.from.y)*q;
@@ -554,6 +581,6 @@ function b3gDrawGuest(t) {
     gfx.save(); gfx.globalAlpha=al; ellipse(g.x+ft.dx*g.sc,g.base-1,Math.max(ft.w*g.sc*.62,w*.3),5,'rgba(47,73,54,.34)'); drawSprite(fr,g.pal,Math.round(g.x-w/2),Math.round(g.base-h),g.sc,{flash:0}); gfx.restore(); }
   else if(P&&P.missing&&b3gPink()) b3gDrawPink({name:(g.D.name||'Guest')+': '+P.name,size:{w:g.H*.4,h:g.H}},g.x,g.base-g.H/2,0,1,al);
 }
-function b3gDrawBack(t) { try { b3gReconcile(t); b3gDrawDim(t); b3gDrawGuest(t); } catch(e) { gameFault('stage',e); } }
-function b3gDrawFront(t) { try { b3gDrawEls(t); b3gDrawIns(t); b3gDrawGlows(t); b3gDrawCutins(t); b3gDrawWords(t); } catch(e) { gameFault('stage',e); } }
-function b3gReset() { B3G.guest=null; B3G.held=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.shake=null; B3G.run=null; }
+function b3gDrawBack(t) { try { b3gReconcile(t); b3gDrawDim(t); b3gDrawSpot(t); b3gDrawGuest(t); } catch(e) { gameFault('stage',e); } }
+function b3gDrawFront(t) { try { b3gDrawEls(t); b3gDrawIns(t); b3gDrawGlows(t); b3gDrawCutins(t); b3gDrawSprinkles(t); b3gDrawWords(t); } catch(e) { gameFault('stage',e); } }
+function b3gReset() { B3G.guest=null; B3G.held=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.spot=null; B3G.spr=[]; B3G.shake=null; B3G.run=null; try { if(typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} }

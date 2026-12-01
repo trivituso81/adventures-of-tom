@@ -4,7 +4,7 @@
   "total": 686,
   "video": 132,
   "none": 554,
-  "withPrompt": 335,
+  "withPrompt": 334,
   "canMake": 242
  },
  "unmapped": {
@@ -3791,7 +3791,7 @@
      "key": "rose/chocosplat",
      "name": "Melty chocolate splat",
      "entry": "stage-rose-chocosplat",
-     "made": false,
+     "made": true,
      "promptFile": "tools/art-library/prompts/stage-rose-chocosplat-v1.txt",
      "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA big melty chocolate splat: a round, glossy puddle of dark brown melted chocolate with thick drips and a few round chocolate squares and crumbs flying outward from the middle, with three soft curls of white steam rising from the top. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the front. The whole splat and its steam are centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The splat has no pink or purple shades, because they would be cut away with the background.\n\nNo people, no hands, no logos or badges, no text.",
      "job": null
@@ -3822,55 +3822,81 @@
    "owner": "rose",
    "kind": "move",
    "name": "Ice Cream Fling",
-   "clip": "rose_doublelamby",
+   "clip": "rose_ic_fling",
    "video": true,
-   "newClip": "rose_doublelamby",
+   "newClip": "rose_ic_fling",
    "route": "wan",
-   "job": "rose-doublelamby",
+   "job": null,
    "entry": null,
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: DON'T TELL MOM\nShe holds an ice cream cone covered in rainbow sprinkles in one hand. She looks at the cone with wide eyes and a huge grin, then takes one huge bite. Her whole body shivers once from head to toe. She bounces up and down on the spot six times in a row, each bounce higher than the last, with her free arm thrown up in the air. After the sixth bounce she lands, stands still with a small guilty smile, and holds that pose for the rest of the clip with the cone at her side.",
-   "promptSource": "job",
-   "promptRev": 3,
-   "promptFile": "tools/art-library/prompts/wan-rose-doublelamby-v5.txt",
-   "madeBy": "wan job rose-doublelamby rev 3",
-   "madeNote": "made by rev 3",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: ICE CREAM FLING\nFrom her starting relaxed stance, she winds one arm back and throws it forward once, as if tossing something small. Without repeating the throw, she lowers her arm. She returns to her starting relaxed stance and remains completely still in that pose for the rest of the clip.",
+   "promptSource": "rule-draft",
+   "promptRev": 0,
+   "promptFile": null,
+   "madeBy": null,
    "start": "art/clips/start/rose-hero.png",
    "canStart": false,
    "canMake": true,
    "missing": "",
    "parts": [
     {
-     "id": "bite",
-     "clip": "rose_dtm_bite",
-     "job": "rose-dtm-bite",
+     "id": "take",
+     "clip": "rose_ic_take",
+     "own": true,
+     "job": null,
      "made": false,
-     "promptFile": "tools/art-library/prompts/wan-rose-dtm-bite-v1.txt",
-     "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: DON'T TELL MOM, THE BITE\nShe brings an ice cream cone covered in rainbow sprinkles out from behind her back in one hand. She looks at the cone with wide eyes and a huge grin, then takes one huge bite. Her whole body shivers once from head to toe. She puts the cone back behind her back, returns to her starting stance with empty hands, and holds that stance for the rest of the clip.",
-     "seconds": 3,
-     "speed": 1.67,
-     "price": 0.3
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "announce",
+     "clip": "rose_ic_take",
+     "own": true,
+     "job": null,
+     "made": false,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
     },
     {
      "id": "fling",
-     "clip": "rose_dtm_fling",
-     "job": "rose-dtm-fling",
+     "clip": "rose_ic_fling",
+     "own": true,
+     "job": null,
      "made": false,
-     "promptFile": "tools/art-library/prompts/wan-rose-dtm-fling-v1.txt",
-     "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: DON'T TELL MOM, THE FLING\nWith a huge excited grin and her eyes fixed on the target in front of her, she winds her right arm back and throws one big overhand pitch to the left with her whole body behind it. Her hand opens at the end of the throw and is empty. She holds the follow-through for a moment, then returns to her starting stance and holds it for the rest of the clip. Her hands are empty.",
-     "seconds": 3,
-     "speed": 2.1,
-     "price": 0.3
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
     },
     {
-     "id": "guilty",
-     "clip": "rose_dtm_guilty",
-     "job": "rose-dtm-guilty",
+     "id": "coneto",
+     "clip": "rose_ic_fling",
+     "own": true,
+     "job": null,
      "made": false,
-     "promptFile": "tools/art-library/prompts/wan-rose-dtm-guilty-v1.txt",
-     "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: DON'T TELL MOM, THE GUILTY SMILE\nShe glances to one side and back, then puts one finger to her lips. She lowers her hand, stands still in her starting stance with a small guilty smile, and holds that pose for the rest of the clip. Her hands are empty.",
-     "seconds": 3,
-     "speed": 1.67,
-     "price": 0.3
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "proud",
+     "clip": "rose_ic_proud",
+     "own": true,
+     "job": null,
+     "made": false,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
     }
    ],
    "stills": [
@@ -3891,11 +3917,28 @@
      "promptFile": "tools/art-library/prompts/stage-rose-sugarburst-v1.txt",
      "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA comic impact burst made of sugar: a round starburst with pointed rays in warm yellow, orange and white, with a handful of tiny rainbow sprinkles and candy crumbs flying outward from the middle. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the front. The whole burst is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The burst has no pink or purple shades, because they would be cut away with the background.\n\nNo people, no hands, no logos or badges, no text.",
      "job": "stage-rose-sugarburst"
+    },
+    {
+     "key": "rose/tower",
+     "name": "Scoop tower",
+     "entry": "stage-rose-tower",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    },
+    {
+     "key": "rose/cone",
+     "name": "Waffle cone",
+     "entry": "stage-rose-cone",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
     }
    ],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
-   "pad": 0.8,
    "recipe": "strike",
    "figRows": 83,
    "brief": {
@@ -3906,7 +3949,7 @@
     "flavor": [
      "clobber"
     ],
-    "shape": "strike",
+    "shape": "throw",
     "target": "random monsters",
     "does": "Six Clobber hits, each on a random monster. On a Flustered monster each hit is harder than the last: 10% more for the 1st, up to 60% more for the 6th. (6 hits)"
    },

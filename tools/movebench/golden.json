@@ -5386,88 +5386,91 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 3.25,
+     "t": 5.567,
      "tgt": "f0"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 3.533,
+     "t": 5.917,
      "tgt": "f0"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 3.833,
+     "t": 6.283,
      "tgt": "f0"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 4.133,
+     "t": 6.65,
      "tgt": "f0"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 4.433,
+     "t": 7,
      "tgt": "f0"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 4.733,
+     "t": 7.517,
      "tgt": "f0"
     }
    ],
    "effects": [],
-   "end": 7.7,
+   "end": 10.6,
    "faults": [],
    "finished": true,
-   "hit": 3.247,
+   "hit": 5.556,
    "hold": [
     {
      "dur": 0.042,
-     "t": 3.25,
+     "t": 5.567,
      "units": 2
     },
     {
      "dur": 0.042,
-     "t": 3.533,
+     "t": 5.917,
      "units": 2
     },
     {
-     "dur": 0.042,
-     "t": 3.833,
+     "dur": 0.083,
+     "t": 6.283,
      "units": 2
     },
     {
-     "dur": 0.042,
-     "t": 4.133,
+     "dur": 0.083,
+     "t": 6.65,
      "units": 2
     },
     {
-     "dur": 0.042,
-     "t": 4.433,
+     "dur": 0.083,
+     "t": 7,
      "units": 2
     },
     {
      "dur": 0.125,
-     "t": 4.733,
+     "t": 7.517,
      "units": 2
     }
    ],
    "id": "move:double_lamby_return_cart_blitz",
    "kind": "move",
-   "len": 7.1,
+   "len": 10,
    "loaded": true,
    "run": {
-    "budget": 7.1,
-    "hitAt": 3.23,
+    "budget": 10,
+    "hitAt": 5.539,
     "marks": {
-     "bite.chomp": 0.99,
-     "fling.release": 2.93,
-     "guilty.smile": 6.09
+     "announce.line": 1.959,
+     "coneto.end": 5.259,
+     "coneto.release": 4.307,
+     "fling.release": 4.083,
+     "proud.line": 8.201,
+     "take.cone": 1.098
     },
     "noVideo": false
    },
@@ -5477,64 +5480,68 @@
      "t": 0
     },
     {
-     "name": "charge",
-     "t": 0.017
-    },
-    {
-     "name": "boing",
-     "t": 1.017
+     "name": "pickup",
+     "t": 1.117
     },
     {
      "name": "whoosh",
-     "t": 1.217
+     "t": 4.1
+    },
+    {
+     "name": "whoosh",
+     "t": 4.333
     },
     {
      "name": "ding",
-     "t": 3.25
+     "t": 5.567
     },
     {
      "name": "hitEnemy",
-     "t": 3.25
+     "t": 5.567
     },
     {
      "name": "ding",
-     "t": 3.533
+     "t": 5.917
     },
     {
      "name": "hitEnemy",
-     "t": 3.533
+     "t": 5.917
     },
     {
      "name": "ding",
-     "t": 3.833
+     "t": 6.283
     },
     {
      "name": "hitEnemy",
-     "t": 3.833
+     "t": 6.283
     },
     {
      "name": "ding",
-     "t": 4.133
+     "t": 6.65
     },
     {
      "name": "hitEnemy",
-     "t": 4.133
+     "t": 6.65
     },
     {
      "name": "ding",
-     "t": 4.433
+     "t": 7
     },
     {
      "name": "hitEnemy",
-     "t": 4.433
+     "t": 7
+    },
+    {
+     "name": "thud",
+     "t": 7.517
     },
     {
      "name": "ding",
-     "t": 4.733
+     "t": 7.517
     },
     {
      "name": "hitEnemy",
-     "t": 4.733
+     "t": 7.517
     }
    ],
    "stage": [
@@ -5549,10 +5556,19 @@
     },
     {
      "amp": null,
-     "do": "sfx",
+     "do": "spot",
      "dur": null,
      "id": null,
-     "sfx": "charge",
+     "sfx": null,
+     "t": 0.017,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "music",
+     "dur": null,
+     "id": null,
+     "sfx": null,
      "t": 0.017,
      "text": null
     },
@@ -5561,18 +5577,27 @@
      "do": "sfx",
      "dur": null,
      "id": null,
-     "sfx": "boing",
-     "t": 1.017,
+     "sfx": "pickup",
+     "t": 1.117,
      "text": null
     },
     {
      "amp": null,
-     "do": "cutin",
+     "do": "say",
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 1.217,
-     "text": "DON’T TELL MOM!"
+     "t": 1.983,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "fly",
+     "dur": null,
+     "id": "tower",
+     "sfx": null,
+     "t": 4.1,
+     "text": null
     },
     {
      "amp": null,
@@ -5580,16 +5605,34 @@
      "dur": null,
      "id": null,
      "sfx": "whoosh",
-     "t": 1.217,
+     "t": 4.1,
      "text": null
     },
     {
      "amp": null,
      "do": "fly",
+     "dur": null,
+     "id": "conefly",
+     "sfx": null,
+     "t": 4.333,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "whoosh",
+     "t": 4.333,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "drop",
      "dur": null,
      "id": "s1",
      "sfx": null,
-     "t": 2.95,
+     "t": 5.283,
      "text": null
     },
     {
@@ -5598,7 +5641,16 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 3.25,
+     "t": 5.567,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "freeze",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 5.567,
      "text": null
     },
     {
@@ -5607,7 +5659,7 @@
      "dur": null,
      "id": null,
      "sfx": "ding",
-     "t": 3.25,
+     "t": 5.567,
      "text": null
     },
     {
@@ -5616,7 +5668,16 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 3.25,
+     "t": 5.567,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 5.567,
      "text": null
     },
     {
@@ -5625,25 +5686,25 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 3.25,
+     "t": 5.567,
      "text": null
     },
     {
-     "amp": 3,
+     "amp": 2,
      "do": "shake",
      "dur": 0.15,
      "id": null,
      "sfx": null,
-     "t": 3.25,
+     "t": 5.567,
      "text": null
     },
     {
      "amp": null,
-     "do": "fly",
+     "do": "drop",
      "dur": null,
      "id": "s2",
      "sfx": null,
-     "t": 3.25,
+     "t": 5.65,
      "text": null
     },
     {
@@ -5652,7 +5713,16 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 3.533,
+     "t": 5.917,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "freeze",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 5.917,
      "text": null
     },
     {
@@ -5661,7 +5731,7 @@
      "dur": null,
      "id": null,
      "sfx": "ding",
-     "t": 3.533,
+     "t": 5.917,
      "text": null
     },
     {
@@ -5670,7 +5740,16 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 3.533,
+     "t": 5.917,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 5.917,
      "text": null
     },
     {
@@ -5679,25 +5758,25 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 3.533,
+     "t": 5.917,
      "text": null
     },
     {
-     "amp": 3,
+     "amp": 2,
      "do": "shake",
      "dur": 0.15,
      "id": null,
      "sfx": null,
-     "t": 3.533,
+     "t": 5.917,
      "text": null
     },
     {
      "amp": null,
-     "do": "fly",
+     "do": "drop",
      "dur": null,
      "id": "s3",
      "sfx": null,
-     "t": 3.55,
+     "t": 6,
      "text": null
     },
     {
@@ -5706,7 +5785,16 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 3.833,
+     "t": 6.283,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "freeze",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 6.283,
      "text": null
     },
     {
@@ -5715,7 +5803,7 @@
      "dur": null,
      "id": null,
      "sfx": "ding",
-     "t": 3.833,
+     "t": 6.283,
      "text": null
     },
     {
@@ -5724,7 +5812,16 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 3.833,
+     "t": 6.283,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 6.283,
      "text": null
     },
     {
@@ -5733,25 +5830,25 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 3.833,
+     "t": 6.283,
      "text": null
     },
     {
-     "amp": 3,
+     "amp": 2,
      "do": "shake",
      "dur": 0.15,
      "id": null,
      "sfx": null,
-     "t": 3.833,
+     "t": 6.283,
      "text": null
     },
     {
      "amp": null,
-     "do": "fly",
+     "do": "drop",
      "dur": null,
      "id": "s4",
      "sfx": null,
-     "t": 3.85,
+     "t": 6.367,
      "text": null
     },
     {
@@ -5760,7 +5857,16 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 4.133,
+     "t": 6.65,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "freeze",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 6.65,
      "text": null
     },
     {
@@ -5769,7 +5875,7 @@
      "dur": null,
      "id": null,
      "sfx": "ding",
-     "t": 4.133,
+     "t": 6.65,
      "text": null
     },
     {
@@ -5778,7 +5884,16 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 4.133,
+     "t": 6.65,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 6.65,
      "text": null
     },
     {
@@ -5787,7 +5902,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 4.133,
+     "t": 6.65,
      "text": null
     },
     {
@@ -5796,16 +5911,16 @@
      "dur": 0.15,
      "id": null,
      "sfx": null,
-     "t": 4.133,
+     "t": 6.65,
      "text": null
     },
     {
      "amp": null,
-     "do": "fly",
+     "do": "drop",
      "dur": null,
      "id": "s5",
      "sfx": null,
-     "t": 4.15,
+     "t": 6.717,
      "text": null
     },
     {
@@ -5814,7 +5929,16 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 4.433,
+     "t": 7,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "freeze",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 7,
      "text": null
     },
     {
@@ -5823,7 +5947,7 @@
      "dur": null,
      "id": null,
      "sfx": "ding",
-     "t": 4.433,
+     "t": 7,
      "text": null
     },
     {
@@ -5832,7 +5956,16 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 4.433,
+     "t": 7,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 7,
      "text": null
     },
     {
@@ -5841,7 +5974,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 4.433,
+     "t": 7,
      "text": null
     },
     {
@@ -5850,61 +5983,16 @@
      "dur": 0.15,
      "id": null,
      "sfx": null,
-     "t": 4.433,
+     "t": 7,
      "text": null
     },
     {
      "amp": null,
-     "do": "fly",
+     "do": "drop",
      "dur": null,
-     "id": "s6",
+     "id": "c6",
      "sfx": null,
-     "t": 4.45,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "freeze",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 4.733,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "sfx",
-     "dur": null,
-     "id": null,
-     "sfx": "ding",
-     "t": 4.733,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "pop",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 4.733,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "foe",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 4.733,
-     "text": null
-    },
-    {
-     "amp": 12,
-     "do": "shake",
-     "dur": 0.5,
-     "id": null,
-     "sfx": null,
-     "t": 4.733,
+     "t": 7.117,
      "text": null
     },
     {
@@ -5913,16 +6001,97 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 4.733,
+     "t": 7.517,
      "text": null
     },
     {
      "amp": null,
-     "do": "rain",
+     "do": "freeze",
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 4.733,
+     "t": 7.517,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "freeze",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 7.517,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "thud",
+     "t": 7.517,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "ding",
+     "t": 7.517,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 7.517,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 7.517,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "foe",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 7.517,
+     "text": null
+    },
+    {
+     "amp": 8,
+     "do": "shake",
+     "dur": 0.6,
+     "id": null,
+     "sfx": null,
+     "t": 7.517,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sprinkles",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 7.517,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "say",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 8.233,
      "text": null
     },
     {
@@ -5931,34 +6100,65 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 5.133,
+     "t": 9.4,
      "text": null
     },
     {
      "amp": null,
-     "do": "words",
+     "do": "spot",
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 6.033,
-     "text": "SHHH!"
+     "t": 9.4,
+     "text": null
     }
    ],
    "ticks": [
     {
-     "name": "bite.chomp",
-     "t": 1.007
+     "name": "take.cone",
+     "t": 1.114
+    },
+    {
+     "name": "announce.line",
+     "t": 1.976
     },
     {
      "name": "fling.release",
-     "t": 2.947
+     "t": 4.1
     },
     {
-     "name": "guilty.smile",
-     "t": 6.107
+     "name": "coneto.release",
+     "t": 4.324
+    },
+    {
+     "name": "coneto.end",
+     "t": 5.276
+    },
+    {
+     "name": "proud.line",
+     "t": 8.217
     }
    ],
-   "video": [],
+   "video": [
+    {
+     "a": 0.533,
+     "b": 3.15,
+     "k": "video",
+     "label": "rose ic take"
+    },
+    {
+     "a": 3.167,
+     "b": 5.4,
+     "k": "video",
+     "label": "rose ic fling"
+    },
+    {
+     "a": 7.783,
+     "b": 9.7,
+     "k": "video",
+     "label": "rose ic proud"
+    }
+   ],
    "wind": []
   },
   "move:dropped_screw_toolbox_punt": {

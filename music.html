@@ -206,7 +206,7 @@ function cardHtml(t){
   let h='<div class="card" data-id="'+id+'">'+
    '<div class="row"><input type="checkbox" data-sel="'+id+'"'+(SEL.has(t.id)?' checked':'')+'><b style="flex:1">'+esc(t.name)+'</b><span class="pill">'+id+'</span></div>'+
    '<div class="hint">'+esc(t.where)+' | '+esc(t.group)+' | '+(t.kind==='loop'?'Loop':'Jingle')+' | '+esc(t.use)+'</div>'+
-   '<div class="row" style="margin-top:6px"><span class="pill'+(ut?' live':'')+'">'+(ut?'Phone take v'+ut.n+' plays in the game':'Built-in plays ('+fmt(t.sec)+' s, '+Math.round(t.bytes/1024)+' KB)')+'</span>'+(t.auto&&PROMPTS[t.id]===undefined?'<span class="pill warn">auto prompt, written from the track\'s job</span>':'')+(edited?'<button class="small" data-reset="'+id+'">Reset prompt</button>':'')+'</div>'+
+   '<div class="row" style="margin-top:6px"><span class="pill'+(ut?' live':'')+'">'+(ut?'Phone take v'+ut.n+' plays in the game':t.pending?'Not made yet. The move plays silent until you make a take and Use it.':'Built-in plays ('+fmt(t.sec)+' s, '+Math.round(t.bytes/1024)+' KB)')+'</span>'+(t.auto&&PROMPTS[t.id]===undefined?'<span class="pill warn">auto prompt, written from the track\'s job</span>':'')+(edited?'<button class="small" data-reset="'+id+'">Reset prompt</button>':'')+'</div>'+
    '<label>Prompt (ElevenLabs reads this; edits save as you type)</label><textarea data-prompt="'+id+'">'+esc(promptOf(t))+'</textarea>'+
    '<div class="suffix">Added when sent: '+esc(IDX.suffix[t.kind])+'</div>'+
    '<div class="row" style="margin-top:8px"><label style="margin:0">Model</label><select data-model="'+id+'"'+(busy?' disabled':'')+'>'+MODELS.map(m=>'<option value="'+m[0]+'"'+(modelOf(t)===m[0]?' selected':'')+'>'+m[1]+'</option>').join('')+'</select></div>'+
@@ -218,7 +218,7 @@ function cardHtml(t){
    '<div class="'+(m&&m.err?'err':'hint')+'" id="m-'+id+'">'+esc(m?m.text:'')+'</div>';
   if(OPEN.has(t.id)){
     h+='<div style="margin-top:6px">'+tk.map(x=>takeHtml(t,x)).join('')+
-     '<div class="take"><span class="t">Built into the game, '+fmt(t.sec)+' s</span><button class="small" data-pid="'+id+'|b" data-lab="&#9654; Play" data-bplay="'+id+'">&#9654; Play</button>'+(USE[t.id]?'<button class="small good" data-builtin="'+id+'">Use</button>':'<span class="pill live">In the game</span>')+'</div></div>';
+     (t.pending?'':'<div class="take"><span class="t">Built into the game, '+fmt(t.sec)+' s</span><button class="small" data-pid="'+id+'|b" data-lab="&#9654; Play" data-bplay="'+id+'">&#9654; Play</button>'+(USE[t.id]?'<button class="small good" data-builtin="'+id+'">Use</button>':'<span class="pill live">In the game</span>')+'</div>')+'</div>';
   }
   return h+'</div>';
 }
