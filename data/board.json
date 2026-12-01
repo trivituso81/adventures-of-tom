@@ -14870,7 +14870,7 @@
    "id": "c-cozyrosie2",
    "tag": "cozyrosie2",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Build the approved Lamby Lover move plans",
@@ -14879,7 +14879,7 @@
    "created": "2026-12-01",
    "changed": "2026-12-01",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukGgDhhHTfXpR58dLnc",
+    "url": "https://claude.ai/code/session_01RXeukDX8SDjwhcH7HPTwPC",
     "opening": "\"B, approved\""
    },
    "prompt": {
@@ -14903,6 +14903,10 @@
     {
      "d": "2026-12-01",
      "t": "Tom (15:16): \"im ready to start manually producing animations for Rose's Lamby Lover vibe. can you give me the full details for each so i can explain to the image generator\". Make sheet written: claude/lamby-lover-make-sheet.md (order, settings, hand rule, 5 pictures, 5 clip prompts, parts tables). Nothing generated or built."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "after": "nothing for Tom: end"
@@ -15486,6 +15490,29 @@
      "t": "Added with the make sheet. Tom (15:16): \"im ready to start manually producing animations for Rose's Lamby Lover vibe\". Fyi: his own process, nothing waits on it to start."
     }
    ]
+  },
+  {
+   "id": "b-board-lambymake",
+   "tag": "board-lambymake",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-01",
+   "theme": "Game Shell",
+   "title": "the make sheet for Rose's four Lamby Lover moves; nothing in the game changed",
+   "next": "Done: the make sheet for Rose's four Lamby Lover moves; nothing in the game changed",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDX8SDjwhcH7HPTwPC",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-lambymake. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
@@ -15535,6 +15562,20 @@
    ],
    "cards": [
     "c-fix-b3storyv-play"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukDX8SDjwhcH7HPTwPC",
+   "title": "Build the approved Lamby Lover move plans",
+   "first": "2026-12-01T15:23:17-08:00",
+   "last": "2026-12-01T15:23:48-08:00",
+   "tags": [
+    "board-lambymake"
+   ],
+   "cards": [
+    "c-cozyrosie2",
+    "t-lamby-make",
+    "b-board-lambymake"
    ]
   },
   {
@@ -23688,8 +23729,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "292b841217f26c96d65ed5fd5cc6bbe754dfebc1",
- "synced_at": "2026-12-01T23:19:36+00:00",
+ "synced": "bea3947e59ed2e4d5e68d98143944eb5d0009a70",
+ "synced_at": "2026-12-01T23:24:37+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
