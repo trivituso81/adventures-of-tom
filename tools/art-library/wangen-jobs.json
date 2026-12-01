@@ -2290,7 +2290,7 @@
   }
  },
  "rose-lavahop": {
-  "rev": 4,
+  "rev": 5,
   "kind": "video",
   "endpoint": "alibaba/wan-3.0/image-to-video",
   "est_per_s": {
@@ -2298,7 +2298,7 @@
    "720p": 0.1,
    "1080p": 0.15
   },
-  "prompt_file": "tools/art-library/prompts/wan-rose-lavahop-v4.txt",
+  "prompt_file": "tools/art-library/prompts/wan-rose-lavahop-v5.txt",
   "frame": "art/clips/start/rose-hero.png",
   "fit": "720x1280",
   "frame_fields": [
@@ -2315,7 +2315,7 @@
   },
   "pad": 0.8,
   "airborne": true,
-  "why": "candycrusher (Tom 2026-11-30, card c-candycrusher, Set C Mom Said One): new body prompt for Three Nerds (Candy Crusher Skill 1), written in the BOOP_APPROVED pattern: WHAT THIS IS and CAMERA AND BACKGROUND kept word for word from the prompt of the take the game plays, MOTION rewritten from the Set C steps in claude/candycrusher-proposals.md, one held prop (the treat). The old prompt files of this job are purged (git history keeps them). No run is started: Tom makes the video in ADMIN > BATTLE GUIDE. Model, start picture, pad, bake and wire unchanged.",
+  "why": "candyfit (Tom 2026-11-30 20:38: prompts appropriate for each duration): MOTION fitted to 4 s: the held ending is cut; nothing else changed. Before that: candycrusher (Tom 2026-11-30, card c-candycrusher, Set C Mom Said One): new body prompt for Three Nerds (Candy Crusher Skill 1), written in the BOOP_APPROVED pattern: WHAT THIS IS and CAMERA AND BACKGROUND kept word for word from the prompt of the take the game plays, MOTION rewritten from the Set C steps in claude/candycrusher-proposals.md, one held prop (the treat). The old prompt files of this job are purged (git history keeps them). No run is started: Tom makes the video in ADMIN > BATTLE GUIDE. Model, start picture, pad, bake and wire unchanged.",
   "bake": {
    "id": "rose-lavahop",
    "owner": "rose",
@@ -2332,7 +2332,7 @@
   }
  },
  "rose-doublelamby": {
-  "rev": 4,
+  "rev": 5,
   "kind": "video",
   "endpoint": "alibaba/wan-3.0/image-to-video",
   "est_per_s": {
@@ -2340,7 +2340,7 @@
    "720p": 0.1,
    "1080p": 0.15
   },
-  "prompt_file": "tools/art-library/prompts/wan-rose-doublelamby-v4.txt",
+  "prompt_file": "tools/art-library/prompts/wan-rose-doublelamby-v5.txt",
   "frame": "art/clips/start/rose-hero.png",
   "fit": "720x1280",
   "frame_fields": [
@@ -2356,7 +2356,7 @@
    "seed": 81
   },
   "pad": 0.8,
-  "why": "candycrusher (Tom 2026-11-30, card c-candycrusher, Set C Mom Said One): new body prompt for Don't Tell Mom (Candy Crusher Capstone), written in the BOOP_APPROVED pattern: WHAT THIS IS and CAMERA AND BACKGROUND kept word for word from the prompt of the take the game plays, MOTION rewritten from the Set C steps in claude/candycrusher-proposals.md, one held prop (the treat). The old prompt files of this job are purged (git history keeps them). No run is started: Tom makes the video in ADMIN > BATTLE GUIDE. Model, start picture, pad, bake and wire unchanged, except airborne true: she bounces six times and the r1 tries of this job failed the feet check on bouncing.",
+  "why": "candyfit (Tom 2026-11-30 20:38: prompts appropriate for each duration): MOTION fitted to 7 s: a look and grin before the bite, one shiver after it, bounces that grow; nothing else changed. Before that: candycrusher (Tom 2026-11-30, card c-candycrusher, Set C Mom Said One): new body prompt for Don't Tell Mom (Candy Crusher Capstone), written in the BOOP_APPROVED pattern: WHAT THIS IS and CAMERA AND BACKGROUND kept word for word from the prompt of the take the game plays, MOTION rewritten from the Set C steps in claude/candycrusher-proposals.md, one held prop (the treat). The old prompt files of this job are purged (git history keeps them). No run is started: Tom makes the video in ADMIN > BATTLE GUIDE. Model, start picture, pad, bake and wire unchanged, except airborne true: she bounces six times and the r1 tries of this job failed the feet check on bouncing.",
   "bake": {
    "id": "rose-doublelamby",
    "owner": "rose",
@@ -2862,7 +2862,7 @@
   "why": "movestage3: stage asset of a staged move (claude/move-staging-plan.md section 5). Picture: Nano Banana 2.1 text to image, the prompt file word for word, 1:1."
  },
  "rose-tacklelunge": {
-  "rev": 4,
+  "rev": 5,
   "kind": "video",
   "endpoint": "alibaba/wan-3.0/image-to-video",
   "est_per_s": {
@@ -2870,7 +2870,7 @@
    "720p": 0.1,
    "1080p": 0.15
   },
-  "prompt_file": "tools/art-library/prompts/wan-rose-tacklelunge-v4.txt",
+  "prompt_file": "tools/art-library/prompts/wan-rose-tacklelunge-v5.txt",
   "frame": "art/clips/start/rose-hero.png",
   "fit": "720x1280",
   "frame_fields": [
@@ -2886,7 +2886,7 @@
    "seed": 81
   },
   "pad": 0.8,
-  "why": "candycrusher (Tom 2026-11-30, card c-candycrusher, Set C Mom Said One): new body prompt for Just One Lick (Candy Crusher Basic), written in the BOOP_APPROVED pattern: WHAT THIS IS and CAMERA AND BACKGROUND kept word for word from the prompt of the take the game plays, MOTION rewritten from the Set C steps in claude/candycrusher-proposals.md, one held prop (the treat). The old prompt files of this job are purged (git history keeps them). No run is started: Tom makes the video in ADMIN > BATTLE GUIDE. Model, start picture, pad, bake and wire unchanged.",
+  "why": "candyfit (Tom 2026-11-30 20:38: prompts appropriate for each duration): MOTION fitted to 3 s: the held ending is cut; nothing else changed. Before that: candycrusher (Tom 2026-11-30, card c-candycrusher, Set C Mom Said One): new body prompt for Just One Lick (Candy Crusher Basic), written in the BOOP_APPROVED pattern: WHAT THIS IS and CAMERA AND BACKGROUND kept word for word from the prompt of the take the game plays, MOTION rewritten from the Set C steps in claude/candycrusher-proposals.md, one held prop (the treat). The old prompt files of this job are purged (git history keeps them). No run is started: Tom makes the video in ADMIN > BATTLE GUIDE. Model, start picture, pad, bake and wire unchanged.",
   "bake": {
    "id": "rose-tacklelunge",
    "owner": "rose",

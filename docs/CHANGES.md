@@ -1,3 +1,10 @@
+## candyfit (2026-11-30): Rose's Candy Crusher prompts fit their video lengths
+
+Card c-candyfit. Tom (11-30 20:38): "now give me prompts that are appropriate for each duration".
+
+- Just One Lick (3 s) and Three Nerds (4 s): the held ending is cut from MOTION, every action kept. Don't Tell Mom (7 s): MOTION gains a look and grin before the bite, one shiver after it, and bounces that grow. One For You, One For Me (5 s) is unchanged.
+- Files: `wan-rose-tacklelunge-v5.txt`, `wan-rose-lavahop-v5.txt`, `wan-rose-doublelamby-v5.txt` replace the v4 files (deleted); the three jobs are rev 5; `data/guide-anims.json` rebuilt. No video was made.
+- Tests: `build_map.js --check` and `board_check.py`. The full game test was skipped under the Battle Guide rule.
 ## guideuse-46576799195 (2026-12-01): Glitter-Brush Flick (grace) now plays a video chosen in the Battle Guide
 
 Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.

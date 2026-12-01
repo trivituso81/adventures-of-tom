@@ -13772,6 +13772,39 @@
     "text": "Read CLAUDE.md and card c-candylen in data/board.json. Your first push is the commit board: start c-candylen. Set duration and bake speed of rose-tacklelunge, rose-lavahop, rose-giddyup, rose-doublelamby in tools/art-library/wangen-jobs.json as the card says. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "done": "2026-11-30"
+  },
+  {
+   "id": "c-candyfit",
+   "tag": "candyfit",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Candy Crusher prompts fitted to their video lengths",
+   "next": "Shipped as candyfit: the prompts of Just One Lick (3 s), Three Nerds (4 s) and Don't Tell Mom (7 s) are rewritten to fit their lengths; One For You, One For Me (5 s) is unchanged. Tom makes the videos (card t-candycrusher-anims).",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukErne92E1i87HZCNk1",
+    "opening": "\"give me the prompts for Rose's candy crusher set - in copy paste blocks\""
+   },
+   "prompt": {
+    "what": "Fits the MOTION part of Rose's Candy Crusher video prompts to the 3, 4, 5 and 7 second lengths.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Fable 5.2 (row E3: Tom chose Fable for this chat)",
+    "effort": "low (three short edits)",
+    "text": "Read CLAUDE.md and card c-candyfit in data/board.json. Your first push is the commit board: start c-candyfit. Fit the MOTION of the prompts of rose-tacklelunge, rose-lavahop and rose-doublelamby to their lengths, as the card says. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Tom (20:38): \"now give me prompts that are appropriate for each duration\". Given in chat, then saved as wan-rose-tacklelunge-v5, wan-rose-lavahop-v5, wan-rose-doublelamby-v5 (jobs rev 5)."
+    }
+   ]
   }
  ],
  "sessions": [
