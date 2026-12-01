@@ -1,10 +1,14 @@
 {
  "v": 1,
  "id": "body:grace:run",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
-   "clip": "grace_run"
+   "clip": "grace_run",
+   "trim": {
+    "from": 13,
+    "to": 42
+   }
   }
  },
  "draft": null,
@@ -32,6 +36,12 @@
    "at": "2026-11-30T23:00:58Z",
    "by": "claude",
    "what": "body:grace:run: video grace_run from the Battle Guide"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-01T03:30:00Z",
+   "by": "claude",
+   "what": "body:grace:run: trim pictures 13 to 42 (the running stretch; the video stands still for its first 0.7 s, so the 0.55 s crossing showed only her standing and she glided). Tom and Rose already had this trim."
   }
  ]
 }

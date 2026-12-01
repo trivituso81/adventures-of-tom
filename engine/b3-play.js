@@ -329,6 +329,10 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Famil
   let PR=b3cPair(head);   // pairmove1: a two-person video when the partner is standing (engine/b3-clips.js)
   const AN=head.t==='act'?msAnimOf(head):null,own=AN?AN.clip:null,cid=PR?PR.clip:own;   // movebench12: the spec's body (clip, pair, sound, trim)
   if(cid&&BCLIPS[cid]&&!b3cReady(cid)&&(waited||0)<B3C.waitMax) { b3After(.1,()=>b3PlayMove(beats,done,mid,(waited||0)+.1)); return; }
+  // runwait1 (Tom 2026-11-30, Soup-Dumpling Squeeze: "why does Grace glide across the screen instead of run?"): a family member's strike also waits (2.5 s at most) for their RUN video, the
+  // one they cross the field in. Without it the crossing drew their idle video sliding along (a glide); the move's own clip being ready was all that was checked.
+  const RU=head.t==='act'&&head.shape==='strike'?b3Unit(B3.F,head.src):null,rid=RU&&RU.side==='party'?b3cOf(RU.id,'run'):null;
+  if(rid&&!b3cReady(rid)&&(waited||0)<B3C.waitMax) { b3cWant(rid,8000); b3After(.1,()=>b3PlayMove(beats,done,mid,(waited||0)+.1)); return; }
   if(head.t==='telegraph') { for(const b of beats) if(b.t!=='over') b3Show(b); B3P.fa[head.src].hold=B3P.t+.8; b3After(1.15,done); return; }
   const pre=beats.filter(b=>b.g==='pre'),post=beats.filter(b=>b.g==='post'&&b.t!=='over'),swings=beats.filter(b=>b.t==='swing');
   // Reactions, each a group of beats that share a `g` ('r0', 'r1'...), and what the turn's end wrote ('end').

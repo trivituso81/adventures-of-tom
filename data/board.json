@@ -13263,6 +13263,39 @@
     }
    ],
    "done": "2026-11-30"
+  },
+  {
+   "id": "c-squeezefix1",
+   "tag": "squeezefix1",
+   "title": "Fix: Grace glides instead of running to the monster",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "next": "Shipped as squeezefix1: Grace's run video is trimmed to the running stretch. The blue ball was removed by gracenofx1. Choppy Water and No Take, Only Throw still carry the same leftover boomerang.",
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Nothing more to do: shipped as squeezefix1. Optional follow-up: remove the leftover proj_boomerang_return from Choppy Water and No Take, Only Throw.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: small fix)",
+    "effort": "medium",
+    "text": "Read docs/CHANGES.md entry squeezefix1. Open data/moves/move-choppy-water-cast.json and move-no-take-only-throw.json, check whether proj_boomerang_return has a picture there; if not it draws a default blue ball, so remove it by the same edit, run python3 -I tools/movebench/bundle.py, play the move in a Lab fight and look at the frames. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGuC4Z1JyNh6PjdoNL",
+    "opening": "\"for soup dumpling squeeze why does grace glide across the screen instead of run?\""
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Tom (18:57): \"for soup dumpling squeeze why does grace glide across the screen instead of run? why does some weird blue ball come out and hit the enemy?\" Glide cause found and fixed, shipped as squeezefix1. The blue ball was already removed by c-grace-noeffects (gracenofx1)."
+    }
+   ],
+   "done": "2026-11-30"
   }
  ],
  "sessions": [

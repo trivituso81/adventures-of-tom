@@ -1,3 +1,11 @@
+## squeezefix1 (2026-11-30): Grace now runs to the monster instead of gliding
+
+Card c-squeezefix1. Tom (11-30 18:57): "for soup dumpling squeeze why does grace glide across the screen instead of run?" (the blue ball half of the same question was removed by gracenofx1).
+- Cause: Grace's run video (re-made 11-30 from the Battle Guide) stands still for its first 0.7 s, and the crossing lasts 0.55 s, so only the standing start was ever drawn, sliding. Tom's and Rose's run videos already carry a trim that drops that dead start; Grace's lost it. `data/moves/body-grace-run.json` now trims pictures 13 to 42 (the running stretch, end chosen as the picture that matches the start's pose). Deedee's clip was baked from its running frames only and is fine.
+- Also: a family member's strike now waits (2.5 s at most) for their run video, as it already did for the move's own video (`b3PlayMove`, `engine/b3-play.js`), so a slow phone cannot fall back to the idle video sliding across.
+- Same leftover blue ball (`proj_boomerang_return` with no picture) is still on Choppy Water (`move:choppy_water_cast`) and No Take, Only Throw (`move:no_take_only_throw`); not changed here.
+- Checked by playing the move in a real fight (Lab fight 1, portrait) and looking at the frames: before, a standing Grace slid in; after, she runs in with strides. The full test was run: its only failures were the tag bump (ship.py does it) and `tools/movebench/final_test.py` missing from `tools/night/tests.json` (from deskedit2, not this change).
+
 ## guideuse-46566079146 (2026-12-01): Glitter-Brush Flick (grace) now plays a video chosen in the Battle Guide
 
 Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.
