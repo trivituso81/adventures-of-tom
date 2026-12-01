@@ -12559,7 +12559,7 @@
    "id": "c-b3story-u",
    "tag": "b3storyu",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle screen mock pass 2: ranks, three members, KO, Casual",
    "next": "Shipped as b3storyu: Ranks 1 to 3, a party of three, the knock-out and Pick-Me-Up, Casual Mode, the last fight's pick-your-four, and the three ribbon fixes. Tom looks at it on card t-b3storyu-play.",
@@ -12602,8 +12602,13 @@
     {
      "d": "2026-11-30",
      "t": "Tom, 11-30 18:49: \"go - build the five Pass 2 cases (Ranks, 3-member party, KO, Casual Mode, Tag-In)... Candy Crusher + 6 pips are settled.\" Built as b3storyu with his three ribbon fixes. No rule named Tag-In is in the repo; the mock shows the chapter 20 rule, pick the four again at each phase change."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as b3storyu: the battle screen mock shows Ranks, a party of three, a knock-out, Casual Mode and the last fight's pick-your-four"
     }
-   ]
+   ],
+   "done": "2026-11-30"
   },
   {
    "id": "b-guideuse-46546441999",
@@ -13367,7 +13372,7 @@
     "text": "Read CLAUDE.md and docs/CHANGES.md entry nofxall1. Only reopen if Tom reports a generic effect still showing or a set piece that broke. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukE8Qxrr7kdGzWrvtJm",
     "opening": "\"i want generic effects removed from every single battle animation for every character\""
    },
    "history": [
@@ -13391,6 +13396,51 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukE8Qxrr7kdGzWrvtJm",
+   "title": "Grace moves: remove generic effects, video plays alone",
+   "first": "2026-11-30T19:03:06-08:00",
+   "last": "2026-11-30T19:18:55-08:00",
+   "tags": [
+    "gracenofx1",
+    "nofxall1"
+   ],
+   "cards": [
+    "c-grace-noeffects",
+    "c-nofx-all"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
+   "title": "Battle screen: fine tune the mock to your new comp (11-29)",
+   "first": "2026-11-29T23:30:51-08:00",
+   "last": "2026-11-30T19:18:04-08:00",
+   "tags": [
+    "b3storyf",
+    "b3storyh",
+    "b3storyq",
+    "b3storyr",
+    "b3storys",
+    "b3portplan",
+    "b3storyt",
+    "b3storyt2",
+    "b3storyua",
+    "b3storyu"
+   ],
+   "cards": [
+    "c-b3story-fine",
+    "c-b3story",
+    "c-b3story-hit",
+    "c-b3story-qa2",
+    "c-b3story-qa3",
+    "c-b3story-qa4",
+    "c-b3portplan",
+    "c-b3story1",
+    "c-b3story-t",
+    "c-b3story-t2",
+    "c-b3story-u"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGuC4Z1JyNh6PjdoNL",
    "title": "Fix: Grace glides instead of running to the monster",
    "first": "2026-11-30T19:13:19-08:00",
@@ -13400,18 +13450,6 @@
    ],
    "cards": [
     "c-squeezefix1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukE8Qxrr7kdGzWrvtJm",
-   "title": "Grace moves: remove generic effects, video plays alone",
-   "first": "2026-11-30T19:03:06-08:00",
-   "last": "2026-11-30T19:04:18-08:00",
-   "tags": [
-    "gracenofx1"
-   ],
-   "cards": [
-    "c-grace-noeffects"
    ]
   },
   {
@@ -13465,36 +13503,6 @@
    "cards": [
     "c-gracestage",
     "c-shipmerge"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
-   "title": "Battle screen: fine tune the mock to your new comp (11-29)",
-   "first": "2026-11-29T23:30:51-08:00",
-   "last": "2026-11-30T18:09:52-08:00",
-   "tags": [
-    "b3storyf",
-    "b3storyh",
-    "b3storyq",
-    "b3storyr",
-    "b3storys",
-    "b3portplan",
-    "b3storyt",
-    "b3storyt2",
-    "b3storyua"
-   ],
-   "cards": [
-    "c-b3story-fine",
-    "c-b3story",
-    "c-b3story-hit",
-    "c-b3story-qa2",
-    "c-b3story-qa3",
-    "c-b3story-qa4",
-    "c-b3portplan",
-    "c-b3story1",
-    "c-b3story-t",
-    "c-b3story-t2",
-    "c-b3story-u"
    ]
   },
   {
@@ -21203,8 +21211,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "9b199f6b5acee45d7f3dd25ceec8cb40a68c0134",
- "synced_at": "2026-12-01T03:14:35+00:00",
+ "synced": "57237a048c8f8002864dc8a5d052ec9c00105396",
+ "synced_at": "2026-12-01T03:18:59+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
