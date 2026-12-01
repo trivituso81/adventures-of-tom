@@ -127,6 +127,7 @@ VID_MIN_TALL = 0.45            # looser than a start picture's 0.60: a wide (squ
 BAD_VIDEO = ('That file could not be read as a video.', 'Send an MP4, MOV or WebM, then tap Upload my own video.')
 VID_LONG = ('The video is longer than 12 seconds.', 'Cut it to the move itself, then tap Upload my own video.')
 VID_SHORT = ('The video is shorter than half a second.', 'Send the whole move, then tap Upload my own video.')
+EDIT_BG_NEAR = 100   # editclipbg1: limit for the corner colour of an edited take (uploads keep startpic.BG_NEAR, 60)
 VID_BG = ('The background is not one flat magenta.', 'Make the video on a plain magenta background (FF00FF), or send one with a see-through background, then tap Upload my own video.')
 VID_EDGE = ('In the first picture the figure touches the edge of the frame.', 'Start the video with a little empty space around the person, then tap Upload my own video.')
 VID_SMALL = ('The person is too small in the first picture.', 'Make the person fill more of the frame, then tap Upload my own video.')
@@ -190,7 +191,7 @@ def video_frame(path, t):
     return r.stdout or None
 
 
-def measure_video(path):
+def measure_video(path, bg_near=None):
     """The start picture's free checks (tools/art-library/startpic.py measure) on the first, middle and last pictures: every one on flat magenta with a
     person on it; the first one with the whole person inside the frame and tall enough. (Reaching out of the frame later in the move is the clip gate's
     business, as for a generated take.) Returns None or (why, do)."""
@@ -200,7 +201,7 @@ def measure_video(path):
     for k, t in enumerate((0.0, d / 2, max(0.0, d - 0.1))):
         png = video_frame(path, t)
         if not png: return BAD_VIDEO
-        r = startpic.measure(png); bad = {c['id'] for c in r['checks'] if not c['ok']}
+        r = startpic.measure(png, bg_near); bad = {c['id'] for c in r['checks'] if not c['ok']}
         if 'magenta' in bad: return VID_BG
         if 'figure' in bad: return VID_NONE
         if k == 0 and bad & {'flat', 'inside'}: return VID_EDGE
@@ -553,7 +554,7 @@ class Worker:
             edit_clip.render(src, kept, step, seq, out, fps=fps)
         except (edit_clip.BadRecipe, ValueError) as x: return self.fail_row(it, (str(x)[:200], 'Open the take and edit it again.'))
         except Exception as x: return self.fail_row(it, ('The edit could not be cut into a video (%s).' % str(x)[:120], 'Tap Try again.'))
-        pair = measure_video(out)
+        pair = measure_video(out, EDIT_BG_NEAR)   # editclipbg1: the take being edited was already accepted; Wan's magenta drifts to about 65 off FF00FF mid-clip, so an edit gets a wider limit than an upload
         if pair: return self.fail_row(it, pair)
         it = dict(it, note=edit_clip.words(rc), hit_s=(None if hit_at is None else round(hit_at * step / fps, 3)))
         self.finish_video(it, out, 0.0, route='own')

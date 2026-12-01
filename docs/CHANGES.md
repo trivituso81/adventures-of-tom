@@ -1,3 +1,10 @@
+## editclipbg1 (2026-11-30): saving an edit of an accepted take no longer fails on Wan's background drift
+
+Card c-editclipbg. Tom (11-30 16:48): "im not doing anything - fix this now" about the Battle Guide row `e-body-grace-dodge-t2` (Edit clip of Grace's dodge, take 1, pictures 20 to 61) that showed Failed: The background is not one flat magenta.
+- Cause (fact, measured on the stored take `takes/body-grace-dodge/t1.mp4`): the video's corner colour drifts from about (251,22,246) at the start to (248,38,235) in the middle, 62 to 65 away from FF00FF; the check an upload gets (`startpic.BG_NEAR` 60) samples the first, middle and last pictures, so the edit failed in the middle one. The take itself was accepted by the wan checks and is live.
+- Changed: `EDIT_BG_NEAR` 100 in `tools/guidegen/worker.py`, used only by `run_edit_video` (`measure_video(path, bg_near)`, `startpic.measure(png, bg_near)`); uploads and start pictures keep 60.
+- Checks: the real edit rendered from the stored take fails at 60 and passes at 100; `edit_clip_test.py`, `startpic_test.py`, `guidevup_test.py` FAILS []. Full game test skipped under the Battle Guide rule.
+- Not done: the failed row is not retried; Tom taps Try again on it.
 ## gracestage1c (2026-11-30): Grace's eleven move prompts rewritten as plain body mechanics
 
 Card c-gracestage. Tom (11-30 16:58): "your prompts are not at all good for video generators ... stiucking her tongue out obviously results in her sticking her tongue out - youre not writing a novel youre writing explicit prompts for animations and focusing enirely on the wrong set of detials". Cause: the first versions copied the acting similes and face notes of older repo prompts. Kept per move: the action, the prop, the counts, the return to the start stance, the unchanged head. Removed: every simile, feeling, motive and face note (tongue, one eye shut, awe, bliss, sneaky, proud), the finger frame of Masterpiece and the bow of the violin. Rule added to CLAUDE.md under "Image and video prompts". data/guide-prompts.json revs raised by 1, data/guide-anims.json rebuilt. Full game test skipped under the Battle Guide rule.

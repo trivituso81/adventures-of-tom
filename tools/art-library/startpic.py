@@ -29,7 +29,7 @@ FLAT_MIN = 0.97      # at least this share of the outer band is background
 def say(*a): print(time.strftime('%H:%M:%S'), *a, flush=True)
 
 
-def measure(png):
+def measure(png, bg_near=None):
     """Free checks on the picture. Returns {ok, checks: [{id, ok, say}], bbox, size}."""
     import numpy as np
     from PIL import Image
@@ -37,8 +37,9 @@ def measure(png):
     cs = np.concatenate([a[:12, :12].reshape(-1, 3), a[:12, -12:].reshape(-1, 3), a[-12:, :12].reshape(-1, 3), a[-12:, -12:].reshape(-1, 3)])
     bg = np.median(cs, 0)
     checks = []
+    near = BG_NEAR if bg_near is None else bg_near   # editclipbg1: an edit of an accepted take passes a wider limit (Wan's background drifts)
     off = int(abs(bg - np.array(MAGENTA)).sum())
-    checks.append({'id': 'magenta', 'ok': bool(off <= BG_NEAR), 'say': 'the background is %s (FF00FF is %s)' % ('flat magenta' if off <= BG_NEAR else 'not magenta: %s' % list(bg.astype(int)), 'asked for')})
+    checks.append({'id': 'magenta', 'ok': bool(off <= near), 'say': 'the background is %s (FF00FF is %s)' % ('flat magenta' if off <= near else 'not magenta: %s' % list(bg.astype(int)), 'asked for')})
     d = a - bg.astype(int)
     fig = (d * d).sum(2) > FIG_DIST * FIG_DIST
     bh, bw = max(2, int(H * BAND)), max(2, int(W * BAND))

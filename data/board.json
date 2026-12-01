@@ -58,6 +58,38 @@
  ],
  "cards": [
   {
+   "id": "c-editclipbg",
+   "tag": "editclipbg1",
+   "title": "Fix: Grace dodge clip edit failed the background check",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "prog",
+   "next": "Shipped as editclipbg1: an edit of a take already accepted now allows the background drift Wan videos have. Tom taps Try again on the failed Dodge edit in the Battle Guide.",
+   "blocks": [],
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Nothing more to do: shipped as editclipbg1. Only reopen if Tom's Try again on the failed Dodge edit fails again.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a Battle Guide worker fix)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md and docs/CHANGES.md entry editclipbg1. If the Battle Guide row e-body-grace-dodge-t2 (or its retry) still shows Failed after Tom tapped Try again, read the row on branch guideq and the take on branch guidegen, measure the three pictures the worker samples (tools/guidegen/worker.py measure_video), find what fails and change one thing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "\"im not doing anything - fix this now\""
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Tom (16:48): \"im not doing anything - fix this now\" about the failed Dodge edit e-body-grace-dodge-t2. Cause: the take's magenta drifts to about 65 off FF00FF mid-clip, and edits were held to the upload limit of 60. Chat link blank: no session link in context."
+    }
+   ]
+  },
+  {
    "id": "c-ch2build",
    "title": "Build chapter 2 to the locked script",
    "theme": "Story and Dialogue",
