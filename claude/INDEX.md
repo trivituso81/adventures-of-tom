@@ -495,6 +495,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | next-addendum-amy-voice.md | Amy re-recorded dialogue: MERGED 2026-11-06 (CHANGES 413, `amyvoice1`, push 83be040) | 2026-11-06 |
 | next-addendum-amy1.md | next-addendum-amy1 (2026-11-11 12:15, main 14531bb, CHANGES "amy1" and "heads2"; read with claude/next.md, not | 2026-11-11 |
 | next-addendum-amyaccent1.md | amyaccent1 (2026-11-12 18:00 to ~19:00, main 800b00d): Amy's accent is in every bracket of her Voice Library s | 2026-11-12 |
+| next-addendum-animreset.md | animreset: why the battle videos keep failing, and what the next session does (2026-11-30) | 2026-11-30 |
 | next-addendum-area-style.md | next addendum, 2026-11-05 19:20 local: area prompts use Deedee and Boppy's house as the style reference AND a  | 2026-11-05 |
 | next-addendum-arealay1.md | next addendum, 2026-11-11 15:45 local, updated ~17:45: Art Library stencil (cutout layer) entries for Los Ange | 2026-11-11 |
 | next-addendum-attn1.md | attn1: facts for sessions (2026-11-20) | 2026-11-20 |
@@ -842,7 +843,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | pending-baker-status.md | Pending Baker: MERGED AND LIVE (2026-10-27, game v323) | 2026-10-27 |
 | pending-my-action.md | Pending Tom's action (REPLACED by the Admin BOARD, 2026-11-19, board1) | 2026-11-19 |
 | pizza-vibe-proposals.md | TNB's pizza Vibe: three proposals to replace Scream King (2026-11-30) | 2026-11-30 |
-| pizzavibe-build.md | Build instructions: TNB's pizza Vibe, Crust Issues (card c-pizzavibe, build tag pizzavibe) |  |
+| pizzavibe-build.md | Build instructions: TNB's pizza Vibe, Crust Issues (card c-pizzavibe, build tag pizzavibe) | 2026-11-30 |
 | portrait-crop-tool.md | Portrait Crop Tool: build spec (Tom 2026-11-06 07:51) | 2026-11-06 |
 | portrait-style.md | Adventures of Tom: menu portrait style (updated 2026-10-19, watercolor set) | 2026-10-19 |
 | project-cleanup-plan.md | Project cleanup plan (2026-11-14, written by the housekeeping session) | 2026-11-14 |

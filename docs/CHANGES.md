@@ -1,3 +1,6 @@
+## board-animreset (2026-11-30): a card for a fresh approach to battle videos; nothing in the game changed
+
+Card c-animreset and the note `claude/next-addendum-animreset.md`: the record of 203 videos (27 good, 73 rejected, most for framing, feet and background, not the motion wording) and the steps of the next session.
 ## b3storyu2 (2026-11-30): the battle screen mock's two Vibe crests are whole and drawn clean
 
 Card c-b3story-u2. Tom (11-30 20:29): "the crests are cut off on the elft side, the craft artist cresit background color is all strange". Mock only (`battle-story.html`). No game file changed.
