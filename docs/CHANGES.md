@@ -1,3 +1,7 @@
+## board-b3port2bretry (2026-12-01): card c-b3port2b is started once more after its first START ran but pushed nothing
+
+Board only, no game file changed. The board returned c-b3port2b to Up next at 10:01 ("Not running: START fired the task but its conversation pushed nothing in 30 minutes"). Same effect as Tom's Start again tap, same model and effort (Sonnet 5.5, medium). Card c-b3port3 is not touched: it is Stuck twice and waits on Tom's card t-stuck-b3port3.
+
 ## partsflow1 (2026-12-01): the Build tab with its Plan step, new move length limits, the old art factory pipeline removed, and family move videos made one per tap
 
 Card c-partsflow1, phase 1 of `claude/parts-flow-plan.md` (Tom 12-01 08:44: "a new paradigm ... to reinvent the ability creation flow"; 08:52: "I'm fine with you replacing the pipeline"; "ability one can take five seconds, ability two can take seven seconds, and that the final move can take 10 seconds"). No paid run was started; nothing in the game plays differently.
