@@ -12883,6 +12883,37 @@
    "blocks": [],
    "created": "2026-11-30",
    "changed": "2026-11-30"
+  },
+  {
+   "id": "c-b3story-t2",
+   "tag": "b3storyt2",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle System",
+   "title": "Battle screen mock pass 1: fixes from your review",
+   "next": "In progress: your pass 1 review: the Test controls on the big-screen page, pills in the five-monster states, the Round divider, the pointer on a Combo row, the note covering the family, and the flicker on a state switch.",
+   "created": "2026-11-30",
+   "changed": "2026-11-30",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGRbe2K3VCx6qwisLx",
+    "opening": "\"PASS 1 UI/UX REVIEW - NEEDS FIXES\""
+   },
+   "prompt": {
+    "what": "Fixes what Tom's review of mock pass 1 found.",
+    "before": [
+     "Nothing to do first. Tom pasted the review in the conversation that built b3storyt."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: named fixes on one mock page with its test)",
+    "effort": "medium (the fixes are named)",
+    "text": "Tom pasted his pass 1 review in the b3storyt conversation. Read CLAUDE.md, claude/b3story-plan.md (section H) and tools/b3story_test.py, then carry on from this card's next and history. Build name b3storyt2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Added by this session's push. Tom, 11-30 17:18: \"PASS 1 UI/UX REVIEW - NEEDS FIXES (battle-story.html?v=b3storyt)\": the page only shows the 6 viewport buttons and the States sidebar; Monster E has no pill and D's pill overlaps A's in Aimed at every monster; 7 Composure pips on The Big One; no Round ribbon in the turn bar; the pointer overlaps Weak! 1.5x in Combos 65%; the note lies across Grace, Tom and Rose; a flicker on Rose's turn."
+    }
+   ],
+   "after": "nothing for Tom: end"
   }
  ],
  "sessions": [
