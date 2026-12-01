@@ -15271,7 +15271,7 @@
   {
    "id": "c-candyplans1",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "tag": "candyplans1",
    "title": "Save Tom's approved Candy Crusher move plans",
@@ -15288,6 +15288,14 @@
     {
      "d": "2026-12-01",
      "t": "Tom (14:13): \"now you can save everything in this chat for the things that you said were pending\"."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as candyplans1: Tom's approved plans for Rose's four Candy Crusher moves are saved"
     }
    ],
    "prompt": {
@@ -15298,7 +15306,8 @@
     "model": "Claude Haiku 5.5 (row A: writing down decisions already made)",
     "effort": "low (one doc and two cards)",
     "text": "Read CLAUDE.md, then write the Candy Crusher plans Tom approved on 12-01 into claude/candy-crusher-plan.md and point card c-candycrusher-stage at them; ship build candyplans1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-01"
   }
  ],
  "sessions": [
@@ -15346,6 +15355,18 @@
    "tags": [],
    "cards": [
     "c-b3port3"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukDomYpGFBzYGVd2B6t",
+   "title": "Save Tom's approved Candy Crusher move plans",
+   "first": "2026-12-01T14:15:55-08:00",
+   "last": "2026-12-01T14:16:30-08:00",
+   "tags": [
+    "candyplans1"
+   ],
+   "cards": [
+    "c-candyplans1"
    ]
   },
   {
@@ -23462,8 +23483,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "bc36363ad47b7a48a00e2fd7422af1ced58a6a7e",
- "synced_at": "2026-12-01T22:14:49+00:00",
+ "synced": "6fe4be9ad948694dec4a83759337c330be7fd707",
+ "synced_at": "2026-12-01T22:17:17+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
