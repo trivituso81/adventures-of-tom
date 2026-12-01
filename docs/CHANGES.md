@@ -1,3 +1,8 @@
+## guideuse-46551814933 (2026-12-01): NeeDoh Stretch Pass (grace) now plays a video chosen in the Battle Guide
+
+Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.
+- NeeDoh Stretch Pass (`move:needoh_stretch_pass`, rev 1): Wan job grace-needoh-stretch-pass is now rev 1 (prompt file tools/art-library/prompts/wan-grace-needoh-stretch-pass-v1.txt); clip grace_needoh_stretch_pass cut (35 pictures, 0 to 102 step 3, impact 54, 1.5x); script tag added to index.html; move:needoh_stretch_pass plays clip grace_needoh_stretch_pass (data/moves/move-needoh-stretch-pass.json)
+
 ## movespec-46551729507 (2026-12-01): 1 animation finished in the Move Workbench is now in the game
 
 Card c-movebench-6. Put in the game by the move-apply Action from what Tom tapped Finished on in the Battle Guide: `body:grace:victory`. Not seen on the phone yet.
