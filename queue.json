@@ -7857,15 +7857,35 @@
    "note": "Your own video",
    "cap": 0,
    "at": "2026-12-01T01:30:52Z",
-   "state": "checking",
-   "since": "2026-12-01T01:31:32Z",
+   "state": "done",
+   "since": "2026-12-01T01:32:19Z",
    "run": 46553943331,
    "fal": null,
    "tries": 1,
-   "cost": 0,
+   "cost": 0.0,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/move-needoh-stretch-pass/t2.js",
+    "img": "takes/move-needoh-stretch-pass/t2.webp",
+    "frames": 62,
+    "kb": 1195,
+    "words": "0 to 122 step 2, impact 90, 1.5x",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "edge: 12 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)"
+     ],
+     "faults": [
+      "edge"
+     ],
+     "vision_ran": false,
+     "spent": 0.0,
+     "error": null,
+     "words": "The clip gate flags this take: edge: 12 shown pictures run off the edge of the video (something is cut off, e.g. a prop into the ground)."
+    },
+    "n": 2
+   },
    "use": null,
    "left": false,
    "dry": false,
