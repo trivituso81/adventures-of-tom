@@ -7645,6 +7645,52 @@
    "id": "v-body-tom-ko-t2",
    "kind": "video",
    "startPic": ""
+  },
+  "e-body-grace-hit-t2": {
+   "lane": "vid",
+   "anim": "body:grace:hit",
+   "who": "grace",
+   "take": 2,
+   "route": "own",
+   "prompt": "",
+   "promptRev": 0,
+   "start": "",
+   "note": "Your edit of take 1",
+   "cap": 0,
+   "at": "2026-12-01T00:33:17Z",
+   "state": "queued",
+   "since": "2026-12-01T00:33:17Z",
+   "run": 0,
+   "fal": null,
+   "tries": 0,
+   "cost": 0,
+   "why": "",
+   "do": "",
+   "result": null,
+   "use": null,
+   "left": false,
+   "dry": false,
+   "replay": "",
+   "id": "e-body-grace-hit-t2",
+   "kind": "video",
+   "edit": {
+    "of": 1,
+    "n": 49,
+    "lo": 19,
+    "hi": 48,
+    "hit": null,
+    "tick": 44,
+    "parts": [
+     {
+      "from": 0,
+      "to": 48,
+      "speed": 1,
+      "hold": 0,
+      "name": "",
+      "del": false
+     }
+    ]
+   }
   }
  }
 }
