@@ -12946,7 +12946,7 @@
    "id": "c-tomguardloop",
    "tag": "tomguardloop1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Tom's guard loop: hands stay up until the guard ends",
@@ -12979,9 +12979,14 @@
     {
      "d": "2026-11-30",
      "t": "Built tomguardloop1: re-cut tom_guard with hold 44 and lowering 104 (was 32 and 106, found automatically). Tests: clip_test, video_only_test, smoke."
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as tomguardloop1: Tom's guard keeps his arms up for the whole hold; they come down only when the guard ends"
     }
    ],
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "done": "2026-11-30"
   },
   {
    "id": "t-svc-voice-gen",
@@ -13022,8 +13027,10 @@
    "url": "https://claude.ai/code/session_01RXeukEzT29Mecw4P6QUt7u",
    "title": "Tom's guard loop: hands stay up until the guard ends",
    "first": "2026-11-30T17:22:08-08:00",
-   "last": "2026-11-30T17:22:08-08:00",
-   "tags": [],
+   "last": "2026-11-30T17:30:39-08:00",
+   "tags": [
+    "tomguardloop1"
+   ],
    "cards": [
     "c-tomguardloop"
    ]
@@ -20767,8 +20774,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "89570fa85ed87804b131e4f60a312064ff72f0df",
- "synced_at": "2026-12-01T01:23:10+00:00",
+ "synced": "558188fa07933ec16a693699d05ebc67cb9d9f55",
+ "synced_at": "2026-12-01T01:31:29+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
