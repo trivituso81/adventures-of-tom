@@ -19176,8 +19176,21 @@
    "group": "Battle effects"
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vfx-news-chopper-v1.png",
+     "date": "2026-12-01",
+     "from": "v1",
+     "at": 1796083409294,
+     "srv": "prop-vfx-news-chopper@20261129T180928",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vfx-news-chopper",
    "tab": "Props",
