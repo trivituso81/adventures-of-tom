@@ -19116,8 +19116,24 @@
    "group": "Battle effects"
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vfx-dining-chair-v1.png",
+     "date": "2026-12-01",
+     "from": "v1",
+     "at": 1796083393884,
+     "srv": "prop-vfx-dining-chair@20261129T180910",
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.857,
+     "qaFail": [
+      "f_paint",
+      "p9"
+     ]
+    }
+   ],
    "rejects": [],
    "id": "prop-vfx-dining-chair",
    "tab": "Props",
