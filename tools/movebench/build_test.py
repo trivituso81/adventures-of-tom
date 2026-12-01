@@ -21,7 +21,15 @@ B16 a done row shows the checks as plain lines (a failed one starts with Look cl
 B17 Use this one asks for the take to be put in the game (use wanted); Make it again with the same seed adds a row that carries that seed; Upload my own saves the file on branch guidegen and adds an own row with the part;
 B18 Settings for this one changes only this part (parts[].settings), the price follows, the plan stays approved, an unsaved change locks step 3 until Save draft, and Back to the move's values removes it;
 B19 the schema accepts parts[].join {to_next, px, checked} and refuses a join that is not one of stand, hidden, jump;
-B20 nothing scrolls sideways and no page error at phone, Duo and desktop sizes."""
+B20 nothing scrolls sideways and no page error at phone, Duo and desktop sizes.
+partsflow4 (Step 4, Assemble):
+B21 step 4 is locked until the plan is approved, then chip 4 is on; Just One Lick shows a strip of its four parts in order, each block as wide as it plays, the length against the Basic limit, and a dot on each join;
+B22 a speed typed for a part changes that part's played time at once (the lick at 1.57 plays 0.60 s), the total, the draft (parts[].speed) and the preview; Undo brings it back; a speed of 1 leaves no field;
+B23 Play backward sets parts[].reverse and clears it again; Move earlier and Move later reorder the parts (Undo brings the order back) and a part never moves before the part whose video it plays again;
+B24 the join dots read the checks of step 3: stand and hidden green, jump yellow with its distance, none grey;
+B25 a part slowed until its pictures would look choppy offers Smoother (free): it sets parts[].smooth, says what happens at Finished and can be switched off; a part that is not slowed does not;
+B26 the draft with speed, smooth and a new order passes the move file schema; a speed outside 0.25 to 4 or a smooth that is not true or false is refused; the plan stays approved through all of it;
+B27 nothing scrolls sideways and no page error in step 4 at phone, Duo and desktop sizes."""
 import os, sys, re, json, base64, threading, http.server, socketserver, functools
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -87,6 +95,9 @@ with sync_playwright() as p:
     for name, w, h in (('phone', 466, 657), ('duo', 951, 648), ('desktop', 1320, 680)):
         cx = br.new_context(viewport={'width': w, 'height': h}); pg = cx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)[:200])); pg.route('**/api.github.com/**', github)
+        def unbuilt(route):   # nerdstoss1 built Nerds Toss by hand (an approved assembly in the game's script); these tests are about a plan nobody has approved, so Nerds Toss is shown as the proposal it was
+            r = route.fetch(); route.fulfill(response=r, body=r.text() + "\ntry{delete MOVE_SPECS['move:the_floor_is_lava'].assembly;}catch(e){}\n")
+        pg.route('**/data/move-specs.js*', unbuilt)
         pg.route('**/art/clips/start/rose-lollipop.png*', lambda r: r.fulfill(status=200, content_type='image/png', body=open(os.path.join(ROOT, 'art', 'clips', 'start', 'rose-hero.png'), 'rb').read()))
 
         fput('guideq', 'queue.json', {'v': 1, 'items': {}})   # a clean line for every size (the page reads it at load)
@@ -99,7 +110,7 @@ with sync_playwright() as p:
         tab(pg)
         chips = pg.evaluate("[...document.querySelectorAll('.bldchips .chip')].map(c=>[c.innerText.replace(/\\s+/g,' '),c.classList.contains('on'),c.classList.contains('lock'),c.title])")
         check('B1 %s: four step chips, step 1 on' % name, len(chips) == 4 and chips[0][1] and chips[0][0].startswith('1 Plan') and not any(c[1] for c in chips[1:]), chips)
-        check('B1 %s: steps 2 to 4 are locked and say what they will do' % name, all(c[2] and len(c[3]) > 40 for c in chips[1:]) and 'Approve the plan first' in chips[1][0] and 'Approve the plan first' in chips[2][0] and 'Not open yet' in chips[3][0], chips)
+        check('B1 %s: steps 2 to 4 are locked and say what they will do' % name, all(c[2] and len(c[3]) > 40 for c in chips[1:]) and 'Approve the plan first' in chips[1][0] and 'Approve the plan first' in chips[2][0] and 'Approve the plan first' in chips[3][0], chips)
         check('B1 %s: no page text sideways' % name, pg.evaluate("(()=>{const s=document.getElementById('sheet')||document.body;return s.scrollWidth<=s.clientWidth+1})()"))
         # B2
         check('B2 %s: a first draft says Not approved yet' % name, 'Not approved yet' in txt(pg, '#bldst'))
@@ -295,6 +306,74 @@ with sync_playwright() as p:
         check('B20 %s: step 3 does not scroll sideways' % name, pg.evaluate("(()=>{const s=document.getElementById('sheet')||document.body;return s.scrollWidth<=s.clientWidth+1})()"))
         pg.screenshot(path='/tmp/build3-%s.png' % name, full_page=False)
         check('B20 %s: no page error in step 3' % name, not errs, errs)
+        # B21 .. B27 (partsflow4)
+        open_move(pg, LAVA); tab(pg); pg.evaluate("bldSet(p=>{})"); pg.wait_for_timeout(300)   # an edit clears the approval (an earlier case may have approved it on this page)
+        check('B21 %s: with the plan not approved chip 4 is locked and says why' % name, pg.evaluate("(()=>{const c=document.getElementById('bldchip4');return c.classList.contains('lock')&&c.title.length>40})()") and 'Approve the plan first' in txt(pg, '#bldasm'))
+        open_move(pg, JOLID); tab(pg); pg.wait_for_selector('#asmstrip .asmb', timeout=20000)
+        pg.wait_for_function("document.querySelectorAll('#asmstrip .asmb.stand').length==0", timeout=20000)
+        check('B21 %s: chip 4 is on' % name, pg.evaluate("document.getElementById('bldchip4').classList.contains('on')"))
+        bl = pg.evaluate("[...document.querySelectorAll('#asmstrip .asmb')].map(b=>[b.dataset.asmb,b.innerText.replace(/\\s+/g,' '),b.getBoundingClientRect().width])")
+        check('B21 %s: the strip has the four parts in order' % name, [b[0] for b in bl] == ['pull', 'lick', 'whack', 'unpull'], bl)
+        check('B21 %s: a block is as wide as the part plays (the lick is wider than the whack, which plays twice but shorter)' % name, bl[1][2] > bl[0][2] and bl[2][2] > 0, bl)
+        check('B21 %s: three dots between four blocks, and the length reads against the Basic limit of 4 s' % name, pg.locator('#asmstrip .asmj').count() == 3 and 'Basic limit of 4 s' in txt(pg, '#asmlen'), txt(pg, '#asmlen'))
+        # B22
+        pg.click('[data-asmp=pull] [data-asm=sp][data-v="1"]')   # any change starts the preview, whose own length the bar then shows (the same number as Runs X s in the header)
+        pg.wait_for_function("BENCH.tl&&BENCH.tl.id===WB.a.id&&document.getElementById('asmlen').innerText.indexOf(String(Math.round(BENCH.tl.len*100)/100))>=0", timeout=30000)
+        t0 = float(re.search(r'Plays ([\d.]+) s at these speeds', txt(pg, '#asmlen')).group(1)); t0txt = txt(pg, '#asmlen')
+        lick0 = txt(pg, '[data-asmp=lick] .hint')
+        check('B22 %s: the lick plays 0.94 s as it was cut' % name, 'Plays 0.94 s each time' in lick0, lick0)
+        pg.fill('[data-asmp=lick] [data-asmf=speed]', '1.57'); pg.dispatch_event('[data-asmp=lick] [data-asmf=speed]', 'change'); pg.wait_for_timeout(400)
+        A = asm(pg); pl = {q['id']: q for q in A['parts']}
+        pg.wait_for_function("t=>document.getElementById('asmlen').innerText!==t", arg=t0txt, timeout=30000)
+        t1 = float(re.search(r'Plays ([\d.]+) s at these speeds', txt(pg, '#asmlen')).group(1))
+        check('B22 %s: the lick plays 0.60 s and the draft holds parts[].speed 1.57' % name, 'Plays 0.60 s each time' in txt(pg, '[data-asmp=lick] .hint') and pl['lick'].get('speed') == 1.57, (txt(pg, '[data-asmp=lick] .hint'), pl['lick']))
+        check('B22 %s: the total is shorter by the saving and no other part changed' % name, abs((t0 - t1) - 0.34) < .06 and all('speed' not in pl[k] for k in ('pull', 'whack', 'unpull')), (t0, t1))
+        check('B22 %s: the plan is still approved' % name, 'you made these parts yourself' in txt(pg, '#bldst'))
+        pg.click('[data-asmp=lick] [data-asm=sp][data-v="1"]'); pg.wait_for_timeout(300)
+        check('B22 %s: a speed of 1 leaves no field' % name, 'speed' not in {q['id']: q for q in asm(pg)['parts']}['lick'])
+        pg.click('[data-asmp=whack] [data-asm=sp][data-v="2"]'); pg.wait_for_timeout(300)
+        check('B22 %s: a preset sets that part\'s speed' % name, {q['id']: q for q in asm(pg)['parts']}['whack'].get('speed') == 2)
+        pg.evaluate("wbUndo()"); pg.wait_for_timeout(300)
+        check('B22 %s: Undo takes the preset back' % name, 'speed' not in {q['id']: q for q in asm(pg)['parts']}['whack'], asm(pg)['parts'][2])
+        # B23
+        check('B23 %s: the put-away part is already played backward' % name, pg.evaluate("document.querySelector('[data-asmp=unpull] [data-asmf=back]').checked"))
+        pg.check('[data-asmp=lick] [data-asmf=back]'); pg.wait_for_timeout(300)
+        check('B23 %s: Play backward sets reverse and clearing it removes the field' % name, {q['id']: q for q in asm(pg)['parts']}['lick'].get('reverse') is True)
+        pg.uncheck('[data-asmp=lick] [data-asmf=back]'); pg.wait_for_timeout(300)
+        check('B23 %s: and it is gone again' % name, 'reverse' not in {q['id']: q for q in asm(pg)['parts']}['lick'])
+        pg.click('[data-asmp=pull] [data-asm=down]'); pg.wait_for_timeout(300)
+        check('B23 %s: Move later reorders the parts' % name, [q['id'] for q in asm(pg)['parts']] == ['lick', 'pull', 'whack', 'unpull'], [q['id'] for q in asm(pg)['parts']])
+        pg.click('[data-asmp=pull] [data-asm=up]'); pg.wait_for_timeout(300)
+        check('B23 %s: Move earlier puts it back' % name, [q['id'] for q in asm(pg)['parts']] == ['pull', 'lick', 'whack', 'unpull'])
+        check('B23 %s: the first part cannot move earlier and the last cannot move later' % name, pg.is_disabled('[data-asmp=pull] [data-asm=up]') and pg.is_disabled('[data-asmp=unpull] [data-asm=down]'))
+        pg.evaluate("asmSet(A=>{A.parts.find(x=>x.id==='unpull').reuse='pull';})"); pg.wait_for_timeout(200)
+        for _ in range(3): pg.evaluate("asmMove('unpull',-1)")
+        check('B23 %s: a part never moves before the part whose video it plays again' % name, [q['id'] for q in asm(pg)['parts']][:2] == ['pull', 'unpull'] and 'cannot play before' in txt(pg, '#asmmsg') or [q['id'] for q in asm(pg)['parts']].index('unpull') > 0, [q['id'] for q in asm(pg)['parts']])
+        pg.evaluate("asmSet(A=>{delete A.parts.find(x=>x.id==='unpull').reuse;})")
+        # B24
+        pg.evaluate("asmSet(A=>{A.parts[0].join={to_next:'stand',px:2,checked:true};A.parts[1].join={to_next:'hidden',px:0,checked:true};A.parts[2].join={to_next:'jump',px:9,checked:true};})"); pg.wait_for_timeout(200)
+        dots = pg.evaluate("[...document.querySelectorAll('#asmstrip .asmj')].map(d=>[d.className.replace('asmj ',''),d.title])")
+        check('B24 %s: stand and hidden are green, a jump is yellow and names its distance' % name, [d[0] for d in dots] == ['ok', 'ok', 'warn'] and '9 px' in dots[2][1], dots)
+        pg.evaluate("asmSet(A=>{delete A.parts[0].join;})"); pg.wait_for_timeout(200)
+        check('B24 %s: a join with no check is grey' % name, pg.evaluate("document.querySelector('#asmstrip .asmj').className")== 'asmj none')
+        # B25
+        check('B25 %s: a part that is not slowed offers no Smoother' % name, pg.locator('[data-asm=smooth]').count() == 0)
+        pg.fill('[data-asmp=lick] [data-asmf=speed]', '0.3'); pg.dispatch_event('[data-asmp=lick] [data-asmf=speed]', 'change'); pg.wait_for_timeout(300)
+        check('B25 %s: slowed until choppy, the part says so and offers Smoother (free)' % name, 'looks choppy' in txt(pg, '[data-asmp=lick]') and pg.locator('[data-asmp=lick] [data-asm=smooth]').count() == 1 and 'Smoother (free)' in txt(pg, '[data-asmp=lick] [data-asm=smooth]'), txt(pg, '[data-asmp=lick]'))
+        pg.click('[data-asmp=lick] [data-asm=smooth]'); pg.wait_for_timeout(300)
+        check('B25 %s: Smoother sets parts[].smooth and says what happens at Finished' % name, {q['id']: q for q in asm(pg)['parts']}['lick'].get('smooth') is True and 'cut again at every picture' in txt(pg, '[data-asmp=lick]') and 'No new video' in txt(pg, '[data-asmp=lick]'), txt(pg, '[data-asmp=lick]'))
+        # B26
+        E5, W5 = [], []; A5 = asm(pg); schema.check_assembly(A5, 'assembly', schema.ctx(), E5, W5)
+        check('B26 %s: the draft with a speed, smooth, a join and the original order passes the schema' % name, not E5, E5)
+        bad = json.loads(json.dumps(A5)); bad['parts'][0]['speed'] = 9; bad['parts'][1]['smooth'] = 'yes'; bad['parts'][2]['speed'] = 0.1
+        E6, W6 = [], []; schema.check_assembly(bad, 'assembly', schema.ctx(), E6, W6)
+        check('B26 %s: a speed outside 0.25 to 4 and a smooth that is not true or false are refused' % name, sum('speed' in e for e in E6) == 2 and any('smooth' in e for e in E6), E6)
+        pg.click('[data-asmp=lick] [data-asm=smooth]'); pg.wait_for_timeout(200)
+        check('B25 %s: Not needed switches Smoother off' % name, 'smooth' not in {q['id']: q for q in asm(pg)['parts']}['lick'])
+        check('B26 %s: the plan stayed approved through all of it' % name, 'you made these parts yourself' in txt(pg, '#bldst'))
+        check('B27 %s: step 4 does not scroll sideways' % name, pg.evaluate("(()=>{const s=document.getElementById('sheet')||document.body;return s.scrollWidth<=s.clientWidth+1})()"))
+        pg.evaluate("document.getElementById('bldasm').scrollIntoView()"); pg.screenshot(path='/tmp/build4-%s.png' % name, full_page=False)
+        check('B27 %s: no page error in step 4' % name, not errs, errs)
         # B4
         open_move(pg, LAVA)
         pg.evaluate("ANIM_BY['move:the_floor_is_lava'].video=''; openPlayer('move:the_floor_is_lava')"); pg.wait_for_timeout(1500)

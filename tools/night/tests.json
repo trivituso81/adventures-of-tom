@@ -1817,6 +1817,24 @@
    "cmd": "python3 -I tools/guidegen/defaults_test.py",
    "group": "g1",
    "minutes": 1
+  },
+  {
+   "id": "guidegen__join_test",
+   "cmd": "python3 -I tools/guidegen/join_test.py",
+   "group": "g3",
+   "minutes": 1
+  },
+  {
+   "id": "guidegen__partcheck_test",
+   "cmd": "python3 -I tools/guidegen/partcheck_test.py",
+   "group": "g3",
+   "minutes": 1
+  },
+  {
+   "id": "guidegen__recut_test",
+   "cmd": "python3 -I tools/guidegen/recut_test.py",
+   "group": "g3",
+   "minutes": 3
   }
  ]
 }

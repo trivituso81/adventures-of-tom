@@ -63,6 +63,14 @@ function b3cRev(C) {
   const V=Object.assign({},C,{frames:seq.map(i=>C.frames[i]),ms,dur:ms[n-1]+d[seq[n-1]],impact:null,rise:null,lower:null,seq,pmap:seq.slice().reverse(),_tr:null,_rev:null,rev:true});
   return C._rev=V;
 }
+// partsflow4: a part's play speed (parts[].speed of an assembly, 0.25 to 4, 1 is the clip as baked). A view of the clip with every picture held 1/speed as long (the same pictures, so no new
+// video and no rebake); a speed under .75 holds each picture longer than the 15 a second the part clips are cut at, which the Assemble step says and offers a free recut for (tools/guidegen/recut.py).
+function b3cSpeed(C,s) {
+  if(!C||C.standIn||typeof s!=='number'||!(s>=.25&&s<=4)||s===1) return C;
+  const cache=C._sp||(C._sp={}); if(cache[s]) return cache[s];
+  const V=Object.assign({},C,{ms:C.ms.map(v=>Math.round(v/s)),dur:Math.max(1,Math.round(C.dur/s)),speed:s,_sp:null,_tr:null,_rev:null});
+  return cache[s]=V;
+}
 // Where a picture number of the clip (a named moment's `pic`, a sound's `at`) is in the clip the game plays: the same number for a clip that was not cut.
 const b3cPos=(C,pic)=>C&&C.pmap?C.pmap[Math.max(0,Math.min(C.pmap.length-1,pic))]:pic;
 // The cut a body state's spec names.

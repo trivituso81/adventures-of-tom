@@ -268,8 +268,8 @@ function b3gFoeOffset(key,t) {
 // with `start` waits until that second (the cut-in covers the wait). Every part's marks become named moments of the whole move, `<part id>.<mark>` (the second play's `<part id>.<mark>#2`), so a stage step or a hit can say
 // "at whack.hit#2". A part whose clip is not made yet plays as a stand-in as long as its `budget`: the mover stays on the idle video and the marks fall at 24 pictures a second (an {f} mark at that share of the budget).
 function b3gStandInFor(p) {
-  const key='part|'+p.id+'|'+p.budget; if(B3G.stand[key]) return B3G.stand[key];
-  const dur=Math.round(p.budget*1000),n=Math.max(2,Math.round(dur/1000*24)),ms=[]; for(let i=0;i<n;i++) ms.push(Math.min(i*1000/24,dur*.95));
+  const sp=p.speed||1,key='part|'+p.id+'|'+p.budget+'|'+sp; if(B3G.stand[key]) return B3G.stand[key];
+  const dur=Math.round(p.budget/sp*1000),n=Math.max(2,Math.round(dur/1000*24)),ms=[]; for(let i=0;i<n;i++) ms.push(Math.min(i*1000/24,dur*.95));
   return B3G.stand[key]={id:null,dur,n,ms,standIn:true};
 }
 function b3gPlan(R,head,env) {
@@ -278,7 +278,7 @@ function b3gPlan(R,head,env) {
   let t=0,lastTarget=-1,there=false,CL0=null;
   R.parts.forEach((p,i)=>{ if(p.at==='target') lastTarget=i; });
   R.parts.forEach((p,i)=>{
-    const baked=!!BCLIPS[p.clip],CLp=baked?(p.reverse?b3cRev(b3cCut(BCLIPS[p.clip],p.cut||null)):b3cCut(BCLIPS[p.clip],p.cut||null)):b3gStandInFor(p),dur=CLp.dur/1000,stand=!!CLp.standIn;
+    const baked=!!BCLIPS[p.clip],CLp=baked?b3cSpeed(p.reverse?b3cRev(b3cCut(BCLIPS[p.clip],p.cut||null)):b3cCut(BCLIPS[p.clip],p.cut||null),p.speed):b3gStandInFor(p),dur=CLp.dur/1000,stand=!!CLp.standIn;   // partsflow4: the part's own speed
     if(!CL0) CL0=CLp;
     if(p.start!=null) t=Math.max(t,p.start);
     const travel=!fm&&!stand&&p.at==='target'&&onFoe&&TM.approach!=='stay';

@@ -8,7 +8,8 @@ GitHub contents API that reads and writes that bare repo (compare and swap on th
   M4 main moving during the push (Tom finishes a fourth animation and a build lands) still lands, and the fourth is in the same build;  M5 six refused pushes: exit 1, nothing on main
   M6 a file finished after the build was cut is not stamped (its live is not in the script);  M7 a finish by anyone but Tom is never stamped, and the schema refuses the file
   M8 a dry run pushes and writes nothing;  M9 statuses: the five the files answer;  M10 only finished.build of a file is ever written by the job
-  M11 a finish with no change to `live` is stamped with the build the script already had;  M12 the job needs no paid secret, runs on a timer and on a poke, and keeps its concurrency on the job
+  M11 a finish with no change to `live` is stamped with the build the script already had;  M15 (partsflow4) a finished part with smooth true has its clip recut at every picture in the same build, free, and its speed is in the script
+  M12 the job needs no paid secret, runs on a timer and on a poke, and keeps its concurrency on the job
 Prints FAILS: []."""
 import base64, http.server, importlib.util, json, os, re, shutil, socketserver, subprocess, sys, tempfile, threading, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -281,6 +282,19 @@ ref_png = sh('git', '--git-dir', ORIGIN, 'cat-file', '-s', 'main:art/raw/startre
 check('M14 the grey reference picture was committed with it, and no build, no CHANGES entry and no generation request were made', ref_png.isdigit() and int(ref_png) > 1000 and not any('movespec-t14' in s for s in subjects()) and not API_PUTS and any(s.startswith('move-apply: Art Library entries for new objects and start pictures: start-deedee-wet-floor-hazard') for s in subjects()), (ref_png, subjects()[:3], API_PUTS))
 cnt = commits(); rc2 = A.main(['--root', root, '--tag', 'movespec-t14b', '--tries', '6'])
 check('M14 a second run adds nothing (the entry and the reference exist)', rc2 == 0 and commits() == cnt, (rc2, commits() - cnt))
+
+# ---------------------------------------------------------------- M15 Smoother: a finished part with smooth true has its clip cut again, free, in the same build (partsflow4)
+LICK = 'move:lamb_tuck_ankle_tackle'   # the file that holds Rose's Just One Lick parts (rose_jol_lick, cut by hand from Tom's own video, which is in the repo)
+def smooth_finish(d):
+    for q in d['live']['assembly']['parts']:
+        if q.get('clip') == 'rose_jol_lick': q['smooth'] = True; q['speed'] = 0.6
+    finish(change_live=False)(d)
+rc, root = run_case(lambda: tom_edit(LICK, smooth_finish), tag='movespec-t15')
+js0 = open(os.path.join(ROOT, 'data/clips/rose-jol-lick.js')).read(); js1 = show('data/clips/rose-jol-lick.js'); ch = show('docs/CHANGES.md').split('\n## ')[0]
+n0 = int(re.search(r'"n":(\d+)', js0).group(1)); n1 = int(re.search(r'"n":(\d+)', js1).group(1))
+check('M15 the clip of a finished part with smooth true is cut again at every picture in the build (more pictures, same video)', rc == 0 and n1 > 1.8 * n0 and 'recut at every' in js1, (rc, n0, n1))
+check('M15 the CHANGES heading says what was recut and that no video was made', 'Free recut (partsflow4, no new video)' in ch and 'rose-jol-lick' in ch, ch[:500])
+check('M15 the part\'s speed reached the script the game loads', '"speed":0.6' in show('data/move-specs.js'), '')
 
 # ---------------------------------------------------------------- M12 the workflow file
 wf = open(os.path.join(ROOT, '.github/workflows/move-apply.yml'), encoding='utf-8').read()

@@ -3,6 +3,7 @@
 not made yet standing in, and checks:
   - Just One Lick: a lick part, a whack part played twice; two hits, each at its own whack mark with a freeze, a burst and a knock; the words at the second; the move is 1.7 to 4.3 s long;
   - Don't Tell Mom: three parts (bite, fling, guilty smile), no cut-in (Tom 2026-12-01), six hits one after the other each with a freeze, and a bigger last hit; the move is 6 to 10 s long (the Capstone limit);
+  - partsflow4: a speed per part (parts[].speed): the clip view, the row, and Just One Lick played with the lick part at 2 and at .5;
   - the order of the parts and of the hits, no game fault, and `freeze` holds for the length the file says (24 fps frames);
   - in the real game (no Workbench, no Lab) the plain clip row plays while the clips are not made, and so it does when the parts are taken away from the file;
   - the Workbench shows the parts section with a prompt for each clip and, in portrait and landscape, a picture of the preview in the middle of each move (tools/shots/movebench/).
@@ -49,6 +50,18 @@ with sync_playwright() as pw:
     check('Nerds Toss: a freeze and a knock at each landing, the third with a shake', len(steps_of(c, 'freeze')) == 3 and len(steps_of(c, 'foe')) == 3 and len(steps_of(c, 'shake')) >= 1 and min(steps_of(c, 'shake')) > steps_of(c, 'freeze')[2] - .05, c['stage'])
     check('Nerds Toss: the four lines are said (Have some Nerds, then one per toss, each after its landing)', len(steps_of(c, 'say')) == 4 and steps_of(c, 'say')[1] >= steps_of(c, 'freeze')[0] and steps_of(c, 'say')[3] >= steps_of(c, 'freeze')[2], steps_of(c, 'say'))
     check('Nerds Toss: 4 to 5 s long (the first skill target and limit is 5 s, Tom 2026-12-01)', 4 <= c['len'] <= 5, c['len'])
+    # partsflow4: a speed per part (parts[].speed, engine/b3-clips.js b3cSpeed)
+    u = pg.evaluate("""()=>{const C={n:3,ms:[0,100,200],dur:300,frames:[1,2,3]},V=b3cSpeed(C,2),V2=b3cSpeed(C,2),S={standIn:true,dur:300,ms:[0],n:1};
+      return {fast:{ms:V.ms,dur:V.dur},same:V===V2,one:b3cSpeed(C,1)===C,low:b3cSpeed(C,.1)===C,high:b3cSpeed(C,5)===C,stand:b3cSpeed(S,2)===S,keeps:V.frames===C.frames&&V.n===3,slow:b3cSpeed(C,.5).dur,
+        row:(()=>{const s=JSON.parse(JSON.stringify(msLive('%s')));s.assembly.parts[0].speed=9;s.assembly.parts[1].speed=.5;s.assembly.parts[2].speed='x';msSet('%s',s);const R=msAssemblyRow(msLive('%s'));msReset();return R.parts.map(p=>p.speed);})()};}""" % (JOL, JOL, JOL))
+    check('speed: the clip view holds every picture 1/speed as long, shares the pictures, is cached, and a speed of 1, a speed out of 0.25 to 4 or a stand-in gives the clip itself', u['fast'] == {'ms': [0, 50, 100], 'dur': 150} and u['same'] and u['one'] and u['low'] and u['high'] and u['stand'] and u['keeps'] and u['slow'] == 600, u)
+    check('speed: the row reads a part speed from 0.25 to 4 and plays anything else at 1', u['row'] == [1, 0.5, 1, 1], u['row'])
+    def run_with(speeds):
+        return pg.evaluate("""async([id,sp])=>{const s=JSON.parse(JSON.stringify(msLive(id)));s.assembly.parts.forEach(p=>{if(sp[p.id]!=null)p.speed=sp[p.id];});msSet(id,s);const r=await B3BENCH.golden(id);msReset();return r;}""", [JOL, speeds])
+    b0 = run_with({}); fast = run_with({'lick': 2}); slow = run_with({'lick': .5})
+    check('speed: a part at 2 plays in half the time and the whole move is shorter by the part\'s saving (within 0.1 s)', fast.get('finished') and abs((b0['len'] - fast['len']) - 0.47) < .1, (b0['len'], fast['len']))
+    check('speed: a part at .5 plays in twice the time', slow.get('finished') and abs((slow['len'] - b0['len']) - 0.94) < .12, (b0['len'], slow['len']))
+    check('speed: the hits and their order do not change, and every mark after the slowed part falls later', len(slow['beats']) == 2 and slow['beats'][0]['t'] > b0['beats'][0]['t'] + .8, (b0['beats'], slow['beats']))
     sp = json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-the-floor-is-lava.json')))['live']['assembly']['stage']['steps']
     asset = {s['id']: s['asset'] for s in sp if s.get('do') == 'fly'}
     check('Nerds Toss: each Nerd is its own picture (grape, strawberry, lemon), not one picture tinted', asset == {'nerd1': 'rose/nerdgrape', 'nerd2': 'rose/nerdstrawberry', 'nerd3': 'rose/nerdlemon'} and not any(s.get('tint') for s in sp if s.get('do') == 'fly'), asset)

@@ -265,6 +265,7 @@ a.play.fight{background:var(--surface);border:1px solid var(--accent);color:var(
 .ed-row.sel{border-color:#f5c542}.ed-row.del{opacity:.7}.ed-row input[type=text]{min-width:0;width:100%;box-sizing:border-box}
 .ed-row .sub{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:12px}.ed-row select{max-width:100%}
 .bldchips{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px}.bldchips .chip{flex-direction:column;align-items:flex-start;gap:0;border-radius:12px;padding:6px 10px;white-space:normal}.bldchips .chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.bldchips .chip.lock{opacity:.65}.bldchips .lk{font-weight:500;font-size:11px;white-space:nowrap}
+.asmstrip{display:flex;align-items:stretch;gap:0;margin:8px 0 4px;min-height:54px}.asmb{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:4px 6px;border-radius:8px;background:var(--well);border:1px solid var(--line);min-width:0;overflow:hidden;font-size:12px}.asmb b{font-size:13px}.asmb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.asmb i{font-style:normal;color:var(--mute,#9aa)}.asmb.stand{border-style:dashed}.asmj{flex:0 0 10px;align-self:center;width:10px;height:10px;border-radius:50%;margin:0 -1px;z-index:1;background:#8a8f98;border:2px solid var(--bg,#101216)}.asmj.ok{background:#7fd69a}.asmj.warn{background:#f0c24b}.asmleg{margin:2px 0 8px}.asmc{margin:8px 0}.asmsp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.asmsp input[type=number]{width:72px}.asmpre.on{outline:2px solid var(--gold,#e8b84b)}.asmchk{display:inline-flex;align-items:center;gap:6px}.asmchop{margin:6px 0}
 .bldstep{margin:14px 0}.bldh2{margin:0 0 6px;font-size:16px}.bldspent{margin:6px 0 10px}.bldpic{margin:10px 0}.bldrow2{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.bldrow2>div{flex:1;min-width:0}.bldthumb{width:84px;height:84px;object-fit:contain;border-radius:10px;background:#ff00ff;border:1px solid var(--line);flex:none}.bldthumb.ph{display:block;background:var(--well)}
 .bldpair{display:flex;gap:10px;margin:6px 0}.bldpair figure{margin:0;flex:1;text-align:center}.bldpair .bldthumb{width:100%;max-width:120px;aspect-ratio:9/16;object-fit:contain;background:#f0f}.bldvid{display:block;width:100%;max-width:240px;margin:6px 0;background:#f0f}.bldchecks li.bad{color:var(--accent);font-weight:700}.bldchecks li.none{opacity:.7}.bldvlock{margin:4px 0}
 .bldline{margin:0 0 4px;font-size:14px}.bldrow2.bad .bldline{color:var(--accent)}.bldwhat{margin:8px 0}.bldwhat summary{cursor:pointer;font-weight:700;font-size:13px}.bldprompt{white-space:pre-wrap;font-size:12px;line-height:1.4;background:var(--well);border:1px solid var(--line);border-radius:10px;padding:8px;margin:6px 0}
@@ -2309,7 +2310,7 @@ addEventListener('message',e=>{
   const m=e.data;if(!m||typeof m.bench!=='string')return;
   if(m.bench==='ready'){BENCH.ready=true;BENCH.boot=m;TKPV.sent=false;benchPlay();}
   else if(m.bench==='status'){BENCH.st=m;BENCH.stAt=performance.now();benchUi();}
-  else if(m.bench==='timeline'&&m.id===BENCH.id){BENCH.tl=m;benchBarRender();benchUi();if(typeof wbPaint==='function')wbPaint();}
+  else if(m.bench==='timeline'&&m.id===BENCH.id){BENCH.tl=m;benchBarRender();benchUi();if(typeof wbPaint==='function')wbPaint();if(typeof bldAsmLen==='function')bldAsmLen();}
 });
 document.addEventListener('pointerdown',e=>{const bar=e.target.closest&&e.target.closest('#bnbar');if(!bar||!BENCH.tl)return;BENCH.tapIt=e.target.closest('.it')?e.target.closest('.it'):null;BENCH.tapX=e.clientX;BENCH.drag=true;benchDrag(e);try{bar.setPointerCapture(e.pointerId);}catch(_){}});
 document.addEventListener('pointermove',e=>{if(BENCH.drag)benchDrag(e);});
@@ -2407,7 +2408,7 @@ function wbRebase(fresh){
 function wbSend(){
   const n=wbChanges();wbStoreWrite(WB.id,n?WB.draft:null,n?WB.base:null);
   const sp=wbSpecOf(WB.id)||{},ml=sp.timing||{},t=(WB.draft&&WB.draft.timing)||{},differs=WB_FIELDS.some(f=>JSON.stringify(t[f])!==JSON.stringify(ml[f]))||JSON.stringify((WB.draft&&WB.draft.effects)||[])!==JSON.stringify(sp.effects||[])
-    ||JSON.stringify(stgStage())!==JSON.stringify((sp.stage&&sp.stage.steps)||[])||JSON.stringify(lsList())!==JSON.stringify((sp.stage&&sp.stage.lasting)||[])||JSON.stringify(spGet())!==JSON.stringify((sp.stage&&sp.stage.setpiece)||null)||JSON.stringify(anGet())!==JSON.stringify(sp.answer||null)||JSON.stringify(stGet())!==JSON.stringify(sp.start||null)||JSON.stringify(stgObjs())!==JSON.stringify((sp.stage&&sp.stage.objects)||{})||JSON.stringify(stgMarks())!==JSON.stringify((sp.body&&sp.body.marks)||{})||JSON.stringify((WB.draft&&WB.draft.body&&WB.draft.body.cut)||null)!==JSON.stringify((sp.body&&sp.body.cut)||null)||((WB.draft&&WB.draft.body&&WB.draft.body.frame)||null)!==((sp.body&&sp.body.frame)||null);
+    ||JSON.stringify(stgStage())!==JSON.stringify((sp.stage&&sp.stage.steps)||[])||JSON.stringify(lsList())!==JSON.stringify((sp.stage&&sp.stage.lasting)||[])||JSON.stringify(spGet())!==JSON.stringify((sp.stage&&sp.stage.setpiece)||null)||JSON.stringify(anGet())!==JSON.stringify(sp.answer||null)||JSON.stringify(stGet())!==JSON.stringify(sp.start||null)||JSON.stringify(stgObjs())!==JSON.stringify((sp.stage&&sp.stage.objects)||{})||JSON.stringify(stgMarks())!==JSON.stringify((sp.body&&sp.body.marks)||{})||JSON.stringify((WB.draft&&WB.draft.body&&WB.draft.body.cut)||null)!==JSON.stringify((sp.body&&sp.body.cut)||null)||((WB.draft&&WB.draft.body&&WB.draft.body.frame)||null)!==((sp.body&&sp.body.frame)||null)||JSON.stringify(asmSig(WB.draft))!==JSON.stringify(asmSig(sp));
   takePvSync();benchSend({bench:'spec',id:WB.id,live:takePvOn()?takePvLive():differs?WB.draft:null});
   // deskedit2 (Tom 2026-11-30: "i should be able to preview something immediately after editing it"): the first change he makes starts the preview by itself; after that every change replays it (bnSpecSet)
   const sl=document.getElementById('benchslot');if(WB.undo&&WB.undo.length&&sl&&sl.dataset.on!=='1'&&sl.dataset.anim===WB.id&&BENCH.who!=='body')benchStart();
@@ -2520,7 +2521,7 @@ function bldPaint(){
   let h='<ol class="bldchips"><li class="chip on" aria-current="step">1 '+esc(W('build.step1'))+'</li>'
    +(okPlan?'<li class="chip on" id="bldchip2" data-bldgo="bldpics" title="'+esc(W('build.step2_tip'))+'">2 '+esc(W('build.step2'))+'</li>':'<li class="chip lock" id="bldchip2" title="'+esc(W('build.lock2'))+'">2 '+esc(W('build.step2'))+'<span class="lk">'+esc(W('build.locked2'))+'</span></li>')
    +(okPlan?'<li class="chip on" id="bldchip3" data-bldgo="bldvids" title="'+esc(W('build.step3_tip'))+'">3 '+esc(W('build.step3'))+'</li>':'<li class="chip lock" id="bldchip3" title="'+esc(W('build.lock3'))+'">3 '+esc(W('build.step3'))+'<span class="lk">'+esc(W('build.locked2'))+'</span></li>')
-   +[[4,W('build.step4'),W('build.lock4')]].map(x=>'<li class="chip lock" title="'+esc(x[2])+'">'+x[0]+' '+esc(x[1])+'<span class="lk">'+esc(W('build.locked'))+'</span></li>').join('')+'</ol>';
+   +(okPlan?'<li class="chip on" id="bldchip4" data-bldgo="bldasm" title="'+esc(W('build.step4_tip'))+'">4 '+esc(W('build.step4'))+'</li>':'<li class="chip lock" id="bldchip4" title="'+esc(W('build.lock4'))+'">4 '+esc(W('build.step4'))+'<span class="lk">'+esc(W('build.locked2'))+'</span></li>')+'</ol>';
   h+='<p class="hint bldsrc">'+esc(w.built?W('build.source_file'):w.source==='model-draft'?W('build.source_model'):W('build.source_draft'))+'</p>';
   h+='<div class="bldstatus '+st.k+'" id="bldst"><b>'+esc(st.t)+'</b></div>';
   h+='<div class="bldlen'+(over?' over':'')+'" id="bldlen"><div class="bldbar"><i style="width:'+Math.min(100,lim?len/lim*100:100)+'%"></i></div><span>'+esc(lim?(over?W('build.len_over',{len:len,over:Math.round((len-lim)*100)/100,slot:SN[slot]||slot,limit:lim}):W('build.len',{len:len,slot:SN[slot]||slot,limit:lim})):W('build.len_nolimit',{len:len}))+'</span></div>';
@@ -2530,11 +2531,11 @@ function bldPaint(){
   const eng=(w.plan&&w.plan.engine)||[];if(eng.length)h+='<div class="card"><div class="k">'+esc(W('build.game_h'))+'</div><ul class="bldlist">'+eng.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
   const nt=(w.plan&&w.plan.note)||'';if(nt)h+='<div class="card"><div class="k">'+esc(W('build.note_h'))+'</div><p>'+esc(nt)+'</p></div>';
   h+='<p><button type="button" class="gold" data-bld="approve" id="bldapprove"'+(w.plan&&w.plan.approved||w.built?' disabled':'')+'>'+esc(w.plan&&w.plan.approved||w.built?W('build.approved_btn'):W('build.approve'))+'</button></p>';
-  h+='<section class="bldstep" id="bldpics"></section><section class="bldstep" id="bldvids"></section>';
+  h+='<section class="bldstep" id="bldpics"></section><section class="bldstep" id="bldvids"></section><section class="bldstep" id="bldasm"></section>';
   h+='<div class="card" id="bldrw"><div class="k">'+esc(W('build.rewrite_h'))+'</div><textarea id="bldnote" rows="3" placeholder="'+esc(W('build.rewrite_ph'))+'"></textarea><p><button type="button" data-bld="rewrite" id="bldrewrite">'+esc(W('build.rewrite_btn'))+'</button></p><p class="err" id="blderr"></p><div id="bldres"></div></div>';
   host.innerHTML=h;
   const c=$('bldstat');if(c)c.textContent=w.plan&&w.plan.approved||w.built?'✓':'';
-  bldShow();bldPicsPaint();bldVidsPaint();
+  bldShow();bldPicsPaint();bldVidsPaint();bldAsmPaint();
 }
 // ---- Rewrite: the request, the wait and the answer
 let BQ=[],BA={};try{BQ=JSON.parse(lsGet('aot-guide-bq')||'[]')||[];BA=JSON.parse(lsGet('aot-guide-ba')||'{}')||{};}catch(e){BQ=[];BA={};}
@@ -2768,6 +2769,92 @@ document.addEventListener('change',e=>{
   const t=e.target;if(!t||!WB.a)return;
   if(t.id==='bldpicfile'){const f=t.files&&t.files[0];t.value='';bldUpChosen(f);return;}
   if(t.dataset&&t.dataset.bldset)bldSetSetting(t.dataset.bldset,t.value);
+});
+// ---------------------------------------------------------------- partsflow4: Step 4, Assemble (claude/parts-flow-plan.md sections 3, 5, 6 and 8)
+// The whole move from its parts: a strip with one block for each part, as wide as it plays, a speed for each part, Play backward, a move earlier or later, and a mark on each join (written by
+// the checks of step 3). A change goes into the draft and the preview replays at once (wbSend; asmSig makes a change of speed, direction or order count as a change). The speed is the
+// game's own (parts[].speed, engine/b3-clips.js b3cSpeed): the same pictures held longer or shorter, so no video is made and nothing is rebaked. A part slowed so far that its pictures
+// would look choppy offers Smoother (free): parts[].smooth, and when Finished reaches the game the move-apply Action cuts that clip again at every picture from the video it came from
+// (tools/guidegen/recut.py, no new video). Nothing here costs money.
+const ASM_MIN_RATE=12;   // pictures a second below which a slowed part looks choppy
+const asmSig=x=>((x&&x.assembly&&x.assembly.parts)||[]).map(q=>[q.id,typeof q.speed==='number'?q.speed:1,q.reverse===true]);
+const asmPart=id=>{const A=WB.draft&&WB.draft.assembly;return A&&A.parts?A.parts.find(x=>x.id===id)||null:null;};
+function asmRows(){
+  const A=WB.draft&&WB.draft.assembly;if(!A||!Array.isArray(A.parts)||!A.parts.length)return null;
+  const at=A.timing||{},rows=A.parts.map(q=>{
+    const C=q.clip&&CLIPS[q.clip]||null,sp=typeof q.speed==='number'?q.speed:1,made=C?C.dur/1000:(+q.budget||0.6),plays=q.plays>1?q.plays:1,one=made/sp,pad=C?.12:0;
+    return {q,id:q.id,clip:q.clip||null,C,sp,made,plays,one,sec:plays*(one+pad),rate:C?Math.round(C.n/one*10)/10:null,join:q.join||null};});
+  const travel=A.parts.some(q=>q.at==='target')?(typeof at.approachSec==='number'?at.approachSec:.2)+(typeof at.returnSec==='number'?at.returnSec:.2):0;
+  return {rows,travel,total:Math.round((rows.reduce((t,r)=>t+r.sec,0)+travel)*100)/100};
+}
+function asmSet(fn){   // change the draft's assembly (not the plan: the approval stays), one undo step, the preview replays at once
+  const A=WB.draft&&WB.draft.assembly;if(!A||!A.parts)return false;
+  const before=JSON.stringify(WB.draft);if(fn(A)===false)return false;
+  WB.undo.push(before);if(WB.undo.length>60)WB.undo.shift();WB.confirm=false;WB.msg=null;
+  wbSend();wbPaint();bldPaint();return true;
+}
+function asmSpeed(pid,v){
+  v=Math.round(Math.max(.25,Math.min(4,+v||1))*100)/100;
+  return asmSet(A=>{const q=A.parts.find(x=>x.id===pid);if(!q)return false;if(v===1)delete q.speed;else q.speed=v;});
+}
+function asmBack(pid){return asmSet(A=>{const q=A.parts.find(x=>x.id===pid);if(!q)return false;if(q.reverse)delete q.reverse;else q.reverse=true;});}
+function asmSmooth(pid){return asmSet(A=>{const q=A.parts.find(x=>x.id===pid);if(!q)return false;if(q.smooth)delete q.smooth;else q.smooth=true;});}
+function asmMove(pid,d){
+  let bad=false;
+  const ok=asmSet(A=>{const i=A.parts.findIndex(x=>x.id===pid),j=i+d;if(i<0||j<0||j>=A.parts.length)return false;
+    const P=A.parts.slice();[P[i],P[j]]=[P[j],P[i]];
+    if(P.some((q,k)=>q.reuse&&P.findIndex(x=>x.id===q.reuse)>=k)){bad=true;return false;}   // a part cannot play before the part whose video it plays again
+    A.parts=P;});
+  if(bad){const el=$('asmmsg');if(el)el.textContent=W('build.a_reuse_err');}
+  return ok;
+}
+function asmJoinHtml(r,next){
+  const j=r.join;let k='none',t=W('build.a_join_none');
+  if(j&&j.to_next==='stand'){k='ok';t=W('build.a_join_stand');}else if(j&&j.to_next==='hidden'){k='ok';t=W('build.a_join_hidden');}else if(j&&j.to_next==='jump'){k='warn';t=W('build.a_join_jump',{px:j.px==null?'?':j.px});}
+  return '<span class="asmj '+k+'" title="'+esc(t)+'" aria-label="'+esc(t)+'"></span>';
+}
+// The length is the preview's own (the same number as Runs X s in the header) once it has played this draft, else the sum of the blocks.
+function asmTotal(R){const tl=BENCH.tl;return tl&&tl.id===(WB.a&&WB.a.id)&&tl.len?Math.round(tl.len*100)/100:R.total;}
+function asmLenHtml(R){
+  const slot=bldSlot(),lim=WB_LIMIT[slot]||0,T=asmTotal(R),over=lim&&T>lim,SN={basic:'Basic',s1:'first skill',s2:'second skill',cap:'Capstone'};
+  return '<div class="bldlen'+(over?' over':'')+'" id="asmlen"><div class="bldbar"><i style="width:'+Math.min(100,lim?T/lim*100:100)+'%"></i></div><span>'+esc(lim?(over?W('build.a_total_over',{len:T,over:Math.round((T-lim)*100)/100,slot:SN[slot]||slot,limit:lim}):W('build.a_total',{len:T,slot:SN[slot]||slot,limit:lim})):W('build.a_total_nolimit',{len:T}))+'</span></div>';
+}
+function bldAsmLen(){const el=$('asmlen'),R=el&&asmRows();if(!R)return;const t=document.createElement('div');t.innerHTML=asmLenHtml(R);el.className=t.firstChild.className;el.innerHTML=t.firstChild.innerHTML;}
+function bldAsmPaint(){
+  const host=$('bldasm'),a=WB.a;if(!host||!a)return;
+  const w=bldWork();if(!w)return;
+  if(!(w.plan&&w.plan.approved||w.built)){host.innerHTML='<div class="card"><div class="k">4 '+esc(W('build.step4'))+'</div><p class="hint">'+esc(W('build.a_wait'))+'</p></div>';return;}
+  const R=asmRows();
+  if(!R){host.innerHTML='<h4 class="bldh2">4 '+esc(W('build.step4'))+'</h4><p class="hint">'+esc(W('build.a_none'))+'</p>';return;}
+  R.rows.forEach(r=>{if(r.clip&&!CLIPS[r.clip]&&CLIP_SRC[r.clip]&&!CUTLOAD[r.clip]){CUTLOAD[r.clip]=1;addScript(CLIP_SRC[r.clip]).then(()=>bldAsmPaint()).catch(()=>{});}});
+  let h='<h4 class="bldh2">4 '+esc(W('build.step4'))+'</h4><p class="hint">'+esc(W('build.a_hint'))+'</p>'+asmLenHtml(R);
+  h+='<div class="asmstrip" id="asmstrip" role="list">'+R.rows.map((r,i)=>'<div class="asmb'+(r.C?'':' stand')+'" role="listitem" data-asmb="'+esc(r.id)+'" style="flex:'+Math.max(.3,r.sec).toFixed(2)+' 1 0"><b>'+(i+1)+'</b><span>'+esc(r.id)+(r.q.reverse?' ◀':'')+'</span><i>'+r.sec.toFixed(2)+' s</i></div>'+(i<R.rows.length-1?asmJoinHtml(r,R.rows[i+1]):'')).join('')+'</div>';
+  h+='<p class="hint asmleg">'+esc(W('build.a_legend'))+(R.travel?' '+esc(W('build.a_run',{s:Math.round(R.travel*100)/100})):'')+'</p><p class="err" id="asmmsg"></p>';
+  h+=R.rows.map((r,i)=>{
+    const q=r.q,pid=esc(r.id),made=r.C?W('build.a_made',{s:r.made.toFixed(2)}):W('build.a_standin',{s:(+q.budget||0).toFixed(1)});
+    const choppy=r.C&&r.rate<ASM_MIN_RATE&&r.sp<1,presets=[.5,.75,1,1.5,2];
+    let c='<div class="card asmc" data-asmp="'+pid+'"><div class="k">'+esc(W('build.v_part',{n:i+1,action:(w.parts.find(x=>x.id===r.id)||{}).action||r.id}))+'</div>'
+      +'<p class="hint">'+esc(W('build.a_plays',{s:r.one.toFixed(2),made:made,plays:r.plays}))+'</p>'
+      +'<div class="asmsp"><label>'+esc(W('build.a_speed'))+' <input type="number" inputmode="decimal" min="0.25" max="4" step="0.05" value="'+r.sp+'" data-asmf="speed" data-part="'+pid+'"'+(r.C?'':' disabled')+'></label>'
+      +presets.map(v=>'<button type="button" class="asmpre'+(r.sp===v?' on':'')+'" data-asm="sp" data-v="'+v+'" data-part="'+pid+'"'+(r.C?'':' disabled')+'>'+v+'×</button>').join('')+'</div>'
+      +'<p class="bldrow"><label class="asmchk"><input type="checkbox" data-asmf="back" data-part="'+pid+'"'+(q.reverse?' checked':'')+(r.C?'':' disabled')+'> '+esc(W('build.a_back'))+'</label>'
+      +'<button type="button" data-asm="up" data-part="'+pid+'"'+(i===0?' disabled':'')+'>'+esc(W('build.a_up'))+'</button><button type="button" data-asm="down" data-part="'+pid+'"'+(i===R.rows.length-1?' disabled':'')+'>'+esc(W('build.a_down'))+'</button></p>';
+    if(choppy&&!q.smooth)c+='<p class="hint asmchop">'+esc(W('build.a_choppy',{ms:Math.round(1000/r.rate),rate:r.rate}))+' <button type="button" data-asm="smooth" data-part="'+pid+'">'+esc(W('build.a_smooth'))+'</button></p>';
+    if(q.smooth)c+='<p class="hint asmchop">'+esc(W('build.a_smooth_on'))+' <button type="button" data-asm="smooth" data-part="'+pid+'">'+esc(W('build.a_smooth_off'))+'</button></p>';
+    return c+'</div>';}).join('');
+  h+='<p class="hint">'+esc(W('build.a_save'))+'</p>';
+  if(host.dataset.h===h)return;
+  const act=document.activeElement,keep=act&&act.dataset&&act.dataset.asmf==='speed'&&host.contains(act);if(keep)return;   // never repaint under a number being typed
+  host.dataset.h=h;host.innerHTML=h;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-asm]');if(!b||!WB.a||b.tagName!=='BUTTON'||b.disabled)return;
+  const k=b.dataset.asm,pid=b.dataset.part;
+  if(k==='sp')asmSpeed(pid,b.dataset.v);else if(k==='up')asmMove(pid,-1);else if(k==='down')asmMove(pid,1);else if(k==='smooth')asmSmooth(pid);
+});
+document.addEventListener('change',e=>{
+  const t=e.target;if(!t||!t.dataset||!t.dataset.asmf||!WB.a)return;
+  if(t.dataset.asmf==='speed')asmSpeed(t.dataset.part,t.value);else if(t.dataset.asmf==='back')asmBack(t.dataset.part);
 });
 // ---------------------------------------------------------------- partsflow3: Step 3, Videos (claude/parts-flow-plan.md sections 5a, 6 and 8)
 // One card for each part of the saved plan. The video starts on the part's first picture and ends on its last picture (both sent to the video model as frames), is made on

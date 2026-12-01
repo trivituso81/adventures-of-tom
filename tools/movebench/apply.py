@@ -32,7 +32,7 @@ EXTRA = {'move:pick_me_up': {'slug': 'move-pick-me-up', 'video': False, 'owner':
          'ruckus:double': {'slug': 'ruckus-double', 'video': True, 'owner': 'ruckus'},   # movebench15: the two Family Ruckus spends have no row there either; they have no video to make, so they start at To do, not No video yet
          'ruckus:full': {'slug': 'ruckus-full', 'video': True, 'owner': 'ruckus'}}
 INDEX = 'data/moves/index.json'
-NOTE = {'entries': []}   # what the last prepare() added to the Art Library (the commit message names it)
+NOTE = {'entries': [], 'recut': []}   # what the last prepare() added to the Art Library (the commit message names it)
 FIRST_BUILD = 'movebench3'   # the build that first wrote data/move-specs.js: the name of a script no move-apply build has changed yet
 
 
@@ -100,6 +100,7 @@ def write_changes(root, tag, ids):
     n = len(ids)
     head = ['## %s (%s): %d animation%s finished in the Move Workbench %s now in the game' % (tag, day, n, '' if n == 1 else 's', 'is' if n == 1 else 'are'), '',
             'Card c-movebench-6. Put in the game by the move-apply Action from what Tom tapped Finished on in the Battle Guide: ' + ', '.join('`%s`' % i for i in ids) + '. Not seen on the phone yet.']
+    if NOTE.get('recut'): head += ['', 'Free recut (partsflow4, no new video): ' + '; '.join(NOTE['recut']) + '.']
     p = os.path.join(root, 'docs', 'CHANGES.md'); t = open(p, encoding='utf-8').read()
     open(p, 'w', encoding='utf-8').write('\n'.join(head) + '\n\n' + t)
 
@@ -147,11 +148,35 @@ def make_start_refs(root):
         except Exception as e: say('no reference for %s: %s' % (w, e))   # a missing standard picture or a bad file must not stop the job: the entry then waits for its reference
 
 
+def recut_parts(root):
+    """partsflow4: a finished part with `smooth: true` (Tom tapped Smoother on the Assemble strip) has its clip cut again at every picture from the video it was cut from (tools/guidegen/recut.py:
+    free, no new video). Runs before the script is built so the pictures and the script go out as ONE build. A clip that cannot be recut says why and keeps playing as it was.
+    Returns the notes it made."""
+    sys.path.insert(0, os.path.join(ROOT0, 'tools', 'guidegen'))
+    import recut
+    d = os.path.join(root, 'data', 'moves'); notes = []; seen = set()
+    try: files = sorted(f for f in os.listdir(d) if f.endswith('.json') and f != 'index.json')
+    except OSError: return notes
+    for f in files:
+        try: doc = json.load(open(os.path.join(d, f), encoding='utf-8'))
+        except ValueError: continue
+        for q in (((doc.get('live') or {}).get('assembly') or {}).get('parts') or []):
+            c = q.get('clip')
+            if not (q.get('smooth') is True and isinstance(c, str) and c) or c in seen: continue
+            seen.add(c)
+            try: r = recut.recut(root, c, 1)
+            except Exception as e: say('recut of %s failed: %s' % (c, str(e)[-200:])); continue
+            if r['done']: notes += r['notes']; say(r['notes'][0])
+            elif not r.get('same'): say('%s not recut: %s' % (c, r['why']))
+    return notes
+
+
 def prepare(root, tag, do_stamp, allow_build=True):
     """Make the tree what main should be. Returns ('build', ids), ('index', []) or (None, []). allow_build is False for the second pass of a run (the statuses after finished.build
     was written): an animation Tom finished meanwhile waits for the next run, so one build name is never made twice."""
     ids = changed_ids(root) if allow_build else []; ix0 = read_index(root); build = tag if ids else (ix0.get('script_build') or FIRST_BUILD)
     if ids:
+        NOTE['recut'] = recut_parts(root)
         txt, _ = bundle.build(root); open(os.path.join(root, 'data', 'move-specs.js'), 'w', encoding='utf-8').write(txt)
     new_entries = add_entries(root); NOTE['entries'] = new_entries
     ix = index_text(build_index(root, build)); p = os.path.join(root, INDEX)

@@ -14458,7 +14458,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Parts flow 4: Assemble, a speed per part",
-   "next": "Waits on the card Parts flow 3. Builds step 4: the strip of parts with a speed and Play backward on each, replayed at once, the join marks and the length bar. Then for Tom: Tom retimes one move himself from the strip, on his phone. Plan: claude/parts-flow-plan.md section 8.",
+   "next": "Built, waiting for the stamp and the board job. Step 4 Assemble of the Build tab: the strip, a speed for each part, Play backward, Move earlier and later, the join dots, the length bar, `parts[].speed` read by the engine, and the free recut (move-apply). Result and decisions: claude/parts-flow-plan.md section 10. Not started on purpose: nothing paid. Next: card Parts flow 5, which waits on this one.",
    "blocks": [
     "c-partsflow5"
    ],
@@ -14493,8 +14493,13 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom (14:13): \"Can you start phase 4 now\". Built as partsflow4; the Tom card t-partsflow4-assemble (fyi, phone) names the one judgement the phase asks for."
     }
-   ]
+   ],
+   "after": "t-partsflow4-assemble"
   },
   {
    "id": "c-partsflow5",
@@ -15337,6 +15342,31 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "t-partsflow4-assemble",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "play",
+   "where": "phone",
+   "title": "Retime Lollipop Whack from the strip, on your phone",
+   "next": "Not blocking anything (phase 5 starts without it). Costs nothing. On your phone open ADMIN > BATTLE GUIDE > Animations > Family > Rose > Lollipop Whack, tap the Build tab, then scroll to 4 Assemble (or tap the chip 4 Assemble). You should see four blocks in a row (pull, lick, whack, unpull), a bar that reads about 4.2 s against the Basic limit of 4 s, and a card for each part. The preview at the top replays by itself each time you change something. On Part 2 (the lick) tap 1.5x, watch it, then type 0.9 in the Speed box and watch again. Try Play backward on Part 1 and tap Undo. Move a part with Move later and tap Undo. Set the lick to 0.3: it should say the pictures look choppy and offer Smoother (free); tap it once to see what it says, then tap Not needed. Decide what speeds feel right for the lick, the whack and the pocket parts, set them, tap Save draft, then Finished. Wait about 4 minutes, open ADMIN > Battle Lab, start a fight with Rose and use Lollipop Whack. Tell the next session which speeds you chose and whether the strip was easy to read and use with a thumb. If anything does not work, tap Something is wrong on this card and say what you saw.",
+   "blocks": [],
+   "fyi": true,
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "",
+    "opening": "added by c-partsflow4"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added by c-partsflow4: the one judgement the phase names (Tom retimes one move himself from the strip, a feel check on the phone). Made fyi because Tom (10:56) said steps that wait on him hold up the process."
+    }
+   ],
+   "prompt": ""
   }
  ],
  "sessions": [
