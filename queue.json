@@ -6537,12 +6537,11 @@
     "n": 1
    },
    "use": {
-    "state": "applying",
+    "state": "live",
     "at": "2026-12-01T01:14:56Z",
-    "since": "2026-12-01T01:14:56Z",
-    "build": "",
-    "why": "",
-    "run": 46551814933
+    "since": "2026-12-01T01:19:53Z",
+    "build": "guideuse-46551814933",
+    "why": ""
    },
    "left": false,
    "dry": false,
