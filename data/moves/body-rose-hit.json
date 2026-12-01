@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:rose:hit",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "clip": "rose_hit",
@@ -13,7 +13,7 @@
      {
       "from": 0,
       "to": 54,
-      "speed": 1,
+      "speed": 1.5,
       "hold": 0,
       "name": "",
       "del": false
@@ -23,7 +23,12 @@
   }
  },
  "draft": null,
- "finished": null,
+ "finished": {
+  "rev": 3,
+  "at": "2026-12-01T09:51:15-08:00",
+  "by": "tom",
+  "build": null
+ },
  "log": [
   {
    "rev": 1,
@@ -36,6 +41,12 @@
    "at": "2026-11-29T05:22:10Z",
    "by": "claude",
    "what": "body:rose:hit: trim pictures 10 to 54"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-01T09:51:15-08:00",
+   "by": "tom",
+   "what": "Cut: 30 pictures play, from 11 to 55 of 55"
   }
  ]
 }
