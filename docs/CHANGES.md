@@ -2,6 +2,10 @@
 
 Test only, no game file changed. Tom (12-01): "On c-b3port3, report the rows of the list of moves as WAITING for c-b3port2b instead of failing, in tools/b3port_test.py ... Every other row stays strict." The mock moved to build b3storyv (card c-b3port2b redoes the list in the game), so the 29 stage 2 parity rows at the Duo size no longer match it. In `tools/b3port_test.py` they now print `WAITING for c-b3port2b: <row>` and are counted apart (`WAITING_FOR`, one line per stage); the rows of stages 1 and 3 and later, the style checks, the hooks, R16 and the R-line tests of the game's own list still fail the run. `python3 tools/b3port_test.py --stage 2 --quick`: 64 rows compared, 29 WAITING, ALL PASS. c-b3port2b removes `WAITING_FOR` when it ships. Card c-b3port3 was not built or shipped here: conversation mRwfZASp holds it.
 
+## board-pizzaname2a (2026-12-01): one motion in TNB's pizza build file trimmed to pass the prompt checker
+
+My mistake in board-pizzaname2: after the holding hands were named, the Compliments of the Chef motion was 94 words and the checker's limit is 90, and that entry said it passed. Four words cut ("in front of him"); all four motions in claude/pizzavibe-build.md now pass `draft.check_motion` (run before this push). Docs only; full game test skipped.
+
 ## board-pizzaname2 (2026-12-01): TNB's pizza Vibe will be named Pizza King; nothing in the game changed
 
 Tom (12-01 08:35) on Slice King: "I think it's too vague. It needs to be more pizza specific. Slice could be a slice of pie or a slice of anything". One word changed: Slice King is now Pizza King in claude/pizzavibe-build.md, claude/pizza-vibe-proposals.md and card c-pizzavibe. Also in the build file: the motions of You Gotta Fold It and Compliments of the Chef name the holding hand by position (near hand, far hand) to meet the clip picture rules of 12-01 00:38; both still pass `draft.check_motion`. The build has not run yet. Docs and board only; full game test skipped.

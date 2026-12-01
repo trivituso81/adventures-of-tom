@@ -102,7 +102,7 @@ Start picture holds: `a whole round pizza, flat on the raised open palm of his n
 
 ```
 MOTION: SERVE TO THE FACE
-From his starting relaxed stance, holding a whole round pizza flat on the raised open palm of his near hand at shoulder height, his far hand at his side, he looks at the target in front of him with a polite smile and draws his near arm back. He pushes the pizza forward once at face height and holds his arm fully extended. Without repeating the push, he gives one small bow from the waist, returns to his starting relaxed stance and remains completely still in that pose for the rest of the clip.
+From his starting relaxed stance, holding a whole round pizza flat on the raised open palm of his near hand at shoulder height, his far hand at his side, he looks at the target with a polite smile and draws his near arm back. He pushes the pizza forward once at face height and holds his arm fully extended. Without repeating the push, he gives one small bow from the waist, returns to his starting relaxed stance and remains completely still in that pose for the rest of the clip.
 ```
 
 ### 3.5 Where the prompts go
