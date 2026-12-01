@@ -11107,7 +11107,7 @@
    "id": "c-b3port4",
    "tag": "b3port4",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle System",
    "title": "Battle screen in the game 4: hits, caption, Details, end",
    "next": "Waits on the card Battle screen in the game 3: cards, Combo bar, plates. Then builds the hit bursts, the caption, Details and the end panel. Starts by itself (Sonnet 5.5, effort medium).",
@@ -11118,7 +11118,7 @@
    "created": "2026-11-30",
    "changed": "2026-12-01",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukDjwcN9UMEsXzkwBeU",
     "opening": "not started"
    },
    "prompt": {
@@ -11158,10 +11158,14 @@
     {
      "d": "2026-12-01",
      "t": "Start again (15:27): the 14:44 START ran but its conversation pushed nothing in 30 minutes, so the card went back to Up next. Restarted by Claude on Tom's word (10:56: \"you do it\"), same model and effort."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "auto": true,
-   "start": true
+   "started_at": "2026-12-01T23:28:02+00:00"
   },
   {
    "id": "c-b3port5",
@@ -15392,29 +15396,6 @@
    "done": "2026-12-01"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-01",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-01",
-   "changed": "2026-12-01"
-  },
-  {
    "id": "t-partsflow4-assemble",
    "lane": "tom",
    "col": "up",
@@ -15556,6 +15537,52 @@
     }
    ],
    "prompt": ""
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
+  },
+  {
+   "id": "b-board-b3port4retry",
+   "tag": "board-b3port4retry",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-01",
+   "theme": "Game Shell",
+   "title": "card c-b3port4 is started once more after its first START pushed nothing",
+   "next": "Done: card c-b3port4 is started once more after its first START pushed nothing",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFnDLbtDuFgLw49f1s",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-b3port4retry. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
@@ -15605,6 +15632,34 @@
    ],
    "cards": [
     "c-fix-b3storyv-play"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukFnDLbtDuFgLw49f1s",
+   "title": "Battle screen in the game 2b: selected move and scroll",
+   "first": "2026-12-01T08:34:37-08:00",
+   "last": "2026-12-01T15:26:34-08:00",
+   "tags": [
+    "b3port_test",
+    "board-b3portw",
+    "board-chainstart",
+    "board-b3storyvok",
+    "board-b3port2bretry",
+    "board-b3port3retry",
+    "board-histfix",
+    "board-b3port4retry"
+   ],
+   "cards": [
+    "c-b3port2b",
+    "c-b3port3",
+    "b-board-chainstart",
+    "t-b3storyv-play",
+    "b-board-b3storyvok",
+    "b-board-b3port2bretry",
+    "b-board-b3port3retry",
+    "b-board-histfix",
+    "c-b3port4",
+    "b-board-b3port4retry"
    ]
   },
   {
@@ -15687,31 +15742,6 @@
    ],
    "cards": [
     "c-candyplans1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFnDLbtDuFgLw49f1s",
-   "title": "Battle screen in the game 2b: selected move and scroll",
-   "first": "2026-12-01T08:34:37-08:00",
-   "last": "2026-12-01T12:49:57-08:00",
-   "tags": [
-    "b3port_test",
-    "board-b3portw",
-    "board-chainstart",
-    "board-b3storyvok",
-    "board-b3port2bretry",
-    "board-b3port3retry",
-    "board-histfix"
-   ],
-   "cards": [
-    "c-b3port2b",
-    "c-b3port3",
-    "b-board-chainstart",
-    "t-b3storyv-play",
-    "b-board-b3storyvok",
-    "b-board-b3port2bretry",
-    "b-board-b3port3retry",
-    "b-board-histfix"
    ]
   },
   {
@@ -23773,8 +23803,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "35baf15ce332afc8fe0bde666faf31d4124a8c0c",
- "synced_at": "2026-12-01T23:25:30+00:00",
+ "synced": "4c3964cd22d6398736035ea3b6630281c9265761",
+ "synced_at": "2026-12-01T23:28:03+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
