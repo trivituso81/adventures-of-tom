@@ -98,6 +98,56 @@ A limit, not a target: shorter is fine. The length bar turns yellow over the lim
 
 **Joins.** Never two parts back to back in view unless the join is at the same standing picture or hidden behind a dash, a flash or a cut-in (rule 1 of movefile1). The tool marks each join; a `jump` is yellow and says why.
 
+## 5a. Default settings for pictures and videos (from Tom's own run of 12-01; every one can be changed in the admin screen)
+
+Tom (12-01 09:04): the settings that worked become "the default input that our application would use to generate the images or video. However, they should be overrideable and configurable by the user in our admin interface." Source: the fal assistant's record of his run (request ids below), which he pasted on 12-01 09:59.
+
+**Where they live.** One file, `data/guide-defaults.json` on main, read by the Build tab and the worker. A setting is looked up in this order and the first one found wins: the part, the move, the character, the file's defaults. The Battle Guide gets a Settings screen (ADMIN > BATTLE GUIDE > Settings) that edits the file's defaults and the per-character values, and each step of the Build tab has a small "Settings for this one" panel for the move or part. Every field shows its default beside it and a Reset. The screen offers only values the model accepts (the limits below).
+
+**Every take records its own request.** The worker saves, on the take's row, the endpoint, every setting sent, the seed, the prompt exactly as sent, the request id and the price charged. Tom's run cannot be reproduced exactly because none of that was kept; this closes that gap.
+
+### Pictures (a character holding a prop)
+
+| Setting | Default | Note |
+|---|---|---|
+| Endpoint | `google/nano-banana-2.1/edit` | An edit of the character's start picture, never a new picture |
+| Input | the character's start picture, sent unchanged | |
+| resolution | `2K` | The model's own default is 1K |
+| aspect_ratio | `auto` | |
+| output_format | `png` | |
+| num_images | 1 | |
+| safety_tolerance | `4` | The model's default |
+| thinking_level | `medium` | The model's default |
+| Prompt | The pattern of his run: keep everything identical, flat magenta #FF00FF, "Add only one thing", only the holding arm moves. The hand is named by the plan (near or far), which his run did not do and which caused the pocket clip's hand swap | `tools/art-library/prompts/hero-leftfacing-magenta-prop-v1.txt` is checked against this wording in phase 2 |
+| After it is made (free, by the tool) | Scale to the start picture's size as one piece, feet on the same row, background replaced with exact #FF00FF | His picture came back at 1536x2752 with a near-magenta background (#FD10FA) |
+
+### Videos (one part)
+
+| Setting | Default | Allowed | Note |
+|---|---|---|---|
+| Endpoint | `alibaba/wan-3.0-prime/image-to-video` | | His run used Prime. The Battle Guide's route today is plain `alibaba/wan-3.0`: phase 3 changes the default to Prime and keeps plain Wan as a choice |
+| start_image_url | the part's `first` picture | | |
+| end_image_url | the part's `last` picture | | The same picture for an action that returns to the stance; a different one for a transition (pocket: hero to lollipop) |
+| duration | 5 | 2 to 30, whole seconds | What his run used and what passed. The clips were then cut and sped up (lick 0.94 s, pocket 0.6 s on screen). 2 or 3 s is cheaper and untested: a setting to try, not the default |
+| resolution | `720p` | 480p, 720p, 1080p | |
+| aspect_ratio | `9:16` | adaptive, 16:9, 4:3, 1:1, 3:4, 9:16 | |
+| audio | false | | The model's default is true |
+| enable_thinking | false | | |
+| enable_prompt_expansion | true | | The model rewrites the prompt and does not return the rewrite |
+| enable_safety_checker | true | | |
+| seed | a new random number per take, made by the tool and recorded | 0 to 2147483647 | His run set none and none was kept. "Make it again with this seed" is a button on a take |
+| Prompt head | The three-part pattern of his run: IMAGE TO VIDEO REQUEST with the length in it, WHAT THIS IS, CAMERA AND BACKGROUND, then MOTION with the part's one action | | The length in the head is written from `duration`, never typed, so the two cannot disagree |
+| Before it is sent (free, by the tool) | Each frame picture set on a 720x1280 canvas of exact #FF00FF, feet on the same row in every picture of the move | | His pictures were 0.558 wide to 1 tall against 9:16's 0.5625, so the model cropped or scaled them unseen |
+| After it is made (free, by the tool) | Section 6: size held to the start height at the feet, background keyed to flat #FF00FF on every frame | | Both were needed on his clips (background drift on all, a 4 percent shrink on the pocket clip) |
+
+The endpoint has no negative prompt, steps, guidance, frame rate or camera setting; his clips came out at 30 frames a second.
+
+**Prices at the published rates** (shown before each tap; the charge recorded on the take is what the tool trusts afterwards): Wan 3.0 Prime $0.068 a second at 480p, $0.14 at 720p, $0.28 at 1080p, so a 5 s part at 720p is $0.70 and a 3 s part $0.42. The picture edit is priced by tokens; the exact charge of his was not recorded.
+
+**What his run actually produced** (the fal assistant's verdicts, stricter than Tom's): the lollipop picture passed first try; lick passed first try; whack was marked a fail (feet stepped, body turned, a stray blob at the edge) and Tom used frames 28 to 66 of it with the blob painted out (ownclips1); the pocket clip swapped hands on try 1, and try 2 was accepted by Tom though the hand still passed the lollipop across. Request ids: picture 01a230a2-a4f7-7a51-b963-51f906b54673, lick 01a230a4-722c-7fc2-9b6a-c111ec1e2886, whack 01a230a5-97ef-7712-a02c-c976c47c2fa6, pocket 01a230aa-7eac-7fa3-82e3-f9d8134ef1ba and 01a230b2-b2d5-7b80-9d67-29af57448d8a.
+
+**Not known, and not to be guessed:** the seeds of his run, what his account was charged, the text the model's prompt expansion produced, and how Wan cropped his pictures to 9:16.
+
 ## 6. What the tool does by itself when a take arrives (free)
 
 Run by the worker on every video take and every upload, results shown on the take's card as plain lines. None of these blocks Use this one; they inform it.
@@ -136,7 +186,7 @@ Each phase is one conversation, ships one build, and ends with at most one card 
 
 | | |
 |---|---|
-| Builds | Section 5's limits written everywhere (section 7 rows 3 and 4), the art factory purge (row 1), automatic re-rolls off for family moves (row 2). Schema: `assembly.plan`, `assembly.pictures`, `parts[].action`, `first`, `last`, `make`. The Build tab with step 1 working and steps 2 to 4 shown as locked chips that say what they will do. The plan writer: an Action in the style of `guide-draft` that drafts the parts list from the move's rules text, its hits and the character's pictures, following section 5 (one action per part, hands named, the game draws what leaves the hand), with Rewrite taking Tom's note. |
+| Builds | `data/guide-defaults.json` with section 5a's values and the Settings screen that edits it (ADMIN > BATTLE GUIDE > Settings), checked by the schema. Section 5's limits written everywhere (section 7 rows 3 and 4), the art factory purge (row 1), automatic re-rolls off for family moves (row 2). Schema: `assembly.plan`, `assembly.pictures`, `parts[].action`, `first`, `last`, `make`. The Build tab with step 1 working and steps 2 to 4 shown as locked chips that say what they will do. The plan writer: an Action in the style of `guide-draft` that drafts the parts list from the move's rules text, its hits and the character's pictures, following section 5 (one action per part, hands named, the game draws what leaves the hand), with Rewrite taking Tom's note. |
 | Proof | Just One Lick's existing file shows as an approved plan with no edits (pocket, lick, whack twice, pocket backward). A draft plan for Three Nerds and for One For You, One For Me is written by the tool and read by the session against section 5 before Tom sees it. |
 | Tests | `schema.py` and `spec_test.py`, a new `tools/movebench/build_test.py` (the tab, the chips, approve, edit clears approval), `assembly_test.py` with the new limits, `purge` greps at zero, `workflow_check.py`. |
 | Tom judges | Whether the two drafted plans read like the moves he wants (card: read two plans in the Build tab). |
@@ -145,7 +195,7 @@ Each phase is one conversation, ships one build, and ends with at most one card 
 
 | | |
 |---|---|
-| Builds | Step 2. Several pictures per move, shared per character (`art/clips/start/<who>-<id>.png`). The prop picture prompt's four fields filled from the plan by the tool. Queue rows with `picture`. Free resize of an upload or a made picture to the hero's size and position as one piece. The move-level start picture migrated (section 7 row 6). |
+| Builds | Step 2, using section 5a's picture defaults and its free steps after a picture is made, with the per-move Settings panel. Several pictures per move, shared per character (`art/clips/start/<who>-<id>.png`). The prop picture prompt's four fields filled from the plan by the tool. Queue rows with `picture`. Free resize of an upload or a made picture to the hero's size and position as one piece. The move-level start picture migrated (section 7 row 6). |
 | Proof | The lollipop picture Tom made shows as Have it on Just One Lick. The pictures Three Nerds needs are listed with prices; nothing is generated by the session. |
 | Tests | `store_test.py`, `worker_test.py`, `apply_test.py` with picture rows, `build_test.py` step 2, `battle_guide_test.py`. |
 | Tom judges | Makes the pictures for one move from the tab and says whether they are right on the first try. |
@@ -154,7 +204,7 @@ Each phase is one conversation, ships one build, and ends with at most one card 
 
 | | |
 |---|---|
-| Builds | Step 3. A video row per part with `first` and `last` pictures sent as the first and last frame. Section 6 in the worker (size, background, first and last picture, join, length, memory), shown on each take. `use_take.py` cuts a part's take to its clip. The real game plays the assembly once every part is used (already built). The memory limit set from a measurement. |
+| Builds | Step 3, using section 5a's video defaults (Prime as the default endpoint, the frame pictures set on a 720x1280 magenta canvas, a recorded seed, the full request saved on the take) with the per-part Settings panel. A video row per part with `first` and `last` pictures sent as the first and last frame. Section 6 in the worker (size, background, first and last picture, join, length, memory), shown on each take. `use_take.py` cuts a part's take to its clip. The real game plays the assembly once every part is used (already built). The memory limit set from a measurement. |
 | Proof | Tom's three Just One Lick videos, run through the checks as uploads, pass size and join as `stand` or `hidden` and match what ownclips1 baked by hand. |
 | Tests | `worker_test.py`, `take_test.py`, a new `join_test.py` on stored takes, `assembly_test.py`, `video_only_test.py`, the full game test (this phase touches what the game loads). |
 | Tom judges | Makes the videos for one new move (Three Nerds) part by part and plays it in the Battle Lab. |
@@ -183,7 +233,7 @@ This plan was written from the docs and the change log, not from running the pag
 
 1. How a clip's speed is stored today (bake `speed`, `pace`, the cut's own speed) and whether a play-time speed per part needs an engine change or only a field (phase 4).
 2. Whether the Guide's video route can send two different pictures as first and last frame (phase 3; the job's `frame_fields` suggest yes).
-3. The shortest and longest video the Wan route accepts, for `make.seconds` (phase 3).
+3. That the repo's fal key can call `alibaba/wan-3.0-prime/image-to-video` and `google/nano-banana-2.1/edit` with section 5a's settings, by a dry request that costs nothing (phases 2 and 3). The limits themselves are in section 5a.
 4. What else reads `art-factory/refs/` and `scripts/` before the purge (phase 1).
 5. The open cards of the old way: `t-movefile1-make`, `t-candycrusher-anims`, the `c-wanstop-rose-dtm-*` cards, `c-candycrusher-stage` (phase 1 decides for each: carried into the new flow or retired, and says so).
 

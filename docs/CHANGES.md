@@ -1,3 +1,7 @@
+## board-partsdefaults (2026-12-01): the settings of Tom's own picture and clips are written into the parts flow plan as the defaults, each one changeable in an admin Settings screen; nothing in the game changed
+
+Tom (12-01 09:04 and 09:59). `claude/parts-flow-plan.md` section 5a: the picture edit (`google/nano-banana-2.1/edit`, 2K) and the video settings (`alibaba/wan-3.0-prime/image-to-video`, 5 s, 720p, 9:16, no audio, prompt expansion on, first and last picture), the free steps before and after, the prices, where a setting is looked up (part, move, character, defaults), and that every take records its full request and seed. Phases 1 to 3 name it. Plan only: no code, page or game file changed.
+
 ## movespec-46707989901 (2026-12-01): 1 animation finished in the Move Workbench is now in the game
 
 Card c-movebench-6. Put in the game by the move-apply Action from what Tom tapped Finished on in the Battle Guide: `body:rose:hit`. Not seen on the phone yet.

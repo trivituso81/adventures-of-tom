@@ -14197,6 +14197,10 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom (09:04): the settings of his own run are the defaults, \"overrideable and configurable by the user in our admin interface\". Written as section 5a of the plan (board-partsdefaults)."
     }
    ]
   },
@@ -14231,6 +14235,10 @@
     {
      "d": "2026-12-01",
      "t": "Tom (08:44): \"I think we have a new paradigm that we can use to reinvent the ability creation flow in the battle guide animations tab\"; (08:52) \"Go ahead and write the architecture and phase instructions.\" Plan written as claude/parts-flow-plan.md."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom (09:04): the settings of his own run are the defaults, \"overrideable and configurable by the user in our admin interface\". Written as section 5a of the plan (board-partsdefaults)."
     }
    ],
    "waiting_on": "claude"
@@ -14266,6 +14274,10 @@
     {
      "d": "2026-12-01",
      "t": "Tom (08:44): \"I think we have a new paradigm that we can use to reinvent the ability creation flow in the battle guide animations tab\"; (08:52) \"Go ahead and write the architecture and phase instructions.\" Plan written as claude/parts-flow-plan.md."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom (09:04): the settings of his own run are the defaults, \"overrideable and configurable by the user in our admin interface\". Written as section 5a of the plan (board-partsdefaults)."
     }
    ],
    "waiting_on": "claude"
