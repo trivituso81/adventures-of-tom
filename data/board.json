@@ -2179,13 +2179,13 @@
   {
    "id": "t-lastnight",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Project Ops",
    "title": "Last night: what the night shift did",
    "ask": "setup",
    "fyi": true,
    "blocks": [],
-   "next": "Night of 2026-11-30. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Battle screen: is the 11-29 mock on the right track?: Open the side by side picture: https://trivituso81.github.io/adventures-of-tom/battle-story/compare-fine.jpg (your 11-29 comp on the left, the mock on the right, both at the Duo's size). Then open ADMIN > Battle system > Battle screen: storybook proposal on ... (full steps on the card); Battle screen: play the fine tuned mock on the Duo: Waits on the card Battle screen: fine tune the last rows to the 11-29 comp. Then, on the Duo held sideways, open ADMIN > Battle system > Battle screen: storybook proposal (https://trivituso81.github.io/adventures-of-tom/battle-story.html?st=aim_one) and hold ... (full steps on the card). Starts used: 0 of 5. Limits of the night QA: the test browser is Chromium on a server, not Safari on the iPhone; it cannot hear, cannot judge touch, and cannot see the Duo fold.",
+   "next": "Night of 2026-12-01. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: nothing. Starts used: 0 of 5. Limits of the night QA: the test browser is Chromium on a server, not Safari on the iPhone; it cannot hear, cannot judge touch, and cannot see the Duo fold.",
    "chat": {
     "url": "https://claude.ai/code/cse_01RXeukEJLmj5a5ydSskzMGQ",
     "opening": "board"
@@ -2263,8 +2263,7 @@
     [
      "Needs you",
      [
-      "Battle screen: is the 11-29 mock on the right track?: Open the side by side picture: https://trivituso81.github.io/adventures-of-tom/battle-story/compare-fine.jpg (your 11-29 comp on the left, the mock on the right, both at the Duo's size). Then open ADMIN > Battle system > Battle screen: storybook proposal on ... (full steps on the card)",
-      "Battle screen: play the fine tuned mock on the Duo: Waits on the card Battle screen: fine tune the last rows to the 11-29 comp. Then, on the Duo held sideways, open ADMIN > Battle system > Battle screen: storybook proposal (https://trivituso81.github.io/adventures-of-tom/battle-story.html?st=aim_one) and hold ... (full steps on the card)"
+      "nothing"
      ]
     ],
     [
@@ -2280,9 +2279,10 @@
      ]
     ]
    ],
-   "night_key": "2026-11-30",
+   "night_key": "2026-12-01",
    "tag": "t-lastnight",
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "done": "2026-12-01"
   },
   {
    "id": "c-night-clean",
@@ -11016,7 +11016,7 @@
    "id": "c-b3port3",
    "tag": "b3port3",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle System",
    "title": "Battle screen in the game 3: cards, Combo bar, plates",
    "next": "Waits on c-b3port2b (the list's new place left of the acting member, R29 to R35, same files). Then builds the cards, Combo bar and plates around it. Starts by itself (Sonnet 5.5, effort medium).",
@@ -11027,7 +11027,7 @@
    "created": "2026-11-30",
    "changed": "2026-12-01",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFDGh8AQUCoxc3ZQfg",
+    "url": "https://claude.ai/code/session_01RXeukCeEY3qo1aRCHgn5ZR",
     "opening": "not started"
    },
    "prompt": {
@@ -11090,10 +11090,13 @@
      "d": "2026-12-01",
      "at": "2026-12-01T19:09:23.130619+00:00",
      "t": "Ended without shipping: c-b3port2b is in progress in another conversation and rewrites the same files (engine/b3-book.js, b3-book.css, tools/b3port_test.py) and the list's place that the cards must sit around (R29, R33). Building both at once would collide, so this card waits behind it. Nothing was built or pushed beyond the start commit."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
    ],
-   "auto": true,
-   "waiting_on": "claude"
+   "auto": true
   },
   {
    "id": "c-b3port4",
@@ -13915,7 +13918,7 @@
    "id": "c-b3port2b",
    "tag": "b3port2b",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle screen in the game 2b: selected move and scroll",
    "next": "Waits on Tom's look at the mock (card t-b3storyv-play). Then redoes the list in the game from mock build b3storyv: plan lines R29 to R35.",
@@ -13976,6 +13979,10 @@
      "d": "2026-12-01",
      "at": "2026-12-01T19:09:23.130619+00:00",
      "t": "c-b3port3 now waits on this card (same files; the cards sit around the list's new place, R29 and R33)."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as b3port2b: the battle screen's list of moves follows the acting member, with a title, a gold row and a detail scroll with Use"
     }
    ],
    "auto": true,
@@ -13983,7 +13990,8 @@
     "url": "https://claude.ai/code/session_01RXeukCkCTYnbR7CrxEj2Yi",
     "opening": "not started"
    },
-   "started_at": "2026-12-01T18:55:11+00:00"
+   "started_at": "2026-12-01T18:55:11+00:00",
+   "done": "2026-12-01"
   },
   {
    "id": "t-b3storyv-play",
@@ -14293,7 +14301,7 @@
    "id": "c-partsflow2",
    "tag": "partsflow2",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Parts flow 2: the Pictures step",
@@ -14304,7 +14312,7 @@
    "created": "2026-12-01",
    "changed": "2026-12-01",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukFTeszArJWxGQtTevZ",
     "opening": "not started"
    },
    "prompt": {
@@ -14336,15 +14344,24 @@
     {
      "t": "Built as partsflow2 (Settings tab, Pictures step, prop rows). No picture made, nothing paid. Tom judges the first picture on t-partsflow2-pictures, which does not block phase 3.",
      "d": "2026-12-01"
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as partsflow2: the Pictures step of the Build tab, the Settings screen, and a new kind of picture row"
     }
    ],
-   "after": "t-partsflow2-pictures"
+   "after": "t-partsflow2-pictures",
+   "done": "2026-12-01"
   },
   {
    "id": "c-partsflow3",
    "tag": "partsflow3",
    "lane": "claude",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle Animations",
    "night": false,
    "title": "Parts flow 3: a video per part, with automatic checks",
@@ -14380,9 +14397,12 @@
     {
      "t": "Phase 2 shipped. Pictures are at art/clips/start/<who>-<id>.png (a prop row on branch guidegen until Use this one); the Settings file data/guide-defaults.json already holds the video block, read by nothing until this phase.",
      "d": "2026-12-01"
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Unblocked: Parts flow 2: the Pictures step is done."
     }
-   ],
-   "waiting_on": "claude"
+   ]
   },
   {
    "id": "c-partsflow4",
@@ -14681,7 +14701,7 @@
    "created": "2026-12-01",
    "changed": "2026-12-01",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukFTeszArJWxGQtTevZ",
     "opening": "added by c-partsflow1"
    },
    "history": [
@@ -14756,7 +14776,7 @@
    "id": "c-cozyrosie2",
    "tag": "cozyrosie2",
    "lane": "claude",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle Animations",
    "night": false,
    "title": "Build the approved Lamby Lover move plans",
@@ -14781,10 +14801,13 @@
     {
      "d": "2026-12-01",
      "t": "Tom (10:59 to 11:24): approved Lamby Bop, Lamby Launch, Fort Lamby, Lamby Group Hug and effect B; \"dont implement anything\"."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Unblocked by the board: nothing was left for it to wait on."
     }
    ],
-   "after": "nothing for Tom: end",
-   "waiting_on": "tom"
+   "after": "nothing for Tom: end"
   },
   {
    "id": "t-svc-voice-gen",
@@ -14813,7 +14836,7 @@
    "id": "c-pizzaworkshop",
    "tag": "pizzaworkshop",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle System",
    "night": false,
    "title": "Workshop TNB's four pizza abilities: timing and parts",
@@ -14830,6 +14853,10 @@
     {
      "d": "2026-12-01",
      "t": "Started: workshop in chat, Still Counts as Dinner first (session https://claude.ai/code/session_01RXeukEgT3rujEUysMPuCcd)."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -14840,6 +14867,10 @@
     "model": "Claude Opus 5.5 (row D: the beats, timings and jokes are judged by your taste, and a miss costs you video money later)",
     "effort": "medium (one conversation over four known moves; the rules it applies are written)",
     "text": "Read CLAUDE.md and card c-pizzaworkshop in data/board.json, then claude/pizza-vibe-proposals.md, claude/pizzavibe-build.md and the four spec files named in its section 3.6. Workshop TNB's four Pizza King abilities with Tom, one at a time, in this order: Still Counts as Dinner, You Gotta Fold It, Chicago Cheese Pull, Compliments of the Chef. For each one, first put a proposal in the chat: the whole move beat by beat with seconds, the length of the body clip, which parts are the video of TNB and which parts the game draws (the thing in his hand, anything thrown, stretched or served, cheese, grease, glow, splat, bow, hit flash), what the monster does, and the total length. Follow CLAUDE.md sections \"A move is a timeline of parts\" and \"A thing that leaves the hand is drawn by the game\", and the hand and prop rules of 2026-12-01 00:38. Tom changes it in chat; change only what he names, one change at a time, and say what was kept. Ask one short question at a time, never a list of options. When all four are agreed, write them to claude/pizza-workshop.md, update the four video motions and sections 3, 3.6 and 4 of claude/pizzavibe-build.md to match (python3 tools/guidegen/draft.py check_motion must still pass for every motion), rewrite the next and prompt of card c-pizzavibe, add the file to claude/INDEX.md with python3 tools/claude_index.py, and ship build pizzaworkshop (docs and board only, so skip tools/smoke.py). Change no game code, no effect, no number and no id. Make no video and no picture run. Your first push is the commit board: start c-pizzaworkshop. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukEgT3rujEUysMPuCcd",
+    "opening": "unknown"
    }
   },
   {
@@ -14898,6 +14929,121 @@
      "t": "Added by c-partsflow2: the one judgement of looks the phase names (are the pictures right on the first try). Made fyi because Tom (10:56) said steps that wait on him hold up the process."
     }
    ]
+  },
+  {
+   "id": "b-board-b3port3retry",
+   "tag": "board-b3port3retry",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-01",
+   "theme": "Tools",
+   "title": "card c-b3port3 is started again for Tom, who asked Claude to do board steps himself",
+   "next": "Done: card c-b3port3 is started again for Tom, who asked Claude to do board steps himself",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFnDLbtDuFgLw49f1s",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-b3port3retry. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
+  },
+  {
+   "id": "b-board-partsflow-unblock",
+   "tag": "board-partsflow-unblock",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-01",
+   "theme": "Game Shell",
+   "title": "phase 2 no longer waits for Tom to read the two plans",
+   "next": "Done: phase 2 no longer waits for Tom to read the two plans",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFTeszArJWxGQtTevZ",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-partsflow-unblock. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
+  },
+  {
+   "id": "b-board-cozyplan",
+   "tag": "board-cozyplan",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-01",
+   "theme": "Game Shell",
+   "title": "Rose's approved Cozy Rosie plans saved; nothing built",
+   "next": "Done: Rose's approved Cozy Rosie plans saved; nothing built",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGgDhhHTfXpR58dLnc",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-cozyplan. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
+  },
+  {
+   "id": "b-board-pizzaworkshop-card",
+   "tag": "board-pizzaworkshop-card",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-01",
+   "theme": "Game Shell",
+   "title": "a workshop of TNB's four pizza abilities comes before the build",
+   "next": "Done: a workshop of TNB's four pizza abilities comes before the build",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGzwb35z5AxJBsn8Y4",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-pizzaworkshop-card. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
+  },
+  {
+   "id": "b-board-histfix",
+   "tag": "board-histfix",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-01",
+   "theme": "Tools",
+   "title": "the board job works again after history lines with the wrong keys stopped it",
+   "next": "Done: the board job works again after history lines with the wrong keys stopped it",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFnDLbtDuFgLw49f1s",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-histfix. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
@@ -14905,9 +15051,23 @@
    "url": "https://claude.ai/code/session_01RXeukCkCTYnbR7CrxEj2Yi",
    "title": "Battle screen in the game 2b: selected move and scroll",
    "first": "2026-12-01T18:56:49Z",
-   "last": "2026-12-01T18:56:49Z",
+   "last": "2026-12-01T19:42:03Z",
+   "tags": [
+    "b3port2b"
+   ],
+   "cards": [
+    "c-b3port2b",
+    "c-b3port2"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukCeEY3qo1aRCHgn5ZR",
+   "title": "Battle screen in the game 3: cards, Combo bar, plates",
+   "first": "2026-12-01T19:03:07Z",
+   "last": "2026-12-01T19:09:27Z",
    "tags": [],
    "cards": [
+    "c-b3port3",
     "c-b3port2b"
    ]
   },
@@ -14937,13 +15097,15 @@
    "url": "https://claude.ai/code/session_01RXeukFnDLbtDuFgLw49f1s",
    "title": "Battle screen in the game 2b: selected move and scroll",
    "first": "2026-12-01T08:34:37-08:00",
-   "last": "2026-12-01T10:54:19-08:00",
+   "last": "2026-12-01T12:49:57-08:00",
    "tags": [
     "b3port_test",
     "board-b3portw",
     "board-chainstart",
     "board-b3storyvok",
-    "board-b3port2bretry"
+    "board-b3port2bretry",
+    "board-b3port3retry",
+    "board-histfix"
    ],
    "cards": [
     "c-b3port2b",
@@ -14951,26 +15113,38 @@
     "b-board-chainstart",
     "t-b3storyv-play",
     "b-board-b3storyvok",
-    "b-board-b3port2bretry"
+    "b-board-b3port2bretry",
+    "b-board-b3port3retry",
+    "b-board-histfix"
    ]
   },
   {
-   "url": "https://claude.ai/code/session_01RXeukFTeszArJWxGQtTevZ",
-   "title": "Parts flow 1: new lengths, old pipeline out, the Plan step",
-   "first": "2026-12-01T09:01:39-08:00",
-   "last": "2026-12-01T10:49:20-08:00",
+   "url": "https://claude.ai/code/session_01RXeukFoDcKBKFCLpGycgGP",
+   "title": "Parts flow 2: the Pictures step",
+   "first": "2026-12-01T12:40:13-08:00",
+   "last": "2026-12-01T12:40:41-08:00",
    "tags": [
-    "partsflow1"
+    "partsflow2"
    ],
    "cards": [
-    "c-partsflow1"
+    "c-partsflow2"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukEgT3rujEUysMPuCcd",
+   "title": "Workshop TNB's four pizza abilities: timing and parts",
+   "first": "2026-12-01T11:41:11-08:00",
+   "last": "2026-12-01T11:41:11-08:00",
+   "tags": [],
+   "cards": [
+    "c-pizzaworkshop"
    ]
   },
   {
    "url": "https://claude.ai/code/session_01RXeukGgDhhHTfXpR58dLnc",
    "title": "Assembled moves: prove Just One Lick and Don't Tell Mom",
    "first": "2026-11-30T21:45:48-08:00",
-   "last": "2026-12-01T10:34:19-08:00",
+   "last": "2026-12-01T11:39:04-08:00",
    "tags": [
     "movefile1",
     "ownclips1",
@@ -14979,7 +15153,9 @@
     "movenames1",
     "movenames2",
     "movenames3",
-    "cozyrosie1"
+    "cozyrosie1",
+    "board-cozyplan",
+    "lambylover1"
    ],
    "cards": [
     "c-movefile1",
@@ -14989,7 +15165,52 @@
     "c-movenames1",
     "c-movenames2",
     "c-movenames3",
-    "c-cozyrosie1"
+    "c-cozyrosie1",
+    "b-board-cozyplan",
+    "c-lambylover1"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGzwb35z5AxJBsn8Y4",
+   "title": "Three proposals: TNB's Scream King becomes a pizza Vibe",
+   "first": "2026-11-30T16:18:32-08:00",
+   "last": "2026-12-01T11:35:18-08:00",
+   "tags": [
+    "pizzavibe-plan",
+    "board-pizzafunny",
+    "board-pizzarows",
+    "board-pizzapick",
+    "board-pizzabuildplan",
+    "board-pizzaname",
+    "board-pizzaname2",
+    "board-pizzaname2a",
+    "board-pizzaworkshop-card"
+   ],
+   "cards": [
+    "c-pizza-plan",
+    "b-board-pizzafunny",
+    "b-board-pizzarows",
+    "b-board-pizzapick",
+    "b-board-pizzabuildplan",
+    "b-board-pizzaname",
+    "b-board-pizzaname2",
+    "b-board-pizzaworkshop-card"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukFTeszArJWxGQtTevZ",
+   "title": "Parts flow 1: new lengths, old pipeline out, the Plan step",
+   "first": "2026-12-01T09:01:39-08:00",
+   "last": "2026-12-01T10:59:19-08:00",
+   "tags": [
+    "partsflow1",
+    "board-partsflow-unblock"
+   ],
+   "cards": [
+    "c-partsflow1",
+    "c-partsflow2",
+    "t-partsflow1-read",
+    "b-board-partsflow-unblock"
    ]
   },
   {
@@ -15025,31 +15246,6 @@
     "b-board-partsflow",
     "b-board-partsdefaults",
     "b-board-partsdefaults2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGzwb35z5AxJBsn8Y4",
-   "title": "Three proposals: TNB's Scream King becomes a pizza Vibe",
-   "first": "2026-11-30T16:18:32-08:00",
-   "last": "2026-12-01T08:37:14-08:00",
-   "tags": [
-    "pizzavibe-plan",
-    "board-pizzafunny",
-    "board-pizzarows",
-    "board-pizzapick",
-    "board-pizzabuildplan",
-    "board-pizzaname",
-    "board-pizzaname2",
-    "board-pizzaname2a"
-   ],
-   "cards": [
-    "c-pizza-plan",
-    "b-board-pizzafunny",
-    "b-board-pizzarows",
-    "b-board-pizzapick",
-    "b-board-pizzabuildplan",
-    "b-board-pizzaname",
-    "b-board-pizzaname2"
    ]
   },
   {
@@ -22993,8 +23189,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "6c9478c9cbe48e14e5942a38b9f953fb9ff22f27",
- "synced_at": "2026-12-01T18:57:44+00:00",
+ "synced": "dd3826079212389dec0d65f1cf7dd89de83ce63d",
+ "synced_at": "2026-12-01T20:50:55+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -23152,6 +23348,6 @@
     }
    ]
   },
-  "reported": "2026-11-30"
+  "reported": "2026-12-01"
  }
 }
