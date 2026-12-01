@@ -9,9 +9,17 @@ function vpLoad(id){ const D=typeof VFXPAINT_DATA!=='undefined'&&VFXPAINT_DATA[i
   if(!r){ r=VP_IMG[id]={img:new Image(),ready:false,fail:false}; r.img.onload=()=>{ r.ready=true; }; r.img.onerror=()=>{ r.fail=true; }; r.img.src=D.src+'?v='+VFXPAINT_V; }
   return r.ready?r.img:null; }
 function vpPreload(ids){ for(const id of ids||[]) vpLoad(id); }
-// which painted pictures each library effect needs (so a cue loads them when it is armed)
-const VP_NEEDS={vfx_core_drench_splash:['drench-splash'],vfx_core_razzle_beam_arc:['razzle-arc'],vfx_core_racket_rings:['racket-rings'],vfx_core_detonation_pops:['detonation-pops'],vfx_core_composure_break:['composure-break'],
-  vfx_core_heal_cleanse:['heal-cleanse'],setpiece_black_porsche_suv:['porsche-car','porsche-light'],setpiece_sentient_ghost_pepper:['pepper-flame'],setpiece_rising_full_moon:['moon-glow'],setpiece_gym_bleachers_and_ruckus_crest:['gym-pyro']};
+// which painted pictures each library effect needs (so a cue loads them when it is armed). vfxpaint3: every library effect but the three projectile engines and Michael's sprint has one.
+const VP_NEEDS={vfx_core_clobber_impact:['clobber-impact'],vfx_core_sizzle_wave:['sizzle-wave','clobber-impact'],vfx_core_drench_splash:['drench-splash'],vfx_core_razzle_beam_arc:['razzle-arc'],vfx_core_racket_rings:['racket-rings'],
+  vfx_core_detonation_pops:['detonation-pops'],vfx_core_composure_break:['composure-break'],vfx_core_heal_cleanse:['heal-cleanse'],vfx_core_shield_ward:['shield-ward'],vfx_core_timeline_chevrons:['timeline-chevrons','status-badges'],
+  vfx_core_status_debuff_badges:['status-badges'],proj_ground_hazard_mat:['hazard-mat'],
+  setpiece_black_porsche_suv:['porsche-car','porsche-light'],setpiece_delta_one_pod_doors:['pod-doors'],setpiece_giant_sky_controller:['sky-controller'],setpiece_3tier_sparkler_cake:['cake-cart'],
+  setpiece_diamond_gold_dumpling:['dumpling'],setpiece_giant_easel_portrait:['easel'],setpiece_broadway_spotlights:['spotlight-rig','spotlight-beams','status-badges'],setpiece_sofa_cushion_fort:['cushion-fort'],
+  setpiece_blanket_kingdom_castle:['blanket-castle','sizzle-wave'],setpiece_mega_whoopee_cushion:['whoopee-cushion','racket-rings'],setpiece_8seat_sunday_table:['dinner-table'],
+  setpiece_rising_full_moon:['full-moon','moon-glow','spotlight-beams','sizzle-wave'],setpiece_50yr_dust_tsunami:['tsunami-water'],setpiece_rikers_iron_gates:['iron-gates','clobber-impact','porsche-light'],
+  setpiece_cattail_pier_leviathan:['pier-leviathan','drench-splash'],setpiece_sentient_ghost_pepper:['ghost-pepper','pepper-flame'],setpiece_leaning_grand_amphora:['amphora','clobber-impact'],
+  setpiece_waymo_and_la_metro:['driverless-suv','metro-train'],setpiece_eighth_dining_chair:['dining-chair'],setpiece_stadium_jumbotron:['jumbotron','racket-rings'],
+  setpiece_michael_sprint_and_chopper:['news-chopper','spotlight-beams'],setpiece_gym_bleachers_and_ruckus_crest:['gym-bleachers','gym-pyro']};
 const vpNeeds=fx=>[].concat(...(fx||[]).map(f=>VP_NEEDS[f]||[]));
 function vpTinted(id,hex){ const k=id+'|'+hex; if(VP_TINT[k]) return VP_TINT[k]; const img=vpLoad(id); if(!img) return null;
   const c=document.createElement('canvas'); c.width=img.width; c.height=img.height; const x=c.getContext('2d'); x.drawImage(img,0,0); x.globalCompositeOperation='color'; x.fillStyle=hex; x.fillRect(0,0,c.width,c.height);
@@ -23,6 +31,11 @@ function vpDraw(g,id,cx,cy,side,u,o){ o=o||{}; const D=VFXPAINT_DATA[id]; if(!D)
   const A=o.alpha==null?1:o.alpha, one=(i,a)=>{ if(a<=0) return; g.globalAlpha=A*a; g.drawImage(img,(i%D.cols)*cw,Math.floor(i/D.cols)*ch,cw,ch,-bw/2,-bh/2,bw,bh); };
   if(o.hold||i1===i0||t<.02) one(i0,1); else { one(i0,1-t); one(i1,t); }
   g.restore(); return true; }
-// An object: drawn with its feet on (cx,cy) (bottom centre), width px wide, flipped when asked.
-function vpObject(g,id,cx,cy,width,o){ o=o||{}; const D=VFXPAINT_DATA[id], img=vpLoad(id); if(!D||!img) return false; const h=width*D.h/D.w;
-  g.save(); g.translate(cx,cy); if(o.flip) g.scale(-1,1); g.globalAlpha=o.alpha==null?1:o.alpha; g.drawImage(img,-width/2,-h,width,h); g.restore(); return true; }
+// An object: drawn with its feet on (cx,cy) (bottom centre), width px wide. o: h (a height instead: width is then worked out from the picture), flip (mirror),
+// alpha, sx/sy (squash and stretch about the feet, 1), rot (radians, about the feet), shadow (a soft ground shadow under it, its width a share of the object's).
+function vpObject(g,id,cx,cy,width,o){ o=o||{}; const D=VFXPAINT_DATA[id], img=vpLoad(id); if(!D||!img) return false; if(o.h) width=o.h*D.w/D.h; const h=width*D.h/D.w;
+  g.save(); g.translate(cx,cy); const A=o.alpha==null?1:o.alpha;
+  if(o.shadow){ g.globalAlpha=A*.32; g.fillStyle='#000'; g.beginPath(); g.ellipse(0,0,Math.max(1,width*o.shadow*.5*(o.sx||1)),Math.max(1,h*.05+2),0,0,Math.PI*2); g.fill(); }
+  if(o.rot) g.rotate(o.rot); g.scale((o.flip?-1:1)*(o.sx||1),o.sy||1); g.globalAlpha=A; g.drawImage(img,-width/2,-h,width,h); g.restore(); return true; }
+// The size a picture is drawn at for a width (or, with o.h, a height): {w,h}. Used to place things on an object (the jumbotron's screen).
+function vpSize(id,width,o){ const D=typeof VFXPAINT_DATA!=='undefined'&&VFXPAINT_DATA[id]; if(!D) return {w:width||0,h:0}; o=o||{}; if(o.h) width=o.h*D.w/D.h; return {w:width,h:width*D.h/D.w}; }
