@@ -1,6 +1,10 @@
 ## gracestage1b (2026-11-30): Five-Six-Seven-Eight! prompt cut to fit a Basic's 2 to 3 seconds
 
 Card c-gracestage. Tom (11-30 16:54): "5 seconds for every move? this breaks our rule of animation duration." Fact: every video is generated at 5 seconds and the in-game length is set by the cut, but the Basic Five-Six-Seven-Eight! held three beats (count, held pose, jump), too much for the ladder's 2 to 3 seconds. One change: the held pose is gone and the arm goes up in the jump. Kept: the four snaps, the nod, the jump, the return. data/guide-prompts.json rev 2, data/guide-anims.json rebuilt. Full game test skipped under the Battle Guide rule.
+## board-pizzapick (2026-11-30): Tom picked Set B (funnier version) for TNB's pizza Vibe; nothing in the game changed
+
+Tom (11-30 16:55): "no idea how these animations will actually work in the game, but OK". t-pizza-pick is answered and c-pizzavibe is unblocked. claude/pizza-vibe-proposals.md gains the section How each move is put together: for each of the four moves, what the video of TNB shows and which effects go on top. Docs and board only; full game test skipped.
+
 ## shipmerge1 (2026-11-30): the ship tool keeps a build's board card when another conversation pushes first
 
 Card c-shipmerge. Tom (11-30 16:48, after gracestage1 took 9 minutes): "now fix whatever issue caused this to take 10 minutes instead of 1".
