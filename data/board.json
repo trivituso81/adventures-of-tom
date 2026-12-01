@@ -15395,6 +15395,46 @@
     }
    ],
    "prompt": ""
+  },
+  {
+   "id": "svc-art-bake",
+   "tag": "svc-art-bake-fix",
+   "service": "art-bake",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "claude",
+   "theme": "Tools",
+   "title": "art-bake failed",
+   "next": "The art-bake run failed: finished as cancelled. A session has to look at the run log and fix it.",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46764774388",
+   "prompt": {
+    "what": "Finds why the art-bake run failed and fixes it.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in the repo docs)",
+    "effort": "medium (steps are known)",
+    "text": "Read claude/handoff-rules.md. The art-bake GitHub Action failed (finished as cancelled). Open the run log at https://github.com/trivituso81/adventures-of-tom/actions/runs/46764774388, fix the cause, and run it again. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "art-bake failed: finished as cancelled"
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Re-run failed to start: GitHub answered 403"
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "reruns": 1,
+   "rerun_at": "2026-12-01T22:57:21+00:00"
   }
  ],
  "sessions": [
@@ -23586,8 +23626,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "bc612f95002385e0c91b6347cda268678cb7167e",
- "synced_at": "2026-12-01T22:53:33+00:00",
+ "synced": "dc68d9ec0e5cc715d350ea105a387cb183fd663f",
+ "synced_at": "2026-12-01T22:57:22+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
