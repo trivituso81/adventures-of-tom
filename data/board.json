@@ -18585,6 +18585,87 @@
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02"
+  },
+  {
+   "id": "t-whoopeepics",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "pictures",
+   "fyi": false,
+   "title": "Approve the three Whoopee-Cushion Trap cutouts",
+   "next": "Open ADMIN > ART LIBRARY > Props > Battle stage and APPROVE stage-rose-cushion3q (the puffed cushion), stage-rose-cushionflat (the burst pancake) and stage-rose-tubaburst (the golden sound rings). The art-bake job then puts them in the game and Mega Whoopee-Cushion Trap switches to the new 6.8 s show by itself; card c-whoopee2 checks it after.",
+   "blocks": [
+    "c-whoopee2"
+   ],
+   "done_when": {
+    "art_approved": [
+     "stage-rose-cushion3q",
+     "stage-rose-cushionflat",
+     "stage-rose-tubaburst"
+    ]
+   },
+   "links": [
+    {
+     "to": "art",
+     "ids": [
+      "stage-rose-cushion3q",
+      "stage-rose-cushionflat",
+      "stage-rose-tubaburst"
+     ],
+     "label": "Open the three Whoopee cutouts"
+    }
+   ],
+   "gen": {
+    "want": true,
+    "at": "2026-12-02T14:16:56Z",
+    "ids": [
+     "stage-rose-cushion3q",
+     "stage-rose-cushionflat",
+     "stage-rose-tubaburst"
+    ],
+    "est": 0.17,
+    "mode": "auto",
+    "cap": 0.5
+   },
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Added with c-whoopee1: the three cutouts of Tom's work order, made once each by art-gen (cap $0.50)."
+    }
+   ]
+  },
+  {
+   "id": "c-whoopee2",
+   "tag": "whoopee2",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "night": false,
+   "auto": true,
+   "title": "Whoopee-Cushion Trap: check it with the baked cutouts",
+   "next": "Waits for Tom's APPROVE of the three cutouts (t-whoopeepics). Then: play the move in a real fight, look at the frames and re-record its golden timeline.",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "prompt": {
+    "what": "Checks Mega Whoopee-Cushion Trap with the three baked cutouts and re-records its golden timeline.",
+    "before": [
+     "Approve the three cutouts on card t-whoopeepics and wait for the art-bake job (data/stage/rose-cushion3q.js on main)."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: written steps, tests catch mistakes)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the whoopee1 entry in docs/CHANGES.md. Your first push is the commit board: start c-whoopee2. Check that data/stage/rose-cushion3q.js, rose-cushionflat.js and rose-tubaburst.js are baked on main. Play Rose's Mega Whoopee-Cushion Trap in a Battle Lab fight (index.html?go=new&i=0, select it, then Use) in portrait and landscape and look at the frames: the cut-in, the 1.34 push on Rose, the cushion sliding right to left from her feet and stopping under the monsters (if the nozzle points left set B3WP_FLIP in engine/b3-whoopee.js), the Whoopee Trap! callout, the sit-down hold, the blast with the flat cushion and rings, the pills, the giggle slide home and the next turn at about 6.8 s. Re-record the move's golden record (python3 -I tools/movebench/golden.py record --only move:mega_whoopee_cushion_trap --out /tmp/g.json, then put that one animation into tools/movebench/golden.json). Add a Tom play card for the finished move (ask play, where phone). Ship as whoopee2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Added with c-whoopee1: the follow-up once the cutouts are approved and baked."
+    }
+   ],
+   "waiting_on": "tom"
   }
  ],
  "sessions": [

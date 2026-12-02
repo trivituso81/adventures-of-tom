@@ -34757,7 +34757,7 @@
    "id": "stage-cathy-puff",
    "tab": "Props",
    "group": "Battle stage",
-   "title": "Battle stage object: puff (cathy, giddyup tata launch)",
+   "title": "Battle stage object: Puff of smoke (cathy, giddyup tata launch)",
    "ar": "1:1",
    "refs": [],
    "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA giant, round puff of cartoon smoke: a big billowing cloud made of many rounded, overlapping lobes in cream white and light warm grey, with soft shading inside and a few small curls at the edges, as if someone just appeared or vanished in a magic poof. The cloud is solid and opaque with clean, crisp edges (no thin wisps, no see-through parts). Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the front. The whole puff is centered and fills about two thirds of the picture, with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The cloud has no pink or purple shades, because they would be cut away with the background.\n\nNo people, no hands, no sparkles, no logos or badges, no text.",
@@ -34994,6 +34994,66 @@
    "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture is for the drawing style only; do not draw the girl or anything else from it.\n\nMake one new picture of one small game icon: a heart-shaped crest made of patchwork quilt squares in warm rose, cream and honey gold, with visible running stitches around its edge and a thin golden thread trim, seen straight from the front.\n\nDrawn in hand-drawn colored pencil with fine dark-brown ink contours, visible pencil hatching and paper grain, and a warm storybook palette, the same as the picture. Flat pure magenta (hex FF00FF) background, edge to edge, the heart centered with a margin. Crisp, clean outlines all the way around so it can be cut out. No people, no animals, no glow, no shadow, no text.\n\nFamily friendly for ages 6 and up.",
    "stage": {
     "key": "rose/quiltbadge",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-rose-cushion3q",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: whoopee_cushion_3q_inflated (rose, mega whoopee cushion trap)",
+   "ar": "1:1",
+   "refs": [
+    "art-factory/refs/rose.png"
+   ],
+   "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture is for the drawing style only; do not draw the girl or anything else from it.\n\nMake one new picture of one object for a game: a giant, trampoline-sized whoopee cushion made of plump bubblegum-pink rubber, fully inflated and puffy, sitting flat on the ground. It is seen from ground level in a three-quarter view, the way a battle scene camera sees it: its wide rounded puffy top is foreshortened into a broad oval and its rounded front side shows below, so it is much wider than tall. Fine dark-brown ink ribbing lines curve around its puffed rim, and one simple round ink star emblem is drawn in the middle of its top. Its short rubber neck and round nozzle stick out from the right end, pointing to the right.\n\nDrawn in hand-drawn colored pencil with fine dark-brown ink contours, visible pencil hatching and paper grain, and a warm storybook palette, the same as the picture. Flat pure magenta (hex FF00FF) background, edge to edge, the cushion centered with a margin and filling most of the width. Crisp, clean outlines all the way around so it can be cut out. No people, no ground, no shadow, no glow, no other objects, no text.\n\nFamily friendly for ages 6 and up.\n",
+   "stage": {
+    "key": "rose/cushion3q",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-rose-cushionflat",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: whoopee_cushion_3q_deflated (rose, mega whoopee cushion trap)",
+   "ar": "1:1",
+   "refs": [
+    "art-factory/refs/rose.png"
+   ],
+   "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture is for the drawing style only; do not draw the girl or anything else from it.\n\nMake one new picture of one object for a game: a giant, trampoline-sized whoopee cushion made of bubblegum-pink rubber, completely deflated after it burst: flattened into a limp, wrinkled pink rubber pancake lying flat on the ground, with soft folds and creases. It is seen from ground level in a three-quarter view, the way a battle scene camera sees it, so it is a wide, very thin oval, much wider than tall. Fine dark-brown ink wrinkle lines, one simple round ink star emblem crumpled in the middle of its top, and its short rubber neck and round nozzle flopped limp on the ground at the right end.\n\nDrawn in hand-drawn colored pencil with fine dark-brown ink contours, visible pencil hatching and paper grain, and a warm storybook palette, the same as the picture. Flat pure magenta (hex FF00FF) background, edge to edge, the cushion centered with a margin and filling most of the width. Crisp, clean outlines all the way around so it can be cut out. No people, no ground, no shadow, no glow, no other objects, no text.\n\nFamily friendly for ages 6 and up.\n",
+   "stage": {
+    "key": "rose/cushionflat",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-rose-tubaburst",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: whoopee_racket_shockwave_burst (rose, mega whoopee cushion trap)",
+   "ar": "1:1",
+   "refs": [
+    "art-factory/refs/rose.png"
+   ],
+   "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture is for the drawing style only; do not draw the girl or anything else from it.\n\nMake one new picture of one effect for a game: a wide burst of sound spreading out across the ground. Three golden brass-colored concentric sound wave rings, drawn as wide flat ovals as if lying on the ground seen from low, one inside the other around an open middle, with a few crooked storybook musical notes flying outward and small round comic dust puffs and air puff clouds at the outer edge. It is much wider than tall.\n\nDrawn in hand-drawn colored pencil with fine dark-brown ink contours, visible pencil hatching and paper grain, and a warm storybook palette, the same as the picture. Flat pure magenta (hex FF00FF) background, edge to edge, the burst centered with a margin. Crisp, clean outlines all the way around so it can be cut out. No people, no animals, no glow, no blur, no shadow, no text.\n\nFamily friendly for ages 6 and up.\n",
+   "stage": {
+    "key": "rose/tubaburst",
     "kind": "prop",
     "bg": "magenta",
     "px": 384

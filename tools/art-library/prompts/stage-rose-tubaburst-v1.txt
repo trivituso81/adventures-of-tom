@@ -1,0 +1,9 @@
+IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.
+
+ATTACH: the picture is for the drawing style only; do not draw the girl or anything else from it.
+
+Make one new picture of one effect for a game: a wide burst of sound spreading out across the ground. Three golden brass-colored concentric sound wave rings, drawn as wide flat ovals as if lying on the ground seen from low, one inside the other around an open middle, with a few crooked storybook musical notes flying outward and small round comic dust puffs and air puff clouds at the outer edge. It is much wider than tall.
+
+Drawn in hand-drawn colored pencil with fine dark-brown ink contours, visible pencil hatching and paper grain, and a warm storybook palette, the same as the picture. Flat pure magenta (hex FF00FF) background, edge to edge, the burst centered with a margin. Crisp, clean outlines all the way around so it can be cut out. No people, no animals, no glow, no blur, no shadow, no text.
+
+Family friendly for ages 6 and up.
