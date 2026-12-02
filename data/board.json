@@ -63,7 +63,7 @@
    "title": "Write chapter 4 script from scratch",
    "theme": "Story and Dialogue",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "next": "Shipped as ch4write: chapter 4 is written from scratch in claude/story-ch04-draft1.md (57 spoken lines, 11 scenes, voice scripts, facts, carry list for chapter 5). Not built and not for review yet: cuts come in the second pass after the last chapter. Chapter 5 is already being written in parallel (card c-ch5write).",
    "blocks": [],
    "created": "2026-12-01",
@@ -84,6 +84,10 @@
     {
      "d": "2026-12-02",
      "t": "ch4write: pitches, three or more candidates per line, a fresh reviewer picked 55 slots and cut 2, then failed 4 of 12 rewrites (cut or rewritten until they passed). 57 lines. Kept: the backlot, the hat block, the megaphone, four events two per coast, no theory. The prompt asked this session to create c-ch5write, but Tom had already started chapter 5 in a parallel conversation on that card, so no second card was made. That session began before this chapter's carry list existed; the second pass reconciles chapters 4 and 5."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as ch4write: chapter 4 script written from scratch (not built into the game)"
     }
    ],
    "prompt": {
@@ -95,7 +99,8 @@
     "effort": "high (a whole chapter written from scratch)",
     "text": "Write chapter 4 of The Adventures of Tom as a script, from scratch, in the same format as the locked chapter 2 script. Do not build it into the game. Decision (Tom, 2026-12-01): write the rest of the chapters now so the game and story structure are complete; dialogue cuts and tightening are a second pass over all chapters after chapter 20 is written. Chapters 4 to 20 are written in order, one per session. Do not touch locked chapters 1 to 3. Board: card c-ch4write (tag ch4write); your first push is the commit board: start c-ch4write; in the same session create the next card c-ch5write with this same prompt shape. Read first: CLAUDE.md; claude/story-next.md; claude/story-method-v2.md; claude/story-line-rules.md (rules 1 to 16 and The red pen pass); claude/tom-line-edits.md; claude/story-benchmark.md; claude/story-engine-capabilities.md; claude/story-thread.md (canon wins; sections 1 to 6); claude/story-ch02-pitches.md; claude/story-ch02-draft4.md and claude/story-ch03-draft1.md (format, tone, carry list); claude/voice-studio.md. Read claude/story-ch04.md only for events, places, the boss and what is built; never reuse or reword its dialogue. Voice Studio: read the live database with the artifact tools, slug 5b10727d-815c-473e-9bd4-38498079edde, collections voices and pairs plus config/global; TNB is written at Energy 3. Steps: 1) claude/story-ch04-pitches.md as a table (about 10 scenes, the funny thing in each, a not-doing list), every call made by you. 2) Keep the Los Angeles film backlot, the hat in the orange block, the megaphone boss, and what the family knows at the end (four events, two per coast, no theory). 3) Method v2 loop: at least 3 candidates per exchange from named moves, then a separate fresh reviewer agent scores them against line rules 1 to 16, Never rules, the benchmark and Tom's edits; rewrite rejected slots. 4) Apply the rules while writing, no separate red pen pass, 60 to 75 spoken lines. 5) claude/story-ch04-draft1.md in the format of story-ch02-draft4.md, action lines only from story-engine-capabilities.md, anything else tagged NEW ART with its cost. 6) Carry list for chapter 5 at the end. 7) docs/CHANGES.md heading, python3 tools/art-library/bump_tags.py ch4write --base origin/main, python3 tools/board_check.py --push ch4write; no edits to engine/, data/ (except the board) or any game file. No em dashes. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: c-ch5write"
+   "after": "nothing for Tom: c-ch5write",
+   "done": "2026-12-02"
   },
   {
    "id": "c-ch5write",
@@ -8810,245 +8815,6 @@
    "build": "idlewords1"
   },
   {
-   "id": "t-vfxpaint-gen",
-   "lane": "tom",
-   "col": "done",
-   "theme": "Battle Animations",
-   "ask": "pictures",
-   "title": "Generate four painted effect pictures",
-   "next": "Open ADMIN > ART LIBRARY > Props > Battle effects, press Generate on each of the four entries (prop-vfx-clobber-impact, prop-vfx-drench-splash, prop-vfx-porsche-car, prop-vfx-porsche-light), then Approve or Reject each. Or tap Generate all 4 pictures on this card. Approving all four moves Claude card c-vfxpaint2 (bake and wire the three painted effects) to Up next, where you copy its prompt. If one looks like a flat sticker, Reject it and say what is wrong.",
-   "blocks": [
-    "c-vfxpaint2"
-   ],
-   "done_when": {
-    "art_approved": [
-     "prop-vfx-clobber-impact",
-     "prop-vfx-drench-splash",
-     "prop-vfx-porsche-car",
-     "prop-vfx-porsche-light"
-    ]
-   },
-   "links": [
-    {
-     "to": "art",
-     "ids": [
-      "prop-vfx-clobber-impact",
-      "prop-vfx-drench-splash",
-      "prop-vfx-porsche-car",
-      "prop-vfx-porsche-light"
-     ],
-     "label": "Open the four effect pictures"
-    }
-   ],
-   "created": "2026-11-28",
-   "changed": "2026-11-29",
-   "history": [
-    {
-     "d": "2026-11-28",
-     "t": "Made by vfxpaint1. Four pictures for three proof effects: the clobber impact and the drench splash are 8-frame sheets of glow on black, the Porsche is a car on magenta plus a beam, glare and dust sheet on black."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Tom asked Claude (2026-11-29 09:31): \"generate a first version of each new thing needed and when you're done I'll approve each one\". Saved the same request as the Generate all 4 pictures tap (about $0.20, review mode, nothing auto-approved).",
-     "at": "2026-11-29T17:33:02Z"
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Pictures job: made 4 pictures, QA: 14 of 15, 16 of 16, 16 of 16, 16 of 16. Spent about $0.24."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Done by the board: you approved prop-vfx-clobber-impact, prop-vfx-drench-splash, prop-vfx-porsche-car, prop-vfx-porsche-light in the Art Library."
-    }
-   ],
-   "gen": {
-    "want": false,
-    "at": "2026-11-29T17:33:02Z",
-    "ids": [
-     "prop-vfx-clobber-impact",
-     "prop-vfx-drench-splash",
-     "prop-vfx-porsche-car",
-     "prop-vfx-porsche-light"
-    ],
-    "est": 0.2,
-    "mode": "review",
-    "run": {
-     "state": "done",
-     "at": "2026-11-29T17:34:45Z",
-     "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46290227405",
-     "made": [
-      "prop-vfx-porsche-car",
-      "prop-vfx-drench-splash",
-      "prop-vfx-clobber-impact",
-      "prop-vfx-porsche-light"
-     ],
-     "already": [],
-     "skipped": [],
-     "failed": [],
-     "spent": 0.24,
-     "svc": {
-      "prop-vfx-porsche-car": "xai",
-      "prop-vfx-drench-splash": "xai",
-      "prop-vfx-clobber-impact": "xai",
-      "prop-vfx-porsche-light": "xai"
-     },
-     "qa": {
-      "prop-vfx-porsche-car": {
-       "file": "results/prop-vfx-porsche-car/20261129T173345.png",
-       "yes": 14,
-       "of": 15,
-       "failed": [
-        {
-         "id": "f_paint",
-         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
-         "why": "Photorealistic render, not hand-painted"
-        }
-       ]
-      },
-      "prop-vfx-drench-splash": {
-       "file": "results/prop-vfx-drench-splash/20261129T173356.png",
-       "yes": 16,
-       "of": 16,
-       "failed": []
-      },
-      "prop-vfx-clobber-impact": {
-       "file": "results/prop-vfx-clobber-impact/20261129T173400.png",
-       "yes": 16,
-       "of": 16,
-       "failed": []
-      },
-      "prop-vfx-porsche-light": {
-       "file": "results/prop-vfx-porsche-light/20261129T173430.png",
-       "yes": 16,
-       "of": 16,
-       "failed": []
-      }
-     }
-    }
-   },
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
-    "opening": "unknown"
-   },
-   "fyi": true,
-   "done": "2026-11-29"
-  },
-  {
-   "id": "c-vfxpaint2",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "tag": "vfxpaint2",
-   "title": "Painted effects: bake and wire the approved pictures",
-   "next": "Done by vfxpaint2: the ten approved effect pictures are baked and drawn in the game (drench, razzle bolt, racket rings, detonation, composure, heal, Porsche, plus the ghost pepper flame, the moon and the gym fireworks). Clobber impact was not approved, so it is still drawn in code.",
-   "blocks": [],
-   "after": "t-vfxpaint-play",
-   "created": "2026-11-28",
-   "changed": "2026-11-29",
-   "history": [
-    {
-     "d": "2026-11-28",
-     "t": "Made by vfxpaint1."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Tom (11:48): \"I approved some can you implement them so I can check them out\". Built the baker, engine/vfx-paint.js and wired the approved ones (vfxpaint2)."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Shipped as vfxpaint2: the ten approved painted effects are drawn in the game"
-    }
-   ],
-   "prompt": {
-    "what": "Bakes Tom's four approved effect pictures and draws the clobber impact, drench splash and Porsche set piece from them in real fights.",
-    "before": [
-     "In ADMIN > ART LIBRARY > Props > Battle effects, Generate and Approve the four pictures (card t-vfxpaint-gen). Approving the fourth moves this card to Up next; nothing else to do first."
-    ],
-    "model": "Claude Sonnet 5.5 (row C: a new bake tool and engine module with the design written in the plan, tests catch mistakes)",
-    "effort": "high (a new bake tool and a new engine module built in one session, no code written to follow)",
-    "text": "Read CLAUDE.md and claude/handoff-rules.md, then data/board.json and claude/vfxpaint-plan.md (all of it). Your first push is the commit \"board: start c-vfxpaint2\". Tom has approved the four Art Library pictures prop-vfx-clobber-impact, prop-vfx-drench-splash, prop-vfx-porsche-car and prop-vfx-porsche-light (look at each approved file in art/raw/props first; if one is not approved, stop and say which). Build step 2 of the plan. Write tools/sprite-bake/bake_vfx_paint.py: find each frame from the ink, turn black into transparency by the brightest channel for the black sheets, key the car on magenta, make the shadow pictures for the effects flagged for a ground shadow, write the atlas webp files into art/vfx/. Write engine/vfx-paint.js (VFXPAINT.draw: frame chosen by u with a cross-fade, add and normal blend, tint for drench, shadow drawn first, a multi-hit clobber replays the frames at each hit offset) and data/vfx-paint.js. Wire vfx_core_clobber_impact, vfx_core_drench_splash and setpiece_black_porsche_suv in engine/vfx-library.js and delete their three code drawers (purge rule, no fallback); keep P1_VFX_MS, the layers, the targets and the params as they are. The moves to try are move-tarmac-porsche-transfer, move-burpee-blitz and move-cool-mist-humidifier (check in data/moves that each names its effect). Add tools/vfx_paint_test.py and run the tests listed in section 6 of the plan. Look at all three effects in real fights in portrait and landscape before pushing. Do not convert any other effect. End with one Tom card, ask play, that sends him to a real fight with those three moves and asks keep or change. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
-    "opening": "unknown"
-   },
-   "done": "2026-11-29"
-  },
-  {
-   "id": "c-runstride",
-   "tag": "runstride1",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "night": false,
-   "title": "He still glides in: the run video starts with him standing",
-   "next": "Shipped as build runstride1: Tom's run video is trimmed to pictures 20 to 59 and Rose's to 18 to 37, the running stretch, so the approach shows running.",
-   "blocks": [],
-   "after": "nothing for Tom: end",
-   "created": "2026-11-29",
-   "changed": "2026-11-29",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFW8iLnqGsHZNczxLM",
-    "opening": "\"in the battle guide animation preview tom just glides without walking still\""
-   },
-   "prompt": {
-    "what": "Trims Tom's and Rose's run videos to the part where they are actually running.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Fable 5.2 (the session Tom was already in)",
-    "effort": "medium",
-    "text": "Read CLAUDE.md and card c-runstride in data/board.json. Your first push is the commit board: start c-runstride. The run videos of Tom and Rose stand still for their first 1.3 seconds, and a move's approach (0.55 s) plays the video from its start, so he slides standing. Set the trim of body:tom:run and body:rose:run in data/moves/ to the running stretch, rebuild the bundle with python3 tools/movebench/bundle.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "history": [
-    {
-     "d": "2026-11-29",
-     "t": "New card, being built in the conversation Tom is in (do not start another session for it). Tom (09:33): \"in the battle guide animation preview tom just glides without walking still\". runwarm1 (11-28) fixed the wrong cause."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Built runstride1. The run videos stand still for their first 1.3 s and the 0.55 s approach played that part. Nine captured approach pictures show him mid stride. bundle check, video_only_test, clip_test, smoke."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Shipped as runstride1: Tom and Rose run in to a move (the run video started with them standing)"
-    }
-   ],
-   "done": "2026-11-29"
-  },
-  {
-   "id": "t-ownvideo-loungepass",
-   "title": "Upload your Lounge Pass Flex video in the Battle Guide",
-   "theme": "Battle Animations",
-   "lane": "tom",
-   "col": "done",
-   "ask": "animations",
-   "fyi": true,
-   "next": "Make the video in your video tool as the earlier chat said (start frame tom-start-frame-1080x1080.png, lounge-pass-flex-prompt.txt, Wan 3.0 image to video, 1:1, 1080p, 5 seconds, no audio, seed 81) and download the MP4. Then open ADMIN > BATTLE GUIDE > Animations > Tom > Lounge Pass Flex. In Body video tap Upload my own video, choose the MP4, tap Use it. About 3 minutes later the line says Your video is checked and cut: watch the take, tap Use this one if you like it, then trim and time it on the same page and tap Finished. If it fails, the line says what to fix; tap Something is wrong here if the words do not help.",
-   "blocks": [],
-   "created": "2026-11-29",
-   "changed": "2026-11-29",
-   "history": [
-    {
-     "d": "2026-11-29",
-     "t": "Tom (09:37): \"I want to try generating an animation by myself and then give it back to you as a test.\" Added by this conversation."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Rewritten by c-guidevup: the video now goes straight into the Battle Guide with Upload my own video (no new chat needed); the checks run there for free. Card c-ownvideo-cut is retired."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Tom (12:11) sent two videos: Grok (960x960, 8 s) and Gemini (1280x720, 10 s). No ChatGPT file arrived."
-    }
-   ],
-   "done": "2026-11-29"
-  },
-  {
    "id": "c-ownvideo-cut",
    "tag": "ownvideo1",
    "lane": "claude",
@@ -9091,48 +8857,6 @@
     {
      "d": "2026-11-29",
      "t": "Tom (12:47): made the move in the fal Agent (screenshot: model H3 Max chosen by Auto, 8 s) and says it is \"far better\" than every Battle Guide take. The MP4 he attached is byte for byte the 12:11 file, so the fal video itself has not been seen. Compared the outside video with Guide takes 7 and 8: same prompt and start picture; what differs is the model, the length (8 s against 5 s) and that the Guide also sends the start picture as the last frame."
-    }
-   ],
-   "done": "2026-11-29"
-  },
-  {
-   "id": "c-guidevup",
-   "tag": "guidevup1",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "night": false,
-   "title": "Battle Guide: upload my own animation video",
-   "next": "Shipped as build guidevup1: Upload my own video on every animation's Body video section. Tom tries it with his own Lounge Pass Flex video (card Upload your Lounge Pass Flex video).",
-   "blocks": [],
-   "after": "t-ownvideo-loungepass",
-   "created": "2026-11-29",
-   "changed": "2026-11-29",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukCu3XGBfwTPLdLfvDk",
-    "opening": "\"Design all necessary functionality for me to upload my own animation in the battle guide\""
-   },
-   "prompt": {
-    "what": "Adds Upload my own video to each animation in the Battle Guide, checked and cut like any take, then configurable in the Move Workbench.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Opus 5.5 (the session Tom was already in)",
-    "effort": "medium",
-    "text": "Read CLAUDE.md and card c-guidevup in data/board.json. Your first push is the commit board: start c-guidevup. Finish the Upload my own video flow in battle-guide.html, tools/guidegen/worker.py and tools/guidegen/use_take.py as the card's history says. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "history": [
-    {
-     "d": "2026-11-29",
-     "t": "New card, being built in the conversation Tom is in (do not start another session for it). Tom (09:38): \"Design all necessary functionality for me to upload my own animation in the battle guide just like how I can upload my own images in the art library. After uploading I need a way to still put it through the animation configurator you built\""
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Built guidevup1: page (Upload my own video, refusals, confirm with Flip it, Use it), worker route own (made playable, magenta and edge checks, same take checks, free), use_take keeps own-<clip>-t<n>.mp4 with no Wan job or prompt change. Tests guidevup_test V1 to V7, worker_test T12, take_test T7. Not tried on GitHub with a real file yet."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Shipped as guidevup1: Upload my own video in the Battle Guide, checked free and then set up in the Move Workbench like any take"
     }
    ],
    "done": "2026-11-29"
@@ -9735,48 +9459,6 @@
    "done": "2026-11-30"
   },
   {
-   "id": "c-guidequeue",
-   "tag": "guidequeue1",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Tools",
-   "night": false,
-   "title": "Battle Guide: queue as many requests as I want",
-   "next": "Shipped as guidequeue1: Make another works while takes are in line, Update the prompt never waits, Update and make the video runs the whole chain on GitHub, and guide-reconcile drains its whole list. Nothing for Tom.",
-   "blocks": [],
-   "after": "nothing for Tom: end",
-   "created": "2026-11-29",
-   "changed": "2026-11-29",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukDPwM1wbeNR3pSH1sw",
-    "opening": "\"Make sure that any action in the battle guide battle animations that I submit to you generator GitHub etc has a queuing system\""
-   },
-   "prompt": {
-    "what": "Makes every Battle Guide request queue up behind the others instead of blocking.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Opus 5.5 (the session Tom was already in)",
-    "effort": "medium",
-    "text": "Read CLAUDE.md and card c-guidequeue in data/board.json. Your first push is the commit board: start c-guidequeue. Finish the queueing work the card's history describes. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "history": [
-    {
-     "d": "2026-11-29",
-     "t": "New card, being built in the conversation Tom is in. Tom (10:14): \"Make sure that any action in the battle guide battle animations that I submit to you generator GitHub etc has a queuing system so I can queue as many things as I want and then let them all process.\""
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Shipped as guidequeue1. Tested with tools/guidequeue_test.py (stand-in GitHub, portrait and landscape) and the reconcile drain test; nothing spent."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Shipped as guidequeue1: Battle Guide: queue as many videos and prompt notes as you like, they all run"
-    }
-   ],
-   "done": "2026-11-29"
-  },
-  {
    "id": "c-bgtest-fix",
    "tag": "bgtestfix1",
    "lane": "claude",
@@ -9846,90 +9528,6 @@
     "prev": "https://claude.ai/code/session_01RXeukFqRp9bHtdVowwfR8K"
    },
    "done": "2026-11-30"
-  },
-  {
-   "id": "c-svcask",
-   "tag": "board-svcask",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Project Ops",
-   "night": false,
-   "title": "The board stopped moving cards (a service card had no ask)",
-   "next": "Fixed in the conversation Tom is in: board-sync's own check refused the card it makes when a service needs a person.",
-   "blocks": [],
-   "after": "nothing for Tom: end",
-   "created": "2026-11-29",
-   "changed": "2026-11-29",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukCu3XGBfwTPLdLfvDk",
-    "opening": "\"Is this fully built? If not give me the next prompt\""
-   },
-   "prompt": {
-    "what": "Fixes board-sync so a service card that needs a person passes the board check.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Opus 5.5 (the session Tom was already in)",
-    "effort": "medium",
-    "text": "Read CLAUDE.md and card c-svcask in data/board.json. Your first push is the commit board: start c-svcask. In tools/board_sync.py service_event, the t-svc card it makes gets an ask and fyi. Test: python3 tools/board_sync_test.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "history": [
-    {
-     "d": "2026-11-29",
-     "t": "Found while checking c-guidevup: board-sync failed at 18:50 UTC with \"t-svc-voice-gen: an open Tom card needs an ask\", so no card moved after that. The card now gets ask voice (setup for other services) and fyi."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Shipped as board-svcask: the board moves cards again (a service card that needs a person had no ask)"
-    }
-   ],
-   "done": "2026-11-29"
-  },
-  {
-   "id": "b-board-vfxgen",
-   "tag": "board-vfxgen",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-29",
-   "theme": "Areas",
-   "title": "first versions of the four painted effect pictures are made and wait for Tom",
-   "next": "Done: first versions of the four painted effect pictures are made and wait for Tom",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-29",
-     "t": "Shipped as board-vfxgen. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-29",
-   "changed": "2026-11-29"
-  },
-  {
-   "id": "b-board-vfxgen2",
-   "tag": "board-vfxgen2",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-29",
-   "theme": "Tools",
-   "title": "Art Library entries for the other 34 painted effects, 36 pictures asked for",
-   "next": "Done: Art Library entries for the other 34 painted effects, 36 pictures asked for",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukDJbsE5LYVuXZrUwDc",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-29",
-     "t": "Shipped as board-vfxgen2. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-29",
-   "changed": "2026-11-29"
   },
   {
    "id": "t-stuck-hitmark",
@@ -10029,75 +9627,6 @@
     "opening": "\"i approved the remaining battle effects in the art library, so implement them\""
    },
    "done": "2026-11-30"
-  },
-  {
-   "id": "b-movespec-46330878880",
-   "tag": "movespec-46330878880",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-29",
-   "theme": "Battle Animations",
-   "title": "1 animation finished in the Move Workbench is now in the game",
-   "next": "Done: 1 animation finished in the Move Workbench is now in the game",
-   "chat": {
-    "url": "",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-29",
-     "t": "Shipped as movespec-46330878880. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-29",
-   "changed": "2026-11-29"
-  },
-  {
-   "id": "b-guideuse-46331876712",
-   "tag": "guideuse-46331876712",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-29",
-   "theme": "Battle System",
-   "title": "Lamb-Tuck Ankle Tackle (rose), The Floor Is Lava! (rose), \"Giddyup, Tata!\" Launch (rose), Double-Lamby Return-Cart Blitz (rose) now plays a ",
-   "next": "Done: Lamb-Tuck Ankle Tackle (rose), The Floor Is Lava! (rose), \"Giddyup, Tata!\" Launch (rose), Double-Lamby Return-Cart Blitz (rose) now plays a video chosen in the Battle Guide",
-   "chat": {
-    "url": "",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-29",
-     "t": "Shipped as guideuse-46331876712. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-29",
-   "changed": "2026-11-29"
-  },
-  {
-   "id": "b-guideuse-46336196280",
-   "tag": "guideuse-46336196280",
-   "lane": "claude",
-   "col": "done",
-   "done": "2026-11-29",
-   "theme": "Battle System",
-   "title": "Soup-Dumpling Squeeze (grace) now plays a video chosen in the Battle Guide",
-   "next": "Done: Soup-Dumpling Squeeze (grace) now plays a video chosen in the Battle Guide",
-   "chat": {
-    "url": "",
-    "opening": "unknown"
-   },
-   "history": [
-    {
-     "d": "2026-11-29",
-     "t": "Shipped as guideuse-46336196280. Added by board-sync because the build had no card."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-11-29",
-   "changed": "2026-11-29"
   },
   {
    "id": "c-animux-plan",
@@ -10239,110 +9768,6 @@
    "done": "2026-11-30"
   },
   {
-   "id": "c-animux2",
-   "tag": "animux2",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle Animations",
-   "night": false,
-   "title": "Build Edit clip in the Battle Guide",
-   "next": "Built and pushed as animux2: Edit clip in the Battle Guide (rail tab after Video, and Edit this clip on a take). Trim, split, speed, hold, delete, set the hit, before / after, length and target, save as a new free take. The worker cuts it from the recipe. Tom's look is on t-animuxedit. No next Claude card is written yet.",
-   "blocks": [],
-   "after": "nothing for Tom: c-cutdraft",
-   "created": "2026-11-29",
-   "changed": "2026-11-29",
-   "prompt": {
-    "what": "Adds Edit clip: trim, split, speed a part, hold a pose, save as a new free take.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Sonnet 5.5 (row C: a build with no written steps per control)",
-    "effort": "high (a large piece worked out in one session)",
-    "text": "Read CLAUDE.md, card c-animux2 and Tom's answer on t-animux-decide in data/board.json, then claude/animux-plan.md section 3 and the drawing claude/animux-mock/animux-2-edit-clip.png. If Tom answered Build the screen only, retire this card and stop. Your first push is the commit board: start c-animux2. Verify the storage proposal against tools/clip-bake/bake_clip.py, tools/guidegen/use_take.py, worker.py and store.py before writing code, then build it with the tests the plan lists, and add a Tom look and feel card with where phone. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "history": [
-    {
-     "d": "2026-11-29",
-     "t": "Added by c-animux-plan from claude/animux-plan.md."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Unblocked by the board: nothing was left for it to wait on."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Now waits on t-animuxplay: Edit clip is built inside the new screen, after Tom has looked at it."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Session started. Tom (22:22): \"You can just continue the work here\", so Edit clip is built before his look at t-animuxplay and without a recorded answer on t-animux-decide."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Built Edit clip (section 3 of claude/animux-plan.md): recipe, editor on the rail, free take cut by the worker, tests E1-E6 and P1-P6. Tom's look is t-animuxedit."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Shipped as animux2: Edit clip in the Battle Guide: trim, split, speed, hold, delete and set the hit on a take, saved as a new free take"
-    },
-    {
-     "d": "2026-12-01",
-     "t": "Its look card t-animuxedit was removed by cutdraft1: Edit clip no longer exists (the Cut tab edits the draft)."
-    }
-   ],
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukCackYXVCDr4THohXC",
-    "opening": "\"You can just continue the work here\""
-   },
-   "done": "2026-11-29"
-  },
-  {
-   "id": "c-kidsize",
-   "tag": "kidsize1",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Characters",
-   "night": false,
-   "title": "Grace and Rose at their real heights in battle",
-   "blocks": [],
-   "created": "2026-11-29",
-   "changed": "2026-11-29",
-   "next": "Shipped as build kidsize1: Grace 102 px and Rose 82 px next to Tom 144 px in battle (real heights). Waits on Tom card t-kidsizeplay.",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukH6P1oeJBqppvWwyJ6",
-    "opening": "\"In battle, why does Grace look so much larger than Rose?\""
-   },
-   "history": [
-    {
-     "d": "2026-11-29",
-     "t": "Tom: \"In battle, why does Grace look so much larger than Rose?\" Measured: Grace 129 px (90% of Tom, real 70%), Rose 97 px (67%, real 56%); battle sizes set by hand before the real heights rule. Tom: \"Fix it\"."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Built kidsize1: BATTLE_SIZE grace 1.108, rose .961 from the idle videos against Tom's; new tools/battle_height_test.py in smoke."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Shipped as kidsize1: Grace and Rose stand at their real heights in battle"
-    }
-   ],
-   "prompt": {
-    "what": "Sets Grace and Rose's battle draw size from their real heights against Tom.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: written steps, a test catches mistakes)",
-    "effort": "medium (steps are known)",
-    "text": "Read CLAUDE.md and card c-kidsize in data/board.json. Set BATTLE_SIZE.grace and BATTLE_SIZE.rose in data/battle-size.js so each idle video's standing figure is drawn at real height (data/heights.json) against Tom's idle video, check with tools/battle_height_test.py, smoke, push as kidsize1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "after": "t-kidsizeplay",
-   "done": "2026-11-29"
-  },
-  {
    "id": "t-kidsizeplay",
    "title": "Look at everyone's new size in battle",
    "theme": "Characters",
@@ -10374,52 +9799,6 @@
     }
    ],
    "done": "2026-12-01"
-  },
-  {
-   "id": "c-kidsize2",
-   "tag": "kidsize2",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Characters",
-   "night": false,
-   "title": "Everyone else at their real heights in battle",
-   "blocks": [],
-   "created": "2026-11-29",
-   "changed": "2026-11-29",
-   "next": "Shipped as build kidsize2: every family member at real height in battle (2 px per inch next to Tom). Look on Tom card t-kidsizeplay.",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukH6P1oeJBqppvWwyJ6",
-    "opening": "\"Fix the rest of the characters so their heights are correct in battle\""
-   },
-   "history": [
-    {
-     "d": "2026-11-29",
-     "t": "Tom: \"Fix the rest of the characters so their heights are correct in battle\". Measured: adults within 1.5%, Olivia 3% short, Nara 16% too big."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Built kidsize2: BATTLE_SIZE for amy, deedee, boppy, tnb, justin, olivia, nara; battle_height_test covers all."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Shipped as kidsize2: everyone else stands at their real height in battle too"
-    }
-   ],
-   "prompt": {
-    "what": "Sets every other family member's battle draw size from real heights against Tom.",
-    "before": [
-     "Nothing to do first."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: written steps, a test catches mistakes)",
-    "effort": "medium (steps are known)",
-    "text": "Read CLAUDE.md and card c-kidsize2 in data/board.json. Set BATTLE_SIZE in data/battle-size.js for amy, deedee, boppy, tnb, justin, olivia and nara so each is drawn at real height (data/heights.json) against Tom's idle video; check with python3 tools/battle_height_test.py --browser, smoke, push as kidsize2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "after": "t-kidsizeplay",
-   "done": "2026-11-29"
   },
   {
    "id": "t-animuxplay",
@@ -10546,30 +9925,6 @@
     }
    ],
    "done": "2026-11-30"
-  },
-  {
-   "id": "c-shipfast-plan",
-   "tag": "board-shipfast",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Project Ops",
-   "title": "Why parallel conversations delay the phone: measured, two fixes carded",
-   "next": "Done. Plan in claude/next-addendum-shipfast.md; the builds are c-shipfast1 and c-shipfast2.",
-   "blocks": [],
-   "after": "nothing for Tom: c-shipfast1",
-   "created": "2026-11-29",
-   "changed": "2026-11-29",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukDBqKnV8Vtu9FdGAZU",
-    "opening": "\"When I have multiple conversations in this project running in parallel\""
-   },
-   "history": [
-    {
-     "d": "2026-11-29",
-     "t": "New card. Tom (23:07): \"When I have multiple conversations in this project running in parallel sometimes they conflict or cause 5-10 minutes delay in deployment. Can you tell me if there is a way to avoid such delays\". Measured: a publish is 3.3 to 4.3 min for a 2.03 GB site, one at a time, so two close pushes take up to 8. Plan: claude/next-addendum-shipfast.md."
-    }
-   ],
-   "done": "2026-11-29"
   },
   {
    "id": "c-b3story-fine",
@@ -16174,14 +15529,14 @@
    "id": "c-sharesies-purge",
    "tag": "sharesiespurge",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Purge the old Giddyup video Chocolate Sharesies left behind",
    "next": "Removes the old Giddyup video (rose_giddyup), its Art Library entry and Wan job files, and fixes the two tests that use it as a sample, now that Chocolate Sharesies plays from its own parts. Needs nothing from you.",
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-12-01",
-   "changed": "2026-12-01",
+   "changed": "2026-12-02",
    "history": [
     {
      "d": "2026-12-01",
@@ -16198,6 +15553,10 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as sharesiespurge: the old Giddyup video is removed now that Chocolate Sharesies plays from its own parts"
     }
    ],
    "prompt": {
@@ -16213,7 +15572,8 @@
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukG6pnTtEWkr2PYBRCZ",
     "opening": "started by START"
-   }
+   },
+   "done": "2026-12-02"
   },
   {
    "id": "b-board-b3port4merge",
@@ -17497,9 +16857,9 @@
    "next": "Shipped: prankster2a (Sneaky Nose Boop, Supersonic Raspberry), prankster2b (Bait & Switch next turn), prankster2c (Capstone). Still waiting on Tom's files: the bait lob clip, pictures P1, B1 (Backup Lamby sitting) and R1 (sound rings; a stand-in is in the game). When they arrive: bake the lob clip with --erase white:<frame>, replace art/raw/stage/rose-backuplamby.png and rose-ripple.png, build the first turn of Bait & Switch. The Bait & Switch kit description still says the worn Lamby hides; edit only when Tom says.",
    "blocks": [],
    "created": "2026-12-01",
-   "changed": "2026-12-01",
+   "changed": "2026-12-02",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFpaU2eCL38gx77zUA",
+    "url": "https://claude.ai/code/cse_01RXeukEWMLPhjeSDp67jMiC",
     "opening": "\"Read CLAUDE.md, claude/handoff-rules.md, claude/parts-flow-plan.md ... The attached prankster-make-sheet.md is the plan for Rose's third Vibe, Prankster\""
    },
    "prompt": {
@@ -17542,9 +16902,21 @@
     {
      "d": "2026-12-01",
      "t": "Part shipped as prankster2c: Mega Whoopee-Cushion Trap is a 10 second full-screen Capstone from Tom's slide, brace and pose videos"
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Rescue started (Its note starts with Shipped but the card is open). One automatic session decides: finish it, back to Tom, start next, or retire."
     }
    ],
-   "after": "t-prank-watch"
+   "after": "t-prank-watch",
+   "rescue": {
+    "at": "2026-12-02T08:02:56+00:00",
+    "n": 1,
+    "why": "Its note starts with Shipped but the card is open",
+    "url": "https://claude.ai/code/cse_01RXeukEWMLPhjeSDp67jMiC",
+    "prev": "https://claude.ai/code/session_01RXeukFpaU2eCL38gx77zUA"
+   },
+   "started_at": "2026-12-02T08:02:56+00:00"
   },
   {
    "id": "t-prank-make",
@@ -18302,8 +17674,10 @@
    "url": "https://claude.ai/code/session_01RXeukG6pnTtEWkr2PYBRCZ",
    "title": "Purge the old Giddyup video Chocolate Sharesies left behind",
    "first": "2026-12-02T07:42:15Z",
-   "last": "2026-12-02T07:42:15Z",
-   "tags": [],
+   "last": "2026-12-02T08:01:36Z",
+   "tags": [
+    "sharesiespurge"
+   ],
    "cards": [
     "c-sharesies-purge"
    ]
@@ -18382,6 +17756,18 @@
     "c-b3port4b",
     "c-b3port4c",
     "b-board-b3port4merge"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukDqM3uddGRy72sVuX3",
+   "title": "Write chapter 4 script from scratch",
+   "first": "2026-12-01T23:31:46-08:00",
+   "last": "2026-12-02T00:02:43-08:00",
+   "tags": [
+    "ch4write"
+   ],
+   "cards": [
+    "c-ch4write"
    ]
   },
   {
@@ -18500,16 +17886,6 @@
    "cards": [
     "c-b3port4",
     "b-board-b3port4split"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDqM3uddGRy72sVuX3",
-   "title": "Write chapter 4 script from scratch",
-   "first": "2026-12-01T23:31:46-08:00",
-   "last": "2026-12-01T23:31:46-08:00",
-   "tags": [],
-   "cards": [
-    "c-ch4write"
    ]
   },
   {
@@ -26867,8 +26243,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "f8e1422a86cfc13af69a4b07e742f9269b618cd5",
- "synced_at": "2026-12-02T07:56:53+00:00",
+ "synced": "545ac5addf1a7452760683843273219044f788ea",
+ "synced_at": "2026-12-02T08:02:56+00:00",
  "routines": [
   {
    "id": "sonnet-medium",

@@ -12974,6 +12974,244 @@
      "t": "Tom made take 7 (16:08) and said (16:50): \"I will use this, but I still feel that it is inferior to the previous version with the old hero, and I just don't know why\". He keeps the card in his hand in take 7."
     }
    ]
+  },
+  {
+   "id": "b-board-vfxgen",
+   "title": "first versions of the four painted effect pictures are made and wait for Tom",
+   "theme": "Areas",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-vfxgen",
+   "done": "2026-11-29",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as board-vfxgen. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-vfxgen2",
+   "title": "Art Library entries for the other 34 painted effects, 36 pictures asked for",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-vfxgen2",
+   "done": "2026-11-29",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as board-vfxgen2. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-guideuse-46331876712",
+   "title": "Lamb-Tuck Ankle Tackle (rose), The Floor Is Lava! (rose), \"Giddyup, Tata!\" Launch (rose), Double-Lamby Return-Cart Blitz (rose) now plays a ",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideuse-46331876712",
+   "done": "2026-11-29",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as guideuse-46331876712. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-guideuse-46336196280",
+   "title": "Soup-Dumpling Squeeze (grace) now plays a video chosen in the Battle Guide",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideuse-46336196280",
+   "done": "2026-11-29",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as guideuse-46336196280. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-movespec-46330878880",
+   "title": "1 animation finished in the Move Workbench is now in the game",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "movespec-46330878880",
+   "done": "2026-11-29",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as movespec-46330878880. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "c-animux2",
+   "title": "Build Edit clip in the Battle Guide",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "animux2",
+   "done": "2026-11-29",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Its look card t-animuxedit was removed by cutdraft1: Edit clip no longer exists (the Cut tab edits the draft)."
+    }
+   ]
+  },
+  {
+   "id": "c-guidequeue",
+   "title": "Battle Guide: queue as many requests as I want",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guidequeue1",
+   "done": "2026-11-29",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as guidequeue1: Battle Guide: queue as many videos and prompt notes as you like, they all run"
+    }
+   ]
+  },
+  {
+   "id": "c-guidevup",
+   "title": "Battle Guide: upload my own animation video",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guidevup1",
+   "done": "2026-11-29",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as guidevup1: Upload my own video in the Battle Guide, checked free and then set up in the Move Workbench like any take"
+    }
+   ]
+  },
+  {
+   "id": "c-kidsize",
+   "title": "Grace and Rose at their real heights in battle",
+   "theme": "Characters",
+   "lane": "claude",
+   "col": "done",
+   "tag": "kidsize1",
+   "done": "2026-11-29",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as kidsize1: Grace and Rose stand at their real heights in battle"
+    }
+   ]
+  },
+  {
+   "id": "c-kidsize2",
+   "title": "Everyone else at their real heights in battle",
+   "theme": "Characters",
+   "lane": "claude",
+   "col": "done",
+   "tag": "kidsize2",
+   "done": "2026-11-29",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as kidsize2: everyone else stands at their real height in battle too"
+    }
+   ]
+  },
+  {
+   "id": "c-runstride",
+   "title": "He still glides in: the run video starts with him standing",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "runstride1",
+   "done": "2026-11-29",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as runstride1: Tom and Rose run in to a move (the run video started with them standing)"
+    }
+   ]
+  },
+  {
+   "id": "c-shipfast-plan",
+   "title": "Why parallel conversations delay the phone: measured, two fixes carded",
+   "theme": "Project Ops",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-shipfast",
+   "done": "2026-11-29",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "New card. Tom (23:07): \"When I have multiple conversations in this project running in parallel sometimes they conflict or cause 5-10 minutes delay in deployment. Can you tell me if there is a way to avoid such delays\". Measured: a publish is 3.3 to 4.3 min for a 2.03 GB site, one at a time, so two close pushes take up to 8. Plan: claude/next-addendum-shipfast.md."
+    }
+   ]
+  },
+  {
+   "id": "c-svcask",
+   "title": "The board stopped moving cards (a service card had no ask)",
+   "theme": "Project Ops",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-svcask",
+   "done": "2026-11-29",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as board-svcask: the board moves cards again (a service card that needs a person had no ask)"
+    }
+   ]
+  },
+  {
+   "id": "c-vfxpaint2",
+   "title": "Painted effects: bake and wire the approved pictures",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "vfxpaint2",
+   "done": "2026-11-29",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as vfxpaint2: the ten approved painted effects are drawn in the game"
+    }
+   ]
+  },
+  {
+   "id": "t-ownvideo-loungepass",
+   "title": "Upload your Lounge Pass Flex video in the Battle Guide",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-29",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Tom (12:11) sent two videos: Grok (960x960, 8 s) and Gemini (1280x720, 10 s). No ChatGPT file arrived."
+    }
+   ]
+  },
+  {
+   "id": "t-vfxpaint-gen",
+   "title": "Generate four painted effect pictures",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-29",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Done by the board: you approved prop-vfx-clobber-impact, prop-vfx-drench-splash, prop-vfx-porsche-car, prop-vfx-porsche-light in the Art Library."
+    }
+   ]
   }
  ]
 }
