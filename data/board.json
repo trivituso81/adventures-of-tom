@@ -19573,7 +19573,7 @@
   {
    "id": "c-rosepace1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "tag": "rosepace1",
    "title": "Rose's 12 moves: timing, banners, HUD, visual fixes",
@@ -19597,6 +19597,10 @@
     {
      "d": "2026-12-02",
      "t": "Built in four passes and shipped as rosepace1 (cost $0.00). Capstone banner on its own top layer, HUD safe box, per-move clocks, ribbon, rings and poof effects. The first push of this session carried a wrong session link in its commit message; the link on this card is the right one."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as rosepace1: Rose's twelve moves run to their lengths (4, 5, 7 and 1 + 10 seconds), Capstone banners sit above everything, and callouts stay clear of the Winding up bars and the Turn Scroll"
     }
    ],
    "prompt": {
@@ -19608,7 +19612,8 @@
     "effort": "high (twelve moves in one timing system)",
     "text": "Read claude/next-addendum-rosepace1.md and card c-rosepace1 in data/board.json, finish what the addendum lists as open, run the tests it names, and ship. Your first push is the commit board: start c-rosepace1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "done": "2026-12-02"
   },
   {
    "id": "c-sfx2",
@@ -19812,6 +19817,38 @@
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02"
+  },
+  {
+   "id": "c-takes-f12e72",
+   "tag": "takes-2026-12-02",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Voice Clips",
+   "count": 2,
+   "title": "Merge 2 new voice takes",
+   "next": "New voice takes were saved on branch takes. Merge them into the game.",
+   "prompt": {
+    "what": "Merges the voice takes you recorded on your phone.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in the repo docs)",
+    "effort": "medium (steps are known)",
+    "text": "Read claude/handoff-rules.md and docs/VOICE.md, then merge the new voice takes from branch takes. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Added by board-sync: new files on branch takes."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02"
   }
  ],
  "sessions": [
@@ -19873,6 +19910,18 @@
    ],
    "cards": [
     "c-sundaestack-purge"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukDqXxVikEhRvbaRssN",
+   "title": "Rose's 12 moves: timing, banners, HUD, visual fixes",
+   "first": "2026-12-02T11:53:16-08:00",
+   "last": "2026-12-02T11:53:49-08:00",
+   "tags": [
+    "rosepace1"
+   ],
+   "cards": [
+    "c-rosepace1"
    ]
   },
   {
@@ -28714,11 +28763,13 @@
    "takes/20261202T024601-cvw/part-001.json",
    "takes/20261202T024601-cvw/state.json",
    "takes/20261202T033305-aqm/part-001.json",
-   "takes/20261202T033305-aqm/state.json"
+   "takes/20261202T033305-aqm/state.json",
+   "takes/20261202T193607-7cw/part-001.json",
+   "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "7df97db1616c9634ec3ff02457726ec7c9f8bf61",
- "synced_at": "2026-12-02T19:28:05+00:00",
+ "synced": "d65d6a77f164f1fd63703b292cafa14983e6d67c",
+ "synced_at": "2026-12-02T19:54:54+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
