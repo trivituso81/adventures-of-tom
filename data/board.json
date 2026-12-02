@@ -19515,13 +19515,17 @@
    "created": "2026-12-02",
    "changed": "2026-12-02",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukGQasGdUrG8XjPCgQm",
     "opening": "\"gemini explained to me how we can use sound effects from the elevenlabs API - there are times where this should happen as a battle sound effect or be part of a voice clip.\""
    },
    "history": [
     {
      "d": "2026-12-02",
      "t": "Tom (09:52): asked for ElevenLabs sound effects to work both as a battle sound effect and as part of a voice clip, with the whoopee cushion fart (Rose's prankster capstone) and her raspberry as the first uses, and approved full repository access. New card."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -19546,13 +19550,17 @@
    "created": "2026-12-02",
    "changed": "2026-12-02",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukdqXxVikEhRvbaRssN",
     "opening": "\"i approve full repository access for you to implement all of these changes\""
    },
    "history": [
     {
      "d": "2026-12-02",
      "t": "Tom (09:53): attached the Rose 12-ability work order (timing 4, 5, 7 and 1 + 10 seconds, banner layering, HUD clamps, per-move fixes) and approved full repository access to implement it. New card."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -19625,6 +19633,26 @@
    ],
    "cards": [
     "c-sundaestack-purge"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukdqXxVikEhRvbaRssN",
+   "title": "Rose's 12 moves: timing, banners, HUD, visual fixes",
+   "first": "2026-12-02T09:56:50-08:00",
+   "last": "2026-12-02T09:56:50-08:00",
+   "tags": [],
+   "cards": [
+    "c-rosepace1"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGQasGdUrG8XjPCgQm",
+   "title": "ElevenLabs sound effects in battle and in voice clips",
+   "first": "2026-12-02T09:56:07-08:00",
+   "last": "2026-12-02T09:56:19-08:00",
+   "tags": [],
+   "cards": [
+    "c-sfx1"
    ]
   },
   {
@@ -28426,8 +28454,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "164360273c92e29d6b7d83283767e6ea0ba474bd",
- "synced_at": "2026-12-02T17:42:03+00:00",
+ "synced": "ec4df75f85455522231befdf29502dea3a6802fe",
+ "synced_at": "2026-12-02T17:57:50+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
