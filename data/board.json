@@ -15885,7 +15885,7 @@
    "id": "c-sundaestack-purge",
    "tag": "sundaepurge",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Purge the old scoop, tower and proud clip of Ice Cream Fling",
    "next": "Removes what Ice Cream Fling no longer draws: the old painted scoop picture (rose/scoop), the flown scoop tower (rose/tower) and the proud body clip (rose_ic_proud; the proud video itself stays, the cut-in picture is cut from it). Needs nothing from you.",
@@ -15917,6 +15917,10 @@
     {
      "d": "2026-12-02",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as sundaepurge: Ice Cream Fling's old scoop, flown tower and proud body clip are removed"
     }
    ],
    "prompt": {
@@ -15928,7 +15932,8 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md, card c-sundaestack-purge in data/board.json and the icfinisher1 entry of docs/CHANGES.md. Your first push is the commit \"board: start c-sundaestack-purge\". Ice Cream Fling (data/moves/move-double-lamby-return-cart-blitz.json) now uses only the stage objects rose/cone, rose/proud and the seven rose/icf* pictures, and the clips rose_ic_take and rose_ic_fling. Remove what it left behind: (1) rose/scoop: data/stage/rose-scoop.js and its script tag, its picture under art/stage/, the Art Library entry stage-rose-scoop with its prompt file, and every row that names it in data/guide-anims.json, data/guide-manifest.json and tools/art-library/wangen-jobs.json; (2) rose/tower: data/stage/rose-tower.js, its script tag, its picture under art/stage/ and art/raw/stage/, and the tower half of tools/clip-bake/cut_icecream.py (the cone half stays: rose/cone is still flown); (3) the body clip rose_ic_proud: data/clips/rose-ic-proud.js, its script tag and art/clips/rose-ic-proud.webp, and any test or list that names the clip (art/raw/clips/own-rose-ic-proud-t1.mp4 and art/raw/stage/rose-proud.png STAY: they are Tom's source and the cut-in picture's source). Rebuild generated files with their own tools, never by hand. Then grep for rose/scoop, rose-scoop, stage-rose-scoop, rose/tower, rose-tower and rose_ic_proud and confirm zero references outside docs/CHANGES.md and the claude/ notes, run python3 -I tools/movebench/assembly_test.py, python3 -I tools/guidegen/purge_test.py, node tools/art-library/validate.js and python3 tools/smoke.py, write the build heading sundaepurge in docs/CHANGES.md and ship with python3 tools/ship.py sundaepurge. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "started_at": "2026-12-02T13:56:37+00:00"
+   "started_at": "2026-12-02T13:56:37+00:00",
+   "done": "2026-12-02"
   },
   {
    "id": "c-icfinisher",
@@ -16076,7 +16081,7 @@
    "id": "c-takes-7658b4",
    "tag": "takes-2026-12-01",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Voice Clips",
    "count": 12,
    "title": "Merge 12 new voice takes",
@@ -16091,7 +16096,7 @@
     "text": "Read claude/handoff-rules.md and docs/VOICE.md, then merge the new voice takes from branch takes. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukG2kTCvhmyAo8Jjfpn",
     "opening": "not started"
    },
    "history": [
@@ -16122,11 +16127,20 @@
     {
      "d": "2026-12-01",
      "t": "1 more take file(s) arrived."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Started by the night shift."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "blocks": [],
    "created": "2026-12-01",
-   "changed": "2026-12-01"
+   "changed": "2026-12-02",
+   "started_at": "2026-12-02T14:15:57+00:00"
   },
   {
    "id": "t-vltnb1",
@@ -18578,8 +18592,10 @@
    "url": "https://claude.ai/code/session_01RXeukFfAw447bAjy2hrz8G",
    "title": "Purge the old scoop, tower and proud clip of Ice Cream Fling",
    "first": "2026-12-02T14:00:29Z",
-   "last": "2026-12-02T14:00:29Z",
-   "tags": [],
+   "last": "2026-12-02T14:14:43Z",
+   "tags": [
+    "sundaepurge"
+   ],
    "cards": [
     "c-sundaestack-purge"
    ]
@@ -18618,6 +18634,16 @@
    ],
    "cards": [
     "c-night-clean"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukCsocjXm88jhJLxURf",
+   "title": "Whoopee-Cushion Trap: a 6.8 s three-act Capstone",
+   "first": "2026-12-02T06:15:17-08:00",
+   "last": "2026-12-02T06:15:17-08:00",
+   "tags": [],
+   "cards": [
+    "c-whoopee1"
    ]
   },
   {
@@ -27201,8 +27227,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "152b2de5189af4bfc6fabd9a45458000a79d967d",
- "synced_at": "2026-12-02T14:14:09+00:00",
+ "synced": "5f51c8f0c12cb51b532ecb4dea11fdbb10acf449",
+ "synced_at": "2026-12-02T14:15:57+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -27378,6 +27404,11 @@
     {
      "id": "c-sundaestack-purge",
      "at": "2026-12-02T13:56:37+00:00",
+     "kind": "queued"
+    },
+    {
+     "id": "c-takes-7658b4",
+     "at": "2026-12-02T14:15:57+00:00",
      "kind": "queued"
     }
    ]
