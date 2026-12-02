@@ -34993,6 +34993,14 @@
      "qaFail": [
       "f_paint"
      ]
+    },
+    {
+     "n": 1,
+     "file": "art/raw/props/stage-rose-lambypillow-v2.png",
+     "date": "2026-12-02",
+     "from": "v2",
+     "at": 1796188080163,
+     "up": true
     }
    ],
    "rejects": [],
