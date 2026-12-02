@@ -19498,6 +19498,20 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGNw95QwBG9qBJNP8a",
+   "title": "Cut the home screen gear menu to five items",
+   "first": "2026-12-02T06:31:40-08:00",
+   "last": "2026-12-02T09:16:46-08:00",
+   "tags": [
+    "gearmenu",
+    "gearmenu2"
+   ],
+   "cards": [
+    "c-gearmenu",
+    "c-gearmenu2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukCdgJu8jKEXVXfCaZT",
    "title": "Battle backgrounds: switch the game to the HD set",
    "first": "2026-12-02T09:04:58-08:00",
@@ -19721,18 +19735,6 @@
    ],
    "cards": [
     "c-ch11write"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGNw95QwBG9qBJNP8a",
-   "title": "Cut the home screen gear menu to five items",
-   "first": "2026-12-02T06:31:40-08:00",
-   "last": "2026-12-02T06:32:20-08:00",
-   "tags": [
-    "gearmenu"
-   ],
-   "cards": [
-    "c-gearmenu"
    ]
   },
   {
@@ -28292,8 +28294,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "5d403c2df9af05cd6f80e83dd510697e27ab68bc",
- "synced_at": "2026-12-02T17:06:43+00:00",
+ "synced": "211d3a1aa0a198ed52b436c60a2f245d46f26c4c",
+ "synced_at": "2026-12-02T17:17:37+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
