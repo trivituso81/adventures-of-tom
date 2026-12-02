@@ -18028,8 +18028,7 @@
    "id": "c-lambyhug2",
    "tag": "lambyhug2",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "auto": true,
@@ -18051,8 +18050,16 @@
     {
      "d": "2026-12-02",
      "t": "Added with lambyhug1: the follow-up once the cutouts are approved and baked."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Tom (06:02): \"Your requested art is now approved\". Started in the lambyhug1 conversation."
     }
-   ]
+   ],
+   "chat": {
+    "url": "",
+    "opening": "\"Your requested art is now approved\""
+   }
   },
   {
    "id": "t-stuck-prankster2",
