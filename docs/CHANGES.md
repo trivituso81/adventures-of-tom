@@ -1,3 +1,9 @@
+## 2026-12-02 (11): Art Library bake, stage-rose-lambypillow (`artbake1763`, made by the art-bake Action)
+
+- Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
+- stage-rose-lambypillow: stage object `rose/lambypillow` baked from art/raw/props/stage-rose-lambypillow-v1.png. rose/lambypillow prop pictures 1 box px 384 369 sheet (386, 371) in memory mb 0.57 kb 37
+- Not seen on the phone yet. If something is stale, press RELOAD on the title screen first.
+
 ## prankster2c (2026-12-01): Mega Whoopee-Cushion Trap is a 10 second full-screen Capstone from Tom's slide, brace and pose videos
 
 Card c-prankster2 (part 3 of 3). Timeline (10.0 s): lights down to a spotlight on Rose (0.6 s), the slide video (2.4 s, "Everybody sit down!"), the giant cushion crosses the screen on the monsters' lane (1.4 s), the brace video (1.4 s), the blast at 5.8 s (monsters squash down onto it, spring back and wobble; PFFFFRT!, white flash, shake), the pose video (1.6 s, "Master of mischief!", MASTER OF MISCHIEF tag), lights up. Never two body clips back to back: the game's beats sit between them. New lines `rose.whoopee_sit` and `rose.whoopee_pose` are wired (bake list).
