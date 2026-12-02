@@ -18191,6 +18191,10 @@
      "d": "2026-12-02",
      "t": "Claude started remaking the 7 rejected pictures (about $0.28), under Tom's 06:04 approval.",
      "at": "2026-12-02T14:25:19Z"
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Pictures job: made 7 pictures, QA: 16 of 16, 16 of 16, 16 of 16, 16 of 16, 15 of 16, 16 of 16, 14 of 16. Spent about $0.33."
     }
    ],
    "gen": {
@@ -18208,10 +18212,92 @@
     "est": 0.28,
     "mode": "review",
     "run": {
-     "state": "running",
-     "at": "2026-12-02T14:25:49Z",
+     "state": "done",
+     "at": "2026-12-02T14:28:06Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46902393719",
-     "n": 7
+     "made": [
+      "bghd-14-soundstage",
+      "bghd-01-pond-town",
+      "bghd-29-grump-hollow",
+      "bghd-22-glass-tower-pinnacle",
+      "bghd-18-dinner-table",
+      "bghd-27-terminal-infinity",
+      "bghd-28-flight-zero-cabin"
+     ],
+     "already": [],
+     "skipped": [],
+     "failed": [],
+     "spent": 0.33,
+     "svc": {
+      "bghd-14-soundstage": "xai",
+      "bghd-01-pond-town": "xai",
+      "bghd-29-grump-hollow": "xai",
+      "bghd-22-glass-tower-pinnacle": "xai",
+      "bghd-18-dinner-table": "xai",
+      "bghd-27-terminal-infinity": "xai",
+      "bghd-28-flight-zero-cabin": "xai"
+     },
+     "qa": {
+      "bghd-14-soundstage": {
+       "file": "results/bghd-14-soundstage/20261202T142611.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "bghd-29-grump-hollow": {
+       "file": "results/bghd-29-grump-hollow/20261202T142613.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "bghd-01-pond-town": {
+       "file": "results/bghd-01-pond-town/20261202T142612.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "bghd-18-dinner-table": {
+       "file": "results/bghd-18-dinner-table/20261202T142701.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "bghd-27-terminal-infinity": {
+       "file": "results/bghd-27-terminal-infinity/20261202T142702.png",
+       "yes": 15,
+       "of": 16,
+       "failed": [
+        {
+         "id": "p6",
+         "q": "Are there exactly five small towns on the horizon beyond the glass, each under a tiny glowing glass dome?",
+         "why": "shows 6 domes not 5"
+        }
+       ]
+      },
+      "bghd-22-glass-tower-pinnacle": {
+       "file": "results/bghd-22-glass-tower-pinnacle/20261202T142700.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "bghd-28-flight-zero-cabin": {
+       "file": "results/bghd-28-flight-zero-cabin/20261202T142745.png",
+       "yes": 14,
+       "of": 16,
+       "failed": [
+        {
+         "id": "p3",
+         "q": "Are there overhead luggage bins visible along the top edge of the image?",
+         "why": "No overhead luggage bins visible"
+        },
+        {
+         "id": "p4",
+         "q": "Is the very top edge a calm plain band of beige overhead bins?",
+         "why": "Top edge shows cabin ceiling, not plain band of beige bins"
+        }
+       ]
+      }
+     }
     }
    }
   },
