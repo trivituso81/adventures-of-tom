@@ -150,7 +150,6 @@
 #b3-list .sec.sv.rkd .vb .rk{margin-top:2px}
 #b3-list .vb .rk u{width:6px;height:6px;border-radius:50%;background:rgba(40,15,0,.45);box-shadow:inset 0 0 0 1px rgba(255,241,194,.75);text-decoration:none}
 #b3-list .vb .rk u.on{background:#ffe08a;box-shadow:inset 0 0 0 1px #6b4518,0 0 3px rgba(255,224,138,.8)}
-#b3-list .tsub{align-self:flex-start;margin:-4px 0 6px 9px;padding:2px 9px 3px;border-radius:9px;background:rgba(58,32,10,.86);color:#ffe9b0;font:800 12.5px/1.2 var(--s-text);letter-spacing:.2px;white-space:nowrap}
 #b3-list.rib .pnl .more{z-index:7}
 #b3-list .scr{margin-left:-12px;padding-left:65px}
 #b3-list .vb .fr{inset:0;background:center/100% 100% no-repeat}
@@ -165,8 +164,7 @@
 #b3-app.sb-wide #b3-list .ttl{font-size:28px;margin-bottom:0;-webkit-text-stroke-width:4px}
 #b3-list .tdo{position:relative;align-self:flex-start;margin:0 0 4px 9px;font:900 14px/1.1 var(--s-disp);letter-spacing:.3px;color:#6b4018;-webkit-text-stroke:3px #6b4018;paint-order:stroke fill;text-shadow:0 2px 2px rgba(40,20,5,.5);white-space:nowrap}
 #b3-list .tdo:after{content:attr(data-t);position:absolute;left:0;top:0;-webkit-text-stroke:0;text-shadow:none;color:#fff3cf}
-#b3-app.sb-wide #b3-list .tsub{margin-top:-2px}
-#b3-list.rib .row.hi .nm{font-weight:800;color:#5a3608}
+#b3-app.sb-wide #b3-list.rib .row.hi .nm{font-weight:800;color:#5a3608}
 #b3-list.rib .row.hi:after{content:"";position:absolute;inset:0;pointer-events:none;background:
   radial-gradient(circle,#fff 0 1.2px,transparent 1.8px) 62% 30%/40px 40px no-repeat,radial-gradient(circle,#fff 0 1px,transparent 1.6px) 74% 68%/40px 40px no-repeat,
   radial-gradient(circle,#fff 0 1.4px,transparent 2px) 86% 40%/40px 40px no-repeat,radial-gradient(circle,#fffbe0 0 1px,transparent 1.6px) 48% 72%/40px 40px no-repeat;opacity:.9}

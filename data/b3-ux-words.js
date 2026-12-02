@@ -72,8 +72,6 @@ const B3_FORECAST={
   free:'Free',
   badge:{basic:'Basic',combo:'Combo',any:'Anyone',free:'Free'},   // the badges on the list's wooden spine (card c-b3port2)
   weak:'Weak!',
-  casual:'Casual Mode',
-  rankTag:'Rank {n}: {sub}',
   keysHint:'Up and down: move. Left and right: aim. Enter: use.',
   moreBelow:'More below',
   turnOf:'{n}’s turn!',   // the list's title on a wide screen (Tom 12-01)

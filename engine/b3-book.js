@@ -52,7 +52,8 @@ function b3StoryGeo(RW,RH,sf) {
     const z=Math.min(RW/951,RH/648),W=RW/z,H=RH/z,dx=W-951,dy=H-648;   // the design shown whole: scaled up on a bigger screen, down on a slightly smaller one
     Object.assign(g,{mode:'wide',z,W,H,dx,dy,ks:1,LX:40,RX:920+dx,BY:505+dy,x0:8,x1:W-8,y0:8,y1:H-8,TB:77});
     g.scene={x:0,y:0,w:W,h:H};g.turns=Object.assign({},D.turns);g.tools={r:W-D.toolsR,y:0};
-    g.bar={x:D.bar.x+dx,w:D.bar.w,top:D.bar.top+dy,bottom:D.bar.bottom+dy};
+    // Tom 12-01 (15:37): on a taller screen the list stays up under the turn bar and grows downward (its top moves down by at most 8 design px), so a long list needs no scroll
+    g.bar={x:D.bar.x+dx,w:D.bar.w,top:D.bar.top+Math.min(dy,8),bottom:D.bar.bottom+dy};
     // Tom 11-30: the list is 40 px wider than his comp, to the left, so names fit. Only beside one monster, and then it ends above the monster's HP bar.
     if(live===1) { g.bar.x-=D.bar.wider; g.bar.w+=D.bar.wider; g.bar.top+=3; g.bar.bottom=Math.min(g.bar.bottom,D.mi.y+dy-9); }
     // Tom 12-01 (fix-b3storyv-play): "While staying aligned to the right in the same way the frame should be increased by 25%": beside one monster the list is 25% wider, its right edge where it was
@@ -212,7 +213,7 @@ function b3Set(o) {
 // ================================================================================================================================
 // The list of moves (card c-b3port2; plan "Port to the game" G2 point 4, G4 R3 to R11 and R17, I3 R18 to R23, I4 R28).
 // #b3-list is the mock's #bar: drawn from B3.deck (engine/b3-deck.js) by b3RenderList, which follows the mock's barHtml, sections, secHtml, rowHtml and
-// priceHtml, and its showBar (side note first, the pointer, the 180 ms slide). The class names are the mock's own (.ttl, .tsub, .pnl, .scr,
+// priceHtml, and its showBar (side note first, the pointer, the 180 ms slide). The class names are the mock's own (.ttl, .pnl, .scr,
 // .sec, .row, .vb, .bdg, .rl, .dsc, .pc2, .wk, .beak, .dscroll); the rules are in b3-book.css.
 // Where it lives: a wide screen puts it in the design layer #b3-bar at the mock's own place (b3StoryGeo's g.bar); a short or upright screen keeps it in the old
 // grid's side column (#b3-side), until card c-b3port5 gives those screens their packed forms.
@@ -304,9 +305,8 @@ function b3RenderList() {
       :'<span class="bdg"><b>'+btEsc(s.badge)+'</b></span>';
     return '<div class="sec'+(s.vibe?' sv sv'+s.vibe+' rkd':' sb')+'">'+spine+s.rows.map(r=>row(s,r)).join('')+'</div>';
   };
-  const secs=blSections(u,free),casual=b3IsFree(u.vibe);
-  const subTxt=casual?W.casual:bxW(W.rankTag,{n:u.rank||1,sub:b3Subtitle(b3VibeOf(u.vibe),u.rank||1)});
-  const ttl=wide?bxW(W.turnOf,{n:u.name}):u.name,frame='<div class="ttl" data-t="'+btEsc(ttl)+'">'+btEsc(ttl)+'</div>'+(wide?'<div class="tdo" data-t="'+btEsc(W.choose)+'">'+btEsc(W.choose)+'</div>':'')+'<div class="tsub">'+btEsc(subTxt)+'</div>'+'<div class="pnl">'+blFR('f-wood')+'<div class="scr">'+secs.map(sec).join('<i class="rl">'+blFR('f-rail')+'</i>')+'</div></div>'
+  const secs=blSections(u,free);
+  const ttl=wide?bxW(W.turnOf,{n:u.name}):u.name,frame='<div class="ttl" data-t="'+btEsc(ttl)+'">'+btEsc(ttl)+'</div>'+(wide?'<div class="tdo" data-t="'+btEsc(W.choose)+'">'+btEsc(W.choose)+'</div>':'')+'<div class="pnl">'+blFR('f-wood')+'<div class="scr">'+secs.map(sec).join('<i class="rl">'+blFR('f-rail')+'</i>')+'</div></div>'
     +(B3.keys&&!up?'<div class="keys">'+W.keysHint+'</div>':'');
   const wasShown=BL.shown,slide=BL.actor&&BL.actor!==u.key&&BL.x!=null?'slide':wasShown?null:'in';   // the mock slides from where the list stood (it stays where it was while a move plays)
   const r=up||g&&g.mode==='short'?null:g.bar;

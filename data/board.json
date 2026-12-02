@@ -16160,6 +16160,38 @@
     }
    ],
    "prompt": ""
+  },
+  {
+   "id": "c-deckfit2",
+   "tag": "deckfit2",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Battle deck: further layout revisions from Tom",
+   "next": "Waits for Tom's notes. Start a new conversation, paste the prompt, then paste his notes under it. Follows deckfit1.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "prompt": {
+    "what": "Further layout revisions to the battle ability list, from Tom's notes pasted under the prompt.",
+    "before": [
+     "Open a NEW conversation, choose the model and effort below, paste the prompt, then paste your notes under it."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: small layout changes, tests measure them)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md and claude/handoff-rules.md, then card c-deckfit2 in data/board.json. Your first push is the commit board: start c-deckfit2. The build deckfit1 just removed the Rank pill from the battle ability list and raised the list (engine/b3-book.js b3StoryGeo and b3RenderList, b3-book.css). Tom's next notes on the battle ability list follow this prompt in the same message: make exactly those changes and no others, each by the smallest change. Measure with python3 tools/b3_layout_test.py 951x648 and python3 tools/b3port_test.py, and look at the screens at 951x648 and 951x670 with Rose (seven rows) before pushing. Known failures that also fail on clean main, not yours: layout test 'end: 5 moves are still in the deck' and 'the tray repeats the move name Four-Tab Binder'. Run the full python3 tools/smoke.py because the change touches engine files. Start no paid run. End with one FYI card for Tom. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (16:20): \"give me a new prompt kick off further revisions in a new thread\""
+    }
+   ]
   }
  ],
  "sessions": [

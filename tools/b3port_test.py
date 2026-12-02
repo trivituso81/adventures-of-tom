@@ -54,7 +54,6 @@ ROWS = [
     (1, 'family: feet and head',              'fam',   ['cx', 't', 'b']),
     (1, 'monster: its box',                   'foe',   ['l', 'r', 't', 'b']),
     (2, 'list: title',                        'L:ttl',  ['cx', 't', 'b']),
-    (2, 'list: Rank line',                    'L:tsub', ['cx', 't', 'b']),
     (2, 'list: the panel',                    'L:pnl',  ['l', 't', 'r', 'b']),
     (2, 'list: a section (rail, badge or crest)', 'L*:secs', ['l', 't', 'r', 'b']),
     (2, 'list: a badge',                      'L*:bdg',  ['l', 't', 'r', 'b']),
@@ -112,7 +111,7 @@ MOCK_JS = r"""() => {
 
   const LR = (root) => { const L = {}, rt = document.querySelector(root); if (!rt || rt.hidden || !rt.offsetWidth) return null;
     const one = s => R(rt.querySelector(s)), all = s => [...rt.querySelectorAll(s)].map(R).filter(Boolean);
-    L.ttl = one('.ttl'); L.tsub = one('.tsub'); L.pnl = one('.pnl'); L.secs = all('.sec'); L.rows = all('.row'); L.bdg = all('.bdg'); L.crest = all('.vb'); L.ic = all('.row .ic'); L.nm = all('.row .nm'); L.pc = all('.row .pc2');
+    L.ttl = one('.ttl'); L.pnl = one('.pnl'); L.secs = all('.sec'); L.rows = all('.row'); L.bdg = all('.bdg'); L.crest = all('.vb'); L.ic = all('.row .ic'); L.nm = all('.row .nm'); L.pc = all('.row .pc2');
     L.hi = R(rt.querySelector('.row.hi')); L.dsc = all('.dsc'); L.beak = R(rt.querySelector('.beak')); L.tdo = one('.tdo'); L.scroll = one('.dscroll'); L.use = one('.dscroll .use');
     L.names = [...rt.querySelectorAll('.row .nm')].map(e => e.textContent.trim()); L.crestNames = [...rt.querySelectorAll('.vb b')].map(e => e.textContent.trim());
     return L; };
@@ -137,7 +136,7 @@ GAME_JS = r"""() => {
 
   const LR = (root) => { const L = {}, rt = document.querySelector(root); if (!rt || rt.hidden || !rt.offsetWidth) return null;
     const one = s => R(rt.querySelector(s)), all = s => [...rt.querySelectorAll(s)].map(R).filter(Boolean);
-    L.ttl = one('.ttl'); L.tsub = one('.tsub'); L.pnl = one('.pnl'); L.secs = all('.sec'); L.rows = all('.row'); L.bdg = all('.bdg'); L.crest = all('.vb'); L.ic = all('.row .ic'); L.nm = all('.row .nm'); L.pc = all('.row .pc2');
+    L.ttl = one('.ttl'); L.pnl = one('.pnl'); L.secs = all('.sec'); L.rows = all('.row'); L.bdg = all('.bdg'); L.crest = all('.vb'); L.ic = all('.row .ic'); L.nm = all('.row .nm'); L.pc = all('.row .pc2');
     L.hi = R(rt.querySelector('.row.hi')); L.dsc = all('.dsc'); L.beak = R(rt.querySelector('.beak')); L.tdo = one('.tdo'); L.scroll = one('.dscroll'); L.use = one('.dscroll .use');
     L.names = [...rt.querySelectorAll('.row .nm')].map(e => e.textContent.trim()); L.crestNames = [...rt.querySelectorAll('.vb b')].map(e => e.textContent.trim());
     return L; };
@@ -405,7 +404,7 @@ FACTS_JS = r"""() => {
   const R = e => { const r = e.getBoundingClientRect(); return {l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height}; };
   const o = {}, pn = rt.querySelector('.pnl'), scr = rt.querySelector('.scr'), bat = document.getElementById('battle').getBoundingClientRect(), z = (B3SB.g && B3SB.g.z) || 1;
   o.z = z; o.bat = {l: bat.left, t: bat.top, r: bat.right, b: bat.bottom}; o.pnl = R(pn); o.scr = R(scr); o.list = R(rt);
-  o.ttl = (rt.querySelector('.ttl') || {}).textContent; o.tsub = (rt.querySelector('.tsub') || {}).textContent || '';
+  o.ttl = (rt.querySelector('.ttl') || {}).textContent;
   o.text = rt.innerText;
   o.rows = [...pn.querySelectorAll('.row[data-i]')].map(e => { const nm = e.querySelector('.nm'), pc = e.querySelector('.pc2'), cs = getComputedStyle(nm), lh = parseFloat(cs.lineHeight) || 16;
     const own = [...nm.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()); const rg = document.createRange(); rg.setStartBefore(own[0]); rg.setEndAfter(own[own.length - 1]); const tr = rg.getBoundingClientRect(), tops = new Set([...rg.getClientRects()].map(q => Math.round(q.top))), fr = e.querySelector(':scope > .fr'), fcs = fr ? getComputedStyle(fr) : null;
@@ -423,8 +422,8 @@ FACTS_JS = r"""() => {
     o.scroll = {rect: R(d), w: d.offsetWidth, top: top ? top.innerText.replace(/\s+/g, ' ').trim() : '', topHtml: top ? top.innerHTML : '', pill: pill ? pill.innerText.trim() : '', pillBg: pill ? getComputedStyle(pill).backgroundColor : '', tx: tx ? tx.innerText : '', txFs: tx ? parseFloat(getComputedStyle(tx).fontSize) : 0,
       use: u ? R(u) : null, useText: u ? u.textContent : '', useDisabled: !!(u && u.disabled), curl: !!d.querySelector('.curl'), still: d.classList.contains('still'), anim: getComputedStyle(d).animationDuration, hiRect: hi ? R(hi) : null,
       hiPc: hi && hi.querySelector('.pc2') ? getComputedStyle(hi.querySelector('.pc2')).display : null, hiName: hi ? R(hi.querySelector('.nm')) : null, hiFr: hi && hi.querySelector(':scope > .fr') ? hi.querySelector(':scope > .fr').className : ''}; }
-  const ttl = rt.querySelector('.ttl'), tdo = rt.querySelector('.tdo'), tsub = rt.querySelector('.tsub');
-  o.ttlFs = ttl ? parseFloat(getComputedStyle(ttl).fontSize) : 0; o.tdo = tdo ? {text: tdo.textContent, fs: parseFloat(getComputedStyle(tdo).fontSize), ff: getComputedStyle(tdo).fontFamily, rect: R(tdo)} : null; o.ttlFf = ttl ? getComputedStyle(ttl).fontFamily : ''; o.ttlRect = ttl ? R(ttl) : null; o.tsubRect = tsub ? R(tsub) : null;
+  const ttl = rt.querySelector('.ttl'), tdo = rt.querySelector('.tdo');
+  o.ttlFs = ttl ? parseFloat(getComputedStyle(ttl).fontSize) : 0; o.tdo = tdo ? {text: tdo.textContent, fs: parseFloat(getComputedStyle(tdo).fontSize), ff: getComputedStyle(tdo).fontFamily, rect: R(tdo)} : null; o.ttlFf = ttl ? getComputedStyle(ttl).fontFamily : ''; o.ttlRect = ttl ? R(ttl) : null;
   o.cards = [...document.querySelectorAll('#b3-party .bx-pc')].map(R);
   const bk = rt.querySelector('.beak'); o.beak = bk ? {rect: R(bk), top: parseFloat(bk.style.top)} : null;
   o.act = B3SB.g && B3SB.g.act ? B3SB.g.act : null; o.g = B3SB.g ? {bar: B3SB.g.bar, W: B3SB.g.W, mode: B3SB.g.mode} : null;
@@ -463,7 +462,6 @@ def check_r8_r21_r28(pg, tag, rank, want_rows):
     bs = [s for s in f['secs'] if s['badge']]
     for s in bs: ok(s['badgeRect']['l'] >= f['scr']['l'] - 0.5, f'R28 {tag}: the {s["badge"]} badge is cut off on its left side')
     ok(not f['small'], f'R8 {tag}: text under 12.5 px: {f["small"][:4]}')
-    ok(re.match(r'^Rank %d: ' % rank, f['tsub'] or '') is not None, f'R21 {tag}: the tag under the name reads "{f["tsub"]}", wanted "Rank {rank}: ..."')
     return f
 
 def check_rows(pg, tag):
@@ -635,7 +633,7 @@ def check_scroll(br, w, h, party=None):
                 td = f['tdo']; ok(td is not None and td['text'] == 'Choose an ability', f'R30 {t}: the line under the title is {td and td["text"]!r}')
                 if td:
                     ok(abs(td['fs'] - 14) < 0.1 and td['ff'] == f['ttlFf'], f'R30 {t}: the line is {td["fs"]} px in {td["ff"]!r}, wanted 14 px in the title font {f["ttlFf"]!r}')
-                    ok(td['rect']['t'] >= f['ttlRect']['b'] - 8 * z and f['tsubRect']['t'] >= td['rect']['b'] - 4 * z, f'R30 {t}: the title, the line and the tag are not in that order')
+                    ok(td['rect']['t'] >= f['ttlRect']['b'] - 8 * z, f'R30 {t}: the title and the line are not in that order')
                 ok(f['scrolls'] == 1 and f.get('scroll'), f'R32 {t}: {f["scrolls"]} scrolls, wanted one')
                 if not f.get('scroll'): continue
                 sc = f['scroll']; hi = [r for r in f['rows'] if r['hi']][0]
@@ -709,7 +707,6 @@ def check_casual_and_places(br):
       b3LabSave(); return out; }""")
     pg.evaluate("()=>{ localStorage.setItem('aot-b3-details','off'); if(!!layout.rotated) toggleLayout(); b3Lab(5,{seed:7}); }"); wait_cmd(pg); pg.wait_for_timeout(700)
     f = facts(pg); crests = [s for s in f['secs'] if s['crest']]; info = info[pg.evaluate("()=>B3.actor.id")]
-    ok(f['tsub'] == 'Casual Mode', f'R22: the tag reads "{f["tsub"]}", wanted "Casual Mode"')
     ok([s['name'] for s in crests] == info['vn'], f'R22: the crests are {[s["name"] for s in crests]}, wanted the two Secondary Vibes {info["vn"]}')
     ok(len(crests) == 2 and 'v1' in crests[0]['vbClass'] and 'v2' in crests[1]['vbClass'], f'R22: the crests are not numbered 1 and 2 ({[s["vbClass"] for s in crests]})')
     basic = [r for r in f['rows'] if r['basic']]
