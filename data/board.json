@@ -16189,6 +16189,10 @@
     {
      "d": "2026-12-01",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -16202,7 +16206,7 @@
    },
    "started_at": "2026-12-02T07:36:36+00:00",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukG6pnTtEWkr2PYBRCZ",
+    "url": "https://claude.ai/code/session_01RXeukG6pnTtEWkr2PYBRCZ",
     "opening": "started by START"
    }
   },
@@ -17997,6 +18001,16 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukG6pnTtEWkr2PYBRCZ",
+   "title": "Purge the old Giddyup video Chocolate Sharesies left behind",
+   "first": "2026-12-02T07:42:15Z",
+   "last": "2026-12-02T07:42:15Z",
+   "tags": [],
+   "cards": [
+    "c-sharesies-purge"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukCXqZY7n9zHLEWvtQf",
    "title": "Purge what the old Floor Is Lava left behind",
    "first": "2026-12-02T07:36:07Z",
@@ -18070,6 +18084,46 @@
     "c-b3port4b",
     "c-b3port4c",
     "b-board-b3port4merge"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukFtEjWHNhNL3qVCe95",
+   "title": "Write chapter 10 script from scratch",
+   "first": "2026-12-01T23:42:43-08:00",
+   "last": "2026-12-01T23:42:43-08:00",
+   "tags": [],
+   "cards": [
+    "c-ch10write"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukFu7KbHkm5YqVexNQV",
+   "title": "Write chapter 9 script from scratch",
+   "first": "2026-12-01T23:41:55-08:00",
+   "last": "2026-12-01T23:41:55-08:00",
+   "tags": [],
+   "cards": [
+    "c-ch9write"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukCynHPzgkGPyMLFzuS",
+   "title": "Write chapter 8 script from scratch",
+   "first": "2026-12-01T23:41:32-08:00",
+   "last": "2026-12-01T23:41:32-08:00",
+   "tags": [],
+   "cards": [
+    "c-ch8write"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukDKTxYu5ZQsio4Ecp5",
+   "title": "Write chapter 7 script from scratch",
+   "first": "2026-12-01T23:41:00-08:00",
+   "last": "2026-12-01T23:41:00-08:00",
+   "tags": [],
+   "cards": [
+    "c-ch7write"
    ]
   },
   {
@@ -26490,8 +26544,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "7249a977be0870c6763cfcc4b83b42a42046abef",
- "synced_at": "2026-12-02T07:40:52+00:00",
+ "synced": "385b506335f8cba55c9b3278e4f74f8816f48d40",
+ "synced_at": "2026-12-02T07:42:45+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
