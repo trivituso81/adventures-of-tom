@@ -19943,8 +19943,21 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/battle/bghd-17-oak-crown-canopy-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796230686740,
+     "srv": "bghd-17-oak-crown-canopy@20261202T141019",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "bghd-17-oak-crown-canopy",
    "tab": "Battle",
