@@ -224,6 +224,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | ch1-gemini-verify.md | Chapter 1 verification run: task brief for an AI tester | 2026-12-02 |
 | ch1-qa-keysecrets2.md | Chapter 1 QA report (build keysecrets2): check against main | 2026-12-02 |
 | ch11-proposal.md | C11 proposal: Chapter 11, The Layover Between Worlds (start of PART 2) | 2026-12-02 |
+| ch14-candidates.md | Chapter 14 candidates (method v2 loop, card c-ch14write, 2026-12-02) | 2026-12-02 |
+| ch14-review.md | Chapter 14 review (separate reviewer, fresh context, 2026-12-02) | 2026-12-02 |
 
 ## clip
 
@@ -990,12 +992,17 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | story-ch11-draft1.md | Chapter 11. DRAFT 1, written 2026-12-02 by Claude (card c-ch11write), not reviewed by Tom. Not built into the  | 2026-12-02 |
 | story-ch11-loop.md | Chapter 11 writing loop (method v2): candidates and the reviewer's marks | 2026-12-02 |
 | story-ch11-pitches.md | Chapter 11 scene pitches (from scratch, 2026-12-02, card c-ch11write) | 2026-12-02 |
+| story-ch14-draft1.md | Chapter 14. DRAFT 1, written from scratch 2026-12-02 (card c-ch14write). Not reviewed by Tom. Not built into t | 2026-12-02 |
+| story-ch14-pitches.md | Chapter 14 scene pitches (from scratch, card c-ch14write, 2026-12-02) | 2026-12-02 |
 | story-ch17-draft1.md | Chapter 17. DRAFT 1, written 2026-12-02 by Claude (card c-ch17write), not reviewed by Tom. Not built into the  | 2026-12-02 |
 | story-ch17-loop.md | Chapter 17 writing loop (method v2, card c-ch17write, 2026-12-02) | 2026-12-02 |
 | story-ch17-pitches.md | Chapter 17 scene pitches (written from scratch 2026-12-02 by Claude, card c-ch17write) | 2026-12-02 |
 | story-ch17-review-r1.md | Chapter 17 review, round 1 (fresh reviewer, 2026-12-02) | 2026-12-02 |
 | story-ch17-review-r2.md | Chapter 17 review, round 2 (same reviewer as r1, 2026-12-02) | 2026-12-02 |
 | story-ch17-review-r3.md | Chapter 17 review, round 3, last round (same reviewer, 2026-12-02) | 2026-12-02 |
+| story-ch19-draft1.md | Chapter 19. DRAFT 1, written 2026-12-02 early morning by Claude (card c-ch19write), not reviewed by Tom. Not b | 2026-12-02 |
+| story-ch19-loop.md | Chapter 19 writing loop: candidates and the reviewer's marks (card c-ch19write, 2026-12-02) | 2026-12-02 |
+| story-ch19-pitches.md | Chapter 19 scene pitches (from scratch, card c-ch19write, 2026-12-02 early morning) | 2026-12-02 |
 | story-check/bank.txt | It isn't breaking and entering. It's baking and entering. Don't make me laugh. This is all very jarring. | 2026-12-02 |
 | story-check/old.txt | Tata, don't walk yet. I wrote down everything that happened since you left. Number one. Boppy saw the Big One  | 2026-12-02 |
 | story-diagnosis-2026-11-17.md | Why the voice system did not produce a good chapter 2 (diagnosis, 2026-11-17 13:30). Read before any further s | 2026-11-17 |

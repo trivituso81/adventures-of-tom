@@ -1,3 +1,12 @@
+## ch14write (2026-12-02): chapter 14 is written as a script (draft 1), with its pitches and the reviewer's marks; nothing is built into the game
+
+Card c-ch14write. Tom (2026-12-01): "write the rest of the chapters now so the game and story structure are complete." Chapters are written tonight in parallel, one per conversation; cuts are a second pass after the last one.
+
+- claude/story-ch14-pitches.md: 9 scenes, the one funny thing in each, one want per character, and what the chapter deliberately does not do.
+- claude/story-ch14-draft1.md: the script in the chapter 2 format (status, counts, what happens, what the family knows, calls made, assumptions about chapter 13, scenes with action lines, delivery notes, voice scripts, facts table, engine and art list, carry list for chapter 15). Story: the gold knight walks off with the town's coin; the Big One and Old Iron-Gill wake again and are passed by kindness (Tom's scream, Rose's own bread-and-hat story); at his front gate on Rivituso Row nobody hits Boppy, and three kind turns (Tom in front of the girls, Grace's "Start at the hill", Rose's "Twos, Boppy! I'm your two.") break the armor; on his step Boppy tells how he walked alone to the deli, stood beside the camera and found the coin by his shoe, and says the Thread's line; Grace puts the coin in from his arms and the dome breaks; Deedee, frozen four days with a warm pie, heard every word.
+- claude/ch14-candidates.md and claude/ch14-review.md: method v2 loop, 163 candidates in 57 slots, scored over two rounds by a separate reviewer agent with fresh context against line rules 1 to 16, the speakers' Never rules and pair rules from the live Voice Studio database, the benchmark and Tom's edits. 10 slots cut. 47 spoken lines, short of 60 on purpose (the cuts were padding). 4-word copy check: 0 hits outside story facts, chapter 3 callbacks and the canon line.
+- Found for the build: chapter 14 calls back to the locked chapter 3; the game still plays the old chapter 3, so c-ch3build must ship first.
+
 ## ch19write (2026-12-02): chapter 19 is written as a script (draft 1), with its pitches and the reviewer's marks; nothing is built into the game
 
 Card c-ch19write. Tom (2026-12-01): "write the rest of the chapters now so the game and story structure are complete." Chapters are written tonight in parallel, one per conversation; cuts are a second pass after the last one.
