@@ -16378,7 +16378,7 @@
    "id": "c-deckfit2",
    "tag": "deckfit2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Battle deck: further layout revisions from Tom",
@@ -16415,9 +16415,14 @@
     {
      "d": "2026-12-01",
      "t": "deckfit2 shipped: MAIN and MINOR plaques, one star per Rank, a drawn BASIC tag, no Choose an ability line, nothing highlighted at turn start, green glow on the Basic coins, Use centred, row icons from the flavor library (the bug), the scroll look (no example picture came with the message), Unlocked at Level N spaces, a taller highlighted row, no Details switch, 30 Vibe icon entries in the Art Library, and the battle opening (transition, 2 s hold, slide-in)."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as deckfit2: the battle ability list gets MAIN and MINOR crests, Rank stars, a scroll, locked spaces and no Details switch, and every fight opens with a transition"
     }
    ],
-   "after": "t-deckfit2-fyi"
+   "after": "t-deckfit2-fyi",
+   "done": "2026-12-01"
   },
   {
    "id": "c-sundaestack",
@@ -16916,6 +16921,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGDVdCX2Zo22EAxH5e",
+   "title": "Battle deck: further layout revisions from Tom",
+   "first": "2026-12-01T16:46:37-08:00",
+   "last": "2026-12-01T18:23:18-08:00",
+   "tags": [
+    "deckfit2"
+   ],
+   "cards": [
+    "c-deckfit2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
    "title": "Build Chocolate Sharesies and Ice Cream Fling",
    "first": "2026-12-01T14:47:20-08:00",
@@ -16968,16 +16985,6 @@
    ],
    "cards": [
     "c-fix-b3storyv-play"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGDVdCX2Zo22EAxH5e",
-   "title": "Battle deck: further layout revisions from Tom",
-   "first": "2026-12-01T16:46:37-08:00",
-   "last": "2026-12-01T16:46:37-08:00",
-   "tags": [],
-   "cards": [
-    "c-deckfit2"
    ]
   },
   {
@@ -25151,8 +25158,8 @@
    "takes/20261202T015531-oqp/state.json"
   ]
  },
- "synced": "31c0692e5064336410d090bab4c5377d62238353",
- "synced_at": "2026-12-02T02:21:31+00:00",
+ "synced": "dc1819a88d650bd54a0bb618d777c657a7fcf4c1",
+ "synced_at": "2026-12-02T02:24:15+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
