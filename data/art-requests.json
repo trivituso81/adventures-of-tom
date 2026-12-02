@@ -151,6 +151,14 @@
     "art/grands.webp"
    ],
    "at": 1796182483429
+  },
+  {
+   "id": "prop-vibe-olivia-rope",
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA jump rope with two wooden handles, its rope coiled in a loose loop.",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "at": 1796182485331
   }
  ]
 }
