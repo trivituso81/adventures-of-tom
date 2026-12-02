@@ -17020,15 +17020,19 @@
    "ask": "play",
    "fyi": true,
    "where": "phone",
-   "title": "Look at Fort Lamby, Group Hug and the fixed Launch",
-   "next": "Open Admin > Battle Guide > Rose, then Fort Lamby, Lamby Group Hug and Lamby Launch, press Play on each. Fort Lamby: both lambs go up, pillows rain on the family, a wall and FORT tags appear. Group Hug: the screen dims, two big lamb boxes fill it, hearts go to everyone, then HUG. Launch: Lamby sits on the ground in front of the monster until Rose grabs him. Report anything off with the pencil tab.",
+   "title": "Look at Fort Lamby and the fixed Launch",
+   "next": "Open Admin > Battle Guide > Rose, then Fort Lamby and Lamby Launch, press Play on each. Fort Lamby: both lambs go up, pillows rain on the family, a wall and FORT tags appear. Launch: Lamby sits on the ground in front of the monster until Rose grabs him. Report anything off with the pencil tab. (Lamby Group Hug was rebuilt; its own check comes with card c-lambyhug2.)",
    "blocks": [],
    "created": "2026-12-01",
-   "changed": "2026-12-01",
+   "changed": "2026-12-02",
    "history": [
     {
      "d": "2026-12-01",
      "t": "Added with c-cozyrosie3."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Group Hug taken off this card: Tom's work order of 12-01 rebuilt it (c-lambyhug1)."
     }
    ]
   },
@@ -17518,10 +17522,10 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Lamby Group Hug: a 6.8 s three-act finisher from cutouts",
-   "next": "In progress: rebuild Rose's Lamby Group Hug Capstone as the 6.8 s three-act finisher in Tom's spec (cut-in, spotlight and party squeeze; whip-pan and the two lunging Lambies; smash-hug with the Sizzle hit on impact), using four new Art Library cutouts and no new video.",
+   "next": "Shipped as lambyhug1: the 6.8 s three-act finisher, the immediate Sizzle hit and the 0 ms hang are in the game; the new show switches on by itself once Tom approves the four cutouts (card t-lambyhugpics). Until then the move plays Rose's plain video with the new rules.",
    "blocks": [],
    "created": "2026-12-01",
-   "changed": "2026-12-01",
+   "changed": "2026-12-02",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukCrK53rDdyT4MDuhUT",
     "opening": "\"I approve full repository access to make these changes attached\""
@@ -17547,8 +17551,13 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Built engine/b3-hug.js and the new timeline in the move file; rules: the Sizzle hit lands at once (no Warmth Wave, no blanket_castle status). The four cutouts were made once each by art-gen ($0.26) but QA held all four on its smooth-paint check, which the colored-pencil style of the order fails by design; this session was not allowed to approve them for Tom, so they wait for his APPROVE."
     }
-   ]
+   ],
+   "after": "t-lambyhugpics"
   },
   {
    "id": "t-lambyhugpics",
@@ -17556,10 +17565,12 @@
    "col": "up",
    "theme": "Battle Animations",
    "ask": "pictures",
-   "fyi": true,
-   "title": "Four Lamby Group Hug cutouts (made for you, checked by QA)",
-   "next": "Nothing to do unless one looks wrong. The art-gen job makes the four cutouts once each and approves the ones that pass QA. To check them: ADMIN > ART LIBRARY > Props > Battle stage, open stage-rose-lambylunge, stage-rose-backuplunge, stage-rose-fleeceburst and stage-rose-quiltbadge; press NOT THIS ONE on any that look wrong.",
-   "blocks": [],
+   "fyi": false,
+   "title": "Approve the four Lamby Group Hug cutouts",
+   "next": "Open ADMIN > ART LIBRARY > Props > Battle stage and APPROVE stage-rose-lambylunge, stage-rose-backuplunge, stage-rose-fleeceburst and stage-rose-quiltbadge (already made, $0.26; the QA held them only on its smooth-paint check, which the colored-pencil look you asked for fails by design). The art-bake job then puts them in the game and Lamby Group Hug switches to the new finisher by itself; card c-lambyhug2 checks it after.",
+   "blocks": [
+    "c-lambyhug2"
+   ],
    "done_when": {
     "art_approved": [
      "stage-rose-lambylunge",
@@ -17699,6 +17710,10 @@
     {
      "d": "2026-12-02",
      "t": "Pictures job: made 4 pictures, 4 waiting for your review, QA: 12 of 13, 10 of 11, 12 of 14, 14 of 15. Spent about $0.26."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "The art-gen job made all four once each on xAI ($0.26 of the $0.50 cap) and approved none: QA said no only to f_paint (smooth painted, no ink outlines) on all four and to p4 (ground level) on Backup Lamby. Claude looked at all four and they match the order; approving for Tom was not allowed, so this card now asks for his APPROVE."
     }
    ],
    "chat": {
@@ -17985,6 +18000,36 @@
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02"
+  },
+  {
+   "id": "c-lambyhug2",
+   "tag": "lambyhug2",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "auto": true,
+   "title": "Lamby Group Hug: check the finisher with the baked cutouts",
+   "next": "Waits for Tom's APPROVE of the four cutouts (t-lambyhugpics). Then: re-record the move's golden timeline and look at the frames with the baked pictures.",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "prompt": {
+    "what": "Checks Lamby Group Hug with the four baked cutouts and re-records its golden timeline.",
+    "before": [
+     "Approve the four cutouts on card t-lambyhugpics and wait for the art-bake job (data/stage/rose-lambylunge.js on main)."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: written steps, tests catch mistakes)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the lambyhug1 entry in docs/CHANGES.md. Your first push is the commit board: start c-lambyhug2. Check that data/stage/rose-lambylunge.js, rose-backuplunge.js, rose-fleeceburst.js and rose-quiltbadge.js are baked on main. Play Rose's Lamby Group Hug in a Battle Lab fight (index.html?go=new&i=0, select it, then Use) in portrait and landscape and look at the frames: the cut-in, the 1.32 push on Rose, the staggered pills and quilt badges, the whip-pan, the two Lambies on dry ground facing the monsters (if a picture faces the wrong way set B3HG_FLIP in engine/b3-hug.js), the coyote hold, the smash and the exit, and the next turn at about 6.8 s. Re-record the move's golden record (python3 -I tools/movebench/golden.py record --only move:kingdom_of_ten_thousand_blankets --out /tmp/g.json, then put that one animation into tools/movebench/golden.json). Add a Tom play card for the finished move (ask play, where phone). Ship as lambyhug2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Added with lambyhug1: the follow-up once the cutouts are approved and baked."
+    }
+   ]
   }
  ],
  "sessions": [
