@@ -19007,7 +19007,7 @@
    "id": "c-capbanner",
    "tag": "capbanner2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Capstone banners like Ice Cream Fling (not Rose)",
@@ -19045,6 +19045,10 @@
     {
      "d": "2026-12-02",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as capbanner2: every Capstone banner shows for exactly 1 second"
     }
    ],
    "chat": {
@@ -19275,7 +19279,7 @@
    "id": "c-lambyhug3",
    "tag": "lambyhug3",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Lamby Group Hug and Whoopee Trap: QA fix pass",
@@ -19295,6 +19299,10 @@
     {
      "d": "2026-12-02",
      "t": "Result (build lambyhug3): banner fits all screen shapes with 72 px right padding; Rose steps out 150 px (110 px clear of every ally, drawn in front, her own spotlight); Tom stays on his live idle video; pills 120 px and 36 px apart; low ground hop in and out, no sky drop; plushies 60 percent of the old height with a ground shadow; still hold, one horizontal slam, one burst, no flashes; dim steady at 0.40 and everything gone by 6.0 s. Move length 6.8 s to 6.0 s. No cutouts regenerated, no video touched, $0 spent."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as lambyhug3: Lamby Group Hug QA fix pass: banner fits, Rose steps out clear of Tom, ground hops, a still hold and a clean exit"
     }
    ],
    "chat": {
@@ -19310,7 +19318,8 @@
     "effort": "medium (the fixes are listed and the code is small)",
     "text": "Read CLAUDE.md and claude/handoff-rules.md, then card c-lambyhug3 in data/board.json. Fix engine/b3-hug.js, engine/b3-whoopee.js and the Lamby Group Hug move file by the seven fixes in the card history (banner fits the viewport with right padding, party slots at least 110 px apart and Rose stepped out above allies with the spotlight on her, Tom's live battle_idle squeezed in place, shield pills 120 px apart, low ground hop with no sky drop, 60 percent plushie height inside the left edge with a ground contact shadow, a still coyote hold then one horizontal slam and one centered burst with no brightness flashes, and a guaranteed spotlight and dim fade-out). Apply the shared banner, spotlight and slot fixes to Mega Whoopee-Cushion Trap. Spend nothing, regenerate no cutouts, touch no video files. Your first push is the commit board: start c-lambyhug3. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-lambyhug3play"
+   "after": "t-lambyhug3play",
+   "done": "2026-12-02"
   },
   {
    "id": "t-svc-voice-gen",
@@ -19428,12 +19437,25 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGjoGXe3tQKZai7h7D",
+   "title": "Lamby Group Hug and Whoopee Trap: QA fix pass",
+   "first": "2026-12-02T08:21:01-08:00",
+   "last": "2026-12-02T09:04:00-08:00",
+   "tags": [
+    "lambyhug3"
+   ],
+   "cards": [
+    "c-lambyhug3"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukEqXF2WJxoNU3fJAau",
    "title": "Capstone banners like Ice Cream Fling (not Rose)",
    "first": "2026-12-02T06:30:44-08:00",
-   "last": "2026-12-02T08:54:48-08:00",
+   "last": "2026-12-02T09:03:07-08:00",
    "tags": [
-    "capbanner1"
+    "capbanner1",
+    "capbanner2"
    ],
    "cards": [
     "c-capbanner"
@@ -19456,16 +19478,6 @@
     "c-bghd1",
     "t-bghd-gen",
     "c-bghd-two"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGjoGXe3tQKZai7h7D",
-   "title": "Lamby Group Hug and Whoopee Trap: QA fix pass",
-   "first": "2026-12-02T08:21:01-08:00",
-   "last": "2026-12-02T08:21:01-08:00",
-   "tags": [],
-   "cards": [
-    "c-lambyhug3"
    ]
   },
   {
@@ -28209,8 +28221,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "af980cf1ed92634b3bd28ce77d266264f38397ca",
- "synced_at": "2026-12-02T17:02:11+00:00",
+ "synced": "5fde9f37558ecffaf8b75ce584b6792370a4b2c9",
+ "synced_at": "2026-12-02T17:04:45+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
