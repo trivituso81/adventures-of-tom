@@ -58,6 +58,41 @@
  ],
  "cards": [
   {
+   "id": "c-ch4write",
+   "tag": "ch4write",
+   "title": "Write chapter 4 script from scratch",
+   "theme": "Story and Dialogue",
+   "lane": "claude",
+   "col": "prog",
+   "next": "Writing now: pitches in claude/story-ch04-pitches.md, then the script in claude/story-ch04-draft1.md with a carry list for chapter 5. Nothing is built into the game.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDqM3uddGRy72sVuX3",
+    "opening": "\"Write chapter 4 of The Adventures of Tom as a script, from scratch\""
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (2026-12-01): \"write the rest of the chapters now so the game and story structure are complete. Dialogue cuts and tightening are a second pass over all chapters after chapter 20 is written.\" Replaces the 2026-11-17 rule \"no chapter 4 until 1 to 3 are played\"."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: this conversation claimed the card."
+    }
+   ],
+   "prompt": {
+    "what": "Writes the chapter 4 script from scratch (pitches, dialogue with a fresh reviewer, carry list). Nothing is built into the game.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: game dialogue and humor, judged by taste)",
+    "effort": "high (a whole chapter written from scratch)",
+    "text": "Write chapter 4 of The Adventures of Tom as a script, from scratch, in the same format as the locked chapter 2 script. Do not build it into the game. Decision (Tom, 2026-12-01): write the rest of the chapters now so the game and story structure are complete; dialogue cuts and tightening are a second pass over all chapters after chapter 20 is written. Chapters 4 to 20 are written in order, one per session. Do not touch locked chapters 1 to 3. Board: card c-ch4write (tag ch4write); your first push is the commit board: start c-ch4write; in the same session create the next card c-ch5write with this same prompt shape. Read first: CLAUDE.md; claude/story-next.md; claude/story-method-v2.md; claude/story-line-rules.md (rules 1 to 16 and The red pen pass); claude/tom-line-edits.md; claude/story-benchmark.md; claude/story-engine-capabilities.md; claude/story-thread.md (canon wins; sections 1 to 6); claude/story-ch02-pitches.md; claude/story-ch02-draft4.md and claude/story-ch03-draft1.md (format, tone, carry list); claude/voice-studio.md. Read claude/story-ch04.md only for events, places, the boss and what is built; never reuse or reword its dialogue. Voice Studio: read the live database with the artifact tools, slug 5b10727d-815c-473e-9bd4-38498079edde, collections voices and pairs plus config/global; TNB is written at Energy 3. Steps: 1) claude/story-ch04-pitches.md as a table (about 10 scenes, the funny thing in each, a not-doing list), every call made by you. 2) Keep the Los Angeles film backlot, the hat in the orange block, the megaphone boss, and what the family knows at the end (four events, two per coast, no theory). 3) Method v2 loop: at least 3 candidates per exchange from named moves, then a separate fresh reviewer agent scores them against line rules 1 to 16, Never rules, the benchmark and Tom's edits; rewrite rejected slots. 4) Apply the rules while writing, no separate red pen pass, 60 to 75 spoken lines. 5) claude/story-ch04-draft1.md in the format of story-ch02-draft4.md, action lines only from story-engine-capabilities.md, anything else tagged NEW ART with its cost. 6) Carry list for chapter 5 at the end. 7) docs/CHANGES.md heading, python3 tools/art-library/bump_tags.py ch4write --base origin/main, python3 tools/board_check.py --push ch4write; no edits to engine/, data/ (except the board) or any game file. No em dashes. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
    "id": "c-cathyvoice2",
    "tag": "cathyvoice2",
    "title": "Ms. Cathy: older Long Island voice (Deedee's)",
