@@ -16753,8 +16753,8 @@
    "lane": "claude",
    "col": "up",
    "theme": "Voice Clips",
-   "count": 10,
-   "title": "Merge 10 new voice takes",
+   "count": 11,
+   "title": "Merge 11 new voice takes",
    "next": "New voice takes were saved on branch takes. Merge them into the game.",
    "prompt": {
     "what": "Merges the voice takes you recorded on your phone.",
@@ -16789,6 +16789,10 @@
     {
      "d": "2026-12-01",
      "t": "2 more take file(s) arrived."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "1 more take file(s) arrived."
     }
    ],
    "blocks": [],
@@ -17172,29 +17176,6 @@
    "done": "2026-12-01"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-01",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-01",
-   "changed": "2026-12-01"
-  },
-  {
    "id": "c-nerdstoss5",
    "tag": "nerdstoss5",
    "lane": "claude",
@@ -17320,7 +17301,7 @@
    "id": "c-deckfit3",
    "tag": "deckfit3",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle System",
    "night": false,
    "title": "Battle list: the highlighted row keeps its size and its name is centred",
@@ -17345,8 +17326,35 @@
     {
      "d": "2026-12-01",
      "t": "Tom (19:26), with a screenshot of Nerds Toss highlighted: \"the selected state is still not centered - screenshot attached. and it should not make the row bigger, its causing everything to jump around when selecting an ability. this cannot be - the frame must be static in size\""
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
    ]
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
@@ -17449,6 +17457,22 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGDVdCX2Zo22EAxH5e",
+   "title": "Battle deck: further layout revisions from Tom",
+   "first": "2026-12-01T16:46:37-08:00",
+   "last": "2026-12-01T19:32:00-08:00",
+   "tags": [
+    "deckfit2",
+    "nocaption1"
+   ],
+   "cards": [
+    "c-deckfit2",
+    "c-nocaption1",
+    "t-icf-pictures",
+    "c-deckfit3"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukG33KAMyKuNfRgbrpE",
    "title": "Build Lamby Bop and Lamby Launch from Tom's own clips",
    "first": "2026-12-01T18:39:02-08:00",
@@ -17509,21 +17533,6 @@
     "c-nerdstoss3",
     "c-nerdstoss4",
     "c-nerdstoss5"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGDVdCX2Zo22EAxH5e",
-   "title": "Battle deck: further layout revisions from Tom",
-   "first": "2026-12-01T16:46:37-08:00",
-   "last": "2026-12-01T18:47:13-08:00",
-   "tags": [
-    "deckfit2",
-    "nocaption1"
-   ],
-   "cards": [
-    "c-deckfit2",
-    "c-nocaption1",
-    "t-icf-pictures"
    ]
   },
   {
@@ -25732,11 +25741,12 @@
    "takes/20261202T024028-0ik/part-001.json",
    "takes/20261202T024028-0ik/state.json",
    "takes/20261202T024601-cvw/part-001.json",
-   "takes/20261202T024601-cvw/state.json"
+   "takes/20261202T024601-cvw/state.json",
+   "takes/20261202T033305-aqm/part-001.json"
   ]
  },
- "synced": "6350d707570098d5e798a7afea85457dff347941",
- "synced_at": "2026-12-02T03:25:05+00:00",
+ "synced": "06aac42fb87d69fdc2d696f38305b6f3e67c2774",
+ "synced_at": "2026-12-02T03:33:09+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
