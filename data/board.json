@@ -18108,7 +18108,7 @@
    "created": "2026-12-01",
    "changed": "2026-12-01",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukCrK53rDdyT4MDuhUT",
     "opening": "\"I approve full repository access to make these changes attached\""
    },
    "prompt": {
@@ -18128,6 +18128,10 @@
     {
      "d": "2026-12-01",
      "t": "Started: this conversation claimed the card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   },
@@ -18187,7 +18191,11 @@
      "d": "2026-12-01",
      "t": "Added with c-lambyhug1. Tom's work order (23:41) approves up to $0.50 for one generation pass per missing cutout on the Art Library's own image job, $0.00 on video; the card carries that cap (gen.cap)."
     }
-   ]
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukCrK53rDdyT4MDuhUT",
+    "opening": "unknown"
+   }
   }
  ],
  "sessions": [
@@ -18275,6 +18283,17 @@
     "c-b3port4b",
     "c-b3port4c",
     "b-board-b3port4merge"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukCrK53rDdyT4MDuhUT",
+   "title": "Lamby Group Hug: a 6.8 s three-act finisher from cutouts",
+   "first": "2026-12-01T23:55:48-08:00",
+   "last": "2026-12-01T23:56:22-08:00",
+   "tags": [],
+   "cards": [
+    "c-lambyhug1",
+    "t-lambyhugpics"
    ]
   },
   {
@@ -26749,8 +26768,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "f667e1e46b1e1166e040929641e0584c4ca3d35c",
- "synced_at": "2026-12-02T07:49:15+00:00",
+ "synced": "f8e1422a86cfc13af69a4b07e742f9269b618cd5",
+ "synced_at": "2026-12-02T07:56:53+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
