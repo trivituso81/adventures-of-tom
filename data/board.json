@@ -17490,7 +17490,7 @@
    "id": "c-prankster2",
    "tag": "prankster2",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Build Rose's four Prankster moves from Tom's own clips",
@@ -17542,9 +17542,15 @@
     {
      "d": "2026-12-01",
      "t": "Part shipped as prankster2c: Mega Whoopee-Cushion Trap is a 10 second full-screen Capstone from Tom's slide, brace and pose videos"
+    },
+    {
+     "by": "claude",
+     "d": "2026-12-02",
+     "t": "ended without shipping: re-run found no new files from Tom (bait lob clip, B1, R1). Parked behind t-prank-make until they arrive."
     }
    ],
-   "after": "t-prank-watch"
+   "after": "t-prank-watch",
+   "waiting_on": "tom"
   },
   {
    "id": "t-prank-make",
@@ -17555,7 +17561,9 @@
    "fyi": true,
    "title": "Make Rose's Prankster pictures and clips in fal",
    "next": "Open claude/prankster-make-sheet.md, section 1. Make picture P1 (Rose holding Backup Lamby), then clip 3 (the bait lob) and check Backup Lamby leaves her near hand and does not come back. If it holds, make clips 4, 1, 2, 5, 6 and 7, then pictures B1 and R1. Send each file you keep, with the fal seed and request id, to the session that builds c-prankster2. First try of everything is about $5.10.",
-   "blocks": [],
+   "blocks": [
+    "c-prankster2"
+   ],
    "created": "2026-12-01",
    "changed": "2026-12-01",
    "chat": {
