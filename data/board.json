@@ -19607,7 +19607,7 @@
    "created": "2026-12-02",
    "changed": "2026-12-02",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukGQasGdUrG8XjPCgQm",
     "opening": "\"I give you full permission to continue this process, and generate whatever you need to generate from 11 labs or continue any additional development work required\""
    },
    "history": [
@@ -19619,6 +19619,10 @@
     {
      "d": "2026-12-02",
      "t": "Tom (11:02): \"I give you full permission to continue this process, and generate whatever you need to generate from 11 labs\". Taken by this session: it runs the sfx-gen job itself, so the board button is not needed."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -19648,6 +19652,29 @@
     {
      "d": "2026-12-02",
      "t": "voice-gen started."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02"
+  },
+  {
+   "id": "b-sfx-3",
+   "tag": "sfx-3",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-02",
+   "theme": "Game Shell",
+   "title": "ElevenLabs sound effects made: whoopeeFart",
+   "next": "Done: ElevenLabs sound effects made: whoopeeFart",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as sfx-3. Added by board-sync because the build had no card."
     }
    ],
    "blocks": [],
@@ -19720,12 +19747,14 @@
    "url": "https://claude.ai/code/session_01RXeukGQasGdUrG8XjPCgQm",
    "title": "ElevenLabs sound effects in battle and in voice clips",
    "first": "2026-12-02T09:56:07-08:00",
-   "last": "2026-12-02T10:15:56-08:00",
+   "last": "2026-12-02T11:12:12-08:00",
    "tags": [
-    "sfx1"
+    "sfx1",
+    "sfx"
    ],
    "cards": [
-    "c-sfx1"
+    "c-sfx1",
+    "c-sfx2"
    ]
   },
   {
@@ -28547,8 +28576,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "59a279464e5e039b7703c35bc90354b0ea8ef3f9",
- "synced_at": "2026-12-02T18:20:23+00:00",
+ "synced": "2298d00ac56d2a236ed85ad1fd7c458e3bf95fc7",
+ "synced_at": "2026-12-02T19:13:06+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
