@@ -19244,29 +19244,6 @@
    }
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-02",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-02",
-   "changed": "2026-12-02"
-  },
-  {
    "id": "svc-art-gen",
    "service": "art-gen",
    "lane": "xai",
@@ -19290,14 +19267,14 @@
    "changed": "2026-12-02"
   },
   {
-   "id": "svc-voice-gen",
-   "service": "voice-gen",
-   "lane": "elevenlabs",
-   "col": "prog",
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
    "theme": "Tools",
-   "title": "voice-gen is running",
-   "next": "voice-gen is running",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46924561541",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
    "chat": {
     "url": "",
     "opening": "service run"
@@ -19305,7 +19282,7 @@
    "history": [
     {
      "d": "2026-12-02",
-     "t": "voice-gen started."
+     "t": "voice-gen asked for a person."
     }
    ],
    "blocks": [],
