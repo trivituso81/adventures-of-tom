@@ -1,3 +1,10 @@
+## ch13write (2026-12-02): chapter 13 is written as a script (draft 1), with its pitches and the reviewer's marks; nothing is built into the game
+
+Card c-ch13write. Tom (2026-12-01): "write the rest of the chapters now so the game and story structure are complete." Chapters are written in parallel, one per conversation; cuts are a second pass after the last one.
+
+- claude/story-ch13-pitches.md: 11 scenes, the one funny thing in each, what the chapter deliberately does not do, voice entries for Sal, Sol, the drill, the turnstile, the signal and the knight.
+- claude/story-ch13-draft1.md: the script in the chapter 2 format (status, counts, what happens, what the family knows, calls made, scenes with action lines, delivery notes, voice scripts, facts table, engine and art list, assumptions about chapters 12 and 14, carry list for chapter 14). Story: Sal and his cousin Sol take the family through their coast-to-coast tunnel; Sal drove the man in the long coat from Penny's pawn shop, where the camera sat under the meteor patch; the drill they left at the end of the line is won over; inside a grey, frozen Long Island the family fights a silent gold knight at the dome's dent on Cattail Pier; the helmet opens and it is Boppy ("Don't, Gracie. I made a deal."); the Part 1 bosses come back and stand with him.
+- claude/story-ch13-loop.md: method v2 loop. 93 candidates in 31 slots over two rounds, every one scored by a separate reviewer agent with fresh context against line rules 1 to 16, the speakers' Never rules and pair rules from the live Voice Studio database, the benchmark and Tom's edits. 54 spoken lines, short of 60 on purpose (round 2's extra beats were padding).
 ## ch14write (2026-12-02): chapter 14 is written as a script (draft 1), with its pitches and the reviewer's marks; nothing is built into the game
 
 Card c-ch14write. Tom (2026-12-01): "write the rest of the chapters now so the game and story structure are complete." Chapters are written tonight in parallel, one per conversation; cuts are a second pass after the last one.
