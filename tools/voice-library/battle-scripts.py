@@ -12,7 +12,8 @@ argv = sys.argv; sys.argv = ['build.py', '/dev/null']
 exec(compile(top, 'build.py', 'exec'), g)
 sys.argv = argv
 D = g['D']; out = {}; cnt = {}
-for ch in g['ORDER']:
+# cathyvoice1: speakers that only have lines in data/lines.js (Ms. Cathy) are listed after the cast, so their lines reach the Voice Library.
+for ch in list(g['ORDER']) + [c for c in D['lines'] if c not in g['ORDER']]:
     if ch == 'nara': continue
     live = D['voices'].get(ch, {}).get('scripts', {}); lines = D['lines'].get(ch, {})
     kinds_of = {}

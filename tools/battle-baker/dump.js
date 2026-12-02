@@ -12,7 +12,7 @@ const CH = ['tom', 'grace', 'rose', 'amy', 'deedee', 'boppy', 'tnb'];
 for (const c of CH) vm.runInContext(fs.readFileSync(R + 'data/voice/' + c + '.js', 'utf8'), ctx);
 vm.runInContext(strip(fs.readFileSync(R + 'data/lines.js', 'utf8')).replace('const VOICE=', 'var VOICE=').replace('const LINES=', 'var LINES=').replace('const CLIP_PARTS=', 'var CLIP_PARTS='), ctx);
 const V = ctx.VOICE_CLIPS, out = { lines: {}, voices: {}, clips: {} };
-for (const ch of [...CH, 'nara']) {
+for (const ch of [...CH, 'nara', 'cathy']) {   // cathyvoice1: Ms. Cathy's lines are in LINES too
   out.lines[ch] = ctx.LINES[ch] || {};
   out.voices[ch] = V.voices[ch] || {};
   out.clips[ch] = {};

@@ -197,6 +197,8 @@ const DIALOG_CAST={
   family:['tom','grace','rose','amy','justin','deedee','boppy','tnb'],
   voices:{
     // ---- Townsfolk (Long Island) ----
+    // Ms. Cathy (Tom, 2026-12-02: "just reuse one of the existing middle aged lady voices"): Rose's sitter uses Amy's ElevenLabs voice, so her lines can be taken in the Voice Library.
+    cathy:{name:'Ms. Cathy',type:'Guest: Rose\'s sitter',from:'amy',stability:.5},
     pip:{name:'Pip',type:'Townsfolk: earnest oddball',stability:.5,
       desc:'A young woman in her twenties with a soft, earnest, slightly breathy American voice. Sweet and a little odd, very sincere, speaks gently and protectively like she is talking about a beloved pet. Clean studio recording.',
       sample:'I am taking my pet rock for a walk. He is shy, so please do not make eye contact. He has already learned stay, which is honestly more than most rocks can say. We go around the Square twice and then he naps.'},

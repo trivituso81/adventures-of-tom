@@ -117,7 +117,8 @@ for(const k of ['battle|deedee','dialog|deedee']){ const v=voices[k]; if(!v) con
 // when clips are merged (merge-local.js), and the written scripts carry the acting (scripts/dialogue-scripts-recast1.json). No direction on the voice (long ones doubled phrases).
 for(const id in CAST.voices){ const cv=CAST.voices[id]; if(!cv.from) continue;
   const src=voices['dialog|'+cv.from]; if(!src||!src.voice_id){ console.log('WARNING recast voice',id,'has no source voice',cv.from); continue; }
-  voices['dialog|'+id]=Object.assign({},src,{direction:'',fallback_ids:undefined}); }
+  voices['dialog|'+id]=Object.assign({},src,{direction:'',fallback_ids:undefined});
+  if(id==='cathy'&&!voices['battle|'+id]) voices['battle|'+id]=Object.assign({},src,{direction:'',fallback_ids:undefined}); }   // cathyvoice1: a recast guest's battle lines use the same voice
 // Narrator (Tom, 2026-11-03): narration boxes use Mr. Washington's ElevenLabs voice (no free voice slot), until a baked file carries its own.
 if(!voices['dialog|narrator']&&voices['dialog|washington']) voices['dialog|narrator']=Object.assign({},voices['dialog|washington']);
 // Narrator delivery (Tom, 2026-11-03): theatrical storyteller, lively pace, not slow. Same voice id; only the direction changes.
@@ -158,7 +159,7 @@ const fxOf=(voice,speaker,battle)=>battle?voice==='boppy':!!((speaker&&CAST.spea
 // ---------- items ----------
 const files=[], fidx=f=>{ let i=files.indexOf(f); if(i<0){ files.push(f); i=files.length-1; } return i; };
 const items=[];
-const ORDER=['tom','grace','rose','amy','deedee','boppy','tnb','justin','olivia','nara'];
+const ORDER=['tom','grace','rose','amy','deedee','boppy','tnb','justin','olivia','nara','cathy'];   // cathyvoice1: Ms. Cathy's battle lines
 for(const ch of ORDER){ const L=LINES[ch]; if(!L) continue;
   const byText=new Map();
   for(const kind in L) for(const t of L[kind]){ if(!byText.has(t)) byText.set(t,[]); const a=byText.get(t); if(!a.includes(kind)) a.push(kind); }
