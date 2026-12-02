@@ -17714,14 +17714,14 @@
    "id": "c-rowcol1",
    "tag": "rowcol1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle screen: party in vertical lines by Front/Back row",
    "next": "Building: Front row members in one vertical line, Back row members in a second line behind it, set by each member's row on the status screen, about 15% more vertical room than the old staircase (widened where four in one line hid people).",
    "blocks": [],
    "after": "t-rowcol1-play",
    "created": "2026-12-01",
-   "changed": "2026-12-01",
+   "changed": "2026-12-02",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukD2j8fPiiw4XGWJmXX",
     "opening": "The party formation battle needs to be redone."
@@ -17730,6 +17730,10 @@
     {
      "d": "2026-12-01",
      "t": "Tom (23:11): \"The party formation battle needs to be redone. so that all characters are in a straight line if they're in the front row or a straight line if they're in the back row and by a line I mean a vertical line... maybe like 15% more space than currently exists this new battle formation must take into account whether in the status green the character has been set to front row or back row. You have my full approval to make this change\". New card; started by this session."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as rowcol1: the party stands in two vertical lines, Front row and Back row"
     }
    ],
    "prompt": {
@@ -17740,7 +17744,8 @@
     "model": "Claude Sonnet 5.5 (row C: a small build in one engine file, tests and screenshots catch mistakes)",
     "effort": "medium (the place to change is known: b3StoryFormation in engine/b3-book.js)",
     "text": "Read CLAUDE.md and card c-rowcol1 in data/board.json. Your first push is the commit board: start c-rowcol1. The party's standing spots on the new battle screen are b3StoryFormation in engine/b3-book.js: Front row members in one vertical line, Back row members in a second line behind it, by each member's row. Check portrait and landscape screenshots at 951 x 648 and 1440 x 900, run python3 tools/b3_layout_test.py, node tools/b3-sim.js check and python3 tools/smoke.py, write the docs/CHANGES.md heading rowcol1, then python3 tools/ship.py rowcol1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-02"
   },
   {
    "id": "t-rowcol1-play",
@@ -17861,6 +17866,28 @@
     "c-b3port4b",
     "c-b3port4c",
     "b-board-b3port4merge"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukD2j8fPiiw4XGWJmXX",
+   "title": "Battle screen: party in vertical lines by Front/Back row",
+   "first": "2026-12-02T00:06:52-08:00",
+   "last": "2026-12-02T00:07:28-08:00",
+   "tags": [
+    "rowcol1"
+   ],
+   "cards": [
+    "c-rowcol1"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGq3n1yeZXNuPRp7yK",
+   "title": "Battle backgrounds: HD set and one ground rule",
+   "first": "2026-12-02T00:06:22-08:00",
+   "last": "2026-12-02T00:06:22-08:00",
+   "tags": [],
+   "cards": [
+    "c-bghd1"
    ]
   },
   {
@@ -26350,8 +26377,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "d7eb8caca1ae33301bc24ede370b2d7d113d99ae",
- "synced_at": "2026-12-02T08:05:29+00:00",
+ "synced": "eef370bc9d4c8089c07e088fcdd969d88b3435a3",
+ "synced_at": "2026-12-02T08:07:32+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
