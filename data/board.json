@@ -19849,6 +19849,25 @@
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02"
+  },
+  {
+   "id": "b-vlmerge3",
+   "tag": "vlmerge3",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-02",
+   "theme": "Voice Clips",
+   "title": "Seven kept voice takes merged into the game: Deedee's two apple muffin lines and five Rose battle lines.",
+   "next": "Done: the seven kept takes from the pending export are merged into the game (vlmerge3).",
+   "blocks": [],
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as vlmerge3. Added by the session because the build had no card."
+    }
+   ],
+   "created": "2026-12-02",
+   "changed": "2026-12-02"
   }
  ],
  "sessions": [
