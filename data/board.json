@@ -11447,7 +11447,7 @@
    "col": "prog",
    "theme": "Battle System",
    "title": "Battle screen in the game 5: small screens and the tests",
-   "next": "Waits on the card Battle screen in the game 4c: end panel, pick-your-four, tray purge. Then finishes the small screens and rewrites the tests. Starts by itself (Sonnet 5.5, effort medium).",
+   "next": "Built and pushed as b3port5; the board job closes it. Next: c-b3story2.",
    "blocks": [
     "c-b3story2"
    ],
@@ -11487,6 +11487,11 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Built b3port5: short and upright screens and the rotated iPhone on the storybook screen, R26 and R27 (no card held them after 4b and 4c closed), b3_layout_test rewritten, stage 5 parity at five sizes. Also fixed the list jumping to the corner on a render during its slide, and the parity check's reference for deckfit1's removed Rank line. Hands to c-b3story2 (nothing for Tom).",
+     "at": "2026-12-02T03:00:00+00:00"
     }
    ],
    "auto": true,

@@ -25,10 +25,10 @@
 #b3-turns .tf.b3-pvm{box-shadow:0 0 0 1.5px #4a2f14,0 0 0 4.5px var(--s-coral)}
 #b3-turns .tf.b3-moved{box-shadow:0 0 0 1.5px #4a2f14,0 0 0 4.5px var(--s-gold),0 0 9px 4px var(--s-gold);z-index:2}
 #b3-turns .tf.b3-flus img{transform:rotate(-16deg);filter:saturate(.45)}
-#b3-turns .tf b{position:absolute;left:-2px;bottom:-4px;font:800 12px/1 var(--s-text);color:var(--s-ink);text-shadow:0 0 2px #fff,0 0 2px #fff}
+#b3-turns .tf b{position:absolute;left:-2px;bottom:-4px;font:800 12.5px/1 var(--s-text);color:var(--s-ink);text-shadow:0 0 2px #fff,0 0 2px #fff}
 #b3-turns .tf .bt-int{position:absolute;right:-6px;top:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--s-coral);color:#fff;font:800 13px/20px var(--s-text);text-align:center;border:1.5px solid #fff;padding:0 4px;box-shadow:none;font-style:normal}
-#b3-turns .tf .bt-int.b3-brk{background:#e7a019;font-size:9px;padding:0 3px}
-#b3-turns .tf .bt-int.b3-pvb{background:var(--s-gold);color:var(--s-ink);font-size:10px;padding:0 3px}
+#b3-turns .tf .bt-int.b3-brk{background:#e7a019;font-size:12.5px;letter-spacing:-.4px;padding:0 4px;right:-10px}
+#b3-turns .tf .bt-int.b3-pvb{background:var(--s-gold);color:var(--s-ink);font-size:12.5px;padding:0 3px}
 #b3-turns .rnd{flex:none;align-self:flex-start;width:39px;height:56px;margin:5px 0 0;padding-top:7px;background:url(art/ui/battle/ribbon.webp) center/100% 100% no-repeat;color:#fbe9cf;font:600 12.5px/1.05 var(--s-text);text-align:center;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));font-style:normal}
 #b3-turns .rnd b{display:block;font:700 20px/1.05 var(--s-text);position:static;color:#fbe9cf;text-shadow:none}
 /* the Round divider on a wide screen: warm parchment with brass edges, the red pennant is gone (mock build b3storyu, callouts.css) */
@@ -52,10 +52,10 @@
 #battle.v3 #b3-app #b3-tools:focus-within{outline:none}
 #b3-tools .tb:focus-visible{outline:3px solid #fff0bf;outline-offset:1px}
 /* the canvas fills the battle screen on a wide screen; the list and the cards are laid over it (their own look, until the next cards).
-   Short and upright screens keep the old grid until card c-b3port5 (the packed forms). */
-#battle.v3 #b3-app.sb-wide{background:#1a130d}
-#battle.v3 #b3-app.sb-wide .battle-stage{z-index:0}
-#battle.v3 #b3-app.sb-wide #b3-side{grid-area:1/1/-1/-1;position:absolute;z-index:21;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(20,10,5,.5)}
+ */
+#battle.v3 #b3-app.sb-wide,#battle.v3 #b3-app.sb-short,#battle.v3 #b3-app.sb-up{background:#1a130d}
+#battle.v3 #b3-app.sb-wide .battle-stage,#battle.v3 #b3-app.sb-short .battle-stage,#battle.v3 #b3-app.sb-up .battle-stage{z-index:0}
+#battle.v3 #b3-app.sb-wide #b3-side{position:absolute;z-index:21;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(20,10,5,.5)}
 
 /* ================= the list of moves (card c-b3port2): the mock's #bar, ported rule by rule from claude/battleux-mock2/src/app.css (the #bar block, the Rose, short, upright and pointer rules)
    and callouts.css (block b3storyu and b3storyu2: the ribbon, the Rank dots, the drawn crests). Ids changed to #b3-list; #app.wide, .short, .up are .sb-wide, .sb-short, .sb-up on #b3-app. ================= */
@@ -198,9 +198,10 @@
 #b3-app.sb-wide #b3-list .pnl .beak{right:-13px;width:17px;height:26px;margin-top:-13px}
 #b3-app.sb-wide #b3-list .pnl .beak::after{top:4px;width:11px;height:18px}
 
-/* where it lives: a wide screen puts it in the design layer (b3-book.js sets left, top, width and the highest it may grow to); short and upright screens keep it in the old grid's side column */
-#battle.v3 #b3-app #b3-lw{flex:1;min-height:0;display:flex;flex-direction:column;border-top:1.5px solid var(--rule)}
-#battle.v3 #b3-app.sb-up #b3-lw{grid-area:deck;background:var(--paper)}
+/* where it lives: a wide screen puts it in the design layer (b3-book.js sets left, top, width and the highest it may grow to); short and upright screens put it in #b3-side, absolutely placed where g.sheet (upright) or g.bar (short) says */
+#battle.v3 #b3-app #b3-lw{flex:1;min-height:0;display:flex;flex-direction:column}
+#battle.v3 #b3-app.sb-up #b3-side,#battle.v3 #b3-app.sb-short #b3-side{pointer-events:none}
+#battle.v3 #b3-app.sb-up #b3-side>*,#battle.v3 #b3-app.sb-short #b3-side>*{pointer-events:auto}
 #battle.v3 #b3-app:not(.sb-wide) #b3-lw>#b3-list{position:relative;flex:1 1 auto;min-height:0;align-self:stretch;overflow:visible;color:var(--s-ink);font-family:var(--s-text)}
 #battle.v3 #b3-app.sb-up #b3-lw>#b3-list{padding-top:2px}
 #battle.v3 #b3-app:not(.sb-wide) #b3-lw>#b3-list .pnl{flex:1 1 auto!important;min-height:96px}
@@ -218,7 +219,7 @@
 #b3-app #b3-cards,#b3-app #b3-combo,#b3-app #b3-plate,#b3-app #b3-strips{box-sizing:border-box;color:var(--s-ink);font-family:var(--s-text)}
 #b3-app #b3-cards *,#b3-app #b3-combo *,#b3-app #b3-plate *,#b3-app #b3-strips *{box-sizing:border-box}
 #b3-app #b3-combo button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-#b3-app .pc .f .ctr{position:absolute;right:-3px;bottom:-3px;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:var(--s-gold);color:var(--s-ink);font:800 11px/15px var(--s-text);text-align:center}
+#b3-app .pc .f .ctr{position:absolute;right:-3px;bottom:-3px;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:var(--s-gold);color:var(--s-ink);font:800 12.5px/16px var(--s-text);text-align:center}
 #b3-app .pc .f{position:relative;overflow:visible}#b3-app .pc .f img{border-radius:50%}
 #b3-app .pc .ht .sh{color:var(--s-green);font-weight:700}
 #b3-app .hrt{width:14px;height:13px}
@@ -335,6 +336,7 @@
 #b3-app .pc.aim{background:linear-gradient(var(--s-lamp),#f5dd95);box-shadow:0 0 0 3px var(--s-gold),0 2px 5px rgba(30,15,5,.5)}
 #b3-app .pc .ch{position:absolute;right:4px;top:-11px;display:flex;gap:3px}
 #b3-app .pc .fc2{position:absolute;left:50%;top:-15px;transform:translateX(-50%);white-space:nowrap;z-index:3}
+#b3-app.sb-short .pc .sts,#b3-app.sb-up .pc .sts{position:absolute;left:2px;right:2px;top:-13px;grid-column:auto;justify-content:center;gap:2px;z-index:3;pointer-events:none}   /* b3port5: Details on shows a member's statuses hanging over the card, so a card is never taller than its row */
 #b3-app.sb-wide .pc .fc2{left:-2px;right:-2px;top:auto;bottom:calc(100% - 5px);transform:none;white-space:normal;display:flex;flex-direction:column-reverse;align-items:center;gap:2px;z-index:6}
 #b3-app.sb-wide .pc .fc2 .sc{white-space:normal;text-align:center;max-width:100%;line-height:14px;padding:1px 7px;box-shadow:0 1px 2px rgba(30,15,5,.4)}
 #b3-app .pc.ko{background:linear-gradient(#e4dccb,#cfc4ae)}
@@ -408,8 +410,7 @@
 #b3-app .dring b{position:relative;font:800 25px/1 var(--s-text);letter-spacing:-.3px}
 #b3-app .dring.rng b{font-size:17px}
 #b3-app .dring span{position:relative;font:700 12.5px/1.1 var(--s-text);color:#f3dba0}
-/* upright: the Details tag is its switch alone (the old header held the word; the turn bar needs the room so the boss's wind-up badge stays on it) */
-/* short and upright screens, until card c-b3port5 gives the field its packed spots: a plate may stand over part of a monster's picture, so a tap on it reaches the monster under it */
+/* short and upright screens (the mock's own layout): the plate may stand over part of a monster's picture, so a tap on it reaches the monster under it */
 #battle.v3 #b3-app.sb-short #b3-bar #b3-plate,#battle.v3 #b3-app.sb-up #b3-bar #b3-plate,#battle.v3 #b3-app.sb-short #b3-bar #b3-strips .ms,#battle.v3 #b3-app.sb-up #b3-bar #b3-strips .ms,#battle.v3 #b3-app.sb-short #b3-bar #b3-plate *,#battle.v3 #b3-app.sb-up #b3-bar #b3-plate *{pointer-events:none}
 
 /* ---------- b3port4: what a turn shows (the mock's .fcx, .burst, .chs, #caption, #endp, #sheet; ids are the game's) ---------- */

@@ -9,46 +9,21 @@
 #b3-app{display:contents}
 #battle:not(.v3) :is(#b3-bar,#b3-side,#b3-msg){display:none}
 #battle.v3{container-type:size}
-#battle.v3 #b3-app{position:absolute;inset:0;display:grid;overflow:hidden;
+#battle.v3 #b3-app{position:absolute;inset:0;display:block;overflow:hidden;
   background:var(--dusk);color:var(--ink);font:13px/1.25 var(--text);
-  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
-  --bx-barh:52px;--bx-side:188px;--bx-restmin:150px;
-  --bx-sidew:max(var(--bx-side),calc(100cqw - (100cqh - var(--bx-barh) - var(--bx-restmin)) * 16 / 9));
-  grid-template-columns:minmax(0,1fr) var(--bx-sidew);grid-template-rows:var(--bx-barh) auto minmax(0,1fr);grid-template-areas:"bar side" "scene side" "rest side"}
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 :where(#battle.v3 #b3-app) button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #battle.v3 #b3-app button:focus-visible{outline:3px solid var(--lamp);outline-offset:1px}
 #battle.v3 #b3-app svg.ic{width:1em;height:1em;display:inline-block;vertical-align:-.14em;fill:currentColor;flex:none}
 
-/* ---- scene: the canvas, unchanged, at 16 to 9 ---- */
-#battle.v3 #b3-app .battle-stage{grid-area:scene;display:block;position:relative;flex:none;width:100%;max-height:none;padding:0;aspect-ratio:16/9;align-self:start;overflow:hidden;background:var(--dusk)}
-#battle.v3 #b3-app #battle-canvas{display:block;width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:16/9;margin:0}
-
-/* (the turn bar and the tools are in b3-book.css since b3port1) */
-
-
-/* ---- side: party + deck, a paper page with the book's gutter shadow on its left edge (.m2-page.r) ---- */
-#battle.v3 #b3-app #b3-side{grid-area:side;display:flex;flex-direction:column;min-height:0;min-width:0;background:linear-gradient(90deg,rgba(120,70,40,.20) 0,rgba(120,70,40,0) 14px),var(--paper)}
-/* ================= desktop and big screens ================= */
-@container (min-width:1100px) and (min-height:640px){
-#battle.v3 #b3-app{font-size:15px;--bx-barh:62px;--bx-side:clamp(320px,26vw,400px);--bx-restmin:190px}
-}
-/* ================= held upright (phone, Duo folded) ================= */
-@container (orientation:portrait){
-#battle.v3 #b3-app{--bx-barh:44px;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--bx-barh) auto auto auto minmax(0,1fr);grid-template-areas:"bar" "scene" "party" "rest" "deck"}
-#battle.v3 #b3-app #b3-side{display:contents}
-/* upright the cards are a quarter of the width: face, name and the HP bar (the bar is the prominent one; the number is in All details) */
-}
-@container (orientation:portrait) and (max-height:720px){
-#battle.v3 #b3-app{--bx-barh:38px;font-size:12px}
-}
-/* ================= phone on its side: no room under the scene, the caption box is on the sky ================= */
-@container (orientation:landscape) and (max-height:430px){
-#battle.v3 #b3-app{--bx-barh:32px;--bx-side:204px;--bx-sidew:max(var(--bx-side),calc(100vw - var(--sl,0px) - var(--sr,0px) - (100vh - var(--bx-barh)) * 16 / 9));grid-template-rows:var(--bx-barh) minmax(0,1fr);grid-template-areas:"bar side" "scene side";font-size:12px}
-}
-/* Duo folded on its side: a band exists, the band under the scene is tighter */
-@container (orientation:landscape) and (min-height:431px) and (max-width:760px){
-#battle.v3 #b3-app{--bx-barh:36px;--bx-side:184px;--bx-restmin:112px;font-size:12px}
-}
+/* ---- scene: the canvas fills the box engine/b3-book.js gives it (the whole screen, or the upright screen's 2 to 1 row); size, place and the canvas itself are set there ---- */
+#battle.v3 #b3-app .battle-stage{display:block;position:absolute;padding:0;overflow:hidden;background:var(--dusk)}
+/* (the turn bar, the tools, the list, the cards, the plates and what a turn shows are in b3-book.css; everything on this screen is laid out by engine/b3-book.js) */
+/* the base type size for the few pieces that take it from the screen: bigger on a desktop, smaller on a phone */
+@container (min-width:1100px) and (min-height:640px){ #battle.v3 #b3-app{font-size:15px} }
+@container (orientation:portrait) and (max-height:720px){ #battle.v3 #b3-app{font-size:12.5px} }
+@container (orientation:landscape) and (max-height:430px){ #battle.v3 #b3-app{font-size:12.5px} }
+@container (orientation:landscape) and (min-height:431px) and (max-width:760px){ #battle.v3 #b3-app{font-size:12.5px} }
 /* ---- the story's victory card over a new-battle fight (engine/feel.js b7ShowCard, markup shared with battle 2, so only the look changes and only
    under #battle.v3): a paper card on a dusk veil, the menu's type, the XP bars in the menu's gold ---- */
 #battle.v3 .b7-card{background:color-mix(in srgb,var(--dusk) 62%,transparent)}

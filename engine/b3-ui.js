@@ -198,19 +198,23 @@ function b3RenderBar(moved) {
   else list=B3.view.bar||[];
   // The pieces, as the storybook comp draws them (b3story-plan R16): faces, and a Round ribbon where a new round starts.
   let toks=[]; list.forEach(e=>{ if(e.div) toks.push({r:e.div}); toks.push(e); });
-  const g=B3SB.g,wide=g&&g.mode==='wide',max=wide?7:(g?Math.max(3,Math.min(9,Math.floor(g.turns.w*(g.mode==='short'?6/296:5/200)))):5),gi=toks.findIndex(x=>x.ghost),ri=toks.findIndex(x=>x.r);
+  const g=B3SB.g,wide=g&&g.mode==='wide',max=wide?7:(g&&g.mode==='short'?6:5),gi=toks.findIndex(x=>x.ghost),ri=toks.findIndex(x=>x.r);   // the mock's own counts (b3port5)
+  const all=toks.slice();
   if(wide&&gi>0) {   // the comp: four faces, the Round ribbon only when the landing face lies past it (the highlighted move lands in the next round), the dashed arrow, the landing face
     const out=[]; let n=0,rib=null;
     for(let j=0;j<gi;j++) { const x=toks[j]; if(x.r) { if(n<4) out.push(x); else rib=rib||x; continue; } if(n<4) { out.push(x); n++; } }
     if(rib&&!out.some(x=>x.r)) out.push(rib); out.push(toks[gi]); toks=out;
   } else {
     let n=0,cut=toks.length; for(let j=0;j<toks.length;j++) { if(!toks[j].r) n++; if(n===max) { cut=j+1; break; } }
-    if(gi>=cut) toks=toks.slice(0,cut-1).concat([toks[gi]]); else toks=toks.slice(0,cut);   // short and upright screens: faces up to the limit, the landing face among them (the bar does not stop at it, so a boss's wind-up or Break badge after it stays on the bar)
+    if(gi>=cut) toks=toks.slice(0,cut-1).concat([toks[gi]]); else if(gi>ri) toks=toks.slice(0,gi+1); else toks=toks.slice(0,cut);   // short and upright screens (the mock's renderTurns): the bar ends at the landing face when it lies past the ribbon
   }
+  // a monster's wind-up or Break badge stays on the bar on every screen (the player must see what is coming): its first face is kept even past the cut
+  const badged=x=>!x.r&&!x.now&&!x.ghost&&B3.F&&b3Unit(B3.F,x.k).side==='foe'&&(B3.view.charge[x.k]||((B3.view.u[x.k]||{}).st||[]).includes('flustered'));
+  if(g&&!wide) { const hb=toks.slice(1).findIndex(badged); if(hb<0) { const bx=all.find(badged); if(bx&&!toks.includes(bx)) toks.push(bx); } }
   while(toks.length&&toks[toks.length-1].r) toks.pop();
   // Remember where each face was, so a face that changes place slides there (a push visibly moves the monster back).
   const was={}; box.querySelectorAll('.bt-tk[data-k]').forEach(el=>{ was[el.dataset.k]=[el.offsetLeft,el.offsetTop]; });
-  const seen={};
+  const paint=()=>{ const seen={};
   box.innerHTML='<i class="fr f-scroll"></i>'+toks.map(e=>{
     if(e.r) return '<i class="rnd b3-div" title="'+B3_FORECAST.round+' '+e.r+' starts here">'+B3_FORECAST.round+'<b>'+e.r+'</b></i>';
     const u=b3Unit(B3.F,e.k),n=seen[e.k]=(seen[e.k]||0)+1,key=e.k+'#'+n,foe=u.side==='foe';
@@ -223,7 +227,10 @@ function b3RenderBar(moved) {
     return (e.ghost?'<i class="dash"></i>':'')+
       '<div class="'+cls+'" data-k="'+key+'" title="'+btEsc(u.name)+'">'+(img?'<img alt="" src="'+img+'">':'<span>'+btEsc(u.name.charAt(0))+'</span>')+(u.letter?'<b>'+u.letter+'</b>':'')+badge+'</div>';
   }).join('');
-  if(g) Object.assign(box.style,{left:g.turns.x+'px',top:g.turns.y+'px',height:g.turns.h+'px',width:wide?g.turns.w+'px':'auto',maxWidth:g.turns.w+'px'});
+  if(g) Object.assign(box.style,{left:g.turns.x+'px',top:g.turns.y+'px',height:g.turns.h+'px',width:wide?g.turns.w+'px':'auto',maxWidth:g.turns.w+'px'}); };
+  paint();
+  // short and upright screens: the tools hang at the right end, so the bar has only the room up to them; a face that does not fit is left off (the landing face and the one who is up stay)
+  if(g&&!wide) for(let guard=0;guard<12&&box.scrollWidth>Math.min(box.clientWidth,g.turns.w)+1&&box.scrollWidth>g.turns.w&&toks.length>2;guard++) { const gx=toks.findIndex(x=>x.ghost); let drop=-1; for(let j=toks.length-1;j>0;j--) { if(!toks[j].ghost&&!toks[j].r&&!badged(toks[j])) { drop=j; break; } } if(drop<=0) break; toks.splice(drop,1); while(toks.length&&toks[toks.length-1].r) toks.pop(); paint(); }
   box.querySelectorAll('.bt-tk[data-k]').forEach(el=>{
     const p=was[el.dataset.k]; if(!p) return;
     const dx=p[0]-el.offsetLeft,dy=p[1]-el.offsetTop; if(Math.abs(dx)<1&&Math.abs(dy)<1) return;

@@ -162,7 +162,7 @@ function b3Show(b) {
   else if(b.t==='soak') { b3Pop(b.tgt,'NO '+B3_STATUS[b.id].short,'#9fd0ff',{sc:2}); }
   else if(b.t==='revive') {
     vu.ko=false; vu.hp=b.hp; vu.st=[]; delete B3P.body[b.tgt]; V.bar=b.bar; b3RenderBar(b.tgt);
-    b3Pop(b.tgt,'BACK UP!','#9be39a'); b3Sfx('heal'); b3Say(b3Name(b.tgt)+' is back in the fight with '+b.hp+' HP.');
+    coRibbon(B3_SKILLS.pick_me_up.name,'quiet'); coNum(b.tgt,b.hp,{heal:true}); b3Pop(b.tgt,'BACK UP!','#9be39a'); b3Sfx('heal'); b3Say(b3Name(b.tgt)+' is back in the fight with '+b.hp+' HP.');
   }
   else if(b.t==='standUp') { vu.ko=false; vu.hp=b.hp; delete B3P.body[b.tgt]; }
   else if(b.t==='skip') { const fz=B3.F&&b3HasFlag(b3Unit(B3.F,b.who),'frozen'); b3Pop(b.who,fz?'FROZEN':'STUNNED',fz?'#aee6ff':'#f2d36b'); b3Say(b3Name(b.who)+(fz?' is frozen solid and loses the turn.':' is stunned and loses the turn.')); }
@@ -271,7 +271,7 @@ function b3Show(b) {
   else if(b.t==='ko') {
     vu.ko=true; vu.st=[]; delete V.charge[b.tgt]; delete V.mark[b.tgt]; delete V.aim[b.tgt];
     if(b.tgt[0]==='f') { B3P.fa[b.tgt].die=now; b3Sfx('grumpDie'); }
-    else { B3P.body[b.tgt]={kind:'ko',t0:now,dur:1e9}; b3Sfx('thud'); b3Say(b3Name(b.tgt)+' is knocked out.'); }
+    else { coStamp(b.tgt,B3_FORECAST.koStamp,'slate'); B3P.body[b.tgt]={kind:'ko',t0:now,dur:1e9}; b3Sfx('thud'); b3Say(b3Name(b.tgt)+' is knocked out.'); }
   }
   else if(b.t==='endTurn') { V.bar=b.bar; b3RenderBar(); }
   b3RenderCards();

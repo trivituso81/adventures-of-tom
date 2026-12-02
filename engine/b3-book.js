@@ -12,8 +12,8 @@
 //      that member's picture is scaled so that the figure is as tall as the mock's) and b3StoryFoes() (the place and size of each monster).
 // Canvas units are the game's 576 x 324. One canvas unit is k screen pixels, k = max(W / 576, H / 324) (cover); screen x = left + x * k and
 // screen y = top + y * k, with the canvas pinned to the bottom of its box (top = bottom - 324 k) and centred across.
-// Short and upright screens keep the old arrangement of the rest of the screen until card c-b3port5; only their frame and spots follow the mock's formulas.
-const B3SB={on:false,stage:false,g:null,key:'',cv:null,fam:{},foe:{},spc:{},ro:null};
+// Every size follows the mock's geo(): a wide screen, a short sideways one (the whole screen is the scene) and an upright one (the scene is a 2 to 1 row under the top edge).
+const B3SB={on:false,g:null,key:'',cv:null,fam:{},foe:{},spc:{},ro:null};
 // The mock's constants D (app.js), in design pixels at 951 x 648.
 const B3SB_D={turns:{x:12,y:15,w:446,h:63},toolsR:18,bar:{x:373,w:280,top:76,bottom:476,wider:40},plate:{x:96,y:466,w:255},mi:{x:127,y:473,w:238},combo:{x:35,y:546,w:390,h:96},cards:{x:460,y:554,w:435,h:78}};
 // The family's spots (centre x, feet y) and heights, from the comp; three members take the first, second and a spot between the third and fourth.
@@ -31,6 +31,8 @@ const B3SB_FORM={right:310,
   f:{1:[[258,420]],2:[[262,335],[246,488]],3:[[264,300],[210,404],[264,512]]},
   b:{1:[[96,404]],2:[[98,318],[84,472]]},
   boss:{at:[170,414],w:128,f:{1:[[268,480]],2:[[268,322],[266,496]],3:[[268,322],[266,496],[268,410]]},b:{1:[[62,402]],2:[[62,304],[58,476]]}}};
+// short and upright screens (the mock's FOE_F and FOE_B, as in the mock's foePos): several monsters stand where the first comp put them, 104 wide in the Front row and 96 in the Back.
+const B3SB_FOE_F={1:[[300,400]],2:[[320,300],[262,430]],3:[[330,245],[228,330],[330,415]]},B3SB_FOE_B={1:[[118,340]],2:[[112,270],[118,400]]};
 const B3SB_BACK_STEP=14;   // a member whose row changed after the fight began steps this many canvas units back (or forward): Gate Change still shows on the field
 
 // ---------- geometry (the mock's geo(), with the battle's own state in place of the mock's) ----------
@@ -89,55 +91,46 @@ function b3StoryGeo(RW,RH,sf) {
 }
 
 // ---------- the frame and the standing spots ----------
-// The box the canvas fills, in battle-screen pixels. Wide and short screens: the whole screen. Upright: the scene row of the screen's own grid,
-// until card c-b3port5 gives the upright screen its own arrangement.
+// The box the canvas fills, in battle-screen pixels. Wide and short screens: the whole screen. Upright: the mock's 2 to 1 scene row under the top edge (the canvas is 16:9, pinned to the bottom of it).
 function b3StoryBox(g,B) {
   if(g.mode!=='up') return {x:0,y:0,w:B.clientWidth,h:B.clientHeight};
-  const st=B.querySelector('#b3-app .battle-stage'); return {x:st.offsetLeft,y:st.offsetTop,w:st.offsetWidth,h:st.offsetHeight};
+  return {x:0,y:g.scene.y,w:g.scene.w,h:g.scene.h};
 }
 // Called on every render and every resize while a Battle 3 fight is on screen. Returns the geometry.
 function b3StoryPlace() {
   const B=$('battle'),app=$('b3-app'),layer=$('b3-bar'); if(!B3SB.on||!B||!app||!layer||!B.clientWidth||!B.clientHeight) return null;
   const sf=b3StorySafe(),g=b3StoryGeo(B.clientWidth,B.clientHeight,sf);
-  if(g.mode==='up') {   // the canvas is 16:9 and the mock's scene row 2:1: the plate, cards, Combo bar and the list's sheet start under the picture where it really ends, so nothing covers a monster
-    const st=B.querySelector('#b3-app .battle-stage'),d=st?st.offsetTop+st.offsetHeight-(g.scene.y+g.scene.h):0;
-    if(d>0) { g.plate.y+=d; g.cards.y+=d; g.combo.y+=d; g.sheet.y+=d; g.sheet.h=Math.max(60,g.sheet.h-d); g.scene.h+=d; }
-  }
   B3SB.g=g;
   // the layer that holds the turn bar and the tools: the design, scaled by z, over the whole screen
   Object.assign(layer.style,{left:'0px',top:'0px',width:g.W+'px',height:g.H+'px',transform:g.z===1?'':'scale('+g.z+')'});
   app.classList.toggle('sb-wide',g.mode==='wide'); app.classList.toggle('sb-short',g.mode==='short'); app.classList.toggle('sb-up',g.mode==='up');
-  B3SB.stage=g.mode==='wide';   // short and upright screens keep the old arrangement of the scene and the standing spots until card c-b3port5 (the packed forms); only the turn bar and tools are the storybook's
-  // short and upright screens keep the old grid: its bar row is made as tall as the new turn bar, and on a short screen the tools stand left of the old side column
-  if(g.mode==='wide') app.style.removeProperty('--bx-barh'); else app.style.setProperty('--bx-barh',Math.ceil((g.turns.y+g.turns.h+4)*g.z)+'px');
   let toolsR=g.tools.r;
   const tl=$('b3-tools'); if(tl) Object.assign(tl.style,{right:(g.W-toolsR)+'px',top:g.tools.y+'px',left:'auto'});
   if(g.mode!=='wide'&&tl&&tl.offsetWidth>0) g.turns.w=Math.max(120,Math.floor(toolsR-tl.offsetWidth/g.z-g.turns.x-8));   // short and upright: the turn bar fills the room up to the tools (more faces, so a boss's wind-up badge stays on it) and stops short of them
-  // the list's host: on a wide screen the side strip is empty (the list is in the design layer); on short and upright screens (card c-b3port5 packs them) it is docked where the mock puts it
+  // the list's host: on a wide screen the side strip is empty (the list is in the design layer); on short and upright screens it is docked where the mock puts it
   // (the sheet under the combo on an upright screen, the list's own place on a short one)
   const sd=$('b3-side');
   if(g.mode!=='wide') {
     const r=g.mode==='up'?g.sheet:{x:g.bar.x,y:g.bar.top,w:g.bar.w,h:Math.max(60,g.bar.bottom-g.bar.top)};
-    sd.style.cssText='display:flex;flex-direction:column;min-height:0;min-width:0;grid-area:1/1/-1/-1;position:absolute;left:'+r.x+'px;top:'+r.y+'px;width:'+r.w+'px;height:'+r.h+'px;right:auto;bottom:auto;z-index:21';
+    sd.style.cssText='display:flex;flex-direction:column;min-height:0;min-width:0;position:absolute;left:'+r.x+'px;top:'+r.y+'px;width:'+r.w+'px;height:'+r.h+'px;right:auto;bottom:auto;z-index:21';
   }
   else sd.style.cssText='display:none';
   // the canvas: cover, pinned to the bottom of its box
   const st=app.querySelector('.battle-stage'),cv=$('battle-canvas'),box=b3StoryBox(g,B);
-  if(g.mode!=='wide') { st.style.cssText=''; cv.style.cssText=''; }
-  else { st.style.cssText='grid-area:1/1/-1/-1;position:absolute;left:0;top:0;width:'+box.w+'px;height:'+box.h+'px;aspect-ratio:auto;overflow:hidden'; }
+  { st.style.cssText='position:absolute;left:'+box.x+'px;top:'+box.y+'px;width:'+box.w+'px;height:'+box.h+'px;aspect-ratio:auto;overflow:hidden'; }
   const k=Math.max(box.w/576,box.h/324),cw=576*k,ch=324*k,left=box.x-(cw-box.w)/2,top=box.y+box.h-ch;
-  if(g.mode==='wide') cv.style.cssText='position:absolute;display:block;max-width:none;max-height:none;margin:0;aspect-ratio:auto;left:'+(left-box.x)+'px;top:'+(top-box.y)+'px;width:'+cw+'px;height:'+ch+'px';
+  cv.style.cssText='position:absolute;display:block;max-width:none;max-height:none;margin:0;aspect-ratio:auto;left:'+(left-box.x)+'px;top:'+(top-box.y)+'px;width:'+cw+'px;height:'+ch+'px';
   const cvx={k,left,top,box};
   const key=[g.mode,g.z.toFixed(4),g.W.toFixed(1),g.H.toFixed(1),k.toFixed(4),left.toFixed(1),top.toFixed(1),g.ks.toFixed(4),B3.F?B3.F.party.length+':'+B3.F.foes.length+':'+B3.F.party.map(b3StoryIdleVis).join(','):''].join('|');
   B3SB.cv=cvx;
-  if(key!==B3SB.key) { B3SB.key=key; b3StoryFamilySpots(); if(B3.F&&B3P.foe&&B3SB.stage) b3StoryFoes(); }
+  if(key!==B3SB.key) { B3SB.key=key; b3StoryFamilySpots(); if(B3.F&&B3P.foe) b3StoryFoes(); }
   return g;
 }
 // screen pixels (battle-screen box) to canvas units
 const b3StoryW=(sx,sy)=>({x:(sx-B3SB.cv.left)/B3SB.cv.k,y:(sy-B3SB.cv.top)/B3SB.cv.k});
 // The family: the mock's SLOT table for the party's size, in the party's order. fam[key] = {cx, base (canvas units), fs (figure scale), slotCx}.
 function b3StoryFamilySpots() {
-  const g=B3SB.g,F=B3.F; B3SB.fam={}; if(!g||!F||!B3SB.stage) return;
+  const g=B3SB.g,F=B3.F; B3SB.fam={}; if(!g||!F) return;
   const n=F.party.length,T=B3SB_SLOT[Math.min(4,n)],z=g.z;
   if(!B3P.row0||B3P.row0._f!==F) { B3P.row0={_f:F}; for(const u of F.party) B3P.row0[u.key]=u.row; }   // the row each member began in: the comp's spots are for these
   F.party.forEach(u=>{
@@ -171,17 +164,22 @@ function b3Sp(u) {
 // The monsters: the mock's FOE_ONE (one monster), FOE_F (Front row) and FOE_B (Back row) tables. Sets the place and size of every monster already laid out
 // by b3LayoutFoes (engine/b3-play.js), which keeps the animation state; the sizes keep what the old layout gave each monster (a boss is larger).
 function b3StoryFoes() {
-  const g=B3SB.g,F=B3.F; if(!g||!F||!B3SB.on||!B3SB.stage) return;
+  const g=B3SB.g,F=B3.F; if(!g||!F||!B3SB.on) return;
   const z=g.z,fr=F.foes.filter(f=>f.row!=='back'&&B3P.foe[f.key]&&!f.add),bk=F.foes.filter(f=>f.row==='back'&&B3P.foe[f.key]&&!f.add),n=fr.length+bk.length;
   const put=(f,at,want,one)=>{ const L=B3P.foe[f.key]; if(!L) return;
     const rel=(L.def.shrink||1)*(b3Look(f).size||(f.D&&f.D.size)||(f.D&&f.D.role==='boss'&&!f.add?B3_BOSS_SIZE:1)),spW=L.def.sprite[0].length;
     let wd=one?(B3SB_FOE_W[f.id]?B3SB_FOE_W[f.id]:Math.min(want*rel,B3SB_FOE_ONE_MAX)):want;   // several monsters: every one is as wide as the mock draws it (H1), a boss wider
     let cx=g.sxL(at[0]);
-    if(!one) { const wp=wd*g.ks,lim=g.sxL(B3SB_FORM.right); let x=cx-wp/2; if(x+wp>lim) x=lim-wp; if(x<g.x0+6) x=g.x0+6; cx=x+wp/2; }
+    if(!one&&g.mode==='wide') { const wp=wd*g.ks,lim=g.sxL(B3SB_FORM.right); let x=cx-wp/2; if(x+wp>lim) x=lim-wp; if(x<g.x0+6) x=g.x0+6; cx=x+wp/2; }   // (the mock clamps a formation on wide screens only)
     // a hovering monster (a Skeeter Swarm) is lifted by the comp's amount (FOE_HOVER, 14 design px); the game's own hover (b3FoeBox) is added on top of py, so it is taken back out here
     const hovU=(B3_FOE_LOOK[L.def.id]||{}).hover||0,hovMock=hovU?B3SB_FOE_HOVER*g.ks*z:0,w=b3StoryW((one?g.sxL(at[0]):cx)*z,g.syB(at[1])*z-hovMock);
     L.px=w.x; L.py=w.y+hovU; L.sc=(wd*g.ks*z/B3SB.cv.k)/spW; };
   if(n===1) { put(fr[0]||bk[0],B3SB_FOE_ONE,B3SB_WANT.one,true); return; }
+  if(g.mode!=='wide') {   // the first comp's tables (the mock's foePos)
+    fr.forEach((f,k)=>put(f,(B3SB_FOE_F[Math.min(3,fr.length)]||B3SB_FOE_F[3])[k%3],104));
+    bk.forEach((f,k)=>put(f,(B3SB_FOE_B[Math.min(2,bk.length)]||B3SB_FOE_B[2])[k%2],96));
+    return;
+  }
   // H1 (wide screens, more than one monster): a Front column near the centre and a Back column to the left, a little higher and at 90%; a living Front-row boss stands between them
   const boss=fr.find(f=>b3Alive(f)&&f.D&&f.D.role==='boss')||null,T=boss?B3SB_FORM.boss:B3SB_FORM,fr2=fr.filter(f=>f!==boss),wf=boss?84:96;
   if(boss) put(boss,B3SB_FORM.boss.at,B3SB_FORM.boss.w,false);
@@ -215,8 +213,8 @@ function b3Set(o) {
 // #b3-list is the mock's #bar: drawn from B3.deck (engine/b3-deck.js) by b3RenderList, which follows the mock's barHtml, sections, secHtml, rowHtml and
 // priceHtml, and its showBar (side note first, the pointer, the 180 ms slide). The class names are the mock's own (.ttl, .pnl, .scr,
 // .sec, .row, .vb, .bdg, .rl, .dsc, .pc2, .wk, .beak, .dscroll); the rules are in b3-book.css.
-// Where it lives: a wide screen puts it in the design layer #b3-bar at the mock's own place (b3StoryGeo's g.bar); a short or upright screen keeps it in the old
-// grid's side column (#b3-side), until card c-b3port5 gives those screens their packed forms.
+// Where it lives: a wide screen puts it in the design layer #b3-bar at the mock's own place (b3StoryGeo's g.bar); a short or upright screen puts it in the
+// side column #b3-side, absolutely placed where the mock puts it (g.sheet upright, g.bar short).
 // A group of the deck: basic is the BASIC row, main the first Vibe, pocket the second, any (Pick-Me-Up) and ruckus (a Combo) a badge of their own; a Combo
 // shows only while it is highlighted (a Combo is chosen on the Combo bar's marks, b3RenderCombo). A free Skill's list is one Free section.
 // ================================================================================================================================
@@ -328,12 +326,12 @@ function b3RenderList() {
   const scr=el.querySelector('.scr');
   // a render that comes while the 180 ms slide is still running (the screen draws several times per turn) must not cut it short: it leaves the left edge alone
   const sliding=wide&&BL.slideAt&&performance.now()-BL.slideAt<260&&BL.x===r.x;
-  if(wide) Object.assign(el.style,{width:r.w+'px',top:r.top+'px',maxHeight:(r.bottom-r.top)+'px',height:'auto'});
-  if(wide&&!sliding) el.style.left=r.x+'px';
+  if(wide) { Object.assign(el.style,{width:r.w+'px',top:r.top+'px',maxHeight:(r.bottom-r.top)+'px',height:'auto'}); if(!sliding) el.style.left=r.x+'px'; }   // (b3port5: the else belonged to the first if, so a render during the slide wiped the width and the top and the list jumped to the corner)
   else { el.style.left=el.style.top=el.style.width=el.style.maxHeight=el.style.height=''; }
   // rows sit inside sections, so the highlighted row is measured against the scroll box
   const hiEl=scr.querySelector('.row.hi'),ds=scr.querySelector('.dsc.open');
-  if(hiEl) { const sr=scr.getBoundingClientRect(),z=(g&&g.z)||1,y0=sr.top-scr.scrollTop*z,top=(hiEl.getBoundingClientRect().top-y0)/z-6,bot=((ds&&!side?ds:hiEl).getBoundingClientRect().bottom-y0)/z+8;
+  if(hiEl) { const abs=e=>{ let y=0; for(let n=e;n;n=n.offsetParent) y+=n.offsetTop; return y; },inS=e=>abs(e)-abs(scr)-scr.clientTop,   // layout positions, not screen rectangles: the rotated iPhone turns the screen's axes
+      top=inS(hiEl)-6,bt=ds&&!side?ds:hiEl,bot=inS(bt)+bt.offsetHeight+8;
     if(bot>scr.scrollTop+scr.clientHeight) scr.scrollTop=bot-scr.clientHeight; if(top<scr.scrollTop) scr.scrollTop=top; }
   const upd=()=>{ const m=el.querySelector('.more'),left=scr.scrollHeight-scr.clientHeight-scr.scrollTop>6;
     if(left&&!m) { const e=document.createElement('span'); e.className='more'; e.textContent=W.moreBelow; el.querySelector('.pnl').appendChild(e); } else if(!left&&m) m.remove(); };
@@ -370,7 +368,7 @@ function b3PlaceScroll(bar,scr,g,r,rib,det,moved) {
   if(dr.bottom>lim) { top=Math.max(4-B.top/z,top-(dr.bottom-lim)/z); d.style.top=top+'px'; }
   const key=B3.actor.key+':'+B3.sel+':'+B3.F.turnLog.length+':'+det; if(moved||BL.key===key) d.classList.add('still'); BL.key=key;
 }
-// Where the list lives: a wide screen puts it in the design layer; a short or upright screen keeps it in the old grid's side column.
+// Where the list lives: a wide screen puts it in the design layer; a short or upright screen puts it in #b3-side, which is placed at the mock's own spot.
 function b3ListHome(g) {
   const el=$('b3-list'); if(!el) return;
   const want=g&&g.mode==='wide'?$('b3-bar'):$('b3-lw'); if(want&&el.parentNode!==want) { want.appendChild(el); BL.x=null; }

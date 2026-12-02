@@ -226,14 +226,16 @@ def open_mock(pg, st):
         pg.evaluate("(n)=>{ const S=window.__STORY.S; S.party=S.party.slice(0,n); S.actor=S.party[Math.min(1,n-1)]; window.__STORY.render(); }", cut); pg.wait_for_timeout(300)
     if st in ('start', 'tom'):   # the game's fight is at Rank 2 (two Skills per Vibe, the Rank line, the Rank dots): the mock is put at Rank 2 too
         pg.evaluate("()=>{ window.__STORY.S.rank=2; window.__STORY.render(); }"); pg.wait_for_timeout(300)
+    pg.add_style_tag(content='#bar .tsub{display:none!important}')   # deckfit1 (Tom 12-01): the game's list has no Rank line, so the mock's is hidden for the comparison
+    pg.evaluate("()=>{ window.__STORY.render(); }"); pg.wait_for_timeout(300)
 
 # Party states (R23): only where the family stands is compared, the rest of the screen depends on whose turn it is.
 PARTY_STATES = {'three': ['grace', 'tom', 'rose'], 'nara': ['tom', 'tnb', 'nara'], 'two': ['grace', 'tom'], 'one': ['grace']}
 STATES3 = ('combo65', 'combo100', 'windup', 'status', 'aim_mem', 'aim_all')   # stage 3's own states: only stage 3's rows are compared there (the turn order of the mock's sample fight is not the game's)
 
-def compare(state, M, G):
+def compare(state, M, G, keys=None, tag5=''):
     n = 0; cur = [0]
-    def miss(m): fail(m)
+    def miss(m): fail(tag5 + m)
     def edge_row(label, a, b, edges, tag):
         nonlocal n
         n += 1
@@ -246,6 +248,7 @@ def compare(state, M, G):
         if stg > STAGE: continue
         if state in STATES3 and stg < 3: continue
         cur[0] = stg
+        if keys is not None and key not in keys: continue
         if state in PARTY_STATES and key != 'fam' and key not in CARD_KEYS: continue
         if key.startswith('X'):
             MX, GX = M.get('x') or {}, G.get('x') or {}
@@ -279,6 +282,7 @@ def compare(state, M, G):
         else:
             edge_row(label, M['rects'].get(key), G['rects'].get(key), edges, '')
     for stg, label, key in STYLES:
+        if keys is not None: break
         if stg > STAGE: continue
         if state in STATES3: continue
         cur[0] = stg
@@ -1050,10 +1054,81 @@ def check_size4(br, name, w, h, rot):
     if rot: pg.evaluate("()=>{ if(layout.rotated) toggleLayout(); }")
     ctx.close()
 
+# ---------------- stage 5: the other sizes (c-b3port5; plan E7, F6) ----------------
+# Where everyone stands and the cards, the Combo bar, the plate and the small plates are compared with the mock at the other sizes, 6 px (the turn bar and the list are not:
+# the game keeps the Speed, Win now and Exit tags the mock leaves off on a narrow screen, and the list steps to the acting member). Then at every one of the six sizes and the
+# rotated iPhone the game's own screen is held to the checks of tools/b3_layout_test.py (nothing off the screen, nothing cut, nothing under 12.5 px).
+KEYS5 = ('fam', 'foe', 'X:combo', 'X*:cards', 'X*:cardf', 'X*:cardn', 'X*:cardhp', 'X*:cardp', 'X:plate', 'X*:pills')
+STATES5 = ('start', 'five', 'aim_all', 'status', 'combo65', 'windup', 'three')
+SIZES5 = [('desktop', 1440, 900), ('fold-up', 466, 657), ('fold-side', 678, 445), ('ip-up', 393, 852), ('ip-side', 852, 393)]
+def check_stage5(br):
+    global TOL
+    rows = 0
+    for name, w, h in SIZES5:
+        print('size', name, w, h, '(parity)')
+        mk = br.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1); mp = mk.new_page(); gm = br.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1); gp = gm.new_page()
+        errs = []; gp.on('pageerror', lambda e: errs.append(str(e)))
+        gp.goto(f'http://127.0.0.1:{PORT}/index.html'); gp.wait_for_function("()=>window.__LE&&window.__LE.b3Lab", timeout=60000)
+        for state in STATES5:
+            open_mock(mp, state); open_game(gp, state)
+            M = mp.evaluate(MOCK_JS); G = gp.evaluate(GAME_JS)
+            M['x'] = mp.evaluate(X_JS, ['#cards', '#combo', '#plate', '#strips']); G['x'] = gp.evaluate(X_JS, ['#b3-cards', '#b3-combo', '#b3-plate', '#b3-strips'])
+            TOL = 6 * max(1, min(w / W0, h / H0))   # 6 px at the Duo; a bigger screen draws everything bigger, so a sprite's few px of shape difference grows with it
+            rows += compare(state, M, G, KEYS5, f'{name} {w}x{h} / ')
+            TOL = 6
+        ok(not errs, f'{name}: page errors {errs[:2]}')
+        gm.close(); mk.close()
+    print(f'{rows} rows compared at the other sizes')
+
+# ---------------- R26 and R27 (built by c-b3port5: card 4 had handed them on and no card held them) ----------------
+R26_JS = r"""async () => {
+  const wait = ms => new Promise(r => setTimeout(r, ms)), co = () => document.getElementById('b3-co'), F = B3.F, t = F.party[1], out = {};
+  coClear(); B3.view.bar = B3.view.bar || [];
+  const seen = {}, t0 = performance.now(), sample = () => { for (const e of co().children) { const cl = e.className.split(/\s+/), k = cl.slice(0, 2).join(' ') + (cl.includes('stamp') || cl.includes('rib') ? ' ' + cl.slice(2).filter(x => x !== 'out').join(' ') : '') + '|' + (e.textContent || '').trim(); if (!(k in seen)) seen[k] = Math.round(performance.now() - t0); } };
+  const iv = setInterval(sample, 30);
+  const v = B3.view.u[t.key]; v.hp = 12; t.hp = 12;
+  b3Show({t: 'hit', tgt: t.key, dmg: 12, hp: 0, flavor: 'clobber', src: F.foes[0].key}); b3Show({t: 'ko', tgt: t.key});
+  await wait(900); out.cardGrey = !!document.querySelector('#b3-cards .pc[data-key="' + t.key + '"].ko');
+  out.ko = {...seen}; for (const k of Object.keys(seen)) delete seen[k]; coClear();
+  const t1 = performance.now(); const sample2 = () => {};
+  b3Show({t: 'revive', src: F.party[0].key, tgt: t.key, hp: 30, pep: 3, bar: B3.view.bar});
+  await wait(900); clearInterval(iv); out.revive = {...seen}; out.cardLive = !document.querySelector('#b3-cards .pc[data-key="' + t.key + '"].ko');
+  return out; }"""
+def check_r26(gp):
+    open_game(gp, 'start')
+    o = gp.evaluate(R26_JS)
+    ko = o['ko']; keys = list(ko)
+    num = [k for k in keys if k.startswith('co num')]; stamp = [k for k in keys if 'stamp slate' in k and 'Knocked out!' in k]
+    ok(bool(num), f'R26: no number on a knock-out {keys}')
+    ok(bool(stamp), f'R26: no slate "Knocked out!" stamp {keys}')
+    if num and stamp: ok(ko[stamp[0]] > ko[num[0]], f'R26: the stamp is not after the number ({ko[num[0]]} ms, {ko[stamp[0]]} ms)')
+    ok(o['cardGrey'], 'R26: the knocked-out member\'s card does not grey')
+    rv = o['revive']; rk = list(rv)
+    rib = [k for k in rk if k.startswith('co rib') and 'Pick-Me-Up' in k]; heal = [k for k in rk if k.startswith('co num') and '+30' in k]; gold = [k for k in rk if 'stamp gold' in k and 'Back up' in k]
+    ok(bool(rib), f'R26: no Pick-Me-Up banner on a revive {rk}'); ok(bool(heal), f'R26: no green +30 on a revive {rk}'); ok(bool(gold), f'R26: no gold "Back up!" stamp on a revive {rk}')
+    if heal and gold: ok(rv[gold[0]] > rv[heal[0]], f'R26: "Back up!" is not after the number ({rv[heal[0]]} ms, {rv[gold[0]]} ms)')
+    ok(o['cardLive'], 'R26: the revived member\'s card is still grey')
+
+R27_JS = r"""async () => {
+  const wait = ms => new Promise(r => setTimeout(r, ms)), F = B3.F; F.cfg.reserve = ['tnb', 'amy', 'boppy', 'justin']; F.repick = {phase: 2}; b3RepickStart(); await wait(1500);
+  B3R.pick = F.party.map(p => p.id).slice(0, 3).concat(['amy']); const names = [b3Name(F.party[3].key)];
+  b3RepickDone(); const seen = []; for (let i = 0; i < 30; i++) { await wait(60); const r = document.querySelector('#b3-co .rib'); if (r) { seen.push(r.textContent.trim()); break; } }
+  return {seen, names, list: !!document.querySelector('#b3-list.show'), panel: !!document.getElementById('b3-repick')}; }"""
+def check_r27(gp):
+    open_game(gp, 'start')
+    o = gp.evaluate(R27_JS)
+    ok(o['seen'] and o['seen'][0] == 'Amy tags in!', f'R27: the tag-in banner for one newcomer should read "Amy tags in!", got {o["seen"]}')
+    ok(not o['panel'], f'R27: the pick-your-four panel is still open under the banner {o}')
+
 def main():
     rows = 0
     with sync_playwright() as p:
         br = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+        if '--only5' in sys.argv:   # stage 5 alone, for a quick run while building it (--r only: just R26 and R27)
+            if '--r' in sys.argv:
+                gm5 = br.new_context(viewport={'width': W0, 'height': H0}, device_scale_factor=1); gp5 = gm5.new_page(); gp5.goto(f'http://127.0.0.1:{PORT}/index.html'); gp5.wait_for_function("()=>window.__LE&&window.__LE.b3Lab", timeout=60000)
+                check_r26(gp5); check_r27(gp5); br.close(); print('ALL PASS' if not fails else f'{len(fails)} FAILED'); sys.exit(1 if fails else 0)
+            check_stage5(br); br.close(); print('ALL PASS' if not fails else f'{len(fails)} FAILED'); sys.exit(1 if fails else 0)
         if '--only4' in sys.argv:   # the checks of stage 4 alone, for a quick run while building it
             check_stage4(br)
             if '--sizes' in sys.argv:
@@ -1091,6 +1166,10 @@ def main():
         if STAGE >= 2: check_stage2_duo(br); check_casual_and_places(br)
         if STAGE >= 3: check_stage3(br); check_purge()
         if STAGE >= 4: check_stage4(br)
+        if STAGE >= 5:
+            gm5 = br.new_context(viewport={'width': W0, 'height': H0}, device_scale_factor=1); gp5 = gm5.new_page(); gp5.goto(f'http://127.0.0.1:{PORT}/index.html'); gp5.wait_for_function("()=>window.__LE&&window.__LE.b3Lab", timeout=60000)
+            check_r26(gp5); check_r27(gp5); gm5.close()
+        if STAGE >= 5 and not QUICK: check_stage5(br)
         if not QUICK:
             for name, w, h, rot in SIZES:
                 print('size', name, w, h, 'rotated' if rot else ''); check_size(br, name, w, h, rot)

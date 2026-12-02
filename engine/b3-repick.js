@@ -53,6 +53,9 @@ function b3RepickDone() {
   const r=b3Repick(F,B3R.pick.slice());
   if(!r.ok) { b3Sfx('nope'); return; }
   b3RepickClose(); b3RepickPlay(r.beats);
+  // R27: the tag-in banner, the list folded (the swap plays with nobody choosing); the names are those who come in
+  const rp=r.beats.find(x=>x.t==='repick'),nm=rp?rp.inn.map(k=>b3Name(k)):[];
+  if(typeof coRibbon==='function') b3After(.05,()=>coRibbon(nm.length?(nm.length>1?B3_FORECAST.tagIn:B3_FORECAST.tagIn1).replace('{n}',nm.join(' and ')):B3_FORECAST.sameFour,'herald'));
 }
 // The swap is played (the new faces walk in), then the fight waits for the newcomers' pictures, 5 seconds at most, like the opening does.
 function b3RepickPlay(beats) {
