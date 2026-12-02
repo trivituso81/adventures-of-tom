@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
-"""cut_icecream.py (candystageb): cut Ice Cream Fling's two flying things out of Tom's own fling video, as pictures on flat magenta
-for tools/clip-bake/bake_stage.py (the game draws both; the video shows them only until they leave Rose's hands).
+"""cut_icecream.py (candystageb): cut Ice Cream Fling's flying cone out of Tom's own fling video, as a picture on flat magenta
+for tools/clip-bake/bake_stage.py (the game draws it; the video shows it only until it leaves Rose's hands).
 
-  python3 tools/clip-bake/cut_icecream.py <fling.mp4> --tower 44 --cone 48 [--out art/raw/stage] [--anchors]
+  python3 tools/clip-bake/cut_icecream.py <fling.mp4> --cone 48 [--out art/raw/stage] [--anchors]
 
-  tower  the five-scoop tower, from video frame --tower (the last picture on which it still stands on the cone): the cream scoops
-         (low colour, light) with their sprinkles filled in, nothing else.
   cone   the empty waffle cone, from video frame --cone (the picture in which it is alone above her open hands). Her fingers cover the
          cone's tip, so the cone is cut as the shape its two sides make down to a point: the visible rows keep their own pixels and the
          hidden tip rows are filled from the rows above them, squeezed to the cone's width (at game size the cone is about 22 px tall).
-Writes <out>/rose-tower.png and <out>/rose-cone.png. With --anchors it prints where each thing's middle sits on Rose in the units of
+Writes <out>/rose-cone.png. With --anchors it prints where the cone's middle sits on Rose in the units of
 stage.anchors ([rows left of her middle, rows above her feet]; her standing outline is video frame 0 of --stand VIDEO, 83 rows tall)."""
 import argparse, os, subprocess, sys, tempfile
 import numpy as np
@@ -21,16 +19,6 @@ import bake_clip as bc
 def frame(video, n):
     d = tempfile.mkdtemp(); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', video, '-vf', 'select=eq(n\\,%d)' % n, '-frames:v', '1', d + '/f.png'], check=True)
     return np.asarray(Image.open(d + '/f.png').convert('RGB'))
-
-def tower(a):
-    m = bc.key(a)[..., 3] > 128
-    f = a.astype(float); mx = f.max(2); sat = (mx - f.min(2)) / (mx + 1e-6)
-    cream = m & (sat < .32) & (mx > 185)
-    lab, n = ndi.label(ndi.binary_dilation(cream, iterations=2))
-    if not n: sys.exit('no cream scoops found')
-    sz = ndi.sum(cream, lab, range(1, n + 1))
-    t = ndi.binary_fill_holes(ndi.binary_closing(lab == 1 + int(np.argmax(sz)), iterations=6))
-    return t
 
 def cone(a, rows=(0, 0)):
     m = bc.key(a)[..., 3] > 128
@@ -75,16 +63,15 @@ def save(img, mask, path, pad=40):   # a wide margin: the colour key reads the t
     Image.fromarray(o[y0:y1, x0:x1]).save(path); return (xs.min(), ys.min(), xs.max(), ys.max())
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('video'); ap.add_argument('--tower', type=int, required=True); ap.add_argument('--cone', type=int, required=True)
+    ap = argparse.ArgumentParser(); ap.add_argument('video'); ap.add_argument('--cone', type=int, required=True)
     ap.add_argument('--out', default='art/raw/stage'); ap.add_argument('--stand', default=''); ap.add_argument('--fig-rows', type=float, default=83)
     A = ap.parse_args(); os.makedirs(A.out, exist_ok=True)
-    at = frame(A.video, A.tower); t = tower(at); bt = save(at, t, A.out + '/rose-tower.png')
     ac = frame(A.video, A.cone); c, img, (top, apex) = cone(ac); bc_ = save(img, c, A.out + '/rose-cone.png')
-    print('tower box', bt, 'cone box', bc_, 'cone rim row', top, 'apex row', apex)
+    print('cone box', bc_, 'cone rim row', top, 'apex row', apex)
     if A.stand:
         sv, sf = A.stand.rsplit(':', 1); k = bc.key(frame(sv, int(sf))); ys, xs = np.where(k[..., 3] > 128)
         feet, tp, mid = ys.max() + 1, ys.min(), (xs.min() + xs.max() + 1) / 2; ppr = (feet - tp) / A.fig_rows
-        for name, b in (('tower', bt), ('cone', bc_)):
+        for name, b in (('cone', bc_),):
             cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
             print('anchor', name, [round((mid - cx) / ppr, 1), round((feet - cy) / ppr, 1)], 'size in rows', round((b[2] - b[0]) / ppr, 1), 'x', round((b[3] - b[1]) / ppr, 1))
 if __name__ == '__main__':

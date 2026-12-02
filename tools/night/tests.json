@@ -1829,6 +1829,12 @@
    "cmd": "python3 -I tools/b3_golden_test.py --quick",
    "group": "g6",
    "minutes": 20
+  },
+  {
+   "id": "battle_zones_test",
+   "cmd": "python3 -I tools/battle_zones_test.py --quick",
+   "group": "g1",
+   "minutes": 1
   }
  ]
 }

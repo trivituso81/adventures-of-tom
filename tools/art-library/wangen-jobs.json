@@ -2769,25 +2769,5 @@
    "px": 256
   },
   "why": "movefile1 (Tom 2026-11-30): a picture the game draws from the move file. Same job shape as stage-rose-lamby: one picture, flat magenta background, keyed and baked by the stage baker."
- },
- "stage-rose-scoop": {
-  "rev": 1,
-  "kind": "image",
-  "endpoint": "google/nano-banana-2.1",
-  "est": 0.15,
-  "prompt_file": "tools/art-library/prompts/stage-rose-scoop-v1.txt",
-  "input": {
-   "aspect_ratio": "1:1",
-   "resolution": "1K",
-   "num_images": 1,
-   "output_format": "png"
-  },
-  "stage": {
-   "key": "rose/scoop",
-   "kind": "prop",
-   "bg": "magenta",
-   "px": 256
-  },
-  "why": "movefile1 (Tom 2026-11-30): a picture the game draws from the move file. Same job shape as stage-rose-lamby: one picture, flat magenta background, keyed and baked by the stage baker."
  }
 }

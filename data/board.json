@@ -12982,8 +12982,7 @@
    "next": "Retired: the old way of making a move (one pipeline job per clip, automatic re-rolls) is replaced by the Build tab of the Move Workbench (claude/parts-flow-plan.md). Don't Tell Mom is remade part by part in the Build tab.",
    "wan": {
     "jobs": [
-     "stage-rose-sugarburst",
-     "stage-rose-scoop"
+     "stage-rose-sugarburst"
     ],
     "cap": 4,
     "watch": false,
