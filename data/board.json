@@ -16081,11 +16081,11 @@
    "id": "c-takes-7658b4",
    "tag": "takes-2026-12-01",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Voice Clips",
    "count": 12,
    "title": "Merge 12 new voice takes",
-   "next": "New voice takes were saved on branch takes. Merge them into the game.",
+   "next": "Nothing to merge: every kept take on branch takes is already in the game.",
    "prompt": {
     "what": "Merges the voice takes you recorded on your phone.",
     "before": [
@@ -16139,12 +16139,18 @@
     {
      "d": "2026-12-02",
      "t": "Started: this conversation claimed the card."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Checked branch takes against data/merged-takes.json. Newest take commit is 12-01 19:33 PST and the last merge (ch6write) was 12-02 00:18 PST. The only unmerged kept takes are three older Cathy 'Who wants chocolate?' tries that Tom replaced with a newer kept take (session cvw), which is already merged. The other 12-01 takes were not kept. The older 11-18 to 11-22 sessions are the stale lines already judged stale. Retired the card, nothing pushed to the game."
     }
    ],
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-02",
-   "started_at": "2026-12-02T14:15:57+00:00"
+   "started_at": "2026-12-02T14:15:57+00:00",
+   "after": "nothing for Tom: end",
+   "done": "2026-12-02"
   },
   {
    "id": "t-vltnb1",
