@@ -47,7 +47,7 @@ function b3sdFocusOf(c,t) {
   return {fx:288,fy:200};
 }
 // the most the field may zoom about the monsters while the top of every stack (and the cone's tip) stays on screen
-function b3sdZoomCap(c,t) { if(c.on!=='targets') return 9; let top=1e9; for(const k of c.keys) { try { top=Math.min(top,b3sdGeo(k,t).top); } catch(e) {} } return top>1e8?9:Math.max(1,300/(300-Math.max(0,top-6))); }
+function b3sdZoomCap(c,t) { if(c.on!=='targets'||c.free) return 9; let top=1e9; for(const k of c.keys) { try { top=Math.min(top,b3sdGeo(k,t).top); } catch(e) {} } return top>1e8?9:Math.max(1,300/(300-Math.max(0,top-6))); }
 // b3Draw asks this once a frame: null, or how to move the field ({z, fx, fy, dy})
 function b3sdCam(t) {
   const c=B3SD.cam; let z=Math.min(b3sdZoomAt(t),b3sdZoomCap(c,t)),dy=0;
@@ -88,7 +88,7 @@ function b3sdDo(a,ctx,now) {
     case 'cam': {
       if(a.tug) { B3SD.tug={t0:now,dur:a.dur||.22,px:a.tug}; B3SD.log.push({do:'tug',t:now,px:a.tug}); }
       if(a.zoom) { const old=B3SD.cam,z0=Math.min(b3sdZoomAt(now),b3sdZoomCap(old,now)),cur=b3sdCam(now),f0=cur?{fx:cur.fx,fy:cur.fy}:null;
-        B3SD.cam={from:z0,to:b3sdClamp(a.zoom,1,1.5),t0:now,dur:Math.max(.01,a.in||.3),on:a.on==='targets'?'targets':'self',key:ctx.src,keys:b3sdFoesOf(ctx),f0};
+        B3SD.cam={from:z0,to:b3sdClamp(a.zoom,1,1.5),t0:now,dur:Math.max(.01,a.in||.3),on:a.on==='targets'?'targets':'self',key:ctx.src,keys:b3sdFoesOf(ctx),f0,free:a.free===true};   // lambyhug1: `free: true` is the exact zoom asked (no room kept for a sundae stack)
         B3SD.log.push({do:'cam',t:now,zoom:B3SD.cam.to,on:B3SD.cam.on,in:B3SD.cam.dur}); }
       return true; }
     case 'stepout': { const cur=b3sdStepDx(ctx.src,now); B3SD.step={key:ctx.src,from:cur,to:-(a.px||0),t0:now,dur:Math.max(.01,a.in||.3)}; B3SD.log.push({do:'stepout',t:now,px:a.px||0}); return true; }

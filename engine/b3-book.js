@@ -491,7 +491,7 @@ function b3RenderCombo() {
 function bcFoePos(g) {
   const out={},c=B3SB.cv,z=g.z; if(!c) return out;
   for(const f of B3.F.foes) { if(!B3P.foe[f.key]) continue;
-    const b=b3FoeBox(f.key),hv=(B3_FOE_LOOK[B3P.foe[f.key].def.id]||{}).hover?B3SB_FOE_HOVER*g.ks:0,w=b.w*c.k/z,h=b.h*c.k/z,cx=(c.left+b.x*c.k)/z,feet=(c.top+b.y*c.k)/z;
+    const b=b3FoeBox(f.key),m=coCam(b.x,b.y),hv=(B3_FOE_LOOK[B3P.foe[f.key].def.id]||{}).hover?B3SB_FOE_HOVER*g.ks:0,w=b.w*m.z*c.k/z,h=b.h*m.z*c.k/z,cx=(c.left+m.x*c.k)/z,feet=(c.top+m.y*c.k)/z;   // lambyhug1: where the camera shows it
     out[f.key]={x:cx-w/2,y:feet-h,w,h,cx,feet,ground:feet+hv,back:f.row==='back'}; }
   return out;
 }
@@ -589,12 +589,12 @@ const BF_STAR=(()=>{ let d=''; for(let i=0;i<24;i++) { const r=i%2?33:50,t=(i/24
 // A landed hit on a monster: its damage (a move that hits twice shows the sum) and the tags the hit left (R1). Drawn at once; gone after BF_T ms or when the next turn opens.
 function b3FxHit(key,dmg,tags) {
   const now=performance.now(); B3CO.numAt[key]=now; let h=BF.hits[key];
-  if(!h||now-h.t0>BF_T) h=BF.hits[key]={dmg:0,tags:[],t0:now};
+  if(!h||now-h.t0>BF_T) h=BF.hits[key]={dmg:0,tags:[],t0:now,c0:now,k:BF.big||1};   // lambyhug1: BF.big (set by a move while its hit shows) sizes the damage burst
   h.dmg+=dmg||0; h.t0=now; for(const t of tags||[]) b3FxTag(key,t[0],t[1]);
   b3RenderFx(); clearTimeout(BF.timer); if(!BF.hold) BF.timer=setTimeout(b3FxExpire,BF_T+30);
 }
 function b3FxTag(key,cls,text) {
-  const now=performance.now(); let h=BF.hits[key]; if(!h||now-h.t0>BF_T) h=BF.hits[key]={dmg:0,tags:[],t0:now};
+  const now=performance.now(); let h=BF.hits[key]; if(!h||now-h.t0>BF_T) h=BF.hits[key]={dmg:0,tags:[],t0:now,c0:now};
   if(!h.tags.some(t=>t[1]===text)) h.tags.push([cls,text]); h.t0=now;
   b3RenderFx(); clearTimeout(BF.timer); if(!BF.hold) BF.timer=setTimeout(b3FxExpire,BF_T+30);
 }
@@ -603,10 +603,11 @@ function b3FxClear() { clearTimeout(BF.timer); BF.timer=0; BF.hits={}; b3RenderF
 function b3RenderFx() {
   const box=$('b3-fx'),g=B3SB.g; if(!box) return;
   if(!g||!B3.F||!B3.view||!Object.keys(BF.hits).length) { box.innerHTML=''; return; }
-  const pos=bcFoePos(g); let h='';
-  for(const f of B3.F.foes) { const c=BF.hits[f.key],p=pos[f.key]; if(!c||!p) continue;
-    const big=bcOnBody(p),kk=big?1:Math.max(.5,Math.min(1,p.w/230)),id=(f.D&&f.D.art)||f.id,b=big&&BF_BURST_AT[id]||[.8,.05],ca=big&&BF_CHIPS_AT[id]||[.62,.62],tags=big?c.tags:c.tags.slice(0,1);
-    h+='<div class="fcx land" data-foe="'+f.key+'" style="left:'+p.x+'px;top:'+p.y+'px">'+(c.dmg?'<div class="burst" style="--k:'+kk+';left:'+(p.w*b[0])+'px;top:'+(p.h*b[1])+'px">'+BF_BURST+'<b>'+c.dmg+'</b><span>Damage</span></div>':'')
+  const pos=bcFoePos(g),placed=[]; let h='';
+  for(const f of B3.F.foes.slice().sort((x,y)=>((BF.hits[x.key]||{}).c0||0)-((BF.hits[y.key]||{}).c0||0))) { const c=BF.hits[f.key],p=pos[f.key]; if(!c||!p) continue;
+    const big=bcOnBody(p),kk=(big?1:Math.max(.5,Math.min(1,p.w/230)))*(c.k||1),id=(f.D&&f.D.art)||f.id,b=big&&BF_BURST_AT[id]||[.8,.05],ca=big&&BF_CHIPS_AT[id]||[.62,.62],tags=big?c.tags:c.tags.slice(0,1);
+    let bx=p.w*b[0],by=p.h*b[1]; if((c.k||1)>1) { const W=110*kk,H=84*kk; for(let n=0;n<6&&placed.some(r=>Math.abs(r.x-(p.x+bx))<W&&Math.abs(r.y-(p.y+by))<H);n++) by+=H*.55; placed.push({x:p.x+bx,y:p.y+by}); }   // lambyhug1: a big burst (BF.big) moves down clear of an earlier one
+    h+='<div class="fcx land" data-foe="'+f.key+'" style="left:'+p.x+'px;top:'+p.y+'px">'+(c.dmg?'<div class="burst" style="--k:'+kk+';left:'+bx+'px;top:'+by+'px">'+BF_BURST+'<b>'+c.dmg+'</b><span>Damage</span></div>':'')
       +(tags.length?'<div class="chs" style="--k:'+kk+';left:'+(p.w*ca[0])+'px;top:'+(p.h*ca[1])+'px">'+tags.map(t=>'<span class="cp '+t[0]+'">'+BF_STAR+'<b>'+btEsc(t[1])+'!</b></span>').join('')+'</div>':'')+'</div>'; }
   box.innerHTML=h;
 }
@@ -684,8 +685,10 @@ function coNode(cls,html,x,y,ms) { const box=coLayer(); if(!box) return null; co
 // where a unit stands, in design px
 function coUnit(key) { const g=B3SB.g,c=B3SB.cv; if(!g||!c||!B3.F||!B3.view) return null;
   if(key[0]==='f') { const p=bcFoePos(g)[key]; return p?{cx:p.cx,top:p.y,mid:p.y+p.h*.5,w:p.w,h:p.h,foe:true}:null; }
-  let s; try { s=b3Spot(key); } catch(e) { return null; } if(!s) return null; const z=g.z,top=(c.top+s.top*c.k)/z,base=(c.top+s.base*c.k)/z;
-  return {cx:(c.left+s.x*c.k)/z,top,mid:top+(base-top)*.46,w:90,h:base-top,foe:false}; }
+  let s; try { s=b3Spot(key); } catch(e) { return null; } if(!s) return null; const z=g.z,A=coCam(s.x,s.top),B=coCam(s.x,s.base),top=(c.top+A.y*c.k)/z,base=(c.top+B.y*c.k)/z;
+  return {cx:(c.left+A.x*c.k)/z,top,mid:top+(base-top)*.46,w:90,h:base-top,foe:false}; }
+// lambyhug1: a point of the field as a move's camera shows it (engine/b3-sundae.js b3sdCam, a zoom about a point), so callouts and damage chips stay on their unit while the field is zoomed. z is the zoom.
+function coCam(x,y) { let c=null; try { c=typeof b3sdCam==='function'&&typeof B3P!=='undefined'?b3sdCam(B3P.t):null; } catch(e) {} return c?{x:c.fx+(x-c.fx)*c.z,y:c.fy+c.dy+(y-c.fy)*c.z,z:c.z}:{x,y,z:1}; }
 const coClampX=(x,hw)=>{ const g=B3SB.g; return Math.max(g.x0+6+hw,Math.min(g.W-8-hw,x)); };
 const coCrownY=(u,slot)=>Math.max(B3SB.g.y0+B3SB.g.TB+26,u.top-12-slot*25);
 // A. the number on the torso. o: {fl, crit, peeve, heal, sub, miss}

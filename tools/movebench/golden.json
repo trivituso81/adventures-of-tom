@@ -8033,45 +8033,53 @@
     {
      "b": "shield",
      "phase": "move",
-     "t": 6.833,
+     "t": 0.017,
      "tgt": "p0"
     },
     {
      "b": "shield",
      "phase": "move",
-     "t": 6.833,
+     "t": 0.017,
      "tgt": "p1"
     },
     {
      "b": "shield",
      "phase": "move",
-     "t": 6.833,
+     "t": 0.017,
      "tgt": "p2"
     },
     {
      "b": "shield",
      "phase": "move",
-     "t": 6.833,
+     "t": 0.017,
      "tgt": "p3"
+    },
+    {
+     "b": "hit",
+     "phase": "move",
+     "t": 3.583,
+     "tgt": "f0"
     }
    ],
    "effects": [],
-   "end": 10.967,
+   "end": 7.9,
    "faults": [],
    "finished": true,
-   "hit": 1.297,
+   "hit": 3.567,
    "hold": [],
    "id": "move:kingdom_of_ten_thousand_blankets",
    "kind": "move",
-   "len": 10.367,
+   "len": 7.3,
    "loaded": true,
    "run": {
-    "budget": 10,
-    "hitAt": 1.28,
+    "budget": 7.1,
+    "hitAt": 3.55,
     "marks": {
-     "squeeze.peak": 1.92
+     "hold": 4.97,
+     "raise": 3.55,
+     "wonder": 1.42
     },
-    "noVideo": false
+    "noVideo": true
    },
    "sound": [
     {
@@ -8079,283 +8087,31 @@
      "t": 0
     },
     {
-     "name": "charge",
-     "t": 0.017
-    },
-    {
-     "name": "charge",
-     "t": 3.033
-    },
-    {
-     "name": "whoosh",
-     "t": 3.833
-    },
-    {
-     "name": "ding",
-     "t": 6.233
-    },
-    {
-     "name": "heal",
-     "t": 7.633
+     "name": "hitEnemy",
+     "t": 3.583
     }
    ],
-   "stage": [
-    {
-     "amp": null,
-     "do": "say",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 0.017,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "dim",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 0.017,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "spot",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 0.017,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "sfx",
-     "dur": null,
-     "id": null,
-     "sfx": "charge",
-     "t": 0.017,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "glow",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 3.033,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "sfx",
-     "dur": null,
-     "id": null,
-     "sfx": "charge",
-     "t": 3.033,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "sprinkles",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 3.033,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "fly",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 3.833,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "fly",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 3.833,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "sfx",
-     "dur": null,
-     "id": null,
-     "sfx": "whoosh",
-     "t": 3.833,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "pop",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 4.833,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "pop",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 4.833,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "spot",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 4.833,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "flash",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 6.233,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "sfx",
-     "dur": null,
-     "id": null,
-     "sfx": "ding",
-     "t": 6.233,
-     "text": null
-    },
-    {
-     "amp": 3,
-     "do": "shake",
-     "dur": 0.4,
-     "id": null,
-     "sfx": null,
-     "t": 6.233,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "heart",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 6.833,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "status",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 6.833,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "heart",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 6.933,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "heart",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 7.133,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "glow",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 7.633,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "sfx",
-     "dur": null,
-     "id": null,
-     "sfx": "heal",
-     "t": 7.633,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "fly",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 8.233,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "fly",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 8.233,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "spot",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 8.233,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "dim",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 9.417,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "words",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 9.417,
-     "text": "HUG!"
-    }
-   ],
+   "stage": [],
    "ticks": [
     {
-     "name": "squeeze.peak",
-     "t": 1.937
+     "name": "wonder",
+     "t": 1.437
+    },
+    {
+     "name": "raise",
+     "t": 3.567
+    },
+    {
+     "name": "hold",
+     "t": 4.987
     }
    ],
    "video": [
     {
-     "a": 0.617,
-     "b": 3.133,
-     "k": "video",
-     "label": "rose lamby hug"
+     "a": 0.017,
+     "b": 7.267,
+     "k": "need",
+     "label": "No video yet: standing video"
     }
    ],
    "wind": []

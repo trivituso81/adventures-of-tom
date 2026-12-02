@@ -142,10 +142,11 @@ function b3Show(b) {
     else if(b.tgt[0]==='f') b3FxHit(b.tgt,b.dmg,b3FxTagsOf(b,vu)); else coNum(b.tgt,b.dmg,{fl:b.flavor,crit:b.crit,peeve:b.peeve,sub:b.soak?'Shield took '+b.soak:(b.resist&&!b.peeve?'Resist':'')});   // c-b3port4b (R25): look A on the torso; a Pet Peeve is the heart on a big number
     if(b.tick) coStatus(b.tgt,B3_STATUS[b.tick].short,'info');
     if(b.soak) { vu.sh=b.sh; if(b.tgt[0]==='f') coStamp(b.tgt,'Shield took '+b.soak,'slate'); }
-    if(b.tgt[0]==='f') { const a=B3P.fa[b.tgt],hc=b3cFoeClip(b.tgt,'hit'); a.hurtUntil=now+.7; a.shakeUntil=now+(hc?0:.28); a.flashUntil=own?0:now+.09; b3Sfx('hitEnemy'); }
+    const quiet=typeof b3hgNoSpark==='function'&&b3hgNoSpark();   // lambyhug1: the Group Hug's squash and fleece burst are its hit: no code burst, shake or white flash on the monster
+    if(b.tgt[0]==='f') { const a=B3P.fa[b.tgt],hc=b3cFoeClip(b.tgt,'hit'); a.hurtUntil=now+.7; a.shakeUntil=now+(hc||quiet?0:.28); a.flashUntil=own||quiet?0:now+.09; b3Sfx('hitEnemy'); }
     else { if(b3GuardShown(b.tgt)) B3P.body[b.tgt]={kind:'hit',guard:true,t0:now,dur:.4};   // braced: the guard video takes the hit and slides back a little
       else if(!b3cBodyClip(b.tgt,'hit',true)) B3P.body[b.tgt]={kind:'hit',t0:now,dur:.45}; b3Sfx('hitParty'); }
-    if(!own) B3P.fx.push({kind:'burst',x:b3Spot(b.tgt).x,y:b3Spot(b.tgt).y,color:fl.color,t0:now,dur:.35});
+    if(!own&&!quiet) B3P.fx.push({kind:'burst',x:b3Spot(b.tgt).x,y:b3Spot(b.tgt).y,color:fl.color,t0:now,dur:.35});
   }
   else if(b.t==='miss') { b3Pop(b.tgt,b.why==='dodge'?'DODGE':'MISS','#e8ecf4'); b3Sfx('whoosh'); if(b.tgt[0]!=='f'&&!b3cBodyClip(b.tgt,'dodge')&&b3cVideoOnly(b3Unit(B3.F,b.tgt))) B3P.body[b.tgt]={kind:'dodge',t0:now,dur:B3_DODGE.dur}; if(b.why==='hidden') b3Say(b3Name(b.src)+' cannot find '+b3Name(b.tgt)+'. It misses.'); }
   else if(b.t==='status') {
@@ -362,7 +363,7 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Famil
   // Every time below is written at the old quick pace and stretched by B3_TEMPO (K): at(), the body's keys and poses, things in flight.
   const K=B3_TEMPO,at=(s,fn)=>b3After(s*K,fn);
   const reveal=()=>{ const h=hits[shown++]; if(h) for(const b of h.beats) b3Show(b); };
-  const wrap=()=>{ if(mid) { b3After(.25,done); return; } for(const b of tail) b3Show(b); b3ViewSync(); b3RenderCards(); b3After(.6,done); };
+  const wrap=()=>{ if(mid) { b3After(.25,done); return; } for(const b of tail) b3Show(b); b3ViewSync(); b3RenderCards(); const G=typeof B3G!=='undefined'?B3G.run:null; b3After(G&&G.id===head.id&&typeof G.wrap==='number'?G.wrap:.6,done); };   // lambyhug1: a staged move may name its own wait before the next turn (timing.wrap; Lamby Group Hug: 0)
   const react=i=>{ const R=reacts[i]; if(!R) { wrap(); return; }
     b3Show(R.beats[0]); b3After(.34*K,()=>{ for(const b of R.beats.slice(1)) b3Show(b); b3After(.5*K,()=>react(i+1)); }); };
   const finishNow=()=>{ while(shown<hits.length) reveal(); for(const b of post) b3Show(b); if(reacts.length) b3After(.3*K,()=>react(0)); else wrap(); };
@@ -596,7 +597,9 @@ function b3DrawMember(u,t) {
   B3P.at[u.key]={cx:Math.round(cx),base:Math.round(base),h:Math.round(h),top:Math.round(y)};   // vfxfight1: where a library effect lands on this member
   const idle=fk===B3_BODY.idle&&!CF&&!msStateClip(u.id,'idle'),breath=idle?(.5+.5*Math.sin(t*1.7+u.slot*1.3))*.008:0;
   activeKneelCut=frame===sp.kneel&&!sp.noShift?Math.round(sp.idle.length*.62):0;
-  if(breath) { gfx.save(); gfx.translate(cx,base); gfx.scale(1,1+breath); gfx.translate(-cx,-base); drawSprite(frame,sp.pal,x,y,sp.scale,{flash}); gfx.restore(); }
+  const MT=typeof b3hgMemberTf==='function'?b3hgMemberTf(u.key,t):null;   // lambyhug1: the Group Hug's cozy squeeze and wind lean, about the feet
+  if(MT) { gfx.save(); gfx.translate(cx,base); gfx.transform(MT.sx,0,MT.k*MT.sy,MT.sy,0,0); gfx.translate(-cx,-base); drawSprite(frame,sp.pal,x,y,sp.scale,{flash}); gfx.restore(); }
+  else if(breath) { gfx.save(); gfx.translate(cx,base); gfx.scale(1,1+breath); gfx.translate(-cx,-base); drawSprite(frame,sp.pal,x,y,sp.scale,{flash}); gfx.restore(); }
   else drawSprite(frame,sp.pal,x,y,sp.scale,{flash});
   activeKneelCut=0;
 }

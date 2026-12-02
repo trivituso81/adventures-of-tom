@@ -501,6 +501,10 @@
 #b3-app .co.pill.debuff{border-color:#8e1f3c}.co.pill.debuff b{color:#7a1733}.co.pill.debuff i{background:#8e1f3c}
 #b3-app .co.pill.buff{border-color:#1f7a4c;box-shadow:0 0 0 1px #d9b25a inset,0 1px 2px rgba(30,15,5,.45)}.co.pill.buff b{color:#17603b}.co.pill.buff i{background:#1f9a5c}
 #b3-app .co.pill.info{background:linear-gradient(#f6ead0,#e2cfa2);border-color:#5a3a1a}
+/* lambyhug1: Lamby Group Hug's storybook pills (one per family member) and its one callout high above the monsters' lane */
+#b3-app .co.pill.hugpill b{font-size:11.5px;letter-spacing:.3px}
+#b3-app .co.pill.hugcall{height:30px;padding:0 16px;border-width:2px;border-color:#8a6218;box-shadow:0 0 0 2px #f3dfa6,0 2px 5px rgba(30,15,5,.5)}
+#b3-app .co.pill.hugcall b{font:900 italic 19px/1 var(--s-disp),serif;letter-spacing:.6px;text-transform:none;color:#4a2406}
 @keyframes b3c-copill{from{opacity:0;transform:translate(-50%,40%)}}
 /* D. the stage ribbon under the turn bar */
 #b3-app .co.rib{transform:translate(-50%,0);transform-origin:50% 0;display:flex;align-items:center;animation:b3c-corib .3s ease-out backwards}

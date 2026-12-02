@@ -261,9 +261,6 @@ const B3_STATUS={
   // mark ends when Rose's next turn begins (the same moment the tackle lands).
   lamby_stuck:{id:'lamby_stuck',name:'Lamby Dropped',kind:'mark',group:null,dur:{n:1,unit:'srcBegin'},mods:[],flags:[],
     short:'LAMBY DROPPED',color:'#d9b8f0',weight:3,desc:'Rose threw Lamby at it and he dropped at its feet. When Rose\u2019s next turn begins, she tackles it to get him back.'},
-  // Lamby Group Hug: the hug lasts until Rose's next turn begins, when its warmth wave goes off (a `later` effect).
-  blanket_castle:{id:'blanket_castle',name:'Lamby Hug',kind:'buff',group:null,dur:{n:1,unit:'begin'},mods:[],flags:[],
-    short:'HUG',color:'#ffd27a',weight:5,desc:'Two giant Lambies are hugging the whole family. When Rose\u2019s next turn begins, the warmth rolls out as a Sizzle wave that hits every monster.'},
   // Fort Lamby: nothing on the family can be pushed back on the turn bar while the fort stands (the shield is its own thing).
   pillow_fort:{id:'pillow_fort',name:'Pillow Fort',kind:'buff',group:null,dur:{n:3,unit:'turn'},mods:[],flags:['pushImmune'],
     short:'FORT',color:'#c9d8f0',weight:6,desc:'Pillow fort with Lamby and Backup Lamby on lookout: this family member cannot be pushed back on the turn bar.'},
