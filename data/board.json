@@ -17980,6 +17980,10 @@
      "d": "2026-12-02",
      "t": "Tom (12-02 06:04): \"I approve for you to generate all 30 on your own\". Claude started generating 30 pictures (about $1.20); each one waits for Tom's Approve or Reject.",
      "at": "2026-12-02T14:05:39Z"
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Pictures job: made 30 pictures, QA: 16 of 16, 16 of 16, 15 of 16, 15 of 16, 16 of 16, 16 of 16, 16 of 16, 15 of 16, 16 of 16, 15 of 16, 16 of 16, 16 of 16, 15 of 16, 15 of 16, 16 of 17, 16 of 16, 16 of 16, 16 of 16, 16 of 16, 16 of 16, 15 of 16, 16 of 16, 14 of 16, 15 of 16, 16 of 16, 15 of 16, 16 of 16, 16 of 16, 16 of 16, 16 of 16. Spent about $1.45."
     }
    ],
    "gen": {
@@ -18020,10 +18024,330 @@
     "est": 1.2,
     "mode": "review",
     "run": {
-     "state": "running",
-     "at": "2026-12-02T14:06:00Z",
+     "state": "done",
+     "at": "2026-12-02T14:13:37Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46898663559",
-     "n": 30
+     "made": [
+      "bghd-01-pond-town",
+      "bghd-29-grump-hollow",
+      "bghd-03-school-classroom",
+      "bghd-04-school-cafetorium",
+      "bghd-05-library-stacks",
+      "bghd-06-library-reading-room",
+      "bghd-07-moon-club",
+      "bghd-08-moon-club-dome",
+      "bghd-11-terminal-zero",
+      "bghd-12-gate-zero",
+      "bghd-02-griffith-park",
+      "bghd-18-dinner-table",
+      "bghd-09-car-barn",
+      "bghd-13-studio-backlot",
+      "bghd-10-boiler-room",
+      "bghd-14-soundstage",
+      "bghd-15-oak-park",
+      "bghd-16-inside-the-oak",
+      "bghd-17-oak-crown-canopy",
+      "bghd-28-flight-zero-cabin",
+      "bghd-27-terminal-infinity",
+      "bghd-25-subway-tunnel",
+      "bghd-26-subway-chamber",
+      "bghd-19-glass-tower",
+      "bghd-20-glass-tower-shelves",
+      "bghd-21-glass-tower-vault",
+      "bghd-24-sorting-hall",
+      "bghd-22-glass-tower-pinnacle",
+      "bghd-23a-forever-engine",
+      "bghd-23b-forever-engine-calm"
+     ],
+     "already": [],
+     "skipped": [],
+     "failed": [],
+     "spent": 1.45,
+     "svc": {
+      "bghd-01-pond-town": "xai",
+      "bghd-29-grump-hollow": "xai",
+      "bghd-03-school-classroom": "xai",
+      "bghd-04-school-cafetorium": "xai",
+      "bghd-05-library-stacks": "xai",
+      "bghd-06-library-reading-room": "xai",
+      "bghd-07-moon-club": "xai",
+      "bghd-08-moon-club-dome": "xai",
+      "bghd-11-terminal-zero": "xai",
+      "bghd-12-gate-zero": "xai",
+      "bghd-02-griffith-park": "xai",
+      "bghd-18-dinner-table": "xai",
+      "bghd-09-car-barn": "xai",
+      "bghd-13-studio-backlot": "xai",
+      "bghd-10-boiler-room": "xai",
+      "bghd-14-soundstage": "xai",
+      "bghd-15-oak-park": "xai",
+      "bghd-16-inside-the-oak": "xai",
+      "bghd-17-oak-crown-canopy": "xai",
+      "bghd-28-flight-zero-cabin": "xai",
+      "bghd-27-terminal-infinity": "xai",
+      "bghd-25-subway-tunnel": "xai",
+      "bghd-26-subway-chamber": "xai",
+      "bghd-19-glass-tower": "xai",
+      "bghd-20-glass-tower-shelves": "xai",
+      "bghd-21-glass-tower-vault": "xai",
+      "bghd-24-sorting-hall": "xai",
+      "bghd-22-glass-tower-pinnacle": "xai",
+      "bghd-23a-forever-engine": "xai",
+      "bghd-23b-forever-engine-calm": "xai"
+     },
+     "qa": {
+      "bghd-01-pond-town": {
+       "file": "results/bghd-01-pond-town/20261202T140623.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "bghd-29-grump-hollow": {
+       "file": "results/bghd-29-grump-hollow/20261202T140626.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "bghd-03-school-classroom": {
+       "file": "results/bghd-03-school-classroom/20261202T140628.png",
+       "yes": 15,
+       "of": 16,
+       "failed": [
+        {
+         "id": "f_text",
+         "q": "Is the picture free of letters, words, numbers, watermarks and signatures that the prompt does not ask for?",
+         "why": "many signs with text and clock numbers"
+        }
+       ]
+      },
+      "bghd-04-school-cafetorium": {
+       "file": "results/bghd-04-school-cafetorium/20261202T140701.png",
+       "yes": 15,
+       "of": 16,
+       "failed": [
+        {
+         "id": "f_text",
+         "q": "Is the picture free of letters, words, numbers, watermarks and signatures that the prompt does not ask for?",
+         "why": "banner text TONIGHT! is visible"
+        }
+       ]
+      },
+      "bghd-05-library-stacks": {
+       "file": "results/bghd-05-library-stacks/20261202T140710.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "bghd-06-library-reading-room": {
+       "file": "results/bghd-06-library-reading-room/20261202T140713.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "bghd-07-moon-club": {
+       "file": "results/bghd-07-moon-club/20261202T140743.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "bghd-11-terminal-zero": {
+       "file": "results/bghd-11-terminal-zero/20261202T140757.png",
+       "yes": 15,
+       "of": 16,
+       "failed": [
+        {
+         "id": "f_text",
+         "q": "Is the picture free of letters, words, numbers, watermarks and signatures that the prompt does not ask for?",
+         "why": "Departure board has many words and numbers"
+        }
+       ]
+      },
+      "bghd-08-moon-club-dome": {
+       "file": "results/bghd-08-moon-club-dome/20261202T140755.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "bghd-12-gate-zero": {
+       "file": "results/bghd-12-gate-zero/20261202T140822.png",
+       "yes": 15,
+       "of": 16,
+       "failed": [
+        {
+         "id": "f_text",
+         "q": "Is the picture free of letters, words, numbers, watermarks and signatures that the prompt does not ask for?",
+         "why": "Contains multiple words, times, flight numbers and status text"
+        }
+       ]
+      },
+      "bghd-02-griffith-park": {
+       "file": "results/bghd-02-griffith-park/20261202T140840.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "bghd-18-dinner-table": {
+       "file": "results/bghd-18-dinner-table/20261202T140842.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "bghd-09-car-barn": {
+       "file": "results/bghd-09-car-barn/20261202T140903.png",
+       "yes": 15,
+       "of": 16,
+       "failed": [
+        {
+         "id": "f_text",
+         "q": "Is the picture free of letters, words, numbers, watermarks and signatures that the prompt does not ask for?",
+         "why": "numbers 501, 523, 548 on streetcars"
+        }
+       ]
+      },
+      "bghd-10-boiler-room": {
+       "file": "results/bghd-10-boiler-room/20261202T140935.png",
+       "yes": 15,
+       "of": 16,
+       "failed": [
+        {
+         "id": "p10",
+         "q": "Is the camera viewpoint high, distant, and looking down at about 35 degrees with the back scenery facing straight on and the ground receding evenly as one flat plane?",
+         "why": "Camera is level and straight-on, not looking down 35 degrees"
+        }
+       ]
+      },
+      "bghd-13-studio-backlot": {
+       "file": "results/bghd-13-studio-backlot/20261202T140934.png",
+       "yes": 16,
+       "of": 17,
+       "failed": [
+        {
+         "id": "f_text",
+         "q": "Is the picture free of letters, words, numbers, watermarks and signatures that the prompt does not ask for?",
+         "why": "extra 'SALOON', 'HOTEL', 'STAGE 7' signs beyond prompt"
+        }
+       ]
+      },
+      "bghd-14-soundstage": {
+       "file": "results/bghd-14-soundstage/20261202T140943.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "bghd-16-inside-the-oak": {
+       "file": "results/bghd-16-inside-the-oak/20261202T141018.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "bghd-15-oak-park": {
+       "file": "results/bghd-15-oak-park/20261202T141018.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "bghd-17-oak-crown-canopy": {
+       "file": "results/bghd-17-oak-crown-canopy/20261202T141019.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "bghd-28-flight-zero-cabin": {
+       "file": "results/bghd-28-flight-zero-cabin/20261202T141103.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "bghd-27-terminal-infinity": {
+       "file": "results/bghd-27-terminal-infinity/20261202T141104.png",
+       "yes": 15,
+       "of": 16,
+       "failed": [
+        {
+         "id": "p2",
+         "q": "Is the scene set in a grand airport terminal at dusk?",
+         "why": "Depicts hall with windows, not airport terminal"
+        }
+       ]
+      },
+      "bghd-25-subway-tunnel": {
+       "file": "results/bghd-25-subway-tunnel/20261202T141108.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "bghd-26-subway-chamber": {
+       "file": "results/bghd-26-subway-chamber/20261202T141146.png",
+       "yes": 14,
+       "of": 16,
+       "failed": [
+        {
+         "id": "p3",
+         "q": "Is there warm dust visible in the air?",
+         "why": "No visible warm dust in the air"
+        },
+        {
+         "id": "p9",
+         "q": "Is there a thin slightly darker fringe of earth in soft shade along the bottom edge?",
+         "why": "No darker fringe along bottom edge"
+        }
+       ]
+      },
+      "bghd-19-glass-tower": {
+       "file": "results/bghd-19-glass-tower/20261202T141152.png",
+       "yes": 15,
+       "of": 16,
+       "failed": [
+        {
+         "id": "f_paint",
+         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+         "why": "photorealistic render, not hand-painted"
+        }
+       ]
+      },
+      "bghd-20-glass-tower-shelves": {
+       "file": "results/bghd-20-glass-tower-shelves/20261202T141155.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "bghd-21-glass-tower-vault": {
+       "file": "results/bghd-21-glass-tower-vault/20261202T141223.png",
+       "yes": 15,
+       "of": 16,
+       "failed": [
+        {
+         "id": "f_bg",
+         "q": "Does the background match what the prompt asks for (for a flat color background: one flat color with no gradient, floor, shadow band or scenery)?",
+         "why": "Complex scene with floor, walls and city view"
+        }
+       ]
+      },
+      "bghd-24-sorting-hall": {
+       "file": "results/bghd-24-sorting-hall/20261202T141235.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "bghd-22-glass-tower-pinnacle": {
+       "file": "results/bghd-22-glass-tower-pinnacle/20261202T141235.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "bghd-23a-forever-engine": {
+       "file": "results/bghd-23a-forever-engine/20261202T141306.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      },
+      "bghd-23b-forever-engine-calm": {
+       "file": "results/bghd-23b-forever-engine-calm/20261202T141313.png",
+       "yes": 16,
+       "of": 16,
+       "failed": []
+      }
+     }
     }
    }
   },
