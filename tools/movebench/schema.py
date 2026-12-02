@@ -226,7 +226,7 @@ def check_stage(st,path,C,E,W):
         for k in o:
             if k not in ('name','kind','bg','size','loop','entry','prompt','motion','words','video','px','group'): E.append('%s: unknown field %s'%(q,k))
         if o.get('kind') not in ('prop','obj'): E.append(q+'.kind: prop or obj')
-        if o.get('bg') not in ('magenta','black','flat'): E.append(q+'.bg: magenta, black or flat (a picture on another flat colour, icfinisher1)')
+        if o.get('bg') not in ('magenta','black','flat','flatkey'): E.append(q+'.bg: magenta, black or flat (a picture on another flat colour, icfinisher1)')
         sz=o.get('size')
         if not (isinstance(sz,dict) and len(sz)==1 and (isnum(sz.get('h')) or isnum(sz.get('sw')))): E.append(q+'.size: {h} or {sw}')
         if not isinstance(o.get('name'),str) or not o['name']: E.append(q+'.name: needs words')

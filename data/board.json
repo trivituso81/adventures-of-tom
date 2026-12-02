@@ -16671,7 +16671,7 @@
    "id": "c-icf-check",
    "tag": "icfcheck",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Ice Cream Fling: check the 7 pictures in a fight",
    "next": "Waits on your 7 approved pictures (card t-icf-pictures). Then it looks at them in real fights (size, which way up, the cutout edges), fixes what is off and hands you the play card. (It adds that play card, t-icf-play, when it ships.)",
@@ -16691,6 +16691,10 @@
     {
      "d": "2026-12-01",
      "t": "Unblocked: Generate the 7 Ice Cream Fling pictures is done."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Retired: build icfcut1 (card c-icfcut) cut out the seven pictures, checked them in real fights and added the play card t-icf-play, in the conversation where Tom said he had approved them."
     }
    ],
    "prompt": {
@@ -16701,7 +16705,8 @@
     "model": "Claude Sonnet 5.5 (row B: the move is built, the steps are written and the tests catch mistakes)",
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md, card c-icf-check in data/board.json and the icfinisher1 entry of docs/CHANGES.md. Your first push is the commit \"board: start c-icf-check\". Tom approved the seven pictures of Rose's Ice Cream Fling (Art Library entries stage-rose-icfvanilla, icfstrawberry, icfchocolate, icfmint, icfbday, icfcone, icfsplat); the art-bake Action bakes each to art/stage/rose-icf*.webp and data/stage/rose-icf*.js with a script tag. First confirm all seven data/stage/rose-icf*.js files and tags exist on main (if one is missing, read the art-bake run's log and bake it with tools/clip-bake/bake_stage.py --kind prop --bg flat --px 512, as art_bake.py does). Look at each baked picture: a clean cutout with no slate-blue or grey rim and no missing cream edge (the flood cutout is cut_flood in tools/clip-bake/bake_stage.py); the cone's wide rim is at the bottom and its tip at the top. Then play the move in the Battle Lab on NEW 6 THE BIG ONE and NEW 3 POND GRUMP AND MUDLING in portrait (430 by 860) and look at frames at the launch, each landing, the cone slam and the burst: the scoops sit on the monster's head and read as about a third of its width, the cone covers the stack, the splat reads, nothing is cut off by the top edge, the counts and the numbers do not sit on each other. Sizes and places are in b3sdGeo, b3sdSeat and b3sdHatRest of engine/b3-sundae.js; change only what the frames show is off, by the smallest change. Run python3 -I tools/movebench/assembly_test.py (the real game must now play the parts) and python3 tools/smoke.py. Then add Tom's card t-icf-play (lane tom, ask animations, fyi true) and set this card's `after` to t-icf-play: on his phone, ADMIN > BATTLE LAB > NEW 6: THE BIG ONE, Rose's turn, Ice Cream Fling, then NEW 3; what to look at: the cut-in, the coloured scoops on her cone, the scoops stacking, the cone slam and ...and the cone!, and that it ends without a hang. Write the build heading icfcheck in docs/CHANGES.md and ship with python3 tools/ship.py icfcheck. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-01"
   },
   {
    "id": "c-takes-7658b4",
@@ -17190,6 +17195,62 @@
     "opening": "unknown"
    },
    "done": "2026-12-01"
+  },
+  {
+   "id": "c-icfcut",
+   "tag": "icfcut1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Ice Cream Fling: cut out the 7 approved pictures",
+   "next": "Shipped as build icfcut1: the seven pictures are cut out and in the game, checked in real fights. Your look at the whole move is card t-icf-play.",
+   "blocks": [],
+   "after": "t-icf-play",
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "prompt": {
+    "what": "Cuts out the seven approved Ice Cream Fling pictures and puts them in the game.",
+    "before": [
+     "Nothing: this card needs nothing from you first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the bake tool exists and the tests catch mistakes)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md, card c-icfcut in data/board.json and the icfcut1 entry of docs/CHANGES.md, then finish what the card's next step says is left. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (18:45): \"ok i approved the images in the art library - you didnt request them to have magenta backgorunds so good luck cutting them out\". All seven cut cleanly from their slate-blue and grey backgrounds."
+    }
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDrCA5vn6KJNgoSWsu",
+    "opening": "\"ok i approved the images in the art library\""
+   }
+  },
+  {
+   "id": "t-icf-play",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "fyi": true,
+   "title": "Play the new Ice Cream Fling and judge it",
+   "next": "On your phone open the game, press RELOAD on the title screen and check the build chip says icfcut1 or a later name. Then ADMIN > BATTLE LAB > NEW 6: THE BIG ONE, play to Rose's turn and use Ice Cream Fling; then NEW 3: POND GRUMP AND MUDLING. Look at: the banner (1.5 s, with its new sound), the line starting as her mouth opens, the coloured scoops on her cone, the scoop pictures launching, dropping and stacking on the monster, the counts beside the monster, the cone slam and ...and the cone!, and that it ends without a hang. Tap All good, or Something is wrong and say what you saw.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDrCA5vn6KJNgoSWsu",
+    "opening": "\"ok i approved the images in the art library\""
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Made by icfcut1 (card c-icfcut)."
+    }
+   ]
   }
  ],
  "sessions": [

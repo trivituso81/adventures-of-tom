@@ -1,3 +1,13 @@
+## icfcut1 (2026-12-01): the 7 Ice Cream Fling pictures are cut out and in the game
+
+Card c-icfcut. Tom (12-01 18:45): "ok i approved the images in the art library - you didnt request them to have magenta backgorunds so good luck cutting them out". The seven approved pictures (five scoops, the upside-down cone, the cream splat; on slate blue or mid grey, as the work order asked) are cut out and baked to `art/stage/rose-icf*.webp` with `data/stage/rose-icf*.js`, so Ice Cream Fling now plays with them everywhere (Battle Lab, Battle Guide and story fights); the pink NOT FINAL boxes are gone.
+
+- **The cutout:** a picture on a flat colour is cut by the colour of its corners (`tools/clip-bake/bake_stage.py --bg flat`). On grey the Dutch chocolate scoop lost pieces at first (brown is near grey), so the flat cut now counts only colours within 30 of the background as background (70 stays for magenta). The splat is a ring with loose drops and an empty middle, so it has its own cut (`--bg flatkey`): everything that is not the background colour stays, however small, and the middle is see-through. Checked on dark, light and magenta backgrounds: no grey or blue rim, no missing edge, the cone's rim is down and its tip up.
+- **The automatic bake** (the art-bake Action) did not finish for these seven; they were baked in this session with the same tool and settings the Action uses, and the Action now knows both cuts.
+- **Looked at in real fights** (phone size, NEW 6 The Big One and NEW 3 Pond Grump and Mudling): the scoops launch from Rose's cone, drop, splat and stack on the monster's head, the cone jams over the stack tip up, everything bursts, the words sit beside the monster. No size or place number needed changing.
+- Card c-icf-check is closed: this build did its work. Your look at the whole move is card t-icf-play.
+- **Tests:** assembly_test all passed (the real game now plays the parts); smoke passed.
+
 ## 2026-12-02 (8): Art Library bake, 8 entries (`artbake1729`, made by the art-bake Action)
 
 - Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).

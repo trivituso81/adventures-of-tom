@@ -34294,7 +34294,7 @@
    "stage": {
     "key": "rose/icfsplat",
     "kind": "prop",
-    "bg": "flat",
+    "bg": "flatkey",
     "px": 512
    }
   },

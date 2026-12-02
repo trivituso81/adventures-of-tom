@@ -30,14 +30,14 @@ def _clip_bake():
 def file_key(k): return k.replace('/', '-')
 
 
-def cut_flood(a):
+def cut_flood(a, near=70):
     """nerdstoss2: a picture that holds several candies on flat magenta. The body-clip key (bake_clip.key) reads distance from magenta, so a red or pink candy goes half see-through. Here only the magenta that touches the picture's edge is background; everything the candies enclose stays solid. Soft 1 px edge, magenta pulled out of the rim."""
     from scipy import ndimage as ndi
     a = a.astype(float)
     corners = np.concatenate([a[:30, :30].reshape(-1, 3), a[:30, -30:].reshape(-1, 3)])
     bg = np.median(corners, 0)
     d = np.sqrt(((a - bg) ** 2).sum(2))
-    lab, n = ndi.label(d < 70)
+    lab, n = ndi.label(d < near)   # icfcut1: `near` is how close to the background's colour still counts as background (70 on magenta; 30 on a grey or slate picture, where a brown or cream object is nearer to it)
     edge_labs = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
     back = np.isin(lab, list(edge_labs))
     fg = ndi.binary_fill_holes(~back)
@@ -53,17 +53,31 @@ def cut_flood(a):
     return np.dstack([np.clip(rgb, 0, 255).astype('uint8'), np.clip(alpha * 255, 0, 255).astype('uint8')])
 
 
+def cut_key(a):
+    """icfcut1: a picture of many loose bits around an empty middle (a splat ring with flying drops) on a flat colour. Everything that is not the colour of the corners stays,
+    however small and whether or not it touches anything; the middle of the ring is background too. The background colour is pulled out of the soft edge."""
+    from scipy import ndimage as ndi
+    a = a.astype(float)
+    corners = np.concatenate([a[:30, :30].reshape(-1, 3), a[:30, -30:].reshape(-1, 3), a[-30:, :30].reshape(-1, 3), a[-30:, -30:].reshape(-1, 3)])
+    bg = np.median(corners, 0); d = np.sqrt(((a - bg) ** 2).sum(2))
+    d = np.minimum(d, ndi.gaussian_filter(d, .7) * 1.6)   # a single noisy pixel of the background does not become a speck
+    alpha = np.clip((d - 34) / 30, 0, 1)
+    al = alpha[..., None]; rgb = np.where(al > .02, (a - bg * (1 - al)) / np.maximum(al, .02), a)
+    return np.dstack([np.clip(rgb, 0, 255).astype('uint8'), np.clip(alpha * 255, 0, 255).astype('uint8')])
+
+
 def cut(a, bg, bake_clip):
     """RGBA array from an RGB picture: magenta is keyed (the body-clip key), black is crushed and kept opaque."""
     if bg == 'magenta': return bake_clip.key(a)
-    if bg == 'flat': return cut_flood(a)   # icfinisher1: a picture on any flat colour (slate blue under a cream scoop, mid grey under a pink one): the colour of its corners that touches the edge is the background
+    if bg == 'flat': return cut_flood(a, 30)
+    if bg == 'flatkey': return cut_key(a)   # icfinisher1: a picture on any flat colour (slate blue under a cream scoop, mid grey under a pink one): the colour of its corners that touches the edge is the background
     rgb = a.astype('int16'); rgb[rgb.max(2) <= CRUSH] = 0
     alpha = (rgb.max(2) > 0).astype('uint8') * 255
     return np.dstack([np.clip(rgb, 0, 255).astype('uint8'), alpha])
 
 
 def lit(c, bg):
-    return (c[..., 3] > 40) if bg in ('magenta', 'flat') else (c[..., :3].max(2) > LIT)
+    return (c[..., 3] > 40) if bg in ('magenta', 'flat', 'flatkey') else (c[..., :3].max(2) > LIT)
 
 
 def only_part(c, part, of):
@@ -82,13 +96,13 @@ def only_part(c, part, of):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('src'); ap.add_argument('key')
-    ap.add_argument('--kind', required=True, choices=['prop', 'obj']); ap.add_argument('--bg', required=True, choices=['magenta', 'black', 'flat'])
+    ap.add_argument('--kind', required=True, choices=['prop', 'obj']); ap.add_argument('--bg', required=True, choices=['magenta', 'black', 'flat', 'flatkey'])
     ap.add_argument('--loop', action='store_true'); ap.add_argument('--step', type=int, default=3); ap.add_argument('--fps', type=float, default=24)
     ap.add_argument('--px', type=int, default=0); ap.add_argument('--tag', default='stage0'); ap.add_argument('--quality', type=int, default=86)
     ap.add_argument('--sheet', default=''); ap.add_argument('--root', default=ROOT)
     ap.add_argument('--part', type=int, default=0); ap.add_argument('--of', type=int, default=1)   # nerdstoss1c: one picture holds --of separate things in a row; this bake keeps the --part-th from the left (1 to --of)
     A = ap.parse_args()
-    if A.kind == 'prop' and A.bg not in ('magenta', 'flat'): sys.exit('a prop is on magenta or on a flat colour')
+    if A.kind == 'prop' and A.bg not in ('magenta', 'flat', 'flatkey'): sys.exit('a prop is on magenta or on a flat colour')
     bc = _clip_bake()
     px = A.px or (384 if A.kind == 'prop' else 256)
     tmp = tempfile.mkdtemp()

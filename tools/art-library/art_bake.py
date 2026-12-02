@@ -119,7 +119,7 @@ def bake_stage(e, p):
     through tools/clip-bake/bake_stage.py (the magenta key reads its colour from the corners, so the generator's crimson is fine) and its <script> tag in index.html after the other stage assets.
     nerdstoss1c: a picture with `keys` holds that many separate things in a row; each is cut out from the left (bake_stage.py --part) into its own asset."""
     s = e['stage']; keys = stage_keys(s)
-    if not keys or s.get('kind') != 'prop' or s.get('bg') not in ('magenta', 'flat'): raise SystemExit(f'{e["id"]}: odd stage entry {s!r} (a picture is a prop on magenta or on a flat colour, key owner/name)')
+    if not keys or s.get('kind') != 'prop' or s.get('bg') not in ('magenta', 'flat', 'flatkey'): raise SystemExit(f'{e["id"]}: odd stage entry {s!r} (a picture is a prop on magenta or on a flat colour, key owner/name)')
     if not p.startswith('art/raw/') or '..' in p: raise SystemExit(f'{e["id"]}: odd picture path {p!r}')
     notes = []
     for i, key in enumerate(keys, 1):
