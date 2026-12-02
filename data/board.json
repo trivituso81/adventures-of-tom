@@ -17066,7 +17066,7 @@
    "theme": "Battle System",
    "night": false,
    "title": "Remove the caption banner in battle",
-   "next": "Remove the cream caption box (#b3-cap) that shows lines like \"Rose: Chocolate Sharesies.\" in every fight.",
+   "next": "Shipped as nocaption1: the caption box is gone from every Battle 3 fight.",
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01",
@@ -17091,8 +17091,13 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "nocaption1 shipped: #b3-cap and b3RenderCap removed; the start line, the can't-use reasons and the story tips that used the same box are gone too. Checked by eye, so no play card."
     }
-   ]
+   ],
+   "after": "nothing for Tom: end"
   },
   {
    "id": "svc-art-bake",

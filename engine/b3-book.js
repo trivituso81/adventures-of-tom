@@ -561,9 +561,9 @@ function bcNudge(pl,box) {
 
 
 // ================================================================================================================================
-// What a turn shows (card c-b3port4; plan G2 point 4, G4 R1 and R2, section 4): the hit layer #b3-fx above every plate, the caption #b3-cap while a move
-// plays, the end panel #b3-end, and the All details sheet #b3-sheet. The mock's renderUnits (the .fcx box, .burst, .chs), renderCaption, renderEnd and
-// renderSheet. The old tray is gone: a reason or a tip is the caption's line while the player picks.
+// What a turn shows (card c-b3port4; plan G2 point 4, G4 R1 and R2, section 4): the hit layer #b3-fx above every plate, the end panel #b3-end, and the All
+// details sheet #b3-sheet. The mock's renderUnits (the .fcx box, .burst, .chs), renderEnd and renderSheet. nocaption1 (Tom 12-01 18:32: "remove every banner that
+// appears like this in battle"): the caption box #b3-cap and b3RenderCap are gone; nothing writes the battle log on screen.
 // ================================================================================================================================
 const BF={hits:{},timer:0,hold:false};
 const BF_T=1500;                                              // how long a hit's burst and starburst stay (R1)
@@ -600,16 +600,6 @@ function b3RenderFx() {
 // The tags a hit beat leaves on a monster (the mock's fcTags with the monster as the place, so no Pet Peeve line).
 function b3FxTagsOf(b,vu) {
   const W=B3_FORECAST,t=[]; if(b.resist) t.push(['bad',bxW(W.resist,{flavor:(B3_FLAVORS[b.flavor]||{}).name||''})]); if(vu&&vu.hp<=0) t.push(['gold',W.ko]); return t;
-}
-
-// ---------- the caption: one line while a move plays, and a reason or a tip while the player picks ----------
-function b3RenderCap() {
-  const el=$('b3-cap'),g=B3SB.g; if(!el||!g) return;
-  const txt=!B3.active||!B3.F?'':(B3.ui==='busy'&&!B3.F.over)?(B3.say||''):(B3.ui==='deck'&&battle.state==='command')?(B3.note||''):'';
-  if(!txt) { el.className='pn'; el.textContent=''; el.style.cssText=''; return; }
-  const same=el.textContent===txt&&el.classList.contains('on'); el.className='pn on'+(B3.ui==='deck'?' note':''); if(!same) el.textContent=txt;
-  if(g.mode==='up') { el.style.left=g.x0+'px'; el.style.width=(g.x1-g.x0)+'px'; el.style.top='0px'; el.style.top=(g.scene.y+g.scene.h-el.offsetHeight-8)+'px'; return; }
-  const w=Math.max(250,g.bar.w); el.style.width=w+'px'; el.style.left=(g.bar.x+g.bar.w-w)+'px'; el.style.top='0px'; el.style.top=(g.bar.bottom-el.offsetHeight-8)+'px';
 }
 
 // ---------- the end panel: what the fight paid, and Continue ----------

@@ -2,7 +2,7 @@
 // engine/b3-deck.js: Battle 3's screen (build battleux1, plan claude/battleux-plan.md section 3).
 // One list of moves, "the deck" (drawn by b3RenderList in engine/b3-book.js, the storybook list). The first tap on a move highlights it, a tap on the highlighted
 // move uses it, on every device (no Use button). A tap on a monster or a family member aims the highlighted move; it never uses it.
-// What the move does is the list's scroll and the plates (engine/b3-book.js). While a move or a monster plays, the caption box (#b3-cap) is the battle log. The words this screen adds live in data/b3-ux-words.js (B3_KIND, B3_SIZE,
+// What the move does is the list's scroll and the plates (engine/b3-book.js). The words this screen adds live in data/b3-ux-words.js (B3_KIND, B3_SIZE,
 // B3_FORECAST, B3_RUCKUS); a move's one plain line is its `short` field in data/b3-kit-*.js. Layout: b3-deck.css, scoped to #battle.v3.
 // State: B3.deck (the entries), B3.sel (the highlighted entry), B3.aimK (the aimed option's key), B3.look (a monster shown on its plate that
 // is not the target), B3.sheet (a unit whose full list is open), B3.note (a line in the caption box: a reason or a story tip), B3.say (the log line).

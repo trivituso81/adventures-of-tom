@@ -895,7 +895,7 @@ TURN_WATCH = """() => { window.__w = {pops: [], fx: [], cap: [], t0: performance
   window.b3Pop = function(key, text) { W.pops.push([key, String(text)]); return op.apply(this, arguments); };
   const onum = window.coNum; window.coNum = function(key, n, o) { if (!(o && (o.miss || o.heal))) W.pops.push([key, String(n)]); return onum.apply(this, arguments); };
   window.b3FxHit = function(key, dmg) { W.fx.push([key, dmg, performance.now() - W.t0]); return ofx.apply(this, arguments); };
-  W.timer = setInterval(() => { const fx = document.getElementById('b3-fx'), cap = document.getElementById('b3-cap'); W.cap.push([performance.now() - W.t0, fx.children.length, B3.ui, cap.classList.contains('on') ? cap.textContent : '']); }, 40); }"""
+  W.timer = setInterval(() => { const fx = document.getElementById('b3-fx'), cap = document.getElementById('b3-cap'); W.cap.push([performance.now() - W.t0, fx.children.length, B3.ui, cap && cap.classList.contains('on') ? cap.textContent : '']); }, 40); }"""
 
 def check_real_turn(pg, label, five=False):
     """R1 and R2 on a real turn: the burst shows when a hit on a monster lands, for about 1.5 s, is gone when the next turn opens, nothing sits on a monster while a move is chosen."""
@@ -930,7 +930,7 @@ def check_real_turn(pg, label, five=False):
     print(f'  {label}: burst seen {len(seen)} samples; the family got {len(famhits)} callout numbers; caption samples {sum(1 for c in W["cap"] if c[3])}')
     ok(any(c[3] for c in W['cap']), f'{label}: the caption never showed while the move played')
     # R2: the layer is a sibling of the plates, above every one of them (and of the caption, the cards and the Combo bar)
-    z = pg.evaluate("""() => { const zi = id => { const e = document.getElementById(id); return e ? parseInt(getComputedStyle(e).zIndex) || 0 : -1; }; const fx = document.getElementById('b3-fx'); return {fx: zi('b3-fx'), others: ['b3-plate','b3-strips','b3-cards','b3-combo','b3-cap','b3-end','b3-sheet','b3-turns','b3-tools','b3-list'].map(i => [i, zi(i), document.getElementById(i).parentElement === fx.parentElement]), pe: getComputedStyle(fx).pointerEvents}; }""")
+    z = pg.evaluate("""() => { const zi = id => { const e = document.getElementById(id); return e ? parseInt(getComputedStyle(e).zIndex) || 0 : -1; }; const fx = document.getElementById('b3-fx'); return {fx: zi('b3-fx'), others: ['b3-plate','b3-strips','b3-cards','b3-combo','b3-end','b3-sheet','b3-turns','b3-tools','b3-list'].map(i => [i, zi(i), document.getElementById(i).parentElement === fx.parentElement]), pe: getComputedStyle(fx).pointerEvents}; }""")
     for i, zz, sib in z['others']: ok(z['fx'] > zz and sib, f'{label} R2: the hit layer (z {z["fx"]}) is not above #{i} (z {zz}, sibling {sib})')
     ok(z['pe'] == 'none', f'{label}: the hit layer takes taps')
 
@@ -957,7 +957,7 @@ CALLOUT_RUN = """async () => { const sleep = ms => new Promise(r => setTimeout(r
     if (document.querySelector('#b3-plate .pip.crack,#b3-strips .pip.crack')) out.cracked = true;
     await sleep(50); }
   out.turnsBottom = turnsBottom; out.crack = !!out.cracked || !boss;
-  out.z = (() => { const zi = id => { const e = document.getElementById(id); return e ? parseInt(getComputedStyle(e).zIndex) || 0 : -1; }; return {co: zi('b3-co'), others: ['b3-plate','b3-strips','b3-cards','b3-combo','b3-cap','b3-end','b3-sheet','b3-turns','b3-tools','b3-list'].map(i => [i, zi(i)])}; })();
+  out.z = (() => { const zi = id => { const e = document.getElementById(id); return e ? parseInt(getComputedStyle(e).zIndex) || 0 : -1; }; return {co: zi('b3-co'), others: ['b3-plate','b3-strips','b3-cards','b3-combo','b3-end','b3-sheet','b3-turns','b3-tools','b3-list'].map(i => [i, zi(i)])}; })();
   await sleep(1900); out.left = L.children.length; out.noPops = typeof B3P.pops === 'undefined' && typeof B3P.words === 'undefined';
   return out; }"""
 
@@ -1010,12 +1010,9 @@ def check_stage4(br):
     n = check_hit_parity(mp, pg); n += check_repick(mp, pg); n += check_end_sheet_parity(mp, pg); print(f'{n} stage 4 rects compared')
     check_real_turn(pg, 'NEW 6'); check_real_turn(pg, 'five monsters', five=True)
     open_game(pg, 'start'); check_callouts(pg, 'NEW 6'); open_game(pg, 'five'); check_callouts(pg, 'five monsters')
-    # a reason a move cannot be used is the caption's line while the player picks; it goes when another move is chosen
+    # nocaption1 (Tom 12-01: "remove every banner that appears like this in battle"): there is no caption box, so a reason a move cannot be used shows nothing on screen
     open_game(pg, 'start'); pg.evaluate("()=>{ b3Nope('Grace needs more Pep.'); }"); pg.wait_for_timeout(300)
-    c = pg.evaluate("()=>{ const e = document.getElementById('b3-cap'); const r = e.getBoundingClientRect(); const B = document.getElementById('battle').getBoundingClientRect(); return {on: e.classList.contains('on'), txt: e.textContent, inside: r.left >= B.left && r.right <= B.right && r.top >= B.top && r.bottom <= B.bottom}; }")
-    ok(c['on'] and 'Pep' in c['txt'] and c['inside'], f'a reason is not the caption: {c}')
-    pg.evaluate("()=>{ b3Select(Math.min(1, B3.deck.length - 1)); }"); pg.wait_for_timeout(250)
-    ok(not pg.evaluate("()=>document.getElementById('b3-cap').classList.contains('on')"), 'the reason stays on the caption after another move is chosen')
+    ok(pg.evaluate("()=>!document.getElementById('b3-cap')"), 'the caption box #b3-cap is still on the battle screen')
     # Details on: the plate and the cards say more (plan section 4); a tap on a member the move cannot aim at opens All details
     pg.evaluate("()=>{ localStorage.setItem('aot-b3-details','on'); b3Render(); }"); pg.wait_for_timeout(300)
     d = pg.evaluate("()=>({card: document.querySelector('#b3-cards .pc .ht').textContent, app: document.getElementById('b3-app').classList.contains('det')})")

@@ -118,12 +118,10 @@ function b3Spot(key) {
 function b3Pop(key,text,color,o) { coPop(key,text,o); }
 function b3Word(text,color) { coWord(text); }
 function b3Sfx(k) { try { if(typeof sfx!=='undefined'&&sfx[k]) sfx[k](); } catch(e) {} }
-// A line for the battle log: the caption box shows it while a move or a monster plays (engine/b3-book.js b3RenderCap); while the player picks, it is a note in the same box
-// (a reason a move cannot be used, a story tip). #b3-msg is the same line for a screen reader.
+// A line for the battle log, kept for a screen reader (#b3-msg) and the tests. nocaption1 (Tom 12-01): it is no longer shown on screen (the caption box is gone).
 function b3Say(text) {
   const el=$('b3-msg'); if(el) el.textContent=text; B3.log.push(text); if(B3.log.length>60) B3.log.shift();
   B3.say=text; if(B3.ui==='deck'&&battle.state==='command') B3.note=text;
-  if(typeof b3RenderCap==='function'&&B3.F&&B3.view) b3RenderCap();
 }
 const b3Name=key=>b3Unit(B3.F,key).name;
 
