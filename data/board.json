@@ -18551,7 +18551,7 @@
    "id": "c-whoopee1",
    "tag": "whoopee1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Whoopee-Cushion Trap: a 6.8 s three-act Capstone",
@@ -18584,9 +18584,14 @@
     {
      "d": "2026-12-02",
      "t": "Built engine/b3-whoopee.js and the new timeline; measured with the cutouts baked locally: next turn at 6.83 s in NEW 1 and NEW 6, portrait and landscape (tools/whoopee_test.py). The three cutouts were made once each by art-gen ($0.18, $0.00 video); QA held them, so t-whoopeepics asks Tom to APPROVE."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as whoopee1: Mega Whoopee-Cushion Trap is a 6.8 s three-act Capstone from cutouts, its hit and debuffs land at once and the next turn starts with no wait"
     }
    ],
-   "after": "t-whoopeepics"
+   "after": "t-whoopeepics",
+   "done": "2026-12-02"
   },
   {
    "id": "t-whoopeepics",
@@ -19219,7 +19224,9 @@
    "title": "Whoopee-Cushion Trap: a 6.8 s three-act Capstone",
    "first": "2026-12-02T06:15:17-08:00",
    "last": "2026-12-02T14:20:20Z",
-   "tags": [],
+   "tags": [
+    "whoopee1"
+   ],
    "cards": [
     "c-whoopee1",
     "t-whoopeepics",
@@ -28018,8 +28025,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "6439874df86867471d87b2491ec7e8d638a6cd5d",
- "synced_at": "2026-12-02T14:53:24+00:00",
+ "synced": "de3eab2daa9567ecc73a09db8362efaec7ed214d",
+ "synced_at": "2026-12-02T14:55:21+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
