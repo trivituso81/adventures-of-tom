@@ -35148,8 +35148,23 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/stage-rose-cushionflat-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796230376487,
+     "srv": "stage-rose-cushionflat@20261202T141818",
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.929,
+     "qaFail": [
+      "f_paint"
+     ]
+    }
+   ],
    "rejects": [],
    "id": "stage-rose-cushionflat",
    "tab": "Props",
@@ -35159,7 +35174,7 @@
    "refs": [
     "art-factory/refs/rose.png"
    ],
-   "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture is for the drawing style only; do not draw the girl or anything else from it.\n\nMake one new picture of one object for a game: a giant, trampoline-sized whoopee cushion made of bubblegum-pink rubber, completely deflated after it burst: flattened into a limp, wrinkled pink rubber pancake lying flat on the ground, with soft folds and creases. It is seen from ground level in a three-quarter view, the way a battle scene camera sees it, so it is a wide, very thin oval, much wider than tall. Fine dark-brown ink wrinkle lines, one simple round ink star emblem crumpled in the middle of its top, and its short rubber neck and round nozzle flopped limp on the ground at the right end.\n\nDrawn in hand-drawn colored pencil with fine dark-brown ink contours, visible pencil hatching and paper grain, and a warm storybook palette, the same as the picture. Flat pure magenta (hex FF00FF) background, edge to edge, the cushion centered with a margin and filling most of the width. Crisp, clean outlines all the way around so it can be cut out. No people, no ground, no shadow, no glow, no other objects, no text.\n\nFamily friendly for ages 6 and up.\n",
+   "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture is for the drawing style only; do not draw the girl or anything else from it.\n\nMake one new picture of one object for a game: a giant, trampoline-sized whoopee cushion made of bubblegum-pink rubber, completely deflated after it burst: flattened into a limp, wrinkled pink rubber pancake lying flat on the ground, with soft folds and creases. It is seen from ground level in a three-quarter view, the way a battle scene camera sees it, so it is a wide, very thin oval, much wider than tall. Fine dark-brown ink wrinkle lines, one simple round ink star emblem crumpled in the middle of its top, and its short rubber neck and round nozzle flopped limp on the ground at the right end.\n\nDrawn in hand-drawn colored pencil with fine dark-brown ink contours, visible pencil hatching and paper grain, and a warm storybook palette, the same as the picture. Flat pure magenta (hex FF00FF) background, edge to edge, the cushion centered with a margin and filling most of the width. Crisp, clean outlines all the way around so it can be cut out. No people, no ground, no shadow, no glow, no other objects, no text.\n\nFamily friendly for ages 6 and up.",
    "stage": {
     "key": "rose/cushionflat",
     "kind": "prop",
