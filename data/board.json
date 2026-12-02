@@ -18269,21 +18269,21 @@
     {
      "d": "2026-12-02",
      "t": "Remake run done ($0.33): 01, 14, 22, 27, 28 fixed. 29 and 18 missed the same way twice; rejected and handed to c-bghd-two (stop-loss)."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Claude started remaking Grump Hollow and the dining room with the new method (about $0.08), Tom 08:10.",
+     "at": "2026-12-02T16:14:07Z"
     }
    ],
    "gen": {
-    "want": false,
-    "at": "2026-12-02T14:25:19Z",
+    "want": true,
+    "at": "2026-12-02T16:14:07Z",
     "ids": [
-     "bghd-01-pond-town",
      "bghd-29-grump-hollow",
-     "bghd-14-soundstage",
-     "bghd-18-dinner-table",
-     "bghd-22-glass-tower-pinnacle",
-     "bghd-27-terminal-infinity",
-     "bghd-28-flight-zero-cabin"
+     "bghd-18-dinner-table"
     ],
-    "est": 0.28,
+    "est": 0.08,
     "mode": "review",
     "run": {
      "state": "done",
