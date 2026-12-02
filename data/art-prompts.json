@@ -33625,8 +33625,21 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vibe-grace-stage-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796183141296,
+     "srv": "prop-vibe-grace-stage@20261202T033540",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vibe-grace-stage",
    "tab": "Props",
