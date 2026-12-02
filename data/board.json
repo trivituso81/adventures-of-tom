@@ -19524,7 +19524,15 @@
      "t": "Tom (09:52): asked for ElevenLabs sound effects to work both as a battle sound effect and as part of a voice clip, with the whoopee cushion fart (Rose's prankster capstone) and her raspberry as the first uses, and approved full repository access. New card."
     }
    ],
-   "prompt": "What the next session will do: finish card c-sfx1 (ElevenLabs sound effects as battle effects and as cues inside voice lines; first uses are Rose's whoopee fart and raspberry). Read claude/next-addendum-sfx1.md first.\nBefore you paste: Nothing to do first.\nModel: Claude Sonnet 5.5 (row C: a build whose steps are not written yet, tests catch mistakes). Effort: medium (the design is in the addendum).\nPrompt: Read claude/next-addendum-sfx1.md and data/board.json card c-sfx1, finish what the addendum lists as open, run the tests it names, and ship. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   "prompt": {
+    "what": "Finishes card c-sfx1: ElevenLabs sound effects as battle effects and as cues inside voice lines (first uses: Rose's whoopee fart and raspberry).",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a build whose steps are not written yet, tests catch mistakes)",
+    "effort": "medium (the design is written in claude/next-addendum-sfx1.md)",
+    "text": "Read claude/next-addendum-sfx1.md and the card c-sfx1 in data/board.json, finish what the addendum lists as open, run the tests it names and ship. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
