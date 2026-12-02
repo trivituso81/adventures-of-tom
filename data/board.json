@@ -16021,6 +16021,25 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "c-nerdstoss3",
+   "tag": "nerdstoss3",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "title": "Nerds Toss: bigger Nerd explosions",
+   "next": "Landing pops 1.6x larger. Shipped as nerdstoss3.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (16:22): \"the nerd explosion graphics should be bigger. no need to generate new images, just increase their size\". Pop scales x1.6, no new picture."
+    }
+   ]
   }
  ],
  "sessions": [

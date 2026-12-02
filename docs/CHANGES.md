@@ -1,3 +1,7 @@
+## nerdstoss3 (2026-12-01): the Nerd landing explosions are 1.6 times bigger
+
+Card c-nerdstoss3. Tom (16:22): "the nerd explosion graphics should be bigger. no need to generate new images, just increase their size". The four landing pops of Nerds Toss (`data/moves/move-the-floor-is-lava.json`, rev 14) have a `scale` 1.6 times what it was (plain 1.0, 1.0, 1.25 to 1.6, 1.6, 2.0; Toasty or Dazzled gold 1.7, 1.7, 2.12 to 2.72, 2.72, 3.39). Same picture; the small sparkles at her hand are unchanged. Frames checked in the preview; assembly test and golden pass.
+
 ## board-b3port4merge (2026-12-02): cards 4b and 4c changed to match what build b3port4a already shipped
 
 Board only, no game file changed. The session that built b3port4a was on a checkout from before card c-b3port4 was split into 4a, 4b and 4c, so one push carried the hit layer, the caption box, All details, the end panel, the Pick your four panel and the purge of the tray (see b3port4a below). c-b3port4c is retired as built. c-b3port4b is rewritten to the part nobody has built: the callout looks (R25), the knock-out order (R26) and the tag-in banner; c-b3port5 now waits on it. The Built note "c-b3port4 part a" in claude/b3story-plan.md says where everything is.

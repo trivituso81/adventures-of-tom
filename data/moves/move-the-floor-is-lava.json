@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:the_floor_is_lava",
- "rev": 13,
+ "rev": 14,
  "live": {
   "body": {
    "motion": "strike"
@@ -319,7 +319,7 @@
       "do": "pop",
       "asset": "rose/sugarburst",
       "on": "target",
-      "scale": 1.0,
+      "scale": 1.6,
       "tint": "#b98cff",
       "hold": 0.45,
       "for_hit": 1,
@@ -336,7 +336,7 @@
       "do": "pop",
       "asset": "rose/sugarburst",
       "on": "target",
-      "scale": 1.7,
+      "scale": 2.72,
       "tint": "#ffc933",
       "hold": 0.6,
       "for_hit": 1,
@@ -428,7 +428,7 @@
       "do": "pop",
       "asset": "rose/sugarburst",
       "on": "target",
-      "scale": 1.0,
+      "scale": 1.6,
       "tint": "#ff93c2",
       "hold": 0.45,
       "for_hit": 2,
@@ -445,7 +445,7 @@
       "do": "pop",
       "asset": "rose/sugarburst",
       "on": "target",
-      "scale": 1.7,
+      "scale": 2.72,
       "tint": "#ffc933",
       "hold": 0.6,
       "for_hit": 2,
@@ -537,7 +537,7 @@
       "do": "pop",
       "asset": "rose/sugarburst",
       "on": "target",
-      "scale": 1.25,
+      "scale": 2.0,
       "tint": "#ffe27a",
       "hold": 0.45,
       "for_hit": 3,
@@ -554,7 +554,7 @@
       "do": "pop",
       "asset": "rose/sugarburst",
       "on": "target",
-      "scale": 2.12,
+      "scale": 3.39,
       "tint": "#ffc933",
       "hold": 0.6,
       "for_hit": 3,
@@ -793,6 +793,12 @@
    "at": "2026-12-01T15:00:00-08:00",
    "by": "claude",
    "what": "nerdstoss2: the three Nerd pictures are baked and the move plays as an assembly in a real fight, so the old plain row is gone (body rose_lava and its marks, timing, the cushion steps and object, THREE NERDS words)"
+  },
+  {
+   "rev": 14,
+   "at": "2026-12-01T16:30:00-08:00",
+   "by": "claude",
+   "what": "nerdstoss3: Tom (16:22) the Nerd explosion graphics should be bigger: the four landing pops are 1.6x larger (same picture, only the size)"
   }
  ]
 }
