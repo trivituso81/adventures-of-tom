@@ -16635,6 +16635,10 @@
     {
      "d": "2026-12-01",
      "t": "Tom (12-01 18:18): \"ms cathy is standing too close to Rose - she should be back a few yards from rose as long as she's not overlapping an enemy. she should also appear and disappear in a giant puff of smoke instead of the current graphic\""
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -16645,6 +16649,10 @@
     "model": "Claude Sonnet 5.5 (row B: the list is written and the tests catch a missed reference)",
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md, card c-sharesies-purge in data/board.json and the sharesiesbake entry of docs/CHANGES.md. Your first push is the commit \"board: start c-sharesies-purge\". Chocolate Sharesies (data/moves/move-giddyup-tata-launch.json) plays from its own parts and its file no longer names the old Giddyup video. Remove, following the standing rule Purge replaced files completely: data/clips/rose-giddyup.js, art/clips/rose-giddyup.webp and its script tag in index.html; the Art Library entry clip-rose-giddyup in data/art-prompts.json; the Wan job rose-giddyup and its prompt file wan-rose-giddyup-v11.txt (and older versions) in tools/art-library/. Keep every file under art/raw/. Two tests use that video as a sample: tools/guidegen/take_test.py T5 (a use of a video on move:giddyup_tata_launch) and tools/pairmove_test.py (the pair clip, P1 to P4); point each at another family move that still has a plain video row, and keep what they prove. Do NOT touch the Ice Cream Fling card c-candycrusher-stage. Run python3 -I tools/guidegen/take_test.py, python3 -I tools/pairmove_test.py, python3 -I tools/movebench/assembly_test.py, node tools/guidegen/build_map.js --check, python3 tools/board_check.py and python3 tools/smoke.py (game files change), then grep for rose_giddyup and rose-giddyup (zero references outside docs/CHANGES.md, claude/ and history files), write the heading ## sharesiespurge in docs/CHANGES.md and ship with python3 tools/ship.py sharesiespurge. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
+    "opening": "unknown"
    }
   },
   {
@@ -16814,6 +16822,21 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
+   "title": "Build Chocolate Sharesies and Ice Cream Fling",
+   "first": "2026-12-01T14:47:20-08:00",
+   "last": "2026-12-01T18:20:39-08:00",
+   "tags": [
+    "candystagea",
+    "sharesiesbake"
+   ],
+   "cards": [
+    "c-candycrusher-stage",
+    "c-sharesies-bake",
+    "c-sharesies-back"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDXMKfriFUmmM6Mngh",
    "title": "Merge Tom's recorded Rose and family clips (11 of 12)",
    "first": "2026-12-01T18:00:19-08:00",
@@ -16903,20 +16926,6 @@
     "c-nerdstoss2",
     "c-nerdstoss3",
     "c-nerdstoss4"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
-   "title": "Build Chocolate Sharesies and Ice Cream Fling",
-   "first": "2026-12-01T14:47:20-08:00",
-   "last": "2026-12-01T16:10:06-08:00",
-   "tags": [
-    "candystagea",
-    "sharesiesbake"
-   ],
-   "cards": [
-    "c-candycrusher-stage",
-    "c-sharesies-bake"
    ]
   },
   {
@@ -25048,8 +25057,8 @@
    "takes/20261202T015531-oqp/state.json"
   ]
  },
- "synced": "ab2ebc80e420a86c349a78e77f272f3f9277a057",
- "synced_at": "2026-12-02T02:18:59+00:00",
+ "synced": "31c0692e5064336410d090bab4c5377d62238353",
+ "synced_at": "2026-12-02T02:21:31+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
