@@ -19171,29 +19171,6 @@
    "done": "2026-12-02"
   },
   {
-   "id": "svc-art-bake",
-   "service": "art-bake",
-   "lane": "github",
-   "col": "prog",
-   "theme": "Tools",
-   "title": "art-bake is running",
-   "next": "art-bake is running",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46905106371",
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-02",
-     "t": "art-bake started."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-02",
-   "changed": "2026-12-02"
-  },
-  {
    "id": "c-fix-rowcol1-play",
    "tag": "fix-rowcol1-play",
    "lane": "claude",
@@ -19391,6 +19368,46 @@
      "t": "Added with c-lambyhug3."
     }
    ]
+  },
+  {
+   "id": "svc-art-bake",
+   "tag": "svc-art-bake-fix",
+   "service": "art-bake",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "claude",
+   "theme": "Tools",
+   "title": "art-bake failed",
+   "next": "The art-bake run failed: finished as cancelled. A session has to look at the run log and fix it.",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46930013801",
+   "prompt": {
+    "what": "Finds why the art-bake run failed and fixes it.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in the repo docs)",
+    "effort": "medium (steps are known)",
+    "text": "Read claude/handoff-rules.md. The art-bake GitHub Action failed (finished as cancelled). Open the run log at https://github.com/trivituso81/adventures-of-tom/actions/runs/46930013801, fix the cause, and run it again. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "art-bake failed: finished as cancelled"
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Re-run failed to start: GitHub answered 403"
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "reruns": 1,
+   "rerun_at": "2026-12-02T17:06:42+00:00"
   }
  ],
  "sessions": [
@@ -28239,8 +28256,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "1b19002e1488142cb5ecf2b8b8f8119d84a35061",
- "synced_at": "2026-12-02T17:05:43+00:00",
+ "synced": "5d403c2df9af05cd6f80e83dd510697e27ab68bc",
+ "synced_at": "2026-12-02T17:06:43+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
