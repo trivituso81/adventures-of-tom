@@ -1,22 +1,4 @@
 {
- "requests": [
-  {
-   "kind": "tts",
-   "line": "b|cathy|Who wants chocolate?",
-   "voice_id": "HLSHrV3D7Gp6sEFcHNev",
-   "fallback_ids": [],
-   "text": "[old lady, tempting, taunting]Who wants [long island accent]chocolate?",
-   "model": "eleven_v4",
-   "stability": 0.5,
-   "similarity": 0.8,
-   "speed": null,
-   "seed": true,
-   "tries": 3,
-   "label": "new take",
-   "script": "[old lady, tempting, taunting]Who wants [long island accent]chocolate?",
-   "at": 1796179417193,
-   "rid": "r1796179417193-mir"
-  }
- ],
+ "requests": [],
  "cancel": []
 }
