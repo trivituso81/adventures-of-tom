@@ -11196,6 +11196,10 @@
     {
      "d": "2026-12-01",
      "t": "Shipped as b3port4a: the hit burst on a monster, the caption box, the end panel, All details and Pick your four in the storybook look; the old tray is gone"
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Note: this build also covered the caption and All details (card 4b) and the end panel, Pick your four and the tray purge (card 4c); the two cards were changed to match (board-b3port4merge)."
     }
    ],
    "auto": true,
@@ -15706,22 +15710,22 @@
    "lane": "claude",
    "col": "prog",
    "theme": "Battle System",
-   "title": "Battle screen in the game 4b: caption and Details",
-   "next": "Waits on the card before it (c-b3port4). Starts by itself (Sonnet 5.5, effort medium).",
+   "title": "Battle screen in the game 4b: callouts and knock-outs",
+   "next": "b3port4a already built the caption, All details, end panel, Pick your four panel and the tray purge (this card's old scope and card 4c's). Left: the callout looks (R25), the knock-out order (R26) and the tag-in banner. Starts by itself (Sonnet 5.5, effort medium).",
    "blocks": [
-    "c-b3port4c"
+    "c-b3port5"
    ],
-   "after": "nothing for Tom: c-b3port4c",
+   "after": "nothing for Tom: c-b3port5",
    "created": "2026-11-30",
-   "changed": "2026-12-01",
+   "changed": "2026-12-02",
    "prompt": {
-    "what": "Part b of the game's battle screen stage 4: Caption, Details table, All details.",
+    "what": "Stage 4 of the game's battle screen, what is left after b3port4a: the callouts (R25), the knock-out order (R26) and the tag-in banner.",
     "before": [
      "Nothing to do first. It starts by itself when the card before it ships; if it does not, open a NEW conversation, choose Claude Sonnet 5.5, set effort to medium, and paste the prompt."
     ],
     "model": "Claude Sonnet 5.5 (row B: the steps are written in the plan's section Port to the game and in the Built notes of the cards before, the mock is the spec, and the parity check catches mistakes)",
     "effort": "medium (the steps are known)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/b3story-plan.md: the section Port to the game (G1 to G6) is what you follow, and sections Fine tune 2 with F8 to F11 say why each thing looks the way it does. The mock is the measure: battle-story.html, source claude/battleux-mock2/src/ (app.js, app.css, ui.css, ui2.css). Do not redesign anything; where the game cannot do what the mock does, stop and write the reason on this card. Battle 3 only (#battle.v3); battle 2 is untouched; no rule, number or move changes. Then read card c-b3port4b in data/board.json. Your first push is the commit board: start c-b3port4b. Read the Built notes of stages 1 to 3 (and of the earlier parts of 4). Build only the second part of stage 4: the caption box #b3-cap (plan section 4 and the mock's caption), the Details table and All details switch, wired to the game's own forecast (b3PvCompute, b3FcChips). Review lines for Details in G4 and I5 (R32 with Details on). Read the Built note of c-b3port4a first. Do not build the end panel or repick page and do not delete the tray yet. Before pushing, pass: python3 tools/b3port_test.py --stage 4 (rows for the part you build, plus every earlier stage), a test for each review line named, the picture claude/battleux-mock2/port/stage4b.jpg (mock left, game right, 951 x 648) which you look at, node tools/b3-sim.js check, python3 tools/b3_test.py, python3 tools/smoke.py, and a grep that proves what you purged is gone. Python with Playwright here is python3.13 with PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers (if the browser is missing, link the installed chromium-NNNN folders to the version name it asks for). Never loosen a gate to pass it. Two misses the same way: stop and write \"ended without shipping\" with the reason. Write a short Built note at the end of claude/b3story-plan.md (what the next card must know). Attach trivituso81/adventures-of-tom with push access (add_repo). Build name b3port4b; this card's after is nothing for Tom: c-b3port4c. Added 11-30 after Tom signed off the two mock passes: also read plan sections H, I and I3 (review lines R18 to R27) and I5 (R29 to R35); they win over G where they differ. The mock source also has callouts.js and callouts.css."
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/b3story-plan.md: the section Port to the game (G1 to G6) is what you follow, and sections Fine tune 2 with F8 to F11 say why each thing looks the way it does. The mock is the measure: battle-story.html, source claude/battleux-mock2/src/ (app.js, app.css, ui.css, ui2.css). Do not redesign anything; where the game cannot do what the mock does, stop and write the reason on this card. Battle 3 only (#battle.v3); battle 2 is untouched; no rule, number or move changes. Then read card c-b3port4b in data/board.json. Your first push is the commit board: start c-b3port4b. Read the Built notes of stages 1 to 3 (and of the earlier parts of 4). Build only the part of stage 4 that is still open: the callouts. Session b3port4a (one session that read the plan before this split reached its checkout) already built and tested the hit layer, the caption box, All details, the end panel, the Pick your four panel and the purge of the tray, so do NOT build those again and do not touch them; the tray is gone (#b3-tray and b3RenderTray no longer exist). What is left, as the plan's Built note 'c-b3port4 part a' lists it: R25 (the four callout looks of H2 in one top layer with the timing of H3: number, stamp, status pills at most two then +N MORE, stage ribbon, the charging pennant, the Marked seal on the card, Pep changes on the card's coins, Combo gain on the Combo bar, Composure on the boss's pips; no Pet Peeve popup; they replace the canvas pops that remain in b3Show), R26 (the knock-out order: the number, Knocked out! in slate, the card greys; on Pick-Me-Up the banner, the Pep paid on the card, the green number, Back up! in gold) and the tag-in banner (Amy and Boppy tag in!) that plays with the list folded after Continue on Pick your four (b3RepickPlay in engine/b3-repick.js). Also add Details-on checks for the caption and sheet if any review line of I5 with Details on is not yet tested. Before pushing, pass: python3 tools/b3port_test.py --stage 4 (rows for the part you build, plus every earlier stage), a test for each review line named, the picture claude/battleux-mock2/port/stage4b.jpg (the callouts: mock left, game right; the existing stage4.jpg is part a) (mock left, game right, 951 x 648) which you look at, node tools/b3-sim.js check, python3 tools/b3_test.py, python3 tools/smoke.py, and a grep that proves what you purged is gone. Python with Playwright here is python3.13 with PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers (if the browser is missing, link the installed chromium-NNNN folders to the version name it asks for). Never loosen a gate to pass it. Two misses the same way: stop and write \"ended without shipping\" with the reason. Write a short Built note at the end of claude/b3story-plan.md (what the next card must know). Attach trivituso81/adventures-of-tom with push access (add_repo). Build name b3port4b; this card's after is nothing for Tom: c-b3port4c. Added 11-30 after Tom signed off the two mock passes: also read plan sections H, I and I3 (review lines R18 to R27) and I5 (R29 to R35); they win over G where they differ. The mock source also has callouts.js and callouts.css."
    },
    "history": [
     {
@@ -15743,6 +15747,10 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Scope changed: build b3port4a (a session on an older checkout, started before the 4a/4b/4c split reached it) shipped the caption box, All details, the end panel, the Pick your four panel and the tray purge together with the hit layer. This card now builds only the callouts (R25), the knock-out order (R26) and the tag-in banner. Read the Built note c-b3port4 part a in claude/b3story-plan.md."
     }
    ],
    "chat": {
@@ -15756,16 +15764,16 @@
    "id": "c-b3port4c",
    "tag": "b3port4c",
    "lane": "claude",
-   "col": "wait",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle screen in the game 4c: end panel, tray purge",
-   "next": "Waits on the card before it (c-b3port4b). Starts by itself (Sonnet 5.5, effort medium).",
+   "next": "Done in b3port4a: the end panel, the Pick your four panel (R27 without the banner) and the tray purge were built there with the hit layer. The knock-out order (R26) and the banner moved to card c-b3port4b.",
    "blocks": [
     "c-b3port5"
    ],
    "after": "nothing for Tom: c-b3port5",
    "created": "2026-11-30",
-   "changed": "2026-12-01",
+   "changed": "2026-12-02",
    "prompt": {
     "what": "Part c of the game's battle screen stage 4: End panel, pick-your-four, tray purge.",
     "before": [
@@ -15779,14 +15787,18 @@
     {
      "d": "2026-12-01",
      "t": "Added by the c-b3port4 session: the old card 4 was split into three parts."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Retired as built: build b3port4a shipped the end panel, the Pick your four panel and the purge of the tray (docs/CHANGES.md b3port4a). R26 and the tag-in banner moved to c-b3port4b."
     }
    ],
    "chat": {
     "url": "",
     "opening": "not started"
    },
-   "waiting_on": "claude",
-   "auto": true
+   "auto": true,
+   "done": "2026-12-02"
   },
   {
    "id": "b-board-b3port4split",

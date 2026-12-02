@@ -1,3 +1,7 @@
+## board-b3port4merge (2026-12-02): cards 4b and 4c changed to match what build b3port4a already shipped
+
+Board only, no game file changed. The session that built b3port4a was on a checkout from before card c-b3port4 was split into 4a, 4b and 4c, so one push carried the hit layer, the caption box, All details, the end panel, the Pick your four panel and the purge of the tray (see b3port4a below). c-b3port4c is retired as built. c-b3port4b is rewritten to the part nobody has built: the callout looks (R25), the knock-out order (R26) and the tag-in banner; c-b3port5 now waits on it. The Built note "c-b3port4 part a" in claude/b3story-plan.md says where everything is.
+
 ## sharesiesbake (2026-12-01): Chocolate Sharesies plays from its own parts in a real fight, without the wave goodbye
 
 Card c-sharesies-bake. Tom (15:48): "i decided to remove the animation of ms cathy waving goodbye, so replace it with just the standard ms cathy animation you already have. i approved the art library".
