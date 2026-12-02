@@ -18535,6 +18535,42 @@
      "t": "Added with c-lambyhug2 after the four cutouts were baked."
     }
    ]
+  },
+  {
+   "id": "c-whoopee1",
+   "tag": "whoopee1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Whoopee-Cushion Trap: a 6.8 s three-act Capstone",
+   "next": "Building: the 6.8 s three-act Capstone (cut-in, cushion slides right to left under the monsters, sit-down suspense, tuba blast), immediate Racket hit and debuffs, 0 ms hang, three new Art Library cutouts.",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukCsocjXm88jhJLxURf",
+    "opening": "\"Feedback on prankster capstone. I approve full repo access for this\""
+   },
+   "prompt": {
+    "what": "Rebuilds Rose's Mega Whoopee-Cushion Trap as a 6.8 s three-act Capstone from Battle 3 choreography and three static Art Library cutouts, like Lamby Group Hug (lambyhug1).",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Fable 5.2 (row E: Tom asked for Fable)",
+    "effort": "high (Tom asked for high)",
+    "text": "Read CLAUDE.md, the lambyhug1 entry in docs/CHANGES.md and card c-whoopee1 in data/board.json. Your first push is the commit board: start c-whoopee1. Rebuild Rose's Mega Whoopee-Cushion Trap (data/moves/move-mega-whoopee-cushion-trap.json) to the 6.8 s three-act timeline in the card history, with engine/b3-whoopee.js and the cutouts stage-rose-cushion3q, stage-rose-cushionflat, stage-rose-tubaburst. Never touch Rose's videos or voice. Run node tools/b3-sim.js check and look at the frames in portrait and landscape before pushing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Tom (06:09), attaching a work order: \"Feedback on prankster capstone. I approve full repo access for this\". The order rebuilds Mega Whoopee-Cushion Trap into a 6.8 s three-act Capstone: 650 ms cut-in and party dim, 1.34x push on Rose and her crouch-push clip, the 3/4 cushion slides RIGHT TO LEFT from her feet to under the monsters (220 ms whip-pan at 1.22x), one Whoopee Trap! callout, a 420 ms silent sit-down, the tuba blast at 4.37 s (deflated cushion, shockwave rings, 7 frame hit stop, sit-pancake and hop at the feet, 14 px shake, party lean 5deg), Racket hit and every debuff at once with pills 220 ms apart, Rose's giggle clip as she slides home, fade by 6.8 s, 0 ms hang. Deletes the PFFFFRT! words, the white flash and the MASTER OF MISCHIEF banner. Lamby Group Hug was already rebuilt (lambyhug1) and is kept as is."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Started: this conversation claimed the card."
+    }
+   ]
   }
  ],
  "sessions": [
