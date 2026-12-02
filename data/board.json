@@ -16039,7 +16039,16 @@
      "d": "2026-12-01",
      "t": "Tom (16:22): \"the nerd explosion graphics should be bigger. no need to generate new images, just increase their size\". Pop scales x1.6, no new picture."
     }
-   ]
+   ],
+   "prompt": {
+    "what": "Makes the Nerd landing explosions of Nerds Toss 1.6 times bigger (already done and shipped).",
+    "before": [
+     "Nothing: this card is finished."
+    ],
+    "model": "Claude Sonnet 5.5 (row B)",
+    "effort": "medium (steps are known)",
+    "text": "Card c-nerdstoss3 is shipped as build nerdstoss3; nothing to do. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
