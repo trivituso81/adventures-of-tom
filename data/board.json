@@ -17748,6 +17748,29 @@
      "t": "Added with prankster2c: Tom's watch of the four built moves."
     }
    ]
+  },
+  {
+   "id": "svc-art-bake",
+   "service": "art-bake",
+   "lane": "github",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "art-bake is running",
+   "next": "art-bake is running",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46813491762",
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "art-bake started."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
