@@ -252,6 +252,8 @@ const sfx={
   tetris(){ [880,784,698,659,587,523,494,440].forEach((f,i)=>tone({type:'square',f0:f,dur:.08,vol:.1,delay:.3+i*.07})); },
   lineClear(){ tone({type:'triangle',f0:140,f1:50,dur:.25,vol:.3}); noise({dur:.15,vol:.2,f0:800,f1:150,type:'lowpass'}); [1047,1319,1568,2093].forEach((f,i)=>tone({type:'square',f0:f,dur:.1,vol:.12,delay:.2+i*.06})); },
   jumpWhistle(){ tone({type:'sine',f0:500,f1:1900,dur:.6,vol:.14,sweep:'linear'}); },
+  // icfbanner1: the Capstone banner (every cut-in, engine/b3-stage.js): a rising rush, a low hit as the band lands, a bright three-note stab and a high ring
+  banner(){ noise({dur:.26,vol:.2,f0:500,f1:6000,type:'bandpass',q:.9}); tone({type:'triangle',f0:110,f1:55,dur:.32,vol:.34,delay:.2}); noise({dur:.12,vol:.22,delay:.2,f0:1800,f1:300,type:'lowpass'}); [784,1175,1568].forEach((f,i)=>tone({type:'square',f0:f,dur:.16,vol:.12,delay:.22+i*.05})); tone({type:'sine',f0:2349,dur:.5,vol:.09,delay:.38}); },
   thud(){ tone({type:'triangle',f0:120,f1:40,dur:.3,vol:.34}); noise({dur:.2,vol:.25,f0:600,f1:120,type:'lowpass'}); },
   fanfare(){ [784,988,1175,1568].forEach((f,i)=>tone({type:'square',f0:f,dur:.12,vol:.14,delay:i*.1})); tone({type:'square',f0:1568,dur:.4,vol:.12,delay:.4}); },
   bonk(){ tone({type:'sine',f0:700,f1:180,dur:.14,vol:.26}); tone({type:'triangle',f0:260,dur:.2,vol:.14,delay:.06}); },

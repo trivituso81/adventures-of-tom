@@ -115,9 +115,10 @@ function b3sdSplat(x,y,w,t0,big) {
   const n=big?9:5; for(let i=0;i<n;i++) { const a=(i/n)*Math.PI*2+Math.random()*.6,v=(big?210:120)*(.6+Math.random()*.6);
     B3SD.fx.push({kind:'fleck',x,y,w:w*(.16+Math.random()*.12),vx:Math.cos(a)*v,vy:Math.sin(a)*v-(big?90:60),g:big?420:330,rot:Math.random()*6,vr:(Math.random()-.5)*10,t0,dur:.42+Math.random()*.2}); }
 }
-// the count beside the stack: each one a step higher than the last, so none overlap
-function b3sdLabel(text,key,n,t0) { if(!text) return; let g; try { g=b3sdGeo(key,t0); } catch(e) { return; }
-  B3SD.labels.push({text,key,x:b3sdClamp(g.x+g.sw*.5+34,40,540),y:Math.max(12,g.y-g.sh*.3-22*n),t0,dur:9,kind:'count'}); }
+// the count BESIDE the monster (icfbanner1, Tom: words above it are hidden by the turn order ribbon): a column on the side that faces the family, from its lower body up, each one a step higher than the last
+function b3sdBeside(key,t) { const g=b3sdGeo(key,t),s=b3Spot(key); return {x:b3sdClamp(g.right+44,60,520),y:s.y+g.H*.22,g}; }
+function b3sdLabel(text,key,n,t0) { if(!text) return; let p; try { p=b3sdBeside(key,t0); } catch(e) { return; }
+  B3SD.labels.push({text,key,x:p.x,y:Math.max(100,p.y-22*n),t0,dur:9,kind:'count'}); }
 function b3sdLand(f,t) {
   let ok=true; try { b3Spot(f.key); } catch(e) { ok=false; } if(!ok) return;
   const S=b3sdStack(f.key); S.scoops.push({flavor:f.flavor,t0:t}); S.last=t;
@@ -138,14 +139,14 @@ function b3sdDetonate(t,shout) {
     if(r) { B3SD.fx.push({kind:'fly',key:B3SD_PIC.cone,x:r.x,y:r.cy,w:r.g.cw,vx:60,vy:-300,g:620,rot:0,vr:5,t0:t,dur:.6});
       for(let i=0;i<10;i++) { const a=Math.random()*Math.PI*2,v=150+Math.random()*150; B3SD.fx.push({kind:'crumb',x:r.x,y:r.cy,w:r.g.cw*(.1+Math.random()*.08),u:.25+Math.random()*.4,v:.3+Math.random()*.45,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,g:480,rot:Math.random()*6,vr:(Math.random()-.5)*16,t0:t,dur:.5+Math.random()*.2}); }
       if(!keys.includes(h.key)) b3sdSplat(r.x,r.g.y,r.g.W*.95,t,true);
-      if(shout) B3SD.labels.push({text:shout,key:h.key,x:b3sdClamp(r.x+r.g.cw*.5+62,96,480),y:Math.max(26,r.tip+r.g.ch*.35),t0:t,dur:.75,kind:'cone'}); }
+      if(shout) { let p=null; try { p=b3sdBeside(h.key,t); } catch(e) {} B3SD.labels.push({text:shout,key:h.key,x:b3sdClamp((p?p.x:r.x)+34,104,470),y:Math.max(104,(p?p.y:r.g.mid)-r.g.H*.3),t0:t,dur:.75,kind:'cone'}); } }
     B3SD.hat=null; }
   B3SD.labels=B3SD.labels.filter(l=>l.kind!=='count');
   B3SD.log.push({do:'detonate',t,keys,scoops:n});
   B3SD.stacks={}; for(const s of B3SD.shadows) if(s.end==null) s.end=t;
 }
 // the damage number of a hit of this move (engine/b3-play.js b3Show asks for it): inked letters on the monster's front shoulder (the side that faces the family), bigger hit by hit
-function b3sdDamage(key,text,scale,k) { let x=200,y=120; try { const s=b3Spot(key),b=b3FoeBox(key); x=Math.min(548,s.x+b.w*.36); y=s.y+b.h*.04-(k%2)*12; } catch(e) {}
+function b3sdDamage(key,text,scale,k) { let x=200,y=120; try { const s=b3Spot(key),b=b3FoeBox(key); x=Math.min(548,s.x+b.w*.2); y=Math.max(100,s.y-b.h*.02-(k%2)*12); } catch(e) {}
   B3SD.labels.push({text,key,x,y:Math.max(16,y),t0:B3P.t,dur:.7,kind:'dmg',scale:scale||1}); B3SD.log.push({do:'damage',t:B3P.t,key,text,scale,x,y}); }
 // the move is over (or was cut short): nothing of it stays on screen
 function b3sdEnd() { const t=B3P.t; B3SD.stacks={}; B3SD.fall=[]; B3SD.hat=null; B3SD.labels=B3SD.labels.filter(l=>l.kind!=='count'); for(const s of B3SD.shadows) if(s.end==null) s.end=t;

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:double_lamby_return_cart_blitz",
- "rev": 12,
+ "rev": 13,
  "live": {
   "body": {
    "clip": "rose_ic_fling",
@@ -45,7 +45,7 @@
      "clip": "rose_ic_take",
      "at": "home",
      "budget": 1.2,
-     "start": 0.07,
+     "start": 0.92,
      "speed": 1.45,
      "cut": {
       "n": 50,
@@ -64,6 +64,9 @@
      "marks": {
       "cone": {
        "f": 0.5
+      },
+      "mouth": {
+       "pic": 7
       }
      },
      "action": "From behind her back Rose brings out a giant waffle cone with a tower of five sprinkle scoops in her near hand",
@@ -217,32 +220,32 @@
       "do": "cutin",
       "asset": "rose/proud",
       "text": "ICE CREAM FLING",
-      "dur": 0.65,
+      "dur": 1.5,
       "story": true,
       "color": "#FFF6D6"
      },
      {
-      "at": 0.65,
+      "at": 1.5,
       "do": "dim",
       "amount": 0.65,
       "in": 0.3,
       "solo": true
      },
      {
-      "at": 0.65,
+      "at": 1.5,
       "do": "spot",
       "amount": 0.95,
       "in": 0.3,
       "rgb": "255,226,216"
      },
      {
-      "at": 0.65,
+      "at": 1.5,
       "do": "stepout",
       "px": 26,
       "in": 0.35
      },
      {
-      "at": 0.65,
+      "at": 1.5,
       "do": "cam",
       "zoom": 1.35,
       "on": "self",
@@ -254,7 +257,7 @@
       "sfx": "pickup"
      },
      {
-      "at": "announce.line",
+      "at": "take.mouth",
       "do": "say",
       "kind": "ice_cream_everybody"
      },
@@ -728,7 +731,7 @@
      }
     ],
     "setpiece": {
-     "dur": 6.7,
+     "dur": 7.55,
      "dim": 0.65,
      "steps": []
     },
@@ -851,12 +854,12 @@
     "drafted": "2026-12-01",
     "note": "Tom's approved plan of 12-01 (claude/candy-crusher-plan.md section 4), made from his own three videos: take out and announce (one video), fling and cone too (one video), proud. His clips cover all five parts; no start picture C or D was needed.",
     "engine": [
-     "A diagonal cut-in with proud Rose and ICE CREAM FLING (0.65 s); then dusk over the others, a pink spotlight, a step out and a 1.35 camera on Rose.",
+     "A diagonal cut-in with proud Rose and ICE CREAM FLING (1.5 s); then dusk over the others, a pink spotlight, a step out and a 1.35 camera on Rose.",
      "The five held scoops are coloured by the game. At the release the camera whips up 40 px, a cream flash, and five scoop pictures streak off the top.",
      "Enemy cam (up to 1.22) with a pink sky wash and shadows; five big scoop pictures drop 240 ms apart, squash the monster, splat and stack on its head.",
      "Counts 1 scoop! to 5 scoops! step up beside the stack; damage numbers sit on the front shoulder and grow 1.0 to 1.3.",
      "A 450 ms pause, then the giant upside-down cone jams over the stack: flash, 130 ms freeze, big squash, ...and the cone!, 16 px shake, everything bursts.",
-     "Lights, wash and camera fade in 250 ms and Rose slides home; the move ends about 6.7 s. Scoops, cone and splat are Art Library pictures."
+     "Lights, wash and camera fade in 250 ms and Rose slides home; the move ends about 7.55 s. Scoops, cone and splat are Art Library pictures."
     ]
    }
   }
@@ -940,6 +943,12 @@
    "at": "2026-12-02T02:30:00Z",
    "by": "claude",
    "what": "icfinisher1 (Tom's second work order of 12-01): the three-act finisher. Cut-in, step out and 1.35 camera, held scoops coloured by the game, scoop, cone and splat pictures from the Art Library instead of drawn shapes, enemy cam, squash, counts, the cone slam with ...and the cone!, exit at about 6.7 s. The proud part and its line are out of the timeline; no video or part speed changed."
+  },
+  {
+   "rev": 13,
+   "at": "2026-12-02T02:40:00Z",
+   "by": "claude",
+   "what": "icfbanner1 (Tom 18:35 and 18:40): the cut-in stays 1.5 s (it was 0.65) and everything after it starts 0.85 s later, so the move runs about 7.55 s; \"Ice cream for EVERYBODY!\" starts on the picture where Rose's mouth opens (picture 7 of the take-out), not after the cone is out."
   }
  ]
 }

@@ -17142,6 +17142,43 @@
    "changed": "2026-12-01",
    "reruns": 1,
    "rerun_at": "2026-12-02T02:46:32+00:00"
+  },
+  {
+   "id": "c-icfbanner",
+   "tag": "icfbanner1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Ice Cream Fling: banner, words beside, line timing",
+   "next": "Shipped as build icfbanner1: the banner stays 1.5 s with a new banner sound (every Capstone banner gets it), the scoop counts and ...and the cone! sit beside the monster under the turn order ribbon, and Ice cream for EVERYBODY starts when Rose opens her mouth. The move runs about 7.55 s. Your look at the whole move is still after the 7 pictures (card t-icf-pictures).",
+   "blocks": [],
+   "after": "nothing for Tom: c-icf-check",
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "prompt": {
+    "what": "Banner time and sound, words beside the monster and the line's timing for Ice Cream Fling.",
+    "before": [
+     "Nothing: this card needs nothing from you first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: one known number in the move file, tests catch mistakes)",
+    "effort": "medium (a few known edits)",
+    "text": "Read CLAUDE.md, card c-icfbanner in data/board.json and the icfbanner1 entry of docs/CHANGES.md, then finish what the card's next step says is left. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (18:35): \"ice cream fling banner needs to remain for 1.5 seconds after it appears\"."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom (18:40): \"the words that appear above the monster are hidden by the turn order ribbon. they need to beside the monster not above it. the 'ice cream for everybody' should begin as soon as Rose's mouth opens. we also need a cool sound effect for this and all capstone banners\"."
+    }
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDrCA5vn6KJNgoSWsu",
+    "opening": "\"ice cream fling banner needs to remain for 1.5 seconds after it appears\""
+   }
   }
  ],
  "sessions": [
