@@ -15166,8 +15166,8 @@
    "col": "prog",
    "theme": "Battle Animations",
    "night": false,
-   "title": "Build the approved Lamby Lover move plans",
-   "next": "Tom said go (12-01 15:16) and is making the pictures and clips himself in fal from claude/lamby-lover-make-sheet.md (card t-lamby-make). This card builds the four moves into the game from the files he sends, after clip 1 (Lamby Bop) settles the two-lamb question. Capstone effect and plans: claude/cozy-rosie-plan.md.",
+   "title": "Build Lamby Bop and Lamby Launch from Tom's own clips",
+   "next": "Starts when Tom pastes the prompt with pictures P1 and P2 and clips 1 to 3 attached (make sheet: claude/lamby-lover-make-sheet.md). Fort Lamby and Lamby Group Hug are the next card, c-cozyrosie3.",
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01",
@@ -15176,13 +15176,14 @@
     "opening": "\"B, approved\""
    },
    "prompt": {
-    "what": "Builds the approved Cozy Rosie move plans and the new Capstone effect.",
+    "what": "Installs Tom's own Lamby Bop and Lamby Launch clips and builds both moves in the game.",
     "before": [
-     "Tom says go."
+     "Make P1, clip 1, P2, clip 2 and clip 3 in fal from claude/lamby-lover-make-sheet.md and check the hands.",
+     "Attach P1, P2 and the three clips, each with its fal seed and request id."
     ],
-    "model": "Claude Opus 5.5",
-    "effort": "medium",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-cozyrosie2 in data/board.json and claude/cozy-rosie-plan.md. Your first push is the commit board: start c-cozyrosie2. Build the four approved plans and the Big Squeeze effect (balance with node tools/b3-sim.js). Start no paid run. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "model": "Claude Sonnet 5.5 (row B: the plan is written, the install has a precedent, tests catch mistakes)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-cozyrosie2 in data/board.json, claude/cozy-rosie-plan.md, claude/lamby-lover-make-sheet.md and claude/parts-flow-plan.md. Your first push is the commit board: start c-cozyrosie2. Tom attached the animations he made himself in fal for Rose's Lamby Bop and Lamby Launch: pictures P1 and P2 and clips 1 (Lamby Bop), 2 (the throw) and 3 (the tackle), each with its fal seed and request id. Install them as Tom's own clips the way his Just One Lick clips were installed (own clips, parts[].join, tools/guidegen/use_take.py, tools/clip-bake/bake_clip.py; resizing, keying the background and recutting are done by the tools for free, never by a new generation) and build the two moves from the approved plans in claude/cozy-rosie-plan.md: the assembly parts, the game-drawn parts (dashes, the glow, the heart to the most hurt family member, the flight, the drop and the LAMBY DROPPED tag, the shield glow), the spoken lines Lamby bop!, Get 'em Lamby! and Give him back! wired to their moves, and the length of each part from the plan. The thrown and dropped Lamby is a stage object cut from a frame of the throw video, and the video shows Lamby only until it leaves her hand (CLAUDE.md, A thing that leaves the hand is drawn by the game). Before baking, check each attached clip's first and last pictures and the hands (Lamby in the near hand, Backup Lamby in the far hand) and tell Tom in one line if a clip misses; do not reword prompts. Any picture a move needs that Tom did not attach is an Art Library entry with its prompt from section 3 of the make sheet: add the entry and one Tom card for the Generate tap, never make it yourself. Start no paid run. Run python3 tools/clip-audit/unused_voice.py and node tools/b3-sim.js check, test both moves in portrait and landscape and look at the frames before pushing. Do Fort Lamby and Lamby Group Hug only in the next session (card c-cozyrosie3). Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
@@ -15200,6 +15201,10 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom (18:27): \"give me a prompt to start implementing this feature, tell me model and effort level. i will attach all needed animations. claude will need to build art library assets for any other things needed.\" Split in two: this card builds Lamby Bop and Lamby Launch, c-cozyrosie3 builds Fort Lamby and Lamby Group Hug."
     }
    ],
    "after": "nothing for Tom: end"
@@ -16945,6 +16950,40 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "c-cozyrosie3",
+   "tag": "cozyrosie3",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Build Fort Lamby and the Lamby Group Hug Capstone",
+   "next": "Starts after c-cozyrosie2 ships, when Tom pastes the prompt with picture P1 and clips 4 and 5 attached. The lamb pillow and the two lamb pictures are Art Library entries for Tom's Generate tap.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "",
+    "opening": "\"give me a prompt to start implementing this feature\""
+   },
+   "prompt": {
+    "what": "Installs Tom's own Fort Lamby and Lamby Group Hug clips and builds both moves and the Big Squeeze effect.",
+    "before": [
+     "Attach P1 and clips 4 and 5 from the make sheet, each with its fal seed and request id.",
+     "Wait until the Lamby Bop and Lamby Launch card has shipped."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a new full-screen Capstone to design across engine files)",
+    "effort": "high (nothing written to follow for the screen takeover)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-cozyrosie3 in data/board.json, claude/cozy-rosie-plan.md, claude/lamby-lover-make-sheet.md and claude/parts-flow-plan.md. Your first push is the commit board: start c-cozyrosie3. Tom attached the animations he made himself in fal for Rose's Fort Lamby and Lamby Group Hug (picture P1 and clips 4 and 5, each with its fal seed and request id). Install them as Tom's own clips like the Lamby Bop session did, then build both moves from the approved plans in claude/cozy-rosie-plan.md: Fort Lamby (hush, call, glow, pillow rain, the fort rising with two giant lamb lookouts, shields, settle, FORT tags) and Lamby Group Hug as a full-screen Capstone of the full 10 seconds (the battle dims and the screen is taken over, music, flashes, two lamb spirits that grow to fill the screen, hearts to every family member, then back), with the approved effect Big Squeeze: every family member heals 30 percent, is cleansed and gets a shield of 20 percent of their HP, and at the start of Rose's next turn a warm wave hits every monster; confirm the numbers with node tools/b3-sim.js. The lamb pillow (O1), Lamby with arms wide (O2) and Backup Lamby with arms wide (O3) are Art Library entries: add them with the prompts in section 3 of the make sheet and one Tom card for the Generate and Approve taps; build everything else so it plays with the pictures missing and picks them up when approved. Never make a picture yourself and start no paid run. Run python3 tools/clip-audit/unused_voice.py and node tools/b3-sim.js check, test both moves in portrait and landscape and look at the frames before pushing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added with c-cozyrosie2's split. Tom (18:27): \"give me a prompt to start implementing this feature\"."
+    }
+   ],
+   "after": "nothing for Tom: end"
   }
  ],
  "sessions": [

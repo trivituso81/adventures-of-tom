@@ -1,3 +1,7 @@
+## board-lambyprompt (2026-12-01): the two prompts that build Rose's Lamby Lover moves from Tom's own clips; nothing in the game changed
+
+Tom (18:27): "give me a prompt to start implementing this feature, tell me model and effort level. i will attach all needed animations. claude will need to build art library assets for any other things needed." Card c-cozyrosie2 now builds Lamby Bop and Lamby Launch (Sonnet 5.5, medium); the new card c-cozyrosie3 builds Fort Lamby and the Lamby Group Hug Capstone with the Big Squeeze effect (Sonnet 5.5, high). Each carries its full prompt. No game file changed.
+
 ## sharesiesback (2026-12-01): Ms. Cathy stands a few yards back from Rose, and the smoke puff picture is ready for Tom to make
 
 Card c-sharesies-back. Tom (12-01 18:18): "ms cathy is standing too close to Rose - she should be back a few yards from rose as long as she's not overlapping an enemy. she should also appear and disappear in a giant puff of smoke instead of the current graphic".
