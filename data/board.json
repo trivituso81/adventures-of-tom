@@ -18186,44 +18186,26 @@
     {
      "d": "2026-12-02",
      "t": "Run done: 30 made, $1.45. Claude checked all 30 against the zones: 23 pass; rejected and remade 01, 14, 18, 22, 27, 28, 29 (water, furniture or floor too low where back-row monsters stand), one prompt fix each."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Claude started remaking the 7 rejected pictures (about $0.28), under Tom's 06:04 approval.",
+     "at": "2026-12-02T14:25:19Z"
     }
    ],
    "gen": {
-    "want": false,
-    "at": "2026-12-02T14:05:39Z",
+    "want": true,
+    "at": "2026-12-02T14:25:19Z",
     "ids": [
      "bghd-01-pond-town",
      "bghd-29-grump-hollow",
-     "bghd-03-school-classroom",
-     "bghd-04-school-cafetorium",
-     "bghd-05-library-stacks",
-     "bghd-06-library-reading-room",
-     "bghd-07-moon-club",
-     "bghd-08-moon-club-dome",
-     "bghd-11-terminal-zero",
-     "bghd-12-gate-zero",
-     "bghd-18-dinner-table",
-     "bghd-02-griffith-park",
-     "bghd-09-car-barn",
-     "bghd-10-boiler-room",
-     "bghd-13-studio-backlot",
      "bghd-14-soundstage",
-     "bghd-15-oak-park",
-     "bghd-16-inside-the-oak",
-     "bghd-17-oak-crown-canopy",
-     "bghd-27-terminal-infinity",
-     "bghd-28-flight-zero-cabin",
-     "bghd-25-subway-tunnel",
-     "bghd-26-subway-chamber",
-     "bghd-19-glass-tower",
-     "bghd-20-glass-tower-shelves",
-     "bghd-21-glass-tower-vault",
+     "bghd-18-dinner-table",
      "bghd-22-glass-tower-pinnacle",
-     "bghd-24-sorting-hall",
-     "bghd-23a-forever-engine",
-     "bghd-23b-forever-engine-calm"
+     "bghd-27-terminal-infinity",
+     "bghd-28-flight-zero-cabin"
     ],
-    "est": 1.2,
+    "est": 0.28,
     "mode": "review",
     "run": {
      "state": "done",
