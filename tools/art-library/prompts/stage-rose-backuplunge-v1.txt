@@ -1,0 +1,9 @@
+IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.
+
+ATTACH: the first picture is Backup Lamby, the plush lamb (his look). The second picture is for the drawing style only; do not draw the girl or anything else from it.
+
+Make one new picture: BACKUP LAMBY alone, the same plush lamb as in the first picture: spotless, fluffy, brand-new bright white wool. He leaps forward in a big heroic lunge, his body turned three-quarters toward the left side of the picture, seen from ground level like a fighter in a battle scene. One stubby leg pushes off behind him, the other reaches forward, and both stubby arms are flung wide open for a hug. A joyful, determined face with his eyes on something to the left.
+
+Drawn in hand-drawn colored pencil with fine dark-brown ink contours, visible pencil hatching and paper grain, and a warm storybook palette, the same as the second picture. Flat pure magenta (hex FF00FF) background, edge to edge, the lamb centered with a margin and filling most of the picture. Crisp, clean outlines all the way around so it can be cut out. No girl, no ground, no shadow, no glow, no other objects, no text.
+
+Family friendly for ages 6 and up.

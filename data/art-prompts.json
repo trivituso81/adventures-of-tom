@@ -34946,6 +34946,88 @@
     "bg": "magenta",
     "px": 384
    }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-rose-lambylunge",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: lamby_tattered_3q_lunge (rose, kingdom of ten thousand blankets)",
+   "ar": "1:1",
+   "refs": [
+    "art/raw/props/stage-rose-lambyarms-v1.png",
+    "art-factory/refs/rose.png"
+   ],
+   "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the first picture is Lamby, the plush lamb (his look). The second picture is for the drawing style only; do not draw the girl or anything else from it.\n\nMake one new picture: LAMBY alone, the same old, well-loved plush lamb as in the first picture: tattered, patched, threadbare beige-grey wool, a faded square patch on the tummy, one ear worn thin and droopy. He leaps forward in a big heroic lunge, his body turned three-quarters toward the right side of the picture, seen from ground level like a fighter in a battle scene. One stubby leg pushes off behind him, the other reaches forward, and both stubby arms are flung wide open for a hug. A joyful, determined face with his eyes on something to the right.\n\nDrawn in hand-drawn colored pencil with fine dark-brown ink contours, visible pencil hatching and paper grain, and a warm storybook palette, the same as the second picture. Flat pure magenta (hex FF00FF) background, edge to edge, the lamb centered with a margin and filling most of the picture. Crisp, clean outlines all the way around so it can be cut out. No girl, no ground, no shadow, no glow, no other objects, no text.\n\nFamily friendly for ages 6 and up.\n",
+   "stage": {
+    "key": "rose/lambylunge",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-rose-backuplunge",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: lamby_backup_3q_lunge (rose, kingdom of ten thousand blankets)",
+   "ar": "1:1",
+   "refs": [
+    "art/raw/props/stage-rose-backuparms-v1.png",
+    "art-factory/refs/rose.png"
+   ],
+   "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the first picture is Backup Lamby, the plush lamb (his look). The second picture is for the drawing style only; do not draw the girl or anything else from it.\n\nMake one new picture: BACKUP LAMBY alone, the same plush lamb as in the first picture: spotless, fluffy, brand-new bright white wool. He leaps forward in a big heroic lunge, his body turned three-quarters toward the left side of the picture, seen from ground level like a fighter in a battle scene. One stubby leg pushes off behind him, the other reaches forward, and both stubby arms are flung wide open for a hug. A joyful, determined face with his eyes on something to the left.\n\nDrawn in hand-drawn colored pencil with fine dark-brown ink contours, visible pencil hatching and paper grain, and a warm storybook palette, the same as the second picture. Flat pure magenta (hex FF00FF) background, edge to edge, the lamb centered with a margin and filling most of the picture. Crisp, clean outlines all the way around so it can be cut out. No girl, no ground, no shadow, no glow, no other objects, no text.\n\nFamily friendly for ages 6 and up.\n",
+   "stage": {
+    "key": "rose/backuplunge",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-rose-fleeceburst",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: cozy_fleece_sizzle_burst (rose, kingdom of ten thousand blankets)",
+   "ar": "1:1",
+   "refs": [
+    "art-factory/refs/rose.png"
+   ],
+   "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture is for the drawing style only; do not draw the girl or anything else from it.\n\nMake one new picture of one effect for a game: a round impact burst made of puffy golden-amber wool fleece clouds bursting outward in a ring around an open middle, with warm orange heat curls swirling between the puffs and a few small five-pointed storybook stars at the outer edge.\n\nDrawn in hand-drawn colored pencil with fine dark-brown ink contours, visible pencil hatching and paper grain, and a warm storybook palette, the same as the picture. Flat pure magenta (hex FF00FF) background, edge to edge, the burst centered with a margin. Crisp, clean outlines all the way around so it can be cut out. No people, no animals, no glow, no blur, no shadow, no text.\n\nFamily friendly for ages 6 and up.\n",
+   "stage": {
+    "key": "rose/fleeceburst",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-rose-quiltbadge",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: cozy_quilt_shield_badge (rose, kingdom of ten thousand blankets)",
+   "ar": "1:1",
+   "refs": [
+    "art-factory/refs/rose.png"
+   ],
+   "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture is for the drawing style only; do not draw the girl or anything else from it.\n\nMake one new picture of one small game icon: a heart-shaped crest made of patchwork quilt squares in warm rose, cream and honey gold, with visible running stitches around its edge and a thin golden thread trim, seen straight from the front.\n\nDrawn in hand-drawn colored pencil with fine dark-brown ink contours, visible pencil hatching and paper grain, and a warm storybook palette, the same as the picture. Flat pure magenta (hex FF00FF) background, edge to edge, the heart centered with a margin. Crisp, clean outlines all the way around so it can be cut out. No people, no animals, no glow, no shadow, no text.\n\nFamily friendly for ages 6 and up.\n",
+   "stage": {
+    "key": "rose/quiltbadge",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
   }
  ]
 }

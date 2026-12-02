@@ -485,15 +485,16 @@ def do_card(a, repo, cid, override, results, key, reqs=None):
         board = repo.load_board(); card = next(c for c in board['cards'] if c['id'] == cid)
         ids = card_ids(card, override)
         if (card.get('gen') or {}).get('mode') == 'auto': auto = True
+        card_cap = (card.get('gen') or {}).get('cap')   # lambyhug1: a card may carry its own spend cap in dollars (Tom's cap for that request); the run never passes it
     else:
-        ids = apply_requests(doc, reqs)
+        ids = apply_requests(doc, reqs); card_cap = None
     cl = classify(doc, ids, repo.has, results, force=ids if reqs is not None else ())
     by = {e['id']: e for e in doc['entries']}
     rows = {r['id']: r for r in cl}
     make = [by[r['id']] for r in cl if r['state'] == 'make']
     svc_of = lambda e: rows[e['id']]['svc']
     est = sum(cost_of(e, svc_of(e)) for e in make)
-    cap = a.cap or max(1.0, 2 * est)
+    cap = a.cap or (float(card_cap) if isinstance(card_cap, (int, float)) and card_cap > 0 else 0) or max(1.0, 2 * est)
     say('%s: %d pictures asked, %d to make. Estimate %s of the %s cap.' % ('card ' + cid if cid else 'requests', len(ids), len(make), money(est), money(cap)))
     for r in cl:
         if r['state'] != 'make': say('  %s: %s (%s)' % (r['id'], r['state'], r['why']))

@@ -411,6 +411,64 @@
        "art/raw/stage/rose-backuplamby.png"
       ],
       "words": "Backup Lamby, the bright white plush lamb, standing with both arms stretched wide for a hug"
+     },
+     "rose/lambylunge": {
+      "name": "lamby_tattered_3q_lunge",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.9
+      },
+      "entry": "stage-rose-lambylunge",
+      "prompt": "tools/art-library/prompts/stage-rose-lambylunge-v1.txt",
+      "refs": [
+       "art/raw/props/stage-rose-lambyarms-v1.png",
+       "art-factory/refs/rose.png"
+      ],
+      "words": "Lamby, the tattered patched grey-beige plush lamb, leaping in a heroic three-quarter lunge toward the right with arms wide for a hug"
+     },
+     "rose/backuplunge": {
+      "name": "lamby_backup_3q_lunge",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.9
+      },
+      "entry": "stage-rose-backuplunge",
+      "prompt": "tools/art-library/prompts/stage-rose-backuplunge-v1.txt",
+      "refs": [
+       "art/raw/props/stage-rose-backuparms-v1.png",
+       "art-factory/refs/rose.png"
+      ],
+      "words": "Backup Lamby, the spotless fluffy white plush lamb, leaping in a heroic three-quarter lunge toward the left with arms wide for a hug"
+     },
+     "rose/fleeceburst": {
+      "name": "cozy_fleece_sizzle_burst",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.9
+      },
+      "entry": "stage-rose-fleeceburst",
+      "prompt": "tools/art-library/prompts/stage-rose-fleeceburst-v1.txt",
+      "refs": [
+       "art-factory/refs/rose.png"
+      ],
+      "words": "a ring burst of puffy golden-amber wool fleece clouds with warm orange heat curls and small storybook stars"
+     },
+     "rose/quiltbadge": {
+      "name": "cozy_quilt_shield_badge",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.18
+      },
+      "entry": "stage-rose-quiltbadge",
+      "prompt": "tools/art-library/prompts/stage-rose-quiltbadge-v1.txt",
+      "refs": [
+       "art-factory/refs/rose.png"
+      ],
+      "words": "a small stitched patchwork quilt heart crest with golden thread trim"
      }
     }
    }

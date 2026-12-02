@@ -18130,6 +18130,58 @@
      "t": "Started: this conversation claimed the card."
     }
    ]
+  },
+  {
+   "id": "t-lambyhugpics",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "pictures",
+   "fyi": true,
+   "title": "Four Lamby Group Hug cutouts (made for you, checked by QA)",
+   "next": "Nothing to do unless one looks wrong. The art-gen job makes the four cutouts once each and approves the ones that pass QA. To check them: ADMIN > ART LIBRARY > Props > Battle stage, open stage-rose-lambylunge, stage-rose-backuplunge, stage-rose-fleeceburst and stage-rose-quiltbadge; press NOT THIS ONE on any that look wrong.",
+   "blocks": [],
+   "done_when": {
+    "art_approved": [
+     "stage-rose-lambylunge",
+     "stage-rose-backuplunge",
+     "stage-rose-fleeceburst",
+     "stage-rose-quiltbadge"
+    ]
+   },
+   "links": [
+    {
+     "to": "art",
+     "ids": [
+      "stage-rose-lambylunge",
+      "stage-rose-backuplunge",
+      "stage-rose-fleeceburst",
+      "stage-rose-quiltbadge"
+     ],
+     "label": "Open the four Group Hug cutouts"
+    }
+   ],
+   "gen": {
+    "want": true,
+    "at": "2026-12-02T07:56:04Z",
+    "ids": [
+     "stage-rose-lambylunge",
+     "stage-rose-backuplunge",
+     "stage-rose-fleeceburst",
+     "stage-rose-quiltbadge"
+    ],
+    "est": 0.22,
+    "mode": "auto",
+    "cap": 0.5
+   },
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added with c-lambyhug1. Tom's work order (23:41) approves up to $0.50 for one generation pass per missing cutout on the Art Library's own image job, $0.00 on video; the card carries that cap (gen.cap)."
+    }
+   ]
   }
  ],
  "sessions": [

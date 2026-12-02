@@ -1,0 +1,9 @@
+IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.
+
+ATTACH: the picture is for the drawing style only; do not draw the girl or anything else from it.
+
+Make one new picture of one small game icon: a heart-shaped crest made of patchwork quilt squares in warm rose, cream and honey gold, with visible running stitches around its edge and a thin golden thread trim, seen straight from the front.
+
+Drawn in hand-drawn colored pencil with fine dark-brown ink contours, visible pencil hatching and paper grain, and a warm storybook palette, the same as the picture. Flat pure magenta (hex FF00FF) background, edge to edge, the heart centered with a margin. Crisp, clean outlines all the way around so it can be cut out. No people, no animals, no glow, no shadow, no text.
+
+Family friendly for ages 6 and up.
