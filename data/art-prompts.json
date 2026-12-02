@@ -20104,8 +20104,24 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/battle/bghd-26-subway-chamber-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796230768694,
+     "srv": "bghd-26-subway-chamber@20261202T141146",
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.875,
+     "qaFail": [
+      "p3",
+      "p9"
+     ]
+    }
+   ],
    "rejects": [],
    "id": "bghd-26-subway-chamber",
    "tab": "Battle",
