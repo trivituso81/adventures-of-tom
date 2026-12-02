@@ -1,4 +1,5 @@
 [
+{"tag":"scriptstudio7","at":"2026-11-25T09:12:43-08:00","what":"Script Studio: strict QA bar, Gemini 4 Carbon for generation, 4 retries, Generate Chapter","card":"c-scriptstudio7","theme":"Tools"},
 {"tag":"scriptstudio6","at":"2026-11-25T08:34:42-08:00","what":"Script Studio: Fix Remaining Issues and Pass 4 now really rewrite Critic-flagged lines","card":"c-scriptstudio6","theme":"Tools"},
 {"tag":"scriptstudio5","at":"2026-11-25T08:02:01-08:00","what":"Script Studio QA loop: Fix Remaining Issues button, Ta-Ta spelling check, sharper writer rules","card":"c-scriptstudio5","theme":"Tools"},
 {"tag":"scriptstudio4","at":"2026-11-24T23:56:27-08:00","what":"Script Studio audits upgraded (chapter coherence report card, cross-chapter tie-in ledger) and Gemini 4 model presets","card":"c-scriptstudio4","theme":"Tools"},
