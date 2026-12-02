@@ -34387,8 +34387,21 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vibe-nara-guard-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796183248892,
+     "srv": "prop-vibe-nara-guard@20261202T034047",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vibe-nara-guard",
    "tab": "Props",
