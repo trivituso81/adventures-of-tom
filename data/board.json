@@ -16026,7 +16026,7 @@
    "id": "c-nerdstoss3",
    "tag": "nerdstoss3",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Nerds Toss: bigger Nerd explosions",
    "next": "Landing pops 1.6x larger. Shipped as nerdstoss3.",
@@ -16038,6 +16038,14 @@
     {
      "d": "2026-12-01",
      "t": "Tom (16:22): \"the nerd explosion graphics should be bigger. no need to generate new images, just increase their size\". Pop scales x1.6, no new picture."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as nerdstoss3: the Nerd landing explosions are 1.6 times bigger"
     }
    ],
    "prompt": {
@@ -16048,7 +16056,12 @@
     "model": "Claude Sonnet 5.5 (row B)",
     "effort": "medium (steps are known)",
     "text": "Card c-nerdstoss3 is shipped as build nerdstoss3; nothing to do. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukEToY4Ky9JWnh6Lgve",
+    "opening": "unknown"
+   },
+   "done": "2026-12-01"
   }
  ],
  "sessions": [
@@ -16150,6 +16163,24 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukEToY4Ky9JWnh6Lgve",
+   "title": "Nerds Toss: built from Tom's two videos",
+   "first": "2026-12-01T13:07:50-08:00",
+   "last": "2026-12-01T16:28:48-08:00",
+   "tags": [
+    "nerdstoss1",
+    "nerdstoss1b",
+    "nerdstoss1c",
+    "nerdstoss2",
+    "nerdstoss3"
+   ],
+   "cards": [
+    "c-nerdstoss1",
+    "c-nerdstoss2",
+    "c-nerdstoss3"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
    "title": "Build Chocolate Sharesies and Ice Cream Fling",
    "first": "2026-12-01T14:47:20-08:00",
@@ -16237,22 +16268,6 @@
     "c-cozyrosie2",
     "t-lamby-make",
     "b-board-lambymake"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEToY4Ky9JWnh6Lgve",
-   "title": "Nerds Toss: built from Tom's two videos",
-   "first": "2026-12-01T13:07:50-08:00",
-   "last": "2026-12-01T15:18:42-08:00",
-   "tags": [
-    "nerdstoss1",
-    "nerdstoss1b",
-    "nerdstoss1c",
-    "nerdstoss2"
-   ],
-   "cards": [
-    "c-nerdstoss1",
-    "c-nerdstoss2"
    ]
   },
   {
@@ -24326,8 +24341,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "6701fe037b970b198cc75eaa4d1b5c0d02c6011b",
- "synced_at": "2026-12-02T00:11:07+00:00",
+ "synced": "6d7e0a4207030ffd48fb85df1c6487694afb558f",
+ "synced_at": "2026-12-02T00:29:44+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
