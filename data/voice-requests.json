@@ -1,39 +1,4 @@
 {
- "requests": [
-  {
-   "kind": "tts",
-   "line": "b|rose|Ice cream for EVERYBODY!",
-   "voice_id": "ocZQ262SsZb9RIxcQBOj",
-   "fallback_ids": [],
-   "text": "[six-year-old, bubbly, annoucing] Ice cream for [shouting, emphasized]EEEVERYBODY!",
-   "model": "eleven_v4",
-   "stability": 0.5,
-   "similarity": 0.85,
-   "speed": null,
-   "seed": true,
-   "tries": 3,
-   "label": "new take",
-   "script": "[six-year-old, bubbly, annoucing] Ice cream for [shouting, emphasized]EEEVERYBODY!",
-   "at": 1796176337765,
-   "rid": "r1796176337765-xvw"
-  },
-  {
-   "kind": "tts",
-   "line": "b|rose|Sharing is caring!",
-   "voice_id": "ocZQ262SsZb9RIxcQBOj",
-   "fallback_ids": [],
-   "text": "[six-year-old, bubbly, teaching] Sharing is caring!",
-   "model": "eleven_v4",
-   "stability": 0.5,
-   "similarity": 0.85,
-   "speed": null,
-   "seed": true,
-   "tries": 3,
-   "label": "new take",
-   "script": "[six-year-old, bubbly, teaching] Sharing is caring!",
-   "at": 1796176349263,
-   "rid": "r1796176349263-47a"
-  }
- ],
+ "requests": [],
  "cancel": []
 }
