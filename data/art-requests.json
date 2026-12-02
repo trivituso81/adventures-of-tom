@@ -23,6 +23,12 @@
    "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA giant, round puff of cartoon smoke: a big billowing cloud made of many rounded, overlapping lobes in cream white and light warm grey, with soft shading inside and a few small curls at the edges, as if someone just appeared or vanished in a magic poof. The cloud is solid and opaque with clean, crisp edges (no thin wisps, no see-through parts). Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the front. The whole puff is centered and fills about two thirds of the picture, with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The cloud has no pink or purple shades, because they would be cut away with the background.\n\nNo people, no hands, no sparkles, no logos or badges, no text.",
    "refs": [],
    "at": 1796178655625
+  },
+  {
+   "id": "stage-rose-icfmint",
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne chunky sculpted scoop of pastel mint-green ice cream studded with dark-brown chocolate chips, with curly ridges along its bottom edge. A storybook illustration with crisp fine dark-brown ink contour lines, visible colored-pencil grain and hatching, rich pencil shading and a warm highlight on the upper left. No glow and no halo.\n\nSeen from the front. The whole scoop is centered with a wide empty margin on every side. Flat, solid mid-grey background (#808080) with no shadow, no floor and nothing else in the picture.\n\nNo cone, no bowl, no people, no hands, no logos or badges, no text.",
+   "refs": [],
+   "at": 1796178658446
   }
  ]
 }
