@@ -34392,8 +34392,21 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/stage-cathy-puff-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796179461918,
+     "srv": "stage-cathy-puff@20261202T023135",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "stage-cathy-puff",
    "tab": "Props",
@@ -34401,7 +34414,7 @@
    "title": "Battle stage object: puff (cathy, giddyup tata launch)",
    "ar": "1:1",
    "refs": [],
-   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA giant, round puff of cartoon smoke: a big billowing cloud made of many rounded, overlapping lobes in cream white and light warm grey, with soft shading inside and a few small curls at the edges, as if someone just appeared or vanished in a magic poof. The cloud is solid and opaque with clean, crisp edges (no thin wisps, no see-through parts). Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the front. The whole puff is centered and fills about two thirds of the picture, with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The cloud has no pink or purple shades, because they would be cut away with the background.\n\nNo people, no hands, no sparkles, no logos or badges, no text.\n",
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA giant, round puff of cartoon smoke: a big billowing cloud made of many rounded, overlapping lobes in cream white and light warm grey, with soft shading inside and a few small curls at the edges, as if someone just appeared or vanished in a magic poof. The cloud is solid and opaque with clean, crisp edges (no thin wisps, no see-through parts). Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the front. The whole puff is centered and fills about two thirds of the picture, with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The cloud has no pink or purple shades, because they would be cut away with the background.\n\nNo people, no hands, no sparkles, no logos or badges, no text.",
    "stage": {
     "key": "cathy/puff",
     "kind": "prop",
