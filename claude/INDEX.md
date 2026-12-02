@@ -226,6 +226,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | ch11-proposal.md | C11 proposal: Chapter 11, The Layover Between Worlds (start of PART 2) | 2026-12-02 |
 | ch14-candidates.md | Chapter 14 candidates (method v2 loop, card c-ch14write, 2026-12-02) | 2026-12-02 |
 | ch14-review.md | Chapter 14 review (separate reviewer, fresh context, 2026-12-02) | 2026-12-02 |
+| ch18-review.md | Chapter 18: the fresh reviewer's marks (card c-ch18write, 2026-12-02) | 2026-12-02 |
 
 ## clip
 
@@ -1013,6 +1014,9 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | story-ch17-review-r1.md | Chapter 17 review, round 1 (fresh reviewer, 2026-12-02) | 2026-12-02 |
 | story-ch17-review-r2.md | Chapter 17 review, round 2 (same reviewer as r1, 2026-12-02) | 2026-12-02 |
 | story-ch17-review-r3.md | Chapter 17 review, round 3, last round (same reviewer, 2026-12-02) | 2026-12-02 |
+| story-ch18-candidates.md | Chapter 18 candidates (method v2 loop, card c-ch18write, 2026-12-02) | 2026-12-02 |
+| story-ch18-draft1.md | Chapter 18. DRAFT 1, written from scratch 2026-12-02 (card c-ch18write). Not built, not read by Tom. Cuts and  | 2026-12-02 |
+| story-ch18-pitches.md | Chapter 18 scene pitches (from scratch, card c-ch18write, 2026-12-02) | 2026-12-02 |
 | story-ch19-draft1.md | Chapter 19. DRAFT 1, written 2026-12-02 early morning by Claude (card c-ch19write), not reviewed by Tom. Not b | 2026-12-02 |
 | story-ch19-loop.md | Chapter 19 writing loop: candidates and the reviewer's marks (card c-ch19write, 2026-12-02) | 2026-12-02 |
 | story-ch19-pitches.md | Chapter 19 scene pitches (from scratch, card c-ch19write, 2026-12-02 early morning) | 2026-12-02 |

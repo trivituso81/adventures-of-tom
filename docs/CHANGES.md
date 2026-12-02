@@ -1,3 +1,7 @@
+## ch18writeb (2026-12-02): the chapter 18 script files themselves, which the ch18write push left out
+
+Card c-ch18write. The ch18write push carried only its board card, index and CHANGES entry: a local reset before shipping dropped the four new files. This push adds them as described under ch18write: claude/story-ch18-draft1.md, claude/story-ch18-pitches.md, claude/story-ch18-candidates.md, claude/ch18-review.md. Docs only; no game file changed, full game test not run.
+
 ## ch16write (2026-12-02): chapter 16 is written as a script (draft 1), with its pitches and the reviewer's marks; nothing is built into the game
 
 Card c-ch16write. Tom (2026-12-01): "write the rest of the chapters now so the game and story structure are complete." Chapters are written in parallel, one per conversation; cuts are a second pass after the last one.
