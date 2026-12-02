@@ -16170,7 +16170,7 @@
    "id": "c-deckfit2",
    "tag": "deckfit2",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Battle deck: further layout revisions from Tom",
@@ -16199,6 +16199,10 @@
     {
      "d": "2026-12-01",
      "t": "Tom (16:44) sent 13 notes: vibe icons in the Art Library, rank stars, MAIN and MINOR, simpler BASIC tag, no Choose an ability line, nothing selected at turn start, green glow on Basic pep, centred Use, icon mapping bug, scroll description, locked slots, taller selected row, no Details toggle."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   },
@@ -16322,6 +16326,16 @@
    ],
    "cards": [
     "c-fix-b3storyv-play"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGDVdCX2Zo22EAxH5e",
+   "title": "Battle deck: further layout revisions from Tom",
+   "first": "2026-12-01T16:46:37-08:00",
+   "last": "2026-12-01T16:46:37-08:00",
+   "tags": [],
+   "cards": [
+    "c-deckfit2"
    ]
   },
   {
@@ -24507,8 +24521,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "909d4971b4cb5167265ae3c549c1d084bdd447e7",
- "synced_at": "2026-12-02T00:44:09+00:00",
+ "synced": "87bb8dba5c12dcd795719732f7e4153df8597d83",
+ "synced_at": "2026-12-02T00:47:24+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
