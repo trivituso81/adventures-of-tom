@@ -511,8 +511,9 @@ function b3gDrawSpot(t) {
   const sp=b3Spot(d.key); if(!sp) return; let x=sp.x,base=sp.base,hw=64; const C=/^\d+,\d+,\d+$/.test(d.rgb||'')?d.rgb:'255,236,170';
   if(d.wide) { let a=x,b=x; try { for(const k of b3gKeysOf('family',{src:d.key})) { const s=b3Spot(k); a=Math.min(a,s.x); b=Math.max(b,s.x); base=Math.max(base,s.base); } } catch(e) {} x=(a+b)/2; hw=(b-a)/2+56; }
   gfx.save(); gfx.globalCompositeOperation='lighter';
-  const g=gfx.createLinearGradient(0,0,0,base); g.addColorStop(0,'rgba('+C+',0)'); g.addColorStop(1,'rgba('+C+','+(.32*k)+')');
-  gfx.fillStyle=g; gfx.beginPath(); gfx.moveTo(x-hw*.22,0); gfx.lineTo(x+hw*.22,0); gfx.lineTo(x+hw,base+4); gfx.lineTo(x-hw,base+4); gfx.closePath(); gfx.fill();
+  // rosepace1: soft edges. The cone is six nested cones, each a sixth of the strength, widest first, so the light falls off across the edge instead of ending on a straight line.
+  const g=gfx.createLinearGradient(0,0,0,base); g.addColorStop(0,'rgba('+C+',0)'); g.addColorStop(1,'rgba('+C+','+(.32*k/6)+')'); gfx.fillStyle=g;
+  for(let i=0;i<6;i++) { const w=hw*(1.3-i*.13); gfx.beginPath(); gfx.moveTo(x-w*.22,0); gfx.lineTo(x+w*.22,0); gfx.lineTo(x+w,base+4); gfx.lineTo(x-w,base+4); gfx.closePath(); gfx.fill(); }
   gfx.translate(x,base); gfx.scale(hw/64,.28); const r=gfx.createRadialGradient(0,0,4,0,0,80); r.addColorStop(0,'rgba('+C+','+(.6*k)+')'); r.addColorStop(1,'rgba('+C+',0)'); gfx.fillStyle=r; gfx.beginPath(); gfx.arc(0,0,80,0,Math.PI*2); gfx.fill();
   gfx.restore();
 }
@@ -612,9 +613,25 @@ function b3gDrawWords(t) {
   B3G.words=keep;
 }
 // movefile1: the cut-in banner: a slanted band across the middle (it slides in from the left in .22 s and out in the last .2 s), light streaks along it, the close-up on its left and the words on its right.
+// rosepace1 (Tom 2026-12-02, work order 2): a story banner (every Capstone's) is drawn on its own canvas above the whole screen (#b3-top, over the monsters' letter pills,
+// the Winding up banner, the bars and the callouts), not on the battle canvas under them. It copies the battle canvas's box each time it draws.
+const B3TOP={wrap:null,cv:null,ctx:null,key:'',on:false};
+function b3TopLayer() {
+  const cv=document.getElementById('battle-canvas'),st=cv&&cv.parentNode; if(!st||!st.parentNode||st.style.position!=='absolute') return null;
+  if(!B3TOP.wrap||!B3TOP.wrap.isConnected) { const w=document.createElement('div'); w.id='b3-top'; const c=document.createElement('canvas'); c.width=cv.width; c.height=cv.height; w.appendChild(c); st.parentNode.insertBefore(w,st.nextSibling); B3TOP.wrap=w; B3TOP.cv=c; B3TOP.ctx=c.getContext('2d'); B3TOP.key=''; }
+  const key=st.style.cssText+'|'+cv.style.cssText+'|'+cv.width;
+  if(key!==B3TOP.key) { B3TOP.key=key; B3TOP.wrap.style.cssText=st.style.cssText+';z-index:5000;pointer-events:none;background:none;border:0;margin:0'; if(B3TOP.cv.width!==cv.width) { B3TOP.cv.width=cv.width; B3TOP.cv.height=cv.height; } B3TOP.cv.style.cssText=cv.style.cssText; }
+  return B3TOP;
+}
 function b3gDrawCutins(t) {
   B3G.cutins=B3G.cutins.filter(c=>t-c.t0<c.dur+.05);
-  for(const c of B3G.cutins) {
+  const top=B3G.cutins.filter(c=>c.story),T=top.length?b3TopLayer():null;
+  if(!T&&B3TOP.on&&B3TOP.ctx) { B3TOP.ctx.setTransform(1,0,0,1,0,0); B3TOP.ctx.clearRect(0,0,B3TOP.cv.width,B3TOP.cv.height); B3TOP.wrap.style.display='none'; B3TOP.on=false; }
+  b3gDrawCutinList(t,T?B3G.cutins.filter(c=>!c.story):B3G.cutins);
+  if(T) { const prev=gfx; try { B3TOP.wrap.style.display=''; B3TOP.on=true; gfx=T.ctx; gfx.setTransform(1,0,0,1,0,0); gfx.clearRect(0,0,T.cv.width,T.cv.height); gfx.setTransform(BS,0,0,BS,0,0); b3gDrawCutinList(t,top); } finally { gfx=prev; } }
+}
+function b3gDrawCutinList(t,list) {
+  for(const c of list) {
     const e=Math.max(0,t-c.t0),inq=b3gEase(Math.min(1,e/.22)),outq=c.dur-e<.2?Math.max(0,(c.dur-e)/.2):1,al=Math.min(1,inq*1.6)*outq,sk=26,y0=92,y1=232;
     gfx.save(); gfx.globalAlpha=al; gfx.translate((1-inq)*-640,0);
     gfx.beginPath(); gfx.moveTo(-10,y0+sk); gfx.lineTo(586,y0-sk); gfx.lineTo(586,y1-sk); gfx.lineTo(-10,y1+sk); gfx.closePath();
@@ -633,16 +650,16 @@ function b3gDrawCutins(t) {
 // capbanner1 (Tom 2026-12-02: "All capstones should have a banner like roses ice cream fling"): every family Capstone opens with the Ice Cream Fling cut-in (the same band, storybook
 // lettering and banner sound) for exactly 1 s (capbanner2, Tom 12-02: "each banner should be displayed for 1 second, no more no less"), with the mover's bust (<id>/bust, cut from their approved Hero picture by tools/clip-bake/make_bust.py) and the move's name. The move itself starts
 // when the banner has gone (b3PlayMove in engine/b3-play.js waits for it). A move whose own stage already has a cut-in (Ice Cream Fling, Lamby Group Hug) keeps its own, and Rose's are left to her own cards.
-const B3G_CAPBANNER={dur:1,color:'#FFF6D6',h:182,skip:['rose']};   // h: the bust's height on the 576 x 324 stage, the height of Rose's proud bust in Ice Cream Fling
+const B3G_CAPBANNER={dur:1,color:'#FFF6D6',h:182,skip:[],title:{rose:'ROSE / '},bust:{rose:'rose/proud'}};   // rosepace1: Rose's three read ROSE / <Move Name> (the move's name as written), the others their move's name in capitals   // h: the bust's height on the 576 x 324 stage, the height of Rose's proud bust in Ice Cream Fling
 function b3gCapBanner(head) {
   try {
     if(!head||head.t!=='act'||!head.src||head.src[0]==='f'||typeof B3_SKILLS==='undefined') return null;
     const S=B3_SKILLS[head.id]; if(!S||S.slot!=='cap') return null;
     const u=b3Unit(B3.F,head.src); if(!u||!u.id||B3G_CAPBANNER.skip.includes(u.id)) return null;
-    const asset=u.id+'/bust'; if(!B3G.A[asset]) return null;
+    const asset=B3G_CAPBANNER.bust[u.id]||u.id+'/bust'; if(!B3G.A[asset]) return null;
     const R=b3gRowFor(head),own=R&&[].concat(R.steps||[],(R.setpiece&&R.setpiece.steps)||[]).some(s=>s.do==='cutin'||s.beat==='cutin');
     if(own) return null;
-    const n0=String(S.name||head.name||''),wrapped=/^[“"][^“”"]*[”"]$/.test(n0),text=(wrapped?n0.slice(1,-1):n0).toUpperCase();   // quotes come off only when they wrap the whole name ("Michael, Grab the Kids!")
+    const n0=String(S.name||head.name||''),wrapped=/^[“"][^“”"]*[”"]$/.test(n0),nm=wrapped?n0.slice(1,-1):n0,pre=B3G_CAPBANNER.title[u.id],text=pre?pre+nm:nm.toUpperCase();   // quotes come off only when they wrap the whole name ("Michael, Grab the Kids!")
     return {asset,text,dur:B3G_CAPBANNER.dur};
   } catch(e) { return null; }
 }
@@ -650,6 +667,7 @@ const b3gCapBannerReady=CB=>{ const A=B3G.A[CB.asset]; B3C.need.set('stage_'+A.f
 function b3gCapBannerShow(CB) {
   const A=B3G.A[CB.asset],h=B3G_CAPBANNER.h; b3Sfx('banner');
   B3G.cutins.push({t0:B3P.t,dur:CB.dur,asset:CB.asset,name:CB.text,text:CB.text,story:true,color:B3G_CAPBANNER.color,size:{w:h*A.D.w/A.D.h,h}});
+  B3G.banner={t0:B3P.t,dur:CB.dur};   // rosepace1: the Battle Lab's clock pill reports the banner and the move apart
 }
 // capbanner1: the storybook lettering of a cut-in, on one line at 34 px when it fits (Ice Cream Fling does), else on two lines, each as large as fits, never under 18 px.
 function b3gCutinText(text,color) {
@@ -679,4 +697,4 @@ function b3gDrawGuest(t) {
 }
 function b3gDrawBack(t) { try { b3gReconcile(t); b3gDrawDim(t); b3gDrawSpot(t); if(typeof b3sdDrawBack==='function') b3sdDrawBack(t); if(typeof b3hgDrawBack==='function') b3hgDrawBack(t); if(typeof b3wpDrawBack==='function') b3wpDrawBack(t); b3gDrawGuest(t); } catch(e) { gameFault('stage',e); } }
 function b3gDrawFront(t) { try { b3gDrawEls(t); b3gDrawIns(t); if(typeof b3sdDrawFront==='function') b3sdDrawFront(t); if(typeof b3hgDrawFront==='function') b3hgDrawFront(t); if(typeof b3wpDrawFront==='function') b3wpDrawFront(t); b3gDrawGlows(t); b3gDrawCutins(t); b3gDrawSprinkles(t); b3gDrawWords(t); } catch(e) { gameFault('stage',e); } }
-function b3gReset() { if(typeof b3sdReset==='function') b3sdReset(); if(typeof b3hgReset==='function') b3hgReset(); if(typeof b3wpReset==='function') b3wpReset(); B3G.guest=null; B3G.held=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.hops=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.spot=null; B3G.spr=[]; B3G.shake=null; B3G.run=null; try { if(typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} }
+function b3gReset() { if(typeof b3sdReset==='function') b3sdReset(); if(typeof b3hgReset==='function') b3hgReset(); if(typeof b3wpReset==='function') b3wpReset(); B3G.guest=null; B3G.held=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.banner=null; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.hops=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.spot=null; B3G.spr=[]; B3G.shake=null; B3G.run=null; try { if(typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} }

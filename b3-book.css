@@ -620,3 +620,6 @@
 #b3-run .go svg{width:26px;height:26px}
 #b3-run .rbt .hi,#b3-run .rbt button:hover{box-shadow:0 0 0 3px #fff6d0,0 0 0 5px #6b4518}
 #b3-list .sec.itc .bdg b{letter-spacing:-.3px;transform:scaleX(.86)}   /* battlecmd1: REVIVE fits the 56 px tag */
+/* rosepace1: the Battle Lab's move-length pill beside the speed button */
+#b3-tools #b3-clock{align-self:center;margin-top:18px;padding:2px 8px;border-radius:9px;background:rgba(251,242,216,.92);border:1.5px solid #8a6218;color:#3d2817;font:800 11px/1.3 var(--s-text);white-space:nowrap}
+#b3-tools #b3-clock[hidden]{display:none}

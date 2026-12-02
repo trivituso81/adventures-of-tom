@@ -143,8 +143,17 @@ function b3Flow() {
 // The family member a granted action is waiting for, or null.
 const b3Granted=()=>B3.F&&B3.F.grant?b3Unit(B3.F,B3.F.grant.key):null;
 // A move has finished playing. If it granted someone a free Skill, they pick it now; otherwise the clock moves on.
+// rosepace1 (Tom 2026-12-02): in the Battle Lab only, a small pill beside the speed button says how long the last move took, from the confirming press to the moment Rose is back
+// and the next turn can start, on the battle clock (so it reads the same at 2x). A Capstone shows its banner and its stage animation apart: "1.0s + 10.0s".
+function b3ClockShow() {
+  const c=B3.clk; B3.clk=null; if(!c||!B3.cfg||!B3.cfg.lab) return;
+  const T=$('b3-tools'); if(!T) return; let el=$('b3-clock'); if(!el) { el=document.createElement('span'); el.id='b3-clock'; el.title='Length of the last move'; T.appendChild(el); }
+  const tot=B3P.t-c.t0,bn=typeof B3G!=='undefined'&&B3G.banner?B3G.banner.dur:0,f=x=>(Math.round(x*10)/10).toFixed(1)+'s';
+  el.textContent=bn?f(bn)+' + '+f(tot-bn):f(tot); el.dataset.total=tot.toFixed(3); el.dataset.banner=bn.toFixed(3); el.hidden=false;
+}
 function b3AfterAct() {
   if(!B3.active) return;
+  b3ClockShow();
   B3.actor=null;
   if(b3Over()) { b3Finish(); return; }
   const g=b3Granted();
@@ -161,6 +170,7 @@ function b3Commit(skillId,optKey) {
   if(!r.ok) { b3Nope(r.why); return false; }
   if(/^item:/.test(skillId)&&!B3.cfg.auto) b3BagTake(skillId.slice(5));   // battlecmd1: a bag item is used up (the Lab's own bag in a Battle Lab fight)
   B3.ui='busy'; battle.state='busy'; B3.look=null; B3.sheet=null; B3.note='';
+  B3.clk={t0:B3P.t}; if(typeof B3G!=='undefined') B3G.banner=null;   // rosepace1: the Battle Lab clock starts at the confirming press
   b3Render();
   b3Play(r.beats,b3AfterAct);
   return true;
@@ -276,6 +286,7 @@ function b3SyncTools() {
   $('b3-exit').hidden=!(B3.cfg&&B3.cfg.lab);
   $('b3-skip').hidden=!(B7.skipBtn&&B3.cfg&&!B3.cfg.lab);   // WIN NOW: real fights only
   const s=$('b3-speed'); s.querySelector('b').textContent=B7.speed+'x'; s.classList.toggle('on',B7.speed===2);
+  const ck=$('b3-clock'); if(ck&&!(B3.cfg&&B3.cfg.lab)) ck.hidden=true;   // rosepace1
 }
 function b3Speed() { b7ToggleSpeed(); b3SyncTools(); b3Say('Battle speed '+B7.speed+'x.'); }
 function b3Exit() { if(!B3.active) return; b3Sfx('select'); b3End('run'); }

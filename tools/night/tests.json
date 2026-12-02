@@ -1871,6 +1871,15 @@
    "cmd": "python3 -I tools/sfx_test.py",
    "group": "g1",
    "minutes": 2
+  },
+  {
+   "id": "rose_pace_test",
+   "cmd": "python3 -I tools/rose_pace_test.py",
+   "group": "g6",
+   "minutes": 8,
+   "env": {
+    "VP": "portrait"
+   }
   }
  ]
 }

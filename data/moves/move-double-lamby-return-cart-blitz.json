@@ -45,7 +45,7 @@
      "clip": "rose_ic_take",
      "at": "home",
      "budget": 1.2,
-     "start": 0.92,
+     "start": 0.0,
      "speed": 1.45,
      "cut": {
       "n": 50,
@@ -216,36 +216,27 @@
       "track": "icecream_truck"
      },
      {
-      "at": 0,
-      "do": "cutin",
-      "asset": "rose/proud",
-      "text": "ICE CREAM FLING",
-      "dur": 1.5,
-      "story": true,
-      "color": "#FFF6D6"
-     },
-     {
-      "at": 1.5,
+      "at": 0.0,
       "do": "dim",
       "amount": 0.65,
       "in": 0.3,
       "solo": true
      },
      {
-      "at": 1.5,
+      "at": 0.0,
       "do": "spot",
       "amount": 0.95,
       "in": 0.3,
       "rgb": "255,226,216"
      },
      {
-      "at": 1.5,
+      "at": 0.0,
       "do": "stepout",
       "px": 26,
       "in": 0.35
      },
      {
-      "at": 1.5,
+      "at": 0.0,
       "do": "cam",
       "zoom": 1.35,
       "on": "self",

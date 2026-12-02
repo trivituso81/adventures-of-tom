@@ -702,7 +702,22 @@ const coLayer=()=>$('b3-co');
 function coAt(ms,fn) { const id=setTimeout(()=>{ B3CO.t=B3CO.t.filter(x=>x!==id); try { fn(); } catch(err) { gameFault('callout',err); } },Math.max(0,ms)*coSp()); B3CO.t.push(id); }
 function coClear() { B3CO.t.forEach(clearTimeout); B3CO.t=[]; B3CO.slot={}; B3CO.stq={}; B3CO.stampAt={}; B3CO.numAt={}; const c=coLayer(); if(c) c.innerHTML=''; }
 function coNode(cls,html,x,y,ms) { const box=coLayer(); if(!box) return null; const e=document.createElement('div'); e.className='co '+cls; e.innerHTML=html; e.style.left=x+'px'; e.style.top=y+'px'; box.appendChild(e);
+  Promise.resolve().then(()=>coSafe(e));   // rosepace1: after the caller has set the final left
   if(ms) setTimeout(()=>{ e.classList.add('out'); setTimeout(()=>e.remove(),260); },ms*coSp()); return e; }
+// rosepace1 (Tom 2026-12-02, work order section 2.3): damage numbers, stamps, pills and the stage's parchment words stay in a safe box. Never over a Winding up banner (they sit 12 px below
+// its bottom edge) and never over the Turn Scroll (12 px clear of its left edge when that is the shorter way out, else 12 px under its bottom edge). The ribbon hangs under the scroll already.
+function coSafe(e) {
+  try { const g=B3SB.g; if(!g||!e||!e.isConnected||e.classList.contains('rib')||e.classList.contains('flash')||e.classList.contains('spark')) return;
+    const w=e.offsetWidth,h=e.offsetHeight; if(!w||!h) return;
+    let cx=parseFloat(e.style.left)||0,cy=parseFloat(e.style.top)||0;
+    const hit=(a)=>cx+w/2>a.x&&cx-w/2<a.x+a.w&&cy+h/2>a.y&&cy-h/2<a.y+a.h;
+    const keep=[]; document.querySelectorAll('#b3-marks .wind').forEach(el=>keep.push({k:'w',x:el.offsetLeft,y:el.offsetTop,w:el.offsetWidth,h:el.offsetHeight}));
+    const t=g.turns; if(t&&t.w>0) keep.push({k:'t',x:t.x,y:t.y,w:t.w,h:t.h});
+    for(const a of keep) { if(!hit(a)) continue;
+      const below=a.y+a.h+12+h/2,left=a.x-12-w/2;
+      if(a.k==='t'&&left-w/2>=g.x0+6) cx=left; else cy=below; }
+    e.style.left=Math.round(cx)+'px'; e.style.top=Math.round(cy)+'px';
+  } catch(err) {} }
 // where a unit stands, in design px
 function coUnit(key) { const g=B3SB.g,c=B3SB.cv; if(!g||!c||!B3.F||!B3.view) return null;
   if(key[0]==='f') { const p=bcFoePos(g)[key]; return p?{cx:p.cx,top:p.y,mid:p.y+p.h*.5,w:p.w,h:p.h,foe:true}:null; }
