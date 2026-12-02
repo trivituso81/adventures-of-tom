@@ -17066,7 +17066,7 @@
    "id": "c-nocaption1",
    "tag": "nocaption1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "night": false,
    "title": "Remove the caption banner in battle",
@@ -17099,9 +17099,14 @@
     {
      "d": "2026-12-01",
      "t": "nocaption1 shipped: #b3-cap and b3RenderCap removed; the start line, the can't-use reasons and the story tips that used the same box are gone too. Checked by eye, so no play card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as nocaption1: no more cream banner in battle (\"Rose: Chocolate Sharesies.\", \"Two Mudlings show up!\")"
     }
    ],
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "done": "2026-12-01"
   },
   {
    "id": "svc-art-bake",
@@ -17147,7 +17152,7 @@
    "id": "c-icfbanner",
    "tag": "icfbanner1",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Ice Cream Fling: banner, words beside, line timing",
@@ -17173,12 +17178,17 @@
     {
      "d": "2026-12-01",
      "t": "Tom (18:40): \"the words that appear above the monster are hidden by the turn order ribbon. they need to beside the monster not above it. the 'ice cream for everybody' should begin as soon as Rose's mouth opens. we also need a cool sound effect for this and all capstone banners\"."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as icfbanner1: Ice Cream Fling: the banner stays 1.5 seconds with a new banner sound, the words sit beside the monster, the line starts when Rose opens her mouth"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukDrCA5vn6KJNgoSWsu",
     "opening": "\"ice cream fling banner needs to remain for 1.5 seconds after it appears\""
-   }
+   },
+   "done": "2026-12-01"
   }
  ],
  "sessions": [
@@ -17280,6 +17290,37 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukDrCA5vn6KJNgoSWsu",
+   "title": "Ice Cream Fling: the Slapstick Sundae Stack rework",
+   "first": "2026-12-01T17:31:12-08:00",
+   "last": "2026-12-01T18:47:53-08:00",
+   "tags": [
+    "sundaestack1",
+    "icfinisher1",
+    "icfbanner1"
+   ],
+   "cards": [
+    "c-sundaestack",
+    "c-icfinisher",
+    "c-icfbanner"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGDVdCX2Zo22EAxH5e",
+   "title": "Battle deck: further layout revisions from Tom",
+   "first": "2026-12-01T16:46:37-08:00",
+   "last": "2026-12-01T18:47:13-08:00",
+   "tags": [
+    "deckfit2",
+    "nocaption1"
+   ],
+   "cards": [
+    "c-deckfit2",
+    "c-nocaption1",
+    "t-icf-pictures"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukG33KAMyKuNfRgbrpE",
    "title": "Build Lamby Bop and Lamby Launch from Tom's own clips",
    "first": "2026-12-01T18:39:02-08:00",
@@ -17287,19 +17328,6 @@
    "tags": [],
    "cards": [
     "c-cozyrosie2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGDVdCX2Zo22EAxH5e",
-   "title": "Battle deck: further layout revisions from Tom",
-   "first": "2026-12-01T16:46:37-08:00",
-   "last": "2026-12-01T18:34:50-08:00",
-   "tags": [
-    "deckfit2"
-   ],
-   "cards": [
-    "c-deckfit2",
-    "c-nocaption1"
    ]
   },
   {
@@ -17352,20 +17380,6 @@
     "c-candycrusher-stage",
     "c-sharesies-bake",
     "c-sharesies-back"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDrCA5vn6KJNgoSWsu",
-   "title": "Ice Cream Fling: the Slapstick Sundae Stack rework",
-   "first": "2026-12-01T17:31:12-08:00",
-   "last": "2026-12-01T18:26:03-08:00",
-   "tags": [
-    "sundaestack1",
-    "icfinisher1"
-   ],
-   "cards": [
-    "c-sundaestack",
-    "c-icfinisher"
    ]
   },
   {
@@ -25545,8 +25559,8 @@
    "takes/20261202T024601-cvw/state.json"
   ]
  },
- "synced": "64ad67f1bf2d54594b031d73baa10da46e5a6260",
- "synced_at": "2026-12-02T02:46:32+00:00",
+ "synced": "c1bbfb95859b89bd74850efa29c80a0eff8fb205",
+ "synced_at": "2026-12-02T02:48:06+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
