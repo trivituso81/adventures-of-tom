@@ -17476,7 +17476,7 @@
    "id": "c-vibeicons1",
    "tag": "vibeicons1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle System",
    "night": false,
    "title": "Put the 30 approved Vibe icons in the battle list",
@@ -17501,8 +17501,35 @@
     {
      "d": "2026-12-01",
      "t": "Tom (19:48): \"ok i approved all required vibe icons, implement them\". The art-bake Action cancelled all but the last of its 30 runs and the last one failed."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
    ]
+  },
+  {
+   "id": "svc-voice-gen",
+   "service": "voice-gen",
+   "lane": "elevenlabs",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "voice-gen is running",
+   "next": "voice-gen is running",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46805377246",
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "voice-gen started."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
@@ -17592,6 +17619,24 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGDVdCX2Zo22EAxH5e",
+   "title": "Battle deck: further layout revisions from Tom",
+   "first": "2026-12-01T16:46:37-08:00",
+   "last": "2026-12-01T19:49:20-08:00",
+   "tags": [
+    "deckfit2",
+    "nocaption1",
+    "deckfit3"
+   ],
+   "cards": [
+    "c-deckfit2",
+    "c-nocaption1",
+    "t-icf-pictures",
+    "c-deckfit3",
+    "c-vibeicons1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukCkCTYnbR7CrxEj2Yi",
    "title": "Battle screen in the game 2b: selected move and scroll",
    "first": "2026-12-01T18:56:49Z",
@@ -17602,23 +17647,6 @@
    "cards": [
     "c-b3port2b",
     "c-b3port2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGDVdCX2Zo22EAxH5e",
-   "title": "Battle deck: further layout revisions from Tom",
-   "first": "2026-12-01T16:46:37-08:00",
-   "last": "2026-12-01T19:40:41-08:00",
-   "tags": [
-    "deckfit2",
-    "nocaption1",
-    "deckfit3"
-   ],
-   "cards": [
-    "c-deckfit2",
-    "c-nocaption1",
-    "t-icf-pictures",
-    "c-deckfit3"
    ]
   },
   {
@@ -25900,8 +25928,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "dad3c8fc60e6ac2891f4d342345169b14026962f",
- "synced_at": "2026-12-02T03:48:35+00:00",
+ "synced": "eacc18fdb808ed86d3b7f1fad38b5234a0aa2cdf",
+ "synced_at": "2026-12-02T03:50:16+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
