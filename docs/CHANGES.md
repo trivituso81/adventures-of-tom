@@ -1,3 +1,13 @@
+## ch7write (2026-12-02): chapter 7 written as a script from scratch (the library, the book cart block); nothing in the game changed
+
+Card c-ch7write. Tom (2026-12-01): "write the rest of the chapters now so the game and story structure are complete." Written in a parallel session while Tom slept; every call is Claude's and is listed in the draft.
+
+- New: claude/story-ch07-pitches.md (10 scenes, one funny thing each, what is deliberately left out) and claude/story-ch07-draft1.md (55 spoken lines in 11 scenes, delivery notes, voice scripts tagged by claude/voice-tag-style.md, art and engine costs, facts table, assumptions about chapters 6 and 8, carry list for chapter 8).
+- Story: Tom's overdue library book from 1991 and the fine he works out every birthday; Grace says the pattern out loud from six bulbs; Boppy's meteor tale and Deedee's pebble; nothing can be returned because the returns cart is in the block; the twos rule meets a party of three; the Unread is won by being checked out; Rose puts the coin in; the library stopped charging fines in 2019.
+- Method v2: 97 candidate lines judged by a separate reviewer agent in three rounds (round 1: 33 picks, 5 slots cut; round 2: 5 new lines kept, an optional Aunt Ellie scene cut as padding; round 3: 12 copy-check rewrites, 11 passed, 1 fixed). No red pen pass (it runs over all chapters at the end).
+- Line count 55, under the 60 to 75 target on purpose (no padding). Party of three while Battle 3 expects four (call 2 in the draft).
+- Not touched: chapters 1 to 3, any other chapter's files, engine/, data/ (except this card in data/board.json).
+
 ## ch4write (2026-12-01): chapter 4 script written from scratch (not built into the game)
 
 Tom (12-01): write the rest of the chapters now so the game and story structure are complete; dialogue cuts and tightening are a second pass after chapter 20.
