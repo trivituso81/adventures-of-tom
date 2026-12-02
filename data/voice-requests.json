@@ -16,6 +16,23 @@
    "script": "[six-year-old, whispering] Shh, stay put, Lamby!",
    "at": 1796187721900,
    "rid": "r1796187721900-u6c"
+  },
+  {
+   "kind": "tts",
+   "line": "b|rose|BOOOOO!",
+   "voice_id": "ocZQ262SsZb9RIxcQBOj",
+   "fallback_ids": [],
+   "text": "[six-year-old, screaming] BOOOOO!",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.85,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[six-year-old, screaming] BOOOOO!",
+   "at": 1796187734423,
+   "rid": "r1796187734423-1xs"
   }
  ],
  "cancel": []
