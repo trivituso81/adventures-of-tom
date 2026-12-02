@@ -75,7 +75,7 @@ function b3wpDo(a,ctx,now) {
     case 'blast': {
       const C=B3WP.cush,stop=(a.stop!=null?a.stop:2.8)/24; B3WP.noSpark=true; if(typeof BF!=='undefined') BF.big=a.pop||1.5;
       if(C) { C.blast=now; B3WP.burst={t0:now,x:C.x,y:C.y,w:C.w}; }
-      b3Sfx('tubaBlast');
+      b3Sfx('whoopeeFart');   // sfxclips1: the ElevenLabs fart (sfx/whoopeeFart.mp3); until it is made this is the tuba blast below
       try { if(ctx.head&&typeof b3vHold==='function') b3vHold(Object.assign({},ctx.head,{tgts:b3wpFoes()}),now,{hitStop:a.stop!=null?a.stop:2.8}); } catch(e) {}
       for(const k of b3wpFoes()) b3hgFoeKeys(k,[[0,1.34,.62,0],[stop,1.34,.62,0],[stop+.15,.86,1.18,-12],[stop+.38,1.05,.96,0],[stop+.62,1,1,0]],now);
       for(const k of b3wpFamily(src)) (B3WP.mtf[k]=B3WP.mtf[k]||[]).push({t0:now});

@@ -1,0 +1,66 @@
+name: sfx-gen
+
+# sfxclips1 (2026-12-02). Makes the ElevenLabs sound effects of data/sfx-clips.js into sfx/<id>.mp3 (tools/sfx/sfxgen.py) and pushes them to main with a build.
+# MANUAL, or a push whose message starts "sfx: generate". Never on any other push. A by-hand run is a dry run unless dry_run is set to false. A session never runs it for real:
+# the first paid run is Tom's. The cost is a few cents (sound effects are 20 to 40 credits per second of sound; the registry holds about 3 seconds). Needs the repo secret
+# ELEVENLABS_API_KEY (never printed). Facts: docs/SFX_CLIPS.md. Test: python3 tools/sfx_test.py
+
+on:
+  push:
+    branches: [main]
+    paths: ['data/sfx-clips.js']
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: 'Sound ids, comma separated. Empty: every sound that is not made yet (or whose rev is higher than the made one).'
+        required: false
+        default: ''
+      force:
+        description: 'true: make the listed (or all) sounds again.'
+        required: false
+        default: 'false'
+      dry_run:
+        description: 'true: list what would be made, call nothing, spend nothing.'
+        required: false
+        default: 'true'
+
+permissions:
+  contents: write
+
+jobs:
+  gen:
+    if: "github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'sfx: generate')"
+    runs-on: ubuntu-latest
+    # wanstuck1: one run at a time, on the JOB (a group on the workflow lets an unrelated push cancel a waiting paid run).
+    concurrency:
+      group: sfx-gen
+      cancel-in-progress: false
+    timeout-minutes: 20
+    env:
+      COSTS_LOG_REPO: ${{ github.workspace }}   # costs2: tools/costlog.py writes this run's spend to data/costs.json on main
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pyyaml
+      - name: Make the sound effects
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          EVENT: ${{ github.event_name }}
+          IDS: ${{ inputs.ids }}
+          FORCE: ${{ inputs.force }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          set -o pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ARGS=""
+          [ -n "$IDS" ] && ARGS="$ARGS --ids $IDS"
+          [ "$FORCE" = "true" ] && ARGS="$ARGS --force"
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$DRY" != "false" ]; then ARGS="$ARGS --dry-run"; fi
+          python3 -I tools/sfx/sfxgen.py $ARGS 2>&1 | tee "$RUNNER_TEMP/run.log"
+          { echo '### sfx-gen'; echo '```'; tail -30 "$RUNNER_TEMP/run.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

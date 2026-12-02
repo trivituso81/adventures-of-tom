@@ -19545,7 +19545,7 @@
    "theme": "Battle Animations",
    "tag": "sfx1",
    "title": "ElevenLabs sound effects in battle and in voice clips",
-   "next": "Building: a sound-effect registry (files made by the ElevenLabs sound-generation API) that battle steps play, voice-line cues that add a sound effect to a spoken line, and the GitHub job that makes the files. First uses: Rose's whoopee cushion fart (Mega Whoopee-Cushion Trap) and her raspberry (Supersonic Raspberry).",
+   "next": "Shipped as sfx1: ElevenLabs sound effects play as battle sounds (registry data/sfx-clips.js, `sfx` steps, `b3Sfx`) and as cues inside spoken lines (data/voice-cues.js). The whoopee fart plays at the blast of the Mega Whoopee-Cushion Trap and the raspberry replaces the spoken 'Pbbbbbt!'. The files are not made yet (the game plays the synthesized sounds until they are). The next card, c-sfx2, adds the board button that makes them.",
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02",
@@ -19561,6 +19561,10 @@
     {
      "d": "2026-12-02",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Built and tested (python3 tools/sfx_test.py, full smoke). Shipped as sfx1. Nothing was generated: the first paid run is Tom's tap, so the sounds fall back to the synthesized ones until c-sfx2 gives him the button."
     }
    ],
    "prompt": {
@@ -19571,7 +19575,8 @@
     "model": "Claude Sonnet 5.5 (row C: a build whose steps are not written yet, tests catch mistakes)",
     "effort": "medium (the design is written in claude/next-addendum-sfx1.md)",
     "text": "Read claude/next-addendum-sfx1.md and the card c-sfx1 in data/board.json, finish what the addendum lists as open, run the tests it names and ship. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "after": "nothing for Tom: c-sfx2"
   },
   {
    "id": "c-rosepace1",
@@ -19606,6 +19611,38 @@
     "model": "Claude Sonnet 5.5 (row C: a build whose steps are not written yet, tests catch mistakes)",
     "effort": "high (twelve moves in one timing system)",
     "text": "Read claude/next-addendum-rosepace1.md and card c-rosepace1 in data/board.json, finish what the addendum lists as open, run the tests it names, and ship. Your first push is the commit board: start c-rosepace1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "c-sfx2",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "tag": "sfx2",
+   "title": "Board button to make the ElevenLabs sound effects",
+   "next": "Add a Generate button on the board for sound effects, so Tom can make the files for the whoopee fart and the raspberry with two taps, then a Tom card to hear them.",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "chat": {
+    "url": "",
+    "opening": ""
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Made by the c-sfx1 session: the sound files are not made yet and Tom has no tap for the sfx-gen Action.",
+     "at": "2026-12-02T18:12:40.000Z"
+    }
+   ],
+   "prompt": {
+    "what": "Adds a two-tap Generate button on the board for the sound effects (like Generate all voices), and the Tom card that asks him to hear the whoopee fart and the raspberry.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a build with a pattern to copy, tests catch mistakes)",
+    "effort": "medium (the voiceboard1 button is the pattern)",
+    "text": "Read claude/next-addendum-sfx1.md (section Open), docs/SFX_CLIPS.md, and the voiceboard1 block of board.html (hasVoices, voicesHtml, vgenTap) with tools/voice-learn/voiceboard.py and tools/voiceboard_test.py. Build the sound version: a Tom card field `sfx` (a list of sound ids of data/sfx-clips.js) shows the sounds not made yet (sfx/manifest.json) and one button Generate N sounds with the credit estimate from tools/sfx/sfxgen.py (40 credits per second); the tap saves `sgen` on the card with the commit `board: sgen` followed by the card id; the sfx-gen workflow starts on that message and runs sfxgen.py with the card's ids, then writes the result on the card (made, failed, credits, build). Treat a card with `sgen` as a paid run in tools/board_sync.py (never started at night). Add a test next to voiceboard_test.py and run board_check, board_sync_test and the board page tests. Then add the Tom card t-sfx-gen (ask pictures does not fit: use ask setup, one action: Generate 2 sounds) with `sfx: [whoopeeFart, raspberry]`, and make c-sfx2 name it in after. Do not run sfx-gen yourself: the first paid run is Tom's tap. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
   }
  ],

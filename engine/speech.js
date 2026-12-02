@@ -8,13 +8,14 @@ function lruGet(map,key) { const v=map.get(key); if(v!==undefined) { map.delete(
 function lruSet(map,key,val,max) { map.delete(key); map.set(key,val); while(map.size>max) map.delete(map.keys().next().value); }
 const CLIP_KEEP=40;
 const clipCache=new Map();
-function playClip(cl,part) {
+function playClip(cl,part,cues) {   // cues: data/voice-cues.js entry of this line (engine/sfx-clips.js)
   const c=audio();
   if(!c) return false;
   const go=buf=>{
     const src=c.createBufferSource(); src.buffer=buf;
     if(part) { const g=c.createGain(); g.gain.value=part.gain||1; src.connect(g); g.connect(sound.voiceBus||sound.master); src.start(0,part.from,part.to-part.from); }
     else { src.connect(sound.voiceBus||sound.master); src.start(); }
+    if(cues&&typeof sfxcCues==='function') sfxcCues(cues,c.currentTime,part?part.to-part.from:buf.duration);   // sfxclips1: a sound effect that belongs to this line
   };
   if(clipCache.has(cl.mp3)) { go(lruGet(clipCache,cl.mp3)); return true; }
   const bin=atob(cl.mp3),u=new Uint8Array(bin.length);
@@ -72,13 +73,16 @@ function say(id,kind,delay=0,only=null,slice=null) {
   if(!bakedClips.length&&VOICE_CLIPS&&VOICE_CLIPS.clips&&VOICE_CLIPS.clips[id])
     for(const k in VOICE_CLIPS.clips[id]) for(const c of VOICE_CLIPS.clips[id][k]) if(c&&allowed.has(c.text)) bakedClips.push(c);
   const go=()=>{
+    // sfxclips1: a sound effect that belongs to this line (data/voice-cues.js). With mute the sound stands in for the spoken clip once it has loaded.
+    const cu=typeof voiceCuesFor==='function'?voiceCuesFor(id+'|'+line):null;
+    if(cu&&voiceCueMute(cu)) { sfxcCues(cu,audio().currentTime,0); return; }
     if(bakedClips.length) { const cl=pick(bakedClips), ok=slice&&cl.text===slice.text&&cl.mp3.length===slice.len;
-      if(playClip(cl,ok?{from:slice.from,to:slice.to,gain:1}:undefined)) return; }
+      if(playClip(cl,ok?{from:slice.from,to:slice.to,gain:1}:undefined,cu)) return; }
     // The same words baked as a dialogue line in this character's voice (data/voice/dialog-ch*.js) count too.
     const dl=typeof DIALOG_CLIPS!=='undefined'&&DIALOG_CLIPS.clips[id+'|'+line];
-    if(dl&&playClip({mp3:dl})) return;
+    if(dl&&playClip({mp3:dl},undefined,cu)) return;
     const part=typeof CLIP_PARTS!=='undefined'&&CLIP_PARTS[id]&&CLIP_PARTS[id][line];
-    if(part) { const all=VOICE_CLIPS.clips[id]||{}; const pt=(typeof CONTRACT_OLD!=='undefined'&&CONTRACT_OLD[part.text])||part.text; for(const k in all) { const src=all[k].find(c=>c&&(c.text===part.text||c.text===pt)); if(src&&playClip(src,part)) return; } }
+    if(part) { const all=VOICE_CLIPS.clips[id]||{}; const pt=(typeof CONTRACT_OLD!=='undefined'&&CONTRACT_OLD[part.text])||part.text; for(const k in all) { const src=all[k].find(c=>c&&(c.text===part.text||c.text===pt)); if(src&&playClip(src,part,cu)) return; } }
     if('speechSynthesis'in window) {
       try {
         const u=new SpeechSynthesisUtterance(line);
@@ -86,12 +90,14 @@ function say(id,kind,delay=0,only=null,slice=null) {
         const voice=pickVoice(id);
         if(voice) u.voice=voice;
         speechSynthesis.speak(u);
+        if(cu) sfxcCuesTimed(cu,line);
         return;
       } catch(e) {}
     }
     // Fallback: a little voice blip in the character's register.
     tone({type:'square',f0:v.blip[0],f1:v.blip[1],dur:.12,vol:.15});
     tone({type:'square',f0:v.blip[1],f1:v.blip[1]*.8,dur:.1,vol:.12,delay:.1});
+    if(cu) sfxcCuesTimed(cu,line);
   };
   if(delay) setTimeout(go,delay*1000); else go();
 }

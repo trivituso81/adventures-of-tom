@@ -256,8 +256,8 @@ setInterval(musicTick,40);
 
 // Baked clips: duck for the clip's length (estimated from its size: 128 kbps MP3).
 const playClipPlain=playClip;
-playClip=function(cl,part) {
-  const ok=playClipPlain(cl,part);
+playClip=function(cl,part,cues) {   // cues (sfxclips1, engine/speech.js): the line's sound-effect cues, passed through
+  const ok=playClipPlain(cl,part,cues);
   if(ok&&sound.ctx) {
     const secs=part?(part.to-part.from):cl.mp3.length*.75*8/128000;
     music.duckUntil=Math.max(music.duckUntil,sound.ctx.currentTime+secs+.15);

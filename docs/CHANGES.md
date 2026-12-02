@@ -1,3 +1,11 @@
+## sfx1 (2026-12-02): ElevenLabs sound effects work in battle and inside voice clips (Rose's whoopee fart and raspberry first)
+
+Card c-sfx1 (Tom: sound effects from the ElevenLabs API "should happen as a battle sound effect or be part of a voice clip"; the whoopee cushion fart of the prankster Capstone and the raspberry move are the first uses). Cost $0 (nothing was generated).
+- **Battle sound effect:** `data/sfx-clips.js` registers sounds (prompt, length, revision); `engine/sfx-clips.js` makes each one a sound of the `sfx` table, so `{do:'sfx'}` steps, `b3Sfx` and `sfx.<id>()` play `sfx/<id>.mp3` on the effects bus and fall back to the synthesized sound of the same name until the file loads. `whoopeeFart` (new synthesized fallback: the tuba blast) is played at the blast of the Mega Whoopee-Cushion Trap; `raspberry` replaces the synthesized one.
+- **Part of a voice clip:** `data/voice-cues.js` adds a sound to a spoken line (`"<voice>|<line>"`; `at` from the start, from the end or at the end; `mute` lets the sound stand in for the voice once it has loaded). Wired into `say` (`engine/speech.js`, and the `playClip` wrapper in `engine/music.js`, which was dropping the new argument) and `dvPlay` (`engine/dialog-voice.js`). `rose|Pbbbbbt!` is the raspberry's cue (that line has no baked clip, speech synthesis said it).
+- **Making the files:** `tools/sfx/sfxgen.py` and the `sfx-gen` Action make every sound with no file or a lower revision (about 3 seconds, about 130 credits at most), write this kind of entry, bump the tags and push; not run yet (first paid run is Tom's tap). `data/movebench-fx.json` was rewritten (64 sounds).
+- **Tests:** `python3 tools/sfx_test.py` (13 generator and registry checks, 11 browser checks). Facts: docs/SFX_CLIPS.md.
+
 ## bghdinst1 (2026-12-02): the battle screen now uses the 30 HD backgrounds, loads only the fight's picture, and draws sharper on the Duo
 
 Card c-bghd-install (Tom approved all 30 pictures on t-bghd-gen; the art-bake runs for the approvals had been cancelled, so the 30 were baked here with `bake_battle_bg.py`). Cost $0.

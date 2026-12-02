@@ -26,7 +26,7 @@ function dvMuted() {
   return false;
 }
 // Decode once, then play through the game's master bus.
-function dvPlay(b64) {
+function dvPlay(b64,key) {   // key: "<voice>|<text>" of the line, to look up its sound cues (data/voice-cues.js, engine/sfx-clips.js)
   dvStop();
   const c=audio(); if(!c) return;
   const tok=DV.token;
@@ -37,9 +37,10 @@ function dvPlay(b64) {
   guard(6000);
   const go=buf=>{
     if(tok!==DV.token||dvMuted()) { if(tok===DV.token) DV.playing=false; return; }
-    const src=c.createBufferSource(); src.buffer=buf; src.connect(sound.voiceBus||sound.master);
+    const cu=key&&typeof voiceCuesFor==='function'?voiceCuesFor(key):null, mute=!!cu&&voiceCueMute(cu);   // mute: the line's sound stands in for the voice (silent source keeps the timing)
+    const src=c.createBufferSource(); src.buffer=buf; if(!mute) src.connect(sound.voiceBus||sound.master);
     src.onended=()=>{ if(DV.src===src) { DV.src=null; DV.playing=false; } };
-    DV.src=src; src.start(); DV.t0=c.currentTime; DV.dur=buf.duration; guard(Math.round(buf.duration*1000)+1200);
+    DV.src=src; src.start(); DV.t0=c.currentTime; DV.dur=buf.duration; if(cu) sfxcCues(cu,c.currentTime,buf.duration); guard(Math.round(buf.duration*1000)+1200);
   };
   // Only the 20 most recent lines stay decoded (lruSet, engine/speech.js, mem1).
   if(DV.cache.has(b64)) { go(lruGet(DV.cache,b64)); return; }
@@ -68,7 +69,7 @@ loadDialogLine=function() {
   if(!clip) { dvStop(); return; }
   if(dialog.index===0) dvDropPendingSay();
   if(dvMuted()) { dvStop(); return; }
-  dvPlay(clip);
+  dvPlay(clip,(dvVoiceOf(dialog.name)||'')+'|'+dialog.lines[dialog.index]);
 };
 const LE_advanceDialog_dv=advanceDialog;
 advanceDialog=function() { LE_advanceDialog_dv(); if(!dialog.active) dvStop(); };
@@ -96,7 +97,7 @@ if(typeof openShop==='function') {
   const LE_openShop_dv=openShop;
   openShop=function(note) {
     const was=shopOpen; LE_openShop_dv(note);
-    if(!was&&shopOpen&&typeof shopNote==='string') { const n=currentMap.npcs.find(x=>x.shopkeeper); const c=n&&dvClip(n.name,shopNote); if(c&&!dvMuted()) dvPlay(c); }
+    if(!was&&shopOpen&&typeof shopNote==='string') { const n=currentMap.npcs.find(x=>x.shopkeeper); const c=n&&dvClip(n.name,shopNote); if(c&&!dvMuted()) dvPlay(c,(dvVoiceOf(n.name)||'')+'|'+shopNote); }
   };
   const LE_closeShop_dv=closeShop;
   closeShop=function() { dvStop(); return LE_closeShop_dv(); };

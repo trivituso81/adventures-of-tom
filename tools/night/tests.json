@@ -1859,6 +1859,12 @@
    "cmd": "python3 -I tools/lambyhug_test.py",
    "group": "g6",
    "minutes": 4
+  },
+  {
+   "id": "sfx_test",
+   "cmd": "python3 -I tools/sfx_test.py",
+   "group": "g1",
+   "minutes": 2
   }
  ]
 }

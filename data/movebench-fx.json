@@ -934,6 +934,7 @@
  "sounds": [
   "advance",
   "allDoors",
+  "banner",
   "blocked",
   "boing",
   "bonk",
@@ -989,8 +990,10 @@
   "text",
   "thud",
   "travel",
+  "tubaBlast",
   "unequip",
   "vapor",
+  "whoopeeFart",
   "whoosh",
   "win"
  ]

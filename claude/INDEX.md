@@ -682,6 +682,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | next-addendum-row-cutouts.md | Row v4 cutout masks: check (2026-11-06 ~14:00 PT) | 2026-11-06 |
 | next-addendum-scriptconvo1.md | scriptconvo1 (2026-11-15, main 8f1ed28): Script Editor conversations and Workshop, all seven steps of claude/s | 2026-11-15 |
 | next-addendum-scripted1.md | scripted1 (2026-11-14, main e828028): Script Editor built, all six steps. scripted2 (main fc25073): Play works | 2026-11-14 |
+| next-addendum-sfx1.md | sfxclips1 (2026-12-02): ElevenLabs sound effects, built and what is open | 2026-12-02 |
 | next-addendum-shipfast.md | shipfast (2026-11-29): why parallel conversations delay each other, and the two builds that fix it | 2026-11-29 |
 | next-addendum-square-cutouts.md | Square v3 cutout masks: check (2026-11-06) | 2026-11-06 |
 | next-addendum-square-v7.md | next addendum: Square fix (READ BEFORE next.md NEXT TASK 0) | 2026-12-02 |
