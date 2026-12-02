@@ -16,6 +16,23 @@
    "script": "[six-year-old, teaching] Sharing is caring!",
    "at": 1796176431078,
    "rid": "r1796176431078-11g"
+  },
+  {
+   "kind": "tts",
+   "line": "b|rose|Have some Nerds!",
+   "voice_id": "ocZQ262SsZb9RIxcQBOj",
+   "fallback_ids": [],
+   "text": "[six-year-old, winding up] Have some [emphasis, throwing, shouting]Nerds!!",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.85,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[six-year-old, winding up] Have some [emphasis, throwing, shouting]Nerds!!",
+   "at": 1796176439401,
+   "rid": "r1796176439401-xs7"
   }
  ],
  "cancel": []
