@@ -1,39 +1,4 @@
 {
- "requests": [
-  {
-   "kind": "tts",
-   "line": "b|rose|Shh, stay put, Lamby!",
-   "voice_id": "ocZQ262SsZb9RIxcQBOj",
-   "fallback_ids": [],
-   "text": "[six-year-old, whispering, bossy] Shh, stay put, Lamby!",
-   "model": "eleven_v4",
-   "stability": 0.5,
-   "similarity": 0.85,
-   "speed": null,
-   "seed": true,
-   "tries": 3,
-   "label": "new take",
-   "script": "[six-year-old, whispering, bossy] Shh, stay put, Lamby!",
-   "at": 1796239837880,
-   "rid": "r1796239837880-gk5"
-  },
-  {
-   "kind": "tts",
-   "line": "b|rose|BOOOOO!",
-   "voice_id": "ocZQ262SsZb9RIxcQBOj",
-   "fallback_ids": [],
-   "text": "[six-year-old, shouting] BOOOOO!",
-   "model": "eleven_v4",
-   "stability": 0.5,
-   "similarity": 0.85,
-   "speed": null,
-   "seed": true,
-   "tries": 3,
-   "label": "new take",
-   "script": "[six-year-old, shouting] BOOOOO!",
-   "at": 1796239848379,
-   "rid": "r1796239848379-bd8"
-  }
- ],
+ "requests": [],
  "cancel": []
 }
