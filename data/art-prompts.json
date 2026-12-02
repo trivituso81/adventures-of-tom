@@ -33473,8 +33473,21 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vibe-tom-gamer-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796183118749,
+     "srv": "prop-vibe-tom-gamer@20261202T033503",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vibe-tom-gamer",
    "tab": "Props",
