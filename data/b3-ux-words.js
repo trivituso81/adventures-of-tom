@@ -75,7 +75,8 @@ const B3_FORECAST={
   keysHint:'Up and down: move. Left and right: aim. Enter: use.',
   moreBelow:'More below',
   turnOf:'{n}’s turn!',   // the list's title on a wide screen (Tom 12-01)
-  choose:'Choose an ability',
+  crest:{1:'Main',2:'Minor'},   // the medallion on the Main and the Minor (Pocket) Vibe crest (Tom 12-01: "the 1 ... MAIN, the 2 ... MINOR")
+  locked:'Unlocked at Level {n}',   // the dotted space of a Skill its Vibe's Rank has not unlocked yet (Tom 12-01, his words)
   use:'Use'
 };
 const B3_RUCKUS={

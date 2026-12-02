@@ -19,6 +19,7 @@ CONST_PAT = {  # name -> (regex with one group around the value)
     'flight v': r'("v":")([^"]+)(")',
     'gate V': r"(const GATE_V=')([^']+)(')",
     'item art V': r"(const ITEM_ART_V=')([^']+)(')",
+    'vibe art V': r"(const VIBE_ART_V=')([^']+)(')",
 }
 
 def run_check(base):

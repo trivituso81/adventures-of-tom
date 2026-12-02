@@ -16348,7 +16348,7 @@
   {
    "id": "t-deckfit1-fyi",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "play",
    "title": "Check Rose's ability list fits (FYI)",
@@ -16365,9 +16365,14 @@
     {
      "d": "2026-12-01",
      "t": "Added by c-deckfit1: the FYI for the Rank line removal and the higher list."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Retired by deckfit2: the Choose an ability line it names is gone; t-deckfit2-fyi checks the list as it is now."
     }
    ],
-   "prompt": ""
+   "prompt": "",
+   "done": "2026-12-01"
   },
   {
    "id": "c-deckfit2",
@@ -16377,7 +16382,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Battle deck: further layout revisions from Tom",
-   "next": "Waits for Tom's notes. Start a new conversation, paste the prompt, then paste his notes under it. Follows deckfit1.",
+   "next": "Shipped as deckfit2: all 13 list notes and the battle opening. Tom: look at it (t-deckfit2-fyi) and generate the 30 Vibe icons (t-vibeicons).",
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01",
@@ -16406,8 +16411,13 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "deckfit2 shipped: MAIN and MINOR plaques, one star per Rank, a drawn BASIC tag, no Choose an ability line, nothing highlighted at turn start, green glow on the Basic coins, Use centred, row icons from the flavor library (the bug), the scroll look (no example picture came with the message), Unlocked at Level N spaces, a taller highlighted row, no Details switch, 30 Vibe icon entries in the Art Library, and the battle opening (transition, 2 s hold, slide-in)."
     }
-   ]
+   ],
+   "after": "t-deckfit2-fyi"
   },
   {
    "id": "c-sundaestack",
@@ -16721,6 +16731,90 @@
     "text": "Read CLAUDE.md, card c-sharesies-smokebake in data/board.json and the sharesiesback entry of docs/CHANGES.md. Your first push is the commit \"board: start c-sharesies-smokebake\". Tom approved the Art Library entry stage-cathy-puff (card t-sharesies-puff); the art-bake Action bakes it to art/stage/cathy-puff.webp and data/stage/cathy-puff.js (pull main and check both exist; if not, stop and write that on the card). In data/moves/move-giddyup-tata-launch.json: add the object cathy/puff to assembly.stage.objects (entry stage-cathy-puff, the same prompt file, size about Ms. Cathy's height or larger so it hides her while she appears and leaves), set guests.cathy.sparkle to cathy/puff, and remove the object rose/sugarburst if nothing else uses it in this move. The engine draws a guest's sparkle additively and for 0.5 s (engine/b3-stage.js, case 'guest', the `sparkle` helper): add guest fields sparkle_blend (default add; the puff uses normal) and sparkle_dur (the puff about 0.9 s, growing then fading, with Ms. Cathy appearing as it covers her and disappearing under it on the way out), add them to tools/movebench/schema.py and docs/MOVE_FILES.md, and use a soft thud or poof sound if one already exists in the game's sound list (no new sound). Add the script tag data/stage/cathy-puff.js?v=sharesiessmoke to index.html. Look at frames in portrait and landscape (the probe pattern in claude/ or tools/movebench/golden.py with B3BENCH) at the arrival, the toss and the leave; check she never overlaps a monster and the move stays at 7 s or less. Run python3 -I tools/movebench/assembly_test.py, spec_test (same failures as before only), node tools/b3-sim.js check, python3 tools/smoke.py, bundle.py and build_map.js, board_check. Write ## sharesiessmoke in docs/CHANGES.md, ship with python3 tools/ship.py sharesiessmoke, add a Tom play card t-sharesies-play2 (ask animations: play Chocolate Sharesies in the Battle Guide and look at Ms. Cathy's smoke and distance) and set it as this card's `after` (it now says \"nothing for Tom: end\" until you do). Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "waiting_on": "tom"
+  },
+  {
+   "id": "t-deckfit2-fyi",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "play",
+   "fyi": true,
+   "title": "Look at the new ability list and the battle opening (FYI)",
+   "next": "Not blocking anything. Costs nothing. Start any fight (a story fight, or ADMIN > BATTLE LAB > NEW 1). You should see: the screen flashes twice and spins into a white blur, the field holds about 2 seconds with no turn bar or list, then the turn bar, the cards and the list slide in. On the list: no Choose an ability line, nothing highlighted until you tap, MAIN and MINOR on the crests with one star per Rank, a small green BASIC tag, green glow on the Basic's two coins, a taller gold row, the description on a scroll with rolled ends and a centred Use, dotted spaces reading Unlocked at Level 4 at Rank 2, and no Details switch at the top. Press All good, or Something is wrong and say what you saw.",
+   "jump": {
+    "fight": "new",
+    "i": 0
+   },
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "",
+    "opening": "added by c-deckfit2"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added by deckfit2: the FYI for Tom's 13 list notes and the battle opening."
+    }
+   ]
+  },
+  {
+   "id": "t-vibeicons",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "pictures",
+   "fyi": true,
+   "title": "Generate the 30 Vibe icons",
+   "next": "Open ADMIN > ART LIBRARY > Props > Vibe icons (or tap Generate all 30 pictures on this card). Each entry is one object for one Vibe (Rose's Candy Crusher is a rainbow lollipop, Tom's Star Baker a sourdough loaf, and so on) on flat magenta. Approve the ones that read as that Vibe, Reject the rest. Each approved icon is baked into the game by itself and replaces the star in that Vibe's crest on the battle list.",
+   "done_when": {
+    "art_approved": [
+     "prop-vibe-tom-flier",
+     "prop-vibe-tom-gamer",
+     "prop-vibe-tom-baker",
+     "prop-vibe-grace-squishy",
+     "prop-vibe-grace-craft",
+     "prop-vibe-grace-stage",
+     "prop-vibe-rose-sugar",
+     "prop-vibe-rose-cozy",
+     "prop-vibe-rose-prank",
+     "prop-vibe-amy-fitness",
+     "prop-vibe-amy-classroom",
+     "prop-vibe-amy-super",
+     "prop-vibe-justin-basement",
+     "prop-vibe-justin-wire",
+     "prop-vibe-justin-ref",
+     "prop-vibe-deedee-neat",
+     "prop-vibe-deedee-nurse",
+     "prop-vibe-deedee-cook",
+     "prop-vibe-boppy-dep",
+     "prop-vibe-boppy-pepper",
+     "prop-vibe-boppy-angler",
+     "prop-vibe-tnb-potter",
+     "prop-vibe-tnb-boarder",
+     "prop-vibe-tnb-scream",
+     "prop-vibe-nara-pup",
+     "prop-vibe-nara-guard",
+     "prop-vibe-nara-princess",
+     "prop-vibe-olivia-rope",
+     "prop-vibe-olivia-mom",
+     "prop-vibe-olivia-news"
+    ]
+   },
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "",
+    "opening": "added by c-deckfit2"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added by deckfit2. Tom (16:44): \"we need to create icons in the art library for every single vibe for every single character, so they can replace the stars\"."
+    }
+   ]
   }
  ],
  "sessions": [

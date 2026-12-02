@@ -128,7 +128,7 @@ ROWS = {'F1': '#combo .cmd', 'F4': '#bar .vb.v2', 'F5': '#bar .rl',
         'F28': '.fcx .cp', 'F29': '.u.foe', 'F30': '.pc .pf', 'F31': '.pc:nth-child(1)',
         'F32': '.pc:nth-child(2)', 'F33': '.pc:nth-child(4)', 'F34': '.pc:nth-child(3)', 'F35': '#plate .mhp .hp',
         'F36': '#fig-grace', 'F37': '#fig-rose', 'F38': '#fig-deedee', 'F39': '#fig-tom',
-        'F40': '#tools [data-speed] .tgf', 'F41': '#tools [data-det] .tgf', 'F42': '#tools a .tgf', 'F43': '#turns span:nth-of-type(2)',
+        'F42': '#tools a .tgf', 'F43': '#turns span:nth-of-type(2)',   # deckfit2: F40 (1x) and F41 (Details) not measured: the Details tag is gone, so 1x moved right
         'F44': '#turns .tf.now'}
 TOL = 12
 HIT = ('F17', 'F28')   # what a landed hit shows (Tom 11-30): measured in the state 'playing', where the hit is held still
@@ -161,7 +161,7 @@ def exact_check(pg):
     open_state(pg, 'playing'); got.update(pg.evaluate(JS, {k: ROWS[k] for k in HIT})); open_state(pg, 'aim_one')
     worst = 0
     dy = got['F18'][1] - moved('F18', rows['F18']['duo'])[1]; grow = (got['F23'][3] - got['F23'][1]) - (rows['F23']['duo'][3] - rows['F23']['duo'][1])
-    ok(0 <= dy <= 12 and -2 <= grow <= 20, f'fine: the second title line moves the list down {dy:.0f} px (at most 12) and the highlighted row is {grow:.0f} px taller than the comp (at most 20)')
+    ok(-14 <= dy <= 12 and -2 <= grow <= 20, f'fine: the list sits {dy:.0f} px from the comp (deckfit2: no second title line, -14 to 12) and the highlighted row is {grow:.0f} px taller than the comp (at most 20)')
     grow = max(0, grow)
     for k, row in rows.items():
         if not ok(k in got, f'fine {k} {row["thing"]}: on the screen'): continue
@@ -236,9 +236,9 @@ def pass1_check(pg, tag):
     for st, who in (('start', 'Grace'), ('tom', 'Tom'), ('rose', 'Rose'), ('deedee', 'Deedee')):
         open_state(pg, st)
         v = pg.evaluate("""(()=>{const R=e=>e.getBoundingClientRect(),S=window.__STORY.S,z=S.g.z||1,t=document.querySelector('#bar .ttl'),d=document.querySelector('#bar .tdo'),p=R(document.querySelector('#bar .pnl')),
-          m=R(document.querySelector('#scene .u.mem[data-id="'+S.actor+'"]')||[...document.querySelectorAll('#scene .u.mem')][S.party.indexOf(S.actor)]),bk=document.querySelector('#bar .beak'),b=bk&&R(bk),ct=getComputedStyle(t),cd=getComputedStyle(d);
-          return {t:t.textContent,d:d.textContent,under:R(d).top>=R(t).bottom-6,font:ct.fontFamily===cd.fontFamily,small:parseFloat(cd.fontSize)<=parseFloat(ct.fontSize)*.55,gap:(m.left-p.right)/z,beak:!!b&&b.width>8&&getComputedStyle(bk).display!=='none'&&b.left>=p.right-6&&b.right<=m.left+14,tt:R(t).top,tb:(R(document.querySelector('#turns')).bottom)}})()""")
-        ok(v['t'] == who + '’s turn!' and v['d'] == 'Choose an ability' and v['under'] and v['font'] and v['small'], f'{tag} {st}: the title reads "{who}’s turn!" with "Choose an ability" under it in the same font, much smaller ({v})')
+          m=R(document.querySelector('#scene .u.mem[data-id="'+S.actor+'"]')||[...document.querySelectorAll('#scene .u.mem')][S.party.indexOf(S.actor)]),bk=document.querySelector('#bar .beak'),b=bk&&R(bk);
+          return {t:t.textContent,d:d?d.textContent:null,under:p.top>=R(t).bottom-6,gap:(m.left-p.right)/z,beak:!!b&&b.width>8&&getComputedStyle(bk).display!=='none'&&b.left>=p.right-6&&b.right<=m.left+14,tt:R(t).top,tb:(R(document.querySelector('#turns')).bottom)}})()""")
+        ok(v['t'] == who + '’s turn!' and v['d'] is None and v['under'], f'{tag} {st}: the title reads "{who}’s turn!" with the frame right under it and no "Choose an ability" line (deckfit2) ({v})')
         ok(4 <= v['gap'] <= 44 and v['beak'], f'{tag} {st}: the list ends {round(v["gap"])} px left of {who}, with the pointer between them ({v})')
     # a state switch shows the list at once
     pg.evaluate("window.__STORY.setState('rose')")

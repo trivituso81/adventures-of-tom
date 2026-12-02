@@ -15,13 +15,10 @@ const bxW=(s,o)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>o&&o[k]!=null?o[k]:'');
 const bxFace=u=>{ const im=u.side==='foe'?btThumb(u.D&&u.D.art||u.id):btPortrait(u.id); return im?'<img alt="" src="'+im+'">':'<b class="bx-ph">'+btEsc(u.name.charAt(0))+'</b>'; };
 const bxShare=u=>{ const v=B3.view&&B3.view.u[u.key]; return v?Math.max(0,v.hp)/v.maxHp:u.hp/u.maxHp; };
 
-// ---------- The DETAILS switch (plan 3.2): kept on the device, on for a wide desktop window, off elsewhere ----------
-// One saved setting with the menu's "Show skill descriptions" (M2_DET_KEY in engine/m2-vibes.js, 'on' or 'off'). Nothing saved: on for a wide desktop window.
-function b3Details() {
-  try { const d=localStorage.getItem(M2_DET_KEY); if(d!=null) return d==='on'; } catch(e) {}
-  const b=$('battle'); return !!b&&b.clientWidth>=1100&&b.clientHeight>=640;
-}
-function b3SetDetails(on) { try { localStorage.setItem(M2_DET_KEY,on?'on':'off'); } catch(e) {} b3Render(); }
+// ---------- Details: always off in a fight ----------
+// deckfit2 (Tom 12-01): "because descriptions are displayed in selected state, we no longer have the need for the Details toggle at the top of the screen". The switch is gone
+// from the tools; the highlighted move's scroll carries its description. The menu's own "Show skill descriptions" (M2_DET_KEY, engine/m2-vibes.js) is not touched.
+function b3Details() { return false; }
 
 // ---------- Building the deck ----------
 // Entries: {id, S, ruckus, P, name, grp, can:{ok,why}, cost, opts, rec}. opts are the choices of who it reaches (b3Options; for a Ruckus move, the monsters).
@@ -39,7 +36,8 @@ function b3DeckBuild() {
   }
   return out;
 }
-// Where the highlight starts: the recommended move (Rose Mode), else the Basic, else the first row (a free Skill's list has no Basic).
+// The move a key press highlights first when nothing is highlighted (a turn opens with no move highlighted, deckfit2): the recommended move (Rose Mode),
+// else the Basic, else the first row (a free Skill's list has no Basic).
 function b3DeckStart() {
   let i=B3.deck.findIndex(e=>e.rec); if(i<0) i=B3.deck.findIndex(e=>e.grp==='basic'); if(i<0) i=B3.deck.findIndex(e=>e.can.ok);
   return Math.max(0,i);
@@ -49,6 +47,7 @@ const b3Entry=()=>B3.deck&&B3.deck[B3.sel]||null;
 function b3DeckRefresh() {
   if(B3.ui!=='deck'||!B3.actor||battle.state!=='command') return;
   const id=B3.deck[B3.sel]&&B3.deck[B3.sel].id; B3.deck=b3DeckBuild();
+  if(id==null) { B3.sel=-1; return; }   // nothing highlighted yet: it stays that way
   let i=B3.deck.findIndex(e=>e.id===id); if(i<0) { i=b3DeckStart(); b3AimDefault(B3.deck[i]); } B3.sel=i;
 }
 // The recommended move (difficulties with `recommend`: Rose Mode), asked once per turn.
@@ -147,7 +146,7 @@ function b3Select(i) {
 // The second tap, Enter or A: use the highlighted move on its aim.
 function b3Use() {
   if(!B3.active||battle.state!=='command'||B3.ui!=='deck') return false;
-  const e=b3Entry(),u=B3.actor; if(!e) return false;
+  const e=b3Entry(),u=B3.actor; if(!e) { if(B3.deck.length) b3Select(b3DeckStart()); return false; }   // Enter or A with nothing highlighted highlights the first move
   if(!e.can.ok) { b3Nope(e.can.why); return false; }
   const o=b3AimOpt(),key=e.ruckus?(e.opts.length?B3.aimK:null):(o&&!o.no?o.key:undefined);
   if(key===undefined) { b3Nope(o&&o.no?o.no:B3_FORECAST.noTarget); return false; }
@@ -195,7 +194,7 @@ function b3IKey() {
 function b3Dir(d) {
   if(!B3.active||battle.state!=='command'||B3.ui!=='deck') return;
   if(B3.sheet) { const K=b3SheetKeys(),i=Math.max(0,K.indexOf(B3.sheet)); B3.sheet=K[(i+(d==='up'||d==='left'?K.length-1:1))%K.length]; b3Sfx('move'); b3Render(); return; }
-  if(d==='up'||d==='down') { const n=B3.deck.length; if(n) b3Select((B3.sel+(d==='up'?n-1:1))%n); }
+  if(d==='up'||d==='down') { const n=B3.deck.length; if(n) b3Select(B3.sel<0?(d==='up'?n-1:0):(B3.sel+(d==='up'?n-1:1))%n); }
   else b3AimStep(d);
 }
 function b3A() {
@@ -251,7 +250,7 @@ const b3UnitAt=(cx,cy)=>{ const q=btCanvasPt(cx,cy); if(!q||!q.inside) return nu
   app.addEventListener('click',e=>{
     if(!B3.active) return;
     const tool=e.target.closest('[data-tool]');
-    if(tool) { e.stopPropagation(); const k=tool.dataset.tool; if(k==='details') b3SetDetails(!b3Details()); else if(k==='speed') b3Speed(); else if(k==='exit') b3Exit(); else if(k==='skip') b3SkipFight(); return; }
+    if(tool) { e.stopPropagation(); const k=tool.dataset.tool; if(k==='speed') b3Speed(); else if(k==='exit') b3Exit(); else if(k==='skip') b3SkipFight(); return; }
     if(e.target.closest('[data-done]')) { b3Continue(); return; }
     if(battle.state!=='command'||B3.ui!=='deck') return;
     if(e.target.closest('[data-close]')) { b3Back(); return; }

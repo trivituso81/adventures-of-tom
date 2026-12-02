@@ -33435,6 +33435,756 @@
    "promptRev": 2
   },
   {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-tom-flier",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Tom, Frequent Flier",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA small silver passenger jet seen from the side, nose tilted up as it climbs, with a little puff of cloud under one wing.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-tom_flier",
+     "--set=vibe",
+     "--grid=1",
+     "tom_flier"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-tom_flier.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-tom-gamer",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Tom, Gamer Geek",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA chunky video game controller with a plus-shaped direction pad and four round colored buttons, plain shell with no logo.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-tom_gamer",
+     "--set=vibe",
+     "--grid=1",
+     "tom_gamer"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-tom_gamer.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-tom-baker",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Tom, Star Baker",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA round golden sourdough loaf with a deep scored cut across its crust and a dusting of flour on top.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-tom_baker",
+     "--set=vibe",
+     "--grid=1",
+     "tom_baker"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-tom_baker.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-grace-squishy",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Grace, Squishy Collector",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA soft squishy toy shaped like a plump white soup dumpling with pleated top folds and a small happy face.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-grace_squishy",
+     "--set=vibe",
+     "--grid=1",
+     "grace_squishy"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-grace_squishy.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-grace-craft",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Grace, Craft Artist",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nAn artist's wooden paint palette with bright dabs of paint, a paintbrush resting across it, and a few rhinestones sparkling on its edge.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-grace_craft",
+     "--set=vibe",
+     "--grid=1",
+     "grace_craft"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-grace_craft.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-grace-stage",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Grace, Stage Performer",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA pair of pink ballet slippers tied together by their long satin ribbons.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-grace_stage",
+     "--set=vibe",
+     "--grid=1",
+     "grace_stage"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-grace_stage.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-rose-sugar",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Rose, Candy Crusher",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA big round lollipop with a rainbow swirl on a white stick.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-rose_sugar",
+     "--set=vibe",
+     "--grid=1",
+     "rose_sugar"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-rose_sugar.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-rose-cozy",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Rose, Lamby Lover",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA fluffy white toy lamb with a pink bow around its neck and a sweet sleepy face.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-rose_cozy",
+     "--set=vibe",
+     "--grid=1",
+     "rose_cozy"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-rose_cozy.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-rose-prank",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Rose, Prankster",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA pink whoopee cushion, puffed up and round, with its little nozzle at the front.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-rose_prank",
+     "--set=vibe",
+     "--grid=1",
+     "rose_prank"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-rose_prank.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-amy-fitness",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Amy, Fitness Queen",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA teal kettlebell with a bright pink sweatband looped over its handle.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-amy_fitness",
+     "--set=vibe",
+     "--grid=1",
+     "amy_fitness"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-amy_fitness.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-amy-classroom",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Amy, Classroom Boss",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA shiny red apple sitting on top of a closed blue school binder with a gold star sticker on its cover.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-amy_classroom",
+     "--set=vibe",
+     "--grid=1",
+     "amy_classroom"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-amy_classroom.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-amy-super",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Amy, SuperMom",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA tall plastic cup of iced coffee with a straw and a small red cape tied around it like a superhero.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-amy_super",
+     "--set=vibe",
+     "--grid=1",
+     "amy_super"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-amy_super.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-justin-basement",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Justin, Basement Boss",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA claw hammer standing on its head on top of a plain red metal toolbox.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-justin_basement",
+     "--set=vibe",
+     "--grid=1",
+     "justin_basement"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-justin_basement.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-justin-wire",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Justin, Live Wire",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA coil of copper electrical wire with a bright yellow lightning bolt crackling out of its end.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-justin_wire",
+     "--set=vibe",
+     "--grid=1",
+     "justin_wire"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-justin_wire.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-justin-ref",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Justin, Armchair Ref",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA bright yellow referee penalty flag in mid-air, its fabric flapping, with a small weight knotted in one corner.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-justin_ref",
+     "--set=vibe",
+     "--grid=1",
+     "justin_ref"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-justin_ref.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-deedee-neat",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Deedee, Neat Freak",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA spray bottle of blue glass cleaner with a white trigger, plain label, and a few sparkles beside the nozzle.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-deedee_neat",
+     "--set=vibe",
+     "--grid=1",
+     "deedee_neat"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-deedee_neat.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-deedee-nurse",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Deedee, Registered Nut",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA white nurse's cap with a small red heart on the front.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-deedee_nurse",
+     "--set=vibe",
+     "--grid=1",
+     "deedee_nurse"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-deedee_nurse.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-deedee-cook",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Deedee, Home Cook",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA wooden spoon resting across the top of a warm golden apple muffin.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-deedee_cook",
+     "--set=vibe",
+     "--grid=1",
+     "deedee_cook"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-deedee_cook.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-boppy-dep",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Boppy, The Dep",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA heavy iron ring holding a bunch of big old brass keys.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-boppy_dep",
+     "--set=vibe",
+     "--grid=1",
+     "boppy_dep"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-boppy_dep.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-boppy-pepper",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Boppy, Pepper Boss",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA shiny red hot chili pepper with a green stem and a small flame curling off its tip.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-boppy_pepper",
+     "--set=vibe",
+     "--grid=1",
+     "boppy_pepper"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-boppy_pepper.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-boppy-angler",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Boppy, Boat Angler",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA fishing rod with a reel, its line hanging down to a round red and white bobber.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-boppy_angler",
+     "--set=vibe",
+     "--grid=1",
+     "boppy_angler"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-boppy_angler.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-tnb-potter",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: TNB, Ceramicist",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA handmade speckled clay vase with a thick blue glaze dripping down from its rim.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-tnb_potter",
+     "--set=vibe",
+     "--grid=1",
+     "tnb_potter"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-tnb_potter.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-tnb-boarder",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: TNB, Longboarder",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA wooden longboard seen at a tilt from above, with bright orange wheels and a plain deck with no logo.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-tnb_boarder",
+     "--set=vibe",
+     "--grid=1",
+     "tnb_boarder"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-tnb_boarder.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-tnb-scream",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: TNB, Scream King",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA red and white striped popcorn bucket with popcorn bursting up out of it as if startled.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-tnb_scream",
+     "--set=vibe",
+     "--grid=1",
+     "tnb_scream"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-tnb_scream.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-nara-pup",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Nara, Attached Pup",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA red dog leash curled into the shape of a heart, its clip at the bottom.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-nara_pup",
+     "--set=vibe",
+     "--grid=1",
+     "nara_pup"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-nara_pup.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-nara-guard",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Nara, Guard Dog",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA yellow rubber chicken dog toy with a knotted tug rope tied to its feet.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-nara_guard",
+     "--set=vibe",
+     "--grid=1",
+     "nara_guard"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-nara_guard.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-nara-princess",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Nara, Picky Princess",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA small gold crown with pink gems resting on top of a white dog bone.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-nara_princess",
+     "--set=vibe",
+     "--grid=1",
+     "nara_princess"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-nara_princess.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-olivia-rope",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Olivia, Rope Champ",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA jump rope with two wooden handles, its rope coiled in a loose loop.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-olivia_rope",
+     "--set=vibe",
+     "--grid=1",
+     "olivia_rope"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-olivia_rope.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-olivia-mom",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Olivia, Working Mom",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA striped diaper bag with a baby bottle peeking out of its top.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-olivia_mom",
+     "--set=vibe",
+     "--grid=1",
+     "olivia_mom"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-olivia_mom.png",
+    "key": "corner"
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "prop-vibe-olivia-news",
+   "tab": "Props",
+   "group": "Vibe icons",
+   "title": "Vibe icon: Olivia, News Anchor",
+   "ar": "1:1",
+   "refs": [
+    "art/grands.webp"
+   ],
+   "prompt": "IMAGE REQUEST: ONE SINGLE ICON PICTURE. Return exactly one image, nothing else.\n\nWHAT THIS IS\nA small icon for \"The Adventures of Tom\", a family role-playing game. It is shown about 40 pixels wide inside a gold badge, so it is one bold object with a clear silhouette that reads at a glance. The attached picture shows the painting style: take only how it is painted, and paint only the object below.\n\nLAYOUT\n- One object only, complete and centered, filling about 75 percent of the picture with at least 12 percent empty margin on every side. No borders, no frame, no badge, no labels.\n- Background: one flat solid #FF00FF magenta everywhere, with no magenta inside the object.\n\nSTYLE\n- Hand-painted: broad areas of rich warm color, a few soft visible brush strokes, crisp painted edges, gently simplified friendly shapes. Warm golden light from the upper left, shadow on the lower right of the form, no cast shadow on the ground.\n- No thick or black outlines. NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT glossy plastic. Family friendly for children aged 6 and up.\n\nRULES\n- Draw exactly this one object and nothing else: no people, no hands.\n- No words, letters, numbers or print anywhere, not even blurred.\n- No real brands, logos or copyrighted characters.\n\nTHE OBJECT\nA handheld news microphone with a plain square cube on its handle.",
+   "bake": {
+    "script": "bake_item_sheet.py",
+    "args": [
+     "vibe-olivia_news",
+     "--set=vibe",
+     "--grid=1",
+     "olivia_news"
+    ],
+    "src": "tools/sprite-bake/src/vibes/vibe-olivia_news.png",
+    "key": "corner"
+   }
+  },
+  {
    "status": "approved",
    "versions": [
     {

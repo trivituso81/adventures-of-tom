@@ -49,8 +49,7 @@ ROWS = [
     (1, 'turn bar: the landing face',         'ghost', ['t', 'r', 'b']),
     (1, 'tools',                              'tools', ['l', 't', 'r', 'b']),
     (1, 'tool: speed',                        'tool0', ['l', 't', 'r', 'b']),
-    (1, 'tool: details',                      'tool1', ['l', 't', 'r', 'b']),
-    (1, 'tool: exit',                         'tool2', ['l', 't', 'r', 'b']),
+    (1, 'tool: exit',                         'tool1', ['l', 't', 'r', 'b']),   # deckfit2: the Details switch is gone from the game and the mock
     (1, 'family: feet and head',              'fam',   ['cx', 't', 'b']),
     (1, 'monster: its box',                   'foe',   ['l', 'r', 't', 'b']),
     (2, 'list: title',                        'L:ttl',  ['cx', 't', 'b']),
@@ -177,10 +176,10 @@ def wait_cmd(pg, t=40000):
     pg.wait_for_function("()=>window.__LE.battle.state==='command'&&(B3.actor||B3.ui==='done')", timeout=t)
 
 def play_to(pg, who):
-    """Use the highlighted move (the Basic opens highlighted) until it is `who`'s turn."""
+    """Use the Basic until it is `who`'s turn (deckfit2: a turn opens with nothing highlighted, so the Basic is highlighted first)."""
     for _ in range(8):
         if pg.evaluate("()=>B3.actor&&B3.actor.id") == who: return True
-        pg.evaluate("()=>{ b3Use(); }"); pg.wait_for_timeout(300)
+        pg.evaluate("()=>{ if(B3.sel<0) b3Select(b3DeckStart()); b3Use(); }"); pg.wait_for_timeout(300)
         try: wait_cmd(pg, 60000)
         except Exception: return False
         pg.wait_for_timeout(250)
@@ -214,6 +213,8 @@ def open_game(pg, state, rot=False):
     pg.evaluate(OPEN_FIGHT, [idx, rot]); wait_cmd(pg); pg.wait_for_timeout(500)
     if state in WHO and not play_to(pg, WHO[state]): fail(f'game state {state}: could not reach {WHO[state]}\'s turn')
     if state in WHO: pg.evaluate(RESET_FOES); pg.wait_for_timeout(150)
+    # deckfit2: a turn opens with nothing highlighted; the mock models the list with its first move highlighted, so the game is given the same highlight to compare
+    pg.evaluate("()=>{ if(B3.ui==='deck'&&B3.sel<0&&B3.deck.length) window.__LE.b3Set({move:b3DeckStart()}); }")
     if state in SETUP: pg.evaluate(SETUP[state]); pg.wait_for_timeout(250)
     pg.wait_for_timeout(450)
 

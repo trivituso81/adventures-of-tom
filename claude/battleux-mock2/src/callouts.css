@@ -147,8 +147,6 @@
 
 /* ---------- b3storyv (Tom 12-01, comp-1201-select): "<Name>'s turn!", the gold highlighted row, the detail scroll with Use ---------- */
 #app.wide .ttl{font-size:28px;margin-bottom:0;-webkit-text-stroke-width:4px}
-.tdo{position:relative;align-self:flex-start;margin:0 0 4px 9px;font:900 14px/1.1 var(--disp);letter-spacing:.3px;color:#6b4018;-webkit-text-stroke:3px #6b4018;paint-order:stroke fill;text-shadow:0 2px 2px rgba(40,20,5,.5);white-space:nowrap}
-.tdo:after{content:attr(data-t);position:absolute;left:0;top:0;-webkit-text-stroke:0;text-shadow:none;color:#fff3cf}
 #app.wide .tsub{margin-top:-2px}
 #bar.rib .row.hi .nm{font-weight:800;color:#5a3608}
 #bar.rib .row.hi:after{content:"";position:absolute;inset:0;pointer-events:none;background:

@@ -224,17 +224,27 @@ const BL={x:null,actor:null,key:'',shown:false};
 const blFR=c=>'<i class="fr '+c+'"></i>';
 const blStarArt='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7L12 17.4 5.8 21l1.6-7L2 9.3l7.1-.7z" fill="#fff1c2" stroke="#6b4518" stroke-width="1.3"/></svg>';
 const blHeart='<svg class="hrt" viewBox="0 0 18 16" aria-hidden="true"><path d="M9 15C2 10 1 6 1 4.5 1 2.5 2.8 1 4.8 1 6.6 1 8 2 9 3.4 10 2 11.4 1 13.2 1 15.2 1 17 2.5 17 4.5 17 6 16 10 9 15z" fill="#c8362c"/></svg>';
+// deckfit2 (Tom 12-01: "the icons next to the abilities dont map back to the full icon library for each attack type"): the symbol inside the circle is the flavor's own
+// symbol from the one library every screen uses (M2_FLSVG, engine/m2-vibes.js); this file had kept a second, hand-drawn set that had drifted from it.
 function blFlIcon(f) {
-  const c=B3_FLAVORS[f].color,g={clobber:'<path d="M3 9l3-5 3 2 3-4 1 5 3 2-4 1-1 4-3-3z"/>',sizzle:'<path d="M9 2c1 3 5 4 5 8a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-4 1-7z"/>',
-    drench:'<path d="M9 2c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z"/>',razzle:'<path d="M9 1l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
-    racket:'<path d="M2 7h3l4-4v12l-4-4H2z"/><path d="M11 6c2 2 2 4 0 6M13 4c4 3 4 7 0 10" stroke="#3b220f" fill="none" stroke-width="1.6"/>',
-    support:'<path d="M9 15C2 10 2 4 6 4c2 0 3 1 3 2 0-1 1-2 3-2 4 0 4 6-3 11z"/>'}[f];
-  return '<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8.4" fill="'+c+'" stroke="#3b220f" stroke-width="1.2"/><g transform="translate(2.5 2.5) scale(.72)" fill="#3b220f">'+g+'</g></svg>';
+  const c=B3_FLAVORS[f].color,g=(typeof M2_FLSVG!=='undefined'&&M2_FLSVG[f])||'';
+  return '<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8.4" fill="'+c+'" stroke="#3b220f" stroke-width="1.2"/><g transform="translate(3.4 3.4) scale(.7)" fill="#3b220f" color="#3b220f">'+g+'</g></svg>';
 }
-// The little picture inside a Vibe's crest: Grace's two Vibes have one (art/ui/battle/vban1-art, vban2-art), the others the star.
+// The little picture inside a Vibe's crest (deckfit2, Tom 12-01: "icons in the art library for every single vibe for every single character, so they can replace the stars"):
+// the Vibe's own icon (Art Library, Props > Vibe icons; baked to art/ui/vibes/<vibe id>.webp, listed in data/vibe-art.js) once it is approved; until then Grace's two cut
+// pictures (art/ui/battle/vban1-art, vban2-art) for her two, and the star for the rest.
 function blVibeArt(vid) {
+  if(typeof VIBE_ART!=='undefined'&&VIBE_ART.includes(vid)) return 'art/ui/vibes/'+vid+'.webp?v='+VIBE_ART_V;
   const c=B3_CAST.grace&&B3_CAST.grace.vibes.map(v=>B3_VIBES[v]); if(!c) return null;
-  const a=c.find(v=>v.sig===1),b=c.find(v=>v.sig===2); return a&&vid===a.id?'vban1-art':b&&vid===b.id?'vban2-art':null;
+  const a=c.find(v=>v.sig===1),b=c.find(v=>v.sig===2); return a&&vid===a.id?'art/ui/battle/vban1-art.webp':b&&vid===b.id?'art/ui/battle/vban2-art.webp':null;
+}
+// A Vibe's Rank as small gold stars, one per Rank (deckfit2, Tom 12-01: "if the vibe is rank 3, there should be 3 stars and no dots").
+const blRankStar='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7L12 17.4 5.8 21l1.6-7L2 9.3l7.1-.7z" fill="#ffe08a" stroke="#6b4518" stroke-width="2"/></svg>';
+// The Skills of a Vibe its Rank has not unlocked yet, in the order they open (deckfit2, Tom 12-01: "when an ability is not yet unlocked, the space where the ability goes
+// should have a dotted line with Unlocked at Level X").
+function blLocked(u,vid) {
+  const V=vid&&B3_VIBES[vid]; if(!V||b3IsFree(vid)) return [];
+  return b3Ladder(V,blVibeRank(u,vid)).filter(r=>(r.kind==='skill'||r.kind==='cap')&&!r.open).map(r=>r.rank);
 }
 // The Rank of one of a member's Vibes (the Main Vibe's is on the unit; the others are read from the loadout the fight started from).
 function blVibeRank(u,vid) {
@@ -260,8 +270,9 @@ function blSections(u,free) {
     else if(x.grp==='any') any.rows.push(mk(i,x));
     else { const v=ofSkill(x.S.id)||(x.grp==='main'?V1:V2); (v===V1?s1:s2).rows.push(mk(i,x)); }
   });
+  for(const s of [s1,s2]) s.locks=blLocked(u,s.vid);
   const out=[]; if(hiE&&hiE.ruckus) out.push({badge:W.combo,rows:[mk(B3.sel,hiE)]});
-  out.push(any,basic,s1,s2); return out.filter(s=>s.rows.length);
+  out.push(any,basic,s1,s2); return out.filter(s=>s.rows.length||s.locks&&s.locks.length);
 }
 function b3RenderList() {
   const el=$('b3-list'),app=$('b3-app'); if(!el||!B3.F||!B3.view) return;
@@ -300,17 +311,19 @@ function b3RenderList() {
   };
   const sec=s=>{
     const spine=s.vibe?(()=>{ const art=blVibeArt(s.vid),rk=s.vibe&&!b3IsFree(s.vid)?blVibeRank(u,s.vid):0;
-      return '<span class="vb v'+s.vibe+'">'+blFR('f-crest')+'<i class="art">'+(art?'<img src="art/ui/battle/'+art+'.webp" alt="">':blStarArt)+'</i><b>'+btEsc(s.v.name)+'</b>'
-        +(rk?'<i class="rk" title="Rank '+rk+'">'+[1,2,3,4,5].map(n=>'<u class="'+(n<=rk?'on':'')+'"></u>').join('')+'</i>':'')+'</span>'; })()
+      return '<span class="vb v'+s.vibe+'"><i class="fr f-crest" data-m="'+btEsc(W.crest[s.vibe])+'"></i><i class="art">'+(art?'<img src="'+art+'" alt="">':blStarArt)+'</i><b>'+btEsc(s.v.name)+'</b>'
+        +(rk?'<i class="rk" title="Rank '+rk+'">'+blRankStar.repeat(rk)+'</i>':'')+'</span>'; })()
       :'<span class="bdg"><b>'+btEsc(s.badge)+'</b></span>';
-    return '<div class="sec'+(s.vibe?' sv sv'+s.vibe+' rkd':' sb')+'">'+spine+s.rows.map(r=>row(s,r)).join('')+'</div>';
+    const locks=(s.locks||[]).map(n=>'<div class="lock" aria-disabled="true"><span>'+btEsc(bxW(W.locked,{n}))+'</span></div>').join('');
+    return '<div class="sec'+(s.vibe?' sv sv'+s.vibe+' rkd':' sb')+'">'+spine+s.rows.map(r=>row(s,r)).join('')+locks+'</div>';
   };
   const secs=blSections(u,free);
-  const ttl=wide?bxW(W.turnOf,{n:u.name}):u.name,frame='<div class="ttl" data-t="'+btEsc(ttl)+'">'+btEsc(ttl)+'</div>'+(wide?'<div class="tdo" data-t="'+btEsc(W.choose)+'">'+btEsc(W.choose)+'</div>':'')+'<div class="pnl">'+blFR('f-wood')+'<div class="scr">'+secs.map(sec).join('<i class="rl">'+blFR('f-rail')+'</i>')+'</div></div>'
+  const ttl=wide?bxW(W.turnOf,{n:u.name}):u.name,frame='<div class="ttl" data-t="'+btEsc(ttl)+'">'+btEsc(ttl)+'</div>'+'<div class="pnl">'+blFR('f-wood')+'<div class="scr">'+secs.map(sec).join('<i class="rl">'+blFR('f-rail')+'</i>')+'</div></div>'
     +(B3.keys&&!up?'<div class="keys">'+W.keysHint+'</div>':'');
   const wasShown=BL.shown,slide=BL.actor&&BL.actor!==u.key&&BL.x!=null?'slide':wasShown?null:'in';   // the mock slides from where the list stood (it stays where it was while a move plays)
   const r=up||g&&g.mode==='short'?null:g.bar;
-  el.innerHTML=frame; el.className=(side?'rib':'')+(det?' det':'')+(r&&r.w<300?' nw':''); el.dataset.actor=u.key; BL.actor=u.key;
+  const enter=slide==='in'&&B3.enterList; B3.enterList=false;   // the first list of a fight comes in with the turn bar (deckfit2, b3IntroIn)
+  el.innerHTML=frame; el.className=(side?'rib':'')+(det?' det':'')+(r&&r.w<300?' nw':'')+(enter?' enter':''); el.dataset.actor=u.key; BL.actor=u.key;
   el.style.display='flex'; el.style.visibility='hidden';
   const scr=el.querySelector('.scr');
   // a render that comes while the 180 ms slide is still running (the screen draws several times per turn) must not cut it short: it leaves the left edge alone
@@ -347,7 +360,7 @@ function b3PlaceScroll(bar,scr,g,r,rib,det,moved) {
   const z=g.z||1,B=bar.getBoundingClientRect(),H=hi.getBoundingClientRect(),SR=scr.getBoundingClientRect(),P=bar.querySelector('.pnl').getBoundingClientRect();
   if(H.bottom<SR.top+6||H.top>SR.bottom-6) return;   // the row is scrolled out of the list's window
   const d=document.createElement('div'); d.className='dscroll'+(rib.poor?' poor':'');
-  d.innerHTML='<i class="dbg"></i><div class="dtop">'+rib.top+'</div>'+rib.plq+'<p class="tx">'+rib.txt+'</p><button type="button" class="use" data-i="'+rib.id+'"'+(rib.poor?' disabled':'')+'>'+B3_FORECAST.use+'</button><i class="curl"></i>';
+  d.innerHTML='<i class="dbg"></i><i class="curl ctop"></i><div class="dtop">'+rib.top+'</div>'+rib.plq+'<p class="tx">'+rib.txt+'</p><button type="button" class="use" data-i="'+rib.id+'"'+(rib.poor?' disabled':'')+'>'+B3_FORECAST.use+'</button><i class="curl"></i>';
   bar.appendChild(d);
   const w=det&&r.w>=300?132:108,right=(P.right-B.left)/z-7; let top=(H.top-B.top)/z-2;
   Object.assign(d.style,{left:(right-w)+'px',width:w+'px',top:top+'px'});

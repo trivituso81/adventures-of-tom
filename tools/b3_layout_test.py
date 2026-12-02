@@ -96,7 +96,7 @@ def run_size(br,name,w,h,rot,fit,minscene):
     pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(f'http://127.0.0.1:{PORT}/index.html'); pg.wait_for_function("()=>window.__LE&&window.__LE.b3Lab",timeout=60000)
     for idx in FIGHTS:
-        for det in (0,1):
+        for det in (0,):   # deckfit2: the battle screen has no Details switch (always off)
             pg.evaluate("([i,d])=>{ localStorage.setItem('aot-b3-details',d?'on':'off'); b3LabReset(); splash.active=false; document.getElementById('splash').hidden=true; if(!!layout.rotated!==%s) toggleLayout(); b3Lab(i,{seed:%d}); }"%('true' if rot else 'false',SEED),[idx,det])
             wait_cmd(pg); pg.wait_for_timeout(450)
             for turn in range(4):
@@ -110,7 +110,9 @@ def run_size(br,name,w,h,rot,fit,minscene):
                         pg.evaluate("(i)=>b3Select(i)",i); pg.wait_for_timeout(260)
                     v=pg.evaluate(CHECK); pt=f'{tag} move {v["sel"]}'
                     look(pg,det,pt)
-                    if v['sel']<0: fails.append(f'{pt}: no row is highlighted')
+                    if pk is None:   # deckfit2 (Tom 12-01): a turn opens with no move highlighted
+                        if v['sel']>=0: fails.append(f'{pt}: a move is highlighted when the turn opens')
+                    elif v['sel']<0: fails.append(f'{pt}: no row is highlighted')
                     elif not v['selRect']['inScroll']: fails.append(f'{pt}: the highlighted move is not fully inside the deck box')
                     elif not v['selRect']['inBattle']: fails.append(f'{pt}: the highlighted move is off the battle screen')
                     cut=[c for c in v['nameCut'] if c]
@@ -132,7 +134,7 @@ def run_size(br,name,w,h,rot,fit,minscene):
                 pg.wait_for_timeout(300)
             if idx==FIGHTS[0] and det==0 and pg.evaluate("()=>B3.ui")!='done': end_check(pg,name)
     # Rose Mode pass: pictures on, recommended move on; the first fight's first turns at DETAILS off and on
-    for det in (0,1):
+    for det in (0,):   # deckfit2: no Details switch
         pg.evaluate("([d])=>{ localStorage.setItem('aot-b3-details',d?'on':'off'); window.__bxRose=true; window.__bxD0=B7.diff; b7SetDiff('rose'); b3LabReset(); splash.active=false; document.getElementById('splash').hidden=true; b3Lab(0,{seed:%d}); }"%SEED,[det])
         try: wait_cmd(pg)
         except Exception: pass

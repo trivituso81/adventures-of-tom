@@ -29,6 +29,7 @@ CONSTS = [  # (name, file, pattern, folders it tags)
     ('flight v', 'data/flight-art.js', r'"v":"([^"]+)"', ('art/flight/',)),
     ('gate V', 'data/gate-art.js', r"const GATE_V='([^']+)'", ('art/gates/',)),
     ('item art V', 'data/item-art.js', r"const ITEM_ART_V='([^']+)'", ('art/items/',)),
+    ('vibe art V', 'data/vibe-art.js', r"const VIBE_ART_V='([^']+)'", ('art/ui/vibes/',)),
 ]
 # portrait1: portraits/<id>.png (the faces in status screens, turn order, battle panels, Battle Guide) are tagged by PORTRAIT_V in
 # data/portrait-ver.js, a stamp of their pixels written by tools/sprite-bake/bake_portraits.py (--stamp rewrites only the stamp).

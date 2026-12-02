@@ -72,7 +72,11 @@ def sheet(frames,cols,path,scale=.5):
     S=Image.new('RGB',(w2*cols,h2*rows),'#000')
     for k,f in enumerate(frames): S.paste(f.resize((w2,h2),Image.LANCZOS),((k%cols)*w2,(k//cols)*h2))
     S.save(path); print('  sheet',os.path.relpath(path,ROOT),len(frames),'frames')
-def wait_cmd(pg,t=40000): pg.wait_for_function("()=>window.__LE.battle.state==='command'&&(B3.actor||B3.ui==='done')",timeout=t)
+def wait_cmd(pg,t=40000,pick=True):
+    pg.wait_for_function("()=>window.__LE.battle.state==='command'&&(B3.actor||B3.ui==='done')",timeout=t)
+    # deckfit2 (Tom 12-01): a turn opens with nothing highlighted. The checks below were written for a turn that opens on the Basic (or the recommended move),
+    # so the test highlights that move itself, the way one key press does; stage 7 checks the opening itself (pick=False).
+    if pick: pg.evaluate("()=>{ if(B3.ui==='deck'&&B3.sel<0&&B3.deck.length) b3Select(b3DeckStart()); }")
 def state(pg): return pg.evaluate("""()=>({ui:B3.ui,actor:B3.actor&&B3.actor.id,key:B3.actor&&B3.actor.key,pep:B3.actor&&B3.actor.pep,over:B3.F.over,
   foes:B3.F.foes.map(f=>({key:f.key,id:f.id,alive:!f.ko&&f.hp>0,hp:f.hp,drenched:!!f.st.drenched})),
   bar:[...document.querySelectorAll('#b3-bar .bt-tk')].map(e=>e.dataset.k+(e.classList.contains('now')?'!':'')+(e.classList.contains('ghost')?'?':'')),
@@ -944,12 +948,13 @@ def stage7(pg,lab,landscape=False):
         if not cond: fails.append(S+what)
     pg.evaluate("()=>{ B7.speed=1; b7SetDiff('rose'); }"); need(pg.evaluate("()=>b7Diff().pictures&&b7Diff().recommend"),'Rose Mode should turn on pictures and the recommended move')
     pg.evaluate(S5_BOOK)
-    start(pg,idx,{'seed':SEED},keep=True); wait_cmd(pg); pg.evaluate(POKE_ROWS); pg.evaluate(S5_PREP); pg.wait_for_timeout(400); pg.mouse.move(2,2)
-    # 1. the deck opens on the recommended move (Rose Mode), one row glowing
+    start(pg,idx,{'seed':SEED},keep=True); wait_cmd(pg,pick=False); pg.evaluate(POKE_ROWS); pg.evaluate(S5_PREP); pg.wait_for_timeout(400); pg.mouse.move(2,2)
+    # 1. the deck opens with nothing highlighted (deckfit2, Tom 12-01: "by default when its a characters turn, no ability should be selected"), one row glowing (Rose Mode)
     v=s7(pg); caps.append(R(shot(pg)))
-    need(v['ui']=='deck' and v['rec']==1 and v['recAt']==v['sel']==v['deckRec'] and v['recTag'],f"the deck should open on the one recommended move: {v['ui']} rec {v['rec']} at {v['recAt']} sel {v['sel']}")
-    # 2. keys: Up and Down move the highlight and use nothing; a number key highlights; the tray follows
-    n0=v['turns']; sel0=v['sel']
+    need(v['ui']=='deck' and v['rec']==1 and v['recAt']==-1 and v['sel']==-1 and v['recTag'],f"the deck should open with nothing highlighted and one recommended move tagged: {v['ui']} rec {v['rec']} at {v['recAt']} sel {v['sel']}")
+    # 2. keys: Up and Down move the highlight and use nothing (the first Down highlights the first row); a number key highlights; the tray follows
+    n0=v['turns']; pg.keyboard.press('ArrowDown'); pg.wait_for_timeout(200); v=s7(pg)
+    need(v['sel']==0 and v['turns']==n0,f"the first Down highlights the first move: sel {v['sel']}"); sel0=v['sel']
     pg.keyboard.press('ArrowDown'); pg.wait_for_timeout(200); v=s7(pg)
     need(v['sel']==(sel0+1)%v['n'] and v['turns']==n0 and v['keys'],f"Down moves the highlight one row and uses nothing, and the keys hint shows: sel {sel0} -> {v['sel']} turns {v['turns']} keys {v['keys']}")
     pg.keyboard.press('ArrowUp'); pg.wait_for_timeout(150); need(s7(pg)['sel']==sel0,'Up goes back one row')
@@ -980,7 +985,7 @@ def stage7(pg,lab,landscape=False):
     t0=s7(pg)['turns']; rec=s7(pg)['deckRec']
     pg.evaluate("(r)=>b3Select(r)",rec); pg.wait_for_timeout(150); pg.evaluate("()=>b3Pad(null,null,true,false,false)")
     for _ in range(4):
-        pg.wait_for_timeout(2200); wait_cmd(pg); pg.wait_for_timeout(300)
+        pg.wait_for_timeout(2200); wait_cmd(pg,pick=False); pg.wait_for_timeout(300)
         if s7(pg)['turns']>t0 or s7(pg)['over']: break
     need(s7(pg)['turns']>t0 or s7(pg)['over'],f"A on the recommended move plays a turn: {t0} -> {s7(pg)['turns']} {s7(pg)['logTail'][-120:]}")
     caps.append(R(shot(pg)))
@@ -988,16 +993,17 @@ def stage7(pg,lab,landscape=False):
     bad=[]
     for k in range(10):
         pg.evaluate(S5_PREP); pg.mouse.move(2,2); v=s7(pg)
-        if v['ui']=='deck' and (v['rec']!=1 or v['sel']!=v['deckRec']): bad.append((v['actor'],v['rec'],v['sel'],v['deckRec']))
+        if v['ui']=='deck' and (v['rec']!=1 or v['sel']!=-1): bad.append((v['actor'],v['rec'],v['sel'],v['deckRec']))
+        pg.keyboard.press('Enter'); pg.wait_for_timeout(150)   # deckfit2: the first Enter highlights the recommended move, the second plays it
+        if v['ui']=='deck' and pg.evaluate("()=>B3.sel")!=v['deckRec']: bad.append(('enter',v['actor'],pg.evaluate("()=>B3.sel"),v['deckRec']))
         pg.keyboard.press('Enter'); pg.wait_for_timeout(2200)
         if pg.evaluate("()=>B3.F.over||B3.ui==='done'"): break
-        wait_cmd(pg)
-    need(bad==[],f"one glowing move, already highlighted, at the start of every turn: {bad}")
-    # 9. DETAILS: the switch is in the bar, the choice is kept on the device, and the deck class follows it
+        wait_cmd(pg,pick=False)
+    need(bad==[],f"one glowing move and nothing highlighted at the start of every turn, Enter highlights it: {bad}")
+    # 9. DETAILS: the switch is gone from the bar (deckfit2, Tom 12-01) and the battle screen is always as Details off, whatever the menu's setting says
+    pg.evaluate("()=>localStorage.setItem(M2_DET_KEY,'on')")
+    need(pg.locator('[data-tool="details"]').count()==0 and not pg.evaluate("()=>b3Details()") and not s7(pg)['det'],'the battle screen has no Details switch and is always as Details off')
     pg.evaluate("()=>localStorage.removeItem(M2_DET_KEY)")
-    d0=pg.evaluate("()=>b3Details()"); pg.locator('[data-tool="details"]:visible').first.click(); pg.wait_for_timeout(200)
-    need(pg.evaluate("()=>b3Details()")==(not d0) and pg.evaluate("()=>localStorage.getItem(M2_DET_KEY)")==('off' if d0 else 'on'),'the DETAILS switch flips and is kept in localStorage, the setting the menu uses')
-    need(s7(pg)['det']==(not d0),'the deck changes with the DETAILS switch'); pg.locator('[data-tool="details"]:visible').first.click(); pg.wait_for_timeout(150)
     # 10. the bar's tools: speed cycles, EXIT leaves (below, after the loadout check)
     sp=pg.evaluate("()=>B7.speed"); pg.click('#b3-speed'); pg.wait_for_timeout(150); need(pg.evaluate("()=>B7.speed")!=sp,'the speed button changes the speed'); pg.evaluate("()=>{ B7.speed=1; }")
     # 10. Rose Mode picks the loadouts: every member went into the fight with the Sig Vibes and the newest written Quirks, whatever the book says

@@ -5,7 +5,7 @@
 // engine/b3-deck.js; its look is b3-deck.css, scoped to #battle.v3; the words it adds are data/b3-ux-words.js.
 // A granted free Skill (Grace's Colossal Diamond-Gold Dumpling; the rules keep it in F.grant): when the move that granted it has played, the
 // deck opens for the family member who got it, holding only the Skills they may take, each marked FREE, with no way out, as before.
-// Difficulties with `recommend` (Rose Mode): one move glows (b3Recommend) and the highlight starts on it.
+// Difficulties with `recommend` (Rose Mode): one move glows (b3Recommend); a turn still opens with nothing highlighted (deckfit2).
 
 // ---------- Start and end ----------
 // cfg: party (ids), level or levels, formation (a B3_FORMATIONS id) or foes, bg (a backdrop key), seed, lab (true in the
@@ -16,6 +16,10 @@
 // Story fights add onTurn(unit) (a tip when a family member's turn opens) and beforeEnd(result, go) (called on CONTINUE after a win; the
 // story shows its victory card and calls go() to close the fight).
 function b3Start(cfg) {
+  // deckfit2 (Tom 12-01): a story fight or a Battle Lab fight opens with the battle transition from the screen the player was on, a 2 second pause on the field, then the
+  // turn bar, the cards and the list come in. Test fights (auto) and the Battle Guide's preview fights open as before.
+  const intro=!cfg.auto&&!!(cfg.lab||cfg.story);
+  if(intro) b3EnterFx(!cfg.lab);   // before the battle screen shows, so the picture is of the screen the player came from
   B3.cfg=cfg; B3.skipNow=false; B3.recC=null; B3.pvC=null; B3.awarded=false; B3.leaving=false; B3.won=''; B3.result=null; B3.actor=null; B3.ui='busy'; B3.sel=0; B3.view=null; B3.log=[]; B3.turnOf=null;
   B3.deck=[]; B3.aimK=null; B3.look=null; B3.lookNo=''; B3.sheet=null; B3.note=''; B3.say=''; B3.last={}; B3.pvNow=null;
   const mods=Object.assign({foeHp:b7FoeHp(),taken:b7Taken(),foeSpeed:typeof b7FoeSpeed==='function'?b7FoeSpeed():1},cfg.mods||{});
@@ -33,18 +37,46 @@ function b3Start(cfg) {
   clearBattleQueue(); clearInput();
   Object.assign(battle,{active:true,v2:false,v3:true,state:'busy',time:0,enemy:null,monster:null});
   B3.active=true;
-  b3ShowUI(true); b3Render();
+  b3ShowUI(true); const app=$('b3-app'); if(app) { app.classList.remove('intro-in'); app.classList.toggle('intro',intro); } b3Render();
   b3Sfx('intro');
   const fs=B3.F.foes,same=fs.every(f=>f.id===fs[0].id);
   b3Say(fs.length===1?fs[0].name+' shows up!':same?['','','Two','Three','Four','Five'][fs.length]+' '+fs[0].D.name+'s show up!':'Monsters show up!');
   // Enemy and battle sheets load on demand (engine/painted.js). Hold the opening on the backdrop until this fight's sheets are in, 5 seconds at most.
   B3.artWait=false;
   if(typeof paintedFightReady==='function') { paintedTick(); B3.artWait=!paintedFightReady(); }
-  const t0=performance.now(),go=()=>{ if(!B3.active) return; if(B3.artWait&&!paintedFightReady()&&performance.now()-t0<5000) { b3After(.1,go); return; } B3.artWait=false; b3After(1.1,b3Flow); };
+  const t0=performance.now(),go=()=>{ if(!B3.active) return; if(B3.artWait&&!paintedFightReady()&&performance.now()-t0<5000) { b3After(.1,go); return; } B3.artWait=false;
+    if(intro) b3After((B3_ENTER.fx+B3_ENTER.hold)*b7Speed(),()=>{ b3IntroIn(); b3Flow(); }); else b3After(1.1,b3Flow); };
   go();
 }
+// ---------- The way into a fight (deckfit2) ----------
+// Tom (12-01 16:52): "when a battle begins we need a transition similar to final fantasy pixel remaster that takes the user from the overworld or whatever screen they are
+// coming from into the battle. when the battle begins, before the turn order starts and before the action menu is displayed, there should be a 2 second pause followed by a
+// quick sleek animation of the action menu coming into display. this should apply to battles in game as well as the battle lab".
+// fx: how long the transition covers the screen (seconds; its look is #bt-enter in b3-book.css); hold: the pause on the field after it, before the turn bar and list come in.
+const B3_ENTER={fx:.85,hold:2};
+// The transition: a picture of the screen the player was on (the map, for a story fight) flashes twice, then spins into a blur while it zooms and whites out, and the
+// battle shows through as it fades. A Battle Lab fight starts from the dark, since its list is a page, not the game's picture.
+function b3EnterFx(fromMap) {
+  const st=$('stage')||document.body; let o=$('bt-enter');
+  if(!o) { o=document.createElement('div'); o.id='bt-enter'; o.setAttribute('aria-hidden','true'); o.innerHTML='<canvas></canvas><i></i>'; st.appendChild(o); }
+  const cv=o.querySelector('canvas'),W=Math.max(1,st.offsetWidth||innerWidth),H=Math.max(1,st.offsetHeight||innerHeight); cv.width=W; cv.height=H;
+  const c=cv.getContext('2d'); c.fillStyle='#0b0d16'; c.fillRect(0,0,W,H);
+  const w=$('world'),B=$('battle');
+  if(fromMap&&w&&w.width&&w.offsetWidth&&(!B||B.hidden)) { try {
+    if(document.documentElement.classList.contains('rotated')) c.drawImage(w,0,0,W,H);
+    else { const s=st.getBoundingClientRect(),r=w.getBoundingClientRect(); c.drawImage(w,r.left-s.left,r.top-s.top,r.width,r.height); }
+  } catch(e) {} }
+  o.classList.remove('go'); o.hidden=false; void o.offsetWidth; o.classList.add('go');
+  clearTimeout(o._t); o._t=setTimeout(()=>{ o.hidden=true; o.classList.remove('go'); },B3_ENTER.fx*1000+80);
+}
+// After the pause: the turn bar, the tools, the party cards and the Combo bar slide in, and the list's first showing slides in with them (b3RenderList reads B3.enterList).
+function b3IntroIn() {
+  const app=$('b3-app'); if(!app||!app.classList.contains('intro')) return;
+  app.classList.remove('intro'); app.classList.add('intro-in'); B3.enterList=true;
+  setTimeout(()=>{ app.classList.remove('intro-in'); },700);
+}
 function b3ShowUI(on) {
-  const B=$('battle');
+  const B=$('battle'); if(!on) { const app=$('b3-app'); if(app) app.classList.remove('intro','intro-in'); B3.enterList=false; }
   B.classList.toggle('v3',on); B.classList.remove('v2');   // v3 marks Battle 3's own screen (b3-deck.css); battle 2 keeps v2
   $('b3-bar').hidden=!on;
   if(on) B.hidden=false;
@@ -145,8 +177,9 @@ function b3Finish() {
 
 // ---------- The deck opens: the player picks (engine/b3-deck.js) ----------
 function b3OpenDeck() {
-  b3FxClear(); coClear(); B3.ui='deck'; battle.state='command'; B3.deck=b3DeckBuild(); B3.sel=b3DeckStart(); B3.look=null; B3.lookNo=''; B3.sheet=null; B3.note='';
-  b3AimDefault(B3.deck[B3.sel]);
+  // deckfit2 (Tom 12-01): "by default when its a characters turn, no ability should be selected. all abilities should be in the unselected state."
+  b3FxClear(); coClear(); B3.ui='deck'; battle.state='command'; B3.deck=b3DeckBuild(); B3.sel=-1; B3.look=null; B3.lookNo=''; B3.sheet=null; B3.note='';
+  b3AimDefault(null);
   if(b3Granted()===B3.actor&&B3.F.grant.by) { const t=bxW(B3_FORECAST.freeFrom,{who:b3Name(B3.F.grant.by)}); B3.note=t; const el=$('b3-msg'); if(el) el.textContent=t; }   // a free Skill says whose it is
   b3Render();
 }
@@ -221,14 +254,13 @@ function b3DoSkip() {
   b3Play(c.beats,()=>{ if(B3.active) b3Finish(); });
 }
 
-// ---------- Exit (Battle Lab), Win now, speed and Details, at the right end of the turn bar (words in index.html match B3_FORECAST) ----------
+// ---------- Exit (Battle Lab), Win now and speed, at the right end of the turn bar (words in index.html match B3_FORECAST) ----------
 function b3SyncTools() {
   const T=$('b3-tools'); if(!T) return;
   T.hidden=!B3.active; if(!B3.active) return;
   $('b3-exit').hidden=!(B3.cfg&&B3.cfg.lab);
   $('b3-skip').hidden=!(B7.skipBtn&&B3.cfg&&!B3.cfg.lab);   // WIN NOW: real fights only
   const s=$('b3-speed'); s.querySelector('b').textContent=B7.speed+'x'; s.classList.toggle('on',B7.speed===2);
-  const d=$('b3-sw'); if(d) { const on=b3Details(); d.classList.toggle('on',on); d.setAttribute('aria-pressed',on); d.setAttribute('aria-checked',on); }
 }
 function b3Speed() { b7ToggleSpeed(); b3SyncTools(); b3Say('Battle speed '+B7.speed+'x.'); }
 function b3Exit() { if(!B3.active) return; b3Sfx('select'); b3End('run'); }

@@ -62,7 +62,7 @@ function b3sBegin(npc,opts,plan) {
   B3S.fight={npc,plan,ids:fighters.map(p=>p.id).concat(reserve.map(p=>p.id))}; B3S.card=null; B3S.levelled={};
   b3Start({party:fighters.map(p=>p.id),reserve:reserve.length?reserve.map(p=>p.id):undefined,levels,hpShare,loadouts,gear,formation:plan.formation,foes:plan.foes,setup:setup&&Object.keys(setup).length?setup:undefined,bg:typeof battleBgKey==='function'?battleBgKey():'pond',
     ruckus:B3S.ruckus,onRuckus:v=>{ B3S.ruckus=Math.max(0,Math.min(100,Math.round(v||0))); },
-    award:b3sAward,beforeEnd:b3sShowCard,onTurn:b3sTip,onEnd:b3sEnd});
+    award:b3sAward,beforeEnd:b3sShowCard,onTurn:b3sTip,onEnd:b3sEnd,story:true});
 }
 
 // ---------- Tips ----------

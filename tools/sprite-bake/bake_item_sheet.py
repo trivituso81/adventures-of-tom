@@ -11,7 +11,9 @@ Writes art/items/<id>.webp (trimmed to the drawn pixels, at most MAXSIDE on the 
 (engine/party-banner.js) reads: an item whose id is not in the list keeps its emoji.
 How a cell is cut: every drawn blob is merged with close neighbours (so a pair of shoes or a cookie with a crumb stays one object), the blob is given to the cell its centre
 is in, and a cell's picture is all the blobs of that cell. A cell with nothing in it stops the bake and names the item, so a sheet that missed is never half installed.
-`--check` also writes a contact sheet of the sheet's pictures over a grey ground to tools/shots/items-<sheet>.png."""
+`--check` also writes a contact sheet of the sheet's pictures over a grey ground to tools/shots/items-<sheet>.png.
+`--set=vibe` (deckfit2, the Vibe icons of tools/art-library/vibeart-prompts.js): the same cut, from tools/sprite-bake/src/vibes/, into art/ui/vibes/<vibe id>.webp (at most 128 px),
+listed in data/vibe-art.js (VIBE_ART, VIBE_ART_V), which the battle list's Vibe crests read (engine/b3-book.js blVibeArt)."""
 import os, re, sys
 import numpy as np
 from PIL import Image, ImageDraw
@@ -55,6 +57,14 @@ def clean(im):
     bgl = np.unique(lab[~vis]); bgl = bgl[bgl > 0]
     a[cand & np.isin(lab, bgl), 3] = 0
     return a
+
+SETS = {'item': (SRC, OUT, LIST, 'ITEM_ART', 'itemart1', 256),
+        'vibe': (os.path.join(HERE, 'src', 'vibes'), os.path.join(ROOT, 'art', 'ui', 'vibes'), os.path.join(ROOT, 'data', 'vibe-art.js'), 'VIBE_ART', 'vibeart1', 128)}
+
+def use_set(name):
+    global SRC, OUT, LIST, VAR, VER0, MAXSIDE
+    SRC, OUT, LIST, VAR, VER0, MAXSIDE = SETS[name]
+VAR, VER0 = 'ITEM_ART', 'itemart1'
 
 def cut(sheet, ids, check=False, grid=4):
     ROWS = COLS = grid
@@ -103,7 +113,7 @@ def cut(sheet, ids, check=False, grid=4):
         framed = Image.new('RGBA', (out.width + 8, out.height + 8), (0, 0, 0, 0)); framed.paste(out, (4, 4))
         framed.save(os.path.join(OUT, item + '.webp'), 'WEBP', quality=92, method=6)
         made.append((item, framed))
-        print(f'bake_item_sheet: {item}: {framed.width}x{framed.height} -> art/items/{item}.webp')
+        print(f'bake_item_sheet: {item}: {framed.width}x{framed.height} -> {os.path.relpath(os.path.join(OUT, item + ".webp"), ROOT)}')
     sync_list()
     if check:
         tile = 150; cols = 4; rows = (len(made) + cols - 1) // cols
@@ -117,16 +127,18 @@ def cut(sheet, ids, check=False, grid=4):
     return [m[0] for m in made]
 
 def sync_list():
-    """data/item-art.js lists every item that has a picture in art/items/. The version constant is moved by bump_tags.py, never here."""
-    ids = sorted(f[:-5] for f in os.listdir(OUT) if f.endswith('.webp'))
+    """data/item-art.js (data/vibe-art.js with --set=vibe) lists every picture in the set's folder. The version constant is moved by bump_tags.py, never here."""
+    ids = sorted(f[:-5] for f in os.listdir(OUT) if f.endswith('.webp')) if os.path.isdir(OUT) else []
     old = open(LIST, encoding='utf-8').read() if os.path.exists(LIST) else ''
-    m = re.search(r"const ITEM_ART_V='([^']*)'", old)
-    ver = m.group(1) if m else 'itemart1'
-    head = old.split('const ITEM_ART_V')[0] if m else "'use strict';\n"
-    open(LIST, 'w', encoding='utf-8').write(head + f"const ITEM_ART_V='{ver}';\n// Items that have a baked picture (bake_item_sheet.py rewrites this line; never edit by hand). The game asks for no other file.\nconst ITEM_ART={ids!r};\n")
+    m = re.search(r"const " + VAR + r"_V='([^']*)'", old)
+    ver = m.group(1) if m else VER0
+    head = old.split('const ' + VAR + '_V')[0] if m else "'use strict';\n"
+    what = 'Items' if VAR == 'ITEM_ART' else 'Vibes'
+    open(LIST, 'w', encoding='utf-8').write(head + f"const {VAR}_V='{ver}';\n// {what} that have a baked picture (bake_item_sheet.py rewrites this line; never edit by hand). The game asks for no other file.\nconst {VAR}={ids!r};\n")
 
 if __name__ == '__main__':
     args = [x for x in sys.argv[1:] if not x.startswith('--')]
     if len(args) < 2: print(__doc__); raise SystemExit(2)
     grid = next((int(x.split('=', 1)[1]) for x in sys.argv[1:] if x.startswith('--grid=')), 4)
+    use_set(next((x.split('=', 1)[1] for x in sys.argv[1:] if x.startswith('--set=')), 'item'))
     cut(args[0], args[1:], '--check' in sys.argv, grid)

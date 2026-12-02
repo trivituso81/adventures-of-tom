@@ -191,8 +191,8 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .sec.sv{min-height:118px;justify-content:flex-start}
 .rl{position:relative;display:block;height:10px;margin:0 -20px 0 -56px}
 .rl .fr{inset:-3px 0}
-.bdg{position:absolute;left:-53px;top:50%;width:54px;height:40px;margin-top:-20px;display:flex;align-items:center;justify-content:center;background:url(battle-story/ui/badge.webp) center/100% 100% no-repeat;z-index:3;pointer-events:none}
-.bdg b{margin-top:-3px;font:800 12.5px/1 var(--text);letter-spacing:.2px;text-transform:uppercase;color:#f3f7ea;text-shadow:0 1px 1px #0d3a22}
+.bdg{position:absolute;left:-55px;top:50%;width:56px;height:24px;margin-top:-12px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1.5px solid #0d3a22;background:linear-gradient(#3f9a5c,#226b3b);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(20,10,5,.45);z-index:3;pointer-events:none}   /* deckfit2: the game's drawn tag */
+.bdg b{font:800 12.5px/1 var(--text);letter-spacing:.3px;text-transform:uppercase;color:#f3f7ea;text-shadow:0 1px 1px #0d3a22;white-space:nowrap}
 .vb{position:absolute;left:-59px;top:0;bottom:0;width:59px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:32px;z-index:3;pointer-events:none}
 .vb.v2{padding-top:26px}
 .vb .fr{inset:0}
@@ -534,8 +534,6 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 
 /* ---------- b3storyv (Tom 12-01, comp-1201-select): "<Name>'s turn!", the gold highlighted row, the detail scroll with Use ---------- */
 #app.wide .ttl{font-size:28px;margin-bottom:0;-webkit-text-stroke-width:4px}
-.tdo{position:relative;align-self:flex-start;margin:0 0 4px 9px;font:900 14px/1.1 var(--disp);letter-spacing:.3px;color:#6b4018;-webkit-text-stroke:3px #6b4018;paint-order:stroke fill;text-shadow:0 2px 2px rgba(40,20,5,.5);white-space:nowrap}
-.tdo:after{content:attr(data-t);position:absolute;left:0;top:0;-webkit-text-stroke:0;text-shadow:none;color:#fff3cf}
 #app.wide .tsub{margin-top:-2px}
 #bar.rib .row.hi .nm{font-weight:800;color:#5a3608}
 #bar.rib .row.hi:after{content:"";position:absolute;inset:0;pointer-events:none;background:
@@ -974,8 +972,8 @@ function renderTools(g){
   const el=$('tools');el.style.right=(g.W-g.tools.r)+'px';el.style.top=g.tools.y+'px';
   const tb=(attr,inner,href)=>href?`<a class="tb" href="${href}"><i class="str"></i><span class="tgf">${FR('f-tag')}<b>${inner}</b></span></a>`:`<button class="tb" type="button" ${attr}><i class="str"></i><span class="tgf">${FR('f-tag')}<b>${inner}</b></span></button>`;
   const mock=Q.has('bare')?'':`<button class="tb mock" type="button" data-mock="1"><span class="tgf">${FR('f-tag')}<b>Mock states</b></span></button>`;
-  const det=tb('data-det="1"',`${W.details}<span class="tg${S.det?' on':''}"></span>`);
-  el.innerHTML=mock+(g.up?det:tb('data-speed="1"',S.speed+'x')+det+tb('',W.exit,'admin.html'));
+  // deckfit2 (Tom 12-01): the game has no Details switch on the battle screen any more; the mock's Details stays in its Mock states panel only
+  el.innerHTML=mock+(g.up?'':tb('data-speed="1"',S.speed+'x')+tb('',W.exit,'admin.html'));
 }
 function renderStrips(g){
   const box=$('strips');let h='';const op=foePos(g),s=S.hi&&S.phase==='turn'?sk(S.hi):null,pf=plateFoe(),af=aimedFoes();
@@ -1167,7 +1165,7 @@ function secHtml(x){const spine=x.vibe?`<span class="vb v${x.vibe}">${FR('f-cres
 function barHtml(){const k=ak();
   const sub=k.casual?'Casual Mode':S.rank?'Rank '+S.rank+(S.rank>=B3_RULES.rankUnlock.quirkA?': '+k.pri.subtitles[1]:': '+k.pri.subtitles[0]):'';
   const ttl=S.g&&S.g.mode==='wide'?k.name+'’s turn!':k.name;
-  return `<div class="ttl" data-t="${esc(ttl)}">${esc(ttl)}</div>${S.g&&S.g.mode==='wide'?`<div class="tdo" data-t="Choose an ability">Choose an ability</div>`:''}${sub?`<div class="tsub">${esc(sub)}</div>`:''}<div class="pnl">${FR('f-wood')}<div class="scr">${sections().map(secHtml).join(`<i class="rl">${FR('f-rail')}</i>`)}</div></div>`
+  return `<div class="ttl" data-t="${esc(ttl)}">${esc(ttl)}</div>${sub?`<div class="tsub">${esc(sub)}</div>`:''}<div class="pnl">${FR('f-wood')}<div class="scr">${sections().map(secHtml).join(`<i class="rl">${FR('f-rail')}</i>`)}</div></div>`
     +(S.keys&&!S.g.up?'<div class="keys">Up and down: move. Left and right: aim. Enter: use.</div>':'');}
 // The detail scroll of the highlighted move (wide screens; Tom 12-01, comp-1201-select). The highlighted row is gold; a parchment scroll hangs
 // from its right end, inside the frame's right edge: the price and Weak! line, the flavor pill, the move's line (the full rules with Details on)

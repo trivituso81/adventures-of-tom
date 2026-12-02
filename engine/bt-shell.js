@@ -13,7 +13,7 @@ const BT={result:null,oldFight:null};
 // goes to the old path.
 function startBattle(npc,opts={}) {
   if(typeof b3sStart==='function'&&b3sStart(npc,opts)) return;
-  if(BT.oldFight) BT.oldFight(npc,opts);
+  if(BT.oldFight) { if(typeof b3EnterFx==='function') b3EnterFx(true); BT.oldFight(npc,opts); }   // deckfit2: the old battle (chapters not yet moved to Battle 3) opens with the same transition
 }
 
 // ---------- Painted meters (Tom, 2026-11-05) ----------

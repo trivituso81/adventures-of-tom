@@ -347,8 +347,8 @@ function renderTools(g){
   const el=$('tools');el.style.right=(g.W-g.tools.r)+'px';el.style.top=g.tools.y+'px';
   const tb=(attr,inner,href)=>href?`<a class="tb" href="${href}"><i class="str"></i><span class="tgf">${FR('f-tag')}<b>${inner}</b></span></a>`:`<button class="tb" type="button" ${attr}><i class="str"></i><span class="tgf">${FR('f-tag')}<b>${inner}</b></span></button>`;
   const mock=Q.has('bare')?'':`<button class="tb mock" type="button" data-mock="1"><span class="tgf">${FR('f-tag')}<b>Mock states</b></span></button>`;
-  const det=tb('data-det="1"',`${W.details}<span class="tg${S.det?' on':''}"></span>`);
-  el.innerHTML=mock+(g.up?det:tb('data-speed="1"',S.speed+'x')+det+tb('',W.exit,'admin.html'));
+  // deckfit2 (Tom 12-01): the game has no Details switch on the battle screen any more; the mock's Details stays in its Mock states panel only
+  el.innerHTML=mock+(g.up?'':tb('data-speed="1"',S.speed+'x')+tb('',W.exit,'admin.html'));
 }
 function renderStrips(g){
   const box=$('strips');let h='';const op=foePos(g),s=S.hi&&S.phase==='turn'?sk(S.hi):null,pf=plateFoe(),af=aimedFoes();
@@ -540,7 +540,7 @@ function secHtml(x){const spine=x.vibe?`<span class="vb v${x.vibe}">${FR('f-cres
 function barHtml(){const k=ak();
   const sub=k.casual?'Casual Mode':S.rank?'Rank '+S.rank+(S.rank>=B3_RULES.rankUnlock.quirkA?': '+k.pri.subtitles[1]:': '+k.pri.subtitles[0]):'';
   const ttl=S.g&&S.g.mode==='wide'?k.name+'’s turn!':k.name;
-  return `<div class="ttl" data-t="${esc(ttl)}">${esc(ttl)}</div>${S.g&&S.g.mode==='wide'?`<div class="tdo" data-t="Choose an ability">Choose an ability</div>`:''}${sub?`<div class="tsub">${esc(sub)}</div>`:''}<div class="pnl">${FR('f-wood')}<div class="scr">${sections().map(secHtml).join(`<i class="rl">${FR('f-rail')}</i>`)}</div></div>`
+  return `<div class="ttl" data-t="${esc(ttl)}">${esc(ttl)}</div>${sub?`<div class="tsub">${esc(sub)}</div>`:''}<div class="pnl">${FR('f-wood')}<div class="scr">${sections().map(secHtml).join(`<i class="rl">${FR('f-rail')}</i>`)}</div></div>`
     +(S.keys&&!S.g.up?'<div class="keys">Up and down: move. Left and right: aim. Enter: use.</div>':'');}
 // The detail scroll of the highlighted move (wide screens; Tom 12-01, comp-1201-select). The highlighted row is gold; a parchment scroll hangs
 // from its right end, inside the frame's right edge: the price and Weak! line, the flavor pill, the move's line (the full rules with Details on)

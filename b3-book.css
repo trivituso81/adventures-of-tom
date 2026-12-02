@@ -39,7 +39,7 @@
 .sb-short #b3-turns,.sb-up #b3-turns{gap:5px;padding:0 24px 0 18px}
 .sb-short #b3-turns .tf,.sb-up #b3-turns .tf{width:28px;height:28px;border-width:2px}
 .sb-short #b3-turns .tf.now,.sb-short #b3-turns .tf.ghost,.sb-up #b3-turns .tf.now,.sb-up #b3-turns .tf.ghost{width:38px;height:38px}
-/* tools: hanging tags (Speed, Details, Exit, Win now) */
+/* tools: hanging tags (Speed, Exit, Win now) */
 #b3-tools{position:absolute;display:flex;gap:10px;align-items:flex-start;z-index:24}
 #b3-tools[hidden]{display:none}
 #b3-tools [hidden]{display:none}
@@ -49,10 +49,6 @@
 #b3-tools .tgf .fr{inset:-2px}
 #b3-tools .tgf b{display:flex;align-items:center;gap:7px;font:700 13.5px/1 var(--s-text);white-space:nowrap}
 #b3-tools .tb.on .tgf b{color:#7a4a00}
-#b3-tools .tg{width:34px;height:17px;border-radius:9px;background:#5a4030;position:relative;border:1.5px solid #3a2414;flex:none}
-#b3-tools .tg:after{content:"";position:absolute;left:0;top:-1px;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1b8,#c99a3c);border:1px solid #3a2414;transition:left .15s}
-#b3-tools .tb.on .tg{background:var(--s-green)}
-#b3-tools .tb.on .tg:after{left:16px}
 #battle.v3 #b3-app #b3-tools:focus-within{outline:none}
 #b3-tools .tb:focus-visible{outline:3px solid #fff0bf;outline-offset:1px}
 /* the canvas fills the battle screen on a wide screen; the list and the cards are laid over it (their own look, until the next cards).
@@ -66,6 +62,8 @@
 #b3-list{position:absolute}
 #b3-list{display:none;flex-direction:column;z-index:30}
 #b3-list.show{display:flex;animation:b3l-barin .24s ease-out}
+#b3-list.show.enter{animation:b3l-enter .42s cubic-bezier(.22,1,.36,1)}   /* deckfit2: the first list of a fight */
+@keyframes b3l-enter{from{opacity:0;transform:translateX(34px) scale(.94)}60%{opacity:1}to{opacity:1;transform:none}}
 #b3-list.fold{display:flex;animation:b3l-barout .15s ease-in forwards}
 @keyframes b3l-barin{from{opacity:0;transform:translateX(26px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes b3l-barout{to{opacity:0;transform:scale(.95) translateX(10px)}}
@@ -81,8 +79,9 @@
 #b3-list .sec.sv{min-height:118px;justify-content:flex-start}
 #b3-list .rl{position:relative;display:block;height:10px;margin:0 -20px 0 -56px}
 #b3-list .rl .fr{inset:-3px 0}
-#b3-list .bdg{position:absolute;left:-53px;top:50%;width:54px;height:40px;margin-top:-20px;display:flex;align-items:center;justify-content:center;background:url(art/ui/battle/badge.webp) center/100% 100% no-repeat;z-index:3;pointer-events:none}
-#b3-list .bdg b{margin-top:-3px;font:800 12.5px/1 var(--s-text);letter-spacing:.2px;text-transform:uppercase;color:#f3f7ea;text-shadow:0 1px 1px #0d3a22}
+/* deckfit2 (Tom 12-01: "the BASIC graphic looks weird - we can simplify it so the BASIC fits nicely within it without overlapping"): a plain drawn tag sized to its word, in place of the cut badge picture */
+#b3-list .bdg{position:absolute;left:-55px;top:50%;width:56px;height:24px;margin-top:-12px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1.5px solid #0d3a22;background:linear-gradient(#3f9a5c,#226b3b);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(20,10,5,.45);z-index:3;pointer-events:none}
+#b3-list .bdg b{font:800 12.5px/1 var(--s-text);letter-spacing:.3px;text-transform:uppercase;color:#f3f7ea;text-shadow:0 1px 1px #0d3a22;white-space:nowrap}
 #b3-list .vb{position:absolute;left:-59px;top:0;bottom:0;width:59px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:32px;z-index:3;pointer-events:none}
 #b3-list .vb.v2{padding-top:26px}
 #b3-list .vb .fr{inset:0}
@@ -106,6 +105,8 @@
 #b3-list .pc2.no .cns i:not(.on){border-color:var(--s-coral)}
 #b3-list .pc2.up{color:var(--s-green);font-weight:700}
 #b3-list .pc2.up b{font:900 15px/1 var(--s-text)}
+#b3-list .pc2.up .cns i.on{box-shadow:0 0 3px 1.5px rgba(74,190,96,.55)}   /* deckfit2 (Tom 12-01): "for Basic attacks, the 2 pep circles should have a faint green glow around them" */
+#b3-list .row.hi .pc2.up .cns i.on{box-shadow:0 0 0 1.5px #fffbe6,0 0 0 2.3px rgba(90,58,18,.75),0 0 5px 2px rgba(74,190,96,.55)}
 #b3-list .pc2.free{color:var(--s-green);font-weight:800}
 #b3-list .pc2.cmb{color:#8a5a06;font-weight:800}
 #b3-list .row .wk{float:right;clear:right;height:16px;margin-left:12px;letter-spacing:-.3px;display:inline-flex;align-items:center;gap:2px;font:600 12.5px/16px var(--s-text);color:#a8322a;white-space:nowrap}
@@ -123,7 +124,10 @@
 #b3-list .row.poor .pc2 .cns i.on{background:radial-gradient(circle at 38% 32%,#f1dfa6,#cfa448 60%,#a8842e);border-color:rgba(138,106,42,.58)}
 #b3-list .row.poor .pc2 .cns i:not(.on){border:2.3px solid #cf2a2a;background:#fff6ee}
 #b3-list .why{font:600 12.5px/1.2 var(--s-text);color:#8e2a17}
+/* deckfit2 (Tom 12-01: "when an ability is not yet unlocked, the space where the ability goes should have a dotted line with Unlocked at Level X") */
+#b3-list .lock{position:relative;min-height:44px;margin:3px 0;box-sizing:border-box;border:2px dotted #a9834a;border-radius:6px;display:flex;align-items:center;justify-content:center;font:700 12.5px/1.2 var(--s-text);color:#8a6a44;text-align:center;padding:0 6px}
 #b3-list .row.hi>.fr{inset:0 -12px 0 -4px}
+#b3-list .row.hi{min-height:58px}   /* deckfit2 (Tom 12-01): "the selected state should be taller and the ability name should sit vertically centered within it" */
 #b3-list .row.hi.poor .ic{opacity:.85}
 #b3-list .row.hi.poor .nm{color:rgba(43,26,16,.85)}
 #b3-list .dsc{position:relative;margin:-2px 2px 3px;padding:6px 11px 7px;background:linear-gradient(#fdf6e2,#f8edd0);box-shadow:0 2px 3px rgba(90,60,20,.3);border-radius:0 0 4px 3px;font:500 13px/1.3 var(--s-text);color:var(--s-ink)}
@@ -143,37 +147,39 @@
 #b3-list:not(.rib) .row.hi{padding-right:17px}
 #b3-app.sb-wide #b3-list .rnd{background:linear-gradient(#f8efd6,#e4d2a4);border:1.5px solid #b98a2e;border-top-width:3px;border-radius:2px;color:#4a2d14;height:50px;padding-top:6px;box-sizing:border-box;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
 #b3-list.rib .row.hi>.fr{inset:0 -4px 0 -4px}
-#b3-list .vb .rk{display:flex;gap:2px;margin-top:3px}
+#b3-list .vb .rk{display:flex;gap:0;margin-top:3px}
+#b3-list .vb .rk svg{width:10px;height:10px;display:block;filter:drop-shadow(0 0 2px rgba(255,224,138,.7))}   /* deckfit2: one star per Rank, no dots */
 #b3-list .sec.sv.rkd{min-height:124px}
 #b3-list .sec.sv.rkd .vb{padding-top:27px}
 #b3-list .sec.sv.rkd .vb .art{height:27px;margin-bottom:0}
 #b3-list .sec.sv.rkd .vb .rk{margin-top:2px}
-#b3-list .vb .rk u{width:6px;height:6px;border-radius:50%;background:rgba(40,15,0,.45);box-shadow:inset 0 0 0 1px rgba(255,241,194,.75);text-decoration:none}
-#b3-list .vb .rk u.on{background:#ffe08a;box-shadow:inset 0 0 0 1px #6b4518,0 0 3px rgba(255,224,138,.8)}
 #b3-list.rib .pnl .more{z-index:7}
 #b3-list .scr{margin-left:-12px;padding-left:65px}
 #b3-list .vb .fr{inset:0;background:center/100% 100% no-repeat}
 #b3-list .vb.v1 .fr{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 59 132' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f3cd62'/%3E%3Cstop offset='.5' stop-color='%23dba42e'/%3E%3Cstop offset='1' stop-color='%23b97c17'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M3 11H56V114L29.5 130L3 114Z' fill='url(%23g)' stroke='%236b4518' stroke-width='2' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M7.5 15H51.5V111.5L29.5 124.5L7.5 111.5Z' fill='none' stroke='%23ffeaa6' stroke-width='1.3' stroke-linejoin='round' vector-effect='non-scaling-stroke' opacity='.9'/%3E%3C/svg%3E")}
 #b3-list .vb.v2 .fr{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 59 132' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23df86a6'/%3E%3Cstop offset='.5' stop-color='%23bd5a84'/%3E%3Cstop offset='1' stop-color='%238b3562'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M3 11H56V114L29.5 130L3 114Z' fill='url(%23g)' stroke='%2354193a' stroke-width='2' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M7.5 15H51.5V111.5L29.5 124.5L7.5 111.5Z' fill='none' stroke='%23ffd3e2' stroke-width='1.3' stroke-linejoin='round' vector-effect='non-scaling-stroke' opacity='.9'/%3E%3C/svg%3E")}
-#b3-list .vb .fr:after{position:absolute;left:50%;top:-5px;width:34px;height:34px;margin-left:-17px;display:flex;align-items:center;justify-content:center;font:900 17px/1 var(--s-disp);color:#4a2c0c;
-  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M17 1l3 4 4.6-1.6.6 4.9 4.9.6L28.5 13.5 33 17l-4.5 3.5 1.6 4.6-4.9.6-.6 4.9L20 29l-3 4-3-4-4.6 1.6-.6-4.9-4.9-.6L5.500 20.500 1 17l4.500-3.500L3.900 8.900l4.900-.6.6-4.900L14 5z' fill='%23c8a873' stroke='%236b4518' stroke-width='1.3' stroke-linejoin='round'/%3E%3Ccircle cx='17' cy='17' r='10.500' fill='%23f7edd2' stroke='%238d6a22' stroke-width='1.200'/%3E%3C/svg%3E")}
-#b3-list .vb.v1 .fr:after{content:"1"}
-#b3-list .vb.v2 .fr:after{content:"2"}
+#b3-list .vb .fr:after{content:attr(data-m);position:absolute;left:50%;top:3px;height:16px;padding:0 6px;transform:translateX(-50%);box-sizing:border-box;display:flex;align-items:center;justify-content:center;white-space:nowrap;font:900 9.5px/1 var(--s-text);letter-spacing:.4px;text-transform:uppercase;color:#4a2c0c;
+  border:1.5px solid #6b4518;border-radius:8px;background:linear-gradient(#fffaea,#ecd8a8);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(40,20,5,.45)}   /* deckfit2: a small plaque that fits MAIN or MINOR, in place of the numbered medallion */
 
 /* ---------- b3port2b (Tom 12-01, comp-1201-select; the mock's block b3storyv): "<Name>'s turn!", the gold row, the detail scroll with Use ---------- */
 #b3-app.sb-wide #b3-list .ttl{font-size:28px;margin-bottom:0;-webkit-text-stroke-width:4px}
-#b3-list .tdo{position:relative;align-self:flex-start;margin:0 0 4px 9px;font:900 14px/1.1 var(--s-disp);letter-spacing:.3px;color:#6b4018;-webkit-text-stroke:3px #6b4018;paint-order:stroke fill;text-shadow:0 2px 2px rgba(40,20,5,.5);white-space:nowrap}
-#b3-list .tdo:after{content:attr(data-t);position:absolute;left:0;top:0;-webkit-text-stroke:0;text-shadow:none;color:#fff3cf}
 #b3-app.sb-wide #b3-list.rib .row.hi .nm{font-weight:800;color:#5a3608}
 #b3-list.rib .row.hi:after{content:"";position:absolute;inset:0;pointer-events:none;background:
   radial-gradient(circle,#fff 0 1.2px,transparent 1.8px) 62% 30%/40px 40px no-repeat,radial-gradient(circle,#fff 0 1px,transparent 1.6px) 74% 68%/40px 40px no-repeat,
   radial-gradient(circle,#fff 0 1.4px,transparent 2px) 86% 40%/40px 40px no-repeat,radial-gradient(circle,#fffbe0 0 1px,transparent 1.6px) 48% 72%/40px 40px no-repeat;opacity:.9}
-#b3-list .dscroll{position:absolute;z-index:6;box-sizing:border-box;padding:7px 9px 15px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;filter:drop-shadow(0 3px 4px rgba(30,15,5,.45));transform-origin:50% 0;animation:b3l-dsdrop .2s cubic-bezier(.22,1,.36,1)}
+#b3-list .dscroll{position:absolute;z-index:6;box-sizing:border-box;padding:16px 9px 17px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;filter:drop-shadow(0 3px 4px rgba(30,15,5,.45));transform-origin:50% 0;animation:b3l-dsdrop .2s cubic-bezier(.22,1,.36,1)}
 #b3-list .dscroll.still{animation:none}
 @keyframes b3l-dsdrop{from{transform:scaleY(.15);opacity:.4}to{transform:none;opacity:1}}
-#b3-list .dscroll .dbg{position:absolute;inset:0 0 7px 0;z-index:-1;border:1.5px solid #9a6a22;border-radius:5px 5px 2px 2px;background:linear-gradient(#fbf1d6,#f3e3b8 70%,#ead4a0)}
-#b3-list .dscroll .curl{position:absolute;left:-5px;right:-5px;bottom:0;height:13px;z-index:-1;border:1.5px solid #9a6a22;border-radius:7px;background:linear-gradient(#fff6dc,#e8cf96 55%,#c9a560)}
-#b3-list .dscroll .curl:before{content:"";position:absolute;left:3px;top:2.5px;width:5px;height:5px;border-radius:50%;border:1.5px solid #9a6a22;background:#f3e3b8}
+/* deckfit2 (Tom 12-01: "the description in the selected state frame needs to look more like a scroll"): the sheet hangs between two rolled ends with wooden knobs, its paper
+   shaded darker toward the rolls and the edges */
+#b3-list .dscroll .dbg{position:absolute;left:2px;right:2px;top:6px;bottom:6px;z-index:-1;border-left:1.5px solid #b08a4a;border-right:1.5px solid #b08a4a;
+  background:linear-gradient(rgba(150,100,40,.28),transparent 14%,transparent 86%,rgba(150,100,40,.28)),linear-gradient(90deg,rgba(170,120,50,.18),transparent 12%,transparent 88%,rgba(170,120,50,.18)),#f6e8c4}
+#b3-list .dscroll .curl{position:absolute;left:-4px;right:-4px;height:12px;z-index:-1;border:1.5px solid #7a5420;border-radius:6px;background:linear-gradient(#fff4d6,#e3c486 45%,#b98d48 80%,#8f6a30);box-shadow:0 1px 2px rgba(40,20,5,.35)}
+#b3-list .dscroll .curl{bottom:0}
+#b3-list .dscroll .curl.ctop{top:0;bottom:auto}
+#b3-list .dscroll .curl:before,#b3-list .dscroll .curl:after{content:"";position:absolute;top:-1px;width:7px;height:11px;border-radius:3px;border:1.5px solid #4a2d10;background:linear-gradient(#a8743a,#6b4318)}
+#b3-list .dscroll .curl:before{left:-8px}
+#b3-list .dscroll .curl:after{right:-8px}
 #b3-list .dscroll .dtop{display:flex;flex-direction:column;align-items:center;gap:1px;font:700 12.5px/1.2 var(--s-text);color:#3a2410}
 #b3-list .dscroll .dtop .pc2,#b3-list .dscroll .dtop .wk{position:static;float:none;margin:0;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
 #b3-list .dscroll .rp{display:inline-flex;align-items:center;gap:3px;height:17px;padding:0 8px;border-radius:9px;background:#4a2d14;color:#fff0c6}
@@ -181,7 +187,7 @@
 #b3-list .dscroll .rp b{font:800 12.5px/1 var(--s-text);letter-spacing:.3px;text-transform:uppercase}
 #b3-list .dscroll .tx{margin:0;font:600 12.5px/15px var(--s-text);color:#2b1a10}
 #b3-list .dscroll .tx .why{color:#8f1d1d}
-#b3-list .dscroll .use{min-width:84px;min-height:44px;margin:-6px 0;padding:0 14px;border:0;background:none;position:relative;font:800 15px/1 var(--s-text);color:#fff8dc;text-shadow:0 1px 1px #5a3608;cursor:pointer}
+#b3-list .dscroll .use{min-width:84px;min-height:44px;margin:-6px 0;padding:0 14px;border:0;background:none;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;font:800 15px/1 var(--s-text);color:#fff8dc;text-shadow:0 1px 1px #5a3608;cursor:pointer}
 #b3-list .dscroll .use:before{content:"";position:absolute;left:0;right:0;top:9px;bottom:9px;z-index:-1;border-radius:13px;border:2px solid #7a4d12;background:linear-gradient(#f0c75a,#c98a1c);box-shadow:inset 0 1px 0 #ffe9a8,0 2px 0 #6b4518}
 #b3-list .dscroll .use[disabled]{color:#f1e6c8;cursor:default}
 #b3-list .dscroll .use[disabled]:before{background:linear-gradient(#b9aa86,#93825c);border-color:#6d5a3a;box-shadow:none}
@@ -403,7 +409,6 @@
 #b3-app .dring.rng b{font-size:17px}
 #b3-app .dring span{position:relative;font:700 12.5px/1.1 var(--s-text);color:#f3dba0}
 /* upright: the Details tag is its switch alone (the old header held the word; the turn bar needs the room so the boss's wind-up badge stays on it) */
-#battle.v3 #b3-app.sb-up #b3-tools #b3-sw b>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* short and upright screens, until card c-b3port5 gives the field its packed spots: a plate may stand over part of a monster's picture, so a tap on it reaches the monster under it */
 #battle.v3 #b3-app.sb-short #b3-bar #b3-plate,#battle.v3 #b3-app.sb-up #b3-bar #b3-plate,#battle.v3 #b3-app.sb-short #b3-bar #b3-strips .ms,#battle.v3 #b3-app.sb-up #b3-bar #b3-strips .ms,#battle.v3 #b3-app.sb-short #b3-bar #b3-plate *,#battle.v3 #b3-app.sb-up #b3-bar #b3-plate *{pointer-events:none}
 
@@ -526,3 +531,20 @@
 
 #b3-app .pp2.pulse{animation:b3c-peppulse .5s ease-out}
 @keyframes b3c-peppulse{0%{transform:scale(1)}40%{transform:scale(1.35);filter:brightness(1.5)}100%{transform:none}}
+/* ---------- deckfit2 (Tom 12-01 16:52): the way into a fight. b3EnterFx in engine/b3-ui.js lays #bt-enter over the stage: the screen the player came from flashes twice,
+   spins into a blur while it zooms and whites out, and the battle shows through as it fades (B3_ENTER.fx, .85 s). Then the field holds for 2 s with the turn bar, tools,
+   cards and Combo bar offstage (#b3-app.intro), and they slide in with the first list (#b3-app.intro-in, #b3-list.enter). ---------- */
+#bt-enter{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden;background:#000}
+#bt-enter[hidden]{display:none}
+#bt-enter canvas{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 50%}
+#bt-enter i{position:absolute;inset:0;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.92) 35%,rgba(255,255,255,0) 75%);opacity:0}
+#bt-enter.go{animation:bte-out .85s linear forwards}
+#bt-enter.go canvas{animation:bte-swirl .7s cubic-bezier(.6,0,.8,.3) forwards}
+#bt-enter.go i{animation:bte-flash .85s linear forwards}
+@keyframes bte-swirl{0%{transform:none;filter:none}8%{filter:brightness(1.9) saturate(.6)}15%{filter:none}22%{filter:brightness(1.9) saturate(.6)}30%{transform:scale(1.03);filter:none}100%{transform:scale(2.8) rotate(28deg);filter:blur(18px) brightness(1.7)}}
+@keyframes bte-flash{0%,50%{opacity:0}76%{opacity:1}100%{opacity:0}}
+@keyframes bte-out{0%,70%{opacity:1}76%{background-color:rgba(0,0,0,0)}100%{opacity:0;background-color:rgba(0,0,0,0)}}
+#battle.v3 #b3-app.intro #b3-turns,#battle.v3 #b3-app.intro #b3-tools{opacity:0;translate:0 -22px}
+#battle.v3 #b3-app.intro #b3-cards,#battle.v3 #b3-app.intro #b3-combo{opacity:0;translate:0 22px}
+#battle.v3 #b3-app.intro-in #b3-turns,#battle.v3 #b3-app.intro-in #b3-tools,#battle.v3 #b3-app.intro-in #b3-cards,#battle.v3 #b3-app.intro-in #b3-combo{transition:opacity .32s ease-out,translate .42s cubic-bezier(.22,1,.36,1)}
+#battle.v3 #b3-app.intro-in #b3-cards,#battle.v3 #b3-app.intro-in #b3-combo{transition-delay:.05s}

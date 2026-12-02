@@ -181,8 +181,8 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .sec.sv{min-height:118px;justify-content:flex-start}
 .rl{position:relative;display:block;height:10px;margin:0 -20px 0 -56px}
 .rl .fr{inset:-3px 0}
-.bdg{position:absolute;left:-53px;top:50%;width:54px;height:40px;margin-top:-20px;display:flex;align-items:center;justify-content:center;background:url(battle-story/ui/badge.webp) center/100% 100% no-repeat;z-index:3;pointer-events:none}
-.bdg b{margin-top:-3px;font:800 12.5px/1 var(--text);letter-spacing:.2px;text-transform:uppercase;color:#f3f7ea;text-shadow:0 1px 1px #0d3a22}
+.bdg{position:absolute;left:-55px;top:50%;width:56px;height:24px;margin-top:-12px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1.5px solid #0d3a22;background:linear-gradient(#3f9a5c,#226b3b);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(20,10,5,.45);z-index:3;pointer-events:none}   /* deckfit2: the game's drawn tag */
+.bdg b{font:800 12.5px/1 var(--text);letter-spacing:.3px;text-transform:uppercase;color:#f3f7ea;text-shadow:0 1px 1px #0d3a22;white-space:nowrap}
 .vb{position:absolute;left:-59px;top:0;bottom:0;width:59px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:32px;z-index:3;pointer-events:none}
 .vb.v2{padding-top:26px}
 .vb .fr{inset:0}
