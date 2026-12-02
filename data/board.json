@@ -18330,7 +18330,7 @@
    "id": "c-learnup1",
    "tag": "learnup1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "night": false,
    "title": "New moves from a Vibe Rank up show on the victory card",
@@ -18365,9 +18365,14 @@
     {
      "d": "2026-12-02",
      "t": "Built learnup1: b3Learned and b3LearnText in engine/b3-progress.js, shown by b7ShowCard. tools/learnup_test.py passes portrait and landscape."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as learnup1: a new move from a Vibe Rank up is announced on the victory card"
     }
    ],
-   "after": "t-learnupplay"
+   "after": "t-learnupplay",
+   "done": "2026-12-02"
   },
   {
    "id": "t-lambyhugplay",
@@ -18880,6 +18885,20 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukDv4KJ5s86YDGTurXZ",
+   "title": "An item won in a fight shows on the victory card",
+   "first": "2026-12-01T23:34:55-08:00",
+   "last": "2026-12-02T06:26:43-08:00",
+   "tags": [
+    "winitem1",
+    "learnup1"
+   ],
+   "cards": [
+    "c-winitem1",
+    "c-learnup1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGq3n1yeZXNuPRp7yK",
    "title": "Battle backgrounds: HD set and one ground rule",
    "first": "2026-12-02T00:06:22-08:00",
@@ -19006,19 +19025,6 @@
     "c-lambyhug1",
     "t-lambyhugpics",
     "c-lambyhug2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDv4KJ5s86YDGTurXZ",
-   "title": "An item won in a fight shows on the victory card",
-   "first": "2026-12-01T23:34:55-08:00",
-   "last": "2026-12-02T06:09:43-08:00",
-   "tags": [
-    "winitem1"
-   ],
-   "cards": [
-    "c-winitem1",
-    "c-learnup1"
    ]
   },
   {
@@ -27561,8 +27567,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "4e510930226514848edabcbffb4b3c6ae53fedb7",
- "synced_at": "2026-12-02T14:26:00+00:00",
+ "synced": "8c1efc7768e02ad26ae4210697016a3f5cbf191c",
+ "synced_at": "2026-12-02T14:27:00+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
