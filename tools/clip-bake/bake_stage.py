@@ -56,13 +56,14 @@ def cut_flood(a):
 def cut(a, bg, bake_clip):
     """RGBA array from an RGB picture: magenta is keyed (the body-clip key), black is crushed and kept opaque."""
     if bg == 'magenta': return bake_clip.key(a)
+    if bg == 'flat': return cut_flood(a)   # icfinisher1: a picture on any flat colour (slate blue under a cream scoop, mid grey under a pink one): the colour of its corners that touches the edge is the background
     rgb = a.astype('int16'); rgb[rgb.max(2) <= CRUSH] = 0
     alpha = (rgb.max(2) > 0).astype('uint8') * 255
     return np.dstack([np.clip(rgb, 0, 255).astype('uint8'), alpha])
 
 
 def lit(c, bg):
-    return (c[..., 3] > 40) if bg == 'magenta' else (c[..., :3].max(2) > LIT)
+    return (c[..., 3] > 40) if bg in ('magenta', 'flat') else (c[..., :3].max(2) > LIT)
 
 
 def only_part(c, part, of):
@@ -81,13 +82,13 @@ def only_part(c, part, of):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('src'); ap.add_argument('key')
-    ap.add_argument('--kind', required=True, choices=['prop', 'obj']); ap.add_argument('--bg', required=True, choices=['magenta', 'black'])
+    ap.add_argument('--kind', required=True, choices=['prop', 'obj']); ap.add_argument('--bg', required=True, choices=['magenta', 'black', 'flat'])
     ap.add_argument('--loop', action='store_true'); ap.add_argument('--step', type=int, default=3); ap.add_argument('--fps', type=float, default=24)
     ap.add_argument('--px', type=int, default=0); ap.add_argument('--tag', default='stage0'); ap.add_argument('--quality', type=int, default=86)
     ap.add_argument('--sheet', default=''); ap.add_argument('--root', default=ROOT)
     ap.add_argument('--part', type=int, default=0); ap.add_argument('--of', type=int, default=1)   # nerdstoss1c: one picture holds --of separate things in a row; this bake keeps the --part-th from the left (1 to --of)
     A = ap.parse_args()
-    if A.kind == 'prop' and A.bg != 'magenta': sys.exit('a prop is on magenta')
+    if A.kind == 'prop' and A.bg not in ('magenta', 'flat'): sys.exit('a prop is on magenta or on a flat colour')
     bc = _clip_bake()
     px = A.px or (384 if A.kind == 'prop' else 256)
     tmp = tempfile.mkdtemp()

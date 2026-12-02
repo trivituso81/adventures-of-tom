@@ -45,7 +45,7 @@ function collect(root) {
         if (!o || typeof o !== 'object' || !KEY.test(key) || !clean(o.words) || !ENTRY.test(String(o.entry || '')) || jobs[o.entry]) continue;
         let text = ''; if (typeof o.prompt === 'string' && /^tools\/art-library\/prompts\/[a-z0-9-]+\.txt$/.test(o.prompt)) { try { text = fs.readFileSync(path.join(root || ROOT, o.prompt), 'utf8').trim(); } catch (e) {} }   // nerdstoss1: a hand-written prompt file named by the object wins over the fixed pattern, so a rerun never rewords it
         if (out[o.entry]) { out[o.entry].keys.push(key); out[o.entry].names.push(String(o.name || key.split('/')[1])); continue; }   // nerdstoss1c: several objects of one entry are ONE picture that holds them in a row, left to right in the order the file lists them (three Nerds)
-        out[o.entry] = { names: [String(o.name || key.split('/')[1])], keys: [key], text, key, entry: o.entry, name: String(o.name || key.split('/')[1]), words: clean(o.words), owner: key.split('/')[0], kind: 'prop', bg: 'magenta', move: d.id };
+        out[o.entry] = { names: [String(o.name || key.split('/')[1])], keys: [key], text, key, entry: o.entry, name: String(o.name || key.split('/')[1]), words: clean(o.words), owner: key.split('/')[0], kind: 'prop', bg: o.bg === 'flat' ? 'flat' : 'magenta', px: o.px > 0 ? o.px : 384, group: typeof o.group === 'string' ? o.group : '', move: d.id };   // icfinisher1: an object may be painted on a flat colour other than magenta (bg: 'flat'), at its own size, in its own Library group
       }
       }
     }
@@ -54,7 +54,7 @@ function collect(root) {
 }
 const entryOf = o => ({
   id: o.entry, tab: 'Props', group: 'Battle stage', title: `Battle stage object${o.keys.length > 1 ? 's' : ''}: ${o.keys.length > 1 ? o.names.join(', ') : o.name} (${o.owner}, ${String(o.move || '').replace(/^move:/, '').replace(/_/g, ' ')})`,
-  ar: o.keys.length > 1 ? '3:2' : '1:1', refs: [], prompt: o.text ? o.text + '\n' : prompt(o), stage: o.keys.length > 1 ? { keys: o.keys, kind: 'prop', bg: 'magenta', px: 384 } : { key: o.key, kind: 'prop', bg: 'magenta', px: 384 },
+  ar: o.keys.length > 1 ? '3:2' : '1:1', refs: [], prompt: o.text ? o.text + '\n' : prompt(o), stage: o.keys.length > 1 ? { keys: o.keys, kind: 'prop', bg: 'magenta', px: 384 } : { key: o.key, kind: 'prop', bg: o.bg, px: o.px },
 });
 const entries = collect(ROOT).map(entryOf);
 
@@ -74,7 +74,7 @@ if (require.main === module) {
       if (JSON.stringify(old) === JSON.stringify(n)) continue;
       doc.entries[i] = n; continue;
     }
-    n.group = 'Battle stage';
+    n.group = (collect(root).find(o => o.entry === e.id) || {}).group || 'Battle stage';
     const j = doc.entries.map(x => x.group === 'Battle stage').lastIndexOf(true);
     doc.entries.splice(j >= 0 ? j + 1 : doc.entries.length, 0, n); changed.push(e.id + ' (new)');
   }

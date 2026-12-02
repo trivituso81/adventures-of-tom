@@ -70,7 +70,9 @@ function b3ViewIcons(key) {
 
 // ---------- Where everyone stands (576 x 324) ----------
 // Someone in the Back row stands a little further from the monsters.
-function b3PartyHome(u) { const sh=b3StoryHome(u); if(sh) return sh; const T=[null,BATTLE_POS1,BATTLE_POS2,BATTLE_POS3][B3.F.party.length]||BATTLE_POS4,p=T[u.slot]; return {cx:p.x*3+(u.row==='back'?14:0),base:p.base*3}; }
+// icfinisher1: a mover who has stepped out of the line (engine/b3-sundae.js, step `stepout`) stands that far toward the monsters; the spotlight, her hand points and her idle video follow.
+function b3PartyHome(u) { const h=b3PartyHome0(u),dx=typeof b3sdStepDx==='function'?b3sdStepDx(u.key):0; return dx?Object.assign({},h,{cx:h.cx+dx}):h; }
+function b3PartyHome0(u) { const sh=b3StoryHome(u); if(sh) return sh; const T=[null,BATTLE_POS1,BATTLE_POS2,BATTLE_POS3][B3.F.party.length]||BATTLE_POS4,p=T[u.slot]; return {cx:p.x*3+(u.row==='back'?14:0),base:p.base*3}; }
 // Enemy slots: the front row stands around the old centre spot, the back row behind it further left. Slots stay put when someone falls.
 function b3LayoutFoes() {
   const F=B3.F,fr=F.foes.filter(f=>f.row!=='back'),bk=F.foes.filter(f=>f.row==='back'),n=F.foes.length,want=[0,96,80,68,60][n]||60;
@@ -500,7 +502,7 @@ function b3DrawFoe(f,t,picked) {
   if(!dying||dc) ellipse(L.px+dx,L.py-1+(A.lunge?(A.lunge.ty-L.py)*lq:0),sw*.48*(hov?.8:1),Math.max(4,sc*2),hov?'rgba(30,50,40,.22)':'rgba(30,50,40,.3)');
   const flash=t<A.flashUntil||(dying&&!dc&&dq>.1),alpha=(1-dq)*(A.born!=null?Math.min(1,(t-A.born)/.5):1);
   const SO=typeof b3gFoeOffset==='function'?b3gFoeOffset(f.key,t):null;   // movestage2: pushed back or squashed by a stage row
-  if(SO) { gfx.save(); gfx.translate(L.px+SO.dx,L.py); gfx.scale(1,SO.sq); gfx.translate(-L.px,-L.py); drawSprite(R,def.pal,x,y,sc,{flash,alpha}); gfx.restore(); }
+  if(SO) { gfx.save(); gfx.translate(L.px+SO.dx,L.py+(SO.dy||0)); gfx.scale(SO.sx||1,SO.sq); gfx.translate(-L.px,-L.py); drawSprite(R,def.pal,x,y,sc,{flash,alpha}); gfx.restore(); }
   else if(breath&&!A.lunge&&!shake&&!holding&&!fl&&!CFr) { gfx.save(); gfx.translate(L.px,L.py); gfx.scale(1,1+breath); gfx.translate(-L.px,-L.py); drawSprite(R,def.pal,x,y,sc,{flash,alpha}); gfx.restore(); }
   else drawSprite(R,def.pal,x,y,sc,{flash,alpha});
   if(dying) return;
@@ -556,7 +558,8 @@ function b3DrawMember(u,t,picked) {
     // A move played by a clip: run over to the monster, play the clip where they stand, run home.
     const e=t-B.t0,cd=B.C.dur/1000,ease=q=>{ q=Math.max(0,Math.min(1,q)); return q*q*(3-2*q); },R=b3cGet(u.id,'run');
     if(e<B.T0) { const s=ease(e/B.T0); cx=home.cx+(B.jx-home.cx)*s; base=home.base+(B.jy-home.base)*s; if(R) CF=bclipLoopFrame(R,e*1000); else fk=B3_BODY.dash; }
-    else if(e<B.T0+cd+.12) { cx=B.jx; base=B.jy; CF=b3cOnce(B.C,(e-B.T0)*1000); if(B.C.ground) gnd=[B.C,(e-B.T0)*1000]; }
+    else if(e<B.T0+cd+.12) { cx=B.jx+(typeof b3sdStepDx==='function'&&!B.T0&&!B.back?b3sdStepDx(u.key,t):0); base=B.jy;   // icfinisher1: a mover who stepped out of the line plays her clip there
+      CF=b3cOnce(B.C,(e-B.T0)*1000); if(B.C.ground) gnd=[B.C,(e-B.T0)*1000]; }
     else { const s=ease((e-B.T0-cd-.12)/Math.max(.01,B.back)); cx=B.jx+(home.cx-B.jx)*s; base=B.jy+(home.base-B.jy)*s; if(B.back&&s<1) { if(R) CF=b3cMirror(bclipLoopFrame(R,e*1000)); else fk=B3_BODY.dash; } }
   } else if(B&&B.kind==='pose') fk=B.f;
   else if(B&&B.kind==='hit'&&B.guard) { const e=t-B.t0; cx+=Math.round(7*Math.sin(Math.min(1,e/B.dur)*Math.PI)*(1-e/B.dur)*2); flash=e<.08; }   // braced in the guard video: pushed back half a step, feet sliding home

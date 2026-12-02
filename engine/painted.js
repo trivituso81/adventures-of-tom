@@ -107,6 +107,7 @@ function paintedCanvas(rows,flash) {
   if(p.flip) { g.translate(cw,0); g.scale(-1,1); }
   g.drawImage(A.img,R[0],R[1],R[2],R[3],R[4]||0,R[5]||0,R[2],R[3]);
   g.setTransform(1,0,0,1,0,0);
+  if(!p.flip&&typeof p.a==='string'&&typeof b3sdTint==='function') b3sdTint(p.a,p.f,g,R);   // icfinisher1: the five held scoops of Rose's Ice Cream Fling videos get their colours here, on this offscreen copy (engine/b3-sundae.js)
   if(p.flip) paintedUnflip(g,A,R,p,cw);   // qa-bug12c: lettering (Boppy's cap) reads the right way round on a mirrored story pose
   if(flash) { g.globalCompositeOperation='source-in'; g.fillStyle='#fff8e6'; g.fillRect(0,0,cw,ch); g.globalCompositeOperation='source-over'; }
   else if(t&&t.rows) paintedTintPixels(g,cw,ch,A.tintFrac?[A.tintFrac[0]*ch/A.k,A.tintFrac[1]*ch/A.k]:t.rows,A.k,t.color,A.tintMode,A.tintFn);

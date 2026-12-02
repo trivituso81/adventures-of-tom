@@ -119,12 +119,12 @@ def bake_stage(e, p):
     through tools/clip-bake/bake_stage.py (the magenta key reads its colour from the corners, so the generator's crimson is fine) and its <script> tag in index.html after the other stage assets.
     nerdstoss1c: a picture with `keys` holds that many separate things in a row; each is cut out from the left (bake_stage.py --part) into its own asset."""
     s = e['stage']; keys = stage_keys(s)
-    if not keys or s.get('kind') != 'prop' or s.get('bg') != 'magenta': raise SystemExit(f'{e["id"]}: odd stage entry {s!r} (a picture is a prop on magenta, key owner/name)')
+    if not keys or s.get('kind') != 'prop' or s.get('bg') not in ('magenta', 'flat'): raise SystemExit(f'{e["id"]}: odd stage entry {s!r} (a picture is a prop on magenta or on a flat colour, key owner/name)')
     if not p.startswith('art/raw/') or '..' in p: raise SystemExit(f'{e["id"]}: odd picture path {p!r}')
     notes = []
     for i, key in enumerate(keys, 1):
         more = ['--part', str(i), '--of', str(len(keys))] if len(keys) > 1 else []
-        r = sh(sys.executable, '-I', os.path.join('tools', 'clip-bake', 'bake_stage.py'), os.path.join(ROOT, p), key, '--kind', 'prop', '--bg', 'magenta', '--px', str(s.get('px') or 384), '--tag', 'stage0', *more)
+        r = sh(sys.executable, '-I', os.path.join('tools', 'clip-bake', 'bake_stage.py'), os.path.join(ROOT, p), key, '--kind', 'prop', '--bg', s.get('bg') or 'magenta', '--px', str(s.get('px') or 384), '--tag', 'stage0', *more)
         print(r.stdout[-1200:]); print(r.stderr[-1200:], file=sys.stderr)
         if r.returncode: raise SystemExit(f'art_bake: bake_stage.py failed for {e["id"]} ({key})')
         fk = key.replace('/', '-'); ix = os.path.join(ROOT, 'index.html'); html = open(ix, encoding='utf-8').read()

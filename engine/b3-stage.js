@@ -207,8 +207,8 @@ function b3gDo(a,ctx0,t0) {
   const push=o=>{ B3G.ins.push(Object.assign({t0:t0==null?now:t0,key:null},o)); };
   switch(a.do) {
     case 'sfx': b3Sfx(a.sfx); break;
-    // sundaestack1: the drawn show of Ice Cream Fling (camera push and tug, launch streak, shadows, scoops that stack, the cone hat, the burst) lives in engine/b3-sundae.js
-    case 'cam': case 'streak': case 'shadow': case 'scoop': case 'conehat': case 'detonate': if(typeof b3sdDo==='function') b3sdDo(a,ctx,now); break;
+    // sundaestack1: icfinisher1: the show of Ice Cream Fling (camera, step out, sky wash, launch, shadows, scoop pictures that stack, the cone hat, the burst) lives in engine/b3-sundae.js
+    case 'cam': case 'stepout': case 'wash': case 'launch': case 'shadow': case 'scoop': case 'conehat': case 'detonate': if(typeof b3sdDo==='function') b3sdDo(a,ctx,now); break;
     // candystagea: the status beats the move held back (b3PlayMove, env.held) show now: the buff lands on the one who caught the first bar.
     case 'status': { const hb=B3G.held.splice(0); for(const b of hb) b3Show(b); if(hb.length&&typeof b3ViewSync==='function') b3ViewSync(); break; }
     // candystagea: the guest (see b3gGuestClips). arrive: she stands in a warm sparkle; play: one of her baked videos (cut and speed like a part's; `face` turns her so a throw goes toward that anchor);
@@ -234,8 +234,8 @@ function b3gDo(a,ctx0,t0) {
     // movefile1: a freeze marker. The mover and the monsters of that moment are held on the picture they show for `ms` (the same hold a move's first hit has, engine/b3-vfx.js b3vHold), so each hit of a many-hit move can have its own.
     case 'freeze': try { if(typeof b3vHold==='function'&&ctx.head) b3vHold(Object.assign({},ctx.head,{tgts:ctx.tgts||ctx.head.tgts}),now,{hitStop:Math.max(1,Math.round((a.ms||70)/1000*24))}); } catch(e) {} break;
     // movefile1: a cut-in. A diagonal banner slides across the middle with a close-up picture of the mover (an object of the row) and the move's name; the mover's standing picture keeps breathing under it, so a join of two body clips can hide behind it.
-    case 'cutin': { const o=R.assets[a.asset]; B3G.cutins.push({t0:now,dur:a.dur||1.6,asset:a.asset,name:(o||{}).name||'cut-in',text:a.text||'',color:a.color||'#fff1cb',size:b3gSize(a.asset,(o&&o.size)||{sw:.38},ctx)}); break; }
-    case 'shake': B3G.shake={t0:now,dur:a.dur||.3,amp:a.amp||3}; break;
+    case 'cutin': { const o=R.assets[a.asset]; B3G.cutins.push({t0:now,dur:a.dur||1.6,asset:a.asset,name:(o||{}).name||'cut-in',text:a.text||'',story:a.story===true,color:a.color||'#fff1cb',size:b3gSize(a.asset,(o&&o.size)||{sw:.38},ctx)}); break; }
+    case 'shake': B3G.shake={t0:now,dur:a.dur||.3,amp:a.amp||3,axis:a.axis==='y'||a.axis==='x'?a.axis:null}; break;   // icfinisher1: `axis: 'y'` shakes up and down only (a slam from above)
     case 'flash':
       if(a.on==='carrier'&&ctx.carrier) B3G.glows.push({key:ctx.carrier,t0:now,dur:a.dur||.3,color:a.color||'#ffffff'});
       else B3P.flash={t0:now,dur:a.dur||.3,color:a.color||'#ffffff',a:.55};
@@ -248,7 +248,7 @@ function b3gDo(a,ctx0,t0) {
       else for(const p of where) B3G.words.push({text:a.text,x:p.x,y:p.y,sc,color:a.color||'#fff1cb',t0:now,hold:a.hold||1});
       break; }
     case 'foe': { const ks=a.on==='attacker'&&ctx.attacker?[ctx.attacker]:a.on==='carrier'&&ctx.carrier?[ctx.carrier]:(ctx.tgts||[]).filter(k=>k[0]==='f'); const aim=ctx.attacker&&!ks.length?[ctx.attacker]:ks;
-      for(const k of aim) if(B3P.fa[k]) B3P.fa[k].stage={t0:now,dur:a.react==='squash'?.5:.55,kind:a.react||'knock',px:a.px||14}; break; }
+      for(const k of aim) if(B3P.fa[k]) B3P.fa[k].stage=a.react==='squash'&&a.sy?{t0:now,dur:a.dur||.14,kind:'squash',sy:a.sy,sx:a.sx||1,dy:a.dy||0}:{t0:now,dur:a.react==='squash'?.5:.55,kind:a.react||'knock',px:a.px||14}; break; }   // icfinisher1: a squash may name its own shape (sy, sx: how flat and how wide at the hit; dy: pixels down) and springs back over dur
     case 'pop': {
       const pts=a.on==='floor'?[{x:288,y:300}]:b3gPts(a.on,ctx),sz=k=>b3gSize(a.asset,R.assets[a.asset].size,ctx);
       for(const p of pts) push({kind:'pop',asset:a.asset,name:(R.assets[a.asset]||{}).name,x:p.x,y:p.y,dur:a.hold||.8,blend:a.blend,tint:a.tint||null,size:b3gScaled(sz(),a.scale)}); break; }
@@ -293,11 +293,14 @@ function b3gSpotAt(t) { const d=B3G.spot; if(!d) return 0; return d.from+(d.to-d
 // sundaestack1: the family member a solo dim leaves in the light, or null. While it answers a key, engine/b3-play.js draws the other family members under the dim.
 function b3gSoloKey(t) { const d=B3G.dim; return d&&d.solo&&b3gDimAt(t)>.01?d.solo:null; }
 function b3gDimAt(t) { const d=B3G.dim; if(!d.dur) return d.to; return d.from+(d.to-d.from)*b3gEase((t-d.t0)/d.dur); }
-function b3gShakeAt(t) { const s=B3G.shake; if(!s) return null; const q=(t-s.t0)/s.dur; if(q>=1) { B3G.shake=null; return null; } const k=s.amp*(1-q); return {x:Math.round((Math.random()-.5)*2*k),y:Math.round((Math.random()-.5)*2*k)}; }
+function b3gShakeAt(t) { const s=B3G.shake; if(!s) return null; const q=(t-s.t0)/s.dur; if(q>=1) { B3G.shake=null; return null; } const k=s.amp*(1-q); return {x:s.axis==='y'?0:Math.round((Math.random()-.5)*2*k),y:s.axis==='x'?0:Math.round((Math.random()-.5)*2*k)}; }
+// icfinisher1: how much of a named squash is left at q (0 to 1 of its time): all of it at the hit, then a spring back with one small overshoot.
+const b3gSquashK=q=>{ q=Math.max(0,Math.min(1,q)); return (1-q)*(1-q)*Math.cos(q*4.2); };
 // A monster pushed back (knock) or squashed (squash) by the stage: b3DrawFoe adds this to where it stands.
 function b3gFoeOffset(key,t) {
   const A=B3P.fa[key],S=A&&A.stage; if(!S) return null;
   const q=(t-S.t0)/S.dur; if(q>=1) { A.stage=null; return null; }
+  if(S.kind==='squash'&&S.sy) { const k=b3gSquashK(q); return {dx:0,dy:(S.dy||0)*k,sq:1+(S.sy-1)*k,sx:1+((S.sx||1)-1)*k}; }
   if(S.kind==='squash') return {dx:0,dy:0,sq:1-.35*Math.sin(Math.PI*Math.min(1,q))};
   return {dx:-S.px*Math.sin(Math.PI*Math.min(1,q)*.5+(q>.5?Math.PI*.5*(q-.5)*0:0))*(q<.5?1:2*(1-q)),dy:0,sq:1};
 }
@@ -397,8 +400,8 @@ function b3gPlay(R,env) {
 // of the monster: the move draws its own splat) and `popScale: [first, last]` (the damage number of each hit grows from the first size to the last over the move's hits).
 function b3gHitLook() {
   const run=B3G.run,L=run&&run.look; if(!L||(L.spark!==false&&!L.popScale)) return null;
-  const n=Math.max(2,Array.isArray(L.hits)?L.hits.length:2),k=Math.min(n-1,run.hitK||0),ps=Array.isArray(L.popScale)&&L.popScale.length===2?L.popScale:[1,1];
-  return {spark:L.spark!==false,scale:ps[0]+(ps[1]-ps[0])*k/(n-1),k,n};
+  const n=Math.max(2,Array.isArray(L.hits)?L.hits.length:2),k=Math.min(n-1,run.hitK||0),ps=Array.isArray(L.popScale)?L.popScale:[1,1];   // icfinisher1: two numbers are the first and the last size; one number per hit is that hit's size
+  return {spark:L.spark!==false,scale:ps.length===n?ps[k]:ps.length===2?ps[0]+(ps[1]-ps[0])*k/(n-1):1,k,n};
 }
 
 // ---------- lasting elements: tied to the view's statuses ----------
@@ -570,10 +573,12 @@ function b3gDrawCutins(t) {
     gfx.fillStyle='rgba(38,18,10,.86)'; gfx.fill(); gfx.save(); gfx.clip();
     gfx.strokeStyle='rgba(255,226,160,.22)'; gfx.lineWidth=2;
     for(let k=0;k<16;k++) { const x=((k*53+e*820)%760)-90,y=y0-sk+((k*37)%(y1-y0+2*sk)); gfx.beginPath(); gfx.moveTo(x,y); gfx.lineTo(x+70,y-9); gfx.stroke(); }
-    gfx.restore(); gfx.strokeStyle='#ffe7a8'; gfx.lineWidth=3; gfx.beginPath(); gfx.moveTo(-10,y0+sk); gfx.lineTo(586,y0-sk); gfx.moveTo(-10,y1+sk); gfx.lineTo(586,y1-sk); gfx.stroke();
     const px=130-(1-inq)*40,py=162+(1-(px/576))*0-4+Math.sin(e*5)*1.5;
-    if(!b3gDraw1(c.asset,px,py,c.size,e*1000,{alpha:al})&&b3gPink()&&!B3G.A[c.asset]) b3gDrawPink({name:c.name,size:c.size},px,py,0,1,al);
-    if(c.text) b3Text(c.text,392,152-(1-inq)*10,c.color,3);
+    if(c.story) { const A=B3G.A[c.asset],hh=A&&A.D&&A.D.w?c.size.w*A.D.h/A.D.w:c.size.h; if(!b3gDraw1(c.asset,px,y0+sk*.3+hh*.5,{w:c.size.w,h:hh},e*1000,{alpha:al})&&b3gPink()&&!B3G.A[c.asset]) b3gDrawPink({name:c.name,size:c.size},px,py,0,1,al); }   // icfinisher1: a bust stands inside the band, cut by its lower edge
+    gfx.restore(); gfx.strokeStyle='#ffe7a8'; gfx.lineWidth=3; gfx.beginPath(); gfx.moveTo(-10,y0+sk); gfx.lineTo(586,y0-sk); gfx.moveTo(-10,y1+sk); gfx.lineTo(586,y1-sk); gfx.stroke();
+    if(!c.story&&!b3gDraw1(c.asset,px,py,c.size,e*1000,{alpha:al})&&b3gPink()&&!B3G.A[c.asset]) b3gDrawPink({name:c.name,size:c.size},px,py,0,1,al);
+    if(c.text&&c.story) { gfx.save(); gfx.translate(384-(1-inq)*30,150); gfx.rotate(-.09); gfx.font='italic 900 34px Fraunces, Georgia, serif'; gfx.textAlign='center'; gfx.textBaseline='middle'; gfx.lineJoin='round'; gfx.strokeStyle='#3A2618'; gfx.lineWidth=7; gfx.strokeText(c.text,0,0); gfx.fillStyle=c.color; gfx.fillText(c.text,0,0); gfx.restore(); }   // storybook display lettering with the ink outline
+    else if(c.text) b3Text(c.text,392,152-(1-inq)*10,c.color,3);
     gfx.restore();
   }
 }

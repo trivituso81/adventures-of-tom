@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:double_lamby_return_cart_blitz",
- "rev": 11,
+ "rev": 12,
  "live": {
   "body": {
    "clip": "rose_ic_fling",
@@ -45,7 +45,7 @@
      "clip": "rose_ic_take",
      "at": "home",
      "budget": 1.2,
-     "start": 0.5,
+     "start": 0.07,
      "speed": 1.45,
      "cut": {
       "n": 50,
@@ -155,20 +155,6 @@
       }
      },
      "action": "She flings the empty cone up after the scoops, waves, and is standing again"
-    },
-    {
-     "id": "proud",
-     "clip": "rose_ic_proud",
-     "at": "home",
-     "budget": 1.8,
-     "start": 7.75,
-     "speed": 1.11,
-     "marks": {
-      "line": {
-       "f": 0.25
-      }
-     },
-     "action": "Hands on hips with a big proud grin, mouth moving"
     }
    ],
    "timing": {
@@ -176,32 +162,36 @@
     "spark": false,
     "popScale": [
      1.0,
-     1.45
+     1.075,
+     1.15,
+     1.225,
+     1.3,
+     1.5
     ],
     "hits": [
      {
       "step": "s1",
-      "plus": 0.26
+      "plus": 0.41
      },
      {
       "step": "s2",
-      "plus": 0.26
+      "plus": 0.41
      },
      {
       "step": "s3",
-      "plus": 0.26
+      "plus": 0.41
      },
      {
       "step": "s4",
-      "plus": 0.26
+      "plus": 0.41
      },
      {
       "step": "s5",
-      "plus": 0.26
+      "plus": 0.41
      },
      {
       "step": "c6",
-      "plus": 0.3
+      "plus": 0.43
      }
     ]
    },
@@ -219,22 +209,44 @@
     "steps": [
      {
       "at": 0,
+      "do": "music",
+      "track": "icecream_truck"
+     },
+     {
+      "at": 0,
+      "do": "cutin",
+      "asset": "rose/proud",
+      "text": "ICE CREAM FLING",
+      "dur": 0.65,
+      "story": true,
+      "color": "#FFF6D6"
+     },
+     {
+      "at": 0.65,
       "do": "dim",
-      "amount": 0.62,
-      "in": 0.5,
+      "amount": 0.65,
+      "in": 0.3,
       "solo": true
      },
      {
-      "at": 0,
+      "at": 0.65,
       "do": "spot",
       "amount": 0.95,
-      "in": 0.5,
+      "in": 0.3,
       "rgb": "255,226,216"
      },
      {
-      "at": 0,
-      "do": "music",
-      "track": "icecream_truck"
+      "at": 0.65,
+      "do": "stepout",
+      "px": 26,
+      "in": 0.35
+     },
+     {
+      "at": 0.65,
+      "do": "cam",
+      "zoom": 1.35,
+      "on": "self",
+      "in": 0.6
      },
      {
       "at": "take.cone",
@@ -247,35 +259,23 @@
       "kind": "ice_cream_everybody"
      },
      {
-      "at": "fling.wind",
-      "do": "cam",
-      "zoom": 1.12,
-      "in": 0.85
-     },
-     {
-      "id": "tower",
+      "id": "launch",
       "at": "fling.release",
-      "do": "fly",
-      "asset": "rose/tower",
+      "do": "launch",
       "from": "tower",
-      "to": "top",
-      "dur": 0.32,
-      "arc": 0,
-      "spin": 0
-     },
-     {
-      "at": "fling.release",
-      "do": "streak",
-      "from": "tower",
-      "dur": 0.38
+      "dur": 0.3
      },
      {
       "at": "fling.release",
       "do": "cam",
-      "tug": 6,
-      "dur": 0.22,
-      "zoom": 1,
-      "in": 0.28
+      "tug": 40,
+      "dur": 0.3
+     },
+     {
+      "at": "fling.release",
+      "do": "flash",
+      "color": "#FFF1D0",
+      "dur": 0.16
      },
      {
       "at": "fling.release",
@@ -290,7 +290,7 @@
      {
       "at": "fling.release",
       "do": "shadow",
-      "grow": 0.3
+      "grow": 0.15
      },
      {
       "id": "conefly",
@@ -299,465 +299,350 @@
       "asset": "rose/cone",
       "from": "cone",
       "to": "top",
-      "dur": 0.5,
+      "dur": 0.4,
       "arc": 0,
       "spin": 1
      },
      {
-      "at": "coneto.release",
-      "do": "sfx",
-      "sfx": "whoosh"
+      "at": {
+       "step": "launch",
+       "plus": 0.1
+      },
+      "do": "cam",
+      "zoom": 1.22,
+      "on": "targets",
+      "in": 0.2
+     },
+     {
+      "at": {
+       "step": "launch",
+       "plus": 0.1
+      },
+      "do": "wash",
+      "rgb": "255,196,214",
+      "amount": 0.24,
+      "in": 0.2
      },
      {
       "id": "s1",
       "at": {
-       "step": "tower",
-       "plus": 0.3
+       "step": "launch",
+       "plus": 0.15
       },
       "do": "scoop",
       "flavor": "vanilla",
       "for_hit": 1,
-      "dur": 0.26,
-      "shout": "1 SCOOP!"
+      "dur": 0.4,
+      "shout": "1 scoop!"
      },
      {
       "at": {
        "step": "s1",
-       "plus": 0.26
+       "plus": 0.4
       },
       "do": "freeze",
-      "ms": 53,
-      "for_hit": 1,
-      "unless_target_has": [
-       "flustered"
-      ]
-     },
-     {
-      "at": {
-       "step": "s1",
-       "plus": 0.26
-      },
-      "do": "freeze",
-      "ms": 84,
-      "for_hit": 1,
-      "if_target_has": [
-       "flustered"
-      ]
-     },
-     {
-      "at": {
-       "step": "s1",
-       "plus": 0.26
-      },
-      "do": "pop",
-      "asset": "rose/sugarburst",
-      "on": "target",
-      "scale": 1.22,
-      "tint": "#ffd34d",
-      "hold": 0.5,
-      "for_hit": 1,
-      "if_target_has": [
-       "flustered"
-      ]
-     },
-     {
-      "at": {
-       "step": "s1",
-       "plus": 0.26
-      },
-      "do": "sfx",
-      "sfx": "ding",
+      "ms": 50,
       "for_hit": 1
      },
      {
       "at": {
        "step": "s1",
-       "plus": 0.26
+       "plus": 0.4
       },
       "do": "foe",
-      "react": "knock",
-      "px": 10,
+      "react": "squash",
+      "sy": 0.86,
+      "sx": 1.14,
+      "dy": 10,
+      "dur": 0.14,
       "for_hit": 1
      },
      {
       "at": {
        "step": "s1",
-       "plus": 0.26
+       "plus": 0.4
+      },
+      "do": "sfx",
+      "sfx": "splat",
+      "for_hit": 1
+     },
+     {
+      "at": {
+       "step": "s1",
+       "plus": 0.4
       },
       "do": "shake",
       "amp": 2,
-      "dur": 0.15
+      "dur": 0.12
      },
      {
       "id": "s2",
       "at": {
        "step": "s1",
-       "plus": 0.28
+       "plus": 0.25
       },
       "do": "scoop",
       "flavor": "strawberry",
       "for_hit": 2,
-      "dur": 0.26,
-      "shout": "2 SCOOPS!"
+      "dur": 0.4,
+      "shout": "2 scoops!"
      },
      {
       "at": {
        "step": "s2",
-       "plus": 0.26
+       "plus": 0.4
       },
       "do": "freeze",
-      "ms": 61,
-      "for_hit": 2,
-      "unless_target_has": [
-       "flustered"
-      ]
-     },
-     {
-      "at": {
-       "step": "s2",
-       "plus": 0.26
-      },
-      "do": "freeze",
-      "ms": 98,
-      "for_hit": 2,
-      "if_target_has": [
-       "flustered"
-      ]
-     },
-     {
-      "at": {
-       "step": "s2",
-       "plus": 0.26
-      },
-      "do": "pop",
-      "asset": "rose/sugarburst",
-      "on": "target",
-      "scale": 1.44,
-      "tint": "#ffd34d",
-      "hold": 0.5,
-      "for_hit": 2,
-      "if_target_has": [
-       "flustered"
-      ]
-     },
-     {
-      "at": {
-       "step": "s2",
-       "plus": 0.26
-      },
-      "do": "sfx",
-      "sfx": "ding",
+      "ms": 50,
       "for_hit": 2
      },
      {
       "at": {
        "step": "s2",
-       "plus": 0.26
+       "plus": 0.4
       },
       "do": "foe",
-      "react": "knock",
-      "px": 12,
+      "react": "squash",
+      "sy": 0.86,
+      "sx": 1.14,
+      "dy": 10,
+      "dur": 0.14,
       "for_hit": 2
      },
      {
       "at": {
        "step": "s2",
-       "plus": 0.26
+       "plus": 0.4
+      },
+      "do": "sfx",
+      "sfx": "splat",
+      "for_hit": 2
+     },
+     {
+      "at": {
+       "step": "s2",
+       "plus": 0.4
       },
       "do": "shake",
       "amp": 2,
-      "dur": 0.15
+      "dur": 0.12
      },
      {
       "id": "s3",
       "at": {
        "step": "s2",
-       "plus": 0.23
+       "plus": 0.25
       },
       "do": "scoop",
       "flavor": "chocolate",
       "for_hit": 3,
-      "dur": 0.26,
-      "shout": "3 SCOOPS!"
+      "dur": 0.4,
+      "shout": "3 scoops!"
      },
      {
       "at": {
        "step": "s3",
-       "plus": 0.26
+       "plus": 0.4
       },
       "do": "freeze",
-      "ms": 69,
-      "for_hit": 3,
-      "unless_target_has": [
-       "flustered"
-      ]
-     },
-     {
-      "at": {
-       "step": "s3",
-       "plus": 0.26
-      },
-      "do": "freeze",
-      "ms": 112,
-      "for_hit": 3,
-      "if_target_has": [
-       "flustered"
-      ]
-     },
-     {
-      "at": {
-       "step": "s3",
-       "plus": 0.26
-      },
-      "do": "pop",
-      "asset": "rose/sugarburst",
-      "on": "target",
-      "scale": 1.66,
-      "tint": "#ffd34d",
-      "hold": 0.5,
-      "for_hit": 3,
-      "if_target_has": [
-       "flustered"
-      ]
-     },
-     {
-      "at": {
-       "step": "s3",
-       "plus": 0.26
-      },
-      "do": "sfx",
-      "sfx": "ding",
+      "ms": 50,
       "for_hit": 3
      },
      {
       "at": {
        "step": "s3",
-       "plus": 0.26
+       "plus": 0.4
       },
       "do": "foe",
-      "react": "knock",
-      "px": 14,
+      "react": "squash",
+      "sy": 0.86,
+      "sx": 1.14,
+      "dy": 10,
+      "dur": 0.14,
       "for_hit": 3
      },
      {
       "at": {
        "step": "s3",
-       "plus": 0.26
+       "plus": 0.4
+      },
+      "do": "sfx",
+      "sfx": "splat",
+      "for_hit": 3
+     },
+     {
+      "at": {
+       "step": "s3",
+       "plus": 0.4
       },
       "do": "shake",
       "amp": 2,
-      "dur": 0.15
+      "dur": 0.12
      },
      {
       "id": "s4",
       "at": {
        "step": "s3",
-       "plus": 0.19
+       "plus": 0.25
       },
       "do": "scoop",
       "flavor": "mint",
       "for_hit": 4,
-      "dur": 0.26,
-      "shout": "4 SCOOPS!"
+      "dur": 0.4,
+      "shout": "4 scoops!"
      },
      {
       "at": {
        "step": "s4",
-       "plus": 0.26
+       "plus": 0.4
       },
       "do": "freeze",
-      "ms": 77,
-      "for_hit": 4,
-      "unless_target_has": [
-       "flustered"
-      ]
-     },
-     {
-      "at": {
-       "step": "s4",
-       "plus": 0.26
-      },
-      "do": "freeze",
-      "ms": 126,
-      "for_hit": 4,
-      "if_target_has": [
-       "flustered"
-      ]
-     },
-     {
-      "at": {
-       "step": "s4",
-       "plus": 0.26
-      },
-      "do": "pop",
-      "asset": "rose/sugarburst",
-      "on": "target",
-      "scale": 1.88,
-      "tint": "#ffd34d",
-      "hold": 0.5,
-      "for_hit": 4,
-      "if_target_has": [
-       "flustered"
-      ]
-     },
-     {
-      "at": {
-       "step": "s4",
-       "plus": 0.26
-      },
-      "do": "sfx",
-      "sfx": "ding",
+      "ms": 50,
       "for_hit": 4
      },
      {
       "at": {
        "step": "s4",
-       "plus": 0.26
+       "plus": 0.4
       },
       "do": "foe",
-      "react": "knock",
-      "px": 16,
+      "react": "squash",
+      "sy": 0.86,
+      "sx": 1.14,
+      "dy": 10,
+      "dur": 0.14,
       "for_hit": 4
      },
      {
       "at": {
        "step": "s4",
-       "plus": 0.26
+       "plus": 0.4
+      },
+      "do": "sfx",
+      "sfx": "splat",
+      "for_hit": 4
+     },
+     {
+      "at": {
+       "step": "s4",
+       "plus": 0.4
       },
       "do": "shake",
       "amp": 3,
-      "dur": 0.15
+      "dur": 0.12
      },
      {
       "id": "s5",
       "at": {
        "step": "s4",
-       "plus": 0.16
+       "plus": 0.25
       },
       "do": "scoop",
       "flavor": "birthday",
       "for_hit": 5,
-      "dur": 0.26,
-      "shout": "5 SCOOPS!"
+      "dur": 0.4,
+      "shout": "5 scoops!"
      },
      {
       "at": {
        "step": "s5",
-       "plus": 0.26
+       "plus": 0.4
       },
       "do": "freeze",
-      "ms": 85,
-      "for_hit": 5,
-      "unless_target_has": [
-       "flustered"
-      ]
-     },
-     {
-      "at": {
-       "step": "s5",
-       "plus": 0.26
-      },
-      "do": "freeze",
-      "ms": 140,
-      "for_hit": 5,
-      "if_target_has": [
-       "flustered"
-      ]
-     },
-     {
-      "at": {
-       "step": "s5",
-       "plus": 0.26
-      },
-      "do": "pop",
-      "asset": "rose/sugarburst",
-      "on": "target",
-      "scale": 2.1,
-      "tint": "#ffd34d",
-      "hold": 0.5,
-      "for_hit": 5,
-      "if_target_has": [
-       "flustered"
-      ]
-     },
-     {
-      "at": {
-       "step": "s5",
-       "plus": 0.26
-      },
-      "do": "sfx",
-      "sfx": "ding",
+      "ms": 50,
       "for_hit": 5
      },
      {
       "at": {
        "step": "s5",
-       "plus": 0.26
+       "plus": 0.4
       },
       "do": "foe",
-      "react": "knock",
-      "px": 18,
+      "react": "squash",
+      "sy": 0.86,
+      "sx": 1.14,
+      "dy": 10,
+      "dur": 0.14,
       "for_hit": 5
      },
      {
       "at": {
        "step": "s5",
-       "plus": 0.26
+       "plus": 0.4
+      },
+      "do": "sfx",
+      "sfx": "splat",
+      "for_hit": 5
+     },
+     {
+      "at": {
+       "step": "s5",
+       "plus": 0.4
       },
       "do": "shake",
       "amp": 3,
-      "dur": 0.15
+      "dur": 0.12
+     },
+     {
+      "at": {
+       "step": "s5",
+       "plus": 0.4
+      },
+      "do": "cam",
+      "zoom": 1.05,
+      "on": "targets",
+      "in": 0.4
+     },
+     {
+      "at": {
+       "step": "s5",
+       "plus": 0.4
+      },
+      "do": "shadow",
+      "grow": 0.3,
+      "for_hit": 6,
+      "big": true
      },
      {
       "id": "c6",
       "at": {
        "step": "s5",
-       "plus": 0.48
+       "plus": 0.85
       },
       "do": "conehat",
       "for_hit": 6,
+      "dur": 0.3
+     },
+     {
+      "at": {
+       "step": "c6",
+       "plus": 0.3
+      },
+      "do": "flash",
+      "color": "#ffffff",
+      "dur": 0.034
+     },
+     {
+      "at": {
+       "step": "c6",
+       "plus": 0.3
+      },
+      "do": "freeze",
+      "ms": 130,
+      "for_hit": 6
+     },
+     {
+      "at": {
+       "step": "c6",
+       "plus": 0.3
+      },
+      "do": "foe",
+      "react": "squash",
+      "sy": 0.72,
+      "sx": 1.28,
+      "dy": 12,
       "dur": 0.3,
-      "shout": "SUNDAE CRUSH!"
-     },
-     {
-      "at": {
-       "step": "c6",
-       "plus": 0.3
-      },
-      "do": "freeze",
-      "ms": 208,
-      "for_hit": 6,
-      "unless_target_has": [
-       "flustered"
-      ]
-     },
-     {
-      "at": {
-       "step": "c6",
-       "plus": 0.3
-      },
-      "do": "freeze",
-      "ms": 250,
-      "for_hit": 6,
-      "if_target_has": [
-       "flustered"
-      ]
-     },
-     {
-      "at": {
-       "step": "c6",
-       "plus": 0.3
-      },
-      "do": "pop",
-      "asset": "rose/sugarburst",
-      "on": "target",
-      "scale": 2.8,
-      "tint": "#ffd34d",
-      "hold": 0.7,
-      "for_hit": 6,
-      "if_target_has": [
-       "flustered"
-      ]
+      "for_hit": 6
      },
      {
       "at": {
@@ -771,7 +656,25 @@
      {
       "at": {
        "step": "c6",
-       "plus": 0.3
+       "plus": 0.43
+      },
+      "do": "detonate",
+      "shout": "...and the cone!"
+     },
+     {
+      "at": {
+       "step": "c6",
+       "plus": 0.43
+      },
+      "do": "shake",
+      "amp": 16,
+      "axis": "y",
+      "dur": 0.45
+     },
+     {
+      "at": {
+       "step": "c6",
+       "plus": 0.43
       },
       "do": "sfx",
       "sfx": "splat",
@@ -780,73 +683,56 @@
      {
       "at": {
        "step": "c6",
-       "plus": 0.3
+       "plus": 0.58
       },
-      "do": "foe",
-      "react": "knock",
-      "px": 26,
-      "for_hit": 6
-     },
-     {
-      "at": {
-       "step": "c6",
-       "plus": 0.3
-      },
-      "do": "shake",
-      "amp": 12,
-      "dur": 0.6
-     },
-     {
-      "at": {
-       "step": "c6",
-       "plus": 0.3
-      },
-      "do": "detonate"
-     },
-     {
-      "at": "proud.line",
-      "do": "say",
-      "kind": "sharing_caring"
-     },
-     {
-      "at": 9.38,
       "do": "dim",
       "amount": 0,
-      "in": 0.5
+      "in": 0.25
      },
      {
-      "at": 9.38,
+      "at": {
+       "step": "c6",
+       "plus": 0.58
+      },
       "do": "spot",
       "amount": 0,
-      "out": 0.5
+      "out": 0.25
+     },
+     {
+      "at": {
+       "step": "c6",
+       "plus": 0.58
+      },
+      "do": "wash",
+      "amount": 0,
+      "in": 0.25
+     },
+     {
+      "at": {
+       "step": "c6",
+       "plus": 0.58
+      },
+      "do": "cam",
+      "zoom": 1,
+      "on": "targets",
+      "in": 0.25
+     },
+     {
+      "at": {
+       "step": "c6",
+       "plus": 0.58
+      },
+      "do": "stepout",
+      "px": 0,
+      "in": 0.25
      }
     ],
     "setpiece": {
-     "dur": 9.98,
-     "dim": 0.62,
+     "dur": 6.7,
+     "dim": 0.65,
      "steps": []
     },
     "objects": {
-     "rose/sugarburst": {
-      "name": "Sugar crunch burst",
-      "kind": "prop",
-      "bg": "magenta",
-      "size": {
-       "h": 0.42
-      },
-      "entry": "stage-rose-sugarburst",
-      "prompt": "tools/art-library/prompts/stage-rose-sugarburst-v1.txt",
-      "words": "A comic starburst of sugar and rainbow sprinkles that pops where the scoop lands."
-     },
-     "rose/tower": {
-      "name": "Scoop tower",
-      "kind": "prop",
-      "bg": "magenta",
-      "size": {
-       "h": 0.49
-      },
-      "entry": "stage-rose-tower"
-     },
      "rose/cone": {
       "name": "Waffle cone",
       "kind": "prop",
@@ -855,6 +741,107 @@
        "h": 0.27
       },
       "entry": "stage-rose-cone"
+     },
+     "rose/proud": {
+      "name": "Proud Rose (cut-in)",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "sw": 0.2
+      },
+      "entry": "stage-rose-proud",
+      "video": "Tom's own proud video, own-rose-ic-proud-t1.mp4, frame 24: head to waist"
+     },
+     "rose/icfvanilla": {
+      "name": "Vanilla bean scoop",
+      "kind": "prop",
+      "bg": "flat",
+      "size": {
+       "h": 0.3
+      },
+      "entry": "stage-rose-icfvanilla",
+      "prompt": "tools/art-library/prompts/stage-rose-icfvanilla-v1.txt",
+      "words": "A single chunky sculpted scoop of vanilla bean ice cream with curly scalloped bottom ridges and tiny dark vanilla specks.",
+      "px": 512,
+      "group": "Battle VFX - Rose Ice Cream Fling"
+     },
+     "rose/icfstrawberry": {
+      "name": "Strawberry swirl scoop",
+      "kind": "prop",
+      "bg": "flat",
+      "size": {
+       "h": 0.3
+      },
+      "entry": "stage-rose-icfstrawberry",
+      "prompt": "tools/art-library/prompts/stage-rose-icfstrawberry-v1.txt",
+      "words": "A single chunky sculpted scoop of pastel pink strawberry swirl ice cream with glossy red berry ribbons and curly bottom ridges.",
+      "px": 512,
+      "group": "Battle VFX - Rose Ice Cream Fling"
+     },
+     "rose/icfchocolate": {
+      "name": "Dutch chocolate scoop",
+      "kind": "prop",
+      "bg": "flat",
+      "size": {
+       "h": 0.3
+      },
+      "entry": "stage-rose-icfchocolate",
+      "prompt": "tools/art-library/prompts/stage-rose-icfchocolate-v1.txt",
+      "words": "A single chunky sculpted scoop of rich Dutch chocolate ice cream with dark fudge chunks and curly ridges.",
+      "px": 512,
+      "group": "Battle VFX - Rose Ice Cream Fling"
+     },
+     "rose/icfmint": {
+      "name": "Mint chip scoop",
+      "kind": "prop",
+      "bg": "flat",
+      "size": {
+       "h": 0.3
+      },
+      "entry": "stage-rose-icfmint",
+      "prompt": "tools/art-library/prompts/stage-rose-icfmint-v1.txt",
+      "words": "A single chunky sculpted scoop of pastel mint-green ice cream studded with dark-brown chocolate chips.",
+      "px": 512,
+      "group": "Battle VFX - Rose Ice Cream Fling"
+     },
+     "rose/icfbday": {
+      "name": "Birthday cake scoop",
+      "kind": "prop",
+      "bg": "flat",
+      "size": {
+       "h": 0.3
+      },
+      "entry": "stage-rose-icfbday",
+      "prompt": "tools/art-library/prompts/stage-rose-icfbday-v1.txt",
+      "words": "A single chunky sculpted scoop of creamy birthday-cake ice cream speckled with colorful rainbow jimmies and pink frosting swirls.",
+      "px": 512,
+      "group": "Battle VFX - Rose Ice Cream Fling"
+     },
+     "rose/icfcone": {
+      "name": "Upside-down waffle cone",
+      "kind": "prop",
+      "bg": "flat",
+      "size": {
+       "h": 0.3
+      },
+      "entry": "stage-rose-icfcone",
+      "prompt": "tools/art-library/prompts/stage-rose-icfcone-v1.txt",
+      "words": "An oversized golden crosshatched waffle cone, upside-down: wide scalloped rim facing down, pointed tip facing up.",
+      "px": 512,
+      "group": "Battle VFX - Rose Ice Cream Fling"
+     },
+     "rose/icfsplat": {
+      "name": "Cream splat burst",
+      "kind": "prop",
+      "bg": "flat",
+      "size": {
+       "h": 0.3
+      },
+      "entry": "stage-rose-icfsplat",
+      "prompt": "tools/art-library/prompts/stage-rose-icfsplat-v1.txt",
+      "words": "A dynamic storybook impact burst ring of splashing pastel cream droplets, flying rainbow sprinkles and dark-brown ink motion lines.",
+      "px": 512,
+      "group": "Battle VFX - Rose Ice Cream Fling"
      }
     }
    },
@@ -864,12 +851,12 @@
     "drafted": "2026-12-01",
     "note": "Tom's approved plan of 12-01 (claude/candy-crusher-plan.md section 4), made from his own three videos: take out and announce (one video), fling and cone too (one video), proud. His clips cover all five parts; no start picture C or D was needed.",
     "engine": [
-     "Dusk over everyone but Rose, a vanilla-pink spotlight on her, and the ice cream truck jingle (silent until Tom makes the track).",
-     "The camera pushes in to 1.12 in the wind-up; at the release a cream and sprinkle streak shoots off the top, a 6 px tug, back to full.",
-     "Shadows grow under the monsters for 0.3 s; five drawn scoops drop faster and faster and stack on each head, each with a splat and a count.",
-     "After a 0.22 s beat the giant cone hat drops on the sixth hit: 5 frames of freeze, a 12 px shake, every stack bursts, SUNDAE CRUSH!.",
-     "Damage numbers grow from 1.0 to 1.45 over the six hits; no orange burst and no white flash on this move.",
-     "On a Flustered monster each hit also gets the gold sugar burst and a longer freeze, as before."
+     "A diagonal cut-in with proud Rose and ICE CREAM FLING (0.65 s); then dusk over the others, a pink spotlight, a step out and a 1.35 camera on Rose.",
+     "The five held scoops are coloured by the game. At the release the camera whips up 40 px, a cream flash, and five scoop pictures streak off the top.",
+     "Enemy cam (up to 1.22) with a pink sky wash and shadows; five big scoop pictures drop 240 ms apart, squash the monster, splat and stack on its head.",
+     "Counts 1 scoop! to 5 scoops! step up beside the stack; damage numbers sit on the front shoulder and grow 1.0 to 1.3.",
+     "A 450 ms pause, then the giant upside-down cone jams over the stack: flash, 130 ms freeze, big squash, ...and the cone!, 16 px shake, everything bursts.",
+     "Lights, wash and camera fade in 250 ms and Rose slides home; the move ends about 6.7 s. Scoops, cone and splat are Art Library pictures."
     ]
    }
   }
@@ -947,6 +934,12 @@
    "at": "2026-12-02T01:30:00Z",
    "by": "claude",
    "what": "sundaestack1 (Tom's work order of 12-01): Slapstick Sundae Stack. Solo spotlight and a 1.12 camera push, a launch streak with a 6 px tug, the wait after the throw cut from 1.25 s to 0.30 s, five drawn scoops that drop at 280, 230, 190 and 160 ms and stack on each monster, the cone hat with 5 frames of freeze and a 12 px shake, every stack bursting at once, growing damage numbers and scoop counters. No video, picture or part speed changed."
+  },
+  {
+   "rev": 12,
+   "at": "2026-12-02T02:30:00Z",
+   "by": "claude",
+   "what": "icfinisher1 (Tom's second work order of 12-01): the three-act finisher. Cut-in, step out and 1.35 camera, held scoops coloured by the game, scoop, cone and splat pictures from the Art Library instead of drawn shapes, enemy cam, squash, counts, the cone slam with ...and the cone!, exit at about 6.7 s. The proud part and its line are out of the timeline; no video or part speed changed."
   }
  ]
 }

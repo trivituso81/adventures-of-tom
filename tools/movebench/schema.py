@@ -7,14 +7,14 @@ ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB=os.path.join(ROOT,'data','stage2','vfx-library-v11.json')
 EXTRA_FX=['vfx_red_stud_led_ping']
 MOTIONS=['strike','cast','throw','give']
-STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','cutin','say','status','guest','spot','sprinkles','music','cam','streak','shadow','scoop','conehat','detonate']   # sundaestack1: the drawn show of Ice Cream Fling (engine/b3-sundae.js): cam (a zoom about the mover, a tug), streak, shadow, scoop (a drawn scoop that stacks on its monster), conehat, detonate; candystageb: spot (a spotlight on the mover), sprinkles (a rain of them over the whole screen), music (a Music Library track plays as a jingle); candystagea: status (the move shows its held status beat now) and guest (another person stands beside the mover and plays her own videos); movefile1; nerdstoss1: say (the mover speaks one of their lines): freeze (a hold on one hit) and cutin (the close-up banner)
+STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','cutin','say','status','guest','spot','sprinkles','music','cam','stepout','wash','launch','shadow','scoop','conehat','detonate']   # sundaestack1: the drawn show of Ice Cream Fling (engine/b3-sundae.js): cam (a zoom about the mover, a tug), streak, shadow, scoop (a drawn scoop that stacks on its monster), conehat, detonate; candystageb: spot (a spotlight on the mover), sprinkles (a rain of them over the whole screen), music (a Music Library track plays as a jingle); candystagea: status (the move shows its held status beat now) and guest (another person stands beside the mover and plays her own videos); movefile1; nerdstoss1: say (the mover speaks one of their lines): freeze (a hold on one hit) and cutin (the close-up banner)
 ON_WORDS=['auto','target','each_target','self','each_ally','field']
 APPROACH=['auto','stay','run']
 SECTIONS=['start','body','timing','stage','effects','answer','note','assembly']
 WHO_PARAMS={'chainTargets','dualFlavor','targetIds','targetId','allyIds','targetAllyIds','targetAllyId','startPos','endPos','targetEnemyId','rewindAllyId','offenderEnemyId'}
 # the ranges of plan section b.2 for a stage step's numbers
-STEP_RANGE={'dur':(0.05,6),
-  'hold':(0.1,8),'ms':(20,500),'in':(0.05,4),'out':(0.05,4),'arc':(0,120),'amp':(0,12),'amount':(0,0.95),'size':(1,4),'px':(0,40),'n':(1,120)}
+STEP_RANGE={'dur':(0.03,6),
+  'hold':(0.1,8),'ms':(20,500),'in':(0.05,4),'out':(0.05,4),'arc':(0,120),'amp':(0,16),'amount':(0,0.95),'size':(1,4),'px':(0,40),'n':(1,120)}
 LASTING_DO=['place','hover','surround','glow']
 EM_DASH=chr(0x2014)
 def split_top(s):
@@ -149,14 +149,21 @@ def check_stage(st,path,C,E,W):
                 if kk in s and not(isinstance(s[kk],list) and s[kk] and all(isinstance(x,str) and x for x in s[kk])): E.append('%s.%s: a list of status ids'%(q,kk))
             # sundaestack1
             if s.get('do')=='scoop' and s.get('flavor') not in ('vanilla','strawberry','chocolate','mint','birthday'): E.append(q+'.flavor: vanilla, strawberry, chocolate, mint or birthday')
-            if 'shout' in s and not(s.get('do') in ('scoop','conehat') and isinstance(s['shout'],str) and 0<len(s['shout'])<=18): E.append(q+'.shout: the counter words of a scoop or the cone, up to 18 letters')
+            if 'shout' in s and not(s.get('do') in ('scoop','detonate') and isinstance(s['shout'],str) and 0<len(s['shout'])<=18): E.append(q+'.shout: the words of a scoop or of the burst, up to 18 letters')
             if s.get('do')=='cam':
                 if 'zoom' in s and not(isnum(s['zoom']) and 1<=s['zoom']<=1.5): E.append(q+'.zoom: 1 (the full field) to 1.5')
-                if 'tug' in s and not(isnum(s['tug']) and 0<s['tug']<=12): E.append(q+'.tug: up to 12 pixels')
+                if 'tug' in s and not(isnum(s['tug']) and 0<s['tug']<=48): E.append(q+'.tug: up to 48 pixels')
+                if 'on' in s and s['on'] not in ('self','targets'): E.append(q+'.on: self or targets')
                 if 'zoom' not in s and 'tug' not in s: E.append(q+': a cam step has a zoom, a tug or both')
+            if s.get('do')=='stepout' and not(isnum(s.get('px')) and 0<=s['px']<=60): E.append(q+'.px: 0 to 60 pixels out of the line')
+            if s.get('do')=='wash' and 'rgb' in s and not(isinstance(s['rgb'],str) and re.match(r'^\d{1,3},\d{1,3},\d{1,3}$',s['rgb'])): E.append(q+'.rgb: the wash colour as r,g,b')
+            if 'big' in s and not(s.get('do')=='shadow' and s['big'] is True): E.append(q+'.big: true, on a shadow step')
+            if s.get('do')=='foe' and any(k in s for k in ('sy','sx','dy')) and not(s.get('react')=='squash' and isnum(s.get('sy')) and .4<=s['sy']<=1 and isnum(s.get('sx',1)) and 1<=s.get('sx',1)<=1.6 and isnum(s.get('dy',0)) and 0<=s.get('dy',0)<=24): E.append(q+': a squash names sy (0.4 to 1), sx (1 to 1.6) and dy (0 to 24 pixels)')
+            if 'axis' in s and not(s.get('do')=='shake' and s['axis'] in ('x','y')): E.append(q+'.axis: x or y, on a shake')
+            if 'story' in s and not(s.get('do')=='cutin' and s['story'] is True): E.append(q+'.story: true, on a cut-in (storybook lettering, the bust inside the band)')
             if 'grow' in s and not(s.get('do')=='shadow' and isnum(s['grow']) and .05<=s['grow']<=2): E.append(q+'.grow: seconds, on a shadow step')
             if 'solo' in s and not(s.get('do')=='dim' and s['solo'] is True): E.append(q+'.solo: true, on a dim step (the dim covers the other family members)')
-            if 'rgb' in s and not(s.get('do')=='spot' and isinstance(s['rgb'],str) and re.match(r'^\d{1,3},\d{1,3},\d{1,3}$',s['rgb'])): E.append(q+'.rgb: the spotlight colour as r,g,b')
+            if 'rgb' in s and s.get('do')!='wash' and not(s.get('do')=='spot' and isinstance(s['rgb'],str) and re.match(r'^\d{1,3},\d{1,3},\d{1,3}$',s['rgb'])): E.append(q+'.rgb: the spotlight colour as r,g,b')
             if s.get('do')=='cutin' and not s.get('asset'): E.append(q+'.asset: a cut-in needs the object that is its close-up picture')
             if s.get('do')=='music' and not(s.get('stop') is True or (isinstance(s.get('track'),str) and re.match(r'^[a-z0-9_]+$',s['track']))): E.append(q+'.track: a music step names a Music Library track id, or has stop: true')
             if s.get('do')=='say' and not(isinstance(s.get('kind'),str) and s['kind']): E.append(q+'.kind: a say step names the line kind (a key of the mover in data/lines.js)')
@@ -217,9 +224,9 @@ def check_stage(st,path,C,E,W):
         q='%s.objects.%s'%(path,oid)
         if not isinstance(o,dict): E.append(q+': must be an object'); continue
         for k in o:
-            if k not in ('name','kind','bg','size','loop','entry','prompt','motion','words','video'): E.append('%s: unknown field %s'%(q,k))
+            if k not in ('name','kind','bg','size','loop','entry','prompt','motion','words','video','px','group'): E.append('%s: unknown field %s'%(q,k))
         if o.get('kind') not in ('prop','obj'): E.append(q+'.kind: prop or obj')
-        if o.get('bg') not in ('magenta','black'): E.append(q+'.bg: magenta or black')
+        if o.get('bg') not in ('magenta','black','flat'): E.append(q+'.bg: magenta, black or flat (a picture on another flat colour, icfinisher1)')
         sz=o.get('size')
         if not (isinstance(sz,dict) and len(sz)==1 and (isnum(sz.get('h')) or isnum(sz.get('sw')))): E.append(q+'.size: {h} or {sw}')
         if not isinstance(o.get('name'),str) or not o['name']: E.append(q+'.name: needs words')
@@ -314,7 +321,7 @@ def check_assembly(A,path,C,E,W):
             for k in t:
                 if k not in ('approach','approachSec','returnSec','gap','hits','spark','popScale'): E.append('%s: unknown field %s'%(p,k))
             if 'spark' in t and t['spark'] is not False: E.append(p+'.spark: false (the move draws its own splat: no orange damage burst, no white flash) or absent')   # sundaestack1
-            if 'popScale' in t and not(isinstance(t['popScale'],list) and len(t['popScale'])==2 and all(isnum(x) and .5<=x<=2 for x in t['popScale'])): E.append(p+'.popScale: [first, last], the size of the damage number from the first hit to the last, 0.5 to 2')
+            if 'popScale' in t and not(isinstance(t['popScale'],list) and 2<=len(t['popScale'])<=12 and all(isnum(x) and .5<=x<=2 for x in t['popScale'])): E.append(p+'.popScale: [first, last], or one size per hit, the size of the damage number, 0.5 to 2')
             if 'approach' in t and t['approach'] not in APPROACH: E.append(p+'.approach: auto, stay or run')
             for k,lo,hi in (('approachSec',.15,1.2),('returnSec',.15,1.2),('gap',.15,.8)):
                 if k in t: _rng(t[k],lo,hi,p+'.'+k,E)

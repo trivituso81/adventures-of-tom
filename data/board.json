@@ -16056,8 +16056,8 @@
    "col": "up",
    "theme": "Battle Animations",
    "ask": "voice",
-   "title": "Make the Ice Cream Fling jingle and two Rose lines",
-   "next": "1. Open ADMIN > MUSIC LIBRARY (or tap Open the truck jingle on this card), find the track icecream_truck (a 10 second tinkling music box ice cream truck tune, it says Not made yet), press Generate, listen, then Use the take you like. 2. Open ADMIN > VOICE LIBRARY (tap Open the Rose lines), search Ice cream for EVERYBODY and then Sharing is caring (both are Rose, in the No clip yet list), make a take of each, keep one per line, then press Send my takes to Claude. Until you do, Ice Cream Fling plays with no jingle and the stand-in voice for the two lines. Doing this starts Claude card c-icecream-sound, which wires them in and checks the move in a real fight.",
+   "title": "Make the Ice Cream Fling jingle and Rose's line",
+   "next": "1. Open ADMIN > MUSIC LIBRARY (or tap Open the truck jingle on this card), find the track icecream_truck (a tinkling music box ice cream truck tune; the move now runs about 7 seconds and the tune is cut off when it ends, it says Not made yet), press Generate, listen, then Use the take you like. 2. Open ADMIN > VOICE LIBRARY (tap Open the Rose lines), search Ice cream for EVERYBODY (Rose, in the No clip yet list), make a take, keep one, then press Send my takes to Claude. (Sharing is caring is no longer in the move.) Until you do, Ice Cream Fling plays with no jingle and the stand-in voice for the line. Doing this starts Claude card c-icecream-sound, which wires them in and checks the move in a real fight.",
    "blocks": [
     "c-icecream-sound"
    ],
@@ -16083,6 +16083,10 @@
     {
      "d": "2026-12-01",
      "t": "Created by candystageb (card c-candycrusher-stage): Ice Cream Fling is built and plays silent until the jingle exists, with two new Rose lines on the stand-in voice."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "icfinisher1: the move is about 6.7 s now and the closing line Sharing is caring is out, so this card asks for the jingle and one line."
     }
    ],
    "chat": {
@@ -16461,6 +16465,10 @@
     {
      "d": "2026-12-01",
      "t": "Shipped as sundaestack1: Rose's Ice Cream Fling is the Slapstick Sundae Stack: scoops pile up on the monsters and a giant cone hat bursts them all"
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom failed this build (17:48) and sent a second work order: card c-icfinisher."
     }
    ],
    "chat": {
@@ -16473,7 +16481,7 @@
   {
    "id": "t-sundaestack-play",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "fyi": true,
@@ -16490,8 +16498,14 @@
     {
      "d": "2026-12-01",
      "t": "Made by sundaestack1 (card c-sundaestack)."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom (17:48, in chat): \"FAIL. use this new work order to revise\". Closed; the second work order is card c-icfinisher, and your next look is card t-icf-play after the pictures."
     }
-   ]
+   ],
+   "done": "2026-12-01",
+   "answer": "Something is wrong"
   },
   {
    "id": "c-sundaestack-purge",
@@ -16499,8 +16513,8 @@
    "lane": "claude",
    "col": "up",
    "theme": "Battle Animations",
-   "title": "Purge the old painted scoop Ice Cream Fling no longer draws",
-   "next": "Removes the painted scoop picture (rose/scoop: its baked file, Art Library entry stage-rose-scoop, prompt and job), now that the game draws the scoops itself. Needs nothing from you.",
+   "title": "Purge the old scoop, tower and proud clip of Ice Cream Fling",
+   "next": "Removes what Ice Cream Fling no longer draws: the old painted scoop picture (rose/scoop), the flown scoop tower (rose/tower) and the proud body clip (rose_ic_proud; the proud video itself stays, the cut-in picture is cut from it). Needs nothing from you.",
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-12-01",
@@ -16513,16 +16527,140 @@
     {
      "d": "2026-12-01",
      "t": "Made by sundaestack1: the move file no longer names rose/scoop, but data/stage/rose-scoop.js, its art file, data/guide-anims.json, the Art Library entry and tools/art-library/wangen-jobs.json still do, so it is its own change."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "icfinisher1 widened this card: the flown tower and the proud body clip are unused too."
     }
    ],
    "prompt": {
-    "what": "Removes the old painted scoop picture and everything that still names it, now that nothing in the game draws it.",
+    "what": "Removes the old scoop picture, the flown tower and the proud body clip, now that Ice Cream Fling no longer draws them.",
     "before": [
      "Nothing: this card needs nothing from you first."
     ],
     "model": "Claude Sonnet 5.5 (row B: the list is written and the tests catch a missed reference)",
     "effort": "medium (steps are known)",
-    "text": "Read CLAUDE.md, card c-sundaestack-purge in data/board.json and the sundaestack1 entry of docs/CHANGES.md. Your first push is the commit \"board: start c-sundaestack-purge\". Ice Cream Fling now draws its scoops in code (engine/b3-sundae.js), so the stage object rose/scoop is unused. Remove data/stage/rose-scoop.js and its script tag, its picture under art/stage/, the Art Library entry stage-rose-scoop with its prompt file, and every row that names it in data/guide-anims.json, data/guide-manifest.json and tools/art-library/wangen-jobs.json (rebuild generated files with their own tools, never by hand). Keep rose/sugarburst, rose/tower and rose/cone: they are still drawn. Then grep for rose/scoop, rose-scoop and stage-rose-scoop and confirm zero references outside docs/CHANGES.md, run python3 -I tools/movebench/assembly_test.py, python3 -I tools/guidegen/purge_test.py and node tools/art-library/validate.js, write the build heading sundaepurge in docs/CHANGES.md and ship with python3 tools/ship.py sundaepurge. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md, card c-sundaestack-purge in data/board.json and the icfinisher1 entry of docs/CHANGES.md. Your first push is the commit \"board: start c-sundaestack-purge\". Ice Cream Fling (data/moves/move-double-lamby-return-cart-blitz.json) now uses only the stage objects rose/cone, rose/proud and the seven rose/icf* pictures, and the clips rose_ic_take and rose_ic_fling. Remove what it left behind: (1) rose/scoop: data/stage/rose-scoop.js and its script tag, its picture under art/stage/, the Art Library entry stage-rose-scoop with its prompt file, and every row that names it in data/guide-anims.json, data/guide-manifest.json and tools/art-library/wangen-jobs.json; (2) rose/tower: data/stage/rose-tower.js, its script tag, its picture under art/stage/ and art/raw/stage/, and the tower half of tools/clip-bake/cut_icecream.py (the cone half stays: rose/cone is still flown); (3) the body clip rose_ic_proud: data/clips/rose-ic-proud.js, its script tag and art/clips/rose-ic-proud.webp, and any test or list that names the clip (art/raw/clips/own-rose-ic-proud-t1.mp4 and art/raw/stage/rose-proud.png STAY: they are Tom's source and the cut-in picture's source). Rebuild generated files with their own tools, never by hand. Then grep for rose/scoop, rose-scoop, stage-rose-scoop, rose/tower, rose-tower and rose_ic_proud and confirm zero references outside docs/CHANGES.md and the claude/ notes, run python3 -I tools/movebench/assembly_test.py, python3 -I tools/guidegen/purge_test.py, node tools/art-library/validate.js and python3 tools/smoke.py, write the build heading sundaepurge in docs/CHANGES.md and ship with python3 tools/ship.py sundaepurge. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "c-icfinisher",
+   "tag": "icfinisher1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Ice Cream Fling: the three-act finisher (second work order)",
+   "next": "Shipped as build icfinisher1: the cut-in, the step out and 1.35 camera, the held scoops coloured by the game (check passed), the enemy cam, squash, counts, the cone slam with ...and the cone!, and the exit at 6.7 s. The scoops, cone and splat are seven Art Library pictures that are not made yet: card t-icf-pictures.",
+   "blocks": [],
+   "after": "t-icf-pictures",
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "prompt": {
+    "what": "Builds the three-act finisher of Ice Cream Fling from Tom's second work order.",
+    "before": [
+     "Nothing: this card needs nothing from you first."
+    ],
+    "model": "Claude Fable 5.2 (row E, condition 3: Tom asked for Fable in the work order)",
+    "effort": "high (Tom's work order names it)",
+    "text": "Read CLAUDE.md, card c-icfinisher in data/board.json and the icfinisher1 entry of docs/CHANGES.md, then finish what the card's next step says is left. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "New card from Tom's message of 17:48: \"FAIL. use this new work order to revise\" (work order: 7 Art Library props, held-scoop colours, a 3-act finisher of about 6.7 s, $2.00 picture cap)."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Built and tested. Held-scoop colours: PASS. Measured: release 3.65 s, first scoop 0.15 s after the launch, hits 250 ms apart, 450 ms pause, cone contact 5.93 s, burst 6.07 s, end 6.7 s; camera 1.35, then up to 1.22 on the monsters (1.17 on Pond Grump, about 1.0 on The Big One), 1.05 in the pause, 1.0 at the end. $0.00 spent: the 7 pictures wait for Tom's tap."
+    }
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDrCA5vn6KJNgoSWsu",
+    "opening": "\"FAIL. use this new work order to revise\""
+   }
+  },
+  {
+   "id": "t-icf-pictures",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "pictures",
+   "title": "Generate the 7 Ice Cream Fling pictures",
+   "next": "Tap Generate all 7 pictures on this card (or open ADMIN > ART LIBRARY > Props > Battle VFX - Rose Ice Cream Fling and press Generate on each): five scoops (vanilla on slate blue, strawberry, chocolate and mint on grey, birthday cake on slate blue), the upside-down waffle cone (wide rim down, tip up, on grey) and the cream splat ring (on slate blue). Approve each one that is a single clean object on its flat background with nothing else in the picture; Reject one that has a cone under a scoop, a cone the wrong way up, a shadow or a second object. Approving all seven puts them in the game by itself and starts Claude card c-icf-check, which looks at them in a fight and hands you the play card.",
+   "done_when": {
+    "art_approved": [
+     "stage-rose-icfvanilla",
+     "stage-rose-icfstrawberry",
+     "stage-rose-icfchocolate",
+     "stage-rose-icfmint",
+     "stage-rose-icfbday",
+     "stage-rose-icfcone",
+     "stage-rose-icfsplat"
+    ]
+   },
+   "links": [
+    {
+     "to": "art",
+     "ids": [
+      "stage-rose-icfvanilla",
+      "stage-rose-icfstrawberry",
+      "stage-rose-icfchocolate",
+      "stage-rose-icfmint",
+      "stage-rose-icfbday",
+      "stage-rose-icfcone",
+      "stage-rose-icfsplat"
+     ],
+     "label": "Open the 7 Ice Cream Fling pictures"
+    }
+   ],
+   "blocks": [
+    "c-icf-check"
+   ],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDrCA5vn6KJNgoSWsu",
+    "opening": "\"FAIL. use this new work order to revise\""
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Made by icfinisher1 (card c-icfinisher): the scoops, cone and splat of the new Ice Cream Fling are pictures now. Until they are approved the Battle Lab shows pink NOT FINAL boxes for them."
+    }
+   ]
+  },
+  {
+   "id": "c-icf-check",
+   "tag": "icfcheck",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "title": "Ice Cream Fling: check the 7 pictures in a fight",
+   "next": "Waits on your 7 approved pictures (card t-icf-pictures). Then it looks at them in real fights (size, which way up, the cutout edges), fixes what is off and hands you the play card. (It adds that play card, t-icf-play, when it ships.)",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "",
+    "opening": "added by icfinisher1"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Made by icfinisher1 (card c-icfinisher)."
+    }
+   ],
+   "prompt": {
+    "what": "Looks at the seven approved Ice Cream Fling pictures in real fights, fixes sizes or cutouts that are off, and hands Tom the play card.",
+    "before": [
+     "Approve all seven pictures on card t-icf-pictures. That moves this card to Up next."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the move is built, the steps are written and the tests catch mistakes)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md, card c-icf-check in data/board.json and the icfinisher1 entry of docs/CHANGES.md. Your first push is the commit \"board: start c-icf-check\". Tom approved the seven pictures of Rose's Ice Cream Fling (Art Library entries stage-rose-icfvanilla, icfstrawberry, icfchocolate, icfmint, icfbday, icfcone, icfsplat); the art-bake Action bakes each to art/stage/rose-icf*.webp and data/stage/rose-icf*.js with a script tag. First confirm all seven data/stage/rose-icf*.js files and tags exist on main (if one is missing, read the art-bake run's log and bake it with tools/clip-bake/bake_stage.py --kind prop --bg flat --px 512, as art_bake.py does). Look at each baked picture: a clean cutout with no slate-blue or grey rim and no missing cream edge (the flood cutout is cut_flood in tools/clip-bake/bake_stage.py); the cone's wide rim is at the bottom and its tip at the top. Then play the move in the Battle Lab on NEW 6 THE BIG ONE and NEW 3 POND GRUMP AND MUDLING in portrait (430 by 860) and look at frames at the launch, each landing, the cone slam and the burst: the scoops sit on the monster's head and read as about a third of its width, the cone covers the stack, the splat reads, nothing is cut off by the top edge, the counts and the numbers do not sit on each other. Sizes and places are in b3sdGeo, b3sdSeat and b3sdHatRest of engine/b3-sundae.js; change only what the frames show is off, by the smallest change. Run python3 -I tools/movebench/assembly_test.py (the real game must now play the parts) and python3 tools/smoke.py. Then add Tom's card t-icf-play (lane tom, ask animations, fyi true) and set this card's `after` to t-icf-play: on his phone, ADMIN > BATTLE LAB > NEW 6: THE BIG ONE, Rose's turn, Ice Cream Fling, then NEW 3; what to look at: the cut-in, the coloured scoops on her cone, the scoops stacking, the cone slam and ...and the cone!, and that it ends without a hang. Write the build heading icfcheck in docs/CHANGES.md and ship with python3 tools/ship.py icfcheck. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
   },
   {
