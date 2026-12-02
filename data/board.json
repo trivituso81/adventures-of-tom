@@ -17585,9 +17585,13 @@
      "t": "Part shipped as prankster2a: Sneaky Nose Boop and Supersonic Raspberry play as parts from Tom's own videos; Pbbbbbt! is wired"
     },
     {
-     "at": "2026-12-01T22:00:00Z",
      "by": "claude",
-     "text": "prankster2b shipped: Bait & Switch next-turn part as parts. Missing: lob clip, B1, R1. Kit description still mentions the worn Lamby hiding (not edited)."
+     "t": "prankster2b shipped: Bait & Switch next-turn part as parts. Missing: lob clip, B1, R1. Kit description still mentions the worn Lamby hiding (not edited).",
+     "d": "2026-12-01"
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Part shipped as prankster2b: Backup-Lamby Bait & Switch: the leap-out turn plays as parts from Tom's video; two lines wired"
     }
    ],
    "after": "nothing for Tom: c-prankster2"
@@ -17809,10 +17813,11 @@
    "url": "https://claude.ai/code/session_01RXeukFpaU2eCL38gx77zUA",
    "title": "Build Rose's four Prankster moves from Tom's own clips",
    "first": "2026-12-01T20:02:25-08:00",
-   "last": "2026-12-01T20:35:25-08:00",
+   "last": "2026-12-01T20:44:20-08:00",
    "tags": [
     "board-prankster2",
-    "prankster2a"
+    "prankster2a",
+    "prankster2b"
    ],
    "cards": [
     "c-prankster2",
@@ -26133,8 +26138,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "4d6184a661c4e9da9aa83ae8a5cd38431ce77831",
- "synced_at": "2026-12-02T04:36:33+00:00",
+ "synced": "8edc334d5e74114083e3e8032c9fcdd8f346b959",
+ "synced_at": "2026-12-02T04:45:10+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
