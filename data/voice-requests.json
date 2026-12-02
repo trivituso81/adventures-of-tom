@@ -1,4 +1,22 @@
 {
- "requests": [],
+ "requests": [
+  {
+   "kind": "tts",
+   "line": "b|rose|Miss Cathy, can I have a snack?",
+   "voice_id": "ocZQ262SsZb9RIxcQBOj",
+   "fallback_ids": [],
+   "text": "[six-year-old, begging] Miss Cathy, can I have a snack?",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.85,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[six-year-old, begging] Miss Cathy, can I have a snack?",
+   "at": 1796176313477,
+   "rid": "r1796176313477-pm3"
+  }
+ ],
  "cancel": []
 }
