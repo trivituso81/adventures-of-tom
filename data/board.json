@@ -58,6 +58,38 @@
  ],
  "cards": [
   {
+   "id": "c-cathyvoice2",
+   "tag": "cathyvoice2",
+   "title": "Ms. Cathy: older Long Island voice (Deedee's)",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "prog",
+   "next": "Shipped as cathyvoice2: Ms. Cathy uses Deedee's voice with an older Long Island accent in her take directions.",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "after": "t-cathytake1",
+   "prompt": {
+    "what": "Tom (12-02): she should have more of an old lady voice with a Long Island accent.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Haiku 5.5",
+    "effort": "medium",
+    "text": "Read CLAUDE.md. Change the cathy entry in data/dialog-cast.js to from:'deedee' and add an older Long Island accent for cathy in the ACCENT and ACCENT_HAS maps in tools/voice-library/make-index.js. Rebuild with python3 tools/voice-library/rebuild.py, run smoke, and ship with python3 tools/ship.py cathyvoice2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDXMKfriFUmmM6Mngh",
+    "opening": "she should have more of an old lady voice with a long island accent"
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Tom: \"she should have more of an old lady voice with a long island accent\" (Ms. Cathy)."
+    }
+   ]
+  },
+  {
    "id": "c-cathyvoice1",
    "tag": "cathyvoice1",
    "title": "Ms. Cathy uses Amy's voice (no new ElevenLabs voice)",
