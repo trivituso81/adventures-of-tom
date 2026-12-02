@@ -7,7 +7,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB=os.path.join(ROOT,'data','stage2','vfx-library-v11.json')
 EXTRA_FX=['vfx_red_stud_led_ping']
 MOTIONS=['strike','cast','throw','give']
-STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','cutin','say','status','guest','spot','sprinkles','music','cam','stepout','wash','launch','shadow','scoop','conehat','detonate','heart']   # sundaestack1: the drawn show of Ice Cream Fling (engine/b3-sundae.js): cam (a zoom about the mover, a tug), streak, shadow, scoop (a drawn scoop that stacks on its monster), conehat, detonate; candystageb: spot (a spotlight on the mover), sprinkles (a rain of them over the whole screen), music (a Music Library track plays as a jingle); candystagea: status (the move shows its held status beat now) and guest (another person stands beside the mover and plays her own videos); movefile1; nerdstoss1: say (the mover speaks one of their lines): freeze (a hold on one hit) and cutin (the close-up banner)
+STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','cutin','say','status','guest','spot','sprinkles','music','cam','stepout','hop','wash','launch','shadow','scoop','conehat','detonate','heart']   # sundaestack1: the drawn show of Ice Cream Fling (engine/b3-sundae.js): cam (a zoom about the mover, a tug), streak, shadow, scoop (a drawn scoop that stacks on its monster), conehat, detonate; candystageb: spot (a spotlight on the mover), sprinkles (a rain of them over the whole screen), music (a Music Library track plays as a jingle); candystagea: status (the move shows its held status beat now) and guest (another person stands beside the mover and plays her own videos); movefile1; nerdstoss1: say (the mover speaks one of their lines): freeze (a hold on one hit) and cutin (the close-up banner)
 ON_WORDS=['auto','target','each_target','self','each_ally','field','most_hurt']
 APPROACH=['auto','stay','run']
 SECTIONS=['start','body','timing','stage','effects','answer','note','assembly']
@@ -122,11 +122,13 @@ def check_stage(st,path,C,E,W):
                 q='%s.guests.%s'%(path,gid)
                 if not(isinstance(g,dict) and re.match(r'^[a-z][a-z_]*$',gid)): E.append(q+': must be an object named in lowercase letters'); continue
                 for k in g:
-                    if k not in ('name','dx','dy','rows','hand','sparkle','sparkle_scale','tint'): E.append('%s: unknown field %s'%(q,k))
+                    if k not in ('name','dx','dy','rows','hand','sparkle','sparkle_scale','sparkle_blend','sparkle_dur','sparkle_grow','under','tint'): E.append('%s: unknown field %s'%(q,k))
                 if not isinstance(g.get('name'),str) or not g['name']: E.append(q+'.name: needs words')
-                for k,(lo,hi) in {'dx':(-300,300),'dy':(-40,40),'rows':(20,200),'sparkle_scale':(0.5,8)}.items():
+                for k,(lo,hi) in {'dx':(-300,300),'dy':(-40,40),'rows':(20,200),'sparkle_scale':(0.5,8),'sparkle_dur':(0.2,2),'under':(0,1)}.items():
                     if k in g: _rng(g[k],lo,hi,q+'.'+k,E) if isnum(g[k]) else E.append(q+'.'+k+': a number')
                 if 'hand' in g and not(isinstance(g['hand'],list) and len(g['hand'])==2 and all(isnum(x) and -60<=x<=160 for x in g['hand'])): E.append(q+'.hand: [rows right of her middle, rows above her feet]')
+                if 'sparkle_blend' in g and g['sparkle_blend'] not in ('add','normal'): E.append(q+'.sparkle_blend: add or normal')
+                if 'sparkle_grow' in g and g['sparkle_grow'] is not True: E.append(q+'.sparkle_grow: true')
                 if 'tint' in g and not(isinstance(g['tint'],str) and re.match(r'^#[0-9a-fA-F]{6}$',g['tint'])): E.append(q+'.tint: a colour like #ffe9a8')
     objs=st.get('objects') or {}
     if not isinstance(objs,dict): E.append(path+'.objects: must be an object'); objs={}
@@ -155,6 +157,7 @@ def check_stage(st,path,C,E,W):
                 if 'tug' in s and not(isnum(s['tug']) and 0<s['tug']<=48): E.append(q+'.tug: up to 48 pixels')
                 if 'on' in s and s['on'] not in ('self','targets'): E.append(q+'.on: self or targets')
                 if 'zoom' not in s and 'tug' not in s: E.append(q+': a cam step has a zoom, a tug or both')
+            if s.get('do')=='hop' and not(s.get('on') in ('carrier','self','target') and isnum(s.get('px')) and 4<=s['px']<=24 and (s.get('dur') is None or (isnum(s['dur']) and .1<=s['dur']<=1))): E.append(q+': a hop names who (carrier, self or target), px (4 to 24) and dur (0.1 to 1 second)')
             if s.get('do')=='stepout' and not(isnum(s.get('px')) and 0<=s['px']<=60): E.append(q+'.px: 0 to 60 pixels out of the line')
             if s.get('do')=='wash' and 'rgb' in s and not(isinstance(s['rgb'],str) and re.match(r'^\d{1,3},\d{1,3},\d{1,3}$',s['rgb'])): E.append(q+'.rgb: the wash colour as r,g,b')
             if 'big' in s and not(s.get('do')=='shadow' and s['big'] is True): E.append(q+'.big: true, on a shadow step')

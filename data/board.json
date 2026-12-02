@@ -15970,7 +15970,7 @@
    "title": "Finish Chocolate Sharesies: bake, wire, purge old Giddyup",
    "next": "Done by sharesiesbake: Chocolate Sharesies plays from its own parts in a real fight (Rose's two clips, Ms. Cathy's toss video, the bar and the splat), without the wave (your 15:48 note). The old plain row, the comet and the ONE FOR YOU! words are gone. Your play card is t-sharesies-play.",
    "blocks": [],
-   "after": "t-sharesies-play",
+   "after": "t-sharesies-play2",
    "created": "2026-12-01",
    "changed": "2026-12-01",
    "history": [
@@ -16930,9 +16930,9 @@
    "col": "prog",
    "theme": "Battle Animations",
    "title": "Ms. Cathy appears and leaves in a puff of smoke",
-   "next": "Waits for your approval of the smoke puff picture (card t-sharesies-puff). Then puts it in the move in place of the sparkle, tuned, and hands you a play card.",
+   "next": "Done by sharesiessmoke: the smoke puff replaces the starburst, plus POWER UP!, the 14 px ally hop, the monster squash and a bigger shake from Tom's pasted work order (Tom chose to keep Ms. Cathy). Your play card is t-sharesies-play2.",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "t-sharesies-play2",
    "created": "2026-12-01",
    "changed": "2026-12-01",
    "history": [
@@ -16947,6 +16947,10 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom pasted a work order that removes Ms. Cathy; asked which, he chose \"Keep Ms. Cathy (Recommended)\" (fold in POWER UP!, ally hop, shake, squash, steam, TOASTY, 4.5 s). Kept 7 s (his 12-01 rule); steam and TOASTY need new pictures, not done."
     }
    ],
    "prompt": {
@@ -17538,6 +17542,29 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "t-sharesies-play2",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "title": "Play Chocolate Sharesies again: smoke, distance, POWER UP!",
+   "next": "Open ADMIN > BATTLE GUIDE, find Rose's Chocolate Sharesies (Candy Crusher, Skill 2), press PLAY and watch it once. Look at: Ms. Cathy popping in and out of a giant puff of smoke, standing a few yards back from Rose and clear of the monsters, POWER UP! over the family member who gets the first bar (with a small hop), the monster squashing and then flying back at the smack. Tap All good, or Something is wrong and say what you saw.",
+   "blocks": [],
+   "fyi": true,
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "",
+    "opening": "added by sharesiesbake"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Made by sharesiessmoke from Tom's notes (12-01 18:18, and the work order he pasted, answered: keep Ms. Cathy)."
+    }
+   ]
   }
  ],
  "sessions": [

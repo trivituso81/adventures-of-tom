@@ -87,9 +87,12 @@
        24.8,
        88.8
       ],
-      "sparkle": "rose/sugarburst",
-      "sparkle_scale": 2.6,
-      "tint": "#ffe9a8"
+      "sparkle": "cathy/puff",
+      "sparkle_scale": 3.4,
+      "sparkle_blend": "normal",
+      "sparkle_dur": 0.9,
+      "sparkle_grow": true,
+      "under": 0.35
      }
     },
     "steps": [
@@ -100,7 +103,7 @@
      },
      {
       "id": "arrive",
-      "at": 0.8,
+      "at": 0.5,
       "do": "guest",
       "guest": "cathy",
       "op": "arrive"
@@ -223,11 +226,22 @@
        "plus": 0.38
       },
       "do": "words",
-      "text": "IN ON IT!",
+      "text": "POWER UP!",
       "where": "over:carrier",
       "size": 2,
       "color": "#ffd27a",
       "hold": 1.0,
+      "if_carrier": true
+     },
+     {
+      "at": {
+       "step": "bar1",
+       "plus": 0.38
+      },
+      "do": "hop",
+      "on": "carrier",
+      "px": 14,
+      "dur": 0.3,
       "if_carrier": true
      },
      {
@@ -351,14 +365,26 @@
      {
       "at": "smack.hit",
       "do": "shake",
-      "amp": 6,
+      "amp": 12,
       "dur": 0.35
+     },
+     {
+      "at": {
+       "step": "hit",
+       "plus": 0.25
+      },
+      "do": "foe",
+      "react": "knock",
+      "px": 24,
+      "for_hit": 1
      },
      {
       "at": "smack.hit",
       "do": "foe",
-      "react": "knock",
-      "px": 24,
+      "react": "squash",
+      "sx": 1.2,
+      "sy": 0.82,
+      "dur": 0.25,
       "for_hit": 1
      },
      {
@@ -390,16 +416,6 @@
       },
       "video": "own-cathy-share-t1.mp4 frame 76"
      },
-     "rose/sugarburst": {
-      "name": "Sugar crunch burst",
-      "kind": "prop",
-      "bg": "magenta",
-      "size": {
-       "h": 0.42
-      },
-      "entry": "stage-rose-sugarburst",
-      "prompt": "tools/art-library/prompts/stage-rose-sugarburst-v1.txt"
-     },
      "rose/chocosplat": {
       "name": "Melty chocolate splat",
       "kind": "prop",
@@ -410,6 +426,27 @@
       "entry": "stage-rose-chocosplat",
       "prompt": "tools/art-library/prompts/stage-rose-chocosplat-v1.txt",
       "words": "A big melty chocolate splat with thick drips, flying chocolate squares and curls of steam"
+     },
+     "cathy/puff": {
+      "name": "Puff of smoke",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.9
+      },
+      "entry": "stage-cathy-puff",
+      "prompt": "tools/art-library/prompts/stage-cathy-puff-v1.txt",
+      "words": "A giant round puff of cream white cartoon smoke"
+     },
+     "rose/sugarburst": {
+      "name": "Sugar crunch burst",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.42
+      },
+      "entry": "stage-rose-sugarburst",
+      "prompt": "tools/art-library/prompts/stage-rose-sugarburst-v1.txt"
      }
     }
    }

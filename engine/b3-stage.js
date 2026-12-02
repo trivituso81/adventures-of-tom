@@ -8,7 +8,7 @@
 // Assets (data/stage/*.js, baked by tools/clip-bake/bake_stage.py) are lazy atlases named clip_stage_<owner>-<name>: they are asked for through B3C.need like a clip,
 // so they count toward the clip memory limit (b3cLoaded) and are released with the clips.
 // Field: the monsters stand on the LEFT, the party on the right; a fighter faces left.
-const B3G={at:null,stand:{},A:{},els:[],ins:[],words:[],cutins:[],dim:{from:0,to:0,t0:0,dur:0},spot:null,spr:[],shake:null,glows:[],run:null,hits:0,guest:null,held:[]};
+const B3G={at:null,stand:{},A:{},els:[],ins:[],words:[],cutins:[],dim:{from:0,to:0,t0:0,dur:0},spot:null,spr:[],shake:null,glows:[],hops:[],run:null,hits:0,guest:null,held:[]};
 const B3G_KEEP=9000;   // ms an asset stays wanted after it was last asked for
 
 // The baked stage assets (data/stage/*.js, written by tools/clip-bake/bake_stage.py) call b3gDefine; those files load right after this one (index.html).
@@ -220,7 +220,7 @@ function b3gDo(a,ctx0,t0) {
     case 'guest': {
       const D=((R.guests||{})[a.guest]);
       if(!D) break;
-      const sparkle=(x,y,k)=>{ const ob=D.sparkle; if(ob&&R.assets[ob]) push({kind:'pop',asset:ob,name:R.assets[ob].name,x,y,dur:.5,blend:'add',tint:D.tint||null,size:b3gScaled(b3gSize(ob,R.assets[ob].size,ctx),(D.sparkle_scale||3)*(k||1))}); };
+      const sparkle=(x,y,k)=>{ const ob=D.sparkle; if(ob&&R.assets[ob]) push({kind:'pop',asset:ob,name:R.assets[ob].name,x,y,dur:D.sparkle_dur||.5,blend:D.sparkle_blend||'add',grow:!!D.sparkle_grow,fadeOut:D.sparkle_dur?D.sparkle_dur*.45:0,tint:D.tint||null,size:b3gScaled(b3gSize(ob,R.assets[ob].size,ctx),(D.sparkle_scale||3)*(k||1))}); };
       if(a.op==='arrive') {
         const h=b3gHome(ctx.src),sp=b3Sp(b3Unit(B3.F,ctx.src))||{scale:1,pal:{}};
         const H0=(D.rows||132.8)*sp.scale;
@@ -228,6 +228,7 @@ function b3gDo(a,ctx0,t0) {
         // sharesiesback (Tom 12-01 18:18: "back a few yards from Rose as long as she's not overlapping an enemy"): she asks for a distance (dx) but never stands over a standing monster: her middle stays a body's width right of the monsters' right edge, and never closer to the mover than the old 38.
         try { let fr=-1e9; for(const k of b3gLiveFoes()) { const bx=b3FoeBox(k); fr=Math.max(fr,bx.x+bx.w*.5); } if(fr>-1e9) gx=Math.min(h.cx-38,Math.max(gx,fr+H0*.3+16)); } catch(e) {}
         const g=B3G.guest={src:ctx.src,key:a.guest,D,x:gx,base:h.base+(D.dy||0),sc:sp.scale,pal:sp.pal,H:H0,t0:now,play:null,flip:false,leaving:null};
+        if(D.under) g.t0=now+D.under;   // sharesiessmoke: she shows up as the puff covers her (D.under seconds in)
         sparkle(g.x,g.base-g.H*.45); b3Sfx(a.sfx||'pickup'); break; }
       const g=B3G.guest; if(!g||g.key!==a.guest) break;
       if(a.op==='play') {
@@ -235,7 +236,7 @@ function b3gDo(a,ctx0,t0) {
         g.play={C,t0:now,name:a.clip,missing:!C0,loop:!!(C0&&C0.kind==='loop')};
         if(a.face) { const p=b3gPts(a.face,ctx)[0]; if(p) g.flip=p.x<g.x-6; }   // her baked throw goes toward the right of the picture; turned, it goes left
       } else if(a.op==='sparkle') sparkle(g.x,g.base-g.H*.45,a.scale);
-      else if(a.op==='leave') { sparkle(g.x,g.base-g.H*.45); b3Sfx(a.sfx||'pickup'); g.leaving={t0:now,dur:.3}; }
+      else if(a.op==='leave') { sparkle(g.x,g.base-g.H*.45); b3Sfx(a.sfx||'pickup'); g.leaving={t0:now+(D.under||0),dur:D.under?.15:.3}; }
       break; }
     // nerdstoss1: the mover speaks one of their own lines (data/lines.js, kind `kind`), at this moment: a toss shouts its flavour as it lands. Plays the baked clip when there is one and speech synthesis until then.
     case 'say': try { const u=b3Unit(B3.F,ctx.src); if(u&&a.kind&&typeof say==='function') say(a.who||u.id,a.kind); } catch(e) {} break;   // candystagea: `who` names another speaker of data/lines.js (Ms. Cathy)
@@ -251,6 +252,7 @@ function b3gDo(a,ctx0,t0) {
       break;
     case 'dim': { const cur=b3gDimAt(now); B3G.dim={from:cur,to:a.amount||0,t0:now,dur:Math.max(.01,a.in||a.out||.3),solo:a.solo?ctx.src:(B3G.dim.solo||null)}; break; }   // sundaestack1: `solo: true` puts the dim over the other family members too, so the mover stands alone in the light (b3gSoloKey)
     case 'glow': { const ks=a.on==='target'||a.on==='each_target'||a.on==='most_hurt'?b3gKeysOf(a.on,ctx):a.on==='self'?[ctx.src]:a.on==='carrier'&&ctx.carrier?[ctx.carrier]:[ctx.src]; for(const k of ks) B3G.glows.push({key:k,t0:now,dur:a.dur||1,color:a.color||'#ffd27a'}); break; }   // throwstage1: on 'target' the glow is on whoever the move is for (the one a passed thing lands on)
+    case 'hop': { const ks=a.on==='carrier'&&ctx.carrier?[ctx.carrier]:a.on==='target'||a.on==='each_target'?b3gKeysOf(a.on,ctx):[ctx.src]; for(const k of ks) B3G.hops.push({key:k,t0:now,dur:a.dur||.3,px:a.px||14}); break; }   // sharesiesback2: a family member hops straight up px pixels (Tom's order, 14 px for the one the buff lands on)
     case 'words': {
       const where=b3gWordsAt(a.where,ctx); const sc=a.size||2;
       if(a.glyphs) { const p=where[0]||{x:288,y:162}; B3G.words.push({glyphs:a.glyphs,x:p.x,y:p.y,sc,color:a.color||'#fff1cb',t0:now,each:a.each||.2,hold:a.hold||.6}); }
@@ -509,7 +511,7 @@ function b3gDrawPink(i,x,y,rot,sq,alpha) {
 function b3gDrawHeld(i,t,e) {
   const s=b3Spot(i.key); if(!s) return;
   const inq=b3gEase(Math.min(1,e/.3)),out=i.dur-e<.25?Math.max(0,(i.dur-e)/.25):1,al=Math.min(inq*1.3,1)*out;
-  const draw=(x,y,flip)=>{ if(!b3gDraw1(i.asset,x,y,i.size,e*1000,{alpha:al,flip,blend:i.blend})&&b3gPink()&&!B3G.A[i.asset]) b3gDrawPink(i,x,y,0,1,al); };
+  const draw=(x,y,flip)=>{ if(!b3gDraw1(i.asset,x,y,drawSz||i.size,e*1000,{alpha:al,flip,blend:i.blend})&&b3gPink()&&!B3G.A[i.asset]) b3gDrawPink(i,x,y,0,1,al); };
   const dir=b3gDir(i.key);   // movebench14: in front of a monster is to its right
   if(i.kind==='place') draw(s.x-(38-(1-inq)*40)*dir,s.base-i.size.h*.5-2,false);
   else if(i.kind==='surround') for(const side of i.pair?[-1,1]:[0]) draw(s.x+side*(26+(1-inq)*40),s.base-i.size.h*.5,side>0);
@@ -519,13 +521,13 @@ function b3gDrawIns(t) {
   const keep=[];
   for(const i of B3G.ins) {
     const e=t-i.t0; if(e<0) { keep.push(i); continue; }
-    let x,y,alpha=1,rot=0,sq=1,flip=false;
+    let x,y,alpha=1,rot=0,sq=1,flip=false,drawSz=null;
     const total=i.back?i.dur*2+(i.hold||0):i.dur;
     if(e>total+(i.kind==='pop'?0:.05)) { if(i.kind==='fall'&&i.burst&&!i.burstDone) { i.burstDone=true; B3P.fx.push({kind:'burst',x:i.to.x,y:i.to.y,color:'#ffd27a',t0:t,dur:.35}); } continue; }
     if(i.kind==='heart') { const q=b3gEase(Math.min(1,e/i.dur)),hx=i.from.x+(i.to.x-i.from.x)*q,hy=i.from.y+(i.to.y-i.from.y)*q-Math.sin(Math.PI*q)*i.arc,hs=i.size.h*(.8+.3*Math.sin(q*Math.PI)),al=e>i.dur-.15?Math.max(0,(i.dur-e)/.15):1;
       gfx.save(); gfx.globalAlpha=al; gfx.translate(hx,hy); gfx.scale(hs/14,hs/14); gfx.fillStyle=i.color; gfx.strokeStyle='#fff'; gfx.lineWidth=1.5; gfx.beginPath(); gfx.moveTo(0,5); gfx.bezierCurveTo(-12,-3,-6,-12,0,-5); gfx.bezierCurveTo(6,-12,12,-3,0,5); gfx.closePath(); gfx.fill(); gfx.stroke(); gfx.restore(); keep.push(i); continue; }
     if(i.kind==='place'||i.kind==='hover'||i.kind==='surround') { b3gDrawHeld(i,t,e); keep.push(i); continue; }
-    if(i.kind==='pop') { x=i.x; y=i.y; alpha=e<.08?e/.08:1; if(i.dur>0&&e>i.dur-.12) alpha=Math.max(0,(i.dur-e)/.12); }
+    if(i.kind==='pop') { x=i.x; y=i.y; alpha=e<.08?e/.08:1; const fo=i.fadeOut||.12; if(i.dur>0&&e>i.dur-fo) alpha=Math.max(0,(i.dur-e)/fo); if(i.grow) { const gk=.4+.6*b3gEase(Math.min(1,e/(i.dur*.4))); drawSz={w:i.size.w*gk,h:i.size.h*gk}; } }
     else if(i.kind==='fall') { const q=Math.min(1,e/i.dur); ({x,y}=b3gPosOf(i,q*q)); rot=q*2; }
     else if(i.kind==='drop') { const q=Math.min(1,e/i.dur); ({x,y}=b3gPosOf(i,q*q)); if(q>.9) sq=1-(q-.9)*1.2; }
     else if(i.kind==='cross') { const q=b3gEase(Math.min(1,e/i.dur)); x=i.from.x+(i.to.x-i.from.x)*(i.skid?1-Math.pow(1-Math.min(1,e/i.dur),2):q); y=i.from.y; flip=i.to.x>i.from.x; }
@@ -595,8 +597,9 @@ function b3gDrawCutins(t) {
     gfx.restore();
   }
 }
+function b3gHopOf(key,t) { let h=0; for(const o of B3G.hops) if(o.key===key&&t>=o.t0&&t<o.t0+o.dur) h+=o.px*Math.sin(Math.PI*(t-o.t0)/o.dur); return h; }
 function b3gDrawGlows(t) {
-  B3G.glows=B3G.glows.filter(g=>t-g.t0<g.dur);
+  B3G.glows=B3G.glows.filter(g=>t-g.t0<g.dur); B3G.hops=B3G.hops.filter(o=>t-o.t0<o.dur);
   for(const g of B3G.glows) { const s=b3Spot(g.key),q=(t-g.t0)/g.dur; gfx.save(); gfx.globalCompositeOperation='lighter'; gfx.globalAlpha=Math.min(.55,(1-q)*1.2);
     const c=g.color==='rainbow'?'hsl('+Math.round(t*180%360)+',90%,60%)':g.color,r=gfx.createRadialGradient(s.x,s.y,4,s.x,s.y,b3gH(g.key)*.85); r.addColorStop(0,c); r.addColorStop(1,'rgba(0,0,0,0)'); gfx.fillStyle=r; gfx.fillRect(s.x-80,s.y-80,160,160); gfx.restore(); }
 }
@@ -604,7 +607,7 @@ function b3gDrawGlows(t) {
 // candystagea: the guest, behind the party (she stands beside and behind the mover): her baked video at the mover's picture scale, mirrored when she faces the other way.
 function b3gDrawGuest(t) {
   const g=B3G.guest; if(!g) return;
-  let al=Math.min(1,(t-g.t0)/.12); if(g.leaving) { const q=(t-g.leaving.t0)/g.leaving.dur; if(q>=1) { B3G.guest=null; return; } al*=1-q; }
+  let al=Math.min(1,(t-g.t0)/.12); if(g.leaving) { const q=Math.max(0,(t-g.leaving.t0)/g.leaving.dur); if(q>=1) { B3G.guest=null; return; } al*=1-q; }
   const P=g.play; let fr=null;
   if(P&&P.C) { const ms=Math.max(0,(t-P.t0)*1000); fr=P.loop?bclipLoopFrame(P.C,ms):b3cOnce(P.C,ms); }
   if(fr) { if(g.flip) fr=b3cMirror(fr); const w=fr[0].length*g.sc,h=fr.length*g.sc,ft=feetOf(fr);
@@ -613,4 +616,4 @@ function b3gDrawGuest(t) {
 }
 function b3gDrawBack(t) { try { b3gReconcile(t); b3gDrawDim(t); b3gDrawSpot(t); if(typeof b3sdDrawBack==='function') b3sdDrawBack(t); b3gDrawGuest(t); } catch(e) { gameFault('stage',e); } }
 function b3gDrawFront(t) { try { b3gDrawEls(t); b3gDrawIns(t); if(typeof b3sdDrawFront==='function') b3sdDrawFront(t); b3gDrawGlows(t); b3gDrawCutins(t); b3gDrawSprinkles(t); b3gDrawWords(t); } catch(e) { gameFault('stage',e); } }
-function b3gReset() { if(typeof b3sdReset==='function') b3sdReset(); B3G.guest=null; B3G.held=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.spot=null; B3G.spr=[]; B3G.shake=null; B3G.run=null; try { if(typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} }
+function b3gReset() { if(typeof b3sdReset==='function') b3sdReset(); B3G.guest=null; B3G.held=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.hops=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.spot=null; B3G.spr=[]; B3G.shake=null; B3G.run=null; try { if(typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} }

@@ -3780,15 +3780,6 @@
    ],
    "stills": [
     {
-     "key": "rose/sugarburst",
-     "name": "Sugar crunch burst",
-     "entry": "stage-rose-sugarburst",
-     "made": true,
-     "promptFile": "tools/art-library/prompts/stage-rose-sugarburst-v1.txt",
-     "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA comic impact burst made of sugar: a round starburst with pointed rays in warm yellow, orange and white, with a handful of tiny rainbow sprinkles and candy crumbs flying outward from the middle. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the front. The whole burst is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The burst has no pink or purple shades, because they would be cut away with the background.\n\nNo people, no hands, no logos or badges, no text.",
-     "job": "stage-rose-sugarburst"
-    },
-    {
      "key": "rose/chocosplat",
      "name": "Melty chocolate splat",
      "entry": "stage-rose-chocosplat",
@@ -3796,6 +3787,24 @@
      "promptFile": "tools/art-library/prompts/stage-rose-chocosplat-v1.txt",
      "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA big melty chocolate splat: a round, glossy puddle of dark brown melted chocolate with thick drips and a few round chocolate squares and crumbs flying outward from the middle, with three soft curls of white steam rising from the top. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the front. The whole splat and its steam are centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The splat has no pink or purple shades, because they would be cut away with the background.\n\nNo people, no hands, no logos or badges, no text.",
      "job": null
+    },
+    {
+     "key": "cathy/puff",
+     "name": "Puff of smoke",
+     "entry": "stage-cathy-puff",
+     "made": true,
+     "promptFile": "tools/art-library/prompts/stage-cathy-puff-v1.txt",
+     "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA giant, round puff of cartoon smoke: a big billowing cloud made of many rounded, overlapping lobes in cream white and light warm grey, with soft shading inside and a few small curls at the edges, as if someone just appeared or vanished in a magic poof. The cloud is solid and opaque with clean, crisp edges (no thin wisps, no see-through parts). Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the front. The whole puff is centered and fills about two thirds of the picture, with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The cloud has no pink or purple shades, because they would be cut away with the background.\n\nNo people, no hands, no sparkles, no logos or badges, no text.",
+     "job": null
+    },
+    {
+     "key": "rose/sugarburst",
+     "name": "Sugar crunch burst",
+     "entry": "stage-rose-sugarburst",
+     "made": true,
+     "promptFile": "tools/art-library/prompts/stage-rose-sugarburst-v1.txt",
+     "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA comic impact burst made of sugar: a round starburst with pointed rays in warm yellow, orange and white, with a handful of tiny rainbow sprinkles and candy crumbs flying outward from the middle. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the front. The whole burst is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The burst has no pink or purple shades, because they would be cut away with the background.\n\nNo people, no hands, no logos or badges, no text.",
+     "job": "stage-rose-sugarburst"
     }
    ],
    "price": 0.5,
@@ -3910,7 +3919,7 @@
      "key": "rose/icfvanilla",
      "name": "Vanilla bean scoop",
      "entry": "stage-rose-icfvanilla",
-     "made": false,
+     "made": true,
      "promptFile": "tools/art-library/prompts/stage-rose-icfvanilla-v1.txt",
      "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne chunky sculpted scoop of vanilla bean ice cream, cream white, with curly scalloped ridges along its bottom edge and tiny dark vanilla specks. A storybook illustration with crisp fine dark-brown ink contour lines, visible colored-pencil grain and hatching, rich pencil shading and a warm highlight on the upper left. No glow and no halo.\n\nSeen from the front. The whole scoop is centered with a wide empty margin on every side. Flat, solid matte slate-blue background (#5B6E8C) with no shadow, no floor and nothing else in the picture.\n\nNo cone, no bowl, no people, no hands, no logos or badges, no text.",
      "job": null
@@ -3919,7 +3928,7 @@
      "key": "rose/icfstrawberry",
      "name": "Strawberry swirl scoop",
      "entry": "stage-rose-icfstrawberry",
-     "made": false,
+     "made": true,
      "promptFile": "tools/art-library/prompts/stage-rose-icfstrawberry-v1.txt",
      "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne chunky sculpted scoop of pastel pink strawberry swirl ice cream with glossy red berry ribbons and curly ridges along its bottom edge. A storybook illustration with crisp fine dark-brown ink contour lines, visible colored-pencil grain and hatching, rich pencil shading and a warm highlight on the upper left. No glow and no halo.\n\nSeen from the front. The whole scoop is centered with a wide empty margin on every side. Flat, solid mid-grey background (#808080) with no shadow, no floor and nothing else in the picture.\n\nNo cone, no bowl, no people, no hands, no logos or badges, no text.",
      "job": null
@@ -3928,7 +3937,7 @@
      "key": "rose/icfchocolate",
      "name": "Dutch chocolate scoop",
      "entry": "stage-rose-icfchocolate",
-     "made": false,
+     "made": true,
      "promptFile": "tools/art-library/prompts/stage-rose-icfchocolate-v1.txt",
      "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne chunky sculpted scoop of rich Dutch chocolate ice cream with dark fudge chunks and curly ridges along its bottom edge. A storybook illustration with crisp fine dark-brown ink contour lines, visible colored-pencil grain and hatching, rich pencil shading and a warm highlight on the upper left. No glow and no halo.\n\nSeen from the front. The whole scoop is centered with a wide empty margin on every side. Flat, solid mid-grey background (#808080) with no shadow, no floor and nothing else in the picture.\n\nNo cone, no bowl, no people, no hands, no logos or badges, no text.",
      "job": null
@@ -3937,7 +3946,7 @@
      "key": "rose/icfmint",
      "name": "Mint chip scoop",
      "entry": "stage-rose-icfmint",
-     "made": false,
+     "made": true,
      "promptFile": "tools/art-library/prompts/stage-rose-icfmint-v1.txt",
      "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne chunky sculpted scoop of pastel mint-green ice cream studded with dark-brown chocolate chips, with curly ridges along its bottom edge. A storybook illustration with crisp fine dark-brown ink contour lines, visible colored-pencil grain and hatching, rich pencil shading and a warm highlight on the upper left. No glow and no halo.\n\nSeen from the front. The whole scoop is centered with a wide empty margin on every side. Flat, solid mid-grey background (#808080) with no shadow, no floor and nothing else in the picture.\n\nNo cone, no bowl, no people, no hands, no logos or badges, no text.",
      "job": null
@@ -3946,7 +3955,7 @@
      "key": "rose/icfbday",
      "name": "Birthday cake scoop",
      "entry": "stage-rose-icfbday",
-     "made": false,
+     "made": true,
      "promptFile": "tools/art-library/prompts/stage-rose-icfbday-v1.txt",
      "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne chunky sculpted scoop of creamy birthday-cake ice cream speckled with colorful rainbow jimmies and pink frosting swirls, with curly ridges along its bottom edge. A storybook illustration with crisp fine dark-brown ink contour lines, visible colored-pencil grain and hatching, rich pencil shading and a warm highlight on the upper left. No glow and no halo.\n\nSeen from the front. The whole scoop is centered with a wide empty margin on every side. Flat, solid matte slate-blue background (#5B6E8C) with no shadow, no floor and nothing else in the picture.\n\nNo cone, no bowl, no people, no hands, no logos or badges, no text.",
      "job": null
@@ -3955,7 +3964,7 @@
      "key": "rose/icfcone",
      "name": "Upside-down waffle cone",
      "entry": "stage-rose-icfcone",
-     "made": false,
+     "made": true,
      "promptFile": "tools/art-library/prompts/stage-rose-icfcone-v1.txt",
      "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne oversized golden-baked waffle cone, empty, standing UPSIDE-DOWN: its wide scalloped open rim is at the bottom of the picture facing straight down, and its pointed tip is at the top of the picture facing straight up. Crisp dark-brown ink crosshatching covers the cone. A storybook illustration with crisp fine dark-brown ink contour lines, visible colored-pencil grain and hatching, rich pencil shading and a warm highlight on the upper left. No glow and no halo.\n\nSeen from the front. The whole cone is centered with a wide empty margin on every side. Flat, solid mid-grey background (#808080) with no shadow, no floor and nothing else in the picture.\n\nNo ice cream, no people, no hands, no logos or badges, no text.",
      "job": null
@@ -3964,7 +3973,7 @@
      "key": "rose/icfsplat",
      "name": "Cream splat burst",
      "entry": "stage-rose-icfsplat",
-     "made": false,
+     "made": true,
      "promptFile": "tools/art-library/prompts/stage-rose-icfsplat-v1.txt",
      "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne impact burst: a ring of splashing pastel cream droplets with flying rainbow sprinkles and crisp dark-brown ink motion lines, bursting outward from an empty middle. A storybook illustration with crisp fine dark-brown ink contour lines, visible colored-pencil grain and hatching, rich pencil shading and a warm highlight on the upper left. No glow and no halo.\n\nSeen from the front. The whole burst is centered with a wide empty margin on every side. Flat, solid matte slate-blue background (#5B6E8C) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text.",
      "job": null
@@ -4008,6 +4017,21 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "bop",
+     "clip": "rose_lamby_bop",
+     "own": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "pad": 0.8,
@@ -4047,6 +4071,31 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "throw",
+     "clip": "rose_lamby_throw",
+     "own": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [
+    {
+     "key": "rose/lambythrow",
+     "name": "Lamby",
+     "entry": "stage-rose-lamby",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": "stage-rose-lamby"
+    }
+   ],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "pad": 0.8,

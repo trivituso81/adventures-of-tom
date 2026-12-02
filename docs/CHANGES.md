@@ -1,3 +1,11 @@
+## sharesiessmoke (2026-12-01): Ms. Cathy appears and leaves in a giant puff of smoke; POWER UP!, an ally hop, a monster squash and a bigger shake
+
+Card c-sharesies-smokebake. Tom (12-01 18:18): Ms. Cathy "should also appear and disappear in a giant puff of smoke instead of the current graphic". Tom (12-01 19:4x) pasted a work order that removes Ms. Cathy and had Rose snap a bar herself, then chose to keep Ms. Cathy; this build folds in the parts of that order that fit her.
+
+- **Smoke:** the approved Art Library picture `stage-cathy-puff` (baked by art-bake to `art/stage/cathy-puff.webp`, `data/stage/cathy-puff.js`) replaces the sugar burst for her arrival, the join between her two tosses and her leave. New guest fields (`schema.py`, `engine/b3-stage.js`): `sparkle_blend` (normal for smoke), `sparkle_dur` (0.9 s), `sparkle_grow` (the cloud swells to full size in the first 40 percent and fades over the last 45 percent) and `under` (she shows up 0.35 s in, as the cloud covers her, and vanishes 0.35 s into the leave). The puff is 3.4 times its picture size, so it hides her. Arrival moved from 0.8 s to 0.5 s so she is standing when her offer video starts.
+- **From the order:** the words on the ally are now POWER UP! (were IN ON IT!); a new stage step `hop` (a family member hops straight up 4 to 24 px, `b3gHopOf` in `engine/b3-stage.js`, read by the party draw in `engine/b3-play.js`) lifts the one the buff lands on 14 px; the monster squashes (1.2 wide, 0.82 tall) at the smack and is then knocked 24 px (the engine keeps one reaction per monster, so the knock starts 0.25 s later); the shake at the smack is 12 (was 6).
+- **Not taken from the order, on purpose:** removing Ms. Cathy; the 4.5 s limit (Tom's rule of 12-01 is 7 s for a second skill; it runs 6.9 s); new bar pictures (the bars are cut from her own video, Tom's approved design); steam on the bar and a TOASTY pop (needs new pictures; the rules already show the Sizzle status).
+- **Tests:** `assembly_test.py` (the smack check now reads squash, knock, hop, POWER UP! and the shake of 12). Same failures as before in `spec_test.py`.
 ## 2026-12-02 (10): Art Library bake, prop-vibe-olivia-news (`artbake1760`, made by the art-bake Action)
 
 - Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
