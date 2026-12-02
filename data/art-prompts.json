@@ -33931,8 +33931,19 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vibe-justin-wire-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796183183840,
+     "srv": "prop-vibe-justin-wire@20261202T033848",
+     "svc": "xai",
+     "try": 1
+    }
+   ],
    "rejects": [],
    "id": "prop-vibe-justin-wire",
    "tab": "Props",
