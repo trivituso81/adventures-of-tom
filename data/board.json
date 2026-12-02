@@ -16684,14 +16684,15 @@
    "url": "https://claude.ai/code/session_01RXeukDXMKfriFUmmM6Mngh",
    "title": "Merge Tom's recorded Rose and family clips (11 of 12)",
    "first": "2026-12-01T18:00:19-08:00",
-   "last": "2026-12-01T18:08:44-08:00",
+   "last": "2026-12-01T18:13:29-08:00",
    "tags": [
     "vlmerge1",
     "nerdsline1"
    ],
    "cards": [
     "c-vlmerge1",
-    "c-nerdsline1"
+    "c-nerdsline1",
+    "c-cathyvoice1"
    ]
   },
   {
@@ -24913,8 +24914,8 @@
    "takes/20261202T015531-oqp/state.json"
   ]
  },
- "synced": "d7cfc7c41c77ac350e600b94cf600270916464c9",
- "synced_at": "2026-12-02T02:09:32+00:00",
+ "synced": "6a50c9cc031a8f8e1147c86a5fd97b33d2fde475",
+ "synced_at": "2026-12-02T02:14:18+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
