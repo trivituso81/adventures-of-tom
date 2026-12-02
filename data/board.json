@@ -17368,6 +17368,29 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "b-vlmerge2",
+   "tag": "vlmerge2",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-01",
+   "theme": "Story and Dialogue",
+   "title": "Ms. Cathy's \"Who wants chocolate?\" and three Rose Lamby lines merged into the game.",
+   "next": "Done: Ms. Cathy's \"Who wants chocolate?\" and three Rose Lamby lines merged into the game.",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDXMKfriFUmmM6Mngh",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as vlmerge2. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
@@ -17470,6 +17493,27 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukDXMKfriFUmmM6Mngh",
+   "title": "Merge Tom's recorded Rose and family clips (11 of 12)",
+   "first": "2026-12-01T18:00:19-08:00",
+   "last": "2026-12-01T19:36:15-08:00",
+   "tags": [
+    "vlmerge1",
+    "nerdsline1",
+    "cathyvoice1",
+    "cathyvoice2",
+    "voice",
+    "vlmerge2"
+   ],
+   "cards": [
+    "c-vlmerge1",
+    "c-nerdsline1",
+    "c-cathyvoice1",
+    "c-cathyvoice2",
+    "b-vlmerge2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukG33KAMyKuNfRgbrpE",
    "title": "Build Lamby Bop and Lamby Launch from Tom's own clips",
    "first": "2026-12-01T18:39:02-08:00",
@@ -17547,25 +17591,6 @@
     "c-nerdstoss3",
     "c-nerdstoss4",
     "c-nerdstoss5"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDXMKfriFUmmM6Mngh",
-   "title": "Merge Tom's recorded Rose and family clips (11 of 12)",
-   "first": "2026-12-01T18:00:19-08:00",
-   "last": "2026-12-01T18:34:30-08:00",
-   "tags": [
-    "vlmerge1",
-    "nerdsline1",
-    "cathyvoice1",
-    "cathyvoice2",
-    "voice"
-   ],
-   "cards": [
-    "c-vlmerge1",
-    "c-nerdsline1",
-    "c-cathyvoice1",
-    "c-cathyvoice2"
    ]
   },
   {
@@ -25760,8 +25785,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "6f0cb6acd1224829d341c3d9413715d3a877acb8",
- "synced_at": "2026-12-02T03:35:30+00:00",
+ "synced": "db4047400697bd08865196b6ede009c9456168e6",
+ "synced_at": "2026-12-02T03:37:16+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
