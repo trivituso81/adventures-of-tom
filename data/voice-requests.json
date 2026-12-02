@@ -1,4 +1,22 @@
 {
- "requests": [],
+ "requests": [
+  {
+   "kind": "tts",
+   "line": "b|cathy|Who wants chocolate?",
+   "voice_id": "HLSHrV3D7Gp6sEFcHNev",
+   "fallback_ids": [],
+   "text": "[tempting, taunting]Who wants chocolate?",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.8,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[tempting, taunting]Who wants chocolate?",
+   "at": 1796178117789,
+   "rid": "r1796178117789-u78"
+  }
+ ],
  "cancel": []
 }
