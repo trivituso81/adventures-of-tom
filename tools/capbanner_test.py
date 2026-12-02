@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """capbanner_test.py (capbanner1, Tom 2026-12-02: "All capstones should have a banner like roses ice cream fling", Rose's left to her own cards).
 Plays every family Capstone in the Move Workbench's stub fight (engine/b3-bench.js, clock stepped by hand) and checks:
-  C1 every Capstone of everyone but Rose plays the banner sound at its start, once, and nothing of the move (a hit, an effect, a video) starts before the banner's 1.5 s;
+  C1 every Capstone of everyone but Rose plays the banner sound at its start, once, and nothing of the move (a hit, an effect, a video) starts before the banner's 1 s, and it starts right after (under 1.1 s);
   C2 every one of those has its mover's bust baked (B3G.A['<id>/bust']) and b3gCapBanner gives the move's name in capitals;
   C3 Rose's three Capstones get no second banner (each keeps what it had: at most one banner sound);
   C4 no game fault in any run;
@@ -28,7 +28,7 @@ with sync_playwright() as pw:
         if c['who'] == 'rose':
             check('C3 %s (Rose): no second banner' % c['name'], len(snd) <= 1, snd)
         else:
-            check('C1 %s: banner sound at the start, the move after 1.5 s' % c['name'], r.get('finished') and len(snd) == 1 and snd[0]['t'] < .05 and first >= 1.5, (r.get('finished'), snd, first, r.get('error')))
+            check('C1 %s: banner sound at the start, the move after exactly 1 s' % c['name'], r.get('finished') and len(snd) == 1 and snd[0]['t'] < .05 and first >= 1.0 and first < 1.1, (r.get('finished'), snd, first, r.get('error')))
             ok = pg.evaluate("""([who,id])=>{ const A=B3G.A[who+'/bust']; const u=B3.F&&B3.F.party.find(p=>p.id===who); return {bust:!!A, unit:!!u}; }""", [c['who'], c['id']])
             check('C2 %s: %s/bust is baked' % (c['name'], c['who']), ok['bust'], ok)
         check('C4 %s: no game fault' % c['name'], not r.get('faults'), r.get('faults'))

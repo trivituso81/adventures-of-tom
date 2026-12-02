@@ -3933,25 +3933,25 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.467,
+     "t": 1.95,
      "tgt": "f0"
     }
    ],
    "effects": [],
-   "end": 3.433,
+   "end": 2.917,
    "faults": [],
    "finished": true,
-   "hit": 2.467,
+   "hit": 1.95,
    "hold": [
     {
      "dur": 0.25,
-     "t": 2.453,
+     "t": 1.937,
      "units": 2
     }
    ],
    "id": "move:act_one_inside_voice_belt",
    "kind": "move",
-   "len": 2.833,
+   "len": 2.317,
    "loaded": true,
    "run": null,
    "sound": [
@@ -3965,15 +3965,15 @@
     },
     {
      "name": "hitEnemy",
-     "t": 2.467
+     "t": 1.95
     }
    ],
    "stage": [],
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 2.833,
+     "a": 1.017,
+     "b": 2.317,
      "k": "default",
      "label": "Default motion"
     }
@@ -3985,25 +3985,25 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.467,
+     "t": 1.95,
      "tgt": "f0"
     }
    ],
    "effects": [],
-   "end": 3.433,
+   "end": 2.917,
    "faults": [],
    "finished": true,
-   "hit": 2.467,
+   "hit": 1.95,
    "hold": [
     {
      "dur": 0.292,
-     "t": 2.453,
+     "t": 1.937,
      "units": 2
     }
    ],
    "id": "move:act_three_mask_reveal",
    "kind": "move",
-   "len": 2.833,
+   "len": 2.317,
    "loaded": true,
    "run": null,
    "sound": [
@@ -4017,15 +4017,15 @@
     },
     {
      "name": "hitEnemy",
-     "t": 2.467
+     "t": 1.95
     }
    ],
    "stage": [],
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 2.833,
+     "a": 1.017,
+     "b": 2.317,
      "k": "default",
      "label": "Default motion"
     }
@@ -4213,7 +4213,7 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.467,
+     "t": 1.95,
      "tgt": "f0"
     }
    ],
@@ -4231,24 +4231,24 @@
      ],
      "impactMs": 3150,
      "src": "p0",
-     "t": 2.453,
+     "t": 1.937,
      "tgts": 1
     }
    ],
-   "end": 3.433,
+   "end": 2.917,
    "faults": [],
    "finished": true,
-   "hit": 2.467,
+   "hit": 1.95,
    "hold": [
     {
      "dur": 0.25,
-     "t": 2.453,
+     "t": 1.937,
      "units": 2
     }
    ],
    "id": "move:baxter_hill_longboard_express",
    "kind": "move",
-   "len": 2.833,
+   "len": 2.317,
    "loaded": true,
    "run": null,
    "sound": [
@@ -4262,15 +4262,15 @@
     },
     {
      "name": "hitEnemy",
-     "t": 2.467
+     "t": 1.95
     }
    ],
    "stage": [],
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 2.833,
+     "a": 1.017,
+     "b": 2.317,
      "k": "default",
      "label": "Default motion"
     }
@@ -4675,25 +4675,25 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.467,
+     "t": 1.95,
      "tgt": "f0"
     }
    ],
    "effects": [],
-   "end": 3.433,
+   "end": 2.917,
    "faults": [],
    "finished": true,
-   "hit": 2.467,
+   "hit": 1.95,
    "hold": [
     {
      "dur": 0.208,
-     "t": 2.453,
+     "t": 1.937,
      "units": 2
     }
    ],
    "id": "move:classroom_lights_out_reset",
    "kind": "move",
-   "len": 2.833,
+   "len": 2.317,
    "loaded": true,
    "run": null,
    "sound": [
@@ -4707,15 +4707,15 @@
     },
     {
      "name": "hitEnemy",
-     "t": 2.467
+     "t": 1.95
     }
    ],
    "stage": [],
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 2.833,
+     "a": 1.017,
+     "b": 2.317,
      "k": "default",
      "label": "Default motion"
     }
@@ -4736,18 +4736,18 @@
      ],
      "impactMs": 3400,
      "src": "p0",
-     "t": 3.633,
+     "t": 3.117,
      "tgts": 1
     }
    ],
-   "end": 6.967,
+   "end": 6.45,
    "faults": [],
    "finished": true,
    "hit": null,
    "hold": [],
    "id": "move:colossal_diamond_gold_dumpling",
    "kind": "move",
-   "len": 6.367,
+   "len": 5.85,
    "loaded": true,
    "run": null,
    "sound": [
@@ -4761,15 +4761,15 @@
     },
     {
      "name": "combo",
-     "t": 3.65
+     "t": 3.133
     }
    ],
    "stage": [],
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 6.35,
+     "a": 1.017,
+     "b": 5.833,
      "k": "video",
      "label": "pf grace sc cap"
     }
@@ -5309,31 +5309,31 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.467,
+     "t": 1.95,
      "tgt": "f0"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.467,
+     "t": 1.95,
      "tgt": "f0"
     }
    ],
    "effects": [],
-   "end": 3.433,
+   "end": 2.917,
    "faults": [],
    "finished": true,
-   "hit": 2.467,
+   "hit": 1.95,
    "hold": [
     {
      "dur": 0.25,
-     "t": 2.453,
+     "t": 1.937,
      "units": 2
     }
    ],
    "id": "move:dont_leave_me_meltdown",
    "kind": "move",
-   "len": 2.833,
+   "len": 2.317,
    "loaded": true,
    "run": null,
    "sound": [
@@ -5347,19 +5347,19 @@
     },
     {
      "name": "hitEnemy",
-     "t": 2.467
+     "t": 1.95
     },
     {
      "name": "hitEnemy",
-     "t": 2.467
+     "t": 1.95
     }
    ],
    "stage": [],
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 2.833,
+     "a": 1.017,
+     "b": 2.317,
      "k": "default",
      "label": "Default motion"
     }
@@ -6199,25 +6199,25 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.267,
+     "t": 1.75,
      "tgt": "f0"
     }
    ],
    "effects": [],
-   "end": 3.567,
+   "end": 3.05,
    "faults": [],
    "finished": true,
-   "hit": 2.267,
+   "hit": 1.75,
    "hold": [
     {
      "dur": 0.292,
-     "t": 2.253,
+     "t": 1.737,
      "units": 2
     }
    ],
    "id": "move:dropped_screw_toolbox_punt",
    "kind": "move",
-   "len": 2.967,
+   "len": 2.45,
    "loaded": true,
    "run": null,
    "sound": [
@@ -6231,15 +6231,15 @@
     },
     {
      "name": "hitEnemy",
-     "t": 2.267
+     "t": 1.75
     }
    ],
    "stage": [],
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 2.967,
+     "a": 1.017,
+     "b": 2.45,
      "k": "default",
      "label": "Runs across"
     }
@@ -6291,18 +6291,18 @@
      ],
      "impactMs": 3150,
      "src": "p0",
-     "t": 2.533,
+     "t": 2.017,
      "tgts": 1
     }
    ],
-   "end": 3.367,
+   "end": 2.85,
    "faults": [],
    "finished": true,
    "hit": null,
    "hold": [],
    "id": "move:eighth_chair_pie_crust_decree",
    "kind": "move",
-   "len": 2.767,
+   "len": 2.25,
    "loaded": true,
    "run": null,
    "sound": [
@@ -6316,27 +6316,27 @@
     },
     {
      "name": "jumpWhistle",
-     "t": 2.55
+     "t": 2.033
     },
     {
      "name": "jumpWhistle",
-     "t": 2.55
+     "t": 2.033
     },
     {
      "name": "jumpWhistle",
-     "t": 2.55
+     "t": 2.033
     },
     {
      "name": "jumpWhistle",
-     "t": 2.55
+     "t": 2.033
     }
    ],
    "stage": [],
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 2.767,
+     "a": 1.017,
+     "b": 2.25,
      "k": "default",
      "label": "Default motion"
     }
@@ -6396,7 +6396,7 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 5,
+     "t": 4.483,
      "tgt": "f0"
     }
    ],
@@ -6412,24 +6412,24 @@
      ],
      "impactMs": 3100,
      "src": "p0",
-     "t": 4.983,
+     "t": 4.467,
      "tgts": 1
     }
    ],
-   "end": 7.517,
+   "end": 7,
    "faults": [],
    "finished": true,
-   "hit": 5,
+   "hit": 4.483,
    "hold": [
     {
      "dur": 0.25,
-     "t": 4.983,
+     "t": 4.467,
      "units": 2
     }
    ],
    "id": "move:fifty_year_dust_tsunami",
    "kind": "move",
-   "len": 6.917,
+   "len": 6.4,
    "loaded": true,
    "run": null,
    "sound": [
@@ -6443,27 +6443,27 @@
     },
     {
      "name": "hitEnemy",
-     "t": 5
+     "t": 4.483
     }
    ],
    "stage": [],
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 2.083,
+     "a": 1.017,
+     "b": 1.567,
      "k": "default",
      "label": "Runs in"
     },
     {
-     "a": 2.1,
-     "b": 6.9,
+     "a": 1.583,
+     "b": 6.383,
      "k": "video",
      "label": "pf deedee nf cap"
     },
     {
-     "a": 6.917,
-     "b": 6.917,
+     "a": 6.4,
+     "b": 6.4,
      "k": "default",
      "label": "Runs home"
     }
@@ -6653,25 +6653,25 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.467,
+     "t": 1.95,
      "tgt": "f0"
     }
    ],
    "effects": [],
-   "end": 3.433,
+   "end": 2.917,
    "faults": [],
    "finished": true,
-   "hit": 2.467,
+   "hit": 1.95,
    "hold": [
     {
      "dur": 0.292,
-     "t": 2.453,
+     "t": 1.937,
      "units": 2
     }
    ],
    "id": "move:flashlight_block_rewire",
    "kind": "move",
-   "len": 2.833,
+   "len": 2.317,
    "loaded": true,
    "run": null,
    "sound": [
@@ -6685,15 +6685,15 @@
     },
     {
      "name": "hitEnemy",
-     "t": 2.467
+     "t": 1.95
     }
    ],
    "stage": [],
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 2.833,
+     "a": 1.017,
+     "b": 2.317,
      "k": "default",
      "label": "Default motion"
     }
@@ -6801,25 +6801,25 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.467,
+     "t": 1.95,
      "tgt": "f0"
     }
    ],
    "effects": [],
-   "end": 3.433,
+   "end": 2.917,
    "faults": [],
    "finished": true,
-   "hit": 2.467,
+   "hit": 1.95,
    "hold": [
     {
      "dur": 0.25,
-     "t": 2.453,
+     "t": 1.937,
      "units": 2
     }
    ],
    "id": "move:follow_along_finale_burnout",
    "kind": "move",
-   "len": 2.833,
+   "len": 2.317,
    "loaded": true,
    "run": null,
    "sound": [
@@ -6833,15 +6833,15 @@
     },
     {
      "name": "hitEnemy",
-     "t": 2.467
+     "t": 1.95
     }
    ],
    "stage": [],
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 2.833,
+     "a": 1.017,
+     "b": 2.317,
      "k": "default",
      "label": "Default motion"
     }
@@ -6910,18 +6910,18 @@
      ],
      "impactMs": 3150,
      "src": "p0",
-     "t": 2.533,
+     "t": 2.017,
      "tgts": 1
     }
    ],
-   "end": 3.367,
+   "end": 2.85,
    "faults": [],
    "finished": true,
    "hit": null,
    "hold": [],
    "id": "move:full_house_sunday_dinner",
    "kind": "move",
-   "len": 2.767,
+   "len": 2.25,
    "loaded": true,
    "run": null,
    "sound": [
@@ -6938,8 +6938,8 @@
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 2.767,
+     "a": 1.017,
+     "b": 2.25,
      "k": "default",
      "label": "Default motion"
     }
@@ -7509,18 +7509,18 @@
      ],
      "impactMs": 3450,
      "src": "p0",
-     "t": 3.433,
+     "t": 2.917,
      "tgts": 1
     }
    ],
-   "end": 6.767,
+   "end": 6.25,
    "faults": [],
    "finished": true,
    "hit": null,
    "hold": [],
    "id": "move:grand_amphora_masterpiece",
    "kind": "move",
-   "len": 6.167,
+   "len": 5.65,
    "loaded": true,
    "run": null,
    "sound": [
@@ -7537,8 +7537,8 @@
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 6.15,
+     "a": 1.017,
+     "b": 5.633,
      "k": "video",
      "label": "pf tnb cer cap"
     }
@@ -7550,7 +7550,7 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.267,
+     "t": 1.75,
      "tgt": "f0"
     }
    ],
@@ -7566,24 +7566,24 @@
      ],
      "impactMs": 3550,
      "src": "p0",
-     "t": 2.253,
+     "t": 1.737,
      "tgts": 1
     }
    ],
-   "end": 3.567,
+   "end": 3.05,
    "faults": [],
    "finished": true,
-   "hit": 2.267,
+   "hit": 1.75,
    "hold": [
     {
      "dur": 0.292,
-     "t": 2.253,
+     "t": 1.737,
      "units": 2
     }
    ],
    "id": "move:grand_jete_spotlight_finale",
    "kind": "move",
-   "len": 2.967,
+   "len": 2.45,
    "loaded": true,
    "run": null,
    "sound": [
@@ -7597,15 +7597,15 @@
     },
     {
      "name": "hitEnemy",
-     "t": 2.267
+     "t": 1.75
     }
    ],
    "stage": [],
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 2.967,
+     "a": 1.017,
+     "b": 2.45,
      "k": "default",
      "label": "Runs across"
     }
@@ -7966,7 +7966,7 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.467,
+     "t": 1.95,
      "tgt": "f0"
     }
    ],
@@ -7982,24 +7982,24 @@
      ],
      "impactMs": 3350,
      "src": "p0",
-     "t": 2.453,
+     "t": 1.937,
      "tgts": 1
     }
    ],
-   "end": 3.433,
+   "end": 2.917,
    "faults": [],
    "finished": true,
-   "hit": 2.467,
+   "hit": 1.95,
    "hold": [
     {
      "dur": 0.25,
-     "t": 2.453,
+     "t": 1.937,
      "units": 2
     }
    ],
    "id": "move:jumbotron_instant_replay",
    "kind": "move",
-   "len": 2.833,
+   "len": 2.317,
    "loaded": true,
    "run": null,
    "sound": [
@@ -8013,15 +8013,15 @@
     },
     {
      "name": "hitEnemy",
-     "t": 2.467
+     "t": 1.95
     }
    ],
    "stage": [],
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 2.833,
+     "a": 1.017,
+     "b": 2.317,
      "k": "default",
      "label": "Default motion"
     }
@@ -8380,7 +8380,7 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 4.817,
+     "t": 4.3,
      "tgt": "f0"
     }
    ],
@@ -8396,24 +8396,24 @@
      ],
      "impactMs": 3100,
      "src": "p0",
-     "t": 4.803,
+     "t": 4.287,
      "tgts": 1
     }
    ],
-   "end": 9.633,
+   "end": 9.117,
    "faults": [],
    "finished": true,
-   "hit": 4.803,
+   "hit": 4.287,
    "hold": [
     {
      "dur": 0.292,
-     "t": 4.803,
+     "t": 4.287,
      "units": 2
     }
    ],
    "id": "move:konami_code",
    "kind": "move",
-   "len": 9.033,
+   "len": 8.517,
    "loaded": true,
    "run": {
     "budget": 7.5,
@@ -8435,7 +8435,7 @@
     },
     {
      "name": "hitEnemy",
-     "t": 4.817
+     "t": 4.3
     }
    ],
    "stage": [
@@ -8445,7 +8445,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 1.533,
+     "t": 1.017,
      "text": null
     },
     {
@@ -8454,7 +8454,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 2.05,
+     "t": 1.533,
      "text": null
     },
     {
@@ -8463,7 +8463,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 3.55,
+     "t": 3.033,
      "text": null
     },
     {
@@ -8472,7 +8472,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 3.55,
+     "t": 3.033,
      "text": "CHEAT ACCEPTED"
     },
     {
@@ -8481,7 +8481,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 3.55,
+     "t": 3.033,
      "text": null
     },
     {
@@ -8490,7 +8490,7 @@
      "dur": null,
      "id": "rain",
      "sfx": null,
-     "t": 3.95,
+     "t": 3.433,
      "text": null
     },
     {
@@ -8499,7 +8499,7 @@
      "dur": 2.4,
      "id": null,
      "sfx": null,
-     "t": 3.95,
+     "t": 3.433,
      "text": null
     },
     {
@@ -8508,7 +8508,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 4.05,
+     "t": 3.533,
      "text": null
     },
     {
@@ -8517,7 +8517,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 6.45,
+     "t": 5.933,
      "text": "+30 LIVES"
     },
     {
@@ -8526,24 +8526,24 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 8.633,
+     "t": 8.133,
      "text": null
     }
    ],
    "ticks": [
     {
      "name": "tap",
-     "t": 2.033
+     "t": 1.517
     },
     {
      "name": "arms",
-     "t": 3.533
+     "t": 3.017
     }
    ],
    "video": [
     {
-     "a": 1.533,
-     "b": 4.067,
+     "a": 1.017,
+     "b": 3.55,
      "k": "video",
      "label": "tom konami"
     }
@@ -8850,7 +8850,7 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.467,
+     "t": 1.95,
      "tgt": "f0"
     }
    ],
@@ -8868,24 +8868,24 @@
      ],
      "impactMs": 3250,
      "src": "p0",
-     "t": 2.453,
+     "t": 1.937,
      "tgts": 1
     }
    ],
-   "end": 3.433,
+   "end": 2.917,
    "faults": [],
    "finished": true,
-   "hit": 2.467,
+   "hit": 1.95,
    "hold": [
     {
      "dur": 0.25,
-     "t": 2.453,
+     "t": 1.937,
      "units": 2
     }
    ],
    "id": "move:livnews_breaking_exclusive",
    "kind": "move",
-   "len": 2.833,
+   "len": 2.317,
    "loaded": true,
    "run": null,
    "sound": [
@@ -8899,15 +8899,15 @@
     },
     {
      "name": "hitEnemy",
-     "t": 2.467
+     "t": 1.95
     }
    ],
    "stage": [],
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 2.833,
+     "a": 1.017,
+     "b": 2.317,
      "k": "default",
      "label": "Default motion"
     }
@@ -8919,7 +8919,7 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.467,
+     "t": 1.95,
      "tgt": "f0"
     }
    ],
@@ -8937,24 +8937,24 @@
      ],
      "impactMs": 3450,
      "src": "p0",
-     "t": 2.453,
+     "t": 1.937,
      "tgts": 1
     }
    ],
-   "end": 3.433,
+   "end": 2.917,
    "faults": [],
    "finished": true,
-   "hit": 2.467,
+   "hit": 1.95,
    "hold": [
     {
      "dur": 0.292,
-     "t": 2.453,
+     "t": 1.937,
      "units": 2
     }
    ],
    "id": "move:long_island_sound_leviathan",
    "kind": "move",
-   "len": 2.833,
+   "len": 2.317,
    "loaded": true,
    "run": null,
    "sound": [
@@ -8968,15 +8968,15 @@
     },
     {
      "name": "hitEnemy",
-     "t": 2.467
+     "t": 1.95
     }
    ],
    "stage": [],
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 2.833,
+     "a": 1.017,
+     "b": 2.317,
      "k": "default",
      "label": "Default motion"
     }
@@ -9171,7 +9171,7 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.467,
+     "t": 1.95,
      "tgt": "f0"
     }
    ],
@@ -9187,24 +9187,24 @@
      ],
      "impactMs": 3150,
      "src": "p0",
-     "t": 2.453,
+     "t": 1.937,
      "tgts": 1
     }
    ],
-   "end": 3.433,
+   "end": 2.917,
    "faults": [],
    "finished": true,
-   "hit": 2.467,
+   "hit": 1.95,
    "hold": [
     {
      "dur": 0.25,
-     "t": 2.453,
+     "t": 1.937,
      "units": 2
     }
    ],
    "id": "move:masterpiece_portrait_makeover",
    "kind": "move",
-   "len": 2.833,
+   "len": 2.317,
    "loaded": true,
    "run": null,
    "sound": [
@@ -9218,15 +9218,15 @@
     },
     {
      "name": "hitEnemy",
-     "t": 2.467
+     "t": 1.95
     }
    ],
    "stage": [],
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 2.833,
+     "a": 1.017,
+     "b": 2.317,
      "k": "default",
      "label": "Default motion"
     }
@@ -9503,18 +9503,18 @@
      ],
      "impactMs": 3100,
      "src": "p0",
-     "t": 2.533,
+     "t": 2.017,
      "tgts": 1
     }
    ],
-   "end": 3.367,
+   "end": 2.85,
    "faults": [],
    "finished": true,
    "hit": null,
    "hold": [],
    "id": "move:michael_grab_the_kids",
    "kind": "move",
-   "len": 2.767,
+   "len": 2.25,
    "loaded": true,
    "run": null,
    "sound": [
@@ -9531,8 +9531,8 @@
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 2.767,
+     "a": 1.017,
+     "b": 2.25,
      "k": "default",
      "label": "Default motion"
     }
@@ -10077,25 +10077,25 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.267,
+     "t": 1.75,
      "tgt": "f0"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 3.067,
+     "t": 2.55,
      "tgt": "f0"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 3.867,
+     "t": 3.35,
      "tgt": "f0"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 4.667,
+     "t": 4.15,
      "tgt": "f0"
     }
    ],
@@ -10113,24 +10113,24 @@
      ],
      "impactMs": 2350,
      "src": "p0",
-     "t": 2.253,
+     "t": 1.737,
      "tgts": 1
     }
    ],
-   "end": 5.967,
+   "end": 5.45,
    "faults": [],
    "finished": true,
-   "hit": 2.267,
+   "hit": 1.75,
    "hold": [
     {
      "dur": 0.292,
-     "t": 2.253,
+     "t": 1.737,
      "units": 2
     }
    ],
    "id": "move:regional_championship_freestyle",
    "kind": "move",
-   "len": 5.367,
+   "len": 4.85,
    "loaded": true,
    "run": null,
    "sound": [
@@ -10144,27 +10144,27 @@
     },
     {
      "name": "hitEnemy",
-     "t": 2.267
+     "t": 1.75
     },
     {
      "name": "hitEnemy",
-     "t": 3.067
+     "t": 2.55
     },
     {
      "name": "hitEnemy",
-     "t": 3.867
+     "t": 3.35
     },
     {
      "name": "hitEnemy",
-     "t": 4.667
+     "t": 4.15
     }
    ],
    "stage": [],
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 5.367,
+     "a": 1.017,
+     "b": 4.85,
      "k": "default",
      "label": "Runs across"
     }
@@ -10905,37 +10905,37 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.267,
+     "t": 1.75,
      "tgt": "f0"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 3.067,
+     "t": 2.55,
      "tgt": "f0"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 3.867,
+     "t": 3.35,
      "tgt": "f0"
     }
    ],
    "effects": [],
-   "end": 5.167,
+   "end": 4.65,
    "faults": [],
    "finished": true,
-   "hit": 2.267,
+   "hit": 1.75,
    "hold": [
     {
      "dur": 0.25,
-     "t": 2.253,
+     "t": 1.737,
      "units": 2
     }
    ],
    "id": "move:stunt_double_squirrel_intercept",
    "kind": "move",
-   "len": 4.567,
+   "len": 4.05,
    "loaded": true,
    "run": null,
    "sound": [
@@ -10949,23 +10949,23 @@
     },
     {
      "name": "hitEnemy",
-     "t": 2.267
+     "t": 1.75
     },
     {
      "name": "hitEnemy",
-     "t": 3.067
+     "t": 2.55
     },
     {
      "name": "hitEnemy",
-     "t": 3.867
+     "t": 3.35
     }
    ],
    "stage": [],
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 4.567,
+     "a": 1.017,
+     "b": 4.05,
      "k": "default",
      "label": "Runs across"
     }
@@ -11201,7 +11201,7 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.467,
+     "t": 1.95,
      "tgt": "f0"
     }
    ],
@@ -11217,24 +11217,24 @@
      ],
      "impactMs": 3100,
      "src": "p0",
-     "t": 2.453,
+     "t": 1.937,
      "tgts": 1
     }
    ],
-   "end": 3.433,
+   "end": 2.917,
    "faults": [],
    "finished": true,
-   "hit": 2.467,
+   "hit": 1.95,
    "hold": [
     {
      "dur": 0.25,
-     "t": 2.453,
+     "t": 1.937,
      "units": 2
     }
    ],
    "id": "move:tarmac_porsche_transfer",
    "kind": "move",
-   "len": 2.833,
+   "len": 2.317,
    "loaded": true,
    "run": null,
    "sound": [
@@ -11248,15 +11248,15 @@
     },
     {
      "name": "hitEnemy",
-     "t": 2.467
+     "t": 1.95
     }
    ],
    "stage": [],
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 2.833,
+     "a": 1.017,
+     "b": 2.317,
      "k": "default",
      "label": "Default motion"
     }
@@ -11913,19 +11913,19 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.467,
+     "t": 1.95,
      "tgt": "f0"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.817,
+     "t": 2.3,
      "tgt": "f0"
     },
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.817,
+     "t": 2.3,
      "tgt": "f0"
     }
    ],
@@ -11941,24 +11941,24 @@
      ],
      "impactMs": 3300,
      "src": "p0",
-     "t": 2.453,
+     "t": 1.937,
      "tgts": 1
     }
    ],
-   "end": 3.433,
+   "end": 2.917,
    "faults": [],
    "finished": true,
-   "hit": 2.467,
+   "hit": 1.95,
    "hold": [
     {
      "dur": 0.292,
-     "t": 2.453,
+     "t": 1.937,
      "units": 2
     }
    ],
    "id": "move:the_ghost_one_that_looks_back",
    "kind": "move",
-   "len": 2.833,
+   "len": 2.317,
    "loaded": true,
    "run": null,
    "sound": [
@@ -11972,23 +11972,23 @@
     },
     {
      "name": "hitEnemy",
-     "t": 2.467
+     "t": 1.95
     },
     {
      "name": "hitEnemy",
-     "t": 2.817
+     "t": 2.3
     },
     {
      "name": "hitEnemy",
-     "t": 2.817
+     "t": 2.3
     }
    ],
    "stage": [],
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 2.833,
+     "a": 1.017,
+     "b": 2.317,
      "k": "default",
      "label": "Default motion"
     }
@@ -12067,18 +12067,18 @@
      ],
      "impactMs": 3150,
      "src": "p0",
-     "t": 2.533,
+     "t": 2.017,
      "tgts": 1
     }
    ],
-   "end": 3.367,
+   "end": 2.85,
    "faults": [],
    "finished": true,
    "hit": null,
    "hold": [],
    "id": "move:three_tier_showstopper",
    "kind": "move",
-   "len": 2.767,
+   "len": 2.25,
    "loaded": true,
    "run": null,
    "sound": [
@@ -12095,8 +12095,8 @@
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 2.767,
+     "a": 1.017,
+     "b": 2.25,
      "k": "default",
      "label": "Default motion"
     }
@@ -12108,7 +12108,7 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.55,
+     "t": 2.033,
      "tgt": "f0"
     }
    ],
@@ -12124,18 +12124,18 @@
      ],
      "impactMs": 3350,
      "src": "p0",
-     "t": 2.533,
+     "t": 2.017,
      "tgts": 1
     }
    ],
-   "end": 3.367,
+   "end": 2.85,
    "faults": [],
    "finished": true,
-   "hit": 2.55,
+   "hit": 2.033,
    "hold": [],
    "id": "move:to_the_moon_and_back",
    "kind": "move",
-   "len": 2.767,
+   "len": 2.25,
    "loaded": true,
    "run": null,
    "sound": [
@@ -12149,15 +12149,15 @@
     },
     {
      "name": "hitEnemy",
-     "t": 2.55
+     "t": 2.033
     }
    ],
    "stage": [],
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 2.767,
+     "a": 1.017,
+     "b": 2.25,
      "k": "default",
      "label": "Default motion"
     }
@@ -12435,18 +12435,18 @@
      ],
      "impactMs": 3100,
      "src": "p0",
-     "t": 2.533,
+     "t": 2.017,
      "tgts": 1
     }
    ],
-   "end": 3.367,
+   "end": 2.85,
    "faults": [],
    "finished": true,
    "hit": null,
    "hold": [],
    "id": "move:wardens_iron_gate",
    "kind": "move",
-   "len": 2.767,
+   "len": 2.25,
    "loaded": true,
    "run": null,
    "sound": [
@@ -12463,8 +12463,8 @@
    "ticks": [],
    "video": [
     {
-     "a": 1.533,
-     "b": 2.767,
+     "a": 1.017,
+     "b": 2.25,
      "k": "default",
      "label": "Default motion"
     }

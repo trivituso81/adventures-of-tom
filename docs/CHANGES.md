@@ -1,3 +1,9 @@
+## capbanner2 (2026-12-02): every Capstone banner shows for exactly 1 second
+
+Card c-capbanner. Tom (08:53): "each banner should be displayed for 1 second, no more no less".
+
+- `B3G_CAPBANNER.dur` in `engine/b3-stage.js` 1.5 to 1: the banner (slide in 0.22 s, fade out in the last 0.2 s) is on screen 1 s and the move starts right after it (`b3PlayMove`, `engine/b3-play.js`). Covers the 27 Capstones of everyone but Rose; Rose's banners (Ice Cream Fling, Lamby Group Hug, Mega Whoopee-Cushion Trap) are unchanged and stay with her own cards.
+- The 27 timing records in `tools/movebench/golden.json` re-recorded (each move 0.5 s shorter). `tools/capbanner_test.py` C1 now checks the move starts at 1 s, not before and not after 1.1 s; all pass.
 ## whoopee2 (2026-12-02): Mega Whoopee-Cushion Trap checked with the three baked cutouts; its golden timeline re-recorded
 
 Card c-whoopee2 (Tom approved the three cutouts on t-whoopeepics). The art-bake Action had been cancelled again and again by the stream of background approvals, so I ran `tools/art-library/art_bake.py` here: `data/stage/rose-cushion3q.js`, `rose-cushionflat.js`, `rose-tubaburst.js`, their `art/stage/*.webp` and `art/raw/stage/*.png`, and the three script tags in `index.html` (`?v=stage0`).

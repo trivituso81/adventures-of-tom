@@ -624,9 +624,9 @@ function b3gDrawCutins(t) {
   }
 }
 // capbanner1 (Tom 2026-12-02: "All capstones should have a banner like roses ice cream fling"): every family Capstone opens with the Ice Cream Fling cut-in (the same band, storybook
-// lettering, banner sound and 1.5 s), with the mover's bust (<id>/bust, cut from their approved Hero picture by tools/clip-bake/make_bust.py) and the move's name. The move itself starts
+// lettering and banner sound) for exactly 1 s (capbanner2, Tom 12-02: "each banner should be displayed for 1 second, no more no less"), with the mover's bust (<id>/bust, cut from their approved Hero picture by tools/clip-bake/make_bust.py) and the move's name. The move itself starts
 // when the banner has gone (b3PlayMove in engine/b3-play.js waits for it). A move whose own stage already has a cut-in (Ice Cream Fling, Lamby Group Hug) keeps its own, and Rose's are left to her own cards.
-const B3G_CAPBANNER={dur:1.5,color:'#FFF6D6',h:182,skip:['rose']};   // h: the bust's height on the 576 x 324 stage, the height of Rose's proud bust in Ice Cream Fling
+const B3G_CAPBANNER={dur:1,color:'#FFF6D6',h:182,skip:['rose']};   // h: the bust's height on the 576 x 324 stage, the height of Rose's proud bust in Ice Cream Fling
 function b3gCapBanner(head) {
   try {
     if(!head||head.t!=='act'||!head.src||head.src[0]==='f'||typeof B3_SKILLS==='undefined') return null;
