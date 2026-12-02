@@ -1,22 +1,4 @@
 {
- "requests": [
-  {
-   "kind": "tts",
-   "line": "b|rose|Strawberry!",
-   "voice_id": "ocZQ262SsZb9RIxcQBOj",
-   "fallback_ids": [],
-   "text": "[six-year-old, shouting] Strawberry!",
-   "model": "eleven_v4",
-   "stability": 0.5,
-   "similarity": 0.85,
-   "speed": null,
-   "seed": true,
-   "tries": 3,
-   "label": "new take",
-   "script": "[six-year-old, shouting] Strawberry!",
-   "at": 1796176213316,
-   "rid": "r1796176213316-nmy"
-  }
- ],
+ "requests": [],
  "cancel": []
 }
