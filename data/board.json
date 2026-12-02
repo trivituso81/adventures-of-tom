@@ -18383,7 +18383,7 @@
    "id": "c-lambyhug2",
    "tag": "lambyhug2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "auto": true,
@@ -18417,13 +18417,18 @@
     {
      "d": "2026-12-02",
      "t": "Art-bake baked all four (the run for the two Lambies finished at 14:05 UTC). Played in a real Battle Lab fight with the baked pictures: Use to next turn 6.833 s game time (6.85 s real), Sizzle hit on both monsters at 4.633 and 4.783 s, Lambies face the right way (no flip needed). Golden record re-recorded on the finished timeline."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as lambyhug2: Lamby Group Hug plays its full 6.8 s finisher now that Tom approved the four cutouts"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukCrK53rDdyT4MDuhUT",
     "opening": "\"Your requested art is now approved\""
    },
-   "after": "t-lambyhugplay"
+   "after": "t-lambyhugplay",
+   "done": "2026-12-02"
   },
   {
    "id": "t-stuck-prankster2",
@@ -18581,6 +18586,21 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukCrK53rDdyT4MDuhUT",
+   "title": "Lamby Group Hug: a 6.8 s three-act finisher from cutouts",
+   "first": "2026-12-01T23:55:48-08:00",
+   "last": "2026-12-02T06:12:57-08:00",
+   "tags": [
+    "lambyhug1",
+    "lambyhug2"
+   ],
+   "cards": [
+    "c-lambyhug1",
+    "t-lambyhugpics",
+    "c-lambyhug2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDv4KJ5s86YDGTurXZ",
    "title": "An item won in a fight shows on the victory card",
    "first": "2026-12-01T23:34:55-08:00",
@@ -18604,20 +18624,6 @@
    "cards": [
     "c-bghd1",
     "t-bghd-gen"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCrK53rDdyT4MDuhUT",
-   "title": "Lamby Group Hug: a 6.8 s three-act finisher from cutouts",
-   "first": "2026-12-01T23:55:48-08:00",
-   "last": "2026-12-02T06:03:59-08:00",
-   "tags": [
-    "lambyhug1"
-   ],
-   "cards": [
-    "c-lambyhug1",
-    "t-lambyhugpics",
-    "c-lambyhug2"
    ]
   },
   {
@@ -27160,8 +27166,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "2996d3e45173c63c2f784243a3cbe029f454f204",
- "synced_at": "2026-12-02T14:10:34+00:00",
+ "synced": "152b2de5189af4bfc6fabd9a45458000a79d967d",
+ "synced_at": "2026-12-02T14:14:09+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
