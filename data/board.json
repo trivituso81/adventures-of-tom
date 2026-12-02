@@ -16927,7 +16927,7 @@
    "id": "c-sharesies-smokebake",
    "tag": "sharesiessmoke",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "title": "Ms. Cathy appears and leaves in a puff of smoke",
    "next": "Waits for your approval of the smoke puff picture (card t-sharesies-puff). Then puts it in the move in place of the sparkle, tuned, and hands you a play card.",
@@ -16943,6 +16943,10 @@
     {
      "d": "2026-12-01",
      "t": "Unblocked: Make and approve the smoke puff picture for Ms. Cathy is done."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -16953,6 +16957,10 @@
     "model": "Claude Sonnet 5.5 (row B: the list is written and the tests catch a missed reference)",
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md, card c-sharesies-smokebake in data/board.json and the sharesiesback entry of docs/CHANGES.md. Your first push is the commit \"board: start c-sharesies-smokebake\". Tom approved the Art Library entry stage-cathy-puff (card t-sharesies-puff); the art-bake Action bakes it to art/stage/cathy-puff.webp and data/stage/cathy-puff.js (pull main and check both exist; if not, stop and write that on the card). In data/moves/move-giddyup-tata-launch.json: add the object cathy/puff to assembly.stage.objects (entry stage-cathy-puff, the same prompt file, size about Ms. Cathy's height or larger so it hides her while she appears and leaves), set guests.cathy.sparkle to cathy/puff, and remove the object rose/sugarburst if nothing else uses it in this move. The engine draws a guest's sparkle additively and for 0.5 s (engine/b3-stage.js, case 'guest', the `sparkle` helper): add guest fields sparkle_blend (default add; the puff uses normal) and sparkle_dur (the puff about 0.9 s, growing then fading, with Ms. Cathy appearing as it covers her and disappearing under it on the way out), add them to tools/movebench/schema.py and docs/MOVE_FILES.md, and use a soft thud or poof sound if one already exists in the game's sound list (no new sound). Add the script tag data/stage/cathy-puff.js?v=sharesiessmoke to index.html. Look at frames in portrait and landscape (the probe pattern in claude/ or tools/movebench/golden.py with B3BENCH) at the arrival, the toss and the leave; check she never overlaps a monster and the move stays at 7 s or less. Run python3 -I tools/movebench/assembly_test.py, spec_test (same failures as before only), node tools/b3-sim.js check, python3 tools/smoke.py, bundle.py and build_map.js, board_check. Write ## sharesiessmoke in docs/CHANGES.md, ship with python3 tools/ship.py sharesiessmoke, add a Tom play card t-sharesies-play2 (ask animations: play Chocolate Sharesies in the Battle Guide and look at Ms. Cathy's smoke and distance) and set it as this card's `after` (it now says \"nothing for Tom: end\" until you do). Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
+    "opening": "unknown"
    }
   },
   {
@@ -17619,6 +17627,23 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
+   "title": "Build Chocolate Sharesies and Ice Cream Fling",
+   "first": "2026-12-01T14:47:20-08:00",
+   "last": "2026-12-01T19:51:12-08:00",
+   "tags": [
+    "candystagea",
+    "sharesiesbake",
+    "sharesiesback"
+   ],
+   "cards": [
+    "c-candycrusher-stage",
+    "c-sharesies-bake",
+    "c-sharesies-back",
+    "c-sharesies-smokebake"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGDVdCX2Zo22EAxH5e",
    "title": "Battle deck: further layout revisions from Tom",
    "first": "2026-12-01T16:46:37-08:00",
@@ -17751,22 +17776,6 @@
     "b-board-lambymake",
     "c-cozyrosie3",
     "b-board-lambyprompt"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
-   "title": "Build Chocolate Sharesies and Ice Cream Fling",
-   "first": "2026-12-01T14:47:20-08:00",
-   "last": "2026-12-01T18:27:51-08:00",
-   "tags": [
-    "candystagea",
-    "sharesiesbake",
-    "sharesiesback"
-   ],
-   "cards": [
-    "c-candycrusher-stage",
-    "c-sharesies-bake",
-    "c-sharesies-back"
    ]
   },
   {
@@ -25928,8 +25937,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "eacc18fdb808ed86d3b7f1fad38b5234a0aa2cdf",
- "synced_at": "2026-12-02T03:50:16+00:00",
+ "synced": "3e524968bb9ff4e9231c48a8dea9e385e2034968",
+ "synced_at": "2026-12-02T03:52:18+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
