@@ -17801,29 +17801,6 @@
    ]
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-01",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-01",
-   "changed": "2026-12-01"
-  },
-  {
    "id": "c-ch6write",
    "tag": "ch6write",
    "title": "Write chapter 6 script from scratch",
@@ -18002,13 +17979,13 @@
    "id": "c-grow1",
    "tag": "grow1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "night": false,
    "title": "Battle: party and non-boss enemies 20% larger",
    "blocks": [],
    "created": "2026-12-02",
-   "changed": "2026-12-02",
+   "changed": "2026-12-01",
    "next": "Shipped as build grow1: the family and every non-boss enemy are drawn 20% larger in battle; bosses unchanged. Look on Tom card t-grow1play.",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukEFLgu9HdjuyzVGE3d",
@@ -18022,6 +17999,10 @@
     {
      "d": "2026-12-02",
      "t": "Built grow1: B3_GROW 1.2 on the family's storybook heights and on every non-boss enemy (and adds); bosses keep their size. Layout test passes at all 7 sizes."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as grow1: the family and every non-boss enemy are drawn 20% larger in battle"
     }
    ],
    "prompt": {
@@ -18033,7 +18014,8 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and card c-grow1 in data/board.json. In engine/b3-book.js set B3_GROW to the number Tom asks for; run python3 tools/b3_layout_test.py and push as a new build. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-grow1play"
+   "after": "t-grow1play",
+   "done": "2026-12-01"
   },
   {
    "id": "t-grow1play",
@@ -18057,6 +18039,29 @@
      "t": "Added by c-grow1 (build grow1)."
     }
    ]
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
@@ -18144,6 +18149,18 @@
     "c-b3port4b",
     "c-b3port4c",
     "b-board-b3port4merge"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukEFLgu9HdjuyzVGE3d",
+   "title": "Battle: party and non-boss enemies 20% larger",
+   "first": "2026-12-01T23:43:07-08:00",
+   "last": "2026-12-01T23:43:43-08:00",
+   "tags": [
+    "grow1"
+   ],
+   "cards": [
+    "c-grow1"
    ]
   },
   {
@@ -26604,8 +26621,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "385b506335f8cba55c9b3278e4f74f8816f48d40",
- "synced_at": "2026-12-02T07:42:45+00:00",
+ "synced": "5df8d0ce5f7a712af332a0aad437d587a0d5c6a2",
+ "synced_at": "2026-12-02T07:45:23+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
