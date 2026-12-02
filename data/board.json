@@ -19057,7 +19057,7 @@
    "id": "c-bghd-two",
    "tag": "bghdtwo1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Areas",
    "night": false,
    "title": "Battle backgrounds: remake Grump Hollow and dining room",
@@ -19094,13 +19094,18 @@
     {
      "d": "2026-12-02",
      "t": "Grump Hollow passed on the new method. Dining room: the table fix worked, but the wall came down to 58% twice (stop-loss); kept the take and added a free crop at bake time (lift 0.236), checked with the overlay."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as bghdtwo1: all 30 HD battle backgrounds made and checked; the dining room is cropped from the top at bake time"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukGq3n1yeZXNuPRp7yK",
     "opening": "\"So did June not pass your QA? If so, can you reject them with comments and then regenerate them and check again\""
    },
-   "after": "t-bghd-gen"
+   "after": "t-bghd-gen",
+   "done": "2026-12-02"
   },
   {
    "id": "svc-art-bake",
@@ -19338,6 +19343,25 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGq3n1yeZXNuPRp7yK",
+   "title": "Battle backgrounds: HD set and one ground rule",
+   "first": "2026-12-02T00:06:22-08:00",
+   "last": "2026-12-02T08:26:39-08:00",
+   "tags": [
+    "bghd1",
+    "bghd1b",
+    "bghd1c",
+    "bghdtwo1a",
+    "bghdtwo1b",
+    "bghdtwo1"
+   ],
+   "cards": [
+    "c-bghd1",
+    "t-bghd-gen",
+    "c-bghd-two"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGjoGXe3tQKZai7h7D",
    "title": "Lamby Group Hug and Whoopee Trap: QA fix pass",
    "first": "2026-12-02T08:21:01-08:00",
@@ -19345,24 +19369,6 @@
    "tags": [],
    "cards": [
     "c-lambyhug3"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGq3n1yeZXNuPRp7yK",
-   "title": "Battle backgrounds: HD set and one ground rule",
-   "first": "2026-12-02T00:06:22-08:00",
-   "last": "2026-12-02T08:20:05-08:00",
-   "tags": [
-    "bghd1",
-    "bghd1b",
-    "bghd1c",
-    "bghdtwo1a",
-    "bghdtwo1b"
-   ],
-   "cards": [
-    "c-bghd1",
-    "t-bghd-gen",
-    "c-bghd-two"
    ]
   },
   {
@@ -28118,8 +28124,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "80f795aaf06027015b48b6afc559c7f31e860286",
- "synced_at": "2026-12-02T16:21:15+00:00",
+ "synced": "ecf07c8a20b7869fda6672a9b86ccc24b04ce20e",
+ "synced_at": "2026-12-02T16:27:32+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
