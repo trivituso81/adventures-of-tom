@@ -2521,7 +2521,7 @@
    "title": "Night cleanup: one bucket of cleanup every night",
    "theme": "Project Ops",
    "lane": "claude",
-   "col": "prog",
+   "col": "up",
    "next": "Standing card. Each night the night shift runs one of four buckets: unused files, old notes, a shorter working agreement, dead tests. It never goes to Done. Nothing for Tom to do; he reads the result on the card Last night.",
    "blocks": [],
    "created": "2026-11-21",
@@ -2535,129 +2535,44 @@
    "after": "nothing for Tom: end",
    "history": [
     {
-     "d": "2026-11-22",
-     "t": "Tom tapped START.",
-     "at": "2026-11-22T17:02:49.104Z"
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
-    },
-    {
-     "d": "2026-11-22",
+     "d": "2026-11-29",
      "t": "Started by the night shift."
     },
     {
-     "d": "2026-11-22",
+     "d": "2026-11-29",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
     },
     {
-     "d": "2026-11-22",
+     "d": "2026-11-30",
      "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
     },
     {
-     "d": "2026-11-23",
+     "d": "2026-11-30",
      "t": "Started by the night shift."
     },
     {
-     "d": "2026-11-23",
+     "d": "2026-11-30",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
     },
     {
-     "d": "2026-11-23",
+     "d": "2026-11-30",
+     "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started by the night shift."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
     },
     {
-     "d": "2026-11-23",
+     "d": "2026-12-01",
      "t": "Ran: nothing to do."
-    },
-    {
-     "d": "2026-11-24",
-     "t": "Started by the night shift."
-    },
-    {
-     "d": "2026-11-24",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-25",
-     "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
-    },
-    {
-     "d": "2026-11-25",
-     "t": "Started by the night shift."
-    },
-    {
-     "d": "2026-11-25",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started by the night shift."
-    },
-    {
-     "d": "2026-11-26",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Started by the night shift."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Started by the night shift."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-30",
-     "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
-    },
-    {
-     "d": "2026-11-30",
-     "t": "Started by the night shift."
-    },
-    {
-     "d": "2026-11-30",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-30",
-     "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
-    },
-    {
-     "d": "2026-12-01",
-     "t": "Started by the night shift."
-    },
-    {
-     "d": "2026-12-01",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-12-01",
-     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -2670,10 +2585,9 @@
     "text": "Read CLAUDE.md, claude/handoff-rules.md and claude/night-plan.md (sections 1 to 4, then section 7), then card c-night-clean in data/board.json with its history. This is the standing card Night cleanup: it runs every night and never goes to Done. Run python3 tools/night/clean_report.py --out /tmp/clean.json first. Pick ONE bucket tonight by the day of the year (python3 -c \"import datetime;print('ABCD'[datetime.date.today().timetuple().tm_yday%4])\"): A. Files nothing names: remove up to 40 from the report, oldest first, never from the Never touched row below. B. Notes: fold what is still true from finished claude/next-addendum-*.md and plan files into the doc that owns it (docs/ or CLAUDE.md), delete the rest, rebuild claude/INDEX.md with python3 tools/claude_index.py. C. Working agreement: shorten CLAUDE.md and claude/next.md (history and one-off stories go to docs/CHANGES.md or out), under python3 tools/night/rules_check.py; neither file may end the night bigger than it began; never drop a standing rule or a sentence of Tom's. D. Tests: delete a test that has been known_fail for more than 7 nights and tests something that no longer exists; a test of something that still exists goes to a fix card instead. Each bucket ends with python3 tools/smoke.py, the grep for zero references that the purge rule asks for (show the grep in docs/CHANGES.md before deleting anything under tools/ or art/), and a docs/CHANGES.md entry that lists what left. Never touched: voice clips and takes (Tom, 2026-11-05), art/raw/, demo/, Tom's saved files (data/welcome-layout.json, data/pose-requests.json, data/script-edits.json, data/script-review.json, data/portrait-frame.json), the branches inbox, takes, generated, clipgen, artgen, voicetake, guidegen, a card in the backlog. Not in this job: voice (report only; tools/clip-audit/unused_voice.py keeps its own rule) and dead code inside engine/ files. Push a build named nightclean-MMDD (MM and DD are today's month and day) (write its ## heading in docs/CHANGES.md first, then python3 tools/art-library/bump_tags.py nightclean-MMDD (MM and DD are today's month and day) --base origin/main). If there is nothing to remove tonight, push only the commit night: ran c-night-clean. Your first push is the commit board: start c-night-clean. Keep this card's newest 10 history lines. Two misses the same way: stop and write ended without shipping with the reason. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "last_run": {
-    "date": "2026-11-23",
+    "date": "2026-12-01",
     "build": ""
-   },
-   "started_at": "2026-12-02T07:13:59+00:00"
+   }
   },
   {
    "id": "c-night-qa",
@@ -15709,7 +15623,7 @@
    "id": "c-nerdstoss-purge",
    "tag": "nerdstosspurge",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "title": "Purge what the old Floor Is Lava left behind",
    "next": "Removes the old Floor Is Lava video (rose_lava), its Art Library entry, the lava pool the engine draws under her, and the old cushion picture with its Wan job and history, now that Nerds Toss plays from its own parts. Needs nothing from you.",
@@ -15721,6 +15635,14 @@
     {
      "d": "2026-12-01",
      "t": "Made by nerdstoss2: the move file no longer uses these, but each one is tied to an Art Library entry, a Wan job, its history or engine code, so it is its own change."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started by the night shift."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -15731,6 +15653,11 @@
     "model": "Claude Sonnet 5.5 (row B: the list is written and the tests catch a missed reference)",
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md, card c-nerdstoss-purge in data/board.json and the nerdstoss2 entry of docs/CHANGES.md. Your first push is the commit \"board: start c-nerdstoss-purge\". Nerds Toss (data/moves/move-the-floor-is-lava.json) now plays from its own parts and its file no longer names any of the old pieces. Remove, following the standing rule Purge replaced files completely: (1) the old video: data/clips/rose-lava.js, art/clips/rose-lava.webp and its script tag in index.html; its Art Library entry clip-rose-lava in data/art-prompts.json; the Wan jobs and prompt files wan-rose-lava-v1, v2, v3 and wan-rose-lavahop-v5 (tools/art-library/prompts/ and wangen-jobs.json) if nothing else uses them. Keep every file under art/raw/ (CLAUDE.md: approved sources stay). (2) the lava pool the engine drew under her: engine/clip-ground.js, its call bclipGround in engine/b3-play.js, the two mentions in battle-guide.html and ENG_OK in tools/battle_guide_test.py; keep the `below` field in engine/clips.js only if another baked clip still uses it. (3) the old cushion: data/stage/rose-cushion.js, art/stage/rose-cushion.webp and its script tag, the Wan job stage-rose-cushion and its prompt files (stage-rose-cushion-v1.txt, hero-leftfacing-magenta-cushion-v1.txt, wan-rose-cushion-hop-v1.txt) and the mentions in tools/guidegen/build_map.js; leave rose-cushionwall, which another move uses. Do NOT touch Battle 2: Rm.floor_is_lava in engine/rose-moves.js and the line floor_is_lava in data/lines.js stay until Battle 2 retires (unused_voice.py must still show 0 for its checks 1, 2, 3 and 5). Then grep every old name (rose_lava, rose-lava, clip-rose-lava, rose-cushion but not rose-cushionwall, bclipGround, clip-ground) and confirm zero references outside docs/CHANGES.md, claude/, data/board*.json, data/costs.json, data/video-history.json and the build history; run node tools/guidegen/build_map.js, python3 tools/movebench/bundle.py, python3 -I tools/movebench/assembly_test.py, python3 tools/battle_guide_test.py, node tools/b3-sim.js check and python3 tools/smoke.py, then ship build nerdstosspurge. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "started_at": "2026-12-02T07:19:30+00:00",
+   "chat": {
+    "url": "https://claude.ai/code/cse_01RXeukCXqZY7n9zHLEWvtQf",
+    "opening": "started by START"
    }
   },
   {
@@ -17694,7 +17621,7 @@
    "id": "c-nowin1",
    "tag": "nowin1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "night": false,
    "title": "Story wins go straight to the victory card",
@@ -17726,8 +17653,13 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as nowin1: a story win goes straight to the victory card; the \"You win!\" panel is gone there (Battle Lab wins keep it)"
     }
-   ]
+   ],
+   "done": "2026-12-01"
   },
   {
    "id": "t-nowinplay",
@@ -17755,8 +17687,10 @@
    "url": "https://claude.ai/code/session_01RXeukGU2VPA2kp8ryvK3ud",
    "title": "Night cleanup: one bucket of cleanup every night",
    "first": "2026-12-02T07:14:40Z",
-   "last": "2026-12-02T07:14:40Z",
-   "tags": [],
+   "last": "2026-12-02T07:19:09Z",
+   "tags": [
+    "night"
+   ],
    "cards": [
     "c-night-clean"
    ]
@@ -17840,8 +17774,10 @@
    "url": "https://claude.ai/code/session_01RXeukFLJMspjVNQV18XrVY",
    "title": "Story wins go straight to the victory card",
    "first": "2026-12-01T23:12:59-08:00",
-   "last": "2026-12-01T23:12:59-08:00",
-   "tags": [],
+   "last": "2026-12-01T23:18:34-08:00",
+   "tags": [
+    "nowin1"
+   ],
    "cards": [
     "c-nowin1"
    ]
@@ -26189,8 +26125,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "7d144f5dac3a7e6da03ed68ab0bd7e5c52c4e932",
- "synced_at": "2026-12-02T07:14:57+00:00",
+ "synced": "6a15153c7cc1e2ae46a9915cf76b0c214010d9dd",
+ "synced_at": "2026-12-02T07:19:32+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -26352,6 +26288,11 @@
      "id": "c-night-clean",
      "at": "2026-12-02T07:13:59+00:00",
      "kind": "standing"
+    },
+    {
+     "id": "c-nerdstoss-purge",
+     "at": "2026-12-02T07:19:30+00:00",
+     "kind": "queued"
     }
    ]
   },
