@@ -29,7 +29,7 @@
   },
   "assembly": {
    "assembling": false,
-   "budget": 6.8,
+   "budget": 6.0,
    "parts": [
     {
      "id": "squeeze",
@@ -51,8 +51,8 @@
    "stage": {
     "steps": [],
     "setpiece": {
-     "dur": 6.8,
-     "dim": 0.6,
+     "dur": 6.0,
+     "dim": 0.4,
      "steps": [
       {
        "at": 0,
@@ -66,7 +66,7 @@
       {
        "at": 0,
        "do": "dim",
-       "amount": 0.6,
+       "amount": 0.4,
        "in": 0.25,
        "solo": true
       },
@@ -85,8 +85,9 @@
       {
        "at": 0.65,
        "do": "stepout",
-       "px": 34,
-       "in": 0.5
+       "px": 150,
+       "in": 0.5,
+       "clear": 110
       },
       {
        "at": 0.65,
@@ -107,16 +108,16 @@
       },
       {
        "at": 1.65,
-       "do": "hug",
-       "beat": "care",
-       "each": 0.25
-      },
-      {
-       "at": 1.65,
        "do": "spot",
        "amount": 0.55,
        "wide": true,
        "in": 0.3
+      },
+      {
+       "at": 1.7,
+       "do": "hug",
+       "beat": "care",
+       "each": 0.25
       },
       {
        "at": 2.2,
@@ -159,28 +160,28 @@
        "at": 5.35,
        "do": "hug",
        "beat": "exit",
-       "dur": 0.28
+       "dur": 0.3
       },
       {
        "at": 5.35,
        "do": "stepout",
        "px": 0,
-       "in": 1.1
+       "in": 0.65
       },
       {
-       "at": 6.45,
+       "at": 5.65,
        "do": "dim",
        "amount": 0,
        "out": 0.35
       },
       {
-       "at": 6.45,
+       "at": 5.65,
        "do": "spot",
        "amount": 0,
        "out": 0.35
       },
       {
-       "at": 6.45,
+       "at": 5.65,
        "do": "cam",
        "zoom": 1,
        "in": 0.35

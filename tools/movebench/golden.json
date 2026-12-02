@@ -8098,7 +8098,7 @@
     }
    ],
    "effects": [],
-   "end": 6.833,
+   "end": 6.033,
    "faults": [],
    "finished": true,
    "hit": 4.617,
@@ -8111,10 +8111,10 @@
    ],
    "id": "move:kingdom_of_ten_thousand_blankets",
    "kind": "move",
-   "len": 6.233,
+   "len": 5.433,
    "loaded": true,
    "run": {
-    "budget": 6.8,
+    "budget": 6,
     "hitAt": 4.6,
     "marks": {},
     "noVideo": false
@@ -8134,15 +8134,11 @@
     },
     {
      "name": "heal",
-     "t": 1.683
+     "t": 1.733
     },
     {
      "name": "heal",
-     "t": 1.95
-    },
-    {
-     "name": "heal",
-     "t": 2.2
+     "t": 2
     },
     {
      "name": "whoosh",
@@ -8150,7 +8146,11 @@
     },
     {
      "name": "heal",
-     "t": 2.45
+     "t": 2.25
+    },
+    {
+     "name": "heal",
+     "t": 2.5
     },
     {
      "name": "thud",
@@ -8248,7 +8248,7 @@
     },
     {
      "amp": null,
-     "do": "hug",
+     "do": "spot",
      "dur": null,
      "id": null,
      "sfx": null,
@@ -8257,11 +8257,11 @@
     },
     {
      "amp": null,
-     "do": "spot",
+     "do": "hug",
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 1.683,
+     "t": 1.733,
      "text": null
     },
     {
@@ -8342,7 +8342,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 6.483,
+     "t": 5.683,
      "text": null
     },
     {
@@ -8351,7 +8351,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 6.483,
+     "t": 5.683,
      "text": null
     },
     {
@@ -8360,7 +8360,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 6.483,
+     "t": 5.683,
      "text": null
     }
    ],

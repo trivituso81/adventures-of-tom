@@ -1,3 +1,16 @@
+## lambyhug3 (2026-12-02): Lamby Group Hug QA fix pass: banner fits, Rose steps out clear of Tom, ground hops, a still hold and a clean exit
+
+Card c-lambyhug3. Tom (12-02 08:17): "The attached are fixes for roses lamby hug, capstone. I approve full repo access" (seven fixes, $0, no cutouts regenerated, no video files touched).
+- **1 Banner:** `b3hgDrawCut` lays the text out inside the visible part of the field (it is cropped on tall screens, `b3hgView` reads `B3SB.cv` and the camera) with at least 72 px of padding on the right, shrinks the type to fit and wraps a long name to two lines. Checked on six screen shapes for "Lamby Group Hug" and "Mega Whoopee-Cushion Trap".
+- **2 Slots and step-out:** the `stepout` step has a new `clear` (Rose ends at least 110 px from every ally; px limit raised to 200 in `tools/movebench/schema.py`); she steps 150 px (about 168 with the clear), is drawn last among the party (`engine/b3-play.js`) and has her own spotlight; Tom keeps his live idle video through the squeeze, never changes layer; she returns to her exact home spot at 5.35 to 6.0 s.
+- **3 Pills:** Rose's pill sits over her stepped-out spot at 1.7 s, Tom's over his home spot 0.25 s later; at least 120 px apart across and 36 px apart up and down (a ladder, `b3hgPill`).
+- **4 No sky drop:** the Lambies hop in along the ground from 120 px outside with a 30 px arc and leave the same way.
+- **5 Plushies:** 60 percent of the old height; the left one stays at least 80 px inside the visible left edge; feet on the boss's ground line; a crisp dark brown oval shadow (rgba(35,24,16,.40)) under both; the orange ring smudge is deleted.
+- **6 Coyote hold:** both Lambies stand still 4.2 to 4.6 s; the slam at 4.6 s moves sideways only; one big `cozy_fleece_sizzle_burst` replaces the three rings; the sky and background flashes are deleted; the dim stays at 0.40 until the exit fade.
+- **7 Cleanup:** `b3gCleanup` (`engine/b3-stage.js`) runs first when any stage move ends and fades a leftover dim or spotlight in 0.35 s and resets the camera to 1.0x. The Hug's own fade moved to 5.65 to 6.0 s; its length is now 6.0 s (was 6.8) and the next turn starts at once.
+- **Mega Whoopee-Cushion Trap:** gets the shared pieces only (banner layout, step-out clear, draw order, cleanup). Its three cutouts are not baked yet, so it still plays the plain video and was not run in a fight; its timeline and golden record are unchanged.
+- Tests: new `python3 tools/lambyhug_test.py` (real fight, portrait and landscape, every point above; in the night manifest). `node tools/b3-sim.js check` 5574 checks, bundle fresh, `capbanner_test` and `assembly_test` pass. Golden record of the Hug re-recorded (end 6.833 to 6.033).
+- Found, not fixed: `tools/movebench/spec_test.py` stops with KeyError 'parts' and `move-backup-lamby-bait-and-switch.json` fails the schema; both fail the same way on the commit before this build. The golden record of `double_lamby_return_cart_blitz` already differs on main.
 ## capbanner2 (2026-12-02): every Capstone banner shows for exactly 1 second
 
 Card c-capbanner. Tom (08:53): "each banner should be displayed for 1 second, no more no less".

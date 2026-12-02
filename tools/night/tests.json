@@ -1853,6 +1853,12 @@
    "cmd": "python3 -I tools/whoopee_test.py",
    "group": "g6",
    "minutes": 3
+  },
+  {
+   "id": "lambyhug_test",
+   "cmd": "python3 -I tools/lambyhug_test.py",
+   "group": "g6",
+   "minutes": 4
   }
  ]
 }

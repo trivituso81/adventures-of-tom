@@ -310,6 +310,13 @@ function b3gDo(a,ctx0,t0) {
 function b3gSpotAt(t) { const d=B3G.spot; if(!d) return 0; return d.from+(d.to-d.from)*b3gEase((t-d.t0)/d.dur); }
 // sundaestack1: the family member a solo dim leaves in the light, or null. While it answers a key, engine/b3-play.js draws the other family members under the dim.
 function b3gSoloKey(t) { const d=B3G.dim; return d&&d.solo&&b3gDimAt(t)>.01?d.solo:null; }
+// lambyhug3: the guaranteed cleanup of a set piece (what a `finally` is for). The move's own steps fade the dark layer, the spotlight and the camera zoom out; if any of them is still on when the
+// move ends (a step cut short, a move that never wrote its fade), all three fade to nothing over .35 s from that moment, so the next turn never starts under a stuck dim or cone.
+function b3gCleanup(now,src) {
+  try { const d=b3gDimAt(now); if(d>.01||B3G.dim.to>.01) B3G.dim={from:d,to:0,t0:now,dur:.35,solo:null}; } catch(e) {}
+  try { const sp=B3G.spot; if(sp) { const k=b3gSpotAt(now); if(k>.01||sp.to>.01) B3G.spot={key:sp.key,from:k,to:0,t0:now,dur:.35,rgb:sp.rgb,wide:sp.wide}; } } catch(e) {}
+  try { if(typeof b3sdZoomAt==='function'&&Math.abs(b3sdZoomAt(now)-1)>.01&&typeof b3sdDo==='function') b3sdDo({do:'cam',zoom:1,in:.35},{src:src||B3SD.cam.key,tgts:[]},now); } catch(e) {}
+}
 function b3gDimAt(t) { const d=B3G.dim; if(!d.dur) return d.to; return d.from+(d.to-d.from)*b3gEase((t-d.t0)/d.dur); }
 function b3gShakeAt(t) { const s=B3G.shake; if(!s) return null; const q=(t-s.t0)/s.dur; if(q>=1) { B3G.shake=null; return null; } if(q<0) return null; const k=s.amp*(1-q); if(s.wave) return {x:Math.round(Math.sin(q*Math.PI*5)*k),y:0};   // lambyhug1: `wave` swings side to side (a directional shake), settling over dur
   return {x:s.axis==='y'?0:Math.round((Math.random()-.5)*2*k),y:s.axis==='x'?0:Math.round((Math.random()-.5)*2*k)}; }
@@ -414,7 +421,7 @@ function b3gPlay(R,env) {
   else b3After(lateT,()=>{ mark(); for(const b of env.late) b3Show(b); });
   const end=Math.max(O+dur+.1,lastEnd+.15,(env.hits.length?hitMoment(env.hits.length-1):lateT)+.3,R.setpiece?R.setpiece.dur:0);
   run.len=end;
-  b3After(end,()=>{ run.end=B3P.t-run.t0; if(typeof b3sdEnd==='function') b3sdEnd(); if(typeof b3hgEnd==='function') b3hgEnd(); if(typeof b3wpEnd==='function') b3wpEnd(); B3G.dim.solo=null; b3gLetGo(R); B3G.at=null; B3G.pinkRun=false; B3G.guest=null; for(const b of B3G.held.splice(0)) b3Show(b); try { if(steps.some(s=>s.do==='music')&&typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} env.finishNow(); });
+  b3After(end,()=>{ run.end=B3P.t-run.t0; b3gCleanup(B3P.t,src); if(typeof b3sdEnd==='function') b3sdEnd(); if(typeof b3hgEnd==='function') b3hgEnd(); if(typeof b3wpEnd==='function') b3wpEnd(); B3G.dim.solo=null; b3gLetGo(R); B3G.at=null; B3G.pinkRun=false; B3G.guest=null; for(const b of B3G.held.splice(0)) b3Show(b); try { if(steps.some(s=>s.do==='music')&&typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} env.finishNow(); });
   return true;
 }
 

@@ -14,7 +14,7 @@ SECTIONS=['start','body','timing','stage','effects','answer','note','assembly']
 WHO_PARAMS={'chainTargets','dualFlavor','targetIds','targetId','allyIds','targetAllyIds','targetAllyId','startPos','endPos','targetEnemyId','rewindAllyId','offenderEnemyId'}
 # the ranges of plan section b.2 for a stage step's numbers
 STEP_RANGE={'dur':(0.03,6),
-  'hold':(0.1,8),'ms':(20,500),'in':(0.05,4),'out':(0.05,4),'arc':(0,120),'amp':(0,16),'amount':(0,0.95),'size':(1,4),'px':(0,40),'n':(1,120)}
+  'hold':(0.1,8),'ms':(20,500),'in':(0.05,4),'out':(0.05,4),'arc':(0,120),'amp':(0,16),'amount':(0,0.95),'size':(1,4),'px':(0,200),'n':(1,120)}
 LASTING_DO=['place','hover','surround','glow']
 EM_DASH=chr(0x2014)
 def split_top(s):
@@ -160,7 +160,8 @@ def check_stage(st,path,C,E,W):
                 if 'on' in s and s['on'] not in ('self','targets'): E.append(q+'.on: self or targets')
                 if 'zoom' not in s and 'tug' not in s: E.append(q+': a cam step has a zoom, a tug or both')
             if s.get('do')=='hop' and not(s.get('on') in ('carrier','self','target') and isnum(s.get('px')) and 4<=s['px']<=24 and (s.get('dur') is None or (isnum(s['dur']) and .1<=s['dur']<=1))): E.append(q+': a hop names who (carrier, self or target), px (4 to 24) and dur (0.1 to 1 second)')
-            if s.get('do')=='stepout' and not(isnum(s.get('px')) and 0<=s['px']<=60): E.append(q+'.px: 0 to 60 pixels out of the line')
+            if s.get('do')=='stepout' and not(isnum(s.get('px')) and 0<=s['px']<=200): E.append(q+'.px: 0 to 200 pixels out of the line')   # lambyhug3: a Capstone steps its mover well out (150), 60 was the old top
+            if 'clear' in s and not(s.get('do')=='stepout' and isnum(s['clear']) and 0<s['clear']<=300): E.append(q+'.clear: up to 300 pixels, on a stepout step (the least space kept between the mover and each family member)')
             if s.get('do')=='wash' and 'rgb' in s and not(isinstance(s['rgb'],str) and re.match(r'^\d{1,3},\d{1,3},\d{1,3}$',s['rgb'])): E.append(q+'.rgb: the wash colour as r,g,b')
             if 'big' in s and not(s.get('do')=='shadow' and s['big'] is True): E.append(q+'.big: true, on a shadow step')
             if s.get('do')=='foe' and any(k in s for k in ('sy','sx','dy')) and not(s.get('react')=='squash' and isnum(s.get('sy')) and .4<=s['sy']<=1 and isnum(s.get('sx',1)) and 1<=s.get('sx',1)<=1.6 and isnum(s.get('dy',0)) and 0<=s.get('dy',0)<=24): E.append(q+': a squash names sy (0.4 to 1), sx (1 to 1.6) and dy (0 to 24 pixels)')

@@ -19279,7 +19279,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Lamby Group Hug and Whoopee Trap: QA fix pass",
-   "next": "Applying the 7 QA fixes to Lamby Group Hug and the shared banner, spotlight and slot fixes to Mega Whoopee-Cushion Trap. No cutouts regenerated, no video files touched.",
+   "next": "Built and tested: all seven fixes pass a real-fight test (portrait and landscape). Hug now runs 6.0 s. Whoopee Trap got the shared banner, step-out and cleanup fixes only (its cutouts are not baked, so it still plays the plain video until t-whoopeepics is approved).",
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02",
@@ -19291,6 +19291,10 @@
     {
      "d": "2026-12-02",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Result (build lambyhug3): banner fits all screen shapes with 72 px right padding; Rose steps out 150 px (110 px clear of every ally, drawn in front, her own spotlight); Tom stays on his live idle video; pills 120 px and 36 px apart; low ground hop in and out, no sky drop; plushies 60 percent of the old height with a ground shadow; still hold, one horizontal slam, one burst, no flashes; dim steady at 0.40 and everything gone by 6.0 s. Move length 6.8 s to 6.0 s. No cutouts regenerated, no video touched, $0 spent."
     }
    ],
    "chat": {
@@ -19305,7 +19309,8 @@
     "model": "Claude Sonnet 5.5 (row C: engine fix where the cause is worked out in the session)",
     "effort": "medium (the fixes are listed and the code is small)",
     "text": "Read CLAUDE.md and claude/handoff-rules.md, then card c-lambyhug3 in data/board.json. Fix engine/b3-hug.js, engine/b3-whoopee.js and the Lamby Group Hug move file by the seven fixes in the card history (banner fits the viewport with right padding, party slots at least 110 px apart and Rose stepped out above allies with the spotlight on her, Tom's live battle_idle squeezed in place, shield pills 120 px apart, low ground hop with no sky drop, 60 percent plushie height inside the left edge with a ground contact shadow, a still coyote hold then one horizontal slam and one centered burst with no brightness flashes, and a guaranteed spotlight and dim fade-out). Apply the shared banner, spotlight and slot fixes to Mega Whoopee-Cushion Trap. Spend nothing, regenerate no cutouts, touch no video files. Your first push is the commit board: start c-lambyhug3. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "after": "t-lambyhug3play"
   },
   {
    "id": "t-svc-voice-gen",
@@ -19347,6 +19352,26 @@
     {
      "d": "2026-12-02",
      "t": "Added with c-whoopee2."
+    }
+   ]
+  },
+  {
+   "id": "t-lambyhug3play",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "play",
+   "fyi": true,
+   "where": "phone",
+   "title": "Watch Rose's Lamby Group Hug on your phone",
+   "next": "Open the game, RELOAD, then ADMIN > BATTLE GUIDE > Rose > Lamby Group Hug (or a fight with Rose at 5 Pep, Use Lamby Group Hug). Look at: the banner text fully inside the gold trim, Rose stepping out ahead of Tom, the two shield numbers apart, the Lamby plushies hopping in low from the side (no drop from the sky), both plushies fully on screen standing on the ground, the still pause then one sideways slam with a single burst, and the screen going back to normal with no dark leftover. Use the REPORT tab (Something is wrong) for anything off.",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Added with c-lambyhug3."
     }
    ]
   }

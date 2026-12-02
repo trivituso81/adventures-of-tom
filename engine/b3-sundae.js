@@ -91,7 +91,10 @@ function b3sdDo(a,ctx,now) {
         B3SD.cam={from:z0,to:b3sdClamp(a.zoom,1,1.5),t0:now,dur:Math.max(.01,a.in||.3),on:a.on==='targets'?'targets':'self',key:ctx.src,keys:b3sdFoesOf(ctx),f0,free:a.free===true};   // lambyhug1: `free: true` is the exact zoom asked (no room kept for a sundae stack)
         B3SD.log.push({do:'cam',t:now,zoom:B3SD.cam.to,on:B3SD.cam.on,in:B3SD.cam.dur}); }
       return true; }
-    case 'stepout': { const cur=b3sdStepDx(ctx.src,now); B3SD.step={key:ctx.src,from:cur,to:-(a.px||0),t0:now,dur:Math.max(.01,a.in||.3)}; B3SD.log.push({do:'stepout',t:now,px:a.px||0}); return true; }
+    case 'stepout': { const cur=b3sdStepDx(ctx.src,now); let px=a.px||0;
+      // lambyhug3: `clear: N` steps the mover out far enough that she stands at least N px from every family member (the slots of a small party can sit 20 px apart), never more than 200 px
+      if(px&&a.clear) try { const me=B3.F.party.find(u=>u.key===ctx.src),h0=b3PartyHome0(me).cx; for(const u of B3.F.party) if(u.key!==ctx.src) { const x=b3PartyHome0(u).cx; if(x<=h0) px=Math.max(px,h0-x+a.clear); } px=Math.min(200,px); } catch(e) {}
+      B3SD.step={key:ctx.src,from:cur,to:-px,t0:now,dur:Math.max(.01,a.in||.3)}; B3SD.log.push({do:'stepout',t:now,px}); return true; }
     case 'wash': { const w=B3SD.wash,cur=w?w.from+(w.to-w.from)*b3sdEase((now-w.t0)/w.dur):0; B3SD.wash={from:cur,to:a.amount||0,t0:now,dur:Math.max(.01,a.in||.3),rgb:a.rgb||(w&&w.rgb)||'255,196,214'}; return true; }
     case 'launch': { const p=b3gPt(a.from||'above_self',ctx),h=b3gHomeOf(ctx.src),w=8*h.sc+10;
       B3SD_ORDER.forEach((fl,i)=>B3SD.fx.push({kind:'launch',key:B3SD_PIC[fl],x:p.x,y:p.y+(2-i)*w*.62,w,t0:now+(4-i)*.018,dur:a.dur||.3}));
