@@ -1,3 +1,13 @@
+## ch9write (2026-12-02): chapter 9 written as a script from scratch (the Moon Club, the piano block); nothing in the game changed
+
+Card c-ch9write. Tom (2026-12-01): "write the rest of the chapters now so the game and story structure are complete." Written in a parallel session while chapters 4 to 8 and 10 were written in others; nothing in engine/, data/ or the locked chapters 1 to 3 was touched.
+
+- claude/story-ch09-pitches.md: 11 scenes, the one funny thing in each, the calls made, what is deliberately not done, proposed Voice Studio entries for Luna and the five club monsters.
+- claude/story-ch09-candidates.md: 59 slots, three or more candidates each (method v2).
+- claude/story-ch09-review.md: a separate reviewer agent with fresh context scored every candidate against line rules 1 to 16, the speakers' Never rules and sliders in the live Voice Studio database, the benchmark and Tom's edits. Round 1: 9 slots cut, 0 rewrites. Round 2: 2 slots added for a missing job (a reaction to the block, Tom checking his jacket), both passed.
+- claude/story-ch09-draft1.md: the script, 52 spoken lines (under the 60 to 75 target on purpose: every slot without a job was cut; no padding), voice scripts tagged by claude/voice-tag-style.md (word check: all 52 match), delivery notes, the art and engine table, a facts table, "Assumptions about the neighbors" (chapter 8 was not on main) and the carry list for chapter 10. No red pen pass, by tonight's instruction.
+- Story: the Moon Club's dome lights up for the first time since 1971; Deedee finally gets inside; Aunt Ellie was a member and gets her coat back; the Velvet Rope remembers turning Boppy away in 1971 for sneakers; the Hanger-On is the first witness to the man (one man, alone, a coat down to his shoes), and Grace puts LONG COAT at the top of her list; the twos rule stops Boppy splitting up and then gets him to dance; the piano and bench are in an orange block in the Dome; Deedee breaks it. Nobody says camera.
+- Copy check (4 words in a row): 0 against the Voice Studio bank; only plain phrases against old.txt, data/scenes.js and chapters 1 to 3.
 ## rowcol1 (2026-12-01): the party stands in two vertical lines, Front row and Back row
 
 Card c-rowcol1. Tom (23:11): "all characters are in a straight line if they're in the front row or a straight line if they're in the back row ... a vertical line ... a little bit more space between playable characters ... maybe like 15% more ... must take into account whether in the status green the character has been set to front row or back row." Not seen on the phone yet.

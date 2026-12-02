@@ -970,6 +970,10 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | story-ch07-pitches.md | Chapter 7 scene pitches (written from scratch 2026-12-01, card c-ch7write) | 2026-12-01 |
 | story-ch07.md | Chapter 7: The Whispering Library | 2026-12-02 |
 | story-ch08-handoff.md | Chapter 8 writing: handoff (superseded 2026-11-14 17:05) | 2026-11-14 |
+| story-ch09-candidates.md | Chapter 9 candidates (method v2 loop, round 1, 2026-12-01). Card c-ch9write. | 2026-12-01 |
+| story-ch09-draft1.md | Chapter 9. The Moon Club. DRAFT 1, written 2026-12-01 (card c-ch9write), not reviewed by Tom, not built. | 2026-12-01 |
+| story-ch09-pitches.md | Chapter 9 scene pitches (from scratch, card c-ch9write, 2026-12-01) | 2026-12-01 |
+| story-ch09-review.md | Chapter 9: the reviewer's verdicts (method v2 loop, card c-ch9write, 2026-12-01) | 2026-12-01 |
 | story-check/bank.txt | It isn't breaking and entering. It's baking and entering. Don't make me laugh. This is all very jarring. | 2026-12-02 |
 | story-check/old.txt | Tata, don't walk yet. I wrote down everything that happened since you left. Number one. Boppy saw the Big One  | 2026-12-02 |
 | story-diagnosis-2026-11-17.md | Why the voice system did not produce a good chapter 2 (diagnosis, 2026-11-17 13:30). Read before any further s | 2026-11-17 |
