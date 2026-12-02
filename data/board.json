@@ -19415,29 +19415,6 @@
    ]
   },
   {
-   "id": "svc-voice-gen",
-   "service": "voice-gen",
-   "lane": "elevenlabs",
-   "col": "prog",
-   "theme": "Tools",
-   "title": "voice-gen is running",
-   "next": "voice-gen is running",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46929799436",
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-02",
-     "t": "voice-gen started."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-02",
-   "changed": "2026-12-02"
-  },
-  {
    "id": "c-gearmenu2",
    "tag": "gearmenu2",
    "title": "Board on the gear menu, admin page in four buckets",
@@ -19649,6 +19626,29 @@
     "effort": "medium (the voiceboard1 button is the pattern)",
     "text": "Read claude/next-addendum-sfx1.md (section Open), docs/SFX_CLIPS.md, and the voiceboard1 block of board.html (hasVoices, voicesHtml, vgenTap) with tools/voice-learn/voiceboard.py and tools/voiceboard_test.py. Build the sound version: a Tom card field `sfx` (a list of sound ids of data/sfx-clips.js) shows the sounds not made yet (sfx/manifest.json) and one button Generate N sounds with the credit estimate from tools/sfx/sfxgen.py (40 credits per second); the tap saves `sgen` on the card with the commit `board: sgen` followed by the card id; the sfx-gen workflow starts on that message and runs sfxgen.py with the card's ids, then writes the result on the card (made, failed, credits, build). Treat a card with `sgen` as a paid run in tools/board_sync.py (never started at night). Add a test next to voiceboard_test.py and run board_check, board_sync_test and the board page tests. Then add the Tom card t-sfx-gen (ask pictures does not fit: use ask setup, one action: Generate 2 sounds) with `sfx: [whoopeeFart, raspberry]`, and make c-sfx2 name it in after. Do not run sfx-gen yourself: the first paid run is Tom's tap. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "svc-voice-gen",
+   "service": "voice-gen",
+   "lane": "elevenlabs",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "voice-gen is running",
+   "next": "voice-gen is running",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46937776039",
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "voice-gen started."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02"
   }
  ],
  "sessions": [
