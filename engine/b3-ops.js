@@ -28,7 +28,7 @@ function b3Who(F,c,to) {
   // One monster picked by the fight's own dice (a Squeaky Toy).
   if(to==='randomFoe') { const L=b3Live(F,b3Other(c.actor.side)); return L.length?[L[Math.floor(b3Rand(F)*L.length)]]:[]; }
   // The next unit of the actor's own side due on the turn bar, not counting the actor.
-  if(to==='nextAlly') return b3TurnOrder(F).filter(o=>o.side===c.actor.side&&o!==c.actor).slice(0,1);
+  if(to==='nextAlly') { const n=b3TurnOrder(F).filter(o=>o.side===c.actor.side&&o!==c.actor).slice(0,1); return n.length?n:[c.actor]; }   // rosepace1: alone in the Battle Lab (no one else on the turn bar) the buff is Rose's own
   // Whoever is due next on the turn bar, but only if that is someone else on the actor's side (Sensory Satisfying).
   if(to==='nextIfAlly') { const n=b3TurnOrder(F)[0]; return n&&n!==c.actor&&n.side===c.actor.side?[n]:[]; }
   // The slowest other family member (the lowest Speed, the first in line on a tie): TAP-Card Transfer.

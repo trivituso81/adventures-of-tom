@@ -65,8 +65,8 @@
    ],
    "timing": {
     "approach": "run",
-    "approachSec": 0.5,
-    "returnSec": 0.3,
+    "approachSec": 1.0,
+    "returnSec": 0.6,
     "hits": [
      "boop.hit"
     ]

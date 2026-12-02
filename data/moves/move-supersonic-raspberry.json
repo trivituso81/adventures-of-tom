@@ -99,7 +99,8 @@
       "blow": {
        "f": 0.37
       }
-     }
+     },
+     "speed": 0.85
     }
    ],
    "timing": {
@@ -186,6 +187,32 @@
       "entry": "stage-rose-ripple",
       "prompt": "tools/art-library/prompts/stage-rose-ripple-v1.txt"
      }
+    },
+    "setpiece": {
+     "dur": 4.35,
+     "steps": [
+      {
+       "at": "blow.blow",
+       "do": "rings",
+       "on": "self_front",
+       "n": 3,
+       "dur": 1.0,
+       "px": 170,
+       "color": "#ffb3d9"
+      },
+      {
+       "at": {
+        "step": "rings",
+        "plus": 0.45
+       },
+       "do": "rings",
+       "on": "target",
+       "n": 3,
+       "dur": 1.0,
+       "px": 120,
+       "color": "#fff0a8"
+      }
+     ]
     }
    }
   }

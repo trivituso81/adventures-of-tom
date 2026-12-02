@@ -74,7 +74,7 @@ const B3_STATUS={
   stress_melted:{id:'stress_melted',name:'Stress Melted',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'spd',kind:'needoh',v:.20}],flags:[],
     short:'SPEED UP',color:'#9be39a',weight:4,desc:'20% faster.'},
   giddyup:{id:'giddyup',name:'In On It',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'atk',kind:'giddyup',v:.20}],flags:[],
-    short:'ATTACK UP',color:'#ffb38a',weight:4,desc:'20% more Attack.'},
+    short:'+20% ATK',color:'#ffb38a',weight:4,desc:'20% more Attack.'},
   windexed:{id:'windexed',name:'Windex In The Eyes',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'acc',kind:'windex',v:-.15}],flags:[],
     short:'WINDEX',color:'#8fd0ff',weight:4,desc:'Each of its attacks has a 15% chance to miss.'},
   // ---- Kit statuses: the Traits, Quirks and Capstones of the first Sig Vibes (stage 5a) ----
@@ -462,7 +462,7 @@ Object.assign(B3_STATUS,{
   nose_boop:{id:'nose_boop',name:'Booped',kind:'debuff',group:null,dur:{n:1,unit:'turn'},mods:[{stat:'spd',kind:'boop',v:-.10}],flags:[],
     short:'BOOPED',color:'#f9a8c9',weight:2,desc:'10% slower for a turn.'},
   nose_swift:{id:'nose_swift',name:'Sneaky Swift',kind:'buff',group:null,dur:{n:1,unit:'turn'},mods:[{stat:'spd',kind:'boop',v:.10}],flags:[],
-    short:'SWIFT',color:'#f9c6dc',weight:2,desc:'10% faster for a turn.'},
+    short:'+10% SPD',color:'#f9c6dc',weight:2,desc:'10% faster for a turn.'},
   // Backup-Lamby Bait & Switch: Rose and Lamby hide until her next turn begins.
   lamby_hide:{id:'lamby_hide',name:'Hiding',kind:'buff',group:null,dur:{n:1,unit:'begin'},mods:[],flags:['untargetable'],
     short:'HIDING',color:'#e8d8f2',weight:7,desc:'Hiding behind the bait: monsters cannot aim at her until her next turn.'},

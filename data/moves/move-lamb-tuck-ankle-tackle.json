@@ -69,7 +69,8 @@
      "id": "pull",
      "clip": "rose_jol_pull",
      "budget": 0.6,
-     "at": "home"
+     "at": "home",
+     "speed": 1.4
     },
     {
      "id": "lick",
@@ -80,7 +81,8 @@
       "lick": {
        "f": 0.45
       }
-     }
+     },
+     "speed": 1.2
     },
     {
      "id": "whack",
@@ -92,20 +94,22 @@
       "hit": {
        "f": 1.0
       }
-     }
+     },
+     "speed": 1.1
     },
     {
      "id": "unpull",
      "clip": "rose_jol_pull",
      "budget": 0.6,
      "at": "home",
-     "reverse": true
+     "reverse": true,
+     "speed": 1.4
     }
    ],
    "timing": {
     "approach": "run",
-    "approachSec": 0.2,
-    "returnSec": 0.2,
+    "approachSec": 0.15,
+    "returnSec": 0.15,
     "hits": [
      "whack.hit",
      "whack.hit#2"

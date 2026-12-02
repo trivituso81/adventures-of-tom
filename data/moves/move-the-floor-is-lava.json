@@ -21,7 +21,7 @@
      "id": "present",
      "clip": "rose_nerds_take",
      "at": "home",
-     "budget": 1.07,
+     "budget": 0.95,
      "cut": {
       "n": 45,
       "lo": 0,
@@ -60,7 +60,8 @@
       }
      },
      "action": "Rose takes the oversized Nerds box from her hoodie pocket and holds it out toward the monsters, mouth moving",
-     "first": "hero"
+     "first": "hero",
+     "speed": 1.2
     },
     {
      "id": "toss1",
@@ -98,7 +99,8 @@
        "f": 0.923
       }
      },
-     "action": "Her far hand plucks one Nerd from the box and flicks it; the part ends as the Nerd leaves the hand"
+     "action": "Her far hand plucks one Nerd from the box and flicks it; the part ends as the Nerd leaves the hand",
+     "speed": 1.1
     },
     {
      "id": "toss2",
@@ -140,7 +142,8 @@
       }
      },
      "action": "The same pluck and flick again for the second Nerd",
-     "reuse": "toss1"
+     "reuse": "toss1",
+     "speed": 1.1
     },
     {
      "id": "toss3",
@@ -182,7 +185,8 @@
       }
      },
      "action": "The same pluck and flick again for the third Nerd",
-     "reuse": "toss1"
+     "reuse": "toss1",
+     "speed": 1.1
     },
     {
      "id": "putaway",
@@ -225,7 +229,8 @@
       }
      },
      "action": "The take-out played backward: the box goes back into her pocket and she is standing again",
-     "reuse": "present"
+     "reuse": "present",
+     "speed": 1.5
     }
    ],
    "plan": {

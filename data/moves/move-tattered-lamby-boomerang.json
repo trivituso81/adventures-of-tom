@@ -113,7 +113,8 @@
       "release": {
        "f": 0.66
       }
-     }
+     },
+     "speed": 0.85
     }
    ],
    "timing": {
@@ -224,6 +225,21 @@
       },
       "entry": "stage-rose-lamby"
      }
+    },
+    "setpiece": {
+     "dur": 4.3,
+     "steps": [
+      {
+       "at": {
+        "step": "toss",
+        "plus": 0.45
+       },
+       "do": "glow",
+       "on": "target",
+       "color": "#ffe9b0",
+       "dur": 1.0
+      }
+     ]
     }
    },
    "later": {
@@ -330,7 +346,11 @@
        "color": "#bfe0ff",
        "dur": 1.2
       }
-     ]
+     ],
+     "setpiece": {
+      "dur": 4.2,
+      "steps": []
+     }
     }
    }
   }
