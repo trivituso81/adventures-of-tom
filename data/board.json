@@ -15668,7 +15668,7 @@
    "id": "c-sharesies-bake",
    "tag": "sharesiesbake",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Finish Chocolate Sharesies: bake, wire, purge old Giddyup",
    "next": "Done by sharesiesbake: Chocolate Sharesies plays from its own parts in a real fight (Rose's two clips, Ms. Cathy's toss video, the bar and the splat), without the wave (your 15:48 note). The old plain row, the comet and the ONE FOR YOU! words are gone. Your play card is t-sharesies-play.",
@@ -15688,6 +15688,10 @@
     {
      "d": "2026-12-01",
      "t": "Tom (15:48): \"i decided to remove the animation of ms cathy waving goodbye, so replace it with just the standard ms cathy animation you already have. i approved the art library\". Wave and standing steps removed; Ms. Cathy holds her toss video's last picture and leaves in a sparkle."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as sharesiesbake: Chocolate Sharesies plays from its own parts in a real fight, without the wave goodbye"
     }
    ],
    "prompt": {
@@ -15702,7 +15706,8 @@
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
     "opening": "unknown"
-   }
+   },
+   "done": "2026-12-01"
   },
   {
    "id": "c-b3port4b",
@@ -15794,7 +15799,7 @@
     }
    ],
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukCsgAag5FyNciK7Kvs",
     "opening": "not started"
    },
    "auto": true,
@@ -15993,9 +15998,48 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md, card c-sharesies-purge in data/board.json and the sharesiesbake entry of docs/CHANGES.md. Your first push is the commit \"board: start c-sharesies-purge\". Chocolate Sharesies (data/moves/move-giddyup-tata-launch.json) plays from its own parts and its file no longer names the old Giddyup video. Remove, following the standing rule Purge replaced files completely: data/clips/rose-giddyup.js, art/clips/rose-giddyup.webp and its script tag in index.html; the Art Library entry clip-rose-giddyup in data/art-prompts.json; the Wan job rose-giddyup and its prompt file wan-rose-giddyup-v11.txt (and older versions) in tools/art-library/. Keep every file under art/raw/. Two tests use that video as a sample: tools/guidegen/take_test.py T5 (a use of a video on move:giddyup_tata_launch) and tools/pairmove_test.py (the pair clip, P1 to P4); point each at another family move that still has a plain video row, and keep what they prove. Do NOT touch the Ice Cream Fling card c-candycrusher-stage. Run python3 -I tools/guidegen/take_test.py, python3 -I tools/pairmove_test.py, python3 -I tools/movebench/assembly_test.py, node tools/guidegen/build_map.js --check, python3 tools/board_check.py and python3 tools/smoke.py (game files change), then grep for rose_giddyup and rose-giddyup (zero references outside docs/CHANGES.md, claude/ and history files), write the heading ## sharesiespurge in docs/CHANGES.md and ship with python3 tools/ship.py sharesiespurge. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "b-board-b3port4merge",
+   "tag": "board-b3port4merge",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-01",
+   "theme": "Game Shell",
+   "title": "cards 4b and 4c changed to match what build b3port4a already shipped",
+   "next": "Done: cards 4b and 4c changed to match what build b3port4a already shipped",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukCsgAag5FyNciK7Kvs",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-b3port4merge. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukCsgAag5FyNciK7Kvs",
+   "title": "Battle screen in the game 4a: hit layer",
+   "first": "2026-12-02T00:06:08Z",
+   "last": "2026-12-02T00:10:55Z",
+   "tags": [
+    "b3port4a",
+    "board-b3port4merge"
+   ],
+   "cards": [
+    "c-b3port4",
+    "c-b3port4b",
+    "c-b3port4c",
+    "b-board-b3port4merge"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukCfn4GHZiN5Wh6FA5X",
    "title": "Battle screen in the game 4b: caption and Details",
@@ -16004,18 +16048,6 @@
    "tags": [],
    "cards": [
     "c-b3port4b"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCsgAag5FyNciK7Kvs",
-   "title": "Battle screen in the game 4a: hit layer",
-   "first": "2026-12-02T00:06:08Z",
-   "last": "2026-12-02T00:06:33Z",
-   "tags": [
-    "b3port4a"
-   ],
-   "cards": [
-    "c-b3port4"
    ]
   },
   {
@@ -16090,6 +16122,20 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
+   "title": "Build Chocolate Sharesies and Ice Cream Fling",
+   "first": "2026-12-01T14:47:20-08:00",
+   "last": "2026-12-01T16:10:06-08:00",
+   "tags": [
+    "candystagea",
+    "sharesiesbake"
+   ],
+   "cards": [
+    "c-candycrusher-stage",
+    "c-sharesies-bake"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukHJPZzu8EkZ8yBiDGX",
    "title": "Build Chocolate Sharesies and Ice Cream Fling",
    "first": "2026-12-01T15:11:08-08:00",
@@ -16101,19 +16147,6 @@
     "c-candycrusher-stage",
     "c-icecream-sound",
     "t-icecream-sound"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
-   "title": "Build Chocolate Sharesies and Ice Cream Fling",
-   "first": "2026-12-01T14:47:20-08:00",
-   "last": "2026-12-01T15:49:32-08:00",
-   "tags": [
-    "candystagea"
-   ],
-   "cards": [
-    "c-candycrusher-stage",
-    "c-sharesies-bake"
    ]
   },
   {
@@ -24265,8 +24298,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "e6e1896ed175c5ca47d9ec08ee93ed3459e751dd",
- "synced_at": "2026-12-02T00:09:28+00:00",
+ "synced": "6701fe037b970b198cc75eaa4d1b5c0d02c6011b",
+ "synced_at": "2026-12-02T00:11:07+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
