@@ -2953,83 +2953,6 @@
    "done": "2026-11-30"
   },
   {
-   "id": "c-battleux3",
-   "tag": "battleux3",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle System",
-   "title": "Add the scene marks and remove the proposal page",
-   "created": "2026-11-21",
-   "changed": "2026-11-22",
-   "blocks": [
-    "t-battleuxplay"
-   ],
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukEERNUaCXrLX69rTMS",
-    "opening": "not started"
-   },
-   "next": "Waits on c-b3look, which has shipped, so it starts next. Adds, in the menu's look and following claude/b3look-plan.md: the Pet Peeve badges under each monster (the one place the plan keeps them on the scene), Rose Mode's pictures and recommended move on the new deck. Leaves out the aim marker's PET PEEVE tag and any other mark the plan found to be a repeat (the Pep forecast is already in the deck header). Removes the proposal page and its Admin button. Then your play card opens.",
-   "prompt": {
-    "what": "Adds the Pet Peeve badges on the scene and Rose Mode's pictures and recommended move to the new battle screen, in the look of claude/b3look-plan.md, and removes the proposal page and its Admin button.",
-    "before": [
-     "Nothing to do first. This card starts when Battle screen: the new menu's look has shipped."
-    ],
-    "model": "Claude Sonnet 5.5 (row B: the steps are written by battleux1 in the plan, tests catch mistakes)",
-    "effort": "medium (steps are known)",
-    "text": "Read CLAUDE.md and claude/handoff-rules.md (both in the repo), then card c-battleux3 in data/board.json. Your first push is the commit board: start c-battleux3. Read claude/b3look-plan.md first: it is the look and the rule for what shows once (tables a to d, and Built: b3look). Then claude/battleux-plan.md sections 3.1, 3.6 and the battleux3 row of section 5. Add on the scene of the new battle: the Pet Peeve flavor badges under each monster's HP bar and pips, drawn in the menu's look (shared variables of m2.css, never copied values). Do NOT add the aim marker's PET PEEVE tag, MARKED or NEXT TARGET: b3look found them to be repeats (the move row already carries the Pet Peeve tag, and the aim arrow exists). The Pep forecast is already built in the deck header: leave it, do not add it again. Add Rose Mode's pictures and recommended move (engine/b3-pictures.js, b3Rec) on the new deck, and check with the plan's inventory that no fact shows twice and that DETAILS off hides any detail you add (class dx). Use b3Preview and b3Matchups (engine/b3-preview.js) for every number; change no rules. Words go in data/b3-ux-words.js only. Then delete battle-ux.html, the battle-ux/ folder and the Battle screen redesign (proposal) button in admin.html in the same push, and grep for zero references (claude/battleux-plan.md and claude/battleux-mock/ stay). Extend tools/b3_layout_test.py to check the badges at every size and that DETAILS off hides what you added. Run node tools/b3-sim.js check, python3 tools/b3_test.py, python3 tools/b3_layout_test.py and python3 tools/smoke.py, and look at the frames at every size. Test every yes or no fact yourself and put the frames in docs/CHANGES.md. Then rewrite Tom's card t-battleuxplay: set first to Nothing: build battleux3 is pushed, keep its next unless a step changed, set this card's after to t-battleuxplay, and write the result on this card. Build name battleux3. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "history": [
-    {
-     "d": "2026-11-21",
-     "t": "Added by board-battleux: plan section 5, card battleux3. Waits on c-battleux2."
-    },
-    {
-     "d": "2026-11-21",
-     "t": "Unblocked: Write the one-line move descriptions is done."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Waits again, on c-b3look: Tom asked (11-21 23:56) for the battle controls to be restyled after the new menu with no repeated information. Doing the marks first would build them in the old look and hand Tom a play card for a screen about to change."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Session ended without shipping: Tom (11-22 00:05) started this card, then chose Hold when asked. c-b3look has not run, so the marks wait for it and get built once in the new look. Nothing was pushed to the game. Still waits on c-b3look."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Parked on purpose, not stuck: it waits on c-b3look, which Tom starts from its card (Copy prompt, Claude Opus 5.5, high). Nothing to rescue here until that ships."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Unblocked: Write the one-line move descriptions, Battle screen: the new menu's look, and only what is needed is done."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Tom tapped START.",
-     "at": "2026-11-22T14:32:48.379Z"
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Built battleux3: Pet Peeve badges under each monster on the scene, Rose Mode pictures and star on the new deck, proposal page and its Admin button removed. Aim-marker tag, MARKED/NEXT TARGET and a second Pep forecast left out as repeats (b3look). Layout test extended (badges, Rose pass). Hands to t-battleuxplay."
-    },
-    {
-     "d": "2026-11-22",
-     "t": "Shipped as battleux3: the new battle screen shows each monster's Pet Peeves as badges under it, Rose Mode gets pictures on the new deck, and the proposal page is gone"
-    }
-   ],
-   "started_at": "2026-11-22T14:33:32+00:00",
-   "after": "t-battleuxplay",
-   "done": "2026-11-22"
-  },
-  {
    "id": "t-battleuxplay",
    "lane": "tom",
    "col": "done",
@@ -7944,7 +7867,7 @@
    "id": "c-b3story2",
    "tag": "b3story2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "auto": true,
    "title": "Battle screen: storybook marks, Rose Mode, mock purged",
@@ -8005,57 +7928,15 @@
     {
      "d": "2026-12-02",
      "t": "Built as b3story2: the scene marks (aim ring and arrow when several monsters stand and on an aimed family member, floor glow with the move's name, red wind-up banner, monster letters on short and upright screens). Flustered stars, Rose Mode pictures with Try this and the key hints were already in the game from the port and are tested. Mock, prototype, tools and Admin buttons purged. Hands Tom t-b3storyplay."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as b3story2: the battle screen's scene marks, and the mock, the prototype and their tests are purged"
     }
    ],
    "started_at": "2026-12-02T03:15:32+00:00",
-   "after": "t-b3storyplay"
-  },
-  {
-   "id": "c-b3story-exact",
-   "tag": "b3storyx",
-   "lane": "claude",
-   "col": "done",
-   "theme": "Battle System",
-   "title": "Battle screen: mock it exactly as the mockup",
-   "next": "Rebuilt: the mock (ADMIN > Battle system > Battle screen: storybook proposal) now follows your mockup at 951 x 648: your painted frames cut from the picture, your arrangement, tap a move to highlight it and tap it again to use it. The measured table is in claude/b3story-plan.md, section Exact to the mockup. Hands you the card Battle screen: is the mock your mockup now?",
-   "blocks": [
-    "c-b3story2"
-   ],
-   "created": "2026-11-27",
-   "changed": "2026-11-28",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukEf9f6b6LGnFVDAiBY",
-    "opening": "\"Read CLAUDE.md, claude/handoff-rules.md, claude/b3story-plan.md and claude/battleux-mock2/assessment.md\""
-   },
-   "prompt": {
-    "what": "Measures every difference between your mockup and the mock that build b3story made, writes them in one table, and rebuilds the mock so it matches your picture at 951 x 648. Then hands you one decide card.",
-    "before": [
-     "Nothing to do first. Tom started this session himself with the two screenshots attached."
-    ],
-    "model": "Claude Fable 5.2 (row E, condition 3: Tom started this session on it himself)",
-    "effort": "high (a whole screen has to be measured and rebuilt with nothing written to follow)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/b3story-plan.md and claude/battleux-mock2/assessment.md. Look at Tom's mockup claude/battleux-mock2/tom-mockup-2026-11-27.jpg and the same picture at the Duo's width, claude/battleux-mock2/tom-mockup-at-duo-width-951.jpg, and at the mock that build b3story made (battle-story.html, source claude/battleux-mock2/src/). Tom, 11-27 23:28: \"It looks nothing like the mockup. ... identify a way to mock this exactly as it is in the mockup. You just have to tap the ability a second time after it's focused to execute it.\" Your first push is the commit board: start c-b3story-exact. The goal is a mock that looks like Tom's picture when the two are laid side by side at 951 x 648 (the Duo unfolded, held sideways). First compare the two and write every difference in a table in claude/b3story-plan.md under a new heading Exact to the mockup: where each thing is and how big it is (the Big One, the family, the moves panel, the plate, the Combo bar, the party cards, the turn bar, the tools), the frames, the fonts, the colors, the ribbons, the highlight banner and the damage ring, measured from the 951-wide picture in pixels. Then rebuild the mock so every row of that table matches, and change only what the table names. The mockup wins over the game's current positions and over the earlier calls in the plan. Interaction: tapping a move highlights it as the gold banner in the picture shows; tapping the highlighted move again uses it; no separate Use button; a tap on a monster aims at it. For the painted look of this mock only, the frames, ribbons, scroll, plate, banner and gauge may be cut out of Tom's mockup picture and stretched in CSS (nine-slice) with live text on top; never an outside image tool; list in the plan which pieces would later be made properly in the Art Library. Keep these rules unless the picture cannot be matched without breaking one, then say so in one line in the plan: text at least 12.5 px on a phone, tap targets of 44 px, every picture with its word next to it, no tabs hiding moves, every fact shown once. Keep every state the mock has and the six screen sizes, matching the mockup at 951 x 648 first. Update tools/b3story_test.py so it fails when any element at 951 x 648 is more than 12 px from the position measured in the table. Before pushing, put a screenshot at 951 x 648 beside the mockup in one picture, claude/battleux-mock2/compare-exact.jpg, and look at it. Then hand Tom ONE decide card in the same push, t-b3storyx-decide (the first choice yours and marked Recommended), blocking a rewritten build card c-b3story1 (Sonnet 5.5 high) that builds this version into the game. Build name b3storyx. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "history": [
-    {
-     "d": "2026-11-27",
-     "t": "Added by this session's first push. Tom, 11-27 23:28, on the mock that build b3story made: \"It looks nothing like the mockup. ... identify a way to mock this exactly as it is in the mockup. You just have to tap the ability a second time after it's focused to execute it.\" It holds the next card (Battle screen: storybook marks, Rose Mode, mock purged) until the rewritten build card exists."
-    },
-    {
-     "d": "2026-11-27",
-     "t": "Started: the conversation claimed this card."
-    },
-    {
-     "d": "2026-11-28",
-     "t": "Built as b3storyx: 32 things measured in the mockup and matched within 12 px at 951 x 648 (checked by tools/b3story_test.py against the plan table), frames cut from the mockup as nine-slices, Use button removed (tap the highlighted move again), Combos used from the lit mark under the Combo bar. All 18 states and six sizes kept. Side by side picture: claude/battleux-mock2/compare-exact.jpg. Hands to t-b3storyx-decide."
-    },
-    {
-     "d": "2026-11-28",
-     "t": "Shipped as b3storyx: the storybook battle screen mock rebuilt to match Tom's mockup at the Duo's size: his painted frames, his arrangement, tap a move again to use it"
-    }
-   ],
-   "after": "t-b3storyx-decide",
-   "done": "2026-11-28"
+   "after": "t-b3storyplay",
+   "done": "2026-12-01"
   },
   {
    "id": "t-stageapproachplay",
@@ -17802,8 +17683,10 @@
    "url": "https://claude.ai/code/session_01RXeukDFvNuxjFiz9fV78pC",
    "title": "Battle screen: storybook marks, Rose Mode, mock purged",
    "first": "2026-12-02T03:18:28Z",
-   "last": "2026-12-02T03:18:28Z",
-   "tags": [],
+   "last": "2026-12-02T05:11:30Z",
+   "tags": [
+    "b3story2"
+   ],
    "cards": [
     "c-b3story2"
    ]
@@ -26214,8 +26097,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "7fe9342cfcf1e88573e51e6a89a0dfbaf71dae29",
- "synced_at": "2026-12-02T05:09:24+00:00",
+ "synced": "7b2c38ceb02de0783f7a77aaf5d4dc56aeb76977",
+ "synced_at": "2026-12-02T05:12:22+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
