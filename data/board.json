@@ -19598,7 +19598,7 @@
   {
    "id": "c-sfx2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "tag": "sfx2",
    "title": "Make the ElevenLabs sound effects (done by session)",
@@ -19627,6 +19627,10 @@
     {
      "d": "2026-12-02",
      "t": "Ran the sfx-gen job (Tom approved the spend at 11:02). whoopeeFart made first try (build sfx-3). raspberry: ElevenLabs refused the first prompt (403 terms of service); one change, 'A little kid' became 'A person', and it was made (build sfx-4). The board button is not needed, card retired. Shipped as sfx2."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as sfx2: the whoopee fart and the raspberry are real ElevenLabs sounds"
     }
    ],
    "prompt": {
@@ -19638,7 +19642,8 @@
     "effort": "medium (the voiceboard1 button is the pattern)",
     "text": "Read claude/next-addendum-sfx1.md (section Open), docs/SFX_CLIPS.md, and the voiceboard1 block of board.html (hasVoices, voicesHtml, vgenTap) with tools/voice-learn/voiceboard.py and tools/voiceboard_test.py. Build the sound version: a Tom card field `sfx` (a list of sound ids of data/sfx-clips.js) shows the sounds not made yet (sfx/manifest.json) and one button Generate N sounds with the credit estimate from tools/sfx/sfxgen.py (40 credits per second); the tap saves `sgen` on the card with the commit `board: sgen` followed by the card id; the sfx-gen workflow starts on that message and runs sfxgen.py with the card's ids, then writes the result on the card (made, failed, credits, build). Treat a card with `sgen` as a paid run in tools/board_sync.py (never started at night). Add a test next to voiceboard_test.py and run board_check, board_sync_test and the board page tests. Then add the Tom card t-sfx-gen (ask pictures does not fit: use ask setup, one action: Generate 2 sounds) with `sfx: [whoopeeFart, raspberry]`, and make c-sfx2 name it in after. Do not run sfx-gen yourself: the first paid run is Tom's tap. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-sfxhear"
+   "after": "t-sfxhear",
+   "done": "2026-12-02"
   },
   {
    "id": "b-sfx-3",
@@ -19799,10 +19804,11 @@
    "url": "https://claude.ai/code/session_01RXeukGQasGdUrG8XjPCgQm",
    "title": "ElevenLabs sound effects in battle and in voice clips",
    "first": "2026-12-02T09:56:07-08:00",
-   "last": "2026-12-02T11:12:12-08:00",
+   "last": "2026-12-02T11:19:52-08:00",
    "tags": [
     "sfx1",
-    "sfx"
+    "sfx",
+    "sfx2"
    ],
    "cards": [
     "c-sfx1",
@@ -28628,8 +28634,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "a4863a2d564d9be1183a51ea611240c305f5c155",
- "synced_at": "2026-12-02T19:19:03+00:00",
+ "synced": "64310f1788e50b68629ac96c3e567955957a9216",
+ "synced_at": "2026-12-02T19:21:01+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
