@@ -19265,6 +19265,29 @@
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02"
+  },
+  {
+   "id": "svc-art-gen",
+   "service": "art-gen",
+   "lane": "xai",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "art-gen is running",
+   "next": "art-gen is running",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46923633437",
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "art-gen started."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02"
   }
  ],
  "sessions": [
