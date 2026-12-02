@@ -1,3 +1,7 @@
+## lambyhug2 (2026-12-02): Lamby Group Hug plays its full 6.8 s finisher now that Tom approved the four cutouts
+
+Card c-lambyhug2. Tom (06:02): "Your requested art is now approved". The art-bake job baked `rose/lambylunge`, `rose/backuplunge`, `rose/fleeceburst` and `rose/quiltbadge` (data/stage/rose-*.js, art/stage/rose-*.webp), so the move's assembly is complete and the game plays the lambyhug1 timeline instead of the plain video. Checked in a real Battle Lab fight with the baked pictures: Use to next turn 6.833 s game time (6.85 s real), the Sizzle hit on both monsters at 4.633 s and 4.783 s, no page errors, portrait and landscape looked at; Lamby faces right and Backup Lamby left as drawn, so no flip. The move's golden record (`tools/movebench/golden.json`) is re-recorded on the finished timeline and compares clean; two other Lamby moves differ from their records already on main (not touched here). No game file changed, so the full smoke run was skipped under the Battle Guide rule; `node tools/b3-sim.js check` 5574 checks, 0 fails. Play card t-lambyhugplay.
+
 ## 2026-12-02 (15): Art Library bake, stage-rose-lambylunge, stage-rose-backuplunge (`artbake1770`, made by the art-bake Action)
 
 - Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).

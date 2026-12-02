@@ -8031,55 +8031,33 @@
   "move:kingdom_of_ten_thousand_blankets": {
    "beats": [
     {
-     "b": "shield",
-     "phase": "move",
-     "t": 0.017,
-     "tgt": "p0"
-    },
-    {
-     "b": "shield",
-     "phase": "move",
-     "t": 0.017,
-     "tgt": "p1"
-    },
-    {
-     "b": "shield",
-     "phase": "move",
-     "t": 0.017,
-     "tgt": "p2"
-    },
-    {
-     "b": "shield",
-     "phase": "move",
-     "t": 0.017,
-     "tgt": "p3"
-    },
-    {
      "b": "hit",
      "phase": "move",
-     "t": 3.583,
+     "t": 4.633,
      "tgt": "f0"
     }
    ],
    "effects": [],
-   "end": 7.9,
+   "end": 6.833,
    "faults": [],
    "finished": true,
-   "hit": 3.567,
-   "hold": [],
+   "hit": 4.617,
+   "hold": [
+    {
+     "dur": 0.117,
+     "t": 4.633,
+     "units": 2
+    }
+   ],
    "id": "move:kingdom_of_ten_thousand_blankets",
    "kind": "move",
-   "len": 7.3,
+   "len": 6.233,
    "loaded": true,
    "run": {
-    "budget": 7.1,
-    "hitAt": 3.55,
-    "marks": {
-     "hold": 4.97,
-     "raise": 3.55,
-     "wonder": 1.42
-    },
-    "noVideo": true
+    "budget": 6.8,
+    "hitAt": 4.6,
+    "marks": {},
+    "noVideo": false
    },
    "sound": [
     {
@@ -8087,31 +8065,252 @@
      "t": 0
     },
     {
+     "name": "banner",
+     "t": 0.017
+    },
+    {
+     "name": "charge",
+     "t": 0.667
+    },
+    {
+     "name": "heal",
+     "t": 1.683
+    },
+    {
+     "name": "heal",
+     "t": 1.95
+    },
+    {
+     "name": "heal",
+     "t": 2.2
+    },
+    {
+     "name": "whoosh",
+     "t": 2.233
+    },
+    {
+     "name": "heal",
+     "t": 2.45
+    },
+    {
+     "name": "thud",
+     "t": 2.817
+    },
+    {
+     "name": "whoosh",
+     "t": 4.233
+    },
+    {
+     "name": "thud",
+     "t": 4.633
+    },
+    {
      "name": "hitEnemy",
-     "t": 3.583
-    }
-   ],
-   "stage": [],
-   "ticks": [
-    {
-     "name": "wonder",
-     "t": 1.437
+     "t": 4.633
     },
     {
-     "name": "raise",
-     "t": 3.567
-    },
-    {
-     "name": "hold",
-     "t": 4.987
+     "name": "whoosh",
+     "t": 5.383
     }
    ],
+   "stage": [
+    {
+     "amp": null,
+     "do": "hug",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.017,
+     "text": "Lamby Group Hug"
+    },
+    {
+     "amp": null,
+     "do": "dim",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.017,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "say",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.667,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "cam",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.667,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "stepout",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.667,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "spot",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.667,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "charge",
+     "t": 0.667,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "hug",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 1.683,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "hug",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 1.683,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "spot",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 1.683,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "cam",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 2.233,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "whoosh",
+     "t": 2.233,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "hug",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 2.45,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "hug",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.083,
+     "text": "Group Hug!"
+    },
+    {
+     "amp": null,
+     "do": "hug",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 4.233,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "hug",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 4.633,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "hug",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 5.383,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "stepout",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 5.383,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "dim",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 6.483,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "spot",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 6.483,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "cam",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 6.483,
+     "text": null
+    }
+   ],
+   "ticks": [],
    "video": [
     {
-     "a": 0.017,
-     "b": 7.267,
-     "k": "need",
-     "label": "No video yet: standing video"
+     "a": 0.667,
+     "b": 3.783,
+     "k": "video",
+     "label": "rose lamby hug"
     }
    ],
    "wind": []

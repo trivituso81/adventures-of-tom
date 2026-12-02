@@ -18064,7 +18064,7 @@
    "night": false,
    "auto": true,
    "title": "Lamby Group Hug: check the finisher with the baked cutouts",
-   "next": "Waits for Tom's APPROVE of the four cutouts (t-lambyhugpics). Then: re-record the move's golden timeline and look at the frames with the baked pictures.",
+   "next": "Shipped as lambyhug2: the four cutouts are baked and Lamby Group Hug plays the full 6.8 s finisher in the game (checked in a real fight, portrait and landscape); its golden record is re-recorded.",
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02",
@@ -18089,12 +18089,17 @@
     {
      "d": "2026-12-02",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Art-bake baked all four (the run for the two Lambies finished at 14:05 UTC). Played in a real Battle Lab fight with the baked pictures: Use to next turn 6.833 s game time (6.85 s real), Sizzle hit on both monsters at 4.633 and 4.783 s, Lambies face the right way (no flip needed). Golden record re-recorded on the finished timeline."
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukCrK53rDdyT4MDuhUT",
     "opening": "\"Your requested art is now approved\""
-   }
+   },
+   "after": "t-lambyhugplay"
   },
   {
    "id": "t-stuck-prankster2",
@@ -18182,6 +18187,26 @@
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02"
+  },
+  {
+   "id": "t-lambyhugplay",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "play",
+   "fyi": true,
+   "where": "phone",
+   "title": "Play the new Lamby Group Hug",
+   "next": "On your phone: Admin > Battle Guide > Rose > Lamby Group Hug, press Play (or use it in any fight with Rose on Lamby Lover at 5 Pep). Judge the feel: the cut-in, the spotlight push on Rose, the two Lambies hopping in, the hang before the smash-hug, and the 6.8 s pace. Report anything off with the pencil tab.",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Added with c-lambyhug2 after the four cutouts were baked."
+    }
+   ]
   }
  ],
  "sessions": [
