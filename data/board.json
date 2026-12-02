@@ -61,7 +61,7 @@
    "id": "c-battlecmd1",
    "tag": "battlecmd1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle command menu: Moves, Combo, Items, Guard, Escape",
    "next": "Shipped in build battlecmd1: a turn opens on Moves, Combo, Items, Guard and Escape; Items uses the Family Bag; Escape asks Run away? first. Next: Tom plays it (card t-battlecmdplay).",
@@ -84,6 +84,10 @@
     {
      "d": "2026-12-02",
      "t": "Built battlecmd1: engine/b3-command.js (ribbons, bag items as Skill rows, Guard, Escape), plan claude/battlecmd-plan.md, test tools/battlecmd_test.py ALL PASS; b3_test stage 7 and b3_story_test updated for the new opening. Calls Tom can overrule: Guard also gives 1 Pep; Escape never fails; no Cleanse section (no bag item cleanses), a Throw section instead."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as battlecmd1: a turn now opens on Moves, Combo, Items, Guard and Escape; Items uses the Family Bag; Escape asks Run away? first"
     }
    ],
    "prompt": {
@@ -95,7 +99,8 @@
     "effort": "high (a new screen and three new actions worked out in one session)",
     "text": "Read CLAUDE.md and card c-battlecmd1 in data/board.json. Your first push is the commit board: start c-battlecmd1. Build the battle command menu from Tom's mockup sheet (claude/battlecmd-plan.md): Moves, Combo, Items, Guard, Escape; Items from the Family Bag; Run away? asks first. Test with python3 tools/battlecmd_test.py, python3 tools/b3_test.py and python3 tools/smoke.py, write the docs/CHANGES.md heading battlecmd1, then python3 tools/ship.py battlecmd1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-battlecmdplay"
+   "after": "t-battlecmdplay",
+   "done": "2026-12-02"
   },
   {
    "id": "c-ch4write",
@@ -19674,29 +19679,6 @@
    "changed": "2026-12-02"
   },
   {
-   "id": "svc-voice-gen",
-   "service": "voice-gen",
-   "lane": "elevenlabs",
-   "col": "prog",
-   "theme": "Tools",
-   "title": "voice-gen is running",
-   "next": "voice-gen is running",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46948673387",
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-02",
-     "t": "voice-gen started."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-02",
-   "changed": "2026-12-02"
-  },
-  {
    "id": "b-sfx-4",
    "tag": "sfx-4",
    "lane": "claude",
@@ -19802,6 +19784,29 @@
      "t": "Added by battlecmd1: your play card for the battle command menu."
     }
    ]
+  },
+  {
+   "id": "svc-voice-gen",
+   "service": "voice-gen",
+   "lane": "elevenlabs",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "voice-gen is running",
+   "next": "voice-gen is running",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46950555047",
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "voice-gen started."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02"
   }
  ],
  "sessions": [
@@ -19866,6 +19871,20 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGDmzTFgLmSy7iCC49",
+   "title": "Battle command menu: Moves, Combo, Items, Guard, Escape",
+   "first": "2026-12-02T10:09:06-08:00",
+   "last": "2026-12-02T11:25:07-08:00",
+   "tags": [
+    "battlecmd1",
+    "bghdinst1"
+   ],
+   "cards": [
+    "c-battlecmd1",
+    "c-bghd-install"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGNw95QwBG9qBJNP8a",
    "title": "Cut the home screen gear menu to five items",
    "first": "2026-12-02T06:31:40-08:00",
@@ -19896,16 +19915,6 @@
    "cards": [
     "c-sfx1",
     "c-sfx2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGDmzTFgLmSy7iCC49",
-   "title": "Battle command menu: Moves, Combo, Items, Guard, Escape",
-   "first": "2026-12-02T10:09:06-08:00",
-   "last": "2026-12-02T10:09:06-08:00",
-   "tags": [],
-   "cards": [
-    "c-battlecmd1"
    ]
   },
   {
@@ -28703,8 +28712,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "9e9348a84dad768442e1f478a5346cf5bd628d04",
- "synced_at": "2026-12-02T19:23:31+00:00",
+ "synced": "7df97db1616c9634ec3ff02457726ec7c9f8bf61",
+ "synced_at": "2026-12-02T19:28:05+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
