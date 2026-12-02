@@ -1927,6 +1927,15 @@
    "source": "art-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/46902393719",
    "at": "2026-12-02T14:28:03Z",
    "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46902393719"
+  },
+  {
+   "service": "xai",
+   "date": "2026-12-02",
+   "amount": 0.0993,
+   "what": "Art Library pictures and their QA checks made on xAI by the art-gen Action (bghd-18-dinner-table, bghd-29-grump-hollow)",
+   "source": "art-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/46923633437",
+   "at": "2026-12-02T16:15:21Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46923633437"
   }
  ],
  "balances": [
