@@ -19541,7 +19541,7 @@
   {
    "id": "c-sfx1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "tag": "sfx1",
    "title": "ElevenLabs sound effects in battle and in voice clips",
@@ -19565,6 +19565,10 @@
     {
      "d": "2026-12-02",
      "t": "Built and tested (python3 tools/sfx_test.py, full smoke). Shipped as sfx1. Nothing was generated: the first paid run is Tom's tap, so the sounds fall back to the synthesized ones until c-sfx2 gives him the button."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as sfx1: ElevenLabs sound effects work in battle and inside voice clips (Rose's whoopee fart and raspberry first)"
     }
    ],
    "prompt": {
@@ -19576,7 +19580,8 @@
     "effort": "medium (the design is written in claude/next-addendum-sfx1.md)",
     "text": "Read claude/next-addendum-sfx1.md and the card c-sfx1 in data/board.json, finish what the addendum lists as open, run the tests it names and ship. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: c-sfx2"
+   "after": "nothing for Tom: c-sfx2",
+   "done": "2026-12-02"
   },
   {
    "id": "c-rosepace1",
@@ -19708,6 +19713,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGQasGdUrG8XjPCgQm",
+   "title": "ElevenLabs sound effects in battle and in voice clips",
+   "first": "2026-12-02T09:56:07-08:00",
+   "last": "2026-12-02T10:15:56-08:00",
+   "tags": [
+    "sfx1"
+   ],
+   "cards": [
+    "c-sfx1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGDmzTFgLmSy7iCC49",
    "title": "Battle command menu: Moves, Combo, Items, Guard, Escape",
    "first": "2026-12-02T10:09:06-08:00",
@@ -19725,16 +19742,6 @@
    "tags": [],
    "cards": [
     "c-rosepace1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGQasGdUrG8XjPCgQm",
-   "title": "ElevenLabs sound effects in battle and in voice clips",
-   "first": "2026-12-02T09:56:07-08:00",
-   "last": "2026-12-02T09:56:19-08:00",
-   "tags": [],
-   "cards": [
-    "c-sfx1"
    ]
   },
   {
@@ -28536,8 +28543,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "8f769d71a20bb1dca60d9829730bb404803370b7",
- "synced_at": "2026-12-02T18:10:01+00:00",
+ "synced": "59a279464e5e039b7703c35bc90354b0ea8ef3f9",
+ "synced_at": "2026-12-02T18:20:23+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
