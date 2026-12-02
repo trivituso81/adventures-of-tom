@@ -20024,8 +20024,24 @@
    }
   },
   {
-   "status": "rejected",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/battle/bghd-28-flight-zero-cabin-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796230725368,
+     "srv": "bghd-28-flight-zero-cabin@20261202T142745",
+     "svc": "xai",
+     "try": 2,
+     "qa": 0.875,
+     "qaFail": [
+      "p3",
+      "p4"
+     ]
+    }
+   ],
    "rejects": [
     {
      "date": "2026-12-02",
