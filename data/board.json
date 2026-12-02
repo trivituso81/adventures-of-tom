@@ -18632,10 +18632,77 @@
     "mode": "auto",
     "cap": 0.5,
     "run": {
-     "state": "running",
-     "at": "2026-12-02T14:17:52Z",
+     "state": "done",
+     "at": "2026-12-02T14:18:41Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46900865282",
-     "n": 3
+     "made": [
+      "stage-rose-tubaburst",
+      "stage-rose-cushionflat",
+      "stage-rose-cushion3q"
+     ],
+     "already": [],
+     "skipped": [],
+     "failed": [],
+     "spent": 0.18,
+     "svc": {
+      "stage-rose-tubaburst": "xai",
+      "stage-rose-cushionflat": "xai",
+      "stage-rose-cushion3q": "xai"
+     },
+     "auto": true,
+     "approved": [],
+     "held": [
+      {
+       "id": "stage-rose-tubaburst",
+       "why": "no QA score"
+      },
+      {
+       "id": "stage-rose-cushionflat",
+       "why": "no QA score"
+      },
+      {
+       "id": "stage-rose-cushion3q",
+       "why": "a must-pass check said no (f_paint)"
+      }
+     ],
+     "qa": {
+      "stage-rose-tubaburst": {
+       "file": "results/stage-rose-tubaburst/20261202T141816.png",
+       "yes": 14,
+       "of": 15,
+       "failed": [
+        {
+         "id": "f_paint",
+         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+         "why": "Has thick black ink outlines, pencil hatching"
+        }
+       ]
+      },
+      "stage-rose-cushionflat": {
+       "file": "results/stage-rose-cushionflat/20261202T141818.png",
+       "yes": 13,
+       "of": 14,
+       "failed": [
+        {
+         "id": "f_paint",
+         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+         "why": "Has thick black outlines and hatching, not smooth painted with soft shading."
+        }
+       ]
+      },
+      "stage-rose-cushion3q": {
+       "file": "results/stage-rose-cushion3q/20261202T141823.png",
+       "yes": 13,
+       "of": 14,
+       "failed": [
+        {
+         "id": "f_paint",
+         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+         "why": "Has thick black outlines and hatching, not smooth painted with soft shading."
+        }
+       ]
+      }
+     }
     }
    },
    "created": "2026-12-02",
@@ -18644,6 +18711,10 @@
     {
      "d": "2026-12-02",
      "t": "Added with c-whoopee1: the three cutouts of Tom's work order, made once each by art-gen (cap $0.50)."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Pictures job: made 3 pictures, 3 waiting for your review, QA: 14 of 15, 13 of 14, 13 of 14. Spent about $0.18."
     }
    ],
    "chat": {
