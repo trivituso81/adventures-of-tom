@@ -5530,7 +5530,6 @@
      "stage-rose-cushion",
      "stage-rose-lamby",
      "stage-rose-backuplamby",
-     "stage-rose-comet",
      "stage-rose-ripple",
      "stage-rose-cushionwall",
      "stage-rose-castle",
@@ -5589,6 +5588,10 @@
     {
      "d": "2026-12-01",
      "t": "candystageb: the Double Lamby and Don't Tell Mom video jobs were deleted from wangen-jobs.json (Ice Cream Fling is built from Tom's own videos), so 1 job name(s) were dropped from this retired card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "sharesiesbake: the comet job stage-rose-comet was deleted with the old Giddyup row."
     }
    ],
    "wgen": {
@@ -15664,9 +15667,9 @@
    "col": "prog",
    "theme": "Battle Animations",
    "title": "Finish Chocolate Sharesies: bake, wire, purge old Giddyup",
-   "next": "Waits on your approval of the melty chocolate splat (card t-sharesies-splat) and on two short videos of Ms. Cathy you attach to its first message. Then it bakes them, makes the move play in a real fight and removes the old Giddyup video, comet and ONE FOR YOU! words.",
+   "next": "Done by sharesiesbake: Chocolate Sharesies plays from its own parts in a real fight (Rose's two clips, Ms. Cathy's toss video, the bar and the splat), without the wave (your 15:48 note). The old plain row, the comet and the ONE FOR YOU! words are gone. Your play card is t-sharesies-play.",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "t-sharesies-play",
    "created": "2026-12-01",
    "changed": "2026-12-01",
    "history": [
@@ -15677,13 +15680,16 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom (15:48): \"i decided to remove the animation of ms cathy waving goodbye, so replace it with just the standard ms cathy animation you already have. i approved the art library\". Wave and standing steps removed; Ms. Cathy holds her toss video's last picture and leaves in a sparkle."
     }
    ],
    "prompt": {
     "what": "Bakes the melty chocolate splat and Ms. Cathy's standing loop and wave videos, makes Chocolate Sharesies play in a real fight, retires the old Giddyup pieces, and hands Tom a play card.",
     "before": [
-     "Approve the splat in ADMIN > ART LIBRARY (card t-sharesies-splat); that is what starts this card.",
-     "Make two short videos of Ms. Cathy like the share video: (1) standing still, facing right with her hands down, 1.5 to 2 seconds that end where they start; (2) waving goodbye with one hand, then back to standing. Use her standing picture as the first frame and keep the background flat magenta. Attach both to the first message of the new conversation."
+     "Nothing: Tom approved the splat and dropped the two extra Ms. Cathy videos."
     ],
     "model": "Claude Sonnet 5.5 (row B: the move file and tests are written, cutting a clip is a known recipe)",
     "effort": "medium (steps are known; two clips to cut and a purge to grep)",
@@ -15924,6 +15930,57 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "t-sharesies-play",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "title": "Play Chocolate Sharesies and judge it",
+   "next": "Open ADMIN > BATTLE GUIDE, find Rose's Chocolate Sharesies (Candy Crusher, Skill 2), press PLAY and watch it once. Look at: Ms. Cathy arriving in a sparkle and tossing two bars, the first bar landing on the next family member (gold glow, IN ON IT!), the second bar going into Rose's hands, the melty chocolate splat on the smack, and Ms. Cathy leaving in a sparkle. It should run about 7 seconds. Tap All good, or Something is wrong and say what you saw.",
+   "blocks": [],
+   "fyi": true,
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "",
+    "opening": "added by sharesiesbake"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Made by sharesiesbake. Tom (15:48): \"i decided to remove the animation of ms cathy waving goodbye\"."
+    }
+   ]
+  },
+  {
+   "id": "c-sharesies-purge",
+   "tag": "sharesiespurge",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "title": "Purge the old Giddyup video Chocolate Sharesies left behind",
+   "next": "Removes the old Giddyup video (rose_giddyup), its Art Library entry and Wan job files, and fixes the two tests that use it as a sample, now that Chocolate Sharesies plays from its own parts. Needs nothing from you.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Made by sharesiesbake: the move file no longer uses the video, but tests (take_test T5, pairmove_test), the Art Library entry clip-rose-giddyup and the Wan job rose-giddyup still name it, so it is its own change."
+    }
+   ],
+   "prompt": {
+    "what": "Removes the old Giddyup video and what still names it, now that nothing in the game plays it.",
+    "before": [
+     "Nothing: this card needs nothing from you first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the list is written and the tests catch a missed reference)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md, card c-sharesies-purge in data/board.json and the sharesiesbake entry of docs/CHANGES.md. Your first push is the commit \"board: start c-sharesies-purge\". Chocolate Sharesies (data/moves/move-giddyup-tata-launch.json) plays from its own parts and its file no longer names the old Giddyup video. Remove, following the standing rule Purge replaced files completely: data/clips/rose-giddyup.js, art/clips/rose-giddyup.webp and its script tag in index.html; the Art Library entry clip-rose-giddyup in data/art-prompts.json; the Wan job rose-giddyup and its prompt file wan-rose-giddyup-v11.txt (and older versions) in tools/art-library/. Keep every file under art/raw/. Two tests use that video as a sample: tools/guidegen/take_test.py T5 (a use of a video on move:giddyup_tata_launch) and tools/pairmove_test.py (the pair clip, P1 to P4); point each at another family move that still has a plain video row, and keep what they prove. Do NOT touch the Ice Cream Fling card c-candycrusher-stage. Run python3 -I tools/guidegen/take_test.py, python3 -I tools/pairmove_test.py, python3 -I tools/movebench/assembly_test.py, node tools/guidegen/build_map.js --check, python3 tools/board_check.py and python3 tools/smoke.py (game files change), then grep for rose_giddyup and rose-giddyup (zero references outside docs/CHANGES.md, claude/ and history files), write the heading ## sharesiespurge in docs/CHANGES.md and ship with python3 tools/ship.py sharesiespurge. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [

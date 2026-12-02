@@ -2719,26 +2719,6 @@
   },
   "why": "movestage3: stage asset of a staged move (claude/move-staging-plan.md section 5). Picture: Nano Banana 2.1 text to image, the prompt file word for word, 1:1."
  },
- "stage-rose-comet": {
-  "rev": 1,
-  "kind": "image",
-  "endpoint": "google/nano-banana-2.1",
-  "est": 0.15,
-  "prompt_file": "tools/art-library/prompts/stage-rose-comet-v1.txt",
-  "input": {
-   "aspect_ratio": "1:1",
-   "resolution": "1K",
-   "num_images": 1,
-   "output_format": "png"
-  },
-  "stage": {
-   "key": "rose/comet",
-   "kind": "prop",
-   "bg": "black",
-   "px": 256
-  },
-  "why": "movestage3: stage asset of a staged move (claude/move-staging-plan.md section 5). Picture: Nano Banana 2.1 text to image, the prompt file word for word, 1:1."
- },
  "stage-rose-ripple": {
   "rev": 1,
   "kind": "image",

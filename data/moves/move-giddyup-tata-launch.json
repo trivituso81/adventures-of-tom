@@ -1,102 +1,13 @@
 {
  "v": 1,
  "id": "move:giddyup_tata_launch",
- "rev": 8,
+ "rev": 10,
  "live": {
   "body": {
-   "clip": "rose_giddyup",
-   "motion": "strike",
-   "marks": {
-    "tap": {
-     "f": 0.2
-    },
-    "launch": {
-     "f": 0.53
-    }
-   },
-   "until": "rose_giddyup"
+   "motion": "strike"
   },
-  "timing": {
-   "contact": {
-    "mark": "launch"
-   },
-   "budget": 4.4,
-   "impactMs": 2350,
-   "hitStop": 5
-  },
-  "stage": {
-   "steps": [
-    {
-     "at": "tap",
-     "do": "words",
-     "text": "ONE FOR YOU!",
-     "where": "over:ally",
-     "size": 2,
-     "color": "#ffd27a",
-     "hold": 1
-    },
-    {
-     "at": "tap",
-     "do": "sfx",
-     "sfx": "charge"
-    },
-    {
-     "id": "launch",
-     "at": "launch",
-     "do": "fly",
-     "asset": "rose/comet",
-     "from": "above_self",
-     "to": "target",
-     "arc": 40,
-     "dur": 0.4,
-     "blend": "add",
-     "hit": true
-    },
-    {
-     "at": {
-      "step": "launch",
-      "plus": 0.4
-     },
-     "do": "foe",
-     "react": "knock",
-     "px": 20
-    },
-    {
-     "at": {
-      "step": "launch",
-      "plus": 0.4
-     },
-     "do": "shake",
-     "amp": 4,
-     "dur": 0.3
-    },
-    {
-     "at": "launch",
-     "do": "sfx",
-     "sfx": "whoosh"
-    }
-   ],
-   "lasting": [
-    {
-     "while": "giddyup",
-     "on": "carrier",
-     "do": "glow",
-     "color": "#ffd27a"
-    }
-   ],
-   "objects": {
-    "rose/comet": {
-     "name": "Comet",
-     "kind": "prop",
-     "bg": "black",
-     "size": {
-      "h": 0.3
-     },
-     "entry": "stage-rose-comet",
-     "prompt": "tools/art-library/prompts/stage-rose-comet-v1.txt"
-    }
-   }
-  },
+  "timing": {},
+  "stage": {},
   "effects": [],
   "start": {
    "picture": "standard",
@@ -138,9 +49,9 @@
     "approved": "2026-12-01T00:00:00-08:00",
     "by": "tom",
     "drafted": "2026-12-01",
-    "note": "Tom's approved plan version 3 (claude/candy-crusher-plan.md section 3, card c-candycrusher-stage), made from his own clips: Rose asks, Ms. Cathy (a guest) offers and tosses two bars, Rose catches the second and smacks the monster with it. Ms. Cathy's wave goodbye and standing loop videos are not made yet, so the real game plays the move's own body clip until they and the melty splat picture are baked.",
+    "note": "Tom's approved plan version 3 (claude/candy-crusher-plan.md section 3, card c-candycrusher-stage), made from his own clips: Rose asks, Ms. Cathy (a guest) offers and tosses two bars, Rose catches the second and smacks the monster with it. Tom (12-01 15:48) dropped the wave goodbye: Ms. Cathy keeps the last picture of her own toss video until she leaves in a sparkle after the smack.",
     "engine": [
-     "Ms. Cathy appears in a warm sparkle beside and behind Rose, plays her videos, waves goodbye and leaves in a sparkle.",
+     "Ms. Cathy appears in a warm sparkle beside and behind Rose, plays her toss video, holds its last picture and leaves in a sparkle.",
      "Each bar Ms. Cathy tosses is cut from her video; the first flies to the next family member, who glows gold with IN ON IT for 2 turns.",
      "The second bar flies into Rose's hands with a catch sparkle.",
      "On the smack a melty chocolate splat with steam covers the bar: a longer freeze, a sizzle, a big shake, a 24 px knock back.",
@@ -416,17 +327,6 @@
       "kind": "share_smack"
      },
      {
-      "id": "stand",
-      "at": {
-       "step": "toss2",
-       "plus": 1.12
-      },
-      "do": "guest",
-      "guest": "cathy",
-      "op": "play",
-      "clip": "cathy_stand"
-     },
-     {
       "id": "hit",
       "at": "smack.hit",
       "do": "freeze",
@@ -462,24 +362,14 @@
       "for_hit": 1
      },
      {
-      "id": "wave",
       "at": {
        "step": "hit",
-       "plus": 0.25
+       "plus": 1.0
       },
       "do": "guest",
       "guest": "cathy",
-      "op": "play",
-      "clip": "cathy_wave"
-     },
-     {
-      "at": {
-       "step": "wave",
-       "plus": 0.8
-      },
-      "do": "guest",
-      "guest": "cathy",
-      "op": "leave"
+      "op": "leave",
+      "id": "leave"
      }
     ],
     "lasting": [
@@ -580,6 +470,18 @@
    "at": "2026-12-01T20:00:00Z",
    "by": "claude",
    "what": "candystagea: Chocolate Sharesies as a timeline of parts: Rose's ask and smack clips (Tom's own), Ms. Cathy as a guest (offer, two tosses, wave, standing loop), the flying bars cut from her video, a melty chocolate splat on the hit; the old body clip stays until the wave, loop and splat are baked"
+  },
+  {
+   "rev": 9,
+   "at": "2026-12-02T00:00:00Z",
+   "by": "claude",
+   "what": "Tom 12-01 15:48: no wave goodbye and no standing loop; Ms. Cathy holds the last picture of her toss video and leaves in a sparkle after the smack"
+  },
+  {
+   "rev": 10,
+   "at": "2026-12-02T00:20:00Z",
+   "by": "claude",
+   "what": "sharesiesbake: the old plain row (video rose_giddyup, its marks, the comet, the ONE FOR YOU! words, its timing) is purged; the assembly is the move"
   }
  ]
 }

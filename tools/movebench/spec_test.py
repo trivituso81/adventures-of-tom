@@ -100,7 +100,7 @@ for aid,d in byid.items():
 for aid,v in A.items():
     if v.get('video') and v.get('clip') and aid.split(':')[0] in('move','act','wind','body') and aid not in byid: fail('%s has a video (%s) and no file'%(aid,v['clip']))
 c=collections.Counter(aid.split(':')[0] for aid in byid); notes.append('files by kind: '+', '.join('%s %d'%(k,n) for k,n in sorted(c.items())))
-n_eff=sum(1 for d in docs.values() if (d.get('live') or {}).get('effects')); n_stage=sum(1 for d in docs.values() if (d.get('live') or {}).get('stage')); n_ans=sum(1 for d in docs.values() if (d.get('live') or {}).get('answer'))
+n_eff=sum(1 for d in docs.values() if (d.get('live') or {}).get('effects')); n_stage=sum(1 for d in docs.values() if (d.get('live') or {}).get('stage') or (d.get('live') or {}).get('assembly')); n_ans=sum(1 for d in docs.values() if (d.get('live') or {}).get('answer'))
 notes.append('with effects %d, with a stage %d, with an answer %d (of 7 counter clips)'%(n_eff,n_stage,n_ans))
 if n_stage<20: fail('only %d files have a stage (the 20 moves staged when the table was deleted)'%n_stage)
 # ---- engine/b3-spec.js, in node ----

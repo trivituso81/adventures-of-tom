@@ -57,19 +57,19 @@ with sync_playwright() as pw:
     CS = 'move:giddyup_tata_launch'; e = pg.evaluate('(id)=>B3BENCH.golden(id)', CS); me = e['run']['marks']; he = [x['t'] for x in e['beats'] if x['b'] == 'hit']
     st = {s['id']: s['t'] for s in e['stage'] if s.get('id')}
     check('Chocolate Sharesies plays', e.get('finished') and not e.get('faults'), e)
-    check('Chocolate Sharesies: Rose asks, then Ms. Cathy arrives, offers, tosses twice, stands, waves and leaves, in that order', me['ask.line'] < st['arrive'] < st['offer'] < st['toss1'] < st['toss2'] < st['stand'] < st['wave'], (me, st))
+    check('Chocolate Sharesies: Rose asks, then Ms. Cathy arrives, offers, tosses twice and leaves after the smack, in that order', me['ask.line'] < st['arrive'] < st['offer'] < st['toss1'] < st['toss2'] < me['smack.hit'] < st['leave'], (me, st))
     check('Chocolate Sharesies: one hit, at the end of the smack part, after both bars have flown', len(set(he)) == 1 and abs(he[0] - me['smack.hit']) < .05 and he[0] > st['bar2'] + .3, (he, me, st))
     fe = [s for s in e['stage'] if s['do'] == 'fly']
     check('Chocolate Sharesies: two bars fly, each at the release of its own toss, the second before the smack starts', [s['id'] for s in fe] == ['bar1', 'bar2'] and abs(fe[0]['t'] - st['toss1'] - .76) < .05 and abs(fe[1]['t'] - st['toss2'] - .76) < .05 and fe[1]['t'] + .35 <= me['smack.hit'] - 1.4, (fe, st))
     check('Chocolate Sharesies: the buff shows when the first bar lands on the next member in line, not before (the rules beat is held for the status step)', st['land1'] >= fe[0]['t'] + .35, (st, fe))
     gs = pg.evaluate("""()=>{const R=msAssemblyRow(msLive('move:giddyup_tata_launch')); return {holds:b3gHolds(R), clips:b3gGuestClips(R), guests:Object.keys(R.guests||{}), lasting:(R.lasting||[]).map(l=>l.while+':'+l.on)};}""")
-    check("Chocolate Sharesies: the row holds the status beat, needs Ms. Cathy's three videos, and keeps the gold glow for the two turns", gs['holds'] and gs['clips'] == ['cathy_share', 'cathy_stand', 'cathy_wave'] and gs['guests'] == ['cathy'] and gs['lasting'] == ['giddyup:carrier'], gs)
+    check("Chocolate Sharesies: the row holds the status beat, needs only Ms. Cathy's one toss video, and keeps the gold glow for the two turns", gs['holds'] and gs['clips'] == ['cathy_share'] and gs['guests'] == ['cathy'] and gs['lasting'] == ['giddyup:carrier'], gs)
     check('Chocolate Sharesies: a freeze, a sizzle, a splat, a big shake and a 24 px knock at the smack', len(steps_of(e, 'freeze')) == 1 and abs(steps_of(e, 'freeze')[0] - me['smack.hit']) < .05 and len(steps_of(e, 'shake')) == 1 and len(steps_of(e, 'foe')) == 1, e['stage'])
     cs = json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-giddyup-tata-launch.json')))['live']['assembly']['stage']['steps']
     check('Chocolate Sharesies: the knock is 24 px, the shake is big (6), the splat covers the bar and the lines are three', [s['px'] for s in cs if s['do'] == 'foe'] == [24] and [s['amp'] for s in cs if s['do'] == 'shake'] == [6] and [s['on'] for s in cs if s['do'] == 'pop' and s['asset'] == 'rose/chocosplat'] == ['bar'] and sorted((s.get('who', 'rose'), s['kind']) for s in cs if s['do'] == 'say') == [('cathy', 'share_offer'), ('rose', 'share_ask'), ('rose', 'share_smack')], cs)
     check('Chocolate Sharesies: 6 to 7 s long (the second skill target and limit is 7 s, Tom 2026-12-01)', 6 <= e['len'] <= 7, e['len'])
     pl = pg.evaluate("()=>{const R=msStageRow('move:giddyup_tata_launch'); return {parts:!!(R&&R.parts), plain:!!msLive('move:giddyup_tata_launch').body.clip}}")
-    check("Chocolate Sharesies: Ms. Cathy's wave and standing videos and the splat are not made yet, so the real game plays the move it was until they are baked", not pl['parts'] and pl['plain'], pl)
+    check("Chocolate Sharesies: every clip and picture is baked (Rose's two, Ms. Cathy's toss, the bar, the splat), so the real game plays the assembly (sharesiesbake)", pl['parts'], pl)
     # partsflow4: a speed per part (parts[].speed, engine/b3-clips.js b3cSpeed)
     u = pg.evaluate("""()=>{const C={n:3,ms:[0,100,200],dur:300,frames:[1,2,3]},V=b3cSpeed(C,2),V2=b3cSpeed(C,2),S={standIn:true,dur:300,ms:[0],n:1};
       return {fast:{ms:V.ms,dur:V.dur},same:V===V2,one:b3cSpeed(C,1)===C,low:b3cSpeed(C,.1)===C,high:b3cSpeed(C,5)===C,stand:b3cSpeed(S,2)===S,keeps:V.frames===C.frames&&V.n===3,slow:b3cSpeed(C,.5).dur,
