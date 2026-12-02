@@ -7,7 +7,7 @@ Card c-sharesies-purge. Nothing of this plays any more; no behaviour changes in 
 - Tests re-pointed, same checks kept: take_test T5 (a use that fails half way, and a use that works, now on Deedee's Wet Floor Hazard, a family move with a plain video row and a Wan job that carries bake and wire); pairmove_test P1 to P4 (now on Rose's Sneaky Nose Boop with its assembly and stage taken off in the page, so Rose's own clip plays; the solo clip starts after the run-in, so P1 and P3 wait 2.2 s; the pair clip starts at once); wanbulk_test B8 and B21, board_wan_test and build_map_test use other jobs. Example names in comments (wanbulk.py, wangen.py, use_take.py, videohist/build.py) changed.
 - Not touched: history (docs/CHANGES.md, claude/, data/board*.json, data/video-history.json, art/video-history/, data/costs.json, the log lines inside data/moves/move-giddyup-tata-launch.json), tools/clip-gate/review-ch1.json (Tom's old review, replay evidence), the Ice Cream Fling card c-candycrusher-stage.
 - Found, not caused by this change: tools/guidegen/build_map_test.py fails at its Lounge Pass Flex check (promptFile is None) with and without this change; tools/board_wanstale_test.py names a job tom-rose-giddyup that is not in wangen-jobs.json (already the case before).
-- Tests: take_test, pairmove_test, wanbulk_test, build_map.js --check and board_check pass; smoke result below.
+- Tests: take_test, pairmove_test, wanbulk_test, build_map.js --check and board_check pass; the full smoke passed (FAILS: []).
 
 ## winitem1 (2026-12-01): an item won in a fight shows on the victory card, with no separate ITEM GAINED screen after it
 
