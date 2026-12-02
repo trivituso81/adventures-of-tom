@@ -219,7 +219,11 @@ function b3gDo(a,ctx0,t0) {
       const sparkle=(x,y,k)=>{ const ob=D.sparkle; if(ob&&R.assets[ob]) push({kind:'pop',asset:ob,name:R.assets[ob].name,x,y,dur:.5,blend:'add',tint:D.tint||null,size:b3gScaled(b3gSize(ob,R.assets[ob].size,ctx),(D.sparkle_scale||3)*(k||1))}); };
       if(a.op==='arrive') {
         const h=b3gHome(ctx.src),sp=b3Sp(b3Unit(B3.F,ctx.src))||{scale:1,pal:{}};
-        const g=B3G.guest={src:ctx.src,key:a.guest,D,x:Math.max(46,Math.min(540,h.cx+(D.dx||0))),base:h.base+(D.dy||0),sc:sp.scale,pal:sp.pal,H:(D.rows||132.8)*sp.scale,t0:now,play:null,flip:false,leaving:null};
+        const H0=(D.rows||132.8)*sp.scale;
+        let gx=Math.max(46,Math.min(540,h.cx+(D.dx||0)));
+        // sharesiesback (Tom 12-01 18:18: "back a few yards from Rose as long as she's not overlapping an enemy"): she asks for a distance (dx) but never stands over a standing monster: her middle stays a body's width right of the monsters' right edge, and never closer to the mover than the old 38.
+        try { let fr=-1e9; for(const k of b3gLiveFoes()) { const bx=b3FoeBox(k); fr=Math.max(fr,bx.x+bx.w*.5); } if(fr>-1e9) gx=Math.min(h.cx-38,Math.max(gx,fr+H0*.3+16)); } catch(e) {}
+        const g=B3G.guest={src:ctx.src,key:a.guest,D,x:gx,base:h.base+(D.dy||0),sc:sp.scale,pal:sp.pal,H:H0,t0:now,play:null,flip:false,leaving:null};
         sparkle(g.x,g.base-g.H*.45); b3Sfx(a.sfx||'pickup'); break; }
       const g=B3G.guest; if(!g||g.key!==a.guest) break;
       if(a.op==='play') {

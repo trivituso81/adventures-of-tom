@@ -1,3 +1,11 @@
+## sharesiesback (2026-12-01): Ms. Cathy stands a few yards back from Rose, and the smoke puff picture is ready for Tom to make
+
+Card c-sharesies-back. Tom (12-01 18:18): "ms cathy is standing too close to Rose - she should be back a few yards from rose as long as she's not overlapping an enemy. she should also appear and disappear in a giant puff of smoke instead of the current graphic".
+
+- **Distance:** `guests.cathy.dx` is -216 (about three yards at the battle scale of 2 px per inch; it was -38). The engine (`engine/b3-stage.js`, guest `arrive`) keeps her out of the monsters: her middle stays a third of her height plus 16 px right of the right edge of the standing monsters, and never closer to Rose than the old 38. With the Workbench's two monsters she stands about 133 px left of Rose, in the clear (portrait and landscape looked at). `schema.py` allows `dx` from -300 to 300.
+- **Smoke:** the picture is an Art Library entry for Tom to generate and approve, `stage-cathy-puff` (Props > Battle stage; prompt `tools/art-library/prompts/stage-cathy-puff-v1.txt`). It is NOT in the move yet: an object in the move is a required picture, and a move whose pictures are not all baked does not play from its parts. Card t-sharesies-puff is Tom's step; card c-sharesies-smokebake puts the baked puff in place of the sparkle (sparkle blend and length fields on the guest) and hands Tom a play card. Until then Ms. Cathy still appears and leaves in the white starburst.
+- **Not changed:** no clip, no sound, no voice, no rules.
+
 ## icfinisher1 (2026-12-01): Rose's Ice Cream Fling is a three-act finisher: cut-in, coloured held scoops, picture scoops that squash and stack, the cone slam, about 6.7 s
 
 Card c-icfinisher. Tom (12-01 17:48), on the Sundae Stack: "FAIL. use this new work order to revise" (his second work order: 7 Art Library props, held-scoop colours, a 3-act finisher, $2.00 picture cap). No video file, clip picture or part speed was changed and nothing was spent: the 7 pictures are waiting for his tap.

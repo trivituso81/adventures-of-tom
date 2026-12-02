@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:giddyup_tata_launch",
- "rev": 10,
+ "rev": 11,
  "live": {
   "body": {
    "motion": "strike"
@@ -80,7 +80,7 @@
     "guests": {
      "cathy": {
       "name": "Ms. Cathy",
-      "dx": -38,
+      "dx": -216,
       "dy": -10,
       "rows": 132.8,
       "hand": [
@@ -482,6 +482,12 @@
    "at": "2026-12-02T00:20:00Z",
    "by": "claude",
    "what": "sharesiesbake: the old plain row (video rose_giddyup, its marks, the comet, the ONE FOR YOU! words, its timing) is purged; the assembly is the move"
+  },
+  {
+   "rev": 11,
+   "at": "2026-12-02T02:30:00Z",
+   "by": "claude",
+   "what": "Tom 12-01 18:18: Ms. Cathy stands about three yards (216 px) back from Rose, clamped so she never stands over a monster (engine b3-stage.js, guest arrive)"
   }
  ]
 }

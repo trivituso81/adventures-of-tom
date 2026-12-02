@@ -124,7 +124,7 @@ def check_stage(st,path,C,E,W):
                 for k in g:
                     if k not in ('name','dx','dy','rows','hand','sparkle','sparkle_scale','tint'): E.append('%s: unknown field %s'%(q,k))
                 if not isinstance(g.get('name'),str) or not g['name']: E.append(q+'.name: needs words')
-                for k,(lo,hi) in {'dx':(-120,120),'dy':(-40,40),'rows':(20,200),'sparkle_scale':(0.5,8)}.items():
+                for k,(lo,hi) in {'dx':(-300,300),'dy':(-40,40),'rows':(20,200),'sparkle_scale':(0.5,8)}.items():
                     if k in g: _rng(g[k],lo,hi,q+'.'+k,E) if isnum(g[k]) else E.append(q+'.'+k+': a number')
                 if 'hand' in g and not(isinstance(g['hand'],list) and len(g['hand'])==2 and all(isnum(x) and -60<=x<=160 for x in g['hand'])): E.append(q+'.hand: [rows right of her middle, rows above her feet]')
                 if 'tint' in g and not(isinstance(g['tint'],str) and re.match(r'^#[0-9a-fA-F]{6}$',g['tint'])): E.append(q+'.tint: a colour like #ffe9a8')

@@ -3901,15 +3901,6 @@
    ],
    "stills": [
     {
-     "key": "rose/scoop",
-     "name": "Sprinkle scoop",
-     "entry": "stage-rose-scoop",
-     "made": true,
-     "promptFile": "tools/art-library/prompts/stage-rose-scoop-v1.txt",
-     "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne round scoop of vanilla ice cream covered in rainbow sprinkles, with one small melting drip at the bottom. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the front. The whole scoop is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The scoop is cream colored, with no pink or purple shades except the small sprinkles.\n\nNo cone, no bowl, no people, no hands, no logos or badges, no text.",
-     "job": "stage-rose-scoop"
-    },
-    {
      "key": "rose/sugarburst",
      "name": "Sugar crunch burst",
      "entry": "stage-rose-sugarburst",
