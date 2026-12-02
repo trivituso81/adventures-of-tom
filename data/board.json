@@ -18155,18 +18155,112 @@
     "mode": "auto",
     "cap": 0.5,
     "run": {
-     "state": "running",
-     "at": "2026-12-02T07:56:41Z",
+     "state": "done",
+     "at": "2026-12-02T07:57:51Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46836828674",
-     "n": 4
+     "made": [
+      "stage-rose-lambylunge",
+      "stage-rose-fleeceburst",
+      "stage-rose-backuplunge",
+      "stage-rose-quiltbadge"
+     ],
+     "already": [],
+     "skipped": [],
+     "failed": [],
+     "spent": 0.26,
+     "svc": {
+      "stage-rose-lambylunge": "xai",
+      "stage-rose-fleeceburst": "xai",
+      "stage-rose-backuplunge": "xai",
+      "stage-rose-quiltbadge": "xai"
+     },
+     "auto": true,
+     "approved": [],
+     "held": [
+      {
+       "id": "stage-rose-lambylunge",
+       "why": "no QA score"
+      },
+      {
+       "id": "stage-rose-fleeceburst",
+       "why": "no QA score"
+      },
+      {
+       "id": "stage-rose-backuplunge",
+       "why": "a must-pass check said no (f_paint)"
+      },
+      {
+       "id": "stage-rose-quiltbadge",
+       "why": "a must-pass check said no (f_paint)"
+      }
+     ],
+     "qa": {
+      "stage-rose-lambylunge": {
+       "file": "results/stage-rose-lambylunge/20261202T075703.png",
+       "yes": 12,
+       "of": 13,
+       "failed": [
+        {
+         "id": "f_paint",
+         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+         "why": "Has thick dark ink outlines and hatching, not smooth painted with soft shading."
+        }
+       ]
+      },
+      "stage-rose-fleeceburst": {
+       "file": "results/stage-rose-fleeceburst/20261202T075705.png",
+       "yes": 10,
+       "of": 11,
+       "failed": [
+        {
+         "id": "f_paint",
+         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+         "why": "Has thick black ink outlines and hatching, not smooth painted with soft shading."
+        }
+       ]
+      },
+      "stage-rose-backuplunge": {
+       "file": "results/stage-rose-backuplunge/20261202T075712.png",
+       "yes": 12,
+       "of": 14,
+       "failed": [
+        {
+         "id": "f_paint",
+         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+         "why": "Has thick black outlines, not smooth painted with soft shading."
+        },
+        {
+         "id": "p4",
+         "q": "Is the lamb seen from ground level?",
+         "why": "Not seen from ground level; standard view."
+        }
+       ]
+      },
+      "stage-rose-quiltbadge": {
+       "file": "results/stage-rose-quiltbadge/20261202T075738.png",
+       "yes": 14,
+       "of": 15,
+       "failed": [
+        {
+         "id": "f_paint",
+         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+         "why": "Has thick black ink outlines and hatching, not soft shading only"
+        }
+       ]
+      }
+     }
     }
    },
    "created": "2026-12-01",
-   "changed": "2026-12-01",
+   "changed": "2026-12-02",
    "history": [
     {
      "d": "2026-12-01",
      "t": "Added with c-lambyhug1. Tom's work order (23:41) approves up to $0.50 for one generation pass per missing cutout on the Art Library's own image job, $0.00 on video; the card carries that cap (gen.cap)."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Pictures job: made 4 pictures, 4 waiting for your review, QA: 12 of 13, 10 of 11, 12 of 14, 14 of 15. Spent about $0.26."
     }
    ],
    "chat": {
