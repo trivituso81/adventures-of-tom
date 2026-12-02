@@ -18401,7 +18401,7 @@
    "night": false,
    "auto": true,
    "title": "Lamby Group Hug: check the finisher with the baked cutouts",
-   "next": "Shipped as lambyhug2: the four cutouts are baked and Lamby Group Hug plays the full 6.8 s finisher in the game (checked in a real fight, portrait and landscape); its golden record is re-recorded.",
+   "next": "Shipped as lambyhug2: golden re-recorded, frames checked; Tom plays it (t-lambyhugplay).",
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02",
@@ -18434,6 +18434,10 @@
     {
      "d": "2026-12-02",
      "t": "Shipped as lambyhug2: Lamby Group Hug plays its full 6.8 s finisher now that Tom approved the four cutouts"
+    },
+    {
+     "d": "2026-12-02",
+     "t": "lambyhug2: all four cutouts baked; played in a Battle Lab fight in portrait and landscape, frames fine (cut-in, push, pills, two Lambies facing the monsters, smash, exit); golden re-recorded (end 6.833 s, 0 differ on compare). No flip needed."
     }
    ],
    "chat": {
