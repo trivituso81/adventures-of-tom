@@ -19763,8 +19763,23 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/battle/bghd-10-boiler-room-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796230646812,
+     "srv": "bghd-10-boiler-room@20261202T140935",
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.938,
+     "qaFail": [
+      "p10"
+     ]
+    }
+   ],
    "rejects": [],
    "id": "bghd-10-boiler-room",
    "tab": "Battle",
