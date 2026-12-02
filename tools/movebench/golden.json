@@ -4154,6 +4154,15 @@
    "stage": [
     {
      "amp": null,
+     "do": "say",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.6,
+     "text": null
+    },
+    {
+     "amp": null,
      "do": "sfx",
      "dur": null,
      "id": null,

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:backup_lamby_bait_and_switch",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
    "clip": "rose_baitswitch",
@@ -26,6 +26,11 @@
   },
   "stage": {
    "steps": [
+    {
+     "at": "place",
+     "do": "say",
+     "kind": "bait_lob"
+    },
     {
      "at": "place",
      "do": "sfx",
@@ -77,6 +82,115 @@
   "answer": {
    "clip": null,
    "effects": []
+  },
+  "assembly": {
+   "later": {
+    "assembling": false,
+    "budget": 5.5,
+    "parts": [
+     {
+      "id": "scare",
+      "clip": "rose_prank_leapout",
+      "budget": 2.5,
+      "at": "target",
+      "marks": {
+       "say": {
+        "f": 0.2
+       },
+       "hit": {
+        "f": 0.39
+       }
+      }
+     }
+    ],
+    "timing": {
+     "approach": "run",
+     "approachSec": 0.5,
+     "returnSec": 0.5,
+     "hits": [
+      "scare.hit"
+     ]
+    },
+    "stage": {
+     "steps": [
+      {
+       "at": 0,
+       "do": "pop",
+       "asset": "cathy/puff",
+       "on": "foes_front",
+       "hold": 0.8,
+       "scale": 0.8
+      },
+      {
+       "at": 0,
+       "do": "sfx",
+       "sfx": "pickup"
+      },
+      {
+       "at": "scare.say",
+       "do": "say",
+       "kind": "bait_boo"
+      },
+      {
+       "at": "scare.hit",
+       "do": "freeze",
+       "ms": 80,
+       "for_hit": 1
+      },
+      {
+       "at": "scare.hit",
+       "do": "sfx",
+       "sfx": "thud"
+      },
+      {
+       "at": "scare.hit",
+       "do": "shake",
+       "amp": 3,
+       "dur": 0.2
+      },
+      {
+       "at": "scare.hit",
+       "do": "foe",
+       "react": "knock",
+       "px": 18,
+       "for_hit": 1
+      },
+      {
+       "at": "scare.hit",
+       "do": "words",
+       "text": "BOOOOO!",
+       "where": "over:target",
+       "size": 3,
+       "color": "#fff1cb",
+       "hold": 1.0
+      },
+      {
+       "at": {
+        "mark": "scare.hit",
+        "plus": 1.3
+       },
+       "do": "pop",
+       "asset": "cathy/puff",
+       "on": "foes_front",
+       "hold": 0.6,
+       "scale": 0.6
+      }
+     ],
+     "objects": {
+      "cathy/puff": {
+       "name": "Puff of smoke",
+       "kind": "prop",
+       "bg": "magenta",
+       "size": {
+        "h": 0.9
+       },
+       "entry": "stage-cathy-puff",
+       "prompt": "tools/art-library/prompts/stage-cathy-puff-v1.txt",
+       "words": "A giant round puff of cream white cartoon smoke"
+      }
+     }
+    }
+   }
   }
  },
  "draft": null,
@@ -99,6 +213,12 @@
    "at": "2026-12-01T03:20:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-01T21:40:00Z",
+   "by": "claude",
+   "what": "prankster2b: the next-turn part is parts: smoke puff and run in, Tom's leap-out video (BOOOOO!), hit, run home. The first turn keeps the old video (Tom's lob video has not arrived); Shh, stay put, Lamby! is spoken at the placing."
   }
  ]
 }

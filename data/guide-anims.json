@@ -4135,6 +4135,40 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "call",
+     "clip": "rose_lamby_fort",
+     "own": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [
+    {
+     "key": "rose/cushionwall",
+     "name": "Cushion wall",
+     "entry": "stage-rose-cushionwall",
+     "made": true,
+     "promptFile": "tools/art-library/prompts/stage-rose-cushionwall-v1.txt",
+     "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA short wall of stacked sofa cushions and folded blankets in soft blues, creams and yellows, with a small paper flag on top. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the front, wide and low. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text.",
+     "job": "stage-rose-cushionwall"
+    },
+    {
+     "key": "rose/lambypillow",
+     "name": "Lamb pillow",
+     "entry": "stage-rose-lambypillow",
+     "made": false,
+     "promptFile": "tools/art-library/prompts/stage-rose-lambypillow-v1.txt",
+     "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture of the plush lamb (the reference, for the drawing style and the lamb's look). Nothing else.\n\nMake one new picture: a single plump square-ish pillow made to look like BACKUP LAMBY, the lamb in the reference: bright clean white fluffy wool, perky ears, two shiny black button eyes, a crisp bright pink bow tie, seen from the front, sitting upright. The same hand-drawn colored pencil and ink drawing style as the reference. Flat pure magenta (hex FF00FF) background, edge to edge, the pillow centered and filling most of the picture. Crisp, clean outlines all the way around so it can be cut out. No girl, no other objects, no glow, no blur, no shadow, no text.\n\nFamily friendly for ages 6 and up.",
+     "job": null
+    }
+   ],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "pad": 0.8,
@@ -4174,6 +4208,40 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "squeeze",
+     "clip": "rose_lamby_hug",
+     "own": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [
+    {
+     "key": "rose/lambyarms",
+     "name": "Lamby, arms wide",
+     "entry": "stage-rose-lambyarms",
+     "made": false,
+     "promptFile": "tools/art-library/prompts/stage-rose-lambyarms-v1.txt",
+     "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture of the plush lamb (the reference, for the drawing style and the lamb's look). Nothing else.\n\nMake one new picture: LAMBY alone, the plush lamb in the reference (old and well loved: dingy grey-beige matted wool, a faded square patch on the tummy, one ear worn thin and droopy, one button eye a different color from the other, a faded pink bow tie loose and crooked). Seen from the front, standing upright on two stubby legs, both stubby arms stretched wide open as if about to give a big hug, a happy open mouth. The same hand-drawn colored pencil and ink drawing style as the reference. Flat pure magenta (hex FF00FF) background, edge to edge, the lamb centered and filling most of the picture. Crisp, clean outlines all the way around so it can be cut out. No girl, no other objects, no glow, no blur, no shadow, no text.\n\nFamily friendly for ages 6 and up.",
+     "job": null
+    },
+    {
+     "key": "rose/backuparms",
+     "name": "Backup Lamby, arms wide",
+     "entry": "stage-rose-backuparms",
+     "made": false,
+     "promptFile": "tools/art-library/prompts/stage-rose-backuparms-v1.txt",
+     "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture of the plush lamb (the reference, for the drawing style and the lamb's look). Nothing else.\n\nMake one new picture: BACKUP LAMBY alone, the plush lamb in the reference (new: bright clean white fluffy wool, both ears perky, two matching shiny black button eyes, a crisp bright pink bow tie). Seen from the front, standing upright on two stubby legs, both stubby arms stretched wide open as if about to give a big hug, a happy open mouth. The same hand-drawn colored pencil and ink drawing style as the reference. Flat pure magenta (hex FF00FF) background, edge to edge, the lamb centered and filling most of the picture. Crisp, clean outlines all the way around so it can be cut out. No girl, no other objects, no glow, no blur, no shadow, no text.\n\nFamily friendly for ages 6 and up.",
+     "job": null
+    }
+   ],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "pad": 0.8,
@@ -4183,13 +4251,13 @@
     "name": "Lamby Group Hug",
     "kind": "move",
     "owner": "rose",
-    "desc": "Lamby and Backup Lamby grow huge and hug one family member: they heal 60% of their HP and every debuff on them clears. When Rose’s next turn begins, the warmth of the hug rolls out as a Sizzle wave that hits every monster.",
+    "desc": "Lamby and Backup Lamby grow huge and hug the whole family: everyone heals 30% of their HP, every debuff clears and everyone gets a shield of 20% of their HP. When Rose’s next turn begins, the warmth of the hug rolls out as a Sizzle wave that hits every monster.",
     "flavor": [
      "sizzle"
     ],
     "shape": "give",
-    "target": "the whole family",
-    "does": "Lamby and Backup Lamby grow huge and hug one family member: they heal 60% of their HP and every debuff on them clears. When Rose’s next turn begins, the warmth of the hug rolls out as a Sizzle wave that hits every monster."
+    "target": "themself",
+    "does": "Lamby and Backup Lamby grow huge and hug the whole family: everyone heals 30% of their HP, every debuff clears and everyone gets a shield of 20% of their HP. When Rose’s next turn begins, the warmth of the hug rolls out as a Sizzle wave that hits every monster."
    },
    "what": "move kingdom_of_ten_thousand_blankets in data/b3-kit-rose.js",
    "slug": "move-kingdom-of-ten-thousand-blankets"
