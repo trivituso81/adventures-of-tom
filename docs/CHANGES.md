@@ -1,3 +1,68 @@
+## 2026-12-02 (9): Art Library bake, 30 entries (`artbake1731`, made by the art-bake Action)
+
+- Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
+- prop-vibe-tom-flier: background keyed from the corner colour rgb(220, 13, 105)
+- prop-vibe-tom-flier: `bake_item_sheet.py vibe-tom_flier --set=vibe --grid=1 tom_flier` ran from art/raw/props/prop-vibe-tom-flier-v1.png
+- prop-vibe-tom-gamer: background keyed from the corner colour rgb(219, 18, 112)
+- prop-vibe-tom-gamer: `bake_item_sheet.py vibe-tom_gamer --set=vibe --grid=1 tom_gamer` ran from art/raw/props/prop-vibe-tom-gamer-v1.png
+- prop-vibe-tom-baker: background keyed from the corner colour rgb(228, 2, 127)
+- prop-vibe-tom-baker: `bake_item_sheet.py vibe-tom_baker --set=vibe --grid=1 tom_baker` ran from art/raw/props/prop-vibe-tom-baker-v1.png
+- prop-vibe-grace-squishy: background keyed from the corner colour rgb(226, 18, 116)
+- prop-vibe-grace-squishy: `bake_item_sheet.py vibe-grace_squishy --set=vibe --grid=1 grace_squishy` ran from art/raw/props/prop-vibe-grace-squishy-v1.png
+- prop-vibe-grace-craft: background keyed from the corner colour rgb(192, 14, 93)
+- prop-vibe-grace-craft: `bake_item_sheet.py vibe-grace_craft --set=vibe --grid=1 grace_craft` ran from art/raw/props/prop-vibe-grace-craft-v1.png
+- prop-vibe-grace-stage: background keyed from the corner colour rgb(215, 8, 101)
+- prop-vibe-grace-stage: `bake_item_sheet.py vibe-grace_stage --set=vibe --grid=1 grace_stage` ran from art/raw/props/prop-vibe-grace-stage-v1.png
+- prop-vibe-rose-sugar: background keyed from the corner colour rgb(200, 20, 105)
+- prop-vibe-rose-sugar: `bake_item_sheet.py vibe-rose_sugar --set=vibe --grid=1 rose_sugar` ran from art/raw/props/prop-vibe-rose-sugar-v1.png
+- prop-vibe-rose-cozy: background keyed from the corner colour rgb(202, 15, 99)
+- prop-vibe-rose-cozy: `bake_item_sheet.py vibe-rose_cozy --set=vibe --grid=1 rose_cozy` ran from art/raw/props/prop-vibe-rose-cozy-v1.png
+- prop-vibe-rose-prank: background keyed from the corner colour rgb(225, 2, 120)
+- prop-vibe-rose-prank: `bake_item_sheet.py vibe-rose_prank --set=vibe --grid=1 rose_prank` ran from art/raw/props/prop-vibe-rose-prank-v1.png
+- prop-vibe-amy-fitness: background keyed from the corner colour rgb(188, 24, 95)
+- prop-vibe-amy-fitness: `bake_item_sheet.py vibe-amy_fitness --set=vibe --grid=1 amy_fitness` ran from art/raw/props/prop-vibe-amy-fitness-v1.png
+- prop-vibe-amy-classroom: background keyed from the corner colour rgb(208, 9, 121)
+- prop-vibe-amy-classroom: `bake_item_sheet.py vibe-amy_classroom --set=vibe --grid=1 amy_classroom` ran from art/raw/props/prop-vibe-amy-classroom-v1.png
+- prop-vibe-amy-super: background keyed from the corner colour rgb(228, 9, 131)
+- prop-vibe-amy-super: `bake_item_sheet.py vibe-amy_super --set=vibe --grid=1 amy_super` ran from art/raw/props/prop-vibe-amy-super-v1.png
+- prop-vibe-justin-basement: background keyed from the corner colour rgb(228, 9, 105)
+- prop-vibe-justin-basement: `bake_item_sheet.py vibe-justin_basement --set=vibe --grid=1 justin_basement` ran from art/raw/props/prop-vibe-justin-basement-v1.png
+- prop-vibe-justin-wire: background keyed from the corner colour rgb(209, 26, 107)
+- prop-vibe-justin-wire: `bake_item_sheet.py vibe-justin_wire --set=vibe --grid=1 justin_wire` ran from art/raw/props/prop-vibe-justin-wire-v1.png
+- prop-vibe-justin-ref: background keyed from the corner colour rgb(229, 12, 114)
+- prop-vibe-justin-ref: `bake_item_sheet.py vibe-justin_ref --set=vibe --grid=1 justin_ref` ran from art/raw/props/prop-vibe-justin-ref-v1.png
+- prop-vibe-deedee-neat: background keyed from the corner colour rgb(220, 4, 101)
+- prop-vibe-deedee-neat: `bake_item_sheet.py vibe-deedee_neat --set=vibe --grid=1 deedee_neat` ran from art/raw/props/prop-vibe-deedee-neat-v1.png
+- prop-vibe-deedee-nurse: background keyed from the corner colour rgb(227, 11, 132)
+- prop-vibe-deedee-nurse: `bake_item_sheet.py vibe-deedee_nurse --set=vibe --grid=1 deedee_nurse` ran from art/raw/props/prop-vibe-deedee-nurse-v1.png
+- prop-vibe-deedee-cook: background keyed from the corner colour rgb(191, 19, 91)
+- prop-vibe-deedee-cook: `bake_item_sheet.py vibe-deedee_cook --set=vibe --grid=1 deedee_cook` ran from art/raw/props/prop-vibe-deedee-cook-v1.png
+- prop-vibe-boppy-dep: background keyed from the corner colour rgb(221, 10, 107)
+- prop-vibe-boppy-dep: `bake_item_sheet.py vibe-boppy_dep --set=vibe --grid=1 boppy_dep` ran from art/raw/props/prop-vibe-boppy-dep-v1.png
+- prop-vibe-boppy-pepper: background keyed from the corner colour rgb(204, 20, 94)
+- prop-vibe-boppy-pepper: `bake_item_sheet.py vibe-boppy_pepper --set=vibe --grid=1 boppy_pepper` ran from art/raw/props/prop-vibe-boppy-pepper-v1.png
+- prop-vibe-boppy-angler: background keyed from the corner colour rgb(231, 1, 134)
+- prop-vibe-boppy-angler: `bake_item_sheet.py vibe-boppy_angler --set=vibe --grid=1 boppy_angler` ran from art/raw/props/prop-vibe-boppy-angler-v1.png
+- prop-vibe-tnb-potter: background keyed from the corner colour rgb(216, 16, 109)
+- prop-vibe-tnb-potter: `bake_item_sheet.py vibe-tnb_potter --set=vibe --grid=1 tnb_potter` ran from art/raw/props/prop-vibe-tnb-potter-v1.png
+- prop-vibe-tnb-boarder: background keyed from the corner colour rgb(228, 18, 118)
+- prop-vibe-tnb-boarder: `bake_item_sheet.py vibe-tnb_boarder --set=vibe --grid=1 tnb_boarder` ran from art/raw/props/prop-vibe-tnb-boarder-v1.png
+- prop-vibe-tnb-scream: background keyed from the corner colour rgb(230, 6, 131)
+- prop-vibe-tnb-scream: `bake_item_sheet.py vibe-tnb_scream --set=vibe --grid=1 tnb_scream` ran from art/raw/props/prop-vibe-tnb-scream-v1.png
+- prop-vibe-nara-pup: background keyed from the corner colour rgb(198, 21, 89)
+- prop-vibe-nara-pup: `bake_item_sheet.py vibe-nara_pup --set=vibe --grid=1 nara_pup` ran from art/raw/props/prop-vibe-nara-pup-v1.png
+- prop-vibe-nara-guard: background keyed from the corner colour rgb(222, 8, 106)
+- prop-vibe-nara-guard: `bake_item_sheet.py vibe-nara_guard --set=vibe --grid=1 nara_guard` ran from art/raw/props/prop-vibe-nara-guard-v1.png
+- prop-vibe-nara-princess: background keyed from the corner colour rgb(191, 19, 91)
+- prop-vibe-nara-princess: `bake_item_sheet.py vibe-nara_princess --set=vibe --grid=1 nara_princess` ran from art/raw/props/prop-vibe-nara-princess-v1.png
+- prop-vibe-olivia-rope: background keyed from the corner colour rgb(227, 19, 107)
+- prop-vibe-olivia-rope: `bake_item_sheet.py vibe-olivia_rope --set=vibe --grid=1 olivia_rope` ran from art/raw/props/prop-vibe-olivia-rope-v1.png
+- prop-vibe-olivia-mom: background keyed from the corner colour rgb(212, 3, 95)
+- prop-vibe-olivia-mom: `bake_item_sheet.py vibe-olivia_mom --set=vibe --grid=1 olivia_mom` ran from art/raw/props/prop-vibe-olivia-mom-v1.png
+- prop-vibe-olivia-news: background keyed from the corner colour rgb(195, 16, 98)
+- prop-vibe-olivia-news: `bake_item_sheet.py vibe-olivia_news --set=vibe --grid=1 olivia_news` ran from art/raw/props/prop-vibe-olivia-news-v1.png
+- Not seen on the phone yet. If something is stale, press RELOAD on the title screen first.
+
 ## deckfit3 (2026-12-01): the highlighted ability row stays the same size and its name sits in the middle of the gold band
 
 Card c-deckfit3. Tom (19:26): "the selected state is still not centered ... it should not make the row bigger, its causing everything to jump around when selecting an ability ... the frame must be static in size". Wide screens (the Duo, desktop).

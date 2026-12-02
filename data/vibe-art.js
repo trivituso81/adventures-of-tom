@@ -4,4 +4,4 @@
 // baked on approval by tools/sprite-bake/bake_item_sheet.py --set=vibe. The battle list's crest (engine/b3-book.js blVibeArt) shows the icon of a Vibe listed here, else the star.
 const VIBE_ART_V='vibeart1';
 // Vibes that have a baked picture (bake_item_sheet.py rewrites this line; never edit by hand). The game asks for no other file.
-const VIBE_ART=[];
+const VIBE_ART=['amy_classroom', 'amy_fitness', 'amy_super', 'boppy_angler', 'boppy_dep', 'boppy_pepper', 'deedee_cook', 'deedee_neat', 'deedee_nurse', 'grace_craft', 'grace_squishy', 'grace_stage', 'justin_basement', 'justin_ref', 'justin_wire', 'nara_guard', 'nara_princess', 'nara_pup', 'olivia_mom', 'olivia_news', 'olivia_rope', 'rose_cozy', 'rose_prank', 'rose_sugar', 'tnb_boarder', 'tnb_potter', 'tnb_scream', 'tom_baker', 'tom_flier', 'tom_gamer'];
