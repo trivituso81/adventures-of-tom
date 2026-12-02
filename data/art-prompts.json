@@ -34119,8 +34119,21 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vibe-boppy-dep-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796183210984,
+     "srv": "prop-vibe-boppy-dep@20261202T033929",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vibe-boppy-dep",
    "tab": "Props",
