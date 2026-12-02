@@ -34425,8 +34425,21 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vibe-nara-princess-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796183253952,
+     "srv": "prop-vibe-nara-princess@20261202T034058",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vibe-nara-princess",
    "tab": "Props",
