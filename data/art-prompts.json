@@ -34947,8 +34947,23 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/stage-rose-quiltbadge-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796219742899,
+     "srv": "stage-rose-quiltbadge@20261202T075738",
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.933,
+     "qaFail": [
+      "f_paint"
+     ]
+    }
+   ],
    "rejects": [],
    "id": "stage-rose-quiltbadge",
    "tab": "Props",
@@ -34958,7 +34973,7 @@
    "refs": [
     "art-factory/refs/rose.png"
    ],
-   "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture is for the drawing style only; do not draw the girl or anything else from it.\n\nMake one new picture of one small game icon: a heart-shaped crest made of patchwork quilt squares in warm rose, cream and honey gold, with visible running stitches around its edge and a thin golden thread trim, seen straight from the front.\n\nDrawn in hand-drawn colored pencil with fine dark-brown ink contours, visible pencil hatching and paper grain, and a warm storybook palette, the same as the picture. Flat pure magenta (hex FF00FF) background, edge to edge, the heart centered with a margin. Crisp, clean outlines all the way around so it can be cut out. No people, no animals, no glow, no shadow, no text.\n\nFamily friendly for ages 6 and up.\n",
+   "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture is for the drawing style only; do not draw the girl or anything else from it.\n\nMake one new picture of one small game icon: a heart-shaped crest made of patchwork quilt squares in warm rose, cream and honey gold, with visible running stitches around its edge and a thin golden thread trim, seen straight from the front.\n\nDrawn in hand-drawn colored pencil with fine dark-brown ink contours, visible pencil hatching and paper grain, and a warm storybook palette, the same as the picture. Flat pure magenta (hex FF00FF) background, edge to edge, the heart centered with a margin. Crisp, clean outlines all the way around so it can be cut out. No people, no animals, no glow, no shadow, no text.\n\nFamily friendly for ages 6 and up.",
    "stage": {
     "key": "rose/quiltbadge",
     "kind": "prop",
