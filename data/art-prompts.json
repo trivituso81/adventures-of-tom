@@ -19424,8 +19424,21 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/battle/bghd-05-library-stacks-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796230565437,
+     "srv": "bghd-05-library-stacks@20261202T140710",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "bghd-05-library-stacks",
    "tab": "Battle",
