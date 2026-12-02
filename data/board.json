@@ -17768,7 +17768,7 @@
    "id": "c-winitem1",
    "tag": "winitem1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "night": false,
    "title": "An item won in a fight shows on the victory card",
@@ -17803,9 +17803,14 @@
     {
      "d": "2026-12-01",
      "t": "Built winitem1: b7ItemSeg in engine/feel.js; b3sAward and b2RewardsData no longer call itemBanner. tools/winitem_test.py passes on both battle systems, portrait and landscape."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as winitem1: an item won in a fight shows on the victory card, with no separate ITEM GAINED screen after it"
     }
    ],
-   "after": "t-winitemplay"
+   "after": "t-winitemplay",
+   "done": "2026-12-01"
   },
   {
    "id": "c-ch6write",
@@ -18179,6 +18184,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukDv4KJ5s86YDGTurXZ",
+   "title": "An item won in a fight shows on the victory card",
+   "first": "2026-12-01T23:34:55-08:00",
+   "last": "2026-12-01T23:48:19-08:00",
+   "tags": [
+    "winitem1"
+   ],
+   "cards": [
+    "c-winitem1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukEFLgu9HdjuyzVGE3d",
    "title": "Battle: party and non-boss enemies 20% larger",
    "first": "2026-12-01T23:43:07-08:00",
@@ -18271,16 +18288,6 @@
    "cards": [
     "c-b3port4",
     "b-board-b3port4split"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDv4KJ5s86YDGTurXZ",
-   "title": "An item won in a fight shows on the victory card",
-   "first": "2026-12-01T23:34:55-08:00",
-   "last": "2026-12-01T23:34:55-08:00",
-   "tags": [],
-   "cards": [
-    "c-winitem1"
    ]
   },
   {
@@ -26648,8 +26655,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "5df8d0ce5f7a712af332a0aad437d587a0d5c6a2",
- "synced_at": "2026-12-02T07:45:23+00:00",
+ "synced": "f667e1e46b1e1166e040929641e0584c4ca3d35c",
+ "synced_at": "2026-12-02T07:49:15+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
