@@ -136,9 +136,9 @@
    "title": "Record Ms. Cathy's chocolate line",
    "theme": "Voice Clips",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "voice",
-   "next": "Card c-cathyvoice1 gives Ms. Cathy Amy's voice. Then tap the link below to open the line \"Who wants chocolate?\" in the Voice Library, press New take, and keep the one you like.",
+   "next": "Done: merged into the game (vlmerge2).",
    "blocks": [
     "c-cathyvoice1"
    ],
@@ -148,6 +148,10 @@
     {
      "d": "2026-12-01",
      "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Tom's take of \"Who wants chocolate?\" arrived in the pending export (take tmx5iv35r93xr, kept). Merged as vlmerge2."
     }
    ],
    "links": [
@@ -159,7 +163,8 @@
      "label": "Who wants chocolate?"
     }
    ],
-   "fyi": true
+   "fyi": true,
+   "done": "2026-12-02"
   },
   {
    "id": "c-nerdsline1",

@@ -1,3 +1,7 @@
+## vlmerge2 (2026-12-02): Ms. Cathy's "Who wants chocolate?" and three Rose Lamby lines merged into the game.
+
+Tom's pending export (9_) held 4 kept takes: Ms. Cathy share_offer, and Rose's lamby_bop, lamby_get_em and lamby_give_back. All four lines are wired (data/lines.js and data/moves). The merge touched data/merged-takes.json, data/voice-clips.js and data/voice/rose.js. unused_voice.py shows no new issues; two old ones (sharing_caring, Come on, Tata) remain from before.
+
 ## b3port5 (2026-12-02): the new battle screen on short and upright screens, the knock-out order and tag-in banner, the layout test rewritten
 
 Stage 5, the last, of the battle screen port (card c-b3port5, plan claude/b3story-plan.md "Port to the game" G5 and the Built section it wrote). Battle 3 only; battle 2 untouched; no rule, number or move changed (`node tools/b3-sim.js check` passes unchanged).
