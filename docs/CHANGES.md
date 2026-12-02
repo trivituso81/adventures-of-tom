@@ -166,6 +166,10 @@ Card c-icfbanner. Tom (12-01 18:35): "ice cream fling banner needs to remain for
 
 Card c-nocaption1. Tom (18:32), with a screenshot of the box reading "Rose: Chocolate Sharesies.": "remove every banner that appears like this in battle". That box is Battle 3's caption, `#b3-cap`: it showed the battle log while a move or a monster played, and a reason or a story tip while the player picked. Removed whole: the element in index.html, `b3RenderCap` (engine/b3-book.js) and its call in `b3Render` (engine/b3-ui.js), its CSS (b3-book.css), and the comments that named it. `b3Say` still keeps the log and fills `#b3-msg` for a screen reader, but nothing writes it on screen. Also gone with it, because they used the same box: the "shows up!" line at the start of a fight, the reason a move cannot be used ("needs more Pep"; the row's red coins still say it), the "free Skill from ..." line, and the story fights' tips. Checked by eye at 951 x 648 during a move: no box. Tests: `b3port_test.py` ALL PASS (its stage 4 caption check now checks the box is gone, and two lists no longer name it); `b3_layout_test.py 951x648` only the old 'end: 5 moves are still in the deck', which also fails on clean main.
 
+## cozyrosie3a (2026-12-01): the dropped Lamby in Lamby Launch is the size it had when thrown and faces the other way
+
+Card c-cozyrosie3. Tom (20:46, with a screenshot): "should be the same size as when she threw it - it's much too big. And it's facing the wrong way". The ground Lamby was sized from the monster's height (the lasting piece sizes from its carrier); it is now sized from Rose's (`b3gDrawEls`, an object whose owner is a family member and whose carrier is a monster), back at h .3, and turned the other way when it stands on a monster. Rendered in a real fight.
+
 ## cozyrosie3 (2026-12-01): Rose's Fort Lamby and Lamby Group Hug play from Tom's own fal videos, and Lamby now waits on the ground in front of the monster
 
 Card c-cozyrosie3. Tom attached the fort and hug clips with the first batch; the first session set them aside, and Tom asked for them (19:20) and for Art Library entries for the missing pictures (19:32).

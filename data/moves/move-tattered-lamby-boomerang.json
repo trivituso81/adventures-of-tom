@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:tattered_lamby_boomerang",
- "rev": 6,
+ "rev": 7,
  "live": {
   "body": {
    "clip": "rose_boomerang",
@@ -220,7 +220,7 @@
       "kind": "prop",
       "bg": "magenta",
       "size": {
-       "h": 0.4
+       "h": 0.3
       },
       "entry": "stage-rose-lamby"
      }
