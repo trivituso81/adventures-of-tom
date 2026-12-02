@@ -19533,6 +19533,37 @@
     "effort": "medium (the design is written in claude/next-addendum-sfx1.md)",
     "text": "Read claude/next-addendum-sfx1.md and the card c-sfx1 in data/board.json, finish what the addendum lists as open, run the tests it names and ship. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "c-rosepace1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "tag": "rosepace1",
+   "title": "Rose's 12 moves: timing, banners, HUD, visual fixes",
+   "next": "Building in four passes from Tom's work order (rose_battle_lab_claude_spec.md): foundation (Capstone banner on top, ROSE / move titles, HUD clamp, soft spotlight, Battle Lab timer pill), then Rose's basics and first skills, second skills, Capstones. Anything the spec asks that needs a new video or a painted pose is listed as a blocker, not faked.",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "chat": {
+    "url": "",
+    "opening": "\"i approve full repository access for you to implement all of these changes\""
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Tom (09:53): attached the Rose 12-ability work order (timing 4, 5, 7 and 1 + 10 seconds, banner layering, HUD clamps, per-move fixes) and approved full repository access to implement it. New card."
+    }
+   ],
+   "prompt": {
+    "what": "Finish Rose's 12-move timing, banner and visual work order (card c-rosepace1).",
+    "before": [
+     "Nothing: this card needs nothing from you first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a build whose steps are not written yet, tests catch mistakes)",
+    "effort": "high (twelve moves in one timing system)",
+    "text": "Read claude/next-addendum-rosepace1.md and card c-rosepace1 in data/board.json, finish what the addendum lists as open, run the tests it names, and ship. Your first push is the commit board: start c-rosepace1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
