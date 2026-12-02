@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:the_floor_is_lava",
- "rev": 14,
+ "rev": 15,
  "live": {
   "body": {
    "motion": "strike"
@@ -662,7 +662,7 @@
       "kind": "prop",
       "bg": "magenta",
       "size": {
-       "h": 0.26
+       "h": 0.2
       },
       "entry": "stage-rose-nerds",
       "prompt": "tools/art-library/prompts/stage-rose-nerds-v1.txt",
@@ -673,7 +673,7 @@
       "kind": "prop",
       "bg": "magenta",
       "size": {
-       "h": 0.26
+       "h": 0.2
       },
       "entry": "stage-rose-nerds",
       "prompt": "tools/art-library/prompts/stage-rose-nerds-v1.txt",
@@ -684,7 +684,7 @@
       "kind": "prop",
       "bg": "magenta",
       "size": {
-       "h": 0.26
+       "h": 0.2
       },
       "entry": "stage-rose-nerds",
       "prompt": "tools/art-library/prompts/stage-rose-nerds-v1.txt",
@@ -799,6 +799,12 @@
    "at": "2026-12-01T16:30:00-08:00",
    "by": "claude",
    "what": "nerdstoss3: Tom (16:22) the Nerd explosion graphics should be bigger: the four landing pops are 1.6x larger (same picture, only the size)"
+  },
+  {
+   "rev": 15,
+   "at": "2026-12-01T16:40:00-08:00",
+   "by": "claude",
+   "what": "nerdstoss4: Tom (16:30) the actual Nerds are too big: size .26 to .20"
   }
  ]
 }

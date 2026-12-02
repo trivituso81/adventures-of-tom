@@ -16062,6 +16062,34 @@
     "opening": "unknown"
    },
    "done": "2026-12-01"
+  },
+  {
+   "id": "c-nerdstoss4",
+   "tag": "nerdstoss4",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "title": "Nerds Toss: flying Nerds a bit smaller",
+   "next": "Flying Nerd size .26 to .20. Shipped as nerdstoss4.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (16:30): \"the actual nerds are too big\". Size .26 to .20 (.16 was a dot, .26 too big); explosions keep their 1.6x."
+    }
+   ],
+   "prompt": {
+    "what": "Makes the flying Nerds of Nerds Toss smaller (done and shipped).",
+    "before": [
+     "Nothing: this card is finished."
+    ],
+    "model": "Claude Sonnet 5.5 (row B)",
+    "effort": "medium (steps are known)",
+    "text": "Card c-nerdstoss4 is shipped as build nerdstoss4; nothing to do. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [

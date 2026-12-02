@@ -1,3 +1,7 @@
+## nerdstoss4 (2026-12-01): the flying Nerds are a bit smaller
+
+Card c-nerdstoss4. Tom (16:30): "the actual nerds are too big". Nerd size `h` .26 to .20 (rev 15 of `data/moves/move-the-floor-is-lava.json`); .16 had read as a dot. The landing explosions keep their 1.6x. Assembly test and golden pass.
+
 ## nerdstoss3 (2026-12-01): the Nerd landing explosions are 1.6 times bigger
 
 Card c-nerdstoss3. Tom (16:22): "the nerd explosion graphics should be bigger. no need to generate new images, just increase their size". The four landing pops of Nerds Toss (`data/moves/move-the-floor-is-lava.json`, rev 14) have a `scale` 1.6 times what it was (plain 1.0, 1.0, 1.25 to 1.6, 1.6, 2.0; Toasty or Dazzled gold 1.7, 1.7, 2.12 to 2.72, 2.72, 3.39). Same picture; the small sparkles at her hand are unchanged. Frames checked in the preview; assembly test and golden pass.
