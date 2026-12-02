@@ -34005,8 +34005,19 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vibe-deedee-neat-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796183194680,
+     "srv": "prop-vibe-deedee-neat@20261202T033852",
+     "svc": "xai",
+     "try": 1
+    }
+   ],
    "rejects": [],
    "id": "prop-vibe-deedee-neat",
    "tab": "Props",
