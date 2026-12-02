@@ -1,4 +1,22 @@
 {
- "requests": [],
+ "requests": [
+  {
+   "kind": "tts",
+   "line": "b|rose|Lamby bop!",
+   "voice_id": "ocZQ262SsZb9RIxcQBOj",
+   "fallback_ids": [],
+   "text": "[six-year-old, bubbly, animated] Lamby [emphasized, shout]BOP!",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.85,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[six-year-old, bubbly, animated] Lamby [emphasized, shout]BOP!",
+   "at": 1796182297398,
+   "rid": "r1796182297398-kg7"
+  }
+ ],
  "cancel": []
 }
