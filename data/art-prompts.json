@@ -34309,8 +34309,21 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vibe-tnb-scream-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796183237451,
+     "srv": "prop-vibe-tnb-scream@20261202T034027",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vibe-tnb-scream",
    "tab": "Props",
