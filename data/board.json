@@ -17636,6 +17636,29 @@
      "t": "Added with c-prankster2. Fyi: Tom's own process, nothing waits on it to start."
     }
    ]
+  },
+  {
+   "id": "b-board-prankster2",
+   "tag": "board-prankster2",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-01",
+   "theme": "Game Shell",
+   "title": "card c-prankster2 and Tom's make card; the Prankster make sheet is in claude/; nothing in the game changed",
+   "next": "Done: card c-prankster2 and Tom's make card; the Prankster make sheet is in claude/; nothing in the game changed",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFpaU2eCL38gx77zUA",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-prankster2. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
@@ -17722,6 +17745,19 @@
    ],
    "cards": [
     "c-b3port3"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukFpaU2eCL38gx77zUA",
+   "title": "Build Rose's four Prankster moves from Tom's own clips",
+   "first": "2026-12-01T20:02:25-08:00",
+   "last": "2026-12-01T20:02:52-08:00",
+   "tags": [
+    "board-prankster2"
+   ],
+   "cards": [
+    "c-prankster2",
+    "b-board-prankster2"
    ]
   },
   {
@@ -26037,8 +26073,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "eefbc3354b9b36d6995612dda52840d57af4e743",
- "synced_at": "2026-12-02T04:02:18+00:00",
+ "synced": "99e61c0623c00959322446c123f3154a3526286c",
+ "synced_at": "2026-12-02T04:03:12+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
