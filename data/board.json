@@ -63,7 +63,7 @@
    "title": "Nerds Toss: Have some Nerds! starts with the animation",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "next": "Shipped as nerdsline1: Have some Nerds! plays at the start of the take-out, so Grape! has more room after it.",
    "blocks": [],
    "created": "2026-12-02",
@@ -90,6 +90,10 @@
     {
      "d": "2026-12-01",
      "t": "Rescue started (Its note starts with Shipped but the card is open). One automatic session decides: finish it, back to Tom, start next, or retire."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as nerdsline1: Rose's Nerds Toss: \"Have some Nerds!\" starts with the take-out, so \"Grape!\" has room after it"
     }
    ],
    "rescue": {
@@ -99,7 +103,8 @@
     "url": "https://claude.ai/code/cse_01RXeukEBLpuhWvBKcinJkGC",
     "prev": "https://claude.ai/code/session_01RXeukDXMKfriFUmmM6Mngh"
    },
-   "started_at": "2026-12-02T02:05:06+00:00"
+   "started_at": "2026-12-02T02:05:06+00:00",
+   "done": "2026-12-01"
   },
   {
    "id": "c-vlmerge1",
@@ -16623,9 +16628,10 @@
    "url": "https://claude.ai/code/session_01RXeukDXMKfriFUmmM6Mngh",
    "title": "Merge Tom's recorded Rose and family clips (11 of 12)",
    "first": "2026-12-01T18:00:19-08:00",
-   "last": "2026-12-01T18:04:13-08:00",
+   "last": "2026-12-01T18:08:44-08:00",
    "tags": [
-    "vlmerge1"
+    "vlmerge1",
+    "nerdsline1"
    ],
    "cards": [
     "c-vlmerge1",
@@ -24851,8 +24857,8 @@
    "takes/20261202T015531-oqp/state.json"
   ]
  },
- "synced": "2b550eb3cfc009b0b618c99a48bd1fbcd4e9fc8e",
- "synced_at": "2026-12-02T02:05:07+00:00",
+ "synced": "d7cfc7c41c77ac350e600b94cf600270916464c9",
+ "synced_at": "2026-12-02T02:09:32+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
