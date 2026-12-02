@@ -2521,13 +2521,13 @@
    "title": "Night cleanup: one bucket of cleanup every night",
    "theme": "Project Ops",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "next": "Standing card. Each night the night shift runs one of four buckets: unused files, old notes, a shorter working agreement, dead tests. It never goes to Done. Nothing for Tom to do; he reads the result on the card Last night.",
    "blocks": [],
    "created": "2026-11-21",
-   "changed": "2026-11-30",
+   "changed": "2026-12-01",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukGU2VPA2kp8ryvK3ud",
     "opening": "not started"
    },
    "nightly": true,
@@ -2646,6 +2646,14 @@
     {
      "d": "2026-11-30",
      "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started by the night shift."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -2660,7 +2668,8 @@
    "last_run": {
     "date": "2026-11-23",
     "build": ""
-   }
+   },
+   "started_at": "2026-12-02T07:13:59+00:00"
   },
   {
    "id": "c-night-qa",
@@ -17692,7 +17701,7 @@
    "created": "2026-12-01",
    "changed": "2026-12-01",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukFLJMspjVNQV18XrVY",
     "opening": "Tom: \"This interstitial is not necessary on the subsequent screen, in which XP and vibe points are displayed... remove it permanently in all cases.\""
    },
    "next": "Built in build nowin1: the You win! panel is no longer shown after a story fight. The win goes straight to the VICTORY card, which already shows the XP and Vibe Points. Battle Lab wins keep their panel. Waits on Tom card t-nowinplay.",
@@ -17709,6 +17718,10 @@
     {
      "d": "2026-12-01",
      "t": "Added by the session that built it (build nowin1). Tom: \"This interstitial is not necessary on the subsequent screen, in which XP and vibe points are displayed... remove it permanently in all cases.\""
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   },
@@ -17807,6 +17820,16 @@
    "cards": [
     "c-b3port4",
     "b-board-b3port4split"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukFLJMspjVNQV18XrVY",
+   "title": "Story wins go straight to the victory card",
+   "first": "2026-12-01T23:12:59-08:00",
+   "last": "2026-12-01T23:12:59-08:00",
+   "tags": [],
+   "cards": [
+    "c-nowin1"
    ]
   },
   {
@@ -26152,8 +26175,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "4712fae86ca03ec0caf2c95605b4ee56fe6bc91e",
- "synced_at": "2026-12-02T05:13:14+00:00",
+ "synced": "5ede8540a57cb5f2874c9d53eef715354a58c4b8",
+ "synced_at": "2026-12-02T07:14:01+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -26307,6 +26330,13 @@
     {
      "id": "c-night-clean",
      "at": "2026-12-01T07:19:39+00:00",
+     "kind": "standing"
+    }
+   ],
+   "2026-12-01": [
+    {
+     "id": "c-night-clean",
+     "at": "2026-12-02T07:13:59+00:00",
      "kind": "standing"
     }
    ]
