@@ -18983,13 +18983,13 @@
   },
   {
    "id": "c-capbanner",
-   "tag": "capbanner1",
+   "tag": "capbanner2",
    "lane": "claude",
-   "col": "done",
+   "col": "up",
    "theme": "Battle Animations",
    "night": false,
    "title": "Capstone banners like Ice Cream Fling (not Rose)",
-   "next": "Build it: every family Capstone but Rose's opens with the Ice Cream Fling cut-in (band, storybook lettering, banner sound, 1.5 s) with the mover's bust cut from their approved Hero picture and the move's name; the move starts after the banner.",
+   "next": "Make every Capstone banner (all but Rose's) show for exactly 1 s instead of 1.5 s; re-record the 27 timing records.",
    "blocks": [],
    "after": "t-capbanner-look",
    "created": "2026-12-02",
@@ -19015,6 +19015,10 @@
     {
      "d": "2026-12-02",
      "t": "Shipped as capbanner1: every Capstone opens with the Ice Cream Fling banner (Rose's left to her own cards)"
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Tom (08:53): \"each banner should be displayed for 1 second, no more no less\""
     }
    ],
    "chat": {
@@ -19031,7 +19035,7 @@
    "ask": "animations",
    "fyi": true,
    "title": "Look at the new Capstone banners",
-   "next": "Open ADMIN > BATTLE GUIDE > Animations and open Konami Code (Tom), Regional Championship Freestyle (Olivia, a long name on two lines) and “Don’t Leave Me!” Meltdown (Nara). Each preview opens with the slanted banner: the person's face and shoulders on the left, the move's name in big lettering, the banner sound, for 1.5 s, then the move. Tap All good, or Something is wrong and say what you saw (the face picture, the name, the length).",
+   "next": "Open ADMIN > BATTLE GUIDE > Animations and open Konami Code (Tom), Regional Championship Freestyle (Olivia, a long name on two lines) and “Don’t Leave Me!” Meltdown (Nara). Each preview opens with the slanted banner: the person's face and shoulders on the left, the move's name in big lettering, the banner sound, for exactly 1 s, then the move. Tap All good, or Something is wrong and say what you saw (the face picture, the name, the length).",
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02",
