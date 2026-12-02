@@ -19830,6 +19830,24 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGNw95QwBG9qBJNP8a",
+   "title": "Cut the home screen gear menu to five items",
+   "first": "2026-12-02T06:31:40-08:00",
+   "last": "2026-12-02T11:22:27-08:00",
+   "tags": [
+    "gearmenu",
+    "gearmenu2",
+    "labstay",
+    "sfx1"
+   ],
+   "cards": [
+    "c-gearmenu",
+    "c-gearmenu2",
+    "c-labstay",
+    "c-sfx1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGQasGdUrG8XjPCgQm",
    "title": "ElevenLabs sound effects in battle and in voice clips",
    "first": "2026-12-02T09:56:07-08:00",
@@ -19874,20 +19892,6 @@
    ],
    "cards": [
     "c-bghd-install"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGNw95QwBG9qBJNP8a",
-   "title": "Cut the home screen gear menu to five items",
-   "first": "2026-12-02T06:31:40-08:00",
-   "last": "2026-12-02T09:16:46-08:00",
-   "tags": [
-    "gearmenu",
-    "gearmenu2"
-   ],
-   "cards": [
-    "c-gearmenu",
-    "c-gearmenu2"
    ]
   },
   {
@@ -28663,8 +28667,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "64310f1788e50b68629ac96c3e567955957a9216",
- "synced_at": "2026-12-02T19:21:01+00:00",
+ "synced": "9e9348a84dad768442e1f478a5346cf5bd628d04",
+ "synced_at": "2026-12-02T19:23:31+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
