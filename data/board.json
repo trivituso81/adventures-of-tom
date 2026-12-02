@@ -15833,7 +15833,11 @@
      "d": "2026-12-01",
      "t": "Created by candystageb (card c-candycrusher-stage): Ice Cream Fling is built and plays silent until the jingle exists, with two new Rose lines on the stand-in voice."
     }
-   ]
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukHJPZzu8EkZ8yBiDGX",
+    "opening": "unknown"
+   }
   },
   {
    "id": "c-icecream-sound",
@@ -15863,7 +15867,11 @@
      "d": "2026-12-01",
      "t": "Created by candystageb (card c-candycrusher-stage)."
     }
-   ]
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukHJPZzu8EkZ8yBiDGX",
+    "opening": "unknown"
+   }
   }
  ],
  "sessions": [
@@ -15936,6 +15944,20 @@
    ],
    "cards": [
     "c-fix-b3storyv-play"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukHJPZzu8EkZ8yBiDGX",
+   "title": "Build Chocolate Sharesies and Ice Cream Fling",
+   "first": "2026-12-01T15:11:08-08:00",
+   "last": "2026-12-01T16:01:15-08:00",
+   "tags": [
+    "candystageb"
+   ],
+   "cards": [
+    "c-candycrusher-stage",
+    "c-icecream-sound",
+    "t-icecream-sound"
    ]
   },
   {
@@ -16027,16 +16049,6 @@
    "cards": [
     "c-nerdstoss1",
     "c-nerdstoss2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHJPZzu8EkZ8yBiDGX",
-   "title": "Build Chocolate Sharesies and Ice Cream Fling",
-   "first": "2026-12-01T15:11:08-08:00",
-   "last": "2026-12-01T15:11:08-08:00",
-   "tags": [],
-   "cards": [
-    "c-candycrusher-stage"
    ]
   },
   {
@@ -24110,8 +24122,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "38869ed335cc43723b89fbe4b3f33ad63838528e",
- "synced_at": "2026-12-01T23:50:10+00:00",
+ "synced": "6e83fb0e284c666693e14ebd6626bba6015cf243",
+ "synced_at": "2026-12-02T00:02:08+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
