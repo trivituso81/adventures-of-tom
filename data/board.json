@@ -16753,8 +16753,8 @@
    "lane": "claude",
    "col": "up",
    "theme": "Voice Clips",
-   "count": 11,
-   "title": "Merge 11 new voice takes",
+   "count": 12,
+   "title": "Merge 12 new voice takes",
    "next": "New voice takes were saved on branch takes. Merge them into the game.",
    "prompt": {
     "what": "Merges the voice takes you recorded on your phone.",
@@ -16789,6 +16789,10 @@
     {
      "d": "2026-12-01",
      "t": "2 more take file(s) arrived."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "1 more take file(s) arrived."
     },
     {
      "d": "2026-12-01",
@@ -17034,7 +17038,7 @@
    "id": "c-cozyrosie3",
    "tag": "cozyrosie3",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Build Fort Lamby and the Lamby Group Hug Capstone",
@@ -17043,7 +17047,7 @@
    "created": "2026-12-01",
    "changed": "2026-12-01",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukDX8SDjwhcH7HPTwPC",
+    "url": "https://claude.ai/code/session_01RXeukG33KAMyKuNfRgbrpE",
     "opening": "\"give me a prompt to start implementing this feature\""
    },
    "prompt": {
@@ -17060,6 +17064,10 @@
     {
      "d": "2026-12-01",
      "t": "Added with c-cozyrosie2's split. Tom (18:27): \"give me a prompt to start implementing this feature\"."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "after": "nothing for Tom: end"
@@ -17457,6 +17465,19 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukG33KAMyKuNfRgbrpE",
+   "title": "Build Lamby Bop and Lamby Launch from Tom's own clips",
+   "first": "2026-12-01T18:39:02-08:00",
+   "last": "2026-12-01T19:33:32-08:00",
+   "tags": [
+    "cozyrosie2"
+   ],
+   "cards": [
+    "c-cozyrosie2",
+    "c-cozyrosie3"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGDVdCX2Zo22EAxH5e",
    "title": "Battle deck: further layout revisions from Tom",
    "first": "2026-12-01T16:46:37-08:00",
@@ -17470,18 +17491,6 @@
     "c-nocaption1",
     "t-icf-pictures",
     "c-deckfit3"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukG33KAMyKuNfRgbrpE",
-   "title": "Build Lamby Bop and Lamby Launch from Tom's own clips",
-   "first": "2026-12-01T18:39:02-08:00",
-   "last": "2026-12-01T19:24:08-08:00",
-   "tags": [
-    "cozyrosie2"
-   ],
-   "cards": [
-    "c-cozyrosie2"
    ]
   },
   {
@@ -25742,11 +25751,12 @@
    "takes/20261202T024028-0ik/state.json",
    "takes/20261202T024601-cvw/part-001.json",
    "takes/20261202T024601-cvw/state.json",
-   "takes/20261202T033305-aqm/part-001.json"
+   "takes/20261202T033305-aqm/part-001.json",
+   "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "06aac42fb87d69fdc2d696f38305b6f3e67c2774",
- "synced_at": "2026-12-02T03:33:09+00:00",
+ "synced": "6f0cb6acd1224829d341c3d9413715d3a877acb8",
+ "synced_at": "2026-12-02T03:35:30+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
