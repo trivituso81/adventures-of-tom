@@ -15660,7 +15660,7 @@
    "id": "c-nerdstoss-purge",
    "tag": "nerdstosspurge",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Purge what the old Floor Is Lava left behind",
    "next": "Removes the old Floor Is Lava video (rose_lava), its Art Library entry, the lava pool the engine draws under her, and the old cushion picture with its Wan job and history, now that Nerds Toss plays from its own parts. Needs nothing from you.",
@@ -15684,6 +15684,14 @@
     {
      "d": "2026-12-02",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as nerdstosspurge: the old Floor Is Lava video, lava pool and cushion are removed now that Nerds Toss plays from its own parts"
     }
    ],
    "prompt": {
@@ -15697,9 +15705,10 @@
    },
    "started_at": "2026-12-02T07:19:30+00:00",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukCXqZY7n9zHLEWvtQf",
+    "url": "https://claude.ai/code/session_01RXeukCXqZY7n9zHLEWvtQf",
     "opening": "started by START"
-   }
+   },
+   "done": "2026-12-01"
   },
   {
    "id": "t-lamby-make",
@@ -16121,7 +16130,7 @@
    "id": "c-sharesies-purge",
    "tag": "sharesiespurge",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "title": "Purge the old Giddyup video Chocolate Sharesies left behind",
    "next": "Removes the old Giddyup video (rose_giddyup), its Art Library entry and Wan job files, and fixes the two tests that use it as a sample, now that Chocolate Sharesies plays from its own parts. Needs nothing from you.",
@@ -16133,6 +16142,14 @@
     {
      "d": "2026-12-01",
      "t": "Made by sharesiesbake: the move file no longer uses the video, but tests (take_test T5, pairmove_test), the Art Library entry clip-rose-giddyup and the Wan job rose-giddyup still name it, so it is its own change."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started by the night shift."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -16143,6 +16160,11 @@
     "model": "Claude Sonnet 5.5 (row B: the list is written and the tests catch a missed reference)",
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md, card c-sharesies-purge in data/board.json and the sharesiesbake entry of docs/CHANGES.md. Your first push is the commit \"board: start c-sharesies-purge\". Chocolate Sharesies (data/moves/move-giddyup-tata-launch.json) plays from its own parts and its file no longer names the old Giddyup video. Remove, following the standing rule Purge replaced files completely: data/clips/rose-giddyup.js, art/clips/rose-giddyup.webp and its script tag in index.html; the Art Library entry clip-rose-giddyup in data/art-prompts.json; the Wan job rose-giddyup and its prompt file wan-rose-giddyup-v11.txt (and older versions) in tools/art-library/. Keep every file under art/raw/. Two tests use that video as a sample: tools/guidegen/take_test.py T5 (a use of a video on move:giddyup_tata_launch) and tools/pairmove_test.py (the pair clip, P1 to P4); point each at another family move that still has a plain video row, and keep what they prove. Do NOT touch the Ice Cream Fling card c-candycrusher-stage. Run python3 -I tools/guidegen/take_test.py, python3 -I tools/pairmove_test.py, python3 -I tools/movebench/assembly_test.py, node tools/guidegen/build_map.js --check, python3 tools/board_check.py and python3 tools/smoke.py (game files change), then grep for rose_giddyup and rose-giddyup (zero references outside docs/CHANGES.md, claude/ and history files), write the heading ## sharesiespurge in docs/CHANGES.md and ship with python3 tools/ship.py sharesiespurge. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "started_at": "2026-12-02T07:36:36+00:00",
+   "chat": {
+    "url": "https://claude.ai/code/cse_01RXeukG6pnTtEWkr2PYBRCZ",
+    "opening": "started by START"
    }
   },
   {
@@ -17760,6 +17782,18 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukCXqZY7n9zHLEWvtQf",
+   "title": "Purge what the old Floor Is Lava left behind",
+   "first": "2026-12-02T07:36:07Z",
+   "last": "2026-12-02T07:36:29Z",
+   "tags": [
+    "nerdstosspurge"
+   ],
+   "cards": [
+    "c-nerdstoss-purge"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukGU2VPA2kp8ryvK3ud",
    "title": "Night cleanup: one bucket of cleanup every night",
@@ -26222,8 +26256,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "75f6df3e86bbeff9e778281334cb391fd3eef59c",
- "synced_at": "2026-12-02T07:35:44+00:00",
+ "synced": "8d767a678a6ef63e22950dc1ed590d460f73af02",
+ "synced_at": "2026-12-02T07:36:38+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -26389,6 +26423,11 @@
     {
      "id": "c-nerdstoss-purge",
      "at": "2026-12-02T07:19:30+00:00",
+     "kind": "queued"
+    },
+    {
+     "id": "c-sharesies-purge",
+     "at": "2026-12-02T07:36:36+00:00",
      "kind": "queued"
     }
    ]
