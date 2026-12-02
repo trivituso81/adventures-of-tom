@@ -18154,7 +18154,7 @@
    "col": "prog",
    "theme": "Battle System",
    "night": false,
-   "title": "A move opened by a Vibe Rank up is announced on the victory card",
+   "title": "New moves from a Vibe Rank up show on the victory card",
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02",
