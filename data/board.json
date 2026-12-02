@@ -17518,7 +17518,7 @@
    "id": "c-lambyhug1",
    "tag": "lambyhug1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Lamby Group Hug: a 6.8 s three-act finisher from cutouts",
@@ -17555,9 +17555,14 @@
     {
      "d": "2026-12-02",
      "t": "Built engine/b3-hug.js and the new timeline in the move file; rules: the Sizzle hit lands at once (no Warmth Wave, no blanket_castle status). The four cutouts were made once each by art-gen ($0.26) but QA held all four on its smooth-paint check, which the colored-pencil style of the order fails by design; this session was not allowed to approve them for Tom, so they wait for his APPROVE."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as lambyhug1: Lamby Group Hug is a 6.8 s three-act finisher from cutouts, its Sizzle hit lands at once and the next turn starts with no wait"
     }
    ],
-   "after": "t-lambyhugpics"
+   "after": "t-lambyhugpics",
+   "done": "2026-12-02"
   },
   {
    "id": "t-lambyhugpics",
@@ -18106,6 +18111,19 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukCrK53rDdyT4MDuhUT",
+   "title": "Lamby Group Hug: a 6.8 s three-act finisher from cutouts",
+   "first": "2026-12-01T23:55:48-08:00",
+   "last": "2026-12-02T00:26:42-08:00",
+   "tags": [
+    "lambyhug1"
+   ],
+   "cards": [
+    "c-lambyhug1",
+    "t-lambyhugpics"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukERrxVPt44E6mFAh7R",
    "title": "Write chapter 6 script from scratch",
    "first": "2026-12-01T23:40:19-08:00",
@@ -18241,17 +18259,6 @@
    ],
    "cards": [
     "c-ch4write"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCrK53rDdyT4MDuhUT",
-   "title": "Lamby Group Hug: a 6.8 s three-act finisher from cutouts",
-   "first": "2026-12-01T23:55:48-08:00",
-   "last": "2026-12-01T23:56:22-08:00",
-   "tags": [],
-   "cards": [
-    "c-lambyhug1",
-    "t-lambyhugpics"
    ]
   },
   {
@@ -26644,8 +26651,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "0a5fefc990f9f42d257edf7d5beb49b8a4ea0ba5",
- "synced_at": "2026-12-02T08:18:38+00:00",
+ "synced": "8096e52939d89289a66288cce2d0472aafd4c151",
+ "synced_at": "2026-12-02T08:27:34+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
