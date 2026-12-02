@@ -17585,7 +17585,7 @@
   {
    "id": "t-lambyhugpics",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "pictures",
    "fyi": false,
@@ -17737,12 +17737,17 @@
     {
      "d": "2026-12-02",
      "t": "The art-gen job made all four once each on xAI ($0.26 of the $0.50 cap) and approved none: QA said no only to f_paint (smooth painted, no ink outlines) on all four and to p4 (ground level) on Backup Lamby. Claude looked at all four and they match the order; approving for Tom was not allowed, so this card now asks for his APPROVE."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Done by the board: you approved stage-rose-lambylunge, stage-rose-backuplunge, stage-rose-fleeceburst, stage-rose-quiltbadge in the Art Library."
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukCrK53rDdyT4MDuhUT",
     "opening": "unknown"
-   }
+   },
+   "done": "2026-12-02"
   },
   {
    "id": "c-bghd1",
@@ -18054,10 +18059,14 @@
     {
      "d": "2026-12-02",
      "t": "Tom (06:02): \"Your requested art is now approved\". Started in the lambyhug1 conversation."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukCrK53rDdyT4MDuhUT",
     "opening": "\"Your requested art is now approved\""
    }
   },
@@ -18161,6 +18170,20 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukCrK53rDdyT4MDuhUT",
+   "title": "Lamby Group Hug: a 6.8 s three-act finisher from cutouts",
+   "first": "2026-12-01T23:55:48-08:00",
+   "last": "2026-12-02T06:03:59-08:00",
+   "tags": [
+    "lambyhug1"
+   ],
+   "cards": [
+    "c-lambyhug1",
+    "t-lambyhugpics",
+    "c-lambyhug2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDFvNuxjFiz9fV78pC",
    "title": "Battle screen: storybook marks, Rose Mode, mock purged",
    "first": "2026-12-02T03:18:28Z",
@@ -18194,19 +18217,6 @@
    ],
    "cards": [
     "c-b3port4b"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCrK53rDdyT4MDuhUT",
-   "title": "Lamby Group Hug: a 6.8 s three-act finisher from cutouts",
-   "first": "2026-12-01T23:55:48-08:00",
-   "last": "2026-12-02T00:26:42-08:00",
-   "tags": [
-    "lambyhug1"
-   ],
-   "cards": [
-    "c-lambyhug1",
-    "t-lambyhugpics"
    ]
   },
   {
@@ -26737,8 +26747,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "c59fe38d73eab67a399f74226235b9c835c49c22",
- "synced_at": "2026-12-02T14:01:24+00:00",
+ "synced": "ef609eb327fc3aa8f7262cb62e7e99751adb0efc",
+ "synced_at": "2026-12-02T14:04:02+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
