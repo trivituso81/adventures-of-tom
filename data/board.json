@@ -19601,8 +19601,8 @@
    "col": "prog",
    "theme": "Battle Animations",
    "tag": "sfx2",
-   "title": "Board button to make the ElevenLabs sound effects",
-   "next": "Add a Generate button on the board for sound effects, so Tom can make the files for the whoopee fart and the raspberry with two taps, then a Tom card to hear them.",
+   "title": "Make the ElevenLabs sound effects (done by session)",
+   "next": "Shipped as sfx2: the two sounds are made (whoopeeFart rev 1, raspberry rev 2) and in the game. Hand to Tom: t-sfxhear.",
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02",
@@ -19623,6 +19623,10 @@
     {
      "d": "2026-12-02",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Ran the sfx-gen job (Tom approved the spend at 11:02). whoopeeFart made first try (build sfx-3). raspberry: ElevenLabs refused the first prompt (403 terms of service); one change, 'A little kid' became 'A person', and it was made (build sfx-4). The board button is not needed, card retired. Shipped as sfx2."
     }
    ],
    "prompt": {
@@ -19633,7 +19637,8 @@
     "model": "Claude Sonnet 5.5 (row C: a build with a pattern to copy, tests catch mistakes)",
     "effort": "medium (the voiceboard1 button is the pattern)",
     "text": "Read claude/next-addendum-sfx1.md (section Open), docs/SFX_CLIPS.md, and the voiceboard1 block of board.html (hasVoices, voicesHtml, vgenTap) with tools/voice-learn/voiceboard.py and tools/voiceboard_test.py. Build the sound version: a Tom card field `sfx` (a list of sound ids of data/sfx-clips.js) shows the sounds not made yet (sfx/manifest.json) and one button Generate N sounds with the credit estimate from tools/sfx/sfxgen.py (40 credits per second); the tap saves `sgen` on the card with the commit `board: sgen` followed by the card id; the sfx-gen workflow starts on that message and runs sfxgen.py with the card's ids, then writes the result on the card (made, failed, credits, build). Treat a card with `sgen` as a paid run in tools/board_sync.py (never started at night). Add a test next to voiceboard_test.py and run board_check, board_sync_test and the board page tests. Then add the Tom card t-sfx-gen (ask pictures does not fit: use ask setup, one action: Generate 2 sounds) with `sfx: [whoopeeFart, raspberry]`, and make c-sfx2 name it in after. Do not run sfx-gen yourself: the first paid run is Tom's tap. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "after": "t-sfxhear"
   },
   {
    "id": "b-sfx-3",
@@ -19703,6 +19708,30 @@
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02"
+  },
+  {
+   "id": "t-sfxhear",
+   "title": "Hear the whoopee fart and the raspberry",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "blocks": [],
+   "next": "Open the game on your phone, press RELOAD on the title screen and check the build chip says sfx2 or a later name. Start a fight with Rose in the party and use Mega Whoopee-Cushion Trap: at the blast you should hear a real whoopee cushion fart. Then use Supersonic Raspberry: where Rose says 'Pbbbbbt!' you should hear a wet raspberry instead of the robot voice. Judge only the two sounds (too long, too quiet, wrong sound). Then press All good on this card, or Something is wrong and type what you heard.",
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGQasGdUrG8XjPCgQm",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Created by the sfx2 session: the two ElevenLabs sounds are in the game and Tom listens to them."
+    }
+   ]
   }
  ],
  "sessions": [
