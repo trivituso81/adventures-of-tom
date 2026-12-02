@@ -17983,7 +17983,7 @@
     }
    ],
    "gen": {
-    "want": true,
+    "want": false,
     "at": "2026-12-02T14:05:39Z",
     "ids": [
      "bghd-01-pond-town",
@@ -18018,7 +18018,13 @@
      "bghd-23b-forever-engine-calm"
     ],
     "est": 1.2,
-    "mode": "review"
+    "mode": "review",
+    "run": {
+     "state": "running",
+     "at": "2026-12-02T14:06:00Z",
+     "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46898663559",
+     "n": 30
+    }
    }
   },
   {
