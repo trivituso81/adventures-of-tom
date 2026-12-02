@@ -1,3 +1,16 @@
+## 2026-12-02 (8): Art Library bake, 8 entries (`artbake1729`, made by the art-bake Action)
+
+- Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
+- stage-rose-icfsplat: stage object `rose/icfsplat` baked from art/raw/props/stage-rose-icfsplat-v1.png. rose/icfsplat prop pictures 1 box px 481 512 sheet (483, 514) in memory mb 0.99 kb 67
+- stage-rose-icfcone: stage object `rose/icfcone` baked from art/raw/props/stage-rose-icfcone-v1.png. rose/icfcone prop pictures 1 box px 286 512 sheet (288, 514) in memory mb 0.59 kb 43
+- stage-rose-icfbday: stage object `rose/icfbday` baked from art/raw/props/stage-rose-icfbday-v1.png. rose/icfbday prop pictures 1 box px 512 447 sheet (514, 449) in memory mb 0.92 kb 70
+- stage-rose-icfmint: stage object `rose/icfmint` baked from art/raw/props/stage-rose-icfmint-v1.png. rose/icfmint prop pictures 1 box px 512 490 sheet (514, 492) in memory mb 1.01 kb 78
+- stage-rose-icfchocolate: stage object `rose/icfchocolate` baked from art/raw/props/stage-rose-icfchocolate-v1.png. rose/icfchocolate prop pictures 1 box px 512 436 sheet (514, 438) in memory mb 0.9 kb 79
+- stage-rose-icfstrawberry: stage object `rose/icfstrawberry` baked from art/raw/props/stage-rose-icfstrawberry-v1.png. rose/icfstrawberry prop pictures 1 box px 512 465 sheet (514, 467) in memory mb 0.96 kb 79
+- stage-rose-icfvanilla: stage object `rose/icfvanilla` baked from art/raw/props/stage-rose-icfvanilla-v1.png. rose/icfvanilla prop pictures 1 box px 512 458 sheet (514, 460) in memory mb 0.95 kb 68
+- stage-cathy-puff: stage object `cathy/puff` baked from art/raw/props/stage-cathy-puff-v1.png. cathy/puff prop pictures 1 box px 384 369 sheet (386, 371) in memory mb 0.57 kb 26
+- Not seen on the phone yet. If something is stale, press RELOAD on the title screen first.
+
 ## nerdstoss5 (2026-12-01): Strawberry and Lemon are said at the toss, not the landing
 
 Card c-nerdstoss5. Tom (18:41): "strawberry and lemon voices need to happen more tightly together after grape - currenlty they are lagging behidn the aniamtion". In `data/moves/move-the-floor-is-lava.json` (rev 16) the `say` steps of Strawberry and Lemon are at `toss2.release` and `toss3.release` (2.85 s and 3.71 s) instead of 0.42 s after, at the landing (3.30 s and 4.15 s). Grape is unchanged (2.43 s). Same lines, same words, so no recording is lost.
