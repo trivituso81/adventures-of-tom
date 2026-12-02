@@ -126,19 +126,19 @@
       "kind": "lamby_fort"
      },
      {
-      "at": 2.8,
+      "at": 2.1,
       "do": "glow",
       "on": "family",
       "color": "#ffe9b0",
       "dur": 0.8
      },
      {
-      "at": 2.8,
+      "at": 2.1,
       "do": "sfx",
       "sfx": "ding"
      },
      {
-      "at": 3.4,
+      "at": 2.7,
       "do": "rain",
       "on": "allies",
       "asset": "rose/lambypillow",
@@ -146,7 +146,7 @@
       "dur": 1.8
      },
      {
-      "at": 5.2,
+      "at": 4.5,
       "do": "sfx",
       "sfx": "thud",
       "id": "rise"
@@ -159,25 +159,25 @@
       "all": true
      },
      {
-      "at": 5.2,
+      "at": 4.5,
       "do": "shake",
       "amp": 3,
       "dur": 0.3
      },
      {
-      "at": 5.9,
+      "at": 5.2,
       "do": "glow",
       "on": "family",
       "color": "#bfe0ff",
       "dur": 0.9
      },
      {
-      "at": 5.9,
+      "at": 5.2,
       "do": "sfx",
       "sfx": "heal"
      },
      {
-      "at": 6.2,
+      "at": 5.5,
       "do": "words",
       "text": "FORT!",
       "where": "over:family",
@@ -186,10 +186,19 @@
       "hold": 0.8
      },
      {
-      "at": 6.4,
+      "at": 5.7,
       "do": "dim",
       "amount": 0,
       "out": 0.5
+     },
+     {
+      "at": 4.5,
+      "do": "words",
+      "text": "+25% MAX HP SHIELD",
+      "where": "over:family",
+      "size": 2,
+      "color": "#bfe0ff",
+      "hold": 1.0
      }
     ],
     "lasting": [

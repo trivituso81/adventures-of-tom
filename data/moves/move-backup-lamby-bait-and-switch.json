@@ -44,6 +44,12 @@
      "size": 2,
      "color": "#ffe9b0",
      "hold": 1.2
+    },
+    {
+     "at": "peek",
+     "do": "poof",
+     "on": "self",
+     "px": 46
     }
    ],
    "lasting": [
@@ -188,6 +194,10 @@
        "prompt": "tools/art-library/prompts/stage-cathy-puff-v1.txt",
        "words": "A giant round puff of cream white cartoon smoke"
       }
+     },
+     "setpiece": {
+      "dur": 6.2,
+      "steps": []
      }
     }
    }

@@ -34,7 +34,7 @@
      "id": "smack",
      "clip": "rose_share_smack",
      "at": "target",
-     "start": 3.98,
+     "start": 3.62,
      "budget": 1.6,
      "marks": {
       "hit": {
@@ -142,7 +142,7 @@
       "id": "toss1",
       "at": {
        "step": "offer",
-       "plus": 0.85
+       "plus": 0.7
       },
       "do": "guest",
       "guest": "cathy",
@@ -256,7 +256,7 @@
       "id": "sparkle2",
       "at": {
        "step": "toss1",
-       "plus": 1.12
+       "plus": 0.95
       },
       "do": "guest",
       "guest": "cathy",
@@ -267,7 +267,7 @@
       "id": "toss2",
       "at": {
        "step": "toss1",
-       "plus": 1.12
+       "plus": 0.95
       },
       "do": "guest",
       "guest": "cathy",
@@ -390,7 +390,7 @@
      {
       "at": {
        "step": "hit",
-       "plus": 1.0
+       "plus": 0.5
       },
       "do": "guest",
       "guest": "cathy",
