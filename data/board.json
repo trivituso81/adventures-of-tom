@@ -18092,16 +18092,16 @@
    "ask": "play",
    "where": "phone",
    "fyi": true,
-   "title": "Look at the party's two vertical lines in battle",
+   "title": "Look at the party lineup in battle",
    "created": "2026-12-01",
    "changed": "2026-12-02",
    "blocks": [],
-   "first": "Nothing: build rowcol1 is pushed.",
-   "next": "On the Duo unfolded, sideways: tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE, play NEW 2. In the status screen set one or two members to Back row first, then start a fight. Judge look only: are Front row members in one straight vertical line and Back row members in a second line behind it, and is the spacing right? Tap All good, or Something is wrong and say what to change.",
+   "first": "Nothing: build fix-rowcol1-play is pushed.",
+   "next": "Build fix-rowcol1-play. On the Duo unfolded, sideways: tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE, play NEW 1 (all four in Front: one slanted line, everyone showing). Then play NEW 7 (TNB stands in Back: a second line to the right of Grace, Tom and Rose). Judge look only: can you see each person well enough, and can you tell Front from Back? Tap All good, or Something is wrong and say what to change.",
    "steps": [
-    "Status screen: set one or two family members to Back row.",
-    "Duo unfolded, sideways: RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE, play NEW 2.",
-    "Look at the party: Front row in one vertical line, Back row in a second line behind it.",
+    "Duo unfolded, sideways: RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE.",
+    "Play NEW 1: Grace, Tom, Rose and Deedee stand in one slanted line, each one mostly showing.",
+    "Play NEW 7: Grace, Tom and Rose in the Front line, TNB alone in the Back line to their right.",
     "Tap All good, or Something is wrong with what to change."
    ],
    "chat": {
@@ -18116,6 +18116,10 @@
     {
      "d": "2026-12-02",
      "t": "Tom: something is wrong: Now there is too much overlap and you can't see some characters. Using best practice in classic JRPG battle formations that use front and back row mechanics, propose and implement a solution that ensures each character is mostly visible in the default lineup stance. You may use spacing, staggering or any other layout technique as long as it follows best practice. Sent to Claude as card c-fix-rowcol1-play; this card waits on it and comes back to you when the fix ships."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Fixed in build fix-rowcol1-play (card c-fix-rowcol1-play): slanted lines, one per row. Look again."
     }
    ],
    "waiting_on": "claude"
@@ -19152,7 +19156,7 @@
    "fix": true,
    "theme": "Battle System",
    "title": "Fix: party lineup in battle, everyone mostly visible",
-   "next": "Building: a new party lineup for the battle screen in which every member is mostly visible, with Front and Back row still readable.",
+   "next": "Fix: the party now stands in slanted lines, one line per row, so nobody stands directly in front of anybody. Default four all in Front: every box shows 81% or more (rowcol1: Grace 28%, Rose 17%). Back row members form a second slanted line to the right. Feet stay on the painted floor. Your look is the card Look at the party lineup in battle.",
    "blocks": [
     "t-rowcol1-play"
    ],
@@ -19182,6 +19186,10 @@
     {
      "d": "2026-12-02",
      "t": "Started by the same conversation that built rowcol1."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Fix: the party now stands in slanted lines, one line per row, so nobody stands directly in front of anybody. Default four all in Front: every box shows 81% or more (rowcol1: Grace 28%, Rose 17%). Back row members form a second slanted line to the right. Feet stay on the painted floor. Your look is the card Look at the party lineup in battle. Test: node tools/b3_lineup_test.js. Also found: Amy, Justin, Olivia and Boppy are drawn too small on the battle screen (new card c-b3famsize)."
     }
    ],
    "prompt": {
@@ -19216,6 +19224,37 @@
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02"
+  },
+  {
+   "id": "c-b3famsize",
+   "tag": "b3famsize",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle System",
+   "title": "Battle screen: Amy, Justin, Olivia, Boppy drawn too small",
+   "next": "Not started. On the battle screen Amy, Justin, Olivia and Boppy are drawn 150 px tall beside Tom's 231 (seen in Battle Lab NEW 9 and NEW 10): they have no height in the battle screen's table, and the two size increases of 12-01 skipped them.",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Found while fixing the party lineup (card c-fix-rowcol1-play): B3SB_FAM_H in engine/b3-book.js lists only grace, tom, rose, deedee, tnb and nara; everyone else falls back to 150, which B3_GROW does not multiply. Justin (6'4) stands shorter than Tom (5'11)."
+    }
+   ],
+   "prompt": {
+    "what": "Gives Amy, Justin, Olivia, Boppy and every other party member their real height on the battle screen.\nThey are drawn at a fallback size now, smaller than Tom.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a small fix in one table, the cause is known, tests and screenshots catch mistakes)",
+    "effort": "medium (the place and the cause are known)",
+    "text": "Read CLAUDE.md and card c-b3famsize in data/board.json. Your first push is the commit board: start c-b3famsize. On the battle screen, B3SB_FAM_H in engine/b3-book.js has heights only for grace, tom, rose, deedee, tnb and nara; every other party member falls back to 150 design px, which B3_GROW does not multiply, so Amy, Justin, Olivia and Boppy stand far shorter than Tom (231). Give every party member in B3_CAST a height: adults from their real height in data/heights.json at Tom's scale (175 for 71 inches) times B3_GROW, children by the rule the table already uses for Grace and Rose, and make the fallback grow too. Add their width shares to B3SB_FAM_W measured from their idle pictures. Look at Battle Lab NEW 9 and NEW 10 at 951 x 648 and on iPhone upright, run node tools/b3_lineup_test.js (add a check that every B3_CAST member has a height), python3 tools/b3_layout_test.py and python3 tools/smoke.py, add one Tom play card for the look (it is the card's after), write the docs/CHANGES.md heading b3famsize, then python3 tools/ship.py b3famsize. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [

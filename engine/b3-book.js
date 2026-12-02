@@ -16,22 +16,38 @@
 const B3SB={on:false,g:null,key:'',cv:null,fam:{},foe:{},spc:{},ro:null};
 // The mock's constants D (app.js), in design pixels at 951 x 648.
 const B3SB_D={turns:{x:12,y:15,w:446,h:63},toolsR:18,bar:{x:373,w:280,top:76,bottom:476,wider:40},plate:{x:96,y:466,w:255},mi:{x:127,y:473,w:238},combo:{x:35,y:546,w:390,h:96},cards:{x:460,y:554,w:435,h:78}};
-// The family's spots (centre x, feet y) and heights, from the comp; three members take the first, second and a spot between the third and fourth.
-const B3SB_SLOT={4:[[710,435],[766,465],[827,482],[877,504]],3:[[710,435],[768,465],[852,493]],2:[[710,435],[766,465]],1:[[710,435]]};
+// The family's heights in design pixels (the comp's, times B3_GROW).
 const B3_GROW=1.32;   // grow1 (then grow2, 12-01 23:50: another 10%, 1.2 x 1.1) (Tom 2026-12-01: "now that we've redone the battle area and we have so much more space"): every party member and every enemy except a boss is drawn 20% larger
 const B3SB_FAM_H={grace:155*B3_GROW,tom:175*B3_GROW,rose:117*B3_GROW,deedee:159*B3_GROW,tnb:175*B3_GROW,nara:97*B3_GROW};
-// rowcol1 (Tom 12-01 23:11): the party stands in two straight vertical lines, set by each member's row (the status screen's Front or Back): Front row in one line nearest the monsters, Back row in a line
-// behind it. Within a line the members keep their party order, top to bottom. Tom asked for 15% more space than the old staircase (about 23 design px between neighbours); at that step four members in one
-// line hide all but two (checked on the Duo, 12-01), so the step is B3SB_ROWSTEP design px, enough to show every member's face and upper body. Each line is centred on the old comp's average height for
-// the party size, moved up when needed so the lowest member's feet stay at or above B3SB_FEET_MAX (clear of the Combo bar and the cards). The old SLOT table is kept only for that average.
-const B3SB_ROWX={front:740,back:825},B3SB_ROWSTEP=60*B3_GROW,B3SB_FEET_MAX=516;
-function b3StoryFormation(P) {   // P: the party (array of units with .row and .slot). Returns {key:[x,y]} in design pixels (feet), or {}.
-  const n=Math.min(4,P.length),T=B3SB_SLOT[n]; if(!T) return {};
-  const mid=T.reduce((a,t)=>a+t[1],0)/T.length,out={};
-  for(const r of ['front','back']) {
-    const col=P.filter(u=>(u.row==='back'?'back':'front')===r).sort((a,b)=>a.slot-b.slot),c=Math.min(mid,B3SB_FEET_MAX-(col.length-1)/2*B3SB_ROWSTEP);
-    col.forEach((u,i)=>{ out[u.key]=[B3SB_ROWX[r],c+(i-(col.length-1)/2)*B3SB_ROWSTEP]; });
-  }
+// lineup2 (Tom 12-02 06:38, after rowcol1's two upright lines: "too much overlap and you can't see some characters ... ensures each character is mostly visible in the default lineup stance.
+// You may use spacing, staggering or any other layout technique"): the family's standing spots (centre x, feet y, design pixels).
+// The rule is the staggered line of the classic side-view battles: nobody stands directly in front of anybody. A figure here is about 85 wide and 231 tall and the family's ground is
+// 242 wide and 76 deep (the painted floors begin near y 400 to 430), so an upright line hides people however it is spaced; what shows a figure is the room beside it.
+//  - Each row (the status screen's Front or Back) is ONE slanted line: its members in party order, each one a step to the right and a step down the screen. A line always runs the
+//    whole depth of the ground (top..bottom), so a line of four is shallow and a line of two is steep (as the monsters' Front and Back columns are spread).
+//  - The Front row's line is nearest the monsters. The Back row's line starts again at the top, to its right. With room to spare there is up to `gap` of clear ground between
+//    the two lines' boxes; when the ground is short the boxes touch there.
+//  - The step sideways is fitted to the figures so that every member gives up the SAME share of their own picture to the neighbour standing in front of them (`cover`; the boxes of
+//    the default four: about a sixth). When the ground is short the share rises for all alike, and it never falls under `cover` (a line with room to spare stays a line and
+//    starts `spare` of that room in from the left). `step`: the least a line moves sideways per member.
+//  - left/right: the ground the boxes stay inside (left: the ability list's edge on a short screen, and its 24 px beside the acting member on a wide one; right: the screen edge
+//    of a short screen). Test: node tools/b3_lineup_test.js.
+const B3SB_LINE={left:684,right:926,top:436,bottom:512,gap:24,cover:.15,step:10,spare:.25};
+function b3StoryFormation(P) {   // P: the party (array of units with .id, .key, .row and .slot). Returns {key:[x,y]} in design pixels (feet), or {}.
+  const L=B3SB_LINE,H=u=>B3SB_FAM_H[u.id]||150,W=u=>H(u)*(B3SB_FAM_W[u.id]||.4),out={};
+  const rows=['front','back'].map(r=>P.filter(u=>(u.row==='back'?'back':'front')===r).sort((a,b)=>a.slot-b.slot)).filter(c=>c.length),line=[].concat(...rows),n=line.length;
+  if(!n) return out;
+  const mid=(L.top+L.bottom)/2,Y=[]; for(const col of rows) col.forEach((u,j)=>Y.push(col.length>1?L.top+j*(L.bottom-L.top)/(col.length-1):mid));
+  // pair i is member i and the next one along. In a line: their boxes touch at `touch`, and each pixel they close up costs member i 1/k of their picture (the next one's box
+  // covers i's box over `oy` of its height). At the row break (brk): the boxes touch, plus whatever clear ground is to spare.
+  const brk=rows.length>1?rows[0].length-1:-1,pair=[];
+  for(let i=0;i<n-1;i++) { const a=line[i],b=line[i+1],touch=(W(a)+W(b))/2,oy=Math.min(H(a),H(b)-(Y[i+1]-Y[i])); pair.push(i===brk?{fix:touch}:{touch,k:oy>0?W(a)*H(a)/oy:1e6}); }
+  const room=(L.right-W(line[n-1])/2)-(L.left+W(line[0])/2),dx=(q,c)=>q.fix||Math.max(L.step,q.touch-c*q.k),span=c=>pair.reduce((t,q)=>t+dx(q,c),0);
+  let c=L.cover; if(span(c)>room) { let lo=c,hi=1; for(let k=0;k<30;k++) { c=(lo+hi)/2; if(span(c)>room) lo=c; else hi=c; } c=hi; }
+  const fit=span(c)>room?room/span(c):1;   // only if even the least step does not fit: close everything up alike
+  const free=Math.max(0,room-span(c)),gap=brk<0?0:Math.min(L.gap,free);
+  let x=L.left+W(line[0])/2+(free-gap)*L.spare;
+  line.forEach((u,i)=>{ out[u.key]=[x,Y[i]]; if(i<n-1) x+=dx(pair[i],c)*fit+(i===brk?gap:0); });
   return out;
 }
 // Each figure's width over its height in the mock's own pictures: the list's step and its pointer stand off the figure's box, as the mock's famPos does.

@@ -484,8 +484,8 @@ function b3Draw() {
   b3vDraw('ground_decal',t); b3vDraw('behind_units',t);
   // Enemies, back to front.
   for(const f of F.foes.filter(f=>B3P.foe[f.key]).sort((a,b)=>B3P.foe[a.key].py-B3P.foe[b.key].py)) b3vUnit(f.key,t,tt=>b3DrawFoe(f,tt));   // hitstop1: b3vUnit holds a unit at the hit for its hit stop   // an add shows once its `summon` beat has played
-  // Party, back to front (slot order runs up-screen to down-screen).
-  for(const u of F.party) if(!solo||u.key===solo) b3vUnit(u.key,t,tt=>b3DrawMember(u,tt));
+  // Party, back to front: by where each member's feet stand (lineup2: two slanted lines, so slot order is no longer up-screen to down-screen), slot order on a tie.
+  for(const u of F.party.map(u=>[b3PartyHome0(u).base,u]).sort((a,b)=>a[0]-b[0]||a[1].slot-b[1].slot).map(e=>e[1])) if(!solo||u.key===solo) b3vUnit(u.key,t,tt=>b3DrawMember(u,tt));
   b3vDraw('unit_overlay',t);   // vfxfight1: bursts, badges, shields and heals, over the units that stand behind them
   // Things in flight and bursts.
   for(const e of B3P.fx) {
