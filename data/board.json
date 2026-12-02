@@ -19636,29 +19636,6 @@
    }
   },
   {
-   "id": "svc-voice-gen",
-   "service": "voice-gen",
-   "lane": "elevenlabs",
-   "col": "prog",
-   "theme": "Tools",
-   "title": "voice-gen is running",
-   "next": "voice-gen is running",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46937776039",
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-02",
-     "t": "voice-gen started."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-02",
-   "changed": "2026-12-02"
-  },
-  {
    "id": "b-sfx-3",
    "tag": "sfx-3",
    "lane": "claude",
@@ -19675,6 +19652,52 @@
     {
      "d": "2026-12-02",
      "t": "Shipped as sfx-3. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02"
+  },
+  {
+   "id": "svc-voice-gen",
+   "service": "voice-gen",
+   "lane": "elevenlabs",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "voice-gen is running",
+   "next": "voice-gen is running",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46948673387",
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "voice-gen started."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02"
+  },
+  {
+   "id": "b-sfx-4",
+   "tag": "sfx-4",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-02",
+   "theme": "Game Shell",
+   "title": "ElevenLabs sound effects made: raspberry",
+   "next": "Done: ElevenLabs sound effects made: raspberry",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as sfx-4. Added by board-sync because the build had no card."
     }
    ],
    "blocks": [],
@@ -28576,8 +28599,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "2298d00ac56d2a236ed85ad1fd7c458e3bf95fc7",
- "synced_at": "2026-12-02T19:13:06+00:00",
+ "synced": "a4863a2d564d9be1183a51ea611240c305f5c155",
+ "synced_at": "2026-12-02T19:19:03+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
