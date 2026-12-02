@@ -18341,7 +18341,7 @@
    "id": "c-bghd-install",
    "tag": "bghdinst1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Areas",
    "title": "Battle backgrounds: switch the game to the HD set",
    "next": "Shipped as bghdinst1: the battle screen loads only the fight's HD picture from bgs/hd, the canvas cap is 2816 (3600 dropped to 48 ms a frame headless), the old bgs pictures are purged. Tom's check is on card t-bghdplay.",
@@ -18373,13 +18373,18 @@
     {
      "d": "2026-12-02",
      "t": "Installed in build bghdinst1: one HD picture loaded per fight, canvas cap 1920 to 2816, 30 old pictures purged. Source pictures are 2048 x 1152, not 2816 (enlarged at bake). Looked at all 30 on overlay sheets and in fights at 951 x 648 and 1440 x 900; zone, background and layout tests pass."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as bghdinst1: the battle screen now uses the 30 HD backgrounds, loads only the fight's picture, and draws sharper on the Duo"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukCdgJu8jKEXVXfCaZT",
     "opening": "\"Read CLAUDE.md, card c-bghd-install in data/board.json and claude/battle-background-spec.md section 7, then do the install it describes. I approve full repo access\""
    },
-   "after": "t-bghdplay"
+   "after": "t-bghdplay",
+   "done": "2026-12-02"
   },
   {
    "id": "c-lambyhug2",
@@ -19430,8 +19435,7 @@
    "tag": "svc-art-bake-fix",
    "service": "art-bake",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "claude",
+   "col": "prog",
    "theme": "Tools",
    "title": "art-bake failed",
    "next": "The art-bake run failed: finished as cancelled. A session has to look at the run log and fix it.",
@@ -19446,20 +19450,32 @@
     "text": "Read claude/handoff-rules.md. The art-bake GitHub Action failed (finished as cancelled). Open the run log at https://github.com/trivituso81/adventures-of-tom/actions/runs/46930226599, fix the cause, and run it again. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukDwf4vFxfouL1ArRvb",
     "opening": "service run"
    },
    "history": [
     {
      "d": "2026-12-02",
      "t": "art-bake failed: finished as cancelled"
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Rescue started (A run failed: The art-bake run failed: finished as cancelled. A session has to look at the run log a). One automatic session decides: finish it, back to Tom, start next, or retire."
     }
    ],
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02",
    "reruns": 1,
-   "rerun_at": "2026-12-02T17:06:42+00:00"
+   "rerun_at": "2026-12-02T17:06:42+00:00",
+   "rescue": {
+    "at": "2026-12-02T17:38:04+00:00",
+    "n": 1,
+    "why": "A run failed: The art-bake run failed: finished as cancelled. A session has to look at the run log and fix it.",
+    "url": "https://claude.ai/code/cse_01RXeukDwf4vFxfouL1ArRvb",
+    "prev": ""
+   },
+   "started_at": "2026-12-02T17:38:04+00:00"
   },
   {
    "id": "t-bghdplay",
@@ -19534,6 +19550,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukCdgJu8jKEXVXfCaZT",
+   "title": "Battle backgrounds: switch the game to the HD set",
+   "first": "2026-12-02T09:04:58-08:00",
+   "last": "2026-12-02T09:36:51-08:00",
+   "tags": [
+    "bghdinst1"
+   ],
+   "cards": [
+    "c-bghd-install"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGNw95QwBG9qBJNP8a",
    "title": "Cut the home screen gear menu to five items",
    "first": "2026-12-02T06:31:40-08:00",
@@ -19545,16 +19573,6 @@
    "cards": [
     "c-gearmenu",
     "c-gearmenu2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCdgJu8jKEXVXfCaZT",
-   "title": "Battle backgrounds: switch the game to the HD set",
-   "first": "2026-12-02T09:04:58-08:00",
-   "last": "2026-12-02T09:04:58-08:00",
-   "tags": [],
-   "cards": [
-    "c-bghd-install"
    ]
   },
   {
@@ -28330,8 +28348,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "211d3a1aa0a198ed52b436c60a2f245d46f26c4c",
- "synced_at": "2026-12-02T17:17:37+00:00",
+ "synced": "477787d9d3427016bf866ed21e57b1b024bce8b1",
+ "synced_at": "2026-12-02T17:38:06+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
