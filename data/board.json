@@ -7943,7 +7943,7 @@
    "created": "2026-11-27",
    "changed": "2026-12-01",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukDFvNuxjFiz9fV78pC",
+    "url": "https://claude.ai/code/session_01RXeukDFvNuxjFiz9fV78pC",
     "opening": "started"
    },
    "prompt": {
@@ -7987,6 +7987,10 @@
     {
      "d": "2026-12-02",
      "t": "Session started: reading the plan, adding the scene marks and Rose Mode."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "started_at": "2026-12-02T03:15:32+00:00"
@@ -17286,6 +17290,16 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukDFvNuxjFiz9fV78pC",
+   "title": "Battle screen: storybook marks, Rose Mode, mock purged",
+   "first": "2026-12-02T03:18:28Z",
+   "last": "2026-12-02T03:18:28Z",
+   "tags": [],
+   "cards": [
+    "c-b3story2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukG3dHnep3pnTcH1TnB",
    "title": "Battle screen in the game 5: small screens and the tests",
    "first": "2026-12-02T01:10:30Z",
@@ -25658,8 +25672,8 @@
    "takes/20261202T024601-cvw/state.json"
   ]
  },
- "synced": "07d6dde95ada51a416a3f65c3e5bd89d05f4eea4",
- "synced_at": "2026-12-02T03:15:34+00:00",
+ "synced": "78518334f0672b8c390478544fb3c59985ea933a",
+ "synced_at": "2026-12-02T03:19:20+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
