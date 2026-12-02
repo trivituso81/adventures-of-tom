@@ -34463,8 +34463,21 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vibe-olivia-rope-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796183259914,
+     "srv": "prop-vibe-olivia-rope@20261202T034112",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vibe-olivia-rope",
    "tab": "Props",
