@@ -118,7 +118,10 @@ function b3sdSplat(x,y,w,t0,big) {
 // the count BESIDE the monster (icfbanner1, Tom: words above it are hidden by the turn order ribbon): a column on the side that faces the family, from its lower body up, each one a step higher than the last
 function b3sdBeside(key,t) { const g=b3sdGeo(key,t),s=b3Spot(key); return {x:b3sdClamp(g.right+44,60,520),y:s.y+g.H*.22,g}; }
 function b3sdLabel(text,key,n,t0) { if(!text) return; let p; try { p=b3sdBeside(key,t0); } catch(e) { return; }
-  B3SD.labels.push({text,key,x:p.x,y:Math.max(100,p.y-22*n),t0,dur:9,kind:'count'}); }
+  // icfcount1 (Tom: each count bigger than the last, the cone's words the biggest): 12 px letters for the first, 2 px more for each one after (12 to 20), packed close so all five fit between the ground and the ribbon; each sits its own height and a gap above the one before
+  let up=0; for(let i=1;i<=n;i++) up+=b3sdCountPx(i)+4;
+  B3SD.labels.push({text,key,x:p.x+n*2,y:p.g.base-7-up,t0,dur:9,kind:'count',px:b3sdCountPx(n)}); }   // from the ground line up: the biggest, last count ends about 185 on a monster that stands at 300, under the reach of the turn order ribbon
+const b3sdCountPx=n=>12+2*n;
 function b3sdLand(f,t) {
   let ok=true; try { b3Spot(f.key); } catch(e) { ok=false; } if(!ok) return;
   const S=b3sdStack(f.key); S.scoops.push({flavor:f.flavor,t0:t}); S.last=t;
@@ -139,7 +142,7 @@ function b3sdDetonate(t,shout) {
     if(r) { B3SD.fx.push({kind:'fly',key:B3SD_PIC.cone,x:r.x,y:r.cy,w:r.g.cw,vx:60,vy:-300,g:620,rot:0,vr:5,t0:t,dur:.6});
       for(let i=0;i<10;i++) { const a=Math.random()*Math.PI*2,v=150+Math.random()*150; B3SD.fx.push({kind:'crumb',x:r.x,y:r.cy,w:r.g.cw*(.1+Math.random()*.08),u:.25+Math.random()*.4,v:.3+Math.random()*.45,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,g:480,rot:Math.random()*6,vr:(Math.random()-.5)*16,t0:t,dur:.5+Math.random()*.2}); }
       if(!keys.includes(h.key)) b3sdSplat(r.x,r.g.y,r.g.W*.95,t,true);
-      if(shout) { let p=null; try { p=b3sdBeside(h.key,t); } catch(e) {} B3SD.labels.push({text:shout,key:h.key,x:b3sdClamp((p?p.x:r.x)+34,104,470),y:Math.max(104,(p?p.y:r.g.mid)-r.g.H*.3),t0:t,dur:.75,kind:'cone'}); } }
+      if(shout) { let p=null; try { p=b3sdBeside(h.key,t); } catch(e) {} B3SD.labels.push({text:shout,key:h.key,x:b3sdClamp((p?p.x:r.x)+34,128,446),y:Math.max(205,(p?p.y:r.g.mid)-r.g.H*.3),t0:t,dur:.75,kind:'cone'}); } }
     B3SD.hat=null; }
   B3SD.labels=B3SD.labels.filter(l=>l.kind!=='count');
   B3SD.log.push({do:'detonate',t,keys,scoops:n});
@@ -202,10 +205,10 @@ function b3sdDrawFx(t) {
 function b3sdDrawLabels(t) {
   if(!B3SD.labels.length) return; const keep=[];
   for(const s of B3SD.labels) { const e=t-s.t0; if(e<0) { keep.push(s); continue; } if(e>s.dur) continue; const q=e/s.dur;
-    const pop=e<.08?.3+1.05*(e/.08):e<.2?1.35-.35*((e-.08)/.12):1+.05*Math.sin((e-.2)*20)*Math.exp(-(e-.2)*6),px=s.kind==='cone'?21:s.kind==='dmg'?16*s.scale:13;
+    const pop=e<.08?.3+1.05*(e/.08):e<.2?1.35-.35*((e-.08)/.12):1+.05*Math.sin((e-.2)*20)*Math.exp(-(e-.2)*6),px=s.kind==='cone'?26:s.kind==='dmg'?16*s.scale:(s.px||13);
     gfx.save(); gfx.translate(s.x,s.y-(s.kind==='dmg'?q*14:0)); gfx.rotate(s.kind==='cone'?-.06:s.kind==='count'?-.04:0); gfx.scale(pop,pop); gfx.globalAlpha=s.kind==='count'?1:(q>.78?(1-q)/.22:1);
     gfx.font=(s.kind==='count'||s.kind==='cone'?'italic ':'')+'900 '+px+'px Fraunces, Georgia, serif'; gfx.textAlign='center'; gfx.textBaseline='middle'; gfx.lineJoin='round';
-    gfx.strokeStyle=B3SD_INK; gfx.lineWidth=s.kind==='cone'?4.6:s.kind==='dmg'?3.6:3.2; gfx.strokeText(s.text,0,0); gfx.fillStyle=s.kind==='dmg'?'#FFE3EA':'#FFF6D6'; gfx.fillText(s.text,0,0); gfx.restore(); keep.push(s); }
+    gfx.strokeStyle=B3SD_INK; gfx.lineWidth=s.kind==='cone'?5.4:s.kind==='dmg'?3.6:3.2+(s.px?(s.px-12)*.12:0); gfx.strokeText(s.text,0,0); gfx.fillStyle=s.kind==='dmg'?'#FFE3EA':'#FFF6D6'; gfx.fillText(s.text,0,0); gfx.restore(); keep.push(s); }
   B3SD.labels=keep;
 }
 function b3sdDrawFront(t) { b3sdDrawStacks(t); b3sdDrawHat(t); b3sdDrawFalling(t); b3sdDrawFx(t); b3sdDrawLabels(t); }

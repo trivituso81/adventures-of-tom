@@ -17275,7 +17275,7 @@
    "ask": "animations",
    "fyi": true,
    "title": "Play the new Ice Cream Fling and judge it",
-   "next": "On your phone open the game, press RELOAD on the title screen and check the build chip says icfcut1 or a later name. Then ADMIN > BATTLE LAB > NEW 6: THE BIG ONE, play to Rose's turn and use Ice Cream Fling; then NEW 3: POND GRUMP AND MUDLING. Look at: the banner (1.5 s, with its new sound), the line starting as her mouth opens, the coloured scoops on her cone, the scoop pictures launching, dropping and stacking on the monster, the counts beside the monster, the cone slam and ...and the cone!, and that it ends without a hang. Tap All good, or Something is wrong and say what you saw.",
+   "next": "On your phone open the game, press RELOAD on the title screen and check the build chip says icfcount1 or a later name. Then ADMIN > BATTLE LAB > NEW 6: THE BIG ONE, play to Rose's turn and use Ice Cream Fling; then NEW 3: POND GRUMP AND MUDLING. Look at: the banner (1.5 s, with its new sound), the line starting as her mouth opens, the coloured scoops on her cone, the scoop pictures launching, dropping and stacking on the monster, the counts beside the monster growing with each scoop, the cone slam and ...and the cone!, and that it ends without a hang. Tap All good, or Something is wrong and say what you saw.",
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01",
@@ -17391,6 +17391,39 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "c-icfcount",
+   "tag": "icfcount1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Ice Cream Fling: the counts grow, the cone's words biggest",
+   "next": "Shipped as build icfcount1: 1 scoop! to 5 scoops! each bigger than the last, ...and the cone! the biggest. It is part of what you look at on card t-icf-play.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "prompt": {
+    "what": "Makes each scoop count bigger than the last.",
+    "before": [
+     "Nothing: this card needs nothing from you first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: one known place in one file, tests catch mistakes)",
+    "effort": "low (one known edit)",
+    "text": "Read CLAUDE.md, card c-icfcount in data/board.json and the icfcount1 entry of docs/CHANGES.md, then finish what the card's next step says is left. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (19:26): \"each scoop count should get successively bigger, eg 1 scoop 2 scoop with and the cone being the largest\"."
+    }
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDrCA5vn6KJNgoSWsu",
+    "opening": "\"each scoop count should get successively bigger\""
+   }
   }
  ],
  "sessions": [

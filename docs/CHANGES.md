@@ -1,3 +1,7 @@
+## icfcount1 (2026-12-01): Ice Cream Fling's scoop counts grow, and "...and the cone!" is the biggest
+
+Card c-icfcount. Tom (12-01 19:26): "each scoop count should get successively bigger, eg 1 scoop 2 scoop with and the cone being the largest". The counts beside the monster are 12, 14, 16, 18 and 20 px letters (they were all 13), stacked from the ground line up and packed close so all five stay under the turn order ribbon, and "...and the cone!" is 26 px (it was 21). `engine/b3-sundae.js` only. Tests: assembly_test all passed, smoke passed, looked at in a real fight.
+
 ## vlmerge2 (2026-12-02): Ms. Cathy's "Who wants chocolate?" and three Rose Lamby lines merged into the game.
 
 Tom's pending export (9_) held 4 kept takes: Ms. Cathy share_offer, and Rose's lamby_bop, lamby_get_em and lamby_give_back. All four lines are wired (data/lines.js and data/moves). The merge touched data/merged-takes.json, data/voice-clips.js and data/voice/rose.js. unused_voice.py shows no new issues; two old ones (sharing_caring, Come on, Tata) remain from before.
