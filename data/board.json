@@ -17366,6 +17366,37 @@
    }
   },
   {
+   "id": "c-ch17write",
+   "tag": "ch17write",
+   "title": "Write chapter 17 script from scratch",
+   "theme": "Story and Dialogue",
+   "lane": "claude",
+   "col": "up",
+   "next": "Write the chapter 17 script from scratch (pitches, dialogue with a fresh reviewer, draft 1, carry list). Nothing is built into the game.",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukBzQ6a9YF3kLcLLnmJ",
+    "opening": "\"Follow the attached instructions, but with one critical change: do this for chapter 17.\""
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Tom (2026-12-01): \"write the rest of the chapters now so the game and story structure are complete.\" Chapters are written in parallel conversations, one per chapter."
+    }
+   ],
+   "prompt": {
+    "what": "Writes the chapter 17 script from scratch (pitches, dialogue with a fresh reviewer, carry list). Nothing is built into the game.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: game dialogue and humor, judged by taste)",
+    "effort": "high (a whole chapter written from scratch)",
+    "text": "CHAPTER TO WRITE: 17\n\nWrite that chapter of The Adventures of Tom as a script, from scratch, in the same format as the locked chapter 2 script. Do not build it into the game. Several chapters are being written tonight in parallel conversations, one per chapter, so work only on your own chapter. Below, N is your chapter number and NN is the same number with two digits.\n\nDECISION (Tom, 2026-12-01): write the rest of the chapters now so the game and story structure are complete. Dialogue cuts and tightening are a second pass over all chapters after the last one is written. This replaces the 2026-11-17 rule \"no chapter 4 until 1 to 3 are played\". Tom is asleep and will not read your chapter tonight: never ask him anything, make every call yourself and record each one in your file. Do not touch locked chapters 1 to 3, any other chapter's files, or any game file (engine/, data/).\n\nBOARD: your card is c-chNwrite (Claude lane, tag chNwrite, Opus 5.5, effort high). If it already exists on main, use it and do not make a second one. Your first push is the commit \"board: start c-chNwrite\". Do not create a card for any other chapter.\n\nREAD FIRST (repo): CLAUDE.md; claude/story-next.md; claude/story-method-v2.md; claude/story-line-rules.md (rules 1 to 16 and \"The red pen pass\"); claude/tom-line-edits.md (his edits are the humor guide); claude/story-benchmark.md; claude/story-engine-capabilities.md; claude/story-thread.md (canon, it wins over everything else; sections 1 to 7, and the row or rows for your chapter); claude/story-ch02-pitches.md (the pitch format); claude/story-ch02-draft4.md and claude/story-ch03-draft1.md (the format and tone to match, and the carry list including PAY OFF the twos rule); claude/voice-studio.md. Read claude/story-chNN.md if it exists, for events, places, bosses and what is already built ONLY. Never reuse, reword or lightly adapt any of its dialogue.\nVoice Studio (the humor engine): read the live database with the artifact tools, slug 5b10727d-815c-473e-9bd4-38498079edde, collections voices and pairs plus the doc config/global. Use every speaker's sliders, signature moves, running bits, never/always rules and pair rules. TNB is written at Energy 3 (the database still says 1).\n\nCONTINUITY: if claude/story-ch(N-1)-draft1.md is on main, read it and honor its carry list. If it is not there (it is being written tonight in parallel), write from the Thread alone and record in a section \"Assumptions about the neighbors\" what you assumed the previous chapter ended with and what the next one needs. A continuity pass after all chapters reconciles them.\n\nSTEPS\n1. Write claude/story-chNN-pitches.md as a table like the chapter 2 pitches: about 10 scenes, what happens, the one funny thing in each, and a \"what I am deliberately not doing\" list.\n2. Write the dialogue with the method v2 loop: at least 3 candidates per exchange, each joke built from a named move's mechanism plus this scene's own content (never copy an approved sample). Then a SEPARATE reviewer agent with fresh context scores every candidate against line rules 1 to 16, the speaker's Never rules, the benchmark and Tom's edits. Rewrite rejected slots until they pass.\n3. Apply the line rules and Tom's edits WHILE writing (every joke works in spoken words alone, no line without a joke or a job, Tom reacts once, no verbosity), but do NOT run a separate red pen pass. Target 60 to 75 spoken lines.\n4. Assemble claude/story-chNN-draft1.md in the format of story-ch02-draft4.md: status header, what happens, what the family knows at the end, scenes with action lines and dialogue, delivery notes, voice scripts tagged as in that file, a facts table. Action lines use only what claude/story-engine-capabilities.md allows; anything else is tagged NEW ART with its cost.\n5. End the file with a carry list for chapter N+1.\n6. Add the docs/CHANGES.md heading, run python3 tools/art-library/bump_tags.py chNwrite --base origin/main, then python3 tools/board_check.py --push chNwrite. The card's `after` is \"nothing for Tom: continuity pass after the last chapter\".\n\nPUSH: other sessions push to main at the same time. Fetch and rebase before every push. On a conflict in data/board.json, docs/CHANGES.md or data/build-history.js, take upstream and re-apply only your own change (for build history run bump_tags again). Never push conflict markers.\n\nEND: write the result onto your card, then tell Tom in two lines what you did and that nothing is needed from him. No em dashes anywhere. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
    "id": "c-ch11write",
    "tag": "ch11write",
    "title": "Write chapter 11 script from scratch",
