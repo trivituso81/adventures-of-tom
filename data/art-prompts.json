@@ -33663,8 +33663,21 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vibe-rose-sugar-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796183146333,
+     "srv": "prop-vibe-rose-sugar@20261202T033620",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vibe-rose-sugar",
    "tab": "Props",
