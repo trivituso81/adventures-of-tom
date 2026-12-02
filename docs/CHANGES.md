@@ -1,3 +1,13 @@
+## ch5write (2026-12-02): chapter 5 written from scratch as a script (62 lines, 11 scenes); nothing built into the game
+
+Card c-ch5write. Tom (2026-12-01): "write the rest of the chapters now so the game and story structure are complete. Dialogue cuts and tightening are a second pass over all chapters after the last one is written." Written tonight in parallel with the other chapters; Tom was asleep, so every call is recorded in the files.
+
+- New: claude/story-ch05-pitches.md (11 scenes, the funny thing in each, the not-doing list, new speakers), claude/story-ch05-candidates.md (3 or more candidates per exchange, two rounds), claude/story-ch05-review.md (the separate reviewer agent's marks), claude/story-ch05-draft1.md (the script in the format of story-ch02-draft4.md: counts, what happens, what the family knows, calls made, scenes, delivery notes, voice scripts, action-line costs, facts table, assumptions about chapters 4 and 6, carry list for chapter 6).
+- Story: Tom flies back for conference night at Amy's school; a kickball and Moss's sneaker hang in an orange block over second base; Clara waits alone and her dad, the man in the long coat, says "There you are. I'm so sorry" (Clara does not speak to him, per canon); the twos rule stops Amy splitting the party (Deedee's text arrives on Tom's countdown: the built Tombo "I Called It!"); Amy meets her first monsters; the Red Pen (Amy's own) is won by Rose asking it for a smiley face; it gives Rose the kickball coin and Amy confiscates it until the end of the year. Five events now, three on Long Island and two in Los Angeles; no theory.
+- Lines: 62 (Amy 18, Tom 12, Rose 12, Grace 7, the Red Pen 6, others 8). Copy check: 0 shared runs of four words with the stored lines; the remaining hits against the old game are place names and common phrases. No separate red pen pass (the card's instruction); the reviewer's cuts and rewrites over three rounds are applied.
+- Not touched: locked chapters 1 to 3, every other chapter's files, engine/, data/ (except the board card). claude/story-ch04-draft1.md landed on main while this was being written; the draft was reconciled with its carry list (section "Chapter 4, reconciled"), which removed Tom's dent prediction (no dent has been said on screen yet).
+- No game file changed, so the full game test was not run.
+
 ## grow2 (2026-12-02): the family and every non-boss enemy are another 10% larger in battle
 
 Card c-grow2. Tom (12-01 23:50): "Let's make them another 10% bigger." Read as 10% on top of grow1: `B3_GROW` 1.2 to 1.32 in `engine/b3-book.js` (1.32 times the size before grow1). Bosses unchanged. Everyone grows by the same factor, so real heights next to Tom still hold.
