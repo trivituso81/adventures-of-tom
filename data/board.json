@@ -58,6 +58,38 @@
  ],
  "cards": [
   {
+   "id": "c-vlindex1",
+   "tag": "vlindex1",
+   "title": "Voice Library list stopped updating: fix the list builder",
+   "theme": "Voice Clips",
+   "lane": "claude",
+   "col": "prog",
+   "next": "Fixed as vlindex1: the Voice Library list builder loads the stat tables before the battle data file, so the list rebuilds again and shows new lines under No clip yet.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "The Voice Library list has not rebuilt since 2026-11-23 because tools/voice-library/make-index.js crashes on a missing stat table. Make it load data/bt-tables.js first, rebuild the list, and check it shows the new Rose lines.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Haiku 5.5",
+    "effort": "medium",
+    "text": "Read CLAUDE.md. Fix tools/voice-library/make-index.js so it loads data/bt-tables.js before data/battle2-data.js. Run python3 tools/voice-library/rebuild.py and confirm it reports CHANGED. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDXMKfriFUmmM6Mngh",
+    "opening": "Why are the new Rose lines not in the voice library"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom: \"yes\" to push the one-line fix that rebuilds the Voice Library list."
+    }
+   ]
+  },
+  {
    "id": "c-editclipbg",
    "tag": "editclipbg1",
    "title": "Fix: Grace dodge clip edit failed the background check",
