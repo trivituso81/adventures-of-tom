@@ -18195,7 +18195,7 @@
    "theme": "Areas",
    "ask": "pictures",
    "title": "Generate the 30 HD battle backgrounds",
-   "next": "28 of 30 pictures are made and passed Claude's zone check. Open ADMIN > ART LIBRARY > Battle (or tap Open in the Art Library on this card) and Approve or Reject each waiting picture: approve when the bottom two thirds is open ground; reject if water, furniture or a wall comes down into it, or TONIGHT! or STAGE 7 is misspelled. Grump Hollow and the dining room are not waiting for you yet: Claude card c-bghd-two remakes them with a new method. Each approval is put in the game files by itself; when all 30 are approved, Claude card c-bghd-install switches the game over.",
+   "next": "All 30 pictures are made and passed Claude's zone check. Open ADMIN > ART LIBRARY > Battle (or tap Open in the Art Library on this card) and Approve or Reject each waiting picture: approve when the bottom two thirds is open ground; reject if water, furniture or a wall comes down into it, or TONIGHT! or STAGE 7 is misspelled. The dining room shows more wall than the others on purpose: the game crops its top when it is installed. Each approval is put in the game files by itself; when all 30 are approved, Claude card c-bghd-install switches the game over.",
    "done_when": {
     "art_approved": [
      "bghd-01-pond-town",
@@ -18287,6 +18287,10 @@
     {
      "d": "2026-12-02",
      "t": "Pictures job: made 1 picture, QA: 15 of 16. Spent about $0.05."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Grump Hollow and dining room remade and checked (bghdtwo1): all 30 now wait for Tom."
     }
    ],
    "gen": {
@@ -19057,7 +19061,7 @@
    "theme": "Areas",
    "night": false,
    "title": "Battle backgrounds: remake Grump Hollow and dining room",
-   "next": "Rewrite the two prompts so the pond and the dinner table sit behind something that forms the ground line (a low mossy bank; a doorway in the back wall), set genreset on both, start one take each, check them with the overlay. Details: claude/battle-background-spec.md section 8.",
+   "next": "Shipped as bghdtwo1: Grump Hollow passes with the mossy bank method; the dining room's take is kept and the bake cuts its top (zone file lift 0.236) so its floor starts where monsters stand. Next: Tom's card t-bghd-gen.",
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02",
@@ -19086,6 +19090,10 @@
     {
      "d": "2026-12-02",
      "t": "Part shipped as bghdtwo1b: Grump Hollow passes the zone check; dining room remade once more with its ground line named"
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Grump Hollow passed on the new method. Dining room: the table fix worked, but the wall came down to 58% twice (stop-loss); kept the take and added a free crop at bake time (lift 0.236), checked with the overlay."
     }
    ],
    "chat": {

@@ -1,3 +1,7 @@
+## bghdtwo1 (2026-12-02): all 30 HD battle backgrounds made and checked; the dining room is cropped from the top at bake time
+
+Card c-bghd-two. The dining room's third take ($0.04) still had its back wall down to 58% (the second miss the same way, stop-loss), so the take is kept and fixed for free: `lift` in data/battle-stage-zones.json (18-dinner-table 0.236), read by tools/sprite-bake/bake_battle_bg.py, cuts the top and trims the sides to 16:9 before the picture is enlarged back to 2816 x 1584; its floor then starts at about 45% (checked with tools/battle-zones/overlay.py). battle_zones_test.py checks every lift is 0.30 or less and that a lifted bake keeps the full size. All 30 pictures now wait for Tom (card t-bghd-gen). Total spent on the set: $1.90. No game file changed. Tests: battle_zones_test.py --quick, bg_test.py, board_check.py.
+
 ## bghdtwo1b (2026-12-02): Grump Hollow passes the zone check; dining room remade once more with its ground line named
 
 Card c-bghd-two. New-method takes ($0.08): Grump Hollow passes (the pond sits behind the mossy bank; the nearest monsters stand on the bank). The dining room's table is now in the next room, but its back wall came down to 58%, so back-row monsters would stand against the window seat: rejected with that note. One change, the same one that fixed Pinnacle in bghd1c: the baseboard is named "one third of the way down". Tests: battle_zones_test.py --quick, board_check.py.

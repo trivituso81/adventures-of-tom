@@ -117,5 +117,9 @@
   2048,
   1152
  ],
- "prompt_wh_why": "The size written in the prompts (bghd1, before the real size was known). The generator's res setting decides the size, not these words; kept so the 23 approved-quality first takes still match their prompts."
+ "prompt_wh_why": "The size written in the prompts (bghd1, before the real size was known). The generator's res setting decides the size, not these words; kept so the 23 approved-quality first takes still match their prompts.",
+ "lift": {
+  "18-dinner-table": 0.236
+ },
+ "lift_why": "bghdtwo1 (12-02): a picture whose floor starts too low is cropped from the top by the bake (tools/sprite-bake/bake_battle_bg.py), the sides trimmed to keep 16:9, then enlarged back to full size, so its floor line lands at about 0.45. Value = the share of the height cut off the top. 18-dinner-table: its back wall came down to 0.58 in two takes (zone check); 0.236 puts the floor at 0.45. Free, no new picture. Most a lift may be: 0.30."
 }

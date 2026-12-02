@@ -92,3 +92,13 @@ Not in this set (a later step, ask Tom first): the other Long Island outdoor are
 | 2 missed twice the same way | 29 Grump Hollow (pond water reaches 55% down), 18 dining room (sideboard reaches 56% down). Stop-loss: card c-bghd-two. |
 
 What is going wrong with the two: the thing the place is about (the pond, the dinner) is painted on the floor in front of the backdrop at its natural depth, and the words "top third" or "along the ground line" do not hold it there. The generator also sets every ground line about 40 to 45% down, not 33%. Two word tweaks made it smaller but did not move it. The method for c-bghd-two: put the thing BEHIND something that forms the ground line itself, so it cannot come forward: Grump Hollow's pond seen beyond a low mossy bank that runs straight across the picture; the dinner table seen through a wide doorway in the back wall. One take each, on xAI (set `genreset` to now on both entries first, so the two rejects stop counting and the take does not go to WAN, which makes 1024 wide pictures).
+
+## 9. The two remakes (12-02, card c-bghd-two, builds bghdtwo1a, 1b, 1)
+
+| Picture | Take | Result |
+|---|---|---|
+| 29 Grump Hollow | low mossy bank across the picture, pond behind it | Pass: the nearest monsters stand on the bank. |
+| 18 dining room | table seen through a doorway | Table fixed, but the back wall came down to 58%. |
+| 18 dining room | baseboard named at one third | Same wall height (second miss the same way: stop-loss). |
+
+The dining room's last take is kept: the bake cuts 23.6% off its top and trims the sides to 16:9 (`lift` in data/battle-stage-zones.json, read by bake_battle_bg.py), so its floor starts at about 45%. A future picture whose floor starts too low gets a lift instead of more tries (the most a lift may be is 0.30).

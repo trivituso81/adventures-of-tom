@@ -2,7 +2,7 @@
 """Battle stage zones test (bghd1, Tom 2026-12-01: "characters are allowed to take up ... 2/3 of the bottom of the screen, cause that's where we know land is gonna be").
 
 data/battle-stage-zones.json is the one rule for every battle background. This test fails when:
-  Z1  the zone file is not sane (the ground line is not one third down, the feet box leaves the ground, a band is upside down);
+  Z1  the zone file is not sane (a lift above 0.30, or a lifted bake that changes the size) (the ground line is not one third down, the feet box leaves the ground, a band is upside down);
   Z2  a battle background the game knows (BG_FILES in engine/battle-draw.js, plus 18-dinner-table) has no bghd-<file> entry in the Art Library;
   Z3  a bghd prompt lacks the layout lines, the size or 2k, has no bake, uses a banned word (left, right, era or pixel words), or is over 420 words;
   Z4  (skipped with --quick) a fight at the Duo unfolded or desktop sizes draws a foot outside the feet box or a head above the bodies band.
@@ -19,6 +19,17 @@ for k, v in zn.items():
         if ax in v and not (0 <= v[ax][0] < v[ax][1] <= 1): fails.append(f'Z1 {k}.{ax} out of order {v[ax]}')
 if zn['feet']['y'][0] < Z['ground_line'] + .05: fails.append('Z1 the feet box starts less than 5% below the ground line')
 if zn['feet']['y'][1] > zn['bottom_ui']['y'][0]: fails.append('Z1 the feet box runs into the card strip')
+for k, v in (Z.get('lift') or {}).items():
+    if not (0 < v <= .30): fails.append(f'Z1 lift {k} {v} out of range')
+# Z1b: a lifted bake keeps the full size
+if Z.get('lift'):
+    import importlib.util, tempfile
+    from PIL import Image
+    sp = importlib.util.spec_from_file_location('bbg', os.path.join(ROOT, 'tools', 'sprite-bake', 'bake_battle_bg.py')); bbg = importlib.util.module_from_spec(sp); sp.loader.exec_module(bbg)
+    with tempfile.TemporaryDirectory() as td:
+        k = next(iter(Z['lift'])); src = os.path.join(td, 'a.png'); dst = os.path.join(td, 'a.webp')
+        Image.new('RGB', (2816, 1584), (90, 60, 30)).save(src); bbg.bake(k, src, dst)
+        if Image.open(dst).size != (Z['picture']['w'], Z['picture']['h']): fails.append('Z1b a lifted bake changed the size')
 # Z2, Z3
 E = json.loads(subprocess.run(['node', '-e', "process.stdout.write(JSON.stringify(require('./tools/art-library/battle-prompts.js').entries))"], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
 ids = {e['id']: e for e in E}
