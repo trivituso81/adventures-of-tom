@@ -16547,7 +16547,7 @@
    "id": "c-icfinisher",
    "tag": "icfinisher1",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Ice Cream Fling: the three-act finisher (second work order)",
@@ -16573,12 +16573,17 @@
     {
      "d": "2026-12-01",
      "t": "Built and tested. Held-scoop colours: PASS. Measured: release 3.65 s, first scoop 0.15 s after the launch, hits 250 ms apart, 450 ms pause, cone contact 5.93 s, burst 6.07 s, end 6.7 s; camera 1.35, then up to 1.22 on the monsters (1.17 on Pond Grump, about 1.0 on The Big One), 1.05 in the pause, 1.0 at the end. $0.00 spent: the 7 pictures wait for Tom's tap."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as icfinisher1: Rose's Ice Cream Fling is a three-act finisher: cut-in, coloured held scoops, picture scoops that squash and stack, the cone slam, about 6.7 s"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukDrCA5vn6KJNgoSWsu",
     "opening": "\"FAIL. use this new work order to revise\""
-   }
+   },
+   "done": "2026-12-01"
   },
   {
    "id": "t-icf-pictures",
@@ -17036,6 +17041,20 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukDrCA5vn6KJNgoSWsu",
+   "title": "Ice Cream Fling: the Slapstick Sundae Stack rework",
+   "first": "2026-12-01T17:31:12-08:00",
+   "last": "2026-12-01T18:26:03-08:00",
+   "tags": [
+    "sundaestack1",
+    "icfinisher1"
+   ],
+   "cards": [
+    "c-sundaestack",
+    "c-icfinisher"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGDVdCX2Zo22EAxH5e",
    "title": "Battle deck: further layout revisions from Tom",
    "first": "2026-12-01T16:46:37-08:00",
@@ -17076,18 +17095,6 @@
     "c-vlmerge1",
     "c-nerdsline1",
     "c-cathyvoice1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDrCA5vn6KJNgoSWsu",
-   "title": "Ice Cream Fling: the Slapstick Sundae Stack rework",
-   "first": "2026-12-01T17:31:12-08:00",
-   "last": "2026-12-01T17:31:53-08:00",
-   "tags": [
-    "sundaestack1"
-   ],
-   "cards": [
-    "c-sundaestack"
    ]
   },
   {
@@ -25273,8 +25280,8 @@
    "takes/20261202T015531-oqp/state.json"
   ]
  },
- "synced": "dc1819a88d650bd54a0bb618d777c657a7fcf4c1",
- "synced_at": "2026-12-02T02:24:15+00:00",
+ "synced": "fa822e3a36e0de72e6ff28d48e8de79c36c1215f",
+ "synced_at": "2026-12-02T02:27:01+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
