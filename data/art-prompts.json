@@ -34079,8 +34079,23 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vibe-deedee-cook-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796183205284,
+     "srv": "prop-vibe-deedee-cook@20261202T033919",
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.909,
+     "qaFail": [
+      "p2"
+     ]
+    }
+   ],
    "rejects": [],
    "id": "prop-vibe-deedee-cook",
    "tab": "Props",
