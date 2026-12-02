@@ -3,6 +3,8 @@
 // data/battle-stage-zones.json; tools/battle_zones_test.py checks these prompts against it and checks that every foot the game draws lands on the ground.
 // Prompt rules kept (repo CLAUDE.md, Tom's preferences): short, each thing once, name only what should appear, never the words left or right,
 // no era or pixel words, no reference pictures (a fresh area picture stands alone). Ids are bghd-<file>; the old bg-<file> entries are retired.
+// bghdtwo1 (12-02): Grump Hollow and the dining room missed twice with the thing on the floor; their pond and dinner table now sit BEHIND
+// the thing that forms the ground line (a mossy bank; a doorway in the back wall).
 // An approval is baked by tools/sprite-bake/bake_battle_bg.py into bgs/hd/<file>.webp; the game switches to bgs/hd in card c-bghd-install.
 const Z = require('../../data/battle-stage-zones.json');
 if (Math.abs(Z.ground_line - 1 / 3) > .01) throw new Error('battle-prompts: the prompt says "one third of the way down"; change the words with the zone file');
@@ -34,7 +36,7 @@ const BG = [
  'a sunny meadow of short green grass with soft patches of worn sandy dirt', 'short grass and tiny wildflowers'],
 ['29-grump-hollow', LI, 'Grump Hollow, a mossy woodland pond in the afternoon',
  'a narrow strip of still dark-green pond water with lily pads, a few white water lilies and one long mossy log floating in it. On the far shore mossy boulders, ferns and old twisted oaks whose leafy canopies meet overhead, small patches of pale sky between the leaves, warm sunlight filtering through.',
- 'leafy green canopy', 'the pond\'s near bank, soft moss with reed and cattail tufts.',
+ 'leafy green canopy', 'a low mossy bank with reed and cattail tufts on top, running straight across the whole picture; the pond lies behind it.',
  'a wide forest clearing of packed brown earth and soft green moss', 'moss and small ferns'],
 ['03-school-classroom', LI, 'a Long Island elementary school classroom, daytime',
  'the classroom\'s back wall. A big green chalkboard near the middle with a wooden chalk tray and a round clock above it, a world map and bright paper posters on one side, tall sunny windows and a row of cubbies on the other.',
@@ -70,8 +72,8 @@ const BG = [
  'plain ceiling panels', 'the boarding desk with a small lamp, and a row of blue seats along the glass.',
  'a wide gate area floor of matte blue-grey carpet tile', 'carpet in soft shade'],
 ['18-dinner-table', LI, 'the family dining room at night, cozy and a touch sad',
- 'a window with a starry sky and red curtains, a wooden hutch with plates near the middle, four framed abstract pastel paintings and a string of small warm party lights.',
- 'warm dim ceiling', 'a low wooden sideboard against the back wall with a red runner, two candles, plates and a bowl of food.',
+ 'a window with a starry sky and red curtains, a wide open doorway near the middle showing the set dinner table in the next room with a white tablecloth, two candles, plates and a bowl of food, four framed abstract pastel paintings and a string of small warm party lights.',
+ 'warm dim ceiling', 'a plain wooden baseboard running straight across the back wall.',
  'a wide floor of matte medium-brown wooden planks in candle and lamp light', 'floorboards in soft shade'],
 ['02-griffith-park', LA, 'the Griffith Park overlook in Los Angeles at dusk',
  'the Griffith Observatory with its three copper domes on a brushy hill near the middle, the downtown skyline small and hazy on the horizon with windows just lighting up, and a big gnarled oak at one outer edge. The sky runs from violet through rose to warm peach.',

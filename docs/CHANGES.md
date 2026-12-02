@@ -1,3 +1,7 @@
+## bghdtwo1a (2026-12-02): Grump Hollow and dining room battle backgrounds: new prompts that put the pond and the dinner table behind the ground line
+
+Card c-bghd-two. Tom (08:10): "can you reject them with comments and then regenerate them and check again" (both were already rejected with notes in bghd1c). Different method after two misses (stop-loss): Grump Hollow's near shore becomes a low mossy bank running straight across the picture with the pond behind it; the dining room's table moves into the next room, seen through a wide doorway, and the foot of the wall is a plain baseboard. genreset set on both entries so the two rejects stop counting and the takes stay on xAI (2816 wide). Only these two prompts changed. Tests: battle_zones_test.py --quick, board_check.py.
+
 ## fix-rowcol1-play (2026-12-02): the party stands in slanted lines, one per row, so everyone shows
 
 Card c-fix-rowcol1-play (fix of rowcol1). Tom (06:38): "Now there is too much overlap and you can't see some characters. Using best practice in classic JRPG battle formations that use front and back row mechanics, propose and implement a solution that ensures each character is mostly visible in the default lineup stance. You may use spacing, staggering or any other layout technique". Not seen on the phone yet.

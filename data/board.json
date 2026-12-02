@@ -19130,7 +19130,8 @@
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukGq3n1yeZXNuPRp7yK",
     "opening": "\"So did June not pass your QA? If so, can you reject them with comments and then regenerate them and check again\""
-   }
+   },
+   "after": "t-bghd-gen"
   },
   {
    "id": "svc-art-bake",
