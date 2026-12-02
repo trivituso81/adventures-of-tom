@@ -8020,41 +8020,49 @@
    "wind": []
   },
   "move:kingdom_of_ten_thousand_blankets": {
-   "beats": [],
-   "effects": [
+   "beats": [
     {
-     "fx": [
-      {
-       "id": "setpiece_blanket_kingdom_castle",
-       "known": true,
-       "layer": "behind_units",
-       "params": null
-      }
-     ],
-     "impactMs": 3300,
-     "src": "p0",
-     "t": 3.567,
-     "tgts": 1
+     "b": "shield",
+     "phase": "move",
+     "t": 6.833,
+     "tgt": "p0"
+    },
+    {
+     "b": "shield",
+     "phase": "move",
+     "t": 6.833,
+     "tgt": "p1"
+    },
+    {
+     "b": "shield",
+     "phase": "move",
+     "t": 6.833,
+     "tgt": "p2"
+    },
+    {
+     "b": "shield",
+     "phase": "move",
+     "t": 6.833,
+     "tgt": "p3"
     }
    ],
-   "end": 7.9,
+   "effects": [],
+   "end": 10.967,
    "faults": [],
    "finished": true,
-   "hit": 3.567,
+   "hit": 1.297,
    "hold": [],
    "id": "move:kingdom_of_ten_thousand_blankets",
    "kind": "move",
-   "len": 7.3,
+   "len": 10.367,
    "loaded": true,
    "run": {
-    "budget": 7.1,
-    "hitAt": 3.55,
+    "budget": 10,
+    "hitAt": 1.28,
     "marks": {
-     "hold": 4.97,
-     "raise": 3.55,
-     "wonder": 1.42
+     "squeeze.peak": 1.92
     },
-    "noVideo": true
+    "noVideo": false
    },
    "sound": [
     {
@@ -8063,21 +8071,47 @@
     },
     {
      "name": "charge",
-     "t": 1.45
+     "t": 0.017
     },
     {
-     "name": "thud",
-     "t": 4.283
+     "name": "charge",
+     "t": 3.033
+    },
+    {
+     "name": "whoosh",
+     "t": 3.833
     },
     {
      "name": "ding",
-     "t": 4.483
+     "t": 6.233
+    },
+    {
+     "name": "heal",
+     "t": 7.633
     }
    ],
    "stage": [
     {
      "amp": null,
+     "do": "say",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.017,
+     "text": null
+    },
+    {
+     "amp": null,
      "do": "dim",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.017,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "spot",
      "dur": null,
      "id": null,
      "sfx": null,
@@ -8090,16 +8124,16 @@
      "dur": null,
      "id": null,
      "sfx": "charge",
-     "t": 1.45,
+     "t": 0.017,
      "text": null
     },
     {
      "amp": null,
-     "do": "drop",
+     "do": "glow",
      "dur": null,
-     "id": "rise",
+     "id": null,
      "sfx": null,
-     "t": 3.583,
+     "t": 3.033,
      "text": null
     },
     {
@@ -8107,17 +8141,71 @@
      "do": "sfx",
      "dur": null,
      "id": null,
-     "sfx": "thud",
-     "t": 4.283,
+     "sfx": "charge",
+     "t": 3.033,
      "text": null
     },
     {
-     "amp": 3,
-     "do": "shake",
-     "dur": 0.3,
+     "amp": null,
+     "do": "sprinkles",
+     "dur": null,
      "id": null,
      "sfx": null,
-     "t": 4.283,
+     "t": 3.033,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "fly",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.833,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "fly",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.833,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "whoosh",
+     "t": 3.833,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 4.833,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "pop",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 4.833,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "spot",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 4.833,
      "text": null
     },
     {
@@ -8126,7 +8214,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 4.483,
+     "t": 6.233,
      "text": null
     },
     {
@@ -8135,7 +8223,106 @@
      "dur": null,
      "id": null,
      "sfx": "ding",
-     "t": 4.483,
+     "t": 6.233,
+     "text": null
+    },
+    {
+     "amp": 3,
+     "do": "shake",
+     "dur": 0.4,
+     "id": null,
+     "sfx": null,
+     "t": 6.233,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "heart",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 6.833,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "status",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 6.833,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "heart",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 6.933,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "heart",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 7.133,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "glow",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 7.633,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "heal",
+     "t": 7.633,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "fly",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 8.233,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "fly",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 8.233,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "spot",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 8.233,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "dim",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 9.417,
      "text": null
     },
     {
@@ -8144,39 +8331,22 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 4.783,
-     "text": "LONG LIVE THE BLANKET KINGDOM"
-    },
-    {
-     "amp": null,
-     "do": "dim",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 6.533,
-     "text": null
+     "t": 9.417,
+     "text": "HUG!"
     }
    ],
    "ticks": [
     {
-     "name": "wonder",
-     "t": 1.437
-    },
-    {
-     "name": "raise",
-     "t": 3.567
-    },
-    {
-     "name": "hold",
-     "t": 4.987
+     "name": "squeeze.peak",
+     "t": 1.937
     }
    ],
    "video": [
     {
-     "a": 0.017,
-     "b": 7.267,
-     "k": "need",
-     "label": "No video yet: standing video"
+     "a": 0.617,
+     "b": 3.133,
+     "k": "video",
+     "label": "rose lamby hug"
     }
    ],
    "wind": []
@@ -10164,61 +10334,45 @@
     {
      "b": "shield",
      "phase": "move",
-     "t": 2.183,
+     "t": 5.233,
      "tgt": "p0"
     },
     {
      "b": "shield",
      "phase": "move",
-     "t": 2.183,
+     "t": 5.233,
      "tgt": "p1"
     },
     {
      "b": "shield",
      "phase": "move",
-     "t": 2.183,
+     "t": 5.233,
      "tgt": "p2"
     },
     {
      "b": "shield",
      "phase": "move",
-     "t": 2.183,
+     "t": 5.233,
      "tgt": "p3"
     }
    ],
-   "effects": [
-    {
-     "fx": [
-      {
-       "id": "setpiece_sofa_cushion_fort",
-       "known": true,
-       "layer": "unit_overlay",
-       "params": null
-      }
-     ],
-     "impactMs": 1950,
-     "src": "p0",
-     "t": 2.167,
-     "tgts": 1
-    }
-   ],
-   "end": 5.1,
+   "effects": [],
+   "end": 7.8,
    "faults": [],
    "finished": true,
-   "hit": 2.167,
+   "hit": 1.217,
    "hold": [],
    "id": "move:sofa_cushion_citadel",
    "kind": "move",
-   "len": 4.5,
+   "len": 7.2,
    "loaded": true,
    "run": {
-    "budget": 4.3,
-    "hitAt": 2.15,
+    "budget": 7,
+    "hitAt": 1.2,
     "marks": {
-     "lift": 1.075,
-     "sweep": 2.15
+     "call.raise": 1.648
     },
-    "noVideo": true
+    "noVideo": false
    },
    "sound": [
     {
@@ -10227,21 +10381,38 @@
     },
     {
      "name": "charge",
-     "t": 1.1
+     "t": 0.017
+    },
+    {
+     "name": "ding",
+     "t": 2.833
     },
     {
      "name": "thud",
-     "t": 2.183
+     "t": 5.233
+    },
+    {
+     "name": "heal",
+     "t": 5.933
     }
    ],
    "stage": [
     {
      "amp": null,
-     "do": "sfx",
+     "do": "say",
      "dur": null,
      "id": null,
-     "sfx": "charge",
-     "t": 1.1,
+     "sfx": null,
+     "t": 0.017,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "dim",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.017,
      "text": null
     },
     {
@@ -10249,8 +10420,80 @@
      "do": "sfx",
      "dur": null,
      "id": null,
+     "sfx": "charge",
+     "t": 0.017,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "glow",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 2.833,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "ding",
+     "t": 2.833,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "rain",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.433,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": "rise",
      "sfx": "thud",
-     "t": 2.183,
+     "t": 5.233,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "status",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 5.233,
+     "text": null
+    },
+    {
+     "amp": 3,
+     "do": "shake",
+     "dur": 0.3,
+     "id": null,
+     "sfx": null,
+     "t": 5.233,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "glow",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 5.933,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "heal",
+     "t": 5.933,
      "text": null
     },
     {
@@ -10259,26 +10502,31 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 2.183,
-     "text": "FORT TIME!"
+     "t": 6.233,
+     "text": "FORT!"
+    },
+    {
+     "amp": null,
+     "do": "dim",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 6.433,
+     "text": null
     }
    ],
    "ticks": [
     {
-     "name": "lift",
-     "t": 1.092
-    },
-    {
-     "name": "sweep",
-     "t": 2.167
+     "name": "call.raise",
+     "t": 1.665
     }
    ],
    "video": [
     {
-     "a": 0.017,
-     "b": 4.467,
-     "k": "need",
-     "label": "No video yet: standing video"
+     "a": 0.433,
+     "b": 2.95,
+     "k": "video",
+     "label": "rose lamby fort"
     }
    ],
    "wind": []

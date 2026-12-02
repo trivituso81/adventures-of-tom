@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:sofa_cushion_citadel",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "clip": "rose_citadel",
@@ -82,7 +82,184 @@
    {
     "fx": "setpiece_sofa_cushion_fort"
    }
-  ]
+  ],
+  "assembly": {
+   "assembling": true,
+   "budget": 7.0,
+   "parts": [
+    {
+     "id": "call",
+     "clip": "rose_lamby_fort",
+     "budget": 2.4,
+     "at": "home",
+     "start": 0.4,
+     "speed": 1.25,
+     "marks": {
+      "raise": {
+       "f": 0.52
+      }
+     }
+    }
+   ],
+   "timing": {
+    "approach": "stay"
+   },
+   "stage": {
+    "steps": [
+     {
+      "at": 0,
+      "do": "dim",
+      "amount": 0.45,
+      "in": 0.4
+     },
+     {
+      "at": 0,
+      "do": "sfx",
+      "sfx": "charge"
+     },
+     {
+      "at": {
+       "mark": "call.raise",
+       "plus": -0.9
+      },
+      "do": "say",
+      "kind": "lamby_fort"
+     },
+     {
+      "at": 2.8,
+      "do": "glow",
+      "on": "family",
+      "color": "#ffe9b0",
+      "dur": 0.8
+     },
+     {
+      "at": 2.8,
+      "do": "sfx",
+      "sfx": "ding"
+     },
+     {
+      "at": 3.4,
+      "do": "rain",
+      "on": "allies",
+      "asset": "rose/lambypillow",
+      "n": 8,
+      "dur": 1.8
+     },
+     {
+      "at": 5.2,
+      "do": "sfx",
+      "sfx": "thud",
+      "id": "rise"
+     },
+     {
+      "at": {
+       "step": "rise"
+      },
+      "do": "status",
+      "all": true
+     },
+     {
+      "at": 5.2,
+      "do": "shake",
+      "amp": 3,
+      "dur": 0.3
+     },
+     {
+      "at": 5.9,
+      "do": "glow",
+      "on": "family",
+      "color": "#bfe0ff",
+      "dur": 0.9
+     },
+     {
+      "at": 5.9,
+      "do": "sfx",
+      "sfx": "heal"
+     },
+     {
+      "at": 6.2,
+      "do": "words",
+      "text": "FORT!",
+      "where": "over:family",
+      "size": 2,
+      "color": "#ffe9b0",
+      "hold": 0.8
+     },
+     {
+      "at": 6.4,
+      "do": "dim",
+      "amount": 0,
+      "out": 0.5
+     }
+    ],
+    "lasting": [
+     {
+      "while": "pillow_fort",
+      "on": "carrier",
+      "do": "place",
+      "asset": "rose/cushionwall",
+      "enter": {
+       "at": {
+        "step": "rise"
+       },
+       "from": "behind",
+       "dur": 0.5
+      },
+      "exit": {
+       "do": "cross",
+       "to": "screen_right",
+       "lane": "floor",
+       "dur": 0.4
+      }
+     },
+     {
+      "while": "pillow_fort",
+      "on": "carrier",
+      "do": "hover",
+      "asset": "rose/lambypillow",
+      "amp": 3,
+      "rate": 1,
+      "enter": {
+       "at": {
+        "step": "rise"
+       },
+       "dur": 0.4
+      },
+      "exit": {
+       "do": "fly",
+       "to": "self",
+       "dur": 0.4
+      }
+     }
+    ],
+    "objects": {
+     "rose/cushionwall": {
+      "name": "Cushion wall",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.5
+      },
+      "entry": "stage-rose-cushionwall",
+      "prompt": "tools/art-library/prompts/stage-rose-cushionwall-v1.txt"
+     },
+     "rose/lambypillow": {
+      "name": "Lamb pillow",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.22
+      },
+      "entry": "stage-rose-lambypillow",
+      "prompt": "tools/art-library/prompts/stage-rose-lambypillow-v1.txt",
+      "refs": [
+       "art/raw/stage/rose-backuplamby.png"
+      ],
+      "words": "A plump pillow shaped like a fluffy white lamb with a pink bow tie"
+     }
+    }
+   }
+  }
  },
  "draft": null,
  "finished": null,
@@ -98,6 +275,12 @@
    "at": "2026-11-27T12:00:00-08:00",
    "by": "claude",
    "what": "movebench8: body.clip is the video the stage plays over (the old staging row's clip)"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-01T19:50:00-08:00",
+   "by": "claude",
+   "what": "cozyrosie3: assembly from Tom's own fal clip (Rose raises both lambs): hush, call, glow, pillow rain on the family, wall and lookout pillows, shield glow, FORT! tag"
   }
  ]
 }

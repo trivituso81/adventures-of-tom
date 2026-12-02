@@ -351,8 +351,8 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Famil
   for(const b of beats) if(/^r\d+$/.test(b.g)) { let R=reacts.find(r=>r.g===b.g); if(!R) reacts.push(R={g:b.g,beats:[]}); R.beats.push(b); }
   const hits=[]; for(const s of swings) hits.push({swing:s,beats:beats.filter(b=>b.g===s.g&&b.t!=='swing')});
   // A move with no hits (a pass, a ward, a revive) shows its effects when the pose lands, not before: only the cost shows at once.
-  const late=swings.length?[]:pre.filter(b=>b.t!=='act'&&!(b.t==='pep'&&b.n<0));
-  const held=(SR&&b3gReady(SR)&&typeof b3gHolds==='function'&&b3gHolds(SR))?pre.filter(b=>b.t==='status'):[];   // candystagea: a stage row with a `status` step shows these itself, when the buff lands
+  const held=(SR&&b3gReady(SR)&&typeof b3gHolds==='function'&&b3gHolds(SR))?pre.filter(b=>b.t==='status'||(b3gHoldsAll(SR)&&(b.t==='shield'||b.t==='heal'||b.t==='cleanse'))):[];   // cozyrosie3: a `status` step with all:true holds the shields, heals and cleanses too   // candystagea: a stage row with a `status` step shows these itself, when the buff lands
+  const late=swings.length?[]:pre.filter(b=>b.t!=='act'&&!(b.t==='pep'&&b.n<0)&&!held.includes(b));
   for(const b of pre) if(!late.includes(b)&&!held.includes(b)) b3Show(b);
   const src=head.src,who=b3Name(src);
   b3Say(who+(head.foe?' uses ':': ')+head.name+(head.free?', for free.':'.'));

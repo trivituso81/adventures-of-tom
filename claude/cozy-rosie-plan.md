@@ -43,3 +43,7 @@ NEW EFFECT (option B "Big Squeeze", approved): every family member heals 30%, de
 ## Built notes: cozyrosie2 (2026-12-01)
 
 Lamby Bop and Lamby Launch are built from Tom's own clips (docs/CHANGES.md "cozyrosie2"). Lengths on screen: Bop about 2.0 s (run .4 + 1.2 + .4), Launch throw 2.6 s then the next-turn tackle about 2.1 s, shorter than the 4 s and 5 s targets because Tom's videos are that long; slow a part with `parts[].speed` if he wants it bigger. Heart and glow are drawn by the game; the thrown Lamby is cut from the throw video. No P1/P2 pictures or seeds were attached, so the pictures lists are empty.
+
+## Built notes: cozyrosie3 (2026-12-01)
+
+Fort Lamby and Lamby Group Hug are built from Tom's own clips (docs/CHANGES.md "cozyrosie3"). Fort: about 7.1 s. Hug: 10 s set piece, the effect is Big Squeeze (rules changed in `data/b3-kit-rose.js`). The pictures O1 to O3 are Art Library entries `stage-rose-lambypillow`, `stage-rose-lambyarms`, `stage-rose-backuparms` (card t-lambypics); the P1 and P2 pictures were not needed because his videos exist. The dropped Lamby in Launch now stands on the ground in front of the monster.

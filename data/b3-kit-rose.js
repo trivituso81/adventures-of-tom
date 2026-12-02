@@ -88,15 +88,15 @@ B3_SKILLS.sofa_cushion_citadel={id:'sofa_cushion_citadel',vibe:'rose_cozy',slot:
   effects:[{op:'shield',pct:.25,to:'allies'},{op:'status',id:'pillow_fort',to:'allies'}],line:null,
   short:'Shields the whole family. Nobody gets pushed back.',
   desc:'Rose sets Lamby and Backup Lamby down as lookouts on a pillow fort: every family member gets a shield of 25% of their HP and cannot be pushed back on the turn bar for 3 turns. Rose needs 3 rounds before she can build it again.'};
-// Lamby Group Hug (was Kingdom of Ten-Thousand Blankets; Grand Capstone): one family member heals 60% and is cleansed now; the Sizzle wave comes when Rose's next turn
-// begins (my calls: heavy Sizzle at the all-monsters share, the same as Fifty-Year Dust Tsunami).
+// Lamby Group Hug (was Kingdom of Ten-Thousand Blankets; Grand Capstone): Big Squeeze (Tom approved, cozyrosie3): every family member heals 30%, is cleansed and gets a shield of 20% of their HP now;
+// the Sizzle wave comes when Rose's next turn begins (my calls: heavy Sizzle at the all-monsters share, the same as Fifty-Year Dust Tsunami).
 B3_SKILLS.kingdom_of_ten_thousand_blankets={id:'kingdom_of_ten_thousand_blankets',vibe:'rose_cozy',slot:'cap',name:'Lamby Group Hug',pep:5,flavor:['sizzle'],power:0,hits:0,
-  target:'family',tags:[],composure:0,
-  effects:[{op:'heal',pct:.60,to:'target'},{op:'cleanse',to:'target'},{op:'status',id:'blanket_castle',to:'self'},
+  target:'self',tags:[],composure:0,
+  effects:[{op:'heal',pct:.30,to:'allies'},{op:'cleanse',to:'allies'},{op:'shield',pct:.20,to:'allies'},{op:'status',id:'blanket_castle',to:'self'},
     {op:'later',name:'Warmth Wave',who:'foes',effects:[{op:'damage',flavor:['sizzle'],power:'heavy',aoe:true,to:'foes'}]}],
   line:null,
-  short:'Big heal for one family member, then a hit on every monster.',
-  desc:'Lamby and Backup Lamby grow huge and hug one family member: they heal 60% of their HP and every debuff on them clears. When Rose’s next turn begins, the warmth of the hug rolls out as a Sizzle wave that hits every monster.'};
+  short:'Heals and shields the family, then hits every monster.',
+  desc:'Lamby and Backup Lamby grow huge and hug the whole family: everyone heals 30% of their HP, every debuff clears and everyone gets a shield of 20% of their HP. When Rose\u2019s next turn begins, the warmth of the hug rolls out as a Sizzle wave that hits every monster.'};
 
 // ---- Prankster (third Vibe, stage 19; sig 0) ----
 B3_VIBES.rose_prank={id:'rose_prank',owner:'rose',name:'Prankster',sig:0,lean:'tempo',

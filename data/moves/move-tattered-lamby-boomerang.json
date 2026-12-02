@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:tattered_lamby_boomerang",
- "rev": 5,
+ "rev": 6,
  "live": {
   "body": {
    "clip": "rose_boomerang",
@@ -198,7 +198,7 @@
      {
       "while": "lamby_stuck",
       "on": "carrier",
-      "do": "hover",
+      "do": "place",
       "asset": "rose/lambythrow",
       "enter": {
        "at": {
@@ -211,9 +211,7 @@
        "do": "fly",
        "to": "self",
        "dur": 0.4
-      },
-      "amp": 3,
-      "rate": 1
+      }
      }
     ],
     "objects": {
@@ -222,7 +220,7 @@
       "kind": "prop",
       "bg": "magenta",
       "size": {
-       "h": 0.3
+       "h": 0.4
       },
       "entry": "stage-rose-lamby"
      }

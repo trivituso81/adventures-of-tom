@@ -34918,6 +34918,66 @@
     "bg": "magenta",
     "px": 384
    }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-rose-lambyarms",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Lamby, arms wide (rose, kingdom of ten thousand blankets)",
+   "ar": "1:1",
+   "refs": [
+    "art/raw/stage/rose-lambythrow.png"
+   ],
+   "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture of the plush lamb (the reference, for the drawing style and the lamb's look). Nothing else.\n\nMake one new picture: LAMBY alone, the plush lamb in the reference (old and well loved: dingy grey-beige matted wool, a faded square patch on the tummy, one ear worn thin and droopy, one button eye a different color from the other, a faded pink bow tie loose and crooked). Seen from the front, standing upright on two stubby legs, both stubby arms stretched wide open as if about to give a big hug, a happy open mouth. The same hand-drawn colored pencil and ink drawing style as the reference. Flat pure magenta (hex FF00FF) background, edge to edge, the lamb centered and filling most of the picture. Crisp, clean outlines all the way around so it can be cut out. No girl, no other objects, no glow, no blur, no shadow, no text.\n\nFamily friendly for ages 6 and up.\n",
+   "stage": {
+    "key": "rose/lambyarms",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-rose-backuparms",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Backup Lamby, arms wide (rose, kingdom of ten thousand blankets)",
+   "ar": "1:1",
+   "refs": [
+    "art/raw/stage/rose-backuplamby.png"
+   ],
+   "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture of the plush lamb (the reference, for the drawing style and the lamb's look). Nothing else.\n\nMake one new picture: BACKUP LAMBY alone, the plush lamb in the reference (new: bright clean white fluffy wool, both ears perky, two matching shiny black button eyes, a crisp bright pink bow tie). Seen from the front, standing upright on two stubby legs, both stubby arms stretched wide open as if about to give a big hug, a happy open mouth. The same hand-drawn colored pencil and ink drawing style as the reference. Flat pure magenta (hex FF00FF) background, edge to edge, the lamb centered and filling most of the picture. Crisp, clean outlines all the way around so it can be cut out. No girl, no other objects, no glow, no blur, no shadow, no text.\n\nFamily friendly for ages 6 and up.\n",
+   "stage": {
+    "key": "rose/backuparms",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-rose-lambypillow",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Lamb pillow (rose, sofa cushion citadel)",
+   "ar": "1:1",
+   "refs": [
+    "art/raw/stage/rose-backuplamby.png"
+   ],
+   "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture of the plush lamb (the reference, for the drawing style and the lamb's look). Nothing else.\n\nMake one new picture: a single plump square-ish pillow made to look like BACKUP LAMBY, the lamb in the reference: bright clean white fluffy wool, perky ears, two shiny black button eyes, a crisp bright pink bow tie, seen from the front, sitting upright. The same hand-drawn colored pencil and ink drawing style as the reference. Flat pure magenta (hex FF00FF) background, edge to edge, the pillow centered and filling most of the picture. Crisp, clean outlines all the way around so it can be cut out. No girl, no other objects, no glow, no blur, no shadow, no text.\n\nFamily friendly for ages 6 and up.\n",
+   "stage": {
+    "key": "rose/lambypillow",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
   }
  ]
 }

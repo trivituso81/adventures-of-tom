@@ -87,16 +87,17 @@ module.exports=function(T) {
     roundStart(F,[]); mk(rose,rose,20); b=brk(f0,rose,60); ok(has(b,'react',x=>x.src===rose.key),'a shield on Rose herself counts'); });
   noCrit(()=>{ const {F,rose,grace,f0}=fight({}); addShield(F,grace,20,{src:rose}); const c={F,actor:f0,src:f0,targets:[grace],hit:[],beats:[],g:0,detonated:{},reacted:{},tags:['melee'],ledger:{}}; hurt(F,c,grace,60,{src:f0.key}); runReactions(F,c.beats); ok(!has(c.beats,'react'),'without the Quirk: nothing'); });
 
-  // 120. Kingdom of Ten-Thousand Blankets: heals 60% and cleanses now, a Sizzle wave on every monster when Rose's next turn begins
-  noCrit(()=>{ const {F,rose,grace,f0,f1}=fight(); rose.pep=10; grace.hp=Math.round(grace.maxHp*.2); add(F,grace,'slow',{src:f0}); const hp0=grace.hp;
-    const b=go(F,rose,'kingdom_of_ten_thousand_blankets',grace.key),want=Math.round(grace.maxHp*.6*mult(rose,'healGiven'));
-    ok(grace.hp===Math.min(grace.maxHp,hp0+want)&&!grace.st.slow&&rose.pep===5,'Grace heals 60% ('+want+') and the debuff clears, 5 Pep: '+grace.hp);
+  // 120. Lamby Group Hug (Big Squeeze): the whole family heals 30%, is cleansed and shielded 20% now, a Sizzle wave on every monster when Rose's next turn begins
+  noCrit(()=>{ const {F,rose,grace,tom,f0,f1}=fight(); rose.pep=10; grace.hp=Math.round(grace.maxHp*.2); tom.hp=Math.round(tom.maxHp*.5); add(F,grace,'slow',{src:f0}); const gh0=grace.hp,th0=tom.hp;
+    const b=go(F,rose,'kingdom_of_ten_thousand_blankets',rose.key),gw=Math.round(grace.maxHp*.3*mult(rose,'healGiven')),tw=Math.round(tom.maxHp*.3*mult(rose,'healGiven'));
+    ok(grace.hp===Math.min(grace.maxHp,gh0+gw)&&tom.hp===Math.min(tom.maxHp,th0+tw)&&!grace.st.slow&&rose.pep===5,'everyone heals 30% (Grace +'+gw+', Tom +'+tw+') and the debuff clears, 5 Pep: '+grace.hp);
+    ok([rose,grace,tom].every(m=>m.shields.length===1&&m.shields[0].amt===Math.round(m.maxHp*.2*mult(rose,'healGiven'))),'every family member has a shield of 20% of their HP: '+J([rose,grace,tom].map(m=>m.shields.map(x=>x.amt))));
     ok(!!rose.st.blanket_castle&&F.later.length===1&&!hits(b).length,'the castle stands on Rose and the wave waits: no damage yet');
     const t=[]; beginTurn(F,rose,t); const w=hits(t);
     ok(has(t,'react',x=>x.name==='Warmth Wave')&&w.length===2&&w.every(x=>x.flavor==='sizzle'),'her next turn begins: a Sizzle wave hits both monsters '+J(w.map(x=>x.dmg)));
     ok(w.find(x=>x.tgt==='f0').dmg===Math.round(stat(rose,'atk')*PW.heavy*RULES.aoeShare*100/(100+def(f0))),'heavy at the all-monsters share: '+w[0].dmg+' (the Toasty it leaves is a Prime, not extra damage)');
     ok(!rose.st.blanket_castle&&F.later.length===0,'and the castle is gone'); });
-  noCrit(()=>{ const {F,rose,grace,f0,f1}=fight(); rose.pep=10; go(F,rose,'kingdom_of_ten_thousand_blankets',grace.key); f0.hp=0; koCheck(F,{beats:[],g:0}); const t=[]; beginTurn(F,rose,t);
+  noCrit(()=>{ const {F,rose,grace,f0,f1}=fight(); rose.pep=10; go(F,rose,'kingdom_of_ten_thousand_blankets',rose.key); f0.hp=0; koCheck(F,{beats:[],g:0}); const t=[]; beginTurn(F,rose,t);
     ok(hits(t).length===1&&hits(t)[0].tgt==='f1','the wave hits the monsters that are still there'); });
 
   // 121. Forty Years a Nurse: half of the healing that goes past full HP becomes a shield, 25% of Max HP at most

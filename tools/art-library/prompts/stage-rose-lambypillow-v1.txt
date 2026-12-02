@@ -1,0 +1,7 @@
+IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.
+
+ATTACH: the picture of the plush lamb (the reference, for the drawing style and the lamb's look). Nothing else.
+
+Make one new picture: a single plump square-ish pillow made to look like BACKUP LAMBY, the lamb in the reference: bright clean white fluffy wool, perky ears, two shiny black button eyes, a crisp bright pink bow tie, seen from the front, sitting upright. The same hand-drawn colored pencil and ink drawing style as the reference. Flat pure magenta (hex FF00FF) background, edge to edge, the pillow centered and filling most of the picture. Crisp, clean outlines all the way around so it can be cut out. No girl, no other objects, no glow, no blur, no shadow, no text.
+
+Family friendly for ages 6 and up.

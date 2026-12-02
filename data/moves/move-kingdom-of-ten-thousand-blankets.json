@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:kingdom_of_ten_thousand_blankets",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
    "clip": "rose_kingdom",
@@ -129,7 +129,292 @@
    {
     "fx": "setpiece_blanket_kingdom_castle"
    }
-  ]
+  ],
+  "assembly": {
+   "assembling": true,
+   "budget": 10,
+   "parts": [
+    {
+     "id": "squeeze",
+     "clip": "rose_lamby_hug",
+     "budget": 2.4,
+     "at": "home",
+     "start": 0.6,
+     "speed": 1.25,
+     "marks": {
+      "peak": {
+       "f": 0.55
+      }
+     }
+    }
+   ],
+   "timing": {
+    "approach": "stay"
+   },
+   "stage": {
+    "steps": [],
+    "setpiece": {
+     "dur": 10,
+     "dim": 0.75,
+     "steps": [
+      {
+       "at": 0,
+       "do": "dim",
+       "amount": 0.75,
+       "in": 0.6
+      },
+      {
+       "at": 0,
+       "do": "spot",
+       "amount": 0.6,
+       "rgb": "255,200,120",
+       "in": 0.6
+      },
+      {
+       "at": 0,
+       "do": "sfx",
+       "sfx": "charge"
+      },
+      {
+       "at": {
+        "mark": "squeeze.peak",
+        "plus": -1.1
+       },
+       "do": "say",
+       "kind": "lamby_hug"
+      },
+      {
+       "at": 3.0,
+       "do": "glow",
+       "on": "family",
+       "color": "#ffd27a",
+       "dur": 0.8
+      },
+      {
+       "at": 3.0,
+       "do": "sfx",
+       "sfx": "charge"
+      },
+      {
+       "at": 3.0,
+       "do": "sprinkles",
+       "n": 50,
+       "dur": 0.8
+      },
+      {
+       "at": 3.8,
+       "do": "fly",
+       "asset": "rose/lambyarms",
+       "from": "hand",
+       "to": "screen_center",
+       "dx": -140,
+       "dur": 1.0,
+       "grow": [
+        0.3,
+        7
+       ],
+       "arc": 30
+      },
+      {
+       "at": 3.8,
+       "do": "fly",
+       "asset": "rose/backuparms",
+       "from": "hand",
+       "to": "screen_center",
+       "dx": 140,
+       "dur": 1.0,
+       "grow": [
+        0.3,
+        7
+       ],
+       "arc": 30
+      },
+      {
+       "at": 3.8,
+       "do": "sfx",
+       "sfx": "whoosh"
+      },
+      {
+       "at": 4.8,
+       "do": "pop",
+       "asset": "rose/lambyarms",
+       "on": "screen_center",
+       "dx": -140,
+       "hold": 2.0,
+       "grow": [
+        7,
+        7.6
+       ]
+      },
+      {
+       "at": 4.8,
+       "do": "pop",
+       "asset": "rose/backuparms",
+       "on": "screen_center",
+       "dx": 140,
+       "hold": 2.0,
+       "grow": [
+        7,
+        7.6
+       ]
+      },
+      {
+       "at": 4.8,
+       "do": "spot",
+       "amount": 0.95,
+       "rgb": "255,230,160",
+       "in": 0.8
+      },
+      {
+       "at": 6.2,
+       "do": "flash",
+       "color": "#fff1cb",
+       "dur": 0.5
+      },
+      {
+       "at": 6.2,
+       "do": "sfx",
+       "sfx": "ding"
+      },
+      {
+       "at": 6.2,
+       "do": "shake",
+       "amp": 3,
+       "dur": 0.4
+      },
+      {
+       "at": 6.8,
+       "do": "heart",
+       "from": "screen_center",
+       "to": "family",
+       "dur": 0.9,
+       "arc": 60,
+       "h": 26
+      },
+      {
+       "at": 6.9,
+       "do": "heart",
+       "from": "screen_center",
+       "to": "family",
+       "dur": 0.9,
+       "arc": 40,
+       "h": 20
+      },
+      {
+       "at": 7.1,
+       "do": "heart",
+       "from": "screen_center",
+       "to": "family",
+       "dur": 0.9,
+       "arc": 80,
+       "h": 22
+      },
+      {
+       "at": 7.6,
+       "do": "glow",
+       "on": "family",
+       "color": "#ff9ec2",
+       "dur": 1.0
+      },
+      {
+       "at": 7.6,
+       "do": "sfx",
+       "sfx": "heal"
+      },
+      {
+       "at": 8.2,
+       "do": "fly",
+       "asset": "rose/lambyarms",
+       "from": "screen_center",
+       "to": "hand",
+       "dx": 0,
+       "dur": 1.0,
+       "grow": [
+        7.6,
+        0.3
+       ]
+      },
+      {
+       "at": 8.2,
+       "do": "fly",
+       "asset": "rose/backuparms",
+       "from": "screen_center",
+       "to": "hand",
+       "dx": 0,
+       "dur": 1.0,
+       "grow": [
+        7.6,
+        0.3
+       ]
+      },
+      {
+       "at": 8.2,
+       "do": "spot",
+       "amount": 0,
+       "out": 0.8
+      },
+      {
+       "at": 9.4,
+       "do": "dim",
+       "amount": 0,
+       "out": 0.6
+      },
+      {
+       "at": 9.4,
+       "do": "words",
+       "text": "HUG!",
+       "where": "over:family",
+       "size": 3,
+       "color": "#ffe9b0",
+       "hold": 0.8
+      },
+      {
+       "at": 6.8,
+       "do": "status",
+       "all": true
+      }
+     ]
+    },
+    "lasting": [
+     {
+      "while": "blanket_castle",
+      "on": "self",
+      "do": "glow",
+      "color": "#ffd27a"
+     }
+    ],
+    "objects": {
+     "rose/lambyarms": {
+      "name": "Lamby, arms wide",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.9
+      },
+      "entry": "stage-rose-lambyarms",
+      "prompt": "tools/art-library/prompts/stage-rose-lambyarms-v1.txt",
+      "refs": [
+       "art/raw/stage/rose-lambythrow.png"
+      ],
+      "words": "Lamby, the grey-beige plush lamb, standing with both arms stretched wide for a hug"
+     },
+     "rose/backuparms": {
+      "name": "Backup Lamby, arms wide",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.9
+      },
+      "entry": "stage-rose-backuparms",
+      "prompt": "tools/art-library/prompts/stage-rose-backuparms-v1.txt",
+      "refs": [
+       "art/raw/stage/rose-backuplamby.png"
+      ],
+      "words": "Backup Lamby, the bright white plush lamb, standing with both arms stretched wide for a hug"
+     }
+    }
+   }
+  }
  },
  "draft": null,
  "finished": null,
@@ -151,6 +436,12 @@
    "at": "2026-12-01T03:20:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-01T19:50:00-08:00",
+   "by": "claude",
+   "what": "cozyrosie3: Capstone from Tom's own fal clip (Rose squeezes both lambs): lights down, squeeze, charge, two lamb spirits grow to fill the screen, flash, hearts to the whole family, return, HUG! tag (Big Squeeze)"
   }
  ]
 }

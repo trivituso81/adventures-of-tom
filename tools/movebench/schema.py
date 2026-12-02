@@ -8,7 +8,7 @@ LIB=os.path.join(ROOT,'data','stage2','vfx-library-v11.json')
 EXTRA_FX=['vfx_red_stud_led_ping']
 MOTIONS=['strike','cast','throw','give']
 STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','cutin','say','status','guest','spot','sprinkles','music','cam','stepout','hop','wash','launch','shadow','scoop','conehat','detonate','heart']   # sundaestack1: the drawn show of Ice Cream Fling (engine/b3-sundae.js): cam (a zoom about the mover, a tug), streak, shadow, scoop (a drawn scoop that stacks on its monster), conehat, detonate; candystageb: spot (a spotlight on the mover), sprinkles (a rain of them over the whole screen), music (a Music Library track plays as a jingle); candystagea: status (the move shows its held status beat now) and guest (another person stands beside the mover and plays her own videos); movefile1; nerdstoss1: say (the mover speaks one of their lines): freeze (a hold on one hit) and cutin (the close-up banner)
-ON_WORDS=['auto','target','each_target','self','each_ally','field','most_hurt']
+ON_WORDS=['auto','target','each_target','self','each_ally','field','most_hurt','family']
 APPROACH=['auto','stay','run']
 SECTIONS=['start','body','timing','stage','effects','answer','note','assembly']
 WHO_PARAMS={'chainTargets','dualFlavor','targetIds','targetId','allyIds','targetAllyIds','targetAllyId','startPos','endPos','targetEnemyId','rewindAllyId','offenderEnemyId'}
@@ -164,12 +164,18 @@ def check_stage(st,path,C,E,W):
             if s.get('do')=='foe' and any(k in s for k in ('sy','sx','dy')) and not(s.get('react')=='squash' and isnum(s.get('sy')) and .4<=s['sy']<=1 and isnum(s.get('sx',1)) and 1<=s.get('sx',1)<=1.6 and isnum(s.get('dy',0)) and 0<=s.get('dy',0)<=24): E.append(q+': a squash names sy (0.4 to 1), sx (1 to 1.6) and dy (0 to 24 pixels)')
             if 'axis' in s and not(s.get('do')=='shake' and s['axis'] in ('x','y')): E.append(q+'.axis: x or y, on a shake')
             if 'story' in s and not(s.get('do')=='cutin' and s['story'] is True): E.append(q+'.story: true, on a cut-in (storybook lettering, the bust inside the band)')
-            if 'grow' in s and not(s.get('do')=='shadow' and isnum(s['grow']) and .05<=s['grow']<=2): E.append(q+'.grow: seconds, on a shadow step')
+            if 'grow' in s:   # cozyrosie3: on a fly or pop step grow is [from, to], the share of the picture's size at the start and at the end
+                if s.get('do') in ('fly','pop'):
+                    if not(isinstance(s['grow'],list) and len(s['grow'])==2 and all(isnum(x) and .05<=x<=12 for x in s['grow'])): E.append(q+'.grow: [from, to], each from 0.05 to 12, on a fly or pop step')
+                elif not(s.get('do')=='shadow' and isnum(s['grow']) and .05<=s['grow']<=2): E.append(q+'.grow: seconds, on a shadow step')
+            for kk in ('dx','dy'):
+                if kk in s and s.get('do') in ('fly','pop') and not(isnum(s[kk]) and -300<=s[kk]<=300): E.append('%s.%s: pixels off the point, on a fly or pop step (-300 to 300)'%(q,kk))
             if 'solo' in s and not(s.get('do')=='dim' and s['solo'] is True): E.append(q+'.solo: true, on a dim step (the dim covers the other family members)')
             if 'rgb' in s and s.get('do')!='wash' and not(s.get('do')=='spot' and isinstance(s['rgb'],str) and re.match(r'^\d{1,3},\d{1,3},\d{1,3}$',s['rgb'])): E.append(q+'.rgb: the spotlight colour as r,g,b')
             if s.get('do')=='cutin' and not s.get('asset'): E.append(q+'.asset: a cut-in needs the object that is its close-up picture')
             if s.get('do')=='music' and not(s.get('stop') is True or (isinstance(s.get('track'),str) and re.match(r'^[a-z0-9_]+$',s['track']))): E.append(q+'.track: a music step names a Music Library track id, or has stop: true')
             if s.get('do')=='say' and not(isinstance(s.get('kind'),str) and s['kind']): E.append(q+'.kind: a say step names the line kind (a key of the mover in data/lines.js)')
+            if 'all' in s and not(s.get('do')=='status' and s['all'] is True): E.append(q+'.all: true, on a status step (it also shows the shields, heals and cleanses of the move)')
             if 'who' in s and not(s.get('do')=='say' and isinstance(s['who'],str) and re.match(r'^[a-z][a-z_]*$',s['who'])): E.append(q+'.who: only a say step has it, the id of another speaker of data/lines.js')
             if 'if_carrier' in s and s['if_carrier'] is not True: E.append(q+'.if_carrier: true (the step runs only when a family member got the buff)')
             if s.get('do')=='guest':   # candystagea
@@ -227,7 +233,7 @@ def check_stage(st,path,C,E,W):
         q='%s.objects.%s'%(path,oid)
         if not isinstance(o,dict): E.append(q+': must be an object'); continue
         for k in o:
-            if k not in ('name','kind','bg','size','loop','entry','prompt','motion','words','video','px','group'): E.append('%s: unknown field %s'%(q,k))
+            if k not in ('name','kind','bg','size','loop','entry','prompt','motion','words','video','px','group','refs'): E.append('%s: unknown field %s'%(q,k))
         if o.get('kind') not in ('prop','obj'): E.append(q+'.kind: prop or obj')
         if o.get('bg') not in ('magenta','black','flat','flatkey'): E.append(q+'.bg: magenta, black or flat (a picture on another flat colour, icfinisher1)')
         sz=o.get('size')

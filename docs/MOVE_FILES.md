@@ -90,3 +90,7 @@ Stills they need: `rose/sugarburst`, and for Ice Cream Fling `rose/cone` (cut fr
 ## `assembly.later` and the `heart` step (cozyrosie2)
 
 A move with a `later` op (its second half plays at the start of the mover's next turn) can give that half its own timeline: `assembly.later` has the same shape as `assembly` (`parts`, `timing`, `stage`). The game plays it when every clip of it is baked (`msLaterRow`); the hits of that group are the `timing.hits`. One level only: no `later` inside a `later`. Steps may use the anchor `most_hurt` (the family member with the lowest HP share, the heal's pick) and the step `heart` (`from`, `to`, `dur`, `arc`, `h`: a heart the game draws, no picture). Examples: `data/moves/move-pocket-pretzel-and-pat.json`, `move-tattered-lamby-boomerang.json`.
+
+## `family`, `grow`, `all` (cozyrosie3)
+
+`family` is an anchor word like `each_ally`, but it includes the mover: `glow`, `heart` (`to: family`), `rain` (`on: allies`) and `words` (`over:family`) use it. A `fly` or `pop` step may carry `grow: [from, to]` (the share of the picture's size at the start and end of its stay) and `dx`, `dy` (pixels off its point). A `status` step with `all: true` also holds the move's shields, heals and cleanses until that step. Worked examples: Fort Lamby and Lamby Group Hug (`data/moves/`).

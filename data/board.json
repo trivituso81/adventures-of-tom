@@ -17069,7 +17069,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Build Fort Lamby and the Lamby Group Hug Capstone",
-   "next": "Starts after c-cozyrosie2 ships, when Tom pastes the prompt with picture P1 and clips 4 and 5 attached. The lamb pillow and the two lamb pictures are Art Library entries for Tom's Generate tap.",
+   "next": "Shipped as cozyrosie3: Fort Lamby and Lamby Group Hug play from Tom's own clips; the three Lamby pictures wait for Tom's Generate taps (card t-lambypics).",
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01",
@@ -17095,9 +17095,13 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom (19:20): \"but i gave you all new animations for all the Lamby moves\"; (19:32) \"you were supposed to make art gallery entries for teh missing graphics\"; (19:35) \"in Lamby Launch, lamby is floating over the enemy's head when instead it should be sitting in front of the enemy, in the spot where rose should retrieve him\". Built Fort Lamby and Lamby Group Hug from his two clips, added Art Library entries stage-rose-lambypillow, stage-rose-lambyarms and stage-rose-backuparms, and moved the dropped Lamby to the ground in front of the monster."
     }
    ],
-   "after": "nothing for Tom: end"
+   "after": "t-lambypics"
   },
   {
    "id": "b-board-lambyprompt",
@@ -17636,6 +17640,63 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "t-lambypics",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "pictures",
+   "fyi": true,
+   "title": "Generate the three Lamby pictures for Fort and Hug",
+   "next": "Open ADMIN > ART LIBRARY > Props > Battle stage, open stage-rose-lambypillow, stage-rose-lambyarms and stage-rose-backuparms, press Generate on each (each shows its price first), then Approve or Reject. Until you approve them the moves show pink NOT FINAL boxes where the pictures go.",
+   "blocks": [],
+   "done_when": {
+    "art_approved": [
+     "stage-rose-lambypillow",
+     "stage-rose-lambyarms",
+     "stage-rose-backuparms"
+    ]
+   },
+   "links": [
+    {
+     "to": "art",
+     "ids": [
+      "stage-rose-lambypillow",
+      "stage-rose-lambyarms",
+      "stage-rose-backuparms"
+     ],
+     "label": "Open the three Lamby pictures"
+    }
+   ],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added with c-cozyrosie3: the lamb pillow (Fort Lamby rain and lookouts), Lamby with arms wide and Backup Lamby with arms wide (the two lamb spirits of the Group Hug)."
+    }
+   ]
+  },
+  {
+   "id": "t-lambyplay2",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "play",
+   "fyi": true,
+   "where": "phone",
+   "title": "Look at Fort Lamby, Group Hug and the fixed Launch",
+   "next": "Open Admin > Battle Guide > Rose, then Fort Lamby, Lamby Group Hug and Lamby Launch, press Play on each. Fort Lamby: both lambs go up, pillows rain on the family, a wall and FORT tags appear. Group Hug: the screen dims, two big lamb boxes fill it, hearts go to everyone, then HUG. Launch: Lamby sits on the ground in front of the monster until Rose grabs him. Report anything off with the pencil tab.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added with c-cozyrosie3."
+    }
+   ]
   }
  ],
  "sessions": [
