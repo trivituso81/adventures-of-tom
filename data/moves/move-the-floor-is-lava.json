@@ -49,6 +49,9 @@
       ]
      },
      "marks": {
+      "start": {
+       "f": 0
+      },
       "box": {
        "f": 0.375
       },
@@ -272,7 +275,7 @@
       "sfx": "pickup"
      },
      {
-      "at": "present.line",
+      "at": "present.start",
       "do": "say",
       "kind": "nerds_have"
      },
