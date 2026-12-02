@@ -1,3 +1,13 @@
+## ch10write (2026-12-02): chapter 10 is written as a script (draft 1), with its pitches and the reviewer's marks; nothing is built into the game
+
+Card c-ch10write. Tom (2026-12-01): "write the rest of the chapters now so the game and story structure are complete." Chapters are written tonight in parallel, one per conversation; cuts are a second pass after the last one.
+
+- claude/story-ch10-pitches.md: 11 scenes, the one funny thing in each, and what the chapter deliberately does not do.
+- claude/story-ch10-draft1.md: the script in the chapter 2 format (status, what happens, what the family knows, calls made, scenes with action lines, delivery notes, voice scripts, facts table, engine and art list, assumptions about chapters 9 and 11, carry list for chapter 11). Story: Tom's own plane frozen at Gate Zero, the gate's departures board (the Last Call) won over when Rose reads her, Tom rebooked for Thursday, the family's first sight of the man with the camera (from behind), and the player alone sees him board for Los Angeles holding a girl's hand.
+- claude/story-ch10-loop.md: method v2 loop. 93 candidates in 31 slots over three rounds, every one scored by a separate reviewer agent with fresh context against line rules 1 to 16, the speakers' Never rules and pair rules from the live Voice Studio database, the benchmark and Tom's edits. Its marks are in the file.
+- Counts: 56 spoken lines (target 60 to 75: missed on purpose, rounds 2 and 3 found only padding past 56; stop-loss). Copy check against bank.txt, old.txt, data/scenes*.js and the earlier chapter files: only family phrases and everyday words shared. Voice scripts checked word for word against the lines. No em dashes. The red pen pass was not run (the card says not to).
+- Not touched: chapters 1 to 3, any other chapter's files, engine/, data/ (except the board card).
+
 ## ch5write (2026-12-02): chapter 5 written from scratch as a script (62 lines, 11 scenes); nothing built into the game
 
 Card c-ch5write. Tom (2026-12-01): "write the rest of the chapters now so the game and story structure are complete. Dialogue cuts and tightening are a second pass over all chapters after the last one is written." Written tonight in parallel with the other chapters; Tom was asleep, so every call is recorded in the files.
