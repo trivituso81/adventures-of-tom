@@ -988,8 +988,14 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | story-ch10-loop.md | Chapter 10 writing loop: candidates and the reviewer's marks (card c-ch10write, 2026-12-01 night) | 2026-12-01 |
 | story-ch10-pitches.md | Chapter 10 scene pitches (from scratch, method v2, card c-ch10write, 2026-12-01 night) | 2026-12-01 |
 | story-ch11-draft1.md | Chapter 11. DRAFT 1, written 2026-12-02 by Claude (card c-ch11write), not reviewed by Tom. Not built into the  | 2026-12-02 |
-| story-ch11-loop.md | Chapter 11 writing loop (method v2): candidates and the reviewer's marks |  |
+| story-ch11-loop.md | Chapter 11 writing loop (method v2): candidates and the reviewer's marks | 2026-12-02 |
 | story-ch11-pitches.md | Chapter 11 scene pitches (from scratch, 2026-12-02, card c-ch11write) | 2026-12-02 |
+| story-ch17-draft1.md | Chapter 17. DRAFT 1, written 2026-12-02 by Claude (card c-ch17write), not reviewed by Tom. Not built into the  | 2026-12-02 |
+| story-ch17-loop.md | Chapter 17 writing loop (method v2, card c-ch17write, 2026-12-02) | 2026-12-02 |
+| story-ch17-pitches.md | Chapter 17 scene pitches (written from scratch 2026-12-02 by Claude, card c-ch17write) | 2026-12-02 |
+| story-ch17-review-r1.md | Chapter 17 review, round 1 (fresh reviewer, 2026-12-02) | 2026-12-02 |
+| story-ch17-review-r2.md | Chapter 17 review, round 2 (same reviewer as r1, 2026-12-02) | 2026-12-02 |
+| story-ch17-review-r3.md | Chapter 17 review, round 3, last round (same reviewer, 2026-12-02) | 2026-12-02 |
 | story-check/bank.txt | It isn't breaking and entering. It's baking and entering. Don't make me laugh. This is all very jarring. | 2026-12-02 |
 | story-check/old.txt | Tata, don't walk yet. I wrote down everything that happened since you left. Number one. Boppy saw the Big One  | 2026-12-02 |
 | story-diagnosis-2026-11-17.md | Why the voice system did not produce a good chapter 2 (diagnosis, 2026-11-17 13:30). Read before any further s | 2026-11-17 |

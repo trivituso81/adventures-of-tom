@@ -1,3 +1,7 @@
+## ch17write (2026-12-02): chapter 17 script written from scratch (the climb up Julian's building), not built into the game
+
+Card c-ch17write. Tom's decision (2026-12-01): write the rest of the chapters now; cuts are a second pass after the last chapter. New files: claude/story-ch17-pitches.md (10 scenes), claude/story-ch17-loop.md (79 candidates in 26 slots over three rounds), claude/story-ch17-review-r1.md to -r3.md (a separate reviewer agent with fresh context), claude/story-ch17-draft1.md (58 spoken lines, 10 scenes, 3 fights, delivery notes, voice scripts, facts, engine and art costs, assumptions about chapter 16, carry list for chapter 18). The red pen pass was not run (the card says not to). Under the 60 to 75 target on purpose: the reviewer rejected 4 of 6 added beats as padding and the stop-loss rule ended the rounds. No game file changed.
+
 ## capbanner1 (2026-12-02): every Capstone opens with the Ice Cream Fling banner (Rose's left to her own cards)
 
 Card c-capbanner. Tom (06:14): "All capstones should have a banner like roses ice cream fling. Make this change for all characters and capstones but skip rose since hers are being handled in another conversation."
