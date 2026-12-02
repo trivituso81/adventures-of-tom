@@ -17471,6 +17471,38 @@
      "t": "Added by deckfit3."
     }
    ]
+  },
+  {
+   "id": "c-vibeicons1",
+   "tag": "vibeicons1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle System",
+   "night": false,
+   "title": "Put the 30 approved Vibe icons in the battle list",
+   "next": "Bake every approved Vibe icon into art/ui/vibes and check them in the crests.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGDVdCX2Zo22EAxH5e",
+    "opening": "\"ok i approved all required vibe icons, implement them\""
+   },
+   "prompt": {
+    "what": "Bake the approved Vibe icons and check them in the battle list crests.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the bake script exists, tests catch mistakes)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, then card c-vibeicons1 in data/board.json. Every prop-vibe-* entry of data/art-prompts.json is approved: bake each with its bake field (tools/sprite-bake/bake_item_sheet.py --set=vibe) so art/ui/vibes/ and data/vibe-art.js hold all 30, look at the crests at 951x648, run the full python3 tools/smoke.py and ship as vibeicons1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (19:48): \"ok i approved all required vibe icons, implement them\". The art-bake Action cancelled all but the last of its 30 runs and the last one failed."
+    }
+   ]
   }
  ],
  "sessions": [
