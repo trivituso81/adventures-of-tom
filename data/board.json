@@ -17975,8 +17975,51 @@
     {
      "d": "2026-12-02",
      "t": "Made by bghd1 (card c-bghd1): 30 new prompts at 2048 x 1152 on one layout rule."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Tom (12-02 06:04): \"I approve for you to generate all 30 on your own\". Claude started generating 30 pictures (about $1.20); each one waits for Tom's Approve or Reject.",
+     "at": "2026-12-02T14:05:39Z"
     }
-   ]
+   ],
+   "gen": {
+    "want": true,
+    "at": "2026-12-02T14:05:39Z",
+    "ids": [
+     "bghd-01-pond-town",
+     "bghd-29-grump-hollow",
+     "bghd-03-school-classroom",
+     "bghd-04-school-cafetorium",
+     "bghd-05-library-stacks",
+     "bghd-06-library-reading-room",
+     "bghd-07-moon-club",
+     "bghd-08-moon-club-dome",
+     "bghd-11-terminal-zero",
+     "bghd-12-gate-zero",
+     "bghd-18-dinner-table",
+     "bghd-02-griffith-park",
+     "bghd-09-car-barn",
+     "bghd-10-boiler-room",
+     "bghd-13-studio-backlot",
+     "bghd-14-soundstage",
+     "bghd-15-oak-park",
+     "bghd-16-inside-the-oak",
+     "bghd-17-oak-crown-canopy",
+     "bghd-27-terminal-infinity",
+     "bghd-28-flight-zero-cabin",
+     "bghd-25-subway-tunnel",
+     "bghd-26-subway-chamber",
+     "bghd-19-glass-tower",
+     "bghd-20-glass-tower-shelves",
+     "bghd-21-glass-tower-vault",
+     "bghd-22-glass-tower-pinnacle",
+     "bghd-24-sorting-hall",
+     "bghd-23a-forever-engine",
+     "bghd-23b-forever-engine-calm"
+    ],
+    "est": 1.2,
+    "mode": "review"
+   }
   },
   {
    "id": "c-bghd-install",
