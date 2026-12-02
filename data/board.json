@@ -17596,6 +17596,10 @@
     {
      "d": "2026-12-01",
      "t": "prankster2c shipped. Bake list: Pbbbbbt!, Shh, stay put, Lamby!, BOOOOO!, Everybody sit down!, Master of mischief!. unused_voice.py checks 3 and 4 were already non-zero before this work."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Part shipped as prankster2c: Mega Whoopee-Cushion Trap is a 10 second full-screen Capstone from Tom's slide, brace and pose videos"
     }
    ],
    "after": "t-prank-watch"
@@ -17836,11 +17840,12 @@
    "url": "https://claude.ai/code/session_01RXeukFpaU2eCL38gx77zUA",
    "title": "Build Rose's four Prankster moves from Tom's own clips",
    "first": "2026-12-01T20:02:25-08:00",
-   "last": "2026-12-01T20:44:20-08:00",
+   "last": "2026-12-01T20:52:59-08:00",
    "tags": [
     "board-prankster2",
     "prankster2a",
-    "prankster2b"
+    "prankster2b",
+    "prankster2c"
    ],
    "cards": [
     "c-prankster2",
@@ -17851,10 +17856,11 @@
    "url": "https://claude.ai/code/session_01RXeukG33KAMyKuNfRgbrpE",
    "title": "Build Lamby Bop and Lamby Launch from Tom's own clips",
    "first": "2026-12-01T18:39:02-08:00",
-   "last": "2026-12-01T20:06:52-08:00",
+   "last": "2026-12-01T20:52:15-08:00",
    "tags": [
     "cozyrosie2",
-    "cozyrosie3"
+    "cozyrosie3",
+    "cozyrosie3a"
    ],
    "cards": [
     "c-cozyrosie2",
@@ -26161,8 +26167,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "8edc334d5e74114083e3e8032c9fcdd8f346b959",
- "synced_at": "2026-12-02T04:45:10+00:00",
+ "synced": "d888f1a74072d0894be0072d460d6188ca8fea7b",
+ "synced_at": "2026-12-02T04:53:30+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
