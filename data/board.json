@@ -16108,7 +16108,7 @@
    "id": "c-deckfit1",
    "tag": "deckfit1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Battle deck: drop the Rank line, fit without scroll",
@@ -16134,8 +16134,13 @@
     {
      "d": "2026-12-01",
      "t": "Tom (15:37): \"that doesnt belong there, remove it, and shift the ability frame up. then shift everything up a bit higher. there should be no need for a vertical scroll in this viewport\""
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as deckfit1: the battle ability list loses its Rank line and sits higher, so Rose's seven rows need no scroll"
     }
-   ]
+   ],
+   "done": "2026-12-01"
   },
   {
    "id": "t-deckfit1-fyi",
@@ -16293,6 +16298,28 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFoDcKBKFCLpGycgGP",
+   "title": "Parts flow 2: the Pictures step",
+   "first": "2026-12-01T12:40:13-08:00",
+   "last": "2026-12-01T16:43:21-08:00",
+   "tags": [
+    "partsflow2",
+    "partsflow3",
+    "board-partsflow3card",
+    "partsflow4",
+    "partsflow5",
+    "deckfit1"
+   ],
+   "cards": [
+    "c-partsflow2",
+    "c-partsflow3",
+    "b-board-partsflow3card",
+    "c-partsflow4",
+    "c-partsflow5",
+    "c-deckfit1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukEToY4Ky9JWnh6Lgve",
    "title": "Nerds Toss: built from Tom's two videos",
    "first": "2026-12-01T13:07:50-08:00",
@@ -16366,26 +16393,6 @@
     "b-board-histfix",
     "c-b3port4",
     "b-board-b3port4retry"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFoDcKBKFCLpGycgGP",
-   "title": "Parts flow 2: the Pictures step",
-   "first": "2026-12-01T12:40:13-08:00",
-   "last": "2026-12-01T15:25:17-08:00",
-   "tags": [
-    "partsflow2",
-    "partsflow3",
-    "board-partsflow3card",
-    "partsflow4",
-    "partsflow5"
-   ],
-   "cards": [
-    "c-partsflow2",
-    "c-partsflow3",
-    "b-board-partsflow3card",
-    "c-partsflow4",
-    "c-partsflow5"
    ]
   },
   {
@@ -24473,8 +24480,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "124779a654207970b2919b85ae0c086458e51aa8",
- "synced_at": "2026-12-02T00:36:38+00:00",
+ "synced": "909d4971b4cb5167265ae3c549c1d084bdd447e7",
+ "synced_at": "2026-12-02T00:44:09+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
