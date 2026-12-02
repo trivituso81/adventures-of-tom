@@ -1945,6 +1945,16 @@
    "source": "art-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/46924561399",
    "at": "2026-12-02T16:21:09Z",
    "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46924561399"
+  },
+  {
+   "service": "elevenlabs",
+   "date": "2026-12-02",
+   "amount": 80.0,
+   "what": "sound effects: whoopeeFart",
+   "source": "sfx-gen",
+   "unit": "credits",
+   "at": "2026-12-02T19:10:55Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46947992686"
   }
  ],
  "balances": [
