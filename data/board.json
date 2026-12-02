@@ -16996,7 +16996,7 @@
    "created": "2026-12-01",
    "changed": "2026-12-01",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukDX8SDjwhcH7HPTwPC",
     "opening": "\"give me a prompt to start implementing this feature\""
    },
    "prompt": {
@@ -17016,6 +17016,29 @@
     }
    ],
    "after": "nothing for Tom: end"
+  },
+  {
+   "id": "b-board-lambyprompt",
+   "tag": "board-lambyprompt",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-01",
+   "theme": "Battle Animations",
+   "title": "the two prompts that build Rose's Lamby Lover moves from Tom's own clips; nothing in the game changed",
+   "next": "Done: the two prompts that build Rose's Lamby Lover moves from Tom's own clips; nothing in the game changed",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDX8SDjwhcH7HPTwPC",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-lambyprompt. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
@@ -17117,6 +17140,40 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukDXMKfriFUmmM6Mngh",
+   "title": "Merge Tom's recorded Rose and family clips (11 of 12)",
+   "first": "2026-12-01T18:00:19-08:00",
+   "last": "2026-12-01T18:29:29-08:00",
+   "tags": [
+    "vlmerge1",
+    "nerdsline1",
+    "cathyvoice1"
+   ],
+   "cards": [
+    "c-vlmerge1",
+    "c-nerdsline1",
+    "c-cathyvoice1",
+    "c-cathyvoice2"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukDX8SDjwhcH7HPTwPC",
+   "title": "Build Lamby Bop and Lamby Launch from Tom's own clips",
+   "first": "2026-12-01T15:23:17-08:00",
+   "last": "2026-12-01T18:29:13-08:00",
+   "tags": [
+    "board-lambymake",
+    "board-lambyprompt"
+   ],
+   "cards": [
+    "c-cozyrosie2",
+    "t-lamby-make",
+    "b-board-lambymake",
+    "c-cozyrosie3",
+    "b-board-lambyprompt"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
    "title": "Build Chocolate Sharesies and Ice Cream Fling",
    "first": "2026-12-01T14:47:20-08:00",
@@ -17156,22 +17213,6 @@
    ],
    "cards": [
     "c-deckfit2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDXMKfriFUmmM6Mngh",
-   "title": "Merge Tom's recorded Rose and family clips (11 of 12)",
-   "first": "2026-12-01T18:00:19-08:00",
-   "last": "2026-12-01T18:18:08-08:00",
-   "tags": [
-    "vlmerge1",
-    "nerdsline1",
-    "cathyvoice1"
-   ],
-   "cards": [
-    "c-vlmerge1",
-    "c-nerdsline1",
-    "c-cathyvoice1"
    ]
   },
   {
@@ -17268,20 +17309,6 @@
     "b-board-histfix",
     "c-b3port4",
     "b-board-b3port4retry"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDX8SDjwhcH7HPTwPC",
-   "title": "Build the approved Lamby Lover move plans",
-   "first": "2026-12-01T15:23:17-08:00",
-   "last": "2026-12-01T15:23:48-08:00",
-   "tags": [
-    "board-lambymake"
-   ],
-   "cards": [
-    "c-cozyrosie2",
-    "t-lamby-make",
-    "b-board-lambymake"
    ]
   },
   {
@@ -25357,8 +25384,8 @@
    "takes/20261202T015531-oqp/state.json"
   ]
  },
- "synced": "72b0a6aa50baacfece159ed02be52145ea119633",
- "synced_at": "2026-12-02T02:27:57+00:00",
+ "synced": "48190f51be3c262dffcf55b2aef030ce08fb6ae3",
+ "synced_at": "2026-12-02T02:30:08+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
