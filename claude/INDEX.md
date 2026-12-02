@@ -994,6 +994,9 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | story-ch11-pitches.md | Chapter 11 scene pitches (from scratch, 2026-12-02, card c-ch11write) | 2026-12-02 |
 | story-ch14-draft1.md | Chapter 14. DRAFT 1, written from scratch 2026-12-02 (card c-ch14write). Not reviewed by Tom. Not built into t | 2026-12-02 |
 | story-ch14-pitches.md | Chapter 14 scene pitches (from scratch, card c-ch14write, 2026-12-02) | 2026-12-02 |
+| story-ch15-draft1.md | Chapter 15. DRAFT 1, written 2026-12-02 by Claude (card c-ch15write), not reviewed by Tom. Not built into the  | 2026-12-02 |
+| story-ch15-loop.md | Chapter 15 writing loop: candidates and the reviewer's marks (card c-ch15write, 2026-12-02) | 2026-12-02 |
+| story-ch15-pitches.md | Chapter 15 scene pitches (from scratch, card c-ch15write, 2026-12-02) | 2026-12-02 |
 | story-ch17-draft1.md | Chapter 17. DRAFT 1, written 2026-12-02 by Claude (card c-ch17write), not reviewed by Tom. Not built into the  | 2026-12-02 |
 | story-ch17-loop.md | Chapter 17 writing loop (method v2, card c-ch17write, 2026-12-02) | 2026-12-02 |
 | story-ch17-pitches.md | Chapter 17 scene pitches (written from scratch 2026-12-02 by Claude, card c-ch17write) | 2026-12-02 |

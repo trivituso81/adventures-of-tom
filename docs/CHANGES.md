@@ -1,3 +1,14 @@
+## ch15write (2026-12-02): chapter 15 is written as a script (draft 1), with its pitches and the reviewer's marks; nothing is built into the game
+
+Card c-ch15write. Tom (2026-12-01): "write the rest of the chapters now so the game and story structure are complete." Chapters are written in parallel, one per conversation; cuts are a second pass after the last one.
+
+- claude/story-ch15-pitches.md: 10 scenes, the one funny thing in each, one want per character, and what the chapter deliberately does not do.
+- claude/story-ch15-draft1.md: the script in the chapter 2 format (status, counts, what happens, what the family knows, neighbors, calls made, engine and art list, scenes with action lines, delivery notes, voice scripts, facts table, carry list for chapter 16). Story: the family's first dinner all together at Deedee and Boppy's, two hours after the dome broke; Boppy cooked and will not sit down; Boppy sends Rose under the table after Grace (twos), so Julian's flash through the window hits Grace's empty chair and freezes Boppy's pepper plant on the sill; Deedee's kitchen radio wakes up and shushes Amy; the family gives it a ninth chair and turns its knob; Grace hands Boppy the coin; Boppy moves Grace's chair next to his own and sits; Tom takes the picture, flash off.
+- claude/story-ch15-loop.md: method v2 loop. 108 candidates in 29 slots over four rounds, every one scored by a separate reviewer agent with fresh context against line rules 1 to 16, the speakers' Never rules and pair rules from the live Voice Studio database, the benchmark and Tom's edits. Round 4 reconciled the chapter with the chapter 14 draft, which reached main mid-session (removed a repeated door count, a repeated "gold like his teeth" and a near-copy of a chapter 14 Tom line; picked up chapter 14's pie).
+- 47 spoken lines (Boppy 9, Tom 8, Amy 7, Deedee 6, Grace 6, Rose 5, the radio 4, TNB 2), under the card's 60 to 75 on purpose: the reviewer named every honest addition and all are in; more would be padding. Copy check clean; voice scripts match their lines (0 mismatches). Red pen pass not run (the card says not to).
+- One canon call for the continuity pass: the Thread's chapter 15 row says Julian freezes the radio, but its own rules say a frozen thing cannot move and its section 7 table says the radio woke up. The draft freezes the pepper plant beside it and wakes the radio.
+- Not touched: chapters 1 to 3, any other chapter's files, any game file.
+
 ## ch20write (2026-12-02): chapter 20 is written as a script (draft 1), with its pitches and the reviewer's marks; nothing is built into the game
 
 Card c-ch20write. Tom (2026-12-01): "write the rest of the chapters now so the game and story structure are complete." Chapters are written in parallel, one per conversation; cuts are a second pass after the last one. Nothing in engine/, data/ or the locked chapters 1 to 3 was touched.
