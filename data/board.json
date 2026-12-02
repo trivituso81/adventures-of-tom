@@ -7944,7 +7944,7 @@
    "changed": "2026-12-01",
    "chat": {
     "url": "https://claude.ai/code/cse_01RXeukDFvNuxjFiz9fV78pC",
-    "opening": "not started"
+    "opening": "started"
    },
    "prompt": {
     "what": "Adds the storybook scene marks and Rose Mode to the new battle screen, deletes the proposal page and the prototype with their tests and Admin buttons, and hands Tom one play card.",
@@ -7983,6 +7983,10 @@
     {
      "d": "2026-12-01",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Session started: reading the plan, adding the scene marks and Rose Mode."
     }
    ],
    "started_at": "2026-12-02T03:15:32+00:00"
