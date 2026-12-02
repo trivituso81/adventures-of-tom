@@ -18191,7 +18191,7 @@
   {
    "id": "t-bghd-gen",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Areas",
    "ask": "pictures",
    "title": "Generate the 30 HD battle backgrounds",
@@ -18291,6 +18291,10 @@
     {
      "d": "2026-12-02",
      "t": "Grump Hollow and dining room remade and checked (bghdtwo1): all 30 now wait for Tom."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Done by the board: you approved bghd-01-pond-town, bghd-29-grump-hollow, bghd-03-school-classroom, bghd-04-school-cafetorium, bghd-05-library-stacks, bghd-06-library-reading-room, bghd-07-moon-club, bghd-08-moon-club-dome, bghd-11-terminal-zero, bghd-12-gate-zero, bghd-18-dinner-table, bghd-02-griffith-park, bghd-09-car-barn, bghd-10-boiler-room, bghd-13-studio-backlot, bghd-14-soundstage, bghd-15-oak-park, bghd-16-inside-the-oak, bghd-17-oak-crown-canopy, bghd-27-terminal-infinity, bghd-28-flight-zero-cabin, bghd-25-subway-tunnel, bghd-26-subway-chamber, bghd-19-glass-tower, bghd-20-glass-tower-shelves, bghd-21-glass-tower-vault, bghd-22-glass-tower-pinnacle, bghd-24-sorting-hall, bghd-23a-forever-engine, bghd-23b-forever-engine-calm in the Art Library."
     }
    ],
    "gen": {
@@ -18330,14 +18334,14 @@
       }
      }
     }
-   }
+   },
+   "done": "2026-12-02"
   },
   {
    "id": "c-bghd-install",
    "tag": "bghdinst1",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "up",
    "theme": "Areas",
    "title": "Battle backgrounds: switch the game to the HD set",
    "next": "Waits on t-bghd-gen (Tom approves the 30 pictures). Then: load only the fight's HD picture, raise the canvas cap for the Duo, check every picture against the zones, purge the old pictures (claude/battle-background-spec.md section 7).",
@@ -18357,6 +18361,10 @@
     {
      "d": "2026-12-02",
      "t": "Made by bghd1 (card c-bghd1)."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Unblocked: Generate the 30 HD battle backgrounds is done."
     }
    ]
   },
@@ -18698,7 +18706,7 @@
    "id": "c-whoopee2",
    "tag": "whoopee2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "auto": true,
@@ -18740,6 +18748,10 @@
     {
      "d": "2026-12-02",
      "t": "Checked the move with the baked cutouts (portrait and landscape frames looked at), re-recorded its golden timeline, shipped as whoopee2."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as whoopee2: Mega Whoopee-Cushion Trap checked with the three baked cutouts; its golden timeline re-recorded"
     }
    ],
    "started_at": "2026-12-02T16:54:38+00:00",
@@ -18747,7 +18759,8 @@
     "url": "https://claude.ai/code/session_01RXeukFfqNGpQ71Rwfq8xCr",
     "opening": "started by START"
    },
-   "after": "t-whoopeeplay"
+   "after": "t-whoopeeplay",
+   "done": "2026-12-02"
   },
   {
    "id": "c-ch13write",
@@ -19343,8 +19356,10 @@
    "url": "https://claude.ai/code/session_01RXeukFfqNGpQ71Rwfq8xCr",
    "title": "Whoopee-Cushion Trap: check it with the baked cutouts",
    "first": "2026-12-02T16:55:50Z",
-   "last": "2026-12-02T16:55:50Z",
-   "tags": [],
+   "last": "2026-12-02T17:01:42Z",
+   "tags": [
+    "whoopee2"
+   ],
    "cards": [
     "c-whoopee2"
    ]
@@ -28169,8 +28184,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "aad8e2862212b3c2674cce67af0342e3864864a7",
- "synced_at": "2026-12-02T16:56:39+00:00",
+ "synced": "af980cf1ed92634b3bd28ce77d266264f38397ca",
+ "synced_at": "2026-12-02T17:02:11+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
