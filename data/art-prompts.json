@@ -20208,8 +20208,23 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/battle/bghd-21-glass-tower-vault-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796230815090,
+     "srv": "bghd-21-glass-tower-vault@20261202T141223",
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.938,
+     "qaFail": [
+      "f_bg"
+     ]
+    }
+   ],
    "rejects": [],
    "id": "bghd-21-glass-tower-vault",
    "tab": "Battle",
