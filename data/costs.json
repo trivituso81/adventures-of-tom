@@ -1955,6 +1955,16 @@
    "unit": "credits",
    "at": "2026-12-02T19:10:55Z",
    "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46947992686"
+  },
+  {
+   "service": "elevenlabs",
+   "date": "2026-12-02",
+   "amount": 48.0,
+   "what": "sound effects: raspberry",
+   "source": "sfx-gen",
+   "unit": "credits",
+   "at": "2026-12-02T19:16:22Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46948953482"
   }
  ],
  "balances": [
