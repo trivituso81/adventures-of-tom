@@ -19082,6 +19082,10 @@
     {
      "d": "2026-12-02",
      "t": "Part shipped as bghdtwo1a: Grump Hollow and dining room battle backgrounds: new prompts that put the pond and the dinner table behind the ground line"
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Part shipped as bghdtwo1b: Grump Hollow passes the zone check; dining room remade once more with its ground line named"
     }
    ],
    "chat": {
@@ -19253,7 +19257,7 @@
    "id": "c-lambyhug3",
    "tag": "lambyhug3",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Lamby Group Hug and Whoopee Trap: QA fix pass",
@@ -19265,6 +19269,10 @@
     {
      "d": "2026-12-02",
      "t": "Tom (08:17), attaching a surgical QA fix pass: \"The attached are fixes for roses lamby hug, capstone. I approve full repo access\". Seven fixes for Lamby Group Hug (banner clipping, party slots and Rose's step-out, overlapping shield pills, no sky drop, plushie scale and left clipping, coyote-time hold with one burst and no flashes, spotlight and dim cleanup); the shared banner, spotlight and slot fixes also go to Mega Whoopee-Cushion Trap."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "chat": {
@@ -19322,15 +19330,26 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGjoGXe3tQKZai7h7D",
+   "title": "Lamby Group Hug and Whoopee Trap: QA fix pass",
+   "first": "2026-12-02T08:21:01-08:00",
+   "last": "2026-12-02T08:21:01-08:00",
+   "tags": [],
+   "cards": [
+    "c-lambyhug3"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGq3n1yeZXNuPRp7yK",
    "title": "Battle backgrounds: HD set and one ground rule",
    "first": "2026-12-02T00:06:22-08:00",
-   "last": "2026-12-02T08:14:07-08:00",
+   "last": "2026-12-02T08:20:05-08:00",
    "tags": [
     "bghd1",
     "bghd1b",
     "bghd1c",
-    "bghdtwo1a"
+    "bghdtwo1a",
+    "bghdtwo1b"
    ],
    "cards": [
     "c-bghd1",
@@ -28091,8 +28110,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "ed0056a1e42469f928a9c2466c3fe5a094b3a7c2",
- "synced_at": "2026-12-02T16:14:41+00:00",
+ "synced": "80f795aaf06027015b48b6afc559c7f31e860286",
+ "synced_at": "2026-12-02T16:21:15+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
