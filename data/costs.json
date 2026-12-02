@@ -1855,6 +1855,15 @@
    "source": "art-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/46795614936",
    "at": "2026-12-02T02:31:53Z",
    "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46795614936"
+  },
+  {
+   "service": "xai",
+   "date": "2026-12-02",
+   "amount": 0.1408,
+   "what": "Art Library pictures and their QA checks made on xAI by the art-gen Action (stage-rose-icfstrawberry, stage-rose-icfchocolate, stage-rose-icfvanilla)",
+   "source": "art-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/46795658022",
+   "at": "2026-12-02T02:32:44Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46795658022"
   }
  ],
  "balances": [
