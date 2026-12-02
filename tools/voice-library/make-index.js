@@ -224,7 +224,7 @@ for(const it of items) if(it.v[0]==='?'){ /* listed under the speaker's own name
 // so the Voice Library can say, on the row itself, which move the clip belongs to. Names come from data/abilities.js (B8_KITS)
 // and data/battle2-data.js (B2_TOMBOS), never typed here. Kinds like hurt, low, ko, win have no move and get no label.
 const mctx={console,window:{}}; vm.createContext(mctx);
-for(const f of ['data/progress.js','data/abilities.js','data/battle2-data.js']) vm.runInContext(src(f),mctx,{filename:f});
+for(const f of ['data/bt-tables.js','data/progress.js','data/abilities.js','data/battle2-data.js']) vm.runInContext(src(f),mctx,{filename:f});
 const KITS=vm.runInContext('B8_KITS',mctx), TOMBOS=vm.runInContext('B2_TOMBOS',mctx);
 const TB={}; for(const t of TOMBOS) TB[t.id]=t;
 const ABIL={}, PLAY={};   // ABIL[char][key] = {name,slot,rx,base}; PLAY[char][legacy play kind] = same as the Primary of that slot

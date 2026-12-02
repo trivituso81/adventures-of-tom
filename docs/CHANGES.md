@@ -1,3 +1,7 @@
+## vlindex1 (2026-12-01): The Voice Library list rebuilds again: its builder loads the stat tables first, so Rose's new Candy Crusher lines show under No clip yet
+
+Card c-vlindex1. Tom (12-01): the new Rose lines were not in the Voice Library. Cause: `tools/voice-library/make-index.js` loaded `data/battle2-data.js` before `data/bt-tables.js`, so it crashed and the list stopped rebuilding after 2026-11-23. Fix: one line, `bt-tables.js` loads first. Result of `python3 tools/voice-library/rebuild.py`: CHANGED, 8 added (Rose: Have some Nerds!, Grape!, Strawberry!, Lemon!, Miss Cathy, can I have a snack?, You get one too!, Ice cream for EVERYBODY!, Sharing is caring!), 0 removed. Test: `python3 tools/voice-library/rebuild_test.py` PASS. Not yet in the library: "Lamby bop!" and "Get 'em Lamby!" (their moves are not built, so the lines are not in the game code). Tools-only change: no game files touched, so the full game test did not run.
+
 ## sundaestack1 (2026-12-01): Rose's Ice Cream Fling is the Slapstick Sundae Stack: scoops pile up on the monsters and a giant cone hat bursts them all
 
 Card c-sundaestack. Tom (12-01 16:45): "revise Rose's Candy Crusher capstone to increase it's drama and visual effect as per the attached spec" (his work order, four phases, $0.00 spend). Code and the move file only: no video, picture, part speed, rule or number of the fight changed, and no paid call was made.
