@@ -18,7 +18,7 @@
 // Every kind ends by calling reveal(), which shows the next hit's beats.
 
 const B3={active:false,F:null,cfg:null,view:null,ui:'busy',sel:0,opts:[],pending:null,actor:null,result:null,artWait:false,log:[]};
-const B3P={t:0,q:[],body:{},foe:{},fa:{},pops:[],words:[],fx:[],at:{},flash:null,cheer:false,cheerAt:null,cheerKey:null};   // at: where each family member was last drawn (vfxfight1: library effects land there)
+const B3P={t:0,q:[],body:{},foe:{},fa:{},fx:[],at:{},flash:null,cheer:false,cheerAt:null,cheerKey:null};   // at: where each family member was last drawn (vfxfight1: library effects land there)
 // How an enemy stands that is not in its art: flyers hover this many pixels off the ground.
 const B3_BOSS_SIZE=2.5;   // every boss is drawn 2.5 times the usual fit (Tom 2026-11-21, report r-20261121-180138-yorh: "all bosses should be HUGE, at least 2.5x larger")
 const B3_FOE_LOOK={skeeter:{hover:14},bigone:{size:2.5}};   // size: drawn this many times larger than the usual fit (Tom 2026-11-21: the Big One 2.5x)
@@ -40,10 +40,10 @@ function b3Update(dt) {
     const s=B3P.q.splice(k,1)[0];
     try { s.fn(); } catch(err) { gameFault('battle step',err); }
   }
-  B3P.pops=B3P.pops.filter(p=>B3P.t-p.t0<p.dur); B3P.words=B3P.words.filter(w=>B3P.t-w.t0<w.dur); B3P.fx=B3P.fx.filter(f=>B3P.t-f.t0<f.dur);
+  B3P.fx=B3P.fx.filter(f=>B3P.t-f.t0<f.dur);
   if(B3P.flash&&B3P.t-B3P.flash.t0>=B3P.flash.dur) B3P.flash=null;
 }
-function b3PlayReset() { Object.assign(B3P,{t:0,q:[],body:{},foe:{},fa:{},pops:[],words:[],fx:[],at:{},flash:null,cheer:false,cheerAt:null,cheerKey:null}); if(typeof B3C!=='undefined') B3C.gs={}; if(typeof b3gReset==='function') b3gReset(); if(typeof b3vReset==='function') b3vReset(); }   // wanch1: guard clip state starts fresh with the fight's clock
+function b3PlayReset() { Object.assign(B3P,{t:0,q:[],body:{},foe:{},fa:{},fx:[],at:{},flash:null,cheer:false,cheerAt:null,cheerKey:null}); if(typeof coClear==='function') coClear(); if(typeof B3C!=='undefined') B3C.gs={}; if(typeof b3gReset==='function') b3gReset(); if(typeof b3vReset==='function') b3vReset(); }   // wanch1: guard clip state starts fresh with the fight's clock
 
 // ---------- The view: what the screen shows right now ----------
 function b3ViewSync() {
@@ -112,14 +112,9 @@ function b3Spot(key) {
 }
 
 // ---------- Small shows ----------
-// A number or a tag over a unit. It starts above whatever the unit already carries over its head, and above earlier pops still rising.
-function b3Pop(key,text,color,o) {
-  const s=b3Spot(key),sc=(o&&o.sc)||3,tags=key[0]==='f'?b3ViewIcons(key).length+(B3.view.charge[key]?1:0):0;
-  let y=s.top-16-tags*13-sc*5;
-  for(const p of B3P.pops) if(p.key===key&&B3P.t-p.t0<.6) y=Math.min(y,p.y-sc*5-4);
-  B3P.pops.push(Object.assign({key,text,color,x:s.x,y,t0:B3P.t,dur:1.1,sc:3},o||{}));
-}
-function b3Word(text,color) { B3P.words.push({text,color,t0:B3P.t,dur:1.35}); }
+// Small words over a unit and the big words under the turn bar are the callout layer (engine/b3-book.js, card c-b3port4b): a number on the torso, a stamp or a pill over the head, a ribbon.
+function b3Pop(key,text,color,o) { coPop(key,text,o); }
+function b3Word(text,color) { coWord(text); }
 function b3Sfx(k) { try { if(typeof sfx!=='undefined'&&sfx[k]) sfx[k](); } catch(e) {} }
 // A line for the battle log: the caption box shows it while a move or a monster plays (engine/b3-book.js b3RenderCap); while the player picks, it is a note in the same box
 // (a reason a move cannot be used, a story tip). #b3-msg is the same line for a screen reader.
@@ -140,10 +135,9 @@ function b3Show(b) {
     vu.hp=b.hp;
     const fl=B3_FLAVORS[b.flavor]||B3_FLAVORS.clobber;
     // card c-b3port4 (R1): a hit on a monster shows the mock's burst and starburst chips (#b3-fx), not a canvas number; the family's numbers stay canvas pops. No Pet Peeve line (the row's Weak! says it).
-    if(b.tgt[0]==='f') b3FxHit(b.tgt,b.dmg,b3FxTagsOf(b,vu)); else b3Pop(b.tgt,String(b.dmg)+(b.crit?'!':''),fl.color,{sc:b.crit?4:3});
-    if(b.tgt[0]!=='f') { if(b.peeve) b3Pop(b.tgt,'PET PEEVE','#ffe27a',{sc:2}); else if(b.resist) b3Pop(b.tgt,'RESIST','#aeb6c6',{sc:2}); }
-    if(b.tick) b3Pop(b.tgt,B3_STATUS[b.tick].short,B3_STATUS[b.tick].color,{sc:2});
-    if(b.soak) { vu.sh=b.sh; b3Pop(b.tgt,'SHIELD TOOK '+b.soak,'#9fd0ff',{sc:2}); }
+    if(b.tgt[0]==='f') b3FxHit(b.tgt,b.dmg,b3FxTagsOf(b,vu)); else coNum(b.tgt,b.dmg,{fl:b.flavor,crit:b.crit,peeve:b.peeve,sub:b.soak?'Shield took '+b.soak:(b.resist&&!b.peeve?'Resist':'')});   // c-b3port4b (R25): look A on the torso; a Pet Peeve is the heart on a big number
+    if(b.tick) coStatus(b.tgt,B3_STATUS[b.tick].short,'info');
+    if(b.soak) { vu.sh=b.sh; if(b.tgt[0]==='f') coStamp(b.tgt,'Shield took '+b.soak,'slate'); }
     if(b.tgt[0]==='f') { const a=B3P.fa[b.tgt],hc=b3cFoeClip(b.tgt,'hit'); a.hurtUntil=now+.7; a.shakeUntil=now+(hc?0:.28); a.flashUntil=now+.09; b3Sfx('hitEnemy'); }
     else { if(b3GuardShown(b.tgt)) B3P.body[b.tgt]={kind:'hit',guard:true,t0:now,dur:.4};   // braced: the guard video takes the hit and slides back a little
       else if(!b3cBodyClip(b.tgt,'hit',true)) B3P.body[b.tgt]={kind:'hit',t0:now,dur:.45}; b3Sfx('hitParty'); }
@@ -151,12 +145,10 @@ function b3Show(b) {
   }
   else if(b.t==='miss') { b3Pop(b.tgt,b.why==='dodge'?'DODGE':'MISS','#e8ecf4'); b3Sfx('whoosh'); if(b.tgt[0]!=='f'&&!b3cBodyClip(b.tgt,'dodge')&&b3cVideoOnly(b3Unit(B3.F,b.tgt))) B3P.body[b.tgt]={kind:'dodge',t0:now,dur:B3_DODGE.dur}; if(b.why==='hidden') b3Say(b3Name(b.src)+' cannot find '+b3Name(b.tgt)+'. It misses.'); }
   else if(b.t==='status') {
-    // An enemy wears its top 3 statuses over its head, so the new tag is the news; anything else gets a rising tag.
-    const had=b.tgt[0]==='f'?b3ViewIcons(b.tgt).length:0;
+    // The new status is a slim pill over the head (engine/b3-book.js coStatus).
     if(!vu.st.includes(b.id)) vu.st.push(b.id);
-    const S=B3_STATUS[b.id],grew=b.tgt[0]==='f'&&b3ViewIcons(b.tgt).length>had;
-    if(b.tgt[0]!=='f'||!b3ViewIcons(b.tgt).includes(b.id)) b3Pop(b.tgt,S.short,S.color,{sc:2});
-    else if(grew) for(const p of B3P.pops) if(p.key===b.tgt&&now-p.t0<.7) p.y-=13;   // numbers still rising make room for the new tag
+    const S=B3_STATUS[b.id];
+    coStatus(b.tgt,S.short,S.kind==='prime'?'prime':S.kind==='buff'?'buff':'debuff',S.tick&&S.tick.flavor);   // look C: at most two pills over a head, then +N more
   }
   else if(b.t==='statusEnd') { vu.st=vu.st.filter(id=>id!==b.id); if(b.why==='strip') b3Pop(b.tgt,'LOST '+B3_STATUS[b.id].short,'#e8ecf4',{sc:2}); else if(b.why==='cleanse') b3Pop(b.tgt,'CLEARED '+B3_STATUS[b.id].short,'#9be39a',{sc:2}); }
   else if(b.t==='heal') { vu.hp=b.hp; b3Pop(b.tgt,'+'+b.n,'#8fe3a6'); b3Sfx('heal'); }
@@ -184,8 +176,7 @@ function b3Show(b) {
   else if(b.t==='interrupt') { delete V.charge[b.tgt]; delete V.mark[b.tgt]; if(B3P.fa[b.tgt]) B3P.fa[b.tgt].windId=null; b3Pop(b.tgt,b.why==='break'?'LOST IT':'INTERRUPTED','#ffe27a',{sc:2}); b3Sfx('combo'); b3Say(b3Name(b.tgt)+' loses '+b.name+'. It was cancelled.'); }
   else if(b.t==='pips') {
     vu.pips=b.left; vu.maxPips=b.max;
-    if(b.refill) b3Pop(b.tgt,'COMPOSURE BACK','#ffd27a',{sc:2});
-    else { b3Pop(b.tgt,'-'+b.n+(b.n===1?' PIP':' PIPS'),'#ffd27a',{sc:2}); B3P.fa[b.tgt].pipAt=now; }
+    if(b.refill) coPips(b.tgt,'refill'); else { coPips(b.tgt,b.n,b.left); B3P.fa[b.tgt].pipAt=now; }   // the pips crack on the boss's plate (R25)
   }
   else if(b.t==='break') {
     V.bar=b.bar; b3RenderBar(b.tgt);
@@ -251,7 +242,7 @@ function b3Show(b) {
   else if(b.t==='grant') { b3Pop(b.tgt,'FREE SKILL!','#ffe27a'); b3Sfx('combo'); b3Say(b3Name(b.tgt)+' gets a free Skill from '+b3Name(b.src)+'. It does not use up '+b3Name(b.tgt)+'’s turn.'); }
   else if(b.t==='grantEnd') { V.bar=b.bar; b3RenderBar(); }
   // The Family Ruckus (stage 6): the gauge moves (the RUCKUS button is its bar), a Mix is named, and a spend is announced.
-  else if(b.t==='ruckus') { V.ruckus=b.v; if(b.n>0&&b.src) b3Pop(b.src,'RUCKUS +'+b.n+'%','#ffd36b'); b3RenderCombo(); }
+  else if(b.t==='ruckus') { V.ruckus=b.v; b3RenderCombo(); if(b.n>0) coCombo(b.n); }   // the gain sparks on the Combo bar (R25)
   else if(b.t==='mix') { b3Pop(b.tgt,'MIX!','#ffe27a',{sc:2}); b3Sfx('combo'); b3Say('A Mix: '+b3Name(b.src)+' hit '+b3Name(b.tgt)+' with a different flavor than their teammate.'); }
   // A Full Family Ruckus with a live Tombo skin (engine/b3-skins.js) shows the skin's name and plays the pair's recorded lines; the result is the rule's.
   else if(b.t==='ruckusSpend') { const sk=b.kind==='full'?b3SkinForUnits(B3.F,b.src,b.partner):null,nm=sk?sk.name:b.name;
@@ -266,7 +257,7 @@ function b3Show(b) {
   else if(b.t==='push') { V.bar=b.bar; b3RenderBar(b.tgt); if(b.tgt[0]==='f') b3FxTag(b.tgt,'','Pushed back'); else b3Pop(b.tgt,'PUSHED BACK','#ffb070',{sc:2}); }
   else if(b.t==='pull') { V.bar=b.bar; b3RenderBar(b.tgt); b3Pop(b.tgt,b.placed?'UP NEXT':'PULLED UP','#9be39a',{sc:2}); b3Sfx('jumpWhistle'); }
   else if(b.t==='counter') { const cu=b3Unit(B3.F,b.tgt); if(cu&&Object.keys(cu.counterInfo||{})[0]===b.id) vu.ctr=b.v; }
-  else if(b.t==='pep') { vu.pep=b.pep; if(b.g!=='pre') b3Pop(b.tgt,(b.n>0?'+':'')+b.n+' PEP',b.n>0?'#8dc4e6':'#ff9a8a',{sc:2}); }
+  else if(b.t==='pep') { vu.pep=b.pep; if(b.g!=='pre') coPep(b.tgt,b.n); }   // the coin pulses on the member's card, not over her head
   else if(b.t==='telegraph') {
     V.charge[b.src]=b.name; b3Pop(b.src,'!!','#ff8f80',{sc:4}); b3Sfx('charge');
     const WC=b.src[0]==='f'?b3cWindOf(b):null;
@@ -477,12 +468,6 @@ function b3Draw() {
   b3vDraw('foreground_sweep',t);   // vfxfight1: waves, beams, vehicles and projectiles that cross the whole field
   if(B3P.flash) { const q=(t-B3P.flash.t0)/B3P.flash.dur; gfx.globalAlpha=(B3P.flash.a||.3)*(1-q); rect(0,0,576,324,B3P.flash.color); gfx.globalAlpha=1; }
   b3vDraw('screen_lighting',t);   // vfxfight1: dims, spotlights and the moon: over the whole field, under the numbers and the big words
-  // Numbers and tags.
-  for(const p of B3P.pops) { const q=(t-p.t0)/p.dur,w=(String(p.text).length*4-1)*p.sc,x=Math.max(w/2+3,Math.min(573-w/2,p.x)),y=Math.max(4,p.y-q*22);
-    gfx.globalAlpha=q>.75?(1-q)/.25:1; b3Text(p.text,x,y,p.color,p.sc); gfx.globalAlpha=1; }
-  // Big words (round, Detonations), in the top band.
-  B3P.words.forEach((w,i)=>{ const q=(t-w.t0)/w.dur,full=String(w.text).length>14?3:4,sc=q<.1?Math.max(1,Math.round(full*q/.1)):full;
-    gfx.globalAlpha=q>.8?(1-q)/.2:1; b3Text(w.text,288,34+i*26,w.color,sc); gfx.globalAlpha=1; });
   gfx=ctx;
 }
 function b3DrawFoe(f,t,picked) {

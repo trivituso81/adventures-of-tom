@@ -804,7 +804,7 @@ def check_stage3(br):
         ok(o and o[0]['units'] == [pg.evaluate("(k)=>b3Unit(B3.F,k).id", fk)], f'R24: a tap on the pill of {fk} aims at {o and o[0]["units"]}')
     ok(not errs, f'stage 3: page errors {errs[:2]}'); ctx.close()
 
-PURGE_NAMES = ['b3-tray', 'b3RenderTray', 'bxLookHtml', 'b3FcChips', 'bx-go', 'logline', 'bx-sheet-in', 'bxChip', 'b3-party', 'bx-pc', 'b3-dh', 'bx-meter', 'b3RenderParty', 'b3RenderHead', 'b3-pepm', 'b3-rkm', 'b3PeeveBadges', 'b3BadgeStyle', 'bxSwitch']
+PURGE_NAMES = ['b3-tray', 'b3RenderTray', 'bxLookHtml', 'b3FcChips', 'bx-go', 'logline', 'bx-sheet-in', 'bxChip', 'b3-party', 'bx-pc', 'b3-dh', 'bx-meter', 'b3RenderParty', 'b3RenderHead', 'b3-pepm', 'b3-rkm', 'b3PeeveBadges', 'b3BadgeStyle', 'bxSwitch', 'B3P.pops', 'B3P.words']
 def check_purge():
     """The old party strip, the Combos meter and the canvas-drawn monster meter are gone (purge rule): no file the game or its tests load names them."""
     hits = []
@@ -892,6 +892,7 @@ def check_end_sheet_parity(mp, gp):
 
 TURN_WATCH = """() => { window.__w = {pops: [], fx: [], cap: [], t0: performance.now()}; const W = window.__w, op = window.b3Pop, ofx = window.b3FxHit;
   window.b3Pop = function(key, text) { W.pops.push([key, String(text)]); return op.apply(this, arguments); };
+  const onum = window.coNum; window.coNum = function(key, n, o) { if (!(o && (o.miss || o.heal))) W.pops.push([key, String(n)]); return onum.apply(this, arguments); };
   window.b3FxHit = function(key, dmg) { W.fx.push([key, dmg, performance.now() - W.t0]); return ofx.apply(this, arguments); };
   W.timer = setInterval(() => { const fx = document.getElementById('b3-fx'), cap = document.getElementById('b3-cap'); W.cap.push([performance.now() - W.t0, fx.children.length, B3.ui, cap.classList.contains('on') ? cap.textContent : '']); }, 40); }"""
 
@@ -915,7 +916,7 @@ def check_real_turn(pg, label, five=False):
     ok(pg.evaluate("()=>document.getElementById('b3-fx').children.length") == 0, f'{label} R1: the burst is still there after the turn')
     ok(not [p for p in W['pops'] if p[0][0] == 'f' and p[1][:1].isdigit()], f'{label} R1: a canvas number is drawn on a monster: {[p for p in W["pops"] if p[0][0] == "f" and p[1][:1].isdigit()][:2]}')
     ok(not [p for p in W['pops'] if p[1] == 'PET PEEVE'], f'{label}: a Pet Peeve pop-up is drawn')
-    for _ in range(9):   # keep playing until a monster has hit a member: the family's numbers stay canvas pops
+    for _ in range(9):   # keep playing until a monster has hit a member: the family's numbers are look A callouts (R25)
         if [p for p in pg.evaluate('()=>window.__w.pops') if p[0][0] != 'f' and p[1][:1].isdigit()]: break
         pg.evaluate("()=>{ window.__w.timer = window.__w.timer; b3Use(); }")
         try: wait_cmd(pg, 90000)
@@ -924,8 +925,8 @@ def check_real_turn(pg, label, five=False):
     W['pops'] = pg.evaluate('()=>window.__w.pops')
     ok(not [p for p in W['pops'] if p[0][0] == 'f' and p[1][:1].isdigit()], f'{label} R1: a canvas number is drawn on a monster later in the fight')
     famhits = [p for p in W['pops'] if p[0][0] != 'f' and p[1][:1].isdigit()]
-    ok(famhits, f'{label}: no canvas number was drawn on a family member in {len(W["pops"])} pops (the family\'s numbers stay)')
-    print(f'  {label}: burst seen {len(seen)} samples; the family got {len(famhits)} canvas numbers; caption samples {sum(1 for c in W["cap"] if c[3])}')
+    ok(famhits, f'{label}: no callout number was shown on a family member in {len(W["pops"])} numbers')
+    print(f'  {label}: burst seen {len(seen)} samples; the family got {len(famhits)} callout numbers; caption samples {sum(1 for c in W["cap"] if c[3])}')
     ok(any(c[3] for c in W['cap']), f'{label}: the caption never showed while the move played')
     # R2: the layer is a sibling of the plates, above every one of them (and of the caption, the cards and the Combo bar)
     z = pg.evaluate("""() => { const zi = id => { const e = document.getElementById(id); return e ? parseInt(getComputedStyle(e).zIndex) || 0 : -1; }; const fx = document.getElementById('b3-fx'); return {fx: zi('b3-fx'), others: ['b3-plate','b3-strips','b3-cards','b3-combo','b3-cap','b3-end','b3-sheet','b3-turns','b3-tools','b3-list'].map(i => [i, zi(i), document.getElementById(i).parentElement === fx.parentElement]), pe: getComputedStyle(fx).pointerEvents}; }""")
@@ -937,6 +938,45 @@ RP_JS = r"""(pre) => { const R = e => { if (!e) return null; const r = e.getBoun
   return {panel: R(p), h3: R(p.querySelector('h3')), tiles: [...p.querySelectorAll('.rpt')].map(R), btn: R(p.querySelector('.cont')), btnText: p.querySelector('.cont').textContent, btnOff: p.querySelector('.cont').disabled,
     names: [...p.querySelectorAll('.rpt b')].map(e => e.textContent), tags: [...p.querySelectorAll('.rpt em')].map(e => e.textContent), ticks: p.querySelectorAll('.rpt .ck').length,
     imgs: [...p.querySelectorAll('.rpt img')].map(i => i.complete && i.naturalWidth > 0), st: {h3: fs(p.querySelector('h3')), name: fs(p.querySelector('.rpt b')), tag: fs(p.querySelector('.rpt em')), btn: fs(p.querySelector('.cont'))}}; }"""
+
+CALLOUT_RUN = """async () => { const sleep = ms => new Promise(r => setTimeout(r, ms)), L = document.getElementById('b3-co'), B = document.getElementById('battle').getBoundingClientRect();
+  const R = e => { const r = e.getBoundingClientRect(); return {l: r.left, t: r.top, r: r.right, b: r.bottom}; };
+  const fam = B3.F.party[0].key, foe = B3.F.foes[0].key, out = {first: {}, texts: [], maxCrown: 0, outside: [], ribs: 0};
+  const t0 = performance.now(), g = B3SB.g, turnsBottom = g.turns.y + g.turns.h;
+  coNum(fam, 12, {fl: 'sizzle', crit: true, peeve: true}); coNum(foe, 9, {fl: 'drench'}); coStamp(foe, 'Pushed back', 'gold');
+  coStatus(foe, 'TOASTY', 'prime', 'sizzle'); coStatus(foe, 'WEAKENED', 'debuff'); coStatus(foe, 'FRAYED', 'debuff');
+  coPep(fam, -3); coCombo(10, 'Mix!'); coRibbon('Round 2', 'quiet');
+  const boss = document.querySelector('#b3-plate .pip'); if (boss) coPips(B3.F.foes.find(f => f.maxPips) ? B3.F.foes.find(f => f.maxPips).key : foe, 1);
+  for (let i = 0; i < 60; i++) {
+    for (const e of L.querySelectorAll('.co')) { const k = [...e.classList].find(c => ['num','stamp','pill','rib','coin','mtr','spark','miss','flash'].includes(c)); if (k && !(k in out.first)) out.first[k] = Math.round(performance.now() - t0); }
+    const crown = [...L.querySelectorAll('.co.stamp:not(.out),.co.pill:not(.out)')]; out.maxCrown = Math.max(out.maxCrown, crown.length);
+    for (const e of crown) { const t = e.textContent; if (!out.texts.includes(t)) out.texts.push(t); }
+    for (const e of L.querySelectorAll('.co:not(.flash):not(.out)')) { if (!e._t0) e._t0 = performance.now(); if (performance.now() - e._t0 < 400) continue; const r = R(e); if (r.l < B.left - 2 || r.r > B.right + 2 || r.t < B.top - 2 || r.b > B.bottom + 2) out.outside.push([e.className, r]); }
+    const rb = L.querySelector('.co.rib'); if (rb && !out.rib) out.rib = {top: parseFloat(rb.style.top)};
+    if (document.querySelector('#b3-plate .pip.crack,#b3-strips .pip.crack')) out.cracked = true;
+    await sleep(50); }
+  out.turnsBottom = turnsBottom; out.crack = !!out.cracked || !boss;
+  out.z = (() => { const zi = id => { const e = document.getElementById(id); return e ? parseInt(getComputedStyle(e).zIndex) || 0 : -1; }; return {co: zi('b3-co'), others: ['b3-plate','b3-strips','b3-cards','b3-combo','b3-cap','b3-end','b3-sheet','b3-turns','b3-tools','b3-list'].map(i => [i, zi(i)])}; })();
+  await sleep(1900); out.left = L.children.length; out.noPops = typeof B3P.pops === 'undefined' && typeof B3P.words === 'undefined';
+  return out; }"""
+
+def check_callouts(pg, tag):
+    """R25 and H3: the four looks in one top layer, the timing (number 0, stamp 160, first pill 320), two things over a head then +N MORE, meter news on its meter, one ribbon."""
+    ok(pg.evaluate("()=>document.getElementById('b3-co').children.length") == 0, f'{tag} R25: something is in the callout layer while a move is chosen')
+    o = pg.evaluate(CALLOUT_RUN)
+    f = o['first']
+    ok('num' in f and f['num'] < 150, f'{tag} R25: the number is not drawn at once {f}')
+    ok('stamp' in f and 100 <= f['stamp'] <= 450, f'{tag} R25: the stamp is not about 160 ms after the number {f}')
+    ok('pill' in f and 250 <= f['pill'] <= 700, f'{tag} R25: the first pill is not about 320 ms after the number {f}')
+    ok(o['maxCrown'] <= 2, f'{tag} R25: {o["maxCrown"]} things at once over a head (at most two)')
+    ok(any('+2 more' in t for t in o['texts']), f'{tag} R25: three statuses did not become the first and "+2 more": {o["texts"]}')
+    ok(all(k in f for k in ('coin', 'mtr', 'spark', 'rib')), f'{tag} R25: a meter callout is missing {f}')
+    ok(o['rib'] is not None and o['rib']['top'] >= o['turnsBottom'] - 2, f'{tag} R25: the ribbon is not under the turn bar {o["rib"]} {o["turnsBottom"]}')
+    ok(not o['outside'], f'{tag} R25: a callout leaves the screen {o["outside"][:2]}')
+    ok(o['crack'], f'{tag} R25: the boss pips did not crack')
+    ok(all(o['z']['co'] > z for _, z in o['z']['others']), f'{tag} R25: the callout layer is not above everything {o["z"]}')
+    ok(o['left'] == 0, f'{tag} R25: {o["left"]} callouts are still there after their time')
+    ok(o['noPops'], f'{tag} R25: the canvas number and word lists still exist')
 
 def check_repick(mp, gp):
     """R27: the last fight's pick-your-four panel in the storybook look, with every face loaded on its first paint."""
@@ -968,6 +1008,7 @@ def check_stage4(br):
     pg.goto(f'http://127.0.0.1:{PORT}/index.html'); pg.wait_for_function("()=>window.__LE&&window.__LE.b3Lab", timeout=60000)
     n = check_hit_parity(mp, pg); n += check_repick(mp, pg); n += check_end_sheet_parity(mp, pg); print(f'{n} stage 4 rects compared')
     check_real_turn(pg, 'NEW 6'); check_real_turn(pg, 'five monsters', five=True)
+    open_game(pg, 'start'); check_callouts(pg, 'NEW 6'); open_game(pg, 'five'); check_callouts(pg, 'five monsters')
     # a reason a move cannot be used is the caption's line while the player picks; it goes when another move is chosen
     open_game(pg, 'start'); pg.evaluate("()=>{ b3Nope('Grace needs more Pep.'); }"); pg.wait_for_timeout(300)
     c = pg.evaluate("()=>{ const e = document.getElementById('b3-cap'); const r = e.getBoundingClientRect(); const B = document.getElementById('battle').getBoundingClientRect(); return {on: e.classList.contains('on'), txt: e.textContent, inside: r.left >= B.left && r.right <= B.right && r.top >= B.top && r.bottom <= B.bottom}; }")
@@ -993,6 +1034,7 @@ def check_size4(br, name, w, h, rot):
     pg.goto(f'http://127.0.0.1:{PORT}/index.html'); pg.wait_for_function("()=>window.__LE&&window.__LE.b3Lab", timeout=60000)
     for idx in (5, 0):
         pg.evaluate(OPEN_FIGHT, [idx, rot]); wait_cmd(pg); pg.wait_for_timeout(400)
+        check_callouts(pg, f'{name} {w}x{h}{" rotated" if rot else ""} fight {idx}')
         pg.evaluate(HOLD_PLAYING, [1, [['', 'Pushed back']]]); pg.wait_for_timeout(500)
         o = pg.evaluate("""() => { const R = e => { if (!e) return null; const r = e.getBoundingClientRect(); if (!r.width && !r.height) return null; return {l: r.left, t: r.top, r: r.right, b: r.bottom}; }, q = s => document.querySelector(s);
           return {B: R(q('#battle')), cap: R(q('#b3-cap.on')), turns: R(q('#b3-turns')), tools: R(q('#b3-tools')), burst: R(q('#b3-fx .burst')), chips: [...document.querySelectorAll('#b3-fx .cp')].map(R), cards: [...document.querySelectorAll('#b3-cards .pc')].map(R), combo: R(q('#b3-combo'))}; }""")

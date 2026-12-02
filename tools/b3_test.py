@@ -907,7 +907,7 @@ def stage16(pg,lab,landscape=False):
         seen=False; w=[]
         for _ in range(14):
             pg.wait_for_timeout(120)
-            w=pg.evaluate("()=>(B3P.words||[]).map(w=>w.text)")
+            w=pg.evaluate("()=>B3CO.log.filter(w=>w.kind==='word').map(w=>w.text)")
             if (nm.upper()+'!') in w and not seen: seen=True; caps.append(R(shot(pg)))
         need(seen,f"{label}: the screen should flash {nm} in big letters: last words {w}")
         wait_cmd(pg); pg.wait_for_timeout(600)

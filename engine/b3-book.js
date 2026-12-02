@@ -562,7 +562,7 @@ const BF_STAR=(()=>{ let d=''; for(let i=0;i<24;i++) { const r=i%2?33:50,t=(i/24
   return '<svg viewBox="-74 -52 148 104" preserveAspectRatio="none" aria-hidden="true"><path d="'+d+'Z" fill="#f2a12a" stroke="#9a2a12" stroke-width="3.4" stroke-linejoin="round"/><path d="'+d+'Z" transform="scale(.74)" fill="#ffd34f"/></svg>'; })();
 // A landed hit on a monster: its damage (a move that hits twice shows the sum) and the tags the hit left (R1). Drawn at once; gone after BF_T ms or when the next turn opens.
 function b3FxHit(key,dmg,tags) {
-  const now=performance.now(); let h=BF.hits[key];
+  const now=performance.now(); B3CO.numAt[key]=now; let h=BF.hits[key];
   if(!h||now-h.t0>BF_T) h=BF.hits[key]={dmg:0,tags:[],t0:now};
   h.dmg+=dmg||0; h.t0=now; for(const t of tags||[]) b3FxTag(key,t[0],t[1]);
   b3RenderFx(); clearTimeout(BF.timer); if(!BF.hold) BF.timer=setTimeout(b3FxExpire,BF_T+30);
@@ -623,4 +623,82 @@ function b3RenderSheet() {
   const w=Math.min(360,g.W-40); el.style.width=w+'px'; el.style.left=(g.mode==='up'?g.W/2-w/2:Math.max(g.x0,Math.min(g.W-w-8,g.bar.x-70)))+'px'; el.style.top='0px'; el.style.top=Math.max(g.y0+50,(g.H-el.offsetHeight)/2)+'px';
 }
 
-window.addEventListener('DOMContentLoaded',()=>{ if(window.__LE) Object.assign(window.__LE,{b3Set,B3SB,BF,b3StoryGeo,b3StoryPlace,b3RenderList,b3RenderCards,b3RenderCombo,b3RenderPlates,b3FxHit,b3FxTag,b3FxClear,b3RenderFx}); });
+
+// ================================================================================================================================
+// The callouts (card c-b3port4b, R25; plan H2 and H3): everything a hit, a status or a stage event SAYS is drawn in one layer #b3-co above every plate and
+// monster, in four looks (A the number on the torso, B the angled stamp over the head, C the slim status pill, D the ribbon under the turn bar). Meter news
+// goes to its meter: Pep on the member's card, Combo gain on the Combo bar, Composure on the boss's pips. The mock's callouts.js with the game's ids; the old
+// canvas numbers and big words are gone, and b3Pop and b3Word (still called by the beats) now route here.
+// ================================================================================================================================
+const B3CO={t:[],tilt:0,slot:{},stq:{},stampAt:{},numAt:{},log:[]};
+const CO_T={gag:250,stamp:160,pill:320,pillGap:620,aoe:60,numMs:1150,stampMs:1250,pillMs:1150,ribMs:1500};
+const CO_FL={clobber:'#c0562a',sizzle:'#f07a1c',drench:'#2f8fd6',razzle:'#e2a81c',racket:'#9a3fa6',support:'#1f9a5c'};
+const CO_HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8.2 2 5.4 4.2 3.5 6.7 3.5c2 0 3.6 1.1 5.3 3.3 1.7-2.2 3.3-3.3 5.3-3.3 2.5 0 4.7 1.9 4.7 4.7 0 3.8-3 7.3-10 12.8z" fill="#e0405a" stroke="#3b220f" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+const CO_SUN='<svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="'+(()=>{ let d=''; for(let i=0;i<24;i++) { const a=i*Math.PI/12,r=i%2?30:48; d+=(i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1); } return d+'Z'; })()+'" fill="#ffe7a0" stroke="#3b220f" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+const coSp=()=>(typeof B7!=='undefined'&&B7.speed===2)?.6:1;
+const coLayer=()=>$('b3-co');
+function coAt(ms,fn) { const id=setTimeout(()=>{ B3CO.t=B3CO.t.filter(x=>x!==id); try { fn(); } catch(err) { gameFault('callout',err); } },Math.max(0,ms)*coSp()); B3CO.t.push(id); }
+function coClear() { B3CO.t.forEach(clearTimeout); B3CO.t=[]; B3CO.slot={}; B3CO.stq={}; B3CO.stampAt={}; B3CO.numAt={}; const c=coLayer(); if(c) c.innerHTML=''; }
+function coNode(cls,html,x,y,ms) { const box=coLayer(); if(!box) return null; const e=document.createElement('div'); e.className='co '+cls; e.innerHTML=html; e.style.left=x+'px'; e.style.top=y+'px'; box.appendChild(e);
+  if(ms) setTimeout(()=>{ e.classList.add('out'); setTimeout(()=>e.remove(),260); },ms*coSp()); return e; }
+// where a unit stands, in design px
+function coUnit(key) { const g=B3SB.g,c=B3SB.cv; if(!g||!c||!B3.F||!B3.view) return null;
+  if(key[0]==='f') { const p=bcFoePos(g)[key]; return p?{cx:p.cx,top:p.y,mid:p.y+p.h*.5,w:p.w,h:p.h,foe:true}:null; }
+  let s; try { s=b3Spot(key); } catch(e) { return null; } if(!s) return null; const z=g.z,top=(c.top+s.top*c.k)/z,base=(c.top+s.base*c.k)/z;
+  return {cx:(c.left+s.x*c.k)/z,top,mid:top+(base-top)*.46,w:90,h:base-top,foe:false}; }
+const coClampX=(x,hw)=>{ const g=B3SB.g; return Math.max(g.x0+6+hw,Math.min(g.W-8-hw,x)); };
+const coCrownY=(u,slot)=>Math.max(B3SB.g.y0+B3SB.g.TB+26,u.top-12-slot*25);
+// A. the number on the torso. o: {fl, crit, peeve, heal, sub, miss}
+function coNum(key,n,o) { o=o||{}; B3CO.numAt[key]=performance.now(); const u=coUnit(key); if(!u) return;
+  if(o.miss) { coNode('miss','<b>'+btEsc(o.miss)+'</b><i></i>',coClampX(u.cx,34),u.mid,CO_T.numMs); return; }
+  const big=o.crit||o.peeve,c=CO_FL[o.heal?'support':(CO_FL[o.fl]?o.fl:'clobber')];
+  const h=(big?'<span class="sun">'+CO_SUN+'</span>':'')+'<b style="--c:'+c+'">'+(o.heal?'+':'')+n+(o.crit?'!':'')+'</b>'+(o.peeve?'<span class="ph">'+CO_HEART+'</span>':'')+(o.sub?'<em>'+btEsc(o.sub)+'</em>':'');
+  coNode('num'+(big?' big':'')+(u.foe&&u.w<120?' sm':''),h,coClampX(u.cx,big?40:26),u.mid,CO_T.numMs); }
+// two slots over a unit's head; slot 0 is nearest the head. A third thing waits until one is free.
+function coCrown(key,ms,draw) { const now=performance.now(),S=B3CO.slot[key]=(B3CO.slot[key]||[0,0]),i=S[0]<=now?0:S[1]<=now?1:-1;
+  if(i<0) { coAt(Math.max(60,(Math.min(S[0],S[1])-now)/coSp()),()=>coCrown(key,ms,draw)); return; }
+  S[i]=now+ms*coSp(); draw(i); }
+const coLate=(key,ms)=>{ const n=B3CO.numAt[key]; return n?Math.max(0,n+ms*coSp()-performance.now())/coSp():0; };   // H3: a stamp comes 160 ms and the first pill 320 ms after the number
+function coStamp(key,text,tone) { B3CO.stampAt[key]=performance.now(); coAt(coLate(key,CO_T.stamp),()=>
+  coCrown(key,CO_T.stampMs,slot=>{ const u=coUnit(key); if(!u) return; B3CO.tilt=(B3CO.tilt+1)%5; const r=[-4,3,-2,4,-3][B3CO.tilt];
+    const e=coNode('stamp '+(tone||'gold'),'<b>'+btEsc(text)+'</b>',0,coCrownY(u,slot),CO_T.stampMs); if(!e) return; e.style.setProperty('--r',r+'deg'); e.style.left=coClampX(u.cx,e.offsetWidth/2)+'px'; })); }
+function coPill(key,text,kind,fl) { coCrown(key,CO_T.pillMs,slot=>{ const u=coUnit(key); if(!u) return;
+  const e=coNode('pill '+(kind||'info'),'<i style="'+(fl&&CO_FL[fl]?'background:'+CO_FL[fl]:'')+'"></i><b>'+btEsc(text)+'</b>',0,coCrownY(u,slot),CO_T.pillMs); if(!e) return;
+  if(kind==='prime'&&fl&&CO_FL[fl]) e.style.setProperty('--c',CO_FL[fl]); e.style.left=coClampX(u.cx,e.offsetWidth/2)+'px'; }); }
+// the statuses one hit leaves: at most two things over a head at once; three or more become the first (a Prime first) and "+N more"
+function coStatus(key,text,kind,fl) { const q=B3CO.stq[key]; if(q) { q.list.push({text,kind,fl}); return; } B3CO.stq[key]={list:[{text,kind,fl}]};
+  coAt(Math.max(CO_T.pill>>1,coLate(key,CO_T.pill)),()=>{ const L=B3CO.stq[key].list.slice().sort((a,b)=>(b.kind==='prime')-(a.kind==='prime')); delete B3CO.stq[key];
+    const show=L.length>=3?[L[0],{text:'+'+(L.length-1)+' more',kind:'info'}]:L; show.forEach((x,i)=>coAt(i*CO_T.pillGap*.26,()=>coPill(key,x.text,x.kind,x.fl))); }); }
+// D. the stage ribbon, hung under the turn bar in the middle of the screen. kind: quiet, herald, redacted, still, ice
+function coRibbon(text,kind) { const g=B3SB.g,box=coLayer(); if(!g||!box) return; box.querySelectorAll('.rib').forEach(e=>e.remove());
+  const pl=$('b3-plate'),pr=pl&&pl.style.display!=='none'&&pl.offsetHeight&&pl.offsetTop<g.turns.y+g.turns.h+60?pl.offsetLeft+pl.offsetWidth+10:0;
+  const e=coNode('rib '+(kind||'quiet'),'<span class="e l"></span><b>'+btEsc(text)+'</b><span class="e r"></span>',0,g.turns.y+g.turns.h+8,CO_T.ribMs); if(!e) return; const hw=e.offsetWidth/2;
+  e.style.left=Math.max(pr+hw,Math.min(g.W-8-hw,g.x0+g.W/2))+'px';
+  if(kind==='still') { const f=document.createElement('div'); f.className='co flash'; box.appendChild(f); setTimeout(()=>f.remove(),700); } }
+// ---- meter news goes to its meter
+function coBarPt(el,sel) { const u=el&&el.querySelector(sel),bar=$('b3-bar'),z=(B3SB.g&&B3SB.g.z)||1; if(!u) return null; const ur=u.getBoundingClientRect(),br=bar.getBoundingClientRect(); return {x:(ur.right-br.left)/z,y:(ur.top-br.top)/z+ur.height/z/2}; }
+function coCombo(add,word) { const p=coBarPt($('b3-combo'),'.ch u,.trk u'); if(!p) return; coNode('spark','',p.x,p.y,520); coNode('mtr','<b>+'+add+'%</b>'+(word?' <em>'+btEsc(word)+'</em>':''),p.x+10,p.y,1200); }
+function coPep(key,n) { const c=document.querySelector('#b3-cards .pc[data-key="'+key+'"]'); if(!c||!n) return; const pp=c.querySelector('.pp2')||c; pp.classList.add('pulse'); setTimeout(()=>pp.classList.remove('pulse'),520);
+  const bar=$('b3-bar'),z=(B3SB.g&&B3SB.g.z)||1,r=pp.getBoundingClientRect(),br=bar.getBoundingClientRect();
+  coNode('coin '+(n>0?'up':'dn'),'<i></i><b>'+(n>0?'+':'')+n+'</b>',(r.left-br.left)/z+r.width/z/2,(r.top-br.top)/z-12,1000); }
+// Composure: pips crack and pop out of the boss's own plate before the plate is drawn with fewer; a refill shimmers gold
+function coPips(key,n,left) { const box=document.querySelectorAll('#b3-plate .pip,#b3-strips .pip');
+  if(n==='refill') { coAt(0,()=>{ b3RenderPlates(); document.querySelectorAll('#b3-plate .pip').forEach((p,i)=>{ p.classList.add('shim'); p.style.animationDelay=i*50+'ms'; }); }); return; }
+  const live=[...box].filter(p=>!p.classList.contains('gone')),lose=Math.min(live.length,n); live.slice(-lose).forEach((p,i)=>{ p.classList.add('crack'); p.style.animationDelay=i*70+'ms'; });
+  coAt(360,()=>b3RenderPlates()); }
+// where a beat's words go: the router b3Pop and b3Word call
+const CO_SLATE=/^(HELD ON|NOT TODAY|NO |STEPS IN|SHIELD |AMPHORA|CRACKED|ANSWER|LOST |CLEARED )/;
+function coPop(key,text,o) { text=String(text); B3CO.log.push({kind:'pop',key,text});
+  if(/^\+?-?\d+!?$/.test(text)) { const heal=text[0]==='+',n=text.replace(/[+!]/g,''); coNum(key,heal?text.slice(1):n,Object.assign({heal},o||{})); return; }
+  if(text==='MISS'||text==='DODGE') { coNum(key,0,{miss:text}); return; }
+  if(text==='PET PEEVE'||text==='RESIST'||text==='!!') return;                                  // the heart on the number, the chip on the monster, the pennant on the plate
+  const pep=/^([+-]\d+) PEP$/.exec(text); if(pep) { coPep(key,+pep[1]); return; }
+  const rk=/^RUCKUS \+(\d+)%$/.exec(text); if(rk) { coCombo(+rk[1]); return; }
+  const m=/^-(\d+) PIPS?$/.exec(text); if(m) return;                                            // the pips crack in the beat itself
+  if(text==='COMPOSURE BACK') return;
+  coStamp(key,text.charAt(0)+text.slice(1).toLowerCase(),CO_SLATE.test(text)?'slate':'gold'); }
+function coWord(text) { text=String(text); B3CO.log.push({kind:'word',text});
+  const t=text.toUpperCase(),kind=/^ROUND/.test(t)?'quiet':t==='REDACTED'?'redacted':t==='STILL FRAME'?'still':/^(PHASE|BREAK|YOU WIN|KNOCKED OUT|THE END)/.test(t)||/!$/.test(t)?'herald':'quiet';
+  coRibbon(text.charAt(0)+text.slice(1).toLowerCase().replace(/\b(\d)/g,'$1'),kind); }
+
+window.addEventListener('DOMContentLoaded',()=>{ if(window.__LE) Object.assign(window.__LE,{b3Set,B3SB,BF,b3StoryGeo,b3StoryPlace,b3RenderList,b3RenderCards,b3RenderCombo,b3RenderPlates,b3FxHit,b3FxTag,b3FxClear,b3RenderFx,B3CO,coNum,coStamp,coPill,coRibbon,coCombo,coPep,coPips,coClear,coStatus}); });

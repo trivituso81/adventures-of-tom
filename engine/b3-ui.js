@@ -145,7 +145,7 @@ function b3Finish() {
 
 // ---------- The deck opens: the player picks (engine/b3-deck.js) ----------
 function b3OpenDeck() {
-  b3FxClear(); B3.ui='deck'; battle.state='command'; B3.deck=b3DeckBuild(); B3.sel=b3DeckStart(); B3.look=null; B3.lookNo=''; B3.sheet=null; B3.note='';
+  b3FxClear(); coClear(); B3.ui='deck'; battle.state='command'; B3.deck=b3DeckBuild(); B3.sel=b3DeckStart(); B3.look=null; B3.lookNo=''; B3.sheet=null; B3.note='';
   b3AimDefault(B3.deck[B3.sel]);
   if(b3Granted()===B3.actor&&B3.F.grant.by) { const t=bxW(B3_FORECAST.freeFrom,{who:b3Name(B3.F.grant.by)}); B3.note=t; const el=$('b3-msg'); if(el) el.textContent=t; }   // a free Skill says whose it is
   b3Render();
