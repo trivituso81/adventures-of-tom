@@ -16067,7 +16067,7 @@
    "id": "c-nerdstoss4",
    "tag": "nerdstoss4",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Nerds Toss: flying Nerds a bit smaller",
    "next": "Flying Nerd size .26 to .20. Shipped as nerdstoss4.",
@@ -16079,6 +16079,14 @@
     {
      "d": "2026-12-01",
      "t": "Tom (16:30): \"the actual nerds are too big\". Size .26 to .20 (.16 was a dot, .26 too big); explosions keep their 1.6x."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as nerdstoss4: the flying Nerds are a bit smaller"
     }
    ],
    "prompt": {
@@ -16089,7 +16097,12 @@
     "model": "Claude Sonnet 5.5 (row B)",
     "effort": "medium (steps are known)",
     "text": "Card c-nerdstoss4 is shipped as build nerdstoss4; nothing to do. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukEToY4Ky9JWnh6Lgve",
+    "opening": "unknown"
+   },
+   "done": "2026-12-01"
   }
  ],
  "sessions": [
@@ -16194,18 +16207,20 @@
    "url": "https://claude.ai/code/session_01RXeukEToY4Ky9JWnh6Lgve",
    "title": "Nerds Toss: built from Tom's two videos",
    "first": "2026-12-01T13:07:50-08:00",
-   "last": "2026-12-01T16:28:48-08:00",
+   "last": "2026-12-01T16:35:42-08:00",
    "tags": [
     "nerdstoss1",
     "nerdstoss1b",
     "nerdstoss1c",
     "nerdstoss2",
-    "nerdstoss3"
+    "nerdstoss3",
+    "nerdstoss4"
    ],
    "cards": [
     "c-nerdstoss1",
     "c-nerdstoss2",
-    "c-nerdstoss3"
+    "c-nerdstoss3",
+    "c-nerdstoss4"
    ]
   },
   {
@@ -24369,8 +24384,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "6d7e0a4207030ffd48fb85df1c6487694afb558f",
- "synced_at": "2026-12-02T00:29:44+00:00",
+ "synced": "124779a654207970b2919b85ae0c086458e51aa8",
+ "synced_at": "2026-12-02T00:36:38+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
