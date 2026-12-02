@@ -7,6 +7,14 @@
     "art/raw/stage/rose-lambythrow.png"
    ],
    "at": 1796187045200
+  },
+  {
+   "id": "stage-rose-backuparms",
+   "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture of the plush lamb (the reference, for the drawing style and the lamb's look). Nothing else.\n\nMake one new picture: BACKUP LAMBY alone, the plush lamb in the reference (new: bright clean white fluffy wool, both ears perky, two matching shiny black button eyes, a crisp bright pink bow tie). Seen from the front, standing upright on two stubby legs, both stubby arms stretched wide open as if about to give a big hug, a happy open mouth. The same hand-drawn colored pencil and ink drawing style as the reference. Flat pure magenta (hex FF00FF) background, edge to edge, the lamb centered and filling most of the picture. Crisp, clean outlines all the way around so it can be cut out. No girl, no other objects, no glow, no blur, no shadow, no text.\n\nFamily friendly for ages 6 and up.",
+   "refs": [
+    "art/raw/stage/rose-backuplamby.png"
+   ],
+   "at": 1796187050594
   }
  ]
 }
