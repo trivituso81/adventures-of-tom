@@ -20175,8 +20175,21 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/battle/bghd-20-glass-tower-shelves-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796230784198,
+     "srv": "bghd-20-glass-tower-shelves@20261202T141155",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "bghd-20-glass-tower-shelves",
    "tab": "Battle",
