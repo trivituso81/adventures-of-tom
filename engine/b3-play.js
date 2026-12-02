@@ -28,6 +28,8 @@ const b3Look=f=>B3_FOE_LOOK[f.id]||B3_FOE_LOOK[f.D&&f.D.art]||{};
 // One number: 1 is the old quick pace, 2 is twice as long. The battle speed button (1x / 2x) still halves it for the player.
 const B3_TEMPO=2;
 // Body states (architecture 2.7): which painted frame shows each state when no clip does. A state's clip is in its spec (body:<owner>:<state>, engine/b3-spec.js msStateClip).
+// A small arrow (the stage's pointer marks, engine/b3-stage.js).
+function b3Arrow(x,y,c) { rect(x-7,y-1,14,3,'#0b0d12'); rect(x-6,y,12,2,c); rect(x-4,y+2,8,2,c); rect(x-2,y+4,4,2,c); rect(x-1,y+6,2,1,c); }
 const B3_BODY={idle:'idle',hit:'hurtPose',low:'kneel',windup:'windup',dash:'leap',strike:'act',cast:'castPose',give:'point',victory:'celeb'};
 
 // ---------- Timing: everything runs on the battle clock, so 2x speed and the REPORT freeze both work ----------
@@ -447,7 +449,6 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Famil
 
 // ---------- Drawing ----------
 function b3Text(text,x,y,color,sc) { label(text,x+sc*.5,y+sc*.5,'#141a22',sc); label(text,x,y,color,sc); }
-function b3Arrow(x,y,c) { rect(x-7,y-1,14,3,'#0b0d12'); rect(x-6,y,12,2,c); rect(x-4,y+2,8,2,c); rect(x-2,y+4,4,2,c); rect(x-1,y+6,2,1,c); }
 function b3Draw() {
   battleFit();
   gfx=fightCtx; gfx.setTransform(BS,0,0,BS,0,0);
@@ -466,8 +467,7 @@ function b3Draw() {
     try { gfx=oc; for(const u of F.party) if(u.key!==solo) b3vUnit(u.key,t,tt=>b3DrawMember(u,tt,false)); } finally { gfx=main; }
     oc.setTransform(1,0,0,1,0,0); oc.globalCompositeOperation='source-atop'; oc.globalAlpha=Math.min(.95,b3gDimAt(t)); oc.fillStyle='#02030a'; oc.fillRect(0,0,o.width,o.height); oc.globalAlpha=1; oc.globalCompositeOperation='source-over';
     main.save(); main.setTransform(1,0,0,1,0,0); main.drawImage(o,0,0); main.restore(); }   // movestage2: the set piece's dim over the backdrop
-  const picked=b3AimUnits();   // the units the highlighted move is aimed at (engine/b3-deck.js)
-  // What lies on a side's floor (hazards): a sheen under that side's feet and a tag in the top corner on that side.
+    // What lies on a side's floor (hazards): a sheen under that side's feet and a tag in the top corner on that side.
   for(const h of V.haz||[]) { const H=B3_HAZARDS[h.id],foe=h.side==='foe',L=foe?F.foes.filter(f=>!V.u[f.key].ko&&f.row!=='back'):[];
     gfx.globalAlpha=.3+.08*Math.sin(t*3);
     if(foe) for(const f of L) { const P=B3P.foe[f.key]; if(P) ellipse(P.px,P.py+1,P.def.sprite[0].length*P.sc*.62,7,H.color); }
@@ -476,9 +476,9 @@ function b3Draw() {
   // vfxfight1 (engine/b3-vfx.js): a library effect is drawn at its own layer's point: the ones on the floor and the ones standing behind the units come first.
   b3vDraw('ground_decal',t); b3vDraw('behind_units',t);
   // Enemies, back to front.
-  for(const f of F.foes.filter(f=>B3P.foe[f.key]).sort((a,b)=>B3P.foe[a.key].py-B3P.foe[b.key].py)) b3vUnit(f.key,t,tt=>b3DrawFoe(f,tt,picked.includes(f.key)));   // hitstop1: b3vUnit holds a unit at the hit for its hit stop   // an add shows once its `summon` beat has played
+  for(const f of F.foes.filter(f=>B3P.foe[f.key]).sort((a,b)=>B3P.foe[a.key].py-B3P.foe[b.key].py)) b3vUnit(f.key,t,tt=>b3DrawFoe(f,tt));   // hitstop1: b3vUnit holds a unit at the hit for its hit stop   // an add shows once its `summon` beat has played
   // Party, back to front (slot order runs up-screen to down-screen).
-  for(const u of F.party) if(!solo||u.key===solo) b3vUnit(u.key,t,tt=>b3DrawMember(u,tt,picked.includes(u.key)));
+  for(const u of F.party) if(!solo||u.key===solo) b3vUnit(u.key,t,tt=>b3DrawMember(u,tt));
   b3vDraw('unit_overlay',t);   // vfxfight1: bursts, badges, shields and heals, over the units that stand behind them
   // Things in flight and bursts.
   for(const e of B3P.fx) {
@@ -494,7 +494,7 @@ function b3Draw() {
   b3vDraw('screen_lighting',t);   // vfxfight1: dims, spotlights and the moon: over the whole field, under the numbers and the big words
   gfx=ctx;
 }
-function b3DrawFoe(f,t,picked) {
+function b3DrawFoe(f,t) {
   const L=B3P.foe[f.key],A=B3P.fa[f.key],vu=B3.view.u[f.key],def=L.def,R0=def.sprite,FR=def.frames,sc=L.sc;
   const dying=A.die!=null,dc=dying?b3cGet(f.id,'die',9000):null;   // a defeated clip plays out, then the monster fades (engine/b3-clips.js)
   const dq=dying?(dc?Math.max(0,Math.min(1,(t-A.die-dc.dur/1000)/.4)):Math.min(1,(t-A.die)/.9)):0;
@@ -523,8 +523,6 @@ function b3DrawFoe(f,t,picked) {
   const top=L.py-R0.length*sc+bob;
   // Stars circle a Flustered monster's head.
   if(fl) for(let k=0;k<3;k++) { const a=t*3.4+k*2.094,xx=L.px+Math.cos(a)*sw*.3,yy=top+2+Math.sin(a)*4; rect(Math.round(xx)-2,Math.round(yy)-2,5,5,'#141a22'); rect(Math.round(xx)-1,Math.round(yy)-1,3,3,k%2?'#fff1cb':'#ffe27a'); }
-  const sy=top-14;
-  if(picked) b3Arrow(L.px,sy-2-Math.round(Math.abs(Math.sin(t*6))*5),b3AimColor());
 }
 // ---------- The dodge slide (wanch2a: the painted body states are gone; Tom, Grace, Rose and Deedee are videos only, B3_VIDEO_ONLY) ----------
 // A dodge with no video of its own slides the fighter's standing video out, holds and slides it home (b3cStandIn shows the video).
@@ -543,7 +541,7 @@ function b3KoDraw(u,sp,cx,base,t,koE) {
 }
 // Is this family member (by key) standing in a guard video right now?
 function b3GuardShown(key) { const u=b3Unit(B3.F,key); return !!(u&&b3cGuardClip(u)&&b3cGuarding(u)); }
-function b3DrawMember(u,t,picked) {
+function b3DrawMember(u,t) {
   const sp=b3Sp(u),home=b3PartyHome(u),vu=B3.view.u[u.key],A=B3P.body[u.key];
   let cx=home.cx,base=home.base,fk=B3_BODY.idle,flash=false,hop=0,CF=null,gnd=null;
   if(vu.ko) {
@@ -590,7 +588,7 @@ function b3DrawMember(u,t,picked) {
     if(B&&B.kind==='pose') reach=B.f===B3_BODY.strike||B.f===B3_BODY.give||B.f===B3_BODY.cast;
     else if(B&&B.kind==='path'&&fk===B3_BODY.strike) { const K=B.keys,e=t-B.t0; let i=0; while(i<K.length-2&&e>=K[i+1].t) i++; while(i>0&&K[i-1].f===B3_BODY.strike) i--; reach=true; r0=B.t0+K[i].t; }
     CF=b3cStandIn(u,vu,t,reach,r0); fk=B3_BODY.idle; }
-  if(VO&&!CF) { b3MemberMarks(u,t,picked,base-(sp.idle.length*sp.scale),cx); return; }
+  if(VO&&!CF) return;
   const frame=CF||sp[fk]||sp.idle,w=frame[0].length*sp.scale,h=frame.length*sp.scale,ft=feetOf(frame),bl=(frame._below||0)*sp.scale;
   if(gnd) bclipGround(gfx,gnd[0],gnd[1],cx,base,sp.scale);   // rose-lava-xftr: the lava pool the game draws under her (engine/clip-ground.js)
   ellipse(cx+ft.dx*sp.scale,base-1,Math.max(ft.w*sp.scale*.62,w*.3),5,'rgba(47,73,54,.34)');
@@ -602,12 +600,5 @@ function b3DrawMember(u,t,picked) {
   if(breath) { gfx.save(); gfx.translate(cx,base); gfx.scale(1,1+breath); gfx.translate(-cx,-base); drawSprite(frame,sp.pal,x,y,sp.scale,{flash}); gfx.restore(); }
   else drawSprite(frame,sp.pal,x,y,sp.scale,{flash});
   activeKneelCut=0;
-  b3MemberMarks(u,t,picked,y,cx);
 }
-// The aim arrow over a family member whose figure's top is y. Nothing else is drawn over a member (b3look): whose turn it is shows on the turn bar
-// and their card, MARKED and NEXT TARGET on their card, statuses on their card.
-function b3MemberMarks(u,t,picked,y,cx) {
-  if(picked) b3Arrow(cx,y-12-Math.round(Math.abs(Math.sin(t*6))*5),b3AimColor());
-}
-// The aim arrow is the menu's lamplight, the screen's one color for "what you picked" (read from m2.css, so it is never copied here).
-function b3AimColor() { if(!B3.aimC) B3.aimC=getComputedStyle($('b3-app')).getPropertyValue('--lamp').trim(); return B3.aimC; }
+// Nothing is drawn over a family member on the canvas (b3look): whose turn it is shows on the turn bar and their card; the aim ring and arrow are the scene's marks (engine/b3-book.js b3RenderMarks).

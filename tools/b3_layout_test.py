@@ -1,7 +1,7 @@
 # Battle 3 screen layout test (battleux1, rewritten by b3port5 on the storybook screen; plan claude/b3story-plan.md "Port to the game", sections G5, E7, F6).
 # Plays the first turns of three Battle Lab fights at the six screen sizes of the plan (951 x 648 Duo unfolded, 1440 x 900 desktop, 466 x 657 Duo folded upright,
 # 678 x 445 Duo folded sideways, 393 x 852 and 852 x 393 iPhone) plus the game's own rotated-stage mode on an upright iPhone, with DETAILS off and on, and FAILS when
-# (these are the checks of tools/b3story_test.py, made on the game's own elements instead of the mock's):
+# (the checks of the old mock page's test, made on the game's own elements; the mock's numbers are kept in tools/b3_golden.json and compared by tools/b3_golden_test.py):
 #   - the highlighted move is not fully on screen and inside the list's scroll box (the turn starts on it, then the last move and the one with the longest name);
 #   - a name is cut (a move, a monster plate, a family card, the list's title);
 #   - text is under 12.5 px (every size but the desktop), or a tap target (a row, a button, a card, a small plate) is under 43.5 px;

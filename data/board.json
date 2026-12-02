@@ -3032,17 +3032,17 @@
   {
    "id": "t-battleuxplay",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle System",
    "ask": "play",
    "where": "phone",
    "fyi": true,
    "title": "Play the new battle screen on the Duo and iPhone",
    "created": "2026-11-21",
-   "changed": "2026-11-22",
+   "changed": "2026-12-02",
    "blocks": [],
    "first": "Nothing: build battleux3 is pushed.",
-   "next": "On the Duo unfolded, held sideways: open the game, tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE. Play NEW 2: MUDLING AND SKEETER, NEW 6: THE BIG ONE and NEW 10: AMY, JUSTIN AND OLIVIA (BIG ONE) to the end. Then on the iPhone held upright, play NEW 2 once. Judge look and feel: does the battle screen now look like the new menu (colors, lettering, switch)? Do the DETAILS switch on and off leave only what you need to pick a move? Do the small flavor badges under each monster (what it dislikes) read well? Is anything still shown twice? Do tap once to read and tap again to use, and tapping a monster to aim, feel right? Claude has tested every yes or no fact. Tap All good, or Something is wrong and say what to change.",
+   "next": "Retired by b3story2: it tested the old battle screen, which the storybook screen replaced. The new play card is t-b3storyplay.",
    "steps": [
     "Duo unfolded, sideways: RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE.",
     "Play NEW 2: MUDLING AND SKEETER, NEW 6: THE BIG ONE and NEW 10: AMY, JUSTIN AND OLIVIA (BIG ONE).",
@@ -3072,6 +3072,10 @@
      "d": "2026-11-22",
      "t": "Tom sent this to the backlog.",
      "at": "2026-11-22T22:13:15.587Z"
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Retired by b3story2: this card tested the battle screen the storybook screen replaced."
     }
    ],
    "machine": {
@@ -3082,7 +3086,8 @@
    "backlog": {
     "at": "2026-11-22",
     "from": "up"
-   }
+   },
+   "done": "2026-12-02"
   },
   {
    "id": "t-menuux-decide",
@@ -7943,7 +7948,7 @@
    "theme": "Battle System",
    "auto": true,
    "title": "Battle screen: storybook marks, Rose Mode, mock purged",
-   "next": "Waits on the card Battle screen in the game 5: small screens and the tests. Then adds the scene marks (aim ring and arrow when several monsters stand, floor glow, wind-up banner, Flustered stars), Rose Mode pictures and the key hints, deletes the proposal page and the prototype, and hands you one play card. Starts by itself (Sonnet 5.5, effort medium).",
+   "next": "Built and pushed as b3story2: aim ring and arrow, floor glow, wind-up banner and monster letters are drawn by the scene's mark layer; the mock, the prototype, their tests and their Admin buttons are deleted; the mock's numbers live in tools/b3_golden.json. Next: Tom's play card t-b3storyplay.",
    "blocks": [],
    "created": "2026-11-27",
    "changed": "2026-12-01",
@@ -7996,9 +8001,14 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Built as b3story2: the scene marks (aim ring and arrow when several monsters stand and on an aimed family member, floor glow with the move's name, red wind-up banner, monster letters on short and upright screens). Flustered stars, Rose Mode pictures with Try this and the key hints were already in the game from the port and are tested. Mock, prototype, tools and Admin buttons purged. Hands Tom t-b3storyplay."
     }
    ],
-   "started_at": "2026-12-02T03:15:32+00:00"
+   "started_at": "2026-12-02T03:15:32+00:00",
+   "after": "t-b3storyplay"
   },
   {
    "id": "c-b3story-exact",
@@ -17751,6 +17761,38 @@
     {
      "d": "2026-12-01",
      "t": "Added with prankster2c: Tom's watch of the four built moves."
+    }
+   ]
+  },
+  {
+   "id": "t-b3storyplay",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle System",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "title": "Play the new storybook battle screen on the Duo and iPhone",
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "blocks": [],
+   "first": "Nothing: build b3story2 is pushed.",
+   "next": "On the Duo unfolded, held sideways: open the game, tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE. Play NEW 2, NEW 6 and NEW 10 to the end. Then on the iPhone held upright, play NEW 2 once. Judge look and feel only: does it look like your mockup? Do the gold ring and arrow on the monster you aim at, the glow with the move's name on the floor for Wet-Floor Hazard, and the red Winding up banner read well? Claude has tested every yes or no fact. Tap All good, or Something is wrong and say what to change.",
+   "steps": [
+    "Duo unfolded, sideways: RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE.",
+    "Play NEW 2, NEW 6 and NEW 10 to the end.",
+    "iPhone upright: play NEW 2 once.",
+    "Optional, for Rose: set the difficulty to Rose Mode, play NEW 2 once, and look for the pictures beside the move names and the Try this tag.",
+    "Tap All good, or Something is wrong with what to change."
+   ],
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Added by b3story2: your one play card for the storybook battle screen (the port, c-b3port1 to c-b3port5, and the scene marks)."
     }
    ]
   }

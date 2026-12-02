@@ -1,6 +1,6 @@
 /* b3-book.css (cards c-b3port1 to c-b3port5; plan claude/b3story-plan.md "Port to the game"): the storybook battle screen's painted frames and pieces, Battle 3 only (#battle.v3).
-   The measure is the approved mock (battle-story.html, source claude/battleux-mock2/src/app.css, ui.css). Colours here are the mock's own and are named --s-*,
-   because the game's menu colours (--cream, --coral, --green) are other values. Pictures: art/ui/battle/ (cut from the mock's battle-story/ui/). Geometry: engine/b3-book.js. */
+   The measure was the approved mock (the mock page, deleted by b3story2; its numbers are kept in tools/b3_golden.json). Colours here are the mock's own and are named --s-*,
+   because the game's menu colours (--cream, --coral, --green) are other values. Pictures: art/ui/battle/ (cut from the mock's frames). Geometry: engine/b3-book.js. */
 @font-face{font-family:'Fraunces';src:url('fonts/fraunces.woff2') format('woff2');font-weight:100 900;font-display:swap}
 #battle.v3 #b3-app{--s-paper2:#ecdcb6;--s-edge:#6a4322;--s-rule:#c9a35f;--s-goldhi:#ffe9a6;--s-gold2:#a9781a;--s-plum:#6d4470;--s-greenhi:#d9f0d2;--s-coralhi:#fbe0d8;--s-lamp:#fff0bf;--s-chip:#5b4630;--s-chiptx:#f6e2ad;--s-shadow:0 2px 0 rgba(30,15,5,.4),0 5px 12px rgba(0,0,0,.4);--s-paper:#f6ead0;--s-ink:#2e1c10;--s-ink2:#5d4128;--s-gold:#f0bb3c;--s-green:#2f7d4a;--s-coral:#b4503f;--s-disp:'Fraunces',Georgia,serif;--s-text:'Figtree',system-ui,sans-serif}
 /* painted frames: nine-slice pictures laid behind a box (the mock's .fr and f-* classes) */
@@ -57,7 +57,7 @@
 #battle.v3 #b3-app.sb-wide .battle-stage,#battle.v3 #b3-app.sb-short .battle-stage,#battle.v3 #b3-app.sb-up .battle-stage{z-index:0}
 #battle.v3 #b3-app.sb-wide #b3-side{position:absolute;z-index:21;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(20,10,5,.5)}
 
-/* ================= the list of moves (card c-b3port2): the mock's #bar, ported rule by rule from claude/battleux-mock2/src/app.css (the #bar block, the Rose, short, upright and pointer rules)
+/* ================= the list of moves (card c-b3port2): the mock's #bar, ported rule by rule from the mock's app.css (the #bar block, the Rose, short, upright and pointer rules)
    and callouts.css (block b3storyu and b3storyu2: the ribbon, the Rank dots, the drawn crests). Ids changed to #b3-list; #app.wide, .short, .up are .sb-wide, .sb-short, .sb-up on #b3-app. ================= */
 #b3-list{position:absolute}
 #b3-list{display:none;flex-direction:column;z-index:30}
@@ -548,3 +548,22 @@
 #battle.v3 #b3-app.intro #b3-cards,#battle.v3 #b3-app.intro #b3-combo{opacity:0;translate:0 22px}
 #battle.v3 #b3-app.intro-in #b3-turns,#battle.v3 #b3-app.intro-in #b3-tools,#battle.v3 #b3-app.intro-in #b3-cards,#battle.v3 #b3-app.intro-in #b3-combo{transition:opacity .32s ease-out,translate .42s cubic-bezier(.22,1,.36,1)}
 #battle.v3 #b3-app.intro-in #b3-cards,#battle.v3 #b3-app.intro-in #b3-combo{transition-delay:.05s}
+
+/* ================= the scene's marks (b3story2): one layer, design px, under the plates (z 20) and over the canvas ================= */
+#b3-marks{position:absolute;left:0;top:0;width:0;height:0;z-index:15;pointer-events:none}
+#b3-marks *{box-sizing:border-box}
+#b3-marks .ring{position:absolute;border-radius:50%;border:3px solid var(--s-gold);box-shadow:0 0 0 2px rgba(60,30,0,.6),0 0 14px var(--s-gold);pointer-events:none}
+#b3-marks .ring.ally{border-color:#fff3c4}
+#b3-marks .ring.rdash{border-style:dashed}
+#b3-marks .arrow{position:absolute;width:26px;height:22px;margin-left:-13px;pointer-events:none;animation:b3mbob .9s ease-in-out infinite alternate;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+#b3-marks .arrow:before{content:"";position:absolute;inset:0;background:var(--s-gold);clip-path:polygon(0 0,100% 0,50% 100%)}
+#b3-marks .arrow:after{content:"";position:absolute;left:4px;right:4px;top:2px;bottom:6px;background:var(--s-goldhi);clip-path:polygon(0 0,100% 0,50% 100%)}
+@keyframes b3mbob{to{transform:translateY(6px)}}
+#b3-marks .floor{position:absolute;border-radius:50%;border:4px dashed var(--s-goldhi);background:radial-gradient(rgba(255,227,122,.5),rgba(255,227,122,.18) 70%);pointer-events:none}
+#b3-marks .flab{position:absolute;transform:translate(-50%,-50%);padding:3px 9px;border-radius:8px;background:var(--s-paper);border:2px solid var(--s-edge);box-shadow:var(--s-shadow);font:700 13px/1.2 var(--s-text);color:var(--s-ink);white-space:nowrap;pointer-events:none}
+#b3-marks .wind{position:absolute;padding:3px 9px;font:700 13px/1.2 var(--s-text);color:#fff;background:linear-gradient(#c8432f,#8f2a1c);border:2px solid #4a160c;border-radius:6px;box-shadow:var(--s-shadow);white-space:nowrap;pointer-events:none}
+#b3-marks .wind b{font-weight:800}
+#b3-marks .ulet{position:absolute;display:flex;gap:3px;align-items:center;pointer-events:none}
+#b3-marks .lt{flex:none;display:inline-block;min-width:19px;height:19px;border-radius:50%;background:var(--s-ink);color:var(--s-paper);font:800 12.5px/19px var(--s-text);text-align:center}
+#b3-marks .ulet .dm{flex:none;padding:0 6px;border-radius:8px;background:#3b220f;color:#fff3cf;font:800 13px/18px var(--s-text)}
+#b3-marks .ulet .dm.pv{background:#7a5200;box-shadow:0 0 0 1.5px var(--s-gold)}

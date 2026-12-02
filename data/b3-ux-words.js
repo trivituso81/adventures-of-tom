@@ -15,6 +15,8 @@ const B3_SIZE={light:'Light hit',standard:'Hit',heavy:'Heavy hit',capstone:'Huge
 const B3_FORECAST={
   peeveTag:'Pet Peeve',
   recTag:'Try this',
+  windingUp:'Winding up:',
+  floorGoes:'{name} goes here',
   resist:'Resists {flavor}',
   dmg:'About {n} damage',
   ko:'Knocks it out',
@@ -71,7 +73,6 @@ const B3_FORECAST={
   details:'Details',
   exit:'Exit',
   winNow:'Win now',
-  needMore:'needs {n} more Pep',   // the mock's whyNot still reads these two (battle-story.html loads this file)
   group:{ruckus:'Combos',main:'Primary',pocket:'Secondary',any:'Anyone'},
   free:'Free',
   badge:{basic:'Basic',combo:'Combo',any:'Anyone',free:'Free'},   // the badges on the list's wooden spine (card c-b3port2)

@@ -1,8 +1,8 @@
 'use strict';
 // engine/b3-book.js: the frame of the storybook battle screen in Battle 3 (cards c-b3port1 to c-b3port5; plan claude/b3story-plan.md,
 // "Port to the game", G2). The plan calls this file engine/b3-story.js; that name was already taken by the story-fight file (stage 15), so it is b3-book.js.
-// It is the game's copy of the approved mock's geo() and its constants D (battle-story.html, source claude/battleux-mock2/src/app.js). The mock is the
-// measure: change a number here only when the mock changes. Battle 3 only: #battle.v3 (b3-book.css). Battle 2 never reads this file.
+// It is the game's copy of the approved mock's geo() and its constants D (the mock page, deleted by b3story2; its numbers are kept in tools/b3_golden.json). Those numbers are the
+// measure: change a number here only by Tom's word. Battle 3 only: #battle.v3 (b3-book.css). Battle 2 never reads this file.
 // What it does:
 //   1. b3StoryGeo(): from the battle box's width and height, the mode (wide, short, up), the scale z, and the boxes of the turn bar, tools, list,
 //      plate, Combo bar and cards. Written in the mock's "design" pixels: on a wide screen the design (951 x 648 on the Duo) is shown whole and scaled by z.
@@ -19,7 +19,7 @@ const B3SB_D={turns:{x:12,y:15,w:446,h:63},toolsR:18,bar:{x:373,w:280,top:76,bot
 // The family's spots (centre x, feet y) and heights, from the comp; three members take the first, second and a spot between the third and fourth.
 const B3SB_SLOT={4:[[710,435],[766,465],[827,482],[877,504]],3:[[710,435],[768,465],[852,493]],2:[[710,435],[766,465]],1:[[710,435]]};
 const B3SB_FAM_H={grace:155,tom:175,rose:117,deedee:159,tnb:175,nara:97};
-// Each figure's width over its height in the mock's own pictures (battle-story/<id>.webp): the list's step and its pointer stand off the figure's box, as the mock's famPos does.
+// Each figure's width over its height in the mock's own pictures: the list's step and its pointer stand off the figure's box, as the mock's famPos does.
 const B3SB_FAM_W={grace:.4176,tom:.3574,rose:.3456,deedee:.3588,tnb:.3897,nara:.6338};
 // The monsters: one stands where The Big One stands in the comp; more than one share that ground, Front row nearer the family.
 // FOE_W is the width of the one monster the comp draws (The Big One). FOE_ONE_MAX caps a single other boss at that width.
@@ -192,12 +192,12 @@ function b3StoryOn(on) {
   if(typeof ResizeObserver!=='undefined'&&!B3SB.ro) { B3SB.ro=new ResizeObserver(()=>{ if(B3SB.on&&B3.active) b3Render(); }); B3SB.ro.observe($('battle')); }
 }
 
-// A check's hook (tools/b3port_test.py, __LE.b3Set): set a member's Pep, the highlighted move and the aim, then draw. {pep:{tom:5}, move:<entry id, name or index>, aim:<option key>}.
+// A check's hook (tools/b3_golden_test.py, __LE.b3Set): set a member's Pep, the highlighted move and the aim, then draw. {pep:{tom:5}, move:<entry id, name or index>, aim:<option key>}.
 // It changes only what the screen shows for the person picking; no rule runs.
 function b3Set(o) {
   o=o||{}; const F=B3.F; if(!F||!B3.active) return false;
   if(o.pep) for(const k of Object.keys(o.pep)) { const u=F.party.find(x=>x.id===k||x.key===k); if(!u) continue; u.pep=Math.max(0,Math.min(B3_RULES.pep.max,o.pep[k])); const v=B3.view&&B3.view.u&&B3.view.u[u.key]; if(v) v.pep=u.pep; }
-  // Test states (cards c-b3port2 and c-b3port3): a member knocked out (the Anyone section), the Combo gauge, a granted free Skill. Used by tools/b3port_test.py only.
+  // Test states (cards c-b3port2 and c-b3port3): a member knocked out (the Anyone section), the Combo gauge, a granted free Skill. Used by tools/b3_golden_test.py only.
   if(o.ko) for(const k of o.ko) { const u=F.party.find(x=>x.id===k||x.key===k); if(!u) continue; u.hp=0; u.ko=true; const v=B3.view&&B3.view.u&&B3.view.u[u.key]; if(v) { v.hp=0; v.ko=true; } }
   if(o.ruckus!=null) { F.ruckus=o.ruckus; if(B3.view) B3.view.ruckus=o.ruckus; }
   if(o.free!=null) F.grant=o.free?{key:B3.actor.key,by:F.party.find(x=>x!==B3.actor).key,maxPep:o.free.maxPep||6,free:!!o.free.free,basic:false}:null;
@@ -378,7 +378,7 @@ function b3ListHome(g) {
 
 // ================================================================================================================================
 // Card c-b3port3 (plan "Port to the game" G2 point 4 and G4 R12 to R15, I3 R23 and R24, H1): the party cards (#b3-cards), the Combo bar (#b3-combo), the monster
-// info under one monster, the big plate (#b3-plate) and the small plates and foot pills (#b3-strips). They are the mock's own (battle-story.html: renderCards,
+// info under one monster, the big plate (#b3-plate) and the small plates and foot pills (#b3-strips). They are the mock's own (the deleted mock page: renderCards,
 // renderCombo, renderPlate, placePlate, renderStrips, nudgeStrips, foePos), with the class names of the mock and the rules in b3-book.css. Every number comes from
 // the rules (B3.view, B3.pvNow = b3Preview); nothing here changes a rule. All of it is laid in the design layer #b3-bar, in design pixels (z scales it).
 // ================================================================================================================================
@@ -595,6 +595,30 @@ function b3RenderFx() {
     const big=bcOnBody(p),kk=big?1:Math.max(.5,Math.min(1,p.w/230)),id=(f.D&&f.D.art)||f.id,b=big&&BF_BURST_AT[id]||[.8,.05],ca=big&&BF_CHIPS_AT[id]||[.62,.62],tags=big?c.tags:c.tags.slice(0,1);
     h+='<div class="fcx land" data-foe="'+f.key+'" style="left:'+p.x+'px;top:'+p.y+'px">'+(c.dmg?'<div class="burst" style="--k:'+kk+';left:'+(p.w*b[0])+'px;top:'+(p.h*b[1])+'px">'+BF_BURST+'<b>'+c.dmg+'</b><span>Damage</span></div>':'')
       +(tags.length?'<div class="chs" style="--k:'+kk+';left:'+(p.w*ca[0])+'px;top:'+(p.h*ca[1])+'px">'+tags.map(t=>'<span class="cp '+t[0]+'">'+BF_STAR+'<b>'+btEsc(t[1])+'!</b></span>').join('')+'</div>':'')+'</div>'; }
+  box.innerHTML=h;
+}
+// ---------- the scene's marks (b3story2): the aim ring and arrow, the floor glow, the wind-up banner, the monster letters ----------
+// One layer, drawn in design px like the hit layer. The ring and arrow show on the aimed monster only when more than one monster stands, and on an aimed
+// family member; a floor move shows the glow under every monster with a label that names the move. The Flustered stars stay the canvas's (b3Stars).
+function b3RenderMarks() {
+  const box=$('b3-marks'),g=B3SB.g; if(!box) return;
+  if(!g||!B3.F||!B3.view||!B3.active||B3.F.over||B3.ui==='repick'||B3.ui==='done') { box.innerHTML=''; return; }
+  const pos=bcFoePos(g),cmd=battle.state==='command'&&B3.ui==='deck',aimed=cmd?b3AimUnits():[],e=cmd?b3Entry():null,sk=e&&e.S||null;
+  const all=bcFoes(),foes=all.filter(x=>!x.out&&pos[x.key]),many=foes.length>1,floor=!!sk&&sk.target==='field'&&!!foes.length;
+  const af=foes.filter(x=>aimed.includes(x.key)),P=B3.pvNow&&B3.pvNow.P||null;
+  let h='';
+  for(const x of foes) { const p=pos[x.key];
+    if(af.includes(x)&&many&&!floor) { const rw=p.w*.8;
+      h+='<div class="ring'+(af.length>1?' rdash':'')+'" style="left:'+(p.cx-rw/2)+'px;top:'+(p.feet-11)+'px;width:'+rw+'px;height:22px"></div>';
+      if(af.length===1) h+='<div class="arrow" style="left:'+p.cx+'px;top:'+(p.y-28)+'px"></div>'; }
+    if(x.wind&&g.mode!=='wide') h+='<div class="wind" style="left:'+(p.x+p.w*.12)+'px;top:'+(p.y+4)+'px">'+B3_FORECAST.windingUp+' <b>'+btEsc(x.wind.name)+'</b></div>';
+    if(g.up||(g.short&&many)) { const c=af.length>1&&P?bcFcFoe(P,x):null;
+      h+='<span class="ulet" style="left:'+(p.x+2)+'px;top:'+(p.y+p.h*.35)+'px"><span class="lt">'+bcLetter(x)+'</span>'+(c&&g.up&&c.dmg?'<span class="dm'+(c.peeve?' pv':'')+'">'+c.dmg+'</span>':'')+'</span>'; } }
+  if(floor) { const ps=foes.map(x=>pos[x.key]),l=Math.min(...ps.map(p=>p.x))-10,r=Math.max(...ps.map(p=>p.x+p.w))+10,top=Math.min(...ps.map(p=>p.ground))-18,bot=Math.max(...ps.map(p=>p.ground))+14;
+    h+='<div class="floor" style="left:'+l+'px;top:'+top+'px;width:'+(r-l)+'px;height:'+Math.max(40,bot-top)+'px"></div><span class="flab" style="left:'+(l+r)/2+'px;top:'+(top+bot)/2+'px">'+btEsc(bxW(B3_FORECAST.floorGoes,{name:sk.name}))+'</span>'; }
+  if(aimed.length&&!floor) for(const u of B3.F.party) { if(!aimed.includes(u.key)) continue; const c=coUnit(u.key); if(!c) continue; const v=B3.view.u[u.key],rw=c.w*.9;
+    h+='<div class="ring ally" style="left:'+(c.cx-rw/2)+'px;top:'+(c.top+c.h-9)+'px;width:'+rw+'px;height:18px"></div>';
+    if(aimed.length===1&&u!==B3.actor) h+='<div class="arrow" style="left:'+c.cx+'px;top:'+(v&&v.ko?c.top+c.h-50:c.top-26)+'px"></div>'; }
   box.innerHTML=h;
 }
 // The tags a hit beat leaves on a monster (the mock's fcTags with the monster as the place, so no Pet Peeve line).

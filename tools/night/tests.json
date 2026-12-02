@@ -1423,28 +1423,10 @@
    "minutes": 1
   },
   {
-   "id": "b3proto_test",
-   "cmd": "python3 -I tools/b3proto_test.py",
-   "group": "g6",
-   "minutes": 2
-  },
-  {
    "id": "edit_test_movebench",
    "cmd": "python3 -I tools/movebench/edit_test.py",
    "group": "g6",
    "minutes": 1
-  },
-  {
-   "id": "b3port_test",
-   "cmd": "python3 -I tools/b3port_test.py --stage 3",
-   "group": "g6",
-   "minutes": 8
-  },
-  {
-   "id": "b3story_test",
-   "cmd": "python3 -I tools/b3story_test.py",
-   "group": "g6",
-   "minutes": 8
   },
   {
    "id": "closeup_ch7_test",
@@ -1835,6 +1817,12 @@
    "cmd": "python3 -I tools/guidegen/recut_test.py",
    "group": "g3",
    "minutes": 3
+  },
+  {
+   "id": "b3_golden_test",
+   "cmd": "python3 -I tools/b3_golden_test.py --quick",
+   "group": "g6",
+   "minutes": 20
   }
  ]
 }
