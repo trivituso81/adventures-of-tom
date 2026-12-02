@@ -1918,6 +1918,15 @@
    "source": "art-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/46900865282",
    "at": "2026-12-02T14:18:39Z",
    "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46900865282"
+  },
+  {
+   "service": "xai",
+   "date": "2026-12-02",
+   "amount": 0.3348,
+   "what": "Art Library pictures and their QA checks made on xAI by the art-gen Action (bghd-14-soundstage, bghd-01-pond-town, bghd-29-grump-hollow, bghd-22-glass-tower-pinnacle, bghd-18-dinner-table, bghd-27-terminal-infinity, bghd-28-flight-zero-cabin)",
+   "source": "art-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/46902393719",
+   "at": "2026-12-02T14:28:03Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46902393719"
   }
  ],
  "balances": [
