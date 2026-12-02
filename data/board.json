@@ -17336,7 +17336,7 @@
    "title": "Write chapter 16 script from scratch",
    "theme": "Story and Dialogue",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "next": "Write the chapter 16 script from scratch (pitches, dialogue with a fresh reviewer, draft 1, carry list). Nothing is built into the game.",
    "blocks": [],
    "created": "2026-12-02",
@@ -17349,6 +17349,10 @@
     {
      "d": "2026-12-02",
      "t": "Tom (2026-12-01): \"write the rest of the chapters now so the game and story structure are complete.\" Chapters are written in parallel conversations, one per chapter."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -18939,7 +18943,7 @@
    "url": "https://claude.ai/code/session_01RXeukCsocjXm88jhJLxURf",
    "title": "Whoopee-Cushion Trap: a 6.8 s three-act Capstone",
    "first": "2026-12-02T06:15:17-08:00",
-   "last": "2026-12-02T14:19:24Z",
+   "last": "2026-12-02T14:20:20Z",
    "tags": [],
    "cards": [
     "c-whoopee1",
@@ -19005,6 +19009,56 @@
    ],
    "cards": [
     "c-night-clean"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukH5TwxDDhsKaTmLrxg",
+   "title": "Write chapter 16 script from scratch",
+   "first": "2026-12-02T06:21:30-08:00",
+   "last": "2026-12-02T06:21:30-08:00",
+   "tags": [],
+   "cards": [
+    "c-ch16write"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukEzx2iFEM1gCn9zNTN",
+   "title": "Write chapter 11 script from scratch",
+   "first": "2026-12-02T06:21:14-08:00",
+   "last": "2026-12-02T06:21:14-08:00",
+   "tags": [],
+   "cards": [
+    "c-ch11write"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGMQd4Ud2ngS9PNZAK",
+   "title": "Write chapter 15 script from scratch",
+   "first": "2026-12-02T06:21:00-08:00",
+   "last": "2026-12-02T06:21:00-08:00",
+   "tags": [],
+   "cards": [
+    "c-ch15write"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukDxWA6Q3wNauuMDiS5",
+   "title": "Write chapter 13 script from scratch",
+   "first": "2026-12-02T06:20:37-08:00",
+   "last": "2026-12-02T06:20:37-08:00",
+   "tags": [],
+   "cards": [
+    "c-ch13write"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukFLwocXE9VLZTZ5i7Z",
+   "title": "Write chapter 12 script from scratch",
+   "first": "2026-12-02T06:19:50-08:00",
+   "last": "2026-12-02T06:19:50-08:00",
+   "tags": [],
+   "cards": [
+    "c-ch12write"
    ]
   },
   {
@@ -27588,8 +27642,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "8aba1515195364b21cfa82b06a9a83b4d465529b",
- "synced_at": "2026-12-02T14:19:33+00:00",
+ "synced": "a4bd46788eadeb14a808264fb4f65c1aa46a0fd9",
+ "synced_at": "2026-12-02T14:21:45+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
