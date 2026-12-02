@@ -1864,6 +1864,15 @@
    "source": "art-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/46795658022",
    "at": "2026-12-02T02:32:44Z",
    "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46795658022"
+  },
+  {
+   "service": "xai",
+   "date": "2026-12-02",
+   "amount": 0.4248,
+   "what": "Art Library pictures and their QA checks made on xAI by the art-gen Action (prop-vibe-tom-baker, prop-vibe-tom-flier, prop-vibe-tom-gamer, prop-vibe-grace-stage, prop-vibe-grace-squishy, prop-vibe-grace-craft, prop-vibe-rose-sugar)",
+   "source": "art-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/46803483837",
+   "at": "2026-12-02T03:36:31Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46803483837"
   }
  ],
  "balances": [
