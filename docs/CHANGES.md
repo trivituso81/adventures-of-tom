@@ -1,3 +1,12 @@
+## ch16write (2026-12-02): chapter 16 is written as a script (draft 1), with its pitches and the reviewer's marks; nothing is built into the game
+
+Card c-ch16write. Tom (2026-12-01): "write the rest of the chapters now so the game and story structure are complete." Chapters are written in parallel, one per conversation; cuts are a second pass after the last one.
+
+- claude/story-ch16-pitches.md: 10 scenes, the one funny thing in each, what the chapter deliberately does not do, proposed voice entries for the new speakers (the Bulletin Board, Flyer, Julian, Sal).
+- claude/story-ch16-draft1.md: the script in the chapter 2 format (counts, what happens, what the family knows, calls made, scenes with action lines, delivery notes, voice scripts, facts table, engine and art list, assumptions about chapters 15 and 17, carry list for chapter 17). Story: the whole family walks Grace to school; in the Square, Deedee and Boppy step in front of her together and are frozen in one block, holding hands; the Square's bulletin board wakes, pins their coin to itself and is won over when Rose tears off one of its tabs; the coin rolls to Julian's shoe ("Why do you want this?"), Rose gets as far as "gum..." and he takes Cab 7 to the airport; Aunt Ellie and the still-awake board stay with the block; Sal drives the family to the airport.
+- claude/story-ch16-loop.md: method v2 loop. 142 candidates in 47 slots over two rounds, every one scored by a separate reviewer agent with fresh context against line rules 1 to 16, the speakers' Never rules, moves and pair rules from the live Voice Studio database, the benchmark and Tom's edits. Its marks are in the file.
+- 51 spoken lines, under the card's 60 to 75 on purpose: round 2 offered 4 new beats and the reviewer passed 1, rejecting 3 as repeats or padding. The red pen pass was not run (the card says not to).
+- Not touched: chapters 1 to 3, any other chapter's files, engine/, data/ (except the board card). claude/INDEX.md rebuilt.
 ## ch18write (2026-12-02): chapter 18 is written from scratch as a script, not built
 
 Card c-ch18write. Tom's decision of 2026-12-01: write the rest of the chapters now, cut in a second pass after the last one. Nothing in the game changed (no file in engine/ or data/ but the board).
