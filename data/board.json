@@ -17709,6 +17709,69 @@
     "effort": "medium (the set and the rules are known)",
     "text": "Read CLAUDE.md, card c-bghd1 in data/board.json and claude/battle-background-spec.md, then finish what the card's next step says is left. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "c-rowcol1",
+   "tag": "rowcol1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "title": "Battle screen: party in vertical lines by Front/Back row",
+   "next": "Building: Front row members in one vertical line, Back row members in a second line behind it, set by each member's row on the status screen, about 15% more vertical room than the old staircase (widened where four in one line hid people).",
+   "blocks": [],
+   "after": "t-rowcol1-play",
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukD2j8fPiiw4XGWJmXX",
+    "opening": "The party formation battle needs to be redone."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (23:11): \"The party formation battle needs to be redone. so that all characters are in a straight line if they're in the front row or a straight line if they're in the back row and by a line I mean a vertical line... maybe like 15% more space than currently exists this new battle formation must take into account whether in the status green the character has been set to front row or back row. You have my full approval to make this change\". New card; started by this session."
+    }
+   ],
+   "prompt": {
+    "what": "Party standing spots on the new battle screen: one vertical line for the Front row, one for the Back row.",
+    "before": [
+     "Nothing to do first. This session is already doing it."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a small build in one engine file, tests and screenshots catch mistakes)",
+    "effort": "medium (the place to change is known: b3StoryFormation in engine/b3-book.js)",
+    "text": "Read CLAUDE.md and card c-rowcol1 in data/board.json. Your first push is the commit board: start c-rowcol1. The party's standing spots on the new battle screen are b3StoryFormation in engine/b3-book.js: Front row members in one vertical line, Back row members in a second line behind it, by each member's row. Check portrait and landscape screenshots at 951 x 648 and 1440 x 900, run python3 tools/b3_layout_test.py, node tools/b3-sim.js check and python3 tools/smoke.py, write the docs/CHANGES.md heading rowcol1, then python3 tools/ship.py rowcol1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "t-rowcol1-play",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle System",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "title": "Look at the party's two vertical lines in battle",
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "blocks": [],
+   "first": "Nothing: build rowcol1 is pushed.",
+   "next": "On the Duo unfolded, sideways: tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE, play NEW 2. In the status screen set one or two members to Back row first, then start a fight. Judge look only: are Front row members in one straight vertical line and Back row members in a second line behind it, and is the spacing right? Tap All good, or Something is wrong and say what to change.",
+   "steps": [
+    "Status screen: set one or two family members to Back row.",
+    "Duo unfolded, sideways: RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE, play NEW 2.",
+    "Look at the party: Front row in one vertical line, Back row in a second line behind it.",
+    "Tap All good, or Something is wrong with what to change."
+   ],
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added by rowcol1: your one look at the new Front and Back row lines."
+    }
+   ]
   }
  ],
  "sessions": [

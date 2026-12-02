@@ -20,6 +20,20 @@ const B3SB_D={turns:{x:12,y:15,w:446,h:63},toolsR:18,bar:{x:373,w:280,top:76,bot
 const B3SB_SLOT={4:[[710,435],[766,465],[827,482],[877,504]],3:[[710,435],[768,465],[852,493]],2:[[710,435],[766,465]],1:[[710,435]]};
 const B3_GROW=1.2;   // grow1 (Tom 2026-12-01: "now that we've redone the battle area and we have so much more space"): every party member and every enemy except a boss is drawn 20% larger
 const B3SB_FAM_H={grace:155*B3_GROW,tom:175*B3_GROW,rose:117*B3_GROW,deedee:159*B3_GROW,tnb:175*B3_GROW,nara:97*B3_GROW};
+// rowcol1 (Tom 12-01 23:11): the party stands in two straight vertical lines, set by each member's row (the status screen's Front or Back): Front row in one line nearest the monsters, Back row in a line
+// behind it. Within a line the members keep their party order, top to bottom. Tom asked for 15% more space than the old staircase (about 23 design px between neighbours); at that step four members in one
+// line hide all but two (checked on the Duo, 12-01), so the step is B3SB_ROWSTEP design px, enough to show every member's face and upper body. Each line is centred on the old comp's average height for
+// the party size, moved up when needed so the lowest member's feet stay at or above B3SB_FEET_MAX (clear of the Combo bar and the cards). The old SLOT table is kept only for that average.
+const B3SB_ROWX={front:740,back:825},B3SB_ROWSTEP=60*B3_GROW,B3SB_FEET_MAX=516;
+function b3StoryFormation(P) {   // P: the party (array of units with .row and .slot). Returns {key:[x,y]} in design pixels (feet), or {}.
+  const n=Math.min(4,P.length),T=B3SB_SLOT[n]; if(!T) return {};
+  const mid=T.reduce((a,t)=>a+t[1],0)/T.length,out={};
+  for(const r of ['front','back']) {
+    const col=P.filter(u=>(u.row==='back'?'back':'front')===r).sort((a,b)=>a.slot-b.slot),c=Math.min(mid,B3SB_FEET_MAX-(col.length-1)/2*B3SB_ROWSTEP);
+    col.forEach((u,i)=>{ out[u.key]=[B3SB_ROWX[r],c+(i-(col.length-1)/2)*B3SB_ROWSTEP]; });
+  }
+  return out;
+}
 // Each figure's width over its height in the mock's own pictures: the list's step and its pointer stand off the figure's box, as the mock's famPos does.
 const B3SB_FAM_W={grace:.4176,tom:.3574,rose:.3456,deedee:.3588,tnb:.3897,nara:.6338};
 // The monsters: one stands where The Big One stands in the comp; more than one share that ground, Front row nearer the family.
@@ -34,7 +48,6 @@ const B3SB_FORM={right:310,
   boss:{at:[170,414],w:128,f:{1:[[268,480]],2:[[268,322],[266,496]],3:[[268,322],[266,496],[268,410]]},b:{1:[[62,402]],2:[[62,304],[58,476]]}}};
 // short and upright screens (the mock's FOE_F and FOE_B, as in the mock's foePos): several monsters stand where the first comp put them, 104 wide in the Front row and 96 in the Back.
 const B3SB_FOE_F={1:[[300,400]],2:[[320,300],[262,430]],3:[[330,245],[228,330],[330,415]]},B3SB_FOE_B={1:[[118,340]],2:[[112,270],[118,400]]};
-const B3SB_BACK_STEP=14;   // a member whose row changed after the fight began steps this many canvas units back (or forward): Gate Change still shows on the field
 
 // ---------- geometry (the mock's geo(), with the battle's own state in place of the mock's) ----------
 const b3StoryLive=()=>B3.F?B3.F.foes.filter(f=>b3Alive(f)).length:1;
@@ -44,8 +57,8 @@ function b3StorySafe() {
 }
 // The family's places in design pixels, for the list's step (g.act). Width from the picture's own shape.
 function b3StoryFamBoxes(g) {
-  const out={},P=B3.F.party,n=P.length,T=B3SB_SLOT[Math.min(4,n)];
-  P.forEach((u,i)=>{ const h=(B3SB_FAM_H[u.id]||150)*g.ks,w=h*(B3SB_FAM_W[u.id]||.4),cx=g.sxR(T[i][0]),feet=g.syB(T[i][1]); out[u.key]={x:cx-w/2,y:feet-h,w,h,cx,feet}; });
+  const out={},P=B3.F.party,T=b3StoryFormation(P);
+  P.forEach(u=>{ const at=T[u.key]; if(!at) return; const h=(B3SB_FAM_H[u.id]||150)*g.ks,w=h*(B3SB_FAM_W[u.id]||.4),cx=g.sxR(at[0]),feet=g.syB(at[1]); out[u.key]={x:cx-w/2,y:feet-h,w,h,cx,feet}; });
   return out;
 }
 function b3StoryGeo(RW,RH,sf) {
@@ -122,7 +135,7 @@ function b3StoryPlace() {
   const k=Math.max(box.w/576,box.h/324),cw=576*k,ch=324*k,left=box.x-(cw-box.w)/2,top=box.y+box.h-ch;
   cv.style.cssText='position:absolute;display:block;max-width:none;max-height:none;margin:0;aspect-ratio:auto;left:'+(left-box.x)+'px;top:'+(top-box.y)+'px;width:'+cw+'px;height:'+ch+'px';
   const cvx={k,left,top,box};
-  const key=[g.mode,g.z.toFixed(4),g.W.toFixed(1),g.H.toFixed(1),k.toFixed(4),left.toFixed(1),top.toFixed(1),g.ks.toFixed(4),B3.F?B3.F.party.length+':'+B3.F.foes.length+':'+B3.F.party.map(b3StoryIdleVis).join(','):''].join('|');
+  const key=[g.mode,g.z.toFixed(4),g.W.toFixed(1),g.H.toFixed(1),k.toFixed(4),left.toFixed(1),top.toFixed(1),g.ks.toFixed(4),B3.F?B3.F.party.length+':'+B3.F.foes.length+':'+B3.F.party.map(u=>b3StoryIdleVis(u)+(u.row==='back'?'b':'f')).join(','):''].join('|');
   B3SB.cv=cvx;
   if(key!==B3SB.key) { B3SB.key=key; b3StoryFamilySpots(); if(B3.F&&B3P.foe) b3StoryFoes(); }
   return g;
@@ -132,10 +145,9 @@ const b3StoryW=(sx,sy)=>({x:(sx-B3SB.cv.left)/B3SB.cv.k,y:(sy-B3SB.cv.top)/B3SB.
 // The family: the mock's SLOT table for the party's size, in the party's order. fam[key] = {cx, base (canvas units), fs (figure scale), slotCx}.
 function b3StoryFamilySpots() {
   const g=B3SB.g,F=B3.F; B3SB.fam={}; if(!g||!F) return;
-  const n=F.party.length,T=B3SB_SLOT[Math.min(4,n)],z=g.z;
-  if(!B3P.row0||B3P.row0._f!==F) { B3P.row0={_f:F}; for(const u of F.party) B3P.row0[u.key]=u.row; }   // the row each member began in: the comp's spots are for these
+  const T=b3StoryFormation(F.party),z=g.z;
   F.party.forEach(u=>{
-    const at=T[Math.min(u.slot,T.length-1)],w=b3StoryW(g.sxR(at[0])*z,g.syB(at[1])*z);
+    const at=T[u.key]; if(!at) return; const w=b3StoryW(g.sxR(at[0])*z,g.syB(at[1])*z);
     const sp=typeof BATTLE_SPRITES!=='undefined'&&BATTLE_SPRITES[u.id],H=sp&&sp.idle?b3StoryIdleVis(u)*sp.scale:0,hPx=(B3SB_FAM_H[u.id]||150)*g.ks*z;
     B3SB.fam[u.key]={cx:w.x,base:w.y,fs:H?hPx/(B3SB.cv.k*H):1};
   });
@@ -150,8 +162,7 @@ function b3StoryIdleVis(u) {
 // A family member's feet and centre in canvas units (null: the old spots, e.g. the Battle Guide's own stage).
 function b3StoryHome(u) {
   const f=B3SB.on&&B3SB.fam[u.key]; if(!f) return null;
-  const r0=B3P.row0&&B3P.row0[u.key],step=r0&&u.row!==r0?(u.row==='back'?B3SB_BACK_STEP:-B3SB_BACK_STEP):0;
-  return {cx:f.cx+step,base:f.base};
+  return {cx:f.cx,base:f.base};   // rowcol1: the spot already follows the member's live row (a row change re-lays the lines; see the key in b3StoryPlace)
 }
 // How much a member's picture is scaled on the field, so that the figure is as tall as the mock's (1 where the old spots are used).
 const b3StoryFigK=u=>B3SB.on&&B3SB.fam[u.key]?B3SB.fam[u.key].fs:1;

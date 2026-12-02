@@ -1,3 +1,11 @@
+## rowcol1 (2026-12-01): the party stands in two vertical lines, Front row and Back row
+
+Card c-rowcol1. Tom (23:11): "all characters are in a straight line if they're in the front row or a straight line if they're in the back row ... a vertical line ... a little bit more space between playable characters ... maybe like 15% more ... must take into account whether in the status green the character has been set to front row or back row." Not seen on the phone yet.
+- `engine/b3-book.js`: new `b3StoryFormation` replaces the diagonal staircase of the old SLOT table. Front row members stand in one vertical line (design x 740), Back row members in a second line behind it (x 825); inside a line they keep party order, top to bottom. The group stays centred where the old staircase was and the lowest feet stay clear of the Combo bar and cards (`B3SB_FEET_MAX`). The spots follow each member's live row, so a row change re-lays the lines; the old one-time "row0" step (`B3SB_BACK_STEP`) is purged.
+- Call made: Tom asked for about 15% more vertical room than before (about 23 design px between neighbours). At that step four members in one line hide all but two (looked at on the Duo), so the step is `B3SB_ROWSTEP` = 60 x `B3_GROW` (72 px at the grown size), enough that each member's head and shoulders show. One constant; change it only if he wants it tighter.
+- Known: a small member behind two adults in the same line (Rose behind Tom and Deedee) is mostly hidden when all four stand in Front row. With 2 and 2 or 3 and 1 everyone shows.
+- Looked at: Duo unfolded, all four Front; 2 Front and 2 Back; 3 Front and 1 Back (Battle Lab NEW 1, Grace, Tom, Rose, Deedee).
+
 ## ch7write (2026-12-02): chapter 7 written as a script from scratch (the library, the book cart block); nothing in the game changed
 
 Card c-ch7write. Tom (2026-12-01): "write the rest of the chapters now so the game and story structure are complete." Written in a parallel session while Tom slept; every call is Claude's and is listed in the draft.
