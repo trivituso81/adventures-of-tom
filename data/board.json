@@ -17043,6 +17043,38 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "c-nocaption1",
+   "tag": "nocaption1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle System",
+   "night": false,
+   "title": "Remove the caption banner in battle",
+   "next": "Remove the cream caption box (#b3-cap) that shows lines like \"Rose: Chocolate Sharesies.\" in every fight.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGDVdCX2Zo22EAxH5e",
+    "opening": "\"remove every banner that appears like this in battle\""
+   },
+   "prompt": {
+    "what": "Remove the battle caption box (#b3-cap) everywhere in Battle 3.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a removal across several engine files, the cause is known)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, then card c-nocaption1 in data/board.json. Remove the battle caption box #b3-cap (b3RenderCap in engine/b3-book.js, its CSS in b3-book.css, the element in index.html) so no cream banner with a line like \"Rose: Chocolate Sharesies.\" ever shows in a Battle 3 fight. Keep #b3-msg (screen reader). Update the tests that read #b3-cap, run python3 tools/b3port_test.py, python3 tools/b3_layout_test.py 951x648 and the full python3 tools/smoke.py, ship as nocaption1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (18:32), with a screenshot of the cream box reading \"Rose: Chocolate Sharesies.\": \"remove every banner that appears like this in battle\""
+    }
+   ]
   }
  ],
  "sessions": [
