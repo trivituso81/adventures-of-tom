@@ -1,3 +1,5 @@
+## vlmerge3 (2026-12-02): Deedee's two apple muffin lines and five Rose lines (Boo, Shh Lamby, pillow fort, raspberry, sit down) merged into the game.
+
 ## rosepace1 (2026-12-02): Rose's twelve moves run to their lengths (4, 5, 7 and 1 + 10 seconds), Capstone banners sit above everything, and callouts stay clear of the Winding up bars and the Turn Scroll
 
 Work order from Tom (12-02, "i approve full repository access for you to implement all of these changes"), card c-rosepace1. Cost $0.00 (no picture, video or voice was made).
