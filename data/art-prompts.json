@@ -19488,7 +19488,7 @@
    }
   },
   {
-   "status": "draft",
+   "status": "rejected",
    "versions": [],
    "rejects": [
     {
@@ -19510,6 +19510,18 @@
      "svc": "xai",
      "qa": 1.0,
      "qaFail": []
+    },
+    {
+     "date": "2026-12-02",
+     "note": "Table problem fixed, but the back wall comes down to 58%: back-row monsters would stand against the window seat (Claude zone check)",
+     "from": "v1",
+     "at": 1796228291792,
+     "srv": "bghd-18-dinner-table@20261202T161451",
+     "svc": "xai",
+     "qa": 0.938,
+     "qaFail": [
+      "f_bg"
+     ]
     }
    ],
    "id": "bghd-18-dinner-table",
@@ -19519,7 +19531,7 @@
    "res": "2k",
    "refs": [],
    "title": "18 Dinner Table: battle background, HD (replaces bgs/18-dinner-table.webp)",
-   "prompt": "A painted battle background for a family adventure game: the family dining room at night, cozy and a touch sad. One wide 16:9 landscape picture, 2048 x 1152, painted edge to edge.\n\nSTYLE\nHand-painted and realistic, rich painterly detail, soft visible brushwork, soft warm light from high above. Colors slightly muted and contrast gentle: this is a backdrop. The place is empty, calm and still.\n\nCAMERA\nA high, distant, level camera looking down at about 35 degrees. The back scenery faces the camera straight on. The ground is one flat plane that recedes evenly, its texture the same size from front to back. Vertical edges stay vertical.\n\nLAYOUT\n- Top third: a window with a starry sky and red curtains, a wide open doorway near the middle showing the set dinner table in the next room with a white tablecloth, two candles, plates and a bowl of food, four framed abstract pastel paintings and a string of small warm party lights.\n- The very top edge is a calm, plain band of warm dim ceiling.\n- One level ground line runs straight across the whole picture one third of the way down.\n- Along the ground line, at the foot of the backdrop: a plain wooden baseboard running straight across the back wall.\n- Bottom two thirds: a wide floor of matte medium-brown wooden planks in candle and lamp light. Solid, open, flat, walkable ground from edge to edge, evenly lit, mid brightness, gentle low-contrast texture.\n- Along the bottom edge, a thin, slightly darker fringe of floorboards in soft shade.\n- The main landmark sits near the middle. Everything important stays inside the middle 70 percent of the width; the outer edges continue the scene.",
+   "prompt": "A painted battle background for a family adventure game: the family dining room at night, cozy and a touch sad. One wide 16:9 landscape picture, 2048 x 1152, painted edge to edge.\n\nSTYLE\nHand-painted and realistic, rich painterly detail, soft visible brushwork, soft warm light from high above. Colors slightly muted and contrast gentle: this is a backdrop. The place is empty, calm and still.\n\nCAMERA\nA high, distant, level camera looking down at about 35 degrees. The back scenery faces the camera straight on. The ground is one flat plane that recedes evenly, its texture the same size from front to back. Vertical edges stay vertical.\n\nLAYOUT\n- Top third: a window with a starry sky and red curtains, a wide open doorway near the middle showing the set dinner table in the next room with a white tablecloth, two candles, plates and a bowl of food, four framed abstract pastel paintings and a string of small warm party lights.\n- The very top edge is a calm, plain band of warm dim ceiling.\n- One level ground line runs straight across the whole picture one third of the way down.\n- Along the ground line, at the foot of the backdrop: a plain wooden baseboard running straight across the back wall, one third of the way down.\n- Bottom two thirds: a wide floor of matte medium-brown wooden planks in candle and lamp light. Solid, open, flat, walkable ground from edge to edge, evenly lit, mid brightness, gentle low-contrast texture.\n- Along the bottom edge, a thin, slightly darker fringe of floorboards in soft shade.\n- The main landmark sits near the middle. Everything important stays inside the middle 70 percent of the width; the outer edges continue the scene.",
    "bake": {
     "script": "bake_battle_bg.py",
     "args": [

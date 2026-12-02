@@ -73,7 +73,7 @@ const BG = [
  'a wide gate area floor of matte blue-grey carpet tile', 'carpet in soft shade'],
 ['18-dinner-table', LI, 'the family dining room at night, cozy and a touch sad',
  'a window with a starry sky and red curtains, a wide open doorway near the middle showing the set dinner table in the next room with a white tablecloth, two candles, plates and a bowl of food, four framed abstract pastel paintings and a string of small warm party lights.',
- 'warm dim ceiling', 'a plain wooden baseboard running straight across the back wall.',
+ 'warm dim ceiling', 'a plain wooden baseboard running straight across the back wall, one third of the way down.',
  'a wide floor of matte medium-brown wooden planks in candle and lamp light', 'floorboards in soft shade'],
 ['02-griffith-park', LA, 'the Griffith Park overlook in Los Angeles at dusk',
  'the Griffith Observatory with its three copper domes on a brushy hill near the middle, the downtown skyline small and hazy on the horizon with windows just lighting up, and a big gnarled oak at one outer edge. The sky runs from violet through rose to warm peach.',

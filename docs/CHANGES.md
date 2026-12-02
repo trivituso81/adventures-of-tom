@@ -1,3 +1,7 @@
+## bghdtwo1b (2026-12-02): Grump Hollow passes the zone check; dining room remade once more with its ground line named
+
+Card c-bghd-two. New-method takes ($0.08): Grump Hollow passes (the pond sits behind the mossy bank; the nearest monsters stand on the bank). The dining room's table is now in the next room, but its back wall came down to 58%, so back-row monsters would stand against the window seat: rejected with that note. One change, the same one that fixed Pinnacle in bghd1c: the baseboard is named "one third of the way down". Tests: battle_zones_test.py --quick, board_check.py.
+
 ## bghdtwo1a (2026-12-02): Grump Hollow and dining room battle backgrounds: new prompts that put the pond and the dinner table behind the ground line
 
 Card c-bghd-two. Tom (08:10): "can you reject them with comments and then regenerate them and check again" (both were already rejected with notes in bghd1c). Different method after two misses (stop-loss): Grump Hollow's near shore becomes a low mossy bank running straight across the picture with the pond behind it; the dining room's table moves into the next room, seen through a wide doorway, and the foot of the wall is a plain baseboard. genreset set on both entries so the two rejects stop counting and the takes stay on xAI (2816 wide). Only these two prompts changed. Tests: battle_zones_test.py --quick, board_check.py.
