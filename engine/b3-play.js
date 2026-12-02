@@ -135,13 +135,15 @@ function b3Show(b) {
     vu.hp=b.hp;
     const fl=B3_FLAVORS[b.flavor]||B3_FLAVORS.clobber;
     // card c-b3port4 (R1): a hit on a monster shows the mock's burst and starburst chips (#b3-fx), not a canvas number; the family's numbers stay canvas pops. No Pet Peeve line (the row's Weak! says it).
-    if(b.tgt[0]==='f') b3FxHit(b.tgt,b.dmg,b3FxTagsOf(b,vu)); else coNum(b.tgt,b.dmg,{fl:b.flavor,crit:b.crit,peeve:b.peeve,sub:b.soak?'Shield took '+b.soak:(b.resist&&!b.peeve?'Resist':'')});   // c-b3port4b (R25): look A on the torso; a Pet Peeve is the heart on a big number
+    const HL=typeof b3gHitLook==='function'?b3gHitLook():null,own=!!HL&&!HL.spark&&b.tgt[0]==='f'&&typeof b3sdDamage==='function';   // sundaestack1: a move that draws its own splat (Ice Cream Fling) shows its own number, growing hit by hit, and keeps the tags
+    if(own) { for(const tg of b3FxTagsOf(b,vu)) b3FxTag(b.tgt,tg[0],tg[1]); b3sdDamage(b.tgt,String(b.dmg)+(b.crit?'!':''),HL.scale,HL.k); }
+    else if(b.tgt[0]==='f') b3FxHit(b.tgt,b.dmg,b3FxTagsOf(b,vu)); else coNum(b.tgt,b.dmg,{fl:b.flavor,crit:b.crit,peeve:b.peeve,sub:b.soak?'Shield took '+b.soak:(b.resist&&!b.peeve?'Resist':'')});   // c-b3port4b (R25): look A on the torso; a Pet Peeve is the heart on a big number
     if(b.tick) coStatus(b.tgt,B3_STATUS[b.tick].short,'info');
     if(b.soak) { vu.sh=b.sh; if(b.tgt[0]==='f') coStamp(b.tgt,'Shield took '+b.soak,'slate'); }
-    if(b.tgt[0]==='f') { const a=B3P.fa[b.tgt],hc=b3cFoeClip(b.tgt,'hit'); a.hurtUntil=now+.7; a.shakeUntil=now+(hc?0:.28); a.flashUntil=now+.09; b3Sfx('hitEnemy'); }
+    if(b.tgt[0]==='f') { const a=B3P.fa[b.tgt],hc=b3cFoeClip(b.tgt,'hit'); a.hurtUntil=now+.7; a.shakeUntil=now+(hc?0:.28); a.flashUntil=own?0:now+.09; b3Sfx('hitEnemy'); }
     else { if(b3GuardShown(b.tgt)) B3P.body[b.tgt]={kind:'hit',guard:true,t0:now,dur:.4};   // braced: the guard video takes the hit and slides back a little
       else if(!b3cBodyClip(b.tgt,'hit',true)) B3P.body[b.tgt]={kind:'hit',t0:now,dur:.45}; b3Sfx('hitParty'); }
-    B3P.fx.push({kind:'burst',x:b3Spot(b.tgt).x,y:b3Spot(b.tgt).y,color:fl.color,t0:now,dur:.35});
+    if(!own) B3P.fx.push({kind:'burst',x:b3Spot(b.tgt).x,y:b3Spot(b.tgt).y,color:fl.color,t0:now,dur:.35});
   }
   else if(b.t==='miss') { b3Pop(b.tgt,b.why==='dodge'?'DODGE':'MISS','#e8ecf4'); b3Sfx('whoosh'); if(b.tgt[0]!=='f'&&!b3cBodyClip(b.tgt,'dodge')&&b3cVideoOnly(b3Unit(B3.F,b.tgt))) B3P.body[b.tgt]={kind:'dodge',t0:now,dur:B3_DODGE.dur}; if(b.why==='hidden') b3Say(b3Name(b.src)+' cannot find '+b3Name(b.tgt)+'. It misses.'); }
   else if(b.t==='status') {
@@ -436,12 +438,19 @@ function b3Draw() {
   gfx=fightCtx; gfx.setTransform(BS,0,0,BS,0,0);
   const t=B3P.t,F=B3.F,V=B3.view;
   const skk=typeof b3gShakeAt==='function'?b3gShakeAt(t):null; if(skk) gfx.translate(skk.x,skk.y);   // movestage2: a stage shake moves the whole field
-  const vsk=typeof b3vShakeAt==='function'?b3vShakeAt(t):null; if(vsk) gfx.translate(vsk.x,vsk.y);   // movebench4: a move's own screen shake (timing.shake, engine/b3-vfx.js)
+  const vsk=typeof b3vShakeAt==='function'?b3vShakeAt(t):null; if(vsk) gfx.translate(vsk.x,vsk.y);
+  const cam=typeof b3sdCam==='function'?b3sdCam(t):null; if(cam) { gfx.translate(cam.fx,cam.fy+cam.dy); gfx.scale(cam.z,cam.z); gfx.translate(-cam.fx,-cam.fy); }   // sundaestack1: a move's camera push about the mover and its short tug (engine/b3-sundae.js)   // movebench4: a move's own screen shake (timing.shake, engine/b3-vfx.js)
   const bg=BG_IMG[(B3.cfg&&B3.cfg.bg)||'pond'];
   if(bg&&bg.complete&&bg.naturalWidth) { const sm=gfx.imageSmoothingEnabled; gfx.imageSmoothingEnabled=true; gfx.imageSmoothingQuality='high'; gfx.drawImage(bg,0,0,576,324); gfx.imageSmoothingEnabled=sm; }
   else rect(0,0,576,324,'#14141c');
   if(!F||!V||B3.artWait) { gfx=ctx; return; }
-  if(typeof b3gDrawBack==='function') b3gDrawBack(t);   // movestage2: the set piece's dim over the backdrop
+  const solo=typeof b3gSoloKey==='function'?b3gSoloKey(t):null;   // sundaestack1: a solo dim covers the family members who are not acting, so they are drawn first, under it
+  if(typeof b3gDrawBack==='function') b3gDrawBack(t);
+  if(solo) { const main=gfx,cv=main.canvas,o=B3P.soloCv||(B3P.soloCv=document.createElement('canvas')); if(o.width!==cv.width||o.height!==cv.height) { o.width=cv.width; o.height=cv.height; }
+    const oc=o.getContext('2d'); oc.setTransform(1,0,0,1,0,0); oc.clearRect(0,0,o.width,o.height); oc.setTransform(main.getTransform()); oc.imageSmoothingEnabled=main.imageSmoothingEnabled;
+    try { gfx=oc; for(const u of F.party) if(u.key!==solo) b3vUnit(u.key,t,tt=>b3DrawMember(u,tt,false)); } finally { gfx=main; }
+    oc.setTransform(1,0,0,1,0,0); oc.globalCompositeOperation='source-atop'; oc.globalAlpha=Math.min(.95,b3gDimAt(t)); oc.fillStyle='#02030a'; oc.fillRect(0,0,o.width,o.height); oc.globalAlpha=1; oc.globalCompositeOperation='source-over';
+    main.save(); main.setTransform(1,0,0,1,0,0); main.drawImage(o,0,0); main.restore(); }   // movestage2: the set piece's dim over the backdrop
   const picked=b3AimUnits();   // the units the highlighted move is aimed at (engine/b3-deck.js)
   // What lies on a side's floor (hazards): a sheen under that side's feet and a tag in the top corner on that side.
   for(const h of V.haz||[]) { const H=B3_HAZARDS[h.id],foe=h.side==='foe',L=foe?F.foes.filter(f=>!V.u[f.key].ko&&f.row!=='back'):[];
@@ -454,7 +463,7 @@ function b3Draw() {
   // Enemies, back to front.
   for(const f of F.foes.filter(f=>B3P.foe[f.key]).sort((a,b)=>B3P.foe[a.key].py-B3P.foe[b.key].py)) b3vUnit(f.key,t,tt=>b3DrawFoe(f,tt,picked.includes(f.key)));   // hitstop1: b3vUnit holds a unit at the hit for its hit stop   // an add shows once its `summon` beat has played
   // Party, back to front (slot order runs up-screen to down-screen).
-  for(const u of F.party) b3vUnit(u.key,t,tt=>b3DrawMember(u,tt,picked.includes(u.key)));
+  for(const u of F.party) if(!solo||u.key===solo) b3vUnit(u.key,t,tt=>b3DrawMember(u,tt,picked.includes(u.key)));
   b3vDraw('unit_overlay',t);   // vfxfight1: bursts, badges, shields and heals, over the units that stand behind them
   // Things in flight and bursts.
   for(const e of B3P.fx) {

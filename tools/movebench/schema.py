@@ -7,7 +7,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB=os.path.join(ROOT,'data','stage2','vfx-library-v11.json')
 EXTRA_FX=['vfx_red_stud_led_ping']
 MOTIONS=['strike','cast','throw','give']
-STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','cutin','say','status','guest','spot','sprinkles','music']   # candystageb: spot (a spotlight on the mover), sprinkles (a rain of them over the whole screen), music (a Music Library track plays as a jingle); candystagea: status (the move shows its held status beat now) and guest (another person stands beside the mover and plays her own videos); movefile1; nerdstoss1: say (the mover speaks one of their lines): freeze (a hold on one hit) and cutin (the close-up banner)
+STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','cutin','say','status','guest','spot','sprinkles','music','cam','streak','shadow','scoop','conehat','detonate']   # sundaestack1: the drawn show of Ice Cream Fling (engine/b3-sundae.js): cam (a zoom about the mover, a tug), streak, shadow, scoop (a drawn scoop that stacks on its monster), conehat, detonate; candystageb: spot (a spotlight on the mover), sprinkles (a rain of them over the whole screen), music (a Music Library track plays as a jingle); candystagea: status (the move shows its held status beat now) and guest (another person stands beside the mover and plays her own videos); movefile1; nerdstoss1: say (the mover speaks one of their lines): freeze (a hold on one hit) and cutin (the close-up banner)
 ON_WORDS=['auto','target','each_target','self','each_ally','field']
 APPROACH=['auto','stay','run']
 SECTIONS=['start','body','timing','stage','effects','answer','note','assembly']
@@ -137,7 +137,7 @@ def check_stage(st,path,C,E,W):
         for i,s in enumerate(lst):
             q='%s[%d]'%(p,i)
             if not isinstance(s,dict): E.append(q+': must be an object'); continue
-            if s.get('do') not in STAGE_DO: E.append('%s.do: %r is not one of the 21 actions'%(q,s.get('do')))
+            if s.get('do') not in STAGE_DO: E.append('%s.do: %r is not one of the stage actions'%(q,s.get('do')))
             if 'at' in s and not at_ok(s['at']): E.append(q+'.at: seconds, a mark name, {pic}, {mark, plus} or {step, plus}')
             for k,(lo,hi) in STEP_RANGE.items():
                 if k in s and isnum(s[k]): _rng(s[k],lo,hi,q+'.'+k,E)
@@ -147,6 +147,16 @@ def check_stage(st,path,C,E,W):
             if 'scale' in s and not(isnum(s['scale']) and 0.1<=s['scale']<=4): E.append(q+'.scale: a number from 0.1 to 4 (the share of the object size)')
             for kk in ('if_target_has','unless_target_has'):
                 if kk in s and not(isinstance(s[kk],list) and s[kk] and all(isinstance(x,str) and x for x in s[kk])): E.append('%s.%s: a list of status ids'%(q,kk))
+            # sundaestack1
+            if s.get('do')=='scoop' and s.get('flavor') not in ('vanilla','strawberry','chocolate','mint','birthday'): E.append(q+'.flavor: vanilla, strawberry, chocolate, mint or birthday')
+            if 'shout' in s and not(s.get('do') in ('scoop','conehat') and isinstance(s['shout'],str) and 0<len(s['shout'])<=18): E.append(q+'.shout: the counter words of a scoop or the cone, up to 18 letters')
+            if s.get('do')=='cam':
+                if 'zoom' in s and not(isnum(s['zoom']) and 1<=s['zoom']<=1.5): E.append(q+'.zoom: 1 (the full field) to 1.5')
+                if 'tug' in s and not(isnum(s['tug']) and 0<s['tug']<=12): E.append(q+'.tug: up to 12 pixels')
+                if 'zoom' not in s and 'tug' not in s: E.append(q+': a cam step has a zoom, a tug or both')
+            if 'grow' in s and not(s.get('do')=='shadow' and isnum(s['grow']) and .05<=s['grow']<=2): E.append(q+'.grow: seconds, on a shadow step')
+            if 'solo' in s and not(s.get('do')=='dim' and s['solo'] is True): E.append(q+'.solo: true, on a dim step (the dim covers the other family members)')
+            if 'rgb' in s and not(s.get('do')=='spot' and isinstance(s['rgb'],str) and re.match(r'^\d{1,3},\d{1,3},\d{1,3}$',s['rgb'])): E.append(q+'.rgb: the spotlight colour as r,g,b')
             if s.get('do')=='cutin' and not s.get('asset'): E.append(q+'.asset: a cut-in needs the object that is its close-up picture')
             if s.get('do')=='music' and not(s.get('stop') is True or (isinstance(s.get('track'),str) and re.match(r'^[a-z0-9_]+$',s['track']))): E.append(q+'.track: a music step names a Music Library track id, or has stop: true')
             if s.get('do')=='say' and not(isinstance(s.get('kind'),str) and s['kind']): E.append(q+'.kind: a say step names the line kind (a key of the mover in data/lines.js)')
@@ -192,7 +202,7 @@ def check_stage(st,path,C,E,W):
             if not isinstance(th,dict): E.append(q+'.then: must be an object')
             else:
                 if th.get('beat') not in ('react','intercept'): E.append(q+'.then.beat: react or intercept')
-                if 'do' in th and th['do'] not in STAGE_DO: E.append('%s.then.do: %r is not one of the 21 actions'%(q,th['do']))
+                if 'do' in th and th['do'] not in STAGE_DO: E.append('%s.then.do: %r is not one of the stage actions'%(q,th['do']))
                 for k,(lo,hi) in STEP_RANGE.items():
                     if k in th and isnum(th[k]): _rng(th[k],lo,hi,q+'.then.'+k,E)
                 if th.get('asset'): refs.append((q+'.then',th['asset']))
@@ -302,7 +312,9 @@ def check_assembly(A,path,C,E,W):
         if not isinstance(t,dict): E.append(p+': must be an object')
         else:
             for k in t:
-                if k not in ('approach','approachSec','returnSec','gap','hits'): E.append('%s: unknown field %s'%(p,k))
+                if k not in ('approach','approachSec','returnSec','gap','hits','spark','popScale'): E.append('%s: unknown field %s'%(p,k))
+            if 'spark' in t and t['spark'] is not False: E.append(p+'.spark: false (the move draws its own splat: no orange damage burst, no white flash) or absent')   # sundaestack1
+            if 'popScale' in t and not(isinstance(t['popScale'],list) and len(t['popScale'])==2 and all(isnum(x) and .5<=x<=2 for x in t['popScale'])): E.append(p+'.popScale: [first, last], the size of the damage number from the first hit to the last, 0.5 to 2')
             if 'approach' in t and t['approach'] not in APPROACH: E.append(p+'.approach: auto, stay or run')
             for k,lo,hi in (('approachSec',.15,1.2),('returnSec',.15,1.2),('gap',.15,.8)):
                 if k in t: _rng(t[k],lo,hi,p+'.'+k,E)

@@ -171,6 +171,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | battleux-mock2/port/stage1.jpg | ���� JFIF      �� C 				 | 2026-12-01 |
 | battleux-mock2/port/stage2.jpg | ���� JFIF      �� C 				 | 2026-12-01 |
 | battleux-mock2/port/stage3.jpg | ���� JFIF      �� C 				 | 2026-12-01 |
+| battleux-mock2/port/stage4.jpg | ���� JFIF      �� C  | 2026-12-01 |
 | battleux-mock2/proto-plan.md | Battle screen prototype: the plan (board-b3proto-plan, 2026-11-27) | 2026-11-27 |
 | battleux-mock2/src/app.css | /* The storybook battle screen, mock (cards c-b3story, c-b3story-exact and c-b3story-fine, plan claude/b3story | 2026-12-01 |
 | battleux-mock2/src/app.js | // The storybook battle screen, tappable mock (cards c-b3story and c-b3story-exact; plan claude/b3story-plan.m | 2026-12-01 |
@@ -826,6 +827,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | keysecrets-plan.md | Stop pasting API keys (keysecrets), plan and state | 2026-12-01 |
 | kit-recipe.md | Recipe: build one character's Option 3 Primary kit (phases 3c, 3d, 4) | 2026-12-01 |
 | la-areas-qc-2026-11-05.md | Los Angeles area paintings: check of the six approved Library pictures (2026-11-05) | 2026-11-05 |
+| lamby-lover-make-sheet.md | Rose's Lamby Lover moves: make-it-yourself sheet (Tom's go, 2026-12-01 15:16) | 2026-12-01 |
 | menuux-plan.md | Main menu redesign: the proposal (menuux-plan, 2026-11-21) | 2026-11-21 |
 | missing-baker-tools.md | Missing Baker tools (built 2026-10-27, rebuilt against game v332 the same evening) | 2026-10-27 |
 | move-fun-review.md | Move fun review (movefun1, 2026-11-21) | 2026-11-21 |

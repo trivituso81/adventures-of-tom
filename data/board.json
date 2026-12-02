@@ -16245,7 +16245,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Ice Cream Fling: the Slapstick Sundae Stack rework",
-   "next": "Builds Tom's work order of 12-01 for Rose's Capstone: solo spotlight and camera push, launch streak, the wait after the throw cut to 0.30 s, five drawn scoops that stack on each monster, the cone hat finale, growing numbers and scoop counters. Code only, no paid call.",
+   "next": "Shipped as build sundaestack1: Ice Cream Fling is the Slapstick Sundae Stack (solo spotlight and camera push, launch streak, the wait after the throw cut to 0.30 s, five drawn scoops that stack on each monster, the cone hat that bursts every stack, growing numbers and counters). Your look at it is card t-sundaestack-play.",
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01",
@@ -16262,11 +16262,71 @@
     {
      "d": "2026-12-01",
      "t": "New card from Tom's message of 16:45: \"revise Rose's Candy Crusher capstone to increase it's drama and visual effect as per the attached spec\" (work order: Slapstick Sundae Stack, four phases A to D, $0.00 spend)."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Built and tested: the move parts test passes, real Lab fights on The Big One and on Pond Grump with a Mudling play it with no fault. Measured: release at 4.08 s, first scoop 0.31 s later, hits 283, 233, 183, 167 and 517 ms apart, 5 frames of freeze, 12 px shake, 9.98 s long. $0.00 spent."
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukDrCA5vn6KJNgoSWsu",
     "opening": "\"I approve full repo access for you to revise Rose's Candy Crusher capstone\""
+   },
+   "after": "t-sundaestack-play"
+  },
+  {
+   "id": "t-sundaestack-play",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "fyi": true,
+   "title": "Play the new Ice Cream Fling and judge it",
+   "next": "On your phone open the game, press RELOAD on the title screen and check the build chip says sundaestack1 or a later name. Then ADMIN > BATTLE LAB > NEW 6: THE BIG ONE, play to Rose's turn and use Ice Cream Fling (or ADMIN > BATTLE GUIDE, Rose's Ice Cream Fling, PLAY). Look at: the others going dark while Rose stands in the pink light, the camera push and the streak at the throw, the scoops stacking on the monster's head faster and faster, the giant cone hat and the burst with SUNDAE CRUSH!. Then try NEW 3: POND GRUMP AND MUDLING to see the scoops split between two monsters. Tap All good, or Something is wrong and say what you saw.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDrCA5vn6KJNgoSWsu",
+    "opening": "\"I approve full repo access for you to revise Rose's Candy Crusher capstone\""
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Made by sundaestack1 (card c-sundaestack)."
+    }
+   ]
+  },
+  {
+   "id": "c-sundaestack-purge",
+   "tag": "sundaepurge",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "title": "Purge the old painted scoop Ice Cream Fling no longer draws",
+   "next": "Removes the painted scoop picture (rose/scoop: its baked file, Art Library entry stage-rose-scoop, prompt and job), now that the game draws the scoops itself. Needs nothing from you.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "",
+    "opening": "added by sundaestack1"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Made by sundaestack1: the move file no longer names rose/scoop, but data/stage/rose-scoop.js, its art file, data/guide-anims.json, the Art Library entry and tools/art-library/wangen-jobs.json still do, so it is its own change."
+    }
+   ],
+   "prompt": {
+    "what": "Removes the old painted scoop picture and everything that still names it, now that nothing in the game draws it.",
+    "before": [
+     "Nothing: this card needs nothing from you first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the list is written and the tests catch a missed reference)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md, card c-sundaestack-purge in data/board.json and the sundaestack1 entry of docs/CHANGES.md. Your first push is the commit \"board: start c-sundaestack-purge\". Ice Cream Fling now draws its scoops in code (engine/b3-sundae.js), so the stage object rose/scoop is unused. Remove data/stage/rose-scoop.js and its script tag, its picture under art/stage/, the Art Library entry stage-rose-scoop with its prompt file, and every row that names it in data/guide-anims.json, data/guide-manifest.json and tools/art-library/wangen-jobs.json (rebuild generated files with their own tools, never by hand). Keep rose/sugarburst, rose/tower and rose/cone: they are still drawn. Then grep for rose/scoop, rose-scoop and stage-rose-scoop and confirm zero references outside docs/CHANGES.md, run python3 -I tools/movebench/assembly_test.py, python3 -I tools/guidegen/purge_test.py and node tools/art-library/validate.js, write the build heading sundaepurge in docs/CHANGES.md and ship with python3 tools/ship.py sundaepurge. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
   }
  ],
