@@ -18853,6 +18853,20 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGq3n1yeZXNuPRp7yK",
+   "title": "Battle backgrounds: HD set and one ground rule",
+   "first": "2026-12-02T00:06:22-08:00",
+   "last": "2026-12-02T06:25:19-08:00",
+   "tags": [
+    "bghd1",
+    "bghd1b"
+   ],
+   "cards": [
+    "c-bghd1",
+    "t-bghd-gen"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukEtdGiewFdYew8JB5X",
    "title": "Write chapter 18 script from scratch",
    "first": "2026-12-02T06:22:48-08:00",
@@ -18978,19 +18992,6 @@
    "cards": [
     "c-winitem1",
     "c-learnup1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGq3n1yeZXNuPRp7yK",
-   "title": "Battle backgrounds: HD set and one ground rule",
-   "first": "2026-12-02T00:06:22-08:00",
-   "last": "2026-12-02T06:05:40-08:00",
-   "tags": [
-    "bghd1"
-   ],
-   "cards": [
-    "c-bghd1",
-    "t-bghd-gen"
    ]
   },
   {
@@ -27533,8 +27534,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "0ffc21f603609424e9eacb16044b2cb440b4fa34",
- "synced_at": "2026-12-02T14:23:01+00:00",
+ "synced": "4e510930226514848edabcbffb4b3c6ae53fedb7",
+ "synced_at": "2026-12-02T14:26:00+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
