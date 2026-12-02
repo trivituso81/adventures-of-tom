@@ -19309,6 +19309,22 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGq3n1yeZXNuPRp7yK",
+   "title": "Battle backgrounds: HD set and one ground rule",
+   "first": "2026-12-02T00:06:22-08:00",
+   "last": "2026-12-02T08:11:38-08:00",
+   "tags": [
+    "bghd1",
+    "bghd1b",
+    "bghd1c"
+   ],
+   "cards": [
+    "c-bghd1",
+    "t-bghd-gen",
+    "c-bghd-two"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukG6pnTtEWkr2PYBRCZ",
    "title": "Purge the old Giddyup video Chocolate Sharesies left behind",
    "first": "2026-12-02T07:42:15Z",
@@ -19490,22 +19506,6 @@
    ],
    "cards": [
     "c-ch11write"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGq3n1yeZXNuPRp7yK",
-   "title": "Battle backgrounds: HD set and one ground rule",
-   "first": "2026-12-02T00:06:22-08:00",
-   "last": "2026-12-02T06:34:31-08:00",
-   "tags": [
-    "bghd1",
-    "bghd1b",
-    "bghd1c"
-   ],
-   "cards": [
-    "c-bghd1",
-    "t-bghd-gen",
-    "c-bghd-two"
    ]
   },
   {
@@ -28077,8 +28077,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "313ef4f80dd321838cb32971cc05503b9fcd8350",
- "synced_at": "2026-12-02T15:16:10+00:00",
+ "synced": "0b194eafd0cc33f8783d2dbe4a7e752b61f2d9d9",
+ "synced_at": "2026-12-02T16:12:47+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
