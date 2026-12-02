@@ -17677,6 +17677,38 @@
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02"
+  },
+  {
+   "id": "c-bghd1",
+   "tag": "bghd1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Areas",
+   "night": false,
+   "title": "Battle backgrounds: HD set and one ground rule",
+   "next": "In progress: new Art Library prompts for every battle background at 2048 x 1152, one shared stage-zone rule (top third backdrop, bottom two thirds walkable ground), a zone test and an install plan.",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGq3n1yeZXNuPRp7yK",
+    "opening": "\"I need to create all new assets for every battle background\""
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Tom (12-01 23:54): \"I need to create all new assets for every battle background so that ... they align with the quality and resolution that I would expect to see on an iPhone duo unfolded landscape view ... secondary viewport is desktop landscape ... characters are allowed to take up like, for example, 2/3 of the bottom of the screen, cause that's where we know land is gonna be ... update the art library with all of the new prompts\"."
+    }
+   ],
+   "prompt": {
+    "what": "Writes new HD prompts for every battle background with one shared rule for where the ground is, and sets them up in the Art Library.",
+    "before": [
+     "Nothing: this card needs nothing from you first."
+    ],
+    "model": "Claude Opus 5.5 (row D: picture prompts Tom judges by look)",
+    "effort": "medium (the set and the rules are known)",
+    "text": "Read CLAUDE.md, card c-bghd1 in data/board.json and claude/battle-background-spec.md, then finish what the card's next step says is left. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
