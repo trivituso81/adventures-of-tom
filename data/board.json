@@ -17065,7 +17065,7 @@
    "id": "c-cozyrosie3",
    "tag": "cozyrosie3",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Build Fort Lamby and the Lamby Group Hug Capstone",
@@ -17099,9 +17099,14 @@
     {
      "d": "2026-12-01",
      "t": "Tom (19:20): \"but i gave you all new animations for all the Lamby moves\"; (19:32) \"you were supposed to make art gallery entries for teh missing graphics\"; (19:35) \"in Lamby Launch, lamby is floating over the enemy's head when instead it should be sitting in front of the enemy, in the spot where rose should retrieve him\". Built Fort Lamby and Lamby Group Hug from his two clips, added Art Library entries stage-rose-lambypillow, stage-rose-lambyarms and stage-rose-backuparms, and moved the dropped Lamby to the ground in front of the monster."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as cozyrosie3: Rose's Fort Lamby and Lamby Group Hug play from Tom's own fal videos, and Lamby now waits on the ground in front of the monster"
     }
    ],
-   "after": "t-lambypics"
+   "after": "t-lambypics",
+   "done": "2026-12-01"
   },
   {
    "id": "b-board-lambyprompt",
@@ -17786,6 +17791,20 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukG33KAMyKuNfRgbrpE",
+   "title": "Build Lamby Bop and Lamby Launch from Tom's own clips",
+   "first": "2026-12-01T18:39:02-08:00",
+   "last": "2026-12-01T20:06:52-08:00",
+   "tags": [
+    "cozyrosie2",
+    "cozyrosie3"
+   ],
+   "cards": [
+    "c-cozyrosie2",
+    "c-cozyrosie3"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFpaU2eCL38gx77zUA",
    "title": "Build Rose's four Prankster moves from Tom's own clips",
    "first": "2026-12-01T20:02:25-08:00",
@@ -17887,19 +17906,6 @@
     "c-cathyvoice1",
     "c-cathyvoice2",
     "b-vlmerge2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukG33KAMyKuNfRgbrpE",
-   "title": "Build Lamby Bop and Lamby Launch from Tom's own clips",
-   "first": "2026-12-01T18:39:02-08:00",
-   "last": "2026-12-01T19:33:32-08:00",
-   "tags": [
-    "cozyrosie2"
-   ],
-   "cards": [
-    "c-cozyrosie2",
-    "c-cozyrosie3"
    ]
   },
   {
@@ -26111,8 +26117,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "99e61c0623c00959322446c123f3154a3526286c",
- "synced_at": "2026-12-02T04:03:12+00:00",
+ "synced": "faa589771ffb2723444d3c422f367ec5d7404b5e",
+ "synced_at": "2026-12-02T04:07:50+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
