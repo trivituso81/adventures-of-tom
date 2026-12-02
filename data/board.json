@@ -18146,6 +18146,38 @@
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02"
+  },
+  {
+   "id": "c-learnup1",
+   "tag": "learnup1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "night": false,
+   "title": "A move opened by a Vibe Rank up is announced on the victory card",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "chat": {
+    "url": "",
+    "opening": "Tom: \"When a vibe increase causes an ability to be unlocked, it should be announced in the victory interstitial as in typical iron fashion\""
+   },
+   "next": "Building: when Vibe Points from a fight raise a Vibe's Rank and that opens a Skill, Capstone, Quirk or Trait, the victory card shows \"Grace learned ...!\" lines that pop in with a fanfare, JRPG style.",
+   "prompt": {
+    "what": "Announces moves opened by a Vibe Rank up on the victory card.",
+    "before": [
+     "Nothing from Tom."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a small engine change whose steps are not written yet)",
+    "effort": "medium (the piece is small)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-learnup1 in data/board.json. Your first push is the commit board: start c-learnup1. In engine/b3-story.js b3sAward, list what each member's Rank ups open (b3Ladder in engine/b3-progress.js, built rows only) and show it on the victory card (engine/feel.js b7ShowCard) as gold lines under the VP line that pop in with sfx.fanfare; bench members' new moves go under the rows. Test portrait and landscape, ship with python3 tools/ship.py learnup1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Added by the session that builds it. Tom: \"When a vibe increase causes an ability to be unlocked, it should be announced in the victory interstitial as in typical iron fashion\" (read as \"in typical JRPG fashion\")."
+    }
+   ]
   }
  ],
  "sessions": [
