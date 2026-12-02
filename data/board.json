@@ -58,6 +58,38 @@
  ],
  "cards": [
   {
+   "id": "c-nerdsline1",
+   "tag": "nerdsline1",
+   "title": "Rose's Nerds Toss: Have some Nerds! starts with the animation",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "prog",
+   "next": "Shipped as nerdsline1: Have some Nerds! plays at the start of the take-out, so Grape! has more room after it.",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Tom (12-02): Have some Nerds! must start as soon as the animation begins, to give it more space before Grape!.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Haiku 5.5",
+    "effort": "medium",
+    "text": "Read CLAUDE.md. In data/moves/move-the-floor-is-lava.json, give the present part a start mark at 0 and move the nerds_have line to present.start. Regenerate data/move-specs.js with python3 tools/movebench/bundle.py, run smoke, and ship with python3 tools/ship.py nerdsline1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDXMKfriFUmmM6Mngh",
+    "opening": "have some nerds needs to start as soon as the animation begins"
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Tom: \"have some nerds\" needs to start as soon as the animation begins, to give it more space before saying Grape!"
+    }
+   ]
+  },
+  {
    "id": "c-vlmerge1",
    "tag": "vlmerge1",
    "title": "Merge Tom's recorded Rose and family clips (11 of 12)",
