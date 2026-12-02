@@ -19626,8 +19626,23 @@
    }
   },
   {
-   "status": "rejected",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/battle/bghd-18-dinner-table-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796230618788,
+     "srv": "bghd-18-dinner-table@20261202T162052",
+     "svc": "xai",
+     "try": 2,
+     "qa": 0.938,
+     "qaFail": [
+      "p6"
+     ]
+    }
+   ],
    "rejects": [
     {
      "date": "2026-12-02",
