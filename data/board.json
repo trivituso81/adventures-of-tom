@@ -19506,6 +19506,16 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukDwf4vFxfouL1ArRvb",
+   "title": "art-bake failed",
+   "first": "2026-12-02T17:41:07Z",
+   "last": "2026-12-02T17:41:12Z",
+   "tags": [],
+   "cards": [
+    "svc-art-bake"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFfqNGpQ71Rwfq8xCr",
    "title": "Whoopee-Cushion Trap: check it with the baked cutouts",
    "first": "2026-12-02T16:55:50Z",
@@ -28354,8 +28364,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "477787d9d3427016bf866ed21e57b1b024bce8b1",
- "synced_at": "2026-12-02T17:38:06+00:00",
+ "synced": "164360273c92e29d6b7d83283767e6ea0ba474bd",
+ "synced_at": "2026-12-02T17:42:03+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
