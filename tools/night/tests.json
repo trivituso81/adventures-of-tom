@@ -178,6 +178,12 @@
    "minutes": 1
   },
   {
+   "id": "battlecmd_test",
+   "cmd": "python3 -I tools/battlecmd_test.py",
+   "group": "g1",
+   "minutes": 4
+  },
+  {
    "id": "b3_test",
    "cmd": "python3 -I tools/b3_test.py",
    "group": "g1",

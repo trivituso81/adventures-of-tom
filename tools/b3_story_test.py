@@ -106,7 +106,7 @@ with sync_playwright() as pw:
     check('HP carries in as each member\'s own share (Rose half, Tom full)',abs(st['rose']-.5)<.03 and st['tom']>.97,st)
     body=ev(pg,"()=>document.getElementById('battle').innerText")
     check('no WARMTH command, no Warmth bar, no HEART meter on the screen',not any(w in body.upper() for w in('WARMTH','HEART')),body[:200])
-    check('the deck has the Basic first and the Pep dots on the acting card and the Combo bar',ev(pg,"()=>B3.deck[0].grp==='basic'&&!!document.querySelector('#b3-cards .pc.now .pp2')&&!!document.getElementById('b3-combo')"))
+    check('the deck has the Basic first and the Pep dots on the acting card and the Combo bar',ev(pg,"()=>B3.deck.find(e=>e.menu==='moves').grp==='basic'&&!!document.querySelector('#b3-cards .pc.now .pp2')&&!!document.getElementById('b3-combo')"))
     # play a few turns by hand and read the tips
     tips=[]
     def hand_turns(n):
@@ -114,7 +114,8 @@ with sync_playwright() as pw:
             pg.wait_for_function("()=>battle.state==='command'&&B3.actor&&B3.ui==='deck'||B3.ui==='done'",timeout=60000)
             if ev(pg,"()=>B3.ui==='done'"): return
             msg=ev(pg,"()=>document.getElementById('b3-msg').textContent"); tips.append((ev(pg,"()=>B3.actor.id"),msg))
-            pg.keyboard.press('Enter'); pg.wait_for_timeout(250)   # the deck opens on the Basic, aimed at the front monster
+            ev(pg,"()=>{ if(B3.menu==='cmd') b3CmdPick('moves'); }")   # battlecmd1: the turn opens on the ribbons; Moves opens the list
+            pg.keyboard.press('Enter'); pg.wait_for_timeout(250); pg.keyboard.press('Enter'); pg.wait_for_timeout(250)   # the first Enter highlights the Basic (aimed at the front monster), the second uses it
             pg.wait_for_timeout(1200)
     hand_turns(4)
     shot(pg,'tip-portrait')

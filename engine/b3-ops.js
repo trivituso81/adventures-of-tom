@@ -150,7 +150,7 @@ const B3_OPS={
     if(e.perCounter) { const n=c.actor.counters[e.perCounter.counter]||0; pct+=e.perCounter.add*n; if(e.perCounter.spend&&n) (c.spend=c.spend||{})[c.actor.key+':'+e.perCounter.counter]=true; }
     // Forty Years a Nurse (a one-off of the Trait row, `custom:'cleanBill'`): a share of the healing that goes past full HP becomes a shield.
     const cb=c.actor.custom&&c.actor.custom.cleanBill;
-    for(const t of b3Who(F,c,e.to)) { const want=Math.round(t.maxHp*pct*b3Mult(c.actor,'healGiven',{F,c,a:c.actor,t,tgt:t,skill:c.skill})*(c.scale||1)),alive=b3Alive(t),got=b3Heal(F,t,want);
+    for(const t of b3Who(F,c,e.to)) { const want=e.flat!=null?Math.round(e.flat*(c.scale||1)):Math.round(t.maxHp*pct*b3Mult(c.actor,'healGiven',{F,c,a:c.actor,t,tgt:t,skill:c.skill})*(c.scale||1)),alive=b3Alive(t),got=b3Heal(F,t,want);   // battlecmd1: `flat` heals that many HP (a bag item), no giver bonus
       if(got) { c.beats.push({t:'heal',tgt:t.key,n:got,hp:t.hp,g:c.g}); b3Fire(F,'healed',{src:c.actor,tgt:t,n:got,g:c.g,c},c.beats); }
       if(cb&&alive&&want>got) { const sh=b3AddShield(F,t,Math.min((want-got)*cb.share,t.maxHp*cb.cap),{src:c.actor});
         if(sh) c.beats.push({t:'shield',tgt:t.key,n:sh,sh:b3ShieldTotal(t),g:c.g}); } }
@@ -241,6 +241,8 @@ const B3_OPS={
     for(const o of b3Live(F,c.actor.side)) if(o.id===e.id&&o!==c.actor) { o.eaten=true; o.hp=0; }
     b3KoCheck(F,c);
   },
+  // itemHit (battlecmd1): a thrown bag item (Water Balloon, Party Popper): `n` damage on each target, no flavor and no Attack or Defense; a shield soaks it first.
+  itemHit(F,c,e) { for(const t of b3Who(F,c,e.to)) { if(!b3Alive(t)) continue; b3Hurt(F,c,t,e.n,{item:true}); if(!c.hit.includes(t)) c.hit.push(t); } },
   // hpLoss (helper feedback, bestiary 1.1): the target loses this share of its Max HP as flat damage: no flavor, no modifiers, no shield,
   // never enough to knock it out (it stops at 1 HP, like bounced damage).
   hpLoss(F,c,e) {

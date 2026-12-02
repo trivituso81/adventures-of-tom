@@ -938,6 +938,7 @@ def s7(pg): return pg.evaluate("""()=>{ const q=sel=>[...document.querySelectorA
       deckRec:B3.deck.findIndex(e=>e.rec),n:B3.deck.length,look:B3.look,sheet:B3.sheet,aim:B3.aimK,say:document.getElementById('b3-msg').textContent,
       tray:document.getElementById('b3-list').innerText,keys:document.getElementById('b3-app').classList.contains('keys'),det:document.getElementById('b3-app').classList.contains('det'),
       useBtn:q('#b3-list .use').length,logTail:B3.log.slice(-6).join(' | ')}; }""")
+OPEN_REC="()=>{ if(B3.ui==='deck'&&B3.actor&&B3.menu==='cmd') { const e=B3.deck.find(x=>x.rec); b3CmdPick(e&&e.menu==='combo'?'combo':'moves'); } }"   # battlecmd1: open the recommended move's list from the ribbons
 def stage7(pg,lab,landscape=False):
     """The deck's behaviour (battleux1): the first tap shows and the second uses (mouse too), the recommended move in Rose Mode, the keys and the pad,
     the aim, the DETAILS switch and the bar's tools. The pictures on the deck are battleux3's."""
@@ -949,16 +950,23 @@ def stage7(pg,lab,landscape=False):
     pg.evaluate("()=>{ B7.speed=1; b7SetDiff('rose'); }"); need(pg.evaluate("()=>b7Diff().pictures&&b7Diff().recommend"),'Rose Mode should turn on pictures and the recommended move')
     pg.evaluate(S5_BOOK)
     start(pg,idx,{'seed':SEED},keep=True); wait_cmd(pg,pick=False); pg.evaluate(POKE_ROWS); pg.evaluate(S5_PREP); pg.wait_for_timeout(400); pg.mouse.move(2,2)
+    # 0. battlecmd1 (Tom 12-02): the turn opens on the command ribbons; in Rose Mode the ribbon of the recommended move (Moves or Combo) wears Try this.
+    #    The checks below are the move list's, so the test opens that list the way a tap on the ribbon does.
+    c0=pg.evaluate("()=>({menu:B3.menu,sel:B3.sel,tag:[...document.querySelectorAll('#b3-list .cmr.rec .tag.rec')].map(e=>e.closest('.cmr').dataset.cmd)})")
+    need(c0['menu']=='cmd' and c0['sel']==-1 and len(c0['tag'])==1,f"the turn should open on the ribbons, nothing highlighted, one ribbon tagged Try this: {c0}")
+    pg.evaluate(OPEN_REC); pg.wait_for_timeout(300)
     # 1. the deck opens with nothing highlighted (deckfit2, Tom 12-01: "by default when its a characters turn, no ability should be selected"), one row glowing (Rose Mode)
     v=s7(pg); caps.append(R(shot(pg)))
     need(v['ui']=='deck' and v['rec']==1 and v['recAt']==-1 and v['sel']==-1 and v['recTag'],f"the deck should open with nothing highlighted and one recommended move tagged: {v['ui']} rec {v['rec']} at {v['recAt']} sel {v['sel']}")
+    pg.evaluate("()=>{ if(B3.menu!=='moves') { b3CmdBack(); b3CmdPick('moves'); } }"); pg.wait_for_timeout(250)   # battlecmd1: the keys, click and aim checks are the move list's (the recommended move may be a Combo)
     # 2. keys: Up and Down move the highlight and use nothing (the first Down highlights the first row); a number key highlights; the tray follows
     n0=v['turns']; pg.keyboard.press('ArrowDown'); pg.wait_for_timeout(200); v=s7(pg)
-    need(v['sel']==0 and v['turns']==n0,f"the first Down highlights the first move: sel {v['sel']}"); sel0=v['sel']
+    first=pg.evaluate("()=>b3MenuIdx()[0]")   # battlecmd1: the first row of the list on screen (the deck also holds the Combo and item entries)
+    need(v['sel']==first and v['turns']==n0,f"the first Down highlights the first move: sel {v['sel']} first {first}"); sel0=v['sel']
     pg.keyboard.press('ArrowDown'); pg.wait_for_timeout(200); v=s7(pg)
     need(v['sel']==(sel0+1)%v['n'] and v['turns']==n0 and v['keys'],f"Down moves the highlight one row and uses nothing, and the keys hint shows: sel {sel0} -> {v['sel']} turns {v['turns']} keys {v['keys']}")
     pg.keyboard.press('ArrowUp'); pg.wait_for_timeout(150); need(s7(pg)['sel']==sel0,'Up goes back one row')
-    pg.keyboard.press('Digit1'); pg.wait_for_timeout(150); need(s7(pg)['sel']==0 and s7(pg)['turns']==n0,'Digit1 highlights the first move and uses nothing')
+    pg.keyboard.press('Digit1'); pg.wait_for_timeout(150); need(s7(pg)['sel']==first and s7(pg)['turns']==n0,'Digit1 highlights the first move and uses nothing')
     # 3. a click: the first shows (the tray says what it does), the second on the same move uses it. A mouse is a tap like any other.
     pg.mouse.move(2,2); i=pg.evaluate("()=>{ const r=[...document.querySelectorAll('#b3-list .pnl .row[data-i]')].find(e=>!e.classList.contains('hi')&&!e.classList.contains('combo')); return r?Number(r.dataset.i):0; }")   # a Combo is a row only while it is highlighted (the list shows what the mock shows)
     row=f'#b3-list .pnl .row[data-i="{i}"]'; pg.click(row); pg.wait_for_timeout(300); v=s7(pg)
@@ -992,7 +1000,7 @@ def stage7(pg,lab,landscape=False):
     # 8. the glow stays on exactly one move at the start of every turn for ten turns, and one press of Enter plays it
     bad=[]
     for k in range(10):
-        pg.evaluate(S5_PREP); pg.mouse.move(2,2); v=s7(pg)
+        pg.evaluate(S5_PREP); pg.evaluate(OPEN_REC); pg.wait_for_timeout(150); pg.mouse.move(2,2); v=s7(pg)
         if v['ui']=='deck' and (v['rec']!=1 or v['sel']!=-1): bad.append((v['actor'],v['rec'],v['sel'],v['deckRec']))
         pg.keyboard.press('Enter'); pg.wait_for_timeout(150)   # deckfit2: the first Enter highlights the recommended move, the second plays it
         if v['ui']=='deck' and pg.evaluate("()=>B3.sel")!=v['deckRec']: bad.append(('enter',v['actor'],pg.evaluate("()=>B3.sel"),v['deckRec']))

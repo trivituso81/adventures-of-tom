@@ -373,12 +373,12 @@ function bonusText(item) {
 function effectText(item) {
   if(item.heal) return 'Heals '+item.heal+' HP';
   if(item.healAll) return 'Heals everyone '+item.healAll+' HP';
-  if(item.vp) return 'Battle: +'+item.vp+' VP';
+  if(item.vp) return 'Battle: +'+item.vp+' Pep';   // battlecmd1: the new battle's words (engine/b3-command.js b3ItemRow)
   if(item.revive) return 'Revives a fallen member at half HP';
   if(item.dmg) return 'Battle: '+item.dmg+' damage';
-  if(item.confuse) return 'Battle: Goofs an enemy';
-  if(item.atkDown) return 'Battle: enemy POW -25%';
-  if(item.pep) return 'Battle: everyone\u2019s next hit +50%';
+  if(item.confuse) return 'Battle: a monster\u2019s next attack misses';
+  if(item.atkDown) return 'Battle: a monster deals 25% less damage';
+  if(item.pep) return 'Battle: everyone gets a Gold Star';
   return '';
 }
 const battleUsable=item=>!!(item.heal||item.healAll||item.vp||item.revive||item.dmg||item.confuse||item.atkDown||item.pep);

@@ -330,7 +330,7 @@ const SCENE_OPS={
   partClear:o=>S.call(()=>savePartClear()),
   card:o=>({t:0,start(){ this.t=0; if(!o.done) cardBackdrop(o.card); intro.card={n:o.card,t:0,done:!!o.done}; sfx.levelChime&&sfx.levelChime(); },
     update(dt){ this.t+=dt; intro.card.t=this.t; if(this.t>=(o.time||3)) { intro.card=null; return true; } return false; }}),
-  battle:o=>({start(){ this.m=typeof o.battle==='function'?o.battle():typeof o.battle==='object'?o.battle:findMonster(o.battle); this.go=false; if(this.m) { startBattle(this.m,{tut:o.tut,count:o.count,level:o.level}); this.go=true; } },
+  battle:o=>({start(){ this.m=typeof o.battle==='function'?o.battle():typeof o.battle==='object'?o.battle:findMonster(o.battle); this.go=false; if(this.m) { startBattle(this.m,{tut:o.tut,count:o.count,level:o.level,scene:true}); this.go=true; } },
     update(){ if(!this.go) return true; if(battle.active) return false;
       setFlag('battle:'+(this.m.monster||o.battle),BT.result==='win'?'win':'lose'); return true; }}),
   give:o=>S.call(()=>grantItem(o.give)),

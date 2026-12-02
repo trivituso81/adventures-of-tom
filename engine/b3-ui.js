@@ -21,7 +21,7 @@ function b3Start(cfg) {
   const intro=!cfg.auto&&!!(cfg.lab||cfg.story);
   if(intro) b3EnterFx(!cfg.lab);   // before the battle screen shows, so the picture is of the screen the player came from
   B3.cfg=cfg; B3.skipNow=false; B3.recC=null; B3.pvC=null; B3.awarded=false; B3.leaving=false; B3.won=''; B3.result=null; B3.actor=null; B3.ui='busy'; B3.sel=0; B3.view=null; B3.log=[]; B3.turnOf=null;
-  B3.deck=[]; B3.aimK=null; B3.look=null; B3.lookNo=''; B3.sheet=null; B3.note=''; B3.say=''; B3.last={}; B3.pvNow=null;
+  B3.deck=[]; B3.aimK=null; B3.look=null; B3.lookNo=''; B3.sheet=null; B3.note=''; B3.say=''; B3.last={}; B3.pvNow=null; B3.menu='cmd'; B3.cmdSel=-1; B3.runSel=1;
   const mods=Object.assign({foeHp:b7FoeHp(),taken:b7Taken(),foeSpeed:typeof b7FoeSpeed==='function'?b7FoeSpeed():1},cfg.mods||{});
   // Rose Mode (pictures on) picks the Vibes and Quirks itself: the Sig Vibes and the newest written Quirks, from the same Ranks.
   let loadouts=cfg.loadouts;
@@ -159,6 +159,7 @@ function b3AfterAct() {
 function b3Commit(skillId,optKey) {
   const u=B3.actor,r=/^ruckus:/.test(skillId)?b3Ruckus(B3.F,u,skillId.slice(7),optKey):b3Act(B3.F,u,skillId,optKey);
   if(!r.ok) { b3Nope(r.why); return false; }
+  if(/^item:/.test(skillId)&&!B3.cfg.auto) b3BagTake(skillId.slice(5));   // battlecmd1: a bag item is used up (the Lab's own bag in a Battle Lab fight)
   B3.ui='busy'; battle.state='busy'; B3.look=null; B3.sheet=null; B3.note='';
   b3Render();
   b3Play(r.beats,b3AfterAct);
@@ -183,6 +184,8 @@ function b3Finish() {
 // ---------- The deck opens: the player picks (engine/b3-deck.js) ----------
 function b3OpenDeck() {
   // deckfit2 (Tom 12-01): "by default when its a characters turn, no ability should be selected. all abilities should be in the unselected state."
+  // battlecmd1 (Tom 12-02): the turn opens on the command ribbons (Moves, Combo, Items, Guard, Escape); a free Skill opens straight on its list.
+  B3.menu=b3Granted()===B3.actor?'moves':'cmd'; B3.cmdSel=-1; B3.runSel=1;
   b3FxClear(); coClear(); B3.ui='deck'; battle.state='command'; B3.deck=b3DeckBuild(); B3.sel=-1; B3.look=null; B3.lookNo=''; B3.sheet=null; B3.note='';
   b3AimDefault(null);
   if(b3Granted()===B3.actor&&B3.F.grant.by) { const t=bxW(B3_FORECAST.freeFrom,{who:b3Name(B3.F.grant.by)}); B3.note=t; const el=$('b3-msg'); if(el) el.textContent=t; }   // a free Skill says whose it is
@@ -247,7 +250,7 @@ function b3RenderBar(moved) {
 
 function b3Render() {
   if(!B3.F||!B3.view) return;
-  b3StoryPlace(); b3DeckRefresh(); b3PvCompute(); b3RenderBar(); b3RenderCards(); b3RenderCombo(); b3RenderPlates(); b3RenderMarks(); bcAppClasses(); b3RenderList(); b3RenderEnd(); b3RenderSheet(); b3RenderFx(); b3SyncTools();
+  b3StoryPlace(); b3DeckRefresh(); b3PvCompute(); b3RenderBar(); b3RenderCards(); b3RenderCombo(); b3RenderPlates(); b3RenderMarks(); bcAppClasses(); b3RenderList(); b3RenderRun(); b3RenderEnd(); b3RenderSheet(); b3RenderFx(); b3SyncTools();
 }
 
 // WIN NOW (admin option, OPTIONS page, B7.skipBtn): every foe goes down at the next safe moment (between actions) and the fight ends on the

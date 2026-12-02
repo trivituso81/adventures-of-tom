@@ -1,3 +1,13 @@
+## battlecmd1 (2026-12-02): a turn now opens on Moves, Combo, Items, Guard and Escape; Items uses the Family Bag; Escape asks Run away? first
+
+Card c-battlecmd1. Tom (12-02 10:00), with his mockup pictures and the Battle 3 item menu mockup sheet: "implement the attached menus and specs. you do not need to match the visual style of either exactly, but rather adapt them for our exisiting visual design. in the first screen with Moves items etc, we also need an item between Moves and Items called Combo". Plan and calls: `claude/battlecmd-plan.md`.
+- **Ribbons.** "<Name>'s turn!" over five ribbons (the Combo bar's painted ribbon, gold when focused, grey with a reason pill) where the list stood, in an arc toward the acting member: Moves (the move list as before), Combo (Double Team and Family Ruckus with why one cannot be used; greyed "Needs 50%" below 50%; the Combo bar's marks still open it), Items, Guard, Escape. Every list has a Back tag; Esc and B go back. A free Skill's turn opens on its list as before.
+- **Items.** The Family Bag's battle items in Heal, Revive, Boost and Throw, with counts and the item pictures; greyed with the reason when they would do nothing. One is used up per use (the real bag in story fights, a test bag in the Battle Lab). Heals are flat HP, revive half HP, Lemonade and Cocoa give Pep, the Gold Star Sticker gives everyone Gold Star, thrown items hit or put on Blind or Sensory Overload. The menu's and shop's item text now says the same.
+- **Guard.** Guard Stance (25% less damage to the end of the next turn) and 1 Pep, a Quick wait.
+- **Escape.** Run away? ("You won't earn XP or Vibe Points.", Keep Fighting, Escape). Always works from a map monster or a Lab fight; greyed on a boss and in a fight a story scene starts. The monster stays on the map.
+- Rules: `node tools/b3-sim.js check` passes unchanged (no kit or monster number changed). Looked at 951 x 648, 1440 x 900, 852 x 393 and 393 x 852 (`tools/shots/battlecmd-*.png`). New test `python3 tools/battlecmd_test.py` ALL PASS.
+
+## bghdinst1 (2026-12-02): the battle screen now uses the 30 HD backgrounds, loads only the fight's picture, and draws sharper on the Duo
 ## labstay (2026-12-02): Solo and test fights opened from the Battle Lab page go back to that page
 
 Card c-labstay. Tom (12-02 11:02): "when I click on battle labs ... it like brings me back to the welcome screen menu. But once you enter battle labs, the only way you should go back to the main game screen or those gear screens is if the user manually does so in the top left corner".

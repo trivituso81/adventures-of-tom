@@ -468,6 +468,11 @@ function b3Options(F,u,S) {
   }
   if(S.target==='family') return mates.map(m=>({key:m.key,label:m.name,units:[m],ally:true}));   // anyone in the family, the user included
   if(S.target==='self') return [{key:u.key,label:u.name,units:[u],ally:true}];
+  // battlecmd1, bag items (engine/b3-command.js): a heal reaches a family member who is hurt (Nara eats only dog-safe food), a Pep item one below full Pep,
+  // a party item everyone standing at once.
+  if(S.target==='item_hurt') return mates.map(m=>({key:m.key,label:m.name,units:[m],ally:true,no:m.hp>=m.maxHp?B3_FORECAST.itFull.replace('{n}',m.name):S.dogOk===false&&m.id==='nara'?B3_FORECAST.itDog.replace('{n}',m.name):''}));
+  if(S.target==='item_pep') return mates.filter(m=>m.pep!=null).map(m=>({key:m.key,label:m.name,units:[m],ally:true,no:m.pep>=B3_RULES.pep.max?B3_FORECAST.itPepFull.replace('{n}',m.name):''}));
+  if(S.target==='all_family') return mates.length?[{key:'*',label:B3_FORECAST.itEveryone,units:mates,ally:true}]:[];
   // Either a monster or a family member (the user included): Baby-Wipe Swipe. A monster picked gets the Skill's `effects`, a family member its `allyEffects`.
   if(S.target==='either') return [...foes.map(f=>({key:f.key,label:f.name,units:[f]})),...mates.map(m=>({key:m.key,label:m.name,units:[m],ally:true}))];
   // Two family members: the one picked and whoever else in the family has the smallest share of HP left ("Bring a Jacket!" Ward).

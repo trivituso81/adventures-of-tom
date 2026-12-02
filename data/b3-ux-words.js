@@ -82,7 +82,30 @@ const B3_FORECAST={
   turnOf:'{n}’s turn!',   // the list's title on a wide screen (Tom 12-01)
   crest:{1:'Main',2:'Minor'},   // the medallion on the Main and the Minor (Pocket) Vibe crest (Tom 12-01: "the 1 ... MAIN, the 2 ... MINOR")
   locked:'Unlocked at Level {n}',   // the dotted space of a Skill its Vibe's Rank has not unlocked yet (Tom 12-01, his words)
-  use:'Use'
+  use:'Use',
+  // battlecmd1 (Tom 12-02, the command menu and the Items list; claude/battlecmd-plan.md)
+  cmd:{moves:'Moves',combo:'Combo',items:'Items',guard:'Guard',run:'Escape'},
+  back:'Back',
+  cmdNoCombo:'Needs {n}%',   // the Combo ribbon's reason pill
+  bagEmpty:'Bag is empty',
+  canRunBoss:'Can’t run from a boss',
+  canRunNo:'Can’t run from this fight',
+  runTitle:'Run away?',
+  runLine:'You won’t earn XP or Vibe Points.',
+  runKeep:'Keep Fighting',
+  runGo:'Escape',
+  gotAway:'Got away!',
+  guardName:'Guard',
+  itCat:{heal:'Heal',revive:'Revive',boost:'Boost',throw:'Throw'},
+  itEveryone:'Everyone',
+  itUseAll:'Use on everyone',
+  itFull:'{n} is at full HP',
+  itDog:'{n} won’t eat it',
+  itPepFull:'{n} has full Pep',
+  itAllFull:'Everyone is at full HP',
+  itNoKo:'Nobody is knocked out',
+  itAllPep:'Everyone has full Pep',
+  itLeft:'x{n}'
 };
 const B3_RUCKUS={
   double:{short:'Both Basics on one monster, extra strong.',desc:'{a} and {p}, who is next on the turn bar, both use their Basic on one monster at +50% power. No Pep, and {p} still gets their own turn.'},

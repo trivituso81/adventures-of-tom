@@ -232,7 +232,7 @@ function b3Set(o) {
   if(o.free!=null) F.grant=o.free?{key:B3.actor.key,by:F.party.find(x=>x!==B3.actor).key,maxPep:o.free.maxPep||6,free:!!o.free.free,basic:false}:null;
   if(B3.ui==='deck'&&B3.actor&&battle.state==='command') {
     B3.deck=b3DeckBuild();
-    const mv=o.move!=null?o.move:o.sel; if(mv!=null) { const i=typeof mv==='number'?mv:B3.deck.findIndex(e=>e.id===mv||e.name===mv||(e.S&&e.S.id===mv)); if(i>=0&&B3.deck[i]) { B3.sel=i; B3.look=null; B3.note=''; b3AimDefault(B3.deck[i]); } }
+    const mv=o.move!=null?o.move:o.sel; if(mv!=null) { const i=typeof mv==='number'?mv:B3.deck.findIndex(e=>e.id===mv||e.name===mv||(e.S&&e.S.id===mv)); if(i>=0&&B3.deck[i]) { if(B3.deck[i].menu) B3.menu=B3.deck[i].menu; B3.sel=i; B3.look=null; B3.note=''; b3AimDefault(B3.deck[i]); } }
     if(o.aim) B3.aimK=o.aim;
   }
   b3Render(); return true;
@@ -286,25 +286,28 @@ function blPartner(u) {
 function blSections(u,free) {
   const D=B3.deck,W=B3_FORECAST.badge,secs=[],mk=(i,x)=>({i,x,free:free?1:0});
   if(free) { const s={badge:W.free,rows:[]}; D.forEach((x,i)=>{ if(x.S) s.rows.push(mk(i,x)); }); return s.rows.length?[s]:[]; }
-  const casual=b3IsFree(u.vibe),V1=casual?u.pocket:u.vibe,V2=casual?u.pocket2:u.pocket,hiE=B3.ui==='deck'?D[B3.sel]:null;
+  // battlecmd1: the Combo list is one Combo section; the Items list one section per kind of item (Heal, Wake Up, Pep and Boost, Throw)
+  if(B3.menu==='combo') { const s={badge:W.combo,rows:[]}; D.forEach((x,i)=>{ if(x.menu==='combo') s.rows.push(mk(i,x)); }); return s.rows.length?[s]:[]; }
+  if(B3.menu==='items') return B3_ITEM_CATS.map(c=>({badge:B3_FORECAST.itCat[c],cat:c,rows:D.map((x,i)=>x.menu==='items'&&x.cat===c?mk(i,x):null).filter(Boolean)})).filter(s=>s.rows.length);
+  const casual=b3IsFree(u.vibe),V1=casual?u.pocket:u.vibe,V2=casual?u.pocket2:u.pocket;
   const s1={vibe:1,v:b3VibeOf(V1),vid:V1,rows:[]},s2={vibe:2,v:V2?b3VibeOf(V2):null,vid:V2,rows:[]},any={badge:W.any,rows:[]},basic={badge:W.basic,rows:[]};
   const ofSkill=id=>[V1,V2].find(v=>v&&B3_VIBES[v]&&B3_VIBES[v].skills.includes(id));
   D.forEach((x,i)=>{
-    if(x.ruckus) return;
+    if(x.menu&&x.menu!=='moves') return;
     if(x.grp==='basic') basic.rows.push(mk(i,x));
     else if(x.grp==='any') any.rows.push(mk(i,x));
     else { const v=ofSkill(x.S.id)||(x.grp==='main'?V1:V2); (v===V1?s1:s2).rows.push(mk(i,x)); }
   });
   for(const s of [s1,s2]) s.locks=blLocked(u,s.vid);
-  const out=[]; if(hiE&&hiE.ruckus) out.push({badge:W.combo,rows:[mk(B3.sel,hiE)]});
-  out.push(any,basic,s1,s2); return out.filter(s=>s.rows.length||s.locks&&s.locks.length);
+  const out=[any,basic,s1,s2]; return out.filter(s=>s.rows.length||s.locks&&s.locks.length);
 }
 function b3RenderList() {
   const el=$('b3-list'),app=$('b3-app'); if(!el||!B3.F||!B3.view) return;
   const g=B3SB.on?B3SB.g:null,wide=!!g&&g.mode==='wide',up=!!g&&g.mode==='up',cmd=B3.active&&battle.state==='command'&&B3.ui==='deck'&&!!B3.actor;
   b3ListHome(g);
   app.classList.toggle('rose',b3pOn());
-  if(!cmd) { el.classList.remove('show'); el.style.display='none'; BL.shown=false; return; }
+  if(!cmd||B3.menu==='run') { el.classList.remove('show'); el.style.display='none'; BL.shown=false; return; }
+  if(B3.menu==='cmd') { b3PlaceCmd(el,g,wide,up); return; }   // battlecmd1: the command ribbons (engine/b3-command.js)
   const u=B3.actor,v=B3.view.u[u.key],have=v?v.pep:u.pep,det=b3Details(),W=B3_FORECAST,free=b3Granted()===u,rose=b3pOn(),side=wide?'rib':false;
   const pv=B3.pvNow,os=b3AimOpt(),af=os?os.units.filter(t=>t.side==='foe'):[],rec=rose?(b3Rec()||null):null;
   const partner=blPartner(u),names={a:u.name,p:partner};
@@ -312,12 +315,13 @@ function b3RenderList() {
   const price=(x,r)=>{
     if(r.free) return '<span class="pc2 free">'+W.free+'</span>';
     if(x.ruckus) return '<span class="pc2 cmb">'+x.P.cost+'%</span>';
+    if(x.item) return '<span class="pc2 qty">'+bxW(W.itLeft,{n:x.n})+'</span>';   // battlecmd1: how many are left in the bag
     if(x.S.slot==='basic') return '<span class="pc2 up"><span class="cns">'+'<i class="on"></i>'.repeat(B3_RULES.pep.basic)+'</span><b>↑</b>'+W.pepWord+'</span>';   // the coins say how much Pep the Basic gives
     if(!x.cost) return '<span class="pc2 free">'+W.free+'</span>';
     let h=''; for(let i=0;i<x.cost;i++) h+='<i class="'+(i<have?'on':'')+'"></i>';
     return '<span class="pc2'+(x.cost>have?' no':'')+'"><span class="cns">'+h+'</span>'+x.cost+' '+W.pepWord+'</span>';
   };
-  const flavs=x=>{ if(!x.ruckus) return x.S.flavor.slice(); const a=B3_SKILLS[u.basic],b=B3_SKILLS[x.P.partner.basic]; return [...new Set([].concat(a?a.flavor:[],b?b.flavor:[]))]; };
+  const flavs=x=>{ if(!x.ruckus) return x.S.flavor.slice(); if(!x.P.partner) return []; const a=B3_SKILLS[u.basic],b=B3_SKILLS[x.P.partner.basic]; return [...new Set([].concat(a?a.flavor:[],b?b.flavor:[]))]; };
   const row=(sec,r)=>{
     const x=r.x,i=r.i,hi=i===B3.sel,why=x.can.ok?null:x.can.why,fl=flavs(x),basic=sec.badge===W.badge.basic;
     let peeve=false,resist=false;
@@ -329,11 +333,12 @@ function b3RenderList() {
     const pvRow=side==='rib'&&hi?(x.S&&x.S.power?bxPeeve(x,false,u):false):null;
     const wkRow=pvRow==null?null:pvRow?'<span class="wk">'+W.weak+' '+blHeart+' '+B3_RULES.peeve+'x</span>':recMe?'<span class="tag rec">'+W.recTag+'</span>':'';
     const wk=peeve?'<span class="wk">'+W.weak+' '+blHeart+' '+B3_RULES.peeve+'x</span>':resist?'<span class="wk">'+btEsc(bxW(W.resist,{flavor:''}).trim())+'</span>':recMe?'<span class="tag rec">'+W.recTag+'</span>':'';
-    const ic=rose?'<span class="em">'+(x.ruckus?bpIcon('b3_ruckus',28):fl.map(f=>bpIcon(B3P_FLAV[f],28)).join(''))+'</span>':blFlIcon(fl[0]||'support');
+    const ic=x.item?'<span class="em it">'+b3ItemPicHtml(x.item)+'</span>':rose?'<span class="em">'+(x.ruckus?bpIcon('b3_ruckus',28):fl.map(f=>bpIcon(B3P_FLAV[f],28)).join(''))+'</span>':blFlIcon(fl[0]||'support');
     const short=x.ruckus?bxW(B3_RUCKUS[x.ruckus].short,names):(x.S.short||''),desc=x.ruckus?bxW(B3_RUCKUS[x.ruckus].desc,names):(x.S.desc||'');
     const kind=bxKind(x);
-    const txt=btEsc(bxW((hi&&det?desc:short)||'',names))+(hi&&why&&x.ruckus?' <b class="why">'+btEsc(why[0].toUpperCase()+why.slice(1))+'.</b>':'');
-    if(hi) rib={top:price(x,r)+wk,id:i,poor:!!why,plq:'<span class="rp">'+blFlIcon(fl[0]||'support')+'<b>'+btEsc(x.ruckus?bxW(W.withP,{p:x.P.partner.name}):x.S.flavor.map(f=>B3_FLAVORS[f].name).join(' and '))+'</b></span>',txt};
+    const txt=btEsc(bxW((hi&&det?desc:short)||'',names))+(hi&&why&&(x.ruckus||x.item)?' <b class="why">'+btEsc(why[0].toUpperCase()+why.slice(1))+'.</b>':'');
+    if(hi) rib={top:price(x,r)+wk,id:i,poor:!!why,use:x.item&&x.S.target==='all_family'?W.itUseAll:W.use,
+      plq:x.item?'<span class="rp it"><b>'+btEsc(W.itCat[x.cat])+'</b></span>':'<span class="rp">'+blFlIcon(fl[0]||'support')+'<b>'+btEsc(x.ruckus?(x.P.partner?bxW(W.withP,{p:x.P.partner.name}):W.badge.combo):x.S.flavor.map(f=>B3_FLAVORS[f].name).join(' and '))+'</b></span>',txt};
     const line=side!=='rib'&&(hi||det)?'<div class="dsc'+(hi?' open':'')+'" data-i="'+i+'">'+(hi?txt:btEsc(bxW(short,names)))+'</div>':side==='rib'&&det&&!hi?'<div class="dsc" data-i="'+i+'">'+btEsc(bxW(short,names))+'</div>':'';
     return '<div class="row'+(hi?' hi':'')+(why?' poor':'')+(basic?' basic':'')+(x.ruckus?' combo':'')+(r.free?' free':'')+(wk?' haswk':'')+'" data-i="'+i+'" data-id="'+btEsc(x.id)+'" role="button" aria-pressed="'+hi+'">'
       +blFR(hi?'f-band':'f-row')+'<span class="ic">'+ic+'</span><span class="nm">'+price(x,r)+(wkRow==null?wk:wkRow)+btEsc(x.name)+'</span>'+(det?'<span class="kd">'+btEsc(kind)+'</span>':'')+'</div>'+line;
@@ -344,15 +349,15 @@ function b3RenderList() {
         +(rk?'<i class="rk" title="Rank '+rk+'">'+blRankStar.repeat(rk)+'</i>':'')+'</span>'; })()
       :'<span class="bdg"><b>'+btEsc(s.badge)+'</b></span>';
     const locks=(s.locks||[]).map(n=>'<div class="lock" aria-disabled="true"><span>'+btEsc(bxW(W.locked,{n}))+'</span></div>').join('');
-    return '<div class="sec'+(s.vibe?' sv sv'+s.vibe+' rkd':' sb')+'">'+spine+s.rows.map(r=>row(s,r)).join('')+locks+'</div>';
+    return '<div class="sec'+(s.vibe?' sv sv'+s.vibe+' rkd':' sb')+(s.cat?' itc':'')+'">'+spine+s.rows.map(r=>row(s,r)).join('')+locks+'</div>';
   };
   const secs=blSections(u,free);
-  const ttl=wide?bxW(W.turnOf,{n:u.name}):u.name,frame='<div class="ttl" data-t="'+btEsc(ttl)+'">'+btEsc(ttl)+'</div>'+'<div class="pnl">'+blFR('f-wood')+'<div class="scr">'+secs.map(sec).join('<i class="rl">'+blFR('f-rail')+'</i>')+'</div></div>'
+  const ttl=wide?bxW(W.turnOf,{n:u.name}):u.name,frame='<div class="ttl" data-t="'+btEsc(ttl)+'">'+btEsc(ttl)+'</div>'+(free?'':'<button type="button" class="bk" data-back="1" aria-label="'+btEsc(W.back)+'"><i class="fr f-tag"></i><b>‹ '+btEsc(W.back)+'</b></button>')+'<div class="pnl">'+blFR('f-wood')+'<div class="scr">'+secs.map(sec).join('<i class="rl">'+blFR('f-rail')+'</i>')+'</div></div>'
     +(B3.keys&&!up?'<div class="keys">'+W.keysHint+'</div>':'');
   const wasShown=BL.shown,slide=BL.actor&&BL.actor!==u.key&&BL.x!=null?'slide':wasShown?null:'in';   // the mock slides from where the list stood (it stays where it was while a move plays)
   const r=up||g&&g.mode==='short'?null:g.bar;
   const enter=slide==='in'&&B3.enterList; B3.enterList=false;   // the first list of a fight comes in with the turn bar (deckfit2, b3IntroIn)
-  el.innerHTML=frame; el.className=(side?'rib':'')+(det?' det':'')+(r&&r.w<300?' nw':'')+(enter?' enter':''); el.dataset.actor=u.key; BL.actor=u.key;
+  el.innerHTML=frame; el.className=(side?'rib':'')+(free?'':' hasbk')+(det?' det':'')+(r&&r.w<300?' nw':'')+(enter?' enter':''); el.dataset.actor=u.key; BL.actor=u.key;
   el.style.display='flex'; el.style.visibility='hidden';
   const scr=el.querySelector('.scr');
   // a render that comes while the 180 ms slide is still running (the screen draws several times per turn) must not cut it short: it leaves the left edge alone
@@ -389,7 +394,7 @@ function b3PlaceScroll(bar,scr,g,r,rib,det,moved) {
   const z=g.z||1,B=bar.getBoundingClientRect(),H=hi.getBoundingClientRect(),SR=scr.getBoundingClientRect(),P=bar.querySelector('.pnl').getBoundingClientRect();
   if(H.bottom<SR.top+6||H.top>SR.bottom-6) return;   // the row is scrolled out of the list's window
   const d=document.createElement('div'); d.className='dscroll'+(rib.poor?' poor':'');
-  d.innerHTML='<i class="dbg"></i><i class="curl ctop"></i><div class="dtop">'+rib.top+'</div>'+rib.plq+'<p class="tx">'+rib.txt+'</p><button type="button" class="use" data-i="'+rib.id+'"'+(rib.poor?' disabled':'')+'>'+B3_FORECAST.use+'</button><i class="curl"></i>';
+  d.innerHTML='<i class="dbg"></i><i class="curl ctop"></i><div class="dtop">'+rib.top+'</div>'+rib.plq+'<p class="tx">'+rib.txt+'</p><button type="button" class="use" data-i="'+rib.id+'"'+(rib.poor?' disabled':'')+'>'+btEsc(rib.use||B3_FORECAST.use)+'</button><i class="curl"></i>';
   bar.appendChild(d);
   const w=det&&r.w>=300?132:108,right=(P.right-B.left)/z-7; let top=(H.top-B.top)/z-2;
   Object.assign(d.style,{left:(right-w)+'px',width:w+'px',top:top+'px'});

@@ -64,7 +64,7 @@
    "col": "prog",
    "theme": "Battle System",
    "title": "Battle command menu: Moves, Combo, Items, Guard, Escape",
-   "next": "In progress: a turn opens on a command menu (Moves, Combo, Items, Guard, Escape) instead of the move list; Items uses the real Family Bag; Escape asks first.",
+   "next": "Shipped in build battlecmd1: a turn opens on Moves, Combo, Items, Guard and Escape; Items uses the Family Bag; Escape asks Run away? first. Next: Tom plays it (card t-battlecmdplay).",
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02",
@@ -80,6 +80,10 @@
     {
      "d": "2026-12-02",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Built battlecmd1: engine/b3-command.js (ribbons, bag items as Skill rows, Guard, Escape), plan claude/battlecmd-plan.md, test tools/battlecmd_test.py ALL PASS; b3_test stage 7 and b3_story_test updated for the new opening. Calls Tom can overrule: Guard also gives 1 Pep; Escape never fails; no Cleanse section (no bag item cleanses), a Throw section instead."
     }
    ],
    "prompt": {
@@ -90,7 +94,8 @@
     "model": "Claude Opus 5.5 (row C: a build whose steps are not written, across several battle files)",
     "effort": "high (a new screen and three new actions worked out in one session)",
     "text": "Read CLAUDE.md and card c-battlecmd1 in data/board.json. Your first push is the commit board: start c-battlecmd1. Build the battle command menu from Tom's mockup sheet (claude/battlecmd-plan.md): Moves, Combo, Items, Guard, Escape; Items from the Family Bag; Run away? asks first. Test with python3 tools/battlecmd_test.py, python3 tools/b3_test.py and python3 tools/smoke.py, write the docs/CHANGES.md heading battlecmd1, then python3 tools/ship.py battlecmd1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "after": "t-battlecmdplay"
   },
   {
    "id": "c-ch4write",
@@ -19766,6 +19771,37 @@
     }
    ],
    "after": "nothing for Tom: end"
+  },
+  {
+   "id": "t-battlecmdplay",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle System",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "title": "Play the battle menu: Moves, Combo, Items, Guard, Escape",
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "blocks": [],
+   "first": "Nothing: build battlecmd1 is pushed.",
+   "next": "On the Duo unfolded, held sideways: open the game, tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 2. On each turn try the ribbons: Moves, Combo, Items (use a Dino Bandage on someone hurt), Guard, and Escape (Keep Fighting, then Escape). Then on the iPhone held upright, play NEW 2 once. Judge look and feel only: do the ribbons, the Items list and Run away? fit the battle screen? Claude has tested every yes or no fact. Tap All good, or Something is wrong and say what to change.",
+   "steps": [
+    "Duo unfolded, sideways: RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 2.",
+    "Try Moves, Combo, Items, Guard and Escape on your turns.",
+    "iPhone upright: play NEW 2 once.",
+    "Tap All good, or Something is wrong with what to change."
+   ],
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Added by battlecmd1: your play card for the battle command menu."
+    }
+   ]
   }
  ],
  "sessions": [

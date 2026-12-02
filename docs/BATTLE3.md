@@ -874,3 +874,11 @@ Card c-b3s22ch20. Chapter 20 only (the studio again, the Forever Engine: Blue Le
 | Tests | `node tools/b3-sim.js check` (`tools/b3-check-s22ch20.js`); `python3 tools/ch20_b3_test.py` portrait and landscape (`tools/night/tests.json`, `ch20_b3_test`; it taps the pick page at both phase changes); `python3 tools/b3_story_test.py` (no unswitched chapter is left; the cases that used chapter 20 as "off" now say it is on, floor 50); `python3 tools/battle_guide_test.py` (every monster is built now, so the planned-monster cases are run on a copy of the planned list that keeps the Collector as a not-yet-built monster). |
 | Battle Guide | `data/guide-planned.json`: the bestiary's single entry `lens` (the two lenses) now drops when `bluelens` exists (`BUILT_AS` in `tools/guide_planned.py`); `data/guide-anims.json` rebuilt. |
 | Waits | Stage 23. |
+
+## The command menu, items, Guard and Escape (battlecmd1, 2026-12-02)
+
+A family member's turn opens on five ribbons (Moves, Combo, Items, Guard, Escape) where the move list stood; the old note "Battle 3 has no bag" no longer holds.
+Design, the table of what each bag item does and Claude's calls: `claude/battlecmd-plan.md`. Code: `engine/b3-command.js` (the ribbons, the item and Guard Skill rows,
+the bag, Escape), `B3.menu` in `engine/b3-deck.js` and `engine/b3-book.js`, targets `item_hurt`, `item_pep`, `all_family` in `b3Options`, the `flat` heal and the `itemHit` op
+in `engine/b3-ops.js`. Story fights use the real bag; Battle Lab fights their own (`b3LabBag`). Test: `python3 tools/battlecmd_test.py`.
+

@@ -142,6 +142,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | battle-spec-v11.md | We are continuing game design and system architecture for my turn-based JRPG titled **The Adventures of Tom**. | 2026-12-02 |
 | battle-v11-changelog.md | The Adventures of Tom: Battle Spec v10 -> v11 and Bestiary v10.1 -> v11 Change Log | 2026-12-02 |
 | battle-v11-decisions.md | Battle spec v11 and bestiary v11: decisions (2026-11-18 08:00) | 2026-11-18 |
+| battlecmd-plan.md | Battle command menu (battlecmd1, 2026-12-02) | 2026-12-02 |
 | battleux-mock/1-duo-unfolded.jpg | ���� JFIF      �� C  | 2026-12-02 |
 | battleux-mock/1b-duo-unfolded-details-on.jpg | ���� JFIF      �� C  | 2026-12-02 |
 | battleux-mock/1c-duo-unfolded-ruckus-ready.jpg | ���� JFIF      �� C  | 2026-12-02 |

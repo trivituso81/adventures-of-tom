@@ -25,21 +25,25 @@ function b3Details() { return false; }
 function b3DeckBuild() {
   const F=B3.F,u=B3.actor,out=[]; if(!u) return out;
   const free=b3Granted()===u,rc=b3Rec();
+  // battlecmd1: both Combos are always in the deck (the Combo list shows why one cannot be used yet); `menu` says which list an entry is in.
   if(!free) for(const k of ['double','full']) {
-    const P=b3RuckusPlan(F,u,k); if(!P.ok) continue;
-    out.push({id:'ruckus:'+k,ruckus:k,P,S:null,name:k==='full'?b3SkinName(F,u,P.partner,b3RuckusName(k)):b3RuckusName(k),grp:'ruckus',can:{ok:true,why:''},cost:0,opts:P.foeOpts,rec:!!(rc&&rc.skill==='ruckus:'+k)});
+    const P=b3RuckusPlan(F,u,k);
+    out.push({id:'ruckus:'+k,ruckus:k,P,S:null,name:k==='full'&&P.ok?b3SkinName(F,u,P.partner,b3RuckusName(k)):b3RuckusName(k),grp:'ruckus',menu:'combo',can:P.ok?{ok:true,why:''}:{ok:false,why:P.why},cost:0,opts:P.ok?P.foeOpts:[],rec:!!(rc&&rc.skill==='ruckus:'+k)});
   }
   for(const S of b3Skills(F,u)) {
     const opts=b3Options(F,u,S),can=b3CanUse(F,u,S);
-    out.push({id:S.id,S,name:S.name,grp:S.slot==='basic'?'basic':S.id==='pick_me_up'?'any':u.pocketSkills&&u.pocketSkills.includes(S.id)?'pocket':'main',
+    out.push({id:S.id,S,name:S.name,grp:S.slot==='basic'?'basic':S.id==='pick_me_up'?'any':u.pocketSkills&&u.pocketSkills.includes(S.id)?'pocket':'main',menu:'moves',
       can:can.ok&&!opts.length?{ok:false,why:B3_FORECAST.noTarget}:can,cost:b3Cost(F,u,S),opts,rec:!!(rc&&rc.skill===S.id)});
   }
+  if(!free&&typeof b3ItemEntries==='function') out.push(...b3ItemEntries(F,u));   // battlecmd1: the Items list (engine/b3-command.js)
   return out;
 }
 // The move a key press highlights first when nothing is highlighted (a turn opens with no move highlighted, deckfit2): the recommended move (Rose Mode),
 // else the Basic, else the first row (a free Skill's list has no Basic).
 function b3DeckStart() {
-  let i=B3.deck.findIndex(e=>e.rec); if(i<0) i=B3.deck.findIndex(e=>e.grp==='basic'); if(i<0) i=B3.deck.findIndex(e=>e.can.ok);
+  // battlecmd1: the first highlight of the list on screen (the move list from the command ribbons, and for the test hooks)
+  const m=B3.menu&&B3.menu!=='cmd'&&B3.menu!=='run'?B3.menu:'moves',ok=e=>!e.menu||e.menu===m;
+  let i=B3.deck.findIndex(e=>ok(e)&&e.rec); if(i<0) i=B3.deck.findIndex(e=>ok(e)&&e.grp==='basic'); if(i<0) i=B3.deck.findIndex(e=>ok(e)&&e.can.ok); if(i<0) i=B3.deck.findIndex(ok);
   return Math.max(0,i);
 }
 const b3Entry=()=>B3.deck&&B3.deck[B3.sel]||null;
@@ -121,7 +125,9 @@ function bxPeeve(x,sel,u) {
 }
 // The kind words beside the flavor circle, the menu's way: "Racket basic", "Clobber skill"; a Combo says who it is with.
 function bxKind(x) {
+  if(x.ruckus&&!x.P.partner) return B3_FORECAST.badge.combo;
   if(x.ruckus) { const base=b3RuckusName(x.ruckus); return x.name!==base?bxW(B3_FORECAST.skinWith,{name:base,p:x.P.partner.name}):bxW(B3_FORECAST.withP,{p:x.P.partner.name}); }   // a Tombo skin (b3s16) keeps saying what it is
+  if(x.item) return B3_FORECAST.itCat[x.cat];
   const S=x.S,k=B3_KIND[S.slot==='cap'?'cap':S.id==='pick_me_up'?'revive':S.slot]||B3_KIND.s1;
   return S.flavor.map(f=>B3_FLAVORS[f].name).join(' and ')+' '+k;
 }
@@ -138,7 +144,8 @@ function b3Nope(text) { b3Sfx('nope'); if(text) { B3.note=text; b3Say(text); } }
 // Highlight a move (the first tap). It starts aimed (rule 3) and any unit shown on the plate is put away.
 function b3Select(i) {
   if(!B3.active||battle.state!=='command'||B3.ui!=='deck'||!B3.deck[i]) return;
-  const e=B3.deck[i]; B3.sel=i; B3.look=null; B3.note=''; B3.sheet=null; b3AimDefault(e); b3Sfx('move');
+  const e=B3.deck[i]; if(e.menu&&B3.menu!==e.menu) { B3.menu=e.menu; B3.cmdSel=B3_CMD.indexOf(e.menu); }   // battlecmd1: highlighting an entry opens its list (a Combo bar mark, the test hooks)
+  B3.sel=i; B3.look=null; B3.note=''; B3.sheet=null; b3AimDefault(e); b3Sfx('move');
   const MC=e.S?msClipOf('move:'+e.S.id):null; if(MC) { b3cWant(MC,12000); b3cWant(b3cOf(B3.actor.id,'run'),12000); }   // start loading the move's clip while the player reads it
   if(e.S&&typeof b3gWarmMove==='function') b3gWarmMove('move:'+e.S.id);   // ownclips2: and the clips of every part of an assembled move
   if(e.S&&e.S.slot==='cap'&&B3.actor&&typeof B3G!=='undefined'&&B3G.A[B3.actor.id+'/bust']) B3C.need.set('stage_'+B3G.A[B3.actor.id+'/bust'].fk,performance.now()+12000);   // capbanner1: and the Capstone banner's bust
@@ -182,6 +189,7 @@ function b3Back() {
   if(B3.ui!=='deck'||battle.state!=='command') return;
   if(B3.sheet) { B3.sheet=null; b3Sfx('move'); b3Render(); }
   else if(B3.look) { B3.look=null; b3Sfx('move'); b3Render(); }
+  else b3CmdBack();   // battlecmd1: out of a list, back to the command ribbons
 }
 // I and the pad's Y: the full list for the monster on the plate, else for the member whose turn it is.
 function b3IKey() {
@@ -195,14 +203,15 @@ function b3IKey() {
 function b3Dir(d) {
   if(!B3.active||battle.state!=='command'||B3.ui!=='deck') return;
   if(B3.sheet) { const K=b3SheetKeys(),i=Math.max(0,K.indexOf(B3.sheet)); B3.sheet=K[(i+(d==='up'||d==='left'?K.length-1:1))%K.length]; b3Sfx('move'); b3Render(); return; }
-  if(d==='up'||d==='down') { const n=B3.deck.length; if(n) b3Select(B3.sel<0?(d==='up'?n-1:0):(B3.sel+(d==='up'?n-1:1))%n); }
+  if(b3CmdDir(d)) return;   // battlecmd1: the command ribbons and Run away?
+  if(d==='up'||d==='down') { const L=b3MenuIdx(),n=L.length,k=L.indexOf(B3.sel); if(n) b3Select(L[k<0?(d==='up'?n-1:0):(k+(d==='up'?n-1:1))%n]); }
   else b3AimStep(d);
 }
 function b3A() {
   if(!B3.active) return;
   if(B3.ui==='done') { b3Continue(); return; }
   if(battle.state!=='command'||B3.ui!=='deck') return;
-  if(B3.sheet) b3Back(); else b3Use();
+  if(B3.sheet) b3Back(); else if(!b3CmdA()) b3Use();
 }
 function b3Key(e) {
   const c=e.code,dirs={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',KeyW:'up',KeyS:'down',KeyA:'left',KeyD:'right'};
@@ -211,7 +220,7 @@ function b3Key(e) {
   B3.keys=true;
   if(c==='KeyI') { if(!e.repeat) b3IKey(); return; }
   const dg=/^(Digit|Numpad)([1-9])$/.exec(c);
-  if(dg) { e.preventDefault(); if(!e.repeat&&B3.ui==='deck'&&battle.state==='command'&&!B3.sheet) b3Select(Number(dg[2])-1); return; }
+  if(dg) { e.preventDefault(); if(!e.repeat&&B3.ui==='deck'&&battle.state==='command'&&!B3.sheet) { const n=Number(dg[2])-1; if(B3.menu==='cmd') { if(B3_CMD[n]) b3CmdPick(B3_CMD[n]); } else if(B3.menu!=='run') { const L=b3MenuIdx(); if(L[n]!=null) b3Select(L[n]); } } return; }
   if(dirs[c]) { e.preventDefault(); b3Dir(dirs[c]); }
   else if((c==='Enter'||c==='Space')&&!e.repeat) { e.preventDefault(); b3A(); }
   else if((c==='Escape'||c==='Backspace'||c==='KeyX')&&!e.repeat) { e.preventDefault(); b3Back(); }
@@ -255,6 +264,11 @@ const b3UnitAt=(cx,cy)=>{ const q=btCanvasPt(cx,cy); if(!q||!q.inside) return nu
     if(e.target.closest('[data-done]')) { b3Continue(); return; }
     if(battle.state!=='command'||B3.ui!=='deck') return;
     if(e.target.closest('[data-close]')) { b3Back(); return; }
+    // battlecmd1: the command ribbons, the list's Back tag and Run away?
+    const cm=e.target.closest('#b3-list [data-cmd]'); if(cm) { b3CmdPick(cm.dataset.cmd); return; }
+    if(e.target.closest('#b3-list [data-back]')) { b3CmdBack(); return; }
+    const rn=e.target.closest('#b3-run [data-run]'); if(rn) { if(rn.dataset.run==='go') b3RunAway(); else b3CmdBack(); return; }
+    if(B3.menu==='run'||B3.menu==='cmd') { if(e.target.closest('#b3-list,#b3-run')) return; }
     const sh=e.target.closest('[data-sheet]'); if(sh) { b3OpenSheet(sh.dataset.sheet); return; }
     if(e.target.closest('#b3-sheet')) return;
     const mv=e.target.closest('#b3-list [data-i]'); if(mv) { b3Pick(Number(mv.dataset.i)); return; }
