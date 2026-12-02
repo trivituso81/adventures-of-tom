@@ -18759,6 +18759,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukCsocjXm88jhJLxURf",
+   "title": "Whoopee-Cushion Trap: a 6.8 s three-act Capstone",
+   "first": "2026-12-02T06:15:17-08:00",
+   "last": "2026-12-02T14:19:24Z",
+   "tags": [],
+   "cards": [
+    "c-whoopee1",
+    "t-whoopeepics",
+    "c-takes-7658b4"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDzi7emnpYwhUe2A8C",
    "title": "Lamby Group Hug: check the finisher with the baked cutouts",
    "first": "2026-12-02T14:17:56Z",
@@ -18816,17 +18828,6 @@
    ],
    "cards": [
     "c-night-clean"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCsocjXm88jhJLxURf",
-   "title": "Whoopee-Cushion Trap: a 6.8 s three-act Capstone",
-   "first": "2026-12-02T06:15:17-08:00",
-   "last": "2026-12-02T06:17:21-08:00",
-   "tags": [],
-   "cards": [
-    "c-whoopee1",
-    "t-whoopeepics"
    ]
   },
   {
@@ -27410,8 +27411,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "81a3c605953323702e38848db17e7293e3a00c73",
- "synced_at": "2026-12-02T14:18:29+00:00",
+ "synced": "8aba1515195364b21cfa82b06a9a83b4d465529b",
+ "synced_at": "2026-12-02T14:19:33+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
