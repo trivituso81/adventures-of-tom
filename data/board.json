@@ -18283,6 +18283,10 @@
      "d": "2026-12-02",
      "t": "Claude started one more dining room take (about $0.04), Tom 08:10.",
      "at": "2026-12-02T16:20:05Z"
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Pictures job: made 1 picture, QA: 15 of 16. Spent about $0.05."
     }
    ],
    "gen": {
@@ -18294,10 +18298,33 @@
     "est": 0.04,
     "mode": "review",
     "run": {
-     "state": "running",
-     "at": "2026-12-02T16:20:29Z",
+     "state": "done",
+     "at": "2026-12-02T16:21:11Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46924561399",
-     "n": 1
+     "made": [
+      "bghd-18-dinner-table"
+     ],
+     "already": [],
+     "skipped": [],
+     "failed": [],
+     "spent": 0.05,
+     "svc": {
+      "bghd-18-dinner-table": "xai"
+     },
+     "qa": {
+      "bghd-18-dinner-table": {
+       "file": "results/bghd-18-dinner-table/20261202T162052.png",
+       "yes": 15,
+       "of": 16,
+       "failed": [
+        {
+         "id": "p6",
+         "q": "Are there four framed abstract pastel paintings and a string of small warm party lights visible in the top third?",
+         "why": "only three framed paintings visible"
+        }
+       ]
+      }
+     }
     }
    }
   },
