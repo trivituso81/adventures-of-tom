@@ -16985,7 +16985,7 @@
   {
    "id": "t-vibeicons",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "pictures",
    "fyi": true,
@@ -17036,8 +17036,13 @@
     {
      "d": "2026-12-01",
      "t": "Added by deckfit2. Tom (16:44): \"we need to create icons in the art library for every single vibe for every single character, so they can replace the stars\"."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Done by the board: you approved prop-vibe-tom-flier, prop-vibe-tom-gamer, prop-vibe-tom-baker, prop-vibe-grace-squishy, prop-vibe-grace-craft, prop-vibe-grace-stage, prop-vibe-rose-sugar, prop-vibe-rose-cozy, prop-vibe-rose-prank, prop-vibe-amy-fitness, prop-vibe-amy-classroom, prop-vibe-amy-super, prop-vibe-justin-basement, prop-vibe-justin-wire, prop-vibe-justin-ref, prop-vibe-deedee-neat, prop-vibe-deedee-nurse, prop-vibe-deedee-cook, prop-vibe-boppy-dep, prop-vibe-boppy-pepper, prop-vibe-boppy-angler, prop-vibe-tnb-potter, prop-vibe-tnb-boarder, prop-vibe-tnb-scream, prop-vibe-nara-pup, prop-vibe-nara-guard, prop-vibe-nara-princess, prop-vibe-olivia-rope, prop-vibe-olivia-mom, prop-vibe-olivia-news in the Art Library."
     }
-   ]
+   ],
+   "done": "2026-12-01"
   },
   {
    "id": "c-cozyrosie3",
@@ -25863,8 +25868,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "326b75b3967ca6aac75832dd7de66860eae33925",
- "synced_at": "2026-12-02T03:41:33+00:00",
+ "synced": "dad3c8fc60e6ac2891f4d342345169b14026962f",
+ "synced_at": "2026-12-02T03:48:35+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
