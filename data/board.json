@@ -17493,7 +17493,7 @@
    "id": "c-vibeicons1",
    "tag": "vibeicons1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "night": false,
    "title": "Put the 30 approved Vibe icons in the battle list",
@@ -17526,9 +17526,14 @@
     {
      "d": "2026-12-01",
      "t": "vibeicons1 shipped: the art-bake Action had baked all 30; this build checked them and purged Grace's two old crest pictures."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as vibeicons1: all 30 Vibe icons are in the battle list's crests, and Grace's two old crest pictures are gone"
     }
    ],
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "done": "2026-12-01"
   },
   {
    "id": "svc-voice-gen",
@@ -17664,6 +17669,25 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGDVdCX2Zo22EAxH5e",
+   "title": "Battle deck: further layout revisions from Tom",
+   "first": "2026-12-01T16:46:37-08:00",
+   "last": "2026-12-01T20:01:19-08:00",
+   "tags": [
+    "deckfit2",
+    "nocaption1",
+    "deckfit3",
+    "vibeicons1"
+   ],
+   "cards": [
+    "c-deckfit2",
+    "c-nocaption1",
+    "t-icf-pictures",
+    "c-deckfit3",
+    "c-vibeicons1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
    "title": "Build Chocolate Sharesies and Ice Cream Fling",
    "first": "2026-12-01T14:47:20-08:00",
@@ -17679,24 +17703,6 @@
     "c-sharesies-bake",
     "c-sharesies-back",
     "c-sharesies-smokebake"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGDVdCX2Zo22EAxH5e",
-   "title": "Battle deck: further layout revisions from Tom",
-   "first": "2026-12-01T16:46:37-08:00",
-   "last": "2026-12-01T19:49:20-08:00",
-   "tags": [
-    "deckfit2",
-    "nocaption1",
-    "deckfit3"
-   ],
-   "cards": [
-    "c-deckfit2",
-    "c-nocaption1",
-    "t-icf-pictures",
-    "c-deckfit3",
-    "c-vibeicons1"
    ]
   },
   {
@@ -25975,8 +25981,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "6f4f0f3f467af1081f46edc1497f901ddb8117c5",
- "synced_at": "2026-12-02T04:00:22+00:00",
+ "synced": "eefbc3354b9b36d6995612dda52840d57af4e743",
+ "synced_at": "2026-12-02T04:02:18+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
