@@ -1,3 +1,11 @@
+## 2026-12-02 (12): Art Library bake, stage-rose-lambyarms, stage-rose-backuparms, stage-rose-lambypillow (`artbake1766`, made by the art-bake Action)
+
+- Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
+- stage-rose-lambyarms: stage object `rose/lambyarms` baked from art/raw/props/stage-rose-lambyarms-v1.png. rose/lambyarms prop pictures 1 box px 310 384 sheet (312, 386) in memory mb 0.48 kb 42
+- stage-rose-backuparms: stage object `rose/backuparms` baked from art/raw/props/stage-rose-backuparms-v1.png. rose/backuparms prop pictures 1 box px 322 384 sheet (324, 386) in memory mb 0.5 kb 35
+- stage-rose-lambypillow: stage object `rose/lambypillow` baked from art/raw/props/stage-rose-lambypillow-v2.png. rose/lambypillow prop pictures 1 box px 354 384 sheet (356, 386) in memory mb 0.55 kb 46
+- Not seen on the phone yet. If something is stale, press RELOAD on the title screen first.
+
 ## b3story2 (2026-12-02): the battle screen's scene marks, and the mock, the prototype and their tests are purged
 
 Card c-b3story2, the last card of the storybook battle screen. Battle 3 only; battle 2 untouched; no rule, number or move changed (`node tools/b3-sim.js check` passes unchanged).
