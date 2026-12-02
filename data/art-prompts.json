@@ -33777,8 +33777,21 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vibe-amy-fitness-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796183161056,
+     "srv": "prop-vibe-amy-fitness@20261202T033727",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vibe-amy-fitness",
    "tab": "Props",
