@@ -15230,7 +15230,7 @@
    "id": "c-cozyrosie2",
    "tag": "cozyrosie2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Build Lamby Bop and Lamby Launch from Tom's own clips",
@@ -15280,9 +15280,14 @@
     {
      "d": "2026-12-01",
      "t": "Built: Tom's three clips baked (bop, throw, tackle) as own clips; Lamby Bop and Lamby Launch are assemblies, Launch's next-turn tackle is `assembly.later`; heart, flight, LAMBY DROPPED, shield glow and the three lines are drawn or wired by the game. Not done: no pictures P1 and P2 or seeds arrived (only the three mp4s), so the pictures and prompts list of each move is not written."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as cozyrosie2: Rose's Lamby Bop and Lamby Launch play from Tom's own fal videos"
     }
    ],
-   "after": "t-lambyplay"
+   "after": "t-lambyplay",
+   "done": "2026-12-01"
   },
   {
    "id": "c-pizzaworkshop",
@@ -17412,6 +17417,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukG33KAMyKuNfRgbrpE",
+   "title": "Build Lamby Bop and Lamby Launch from Tom's own clips",
+   "first": "2026-12-01T18:39:02-08:00",
+   "last": "2026-12-01T19:24:08-08:00",
+   "tags": [
+    "cozyrosie2"
+   ],
+   "cards": [
+    "c-cozyrosie2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukCeEY3qo1aRCHgn5ZR",
    "title": "Battle screen in the game 3: cards, Combo bar, plates",
    "first": "2026-12-01T19:03:07Z",
@@ -17475,16 +17492,6 @@
     "c-deckfit2",
     "c-nocaption1",
     "t-icf-pictures"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukG33KAMyKuNfRgbrpE",
-   "title": "Build Lamby Bop and Lamby Launch from Tom's own clips",
-   "first": "2026-12-01T18:39:02-08:00",
-   "last": "2026-12-01T18:39:02-08:00",
-   "tags": [],
-   "cards": [
-    "c-cozyrosie2"
    ]
   },
   {
@@ -25696,8 +25703,8 @@
    "takes/20261202T024601-cvw/state.json"
   ]
  },
- "synced": "78518334f0672b8c390478544fb3c59985ea933a",
- "synced_at": "2026-12-02T03:19:20+00:00",
+ "synced": "6350d707570098d5e798a7afea85457dff347941",
+ "synced_at": "2026-12-02T03:25:05+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
