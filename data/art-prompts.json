@@ -19556,8 +19556,23 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/battle/bghd-11-terminal-zero-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796230600845,
+     "srv": "bghd-11-terminal-zero@20261202T140757",
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.938,
+     "qaFail": [
+      "f_text"
+     ]
+    }
+   ],
    "rejects": [],
    "id": "bghd-11-terminal-zero",
    "tab": "Battle",
