@@ -19278,6 +19278,32 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukEKo5BjRrH6ey3djVt",
+   "title": "Write chapter 20 script from scratch",
+   "first": "2026-12-02T06:22:41-08:00",
+   "last": "2026-12-02T06:53:10-08:00",
+   "tags": [
+    "ch20write",
+    "ch20writeb"
+   ],
+   "cards": [
+    "c-ch20write"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukEtdGiewFdYew8JB5X",
+   "title": "Write chapter 18 script from scratch",
+   "first": "2026-12-02T06:22:48-08:00",
+   "last": "2026-12-02T06:52:21-08:00",
+   "tags": [
+    "ch18write",
+    "ch18writeb"
+   ],
+   "cards": [
+    "c-ch18write"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukH5TwxDDhsKaTmLrxg",
    "title": "Write chapter 16 script from scratch",
    "first": "2026-12-02T06:21:30-08:00",
@@ -19290,18 +19316,6 @@
    ]
   },
   {
-   "url": "https://claude.ai/code/session_01RXeukEtdGiewFdYew8JB5X",
-   "title": "Write chapter 18 script from scratch",
-   "first": "2026-12-02T06:22:48-08:00",
-   "last": "2026-12-02T06:49:49-08:00",
-   "tags": [
-    "ch18write"
-   ],
-   "cards": [
-    "c-ch18write"
-   ]
-  },
-  {
    "url": "https://claude.ai/code/session_01RXeukGMQd4Ud2ngS9PNZAK",
    "title": "Write chapter 15 script from scratch",
    "first": "2026-12-02T06:21:00-08:00",
@@ -19311,18 +19325,6 @@
    ],
    "cards": [
     "c-ch15write"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEKo5BjRrH6ey3djVt",
-   "title": "Write chapter 20 script from scratch",
-   "first": "2026-12-02T06:22:41-08:00",
-   "last": "2026-12-02T06:45:42-08:00",
-   "tags": [
-    "ch20write"
-   ],
-   "cards": [
-    "c-ch20write"
    ]
   },
   {
@@ -28007,8 +28009,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "e3c0a0b02e1480c6f2c3b6ae640aedd5d3684dc9",
- "synced_at": "2026-12-02T14:51:11+00:00",
+ "synced": "6439874df86867471d87b2491ec7e8d638a6cd5d",
+ "synced_at": "2026-12-02T14:53:24+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
