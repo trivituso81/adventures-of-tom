@@ -17727,7 +17727,7 @@
    "theme": "Areas",
    "night": false,
    "title": "Battle backgrounds: HD set and one ground rule",
-   "next": "In progress: new Art Library prompts for every battle background at 2048 x 1152, one shared stage-zone rule (top third backdrop, bottom two thirds walkable ground), a zone test and an install plan.",
+   "next": "Shipped as build bghd1: 30 new HD prompts (2048 x 1152) in the Art Library Battle tab, the one stage-zone rule (top third backdrop, bottom two thirds walkable ground) in data/battle-stage-zones.json, a test that fails when a fight puts a foot off the ground, and the install plan. Next: your card t-bghd-gen.",
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02",
@@ -17739,6 +17739,10 @@
     {
      "d": "2026-12-02",
      "t": "Tom (12-01 23:54): \"I need to create all new assets for every battle background so that ... they align with the quality and resolution that I would expect to see on an iPhone duo unfolded landscape view ... secondary viewport is desktop landscape ... characters are allowed to take up like, for example, 2/3 of the bottom of the screen, cause that's where we know land is gonna be ... update the art library with all of the new prompts\"."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Measured the storybook battle screen: feet land 46% to 81% down and the narrow Duo shows only the middle 72% of the picture; the old pictures put water or wall in the top half of that zone. Shipped bghd1: rule, 30 prompts, zone test, overlay tool, spec claude/battle-background-spec.md."
     }
    ],
    "prompt": {
@@ -17749,7 +17753,8 @@
     "model": "Claude Opus 5.5 (row D: picture prompts Tom judges by look)",
     "effort": "medium (the set and the rules are known)",
     "text": "Read CLAUDE.md, card c-bghd1 in data/board.json and claude/battle-background-spec.md, then finish what the card's next step says is left. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "after": "t-bghd-gen"
   },
   {
    "id": "c-rowcol1",
@@ -17877,6 +17882,92 @@
     {
      "d": "2026-12-02",
      "t": "Added by c-grow2 (build grow2)."
+    }
+   ]
+  },
+  {
+   "id": "t-bghd-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Areas",
+   "ask": "pictures",
+   "title": "Generate the 30 HD battle backgrounds",
+   "next": "Tap Generate all 30 pictures on this card (or ADMIN > ART LIBRARY > Battle, press Generate on each). Approve a picture when the ground meets the backdrop about one third of the way down and the bottom two thirds is open ground you could stand on, with no water, wall or furniture in it. Reject one where water, a wall or furniture comes down into the bottom two thirds, or where TONIGHT! or STAGE 7 is misspelled. Each approval is put in the game files by itself; when all 30 are approved, Claude card c-bghd-install switches the game over and checks every fight.",
+   "done_when": {
+    "art_approved": [
+     "bghd-01-pond-town",
+     "bghd-29-grump-hollow",
+     "bghd-03-school-classroom",
+     "bghd-04-school-cafetorium",
+     "bghd-05-library-stacks",
+     "bghd-06-library-reading-room",
+     "bghd-07-moon-club",
+     "bghd-08-moon-club-dome",
+     "bghd-11-terminal-zero",
+     "bghd-12-gate-zero",
+     "bghd-18-dinner-table",
+     "bghd-02-griffith-park",
+     "bghd-09-car-barn",
+     "bghd-10-boiler-room",
+     "bghd-13-studio-backlot",
+     "bghd-14-soundstage",
+     "bghd-15-oak-park",
+     "bghd-16-inside-the-oak",
+     "bghd-17-oak-crown-canopy",
+     "bghd-27-terminal-infinity",
+     "bghd-28-flight-zero-cabin",
+     "bghd-25-subway-tunnel",
+     "bghd-26-subway-chamber",
+     "bghd-19-glass-tower",
+     "bghd-20-glass-tower-shelves",
+     "bghd-21-glass-tower-vault",
+     "bghd-22-glass-tower-pinnacle",
+     "bghd-24-sorting-hall",
+     "bghd-23a-forever-engine",
+     "bghd-23b-forever-engine-calm"
+    ]
+   },
+   "blocks": [
+    "c-bghd-install"
+   ],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGq3n1yeZXNuPRp7yK",
+    "opening": "\"I need to create all new assets for every battle background\""
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Made by bghd1 (card c-bghd1): 30 new prompts at 2048 x 1152 on one layout rule."
+    }
+   ]
+  },
+  {
+   "id": "c-bghd-install",
+   "tag": "bghdinst1",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Areas",
+   "title": "Battle backgrounds: switch the game to the HD set",
+   "next": "Waits on t-bghd-gen (Tom approves the 30 pictures). Then: load only the fight's HD picture, raise the canvas cap for the Duo, check every picture against the zones, purge the old pictures (claude/battle-background-spec.md section 7).",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "prompt": {
+    "what": "Switches the battle screen to the 30 approved HD backgrounds, loading only the fight's picture, sharper on the Duo, and purges the old ones.",
+    "before": [
+     "Approve all 30 pictures on card t-bghd-gen first (ADMIN > BOARD)."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in the spec and the tests catch mistakes)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md, card c-bghd-install in data/board.json and claude/battle-background-spec.md section 7, then do the install it describes. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Made by bghd1 (card c-bghd1)."
     }
    ]
   }

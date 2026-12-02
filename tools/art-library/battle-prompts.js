@@ -1,146 +1,160 @@
-// Battle tab: 30 battle backgrounds (bgs/*.webp, 576 x 324 in the game). Text is the Project prompt pack claude/battle-background-prompts.txt:
-// the shared rules are written once below, and each file has its own title, scene and floor. Two wording changes only: the pack's "16-bit era" style
-// line and "classic 16-bit RPG" camera line use the approved painted wording, because those words are banned in every prompt. No reference pictures (the pack says do not attach any).
-const SHARED = (title, scene, floor) => `Paint one background picture for the battle screen of a family role-playing game: ${title}.
+// Battle tab (bghd1, Tom 2026-12-01): every battle background repainted at 2048 x 1152 for the Duo unfolded (landscape) first and a desktop second,
+// all on ONE layout rule: the top third is backdrop (sky, water, walls), the bottom two thirds is solid walkable ground. The rule's numbers live in
+// data/battle-stage-zones.json; tools/battle_zones_test.py checks these prompts against it and checks that every foot the game draws lands on the ground.
+// Prompt rules kept (repo CLAUDE.md, Tom's preferences): short, each thing once, name only what should appear, never the words left or right,
+// no era or pixel words, no reference pictures (a fresh area picture stands alone). Ids are bghd-<file>; the old bg-<file> entries are retired.
+// An approval is baked by tools/sprite-bake/bake_battle_bg.py into bgs/hd/<file>.webp; the game switches to bgs/hd in card c-bghd-install.
+const Z = require('../../data/battle-stage-zones.json');
+if (Math.abs(Z.ground_line - 1 / 3) > .01) throw new Error('battle-prompts: the prompt says "one third of the way down"; change the words with the zone file');
+const SAFE = Math.round((Z.zones.duo_safe.x[1] - Z.zones.duo_safe.x[0]) * 100 / 5) * 5;   // 70 (percent of the width the narrowest Duo shows)
 
-SCENE
-${scene}
-
-THE FLOOR (everything below y 590)
-${floor}
-
-CANVAS
-- Output ONE image, 16:9 landscape, 1920 x 1080 px, PNG. Painted all the way to all four edges: no frame, border, vignette, letterbox bars, caption or watermark.
-- Every coordinate below is in pixels from the top left corner of the 1920 x 1080 canvas. If your output size differs, scale every number in proportion. Anything may be off by 30 px, never more than 60.
-- The picture will be shrunk to 576 x 324 for a phone game, so every important shape must be bold. Nothing finer than about 8 px, no hairline detail, no small text, no dense mesh or tiny repeating pattern. Put the richness in large and medium shapes.
+const SHARED = (p) => `A painted battle background for a family adventure game: ${p.title}. One wide 16:9 landscape picture, ${Z.picture.w} x ${Z.picture.h}, painted edge to edge.
 
 STYLE
-- Hand-painted storybook style grown up into rich painted detail: dense jewel-toned painted texture, visible brush texture, soft edges, believable warm light, the look of a lovingly painted adventure game location. NOT pixel art, NOT retro game art.
-- A TOUCH MUTED. This is a backdrop, and game characters will stand in front of it, so they must pop. Lower the saturation about 20% from what you would normally paint. Compress the contrast: the darkest darks no darker than about 15% brightness, the lightest lights no brighter than about 92%. No pure white, no pure black, no neon, no small bright accents.
-- Detail is richest in the upper band and gets quieter toward the floor. Soft light, no hard cast shadows.
+Hand-painted and realistic, rich painterly detail, soft visible brushwork, soft warm light from high above. Colors slightly muted and contrast gentle: this is a backdrop. The place is empty, calm and still.
 
-CAMERA (the most important rule)
-- One fixed camera, facing the back wall straight on, a little above floor level and looking slightly down (about 30 degrees), the way a classic role-playing game battle screen looks. PARALLEL projection: every vertical edge perfectly vertical, every horizontal edge perfectly horizontal, NO vanishing point, no wide-angle, fisheye or tilt-shift, no rotation, no diagonal composition.
-- The back wall and scenery face the camera flat. No side walls angling in.
-- The horizon, where the floor meets the wall or scenery, is ONE perfectly straight horizontal line at y = 590 (55% down from the top), the same height across the whole width.
+CAMERA
+A high, distant, level camera looking down at about 35 degrees. The back scenery faces the camera straight on. The ground is one flat plane that recedes evenly, its texture the same size from front to back. Vertical edges stay vertical.
 
-GROUND RULES (so characters standing on it look planted, not floating)
-1. Everything below y 590 is open, flat, walkable floor, from the left edge to the right edge and down to the bottom edge. One continuous surface with nothing standing on it.
-2. The floor is MATTE. No mirror, gloss, wet look, reflections, window or light streaks, spotlight pools or glow circles. Light never pools on it.
-3. Floor brightness is mid-value (about 40 to 65%), the same from left to right, and changes by no more than about 10% from the horizon to the bottom edge. No vignette, no dark corners, no darkening toward the edges.
-4. Floor texture is low contrast (grain, planks or tiles differ by no more than about 8% in brightness) and evenly scaled everywhere. Any seam lines run perfectly horizontal and vertical, evenly spaced, never converging. No diagonal or radial patterns, no inlay shapes, no rug or carpet edges, no borders, stripes, arrows or floor markings.
-5. Below y 590 there are NO props of any kind: no rails, tracks, pipes, cables, steps, curbs, drains, puddles, plants, rocks, leaves, furniture, railings or debris.
-6. Nothing painted on the floor may look like a character, a character's shadow, a footprint or a spot to stand. Only a very soft, thin darkening where the floor meets the wall is allowed.
-7. No foreground framing: no railing, tree trunk, furniture, plant, curtain or architecture may cross y 590 or touch the bottom edge. Framing elements at the far left or far right are allowed only above y 560 and within 220 px of that edge.
+LAYOUT
+- Top third: ${p.back}
+- The very top edge is a calm, plain band of ${p.top}.
+- One level ground line runs straight across the whole picture one third of the way down.
+- Along the ground line, at the foot of the backdrop: ${p.base}
+- Bottom two thirds: ${p.ground}. Solid, open, flat, walkable ground from edge to edge, evenly lit, mid brightness, gentle low-contrast texture.
+- Along the bottom edge, a thin, slightly darker fringe of ${p.fringe}.
+- The main landmark sits near the middle. Everything important stays inside the middle ${SAFE} percent of the width; the outer edges continue the scene.${p.words ? '\n\nWORDS\n' + p.words : ''}`;
 
-KEEP CALM BEHIND THE CHARACTERS (so they stand out)
-- Two broad bands, x 150 to 1050 and x 1340 to 1780, between y 330 and y 590, are where character bodies will stand in front of the scenery. Keep the scenery there mid-tone and low contrast: no pure white or near-black shapes, no bright or saturated spots, no strong light source (lamp, window, sun, fire), no busy patterns, no faces, no text.
-- Put the brightest lights and the richest detail above y 330, and keep the main landmark near the horizontal center of the picture.
-- The top strip (y 0 to 100) and the top-right corner (x 1500 to 1920, y 0 to 190) stay quiet: low detail, no landmarks, no bright spots, no text. Game buttons and banners are drawn there.
-
-DO NOT ADD
-No people, characters, creatures, animals or silhouettes. No text or letters except where this prompt asks for specific words, and then spell them exactly. No logos, UI, menus, frames or watermarks. No foreground objects. Nothing below y 590 except the floor.
-
-OUTPUT: one image, 1920 x 1080 px, PNG.`;
-
-// [file, display name, REPAINT|NEW, title line, scene, floor]
+// [file, group, title, top third, top edge, foot of the backdrop, ground, fringe, words (only where a sign is wanted)]
+const LI = 'Long Island backgrounds', LA = 'Los Angeles backgrounds', P2 = 'Part 2 backgrounds';
 const BG = [
-['01-pond-town', 'Pond Town', 'REPAINT', 'Pond Town (outdoor, daytime)',
- 'A sunny afternoon at the pond at the edge of a small Long Island town, painted as a wide calm landscape. Across the full width a band of still blue-green pond water fills y 400 to y 565, with soft sky reflections. On the far shore: a tiny village, a white church with a steeple (center-right, steeple tip near y 290), three or four cottages with red and grey roofs, and a line of oaks and dark green evergreens. Two big leafy oak trees frame the far left and far right edges, trunk bases at about y 560, canopies reaching the top edge. The near bank is a soft grassy strip that ends exactly on the horizon line at y 590, with a few reed and cattail tufts allowed only above y 575. A small wooden dock reaches into the water at right of center, entirely above y 590. Sky: clear soft blue with a few big, gentle cumulus clouds, sun high at the upper left.',
- 'Flat packed dirt with a dusting of short dry grass, warm sand-tan (about #B3A27C) with a faint olive-green tone. Even in tone from left to right. No ruts, stones, puddles, tufts or water edge below y 590.'],
-['02-griffith-park', 'Griffith Park Overlook', 'REPAINT', 'Griffith Park Overlook (dusk)',
- 'Dusk at the Griffith Park overlook in Los Angeles. Sky runs from deep violet at the top through rose to warm peach at the horizon, with a few thin cloud streaks. The Griffith Observatory (cream building, three green-grey copper domes) sits on a rounded, brush-covered hill right of center, the hill base ending at about y 565. The downtown Los Angeles skyline glows small and hazy in the distance left of center (y 400 to 540), windows just coming on. A big gnarled oak, painted as a mid green-brown leaf mass rather than a black silhouette, frames the upper left corner, trunk base at x 90, y 570. A low rustic wooden rail fence runs along the far edge of the overlook exactly on the horizon line, posts standing between y 530 and y 590, never lower than y 590.',
- 'Flat dry packed earth of the overlook, dusty tan-pink in the dusk light (about #B09A7A) with a faint warm grey. No manhole, no stones, no grass tufts, no paths, no fence below y 590.'],
-['03-school-classroom', 'School Classroom', 'REPAINT', 'School Classroom (Long Island Elementary)',
- 'An elementary school classroom, warm and lived in, daytime. The back wall faces the camera. A large dark-green chalkboard (about 560 px wide) hangs at center, y 190 to 400, with a wooden chalk tray and one faint smudge, no writing. A round wall clock above it. On the left wall: a world map, a few colorful construction-paper posters and a bulletin board. On the right: tall windows with warm afternoon light, a wooden classroom door right of center, and a wall of cubbies. A bookshelf with picture books at far left. Small wooden student desks and chairs are pushed up against the back wall in two tidy groups, their legs ending above y 590. A globe on a low shelf. Everything sits against the back wall so the floor in front is empty.',
- 'Matte cream-grey vinyl floor, about #B8AF9C, no gloss, no reflections of the windows, no light patches. Either plain or with extremely faint square tile seams.'],
-['04-school-cafetorium', 'School Cafetorium', 'REPAINT', 'School Cafetorium (stage and lunch room)',
- 'A school cafetorium: a lunch room with a stage at the back. A wide wooden stage platform runs across the middle of the back wall, its front lip exactly on the horizon line at y 590, its floor surface above y 590 only. On the stage a deep blue velvet curtain with gold fringe, painted gold stars on the curtain, and a banner spanning the curtain with the single word TONIGHT! in bold cream painted capitals (spell it exactly: T O N I G H T and an exclamation mark, nothing else). An American flag on a stand at the left of the stage. Left wall: a pale blue serving hatch with a counter and a stack of cafeteria trays. Right: a closed double door. Long folding lunch tables with attached benches are folded and pushed up against the left and right walls, all tabletops above y 590. Warm fluorescent-and-daylight ceiling light, no visible lamps.',
- 'Matte sage-grey linoleum, about #A9A89A, no sheen, no reflections, no light streaks. Plain, or with extremely faint square seams.'],
-['05-library-stacks', 'Library Stacks', 'REPAINT', 'The Hush Library: the Stacks',
- 'The old shelving hall of a grand library, warm and a little mysterious. The back wall is a double row of tall dark-wood bookshelves packed with leather books, reaching the top edge. A tall arched alcove with a wooden door stands at center (about 300 px wide, y 160 to 570), flanked by two brass wall lamps with a warm glow. A rolling library ladder leans on the shelves at right of center. A neat stack of books and a small wooden step stool stand at the far left, entirely above y 590. Soft amber light, dust motes in a few faint shafts that fade out before y 330.',
- 'Wide oak floor planks running left to right, matte, mid warm brown (about #9C7F5E), grain at most 6% contrast. No rugs, no reflections, no lamp glow pools.'],
-['06-library-reading-room', 'Library Reading Room', 'REPAINT', 'The Hush Library: the Reading Room',
- 'The grand reading room of the same library, evening. The back wall has two tall arched windows (each about 260 px wide, y 170 to 520) showing deep blue twilight, a bookshelf wall between and beside them with a gallery railing above. Long wooden reading tables with green glass banker lamps stand against the back wall in two groups, tabletops and chairs entirely above y 590. A large potted fern at the far right, base at y 575. A brass chandelier-style lamp glows near the top center (above y 330). Warm lamplight inside, cool blue light from the windows.',
- 'The same matte oak planks as the library stacks (about #9C7F5E), running left to right. No window glare on the floor, no reflections, no rug.'],
-['07-moon-club', 'Moon Club', 'REPAINT', 'Moon Club (indoor lounge and stage)',
- 'A cozy night club called the Moon Club, deep plum and navy. At the back, a small low stage (its front lip exactly on y 590) with a navy velvet curtain and a large gold crescent moon hanging at center (about 220 px, y 200 to 420), two gold stars on either side. Strings of warm bulbs droop across the top of the room (above y 300). A small mirror ball near the top center. Small round cafe tables with two chairs each stand against the left and right walls, tabletops above y 590. A framed poster on each side wall. Moody but readable: dim purple room light, warm gold accents, no spotlights shining down onto the floor.',
- 'Matte dusky plum-grey wooden dance floor, about #74657F, lighter than you would think, no gloss, no reflections of the lights, no light pools, no pattern.'],
-['08-moon-club-dome', 'Moon Club Dome', 'REPAINT', 'Moon Club Dome (rooftop observatory)',
- 'The glass observatory dome on top of the Moon Club at night. A huge domed ceiling of glass panes with thin pale-blue steel ribs fills the upper part of the picture, showing a deep blue sky full of stars with one bright four-point star at center. A brass telescope on a tripod stands at right of center, base at y 575. A low curved railing runs along the back, exactly on the horizon line, with a few softly glowing round lanterns on it. A small cushioned bench at the far left, above y 590. Cool blue night light with warm lantern accents.',
- 'Matte blue-grey slate deck, about #6D7585, flat, no gloss, no reflections of the stars, no inlay ring, no lines.'],
-['09-car-barn', 'Car Barn', 'REPAINT', 'Car Barn (old streetcar depot)',
- 'An old Los Angeles streetcar barn, warm and dusty. Three vintage red and cream streetcars stand parked side by side at the back, wheels exactly on the horizon line at y 590, the nearest one at center-left (about 520 px wide, y 280 to 590). Cast-iron columns hold up an open timber roof with high windows letting in soft shafts of golden light that fade out before y 400. A tool bench and a few oil drums at the far right, above y 590. Hanging work lamps with a warm glow near the top. The track bed and rails are hidden behind the streetcars or end exactly at the horizon line; no rail, tie or gravel anywhere below y 590.',
- 'Smooth poured concrete, warm grey (about #8D8A82), a few extremely faint stains at most. No rails, no ties, no gravel, no puddles, no oil spots.'],
-['10-boiler-room', 'Boiler Room', 'REPAINT', 'Boiler Room (under the barn)',
- 'An old industrial boiler room, copper and brass, glowing with amber lamplight. A huge round riveted boiler tank with gauges stands at the far left, base at y 585. Thick copper pipes run across the wall at several heights (all above y 560) with valve wheels and two glowing amber caged lamps. A small iron stair and catwalk at center-right, above y 590. A few soft wisps of steam rise from pipe joints but fade out before y 400. Warm, smoky, slightly orange atmosphere.',
- 'Flat riveted steel plate floor painted as a smooth surface, warm grey-brown (about #857A6C), matte. No grating, no drains, no pipes, no puddles, no steam on the floor, no lamp glow pools.'],
-['11-terminal-zero', 'Terminal Zero', 'REPAINT', 'Terminal Zero (airport concourse, dusk)',
- 'A small regional airport concourse at dusk. The whole back wall is floor-to-ceiling glass with thin dark-blue steel mullions, showing a runway apron, a slim control tower at left of center, two parked passenger planes in the distance and a violet-to-orange sunset sky. Rows of blue molded airport seats stand along the glass, seat tops above y 590, in two groups with a gap at center. A flight departures board hangs at the upper right with rows of soft glowing amber lines (no legible text, just abstract rows). A small cafe table with two stools at far right, above y 590. Cool blue interior light with warm sunset color coming through the glass.',
- 'Matte grey-blue terrazzo, about #8B93A3, no gloss, no reflections of the windows or planes, no light streaks, no floor markings.'],
-['12-gate-zero', 'Gate Zero', 'REPAINT', 'Gate Zero (boarding gate, dusk)',
- 'The boarding gate at the end of the same small airport, dusk. A big airliner nose and wing fill the glass wall at the back right, seen through tall windows, with violet and orange sky. A boarding-gate desk (counter with a closed laptop and a small lamp) at center-left, entirely above y 590. A row of blue seats along the glass at far left, a flight board at the upper right with abstract amber rows and no legible text. A hanging gate sign at the top center showing only a simple painted jet icon, no letters. Cool interior light, warm sunset through the windows.',
- 'Matte blue-grey carpet tile, about #858CA0, flat and uniform, no gloss, no reflections, no aisle stripe, no floor markings.'],
-['13-studio-backlot', 'Studio Backlot', 'REPAINT', 'Studio Backlot (Hollywood, daytime)',
- 'A Hollywood movie studio backlot, bright afternoon. At the left, a row of false-front western and city facades (wood and plaster, with shuttered windows). At the right, a tall cream stage building wall with a hand-painted sign reading STAGE 7 in bold dark capitals with a small arrow pointing right under it (spell exactly STAGE 7, nothing else). A wooden water tower on stilts at the center back, a few palm trees, a pile of prop crates and a rolled painted backdrop at the far left (above y 590). Blue sky with soft clouds, strong sun from the upper left.',
- 'Flat dusty backlot road, warm tan-grey (about #AFA08B), matte. No cracks, no center line, no curbs, no puddles, no crates or cables below y 590.'],
-['14-soundstage', 'Soundstage', 'REPAINT', 'Soundstage (inside Stage 7)',
- 'The inside of a vintage Hollywood soundstage. The back wall is a huge painted backdrop of a golden-hour old-time town street with domed buildings, framed by dark theatre flats and black drapes. Tall studio lamps on stands and a vintage film camera on a dolly stand at the far left and far right edges (bases above y 590, no cables running to the floor). A big sliding stage door and rafters with catwalks at the top. Warm tungsten light, soft haze fading out before y 400. The backdrop is the main landmark at center.',
- 'Smooth sealed concrete, warm tan-grey (about #9A8B76), matte. No cables, no tape marks, no spotlight pool, no reflections, no dolly track.'],
-['15-oak-park', 'Oak Park', 'REPAINT', 'Oak Park (hilltop park, afternoon)',
- 'A hilltop park on a hazy afternoon with the Los Angeles skyline in the distance. Two enormous old oaks stand at the far left and far right edges, trunks\' bases at about y 570, their huge leafy branches meeting over the top of the picture and framing a wide view of blue sky, soft haze and a distant skyline (y 380 to 540). A wooden park bench and a low wooden fence stand along the far edge at right-center, above y 590. Dappled sunlight on the grass beyond the horizon only.',
- 'Flat dry grass and dirt, golden-olive (about #A89B72), even, matte. No bench, fence, roots, rocks, leaf litter or shadow patches below y 590.'],
-['16-inside-the-oak', 'Inside the Oak', 'REPAINT', 'Inside the Oak (hollow tree room)',
- 'The inside of a giant hollow oak tree, like a magical treehouse room. Curving carved-wood walls with rich honey-brown grain rise to a rounded ceiling. Many small warm lanterns hang from the walls and branches (all above y 480). A wooden platform with a railing sits in the back right, a small wooden stair leads up to it from the back, its lowest step exactly on y 590. At center-back, a bright opening in the trunk shows green leaves and golden afternoon light, softened so it stays mid-tone. Gentle moss and tiny mushrooms on the wall bases above y 590.',
- 'Smooth, worn honey-brown wooden floor planks running left to right, flat, matte, about #97785A. No roots, no moss, no stairs, no knots larger than a few px, no glow pools.'],
-['17-oak-crown-canopy', 'Oak Crown Canopy', 'REPAINT', 'Oak Crown (top of the tree at sunset)',
- 'A wooden deck among the highest branches of the great oak at sunset, with a wide view over Los Angeles. Thick mossy branches arch over the top and sides of the picture. A wooden railing runs along the back of the deck exactly on the horizon line, with warm lanterns on its posts. Beyond the railing: a rose and violet sky and a hazy skyline far below (y 330 to 570), treetops in the middle distance. Stair rails and steps are not shown at all.',
- 'Flat deck of wide wooden planks running left to right, mid warm brown (about #A0825F), matte. No railings, steps, knots, lanterns or leaves below y 590.'],
-['18-dinner-table', 'Dinner Table', 'REPAINT', 'Hush9 Dinner Table (family dining room, final boss)',
- 'A warm family dining room at night. The wall behind has a night window with a starry sky and red curtains at the left, a wooden hutch with plates at center, and four framed family pictures in soft pastel mats (no faces, abstract paintings). A long set dining table with a white tablecloth, a red runner, two candles, plates and a bowl of food stands against the back wall, tabletop and chairs entirely above y 590, so it reads as a long table seen in the distance. A string of small warm party lights above the window. Candlelight and lamplight, cozy and a touch sad.',
- 'Matte medium wooden floor planks running left to right, about #9B7D5C. No rug, no chairs pulled out, no crumbs, no reflections of the candles.'],
-['19-glass-tower', 'Glass Tower lobby and stairs', 'NEW', 'Glass Tower: lobby and stairs',
- 'The top floors of a glass skyscraper in the golden late afternoon. The whole back wall is floor-to-ceiling glass with slim dark steel mullions every 300 px, showing a pink-gold sky and a field of small rose and mauve city buildings far below (y 250 to 560), a few lit windows. Soft white light streaks on the glass are allowed above y 400 only. At the far left a plain white stone planter with a small tree (above y 590). Calm, elegant, a bit cold.',
- 'Matte mid blue-grey stone, about #8E9AAF, flat and even. No reflections of the sky or the mullions, no gloss, no seams except extremely faint ones.'],
-['20-glass-tower-shelves', 'Glass Tower shelf archive', 'NEW', 'Glass Tower: the shelf archive',
- 'The same glass wall as the Glass Tower lobby, seen at dusk: slim steel mullions, violet and rose sky, a distant city with lit windows. Along the wall base stand a few low glass display shelves with softly glowing gold objects on them (small gold cups, books, trinkets), all above y 590, spaced about 400 px apart, none at center. Quiet and museum-like. Faint gold dust in the air above y 450.',
- 'Matte dusty violet stone, about #6E6A92, flat and even, with at most a very faint evenly spaced grid of tiny gold dots at 3% contrast. No reflections, no gloss, no bold pattern.'],
-['21-glass-tower-vault', 'Glass Tower vault', 'NEW', 'Glass Tower: the vault',
- 'A tower vault room: the same glass wall with mullions and a golden afternoon city view, but a heavy dark steel ceiling band across the top (y 0 to 150) and deep shadow in the upper corners. At right of center stands a square stone plinth holding a small round dark-iron orb under a pale blue glass case (the plinth base at y 580, case top near y 330). Everything else is simple and bare.',
- 'Matte mid blue-grey stone, about #8C98AD, flat and even, no reflections, no gloss, no seams.'],
-['22-glass-tower-pinnacle', 'Glass Tower pinnacle', 'NEW', 'Glass Tower: the pinnacle (Loom room)',
- 'The very top room of the tower, flooded with warm gold light. The glass wall at the back shows a sunset sky of gold, rose and violet over a distant city. Hundreds of fine golden threads hang straight down in front of the glass from the ceiling, evenly scattered across the width (each thread about 6 to 10 px wide, ending at y 400 to 520, glinting softly, never reaching y 590). The whole room has a soft warm gold tint.',
- 'Matte warm mid-tone stone, about #A89C88, flat and even, no reflections, no gold spill, no thread shadows, no pattern.'],
-['23a-forever-engine', 'Forever Engine', 'NEW', 'The Forever Engine (gear hall)',
- 'A vast hall inside a giant clockwork engine. Behind a barrier of dim glass, enormous brass gears of many sizes turn, filling the back wall; the biggest gears at the top left and top right, partly cut off by the top edge. A large warm amber glow sits behind the gears at center (soft, never brighter than mid-tone). Deep plum-black walls frame the hall. Tiny gold motes drift in the air above y 450. No people, no furniture.',
- 'Matte dusky violet-grey stone, about #6C6280, flat and even, with at most extremely faint square seams. No reflections, no amber spill, no gear shadows.'],
-['23b-forever-engine-calm', 'Forever Engine, calm', 'NEW', 'The Forever Engine (calm, after the thaw)',
- 'The same clockwork gear hall as the Forever Engine, but at peace: the gears behind the glass are turning slowly, the amber glow is warm and gentle, and the whole hall is a little brighter and warmer. At center-back, seen through the glass, a cozy reading corner stands among the gears: a small brown armchair and a lit reading lamp with a warm yellow glow (about 240 px wide, base at y 575). Gold motes drift in the air above y 450.',
- 'Matte warm violet-grey stone, about #76688A, flat and even, no reflections, no lamp spill, no seams except extremely faint ones.'],
-['24-sorting-hall', 'Sorting Hall', 'NEW', 'The Dead Letter Office sorting hall',
- 'A huge old postal sorting hall at night. The back wall is a grid of dark pigeonholes, four tall rows, many filled with cream and pale-blue envelopes, a few with small red wax seals. A slow conveyor belt carrying envelopes runs along the wall at y 520 to 580 (its lower edge exactly on the horizon line). Three hanging lamps with green glass shades and a soft warm glow hang from the top (above y 300), each lighting a gentle circle only on the wall. A few dust motes. Quiet, a little lonely.',
- 'Matte grey-blue concrete, about #7A8790, flat and even, with at most extremely faint square seams. No lamp pools on the floor, no envelopes, no reflections.'],
-['25-subway-tunnel', 'Subway Tunnel', 'NEW', 'Subway platform (depot and tunnel)',
- 'An old Los Angeles subway platform. A wall of cream glazed tile with a pale grid and a dark blue band fills the upper back; a rounded tunnel mouth at center leads into darkness (about 360 px wide, y 330 to 520, the dark kept at mid-dark, not black). Four hanging work lamps with a warm glow near the top. Below the tile wall, a narrow track bed with two steel rails runs left to right in a recess between y 520 and 585, and a yellow safety strip is painted along its near edge between y 565 and y 590, entirely above the horizon line. The rails, track bed and strip are fully above y 590 and never continue onto the platform.',
- 'Flat matte grey-blue concrete platform, about #8A8F99, even, no tactile bumps, no yellow lines, no rails, no ties, no stains.'],
-['26-subway-chamber', 'Subway Chamber', 'NEW', 'Subway chamber (rock cave with the amber wall)',
- 'A raw rock chamber deep under the city. Rough brown rock walls and ceiling, lit softly. At the right of the back wall a tall slab of glowing amber (about 330 px wide, y 90 to 560) glows a soft gold, with a gentle halo that fades out before y 330 and stays on the wall. A few old wooden timber supports at the left, bases above y 590, and a small coil of cable at the far left, above y 590. Dust motes, warm and still.',
- 'Flat packed brown earth, about #8C7A68, even and matte. No rails, no ties, no rocks, no pebbles, no amber glow on the floor.'],
-['27-terminal-infinity', 'Terminal Infinity', 'NEW', 'Terminal Infinity (concourse, always dusk)',
- 'A grand airport terminal where it is always dusk. Tall arched windows with thin plum frames run across the whole back wall, showing a sky that blends from deep violet at the top through magenta to warm gold at the horizon. On the horizon beyond the glass sit five small frozen towns, each inside a tiny glass dome glowing warm (green, amber, rose and blue-grey tones), at y 430 to 550. Below the windows a band of plum wall panels trimmed with a gold stripe runs along the bottom of the back wall, ending exactly on the horizon line. A few curved gold-cushioned benches stand against the panels at far left and far right (above y 590). Warm sconce lights on the pillars between windows.',
- 'Matte dusty plum carpet, about #6E5C92, flat and even, with no stripe and no pattern. No reflections.'],
-['28-flight-zero-cabin', 'Flight Zero cabin', 'NEW', 'Flight Zero (airplane cabin)',
- 'The inside of a passenger airplane cabin, seen from the aisle looking at the side wall. The back wall is curved beige cabin panelling with four oval windows (each about 150 by 200 px, y 250 to 450) showing bright blue sky and a few white clouds. Overhead luggage bins run along the top. Rows of blue-grey seats with pale headrest covers stand against the wall in three groups, seat tops above y 590 and seat bases ending at the horizon line. Soft cool cabin light, a calm and quiet mood.',
- 'Flat blue-grey aisle carpet, about #6F7E9C, matte, even. No seat legs, no armrests, no aisle lights, no pattern, no reflections.'],
-['29-grump-hollow', 'Grump Hollow', 'NEW', 'Grump Hollow (woodland pond, daytime)',
- 'A soft green afternoon at a mossy woodland pond deep in old Long Island woods, painted as a wide calm landscape. Across the full width a band of still dark green pond water fills y 400 to y 565, with lily pads, a few white water lilies and one long mossy log lying in the water left of center. On the far shore: big mossy boulders, fern clumps and a wall of old twisted oak trunks with thick roots, their leafy canopies meeting overhead so only small patches of pale sky show between the leaves. No buildings, no church, no houses, no town, no dock anywhere. Two huge gnarled oak trees frame the far left and far right edges, trunk bases at about y 560, canopies reaching the top edge. The near bank is a soft mossy strip that ends exactly on the horizon line at y 590, with a few reed and cattail tufts allowed only above y 575. Warm sunlight filters through the leaves from the upper left in soft golden patches that stay above y 330.',
- 'Flat damp packed earth, warm brown (about #8F7A5C) with a faint mossy olive tone. Even in tone from left to right. No puddles, roots, stones, mushrooms, tufts or water edge below y 590.'],
+['01-pond-town', LI, 'Pond Town, a sunny afternoon',
+ 'a still blue-green pond at the edge of a small Long Island town. On the far shore a white church steeple near the middle, a few cottages with red and grey roofs, oaks and dark evergreens. A big leafy oak stands at each outer edge, its canopy reaching the top. Soft blue sky with a few big gentle clouds.',
+ 'soft blue sky', 'the pond\'s near shore, a soft grassy bank with a few cattail tufts and a small wooden dock reaching into the water.',
+ 'a sunny meadow of short green grass with soft patches of worn sandy dirt', 'short grass and tiny wildflowers'],
+['29-grump-hollow', LI, 'Grump Hollow, a mossy woodland pond in the afternoon',
+ 'still dark-green pond water with lily pads, a few white water lilies and one long mossy log floating in it. On the far shore mossy boulders, ferns and old twisted oaks whose leafy canopies meet overhead, small patches of pale sky between the leaves, warm sunlight filtering through.',
+ 'leafy green canopy', 'the pond\'s near bank, soft moss with reed and cattail tufts.',
+ 'a wide forest clearing of packed brown earth and soft green moss', 'moss and small ferns'],
+['03-school-classroom', LI, 'a Long Island elementary school classroom, daytime',
+ 'the classroom\'s back wall. A big green chalkboard near the middle with a wooden chalk tray and a round clock above it, a world map and bright paper posters on one side, tall sunny windows and a row of cubbies on the other.',
+ 'cream wall and ceiling trim', 'small wooden desks and chairs pushed against the back wall, a low bookshelf of picture books and a globe.',
+ 'a wide classroom floor of matte cream-grey vinyl tiles with faint seams', 'floor in soft shade'],
+['04-school-cafetorium', LI, 'a school cafetorium with a stage',
+ 'a wooden stage across the back wall with a deep blue velvet curtain, gold fringe and painted gold stars. A long banner across the curtain. An American flag on a stand at one side of the stage.',
+ 'dark ceiling with soft hanging lights', 'the stage\'s front edge, and folded lunch tables and benches stacked against the walls.',
+ 'a big lunch room floor of matte sage-grey linoleum', 'floor in soft shade',
+ 'The banner reads TONIGHT! in bold cream capital letters, spelled exactly T, O, N, I, G, H, T and an exclamation mark.'],
+['05-library-stacks', LI, 'the Hush Library stacks, warm and a little mysterious',
+ 'tall dark-wood bookshelves packed with leather books, a tall arched alcove with a wooden door near the middle between two glowing brass wall lamps, a rolling ladder against the shelves, warm amber light and faint dust in the air.',
+ 'dark wooden shelf tops', 'a neat stack of books and a small wooden step stool against the shelves.',
+ 'wide matte oak floorboards running across the picture, mid warm brown and softly worn', 'floorboards in soft shade'],
+['06-library-reading-room', LI, 'the Hush Library reading room in the evening',
+ 'two tall arched windows showing deep blue twilight, bookshelves between them with an upper gallery railing, a brass chandelier glowing warmly near the top.',
+ 'dark wood ceiling', 'long wooden reading tables with green glass banker lamps and chairs against the back wall, and a big potted fern.',
+ 'wide matte oak floorboards running across the picture, mid warm brown', 'floorboards in soft shade'],
+['07-moon-club', LI, 'the Moon Club, a cozy night club',
+ 'a small low stage at the back with a navy velvet curtain and a large gold crescent moon hanging near the middle between two gold stars, a small mirror ball, the room in deep plum and navy with warm gold accents.',
+ 'dark ceiling with strings of warm bulbs', 'the low stage\'s front edge, and small round cafe tables with chairs against the walls.',
+ 'a wide dance floor of matte dusky plum-grey wood, softly lit', 'floor in soft shade'],
+['08-moon-club-dome', LI, 'the Moon Club\'s rooftop glass dome at night',
+ 'a great dome of glass panes on slim pale-blue steel ribs showing a deep blue starry sky with one bright four-point star near the middle, and a brass telescope on a tripod.',
+ 'dark starry sky through the glass', 'a low curved railing with softly glowing round lanterns along the deck\'s back edge, and a cushioned bench.',
+ 'a wide rooftop deck of matte blue-grey slate tiles in cool moonlight', 'slate in soft shade'],
+['11-terminal-zero', LI, 'Terminal Zero, a small airport concourse at dusk',
+ 'a wall of floor-to-ceiling glass with slim dark-blue frames showing a runway, a slim control tower and two parked planes under a violet-to-orange sunset sky, and a departures board with soft amber rows.',
+ 'plain ceiling panels', 'rows of blue airport seats along the glass and a small cafe table.',
+ 'a wide concourse floor of matte grey-blue terrazzo', 'floor in soft shade'],
+['12-gate-zero', LI, 'Gate Zero, an airport boarding gate at dusk',
+ 'tall windows showing a big airliner\'s nose and wing against a violet and orange sky, a hanging gate sign with a simple painted jet icon, and a flight board with amber rows.',
+ 'plain ceiling panels', 'the boarding desk with a small lamp, and a row of blue seats along the glass.',
+ 'a wide gate area floor of matte blue-grey carpet tile', 'carpet in soft shade'],
+['18-dinner-table', LI, 'the family dining room at night, cozy and a touch sad',
+ 'a window with a starry sky and red curtains, a wooden hutch with plates near the middle, four framed abstract pastel paintings and a string of small warm party lights.',
+ 'warm dim ceiling', 'a long set dining table against the back wall with a white tablecloth, a red runner, two candles, plates and a bowl of food.',
+ 'a wide floor of matte medium-brown wooden planks in candle and lamp light', 'floorboards in soft shade'],
+['02-griffith-park', LA, 'the Griffith Park overlook in Los Angeles at dusk',
+ 'the Griffith Observatory with its three copper domes on a brushy hill near the middle, the downtown skyline small and hazy on the horizon with windows just lighting up, and a big gnarled oak at one outer edge. The sky runs from violet through rose to warm peach.',
+ 'deep violet sky', 'a low rustic wooden rail fence along the overlook\'s far edge, dry brush beyond it.',
+ 'the overlook\'s open ground of dry packed earth, warm tan-pink in the dusk light, with sparse dry grass', 'dry grass tufts'],
+['09-car-barn', LA, 'an old Los Angeles streetcar barn, warm and dusty',
+ 'three vintage red and cream streetcars parked side by side at the back, cast-iron columns, an open timber roof with high windows letting in soft golden light, and hanging work lamps.',
+ 'dark timber roof beams', 'the streetcars\' wheels at the back of the floor, a tool bench and a few oil drums.',
+ 'a wide floor of smooth warm-grey poured concrete with faint old stains', 'concrete in soft shade'],
+['10-boiler-room', LA, 'the boiler room under the car barn',
+ 'a huge riveted copper boiler tank with gauges at one side, thick copper pipes with valve wheels across the wall, caged amber lamps, a small iron stair up to a catwalk, and soft wisps of steam, all in warm amber lamplight.',
+ 'dark smoky ceiling', 'valve stands and pipe ends along the foot of the wall.',
+ 'a wide floor of smooth warm grey-brown steel plates with faint rivet rows, matte, in even amber light', 'steel in soft shade'],
+['13-studio-backlot', LA, 'a Hollywood studio backlot on a bright afternoon',
+ 'false-front western and city facades at one side, a tall cream stage building at the other with a big hand-painted sign, a wooden water tower near the middle, palm trees, blue sky with soft clouds.',
+ 'soft blue sky', 'prop crates and a rolled painted backdrop against the facades.',
+ 'a wide backlot of warm tan-grey packed ground', 'dusty ground in soft shade',
+ 'The sign on the stage building reads STAGE 7 in bold dark capital letters, with a small painted arrow under it.'],
+['14-soundstage', LA, 'inside Stage 7, a vintage Hollywood soundstage',
+ 'a huge painted backdrop of a golden-hour old-time town street near the middle, framed by dark theatre flats and black drapes, tall studio lamps on stands at both outer edges, and a soft warm haze.',
+ 'dark rafters and catwalks', 'a vintage film camera on a dolly and the lamp stands\' bases at the outer edges.',
+ 'a wide stage floor of smooth sealed warm tan-grey concrete', 'concrete in soft shade'],
+['15-oak-park', LA, 'Oak Park, a hilltop park on a hazy afternoon',
+ 'two enormous old oaks at the outer edges, their branches meeting across the top and framing blue sky, soft haze and the Los Angeles skyline far in the distance.',
+ 'leafy oak branches', 'a wooden park bench and a low wooden fence along the far edge of the lawn.',
+ 'a wide hilltop lawn of dry golden-olive grass with soft dirt patches', 'dry grass'],
+['16-inside-the-oak', LA, 'inside the great hollow oak',
+ 'curving carved walls of honey-brown wood grain rising to a rounded ceiling, many small warm lanterns, a wooden platform with a railing at the back, and a bright opening in the trunk near the middle showing green leaves and golden light.',
+ 'rounded wooden ceiling', 'moss and tiny mushrooms along the foot of the wall, and the bottom step of a small wooden stair.',
+ 'a wide floor of smooth, worn honey-brown wooden planks', 'planks in soft shade'],
+['17-oak-crown-canopy', LA, 'the oak crown, a deck high in the great oak at sunset',
+ 'thick mossy branches arching across the top, a rose and violet sunset sky, treetops in the middle distance and a hazy Los Angeles skyline far below.',
+ 'mossy branches', 'a wooden railing with warm lanterns on its posts along the back of the deck.',
+ 'a wide deck of warm brown wooden planks', 'planks in soft shade'],
+['27-terminal-infinity', P2, 'Terminal Infinity, a grand airport terminal where it is always dusk',
+ 'tall arched windows with plum frames across the back wall, a sky from deep violet through magenta to warm gold, five small towns on the horizon beyond the glass each under a tiny glowing glass dome, and warm sconces on the pillars.',
+ 'dark plum ceiling', 'plum wall panels with a gold stripe under the windows, and curved gold-cushioned benches.',
+ 'a wide floor of matte dusty plum carpet', 'carpet in soft shade'],
+['28-flight-zero-cabin', P2, 'Flight Zero, inside a passenger airplane cabin',
+ 'curved beige cabin panelling with four oval windows showing bright blue sky and white clouds, and overhead luggage bins along the top.',
+ 'beige overhead bins', 'rows of blue-grey seats with pale headrest covers against the cabin wall.',
+ 'a wide open cabin floor of blue-grey carpet', 'carpet in soft shade'],
+['25-subway-tunnel', P2, 'an old Los Angeles subway station',
+ 'a wall of cream glazed tile with a dark blue band, a rounded tunnel mouth near the middle leading into deep blue-grey shadow, and hanging work lamps with a warm glow.',
+ 'dark tiled ceiling', 'a sunken track bed with two steel rails along the foot of the tile wall, behind a yellow strip on the platform\'s edge.',
+ 'a wide station platform of matte grey-blue concrete', 'concrete in soft shade'],
+['26-subway-chamber', P2, 'a raw rock chamber deep under the city',
+ 'rough brown rock walls, a tall slab of glowing amber set into the back wall to one side of the middle, glowing soft gold, and warm dust in the air.',
+ 'rough rock ceiling', 'old wooden timber supports and a coil of old cable against the rock.',
+ 'a wide floor of packed brown earth', 'earth in soft shade'],
+['19-glass-tower', P2, 'the Glass Tower lobby in golden late afternoon, calm, elegant and a bit cold',
+ 'a wall of floor-to-ceiling glass with slim dark steel frames showing a pink-gold sky over rose and mauve city buildings far below.',
+ 'plain pale ceiling', 'a white stone planter with a small tree.',
+ 'a wide floor of matte blue-grey stone', 'stone in soft shade'],
+['20-glass-tower-shelves', P2, 'the Glass Tower shelf archive at dusk, quiet and museum-like',
+ 'the same wall of glass with slim steel frames showing a violet and rose sky over a distant city with lit windows, faint gold dust in the air.',
+ 'plain pale ceiling', 'low glass display shelves along the foot of the glass holding softly glowing gold cups, books and trinkets.',
+ 'a wide floor of matte dusty violet stone', 'stone in soft shade'],
+['21-glass-tower-vault', P2, 'the Glass Tower vault',
+ 'a heavy dark steel ceiling band across the top, the glass wall below it with a golden afternoon city view, deep shadow in the upper corners.',
+ 'dark steel', 'a square stone plinth near the middle holding a small round dark-iron orb under a pale blue glass case.',
+ 'a wide bare floor of matte blue-grey stone', 'stone in soft shade'],
+['22-glass-tower-pinnacle', P2, 'the Glass Tower pinnacle, flooded with warm gold light',
+ 'a glass wall showing a sunset of gold, rose and violet over a distant city, and hundreds of fine golden threads hanging straight down from the ceiling in front of the glass, glinting softly and ending above the ground line.',
+ 'warm gold ceiling', 'the bronze sill along the foot of the glass wall.',
+ 'a wide floor of matte warm stone with a soft gold tint', 'stone in soft shade'],
+['24-sorting-hall', P2, 'the Dead Letter Office sorting hall at night, quiet and a little lonely',
+ 'a back wall of dark pigeonholes in four tall rows, many holding cream and pale-blue envelopes, a few with red wax seals, and three hanging lamps with green glass shades casting soft circles on the wall.',
+ 'dark rafters', 'a slow conveyor belt carrying envelopes along the foot of the wall.',
+ 'a wide floor of matte grey-blue concrete', 'concrete in soft shade'],
+['23a-forever-engine', P2, 'the Forever Engine, a vast hall inside a giant clockwork engine',
+ 'enormous brass gears of many sizes behind a wall of dim glass, the biggest ones cut off by the top edge, a warm amber glow behind the gears near the middle, deep plum walls and tiny gold motes in the air.',
+ 'dark brass gear rims', 'the bronze frame along the foot of the glass wall.',
+ 'a wide floor of matte dusky violet-grey stone with faint square seams', 'stone in soft shade'],
+['23b-forever-engine-calm', P2, 'the Forever Engine at peace, after the thaw',
+ 'enormous brass gears turning slowly behind a wall of dim glass, a warm gentle amber glow, the hall a little brighter and warmer, and near the middle, seen through the glass among the gears, a cozy reading corner with a small brown armchair and a lit reading lamp.',
+ 'dark brass gear rims', 'the bronze frame along the foot of the glass wall.',
+ 'a wide floor of matte warm violet-grey stone with faint square seams', 'stone in soft shade'],
 ];
-const entries = BG.map(([file, name, type, title, scene, floor]) => ({
-  id: 'bg-' + file, tab: 'Battle', ar: '16:9', refs: [],
-  title: file.split('-')[0] + ' ' + name + ': battle background (' + type + (type === 'NEW' ? ', no painting today' : ', replaces bgs/' + file + '.webp') + ')',
-  prompt: SHARED(title, scene, floor),
-  // qa-coh05: a picture made for a place that has no backdrop yet is baked straight into the game (tools/sprite-bake/bake_battle_bg.py)
-  ...(file === '29-grump-hollow' ? { bake: { script: 'bake_battle_bg.py', args: [file], src: 'tools/sprite-bake/src/bg-' + file + '.png' } } : {})
+const entries = BG.map(([file, group, title, back, top, base, ground, fringe, words]) => ({
+  id: 'bghd-' + file, tab: 'Battle', group, ar: Z.picture.ar, res: Z.picture.res, refs: [],
+  title: file.split('-')[0] + ' ' + file.replace(/^[^-]+-/, '').split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ') + ': battle background, HD (replaces bgs/' + file + '.webp)',
+  prompt: SHARED({ title, back, top, base, ground, fringe, words }),
+  bake: { script: 'bake_battle_bg.py', args: [file], src: 'tools/sprite-bake/src/bghd-' + file + '.png' }
 }));
-module.exports = { entries };
+module.exports = { entries, BG, SHARED };

@@ -129,8 +129,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | battle-animation-states-v10.md | Battle animation states for the v10 battle spec: the full list (2026-11-17 16:40) | 2026-11-17 |
 | battle-architecture-prompt.md | You are the lead architect for the new battle system of The Adventures of Tom, a phone-first JRPG starring Tom | 2026-12-01 |
 | battle-architecture.md | The Adventures of Tom: architecture for the new battle system (2026-11-18) | 2026-11-18 |
-| battle-background-prompts.txt | FILE: 01-pond-town | 2026-12-01 |
-| battle-background-spec.md | LITTLE ELSEWHERE: BATTLE BACKGROUND SPEC | 2026-12-01 |
+| battle-background-spec.md | Battle backgrounds: the HD set and the stage-zone rule (bghd1, 2026-12-02) | 2026-12-02 |
 | battle-build.md | The Adventures of Tom: new battle system, build tracker | 2026-12-01 |
 | battle-design.md | LITTLE ELSEWHERE: COMPLETE BATTLE SYSTEM DESIGN BIBLE | 2026-12-01 |
 | battle-fix-prompts-index.txt | PROMPT PACK: battle animation fixes | 2026-12-01 |
@@ -966,6 +965,10 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | story-ch04-draft1.md | Chapter 4. Backlot Bedlam. DRAFT 1, written from scratch 2026-12-01 (card c-ch4write). Not built. Not yet read | 2026-12-01 |
 | story-ch04-pitches.md | Chapter 4 scene pitches (from scratch, card c-ch4write, 2026-12-01) | 2026-12-01 |
 | story-ch04.md | Chapter 4: Backlot Bedlam | 2026-12-01 |
+| story-ch05-candidates.md | Chapter 5 candidates (method v2 loop, round 1, 2026-12-01, card c-ch5write) | 2026-12-01 |
+| story-ch05-draft1.md | Chapter 5. DRAFT 1, written from scratch 2026-12-01 (card c-ch5write). Not locked, not built. Tom has not read | 2026-12-01 |
+| story-ch05-pitches.md | Chapter 5 scene pitches (from scratch, 2026-12-01, card c-ch5write) | 2026-12-01 |
+| story-ch05-review.md | (Reviewer agent marks for claude/story-ch05-candidates.md, rounds 1 to 3, 2026-12-01, card c-ch5write. Fresh c | 2026-12-01 |
 | story-ch05.md | Chapter 5: Parent-Teacher Conference of Doom | 2026-12-01 |
 | story-ch07-draft1.md | Chapter 7. DRAFT 1, written from scratch 2026-12-01 (card c-ch7write). Not locked, not built, not seen by Tom. | 2026-12-01 |
 | story-ch07-pitches.md | Chapter 7 scene pitches (written from scratch 2026-12-01, card c-ch7write) | 2026-12-01 |

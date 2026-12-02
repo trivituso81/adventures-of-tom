@@ -6,7 +6,7 @@ const tail = '\n\nSTYLE\n' + ST + ' No people, no text, no letters, no logo, no 
 const STRIP = 'It is a horizontal strip that the game repeats side by side with every second copy mirrored, so the left edge and the right edge must show the same content at the same height. ';
 
 // 2026-11-04 Flight art redo (LA ground, skyline, foreground): full custom prompts, no pixel sizes, no edge-match sentence (the engine blends seams),
-// camera written as parallel projection (as claude/battle-background-prompts.txt CAMERA), reference = the approved people-free ground-le-v4 instead of the style key (four people).
+// camera written as parallel projection (as the old battle background pack's CAMERA, retired in bghd1), reference = the approved people-free ground-le-v4 instead of the style key (four people).
 const REF_LE_GROUND = 'art/raw/flight/flight-ground-le-v4.png';
 const CAM = 'CAMERA (the most important rule): one fixed camera, flat and straight-on, like one layer of a side-scrolling game. PARALLEL projection: every horizontal edge perfectly horizontal, no vanishing point, no perspective, no wide-angle, no tilt, no rotation, no diagonal composition.';
 const tail2 = '\n\nSTYLE\n' + ST + ' No people, no text, no letters, no signs, no logo, no watermark, no border.';

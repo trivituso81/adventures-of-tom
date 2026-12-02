@@ -1,117 +1,84 @@
-LITTLE ELSEWHERE: BATTLE BACKGROUND SPEC
-Written 2026-10-31. Covers all 29 battle backgrounds (18 repaints and 11 new pictures for places that had none).
+# Battle backgrounds: the HD set and the stage-zone rule (bghd1, 2026-12-02)
 
-1. WHAT THIS IS
-Every battle background is repainted in the newer, richer painted style, a touch muted so characters stand out, and rebuilt on one shared stage layout so the party and enemies always look like they stand ON the ground. Each picture has its own prompt file in the prompts folder. Every prompt already contains all the rules below, so each one can be pasted into an image generator on its own.
+Replaces the October spec (1920 x 1080 pack, horizon 55% down, empty flat floor) and the prompt pack claude/battle-background-prompts.txt (deleted). Card c-bghd1; the install is card c-bghd-install.
 
-2. HOW TO USE IT (Tom)
-1. Open a prompt .txt, copy everything below the line, paste it into the image generator, ask for 16:9 at 1920 x 1080.
-2. Keep the generator's results. Send them all back in one go (a zip or a batch of images, usually with no words). I will identify each by what it shows, fix size and install them.
-3. Do NOT attach the two guide images to the generator. They are only for me to check results against (the generator would paint the lines).
-4. If a result breaks a rule (for example a floating-looking floor), tell me which picture. I will either fix it in code or write a one-line redo for that picture.
+Tom (12-01 23:54): "create all new assets for every battle background so that ... they align with the quality and resolution that I would expect to see on an iPhone duo unfolded landscape view, which is my primary viewport, and then my secondary viewport is desktop landscape ... logic in place for ... which part of the background is like land versus sky or water or areas that are walkable, so that way we can have a uniform set of rules in terms of likely characters are allowed to take up like, for example, 2/3 of the bottom of the screen".
 
-3. DELIVERY FORMAT
-- 1920 x 1080 PNG (16:9). I shrink it to exactly 576 x 324 with Lanczos and save bgs/<name>.png.
-- Painted to all edges, no border, vignette or watermark.
-- The in-game stage is 192 x 108 units drawn at 3x, so every picture ends up 576 x 324 pixels, one picture pixel per screen pixel.
-- Detail must survive a 3.3x shrink: nothing finer than about 8 px in the painting.
+## 1. What was wrong (facts, measured 12-02)
 
-4. STAGE GEOMETRY (measured from the game code, engine/battle-state.js and engine/battle2-ui.js)
-| Item | Game canvas 576 x 324 | Painting 1920 x 1080 |
-| --- | --- | --- |
-| Canvas (scale factor 3.333) | 576 x 324 | 1920 x 1080 |
-| Horizon, where floor starts | y 177 | y 590 (55% down) |
-| Party feet, 4 members | (417,240) (450,267) (483,294) (516,318) | (1390,800) (1500,890) (1610,980) (1720,1060) |
-| Party feet, 3 members | (426,252) (471,282) (516,312) | (1420,840) (1570,940) (1720,1040) |
-| Enemy feet, 1 in front | (168,264) | (560,880) |
-| Enemy feet, 2 in front | (184,224) (156,302) | (613,747) (520,1007) |
-| Enemy feet, 3 in front | (188,218) (158,262) (188,306) | (627,727) (527,873) (627,1020) |
-| Enemy feet, back row | (84,236) or (92,214) (70,268) | (280,787) or (307,713) (233,893) |
-| Boss plus helpers | boss x 100 to 168, y 264; helpers (272,266) (294,302) | boss x 333 to 560, y 880; helpers (907,887) (980,1007) |
-| All feet land inside | x 70 to 540, y 214 to 318 | x 233 to 1800, y 713 to 1060 |
-| Party body height | up to about 125 | up to about 415 (heads reach y 385) |
-| Enemy body height | 60 to 100, bosses up to 150 | 200 to 330, bosses up to 500 |
-| Calm bands (heads and bodies) | x 45 to 315 and x 400 to 535, y 100 to 177 | x 150 to 1050 and x 1340 to 1780, y 330 to 590 |
-| Quiet strip and corner | y 0 to 30; x 450 to 576, y 0 to 57 | y 0 to 100; x 1500 to 1920, y 0 to 190 |
+| Problem | Cause |
+|---|---|
+| Monsters stand in the pond (Tom's screenshot, Grump Hollow) | The old pictures put the ground line 55 to 60% down, but the storybook battle screen (b3story, Nov 30) puts feet from 46% to 81% down. The top half of the feet zone is water or wall in every old picture. |
+| A big blank brown band under everyone | The old rule asked for a flat, empty, matte floor below 55%. At the new screen's size that band is 40% of the screen. |
+| Soft on the Duo | The pictures are 1152 x 648. The Duo unfolded shows the battle at about 3340 device pixels across (cover fit, height 1878), so every picture is enlarged about 3 times. The canvas is also capped at 1920 wide (engine/battle-state.js battleFit). |
+| Sides cut on the Duo | The canvas is 16:9 and fills the screen by cover, pinned to the bottom (engine/b3-book.js b3StoryPlace). The 867 x 669 Duo shows only x 14% to 86% of the picture; 951 x 648 shows 9% to 91%. |
 
-The party stands on a diagonal in the right third (front member at the top, last member at the bottom right). Enemies stand in the left half in a front row, with a back row further left. Characters are big: roughly the height of the lower half of the screen.
+## 2. The rule (data/battle-stage-zones.json is the source; this table is a copy)
 
-5. HORIZON AND GROUND (the rule that stops floating)
-- One horizontal horizon line at y 590 of 1080 (55% from the top). Everything above it is wall or scenery, everything below it is floor.
-- The floor is one flat, matte, mid-tone surface to all three edges (left, right, bottom). Nothing stands on it, crosses it or is painted on it.
-- The floor is 40 to 65% brightness and the same left to right (plus or minus 10% from horizon to bottom). The game draws its own soft dark ellipse under every character; it is only visible on a mid-tone matte floor.
-- No rails, steps, water edges, ladders, rugs, tables, pipes, cables, markings or reflections below y 590. Every prop sits at or above the horizon.
-- Parallel projection: verticals vertical, horizontals horizontal, no vanishing point. That way a character looks the same on the ground at any x or y.
+Fractions of the picture, top and first edge = 0.
 
-6. STYLE
-- 16-bit era storybook style grown up into rich painted detail, hand-painted brush texture, warm believable light (the same family as the area paintings).
-- A touch muted: saturation about 20% lower than natural, contrast compressed (darks no darker than about 15% brightness, lights no brighter than about 92%), no neon, no pure white or black.
-- Richest detail in the upper band, quieter toward the floor. No people, no creatures, no text (exceptions: TONIGHT! in the cafetorium and STAGE 7 on the backlot).
+| Zone | Where | What it holds |
+|---|---|---|
+| Backdrop | top third (y 0 to 0.333) | Sky, water, walls, far scenery. Nobody stands here. |
+| Top quiet band | y 0 to 0.10 | The turn bar and buttons sit here: calm sky or ceiling. |
+| Ground line | y 0.333, one level line | Where the ground meets the backdrop. |
+| Foot of the backdrop | y 0.28 to 0.40 | Low things against the backdrop (shore, fence, furniture at the wall). Behind every character. |
+| Ground | bottom two thirds (y 0.333 to 1) | Solid, open, flat, walkable, evenly lit, mid brightness, gentle texture. Real ground (grass, earth, planks, tiles), not a blank colour. |
+| Feet box | x 0.04 to 0.97, y 0.42 to 0.86 | Every foot of every fighter lands here at every supported size (measured 0.46 to 0.81). |
+| Bodies band | y 0.12 to 0.86 | Heads and bodies stand in front of it (a boss head reaches 0.15). |
+| Monster side, lane, family side | x 0.04 to 0.40, 0.40 to 0.62, 0.62 to 0.97 | Where each stands; attacks cross the lane. |
+| Card strip | y 0.88 to 1 | Combo bar and family cards cover it: a slightly darker fringe of low ground cover. |
+| Duo safe width | x 0.14 to 0.86 (prompt: "the middle 70 percent") | Every landmark and every painted word stays inside. |
 
-7. ZONES
-| Zone (1920 x 1080) | What goes there |
-| --- | --- |
-| y 0 to 100, and x 1500 to 1920 down to y 190 | Quiet. Low detail. The 1x and AUTO buttons, boss bars and banners are drawn here. |
-| y 100 to 330, full width | Richest detail and the brightest lights. Landmarks near the horizontal center. |
-| y 330 to 590, x 150 to 1050 and x 1340 to 1780 | Calm bands: mid-tone, low contrast, no bright spots, no strong lights. Characters' bodies overlap here. |
-| y 330 to 590, x 1050 to 1340 | The center gap that attacks travel through. Scenery allowed but keep it soft. |
-| y 590 to 1080, full width | Floor only. Flat, matte, mid-tone, nothing on it. |
+`tools/battle_zones_test.py` fails when a Battle Lab fight at 951 x 648, 867 x 669, 1440 x 900 or 1920 x 1080 draws a foot outside the feet box or a head above the bodies band, when a background the game knows has no HD entry, or when a prompt drifts from the rule. `tools/battle-zones/overlay.py <picture>` draws the zones over a picture for checking by eye (gold = ground line, green = feet box, red = what the narrow Duo cuts off, blue = button and card strips).
 
-8. WHAT WAS WRONG IN THE CURRENT PICTURES
-| What I saw in the 18 current pictures | Why characters look like they float | Rule that fixes it |
-| --- | --- | --- |
-| Glossy floors with reflections and light streaks (classroom, cafetorium, reading room, soundstage, terminal, gate) | A mirror floor has no anchor point, so a flat blob shadow looks pasted on top | Ground rules 2, 3 and 6: matte, even, no reflections or light pools |
-| Floor starts too low or has a gradient to dark (stacks, club, dome, barn) | Back-row enemies stand on the wall base, not the floor | Horizon at y 590 for every picture, floor tone flat left to right |
-| Water edge, rails, ties, steps, ladders, tables and bookstacks inside the foot zone (pond, car barn, subway, oak crown, library, dinner table) | Feet sit on top of the prop instead of on the ground | Ground rule 5: no props below the horizon |
-| Painted ground marks (manhole in Griffith Park) | Reads as a place to stand, and enemies ignore it | Ground rule 6 |
-| Dark floors (boiler room, club) | The game's own soft contact shadow cannot be seen on dark floor | Floor 40 to 65% brightness |
+A change to the battle screen layout that moves feet must change the zone file in the same push, and then the pictures are checked against it with the overlay.
 
-9. ACCEPTANCE CHECKLIST (I run this on every picture before installing)
-1. Size and aspect: 16:9, scales to 576 x 324 with no crop beyond 3%.
-2. Horizon within 25 px of y 590 and straight across.
-3. Floor clean: no props, no gradient to dark, no reflections, no markings, brightness 40 to 65%.
-4. Calm bands: no pure white, no near-black, no bright spots behind where characters stand.
-5. Top strip and top-right corner quiet.
-6. Real test: render the picture in the game with a 4-member party and 1, 2 and 3 enemies (and a boss), look at the frames at phone size in portrait and landscape, and confirm every character's feet sit on floor, with the game's contact shadow visible.
-7. Text check: only TONIGHT! and STAGE 7, spelled exactly.
-A picture that fails 1 to 5 gets a redo note; one that only fails 6 may be fixed in code (for example a small floor-tone adjustment).
+## 3. Size
 
-10. THE 29 PICTURES
-| Picture | Type | Game key | Used by |
-| --- | --- | --- | --- |
-| 01-pond-town | repaint | (same key as now) | Pond Grump fights, every Long Island outdoor map and house interior (the default picture), Battle Lab. |
-| 02-griffith-park | repaint | (same key as now) | Downtown LA, Jefferson Park and Griffith Park maps (every LA outdoor map without its own picture), LA Battle Lab. |
-| 03-school-classroom | repaint | (same key as now) | Long Island Elementary school and school yard maps, school Battle Lab flag. |
-| 04-school-cafetorium | repaint | (same key as now) | Cafetorium map, school show scenes. |
-| 05-library-stacks | repaint | (same key as now) | Library stacks map, stacks Battle Lab flag. |
-| 06-library-reading-room | repaint | (same key as now) | Library reading room map, reading room Battle Lab flag. |
-| 07-moon-club | repaint | (same key as now) | Moon Club map, club Battle Lab flag. |
-| 08-moon-club-dome | repaint | (same key as now) | Moon Club dome map, dome Battle Lab flag. |
-| 09-car-barn | repaint | (same key as now) | Car Barn map in Los Angeles, barn Battle Lab flag. |
-| 10-boiler-room | repaint | (same key as now) | Boiler room map in Los Angeles, boiler Battle Lab flag. |
-| 11-terminal-zero | repaint | (same key as now) | Terminal Zero map, term Battle Lab flag. |
-| 12-gate-zero | repaint | (same key as now) | Gate Zero map, gate Battle Lab flag. |
-| 13-studio-backlot | repaint | (same key as now) | Studio and Backlot maps in Los Angeles, lot Battle Lab flag. |
-| 14-soundstage | repaint | (same key as now) | Stage 7 and Stage Set maps, stage Battle Lab flag. |
-| 15-oak-park | repaint | (same key as now) | Oak Park map in Los Angeles, oak Battle Lab flag. |
-| 16-inside-the-oak | repaint | (same key as now) | Oak interior map, oak Battle Lab flag. |
-| 17-oak-crown-canopy | repaint | (same key as now) | Oak crown map, canopy Battle Lab flag. |
-| 18-dinner-table | repaint | (same key as now) | Final fight against Hush9 (boss flag hush9final), set in the dining room. |
-| 19-glass-tower | new | tower | towerlobby and towerstairs (chapter 17). |
-| 20-glass-tower-shelves | new | towerarch | towershelves (chapter 17). |
-| 21-glass-tower-vault | new | vault | towervault (chapter 17). |
-| 22-glass-tower-pinnacle | new | pinnacle | towerpinnacle (chapter 18). |
-| 23a-forever-engine | new | engine | stillcore and foreverheart (chapter 20), before the calm flag ch20-julian is set. |
-| 23b-forever-engine-calm | new | engine_calm | stillcore and foreverheart (chapter 20), once the calm flag ch20-julian is set. |
-| 24-sorting-hall | new | sorting | deadletter, memgrace, memrose, memamy, memtnb (chapter 19). |
-| 25-subway-tunnel | new | subway | subdepot and subtunnel (chapter 13). |
-| 26-subway-chamber | new | chamber | subchamber (chapter 13). |
-| 27-terminal-infinity | new | infinity | gate00 and concourse (chapter 11). |
-| 28-flight-zero-cabin | new | cabin | flightzero (chapter 11). |
+| Item | Value | Why |
+|---|---|---|
+| Generated | 2048 x 1152, 16:9, `res: '2k'` | 2k is the most xAI's grok-imagine-image-2.0 makes (docs.x.ai, fal and aimlapi list 1k and 2k only); 16:9 at 2k is 2048 x 1152 (art/welcome-land.webp). |
+| Baked | bgs/hd/<file>.webp, 2048 x 1152, WebP quality 90, never shrunk | `tools/sprite-bake/bake_battle_bg.py`, run by the art-bake Action on approval. |
+| Duo need | about 3340 x 1878 device px | 2048 is about 1.6x short of that: far better than 3x today. A later upscale step (a fal upscaler, a paid run) is the only way to close it and is not part of this card. |
+| Desktop | 1920 x 1080 shows 2048 at about 1:1 | |
 
-11. INSTALL NOTES (for Claude, next session; Tom can skip)
-- Repaints: save as bgs/NN-name.png at exactly 576 x 324 (Lanczos). Bump the ?v= on engine/battle-draw.js, CHANGES entry, tests, then push.
-- New pictures: add to BG_FILES in engine/battle-draw.js (keys in the table) and extend battleBgKey by map id: towerlobby and towerstairs to 'tower', towershelves to 'towerarch', towervault to 'vault', towerpinnacle to 'pinnacle', stillcore and foreverheart to 'engine' (or 'engine_calm' when flag ch20-julian is set), the dead ground maps (deadletter, memgrace, memrose, memamy, memtnb) to 'sorting', subdepot and subtunnel to 'subway', subchamber to 'chamber', gate00 and concourse to 'infinity', flightzero to 'cabin'. The glass-tower early return in drawBattleBackdrop (glGround) must be removed or the new pictures never show. The code-drawn drawLEBattleBg backdrops stay as the loading fallback.
-- The Pinnacle's animated gold threads and the Forever Engine's gears are drawn in code over the code backdrop today; with a picture they are simply part of the painting. Keep the drifting-mote overlay (b7DrawMapFx) as it is.
-- Long Island outdoor maps and house interiors still share 01-pond-town, and LA outdoor maps share 02-griffith-park. Giving each Long Island area its own picture is a later step; ask Tom first.
-- Tools: tools/guides in this zip are drawn from the same numbers as section 4.
+## 4. The prompts
+
+Source: `tools/art-library/battle-prompts.js` (30 entries `bghd-<file>`, groups Long Island, Los Angeles and Part 2 backgrounds). Each prompt is about 270 words (the old ones were about 1100): STYLE, CAMERA, LAYOUT in thirds, then the place's top third, top edge, foot of the backdrop, ground and fringe, and WORDS only for TONIGHT! (cafetorium) and STAGE 7 (backlot). Kept from Tom's rules: name only what should appear (no "no X" lists), never left or right (the light is "from high above", sides are "one side" and "the other"), no era or pixel words, no reference pictures, one complete prompt per picture. The old `bg-<file>` entries are in `retired-ids.json`; their approved pictures stay in art/raw/battle.
+
+## 5. What Tom does
+
+ADMIN > BOARD, card "Generate the 30 HD battle backgrounds": Generate all 30 pictures (or Generate and auto-approve what passes QA), then Approve or Reject each in the Art Library (Battle tab). Approve when the ground meets the backdrop about one third down and the bottom two thirds is open ground. Each approval is baked into bgs/hd by itself.
+
+## 6. Places
+
+| File | Game key (BG_FILES) | Used by |
+|---|---|---|
+| 01-pond-town | pond | Pond fights; every Long Island outdoor map and house interior without its own picture; Battle Lab |
+| 02-griffith-park | griffith | Every Los Angeles outdoor map without its own picture |
+| 03-school-classroom | classroom | School and school yard |
+| 04-school-cafetorium | cafe | Cafetorium |
+| 05-library-stacks, 06-library-reading-room | stacks, readroom | Hush Library |
+| 07-moon-club, 08-moon-club-dome | club, dome | Moon Club |
+| 09-car-barn, 10-boiler-room | barn, boiler | LA car barn |
+| 11-terminal-zero, 12-gate-zero | term, gate | Airport |
+| 13-studio-backlot, 14-soundstage | lot, stage | Studio |
+| 15-oak-park, 16-inside-the-oak, 17-oak-crown-canopy | park, oak, canopy | The great oak |
+| 18-dinner-table | none today | The file exists but no map picks it. The install session wires it to the final dining-room fight if one still exists, else purges it. |
+| 19 to 22 glass tower | tower, towerarch, vault, pinnacle | Chapters 17, 18 |
+| 23a, 23b forever engine | engine, engine_calm | Chapter 20 |
+| 24-sorting-hall | sorting | Chapter 19 |
+| 25-subway-tunnel, 26-subway-chamber | subway, chamber | Chapter 13 |
+| 27-terminal-infinity, 28-flight-zero-cabin | infinity, cabin | Chapter 11 |
+| 29-grump-hollow | hollow | Grump Hollow |
+
+Not in this set (a later step, ask Tom first): the other Long Island outdoor areas (Square, Rivituso Row, Cattail Pier, Whispering Marsh, Sundial Hollow) still share Pond Town.
+
+## 7. Install (card c-bghd-install, after Tom approves)
+
+1. `engine/battle-draw.js`: read `bgs/hd/` and load ONLY the fight's picture when a fight starts (today all 30 load at boot; at 2048 x 1152 that is about 280 MB decoded, too much for a phone). Keep a dark fill while it loads. A place whose HD picture is not approved yet keeps its old picture until it is.
+2. `engine/battle-state.js` battleFit: let the canvas follow the screen's device pixels up to about 3600 wide on the Duo (cap 1920 today), then measure frame time in a fight at 951 x 648 with device scale 3; if it drops, settle on the highest cap that holds.
+3. Look at every approved picture with `tools/battle-zones/overlay.py` and in a real fight at 951 x 648, 867 x 669 and 1440 x 900; a picture whose ground line misses by more than about 5% of the height is named to Tom for a remake (the prompt is fixed by the smallest change).
+4. Purge (Tom 11-05): the old bgs/*.webp, the old BG_FILES paths, the "65% down" comment in battle-draw.js, `CLIP_PREVIEW_BG` in engine/art-clips.js if it points at an old file; grep for every old name.
+5. Tests: `python3 tools/battle_zones_test.py`, `python3 tools/b3_layout_test.py 951x648`, `python3 tools/smoke.py`.
