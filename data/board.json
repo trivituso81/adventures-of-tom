@@ -18344,7 +18344,7 @@
    "col": "prog",
    "theme": "Areas",
    "title": "Battle backgrounds: switch the game to the HD set",
-   "next": "Waits on t-bghd-gen (Tom approves the 30 pictures). Then: load only the fight's HD picture, raise the canvas cap for the Duo, check every picture against the zones, purge the old pictures (claude/battle-background-spec.md section 7).",
+   "next": "Shipped as bghdinst1: the battle screen loads only the fight's HD picture from bgs/hd, the canvas cap is 2816 (3600 dropped to 48 ms a frame headless), the old bgs pictures are purged. Tom's check is on card t-bghdplay.",
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02",
@@ -18369,12 +18369,17 @@
     {
      "d": "2026-12-02",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Installed in build bghdinst1: one HD picture loaded per fight, canvas cap 1920 to 2816, 30 old pictures purged. Source pictures are 2048 x 1152, not 2816 (enlarged at bake). Looked at all 30 on overlay sheets and in fights at 951 x 648 and 1440 x 900; zone, background and layout tests pass."
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukCdgJu8jKEXVXfCaZT",
-    "opening": "unknown"
-   }
+    "opening": "\"Read CLAUDE.md, card c-bghd-install in data/board.json and claude/battle-background-spec.md section 7, then do the install it describes. I approve full repo access\""
+   },
+   "after": "t-bghdplay"
   },
   {
    "id": "c-lambyhug2",
@@ -19455,6 +19460,26 @@
    "changed": "2026-12-02",
    "reruns": 1,
    "rerun_at": "2026-12-02T17:06:42+00:00"
+  },
+  {
+   "id": "t-bghdplay",
+   "title": "Look at the battle backgrounds on your Duo",
+   "theme": "Areas",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "next": "Open the game, RELOAD, then start any fight (ADMIN > BATTLE LAB, first fight, or a story fight). Look at: the picture is sharp on the unfolded Duo, the ground meets the backdrop about one third down, and monsters and family stand on open ground, not in water, behind desks or on a wall base. Pond Town, the classroom, the cafetorium, the library, the car barn, the moon club dome and Old Oak Park are the ones most likely to show furniture low in the picture. Report any picture that looks wrong with the REPORT tab; each one is fixed by a crop (a lift), not a new picture.",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Added with c-bghd-install (build bghdinst1)."
+    }
+   ]
   }
  ],
  "sessions": [
