@@ -16,6 +16,23 @@
    "script": "[six-year-old, bubbly, annoucing] Ice cream for [shouting, cheeful, emphasized]EEEVERYBODY!",
    "at": 1796176417777,
    "rid": "r1796176417777-6jj"
+  },
+  {
+   "kind": "tts",
+   "line": "b|rose|Sharing is caring!",
+   "voice_id": "ocZQ262SsZb9RIxcQBOj",
+   "fallback_ids": [],
+   "text": "[six-year-old, teaching] Sharing is caring!",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.85,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[six-year-old, teaching] Sharing is caring!",
+   "at": 1796176431078,
+   "rid": "r1796176431078-11g"
   }
  ],
  "cancel": []
