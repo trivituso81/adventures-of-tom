@@ -16720,8 +16720,8 @@
    "lane": "claude",
    "col": "up",
    "theme": "Voice Clips",
-   "count": 6,
-   "title": "Merge 6 new voice takes",
+   "count": 8,
+   "title": "Merge 8 new voice takes",
    "next": "New voice takes were saved on branch takes. Merge them into the game.",
    "prompt": {
     "what": "Merges the voice takes you recorded on your phone.",
@@ -16740,6 +16740,10 @@
     {
      "d": "2026-12-01",
      "t": "Added by board-sync: new files on branch takes."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "2 more take file(s) arrived."
     },
     {
      "d": "2026-12-01",
@@ -16829,7 +16833,7 @@
   {
    "id": "t-sharesies-puff",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "pictures",
    "title": "Make and approve the smoke puff picture for Ms. Cathy",
@@ -16861,14 +16865,19 @@
     {
      "d": "2026-12-01",
      "t": "Made by sharesiesback for Tom's smoke request (12-01 18:18)."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Done by the board: you approved stage-cathy-puff in the Art Library."
     }
-   ]
+   ],
+   "done": "2026-12-01"
   },
   {
    "id": "c-sharesies-smokebake",
    "tag": "sharesiessmoke",
    "lane": "claude",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle Animations",
    "title": "Ms. Cathy appears and leaves in a puff of smoke",
    "next": "Waits for your approval of the smoke puff picture (card t-sharesies-puff). Then puts it in the move in place of the sparkle, tuned, and hands you a play card.",
@@ -16880,6 +16889,10 @@
     {
      "d": "2026-12-01",
      "t": "Made by sharesiesback."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Unblocked: Make and approve the smoke puff picture for Ms. Cathy is done."
     }
    ],
    "prompt": {
@@ -16890,8 +16903,7 @@
     "model": "Claude Sonnet 5.5 (row B: the list is written and the tests catch a missed reference)",
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md, card c-sharesies-smokebake in data/board.json and the sharesiesback entry of docs/CHANGES.md. Your first push is the commit \"board: start c-sharesies-smokebake\". Tom approved the Art Library entry stage-cathy-puff (card t-sharesies-puff); the art-bake Action bakes it to art/stage/cathy-puff.webp and data/stage/cathy-puff.js (pull main and check both exist; if not, stop and write that on the card). In data/moves/move-giddyup-tata-launch.json: add the object cathy/puff to assembly.stage.objects (entry stage-cathy-puff, the same prompt file, size about Ms. Cathy's height or larger so it hides her while she appears and leaves), set guests.cathy.sparkle to cathy/puff, and remove the object rose/sugarburst if nothing else uses it in this move. The engine draws a guest's sparkle additively and for 0.5 s (engine/b3-stage.js, case 'guest', the `sparkle` helper): add guest fields sparkle_blend (default add; the puff uses normal) and sparkle_dur (the puff about 0.9 s, growing then fading, with Ms. Cathy appearing as it covers her and disappearing under it on the way out), add them to tools/movebench/schema.py and docs/MOVE_FILES.md, and use a soft thud or poof sound if one already exists in the game's sound list (no new sound). Add the script tag data/stage/cathy-puff.js?v=sharesiessmoke to index.html. Look at frames in portrait and landscape (the probe pattern in claude/ or tools/movebench/golden.py with B3BENCH) at the arrival, the toss and the leave; check she never overlaps a monster and the move stays at 7 s or less. Run python3 -I tools/movebench/assembly_test.py, spec_test (same failures as before only), node tools/b3-sim.js check, python3 tools/smoke.py, bundle.py and build_map.js, board_check. Write ## sharesiessmoke in docs/CHANGES.md, ship with python3 tools/ship.py sharesiessmoke, add a Tom play card t-sharesies-play2 (ask animations: play Chocolate Sharesies in the Battle Guide and look at Ms. Cathy's smoke and distance) and set it as this card's `after` (it now says \"nothing for Tom: end\" until you do). Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "waiting_on": "tom"
+   }
   },
   {
    "id": "t-deckfit2-fyi",
@@ -25451,11 +25463,13 @@
    "takes/20261202T023013-2je/part-001.json",
    "takes/20261202T023013-2je/state.json",
    "takes/20261202T023628-vfy/part-001.json",
-   "takes/20261202T023628-vfy/state.json"
+   "takes/20261202T023628-vfy/state.json",
+   "takes/20261202T024028-0ik/part-001.json",
+   "takes/20261202T024028-0ik/state.json"
   ]
  },
- "synced": "ca0d6ed6af25adc2018d3fd7704e51af467fc288",
- "synced_at": "2026-12-02T02:39:53+00:00",
+ "synced": "28764b7bcfcc2f89625aba20f2bb18633fb53aa0",
+ "synced_at": "2026-12-02T02:44:33+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
