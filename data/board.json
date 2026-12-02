@@ -16179,8 +16179,8 @@
    "created": "2026-12-01",
    "changed": "2026-12-01",
    "chat": {
-    "url": "",
-    "opening": "not started"
+    "url": "https://claude.ai/code/session_01RXeukGDVdCX2Zo22EAxH5e",
+    "opening": "\"Read CLAUDE.md and claude/handoff-rules.md, then card c-deckfit2\""
    },
    "prompt": {
     "what": "Further layout revisions to the battle ability list, from Tom's notes pasted under the prompt.",
@@ -16195,6 +16195,10 @@
     {
      "d": "2026-12-01",
      "t": "Tom (16:20): \"give me a new prompt kick off further revisions in a new thread\""
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom (16:44) sent 13 notes: vibe icons in the Art Library, rank stars, MAIN and MINOR, simpler BASIC tag, no Choose an ability line, nothing selected at turn start, green glow on Basic pep, centred Use, icon mapping bug, scroll description, locked slots, taller selected row, no Details toggle."
     }
    ]
   },
