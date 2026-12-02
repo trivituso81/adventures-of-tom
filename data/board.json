@@ -18895,6 +18895,62 @@
      "t": "Added by c-learnupplay's builder c-learnup1 (build learnup1)."
     }
    ]
+  },
+  {
+   "id": "c-capbanner",
+   "tag": "capbanner1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Capstone banners like Ice Cream Fling (not Rose)",
+   "next": "Build it: every family Capstone but Rose's opens with the Ice Cream Fling cut-in (band, storybook lettering, banner sound, 1.5 s) with the mover's bust cut from their approved Hero picture and the move's name; the move starts after the banner.",
+   "blocks": [],
+   "after": "t-capbanner-look",
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "prompt": {
+    "what": "A 1.5 s Ice Cream Fling style banner before all 27 Capstones of Tom, Grace, Amy, Boppy, Deedee, Justin, Olivia, TNB and Nara.",
+    "before": [
+     "Nothing: this card needs nothing from you first."
+    ],
+    "model": "Claude Opus 5.5 (an engine rule across every Capstone, timing records to re-record)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, card c-capbanner in data/board.json and the capbanner1 entry of docs/CHANGES.md, then finish what the card's next step says is left. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Tom (06:14): \"All capstones should have a banner like roses ice cream fling. Make this change for all characters and capstones but skip rose since hers are being handled in another conversation.\""
+    }
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukEqXF2WJxoNU3fJAau",
+    "opening": "\"All capstones should have a banner like roses ice cream fling\""
+   }
+  },
+  {
+   "id": "t-capbanner-look",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "fyi": true,
+   "title": "Look at the new Capstone banners",
+   "next": "Open ADMIN > BATTLE GUIDE > Animations and open Konami Code (Tom), Regional Championship Freestyle (Olivia, a long name on two lines) and “Don’t Leave Me!” Meltdown (Nara). Each preview opens with the slanted banner: the person's face and shoulders on the left, the move's name in big lettering, the banner sound, for 1.5 s, then the move. Tap All good, or Something is wrong and say what you saw (the face picture, the name, the length).",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukEqXF2WJxoNU3fJAau",
+    "opening": "\"All capstones should have a banner like roses ice cream fling\""
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Made by c-capbanner (capbanner1)."
+    }
+   ]
   }
  ],
  "sessions": [
