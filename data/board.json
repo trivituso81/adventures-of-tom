@@ -18087,7 +18087,7 @@
   {
    "id": "t-rowcol1-play",
    "lane": "tom",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle System",
    "ask": "play",
    "where": "phone",
@@ -18120,9 +18120,12 @@
     {
      "d": "2026-12-02",
      "t": "Fixed in build fix-rowcol1-play (card c-fix-rowcol1-play): slanted lines, one per row. Look again."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Unblocked: Fix: party lineup in battle, everyone mostly visible is done."
     }
-   ],
-   "waiting_on": "claude"
+   ]
   },
   {
    "id": "c-grow2",
@@ -19152,7 +19155,7 @@
    "id": "c-fix-rowcol1-play",
    "tag": "fix-rowcol1-play",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "fix": true,
    "theme": "Battle System",
    "title": "Fix: party lineup in battle, everyone mostly visible",
@@ -19190,6 +19193,10 @@
     {
      "d": "2026-12-02",
      "t": "Fix: the party now stands in slanted lines, one line per row, so nobody stands directly in front of anybody. Default four all in Front: every box shows 81% or more (rowcol1: Grace 28%, Rose 17%). Back row members form a second slanted line to the right. Feet stay on the painted floor. Your look is the card Look at the party lineup in battle. Test: node tools/b3_lineup_test.js. Also found: Amy, Justin, Olivia and Boppy are drawn too small on the battle screen (new card c-b3famsize)."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as fix-rowcol1-play: the party stands in slanted lines, one per row, so everyone shows"
     }
    ],
    "prompt": {
@@ -19200,7 +19207,8 @@
     "model": "Claude Sonnet 5.5 (row C: one engine function, screenshots and a test catch mistakes)",
     "effort": "medium (the place to change is known: b3StoryFormation in engine/b3-book.js)",
     "text": "Read CLAUDE.md and card c-fix-rowcol1-play in data/board.json (Tom's words are in reports). Your first push is the commit board: start c-fix-rowcol1-play. Change the party's standing spots on the new battle screen (b3StoryFormation in engine/b3-book.js) so every member is mostly visible in the default lineup, Front and Back row still readable. Look at 951 x 648, 1440 x 900, iPhone upright and iPhone sideways, run python3 tools/b3_layout_test.py and python3 tools/smoke.py, write the docs/CHANGES.md heading fix-rowcol1-play, then python3 tools/ship.py fix-rowcol1-play. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-02"
   },
   {
    "id": "t-svc-voice-gen",
@@ -19333,6 +19341,20 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukD2j8fPiiw4XGWJmXX",
+   "title": "Battle screen: party in vertical lines by Front/Back row",
+   "first": "2026-12-02T00:06:52-08:00",
+   "last": "2026-12-02T07:15:16-08:00",
+   "tags": [
+    "rowcol1",
+    "fix-rowcol1-play"
+   ],
+   "cards": [
+    "c-rowcol1",
+    "c-fix-rowcol1-play"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukEKo5BjRrH6ey3djVt",
    "title": "Write chapter 20 script from scratch",
    "first": "2026-12-02T06:22:41-08:00",
@@ -19392,19 +19414,6 @@
    ],
    "cards": [
     "c-ch12write"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukD2j8fPiiw4XGWJmXX",
-   "title": "Battle screen: party in vertical lines by Front/Back row",
-   "first": "2026-12-02T00:06:52-08:00",
-   "last": "2026-12-02T06:43:56-08:00",
-   "tags": [
-    "rowcol1"
-   ],
-   "cards": [
-    "c-rowcol1",
-    "c-fix-rowcol1-play"
    ]
   },
   {
@@ -28064,8 +28073,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "de3eab2daa9567ecc73a09db8362efaec7ed214d",
- "synced_at": "2026-12-02T14:55:21+00:00",
+ "synced": "313ef4f80dd321838cb32971cc05503b9fcd8350",
+ "synced_at": "2026-12-02T15:16:10+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
