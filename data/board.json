@@ -17201,7 +17201,7 @@
    "title": "Write chapter 6 script from scratch",
    "theme": "Story and Dialogue",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "next": "Shipped ch6write: claude/story-ch06-draft1.md (66 spoken lines in 12 scenes, voice scripts, facts table, NEW ART list, neighbors reconciled with the chapter 4, 5 and 7 drafts, carry list for chapter 7). Pitches in claude/story-ch06-pitches.md, candidates and the fresh reviewer's two rounds in claude/ch6-candidates.md and claude/ch6-review.md. Nothing built into the game. Next: the continuity pass after the last chapter, then the cutting pass.",
    "blocks": [],
    "created": "2026-12-01",
@@ -17222,6 +17222,10 @@
     {
      "d": "2026-12-02",
      "t": "Shipped ch6write: chapter 6 written from scratch. THE DISCOVERY (Nara drops the picnic coin for a throw, it rolls into the hole, the block breaks), then all six blocks opened with their own coins. A fresh reviewer judged 74 slots of candidates in two rounds (58 picked, 5 rewritten, 11 cut). Chapter 5's carry list honored (Rose puts in the kickball coin; the hole shown on screen first). Nothing for Tom. The card's `after` is \"nothing for Tom: end\" because board_check only accepts a card id or end; the next step (the continuity pass after the last chapter) is in `next`."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as ch6write: the chapter 6 script is written from scratch (pitches and draft 1); nothing is built into the game"
     }
    ],
    "prompt": {
@@ -17233,7 +17237,8 @@
     "effort": "high (a whole chapter written from scratch)",
     "text": "CHAPTER TO WRITE: 6\n\nWrite that chapter of The Adventures of Tom as a script, from scratch, in the same format as the locked chapter 2 script. Do not build it into the game. Several chapters are being written tonight in parallel conversations, one per chapter, so work only on your own chapter. Below, N is your chapter number and NN is the same number with two digits.\n\nDECISION (Tom, 2026-12-01): write the rest of the chapters now so the game and story structure are complete. Dialogue cuts and tightening are a second pass over all chapters after the last one is written. This replaces the 2026-11-17 rule \"no chapter 4 until 1 to 3 are played\". Tom is asleep and will not read your chapter tonight: never ask him anything, make every call yourself and record each one in your file. Do not touch locked chapters 1 to 3, any other chapter's files, or any game file (engine/, data/).\n\nBOARD: your card is c-chNwrite (Claude lane, tag chNwrite, Opus 5.5, effort high). If it already exists on main, use it and do not make a second one. Your first push is the commit \"board: start c-chNwrite\". Do not create a card for any other chapter.\n\nREAD FIRST (repo): CLAUDE.md; claude/story-next.md; claude/story-method-v2.md; claude/story-line-rules.md (rules 1 to 16 and \"The red pen pass\"); claude/tom-line-edits.md (his edits are the humor guide); claude/story-benchmark.md; claude/story-engine-capabilities.md; claude/story-thread.md (canon, it wins over everything else; sections 1 to 7, and the row or rows for your chapter); claude/story-ch02-pitches.md (the pitch format); claude/story-ch02-draft4.md and claude/story-ch03-draft1.md (the format and tone to match, and the carry list including PAY OFF the twos rule); claude/voice-studio.md. Read claude/story-chNN.md if it exists, for events, places, bosses and what is already built ONLY. Never reuse, reword or lightly adapt any of its dialogue.\nVoice Studio (the humor engine): read the live database with the artifact tools, slug 5b10727d-815c-473e-9bd4-38498079edde, collections voices and pairs plus the doc config/global. Use every speaker's sliders, signature moves, running bits, never/always rules and pair rules. TNB is written at Energy 3 (the database still says 1).\n\nCONTINUITY: if claude/story-ch(N-1)-draft1.md is on main, read it and honor its carry list. If it is not there (it is being written tonight in parallel), write from the Thread alone and record in a section \"Assumptions about the neighbors\" what you assumed the previous chapter ended with and what the next one needs. A continuity pass after all chapters reconciles them.\n\nSTEPS\n1. Write claude/story-chNN-pitches.md as a table like the chapter 2 pitches: about 10 scenes, what happens, the one funny thing in each, and a \"what I am deliberately not doing\" list.\n2. Write the dialogue with the method v2 loop: at least 3 candidates per exchange, each joke built from a named move's mechanism plus this scene's own content (never copy an approved sample). Then a SEPARATE reviewer agent with fresh context scores every candidate against line rules 1 to 16, the speaker's Never rules, the benchmark and Tom's edits. Rewrite rejected slots until they pass.\n3. Apply the line rules and Tom's edits WHILE writing (every joke works in spoken words alone, no line without a joke or a job, Tom reacts once, no verbosity), but do NOT run a separate red pen pass. Target 60 to 75 spoken lines.\n4. Assemble claude/story-chNN-draft1.md in the format of story-ch02-draft4.md: status header, what happens, what the family knows at the end, scenes with action lines and dialogue, delivery notes, voice scripts tagged as in that file, a facts table. Action lines use only what claude/story-engine-capabilities.md allows; anything else is tagged NEW ART with its cost.\n5. End the file with a carry list for chapter N+1.\n6. Add the docs/CHANGES.md heading, run python3 tools/art-library/bump_tags.py chNwrite --base origin/main, then python3 tools/board_check.py --push chNwrite. The card's `after` is \"nothing for Tom: continuity pass after the last chapter\".\n\nPUSH: other sessions push to main at the same time. Fetch and rebase before every push. On a conflict in data/board.json, docs/CHANGES.md or data/build-history.js, take upstream and re-apply only your own change (for build history run bump_tags again). Never push conflict markers.\n\nEND: write the result onto your card, then tell Tom in two lines what you did and that nothing is needed from him. No em dashes anywhere. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "done": "2026-12-02"
   },
   {
    "id": "c-ch10write",
@@ -18056,6 +18061,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukERrxVPt44E6mFAh7R",
+   "title": "Write chapter 6 script from scratch",
+   "first": "2026-12-01T23:40:19-08:00",
+   "last": "2026-12-02T00:18:27-08:00",
+   "tags": [
+    "ch6write"
+   ],
+   "cards": [
+    "c-ch6write"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGq3n1yeZXNuPRp7yK",
    "title": "Battle backgrounds: HD set and one ground rule",
    "first": "2026-12-02T00:06:22-08:00",
@@ -18202,16 +18219,6 @@
    ],
    "cards": [
     "c-winitem1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukERrxVPt44E6mFAh7R",
-   "title": "Write chapter 6 script from scratch",
-   "first": "2026-12-01T23:40:19-08:00",
-   "last": "2026-12-01T23:40:19-08:00",
-   "tags": [],
-   "cards": [
-    "c-ch6write"
    ]
   },
   {
@@ -26592,8 +26599,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "654f8f008f69b854d2178de2391b2d45ea70b918",
- "synced_at": "2026-12-02T08:17:25+00:00",
+ "synced": "0a5fefc990f9f42d257edf7d5beb49b8a4ea0ba5",
+ "synced_at": "2026-12-02T08:18:38+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
