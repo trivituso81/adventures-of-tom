@@ -17574,8 +17574,14 @@
     {
      "d": "2026-12-01",
      "t": "Tom (19:41): \"My message is the explicit go to build all four moves into the game.\" Make sheet committed as claude/prankster-make-sheet.md."
+    },
+    {
+     "at": "2026-12-01T21:30:00Z",
+     "by": "claude",
+     "text": "prankster2a shipped: Sneaky Nose Boop and Supersonic Raspberry as parts (stand-in rings until R1 arrives)."
     }
-   ]
+   ],
+   "after": "nothing for Tom: c-prankster2 (parts prankster2b and prankster2c ship next)"
   },
   {
    "id": "t-prank-make",
