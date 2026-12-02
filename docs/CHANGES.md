@@ -1,3 +1,8 @@
+## prankster2c (2026-12-01): Mega Whoopee-Cushion Trap is a 10 second full-screen Capstone from Tom's slide, brace and pose videos
+
+Card c-prankster2 (part 3 of 3). Timeline (10.0 s): lights down to a spotlight on Rose (0.6 s), the slide video (2.4 s, "Everybody sit down!"), the giant cushion crosses the screen on the monsters' lane (1.4 s), the brace video (1.4 s), the blast at 5.8 s (monsters squash down onto it, spring back and wobble; PFFFFRT!, white flash, shake), the pose video (1.6 s, "Master of mischief!", MASTER OF MISCHIEF tag), lights up. Never two body clips back to back: the game's beats sit between them. New lines `rose.whoopee_sit` and `rose.whoopee_pose` are wired (bake list).
+- **Engine seam added: none.** The existing `dim` (solo), `spot`, `cross`, `foe` squash, `flash`, `shake`, `words` and part `start` times express every beat. The cushion is the existing `art/raw/stage/rose-whoopee.png`; the old setpiece plays only when the clips are missing.
+- **Not as sheeted:** the cushion crosses on the monsters' lane and then the monsters squash (it is not drawn under each one), and the pose video Tom sent is a laugh rather than the proud fists-on-hips pose, so the pose is the closest of his takes.
 ## prankster2b (2026-12-01): Backup-Lamby Bait & Switch: the leap-out turn plays as parts from Tom's video; two lines wired
 
 Card c-prankster2 (part 2 of 3). Next turn: smoke puff and run in, Tom's leap-out video (`rose_prank_leapout`, mouth on BOOOOO!), the hit, run home and a closing puff; the game draws the puffs (Cathy's approved smoke), the BOOOOO! text, the freeze, the shake and the knock-back. New lines `rose.bait_lob` "Shh, stay put, Lamby!" (spoken as the lamb is placed) and `rose.bait_boo` "BOOOOO!" are wired (bake list).

@@ -17552,7 +17552,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Build Rose's four Prankster moves from Tom's own clips",
-   "next": "In progress: building the moves in three ships (prankster2a, prankster2b, prankster2c). Missing from Tom's upload: clip 3 (the bait lob), picture P1, picture B1 (Backup Lamby sitting) and picture R1 (sound rings).",
+   "next": "Shipped: prankster2a (Sneaky Nose Boop, Supersonic Raspberry), prankster2b (Bait & Switch next turn), prankster2c (Capstone). Still waiting on Tom's files: the bait lob clip, pictures P1, B1 (Backup Lamby sitting) and R1 (sound rings; a stand-in is in the game). When they arrive: bake the lob clip with --erase white:<frame>, replace art/raw/stage/rose-backuplamby.png and rose-ripple.png, build the first turn of Bait & Switch. The Bait & Switch kit description still says the worn Lamby hides; edit only when Tom says.",
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01",
@@ -17592,9 +17592,13 @@
     {
      "d": "2026-12-01",
      "t": "Part shipped as prankster2b: Backup-Lamby Bait & Switch: the leap-out turn plays as parts from Tom's video; two lines wired"
+    },
+    {
+     "d": "2026-12-01",
+     "t": "prankster2c shipped. Bake list: Pbbbbbt!, Shh, stay put, Lamby!, BOOOOO!, Everybody sit down!, Master of mischief!. unused_voice.py checks 3 and 4 were already non-zero before this work."
     }
    ],
-   "after": "nothing for Tom: c-prankster2"
+   "after": "t-prank-watch"
   },
   {
    "id": "t-prank-make",
@@ -17719,6 +17723,25 @@
     {
      "d": "2026-12-01",
      "t": "Added with c-cozyrosie3."
+    }
+   ]
+  },
+  {
+   "id": "t-prank-watch",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "fyi": true,
+   "title": "Watch Rose's four Prankster moves in the Battle Guide",
+   "next": "Open ADMIN > BATTLE GUIDE > Rose, then play each of these from its Build tab and Preview: Sneaky Nose Boop, Supersonic Raspberry, Backup-Lamby Bait & Switch (first turn is still the old video; the leap-out turn is new) and Mega Whoopee-Cushion Trap (about 10 seconds). Note anything that looks wrong with Something is wrong.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added with prankster2c: Tom's watch of the four built moves."
     }
    ]
   }

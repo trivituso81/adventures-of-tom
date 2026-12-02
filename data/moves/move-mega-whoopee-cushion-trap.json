@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:mega_whoopee_cushion_trap",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
    "clip": "rose_whoopee",
@@ -145,7 +145,200 @@
    {
     "fx": "setpiece_mega_whoopee_cushion"
    }
-  ]
+  ],
+  "assembly": {
+   "assembling": false,
+   "budget": 10.0,
+   "parts": [
+    {
+     "id": "slide",
+     "clip": "rose_prank_slide",
+     "budget": 2.4,
+     "at": "home",
+     "start": 0.6,
+     "marks": {
+      "say": {
+       "f": 0.1
+      },
+      "push": {
+       "f": 0.8
+      }
+     }
+    },
+    {
+     "id": "brace",
+     "clip": "rose_prank_brace",
+     "budget": 1.4,
+     "at": "home",
+     "start": 4.4,
+     "marks": {
+      "end": {
+       "f": 1.0
+      }
+     }
+    },
+    {
+     "id": "pose",
+     "clip": "rose_prank_pose",
+     "budget": 1.6,
+     "at": "home",
+     "start": 8.0,
+     "marks": {
+      "say": {
+       "f": 0.2
+      }
+     }
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "hits": [
+     "brace.end"
+    ]
+   },
+   "stage": {
+    "steps": [
+     {
+      "at": 0,
+      "do": "dim",
+      "amount": 0.7,
+      "in": 0.5,
+      "solo": true
+     },
+     {
+      "at": 0,
+      "do": "spot",
+      "amount": 0.8,
+      "in": 0.5
+     },
+     {
+      "at": 0.1,
+      "do": "sfx",
+      "sfx": "banner"
+     },
+     {
+      "at": "slide.say",
+      "do": "say",
+      "kind": "whoopee_sit"
+     },
+     {
+      "at": "slide.push",
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "id": "cushion",
+      "at": 3.0,
+      "do": "cross",
+      "asset": "rose/whoopee",
+      "from": "screen_left",
+      "to": "screen_right",
+      "lane": "foes",
+      "dur": 1.4
+     },
+     {
+      "at": {
+       "mark": "brace.end",
+       "plus": -0.3
+      },
+      "do": "foe",
+      "react": "squash",
+      "sy": 0.6,
+      "sx": 1.15,
+      "dy": 16,
+      "dur": 1.1,
+      "for_hit": 1
+     },
+     {
+      "at": "brace.end",
+      "do": "freeze",
+      "ms": 120,
+      "for_hit": 1
+     },
+     {
+      "at": "brace.end",
+      "do": "sfx",
+      "sfx": "thud"
+     },
+     {
+      "at": "brace.end",
+      "do": "flash",
+      "color": "#ffffff",
+      "dur": 0.5
+     },
+     {
+      "at": "brace.end",
+      "do": "shake",
+      "amp": 8,
+      "dur": 0.9
+     },
+     {
+      "at": "brace.end",
+      "do": "words",
+      "text": "PFFFFRT!",
+      "where": "screen_center",
+      "size": 4,
+      "color": "#ffb3d9",
+      "hold": 1.4
+     },
+     {
+      "at": "brace.end",
+      "do": "glow",
+      "on": "each_target",
+      "color": "#ffb3d9",
+      "dur": 1.0
+     },
+     {
+      "at": {
+       "mark": "brace.end",
+       "plus": 1.2
+      },
+      "do": "foe",
+      "react": "knock",
+      "px": 10,
+      "for_hit": 1
+     },
+     {
+      "at": "pose.say",
+      "do": "say",
+      "kind": "whoopee_pose"
+     },
+     {
+      "at": "pose.say",
+      "do": "words",
+      "text": "MASTER OF MISCHIEF",
+      "where": "over:self",
+      "size": 2,
+      "color": "#fff1cb",
+      "hold": 1.5
+     },
+     {
+      "at": 9.6,
+      "do": "dim",
+      "amount": 0,
+      "out": 0.4
+     },
+     {
+      "at": 9.6,
+      "do": "spot",
+      "amount": 0,
+      "out": 0.4
+     }
+    ],
+    "objects": {
+     "rose/whoopee": {
+      "name": "Whoopee cushion",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "sw": 0.35
+      },
+      "entry": "stage-rose-whoopee",
+      "prompt": "tools/art-library/prompts/stage-rose-whoopee-v1.txt"
+     }
+    }
+   }
+  }
  },
  "draft": null,
  "finished": null,
@@ -167,6 +360,12 @@
    "at": "2026-12-01T03:20:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-01T22:20:00Z",
+   "by": "claude",
+   "what": "prankster2c: the Capstone as ten seconds of parts: lights down, Tom's slide video, the cushion crosses under the monsters, brace video, the blast (monsters squash down, spring back and wobble), pose video with the MASTER OF MISCHIEF tag, lights up. Same cushion picture, no new seam."
   }
  ]
 }
