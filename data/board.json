@@ -18341,7 +18341,7 @@
    "id": "c-bghd-install",
    "tag": "bghdinst1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Areas",
    "title": "Battle backgrounds: switch the game to the HD set",
    "next": "Waits on t-bghd-gen (Tom approves the 30 pictures). Then: load only the fight's HD picture, raise the canvas cap for the Duo, check every picture against the zones, purge the old pictures (claude/battle-background-spec.md section 7).",
@@ -18365,8 +18365,16 @@
     {
      "d": "2026-12-02",
      "t": "Unblocked: Generate the 30 HD battle backgrounds is done."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Started: the conversation claimed this card."
     }
-   ]
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukCdgJu8jKEXVXfCaZT",
+    "opening": "unknown"
+   }
   },
   {
    "id": "c-lambyhug2",
@@ -19434,6 +19442,16 @@
    ],
    "cards": [
     "c-sundaestack-purge"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukCdgJu8jKEXVXfCaZT",
+   "title": "Battle backgrounds: switch the game to the HD set",
+   "first": "2026-12-02T09:04:58-08:00",
+   "last": "2026-12-02T09:04:58-08:00",
+   "tags": [],
+   "cards": [
+    "c-bghd-install"
    ]
   },
   {
@@ -28221,8 +28239,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "5fde9f37558ecffaf8b75ce584b6792370a4b2c9",
- "synced_at": "2026-12-02T17:04:45+00:00",
+ "synced": "1b19002e1488142cb5ecf2b8b8f8119d84a35061",
+ "synced_at": "2026-12-02T17:05:43+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
