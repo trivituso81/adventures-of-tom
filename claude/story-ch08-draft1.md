@@ -348,3 +348,12 @@ Scene 11
 | Chapter 12 | The Thread freezes Mr. Washington, Doña Carmen and the Alvarez family on this street. The Alvarez family has not been seen in any chapter; chapter 12 must introduce them in its own scene (rule 10) or a Los Angeles chapter before it must give them a reason to be on screen |
 | Old Ironbelly | An ordinary cold oven now. He stands with the gold knight only if the Thread's Long Island rule is read to include Los Angeles bosses; it is not (chapters 13 and 14 wake the Long Island bosses). Leave him cold |
 | PAY OFF the twos rule | Done once here (Tom will not go ahead without TNB, and loses time to a turntable lap). Chapter 14's broken rule is still owed |
+
+## Known mismatches with claude/story-ch09-draft1.md (it reached main just before this chapter shipped; for the continuity pass, nothing changed here)
+| Point | Chapter 8 | Chapter 9 as written |
+|---|---|---|
+| The man's description | The family already has one at the end of chapter 8: one man, a wool coat, a white rental car with an airport sticker. Grace heard it on the call ("You SAW him?") | Assumes no description yet; Grace's "A MAN?! I KNEW it." The chapter 9 draft says it becomes a confirmation if chapter 8 gave one. "Long coat" and "wool coat" are the same coat |
+| The hook | Deedee's text: Aunt Ellie drove past the Moon Club after dinner and the whole sign has gone grey | Assumes no hook from chapter 8 and offers to swap in its own (the lit dome) or join them. Pick one |
+| Bulbs | "That's eight" (all bulbs so far) | The ninth is the Moon Club's: agrees |
+| Grace's record | "chart" (as chapter 7 says) | "list". Pick one |
+
