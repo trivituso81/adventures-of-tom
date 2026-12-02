@@ -19737,6 +19737,35 @@
      "t": "Created by the sfx2 session: the two ElevenLabs sounds are in the game and Tom listens to them."
     }
    ]
+  },
+  {
+   "id": "c-labstay",
+   "tag": "labstay",
+   "title": "Stay inside the Battle Lab until Tom backs out",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-02",
+   "fix": true,
+   "next": "Shipped as labstay: Solo and test fights opened from battle-lab.html now go Back to that page (Back from the Solo fighter list, and the end of a test fight). Solo's Vibe list after a Solo fight is unchanged.",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGNw95QwBG9qBJNP8a",
+    "opening": "\"But now, when I click on battle labs, instead of it bringing me or keeping me within the battle labs UI\""
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Tom (2026-12-02): \"when I click on battle labs ... it like brings me back to the welcome screen menu. But once you enter battle labs, the only way you should go back to the main game screen or those gear screens is if the user manually does so in the top left corner\". Caused by gearmenu: the gear menu now opens battle-lab.html, but Solo and test fights returned to the in-game lab list on the welcome screen."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as labstay: links on battle-lab.html carry &from=lab; Back from the Solo fighter list and the end of a test fight return to battle-lab.html. Its top-left Admin link and the difficulty toggles are unchanged."
+    }
+   ],
+   "after": "nothing for Tom: end"
   }
  ],
  "sessions": [

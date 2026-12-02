@@ -66,7 +66,7 @@ function toggles(){
  });
 }
 function link(name,sub,q,id){
- var a=el('a','btn','<b>'+esc(name)+'</b><span>'+esc(sub)+'</span>');a.href='index.html?go='+q;if(id)a.id=id;
+ var a=el('a','btn','<b>'+esc(name)+'</b><span>'+esc(sub)+'</span>');a.href='index.html?go='+q+'&from=lab';if(id)a.id=id;
  a.onclick=function(){save(diff());};   // the pick is written even when it is only the default, so the game starts on what the page shows
  return a;
 }

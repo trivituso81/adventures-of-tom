@@ -115,6 +115,7 @@ SPLASH_PARENT.solo='lab'; SPLASH_PARENT.soloVibe='solo';
 // Back on the Battle Lab list after a fight (win, lose or EXIT); after a Solo fight, on that fighter's Vibe list with the same Vibe picked.
 function b3LabBack() {
   const el=$('splash'); if(!el) return;
+  if(splash.labPage&&!splash.solo) { splashToLabPage(); return; }   // a test fight opened from battle-lab.html ends back on that page
   el.hidden=false; el.classList.remove('out');
   splash.active=true;
   const S=splash.solo; splash.solo=null;

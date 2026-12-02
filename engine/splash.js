@@ -42,7 +42,7 @@ function startSplash() {
   // index.html?admin=1 (the Area Builder's Exit from its first screen) opens the Welcome screen on the ADMIN list with ADMIN highlighted.
   try{ if(new URLSearchParams(location.search).get('admin')) { splashSetMode('admin',0); history.replaceState(null,'',location.pathname); } }catch(e){}
   // index.html?go=<name> (admin.html, adminhub1) opens one admin tool straight away; an unknown name opens the ADMIN list.
-  try{ const q=new URLSearchParams(location.search),go=q.get('go'); if(go) { history.replaceState(null,'',location.pathname); splashGoTool(go,q.get('i'),{move:q.get('move'),act:q.get('act')}); } }catch(e){}
+  try{ const q=new URLSearchParams(location.search),go=q.get('go'); if(go) { history.replaceState(null,'',location.pathname); splashGoTool(go,q.get('i'),{move:q.get('move'),act:q.get('act'),from:q.get('from')}); } }catch(e){}
   if(!splash.wired) {
     splash.wired=true;
     splashWire(el.querySelector('.sp-choices'));
@@ -59,6 +59,8 @@ function splashWire(box) {
 }
 function splashGoTool(name,arg,extra) {
   const n=Number(arg);
+  // gearmenu3: a fight or the Solo picker opened from battle-lab.html (&from=lab) goes back to that page, never to the welcome screen's lists.
+  splash.labPage=(name==='solo'||name==='new')&&!!extra&&extra.from==='lab';
   // battle-lab.html (battlelab2): each fight on that page opens straight into the fight on the difficulty it saved: new = a Battle Lab
   // fight (B3_LAB index), solo = the Solo fighter picker (engine/b3-lab.js).
   // battle-guide.html's See it in a fight: &move=<skill id> or &act=<monster id>:<act id> (engine/b3-lab.js b3LabFirst)
@@ -260,7 +262,14 @@ function splashPick(i) {
 }
 // Open a submenu (remembers where to land when coming back).
 function splashOpen(mode) { sfx.select(); splashSetMode(mode); }
+// The Battle Lab page (battle-lab.html), the one place Back from Solo and the end of a test fight lead when they were opened from it.
+function splashToLabPage() {
+  sfx.move(); splash.active=false;
+  $('splash').classList.add('out');
+  setTimeout(()=>{ location.href=new URL('battle-lab.html',location.href).href; },250);
+}
 function splashBack() {
+  if(splash.labPage&&splash.mode==='solo') { splashToLabPage(); return; }
   if(splash.mode==='ask') { const b=(splash.list||[]).find(c=>c.cls==='back'); if(b) b.act(); return; }
   const up=SPLASH_PARENT[splash.mode]; if(!up) return;
   const from=splash.mode; sfx.move();
