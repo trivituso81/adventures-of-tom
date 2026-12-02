@@ -19867,7 +19867,11 @@
     }
    ],
    "created": "2026-12-02",
-   "changed": "2026-12-02"
+   "changed": "2026-12-02",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDXMKfriFUmmM6Mngh",
+    "opening": "unknown"
+   }
   }
  ],
  "sessions": [
@@ -19929,6 +19933,29 @@
    ],
    "cards": [
     "c-sundaestack-purge"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukDXMKfriFUmmM6Mngh",
+   "title": "Merge Tom's recorded Rose and family clips (11 of 12)",
+   "first": "2026-12-01T18:00:19-08:00",
+   "last": "2026-12-02T11:56:56-08:00",
+   "tags": [
+    "vlmerge1",
+    "nerdsline1",
+    "cathyvoice1",
+    "cathyvoice2",
+    "voice",
+    "vlmerge2",
+    "vlmerge3"
+   ],
+   "cards": [
+    "c-vlmerge1",
+    "c-nerdsline1",
+    "c-cathyvoice1",
+    "c-cathyvoice2",
+    "b-vlmerge2",
+    "b-vlmerge3"
    ]
   },
   {
@@ -20553,27 +20580,6 @@
     "c-icfbanner",
     "c-icfcut",
     "c-icfcount"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDXMKfriFUmmM6Mngh",
-   "title": "Merge Tom's recorded Rose and family clips (11 of 12)",
-   "first": "2026-12-01T18:00:19-08:00",
-   "last": "2026-12-01T19:36:15-08:00",
-   "tags": [
-    "vlmerge1",
-    "nerdsline1",
-    "cathyvoice1",
-    "cathyvoice2",
-    "voice",
-    "vlmerge2"
-   ],
-   "cards": [
-    "c-vlmerge1",
-    "c-nerdsline1",
-    "c-cathyvoice1",
-    "c-cathyvoice2",
-    "b-vlmerge2"
    ]
   },
   {
@@ -28787,8 +28793,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "d65d6a77f164f1fd63703b292cafa14983e6d67c",
- "synced_at": "2026-12-02T19:54:54+00:00",
+ "synced": "5a6e52381d555100d91a6d7e42d5c7e49c7d5ac6",
+ "synced_at": "2026-12-02T19:57:56+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
