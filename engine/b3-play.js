@@ -103,7 +103,7 @@ function b3FreeSpot(f,back) {
 function b3LayoutAdd(key) {
   const F=B3.F,f=b3Unit(F,key),def=btBattleDef(MONSTERS[f.D.art||f.id]),base=def.scale||3,w=def.sprite[0].length,back=f.row==='back';
   const best=b3FreeSpot(f,back);
-  B3P.foe[key]={def,px:best[0],py:best[1],sc:Math.max(base*.7,Math.min(base*1.3,58/w))*(back?.9:1)*(def.shrink||1)};   // an add is drawn small: 58 wide
+  B3P.foe[key]={def,px:best[0],py:best[1],sc:Math.max(base*.7,Math.min(base*1.3,58/w))*(back?.9:1)*(def.shrink||1)*(typeof B3_GROW!=='undefined'?B3_GROW:1)};   // an add is drawn small: 58 wide
   B3P.fa[key]={lunge:null,hurtUntil:0,shakeUntil:0,flashUntil:0,die:null,hold:0,born:B3P.t};
 }
 function b3FoeBox(key) { const L=B3P.foe[key],R=L.def.sprite,w=R[0].length*L.sc,h=R.length*L.sc,hov=(B3_FOE_LOOK[L.def.id]||{}).hover||0; return {x:L.px,y:L.py-hov,w,h}; }

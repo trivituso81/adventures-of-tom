@@ -17997,6 +17997,66 @@
     "effort": "high (a whole chapter written from scratch)",
     "text": "Write that chapter of The Adventures of Tom as a script, from scratch, in the same format as the locked chapter 2 script. Do not build it into the game. Several chapters are being written tonight in parallel conversations, one per chapter, so work only on your own chapter. Below, N is your chapter number and NN is the same number with two digits.\n\nDECISION (Tom, 2026-12-01): write the rest of the chapters now so the game and story structure are complete. Dialogue cuts and tightening are a second pass over all chapters after the last one is written. This replaces the 2026-11-17 rule \"no chapter 4 until 1 to 3 are played\". Tom is asleep and will not read your chapter tonight: never ask him anything, make every call yourself and record each one in your file. Do not touch locked chapters 1 to 3, any other chapter's files, or any game file (engine/, data/).\n\nBOARD: your card is c-ch9write (Claude lane, tag ch9write, Opus 5.5, effort high). If it already exists on main, use it and do not make a second one. Your first push is the commit \"board: start c-ch9write\". Do not create a card for any other chapter.\n\nREAD FIRST (repo): CLAUDE.md; claude/story-next.md; claude/story-method-v2.md; claude/story-line-rules.md (rules 1 to 16 and \"The red pen pass\"); claude/tom-line-edits.md (his edits are the humor guide); claude/story-benchmark.md; claude/story-engine-capabilities.md; claude/story-thread.md (canon, it wins over everything else; sections 1 to 7, and the row or rows for your chapter); claude/story-ch02-pitches.md (the pitch format); claude/story-ch02-draft4.md and claude/story-ch03-draft1.md (the format and tone to match, and the carry list including PAY OFF the twos rule); claude/voice-studio.md. Read claude/story-ch09.md if it exists, for events, places, bosses and what is already built ONLY. Never reuse, reword or lightly adapt any of its dialogue.\nVoice Studio (the humor engine): read the live database with the artifact tools, slug 5b10727d-815c-473e-9bd4-38498079edde, collections voices and pairs plus the doc config/global. Use every speaker's sliders, signature moves, running bits, never/always rules and pair rules. TNB is written at Energy 3 (the database still says 1).\n\nCONTINUITY: if claude/story-ch08-draft1.md is on main, read it and honor its carry list. If it is not there (it is being written tonight in parallel), write from the Thread alone and record in a section \"Assumptions about the neighbors\" what you assumed the previous chapter ended with and what the next one needs. A continuity pass after all chapters reconciles them.\n\nSTEPS\n1. Write claude/story-ch09-pitches.md as a table like the chapter 2 pitches: about 10 scenes, what happens, the one funny thing in each, and a \"what I am deliberately not doing\" list.\n2. Write the dialogue with the method v2 loop: at least 3 candidates per exchange, each joke built from a named move's mechanism plus this scene's own content (never copy an approved sample). Then a SEPARATE reviewer agent with fresh context scores every candidate against line rules 1 to 16, the speaker's Never rules, the benchmark and Tom's edits. Rewrite rejected slots until they pass.\n3. Apply the line rules and Tom's edits WHILE writing (every joke works in spoken words alone, no line without a joke or a job, Tom reacts once, no verbosity), but do NOT run a separate red pen pass. Target 60 to 75 spoken lines.\n4. Assemble claude/story-ch09-draft1.md in the format of story-ch02-draft4.md: status header, what happens, what the family knows at the end, scenes with action lines and dialogue, delivery notes, voice scripts tagged as in that file, a facts table. Action lines use only what claude/story-engine-capabilities.md allows; anything else is tagged NEW ART with its cost.\n5. End the file with a carry list for chapter N+1.\n6. Add the docs/CHANGES.md heading, run python3 tools/art-library/bump_tags.py ch9write --base origin/main, then python3 tools/board_check.py --push ch9write. The card's `after` is \"nothing for Tom: continuity pass after the last chapter\".\n\nPUSH: other sessions push to main at the same time. Fetch and rebase before every push. On a conflict in data/board.json, docs/CHANGES.md or data/build-history.js, take upstream and re-apply only your own change (for build history run bump_tags again). Never push conflict markers.\n\nEND: write the result onto your card, then tell Tom in two lines what you did and that nothing is needed from him. No em dashes anywhere. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "c-grow1",
+   "tag": "grow1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "night": false,
+   "title": "Battle: party and non-boss enemies 20% larger",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "next": "Shipped as build grow1: the family and every non-boss enemy are drawn 20% larger in battle; bosses unchanged. Look on Tom card t-grow1play.",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukEFLgu9HdjuyzVGE3d",
+    "opening": "\"Now that we've redone the battle area and we have so much more space, I think that enemies and party members can be 20% larger\""
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Tom: \"enemies and party members can be 20% larger than they currently are, with the exception of enemy bosses\"."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Built grow1: B3_GROW 1.2 on the family's storybook heights and on every non-boss enemy (and adds); bosses keep their size. Layout test passes at all 7 sizes."
+    }
+   ],
+   "prompt": {
+    "what": "Draws the family and non-boss enemies 20% larger in battle.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: one constant, a test catches mistakes)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and card c-grow1 in data/board.json. In engine/b3-book.js set B3_GROW to the number Tom asks for; run python3 tools/b3_layout_test.py and push as a new build. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "t-grow1play"
+  },
+  {
+   "id": "t-grow1play",
+   "title": "Look at the larger party and enemies in battle",
+   "theme": "Battle System",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "fyi": true,
+   "jump": {
+    "fight": "new",
+    "i": 0
+   },
+   "next": "Open the game, press RELOAD on the title screen, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. The family and the Mudlings are 20% bigger; a boss is the same size. If anyone overlaps or sits too close to the list or the screen edge, tap Something is wrong and say who and on which screen.",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Added by c-grow1 (build grow1)."
+    }
+   ]
   }
  ],
  "sessions": [

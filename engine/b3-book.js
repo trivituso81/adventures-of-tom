@@ -18,7 +18,8 @@ const B3SB={on:false,g:null,key:'',cv:null,fam:{},foe:{},spc:{},ro:null};
 const B3SB_D={turns:{x:12,y:15,w:446,h:63},toolsR:18,bar:{x:373,w:280,top:76,bottom:476,wider:40},plate:{x:96,y:466,w:255},mi:{x:127,y:473,w:238},combo:{x:35,y:546,w:390,h:96},cards:{x:460,y:554,w:435,h:78}};
 // The family's spots (centre x, feet y) and heights, from the comp; three members take the first, second and a spot between the third and fourth.
 const B3SB_SLOT={4:[[710,435],[766,465],[827,482],[877,504]],3:[[710,435],[768,465],[852,493]],2:[[710,435],[766,465]],1:[[710,435]]};
-const B3SB_FAM_H={grace:155,tom:175,rose:117,deedee:159,tnb:175,nara:97};
+const B3_GROW=1.2;   // grow1 (Tom 2026-12-01: "now that we've redone the battle area and we have so much more space"): every party member and every enemy except a boss is drawn 20% larger
+const B3SB_FAM_H={grace:155*B3_GROW,tom:175*B3_GROW,rose:117*B3_GROW,deedee:159*B3_GROW,tnb:175*B3_GROW,nara:97*B3_GROW};
 // Each figure's width over its height in the mock's own pictures: the list's step and its pointer stand off the figure's box, as the mock's famPos does.
 const B3SB_FAM_W={grace:.4176,tom:.3574,rose:.3456,deedee:.3588,tnb:.3897,nara:.6338};
 // The monsters: one stands where The Big One stands in the comp; more than one share that ground, Front row nearer the family.
@@ -168,7 +169,8 @@ function b3StoryFoes() {
   const z=g.z,fr=F.foes.filter(f=>f.row!=='back'&&B3P.foe[f.key]&&!f.add),bk=F.foes.filter(f=>f.row==='back'&&B3P.foe[f.key]&&!f.add),n=fr.length+bk.length;
   const put=(f,at,want,one)=>{ const L=B3P.foe[f.key]; if(!L) return;
     const rel=(L.def.shrink||1)*(b3Look(f).size||(f.D&&f.D.size)||(f.D&&f.D.role==='boss'&&!f.add?B3_BOSS_SIZE:1)),spW=L.def.sprite[0].length;
-    let wd=one?(B3SB_FOE_W[f.id]?B3SB_FOE_W[f.id]:Math.min(want*rel,B3SB_FOE_ONE_MAX)):want;   // several monsters: every one is as wide as the mock draws it (H1), a boss wider
+    const K=f.D&&f.D.role==='boss'?1:B3_GROW;   // grow1: a boss keeps its size
+    let wd=one?(B3SB_FOE_W[f.id]?B3SB_FOE_W[f.id]:Math.min(want*rel*K,B3SB_FOE_ONE_MAX)):want*K;   // several monsters: every one is as wide as the mock draws it (H1), a boss wider
     let cx=g.sxL(at[0]);
     if(!one&&g.mode==='wide') { const wp=wd*g.ks,lim=g.sxL(B3SB_FORM.right); let x=cx-wp/2; if(x+wp>lim) x=lim-wp; if(x<g.x0+6) x=g.x0+6; cx=x+wp/2; }   // (the mock clamps a formation on wide screens only)
     // a hovering monster (a Skeeter Swarm) is lifted by the comp's amount (FOE_HOVER, 14 design px); the game's own hover (b3FoeBox) is added on top of py, so it is taken back out here

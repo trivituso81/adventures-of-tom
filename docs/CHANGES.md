@@ -1,3 +1,9 @@
+## grow1 (2026-12-02): the family and every non-boss enemy are drawn 20% larger in battle
+
+Card c-grow1. Tom (12-01 23:10): "Now that we've redone the battle area and we have so much more space, I think that enemies and party members can be 20% larger than they currently are, with the exception of enemy bosses."
+- `B3_GROW` = 1.2 in `engine/b3-book.js`: the family's storybook heights (`B3SB_FAM_H`, so the list's step boxes follow) and every non-boss enemy's width in `b3StoryFoes` (single monster, Front and Back rows, wide and short layouts). Adds that walk in (`b3LayoutAdd`, `engine/b3-play.js`) grow the same. A boss (`role:'boss'`) keeps its size.
+- Everyone grows by the same factor, so real heights next to Tom still hold (`python3 tools/battle_height_test.py` ok).
+- Tested: `python3 tools/b3_layout_test.py` all 7 sizes, no fails; looked at Duo unfolded, iPhone upright and iPhone sideways. `b3_story_test.py` fails only "each tip shows once", which also fails on the build before this one. Not seen on the phone yet.
 ## nerdstosspurge (2026-12-02): the old Floor Is Lava video, lava pool and cushion are removed now that Nerds Toss plays from its own parts
 
 Card c-nerdstoss-purge. Nothing of this plays any more; no behaviour changes in a fight.
