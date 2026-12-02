@@ -18,7 +18,7 @@ const B3SB={on:false,g:null,key:'',cv:null,fam:{},foe:{},spc:{},ro:null};
 const B3SB_D={turns:{x:12,y:15,w:446,h:63},toolsR:18,bar:{x:373,w:280,top:76,bottom:476,wider:40},plate:{x:96,y:466,w:255},mi:{x:127,y:473,w:238},combo:{x:35,y:546,w:390,h:96},cards:{x:460,y:554,w:435,h:78}};
 // The family's spots (centre x, feet y) and heights, from the comp; three members take the first, second and a spot between the third and fourth.
 const B3SB_SLOT={4:[[710,435],[766,465],[827,482],[877,504]],3:[[710,435],[768,465],[852,493]],2:[[710,435],[766,465]],1:[[710,435]]};
-const B3_GROW=1.2;   // grow1 (Tom 2026-12-01: "now that we've redone the battle area and we have so much more space"): every party member and every enemy except a boss is drawn 20% larger
+const B3_GROW=1.32;   // grow1 (then grow2, 12-01 23:50: another 10%, 1.2 x 1.1) (Tom 2026-12-01: "now that we've redone the battle area and we have so much more space"): every party member and every enemy except a boss is drawn 20% larger
 const B3SB_FAM_H={grace:155*B3_GROW,tom:175*B3_GROW,rose:117*B3_GROW,deedee:159*B3_GROW,tnb:175*B3_GROW,nara:97*B3_GROW};
 // rowcol1 (Tom 12-01 23:11): the party stands in two straight vertical lines, set by each member's row (the status screen's Front or Back): Front row in one line nearest the monsters, Back row in a line
 // behind it. Within a line the members keep their party order, top to bottom. Tom asked for 15% more space than the old staircase (about 23 design px between neighbours); at that step four members in one

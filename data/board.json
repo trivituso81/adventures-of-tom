@@ -17434,14 +17434,14 @@
     "text": "Read CLAUDE.md and card c-grow1 in data/board.json. In engine/b3-book.js set B3_GROW to the number Tom asks for; run python3 tools/b3_layout_test.py and push as a new build. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "t-grow1play",
-   "done": "2026-12-01"
+   "done": "2026-12-02"
   },
   {
    "id": "t-grow1play",
    "title": "Look at the larger party and enemies in battle",
    "theme": "Battle System",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "play",
    "fyi": true,
    "jump": {
@@ -17456,8 +17456,13 @@
     {
      "d": "2026-12-02",
      "t": "Added by c-grow1 (build grow1)."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Tom: \"Let's make them another 10% bigger\". Retired: grow2 replaces what this card asked him to look at."
     }
-   ]
+   ],
+   "done": "2026-12-02"
   },
   {
    "id": "t-winitemplay",
@@ -17795,6 +17800,62 @@
     {
      "d": "2026-12-01",
      "t": "Added by rowcol1: your one look at the new Front and Back row lines."
+    }
+   ]
+  },
+  {
+   "id": "c-grow2",
+   "tag": "grow2",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "night": false,
+   "title": "Battle: party and non-boss enemies another 10% larger",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "next": "Shipped as build grow2: the family and every non-boss enemy are drawn 10% larger than grow1 (1.32 times the old size); bosses unchanged. Look on Tom card t-grow2play.",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukEFLgu9HdjuyzVGE3d",
+    "opening": "\"Let's make them another 10% bigger\""
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Tom: \"Let's make them another 10% bigger\". Read as 10% on top of grow1: B3_GROW 1.2 to 1.32."
+    }
+   ],
+   "prompt": {
+    "what": "Draws the family and non-boss enemies another 10% larger in battle.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: one constant, a test catches mistakes)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and card c-grow2 in data/board.json. In engine/b3-book.js set B3_GROW to the number Tom asks for; run python3 tools/b3_layout_test.py and push as a new build. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "t-grow2play"
+  },
+  {
+   "id": "t-grow2play",
+   "title": "Look at the larger party and enemies in battle (second step)",
+   "theme": "Battle System",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "fyi": true,
+   "jump": {
+    "fight": "new",
+    "i": 0
+   },
+   "next": "Open the game, press RELOAD on the title screen, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. The family and the Mudlings are 32% bigger than they were two builds ago; a boss is the same size. If anyone overlaps or sits too close to the list or the screen edge, tap Something is wrong and say who and on which screen.",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Added by c-grow2 (build grow2)."
     }
    ]
   }

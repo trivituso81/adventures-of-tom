@@ -1,3 +1,7 @@
+## grow2 (2026-12-02): the family and every non-boss enemy are another 10% larger in battle
+
+Card c-grow2. Tom (12-01 23:50): "Let's make them another 10% bigger." Read as 10% on top of grow1: `B3_GROW` 1.2 to 1.32 in `engine/b3-book.js` (1.32 times the size before grow1). Bosses unchanged. Everyone grows by the same factor, so real heights next to Tom still hold.
+- Tested: `python3 tools/b3_layout_test.py` at all sizes, `python3 tools/battle_height_test.py`. Not seen on the phone yet.
 ## ch8write (2026-12-02): chapter 8 written as a script from scratch (the rosebush on 2nd Avenue, the Car Barn oven, the witness); nothing in the game changed
 
 Card c-ch8write. Tom (2026-12-01): "write the rest of the chapters now so the game and story structure are complete." Written in a parallel session while Tom slept; every call is Claude's and is listed in the draft.
