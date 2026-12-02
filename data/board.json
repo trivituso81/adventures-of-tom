@@ -18645,7 +18645,11 @@
      "d": "2026-12-02",
      "t": "Added with c-whoopee1: the three cutouts of Tom's work order, made once each by art-gen (cap $0.50)."
     }
-   ]
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukCsocjXm88jhJLxURf",
+    "opening": "unknown"
+   }
   },
   {
    "id": "c-whoopee2",
@@ -18679,6 +18683,18 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukDzi7emnpYwhUe2A8C",
+   "title": "Lamby Group Hug: check the finisher with the baked cutouts",
+   "first": "2026-12-02T14:17:56Z",
+   "last": "2026-12-02T14:18:23Z",
+   "tags": [
+    "lambyhug2"
+   ],
+   "cards": [
+    "c-lambyhug2"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukFfAw447bAjy2hrz8G",
    "title": "Purge the old scoop, tower and proud clip of Ice Cream Fling",
@@ -18731,10 +18747,11 @@
    "url": "https://claude.ai/code/session_01RXeukCsocjXm88jhJLxURf",
    "title": "Whoopee-Cushion Trap: a 6.8 s three-act Capstone",
    "first": "2026-12-02T06:15:17-08:00",
-   "last": "2026-12-02T06:15:17-08:00",
+   "last": "2026-12-02T06:17:21-08:00",
    "tags": [],
    "cards": [
-    "c-whoopee1"
+    "c-whoopee1",
+    "t-whoopeepics"
    ]
   },
   {
@@ -27318,8 +27335,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "5f51c8f0c12cb51b532ecb4dea11fdbb10acf449",
- "synced_at": "2026-12-02T14:15:57+00:00",
+ "synced": "81a3c605953323702e38848db17e7293e3a00c73",
+ "synced_at": "2026-12-02T14:18:29+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
