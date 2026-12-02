@@ -33739,8 +33739,21 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vibe-rose-prank-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796183155914,
+     "srv": "prop-vibe-rose-prank@20261202T033719",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vibe-rose-prank",
    "tab": "Props",
