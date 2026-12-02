@@ -86,7 +86,7 @@ function b3ShowUI(on) {
 function b3End(result) {
   if(typeof b3RepickClose==='function') b3RepickClose();
   if(B3.F&&B3.cfg&&B3.cfg.onRuckus) B3.cfg.onRuckus(B3.F.ruckus);   // the gauge goes on to the next fight
-  B3.active=false; B3.result=result; B3.ui='busy'; B3.actor=null; B3.deck=[]; B3P.q.length=0;
+  B3.active=false; B3.result=result; B3.ui='busy'; B3.noPanel=false; B3.actor=null; B3.deck=[]; B3P.q.length=0;
   Object.assign(battle,{active:false,v3:false,state:'idle'});
   b3ShowUI(false);
   $('battle').hidden=true;
@@ -172,7 +172,12 @@ function b3Finish() {
     B3P.cheer=true; B3P.cheerAt=null; for(const m of B3.F.party) b3cWant(b3cOf(m.id,'victory'),9000); b3Sfx('win'); b3Word('YOU WIN!','#ffe27a'); b3Say('The family wins! '+(B3.won?B3.won:'')); }
   else if(B3.F.over!=='lose') { b3Sfx('thud'); b3Word(B3.F.endWord||'THE END','#aee6ff'); b3Say(B3.F.endLine||'The fight ends here.'); }   // a scripted end (engine/b3-script.js): flee, shell
   else { b3Sfx('lose'); b3Word('KNOCKED OUT','#ff9a8a'); b3Say('Everyone is knocked out.'); }
-  B3.ui='done'; battle.state='command'; b3Render();
+  // A story win goes straight to its victory card, which already shows the XP and the Vibe Points, so the "You win!" panel is skipped there (nowin1, Tom 12-01).
+  // A Battle Lab win has no victory card after it, so it keeps the panel: that panel is the only place its Vibe Points line shows.
+  // B3.ui stays 'done' (the tests and the Battle Lab read it as "the fight is over"); only the panel is held back.
+  const story=win&&!!B3.cfg.beforeEnd&&!B3.leaving;
+  B3.ui='done'; battle.state='command'; B3.noPanel=story; b3Render();
+  if(story) { B3.leaving=true; B3.cfg.beforeEnd(B3.F.over,()=>{ B3.leaving=false; b3End(B3.F.over); }); }
 }
 
 // ---------- The deck opens: the player picks (engine/b3-deck.js) ----------

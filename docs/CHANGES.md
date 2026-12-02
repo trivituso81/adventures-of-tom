@@ -1,3 +1,14 @@
+## nowin1 (2026-12-01): a story win goes straight to the victory card; the "You win!" panel is gone there (Battle Lab wins keep it)
+
+Tom (12-01): "This interstitial is not necessary on the subsequent screen, in which XP and vibe points are displayed... remove it permanently in all cases."
+
+- engine/b3-ui.js b3Finish: a win in a story fight (the fight has a beforeEnd, the victory card) sets B3.noPanel and calls the victory card at once. The fight state stays 'done', so the tests and the Battle Lab read it the same as before.
+- engine/b3-book.js b3RenderEnd: no "You win!" panel while B3.noPanel is set. b3End clears it.
+- engine/b3-deck.js b3Continue: a tap is ignored while the victory card is up (B3.leaving), so it cannot end the fight early.
+- Battle Lab wins have no victory card after them, so they keep the panel, which is the only place their Vibe Points line shows.
+- Tests: tools/b3_story_test.py passes its win checks (the victory card with XP, coins, a VP line per person; the fight closes; the flag is set). Two checks fail on the unchanged code too: "each tip shows once" and "a save made on Battle 3 loads with the switch on Old" (the second one also passes on some runs).
+- Card c-nowin1; Tom checks it on the phone with t-nowinplay.
+
 ## 2026-12-02 (13): Art Library bake, stage-rose-lambyarms, stage-rose-backuparms, stage-rose-lambypillow (`artbake1764`, made by the art-bake Action)
 
 - Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).

@@ -629,7 +629,7 @@ function b3FxTagsOf(b,vu) {
 // ---------- the end panel: what the fight paid, and Continue ----------
 function b3RenderEnd() {
   const el=$('b3-end'),g=B3SB.g; if(!el||!g) return;
-  if(!B3.active||!B3.F||B3.ui!=='done') { el.className='pn'; el.innerHTML=''; el.style.cssText=''; return; }
+  if(!B3.active||!B3.F||B3.ui!=='done'||B3.noPanel) { el.className='pn'; el.innerHTML=''; el.style.cssText=''; return; }   // noPanel: a story win goes straight to its victory card (nowin1)
   const W=B3_FORECAST,over=B3.F.over,title=over==='win'?W.endWin:over==='lose'?W.knockedOut:(B3.F.endWord?B3.F.endWord.charAt(0)+B3.F.endWord.slice(1).toLowerCase():W.endEnd);
   const line=over==='win'?B3.won:over==='lose'?'':(B3.F.endLine||'');
   el.className='pn on'; el.innerHTML=blFR('f-panel')+'<h3>'+btEsc(title)+'</h3>'+(line?'<div class="er"><span>'+btEsc(line)+'</span></div>':'')+'<button class="cont" type="button" data-done="1">'+W.cont+'</button>';

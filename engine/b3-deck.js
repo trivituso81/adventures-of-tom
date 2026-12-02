@@ -161,7 +161,7 @@ function b3Pick(i) {
   if(i===B3.sel) b3Use(); else b3Select(i);
 }
 function b3Continue() {
-  if(!B3.active||B3.ui!=='done') return;
+  if(!B3.active||B3.ui!=='done'||B3.leaving) return;   // leaving: the victory card is already up, and its own Continue ends the fight (nowin1)
   b3Sfx('select'); const over=B3.F.over;
   if(B3.cfg.beforeEnd&&over==='win'&&!B3.leaving) { B3.leaving=true; B3.cfg.beforeEnd(over,()=>{ B3.leaving=false; b3End(over); }); } else b3End(over);   // beforeEnd: the story's victory card, shown over the fight before it closes
 }
