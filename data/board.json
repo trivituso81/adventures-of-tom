@@ -19416,6 +19416,34 @@
    "changed": "2026-12-02",
    "reruns": 1,
    "rerun_at": "2026-12-02T17:06:42+00:00"
+  },
+  {
+   "id": "c-gearmenu2",
+   "tag": "gearmenu2",
+   "title": "Board on the gear menu, admin page in four buckets",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-02",
+   "next": "Shipped as gearmenu2: BOARD added to the home screen gear menu. admin.html no longer lists Board, Battle Guide, Battle Lab or Block Break Lab, and its tools are in four buckets: Status and history, Content, Characters and world, Settings on this phone.",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGNw95QwBG9qBJNP8a",
+    "opening": "\"let's also put Board on the welcome screen gear menu\""
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Tom (2026-12-02): \"let's also put Board on the welcome screen gear menu. then within admin.html, let's remove items that are in the previous: board, battle guide, battle lab, block break lab. then reorganize the menus accordingly so they are in fewer semantic buckets\". Follow-up to c-gearmenu; no separate board: start commit."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as gearmenu2. Report tab stays on admin.html (Tom did not list it); Block Break Lab is now only reachable by the address index.html?go=block-break-lab."
+    }
+   ],
+   "after": "nothing for Tom: end"
   }
  ],
  "sessions": [

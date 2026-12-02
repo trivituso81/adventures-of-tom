@@ -32,18 +32,14 @@ h2{font-size:13px;color:#b9b3e6;font-weight:600;text-transform:uppercase;letter-
 <header><a class="back" href="index.html">Back to the game</a><h1>Admin</h1></header>
 <main id="main"></main>
 <script>
-// admin.html (adminhub1): every admin tool except the demo, grouped by what it does. Loads no game code.
+// admin.html (adminhub1): the admin tools, grouped by what they do. Board, Battle Lab, Battle Guide and Demo are on the home screen's gear menu (gearmenu), not here. Loads no game code.
 var GROUPS=[
- ['What is next',[['Admin Dashboard','Board, game, Battle Guide and Admin side by side. Made for the wide monitor.','dashboard.html'],['Board','Who has the next move on every open item.','board.html','board'],['Builds','What was built, what is publishing and what waits on your test. Search every build.','builds.html','builds'],['AI Costs','What every AI service costs: plans, balances, every charge with its date, and the total. Made for a desktop browser.','costs.html']]],
- ['Libraries',[['Art Library','Make and approve the game\'s pictures.','art.html'],['Voice Library','Hear and re-record any line in the game.','voices.html'],['Music Library','Hear and re-make any track in the game.','music.html']]],
- ['Story',[['Script Editor','Reword, reorder and play every scene.','script.html']]],
- ['Characters',[['Pose Editor','Size every pose: height, head, chin.','poses.html'],['Head Sizes','Make any head bigger or smaller and see it on the body.','heads.html'],['Portrait Crops','Choose how each face is cropped.','portraits.html'],['Effects','Every effect on people in the overworld, what sets it off, and a preview.','effects.html']]],
- ['World and screens',[['Area Builder','See and fix where you can walk in any area.','areas.html'],['Welcome Layout','Size and place each character on the welcome screen. Opens in the game.','index.html?go=welcome-layout']]],
- ['Battle system',[['Story battles','Which battle system plays story fights and map monsters. Old: the old battle everywhere. By chapter: the new battle in the chapters built for it (chapter 1 now). New: the new battle wherever it has a fight. Kept on this phone; saves work with all three.',null,'b3s'],['Battle Guide','How the new battle works, every family member, monster and status, and every battle animation to play and send Claude a note on. Fits the Duo folded and unfolded.','battle-guide.html'],['Video History','Every battle video that was made, newest first: a strip of pictures from each, whether it is in the game, and why the checks rejected the rest. Watch any of them.','videos.html']]],
- ['Labs',[['Battle Lab','Solo and the test fights, with the battle videos. Has its own page and address. Opens in the game.','battle-lab.html'],['Block Break Lab','Old Oak Park: the coin, the cracks, the colour coming back. Opens in the game.','index.html?go=block-break-lab']]],
- ['Art Factory',[['Art Factory Pusher','Paste a JSON patch from Gemini and commit it to the repo. Needs a GitHub token, kept on this phone only.','aot-pusher.html'],['Script Studio','Write and audit scenes with Gemini. Reads the six reference docs from the site.','script-studio/index.html']]],
- ['Reporting',[['Report tab','The pencil tab that sends Claude a note.',null,'report']]]
+ ["Status and history",[["Admin Dashboard", "Board, game, Battle Guide and Admin side by side. Made for the wide monitor.", "dashboard.html"],["Builds", "What was built, what is publishing and what waits on your test. Search every build.", "builds.html", "builds"],["Video History", "Every battle video that was made, newest first: a strip of pictures from each, whether it is in the game, and why the checks rejected the rest. Watch any of them.", "videos.html"],["AI Costs", "What every AI service costs: plans, balances, every charge with its date, and the total. Made for a desktop browser.", "costs.html"]]],
+ ["Content",[["Art Library", "Make and approve the game's pictures.", "art.html"],["Voice Library", "Hear and re-record any line in the game.", "voices.html"],["Music Library", "Hear and re-make any track in the game.", "music.html"],["Script Editor", "Reword, reorder and play every scene.", "script.html"],["Script Studio", "Write and audit scenes with Gemini. Reads the six reference docs from the site.", "script-studio/index.html"],["Art Factory Pusher", "Paste a JSON patch from Gemini and commit it to the repo. Needs a GitHub token, kept on this phone only.", "aot-pusher.html"]]],
+ ["Characters and world",[["Pose Editor", "Size every pose: height, head, chin.", "poses.html"],["Head Sizes", "Make any head bigger or smaller and see it on the body.", "heads.html"],["Portrait Crops", "Choose how each face is cropped.", "portraits.html"],["Effects", "Every effect on people in the overworld, what sets it off, and a preview.", "effects.html"],["Area Builder", "See and fix where you can walk in any area.", "areas.html"],["Welcome Layout", "Size and place each character on the welcome screen. Opens in the game.", "index.html?go=welcome-layout"]]],
+ ["Settings on this phone",[["Story battles", "Which battle system plays story fights and map monsters. Old: the old battle everywhere. By chapter: the new battle in the chapters built for it (chapter 1 now). New: the new battle wherever it has a fight. Kept on this phone; saves work with all three.", null, "b3s"],["Report tab", "The pencil tab that sends Claude a note.", null, "report"]]]
 ];
+
 var BRP_ON='aot-report',BRP_TOKEN='aot-gh-token';
 var B3S_KEY='aot-b3-story';
 function b3sMode(){var v=ls(B3S_KEY);return v==='old'||v==='new'?v:'chapter';}
@@ -66,20 +62,14 @@ function render(){
     a.id='b-story-battles';a.style.cursor='default';
     a.querySelectorAll('button').forEach(function(x){x.onclick=function(){try{localStorage.setItem(B3S_KEY,x.id.slice(4));}catch(e){}render();};});
    } else {
-    a=el('a','btn','<b>'+b[0]+'</b><span>'+b[1]+'</span>'+(b[3]==='board'?'<span class="live" id="wait">Counting what waits on you...</span>':'')+(b[3]==='builds'?'<span class="live" id="bnew">Counting builds...</span>':''));
+    a=el('a','btn','<b>'+b[0]+'</b><span>'+b[1]+'</span>'+(b[3]==='builds'?'<span class="live" id="bnew">Counting builds...</span>':''));
     a.href=b[2];a.id='b-'+b[0].toLowerCase().replace(/ /g,'-');
    }
    grid.appendChild(a);
   });
   m.appendChild(grid);
  });
- waiting();newer();
-}
-function waiting(){
- fetch('data/board.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
-  var n=d.cards.filter(function(c){return c.lane==='tom'&&c.col!=='wait'&&c.col!=='done';}).length;
-  var e=document.getElementById('wait');if(e)e.textContent=n===0?'Nothing waits on you.':n+(n===1?' card waits':' cards wait')+' on you.';
- }).catch(function(){var e=document.getElementById('wait');if(e)e.textContent='';});
+ newer();
 }
 function newer(){
  // Builds on the site that are newer than the one this phone last ran (the game saves its build name when it starts).

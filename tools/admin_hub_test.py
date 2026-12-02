@@ -10,9 +10,10 @@ fails = []
 def ok(c, m):
     print(('PASS ' if c else 'FAIL ') + m)
     if not c: fails.append(m)
-BUTTONS = ['Admin Dashboard', 'Board', 'Art Library', 'Voice Library', 'Music Library', 'Script Editor', 'Pose Editor', 'Head Sizes', 'Portrait Crops', 'Effects',
-           'Area Builder', 'Welcome Layout', 'Battle Lab', 'Block Break Lab']
-BATTLE_HREF = 'battle-lab.html'
+BUTTONS = ['Admin Dashboard', 'Builds', 'Video History', 'AI Costs', 'Art Library', 'Voice Library', 'Music Library', 'Script Editor', 'Pose Editor', 'Head Sizes', 'Portrait Crops', 'Effects',
+           'Area Builder', 'Welcome Layout', 'Story battles', 'Report tab']
+GONE = ['Board', 'Battle Lab', 'Battle Guide', 'Block Break Lab']   # on the home screen gear menu now (gearmenu)
+HEADS = ['Status and history', 'Content', 'Characters and world', 'Settings on this phone']
 web = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(2)
 try:
@@ -24,6 +25,8 @@ try:
             pg.goto(base + 'admin.html'); pg.wait_for_timeout(800)
             txt = pg.inner_text('body')
             for n in BUTTONS: ok(n in txt, '%dpx: button %s' % (w, n))
+            for n in GONE: ok(n not in pg.evaluate("[...document.querySelectorAll('.btn b')].map(e=>e.textContent)"), '%dpx: %s is not on the admin page' % (w, n))
+            ok(pg.evaluate("[...document.querySelectorAll('h2')].map(e=>e.textContent)") == HEADS, '%dpx: four buckets %s' % (w, HEADS))
             ok('Demo' not in txt and 'DEMO' not in txt, '%dpx: no demo' % w)
             ok(pg.evaluate("document.querySelector('a.btn').id") == 'b-admin-dashboard' and pg.evaluate("document.querySelector('a.btn').getAttribute('href')") == 'dashboard.html', '%dpx: Admin Dashboard is the first button and opens dashboard.html' % w)
             ok(pg.evaluate('document.documentElement.scrollWidth<=innerWidth'), '%dpx: no sideways scroll' % w)
@@ -31,12 +34,6 @@ try:
             ok(not errs, '%dpx: no page errors %s' % (w, errs))
             pg.screenshot(path=os.path.join(SHOTS, 'admin-hub-%d.png' % w), full_page=True)
             if w == 390:
-                board = json.load(open(os.path.join(ROOT, 'data', 'board.json')))
-                n = len([c for c in board['cards'] if c['lane'] == 'tom' and c['col'] in ('up', 'prog')])
-                want = 'Nothing waits on you.' if n == 0 else '%d card%s on you.' % (n, ' waits' if n == 1 else 's wait')
-                want = want if n == 0 else ('%d %s' % (n, 'card waits on you.' if n == 1 else 'cards wait on you.'))
-                ok(pg.inner_text('#wait') == want, 'waiting line "%s" matches the board (%d)' % (pg.inner_text('#wait'), n))
-                ok(pg.evaluate("document.getElementById('b-battle-lab').getAttribute('href')") == BATTLE_HREF, 'admin Battle Lab button points to battle-lab.html')
                 links = pg.evaluate("[...document.querySelectorAll('a.btn')].map(a=>a.getAttribute('href'))")
                 for l in links:
                     r = ctx.request.get(base + l)
@@ -109,7 +106,7 @@ try:
         pg, e = go('?go=nonsense')
         ok(pg.evaluate('splash.mode') == 'admin', '?go=nonsense lands on the ADMIN list')
         names = pg.evaluate('splash.list.map(c=>c.name)')
-        ok(names[:3] == ['ADMIN', 'BATTLE LAB', 'BATTLE GUIDE'] and names[3].startswith('REPORT TAB') and names[4] == 'DEMO' and names[-1] == 'BACK' and len(names) == 6, 'ADMIN list is ADMIN, BATTLE LAB, BATTLE GUIDE, REPORT TAB, DEMO, BACK: %s' % names)
+        ok(names[:4] == ['ADMIN', 'BOARD', 'BATTLE LAB', 'BATTLE GUIDE'] and names[4].startswith('REPORT TAB') and names[5] == 'DEMO' and names[-1] == 'BACK' and len(names) == 7, 'ADMIN list is ADMIN, BOARD, BATTLE LAB, BATTLE GUIDE, REPORT TAB, DEMO, BACK: %s' % names)
         pg.screenshot(path=os.path.join(SHOTS, 'admin-hub-list.png')); pg.close()
         b.close()
 finally:

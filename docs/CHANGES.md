@@ -1,3 +1,13 @@
+## gearmenu2 (2026-12-02): Board on the gear menu; the admin page is four buckets
+
+Card c-gearmenu2. Tom (12-02 09:09): "let's also put Board on the welcome screen gear menu. then within admin.html, let's remove items that are in the previous: board, battle guide, battle lab, block break lab. then reorganize the menus accordingly so they are in fewer semantic buckets"
+
+- Gear menu (engine/splash.js): ADMIN, BOARD, BATTLE LAB, BATTLE GUIDE, REPORT TAB, DEMO, BACK.
+- admin.html: Board, Battle Guide, Battle Lab and Block Break Lab removed. Eight groups became four: Status and history (Admin Dashboard, Builds, Video History, AI Costs), Content (Art, Voice and Music Library, Script Editor, Script Studio, Art Factory Pusher), Characters and world (Pose Editor, Head Sizes, Portrait Crops, Effects, Area Builder, Welcome Layout), Settings on this phone (Story battles, Report tab).
+- Purged with the Board button: its "N cards wait on you" line and the code that fetched it. Report tab stays on admin.html (not in Tom's list).
+- Block Break Lab has no button now; it still opens at index.html?go=block-break-lab.
+- Tests: admin_hub_test.py passes (new list, four buckets, removed items absent, links answer). b3_story_test.py and costs_test.py each fail one check, the same two without this change. Looked at both screens in portrait and landscape and tapped BOARD. Full game test skipped: only the welcome list and admin.html changed.
+
 ## lambyhug3 (2026-12-02): Lamby Group Hug QA fix pass: banner fits, Rose steps out clear of Tom, ground hops, a still hold and a clean exit
 
 Card c-lambyhug3. Tom (12-02 08:17): "The attached are fixes for roses lamby hug, capstone. I approve full repo access" (seven fixes, $0, no cutouts regenerated, no video files touched).

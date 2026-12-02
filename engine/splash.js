@@ -79,7 +79,7 @@ function openAdminPage() {
 // Panel menus. Each choice carries its own action (act) or a locked reason (why).
 //   launch: START NEW / LOAD, plus a small ADMIN button.
 //   new:    a top bar (BACK, then the EASY / MEDIUM / HARD toggles), then chapters 1 to 20 and BONUS (Nine Scoops) in one list.
-//   admin:  ADMIN / BATTLE LAB / BATTLE GUIDE / REPORT TAB / DEMO / BACK.          lab: the Battle Lab fights (engine/b3-lab.js).
+//   admin:  ADMIN / BOARD / BATTLE LAB / BATTLE GUIDE / REPORT TAB / DEMO / BACK.          lab: the Battle Lab fights (engine/b3-lab.js).
 // Chapter 1 is a true new game; later chapters fast-forward the story (engine/chapter-select.js). Part 2 chapter 11
 // continues from the newest Part 1 clear data when there is one, or test-jumps there when there is none. A chapter starts
 // as soon as it is tapped, on the difficulty picked in the top bar (idea-welcomepage: no difficulty page in between;
@@ -181,6 +181,7 @@ const SPLASH_MODES={
       {name:'BACK',sub:'',cls:'back',act:splashBack}]},
   admin:{tab:'Admin',cue:'A / Enter to pick. B / Esc to go back',choices:()=>[
     {name:'ADMIN',sub:'All the admin tools on one page.',act:openAdminPage},
+    {name:'BOARD',sub:'Who has the next move on every open item.',act:openBoard},
     {name:'BATTLE LAB',sub:'Test fights and Solo, with the battle videos.',act:openBattleLabPage},
     {name:'BATTLE GUIDE',sub:'How battles work, and every battle animation.',act:openBattleGuidePage},
     brpAdminItem(),
