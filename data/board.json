@@ -16241,7 +16241,7 @@
    "id": "c-sundaestack",
    "tag": "sundaestack1",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Ice Cream Fling: the Slapstick Sundae Stack rework",
@@ -16266,13 +16266,22 @@
     {
      "d": "2026-12-01",
      "t": "Built and tested: the move parts test passes, real Lab fights on The Big One and on Pond Grump with a Mudling play it with no fault. Measured: release at 4.08 s, first scoop 0.31 s later, hits 283, 233, 183, 167 and 517 ms apart, 5 frames of freeze, 12 px shake, 9.98 s long. $0.00 spent."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as sundaestack1: Rose's Ice Cream Fling is the Slapstick Sundae Stack: scoops pile up on the monsters and a giant cone hat bursts them all"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukDrCA5vn6KJNgoSWsu",
     "opening": "\"I approve full repo access for you to revise Rose's Candy Crusher capstone\""
    },
-   "after": "t-sundaestack-play"
+   "after": "t-sundaestack-play",
+   "done": "2026-12-01"
   },
   {
    "id": "t-sundaestack-play",
@@ -16426,6 +16435,18 @@
    "cards": [
     "c-b3port3",
     "c-b3port2b"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukDrCA5vn6KJNgoSWsu",
+   "title": "Ice Cream Fling: the Slapstick Sundae Stack rework",
+   "first": "2026-12-01T17:31:12-08:00",
+   "last": "2026-12-01T17:31:53-08:00",
+   "tags": [
+    "sundaestack1"
+   ],
+   "cards": [
+    "c-sundaestack"
    ]
   },
   {
@@ -24633,8 +24654,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "d36bc6db5751530e0222305a0b8a078169388976",
- "synced_at": "2026-12-02T01:11:37+00:00",
+ "synced": "c1be11d1f4a87a1b1d868a6a310e60f9da408855",
+ "synced_at": "2026-12-02T01:32:50+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
