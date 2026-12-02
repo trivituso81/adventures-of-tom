@@ -18094,6 +18094,42 @@
      "t": "Added by c-winitem1 (build winitem1)."
     }
    ]
+  },
+  {
+   "id": "c-lambyhug1",
+   "tag": "lambyhug1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Lamby Group Hug: a 6.8 s three-act finisher from cutouts",
+   "next": "In progress: rebuild Rose's Lamby Group Hug Capstone as the 6.8 s three-act finisher in Tom's spec (cut-in, spotlight and party squeeze; whip-pan and the two lunging Lambies; smash-hug with the Sizzle hit on impact), using four new Art Library cutouts and no new video.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "",
+    "opening": "\"I approve full repository access to make these changes attached\""
+   },
+   "prompt": {
+    "what": "Rebuilds Rose's Lamby Group Hug as a 6.8 s three-act finisher from Battle 3 choreography and four static Art Library cutouts.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Fable 5.2 (row E: Tom asked for Fable)",
+    "effort": "high (Tom asked for high)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-lambyhug1 in data/board.json. Your first push is the commit board: start c-lambyhug1. Rebuild Rose's Lamby Group Hug (data/moves/move-kingdom-of-ten-thousand-blankets.json, engine/b3-hug.js) to the 6.8 s three-act timeline written in docs/CHANGES.md under lambyhug1, using only Battle 3 choreography and the four Art Library cutouts stage-rose-lambylunge, stage-rose-backuplunge, stage-rose-fleeceburst and stage-rose-quiltbadge. Never touch Rose's videos or voice. Run node tools/b3-sim.js check and look at the frames in portrait and landscape before pushing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (23:41), attaching a work order: \"I approve full repository access to make these changes attached\". The order rebuilds Lamby Group Hug into a 6.8 s three-act finisher with four static cutouts, an immediate Sizzle hit and no post-move hang."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: this conversation claimed the card."
+    }
+   ]
   }
  ],
  "sessions": [
