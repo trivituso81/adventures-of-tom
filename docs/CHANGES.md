@@ -1,3 +1,14 @@
+## ch20write (2026-12-02): chapter 20 is written as a script (draft 1), with its pitches and the reviewer's marks; nothing is built into the game
+
+Card c-ch20write. Tom (2026-12-01): "write the rest of the chapters now so the game and story structure are complete." Chapters are written in parallel, one per conversation; cuts are a second pass after the last one. Nothing in engine/, data/ or the locked chapters 1 to 3 was touched.
+
+- claude/story-ch20-pitches.md: 9 scenes, the one funny thing in each, and what the chapter deliberately does not do.
+- claude/story-ch20-loop.md: 117 candidates in 40 slots over two rounds (method v2).
+- claude/story-ch20-review-r1.md: a separate reviewer agent's marks (fresh context) on every candidate: round 1 picked 31, cut 5 slots, cut 12 lines inside winners; round 2 picked 2 of 3 new slots.
+- claude/story-ch20-draft1.md: 54 spoken lines in 9 scenes, delivery notes, voice scripts for all 54, 21 calls made, facts, engine and art list, assumptions about chapters 18 and 19, and the carry list for the continuity pass. Under the 60 to 75 target on purpose: every cut slot was padding or broke canon.
+- What happens: the family rides up Julian's building, frees Tom with his coin, and Grace walks Clara's coin to Clara's block. The camera fires by itself with no bulb in it, and a gold thing comes out of the lens. All eight beat it (four at a time, the player picks again at each phase line) and it shrinks to a pebble; nobody explains it. The family looks after Julian instead of blaming him, Grace and Julian put Clara's coin in together, Clara comes out and gets her birthday picture on a phone. The game ends on a picture Julian sends Tom of himself and Clara.
+- claude/INDEX.md rebuilt.
+
 ## ch12write (2026-12-02): chapter 12 is written as a script (draft 1): the camera freezes three neighbors on Tom's street; nothing in the game changed
 
 Card c-ch12write. Tom (2026-12-01): "write the rest of the chapters now so the game and story structure are complete." Chapters are written in parallel, one per conversation; cuts are a second pass after the last one. This card did not exist on main, so this session made it.

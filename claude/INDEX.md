@@ -1003,6 +1003,10 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | story-ch19-draft1.md | Chapter 19. DRAFT 1, written 2026-12-02 early morning by Claude (card c-ch19write), not reviewed by Tom. Not b | 2026-12-02 |
 | story-ch19-loop.md | Chapter 19 writing loop: candidates and the reviewer's marks (card c-ch19write, 2026-12-02) | 2026-12-02 |
 | story-ch19-pitches.md | Chapter 19 scene pitches (from scratch, card c-ch19write, 2026-12-02 early morning) | 2026-12-02 |
+| story-ch20-draft1.md | Chapter 20. DRAFT 1, written 2026-12-02 by Claude (card c-ch20write), not reviewed by Tom. Not built into the  | 2026-12-02 |
+| story-ch20-loop.md | Chapter 20 writing loop (method v2), card c-ch20write |  |
+| story-ch20-pitches.md | Chapter 20 scene pitches (from scratch, card c-ch20write, 2026-12-02) | 2026-12-02 |
+| story-ch20-review-r1.md | Chapter 20 review, round 1 (separate reviewer, fresh context, 2026-12-02) | 2026-12-02 |
 | story-check/bank.txt | It isn't breaking and entering. It's baking and entering. Don't make me laugh. This is all very jarring. | 2026-12-02 |
 | story-check/old.txt | Tata, don't walk yet. I wrote down everything that happened since you left. Number one. Boppy saw the Big One  | 2026-12-02 |
 | story-diagnosis-2026-11-17.md | Why the voice system did not produce a good chapter 2 (diagnosis, 2026-11-17 13:30). Read before any further s | 2026-11-17 |
