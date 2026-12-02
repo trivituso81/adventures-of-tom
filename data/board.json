@@ -16167,6 +16167,10 @@
     {
      "d": "2026-12-01",
      "t": "Made by sharesiesbake. Tom (15:48): \"i decided to remove the animation of ms cathy waving goodbye\"."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Tom (12-01 18:18): \"ms cathy is standing too close to Rose - she should be back a few yards from rose as long as she's not overlapping an enemy. she should also appear and disappear in a giant puff of smoke instead of the current graphic\". Cards c-sharesies-back (distance) and c-sharesies-smokebake (smoke) follow; the play card t-sharesies-play2 comes back to you after."
     }
    ]
   },
@@ -16614,6 +16618,101 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "c-sharesies-back",
+   "tag": "sharesiesback",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "title": "Ms. Cathy farther back, and a smoke puff entry",
+   "next": "Moves Ms. Cathy a few yards back from Rose (never onto an enemy) and adds the Art Library picture for a giant puff of smoke. The smoke goes into the move after you approve it (card c-sharesies-smokebake).",
+   "blocks": [],
+   "after": "t-sharesies-puff",
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (12-01 18:18): \"ms cathy is standing too close to Rose - she should be back a few yards from rose as long as she's not overlapping an enemy. she should also appear and disappear in a giant puff of smoke instead of the current graphic\""
+    }
+   ],
+   "prompt": {
+    "what": "Removes the old Giddyup video and what still names it, now that nothing in the game plays it.",
+    "before": [
+     "Nothing: this card needs nothing from you first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the list is written and the tests catch a missed reference)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md, card c-sharesies-purge in data/board.json and the sharesiesbake entry of docs/CHANGES.md. Your first push is the commit \"board: start c-sharesies-purge\". Chocolate Sharesies (data/moves/move-giddyup-tata-launch.json) plays from its own parts and its file no longer names the old Giddyup video. Remove, following the standing rule Purge replaced files completely: data/clips/rose-giddyup.js, art/clips/rose-giddyup.webp and its script tag in index.html; the Art Library entry clip-rose-giddyup in data/art-prompts.json; the Wan job rose-giddyup and its prompt file wan-rose-giddyup-v11.txt (and older versions) in tools/art-library/. Keep every file under art/raw/. Two tests use that video as a sample: tools/guidegen/take_test.py T5 (a use of a video on move:giddyup_tata_launch) and tools/pairmove_test.py (the pair clip, P1 to P4); point each at another family move that still has a plain video row, and keep what they prove. Do NOT touch the Ice Cream Fling card c-candycrusher-stage. Run python3 -I tools/guidegen/take_test.py, python3 -I tools/pairmove_test.py, python3 -I tools/movebench/assembly_test.py, node tools/guidegen/build_map.js --check, python3 tools/board_check.py and python3 tools/smoke.py (game files change), then grep for rose_giddyup and rose-giddyup (zero references outside docs/CHANGES.md, claude/ and history files), write the heading ## sharesiespurge in docs/CHANGES.md and ship with python3 tools/ship.py sharesiespurge. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "t-sharesies-puff",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "pictures",
+   "title": "Make and approve the smoke puff picture for Ms. Cathy",
+   "next": "Open Admin > Art Library, find the entry `stage-cathy-puff`, press Generate, then Approve the picture (or Reject it and generate again). It should be one giant, round, billowing puff of cream-white smoke on its own. Nothing else is needed from you; once it is approved the next build puts it in the move. (That unblocks the Claude card c-sharesies-smokebake.)",
+   "blocks": [
+    "c-sharesies-smokebake"
+   ],
+   "done_when": {
+    "art_approved": [
+     "stage-cathy-puff"
+    ]
+   },
+   "links": [
+    {
+     "to": "art",
+     "ids": [
+      "stage-cathy-puff"
+     ],
+     "label": "Open in the Art Library"
+    }
+   ],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "",
+    "opening": "added by sharesiesback"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Made by sharesiesback for Tom's smoke request (12-01 18:18)."
+    }
+   ]
+  },
+  {
+   "id": "c-sharesies-smokebake",
+   "tag": "sharesiessmoke",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "title": "Ms. Cathy appears and leaves in a puff of smoke",
+   "next": "Waits for your approval of the smoke puff picture (card t-sharesies-puff). Then puts it in the move in place of the sparkle, tuned, and hands you a play card.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Made by sharesiesback."
+    }
+   ],
+   "prompt": {
+    "what": "Puts the approved smoke puff into Chocolate Sharesies in place of the sparkle.",
+    "before": [
+     "Nothing: this card needs nothing from you first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the list is written and the tests catch a missed reference)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md, card c-sharesies-smokebake in data/board.json and the sharesiesback entry of docs/CHANGES.md. Your first push is the commit \"board: start c-sharesies-smokebake\". Tom approved the Art Library entry stage-cathy-puff (card t-sharesies-puff); the art-bake Action bakes it to art/stage/cathy-puff.webp and data/stage/cathy-puff.js (pull main and check both exist; if not, stop and write that on the card). In data/moves/move-giddyup-tata-launch.json: add the object cathy/puff to assembly.stage.objects (entry stage-cathy-puff, the same prompt file, size about Ms. Cathy's height or larger so it hides her while she appears and leaves), set guests.cathy.sparkle to cathy/puff, and remove the object rose/sugarburst if nothing else uses it in this move. The engine draws a guest's sparkle additively and for 0.5 s (engine/b3-stage.js, case 'guest', the `sparkle` helper): add guest fields sparkle_blend (default add; the puff uses normal) and sparkle_dur (the puff about 0.9 s, growing then fading, with Ms. Cathy appearing as it covers her and disappearing under it on the way out), add them to tools/movebench/schema.py and docs/MOVE_FILES.md, and use a soft thud or poof sound if one already exists in the game's sound list (no new sound). Add the script tag data/stage/cathy-puff.js?v=sharesiessmoke to index.html. Look at frames in portrait and landscape (the probe pattern in claude/ or tools/movebench/golden.py with B3BENCH) at the arrival, the toss and the leave; check she never overlaps a monster and the move stays at 7 s or less. Run python3 -I tools/movebench/assembly_test.py, spec_test (same failures as before only), node tools/b3-sim.js check, python3 tools/smoke.py, bundle.py and build_map.js, board_check. Write ## sharesiessmoke in docs/CHANGES.md, ship with python3 tools/ship.py sharesiessmoke, add a Tom play card t-sharesies-play2 (ask animations: play Chocolate Sharesies in the Battle Guide and look at Ms. Cathy's smoke and distance) and set it as this card's `after` (it now says \"nothing for Tom: end\" until you do). Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "waiting_on": "tom"
   }
  ],
  "sessions": [
