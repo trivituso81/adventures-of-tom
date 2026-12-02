@@ -102,3 +102,8 @@ What is going wrong with the two: the thing the place is about (the pond, the di
 | 18 dining room | baseboard named at one third | Same wall height (second miss the same way: stop-loss). |
 
 The dining room's last take is kept: the bake cuts 23.6% off its top and trims the sides to 16:9 (`lift` in data/battle-stage-zones.json, read by bake_battle_bg.py), so its floor starts at about 45%. A future picture whose floor starts too low gets a lift instead of more tries (the most a lift may be is 0.30).
+
+## 10. Installed (12-02, build bghdinst1)
+
+Steps 1, 2, 4 and 5 done as written; step 2 settled on a cap of 2816 (3600 took 48 ms a frame against 17 to 19 ms, headless). Step 3: the ground line the generator paints is about 0.40 to 0.55, not 0.33, in most pictures; by eye on the overlay sheets the ones where furniture or wall base clearly comes down into the top of the feet box (0.42 to about 0.5) are 03 classroom, 04 cafetorium, 05 library stacks, 09 car barn, 08 moon club dome and 15 oak park. Tom approved all 30, so none is remade; a remake goes through a `lift` first (section 9). The approved raw pictures are 2048 x 1152 (the first run's note "2816" was wrong).
+

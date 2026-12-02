@@ -2,7 +2,7 @@
 // elemental effects are 8 frames of light on flat black, opaque objects are painted on flat magenta. Nothing says left or right, no brand, logo or lettering anywhere.
 // The three projectile engines (proj_arc_single, proj_boomerang_return, proj_ally_handoff_party) carry whatever prop a move names, so they need no picture of their own.
 const P = require('./vfxpaint-prompts.js');
-const STYLE_REF = 'bgs/01-pond-town.webp';
+const STYLE_REF = 'bgs/hd/01-pond-town.webp';
 const STYLE = `ATTACHED IMAGE
 1) A battle painting from "The Adventures of Tom", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.`;
 const SHEET_RULES = `RULES

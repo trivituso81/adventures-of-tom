@@ -6,14 +6,18 @@ fightCtx.imageSmoothingEnabled=false;
 // All drawing code uses the 576 x 324 game coordinates; BS maps them to the canvas's own pixels.
 // sharp1 (2026-11-05): the canvas used to be a fixed 1152 x 648, which the browser then stretched to the size on screen (a little in
 // portrait, about 1.5x in landscape and on an iPad), blurring the whole fight. battleFit gives the canvas exactly as many pixels as
-// the screen shows (never fewer than 1152 or more than 1920 wide), so nothing is stretched afterwards. Called from drawBattle.
+// the screen shows (never fewer than 1152 or more than BATTLE_CANVAS_CAP wide), so nothing is stretched afterwards. Called from drawBattle.
+// bghd1 (2026-12-02): the cap was 1920. The Duo unfolded shows the fight about 3340 device pixels wide; the HD pictures are 2816 wide. Measured at
+// 951 x 648, device scale 3, headless Chromium (software drawing), median frame time of a fight: cap 1920 about 19 ms, 2816 about 17 ms, 3600 about 48 ms.
+// 2816 is the highest cap that holds, and it is the picture's own width.
+const BATTLE_CANVAS_CAP=2816;
 let BS=bcanvas.width/576;
 fightCtx.setTransform(BS,0,0,BS,0,0);
 function battleFit() {
   const now=performance.now(); if(now-(battleFit.at||0)<400) return; battleFit.at=now;
   const r=bcanvas.getBoundingClientRect(),long=Math.max(r.width,r.height)*(window.devicePixelRatio||1);   // the long side: the forced-landscape layout turns the stage a quarter turn
   if(!(long>8)) return;
-  const w=Math.min(1920,Math.max(1152,Math.round(long)));
+  const w=Math.min(BATTLE_CANVAS_CAP,Math.max(1152,Math.round(long)));
   if(Math.abs(bcanvas.width-w)<2) return;
   bcanvas.width=w; bcanvas.height=Math.round(w*324/576); BS=w/576;
   fightCtx.imageSmoothingEnabled=false; fightCtx.setTransform(BS,0,0,BS,0,0);

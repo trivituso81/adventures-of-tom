@@ -12,7 +12,7 @@
 //   - No brand name, badge or lettering on the car.
 // One generic prompt per picture, nothing to fill in. Run directly (node tools/art-library/vfxpaint-prompts.js) to add or refresh only these entries in data/art-prompts.json:
 // approved status, versions and rejects are kept, and an approved prompt is never reworded.
-const STYLE_REF = 'bgs/01-pond-town.webp';
+const STYLE_REF = 'bgs/hd/01-pond-town.webp';
 
 const STYLE = `ATTACHED IMAGE
 1) A battle painting from "The Adventures of Tom", a family role-playing game. Match its painting exactly: hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color, warm golden light from the upper left. Not pixel art, not 16-bit. Do not copy any tree, building, water, sky or ground from it. Only its painting style is wanted.`;

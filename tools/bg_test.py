@@ -9,8 +9,8 @@ socketserver.TCPServer.allow_reuse_address=True
 srv=socketserver.TCPServer(('127.0.0.1',0),functools.partial(Q,directory=ROOT)); port=srv.server_address[1]
 threading.Thread(target=srv.serve_forever,daemon=True).start()
 LE=['tom','grace','rose','amy']; LA=['tom','tnb','nara']
-# qa-coh05: Grump Hollow gets its own woods once the Art Library picture bg-29-grump-hollow is approved and baked; until then the pond.
-HOLLOW='hollow' if os.path.exists(os.path.join(ROOT,'bgs','29-grump-hollow.webp')) else 'pond'
+# Grump Hollow has its own woods (bghd-29-grump-hollow).
+HOLLOW='hollow'
 CASES=[('town','pond',LE),('hollow',HOLLOW,LE),('reeds','pond',LE),('schoolyard','classroom',LE),('school','classroom',LE),('cafetorium','cafe',LE),
  ('stacks','stacks',LE),('readroom','readroom',LE),('moonclub','club',LE),('dome','dome',LE),('terminal','term',LE),('gatezero','gate',LE),
  ('blvd','griffith',LA),('jpark','griffith',LA),('griffith','griffith',LA),('studio','lot',LA),('backlot','lot',LA),('stage7','stage',LA),('stageset','stage',LA),
@@ -38,7 +38,7 @@ with sync_playwright() as pw:
         if not ok: fails.append(f'{mid}: no such map'); continue
         pg.evaluate("(party)=>{ window.__LE.b2Start({party:party,level:12,foes:[['mudling','front']],bag:[],heart:0}); }",party)
         pg.wait_for_timeout(900)
-        got=pg.evaluate("()=>{ const k=battleBgKey(); const im=BG_IMG[k]; return [k, !!(im&&im.complete&&im.naturalWidth===1152&&im.naturalHeight===648)]; }")
+        got=pg.evaluate("()=>{ const k=battleBgKey(); const im=bgImage(k); return [k, !!(im&&im.complete&&im.naturalWidth===2816&&im.naturalHeight===1584)]; }")
         if got[0]!=want or not got[1]: fails.append(f'{mid}: wanted {want}, got {got}')
         open(os.path.join(SHOTS,f'bg-{mid}.png'),'wb').write(base64.b64decode(pg.evaluate("()=>document.getElementById('battle-canvas').toDataURL()").split(',')[1]))
         pg.evaluate("()=>{ const L=window.__LE; if(L.B2.active&&L.B2.end) L.B2.end(); }")

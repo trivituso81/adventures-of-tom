@@ -4,21 +4,28 @@ const APPR_SLIDE=.18;
 // engine/battle-draw.js — Drawing the battle scene, animations and effects.
 
 // ---------- Battle backdrops ----------
-// The painted battle backgrounds live in bgs/ (1152x648 WebP, one per place; repainted 2026-11-01 to the layout in
-// claude/battle-background-spec.md: the floor starts about 65% down and is flat, matte and empty so characters stand ON it).
-// battleBgKey picks the picture from the map's ground. If a picture has not
-// loaded yet a plain dark fill shows. BG_V is the cache tag: bump it whenever a picture in bgs/ changes, or phones keep the old one.
-const BG_V='bgs4';
+// The painted battle backgrounds live in bgs/hd/ (2816 x 1584 WebP, one per place; bghd1, 2026-12-02: the picture's ground meets the
+// backdrop one third down and the bottom two thirds is open ground, see claude/battle-background-spec.md and data/battle-stage-zones.json).
+// battleBgKey picks the place from the map's ground. Only the picture of the fight on screen is loaded (one decoded picture is about
+// 18 MB; all 29 would be about 520 MB, too much for a phone): bgImage(key) loads it on first use and lets go of the previous one.
+// While it loads a plain dark fill shows. BG_V is the cache tag: bump it whenever a picture in bgs/ changes, or phones keep the old one.
+const BG_V='bgs5';
 const BG_FILES={pond:'01-pond-town',griffith:'02-griffith-park',classroom:'03-school-classroom',cafe:'04-school-cafetorium',
   stacks:'05-library-stacks',readroom:'06-library-reading-room',club:'07-moon-club',dome:'08-moon-club-dome',barn:'09-car-barn',
   boiler:'10-boiler-room',term:'11-terminal-zero',gate:'12-gate-zero',lot:'13-studio-backlot',stage:'14-soundstage',
-  park:'15-oak-park',oak:'16-inside-the-oak',canopy:'17-oak-crown-canopy',
+  park:'15-oak-park',oak:'16-inside-the-oak',canopy:'17-oak-crown-canopy',dinner:'18-dinner-table',
   tower:'19-glass-tower',towerarch:'20-glass-tower-shelves',vault:'21-glass-tower-vault',pinnacle:'22-glass-tower-pinnacle',
   engine:'23a-forever-engine',engine_calm:'23b-forever-engine-calm',sorting:'24-sorting-hall',subway:'25-subway-tunnel',
   chamber:'26-subway-chamber',infinity:'27-terminal-infinity',cabin:'28-flight-zero-cabin',hollow:'29-grump-hollow'};
-const BG_IMG={};
-const bgSrc=name=>'bgs/'+name+'.webp?v='+BG_V;
-for(const k in BG_FILES) { const im=new Image(); im.src=bgSrc(BG_FILES[k]); BG_IMG[k]=im; }
+const bgSrc=name=>'bgs/hd/'+name+'.webp?v='+BG_V;
+let bgCur=null;   // {key, im}: the one picture held in memory
+function bgImage(key) {
+  if(!BG_FILES[key]) key='pond';
+  if(bgCur&&bgCur.key===key) return bgCur.im;
+  if(bgCur) bgCur.im.src='';   // let go of the old picture's memory
+  const im=new Image(); im.src=bgSrc(BG_FILES[key]); bgCur={key,im};
+  return im;
+}
 // Where a frame's feet are: sideways offset of the feet from the frame centre and their width, in sprite rows (cached on the rows array). The shadow sits under the feet, not under the frame middle.
 function feetOf(rows) {
   if(!rows) return {dx:0,w:0};
@@ -62,14 +69,12 @@ function battleBgKey() {
   if(g==='stacks') return 'stacks';
   if(g==='cafe') return 'cafe';
   if(g==='school'||g==='schoolyard') return 'classroom';
-  // qa-coh05: Grump Hollow's woods (Art Library entry bg-29-grump-hollow). Until Tom approves that picture the file does not
-  // exist, the image never loads, and the hollow keeps the pond picture.
-  if(currentMap&&currentMap.id==='hollow') { const im=BG_IMG.hollow; if(im&&im.complete&&im.naturalWidth) return 'hollow'; }
+  if(currentMap&&currentMap.id==='hollow') return 'hollow';   // Grump Hollow's woods (Art Library entry bghd-29-grump-hollow)
   return 'pond';
 }
 function drawBattleBackdrop(t) {
   // Every place has a painted picture; the old code-drawn backdrops were removed (bgs3).
-  const im=BG_IMG[battleBgKey()];
+  const im=bgImage(battleBgKey());
   if(im&&im.complete&&im.naturalWidth) { const sm=gfx.imageSmoothingEnabled; gfx.imageSmoothingEnabled=true; gfx.imageSmoothingQuality='high'; gfx.drawImage(im,0,0,192,108); gfx.imageSmoothingEnabled=sm; return; }
   rect(0,0,192,108,'#14141c');   // the picture is still loading
 }

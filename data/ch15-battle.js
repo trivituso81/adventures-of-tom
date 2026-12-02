@@ -52,9 +52,7 @@ b2Start=function(cfg) {
   return LE_b2Start_ch15(cfg);
 };
 
-// ---------- The dining room picture (bgs/18-dinner-table.webp) ----------
-Object.assign(BG_FILES,{dinner:'18-dinner-table'});
-{ const im=new Image(); im.src=bgSrc(BG_FILES.dinner); BG_IMG.dinner=im; }
+// The dining room picture (bgs/hd/18-dinner-table.webp, key 'dinner') is in BG_FILES in engine/battle-draw.js.
 const LE_battleBgKey_ch15=battleBgKey;
 battleBgKey=function() {
   if(B2.active&&B2.foes&&B2.foes.some(f=>f.boss==='hush9final')) return 'dinner';

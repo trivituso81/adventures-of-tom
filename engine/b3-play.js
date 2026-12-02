@@ -5,7 +5,7 @@
 // (HP, Pep, statuses, the turn bar) that follows the beats as they are revealed, so nothing shows early.
 //
 // Drawing: Battle 3 has its own draw function (b3Draw) for the party and the enemies. It reuses the shared stage: the battle
-// canvas and its 576 x 324 coordinates, the painted backdrops (BG_IMG), drawSprite and the painted sheets, the party's battle
+// canvas and its 576 x 324 coordinates, the painted backdrops (bgImage), drawSprite and the painted sheets, the party's battle
 // frames (BATTLE_SPRITES), the monsters' art (MONSTERS), the painted meter (btMeter) and the pixel font (label).
 // engine/battle.js calls b3Update and engine/battle-draw.js calls b3Draw while battle.v3 is set.
 //
@@ -463,7 +463,7 @@ function b3Draw() {
   const skk=typeof b3gShakeAt==='function'?b3gShakeAt(t):null; if(skk) gfx.translate(skk.x,skk.y);   // movestage2: a stage shake moves the whole field
   const vsk=typeof b3vShakeAt==='function'?b3vShakeAt(t):null; if(vsk) gfx.translate(vsk.x,vsk.y);
   const cam=typeof b3sdCam==='function'?b3sdCam(t):null; if(cam) { gfx.translate(cam.fx,cam.fy+cam.dy); gfx.scale(cam.z,cam.z); gfx.translate(-cam.fx,-cam.fy); }   // sundaestack1: a move's camera push about the mover and its short tug (engine/b3-sundae.js)   // movebench4: a move's own screen shake (timing.shake, engine/b3-vfx.js)
-  const bg=BG_IMG[(B3.cfg&&B3.cfg.bg)||'pond'];
+  const bg=bgImage((B3.cfg&&B3.cfg.bg)||'pond');
   if(bg&&bg.complete&&bg.naturalWidth) { const sm=gfx.imageSmoothingEnabled; gfx.imageSmoothingEnabled=true; gfx.imageSmoothingQuality='high'; gfx.drawImage(bg,0,0,576,324); gfx.imageSmoothingEnabled=sm; }
   else rect(0,0,576,324,'#14141c');
   if(!F||!V||B3.artWait) { gfx=ctx; return; }

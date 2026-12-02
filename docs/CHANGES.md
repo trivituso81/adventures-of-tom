@@ -1,3 +1,12 @@
+## bghdinst1 (2026-12-02): the battle screen now uses the 30 HD backgrounds, loads only the fight's picture, and draws sharper on the Duo
+
+Card c-bghd-install (Tom approved all 30 pictures on t-bghd-gen; the art-bake runs for the approvals had been cancelled, so the 30 were baked here with `bake_battle_bg.py`). Cost $0.
+- **Load one picture:** `bgImage(key)` in `engine/battle-draw.js` loads the picture of the fight on screen from `bgs/hd/` and lets go of the previous one (all 29 decoded would be about 520 MB). A dark fill shows while it loads. `BG_IMG` is gone; `engine/b3-play.js` and `tools/bg_test.py` use `bgImage`. The dining room (`dinner`) and Grump Hollow (`hollow`) are plain entries of `BG_FILES` now (`data/ch15-battle.js` no longer adds its own).
+- **Canvas cap 1920 to 2816** (`BATTLE_CANVAS_CAP`, `engine/battle-state.js`). Measured at 951 x 648, device scale 3, headless Chromium (software drawing, so only a comparison): median frame time 19 ms at 1920, 17 ms at 2816, 48 ms at 3600. 2816 is the highest cap that holds and is the picture's own width. A real Duo has not been timed.
+- **Purged:** the 30 old `bgs/*.webp`, the old `BG_IMG` preload loop and the 1152 x 648 notes. The effect prompts' style reference (`STYLE_REF`, 40 entries of `data/art-prompts.json`) and `CLIP_PREVIEW_BG` now point at `bgs/hd/01-pond-town.webp`.
+- **Fact to know:** the approved pictures in `art/raw/battle` are 2048 x 1152 (the dining room 1564 x 880), not 2816 x 1584 as the spec says; the bake enlarges them. So the Duo gain is the larger canvas and the new composition; true 2816 pixels would need the pictures made at the larger size.
+- Looked at: overlay sheets of all 30; real fights at 951 x 648 and 1440 x 900. `battle_zones_test.py`, `bg_test.py`, `b3_layout_test.py` at 951x648, 867x669 and 1440x900 pass (the 951x648 "Use 68x36" tap-target miss seen once did not repeat and is not there on the code before this change).
+
 ## gearmenu2 (2026-12-02): Board on the gear menu; the admin page is four buckets
 
 Card c-gearmenu2. Tom (12-02 09:09): "let's also put Board on the welcome screen gear menu. then within admin.html, let's remove items that are in the previous: board, battle guide, battle lab, block break lab. then reorganize the menus accordingly so they are in fewer semantic buckets"
