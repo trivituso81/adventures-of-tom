@@ -18560,7 +18560,7 @@
   {
    "id": "t-whoopeepics",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "pictures",
    "fyi": false,
@@ -18682,18 +18682,23 @@
     {
      "d": "2026-12-02",
      "t": "Pictures job: made 3 pictures, 3 waiting for your review, QA: 14 of 15, 13 of 14, 13 of 14. Spent about $0.18."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Done by the board: you approved stage-rose-cushion3q, stage-rose-cushionflat, stage-rose-tubaburst in the Art Library."
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukCsocjXm88jhJLxURf",
     "opening": "unknown"
-   }
+   },
+   "done": "2026-12-02"
   },
   {
    "id": "c-whoopee2",
    "tag": "whoopee2",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "auto": true,
@@ -18715,9 +18720,25 @@
     {
      "d": "2026-12-02",
      "t": "Added with c-whoopee1: the follow-up once the cutouts are approved and baked."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Unblocked: Approve the three Whoopee-Cushion Trap cutouts is done."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Auto-start: Tom answered, so this card starts by itself."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
-   "waiting_on": "tom"
+   "started_at": "2026-12-02T16:54:38+00:00",
+   "chat": {
+    "url": "https://claude.ai/code/cse_01RXeukFfqNGpQ71Rwfq8xCr",
+    "opening": "started by START"
+   }
   },
   {
    "id": "c-ch13write",
@@ -28101,8 +28122,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "ecf07c8a20b7869fda6672a9b86ccc24b04ce20e",
- "synced_at": "2026-12-02T16:27:32+00:00",
+ "synced": "8c8744e3e74e0b1ffa77944d00ed4284d1c162a1",
+ "synced_at": "2026-12-02T16:54:40+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
