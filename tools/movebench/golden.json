@@ -9238,34 +9238,27 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 5.817,
+     "t": 1.15,
      "tgt": "f0"
     }
    ],
    "effects": [],
-   "end": 10.583,
+   "end": 3.3,
    "faults": [],
    "finished": true,
-   "hit": 5.812,
-   "hold": [
-    {
-     "dur": 0.125,
-     "t": 5.817,
-     "units": 2
-    }
-   ],
+   "hit": 1.142,
+   "hold": [],
    "id": "move:mega_whoopee_cushion_trap",
    "kind": "move",
-   "len": 9.983,
+   "len": 2.7,
    "loaded": true,
    "run": {
-    "budget": 10,
-    "hitAt": 5.795,
+    "budget": 7,
+    "hitAt": 1.125,
     "marks": {
-     "brace.end": 5.795,
-     "pose.say": 8.317,
-     "slide.push": 2.52,
-     "slide.say": 0.84
+     "brace": 1.125,
+     "pose": 2.05,
+     "slide": 0.625
     },
     "noVideo": false
    },
@@ -9275,222 +9268,31 @@
      "t": 0
     },
     {
-     "name": "banner",
-     "t": 0.133
-    },
-    {
-     "name": "whoosh",
-     "t": 2.55
-    },
-    {
-     "name": "thud",
-     "t": 5.817
-    },
-    {
      "name": "hitEnemy",
-     "t": 5.817
+     "t": 1.15
     }
    ],
-   "stage": [
-    {
-     "amp": null,
-     "do": "foe",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 0.017,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "dim",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 0.017,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "spot",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 0.017,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "sfx",
-     "dur": null,
-     "id": null,
-     "sfx": "banner",
-     "t": 0.133,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "say",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 0.867,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "foe",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 1.217,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "sfx",
-     "dur": null,
-     "id": null,
-     "sfx": "whoosh",
-     "t": 2.55,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "cross",
-     "dur": null,
-     "id": "cushion",
-     "sfx": null,
-     "t": 3.033,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "freeze",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 5.817,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "sfx",
-     "dur": null,
-     "id": null,
-     "sfx": "thud",
-     "t": 5.817,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "flash",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 5.817,
-     "text": null
-    },
-    {
-     "amp": 8,
-     "do": "shake",
-     "dur": 0.9,
-     "id": null,
-     "sfx": null,
-     "t": 5.817,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "words",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 5.817,
-     "text": "PFFFFRT!"
-    },
-    {
-     "amp": null,
-     "do": "glow",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 5.817,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "say",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 8.333,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "words",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 8.333,
-     "text": "MASTER OF MISCHIEF"
-    },
-    {
-     "amp": null,
-     "do": "dim",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 9.617,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "spot",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 9.617,
-     "text": null
-    }
-   ],
+   "stage": [],
    "ticks": [
     {
-     "name": "slide.say",
-     "t": 0.857
+     "name": "slide",
+     "t": 0.642
     },
     {
-     "name": "slide.push",
-     "t": 2.537
+     "name": "brace",
+     "t": 1.142
     },
     {
-     "name": "brace.end",
-     "t": 5.812
-    },
-    {
-     "name": "pose.say",
-     "t": 8.333
+     "name": "pose",
+     "t": 2.067
     }
    ],
    "video": [
     {
-     "a": 0.617,
-     "b": 3.133,
+     "a": 0.017,
+     "b": 2.633,
      "k": "video",
-     "label": "rose prank slide"
-    },
-    {
-     "a": 4.433,
-     "b": 5.933,
-     "k": "video",
-     "label": "rose prank brace"
-    },
-    {
-     "a": 8.033,
-     "b": 9.733,
-     "k": "video",
-     "label": "rose prank pose"
+     "label": "rose whoopee"
     }
    ],
    "wind": []

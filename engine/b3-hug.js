@@ -55,9 +55,9 @@ function b3hgMemberTf(key,t) {
 // A monster's shape over time as keys [t, sx, sy] (t from the start, eased between keys); engine/b3-stage.js b3gFoeOffset reads it, anchored at the feet.
 function b3hgFoeKeys(key,keys,now) { const A=B3P.fa[key]; if(!A) return; A.stage={t0:now,dur:keys[keys.length-1][0]+.001,kind:'keys',keys}; }
 function b3hgKeysAt(keys,e) {
-  if(e<=keys[0][0]) return {sx:keys[0][1],sy:keys[0][2]};
-  for(let i=1;i<keys.length;i++) if(e<=keys[i][0]) { const a=keys[i-1],b=keys[i],q=b3hgEase((e-a[0])/Math.max(.001,b[0]-a[0])); return {sx:a[1]+(b[1]-a[1])*q,sy:a[2]+(b[2]-a[2])*q}; }
-  const z=keys[keys.length-1]; return {sx:z[1],sy:z[2]};
+  if(e<=keys[0][0]) return {sx:keys[0][1],sy:keys[0][2],dy:keys[0][3]||0};   // whoopee1: an optional 4th value is a lift in px (negative is up)
+  for(let i=1;i<keys.length;i++) if(e<=keys[i][0]) { const a=keys[i-1],b=keys[i],q=b3hgEase((e-a[0])/Math.max(.001,b[0]-a[0])); return {sx:a[1]+(b[1]-a[1])*q,sy:a[2]+(b[2]-a[2])*q,dy:(a[3]||0)+((b[3]||0)-(a[3]||0))*q}; }
+  const z=keys[keys.length-1]; return {sx:z[1],sy:z[2],dy:z[3]||0};
 }
 // While the hug's hit shows, the monster gets no code-drawn burst, shake or white flash: the squash and the fleece burst are the hit (engine/b3-play.js b3Show).
 function b3hgNoSpark() { return !!(B3HG.on&&B3HG.noSpark); }

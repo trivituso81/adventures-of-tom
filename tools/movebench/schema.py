@@ -7,7 +7,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB=os.path.join(ROOT,'data','stage2','vfx-library-v11.json')
 EXTRA_FX=['vfx_red_stud_led_ping']
 MOTIONS=['strike','cast','throw','give']
-STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','cutin','say','status','guest','spot','sprinkles','music','cam','stepout','hop','wash','launch','shadow','scoop','conehat','detonate','heart','hug']   # lambyhug1: hug (Lamby Group Hug's beats, engine/b3-hug.js: cutin, widen, care, lambs, callout, brace, smash, exit); sundaestack1: the drawn show of Ice Cream Fling (engine/b3-sundae.js): cam (a zoom about the mover, a tug), streak, shadow, scoop (a drawn scoop that stacks on its monster), conehat, detonate; candystageb: spot (a spotlight on the mover), sprinkles (a rain of them over the whole screen), music (a Music Library track plays as a jingle); candystagea: status (the move shows its held status beat now) and guest (another person stands beside the mover and plays her own videos); movefile1; nerdstoss1: say (the mover speaks one of their lines): freeze (a hold on one hit) and cutin (the close-up banner)
+STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','cutin','say','status','guest','spot','sprinkles','music','cam','stepout','hop','wash','launch','shadow','scoop','conehat','detonate','heart','hug','whoopee']   # whoopee1: whoopee (Mega Whoopee-Cushion Trap's beats, engine/b3-whoopee.js: cutin, launch, callout, sit, blast, exit);   # lambyhug1: hug (Lamby Group Hug's beats, engine/b3-hug.js: cutin, widen, care, lambs, callout, brace, smash, exit); sundaestack1: the drawn show of Ice Cream Fling (engine/b3-sundae.js): cam (a zoom about the mover, a tug), streak, shadow, scoop (a drawn scoop that stacks on its monster), conehat, detonate; candystageb: spot (a spotlight on the mover), sprinkles (a rain of them over the whole screen), music (a Music Library track plays as a jingle); candystagea: status (the move shows its held status beat now) and guest (another person stands beside the mover and plays her own videos); movefile1; nerdstoss1: say (the mover speaks one of their lines): freeze (a hold on one hit) and cutin (the close-up banner)
 ON_WORDS=['auto','target','each_target','self','each_ally','field','most_hurt','family']
 APPROACH=['auto','stay','run']
 SECTIONS=['start','body','timing','stage','effects','answer','note','assembly']
@@ -142,7 +142,9 @@ def check_stage(st,path,C,E,W):
             if s.get('do') not in STAGE_DO: E.append('%s.do: %r is not one of the stage actions'%(q,s.get('do')))
             if 'at' in s and not at_ok(s['at']): E.append(q+'.at: seconds, a mark name, {pic}, {mark, plus} or {step, plus}')
             for k,(lo,hi) in STEP_RANGE.items():
+                if k=='ms' and s.get('do') in ('hug','whoopee'): continue   # whoopee1: the ms of a hug or whoopee callout is how long the pill stays (checked below)
                 if k in s and isnum(s[k]): _rng(s[k],lo,hi,q+'.'+k,E)
+            if s.get('do') in ('hug','whoopee') and 'ms' in s and not(isnum(s['ms']) and 200<=s['ms']<=2000): E.append(q+'.ms: how long the callout stays, 200 to 2000 ms')
             if 'for_hit' in s and not(isint(s['for_hit']) and 1<=s['for_hit']<=12): E.append(q+'.for_hit: a whole number from 1 to 12 (the hit this step is aimed at)')
             # nerdstoss1: a step may be drawn in a colour (tint), at a share of its object's size (scale), and run only on a monster that has, or has not, one of some statuses
             if 'tint' in s and not(isinstance(s['tint'],str) and re.match(r'^#[0-9a-fA-F]{6}$',s['tint'])): E.append(q+'.tint: a colour like #9b5de5')
@@ -176,7 +178,7 @@ def check_stage(st,path,C,E,W):
             if s.get('do')=='music' and not(s.get('stop') is True or (isinstance(s.get('track'),str) and re.match(r'^[a-z0-9_]+$',s['track']))): E.append(q+'.track: a music step names a Music Library track id, or has stop: true')
             if s.get('do')=='say' and not(isinstance(s.get('kind'),str) and s['kind']): E.append(q+'.kind: a say step names the line kind (a key of the mover in data/lines.js)')
             if 'all' in s and not(s.get('do')=='status' and s['all'] is True): E.append(q+'.all: true, on a status step (it also shows the shields, heals and cleanses of the move)')
-            if 'who' in s and not(s.get('do')=='say' and isinstance(s['who'],str) and re.match(r'^[a-z][a-z_]*$',s['who'])): E.append(q+'.who: only a say step has it, the id of another speaker of data/lines.js')
+            if 'who' in s and not(s.get('do') in ('hug','whoopee') and s.get('beat')=='cutin' and isinstance(s['who'],str)) and not(s.get('do')=='say' and isinstance(s['who'],str) and re.match(r'^[a-z][a-z_]*$',s['who'])): E.append(q+'.who: only a say step has it, the id of another speaker of data/lines.js')
             if 'if_carrier' in s and s['if_carrier'] is not True: E.append(q+'.if_carrier: true (the step runs only when a family member got the buff)')
             if s.get('do')=='guest':   # candystagea
                 if s.get('op') not in ('arrive','play','sparkle','leave'): E.append(q+'.op: arrive, play, sparkle or leave')
@@ -328,7 +330,11 @@ def check_assembly(A,path,C,E,W):
         if not isinstance(t,dict): E.append(p+': must be an object')
         else:
             for k in t:
-                if k not in ('approach','approachSec','returnSec','gap','hits','spark','popScale'): E.append('%s: unknown field %s'%(p,k))
+                if k not in ('approach','approachSec','returnSec','gap','hits','spark','popScale','stagger','wrap','pills'): E.append('%s: unknown field %s'%(p,k))
+            # lambyhug1 and whoopee1: stagger (seconds between monsters' shows of a hit), wrap (seconds held after the move before the next turn), pills ([after, each]: the status pills after the damage)
+            if 'stagger' in t and not(isnum(t['stagger']) and 0<=t['stagger']<=.5): E.append(p+'.stagger: 0 to 0.5 seconds')
+            if 'wrap' in t and not(isnum(t['wrap']) and 0<=t['wrap']<=1): E.append(p+'.wrap: 0 to 1 second')
+            if 'pills' in t and not(isinstance(t['pills'],list) and len(t['pills'])==2 and all(isnum(x) and 0<=x<=1 for x in t['pills'])): E.append(p+'.pills: [after, each], seconds from 0 to 1')
             if 'spark' in t and t['spark'] is not False: E.append(p+'.spark: false (the move draws its own splat: no orange damage burst, no white flash) or absent')   # sundaestack1
             if 'popScale' in t and not(isinstance(t['popScale'],list) and 2<=len(t['popScale'])<=12 and all(isnum(x) and .5<=x<=2 for x in t['popScale'])): E.append(p+'.popScale: [first, last], or one size per hit, the size of the damage number, 0.5 to 2')
             if 'approach' in t and t['approach'] not in APPROACH: E.append(p+'.approach: auto, stay or run')

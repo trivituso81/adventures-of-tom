@@ -466,11 +466,12 @@ Object.assign(B3_STATUS,{
   // Backup-Lamby Bait & Switch: Rose and Lamby hide until her next turn begins.
   lamby_hide:{id:'lamby_hide',name:'Hiding',kind:'buff',group:null,dur:{n:1,unit:'begin'},mods:[],flags:['untargetable'],
     short:'HIDING',color:'#e8d8f2',weight:7,desc:'Hiding behind the bait: monsters cannot aim at her until her next turn.'},
-  // Mega Whoopee-Cushion Trap: embarrassed monsters land only the first hit of a multi-hit act; a Boss is also shaken (25% less Attack).
+  // Mega Whoopee-Cushion Trap: embarrassed monsters land only the first hit of a multi-hit act. whoopee1: a Boss wears ONE tag instead of two, Shamed,
+  // which fumbles AND takes 25% of its Attack (it used to wear Embarrassed and Shamed side by side under its HP bar).
   embarrassed:{id:'embarrassed',name:'Embarrassed',kind:'debuff',group:'mental',dur:{n:2,unit:'turn'},mods:[],flags:['fumble'],
     short:'FUMBLE',color:'#ff9ec7',weight:5,desc:'Fumbles a multi-hit act: only its first hit lands.'},
-  shamed:{id:'shamed',name:'Shamed',kind:'debuff',group:'mental',dur:{n:2,unit:'turn'},mods:[{stat:'atk',kind:'shamed',v:-.25}],flags:[],
-    short:'ATK DOWN',color:'#ff8fbf',weight:4,desc:'25% less Attack for 2 turns.'},
+  shamed:{id:'shamed',name:'Shamed',kind:'debuff',group:'mental',dur:{n:2,unit:'turn'},mods:[{stat:'atk',kind:'shamed',v:-.25}],flags:['fumble'],
+    short:'FUMBLE · ATK DOWN',color:'#ff8fbf',weight:5,desc:'Fumbles a multi-hit act (only its first hit lands) and has 25% less Attack, for 2 turns.'},
   // Amy, SuperMom. Backup Iced Coffee on an ally: 15% faster for 2 turns.
   iced_up:{id:'iced_up',name:'Iced Up',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'spd',kind:'iced',v:.15}],flags:[],
     short:'SPEED UP',color:'#c9a77c',weight:3,desc:'15% faster for 2 turns.'},

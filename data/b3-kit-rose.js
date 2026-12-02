@@ -125,7 +125,7 @@ B3_SKILLS.backup_lamby_bait_and_switch={id:'backup_lamby_bait_and_switch',vibe:'
   desc:'Rose sets Backup Lamby down as bait and hides: monsters cannot aim at her until her next turn begins. Then she leaps out for a standard Racket hit that pushes the monster back 35 ticks.'};
 B3_SKILLS.mega_whoopee_cushion_trap={id:'mega_whoopee_cushion_trap',vibe:'rose_prank',slot:'cap',name:'Mega Whoopee-Cushion Trap',pep:5,flavor:['racket'],power:'standard',hits:1,
   target:'all_foes',tags:[],composure:0,
-  effects:[{op:'damage'},{op:'strip',kind:'stance',to:'target'},{op:'status',id:'embarrassed',to:'target'},{op:'status',id:'shamed',to:'bossTargets'},{op:'composure',n:1,to:'bossTargets'}],line:null,
+  effects:[{op:'damage'},{op:'strip',kind:'stance',to:'target'},{op:'status',id:'embarrassed',to:'nonBossTargets'},{op:'status',id:'shamed',to:'bossTargets'},{op:'composure',n:1,to:'bossTargets'}],line:null,
   short:'Hits all, drops stances, fumbles multi-hit acts.',
   desc:'Standard Racket hit on every monster. Each loses its stance and fumbles multi-hit acts (only the first hit lands) for 2 turns. A Boss also gets 25% less Attack and loses 1 Composure pip.'};
 // Nana's Card Trick: delaying a monster (a push on the turn bar from Rose) takes 1 minor buff off it for Rose; if there is none, a Pep candy goes to a random family member (once an action).

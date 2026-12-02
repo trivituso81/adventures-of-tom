@@ -1847,6 +1847,12 @@
    "cmd": "python3 -I tools/capbanner_test.py",
    "group": "g1",
    "minutes": 3
+  },
+  {
+   "id": "whoopee_test",
+   "cmd": "python3 -I tools/whoopee_test.py",
+   "group": "g6",
+   "minutes": 3
   }
  ]
 }

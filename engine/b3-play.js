@@ -142,7 +142,7 @@ function b3Show(b) {
     else if(b.tgt[0]==='f') b3FxHit(b.tgt,b.dmg,b3FxTagsOf(b,vu)); else coNum(b.tgt,b.dmg,{fl:b.flavor,crit:b.crit,peeve:b.peeve,sub:b.soak?'Shield took '+b.soak:(b.resist&&!b.peeve?'Resist':'')});   // c-b3port4b (R25): look A on the torso; a Pet Peeve is the heart on a big number
     if(b.tick) coStatus(b.tgt,B3_STATUS[b.tick].short,'info');
     if(b.soak) { vu.sh=b.sh; if(b.tgt[0]==='f') coStamp(b.tgt,'Shield took '+b.soak,'slate'); }
-    const quiet=typeof b3hgNoSpark==='function'&&b3hgNoSpark();   // lambyhug1: the Group Hug's squash and fleece burst are its hit: no code burst, shake or white flash on the monster
+    const quiet=(typeof b3hgNoSpark==='function'&&b3hgNoSpark())||(typeof b3wpNoSpark==='function'&&b3wpNoSpark());   // whoopee1 (and lambyhug1): the Group Hug's squash and fleece burst are its hit: no code burst, shake or white flash on the monster
     if(b.tgt[0]==='f') { const a=B3P.fa[b.tgt],hc=b3cFoeClip(b.tgt,'hit'); a.hurtUntil=now+.7; a.shakeUntil=now+(hc||quiet?0:.28); a.flashUntil=own||quiet?0:now+.09; b3Sfx('hitEnemy'); }
     else { if(b3GuardShown(b.tgt)) B3P.body[b.tgt]={kind:'hit',guard:true,t0:now,dur:.4};   // braced: the guard video takes the hit and slides back a little
       else if(!b3cBodyClip(b.tgt,'hit',true)) B3P.body[b.tgt]={kind:'hit',t0:now,dur:.45}; b3Sfx('hitParty'); }
@@ -357,6 +357,8 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Famil
   const reacts=[],tail=beats.filter(b=>b.g==='end'&&b.t!=='over');
   for(const b of beats) if(/^r\d+$/.test(b.g)) { let R=reacts.find(r=>r.g===b.g); if(!R) reacts.push(R={g:b.g,beats:[]}); R.beats.push(b); }
   const hits=[]; for(const s of swings) hits.push({swing:s,beats:beats.filter(b=>b.g===s.g&&b.t!=='swing')});
+  // whoopee1: a staged move with timing.pills shows what its hit put on the monsters (statuses, a lost stance, cracked Composure) with the hit, as pills one after another (engine/b3-stage.js b3gPills), not after the move
+  if(SR&&SR.timing&&Array.isArray(SR.timing.pills)&&hits.length) for(const b of post.filter(b=>b.tgt&&b.tgt[0]==='f'&&(b.t==='status'||b.t==='statusEnd'||b.t==='pips'))) { post.splice(post.indexOf(b),1); hits[hits.length-1].beats.push(b); }
   // A move with no hits (a pass, a ward, a revive) shows its effects when the pose lands, not before: only the cost shows at once.
   const held=(SR&&b3gReady(SR)&&typeof b3gHolds==='function'&&b3gHolds(SR))?pre.filter(b=>b.t==='status'||(b3gHoldsAll(SR)&&(b.t==='shield'||b.t==='heal'||b.t==='cleanse'))):[];   // cozyrosie3: a `status` step with all:true holds the shields, heals and cleanses too   // candystagea: a stage row with a `status` step shows these itself, when the buff lands
   const late=swings.length?[]:pre.filter(b=>b.t!=='act'&&!(b.t==='pep'&&b.n<0)&&!held.includes(b));
@@ -601,7 +603,7 @@ function b3DrawMember(u,t) {
   B3P.at[u.key]={cx:Math.round(cx),base:Math.round(base),h:Math.round(h),top:Math.round(y)};   // vfxfight1: where a library effect lands on this member
   const idle=fk===B3_BODY.idle&&!CF&&!msStateClip(u.id,'idle'),breath=idle?(.5+.5*Math.sin(t*1.7+u.slot*1.3))*.008:0;
   activeKneelCut=frame===sp.kneel&&!sp.noShift?Math.round(sp.idle.length*.62):0;
-  const MT=typeof b3hgMemberTf==='function'?b3hgMemberTf(u.key,t):null;   // lambyhug1: the Group Hug's cozy squeeze and wind lean, about the feet
+  const MT=(typeof b3hgMemberTf==='function'?b3hgMemberTf(u.key,t):null)||(typeof b3wpMemberTf==='function'?b3wpMemberTf(u.key,t):null);   // whoopee1 (the Whoopee blast's lean) and lambyhug1: the Group Hug's cozy squeeze and wind lean, about the feet
   if(MT) { gfx.save(); gfx.translate(cx,base); gfx.transform(MT.sx,0,MT.k*MT.sy,MT.sy,0,0); gfx.translate(-cx,-base); drawSprite(frame,sp.pal,x,y,sp.scale,{flash}); gfx.restore(); }
   else if(breath) { gfx.save(); gfx.translate(cx,base); gfx.scale(1,1+breath); gfx.translate(-cx,-base); drawSprite(frame,sp.pal,x,y,sp.scale,{flash}); gfx.restore(); }
   else drawSprite(frame,sp.pal,x,y,sp.scale,{flash});

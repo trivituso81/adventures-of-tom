@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:mega_whoopee_cushion_trap",
- "rev": 4,
+ "rev": 5,
  "live": {
   "body": {
    "clip": "rose_whoopee",
@@ -20,321 +20,228 @@
   },
   "timing": {
    "contact": {
-    "step": "splat"
+    "mark": "brace"
    },
-   "budget": 7,
-   "impactMs": 3100,
-   "hitStop": 7
+   "budget": 7
   },
   "stage": {
-   "setpiece": {
-    "dur": 7,
-    "dim": 0.6,
-    "steps": [
-     {
-      "at": 0,
-      "do": "dim",
-      "amount": 0.6,
-      "in": 0.4
-     },
-     {
-      "at": "slide",
-      "do": "sfx",
-      "sfx": "whoosh"
-     },
-     {
-      "id": "slide",
-      "at": "slide",
-      "do": "cross",
-      "asset": "rose/whoopee",
-      "from": "screen_left",
-      "to": "screen_right",
-      "lane": "foes",
-      "dur": 1
-     },
-     {
-      "id": "splat",
-      "at": {
-       "step": "slide",
-       "plus": 1.6
-      },
-      "do": "drop",
-      "asset": "rose/whoopee",
-      "onto": "each_target",
-      "dur": 0.25,
-      "hit": true
-     },
-     {
-      "at": {
-       "step": "splat",
-       "plus": 0.25
-      },
-      "do": "sfx",
-      "sfx": "thud"
-     },
-     {
-      "at": {
-       "step": "splat",
-       "plus": 0.25
-      },
-      "do": "flash",
-      "color": "#ffd0ec",
-      "dur": 0.35
-     },
-     {
-      "at": {
-       "step": "splat",
-       "plus": 0.25
-      },
-      "do": "shake",
-      "amp": 7,
-      "dur": 0.7
-     },
-     {
-      "at": {
-       "step": "splat",
-       "plus": 0.25
-      },
-      "do": "foe",
-      "react": "knock",
-      "px": 32
-     },
-     {
-      "at": {
-       "step": "splat",
-       "plus": 0.5
-      },
-      "do": "words",
-      "text": "PBBBBBBBBT!",
-      "where": "screen_center",
-      "size": 4,
-      "color": "#ffb3d9",
-      "hold": 1.6
-     },
-     {
-      "at": "pose",
-      "do": "words",
-      "text": "MASTER OF MISCHIEF",
-      "where": "over:self",
-      "size": 2,
-      "color": "#fff1cb",
-      "hold": 1.2
-     },
-     {
-      "at": 6.4,
-      "do": "dim",
-      "amount": 0,
-      "out": 0.5
-     }
-    ]
-   },
-   "objects": {
-    "rose/whoopee": {
-     "name": "Whoopee cushion",
-     "kind": "prop",
-     "bg": "magenta",
-     "size": {
-      "sw": 0.35
-     },
-     "entry": "stage-rose-whoopee",
-     "prompt": "tools/art-library/prompts/stage-rose-whoopee-v1.txt"
-    }
-   }
+   "steps": []
   },
-  "effects": [
-   {
-    "fx": "setpiece_mega_whoopee_cushion"
-   }
-  ],
   "assembly": {
    "assembling": false,
-   "budget": 10.0,
+   "budget": 6.8,
    "parts": [
     {
      "id": "slide",
      "clip": "rose_prank_slide",
-     "budget": 2.4,
+     "budget": 1.5,
      "at": "home",
-     "start": 0.6,
+     "start": 0.65,
+     "speed": 1.6,
      "marks": {
       "say": {
        "f": 0.1
       },
       "push": {
-       "f": 0.8
+       "f": 0.78
       }
      }
     },
     {
-     "id": "brace",
-     "clip": "rose_prank_brace",
-     "budget": 1.4,
-     "at": "home",
-     "start": 4.4,
-     "marks": {
-      "end": {
-       "f": 1.0
-      }
-     }
-    },
-    {
-     "id": "pose",
+     "id": "giggle",
      "clip": "rose_prank_pose",
-     "budget": 1.6,
+     "budget": 1.0,
      "at": "home",
-     "start": 8.0,
-     "marks": {
-      "say": {
-       "f": 0.2
-      }
-     }
+     "start": 5.4,
+     "speed": 1.6
     }
    ],
    "timing": {
     "approach": "stay",
     "hits": [
-     "brace.end"
+     4.37
+    ],
+    "stagger": 0.14,
+    "wrap": 0,
+    "pills": [
+     0.18,
+     0.22
     ]
    },
    "stage": {
-    "steps": [
-     {
-      "at": 0,
-      "do": "dim",
-      "amount": 0.7,
-      "in": 0.5,
-      "solo": true
-     },
-     {
-      "at": 0,
-      "do": "spot",
-      "amount": 0.8,
-      "in": 0.5
-     },
-     {
-      "at": 0.1,
-      "do": "sfx",
-      "sfx": "banner"
-     },
-     {
-      "at": "slide.say",
-      "do": "say",
-      "kind": "whoopee_sit"
-     },
-     {
-      "at": "slide.push",
-      "do": "sfx",
-      "sfx": "whoosh"
-     },
-     {
-      "id": "cushion",
-      "at": 3.0,
-      "do": "cross",
-      "asset": "rose/whoopee",
-      "from": "screen_left",
-      "to": "screen_right",
-      "lane": "foes",
-      "dur": 1.4
-     },
-     {
-      "at": {
-       "mark": "brace.end",
-       "plus": -0.3
+    "steps": [],
+    "setpiece": {
+     "dur": 6.8,
+     "dim": 0.6,
+     "steps": [
+      {
+       "at": 0,
+       "do": "whoopee",
+       "beat": "cutin",
+       "asset": "rose/proud",
+       "text": "Mega Whoopee-Cushion Trap",
+       "who": "Rose",
+       "dur": 0.65
       },
-      "do": "foe",
-      "react": "squash",
-      "sy": 0.6,
-      "sx": 1.15,
-      "dy": 16,
-      "dur": 1.1,
-      "for_hit": 1
-     },
-     {
-      "at": "brace.end",
-      "do": "freeze",
-      "ms": 120,
-      "for_hit": 1
-     },
-     {
-      "at": "brace.end",
-      "do": "sfx",
-      "sfx": "thud"
-     },
-     {
-      "at": "brace.end",
-      "do": "flash",
-      "color": "#ffffff",
-      "dur": 0.5
-     },
-     {
-      "at": "brace.end",
-      "do": "shake",
-      "amp": 8,
-      "dur": 0.9
-     },
-     {
-      "at": "brace.end",
-      "do": "words",
-      "text": "PFFFFRT!",
-      "where": "screen_center",
-      "size": 4,
-      "color": "#ffb3d9",
-      "hold": 1.4
-     },
-     {
-      "at": "brace.end",
-      "do": "glow",
-      "on": "each_target",
-      "color": "#ffb3d9",
-      "dur": 1.0
-     },
-     {
-      "at": {
-       "mark": "brace.end",
-       "plus": 1.2
+      {
+       "at": 0,
+       "do": "dim",
+       "amount": 0.6,
+       "in": 0.25,
+       "solo": true
       },
-      "do": "foe",
-      "react": "knock",
-      "px": 10,
-      "for_hit": 1
-     },
-     {
-      "at": "pose.say",
-      "do": "say",
-      "kind": "whoopee_pose"
-     },
-     {
-      "at": "pose.say",
-      "do": "words",
-      "text": "MASTER OF MISCHIEF",
-      "where": "over:self",
-      "size": 2,
-      "color": "#fff1cb",
-      "hold": 1.5
-     },
-     {
-      "at": 9.6,
-      "do": "dim",
-      "amount": 0,
-      "out": 0.4
-     },
-     {
-      "at": 9.6,
-      "do": "spot",
-      "amount": 0,
-      "out": 0.4
-     }
-    ],
+      {
+       "at": 0.65,
+       "do": "cam",
+       "zoom": 1.34,
+       "on": "self",
+       "in": 0.45
+      },
+      {
+       "at": 0.65,
+       "do": "stepout",
+       "px": 40,
+       "in": 0.5
+      },
+      {
+       "at": 0.65,
+       "do": "spot",
+       "amount": 0.7,
+       "rgb": "255,184,92",
+       "in": 0.4
+      },
+      {
+       "at": "slide.say",
+       "do": "say",
+       "kind": "whoopee_sit"
+      },
+      {
+       "at": "slide.push",
+       "do": "whoopee",
+       "beat": "launch"
+      },
+      {
+       "at": 2.05,
+       "do": "cam",
+       "zoom": 1.22,
+       "on": "targets",
+       "in": 0.22,
+       "free": true
+      },
+      {
+       "at": 2.05,
+       "do": "sfx",
+       "sfx": "whoosh"
+      },
+      {
+       "at": 2.85,
+       "do": "whoopee",
+       "beat": "callout",
+       "text": "Whoopee Trap!",
+       "ms": 1050
+      },
+      {
+       "at": 3.95,
+       "do": "whoopee",
+       "beat": "sit"
+      },
+      {
+       "at": 4.37,
+       "do": "whoopee",
+       "beat": "blast",
+       "stop": 2.8,
+       "pop": 1.5
+      },
+      {
+       "at": 4.37,
+       "do": "shake",
+       "amp": 14,
+       "dur": 0.3
+      },
+      {
+       "at": 5.4,
+       "do": "whoopee",
+       "beat": "exit",
+       "dur": 0.8
+      },
+      {
+       "at": 5.4,
+       "do": "stepout",
+       "px": 0,
+       "in": 1.0
+      },
+      {
+       "at": 6.4,
+       "do": "dim",
+       "amount": 0,
+       "out": 0.38
+      },
+      {
+       "at": 6.4,
+       "do": "spot",
+       "amount": 0,
+       "out": 0.38
+      },
+      {
+       "at": 6.4,
+       "do": "cam",
+       "zoom": 1,
+       "in": 0.38
+      }
+     ]
+    },
     "objects": {
-     "rose/whoopee": {
-      "name": "Whoopee cushion",
+     "rose/proud": {
+      "name": "Rose (cut-in bust)",
       "kind": "prop",
       "bg": "magenta",
       "size": {
-       "sw": 0.35
+       "sw": 0.2
       },
-      "entry": "stage-rose-whoopee",
-      "prompt": "tools/art-library/prompts/stage-rose-whoopee-v1.txt"
+      "entry": "stage-rose-proud",
+      "video": "Tom's own proud video, own-rose-ic-proud-t1.mp4, frame 24: head to waist"
+     },
+     "rose/cushion3q": {
+      "name": "whoopee_cushion_3q_inflated",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.5
+      },
+      "entry": "stage-rose-cushion3q",
+      "prompt": "tools/art-library/prompts/stage-rose-cushion3q-v1.txt",
+      "refs": [
+       "art-factory/refs/rose.png"
+      ],
+      "words": "a giant trampoline-sized plump pink rubber whoopee cushion, inflated, flat on the ground in a three-quarter view, nozzle pointing right"
+     },
+     "rose/cushionflat": {
+      "name": "whoopee_cushion_3q_deflated",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.25
+      },
+      "entry": "stage-rose-cushionflat",
+      "prompt": "tools/art-library/prompts/stage-rose-cushionflat-v1.txt",
+      "refs": [
+       "art-factory/refs/rose.png"
+      ],
+      "words": "the same giant pink whoopee cushion burst flat into a limp wrinkled pancake on the ground, three-quarter view, nozzle flopped"
+     },
+     "rose/tubaburst": {
+      "name": "whoopee_racket_shockwave_burst",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.6
+      },
+      "entry": "stage-rose-tubaburst",
+      "prompt": "tools/art-library/prompts/stage-rose-tubaburst-v1.txt",
+      "refs": [
+       "art-factory/refs/rose.png"
+      ],
+      "words": "golden brass tuba sound wave rings spreading flat across the ground, crooked storybook musical notes and comic dust puffs"
      }
     }
    }
@@ -366,6 +273,12 @@
    "at": "2026-12-01T22:20:00Z",
    "by": "claude",
    "what": "prankster2c: the Capstone as ten seconds of parts: lights down, Tom's slide video, the cushion crosses under the monsters, brace video, the blast (monsters squash down, spring back and wobble), pose video with the MASTER OF MISCHIEF tag, lights up. Same cushion picture, no new seam."
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-02T14:40:00Z",
+   "by": "claude",
+   "what": "whoopee1 (Tom's work order 12-02): a 6.8 s three-act Capstone from three cutouts (engine/b3-whoopee.js): cut-in and dim, 1.34 push on Rose and her crouch-push clip, the 3/4 cushion slides right to left from her feet to under the monsters, whip-pan at 1.22, Whoopee Trap! callout, 420 ms sit-down, tuba blast at 4.37 with the hit and every debuff at once, giggle clip as she slides home, 0 ms hang. Deleted: the brace and pose parts' old steps, PFFFFRT!, the white flash, the pink glow and MASTER OF MISCHIEF."
   }
  ]
 }

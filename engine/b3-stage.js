@@ -216,6 +216,7 @@ function b3gDo(a,ctx0,t0) {
     case 'sfx': b3Sfx(a.sfx); break;
     // sundaestack1: icfinisher1: the show of Ice Cream Fling (camera, step out, sky wash, launch, shadows, scoop pictures that stack, the cone hat, the burst) lives in engine/b3-sundae.js
     case 'hug': if(typeof b3hgDo==='function') b3hgDo(a,ctx,now); break;   // lambyhug1: Lamby Group Hug's three acts (engine/b3-hug.js)
+    case 'whoopee': if(typeof b3wpDo==='function') b3wpDo(a,ctx,now); break;   // whoopee1: Mega Whoopee-Cushion Trap's three acts (engine/b3-whoopee.js)
     case 'cam': case 'stepout': case 'wash': case 'launch': case 'shadow': case 'scoop': case 'conehat': case 'detonate': if(typeof b3sdDo==='function') b3sdDo(a,ctx,now); break;
     // candystagea: the status beats the move held back (b3PlayMove, env.held) show now: the buff lands on the one who caught the first bar.
     case 'status': { const hb=B3G.held.splice(0); for(const b of hb) b3Show(b); if(hb.length&&typeof b3ViewSync==='function') b3ViewSync(); break; }
@@ -318,7 +319,7 @@ const b3gSquashK=q=>{ q=Math.max(0,Math.min(1,q)); return (1-q)*(1-q)*Math.cos(q
 function b3gFoeOffset(key,t) {
   const A=B3P.fa[key],S=A&&A.stage; if(!S) return null;
   const q=(t-S.t0)/S.dur; if(q>=1) { A.stage=null; return null; }
-  if(S.kind==='keys'&&typeof b3hgKeysAt==='function') { const k=b3hgKeysAt(S.keys,t-S.t0); return {dx:0,dy:0,sq:k.sy,sx:k.sx}; }   // lambyhug1: a shape over time from keys [t, sx, sy], at the feet
+  if(S.kind==='keys'&&typeof b3hgKeysAt==='function') { const k=b3hgKeysAt(S.keys,t-S.t0); return {dx:0,dy:k.dy||0,sq:k.sy,sx:k.sx}; }   // lambyhug1: a shape over time from keys [t, sx, sy], at the feet
   if(S.kind==='squash'&&S.sy) { const k=b3gSquashK(q); return {dx:0,dy:(S.dy||0)*k,sq:1+(S.sy-1)*k,sx:1+((S.sx||1)-1)*k}; }
   if(S.kind==='squash') return {dx:0,dy:0,sq:1-.35*Math.sin(Math.PI*Math.min(1,q))};
   return {dx:-S.px*Math.sin(Math.PI*Math.min(1,q)*.5+(q>.5?Math.PI*.5*(q-.5)*0:0))*(q<.5?1:2*(1-q)),dy:0,sq:1};
@@ -408,14 +409,23 @@ function b3gPlay(R,env) {
   const reveal=env.reveal,mark=()=>{ if(run.hitReal==null) run.hitReal=B3P.t-run.t0; };
   const gap=msTiming(head).gap;   // movebench4: the time between hits of a many-hit move is the spec's `gap`
   const stg=R.timing&&R.timing.stagger>0?Math.min(.5,R.timing.stagger):0;   // lambyhug1: timing.stagger shows the hit on each monster that many seconds after the one before
-  if(env.hits.length) env.hits.forEach((h,k)=>b3After(hitMoment(k),()=>{ mark(); run.hitK=k; run.look=R.timing||null; try { if(stg) b3gStagger(h,stg); reveal(); } finally { run.look=null; } }));   // sundaestack1: b3gHitLook reads which hit is showing
+  const pls=R.timing&&Array.isArray(R.timing.pills)&&R.timing.pills.length===2?R.timing.pills:null;   // whoopee1: timing.pills [after, each] shows the status pills of a hit after the damage, one at a time
+  if(env.hits.length) env.hits.forEach((h,k)=>b3After(hitMoment(k),()=>{ mark(); run.hitK=k; run.look=R.timing||null; try { if(pls) b3gPills(h,pls); if(stg) b3gStagger(h,stg); reveal(); } finally { run.look=null; } }));   // sundaestack1: b3gHitLook reads which hit is showing
   else b3After(lateT,()=>{ mark(); for(const b of env.late) b3Show(b); });
   const end=Math.max(O+dur+.1,lastEnd+.15,(env.hits.length?hitMoment(env.hits.length-1):lateT)+.3,R.setpiece?R.setpiece.dur:0);
   run.len=end;
-  b3After(end,()=>{ run.end=B3P.t-run.t0; if(typeof b3sdEnd==='function') b3sdEnd(); if(typeof b3hgEnd==='function') b3hgEnd(); B3G.dim.solo=null; b3gLetGo(R); B3G.at=null; B3G.pinkRun=false; B3G.guest=null; for(const b of B3G.held.splice(0)) b3Show(b); try { if(steps.some(s=>s.do==='music')&&typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} env.finishNow(); });
+  b3After(end,()=>{ run.end=B3P.t-run.t0; if(typeof b3sdEnd==='function') b3sdEnd(); if(typeof b3hgEnd==='function') b3hgEnd(); if(typeof b3wpEnd==='function') b3wpEnd(); B3G.dim.solo=null; b3gLetGo(R); B3G.at=null; B3G.pinkRun=false; B3G.guest=null; for(const b of B3G.held.splice(0)) b3Show(b); try { if(steps.some(s=>s.do==='music')&&typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} env.finishNow(); });
   return true;
 }
 
+// whoopee1: take the status beats (a new status, a lost stance, cracked Composure pips) out of one hit and show them `after` seconds later, `each` seconds apart
+// (squeezed so the last one shows within 0.8 s), so the damage lands at once and the pills never sit on each other.
+function b3gPills(h,P) {
+  const later=h.beats.filter(b=>b.tgt&&b.tgt[0]==='f'&&(b.t==='status'||b.t==='statusEnd'||b.t==='pips')); if(!later.length) return;
+  h.beats=h.beats.filter(b=>!later.includes(b));
+  const after=Math.max(0,Math.min(1,+P[0]||0)),each=Math.min(Math.max(.05,+P[1]||.22),.8/Math.max(1,later.length));
+  later.forEach((b,i)=>b3After(after+i*each,()=>{ if(B3.active) { b3Show(b); try { if(typeof b3RenderCards==='function') b3RenderCards(); } catch(e) {} } }));
+}
 // lambyhug1: split one hit's beats by monster; the first monster's show with the hit, each next one `st` seconds after the one before.
 function b3gStagger(h,st) {
   const order=[]; for(const b of h.beats) if(b.tgt&&b.tgt[0]==='f'&&!order.includes(b.tgt)) order.push(b.tgt);
@@ -660,6 +670,6 @@ function b3gDrawGuest(t) {
     gfx.save(); gfx.globalAlpha=al; ellipse(g.x+ft.dx*g.sc,g.base-1,Math.max(ft.w*g.sc*.62,w*.3),5,'rgba(47,73,54,.34)'); drawSprite(fr,g.pal,Math.round(g.x-w/2),Math.round(g.base-h),g.sc,{flash:0}); gfx.restore(); }
   else if(P&&P.missing&&b3gPink()) b3gDrawPink({name:(g.D.name||'Guest')+': '+P.name,size:{w:g.H*.4,h:g.H}},g.x,g.base-g.H/2,0,1,al);
 }
-function b3gDrawBack(t) { try { b3gReconcile(t); b3gDrawDim(t); b3gDrawSpot(t); if(typeof b3sdDrawBack==='function') b3sdDrawBack(t); if(typeof b3hgDrawBack==='function') b3hgDrawBack(t); b3gDrawGuest(t); } catch(e) { gameFault('stage',e); } }
-function b3gDrawFront(t) { try { b3gDrawEls(t); b3gDrawIns(t); if(typeof b3sdDrawFront==='function') b3sdDrawFront(t); if(typeof b3hgDrawFront==='function') b3hgDrawFront(t); b3gDrawGlows(t); b3gDrawCutins(t); b3gDrawSprinkles(t); b3gDrawWords(t); } catch(e) { gameFault('stage',e); } }
-function b3gReset() { if(typeof b3sdReset==='function') b3sdReset(); if(typeof b3hgReset==='function') b3hgReset(); B3G.guest=null; B3G.held=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.hops=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.spot=null; B3G.spr=[]; B3G.shake=null; B3G.run=null; try { if(typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} }
+function b3gDrawBack(t) { try { b3gReconcile(t); b3gDrawDim(t); b3gDrawSpot(t); if(typeof b3sdDrawBack==='function') b3sdDrawBack(t); if(typeof b3hgDrawBack==='function') b3hgDrawBack(t); if(typeof b3wpDrawBack==='function') b3wpDrawBack(t); b3gDrawGuest(t); } catch(e) { gameFault('stage',e); } }
+function b3gDrawFront(t) { try { b3gDrawEls(t); b3gDrawIns(t); if(typeof b3sdDrawFront==='function') b3sdDrawFront(t); if(typeof b3hgDrawFront==='function') b3hgDrawFront(t); if(typeof b3wpDrawFront==='function') b3wpDrawFront(t); b3gDrawGlows(t); b3gDrawCutins(t); b3gDrawSprinkles(t); b3gDrawWords(t); } catch(e) { gameFault('stage',e); } }
+function b3gReset() { if(typeof b3sdReset==='function') b3sdReset(); if(typeof b3hgReset==='function') b3hgReset(); if(typeof b3wpReset==='function') b3wpReset(); B3G.guest=null; B3G.held=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.hops=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.spot=null; B3G.spr=[]; B3G.shake=null; B3G.run=null; try { if(typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} }

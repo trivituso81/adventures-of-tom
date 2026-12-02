@@ -44,6 +44,7 @@ function b3Who(F,c,to) {
   if(to==='lowestHpAlly') return b3Live(F,c.actor.side).sort((x,y)=>x.hp/x.maxHp-y.hp/y.maxHp||x.slot-y.slot).slice(0,1);
   // Stage 19. bossTargets: only the Bosses among the monsters this act reached (Mega Whoopee-Cushion Trap).
   if(to==='bossTargets') return (c.didDamage?c.hit:c.targets).filter(t=>b3Alive(t)&&t.D&&t.D.role==='boss');
+  if(to==='nonBossTargets') return (c.didDamage?c.hit:c.targets).filter(t=>b3Alive(t)&&!(t.D&&t.D.role==='boss'));   // whoopee1: the others (each monster wears ONE Whoopee status)
   if(to==='randomAlly') { const L=b3Live(F,c.actor.side); return L.length?[L[Math.floor(b3Rand(F)*L.length)]]:[]; }
   // Stage 11. otherAllies: every other monster on the actor's side.  randomOtherAlly: one of them picked by the fight's own dice
   // (Scene One, Marker! pulls one other monster forward).

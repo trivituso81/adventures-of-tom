@@ -17085,7 +17085,7 @@
    "ask": "animations",
    "fyi": true,
    "title": "Watch Rose's four Prankster moves in the Battle Guide",
-   "next": "Open ADMIN > BATTLE GUIDE > Rose, then play each of these from its Build tab and Preview: Sneaky Nose Boop, Supersonic Raspberry, Backup-Lamby Bait & Switch (first turn is still the old video; the leap-out turn is new) and Mega Whoopee-Cushion Trap (about 10 seconds). Note anything that looks wrong with Something is wrong.",
+   "next": "Open ADMIN > BATTLE GUIDE > Rose, then play each of these from its Build tab and Preview: Sneaky Nose Boop, Supersonic Raspberry, Backup-Lamby Bait & Switch (first turn is still the old video; the leap-out turn is new) and Mega Whoopee-Cushion Trap (rebuilt as a 6.8 s show in whoopee1; until you approve its three cutouts on card t-whoopeepics it plays Rose's plain video). Note anything that looks wrong with Something is wrong.",
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01",
@@ -17093,6 +17093,10 @@
     {
      "d": "2026-12-01",
      "t": "Added with prankster2c: Tom's watch of the four built moves."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "whoopee1 rebuilt the Capstone; the watch line for it now points at t-whoopeepics."
     }
    ]
   },
@@ -18551,7 +18555,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Whoopee-Cushion Trap: a 6.8 s three-act Capstone",
-   "next": "Building: the 6.8 s three-act Capstone (cut-in, cushion slides right to left under the monsters, sit-down suspense, tuba blast), immediate Racket hit and debuffs, 0 ms hang, three new Art Library cutouts.",
+   "next": "Shipped as whoopee1: the 6.8 s three-act Capstone, the immediate Racket hit with its debuff pills, one status tag on a Boss and the 0 ms hang are in the game; the new show switches on by itself once Tom approves the three cutouts (card t-whoopeepics). Until then the move plays Rose's plain video with the new rules.",
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02",
@@ -18576,8 +18580,13 @@
     {
      "d": "2026-12-02",
      "t": "Started: this conversation claimed the card."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Built engine/b3-whoopee.js and the new timeline; measured with the cutouts baked locally: next turn at 6.83 s in NEW 1 and NEW 6, portrait and landscape (tools/whoopee_test.py). The three cutouts were made once each by art-gen ($0.18, $0.00 video); QA held them, so t-whoopeepics asks Tom to APPROVE."
     }
-   ]
+   ],
+   "after": "t-whoopeepics"
   },
   {
    "id": "t-whoopeepics",

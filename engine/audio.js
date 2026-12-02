@@ -262,6 +262,8 @@ const sfx={
   slideWhistle(){ tone({type:'sine',f0:400,f1:1600,dur:.45,vol:.14,sweep:'linear'}); tone({type:'sine',f0:1600,f1:300,dur:.5,vol:.14,delay:.5,sweep:'linear'}); },
   boing(){ tone({type:'triangle',f0:180,f1:520,dur:.09,vol:.2}); tone({type:'triangle',f0:520,f1:240,dur:.22,vol:.16,delay:.09}); tone({type:'sine',f0:240,f1:300,dur:.12,vol:.1,delay:.3}); },
   raspberry(){ tone({type:'sawtooth',f0:95,f1:70,dur:.55,vol:.22,filter:700,q:2}); noise({dur:.55,vol:.16,f0:400,f1:250,type:'bandpass',q:.7}); [0,.08,.16,.24,.32,.4].forEach(d=>tone({type:'square',f0:60,f1:50,dur:.05,vol:.1,delay:d})); },
+  // whoopee1: Mega Whoopee-Cushion Trap's blast: a deep, punchy low brass note (two detuned saws through a low filter) with a rubber raspberry flutter and a soft thump
+  tubaBlast(){ tone({type:'sawtooth',f0:62,f1:52,dur:.7,vol:.32,filter:520,q:3,attack:.02}); tone({type:'sawtooth',f0:93,f1:78,dur:.6,vol:.18,filter:700,q:2,attack:.02}); tone({type:'triangle',f0:120,f1:40,dur:.28,vol:.34}); noise({dur:.6,vol:.14,f0:380,f1:220,type:'bandpass',q:.8}); [0,.06,.12,.18,.24,.3,.36,.42].forEach(d=>tone({type:'square',f0:58,f1:46,dur:.045,vol:.1,delay:.05+d,filter:900})); },
   giggle(){ [0,.09,.18,.27,.36].forEach((d,i)=>tone({type:'square',f0:900+i*120,f1:1300+i*120,dur:.07,vol:.1,delay:d})); },
   stun(){ tone({type:'sine',f0:300,f1:220,dur:.35,vol:.18,sweep:'linear'}); tone({type:'sine',f0:450,f1:330,dur:.35,vol:.12,delay:.05,sweep:'linear'}); },
   sulk(){ tone({type:'sawtooth',f0:160,f1:90,dur:.45,vol:.12,filter:500}); },
