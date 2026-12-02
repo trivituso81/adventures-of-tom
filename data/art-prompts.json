@@ -19354,8 +19354,23 @@
    "genreset": 1796227921602
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/battle/bghd-03-school-classroom-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796230534011,
+     "srv": "bghd-03-school-classroom@20261202T140628",
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.938,
+     "qaFail": [
+      "f_text"
+     ]
+    }
+   ],
    "rejects": [],
    "id": "bghd-03-school-classroom",
    "tab": "Battle",
