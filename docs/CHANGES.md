@@ -1,3 +1,15 @@
+## ch18write (2026-12-02): chapter 18 is written from scratch as a script, not built
+
+Card c-ch18write. Tom's decision of 2026-12-01: write the rest of the chapters now, cut in a second pass after the last one. Nothing in the game changed (no file in engine/ or data/ but the board).
+
+- New: claude/story-ch18-pitches.md (scenes, the funny thing in each, a not-doing list, the calls, and the revision after chapter 17 landed), claude/story-ch18-candidates.md (round 1, three candidates per slot), claude/ch18-review.md (a fresh reviewer agent's marks in five rounds, with the later rounds' candidates), claude/story-ch18-draft1.md (the chapter: status, what happens, what the family knows, 10 scenes, delivery notes, voice scripts, new speakers, NEW ART with costs, calls, neighbors, facts, carry list for chapter 19).
+- Counts: 34 spoken lines (Julian 12, Rose 7, the Birthday Set 4, Tom 4, Grace 3, Amy 3, TNB 1). 62 slots of three candidates. Reviewer round 1: 49 slots, 40 picked, 9 cut; later rounds rewrote or added 15 slots and cut the landing scene. Under the 60 to 75 target on purpose: the cuts were restating, explaining or goodbye lines (rules 7, 8, 16), or jobs chapters 17 and 19 already do.
+- Chapters 17 and 19 reached main during the session and were read. Chapter 17 ends at the studio door already in twos and used smile and hold-still monsters, so the landing scene was cut and the boss (built Battle 3 `vance`, The Studio Rig) is written as the Birthday Set, won by the family singing Happy Birthday to Clara. Chapter 19 opens on Amy's head count and on where the slot goes, so this chapter leaves both to it; coin stamps match chapter 19.
+- Calls: Julian throws the two coins down the mail slot in anger ("These can go where hers went"); Tom refuses the camera with Grace's list of what he has missed (Grace: "I'm on page three"); Tom leaves his two to step in front, unsaid. "No touching, please." and "You'd never miss anything again." are word for word.
+- Copy check: 0 hits against claude/story-check/bank.txt and old.txt; only ordinary phrases against data/scenes*.js and the other drafts. Not done: the new lines are not added to claude/story-check/old.txt (shared with the parallel chapter sessions; the continuity pass adds them).
+- Flagged for the continuity pass: claude/story-next.md's carry list still puts Rose's dragonfly coin under Lamby, but coins are used up breaking a block (chapter 6); the built studio map says floor 60, chapter 17 says 40; chapter 19 describes Tom's coin as "saying No touching, please", which a stamp cannot show (here: Tom with one hand up).
+- Full game test not run: no game file changed (docs and board only).
+
 ## ch15write (2026-12-02): chapter 15 is written as a script (draft 1), with its pitches and the reviewer's marks; nothing is built into the game
 
 Card c-ch15write. Tom (2026-12-01): "write the rest of the chapters now so the game and story structure are complete." Chapters are written in parallel, one per conversation; cuts are a second pass after the last one.

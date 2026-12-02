@@ -992,6 +992,13 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | story-ch11-draft1.md | Chapter 11. DRAFT 1, written 2026-12-02 by Claude (card c-ch11write), not reviewed by Tom. Not built into the  | 2026-12-02 |
 | story-ch11-loop.md | Chapter 11 writing loop (method v2): candidates and the reviewer's marks | 2026-12-02 |
 | story-ch11-pitches.md | Chapter 11 scene pitches (from scratch, 2026-12-02, card c-ch11write) | 2026-12-02 |
+| story-ch12-draft1.md | Chapter 12. DRAFT 1 (card c-ch12write, 2026-12-02). Not locked, not built, not yet read by Tom. Cuts and tight | 2026-12-02 |
+| story-ch12-loop.md | Chapter 12 writing loop: candidates and the reviewer's marks (card c-ch12write, 2026-12-02) | 2026-12-02 |
+| story-ch12-pitches.md | Chapter 12 scene pitches (from scratch, method v2, card c-ch12write, 2026-12-02) | 2026-12-02 |
+| story-ch12-review.md | Chapter 12 reviewer marks (fresh reviewer, round 1) | 2026-12-02 |
+| story-ch13-draft1.md | Chapter 13. Under the Dome. DRAFT 1, written 2026-12-02 by Claude (card c-ch13write), not reviewed by Tom. Not | 2026-12-02 |
+| story-ch13-loop.md | Chapter 13 writing loop (method v2): candidates and the reviewer's marks | 2026-12-02 |
+| story-ch13-pitches.md | Chapter 13 scene pitches (from scratch, 2026-12-02, card c-ch13write) | 2026-12-02 |
 | story-ch14-draft1.md | Chapter 14. DRAFT 1, written from scratch 2026-12-02 (card c-ch14write). Not reviewed by Tom. Not built into t | 2026-12-02 |
 | story-ch14-pitches.md | Chapter 14 scene pitches (from scratch, card c-ch14write, 2026-12-02) | 2026-12-02 |
 | story-ch15-draft1.md | Chapter 15. DRAFT 1, written 2026-12-02 by Claude (card c-ch15write), not reviewed by Tom. Not built into the  | 2026-12-02 |
@@ -1007,7 +1014,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | story-ch19-loop.md | Chapter 19 writing loop: candidates and the reviewer's marks (card c-ch19write, 2026-12-02) | 2026-12-02 |
 | story-ch19-pitches.md | Chapter 19 scene pitches (from scratch, card c-ch19write, 2026-12-02 early morning) | 2026-12-02 |
 | story-ch20-draft1.md | Chapter 20. DRAFT 1, written 2026-12-02 by Claude (card c-ch20write), not reviewed by Tom. Not built into the  | 2026-12-02 |
-| story-ch20-loop.md | Chapter 20 writing loop (method v2), card c-ch20write |  |
+| story-ch20-loop.md | Chapter 20 writing loop (method v2), card c-ch20write | 2026-12-02 |
 | story-ch20-pitches.md | Chapter 20 scene pitches (from scratch, card c-ch20write, 2026-12-02) | 2026-12-02 |
 | story-ch20-review-r1.md | Chapter 20 review, round 1 (separate reviewer, fresh context, 2026-12-02) | 2026-12-02 |
 | story-check/bank.txt | It isn't breaking and entering. It's baking and entering. Don't make me laugh. This is all very jarring. | 2026-12-02 |
