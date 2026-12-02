@@ -16735,7 +16735,7 @@
    "id": "c-sharesies-back",
    "tag": "sharesiesback",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Ms. Cathy farther back, and a smoke puff entry",
    "next": "Moves Ms. Cathy a few yards back from Rose (never onto an enemy) and adds the Art Library picture for a giant puff of smoke. The smoke goes into the move after you approve it (card c-sharesies-smokebake).",
@@ -16751,6 +16751,10 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as sharesiesback: Ms. Cathy stands a few yards back from Rose, and the smoke puff picture is ready for Tom to make"
     }
    ],
    "prompt": {
@@ -16765,7 +16769,8 @@
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
     "opening": "unknown"
-   }
+   },
+   "done": "2026-12-01"
   },
   {
    "id": "t-sharesies-puff",
@@ -17041,6 +17046,22 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
+   "title": "Build Chocolate Sharesies and Ice Cream Fling",
+   "first": "2026-12-01T14:47:20-08:00",
+   "last": "2026-12-01T18:27:51-08:00",
+   "tags": [
+    "candystagea",
+    "sharesiesbake",
+    "sharesiesback"
+   ],
+   "cards": [
+    "c-candycrusher-stage",
+    "c-sharesies-bake",
+    "c-sharesies-back"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDrCA5vn6KJNgoSWsu",
    "title": "Ice Cream Fling: the Slapstick Sundae Stack rework",
    "first": "2026-12-01T17:31:12-08:00",
@@ -17064,21 +17085,6 @@
    ],
    "cards": [
     "c-deckfit2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
-   "title": "Build Chocolate Sharesies and Ice Cream Fling",
-   "first": "2026-12-01T14:47:20-08:00",
-   "last": "2026-12-01T18:20:39-08:00",
-   "tags": [
-    "candystagea",
-    "sharesiesbake"
-   ],
-   "cards": [
-    "c-candycrusher-stage",
-    "c-sharesies-bake",
-    "c-sharesies-back"
    ]
   },
   {
@@ -25280,8 +25286,8 @@
    "takes/20261202T015531-oqp/state.json"
   ]
  },
- "synced": "fa822e3a36e0de72e6ff28d48e8de79c36c1215f",
- "synced_at": "2026-12-02T02:27:01+00:00",
+ "synced": "72b0a6aa50baacfece159ed02be52145ea119633",
+ "synced_at": "2026-12-02T02:27:57+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
