@@ -16236,6 +16236,38 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "c-sundaestack",
+   "tag": "sundaestack1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Ice Cream Fling: the Slapstick Sundae Stack rework",
+   "next": "Builds Tom's work order of 12-01 for Rose's Capstone: solo spotlight and camera push, launch streak, the wait after the throw cut to 0.30 s, five drawn scoops that stack on each monster, the cone hat finale, growing numbers and scoop counters. Code only, no paid call.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "prompt": {
+    "what": "Builds the Slapstick Sundae Stack rework of Ice Cream Fling from Tom's work order.",
+    "before": [
+     "Nothing: this card needs nothing from you first."
+    ],
+    "model": "Claude Fable 5.2 (row E, condition 3: Tom asked for Fable in the work order)",
+    "effort": "high (Tom's work order names it)",
+    "text": "Read CLAUDE.md, card c-sundaestack in data/board.json and the sundaestack1 entry of docs/CHANGES.md, then finish what the card's next step says is left. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "New card from Tom's message of 16:45: \"revise Rose's Candy Crusher capstone to increase it's drama and visual effect as per the attached spec\" (work order: Slapstick Sundae Stack, four phases A to D, $0.00 spend)."
+    }
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDrCA5vn6KJNgoSWsu",
+    "opening": "\"I approve full repo access for you to revise Rose's Candy Crusher capstone\""
+   }
   }
  ],
  "sessions": [
