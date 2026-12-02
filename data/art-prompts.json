@@ -19523,8 +19523,21 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/battle/bghd-08-moon-club-dome-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796230592322,
+     "srv": "bghd-08-moon-club-dome@20261202T140755",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "bghd-08-moon-club-dome",
    "tab": "Battle",
