@@ -1,3 +1,10 @@
+## 2026-12-02 (14): Art Library bake, stage-rose-fleeceburst, stage-rose-quiltbadge (`artbake1767`, made by the art-bake Action)
+
+- Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
+- stage-rose-fleeceburst: stage object `rose/fleeceburst` baked from art/raw/props/stage-rose-fleeceburst-v1.png. rose/fleeceburst prop pictures 1 box px 384 374 sheet (386, 376) in memory mb 0.58 kb 47
+- stage-rose-quiltbadge: stage object `rose/quiltbadge` baked from art/raw/props/stage-rose-quiltbadge-v1.png. rose/quiltbadge prop pictures 1 box px 384 358 sheet (386, 360) in memory mb 0.56 kb 33
+- Not seen on the phone yet. If something is stale, press RELOAD on the title screen first.
+
 ## lambyhug1 (2026-12-02): Lamby Group Hug is a 6.8 s three-act finisher from cutouts, its Sizzle hit lands at once and the next turn starts with no wait
 
 Card c-lambyhug1. Tom's work order (12-01 23:41, "I approve full repository access to make these changes attached"): rebuild Rose's Lamby Group Hug Capstone into a 6.8 s three-act finisher using only Battle 3 choreography and static Art Library cutouts, without touching any video or voice. This session ran on Claude Opus 5.5 (the order named Fable 5.2).
