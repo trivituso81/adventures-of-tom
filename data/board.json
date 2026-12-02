@@ -17517,7 +17517,7 @@
    "theme": "Story and Dialogue",
    "lane": "claude",
    "col": "done",
-   "next": "Done: chapter 20 script written (claude/story-ch20-draft1.md, 54 spoken lines in 9 scenes, voice scripts, facts, engine and art list, assumptions about chapters 18 and 19, carry list for the continuity pass). Pitches in claude/story-ch20-pitches.md, every candidate in claude/story-ch20-loop.md, the fresh reviewer's marks in claude/story-ch20-review-r1.md. Under the 60 to 75 target on purpose: every cut slot was padding or broke canon. Nothing built into the game. Next: the continuity pass after the last chapter.",
+   "next": "Done: chapter 20 script written (claude/story-ch20-draft1.md, 55 spoken lines in 9 scenes, voice scripts, facts, engine and art list, follows chapter 19's carry list, assumptions about chapter 18, carry list for the continuity pass). Pitches in claude/story-ch20-pitches.md, every candidate in claude/story-ch20-loop.md, the fresh reviewer's marks in claude/story-ch20-review-r1.md. Under the 60 to 75 target on purpose: every cut slot was padding or broke canon. Nothing built into the game. Next: the continuity pass after the last chapter.",
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02",
@@ -17541,6 +17541,10 @@
     {
      "d": "2026-12-02",
      "t": "Shipped as ch20write: chapter 20 is written as a script (draft 1), with its pitches and the reviewer's marks; nothing is built into the game"
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as ch20writeb: chapter 19 landed on main after ch20write, so a third loop round with the same fresh reviewer applied its carry list (TNB puts Tom's coin in, Deedee's muffin, Rose's shoulders, Amy's promise, the mailroom turns back). 55 spoken lines."
     }
    ],
    "prompt": {

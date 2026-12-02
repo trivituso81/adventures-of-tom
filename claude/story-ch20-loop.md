@@ -220,3 +220,45 @@ S8.1b Clara's first words, showing she saw and heard everything from inside (Cla
 
 ## Final (assembled into claude/story-ch20-draft1.md)
 Winners as picked by the reviewer in rounds 1 and 2, with its cuts inside winners applied, in its order (S1.4 first). Two changes by the writer, both recorded in the draft's calls: Rose's line in S1.3 is the reviewer's suggested B line ("I'm putting Tata in. I held him so tight, look!") with Amy's C reply; Amy's sung words are written as their own line so her box shows them (reviewer staging note). Julian's two S2 lines are one speech box. 54 spoken lines.
+
+## Round 3 candidates (chapter 19 landed on main mid-session; its carry list changes these slots)
+Chapter 19 facts that apply: Deedee ruled TNB Tom's two (last line of chapter 19) and TNB carries Tom's coin buttoned in his shirt pocket; Tom's coin shows Tom with one hand up; Tom's first sight when he comes out should be TNB; Nara's welcome for Tom is the Full-Body Welcome; Rose gets Tom's shoulders back once he is out; Deedee has not seen Tom since chapter 16 and will feed him, once; Amy opened Clara's card and promised to tell Clara herself (pay off in one line or let it stand); the card says "Happy birthday, Clara. Sorry I was late again. Love, Dad." with the coin taped inside, and Grace has the coin in her pocket; the twos rule does not need to be said in chapter 20. Chapter 7 told the Buick and pebble story, so scene 6 stands.
+
+R3.1 The elevator twos (replaces S1.1; Deedee The Self-Appointed Captain)
+- A. Deedee: Twos. Amy, Grace. Rose, the dog. Hubby, you're with me. / Rose: Who's TNB's two? / Deedee: Tom. Upstairs. He's not going anywhere.
+- B. Rose: TNB doesn't have a two. / Deedee: He has Tom. Upstairs. Tom's not going anywhere.
+- C. (cut the twos from scene 1 entirely; chapter 19 settled them)
+
+R3.2 Rose's want in the elevator (replaces S1.3; Rose demanding things from Tata)
+- A. Rose: When Tata comes out, I get shoulders. First. / Grace: You always get shoulders. / Rose: Because I'm FIRST.
+- B. Rose: I'm riding Tata all the way down. / Amy: It's sixty floors, Rose. / Rose: I know. That's why.
+- C. (no Rose line in scene 1)
+
+R3.3 TNB puts Tom's coin in (replaces S3.1; TNB mellow, The one small thing)
+- A. [TNB unbuttons his shirt pocket and holds Tom's coin up to the dent.] TNB: okay, babe. this might pinch.
+- B. [same action] TNB: you're my two. let's go.
+- C. [same action, no line]
+Then Tom's S3.2 line becomes: Tom: ...touching, please! [Tom looks at his own hand, still up.] Tom: My hand's still doing the pose.
+
+R3.4 Deedee feeds Tom, and the same muffin goes to Julian (scene 3 and scene 7; feeding once in the chapter)
+Scene 3, after Nara's welcome [Nara jumps up with both front paws on Tom's chest and licks his face from chin to eyebrow.]:
+- A. Deedee: Three days. You must be starving. [She hands him a muffin from her purse.]
+- B. Deedee: Tom. Eat this. Then you can hug me.
+- C. Deedee: Three days standing up and nothing to eat. Here.
+Scene 7 (S7.1 A as picked), with a change of action: [Deedee takes the muffin out of Tom's hand and gives it to Julian.]
+- A. (no Tom line)
+- B. Tom: I was going to eat that.
+- C. Tom: That's fair.
+
+R3.5 Amy keeps her promise (scene 8, as Julian hands Clara the card; Amy direct, despises secrets)
+- A. Amy: Clara, I opened your card. I'm sorry. / Clara: Okay.
+- B. Amy: I opened that. I'm sorry. It's your mail.
+- C. Amy: Before you read it: I opened it. It had your coin in it.
+
+R3.6 Clara reads the card (replaces S8.3 with chapter 19's wording)
+- A. Clara: "Happy birthday, Clara." ...Where's the coin? / Grace: We used it.
+- B. Clara: There's tape in here. Where's the coin? / Grace: We used it.
+- C. Clara: "Sorry I was late again." ...Where's the coin? / Grace: We used it.
+
+## Round 3 result and final
+Marks: claude/story-ch20-review-r1.md, "Round 3". Picked: R3.1 C (no twos in the elevator), R3.2 A, R3.3 C (no line), R3.4 B and B, R3.5 A, R3.6 B. Applied with the reviewer's staging notes: Nara's welcome rewritten with a new detail (she knocks Tom down and stands on him), Rose climbs onto Tom's shoulders in scene 3, Tom holds the muffin until scene 7, the mailroom turns back in a silent close-up, Tom's "My hand's still doing the pose." Final count 55 spoken lines.

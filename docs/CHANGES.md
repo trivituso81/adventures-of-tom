@@ -1,3 +1,13 @@
+## ch20writeb (2026-12-02): chapter 20 now follows chapter 19, which landed while it was being written
+
+Card c-ch20write. Chapter 19 (claude/story-ch19-draft1.md) reached main after ch20write shipped from the Thread alone. Its carry list for chapter 20 is now honored in claude/story-ch20-draft1.md, through a third round of the loop with the same fresh reviewer (6 slots, 5 picked, 1 cut):
+
+- TNB, Tom's two since chapter 19, puts Tom's coin in without a word; Tom comes out with one hand up, as on his coin.
+- Deedee feeds Tom once (a muffin), and gives that same muffin to Julian in scene 7 before Tom eats it ("I was going to eat that.").
+- Rose claims Tom's shoulders in the elevator and takes them in scene 3; the twos are not said again in the elevator.
+- Amy keeps her chapter 19 promise: "Clara, I opened your card. I'm sorry." Clara finds only the tape where the coin was.
+- The chapter 19 mailroom monsters turn back in a silent close-up when Tom's block breaks.
+- 55 spoken lines (was 54), 22 calls made, facts, art list, assumptions and carry list updated; marks in claude/story-ch20-review-r1.md "Round 3", candidates in claude/story-ch20-loop.md.
 ## ch18writeb (2026-12-02): the chapter 18 script files themselves, which the ch18write push left out
 
 Card c-ch18write. The ch18write push carried only its board card, index and CHANGES entry: a local reset before shipping dropped the four new files. This push adds them as described under ch18write: claude/story-ch18-draft1.md, claude/story-ch18-pitches.md, claude/story-ch18-candidates.md, claude/ch18-review.md. Docs only; no game file changed, full game test not run.

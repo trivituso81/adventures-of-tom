@@ -5,23 +5,23 @@ Tom's decision (2026-12-01): write the rest of the chapters now so the story str
 ## Counts
 | Count | |
 |---|---|
-| Spoken lines | 54: Grace 11, Tom 9, Julian 8, Deedee 6, Amy 5, Rose 5, Clara 4, Boppy 3, TNB 3 (Nara has actions only; the gold thing does not speak) |
+| Spoken lines | 55: Grace 12, Tom 10, Julian 8, Amy 5, Deedee 5, Clara 5, Rose 4, Boppy 3, TNB 3 (Nara has actions only; the gold thing does not speak) |
 | Scenes | 9 |
 | Fights | 1: the gold thing (the built boss, three phases, the player picks the four again at each phase line, so all eight fight) |
 | Method | claude/story-method-v2.md. Pitches: claude/story-ch20-pitches.md. Candidates: claude/story-ch20-loop.md. The reviewer's marks: claude/story-ch20-review-r1.md |
-| Candidates | 117 candidates in 40 slots over two rounds. A separate reviewer agent with fresh context (it never saw the drafting) scored every one against line rules 1 to 16, every speaker's Never rules, sliders, running-bit limits and pair rules (repo copies of the Voice Studio settings, which match the live database the writer read), the benchmark, Tom's edits and the Thread |
-| Reviewer results | Round 1: 37 slots, 31 picked, 1 kept, 5 cut as padding or canon breaks, 12 lines cut inside winners. Round 2: 3 slots for the gaps it named, 2 picked, 1 cut as padding |
-| Target | The card asked for 60 to 75 spoken lines. The chapter has 54 on purpose: round 2 tried three new beats and the reviewer kept two and cut the third as padding; every cut slot was padding or broke canon. Chapter 10 stopped at 56 for the same reason. The second pass decides whether anything needs adding |
-| Copy check | Run on the final lines against claude/story-check/bank.txt, old.txt, data/scenes*.js and every claude/story-ch0* and story-ch1* file. Shared four-word runs: only the family's own phrases ("to the moon and back", "back in my day") and everyday words ("all the way to", "how long was I", "this is the last", "when did you last", "I know this one", "like a hundred times", "still owe me a", "the last one on") |
-| Voice scripts | All 54 tagged by claude/voice-tag-style.md; a check strips the brackets and compares each with its spoken line |
+| Candidates | 135 candidates in 46 slots over three rounds. A separate reviewer agent with fresh context (it never saw the drafting) scored every one against line rules 1 to 16, every speaker's Never rules, sliders, running-bit limits and pair rules (repo copies of the Voice Studio settings, which match the live database the writer read), the benchmark, Tom's edits and the Thread |
+| Reviewer results | Round 1: 37 slots, 31 picked, 1 kept, 5 cut as padding or canon breaks, 12 lines cut inside winners. Round 2: 3 slots for the gaps it named, 2 picked, 1 cut as padding. Round 3 (chapter 19 landed on main mid-session, so its carry list was applied): 6 slots, 5 picked, 1 cut (the elevator twos, settled in chapter 19) |
+| Target | The card asked for 60 to 75 spoken lines. The chapter has 55 on purpose: every slot the reviewer cut was padding, a repeat of chapter 19 or a canon break. Chapter 10 stopped at 56 for the same reason. The second pass decides whether anything needs adding |
+| Copy check | Run on the final lines against claude/story-check/bank.txt, old.txt, data/scenes*.js and every claude/story-ch0* and story-ch1* file. Shared four-word runs: only the family's own phrases ("to the moon and back", "back in my day") and everyday words ("all the way to", "how long was I", "this is the last", "when did you last", "I know this one", "like a hundred times", "still owe me a", "the last one on", "take a picture of", "I was going to", "come out of a") |
+| Voice scripts | All 55 tagged by claude/voice-tag-style.md; a check strips the brackets and compares each with its spoken line |
 
 One want per character, carried through the chapter:
 | Who | Wants |
 |---|---|
-| Rose | To put Tata's coin in herself |
+| Rose | Tom's shoulders, first |
 | Grace | To get Clara's coin to Clara |
-| Deedee | Everybody in twos, and everybody fed |
-| Amy | To sing in an empty elevator, and to make the man say sorry properly |
+| Deedee | Her son fed (she has not seen him since chapter 16) |
+| Amy | To sing in an empty elevator, to make the man say sorry properly, and to own up to opening Clara's card |
 | Boppy | To keep the girls behind him, and not to hear about the pebble |
 | TNB | To get Tom back, and to have the man look right when his daughter sees him |
 | Tom | Out of the block, and to be polite to the man who put him in it |
@@ -29,7 +29,7 @@ One want per character, carried through the chapter:
 | Clara | Her birthday picture |
 
 ## What happens
-The family rides up Julian's building in Los Angeles, seven of them, holding the two coins they found in the lost mail: Tom's and Clara's. In the studio, Julian is on the floor beside Clara's block with the camera in his lap. He points it at them and nothing happens: he is out of flashbulbs, and the last one froze Tom. Rose puts Tom's coin in Tom's block and Tom stumbles out, finishing the word he was saying three days ago. Then Grace takes Clara's coin out of the returned card and walks it to Clara's block. The camera fires by itself with no bulb in it, and gold pours out of the lens and stands up: the gold thing. It takes the coin. All eight fight it. Beaten, it shrinks to a small grey pebble, and the camera is only an old camera. Nobody explains it. Julian waits to be blamed, and instead the family looks after him: a muffin, a dog on his feet, Clara's school report, a fixed collar, how to say sorry. Grace holds out the coin and they put it in together. Clara comes out, says they were loud, hears her dad say sorry in person, reads his card, and gets her birthday picture on a phone. At the airport the Long Island family flies home, and Tom's phone buzzes with a picture from Julian: him and Clara, both in it.
+The family rides up Julian's building in Los Angeles, seven of them, with the two coins they found in the lost mail in chapter 19: Tom's (TNB) and Clara's (Grace). In the studio, Julian is on the floor beside Clara's block with the camera in his lap. He points it at them and nothing happens: he is out of flashbulbs, and the last one froze Tom. TNB puts Tom's coin in Tom's block and Tom stumbles out, finishing the word he was saying three days ago, and Deedee hands him a muffin. Then Grace takes Clara's coin out of the returned card and walks it to Clara's block. The camera fires by itself with no bulb in it, and gold pours out of the lens and stands up: the gold thing. It takes the coin. All eight fight it. Beaten, it shrinks to a small grey pebble, and the camera is only an old camera. Nobody explains it. Julian waits to be blamed, and instead the family looks after him: Tom's muffin, a dog on his feet, Clara's school report, a fixed collar, how to say sorry. Grace holds out the coin and they put it in together. Clara comes out, says they were loud, hears her dad say sorry in person, hears Amy own up to opening her card, finds the tape where the coin was, and gets her birthday picture on a phone. At the airport the Long Island family flies home, and Tom's phone buzzes with a picture from Julian: him and Clara, both in it.
 
 ## What the family knows at the end
 | They know | They do not know |
@@ -42,10 +42,10 @@ Thread section 6 is complete. Nothing new is learned in words in chapter 20; wha
 
 ## Calls made (Claude, 2026-12-02; Tom did not see these)
 1. The chapter opens in the elevator, not on logistics: Amy sings to the elevator music (reviewer order note, show rule "chapter openings ease in").
-2. Deedee's twos rule gets its last use: seven of them is an odd number, so the dog is left over and Deedee pairs Nara with Tom, who is a block upstairs. Then the rule is paid off at the end: Grace and Julian put the last coin in as a two.
+2. Deedee's twos rule is not said in the elevator (chapter 19 settled it: TNB is Tom's two). It is used once, at the end: Grace and Julian put the last coin in as a two.
 3. Julian is out of flashbulbs, and says the last one froze Tom. This is what makes the gold thing visible as not him: the camera fires with no bulb in it ("That's not me! I didn't press anything!"). It is the clearest version of the Thread's seed (the camera takes bigger pictures than Julian wants) and still explains nothing.
-4. Rose puts Tom's coin in, from TNB's shoulders. Grace saves her coin moment for Clara.
-5. Tom was a block for three days (an assumption; chapters 18 and 19 are not on main). He comes out finishing "No touching, please" from chapter 18.
+4. TNB puts Tom's coin in, without a word (chapter 19: he carries it and is Tom's two; Tom's first sight is TNB). Rose's want in this chapter is Tom's shoulders back, claimed in the elevator and taken in scene 3. Grace saves her coin moment for Clara.
+5. Tom was a block for three days (TNB says it; chapter 19 fixed no count, so the continuity pass checks it against the round trip to Long Island). He comes out finishing "No touching, please" from chapter 18, with one hand up, as on his coin.
 6. Tom heard everything inside: Julian talks to Clara all night and tells her what he ate. This is how the player knows a person in a block hears, which Clara's first lines depend on.
 7. Tom's fear (the girls growing up while he is away) shows once, as a joke: he asks Grace if she grew. She did not.
 8. Tom greets Julian plainly ("Hello, Julian."). That is all Tom says to him. Tom turned down the camera in chapter 18; he does not do it again.
@@ -53,33 +53,31 @@ Thread section 6 is complete. Nothing new is learned in words in chapter 20; wha
 10. Boppy's seed: he notices the gold ("Back in my day gold stayed in your mouth where it belonged") and puts his hand flat on his chest. Nobody comments.
 11. All eight fight it through the built rule that the player picks the four again at each phase line (bestiary spec 2.1). Recommended fours: Tom, Grace, Rose, Amy, then TNB, Nara, Deedee, Boppy, then the player's choice.
 12. Boppy knows how to survive the big flash ("Get beside it! I know this one!") because in chapter 14 he stood beside the camera. Nobody says why he knows.
-13. The gold thing shrinks to a small grey pebble. Boppy cuts Deedee off before she can say "pebble" ("A pebble. Deary, don't."). This pays off the Buick and pebble argument without saying meteor; it depends on an earlier chapter keeping Deedee's "It was a pebble" (Thread section 2). Deedee keeps the pebble in her purse.
-14. Kindness to Julian is shown as small jobs, one per person, with no speech and no forgiveness line: Deedee feeds him (the chapter's one feeding), Nara lies on his feet, Grace tells him Clara did her school report on him, TNB fixes his collar, Amy tells him how to say sorry. Boppy's line here was cut by the reviewer because it said the camera had taken him over.
+13. The gold thing shrinks to a small grey pebble. Boppy cuts Deedee off before she can say "pebble" ("A pebble. Deary, don't."). This pays off the Buick and pebble argument without saying meteor (chapter 7 tells it: "Big as a Buick" / "It was a pebble, hubby. It went through the pawn shop roof"; chapter 13 calls back to it). Deedee keeps the pebble in her purse.
+14. Kindness to Julian is shown as small jobs, one per person, with no speech and no forgiveness line: Deedee gives him the muffin she gave Tom in scene 3 (one feeding in the chapter, which also keeps chapter 19's promise that she feeds Tom; Tom never gets to eat it), Nara lies on his feet, Grace tells him Clara did her school report on him, TNB fixes his collar, Amy tells him how to say sorry. Boppy's line here was cut by the reviewer because it said the camera had taken him over.
 15. Grace's school report detail ("My dad takes pictures of brides. She got a check plus.") is new canon: Clara did a school report on her father. It agrees with Thread section 3 (they are classmates, not best friends).
 16. Clara comes out still nine and still scowling, and her first line proves she heard the fight from inside ("You guys were really loud."). She heard her dad's nightly sorry too.
-17. The card reads "Here's a lucky coin." The coin in it was her coin; it is used up, so the card has no coin. Grace: "We used it."
+17. The card is chapter 19's (pink envelope, RETURN TO SENDER, the coin taped inside; chapter 19 read its words aloud, so Clara does not read them again). Amy keeps her chapter 19 promise in one line before Clara opens it. Clara finds only the tape: the coin is used up. Grace: "We used it."
 18. Julian takes the birthday picture with his phone, after looking at the old camera on the shelf. A small ordinary flash; nothing else happens.
 19. The game ends at the airport curb with one goodbye: Grace orders Tom to her birthday, Tom promises to be early, Deedee says "to the moon and back" as a farewell. No date is given for the birthday (Grace is nine; her next birthday is her tenth; the bonus chapter Nine Scoops is her ninth and is not referred to).
 20. The last image is wordless: a picture Julian sends Tom of himself and Clara with a cupcake. The photographer is in the picture.
-21. Not used: the built clockwork moon, eight doors, the Forever Engine and Stillness Core names, "every block in the world opens" (part2-remap's new-version column is superseded by the Thread), and the built care-moves fight with Julian (Battle 3 skips it; kindness is a scene).
+21. Chapter 19's mailroom monsters turn back when Tom's block breaks, shown in one silent close-up (chapter 19 carry list).
+22. Not used: the built clockwork moon, eight doors, the Forever Engine and Stillness Core names, "every block in the world opens" (part2-remap's new-version column is superseded by the Thread), and the built care-moves fight with Julian (Battle 3 skips it; kindness is a scene).
 
 ## Scene 1. The elevator
-Idea: The last ride up. Amy sings to music with no words. Deedee pairs everyone off and the dog is left over, so the dog gets Tom.
+Idea: The last ride up. Amy sings to music with no words. Rose has already claimed Tom's shoulders.
 [An elevator going up Julian's building in Los Angeles. Amy, Grace, Rose, TNB, Nara, Deedee and Boppy. Elevator music plays.]
 - Amy (singing): Going up! Going up! All the way to the top we go!
 - Grace: Mom, it doesn't have words.
 - Amy: It does now.
-- Deedee: Twos. Amy, Grace. TNB, Rose. Hubby, you're with me.
-- Rose: Who's Nara's two?
-- Deedee: Tom. Upstairs. He's not going anywhere.
-- Rose: I'm putting Tata in. I held him so tight, look!
-[Rose opens her fist. Tom's coin is in it.]
-- Amy: She brushed her teeth with one hand.
-[Ding.]
+- Rose: When Tata comes out, I get shoulders. First.
+- Grace: You always get shoulders.
+- Rose: Because I'm FIRST.
+[TNB pats his buttoned shirt pocket. Ding.]
 
 ## Scene 2. The studio door
 Idea: The scariest man in the game points the camera at them and nothing happens. He is out of bulbs.
-[The studio at the top of the building. By the window, Clara stands inside an orange block: nine, in a party dress, arms crossed, scowling. By the door, Tom stands inside another block with his arms out wide. Julian sits on the floor beside Clara's block, with vending-machine wrappers around him and the old camera in his lap. He sees the family and points the camera at them.]
+[The studio at the top of the building. By the window, Clara stands inside an orange block: nine, in a party dress and a party hat, arms folded, scowling. By the door, Tom stands inside another block with one hand up. Julian sits on the floor beside Clara's block, with vending-machine wrappers around him and the old camera in his lap. He sees the family and points the camera at them.]
 - Amy: Whoa! Camera DOWN!
 [Click. Nothing.]
 - Julian: Relax. No bulbs. I used the last one on your brother. Go home. There's nothing up here for you.
@@ -87,17 +85,19 @@ Idea: The scariest man in the game points the camera at them and nothing happens
 
 ## Scene 3. Tom comes out
 Idea: Tom finishes the word he was saying three days ago, and wants to know how much he missed.
-[TNB lifts Rose onto his shoulders. She holds Tom's coin up to the round dent in his block.]
-- Rose: Okay, Tata. This might pinch.
-[The coin clicks in. Gold cracks spread from it, and the block falls apart. Tom stumbles out with his arms still out in front of him.]
+[TNB unbuttons his shirt pocket and holds Tom's coin up to the round dent in Tom's block. The coin clicks in. Gold cracks spread from it, and the block falls apart. Tom stumbles out with one hand still up, face to face with TNB.]
 - Tom: ...touching, please!
-[Tom looks at his own hands.]
-- Tom: My arms are still doing the pose.
+[Tom looks at his own hand, still up.]
+- Tom: My hand's still doing the pose.
+[Close-up, far below in the basement mailroom: the Rubber Stamp, the Dead Letter and the Mailbag shrink back to an ordinary stamp, an ordinary letter and an ordinary canvas mail cart. Rose's letter is still in the cart.]
+[Nara hits Tom at full speed and he sits down hard on the studio floor. She stands on his chest with her tail going.]
+- Deedee: Tom. Eat this. Then you can hug me.
+[She hands him a muffin from her purse. Tom gets up, holding it.]
 - Tom: How long was I in there?
 - TNB: three days. you were a real stand-up guy.
 - Tom: Did you grow? You grew.
 - Grace: Tata. Stand up straight.
-[Tom sees Julian on the floor.]
+[Rose climbs onto Tom's shoulders. Tom sees Julian on the floor.]
 - Tom: Hello, Julian.
 [Julian looks at the floor.]
 - Grace: Tata, what was it like in there?
@@ -105,7 +105,7 @@ Idea: Tom finishes the word he was saying three days ago, and wants to know how 
 
 ## Scene 4. Clara's card
 Idea: Grace walks the coin to Clara, and the camera fires by itself.
-[Grace takes a card out of her bag. RETURN TO SENDER is stamped across it. She takes Clara's coin out of the card.]
+[Grace takes a pink envelope out of her bag. RETURN TO SENDER is stamped across it. She takes Clara's coin out of her pocket.]
 - Julian: I mailed that to her. With her own coin in it.
 - Grace: She never got it. It came back.
 [Grace walks to Clara's block. The camera whirs in Julian's hands. Its flash goes off. There is no bulb in it.]
@@ -139,11 +139,12 @@ Idea: It was a pebble. Boppy will not hear it.
 Idea: Julian waits to be blamed. Nobody blames him. Everybody gives him a job.
 [Julian sits against the wall with the old camera in his hands.]
 - Julian: Go ahead. Say it.
-[Deedee takes the camera out of his hands and puts it on the shelf.]
+[Deedee takes the camera out of his hands and puts it on the shelf. Then she takes the muffin out of Tom's hand and gives it to Julian.]
+- Tom: I was going to eat that.
 - Deedee: When did you last eat something that didn't come out of a machine?
 - Julian: ...Tuesday?
 - Deedee: Eat.
-[She hands him a muffin from her purse. Nara sniffs the muffin, gives up, and lies across Julian's feet.]
+[Nara sniffs the muffin, gives up, and lies across Julian's feet.]
 - Grace: She did her whole report on you.
 - Julian: On me?
 - Grace: "My dad takes pictures of brides." She got a check plus.
@@ -156,14 +157,17 @@ Idea: Julian waits to be blamed. Nobody blames him. Everybody gives him a job.
 
 ## Scene 8. Clara
 Idea: Clara heard everything. She wants her picture.
-[Julian and Grace push the coin into the dent together. It clicks. Gold cracks spread, and the block falls apart. Clara steps out with her arms still crossed.]
+[Julian and Grace push the coin into the dent together. It clicks. Gold cracks spread, and the block falls apart. Clara steps out with her arms still folded.]
 - Clara: You guys were really loud.
 - Rose: We were FIGHTING!
 [Julian gets down on his knees in front of her.]
 - Julian: Clara. I'm sorry.
 - Clara: I heard you say that like a hundred times.
-[Julian hands her the card. She opens it.]
-- Clara: "Here's a lucky coin." ...Where's the coin?
+[Julian hands her the pink envelope.]
+- Amy: Clara, I opened your card. I'm sorry.
+- Clara: Okay.
+[Clara opens the card.]
+- Clara: There's tape in here. Where's the coin?
 - Grace: We used it.
 - Clara: You still owe me a birthday picture.
 [Julian looks at the old camera on the shelf. He takes out his phone instead. Click. A small, ordinary flash. Clara blinks. Nothing else happens.]
@@ -179,14 +183,14 @@ Idea: One goodbye. Tom will be early.
 ## Delivery notes
 | Scene | Note |
 |---|---|
-| 1 | Amy belts the made-up words over the music, proud. Grace is flat. "It does now" is blunt, with a smile. Deedee's pairs are rulings, fast. "He's not going anywhere" is dry and fond, not sad. Rose shoves her fist at everyone |
+| 1 | Amy belts the made-up words over the music, proud. Grace is flat. "It does now" is blunt, with a smile. Rose demands; Grace sighs; "FIRST" is the whole argument |
 | 2 | Amy's snap is pure teacher. Julian is low, tired and flat all the way through; "your brother" has no cruelty in it, just fact. Rose is loud and certain |
-| 3 | Rose is gentle and serious, like a nurse. Tom's first word comes out at full volume, mid-sentence, then he is baffled at his own arms. TNB is unhurried; the pun has no wink. Tom's "You grew" is half a worry; Grace's answer is flat and bossy. "Hello, Julian." is plain and polite, no edge, no warmth. Tom's last line is quiet, because Julian can hear |
+| 3 | TNB says nothing; he just puts the coin in. Tom's first word comes out at full volume, mid-sentence, then he is baffled at his own hand. Deedee's line is an order, brisk, with the hug as the reward. TNB is unhurried; the pun has no wink. Tom's "You grew" is half a worry; Grace's answer is flat and bossy. "Hello, Julian." is plain and polite, no edge, no warmth. Tom's last line is quiet, because Julian can hear |
 | 4 | Julian is stunned by his own handwriting. Grace is matter-of-fact. "That's not me!" is the only time Julian shouts. Grace's HEY is a nine-year-old's outrage. Boppy's line is picky and almost cheerful, as if the gold is a bad product; the hand on the chest is silent |
 | 5 | Tom is quietly certain, a gamer stating a rule. TNB is mellow even tagging in. Tom's "spares" is dry. Grace is a scared kid. Boppy is loud, sure and fast; he does not explain |
 | 6 | A long silent beat before Boppy speaks. "Deary, don't" is a man heading off an argument he has lost for thirty years. Deedee is very smug and very quiet |
-| 7 | Julian is braced, low. Deedee is brisk; "Eat." is an order. "Tuesday?" is a guess. Grace reads Clara's report line in a flat school voice. TNB is low and practical. Amy is a teacher giving steps, firm and warm. Julian is afraid; Grace is plain |
-| 8 | Clara is flat and nine, a little annoyed, not emotional. Rose is outraged that anyone would call it noise. Julian is quiet and steady. Clara reads the card aloud slowly, then the question is sharp. Grace is sheepish. "You still owe me" is flat and certain, which is how a nine-year-old says yes |
+| 7 | Julian is braced, low. Tom's muffin line is sheepish and quick, laughing at himself. Deedee is brisk; "Eat." is an order. "Tuesday?" is a guess. Grace reads Clara's report line in a flat school voice. TNB is low and practical. Amy is a teacher giving steps, firm and warm. Julian is afraid; Grace is plain |
+| 8 | Clara is flat and nine, a little annoyed, not emotional. Rose is outraged that anyone would call it noise. Julian is quiet and steady. Amy is direct and sincere, no softening; Clara's "Okay" is flat and final. The tape is a slow discovery, then the question is sharp. Grace is sheepish. "You still owe me" is flat and certain, which is how a nine-year-old says yes |
 | 9 | Grace bosses; Tom over-promises happily. Deedee's farewell is warm and quick, a woman with a plane to catch. Then silence for the picture |
 
 ## Voice scripts (tagged by claude/voice-tag-style.md: a tag directs the sound of the next words, extreme, one idea per bracket, a new bracket at each beat; every accented speaker carries the accent in every bracket: Deedee warm Long Island, Boppy thick New York, Amy heavy Long Island; TNB carries mellow, laid-back, low-key in every bracket; Julian is low and tired; Clara is flat)
@@ -194,19 +198,17 @@ Scene 1
 - Amy: [heavy Long Island accent, singing, very loud] Going up! Going up! [heavy Long Island accent, belting] All the way to the top we go!
 - Grace: [very flat, quick] Mom, it doesn't have words.
 - Amy: [heavy Long Island accent, very smug] It does now.
-- Deedee: [warm Long Island accent, ordering, fast] Twos. Amy, Grace. [warm Long Island accent, quick] TNB, Rose. [warm Long Island accent, very firm] Hubby, you're with me.
-- Rose: [loud, asking] Who's Nara's two?
-- Deedee: [warm Long Island accent, informing, flat] Tom. Upstairs. [warm Long Island accent, very very deadpan] He's not going anywhere.
-- Rose: [bragging, loud] I'm putting Tata in. [excited, fast] I held him so tight, [shouting] look!
-- Amy: [heavy Long Island accent, informing, very flat] She brushed her teeth with one hand.
+- Rose: [demanding, loud] When Tata comes out, I get shoulders. [shouting] First.
+- Grace: [sigh, very flat] You always get shoulders.
+- Rose: [outraged, shouting] Because I'm [emphasized] FIRST.
 Scene 2
 - Amy: [heavy Long Island accent, shrieking] Whoa! [heavy Long Island accent, commanding, very loud] Camera [emphasized] DOWN!
 - Julian: [low, very tired] Relax. No bulbs. [low, flat, informing] I used the last one on your brother. [low, very tired, dismissive] Go home. There's nothing up here for you.
 - Rose: [shouting, outraged] Tata's up here!
 Scene 3
-- Rose: [whispering, serious] Okay, Tata. [warning, slow] This might pinch.
 - Tom: [shouting, sudden] ...touching, please!
-- Tom: [dumbfounded, slow] My arms are still doing the [emphasized] pose.
+- Tom: [dumbfounded, slow] My hand's still doing the [emphasized] pose.
+- Deedee: [warm Long Island accent, ordering, quick] Tom. Eat this. [warm Long Island accent, very firm] Then you can hug me.
 - Tom: [breathless, asking] How long was I in there?
 - TNB: [mellow, laid-back, low-key, informing] three days. [mellow, laid-back, low-key, deadpan] you were a real stand-up guy.
 - Tom: [worried, quick] Did you grow? [alarmed, quick] You [emphasized] grew.
@@ -231,6 +233,7 @@ Scene 6
 - Deedee: [warm Long Island accent, very smug, quiet] I didn't say a word.
 Scene 7
 - Julian: [low, very tired, bracing] Go ahead. [low, flat] Say it.
+- Tom: [sheepish, quick] I was going to eat [emphasized] that.
 - Deedee: [warm Long Island accent, accusatory, quick] When did you last eat something [warm Long Island accent, very dismissive] that didn't come out of a machine?
 - Julian: [low, unsure, slow] ...Tuesday?
 - Deedee: [warm Long Island accent, ordering, very firm] Eat.
@@ -246,7 +249,9 @@ Scene 8
 - Rose: [outraged, shouting] We were [emphasized] FIGHTING!
 - Julian: [low, very quiet, slow] Clara. [pause] I'm sorry.
 - Clara: [very flat, deadpan] I heard you say that like a hundred times.
-- Clara: [reading aloud, slow] "Here's a lucky coin." [pause] [suspicious, sharp] ...Where's the coin?
+- Amy: [heavy Long Island accent, admitting, quick] Clara, I opened your card. [heavy Long Island accent, very sincere] I'm sorry.
+- Clara: [very flat] Okay.
+- Clara: [suspicious, slow] There's tape in here. [sharp, quick] Where's the coin?
 - Grace: [sheepish, quick] We used it.
 - Clara: [very flat, insisting] You still owe me a birthday picture.
 Scene 9
@@ -257,15 +262,16 @@ Scene 9
 ## Facts later chapters depend on
 | Item | This chapter |
 |---|---|
-| Tom's block | In Julian's studio, by the door, since chapter 18: Tom with his arms out wide. Three days (assumed). Rose put Tom's coin in the dent from TNB's shoulders. Used up. Tom heard everything while inside |
+| Tom's block | In Julian's studio, by the door, since chapter 18: Tom with one hand up. Three days, by TNB's count. TNB put Tom's coin in the dent. Used up. Tom heard everything while inside. Deedee gave him a muffin; Deedee gave it to Julian before he ate it. Rose rode his shoulders again |
 | Julian | Slept on the studio floor beside Clara's block, ate from the vending machine in the hall, and talked to her all night. Out of flashbulbs: Tom got the last one (chapter 18) |
 | The gold thing | Came out of the camera's lens when Grace walked Clara's coin to Clara's block. The flash fired with no bulb in it, with Julian pressing nothing. Gold, taller than TNB, folded like the camera's bellows, one round glass eye. It took Clara's coin from Grace's hand. It never spoke and was never named or explained. All eight fought it, four at a time. Beaten, the gold ran out of it and it shrank to a small grey pebble. Nobody said its gold matched Boppy's armor; Boppy said gold belongs in your mouth and put his hand on his chest |
 | The pebble | Rolled to Boppy's shoe. Deedee took it and zipped it into her purse |
 | The camera | After the pebble left it, an ordinary old camera. Deedee put it on the studio shelf. Julian took Clara's picture with his phone instead |
-| Clara's coin | Taken back from the gold thing. Grace and Julian pushed it into the dent together ("Twos"). Used up |
-| Clara | Came out of her block still nine, still scowling from her birthday portrait. She heard everything while inside: the fight, and her father saying sorry every night. Grace's classmate (not best friends). Did a school report on her father ("My dad takes pictures of brides"), check plus |
-| The card | Julian's apology card, addressed to Clara on Long Island, stamped RETURN TO SENDER. It says "Here's a lucky coin." Julian gave it to her by hand. The coin is used up |
-| Twos | Deedee's rule, for the last time: seven in the elevator, Nara left over and paired with Tom. Grace and Julian put the last coin in as a two |
+| The mailroom | The Rubber Stamp, the Dead Letter and the Mailbag (chapter 19) turned back to an ordinary stamp, letter and mail cart when Tom's block broke. Rose's letter is still in the cart |
+| Clara's coin | Stamped with Clara in a party hat, arms folded (chapter 19). Taken back from the gold thing. Grace and Julian pushed it into the dent together ("Twos"). Used up |
+| Clara | Came out of her block still nine, in her party hat, arms folded, still scowling from her birthday portrait. She heard everything while inside: the fight, and her father saying sorry every night. Grace's classmate (not best friends). Did a school report on her father ("My dad takes pictures of brides"), check plus |
+| The card | Chapter 19's: a pink envelope addressed to Clara on Long Island, stamped RETURN TO SENDER, the coin taped inside. Amy told Clara she opened it and said sorry; Clara said okay. Julian gave it to her by hand. Only the tape is left |
+| Twos | Not said in the elevator (chapter 19 made TNB Tom's two). Said once, by Grace, when she and Julian put the last coin in together |
 | Grace's birthday | Tom promised to come and be early. No date given |
 | The last picture | A photo Julian sent Tom: Julian and Clara at a kitchen table with one candle in a cupcake, both of them in the picture |
 | To the moon and back | Said once, by Deedee, at the airport curb, as a farewell |
@@ -277,10 +283,11 @@ Scene 9
 | The elevator interior | NEW ART | one square room painting |
 | Elevator music with Amy's sung words | A voice clip like any line, over a music track | one short music track (Music Library) |
 | Julian's studio with Clara's block and Tom's block, wrappers on the floor, a shelf | NEW ART: the built chapter 20 maps are the Forever Engine and the Stillness Core, not a studio. Chapter 18's studio plate may be reusable if that chapter builds one | one room painting, or a variant of chapter 18's |
-| Clara in an orange block, arms crossed, party dress; Clara out of it | Built look 'pip' is used for Clara elsewhere | NEW ART: the block over her; a talk face and portrait for Clara as a new speaker (CLAUDE.md: dialogue faces from her walk or emotion sheet) |
-| Tom in a block with his arms out; Tom stumbling out | NEW ART | one block-over-Tom overlay; a stumble pose if wanted |
-| Julian sitting on the floor, kneeling, holding the camera, taking out a phone | Speaker "Long coat" or Julian exists as a walk sprite | NEW ART: sitting and kneeling poses; held-prop camera and phone are not supported (story-engine-capabilities: held props), so either new frames or a close-up |
-| The returned card with RETURN TO SENDER | Close-up screen (supported) | NEW ART: one close-up painting of the card |
+| Clara in an orange block, arms folded, party dress and party hat; Clara out of it | Built look 'pip' is used for Clara elsewhere | NEW ART: the block over her; a talk face and portrait for Clara as a new speaker (CLAUDE.md: dialogue faces from her walk or emotion sheet) |
+| Tom in a block with one hand up; Tom stumbling out; Nara knocking Tom down | NEW ART | one block-over-Tom overlay; a stumble pose if wanted; Nara's knock-down is a custom pet animation (not supported): new frames, or stage it as Tom sitting down with Nara beside him |
+| The mailroom turning back | Close-up screen (supported) and chapter 19's mailroom plate | NEW ART: one close-up of the ordinary stamp, letter and cart (with Rose's letter) |
+| Julian sitting on the floor, kneeling, holding the camera and the muffin, taking out a phone; Deedee handing a muffin | Speaker "Long coat" or Julian exists as a walk sprite | NEW ART: sitting and kneeling poses; held-prop camera and phone are not supported (story-engine-capabilities: held props), so either new frames or a close-up |
+| The pink envelope with RETURN TO SENDER, and the card with only tape inside | Close-up screen (supported) | chapter 19's envelope close-up; NEW ART: one close-up of the open card with the empty tape |
 | The coin going into each dent | Close-up screen (supported) | NEW ART: two dent close-ups (Tom's block, Clara's block); coin faces for Tom's and Clara's coins if chapters 18 and 19 do not make them |
 | The camera firing with no bulb, gold pouring out and standing up | NEW ART and engine work | one short effect (gold rising out of the lens), or a painted close-up sequence of two to three frames |
 | The gold thing | Built boss row `leviathan` (art stand-in from the Chronos-Leviathan) | NEW ART: a gold sheet (tall, bellows folds, one round glass eye). Its battle animation comes from video, never painted poses (CLAUDE.md, No painted poses in battle) |
@@ -292,22 +299,23 @@ Scene 9
 | Display name of the boss | data/b3-foes-ch20.js says "The Collector" | Engine data change by the builder (call 9): "The Gold Thing" recommended |
 
 ## Assumptions about the neighbors
-Chapter 19 (claude/story-ch19-draft1.md) is not on main tonight; it and chapter 18 are being written in parallel. Chapter 20 is written from claude/story-thread.md alone. The continuity pass after the last chapter reconciles these.
+Chapter 19 (claude/story-ch19-draft1.md) landed on main while this chapter was being written. Its carry list for chapter 20 is honored (round 3 of the loop): TNB is Tom's two and puts his coin in; Tom's coin shows one hand up; Nara's welcome; Deedee feeds Tom once; Rose gets his shoulders back; Amy's promise is paid off in one line; the mailroom turns back when Tom's block breaks; the twos rule is not said again; Boppy's "I told him to" is not repeated. Chapter 18 is not on main; the rows marked (18) are assumed from claude/story-thread.md. The continuity pass reconciles them.
 
-What I assumed chapters 18 and 19 end with:
+Chapter 19 contradicts itself on the card's words (scene 6: "Happy birthday, Clara. Sorry I was late again. Love, Dad."; facts table: "Clara. I'm sorry I was late. Happy birthday. Love, Dad."). Chapter 20 quotes neither.
+
+What I assumed, and where it comes from:
 | Item | Assumed |
 |---|---|
-| Tom | Frozen in a block in Julian's studio at the top of his Los Angeles building, by the door, arms out, after stepping in front of the family and saying "No touching, please." (Thread, chapter 18) |
-| How long | Three days between Tom's freezing and chapter 20 |
-| The coins | Julian dropped them down the building's mail chute (chapter 18). In chapter 19 the family found three in the lost-mail office: Tom's, Deedee and Boppy's, and Clara's inside a returned card stamped RETURN TO SENDER (Long Island was closed under the dome when it was mailed). They used the grandparents' coin. Rose carries Tom's coin; Grace carries the card with Clara's coin in it |
-| Where everyone is | All seven (Amy, Grace, Rose, TNB, Nara, Deedee, Boppy) in Los Angeles at the start of chapter 20, Deedee and Boppy freed in chapter 19 |
-| Julian | Stayed in the studio after freezing Tom. Out of flashbulbs, because the bulb that froze Tom was his last |
-| Clara | Frozen in her block in the studio since the end of chapter 10, nine, in a party dress, arms crossed |
-| The card | Julian wrote "Here's a lucky coin" in it, thinking the coin was junk (Thread section 7, chapter 18) |
+| Tom | (18) Frozen in a block in Julian's studio at the top of his Los Angeles building, by the door, one hand up (chapter 19's coin), after stepping in front of the family and saying "No touching, please." |
+| How long | Three days between Tom's freezing and chapter 20 (chapter 19 fixes no count) |
+| The coins | Chapter 19: TNB has Tom's coin buttoned in his shirt pocket; Grace has Clara's coin in her pocket; the grandparents' coin is used. The pink envelope is in Grace's bag |
+| Where everyone is | All seven (Amy, Grace, Rose, TNB, Nara, Deedee, Boppy) back in Los Angeles at the start of chapter 20 (chapter 19 freed Deedee and Boppy in the Square on Long Island and says the family goes back for Tom, all of them) |
+| Julian | Stayed in the studio after freezing Tom (chapter 19: still up there with the camera). (18) Out of flashbulbs, because the bulb that froze Tom was his last |
+| Clara | Frozen in her block in the studio since chapter 10, nine, in a party hat (chapter 19's coin), arms folded |
 | A block-person hears | The family may already know a person in a block can see and hear (Boppy and Deedee were in blocks). Tom's line in scene 3 works either way |
-| The Buick and the pebble | An earlier chapter (13, where Penny's shop and the hole in the roof come up, is the natural place) has Boppy call the thing that hit the camera "big as a Buick" and Deedee correct him: "It was a pebble." Scene 6 depends on it (call 13). If no chapter keeps that exchange, scene 6 needs rewriting |
+| The Buick and the pebble | Told in chapter 7 (per claude/story-ch13-draft1.md facts) and called back in chapter 13. Scene 6 depends on it |
 | Chapter 14 | Boppy stood beside the camera when the town was taken; that is why he knows to stand beside it in scene 5 |
-| Twos | Still "this family goes in twos" (chapter 3). Chapter 20 uses it at the start and the end |
+| Twos | Chapter 19's last line made TNB Tom's two. Chapter 20 uses the rule once, at the end |
 
 What a chapter after this one needs: there is no chapter 21. The bonus chapter Nine Scoops (Grace's birthday) is separate; scene 9 promises Tom at Grace's next birthday and does not refer to Nine Scoops.
 
@@ -319,5 +327,5 @@ What a chapter after this one needs: there is no chapter 21. The bonus chapter N
 | Clara and Julian | She is out, nine, and speaking to him. He took her birthday picture on his phone and sent Tom a picture of the two of them |
 | Grace and Clara | Classmates. Clara saw Grace's family fight for her. Nothing more is promised |
 | Tom | Promised to be early to Grace's next birthday |
-| Dependencies to check in the continuity pass | (1) Deedee's "It was a pebble" survives in an earlier chapter (scene 6). (2) Chapter 18 leaves Julian out of bulbs, or chapter 20's "I used the last one on your brother" needs one line elsewhere. (3) Chapter 19 hands Rose Tom's coin and Grace the card. (4) Chapter 14 shows Boppy beside the camera. (5) Tom's freezing pose has his arms out. (6) The time Tom spent frozen (three days here) |
-| Second pass candidates | The reviewer's first cuts if the chapter must shrink: TNB's collar line (scene 7), then Tom's "Did you grow?" exchange (scene 3). If lines must be added, Boppy is the thinnest speaker (3 lines); the reviewer cut two Boppy candidates as canon breaks or padding |
+| Dependencies to check in the continuity pass | (1) Chapter 7's "It was a pebble" survives the second pass (scene 6). (2) Chapter 18 leaves Julian out of bulbs, or chapter 20's "I used the last one on your brother" needs one line elsewhere. (3) Chapter 14 shows Boppy beside the camera. (4) The time Tom spent frozen (three days here) against chapter 19's round trip to Long Island. (5) Chapter 19's two wordings of the card |
+| Second pass candidates | The reviewer's first cuts if the chapter must shrink: TNB's collar line (scene 7), then Tom's "Did you grow?" exchange (scene 3), then Amy's card apology (scene 8, the promise can stand). If lines must be added, Boppy is the thinnest speaker (3 lines); the reviewer cut two Boppy candidates as canon breaks or padding |
