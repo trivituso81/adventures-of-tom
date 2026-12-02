@@ -33853,8 +33853,23 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vibe-amy-super-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796183173158,
+     "srv": "prop-vibe-amy-super@20261202T033809",
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.933,
+     "qaFail": [
+      "p10"
+     ]
+    }
+   ],
    "rejects": [],
    "id": "prop-vibe-amy-super",
    "tab": "Props",
