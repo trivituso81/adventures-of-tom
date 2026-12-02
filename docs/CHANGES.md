@@ -1,3 +1,10 @@
+## 2026-12-02 (10): Art Library bake, prop-vibe-olivia-news (`artbake1760`, made by the art-bake Action)
+
+- Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
+- prop-vibe-olivia-news: background keyed from the corner colour rgb(195, 16, 98)
+- prop-vibe-olivia-news: `bake_item_sheet.py vibe-olivia_news --set=vibe --grid=1 olivia_news` ran from art/raw/props/prop-vibe-olivia-news-v1.png
+- Not seen on the phone yet. If something is stale, press RELOAD on the title screen first.
+
 ## 2026-12-02 (9): Art Library bake, 30 entries (`artbake1731`, made by the art-bake Action)
 
 - Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
