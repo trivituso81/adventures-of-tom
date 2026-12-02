@@ -17676,7 +17676,7 @@
   {
    "id": "t-lambypics",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "pictures",
    "fyi": true,
@@ -17707,8 +17707,13 @@
     {
      "d": "2026-12-01",
      "t": "Added with c-cozyrosie3: the lamb pillow (Fort Lamby rain and lookouts), Lamby with arms wide and Backup Lamby with arms wide (the two lamb spirits of the Group Hug)."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Done by the board: you approved stage-rose-lambypillow, stage-rose-lambyarms, stage-rose-backuparms in the Art Library."
     }
-   ]
+   ],
+   "done": "2026-12-01"
   },
   {
    "id": "t-lambyplay2",
@@ -26167,8 +26172,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "d888f1a74072d0894be0072d460d6188ca8fea7b",
- "synced_at": "2026-12-02T04:53:30+00:00",
+ "synced": "7fe9342cfcf1e88573e51e6a89a0dfbaf71dae29",
+ "synced_at": "2026-12-02T05:09:24+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
