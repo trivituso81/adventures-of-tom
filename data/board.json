@@ -76,7 +76,7 @@
     ],
     "model": "Claude Haiku 5.5",
     "effort": "medium",
-    "text": "Read CLAUDE.md. Export is /tmp/vlin/export11.json or the upload in the Voice Library export. Run node tools/voice-library/merge-local.js <export> data <outdir>, copy <outdir>/data over data/, rebuild the list with python3 tools/voice-library/rebuild.py, run smoke, and ship with python3 tools/ship.py vlmerge1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md. The export is the 11 clips in the Voice Library upload (TNB held). Run node tools/voice-library/merge-local.js on that export with data as the data folder and a new empty output folder, copy its data folder over data/, rebuild the list with python3 tools/voice-library/rebuild.py, run smoke, and ship with python3 tools/ship.py vlmerge1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukDXMKfriFUmmM6Mngh",
@@ -88,31 +88,6 @@
      "t": "Tom: \"ok here they are, put them in the game\" (export of 12 clips)."
     }
    ]
-  },
-  {
-   "id": "t-vltnb1",
-   "title": "Decide the TNB news-face line",
-   "theme": "Voice Clips",
-   "lane": "tom",
-   "col": "up",
-   "ask": "decide",
-   "next": "TNB's recording says \"hey, babe, you've got your I've got news face on\", but the game line says \"news face\". Tap one answer below; the merge of this line waits for it.",
-   "choices": [
-    "Change the game line to match the recording (Recommended)",
-    "Re-record it with the words on screen",
-    "Leave this line out"
-   ],
-   "leads": [
-    "Claude changes the scene line to your recorded words and merges the clip.",
-    "Tom re-records the line in the Voice Library, then Claude merges it.",
-    "Claude drops the clip and the held line stays unrecorded."
-   ],
-   "blocks": [
-    "c-vlmerge1"
-   ],
-   "created": "2026-12-02",
-   "changed": "2026-12-02",
-   "history": []
   },
   {
    "id": "c-vlindex1",
@@ -16464,6 +16439,31 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "t-vltnb1",
+   "title": "Decide the TNB news-face line",
+   "theme": "Voice Clips",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "TNB's recording says \"hey, babe, you've got your I've got news face on\", but the game line says \"news face\". Tap one answer below; the merge of this line waits for it. Card c-vlmerge1 waits on this answer.",
+   "choices": [
+    "Change the game line to match the recording (Recommended)",
+    "Re-record it with the words on screen",
+    "Leave this line out"
+   ],
+   "leads": [
+    "Claude changes the scene line to your recorded words and merges the clip.",
+    "Tom re-records the line in the Voice Library, then Claude merges it.",
+    "Claude drops the clip and the held line stays unrecorded."
+   ],
+   "blocks": [
+    "c-vlmerge1"
+   ],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "history": []
   }
  ],
  "sessions": [
