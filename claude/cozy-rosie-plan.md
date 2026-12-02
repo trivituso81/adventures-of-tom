@@ -39,3 +39,7 @@ Hush 0.4 (dim, hum); call clip 2.4 (both lambs raised high, the line); glow 0.6;
 ## Lamby Group Hug (Capstone, 10 s, full screen). Line: "Group hug, Lambys!"
 Lights down 0.6 (warm dusk, heartbeat); squeeze clip 2.4; charge 0.8 (gold pulses, sparkles); lift off 1.0 (two lamb spirits, cut free from the clip, fly toward the viewer and grow); the big hug 2.0 (hoof in hoof, arms wide, filling the screen, light rays, swell, flash); hearts 1.4 (hearts stream to every family member at once, heals and shields, debuffs puff away); home 1.2 (lambs shrink back into her arms); lights up 0.6 (HUG tag). Next turn: a golden warmth ring rolls across every monster (the hit).
 NEW EFFECT (option B "Big Squeeze", approved): every family member heals 30%, debuffs cleared, a shield of 20% of their HP; the warm wave on every monster at the start of her next turn. Chosen because the shields feed Mint-Condition Backup and Emergency Stuffy Swap, and A (revive) repeats Deedee's To the Moon & Back. Numbers to be confirmed with node tools/b3-sim.js.
+
+## Built notes: cozyrosie2 (2026-12-01)
+
+Lamby Bop and Lamby Launch are built from Tom's own clips (docs/CHANGES.md "cozyrosie2"). Lengths on screen: Bop about 2.0 s (run .4 + 1.2 + .4), Launch throw 2.6 s then the next-turn tackle about 2.1 s, shorter than the 4 s and 5 s targets because Tom's videos are that long; slow a part with `parts[].speed` if he wants it bigger. Heart and glow are drawn by the game; the thrown Lamby is cut from the throw video. No P1/P2 pictures or seeds were attached, so the pictures lists are empty.

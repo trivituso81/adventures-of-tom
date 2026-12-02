@@ -54,7 +54,8 @@ function b3gWarm(R) {
 }
 // ownclips2: asked when a move is highlighted in the deck (b3Select), before it is used: an assembled move's clips are the parts', not the spec's one body clip, so they load while the player reads it
 // instead of after the press (a cold phone waited about a second for them). Returns the clip ids asked for.
-function b3gWarmMove(id) { try { const R=typeof msStageRow==='function'?msStageRow(id):null; if(!R||!b3gDefined(R)) return []; b3gWarm(R); const P=b3gPartsOf(R); return (P?P.map(p=>p.clip).filter(Boolean):[R.body.clip]).concat(b3gGuestClips(R).filter(c=>BCLIPS[c])); } catch(e) { return []; } }
+function b3gWarmMove(id) { try { const LR=typeof msLaterRow==='function'?msLaterRow(String(id).replace(/^move:/,'')):null; if(LR) b3gWarm(LR);   // cozyrosie2: the clips of the next-turn part load with the rest
+    const R=typeof msStageRow==='function'?msStageRow(id):null; if(!R||!b3gDefined(R)) return []; b3gWarm(R); const P=b3gPartsOf(R); return (P?P.map(p=>p.clip).filter(Boolean):[R.body.clip]).concat(b3gGuestClips(R).filter(c=>BCLIPS[c])); } catch(e) { return []; } }
 // The move is over: its video and pictures are no longer asked for, so paintedTick lets them go 3 s later (a phone holds about 16 clip pictures; the next move's own are loading by then).
 // A lasting element that is still on screen asks again every frame (b3gWarmDef), so it keeps what it draws.
 function b3gLetGo(R) { const P=b3gPartsOf(R); if(P) for(const p of P) B3C.need.delete(p.clip); else B3C.need.delete(R.body.clip); for(const c of b3gGuestClips(R)) B3C.need.delete(c); for(const k of b3gAssetsOf(R)) if(B3G.A[k]) B3C.need.delete('stage_'+B3G.A[k].fk); }
@@ -63,6 +64,7 @@ const b3gReady=R=>{ const P=b3gPartsOf(R); if(!P) return b3gReady0(R); if(!b3gDe
 // The row of the move or attack this `act` beat plays, or null (a move or attack with no stage in its spec, a row that is not baked yet). movebench14: a monster's attack has one too, from its spec 'act:<monster>:<attack>'.
 function b3gRowFor(head) {
   if(!head||(head.t!=='act'&&head.t!=='ruckusSpend')||!head.id||!head.src) return null;   // movebench15: the Family Ruckus spend beat (a head made by b3RuckusHead in engine/b3-play.js) has a row too
+  if(head.later&&typeof msLaterRow==='function') return msLaterRow(head.id);   // cozyrosie2: the next-turn part of a move (b3LaterHead in engine/b3-play.js)
   const id=msIdOf(head),R=id?msStageRow(id):null; return R&&b3gDefined(R)?R:null;
 }
 
@@ -121,6 +123,7 @@ function b3gPts(name,ctx) {
     case 'attacker': return ctx.attacker?(k=>{ const s=sp(k); return one(s.x,s.y); })(ctx.attacker):[];
     case 'carrier': return ctx.carrier?(k=>{ const s=sp(k); return one(s.x,s.y); })(ctx.carrier):[];
     case 'above_carrier': return ctx.carrier?(k=>{ const s=sp(k); return one(s.x,s.top-26); })(ctx.carrier):[];
+    case 'most_hurt': return b3gKeysOf('most_hurt',ctx).map(k=>{ const z=sp(k); return {x:z.x,y:z.y}; });   // cozyrosie2: the family member the move's heal goes to
     case 'ally': case 'each_ally': return b3gAllies(src).map(k=>{ const s=sp(k); return {x:s.x,y:s.y}; }).slice(0,name==='ally'?1:9);
     case 'foes_front': return one(front().x,front().y);
     case 'screen_center': return one(288,162);
@@ -143,6 +146,7 @@ function b3gKeysOf(name,ctx) {
     case 'each_target': return (ctx.tgts||[]).slice();
     case 'attacker': return ctx.attacker?[ctx.attacker]:[];
     case 'carrier': return ctx.carrier?[ctx.carrier]:[];
+    case 'most_hurt': { const l=B3.F.party.filter(u=>B3.view.u[u.key]&&!B3.view.u[u.key].ko).sort((x,y)=>B3.view.u[x.key].hp/B3.view.u[x.key].maxHp-B3.view.u[y.key].hp/B3.view.u[y.key].maxHp||x.slot-y.slot); return l.length?[l[0].key]:[ctx.src]; }   // cozyrosie2: the same pick as the heal's lowestAlly (engine/b3-ops.js)
     case 'ally': return others().slice(0,1);
     case 'each_ally': return others();
     default: return [ctx.src];
@@ -246,7 +250,7 @@ function b3gDo(a,ctx0,t0) {
       else B3P.flash={t0:now,dur:a.dur||.3,color:a.color||'#ffffff',a:.55};
       break;
     case 'dim': { const cur=b3gDimAt(now); B3G.dim={from:cur,to:a.amount||0,t0:now,dur:Math.max(.01,a.in||a.out||.3),solo:a.solo?ctx.src:(B3G.dim.solo||null)}; break; }   // sundaestack1: `solo: true` puts the dim over the other family members too, so the mover stands alone in the light (b3gSoloKey)
-    case 'glow': { const ks=a.on==='target'||a.on==='each_target'?b3gKeysOf(a.on,ctx):a.on==='self'?[ctx.src]:a.on==='carrier'&&ctx.carrier?[ctx.carrier]:[ctx.src]; for(const k of ks) B3G.glows.push({key:k,t0:now,dur:a.dur||1,color:a.color||'#ffd27a'}); break; }   // throwstage1: on 'target' the glow is on whoever the move is for (the one a passed thing lands on)
+    case 'glow': { const ks=a.on==='target'||a.on==='each_target'||a.on==='most_hurt'?b3gKeysOf(a.on,ctx):a.on==='self'?[ctx.src]:a.on==='carrier'&&ctx.carrier?[ctx.carrier]:[ctx.src]; for(const k of ks) B3G.glows.push({key:k,t0:now,dur:a.dur||1,color:a.color||'#ffd27a'}); break; }   // throwstage1: on 'target' the glow is on whoever the move is for (the one a passed thing lands on)
     case 'words': {
       const where=b3gWordsAt(a.where,ctx); const sc=a.size||2;
       if(a.glyphs) { const p=where[0]||{x:288,y:162}; B3G.words.push({glyphs:a.glyphs,x:p.x,y:p.y,sc,color:a.color||'#fff1cb',t0:now,each:a.each||.2,hold:a.hold||.6}); }
@@ -262,6 +266,8 @@ function b3gDo(a,ctx0,t0) {
       const sz=b3gSize(asset,R.assets[asset].size,ctx);
       for(const k of b3gKeysOf(a.on||'self',ctx)) push({kind:a.do,asset,name:R.assets[asset].name,key:k,dur:a.hold||2,size:sz,pair:!!a.pair,blend:a.blend});
       break; }
+    // cozyrosie2: a small heart the game draws (no picture) that floats from one point to another: Lamby Bop's pat sends one to whoever it heals.
+    case 'heart': { const f=b3gPt(a.from||'self',ctx),t2=b3gPt(a.to||'most_hurt',ctx); push({kind:'heart',from:f,to:t2,dur:a.dur||.7,arc:a.arc!=null?a.arc:40,color:a.color||'#ff7aa8',size:{h:a.h||14}}); break; }
     case 'fly': case 'drop': case 'cross': {
       const asset=a.asset||(ctx.el&&ctx.el.L.asset); if(!asset||!R.assets[asset]) break;
       const fromP=a.do==='drop'?null:b3gPt(a.from||'self',ctx),toName=a.to||a.onto,toP=b3gPt(toName,ctx);
@@ -516,6 +522,8 @@ function b3gDrawIns(t) {
     let x,y,alpha=1,rot=0,sq=1,flip=false;
     const total=i.back?i.dur*2+(i.hold||0):i.dur;
     if(e>total+(i.kind==='pop'?0:.05)) { if(i.kind==='fall'&&i.burst&&!i.burstDone) { i.burstDone=true; B3P.fx.push({kind:'burst',x:i.to.x,y:i.to.y,color:'#ffd27a',t0:t,dur:.35}); } continue; }
+    if(i.kind==='heart') { const q=b3gEase(Math.min(1,e/i.dur)),hx=i.from.x+(i.to.x-i.from.x)*q,hy=i.from.y+(i.to.y-i.from.y)*q-Math.sin(Math.PI*q)*i.arc,hs=i.size.h*(.8+.3*Math.sin(q*Math.PI)),al=e>i.dur-.15?Math.max(0,(i.dur-e)/.15):1;
+      gfx.save(); gfx.globalAlpha=al; gfx.translate(hx,hy); gfx.scale(hs/14,hs/14); gfx.fillStyle=i.color; gfx.strokeStyle='#fff'; gfx.lineWidth=1.5; gfx.beginPath(); gfx.moveTo(0,5); gfx.bezierCurveTo(-12,-3,-6,-12,0,-5); gfx.bezierCurveTo(6,-12,12,-3,0,5); gfx.closePath(); gfx.fill(); gfx.stroke(); gfx.restore(); keep.push(i); continue; }
     if(i.kind==='place'||i.kind==='hover'||i.kind==='surround') { b3gDrawHeld(i,t,e); keep.push(i); continue; }
     if(i.kind==='pop') { x=i.x; y=i.y; alpha=e<.08?e/.08:1; if(i.dur>0&&e>i.dur-.12) alpha=Math.max(0,(i.dur-e)/.12); }
     else if(i.kind==='fall') { const q=Math.min(1,e/i.dur); ({x,y}=b3gPosOf(i,q*q)); rot=q*2; }

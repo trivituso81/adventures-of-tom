@@ -95,7 +95,7 @@ function b3RunLater(F,u,beats) {
     if(!tg.length&&foes.length&&L.who!=='foes') tg=[foes[Math.floor(b3Rand(F)*foes.length)]];
     if(!tg.length) continue;
     const g='l'+(F.reactSeq++);
-    beats.push({t:'react',src:u.key,tgt:tg[0].key,name:L.name,g});
+    beats.push({t:'react',src:u.key,tgt:tg[0].key,name:L.name,g,sid:L.skill&&L.skill.id});   // cozyrosie2: sid names the move that left it, so its spec can play the next-turn part (assembly.later)
     const c={F,actor:u,src:null,skill:L.skill,tgt:null,targets:tg,hit:[],beats,g,detonated:{},reacted:{},tags:['later'],ledger:{}};
     b3RunEffects(F,c,L.effects);
     b3SpendCounters(F,c); b3KoCheck(F,c); b3PayLedger(F,c); b3RunReactions(F,beats);

@@ -86,3 +86,7 @@ Stills they need: `rose/sugarburst`, and for Ice Cream Fling `rose/cone` (cut fr
 ## Tests
 
 `python3 -I tools/movebench/assembly_test.py` (both moves play, the order and number of hits, the freezes, the cut-in, the fallback, the Workbench's parts section, pictures in both orientations in `tools/shots/movebench/`), `python3 -I tools/movebench/spec_test.py` (the schema), `python3 -I tools/movebench/golden_test.py` (every other move plays as before).
+
+## `assembly.later` and the `heart` step (cozyrosie2)
+
+A move with a `later` op (its second half plays at the start of the mover's next turn) can give that half its own timeline: `assembly.later` has the same shape as `assembly` (`parts`, `timing`, `stage`). The game plays it when every clip of it is baked (`msLaterRow`); the hits of that group are the `timing.hits`. One level only: no `later` inside a `later`. Steps may use the anchor `most_hurt` (the family member with the lowest HP share, the heal's pick) and the step `heart` (`from`, `to`, `dur`, `arc`, `h`: a heart the game draws, no picture). Examples: `data/moves/move-pocket-pretzel-and-pat.json`, `move-tattered-lamby-boomerang.json`.

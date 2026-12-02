@@ -15234,7 +15234,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Build Lamby Bop and Lamby Launch from Tom's own clips",
-   "next": "Starts when Tom pastes the prompt with pictures P1 and P2 and clips 1 to 3 attached (make sheet: claude/lamby-lover-make-sheet.md). Fort Lamby and Lamby Group Hug are the next card, c-cozyrosie3.",
+   "next": "Built and pushed as cozyrosie2: Lamby Bop and Lamby Launch play from Tom's own clips. Fort Lamby and Lamby Group Hug are the next card, c-cozyrosie3.",
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01",
@@ -15276,9 +15276,13 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Built: Tom's three clips baked (bop, throw, tackle) as own clips; Lamby Bop and Lamby Launch are assemblies, Launch's next-turn tackle is `assembly.later`; heart, flight, LAMBY DROPPED, shield glow and the three lines are drawn or wired by the game. Not done: no pictures P1 and P2 or seeds arrived (only the three mp4s), so the pictures and prompts list of each move is not written."
     }
    ],
-   "after": "nothing for Tom: end"
+   "after": "t-lambyplay"
   },
   {
    "id": "c-pizzaworkshop",
@@ -17286,6 +17290,26 @@
      "t": "Made by icfcut1 (card c-icfcut)."
     }
    ]
+  },
+  {
+   "id": "t-lambyplay",
+   "title": "Look at Lamby Bop and Lamby Launch",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "fyi": true,
+   "next": "Open Admin > Battle Guide > Rose, then Lamby Bop and Lamby Launch, press Play. Check: Rose runs in and boops with Lamby and a heart goes to the most hurt family member; Launch throws Lamby, he lands on the monster (LAMBY DROPPED), and on Rose's next turn she tackles it, two hits, then a shield glow. Report anything off with the pencil tab.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added with c-cozyrosie2."
+    }
+   ],
+   "where": "phone"
   }
  ],
  "sessions": [

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:pocket_pretzel_and_pat",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
    "clip": "rose_pretzel",
@@ -52,7 +52,97 @@
     }
    ]
   },
-  "effects": []
+  "effects": [],
+  "assembly": {
+   "assembling": false,
+   "budget": 2.2,
+   "parts": [
+    {
+     "id": "bop",
+     "clip": "rose_lamby_bop",
+     "budget": 1.2,
+     "at": "target",
+     "marks": {
+      "hit": {
+       "f": 0.54
+      }
+     }
+    }
+   ],
+   "timing": {
+    "approach": "run",
+    "approachSec": 0.4,
+    "returnSec": 0.4,
+    "hits": [
+     "bop.hit"
+    ]
+   },
+   "stage": {
+    "steps": [
+     {
+      "at": {
+       "mark": "bop.hit",
+       "plus": -0.45
+      },
+      "do": "say",
+      "kind": "lamby_bop"
+     },
+     {
+      "at": "bop.hit",
+      "do": "freeze",
+      "ms": 70,
+      "for_hit": 1
+     },
+     {
+      "at": "bop.hit",
+      "do": "sfx",
+      "sfx": "bonk"
+     },
+     {
+      "at": "bop.hit",
+      "do": "shake",
+      "amp": 2,
+      "dur": 0.15
+     },
+     {
+      "at": "bop.hit",
+      "do": "foe",
+      "react": "squash",
+      "for_hit": 1
+     },
+     {
+      "at": {
+       "mark": "bop.hit",
+       "plus": 0.15
+      },
+      "do": "heart",
+      "from": "target",
+      "to": "most_hurt",
+      "dur": 0.7,
+      "arc": 40,
+      "h": 22
+     },
+     {
+      "at": {
+       "mark": "bop.hit",
+       "plus": 0.8
+      },
+      "do": "sfx",
+      "sfx": "heal"
+     },
+     {
+      "at": {
+       "mark": "bop.hit",
+       "plus": 0.8
+      },
+      "do": "glow",
+      "on": "most_hurt",
+      "color": "#ff9ec2",
+      "dur": 1.0
+     }
+    ]
+   }
+  }
  },
  "draft": null,
  "finished": null,
@@ -74,6 +164,12 @@
    "at": "2026-12-01T03:20:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-01T21:00:00Z",
+   "by": "claude",
+   "what": "cozyrosie2: Tom's own Lamby bop video installed as an assembly (one part); the heart the game draws flies to the most hurt family member"
   }
  ]
 }

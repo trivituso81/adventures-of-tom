@@ -7,8 +7,8 @@ ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB=os.path.join(ROOT,'data','stage2','vfx-library-v11.json')
 EXTRA_FX=['vfx_red_stud_led_ping']
 MOTIONS=['strike','cast','throw','give']
-STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','cutin','say','status','guest','spot','sprinkles','music','cam','stepout','wash','launch','shadow','scoop','conehat','detonate']   # sundaestack1: the drawn show of Ice Cream Fling (engine/b3-sundae.js): cam (a zoom about the mover, a tug), streak, shadow, scoop (a drawn scoop that stacks on its monster), conehat, detonate; candystageb: spot (a spotlight on the mover), sprinkles (a rain of them over the whole screen), music (a Music Library track plays as a jingle); candystagea: status (the move shows its held status beat now) and guest (another person stands beside the mover and plays her own videos); movefile1; nerdstoss1: say (the mover speaks one of their lines): freeze (a hold on one hit) and cutin (the close-up banner)
-ON_WORDS=['auto','target','each_target','self','each_ally','field']
+STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','cutin','say','status','guest','spot','sprinkles','music','cam','stepout','wash','launch','shadow','scoop','conehat','detonate','heart']   # sundaestack1: the drawn show of Ice Cream Fling (engine/b3-sundae.js): cam (a zoom about the mover, a tug), streak, shadow, scoop (a drawn scoop that stacks on its monster), conehat, detonate; candystageb: spot (a spotlight on the mover), sprinkles (a rain of them over the whole screen), music (a Music Library track plays as a jingle); candystagea: status (the move shows its held status beat now) and guest (another person stands beside the mover and plays her own videos); movefile1; nerdstoss1: say (the mover speaks one of their lines): freeze (a hold on one hit) and cutin (the close-up banner)
+ON_WORDS=['auto','target','each_target','self','each_ally','field','most_hurt']
 APPROACH=['auto','stay','run']
 SECTIONS=['start','body','timing','stage','effects','answer','note','assembly']
 WHO_PARAMS={'chainTargets','dualFlavor','targetIds','targetId','allyIds','targetAllyIds','targetAllyId','startPos','endPos','targetEnemyId','rewindAllyId','offenderEnemyId'}
@@ -308,7 +308,7 @@ def check_assembly(A,path,C,E,W):
     stage: steps, set piece and objects exactly as the move's own stage section. assembling: true plays stand-ins for the clips and pictures that are not made yet (Workbench and Battle Lab)."""
     if not isinstance(A,dict): E.append(path+': must be an object'); return
     for k in A:
-        if k not in ('assembling','budget','parts','timing','stage','plan','pictures','settings'): E.append('%s: unknown field %s'%(path,k))
+        if k not in ('assembling','budget','parts','timing','stage','plan','pictures','settings','later'): E.append('%s: unknown field %s'%(path,k))
     if 'assembling' in A and not isinstance(A['assembling'],bool): E.append(path+'.assembling: true or false')
     if 'budget' in A: _rng(A['budget'],1,12,path+'.budget',E)
     if 'parts' not in A: E.append(path+'.parts: the clips of the move, in the order they play'); 
@@ -329,6 +329,9 @@ def check_assembly(A,path,C,E,W):
                 h=t['hits']
                 if not(isinstance(h,list) and 1<=len(h)<=12 and all(at_ok(x) for x in h)): E.append(p+'.hits: 1 to 12 moments, one per hit: seconds, a name like whack.hit#2, {step, plus} or {mark, plus}')
     if A.get('stage') is not None: check_stage(A['stage'],path+'.stage',C,E,W)
+    if A.get('later') is not None:   # cozyrosie2: the part of a move that waits for the next turn (the `later` op) is an assembly of its own, one level deep
+        if isinstance(A['later'],dict) and 'later' in A['later']: E.append(path+'.later: no later inside a later')
+        else: check_assembly(A['later'],path+'.later',C,E,W)
     if 'plan' in A: check_plan(A['plan'],path+'.plan',E)
     if 'pictures' in A: check_pictures(A['pictures'],path+'.pictures',E)
     if 'settings' in A: check_move_settings(A['settings'],path+'.settings',E)

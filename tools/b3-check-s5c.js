@@ -47,7 +47,7 @@ module.exports=function(T) {
   noCrit(()=>{ const {F,rose,f0,f1}=fight(); rose.pep=5; const b=go(F,rose,'tattered_lamby_boomerang','f0'),h=hits(b,'f0');
     ok(h.length===1&&h[0].flavor==='clobber'&&h[0].dmg===dmgOf(rose,f0,PW.light)&&rose.pep===3,'the throw: one light Clobber hit '+J(h.map(x=>x.dmg))+', 2 Pep: '+rose.pep);
     ok(!!f0.st.lamby_stuck&&f0.st.lamby_stuck.unit==='srcBegin'&&!f1.st.lamby_stuck&&F.later.length===1,'Lamby is stuck on that monster only, and the tackle waits: '+F.later.length);
-    ok(carried(F,f0).some(r=>r.short==='LAMBY OUT'&&/Rose/.test(r.left)),'the list says it ends at Rose\'s next turn');
+    ok(carried(F,f0).some(r=>r.short==='LAMBY DROPPED'&&/Rose/.test(r.left)),'the list says it ends at Rose\'s next turn');
     ok(!has(b,'shield')&&rose.shields.length===0,'no shield yet');
     const t=[]; beginTurn(F,rose,t); const th=hits(t,'f0');
     ok(has(t,'react',x=>x.name==='Give Lamby Back!'&&x.src===rose.key&&x.tgt==='f0')&&th.length===2&&th.every(x=>x.flavor==='clobber'&&x.dmg===Math.round(dmgOf(rose,f0,PW.standard/2)))&&!f0.st.lamby_stuck,

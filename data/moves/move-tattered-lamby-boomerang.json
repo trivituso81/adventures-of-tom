@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:tattered_lamby_boomerang",
- "rev": 4,
+ "rev": 5,
  "live": {
   "body": {
    "clip": "rose_boomerang",
@@ -99,7 +99,243 @@
     }
    }
   },
-  "effects": []
+  "effects": [],
+  "assembly": {
+   "assembling": false,
+   "budget": 3.2,
+   "parts": [
+    {
+     "id": "throw",
+     "clip": "rose_lamby_throw",
+     "budget": 2.6,
+     "at": "home",
+     "marks": {
+      "release": {
+       "f": 0.66
+      }
+     }
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "hits": [
+     {
+      "step": "toss",
+      "plus": 0.45
+     }
+    ]
+   },
+   "stage": {
+    "anchors": {
+     "lamby_hand": [
+      14,
+      76
+     ]
+    },
+    "steps": [
+     {
+      "at": {
+       "mark": "throw.release",
+       "plus": -0.8
+      },
+      "do": "say",
+      "kind": "lamby_get_em"
+     },
+     {
+      "id": "toss",
+      "at": "throw.release",
+      "do": "fly",
+      "asset": "rose/lambythrow",
+      "from": "lamby_hand",
+      "to": "target",
+      "arc": 30,
+      "spin": 3,
+      "dur": 0.45,
+      "hit": true
+     },
+     {
+      "at": "throw.release",
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": {
+       "step": "toss",
+       "plus": 0.45
+      },
+      "do": "freeze",
+      "ms": 70,
+      "for_hit": 1
+     },
+     {
+      "at": {
+       "step": "toss",
+       "plus": 0.45
+      },
+      "do": "foe",
+      "react": "squash",
+      "for_hit": 1
+     },
+     {
+      "at": {
+       "step": "toss",
+       "plus": 0.45
+      },
+      "do": "shake",
+      "amp": 2,
+      "dur": 0.15
+     },
+     {
+      "at": {
+       "step": "toss",
+       "plus": 0.45
+      },
+      "do": "sfx",
+      "sfx": "thud"
+     }
+    ],
+    "lasting": [
+     {
+      "while": "lamby_stuck",
+      "on": "carrier",
+      "do": "hover",
+      "asset": "rose/lambythrow",
+      "enter": {
+       "at": {
+        "step": "toss",
+        "plus": 0.45
+       },
+       "dur": 0.2
+      },
+      "exit": {
+       "do": "fly",
+       "to": "self",
+       "dur": 0.4
+      },
+      "amp": 3,
+      "rate": 1
+     }
+    ],
+    "objects": {
+     "rose/lambythrow": {
+      "name": "Lamby",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.3
+      },
+      "entry": "stage-rose-lamby"
+     }
+    }
+   },
+   "later": {
+    "assembling": false,
+    "budget": 2.2,
+    "parts": [
+     {
+      "id": "tackle",
+      "clip": "rose_lamby_tackle",
+      "budget": 1.26,
+      "at": "target",
+      "marks": {
+       "hit1": {
+        "f": 0.59
+       },
+       "hit2": {
+        "f": 0.77
+       }
+      }
+     }
+    ],
+    "timing": {
+     "approach": "run",
+     "approachSec": 0.4,
+     "returnSec": 0.4,
+     "hits": [
+      "tackle.hit1",
+      "tackle.hit2"
+     ]
+    },
+    "stage": {
+     "steps": [
+      {
+       "at": {
+        "mark": "tackle.hit1",
+        "plus": -0.6
+       },
+       "do": "say",
+       "kind": "lamby_give_back"
+      },
+      {
+       "at": "tackle.hit1",
+       "do": "freeze",
+       "ms": 60,
+       "for_hit": 1
+      },
+      {
+       "at": "tackle.hit1",
+       "do": "sfx",
+       "sfx": "thud"
+      },
+      {
+       "at": "tackle.hit1",
+       "do": "shake",
+       "amp": 2,
+       "dur": 0.15
+      },
+      {
+       "at": "tackle.hit1",
+       "do": "foe",
+       "react": "knock",
+       "px": 8,
+       "for_hit": 1
+      },
+      {
+       "at": "tackle.hit2",
+       "do": "freeze",
+       "ms": 70,
+       "for_hit": 1
+      },
+      {
+       "at": "tackle.hit2",
+       "do": "sfx",
+       "sfx": "thud"
+      },
+      {
+       "at": "tackle.hit2",
+       "do": "shake",
+       "amp": 3,
+       "dur": 0.15
+      },
+      {
+       "at": "tackle.hit2",
+       "do": "foe",
+       "react": "knock",
+       "px": 14,
+       "for_hit": 1
+      },
+      {
+       "at": {
+        "mark": "tackle.hit2",
+        "plus": 0.35
+       },
+       "do": "sfx",
+       "sfx": "ding"
+      },
+      {
+       "at": {
+        "mark": "tackle.hit2",
+        "plus": 0.35
+       },
+       "do": "glow",
+       "on": "self",
+       "color": "#bfe0ff",
+       "dur": 1.2
+      }
+     ]
+    }
+   }
+  }
  },
  "draft": null,
  "finished": {
@@ -132,6 +368,12 @@
    "at": "2026-12-01T03:20:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-01T21:00:00Z",
+   "by": "claude",
+   "what": "cozyrosie2: Tom's own throw and tackle videos installed (assembly and assembly.later); Lamby is drawn by the game once he leaves her hand"
   }
  ]
 }

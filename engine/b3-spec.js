@@ -54,6 +54,13 @@ function msAssemblyRow(s) {
   const parts=A.parts.map(p=>({id:String(p.id),clip:msStr(p.clip)||null,marks:p.marks||{},budget:typeof p.budget==='number'&&p.budget>0?p.budget:1,at:p.at==='target'?'target':'home',plays:p.plays>1?Math.min(4,p.plays|0):1,start:typeof p.start==='number'?p.start:null,cut:p.cut||null,reverse:p.reverse===true,speed:typeof p.speed==='number'&&p.speed>=.25&&p.speed<=4?p.speed:1}));
   return {body:{clip:parts[0].clip,marks:{},hand:(s.body&&s.body.hand)||null,cut:null},parts,hitsAt:Array.isArray(at.hits)&&at.hits.length?at.hits:null,assembling:A.assembling!==false,timing:at,budget:typeof A.budget==='number'?A.budget:3,steps:st.steps||null,lasting:st.lasting||null,guests:st.guests||null,setpiece:st.setpiece||null,assets:st.objects||{},anchors:st.anchors||null};   // candystagea: an assembly may carry the lasting things of its status (the glow on the one who got the buff) and a guest (Ms. Cathy)
 }
+// cozyrosie2: the part of a move that waits for the next turn (the `later` op: Lamby Launch's tackle) can be an assembly of its own: `assembly.later` has the same
+// shape as `assembly` (parts, timing, stage). msLaterRow answers its row, or null when the spec has none or it is not baked.
+function msLaterRow(sid) {
+  const s=msLive('move:'+sid); if(!s||!s.assembly||!s.assembly.later) return null;
+  const k=s.assembly.later; let R=MS_ROWS.get(k); if(!R) { R=msAssemblyRow({assembly:k,body:s.body}); if(!R) return null; MS_ROWS.set(k,R); }
+  return typeof b3gDefined==='function'&&b3gDefined(R)?R:null;
+}
 function msStageRow(id) {
   const base=msStageRow0(id); if(!base) return null;
   const alt=base.alt; return alt&&typeof b3gDefined==='function'&&b3gDefined(alt)?alt:base;

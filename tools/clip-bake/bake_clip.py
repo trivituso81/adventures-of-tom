@@ -39,7 +39,7 @@ picture). Frame numbers count the video's own frames from 0.
   --erase         lime:F: (throwstage1) from video frame F on, a lime green thing is painted out of every kept picture before the cut. For a
                   thing the person throws or passes: the video shows it until it leaves the hand (frame F), and from there the game draws
                   it as a stage object that flies to whoever it is for (claude/move-staging-plan.md section 2: anything that leaves the
-                  hand is not in the video). Only lime is known; a new colour is a new rule in erase_thing.
+                  hand is not in the video). lime and lamby (cozyrosie2: Rose's worn plush Lamby) are known; a new colour is a new rule in erase_thing.
   --detach        F0:F1: (ownclips1) in video frames F0 to F1 anything that is not the person and touches the left or right edge of the picture
                   is painted out before the cut (a stray object a video model drifted in from the side).
   --k             atlas pixels per sprite row (4: the standing figure is fig-rows x 4 pixels tall)
@@ -86,7 +86,8 @@ def erase_thing(a, colour='lime'):
     """throwstage1: an RGB picture with one thrown thing of a known colour painted flat magenta (so key() removes it). The thing is found by its
     colour; its dark eyes, glints and outline are whatever else lies inside its outline (the hull of the coloured part, grown a little) that is
     not the person: her browns, oranges and skin and her lilac clothes are kept, so hair that hangs in front of the thing stays."""
-    if colour != 'lime': sys.exit('--erase knows lime only: %s' % colour)
+    if colour == 'lamby': return erase_lamby(a)
+    if colour != 'lime': sys.exit('--erase knows lime and lamby only: %s' % colour)
     from PIL import ImageDraw
     from scipy.spatial import ConvexHull
     r, g, b = [a[..., i].astype(int) for i in range(3)]
@@ -106,6 +107,48 @@ def erase_thing(a, colour='lime'):
     person = ndi.binary_opening(person, iterations=2)      # a few warm pixels on the thing itself do not save it
     m = (hull & ~person) | ndi.binary_dilation(big, iterations=3)
     out = a.copy(); out[m] = (255, 0, 255)
+    return out
+
+def lamby_mask(a):
+    """cozyrosie2: the pixels of Rose's worn plush Lamby (dull grey-beige wool, outline, button eyes) in an RGB picture, or None when he is not there.
+    His wool is darker and less orange than her skin, hair and hoodie (red minus green 15 to 32 against 42 and up, brightest channel under 200); Backup
+    Lamby is bright white and stays. The pieces of that colour that are big are Lamby; his outline is whatever lies inside the hull of those pieces,
+    grown a little, that is not her one big warm piece (skin, hair, bow, hoodie) and not Backup's white."""
+    from PIL import ImageDraw
+    from scipy.spatial import ConvexHull
+    r, g, b = [a[..., i].astype(int) for i in range(3)]
+    mx = np.maximum(np.maximum(r, g), b)
+    magenta = (r > 200) & (b > 200) & (g < 90)
+    thing = ndi.binary_opening((r - g <= 36) & (r - g >= -12) & (g - b >= 18) & (mx >= 70) & (mx <= 198) & ~magenta, iterations=2)
+    lab, n = ndi.label(thing)
+    if not n: return None
+    sizes = ndi.sum(thing, lab, range(1, n + 1)); big = np.isin(lab, 1 + np.where(sizes >= 600)[0])
+    if not big.any(): return None
+    core = ndi.binary_fill_holes(ndi.binary_closing(ndi.binary_dilation(big, iterations=3), iterations=6))
+    ys, xs = np.where(big); pts = np.c_[xs, ys]
+    try: hv = pts[ConvexHull(pts).vertices]
+    except Exception: hv = pts
+    im = Image.new('L', (a.shape[1], a.shape[0]), 0); ImageDraw.Draw(im).polygon([tuple(map(int, q)) for q in hv], fill=1)
+    hull = ndi.binary_dilation(np.asarray(im) > 0, iterations=28)
+    warm = ndi.binary_opening((r - g >= 42) & (mx > 110) & ~magenta, iterations=6)
+    wl, wn = ndi.label(warm)
+    person = wl == (1 + int(np.argmax(ndi.sum(warm, wl, range(1, wn + 1))))) if wn else warm
+    white = ndi.binary_opening((g - b <= 14) & (mx >= 200), iterations=1)
+    return (core | (hull & ~person & ~white)) & ~magenta
+
+def erase_lamby(a):
+    """cozyrosie2: --erase lamby:<video frame>: Lamby painted flat magenta (so key() removes him) from the frame he leaves her hand; any speck of him
+    left apart from the person (a piece under 1500 px that is not her, not Backup) is painted out as well."""
+    m = lamby_mask(a)
+    if m is None: return a
+    out = a.copy(); out[m] = (255, 0, 255)
+    r, g, b = [out[..., i].astype(int) for i in range(3)]
+    solid = ~((r > 200) & (b > 200) & (g < 90))
+    lab, n = ndi.label(ndi.binary_dilation(solid, iterations=2))
+    if n > 1:
+        sz = ndi.sum(solid, lab, range(1, n + 1))
+        small = np.isin(lab, 1 + np.where(sz < 1500)[0]) & solid
+        out[ndi.binary_dilation(small, iterations=2)] = (255, 0, 255)
     return out
 
 def detach_edge_specks(a):

@@ -280,7 +280,22 @@ function b3Show(b) {
 // ---------- Playing a list of beats ----------
 // Beats that come before a move (round dividers, the turn start, burns) are shown first. Then the move plays: its shape's
 // default animation calls reveal() once per hit. The beats after the last hit follow, and then done() runs.
+// cozyrosie2: the next-turn part of a move (the `later` op) plays like a move of its own when its spec has `assembly.later` (engine/b3-spec.js msLaterRow): the react beat
+// becomes an `act` beat, each of its hits gets a swing, and what is not a hit (the shield, the status that ends when Rose gets Lamby back) is shown when the move is over.
+function b3LaterHead(beats) {
+  const i=beats.findIndex(b=>b.t==='react'&&b.sid&&typeof msLaterRow==='function'&&msLaterRow(b.sid)); if(i<0) return beats;
+  const rb=beats[i],out=[]; let n=0;
+  for(let j=0;j<beats.length;j++) { const b=beats[j];
+    if(j<i&&b.t!=='statusEnd') { out.push(b); continue; }
+    if(j<i) { out.push(Object.assign({},b,{g:'post'})); continue; }
+    if(j===i) { out.push({t:'act',g:'pre',src:rb.src,id:rb.sid,name:String(rb.name).replace(/[!?.]+$/,''),flavor:['clobber'],shape:'strike',hits:[],tgts:[rb.tgt],later:true}); continue; }
+    if(b.g!==rb.g) { out.push(b); continue; }
+    if(b.t==='hit') { const g='lh'+(n++); out.push({t:'swing',g,src:rb.src,tgts:[b.tgt]}); out.push(Object.assign({},b,{g})); }
+    else out.push(Object.assign({},b,{g:'post'})); }
+  return out;
+}
 function b3Play(beats,done) {
+  beats=b3LaterHead(beats);
   const i=beats.findIndex(b=>b.t==='act'||b.t==='telegraph'),lead=i<0?beats:beats.slice(0,i),rest=i<0?[]:beats.slice(i);
   let wait=0,link=null;
   for(const b of lead) { if(b.t==='over') continue; const w=wait; b3After(w,()=>b3Show(b)); if(b.t==='round') wait+=.55; else if(b.t==='stance'||b.t==='stamp'||b.t==='phase'||b.t==='frame') wait+=.7; else if(b.t==='repick') wait+=.6; else if(b.t==='hit'||b.t==='heal') wait+=.45; else if(b.t==='ko') wait+=.5; else if(b.t==='hazardTrip') wait+=.6; else if(b.t==='skip') wait+=.8; else if(b.t==='script') wait+=1.7; else if(b.t==='ruckusSpend') { wait+=.9; if(rest.length&&lead.filter(x=>x.t!=='over').pop()===b&&b3RuckusLinked(b)) link={b,w}; } }

@@ -9649,34 +9649,33 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 0.967,
+     "t": 1.067,
      "tgt": "f0"
     }
    ],
    "effects": [],
-   "end": 3.5,
+   "end": 2.9,
    "faults": [],
    "finished": true,
-   "hit": 0.962,
+   "hit": 1.062,
    "hold": [
     {
-     "dur": 0.125,
-     "t": 0.962,
+     "dur": 0.083,
+     "t": 1.067,
      "units": 2
     }
    ],
    "id": "move:pocket_pretzel_and_pat",
    "kind": "move",
-   "len": 2.9,
+   "len": 2.3,
    "loaded": true,
    "run": {
-    "budget": 2.7,
-    "hitAt": 0.945,
+    "budget": 2.2,
+    "hitAt": 1.045,
     "marks": {
-     "bonk": 0.945,
-     "pretzel": 1.485
+     "bop.hit": 1.045
     },
-    "noVideo": true
+    "noVideo": false
    },
    "sound": [
     {
@@ -9684,26 +9683,71 @@
      "t": 0
     },
     {
-     "name": "thud",
-     "t": 0.967
+     "name": "heal",
+     "t": 0.817
+    },
+    {
+     "name": "bonk",
+     "t": 1.067
     },
     {
      "name": "hitEnemy",
-     "t": 0.967
-    },
-    {
-     "name": "ding",
-     "t": 1.517
+     "t": 1.067
     }
    ],
    "stage": [
     {
      "amp": null,
+     "do": "say",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.017,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "heart",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.167,
+     "text": null
+    },
+    {
+     "amp": null,
      "do": "sfx",
      "dur": null,
      "id": null,
-     "sfx": "thud",
-     "t": 0.967,
+     "sfx": "heal",
+     "t": 0.817,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "glow",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.817,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "freeze",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 1.067,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "bonk",
+     "t": 1.067,
      "text": null
     },
     {
@@ -9712,44 +9756,43 @@
      "dur": 0.15,
      "id": null,
      "sfx": null,
-     "t": 0.967,
+     "t": 1.067,
      "text": null
     },
     {
      "amp": null,
-     "do": "words",
+     "do": "foe",
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 1.517,
-     "text": "PAT PAT"
-    },
-    {
-     "amp": null,
-     "do": "sfx",
-     "dur": null,
-     "id": null,
-     "sfx": "ding",
-     "t": 1.517,
+     "t": 1.067,
      "text": null
     }
    ],
    "ticks": [
     {
-     "name": "bonk",
-     "t": 0.962
-    },
-    {
-     "name": "pretzel",
-     "t": 1.502
+     "name": "bop.hit",
+     "t": 1.062
     }
    ],
    "video": [
     {
      "a": 0.017,
-     "b": 2.867,
-     "k": "need",
-     "label": "No video yet: standing video"
+     "b": 0.417,
+     "k": "default",
+     "label": "Runs in"
+    },
+    {
+     "a": 0.433,
+     "b": 1.717,
+     "k": "video",
+     "label": "rose lamby bop"
+    },
+    {
+     "a": 1.733,
+     "b": 2.3,
+     "k": "default",
+     "label": "Runs home"
     }
    ],
    "wind": []
@@ -10731,35 +10774,33 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 1.283,
+     "t": 2.183,
      "tgt": "f0"
     }
    ],
    "effects": [],
-   "end": 4.3,
+   "end": 3.5,
    "faults": [],
    "finished": true,
-   "hit": 1.272,
+   "hit": 2.18,
    "hold": [
     {
-     "dur": 0.167,
-     "t": 1.272,
+     "dur": 0.083,
+     "t": 2.183,
      "units": 2
     }
    ],
    "id": "move:tattered_lamby_boomerang",
    "kind": "move",
-   "len": 3.7,
+   "len": 2.9,
    "loaded": true,
    "run": {
-    "budget": 3.5,
-    "hitAt": 1.255,
+    "budget": 3.2,
+    "hitAt": 2.163,
     "marks": {
-     "catch": 2.625,
-     "lunge": 1.54,
-     "throw": 0.805
+     "throw.release": 1.713
     },
-    "noVideo": true
+    "noVideo": false
    },
    "sound": [
     {
@@ -10768,29 +10809,34 @@
     },
     {
      "name": "whoosh",
-     "t": 0.833
-    },
-    {
-     "name": "hitEnemy",
-     "t": 1.283
+     "t": 1.733
     },
     {
      "name": "thud",
-     "t": 1.567
+     "t": 2.183
     },
     {
-     "name": "ding",
-     "t": 2.65
+     "name": "hitEnemy",
+     "t": 2.183
     }
    ],
    "stage": [
+    {
+     "amp": null,
+     "do": "say",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.017,
+     "text": null
+    },
     {
      "amp": null,
      "do": "fly",
      "dur": null,
      "id": "toss",
      "sfx": null,
-     "t": 0.833,
+     "t": 1.733,
      "text": null
     },
     {
@@ -10799,7 +10845,16 @@
      "dur": null,
      "id": null,
      "sfx": "whoosh",
-     "t": 0.833,
+     "t": 1.733,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "freeze",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 2.183,
      "text": null
     },
     {
@@ -10808,7 +10863,16 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 1.283,
+     "t": 2.183,
+     "text": null
+    },
+    {
+     "amp": 2,
+     "do": "shake",
+     "dur": 0.15,
+     "id": null,
+     "sfx": null,
+     "t": 2.183,
      "text": null
     },
     {
@@ -10817,39 +10881,22 @@
      "dur": null,
      "id": null,
      "sfx": "thud",
-     "t": 1.567,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "sfx",
-     "dur": null,
-     "id": null,
-     "sfx": "ding",
-     "t": 2.65,
+     "t": 2.183,
      "text": null
     }
    ],
    "ticks": [
     {
-     "name": "throw",
-     "t": 0.822
-    },
-    {
-     "name": "lunge",
-     "t": 1.557
-    },
-    {
-     "name": "catch",
-     "t": 2.642
+     "name": "throw.release",
+     "t": 1.73
     }
    ],
    "video": [
     {
      "a": 0.017,
-     "b": 3.667,
-     "k": "need",
-     "label": "No video yet: standing video"
+     "b": 2.717,
+     "k": "video",
+     "label": "rose lamby throw"
     }
    ],
    "wind": []
