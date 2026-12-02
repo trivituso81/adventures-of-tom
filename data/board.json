@@ -17497,7 +17497,7 @@
    "theme": "Battle System",
    "night": false,
    "title": "Put the 30 approved Vibe icons in the battle list",
-   "next": "Bake every approved Vibe icon into art/ui/vibes and check them in the crests.",
+   "next": "Shipped as vibeicons1: all 30 icons in the crests.",
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01",
@@ -17522,8 +17522,13 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "vibeicons1 shipped: the art-bake Action had baked all 30; this build checked them and purged Grace's two old crest pictures."
     }
-   ]
+   ],
+   "after": "nothing for Tom: end"
   },
   {
    "id": "svc-voice-gen",

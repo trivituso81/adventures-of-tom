@@ -1,3 +1,7 @@
+## vibeicons1 (2026-12-01): all 30 Vibe icons are in the battle list's crests, and Grace's two old crest pictures are gone
+
+Card c-vibeicons1. Tom (19:48): "ok i approved all required vibe icons, implement them". The art-bake Action baked all 30 approved pictures (`prop-vibe-*`) into `art/ui/vibes/<vibe id>.webp` and listed them in `data/vibe-art.js` (builds just below). This build checked them (a contact sheet of all 30: each one clean object, no magenta edge; the crests at 951 x 648 show them) and purged what they replace: Grace's two old crest pictures `art/ui/battle/vban1-art.webp` and `vban2-art.webp` and the code that chose them (`blVibeArt` now returns only the Vibe's icon; the star stays for a Vibe with no icon, none today). The mock's own copies in `battle-story/` are untouched. `b3port_test.py` ALL PASS.
+
 ## sharesiessmoke (2026-12-01): Ms. Cathy appears and leaves in a giant puff of smoke; POWER UP!, an ally hop, a monster squash and a bigger shake
 
 Card c-sharesies-smokebake. Tom (12-01 18:18): Ms. Cathy "should also appear and disappear in a giant puff of smoke instead of the current graphic". Tom (12-01 19:4x) pasted a work order that removes Ms. Cathy and had Rose snap a bar herself, then chose to keep Ms. Cathy; this build folds in the parts of that order that fit her.

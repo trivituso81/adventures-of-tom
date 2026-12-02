@@ -229,12 +229,10 @@ function blFlIcon(f) {
   return '<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8.4" fill="'+c+'" stroke="#3b220f" stroke-width="1.2"/><g transform="translate(3.4 3.4) scale(.7)" fill="#3b220f" color="#3b220f">'+g+'</g></svg>';
 }
 // The little picture inside a Vibe's crest (deckfit2, Tom 12-01: "icons in the art library for every single vibe for every single character, so they can replace the stars"):
-// the Vibe's own icon (Art Library, Props > Vibe icons; baked to art/ui/vibes/<vibe id>.webp, listed in data/vibe-art.js) once it is approved; until then Grace's two cut
-// pictures (art/ui/battle/vban1-art, vban2-art) for her two, and the star for the rest.
+// the Vibe's own icon (Art Library, Props > Vibe icons; baked to art/ui/vibes/<vibe id>.webp, listed in data/vibe-art.js). vibeicons1: all 30 are in, so Grace's two old
+// cut pictures are gone; a Vibe with no icon (none today) shows the star.
 function blVibeArt(vid) {
-  if(typeof VIBE_ART!=='undefined'&&VIBE_ART.includes(vid)) return 'art/ui/vibes/'+vid+'.webp?v='+VIBE_ART_V;
-  const c=B3_CAST.grace&&B3_CAST.grace.vibes.map(v=>B3_VIBES[v]); if(!c) return null;
-  const a=c.find(v=>v.sig===1),b=c.find(v=>v.sig===2); return a&&vid===a.id?'art/ui/battle/vban1-art.webp':b&&vid===b.id?'art/ui/battle/vban2-art.webp':null;
+  return typeof VIBE_ART!=='undefined'&&VIBE_ART.includes(vid)?'art/ui/vibes/'+vid+'.webp?v='+VIBE_ART_V:null;
 }
 // A Vibe's Rank as small gold stars, one per Rank (deckfit2, Tom 12-01: "if the vibe is rank 3, there should be 3 stars and no dots").
 const blRankStar='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7L12 17.4 5.8 21l1.6-7L2 9.3l7.1-.7z" fill="#ffe08a" stroke="#6b4518" stroke-width="2"/></svg>';
