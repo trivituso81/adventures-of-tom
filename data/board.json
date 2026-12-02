@@ -19502,6 +19502,29 @@
      "t": "Added with c-bghd-install (build bghdinst1)."
     }
    ]
+  },
+  {
+   "id": "c-sfx1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "tag": "sfx1",
+   "title": "ElevenLabs sound effects in battle and in voice clips",
+   "next": "Building: a sound-effect registry (files made by the ElevenLabs sound-generation API) that battle steps play, voice-line cues that add a sound effect to a spoken line, and the GitHub job that makes the files. First uses: Rose's whoopee cushion fart (Mega Whoopee-Cushion Trap) and her raspberry (Supersonic Raspberry).",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "chat": {
+    "url": "",
+    "opening": "\"gemini explained to me how we can use sound effects from the elevenlabs API - there are times where this should happen as a battle sound effect or be part of a voice clip.\""
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Tom (09:52): asked for ElevenLabs sound effects to work both as a battle sound effect and as part of a voice clip, with the whoopee cushion fart (Rose's prankster capstone) and her raspberry as the first uses, and approved full repository access. New card."
+    }
+   ],
+   "prompt": "What the next session will do: finish card c-sfx1 (ElevenLabs sound effects as battle effects and as cues inside voice lines; first uses are Rose's whoopee fart and raspberry). Read claude/next-addendum-sfx1.md first.\nBefore you paste: Nothing to do first.\nModel: Claude Sonnet 5.5 (row C: a build whose steps are not written yet, tests catch mistakes). Effort: medium (the design is in the addendum).\nPrompt: Read claude/next-addendum-sfx1.md and data/board.json card c-sfx1, finish what the addendum lists as open, run the tests it names, and ship. Attach trivituso81/adventures-of-tom with push access (add_repo)."
   }
  ],
  "sessions": [
