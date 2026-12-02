@@ -33435,8 +33435,21 @@
    "promptRev": 2
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vibe-tom-flier-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796183112647,
+     "srv": "prop-vibe-tom-flier@20261202T033502",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vibe-tom-flier",
    "tab": "Props",
