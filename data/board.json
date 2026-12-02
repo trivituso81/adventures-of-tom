@@ -63,11 +63,11 @@
    "title": "Ms. Cathy uses Amy's voice (no new ElevenLabs voice)",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "next": "Shipped as cathyvoice1: Ms. Cathy borrows Amy's ElevenLabs voice, so her lines can be recorded in the Voice Library.",
    "blocks": [],
    "created": "2026-12-02",
-   "changed": "2026-12-02",
+   "changed": "2026-12-01",
    "after": "t-cathytake1",
    "prompt": {
     "what": "Tom (12-02): reuse an existing middle-aged lady voice for Ms. Cathy. Use Amy's voice.",
@@ -86,8 +86,13 @@
     {
      "d": "2026-12-02",
      "t": "Tom: \"just reuse one of the existing middle aged lady voices\" (for Ms. Cathy)."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as cathyvoice1: Ms. Cathy uses Amy's voice, so her line \"Who wants chocolate?\" can be taken in the Voice Library"
     }
-   ]
+   ],
+   "done": "2026-12-01"
   },
   {
    "id": "t-cathytake1",
@@ -101,8 +106,13 @@
     "c-cathyvoice1"
    ],
    "created": "2026-12-02",
-   "changed": "2026-12-02",
-   "history": [],
+   "changed": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
+    }
+   ],
    "links": [
     {
      "to": "voice",
@@ -111,7 +121,8 @@
      ],
      "label": "Who wants chocolate?"
     }
-   ]
+   ],
+   "fyi": true
   },
   {
    "id": "c-nerdsline1",
@@ -16707,10 +16718,11 @@
    "url": "https://claude.ai/code/session_01RXeukDXMKfriFUmmM6Mngh",
    "title": "Merge Tom's recorded Rose and family clips (11 of 12)",
    "first": "2026-12-01T18:00:19-08:00",
-   "last": "2026-12-01T18:13:29-08:00",
+   "last": "2026-12-01T18:18:08-08:00",
    "tags": [
     "vlmerge1",
-    "nerdsline1"
+    "nerdsline1",
+    "cathyvoice1"
    ],
    "cards": [
     "c-vlmerge1",
@@ -24937,8 +24949,8 @@
    "takes/20261202T015531-oqp/state.json"
   ]
  },
- "synced": "6a50c9cc031a8f8e1147c86a5fd97b33d2fde475",
- "synced_at": "2026-12-02T02:14:18+00:00",
+ "synced": "ab2ebc80e420a86c349a78e77f272f3f9277a057",
+ "synced_at": "2026-12-02T02:18:59+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
