@@ -19014,7 +19014,11 @@
      "d": "2026-12-02",
      "t": "Made by bghd1c: stop-loss after two misses the same way on bghd-29-grump-hollow and bghd-18-dinner-table."
     }
-   ]
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGq3n1yeZXNuPRp7yK",
+    "opening": "unknown"
+   }
   }
  ],
  "sessions": [
@@ -19091,6 +19095,22 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGq3n1yeZXNuPRp7yK",
+   "title": "Battle backgrounds: HD set and one ground rule",
+   "first": "2026-12-02T00:06:22-08:00",
+   "last": "2026-12-02T06:34:31-08:00",
+   "tags": [
+    "bghd1",
+    "bghd1b",
+    "bghd1c"
+   ],
+   "cards": [
+    "c-bghd1",
+    "t-bghd-gen",
+    "c-bghd-two"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGNw95QwBG9qBJNP8a",
    "title": "Cut the home screen gear menu to five items",
    "first": "2026-12-02T06:31:40-08:00",
@@ -19124,20 +19144,6 @@
    "cards": [
     "c-winitem1",
     "c-learnup1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGq3n1yeZXNuPRp7yK",
-   "title": "Battle backgrounds: HD set and one ground rule",
-   "first": "2026-12-02T00:06:22-08:00",
-   "last": "2026-12-02T06:25:19-08:00",
-   "tags": [
-    "bghd1",
-    "bghd1b"
-   ],
-   "cards": [
-    "c-bghd1",
-    "t-bghd-gen"
    ]
   },
   {
@@ -27795,8 +27801,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "d10b7738011ce2eec80364d5f624eeca25fa9326",
- "synced_at": "2026-12-02T14:33:38+00:00",
+ "synced": "c4e269bd5f9e78fba3233c635d7cfdb884fff99e",
+ "synced_at": "2026-12-02T14:35:28+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
