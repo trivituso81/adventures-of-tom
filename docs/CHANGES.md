@@ -1,3 +1,6 @@
+## board-prankster2 (2026-12-01): card c-prankster2 and Tom's make card; the Prankster make sheet is in claude/; nothing in the game changed
+
+Tom (19:41): the explicit go to build all four of Rose's Prankster moves. `claude/prankster-make-sheet.md` is his plan (parts, lengths, lines, what the game draws). Card c-prankster2 builds the moves in three ships; his fyi card t-prank-make is the list of pictures and clips to make in fal. No game file changed.
 ## vibeicons1 (2026-12-01): all 30 Vibe icons are in the battle list's crests, and Grace's two old crest pictures are gone
 
 Card c-vibeicons1. Tom (19:48): "ok i approved all required vibe icons, implement them". The art-bake Action baked all 30 approved pictures (`prop-vibe-*`) into `art/ui/vibes/<vibe id>.webp` and listed them in `data/vibe-art.js` (builds just below). This build checked them (a contact sheet of all 30: each one clean object, no magenta edge; the crests at 951 x 648 show them) and purged what they replace: Grace's two old crest pictures `art/ui/battle/vban1-art.webp` and `vban2-art.webp` and the code that chose them (`blVibeArt` now returns only the Vibe's icon; the star stays for a Vibe with no icon, none today). The mock's own copies in `battle-story/` are untouched. `b3port_test.py` ALL PASS.

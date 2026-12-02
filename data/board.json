@@ -17580,6 +17580,62 @@
      "t": "Made by sharesiessmoke from Tom's notes (12-01 18:18, and the work order he pasted, answered: keep Ms. Cathy)."
     }
    ]
+  },
+  {
+   "id": "c-prankster2",
+   "tag": "prankster2",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Build Rose's four Prankster moves from Tom's own clips",
+   "next": "In progress: building the moves in three ships (prankster2a, prankster2b, prankster2c). Missing from Tom's upload: clip 3 (the bait lob), picture P1, picture B1 (Backup Lamby sitting) and picture R1 (sound rings).",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFpaU2eCL38gx77zUA",
+    "opening": "\"Read CLAUDE.md, claude/handoff-rules.md, claude/parts-flow-plan.md ... The attached prankster-make-sheet.md is the plan for Rose's third Vibe, Prankster\""
+   },
+   "prompt": {
+    "what": "Builds Rose's four Prankster moves from Tom's own clips and the make sheet, in three ships.",
+    "before": [
+     "Make the Prankster pictures and clips in fal from claude/prankster-make-sheet.md.",
+     "Attach the clips, pictures P1, B1 and R1, each with its fal seed and request id."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a full-screen Capstone and a two-turn move with an engine seam to design)",
+    "effort": "high (nothing written to follow for the Capstone beats)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/parts-flow-plan.md, docs/MOVE_FILES.md, docs/PROP_ART.md, claude/prankster-make-sheet.md and the docs/CHANGES.md entries ownclips1 to ownclips3, sharesiesbake and throwstage1. Your first push is the commit board: start c-prankster2. Tom's explicit go: build all four of Rose's Prankster moves (data/b3-kit-rose.js) from the make sheet, in three ships (prankster2a Sneaky Nose Boop and Supersonic Raspberry, prankster2b Backup-Lamby Bait & Switch, prankster2c Mega Whoopee-Cushion Trap). Cut Tom's attached videos like ownclips1 (Rose at game idle size, same feet row, both ends matching art/clips/start/rose-hero.png), erase Backup Lamby after the lob with a new white rule in erase_thing, make the Art Library entries stage-rose-backuplamby and stage-rose-ripple from Tom's own pictures by docs/PROP_ART.md, add the five lines Pbbbbbt!, Shh, stay put, Lamby!, BOOOOO!, Everybody sit down! and Master of mischief! to data/lines.js wired to their moves, and build the full 10 second Capstone. Change no rule or number of the kit; list the Bait & Switch description (it still mentions the worn Lamby hiding) on this card and do not edit it. Run no paid job. Run the tests of what you touch and python3 tools/smoke.py, look at every move in portrait and landscape, run python3 tools/clip-audit/unused_voice.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (19:41): \"My message is the explicit go to build all four moves into the game.\" Make sheet committed as claude/prankster-make-sheet.md."
+    }
+   ]
+  },
+  {
+   "id": "t-prank-make",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "fyi": true,
+   "title": "Make Rose's Prankster pictures and clips in fal",
+   "next": "Open claude/prankster-make-sheet.md, section 1. Make picture P1 (Rose holding Backup Lamby), then clip 3 (the bait lob) and check Backup Lamby leaves her near hand and does not come back. If it holds, make clips 4, 1, 2, 5, 6 and 7, then pictures B1 and R1. Send each file you keep, with the fal seed and request id, to the session that builds c-prankster2. First try of everything is about $5.10.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFpaU2eCL38gx77zUA",
+    "opening": "\"Read CLAUDE.md ... The attached prankster-make-sheet.md\""
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added with c-prankster2. Fyi: Tom's own process, nothing waits on it to start."
+    }
+   ]
   }
  ],
  "sessions": [
