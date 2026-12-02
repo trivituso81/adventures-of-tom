@@ -109,7 +109,7 @@ try:
         pg, e = go('?go=nonsense')
         ok(pg.evaluate('splash.mode') == 'admin', '?go=nonsense lands on the ADMIN list')
         names = pg.evaluate('splash.list.map(c=>c.name)')
-        ok(names[0] == 'ADMIN PAGE' and 'DEMO' in names, 'ADMIN list starts with ADMIN PAGE and keeps DEMO: %s' % names)
+        ok(names[:3] == ['ADMIN', 'BATTLE LAB', 'BATTLE GUIDE'] and names[3].startswith('REPORT TAB') and names[4] == 'DEMO' and names[-1] == 'BACK' and len(names) == 6, 'ADMIN list is ADMIN, BATTLE LAB, BATTLE GUIDE, REPORT TAB, DEMO, BACK: %s' % names)
         pg.screenshot(path=os.path.join(SHOTS, 'admin-hub-list.png')); pg.close()
         b.close()
 finally:

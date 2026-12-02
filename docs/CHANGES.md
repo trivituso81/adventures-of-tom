@@ -1,3 +1,12 @@
+## gearmenu (2026-12-02): the home screen gear menu is down to Admin, Battle Lab, Battle Guide, Report tab and Demo
+
+Card c-gearmenu. Tom (12-02 06:25): "reorganize them so they just contain admin, battle lab, battle guide, report tab toggle, and demo. The first 3 should redirect to their corresponding existing landing pages."
+
+- The ADMIN list on the welcome screen (engine/splash.js) is now ADMIN (opens admin.html), BATTLE LAB (battle-lab.html), BATTLE GUIDE (battle-guide.html), the REPORT TAB ON/OFF toggle and DEMO, plus BACK so a phone can leave the list.
+- Every other tool (Board, libraries, editors, Area Builder, Block Break Lab and the rest) is one tap away on admin.html, which already lists them.
+- The Exit button of the Area Builder, Head Sizes, Pose Editor and Portrait Crops lands on this list with ADMIN highlighted (it used to highlight AREA BUILDER).
+- Tests: admin_hub_test.py passes with the new list; areas_test.py updated for the highlight. Looked at the menu in portrait and landscape and clicked each of the three redirects in both. Full game test skipped: only the welcome list changed.
+
 ## learnup1 (2026-12-02): a new move from a Vibe Rank up is announced on the victory card
 
 Tom (12-02): "When a vibe increase causes an ability to be unlocked, it should be announced in the victory interstitial as in typical iron fashion" (read as JRPG fashion).

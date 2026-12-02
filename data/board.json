@@ -18955,6 +18955,33 @@
      "t": "Made by c-capbanner (capbanner1)."
     }
    ]
+  },
+  {
+   "id": "c-gearmenu",
+   "tag": "gearmenu",
+   "title": "Cut the home screen gear menu to five items",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "next": "Shipped as gearmenu: the gear menu on the home screen lists ADMIN, BATTLE LAB, BATTLE GUIDE, REPORT TAB toggle and DEMO (plus BACK). The first three open admin.html, battle-lab.html and battle-guide.html.",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGNw95QwBG9qBJNP8a",
+    "opening": "\"When clicking on the gear on the Home Screen to get to its admin menu, there are too many items\""
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Tom (2026-12-02): \"there are too many items - reorganize them so they just contain admin, battle lab, battle guide, report tab toggle, and demo. The first 3 should redirect to their corresponding existing landing pages.\" New card; the session did not push a separate board: start commit."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as gearmenu: gear menu is five items plus BACK; every other tool stays on admin.html."
+    }
+   ],
+   "after": "nothing for Tom: end"
   }
  ],
  "sessions": [

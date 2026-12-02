@@ -39,8 +39,8 @@ function startSplash() {
   el.hidden=false; el.classList.remove('out');
   splashMark();
   splashSetMode('launch');
-  // index.html?admin=1 (the Area Builder's Exit from its first screen) opens the Welcome screen on the ADMIN list with AREA BUILDER highlighted.
-  try{ if(new URLSearchParams(location.search).get('admin')) { splashSetMode('admin',9); history.replaceState(null,'',location.pathname); } }catch(e){}
+  // index.html?admin=1 (the Area Builder's Exit from its first screen) opens the Welcome screen on the ADMIN list with ADMIN highlighted.
+  try{ if(new URLSearchParams(location.search).get('admin')) { splashSetMode('admin',0); history.replaceState(null,'',location.pathname); } }catch(e){}
   // index.html?go=<name> (admin.html, adminhub1) opens one admin tool straight away; an unknown name opens the ADMIN list.
   try{ const q=new URLSearchParams(location.search),go=q.get('go'); if(go) { history.replaceState(null,'',location.pathname); splashGoTool(go,q.get('i'),{move:q.get('move'),act:q.get('act')}); } }catch(e){}
   if(!splash.wired) {
@@ -79,7 +79,7 @@ function openAdminPage() {
 // Panel menus. Each choice carries its own action (act) or a locked reason (why).
 //   launch: START NEW / LOAD, plus a small ADMIN button.
 //   new:    a top bar (BACK, then the EASY / MEDIUM / HARD toggles), then chapters 1 to 20 and BONUS (Nine Scoops) in one list.
-//   admin:  DEMO / BATTLE LAB / BACK.          lab: the Battle Lab fights (engine/b3-lab.js).
+//   admin:  ADMIN / BATTLE LAB / BATTLE GUIDE / REPORT TAB / DEMO / BACK.          lab: the Battle Lab fights (engine/b3-lab.js).
 // Chapter 1 is a true new game; later chapters fast-forward the story (engine/chapter-select.js). Part 2 chapter 11
 // continues from the newest Part 1 clear data when there is one, or test-jumps there when there is none. A chapter starts
 // as soon as it is tapped, on the difficulty picked in the top bar (idea-welcomepage: no difficulty page in between;
@@ -180,19 +180,9 @@ const SPLASH_MODES={
         act:()=>{ b7SetDiff(d.id); const go=splash.diffNext; splash.diffNext=null; if(go) go(); }})),
       {name:'BACK',sub:'',cls:'back',act:splashBack}]},
   admin:{tab:'Admin',cue:'A / Enter to pick. B / Esc to go back',choices:()=>[
-    {name:'ADMIN PAGE',sub:'All the admin tools on one page.',act:openAdminPage},
-    {name:'BOARD',sub:'Who has the next move on every open item.',act:openBoard},
-    {name:'ART LIBRARY',sub:'Make and approve the game\'s pictures.',act:openArt},
-    {name:'VOICE LIBRARY',sub:'Hear and re-record any line in the game.',act:openVoices},
-    {name:'MUSIC LIBRARY',sub:'Hear and re-make any track in the game.',act:openMusic},
-    {name:'SCRIPT EDITOR',sub:'Reword, reorder and play every scene.',act:openScript},
-    {name:'POSE EDITOR',sub:'Size every pose: height, head, chin.',act:openPoses},
-    {name:'HEAD SIZES',sub:'Make any head bigger or smaller and see it on the body.',act:openHeads},
-    {name:'PORTRAIT CROPS',sub:'Choose how each face is cropped.',act:openPortraits},
-    {name:'AREA BUILDER',sub:'See and fix where you can walk in any area.',act:openAreas},
-    {name:'WELCOME LAYOUT',sub:'Size and place each character on this screen.',act:splashEditOpen},
-    {name:'BATTLE LAB',sub:'Test fights and Solo, with the battle videos.',act:()=>splashDifficulty(()=>splashOpen('lab'))},
-    {name:'BLOCK BREAK LAB',sub:'Old Oak Park: the coin, the cracks, the colour coming back.',act:()=>splashGo(bbLabStart)},
+    {name:'ADMIN',sub:'All the admin tools on one page.',act:openAdminPage},
+    {name:'BATTLE LAB',sub:'Test fights and Solo, with the battle videos.',act:openBattleLabPage},
+    {name:'BATTLE GUIDE',sub:'How battles work, and every battle animation.',act:openBattleGuidePage},
     brpAdminItem(),
     {name:'DEMO',sub:'The original Long Island and Los Angeles.',act:openDemo},
     {name:'BACK',sub:'',cls:'back',act:splashBack}]},
@@ -329,6 +319,17 @@ function openArt() {
   sfx.select(); splash.active=false;
   $('splash').classList.add('out');
   setTimeout(()=>{ location.href=new URL('art.html',location.href).href; },250);
+}
+// The Battle Lab and Battle Guide pages (battle-lab.html, battle-guide.html): the home-screen ADMIN list sends you to their own landing pages.
+function openBattleLabPage() {
+  sfx.select(); splash.active=false;
+  $('splash').classList.add('out');
+  setTimeout(()=>{ location.href=new URL('battle-lab.html',location.href).href; },250);
+}
+function openBattleGuidePage() {
+  sfx.select(); splash.active=false;
+  $('splash').classList.add('out');
+  setTimeout(()=>{ location.href=new URL('battle-guide.html',location.href).href; },250);
 }
 // The Board (board.html): kanban of every open item by who has the next move (data/board.json; rules in claude/handoff-rules.md).
 function openBoard() {

@@ -128,7 +128,7 @@ with sync_playwright() as pw:
     ck('edit screen: no leftover edit count',p1.inner_text('#dirty')=='',p1.inner_text('#dirty'))
     p1.click('#exitbtn'); p1.wait_for_url('**/index.html*',timeout=20000); ck('Exit from the edit screen itself goes to the Welcome screen',True)
     p1.wait_for_function("document.querySelector('#splash .sp-tab')&&document.querySelector('#splash .sp-tab').textContent==='Admin'",timeout=120000)
-    ck('Welcome screen opens on the Admin list with AREA BUILDER highlighted',p1.inner_text('#splash .sp-choice.sel').startswith('AREA BUILDER'),p1.inner_text('#splash .sp-choice.sel'))
+    ck('Welcome screen opens on the Admin list with ADMIN highlighted',p1.inner_text('#splash .sp-choice.sel').startswith('ADMIN'),p1.inner_text('#splash .sp-choice.sel'))
     c1.close()
     c2,p2=fresh(); p2.click('button[data-t=B]'); click_tile(p2,*wt); p2.wait_for_timeout(100); p2.click('#exitbtn'); p2.click('#exSave'); p2.wait_for_selector('#pkHome',state='visible',timeout=20000)
     ck('Save and exit goes back to What do you want to edit and keeps the edit',p2.is_visible('#pkHome') and 'areas.html' in p2.url and p2.evaluate("(localStorage.getItem('aot-areas-edit-town')||'').length")>10)
