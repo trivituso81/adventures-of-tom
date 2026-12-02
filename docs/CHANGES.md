@@ -1,3 +1,14 @@
+## deckfit3 (2026-12-01): the highlighted ability row stays the same size and its name sits in the middle of the gold band
+
+Card c-deckfit3. Tom (19:26): "the selected state is still not centered ... it should not make the row bigger, its causing everything to jump around when selecting an ability ... the frame must be static in size". Wide screens (the Duo, desktop).
+
+| Problem | Cause (measured with Rose's seven rows at 951 x 648) | Fix |
+|---|---|---|
+| Rows jump when a move is picked | deckfit2 set the highlighted row to at least 58 px (44 unselected); also the highlighted row hid its price and Weak! and reserved 104 px for the scroll, and its name was bolder, so a name could wrap to a different number of lines | No minimum height; the price and Weak! stay in place but invisible (under the scroll), the name keeps its weight, and the row's own Weak! line is the unselected one (the scroll still says what the aimed monster takes). Every row now measures 44 px selected and unselected, and no row moves when each of the seven is picked in turn. |
+| Name not centred | The gold band picture (`band.webp`, 121 px) is clear for its top 6 px and only a soft shadow below 103 px, so the visible gold sat about 3 px above the name and did not reach the row's bottom | The highlighted band uses only rows 6 to 103 of the picture (`border-image-slice`), so its gold fills exactly the row's box; the name's centre is within 0.5 px of the band's. |
+| Also fixed (seen in the same scroll) | A move with two flavors spilled "SIZZLE AND CLOBBER" out of the dark pill | The pill grows to fit its words. |
+
+Tests: `b3port_test.py` ALL PASS, `b3_layout_test.py 951x648` FAILS: [].
 ## icfcount1 (2026-12-01): Ice Cream Fling's scoop counts grow, and "...and the cone!" is the biggest
 
 Card c-icfcount. Tom (12-01 19:26): "each scoop count should get successively bigger, eg 1 scoop 2 scoop with and the cone being the largest". The counts beside the monster are 12, 14, 16, 18 and 20 px letters (they were all 13), stacked from the ground line up and packed close so all five stay under the turn order ribbon, and "...and the cone!" is 26 px (it was 21). `engine/b3-sundae.js` only. Tests: assembly_test all passed, smoke passed, looked at in a real fight.

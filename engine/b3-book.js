@@ -297,6 +297,10 @@ function b3RenderList() {
     if(hi&&af.length&&pv&&pv.P) { const T=pv.P.tgts; peeve=af.some(t=>T[t.key]&&T[t.key].peeve); resist=!peeve&&af.length===1&&!!(T[af[0].key]&&T[af[0].key].resist); }
     else if(!hi&&x.S&&x.S.power) peeve=bxPeeve(x,false,u);
     const recMe=rose&&rec&&rec.skill===x.id;
+    // deckfit3: on a wide screen the highlighted row's own Weak! line is the unselected one (hidden under its scroll), so highlighting a row never changes its height;
+    // the scroll says what the aimed monster takes
+    const pvRow=side==='rib'&&hi?(x.S&&x.S.power?bxPeeve(x,false,u):false):null;
+    const wkRow=pvRow==null?null:pvRow?'<span class="wk">'+W.weak+' '+blHeart+' '+B3_RULES.peeve+'x</span>':recMe?'<span class="tag rec">'+W.recTag+'</span>':'';
     const wk=peeve?'<span class="wk">'+W.weak+' '+blHeart+' '+B3_RULES.peeve+'x</span>':resist?'<span class="wk">'+btEsc(bxW(W.resist,{flavor:''}).trim())+'</span>':recMe?'<span class="tag rec">'+W.recTag+'</span>':'';
     const ic=rose?'<span class="em">'+(x.ruckus?bpIcon('b3_ruckus',28):fl.map(f=>bpIcon(B3P_FLAV[f],28)).join(''))+'</span>':blFlIcon(fl[0]||'support');
     const short=x.ruckus?bxW(B3_RUCKUS[x.ruckus].short,names):(x.S.short||''),desc=x.ruckus?bxW(B3_RUCKUS[x.ruckus].desc,names):(x.S.desc||'');
@@ -305,7 +309,7 @@ function b3RenderList() {
     if(hi) rib={top:price(x,r)+wk,id:i,poor:!!why,plq:'<span class="rp">'+blFlIcon(fl[0]||'support')+'<b>'+btEsc(x.ruckus?bxW(W.withP,{p:x.P.partner.name}):x.S.flavor.map(f=>B3_FLAVORS[f].name).join(' and '))+'</b></span>',txt};
     const line=side!=='rib'&&(hi||det)?'<div class="dsc'+(hi?' open':'')+'" data-i="'+i+'">'+(hi?txt:btEsc(bxW(short,names)))+'</div>':side==='rib'&&det&&!hi?'<div class="dsc" data-i="'+i+'">'+btEsc(bxW(short,names))+'</div>':'';
     return '<div class="row'+(hi?' hi':'')+(why?' poor':'')+(basic?' basic':'')+(x.ruckus?' combo':'')+(r.free?' free':'')+(wk?' haswk':'')+'" data-i="'+i+'" data-id="'+btEsc(x.id)+'" role="button" aria-pressed="'+hi+'">'
-      +blFR(hi?'f-band':'f-row')+'<span class="ic">'+ic+'</span><span class="nm">'+price(x,r)+wk+btEsc(x.name)+'</span>'+(det?'<span class="kd">'+btEsc(kind)+'</span>':'')+'</div>'+line;
+      +blFR(hi?'f-band':'f-row')+'<span class="ic">'+ic+'</span><span class="nm">'+price(x,r)+(wkRow==null?wk:wkRow)+btEsc(x.name)+'</span>'+(det?'<span class="kd">'+btEsc(kind)+'</span>':'')+'</div>'+line;
   };
   const sec=s=>{
     const spine=s.vibe?(()=>{ const art=blVibeArt(s.vid),rk=s.vibe&&!b3IsFree(s.vid)?blVibeRank(u,s.vid):0;

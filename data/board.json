@@ -17317,8 +17317,8 @@
    "col": "prog",
    "theme": "Battle System",
    "night": false,
-   "title": "Battle list: the highlighted row keeps its size and its name is centred",
-   "next": "Make the highlighted row the same height as unselected (no jump) and centre the name in the gold band.",
+   "title": "Battle list: highlighted row keeps its size, name centred",
+   "next": "Shipped as deckfit3: the highlighted row no longer changes height and the name sits in the middle of the gold band.",
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01",
@@ -17343,8 +17343,13 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "deckfit3 shipped. Cause of the jump: a highlighted row hid its price and reserved room for the scroll, so its name wrapped to more lines, and deckfit2 had also set it to at least 58 px. Cause of the off-centre look: the gold band picture is clear at its top and has a shadow at its bottom, so its gold sat 2 to 3 px above the name."
     }
-   ]
+   ],
+   "after": "t-deckfit3-fyi"
   },
   {
    "id": "t-svc-voice-gen",
@@ -17429,6 +17434,33 @@
     "opening": "\"each scoop count should get successively bigger\""
    },
    "done": "2026-12-01"
+  },
+  {
+   "id": "t-deckfit3-fyi",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle System",
+   "ask": "play",
+   "fyi": true,
+   "title": "Check the highlighted row stays still (FYI)",
+   "next": "Not blocking anything. Costs nothing. Start ADMIN > BATTLE LAB > NEW 1 and tap down Rose's or Grace's list one move at a time. No row should move or change size, and the move's name should sit in the middle of the gold band. Press All good, or Something is wrong and say what you saw.",
+   "jump": {
+    "fight": "new",
+    "i": 0
+   },
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "",
+    "opening": "added by c-deckfit3"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added by deckfit3."
+    }
+   ]
   }
  ],
  "sessions": [
