@@ -16375,6 +16375,38 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md, card c-sundaestack-purge in data/board.json and the sundaestack1 entry of docs/CHANGES.md. Your first push is the commit \"board: start c-sundaestack-purge\". Ice Cream Fling now draws its scoops in code (engine/b3-sundae.js), so the stage object rose/scoop is unused. Remove data/stage/rose-scoop.js and its script tag, its picture under art/stage/, the Art Library entry stage-rose-scoop with its prompt file, and every row that names it in data/guide-anims.json, data/guide-manifest.json and tools/art-library/wangen-jobs.json (rebuild generated files with their own tools, never by hand). Keep rose/sugarburst, rose/tower and rose/cone: they are still drawn. Then grep for rose/scoop, rose-scoop and stage-rose-scoop and confirm zero references outside docs/CHANGES.md, run python3 -I tools/movebench/assembly_test.py, python3 -I tools/guidegen/purge_test.py and node tools/art-library/validate.js, write the build heading sundaepurge in docs/CHANGES.md and ship with python3 tools/ship.py sundaepurge. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "c-takes-7658b4",
+   "tag": "takes-2026-12-01",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Voice Clips",
+   "count": 2,
+   "title": "Merge 2 new voice takes",
+   "next": "New voice takes were saved on branch takes. Merge them into the game.",
+   "prompt": {
+    "what": "Merges the voice takes you recorded on your phone.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in the repo docs)",
+    "effort": "medium (steps are known)",
+    "text": "Read claude/handoff-rules.md and docs/VOICE.md, then merge the new voice takes from branch takes. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added by board-sync: new files on branch takes."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01"
   }
  ],
  "sessions": [
@@ -24689,11 +24721,13 @@
    "takes/20261122T021219-429/part-001.json",
    "takes/20261122T021219-429/state.json",
    "takes/20261122T201002-4hq/part-001.json",
-   "takes/20261122T201002-4hq/state.json"
+   "takes/20261122T201002-4hq/state.json",
+   "takes/20261202T015531-oqp/part-001.json",
+   "takes/20261202T015531-oqp/state.json"
   ]
  },
- "synced": "ad89522e2e7296fcfaa22868743fe42cedfd8f0b",
- "synced_at": "2026-12-02T01:48:25+00:00",
+ "synced": "570f4f3d1e64f6957de91ada646dec802cb23356",
+ "synced_at": "2026-12-02T01:56:17+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
