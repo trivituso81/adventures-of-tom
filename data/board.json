@@ -17807,7 +17807,7 @@
    "id": "c-grow2",
    "tag": "grow2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "night": false,
    "title": "Battle: party and non-boss enemies another 10% larger",
@@ -17823,6 +17823,10 @@
     {
      "d": "2026-12-02",
      "t": "Tom: \"Let's make them another 10% bigger\". Read as 10% on top of grow1: B3_GROW 1.2 to 1.32."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as grow2: the family and every non-boss enemy are another 10% larger in battle"
     }
    ],
    "prompt": {
@@ -17834,7 +17838,8 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and card c-grow2 in data/board.json. In engine/b3-book.js set B3_GROW to the number Tom asks for; run python3 tools/b3_layout_test.py and push as a new build. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-grow2play"
+   "after": "t-grow2play",
+   "done": "2026-12-02"
   },
   {
    "id": "t-grow2play",
@@ -17931,6 +17936,20 @@
    ],
    "cards": [
     "c-b3port4b"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukEFLgu9HdjuyzVGE3d",
+   "title": "Battle: party and non-boss enemies 20% larger",
+   "first": "2026-12-01T23:43:07-08:00",
+   "last": "2026-12-02T00:11:11-08:00",
+   "tags": [
+    "grow1",
+    "grow2"
+   ],
+   "cards": [
+    "c-grow1",
+    "c-grow2"
    ]
   },
   {
@@ -18040,18 +18059,6 @@
    ],
    "cards": [
     "c-winitem1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEFLgu9HdjuyzVGE3d",
-   "title": "Battle: party and non-boss enemies 20% larger",
-   "first": "2026-12-01T23:43:07-08:00",
-   "last": "2026-12-01T23:43:43-08:00",
-   "tags": [
-    "grow1"
-   ],
-   "cards": [
-    "c-grow1"
    ]
   },
   {
@@ -26462,8 +26469,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "612bb50d669b7beae6f5013691cdeab3d0b0e8ba",
- "synced_at": "2026-12-02T08:10:15+00:00",
+ "synced": "e8de95a458d8ec2f3e6f841430079ebb8b81acaa",
+ "synced_at": "2026-12-02T08:11:20+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
