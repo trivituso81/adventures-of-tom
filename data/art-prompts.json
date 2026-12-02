@@ -20071,8 +20071,21 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/battle/bghd-25-subway-tunnel-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796230760213,
+     "srv": "bghd-25-subway-tunnel@20261202T141108",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "bghd-25-subway-tunnel",
    "tab": "Battle",
