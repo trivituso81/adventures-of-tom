@@ -19490,8 +19490,21 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/battle/bghd-07-moon-club-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796230583301,
+     "srv": "bghd-07-moon-club@20261202T140743",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "bghd-07-moon-club",
    "tab": "Battle",
