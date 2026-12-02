@@ -20287,8 +20287,21 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/battle/bghd-24-sorting-hall-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796230832591,
+     "srv": "bghd-24-sorting-hall@20261202T141235",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "bghd-24-sorting-hall",
    "tab": "Battle",
