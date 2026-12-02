@@ -20140,8 +20140,23 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/battle/bghd-19-glass-tower-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796230776657,
+     "srv": "bghd-19-glass-tower@20261202T141152",
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.938,
+     "qaFail": [
+      "f_paint"
+     ]
+    }
+   ],
    "rejects": [],
    "id": "bghd-19-glass-tower",
    "tab": "Battle",
