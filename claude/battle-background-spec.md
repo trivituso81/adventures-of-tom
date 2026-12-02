@@ -38,10 +38,10 @@ A change to the battle screen layout that moves feet must change the zone file i
 
 | Item | Value | Why |
 |---|---|---|
-| Generated | 2048 x 1152, 16:9, `res: '2k'` | 2k is the most xAI's grok-imagine-image-2.0 makes (docs.x.ai, fal and aimlapi list 1k and 2k only); 16:9 at 2k is 2048 x 1152 (art/welcome-land.webp). |
-| Baked | bgs/hd/<file>.webp, 2048 x 1152, WebP quality 90, never shrunk | `tools/sprite-bake/bake_battle_bg.py`, run by the art-bake Action on approval. |
-| Duo need | about 3340 x 1878 device px | 2048 is about 1.6x short of that: far better than 3x today. A later upscale step (a fal upscaler, a paid run) is the only way to close it and is not part of this card. |
-| Desktop | 1920 x 1080 shows 2048 at about 1:1 | |
+| Generated | 2816 x 1584, 16:9, `res: '2k'` (measured on the 30 takes, 12-02; the prompts still say 2048 x 1152, which the generator ignores) | 2k is the most xAI's grok-imagine-image-2.0 makes. |
+| Baked | bgs/hd/<file>.webp, 2816 x 1584, WebP quality 90, never shrunk | `tools/sprite-bake/bake_battle_bg.py`, run by the art-bake Action on approval. |
+| Duo need | about 3340 x 1878 device px | 2816 is about 1.2x short: close to sharp, far better than 3x today. |
+| Desktop | 1920 x 1080 or a 2880 wide Retina screen | at or above 1:1 |
 
 ## 4. The prompts
 
@@ -65,7 +65,7 @@ ADMIN > BOARD, card "Generate the 30 HD battle backgrounds": Generate all 30 pic
 | 11-terminal-zero, 12-gate-zero | term, gate | Airport |
 | 13-studio-backlot, 14-soundstage | lot, stage | Studio |
 | 15-oak-park, 16-inside-the-oak, 17-oak-crown-canopy | park, oak, canopy | The great oak |
-| 18-dinner-table | none today | The file exists but no map picks it. The install session wires it to the final dining-room fight if one still exists, else purges it. |
+| 18-dinner-table | dinner (added by data/ch15-battle.js) | Chapter 15 dining room fight |
 | 19 to 22 glass tower | tower, towerarch, vault, pinnacle | Chapters 17, 18 |
 | 23a, 23b forever engine | engine, engine_calm | Chapter 20 |
 | 24-sorting-hall | sorting | Chapter 19 |
@@ -77,8 +77,18 @@ Not in this set (a later step, ask Tom first): the other Long Island outdoor are
 
 ## 7. Install (card c-bghd-install, after Tom approves)
 
-1. `engine/battle-draw.js`: read `bgs/hd/` and load ONLY the fight's picture when a fight starts (today all 30 load at boot; at 2048 x 1152 that is about 280 MB decoded, too much for a phone). Keep a dark fill while it loads. A place whose HD picture is not approved yet keeps its old picture until it is.
+1. `engine/battle-draw.js`: read `bgs/hd/` and load ONLY the fight's picture when a fight starts (today all 30 load at boot; at 2816 x 1584 that is about 535 MB decoded, too much for a phone). Keep a dark fill while it loads. A place whose HD picture is not approved yet keeps its old picture until it is.
 2. `engine/battle-state.js` battleFit: let the canvas follow the screen's device pixels up to about 3600 wide on the Duo (cap 1920 today), then measure frame time in a fight at 951 x 648 with device scale 3; if it drops, settle on the highest cap that holds.
 3. Look at every approved picture with `tools/battle-zones/overlay.py` and in a real fight at 951 x 648, 867 x 669 and 1440 x 900; a picture whose ground line misses by more than about 5% of the height is named to Tom for a remake (the prompt is fixed by the smallest change).
 4. Purge (Tom 11-05): the old bgs/*.webp, the old BG_FILES paths, the "65% down" comment in battle-draw.js, `CLIP_PREVIEW_BG` in engine/art-clips.js if it points at an old file; grep for every old name.
 5. Tests: `python3 tools/battle_zones_test.py`, `python3 tools/b3_layout_test.py 951x648`, `python3 tools/smoke.py`.
+
+## 8. First run (12-02, builds bghd1b and bghd1c)
+
+| Step | Result |
+|---|---|
+| 30 made, $1.45 | 23 passed the zone check by eye. |
+| 7 rejected, one fix each, $0.33 | 5 fixed (01, 14, 22, 27, 28). |
+| 2 missed twice the same way | 29 Grump Hollow (pond water reaches 55% down), 18 dining room (sideboard reaches 56% down). Stop-loss: card c-bghd-two. |
+
+What is going wrong with the two: the thing the place is about (the pond, the dinner) is painted on the floor in front of the backdrop at its natural depth, and the words "top third" or "along the ground line" do not hold it there. The generator also sets every ground line about 40 to 45% down, not 33%. Two word tweaks made it smaller but did not move it. The method for c-bghd-two: put the thing BEHIND something that forms the ground line itself, so it cannot come forward: Grump Hollow's pond seen beyond a low mossy bank that runs straight across the picture; the dinner table seen through a wide doorway in the back wall. One take each, on xAI (set `genreset` to now on both entries first, so the two rejects stop counting and the take does not go to WAN, which makes 1024 wide pictures).

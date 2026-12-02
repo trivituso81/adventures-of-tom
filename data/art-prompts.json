@@ -19298,6 +19298,16 @@
      "svc": "xai",
      "qa": 1.0,
      "qaFail": []
+    },
+    {
+     "date": "2026-12-02",
+     "note": "Second miss the same way: pond water still reaches where back-row monsters stand (Claude zone check). Stop-loss: card c-bghd-two",
+     "from": "v1",
+     "at": 1796221940813,
+     "srv": "bghd-29-grump-hollow@20261202T142613",
+     "svc": "xai",
+     "qa": 1.0,
+     "qaFail": []
     }
    ],
    "id": "bghd-29-grump-hollow",
@@ -19486,6 +19496,16 @@
      "from": "v1",
      "at": 1796221001325,
      "srv": "bghd-18-dinner-table@20261202T140842",
+     "svc": "xai",
+     "qa": 1.0,
+     "qaFail": []
+    },
+    {
+     "date": "2026-12-02",
+     "note": "Second miss the same way: sideboard still reaches where back-row monsters stand (Claude zone check). Stop-loss: card c-bghd-two",
+     "from": "v1",
+     "at": 1796221940813,
+     "srv": "bghd-18-dinner-table@20261202T142701",
      "svc": "xai",
      "qa": 1.0,
      "qaFail": []

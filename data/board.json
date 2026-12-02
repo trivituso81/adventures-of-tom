@@ -18125,7 +18125,7 @@
    "theme": "Areas",
    "ask": "pictures",
    "title": "Generate the 30 HD battle backgrounds",
-   "next": "Claude made all 30 and is remaking 7 that failed its zone check (pond, furniture or floor too low where back-row monsters stand). Open ADMIN > ART LIBRARY > Battle (or tap Open in the Art Library on this card) and Approve or Reject each picture: approve when the bottom two thirds is open ground; reject if water, furniture or a wall comes down into it, or TONIGHT! or STAGE 7 is misspelled. Each approval is put in the game files by itself; when all 30 are approved, Claude card c-bghd-install switches the game over.",
+   "next": "28 of 30 pictures are made and passed Claude's zone check. Open ADMIN > ART LIBRARY > Battle (or tap Open in the Art Library on this card) and Approve or Reject each waiting picture: approve when the bottom two thirds is open ground; reject if water, furniture or a wall comes down into it, or TONIGHT! or STAGE 7 is misspelled. Grump Hollow and the dining room are not waiting for you yet: Claude card c-bghd-two remakes them with a new method. Each approval is put in the game files by itself; when all 30 are approved, Claude card c-bghd-install switches the game over.",
    "done_when": {
     "art_approved": [
      "bghd-01-pond-town",
@@ -18195,6 +18195,10 @@
     {
      "d": "2026-12-02",
      "t": "Pictures job: made 7 pictures, QA: 16 of 16, 16 of 16, 16 of 16, 16 of 16, 15 of 16, 16 of 16, 14 of 16. Spent about $0.33."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Remake run done ($0.33): 01, 14, 22, 27, 28 fixed. 29 and 18 missed the same way twice; rejected and handed to c-bghd-two (stop-loss)."
     }
    ],
    "gen": {
@@ -18983,6 +18987,34 @@
     }
    ],
    "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-bghd-two",
+   "tag": "bghdtwo1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Areas",
+   "night": false,
+   "title": "Battle backgrounds: remake Grump Hollow and dining room",
+   "next": "Rewrite the two prompts so the pond and the dinner table sit behind something that forms the ground line (a low mossy bank; a doorway in the back wall), set genreset on both, start one take each, check them with the overlay. Details: claude/battle-background-spec.md section 8.",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "prompt": {
+    "what": "Remakes the two battle backgrounds that missed twice (Grump Hollow's pond and the dining room's table came down where monsters stand), using a new method, and checks them before they reach you.",
+    "before": [
+     "Nothing: this card needs nothing from you first."
+    ],
+    "model": "Claude Opus 5.5 (row D: picture prompts Tom judges by look)",
+    "effort": "medium (the method is written; two prompts)",
+    "text": "Read CLAUDE.md, card c-bghd-two in data/board.json and claude/battle-background-spec.md sections 2 and 8, then remake the two pictures as section 8 says, one take each, and check them with tools/battle-zones/overlay.py before they reach Tom. Tom approved generating these on 12-02. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Made by bghd1c: stop-loss after two misses the same way on bghd-29-grump-hollow and bghd-18-dinner-table."
+    }
+   ]
   }
  ],
  "sessions": [

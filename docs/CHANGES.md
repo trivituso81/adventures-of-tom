@@ -1,3 +1,6 @@
+## bghd1c (2026-12-02): battle backgrounds: 5 of the 7 remakes pass; Grump Hollow and the dining room missed twice and go to a new card
+
+Card t-bghd-gen. Remake run ($0.33, run of "board: generate t-bghd-gen"): 01 Pond Town, 14 Soundstage, 22 Pinnacle, 27 Terminal Infinity, 28 Flight Zero now pass the zone check. 29 Grump Hollow (pond still reaches 55% down) and 18 dining room (sideboard reaches 56% down) missed the same way twice: rejected with a note and handed to card c-bghd-two with a different method (claude/battle-background-spec.md section 8). Spec corrected: 18 is used (data/ch15-battle.js, chapter 15), and the real picture size is 2816 x 1584. No game file changed.
 ## gearmenu (2026-12-02): the home screen gear menu is down to Admin, Battle Lab, Battle Guide, Report tab and Demo
 
 Card c-gearmenu. Tom (12-02 06:25): "reorganize them so they just contain admin, battle lab, battle guide, report tab toggle, and demo. The first 3 should redirect to their corresponding existing landing pages."
