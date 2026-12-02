@@ -9238,27 +9238,32 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 1.15,
+     "t": 4.4,
      "tgt": "f0"
     }
    ],
    "effects": [],
-   "end": 3.3,
+   "end": 6.833,
    "faults": [],
    "finished": true,
-   "hit": 1.142,
-   "hold": [],
+   "hit": 4.387,
+   "hold": [
+    {
+     "dur": 0.117,
+     "t": 4.4,
+     "units": 2
+    }
+   ],
    "id": "move:mega_whoopee_cushion_trap",
    "kind": "move",
-   "len": 2.7,
+   "len": 6.233,
    "loaded": true,
    "run": {
-    "budget": 7,
-    "hitAt": 1.125,
+    "budget": 6.8,
+    "hitAt": 4.37,
     "marks": {
-     "brace": 1.125,
-     "pose": 2.05,
-     "slide": 0.625
+     "slide.push": 1.82,
+     "slide.say": 0.8
     },
     "noVideo": false
    },
@@ -9268,31 +9273,216 @@
      "t": 0
     },
     {
+     "name": "banner",
+     "t": 0.017
+    },
+    {
+     "name": "whoosh",
+     "t": 1.85
+    },
+    {
+     "name": "whoosh",
+     "t": 2.083
+    },
+    {
+     "name": "bump",
+     "t": 2.717
+    },
+    {
+     "name": "tubaBlast",
+     "t": 4.4
+    },
+    {
      "name": "hitEnemy",
-     "t": 1.15
+     "t": 4.4
     }
    ],
-   "stage": [],
+   "stage": [
+    {
+     "amp": null,
+     "do": "whoopee",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.017,
+     "text": "Mega Whoopee-Cushion Trap"
+    },
+    {
+     "amp": null,
+     "do": "dim",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.017,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "cam",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.667,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "stepout",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.667,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "spot",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.667,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "say",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.817,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "whoopee",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 1.85,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "cam",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 2.083,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "whoosh",
+     "t": 2.083,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "whoopee",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 2.883,
+     "text": "Whoopee Trap!"
+    },
+    {
+     "amp": null,
+     "do": "whoopee",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 3.983,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "whoopee",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 4.4,
+     "text": null
+    },
+    {
+     "amp": 14,
+     "do": "shake",
+     "dur": 0.3,
+     "id": null,
+     "sfx": null,
+     "t": 4.4,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "whoopee",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 5.433,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "stepout",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 5.433,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "dim",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 6.433,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "spot",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 6.433,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "cam",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 6.433,
+     "text": null
+    }
+   ],
    "ticks": [
     {
-     "name": "slide",
-     "t": 0.642
+     "name": "slide.say",
+     "t": 0.817
     },
     {
-     "name": "brace",
-     "t": 1.142
-    },
-    {
-     "name": "pose",
-     "t": 2.067
+     "name": "slide.push",
+     "t": 1.837
     }
    ],
    "video": [
     {
-     "a": 0.017,
-     "b": 2.633,
+     "a": 0.667,
+     "b": 2.283,
      "k": "video",
-     "label": "rose whoopee"
+     "label": "rose prank slide"
+    },
+    {
+     "a": 5.433,
+     "b": 6.233,
+     "k": "video",
+     "label": "rose prank pose"
     }
    ],
    "wind": []
