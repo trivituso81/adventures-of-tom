@@ -64,7 +64,7 @@ def is_family_move(what, job, repo):
 
 # ------------------------------------------------------------------ wanauto1: the budget of one animation and of one day
 def _base(name):
-    """The job a ledger call belongs to: rose-giddyup-a2 (a retry) counts for rose-giddyup."""
+    """The job a ledger call belongs to: deedee-wetfloor-a2 (a retry) counts for deedee-wetfloor."""
     return re.sub(r'-a\d+$', '', name or '')
 
 

@@ -1,12 +1,12 @@
 # pairmove1 (Tom 2026-11-21 20:07): a move can play ONE video that shows two family members together (body.pair in the move's spec, engine/b3-clips.js).
-# candycrusher (2026-11-30): no move names a pair any more (Rose's Skill 2 hands a chocolate now, no shoulder ride), so this test puts the pair on
-# the spec of that move (move:giddyup_tata_launch, One For You, One For Me) in the page itself, to keep the engine feature tested. Usage (repo root): python3 -I tools/pairmove_test.py      prints FAILS: [] when all pass.
-#   P1 no two-person clip yet: the move plays Rose's own clip (rose_giddyup) on Rose; Tom is left alone
+# candycrusher (2026-11-30): no move names a pair any more (Rose has no pair move), so this test puts the pair on
+# the spec of that move (move:sneaky_nose_boop, Sneaky Nose Boop) in the page itself, to keep the engine feature tested. Usage (repo root): python3 -I tools/pairmove_test.py      prints FAILS: [] when all pass.
+#   P1 no two-person clip yet: the move plays Rose's own clip (rose_boop) on Rose; Tom is left alone
 #   P2 a two-person clip exists and Tom is standing: Tom's body plays it at Tom's spot, Rose is hidden (not drawn) for its length, the hit lands
 #      after the clip's impact frame, both stand at home again afterwards, no page errors
 #   P3 the same with Tom knocked out: Rose's own clip plays
 #   P4 the two-person clip is asked for ahead (b3cWarmBeats)
-# P2 uses a stand-in two-person clip (rose_giddyup copied under the name tom_rose_giddyup, owner tom) until the real one is baked.
+# P2 uses a stand-in two-person clip (rose_boop copied under the name tom_rose_boop, owner tom) until the real one is baked.
 # Pictures: pairmove-solo.png, pairmove-pair.png (portrait, mid-move).
 import threading, http.server, socketserver, functools, os
 from playwright.sync_api import sync_playwright
@@ -36,7 +36,7 @@ with sync_playwright() as pw:
     pg.goto(f'http://127.0.0.1:{port}/index.html'); pg.wait_for_function('()=>window.__LE&&window.__LE.b3Start',timeout=180000); pg.wait_for_timeout(1500)
     pg.evaluate("()=>{ B7.speed=1; b7SetDiff('grace'); b3LabReset(); splash.active=false; document.getElementById('splash').hidden=true; }")
     pg.evaluate(SETUP)
-    PAIR="()=>{ const k='move:giddyup_tata_launch',l=JSON.parse(JSON.stringify(msLive(k))); l.body.pair={with:'tom',clip:'tom_rose_giddyup'}; msSet(k,l); }"
+    PAIR="()=>{ const k='move:sneaky_nose_boop',l=JSON.parse(JSON.stringify(msLive(k))); delete l.assembly; delete l.stage; l.body.pair={with:'tom',clip:'tom_rose_boop'}; msSet(k,l); }"
     pg.evaluate(PAIR)
     def step(dt):
         while dt>1e-6:
@@ -45,25 +45,25 @@ with sync_playwright() as pw:
         pg.evaluate("()=>{ splash.active=false; document.getElementById('splash').hidden=true; b3Lab(0,{seed:5,party:['tom','rose'],formation:null,foes:[{id:'grump',row:'front'}]}); }")
         pg.evaluate(PAIR)
         pg.evaluate("()=>{ window.__slow=1; }"); pg.wait_for_function("()=>window.__LE.battle.state==='command'&&B3.actor",timeout=40000)
-        pg.evaluate("()=>{ b3cWant('rose_giddyup',60000); }"); pg.wait_for_function("()=>bclipReady('rose_giddyup')",timeout=60000)
+        pg.evaluate("()=>{ b3cWant('rose_boop',60000); }"); pg.wait_for_function("()=>bclipReady('rose_boop')",timeout=60000)
     def play():
         pg.evaluate("()=>{ window.__slow=0; }")
         # Rose uses the move through the real rules; the beats are played the way a turn plays them. Returns the starting body kinds.
         r=pg.evaluate("""()=>{ const F=B3.F,r=F.party.find(u=>u.id==='rose'); r.pep=99; window.__drawn={}; window.__done=false;
-          const R=b3Act(F,r,'giddyup_tata_launch',F.foes[0].key); if(!R.ok) return R.why; window.__beats=R.beats; b3Play(R.beats,()=>{ window.__done=true; }); return true; }""")
+          const R=b3Act(F,r,'sneaky_nose_boop',F.foes[0].key); if(!R.ok) return R.why; window.__beats=R.beats; b3Play(R.beats,()=>{ window.__done=true; }); return true; }""")
         if r is not True: print('b3Act refused:', r)
         return r
     def kinds():
         return pg.evaluate("()=>{ const o={}; for(const u of B3.F.party) { const B=B3P.body[u.key]; o[u.id]=B?(B.kind+(B.C?':'+B.C.id:'')):'none'; } return o; }")
     def leave(): pg.evaluate("()=>{ window.__slow=1; }"); pg.click('#b3-exit'); pg.wait_for_timeout(700)
 
-    need(pg.evaluate("()=>{ const a=msAnimOf({t:'act',id:'giddyup_tata_launch',src:'p0'}); return !!a&&a.clip==='rose_giddyup'&&a.pair&&a.pair.with==='tom'&&a.pair.clip==='tom_rose_giddyup'; }"),
+    need(pg.evaluate("()=>{ const a=msAnimOf({t:'act',id:'sneaky_nose_boop',src:'p0'}); return !!a&&a.clip==='rose_boop'&&a.pair&&a.pair.with==='tom'&&a.pair.clip==='tom_rose_boop'; }"),
          'the move (with the pair the test put on it) names the solo clip and the two-person clip')
     # P1: no two-person clip
-    start(); has=pg.evaluate("()=>!!BCLIPS.tom_rose_giddyup")
+    start(); has=pg.evaluate("()=>!!BCLIPS.tom_rose_boop")
     if not has:
-        play(); step(.9); k=kinds()
-        need(k['rose'].startswith('cmove:rose_giddyup') and k['tom']=='none', 'P1 no two-person clip: Rose plays her own clip, Tom untouched %s' % k)
+        play(); step(2.2); k=kinds()
+        need(k['rose'].startswith('cmove:rose_boop') and k['tom']=='none', 'P1 no two-person clip: Rose plays her own clip, Tom untouched %s' % k)
         pg.screenshot(path=os.path.join(OUT,'pairmove-solo.png'))
         for i in range(200):
             if pg.evaluate("()=>window.__done"): break
@@ -73,8 +73,8 @@ with sync_playwright() as pw:
     leave()
     # P2: a stand-in two-person clip
     start()
-    pg.evaluate("""()=>{ if(!BCLIPS.tom_rose_giddyup) { const S=BCLIPS.rose_giddyup; BCLIPS.tom_rose_giddyup=Object.assign(Object.create(Object.getPrototypeOf(S)),S,{id:S.id,owner:'tom'}); PAINTED.clip_tom_rose_giddyup=PAINTED.clip_rose_giddyup; window.__standin=true; } }""")
-    pg.evaluate("()=>{ window.__warm=null; const W=b3cWant; b3cWant=function(id,ms){ if(id==='tom_rose_giddyup') window.__warm=true; return W(id,ms); }; }")
+    pg.evaluate("""()=>{ if(!BCLIPS.tom_rose_boop) { const S=BCLIPS.rose_boop; BCLIPS.tom_rose_boop=Object.assign(Object.create(Object.getPrototypeOf(S)),S,{id:S.id,owner:'tom'}); PAINTED.clip_tom_rose_boop=PAINTED.clip_rose_boop; window.__standin=true; } }""")
+    pg.evaluate("()=>{ window.__warm=null; const W=b3cWant; b3cWant=function(id,ms){ if(id==='tom_rose_boop') window.__warm=true; return W(id,ms); }; }")
     play(); step(.2)
     need(pg.evaluate("()=>window.__warm===true"), 'P4 the two-person clip is asked for ahead')
     hp0=pg.evaluate("()=>B3.view.u[B3.F.foes[0].key].hp")
@@ -94,9 +94,9 @@ with sync_playwright() as pw:
     leave()
     # P3: Tom knocked out
     start()
-    pg.evaluate("""()=>{ if(!BCLIPS.tom_rose_giddyup) { const S=BCLIPS.rose_giddyup; BCLIPS.tom_rose_giddyup=Object.assign(Object.create(Object.getPrototypeOf(S)),S,{id:S.id,owner:'tom'}); PAINTED.clip_tom_rose_giddyup=PAINTED.clip_rose_giddyup; } const t=B3.F.party.find(u=>u.id==='tom'); B3.view.u[t.key].ko=true; }""")
-    play(); step(.9); k=kinds()
-    need(k['rose'].startswith('cmove:rose_giddyup') and not k['tom'].startswith('cmove'), 'P3 Tom knocked out: Rose plays her own clip %s' % k)
+    pg.evaluate("""()=>{ if(!BCLIPS.tom_rose_boop) { const S=BCLIPS.rose_boop; BCLIPS.tom_rose_boop=Object.assign(Object.create(Object.getPrototypeOf(S)),S,{id:S.id,owner:'tom'}); PAINTED.clip_tom_rose_boop=PAINTED.clip_rose_boop; } const t=B3.F.party.find(u=>u.id==='tom'); B3.view.u[t.key].ko=true; }""")
+    play(); step(2.2); k=kinds()
+    need(k['rose'].startswith('cmove:rose_boop') and not k['tom'].startswith('cmove'), 'P3 Tom knocked out: Rose plays her own clip %s' % k)
     for i in range(200):
         if pg.evaluate("()=>window.__done"): break
         step(.1)

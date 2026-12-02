@@ -844,45 +844,6 @@
   "pad": 0.65,
   "why": "wanch2: Kling r3 has one lamb (the Wan fault is gone) but her reaching hand left the left edge at the lunge; one change: pad 0.65 (was 0.8)"
  },
- "rose-giddyup": {
-  "rev": 11,
-  "kind": "video",
-  "endpoint": "kling/v4/image-to-video",
-  "est_per_s": {
-   "720p": 0.157,
-   "1080p": 0.235
-  },
-  "prompt_file": "tools/art-library/prompts/wan-rose-giddyup-v11.txt",
-  "frame": "art/clips/start/rose-hero.png",
-  "fit": "720x1280",
-  "frame_fields": [
-   "start_image_url",
-   "end_image_url"
-  ],
-  "input": {
-   "resolution": "720p",
-   "duration": 5
-  },
-  "pad": 0.65,
-  "why": "candycrusher (Tom 2026-11-30, card c-candycrusher, Set C Mom Said One): new body prompt for One For You, One For Me (Candy Crusher Skill 2), written in the BOOP_APPROVED pattern: WHAT THIS IS and CAMERA AND BACKGROUND kept word for word from the prompt of the take the game plays, MOTION rewritten from the Set C steps in claude/candycrusher-proposals.md, one held prop (the treat). The old prompt files of this job are purged (git history keeps them). No run is started: Tom makes the video in ADMIN > BATTLE GUIDE. Model, start picture, pad, bake and wire unchanged.",
-  "airborne": true,
-  "bake": {
-   "id": "rose-giddyup",
-   "owner": "rose",
-   "kind": "strike",
-   "fps": 24,
-   "step": 2,
-   "speed": 1,
-   "fig_rows": 83
-  },
-  "wire": {
-   "move": {
-    "file": "data/b3-kit-rose.js",
-    "id": "giddyup_tata_launch",
-    "shape": "strike"
-   }
-  }
- },
  "deedee-idle": {
   "rev": 1,
   "kind": "video",

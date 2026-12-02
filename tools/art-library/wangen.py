@@ -23,7 +23,7 @@ the fal answer (<what>-r<rev>.json), wangen-report.json, state.json.
 
 wanbulk (2026-11-21, claude/video-battle-plan.md 4.12): a whole list of videos from one board button.
   python3 -I tools/art-library/wangen.py --bulk [--card ID | --what JOB,JOB] [--cap 20] [--dry-run] [--no-vision] [--out DIR] [--repo DIR]
-  python3 -I tools/art-library/wangen.py --replay-checks rose-giddyup:4:0.8,deedee-wetfloor:4:0.8 [--out DIR]
+  python3 -I tools/art-library/wangen.py --replay-checks deedee-wetfloor:4:0.8 [--out DIR]
 --bulk with a card (the card with `wgen.want`, or --card): the card's `wan.jobs` are made up to 3 at once. After each video wanqa.py runs plan 4.4 as
 measurements (height, feet, background, edge, ends) and a vision checklist (three runs, majority; xAI, repo secret XAI_API_KEY). A job that fails ONLY the edge
 check is made once more with the next smaller pad of its `pads` list (the job file's `_bulk.pads`: none, 0.8, 0.65); anything else, or a second miss, STOPS the
@@ -31,7 +31,7 @@ job (nothing is sent again for that rev) and adds one Claude card (Opus 5.5, med
 (wanbake.py, tools/clip-bake/bake_clip.py), wired from its `wire` field, and merged into main as one build `wanbulk-<card>-<run>`; one Tom card (ask animations)
 lists every new clip. The run's own cap is the card's `wan.cap`, never above `_bulk.cap` in the job file (retries count; a call that would pass it is refused and the
 job is left for the next tap). Results per job: <job>-r<rev>-result.json in OUT (branch `wangen`). Without a card (--what) it makes and checks and writes the results only.
---replay-checks judges videos already in OUT (names like rose-giddyup-r4, the .mp4 in OUT), measurements only, free; exit 1 when one fails.
+--replay-checks judges videos already in OUT (names like deedee-wetfloor-r4, the .mp4 in OUT), measurements only, free; exit 1 when one fails.
 Env: FAL_KEY, XAI_API_KEY (vision), XAI_BASE (stand-in), FAL_QUEUE (stand-in for tests; default https://queue.fal.run), FAL_API (default https://api.fal.ai), WANGEN_POLL."""
 import os, sys, io, json, time, base64, argparse, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -347,7 +347,7 @@ def main():
     ap.add_argument('--bulk', action='store_true', help='wanbulk: make, check, bake and wire the jobs of a board card (--card) or of --what')
     ap.add_argument('--card', default='', help='--bulk: the board card with the `wan` job list (its `wgen.want` is the tap)')
     ap.add_argument('--no-vision', action='store_true', help='--bulk: tests only, the look checks are skipped and count as passed')
-    ap.add_argument('--replay-checks', default='', help='measure videos already in --out (names like rose-giddyup-r4, comma list); free')
+    ap.add_argument('--replay-checks', default='', help='measure videos already in --out (names like deedee-wetfloor-r4, comma list); free')
     ap.add_argument('--what', default='', help='a job name, a comma list of names, or wildcards (tom-*)')
     ap.add_argument('--cap', type=float, default=2.0); ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--parallel', type=int, default=3, help='jobs sent at once (1 to 3)')

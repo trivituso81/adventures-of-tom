@@ -84,7 +84,7 @@ def _rollback(root, snap):
 
 def use(req, state, root, G, tag):
     """All or nothing: a use that fails half way (the baker, the wire) puts every file back, so a failed take never leaves a
-    saved video with no clip behind it (guideusefix1: the run committed art/raw/clips/wan-rose-giddyup-v9.mp4 and nothing else)."""
+    saved video with no clip behind it (guideusefix1: the run committed art/raw/clips/wan-<job>-v<rev>.mp4 and nothing else)."""
     snap = _snapshot(root)
     try: return _use(req, state, root, G, tag)
     except BaseException:

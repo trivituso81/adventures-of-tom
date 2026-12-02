@@ -62,7 +62,7 @@ check('the monster price is what clipgen.py books', all(abs(a['price'] - round(c
 lp = A['move:lounge_pass_flex']
 check('Lounge Pass Flex: its prompt is its job\'s current rev file, with later tries noted', lp['job'] == 'tom-loungepass' and lp['entry'] == 'clip-tom-loungepass' and lp['promptFile'].endswith('wan-tom-loungepass-v%d.txt' % lp['promptRev']) and lp['laterTries'] == 1 and lp['recipe'] == 'strike1x', {k: lp.get(k) for k in ('job', 'promptFile', 'laterTries', 'recipe', 'madeBy')})
 check('Grace\'s guard maps to the proof job named video', A['body:grace:guard']['job'] == 'video' and A['body:grace:guard']['recipe'] == 'guard')
-check('a stop-lossed move keeps its job and says it has no video', A['move:giddyup_tata_launch']['job'] == 'rose-giddyup' and not A['move:giddyup_tata_launch']['video'])
+check('a move that plays from parts only has no job and no video of its own', A['move:giddyup_tata_launch']['job'] is None and not A['move:giddyup_tata_launch']['video'])
 check('Mud Flick and Mud Pie share the throw entry', A['act:mudling:mud_flick']['entry'] == 'clip-mudling-throw' and A['act:mudling:mud_pie']['entry'] == 'clip-mudling-throw')
 check('a monster without a start picture cannot be made and says how it will be', not A[next(i for i, a in A.items() if a['owner'] == 'tnb')]['canMake'])
 # overrides

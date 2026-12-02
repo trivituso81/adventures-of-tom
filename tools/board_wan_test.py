@@ -17,7 +17,7 @@ J = json.load(open(os.path.join(ROOT, 'tools', 'art-library', 'wangen-jobs.json'
 def est(names): return sum(J[n]['est_per_s'][J[n]['input']['resolution']] * float(J[n]['input']['duration']) for n in names)   # worked out here from the job file
 import math
 def money(x): return '$%.2f' % (math.floor(x * 100 + .5) / 100)   # rounds halves up like the page (JS Math.round)
-TWO = ['rose-cast', 'tom-cast']; FIX = ['rose-giddyup', 'deedee-wetfloor']; THREE = ['tom-cast', 'rose-cast', 'grace-cast']
+TWO = ['rose-cast', 'tom-cast']; FIX = ['grace-cubepop', 'deedee-wetfloor']; THREE = ['tom-cast', 'rose-cast', 'grace-cast']
 b = json.load(open(os.path.join(ROOT, 'data', 'board.json'), encoding='utf-8'))
 def tc(i, title, **kw):
     d = {'id': i, 'lane': 'tom', 'col': 'up', 'theme': 'Battle Animations', 'title': title, 'next': 'Make the videos.', 'blocks': [], 'fyi': True, 'changed': T, 'created': T, 'ask': 'animations', 'chat': {'url': '', 'opening': 'x'}, 'history': []}
@@ -84,12 +84,12 @@ try:
             pg.evaluate("openSheet('t-w-held')"); pg.wait_for_selector('#sheet .pics')
             d = pg.inner_text('#sheet .pics'); bt = pg.inner_text('#sheet button.gen')
             ok(pg.is_disabled('#sheet button.gen') and bt.startswith('A Claude session is fixing the stopped videos') and 'by itself' in bt, tag + ': stopped at the current rev waits on the fix: ' + bt)
-            ok('No video passed the checks yet' in d and 'c-wanstop-rose-giddyup-r%d' % J['rose-giddyup']['rev'] in d, tag + ': says why nothing was made: ' + d[:200])
+            ok('No video passed the checks yet' in d and 'c-wanstop-grace-cubepop-r%d' % J['grace-cubepop']['rev'] in d, tag + ': says why nothing was made: ' + d[:200])
             pg.screenshot(path=f'{out}/board-wan-held-{tag}.png'); pg.click('#bclose')
             pg.evaluate("openSheet('t-w-revup')"); pg.wait_for_selector('#sheet .pics')
             bt = pg.inner_text('#sheet button.gen')
             ok(not pg.is_disabled('#sheet button.gen') and bt == 'Generate all 2 videos (about %s)' % money(est(FIX)), tag + ': a raised rev lists the stopped jobs again: ' + bt)
-            ok('2 videos left to make: rose-giddyup, deedee-wetfloor' in pg.inner_text('#sheet .pics'), tag + ': lists both fixed jobs')
+            ok('2 videos left to make: grace-cubepop, deedee-wetfloor' in pg.inner_text('#sheet .pics'), tag + ': lists both fixed jobs')
             pg.screenshot(path=f'{out}/board-wan-revup-{tag}.png'); pg.click('#bclose')
             pg.evaluate("openSheet('t-w-revs')"); pg.wait_for_selector('#sheet .pics')
             ok(pg.inner_text('#sheet button.gen').startswith('Generate all 1 video'), tag + ': run.revs below the job rev lists the job again: ' + pg.inner_text('#sheet button.gen')); pg.click('#bclose')

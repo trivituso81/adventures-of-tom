@@ -12,7 +12,7 @@ a local bare git remote plays GitHub. The run is the real script on a depth 1 cl
   B5  the card: wgen.want goes false before any spend, wgen.run lists merged / retried / stopped / capped, the Tom watch card names every new clip, history lines
   B6  dry run: sends nothing, changes nothing; a job with no `bake` passes but is not baked and is said so
   B7  a bake that cannot be done (marks cannot be found) leaves the others merged
-  B8  replay of the stored r4 videos of rose-giddyup and deedee-wetfloor (only if /tmp/wb has them, else skipped): they fail the way plan 4.10 says (Wet Floor's feet within its wanch5 limit, plan 4.13)
+  B8  replay of the stored r4 video of deedee-wetfloor (only if /tmp/wb has it, else skipped): it fails the way plan 4.10 says (Wet Floor's feet within its wanch5 limit, plan 4.13)
   B9  wanauto1: a miss that is not only the edge is re-rolled once with the same settings (same start picture) before it stops
   B10 wanauto1: budget() counts one animation's videos since its auto_from (4 tries, $3.20) and every video of the day ($15)
   B11 wanauto1: an animation out of tries gets one Tom decide card instead of a Claude card
@@ -501,22 +501,21 @@ wr2 = [x for x in main_board()['cards'] if x['id'] == 't-stage2'][0]['wgen']['ru
 ok('tom-suitedoor' in wr2['merged'] and 'tom-lounge' in wr2['bake_failed'] and 'tom_loungepass' in wr2['bake_failed']['tom-lounge'], 'B19 the refusal is on the card in plain words', wr2)
 ok([x for x in main_board()['cards'] if x['id'].startswith('t-wanwatch-t-stage2')] == [], 'B19 no watch card for the body run either')
 
-# ------------------------------------------------------------------ B8 the stored r4 videos, if the machine has them
+# ------------------------------------------------------------------ B8 the stored r4 video, if the machine has it
 rv = '/tmp/wb'
-if all(os.path.exists('%s/%s.mp4' % (rv, v)) for v in ('rose-giddyup-r4', 'deedee-wetfloor-r4')):
-    c, o = (lambda p: (p.returncode, p.stdout))(subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools/art-library/wangen.py'), '--replay-checks', 'rose-giddyup-r4,deedee-wetfloor-r4', '--out', rv], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True))
-    ok('rose-giddyup-r4: FAILS edge' in o and not re.search(r'rose-giddyup-r4: FAILS .*feet', o), 'B8 Rose Giddyup r4 fails the edge check and only that (plan 4.10)', o[:600])
-    ok(re.search(r'deedee-wetfloor-r4: FAILS edge\n', o) and re.search(r'feet +ok .*9\.5 percent', o), 'B8 Deedee Wet Floor r4: the mop sits 9.5 percent below her feet, inside the job\'s feet limit of 10 percent (wanch5, Tom\'s Yes on t-wanch4-wetfloor), so it fails the edge check only (plan 4.10, 4.13)', o[600:1500])
+if all(os.path.exists('%s/%s.mp4' % (rv, v)) for v in ('deedee-wetfloor-r4',)):
+    c, o = (lambda p: (p.returncode, p.stdout))(subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools/art-library/wangen.py'), '--replay-checks', 'deedee-wetfloor-r4', '--out', rv], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True))
+    ok(re.search(r'deedee-wetfloor-r4: FAILS edge\n', o) and re.search(r'feet +ok .*9\.5 percent', o), 'B8 Deedee Wet Floor r4: the mop sits 9.5 percent below her feet, inside the job\'s feet limit of 10 percent (wanch5, Tom\'s Yes on t-wanch4-wetfloor), so it fails the edge check only (plan 4.10, 4.13)', o[:900])
 else: print('SKIP B8: the stored r4 videos are not in /tmp/wb')
 
 # ------------------------------------------------------------------ B21 partsflow1: a family move is made once per tap, never re-rolled, and no Claude card starts a try
 fam = wanbulk.family_jobs(ROOT)
-ok('rose-giddyup' in fam and 'deedee-wetfloor' in fam and 'tom-idle' not in fam and 'rose-idle' not in fam and 'skeeter-bite' not in fam,
+ok('grace-cubepop' in fam and 'deedee-wetfloor' in fam and 'tom-idle' not in fam and 'rose-idle' not in fam and 'skeeter-bite' not in fam,
    'B21 family_jobs holds the jobs of the family moves (animations move: and answer:, and their parts) and no standard pose or monster', sorted(fam)[:6])
-ok(wanbulk.is_family_move('rose-giddyup', {}, ROOT) and not wanbulk.is_family_move('tom-idle', {}, ROOT) and not wanbulk.is_family_move('t-feet', {}, ROOT),
-   'B21 is_family_move: Rose Giddyup yes, a standard pose and a test job no')
-fc = wanbulk.family_stop_card({'what': 'rose-giddyup', 'rev': 11, 'why': 'failed: edge', 'evidence': ['edge: touches the left edge']}, '2026-12-01', 'r1', 'c-card')
-ok(fc['lane'] == 'tom' and fc['ask'] == 'decide' and fc['fyi'] and fc['id'] == 't-wanpause-rose-giddyup-r11' and not fc.get('auto') and not fc.get('start') and len(fc['choices']) == 2
+ok(wanbulk.is_family_move('deedee-wetfloor', {}, ROOT) and not wanbulk.is_family_move('tom-idle', {}, ROOT) and not wanbulk.is_family_move('t-feet', {}, ROOT),
+   'B21 is_family_move: Deedee Wet Floor yes, a standard pose and a test job no')
+fc = wanbulk.family_stop_card({'what': 'deedee-wetfloor', 'rev': 11, 'why': 'failed: edge', 'evidence': ['edge: touches the left edge']}, '2026-12-01', 'r1', 'c-card')
+ok(fc['lane'] == 'tom' and fc['ask'] == 'decide' and fc['fyi'] and fc['id'] == 't-wanpause-deedee-wetfloor-r11' and not fc.get('auto') and not fc.get('start') and len(fc['choices']) == 2
    and fc['choices'][0].endswith('(Recommended)') and len(fc['leads']) == 2 and '\u2014' not in json.dumps(fc) and fc['wan_card'] == 'c-card',
    'B21 a stopped family move gets one Tom decide card and no Claude card with auto or start', fc)
 
