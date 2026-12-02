@@ -19798,8 +19798,23 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/battle/bghd-13-studio-backlot-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796230653600,
+     "srv": "bghd-13-studio-backlot@20261202T140934",
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.941,
+     "qaFail": [
+      "f_text"
+     ]
+    }
+   ],
    "rejects": [],
    "id": "bghd-13-studio-backlot",
    "tab": "Battle",
