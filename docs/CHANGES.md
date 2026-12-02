@@ -1,3 +1,10 @@
+## 2026-12-02 (15): Art Library bake, stage-rose-lambylunge, stage-rose-backuplunge (`artbake1770`, made by the art-bake Action)
+
+- Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
+- stage-rose-lambylunge: stage object `rose/lambylunge` baked from art/raw/props/stage-rose-lambylunge-v1.png. rose/lambylunge prop pictures 1 box px 384 369 sheet (386, 371) in memory mb 0.57 kb 55
+- stage-rose-backuplunge: stage object `rose/backuplunge` baked from art/raw/props/stage-rose-backuplunge-v1.png. rose/backuplunge prop pictures 1 box px 384 371 sheet (386, 373) in memory mb 0.58 kb 43
+- Not seen on the phone yet. If something is stale, press RELOAD on the title screen first.
+
 ## 2026-12-02 (14): Art Library bake, stage-rose-fleeceburst, stage-rose-quiltbadge (`artbake1767`, made by the art-bake Action)
 
 - Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
