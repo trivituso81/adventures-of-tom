@@ -19221,6 +19221,38 @@
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02"
+  },
+  {
+   "id": "c-lambyhug3",
+   "tag": "lambyhug3",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Lamby Group Hug and Whoopee Trap: QA fix pass",
+   "next": "Applying the 7 QA fixes to Lamby Group Hug and the shared banner, spotlight and slot fixes to Mega Whoopee-Cushion Trap. No cutouts regenerated, no video files touched.",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Tom (08:17), attaching a surgical QA fix pass: \"The attached are fixes for roses lamby hug, capstone. I approve full repo access\". Seven fixes for Lamby Group Hug (banner clipping, party slots and Rose's step-out, overlapping shield pills, no sky drop, plushie scale and left clipping, coyote-time hold with one burst and no flashes, spotlight and dim cleanup); the shared banner, spotlight and slot fixes also go to Mega Whoopee-Cushion Trap."
+    }
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGjoGXe3tQKZai7h7D",
+    "opening": "\"The attached are fixes for roses lamby hug, capstone.\""
+   },
+   "prompt": {
+    "what": "Applies Tom's seven QA fixes to Rose's Lamby Group Hug and the shared banner, spotlight, slot and cleanup fixes to Mega Whoopee-Cushion Trap. No cutouts are regenerated and no video files are touched.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: engine fix where the cause is worked out in the session)",
+    "effort": "medium (the fixes are listed and the code is small)",
+    "text": "Read CLAUDE.md and claude/handoff-rules.md, then card c-lambyhug3 in data/board.json. Fix engine/b3-hug.js, engine/b3-whoopee.js and the Lamby Group Hug move file by the seven fixes in the card history (banner fits the viewport with right padding, party slots at least 110 px apart and Rose stepped out above allies with the spotlight on her, Tom's live battle_idle squeezed in place, shield pills 120 px apart, low ground hop with no sky drop, 60 percent plushie height inside the left edge with a ground contact shadow, a still coyote hold then one horizontal slam and one centered burst with no brightness flashes, and a guaranteed spotlight and dim fade-out). Apply the shared banner, spotlight and slot fixes to Mega Whoopee-Cushion Trap. Spend nothing, regenerate no cutouts, touch no video files. Your first push is the commit board: start c-lambyhug3. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
