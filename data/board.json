@@ -18286,7 +18286,7 @@
     }
    ],
    "gen": {
-    "want": true,
+    "want": false,
     "at": "2026-12-02T16:20:05Z",
     "ids": [
      "bghd-18-dinner-table"
@@ -18294,41 +18294,10 @@
     "est": 0.04,
     "mode": "review",
     "run": {
-     "state": "done",
-     "at": "2026-12-02T16:15:23Z",
-     "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46923633437",
-     "made": [
-      "bghd-18-dinner-table",
-      "bghd-29-grump-hollow"
-     ],
-     "already": [],
-     "skipped": [],
-     "failed": [],
-     "spent": 0.1,
-     "svc": {
-      "bghd-18-dinner-table": "xai",
-      "bghd-29-grump-hollow": "xai"
-     },
-     "qa": {
-      "bghd-18-dinner-table": {
-       "file": "results/bghd-18-dinner-table/20261202T161451.png",
-       "yes": 15,
-       "of": 16,
-       "failed": [
-        {
-         "id": "f_bg",
-         "q": "Does the background match what the prompt asks for (for a flat color background: one flat color with no gradient, floor, shadow band or scenery)?",
-         "why": "Complex detailed room scene, not flat color background"
-        }
-       ]
-      },
-      "bghd-29-grump-hollow": {
-       "file": "results/bghd-29-grump-hollow/20261202T161457.png",
-       "yes": 16,
-       "of": 16,
-       "failed": []
-      }
-     }
+     "state": "running",
+     "at": "2026-12-02T16:20:29Z",
+     "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46924561399",
+     "n": 1
     }
    }
   },
