@@ -168,6 +168,7 @@ Tom reviewed Rose's moves one at a time on 12-01; the rules he set, in force for
 - **The video stays simple:** the body and the held props, one action per clip. Everything else is drawn by the game (flights, glows, hearts, waves, tags). Anything extra in a video is risk.
 - **Game-drawn things must look right on every monster:** nothing stuck on a monster's body (its head moves inside its video); use the ground line or the screen.
 - **Capstones are full-screen experiences** (dim the battle, take over the screen, music, flashes, then return) and run the full 10 s.
+- **Every Capstone opens with the Ice Cream Fling banner** (Tom 12-02: "All capstones should have a banner like roses ice cream fling"): the engine adds it to every family Capstone (`b3gCapBanner`, engine/b3-stage.js, bust `<id>/bust` from `tools/clip-bake/make_bust.py`); a move whose own stage has a cut-in keeps its own. Rose's are handled on her own cards (`B3G_CAPBANNER.skip`). A new family member needs a bust. Test: `python3 -I tools/capbanner_test.py`.
 - **No overlap between vibes or kits** (no food outside Candy Crusher; no Capstone that repeats another kit's).
 - **Review one move at a time and wait for an explicit "go" before building**; a name pick is not approval of a set.
 

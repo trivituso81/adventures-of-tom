@@ -126,7 +126,9 @@ function bnWarm(P) {
   if(P.kind==='move'){ const an=typeof msAnswer==='function'?msAnswer('move:'+P.skill):null; if(an&&an.clip) ids.push(an.clip); }   // movebench11: the counter video is loaded before the run starts
   if(BN.answer&&P.kind==='move'&&B3.F) { const X=bnAnswerAct(B3.F); if(X&&X.A) { const ac=msClipOf('act:'+X.e.id+':'+X.A.id),wc=msWindClip(X.e.id,X.A.id); if(ac) ids.push(ac); if(wc) ids.push(wc); } }   // the answer's own videos are loaded before the run starts
   for(const id of ids) if(typeof b3cWant==='function') b3cWant(id,30000);
-  return ()=>ids.every(id=>!BCLIPS[id]||b3cReady(id))&&(!SR||b3gReady(SR))&&rows.every(r=>b3gReady(r));
+  const BU=P.kind==='move'&&typeof B3G_CAPBANNER!=='undefined'&&P.owner&&!B3G_CAPBANNER.skip.includes(P.owner)&&typeof B3_SKILLS!=='undefined'&&B3_SKILLS[P.skill]&&B3_SKILLS[P.skill].slot==='cap'?B3G.A[P.owner+'/bust']:null;   // capbanner1: a Capstone's banner bust is loaded before the run starts
+  if(BU) B3C.need.set('stage_'+BU.fk,performance.now()+30000);
+  return ()=>ids.every(id=>!BCLIPS[id]||b3cReady(id))&&(!SR||b3gReady(SR))&&rows.every(r=>b3gReady(r))&&(!BU||BU.atlas.ready);
 }
 const bnFightReady=()=>!(typeof paintedFightReady==='function'&&!paintedFightReady());
 

@@ -1841,6 +1841,12 @@
    "cmd": "python3 -I tools/battle_zones_test.py --quick",
    "group": "g1",
    "minutes": 1
+  },
+  {
+   "id": "capbanner_test",
+   "cmd": "python3 -I tools/capbanner_test.py",
+   "group": "g1",
+   "minutes": 3
   }
  ]
 }

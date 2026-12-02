@@ -608,10 +608,40 @@ function b3gDrawCutins(t) {
     if(c.story) { const A=B3G.A[c.asset],hh=A&&A.D&&A.D.w?c.size.w*A.D.h/A.D.w:c.size.h; if(!b3gDraw1(c.asset,px,y0+sk*.3+hh*.5,{w:c.size.w,h:hh},e*1000,{alpha:al})&&b3gPink()&&!B3G.A[c.asset]) b3gDrawPink({name:c.name,size:c.size},px,py,0,1,al); }   // icfinisher1: a bust stands inside the band, cut by its lower edge
     gfx.restore(); gfx.strokeStyle='#ffe7a8'; gfx.lineWidth=3; gfx.beginPath(); gfx.moveTo(-10,y0+sk); gfx.lineTo(586,y0-sk); gfx.moveTo(-10,y1+sk); gfx.lineTo(586,y1-sk); gfx.stroke();
     if(!c.story&&!b3gDraw1(c.asset,px,py,c.size,e*1000,{alpha:al})&&b3gPink()&&!B3G.A[c.asset]) b3gDrawPink({name:c.name,size:c.size},px,py,0,1,al);
-    if(c.text&&c.story) { gfx.save(); gfx.translate(384-(1-inq)*30,150); gfx.rotate(-.09); gfx.font='italic 900 34px Fraunces, Georgia, serif'; gfx.textAlign='center'; gfx.textBaseline='middle'; gfx.lineJoin='round'; gfx.strokeStyle='#3A2618'; gfx.lineWidth=7; gfx.strokeText(c.text,0,0); gfx.fillStyle=c.color; gfx.fillText(c.text,0,0); gfx.restore(); }   // storybook display lettering with the ink outline
+    if(c.text&&c.story) { gfx.save(); gfx.translate(384-(1-inq)*30,150); gfx.rotate(-.09); b3gCutinText(c.text,c.color); gfx.restore(); }   // storybook display lettering with the ink outline
     else if(c.text) b3Text(c.text,392,152-(1-inq)*10,c.color,3);
     gfx.restore();
   }
+}
+// capbanner1 (Tom 2026-12-02: "All capstones should have a banner like roses ice cream fling"): every family Capstone opens with the Ice Cream Fling cut-in (the same band, storybook
+// lettering, banner sound and 1.5 s), with the mover's bust (<id>/bust, cut from their approved Hero picture by tools/clip-bake/make_bust.py) and the move's name. The move itself starts
+// when the banner has gone (b3PlayMove in engine/b3-play.js waits for it). A move whose own stage already has a cut-in (Ice Cream Fling, Lamby Group Hug) keeps its own, and Rose's are left to her own cards.
+const B3G_CAPBANNER={dur:1.5,color:'#FFF6D6',h:182,skip:['rose']};   // h: the bust's height on the 576 x 324 stage, the height of Rose's proud bust in Ice Cream Fling
+function b3gCapBanner(head) {
+  try {
+    if(!head||head.t!=='act'||!head.src||head.src[0]==='f'||typeof B3_SKILLS==='undefined') return null;
+    const S=B3_SKILLS[head.id]; if(!S||S.slot!=='cap') return null;
+    const u=b3Unit(B3.F,head.src); if(!u||!u.id||B3G_CAPBANNER.skip.includes(u.id)) return null;
+    const asset=u.id+'/bust'; if(!B3G.A[asset]) return null;
+    const R=b3gRowFor(head),own=R&&[].concat(R.steps||[],(R.setpiece&&R.setpiece.steps)||[]).some(s=>s.do==='cutin'||s.beat==='cutin');
+    if(own) return null;
+    const n0=String(S.name||head.name||''),wrapped=/^[“"][^“”"]*[”"]$/.test(n0),text=(wrapped?n0.slice(1,-1):n0).toUpperCase();   // quotes come off only when they wrap the whole name ("Michael, Grab the Kids!")
+    return {asset,text,dur:B3G_CAPBANNER.dur};
+  } catch(e) { return null; }
+}
+const b3gCapBannerReady=CB=>{ const A=B3G.A[CB.asset]; B3C.need.set('stage_'+A.fk,performance.now()+B3G_KEEP); return !!A.atlas.ready; };
+function b3gCapBannerShow(CB) {
+  const A=B3G.A[CB.asset],h=B3G_CAPBANNER.h; b3Sfx('banner');
+  B3G.cutins.push({t0:B3P.t,dur:CB.dur,asset:CB.asset,name:CB.text,text:CB.text,story:true,color:B3G_CAPBANNER.color,size:{w:h*A.D.w/A.D.h,h}});
+}
+// capbanner1: the storybook lettering of a cut-in, on one line at 34 px when it fits (Ice Cream Fling does), else on two lines, each as large as fits, never under 18 px.
+function b3gCutinText(text,color) {
+  const MAX=372,font=px=>'italic 900 '+px+'px Fraunces, Georgia, serif';
+  gfx.font=font(34); let lines=[text];
+  if(gfx.measureText(text).width>MAX) { const w=text.split(' '); let best=null; for(let i=1;i<w.length;i++) { const a=w.slice(0,i).join(' '),b=w.slice(i).join(' '),m=Math.max(gfx.measureText(a).width,gfx.measureText(b).width); if(!best||m<best.m) best={a,b,m}; } if(best) lines=[best.a,best.b]; }
+  const wide=Math.max(...lines.map(l=>gfx.measureText(l).width)),px=Math.max(18,Math.min(34,Math.floor(34*MAX/Math.max(1,wide))));
+  gfx.font=font(px); gfx.textAlign='center'; gfx.textBaseline='middle'; gfx.lineJoin='round'; gfx.strokeStyle='#3A2618'; gfx.lineWidth=Math.max(4,Math.round(px*7/34));
+  const gap=px*1.08; lines.forEach((l,i)=>{ const y=(i-(lines.length-1)/2)*gap; gfx.strokeText(l,0,y); gfx.fillStyle=color; gfx.fillText(l,0,y); });
 }
 function b3gHopOf(key,t) { let h=0; for(const o of B3G.hops) if(o.key===key&&t>=o.t0&&t<o.t0+o.dur) h+=o.px*Math.sin(Math.PI*(t-o.t0)/o.dur); return h; }
 function b3gDrawGlows(t) {

@@ -141,6 +141,7 @@ function b3Select(i) {
   const e=B3.deck[i]; B3.sel=i; B3.look=null; B3.note=''; B3.sheet=null; b3AimDefault(e); b3Sfx('move');
   const MC=e.S?msClipOf('move:'+e.S.id):null; if(MC) { b3cWant(MC,12000); b3cWant(b3cOf(B3.actor.id,'run'),12000); }   // start loading the move's clip while the player reads it
   if(e.S&&typeof b3gWarmMove==='function') b3gWarmMove('move:'+e.S.id);   // ownclips2: and the clips of every part of an assembled move
+  if(e.S&&e.S.slot==='cap'&&B3.actor&&typeof B3G!=='undefined'&&B3G.A[B3.actor.id+'/bust']) B3C.need.set('stage_'+B3G.A[B3.actor.id+'/bust'].fk,performance.now()+12000);   // capbanner1: and the Capstone banner's bust
   b3Render();
 }
 // The second tap, Enter or A: use the highlighted move on its aim.

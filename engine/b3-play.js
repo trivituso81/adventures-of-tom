@@ -348,6 +348,10 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Famil
   const RU=head.t==='act'?b3Unit(B3.F,head.src):null,rid=RU&&RU.side==='party'?b3cOf(RU.id,'run'):null;
   if(rid&&!b3cReady(rid)&&(waited||0)<B3C.waitMax) { b3cWant(rid,8000); b3After(.1,()=>b3PlayMove(beats,done,mid,(waited||0)+.1)); return; }
   if(head.t==='telegraph') { for(const b of beats) if(b.t!=='over') b3Show(b); B3P.fa[head.src].hold=B3P.t+.8; b3After(1.15,done); return; }
+  // capbanner1: a family Capstone opens with its banner (engine/b3-stage.js b3gCapBanner); the move starts when the banner has gone. Its bust waits to load like a clip, 2.5 s at most, then the banner is skipped.
+  if(!head.capb&&typeof b3gCapBanner==='function') { const CB=b3gCapBanner(head);
+    if(CB) { if(!b3gCapBannerReady(CB)&&(waited||0)<B3C.waitMax) { b3After(.1,()=>b3PlayMove(beats,done,mid,(waited||0)+.1)); return; }
+      head.capb=true; if(b3gCapBannerReady(CB)) { b3gCapBannerShow(CB); b3After(CB.dur,()=>b3PlayMove(beats,done,mid,waited)); return; } } }
   const pre=beats.filter(b=>b.g==='pre'),post=beats.filter(b=>b.g==='post'&&b.t!=='over'),swings=beats.filter(b=>b.t==='swing');
   // Reactions, each a group of beats that share a `g` ('r0', 'r1'...), and what the turn's end wrote ('end').
   const reacts=[],tail=beats.filter(b=>b.g==='end'&&b.t!=='over');
