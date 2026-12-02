@@ -17723,7 +17723,7 @@
    "id": "c-bghd1",
    "tag": "bghd1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Areas",
    "night": false,
    "title": "Battle backgrounds: HD set and one ground rule",
@@ -17743,6 +17743,10 @@
     {
      "d": "2026-12-02",
      "t": "Measured the storybook battle screen: feet land 46% to 81% down and the narrow Duo shows only the middle 72% of the picture; the old pictures put water or wall in the top half of that zone. Shipped bghd1: rule, 30 prompts, zone test, overlay tool, spec claude/battle-background-spec.md."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as bghd1: new HD prompts for all 30 battle backgrounds on one rule: top third backdrop, bottom two thirds walkable ground"
     }
    ],
    "prompt": {
@@ -17754,7 +17758,8 @@
     "effort": "medium (the set and the rules are known)",
     "text": "Read CLAUDE.md, card c-bghd1 in data/board.json and claude/battle-background-spec.md, then finish what the card's next step says is left. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-bghd-gen"
+   "after": "t-bghd-gen",
+   "done": "2026-12-02"
   },
   {
    "id": "c-rowcol1",
@@ -18046,6 +18051,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGq3n1yeZXNuPRp7yK",
+   "title": "Battle backgrounds: HD set and one ground rule",
+   "first": "2026-12-02T00:06:22-08:00",
+   "last": "2026-12-02T00:16:27-08:00",
+   "tags": [
+    "bghd1"
+   ],
+   "cards": [
+    "c-bghd1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFtEjWHNhNL3qVCe95",
    "title": "Write chapter 10 script from scratch",
    "first": "2026-12-01T23:42:43-08:00",
@@ -18133,16 +18150,6 @@
    ],
    "cards": [
     "c-rowcol1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGq3n1yeZXNuPRp7yK",
-   "title": "Battle backgrounds: HD set and one ground rule",
-   "first": "2026-12-02T00:06:22-08:00",
-   "last": "2026-12-02T00:06:22-08:00",
-   "tags": [],
-   "cards": [
-    "c-bghd1"
    ]
   },
   {
@@ -26580,8 +26587,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "688bf0af9dda1611835dcb61d21bd05aab298cec",
- "synced_at": "2026-12-02T08:15:37+00:00",
+ "synced": "654f8f008f69b854d2178de2391b2d45ea70b918",
+ "synced_at": "2026-12-02T08:17:25+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
