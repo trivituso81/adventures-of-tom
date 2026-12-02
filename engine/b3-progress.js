@@ -196,6 +196,17 @@ function b3AwardVp(id,L,vp) {
   if(L.pocket) give(L.pocket,Math.max(0,Math.round(vp*B3_RULES.pocketVp)));
   return out;
 }
+// learnup1 (Tom 2026-12-02: "When a vibe increase causes an ability to be unlocked, it should be announced in the victory interstitial"):
+// what the Rank ups of one award open, in ladder order, as {kind, name, vibe}. Only rows that work in a fight (`built`); a Skill whose row is
+// not written yet is not announced.
+function b3Learned(ranks) {
+  const out=[];
+  for(const r of ranks||[]) { const V=B3_VIBES[r.vibe]; if(!V) continue;
+    for(const x of b3Ladder(V,r.to)) if(x.built&&x.rank>r.from&&x.rank<=r.to) out.push({kind:x.kind,name:x.name,vibe:V.name}); }
+  return out;
+}
+// The line the victory card shows for one of them.
+function b3LearnText(x) { return x.kind==='cap'?'Learned the Capstone '+x.name+'!':x.kind==='quirk'?'New Quirk: '+x.name+'!':x.kind==='trait'?'New Trait: '+x.name+'!':'Learned '+x.name+'!'; }
 // Everyone in a book earns, in the party or on the bench. Returns {<member id>: what b3AwardVp returned}.
 function b3AwardAll(book,vp) { const out={}; for(const id in book) if(b3HasKit(id)&&book[id]) out[id]=b3AwardVp(id,book[id],vp); return out; }
 

@@ -100,13 +100,16 @@ function b3sAward(F) {
     const r=R[m.id]; if(!r) continue;
     const ups=r.ranks.map(x=>B3_VIBES[x.vibe].name+' '+x.to);
     m.vp='+'+plan.vp+' VP'+(ups.length?'  RANK UP: '+ups.join(', '):'');
+    m.learn=b3Learned(r.ranks).map(b3LearnText);   // learnup1: shown under the VP line, JRPG style
   }
+  // learnup1: the bench earns too, so a bench member's new move is announced under the rows.
+  const bench=[]; for(const id in R) if(!members.some(m=>m.id===id)) { const p=memberById(id); for(const x of b3Learned(R[id].ranks)) bench.push((p?p.name:id)+' '+b3LearnText(x).replace(/^L/,'l').replace(/^New /,'has a new ')); }
   let drop=null;
   const dr=d.drop;
   if(dr&&Math.random()<dr.chance&&!(dr.once&&b6Owned(dr.id))) { bag.push(dr.id); const put=typeof autoGear==='function'?autoGear():[]; drop={id:dr.id,name:(items[dr.id]||{}).name||dr.id,msg:put.length?((dr.msg||'')+' '+put.join(' ')).trim():dr.msg}; }   // winitem1: the item shows on the victory card (b7ShowCard), not on its own banner
   const many=F.foes.length>1&&F.foes.every(f=>f.id===F.foes[0].id),def=MONSTERS[F.foes[0].id]||{};
   const line=many?'The '+(def.name||F.foes[0].D.name)+'s melt back into the mud. Politely.':(def.die||F.foes[0].D.name+' goes down.');
-  B3S.card={title:'VICTORY',line,xp:gain,purse,calm:0,drop,members,heart:null,puddle:false,foot:B3_FORECAST.combos+' '+Math.round(F.ruckus||0)+'%'};
+  B3S.card={title:'VICTORY',line,xp:gain,purse,calm:0,drop,members,heart:null,puddle:false,foot:B3_FORECAST.combos+' '+Math.round(F.ruckus||0)+'%',learnBench:bench};
   // A boss whose fall is quiet (`quietEnd` on its row: chapter 16's Marlowe, the tragedy chapter, as Battle 2's win does in data/ch16-battle.js): the sound goes off before the win
   // sound plays (b3Finish calls this award first), and the card has no title. The story's aftermath scene switches the sound back on (ch16QuietOff).
   if(F.foes.some(f=>f.D&&f.D.quietEnd)&&typeof ch16QuietOn==='function') { ch16QuietOn(); B3S.card.title='...'; }

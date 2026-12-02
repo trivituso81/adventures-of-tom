@@ -1,3 +1,13 @@
+## learnup1 (2026-12-02): a new move from a Vibe Rank up is announced on the victory card
+
+Tom (12-02): "When a vibe increase causes an ability to be unlocked, it should be announced in the victory interstitial as in typical iron fashion" (read as JRPG fashion).
+
+- engine/b3-progress.js `b3Learned`: what a fight's Rank ups open (Skills, Capstones, Quirks, Traits from `b3Ladder`, only rows that work in a fight); `b3LearnText` writes the line ("Learned Crunchy Sugar-Cube Pop!", "Learned the Capstone ...!", "New Quirk: ...!").
+- engine/b3-story.js `b3sAward`: each fighter's lines go under their VP line; a bench member who earned a move gets a line under the rows ("Amy learned Pace-Partner Run!").
+- engine/feel.js `b7ShowCard`: after the XP bars, each line pops in, one after another, with the fanfare. A card that announces a move waits for a tap; one with nothing to read still closes by itself.
+- Battle 3 story fights only (Battle 2 has no Vibes).
+- Test: `python3 -I tools/learnup_test.py` plays a real story fight with Grace and a bench member one point short of Rank 2, portrait and landscape, plus a fight with no Rank up (16 checks pass; frames learnup-*.png). winitem_test passes. Not from this build and failing on main too: b3_test s4 (the old Vibes overlay) and the night manifest row for battle_zones_test.
+- Card c-learnup1; Tom checks it on the phone with t-learnupplay.
 ## bghd1b (2026-12-02): battle backgrounds: 23 of 30 pass the zone check, 7 rejected by Claude and remade with one fix each; baked at the real 2816 x 1584
 
 Card t-bghd-gen. Tom (12-02 06:04): "I approve for you to generate all 30 on your own". Claude started the art-gen run (commit "board: generate t-bghd-gen", run 46898663559, 30 made, $1.45 spent, no failures).

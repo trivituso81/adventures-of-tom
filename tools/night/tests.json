@@ -946,6 +946,12 @@
    "minutes": 3
   },
   {
+   "id": "learnup_test",
+   "cmd": "python3 -I tools/learnup_test.py",
+   "group": "g4",
+   "minutes": 2
+  },
+  {
    "id": "questbanner_test",
    "cmd": "python3 -I tools/questbanner_test.py",
    "group": "g4",

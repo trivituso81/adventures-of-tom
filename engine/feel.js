@@ -298,13 +298,14 @@ function b7ShowCard(R,done) {
       '<div class="b7-who"><div class="b7-top"><b>'+btEsc(m.name.toUpperCase())+'</b><span class="b7-lv">Lv '+m.lvl0+'</span><span class="b7-up" hidden>LEVEL UP!</span>'+''+'<em>+'+R.xp+' XP</em></div>'+
       '<div class="b7-xp"><i style="width:'+pct(m.lvl0,m.xp0)+'%"></i></div>'+
       (m.vp?'<div class="b7-vp">'+btEsc(m.vp)+'</div>':'')+   // Battle 3 story fights: the Vibe Points this person earned (engine/b3-story.js)
+      (m.learn||[]).map(t=>'<div class="b7-learn" hidden>★ '+btEsc(t)+'</div>').join('')+   // learnup1: a move the Rank up opened
       ((m.rw&&m.rw.length)?'<div class="b7-rw" hidden>'+b7RewardCards(m.rw)+'</div>':'')+'</div></div>';
   }).join('');
   const loot=['<div class="b7-coins"><span class="b7-coin"></span>+'+R.purse+' Pocket Coins'+(R.calm?' <small>Kindness bonus</small>':'')+'</div>'];
   if(R.puddle) loot.push('<div class="b7-note">Nara left a happy puddle. Good girl. Mostly.</div>');
   if(R.stamp) loot.push('<div class="b7-note gold">★ New rewards to spend! Menu, then STAMPS.</div>');
   c.innerHTML='<div class="b7-cbox'+(R.drop&&items[R.drop.id]?' has-item':'')+'" role="dialog" aria-label="Victory"><div class="b7-ttl'+(R.calm&&/KIND/.test(R.title)?' kind':'')+'">'+btEsc(R.title)+'</div>'+
-    '<div class="b7-line">'+btEsc(R.line||'')+'</div><div class="b7-rows">'+rows+'</div><div class="b7-loot">'+loot.join('')+'</div>'+b7ItemSeg(R.drop)+
+    '<div class="b7-line">'+btEsc(R.line||'')+'</div><div class="b7-rows">'+rows+(R.learnBench||[]).map(t=>'<div class="b7-learn bench" hidden>★ '+btEsc(t)+'</div>').join('')+'</div><div class="b7-loot">'+loot.join('')+'</div>'+b7ItemSeg(R.drop)+
     '<div class="b7-foot"><span>'+btEsc(R.foot||'HEART '+R.heart+'%')+'</span><span class="b7-tap">Tap to continue</span></div></div>';
   c.hidden=false;
   const tile=c.querySelector('.b7-itile'); if(tile&&typeof pbItemIcon==='function') tile.replaceChildren(pbItemIcon(R.drop.id));
@@ -321,8 +322,13 @@ function b7ShowCard(R,done) {
       bar.style.transition='width .45s ease-out'; bar.style.width=pct(m.lvl1,m.xp1)+'%';
     },900+i*220));
   });
+  // learnup1: after the bars, each new move pops in with the fanfare, one after another (the JRPG "learned" moment).
+  const learns=[...c.querySelectorAll('.b7-learn')],at=1500+R.members.length*220;
+  learns.forEach((el,k)=>T.push(setTimeout(()=>{ el.hidden=false; el.classList.add('pop'); if(k===0) sfx.fanfare(); },at+k*450)));
   // winitem1: an item won is read on the card, so the card holds until the player taps (the old ITEM GAINED banner held too) and plays the item jingle.
+  // learnup1: a card that announces a new move holds too.
   if(R.drop&&items[R.drop.id]) { if(typeof pbSound!=='undefined') T.push(setTimeout(()=>pbSound.item(),450)); }
+  else if(learns.length) {}
   else T.push(setTimeout(()=>b7CloseCard(true),B7.auto?3000:6500));
 }
 // winitem1 (Tom 2026-12-01): "I want all of the information and the graphics in the interstitial to be merged into the XP and VP victory

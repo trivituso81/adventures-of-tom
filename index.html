@@ -757,6 +757,10 @@ html.landscape .bp .b2-x small,html.landscape .bp-mid small{font-size:8px}html.l
 .b7-xp{height:7px;border:1px solid #000;background:var(--w-deep);margin-top:3px}
 .b7-xp i{display:block;height:100%;width:0;background:#c9a24d}
 .b7-vp{margin-top:3px;font-size:10px;font-weight:800;letter-spacing:.3px;color:#9fe3ff}   /* Battle 3 story fights: Vibe Points on the victory card */
+.b7-learn{margin-top:3px;font-size:12px;font-weight:900;color:#ffe08a;text-shadow:0 0 8px #ffd25a66}   /* learnup1: a move a Rank up opened */
+.b7-learn.bench{margin:4px 0 0 2px}
+.b7-learn.pop{animation:b7learn .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes b7learn{0%{opacity:0;transform:scale(.6) translateX(-8px)}100%{opacity:1;transform:none}}
 .b7-row.lvup .b7-xp i{background:#ffe08a}
 .b7-loot{margin-top:10px;padding-top:8px;border-top:1px solid #ffffff1f;display:grid;gap:5px;font-size:12px}
 .b7-coins{font-weight:800;color:#ffd24a;display:flex;align-items:center;gap:6px}

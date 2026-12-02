@@ -18334,14 +18334,16 @@
    "theme": "Battle System",
    "night": false,
    "title": "New moves from a Vibe Rank up show on the victory card",
-   "blocks": [],
+   "blocks": [
+    "t-learnupplay"
+   ],
    "created": "2026-12-02",
    "changed": "2026-12-02",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukDv4KJ5s86YDGTurXZ",
     "opening": "Tom: \"When a vibe increase causes an ability to be unlocked, it should be announced in the victory interstitial as in typical iron fashion\""
    },
-   "next": "Building: when Vibe Points from a fight raise a Vibe's Rank and that opens a Skill, Capstone, Quirk or Trait, the victory card shows \"Grace learned ...!\" lines that pop in with a fanfare, JRPG style.",
+   "next": "Built in build learnup1: a Skill, Capstone, Quirk or Trait opened by a Vibe Rank up now shows on the VICTORY card as a gold \"Learned ...!\" line under that person's VP, popping in with a fanfare; bench members' new moves show under the rows. The card waits for a tap when it has one. Waits on Tom card t-learnupplay.",
    "prompt": {
     "what": "Announces moves opened by a Vibe Rank up on the victory card.",
     "before": [
@@ -18359,8 +18361,13 @@
     {
      "d": "2026-12-02",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Built learnup1: b3Learned and b3LearnText in engine/b3-progress.js, shown by b7ShowCard. tools/learnup_test.py passes portrait and landscape."
     }
-   ]
+   ],
+   "after": "t-learnupplay"
   },
   {
    "id": "t-lambyhugplay",
@@ -18777,6 +18784,26 @@
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02"
+  },
+  {
+   "id": "t-learnupplay",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle System",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "title": "Check new moves are announced on the victory card",
+   "next": "Build learnup1. Open the game on your iPhone, press RELOAD on the title screen, and win story fights until someone's Vibe ranks up (the card says RANK UP). Check: a gold line like \"Learned Crunchy Sugar-Cube Pop!\" pops in under that person with a fanfare, and the card waits for your tap. If anything is off, tap Something is wrong and name it.",
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Added by c-learnupplay's builder c-learnup1 (build learnup1)."
+    }
+   ]
   }
  ],
  "sessions": [
