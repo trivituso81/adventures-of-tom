@@ -17185,6 +17185,34 @@
    "changed": "2026-12-01",
    "reruns": 1,
    "rerun_at": "2026-12-02T02:46:32+00:00"
+  },
+  {
+   "id": "c-nerdstoss5",
+   "tag": "nerdstoss5",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "title": "Nerds Toss: Strawberry and Lemon said sooner",
+   "next": "Strawberry and Lemon now said at their toss's release. Shipped as nerdstoss5.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (18:41): \"strawberry and lemon voices need to happen more tightly together after grape - currenlty they are lagging behidn the aniamtion\". Lines moved from the landing to the release of their toss; Grape unchanged."
+    }
+   ],
+   "prompt": {
+    "what": "Makes Strawberry and Lemon of Nerds Toss be said sooner (done and shipped).",
+    "before": [
+     "Nothing: this card is finished."
+    ],
+    "model": "Claude Sonnet 5.5 (row B)",
+    "effort": "medium (steps are known)",
+    "text": "Card c-nerdstoss5 is shipped as build nerdstoss5; nothing to do. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [

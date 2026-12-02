@@ -1,3 +1,6 @@
+## nerdstoss5 (2026-12-01): Strawberry and Lemon are said at the toss, not the landing
+
+Card c-nerdstoss5. Tom (18:41): "strawberry and lemon voices need to happen more tightly together after grape - currenlty they are lagging behidn the aniamtion". In `data/moves/move-the-floor-is-lava.json` (rev 16) the `say` steps of Strawberry and Lemon are at `toss2.release` and `toss3.release` (2.85 s and 3.71 s) instead of 0.42 s after, at the landing (3.30 s and 4.15 s). Grape is unchanged (2.43 s). Same lines, same words, so no recording is lost.
 ## icfbanner1 (2026-12-01): Ice Cream Fling: the banner stays 1.5 seconds with a new banner sound, the words sit beside the monster, the line starts when Rose opens her mouth
 
 Card c-icfbanner. Tom (12-01 18:35): "ice cream fling banner needs to remain for 1.5 seconds after it appears". Tom (18:40): "the words that appear above the monster are hidden by the turn order ribbon. they need to beside the monster not above it. the \"ice cream for everybody\" should begin as soon as Rose's mouth opens. we also need a cool sound effect for this and all capstone banners".

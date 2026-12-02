@@ -59,7 +59,7 @@ with sync_playwright() as pw:
     fl = [s for s in c['stage'] if s['do'] == 'fly']
     check('Nerds Toss: three Nerds fly, one at each release', [s['id'] for s in fl] == ['nerd1', 'nerd2', 'nerd3'] and all(abs(fl[i]['t'] - mc['toss%d.release' % (i + 1)]) < .1 for i in range(3)), (fl, mc))
     check('Nerds Toss: a freeze and a knock at each landing, the third with a shake', len(steps_of(c, 'freeze')) == 3 and len(steps_of(c, 'foe')) == 3 and len(steps_of(c, 'shake')) >= 1 and min(steps_of(c, 'shake')) > steps_of(c, 'freeze')[2] - .05, c['stage'])
-    check('Nerds Toss: the four lines are said (Have some Nerds, then one per toss, each after its landing)', len(steps_of(c, 'say')) == 4 and steps_of(c, 'say')[1] >= steps_of(c, 'freeze')[0] and steps_of(c, 'say')[3] >= steps_of(c, 'freeze')[2], steps_of(c, 'say'))
+    check('Nerds Toss: the four lines are said (Have some Nerds, Grape at the first landing, Strawberry and Lemon at the release of their toss so the voice keeps up, nerdstoss5)', len(steps_of(c, 'say')) == 4 and steps_of(c, 'say')[1] >= steps_of(c, 'freeze')[0] and all(abs(steps_of(c, 'say')[i] - mc['toss%d.release' % i]) < .06 for i in (2, 3)), (steps_of(c, 'say'), mc))
     check('Nerds Toss: 4 to 5 s long (the first skill target and limit is 5 s, Tom 2026-12-01)', 4 <= c['len'] <= 5, c['len'])
     # candystagea: Chocolate Sharesies, built from Tom's own clips of Rose and Ms. Cathy (a guest of the move, not a party member)
     CS = 'move:giddyup_tata_launch'; e = pg.evaluate('(id)=>B3BENCH.golden(id)', CS); me = e['run']['marks']; he = [x['t'] for x in e['beats'] if x['b'] == 'hit']

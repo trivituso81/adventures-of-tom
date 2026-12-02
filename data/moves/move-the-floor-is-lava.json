@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:the_floor_is_lava",
- "rev": 15,
+ "rev": 16,
  "live": {
   "body": {
    "motion": "strike"
@@ -481,10 +481,7 @@
       "for_hit": 2
      },
      {
-      "at": {
-       "step": "nerd2",
-       "plus": 0.42
-      },
+      "at": "toss2.release",
       "do": "say",
       "kind": "nerds_strawberry"
      },
@@ -618,10 +615,7 @@
       ]
      },
      {
-      "at": {
-       "step": "nerd3",
-       "plus": 0.42
-      },
+      "at": "toss3.release",
       "do": "say",
       "kind": "nerds_lemon"
      },
@@ -808,6 +802,12 @@
    "at": "2026-12-01T16:40:00-08:00",
    "by": "claude",
    "what": "nerdstoss4: Tom (16:30) the actual Nerds are too big: size .26 to .20"
+  },
+  {
+   "rev": 16,
+   "at": "2026-12-01T18:50:00-08:00",
+   "by": "claude",
+   "what": "nerdstoss5: Tom (18:41) strawberry and lemon voices lag behind the animation after grape: they are now said at their toss's release (was the landing, 0.42 s later)"
   }
  ]
 }

@@ -10907,6 +10907,7 @@
     "marks": {
      "present.box": 0.402,
      "present.line": 0.804,
+     "present.start": 0,
      "putaway.gone": 4.162,
      "putaway.start": 3.894,
      "toss1.release": 1.995,
@@ -10970,6 +10971,15 @@
    "stage": [
     {
      "amp": null,
+     "do": "say",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.017,
+     "text": null
+    },
+    {
+     "amp": null,
      "do": "pop",
      "dur": null,
      "id": null,
@@ -10984,15 +10994,6 @@
      "id": null,
      "sfx": "pickup",
      "t": 0.433,
-     "text": null
-    },
-    {
-     "amp": null,
-     "do": "say",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 0.833,
      "text": null
     },
     {
@@ -11105,6 +11106,15 @@
     },
     {
      "amp": null,
+     "do": "say",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 2.883,
+     "text": null
+    },
+    {
+     "amp": null,
      "do": "pop",
      "dur": null,
      "id": null,
@@ -11168,15 +11178,6 @@
     },
     {
      "amp": null,
-     "do": "say",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 3.3,
-     "text": null
-    },
-    {
-     "amp": null,
      "do": "fly",
      "dur": null,
      "id": "nerd3",
@@ -11190,6 +11191,15 @@
      "dur": null,
      "id": null,
      "sfx": "whoosh",
+     "t": 3.733,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "say",
+     "dur": null,
+     "id": null,
+     "sfx": null,
      "t": 3.733,
      "text": null
     },
@@ -11276,15 +11286,6 @@
     },
     {
      "amp": null,
-     "do": "say",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 4.15,
-     "text": null
-    },
-    {
-     "amp": null,
      "do": "pop",
      "dur": null,
      "id": null,
@@ -11303,6 +11304,10 @@
     }
    ],
    "ticks": [
+    {
+     "name": "present.start",
+     "t": 0.017
+    },
     {
      "name": "present.box",
      "t": 0.419
