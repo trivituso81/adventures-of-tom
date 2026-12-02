@@ -18219,6 +18219,19 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGq3n1yeZXNuPRp7yK",
+   "title": "Battle backgrounds: HD set and one ground rule",
+   "first": "2026-12-02T00:06:22-08:00",
+   "last": "2026-12-02T06:05:40-08:00",
+   "tags": [
+    "bghd1"
+   ],
+   "cards": [
+    "c-bghd1",
+    "t-bghd-gen"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukCrK53rDdyT4MDuhUT",
    "title": "Lamby Group Hug: a 6.8 s three-act finisher from cutouts",
    "first": "2026-12-01T23:55:48-08:00",
@@ -18278,18 +18291,6 @@
    ],
    "cards": [
     "c-ch6write"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGq3n1yeZXNuPRp7yK",
-   "title": "Battle backgrounds: HD set and one ground rule",
-   "first": "2026-12-02T00:06:22-08:00",
-   "last": "2026-12-02T00:16:27-08:00",
-   "tags": [
-    "bghd1"
-   ],
-   "cards": [
-    "c-bghd1"
    ]
   },
   {
@@ -26796,8 +26797,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "ef609eb327fc3aa8f7262cb62e7e99751adb0efc",
- "synced_at": "2026-12-02T14:04:02+00:00",
+ "synced": "db50e95b41eb9cc22c15ca14f28d164228256581",
+ "synced_at": "2026-12-02T14:06:04+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
