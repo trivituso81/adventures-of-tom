@@ -46,5 +46,11 @@
 #battle.v3 .b7-coin{background:var(--gold);box-shadow:inset 0 0 0 1.5px var(--goldink)}
 #battle.v3 .b7-note{color:var(--soft)}
 #battle.v3 .b7-note.gold{color:var(--goldink)}
+#battle.v3 .b7-item{border-top:1.5px solid var(--rule)}
+html.landscape #battle.v3 .has-item>.b7-item{border-top:0;border-left:1.5px solid var(--rule)}
+#battle.v3 .b7-ihead,#battle.v3 .b7-irows dt{color:var(--goldink);font-family:var(--text);font-weight:700}
+#battle.v3 .b7-iname{font:800 18px/1.1 var(--disp);color:var(--ink)}
+#battle.v3 .b7-idesc,#battle.v3 .b7-inote{color:var(--soft)}
+#battle.v3 .b7-irows dd{color:var(--ink);font-size:13px}
 #battle.v3 .b7-foot{font:600 13px var(--text);letter-spacing:0;color:var(--soft)}
 #battle.v3 .b7-tap{color:var(--soft)}

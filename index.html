@@ -763,6 +763,25 @@ html.landscape .bp .b2-x small,html.landscape .bp-mid small{font-size:8px}html.l
 .b7-coins small{color:#ff9ac0;font-weight:800;font-size:10px}
 .b7-coin{flex:none;width:12px;height:12px;border-radius:50%;background:#ffd24a;box-shadow:0 0 0 1px #000,inset -2px -2px 0 #c99a20}
 .b7-note{color:var(--ink-dim)}.b7-note.gold{color:#ffe08a;font-weight:800}
+/* winitem1: an item won in the fight is the victory card's last section (engine/feel.js b7ItemSeg), the ITEM GAINED banner's contents */
+.b7-item{margin-top:10px;padding-top:9px;border-top:1px solid #ffffff1f;display:grid;grid-template-columns:72px minmax(0,1fr);grid-template-areas:"head head" "tile title" "desc desc" "rows rows" "note note";column-gap:10px;row-gap:6px;align-items:center;text-align:left}
+.b7-ihead{grid-area:head;font-size:10px;font-weight:900;letter-spacing:.12em;color:#ffe08a}
+.b7-itile{grid-area:tile;width:72px;aspect-ratio:1;border-radius:10px;border:2px solid #c9a24a;background:radial-gradient(#fffdf6,#f6e7c3);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.b7-itile .pb-pic{width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 2px 2px #0004)}
+.b7-itile .pb-emoji{font-size:40px;line-height:1}
+.b7-ititle{grid-area:title;display:flex;flex-direction:column;gap:5px;min-width:0}
+.b7-iname{font-size:18px;font-weight:900;line-height:1.1}
+.b7-itype{align-self:flex-start;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff8e6;background:#8a6420;border-radius:999px;padding:2px 8px}
+.b7-idesc{grid-area:desc;font-size:12px;line-height:1.3;font-style:italic;color:var(--ink-dim)}
+.b7-irows{grid-area:rows;margin:0;display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:4px}
+.b7-irows:empty{display:none}
+.b7-irows dt{font-size:10px;font-weight:900;letter-spacing:.08em;color:#ffe08a;padding-top:.15em;white-space:nowrap}
+.b7-irows dd{margin:0;font-size:12px;line-height:1.3}
+.b7-inote{grid-area:note;font-size:11px;line-height:1.3;color:var(--ink-dim)}
+/* landscape: the phone is too short for the section under the card, so it sits beside the card's own content (which keeps its layout) */
+html.landscape .b7-cbox.has-item{width:min(800px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);grid-template-areas:"ttl item" "line item" "rows item" "loot item" "foot item";column-gap:16px;align-content:start}
+html.landscape .has-item>.b7-ttl{grid-area:ttl}html.landscape .has-item>.b7-line{grid-area:line}html.landscape .has-item>.b7-rows{grid-area:rows}html.landscape .has-item>.b7-loot{grid-area:loot}html.landscape .has-item>.b7-foot{grid-area:foot}
+html.landscape .has-item>.b7-item{grid-area:item;align-self:start;margin-top:0;padding-top:0;padding-left:14px;border-top:0;border-left:1px solid #ffffff1f}
 .b7-foot{display:flex;justify-content:space-between;margin-top:10px;font-size:10px;font-weight:800;letter-spacing:.8px;color:#ff9ac0}
 .b7-tap{color:var(--ink-dim);animation:blink 1.2s steps(2,end) infinite}
 @keyframes b7pop{from{transform:scale(1.5);opacity:.4}to{transform:scale(1);opacity:1}}

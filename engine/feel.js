@@ -301,13 +301,13 @@ function b7ShowCard(R,done) {
       ((m.rw&&m.rw.length)?'<div class="b7-rw" hidden>'+b7RewardCards(m.rw)+'</div>':'')+'</div></div>';
   }).join('');
   const loot=['<div class="b7-coins"><span class="b7-coin"></span>+'+R.purse+' Pocket Coins'+(R.calm?' <small>Kindness bonus</small>':'')+'</div>'];
-  if(R.drop) loot.push('<div class="b7-drop">'+btEsc(((items[R.drop.id]||{}).icon||'')+' Found: '+R.drop.name)+'</div>');
   if(R.puddle) loot.push('<div class="b7-note">Nara left a happy puddle. Good girl. Mostly.</div>');
   if(R.stamp) loot.push('<div class="b7-note gold">★ New rewards to spend! Menu, then STAMPS.</div>');
-  c.innerHTML='<div class="b7-cbox" role="dialog" aria-label="Victory"><div class="b7-ttl'+(R.calm&&/KIND/.test(R.title)?' kind':'')+'">'+btEsc(R.title)+'</div>'+
-    '<div class="b7-line">'+btEsc(R.line||'')+'</div><div class="b7-rows">'+rows+'</div><div class="b7-loot">'+loot.join('')+'</div>'+
+  c.innerHTML='<div class="b7-cbox'+(R.drop&&items[R.drop.id]?' has-item':'')+'" role="dialog" aria-label="Victory"><div class="b7-ttl'+(R.calm&&/KIND/.test(R.title)?' kind':'')+'">'+btEsc(R.title)+'</div>'+
+    '<div class="b7-line">'+btEsc(R.line||'')+'</div><div class="b7-rows">'+rows+'</div><div class="b7-loot">'+loot.join('')+'</div>'+b7ItemSeg(R.drop)+
     '<div class="b7-foot"><span>'+btEsc(R.foot||'HEART '+R.heart+'%')+'</span><span class="b7-tap">Tap to continue</span></div></div>';
   c.hidden=false;
+  const tile=c.querySelector('.b7-itile'); if(tile&&typeof pbItemIcon==='function') tile.replaceChildren(pbItemIcon(R.drop.id));
   B7.card={done,t0:performance.now()};
   // XP bars tick up; a level up fills the bar, chimes, then carries on from empty.
   const T=B7.cardTimers;
@@ -321,7 +321,22 @@ function b7ShowCard(R,done) {
       bar.style.transition='width .45s ease-out'; bar.style.width=pct(m.lvl1,m.xp1)+'%';
     },900+i*220));
   });
-  T.push(setTimeout(()=>b7CloseCard(true),B7.auto?3000:6500));
+  // winitem1: an item won is read on the card, so the card holds until the player taps (the old ITEM GAINED banner held too) and plays the item jingle.
+  if(R.drop&&items[R.drop.id]) { if(typeof pbSound!=='undefined') T.push(setTimeout(()=>pbSound.item(),450)); }
+  else T.push(setTimeout(()=>b7CloseCard(true),B7.auto?3000:6500));
+}
+// winitem1 (Tom 2026-12-01): "I want all of the information and the graphics in the interstitial to be merged into the XP and VP victory
+// interstitial ... a new segment at the bottom that contains a picture of the item gained and again all the details". The ITEM GAINED banner's
+// contents (picture, name, type, description, IN BATTLE, IN STORY, the drop line) as the card's last section; the picture goes in after the
+// markup is set (pbItemIcon, engine/party-banner.js: the painted picture, the emoji until there is one). A fight's drop no longer calls itemBanner.
+function b7ItemSeg(drop) {
+  if(!drop||typeof items==='undefined'||!items[drop.id]) return '';
+  const id=drop.id,d=typeof itemDef==='function'?itemDef(id):{name:items[id].name,type:'',desc:items[id].desc||'',battle:'',story:''};
+  return '<div class="b7-item"><div class="b7-ihead">ITEM GAINED</div><div class="b7-itile"></div>'+
+    '<div class="b7-ititle"><div class="b7-iname">'+btEsc(d.name)+'</div>'+(d.type?'<div class="b7-itype">'+btEsc(d.type)+'</div>':'')+'</div>'+
+    (d.desc?'<div class="b7-idesc">'+btEsc(d.desc)+'</div>':'')+
+    '<dl class="b7-irows">'+(d.battle?'<dt>IN BATTLE</dt><dd>'+btEsc(d.battle)+'</dd>':'')+(d.story?'<dt>IN STORY</dt><dd>'+btEsc(d.story)+'</dd>':'')+'</dl>'+
+    (drop.msg?'<div class="b7-inote">'+btEsc(drop.msg)+'</div>':'')+'</div>';
 }
 function b7CloseCard(force) {
   if(!B7.card) return;

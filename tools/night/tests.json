@@ -940,6 +940,12 @@
    "minutes": 1
   },
   {
+   "id": "winitem_test",
+   "cmd": "python3 -I tools/winitem_test.py",
+   "group": "g4",
+   "minutes": 3
+  },
+  {
    "id": "questbanner_test",
    "cmd": "python3 -I tools/questbanner_test.py",
    "group": "g4",

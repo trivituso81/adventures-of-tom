@@ -372,6 +372,7 @@ The game must be served over http. Opening `index.html` as a file will not work.
 | A closed entrance (locked gate, door, barrier on an outdoor map): its pictures and when they show | `data/gate-art.js`, `engine/gate-art.js`, `art/gates/`, gate entries in `tools/art-library/gate-prompts.js`, `docs/GATE_ART.md`, `python3 tools/gate_art_test.py` |
 | The painted picture of an item in the ITEM GAINED banner (18 Art Library sheets, one picture per item, emoji until approved) | `tools/art-library/itemart-items.json`, `itemart-prompts.js`, `tools/sprite-bake/bake_item_sheet.py`, `data/item-art.js`, `art/items/`, `docs/ITEM_ART.md`, `python3 tools/itemart_test.py` |
 | The words of an ITEM GAINED banner (type, description, IN BATTLE, IN STORY; several items are pages of one banner) | `data/item-defs.js` (`itemDef`, `ITEM_STORY`), `docs/ITEM_DEFS.md`, `python3 tools/itemdef_test.py` |
+| An item won in a fight: shown as the last section of the victory card, not on its own banner (winitem1; beside the card's content in landscape; the card waits for a tap) | `b7ItemSeg` and `b7ShowCard` in `engine/feel.js`, styles `.b7-item` in `index.html` and `b3-deck.css`, `python3 -I tools/winitem_test.py` |
 | How big a map painting must be, how outdoor maps zoom to fill the phone screen | `docs/MAP_SIZES.md` |
 
 ## Debug handle

@@ -17772,14 +17772,16 @@
    "theme": "Battle System",
    "night": false,
    "title": "An item won in a fight shows on the victory card",
-   "blocks": [],
+   "blocks": [
+    "t-winitemplay"
+   ],
    "created": "2026-12-01",
    "changed": "2026-12-01",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukDv4KJ5s86YDGTurXZ",
     "opening": "Tom: \"If the party gains an item in battle, I no longer wanna show the item interstitial once the battle is over, but instead I want all of the information and the graphics in the interstitial to be merged into the XP and VP victory interstitial\""
    },
-   "next": "Building: a fight's dropped item no longer gets its own ITEM GAINED banner after the fight; the victory card (XP and Vibe Points) gets a new section at the bottom with the item's picture, name, type, description, IN BATTLE and IN STORY.",
+   "next": "Built in build winitem1: an item won in a fight is now the last section of the VICTORY card (picture, name, type, description, IN BATTLE, IN STORY, the drop line), and the separate ITEM GAINED screen after the fight is gone. In landscape the section sits beside the card's content. The card waits for a tap when it has an item. Waits on Tom card t-winitemplay.",
    "prompt": {
     "what": "Moves the ITEM GAINED banner of a fight's drop into a new bottom section of the victory card.",
     "before": [
@@ -17797,8 +17799,13 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Built winitem1: b7ItemSeg in engine/feel.js; b3sAward and b2RewardsData no longer call itemBanner. tools/winitem_test.py passes on both battle systems, portrait and landscape."
     }
-   ]
+   ],
+   "after": "t-winitemplay"
   },
   {
    "id": "c-ch6write",
@@ -18062,6 +18069,26 @@
    "blocks": [],
    "created": "2026-12-01",
    "changed": "2026-12-01"
+  },
+  {
+   "id": "t-winitemplay",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle System",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "title": "Check an item won in a fight shows on the victory card",
+   "next": "Build winitem1. Open the game on your iPhone, press RELOAD on the title screen, and win story fights until a monster drops an item. Check: the VICTORY card has a new ITEM GAINED section at the bottom with the item's picture and all its details, it waits for your tap, and no separate item screen comes up after it. Try it once in landscape too (the section sits beside the card there). If anything is off, tap Something is wrong and name it.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added by c-winitem1 (build winitem1)."
+    }
+   ]
   }
  ],
  "sessions": [

@@ -1,3 +1,13 @@
+## winitem1 (2026-12-01): an item won in a fight shows on the victory card, with no separate ITEM GAINED screen after it
+
+Tom (12-01): "If the party gains an item in battle, I no longer wanna show the item interstitial once the battle is over, but instead I want all of the information and the graphics in the interstitial to be merged into the XP and VP victory interstitial ... I don't really wanna change the layout of the current XP and VP interstitial, but maybe we need a new segment at the bottom that contains a picture of the item gained and again all the details you would see in the old current interstitial."
+
+- engine/feel.js `b7ItemSeg`: the victory card's new last section, ITEM GAINED, with what the banner showed: the painted picture (emoji until there is one, `pbItemIcon`), name, type, description, IN BATTLE, IN STORY and the drop line. The old one-line "Found:" is gone. The rest of the card is unchanged.
+- Landscape: the phone is too short for the section under the card, so it sits beside the card's own content (the card widens; the content keeps its layout). Portrait: under it.
+- A card with an item waits for a tap (the banner did too) and plays the item jingle; a card with no item still closes by itself as before.
+- engine/b3-story.js `b3sAward` (new battle) and engine/battle2.js `b2RewardsData` (old battle) no longer call `itemBanner` for a drop. Items from talking to people, and the no-fight POP win on the map (no victory card there), keep the banner.
+- Test: `python3 -I tools/winitem_test.py` plays a real story fight with a forced drop on both battle systems, portrait and landscape (all 37 checks pass; frames winitem-*.png). itembanner_test and itemdef_test pass; b3_story_test fails only its known "each tip shows once" check, as on main.
+- Card c-winitem1; Tom checks it on the phone with t-winitemplay.
 ## grow1 (2026-12-02): the family and every non-boss enemy are drawn 20% larger in battle
 
 Card c-grow1. Tom (12-01 23:10): "Now that we've redone the battle area and we have so much more space, I think that enemies and party members can be 20% larger than they currently are, with the exception of enemy bosses."
