@@ -19976,8 +19976,23 @@
    }
   },
   {
-   "status": "rejected",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/battle/bghd-27-terminal-infinity-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796230717645,
+     "srv": "bghd-27-terminal-infinity@20261202T142702",
+     "svc": "xai",
+     "try": 2,
+     "qa": 0.938,
+     "qaFail": [
+      "p6"
+     ]
+    }
+   ],
    "rejects": [
     {
      "date": "2026-12-02",
