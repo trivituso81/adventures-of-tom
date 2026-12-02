@@ -34332,8 +34332,23 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/stage-rose-icfbday-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796179482284,
+     "srv": "stage-rose-icfbday@20261202T023115",
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.933,
+     "qaFail": [
+      "f_paint"
+     ]
+    }
+   ],
    "rejects": [],
    "id": "stage-rose-icfbday",
    "tab": "Props",
@@ -34341,7 +34356,7 @@
    "title": "Battle stage object: Birthday cake scoop (rose, double lamby return cart blitz)",
    "ar": "1:1",
    "refs": [],
-   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne chunky sculpted scoop of creamy birthday-cake ice cream speckled with colorful rainbow jimmies and pink frosting swirls, with curly ridges along its bottom edge. A storybook illustration with crisp fine dark-brown ink contour lines, visible colored-pencil grain and hatching, rich pencil shading and a warm highlight on the upper left. No glow and no halo.\n\nSeen from the front. The whole scoop is centered with a wide empty margin on every side. Flat, solid matte slate-blue background (#5B6E8C) with no shadow, no floor and nothing else in the picture.\n\nNo cone, no bowl, no people, no hands, no logos or badges, no text.\n",
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne chunky sculpted scoop of creamy birthday-cake ice cream speckled with colorful rainbow jimmies and pink frosting swirls, with curly ridges along its bottom edge. A storybook illustration with crisp fine dark-brown ink contour lines, visible colored-pencil grain and hatching, rich pencil shading and a warm highlight on the upper left. No glow and no halo.\n\nSeen from the front. The whole scoop is centered with a wide empty margin on every side. Flat, solid matte slate-blue background (#5B6E8C) with no shadow, no floor and nothing else in the picture.\n\nNo cone, no bowl, no people, no hands, no logos or badges, no text.",
    "stage": {
     "key": "rose/icfbday",
     "kind": "prop",
