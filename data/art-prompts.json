@@ -19265,7 +19265,7 @@
      "at": 1796221001325,
      "srv": "bghd-01-pond-town@20261202T140623",
      "svc": "xai",
-     "qa": 1.0,
+     "qa": 1,
      "qaFail": []
     }
    ],
@@ -19296,7 +19296,7 @@
      "at": 1796221001325,
      "srv": "bghd-29-grump-hollow@20261202T140626",
      "svc": "xai",
-     "qa": 1.0,
+     "qa": 1,
      "qaFail": []
     },
     {
@@ -19306,7 +19306,7 @@
      "at": 1796221940813,
      "srv": "bghd-29-grump-hollow@20261202T142613",
      "svc": "xai",
-     "qa": 1.0,
+     "qa": 1,
      "qaFail": []
     }
    ],
@@ -19498,7 +19498,7 @@
      "at": 1796221001325,
      "srv": "bghd-18-dinner-table@20261202T140842",
      "svc": "xai",
-     "qa": 1.0,
+     "qa": 1,
      "qaFail": []
     },
     {
@@ -19508,7 +19508,7 @@
      "at": 1796221940813,
      "srv": "bghd-18-dinner-table@20261202T142701",
      "svc": "xai",
-     "qa": 1.0,
+     "qa": 1,
      "qaFail": []
     },
     {
@@ -19632,7 +19632,7 @@
      "at": 1796221001325,
      "srv": "bghd-14-soundstage@20261202T140943",
      "svc": "xai",
-     "qa": 1.0,
+     "qa": 1,
      "qaFail": []
     }
    ],
@@ -19756,7 +19756,7 @@
      "at": 1796221001325,
      "srv": "bghd-28-flight-zero-cabin@20261202T141103",
      "svc": "xai",
-     "qa": 1.0,
+     "qa": 1,
      "qaFail": []
     }
    ],
@@ -19887,7 +19887,7 @@
      "at": 1796221001325,
      "srv": "bghd-22-glass-tower-pinnacle@20261202T141235",
      "svc": "xai",
-     "qa": 1.0,
+     "qa": 1,
      "qaFail": []
     }
    ],
@@ -35153,8 +35153,23 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/stage-rose-tubaburst-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796230317732,
+     "srv": "stage-rose-tubaburst@20261202T141816",
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.933,
+     "qaFail": [
+      "f_paint"
+     ]
+    }
+   ],
    "rejects": [],
    "id": "stage-rose-tubaburst",
    "tab": "Props",
@@ -35164,7 +35179,7 @@
    "refs": [
     "art-factory/refs/rose.png"
    ],
-   "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture is for the drawing style only; do not draw the girl or anything else from it.\n\nMake one new picture of one effect for a game: a wide burst of sound spreading out across the ground. Three golden brass-colored concentric sound wave rings, drawn as wide flat ovals as if lying on the ground seen from low, one inside the other around an open middle, with a few crooked storybook musical notes flying outward and small round comic dust puffs and air puff clouds at the outer edge. It is much wider than tall.\n\nDrawn in hand-drawn colored pencil with fine dark-brown ink contours, visible pencil hatching and paper grain, and a warm storybook palette, the same as the picture. Flat pure magenta (hex FF00FF) background, edge to edge, the burst centered with a margin. Crisp, clean outlines all the way around so it can be cut out. No people, no animals, no glow, no blur, no shadow, no text.\n\nFamily friendly for ages 6 and up.\n",
+   "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture is for the drawing style only; do not draw the girl or anything else from it.\n\nMake one new picture of one effect for a game: a wide burst of sound spreading out across the ground. Three golden brass-colored concentric sound wave rings, drawn as wide flat ovals as if lying on the ground seen from low, one inside the other around an open middle, with a few crooked storybook musical notes flying outward and small round comic dust puffs and air puff clouds at the outer edge. It is much wider than tall.\n\nDrawn in hand-drawn colored pencil with fine dark-brown ink contours, visible pencil hatching and paper grain, and a warm storybook palette, the same as the picture. Flat pure magenta (hex FF00FF) background, edge to edge, the burst centered with a margin. Crisp, clean outlines all the way around so it can be cut out. No people, no animals, no glow, no blur, no shadow, no text.\n\nFamily friendly for ages 6 and up.",
    "stage": {
     "key": "rose/tubaburst",
     "kind": "prop",
