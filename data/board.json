@@ -17371,7 +17371,7 @@
    "title": "Write chapter 17 script from scratch",
    "theme": "Story and Dialogue",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "next": "Write the chapter 17 script from scratch (pitches, dialogue with a fresh reviewer, draft 1, carry list). Nothing is built into the game.",
    "blocks": [],
    "created": "2026-12-02",
@@ -17384,6 +17384,10 @@
     {
      "d": "2026-12-02",
      "t": "Tom (2026-12-01): \"write the rest of the chapters now so the game and story structure are complete.\" Chapters are written in parallel conversations, one per chapter."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -19180,6 +19184,56 @@
    ],
    "cards": [
     "c-night-clean"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukEtdGiewFdYew8JB5X",
+   "title": "Write chapter 18 script from scratch",
+   "first": "2026-12-02T06:22:48-08:00",
+   "last": "2026-12-02T06:22:48-08:00",
+   "tags": [],
+   "cards": [
+    "c-ch18write"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukEKo5BjRrH6ey3djVt",
+   "title": "Write chapter 20 script from scratch",
+   "first": "2026-12-02T06:22:41-08:00",
+   "last": "2026-12-02T06:22:41-08:00",
+   "tags": [],
+   "cards": [
+    "c-ch20write"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGs3LLeQJQoHeU4CPT",
+   "title": "Write chapter 14 script from scratch",
+   "first": "2026-12-02T06:22:12-08:00",
+   "last": "2026-12-02T06:22:12-08:00",
+   "tags": [],
+   "cards": [
+    "c-ch14write"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukBzQ6a9YF3kLcLLnmJ",
+   "title": "Write chapter 17 script from scratch",
+   "first": "2026-12-02T06:22:06-08:00",
+   "last": "2026-12-02T06:22:06-08:00",
+   "tags": [],
+   "cards": [
+    "c-ch17write"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukD9B5pkddF3ZR3jQJ1",
+   "title": "Write chapter 19 script from scratch",
+   "first": "2026-12-02T06:21:49-08:00",
+   "last": "2026-12-02T06:21:49-08:00",
+   "tags": [],
+   "cards": [
+    "c-ch19write"
    ]
   },
   {
@@ -27813,8 +27867,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "a4bd46788eadeb14a808264fb4f65c1aa46a0fd9",
- "synced_at": "2026-12-02T14:21:45+00:00",
+ "synced": "0ffc21f603609424e9eacb16044b2cb440b4fa34",
+ "synced_at": "2026-12-02T14:23:01+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
