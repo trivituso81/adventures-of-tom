@@ -19695,8 +19695,21 @@
    "genreset": 1796227921602
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/battle/bghd-02-griffith-park-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796230628807,
+     "srv": "bghd-02-griffith-park@20261202T140840",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "bghd-02-griffith-park",
    "tab": "Battle",
