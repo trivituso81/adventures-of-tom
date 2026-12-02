@@ -16927,7 +16927,7 @@
    "id": "c-sharesies-smokebake",
    "tag": "sharesiessmoke",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Ms. Cathy appears and leaves in a puff of smoke",
    "next": "Done by sharesiessmoke: the smoke puff replaces the starburst, plus POWER UP!, the 14 px ally hop, the monster squash and a bigger shake from Tom's pasted work order (Tom chose to keep Ms. Cathy). Your play card is t-sharesies-play2.",
@@ -16951,6 +16951,10 @@
     {
      "d": "2026-12-01",
      "t": "Tom pasted a work order that removes Ms. Cathy; asked which, he chose \"Keep Ms. Cathy (Recommended)\" (fold in POWER UP!, ally hop, shake, squash, steam, TOASTY, 4.5 s). Kept 7 s (his 12-01 rule); steam and TOASTY need new pictures, not done."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as sharesiessmoke: Ms. Cathy appears and leaves in a giant puff of smoke; POWER UP!, an ally hop, a monster squash and a bigger shake"
     }
    ],
    "prompt": {
@@ -16965,7 +16969,8 @@
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
     "opening": "unknown"
-   }
+   },
+   "done": "2026-12-01"
   },
   {
    "id": "t-deckfit2-fyi",
@@ -17657,11 +17662,12 @@
    "url": "https://claude.ai/code/session_01RXeukFPY5yZMUFN5KWkpxn",
    "title": "Build Chocolate Sharesies and Ice Cream Fling",
    "first": "2026-12-01T14:47:20-08:00",
-   "last": "2026-12-01T19:51:12-08:00",
+   "last": "2026-12-01T19:59:32-08:00",
    "tags": [
     "candystagea",
     "sharesiesbake",
-    "sharesiesback"
+    "sharesiesback",
+    "sharesiessmoke"
    ],
    "cards": [
     "c-candycrusher-stage",
@@ -25964,8 +25970,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "3e524968bb9ff4e9231c48a8dea9e385e2034968",
- "synced_at": "2026-12-02T03:52:18+00:00",
+ "synced": "6f4f0f3f467af1081f46edc1497f901ddb8117c5",
+ "synced_at": "2026-12-02T04:00:22+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
