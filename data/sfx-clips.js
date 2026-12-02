@@ -11,5 +11,5 @@
 // Keep this file strict JSON after the "=" (tools/sfx/sfxgen.py reads it).
 const SFX_CLIPS={
   "whoopeeFart":{"v":1,"text":"A single loud, comical whoopee cushion fart: a long, wet, rubbery squeal that rises, wobbles and fades out. Cartoon sound effect, dry recording, no speech, no music.","secs":2,"influence":0.6,"gain":1},
-  "raspberry":{"v":1,"text":"A little kid blowing a loud, wet raspberry with lips and tongue: a short, comical, sputtering buzz that trails off. Cartoon sound effect, dry recording, no words, no music.","secs":1.2,"influence":0.6,"gain":1}
+  "raspberry":{"v":2,"text":"A person blowing a loud, wet raspberry with lips and tongue: a short, comical, sputtering buzz that trails off. Cartoon sound effect, dry recording, no words, no music.","secs":1.2,"influence":0.6,"gain":1}
 };
