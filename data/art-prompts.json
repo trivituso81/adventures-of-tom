@@ -34870,8 +34870,17 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/stage-rose-lambylunge-v1.png",
+     "date": "2026-12-02",
+     "from": "v2",
+     "at": 1796220123958,
+     "up": true
+    }
+   ],
    "rejects": [],
    "id": "stage-rose-lambylunge",
    "tab": "Props",
