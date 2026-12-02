@@ -779,6 +779,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | ch3-redpen.md | Chapter 3 red pen pass (ch3lessons, 2026-11-21): the fresh reviewer's marks, kept as evidence | 2026-11-21 |
 | ch4-candidates.md | Chapter 4 candidates (method v2 loop, card c-ch4write, 2026-12-01) | 2026-12-01 |
 | ch4-review.md | Chapter 4 review (fresh reviewer, 2026-12-01, card c-ch4write) | 2026-12-01 |
+| ch6-candidates.md | Chapter 6 candidates (method v2 loop, round 1, 2026-12-01, card c-ch6write) | 2026-12-01 |
+| ch6-review.md | Chapter 6: the fresh reviewer's verdicts (card c-ch6write) | 2026-12-02 |
 | ch8-candidates.md | Chapter 8 candidates (method v2, card c-ch8write, 2026-12-01). The final picks are in claude/story-ch08-draft1 | 2026-12-01 |
 | character-pipeline.md | New characters and ability pose sheets: the standard recipe (standing rule, 2026-10-31; art style and proporti | 2026-10-31 |
 | closeup-coinfinds-spec.md | Close-up 2: the seven coin finds, chapters 3 to 9 (2026-11-12 14:51, Tom: "clock was implemented well, how do  | 2026-11-12 |
@@ -970,6 +972,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | story-ch05-pitches.md | Chapter 5 scene pitches (from scratch, 2026-12-01, card c-ch5write) | 2026-12-01 |
 | story-ch05-review.md | (Reviewer agent marks for claude/story-ch05-candidates.md, rounds 1 to 3, 2026-12-01, card c-ch5write. Fresh c | 2026-12-01 |
 | story-ch05.md | Chapter 5: Parent-Teacher Conference of Doom | 2026-12-01 |
+| story-ch06-draft1.md | Chapter 6. DRAFT 1, written from scratch 2026-12-01 to 12-02 (card c-ch6write). Not reviewed by Tom yet. Not b | 2026-12-01 |
+| story-ch06-pitches.md | Chapter 6 scene pitches (from scratch, 2026-12-01, card c-ch6write) | 2026-12-01 |
 | story-ch07-draft1.md | Chapter 7. DRAFT 1, written from scratch 2026-12-01 (card c-ch7write). Not locked, not built, not seen by Tom. | 2026-12-01 |
 | story-ch07-pitches.md | Chapter 7 scene pitches (written from scratch 2026-12-01, card c-ch7write) | 2026-12-01 |
 | story-ch07.md | Chapter 7: The Whispering Library | 2026-12-01 |

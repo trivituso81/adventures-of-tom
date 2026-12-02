@@ -1,3 +1,14 @@
+## ch6write (2026-12-02): the chapter 6 script is written from scratch (pitches and draft 1); nothing is built into the game
+
+Card c-ch6write. Tom's decision of 2026-12-01: write the rest of the chapters now, cut in a second pass after the last one. Tom was asked nothing; every call is in the draft's "Calls made".
+
+- claude/story-ch06-pitches.md: 12 scenes, the funny thing in each, a not-doing list.
+- claude/ch6-candidates.md: 74 slots, three candidates each, each built from a named Voice Studio move. claude/ch6-review.md: a separate reviewer agent with fresh context judged them against line rules 1 to 16, the Never rules, the benchmark, Tom's edits and a copy check against the old chapter 6. Round 1: 58 picked (12 with a word fix), 5 rejected, 11 cut. Round 2: all 5 rewrites passed, plus one new slot. Weakest scene went from 3 to 5 of 10.
+- claude/story-ch06-draft1.md: 66 spoken lines plus one silent page (Tom 25, TNB 16, Bernadette 5, Chairman Cheeks 5, Olivia 3, the rest 1 or 2). THE DISCOVERY: Nara drops a gold coin for a throw, it rolls into the little round hole, the picnic block breaks, the park goes back to normal. Then the lemon, the hat and the three Long Island blocks are opened with their own coins. Voice scripts tagged by claude/voice-tag-style.md (checked word for word against the lines), delivery notes, facts table, NEW ART list with costs, "The neighbors, reconciled" (the chapter 4, 5 and 7 drafts landed on main during review; chapter 5's carry list is honored: Rose puts in the kickball coin Amy kept for her, and the round hole is shown on screen first in scene 3), carry list for chapter 7.
+- Copy check (4 words in a row against bank.txt, old.txt, the old chapter 6 and data/scenes.js): only Tom's formal request opener, the family's phrase "the little round hole", Rose's canon gumball line and common phrases remain.
+- No separate red pen pass (this session's instructions); the reviewer's cuts were all taken.
+- No game file, engine/ or data/ file changed except the board card. Full smoke skipped: docs and board only.
+
 ## bghd1 (2026-12-02): new HD prompts for all 30 battle backgrounds on one rule: top third backdrop, bottom two thirds walkable ground
 
 Card c-bghd1. Tom (12-01 23:54): "create all new assets for every battle background ... quality and resolution that I would expect to see on an iPhone duo unfolded landscape view ... secondary viewport is desktop landscape ... characters are allowed to take up like, for example, 2/3 of the bottom of the screen, cause that's where we know land is gonna be".
