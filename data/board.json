@@ -63,11 +63,11 @@
    "title": "Merge Tom's recorded Rose and family clips (11 of 12)",
    "theme": "Voice Clips",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "next": "Merging 11 recorded clips from Tom's export: Rose's eight Candy Crusher lines and three dialogue lines (Rose, Sal, Tom). The TNB news-face line is held until Tom decides its words.",
    "blocks": [],
    "created": "2026-12-02",
-   "changed": "2026-12-02",
+   "changed": "2026-12-01",
    "after": "t-vltnb1",
    "prompt": {
     "what": "Merge the Voice Library export (11 clips, TNB held) into the game, rebuild the Voice Library list, test, and ship as vlmerge1.",
@@ -86,8 +86,13 @@
     {
      "d": "2026-12-01",
      "t": "Tom: \"ok here they are, put them in the game\" (export of 12 clips)."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as vlmerge1: Tom's recorded Rose clips are in the game: eight Candy Crusher lines and three dialogue lines (Rose, Sal, Tom)"
     }
-   ]
+   ],
+   "done": "2026-12-01"
   },
   {
    "id": "c-vlindex1",
@@ -16462,8 +16467,14 @@
     "c-vlmerge1"
    ],
    "created": "2026-12-02",
-   "changed": "2026-12-02",
-   "history": []
+   "changed": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
+    }
+   ],
+   "fyi": true
   }
  ],
  "sessions": [
@@ -16562,6 +16573,18 @@
    "cards": [
     "c-b3port3",
     "c-b3port2b"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukDXMKfriFUmmM6Mngh",
+   "title": "Merge Tom's recorded Rose and family clips (11 of 12)",
+   "first": "2026-12-01T18:00:19-08:00",
+   "last": "2026-12-01T18:00:46-08:00",
+   "tags": [
+    "vlmerge1"
+   ],
+   "cards": [
+    "c-vlmerge1"
    ]
   },
   {
@@ -24783,8 +24806,8 @@
    "takes/20261202T015531-oqp/state.json"
   ]
  },
- "synced": "570f4f3d1e64f6957de91ada646dec802cb23356",
- "synced_at": "2026-12-02T01:56:17+00:00",
+ "synced": "25898446aef3b1b9c9ec29fcad149f5b60381a0a",
+ "synced_at": "2026-12-02T02:01:37+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
