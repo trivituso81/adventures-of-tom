@@ -1,22 +1,4 @@
 {
- "requests": [
-  {
-   "kind": "tts",
-   "line": "b|rose|Sharing is caring!",
-   "voice_id": "ocZQ262SsZb9RIxcQBOj",
-   "fallback_ids": [],
-   "text": "[six-year-old, scolding] Sharing is caring!",
-   "model": "eleven_v4",
-   "stability": 0.5,
-   "similarity": 0.85,
-   "speed": null,
-   "seed": true,
-   "tries": 3,
-   "label": "new take",
-   "script": "[six-year-old, scolding] Sharing is caring!",
-   "at": 1796176494550,
-   "rid": "r1796176494550-dpf"
-  }
- ],
+ "requests": [],
  "cancel": []
 }
