@@ -1,3 +1,13 @@
+## rosepace1 (2026-12-02): Rose's twelve moves run to their lengths (4, 5, 7 and 1 + 10 seconds), Capstone banners sit above everything, and callouts stay clear of the Winding up bars and the Turn Scroll
+
+Work order from Tom (12-02, "i approve full repository access for you to implement all of these changes"), card c-rosepace1. Cost $0.00 (no picture, video or voice was made).
+
+- **Banner layer.** The Capstone banner is drawn on its own canvas `#b3-top` (z-index 5000) over the callout layer, the letter pills and the Winding up bars. Titles read `ROSE / Ice Cream Fling`, `ROSE / Lamby Group Hug`, `ROSE / Mega Whoopee-Cushion Trap` (`B3G_CAPBANNER`, bust `rose/proud`). The three moves lost their own in-move ribbons; the stage waits for the 1.0 s banner.
+- **HUD safe box.** `coSafe` (engine/b3-book.js) moves every damage, status and parchment callout 12 px clear below a Winding up bar and 12 px left of the Turn Scroll (below it when there is no room). Spotlight cones are six nested soft cones.
+- **Lengths at 1x** (Battle Lab clock pill, a new `#b3-clock` beside the speed button, `tools/rose_pace_test.py`): Basics 4.0 s, Ability 1 5.0 s, Ability 2 7.0 s (Bait & Switch turn 1 3.0 s), Capstones 1.0 s banner + 10.0 s. Done with part speeds, `approachSec`, `returnSec`, a set piece `dur` and stage step times in `data/moves/*.json`. No uniform slow-motion above 1.2x anywhere.
+- **New effects drawn in code** (no pictures): `ribbon` (comet trail), `rings` (comic sound rings), `poof` (dust puff) in engine/b3-stage.js; used by Supersonic Raspberry (rings), Backup-Lamby Bait & Switch (poof), Mega Whoopee-Cushion Trap (rings), Lamby Group Hug (hearts).
+- **Words.** Status badges now read `+20% ATK` (In On It) and `+10% SPD` (Sneaky Swift). Chocolate Sharesies gives Rose herself the +20% when no one else is on the turn bar (`nextAlly` in engine/b3-ops.js). Fort Lamby shows `+25% MAX HP SHIELD` over the family.
+- Tests: `python3 tools/rose_pace_test.py`, `tools/whoopee_test.py` and `tools/lambyhug_test.py` rewritten to the new clocks (windows are read from the hit moment).
 ## battlecmd1 (2026-12-02): a turn now opens on Moves, Combo, Items, Guard and Escape; Items uses the Family Bag; Escape asks Run away? first
 
 Card c-battlecmd1. Tom (12-02 10:00), with his mockup pictures and the Battle 3 item menu mockup sheet: "implement the attached menus and specs. you do not need to match the visual style of either exactly, but rather adapt them for our exisiting visual design. in the first screen with Moves items etc, we also need an item between Moves and Items called Combo". Plan and calls: `claude/battlecmd-plan.md`.

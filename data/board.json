@@ -19577,12 +19577,12 @@
    "theme": "Battle Animations",
    "tag": "rosepace1",
    "title": "Rose's 12 moves: timing, banners, HUD, visual fixes",
-   "next": "Building in four passes from Tom's work order (rose_battle_lab_claude_spec.md): foundation (Capstone banner on top, ROSE / move titles, HUD clamp, soft spotlight, Battle Lab timer pill), then Rose's basics and first skills, second skills, Capstones. Anything the spec asks that needs a new video or a painted pose is listed as a blocker, not faked.",
+   "next": "Shipped as rosepace1: all 12 Rose moves measured at their lengths in the Battle Lab (python3 tools/rose_pace_test.py), banners above everything, HUD clamp, new code-drawn effects. Open items (need new videos or art, so not built at $0): new Rose pose clips (tip-toe, hide-in-cover, cheer-leap), a speed-steal ribbon picture, fluff and star motes pictures. See claude/next-addendum-rosepace1.md.",
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukdqXxVikEhRvbaRssN",
+    "url": "https://claude.ai/code/session_01RXeukDqXxVikEhRvbaRssN",
     "opening": "\"i approve full repository access for you to implement all of these changes\""
    },
    "history": [
@@ -19593,6 +19593,10 @@
     {
      "d": "2026-12-02",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Built in four passes and shipped as rosepace1 (cost $0.00). Capstone banner on its own top layer, HUD safe box, per-move clocks, ribbon, rings and poof effects. The first push of this session carried a wrong session link in its commit message; the link on this card is the right one."
     }
    ],
    "prompt": {
@@ -19603,7 +19607,8 @@
     "model": "Claude Sonnet 5.5 (row C: a build whose steps are not written yet, tests catch mistakes)",
     "effort": "high (twelve moves in one timing system)",
     "text": "Read claude/next-addendum-rosepace1.md and card c-rosepace1 in data/board.json, finish what the addendum lists as open, run the tests it names, and ship. Your first push is the commit board: start c-rosepace1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "after": "nothing for Tom: end"
   },
   {
    "id": "c-sfx2",

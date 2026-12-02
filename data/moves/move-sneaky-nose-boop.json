@@ -113,6 +113,15 @@
       "on": "self",
       "color": "#ffb3d9",
       "dur": 0.5
+     },
+     {
+      "at": "boop.hit",
+      "do": "ribbon",
+      "from": "target",
+      "to": "self",
+      "dur": 0.8,
+      "arc": 46,
+      "color": "#f9c6dc"
      }
     ]
    }

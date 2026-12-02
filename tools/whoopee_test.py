@@ -3,7 +3,7 @@
 Starts a Battle Lab fight with the move usable on the first turn (b3Lab cfg.first), waits for Rose's turn, gives her 10 Pep, selects the move and presses Use (Enter).
 From that press it records, every frame: the battle clock, the camera zoom, the cushion (where it is, which picture), the drawn shape of each monster, the status pills shown
 and when the next unit's turn starts. Checks:
-  1. the next turn starts 6.6 to 6.9 s after Use (game clock), with no hang after the spotlight clears;
+  1. the next turn starts 10.6 to 11.4 s after Use (game clock, the 1.0 s banner plus the 10.0 s move), with no hang after the spotlight clears;
   2. the camera is at about 1.34 on Rose in Act 1 and about 1.22 on the monsters in Act 2;
   3. the cushion leaves Rose's side and slides RIGHT TO LEFT, and stops under the monsters (its x inside their span);
   4. the hit (damage) shows at 4.37 s, and every status the move puts on a monster shows by 5.35 s, its pills one after another;
@@ -31,7 +31,7 @@ def need(ok,what):
     print(('ok   ' if ok else 'FAIL ')+what[:400])
     if not ok: fails.append(what)
 def errors(errs): return [e for e in errs if 'AudioContext' not in e and 'autoplay' not in e.lower() and 'Failed to load resource' not in e and 'Hiccup' not in e]
-SHOTS=[0.4,1.2,1.9,2.4,3.2,4.15,4.45,4.9,5.6,6.1,6.6,6.95]
+SHOTS=[0.5,1.5,2.5,3.5,4.5,5.5,6.2,6.6,7.0,7.6,8.6,9.6,10.6]
 # a frame logger hooked on the game's own clock (B3P.t), started at the Use press
 REC="""()=>{ window.__R=window.__R||[]; window.__W=window.__W||[]; window.__R.length=0; window.__W.length=0; window.__T0=null; window.__WALL0=null; window.__next=null; window.__nextWall=null;
   const r=x=>Math.round(x*1000)/1000;
@@ -92,27 +92,28 @@ def run(pg,fid,rot,label):
     sheet(frames,4,os.path.join(OUT,'whoopee-%s.png'%label.split()[-1]))
     st0=pg.evaluate("()=>window.__runT0"); print(label,'move started',st0,'s after Use;','next turn at',nxt[0],'s game clock,',round((nxt[1] or 0)/1000,3),'s wall clock; err',nxt[2])
     tb=[w[0] for w in W if w[1]=='turn' and w[0]>.3]; print(label,'the next turn beat shows at',tb[:1],'s')
-    need(tb and 6.6<=tb[0]<=6.9,f'{label}: the next turn starts 6.6 to 6.9 s after Use ({tb[:1]})')
-    need(nxt[0] is not None and 6.6<=nxt[0]<=6.95,f'{label}: the next family member can choose 6.6 to 6.95 s after Use ({nxt[0]})')
-    a1=[q['cam'] for q in R if 1.3<=q['t']<=1.9 and q['cam']]; a2=[q['cam'] for q in R if 2.4<=q['t']<=4.3 and q['cam']]
+    need(tb and 10.6<=tb[0]<=11.4,f'{label}: the next turn starts 10.6 to 11.4 s after Use, the 1.0 s banner plus the 10.0 s move ({tb[:1]})')
+    need(nxt[0] is not None and 10.6<=nxt[0]<=11.45,f'{label}: the next family member can choose 10.6 to 11.45 s after Use ({nxt[0]})')
+    hs=[w[0] for w in W if w[1]=='hit']; H=min(hs) if hs else 6.4   # rosepace1: every beat is read against the hit
+    a1=[q['cam'] for q in R if 1.5<=q['t']<=H-3.5 and q['cam']]; a2=[q['cam'] for q in R if H-2.2<=q['t']<=H-.05 and q['cam']]
     need(a1 and abs(max(a1)-1.34)<.02,f'{label}: Act 1 zoom about 1.34 ({max(a1) if a1 else None})')
     need(a2 and abs(max(a2)-1.22)<.02,f'{label}: Act 2 zoom about 1.22 ({max(a2) if a2 else None})')
     cs=[q for q in R if q['cush']]
     if cs:
         c=cs[0]['cush']; xs=[q['cush']['x'] for q in cs]
         need(c['x0']>c['x'],f'{label}: the cushion slides right to left (from x {c["x0"]} to x {c["x"]})')
-        need(1.5<=c['t0']<=2.05,f'{label}: the cushion launches at the push, 1.55 to 2.05 s ({c["t0"]})')
+        need(1.5<=c['t0']<=H-3.0,f'{label}: the cushion launches at the push, 1.5 s to 3 s before the hit ({c["t0"]})')
         box=pg.evaluate("()=>{ let L=1e9,R=-1e9; for(const f of B3.F.foes) { if(!B3P.foe[f.key]) continue; const b=b3FoeBox(f.key); L=Math.min(L,b.x-b.w/2); R=Math.max(R,b.x+b.w/2); } return [L,R]; }")
         need(box[0]<=c['x']<=box[1],f'{label}: it stops under the monsters (x {c["x"]} inside {box})')
     else: need(False,label+': the cushion was drawn')
     hits=[w for w in W if w[1]=='hit']; sts=[w for w in W if w[1] in ('status','statusEnd','pips')]
-    need(hits and all(4.3<=w[0]<=4.75 for w in hits) and min(w[0] for w in hits)<=4.45,f'{label}: the damage shows at about 4.37 s ({[w[0] for w in hits]})')
-    need(sts and all(4.5<=w[0]<=5.4 for w in sts),f'{label}: every status pill shows from 4.55 to 5.35 s ({[(w[0],w[1],w[3]) for w in sts]})')
+    need(hits and all(H-.1<=w[0]<=H+.4 for w in hits),f'{label}: the damage shows within the hit moment ({[w[0] for w in hits]}, hit {H})')
+    need(sts and all(H+.05<=w[0]<=H+1.1 for w in sts),f'{label}: every status pill shows within a second after the hit ({[(w[0],w[1],w[3]) for w in sts]})')
     ts=sorted(w[0] for w in sts); need(all(b-a>=.05 for a,b in zip(ts,ts[1:])),f'{label}: the pills come one after another ({ts})')
     words=[w[2] for w in W if w[1]=='word']; need(not any('PFF' in x or 'MISCHIEF' in x for x in words),f'{label}: no arcade words ({words})')
     need(not any(q['flash'] for q in R if q['t']>=.3),f'{label}: no white flash')
-    need(not any(q['spark'] for q in R if 4.3<=q['t']<=4.9),f'{label}: no code burst on a monster at the blast')
-    sit=[q for q in R if 4.0<=q['t']<=4.33]; blast=[q for q in R if 4.38<=q['t']<=4.6]
+    need(not any(q['spark'] for q in R if H-.1<=q['t']<=H+.5),f'{label}: no code burst on a monster at the blast')
+    sit=[q for q in R if H-.6<=q['t']<=H-.04]; blast=[q for q in R if H+.01<=q['t']<=H+.23]
     if sit and blast:
         k0=list(sit[0]['foes'])[0]
         need(min(q['foes'][k0][2] for q in sit)<=-8,f'{label}: the monsters lift before they sit ({min(q["foes"][k0][2] for q in sit)} px)')

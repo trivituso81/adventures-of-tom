@@ -59,7 +59,7 @@
    "timing": {
     "approach": "stay",
     "hits": [
-     3.72
+     5.43
     ],
     "stagger": 0.14,
     "wrap": 0,
@@ -71,7 +71,7 @@
    "stage": {
     "steps": [],
     "setpiece": {
-     "dur": 6.15,
+     "dur": 9.97,
      "dim": 0.6,
      "steps": [
       {
@@ -113,7 +113,7 @@
        "beat": "launch"
       },
       {
-       "at": 1.4,
+       "at": 2.04,
        "do": "cam",
        "zoom": 1.22,
        "on": "targets",
@@ -121,64 +121,73 @@
        "free": true
       },
       {
-       "at": 1.4,
+       "at": 2.04,
        "do": "sfx",
        "sfx": "whoosh"
       },
       {
-       "at": 2.2,
+       "at": 3.21,
        "do": "whoopee",
        "beat": "callout",
        "text": "Whoopee Trap!",
        "ms": 1050
       },
       {
-       "at": 3.3,
+       "at": 4.81,
        "do": "whoopee",
        "beat": "sit"
       },
       {
-       "at": 3.72,
+       "at": 5.43,
        "do": "whoopee",
        "beat": "blast",
        "stop": 2.8,
        "pop": 1.5
       },
       {
-       "at": 3.72,
+       "at": 5.43,
        "do": "shake",
        "amp": 14,
        "dur": 0.3
       },
       {
-       "at": 4.75,
+       "at": 6.93,
        "do": "whoopee",
        "beat": "exit",
        "dur": 0.8
       },
       {
-       "at": 4.75,
+       "at": 6.93,
        "do": "stepout",
        "px": 0,
        "in": 1.0
       },
       {
-       "at": 5.75,
+       "at": 8.39,
        "do": "dim",
        "amount": 0,
        "out": 0.38
       },
       {
-       "at": 5.75,
+       "at": 8.39,
        "do": "spot",
        "amount": 0,
        "out": 0.38
       },
       {
-       "at": 5.75,
+       "at": 8.39,
        "do": "cam",
        "zoom": 1,
        "in": 0.38
+      },
+      {
+       "at": 2.4,
+       "do": "rings",
+       "on": "self_front",
+       "n": 3,
+       "dur": 1.0,
+       "px": 150,
+       "color": "#ffb3d9"
       }
      ]
     },

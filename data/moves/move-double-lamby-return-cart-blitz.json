@@ -373,7 +373,7 @@
       "id": "s2",
       "at": {
        "step": "s1",
-       "plus": 0.25
+       "plus": 0.38
       },
       "do": "scoop",
       "flavor": "strawberry",
@@ -425,7 +425,7 @@
       "id": "s3",
       "at": {
        "step": "s2",
-       "plus": 0.25
+       "plus": 0.38
       },
       "do": "scoop",
       "flavor": "chocolate",
@@ -477,7 +477,7 @@
       "id": "s4",
       "at": {
        "step": "s3",
-       "plus": 0.25
+       "plus": 0.38
       },
       "do": "scoop",
       "flavor": "mint",
@@ -529,7 +529,7 @@
       "id": "s5",
       "at": {
        "step": "s4",
-       "plus": 0.25
+       "plus": 0.38
       },
       "do": "scoop",
       "flavor": "birthday",
@@ -722,7 +722,7 @@
      }
     ],
     "setpiece": {
-     "dur": 7.55,
+     "dur": 9.38,
      "dim": 0.65,
      "steps": []
     },

@@ -22,7 +22,7 @@ MOVES = {
     'supersonic_raspberry':            ('Supersonic Raspberry', 'Ability 1', 5.0, .25, 0),
     'giddyup_tata_launch':             ('Chocolate Sharesies', 'Ability 2', 7.0, .30, 0),
     'sofa_cushion_citadel':            ('Fort Lamby', 'Ability 2', 7.0, .30, 0),
-    'backup_lamby_bait_and_switch':    ('Backup-Lamby Bait & Switch', 'Ability 2', 7.0, .30, 0),
+    'backup_lamby_bait_and_switch':    ('Backup-Lamby Bait & Switch (turn 1)', 'Ability 2', 3.0, .25, 0),
     'double_lamby_return_cart_blitz':  ('Ice Cream Fling', 'Capstone', 10.0, .40, 1.0),
     'kingdom_of_ten_thousand_blankets': ('Lamby Group Hug', 'Capstone', 10.0, .40, 1.0),
     'mega_whoopee_cushion_trap':       ('Mega Whoopee-Cushion Trap', 'Capstone', 10.0, .40, 1.0),
@@ -55,15 +55,18 @@ def run(pg, key, vp):
         if pg.evaluate("()=>B3.actor&&B3.actor.id==='rose'"): break
         pg.keyboard.press('Digit1'); pg.wait_for_timeout(150); pg.keyboard.press('Enter'); pg.wait_for_timeout(400)
         pg.wait_for_function("()=>window.__LE.battle.state==='command'&&(B3.actor||B3.ui==='done')", timeout=60000)
-    pg.evaluate("()=>{ for(const p of B3.F.party) p.pep=10; b3RenderCards(); window.__src=B3.actor.key; }"); pg.wait_for_timeout(250)
+    pg.evaluate("()=>{ for(const p of B3.F.party) { p.pep=10; p.cd={}; } b3RenderCards(); b3DeckRefresh(); window.__src=B3.actor.key; }"); pg.wait_for_timeout(250)
     i = pg.evaluate("(m)=>B3.deck.findIndex(e=>e.id===m)", key)
     if i < 0: check(label + ': the move is on Rose\'s deck', False); return
     pg.evaluate("(i)=>b3Select(i)", i)
     pg.evaluate("async (m)=>{ const t0=performance.now(),R=msStageRow('move:'+m); while(!(R&&b3gReady(R))&&performance.now()-t0<6000) await new Promise(r=>setTimeout(r,50)); }", key); pg.wait_for_timeout(300)
-    pg.evaluate("()=>{ window.__T0=B3P.t; window.__done=false; }")
+    pg.evaluate("()=>{ for(const p of B3.F.party) p.cd={}; const c=document.getElementById('b3-clock'); if(c) c.remove(); window.__T0=B3P.t; window.__done=false; }") 
+    if os.environ.get('DBG'): pg.evaluate("()=>{ window.__cm=[]; const o=b3Commit; window.b3Commit=function(sk,t){ window.__cm.push([sk&&sk.id,B3P.t]); return o.apply(this,arguments); }; }")
     pg.keyboard.press('Enter')
+    if os.environ.get('DBG'): pg.wait_for_timeout(300); print('STATE', pg.evaluate("()=>({can:(b3Entry()||{}).can,aim:(typeof b3AimOpt==='function'?b3AimOpt():null),ui:B3.ui,clk:B3.clk,sel:B3.sel&&(B3.sel.id||B3.sel),act:B3.actor&&B3.actor.id,st:window.__LE.battle.state,msg:(document.querySelector('#b3-tools')||{}).innerText})"))
     samples = []; frames = []; shots = [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.5, 9.5, 10.5]; k = 0; bad = []; zbad = None; banner_seen = None; text_seen = []
     for _ in range(900):
+        if os.environ.get('DBG') and _%10==5: print('RUN0', pg.evaluate("()=>{ const r=B3G.run; return r&&{id:r.id,end:r.end,len:r.len,sp:r.setpiece,budget:r.budget,hitAt:r.hitAt,noVideo:r.noVideo,clipSec:r.clipSec,parts:!!r.parts}; }"))
         s = pg.evaluate(PROBE); t = s['t'] - pg.evaluate("()=>window.__T0")
         for hn, hr in s['hud']:
             for cn, cr in s['co']:
@@ -75,6 +78,7 @@ def run(pg, key, vp):
         pg.wait_for_timeout(40)
     clk = pg.evaluate("()=>{ const e=document.getElementById('b3-clock'); return e?[e.textContent,Number(e.dataset.total),Number(e.dataset.banner)]:null; }")
     faults = pg.evaluate("()=>window.__faults||[]")
+    if os.environ.get('DBG'): print('CM', pg.evaluate('()=>window.__cm')); print('RUN', pg.evaluate("()=>{ const r=B3G.run; return r&&{id:r.id,end:r.end,len:r.len,sp:r.setpiece,budget:r.budget,hitAt:r.hitAt,noVideo:r.noVideo,clipSec:r.clipSec}; }"))
     if frames:
         w = 300; fs = []
         for t, f in frames:
