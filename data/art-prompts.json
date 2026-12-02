@@ -20320,8 +20320,21 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/battle/bghd-23a-forever-engine-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796230841588,
+     "srv": "bghd-23a-forever-engine@20261202T141306",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "bghd-23a-forever-engine",
    "tab": "Battle",
