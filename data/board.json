@@ -63,11 +63,11 @@
    "title": "Ms. Cathy: older Long Island voice (Deedee's)",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "next": "Shipped as cathyvoice2: Ms. Cathy uses Deedee's voice with an older Long Island accent in her take directions.",
    "blocks": [],
    "created": "2026-12-02",
-   "changed": "2026-12-02",
+   "changed": "2026-12-01",
    "after": "t-cathytake1",
    "prompt": {
     "what": "Tom (12-02): she should have more of an old lady voice with a Long Island accent.",
@@ -86,8 +86,13 @@
     {
      "d": "2026-12-02",
      "t": "Tom: \"she should have more of an old lady voice with a long island accent\" (Ms. Cathy)."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as cathyvoice2: Ms. Cathy now uses Deedee's voice, with an older Long Island accent in her take directions."
     }
-   ]
+   ],
+   "done": "2026-12-01"
   },
   {
    "id": "c-cathyvoice1",
@@ -17048,7 +17053,7 @@
    "id": "c-nocaption1",
    "tag": "nocaption1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle System",
    "night": false,
    "title": "Remove the caption banner in battle",
@@ -17073,6 +17078,10 @@
     {
      "d": "2026-12-01",
      "t": "Tom (18:32), with a screenshot of the cream box reading \"Rose: Chocolate Sharesies.\": \"remove every banner that appears like this in battle\""
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   }
@@ -17176,14 +17185,29 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGDVdCX2Zo22EAxH5e",
+   "title": "Battle deck: further layout revisions from Tom",
+   "first": "2026-12-01T16:46:37-08:00",
+   "last": "2026-12-01T18:34:50-08:00",
+   "tags": [
+    "deckfit2"
+   ],
+   "cards": [
+    "c-deckfit2",
+    "c-nocaption1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDXMKfriFUmmM6Mngh",
    "title": "Merge Tom's recorded Rose and family clips (11 of 12)",
    "first": "2026-12-01T18:00:19-08:00",
-   "last": "2026-12-01T18:29:29-08:00",
+   "last": "2026-12-01T18:34:30-08:00",
    "tags": [
     "vlmerge1",
     "nerdsline1",
-    "cathyvoice1"
+    "cathyvoice1",
+    "cathyvoice2",
+    "voice"
    ],
    "cards": [
     "c-vlmerge1",
@@ -17237,18 +17261,6 @@
    "cards": [
     "c-sundaestack",
     "c-icfinisher"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGDVdCX2Zo22EAxH5e",
-   "title": "Battle deck: further layout revisions from Tom",
-   "first": "2026-12-01T16:46:37-08:00",
-   "last": "2026-12-01T18:23:18-08:00",
-   "tags": [
-    "deckfit2"
-   ],
-   "cards": [
-    "c-deckfit2"
    ]
   },
   {
@@ -25422,8 +25434,8 @@
    "takes/20261202T023013-2je/state.json"
   ]
  },
- "synced": "91bb531be164ac68add6c095e56983fdecc19185",
- "synced_at": "2026-12-02T02:32:24+00:00",
+ "synced": "fe6e0589d8ad577661bfeb547f00d0a8b218fc2c",
+ "synced_at": "2026-12-02T02:35:05+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
