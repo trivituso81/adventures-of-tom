@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:supersonic_raspberry",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
    "clip": "rose_raspberry",
@@ -82,7 +82,113 @@
     }
    }
   },
-  "effects": []
+  "effects": [],
+  "assembly": {
+   "assembling": false,
+   "budget": 5.0,
+   "parts": [
+    {
+     "id": "blow",
+     "clip": "rose_prank_raspberry",
+     "budget": 3.0,
+     "at": "home",
+     "marks": {
+      "say": {
+       "f": 0.2
+      },
+      "blow": {
+       "f": 0.37
+      }
+     }
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "hits": [
+     {
+      "step": "rings",
+      "plus": 0.4
+     }
+    ]
+   },
+   "stage": {
+    "steps": [
+     {
+      "at": "blow.say",
+      "do": "say",
+      "kind": "raspberry_blow"
+     },
+     {
+      "id": "rings",
+      "at": "blow.blow",
+      "do": "fly",
+      "asset": "rose/ripple",
+      "from": "self_front",
+      "to": "target",
+      "dur": 0.4,
+      "blend": "add",
+      "hit": true
+     },
+     {
+      "at": "blow.blow",
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": {
+       "step": "rings",
+       "plus": 0.4
+      },
+      "do": "freeze",
+      "ms": 70,
+      "for_hit": 1
+     },
+     {
+      "at": {
+       "step": "rings",
+       "plus": 0.4
+      },
+      "do": "words",
+      "text": "PBBBBBT!",
+      "where": "over:target",
+      "size": 3,
+      "color": "#ffb3d9",
+      "hold": 1
+     },
+     {
+      "at": {
+       "step": "rings",
+       "plus": 0.4
+      },
+      "do": "shake",
+      "amp": 4,
+      "dur": 0.3
+     },
+     {
+      "at": {
+       "step": "rings",
+       "plus": 0.4
+      },
+      "do": "foe",
+      "react": "knock",
+      "px": 14,
+      "for_hit": 1
+     }
+    ],
+    "objects": {
+     "rose/ripple": {
+      "name": "Ripple",
+      "kind": "prop",
+      "bg": "black",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "stage-rose-ripple",
+      "prompt": "tools/art-library/prompts/stage-rose-ripple-v1.txt"
+     }
+    }
+   }
+  }
  },
  "draft": null,
  "finished": null,
@@ -104,6 +210,12 @@
    "at": "2026-12-01T03:20:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-01T21:00:00Z",
+   "by": "claude",
+   "what": "prankster2a: the move as parts: Tom's raspberry video played from where she stands, three rings drawn by the game (stand-in picture until the real rings arrive), PBBBBBT!, shake, knock-back."
   }
  ]
 }

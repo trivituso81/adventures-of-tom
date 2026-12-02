@@ -39,7 +39,7 @@ picture). Frame numbers count the video's own frames from 0.
   --erase         lime:F: (throwstage1) from video frame F on, a lime green thing is painted out of every kept picture before the cut. For a
                   thing the person throws or passes: the video shows it until it leaves the hand (frame F), and from there the game draws
                   it as a stage object that flies to whoever it is for (claude/move-staging-plan.md section 2: anything that leaves the
-                  hand is not in the video). lime and lamby (cozyrosie2: Rose's worn plush Lamby) are known; a new colour is a new rule in erase_thing.
+                  hand is not in the video). lime, white (prankster2b: Backup Lamby, bright white wool; not yet run on a video) and lamby (cozyrosie2: Rose's worn plush Lamby) are known; a new colour is a new rule in erase_thing.
   --detach        F0:F1: (ownclips1) in video frames F0 to F1 anything that is not the person and touches the left or right edge of the picture
                   is painted out before the cut (a stray object a video model drifted in from the side).
   --k             atlas pixels per sprite row (4: the standing figure is fig-rows x 4 pixels tall)
@@ -87,11 +87,13 @@ def erase_thing(a, colour='lime'):
     colour; its dark eyes, glints and outline are whatever else lies inside its outline (the hull of the coloured part, grown a little) that is
     not the person: her browns, oranges and skin and her lilac clothes are kept, so hair that hangs in front of the thing stays."""
     if colour == 'lamby': return erase_lamby(a)
-    if colour != 'lime': sys.exit('--erase knows lime and lamby only: %s' % colour)
+    if colour not in ('lime', 'white'): sys.exit('--erase knows lime, white and lamby only: %s' % colour)
     from PIL import ImageDraw
     from scipy.spatial import ConvexHull
     r, g, b = [a[..., i].astype(int) for i in range(3)]
-    thing = (g > 110) & (g > r * 1.18) & (g > b * 1.5)
+    if colour == 'white':   # prankster2b: Backup Lamby, bright white wool (every channel over 222, the three within 26 of each other); her cream skirt and pink clothes are never that white
+        thing = ndi.binary_opening((np.minimum(np.minimum(r, g), b) > 222) & (np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b) < 26), iterations=1)
+    else: thing = (g > 110) & (g > r * 1.18) & (g > b * 1.5)
     lab, n = ndi.label(thing)
     if not n: return a
     sizes = ndi.sum(thing, lab, range(1, n + 1)); big = np.isin(lab, 1 + np.where(sizes >= 300)[0])

@@ -10242,31 +10242,32 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 0.85,
+     "t": 1.083,
      "tgt": "f0"
     }
    ],
    "effects": [],
-   "end": 2.85,
+   "end": 3.2,
    "faults": [],
    "finished": true,
-   "hit": 0.839,
+   "hit": 1.077,
    "hold": [
     {
      "dur": 0.083,
-     "t": 0.839,
+     "t": 1.083,
      "units": 2
     }
    ],
    "id": "move:sneaky_nose_boop",
    "kind": "move",
-   "len": 2.25,
+   "len": 2.6,
    "loaded": true,
    "run": {
-    "budget": 2.5,
-    "hitAt": 0.822,
+    "budget": 2.6,
+    "hitAt": 1.061,
     "marks": {
-     "boop": 0.822
+     "boop.hit": 1.061,
+     "boop.say": 0.799
     },
     "noVideo": false
    },
@@ -10277,22 +10278,40 @@
     },
     {
      "name": "ding",
-     "t": 0.85
+     "t": 1.083
     },
     {
      "name": "hitEnemy",
-     "t": 0.85
+     "t": 1.083
     }
    ],
    "stage": [
     {
      "amp": null,
-     "do": "words",
+     "do": "glow",
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 0.85,
-     "text": "BOOP!"
+     "t": 0.267,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "say",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.817,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "freeze",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 1.083,
+     "text": null
     },
     {
      "amp": null,
@@ -10300,7 +10319,7 @@
      "dur": null,
      "id": null,
      "sfx": "ding",
-     "t": 0.85,
+     "t": 1.083,
      "text": null
     },
     {
@@ -10309,22 +10328,47 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 0.85,
+     "t": 1.083,
      "text": null
+    },
+    {
+     "amp": null,
+     "do": "words",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 1.083,
+     "text": "BOOP!"
     }
    ],
    "ticks": [
     {
-     "name": "boop",
-     "t": 0.839
+     "name": "boop.say",
+     "t": 0.816
+    },
+    {
+     "name": "boop.hit",
+     "t": 1.077
     }
    ],
    "video": [
     {
      "a": 0.017,
-     "b": 2.183,
+     "b": 0.517,
+     "k": "default",
+     "label": "Runs in"
+    },
+    {
+     "a": 0.533,
+     "b": 2.117,
      "k": "video",
-     "label": "rose boop"
+     "label": "rose prank boop"
+    },
+    {
+     "a": 2.133,
+     "b": 2.6,
+     "k": "default",
+     "label": "Runs home"
     }
    ],
    "wind": []
@@ -10911,45 +10955,130 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 0.95,
+     "t": 1.533,
      "tgt": "f0"
     }
    ],
    "effects": [],
-   "end": 1.917,
+   "end": 3.917,
    "faults": [],
    "finished": true,
-   "hit": 0.95,
+   "hit": 1.527,
    "hold": [
     {
-     "dur": 0.167,
-     "t": 0.937,
+     "dur": 0.083,
+     "t": 1.533,
      "units": 2
     }
    ],
    "id": "move:supersonic_raspberry",
    "kind": "move",
-   "len": 1.317,
+   "len": 3.317,
    "loaded": true,
-   "run": null,
+   "run": {
+    "budget": 5,
+    "hitAt": 1.51,
+    "marks": {
+     "blow.blow": 1.11,
+     "blow.say": 0.6
+    },
+    "noVideo": false
+   },
    "sound": [
     {
      "name": "intro",
      "t": 0
     },
     {
+     "name": "whoosh",
+     "t": 1.133
+    },
+    {
      "name": "hitEnemy",
-     "t": 0.95
+     "t": 1.533
     }
    ],
-   "stage": [],
-   "ticks": [],
+   "stage": [
+    {
+     "amp": null,
+     "do": "say",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 0.617,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "fly",
+     "dur": null,
+     "id": "rings",
+     "sfx": null,
+     "t": 1.133,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "sfx",
+     "dur": null,
+     "id": null,
+     "sfx": "whoosh",
+     "t": 1.133,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "freeze",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 1.533,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "words",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 1.533,
+     "text": "PBBBBBT!"
+    },
+    {
+     "amp": 4,
+     "do": "shake",
+     "dur": 0.3,
+     "id": null,
+     "sfx": null,
+     "t": 1.533,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "foe",
+     "dur": null,
+     "id": null,
+     "sfx": null,
+     "t": 1.533,
+     "text": null
+    }
+   ],
+   "ticks": [
+    {
+     "name": "blow.say",
+     "t": 0.617
+    },
+    {
+     "name": "blow.blow",
+     "t": 1.127
+    }
+   ],
    "video": [
     {
      "a": 0.017,
-     "b": 1.317,
-     "k": "default",
-     "label": "Default motion"
+     "b": 3.133,
+     "k": "video",
+     "label": "rose prank raspberry"
     }
    ],
    "wind": []

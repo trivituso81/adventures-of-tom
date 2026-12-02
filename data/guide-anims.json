@@ -4213,6 +4213,21 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "boop",
+     "clip": "rose_prank_boop",
+     "own": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "pad": 0.8,
@@ -4257,6 +4272,31 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "blow",
+     "clip": "rose_prank_raspberry",
+     "own": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [
+    {
+     "key": "rose/ripple",
+     "name": "Ripple",
+     "entry": "stage-rose-ripple",
+     "made": true,
+     "promptFile": "tools/art-library/prompts/stage-rose-ripple-v1.txt",
+     "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nThree round sound-wave rings in bright pink and white, one inside the other, thin and glowing. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the front, perfectly round. The whole object is centered with a wide empty margin on every side. Flat, solid pure black background with nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text.",
+     "job": "stage-rose-ripple"
+    }
+   ],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "pad": 0.8,

@@ -1,3 +1,10 @@
+## prankster2a (2026-12-01): Sneaky Nose Boop and Supersonic Raspberry play as parts from Tom's own videos; Pbbbbbt! is wired
+
+Card c-prankster2 (part 1 of 3). Tom (12-01 19:41): "implement the animations for all 4 of her prankster moves". Six of his videos are cut as Rose's clips (`rose_prank_boop`, `_raspberry`, `_leapout`, `_slide`, `_brace`, `_pose`; Rose at game size, feet on the same row, first and last picture within 0.5% of `rose-hero.png`, no two body clips back to back); the last four wait for their moves.
+- **Sneaky Nose Boop:** run in 0.5 s, the boop video (1.5 s), run home 0.3 s. The game draws the hit freeze, BOOP! and a pink glow on Rose where the stolen speed arrives (no picture needed). Line `rose.boop` already existed.
+- **Supersonic Raspberry:** the blow video (3 s) from where she stands, the rings fly from her mouth to the monster (additive), PBBBBBT!, shake, knock-back. New line `rose.raspberry_blow` "Pbbbbbt!" is wired to the move (bake list).
+- **Stand-in rings:** Tom's sound-ring picture (R1) has not arrived, so `art/raw/stage/rose-ripple.png` is three plain pink and white arcs drawn by a script, baked as `rose/ripple`. Replace it when R1 comes (Art Library entry `stage-rose-ripple`).
+- Also: golden.json re-recorded for these two moves only; `guide-anims.json` rebuilt. Not changed: any rule or number of the kit. Known red before this build and untouched: `unused_voice.py` checks 3 and 4 (rose.sharing_caring and "Come on, Tata! Let's go!"), `spec_test.py` and six other golden moves.
 ## board-prankster2 (2026-12-01): card c-prankster2 and Tom's make card; the Prankster make sheet is in claude/; nothing in the game changed
 
 Tom (19:41): the explicit go to build all four of Rose's Prankster moves. `claude/prankster-make-sheet.md` is his plan (parts, lengths, lines, what the game draws). Card c-prankster2 builds the moves in three ships; his fyi card t-prank-make is the list of pictures and clips to make in fal. No game file changed.

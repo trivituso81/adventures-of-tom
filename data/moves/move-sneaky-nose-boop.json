@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:sneaky_nose_boop",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
    "clip": "rose_boop",
@@ -43,7 +43,80 @@
     }
    ]
   },
-  "effects": []
+  "effects": [],
+  "assembly": {
+   "assembling": false,
+   "budget": 2.6,
+   "parts": [
+    {
+     "id": "boop",
+     "clip": "rose_prank_boop",
+     "budget": 1.5,
+     "at": "target",
+     "marks": {
+      "say": {
+       "f": 0.2
+      },
+      "hit": {
+       "f": 0.375
+      }
+     }
+    }
+   ],
+   "timing": {
+    "approach": "run",
+    "approachSec": 0.5,
+    "returnSec": 0.3,
+    "hits": [
+     "boop.hit"
+    ]
+   },
+   "stage": {
+    "steps": [
+     {
+      "at": "boop.say",
+      "do": "say",
+      "kind": "boop"
+     },
+     {
+      "at": "boop.hit",
+      "do": "freeze",
+      "ms": 70,
+      "for_hit": 1
+     },
+     {
+      "at": "boop.hit",
+      "do": "sfx",
+      "sfx": "ding"
+     },
+     {
+      "at": "boop.hit",
+      "do": "foe",
+      "react": "squash",
+      "for_hit": 1
+     },
+     {
+      "at": "boop.hit",
+      "do": "words",
+      "text": "BOOP!",
+      "where": "over:target",
+      "size": 2,
+      "color": "#ffb3d9",
+      "hold": 0.8
+     },
+     {
+      "at": {
+       "mark": "boop.hit",
+       "plus": 0.25
+      },
+      "do": "glow",
+      "on": "self",
+      "color": "#ffb3d9",
+      "dur": 0.5
+     }
+    ]
+   }
+  }
  },
  "draft": null,
  "finished": null,
@@ -65,6 +138,12 @@
    "at": "2026-12-01T03:20:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-01T21:00:00Z",
+   "by": "claude",
+   "what": "prankster2a: the move as parts: the run (0.5 s), Tom's boop video, the run home (0.3 s); the game draws the freeze, BOOP! and the pink glow that stands for the stolen speed. The old video plays until baked (now baked)."
   }
  ]
 }
