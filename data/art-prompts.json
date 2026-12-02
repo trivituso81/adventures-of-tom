@@ -34501,8 +34501,21 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vibe-olivia-mom-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796183265195,
+     "srv": "prop-vibe-olivia-mom@20261202T034121",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "prop-vibe-olivia-mom",
    "tab": "Props",
