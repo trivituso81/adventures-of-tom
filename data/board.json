@@ -18617,7 +18617,7 @@
     }
    ],
    "gen": {
-    "want": true,
+    "want": false,
     "at": "2026-12-02T14:16:56Z",
     "ids": [
      "stage-rose-cushion3q",
@@ -18626,7 +18626,13 @@
     ],
     "est": 0.17,
     "mode": "auto",
-    "cap": 0.5
+    "cap": 0.5,
+    "run": {
+     "state": "running",
+     "at": "2026-12-02T14:17:52Z",
+     "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46900865282",
+     "n": 3
+    }
    },
    "created": "2026-12-02",
    "changed": "2026-12-02",
