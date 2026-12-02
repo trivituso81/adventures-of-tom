@@ -17806,6 +17806,16 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukDqM3uddGRy72sVuX3",
+   "title": "Write chapter 4 script from scratch",
+   "first": "2026-12-01T23:31:46-08:00",
+   "last": "2026-12-01T23:31:46-08:00",
+   "tags": [],
+   "cards": [
+    "c-ch4write"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFLJMspjVNQV18XrVY",
    "title": "Story wins go straight to the victory card",
    "first": "2026-12-01T23:12:59-08:00",
@@ -26160,8 +26170,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "6a15153c7cc1e2ae46a9915cf76b0c214010d9dd",
- "synced_at": "2026-12-02T07:19:32+00:00",
+ "synced": "2e9a49d97ed29a81541940668a8d004f8b15cef5",
+ "synced_at": "2026-12-02T07:32:40+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
