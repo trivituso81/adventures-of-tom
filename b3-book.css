@@ -414,3 +414,67 @@
 #battle.v3 #b3-app.sb-up #b3-tools #b3-sw b>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* short and upright screens, until card c-b3port5 gives the field its packed spots: a plate may stand over part of a monster's picture, so a tap on it reaches the monster under it */
 #battle.v3 #b3-app.sb-short #b3-bar #b3-plate,#battle.v3 #b3-app.sb-up #b3-bar #b3-plate,#battle.v3 #b3-app.sb-short #b3-bar #b3-strips .ms,#battle.v3 #b3-app.sb-up #b3-bar #b3-strips .ms,#battle.v3 #b3-app.sb-short #b3-bar #b3-plate *,#battle.v3 #b3-app.sb-up #b3-bar #b3-plate *{pointer-events:none}
+
+/* ================= b3port4a (card c-b3port4): the hit layer #b3-fx. The mock's callouts.css, .co rules under #b3-fx, keyframes as b3c-*, colours as --s-*. ================= */
+/* ---- the callout layer: above every plate, monster and list */
+#b3-fx{position:absolute;left:0;top:0;width:0;height:0;z-index:990;pointer-events:none}
+#b3-fx .co{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;transition:opacity .24s,transform .24s}
+#b3-fx .co.out{opacity:0;transform:translate(-50%,-90%)}
+/* A. the number on the torso: hand-lettered, walnut ink outline, tinted by the move's flavor */
+#b3-fx .co.num{animation:b3c-conum .34s cubic-bezier(.2,1.5,.4,1) backwards;text-align:center}
+#b3-fx .co.num b{position:relative;display:block;font:900 34px/1 var(--s-disp),serif;color:var(--c);-webkit-text-stroke:5px #3b220f;paint-order:stroke fill;letter-spacing:-.5px}
+#b3-fx .co.num.big b{font-size:46px}#b3-fx .co.num.sm b{font-size:27px;-webkit-text-stroke-width:4px}#b3-fx .co.num.sm.big b{font-size:34px}#b3-fx .co.num.sm .sun{width:78px;height:78px;margin:-39px 0 0 -39px}
+#b3-fx .co.num .sun{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px}#b3-fx .co.num .sun svg{width:100%;height:100%}
+#b3-fx .co.num .ph{position:absolute;right:-13px;top:-10px;width:18px;height:18px;transform:rotate(14deg)}#b3-fx .co.num .ph svg{width:18px;height:18px}
+#b3-fx .co.num em{position:relative;display:block;margin-top:1px;font:800 12.5px/1.1 var(--s-text);font-style:normal;letter-spacing:.6px;text-transform:uppercase;color:#eef0ee;-webkit-text-stroke:3px #454b52;paint-order:stroke fill}
+@keyframes b3c-conum{0%{opacity:0;transform:translate(-50%,-30%) scale(.3)}60%{opacity:1;transform:translate(-50%,-56%) scale(1.15)}100%{transform:translate(-50%,-50%)}}
+#b3-fx .co.miss{transform:translate(-50%,-50%) rotate(-6deg);padding:3px 11px;background:linear-gradient(#f4ecd6,#e3d6b4);border:1.5px dashed #6b5a3a;border-radius:3px;color:#5a4c33;animation:b3c-comiss .3s ease-out backwards}
+#b3-fx .co.miss b{font:800 15px/1 var(--s-text);letter-spacing:1.5px;text-transform:uppercase}
+#b3-fx .co.miss i{position:absolute;left:-12px;top:50%;width:9px;height:2px;background:#6b5a3a;box-shadow:0 -5px 0 #6b5a3a,0 5px 0 #6b5a3a;opacity:.7}
+#b3-fx .co.miss.out{transform:translate(-80%,-50%) rotate(-6deg)}
+@keyframes b3c-comiss{from{opacity:0;transform:translate(-20%,-50%) rotate(-6deg)}}
+/* B. the angled comic stamp over the head: gold-amber for disruption, slate-ivory for guts, blocks and intercepts */
+#b3-fx .co.stamp{transform:translate(-50%,-50%) rotate(var(--r,-3deg));padding:3px 10px 4px;border:2px solid #3b220f;border-radius:3px 7px 4px 8px;box-shadow:2px 2px 0 #3b220f;animation:b3c-costamp .22s cubic-bezier(.2,1.6,.4,1) backwards}
+#b3-fx .co.stamp b{font:900 14px/1 var(--s-disp),serif;letter-spacing:.5px;text-transform:uppercase}
+#b3-fx .co.stamp.gold{background:linear-gradient(#ffe38a,#f2b03a);color:#4a2406}#b3-fx .co.stamp.slate{background:linear-gradient(#f3f1e8,#c9ccd0);color:#2c3540}
+#b3-fx .co.stamp.out{transform:translate(-50%,-90%) rotate(var(--r,-3deg))}
+@keyframes b3c-costamp{from{opacity:0;transform:translate(-50%,-50%) rotate(var(--r,-3deg)) scale(1.9)}}
+/* a move's gag word: a cream speech burst with a small tail */
+#b3-fx .co.gag{padding:4px 11px 5px;background:#fff8e6;border:2px solid #3b220f;border-radius:14px 16px 13px 15px;animation:b3c-costamp .2s ease-out backwards;--r:-2deg;transform:translate(-50%,-50%) rotate(-2deg)}
+#b3-fx .co.gag b{font:900 15px/1 var(--s-disp),serif;color:#3b220f;text-transform:uppercase}
+#b3-fx .co.gag i{position:absolute;left:38%;bottom:-8px;width:10px;height:10px;background:#fff8e6;border:solid #3b220f;border-width:0 2px 2px 0;transform:rotate(38deg) skew(12deg)}
+/* C. the slim status pill, 20 px tall: an ink dot and a word; rises into place */
+#b3-fx .co.pill{height:20px;box-sizing:border-box;padding:0 8px 0 6px;display:flex;align-items:center;gap:5px;border-radius:10px;background:linear-gradient(#fbf2d8,#ecd9a8);border:1.5px solid #8a6218;box-shadow:0 1px 2px rgba(30,15,5,.45);animation:b3c-copill .3s ease-out backwards}
+#b3-fx .co.pill i{width:8px;height:8px;border-radius:50%;background:#6b4420}
+#b3-fx .co.pill b{font:800 12.5px/1 var(--s-text);letter-spacing:.4px;text-transform:uppercase;color:#3b220f}
+#b3-fx .co.pill.prime{background:linear-gradient(color-mix(in srgb,var(--c) 28%,#fff8e6),color-mix(in srgb,var(--c) 52%,#f2dfae));border-color:color-mix(in srgb,var(--c) 70%,#3b220f)}
+#b3-fx .co.pill.debuff{border-color:#8e1f3c}#b3-fx .co.pill.debuff b{color:#7a1733}#b3-fx .co.pill.debuff i{background:#8e1f3c}
+#b3-fx .co.pill.buff{border-color:#1f7a4c;box-shadow:0 0 0 1px #d9b25a inset,0 1px 2px rgba(30,15,5,.45)}#b3-fx .co.pill.buff b{color:#17603b}#b3-fx .co.pill.buff i{background:#1f9a5c}
+#b3-fx .co.pill.info{background:linear-gradient(#f6ead0,#e2cfa2);border-color:#5a3a1a}
+@keyframes b3c-copill{from{opacity:0;transform:translate(-50%,40%)}}
+/* D. the stage ribbon under the turn bar */
+#b3-fx .co.rib{transform:translate(-50%,0);transform-origin:50% 0;display:flex;align-items:center;animation:b3c-corib .3s ease-out backwards}
+#b3-fx .co.rib.out{transform:translate(-50%,-60%)}
+@keyframes b3c-corib{from{opacity:0;transform:translate(-50%,0) scaleX(.6)}}
+#b3-fx .co.rib b{display:block;text-transform:uppercase;font:800 15px/1 var(--s-disp),serif;letter-spacing:1.6px}
+#b3-fx .co.rib.quiet{padding:5px 26px 6px;background:linear-gradient(#f8efd6,#e7d7ad);border-top:2px solid #b98a2e;border-bottom:2px solid #b98a2e;color:#4a2d14;box-shadow:0 2px 4px rgba(30,15,5,.4);clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%,10px 50%)}
+#b3-fx .co.rib.herald{padding:8px 30px 9px;background:linear-gradient(#fff0a8,#f0b62e 55%,#b9791a);border:2.5px solid #4a2d14;border-radius:6px;color:#3b1d06;box-shadow:0 0 0 2px #ffe38a,0 3px 8px rgba(30,15,5,.55);animation:b3c-coherald .36s cubic-bezier(.2,1.6,.4,1) backwards}
+#b3-fx .co.rib.herald b{font-size:21px;letter-spacing:1px;font-weight:900}
+@keyframes b3c-coherald{from{opacity:0;transform:translate(-50%,0) scale(1.3)}}
+#b3-fx .co.rib.redacted{padding:5px 16px;border:3px solid #b5231c;border-radius:4px;color:#b5231c;background:rgba(255,246,238,.82);transform:translate(-50%,0) rotate(-7deg);transform-origin:50% 50%;margin-top:14px;animation:b3c-costampR .2s ease-out backwards;mix-blend-mode:multiply}
+#b3-fx .co.rib.redacted b{font:900 22px/1 var(--s-text);letter-spacing:4px}#b3-fx .co.rib.redacted.out{transform:translate(-50%,-30%) rotate(-7deg)}
+@keyframes b3c-costampR{from{opacity:0;transform:translate(-50%,0) rotate(-7deg) scale(1.3)}}
+#b3-fx .co.rib.still{padding:6px 22px 7px;background:linear-gradient(#e9c873,#a9802a);border:2px solid #3b220f;border-radius:3px;color:#2b1a10;box-shadow:0 0 0 2px #f6e2a0 inset,0 3px 7px rgba(30,15,5,.5)}
+#b3-fx .co.rib.ice{padding:6px 22px 7px;background:linear-gradient(#f2fbff,#a9d8ee);border:2px solid #2c5e7a;border-radius:8px;color:#17405a}
+#b3-fx .co.flash{left:0;top:0;width:100vw;height:100vh;transform:none;background:#fff;animation:b3c-coflash .7s ease-out forwards;outline:26px solid rgba(20,12,6,.85);outline-offset:-40px}
+@keyframes b3c-coflash{0%{opacity:.95}100%{opacity:0}}
+/* meter news */
+#b3-fx .co.spark{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffe07a 35%,rgba(255,200,60,0) 70%);animation:b3c-cospark .5s ease-out forwards}
+@keyframes b3c-cospark{from{transform:translate(-50%,-50%) scale(.3)}to{transform:translate(-50%,-50%) scale(2.1);opacity:0}}
+#b3-fx .co.mtr b{font:900 17px/1 var(--s-disp),serif;color:#ffd65a;-webkit-text-stroke:3.5px #3b220f;paint-order:stroke fill}
+#b3-fx .co.mtr em{font:900 14px/1 var(--s-disp),serif;font-style:normal;color:#fff3c4;-webkit-text-stroke:3px #3b220f;paint-order:stroke fill;text-transform:uppercase}
+#b3-fx .co.mtr{transform:translate(0,-50%);animation:b3c-comtr .3s ease-out backwards}#b3-fx .co.mtr.out{transform:translate(12px,-50%)}
+@keyframes b3c-comtr{from{opacity:0;transform:translate(-10px,-50%)}}
+#b3-fx .co.coin{display:flex;align-items:center;gap:2px;animation:b3c-copill .3s ease-out backwards}
+#b3-fx .co.coin i{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#ffeaa0,#d59a22 60%,#a87412);border:1.2px solid #5a3d14}
+#b3-fx .co.coin b{font:900 14px/1 var(--s-text);color:#fff3c4;-webkit-text-stroke:3px #3b220f;paint-order:stroke fill}#b3-fx .co.coin.dn b{color:#ffd0c4}

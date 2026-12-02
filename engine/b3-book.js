@@ -556,3 +556,58 @@ function bcNudge(pl,box) {
 }
 
 window.addEventListener('DOMContentLoaded',()=>{ if(window.__LE) Object.assign(window.__LE,{b3Set,B3SB,b3StoryGeo,b3StoryPlace,b3RenderList,b3RenderCards,b3RenderCombo,b3RenderPlates}); });
+
+// ---------- b3port4a: the hit layer #b3-fx (the mock's callouts.js: CO_T, coNum, coStamp, coPill, coGag, coStatuses, coPep, coCombo, coPips, coCharge, coMark, coHit) ----------
+// Everything a hit or a status SAYS over a monster is drawn here, in design pixels, above every plate and monster (R1, R2, R25). The canvas draws nothing over a monster any more.
+// Times are on the battle clock (b3After), so 2x speed and the report freeze both work. Pops on the family stay on the canvas (R25).
+const B3CO_T={gag:.25,stamp:.16,pill:.32,pillGap:.62,aoe:.06,numS:1.15,stampS:1.25,pillS:1.15};
+const B3CO_FL={clobber:'#c0562a',sizzle:'#f07a1c',drench:'#2f8fd6',razzle:'#e2a81c',racket:'#9a3fa6',support:'#1f9a5c'};
+const B3CO_HEART='<svg class="hrt" viewBox="0 0 18 16" aria-hidden="true"><path d="M9 15C2 10 1 6 1 4.5 1 2.5 2.8 1 4.8 1 6.6 1 8 2 9 3.4 10 2 11.4 1 13.2 1 15.2 1 17 2.5 17 4.5 17 6 16 10 9 15z" fill="#c2453a" stroke="#6b1f18" stroke-width="1.1"/><path d="M9.6 3.2 7.6 7l2.6 1.6-2 4" fill="none" stroke="#f6e2c8" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+const B3CO_SUN='<svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="'+(()=>{let d='';for(let i=0;i<24;i++){const a=i*Math.PI/12,r=i%2?30:48;d+=(i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1);}return d+'Z';})()+'" fill="#ffe7a0" stroke="#3b220f" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+const B3CO={tilt:0,live:[]};
+const b3coEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// is the layer ready for a monster's callout? (the design layer is placed, the monster has a spot)
+function b3coReady(key) { const g=B3SB.g; return !!(B3SB.on&&g&&$('b3-fx')&&B3SB.cv&&(key[0]!=='f'||(B3P.foe&&B3P.foe[key]))); }
+function b3coClear() { const c=$('b3-fx'); if(c) c.innerHTML=''; B3CO.live=[]; }
+function b3coNode(cls,html,x,y,sec) {
+  const e=document.createElement('div'); e.className='co '+cls; e.innerHTML=html; e.style.left=x+'px'; e.style.top=y+'px'; $('b3-fx').appendChild(e); B3CO.live.push(e);
+  if(sec) { b3After(sec,()=>e.classList.add('out')); b3After(sec+.26,()=>e.remove()); }
+  return e;
+}
+function b3coUnit(key) { const g=B3SB.g,f=bcFoePos(g)[key]; if(f) return {cx:f.cx,top:f.y,mid:f.y+f.h*.5,w:f.w,h:f.h,g};
+  const c=B3SB.cv; if(!c||!B3P.fam&&key[0]==='f') return null; let sp; try { sp=b3Spot(key); } catch(e) { return null; }   // a family member: the game's spot, taken into design pixels
+  const z=g.z,h=(sp.base-sp.top)*c.k/z; return {cx:(c.left+sp.x*c.k)/z,top:(c.top+sp.top*c.k)/z,mid:(c.top+sp.y*c.k)/z,w:h*.4,h,g}; }
+function b3coClampX(x,hw,g) { return Math.max(g.x0+6+hw,Math.min(g.x1-8-hw,x)); }
+function b3coCrownY(u,slot) { return Math.max(u.g.y0+u.g.TB+26,u.top-12-slot*25); }
+// A. the number on the torso. o: {fl, crit, peeve, heal, sub, miss}
+function b3coNum(key,n,o) { o=o||{}; const u=b3coUnit(key); if(!u) return null;
+  if(o.miss) return b3coNode('miss','<b>'+b3coEsc(o.miss)+'</b><i></i>',b3coClampX(u.cx,34,u.g),u.mid,B3CO_T.numS);
+  const big=o.crit||o.peeve,c=B3CO_FL[o.heal?'support':o.fl||'clobber']||'#c0562a';
+  const h=(big?'<span class="sun">'+B3CO_SUN+'</span>':'')+'<b style="--c:'+c+'">'+(o.heal?'+':'')+n+(o.crit?'!':'')+'</b>'+(o.peeve?'<span class="ph">'+B3CO_HEART+'</span>':'')+(o.sub?'<em>'+b3coEsc(o.sub)+'</em>':'');
+  return b3coNode('num'+(big?' big':'')+(u.w<120?' sm':''),h,b3coClampX(u.cx,big?40:26,u.g),u.mid,B3CO_T.numS); }
+// B. the angled stamp over the head: gold (disruption) or slate (guts, block, intercept)
+function b3coStamp(key,text,tone,slot) { const u=b3coUnit(key); if(!u) return null; B3CO.tilt=(B3CO.tilt+1)%5; const r=[-4,3,-2,4,-3][B3CO.tilt];
+  const e=b3coNode('stamp '+(tone||'gold'),'<b>'+b3coEsc(text)+'</b>',0,b3coCrownY(u,slot||0),B3CO_T.stampS); e.style.setProperty('--r',r+'deg'); e.style.left=b3coClampX(u.cx,e.offsetWidth/2,u.g)+'px'; return e; }
+// a move's gag word
+function b3coGag(key,text) { const u=b3coUnit(key); if(!u) return null; const e=b3coNode('gag','<b>'+b3coEsc(text)+'</b><i></i>',0,b3coCrownY(u,0)-4,.4); e.style.left=b3coClampX(u.cx,e.offsetWidth/2,u.g)+'px'; return e; }
+// C. the slim status pill. kind: prime (with fl), debuff, buff, info
+function b3coPill(key,text,kind,fl,slot) { const u=b3coUnit(key); if(!u) return null;
+  const e=b3coNode('pill '+(kind||'info'),'<i style="'+(fl&&B3CO_FL[fl]?'background:'+B3CO_FL[fl]:'')+'"></i><b>'+b3coEsc(text)+'</b>',0,b3coCrownY(u,slot==null?1:slot),B3CO_T.pillS);
+  if(kind==='prime'&&fl&&B3CO_FL[fl]) e.style.setProperty('--c',B3CO_FL[fl]); e.style.left=b3coClampX(u.cx,e.offsetWidth/2,u.g)+'px'; return e; }
+// at most two things over a head at once: a stamp leaves one slot, so pills follow one another; three or more become the first and "+N more"
+function b3coStatuses(key,list,t0,hasStamp) { if(!list||!list.length) return; const L=list.slice().sort((a,b)=>(b.kind==='prime')-(a.kind==='prime'));
+  const show=L.length>=3?[L[0],{text:'+'+(L.length-1)+' more',kind:'info'}]:L,slot=hasStamp?1:0;
+  if(!hasStamp&&show.length===2) { b3After(t0,()=>b3coPill(key,show[0].text,show[0].kind,show[0].fl,0)); b3After(t0+.16,()=>b3coPill(key,show[1].text,show[1].kind,show[1].fl,1)); return; }
+  show.forEach((x,i)=>b3After(t0+i*(B3CO_T.pillS+.08),()=>b3coPill(key,x.text,x.kind,x.fl,slot))); }
+// one hit on a monster, in order (R1, R25): the number now (a Pet Peeve is the big number with a heart, a resist or a soaked shield its small line), the stamp 160 ms later, the pills 320 ms later
+function b3coHit(b) {
+  const fl=B3_FLAVORS[b.flavor]?b.flavor:'clobber',sub=b.soak?'SHIELD TOOK '+b.soak:(b.resist?'RESIST':null);
+  b3coNum(b.tgt,b.dmg,{fl,crit:b.crit,peeve:b.peeve,sub});
+  if(b.tick&&B3_STATUS[b.tick]) b3After(B3CO_T.pill,()=>b3coPill(b.tgt,B3_STATUS[b.tick].short,'debuff',null,0)); }
+// a monster's other pops (a status, a push, an interrupt, a pip) are stamps for disruption and pills for statuses (R25)
+const B3CO_STAMP=/^(PUSHED BACK|INTERRUPTED|LOST IT|PULLED UP|UP NEXT|HELD ON!|NOT TODAY|STEPS IN|SHIELD BROKE|COMPOSURE BACK|FROZEN|STUNNED)$/;
+function b3coPop(key,text,o) {
+  const slate=/^(NOT TODAY|HELD ON!|STEPS IN|SHIELD BROKE)$/.test(text);
+  if(text==='MISS'||text==='DODGE') { b3coNum(key,0,{miss:text}); return; }
+  if(B3CO_STAMP.test(text)) { b3coStamp(key,text.charAt(0)+text.slice(1).toLowerCase()+(/!$/.test(text)?'':''),slate?'slate':'gold',0); return; }
+  b3coPill(key,text,/^(LOST|-|CLEARED)/.test(text)?'info':(/^(SHIELD)/.test(text)?'buff':'debuff'),null,1); }

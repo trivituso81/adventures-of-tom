@@ -828,6 +828,72 @@ def check_purge():
             if n in t: hits.append(f'{fn}: {n}')
     ok(not hits, f'purge: old names still named: {hits[:8]}')
 
+
+# ---------------- stage 4a: the hit layer #b3-fx. One test per review line the card owns: R1, R2, R25 and R26, in NEW 6 and in a five-monster fight ----------------
+FX_POLL = """() => { const fx = document.getElementById('b3-fx'), pl = document.getElementById('b3-plate'), cs = e => parseInt(getComputedStyle(e).zIndex) || 0;
+  const num = [...fx.querySelectorAll('.co.num')].map(e => ({t: e.innerText.trim(), big: e.classList.contains('big'), heart: !!e.querySelector('.ph'), r: (r => ({l: r.left, t: r.top, r: r.right, b: r.bottom}))(e.getBoundingClientRect())}));
+  return {num, n: fx.querySelectorAll('.co').length, stamps: [...fx.querySelectorAll('.co.stamp')].map(e => e.innerText.trim() + '|' + e.className), pills: [...fx.querySelectorAll('.co.pill')].map(e => e.innerText.trim()),
+    zFx: cs(fx), zPlate: pl ? cs(pl) : 0, inBar: !!fx.closest('#b3-bar'), foePops: B3P.pops.filter(p => p.key[0] === 'f').length, state: battle.state, ui: B3.ui, tl: B3.F.turnLog.length}; }"""
+def real_turn(pg, label):
+    """Plays the first move of the member whose turn it is (aim at the first monster if asked) and watches the layer while the beats play."""
+    seen = {'num': [], 'foePops': 0, 'maxN': 0}
+    pg.evaluate("()=>window.__LE.b3Set({move:0})"); pg.wait_for_timeout(300)
+    pg.click('#b3-list .dscroll .use'); pg.wait_for_timeout(300)
+    if pg.evaluate("()=>!!B3.aimK&&battle.state==='command'"):
+        pg.evaluate("()=>{ const f=document.querySelector('#b3-strips .fp'); if(f) f.click(); }"); pg.wait_for_timeout(200)
+        if pg.evaluate("()=>battle.state==='command'&&B3.ui==='deck'"): pg.click('#b3-list .dscroll .use'); pg.wait_for_timeout(200)
+    for _ in range(80):
+        f = pg.evaluate(FX_POLL); seen['foePops'] = max(seen['foePops'], f['foePops']); seen['maxN'] = max(seen['maxN'], f['n'])
+        if f['num'] and not seen['num']: seen['num'] = f['num']; seen['first'] = f
+        if f['state'] == 'command' and f['ui'] == 'deck' and seen['num']: break
+        pg.wait_for_timeout(100)
+    return seen
+
+def check_stage4a(br):
+    ctx = br.new_context(viewport={'width': W0, 'height': H0}, device_scale_factor=1); pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto(f'http://127.0.0.1:{PORT}/index.html'); pg.wait_for_function("()=>window.__LE&&window.__LE.b3Lab", timeout=60000)
+    for state in ('start', 'five'):
+        open_game(pg, state)
+        ok(pg.evaluate("()=>!!document.getElementById('b3-fx')"), f'R2 {state}: there is no #b3-fx layer')
+        ok(pg.evaluate(FX_POLL)['n'] == 0, f'R1 {state}: something sits on a monster while a move is chosen')
+        seen = real_turn(pg, state)
+        ok(bool(seen['num']), f'R1 {state}: no damage number appeared in #b3-fx when the hit landed')
+        if seen['num']:
+            f = seen['first']; ok(f['inBar'] and f['zFx'] > f['zPlate'], f'R2 {state}: #b3-fx (z {f["zFx"]}) is not above the plates (z {f["zPlate"]}) inside the design layer')
+            ok(re.fullmatch(r'\d+!?(\s*\S.*)?', seen['num'][0]['t'].replace('\n', ' ')) is not None, f'R1 {state}: the number reads {seen["num"][0]["t"]!r}')
+            foe = pg.evaluate("()=>bcFoePos(B3SB.g)"); r = seen['num'][0]['r']; cx = (r['l'] + r['r']) / 2
+            ok(any(p['x'] <= (cx - pg.evaluate("()=>document.getElementById('b3-bar').getBoundingClientRect().left")) / (pg.evaluate("()=>B3SB.g.z")) <= p['x'] + p['w'] for p in foe.values()), f'R1 {state}: the number is not over a monster')
+        ok(seen['foePops'] == 0, f'R25 {state}: the canvas still drew {seen["foePops"]} pop(s) over a monster')
+        wait_cmd(pg); pg.wait_for_timeout(300)
+        n = pg.evaluate(FX_POLL)['n']; ok(n == 0, f'R1 {state}: {n} callout(s) are still up when the next turn opens')
+    # R25: the four looks and their rules, played through the game's own beat function on the first monster
+    open_game(pg, 'start')
+    k = pg.evaluate("()=>B3.F.foes[0].key"); hp = pg.evaluate("(k)=>B3.view.u[k].hp", k)
+    pg.evaluate("""(k)=>{ b3Show({t:'hit',tgt:k,dmg:41,hp:100,flavor:'sizzle',crit:true,peeve:true});
+      b3Show({t:'hit',tgt:k,dmg:9,hp:90,flavor:'clobber',resist:true}); b3Show({t:'status',tgt:k,id:Object.keys(B3_STATUS)[0]}); b3Show({t:'interrupt',tgt:k,name:'Chomp',why:'hit'}); }""", k)
+    pg.wait_for_timeout(450); f = pg.evaluate(FX_POLL)
+    ok(any(x['big'] and x['heart'] for x in f['num']), 'R25: a Pet Peeve hit is not the big number with a heart')
+    txt = pg.evaluate("()=>document.getElementById('b3-fx').innerText")
+    ok('PET PEEVE' not in txt.upper(), 'R25: a Pet Peeve popup is still drawn')
+    ok(any('RESIST' in x['t'].upper() for x in f['num']), 'R25: a resisted hit does not carry its RESIST line')
+    ok(any('interrupted' in x.lower() for x in f['stamps']), f'R25: the interrupt is not a stamp: {f["stamps"]}')
+    ok(len(f['stamps']) + len(f['pills']) <= 4, f'R25: too much over one head ({f["stamps"]} {f["pills"]})')
+    ok(f['foePops'] == 0, 'R25: the canvas drew a pop over a monster')
+    # the time limit: nothing stays more than about 1.5 s after the last beat
+    pg.wait_for_timeout(2600); ok(pg.evaluate(FX_POLL)['n'] == 0, 'R1: a callout is still up 2.6 s after its beat (it must go in about 1.5 s)')
+    # R26: a knock-out plays the number, then "Knocked out!" (slate), and the card greys
+    open_game(pg, 'start')
+    who = pg.evaluate("()=>B3.F.party[1].key")
+    pg.evaluate("""(w)=>{ b3Show({t:'hit',tgt:w,dmg:16,hp:0,flavor:'clobber'}); b3After(.1,()=>b3Show({t:'ko',tgt:w})); }""", who)
+    order = []
+    for _ in range(14):
+        pg.wait_for_timeout(60); f = pg.evaluate("()=>({pop:B3P.pops.some(p=>p.key===%s),stamp:[...document.querySelectorAll('#b3-fx .co.stamp.slate')].map(e=>e.innerText.trim())})" % json.dumps(who))
+        if f['pop'] and 'num' not in order: order.append('num')
+        if any('knocked out' in x.lower() for x in f['stamp']) and 'stamp' not in order: order.append('stamp')
+    ok(order == ['num', 'stamp'], f'R26: the order of beats was {order}, wanted the number then "Knocked out!"')
+    ok(pg.evaluate("(w)=>document.querySelector('#b3-cards .pc[data-key=\"'+w+'\"]').classList.contains('ko')", who) or pg.evaluate("()=>!!document.querySelector('#b3-cards .pc.ko')"), 'R26: the card does not grey')
+    ok(not errs, f'stage 4a: page errors {errs[:2]}'); ctx.close()
+
 def main():
     rows = 0
     with sync_playwright() as p:
@@ -863,6 +929,7 @@ def main():
         gm.close(); mk.close()
         if STAGE >= 2: check_stage2_duo(br); check_casual_and_places(br)
         if STAGE >= 3: check_stage3(br); check_purge()
+        if STAGE >= 4: check_stage4a(br)
         if not QUICK:
             for name, w, h, rot in SIZES:
                 print('size', name, w, h, 'rotated' if rot else ''); check_size(br, name, w, h, rot)

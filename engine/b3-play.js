@@ -114,6 +114,7 @@ function b3Spot(key) {
 // ---------- Small shows ----------
 // A number or a tag over a unit. It starts above whatever the unit already carries over its head, and above earlier pops still rising.
 function b3Pop(key,text,color,o) {
+  if(key[0]==='f'&&typeof b3coReady==='function'&&b3coReady(key)) { b3coPop(key,text,o); return; }   // b3port4a: over a monster it is a callout in #b3-fx, never a canvas pop
   const s=b3Spot(key),sc=(o&&o.sc)||3,tags=key[0]==='f'?b3ViewIcons(key).length+(B3.view.charge[key]?1:0):0;
   let y=s.top-16-tags*13-sc*5;
   for(const p of B3P.pops) if(p.key===key&&B3P.t-p.t0<.6) y=Math.min(y,p.y-sc*5-4);
@@ -135,14 +136,16 @@ function b3Show(b) {
   const V=B3.view,vu=b.tgt?V.u[b.tgt]:null,now=B3P.t;
   if((b.t==='react'||b.t==='intercept')&&typeof b3gBeat==='function') b3gBeat(b);   // movestage2: a lasting stage element answers (engine/b3-stage.js)
   if(b.t==='round') { b3Word('ROUND '+b.n,'#fff1cb'); }
-  else if(b.t==='turn') { V.bar=b.bar; B3.turnOf=b.who; b3RenderBar(); }
+  else if(b.t==='turn') { V.bar=b.bar; B3.turnOf=b.who; b3coClear(); b3RenderBar(); }
   else if(b.t==='hit') {
     vu.hp=b.hp;
     const fl=B3_FLAVORS[b.flavor]||B3_FLAVORS.clobber;
+    if(b.tgt[0]==='f'&&b3coReady(b.tgt)) { b3coHit(b); if(b.soak) vu.sh=b.sh; }   // b3port4a: the number, its Pet Peeve heart, resist and shield lines and the status pill are one callout (R25)
+    else {
     b3Pop(b.tgt,String(b.dmg)+(b.crit?'!':''),fl.color,{sc:b.crit?4:3});
     if(b.peeve) b3Pop(b.tgt,'PET PEEVE','#ffe27a',{sc:2}); else if(b.resist) b3Pop(b.tgt,'RESIST','#aeb6c6',{sc:2});
     if(b.tick) b3Pop(b.tgt,B3_STATUS[b.tick].short,B3_STATUS[b.tick].color,{sc:2});
-    if(b.soak) { vu.sh=b.sh; b3Pop(b.tgt,'SHIELD TOOK '+b.soak,'#9fd0ff',{sc:2}); }
+    if(b.soak) { vu.sh=b.sh; b3Pop(b.tgt,'SHIELD TOOK '+b.soak,'#9fd0ff',{sc:2}); } }
     if(b.tgt[0]==='f') { const a=B3P.fa[b.tgt],hc=b3cFoeClip(b.tgt,'hit'); a.hurtUntil=now+.7; a.shakeUntil=now+(hc?0:.28); a.flashUntil=now+.09; b3Sfx('hitEnemy'); }
     else { if(b3GuardShown(b.tgt)) B3P.body[b.tgt]={kind:'hit',guard:true,t0:now,dur:.4};   // braced: the guard video takes the hit and slides back a little
       else if(!b3cBodyClip(b.tgt,'hit',true)) B3P.body[b.tgt]={kind:'hit',t0:now,dur:.45}; b3Sfx('hitParty'); }
@@ -167,7 +170,7 @@ function b3Show(b) {
   else if(b.t==='soak') { b3Pop(b.tgt,'NO '+B3_STATUS[b.id].short,'#9fd0ff',{sc:2}); }
   else if(b.t==='revive') {
     vu.ko=false; vu.hp=b.hp; vu.st=[]; delete B3P.body[b.tgt]; V.bar=b.bar; b3RenderBar(b.tgt);
-    b3Pop(b.tgt,'BACK UP!','#9be39a'); b3Sfx('heal'); b3Say(b3Name(b.tgt)+' is back in the fight with '+b.hp+' HP.');
+    if(b3coReady(b.tgt)) b3coStamp(b.tgt,'Back up!','gold',0); else b3Pop(b.tgt,'BACK UP!','#9be39a'); b3Sfx('heal'); b3Say(b3Name(b.tgt)+' is back in the fight with '+b.hp+' HP.');
   }
   else if(b.t==='standUp') { vu.ko=false; vu.hp=b.hp; delete B3P.body[b.tgt]; }
   else if(b.t==='skip') { const fz=B3.F&&b3HasFlag(b3Unit(B3.F,b.who),'frozen'); b3Pop(b.who,fz?'FROZEN':'STUNNED',fz?'#aee6ff':'#f2d36b'); b3Say(b3Name(b.who)+(fz?' is frozen solid and loses the turn.':' is stunned and loses the turn.')); }
@@ -277,7 +280,7 @@ function b3Show(b) {
   else if(b.t==='ko') {
     vu.ko=true; vu.st=[]; delete V.charge[b.tgt]; delete V.mark[b.tgt]; delete V.aim[b.tgt];
     if(b.tgt[0]==='f') { B3P.fa[b.tgt].die=now; b3Sfx('grumpDie'); }
-    else { B3P.body[b.tgt]={kind:'ko',t0:now,dur:1e9}; b3Sfx('thud'); b3Say(b3Name(b.tgt)+' is knocked out.'); }
+    else { B3P.body[b.tgt]={kind:'ko',t0:now,dur:1e9}; if(b3coReady(b.tgt)) b3After(B3CO_T.stamp,()=>b3coStamp(b.tgt,'Knocked out!','slate',0)); b3Sfx('thud'); b3Say(b3Name(b.tgt)+' is knocked out.'); }
   }
   else if(b.t==='endTurn') { V.bar=b.bar; b3RenderBar(); }
   b3RenderCards();
