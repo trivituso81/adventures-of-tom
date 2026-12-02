@@ -17396,7 +17396,7 @@
    "id": "c-icfcount",
    "tag": "icfcount1",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Ice Cream Fling: the counts grow, the cone's words biggest",
@@ -17418,12 +17418,17 @@
     {
      "d": "2026-12-01",
      "t": "Tom (19:26): \"each scoop count should get successively bigger, eg 1 scoop 2 scoop with and the cone being the largest\"."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as icfcount1: Ice Cream Fling's scoop counts grow, and \"...and the cone!\" is the biggest"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukDrCA5vn6KJNgoSWsu",
     "opening": "\"each scoop count should get successively bigger\""
-   }
+   },
+   "done": "2026-12-01"
   }
  ],
  "sessions": [
@@ -17526,6 +17531,26 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukDrCA5vn6KJNgoSWsu",
+   "title": "Ice Cream Fling: the Slapstick Sundae Stack rework",
+   "first": "2026-12-01T17:31:12-08:00",
+   "last": "2026-12-01T19:38:43-08:00",
+   "tags": [
+    "sundaestack1",
+    "icfinisher1",
+    "icfbanner1",
+    "icfcut1",
+    "icfcount1"
+   ],
+   "cards": [
+    "c-sundaestack",
+    "c-icfinisher",
+    "c-icfbanner",
+    "c-icfcut",
+    "c-icfcount"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDXMKfriFUmmM6Mngh",
    "title": "Merge Tom's recorded Rose and family clips (11 of 12)",
    "first": "2026-12-01T18:00:19-08:00",
@@ -17584,24 +17609,6 @@
    "cards": [
     "c-b3port3",
     "c-b3port2b"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDrCA5vn6KJNgoSWsu",
-   "title": "Ice Cream Fling: the Slapstick Sundae Stack rework",
-   "first": "2026-12-01T17:31:12-08:00",
-   "last": "2026-12-01T18:59:24-08:00",
-   "tags": [
-    "sundaestack1",
-    "icfinisher1",
-    "icfbanner1",
-    "icfcut1"
-   ],
-   "cards": [
-    "c-sundaestack",
-    "c-icfinisher",
-    "c-icfbanner",
-    "c-icfcut"
    ]
   },
   {
@@ -25818,8 +25825,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "db4047400697bd08865196b6ede009c9456168e6",
- "synced_at": "2026-12-02T03:37:16+00:00",
+ "synced": "8587f04a1595a5f65d50d8f86a76cae302b0cf00",
+ "synced_at": "2026-12-02T03:39:31+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
