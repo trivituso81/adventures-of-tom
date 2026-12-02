@@ -1,23 +1,121 @@
 {
  "about": "bghd1 (Tom 2026-12-01): the one rule for every battle background. Every picture is painted to these zones, the prompts in tools/art-library/battle-prompts.js are written from them, and tools/battle_zones_test.py fails when a fight puts a foot or a body outside them. Numbers are fractions of the picture (0 = top or the first edge, 1 = bottom or the far edge). The picture fills the battle canvas 1:1, so a fraction of the picture is the same fraction of the canvas.",
- "picture": {"w": 2048, "h": 1152, "ar": "16:9", "res": "2k", "why": "2k is the most the Art Library's generator (xAI grok-imagine-image-2.0) makes; 2048 x 1152 is its 16:9 size (art/welcome-land.webp). The Duo unfolded needs about 3340 device pixels across at cover, so the install session must stop shrinking the picture (the old bake made 1152 x 648) and raise the canvas cap (engine/battle-state.js battleFit, 1920 today)."},
+ "picture": {
+  "w": 2816,
+  "h": 1584,
+  "ar": "16:9",
+  "res": "2k",
+  "why": "What the Art Library's generator (xAI grok-imagine-image-2.0, res 2k, 16:9) actually returns: measured on all 30 bghd pictures on 2026-12-02. Baked at this size, never shrunk. The Duo unfolded needs about 3340 device pixels across at cover, so the install session must also raise the canvas cap (engine/battle-state.js battleFit, 1920 today)."
+ },
  "ground_line": 0.3333,
  "zones": {
-  "top_quiet":  {"y": [0, 0.10], "what": "The turn bar and the battle buttons are drawn here. A calm plain band of sky or ceiling."},
-  "backdrop":   {"y": [0, 0.3333], "what": "Sky, water, walls and far scenery. Nobody stands here."},
-  "base":       {"y": [0.28, 0.40], "what": "Where the ground meets the backdrop: low things at the foot of the backdrop (a shore, a fence, furniture against the wall). Behind every character."},
-  "ground":     {"y": [0.3333, 1], "what": "Solid, open, flat, walkable ground from edge to edge, evenly lit, mid brightness, gentle texture."},
-  "feet":       {"x": [0.04, 0.97], "y": [0.42, 0.86], "what": "Every foot of every family member and monster lands inside this box, at every screen size the game supports."},
-  "bodies":     {"y": [0.12, 0.86], "what": "Heads and bodies stand in front of this band: calm, mid-tone scenery, no bright spots."},
-  "foe_side":   {"x": [0.04, 0.40], "what": "Monsters stand here."},
-  "family_side":{"x": [0.62, 0.97], "what": "The family stands here."},
-  "lane":       {"x": [0.40, 0.62], "what": "Attacks and thrown things cross here; the move list opens beside the acting member."},
-  "bottom_ui":  {"y": [0.88, 1], "what": "The Combo bar and the family cards cover this strip. A soft, slightly darker fringe of low ground cover."},
-  "duo_safe":   {"x": [0.14, 0.86], "what": "What the narrowest Duo unfolded screen (867 x 669) shows. Every landmark and every painted word stays inside; the outer strips show only on wider screens and simply continue the scene."}
+  "top_quiet": {
+   "y": [
+    0,
+    0.1
+   ],
+   "what": "The turn bar and the battle buttons are drawn here. A calm plain band of sky or ceiling."
+  },
+  "backdrop": {
+   "y": [
+    0,
+    0.3333
+   ],
+   "what": "Sky, water, walls and far scenery. Nobody stands here."
+  },
+  "base": {
+   "y": [
+    0.28,
+    0.4
+   ],
+   "what": "Where the ground meets the backdrop: low things at the foot of the backdrop (a shore, a fence, furniture against the wall). Behind every character."
+  },
+  "ground": {
+   "y": [
+    0.3333,
+    1
+   ],
+   "what": "Solid, open, flat, walkable ground from edge to edge, evenly lit, mid brightness, gentle texture."
+  },
+  "feet": {
+   "x": [
+    0.04,
+    0.97
+   ],
+   "y": [
+    0.42,
+    0.86
+   ],
+   "what": "Every foot of every family member and monster lands inside this box, at every screen size the game supports."
+  },
+  "bodies": {
+   "y": [
+    0.12,
+    0.86
+   ],
+   "what": "Heads and bodies stand in front of this band: calm, mid-tone scenery, no bright spots."
+  },
+  "foe_side": {
+   "x": [
+    0.04,
+    0.4
+   ],
+   "what": "Monsters stand here."
+  },
+  "family_side": {
+   "x": [
+    0.62,
+    0.97
+   ],
+   "what": "The family stands here."
+  },
+  "lane": {
+   "x": [
+    0.4,
+    0.62
+   ],
+   "what": "Attacks and thrown things cross here; the move list opens beside the acting member."
+  },
+  "bottom_ui": {
+   "y": [
+    0.88,
+    1
+   ],
+   "what": "The Combo bar and the family cards cover this strip. A soft, slightly darker fringe of low ground cover."
+  },
+  "duo_safe": {
+   "x": [
+    0.14,
+    0.86
+   ],
+   "what": "What the narrowest Duo unfolded screen (867 x 669) shows. Every landmark and every painted word stays inside; the outer strips show only on wider screens and simply continue the scene."
+  }
  },
  "measured": {
   "how": "tools/battle_zones_test.py plays Battle Lab fights at each size and reads where the game draws every foot and head (B3SB.fam, B3P.foe).",
-  "sizes": [[951, 648], [867, 669], [1440, 900], [1920, 1080]],
+  "sizes": [
+   [
+    951,
+    648
+   ],
+   [
+    867,
+    669
+   ],
+   [
+    1440,
+    900
+   ],
+   [
+    1920,
+    1080
+   ]
+  ],
   "on_2026_12_02": "feet y 0.46 to 0.81, heads up to 0.15 (a boss); feet x 0.08 to 0.94 on 16:9 screens, 0.17 to 0.85 on the Duo; the Duo shows x 0.14 to 0.86 (867 wide) or 0.09 to 0.91 (951 wide)."
- }
+ },
+ "prompt_wh": [
+  2048,
+  1152
+ ],
+ "prompt_wh_why": "The size written in the prompts (bghd1, before the real size was known). The generator's res setting decides the size, not these words; kept so the 23 approved-quality first takes still match their prompts."
 }

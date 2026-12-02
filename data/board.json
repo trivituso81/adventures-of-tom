@@ -18125,7 +18125,7 @@
    "theme": "Areas",
    "ask": "pictures",
    "title": "Generate the 30 HD battle backgrounds",
-   "next": "Tap Generate all 30 pictures on this card (or ADMIN > ART LIBRARY > Battle, press Generate on each). Approve a picture when the ground meets the backdrop about one third of the way down and the bottom two thirds is open ground you could stand on, with no water, wall or furniture in it. Reject one where water, a wall or furniture comes down into the bottom two thirds, or where TONIGHT! or STAGE 7 is misspelled. Each approval is put in the game files by itself; when all 30 are approved, Claude card c-bghd-install switches the game over and checks every fight.",
+   "next": "Claude made all 30 and is remaking 7 that failed its zone check (pond, furniture or floor too low where back-row monsters stand). Open ADMIN > ART LIBRARY > Battle (or tap Open in the Art Library on this card) and Approve or Reject each picture: approve when the bottom two thirds is open ground; reject if water, furniture or a wall comes down into it, or TONIGHT! or STAGE 7 is misspelled. Each approval is put in the game files by itself; when all 30 are approved, Claude card c-bghd-install switches the game over.",
    "done_when": {
     "art_approved": [
      "bghd-01-pond-town",
@@ -18182,6 +18182,10 @@
     {
      "d": "2026-12-02",
      "t": "Pictures job: made 30 pictures, QA: 16 of 16, 16 of 16, 15 of 16, 15 of 16, 16 of 16, 16 of 16, 16 of 16, 15 of 16, 16 of 16, 15 of 16, 16 of 16, 16 of 16, 15 of 16, 15 of 16, 16 of 17, 16 of 16, 16 of 16, 16 of 16, 16 of 16, 16 of 16, 15 of 16, 16 of 16, 14 of 16, 15 of 16, 16 of 16, 15 of 16, 16 of 16, 16 of 16, 16 of 16, 16 of 16. Spent about $1.45."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Run done: 30 made, $1.45. Claude checked all 30 against the zones: 23 pass; rejected and remade 01, 14, 18, 22, 27, 28, 29 (water, furniture or floor too low where back-row monsters stand), one prompt fix each."
     }
    ],
    "gen": {

@@ -16,15 +16,15 @@ CASES=[('town','pond',LE),('hollow',HOLLOW,LE),('reeds','pond',LE),('schoolyard'
  ('blvd','griffith',LA),('jpark','griffith',LA),('griffith','griffith',LA),('studio','lot',LA),('backlot','lot',LA),('stage7','stage',LA),('stageset','stage',LA),
  ('oakpark','park',LA),('oak','oak',LA),('crown','canopy',LA),('carbarn','barn',LA),('boiler','boiler',LA)]
 fails=[]
-# bghd1: the bake script turns any approved picture into a 2048 x 1152 backdrop in bgs/hd (16:9 as is, other shapes cropped from the middle, smaller ones enlarged).
+# bghd1: the bake script turns any approved picture into a 2816 x 1584 backdrop in bgs/hd (16:9 as is, other shapes cropped from the middle, smaller ones enlarged).
 import importlib.util, shutil, tempfile
 from PIL import Image
 spec=importlib.util.spec_from_file_location('bbg',os.path.join(ROOT,'tools','sprite-bake','bake_battle_bg.py')); bbg=importlib.util.module_from_spec(spec); spec.loader.exec_module(bbg)
 tmp=tempfile.mkdtemp(); os.makedirs(os.path.join(tmp,'tools','sprite-bake','src')); os.makedirs(os.path.join(tmp,'bgs')); bbg.ROOT=tmp
-for size in [(2048,1152),(1920,1080),(1536,1536),(1024,1536)]:
+for size in [(2816,1584),(1920,1080),(1536,1536),(1024,1536)]:
     Image.new('RGB',size,(90,120,80)).save(os.path.join(tmp,'tools','sprite-bake','src','bghd-test-bake.png'))
     got=Image.open(bbg.bake('test-bake')).size
-    if got!=(2048,1152): fails.append(f'bake_battle_bg {size}: made {got}')
+    if got!=(2816,1584): fails.append(f'bake_battle_bg {size}: made {got}')
 shutil.rmtree(tmp)
 with sync_playwright() as pw:
     kw={'args':['--headless=new','--no-proxy-server']}

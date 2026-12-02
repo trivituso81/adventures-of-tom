@@ -1,3 +1,13 @@
+## bghd1b (2026-12-02): battle backgrounds: 23 of 30 pass the zone check, 7 rejected by Claude and remade with one fix each; baked at the real 2816 x 1584
+
+Card t-bghd-gen. Tom (12-02 06:04): "I approve for you to generate all 30 on your own". Claude started the art-gen run (commit "board: generate t-bghd-gen", run 46898663559, 30 made, $1.45 spent, no failures).
+
+- Fact: the generator returns 2816 x 1584 at res 2k, not 2048 x 1152. data/battle-stage-zones.json "picture" now says so and bake_battle_bg.py bakes at that size (never shrunk); `prompt_wh` keeps the size the prompts were written with, so the 23 good takes still match their prompts. bg_test.py's bake check expects 2816 x 1584.
+- Zone check by eye (tools/battle-zones/overlay.py on all 30) against the measured feet: back-row monsters stand as high as 46 to 53% down at x 22 to 33%. Passed: 02 to 13, 15 to 17, 19 to 21, 23a, 23b, 24 to 26. Rejected (reject written on each entry, note says why): 01 and 29 (pond water there), 14 (film camera dolly), 18 (dining table), 22 (floor starts halfway down), 27 (benches), 28 (seats).
+- One change per remake (smallest change rule): 01 and 29 "a narrow strip of" pond water; 14 the camera dolly dropped; 18 the dining table becomes a low sideboard; 22 the glass wall's sill named at one third down; 27 the benches dropped; 28 the seats become the cabin wall's lower panel.
+- Seen across the set: the generator puts the ground line about 40 to 45% down, not the asked 33%. Feet start at 46%, so a picture passes when nothing stands in the way there.
+- Tests: battle_zones_test.py --quick, board_check.py. No game file changed (full game test skipped).
+
 ## lambyhug2 (2026-12-02): Lamby Group Hug checked with the four baked cutouts, golden record re-recorded
 
 Card c-lambyhug2. All four cutouts (rose/lambylunge, backuplunge, fleeceburst, quiltbadge) are baked on main. I played the move in a Battle Lab fight (`index.html?go=new&i=0&move=kingdom_of_ten_thousand_blankets`) in portrait and landscape and looked at frames every 0.3 s: ribbon cut-in, push on Rose with the spotlight, staggered shield pills and quilt badges, whip-pan, two Lambies on the ground facing the monsters (no `B3HG_FLIP` change needed), the smash with 45 damage on each monster, the exit, and the next turn at about 6.8 s. The golden record of `move:kingdom_of_ten_thousand_blankets` was re-recorded (end 6.833 s, `golden.py compare` 0 differ). Card t-lambyhugplay asks Tom to play it on the phone. Full game test skipped under the Battle Guide rule (only `tools/movebench/golden.json` and the board changed).

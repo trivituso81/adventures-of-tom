@@ -27,7 +27,7 @@ files = set(re.findall(r":'(\d\d[ab]?-[a-z-]+)'", re.search(r'const BG_FILES=\{(
 for f in sorted(files):
     if 'bghd-' + f not in ids: fails.append(f'Z2 no Art Library entry bghd-{f}')
 BAN = re.compile(r'\b(left|right|16-bit|32-bit|snes|super nintendo|final fantasy|chrono trigger|pixel|retro|sprite)\b', re.I)
-NEED = ['one third of the way down', 'Bottom two thirds:', 'Top third:', 'walkable ground from edge to edge', f"{Z['picture']['w']} x {Z['picture']['h']}", 'middle 70 percent']
+NEED = ['one third of the way down', 'Bottom two thirds:', 'Top third:', 'walkable ground from edge to edge', f"{Z['prompt_wh'][0]} x {Z['prompt_wh'][1]}", 'middle 70 percent']
 for e in E:
     p = e['prompt']
     for n in NEED:

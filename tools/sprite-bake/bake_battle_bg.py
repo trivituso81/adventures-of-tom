@@ -3,9 +3,9 @@
 
 Usage: python3 tools/sprite-bake/bake_battle_bg.py <file>      e.g. 29-grump-hollow
 Reads  tools/sprite-bake/src/bghd-<file>.png  (copied there by tools/art-library/art_bake.py from the approved art/raw/battle picture)
-Writes bgs/hd/<file>.webp at 2048 x 1152 (data/battle-stage-zones.json "picture"), never shrunk: the Duo unfolded needs every pixel.
+Writes bgs/hd/<file>.webp at the generator's real size, 2816 x 1584 (data/battle-stage-zones.json "picture"), never shrunk: the Duo unfolded needs every pixel.
 A picture that is not 16:9 is cropped from the middle to 16:9 first, so the ground line stays one third of the way down.
-A smaller picture (a WAN fallback is 1024 wide) is enlarged to 2048 x 1152 so every backdrop has one size; the note says so.
+A smaller picture (a WAN fallback is 1024 wide) is enlarged to that size so every backdrop has one size; the note says so.
 The game reads bgs/hd once card c-bghd-install switches it over (claude/battle-background-spec.md section 7).
 The tag check then demands BG_V in engine/battle-draw.js moves; art_bake.py runs bump_tags.py, which does that.
 """

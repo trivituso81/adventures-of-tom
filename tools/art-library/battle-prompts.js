@@ -8,7 +8,7 @@ const Z = require('../../data/battle-stage-zones.json');
 if (Math.abs(Z.ground_line - 1 / 3) > .01) throw new Error('battle-prompts: the prompt says "one third of the way down"; change the words with the zone file');
 const SAFE = Math.round((Z.zones.duo_safe.x[1] - Z.zones.duo_safe.x[0]) * 100 / 5) * 5;   // 70 (percent of the width the narrowest Duo shows)
 
-const SHARED = (p) => `A painted battle background for a family adventure game: ${p.title}. One wide 16:9 landscape picture, ${Z.picture.w} x ${Z.picture.h}, painted edge to edge.
+const SHARED = (p) => `A painted battle background for a family adventure game: ${p.title}. One wide 16:9 landscape picture, ${Z.prompt_wh[0]} x ${Z.prompt_wh[1]}, painted edge to edge.
 
 STYLE
 Hand-painted and realistic, rich painterly detail, soft visible brushwork, soft warm light from high above. Colors slightly muted and contrast gentle: this is a backdrop. The place is empty, calm and still.
@@ -29,11 +29,11 @@ LAYOUT
 const LI = 'Long Island backgrounds', LA = 'Los Angeles backgrounds', P2 = 'Part 2 backgrounds';
 const BG = [
 ['01-pond-town', LI, 'Pond Town, a sunny afternoon',
- 'a still blue-green pond at the edge of a small Long Island town. On the far shore a white church steeple near the middle, a few cottages with red and grey roofs, oaks and dark evergreens. A big leafy oak stands at each outer edge, its canopy reaching the top. Soft blue sky with a few big gentle clouds.',
+ 'a narrow strip of still blue-green pond at the edge of a small Long Island town. On the far shore a white church steeple near the middle, a few cottages with red and grey roofs, oaks and dark evergreens. A big leafy oak stands at each outer edge, its canopy reaching the top. Soft blue sky with a few big gentle clouds.',
  'soft blue sky', 'the pond\'s near shore, a soft grassy bank with a few cattail tufts and a small wooden dock reaching into the water.',
  'a sunny meadow of short green grass with soft patches of worn sandy dirt', 'short grass and tiny wildflowers'],
 ['29-grump-hollow', LI, 'Grump Hollow, a mossy woodland pond in the afternoon',
- 'still dark-green pond water with lily pads, a few white water lilies and one long mossy log floating in it. On the far shore mossy boulders, ferns and old twisted oaks whose leafy canopies meet overhead, small patches of pale sky between the leaves, warm sunlight filtering through.',
+ 'a narrow strip of still dark-green pond water with lily pads, a few white water lilies and one long mossy log floating in it. On the far shore mossy boulders, ferns and old twisted oaks whose leafy canopies meet overhead, small patches of pale sky between the leaves, warm sunlight filtering through.',
  'leafy green canopy', 'the pond\'s near bank, soft moss with reed and cattail tufts.',
  'a wide forest clearing of packed brown earth and soft green moss', 'moss and small ferns'],
 ['03-school-classroom', LI, 'a Long Island elementary school classroom, daytime',
@@ -71,7 +71,7 @@ const BG = [
  'a wide gate area floor of matte blue-grey carpet tile', 'carpet in soft shade'],
 ['18-dinner-table', LI, 'the family dining room at night, cozy and a touch sad',
  'a window with a starry sky and red curtains, a wooden hutch with plates near the middle, four framed abstract pastel paintings and a string of small warm party lights.',
- 'warm dim ceiling', 'a long set dining table against the back wall with a white tablecloth, a red runner, two candles, plates and a bowl of food.',
+ 'warm dim ceiling', 'a low wooden sideboard against the back wall with a red runner, two candles, plates and a bowl of food.',
  'a wide floor of matte medium-brown wooden planks in candle and lamp light', 'floorboards in soft shade'],
 ['02-griffith-park', LA, 'the Griffith Park overlook in Los Angeles at dusk',
  'the Griffith Observatory with its three copper domes on a brushy hill near the middle, the downtown skyline small and hazy on the horizon with windows just lighting up, and a big gnarled oak at one outer edge. The sky runs from violet through rose to warm peach.',
@@ -92,7 +92,7 @@ const BG = [
  'The sign on the stage building reads STAGE 7 in bold dark capital letters, with a small painted arrow under it.'],
 ['14-soundstage', LA, 'inside Stage 7, a vintage Hollywood soundstage',
  'a huge painted backdrop of a golden-hour old-time town street near the middle, framed by dark theatre flats and black drapes, tall studio lamps on stands at both outer edges, and a soft warm haze.',
- 'dark rafters and catwalks', 'a vintage film camera on a dolly and the lamp stands\' bases at the outer edges.',
+ 'dark rafters and catwalks', 'the lamp stands\' bases at the outer edges.',
  'a wide stage floor of smooth sealed warm tan-grey concrete', 'concrete in soft shade'],
 ['15-oak-park', LA, 'Oak Park, a hilltop park on a hazy afternoon',
  'two enormous old oaks at the outer edges, their branches meeting across the top and framing blue sky, soft haze and the Los Angeles skyline far in the distance.',
@@ -108,11 +108,11 @@ const BG = [
  'a wide deck of warm brown wooden planks', 'planks in soft shade'],
 ['27-terminal-infinity', P2, 'Terminal Infinity, a grand airport terminal where it is always dusk',
  'tall arched windows with plum frames across the back wall, a sky from deep violet through magenta to warm gold, five small towns on the horizon beyond the glass each under a tiny glowing glass dome, and warm sconces on the pillars.',
- 'dark plum ceiling', 'plum wall panels with a gold stripe under the windows, and curved gold-cushioned benches.',
+ 'dark plum ceiling', 'plum wall panels with a gold stripe under the windows.',
  'a wide floor of matte dusty plum carpet', 'carpet in soft shade'],
 ['28-flight-zero-cabin', P2, 'Flight Zero, inside a passenger airplane cabin',
  'curved beige cabin panelling with four oval windows showing bright blue sky and white clouds, and overhead luggage bins along the top.',
- 'beige overhead bins', 'rows of blue-grey seats with pale headrest covers against the cabin wall.',
+ 'beige overhead bins', 'the cabin wall\'s lower panel with a thin blue stripe.',
  'a wide open cabin floor of blue-grey carpet', 'carpet in soft shade'],
 ['25-subway-tunnel', P2, 'an old Los Angeles subway station',
  'a wall of cream glazed tile with a dark blue band, a rounded tunnel mouth near the middle leading into deep blue-grey shadow, and hanging work lamps with a warm glow.',
@@ -136,7 +136,7 @@ const BG = [
  'a wide bare floor of matte blue-grey stone', 'stone in soft shade'],
 ['22-glass-tower-pinnacle', P2, 'the Glass Tower pinnacle, flooded with warm gold light',
  'a glass wall showing a sunset of gold, rose and violet over a distant city, and hundreds of fine golden threads hanging straight down from the ceiling in front of the glass, glinting softly and ending above the ground line.',
- 'warm gold ceiling', 'the bronze sill along the foot of the glass wall.',
+ 'warm gold ceiling', 'the glass wall\'s bronze sill, one third of the way down.',
  'a wide floor of matte warm stone with a soft gold tint', 'stone in soft shade'],
 ['24-sorting-hall', P2, 'the Dead Letter Office sorting hall at night, quiet and a little lonely',
  'a back wall of dark pigeonholes in four tall rows, many holding cream and pale-blue envelopes, a few with red wax seals, and three hanging lamps with green glass shades casting soft circles on the wall.',

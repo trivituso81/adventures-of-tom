@@ -19255,9 +19255,20 @@
    "group": "Battle effects"
   },
   {
-   "status": "draft",
+   "status": "rejected",
    "versions": [],
-   "rejects": [],
+   "rejects": [
+    {
+     "date": "2026-12-02",
+     "note": "Pond water fills where back-row monsters stand (Claude zone check)",
+     "from": "v1",
+     "at": 1796221001325,
+     "srv": "bghd-01-pond-town@20261202T140623",
+     "svc": "xai",
+     "qa": 1.0,
+     "qaFail": []
+    }
+   ],
    "id": "bghd-01-pond-town",
    "tab": "Battle",
    "group": "Long Island backgrounds",
@@ -19265,7 +19276,7 @@
    "res": "2k",
    "refs": [],
    "title": "01 Pond Town: battle background, HD (replaces bgs/01-pond-town.webp)",
-   "prompt": "A painted battle background for a family adventure game: Pond Town, a sunny afternoon. One wide 16:9 landscape picture, 2048 x 1152, painted edge to edge.\n\nSTYLE\nHand-painted and realistic, rich painterly detail, soft visible brushwork, soft warm light from high above. Colors slightly muted and contrast gentle: this is a backdrop. The place is empty, calm and still.\n\nCAMERA\nA high, distant, level camera looking down at about 35 degrees. The back scenery faces the camera straight on. The ground is one flat plane that recedes evenly, its texture the same size from front to back. Vertical edges stay vertical.\n\nLAYOUT\n- Top third: a still blue-green pond at the edge of a small Long Island town. On the far shore a white church steeple near the middle, a few cottages with red and grey roofs, oaks and dark evergreens. A big leafy oak stands at each outer edge, its canopy reaching the top. Soft blue sky with a few big gentle clouds.\n- The very top edge is a calm, plain band of soft blue sky.\n- One level ground line runs straight across the whole picture one third of the way down.\n- Along the ground line, at the foot of the backdrop: the pond's near shore, a soft grassy bank with a few cattail tufts and a small wooden dock reaching into the water.\n- Bottom two thirds: a sunny meadow of short green grass with soft patches of worn sandy dirt. Solid, open, flat, walkable ground from edge to edge, evenly lit, mid brightness, gentle low-contrast texture.\n- Along the bottom edge, a thin, slightly darker fringe of short grass and tiny wildflowers.\n- The main landmark sits near the middle. Everything important stays inside the middle 70 percent of the width; the outer edges continue the scene.",
+   "prompt": "A painted battle background for a family adventure game: Pond Town, a sunny afternoon. One wide 16:9 landscape picture, 2048 x 1152, painted edge to edge.\n\nSTYLE\nHand-painted and realistic, rich painterly detail, soft visible brushwork, soft warm light from high above. Colors slightly muted and contrast gentle: this is a backdrop. The place is empty, calm and still.\n\nCAMERA\nA high, distant, level camera looking down at about 35 degrees. The back scenery faces the camera straight on. The ground is one flat plane that recedes evenly, its texture the same size from front to back. Vertical edges stay vertical.\n\nLAYOUT\n- Top third: a narrow strip of still blue-green pond at the edge of a small Long Island town. On the far shore a white church steeple near the middle, a few cottages with red and grey roofs, oaks and dark evergreens. A big leafy oak stands at each outer edge, its canopy reaching the top. Soft blue sky with a few big gentle clouds.\n- The very top edge is a calm, plain band of soft blue sky.\n- One level ground line runs straight across the whole picture one third of the way down.\n- Along the ground line, at the foot of the backdrop: the pond's near shore, a soft grassy bank with a few cattail tufts and a small wooden dock reaching into the water.\n- Bottom two thirds: a sunny meadow of short green grass with soft patches of worn sandy dirt. Solid, open, flat, walkable ground from edge to edge, evenly lit, mid brightness, gentle low-contrast texture.\n- Along the bottom edge, a thin, slightly darker fringe of short grass and tiny wildflowers.\n- The main landmark sits near the middle. Everything important stays inside the middle 70 percent of the width; the outer edges continue the scene.",
    "bake": {
     "script": "bake_battle_bg.py",
     "args": [
@@ -19275,9 +19286,20 @@
    }
   },
   {
-   "status": "draft",
+   "status": "rejected",
    "versions": [],
-   "rejects": [],
+   "rejects": [
+    {
+     "date": "2026-12-02",
+     "note": "Pond water reaches where back-row monsters stand (Claude zone check)",
+     "from": "v1",
+     "at": 1796221001325,
+     "srv": "bghd-29-grump-hollow@20261202T140626",
+     "svc": "xai",
+     "qa": 1.0,
+     "qaFail": []
+    }
+   ],
    "id": "bghd-29-grump-hollow",
    "tab": "Battle",
    "group": "Long Island backgrounds",
@@ -19285,7 +19307,7 @@
    "res": "2k",
    "refs": [],
    "title": "29 Grump Hollow: battle background, HD (replaces bgs/29-grump-hollow.webp)",
-   "prompt": "A painted battle background for a family adventure game: Grump Hollow, a mossy woodland pond in the afternoon. One wide 16:9 landscape picture, 2048 x 1152, painted edge to edge.\n\nSTYLE\nHand-painted and realistic, rich painterly detail, soft visible brushwork, soft warm light from high above. Colors slightly muted and contrast gentle: this is a backdrop. The place is empty, calm and still.\n\nCAMERA\nA high, distant, level camera looking down at about 35 degrees. The back scenery faces the camera straight on. The ground is one flat plane that recedes evenly, its texture the same size from front to back. Vertical edges stay vertical.\n\nLAYOUT\n- Top third: still dark-green pond water with lily pads, a few white water lilies and one long mossy log floating in it. On the far shore mossy boulders, ferns and old twisted oaks whose leafy canopies meet overhead, small patches of pale sky between the leaves, warm sunlight filtering through.\n- The very top edge is a calm, plain band of leafy green canopy.\n- One level ground line runs straight across the whole picture one third of the way down.\n- Along the ground line, at the foot of the backdrop: the pond's near bank, soft moss with reed and cattail tufts.\n- Bottom two thirds: a wide forest clearing of packed brown earth and soft green moss. Solid, open, flat, walkable ground from edge to edge, evenly lit, mid brightness, gentle low-contrast texture.\n- Along the bottom edge, a thin, slightly darker fringe of moss and small ferns.\n- The main landmark sits near the middle. Everything important stays inside the middle 70 percent of the width; the outer edges continue the scene.",
+   "prompt": "A painted battle background for a family adventure game: Grump Hollow, a mossy woodland pond in the afternoon. One wide 16:9 landscape picture, 2048 x 1152, painted edge to edge.\n\nSTYLE\nHand-painted and realistic, rich painterly detail, soft visible brushwork, soft warm light from high above. Colors slightly muted and contrast gentle: this is a backdrop. The place is empty, calm and still.\n\nCAMERA\nA high, distant, level camera looking down at about 35 degrees. The back scenery faces the camera straight on. The ground is one flat plane that recedes evenly, its texture the same size from front to back. Vertical edges stay vertical.\n\nLAYOUT\n- Top third: a narrow strip of still dark-green pond water with lily pads, a few white water lilies and one long mossy log floating in it. On the far shore mossy boulders, ferns and old twisted oaks whose leafy canopies meet overhead, small patches of pale sky between the leaves, warm sunlight filtering through.\n- The very top edge is a calm, plain band of leafy green canopy.\n- One level ground line runs straight across the whole picture one third of the way down.\n- Along the ground line, at the foot of the backdrop: the pond's near bank, soft moss with reed and cattail tufts.\n- Bottom two thirds: a wide forest clearing of packed brown earth and soft green moss. Solid, open, flat, walkable ground from edge to edge, evenly lit, mid brightness, gentle low-contrast texture.\n- Along the bottom edge, a thin, slightly darker fringe of moss and small ferns.\n- The main landmark sits near the middle. Everything important stays inside the middle 70 percent of the width; the outer edges continue the scene.",
    "bake": {
     "script": "bake_battle_bg.py",
     "args": [
@@ -19455,9 +19477,20 @@
    }
   },
   {
-   "status": "draft",
+   "status": "rejected",
    "versions": [],
-   "rejects": [],
+   "rejects": [
+    {
+     "date": "2026-12-02",
+     "note": "Dining table reaches where back-row monsters stand (Claude zone check)",
+     "from": "v1",
+     "at": 1796221001325,
+     "srv": "bghd-18-dinner-table@20261202T140842",
+     "svc": "xai",
+     "qa": 1.0,
+     "qaFail": []
+    }
+   ],
    "id": "bghd-18-dinner-table",
    "tab": "Battle",
    "group": "Long Island backgrounds",
@@ -19465,7 +19498,7 @@
    "res": "2k",
    "refs": [],
    "title": "18 Dinner Table: battle background, HD (replaces bgs/18-dinner-table.webp)",
-   "prompt": "A painted battle background for a family adventure game: the family dining room at night, cozy and a touch sad. One wide 16:9 landscape picture, 2048 x 1152, painted edge to edge.\n\nSTYLE\nHand-painted and realistic, rich painterly detail, soft visible brushwork, soft warm light from high above. Colors slightly muted and contrast gentle: this is a backdrop. The place is empty, calm and still.\n\nCAMERA\nA high, distant, level camera looking down at about 35 degrees. The back scenery faces the camera straight on. The ground is one flat plane that recedes evenly, its texture the same size from front to back. Vertical edges stay vertical.\n\nLAYOUT\n- Top third: a window with a starry sky and red curtains, a wooden hutch with plates near the middle, four framed abstract pastel paintings and a string of small warm party lights.\n- The very top edge is a calm, plain band of warm dim ceiling.\n- One level ground line runs straight across the whole picture one third of the way down.\n- Along the ground line, at the foot of the backdrop: a long set dining table against the back wall with a white tablecloth, a red runner, two candles, plates and a bowl of food.\n- Bottom two thirds: a wide floor of matte medium-brown wooden planks in candle and lamp light. Solid, open, flat, walkable ground from edge to edge, evenly lit, mid brightness, gentle low-contrast texture.\n- Along the bottom edge, a thin, slightly darker fringe of floorboards in soft shade.\n- The main landmark sits near the middle. Everything important stays inside the middle 70 percent of the width; the outer edges continue the scene.",
+   "prompt": "A painted battle background for a family adventure game: the family dining room at night, cozy and a touch sad. One wide 16:9 landscape picture, 2048 x 1152, painted edge to edge.\n\nSTYLE\nHand-painted and realistic, rich painterly detail, soft visible brushwork, soft warm light from high above. Colors slightly muted and contrast gentle: this is a backdrop. The place is empty, calm and still.\n\nCAMERA\nA high, distant, level camera looking down at about 35 degrees. The back scenery faces the camera straight on. The ground is one flat plane that recedes evenly, its texture the same size from front to back. Vertical edges stay vertical.\n\nLAYOUT\n- Top third: a window with a starry sky and red curtains, a wooden hutch with plates near the middle, four framed abstract pastel paintings and a string of small warm party lights.\n- The very top edge is a calm, plain band of warm dim ceiling.\n- One level ground line runs straight across the whole picture one third of the way down.\n- Along the ground line, at the foot of the backdrop: a low wooden sideboard against the back wall with a red runner, two candles, plates and a bowl of food.\n- Bottom two thirds: a wide floor of matte medium-brown wooden planks in candle and lamp light. Solid, open, flat, walkable ground from edge to edge, evenly lit, mid brightness, gentle low-contrast texture.\n- Along the bottom edge, a thin, slightly darker fringe of floorboards in soft shade.\n- The main landmark sits near the middle. Everything important stays inside the middle 70 percent of the width; the outer edges continue the scene.",
    "bake": {
     "script": "bake_battle_bg.py",
     "args": [
@@ -19555,9 +19588,20 @@
    }
   },
   {
-   "status": "draft",
+   "status": "rejected",
    "versions": [],
-   "rejects": [],
+   "rejects": [
+    {
+     "date": "2026-12-02",
+     "note": "Film camera dolly stands where back-row monsters stand (Claude zone check)",
+     "from": "v1",
+     "at": 1796221001325,
+     "srv": "bghd-14-soundstage@20261202T140943",
+     "svc": "xai",
+     "qa": 1.0,
+     "qaFail": []
+    }
+   ],
    "id": "bghd-14-soundstage",
    "tab": "Battle",
    "group": "Los Angeles backgrounds",
@@ -19565,7 +19609,7 @@
    "res": "2k",
    "refs": [],
    "title": "14 Soundstage: battle background, HD (replaces bgs/14-soundstage.webp)",
-   "prompt": "A painted battle background for a family adventure game: inside Stage 7, a vintage Hollywood soundstage. One wide 16:9 landscape picture, 2048 x 1152, painted edge to edge.\n\nSTYLE\nHand-painted and realistic, rich painterly detail, soft visible brushwork, soft warm light from high above. Colors slightly muted and contrast gentle: this is a backdrop. The place is empty, calm and still.\n\nCAMERA\nA high, distant, level camera looking down at about 35 degrees. The back scenery faces the camera straight on. The ground is one flat plane that recedes evenly, its texture the same size from front to back. Vertical edges stay vertical.\n\nLAYOUT\n- Top third: a huge painted backdrop of a golden-hour old-time town street near the middle, framed by dark theatre flats and black drapes, tall studio lamps on stands at both outer edges, and a soft warm haze.\n- The very top edge is a calm, plain band of dark rafters and catwalks.\n- One level ground line runs straight across the whole picture one third of the way down.\n- Along the ground line, at the foot of the backdrop: a vintage film camera on a dolly and the lamp stands' bases at the outer edges.\n- Bottom two thirds: a wide stage floor of smooth sealed warm tan-grey concrete. Solid, open, flat, walkable ground from edge to edge, evenly lit, mid brightness, gentle low-contrast texture.\n- Along the bottom edge, a thin, slightly darker fringe of concrete in soft shade.\n- The main landmark sits near the middle. Everything important stays inside the middle 70 percent of the width; the outer edges continue the scene.",
+   "prompt": "A painted battle background for a family adventure game: inside Stage 7, a vintage Hollywood soundstage. One wide 16:9 landscape picture, 2048 x 1152, painted edge to edge.\n\nSTYLE\nHand-painted and realistic, rich painterly detail, soft visible brushwork, soft warm light from high above. Colors slightly muted and contrast gentle: this is a backdrop. The place is empty, calm and still.\n\nCAMERA\nA high, distant, level camera looking down at about 35 degrees. The back scenery faces the camera straight on. The ground is one flat plane that recedes evenly, its texture the same size from front to back. Vertical edges stay vertical.\n\nLAYOUT\n- Top third: a huge painted backdrop of a golden-hour old-time town street near the middle, framed by dark theatre flats and black drapes, tall studio lamps on stands at both outer edges, and a soft warm haze.\n- The very top edge is a calm, plain band of dark rafters and catwalks.\n- One level ground line runs straight across the whole picture one third of the way down.\n- Along the ground line, at the foot of the backdrop: the lamp stands' bases at the outer edges.\n- Bottom two thirds: a wide stage floor of smooth sealed warm tan-grey concrete. Solid, open, flat, walkable ground from edge to edge, evenly lit, mid brightness, gentle low-contrast texture.\n- Along the bottom edge, a thin, slightly darker fringe of concrete in soft shade.\n- The main landmark sits near the middle. Everything important stays inside the middle 70 percent of the width; the outer edges continue the scene.",
    "bake": {
     "script": "bake_battle_bg.py",
     "args": [
@@ -19635,9 +19679,22 @@
    }
   },
   {
-   "status": "draft",
+   "status": "rejected",
    "versions": [],
-   "rejects": [],
+   "rejects": [
+    {
+     "date": "2026-12-02",
+     "note": "Benches across the floor where back-row monsters stand (Claude zone check)",
+     "from": "v1",
+     "at": 1796221001325,
+     "srv": "bghd-27-terminal-infinity@20261202T141104",
+     "svc": "xai",
+     "qa": 0.938,
+     "qaFail": [
+      "p2"
+     ]
+    }
+   ],
    "id": "bghd-27-terminal-infinity",
    "tab": "Battle",
    "group": "Part 2 backgrounds",
@@ -19645,7 +19702,7 @@
    "res": "2k",
    "refs": [],
    "title": "27 Terminal Infinity: battle background, HD (replaces bgs/27-terminal-infinity.webp)",
-   "prompt": "A painted battle background for a family adventure game: Terminal Infinity, a grand airport terminal where it is always dusk. One wide 16:9 landscape picture, 2048 x 1152, painted edge to edge.\n\nSTYLE\nHand-painted and realistic, rich painterly detail, soft visible brushwork, soft warm light from high above. Colors slightly muted and contrast gentle: this is a backdrop. The place is empty, calm and still.\n\nCAMERA\nA high, distant, level camera looking down at about 35 degrees. The back scenery faces the camera straight on. The ground is one flat plane that recedes evenly, its texture the same size from front to back. Vertical edges stay vertical.\n\nLAYOUT\n- Top third: tall arched windows with plum frames across the back wall, a sky from deep violet through magenta to warm gold, five small towns on the horizon beyond the glass each under a tiny glowing glass dome, and warm sconces on the pillars.\n- The very top edge is a calm, plain band of dark plum ceiling.\n- One level ground line runs straight across the whole picture one third of the way down.\n- Along the ground line, at the foot of the backdrop: plum wall panels with a gold stripe under the windows, and curved gold-cushioned benches.\n- Bottom two thirds: a wide floor of matte dusty plum carpet. Solid, open, flat, walkable ground from edge to edge, evenly lit, mid brightness, gentle low-contrast texture.\n- Along the bottom edge, a thin, slightly darker fringe of carpet in soft shade.\n- The main landmark sits near the middle. Everything important stays inside the middle 70 percent of the width; the outer edges continue the scene.",
+   "prompt": "A painted battle background for a family adventure game: Terminal Infinity, a grand airport terminal where it is always dusk. One wide 16:9 landscape picture, 2048 x 1152, painted edge to edge.\n\nSTYLE\nHand-painted and realistic, rich painterly detail, soft visible brushwork, soft warm light from high above. Colors slightly muted and contrast gentle: this is a backdrop. The place is empty, calm and still.\n\nCAMERA\nA high, distant, level camera looking down at about 35 degrees. The back scenery faces the camera straight on. The ground is one flat plane that recedes evenly, its texture the same size from front to back. Vertical edges stay vertical.\n\nLAYOUT\n- Top third: tall arched windows with plum frames across the back wall, a sky from deep violet through magenta to warm gold, five small towns on the horizon beyond the glass each under a tiny glowing glass dome, and warm sconces on the pillars.\n- The very top edge is a calm, plain band of dark plum ceiling.\n- One level ground line runs straight across the whole picture one third of the way down.\n- Along the ground line, at the foot of the backdrop: plum wall panels with a gold stripe under the windows.\n- Bottom two thirds: a wide floor of matte dusty plum carpet. Solid, open, flat, walkable ground from edge to edge, evenly lit, mid brightness, gentle low-contrast texture.\n- Along the bottom edge, a thin, slightly darker fringe of carpet in soft shade.\n- The main landmark sits near the middle. Everything important stays inside the middle 70 percent of the width; the outer edges continue the scene.",
    "bake": {
     "script": "bake_battle_bg.py",
     "args": [
@@ -19655,9 +19712,20 @@
    }
   },
   {
-   "status": "draft",
+   "status": "rejected",
    "versions": [],
-   "rejects": [],
+   "rejects": [
+    {
+     "date": "2026-12-02",
+     "note": "Seats across the floor where back-row monsters stand (Claude zone check)",
+     "from": "v1",
+     "at": 1796221001325,
+     "srv": "bghd-28-flight-zero-cabin@20261202T141103",
+     "svc": "xai",
+     "qa": 1.0,
+     "qaFail": []
+    }
+   ],
    "id": "bghd-28-flight-zero-cabin",
    "tab": "Battle",
    "group": "Part 2 backgrounds",
@@ -19665,7 +19733,7 @@
    "res": "2k",
    "refs": [],
    "title": "28 Flight Zero Cabin: battle background, HD (replaces bgs/28-flight-zero-cabin.webp)",
-   "prompt": "A painted battle background for a family adventure game: Flight Zero, inside a passenger airplane cabin. One wide 16:9 landscape picture, 2048 x 1152, painted edge to edge.\n\nSTYLE\nHand-painted and realistic, rich painterly detail, soft visible brushwork, soft warm light from high above. Colors slightly muted and contrast gentle: this is a backdrop. The place is empty, calm and still.\n\nCAMERA\nA high, distant, level camera looking down at about 35 degrees. The back scenery faces the camera straight on. The ground is one flat plane that recedes evenly, its texture the same size from front to back. Vertical edges stay vertical.\n\nLAYOUT\n- Top third: curved beige cabin panelling with four oval windows showing bright blue sky and white clouds, and overhead luggage bins along the top.\n- The very top edge is a calm, plain band of beige overhead bins.\n- One level ground line runs straight across the whole picture one third of the way down.\n- Along the ground line, at the foot of the backdrop: rows of blue-grey seats with pale headrest covers against the cabin wall.\n- Bottom two thirds: a wide open cabin floor of blue-grey carpet. Solid, open, flat, walkable ground from edge to edge, evenly lit, mid brightness, gentle low-contrast texture.\n- Along the bottom edge, a thin, slightly darker fringe of carpet in soft shade.\n- The main landmark sits near the middle. Everything important stays inside the middle 70 percent of the width; the outer edges continue the scene.",
+   "prompt": "A painted battle background for a family adventure game: Flight Zero, inside a passenger airplane cabin. One wide 16:9 landscape picture, 2048 x 1152, painted edge to edge.\n\nSTYLE\nHand-painted and realistic, rich painterly detail, soft visible brushwork, soft warm light from high above. Colors slightly muted and contrast gentle: this is a backdrop. The place is empty, calm and still.\n\nCAMERA\nA high, distant, level camera looking down at about 35 degrees. The back scenery faces the camera straight on. The ground is one flat plane that recedes evenly, its texture the same size from front to back. Vertical edges stay vertical.\n\nLAYOUT\n- Top third: curved beige cabin panelling with four oval windows showing bright blue sky and white clouds, and overhead luggage bins along the top.\n- The very top edge is a calm, plain band of beige overhead bins.\n- One level ground line runs straight across the whole picture one third of the way down.\n- Along the ground line, at the foot of the backdrop: the cabin wall's lower panel with a thin blue stripe.\n- Bottom two thirds: a wide open cabin floor of blue-grey carpet. Solid, open, flat, walkable ground from edge to edge, evenly lit, mid brightness, gentle low-contrast texture.\n- Along the bottom edge, a thin, slightly darker fringe of carpet in soft shade.\n- The main landmark sits near the middle. Everything important stays inside the middle 70 percent of the width; the outer edges continue the scene.",
    "bake": {
     "script": "bake_battle_bg.py",
     "args": [
@@ -19775,9 +19843,20 @@
    }
   },
   {
-   "status": "draft",
+   "status": "rejected",
    "versions": [],
-   "rejects": [],
+   "rejects": [
+    {
+     "date": "2026-12-02",
+     "note": "Ground starts halfway down: back-row monsters would stand on the city view (Claude zone check)",
+     "from": "v1",
+     "at": 1796221001325,
+     "srv": "bghd-22-glass-tower-pinnacle@20261202T141235",
+     "svc": "xai",
+     "qa": 1.0,
+     "qaFail": []
+    }
+   ],
    "id": "bghd-22-glass-tower-pinnacle",
    "tab": "Battle",
    "group": "Part 2 backgrounds",
@@ -19785,7 +19864,7 @@
    "res": "2k",
    "refs": [],
    "title": "22 Glass Tower Pinnacle: battle background, HD (replaces bgs/22-glass-tower-pinnacle.webp)",
-   "prompt": "A painted battle background for a family adventure game: the Glass Tower pinnacle, flooded with warm gold light. One wide 16:9 landscape picture, 2048 x 1152, painted edge to edge.\n\nSTYLE\nHand-painted and realistic, rich painterly detail, soft visible brushwork, soft warm light from high above. Colors slightly muted and contrast gentle: this is a backdrop. The place is empty, calm and still.\n\nCAMERA\nA high, distant, level camera looking down at about 35 degrees. The back scenery faces the camera straight on. The ground is one flat plane that recedes evenly, its texture the same size from front to back. Vertical edges stay vertical.\n\nLAYOUT\n- Top third: a glass wall showing a sunset of gold, rose and violet over a distant city, and hundreds of fine golden threads hanging straight down from the ceiling in front of the glass, glinting softly and ending above the ground line.\n- The very top edge is a calm, plain band of warm gold ceiling.\n- One level ground line runs straight across the whole picture one third of the way down.\n- Along the ground line, at the foot of the backdrop: the bronze sill along the foot of the glass wall.\n- Bottom two thirds: a wide floor of matte warm stone with a soft gold tint. Solid, open, flat, walkable ground from edge to edge, evenly lit, mid brightness, gentle low-contrast texture.\n- Along the bottom edge, a thin, slightly darker fringe of stone in soft shade.\n- The main landmark sits near the middle. Everything important stays inside the middle 70 percent of the width; the outer edges continue the scene.",
+   "prompt": "A painted battle background for a family adventure game: the Glass Tower pinnacle, flooded with warm gold light. One wide 16:9 landscape picture, 2048 x 1152, painted edge to edge.\n\nSTYLE\nHand-painted and realistic, rich painterly detail, soft visible brushwork, soft warm light from high above. Colors slightly muted and contrast gentle: this is a backdrop. The place is empty, calm and still.\n\nCAMERA\nA high, distant, level camera looking down at about 35 degrees. The back scenery faces the camera straight on. The ground is one flat plane that recedes evenly, its texture the same size from front to back. Vertical edges stay vertical.\n\nLAYOUT\n- Top third: a glass wall showing a sunset of gold, rose and violet over a distant city, and hundreds of fine golden threads hanging straight down from the ceiling in front of the glass, glinting softly and ending above the ground line.\n- The very top edge is a calm, plain band of warm gold ceiling.\n- One level ground line runs straight across the whole picture one third of the way down.\n- Along the ground line, at the foot of the backdrop: the glass wall's bronze sill, one third of the way down.\n- Bottom two thirds: a wide floor of matte warm stone with a soft gold tint. Solid, open, flat, walkable ground from edge to edge, evenly lit, mid brightness, gentle low-contrast texture.\n- Along the bottom edge, a thin, slightly darker fringe of stone in soft shade.\n- The main landmark sits near the middle. Everything important stays inside the middle 70 percent of the width; the outer edges continue the scene.",
    "bake": {
     "script": "bake_battle_bg.py",
     "args": [
