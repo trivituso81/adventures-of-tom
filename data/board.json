@@ -11217,7 +11217,7 @@
    "id": "c-b3port5",
    "tag": "b3port5",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle System",
    "title": "Battle screen in the game 5: small screens and the tests",
    "next": "Waits on the card Battle screen in the game 4c: end panel, pick-your-four, tray purge. Then finishes the small screens and rewrites the tests. Starts by itself (Sonnet 5.5, effort medium).",
@@ -11226,9 +11226,9 @@
    ],
    "after": "nothing for Tom: c-b3story2",
    "created": "2026-11-30",
-   "changed": "2026-11-30",
+   "changed": "2026-12-01",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukG3dHnep3pnTcH1TnB",
     "opening": "not started"
    },
    "prompt": {
@@ -11244,10 +11244,22 @@
     {
      "d": "2026-11-30",
      "t": "Added by b3portplan: one of five cards that replace c-b3story1 (plan claude/b3story-plan.md, Port to the game, G5). Tom, 11-30 14:41: \"Feel free to create cards or tasks that we can assign to lesser models to deliver this, while ensuring that we meet the same level of quality as we've just spent iterating for quite a while\""
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Unblocked: Battle screen in the game 4b: callouts and knock-outs, Battle screen in the game 4c: knock-out order, tag-in banner is done."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Auto-start: the card before it shipped, so this card starts by itself."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
-   "waiting_on": "claude",
-   "auto": true
+   "auto": true,
+   "started_at": "2026-12-02T01:06:26+00:00"
   },
   {
    "id": "c-b3story-five",
@@ -15713,7 +15725,7 @@
    "id": "c-b3port4b",
    "tag": "b3port4b",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle screen in the game 4b: callouts and knock-outs",
    "next": "b3port4a already built the caption, All details, end panel, Pick your four panel and the tray purge (this card's old scope and card 4c's). Left: the callout looks (R25), the knock-out order (R26) and the tag-in banner. Starts by itself (Sonnet 5.5, effort medium).",
@@ -15722,7 +15734,7 @@
    ],
    "after": "nothing for Tom: c-b3port5",
    "created": "2026-11-30",
-   "changed": "2026-12-02",
+   "changed": "2026-12-01",
    "prompt": {
     "what": "Stage 4 of the game's battle screen, what is left after b3port4a: the callouts (R25), the knock-out order (R26) and the tag-in banner.",
     "before": [
@@ -15761,6 +15773,10 @@
      "d": "2026-12-02",
      "t": "Part a (b3port4a) had already built the caption, All details and the end panel. This session built R25, the callouts layer (numbers, stamps, status pills, ribbons, meter news), and handed R26 and the tag-in banner to c-b3port4c.",
      "at": "2026-12-02T00:50:00+00:00"
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as b3port4b: the callouts in the storybook look (numbers, stamps, status pills, ribbons, meter news); the old canvas numbers and big words are gone"
     }
    ],
    "chat": {
@@ -15768,7 +15784,8 @@
     "opening": "not started"
    },
    "auto": true,
-   "started_at": "2026-12-02T00:07:14+00:00"
+   "started_at": "2026-12-02T00:07:14+00:00",
+   "done": "2026-12-01"
   },
   {
    "id": "c-b3port4c",
@@ -16219,6 +16236,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukCfn4GHZiN5Wh6FA5X",
+   "title": "Battle screen in the game 4b: callouts and knock-outs",
+   "first": "2026-12-02T00:08:29Z",
+   "last": "2026-12-02T01:05:35Z",
+   "tags": [
+    "b3port4b"
+   ],
+   "cards": [
+    "c-b3port4b"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukCsgAag5FyNciK7Kvs",
    "title": "Battle screen in the game 4a: hit layer",
    "first": "2026-12-02T00:06:08Z",
@@ -16232,16 +16261,6 @@
     "c-b3port4b",
     "c-b3port4c",
     "b-board-b3port4merge"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCfn4GHZiN5Wh6FA5X",
-   "title": "Battle screen in the game 4b: caption and Details",
-   "first": "2026-12-02T00:08:29Z",
-   "last": "2026-12-02T00:08:29Z",
-   "tags": [],
-   "cards": [
-    "c-b3port4b"
    ]
   },
   {
@@ -24508,8 +24527,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "87bb8dba5c12dcd795719732f7e4153df8597d83",
- "synced_at": "2026-12-02T00:47:24+00:00",
+ "synced": "62d6ee97ee9dc396698eb0966124bba50449df49",
+ "synced_at": "2026-12-02T01:06:27+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
