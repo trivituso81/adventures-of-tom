@@ -1,3 +1,7 @@
+## cathyvoice2 (2026-12-01): Ms. Cathy now uses Deedee's voice, with an older Long Island accent in her take directions.
+
+Tom: "use deedee's" and "she should have more of an old lady voice with a long island accent". Ms. Cathy's voice is Deedee's ElevenLabs voice (cast entry `from:'deedee'`), and the Voice Library adds an older Long Island accent direction for her lines. Her "Who wants chocolate?" take is still waiting on Tom (card t-cathytake1).
+
 ## board-lambyprompt (2026-12-01): the two prompts that build Rose's Lamby Lover moves from Tom's own clips; nothing in the game changed
 
 Tom (18:27): "give me a prompt to start implementing this feature, tell me model and effort level. i will attach all needed animations. claude will need to build art library assets for any other things needed." Card c-cozyrosie2 now builds Lamby Bop and Lamby Launch (Sonnet 5.5, medium); the new card c-cozyrosie3 builds Fort Lamby and the Lamby Group Hug Capstone with the Big Squeeze effect (Sonnet 5.5, high). Each carries its full prompt. No game file changed.
