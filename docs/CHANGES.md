@@ -1,3 +1,14 @@
+## nerdstosspurge (2026-12-02): the old Floor Is Lava video, lava pool and cushion are removed now that Nerds Toss plays from its own parts
+
+Card c-nerdstoss-purge. Nothing of this plays any more; no behaviour changes in a fight.
+
+- Video: data/clips/rose-lava.js, art/clips/rose-lava.webp and its script tag; Art Library entry clip-rose-lava (data/art-prompts.json) and its row in tools/art-library/clip-prompts.js; Wan jobs rose-lava, rose-lavahop, rose-cushion-kling, start-rose-cushion, stage-rose-cushion and their seven prompt files. Every file under art/raw/ stays.
+- Lava pool: engine/clip-ground.js, `bclipGround` in engine/b3-play.js, the two mentions in battle-guide.html, ENG_OK in tools/battle_guide_test.py. No other baked clip used `below` or `ground`, so those two fields went too (engine/clips.js and the `--below` and `--ground` options of tools/clip-bake/bake_clip.py).
+- Cushion: data/stage/rose-cushion.js, art/stage/rose-cushion.webp and its script tag. rose-cushionwall stays (Sofa Cushion Citadel).
+- Rebuilt: data/guide-anims.json, data/move-specs.js (build_map.js, bundle.py). Finished card t-rosestage-lab no longer lists the two removed jobs.
+- Not touched: Battle 2 (Rm.floor_is_lava, the line floor_is_lava), tools/clip-gate/review-ch1.json (Tom's old review of the video, replay evidence), the history notes inside data/moves/move-the-floor-is-lava.json.
+- Tests: assembly_test.py and b3-sim check pass, board_check passes. battle_guide_test.py and wangen_test.py fail the same way with and without this change (page wait timeout and a missing start_image_url in this sandbox). The full smoke was run: only the cache-tag check (fixed by ship.py) and the board check (fixed here) were new.
+
 ## nowin1 (2026-12-01): a story win goes straight to the victory card; the "You win!" panel is gone there (Battle Lab wins keep it)
 
 Tom (12-01): "This interstitial is not necessary on the subsequent screen, in which XP and vibe points are displayed... remove it permanently in all cases."

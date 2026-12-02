@@ -288,11 +288,11 @@ function build() {
     if (!fam && !(made && made.route === 'wan' && made.job === job)) job = null;   // wanch3: a monster has a Wan job only when that job made its clip (skeeter-bite)
     if (job) used.jobs.add(job);
     if (clipFile && !made && ent && ((S.artBy[ent.e.id] || {}).status === 'approved')) made = { route: 'xai', entry: ent.key, rev: 1 };   // baked before the stamps existed: the approved entry made it
-    if (fam && made && made.route === 'wan' && made.job !== job && S.jobs[made.job]) { job = made.job; used.jobs.add(job); }   // rose-lava-xftr: the job that made the clip the game plays now (rose-cushion-kling for rose_lava) wins over the job named like the clip
+    if (fam && made && made.route === 'wan' && made.job !== job && S.jobs[made.job]) { job = made.job; used.jobs.add(job); }   // the job that made the clip the game plays now wins over the job named like the clip
     // movebench8: a staged family move's spec (data/moves/<slug>.json) names the video the stage plays over (body.clip); its job is that clip with dashes. The clip is kept
     // (the approved video stays) when the kit row names the same clip; nothing waits for a stage any more.
     const sp = fam && a.kind === 'move' ? G.SPECS['move:' + a.src.id] || null : null, stg = sp && sp.stage && sp.body && sp.body.clip ? { clip: sp.body.clip, job: dash(sp.body.clip), keep: sp.body.until === sp.body.clip } : null;
-    if (stg && S.jobs[stg.job] && (!job || (!stg.keep && job !== stg.job))) { job = stg.job; used.jobs.add(job); }   // movestage3: a move whose row makes a NEW body (keep false) uses the row's job even when an older clip of the move was made by another job (rose_lava)
+    if (stg && S.jobs[stg.job] && (!job || (!stg.keep && job !== stg.job))) { job = stg.job; used.jobs.add(job); }   // movestage3: a move whose row makes a NEW body (keep false) uses the row's job even when an older clip of the move was made by another job
     // 2 the prompt
     let prompt = '', source = '', rev = 0, promptFile = null, laterTries = 0, madeNote = '';
     const ov = over[a.id];

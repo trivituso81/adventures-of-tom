@@ -844,31 +844,6 @@
   "pad": 0.65,
   "why": "wanch2: Kling r3 has one lamb (the Wan fault is gone) but her reaching hand left the left edge at the lunge; one change: pad 0.65 (was 0.8)"
  },
- "rose-lava": {
-  "rev": 4,
-  "kind": "video",
-  "endpoint": "alibaba/wan-3.0/image-to-video",
-  "est_per_s": {
-   "480p": 0.05,
-   "720p": 0.1,
-   "1080p": 0.15
-  },
-  "prompt_file": "tools/art-library/prompts/wan-rose-lava-v3.txt",
-  "frame": "art/clips/start/rose-cushion.png",
-  "fit": "720x1280",
-  "frame_fields": [
-   "start_image_url"
-  ],
-  "input": {
-   "resolution": "720p",
-   "aspect_ratio": "9:16",
-   "duration": 5,
-   "audio": false,
-   "enable_prompt_expansion": true,
-   "seed": 81
-  },
-  "pad": 0.8
- },
  "rose-giddyup": {
   "rev": 11,
   "kind": "video",
@@ -1297,24 +1272,6 @@
    "seed": 81
   }
  },
- "start-rose-cushion": {
-  "rev": 1,
-  "kind": "image",
-  "endpoint": "google/nano-banana-2.1/edit",
-  "est": 0.15,
-  "prompt_file": "tools/art-library/prompts/hero-leftfacing-magenta-cushion-v1.txt",
-  "images": {
-   "image_urls": [
-    "art/raw/characters/rose-hero-v1.png"
-   ]
-  },
-  "input": {
-   "aspect_ratio": "2:3",
-   "resolution": "1K",
-   "num_images": 1,
-   "output_format": "png"
-  }
- },
  "skeeter-bite": {
   "rev": 1,
   "kind": "video",
@@ -1340,27 +1297,6 @@
    "seed": 81
   },
   "why": "wanch3: full Grok never brought the Darting Bite back to its start pose (twice, wanch2 stop-loss). Different method: Wan 3.0 with the start picture as first AND last frame (end_image_url forces the return); the Art Library entry clip-skeeter-bite prompt (promptRev 3) word for word, MOTION unchanged; 4:3 at 480p and 3 s like the entry. Result r1: passed, baked as skeeter_bite."
- },
- "rose-cushion-kling": {
-  "rev": 1,
-  "kind": "video",
-  "endpoint": "kling/v4/image-to-video",
-  "est_per_s": {
-   "720p": 0.157,
-   "1080p": 0.235
-  },
-  "prompt_file": "tools/art-library/prompts/wan-rose-cushion-hop-v1.txt",
-  "frame": "art/clips/start/rose-cushion.png",
-  "fit": "720x1280",
-  "frame_fields": [
-   "start_image_url"
-  ],
-  "input": {
-   "resolution": "720p",
-   "duration": 5
-  },
-  "pad": 0.8,
-  "why": "rose-lava-xftr: Kling 4.0 with the lava in the prompt (one try, $0.78, job rose-lava-kling, now removed; video rose-lava-kling-r1.mp4 on branch wangen) told the story right but the lava touched the left edge in 66 of 121 pictures; so the same settings (start picture rose-cushion, pad 0.8, start frame only) with the lava taken out of the prompt (wan-rose-cushion-hop-v1.txt = wan-rose-lava-v3.txt minus the lava); the game draws the lava under her (engine/clip-ground.js)"
  },
  "start-amy": {
   "rev": 1,
@@ -2289,48 +2225,6 @@
    "seed": 81
   }
  },
- "rose-lavahop": {
-  "rev": 5,
-  "kind": "video",
-  "endpoint": "alibaba/wan-3.0/image-to-video",
-  "est_per_s": {
-   "480p": 0.05,
-   "720p": 0.1,
-   "1080p": 0.15
-  },
-  "prompt_file": "tools/art-library/prompts/wan-rose-lavahop-v5.txt",
-  "frame": "art/clips/start/rose-hero.png",
-  "fit": "720x1280",
-  "frame_fields": [
-   "start_image_url",
-   "end_image_url"
-  ],
-  "input": {
-   "resolution": "720p",
-   "aspect_ratio": "9:16",
-   "duration": 4,
-   "audio": false,
-   "enable_prompt_expansion": true,
-   "seed": 81
-  },
-  "pad": 0.8,
-  "airborne": true,
-  "why": "candyfit (Tom 2026-11-30 20:38: prompts appropriate for each duration): MOTION fitted to 4 s: the held ending is cut; nothing else changed. Before that: candycrusher (Tom 2026-11-30, card c-candycrusher, Set C Mom Said One): new body prompt for Three Nerds (Candy Crusher Skill 1), written in the BOOP_APPROVED pattern: WHAT THIS IS and CAMERA AND BACKGROUND kept word for word from the prompt of the take the game plays, MOTION rewritten from the Set C steps in claude/candycrusher-proposals.md, one held prop (the treat). The old prompt files of this job are purged (git history keeps them). No run is started: Tom makes the video in ADMIN > BATTLE GUIDE. Model, start picture, pad, bake and wire unchanged.",
-  "bake": {
-   "id": "rose-lavahop",
-   "owner": "rose",
-   "kind": "strike",
-   "fps": 24,
-   "step": 4,
-   "speed": 1,
-   "fig_rows": 83
-  },
-  "wire": {
-   "stage": {
-    "move": "the_floor_is_lava"
-   }
-  }
- },
  "rose-pretzel": {
   "rev": 2,
   "kind": "video",
@@ -2658,26 +2552,6 @@
     "move": "mega_whoopee_cushion_trap"
    }
   }
- },
- "stage-rose-cushion": {
-  "rev": 1,
-  "kind": "image",
-  "endpoint": "google/nano-banana-2.1",
-  "est": 0.15,
-  "prompt_file": "tools/art-library/prompts/stage-rose-cushion-v1.txt",
-  "input": {
-   "aspect_ratio": "1:1",
-   "resolution": "1K",
-   "num_images": 1,
-   "output_format": "png"
-  },
-  "stage": {
-   "key": "rose/cushion",
-   "kind": "prop",
-   "bg": "magenta",
-   "px": 256
-  },
-  "why": "movestage3: stage asset of a staged move (claude/move-staging-plan.md section 5). Picture: Nano Banana 2.1 text to image, the prompt file word for word, 1:1."
  },
  "stage-rose-lamby": {
   "rev": 1,

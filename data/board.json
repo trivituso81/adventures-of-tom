@@ -5649,7 +5649,6 @@
    "next": "Nothing to tap. The wan-gen Action is making 8 prop pictures and 11 body videos for Rose (about $7, inside the auto limits). When this card shows done, start a Battle 3 fight with Rose in the party (ADMIN > BATTLE LAB > NEW BATTLE) and play her moves. A Move Lab for Rose does not exist yet; card c-movelab-rose adds it.",
    "wan": {
     "jobs": [
-     "stage-rose-cushion",
      "stage-rose-lamby",
      "stage-rose-backuplamby",
      "stage-rose-ripple",
@@ -5657,7 +5656,6 @@
      "stage-rose-castle",
      "stage-rose-whoopee",
      "rose-tacklelunge",
-     "rose-lavahop",
      "rose-pretzel",
      "rose-boomerang",
      "rose-citadel",
@@ -5714,6 +5712,10 @@
     {
      "d": "2026-12-01",
      "t": "sharesiesbake: the comet job stage-rose-comet was deleted with the old Giddyup row."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "nerdstosspurge: the Wan jobs stage-rose-cushion and rose-lavahop were removed with the old Floor Is Lava pieces; dropped from this finished card's list."
     }
    ],
    "wgen": {
@@ -15678,6 +15680,10 @@
     {
      "d": "2026-12-01",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {

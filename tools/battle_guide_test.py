@@ -974,7 +974,7 @@ vm.runInContext(code,ctx);console.log(JSON.stringify(ctx.OUT));"""
     check('search, All shows the built third Vibe with no planned badge', pg.locator('#list .row[data-go=family]:not(.plan)').count() >= 1 and pg.locator('#list .row.plan[data-go=family]').count() == 0)
     pg.click('#list .row[data-go=family]:not(.plan) >> nth=0'); pg.wait_for_timeout(300)
     check('tapping the search result opens the built third Vibe', 'Not in the game yet' not in pg.locator('#detail').inner_text() and 'Star Baker' in pg.locator('#detail').inner_text())
-    ENG_OK = ('b3-spec.js', 'b3-vfx.js', 'vfx-library.js', 'vfx-paint.js', 'clip-ground.js')   # movebench3 and 7, rose-lava-xftr: the rules table, the effect drawers and the ground effects the workbench reads; nothing else of the engine
+    ENG_OK = ('b3-spec.js', 'b3-vfx.js', 'vfx-library.js', 'vfx-paint.js')   # movebench3 and 7: the rules table and the effect drawers the workbench reads; nothing else of the engine
     check('the guide still loads no game engine (only the five files the workbench reads)', not [x for x in pg.evaluate("[...document.scripts].map(s=>s.src)") if '/engine/' in x and x.split('/engine/')[1].split('?')[0] not in ENG_OK])
     check('planned pages: no script errors', not errs, errs)
     cx.close()
