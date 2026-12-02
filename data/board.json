@@ -17315,6 +17315,38 @@
     }
    ],
    "where": "phone"
+  },
+  {
+   "id": "c-deckfit3",
+   "tag": "deckfit3",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle System",
+   "night": false,
+   "title": "Battle list: the highlighted row keeps its size and its name is centred",
+   "next": "Make the highlighted row the same height as unselected (no jump) and centre the name in the gold band.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGDVdCX2Zo22EAxH5e",
+    "opening": "\"the selected state is still not centered\""
+   },
+   "prompt": {
+    "what": "Fix the highlighted row of the battle list: static height, name centred in the gold band.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a layout fix, the cause must be measured)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, then card c-deckfit3 in data/board.json. In the battle ability list on a wide screen (b3-book.css, engine/b3-book.js b3RenderList), highlighting a row must not change any row's height, and the move name must be centred top to bottom in the visible gold band. Measure row heights before and after selecting every row with Rose's seven rows at 951x648, run python3 tools/b3port_test.py, python3 tools/b3_layout_test.py 951x648 and the full python3 tools/smoke.py, ship as deckfit3. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (19:26), with a screenshot of Nerds Toss highlighted: \"the selected state is still not centered - screenshot attached. and it should not make the row bigger, its causing everything to jump around when selecting an ability. this cannot be - the frame must be static in size\""
+    }
+   ]
   }
  ],
  "sessions": [
