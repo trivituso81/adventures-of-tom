@@ -17715,6 +17715,38 @@
      "t": "Added by c-nowin1 (build nowin1)."
     }
    ]
+  },
+  {
+   "id": "c-winitem1",
+   "tag": "winitem1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "night": false,
+   "title": "An item won in a fight shows on the victory card",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "",
+    "opening": "Tom: \"If the party gains an item in battle, I no longer wanna show the item interstitial once the battle is over, but instead I want all of the information and the graphics in the interstitial to be merged into the XP and VP victory interstitial\""
+   },
+   "next": "Building: a fight's dropped item no longer gets its own ITEM GAINED banner after the fight; the victory card (XP and Vibe Points) gets a new section at the bottom with the item's picture, name, type, description, IN BATTLE and IN STORY.",
+   "prompt": {
+    "what": "Moves the ITEM GAINED banner of a fight's drop into a new bottom section of the victory card.",
+    "before": [
+     "Nothing from Tom."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a small engine change whose steps are not written yet)",
+    "effort": "medium (the piece is small)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-winitem1 in data/board.json. Your first push is the commit board: start c-winitem1. In engine/b3-story.js b3sAward and engine/battle2.js b2RewardsData stop calling itemBanner for the drop; in engine/feel.js b7ShowCard replace the Found: line with a bottom section that shows the item's picture (art/items, emoji fallback), itemDef name, type, description, IN BATTLE, IN STORY and the drop line, styled in index.html and b3-deck.css; the card waits for a tap when it has an item. Test portrait and landscape, ship with python3 tools/ship.py winitem1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added by the session that builds it. Tom: \"If the party gains an item in battle, I no longer wanna show the item interstitial once the battle is over, but instead I want all of the information and the graphics in the interstitial to be merged into the XP and VP victory interstitial\""
+    }
+   ]
   }
  ],
  "sessions": [
