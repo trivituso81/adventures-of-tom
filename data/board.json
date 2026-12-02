@@ -7934,17 +7934,16 @@
    "id": "c-b3story2",
    "tag": "b3story2",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "claude",
+   "col": "prog",
    "theme": "Battle System",
    "auto": true,
    "title": "Battle screen: storybook marks, Rose Mode, mock purged",
    "next": "Waits on the card Battle screen in the game 5: small screens and the tests. Then adds the scene marks (aim ring and arrow when several monsters stand, floor glow, wind-up banner, Flustered stars), Rose Mode pictures and the key hints, deletes the proposal page and the prototype, and hands you one play card. Starts by itself (Sonnet 5.5, effort medium).",
    "blocks": [],
    "created": "2026-11-27",
-   "changed": "2026-11-30",
+   "changed": "2026-12-01",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukDFvNuxjFiz9fV78pC",
     "opening": "not started"
    },
    "prompt": {
@@ -7972,8 +7971,21 @@
     {
      "d": "2026-11-30",
      "t": "b3portplan: now waits on c-b3port5 (the game build was split into five cards) and also deletes the parity check with the mock, after carrying its numbers into the layout test."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Unblocked: Battle screen: mock it exactly as the mockup, Battle screen in the game 5: small screens and the tests is done."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Auto-start: the card before it shipped, so this card starts by itself."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
-   ]
+   ],
+   "started_at": "2026-12-02T03:15:32+00:00"
   },
   {
    "id": "c-b3story-exact",
@@ -11444,7 +11456,7 @@
    "id": "c-b3port5",
    "tag": "b3port5",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle screen in the game 5: small screens and the tests",
    "next": "Built and pushed as b3port5; the board job closes it. Next: c-b3story2.",
@@ -11492,10 +11504,15 @@
      "d": "2026-12-02",
      "t": "Built b3port5: short and upright screens and the rotated iPhone on the storybook screen, R26 and R27 (no card held them after 4b and 4c closed), b3_layout_test rewritten, stage 5 parity at five sizes. Also fixed the list jumping to the corner on a render during its slide, and the parity check's reference for deckfit1's removed Rank line. Hands to c-b3story2 (nothing for Tom).",
      "at": "2026-12-02T03:00:00+00:00"
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as b3port5: the new battle screen on short and upright screens, the knock-out order and tag-in banner, the layout test rewritten"
     }
    ],
    "auto": true,
-   "started_at": "2026-12-02T01:06:26+00:00"
+   "started_at": "2026-12-02T01:06:26+00:00",
+   "done": "2026-12-01"
   },
   {
    "id": "c-b3story-five",
@@ -17268,8 +17285,10 @@
    "url": "https://claude.ai/code/session_01RXeukG3dHnep3pnTcH1TnB",
    "title": "Battle screen in the game 5: small screens and the tests",
    "first": "2026-12-02T01:10:30Z",
-   "last": "2026-12-02T01:10:30Z",
-   "tags": [],
+   "last": "2026-12-02T03:14:43Z",
+   "tags": [
+    "b3port5"
+   ],
    "cards": [
     "c-b3port5"
    ]
@@ -25635,8 +25654,8 @@
    "takes/20261202T024601-cvw/state.json"
   ]
  },
- "synced": "b2e3cd8079643e2cb4b59e9bd665177fe051e14b",
- "synced_at": "2026-12-02T03:00:15+00:00",
+ "synced": "07d6dde95ada51a416a3f65c3e5bd89d05f4eea4",
+ "synced_at": "2026-12-02T03:15:34+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
