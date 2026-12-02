@@ -19074,29 +19074,6 @@
    }
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-02",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-02",
-   "changed": "2026-12-02"
-  },
-  {
    "id": "svc-art-bake",
    "service": "art-bake",
    "lane": "github",
@@ -19168,6 +19145,29 @@
     "effort": "medium (the place to change is known: b3StoryFormation in engine/b3-book.js)",
     "text": "Read CLAUDE.md and card c-fix-rowcol1-play in data/board.json (Tom's words are in reports). Your first push is the commit board: start c-fix-rowcol1-play. Change the party's standing spots on the new battle screen (b3StoryFormation in engine/b3-book.js) so every member is mostly visible in the default lineup, Front and Back row still readable. Look at 951 x 648, 1440 x 900, iPhone upright and iPhone sideways, run python3 tools/b3_layout_test.py and python3 tools/smoke.py, write the docs/CHANGES.md heading fix-rowcol1-play, then python3 tools/ship.py fix-rowcol1-play. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-02",
+   "changed": "2026-12-02"
   }
  ],
  "sessions": [
