@@ -34347,8 +34347,23 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/prop-vibe-nara-pup-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796183243771,
+     "srv": "prop-vibe-nara-pup@20261202T034041",
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.909,
+     "qaFail": [
+      "f_paint"
+     ]
+    }
+   ],
    "rejects": [],
    "id": "prop-vibe-nara-pup",
    "tab": "Props",
