@@ -18162,7 +18162,7 @@
     }
    ],
    "gen": {
-    "want": true,
+    "want": false,
     "at": "2026-12-02T07:56:04Z",
     "ids": [
      "stage-rose-lambylunge",
@@ -18172,7 +18172,13 @@
     ],
     "est": 0.22,
     "mode": "auto",
-    "cap": 0.5
+    "cap": 0.5,
+    "run": {
+     "state": "running",
+     "at": "2026-12-02T07:56:41Z",
+     "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46836828674",
+     "n": 4
+    }
    },
    "created": "2026-12-01",
    "changed": "2026-12-01",
