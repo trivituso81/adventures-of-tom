@@ -17576,9 +17576,13 @@
      "t": "Tom (19:41): \"My message is the explicit go to build all four moves into the game.\" Make sheet committed as claude/prankster-make-sheet.md."
     },
     {
-     "at": "2026-12-01T21:30:00Z",
      "by": "claude",
-     "text": "prankster2a shipped: Sneaky Nose Boop and Supersonic Raspberry as parts (stand-in rings until R1 arrives)."
+     "t": "prankster2a shipped: Sneaky Nose Boop and Supersonic Raspberry as parts (stand-in rings until R1 arrives).",
+     "d": "2026-12-01"
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Part shipped as prankster2a: Sneaky Nose Boop and Supersonic Raspberry play as parts from Tom's own videos; Pbbbbbt! is wired"
     }
    ],
    "after": "nothing for Tom: c-prankster2"
@@ -17797,6 +17801,20 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFpaU2eCL38gx77zUA",
+   "title": "Build Rose's four Prankster moves from Tom's own clips",
+   "first": "2026-12-01T20:02:25-08:00",
+   "last": "2026-12-01T20:35:25-08:00",
+   "tags": [
+    "board-prankster2",
+    "prankster2a"
+   ],
+   "cards": [
+    "c-prankster2",
+    "b-board-prankster2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukG33KAMyKuNfRgbrpE",
    "title": "Build Lamby Bop and Lamby Launch from Tom's own clips",
    "first": "2026-12-01T18:39:02-08:00",
@@ -17808,19 +17826,6 @@
    "cards": [
     "c-cozyrosie2",
     "c-cozyrosie3"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFpaU2eCL38gx77zUA",
-   "title": "Build Rose's four Prankster moves from Tom's own clips",
-   "first": "2026-12-01T20:02:25-08:00",
-   "last": "2026-12-01T20:02:52-08:00",
-   "tags": [
-    "board-prankster2"
-   ],
-   "cards": [
-    "c-prankster2",
-    "b-board-prankster2"
    ]
   },
   {
@@ -26123,8 +26128,8 @@
    "takes/20261202T033305-aqm/state.json"
   ]
  },
- "synced": "faa589771ffb2723444d3c422f367ec5d7404b5e",
- "synced_at": "2026-12-02T04:07:50+00:00",
+ "synced": "4d6184a661c4e9da9aa83ae8a5cd38431ce77831",
+ "synced_at": "2026-12-02T04:36:33+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
