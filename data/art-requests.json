@@ -1,12 +1,3 @@
 {
- "requests": [
-  {
-   "id": "stage-rose-cushion3q",
-   "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture is for the drawing style only; do not draw the girl or anything else from it.\n\nMake one new picture of one object for a game: a giant, trampoline-sized whoopee cushion made of plump bubblegum-pink rubber, fully inflated and puffy, sitting flat on the ground. It is seen from ground level in a three-quarter view, the way a battle scene camera sees it: its wide rounded puffy top is foreshortened into a broad oval and its rounded front side shows below, so it is much wider than tall. Fine dark-brown ink ribbing lines curve around its puffed rim, and one simple round ink star emblem is drawn in the middle of its top. Its short rubber neck and round nozzle stick out from the right end, pointing to the right.\n\nDrawn in hand-drawn colored pencil with fine dark-brown ink contours, visible pencil hatching and paper grain, and a warm storybook palette, the same as the picture. Flat pure magenta (hex FF00FF) background, edge to edge, the cushion centered with a margin and filling most of the width. Crisp, clean outlines all the way around so it can be cut out. No people, no ground, no shadow, no glow, no other objects, no text.\n\nFamily friendly for ages 6 and up.",
-   "refs": [
-    "art-factory/refs/rose.png"
-   ],
-   "at": 1796230305689
-  }
- ]
+ "requests": []
 }
