@@ -19910,8 +19910,21 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/battle/bghd-16-inside-the-oak-v1.png",
+     "date": "2026-12-02",
+     "from": "v1",
+     "at": 1796230677538,
+     "srv": "bghd-16-inside-the-oak@20261202T141018",
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "bghd-16-inside-the-oak",
    "tab": "Battle",
