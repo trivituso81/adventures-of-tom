@@ -63,7 +63,7 @@
    "title": "Voice Library list stopped updating: fix the list builder",
    "theme": "Voice Clips",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "next": "Fixed as vlindex1: the Voice Library list builder loads the stat tables before the battle data file, so the list rebuilds again and shows new lines under No clip yet.",
    "blocks": [],
    "created": "2026-12-01",
@@ -86,8 +86,13 @@
     {
      "d": "2026-12-01",
      "t": "Tom: \"yes\" to push the one-line fix that rebuilds the Voice Library list."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as vlindex1: The Voice Library list rebuilds again: its builder loads the stat tables first, so Rose's new Candy Crusher lines show under No clip yet"
     }
-   ]
+   ],
+   "done": "2026-12-01"
   },
   {
    "id": "c-editclipbg",
@@ -24686,8 +24691,8 @@
    "takes/20261122T201002-4hq/state.json"
   ]
  },
- "synced": "c1be11d1f4a87a1b1d868a6a310e60f9da408855",
- "synced_at": "2026-12-02T01:32:50+00:00",
+ "synced": "2e7977c8974287a9e11f82171d7b02e1bf48ceb1",
+ "synced_at": "2026-12-02T01:37:11+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
