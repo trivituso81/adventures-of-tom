@@ -17676,6 +17676,61 @@
      "t": "Added by b3story2: your one play card for the storybook battle screen (the port, c-b3port1 to c-b3port5, and the scene marks)."
     }
    ]
+  },
+  {
+   "id": "c-nowin1",
+   "tag": "nowin1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "night": false,
+   "title": "Story wins go straight to the victory card",
+   "blocks": [
+    "t-nowinplay"
+   ],
+   "after": "t-nowinplay",
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "chat": {
+    "url": "",
+    "opening": "Tom: \"This interstitial is not necessary on the subsequent screen, in which XP and vibe points are displayed... remove it permanently in all cases.\""
+   },
+   "next": "Built in build nowin1: the You win! panel is no longer shown after a story fight. The win goes straight to the VICTORY card, which already shows the XP and Vibe Points. Battle Lab wins keep their panel. Waits on Tom card t-nowinplay.",
+   "prompt": {
+    "what": "Removes the You win! panel after a story fight. The victory card (XP and Vibe Points) comes up at once.",
+    "before": [
+     "Nothing from Tom. If the build is already on main, read this card and docs/CHANGES.md heading nowin1, then only check the Tom card's result."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: a small engine change with known steps, and tests catch mistakes)",
+    "effort": "medium (the steps are known and the change is three files)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-nowin1 in data/board.json. Your first push is the commit board: start c-nowin1. In engine/b3-ui.js b3Finish, a story win (B3.cfg.beforeEnd set) sets B3.noPanel and calls beforeEnd at once; engine/b3-book.js b3RenderEnd returns early while B3.noPanel is set; engine/b3-deck.js b3Continue ignores taps while B3.leaving is set; b3End clears B3.noPanel. Battle Lab wins (no beforeEnd) keep the panel. Run node --check on the three files, then python3 -I tools/b3_story_test.py with OUT set to a scratch folder, and look at the card frames. Known failures on main, not caused by this card: 'each tip shows once' and the save check 'a save made on Battle 3 loads with the switch on Old'. Ship with python3 tools/ship.py nowin1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added by the session that built it (build nowin1). Tom: \"This interstitial is not necessary on the subsequent screen, in which XP and vibe points are displayed... remove it permanently in all cases.\""
+    }
+   ]
+  },
+  {
+   "id": "t-nowinplay",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle System",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "title": "Check the win goes straight to the victory card",
+   "next": "Build nowin1. Open the game on your iPhone, press RELOAD on the title screen, and win a story fight (any fight in chapter 2 or later). Check: after the last hit there is no You win! box, and the VICTORY card with XP and Vibe Points comes straight up. Tap Continue on that card and the story carries on. If anything is off, tap Something is wrong and name it.",
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Added by c-nowin1 (build nowin1)."
+    }
+   ]
   }
  ],
  "sessions": [
