@@ -16175,29 +16175,6 @@
    }
   },
   {
-   "id": "svc-art-bake",
-   "service": "art-bake",
-   "lane": "github",
-   "col": "prog",
-   "theme": "Tools",
-   "title": "art-bake is running",
-   "next": "art-bake is running",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46775163824",
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-01",
-     "t": "art-bake started."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-01",
-   "changed": "2026-12-01"
-  },
-  {
    "id": "t-sharesies-play",
    "lane": "tom",
    "col": "up",
@@ -16634,7 +16611,7 @@
   {
    "id": "t-icf-pictures",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "pictures",
    "title": "Generate the 7 Ice Cream Fling pictures",
@@ -16678,15 +16655,19 @@
     {
      "d": "2026-12-01",
      "t": "Made by icfinisher1 (card c-icfinisher): the scoops, cone and splat of the new Ice Cream Fling are pictures now. Until they are approved the Battle Lab shows pink NOT FINAL boxes for them."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Done by the board: you approved stage-rose-icfvanilla, stage-rose-icfstrawberry, stage-rose-icfchocolate, stage-rose-icfmint, stage-rose-icfbday, stage-rose-icfcone, stage-rose-icfsplat in the Art Library."
     }
-   ]
+   ],
+   "done": "2026-12-01"
   },
   {
    "id": "c-icf-check",
    "tag": "icfcheck",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "up",
    "theme": "Battle Animations",
    "title": "Ice Cream Fling: check the 7 pictures in a fight",
    "next": "Waits on your 7 approved pictures (card t-icf-pictures). Then it looks at them in real fights (size, which way up, the cutout edges), fixes what is off and hands you the play card. (It adds that play card, t-icf-play, when it ships.)",
@@ -16702,6 +16683,10 @@
     {
      "d": "2026-12-01",
      "t": "Made by icfinisher1 (card c-icfinisher)."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Unblocked: Generate the 7 Ice Cream Fling pictures is done."
     }
    ],
    "prompt": {
@@ -16720,8 +16705,8 @@
    "lane": "claude",
    "col": "up",
    "theme": "Voice Clips",
-   "count": 8,
-   "title": "Merge 8 new voice takes",
+   "count": 10,
+   "title": "Merge 10 new voice takes",
    "next": "New voice takes were saved on branch takes. Merge them into the game.",
    "prompt": {
     "what": "Merges the voice takes you recorded on your phone.",
@@ -16740,6 +16725,10 @@
     {
      "d": "2026-12-01",
      "t": "Added by board-sync: new files on branch takes."
+    },
+    {
+     "d": "2026-12-01",
+     "t": "2 more take file(s) arrived."
     },
     {
      "d": "2026-12-01",
@@ -17104,6 +17093,46 @@
      "t": "Started: the conversation claimed this card."
     }
    ]
+  },
+  {
+   "id": "svc-art-bake",
+   "tag": "svc-art-bake-fix",
+   "service": "art-bake",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "claude",
+   "theme": "Tools",
+   "title": "art-bake failed",
+   "next": "The art-bake run failed: finished as cancelled. A session has to look at the run log and fix it.",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46797395963",
+   "prompt": {
+    "what": "Finds why the art-bake run failed and fixes it.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in the repo docs)",
+    "effort": "medium (steps are known)",
+    "text": "Read claude/handoff-rules.md. The art-bake GitHub Action failed (finished as cancelled). Open the run log at https://github.com/trivituso81/adventures-of-tom/actions/runs/46797395963, fix the cause, and run it again. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "art-bake failed: finished as cancelled"
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Re-run failed to start: GitHub answered 403"
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-01",
+   "changed": "2026-12-01",
+   "reruns": 1,
+   "rerun_at": "2026-12-02T02:46:32+00:00"
   }
  ],
  "sessions": [
@@ -25465,11 +25494,13 @@
    "takes/20261202T023628-vfy/part-001.json",
    "takes/20261202T023628-vfy/state.json",
    "takes/20261202T024028-0ik/part-001.json",
-   "takes/20261202T024028-0ik/state.json"
+   "takes/20261202T024028-0ik/state.json",
+   "takes/20261202T024601-cvw/part-001.json",
+   "takes/20261202T024601-cvw/state.json"
   ]
  },
- "synced": "28764b7bcfcc2f89625aba20f2bb18633fb53aa0",
- "synced_at": "2026-12-02T02:44:33+00:00",
+ "synced": "64ad67f1bf2d54594b031d73baa10da46e5a6260",
+ "synced_at": "2026-12-02T02:46:32+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
