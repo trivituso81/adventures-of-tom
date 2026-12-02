@@ -168,7 +168,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | battleux-mock2/assessment.md | Battle screen, storybook mockup: assessment (board-b3story, 2026-11-27) | 2026-11-27 |
 | battleux-mock2/comp/comp-1201-select.jpg | ���� JFIF      �� C  | 2026-12-01 |
 | battleux-mock2/compare-fine.jpg | ���� JFIF      �� C  | 2026-12-01 |
-| battleux-mock2/compare-game.jpg | ���� JFIF      �� C 				 | 2026-12-02 |
+| battleux-mock2/compare-game.jpg | ���� JFIF      �� C 				 | 2026-12-01 |
 | battleux-mock2/tom-mockup-2026-11-27.jpg | ���� JFIF      �� C  | 2026-12-01 |
 | battleux-mock2/tom-mockup-2026-11-29-at-duo-width-951.jpg | ���� JFIF      �� C  | 2026-12-01 |
 | battleux-mock2/tom-mockup-2026-11-29.jpg | ���� JFIF      �� C 	 | 2026-12-01 |
@@ -778,6 +778,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | candycrusher-proposals.md | Candy Crusher: three proposals for Rose's Sugar Rush (2026-11-30) | 2026-11-30 |
 | cattail-pier-redo.md | Cattail Pier redo: prompt and install plan (written 2026-10-30) | 2026-10-30 |
 | ch3-redpen.md | Chapter 3 red pen pass (ch3lessons, 2026-11-21): the fresh reviewer's marks, kept as evidence | 2026-11-21 |
+| ch4-candidates.md | Chapter 4 candidates (method v2 loop, card c-ch4write, 2026-12-01) | 2026-12-01 |
+| ch4-review.md | Chapter 4 review (fresh reviewer, 2026-12-01, card c-ch4write) | 2026-12-01 |
 | character-pipeline.md | New characters and ability pose sheets: the standard recipe (standing rule, 2026-10-31; art style and proporti | 2026-10-31 |
 | closeup-coinfinds-spec.md | Close-up 2: the seven coin finds, chapters 3 to 9 (2026-11-12 14:51, Tom: "clock was implemented well, how do  | 2026-11-12 |
 | closeup-plan.md | Close-up screens: master build plan (2026-11-12 15:35, updated 22:40 PT 11-12) | 2026-11-12 |
@@ -839,6 +841,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | pizzavibe-build.md | Build instructions: TNB's pizza Vibe, Pizza King (card c-pizzavibe, build tag pizzavibe) | 2026-12-01 |
 | portrait-crop-tool.md | Portrait Crop Tool: build spec (Tom 2026-11-06 07:51) | 2026-11-06 |
 | portrait-style.md | Adventures of Tom: menu portrait style (updated 2026-10-19, watercolor set) | 2026-10-19 |
+| prankster-make-sheet.md | Rose's Prankster moves: make-it-yourself sheet (Tom's go, 2026-12-01 16:23) | 2026-12-01 |
 | project-cleanup-plan.md | Project cleanup plan (2026-11-14, written by the housekeeping session) | 2026-11-14 |
 | project-instructions-box.md | The Adventures of Tom: project instructions (v8, 2026-11-02) | 2026-11-02 |
 | project-instructions.md | Adventures of Tom: project instructions (current, updated 2026-10-20, D demo frozen; menu Quit added to both b | 2026-10-20 |
@@ -959,6 +962,8 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | story-ch02.md | Chapter 2: Smog on 2nd Avenue | 2026-12-01 |
 | story-ch03-draft1.md | Chapter 3. LOCKED by Tom 2026-11-17 17:16, then cut by the red pen pass 2026-11-21 (ch3lessons, card c-ch3less | 2026-11-17 |
 | story-ch03.md | Chapter 3: Old Iron-Gill | 2026-12-01 |
+| story-ch04-draft1.md | Chapter 4. Backlot Bedlam. DRAFT 1, written from scratch 2026-12-01 (card c-ch4write). Not built. Not yet read | 2026-12-01 |
+| story-ch04-pitches.md | Chapter 4 scene pitches (from scratch, card c-ch4write, 2026-12-01) | 2026-12-01 |
 | story-ch04.md | Chapter 4: Backlot Bedlam | 2026-12-01 |
 | story-ch05.md | Chapter 5: Parent-Teacher Conference of Doom | 2026-12-01 |
 | story-ch07.md | Chapter 7: The Whispering Library | 2026-12-01 |

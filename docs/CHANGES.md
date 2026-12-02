@@ -1,3 +1,12 @@
+## ch4write (2026-12-01): chapter 4 script written from scratch (not built into the game)
+
+Tom (12-01): write the rest of the chapters now so the game and story structure are complete; dialogue cuts and tightening are a second pass after chapter 20.
+
+- claude/story-ch04-pitches.md: 11 scenes, the funny thing in each, the calls made, the not-doing list.
+- claude/story-ch04-draft1.md: the script in the chapter 2 format (57 spoken lines, 55 without the optional scene), delivery notes, voice scripts, facts table, notes for the builder, carry list for chapter 5.
+- Method v2: three or more candidates per line (claude/ch4-candidates.md); a separate fresh reviewer picked 55 slots, cut 2, and on a second pass failed 4 of 12 rewrites, which were cut or rewritten until they passed (claude/ch4-review.md). Copy check against the stored lines, earlier drafts, data/scenes.js and the old chapter 4 file: plain story facts only.
+- Kept as built: the studio backlot, the hat in the orange block, the megaphone boss, four events two per coast with no theory. No game file changed.
+- Card c-ch4write. The prompt asked for a new card c-ch5write, but chapter 5 was already being written in a parallel conversation on that card, so none was added.
 ## sharesiespurge (2026-12-02): the old Giddyup video is removed now that Chocolate Sharesies plays from its own parts
 
 Card c-sharesies-purge. Nothing of this plays any more; no behaviour changes in a fight.
