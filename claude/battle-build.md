@@ -9,6 +9,7 @@ Started 2026-11-18. The plan is `claude/battle-architecture.md` (sections 2 and 
 | Where Vibes are set | Pause menu > VIBES (the save's), and NEW BATTLE > VIBES AND RANKS (the Lab's, kept on the phone, with a Rank picker). One screen. |
 | Repo docs | `docs/BATTLE3.md` (files, how to change things, tests, what waits). Handoff notes per stage: `docs/handoff/<tag>.md`. |
 | Rules it implements | `claude/battle-spec-v11.md`, `claude/bestiary-v11.md`, `claude/battle-v11-decisions.md`. |
+| Next rules (locked 2026-12-03, NOT built) | `claude/battle-spec-v12.1.md`: five stages A to E on top of this build (its section 6), first card c-v12kits. Until a stage ships, v11 above is what the game does. |
 | Kit lines as data or code | `claude/battle-kit-ops.md` (all 210 lines sorted, 2026-11-18). Read it before any kit stage (9, 10, 19 to 21). |
 | Read before a stage | This file, the architecture's row for that stage (section 5), `docs/BATTLE3.md`, the newest `docs/handoff/b3s*.md`, and only the spec and bestiary sections the stage builds. |
 

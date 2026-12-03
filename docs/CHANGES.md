@@ -1,3 +1,12 @@
+## battlespec12a (2026-12-03): Battle spec v12.1 is locked as a written spec (Tom's five overrides kept); nothing in the game changed
+
+Card c-battlespec12a. Tom (12-03 15:14) sent his v12.1 and asked for it to be reconciled "against live repo IDs and rules" with five overrides: defer all bestiary work; keep his 6-move Pizza King and his other Dec 3 move edits; two-layer combo visuals; keep all 45 pairs with a fast track from chapter 9; chapter gates in code with script-rewrite hooks. "Build nothing in game code yet."
+
+- **New files:** `claude/battle-spec-v12.1.md` (the locked spec; its section 0.3 lists the 19 corrections the live data forced, 0.4 the calls Tom can overrule, 6 the five build stages, 7 every id) and `claude/battle-spec-v12-assessment.md` (the review of v12 that came before it).
+- **Facts found:** all 120 live moves map to the spec by id (15 renamed, 60 new moves); 7 of the 20 gear ids v12.1 named do not exist and the Parking Ticket cannot be worn; the recorded Tombo skins `deedee2` (Pick the Rhubarb) and `ff1` (Sleepover at Tom's) were restored as titles; Crunchy Sugar-Cube Pop keeps its live 4 Pep at Rank 2.
+- **Board:** c-pizzaworkshop and c-pizzavibe are retired (Tom's Pizza King lineup in the spec replaces Set B); new card c-v12kits is Stage A.
+- No game file changed, so the full game test was not run (docs and board only). `python3 tools/board_check.py` passes.
+
 ## vlmerge3 (2026-12-02): Deedee's two apple muffin lines and five Rose lines (Boo, Shh Lamby, pillow fort, raspberry, sit down) merged into the game.
 
 ## rosepace1 (2026-12-02): Rose's twelve moves run to their lengths (4, 5, 7 and 1 + 10 seconds), Capstone banners sit above everything, and callouts stay clear of the Winding up bars and the Turn Scroll

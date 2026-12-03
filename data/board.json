@@ -8722,16 +8722,14 @@
    "id": "c-pizzavibe",
    "tag": "pizzavibe",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "theme": "Battle System",
    "night": false,
    "title": "Build TNB's pizza Vibe: new names and four video prompts",
-   "next": "Waits on c-pizzaworkshop (Tom's workshop of the four abilities). When it ships, claude/pizzavibe-build.md is updated to the agreed timings and this card's prompt is rewritten; then run it.",
-   "blocks": [
-    "c-pizzaworkshop"
-   ],
+   "next": "Retired: it built the Set B names of claude/pizzavibe-build.md, which Tom's 6-move Pizza King replaced on 12-03 (claude/battle-spec-v12.1.md section 4.5). Stage A (card c-v12kits) does the rename.",
+   "blocks": [],
    "created": "2026-11-30",
-   "changed": "2026-12-01",
+   "changed": "2026-12-03",
    "prompt": {
     "what": "Carries out the written build file: renames TNB's Scream King Vibe to Pizza King, puts in the Set B names and descriptions, saves the four video prompts, and adds your card to make the four videos. Makes no videos. No effect or number changes.",
     "before": [
@@ -8769,8 +8767,13 @@
     {
      "d": "2026-12-01",
      "t": "Tom (11:31) chose to workshop each ability, duration and sub-animations first. Card c-pizzaworkshop goes before this build; its prompt is rewritten when the workshop ships."
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Retired: it built the Set B names of claude/pizzavibe-build.md, which Tom's 6-move Pizza King replaced on 12-03 (claude/battle-spec-v12.1.md section 4.5). Stage A (card c-v12kits) does the rename."
     }
-   ]
+   ],
+   "done": "2026-12-03"
   },
   {
    "id": "c-gracestage",
@@ -10830,14 +10833,14 @@
    "id": "c-pizzaworkshop",
    "tag": "pizzaworkshop",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "night": false,
    "title": "Workshop TNB's four pizza abilities: timing and parts",
-   "next": "Tom wants to workshop each ability, its duration and its parts before the build. Go through the four with him in chat (beats, seconds, video versus game-drawn parts), write the result to claude/pizza-workshop.md, update claude/pizzavibe-build.md, then c-pizzavibe builds from it.",
+   "next": "Retired: Tom (12-03 15:14) locked his own 6-move Pizza King in the battle spec, \"superseding card c-pizzaworkshop\". The moves are in claude/battle-spec-v12.1.md section 4.5; Stage A (card c-v12kits) renames the Vibe; each move's animation is made later in the Battle Guide's Build tab.",
    "blocks": [],
    "created": "2026-12-01",
-   "changed": "2026-12-01",
+   "changed": "2026-12-03",
    "after": "nothing for Tom: c-pizzavibe",
    "history": [
     {
@@ -10851,6 +10854,10 @@
     {
      "d": "2026-12-01",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Retired: Tom (12-03 15:14) locked his own 6-move Pizza King in the battle spec, \"superseding card c-pizzaworkshop\". The moves are in claude/battle-spec-v12.1.md section 4.5; Stage A (card c-v12kits) renames the Vibe; each move's animation is made later in the Battle Guide's Build tab."
     }
    ],
    "prompt": {
@@ -10866,7 +10873,7 @@
     "url": "https://claude.ai/code/session_01RXeukEgT3rujEUysMPuCcd",
     "opening": "unknown"
    },
-   "quiet": true
+   "done": "2026-12-03"
   },
   {
    "id": "c-lambylover1",
@@ -16086,7 +16093,7 @@
    "theme": "Battle System",
    "night": false,
    "title": "Battle spec v12.1: lock spec with producer overrides",
-   "next": "Being written in the conversation that claimed it: claude/battle-spec-v12.1.md (Tom's v12.1 checked against the live kit, gear and Tombo data, with his five overrides), plus the saved assessment. Nothing in the game changes.",
+   "next": "Shipped as battlespec12a: claude/battle-spec-v12.1.md is the locked battle spec (Tom's v12.1 with his five overrides, checked against the live kit, gear and Tombo data), and claude/battle-spec-v12-assessment.md is saved beside it. Nothing in the game changed. Next: card c-v12kits (Stage A).",
    "blocks": [],
    "created": "2026-12-03",
    "changed": "2026-12-03",
@@ -16094,6 +16101,10 @@
     {
      "d": "2026-12-03",
      "t": "New card. Tom (12-03 15:14): \"Write claude/battle-spec-v12.1.md in the repo reconciling the attached v12.1 spec against live repo IDs and rules, enforcing these 5 explicit Producer overrides where we push back on the assessment\" (defer all bestiary work; keep his 6-move Pizza King and all 28 Dec 3 ability edits; two-layer combo visuals; keep all 45 pairs with fast-tracked chapter 9+ bonds; chapter gates in code with script-rewrite hooks). \"Build nothing in game code yet.\""
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Wrote and pushed the spec. Corrections the live data forced are its section 0.3 (19 rows: live Candy Crusher names, the recorded skins Pick the Rhubarb and Sleepover at Tom's, 7 gear ids that do not exist, Sugar-Cube Pop at its live 4 Pep, live Capstone tiers). Calls Tom can overrule are its section 0.4. Cards c-pizzaworkshop and c-pizzavibe retired; Stage A is card c-v12kits."
     }
    ],
    "chat": {
@@ -16108,6 +16119,35 @@
     "model": "Claude Fable 5.2 (row E, condition 2: the battle rules are a foundation the rest of the game is built on)",
     "effort": "high (a rules spec across 180 moves and 45 pairs, checked against the built data)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/battle-build.md and docs/BATTLE3.md, then card c-battlespec12a in data/board.json. Finish claude/battle-spec-v12.1.md as the card's history describes: Tom's v12.1 battle spec reconciled against the live ids in data/b3-kit-*.js, data/party.js and data/b3-tombo-skins.js, keeping his five overrides. Build nothing in game code. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: c-v12kits"
+  },
+  {
+   "id": "c-v12kits",
+   "tag": "v12kits",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle System",
+   "night": false,
+   "title": "Battle v12.1 Stage A: six-move kits and chapter unlocks",
+   "next": "Ready to start (part a of four). Part a builds the structure: six move slots, the new Rank table, one starting Vibe that grows at chapters 5, 7 and 12, the save migration, and the renames (Pizza King included). The 60 new moves show as SOON until parts b, c and the last part write their rules. Nothing is rebalanced. Do not start while card c-b3s23c is in progress (same story files).",
+   "blocks": [],
+   "created": "2026-12-03",
+   "changed": "2026-12-03",
+   "history": [
+    {
+     "d": "2026-12-03",
+     "t": "Added by the battlespec12a session. Tom (12-03 15:14): \"end with the Stage A card and prompt\". Spec: claude/battle-spec-v12.1.md section 6."
+    }
+   ],
+   "prompt": {
+    "what": "Builds part a of Stage A of battle spec v12.1: six move slots per Vibe, the new Rank table, Vibes that unlock by chapter, the save migration and the renames (Pizza King included). The 60 new moves appear by name but cannot be used until the next three parts. Nothing is rebalanced and no monster number changes.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a build across several engine and data files; the rules are written in the spec, the steps are not)",
+    "effort": "high (large: slots, Ranks, chapter gates, a save migration, and several thousand rule checks that name the old slots)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, docs/BATTLE3.md (Files, Changing things, Testing) and card c-v12kits in data/board.json. Then read claude/battle-spec-v12.1.md: How to read it, sections 0.4, 1, 2.1, 2.4, 2.6, 6 and 7 in full, and section 4 only for the Vibe you are working on. Build part a of Stage A, build tag v12kitsa, and nothing else: (1) skill slots s3 and s4 in the data, the rules, the battle list and the Vibes page; (2) rankVp and rankUnlock of spec 2.1 (Overpep, stars and forks are later stages: do not build them); (3) the unlock order of spec 1.2 as the order of B3_CAST[id].vibes, the chapter gates and their three flags, with the Battle Lab ignoring the gates; (4) the save migration of spec 1.5 with a new test tools/b3_migrate_test.py on saves at chapters 1, 3, 5, 7, 12 and 20, each loaded twice; (5) every rename, slot move and swap of spec 7.1 to 7.3, keeping every id (Pizza King, Greased and Redirected included; claude/pizzavibe-build.md lists where the old Scream King and Spooked words sit, but its names are superseded by the spec), and Crunchy Sugar-Cube Pop at Rank 2; (6) the 60 moves that spec 7.2 marks NEW as rows with their id, name, slot, cost, flavor and one plain sentence, marked soon:true so they show as SOON and cannot be used. Until Stage C there is no picker: from chapter 7 the Pocket is that Vibe's S1 and S2. Do not edit claude/bestiary-v11.md or any monster number and do not retune anything: where a check or a simulator assertion names an old slot, Rank or threshold, update the check; where it asserts a fight length or win rate that moved, write the old and the new number in docs/handoff/v12kitsa.md and loosen only that assertion. Do not build, wire or review any clip, and never ask me to review an animation. Run node tools/b3-sim.js check, python3 tools/b3_test.py for what you touched, the story tests of chapters 1, 5, 7 and 12, and python3 tools/smoke.py before the push. If card c-b3s23c is In progress when you start, stop and tell me, because it changes the same story files. Your first push is the commit board: start c-v12kits. When part a ships, rewrite this card's next and prompt for part b, build tag v12kitsb (the rules of the new moves of Tom, Grace, Rose and Deedee), then part c, v12kitsc (TNB, Nara, Boppy), then the last part, v12kits (Amy, Justin, Olivia), which also adds the Stage B card c-v12overpep from spec section 6. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
   }
  ],

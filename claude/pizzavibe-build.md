@@ -1,5 +1,7 @@
 # Build instructions: TNB's pizza Vibe, Pizza King (card c-pizzavibe, build tag pizzavibe)
 
+> **SUPERSEDED for names on 2026-12-03.** Tom's 6-move Pizza King in `claude/battle-spec-v12.1.md` section 4.5 replaces Set B below, and cards c-pizzavibe and c-pizzaworkshop are retired. Do not build from this file. Its lists of where the old Scream King and Spooked words sit in the code are still correct and Stage A (card c-v12kits) may use them.
+
 Vibe name changed 2026-12-01 from the first pick to Pizza King (Tom 08:25: the first name, Crust Issues, "doesn't match the nomenclature of vibe names"; every other Vibe is a title for the person, such as Scream King, Star Baker, Home Cook, Candy Crusher). Slice King was tried first and dropped (Tom 08:35: "too vague ... Slice could be a slice of pie or a slice of anything"). Written 2026-11-30 by the planning session (Fable) so that a smaller model can carry it out. Tom (11-30 20:24): "let's plan the instructions that a lesser model can then execute". Every word the player or a video generator reads is written out below. Copy it exactly. Do not reword, improve or add to it. If a step cannot be done as written, stop and say which step and why (see Stop rules).
 
 Tom's pick: Set B, funnier version, in claude/pizza-vibe-proposals.md. This file is the build order; that file is the background.
