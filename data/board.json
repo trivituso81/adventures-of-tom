@@ -16116,6 +16116,39 @@
    "blocks": [],
    "created": "2026-12-03",
    "changed": "2026-12-03"
+  },
+  {
+   "id": "c-effortfit1",
+   "tag": "effortfit1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Project Ops",
+   "night": false,
+   "title": "Choose effort by fit, not a ban on xhigh and max",
+   "next": "Being done in the conversation that made this card. Replaces Step 3 and Step 4 of claude/handoff-rules.md (repo and Project mirror) so xhigh and max are picked by what the task needs, and changes sizeIdea and NC_EFFORTS in board.html and the SIZES list in tools/board_newcard_test.py in the same push.",
+   "blocks": [],
+   "created": "2026-12-03",
+   "changed": "2026-12-03",
+   "chat": {
+    "url": "",
+    "opening": "\"Why doesn't this project ever use extra or max effort level?\""
+   },
+   "history": [
+    {
+     "d": "2026-12-03",
+     "t": "New card. Tom (12-03 15:36): \"But that's wrong. It should only be recommended when it's appropriate, right? Like the when it's used has to make sense for each effort level based on what these effort levels were designed for and the types of tasks they were defined for.\" Then (15:37): \"You have my full approval to make this change permanently going forward. And I want you to implement it right now.\""
+    }
+   ],
+   "prompt": {
+    "what": "Replaces the rule that bans xhigh and max with a fit test for every effort level, in claude/handoff-rules.md and in the board's New card sizing.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the table was written out with Tom and approved; tests catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-effortfit1 in data/board.json. Your first push is the commit board: start c-effortfit1. Replace Step 3 (the effort table), Step 4 and the Step 6 example of claude/handoff-rules.md with the fit-based table in this card's next step and history, in the repo and in the Project mirror, then change sizeIdea and NC_EFFORTS in board.html and SIZES in tools/board_newcard_test.py in the same push, and run python3 tools/board_newcard_test.py and python3 tools/board_check.py. Push build effortfit1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
   }
  ],
  "sessions": [
