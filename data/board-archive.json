@@ -13212,6 +13212,1115 @@
      "t": "Done by the board: you approved prop-vfx-clobber-impact, prop-vfx-drench-splash, prop-vfx-porsche-car, prop-vfx-porsche-light in the Art Library."
     }
    ]
+  },
+  {
+   "id": "b-board-animreset",
+   "title": "a card for a fresh approach to battle videos; nothing in the game changed",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-animreset",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as board-animreset. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-candyfavs",
+   "title": "the Candy Crusher proposals now use Rose's real treats; nothing in the game changed",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-candyfavs",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as board-candyfavs. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-candyfit",
+   "title": "Candy Crusher proposals redone, each treat matched to the move it fits; nothing in the game changed",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-candyfit",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as board-candyfit. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-candynovid",
+   "title": "the Candy Crusher build writes the video prompts but makes no videos; nothing in the game changed",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-candynovid",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as board-candynovid. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-candypick",
+   "title": "Tom picked Set C (Mom Said One) for Rose's Candy Crusher; nothing in the game changed",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-candypick",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as board-candypick. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-pizzabuildplan",
+   "title": "written build instructions for TNB's pizza Vibe, so a smaller model can build it; nothing in the game changed",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-pizzabuildplan",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as board-pizzabuildplan. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-pizzafunny",
+   "title": "Set B of TNB's pizza proposals rewritten funnier; nothing in the game changed",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-pizzafunny",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as board-pizzafunny. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-pizzapick",
+   "title": "Tom picked Set B (funnier version) for TNB's pizza Vibe; nothing in the game changed",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-pizzapick",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as board-pizzapick. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-pizzarows",
+   "title": "two rows of TNB's pizza Set B redone so they are about the pizza; nothing in the game changed",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-pizzarows",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as board-pizzarows. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-guideuse-46532129479",
+   "title": "Running in (grace), Giving (support moves) (grace), Cast (grace) now plays a video chosen in the Battle Guide",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideuse-46532129479",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as guideuse-46532129479. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-guideuse-46546441999",
+   "title": "Getting hit (grace) now plays a video chosen in the Battle Guide",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideuse-46546441999",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as guideuse-46546441999. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-guideuse-46551814933",
+   "title": "NeeDoh Stretch Pass (grace) now plays a video chosen in the Battle Guide",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideuse-46551814933",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as guideuse-46551814933. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-guideuse-46558429528",
+   "title": "Victory (grace), NeeDoh Stretch Pass (grace) now plays a video chosen in the Battle Guide",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideuse-46558429528",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as guideuse-46558429528. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-guideuse-46566079146",
+   "title": "Glitter-Brush Flick (grace) now plays a video chosen in the Battle Guide",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideuse-46566079146",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as guideuse-46566079146. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-guideuse-46575413019",
+   "title": "Crunchy Sugar-Cube Pop (grace) now plays a video chosen in the Battle Guide",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideuse-46575413019",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as guideuse-46575413019. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-guideuse-46576799195",
+   "title": "Glitter-Brush Flick (grace) now plays a video chosen in the Battle Guide",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideuse-46576799195",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as guideuse-46576799195. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-movespec-46540791005",
+   "title": "1 animation finished in the Move Workbench is now in the game",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "movespec-46540791005",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as movespec-46540791005. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-movespec-46547007859",
+   "title": "1 animation finished in the Move Workbench is now in the game",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "movespec-46547007859",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as movespec-46547007859. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-movespec-46551729507",
+   "title": "1 animation finished in the Move Workbench is now in the game",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "movespec-46551729507",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as movespec-46551729507. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-wanbulk-tmovefile1make-46599821733",
+   "title": "3 battle videos made from board card t-movefile1-make passed their checks and were put in the game",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "wanbulk-tmovefile1make-46599821733",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as wanbulk-tmovefile1make-46599821733. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "c-animreset",
+   "title": "Fresh approach: why battle videos fail, from the record",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "animreset",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Retired by c-movefile1: Tom (2026-11-30) rejected analysing the record of failed videos first and chose building moves from parts."
+    }
+   ]
+  },
+  {
+   "id": "c-b3port1",
+   "title": "Battle screen in the game 1: frame and standing spots",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "b3port1",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as b3port1: the storybook frame in Battle 3: full-screen canvas, the turn bar and tools as painted tags, the family and the single monster standing where the mock puts them"
+    }
+   ]
+  },
+  {
+   "id": "c-b3portplan",
+   "title": "Battle screen: split the game build into checked steps",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "b3portplan",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as b3portplan: the storybook battle screen's game build, split into five checked steps"
+    }
+   ]
+  },
+  {
+   "id": "c-b3story-fine",
+   "title": "Battle screen: fine tune the mock to your new comp (11-29)",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "b3storyf",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as b3storyf: the storybook battle screen mock fine tuned to Tom's 11-29 comp: one wooden list with Vibe banners, Pep coins, the note beside it, the damage burst, the Combo bar bottom left"
+    }
+   ]
+  },
+  {
+   "id": "c-b3story-fine1",
+   "title": "Battle screen: fine tune the last rows to the 11-29 comp",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "b3sfine1",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Retired by the b3storys session: everything this card was for shipped in builds b3storyh and b3storys."
+    }
+   ]
+  },
+  {
+   "id": "c-b3story-five",
+   "title": "Battle screen: a cleaner five-monster plate pass",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "b3five",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Retired: Tom signed off the formations of pass 1 (pinned boss plate, foot pills), which are this pass. c-b3port3 builds them."
+    }
+   ]
+  },
+  {
+   "id": "c-b3story-hit",
+   "title": "Battle screen mock: damage shows when the hit lands",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "b3storyh",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as b3storyh: the battle screen mock shows damage and Pushed back! only when the hit lands, plus eight review fixes to the list"
+    }
+   ]
+  },
+  {
+   "id": "c-b3story-qa2",
+   "title": "Battle screen mock: second review list (wider list)",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "b3storyq",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as b3storyq: battle screen mock, second review list: a wider list, brighter coins, the note centred, tidier cards, a low Pep state"
+    }
+   ]
+  },
+  {
+   "id": "c-b3story-qa3",
+   "title": "Battle screen mock: third review list (list follows member)",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "b3storyr",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as b3storyr: battle screen mock, third review list: the list follows the acting member, full-height gold row, clearer shortfall coins"
+    }
+   ]
+  },
+  {
+   "id": "c-b3story-qa4",
+   "title": "Battle screen mock: fourth review list (steps per member)",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "b3storys",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as b3storys: battle screen mock, fourth review list: the list steps right for each member, damage bursts above every plate"
+    }
+   ]
+  },
+  {
+   "id": "c-b3story-t",
+   "title": "Battle screen mock pass 1: formations and combat callouts",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "b3storyt",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as b3storyt: battle screen mock, pass 1 of two before the game build: monster formations and combat callouts"
+    }
+   ]
+  },
+  {
+   "id": "c-b3story-t2",
+   "title": "Battle screen mock pass 1: fixes from your review",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "b3storyt2",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as b3storyt2: battle screen mock, pass 1 fixes from Tom's review"
+    }
+   ]
+  },
+  {
+   "id": "c-b3story-u",
+   "title": "Battle screen mock pass 2: ranks, three members, KO, Casual",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "b3storyu",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as b3storyu: the battle screen mock shows Ranks, a party of three, a knock-out, Casual Mode and the last fight's pick-your-four"
+    }
+   ]
+  },
+  {
+   "id": "c-b3story-u2",
+   "title": "Battle screen mock: crests whole and drawn clean",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "b3storyu2",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as b3storyu2: the battle screen mock's two Vibe crests are whole and drawn clean"
+    }
+   ]
+  },
+  {
+   "id": "c-b3story1",
+   "title": "Battle screen: build the storybook look in the game",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "b3story1",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Retired by b3portplan: Tom approved the mock (\"good\") and asked for cards that lesser models can deliver at the same quality. Cards c-b3port1 to c-b3port5 replace this one."
+    }
+   ]
+  },
+  {
+   "id": "c-bgtest-fix",
+   "title": "Battle Guide test stops at its start",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "bgtestfix1",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Rescue: work already shipped as bgtestfix1a and the remainder is card c-bgtest-fixtures. Retired."
+    }
+   ]
+  },
+  {
+   "id": "c-bgtest-fixtures",
+   "title": "Battle Guide test: give its G checks their own move data",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "bgtestfix2",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as bgtestfix2: the Battle Guide test runs to its last line and passes (FAILS: [])"
+    }
+   ]
+  },
+  {
+   "id": "c-candy-plan",
+   "title": "Three proposals: Rose's Sugar Rush becomes Candy Crusher",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "candycrusher-plan",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "board-candyfavs: sets redone on Rose's real treats after Tom's note; the first three sets are withdrawn."
+    }
+   ]
+  },
+  {
+   "id": "c-candycrusher",
+   "title": "Build Candy Crusher: new names and four video prompts",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "candycrusher",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as candycrusher: Rose's Sugar Rush is now Candy Crusher, with new move names, plain descriptions and four new video prompts"
+    }
+   ]
+  },
+  {
+   "id": "c-candyfit",
+   "title": "Candy Crusher prompts fitted to their video lengths",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "candyfit",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as candyfit: Rose's Candy Crusher prompts fit their video lengths"
+    }
+   ]
+  },
+  {
+   "id": "c-candylen",
+   "title": "Candy Crusher video lengths: 3, 4, 5 and 7 seconds",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "candylen",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as candylen: Rose's four Candy Crusher videos get the right lengths"
+    }
+   ]
+  },
+  {
+   "id": "c-candylick",
+   "title": "Just One Lick: prompt rebuilt from the take that passed",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "candylick",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as candylick: Just One Lick's video prompt is rebuilt from the take that passed"
+    }
+   ]
+  },
+  {
+   "id": "c-candylick2",
+   "title": "Just One Lick: one lick, not three",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "candylick2",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as candylick2: Just One Lick's prompt says one lick, once"
+    }
+   ]
+  },
+  {
+   "id": "c-editclipbg",
+   "title": "Fix: Grace dodge clip edit failed the background check",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "editclipbg1",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Tom (17:52): \"i dont understand what happened here\" about the failed Grace Victory edit e-body-grace-victory-t2 (asked 16:44, before the fix). Same drift cause; the stored take passes at the new limit 100 (measured). The note above said Tom taps Try again, but a failed edit shows only Upload my own video. New card c-editretry."
+    }
+   ]
+  },
+  {
+   "id": "c-fix-movefun-gen",
+   "title": "Fix: Remaking three flat moves: Blockade, Cube Pop,",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "fix-movefun-gen",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Retired by a session (2026-11-30): stale. The reports (11-22: a stuck fal job, a button that did nothing) came before the new animation flow; the videos for Blockade, Cube Pop, Wet-Floor and Giddyup are in the game (art/clips tom-blockade, grace-cubepop, deedee-wetfloor, rose-giddyup) and the Move Lab is replaced by the Battle Guide, so nothing is left to fix. Judge them in ADMIN > BATTLE GUIDE."
+    }
+   ]
+  },
+  {
+   "id": "c-grace-noeffects",
+   "title": "Grace moves: remove generic effects, video plays alone",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "gracenofx1",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Tom (19:02): \"when grace does soup dumpling squeeze, why does some shitty blue ball come out of nowhere and hit the enemy\" then \"remove this and any generic effect\". Cause: the library effect proj_boomerang_return on the move. Removed every effect from her three video moves."
+    }
+   ]
+  },
+  {
+   "id": "c-gracehold1",
+   "title": "Fix: Grace's guard holds her crossed arms",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guardhold1",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as guardhold1: Grace's guard holds her crossed arms until the guard ends"
+    }
+   ]
+  },
+  {
+   "id": "c-hitmark",
+   "title": "Move Workbench: the hit of a staged move could not be moved",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "hitmark1",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as hitmark1: the hit of a staged move moves from Timing: Set to where the preview is, and one picture earlier or later"
+    }
+   ]
+  },
+  {
+   "id": "c-labsolo",
+   "title": "Battle Lab: Solo on the new battle, old fights removed",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "labsolo3",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "labsolo3: solo_test fix for Amy's Burpee Blitz free action; all ten fighters, every Vibe, every move pass."
+    }
+   ]
+  },
+  {
+   "id": "c-movefile1",
+   "title": "Assembled moves: prove Just One Lick and Don't Tell Mom",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "movefile1",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as movefile1: a move can be made of parts; Rose's Just One Lick and Don't Tell Mom are written that way"
+    }
+   ]
+  },
+  {
+   "id": "c-nofx-all",
+   "title": "Remove generic effects from every battle animation",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "nofxall1",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Tom (19:05): \"i want generic effects removed from every single battle animation for every character\". Removed 198 library effects (vfx_* and proj_*) from 114 animations; set pieces kept as they are specific art. Card c-grace-noeffects was the first three."
+    }
+   ]
+  },
+  {
+   "id": "c-pizza-plan",
+   "title": "Three proposals: TNB's Scream King becomes a pizza Vibe",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "pizzavibe-plan",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as pizzavibe-plan: three proposals to turn TNB's Scream King into a pizza Vibe; nothing in the game changed"
+    }
+   ]
+  },
+  {
+   "id": "c-runalways1",
+   "title": "Always run, never glide, when a family member crosses to a monster",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "runalways1",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Tom (19:15): \"how do we ensure that any move where a character approaches the enemy is preceded and followed by a run and never glide\". Fixed path moves and added the test; shipped as runalways1."
+    }
+   ]
+  },
+  {
+   "id": "c-shipfast1",
+   "title": "Faster publish: leave unused folders off the site",
+   "theme": "Project Ops",
+   "lane": "claude",
+   "col": "done",
+   "tag": "shipfast1",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Built shipfast1 (pushed c7284ee). Site is 828 MB instead of 2.1 GB: art-factory staging, benchmark and sandbox-* are off it, claude/** is in paths-ignore, and the stage lab page loads clips from GitHub first. Same 404 list as the full tree (459 each). The real run of c7284ee: build 71 s (checkout 43, upload 24), deploy 23 s, 1 min 50 s of work, 7 min 31 s from push to live because it waited behind the previous 2.1 GB publish, whose deploy alone took 5 min 30 s. Next: shipfast2 (c-shipfast2) removes the hand conflict fixing."
+    }
+   ]
+  },
+  {
+   "id": "c-shipfast2",
+   "title": "One command that ships a build without hand-fixed conflicts",
+   "theme": "Project Ops",
+   "lane": "claude",
+   "col": "done",
+   "tag": "shipfast2",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as shipfast2: one command, tools/ship.py, ships a build in one push and fixes the usual collisions itself"
+    }
+   ]
+  },
+  {
+   "id": "c-shipmerge",
+   "title": "Ship tool keeps a session's board card when main moves",
+   "theme": "Project Ops",
+   "lane": "claude",
+   "col": "done",
+   "tag": "shipmerge1",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as shipmerge1: the ship tool keeps a build's board card when another conversation pushes first"
+    }
+   ]
+  },
+  {
+   "id": "c-squeezefix1",
+   "title": "Fix: Grace glides instead of running to the monster",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "squeezefix1",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Tom (18:57): \"for soup dumpling squeeze why does grace glide across the screen instead of run? why does some weird blue ball come out and hit the enemy?\" Glide cause found and fixed, shipped as squeezefix1. The blue ball was already removed by c-grace-noeffects (gracenofx1)."
+    }
+   ]
+  },
+  {
+   "id": "c-throwstage1",
+   "title": "Thrown things: the game draws the object, not the video",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "throwstage1",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as throwstage1: NeeDoh Stretch Pass: the toy flies from Grace's hand to the family member, and the result shows on them when it lands"
+    }
+   ]
+  },
+  {
+   "id": "c-tomguardloop",
+   "title": "Tom's guard loop: hands stay up until the guard ends",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "tomguardloop1",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as tomguardloop1: Tom's guard keeps his arms up for the whole hold; they come down only when the guard ends"
+    }
+   ]
+  },
+  {
+   "id": "t-b3storyf-decide",
+   "title": "Battle screen: is the 11-29 mock on the right track?",
+   "theme": "Battle System",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Retired by the b3storys session: Tom reviewed the mock in the conversation over four rounds (builds b3storyh, b3storyq, b3storyr, b3storys) instead of answering here."
+    }
+   ]
+  },
+  {
+   "id": "t-b3storyf-play",
+   "title": "Battle screen: play the fine tuned mock on the Duo",
+   "theme": "Battle System",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Closed by b3portplan on Tom's word in the conversation, 11-30 14:41: \"good - go ahead and close the play card and build this storybook look into the game's battle screen.\" Passed on to c-b3port1."
+    }
+   ]
+  },
+  {
+   "id": "t-b3storyt-play",
+   "title": "Battle screen mock pass 1: look at formations and callouts",
+   "theme": "Battle System",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Closed on Tom's word in the conversation, 11-30 17:52: \"Confirmed good: All 4 Formation layouts ... all pass.\" His four notes are on c-b3story-u."
+    }
+   ]
+  },
+  {
+   "id": "t-b3storyu-play",
+   "title": "Battle screen mock pass 2: look at the five cases",
+   "theme": "Battle System",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Tom, 11-30 19:48: \"pass 2 good - start the game build.\" Two polish notes for the game build: 6 px more right padding on the ribbon words so nothing reaches the notch point, and preload the bench portraits for Pick your four."
+    }
+   ]
+  },
+  {
+   "id": "t-b3storyx-decide",
+   "title": "Battle screen: is the mock your mockup now?",
+   "theme": "Battle System",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Retired by b3storyf: Tom sent a new comp on 11-29 (\"It replaces claude/battleux-mock2/tom-mockup-2026-11-27.jpg as the target\"), so the mock it asked about is gone. Replaced by t-b3storyf-decide (now) and t-b3storyf-play (after the last rows)."
+    }
+   ]
+  },
+  {
+   "id": "t-candy-pick",
+   "title": "Pick Rose's Candy Crusher set",
+   "theme": "Battle System",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Tom answered in the chat (2026-11-30 15:39): \"let's do set c\". He also asked for confirmation that no effect changed (none did) and said the What you see wording was unclear, so Set C is rewritten as plain steps in claude/candycrusher-proposals.md (build board-candypick). Unblocks c-candycrusher."
+    }
+   ]
+  },
+  {
+   "id": "t-movebench-16-try",
+   "title": "Try the Animations layout on the wide monitor",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Retired by c-deskedit: Tom (11-30) called that layout \"an absolute mess\" with \"4 columns of info\"; it is removed."
+    }
+   ]
+  },
+  {
+   "id": "t-movefun-gen",
+   "title": "Remaking three flat moves: Blockade, Cube Pop, Wet-Floor",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Retired by a session (2026-11-30): stale. The reports (11-22: a stuck fal job, a button that did nothing) came before the new animation flow; the videos for Blockade, Cube Pop, Wet-Floor and Giddyup are in the game (art/clips tom-blockade, grace-cubepop, deedee-wetfloor, rose-giddyup) and the Move Lab is replaced by the Battle Guide, so nothing is left to fix. Judge them in ADMIN > BATTLE GUIDE."
+    }
+   ]
+  },
+  {
+   "id": "t-pairmove1-gen",
+   "title": "Make Rose's Giddyup with Tom in it",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "candycrusher: the job tom-rose-giddyup is deleted (Rose's Skill 2 is One For You, One For Me: she hands a chocolate, no shoulder ride), so this card no longer names it. The video was never made. Its run record (capped, nothing spent) is in the history above."
+    }
+   ]
+  },
+  {
+   "id": "t-rosestage-lab",
+   "title": "Rose's twelve moves are being made",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "nerdstosspurge: the Wan jobs stage-rose-cushion and rose-lavahop were removed with the old Floor Is Lava pieces; dropped from this finished card's list."
+    }
+   ]
+  },
+  {
+   "id": "t-stuck-hitmark",
+   "title": "Stuck twice: Move Workbench: the hit of a staged move could",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Done: Tom asked in chat for the work to be done (10:24), so c-hitmark has a fresh session."
+    }
+   ]
+  },
+  {
+   "id": "t-vfxpaint-gen2",
+   "title": "Painted effect pictures for the other 34 effects",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Done by the board: you approved prop-vfx-sizzle-wave, prop-vfx-razzle-arc, prop-vfx-racket-rings, prop-vfx-detonation-pops, prop-vfx-composure-break, prop-vfx-heal-cleanse, prop-vfx-shield-ward, prop-vfx-timeline-chevrons, prop-vfx-status-badges, prop-vfx-hazard-mat, prop-vfx-moon-glow, prop-vfx-tsunami-water, prop-vfx-spotlight-beams, prop-vfx-pepper-flame, prop-vfx-gym-pyro, prop-vfx-pod-doors, prop-vfx-sky-controller, prop-vfx-cake-cart, prop-vfx-dumpling, prop-vfx-easel, prop-vfx-spotlight-rig, prop-vfx-cushion-fort, prop-vfx-blanket-castle, prop-vfx-whoopee-cushion, prop-vfx-dinner-table, prop-vfx-full-moon, prop-vfx-iron-gates, prop-vfx-pier-leviathan, prop-vfx-ghost-pepper, prop-vfx-amphora, prop-vfx-driverless-suv, prop-vfx-metro-train, prop-vfx-dining-chair, prop-vfx-jumbotron, prop-vfx-news-chopper, prop-vfx-gym-bleachers in the Art Library."
+    }
+   ]
+  },
+  {
+   "id": "t-vfxpaint-play",
+   "title": "Look at the painted move effects",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Retired by vfxpaint3: folded into t-vfxpaint3-play, which covers these ten and every effect added since."
+    }
+   ]
+  },
+  {
+   "id": "t-wangaveup-rose-doublelamby-r2",
+   "title": "The video rose-doublelamby did not pass in 4 tries",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Retired by a session (2026-11-30): Tom asked for Sugar Rush to become Candy Crusher with new animations, so more tries on the old video would be wasted. The new video comes with c-candycrusher."
+    }
+   ]
+  },
+  {
+   "id": "t-wangaveup-rose-lavahop-r2",
+   "title": "The video rose-lavahop did not pass in 4 tries",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Retired by a session (2026-11-30): Tom asked for Sugar Rush to become Candy Crusher with new animations, so more tries on the old video would be wasted. The new video comes with c-candycrusher."
+    }
+   ]
+  },
+  {
+   "id": "t-wangaveup-rose-tacklelunge-r2",
+   "title": "The video rose-tacklelunge did not pass in 4 tries",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Retired by a session (2026-11-30): Tom asked for Sugar Rush to become Candy Crusher with new animations, so more tries on the old video would be wasted. The new video comes with c-candycrusher."
+    }
+   ]
   }
  ]
 }
