@@ -14225,6 +14225,20 @@
    ]
   },
   {
+   "id": "t-pizza-pick",
+   "title": "Pick TNB's pizza Vibe set",
+   "theme": "Battle System",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Tom answered in the chat (16:55), on Set B with the two redone rows: \"no idea how these animations will actually work in the game, but OK\". Taken as the pick (build board-pizzapick). Unblocks c-pizzavibe."
+    }
+   ]
+  },
+  {
    "id": "t-rosestage-lab",
    "title": "Rose's twelve moves are being made",
    "theme": "Battle Animations",

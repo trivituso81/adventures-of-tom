@@ -8673,52 +8673,6 @@
    ]
   },
   {
-   "id": "t-pizza-pick",
-   "title": "Pick TNB's pizza Vibe set",
-   "theme": "Battle System",
-   "lane": "tom",
-   "col": "done",
-   "ask": "decide",
-   "next": "Three sets of new names and animations for TNB's horror Vibe (Scream King) are in the chat that made this card, and in the repo at claude/pizza-vibe-proposals.md. Every effect stays the same in all three. Tap one answer; it starts Claude card c-pizzavibe, Build TNB's pizza Vibe: new names and four video prompts. To mix rows from different sets, pick the closest set and write the swaps in the note.",
-   "choices": [
-    "Set B: Pizza Tour, funnier version (Recommended)",
-    "Set A: Homemade",
-    "Set C: Toppings",
-    "Change the proposals first"
-   ],
-   "leads": [
-    "Still Counts as Dinner, You Gotta Fold It, Chicago Cheese Pull, Compliments of the Chef. Built as written, with any swaps from your note.",
-    "Flour clap, dough toss, oven timer, the finished pie on the peel. Built as written, with any swaps from your note.",
-    "Parmesan in the eyes, red pepper sneeze, garlic breath, a slice piled with everything. Built as written, with any swaps from your note.",
-    "Nothing is built. Write what to change in the note; the sets are redone."
-   ],
-   "blocks": [
-    "c-pizzavibe"
-   ],
-   "created": "2026-11-30",
-   "changed": "2026-11-30",
-   "history": [
-    {
-     "d": "2026-11-30",
-     "t": "Added by c-pizza-plan."
-    },
-    {
-     "d": "2026-11-30",
-     "t": "Tom (16:38): \"i like set b but can we make it funnier?\" Set B rewritten with one visual joke per move (Still Counts as Dinner, You Gotta Fold It, Technically a Casserole, Say When; Vibe name Crust Issues); pizzas, order and effects kept (build board-pizzafunny). Not yet a final pick: he has not seen the funnier version."
-    },
-    {
-     "d": "2026-11-30",
-     "t": "Tom (16:51): \"2 shouldnt be about the pan but rather the pizza. the capstone isnt really that fun or funny and its about the pepper instead of the pizza?\" Only those two rows of Set B changed: Skill 2 is Chicago Cheese Pull, the Capstone is Compliments of the Chef (build board-pizzarows)."
-    },
-    {
-     "d": "2026-11-30",
-     "t": "Tom answered in the chat (16:55), on Set B with the two redone rows: \"no idea how these animations will actually work in the game, but OK\". Taken as the pick (build board-pizzapick). Unblocks c-pizzavibe."
-    }
-   ],
-   "answer": "Set B: Pizza Tour, funnier version (Recommended)",
-   "done": "2026-11-30"
-  },
-  {
    "id": "c-pizzavibe",
    "tag": "pizzavibe",
    "lane": "claude",
@@ -16089,7 +16043,7 @@
    "id": "c-battlespec12a",
    "tag": "battlespec12a",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "night": false,
    "title": "Battle spec v12.1: lock spec with producer overrides",
@@ -16105,6 +16059,10 @@
     {
      "d": "2026-12-03",
      "t": "Wrote and pushed the spec. Corrections the live data forced are its section 0.3 (19 rows: live Candy Crusher names, the recorded skins Pick the Rhubarb and Sleepover at Tom's, 7 gear ids that do not exist, Sugar-Cube Pop at its live 4 Pep, live Capstone tiers). Calls Tom can overrule are its section 0.4. Cards c-pizzaworkshop and c-pizzavibe retired; Stage A is card c-v12kits."
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Shipped as battlespec12a: Battle spec v12.1 is locked as a written spec (Tom's five overrides kept); nothing in the game changed"
     }
    ],
    "chat": {
@@ -16120,7 +16078,8 @@
     "effort": "high (a rules spec across 180 moves and 45 pairs, checked against the built data)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/battle-build.md and docs/BATTLE3.md, then card c-battlespec12a in data/board.json. Finish claude/battle-spec-v12.1.md as the card's history describes: Tom's v12.1 battle spec reconciled against the live ids in data/b3-kit-*.js, data/party.js and data/b3-tombo-skins.js, keeping his five overrides. Build nothing in game code. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: c-v12kits"
+   "after": "nothing for Tom: c-v12kits",
+   "done": "2026-12-03"
   },
   {
    "id": "c-v12kits",
@@ -16156,8 +16115,10 @@
    "url": "https://claude.ai/code/session_01RXeukFkcMGzeq427b98yMw",
    "title": "Battle spec v12.1: lock spec with producer overrides",
    "first": "2026-12-03T15:18:59-08:00",
-   "last": "2026-12-03T15:18:59-08:00",
-   "tags": [],
+   "last": "2026-12-03T15:32:40-08:00",
+   "tags": [
+    "battlespec12a"
+   ],
    "cards": [
     "c-battlespec12a"
    ]
@@ -24540,8 +24501,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "048c1e3aa4e277184532d8104036f3e30bccc2a1",
- "synced_at": "2026-12-03T23:19:56+00:00",
+ "synced": "5ae48fe219019b1789c4dcd81817ec3dee047fad",
+ "synced_at": "2026-12-03T23:33:35+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
