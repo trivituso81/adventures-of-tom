@@ -2546,22 +2546,18 @@
   {
    "id": "t-lastnight",
    "lane": "tom",
-   "col": "done",
+   "col": "up",
    "theme": "Project Ops",
    "title": "Last night: what the night shift did",
    "ask": "setup",
    "fyi": true,
    "blocks": [],
-   "next": "Night of 2026-12-01. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: nothing. Starts used: 0 of 5. Limits of the night QA: the test browser is Chromium on a server, not Safari on the iPhone; it cannot hear, cannot judge touch, and cannot see the Duo fold.",
+   "next": "Night of 2026-12-02. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Stuck twice: Build Rose's four Prankster moves from Tom's ow: Card c-prankster2 (Build Rose's four Prankster moves from Tom's own clips) stalled again after its one automatic rescue. The rescue started 12:02 AM and went quiet for 2 hours. Tap Start again to give it a fresh session, or Not needed to retire it. Starts used: 0 of 5. Limits of the night QA: the test browser is Chromium on a server, not Safari on the iPhone; it cannot hear, cannot judge touch, and cannot see the Duo fold.",
    "chat": {
     "url": "https://claude.ai/code/cse_01RXeukEJLmj5a5ydSskzMGQ",
     "opening": "board"
    },
    "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Started by the night shift."
-    },
     {
      "d": "2026-11-26",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
@@ -2598,10 +2594,14 @@
     {
      "d": "2026-11-30",
      "t": "Night of 2026-11-30: Night of 2026-11-30. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Batt"
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Night of 2026-12-02: Night of 2026-12-02. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Stuc"
     }
    ],
    "created": "2026-11-21",
-   "changed": "2026-11-30",
+   "changed": "2026-12-02",
    "sections": [
     [
      "Ran",
@@ -2630,7 +2630,7 @@
     [
      "Needs you",
      [
-      "nothing"
+      "Stuck twice: Build Rose's four Prankster moves from Tom's ow: Card c-prankster2 (Build Rose's four Prankster moves from Tom's own clips) stalled again after its one automatic rescue. The rescue started 12:02 AM and went quiet for 2 hours. Tap Start again to give it a fresh session, or Not needed to retire it."
      ]
     ],
     [
@@ -2646,10 +2646,9 @@
      ]
     ]
    ],
-   "night_key": "2026-12-01",
+   "night_key": "2026-12-02",
    "tag": "t-lastnight",
-   "after": "nothing for Tom: end",
-   "done": "2026-12-01"
+   "after": "nothing for Tom: end"
   },
   {
    "id": "c-night-clean",
@@ -28770,8 +28769,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "5a6e52381d555100d91a6d7e42d5c7e49c7d5ac6",
- "synced_at": "2026-12-02T19:57:56+00:00",
+ "synced": "f311f3e96a3f8065f7dd8bada2055a02f4e7c276",
+ "synced_at": "2026-12-03T05:05:42+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -28956,6 +28955,6 @@
     }
    ]
   },
-  "reported": "2026-12-01"
+  "reported": "2026-12-02"
  }
 }
