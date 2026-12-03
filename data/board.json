@@ -16062,7 +16062,7 @@
    "id": "c-v12kits",
    "tag": "v12kits",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle System",
    "night": false,
    "title": "Battle v12.1 Stage A: six-move kits and chapter unlocks",
@@ -16074,6 +16074,10 @@
     {
      "d": "2026-12-03",
      "t": "Added by the battlespec12a session. Tom (12-03 15:14): \"end with the Stage A card and prompt\". Spec: claude/battle-spec-v12.1.md section 6."
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -16084,6 +16088,10 @@
     "model": "Claude Sonnet 5.5 (row C: a build across several engine and data files; the rules are written in the spec, the steps are not)",
     "effort": "high (large: slots, Ranks, chapter gates, a save migration, and several thousand rule checks that name the old slots)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, docs/BATTLE3.md (Files, Changing things, Testing) and card c-v12kits in data/board.json. Then read claude/battle-spec-v12.1.md: How to read it, sections 0.4, 1, 2.1, 2.4, 2.6, 6 and 7 in full, and section 4 only for the Vibe you are working on. Build part a of Stage A, build tag v12kitsa, and nothing else: (1) skill slots s3 and s4 in the data, the rules, the battle list and the Vibes page; (2) rankVp and rankUnlock of spec 2.1 (Overpep, stars and forks are later stages: do not build them); (3) the unlock order of spec 1.2 as the order of B3_CAST[id].vibes, the chapter gates and their three flags, with the Battle Lab ignoring the gates; (4) the save migration of spec 1.5 with a new test tools/b3_migrate_test.py on saves at chapters 1, 3, 5, 7, 12 and 20, each loaded twice; (5) every rename, slot move and swap of spec 7.1 to 7.3, keeping every id (Pizza King, Greased and Redirected included; claude/pizzavibe-build.md lists where the old Scream King and Spooked words sit, but its names are superseded by the spec), and Crunchy Sugar-Cube Pop at Rank 2; (6) the 60 moves that spec 7.2 marks NEW as rows with their id, name, slot, cost, flavor and one plain sentence, marked soon:true so they show as SOON and cannot be used. Until Stage C there is no picker: from chapter 7 the Pocket is that Vibe's S1 and S2. Do not edit claude/bestiary-v11.md or any monster number and do not retune anything: where a check or a simulator assertion names an old slot, Rank or threshold, update the check; where it asserts a fight length or win rate that moved, write the old and the new number in docs/handoff/v12kitsa.md and loosen only that assertion. Do not build, wire or review any clip, and never ask me to review an animation. Run node tools/b3-sim.js check, python3 tools/b3_test.py for what you touched, the story tests of chapters 1, 5, 7 and 12, and python3 tools/smoke.py before the push. If card c-b3s23c is In progress when you start, stop and tell me, because it changes the same story files. Your first push is the commit board: start c-v12kits. When part a ships, rewrite this card's next and prompt for part b, build tag v12kitsb (the rules of the new moves of Tom, Grace, Rose and Deedee), then part c, v12kitsc (TNB, Nara, Boppy), then the last part, v12kits (Amy, Justin, Olivia), which also adds the Stage B card c-v12overpep from spec section 6. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGy5xoSMTugNpXTZfZ",
+    "opening": "unknown"
    }
   },
   {
@@ -16111,6 +16119,16 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukGy5xoSMTugNpXTZfZ",
+   "title": "Battle v12.1 Stage A: six-move kits and chapter unlocks",
+   "first": "2026-12-03T15:36:52-08:00",
+   "last": "2026-12-03T15:36:52-08:00",
+   "tags": [],
+   "cards": [
+    "c-v12kits"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukFkcMGzeq427b98yMw",
    "title": "Battle spec v12.1: lock spec with producer overrides",
@@ -24501,8 +24519,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "5ae48fe219019b1789c4dcd81817ec3dee047fad",
- "synced_at": "2026-12-03T23:33:35+00:00",
+ "synced": "6c6a207105a967ce1451483555932a3824dde63f",
+ "synced_at": "2026-12-03T23:37:44+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
