@@ -16121,7 +16121,7 @@
    "id": "c-effortfit1",
    "tag": "effortfit1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Project Ops",
    "night": false,
    "title": "Choose effort by fit, not a ban on xhigh and max",
@@ -16145,6 +16145,10 @@
     {
      "d": "2026-12-03",
      "t": "Wrote and pushed the rule (repo and Project mirror), sizeIdea, NC_EFFORTS and the SIZES test. All 18 size checks pass; two older failures in the same test are unchanged (see docs/CHANGES.md effortfit1)."
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Shipped as effortfit1: Every effort level, xhigh and max included, is now chosen by what the task needs; the old ban is gone"
     }
    ],
    "prompt": {
@@ -16156,7 +16160,8 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-effortfit1 in data/board.json. Your first push is the commit board: start c-effortfit1. Replace Step 3 (the effort table), Step 4 and the Step 6 example of claude/handoff-rules.md with the fit-based table in this card's next step and history, in the repo and in the Project mirror, then change sizeIdea and NC_EFFORTS in board.html and SIZES in tools/board_newcard_test.py in the same push, and run python3 tools/board_newcard_test.py and python3 tools/board_check.py. Push build effortfit1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "done": "2026-12-03"
   }
  ],
  "sessions": [
@@ -16164,8 +16169,10 @@
    "url": "https://claude.ai/code/session_01RXeukEDdW3uKyrtuEe4R4r",
    "title": "Choose effort by fit, not a ban on xhigh and max",
    "first": "2026-12-03T15:40:18-08:00",
-   "last": "2026-12-03T15:40:18-08:00",
-   "tags": [],
+   "last": "2026-12-03T15:45:19-08:00",
+   "tags": [
+    "effortfit1"
+   ],
    "cards": [
     "c-effortfit1"
    ]
@@ -24570,8 +24577,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "02181a577aefebcac2b7422399da4a1f9dad8bf5",
- "synced_at": "2026-12-03T23:41:15+00:00",
+ "synced": "73fb880b4f28685f200d5dcc7f85b86afb0c1054",
+ "synced_at": "2026-12-03T23:46:11+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
