@@ -19848,6 +19848,38 @@
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-02"
+  },
+  {
+   "id": "c-battlespec12a",
+   "tag": "battlespec12a",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "night": false,
+   "title": "Battle spec v12.1: lock spec with producer overrides",
+   "next": "Being written in the conversation that claimed it: claude/battle-spec-v12.1.md (Tom's v12.1 checked against the live kit, gear and Tombo data, with his five overrides), plus the saved assessment. Nothing in the game changes.",
+   "blocks": [],
+   "created": "2026-12-03",
+   "changed": "2026-12-03",
+   "history": [
+    {
+     "d": "2026-12-03",
+     "t": "New card. Tom (12-03 15:14): \"Write claude/battle-spec-v12.1.md in the repo reconciling the attached v12.1 spec against live repo IDs and rules, enforcing these 5 explicit Producer overrides where we push back on the assessment\" (defer all bestiary work; keep his 6-move Pizza King and all 28 Dec 3 ability edits; two-layer combo visuals; keep all 45 pairs with fast-tracked chapter 9+ bonds; chapter gates in code with script-rewrite hooks). \"Build nothing in game code yet.\""
+    }
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFkcMGzeq427b98yMw",
+    "opening": "\"v12 of the battle system will require a lot of revisions. assess and flag any potential issues\""
+   },
+   "prompt": {
+    "what": "Writes claude/battle-spec-v12.1.md: Tom's v12.1 battle spec checked against the live kit, gear and Tombo data, with his five overrides kept. Saves the assessment beside it. Changes nothing in the game.",
+    "before": [
+     "Nothing to do first. This card is being worked in the conversation linked on it."
+    ],
+    "model": "Claude Fable 5.2 (row E, condition 2: the battle rules are a foundation the rest of the game is built on)",
+    "effort": "high (a rules spec across 180 moves and 45 pairs, checked against the built data)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/battle-build.md and docs/BATTLE3.md, then card c-battlespec12a in data/board.json. Finish claude/battle-spec-v12.1.md as the card's history describes: Tom's v12.1 battle spec reconciled against the live ids in data/b3-kit-*.js, data/party.js and data/b3-tombo-skins.js, keeping his five overrides. Build nothing in game code. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
