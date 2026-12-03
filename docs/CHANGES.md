@@ -1,3 +1,12 @@
+## effortfit1 (2026-12-03): Every effort level, xhigh and max included, is now chosen by what the task needs; the old ban is gone
+
+Card c-effortfit1. Tom (12-03 15:36), asked why the project never used xhigh or max: "it should only be recommended when it's appropriate ... based on what these effort levels were designed for and the types of tasks they were defined for." He then gave full approval to make the change permanent and do it at once.
+
+- **Rule:** `claude/handoff-rules.md` Step 3 is a fit table (low, medium, high, xhigh, max, each with what it fits and examples from this project); Step 4 says a task that fits xhigh or max starts there and a wrong size is corrected on evidence, one dial at a time; Step 6 shows the effort reason with the "Fits when" it met. Two limits kept: effort fits the task and never its failure history (a process mistake is not fixed with a higher level), and the model stays a separate, stricter choice (Fable still needs one of its three conditions). Evidence log has the entry.
+- **Board:** `sizeIdea` in `board.html` now returns xhigh for a foundation (Fable, rules or story structure) and for a change across many files with shared state, and max for a "prove" request; `NC_EFFORTS` lets Tom pick xhigh or max by hand. Neither starts by itself (no START route), so a card of that size shows Copy prompt with the model and effort. `SIZES` in `tools/board_newcard_test.py` has the new cases.
+- **Tests:** `python3 tools/board_newcard_test.py`: all 18 size checks pass. Its two "board_check accepts the saved board" checks fail the same way on the unchanged repo (archived card ids such as `c-projclean` are unknown to the check on the test's copy); `python3 tools/board_test.py` times out waiting for `#bcopy` the same way on the unchanged repo. Neither was touched here. `python3 tools/board_check.py` passes.
+- No game file changed, so the full game test was not run (board and docs only, Battle Guide pushes rule).
+
 ## battlespec12a (2026-12-03): Battle spec v12.1 is locked as a written spec (Tom's five overrides kept); nothing in the game changed
 
 Card c-battlespec12a. Tom (12-03 15:14) sent his v12.1 and asked for it to be reconciled "against live repo IDs and rules" with five overrides: defer all bestiary work; keep his 6-move Pizza King and his other Dec 3 move edits; two-layer combo visuals; keep all 45 pairs with a fast track from chapter 9; chapter gates in code with script-rewrite hooks. "Build nothing in game code yet."

@@ -1133,10 +1133,10 @@ async function flushUndo(){
   catch(e){render();toast(e.message,true);}
 }
 // ---- newcard1: New card. Tom types an idea; the page names the card, picks the theme, sizes the model and effort with the logic of
-// claude/handoff-rules.md (rows A to E, then effort; KEEP sizeIdea IN STEP WITH THAT FILE), writes the prompt, and saves a Claude card. A card START can run
+// claude/handoff-rules.md (rows A to E, then effort by fit: low, medium, high, xhigh, max; KEEP sizeIdea IN STEP WITH THAT FILE), writes the prompt, and saves a Claude card. A card START can run
 // (a routine matches its model and effort) starts by itself unless he unticks it. He can change theme, model and effort before saving; the session
 // that takes the card checks the size again (the prompt says so), because the page only reads his words.
-const NC_MODELS=['Claude Haiku 5.5','Claude Sonnet 5.5','Claude Opus 5.5','Claude Fable 5.2'],NC_EFFORTS=['low','medium','high'];
+const NC_MODELS=['Claude Haiku 5.5','Claude Sonnet 5.5','Claude Opus 5.5','Claude Fable 5.2'],NC_EFFORTS=['low','medium','high','xhigh','max'];
 const NC_THEMES=[['Tools',/\b(board|admin|library|editor|lab|tool|tools|report|reports|card|cards)\b/],
   ['Voice Clips',/\b(voice|voices|elevenlabs|voice take|voice takes|recording|accent|narrator|spoken)\b/],
   ['Battle Animations',/\b(animation|animations|clip|clips|battle pose|battle poses)\b/],
@@ -1155,6 +1155,7 @@ function sizeIdea(text){
   const written=/\b(install|merge|apply my|purge|clean up|cleanup|next phase|next stage|fix the backlog|check the backlog|re-?bake|bake)\b/;
   const found=/\b(battle system|battle rules|rules spec|story structure|story arc|whole story|architecture|save format)\b/,over=/\b(redesign|rework|overhaul|restructure|rethink|new rules|from scratch|replace)\b/;
   const large=/\b(whole|entire|from scratch|all of|every|each chapter|all chapters|rewrite chapter|new chapter|new scene|full)\b/;
+  const sweep=/\b(refactor|migrate|migration|across (all|every|the whole|many)|every engine|all engine|shared state)\b/,prove=/\b(prove|proof)\b/;   // effortfit1: xhigh = many rules that touch each other; max = a hard checkable reasoning problem
   const fresh=/\b(new|feature|features|idea|design|tool|system|mode|minigame|mini-game)\b/,unknown=/\b(don't know why|no idea why|sometimes|randomly|intermittent|for some reason|not sure why)\b/;
   let row,m,why,effort,ewhy,kind;
   if(has(/\bfable\b/)){row='E';m=3;why='you asked for Fable';kind='build';}
@@ -1162,13 +1163,16 @@ function sizeIdea(text){
   else if(has(written)&&!has(/\b(new|idea|feature)\b/)){row='B';m=1;why='the steps are already written';kind='steps';}
   else if(has(found)&&has(over)){row='E';m=3;why='a foundation the rest of the game is built on';kind='build';}
   else if(has(bug)){row='C';m=1;why='a fix, the cause is not known yet';kind='build';}
+  else if(has(prove)){row='C';m=1;why='a hard reasoning problem, the steps are not written yet';kind='build';}
   else if(has(tool)){row='C';m=1;why='a build, the steps are not written yet';kind='build';}
   else if(has(taste)){row='D';m=2;why='judged by taste';kind='taste';}
   else{row='C';m=1;why='a build, the steps are not written yet';kind='build';}
   if(row==='A'){effort='low';ewhy='a lookup';}
   else if(row==='B'){effort='medium';ewhy='the steps are known';}
   else if(row==='D'){if(has(large)){effort='high';ewhy='a whole piece written from scratch';}else{effort='medium';ewhy='a small piece, starting from what is there';}}
-  else if(row==='E'){if(has(/\b(small|tweak|follow-up|follow up)\b/)){effort='medium';ewhy='a small follow-up';}else{effort='high';ewhy='a large piece with nothing written to follow';}}
+  else if(row==='E'){if(has(/\b(small|tweak|follow-up|follow up)\b/)){effort='medium';ewhy='a small follow-up';}else if(why==='a foundation the rest of the game is built on'){effort='xhigh';ewhy='a foundation the rest of the game is built on';}else{effort='high';ewhy='a large piece with nothing written to follow (you asked for Fable)';}}
+  else if(has(prove)){effort='max';ewhy='a hard reasoning problem that can be checked';}
+  else if(has(sweep)){effort='xhigh';ewhy='many rules or files that touch each other';}
   else if(has(unknown)){effort='high';ewhy='the cause has to be found';}
   else if(has(fresh)||raw.length>240){effort='high';ewhy='something new designed and built in one session';}
   else{effort='medium';ewhy='a small piece';}

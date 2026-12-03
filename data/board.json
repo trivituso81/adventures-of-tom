@@ -16125,7 +16125,7 @@
    "theme": "Project Ops",
    "night": false,
    "title": "Choose effort by fit, not a ban on xhigh and max",
-   "next": "Being done in the conversation that made this card. Replaces Step 3 and Step 4 of claude/handoff-rules.md (repo and Project mirror) so xhigh and max are picked by what the task needs, and changes sizeIdea and NC_EFFORTS in board.html and the SIZES list in tools/board_newcard_test.py in the same push.",
+   "next": "Shipped as effortfit1: claude/handoff-rules.md Step 3 and Step 4 now pick every effort level by fit (xhigh and max included), and the board's New card sizing and its test match. Nothing for Tom.",
    "blocks": [],
    "created": "2026-12-03",
    "changed": "2026-12-03",
@@ -16141,6 +16141,10 @@
     {
      "d": "2026-12-03",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Wrote and pushed the rule (repo and Project mirror), sizeIdea, NC_EFFORTS and the SIZES test. All 18 size checks pass; two older failures in the same test are unchanged (see docs/CHANGES.md effortfit1)."
     }
    ],
    "prompt": {

@@ -31,7 +31,10 @@ SIZES = [   # idea, model, effort, theme
     ("Grace's joke about the violin in chapter 2 is not funny, make it sharper", 'Claude Opus 5.5', 'medium', 'Story and Dialogue'),
     ('Rewrite the whole chapter 4 script from scratch with more banter', 'Claude Opus 5.5', 'high', 'Story and Dialogue'),
     ("Rose's hero pose should have her lamby", 'Claude Opus 5.5', 'medium', 'Characters'),
-    ('Rework the battle system rules so fights are shorter', 'Claude Fable 5.2', 'high', 'Battle System'),
+    ('Rework the battle system rules so fights are shorter', 'Claude Fable 5.2', 'xhigh', 'Battle System'),   # effortfit1: a foundation fits xhigh
+    ('Rework the story structure across all chapters', 'Claude Fable 5.2', 'xhigh', 'Story and Dialogue'),
+    ('Refactor the engine so every fight and menu uses the new save format', 'Claude Sonnet 5.5', 'xhigh', None),   # many files, shared state
+    ('Prove the balance numbers hold for every chapter', 'Claude Sonnet 5.5', 'max', None),   # a hard reasoning problem that can be checked
     ('Use Fable to plan a small follow-up to the story', 'Claude Fable 5.2', 'medium', None),
     ('A fishing minigame with Boppy at Cattail Pier', 'Claude Sonnet 5.5', 'high', None),
 ]
