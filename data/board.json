@@ -12971,7 +12971,7 @@
    "id": "c-v12kits",
    "tag": "v12kits",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "night": false,
    "title": "Battle v12.1 Stage A last part: Amy, Justin, Olivia",
@@ -13049,6 +13049,10 @@
     {
      "d": "2026-12-04",
      "t": "Last part shipped as v12kits: the 18 new moves of Amy, Justin and Olivia work, their marks are applied, and the Tag Team and Super Tag Team names are in. Stage B card c-v12overpep added (blocks this card, auto, Sonnet 5.5 medium). Tom: \"Build the last part of Stage A, build tag v12kits, and nothing else\"."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as v12kits: Battle spec v12.1 Stage A, the last part: the 18 new moves of Amy, Justin and Olivia work in a fight, their marked moves follow the spec, and Double Team and Family Ruckus are now Tag Team and Super Tag Team"
     }
    ],
    "prompt": {
@@ -13064,7 +13068,8 @@
     "url": "https://claude.ai/code/session_01RXeukH9BCL129JtkX37SAL",
     "opening": "\"i Approve repo access for the following: Read CLAUDE.md\""
    },
-   "after": "nothing for Tom: c-v12overpep"
+   "after": "nothing for Tom: c-v12overpep",
+   "done": "2026-12-04"
   },
   {
    "id": "c-effortfit1",
@@ -13262,7 +13267,7 @@
    "title": "Battle combos: ingest the new combos spec into the stages",
    "theme": "Battle System",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "tag": "combosingest",
    "night": false,
    "next": "Waits on c-v12kits (Battle v12.1 Stage A last part), then starts by itself. It saves Tom's combos spec as claude/battle-combos-v12.2.md, lists every change to claude/battle-spec-v12.1.md in claude/battle-combos-ingest.md, applies the ones that do not conflict, rewrites the stage cards the change touches, and marks each conflict NEEDS CALL with a recommendation.",
@@ -13270,7 +13275,7 @@
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukDT3cShmnFzNLx3UeA",
+    "url": "https://claude.ai/code/cse_01RXeukEdcPyGScCQEwoFWg3",
     "opening": "not started"
    },
    "prompt": {
@@ -13286,16 +13291,28 @@
     {
      "d": "2026-12-04",
      "t": "Added by the session that received Tom's updated combos spec (Tom 12-04 07:28: \"Then stop and do nothing else until c-v12kits is Done\"). The spec upload is saved in the repo at claude/battle-combos-v12.2.md. Two calls: the card waits by being listed in c-v12kits blocks (a card waits only when another card lists it), and effort is medium because auto needs Sonnet 5.5 medium (tools/board_check.py)."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Unblocked: Battle v12.1 Stage A last part: Amy, Justin, Olivia is done."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Auto-start: the card before it shipped, so this card starts by itself."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
-   "waiting_on": "claude",
-   "auto": true
+   "auto": true,
+   "started_at": "2026-12-04T16:41:08+00:00"
   },
   {
    "id": "c-v12overpep",
    "tag": "v12overpep",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle System",
    "night": false,
    "title": "Battle v12.1 Stage B: Overpep on the 120 Core Skills",
@@ -13310,6 +13327,18 @@
     {
      "d": "2026-12-04",
      "t": "Added by the v12kits session (last part of Stage A), as the spec's section 6 and Tom's chain (12-03: \"make B start automatically after A\") ask. Route checked against claude/handoff-rules.md: row B (the next stage of a written spec: every Overpep line is printed in the spec and each gets a rule check) so Sonnet 5.5, and medium (the steps are known and tests catch a miss; the effort table's one example of high is a stage with nothing written to follow). If it ends Stuck on thought, the rule is to raise the effort one step and start it by hand."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Unblocked by the board: nothing was left for it to wait on."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Auto-start: nothing held it, so this card starts by itself."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -13321,8 +13350,12 @@
     "effort": "medium (the steps are known: the spec prints each line and number, and tests catch a mistake)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, docs/BATTLE3.md (Files, Changing things, Testing, What Stage A part d holds), docs/handoff/v12kits.md and cards c-v12overpep and c-v12kits in data/board.json. Then read claude/battle-spec-v12.1.md: How to read it, sections 0.4, 2 (2.1, 2.2 and 2.3 above all, and 2.7 for Rose Mode), 6 and 7, and section 4 for the Overpep line printed at the end of every Core Skill row (S1 to S4) of the ten kits. Your first push is the commit board: start c-v12overpep. Build Stage B, build tag v12overpep, and nothing else: (1) the `overpep` line of each of the 120 Core Skills exactly as its spec row prints it after \"Overpep\" (the Basic and the Capstone have none; the Capstone gift in Grace's Ultra-Rare Golden Squishy Share is judged on the skill's base cost and is never Overpepped); keep every id and every name; (2) the rules: Overpep opens for a Vibe at Rank 2 on its Core Skills only, costs 2 Pep more, uses Base Recovery 110 (Brass Light Meter's chapter 17 item keeps 100), and a skill that Overpep turns from one target into a row uses 75% of its tier (a skill that is a row or all-monster skill to begin with stays at 70%); (3) the pill above Use on the selected move's scroll that turns Overpep on for one use (the screen words and sizes are in 2.7; the pill is hidden in Rose Mode, where the game Overpeps the starred move by itself only when it is a Core Skill, the member holds 8 or more Pep and 2 or more monsters stand); (4) a rule check for every Overpep line in a new file tools/b3-check-v12e.js in the shape of tools/b3-check-v12d.js, wired into tools/b3-sim.js, and the pill checked at the six test sizes of tools/b3_layout_test.py. Overstars, forks, the ledger list and the Pocket picker are Stage C and later: do not build them. Do not build, wire or review any clip, and never ask Tom to review an animation. A spoken line only where the spec gives one and a stage spec already speaks (no unused voice: run python3 tools/clip-audit/unused_voice.py). Do not edit claude/bestiary-v11.md or any monster number; where a check asserts a fight length or win rate that moved because the kits changed, write the old and new number in docs/handoff/v12overpep.md and loosen only that assertion, then try to bring it back to its old bound and say what you found. Before the push run node tools/b3-sim.js check, python3 tools/b3_test.py for what you touched, python3 tools/b3_migrate_test.py, node tools/guidegen/build_map.js, the story tests of chapters 5, 7 and 12 and python3 tools/smoke.py (several browser tests fail on this machine on the commit before too: docs/handoff/v12kitsa.md lists them). When Stage B ships, add the Stage C card c-v12ledger from spec section 6 (id c-v12ledger, tag v12ledger, lane claude, theme Battle System, blocks [\"c-v12overpep\"], with a full prompt in this same shape: before-steps, model with row letter, effort with fit, and a text ending with the add_repo sentence). Check its route against claude/handoff-rules.md first: it is auto true only if the route is Sonnet 5.5 at medium, and otherwise it is a hand start that you write as a Tom card with the exact paste. Set the after of c-v12overpep to \"nothing for Tom: c-v12ledger\" (or that Tom card), and write this card's result and the next card's full prompt. Build name v12overpep. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "waiting_on": "claude",
-   "auto": true
+   "auto": true,
+   "started_at": "2026-12-04T16:41:08+00:00",
+   "chat": {
+    "url": "https://claude.ai/code/cse_01RXeukEZa4TnHopt2REwVoc",
+    "opening": "started by START"
+   }
   }
  ],
  "sessions": [
@@ -13339,6 +13372,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukH9BCL129JtkX37SAL",
+   "title": "Battle v12.1 Stage A last part: Amy, Justin, Olivia",
+   "first": "2026-12-04T06:44:01-08:00",
+   "last": "2026-12-04T08:40:07-08:00",
+   "tags": [
+    "v12kits"
+   ],
+   "cards": [
+    "c-v12kits"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDT3cShmnFzNLx3UeA",
    "title": "Battle combos: ingest the new combos spec into the stages",
    "first": "2026-12-04T07:34:01-08:00",
@@ -13346,16 +13391,6 @@
    "tags": [],
    "cards": [
     "c-combos-ingest",
-    "c-v12kits"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukH9BCL129JtkX37SAL",
-   "title": "Battle v12.1 Stage A part c: new moves of TNB, Nara, Boppy",
-   "first": "2026-12-04T06:44:01-08:00",
-   "last": "2026-12-04T06:44:01-08:00",
-   "tags": [],
-   "cards": [
     "c-v12kits"
    ]
   },
@@ -20427,198 +20462,6 @@
    "cards": [
     "c-keysecrets5"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukErmQedwFbjJq3WxTZ",
-   "title": "SKIP passes pictures that only show something",
-   "first": "2026-11-20T16:20:59-08:00",
-   "last": "2026-11-20T16:38:43-08:00",
-   "tags": [
-    "idea-skippingcut"
-   ],
-   "cards": [
-    "c-idea-skippingcut"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFuf4u6X8rmNNsNzZk",
-   "title": "Fix: Amy's House can be entered early in chapter 1",
-   "first": "2026-11-20T16:26:07Z",
-   "last": "2026-11-20T16:32:45Z",
-   "tags": [
-    "gem-bug08"
-   ],
-   "cards": [
-    "c-gem-bug08"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEUtm8s5CiPeYfvujL",
-   "title": "Fix: cut-off text and stray bars on battle and map screens",
-   "first": "2026-11-20T16:22:18Z",
-   "last": "2026-11-20T16:32:07Z",
-   "tags": [
-    "gem-bug10"
-   ],
-   "cards": [
-    "c-gem-bug10"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGLHALqQpgPazwoAhK",
-   "title": "Fix: sprite and wall clipping glitches in chapter 1 maps",
-   "first": "2026-11-20T16:20:42Z",
-   "last": "2026-11-20T16:30:46Z",
-   "tags": [
-    "gem-bug09"
-   ],
-   "cards": [
-    "c-gem-bug09"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEk93mJfgwTJ2d8xWD",
-   "title": "Fix: losing to The Big One leaves the party stuck",
-   "first": "2026-11-20T16:19:26Z",
-   "last": "2026-11-20T16:27:57Z",
-   "tags": [
-    "gem-bug01"
-   ],
-   "cards": [
-    "c-gem-bug01"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEEvdnM3Hcz8aCVazR",
-   "title": "Fix: blank portraits in chapter select, battle and dialogue",
-   "first": "2026-11-20T16:22:24Z",
-   "last": "2026-11-20T16:27:18Z",
-   "tags": [
-    "gem-bug05"
-   ],
-   "cards": [
-    "c-gem-bug05"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGj8aHSkt5pisuZ1bJ",
-   "title": "Fix: quest log 'Go to' prefix and run-on location toasts",
-   "first": "2026-11-20T16:24:05Z",
-   "last": "2026-11-20T16:24:05Z",
-   "tags": [
-    "gem-bug06"
-   ],
-   "cards": [
-    "c-gem-bug06"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEGWt235mq62dLSfWX",
-   "title": "Fix: AUTO resets to ON and a tap skips unfinished text",
-   "first": "2026-11-20T16:21:36Z",
-   "last": "2026-11-20T16:21:38Z",
-   "tags": [],
-   "cards": [
-    "c-gem-bug02"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFa4MdDrAtR4RY9gAw",
-   "title": "Grump Hollow muffin wrapper trail",
-   "first": "2026-11-20T15:54:27-08:00",
-   "last": "2026-11-20T16:21:06-08:00",
-   "tags": [
-    "hollowtrail1"
-   ],
-   "cards": [
-    "c-hollowtrail1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCrr4d842SgVQHPHvS",
-   "title": "Fix: Watch the new muffin theft in Deedee's kitchen",
-   "first": "2026-11-20T16:07:16Z",
-   "last": "2026-11-20T16:07:16Z",
-   "tags": [
-    "fix-heist1play-3"
-   ],
-   "cards": [
-    "c-fix-heist1play-3"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGZvj5YBSMvPY8Zknj",
-   "title": "Move the Project docs into the repo (Project is 97% full)",
-   "first": "2026-11-20T12:24:26-08:00",
-   "last": "2026-11-20T16:00:59-08:00",
-   "tags": [
-    "projclean1a",
-    "projclean1b",
-    "projclean1c",
-    "reports-2026-11-20a",
-    "board-startpause"
-   ],
-   "cards": [
-    "c-projclean",
-    "c-fix-heist1voice",
-    "c-idea-searchthrough",
-    "c-startmore-opus",
-    "c-startmore-sonnet",
-    "c-reports-2",
-    "c-reports-3",
-    "c-reports-4",
-    "c-reports-5",
-    "c-startfix"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukD6ycpauP8Kp48v8ey",
-   "title": "Remove the small popups at the top of the screen",
-   "first": "2026-11-20T15:52:11Z",
-   "last": "2026-11-20T15:54:20Z",
-   "tags": [
-    "idea-removeall"
-   ],
-   "cards": [
-    "c-idea-removeall"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEx1ffiitR5B5otnwt",
-   "title": "Fix: Watch the new muffin theft in Deedee's kitchen",
-   "first": "2026-11-20T15:40:04Z",
-   "last": "2026-11-20T15:45:20Z",
-   "tags": [
-    "fix-heist1play-2"
-   ],
-   "cards": [
-    "c-fix-heist1play-2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukH9jBnr6vzSqhxpgoT",
-   "title": "Fix the report backlog (7 open)",
-   "first": "2026-11-20T15:36:27Z",
-   "last": "2026-11-20T15:37:02Z",
-   "tags": [
-    "board-reports3"
-   ],
-   "cards": [
-    "c-reports-3",
-    "c-fix-gracevoice-distort"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEot2oyThJioqaFLjk",
-   "title": "Build chapter 2 to the locked script",
-   "first": "2026-11-20T07:44:14-08:00",
-   "last": "2026-11-20T15:36:19Z",
-   "tags": [
-    "board-ch2teardown"
-   ],
-   "cards": [
-    "c-ch2build"
-   ]
   }
  ],
  "seen": {
@@ -20760,8 +20603,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "a65aada7d630a35f42855137be2e211694aee92f",
- "synced_at": "2026-12-04T15:34:59+00:00",
+ "synced": "e05c4b42ca94121da1b6ae6b8fae74164f6c71c2",
+ "synced_at": "2026-12-04T16:41:11+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
