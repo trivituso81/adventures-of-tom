@@ -2615,13 +2615,13 @@
    "title": "Night cleanup: one bucket of cleanup every night",
    "theme": "Project Ops",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "next": "Standing card. Each night the night shift runs one of four buckets: unused files, old notes, a shorter working agreement, dead tests. It never goes to Done. Nothing for Tom to do; he reads the result on the card Last night.",
    "blocks": [],
    "created": "2026-11-21",
-   "changed": "2026-12-01",
+   "changed": "2026-12-03",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukGU2VPA2kp8ryvK3ud",
+    "url": "https://claude.ai/code/cse_01RXeukDdwSyzZLkRxGDZxww",
     "opening": "not started"
    },
    "nightly": true,
@@ -2667,6 +2667,14 @@
     {
      "d": "2026-12-01",
      "t": "Ran: nothing to do."
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Started by the night shift."
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -2681,7 +2689,8 @@
    "last_run": {
     "date": "2026-12-01",
     "build": ""
-   }
+   },
+   "started_at": "2026-12-04T07:32:12+00:00"
   },
   {
    "id": "c-night-qa",
@@ -16122,6 +16131,10 @@
     {
      "d": "2026-12-03",
      "t": "Part c shipped as build v12kitsc. Rewrote next and prompt for the last part (v12kits). Tom: \"Build part c of Stage A, build tag v12kitsc, and nothing else\"."
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Part shipped as v12kitsc: Battle spec v12.1 Stage A part c: the 18 new moves of TNB, Nara and Boppy work in a fight, and their marked moves follow the spec"
     }
    ],
    "prompt": {
@@ -16309,8 +16322,10 @@
    "url": "https://claude.ai/code/session_01RXeukEovkG2Ku4ahW3JjJZ",
    "title": "Battle v12.1 Stage A part c: new moves of TNB, Nara, Boppy",
    "first": "2026-12-03T22:34:22-08:00",
-   "last": "2026-12-03T22:34:22-08:00",
-   "tags": [],
+   "last": "2026-12-03T23:31:18-08:00",
+   "tags": [
+    "v12kitsc"
+   ],
    "cards": [
     "c-v12kits"
    ]
@@ -24238,58 +24253,6 @@
     "c-newcard",
     "t-newcard"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGEc6cowbEAQDgvRV8",
-   "title": "Needs attention fixes itself or comes back to you",
-   "first": "2026-11-20T07:15:48-08:00",
-   "last": "2026-11-20T07:25:33-08:00",
-   "tags": [
-    "attn1"
-   ],
-   "cards": [
-    "c-attn1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCrBsMaC1DBnh8HB8R",
-   "title": "Rebuild the muffin theft scene in Deedee's kitchen",
-   "first": "2026-11-20T01:17:42-08:00",
-   "last": "2026-11-20T07:00:15-08:00",
-   "tags": [
-    "heist1"
-   ],
-   "cards": [
-    "c-heist1",
-    "c-b3s10"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukH73wsvXxaCC7pr8XL",
-   "title": "Generate all of a card's pictures with one approval on the board (artgen1)",
-   "first": "2026-11-20T06:41:54Z",
-   "last": "2026-11-20T07:00:08Z",
-   "tags": [
-    "artgen1",
-    "artgen1b",
-    "artgen1c",
-    "board-artgen1"
-   ],
-   "cards": [
-    "c-artgen1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukH4WQa9dgNTeFoHakp",
-   "title": "One address for all admin tools, and the board's own home screen icon (adminhub1)",
-   "first": "2026-11-20T06:45:34Z",
-   "last": "2026-11-20T06:53:23Z",
-   "tags": [
-    "adminhub1"
-   ],
-   "cards": [
-    "c-adminhub1"
-   ]
   }
  ],
  "seen": {
@@ -24431,8 +24394,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "edeb38ee2e5e6f61ac39eedf2644705dd3fdeefb",
- "synced_at": "2026-12-04T06:35:39+00:00",
+ "synced": "539d4419d169b010a1dd1d3520de605674ce9aa3",
+ "synced_at": "2026-12-04T07:32:14+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -24614,6 +24577,13 @@
      "id": "c-takes-7658b4",
      "at": "2026-12-02T14:15:57+00:00",
      "kind": "queued"
+    }
+   ],
+   "2026-12-03": [
+    {
+     "id": "c-night-clean",
+     "at": "2026-12-04T07:32:12+00:00",
+     "kind": "standing"
     }
    ]
   },
