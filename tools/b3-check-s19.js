@@ -143,7 +143,9 @@ module.exports=function(T) {
 
   // ---------- 11. TNB: Pizza King ----------
   { const {F,U,f0}=mk(['tnb','tom','grace','rose'],{tnb:{main:'tnb_scream',quirks:['forty_seven_rewatches','sequel_hook']}}),t=U.tnb;
-    f0.wait=100; t.wait=0; U.tom.wait=50; ok(mods(t,'out',{F,a:t,t:f0,fl:'racket',c:{}}).behind>=.30-1e-9,'Never Met a Bad Slice: +30% against a slower monster');
+    // v12kitsc: the Trait now reads Greased, Slow, or a debuff a Racket move put on the monster (it no longer counts a slower monster or any other debuff).
+    f0.wait=100; t.wait=0; U.tom.wait=50; ok(mods(t,'out',{F,a:t,t:f0,fl:'racket',c:{}}).behind===undefined,'Never Met a Bad Slice: nothing against a clean monster, slower or not');
+    add(F,f0,'slow',{src:t}); ok(mods(t,'out',{F,a:t,t:f0,fl:'racket',c:{}}).behind>=.30-1e-9,'Never Met a Bad Slice: +30% against a Slow monster'); delete f0.st.slow;
     f0.wait=0; for(const u of F.party) u.wait=200; t.wait=0;
     t.pep=10; go(F,t,'flying_popcorn_jump_scare',f0.key); ok(f0.st.spooked,'the Jump-Scare makes the monster Greased');
     ok(sumOf(f0,'critTaken',{a:U.tom,t:f0})>=0,'a Greased monster can be crit by a faster family member');

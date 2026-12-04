@@ -27,12 +27,12 @@ B3_SKILLS.nobody_gets_past_me={id:'nobody_gets_past_me',vibe:'boppy_dep',slot:'s
   target:'self',tags:[],composure:0,effects:[{op:'taunt',id:'nobody_past',to:'self'}],line:null,
   short:'For 2 turns, monsters must attack Boppy, and he’s tougher.',
   desc:'Boppy takes the Rikers stance for 2 turns. Every single-target monster attack has to aim at him, he has 35% more Defense, and he grumbles a Racket answer at whoever hits him.'};
-// 1970 Cross-Country Story: slows Boppy and the monster 20% (the common Slow, 2 turns) and locks that monster's aim onto Boppy for 2 of its turns.
-// The lock holds against a taunt on someone else. The monster still takes its turns. It deals no damage (my call: the spec prints none).
-B3_SKILLS.cross_country_story_1970={id:'cross_country_story_1970',vibe:'boppy_dep',slot:'s4',name:'1970 Cross-Country Story',pep:3,flavor:['racket'],power:0,hits:0,
-  target:'foe',tags:[],composure:0,effects:[{op:'status',id:'slow',to:'self'},{op:'status',id:'slow',to:'target'},{op:'status',id:'story_lock',to:'target'}],line:null,
-  short:'Slows Boppy and one monster, and it has to aim at Boppy.',
-  desc:'Boppy tells the 41st version of the story about passing someone on the last hill. He and the monster are both 20% slower for 2 turns, and for 2 of its turns the monster’s single-target attacks have to aim at him. It still takes its turns.'};
+// 1970 Cross-Country Story (Retuned, v12kitsc): a standard Racket hit, then it slows Boppy and the monster 20% (the common Slow, 2 turns), tires the monster (Fatigue) and locks that monster's aim onto Boppy for 2 of its turns.
+// The lock holds against a taunt on someone else. The monster still takes its turns.
+B3_SKILLS.cross_country_story_1970={id:'cross_country_story_1970',vibe:'boppy_dep',slot:'s4',name:'1970 Cross-Country Story',pep:3,flavor:['racket'],power:'standard',hits:1,
+  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'slow',to:'self'},{op:'status',id:'slow',to:'target'},{op:'status',id:'story_lock',to:'target'},{op:'status',id:'fatigue',to:'target'}],line:null,
+  short:'Hit. Slows both, tires it, and it has to aim at Boppy.',
+  desc:'Boppy tells the 41st version of the story about passing someone on the last hill: a standard Racket hit. He and the monster are both 20% slower for 2 turns, the monster is Fatigued, and for 2 of its turns its single-target attacks have to aim at him. It still takes its turns.'};
 // "Gold Like My Teeth": once a battle a hit that would knock Boppy out leaves him on 1 HP and gives him 3 Pep (`goldTeeth`, engine/b3-resolve.js
 // b3Hurt). My calls: an Extra Jacket (the Ward's survive) is used first if he wears one; the Pep counts toward the 3-a-round refund cap.
 B3_QUIRKS.gold_like_my_teeth={id:'gold_like_my_teeth',vibe:'boppy_dep',name:'“Gold Like My Teeth”',
@@ -135,28 +135,33 @@ B3_QUIRKS.star_in_graces_key={id:'star_in_graces_key',vibe:'boppy_angler',name:'
   on:'battleStart',show:true,effects:[{op:'counter',id:'*',n:2,to:'self'}],
   desc:'Boppy starts every battle with 2 stacks of any stacking job meter he has going.'};
 
-// v12.1 new moves (build v12kitsa): rows with soon:true show as SOON on the Vibes page and cannot be used until a later part writes their rules (effects and power).
-B3_SKILLS.brass_keyring_jingle={id:'brass_keyring_jingle',vibe:'boppy_dep',slot:'s1',name:'Brass-Keyring Jingle',pep:2,flavor:['clobber','racket'],power:0,hits:0,
-  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+// v12.1 new moves (build v12kitsa wrote the names, descs and shorts; build v12kitsc wrote their rules). Every Boat Angler move builds 1 Whopper Tally by itself (the Trait's `actionEnd` counter).
+// Brass-Keyring Jingle: standard Clobber and Racket, 20% less Defense, and the monster's Guard Stance ends.
+B3_SKILLS.brass_keyring_jingle={id:'brass_keyring_jingle',vibe:'boppy_dep',slot:'s1',name:'Brass-Keyring Jingle',pep:2,flavor:['clobber','racket'],power:'standard',hits:1,
+  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'keyring_rattled',to:'target'},{op:'strip',kind:'stance',to:'target'}],line:null,
   short:'Hit. Lowers Defense and ends Guard Stance.',
   desc:'Boppy swings the heavy warden keyring: a standard Clobber and Racket hit that cuts Defense by 20% for 2 turns and ends the monster\u2019s Guard Stance.'};
-B3_SKILLS.cellblock_roll_call_whistle={id:'cellblock_roll_call_whistle',vibe:'boppy_dep',slot:'s3',name:'Cellblock Roll-Call Whistle',pep:3,flavor:['racket'],power:0,hits:0,
-  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+// Cellblock Roll-Call Whistle: standard Racket on a row, 20% less Attack, and the monsters cannot change rows for 2 turns (the status carries the `rowLock` flag, read by the `row` op).
+B3_SKILLS.cellblock_roll_call_whistle={id:'cellblock_roll_call_whistle',vibe:'boppy_dep',slot:'s3',name:'Cellblock Roll-Call Whistle',pep:3,flavor:['racket'],power:'standard',hits:1,
+  target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'roll_called',to:'target'}],line:null,
   short:'Row hit. Lowers Attack, stops row swaps.',
   desc:'Boppy blows the warden whistle: a standard Racket hit on a row that cuts Attack by 20% for 2 turns and stops the monsters swapping rows for 2 turns.'};
-B3_SKILLS.crushed_flake_finger_flick={id:'crushed_flake_finger_flick',vibe:'boppy_pepper',slot:'s2',name:'Crushed-Flake Finger Flick',pep:3,flavor:['sizzle'],power:0,hits:0,
-  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+// Crushed-Flake Finger Flick: heavy Sizzle on one monster (Toasty from the hit), and Toasty is put on every monster standing next to it (`targetNeighbors`).
+B3_SKILLS.crushed_flake_finger_flick={id:'crushed_flake_finger_flick',vibe:'boppy_pepper',slot:'s2',name:'Crushed-Flake Finger Flick',pep:3,flavor:['sizzle'],power:'heavy',hits:1,
+  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'prime',id:'toasty',to:'targetNeighbors'}],line:null,
   short:'Heavy hit. Toasty spreads to the foes beside it.',
   desc:'Boppy flicks dried pepper flakes into the monster\u2019s eyes: a heavy Sizzle hit that leaves it Toasty and spreads Toasty to the monsters next to it.'};
-B3_SKILLS.back_porch_scoville_dare={id:'back_porch_scoville_dare',vibe:'boppy_pepper',slot:'s4',name:'Back-Porch Scoville Dare',pep:4,flavor:['sizzle','racket'],power:0,hits:0,
-  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+// Back-Porch Scoville Dare: heavy Sizzle and Racket (the Racket half sets off Panic Boil! on the Toasty the Sizzle half left, so Toasty is printed after the hit), 25% less Attack, and 1 Composure pip off it when Boppy is Spiced Up (`when:'actorSpiced'`).
+B3_SKILLS.back_porch_scoville_dare={id:'back_porch_scoville_dare',vibe:'boppy_pepper',slot:'s4',name:'Back-Porch Scoville Dare',pep:4,flavor:['sizzle','racket'],power:'heavy',hits:1,
+  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'prime',id:'toasty',to:'target'},{op:'status',id:'scoville_dared',to:'target'},{op:'composure',n:1,to:'target',when:'actorSpiced'}],line:null,
   short:'Heavy hit. Lowers Attack, sets it Toasty.',
   desc:'Boppy dares the monster to try one: a heavy Sizzle and Racket hit that cuts Attack by 25% for 2 turns and leaves it Toasty, and takes 1 Composure if Boppy is Spiced Up.'};
-B3_SKILLS.chum_bucket_wake_splash={id:'chum_bucket_wake_splash',vibe:'boppy_angler',slot:'s2',name:'Chum-Bucket Wake Splash',pep:3,flavor:['drench'],power:0,hits:0,
-  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+B3_SKILLS.chum_bucket_wake_splash={id:'chum_bucket_wake_splash',vibe:'boppy_angler',slot:'s2',name:'Chum-Bucket Wake Splash',pep:3,flavor:['drench'],power:'standard',hits:1,
+  target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'wake_splashed',to:'target'}],line:null,
   short:'Row hit. Drenches, lowers Evasion, adds a Tally.',
   desc:'Boppy sloshes salty spray over the side: a standard Drench hit on a row that leaves them Drenched, cuts Evasion by 20% for 2 turns and adds 1 Tally.'};
+// Twin-Throttle Sound Swell: a party-wide Support move (target self, `party:true`): every family member 15 ticks up the turn bar, Boppy gets a 25% shield.
 B3_SKILLS.twin_throttle_sound_swell={id:'twin_throttle_sound_swell',vibe:'boppy_angler',slot:'s4',name:'Twin-Throttle Sound Swell',pep:4,flavor:['support'],power:0,hits:0,
-  target:'family',tags:[],composure:0,effects:[],line:null,soon:true,
+  target:'self',tags:[],composure:0,party:true,effects:[{op:'pull',n:15,to:'allies'},{op:'shield',pct:.25,to:'self'}],line:null,
   short:'Party moves up. Boppy gets a shield and a Tally.',
   desc:'Boppy guns the throttle: every family member moves 15 ticks up the turn bar, Boppy gets a shield of 25% Max HP and adds 1 Tally.'};

@@ -310,6 +310,8 @@ function check() {
   require('./b3-check-s22ch20.js')({G:GL,ok,near,play,noCrit});
   // Spec v12.1 Stage A part b (build v12kitsb): the new moves of Tom, Grace, Rose and Deedee, and the marks on their live moves.
   require('./b3-check-v12b.js')({G,ok,near,play,noCrit});
+  // Spec v12.1 Stage A part c (build v12kitsc): the new moves of TNB, Nara and Boppy, the Pizza King rules, the Planter and Cross-Country Story marks.
+  require('./b3-check-v12c.js')({G,ok,near,play,noCrit});
   console.log('CHECKS:',checks);
   console.log('FAILS:',JSON.stringify(fails,null,1));
   process.exit(fails.length?1:0);

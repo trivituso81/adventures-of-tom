@@ -131,28 +131,34 @@ B3_QUIRKS.belly_rub_tax={id:'belly_rub_tax',vibe:'nara_princess',name:'Belly-Rub
 B3_QUIRKS.allowed_on_the_couch={id:'allowed_on_the_couch',vibe:'nara_princess',name:'Allowed on the Couch',custom:'couch',n:{},
   desc:'A single buff put on Nara is copied, for half as many turns, onto the family member with the lowest HP.'};
 
-// v12.1 new moves (build v12kitsa): rows with soon:true show as SOON on the Vibes page and cannot be used until a later part writes their rules (effects and power).
-B3_SKILLS.clingy_shin_lean={id:'clingy_shin_lean',vibe:'nara_pup',slot:'s1',name:'Clingy Shin-Lean',pep:2,flavor:['drench'],power:0,hits:0,
-  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+// v12.1 new moves (build v12kitsa wrote the names, descs and shorts; build v12kitsc wrote their rules). Nara has no spoken lines.
+// Clingy Shin-Lean: "1 Ally & 1 Foe" is built as a hit on one monster plus the family member due next on the turn bar (my call: the move takes one target, the foe, and the
+// ally is whoever acts next, as in Sensory Satisfying). That ally moves 15 ticks up and, with Nara, dodges 20% more for 2 turns. Alone, the ally is Nara herself.
+B3_SKILLS.clingy_shin_lean={id:'clingy_shin_lean',vibe:'nara_pup',slot:'s1',name:'Clingy Shin-Lean',pep:2,flavor:['drench'],power:'light',hits:1,
+  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'pull',n:15,to:'nextAlly'},{op:'status',id:'shin_leaned',to:'nextAlly'},{op:'status',id:'shin_leaned',to:'self'}],line:null,
   short:'Light hit. Pulls an ally up, Evasion for both.',
-  desc:'Nara leans on an ally\u2019s legs and flicks a wet paw at a monster: a light Drench hit, the ally moves 15 ticks up the turn bar, and the ally and Nara get 20% more Evasion for 2 turns.'};
-B3_SKILLS.doorbell_panic_bark={id:'doorbell_panic_bark',vibe:'nara_pup',slot:'s4',name:'Doorbell Panic Bark',pep:4,flavor:['racket'],power:0,hits:0,
-  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+  desc:'Nara leans on the legs of the family member due next and flicks a wet paw at a monster: a light Drench hit, that ally moves 15 ticks up the turn bar, and the ally and Nara get 20% more Evasion for 2 turns.'};
+// Doorbell Panic Bark: heavy Racket, 25 ticks of pushback, and if the hit set off a Detonation the monster is Drenched again afterward (`when:'detonated'`).
+B3_SKILLS.doorbell_panic_bark={id:'doorbell_panic_bark',vibe:'nara_pup',slot:'s4',name:'Doorbell Panic Bark',pep:4,flavor:['racket'],power:'heavy',hits:1,
+  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'push',n:25,to:'target'},{op:'prime',id:'drenched',to:'target',when:'detonated'}],line:null,
   short:'Heavy hit. Pushes the monster far back.',
   desc:'Nara hears a phantom doorbell and barks in a panic: a heavy Racket hit that pushes the monster 25 ticks back, and puts Drenched back on if it sets off a Detonation.'};
-B3_SKILLS.backyard_squirrel_lunge={id:'backyard_squirrel_lunge',vibe:'nara_guard',slot:'s1',name:'Backyard Squirrel Lunge',pep:2,flavor:['clobber'],power:0,hits:0,
-  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+// Backyard Squirrel Lunge: standard Clobber on a monster in any row; a Back-row monster is pulled to the Front (only when the Front has a free place), and it is marked My Toy.
+B3_SKILLS.backyard_squirrel_lunge={id:'backyard_squirrel_lunge',vibe:'nara_guard',slot:'s1',name:'Backyard Squirrel Lunge',pep:2,flavor:['clobber'],power:'standard',hits:1,
+  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'row',row:'front',room:true,to:'target'},{op:'status',id:'my_toy',to:'target'}],line:null,
   short:'Hit. Pulls a back foe forward, marks it My Toy.',
   desc:'Nara bounds across the grass: a standard Clobber hit on any monster that pulls a back-row monster to the front and marks it My Toy.'};
-B3_SKILLS.porch_rail_perimeter_bark={id:'porch_rail_perimeter_bark',vibe:'nara_guard',slot:'s4',name:'Porch-Rail Perimeter Bark',pep:4,flavor:['clobber','racket'],power:0,hits:0,
-  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+// Porch-Rail Perimeter Bark: standard Clobber and Racket on a row, 15% slower, and Nara's counter-bite for 2 turns (the status `counter_bite`: a light Clobber bite at a monster that hits her in melee).
+B3_SKILLS.porch_rail_perimeter_bark={id:'porch_rail_perimeter_bark',vibe:'nara_guard',slot:'s4',name:'Porch-Rail Perimeter Bark',pep:4,flavor:['clobber','racket'],power:'standard',hits:1,
+  target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'perimeter_barked',to:'target'},{op:'status',id:'counter_bite',to:'self'}],line:null,
   short:'Row hit. Slows the row, then counter-bites.',
   desc:'Nara paces the porch barking: a standard Clobber and Racket hit on a row that cuts Speed by 15% for 2 turns and puts Nara in a counter-bite stance for 2 turns.'};
-B3_SKILLS.floor_kibble_nose_shove={id:'floor_kibble_nose_shove',vibe:'nara_princess',slot:'s1',name:'Floor-Kibble Nose Shove',pep:2,flavor:['racket'],power:0,hits:0,
-  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+// Floor-Kibble Nose Shove: standard Racket, 20% less Defense, then the heaviest bad effect Nara carries moves onto the monster (the `passDebuff` op, engine/b3-ops.js).
+B3_SKILLS.floor_kibble_nose_shove={id:'floor_kibble_nose_shove',vibe:'nara_princess',slot:'s1',name:'Floor-Kibble Nose Shove',pep:2,flavor:['racket'],power:'standard',hits:1,
+  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'nose_shoved',to:'target'},{op:'passDebuff',to:'target'}],line:null,
   short:'Hit. Lowers Defense, moves a debuff over.',
   desc:'Nara nudges a plain bowl of kibble into the monster\u2019s shins: a standard Racket hit that cuts Defense by 20% for 2 turns and moves 1 debuff from Nara onto the monster.'};
 B3_SKILLS.velvet_cushion_claim={id:'velvet_cushion_claim',vibe:'nara_princess',slot:'s4',name:'Velvet-Cushion Claim',pep:4,flavor:['support'],power:0,hits:0,
-  target:'family',tags:[],composure:0,effects:[],line:null,soon:true,
+  target:'self',tags:[],composure:0,party:true,effects:[{op:'status',id:'cushion_claim',to:'allies'},{op:'cleanse',ids:['slow','fatigue'],to:'allies'}],line:null,
   short:'Party gets Speed and Crit. Clears Slow, Fatigue.',
   desc:'Nara circles the best sofa cushion three times and curls up: the family gets 15% more Speed and Crit Rate for 2 turns and loses Slow and Fatigue.'};

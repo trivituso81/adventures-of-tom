@@ -1,3 +1,13 @@
+## v12kitsc (2026-12-03): Battle spec v12.1 Stage A part c: the 18 new moves of TNB, Nara and Boppy work in a fight, and their marked moves follow the spec
+
+Card c-v12kits, part c. Tom (12-03): "Build part c of Stage A, build tag v12kitsc, and nothing else". Spec `claude/battle-spec-v12.1.md` 4.5 to 4.7 and 7.2; handoff `docs/handoff/v12kitsc.md`.
+
+- **New moves:** every SOON row of TNB, Nara and Boppy has its rules (power, hits, effects, one plain sentence, a short line). Nothing of theirs shows SOON on the Vibes page. Overpep, stars and forks are not built (Stages B and C).
+- **Marks on live ids:** Pizza King (Never Met a Bad Slice now reads Greased, Slow or a Racket debuff; You Gotta Fold It costs 2 Pep and is a standard hit; Chicago Cheese Pull adds Strung Up, 15% less Speed; Compliments of the Chef takes 2 Composure pips on 2+ debuffs). Updated: Colossal Speckled-Clay Planter. Retuned: 1970 Cross-Country Story (now a standard Racket hit, and Fatigue).
+- **Seams:** the `passDebuff` op, `row:'swap'` for a family member, the `rowLock` flag, the target word `targetNeighbors`, the effect conditions `detonated`, `targetDebuffs2` and `actorSpiced`, and a `racket` mark on statuses a Racket move puts on a monster (docs/BATTLE3.md "What Stage A part c holds").
+- **Checks:** new group `tools/b3-check-v12c.js`; the Never Met a Bad Slice check follows the new Trait; the Censor fight floor in `b3-check-s22ch19.js` is 4 (5.22 to 4.17 rounds); the Collector top is back at 9 and the Gold Knight top is 7.5 (docs/handoff/v12kitsc.md).
+- **Battle Guide:** `data/guide-anims.json` rebuilt by `node tools/guidegen/build_map.js`. Nothing was made, paid or started.
+
 ## v12kitsb (2026-12-03): Battle spec v12.1 Stage A part b: the 24 new moves of Tom, Grace, Rose and Deedee work in a fight, and their marked moves follow the spec
 
 Card c-v12kits, part b. Tom (12-03): "Build part b of Stage A, build tag v12kitsb, and nothing else". Spec `claude/battle-spec-v12.1.md` 4.1 to 4.4 and 7.2; handoff `docs/handoff/v12kitsb.md`.

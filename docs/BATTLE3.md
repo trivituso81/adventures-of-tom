@@ -910,3 +910,22 @@ Spec `claude/battle-spec-v12.1.md` 4.1 to 4.4. Handoff `docs/handoff/v12kitsb.md
 - **Order matters once:** an `upgrade` placed before the `damage` effect reads the target as it was before the hit (Pastry-Torch Creme Brulee: Burnt Sugar only on a monster that was already Toasty).
 - **Test unit:** `B3_PLAIN_SKILLS` in `engine/b3-core.js` names the two Skills of the bare `cfg.plain` unit for every member (the v11 pairs), so new Skill 2s do not change the stage 1 to 3 rule tests.
 - Tests: `node tools/b3-sim.js check` (its group `tools/b3-check-v12b.js`).
+
+## What Stage A part c holds (build `v12kitsc`, 2026-12-03)
+
+Spec `claude/battle-spec-v12.1.md` 4.5 to 4.7. Handoff `docs/handoff/v12kitsc.md`.
+
+- **Moves:** the 18 new moves of TNB, Nara and Boppy have their rules; no move of those three kits is SOON. Pizza King follows 4.5 on its live ids (Trait, You Gotta Fold It 2 Pep and standard, Chicago Cheese Pull Strung Up, Compliments of the Chef 2 Composure pips on 2+ debuffs). Updated: Colossal Speckled-Clay Planter (id `grand_amphora_masterpiece`; Clobber and Razzle, the hazard is now named Speckled Planter). Retuned: 1970 Cross-Country Story (a standard Racket hit and Fatigue added). Statuses are the last block of `data/b3-status.js`.
+- **Seams added (engine/b3-ops.js, one new op):**
+
+| Seam | What it does | Used by |
+|---|---|---|
+| `passDebuff` op | The heaviest cleansable debuff on the actor moves onto the target with the turns it had left (through `b3PutStatus`, so a monster's immunities still apply) | Floor-Kibble Nose Shove |
+| `row:'swap'` on a family member | A family member (not only a monster) swaps Front and Back; beat `row` with `tgt` a family key, shown as TO THE BACK or TO THE FRONT (`engine/b3-play.js`) | Metro TAP-Card Hop |
+| `rowLock` status flag | A monster that carries it cannot change rows: the `row` op leaves it where it is | Cellblock Roll-Call Whistle (`roll_called`) |
+| `to:'targetNeighbors'` (b3Who) | Every monster standing next to the first one chosen | Crushed-Flake Finger Flick |
+| `when:'detonated'`, `'targetDebuffs2'`, `'actorSpiced'` | The effect runs only if this action set off a Detonation, if a monster it hit carries 2 or more debuffs or marks, or if the actor is Spiced Up (`B3_EFFECT_WHEN`) | Doorbell Panic Bark, Compliments of the Chef, Back-Porch Scoville Dare |
+| `racket` on a status instance | `b3PutStatus` marks a debuff or mark a monster gets from a Racket move; `b3TgtWeak` (the Pizza King Trait's `tgtWeak`) is now: Greased (`spooked`), Slow, or any status marked `racket` | Never Met a Bad Slice |
+
+- **A Prime a move "leaves":** a later half of the same action can set off the Prime the first half left (spec 2.6), so where the spec says a two-flavor move leaves a Prime that a later half would set off (Stoneware Slip Splash: Drench then Clobber; Back-Porch Scoville Dare: Sizzle then Racket), the Prime is also printed with `{op:'prime'}` after the `damage` effect, as part b did for the Showstopper Ringmaster Belt.
+- Tests: `node tools/b3-sim.js check` (its group `tools/b3-check-v12c.js`).

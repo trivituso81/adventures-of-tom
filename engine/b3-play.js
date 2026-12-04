@@ -218,7 +218,8 @@ function b3Show(b) {
     // A monster changes its own row (Old Iron-Gill dives to the Back and comes up again): it keeps its size (a Back-row monster is
     // drawn a tenth smaller) and walks to the free spot of that row furthest from everyone standing. Nobody else moves.
     const L=B3P.foe[b.tgt],u=b3Unit(B3.F,b.tgt);
-    if(L&&u) { const spot=b3FreeSpot(u,b.row==='back'); L.px=spot[0]; L.py=spot[1]; L.sc*=b.row==='back'?.9:1/.9;
+    if(u&&u.side==='party') { b3Sfx('thud'); b3Pop(b.tgt,b.row==='back'?'TO THE BACK':'TO THE FRONT','#ffd27a',{sc:2}); b3Say(u.name+(b.row==='back'?' steps to the back row.':' steps to the front row.')); b3RenderCards(); }
+    else if(L&&u) { const spot=b3FreeSpot(u,b.row==='back'); L.px=spot[0]; L.py=spot[1]; L.sc*=b.row==='back'?.9:1/.9;
       b3Sfx('thud'); b3Say(u.name+(b.row==='back'?' dives under the surface.':' comes back up.')); }
   }
   else if(b.t==='rowTrade') {

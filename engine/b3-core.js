@@ -234,7 +234,7 @@ function b3Peeves(u) {
 }
 const b3PrimeCount=u=>Object.keys(u.st).filter(id=>B3_STATUS[id].kind==='prime').length;
 // Stage 19: a foe is "weak" to a unit when it is slower than that unit or carries any debuff or mark (Pizza King's Trait).
-const b3TgtWeak=(u,t)=>!!t&&t.side!==u.side&&(b3Stat(t,'spd')<b3Stat(u,'spd')||Object.keys(t.st).some(i=>['debuff','mark'].includes(B3_STATUS[i].kind)));
+const b3TgtWeak=(u,t)=>!!t&&t.side!==u.side&&Object.keys(t.st).some(i=>i==='spooked'||i==='slow'||t.st[i].racket);   // Greased, Slow, or any debuff a Racket move put on it (Pizza King, v12kitsc)
 function b3ModWhen(u,m,ctx,putBy) {
   const W=m.when,c=ctx.c;
   for(const k in W) {
@@ -259,7 +259,7 @@ function b3ModWhen(u,m,ctx,putBy) {
     else if(k==='attackerPips') { const a=ctx.a; if(!a||!a.maxPips||!(a.pips<a.maxPips*W.attackerPips)) return false; }   // the attacker has less than this share of its Composure left (Too Loud for Secrets)
     else if(k==='has') { if(![].concat(W.has).some(i=>u.st[i])) return false; }                              // the holder wears one of these statuses (Did You Eat?)
     else if(k==='attackerDebuffed') { const a=ctx.a; if(!a||!Object.keys(a.st).some(i=>['debuff','mark'].includes(B3_STATUS[i].kind))) return false; }   // Late-Night Box Stack
-    else if(k==='tgtWeak') { if(!b3TgtWeak(u,ctx.t)) return false; }                                          // the target is slower than the holder or carries a debuff (Don't Look Behind You)
+    else if(k==='tgtWeak') { if(!b3TgtWeak(u,ctx.t)) return false; }                                          // the target is Greased, Slow, or carries a debuff a Racket move put on it (Never Met a Bad Slice)
     else if(k==='attackerFast') { const a=ctx.a; if(!a||!(b3Stat(a,'spd')>b3Stat(u,'spd')||b3HasFlag(a,'airborne'))) return false; }   // the attacker is faster than the holder, or Airborne (Greased)
     else if(k==='jumped') { if(!((u.jumped||0)>=W.jumped)) return false; }                                   // the holder has leapt past this many icons on the turn bar since its last turn (Choreographed Momentum)
     else if(k==='allyStands') { const F=ctx.F; if(!F||!b3Live(F,u.side).some(o=>o!==u&&o.id===W.allyStands)) return false; }   // stage 22: a monster of this id stands on the holder's side (a boss's helper link)

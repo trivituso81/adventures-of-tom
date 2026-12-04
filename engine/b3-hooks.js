@@ -55,7 +55,7 @@ const B3_HOOKS=['battleStart','roundStart','turnStart','actionDeclared','beforeH
 // Stage 19 (third Vibes): B3_LOW_HP is the share of Max HP under which a family member is "low" (`allyBelowHp` fires once as they cross it).
 //   tgtOther     the event's target is not the holder.  hurtOver:X  the hit took X of the target's Max HP or more and no shield soaked any of it (with
 //   orCrit:true a crit counts too: The Rivituso Rule).  skillVibe:'<id>'  the move in progress belongs to that Vibe (Whopper Tally builds on every Angler move).
-//   peeveHit  the hit's flavor is one of the target's Pet Peeves (Inverted Pyramid).  notPeeveHit  it is not (a hit with no flavor does not count).  tgtWeak  the target is slower than the holder or carries a debuff (Pizza King).
+//   peeveHit  the hit's flavor is one of the target's Pet Peeves (Inverted Pyramid).  notPeeveHit  it is not (a hit with no flavor does not count).  tgtWeak  the target is Greased, Slow, or carries a debuff a Racket move put on it (Pizza King).
 //   cooldown:N  once it has gone off it cannot go off again for N rounds (Eyes in the Back of Her Head).  crossed  the bar move carried the unit past a round divider (Home-Field Advantage).
 const B3_LOW_HP=.35;
 const B3_LISTEN_IF=['pushed','crossed','srcCrit','fromParty','tgtOther','hurtOver','orCrit','skillVibe','peeveHit','tgtWeak','cooldown','crossed','ids','flavor','multiHit','landed','targetPrime','pepAtLeast','kinds','tgtFoe','attacks','every','shieldBy','tgtAlly','pushed','byAlly','tgtBoss',

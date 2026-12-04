@@ -426,7 +426,7 @@ const B3_HAZARDS={
   // Grand Amphora Masterpiece (spec 3.7): "a vessel absorbing 2 hits before shattering". It stands on the FAMILY's floor (`side:'own'`: the
   // side of whoever laid it). `vessel:true` hands it to engine/b3-custom.js: the next `uses` monster attacks that would hit the family do
   // nothing to them (b3VesselTake), and when the last one is soaked, or after `rounds` rounds, it breaks into B3_VESSEL_BURST (b3VesselBurst).
-  amphora:{id:'amphora',name:'Grand Amphora',side:'own',uses:2,rounds:4,tags:['vessel'],vessel:true,out:0,effects:[],short:'AMPHORA',color:'#d98c5f',
+  amphora:{id:'amphora',name:'Speckled Planter',side:'own',uses:2,rounds:4,tags:['vessel'],vessel:true,out:0,effects:[],short:'AMPHORA',color:'#d98c5f',
     desc:'A towering terracotta vase stands in front of the family and soaks the next 2 monster attacks whole. Then it shatters into a heavy Clobber and Razzle hit on every monster, knocking 2 Composure pips off each. It shatters by itself when 4 rounds have passed.'},
   // Bedazzle-Gun Glue Trap (spec 3.2): "acting foes take Sizzle/Razzle chip + 20% Recovery Ticks" for 2 rounds. The chip is a light
   // two-flavor hit (Sizzle then Razzle, half each) and Fatigue is the 20% longer wait. Every monster that acts is caught while it
@@ -704,4 +704,36 @@ Object.assign(B3_STATUS,{
     short:'ATK DOWN',color:'#ff8c5a',weight:5,desc:'Broiled until certain: 15% less Attack.'},
   salmon_crit:{id:'salmon_crit',name:'Certain Salmon',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'crit',kind:'salmonCrit',v:.20}],flags:[],
     short:'CRIT UP',color:'#ffb08a',weight:4,desc:'Stuffed with salmon cooked all the way through: 20% more Crit Rate.'}
+});
+
+// ---- v12.1 Stage A part c (build v12kitsc): the statuses of the new TNB, Nara and Boppy moves ----
+Object.assign(B3_STATUS,{
+  slip_splashed:{id:'slip_splashed',name:'Slip-Splashed',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'def',kind:'slipSplash',v:-.15}],flags:[],
+    short:'DEF DOWN',color:'#b98a62',weight:5,desc:'Covered in wet clay slip: 15% less Defense.'},
+  tap_hopped:{id:'tap_hopped',name:'Tap And Go',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'eva',kind:'tapHop',v:.20}],flags:[],
+    short:'DODGY',color:'#8fd0ff',weight:4,desc:'Tapped in and hopping: dodges 20% more attacks.'},
+  sliced_open:{id:'sliced_open',name:'Eight Even Slices',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'def',kind:'sliceCut',v:-.20}],flags:[],
+    short:'DEF DOWN',color:'#e8c070',weight:5,desc:'Cut into eight even slices: 20% less Defense.'},
+  strung_up:{id:'strung_up',name:'Strung Up',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'spd',kind:'stringy',v:-.15}],flags:[],
+    short:'SPEED DOWN',color:'#f5d77a',weight:4,desc:'Tangled in endless mozzarella: 15% slower.'},
+  shin_leaned:{id:'shin_leaned',name:'Leaning In',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'eva',kind:'shinLean',v:.20}],flags:[],
+    short:'DODGY',color:'#9be39a',weight:4,desc:'Pressed against a friend’s legs: dodges 20% more attacks.'},
+  cushion_claim:{id:'cushion_claim',name:'Royal Cushion',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'spd',kind:'cushion',v:.15},{stat:'crit',kind:'cushion',v:.15}],flags:[],
+    short:'SPEED, CRIT',color:'#d7a4f5',weight:5,desc:'Nara has claimed the best cushion: 15% faster and 15% more Crit Rate.'},
+  // Counter-bite: a buff on Nara (Porch-Rail Perimeter Bark). A monster that hits her in melee takes a light Clobber bite, once an action.
+  counter_bite:{id:'counter_bite',name:'Counter-Bite',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[],flags:[],
+    on:{afterHit:{carrier:'target',from:'foe',tags:['melee'],limit:'action',react:true,effects:[{op:'damage',flavor:['clobber'],power:'light',to:'attacker'}]}},
+    short:'BITES BACK',color:'#e6c988',weight:5,desc:'Nara bites back: a monster that hits her in melee takes a light Clobber bite.'},
+  perimeter_barked:{id:'perimeter_barked',name:'Kept Off The Porch',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'spd',kind:'perimeter',v:-.15}],flags:[],
+    short:'SPEED DOWN',color:'#c9a27a',weight:4,desc:'Warned off by deep barking: 15% slower.'},
+  nose_shoved:{id:'nose_shoved',name:'Kibble In The Shins',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'def',kind:'noseShove',v:-.20}],flags:[],
+    short:'DEF DOWN',color:'#c9a27a',weight:5,desc:'A bowl of plain kibble was shoved into its shins: 20% less Defense.'},
+  keyring_rattled:{id:'keyring_rattled',name:'Keyring Rattled',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'def',kind:'keyring',v:-.20}],flags:[],
+    short:'DEF DOWN',color:'#d9b86a',weight:5,desc:'Rattled by a heavy brass keyring: 20% less Defense.'},
+  roll_called:{id:'roll_called',name:'Single File',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'atk',kind:'rollCall',v:-.20}],flags:['rowLock'],
+    short:'ATK DOWN, STUCK',color:'#e6c988',weight:5,desc:'Lined up by the warden whistle: 20% less Attack, and it cannot change rows.'},
+  scoville_dared:{id:'scoville_dared',name:'Dared',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'atk',kind:'scovilleDare',v:-.25}],flags:[],
+    short:'ATK DOWN',color:'#ff8c5a',weight:5,desc:'Dared to try one: 25% less Attack.'},
+  wake_splashed:{id:'wake_splashed',name:'Wake-Splashed',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'eva',kind:'wakeSplash',v:-.20}],flags:[],
+    short:'EVASION DOWN',color:'#8fd0ff',weight:4,desc:'Soaked in chum-bucket spray: 20% less Evasion.'}
 });
