@@ -1,4 +1,5 @@
 [
+{"tag":"movebench10","at":"2026-11-27T08:45:54-08:00","what":"The Move Workbench has the eight steps that use an object, an objects grid, New object, and a pink box until the picture exists","card":"c-movebench-10","theme":"Battle Animations"},
 {"tag":"questbanner1","at":"2026-11-27T08:16:09-08:00","what":"A NEW QUEST banner shows every time the story gives a new quest, and Aunt Ellie's bets show a SIDE QUEST banner","card":"c-questbanner","theme":"Game Shell"},
 {"tag":"board-nightwin","at":"2026-11-27T07:49:38-08:00","what":"The night shift starts queued cards until 6 am and writes Last night at 7 am","kind":"house","card":"b-board-nightwin","theme":"Game Shell"},
 {"tag":"movebench9","at":"2026-11-27T12:08:20+00:00","what":"The Move Workbench has a Stage editor for steps that need no picture, and a Sound section","card":"c-movebench-9","theme":"Battle Animations"},
