@@ -141,9 +141,10 @@ def bake_args(entry, video, marks, fps=None):
     c = entry['clip']; kind = c['kind']; fps = fps or probe_fps(video)
     step = max(1, round(c.get('step', 3) * fps / 30))
     if kind == 'guard':
-        first, last = int(marks['first']), int(marks['last'])
+        sc = fps / FPS   # guard marks are counted in pictures at FPS (30) a second; the baker counts the video's own pictures, so a 24 a second upload has fewer of them (a 3 s upload failed with "list index out of range")
+        first, last = int(round(marks['first'] * sc)), int(round(marks['last'] * sc))
         kept = list(range(first, last + 1, step)); last = kept[-1]
-        rise, low = min(kept, key=lambda f: abs(f - marks['rise_end'])), min(kept, key=lambda f: abs(f - marks['lower_start']))
+        rise, low = min(kept, key=lambda f: abs(f - marks['rise_end'] * sc)), min(kept, key=lambda f: abs(f - marks['lower_start'] * sc))
         a = ['--first', str(first), '--last', str(last), '--step', str(step), '--kind', 'guard', '--rise-end', str(rise), '--lower-start', str(low)]
         words = '%d to %d step %d, hold %d, lowering %d' % (first, last, step, rise, low)
     else:

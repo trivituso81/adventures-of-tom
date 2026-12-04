@@ -13588,6 +13588,61 @@
     "effort": "high (large and uncertain, but one session can hold the whole problem)",
     "text": "Read CLAUDE.md and card c-reservecard1 in data/board.json. Your first push is the commit board: start c-reservecard1. Tom attached tom-ff-basic-reserve-card-flex-bundle.zip to this conversation (two lossless #FF00FF clips 01-pocket-draw 24 fps 77 pictures 3.21 s and 02-snooty-shoo 24 fps 73 pictures 3.04 s as .mov and .mkv, transparent .webm twins, and stills 03-frame-b-hold and 04-frame-b-talk-hold in magenta and transparent PNG, 720x1280). Wire Tom's Frequent Flier Basic as the move Reserve Card Flex: keep the move id lounge_pass_flex (file data/moves/move-lounge-pass-flex.json, B3_SKILLS in data/b3-kit-tom.js), change its display name to Reserve Card Flex everywhere the player sees it, and replace its single tom_loungepass clip with an assembly of 7 states, 3.80 s total, no jump cuts (docs/MOVE_FILES.md, standing rules A move is a timeline of parts, The parts flow and move lengths, Clip pictures). Format rule: use the magenta .mov files only. Decode them with ffmpeg to lossless PNG frames and key them with tools/clip-bake/bake_clip.py (exact 255,0,255), never through H.264 or MP4. Do not use the webm path (it is a second pipeline). Timeline: (1) 0.00 to 0.35 run in: tom_run, empty hands, Home slot to Strike slot (timing.approach run), a 2-picture dust puff on braking (use the existing poof stage step, tinted; make no new art). (2) 0.35 to 0.90: 01-pocket-draw whole clip at 5.8x (0.55 s). (3) 0.90 to 2.35: 02-snooty-shoo clip time 0.00 to 2.95 s at 2.0x (1.45 s); flap 1 at clip 1.30 s (timeline 1.55): rope brush whoosh, #6B3FA0 glint wave toward the target, light target flinch; flap 2 at clip 1.90 s (timeline 1.85): 0.08 s freeze, backward knock-skew of the target, damage number, the existing words step NOT ON THE LIST. (4) 2.35 to 3.05: the move's spoken tagline plays while the two stills 03-frame-b-hold (closed) and 04-frame-b-talk-hold (open) alternate, ending closed on 03 at 3.05. (5) 3.05 to 3.30: 02-snooty-shoo reverse, clip 0.75 s down to 0.00 s at 3.0x (0.25 s), flap-free. (6) 3.30 to 3.55: 01-pocket-draw reverse, whole clip in 0.25 s, ends on its first picture (Idle). (7) 3.55 to 3.80: tom_run back to Home with a small landing puff, then lock onto the tom battle idle with no pop. Decisions already made, do not ask Tom: the clips are 3.21 s and 3.04 s, so use the order's numbers as written and drop the last 0.09 s of 02 in state 3; the engine caps parts[].speed at 4 (partsflow4) and states 2 and 6a need 5.8x and 12.8x, so raise the cap in the engine, schema.py and the Workbench to 13 and bake these two parts at a pipeline cut that keeps at least 8 pictures per second after the speed (say what you changed in docs/CHANGES.md); lip-sync is a free engine step, not a video: alternate the two stills every 0.10 s while the line plays and end closed, driven by an amplitude envelope computed once at bake from the baked line (fixed 0.10 s toggle for speech synthesis), and if the line is longer than 0.70 s lengthen state 4 (the Basic limit is 4.0 s) and say so; find the existing spoken line of this move first (data/lines.js, data/voice/tom.js, data/voice-index.json); never edit a baked line, add a new one if the wording must change, and run python3 tools/clip-audit/unused_voice.py (the old line must be purged if nothing plays it); the 02 clip has a held card in one hand only, so keep one held prop. Checks before pushing: (a) a new test in tools/movebench/ that decodes every baked picture and fails on any enclosed transparent hole inside the body silhouette (pinholes), run on every picture of all four assets, with the grey jeans region reported on its own; look at a contact sheet of the jeans at 1x zoom; (b) timeline assertions: the seven states start and end at the seconds above, total 3.80 s +/- 0.02, flap 1 and flap 2 land at 1.55 and 1.85, reverse parts end on the pictures they should (a test that compares picture indexes); (c) phone memory: report the packed size of each new clip and keep each at or under what the existing clips use, shrinking the pictures by the pipeline's own setting if needed; (d) Battle Guide > Animations > Tom > Reserve Card Flex plays the whole move at 1.0x and 0.5x, and the real fight in Battle Lab plays it; look at screenshots in portrait and landscape and at frames of every state boundary. This is a Battle Guide push: skip python3 tools/smoke.py only if you touched no file the game loads through index.html (engine/b3-clips.js, data/clips/ and data/b3-kit-tom.js are game files, so run it). Add one Tom play card (ask play, where phone, with a jump to this fight) saying: open Battle Guide > Animations > Tom > Reserve Card Flex, play at 1.0x then 0.5x, look at the grey jeans and the lip-sync; that card is this card's after. Write docs/CHANGES.md heading reservecard1, run python3 tools/ship.py reservecard1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "c-guardfps1",
+   "tag": "guardfps1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "title": "Guard uploads at 24 pictures a second cut properly",
+   "next": "Shipped the fix. Tom re-uploads his two guard videos once the build is live; nothing else for a session to do.",
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDFmxer5R8WfN5z21g",
+    "opening": "\"i approve repo access for you to do the following: i uploaded some new animations in the animation studio for Tom's battle poses\""
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Tom: \"That check is stupid because the guard animation was fine\". Cause found: the guard marks were counted at 30 pictures a second but his upload is 24, so the baker ran past the last picture and the page said \"The video hardly moves.\" Fix: recipe.py bake_args scales a guard's marks by the video's own picture rate. His guard take 4 now cuts to 34 pictures here."
+    }
+   ],
+   "after": "t-guardfps1-upload",
+   "prompt": {
+    "what": "Guard uploads at 24 pictures a second are cut with the right picture numbers.\nA 3 second guard upload now cuts instead of failing.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: one small change in the take baker, tests catch a miss)",
+    "effort": "medium (the cause is known and the change is one line)",
+    "text": "Read CLAUDE.md and card c-guardfps1 in data/board.json. Check that bake_args in tools/guidegen/recipe.py scales a guard's marks by fps / FPS, run python3 -I tools/guidegen/take_test.py and worker_test.py, and close the card. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "t-guardfps1-upload",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "title": "Upload your two guard videos again",
+   "next": "Open ADMIN > BATTLE GUIDE > Tom > Guard > Body video, tap Upload my own video and pick your guard file. It should now say Your video is checked and cut. Then tap Use this one.",
+   "ask": "animations",
+   "fyi": true,
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDFmxer5R8WfN5z21g",
+    "opening": "\"i approve repo access for you to do the following: i uploaded some new animations in the animation studio for Tom's battle poses\""
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Added with build guardfps1: takes 4 and 5 failed on a bug, not on your video."
+    }
+   ]
   }
  ],
  "sessions": [

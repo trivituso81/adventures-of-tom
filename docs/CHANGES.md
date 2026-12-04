@@ -1,3 +1,6 @@
+## guardfps1 (2026-12-04): a guard video from a 24 pictures a second camera cuts instead of failing
+
+Card c-guardfps1. Tom (12-04 15:31): "That check is stupid because the guard animation was fine". It was: the motion check passed. The guard marks (`guard_marks` in `tools/guidegen/recipe.py`) are counted in pictures at 30 a second, but the baker counts the video's own pictures, so Tom's 24 a second, 3 second upload (take 4 and 5) asked for picture 82 of 73, the baker stopped with "list index out of range", and the row said "The video hardly moves." `bake_args` now scales a guard's marks by the video's picture rate over 30. A 30 a second video is unchanged. Checked on his real upload: take 4 now cuts to 34 pictures (0 to 66 step 2, hold 16, lowering 48). Tests: `take_test.py`, `worker_test.py`. The full game test was skipped under the Battle Guide rule; nothing under `engine/`, `data/clips/` or `art/` changed. Not changed: the X9 words still cover a cut that fails for another reason.
 ## guideuse-47446814763 (2026-12-04): Dodge (tom), Getting hit (tom), Idle (standing and breathing) (tom), Knocked out (tom), Running in (tom), Victory (tom) now plays a video chosen in the Battle Guide
 
 Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.
