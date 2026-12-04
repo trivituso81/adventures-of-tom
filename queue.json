@@ -8642,7 +8642,7 @@
    "run": 47435597704,
    "fal": null,
    "tries": 1,
-   "cost": 0.0,
+   "cost": 0,
    "why": "",
    "do": "",
    "result": {
@@ -8660,7 +8660,7 @@
       "dodge_forward"
      ],
      "vision_ran": false,
-     "spent": 0.0,
+     "spent": 0,
      "error": null,
      "words": "The clip gate flags this take: dodge_forward: the body goes forward 15% of the height (should go back or to the side)."
     },
@@ -8691,7 +8691,7 @@
    "run": 47435597704,
    "fal": null,
    "tries": 1,
-   "cost": 0.0,
+   "cost": 0,
    "why": "",
    "do": "",
    "result": {
@@ -8705,7 +8705,7 @@
      "reasons": [],
      "faults": [],
      "vision_ran": false,
-     "spent": 0.0,
+     "spent": 0,
      "error": null,
      "words": "The clip gate found nothing wrong (the measured checks only; the look check did not run)."
     },
@@ -8716,6 +8716,35 @@
    "dry": false,
    "replay": "uploads/vid-body-tom-ko-t4-1796422319.mp4",
    "id": "v-body-tom-ko-t4",
+   "kind": "video",
+   "flip": false
+  },
+  "v-body-tom-run-t3": {
+   "lane": "vid",
+   "anim": "body:tom:run",
+   "who": "tom",
+   "take": 3,
+   "route": "own",
+   "prompt": "",
+   "promptRev": 0,
+   "start": "",
+   "note": "Your own video",
+   "cap": 0,
+   "at": "2026-12-04T22:12:38Z",
+   "state": "queued",
+   "since": "2026-12-04T22:12:38Z",
+   "run": 0,
+   "fal": null,
+   "tries": 0,
+   "cost": 0,
+   "why": "",
+   "do": "",
+   "result": null,
+   "use": null,
+   "left": false,
+   "dry": false,
+   "replay": "uploads/vid-body-tom-run-t3-1796422355.mp4",
+   "id": "v-body-tom-run-t3",
    "kind": "video",
    "flip": false
   }
