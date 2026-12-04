@@ -13326,7 +13326,7 @@
    "id": "c-v12overpep",
    "tag": "v12overpep",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "night": false,
    "title": "Battle v12.1 Stage B: Overpep on the 120 Core Skills",
@@ -13357,6 +13357,14 @@
     {
      "d": "2026-12-04",
      "t": "Built as build v12overpep. Route of Stage C checked: Sonnet 5.5 at xhigh (not auto), so the hand start is the Tom card t-start-v12ledger, which holds the exact text."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as v12overpep: Battle spec v12.1 Stage B: Overpep, a pill on the move's scroll that spends 2 more Pep for a wider or stronger version of any Core Skill"
     }
    ],
    "prompt": {
@@ -13371,9 +13379,10 @@
    "auto": true,
    "started_at": "2026-12-04T16:41:08+00:00",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukEZa4TnHopt2REwVoc",
+    "url": "https://claude.ai/code/session_01RXeukEZa4TnHopt2REwVoc",
     "opening": "started by START"
-   }
+   },
+   "done": "2026-12-04"
   },
   {
    "id": "t-combos-calls",
@@ -13418,7 +13427,7 @@
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukEZa4TnHopt2REwVoc",
     "opening": "not started"
    },
    "prompt": {
@@ -13466,6 +13475,19 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukEZa4TnHopt2REwVoc",
+   "title": "Battle v12.1 Stage B: Overpep on the 120 Core Skills",
+   "first": "2026-12-04T17:42:10Z",
+   "last": "2026-12-04T17:42:35Z",
+   "tags": [
+    "v12overpep"
+   ],
+   "cards": [
+    "c-v12overpep",
+    "c-v12ledger"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukEdcPyGScCQEwoFWg3",
    "title": "Battle combos: ingest the new combos spec into the stages",
@@ -20369,168 +20391,6 @@
     "c-gatezero",
     "t-gatezero-decide"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDYWGobqKMTx2h2wbX",
-   "title": "Test the new START tasks",
-   "first": "2026-11-20T17:42:06Z",
-   "last": "2026-11-20T17:42:59Z",
-   "tags": [
-    "startmore-test"
-   ],
-   "cards": [
-    "c-startmore-test"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDtpA6B8jjsrewNUSg",
-   "title": "Fix: Play the new chapter 1 opening in the taxi office",
-   "first": "2026-11-20T17:31:37Z",
-   "last": "2026-11-20T17:35:39Z",
-   "tags": [
-    "fix-gem-canon01play-2"
-   ],
-   "cards": [
-    "c-fix-gem-canon01play-2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDhtanvcF1mSR4hV1C",
-   "title": "Painted gate layer for locked and open doors and gates",
-   "first": "2026-11-20T16:30:40-08:00",
-   "last": "2026-11-20T17:34:59-08:00",
-   "tags": [
-    "idea-searchthrough"
-   ],
-   "cards": [
-    "c-idea-searchthrough"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDQX4RSnRr3Nh858L3",
-   "title": "Fix: Watch the new muffin theft in Deedee's kitchen",
-   "first": "2026-11-20T17:20:45Z",
-   "last": "2026-11-20T17:28:08Z",
-   "tags": [
-    "fix-heist1play-4"
-   ],
-   "cards": [
-    "c-fix-heist1play-4"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGidKHGEzvhoUBytRY",
-   "title": "Effects Lab: every effect on people in the overworld, what triggers it, and a preview in Admin",
-   "first": "2026-11-20T17:13:10Z",
-   "last": "2026-11-20T17:20:18Z",
-   "tags": [
-    "idea-reviewwhatever"
-   ],
-   "cards": [
-    "c-idea-reviewwhatever"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHFSEVSn8L6ETAbMyy",
-   "title": "Listening and thinking poses for chapter 1 conversations",
-   "first": "2026-11-20T17:18:58Z",
-   "last": "2026-11-20T17:18:58Z",
-   "tags": [],
-   "cards": [
-    "c-idea-implementlisteni"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDNJ7iWP5DDvKaTnnD",
-   "title": "Rebuild Grace's other slowed lines from your takes",
-   "first": "2026-11-20T17:07:12Z",
-   "last": "2026-11-20T17:17:26Z",
-   "tags": [
-    "gracevoice-rest"
-   ],
-   "cards": [
-    "c-gracevoice-rest"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEr3zRmZS5WgoQeWYc",
-   "title": "Fix: Play the new chapter 1 opening in the taxi office",
-   "first": "2026-11-20T17:10:49Z",
-   "last": "2026-11-20T17:15:19Z",
-   "tags": [
-    "fix-gem-canon01play"
-   ],
-   "cards": [
-    "c-fix-gem-canon01play"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHEF3hQwx7ezVDQiTG",
-   "title": "Voice and Script takes through repo secrets",
-   "first": "2026-11-20T16:29:59-08:00",
-   "last": "2026-11-20T17:09:40-08:00",
-   "tags": [
-    "keysecrets3"
-   ],
-   "cards": [
-    "c-keysecrets3"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFkMDqBpY62nm7AFcf",
-   "title": "Purge Rhubarb Crisp from the game everywhere",
-   "first": "2026-11-20T17:06:55Z",
-   "last": "2026-11-20T17:06:56Z",
-   "tags": [],
-   "cards": [
-    "c-gem-pillar-rhubarb"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukChbC4gn9f31vtsM1u",
-   "title": "Fix: Generate and approve the 4 Hollow wrapper trail",
-   "first": "2026-11-20T16:32:26-08:00",
-   "last": "2026-11-20T17:05:07-08:00",
-   "tags": [
-    "fix-hollowtrail1-picsa",
-    "art",
-    "fix-hollowtrail1-pics"
-   ],
-   "cards": [
-    "c-fix-hollowtrail1-pics"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFoxXD931LCAqGvJbU",
-   "title": "GENERATE VIDEO: fix stuck button and let Tom review",
-   "first": "2026-11-20T16:36:43-08:00",
-   "last": "2026-11-20T17:00:08-08:00",
-   "tags": [
-    "clipstuck1"
-   ],
-   "cards": [
-    "c-clipstuck1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGHf9rQ5BiGnCpm8zm",
-   "title": "Probe: Sonnet high START route, second",
-   "first": "2026-11-20T16:54:56-08:00",
-   "last": "2026-11-20T16:54:56-08:00",
-   "tags": [],
-   "cards": [
-    "c-probe-sonnet-high2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDCoc8BuDZqMqQE7bc",
-   "title": "Probe: Opus medium START route",
-   "first": "2026-11-20T16:54:00-08:00",
-   "last": "2026-11-20T16:54:00-08:00",
-   "tags": [],
-   "cards": [
-    "c-probe-opus"
-   ]
   }
  ],
  "seen": {
@@ -20672,8 +20532,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "e88e1b0a0a87c492e1af18e218e4dea3aa7da76e",
- "synced_at": "2026-12-04T16:49:33+00:00",
+ "synced": "3a416c57c7b4063db165f9f8cd5076a0ec269217",
+ "synced_at": "2026-12-04T17:43:32+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
