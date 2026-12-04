@@ -6,7 +6,7 @@
 #                     python3 tools/b3_test.py s5         only the stage 5a section (Rank 5 on The Big One: the four Capstones, the free Skill, Traits and Quirks), about 3 min
 #                     python3 tools/b3_test.py s8         only the stage 8 section (video clips: idle loops, clip moves on the impact frame, The Big One's acts, body states, the fallback), about 4 min
 #                     python3 tools/b3_test.py s16        only the stage 16 section (Tombo skins: the skin's name on the tray and the screen at a Full Super Tag Team, the recorded lines, portrait and landscape), about 1 min
-#                     python3 tools/b3_test.py s21        only the stage 21 section (Casual Mode: the Freelancer chip locked at Rank 4 and open at Rank 5, its Basic and two Secondary Vibes, a Lab fight in it, portrait and landscape), about 2 min
+#                     python3 tools/b3_test.py s21        only the stage 21 section (Casual Mode: the Freelancer chip locked at Rank 4 and open at Rank 5, its On and Off switch, the 3 MINOR picks and the second Basic, a Lab fight in it, portrait and landscape), about 2 min
 #                     python3 tools/b3_test.py s7         only the stage 7 section (Rose Mode: pictures, preview, the recommended move, keys and pad), about 2 min
 # Env: CHROMIUM = chromium binary (optional), SEED = the fight's seed (default 7), OUT = folder for the sheets (default tools/shots).
 #
@@ -723,6 +723,9 @@ def s5b(pg): return pg.evaluate("""()=>{ const F=B3.F,f=F.foes[0],I=f.intent,P={
     tom:Object.keys(P.tom.st),grace:Object.keys(P.grace.st),haz:B3.view.haz.map(h=>h.id),hazText:F.hazards.map(h=>h.id),
     chips:[...document.querySelectorAll('#b3-cards .pc')].map(e=>[...e.querySelectorAll('.st')].map(x=>x.textContent)),
     cards:[...document.querySelectorAll('#b3-cards .pc')].map(e=>!!e.querySelector('.nx')),log:B3.log.slice(-60).join(' | ')}; }""")
+# v12ledger: from Rank 5 a Core Skill plays Path A, and Path A of "Hold On, It's Paused!", Bedazzle-Gun Glue Trap and Fort Lamby changes the mark, the hazard or the fort it lays,
+# so the row it puts is `<id>_fA` (engine/b3-fork.js b3FkVariant). `hasid` is true for the id or for its path copy.
+def hasid(L,i): return any(k==i or k.startswith(i+'_f') for k in L)
 def stage5b(pg,lab,landscape=False):
     S='stage 5b'+(' landscape' if landscape else '')+': '; caps=[]; idx=lab.index('new6')
     rot=landscape and pg.evaluate("()=>layout.rotated")
@@ -758,23 +761,23 @@ def stage5b(pg,lab,landscape=False):
     # "Hold On, It’s Paused!", then the boss attacks into it
     if not turn_of(pg,'tom',S): return
     n0=len(s5b(pg)['acts']); use(pg,'"Hold On, It’s Paused!"'); wait_cmd(pg); pg.wait_for_timeout(300); v=s5b(pg); caps.append(shot(pg))
-    need('winged_shell' in v['foe'],f"the shell should be on the boss: {v['foe']}")
+    need(hasid(v['foe'],'winged_shell'),f"the shell should be on the boss: {v['foe']}")
     for _ in range(8):
         v=s5b(pg)
         if len(v['acts'])>n0: break
         pg.evaluate(S5_PREP); basic(pg); aim(pg,None); wait_cmd(pg); pg.wait_for_timeout(300)
     pg.wait_for_timeout(1200); v=s5b(pg); caps.append(shot(pg))
-    need('winged_shell' not in v['foe'] and 'Paused!' in v['log'],f"the Paused mark should have blasted the boss and been used up (v12kitsb renamed Winged Shell to Paused): {v['foe']} {v['log'][-300:]}")
+    need(not hasid(v['foe'],'winged_shell') and 'Paused!' in v['log'],f"the Paused mark should have blasted the boss and been used up (v12kitsb renamed Winged Shell to Paused): {v['foe']} {v['log'][-300:]}")
     # Grace: Bedazzle-Gun Glue Trap, then the boss gets stuck
     if not turn_of(pg,'grace',S): return
     n0=len(s5b(pg)['acts']); use(pg,'Bedazzle-Gun Glue Trap'); wait_cmd(pg); pg.wait_for_timeout(300); v=s5b(pg); f=shot(pg); caps.append(f); f.save(os.path.join(OUT,'b3-s5b-glue-portrait.png'))
-    need('glue_trap' in v['haz'] and 'glue_trap' in v['hazText'],f"the Glue Trap should be on the floor and on screen: {v['haz']}")
+    need(hasid(v['haz'],'glue_trap') and hasid(v['hazText'],'glue_trap'),f"the Glue Trap should be on the floor and on screen: {v['haz']}")
     for _ in range(8):
         v=s5b(pg)
         if len(v['acts'])>n0: break
         pg.evaluate(S5_PREP); basic(pg); aim(pg,None); wait_cmd(pg); pg.wait_for_timeout(300)
     pg.wait_for_timeout(1200); v=s5b(pg); caps.append(shot(pg))
-    need('fatigue' in v['foe'] and 'gets stuck in the glue trap' in v['log'],f"the boss should be caught in the glue and Fatigued: {v['foe']} {v['log'][-300:]}")
+    need('fatigue' in v['foe'] and ('gets stuck in the glue trap' in v['log'] or 'gets stuck in the rhinestone spikes' in v['log']),f"the boss should be caught in the glue and Fatigued: {v['foe']} {v['log'][-300:]}")
     # Makeover (Grace) and Konami Code (Tom)
     if not turn_of(pg,'grace',S): return
     use(pg,'Masterpiece Portrait Makeover'); wait_cmd(pg); pg.wait_for_timeout(300); v=s5b(pg); need('razzle_weak' in v['foe'],f"Makeover should leave Razzle Weakness on the boss: {v['foe']}"); caps.append(shot(pg))
@@ -786,7 +789,7 @@ S5C_BOOK="""()=>{ const B=b3LabReset(5),Q={rose:['mint_condition_backup','emerge
   for(const id of ['rose']) b3SetMain(id,B[id],B[id].pocket);   // v12.1: Registered Nut is Deedee's first Vibe now, so only Rose changes her Main
   for(const id in Q) Q[id].forEach((q,i)=>b3SetQuirk(id,B[id],i,q)); b3LabSave(); return Object.keys(Q).map(id=>B[id].main+':'+B[id].quirks.join('+')); }"""
 def s5c(pg): return pg.evaluate("""()=>{ const F=B3.F,P={}; for(const p of F.party) P[p.id]=p; const f=F.foes[0];
-  return {shield:F.party.map(p=>(p.shields||[]).reduce((a,x)=>a+x.amt,0)),fort:F.party.map(p=>!!p.st.pillow_fort),jacket:F.party.map(p=>!!p.st.jacket),
+  return {shield:F.party.map(p=>(p.shields||[]).reduce((a,x)=>a+x.amt,0)),fort:F.party.map(p=>Object.keys(p.st).some(k=>k==='pillow_fort'||k.startsWith('pillow_fort_f'))),jacket:F.party.map(p=>!!p.st.jacket),
     foe:Object.keys(f.st),later:F.later.length,rosePep:P.rose.pep,deedeePep:P.deedee.pep,log:B3.log.slice(-60).join(' | ')}; }""")
 def stage5c(pg,lab,landscape=False):
     S='stage 5c'+(' landscape' if landscape else '')+': '; caps=[]; idx=lab.index('new6')
@@ -1102,7 +1105,7 @@ def stage9c(pg,lab,landscape=False):
     need(pg.evaluate("()=>!document.querySelector('#m2 .m2-pool')"),'locking the split should hide the pool')
     pg.evaluate("()=>{ m2CloseNew(); }"); pg.wait_for_timeout(300)
 def stage21(pg,lab,landscape=False):
-    """Stage 21: Casual Mode ("Freelancer") on the Vibes page and in a Lab fight, portrait and landscape. Locked at Rank 4, open at Rank 5."""
+    """Stage 21: Casual Mode ("Freelancer" card) on the Vibes page and in a Lab fight, portrait and landscape. Locked at Rank 4, open at Rank 5. v12ledger shape: it is a switch (On or Off) on a real Primary Vibe; the other two Vibes feed 3 MINOR picks."""
     S='stage 21'+(' landscape' if landscape else '')+': '; caps=[]
     rot=landscape and pg.evaluate("()=>layout.rotated")
     R=lambda f: f.rotate(90,expand=True) if rot else f
@@ -1116,21 +1119,23 @@ def stage21(pg,lab,landscape=False):
     st=pg.evaluate("()=>({free:!!document.querySelector('#m2 .m2-vcard.free'),open:!!document.querySelector('#m2 .m2-fcount.open'),rank:b3LabRank()})")
     need(st['free'] and st['open'] and st['rank']==5,f'at Rank 5 the Freelancer card should be open: {st}')
     pg.click('#m2 [data-k="vc-freelancer"]'); pg.wait_for_timeout(400); caps.append(R(shot(pg)))
-    d=pg.evaluate("()=>({txt:document.querySelector('#m2 .m2-kit')?document.querySelector('#m2 .m2-vibes, #m2').innerText:'',kr:document.querySelectorAll('#m2 .m2-kit .m2-kr').length,main:!!document.querySelector('#m2 [data-k=main-freelancer]'),pickers:document.querySelectorAll('#m2 .m2-frs').length,sub:(document.querySelector('#m2 .m2-sub')||{}).innerText})")
-    need(d['kr']==3 and d['main'] and d['pickers']==0 and d['sub']=='Casual Mode',f'Freelancer, not yet Primary, should list the three Traits and offer Primary on its card only: {d}')
+    m0=pg.evaluate("()=>b3LabBook().tom.main")
+    d=pg.evaluate("()=>({kr:document.querySelectorAll('#m2 .m2-kit .m2-kr').length,main:!!document.querySelector('#m2 [data-k=main-freelancer]'),off:!!document.querySelector('#m2 [data-k=off-freelancer]'),pickers:document.querySelectorAll('#m2 [data-m2=minor]').length,sub:(document.querySelector('#m2 .m2-sub')||{}).innerText})")
+    need(d['main'] and d['off'] and d['sub']=='Casual Mode' and d['kr']==3,f'the Casual Mode page should list the three Traits and offer On and Off: {d}')
     pg.click('#m2 [data-k="main-freelancer"]'); pg.wait_for_timeout(500)
-    b=pg.evaluate("()=>{ const L=b3LabBook().tom; return {main:L.main,p:L.pocket,p2:L.pocket2,basic:L.basic,pickers:document.querySelectorAll('#m2 .m2-frs').length,names:[...document.querySelectorAll('#m2 .m2-vcard')].map(e=>e.innerText.replace(/\\s+/g,' ')).join(' | ')}; }")
-    need(b['main']=='freelancer' and b['p']=='tom_flier' and b['p2']=='tom_gamer' and b['pickers']==3,f'Make it Primary should put Tom in Casual Mode with his old Vibes as Secondary: {b}')
+    b=pg.evaluate("()=>{ const L=b3LabBook().tom; return {main:L.main,casual:L.casual,p:L.pocket,p2:L.pocket2,n:b3MinorList('tom',L).length,rows:document.querySelectorAll('#m2 [data-m2=minor]').length,sec:document.querySelectorAll('#m2 .m2-vcard .m2-seg.pocket[disabled]').length}; }")
+    need(b['main']==m0 and b['casual'] is True and b['p'] and b['p2'] and b['p']!=b['p2'] and b['n']==3 and b['rows']==8 and b['sec']==2,f'Casual On should keep the Primary Vibe, make the other two Minor and pick 3 Skills from their 8: {b}')
     caps.append(R(shot(pg)))
-    other=pg.evaluate("()=>b3Basics('tom').find(x=>x!==b3LabBook().tom.basic)")
-    pg.click(f'#m2 [data-k="fb-{other}"]'); pg.wait_for_timeout(300)
-    pg.click('#m2 [data-k="fp1-tom_baker"]'); pg.wait_for_timeout(300)
-    b=pg.evaluate("()=>{ const L=b3LabBook().tom; return {basic:L.basic,p:L.pocket,p2:L.pocket2,on:[...document.querySelectorAll('#m2 .m2-frs .m2-seg.on')].length}; }")
-    need(b['basic']==other and b['p2']=='tom_baker' and b['p']=='tom_flier' and b['on']==3,f'the Basic and second Secondary Vibe pickers should save: {b}')
+    other=pg.evaluate("()=>b3Basics('tom').find(x=>x!==B3_VIBES[b3LabBook().tom.main].basic)")
+    pg.click(f'#m2 [data-k="xb-{other}"]'); pg.wait_for_timeout(300)
+    sk=pg.evaluate("()=>{ const L=b3LabBook().tom; return b3MinorOpen('tom',L).find(x=>!b3MinorList('tom',L).includes(x)); }")
+    pg.click(f'#m2 [data-k="xp-{sk}"]'); pg.wait_for_timeout(300)
+    b=pg.evaluate("()=>{ const L=b3LabBook().tom; return {basic:L.basic,picks:b3MinorList('tom',L),shown:[...document.querySelectorAll('#m2 .m2-xp.on, #m2 [data-m2=minor].on')].length}; }")
+    need(b['basic']==other and sk in b['picks'] and len(b['picks'])==3,f'the second Basic and a fourth pick (taking the oldest) should save: {b} want {other} {sk}')
     caps.append(R(shot(pg)))
-    # the header stats carry no Lean bonus in Casual Mode (the same numbers as a Vibe with no Lean)
-    hp=pg.evaluate("()=>{ const m=m2Who(),L=m2Loadout(m); const a=m2Stats(m).hp; L.main='tom_flier'; const b=m2Stats(m).hp; L.main='freelancer'; return {a,b}; }")
-    need(hp['a']<=hp['b'],f'Casual Mode has no Lean, so its Health is not above a Lean Vibe: {hp}')
+    # Casual Mode keeps the Primary Vibe's Lean, so the header stats are the same as with it off
+    hp=pg.evaluate("()=>{ const m=m2Who(),L=m2Loadout(m); const a=m2Stats(m).hp; L.casual=false; const b=m2Stats(m).hp; L.casual=true; return {a,b}; }")
+    need(hp['a']==hp['b'],f'Casual Mode keeps the Lean, so its Health is the same as with it off: {hp}')
     pg.evaluate("()=>{ m2CloseNew(); }"); pg.wait_for_timeout(300)
     # a Lab fight in Casual Mode
     pg.evaluate("()=>{ splash.active=false; document.getElementById('splash').hidden=true; }")
@@ -1139,26 +1144,27 @@ def stage21(pg,lab,landscape=False):
         if who(pg)=='tom': break
         pg.evaluate("()=>{ const p=b3Auto(B3.F,B3.actor); b3Commit(p.skill,p.target); }"); wait_cmd(pg); pg.wait_for_timeout(200)
     need(who(pg)=='tom',"never reached Tom's turn")
-    f=pg.evaluate("()=>{ const t=B3.F.party.find(p=>p.id==='tom'); return {vibe:t.vibe,lean:t.lean,traits:t.traits.length,basic:B3.deck.find(e=>e.grp==='basic').id,want:t.basic,groups:[...new Set(B3.deck.filter(e=>e.menu==='moves'&&!e.ruckus&&e.grp!=='basic'&&e.grp!=='any').map(e=>e.grp))]}; }")
-    need(f['vibe']=='freelancer' and f['lean'] is None and f['traits']==3 and f['basic']==f['want']==other,f'the fight should use Casual Mode and the picked Basic: {f}')
-    need(f['groups']==['pocket'],f'every Skill of a Freelancer comes through a Pocket Vibe: {f}')
+    f=pg.evaluate("()=>{ const t=B3.F.party.find(p=>p.id==='tom'); return {vibe:t.vibe,casual:t.casual,lean:t.lean,want:B3_VIBES[t.vibe].lean,traits:t.traits.length,basic:B3.deck.find(e=>e.grp==='basic').id,mainBasic:B3_VIBES[t.vibe].basic,minor:t.pocketSkills.length,groups:[...new Set(B3.deck.filter(e=>e.menu==='moves'&&!e.ruckus&&e.grp!=='basic'&&e.grp!=='any').map(e=>e.grp))].sort()}; }")
+    need(f['vibe']==m0 and f['casual'] and f['lean']==f['want'] and f['lean'] and f['traits']==3 and f['basic']==f['mainBasic'],f'the fight should use the Primary Vibe with its Lean and all three Traits: {f}')
+    need(f['groups']==['main','pocket'] and f['minor']==4,f'the Skills are the Primary Vibe\'s and the MINOR picks (3 and the second Basic): {f}')
     caps.append(R(shot(pg)))
-    pg.click('#b3-cards .pc[data-i="1"]'); pg.wait_for_timeout(300); pg.keyboard.press('KeyI'); pg.wait_for_timeout(300)
+    pg.click('#b3-cards .pc[data-i="1"]'); pg.wait_for_timeout(300)
+    if pg.evaluate("()=>!B3.sheet"): pg.keyboard.press('KeyI'); pg.wait_for_timeout(300)   # a tap on a card already opens the list; I would close it again
     inf=pg.evaluate("()=>document.getElementById('b3-sheet').textContent")
-    need('Freelancer' in inf and 'No Lean' in inf and 'Priority Boarding' in inf and "Gamer's Intuition" in inf.replace('\u2019',"'"),f'tapping Tom should name Freelancer and all three Traits: {inf[:260]}')
+    need('Priority Boarding' in inf and "Gamer's Intuition" in inf.replace('\u2019',"'"),f'tapping Tom should name all three Traits: {inf[:260]}')
     caps.append(R(shot(pg)))
     pg.keyboard.press('Escape'); pg.wait_for_timeout(150); pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
     for _ in range(80):
         if pg.evaluate("()=>B3.ui")=='done': break
         pg.evaluate("()=>{ const p=b3Auto(B3.F,B3.actor); b3Commit(p.skill,p.target); }"); wait_cmd(pg,60000); pg.wait_for_timeout(120)
-    won=pg.evaluate("()=>({over:B3.F.over,vp:b3LabBook().tom.vp,main:b3LabBook().tom.main})")
-    need(won['over']=='win' and won['main']=='freelancer' and set(won['vp'].values())=={750},f'the win should leave Casual Mode on and give it no Vibe Points: {won}')
+    won=pg.evaluate("()=>({over:B3.F.over,vp:b3LabBook().tom.vp,main:b3LabBook().tom.main,casual:b3LabBook().tom.casual})")
+    need(won['over']=='win' and won['main']==m0 and won['casual'] is True and set(won['vp'].values())=={750},f'the win should leave Casual Mode on and give it no Vibe Points: {won}')
     pg.click('#b3-exit'); pg.wait_for_timeout(500)
-    # back out: Primary on a real Vibe's card makes it Primary again
+    # back out: Off on the Casual Mode card
     pg.evaluate("()=>{ const el=document.getElementById('splash'); el.hidden=false; el.classList.remove('out'); splash.active=true; splashSetMode('lab'); m2OpenLab(); M2.who='tom'; m2Render(); }"); pg.wait_for_timeout(400)
-    pg.click('#m2 [data-k="main-tom_gamer"]'); pg.wait_for_timeout(400)
-    b=pg.evaluate("()=>{ const L=b3LabBook().tom; return {main:L.main,p:L.pocket,p2:L.pocket2,basic:L.basic}; }")
-    need(b['main']=='tom_gamer' and b['p2'] is None and b['basic'] is None and b['p'] not in (None,'tom_gamer'),f'Primary on Gamer Geek should leave Casual Mode cleanly: {b}')
+    pg.click('#m2 [data-k="off-freelancer"]'); pg.wait_for_timeout(400)
+    b=pg.evaluate("()=>{ const L=b3LabBook().tom; return {main:L.main,casual:L.casual,p:L.pocket,p2:L.pocket2,basic:L.basic}; }")
+    need(b['main']==m0 and b['casual'] is False and b['p2'] is None and b['basic'] is None and b['p'] not in (None,m0),f'Off should leave Casual Mode cleanly, with one Primary and one Secondary Vibe: {b}')
     caps.append(R(shot(pg)))
     pg.evaluate("()=>{ m2CloseNew(); b3LabReset(); }"); pg.wait_for_timeout(300)
     sheet(caps,3,os.path.join(OUT,'b3-s21'+('-land' if landscape else '')+'.png'),scale=.5)

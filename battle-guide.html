@@ -940,7 +940,7 @@ function rulesTopics(){
     +'<tr><td><b>Detonation</b></td><td>Hit a Primed monster with the right second flavor: a bonus effect, +'+P.detonation+' Pep, pips off.</td></tr>'
     +'<tr><td><b>Composure</b></td><td>Elites and bosses have pips. At 0 they are Flustered: sent to the back of the bar and take '+pct(C.flusteredTaken)+' more damage.</td></tr>'
     +'<tr><td><b>Ruckus</b></td><td>Shared gauge. '+K.doubleTeam+'%: Tag Team. '+K.full+'%: Full Super Tag Team.</td></tr>'
-    +'<tr><td><b>Vibes</b></td><td>Each person wears a Main Vibe and a Pocket Vibe, plus 2 Quirks. Vibes rank up 1 to 5 with Vibe Points.</td></tr></table>'
+    +'<tr><td><b>Vibes</b></td><td>Each person wears a Main Vibe, picks Core Skills from one other Vibe with the Extra Vibes Picker (from chapter 7), and has 2 Quirks. Vibes rank up 1 to 5 with Vibe Points.</td></tr></table>'
     +'<h3>Where to play it</h3>'+li(['<b>Battle Lab</b>: SOLO (anyone alone, every move open), '+(typeof B3_LAB!=='undefined'?B3_LAB.length:'the')+' test fights, and VIBES AND RANKS to set loadouts. <a href="battle-lab.html">Open the Battle Lab</a>.',
       '<b>Story</b>: chapter'+(B3_STORY.chapters.length===1?' ':'s ')+B3_STORY.chapters.join(', ')+' plays on the new battle (ADMIN &gt; Battle system &gt; Story battles).'+(planOf('chapter').length?' The rest is planned: see <a href="#rules/coming">What is coming</a>.':''),
       '<b>From this guide</b>: the In a fight button beside a move or a monster attack opens the game at a test fight on the new battle with that move used first.',
@@ -1012,13 +1012,15 @@ function rulesTopics(){
   T.push({id:'vibes',title:'Vibes, Ranks and Quirks',sub:'How the family grows',html:()=>
     li(['A <b>Vibe</b> is a job: a Trait, a Basic, two Skills, a Grand Capstone and two Quirks.',
      '<b>Main Vibe</b>: gives its Trait, its Basic, its unlocked Skills and its Lean.',
-     '<b>Pocket Vibe</b>: adds a second Vibe\'s unlocked Skills only (not its Basic or Trait).',
+     '<b>Extra Vibes Picker</b> (from chapter 7): pick '+R.minor.pick+' Core Skills of one other unlocked Vibe, and switch that Vibe\'s Basic on as a second Basic. They show under MINOR on the move list; MAIN holds at most 7 rows. No Trait comes with it.',
+     '<b>Casual Mode</b> (every Vibe mastered): keeps the Main Vibe\'s Lean and Capstone, turns on all three Traits and picks '+R.casual.minorPick+' MINOR Core Skills from either other Vibe.',
+     '<b>Two stars</b> (Rank '+U.stars2+'): each Core Skill\'s damage, healing and shields are '+Math.round((R.stars.pot-1)*100)+'% bigger. <b>Paths</b> (Rank '+U.fork+'): each Core Skill has Path A (the default) and Path B, switched in the Vibes page outside battle.',
      '<b>'+R.quirkSlots+' Quirk slots</b>: any Quirks the person has unlocked, from any of their Vibes.',
      'Set them in the pause menu &gt; VIBES, or Battle Lab &gt; VIBES AND RANKS.',
-     'After every fight everyone earns Vibe Points (VP). The Main Vibe earns all of it, the Pocket Vibe '+pct(R.pocketVp)+'.',
+     'After every fight everyone earns Vibe Points (VP). The Main Vibe earns all of it, the Vibe of the Extra Vibes Picker '+pct(R.pocketVp)+'.',
      'The Battle Lab starts every Vibe at Rank '+R.labRank+'.'])
     +'<table><tr><th>Rank</th><th>VP</th><th>Unlocks</th></tr>'
-    +R.rankVp.map((vp,i)=>{const r=i+1,u=Object.keys(U).filter(k=>U[k]===r).map(k=>({trait:'Trait',basic:'Basic',s1:'Skill 1',s2:'Skill 2',quirkA:'Quirk A',cap:'Grand Capstone',quirkB:'Quirk B'}[k]));if(R.subtitleRank.includes(r))u.push('new Subtitle');return '<tr><td><b>'+r+(r===R.rankVp.length?' &#9733;':'')+'</b></td><td>'+vp+'</td><td>'+u.join(', ')+'</td></tr>';}).join('')+'</table>'
+    +R.rankVp.map((vp,i)=>{const r=i+1,u=Object.keys(U).filter(k=>U[k]===r).map(k=>({trait:'Trait',basic:'Basic',s1:'Skill 1',s2:'Skill 2',s3:'Skill 3',s4:'Skill 4',quirkA:'Quirk A',cap:'Grand Capstone',quirkB:'Quirk B',overpep:'Overpep',stars2:'two stars',fork:'Path A and B'}[k]));if(R.subtitleRank.includes(r))u.push('new Subtitle');return '<tr><td><b>'+r+(r===R.rankVp.length?' &#9733;':'')+'</b></td><td>'+vp+'</td><td>'+u.join(', ')+'</td></tr>';}).join('')+'</table>'
     +'<h3>Leans (Main Vibe only)</h3><table>'+Object.values(B3_LEANS).map(l=>'<tr><td><b>'+esc(l.name)+'</b></td><td>'+esc(l.desc)+'</td></tr>').join('')+'</table>'});
   T.push({id:'tips',title:'What the game tells you',sub:'The tips shown during fights',html:()=>{
     const t=B3_STORY.tips||{};return '<p class="hint">Fact: these are the tips the game shows in the message line, word for word.</p>'
@@ -1057,7 +1059,7 @@ function familyHtml(id){
   ['s1','s2','s3','s4','cap'].forEach((k,i)=>{const sid=v.skills[i];if(!sid)return;const row=B3_SKILLS[sid];
     h+=row?moveCard('skill',SLOT[k][0],row,rankOf(k),row.soon?'':'move:'+sid):'<div class="card plan"><div class="k">'+SLOT[k][0]+' · '+pbadge+' not in the game yet</div><h4>'+esc((typeof B3_SOON!=='undefined'&&B3_SOON||{})[sid]||words(sid))+'</h4></div>';});
   h+='<h3>Quirks</h3>'+v.quirks.map((q,i)=>moveCard('quirk','Quirk '+'AB'[i],B3_QUIRKS[q],rankOf(i?'quirkB':'quirkA'))).join('');
-  if(v.counter) h+='<div class="card"><div class="k">Counter</div><h4>'+esc(v.counter.name)+'</h4><p>Counts up to '+v.counter.max+'. It shows as a number on '+esc(c.name)+'\'s portrait, and it comes along when this Vibe is in the Pocket.</p></div>';
+  if(v.counter) h+='<div class="card"><div class="k">Counter</div><h4>'+esc(v.counter.name)+'</h4><p>Counts up to '+v.counter.max+'. It shows as a number on '+esc(c.name)+'\'s portrait while this Vibe is the Main Vibe; a counter from another Vibe is in the tap list.</p></div>';
   const body=animsOf(id).filter(a=>a.kind==='state');
   if(body.length) h+='<h3>Body animations</h3>'+body.map(animRow).join('');
   h+='<p><button type="button" class="ghost" data-go="anims" data-id="'+id+'">All of '+esc(c.name)+'\'s animations</button></p>';

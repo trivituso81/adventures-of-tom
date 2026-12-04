@@ -248,7 +248,7 @@ function b3Set(o) {
 // A group of the deck: basic is the BASIC row, main the first Vibe, pocket the second, any (Pick-Me-Up) and ruckus (a Combo) a badge of their own; a Combo
 // shows only while it is highlighted (a Combo is chosen on the Combo bar's marks, b3RenderCombo). A free Skill's list is one Free section.
 // ================================================================================================================================
-const BL={x:null,actor:null,key:'',shown:false};
+const BL={x:null,actor:null,key:'',shown:false,tab:'main'};   // tab: which frame of the move list shows, 'main' or 'minor' (the pennant on its left edge, v12ledger)
 const blFR=c=>'<i class="fr '+c+'"></i>';
 const blStarArt='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7L12 17.4 5.8 21l1.6-7L2 9.3l7.1-.7z" fill="#fff1c2" stroke="#6b4518" stroke-width="1.3"/></svg>';
 const blHeart='<svg class="hrt" viewBox="0 0 18 16" aria-hidden="true"><path d="M9 15C2 10 1 6 1 4.5 1 2.5 2.8 1 4.8 1 6.6 1 8 2 9 3.4 10 2 11.4 1 13.2 1 15.2 1 17 2.5 17 4.5 17 6 16 10 9 15z" fill="#c8362c"/></svg>';
@@ -284,23 +284,34 @@ function blPartner(u) {
   const o=F.party.filter(p=>p!==u&&!p.ko),i=F.party.indexOf(u),n=F.party.slice(i+1).concat(F.party.slice(0,i)).find(p=>o.includes(p)); return n?n.name:u.name;
 }
 // What the list shows, as sections (the mock's sections()): [{badge|vibe,v,rows:[{i,x,free}]}].
-function blSections(u,free) {
+function blSections(u,free,tab) {
   const D=B3.deck,W=B3_FORECAST.badge,secs=[],mk=(i,x)=>({i,x,free:free?1:0});
   if(free) { const s={badge:W.free,rows:[]}; D.forEach((x,i)=>{ if(x.S) s.rows.push(mk(i,x)); }); return s.rows.length?[s]:[]; }
   // battlecmd1: the Combo list is one Combo section; the Items list one section per kind of item (Heal, Wake Up, Pep and Boost, Throw)
   if(B3.menu==='combo') { const s={badge:W.combo,rows:[]}; D.forEach((x,i)=>{ if(x.menu==='combo') s.rows.push(mk(i,x)); }); return s.rows.length?[s]:[]; }
   if(B3.menu==='items') return B3_ITEM_CATS.map(c=>({badge:B3_FORECAST.itCat[c],cat:c,rows:D.map((x,i)=>x.menu==='items'&&x.cat===c?mk(i,x):null).filter(Boolean)})).filter(s=>s.rows.length);
-  const casual=b3IsFree(u.vibe),V1=casual?u.pocket:u.vibe,V2=casual?u.pocket2:u.pocket;
-  const s1={vibe:1,v:b3VibeOf(V1),vid:V1,rows:[]},s2={vibe:2,v:V2?b3VibeOf(V2):null,vid:V2,rows:[]},any={badge:W.any,rows:[]},basic={badge:W.basic,rows:[]};
-  const ofSkill=id=>[V1,V2].find(v=>v&&B3_VIBES[v]&&B3_VIBES[v].skills.includes(id));
+  // v12ledger (spec 2.7): the list has two frames. MAIN: Pick-Me-Up, the Basic and the Main Vibe's Skills (7 rows at most). MINOR (from chapter 7): the Extra Vibes Picker's picks and the second Basic.
+  const minorV=[u.pocket,u.casual?u.pocket2:null].filter(v=>v&&B3_VIBES[v]),V1=u.vibe;
+  const s1={vibe:1,v:b3VibeOf(V1),vid:V1,rows:[]},any={badge:W.any,rows:[]},basic={badge:W.basic,rows:[]},ms=minorV.map(v=>({vibe:2,v:b3VibeOf(v),vid:v,rows:[]}));
+  const minorOf=id=>ms.find(s=>B3_VIBES[s.vid].skills.includes(id)||B3_VIBES[s.vid].basic===id)||ms[0];
   D.forEach((x,i)=>{
     if(x.menu&&x.menu!=='moves') return;
-    if(x.grp==='basic') basic.rows.push(mk(i,x));
+    if(blTabOf(x)==='minor') { const s=minorOf(x.S.id); if(s) s.rows.push(mk(i,x)); }
+    else if(x.grp==='basic') basic.rows.push(mk(i,x));
     else if(x.grp==='any') any.rows.push(mk(i,x));
-    else { const v=ofSkill(x.S.id)||(x.grp==='main'?V1:V2); (v===V1?s1:s2).rows.push(mk(i,x)); }
+    else s1.rows.push(mk(i,x));
   });
-  for(const s of [s1,s2]) s.locks=blLocked(u,s.vid);
-  const out=[any,basic,s1,s2]; return out.filter(s=>s.rows.length||s.locks&&s.locks.length);
+  s1.locks=blLocked(u,V1);
+  const out=tab==='minor'?ms:[any,basic,s1]; return out.filter(s=>s.rows.length||s.locks&&s.locks.length);
+}
+// Which frame of the list a move is on: the Extra Vibes Picker's picks and the second Basic are MINOR, everything else MAIN (b3DeckBuild's `grp`).
+const blTabOf=x=>x&&x.grp==='pocket'?'minor':'main';
+// Whether this member has a MINOR frame to switch to (from chapter 7, when the Minor Vibe's picks are on the list).
+const blHasMinor=u=>!!(u&&u.pocketSkills&&u.pocketSkills.length);
+// The pennant (spec 2.7): the same frame switches between the MAIN and the MINOR rows. A frame opens with nothing highlighted, as a turn does.
+function blSwitchTab() {
+  const u=B3.actor; if(!u||!B3.active||battle.state!=='command'||B3.ui!=='deck'||B3.menu!=='moves'||!blHasMinor(u)) return;
+  BL.tab=BL.tab==='minor'?'main':'minor'; B3.sel=-1; B3.over=null; B3.look=null; B3.note=''; B3.aimK=null; BL.shown=false; b3Sfx('select'); b3Render();
 }
 function b3RenderList() {
   const el=$('b3-list'),app=$('b3-app'); if(!el||!B3.F||!B3.view) return;
@@ -354,8 +365,11 @@ function b3RenderList() {
     const locks=(s.locks||[]).map(n=>'<div class="lock" aria-disabled="true"><span>'+btEsc(bxW(W.locked,{n}))+'</span></div>').join('');
     return '<div class="sec'+(s.vibe?' sv sv'+s.vibe+' rkd':' sb')+(s.cat?' itc':'')+'">'+spine+s.rows.map(r=>row(s,r)).join('')+locks+'</div>';
   };
-  const secs=blSections(u,free);
-  const ttl=wide?bxW(W.turnOf,{n:u.name}):u.name,frame='<div class="ttl" data-t="'+btEsc(ttl)+'">'+btEsc(ttl)+'</div>'+(free?'':'<button type="button" class="bk" data-back="1" aria-label="'+btEsc(W.back)+'"><i class="fr f-tag"></i><b>‹ '+btEsc(W.back)+'</b></button>')+'<div class="pnl">'+blFR('f-wood')+'<div class="scr">'+secs.map(sec).join('<i class="rl">'+blFR('f-rail')+'</i>')+'</div></div>'
+  // v12ledger: which frame of the list shows (a highlighted move decides it, so the keys cross from one frame to the other), and the pennant that switches it
+  const hasMin=!free&&B3.menu==='moves'&&blHasMinor(u),he=B3.deck[B3.sel]; if(!hasMin) BL.tab='main'; else if(he&&(!he.menu||he.menu==='moves')) BL.tab=blTabOf(he);
+  const secs=blSections(u,free,BL.tab),otherTab=BL.tab==='minor'?'main':'minor',
+    pen=hasMin?'<button type="button" class="pen '+otherTab+'" data-pen="'+otherTab+'" aria-label="'+btEsc(W.penTip[otherTab])+'" title="'+btEsc(W.penTip[otherTab])+'"><i></i><b>'+btEsc(W.pen[otherTab])+'</b></button>':'';
+  const ttl=wide?bxW(W.turnOf,{n:u.name}):u.name,frame='<div class="ttl" data-t="'+btEsc(ttl)+'">'+btEsc(ttl)+'</div>'+(free?'':'<button type="button" class="bk" data-back="1" aria-label="'+btEsc(W.back)+'"><i class="fr f-tag"></i><b>‹ '+btEsc(W.back)+'</b></button>')+'<div class="pnl">'+blFR('f-wood')+pen+'<div class="scr">'+secs.map(sec).join('<i class="rl">'+blFR('f-rail')+'</i>')+'</div></div>'
     +(B3.keys&&!up?'<div class="keys">'+W.keysHint+'</div>':'');
   const wasShown=BL.shown,slide=BL.actor&&BL.actor!==u.key&&BL.x!=null?'slide':wasShown?null:'in';   // the mock slides from where the list stood (it stays where it was while a move plays)
   const r=up||g&&g.mode==='short'?null:g.bar;
@@ -485,7 +499,7 @@ function b3RenderCards() {
     else if(det&&!ko) p='<div class="p">'+W.pepWord+' '+pep+'</div>';
     const mk=b3ViewMarked(u.key)&&!ko,nx=!mk&&b3ViewAimed(u.key)&&!ko,chips=[];
     if(mk&&!wide) chips.push('<span class="sc bad st mk">'+W.marked+'</span>'); if(nx) chips.push('<span class="sc bad st nx">'+W.nextTarget+'</span>'); if(ko) chips.push('<span class="sc bad">'+W.knockedOut+'</span>');
-    const fc=aim&&P?bcFcMem(P,u,det):[],back=det&&!g.short&&u.row==='back',ctr=v.ctr?'<b class="ctr" title="'+btEsc(Object.values(u.counterInfo)[0].name)+' '+v.ctr+'">'+v.ctr+'</b>':'';
+    const fc=aim&&P?bcFcMem(P,u,det):[],back=det&&!g.short&&u.row==='back',ctr=v.ctr?'<b class="ctr" title="'+btEsc(u.counterInfo[u.badge].name)+' '+v.ctr+'">'+v.ctr+'</b>':'';
     const sts=ko?'':b3ViewIcons(u.key).slice(0,mk||nx?2:3).map(id=>bcStChip(id,'st')).join('');   // a Mark or a Next target takes the third icon's place: a card never shows more than 3
     h+='<div class="pc'+(now?' now':'')+(aim?' aim':'')+(ko?' ko':'')+'" data-i="'+i+'" data-key="'+u.key+'" data-mem="'+u.id+'" role="button">'+(now&&wide?'<i class="tri"></i>':'')+(mk&&wide?'<span class="seal" title="Marked"><i></i><b class="sr-only st mk">'+W.marked+'</b></span>':'')
       +'<div class="f">'+bxFace(u)+ctr+'</div><div class="n">'+btEsc(u.name)+(back?'<em>'+W.back+'</em>':'')+'</div>'

@@ -124,12 +124,12 @@ function b3LabBack() {
   splash.last=performance.now(); requestAnimationFrame(splashFrame);
 }
 SPLASH_MODES.lab={tab:'Battle Lab',cue:'A / Enter to fight. B / Esc to go back',
-  text:'Solo, the test fights, and the Vibes they use. Everyone has a Main and a Pocket Vibe: change them under VIBES AND RANKS.',
+  text:'Solo, the test fights, and the Vibes they use. Everyone has a Main Vibe and an Extra Vibes Picker: change them under VIBES AND RANKS.',
   choices:()=>{ const r=b3LabRank();
     return [
       {name:'SOLO',sub:'Pick anyone and a Vibe: every move ready at every turn against The Big One, with a stand-in for the moves that help someone. Leave with EXIT.',cls:'nav',to:'solo'},
       {name:"PROOF: GRACE'S GUARD (VIDEO)",sub:'Grace against one Mudling. Her guard is a video made by Wan 3.0: watch it go up, take a hit and come down, three times (about 30 seconds). Then the list comes back.',cast:['grace'],act:()=>b3LabGuardProof()},
       ...B3_LAB.map((L,i)=>({name:L.name,sub:L.sub,cast:L.party,act:()=>b3LabGo(i)})),
-      {name:'VIBES AND RANKS',sub:'Main and Pocket Vibe, Quirks and rows for these fights. '+(r?'Every Vibe is Rank '+r+'.':'The Vibes are at different Ranks.'),cls:'nav',vibes:true,act:()=>m2OpenLab()},
+      {name:'VIBES AND RANKS',sub:'Main Vibe, Extra Vibes Picker, Quirks and rows for these fights. '+(r?'Every Vibe is Rank '+r+'.':'The Vibes are at different Ranks.'),cls:'nav',vibes:true,act:()=>m2OpenLab()},
       {name:'BACK',sub:'',cls:'back',act:splashBack}]; }};
 window.addEventListener('DOMContentLoaded',()=>{ if(window.__LE) Object.assign(window.__LE,{B3,B3P,B3_LAB,b3Start,b3Lab,b3LabGo,b3LabGuardProof,b3LabSolo,b3SoloLoadout,b3SoloCast,b3SoloTurn,b3SoloPartner,b3End,b3Dir,b3A,b3Back,b3Pick,b3Use,b3Select,b3Commit,b3Auto,b3OpenSheet,b3TapUnit}); });

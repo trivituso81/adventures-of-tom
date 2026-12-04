@@ -59,7 +59,7 @@ function b3ViewSync() {
   for(const f of F.foes) { if(f.charge) V.charge[f.key]=f.charge.name; else delete V.charge[f.key]; if(f.mark) V.mark[f.key]=f.mark; else delete V.mark[f.key]; }
 }
 // The Portable Counter a portrait shows as a number (spec 2.8): the first one this unit is building, 0 when it has none.
-function b3CounterShown(u) { const k=Object.keys(u.counterInfo||{})[0]; return k?u.counters[k]||0:0; }
+function b3CounterShown(u) { return u.badge?u.counters[u.badge]||0:0; }   // v12ledger: the Main Vibe's counter only (u.badge, engine/b3-core.js)
 // Is this family member Marked by a monster right now (in the view)?
 const b3ViewMarked=key=>Object.keys(B3.view.mark).some(f=>B3.view.mark[f]===key);
 // Is a monster about to aim its next attack here, as Cartridge Blow showed (in the view)?
@@ -263,7 +263,7 @@ function b3Show(b) {
   }
   else if(b.t==='push') { V.bar=b.bar; b3RenderBar(b.tgt); if(b.tgt[0]==='f') b3FxTag(b.tgt,'','Pushed back'); else b3Pop(b.tgt,'PUSHED BACK','#ffb070',{sc:2}); }
   else if(b.t==='pull') { V.bar=b.bar; b3RenderBar(b.tgt); b3Pop(b.tgt,b.placed?'UP NEXT':'PULLED UP','#9be39a',{sc:2}); b3Sfx('jumpWhistle'); }
-  else if(b.t==='counter') { const cu=b3Unit(B3.F,b.tgt); if(cu&&Object.keys(cu.counterInfo||{})[0]===b.id) vu.ctr=b.v; }
+  else if(b.t==='counter') { const cu=b3Unit(B3.F,b.tgt); if(cu&&cu.badge===b.id) vu.ctr=b.v; }
   else if(b.t==='pep') { vu.pep=b.pep; if(b.g!=='pre') coPep(b.tgt,b.n); }   // the coin pulses on the member's card, not over her head
   else if(b.t==='telegraph') {
     V.charge[b.src]=b.name; b3Pop(b.src,'!!','#ff8f80',{sc:4}); b3Sfx('charge');

@@ -45,7 +45,7 @@ module.exports=function(T) {
 
   // 116. Tattered Lamby Boomerang: a light Clobber throw, Lamby stuck on the monster, and the tackle when Rose's next turn begins
   noCrit(()=>{ const {F,rose,f0,f1}=fight(); rose.pep=5; const b=go(F,rose,'tattered_lamby_boomerang','f0'),h=hits(b,'f0');
-    ok(h.length===1&&h[0].flavor==='clobber'&&h[0].dmg===dmgOf(rose,f0,PW.light)&&rose.pep===3,'the throw: one light Clobber hit '+J(h.map(x=>x.dmg))+', 2 Pep: '+rose.pep);
+    ok(h.length===1&&h[0].flavor==='clobber'&&h[0].dmg===dmgOf(rose,f0,PW.light*RULES.stars.pot)&&rose.pep===3,'the throw: one light Clobber hit (two stars, +10%) '+J(h.map(x=>x.dmg))+', 2 Pep: '+rose.pep);
     ok(!!f0.st.lamby_stuck&&f0.st.lamby_stuck.unit==='srcBegin'&&!f1.st.lamby_stuck&&F.later.length===1,'Lamby is stuck on that monster only, and the tackle waits: '+F.later.length);
     ok(carried(F,f0).some(r=>r.short==='LAMBY DROPPED'&&/Rose/.test(r.left)),'the list says it ends at Rose\'s next turn');
     ok(!has(b,'shield')&&rose.shields.length===0,'no shield yet');
@@ -62,7 +62,7 @@ module.exports=function(T) {
   // 117. Sofa-Cushion Citadel: a 25% shield on the whole family, nobody can be pushed back, 3-round cooldown
   noCrit(()=>{ const {F,rose,grace,tom,deedee}=fight(); rose.pep=10; const b=go(F,rose,'sofa_cushion_citadel',rose.key);
     ok(rose.pep===7,'3 Pep: '+rose.pep);
-    for(const m of [rose,grace,tom,deedee]) { const want=Math.round(m.maxHp*.25*mult(rose,'healGiven')); ok(m.shields.length===1&&m.shields[0].amt===want&&m.shields[0].src===rose.key&&!!m.st.pillow_fort,m.name+' has a shield of 25% ('+want+') from Rose and the fort: '+shieldTotal(m)); }
+    for(const m of [rose,grace,tom,deedee]) { const want=Math.round(m.maxHp*.25*mult(rose,'healGiven')*RULES.stars.pot); ok(m.shields.length===1&&m.shields[0].amt===want&&m.shields[0].src===rose.key&&!!m.st.pillow_fort,m.name+' has a shield of 25% ('+want+') from Rose and the fort: '+shieldTotal(m)); }
     grace.wait=50; ok(push(F,grace,30)===0&&grace.wait===50,'nobody in the family can be pushed back on the turn bar: '+grace.wait);
     ok(!canUse(F,rose,SK.sofa_cushion_citadel).ok&&/rest/.test(canUse(F,rose,SK.sofa_cushion_citadel).why),'she cannot build it again at once: '+canUse(F,rose,SK.sofa_cushion_citadel).why);
     rose.pep=10; roundStart(F,[]); roundStart(F,[]); ok(!canUse(F,rose,SK.sofa_cushion_citadel).ok,'two rounds later: still resting'); roundStart(F,[]); ok(canUse(F,rose,SK.sofa_cushion_citadel).ok,'three rounds later: ready (round '+F.round+')'); });
@@ -98,7 +98,7 @@ module.exports=function(T) {
     const t=[]; beginTurn(F,rose,t); ok(!hits(t).length,'her next turn begins with no wave'); });
 
   // 121. Forty Years a Nurse: half of the healing that goes past full HP becomes a shield, 25% of Max HP at most
-  noCrit(()=>{ const {F,deedee,grace,tom}=fight(); deedee.pep=10; grace.hp=grace.maxHp-10; const want=Math.round(grace.maxHp*.2*mult(deedee,'healGiven'));
+  noCrit(()=>{ const {F,deedee,grace,tom}=fight(); deedee.pep=10; grace.hp=grace.maxHp-10; const want=Math.round(grace.maxHp*.2*mult(deedee,'healGiven')*RULES.stars.pot);
     go(F,deedee,'deedee_makes_it_better',grace.key); ok(grace.hp===grace.maxHp&&grace.shields.length===1&&grace.shields[0].amt===Math.round((want-10)*.5),'a heal that overshoots by '+(want-10)+': half becomes a shield '+shieldTotal(grace));
     ok(grace.shields[0].src===deedee.key,'and it is Deedee\'s');
     go(F,deedee,'t_heal_all',tom.key); ok(tom.shields.length===1&&tom.shields[0].amt===Math.round(tom.maxHp*.25),'a 100% heal on someone at full HP: the shield stops at 25% of Max HP: '+shieldTotal(tom)+' of '+tom.maxHp); });

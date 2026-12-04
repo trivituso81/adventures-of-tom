@@ -46,8 +46,15 @@ const B3_RULES={
   // v12.1 (spec 1.3 and 2.1, build v12kitsa): 60, 200, 420, 750 (live v11 was 60, 220, 450, 800).
   rankVp:[0,60,200,420,750],
   // The Rank that unlocks each part of a Vibe. The Trait, the Basic, Skill 1 and Skill 2 come at Rank 1 (v12.1: s3 at 2, s4 and Quirk A at 3).
-  // Overpep opens at Rank 2 (`overpep`, v12overpep). Stars (Rank 3) and forks (Rank 5) are later stages (v12ledger) and are not rules yet.
-  rankUnlock:{trait:1,basic:1,s1:1,s2:1,s3:2,s4:3,quirkA:3,cap:4,quirkB:5,overpep:2},
+  // Overpep opens at Rank 2 (`overpep`, v12overpep). v12ledger: the second star at Rank 3 (`stars2`, `stars.pot`) and the forks at Rank 5 (`fork`).
+  rankUnlock:{trait:1,basic:1,s1:1,s2:1,s3:2,s4:3,quirkA:3,cap:4,quirkB:5,overpep:2,stars2:3,fork:5},
+  // v12ledger (spec 1.3). Two stars (Rank 3 and up): a Core Skill's damage, healing and shields are 10% bigger. There is no VP wallet. At Rank 5 each Core Skill has a fork,
+  // Path A (the default) and Path B; the eight templates are the numbers of the paths that name one (engine/b3-fork.js, data/b3-forks.js).
+  stars:{pot:1.10},
+  fork:{lingering:1,spark:1,wide:1.2,shove:15,breaker:1,poise:.15,quick:15,heavy:1.25},
+  // v12ledger (spec 1.4): the Extra Vibes Picker. From chapter 7 the player picks `minor` Core Skills of one other unlocked Vibe (Casual Mode: `casualMinor`, from either other Vibe)
+  // and may switch that Vibe's Basic on as a second Basic.
+  minor:{pick:2,casualPick:3},
   // The five Core Skill slots of a Vibe, in order; a Vibe's `skills` list is these slots then the Grand Capstone (last).
   skillSlots:['s1','s2','s3','s4','cap'],
   // Vibes unlock by chapter (v12.1 spec 1.2). `n` Vibes of a member's `B3_CAST[id].vibes` are open from the chapter, or from the story flag.
@@ -59,9 +66,10 @@ const B3_RULES={
   subtitleRank:[1,3,5],                       // the Rank at which each of a Vibe's three Subtitles takes over
   pocketVp:.5,                                // the equipped Pocket Vibe earns this share of a fight's VP (the Main Vibe earns all of it)
   quirkSlots:2,
-  // Casual Mode, "Freelancer" (spec section 1; engine/b3-progress.js, stage 21): opens when every Vibe of a member is mastered. As Main it gives `pockets` Pocket
-  // Vibe slots, all of the member's Traits and a Basic of their choice, with no Lean, and it earns no Vibe Points. It is not a row of B3_VIBES.
-  casual:{id:'freelancer',pockets:2,traits:'all',basic:'chosen',lean:null,earnsVp:false},
+  // Casual Mode, "Freelancer" (spec 1.4 and 2.1; engine/b3-progress.js; v12ledger): opens when every Vibe of a member is mastered. The Vibe chosen as Main keeps its Lean, Basic, Core
+  // Skills and Capstone; the other two Vibes give `minorPick` MINOR skills (any of their Core Skills) and a second Basic if switched on; ALL of the member's Traits are on. It earns no
+  // Vibe Points. Before v12ledger it was a pseudo Vibe with no Skills of its own: a loadout of that shape (main 'freelancer') is read into the new one by b3FixLoadout.
+  casual:{id:'freelancer',minorPick:3,traits:'all',lean:'main',cap:'main',earnsVp:false},
   labRank:2,                                  // the Rank every Vibe starts at in the Battle Lab (the Rank chapter 1 reaches)
   // Stat Leans (spec section 1): the Main Vibe's Lean only. Max HP is set when the fight begins; the others are mods of kind 'lean'.
   leans:{guard:{hp:.15,def:.15},striker:{atk:.15},tempo:{spd:.15},support:{healGiven:.15}},

@@ -196,7 +196,9 @@ function b3OpenDeck() {
   // deckfit2 (Tom 12-01): "by default when its a characters turn, no ability should be selected. all abilities should be in the unselected state."
   // battlecmd1 (Tom 12-02): the turn opens on the command ribbons (Moves, Combo, Items, Guard, Escape); a free Skill opens straight on its list.
   B3.menu=b3Granted()===B3.actor?'moves':'cmd'; B3.cmdSel=-1; B3.runSel=1;
-  b3FxClear(); coClear(); B3.ui='deck'; battle.state='command'; B3.over=null; B3.deck=b3DeckBuild(); B3.sel=-1; B3.look=null; B3.lookNo=''; B3.sheet=null; B3.note='';
+  b3FxClear(); coClear(); BL.tab='main'; B3.ui='deck'; battle.state='command'; B3.over=null; B3.deck=b3DeckBuild(); B3.sel=-1;   // (BL.tab: a turn opens on the MAIN frame of the move list, or on the MINOR frame when the recommended move is one of its rows, so the Try this row is on screen)
+  { const rc=B3.deck.find(e=>e.rec&&(!e.menu||e.menu==='moves')); if(rc&&blHasMinor(B3.actor)&&blTabOf(rc)==='minor') BL.tab='minor'; }
+  B3.look=null; B3.lookNo=''; B3.sheet=null; B3.note='';
   b3AimDefault(null);
   if(b3Granted()===B3.actor&&B3.F.grant.by) { const t=bxW(B3_FORECAST.freeFrom,{who:b3Name(B3.F.grant.by)}); B3.note=t; const el=$('b3-msg'); if(el) el.textContent=t; }   // a free Skill says whose it is
   b3Render();

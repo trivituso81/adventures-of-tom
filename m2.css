@@ -267,6 +267,18 @@
 #m2 .m2-kc b{font:800 17px var(--disp);color:var(--ink)}
 #m2 .m2-kc em{font-style:normal;font-weight:700;color:var(--ink)}
 #m2 .m2-kr p,#m2 .m2-qo p{margin:3px 0 0;font-size:14.5px;line-height:1.35;color:var(--ink)}
+/* v12ledger: the Extra Vibes Picker (tap rows, 44 px high), the second Basic's rows, and the A / B path switch of a Core Skill at Rank 5 */
+#m2 .m2-xp{margin:6px 0 10px}
+#m2 .m2-xph{margin-top:10px}
+#m2 .m2-xpr{display:flex;gap:12px;align-items:center;width:100%;min-height:48px;padding:6px 0;border-bottom:1.5px solid var(--rule);text-align:left;color:var(--ink)}
+#m2 .m2-xpr.on{background:rgba(189,230,207,.55);box-shadow:inset 0 0 0 1.5px var(--goodink);border-radius:8px;padding:6px 8px;margin:1px 0}
+#m2 .m2-xpr .m2-ck{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;color:var(--goodink)}
+#m2 .m2-xpr.on .m2-ck{background:var(--goodbg);border-color:var(--goodink)}
+#m2 .m2-two{color:var(--goldink);font-weight:800;letter-spacing:.5px}
+#m2 .m2-fk{display:flex;gap:6px;margin:6px 0 0;width:100%}
+#m2 .m2-fk .m2-seg{flex:1 1 0;min-height:44px;padding:0 8px;gap:6px;font-size:13px;line-height:1.1;border-radius:14px;border:1.5px solid var(--rule)}
+#m2 .m2-fk .m2-seg b{font:800 14px var(--disp)}
+#m2 .m2-fkt{margin:4px 0 0;font-size:13.5px;line-height:1.3;color:var(--ink);width:100%}
 #m2 .m2-newt{background:var(--lamp);border-radius:99px;padding:0 9px;font-size:12.5px;font-weight:700;line-height:1.5}
 #m2 .m2-soon-t{color:var(--coral);font-weight:600}
 #m2 .m2-vcard.lock{opacity:.72}
@@ -471,8 +483,6 @@
 #chcard .cc-sub{margin-top:clamp(6px,1.8cqmin,12px);font:600 clamp(12px,3.4cqmin,19px)/1.2 var(--text);color:var(--soft)}
 #chcard .cc-sub:empty{display:none}
 /* Casual Mode ("Freelancer", stage 21): the Basic and Secondary Vibe pickers wrap on a narrow page. */
-#m2 .m2-frs{flex-wrap:wrap;border-radius:20px}
-#m2 .m2-frs .m2-seg{flex:1 1 30%;min-height:40px;padding:0 8px;font-size:13px;line-height:1.1;border-radius:18px}
 /* ======== Vibes page, build vibelayout1: figure, name line, Vibe Loadout, abilities panel ======== */
 /* person, level, XP: the figure is small, its head top meets the top of the name line, the stats come right under */
 #m2 .m2-stage{position:relative;flex:none;height:84px;padding-top:6px;box-sizing:border-box;display:flex;align-items:stretch;gap:10px;border-bottom:2px solid var(--ink);margin-top:4px}
@@ -566,6 +576,7 @@
 #m2 .m2-kit .m2-kr .m2-kh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-width:0;grid-column:2}
 #m2 .m2-kit .m2-kr>.m2-kc{grid-column:3;grid-row:1;margin:0;align-self:start}
 #m2 .m2-kit .m2-kr>p{grid-column:2 / 4;grid-row:2;margin:0}
+#m2 .m2-kit .m2-kr>.m2-fk,#m2 .m2-kit .m2-kr>.m2-fkt{grid-column:2 / 4;margin:2px 0 0}   /* v12ledger: the path switch and its words, under the row's own words */
 /* the card's words: "VP" and "(Primary)" show when the card is wide enough for them */
 #m2 .m2-vcb{container-type:inline-size}
 #m2 .m2-vpw,#m2 .m2-sfx{display:none}

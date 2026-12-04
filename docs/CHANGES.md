@@ -1,3 +1,16 @@
+## v12ledger (2026-12-04): Battle spec v12.1 Stage C: the move list with MAIN and MINOR, the Extra Vibes Picker, two stars at Rank 3, the 240 fork paths, the new Casual Mode and one counter badge
+
+Card c-v12ledger, Stage C. Spec `claude/battle-spec-v12.1.md` 0.4, 1.3, 1.4, 1.5, 2.1, 2.7; handoff `docs/handoff/v12ledger.md`; rules `docs/BATTLE3.md` "What Stage C holds".
+
+- **The list:** MAIN shows at most 7 rows. From chapter 7 a pennant on the list's left edge switches the same frame to the MINOR rows (the picks and the second Basic) and back; seven rows need no scroll on the Duo. Upright phones hang the pennant at the top right of the title row.
+- **Extra Vibes Picker:** from chapter 7 the player picks any 2 Core Skills of one other unlocked Vibe and may switch that Vibe's Basic on as a second Basic; kept in the loadout and saved, with a migration that changes nothing the second time. The name is Extra Vibes Picker on every screen.
+- **Two stars at Rank 3:** each Core Skill's damage, healing and shields 10% bigger. No VP wallet.
+- **Fork paths at Rank 5:** every Core Skill has Path A (the default) and Path B, switched freely outside battle (240 paths, `data/b3-forks.js`, `engine/b3-fork.js`); Rose Mode plays Path A. A rule check plays every path once.
+- **New Casual Mode:** an On and Off switch on a real Main Vibe (Lean, Basic, Core Skills and Capstone kept, all three Traits, 3 MINOR picks from the other two Vibes). An old Freelancer save is read into it.
+- **One counter badge:** a portrait shows the Main Vibe's counter; any other counter is in the tap list.
+- **Fights:** the simple player wins about 5 to 12 percent faster at Ranks 3 and 5 (stars and Path A); no check asserts those numbers and no monster number moved (numbers in the handoff).
+- **Checks:** `tools/b3-check-v12f.js` (213 checks), `tools/b3-check-v12f-paths.js`, `tools/b3_ledger_test.py` (the list, the pennant, the Vibes page, the save); `tools/b3_test.py` stage 21 and the golden test's Casual Mode check were rewritten for the new shape. The Battle Guide's rules text names the Extra Vibes Picker, Casual Mode, stars and paths.
+
 ## v12overpep (2026-12-04): Battle spec v12.1 Stage B: Overpep, a pill on the move's scroll that spends 2 more Pep for a wider or stronger version of any Core Skill
 
 Card c-v12overpep, Stage B. Spec `claude/battle-spec-v12.1.md` 2.1, 2.3, 2.7 and the Overpep line of each Core Skill in section 4; handoff `docs/handoff/v12overpep.md`.

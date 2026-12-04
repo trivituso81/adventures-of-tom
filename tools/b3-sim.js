@@ -23,8 +23,8 @@ const ROOT=path.dirname(__dirname);
 const DATA=['data/b3-rules.js','data/b3-gear.js','data/b3-status.js',
   ...fs.readdirSync(path.join(ROOT,'data')).filter(f=>/^b3-kit-.*\.js$/.test(f)).sort().map(f=>'data/'+f),
   ...fs.readdirSync(path.join(ROOT,'data')).filter(f=>/^b3-foes-.*\.js$/.test(f)).sort().map(f=>'data/'+f),
-  'data/b3-overpep.js','data/b3-lab.js','data/b3-story.js'];
-const RULES=['data/move-specs.js','engine/b3-spec.js','engine/b3-core.js','engine/b3-progress.js','engine/b3-over.js','engine/b3-timeline.js','engine/b3-hooks.js','engine/b3-ops.js','engine/b3-last.js','engine/b3-custom.js','engine/b3-resolve.js','engine/b3-ruckus.js','engine/b3-preview.js','engine/b3-foe.js','engine/b3-script.js'];
+  'data/b3-overpep.js','data/b3-forks.js','data/b3-lab.js','data/b3-story.js'];
+const RULES=['data/move-specs.js','engine/b3-spec.js','engine/b3-core.js','engine/b3-progress.js','engine/b3-over.js','engine/b3-timeline.js','engine/b3-hooks.js','engine/b3-ops.js','engine/b3-last.js','engine/b3-custom.js','engine/b3-resolve.js','engine/b3-fork.js','engine/b3-ruckus.js','engine/b3-preview.js','engine/b3-foe.js','engine/b3-script.js'];
 function load() {
   const ctx=vm.createContext({Math,JSON,Object,Array,String,Number,Error,console:{log(){},error(){}}});
   for(const f of [...DATA,...RULES]) vm.runInContext(fs.readFileSync(path.join(ROOT,f),'utf8'),ctx,{filename:f});
@@ -106,7 +106,10 @@ function check() {
   // v12.1 moved the starting Vibe of Deedee, Amy and Olivia (spec 1.2). The groups of stages 5 to 22 were written with the old starts, so the loadouts they build
   // (b3NewLoadout through GL) start on those Vibes; stage 4, the Casual Mode group and the migration test use the real ones.
   const LEGACY_MAIN={deedee:'deedee_neat',amy:'amy_fitness',olivia:'olivia_rope'};
-  const GL=name=>name==='b3NewLoadout'?((id,rank,pool,gate)=>{ const L=G('b3NewLoadout')(id,rank,pool,gate); if(LEGACY_MAIN[id]&&L.main!==LEGACY_MAIN[id]) G('b3SetMain')(id,L,LEGACY_MAIN[id]); return L; }):G(name);
+  // v12ledger: from Rank 5 every Core Skill plays its fork Path A (spec 1.3), which changes the row. The groups of stages 5 to 22 and of Stage A and B check the rows as they were
+  // written, so the fights they build play the plain rows (`fork` cleared, as a Rank 4 loadout would); tools/b3-check-v12f.js plays all 240 paths and the full fights (`play`) keep them on.
+  const NP=name=>name==='b3NewFight'?(cfg=>{ const F=G('b3NewFight')(cfg); for(const p of F.party) p.fork={}; return F; }):G(name);
+  const GL=name=>name==='b3NewLoadout'?((id,rank,pool,gate)=>{ const L=G('b3NewLoadout')(id,rank,pool,gate); if(LEGACY_MAIN[id]&&L.main!==LEGACY_MAIN[id]) G('b3SetMain')(id,L,LEGACY_MAIN[id]); return L; }):NP(name);
   // 1. Data (before any test row is added)
   const bad=G('b3CheckData')(); ok(bad.length===0,'data check: '+bad.join('; '));
   // battleux2: every family move (and Pick-Me-Up) has its one plain line for the battle screen, 60 characters at most, no em dash.
@@ -309,12 +312,14 @@ function check() {
   require('./b3-check-s22ch19.js')({G:GL,ok,near,play,noCrit});
   require('./b3-check-s22ch20.js')({G:GL,ok,near,play,noCrit});
   // Spec v12.1 Stage A part b (build v12kitsb): the new moves of Tom, Grace, Rose and Deedee, and the marks on their live moves.
-  require('./b3-check-v12b.js')({G,ok,near,play,noCrit});
+  require('./b3-check-v12b.js')({G:NP,ok,near,play,noCrit});
   // Spec v12.1 Stage A part c (build v12kitsc): the new moves of TNB, Nara and Boppy, the Pizza King rules, the Planter and Cross-Country Story marks.
-  require('./b3-check-v12c.js')({G,ok,near,play,noCrit});
-  require('./b3-check-v12d.js')({G,ok,near,play,noCrit});
+  require('./b3-check-v12c.js')({G:NP,ok,near,play,noCrit});
+  require('./b3-check-v12d.js')({G:NP,ok,near,play,noCrit});
   // Spec v12.1 Stage B (build v12overpep): Overpep, the pill's rules and the Overpep line of every Core Skill.
   require('./b3-check-v12e.js')({G,ok,near,play,noCrit});
+  // Spec v12.1 Stage C (build v12ledger): two stars at Rank 3, the 240 fork paths, the Extra Vibes Picker, the new Casual Mode and the save.
+  require('./b3-check-v12f.js')({G,ok,near,play,noCrit});
   console.log('CHECKS:',checks);
   console.log('FAILS:',JSON.stringify(fails,null,1));
   process.exit(fails.length?1:0);

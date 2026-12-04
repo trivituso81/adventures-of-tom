@@ -157,7 +157,7 @@ module.exports=function(T) {
 
   // 93. Sticky Fingers: a rider is held for the later hits of Rose's multi-hit move, at 40%
   noCrit(()=>{ const run=q=>{ const {F,deedee,rose,f0}=fight(5,{deedee:['spit_shine'],rose:q},'bigone'); go(F,deedee,'windex_spritz','f0'); rose.pep=10; const b=go(F,rose,'the_floor_is_lava','*'); return {b,f0,rose,d:hits(b,f0.key).map(x=>x.dmg)}; };
-    const A=run(['twin_lamb_relay']),B=run([]),per=stat(A.rose,'atk')/3*100/117,want=k=>Math.round(per*k);
+    const A=run(['twin_lamb_relay']),B=run([]),per=stat(A.rose,'atk')/3*100/117*G('B3_RULES').stars.pot,want=k=>Math.round(per*k);   /* v12ledger: a Core Skill at Rank 3 or more has two stars, 10% more damage */
     ok(J(B.d)===J([want(1.3),want(1),want(1)]),'without the Quirk only the first hop gets Spit Shine: '+J(B.d));
     ok(J(A.d)===J([want(1.3),want(1.12),want(1.12)]),'with it the later hops get 40% of it (+12%): '+J(A.d)+' want '+J([want(1.3),want(1.12),want(1.12)]));
     ok(J(A.d)!==J(B.d),'and the two differ'); ok(!A.f0.st.spit_shine&&A.b.filter(x=>x.t==='statusEnd'&&x.id==='spit_shine').length===1,'the shine comes off once, when the move ends'); });

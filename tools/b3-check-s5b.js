@@ -72,7 +72,7 @@ module.exports=function(T) {
 
   // 105. "Hold On, It’s Paused!": a Racket hit (v12kitsb, spec v12.1 4.1 Replaced); the Paused mark blasts a free heavy Razzle surge if it attacks before Tom's next turn
   noCrit(()=>{ const {F,tom,f0,f1}=fight(); tom.hp=tom.maxHp=9000; tom.pep=10; f0.peeves=[];   /* the Mudling hates Racket: v12kitsb made the hit Racket, so the Pet Peeve is taken off to test the plain tier */ const b=go(F,tom,'winged_shell_lock_on','f0');
-    const h=hits(b,'f0')[0]; ok(h&&h.flavor==='racket'&&h.dmg===Math.round(stat(tom,'atk')*100/(100+def(f0))),'a standard Racket hit: '+(h&&h.dmg)); ok(tom.pep===6,'4 Pep');
+    const h=hits(b,'f0')[0]; ok(h&&h.flavor==='racket'&&h.dmg===Math.round(stat(tom,'atk')*RULES.stars.pot*100/(100+def(f0))),'a standard Racket hit (two stars, +10%): '+(h&&h.dmg)); ok(tom.pep===6,'4 Pep');
     const s=f0.st.winged_shell; ok(s&&s.src===tom.key&&s.unit==='srcBegin'&&!f1.st.winged_shell,'the shell is on that monster only, and it is Tom’s');
     ok(carried(F,f0).some(r=>r.short==='PAUSED'&&/Tom/.test(r.left)),'the list says it goes at Tom’s next turn: '+J(carried(F,f0).filter(r=>r.short==='PAUSED')));
     f0.turns=5; f0.lastUse={}; const w=foeTurn(F,f0); ok(has(w,'telegraph')&&!!f0.st.winged_shell&&!has(w,'react'),'a wind-up is not an attack: the shell waits');

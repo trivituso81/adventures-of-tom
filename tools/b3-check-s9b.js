@@ -43,7 +43,7 @@ module.exports=function(T) {
 
   // 3. Center the Bowl: clears Toasty and Bleed, a clay shield worth 30% of Max HP, 3 Pep
   noCrit(()=>{ const {F,tnb,grace}=fight(); tnb.pep=5; add(F,grace,'toasty',{src:F.foes[0]}); add(F,grace,'bleed',{src:F.foes[0]}); add(F,grace,'slow',{src:F.foes[0]});
-    const b=go(F,tnb,'center_the_bowl',grace.key),want=Math.round(grace.maxHp*.30*mult(tnb,'healGiven'));
+    const b=go(F,tnb,'center_the_bowl',grace.key),want=Math.round(grace.maxHp*.30*mult(tnb,'healGiven')*RULES.stars.pot);
     ok(!grace.st.toasty&&!grace.st.bleed&&!!grace.st.slow,'Toasty and Bleed are cleared and nothing else: '+J(Object.keys(grace.st)));
     ok(grace.shields.length===1&&grace.shields[0].clay&&grace.shields[0].amt===want,'a clay shield of 30% of Max HP: '+shieldTotal(grace)+' want '+want);
     ok(tnb.pep===2,'costs 3 Pep: '+tnb.pep); ok(carried(F,grace).some(r=>r.short==='CLAY'),'the list calls it a Clay Shield'); });
@@ -73,7 +73,7 @@ module.exports=function(T) {
   // 6. Three-AM Kiln Firing: a standard Sizzle wave (70% share), every clay shield fired whether or not the Trait is on, Kiln Glow +15% Attack for 2 turns
   noCrit(()=>{ const {F,tnb,grace,rose,f0,f1}=fight(); tnb.pep=9; go(F,tnb,'center_the_bowl',grace.key); tnb.pep=9; addShield(F,rose,100,{src:tnb}); const atk0=stat(grace,'atk'),atkT=stat(tnb,'atk');
     const b=go(F,tnb,'three_am_kiln_firing','*'),h=hits(b);
-    ok(h.length===2&&h.every(x=>x.flavor==='sizzle')&&h[0].dmg===Math.round(atkT*PW.standard*RULES.aoeShare*100/(100+def(f0))),'one Sizzle hit on each monster at the 70% share (before the glow) '+J(h.map(x=>x.dmg)));
+    ok(h.length===2&&h.every(x=>x.flavor==='sizzle')&&h[0].dmg===Math.round(atkT*PW.standard*RULES.aoeShare*RULES.stars.pot*100/(100+def(f0))),'one Sizzle hit on each monster at the 70% share (before the glow) '+J(h.map(x=>x.dmg)));
     ok(f0.st.toasty&&f1.st.toasty,'both monsters are Toasty');
     ok(grace.shields[0].glaze&&!rose.shields[0].glaze,'the clay shield is fired and the plain one is not');
     ok(near(stat(grace,'atk'),atk0*1.15,1e-6)&&grace.st.kiln_glow.n===2&&!!tnb.st.kiln_glow,'Kiln Glow: +15% Attack for 2 turns on the family, TNB included '+stat(grace,'atk'));
@@ -135,7 +135,7 @@ module.exports=function(T) {
   // 12. Waymo Tailgate Rescue
   noCrit(()=>{ const {F,tnb,grace,f0,f1}=fight({},null,null,true); tnb.pep=9; grace.hp=0; koCheck(F,{beats:[],g:0}); const b=go(F,tnb,'waymo_tailgate_rescue',grace.key),h=hits(b);
     ok(!grace.ko&&grace.hp===Math.round(grace.maxHp*.40),'a knocked-out family member is back at 40% of their HP: '+grace.hp+' of '+grace.maxHp);
-    ok(h.length===2&&h.every(x=>x.flavor==='razzle')&&h[0].dmg===Math.round(stat(tnb,'atk')*PW.standard*RULES.aoeShare*100/(100+def(f0))),'a standard Razzle flash on every monster '+J(h.map(x=>x.dmg)));
+    ok(h.length===2&&h.every(x=>x.flavor==='razzle')&&h[0].dmg===Math.round(stat(tnb,'atk')*PW.standard*RULES.aoeShare*RULES.stars.pot*100/(100+def(f0))),'a standard Razzle flash on every monster '+J(h.map(x=>x.dmg)));
     ok(f0.st.blind&&f1.st.blind&&f0.st.dazzled,'each monster is Blind and Dazzled'); ok(!has(b,'rebalance'),'no rebalance when someone was revived'); ok(tnb.pep===5,'costs 4 Pep: '+tnb.pep); });
   noCrit(()=>{ const {F,tnb,grace,rose,tom}=fight({},null,null,true); tnb.pep=9; grace.hp=60; rose.hp=rose.maxHp; tom.hp=tom.maxHp/2; tnb.hp=tnb.maxHp/2; const tot=grace.hp+rose.hp;
     const b=go(F,tnb,'waymo_tailgate_rescue',grace.key); ok(has(b,'rebalance'),'on a living family member it rebalances');

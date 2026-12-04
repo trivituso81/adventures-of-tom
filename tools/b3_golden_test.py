@@ -725,16 +725,15 @@ def check_casual_and_places(br):
     ctx = br.new_context(viewport={'width': W0, 'height': H0}, device_scale_factor=1); pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(f'http://127.0.0.1:{PORT}/index.html'); pg.wait_for_function("()=>window.__LE&&window.__LE.b3Lab", timeout=60000)
     info = pg.evaluate("""() => { splash.active=false; document.getElementById('splash').hidden=true; const B=b3LabReset(5), out={};
-      for (const id of ['grace','tom','rose','deedee']) { const L=B[id], ids=B3_CAST[id].vibes; L.main=B3_FREELANCER; L.pocket=ids[0]; L.pocket2=ids[1];
-        const bs=Object.values(B3_SKILLS).filter(s=>s.slot==='basic'&&ids.includes(s.vibe)); L.basic=bs.length?bs[bs.length-1].id:null;
-        out[id]={vn:[B3_VIBES[L.pocket].name,B3_VIBES[L.pocket2].name],bn:L.basic&&B3_SKILLS[L.basic].name}; }
+      for (const id of ['grace','tom','rose','deedee']) { const L=B[id]; b3SetCasual(id,L,true);   // v12ledger: Casual Mode keeps a real Primary Vibe; the MAIN list shows that Vibe only
+        out[id]={vn:[B3_VIBES[L.main].name],bn:B3_SKILLS[B3_VIBES[L.main].basic].name}; }
       b3LabSave(); return out; }""")
     pg.evaluate("()=>{ localStorage.setItem('aot-b3-details','off'); if(!!layout.rotated) toggleLayout(); b3Lab(5,{seed:7}); }"); wait_cmd(pg); pg.wait_for_timeout(700)
     f = facts(pg); crests = [s for s in f['secs'] if s['crest']]; info = info[pg.evaluate("()=>B3.actor.id")]
-    ok([s['name'] for s in crests] == info['vn'], f'R22: the crests are {[s["name"] for s in crests]}, wanted the two Secondary Vibes {info["vn"]}')
-    ok(len(crests) == 2 and 'v1' in crests[0]['vbClass'] and 'v2' in crests[1]['vbClass'], f'R22: the crests are not numbered 1 and 2 ({[s["vbClass"] for s in crests]})')
+    ok([s['name'] for s in crests] == info['vn'], f'R22: the crests are {[s["name"] for s in crests]}, wanted the Primary Vibe {info["vn"]} (the other two Vibes show under MINOR)')
+    ok(len(crests) == 1 and 'v1' in crests[0]['vbClass'], f'R22: the crest is not numbered 1 ({[s["vbClass"] for s in crests]})')
     basic = [r for r in f['rows'] if r['basic']]
-    ok(basic and info['bn'] and info['bn'] in basic[0]['name'], f'R22: the Basic is {[r["name"] for r in basic]}, wanted the chosen {info["bn"]}')
+    ok(basic and info['bn'] and info['bn'] in basic[0]['name'], f'R22: the Basic is {[r["name"] for r in basic]}, wanted the Primary Vibe\'s {info["bn"]}')
     ok(not errs, f'R22: page errors {errs[:2]}'); ctx.close()
     # R29 over a party of four, three, two and one
     ctx = br.new_context(viewport={'width': W0, 'height': H0}, device_scale_factor=1); pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))

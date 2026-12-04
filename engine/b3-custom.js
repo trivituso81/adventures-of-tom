@@ -253,6 +253,7 @@ function b3Prybar(F,c,e) {
   const shields=t.shields.slice();
   for(const x of shields) barrier+=x.amt;
   t.shields=[];
+  if(e.salvage&&barrier>0) { const g=b3AddShield(F,c.actor,barrier*e.salvage,{src:c.actor}); if(g) c.beats.push({t:'shield',tgt:c.actor.key,n:g,sh:b3ShieldTotal(c.actor),g:c.g}); }   // v12ledger: Salvage, half the broken shield is Justin's
   for(const id of Object.keys(t.st)) if(B3_STATUS[id].kind==='stance') { stances++; b3EndStatus(F,t,id,'strip'); c.beats.push({t:'statusEnd',tgt:t.key,id,why:'strip',g:c.g}); }
   for(const x of shields) { c.beats.push({t:'shieldBroken',tgt:t.key,g:c.g}); b3Fire(F,'shieldBroken',{src:c.actor,tgt:t,by:x.src,g:c.g,c},c.beats); }
   b3DamageOp(F,c,{});

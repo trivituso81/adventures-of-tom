@@ -600,6 +600,19 @@
 #b3-list .bk>.fr{inset:7px 0}
 #b3-list .bk b{font:800 14px/1 var(--s-text);white-space:nowrap}
 #b3-list .bk:hover>.fr{filter:brightness(1.08) saturate(1.3)}
+/* v12ledger (spec 2.7): the pennant on the list's left edge. It names the OTHER frame (MINOR while MAIN shows, MAIN while MINOR shows); a tap switches the same frame. It hangs off
+   the wood spine's outer edge (it covers neither the BASIC tag nor the crest) and takes no room from the rows, so seven rows still fit. The colors are the two crests': pink for MINOR, gold for MAIN. */
+#b3-list .pen{position:absolute;left:-31px;top:16px;z-index:5;width:44px;height:76px;padding:0 0 9px 0;box-sizing:border-box;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  color:#fff;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 1.5px 1.5px rgba(30,15,5,.6))}
+#b3-list .pen>i{position:absolute;top:0;bottom:0;left:7px;width:26px;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);background:linear-gradient(90deg,#df86a6,#bd5a84 55%,#8b3562);box-shadow:inset 0 0 0 2px rgba(255,236,200,.55)}
+#b3-list .pen.main>i{background:linear-gradient(90deg,#f3cd62,#dba42e 55%,#b97c17)}
+#b3-list .pen b{position:relative;writing-mode:vertical-rl;font:800 12.5px/1 var(--s-text);letter-spacing:.5px;text-shadow:0 1px 1.5px rgba(40,15,0,.85)}
+#b3-list .pen:hover>i{filter:brightness(1.1) saturate(1.2)}
+/* Upright on a phone (iPhone, Duo folded upright) the panel touches the screen edge, so the pennant has no room outside the spine: it hangs from the top edge at the right of the title row, drawn lying down. Same 44 px tap.
+   The sideways screens keep the panel clear of the edge, so the pennant stays on the left edge there. */
+#b3-app.sb-up #b3-list .pen{left:auto;right:10px;top:-40px;width:96px;height:44px;padding:0 6px 0 0}
+#b3-app.sb-up #b3-list .pen>i{top:8px;bottom:8px;left:0;width:auto;right:0;clip-path:polygon(0 0,100% 0,88% 50%,100% 100%,0 100%)}
+#b3-app.sb-up #b3-list .pen b{writing-mode:horizontal-tb;padding-right:6px}
 /* item rows: the item's picture, how many are left */
 #b3-list .row .ic .em.it{display:flex;align-items:center;justify-content:center;width:24px;height:24px;margin:-2px}
 #b3-list .row .ic .em.it img{width:24px;height:24px;object-fit:contain;display:block}

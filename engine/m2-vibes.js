@@ -118,19 +118,21 @@ function m2LoadoutHead(m,L) {
     '<svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15"><path d="'+M2_STAR+'" fill="currentColor"/></svg></span></div>';
 }
 function m2VibeCard(m,L,v) {
-  const free=b3IsFree(v),V=b3VibeOf(v),role=L.main===v?'main':(L.pocket===v||L.pocket2===v)?'pocket':'none',sel=v===M2.vibe;
+  const free=b3IsFree(v),V=b3VibeOf(v),cas=b3InCasual(L),role=free?(cas?'main':'none'):L.main===v?'main':(L.pocket===v||L.pocket2===v)?'pocket':'none',sel=v===M2.vibe;   // v12ledger: the Casual card is on or off, and in Casual Mode the other two Vibes are Minor
   const lock=!free&&!b3OpenIds(m.id,L).includes(v);   // v12.1: a Vibe the story has not opened yet (spec 1.2) shows when it opens and has no buttons
   const max=b3MaxRank(),rk=free?max:lock?0:b3VibeRank(L,v),mast=!lock&&rk>=max;
   let line2,line3,frac;
   if(lock) { line2='Opens in chapter '+b3GateChapter(m.id,v); line3='<span class="m2-vi">'+m2Icon(M2_LEANI[V.lean]||'spark',14)+'</span>'+m2Esc(m2LeanShort(V)); frac=0; }
-  else if(free) { line2='Casual Mode'; line3='<span class="m2-vi">'+m2Icon('spark',14)+'</span>No stat bonus'; frac=1; }
+  else if(free) { line2=cas?'On':'Casual Mode'; line3='<span class="m2-vi">'+m2Icon('spark',14)+'</span>Keeps the Primary Vibe’s Lean'; frac=1; }
   else {
     const vp=L.vp[v]||0,T=B3_RULES.rankVp,next=mast?b3MasterVp():T[rk];
     line2=(mast?'Mastered':'<b>'+vp+'</b>/'+next+'<span class="m2-vpw"> VP</span>'); frac=mast?1:Math.max(0,Math.min(1,vp/next));
     line3='<span class="m2-vi">'+m2Icon(M2_LEANI[V.lean]||'spark',14)+'</span>'+m2Esc(m2LeanShort(V))+(role==='main'?'':'<span class="m2-sfx"> (Primary)</span>');
   }
   const seg=(act,on,t,extra)=>'<button type="button" class="m2-seg '+act+(on?' on':'')+'" data-m2="'+act+'" data-a="'+v+'" data-k="'+act+'-'+v+'" aria-pressed="'+on+'">'+t+'</button>';
-  const segs=lock?'':'<div class="m2-segs m2-rs" role="group" aria-label="'+m2Esc(V.name)+' is">'+seg('main',role==='main','Primary')+(free||!b3PocketOpen(L)?'':seg('pocket',role==='pocket','Secondary'))+seg('off',role==='none','Off')+'</div>';
+  const segs=lock?'':free?'<div class="m2-segs m2-rs" role="group" aria-label="Casual Mode is">'+seg('main',cas,'On')+seg('off',!cas,'Off')+'</div>'
+    :cas?'<div class="m2-segs m2-rs" role="group" aria-label="'+m2Esc(V.name)+' is">'+seg('main',role==='main','Primary')+(role==='main'?'':'<button type="button" class="m2-seg pocket on" disabled aria-pressed="true">Secondary</button>')+'</div>'
+    :'<div class="m2-segs m2-rs" role="group" aria-label="'+m2Esc(V.name)+' is">'+seg('main',role==='main','Primary')+(!b3PocketOpen(L)?'':seg('pocket',role==='pocket','Secondary'))+seg('off',role==='none','Off')+'</div>';
   return '<div class="m2-vcard '+role+(free?' free':'')+(lock?' lock':'')+(sel?' sel':'')+'">'+
     '<button type="button" class="m2-vcb" data-m2="vibe" data-a="'+v+'" data-k="vc-'+v+'" aria-pressed="'+sel+'" aria-label="'+m2Esc(V.name)+', see its abilities">'+
       '<b>'+m2Esc(V.name)+'</b><span class="m2-vm">'+m2Stars(rk,max,11)+'<span>'+line2+'</span></span><span class="m2-vlean">'+line3+'</span></button>'+
@@ -156,15 +158,26 @@ function m2RowInfo(r,L,role) {
   if(r.kind==='trait') return {icon:'<span class="m2-fl t">'+m2Icon('shield',16)+'</span>',tag:'Trait',desc:T?T.desc:'',pill:role==='main'?'Passive':'Primary only',pc:'soft'};
   if(r.kind==='quirk') return {icon:'<span class="m2-fl q">'+m2Icon('spark',16)+'</span>',tag:'Quirk',desc:Q?Q.desc:'',pill:L.quirks.includes(r.id)?'In a slot':'',pc:'soft'};
   const fn=m2FlName(S&&S.flavor),tag=r.kind==='basic'?fn+' basic':r.kind==='cap'?'Capstone':fn+' skill';
-  // v12.1: a SOON row has its name and one sentence but no rules yet. Until the Pocket picker (Stage C) a Pocket Vibe brings only its Skill 1 and Skill 2.
-  const pocketOnly=role==='pocket'&&S&&(S.slot==='s3'||S.slot==='s4'||S.slot==='cap');
+  // v12.1: a SOON row has its name and one sentence but no rules yet. v12ledger: a Minor (Pocket) Vibe brings the Core Skills the Extra Vibes Picker takes, never its Capstone.
+  const pocketOnly=role==='pocket'&&S&&S.slot==='cap';
   return {icon:m2FlIcon(S&&S.flavor,16),tag,desc:S?S.desc:'',target:S&&M2_TGT[S.target],pill:S&&S.soon?'SOON':pocketOnly?'Primary only':r.kind==='basic'?'Free':(S&&S.pep!=null?S.pep+' Pep':''),pc:S&&S.soon||pocketOnly?'soft':r.kind==='basic'?'ok':'pep'};
 }
+// v12ledger (spec 1.3): a Core Skill of a Vibe at Rank 5 has two paths. The switch shows both names, the one in use is marked, and the words of the one in use sit under it.
+const m2CoreOf=(S)=>!!(S&&S.fork&&S.vibe&&B3_RULES.skillSlots.slice(0,4).includes(S.slot));
+const m2ForkOpen=(L,S)=>m2CoreOf(S)&&b3VibeRank(L,S.vibe)>=B3_RULES.rankUnlock.fork;
+function m2ForkBlock(L,S) {
+  if(!m2ForkOpen(L,S)) return '';
+  const cur=L.fork&&L.fork[S.id]==='B'?'B':'A',F=S.fork;
+  return '<div class="m2-fk" role="group" aria-label="Path of '+m2Esc(S.name)+'">'+['A','B'].map(p=>'<button type="button" class="m2-seg'+(cur===p?' on':'')+'" data-m2="fork" data-a="'+S.id+':'+p+'" data-k="fk-'+S.id+'-'+p+'" aria-pressed="'+(cur===p)+'"><b>'+p+'</b>'+m2Esc(F[p].n)+'</button>').join('')+'</div>'+
+    '<p class="m2-fkt"><b>Path '+cur+'.</b> '+m2Chipify(F[cur].t)+'</p>';
+}
+// The two stars of Rank 3: every Core Skill of the Vibe is 10% bigger.
+const m2StarsOn=(L,S)=>m2CoreOf(S)&&b3VibeRank(L,S.vibe)>=B3_RULES.rankUnlock.stars2;
 function m2KitRow(r,V,L,role,fresh) {
-  const I=m2RowInfo(r,L,role),showD=m2Details();
+  const I=m2RowInfo(r,L,role),showD=m2Details(),S=B3_SKILLS[r.id];
   const soon=r.built||r.soon?'':' <small class="m2-soon-t">Not working in this build yet</small>';
-  return '<div class="m2-kr"><span>'+I.icon+'</span><div class="m2-kh"><b>'+m2Esc(r.name)+'</b><small class="m2-ch">'+I.tag+'</small>'+(I.target?'<small>· '+I.target+'</small>':'')+(fresh?'<span class="m2-newt">New</span>':'')+'</div>'+
-    (I.pill?'<span class="m2-kc"><span class="m2-pill '+I.pc+'">'+I.pill+'</span></span>':'')+(showD?'<p>'+m2Chipify(I.desc)+soon+'</p>':'')+'</div>';
+  return '<div class="m2-kr"><span>'+I.icon+'</span><div class="m2-kh"><b>'+m2Esc(r.name)+'</b><small class="m2-ch">'+I.tag+'</small>'+(I.target?'<small>· '+I.target+'</small>':'')+(m2StarsOn(L,S)?'<small class="m2-two" title="Two stars: 10% bigger">★★</small>':'')+(fresh?'<span class="m2-newt">New</span>':'')+'</div>'+
+    (I.pill?'<span class="m2-kc"><span class="m2-pill '+I.pc+'">'+I.pill+'</span></span>':'')+(showD?'<p>'+m2Chipify(I.desc)+soon+'</p>':'')+m2ForkBlock(L,S)+'</div>';
 }
 // A Rank not reached yet: one tap row, and a tap opens its words under it.
 function m2FutureRow(r,L,role) {
@@ -179,7 +192,7 @@ function m2DetailSwitch() {
   return '<button type="button" class="m2-dsw" role="switch" aria-checked="'+on+'" data-m2="details" data-k="details"><span>Descriptions</span><span class="m2-tog" aria-hidden="true"><i></i></span></button>';
 }
 function m2AbHead(title,role,sub,free) {
-  const st=role==='main'?(free?'All Traits & your Basic Active':'Trait, Basic & Skills Active'):role==='pocket'?'Skill 1 and Skill 2 Active':'Not in use';
+  const st=role==='main'?(free?'All Traits & your Basic Active':'Trait, Basic & Skills Active'):role==='pocket'?'Picked Skills Active':'Not in use';
   return '<div class="m2-ah"><h2>'+m2Esc(title)+' Abilities</h2>'+m2DetailSwitch()+'</div>'+
     '<div class="m2-as"><span class="m2-pill '+(role==='none'?'soft':'ok')+'">'+st+'</span>'+(sub?'<span class="m2-sub">'+m2Esc(sub)+'</span>':'')+'</div>';
 }
@@ -187,20 +200,38 @@ function m2SharedCmd() {
   const P=B3_RULES.pickMeUp;
   return '<div class="m2-shared"><span><b>Shared Command: Pick-Me-Up</b> · Revives ally at '+Math.round(P.hp*100)+'% HP</span><span class="m2-pill pep">'+P.pep+' Pep</span></div>';
 }
-// Casual Mode's page (spec section 1: "Freelancer"): its Traits, the Basic to use and the two Secondary Vibes. The pickers show only while it is the Primary Vibe.
+// The Extra Vibes Picker (spec 1.4, 2.1; Tom 12-04: the screen is called that everywhere a player sees it). From chapter 7 the player picks 2 Core Skills of the Minor Vibe to carry into every
+// fight (3 in Casual Mode, from either other Vibe), and may switch the Basic of that Vibe on as a second Basic. They show under the MINOR pennant on the move list.
+function m2PickerRow(act,a,k,on,icon,name,tag,pill,pc) {
+  return '<button type="button" class="m2-xpr'+(on?' on':'')+'" data-m2="'+act+'" data-a="'+a+'" data-k="'+k+'" aria-pressed="'+on+'"><span>'+icon+'</span><span class="m2-kh"><b>'+m2Esc(name)+'</b><small class="m2-ch">'+tag+'</small></span>'+
+    '<span class="m2-kc"><span class="m2-pill '+pc+'">'+pill+'</span></span><i class="m2-ck" aria-hidden="true">'+(on?m2Icon('check',16):'')+'</i></button>';
+}
+function m2Picker(m,L,vibes) {
+  const N=b3MinorPick(L),cur=b3MinorList(m.id,L),b2=b3Basic2(m.id,L),many=vibes.length>1;
+  let h='<div class="m2-xp"><div class="m2-sech"><span class="m2-lab m2-sec">Extra Vibes Picker</span><span class="m2-lab">'+cur.length+' of '+N+' picked</span></div>'+
+    '<p class="m2-note">Pick '+N+' Core Skills'+(many?' from either Vibe':'')+'. They show under MINOR in a fight. Tap one again to put it back.</p>';
+  for(const v of vibes) {
+    const open=b3CoreOpen(L,v);
+    if(many) h+='<div class="m2-lab m2-xph">'+m2Esc(B3_VIBES[v].name)+'</div>';
+    h+='<div class="m2-kit">'+(open.length?open.map(id=>{ const S=B3_SKILLS[id]; return m2PickerRow('minor',id,'xp-'+id,cur.includes(id),m2FlIcon(S.flavor,16),S.name,m2FlName(S.flavor)+' skill',S.pep+' Pep','pep'); }).join(''):
+      '<p class="m2-note">No Core Skill is open yet.</p>')+'</div>';
+  }
+  h+='<div class="m2-lab m2-xph">Second Basic</div><div class="m2-kit">'+vibes.map(v=>{ const bs=B3_VIBES[v].basic,S=B3_SKILLS[bs]; if(!S) return '';
+    return m2PickerRow('basic2',bs,'xb-'+bs,b2===bs,m2FlIcon(S.flavor,16),S.name,m2FlName(S.flavor)+' basic',b2===bs?'On':'Off',b2===bs?'ok':'soft'); }).join('')+'</div>'+
+    '<p class="m2-note">A second Basic is free and gives Pep, like your own Basic. It shows under MINOR.</p></div>';
+  return h;
+}
+// Casual Mode's page (spec 1.4, "Freelancer"): the Primary Vibe's Lean, Basic, Core Skills and Capstone, all three Traits, and 3 MINOR Skills from either other Vibe.
 function m2FreeDetail(m,L) {
-  const ids=B3_CAST[m.id].vibes,main=L.main===B3_FREELANCER,seg=(on,act,a,k,t)=>'<button type="button" class="m2-seg'+(on?' on':'')+'" data-m2="'+act+'" data-a="'+a+'" data-k="'+k+'" aria-pressed="'+on+'">'+m2Esc(t)+'</button>';
-  let h={head:m2AbHead('Freelancer',main?'main':'none','Casual Mode',true),body:''},b='';
-  b+='<div class="m2-lean">'+m2Icon('shield',17)+'<span>No stat bonus. It earns no Vibe Points, because every Vibe is mastered.</span></div>';
-  if(main) {   // the pickers come first, so they are on screen without scrolling past the three Traits
-    b+='<div class="m2-lab">Basic action</div><div class="m2-segs m2-frs" role="group" aria-label="Basic action">'+ids.map(v=>{ const bs=B3_VIBES[v].basic,S=B3_SKILLS[bs]; return seg(L.basic===bs,'fbasic',bs,'fb-'+bs,S?S.name:bs); }).join('')+'</div>';
-    for(const slot of [0,1]) { const cur=slot?L.pocket2:L.pocket;
-      b+='<div class="m2-lab">Secondary Vibe '+(slot+1)+'</div><div class="m2-segs m2-frs" role="group" aria-label="Secondary Vibe '+(slot+1)+'">'+ids.map(v=>seg(cur===v,'fpocket',slot+':'+v,'fp'+slot+'-'+v,B3_VIBES[v].name)).join('')+'</div>'; }
-  } else b+='<p class="m2-note">As the Primary Vibe, Freelancer gives two Secondary Vibes, a Basic action of your choice and all three Traits. Make it Primary on its card, then pick them here.</p>';
+  const ids=B3_CAST[m.id].vibes,on=b3InCasual(L),V=B3_VIBES[L.main];
+  let h={head:m2AbHead('Freelancer',on?'main':'none','Casual Mode',true),body:''},b='';
+  b+='<div class="m2-lean">'+m2Icon('shield',17)+'<span>Casual Mode keeps '+m2Esc(V.name)+'’s Lean, Basic, Core Skills and Capstone, adds all '+ids.length+' Traits, and lets you pick '+B3_RULES.minor.casualPick+' Core Skills from the other Vibes. It earns no Vibe Points, because every Vibe is mastered.</span></div>';
+  if(on) b+=m2Picker(m,L,b3MinorVibes(m.id,L));
+  else b+='<p class="m2-note">Turn Casual Mode on from its card. The Primary Vibe stays what it is.</p>';
   b+='<div class="m2-lab m2-sec">Traits</div><div class="m2-kit">';
-  for(const v of ids) { const V=B3_VIBES[v],T=B3_TRAITS[V.trait];
-    b+='<div class="m2-kr"><span><span class="m2-fl t">'+m2Icon('shield',16)+'</span></span><div class="m2-kh"><b>'+m2Esc(T?T.name:V.trait)+'</b><small class="m2-ch">Trait</small><small>· '+m2Esc(V.name)+'</small></div><span class="m2-kc"><span class="m2-pill soft">'+(main?'Passive':'As Primary')+'</span></span>'+(m2Details()&&T?'<p>'+m2Chipify(T.desc)+'</p>':'')+'</div>'; }
-  b+='</div><p class="m2-note">Make any other Vibe Primary on its card to go back to playing it.</p>';
+  for(const v of ids) { const VV=B3_VIBES[v],T=B3_TRAITS[VV.trait];
+    b+='<div class="m2-kr"><span><span class="m2-fl t">'+m2Icon('shield',16)+'</span></span><div class="m2-kh"><b>'+m2Esc(T?T.name:VV.trait)+'</b><small class="m2-ch">Trait</small><small>· '+m2Esc(VV.name)+'</small></div><span class="m2-kc"><span class="m2-pill soft">'+(on?'Passive':'In Casual Mode')+'</span></span>'+(m2Details()&&T?'<p>'+m2Chipify(T.desc)+'</p>':'')+'</div>'; }
+  b+='</div><p class="m2-note">Turn Casual Mode off on its card to go back to one Primary and one Secondary Vibe.</p>';
   h.body=b; return h;
 }
 // The abilities panel: {head, body} so the title row stays put while the list scrolls.
@@ -208,12 +239,15 @@ function m2VibeDetail(m,L,fresh) {
   if(M2.vibe===B3_FREELANCER) return m2FreeDetail(m,L);
   const V=B3_VIBES[M2.vibe],lock=!b3OpenIds(m.id,L).includes(V.id),rank=lock?0:b3VibeRank(L,V.id),role=L.main===V.id?'main':(L.pocket===V.id||L.pocket2===V.id)?'pocket':'none';
   const rows=b3Ladder(V,rank),open=rows.filter(r=>r.open),fut=rows.filter(r=>!r.open);
-  let b=lock?'<p class="m2-note">'+m2Esc(V.name)+' opens in chapter '+b3GateChapter(m.id,V.id)+'. Here is what it holds.</p>':'<div class="m2-lab m2-sec">Unlocked abilities</div><div class="m2-kit">';
+  const pick=!lock&&role==='pocket'&&!b3InCasual(L)?m2Picker(m,L,[V.id]):'';   // v12ledger: the Extra Vibes Picker sits on the Minor Vibe's page
+  let b=lock?'<p class="m2-note">'+m2Esc(V.name)+' opens in chapter '+b3GateChapter(m.id,V.id)+'. Here is what it holds.</p>':pick+'<div class="m2-lab m2-sec">Unlocked abilities</div><div class="m2-kit">';
   if(!lock) { for(const r of open) b+=m2KitRow(r,V,L,role,fresh&&r.rank===rank&&rank>1); b+='</div>'; }
   if(fut.length) {
     const lo=Math.min(...fut.map(r=>r.rank)),hi=Math.max(...fut.map(r=>r.rank));
     b+='<div class="m2-sech"><span class="m2-lab m2-sec">'+(lock?'Everything it holds':'Future ranks (tap row to peek)')+'</span><span class="m2-lab">'+(lo===hi?'Rank '+lo:'Ranks '+lo+' to '+hi)+'</span></div><div class="m2-kit">'+fut.map(r=>m2FutureRow(r,L,role)).join('')+'</div>';
   }
+  if(!lock&&rank<B3_RULES.rankUnlock.fork&&rows.some(r=>m2CoreOf(B3_SKILLS[r.id])))   // what the next Ranks give every Core Skill (spec 1.3)
+    b+='<p class="m2-note">'+(rank<B3_RULES.rankUnlock.stars2?'Rank '+B3_RULES.rankUnlock.stars2+': two stars on every Core Skill, 10% bigger. ':'')+'Rank '+B3_RULES.rankUnlock.fork+': every Core Skill gets two paths, A and B. Switch between them any time outside a fight.</p>';
   b+=m2SharedCmd();
   if(!b3sOn()&&!M2.lab) b+='<button type="button" class="m2-link" data-m2="legacy" data-a="stamps" data-k="stampcard">Old Stampcard</button>';
   return {head:m2AbHead(V.name,role,lock?'Opens in chapter '+b3GateChapter(m.id,V.id):b3Subtitle(V,rank)),body:b};
@@ -342,7 +376,7 @@ function m2Changed(m,text) {
   sfx.select(); if(text) showToast(text,2.4);
   M2.focusNext=M2.keys?M2.focusNext:null; m2Render();
 }
-const m2MainText=(m,V)=>V.id===B3_FREELANCER?V.name+' is now '+m.name+'’s Primary Vibe: every Trait, a Basic action of their choice and two Secondary Vibes.':V.name+' is now '+m.name+'’s Primary Vibe: its Trait, Basic, Skills and Lean.';
+const m2MainText=(m,V)=>V.id===B3_FREELANCER?'Casual Mode is on for '+m.name+': every Trait, and 3 Core Skills from the other Vibes.':V.name+' is now '+m.name+'’s Primary Vibe: its Trait, Basic, Skills and Lean.';
 function m2PersonAct(act,a,el) {
   const m=m2Who(),L=m2Loadout(m);
   if(act==='who') { if(a!==M2.who) { M2.who=a; M2.pick=null; M2.peek=null; sfx.tab(); const i=party.findIndex(x=>x.id===a); if(i>=0&&!M2.lab) { M2.sel=i; menuChar=i; } } M2.focusNext=M2.keys?'w-'+a:null; m2Render(); return; }
@@ -352,11 +386,13 @@ function m2PersonAct(act,a,el) {
     if(act==='vibe') { M2.vibe=a; M2.peekRow=null; sfx.tab(); M2.focusNext=M2.keys?'vc-'+a:null; m2Render(); return; }
     if(!L) return;
     if(act==='main') { const V=b3VibeOf(a); M2.vibe=a; M2.focusNext=M2.keys?'main-'+a:null; if(V&&b3SetMain(m.id,L,a)) m2Changed(m,m2MainText(m,V)); return; }
-    if(act==='fbasic') { M2.focusNext=M2.keys?'fb-'+a:null; if(b3SetBasic(m.id,L,a)) m2Changed(m,(B3_SKILLS[a]?B3_SKILLS[a].name:a)+' is '+m.name+'’s Basic action.'); return; }
-    if(act==='fpocket') { const [sl,v]=String(a).split(':'); M2.focusNext=M2.keys?'fp'+sl+'-'+v:null; if(b3SetPocket(m.id,L,v,+sl)) m2Changed(m,B3_VIBES[v].name+' is now Secondary Vibe '+(+sl+1)+': it adds its Skills.'); return; }
-    if(act==='off') { if(L.main===a||L.pocket===a||L.pocket2===a) { sfx.nope&&sfx.nope(); showToast('A Vibe steps out when another one takes its place. Pick Primary or Secondary on a different Vibe.',3); } return; }
+    if(act==='minor') { M2.focusNext=M2.keys?'xp-'+a:null; const was=b3MinorList(m.id,L).includes(a); if(b3ToggleMinor(m.id,L,a)) m2Changed(m,(B3_SKILLS[a]?B3_SKILLS[a].name:a)+(was?' is put back.':' is picked for MINOR.')); return; }   // v12ledger: the Extra Vibes Picker
+    if(act==='basic2') { M2.focusNext=M2.keys?'xb-'+a:null; const on=b3Basic2(m.id,L)===a; if(b3SetBasic(m.id,L,on?null:a)) m2Changed(m,on?'The second Basic is off.':(B3_SKILLS[a]?B3_SKILLS[a].name:a)+' is '+m.name+'’s second Basic.'); return; }
+    if(act==='fork') { const [sk,pa]=String(a).split(':'); M2.focusNext=M2.keys?'fk-'+sk+'-'+pa:null; if(b3SetFork(m.id,L,sk,pa)) m2Changed(m,(B3_SKILLS[sk]?B3_SKILLS[sk].name:sk)+' now takes Path '+pa+': '+B3_SKILLS[sk].fork[pa].n+'.'); return; }   // v12ledger: Path A or B of a Core Skill at Rank 5
+    if(act==='off') { if(b3IsFree(a)) { M2.focusNext=M2.keys?'off-'+a:null; if(b3SetCasual(m.id,L,false)) m2Changed(m,'Casual Mode is off. '+m.name+' has one Primary and one Secondary Vibe again.'); return; }
+      if(L.main===a||L.pocket===a||L.pocket2===a) { sfx.nope&&sfx.nope(); showToast('A Vibe steps out when another one takes its place. Pick Primary or Secondary on a different Vibe.',3); } return; }
     if(act==='peekrow') { M2.peekRow=M2.peekRow===a?null:a; sfx.tab(); M2.focusNext=M2.keys?'pr-'+a:null; m2Render(); return; }
-    if(act==='pocket') { const V=B3_VIBES[a]; M2.vibe=a; M2.focusNext=M2.keys?'pocket-'+a:null; if(b3SetPocket(m.id,L,a)) m2Changed(m,V.name+' is now '+m.name+'’s Secondary Vibe: it adds its Skills.'); return; }
+    if(act==='pocket') { const V=B3_VIBES[a]; M2.vibe=a; M2.focusNext=M2.keys?'pocket-'+a:null; if(b3SetPocket(m.id,L,a)) m2Changed(m,V.name+' is now '+m.name+'’s Secondary Vibe: the Extra Vibes Picker offers its Core Skills.'); return; }
     if(act==='row') {
       if(b3RowOf(L)===a) return;
       if(a==='back'&&m2LastFront(m,L)) { sfx.nope&&sfx.nope(); showToast('Someone has to stand in Front.',2.4); return; }

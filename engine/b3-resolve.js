@@ -259,6 +259,7 @@ function b3Cond(F,c,cond,t) {
   if(cond.if==='targetHas') return cond.ids.some(id=>t.st[id]);
   if(cond.if==='tookHit') return !!c.actor.hitSince;
   if(cond.if==='always') return true;   // v12overpep: Cartridge Blow's Overpep always gets its bonus
+  if(B3_FORK_COND[cond.if]) return B3_FORK_COND[cond.if](F,c,cond,t);   // v12ledger: the conditions the fork paths added (engine/b3-fork.js)
   if(cond.if==='targetDebuffs') return Object.keys(t.st).filter(id=>['debuff','mark'].includes(B3_STATUS[id].kind)).length>=cond.min;   // stage 19: Compliments of the Chef (2 or more)
   throw new Error('Battle 3 condition not built yet: '+cond.if);
 }
@@ -290,7 +291,7 @@ function b3Hit(F,c,t,per,flavors,e,single) {
   // Measure Twice, Cut Once (`guaranteeCrit`, with `critFlavors`): the next Clobber or Razzle hit is a sure crit, and that status is used up by it.
   let gcId=null; if(!F.preview) for(const id of Object.keys(a.st)) { const S=B3_STATUS[id]; if(S.flags.includes('guaranteeCrit')&&flavors.some(f=>S.critFlavors.includes(f))) { gcId=id; break; } }
   if(gcId) { b3EndStatus(F,a,gcId,'used'); B.push({t:'statusEnd',tgt:a.key,id:gcId,g:c.g}); }
-  const crit=!!gcId||(!F.preview&&b3Rand(F)<b3CritChance(a,t,e));   // a preview (engine/b3-preview.js) never shows luck
+  const crit=!!gcId||!!(e&&e.crit)||(!F.preview&&b3Rand(F)<b3CritChance(a,t,e));   // v12ledger: `crit:true` on a damage effect is a sure crit (Jump-Scare)   // a preview (engine/b3-preview.js) never shows luck
   if(crit) b3Fire(F,'crit',{src:a,tgt:t,g:c.g},B);
   // An intercepted hit lands that much weaker on the one who stepped in.
   const red=c.inter&&c.inter[t.key]?c.inter[t.key].reduce:0;
@@ -367,7 +368,7 @@ function b3DamageOp(F,c,e) {
   const tier=typeof S.power==='number'?S.power:B3_RULES.power[S.power];
   // A move with `hitsBy`: its power is for `base` hits, and every hit past that adds `grow` of it (Criss-Cross Double-Under).
   const grow=S.hitsBy?1+S.hitsBy.grow*(hits-S.hitsBy.base):1;
-  const per=tier*grow*(all&&a.side==='party'?(S.widened?B3_RULES.overpep.share:B3_RULES.aoeShare):1)/hits0/S.flavor.length*(c.scale||1);   // stage 19: a Fumbled monster (Mega Whoopee-Cushion Trap) lands only the first hit of a multi-hit act
+  const per=tier*grow*(all&&a.side==='party'?(S.widened?B3_RULES.overpep.share:B3_RULES.aoeShare):1)/hits0/S.flavor.length*b3Sc(c,F);   // stage 19: a Fumbled monster (Mega Whoopee-Cushion Trap) lands only the first hit of a multi-hit act
   if(own) { for(let h=0;h<hits;h++) for(const t of b3Who(F,c,e.to).filter(b3Alive)) b3Hit(F,c,t,per,S.flavor,e,!all); return; }
   c.didDamage=true;
   if(a.side==='foe'&&b3VesselTake(F,c)) { c.g='post'; return; }   // a vessel on the family's floor soaked the whole act
@@ -377,6 +378,8 @@ function b3DamageOp(F,c,e) {
     if(S.target==='random_foes') { const L=b3Live(F,b3Other(a.side)); tg=L.length?[L[Math.floor(b3Rand(F)*L.length)]]:[]; }
     else tg=c.targets.filter(b3Alive);
     if(!tg.length) break;
+    // Decoy Fluff (v12ledger, a Backup-Lamby Bait & Switch fork): the decoy soaks one single-target hit aimed at the family, and is used up.
+    if(!all&&a.side==='foe'&&b3DecoyTake(F,c,tg,h)) continue;
     // An enemy's single-target hit is redirected to whoever stepped in for its target (spec 2.8). Party-wide acts are not.
     if(!all&&a.side==='foe') tg=tg.map(t=>{ const I=b3Interceptor(F,t); if(!I) return t;
       (c.inter=c.inter||{})[I.u.key]={reduce:I.reduce,forKey:t.key}; c.beats.push({t:'intercept',src:I.u.key,tgt:t.key,g:h}); return I.u; });
@@ -384,7 +387,7 @@ function b3DamageOp(F,c,e) {
     for(const t of tg) b3Hit(F,c,t,per,S.flavor,e,!all);
     // Taking a hit for someone gives +1 Pep, once per enemy action (spec 2.3).
     if(c.inter) for(const t of tg) if(c.inter[t.key]&&!c.inter[t.key].paid) { c.inter[t.key].paid=true;
-      const got=b3Pep(F,t,B3_RULES.pep.intercept,'intercept'); if(got) c.beats.push({t:'pep',tgt:t.key,n:got,pep:t.pep,g:h});
+      const got=b3Pep(F,t,B3_RULES.pep.intercept+b3PodPep(F,t,c.inter[t.key].forKey),'intercept'); if(got) c.beats.push({t:'pep',tgt:t.key,n:got,pep:t.pep,g:h});
       b3Fire(F,'intercept',{src:a,tgt:t,for:b3Unit(F,c.inter[t.key].forKey),g:h,c},c.beats); }
   }
   c.g='post';
@@ -397,7 +400,7 @@ function b3DamageOp(F,c,e) {
 function b3Act(F,u,skillId,optKey) {
   const G=F.grant&&F.grant.key===u.key?F.grant:null;
   if(F.grant&&!G) F.grant=null;   // someone else is acting: the door is closed
-  const S=b3SkillBy(skillId);
+  const S=b3ForkFor(u,b3SkillBy(skillId));   // v12ledger: the Skill with this unit's fork path on
   if(!S) return {ok:false,why:'That move is not built yet.'};
   if(S.over) { const why=b3OverWhy(F,u,B3_SKILLS[S.overOf]); if(why) return {ok:false,why}; }   // v12overpep: Overpep is open, paid for and has someone to hit
   if(G&&!b3GrantSkills(F,u,G).includes(S)) return {ok:false,why:'That is not a Skill '+u.name+' can take for free right now.'};
@@ -412,6 +415,7 @@ function b3Act(F,u,skillId,optKey) {
   if(u.custom&&u.custom.mailbox&&['s1','s2','s3','s4','cap'].includes(S.slot)) u.lastSkill=S.id;   // "The Mailbox Moved": counters copy this Skill (engine/b3-custom.js)
   F.grant=null;
   const c={F,actor:u,src:u,skill:S,rec,targets:O.units.slice(),hit:[],beats,g:'pre',detonated:{},reacted:{},tags:S.tags||[],ledger:{}};
+  c.pot=b3PotOf(u,S,c.targets); c.potWide=S.potWide||0;   // v12ledger: two stars (10%), Heavy Impact (25%) and Wide Reach (20% on 2 or more, b3Sc reads it)
   beats.push({t:'act',src:u.key,id:S.id,name:S.name,flavor:S.flavor,shape:S.shape||((S.target==='either'&&O.ally)?'give':msShapeOf(S.id)||'strike'),hits:b3HitsOf(u,S),tgts:O.units.map(t=>t.key),free:!!G,over:!!S.over,g:'pre'});
   if(cost) { b3Pep(F,u,-cost,'cost'); beats.push({t:'pep',tgt:u.key,n:-cost,pep:u.pep,g:'pre'}); }
   if(S.slot==='basic') { const got=b3Pep(F,u,B3_RULES.pep.basic,'basic'); if(got) beats.push({t:'pep',tgt:u.key,n:got,pep:u.pep,g:'pre'}); }
@@ -441,6 +445,7 @@ function b3Act(F,u,skillId,optKey) {
 // Counters a damage bonus cashed in during this action (a mod with per:{counter, spend:true}) go back to 0.
 function b3SpendCounters(F,c) {
   for(const k of Object.keys(c.spend||{})) { const i=k.indexOf(':'),u=b3Unit(F,k.slice(0,i)),id=k.slice(i+1);
-    if(u&&u.counters[id]) { u.counters[id]=0; c.beats.push({t:'counter',tgt:u.key,id,v:0,g:c.g}); } }
+    const left=typeof c.spend[k]==='number'?c.spend[k]:0;   // v12ledger: Bottomless Tote keeps 1
+    if(u&&u.counters[id]>left) { u.counters[id]=left; c.beats.push({t:'counter',tgt:u.key,id,v:left,g:c.g}); } }
   c.spend=null;
 }

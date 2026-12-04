@@ -15,7 +15,11 @@
 //                 absent in the Battle Lab, the simulator and the tests, where everything is open. Never saved: worked out again on every load.
 //   bank          (v12.1) Vibe Points that have no open Vibe to go to yet (the Pocket's half in chapters 1 to 4, a share when every open Vibe is
 //                 mastered, what a migrated save holds beyond 750 per Vibe). Paid into the next Vibe when it opens (b3PayBank).
-//   pocket2, basic  Casual Mode only (main is 'freelancer', see "Casual Mode" below): the second Pocket Vibe and the Basic the player chose. null otherwise.
+//   pocket2         Casual Mode only: the second of the two Vibes other than the Main (pocket is the first). null otherwise.
+//   minor, basic    (v12ledger, spec 1.4, the Extra Vibes Picker) minor: the Core Skills the player picked from the Pocket Vibe (Casual Mode: from both other Vibes), 2 of them (3 in Casual Mode);
+//                   null means "not picked yet": the first open ones are taken. basic: the Basic of the Pocket Vibe switched on as a second Basic, or null.
+//   casual          (v12ledger) true while Casual Mode is on: main is a real Vibe that keeps its Lean, Basic, Core Skills and Capstone. See "Casual Mode" below.
+//   fork            (v12ledger, spec 1.3) {<Core Skill id>: 'B'}: the Skills whose fork is on Path B. Every other Skill plays Path A (once its Vibe is at Rank 5).
 //   pool          (late joiners only, a cast row with `late:true`) {total, set}: the Vibe Points they arrived with, and whether the
 //                 player has confirmed the split. See "The late joiners' pool" below.
 // A BOOK is {<member id>: loadout}. The save holds one book, the Battle Lab holds its own.
@@ -27,11 +31,11 @@ function b3RankOf(vp) { const T=B3_RULES.rankVp; let r=1; for(let i=1;i<T.length
 const b3HasKit=id=>!!(B3_CAST[id]&&B3_CAST[id].vibes.length);
 const b3VibeRank=(L,vibeId)=>b3RankOf((L.vp&&L.vp[vibeId])||0);
 const b3Mastered=(L,vibeId)=>((L.vp&&L.vp[vibeId])||0)>=b3MasterVp();
-// ---------- Casual Mode (spec section 1: "Freelancer") ----------
-// The endgame reward. A member unlocks it by mastering all of their Vibes. It is a fourth Vibe with no Skills of its own and no Vibe Points to
-// earn. As the Main Vibe it gives TWO Pocket Vibe slots, the Basic of the player's choice from that member's Vibes, and ALL of that member's
-// Traits, with no Stat Lean (the row defaults to Front). It is not in B3_VIBES (it has no rows to check, and the Vibe lists skip it): this
-// file's one pseudo Vibe stands in wherever a Vibe name or Lean is read (b3VibeOf).
+// ---------- Casual Mode (spec section 1: "Freelancer"; v12ledger, spec 1.4 and 2.1) ----------
+// The endgame reward. A member unlocks it by mastering all of their Vibes. It earns no Vibe Points. While it is on (`L.casual`), the Vibe chosen as Main keeps its Lean, Basic, Core
+// Skills and Capstone; the member has ALL of their Traits (not only the Main's); and the Extra Vibes Picker takes 3 MINOR Core Skills from either of the other two Vibes (and a second
+// Basic if switched on). Before v12ledger it was a pseudo Vibe with no Skills of its own (main 'freelancer', two Pocket Vibes, a chosen Basic, no Lean): the pseudo Vibe stays only as the
+// card the Vibes page shows for it (b3VibeOf), and a loadout in the old shape is read into the new one (b3FixLoadout).
 const B3_FREELANCER='freelancer';
 const B3_FREELANCER_V={id:B3_FREELANCER,name:'Freelancer',lean:null,sig:0,casual:true,subtitles:['Casual Mode','Casual Mode','Casual Mode']};
 const b3IsFree=v=>v===B3_FREELANCER;
@@ -39,6 +43,25 @@ const b3VibeOf=v=>b3IsFree(v)?B3_FREELANCER_V:B3_VIBES[v];
 const b3CasualOpen=(id,L)=>b3HasKit(id)&&B3_CAST[id].vibes.length>0&&B3_CAST[id].vibes.every(v=>b3Mastered(L,v));
 // The Basics a Freelancer may choose from: one per Vibe of that member, in the cast row's order.
 const b3Basics=id=>B3_CAST[id].vibes.map(v=>B3_VIBES[v].basic);
+const b3InCasual=L=>!!(L&&L.casual);
+// v12ledger: the Core Skills (s1 to s4, written, open at their Vibe's Rank) of one Vibe.
+const b3CoreOpen=(L,vibeId)=>b3Ladder(B3_VIBES[vibeId],b3VibeRank(L,vibeId)).filter(r=>r.kind==='skill'&&r.slot!=='cap'&&r.open&&r.built).map(r=>r.id);
+// The Vibes that feed the MINOR list: the Pocket Vibe (Casual Mode: both other Vibes, in the cast's order).
+const b3MinorVibes=(id,L)=>b3InCasual(L)?B3_CAST[id].vibes.filter(v=>v!==L.main):(L.pocket?[L.pocket]:[]);
+const b3MinorPick=L=>b3InCasual(L)?B3_RULES.minor.casualPick:B3_RULES.minor.pick;
+// Every Core Skill the picker may offer right now, Vibe by Vibe, in slot order.
+const b3MinorOpen=(id,L)=>b3MinorVibes(id,L).flatMap(v=>b3CoreOpen(L,v));
+// The picks as they stand: the player's, kept while still open; with none saved yet (`minor` not an array) the first open ones. Fewer picks than the limit is allowed.
+function b3MinorList(id,L) {
+  const open=b3MinorOpen(id,L),N=b3MinorPick(L);
+  if(!Array.isArray(L.minor)) return open.slice(0,N);
+  const out=[]; for(const sk of L.minor) if(open.includes(sk)&&!out.includes(sk)&&out.length<N) out.push(sk);
+  return out;
+}
+// The second Basic that is switched on: the Basic of a Vibe that feeds the MINOR list, else none.
+const b3Basic2=(id,L)=>{ const ok=b3MinorVibes(id,L).map(v=>B3_VIBES[v].basic); return L.basic&&ok.includes(L.basic)?L.basic:null; };
+// Put the picks and the second Basic back in order after anything that changed the Vibes or their Ranks.
+function b3Tidy(id,L) { L.minor=Array.isArray(L.minor)?b3MinorList(id,L):null; L.basic=b3Basic2(id,L); if(!b3InCasual(L)) L.pocket2=null; return L; }   // `minor` stays null (the default picks) until the player picks
 // What a Vibe holds, Rank by Rank. `open` is true once `rank` reaches the Rank that unlocks it; `built` is false for a Skill
 // whose own row is not written yet (its name comes from B3_SOON) and for a Trait or Quirk whose rule is not written yet.
 function b3Ladder(V,rank) {
@@ -90,7 +113,7 @@ function b3NewLoadout(id,rank,pool,gate) {
   const main=sig(1)||ids[0],pocket=pocketOk?(sig(2)&&sig(2)!==main?sig(2):ids.find(v=>v!==main)||null):null,vp={};
   const each=B3_RULES.rankVp[Math.max(1,Math.min(b3MaxRank(),rank||1))-1];
   for(const v of all) vp[v]=ids.includes(v)?each:0;
-  const L={main,pocket,pocket2:null,basic:null,quirks:Array.from({length:B3_RULES.quirkSlots},()=>null),vp,row:null,bank:0};
+  const L={main,pocket,pocket2:null,basic:null,minor:null,casual:false,fork:{},quirks:Array.from({length:B3_RULES.quirkSlots},()=>null),vp,row:null,bank:0};
   if(gate) L.gate=gate;
   if(b3IsLate(id)) { const total=pool!=null?Math.max(0,Math.floor(pool)):each*ids.length;
     b3PoolEven(id,L,total); L.pool={total,set:false}; }
@@ -131,7 +154,7 @@ function b3QuirkPool(id,L) {
 // came from is never changed, so switching back to Grace Mode brings the player's own picks back.
 function b3RoseLoadout(id,L) {
   const F=b3FixLoadout(id,L),ids=B3_CAST[id].vibes,sig=n=>ids.find(v=>B3_VIBES[v].sig===n);
-  const main=sig(1)||F.main,pocket=sig(2)&&sig(2)!==main?sig(2):F.pocket,out={main,pocket,pocket2:null,basic:null,quirks:[],vp:Object.assign({},F.vp),row:F.row,bank:F.bank||0};
+  const main=sig(1)||F.main,pocket=sig(2)&&sig(2)!==main?sig(2):F.pocket,out={main,pocket,pocket2:null,basic:null,minor:null,casual:false,fork:{},quirks:[],vp:Object.assign({},F.vp),row:F.row,bank:F.bank||0};   // v12ledger: its S1 and S2 as the MINOR skills, no second Basic, no Casual Mode, every fork on Path A
   if(F.gate) out.gate=F.gate;
   const pool=b3QuirkPool(id,out).filter(q=>B3_QUIRKS[q]&&!B3_QUIRKS[q].soon);
   out.quirks=pool.slice(-B3_RULES.quirkSlots); while(out.quirks.length<B3_RULES.quirkSlots) out.quirks.push(null);
@@ -142,62 +165,80 @@ function b3RoseLoadout(id,L) {
 // `gate` (v12.1): undefined takes the loadout's own `gate`; null says everything is open; an object {n, pocket} sets it.
 function b3FixLoadout(id,L,gate) {
   const g=gate===undefined?(L&&L.gate&&typeof L.gate==='object'?L.gate:null):gate;
-  const D=b3NewLoadout(id,1,null,g); if(!L||typeof L!=='object') return D;
+  const D=b3NewLoadout(id,1,null,g); if(!L||typeof L!=='object') return b3Tidy(id,D);
   const all=B3_CAST[id].vibes,ids=g?all.slice(0,Math.max(1,g.n)):all,pocketOk=!g||g.pocket,M=b3MasterVp();
-  const out={main:D.main,pocket:D.pocket,pocket2:null,basic:null,quirks:D.quirks.slice(),vp:{},row:L.row==='front'||L.row==='back'?L.row:null,bank:Math.max(0,Math.floor(Number(L.bank)||0))};
+  const out={main:D.main,pocket:D.pocket,pocket2:null,basic:null,minor:null,casual:false,fork:{},quirks:D.quirks.slice(),vp:{},row:L.row==='front'||L.row==='back'?L.row:null,bank:Math.max(0,Math.floor(Number(L.bank)||0))};
   if(g) out.gate=g;
   for(const v of all) { const n=Math.floor(Number(L.vp&&L.vp[v])||0); out.vp[v]=Math.max(0,Math.min(M,n)); }
   // A late joiner's pool: kept as saved; a record from before the pool existed counts as already split.
   if(b3IsLate(id)) out.pool=L.pool&&typeof L.pool==='object'?{total:Math.max(0,Math.floor(Number(L.pool.total)||0)),set:!!L.pool.set}:{total:b3VibeTotal(id,out),set:true};
-  if(b3IsFree(L.main)&&b3CasualOpen(id,out)) {   // Casual Mode stays only while every Vibe is mastered (a lower Rank in the Lab puts it away)
-    out.main=B3_FREELANCER;
-    out.pocket=all.includes(L.pocket)?L.pocket:all[0];
-    out.pocket2=all.includes(L.pocket2)&&L.pocket2!==out.pocket?L.pocket2:all.find(v=>v!==out.pocket)||null;
-    const bs=b3Basics(id); out.basic=bs.includes(L.basic)?L.basic:bs[0];
+  // Casual Mode of before v12ledger: main 'freelancer', two Pocket Vibes and a chosen Basic. The Vibe whose Basic it chose (else its first Pocket Vibe) becomes the Main, and Casual Mode stays on.
+  let main=L.main,casual=!!L.casual,legacy=b3IsFree(L.main);
+  if(legacy) { casual=true; const bv=all.find(v=>B3_VIBES[v].basic===L.basic); main=bv||(all.includes(L.pocket)?L.pocket:all[0]); }
+  if(casual&&b3CasualOpen(id,out)) {   // Casual Mode stays only while every Vibe is mastered (a lower Rank in the Lab puts it away)
+    out.casual=true; out.main=all.includes(main)?main:all[0];
+    const others=all.filter(v=>v!==out.main); out.pocket=others[0]||null; out.pocket2=others[1]||null;
   } else {
-    if(ids.includes(L.main)) out.main=L.main;
+    if(ids.includes(main)) out.main=main;
     out.pocket=!pocketOk?null:ids.includes(L.pocket)&&L.pocket!==out.main?L.pocket:ids.find(v=>v!==out.main)||null;
   }
   b3PayBank(id,out);
   const pool=b3QuirkPool(id,out),seen={};
   out.quirks=out.quirks.map((_,i)=>{ const q=Array.isArray(L.quirks)?L.quirks[i]:null; if(!q||!pool.includes(q)||seen[q]) return null; seen[q]=true; return q; });
+  // The Extra Vibes Picker's picks and the second Basic; a legacy Casual loadout's chosen Basic was a Main's Basic, so it is not a second Basic now (b3Tidy drops it).
+  out.minor=legacy||!Array.isArray(L.minor)?null:L.minor.slice(); out.basic=legacy&&all.some(v=>B3_VIBES[v].basic===L.basic&&v===out.main)?null:(L.basic||null);
+  b3Tidy(id,out);
+  // Forks: only the Skills of this member's own Vibes that have a fork row, and only the B picks (A is the default).
+  const own=new Set(all.flatMap(v=>B3_VIBES[v].skills));
+  for(const k of Object.keys(L.fork&&typeof L.fork==='object'?L.fork:{})) if(L.fork[k]==='B'&&own.has(k)&&B3_SKILLS[k]&&B3_SKILLS[k].fork) out.fork[k]='B';
   return out;
 }
 // The four slots. Each returns true when the loadout changed. Picking the Pocket Vibe as Main (or the Main as Pocket) trades them.
+// v12ledger: a Pocket (or Casual Mode) change puts the MINOR picks back to the first open Skills of the new Vibe(s) and switches the second Basic off.
 function b3SetMain(id,L,v) {
   const all=B3_CAST[id].vibes,ids=b3OpenIds(id,L);
-  if(b3IsFree(v)) {   // into Casual Mode: the old Main and Pocket Vibes become the two Pocket slots, and the old Main's Basic is the chosen Basic
-    if(L.main===v||!b3CasualOpen(id,L)) return false;
-    const a=L.main,b=L.pocket;
-    L.main=v; L.pocket=a; L.pocket2=b&&b!==a?b:all.find(x=>x!==a)||null;
-    const bs=b3Basics(id); L.basic=bs.includes(L.basic)?L.basic:B3_VIBES[a].basic; return true;
-  }
+  if(b3IsFree(v)) return b3SetCasual(id,L,true);   // the Casual Mode card is the way in
   if(!ids.includes(v)||L.main===v) return false;
-  if(b3IsFree(L.main)) {   // out of Casual Mode: the new Main keeps a Pocket Vibe that is not itself
-    L.main=v; if(L.pocket===v||!L.pocket) L.pocket=b3PocketOpen(L)?(L.pocket2&&L.pocket2!==v?L.pocket2:ids.find(x=>x!==v)||null):null;
-    L.pocket2=null; L.basic=null; return true;
+  if(b3InCasual(L)) {   // Casual Mode stays on: the new Main keeps its Lean, Basic, Core Skills and Capstone, and the other two Vibes feed the MINOR list
+    const o=all.filter(x=>x!==v); L.main=v; L.pocket=o[0]||null; L.pocket2=o[1]||null; L.minor=null; L.basic=null; b3Tidy(id,L); return true;
   }
+  const was=L.pocket;
   if(L.pocket===v) L.pocket=b3PocketOpen(L)?L.main:null;
-  L.main=v; return true;
+  L.main=v; if(L.pocket!==was) { L.minor=null; L.basic=null; } b3Tidy(id,L); return true;
 }
-// slot 1 is the second Pocket slot, and only Casual Mode has one. Trading: picking a Vibe already in the other Pocket slot swaps the two.
-function b3SetPocket(id,L,v,slot) {
-  if(!B3_CAST[id].vibes.includes(v)) return false;
-  if(!b3IsFree(L.main)&&(!b3OpenIds(id,L).includes(v)||!b3PocketOpen(L))) return false;   // a locked Vibe, or no Pocket yet (before chapter 7)
-  if(b3IsFree(L.main)) {
-    const key=slot===1?'pocket2':'pocket',other=slot===1?'pocket':'pocket2';
-    if(L[key]===v) return false;
-    if(L[other]===v) L[other]=L[key];
-    L[key]=v; return true;
-  }
-  if(slot===1||L.pocket===v) return false;
+// Casual Mode on or off (spec 1.4). On needs every Vibe mastered.
+function b3SetCasual(id,L,on) {
+  on=!!on; if(b3InCasual(L)===on) return false;
+  const all=B3_CAST[id].vibes;
+  if(on) { if(!b3CasualOpen(id,L)) return false; const o=all.filter(x=>x!==L.main); L.casual=true; L.pocket=o[0]||null; L.pocket2=o[1]||null; }
+  else { const ids=b3OpenIds(id,L); L.casual=false; L.pocket2=null; L.pocket=b3PocketOpen(L)?(ids.includes(L.pocket)&&L.pocket!==L.main?L.pocket:ids.find(x=>x!==L.main)||null):null; }
+  L.minor=null; L.basic=null; b3Tidy(id,L); return true;
+}
+// The Pocket Vibe (the one other Vibe whose Core Skills the Extra Vibes Picker offers). Casual Mode has no choice to make here: both other Vibes feed the list.
+function b3SetPocket(id,L,v) {
+  if(!B3_CAST[id].vibes.includes(v)||b3InCasual(L)||!b3OpenIds(id,L).includes(v)||!b3PocketOpen(L)||L.pocket===v) return false;   // a locked Vibe, or no Pocket yet (before chapter 7)
   if(L.main===v) { if(!L.pocket) return false; L.main=L.pocket; }
-  L.pocket=v; return true;
+  L.pocket=v; L.minor=null; L.basic=null; b3Tidy(id,L); return true;
 }
-// The Basic a Casual Mode member uses: any one Vibe's Basic of their own.
+// A Core Skill picked or put back in the Extra Vibes Picker. At the limit (2, or 3 in Casual Mode) a new pick takes the place of the oldest one.
+function b3ToggleMinor(id,L,skill) {
+  if(!b3MinorOpen(id,L).includes(skill)) return false;
+  const cur=b3MinorList(id,L),N=b3MinorPick(L),at=cur.indexOf(skill);
+  if(at>=0) cur.splice(at,1); else { if(cur.length>=N) cur.shift(); cur.push(skill); }
+  L.minor=cur; return true;
+}
+// The second Basic: the Basic of a Vibe that feeds the MINOR list switched on, or null for off.
 function b3SetBasic(id,L,skill) {
-  if(!b3IsFree(L.main)||!b3Basics(id).includes(skill)||L.basic===skill) return false;
-  L.basic=skill; return true;
+  const next=skill||null; if(next&&!b3MinorVibes(id,L).some(v=>B3_VIBES[v].basic===next)) return false;
+  if((L.basic||null)===next) return false;
+  L.basic=next; return true;
+}
+// A Core Skill's fork path (spec 1.3): open once its Vibe is at Rank 5. A is the default and is kept as no entry.
+function b3SetFork(id,L,skill,path) {
+  const S=B3_SKILLS[skill]; if(!S||!S.fork||(path!=='A'&&path!=='B')||!B3_CAST[id].vibes.includes(S.vibe)) return false;
+  if(!b3OpenIds(id,L).includes(S.vibe)||b3VibeRank(L,S.vibe)<B3_RULES.rankUnlock.fork) return false;
+  const cur=L.fork&&L.fork[skill]==='B'?'B':'A'; if(cur===path) return false;
+  L.fork=L.fork||{}; if(path==='B') L.fork[skill]='B'; else delete L.fork[skill]; return true;
 }
 // q null empties the slot. A Quirk already in the other slot moves here and the two trade places.
 function b3SetQuirk(id,L,slot,q) {
@@ -209,14 +250,15 @@ function b3SetQuirk(id,L,slot,q) {
 }
 function b3SetRow(L,row) { const r=row==='front'||row==='back'?row:null; if(L.row===r) return false; L.row=r; return true; }
 // The row a loadout stands in: the chosen one, else by the Main Vibe's Lean.
-const b3RowOf=L=>L.row||(b3IsFree(L.main)?'front':B3_RULES.rowByLean[B3_VIBES[L.main].lean])||'front';
+const b3RowOf=L=>L.row||B3_RULES.rowByLean[(B3_VIBES[L.main]||{}).lean]||'front';   // v12ledger: Casual Mode keeps the Main Vibe's Lean, so its row
 // The Battle Lab's Rank picker: every Vibe of this member at exactly `rank`. Quirks that Rank no longer unlocks come off.
 function b3SetRank(id,L,rank) {
   const vp=B3_RULES.rankVp[Math.max(1,Math.min(b3MaxRank(),rank))-1];
   for(const v of B3_CAST[id].vibes) L.vp[v]=vp;
   if(L.pool) L.pool.total=vp*B3_CAST[id].vibes.length;   // a late joiner's pool follows the Rank picked
-  if(b3IsFree(L.main)&&!b3CasualOpen(id,L)) Object.assign(L,b3FixLoadout(id,L));   // Casual Mode needs every Vibe mastered
+  if(b3InCasual(L)&&!b3CasualOpen(id,L)) Object.assign(L,b3FixLoadout(id,L));   // Casual Mode needs every Vibe mastered
   const pool=b3QuirkPool(id,L); L.quirks=L.quirks.map(q=>q&&pool.includes(q)?q:null);
+  b3Tidy(id,L);
 }
 
 // ---------- Save migration, v11 to v12.1 (spec 1.5) ----------
@@ -291,27 +333,17 @@ function b3OverList(L,vibes,skills) {
   return skills.filter(s=>ok.has(s)&&B3_SKILLS[s]&&B3_SKILLS[s].overpep&&B3_RULES.skillSlots.slice(0,4).includes(B3_SKILLS[s].slot));
 }
 function b3Kit(id,L) {
-  if(b3IsFree(L.main)) return b3KitFree(id,L);
-  const V=B3_VIBES[L.main],P=L.pocket?B3_VIBES[L.pocket]:null;
+  const casual=b3InCasual(L)&&!b3IsFree(L.main),V=B3_VIBES[L.main],P=L.pocket?B3_VIBES[L.pocket]:null,P2=casual&&L.pocket2?B3_VIBES[L.pocket2]:null;
   const open=X=>b3Ladder(X,b3VibeRank(L,X.id)).filter(r=>(r.kind==='skill'||r.kind==='cap')&&r.open&&r.built).map(r=>r.id);
-  // v12.1 1.4, until the Pocket picker (Stage C): the Pocket Vibe brings its Skill 1 and Skill 2 (no Skill 3, Skill 4 or Capstone).
-  const openPocket=X=>b3Ladder(X,b3VibeRank(L,X.id)).filter(r=>r.kind==='skill'&&(r.slot==='s1'||r.slot==='s2')&&r.open&&r.built).map(r=>r.id);
-  const mainSkills=open(V),pocketSkills=P?openPocket(P).filter(s=>!mainSkills.includes(s)):[];
-  const counters=[];
-  if(V.counter) counters.push(V.counter);
-  if(P&&P.counter&&pocketSkills.some(s=>B3_SKILLS[s].counter===P.counter.id)) counters.push(P.counter);
-  return {main:V.id,pocket:P?P.id:null,pocket2:null,basic:V.basic,skills:[...mainSkills,...pocketSkills],pocketSkills,trait:V.trait,traits:[V.trait],quirks:L.quirks.filter(Boolean),
-    lean:V.lean,row:b3RowOf(L),counters,rank:b3VibeRank(L,V.id),overpep:b3OverList(L,[V,P],[...mainSkills,...pocketSkills])};
-}
-// Casual Mode's kit: no Skills of its own, so every Skill comes through the two Pocket Vibes (the Pocket rules apply to it: a Skill Lock covers
-// them); the Basic is the chosen one; every Trait of the member's Vibes is on, and so is each Vibe's Portable Counter (the Trait states how it
-// builds). No Lean. It counts as Rank 5, since it opens only when every Vibe is mastered.
-function b3KitFree(id,L) {
-  const ids=B3_CAST[id].vibes,open=X=>b3Ladder(X,b3VibeRank(L,X.id)).filter(r=>(r.kind==='skill'||r.kind==='cap')&&r.open&&r.built).map(r=>r.id);
-  const skills=[]; for(const v of [L.pocket,L.pocket2]) if(v) for(const s of open(B3_VIBES[v])) if(!skills.includes(s)) skills.push(s);
-  const traits=ids.map(v=>B3_VIBES[v].trait),counters=ids.map(v=>B3_VIBES[v].counter).filter(Boolean);
-  return {main:B3_FREELANCER,pocket:L.pocket||null,pocket2:L.pocket2||null,basic:L.basic||b3Basics(id)[0],skills,pocketSkills:skills.slice(),trait:traits[0],traits,quirks:L.quirks.filter(Boolean),
-    lean:null,row:b3RowOf(L),counters,rank:b3MaxRank(),overpep:b3OverList(L,[L.pocket,L.pocket2].map(v=>v&&B3_VIBES[v]),skills)};
+  // v12.1 1.4 and v12ledger: the Main Vibe gives its Basic, Core Skills and Capstone. The Extra Vibes Picker's picks (2 Core Skills of the Pocket Vibe; Casual Mode: 3, from either other Vibe)
+  // and the second Basic, if switched on, are the MINOR list (`pocketSkills`: a Skill Lock covers them).
+  const mainSkills=open(V),minor=b3MinorList(id,L).filter(s=>!mainSkills.includes(s)),basic2=b3Basic2(id,L),pocketSkills=[...minor,...(basic2?[basic2]:[])];
+  const allV=B3_CAST[id].vibes.map(v=>B3_VIBES[v]),vibes=[V,P,P2].filter(Boolean),core=[...mainSkills,...minor];
+  const counters=[],traits=casual?[V.trait,...allV.filter(X=>X!==V).map(X=>X.trait)]:[V.trait];
+  if(casual) { for(const X of allV) if(X.counter) counters.push(X.counter); }   // every Trait is on, and so is each Vibe's Portable Counter (the Trait states how it builds)
+  else { if(V.counter) counters.push(V.counter); if(P&&P.counter&&pocketSkills.some(s=>B3_SKILLS[s].counter===P.counter.id)) counters.push(P.counter); }
+  return {main:V.id,pocket:P?P.id:null,pocket2:P2?P2.id:null,basic:V.basic,skills:[...mainSkills,...pocketSkills],pocketSkills,trait:V.trait,traits,quirks:L.quirks.filter(Boolean),
+    lean:V.lean,row:b3RowOf(L),counters,rank:b3VibeRank(L,V.id),casual,overpep:b3OverList(L,vibes,core),stars:b3StarList(L,vibes,core),fork:b3ForkMap(L,vibes,core)};
 }
 // What a kit's Trait and equipped Quirks (those whose rule is written) put on a unit:
 //   listeners  flat rows for the hook bus (engine/b3-hooks.js). A row with `on` is one listener; a row with `listen:[...]` is

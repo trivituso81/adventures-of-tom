@@ -47,7 +47,7 @@ function b3Matchups(F,u,S) {
 // What using a move would do, read from the beats of a played copy.
 function b3Preview(F,u,id,optKey) {
   const C=b3Clone(F); C.preview=true;
-  const cu=b3Unit(C,u.key),isR=/^ruckus:/.test(id),S=isR?null:b3SkillBy(id);
+  const cu=b3Unit(C,u.key),isR=/^ruckus:/.test(id),S=isR?null:b3ForkFor(u,b3SkillBy(id));
   const r=isR?b3Ruckus(C,cu,id.slice(7),optKey):b3Act(C,cu,id,optKey);
   if(!r.ok) return {ok:false,why:r.why};
   const P={ok:true,id,key:optKey,actor:u.key,name:isR?b3RuckusName(id.slice(7)):S.name,flavor:isR?[]:S.flavor.slice(),

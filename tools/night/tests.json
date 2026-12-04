@@ -1633,6 +1633,12 @@
    "minutes": 3
   },
   {
+   "id": "b3_ledger_test",
+   "cmd": "python3 -I tools/b3_ledger_test.py",
+   "group": "g4",
+   "minutes": 6
+  },
+  {
    "id": "pairmove_test",
    "cmd": "python3 -I tools/pairmove_test.py",
    "group": "g2",

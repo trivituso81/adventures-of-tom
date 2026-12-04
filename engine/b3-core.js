@@ -25,7 +25,7 @@ function b3LevelStats(level) {
 // ---------- Units ----------
 function b3BlankUnit(key,side,slot) {
   return {key,side,slot,st:{},wait:0,pri:0,pushes:0,pulls:0,placed:false,granted:0,pepRound:0,turns:0,ko:false,stripped:{},peeves:[],resists:[],
-    shields:[],counters:{},counterInfo:{},crack:0,cracked:{},passives:[],used:{},
+    shields:[],counters:{},counterInfo:{},badge:null,crack:0,cracked:{},passives:[],used:{},
     cd:{},            // Skill cooldowns: {skill id: the round it can be used again} (Sofa-Cushion Citadel)
     immune:[],        // status ids this unit cannot be given (Warm Beats Cold)
     shieldMods:[],    // mods every shield this unit puts on carries (Mint-Condition Backup)
@@ -69,13 +69,14 @@ function b3PartyUnit(F,id,level,slot) {
   let K;
   if(cfg.plain) { const V=B3_VIBES[B3_PLAIN_VIBE[C.id]||C.vibes[0]]; K={main:V.id,pocket:null,basic:V.basic,skills:B3_PLAIN_SKILLS[C.id]?B3_PLAIN_SKILLS[C.id].slice():V.skills.filter(s=>B3_SKILLS[s]&&!B3_SKILLS[s].soon&&B3_SKILLS[s].slot!=='cap').slice(0,2),pocketSkills:[],trait:null,quirks:[],lean:null,row:B3_RULES.rowByLean[V.lean]||'front',counters:[],rank:2}; }
   else K=b3Kit(id,b3FixLoadout(id,(cfg.loadouts&&cfg.loadouts[id])||b3NewLoadout(id,cfg.rank)));
-  Object.assign(u,{id,name:C.name,level,row:(cfg.rows&&cfg.rows[id])||K.row,vibe:K.main,pocket:K.pocket,pocket2:K.pocket2||null,lean:K.lean,rank:K.rank,overpep:K.overpep||[],basic:K.basic,
+  Object.assign(u,{id,name:C.name,level,row:(cfg.rows&&cfg.rows[id])||K.row,vibe:K.main,pocket:K.pocket,pocket2:K.pocket2||null,lean:K.lean,rank:K.rank,overpep:K.overpep||[],stars:K.stars||[],fork:b3RoseA()?{}:K.fork||{},casual:!!K.casual,basic:K.basic,
     skills:K.skills.slice(),pocketSkills:K.pocketSkills.slice(),trait:K.trait,traits:K.traits||(K.trait?[K.trait]:[]),quirks:K.quirks.slice(),pep:B3_RULES.pep.start});
   // Traits and Quirks listen on the hook bus (engine/b3-hooks.js), and so does the rule that builds a Portable Counter.
   // A Trait or Quirk may also carry mods (some with a `when`), a counter of its own, and the name of a one-off rule.
   if(!cfg.plain) { const KP=b3KitPassives(K); u.passives=KP.listeners; u.mods.push(...KP.mods); Object.assign(u.custom,KP.custom); u.immune.push(...KP.immune); u.shieldMods.push(...KP.shieldMods); u.allyMods=KP.allyMods;
     for(const Ct of KP.counters) u.counterInfo[Ct.id]={name:Ct.name,max:Ct.max}; }
   for(const Ct of K.counters) u.counterInfo[Ct.id]={name:Ct.name,max:Ct.max};
+  { const MV=B3_VIBES[K.main]; u.badge=MV&&MV.counter&&u.counterInfo[MV.counter.id]?MV.counter.id:null; }   // v12ledger (spec 2.7): the one counter badge on a portrait is the Main Vibe's counter; every other counter is in the tap list
   const lean=(K.lean&&B3_RULES.leans[K.lean])||{};
   for(const k in lean) if(k!=='hp') u.mods.push({stat:k,kind:'lean',v:lean[k]});
   for(const k of ['hp','atk','def','spd']) u[k]=Math.round(S[k]*(C.stat[k]||1)*(k==='hp'?1+(lean.hp||0):1));
@@ -225,7 +226,7 @@ function b3OverBeats(F,beats,g) {
 //         deals no damage and builds no counter of its own (b3IsSupport).  oncePerRound:key: counts the first time each round (b3Act marks it).
 //         tagsAny:[..]: the act in progress carries one of these tags (Drywall: melee or projectile; Cool-Mist: projectile or aoe), stage 10.
 const B3_TARGETS=['foe','ally','family','self','random_foes','all_foes','ko_ally','adjacent_allies','field','ally_pair','family_or_ko','foe_row','either','foe_front','whole_family'];
-const B3_MOD_WHEN=['flavorAny','phaseAtMost','flavor','notBasic','by','steppingIn','allySkill','peeveOrPrime','skillPep','tgtBelow','basic','shielded','aoe','skillFlavor','oncePerRound','supportSkill','tagsAny','skillId','pepAtLeast','attackerPips','has','attackerDebuffed','tgtWeak','allyStands','jumped','attackerFast'];
+const B3_MOD_WHEN=['flavorAny','phaseAtMost','flavor','notBasic','by','steppingIn','allySkill','peeveOrPrime','skillPep','tgtBelow','basic','shielded','aoe','skillFlavor','oncePerRound','supportSkill','tagsAny','skillId','pepAtLeast','attackerPips','has','attackerDebuffed','tgtWeak','allyStands','jumped','attackerFast','flavorOrAoe'];
 // A foe's Pet Peeves right now: its own, plus any a status forces on it for a while (Masterpiece Portrait Makeover).
 function b3Peeves(u) {
   let out=u.peeves;
@@ -263,6 +264,7 @@ function b3ModWhen(u,m,ctx,putBy) {
     else if(k==='attackerFast') { const a=ctx.a; if(!a||!(b3Stat(a,'spd')>b3Stat(u,'spd')||b3HasFlag(a,'airborne'))) return false; }   // the attacker is faster than the holder, or Airborne (Greased)
     else if(k==='jumped') { if(!((u.jumped||0)>=W.jumped)) return false; }                                   // the holder has leapt past this many icons on the turn bar since its last turn (Choreographed Momentum)
     else if(k==='allyStands') { const F=ctx.F; if(!F||!b3Live(F,u.side).some(o=>o!==u&&o.id===W.allyStands)) return false; }   // stage 22: a monster of this id stands on the holder's side (a boss's helper link)
+    else if(k==='flavorOrAoe') { if(!(ctx.fl===W.flavorOrAoe||(c&&c.tags&&c.tags.includes('aoe')))) return false; }   // v12ledger: this flavor, or any area attack (Surge Protector)
     else if(k==='tgtBelow') { const t=ctx.tgt; if(!t||t.side!==u.side||t.ko||!(t.hp<t.maxHp*W.tgtBelow)) return false; }
     else throw new Error('Battle 3 mod condition not built yet: '+k);
   }
@@ -375,9 +377,9 @@ function b3Carried(F,u) {
     rows.push({name:'REDACTED: '+nm,short:'REDACTED',color:'#d85a4a',kind:'lens',left:'until the next round',
       desc:'Attacks of only '+nm+' do half damage and take no Composure pips, and the attacker loses 1 Pep after the action. A move with two flavors loses only its '+nm+' half. A Break tears the stamp down. Rotate flavors.'}); }
   // A family member's Vibes come next: the Main Vibe with its Rank and Lean, and the Pocket Vibe.
-  if(u.side==='party'&&u.vibe===B3_FREELANCER) {   // Casual Mode (engine/b3-progress.js): no Lean, two Secondary Vibes, every Trait
-    const Ps=[u.pocket,u.pocket2].filter(x=>x&&B3_VIBES[x]).map(x=>B3_VIBES[x].name);
-    rows.push({name:'Freelancer',short:'CASUAL',color:'#c9e6a8',kind:'vibe',left:'No Lean',desc:'Casual Mode: every Trait is on and the Basic is picked. Secondary Vibes: '+Ps.join(' and ')+(u.pocketSkills.length?' ('+u.pocketSkills.map(s=>B3_SKILLS[s].name).join(', ')+').':', which add no Skill yet.')});
+  if(u.side==='party'&&u.casual&&B3_VIBES[u.vibe]) {   // Casual Mode (engine/b3-progress.js, v12ledger): the Main Vibe's Lean, Basic, Core Skills and Capstone, every Trait, 3 MINOR skills from the other two Vibes
+    const V=B3_VIBES[u.vibe],Ln=B3_LEANS[u.lean];
+    rows.push({name:'Casual Mode',short:'CASUAL',color:'#c9e6a8',kind:'vibe',left:(Ln?Ln.name+' Lean':''),desc:'Casual Mode: '+V.name+' is the Primary Vibe, every Trait is on'+(u.pocketSkills.length?', and the Secondary Vibe moves are '+u.pocketSkills.map(s=>B3_SKILLS[s].name).join(', ')+'.':'.')});
     for(const t of u.traits) { const T=B3_TRAITS[t]; if(T&&!T.soon) rows.push({name:T.name,short:'TRAIT',color:'#c9e6a8',kind:'trait',left:'',desc:T.desc}); }
     for(const q of u.quirks) { const Q=B3_QUIRKS[q]; if(Q&&!Q.soon) rows.push({name:Q.name,short:'QUIRK',color:'#c9e6a8',kind:'quirk',left:'',desc:Q.desc}); } }
   else if(u.side==='party'&&u.lean&&B3_VIBES[u.vibe]) { const V=B3_VIBES[u.vibe],P=u.pocket&&B3_VIBES[u.pocket],Ln=B3_LEANS[u.lean];
@@ -444,11 +446,11 @@ function b3Cost(F,u,S,O) {
 // ---------- What a unit can do ----------
 // The Basic, the Skills, and Pick-Me-Up while a family member is knocked out (spec 2.9).
 // While a granted action waits for this unit (F.grant), the list is only what the grant allows.
-const b3Skills=(F,u)=>F.grant&&F.grant.key===u.key?b3GrantSkills(F,u,F.grant):[u.basic,...u.skills,...(u.side==='party'&&F.party.some(p=>p.ko)?['pick_me_up']:[])].map(id=>B3_SKILLS[id]);
+const b3Skills=(F,u)=>F.grant&&F.grant.key===u.key?b3GrantSkills(F,u,F.grant):[u.basic,...u.skills,...(u.side==='party'&&F.party.some(p=>p.ko)?['pick_me_up']:[])].map(id=>b3ForkFor(u,B3_SKILLS[id]));   // v12ledger: each with this unit's fork path on
 // The Skills a grant lets this unit take: its own Skills (and Pick-Me-Up) that cost G.maxPep or less and have someone to be
 // used on. Never a Grand Capstone; the Basic only when the grant says `basic:true` (Burpee Blitz, stage 10).
 function b3GrantSkills(F,u,G) {
-  return [...(G.basic?[u.basic]:[]),...u.skills,...(u.side==='party'&&F.party.some(p=>p.ko)?['pick_me_up']:[])].map(id=>B3_SKILLS[id])
+  return [...(G.basic?[u.basic]:[]),...u.skills,...(u.side==='party'&&F.party.some(p=>p.ko)?['pick_me_up']:[])].map(id=>b3ForkFor(u,B3_SKILLS[id]))
     .filter(S=>S.slot!=='cap'&&(G.basic||S.slot!=='basic')&&S.pep<=G.maxPep&&b3Options(F,u,S).some(o=>!o.no));
 }
 function b3CanUse(F,u,S) {
@@ -484,7 +486,7 @@ function b3Options(F,u,S) {
   // Either a monster or a family member (the user included): Baby-Wipe Swipe. A monster picked gets the Skill's `effects`, a family member its `allyEffects`.
   if(S.target==='either') return [...foes.map(f=>({key:f.key,label:f.name,units:[f]})),...mates.map(m=>({key:m.key,label:m.name,units:[m],ally:true}))];
   // Two family members: the one picked and whoever else in the family has the smallest share of HP left (Warm-Blanket Triage Ward).
-  if(S.target==='ally_pair') return mates.map(m=>{ const o=mates.filter(x=>x!==m).sort((x,y)=>x.hp/x.maxHp-y.hp/y.maxHp||x.slot-y.slot)[0],units=o?[m,o]:[m];
+  if(S.target==='ally_pair') return mates.map(m=>{ const o=mates.filter(x=>x!==m).sort((x,y)=>x.hp/x.maxHp-y.hp/y.maxHp||x.slot-y.slot).slice(0,S.pair3?2:1),units=[m,...o];   // v12ledger: `pair3` (Full Bench) takes two others
     return {key:m.key,label:units.map(x=>x.name).join(' and '),units,ally:true}; });
   // Anyone in the family, knocked out or not (To the Moon & Back revives one and heals the rest).
   if(S.target==='family_or_ko') return (u.side==='party'?F.party:F.foes).map(m=>({key:m.key,label:m.name+(m.ko?' (knocked out)':''),units:[m],ally:true}));

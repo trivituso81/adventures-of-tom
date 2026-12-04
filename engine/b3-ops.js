@@ -82,6 +82,7 @@ function b3Who(F,c,to) {
   if(typeof to==='string'&&to.startsWith('targetsWith:')) { const id=to.slice(12); return (c.didDamage?c.hit:c.targets).filter(t=>b3Alive(t)&&t.st[id]); }
   if(to==='targetsBuffed') return (c.didDamage?c.hit:c.targets).filter(t=>b3Alive(t)&&Object.keys(t.st).some(id=>B3_STATUS[id].kind==='buff'));
   if(to==='target'||to==null) return c.tgt?[c.tgt]:(c.didDamage?c.hit.slice():c.targets.slice());
+  { const fw=b3ForkWho(F,c,to); if(fw) return fw; }   // v12ledger: the selectors the fork paths added (engine/b3-fork.js)
   throw new Error('Battle 3 effect target not built yet: '+to);
 }
 // A hit is soaked when a shield took all of it and no HP was lost. The status that rides on an enemy's hit then does not land (bestiary 1.1).
@@ -90,6 +91,8 @@ function b3PutStatus(F,c,t,e) {
   const S=B3_STATUS[e.id];
   // Warm Beats Cold: some units cannot be given some statuses at all.
   if(t.immune&&t.immune.includes(e.id)) { c.beats.push({t:'immune',tgt:t.key,id:e.id,g:c.g}); return; }
+  // Privacy Screen (v12ledger, a Suite Door Slide fork): a family member with the `noRiders` flag is not given a status by an attack from the other side.
+  if((S.kind==='debuff'||S.kind==='mark')&&c.actor.side!==t.side&&b3HasFlag(t,'noRiders')) { c.beats.push({t:'immune',tgt:t.key,id:e.id,g:c.g}); return; }
   // Inside Voice (`debuffImmune`): nothing bad from the other side lands while it lasts.
   if((S.kind==='debuff'||S.kind==='mark')&&c.actor.side!==t.side&&b3HasFlag(t,'debuffImmune')) { c.beats.push({t:'immune',tgt:t.key,id:e.id,g:c.g}); return; }
   // A Stun on a Boss is a push instead of a lost turn (spec 2.8).
@@ -101,6 +104,8 @@ function b3PutStatus(F,c,t,e) {
   if(S.kind==='debuff'&&c.actor.side!==t.side) { const wx=Object.keys(t.st).find(i=>B3_STATUS[i].flags.includes('bounceDebuff'));
     if(wx) { b3EndStatus(F,t,wx,'used'); c.beats.push({t:'soak',tgt:t.key,id:e.id,g:c.g},{t:'statusEnd',tgt:t.key,id:wx,g:c.g});
       if(b3Alive(c.actor)) b3PutStatus(F,Object.assign({},c,{actor:t}),c.actor,Object.assign({},e,{bounced:true})); return; } }
+  // Quiet Corner (v12ledger, a Four-Tab Binder fork): a monster with the `noBuff` flag cannot put a buff on itself.
+  if(S.kind==='buff'&&c.actor===t&&b3HasFlag(t,'noBuff')) { c.beats.push({t:'immune',tgt:t.key,id:e.id,g:c.g}); return; }
   // Pace-Partner Run: the status carries Amy's Speed as it is right now (b3Stat in engine/b3-core.js reads it).
   b3AddStatus(F,t,e.id,{src:c.actor,n:e.n,v:S.flags.includes('paceRun')?b3Stat(c.actor,'spd'):e.v}); c.beats.push({t:'status',tgt:t.key,id:e.id,g:c.g});
   // Pizza King (v12kitsc): a debuff a Racket move puts on a monster is remembered as `racket` (b3TgtWeak in engine/b3-core.js reads it).
@@ -166,12 +171,12 @@ const B3_OPS={
   },
   // heal: pct is a share of the target's Max HP (a number, or a name from B3_RULES.heal). Heals and shields grow with the giver's healGiven.
   heal(F,c,e) {
-    let pct=typeof e.pct==='number'?e.pct:B3_RULES.heal[e.pct];
+    let pct=typeof e.pct==='number'?e.pct:B3_RULES.heal[e.pct]; if(e.share) pct*=e.share;   // v12ledger: `share` makes a heal a part of its tier (Double Chart bounces half)
     // `perCounter` adds `add` for every point the actor has built of a Portable Counter; spend:true empties it when the action ends (Diaper-Bag Snack Drop).
-    if(e.perCounter) { const n=e.perCounter.fixed!=null?e.perCounter.fixed:(c.actor.counters[e.perCounter.counter]||0); pct+=e.perCounter.add*n; if(e.perCounter.spend&&n&&e.perCounter.fixed==null) (c.spend=c.spend||{})[c.actor.key+':'+e.perCounter.counter]=true; }
+    if(e.perCounter) { const n=e.perCounter.fixed!=null?e.perCounter.fixed:(c.actor.counters[e.perCounter.counter]||0); pct+=e.perCounter.add*n; if(e.perCounter.spend&&n&&e.perCounter.fixed==null) (c.spend=c.spend||{})[c.actor.key+':'+e.perCounter.counter]=e.perCounter.keep||true; }   // v12ledger: `keep` stacks stay after the spend (Bottomless Tote)
     // Forty Years a Nurse (a one-off of the Trait row, `custom:'cleanBill'`): a share of the healing that goes past full HP becomes a shield.
     const cb=e.cleanBill?{share:1,cap:.25}:c.actor.custom&&c.actor.custom.cleanBill;   // v12overpep: Cherry-Cup's Overpep turns all the overheal into a shield, up to 25% Max HP
-    for(const t of b3Who(F,c,e.to)) { const want=e.flat!=null?Math.round(e.flat*(c.scale||1)):Math.round(t.maxHp*pct*b3Mult(c.actor,'healGiven',{F,c,a:c.actor,t,tgt:t,skill:c.skill})*(c.scale||1)),alive=b3Alive(t),got=b3Heal(F,t,want);   // battlecmd1: `flat` heals that many HP (a bag item), no giver bonus
+    for(const t of b3Who(F,c,e.to)) { const want=e.flat!=null?Math.round(e.flat*(c.scale||1)):Math.round(t.maxHp*pct*b3Mult(c.actor,'healGiven',{F,c,a:c.actor,t,tgt:t,skill:c.skill})*b3Sc(c,F)),alive=b3Alive(t),got=b3Heal(F,t,want);   // battlecmd1: `flat` heals that many HP (a bag item), no giver bonus
       if(got) { c.beats.push({t:'heal',tgt:t.key,n:got,hp:t.hp,g:c.g}); b3Fire(F,'healed',{src:c.actor,tgt:t,n:got,g:c.g,c},c.beats); }
       if(cb&&alive&&want>got) { const sh=b3AddShield(F,t,Math.min((want-got)*cb.share,t.maxHp*cb.cap),{src:c.actor});
         if(sh) c.beats.push({t:'shield',tgt:t.key,n:sh,sh:b3ShieldTotal(t),g:c.g}); } }
@@ -179,7 +184,7 @@ const B3_OPS={
   shield(F,c,e) {
     // Stage 19: `perCounter:{counter,add}` makes the shield bigger for each point of that Counter on the actor (Five-Hundred-Degree Boule: +10% per Oven Temp).
     const pc=e.perCounter?(c.actor.counters[e.perCounter.counter]||0)*e.perCounter.add:0;
-    for(const t of b3Who(F,c,e.to)) { const got=b3AddShield(F,t,t.maxHp*(e.pct+pc)*b3Mult(c.actor,'healGiven')*(c.scale||1),{src:c.actor,n:e.turns,clay:e.clay});
+    for(const t of b3Who(F,c,e.to)) { const got=b3AddShield(F,t,t.maxHp*(e.pct+pc)*b3Mult(c.actor,'healGiven')*b3Sc(c,F),{src:c.actor,n:e.turns,clay:e.clay});
       c.beats.push({t:'shield',tgt:t.key,n:got,sh:b3ShieldTotal(t),g:c.g}); }
   },
   revive(F,c,e) {
@@ -208,7 +213,7 @@ const B3_OPS={
     const a=c.actor,nx=b3TurnOrder(F).find(o=>o.side!==a.side&&b3Alive(o)); if(!nx) return;
     const amt=Math.min(e.max,Math.max(0,nx.wait)); if(amt<=0) return;
     B3_OPS.push(F,Object.assign({},c,{tgt:nx}),{n:amt,to:'target'});
-    B3_OPS.pull(F,c,{n:amt,next:true,to:'self'}); },
+    B3_OPS.pull(F,c,{n:amt,next:true,to:'self'}); c.swapped=nx; },   // v12ledger: the monster it traded with (the fork paths read it)
   // replay: the monster's last hit on the family is dealt again, in part, to its own side (Stubbed-Toe Halftime Roar).
   replay(F,c,e) {
     const L=F.lastAllyHit; if(!L) return; const src=b3Unit(F,L.src); if(!src||!b3Alive(src)) return;
@@ -244,7 +249,7 @@ const B3_OPS={
     for(const t of b3Who(F,c,e.to)) { if(!b3Alive(t)||!t.charge) continue;
       if(e.aoeOnly&&!(t.charge.hits==='all'||t.charge.tags.includes('aoe'))) continue;   // Lights-Out Reset only cancels a wound-up act on the whole family
       if(t.charge.noInterrupt) continue;   // chapter 20: the Countdown's flash is stopped only by a Break
-      const A=b3LoseCharge(F,t);
+      const A=b3LoseCharge(F,t); (c.interrupted=c.interrupted||[]).push(t);   // v12ledger: the monsters whose act this move cancelled (fork paths read it)
       c.beats.push({t:'interrupt',src:c.actor.key,tgt:t.key,id:A.id,name:A.name,g:c.g}); }
   },
   // mark: an enemy act Marks the ally it aimed at for its follow-up (bestiary 1.1). Not a status: nothing cleanses it, and it stays
@@ -334,8 +339,8 @@ const B3_OPS={
   // goes by aggro, as when a Marked ally is knocked out) and every Taunt status they wear (a status with the `taunt` flag).
   unmark(F,c,e) {
     for(const t of b3Who(F,c,e.to)) { if(!b3Alive(t)) continue;
-      for(const f of F.foes) if(f.mark===t.key&&b3Alive(f)) { f.mark=null; c.beats.push({t:'unmark',foe:f.key,tgt:t.key,g:c.g}); }
-      for(const id of Object.keys(t.st)) if(B3_STATUS[id].flags.includes('taunt')) { b3EndStatus(F,t,id,'cleanse'); c.beats.push({t:'statusEnd',tgt:t.key,id,why:'cleanse',g:c.g}); } }
+      for(const f of F.foes) if(f.mark===t.key&&b3Alive(f)) { f.mark=null; c.cleansed=(c.cleansed||0)+1; c.beats.push({t:'unmark',foe:f.key,tgt:t.key,g:c.g}); }   // v12ledger: a Mark taken off an ally counts as a debuff taken off (Pep Spark)
+      for(const id of Object.keys(t.st)) if(B3_STATUS[id].flags.includes('taunt')) { c.cleansed=(c.cleansed||0)+1; b3EndStatus(F,t,id,'cleanse'); c.beats.push({t:'statusEnd',tgt:t.key,id,why:'cleanse',g:c.g}); } }
   },
   // hazard: lays a B3_HAZARDS row on one side's floor. Laying the same one again replaces it.
   hazard(F,c,e) {
@@ -370,7 +375,8 @@ const B3_OPS={
   steal(F,c,e) {
     for(const t of b3Who(F,c,e.to)) { if(!b3Alive(t)) continue;
       const ids=Object.keys(t.st).filter(id=>B3_STATUS[id].kind==='buff'&&!B3_STATUS[id].noSteal).sort((a,b)=>B3_STATUS[b].weight-B3_STATUS[a].weight).slice(0,e.n||1);
-      for(const id of ids) { const s=t.st[id],ws=e.give==='allies'?b3Live(F,c.actor.side):[(e.give&&b3Who(F,c,e.give)[0])||c.actor]; b3EndStatus(F,t,id,'strip'); c.beats.push({t:'statusEnd',tgt:t.key,id,why:'strip',g:c.g});
+      for(const id of ids) { const s=t.st[id],ws=e.give==='allies'?b3Live(F,c.actor.side):[(e.give&&b3Who(F,c,e.give)[0])||c.actor,...(e.alsoGive?b3Who(F,c,e.alsoGive).slice(0,1):[])].filter((w,i,a)=>w&&a.indexOf(w)===i);   // v12ledger: alsoGive hands a copy to one more unit (Share the Ball)
+        b3EndStatus(F,t,id,'strip'); c.beats.push({t:'statusEnd',tgt:t.key,id,why:'strip',g:c.g});
         for(const w of ws) { b3AddStatus(F,w,id,{src:c.actor,n:s.n}); c.beats.push({t:'status',tgt:w.key,id,g:c.g}); }   // v12overpep: give:'allies' copies the buff to the whole family
         c.stolen=(c.stolen||0)+1; b3Fire(F,'buffStripped',{src:c.actor,tgt:t,id,g:c.g,c},c.beats); } }
   },
@@ -382,7 +388,7 @@ const B3_OPS={
   },
   // upgrade (stage 9c, 1989 Pickle-Jar Bomb): each chosen unit that carries status `from` is also given status `id` (Five-Alarm Burn on a
   // Toasty monster). The new status ends with the old one (engine/b3-core.js b3EndStatus).
-  upgrade(F,c,e) { for(const t of b3Who(F,c,e.to)) if(b3Alive(t)&&t.st[e.from]) b3PutStatus(F,c,t,{id:e.id}); },
+  upgrade(F,c,e) { for(const t of b3Who(F,c,e.to)) if(b3Alive(t)&&t.st[e.from]) b3PutStatus(F,c,t,{id:e.id,n:e.n}); },   // v12ledger: `n` (Vintage Brine) makes the upgraded status last that many turns
   // treasure and goldBall: Nara's Sandbox Clue Digger and Locked On the Gold Ball (engine/b3-custom.js).
   treasure(F,c,e) { b3Treasure(F,c); },
   goldBall(F,c,e) { b3GoldBall(F,c); },
@@ -424,7 +430,7 @@ const B3_OPS={
     const base=e.of==='dealt'?(dealt>0?dealt:b3Stat(c.actor,'atk')*B3_RULES.power.standard):(c.partDmg||0);
     for(const t of b3Who(F,c,e.to)) { if(!b3Alive(t)) continue;
       const pv=b3Peeves(t).includes(e.flavor),rs=t.resists.includes(e.flavor);
-      const dmg=Math.max(1,Math.round(base*e.share*(c.scale||1)*(pv?B3_RULES.peeve:1)*(rs?B3_RULES.resist:1)*b3TakenMult(t)));
+      const dmg=Math.max(1,Math.round(base*e.share*b3Sc(c,F)*(pv?B3_RULES.peeve:1)*(rs?B3_RULES.resist:1)*b3TakenMult(t)));
       b3Hurt(F,c,t,dmg,{src:c.actor.key,flavor:e.flavor,peeve:pv,resist:rs,splash:true});
       if(pv&&c.actor.side==='party') b3Pips(c,t,0,true); }
   }

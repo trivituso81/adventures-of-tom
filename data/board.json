@@ -13405,9 +13405,9 @@
    "theme": "Battle System",
    "night": false,
    "title": "Battle v12.1 Stage C: list, Extra Vibes Picker, stars, forks",
-   "next": "Waits on c-v12overpep (Stage B, now shipping as build v12overpep) and on the Tom card t-start-v12ledger, which hands you the exact text to paste into a new Sonnet 5.5 conversation at xhigh effort. It builds the list with the MAIN and MINOR pennants, the Extra Vibes Picker, two stars at Rank 3, the 240 fork paths, the new Casual Mode and the one counter badge. It ends by adding the Stage D card c-v12pins.",
+   "next": "Stage C is finished: build v12ledger gave the move list a MAIN frame of at most 7 rows and, from chapter 7, a MINOR pennant that switches the same frame; added the Extra Vibes Picker (2 Core Skills of one other Vibe and an optional second Basic, saved and migrated), two stars at Rank 3 (+10%), the 240 fork paths at Rank 5 (Path A by default, Path B switched outside battle, Rose Mode plays A), the new Casual Mode (an On and Off switch on a real Main Vibe, 3 MINOR picks, all three Traits) and one counter badge, with a rule check per path. Fights are 5 to 12 percent shorter at Ranks 3 and 5; no monster number moved. Details, my calls, the numbers and the tests: docs/handoff/v12ledger.md. Next is Stage D, card c-v12pins: Sonnet 5.5 at xhigh cannot start by itself, so press I did this on your card t-start-v12pins after pasting its text into a new conversation.",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "t-start-v12pins",
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
@@ -13431,6 +13431,10 @@
     {
      "d": "2026-12-04",
      "t": "Tom (12-04 10:49): \"rename it Extra Vibes Picker\". The Pocket picker is now called Extra Vibes Picker in this card's title and prompt and in spec 7.6; ids and save fields keep their working names."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Built as build v12ledger. Route of Stage D checked against claude/handoff-rules.md: row C (the Pin slot, the Scrapbook page and the win counter are designed in the session; the 20 passives are written in spec section 3), Sonnet 5.5, and xhigh effort (a change across gear data, the loadout and save format, the drop and shop rules, a new menu page, Rose Mode and 20 rule checks, so one missed interaction is rework across the game; the effort table's xhigh row). Board START runs only Sonnet 5.5 at medium, so c-v12pins is not auto: the Tom card t-start-v12pins holds the exact text."
     }
    ],
    "waiting_on": "tom"
@@ -13438,7 +13442,7 @@
   {
    "id": "t-start-v12ledger",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle System",
    "ask": "setup",
    "title": "Start Battle Stage C by hand (Sonnet 5.5, xhigh)",
@@ -13462,8 +13466,13 @@
     {
      "d": "2026-12-04",
      "t": "Tom (12-04 10:49): \"rename it Extra Vibes Picker\". The Pocket picker is now called Extra Vibes Picker in this card's title and prompt and in spec 7.6; ids and save fields keep their working names."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Closed by the v12ledger session: Stage C was started by hand from this card's text, so the card is no longer needed."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "t-svc-voice-gen",
@@ -13487,6 +13496,66 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "c-v12pins",
+   "tag": "v12pins",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle System",
+   "night": false,
+   "title": "Battle v12.1 Stage D: Pins on the signature items",
+   "next": "Waits on c-v12ledger (Stage C, shipping as build v12ledger) and on the Tom card t-start-v12pins, which hands you the exact text to paste into a new Sonnet 5.5 conversation at xhigh effort. It builds the 20 signature passives (13 live items and 7 new ones), certain drops and no selling, the win counter from chapter 7, the Pin slot, the Scrapbook page and Rose Mode's Pin. It ends by adding the Stage E card c-v12bonds.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "prompt": {
+    "what": "Builds the 20 signature passives of spec section 3 as Pins (13 live items and 7 new ones), certain drops and no selling, the win counter from chapter 7, the Pin slot, the Scrapbook page and Rose Mode's Pin, with a rule check per passive. Ids stay. Chapters 1 to 6 fights give the same numbers as before. No monster number changes.",
+    "before": [
+     "Open a NEW conversation, choose Claude Sonnet 5.5 and set effort to xhigh, then paste the prompt. (The Tom card t-start-v12pins on the board says the same and holds the exact text.)"
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the 20 passives are written in the spec but the Pin slot, the Scrapbook page, the win counter and the new items' places are worked out in the session; none of the three Fable conditions holds, the rules foundation was decided when the spec was locked)",
+    "effort": "xhigh (a change across many files with a save format and shared state: gear data, the loadout and save fields, drops and the shop, a new menu page, Rose Mode and 20 rule checks, so one missed interaction is rework across the game; the effort table's xhigh row)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, docs/BATTLE3.md (Files, Changing things, Testing, What Stage A part d holds, What Stage B holds, What Stage C holds), docs/handoff/v12overpep.md, docs/handoff/v12ledger.md and cards c-v12pins and c-v12ledger in data/board.json. Then read claude/battle-spec-v12.1.md: How to read it, 0.1, 0.4, 1.2 (the chapter 7 gate), 1.4 (the Scrapbook Pin row of the loadout), 2.7 (Rose Mode's Pin and the picture rule), section 3 in full, 6 and 7. Your first push is the commit board: start c-v12pins. Build Stage D, build tag v12pins, and nothing else: (1) the 20 signature passives of spec section 3, each with exactly the words and numbers its row prints: rows 01 to 07 and 09 to 14 are the 13 live items (lilyhat, hoodie, bandana, hubcap, luckybobber, slate, hallpass, binoculars, readglasses, draftstopper, corsage, prioritytag, eyemask) and rows 08 and 15 to 20 are the 7 new items (pinkspoon, rosebud, brassloupe, goldshard, teacup, lightmeter, deadletterstamp), made as gear with the working names, a Charm slot (the spec names no slot for them: say so in the handoff) and the chapter where each is found; every item keeps its live stats, perk and slot, and no stat slot is added; (2) before chapter 7 a passive does nothing, so a fight of chapters 1 to 6 gives exactly the numbers it gives now (a rule check that plays the chapter 1 to 6 fights with each item worn and compares them with the fight with no item); (3) each of the 20 items is a certain drop the first time it is earned and cannot be sold (keep every other drop chance and every live price); (4) the win counter: from chapter 7 each battle won with an item worn counts for that item, and the 4th win draws its Pin into the Family Scrapbook for good; (5) the Pin slot, one per person from chapter 7 (the Scrapbook Pin row of 1.4): a Pin gives the passive only, one person wears a given Pin at a time, and the same passive never counts twice on one person; the loadout and the save get the new fields with a migration that runs twice and changes nothing the second time; (6) the Scrapbook page in the menu book (the Vibes page is the pattern: one phone-first page, 44 px taps, no text under 12.5 px, nothing off the screen at the Duo, an iPhone upright and sideways and the Duo folded), with the Pin slot of each person; every Pin needs its picture entry in engine/b3-pictures.js or it shows no picture (2.7); (7) Rose Mode wears the first Pin in the Scrapbook that nobody else wears (2.7). Do not build Bonds, Tag Team rules, Combo Attack, riders or auras (Stage E). Do not build, wire or review any clip, and never ask Tom to review an animation. Do not edit claude/bestiary-v11.md or any monster number; where a check asserts a fight length or win rate that moved because of this stage, write the old and new number in docs/handoff/v12pins.md and loosen only that assertion, then try to bring it back to its old bound and say what you found. A new spoken line only where the spec gives one (no unused voice: run python3 tools/clip-audit/unused_voice.py). A rule check for every one of the 20 passives in a new file tools/b3-check-v12g.js in the shape of tools/b3-check-v12f.js, wired into tools/b3-sim.js (the old check groups play plain rows, as v12f documents), and a screen test tools/b3_pins_test.py in the shape of tools/b3_ledger_test.py (the Scrapbook page at the five sizes, the Pin slot, the 4th win drawing a Pin, the save). Before the push run node tools/b3-sim.js check, python3 tools/b3_test.py for the sections you touched (s4, s5, s7, s21 and the one that shows gear), python3 tools/b3_migrate_test.py, python3 tools/b3_layout_test.py at the six sizes, python3 tools/b3_ledger_test.py, node tools/guidegen/build_map.js, the story tests of chapters 5, 7 and 12 and python3 tools/smoke.py (several browser tests fail on this machine on the commit before too: docs/handoff/v12kitsa.md, docs/handoff/v12overpep.md and docs/handoff/v12ledger.md list them). When Stage D ships, add the Stage E card c-v12bonds from spec section 6 (id c-v12bonds, tag v12bonds, lane claude, theme Battle System, with a full prompt in this same shape: before-steps, model with row letter, effort with fit, and a text ending with the add_repo sentence; Stage E also makes the one Milestone card for Tom, with the list, the Pins and the Bonds to look at). Check its route against claude/handoff-rules.md first: it is auto true only on Sonnet 5.5 at medium, and otherwise it is a hand start that you write as a Tom card with the exact paste. Set the after of c-v12pins to that Tom card or to \"nothing for Tom: c-v12bonds\", and write this card's result and the next card's full prompt. Build name v12pins. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Added by the v12ledger session (last part of Stage C), as spec section 6 and Tom's chain (12-03: \"C goes right into D and then E\") ask. Route checked against claude/handoff-rules.md: row C and xhigh effort, as Stage C. Board START runs only Sonnet 5.5 at medium, so this card is not auto: Tom's card t-start-v12pins holds the text and the steps."
+    }
+   ],
+   "waiting_on": "tom"
+  },
+  {
+   "id": "t-start-v12pins",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle System",
+   "ask": "setup",
+   "title": "Start Battle Stage D by hand (Sonnet 5.5, xhigh)",
+   "first": "Needs your hands once: the board can only start medium effort by itself, and Stage D needs xhigh.",
+   "next": "1. Open a NEW conversation in Claude Code on the web (or the app) for trivituso81/adventures-of-tom. 2. Choose the model Claude Sonnet 5.5 and set effort to xhigh. 3. Press Copy this text below and paste it as your first message, then send it. Stage D card c-v12pins then runs (the 20 Pins on the signature items, the win counter, the Pin slot and the Scrapbook page) and starts Stage E itself when it ships. 4. Come back and press I did this.",
+   "paste": "Read CLAUDE.md, claude/handoff-rules.md, docs/BATTLE3.md (Files, Changing things, Testing, What Stage A part d holds, What Stage B holds, What Stage C holds), docs/handoff/v12overpep.md, docs/handoff/v12ledger.md and cards c-v12pins and c-v12ledger in data/board.json. Then read claude/battle-spec-v12.1.md: How to read it, 0.1, 0.4, 1.2 (the chapter 7 gate), 1.4 (the Scrapbook Pin row of the loadout), 2.7 (Rose Mode's Pin and the picture rule), section 3 in full, 6 and 7. Your first push is the commit board: start c-v12pins. Build Stage D, build tag v12pins, and nothing else: (1) the 20 signature passives of spec section 3, each with exactly the words and numbers its row prints: rows 01 to 07 and 09 to 14 are the 13 live items (lilyhat, hoodie, bandana, hubcap, luckybobber, slate, hallpass, binoculars, readglasses, draftstopper, corsage, prioritytag, eyemask) and rows 08 and 15 to 20 are the 7 new items (pinkspoon, rosebud, brassloupe, goldshard, teacup, lightmeter, deadletterstamp), made as gear with the working names, a Charm slot (the spec names no slot for them: say so in the handoff) and the chapter where each is found; every item keeps its live stats, perk and slot, and no stat slot is added; (2) before chapter 7 a passive does nothing, so a fight of chapters 1 to 6 gives exactly the numbers it gives now (a rule check that plays the chapter 1 to 6 fights with each item worn and compares them with the fight with no item); (3) each of the 20 items is a certain drop the first time it is earned and cannot be sold (keep every other drop chance and every live price); (4) the win counter: from chapter 7 each battle won with an item worn counts for that item, and the 4th win draws its Pin into the Family Scrapbook for good; (5) the Pin slot, one per person from chapter 7 (the Scrapbook Pin row of 1.4): a Pin gives the passive only, one person wears a given Pin at a time, and the same passive never counts twice on one person; the loadout and the save get the new fields with a migration that runs twice and changes nothing the second time; (6) the Scrapbook page in the menu book (the Vibes page is the pattern: one phone-first page, 44 px taps, no text under 12.5 px, nothing off the screen at the Duo, an iPhone upright and sideways and the Duo folded), with the Pin slot of each person; every Pin needs its picture entry in engine/b3-pictures.js or it shows no picture (2.7); (7) Rose Mode wears the first Pin in the Scrapbook that nobody else wears (2.7). Do not build Bonds, Tag Team rules, Combo Attack, riders or auras (Stage E). Do not build, wire or review any clip, and never ask Tom to review an animation. Do not edit claude/bestiary-v11.md or any monster number; where a check asserts a fight length or win rate that moved because of this stage, write the old and new number in docs/handoff/v12pins.md and loosen only that assertion, then try to bring it back to its old bound and say what you found. A new spoken line only where the spec gives one (no unused voice: run python3 tools/clip-audit/unused_voice.py). A rule check for every one of the 20 passives in a new file tools/b3-check-v12g.js in the shape of tools/b3-check-v12f.js, wired into tools/b3-sim.js (the old check groups play plain rows, as v12f documents), and a screen test tools/b3_pins_test.py in the shape of tools/b3_ledger_test.py (the Scrapbook page at the five sizes, the Pin slot, the 4th win drawing a Pin, the save). Before the push run node tools/b3-sim.js check, python3 tools/b3_test.py for the sections you touched (s4, s5, s7, s21 and the one that shows gear), python3 tools/b3_migrate_test.py, python3 tools/b3_layout_test.py at the six sizes, python3 tools/b3_ledger_test.py, node tools/guidegen/build_map.js, the story tests of chapters 5, 7 and 12 and python3 tools/smoke.py (several browser tests fail on this machine on the commit before too: docs/handoff/v12kitsa.md, docs/handoff/v12overpep.md and docs/handoff/v12ledger.md list them). When Stage D ships, add the Stage E card c-v12bonds from spec section 6 (id c-v12bonds, tag v12bonds, lane claude, theme Battle System, with a full prompt in this same shape: before-steps, model with row letter, effort with fit, and a text ending with the add_repo sentence; Stage E also makes the one Milestone card for Tom, with the list, the Pins and the Bonds to look at). Check its route against claude/handoff-rules.md first: it is auto true only on Sonnet 5.5 at medium, and otherwise it is a hand start that you write as a Tom card with the exact paste. Set the after of c-v12pins to that Tom card or to \"nothing for Tom: c-v12bonds\", and write this card's result and the next card's full prompt. Build name v12pins. Attach trivituso81/adventures-of-tom with push access (add_repo).",
+   "blocks": [
+    "c-v12pins"
+   ],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "board"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Made by the v12ledger session: Stage D is Sonnet 5.5 at xhigh, which the board cannot start by itself (auto is only Sonnet 5.5 at medium)."
+    }
+   ]
   }
  ],
  "sessions": [

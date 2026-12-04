@@ -19,7 +19,7 @@ module.exports=function(T) {
     const F=NF({party:P,level:2,seed:5,rank:o.rank||5,loadouts:L,foes:o.foes||MIX});
     for(const f of F.foes) { f.hp=f.maxHp=9999; f.st={}; f.peeves=[]; f.resists=[]; f.pips=f.maxPips=5; }
     for(const p of F.party) { p.hp=p.maxHp=Math.max(p.maxHp,400); p.pep=10; }
-    const u=F.party.find(p=>p.id===own); for(const p of F.party) if(p!==u) p.pep=4; return {F,u,P}; };
+    const u=F.party.find(p=>p.id===own); for(const p of F.party) { p.fork={}; if(p!==u) p.pep=4; } return {F,u,P}; };   // v12ledger: this file checks the Overpep rows, so no fork path is on (tools/b3-check-v12f.js checks the paths)
   // ---------- 1. The data: 120 rows, every one well formed, costs as the spec prints them ----------
   ok(ids.length===120,'the spec lists 120 Core Skills with an Overpep line: '+ids.length);
   { const bad=[]; let n=0;

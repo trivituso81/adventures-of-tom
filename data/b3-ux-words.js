@@ -81,6 +81,7 @@ const B3_FORECAST={
   moreBelow:'More below',
   turnOf:'{n}’s turn!',   // the list's title on a wide screen (Tom 12-01)
   crest:{1:'Main',2:'Minor'},   // the medallion on the Main and the Minor (Pocket) Vibe crest (Tom 12-01: "the 1 ... MAIN, the 2 ... MINOR")
+  pen:{main:'MAIN',minor:'MINOR'},penTip:{main:'Show the Main Vibe’s moves',minor:'Show the Minor moves'},   // v12ledger: the pennant on the list's left edge (spec 2.7): from chapter 7 it switches the same frame between the MAIN and the MINOR rows
   locked:'Unlocked at Level {n}',   // the dotted space of a Skill its Vibe's Rank has not unlocked yet (Tom 12-01, his words)
   use:'Use',
   ovName:'Overpep',ovCost:'+{n} Pep',ovOn:'Overpep is on for this move',ovHint:'Tap to add 2 Pep for a bigger move',   // v12overpep: the pill above Use (spec 2.7)

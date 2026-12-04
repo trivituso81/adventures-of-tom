@@ -32,9 +32,9 @@ function b3DeckBuild() {
   }
   for(const base of b3Skills(F,u)) {
     // v12overpep: a Core Skill with Overpep open carries `ov` ({why: '' when it can be turned on, on, cost}); with the pill on, the entry is the Overpepped Skill (same id, `over:true`).
-    const ovOpen=!free&&b3OverOpen(u,base),ovWhy=ovOpen?b3OverWhy(F,u,base):'',ovOn=ovOpen&&!ovWhy&&B3.over===base.id,S=ovOn?b3OverDerive(base):base;
+    const ovOpen=!free&&b3OverOpen(u,base),ovWhy=ovOpen?b3OverWhy(F,u,base):'',ovOn=ovOpen&&!ovWhy&&B3.over===base.id,S=ovOn?b3ForkFor(u,b3OverDerive(B3_SKILLS[base.id])):base;   // v12ledger: the Overpep row comes from the plain Skill, with the fork path on top
     const opts=b3Options(F,u,S),can=b3CanUse(F,u,S);
-    out.push({id:S.id,S,over:ovOn,ov:ovOpen&&!b3RecOn()?{why:ovWhy,on:ovOn,cost:base.pep+B3_RULES.overpep.pep}:null,name:S.name,grp:S.slot==='basic'?'basic':S.id==='pick_me_up'?'any':u.pocketSkills&&u.pocketSkills.includes(S.id)?'pocket':'main',menu:'moves',
+    out.push({id:S.id,S,over:ovOn,ov:ovOpen&&!b3RecOn()?{why:ovWhy,on:ovOn,cost:base.pep+B3_RULES.overpep.pep}:null,name:S.name,grp:S.id==='pick_me_up'?'any':u.pocketSkills&&u.pocketSkills.includes(S.id)?'pocket':S.slot==='basic'?'basic':'main',menu:'moves',
       can:can.ok&&!opts.length?{ok:false,why:B3_FORECAST.noTarget}:can,cost:b3Cost(F,u,S),opts,rec:!!(rc&&rc.skill===S.id)});
   }
   if(!free&&typeof b3ItemEntries==='function') out.push(...b3ItemEntries(F,u));   // battlecmd1: the Items list (engine/b3-command.js)
@@ -283,6 +283,7 @@ const b3UnitAt=(cx,cy)=>{ const q=btCanvasPt(cx,cy); if(!q||!q.inside) return nu
     if(B3.menu==='run'||B3.menu==='cmd') { if(e.target.closest('#b3-list,#b3-run')) return; }
     const sh=e.target.closest('[data-sheet]'); if(sh) { b3OpenSheet(sh.dataset.sheet); return; }
     if(e.target.closest('#b3-sheet')) return;
+    if(e.target.closest('#b3-list [data-pen]')) { e.stopPropagation(); blSwitchTab(); return; }   // v12ledger: the MAIN / MINOR pennant
     const ovp=e.target.closest('#b3-list [data-over]'); if(ovp) { e.stopPropagation(); b3OverToggle(); return; }
     const mv=e.target.closest('#b3-list [data-i]'); if(mv) { b3Pick(Number(mv.dataset.i)); return; }
     const pc=e.target.closest('#b3-cards .pc[data-i]'); if(pc) { b3TapUnit(B3.F.party[Number(pc.dataset.i)]); return; }
