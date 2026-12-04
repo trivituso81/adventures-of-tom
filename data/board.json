@@ -16110,6 +16110,10 @@
     {
      "d": "2026-12-03",
      "t": "Part b shipped as build v12kitsb. Rewrote next and prompt for part c (v12kitsc). Tom: \"Build part b of Stage A, build tag v12kitsb, and nothing else\"."
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Part shipped as v12kitsb: Battle spec v12.1 Stage A part b: the 24 new moves of Tom, Grace, Rose and Deedee work in a fight, and their marked moves follow the spec"
     }
    ],
    "prompt": {
@@ -16295,10 +16299,12 @@
  "sessions": [
   {
    "url": "https://claude.ai/code/session_01RXeukFuepShLQVop87ApJz",
-   "title": "Battle v12.1 Stage A, part b: new moves of four kits",
+   "title": "Battle v12.1 Stage A part c: new moves of TNB, Nara, Boppy",
    "first": "2026-12-03T19:44:00-08:00",
-   "last": "2026-12-03T19:44:12-08:00",
-   "tags": [],
+   "last": "2026-12-03T22:30:54-08:00",
+   "tags": [
+    "v12kitsb"
+   ],
    "cards": [
     "c-v12kits"
    ]
@@ -24407,8 +24413,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "62ae0f956e5b33a94b090d0c47245769a8170212",
- "synced_at": "2026-12-04T05:59:15+00:00",
+ "synced": "555e0a7ace3d10878253e298f36a2be3b2677735",
+ "synced_at": "2026-12-04T06:31:47+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
