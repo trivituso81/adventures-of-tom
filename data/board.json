@@ -16114,6 +16114,10 @@
     {
      "d": "2026-12-03",
      "t": "Part shipped as v12kitsb: Battle spec v12.1 Stage A part b: the 24 new moves of Tom, Grace, Rose and Deedee work in a fight, and their marked moves follow the spec"
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -16126,7 +16130,7 @@
     "text": "Read CLAUDE.md, claude/handoff-rules.md, docs/BATTLE3.md (Files, Changing things, Testing, What Stage A part a holds and What Stage A part b holds), docs/handoff/v12kitsa.md, docs/handoff/v12kitsb.md and card c-v12kits in data/board.json. Then read claude/battle-spec-v12.1.md: How to read it, sections 0.4, 2, 6 and 7, and section 4 only for the Vibes of TNB, Nara and Boppy (4.5 to 4.7). Build part c of Stage A, build tag v12kitsc, and nothing else: (1) every row of the kits data/b3-kit-tnb.js, b3-kit-nara.js and b3-kit-boppy.js that has soon:true, Bisque-Shard Sling included, gets its rules from spec section 4 (target, power, hits, flavor, composure, effects, one plain sentence in desc and a short of at most 60 characters), then loses soon:true; reuse the ops and the seams that exist (part b added backFoe, row room, steal give and notStripped) and add a new op only when no existing one fits, in engine/b3-ops.js or engine/b3-custom.js, with the seam written in docs/BATTLE3.md; (2) the Pizza King rules of spec 4.5 on its live ids, and the marks Updated, Retuned and Replaced of spec section 4 on the live ids of those three kits (Boppy's 1970 Cross-Country Story is Retuned), keeping every id and changing only what the spec row says; (3) Overpep, stars and forks are Stage B and later: do not build them, and leave their text out of the rows; (4) a spoken line only where the spec gives one and a move's stage spec already speaks (no unused voice: run python3 tools/clip-audit/unused_voice.py); list the spec's quoted words for the animation thread in the handoff, as part b did. Nara has no lines. Do not edit claude/bestiary-v11.md or any monster number and do not retune anything else: where a check or simulator assertion names a changed move, update the check; where it asserts a fight length or win rate that moved, write the old and the new number in docs/handoff/v12kitsc.md and loosen only that assertion (the loosened ones still open are listed in docs/handoff/v12kitsb.md; try to bring each back to its old bound and say what you found). Add their group of rule checks in the shape of tools/b3-check-v12b.js. Do not build, wire or review any clip, and never ask me to review an animation. Run node tools/b3-sim.js check, python3 tools/b3_test.py for what you touched, python3 tools/b3_migrate_test.py, the story tests of chapters 5, 7 and 12 and python3 tools/smoke.py before the push. Your first push is the commit board: start c-v12kits. When part c ships, rewrite this card's next and prompt for the last part, build tag v12kits (Amy, Justin, Olivia), which also adds the Stage B card c-v12overpep from spec section 6. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFuepShLQVop87ApJz",
+    "url": "https://claude.ai/code/session_01RXeukEovkG2Ku4ahW3JjJZ",
     "opening": "\"i Approve repo access for the following: Read CLAUDE.md\""
    },
    "after": "nothing for Tom: c-v12kits"
@@ -16297,6 +16301,16 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukEovkG2Ku4ahW3JjJZ",
+   "title": "Battle v12.1 Stage A part c: new moves of TNB, Nara, Boppy",
+   "first": "2026-12-03T22:34:22-08:00",
+   "last": "2026-12-03T22:34:22-08:00",
+   "tags": [],
+   "cards": [
+    "c-v12kits"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukFuepShLQVop87ApJz",
    "title": "Battle v12.1 Stage A part c: new moves of TNB, Nara, Boppy",
@@ -24413,8 +24427,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "555e0a7ace3d10878253e298f36a2be3b2677735",
- "synced_at": "2026-12-04T06:31:47+00:00",
+ "synced": "edeb38ee2e5e6f61ac39eedf2644705dd3fdeefb",
+ "synced_at": "2026-12-04T06:35:39+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
