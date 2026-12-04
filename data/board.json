@@ -13270,7 +13270,7 @@
    "col": "prog",
    "tag": "combosingest",
    "night": false,
-   "next": "Waits on c-v12kits (Battle v12.1 Stage A last part), then starts by itself. It saves Tom's combos spec as claude/battle-combos-v12.2.md, lists every change to claude/battle-spec-v12.1.md in claude/battle-combos-ingest.md, applies the ones that do not conflict, rewrites the stage cards the change touches, and marks each conflict NEEDS CALL with a recommendation.",
+   "next": "Shipped as combosingest: 21 rows in claude/battle-combos-ingest.md (9 applied, 6 none, 6 conflicts) plus a 7th call about clips blocking Stage E. Tom decides the 7 NEEDS CALL rows on t-combos-calls; Stage E (c-v12bonds) is written after that. Stage B (c-v12overpep) is untouched.",
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04",
@@ -13307,10 +13307,15 @@
     {
      "d": "2026-12-04",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Result: claude/battle-combos-ingest.md has 21 change rows. Applied to claude/battle-spec-v12.1.md: the combo clip and Vibe object model (5.1, new 5.2a, 5.4), the clip column in place of the 45 bridge props, new titles for the 35 pairs with no recorded skin, explicit Bond III aura values on 31 rows, and the Stage E row. NEEDS CALL, 7 (N1 recorded skin names, N2 Super Tag Team hits all foes, N3 clips and cutouts blocking Stage E, N4 Topper versus Attack Extension, N5 same person Strike and extension in 12 pairs, N6 two person Shoulder-Ride clips, N7 beat lengths), each with a recommendation, on card t-combos-calls. Stage cards changed: none on the board (only Stage E is touched and c-v12bonds is not written yet; its spec row is updated). Docs and board only, so the full game test was skipped under the Battle Guide and docs rule."
     }
    ],
    "auto": true,
-   "started_at": "2026-12-04T16:41:08+00:00"
+   "started_at": "2026-12-04T16:41:08+00:00",
+   "after": "t-combos-calls"
   },
   {
    "id": "c-v12overpep",
@@ -13360,6 +13365,35 @@
     "url": "https://claude.ai/code/cse_01RXeukEZa4TnHopt2REwVoc",
     "opening": "started by START"
    }
+  },
+  {
+   "id": "t-combos-calls",
+   "title": "Combos spec: 7 calls before Stage E is written",
+   "theme": "Battle System",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "fyi": true,
+   "next": "Fact: Tom's combos spec (v12.2) is in the battle spec. Seven points conflict with v12.1 and were not decided for you: N1 recorded skin names against the new pair titles, N2 Super Tag Team hits all foes, N3 whether Stage E waits on the 32 combo clips and 30 Vibe objects, N4 the 10 Topper clips against the Attack Extension clip, N5 12 pairs where one person plays Strike and the extension back to back, N6 the two person Shoulder-Ride clips, N7 length of each beat. Open claude/battle-combos-ingest.md, section NEEDS CALL, for each row's choices. Tap one answer below; the Stage E card is written after you answer.",
+   "choices": [
+    "Take every recommendation (Recommended)",
+    "I will answer them one at a time",
+    "Keep v12.1 for every call"
+   ],
+   "leads": [
+    "Recorded names show after their story flag, Super Tag Team hits all foes, Stage E uses stand-ins and waits on no clip, extensions replace toppers, the 12 joins hide behind the flash, two person clips are tested first, Tag Team 4 s and Super Tag Team 7 s.",
+    "Claude lists each call as its own card with its two or three choices; Stage E waits for all seven.",
+    "The recorded names, per-row Super Tag Team targets and the 10 finishers stay as v12.1 had them; the clip column and Bond III values stay in."
+   ],
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Made by c-combos-ingest from Tom's combos spec upload (12-04 07:28)."
+    }
+   ]
   }
  ],
  "sessions": [

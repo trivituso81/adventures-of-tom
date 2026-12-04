@@ -1,3 +1,11 @@
+## combosingest (2026-12-04): the new combos spec is in the battle spec and the stage cards
+
+Card c-combos-ingest. Tom's combos spec is saved as `claude/battle-combos-v12.2.md`; every change it makes to `claude/battle-spec-v12.1.md` is a row of `claude/battle-combos-ingest.md` (21 rows). Docs and board only; the full game test was skipped under the Battle Guide and docs rule.
+
+- **Applied:** the combo clip and Vibe object model (spec 5.1, new 5.2a, 5.4: 3 prop-free clips per hero, 32 with the two Shoulder-Ride clips, and 30 Vibe object cutouts drawn by the game), the clip column in place of the 45 pair bridge props, new titles for the 35 pairs with no recorded skin, explicit Bond III aura values on 31 rows, and the Stage E row of section 6.
+- **Not applied, NEEDS CALL (7):** recorded skin names against the new titles, Super Tag Team hitting all foes, whether Stage E waits on the clips and cutouts, Topper against Attack Extension, 12 pairs with the same person on Strike and extension, the two person Shoulder-Ride clips, beat lengths. Each has a recommendation; they are on the Tom card `t-combos-calls`.
+- **Cards:** only Stage E is touched, and `c-v12bonds` is not on the board yet, so its row in spec section 6 carries the change. `c-v12overpep` is not touched.
+
 ## v12kits (2026-12-04): Battle spec v12.1 Stage A, the last part: the 18 new moves of Amy, Justin and Olivia work in a fight, their marked moves follow the spec, and Double Team and Family Ruckus are now Tag Team and Super Tag Team
 
 Card c-v12kits, part d of four. Tom (12-04): "Build the last part of Stage A, build tag v12kits, and nothing else". Spec `claude/battle-spec-v12.1.md` 4.8 to 4.10, 7.2 and 7.5; handoff `docs/handoff/v12kits.md`.
