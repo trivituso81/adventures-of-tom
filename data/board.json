@@ -2629,18 +2629,6 @@
    "after": "nothing for Tom: end",
    "history": [
     {
-     "d": "2026-11-29",
-     "t": "Started by the night shift."
-    },
-    {
-     "d": "2026-11-29",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
-    {
-     "d": "2026-11-30",
-     "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
-    },
-    {
      "d": "2026-11-30",
      "t": "Started by the night shift."
     },
@@ -2675,6 +2663,10 @@
     {
      "d": "2026-12-03",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Ended without shipping: bucket C (shorter working agreement) was ready (CLAUDE.md 89.7 KB to 86.2 KB, rules_check ok) but tools/smoke.py cannot run in this session (python playwright has no browser installed), so nothing was pushed to the game."
     }
    ],
    "prompt": {
@@ -2689,8 +2681,7 @@
    "last_run": {
     "date": "2026-12-01",
     "build": ""
-   },
-   "started_at": "2026-12-04T07:32:12+00:00"
+   }
   },
   {
    "id": "c-night-qa",
