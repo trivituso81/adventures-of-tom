@@ -24262,42 +24262,6 @@
    "cards": [
     "c-adminhub1"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukG3eY6YJ7gWZ4DLac2",
-   "title": "Scene staging follow-ups (facing, close-ups, boss size)",
-   "first": "2026-11-20T00:23:59-08:00",
-   "last": "2026-11-20T04:52:55-08:00",
-   "tags": [
-    "stagefollow"
-   ],
-   "cards": [
-    "c-stagefollow"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFGdMPdkaDVu3sGCnn",
-   "title": "Build the painted battle poses for chapter 1 (clipposes)",
-   "first": "2026-11-20T02:58:16Z",
-   "last": "2026-11-20T04:04:33Z",
-   "tags": [
-    "clipposes"
-   ],
-   "cards": [
-    "c-clipposes"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGJymWuDuyyJixkUSr",
-   "title": "Fix the muffin pan that never leaves the counter, and add the new Mudling sheet to the Art Library (heistart)",
-   "first": "2026-11-20T03:53:06Z",
-   "last": "2026-11-20T04:02:42Z",
-   "tags": [
-    "heistart"
-   ],
-   "cards": [
-    "c-heistart"
-   ]
   }
  ],
  "seen": {
@@ -24439,8 +24403,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "80bdc317440433ad6b349f2dd35c2b84fae83dd4",
- "synced_at": "2026-12-04T03:44:36+00:00",
+ "synced": "62ae0f956e5b33a94b090d0c47245769a8170212",
+ "synced_at": "2026-12-04T05:59:15+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
