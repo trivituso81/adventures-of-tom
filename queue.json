@@ -8510,15 +8510,35 @@
    "note": "Your own video",
    "cap": 0,
    "at": "2026-12-04T22:10:00Z",
-   "state": "checking",
-   "since": "2026-12-04T22:10:44Z",
+   "state": "done",
+   "since": "2026-12-04T22:11:11Z",
    "run": 47435597704,
    "fal": null,
    "tries": 1,
-   "cost": 0,
+   "cost": 0.0,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/body-tom-idle/t12.js",
+    "img": "takes/body-tom-idle/t12.webp",
+    "frames": 37,
+    "kb": 533,
+    "words": "0 to 72 step 2, loop wrap",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "blink_none: no blink in the stretch the game loops (blinks in the whole video: none)"
+     ],
+     "faults": [
+      "blink_none"
+     ],
+     "vision_ran": false,
+     "spent": 0.0,
+     "error": null,
+     "words": "The clip gate flags this take: blink_none: no blink in the stretch the game loops (blinks in the whole video: none)."
+    },
+    "n": 12
+   },
    "use": null,
    "left": false,
    "dry": false,
