@@ -12366,7 +12366,7 @@
    "col": "prog",
    "theme": "Battle System",
    "title": "Battle screen: Amy, Justin, Olivia, Boppy drawn too small",
-   "next": "Not started. On the battle screen Amy, Justin, Olivia and Boppy are drawn 150 px tall beside Tom's 231 (seen in Battle Lab NEW 9 and NEW 10): they have no height in the battle screen's table, and the two size increases of 12-01 skipped them.",
+   "next": "Built: Amy, Justin, Olivia and Boppy now have real heights on the battle screen. Waiting on the ship.",
    "blocks": [],
    "created": "2026-12-02",
    "changed": "2026-12-04",
@@ -12386,6 +12386,10 @@
     {
      "d": "2026-12-04",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Built: B3SB_FAM_H and B3SB_FAM_W now cover amy, justin, olivia and boppy (adults at Tom's scale from data/heights.json times B3_GROW); the fallback also grows; lineup test L7 checks every B3_CAST member."
     }
    ],
    "prompt": {
@@ -12397,7 +12401,8 @@
     "effort": "medium (the place and the cause are known)",
     "text": "Read CLAUDE.md and card c-b3famsize in data/board.json. Your first push is the commit board: start c-b3famsize. On the battle screen, B3SB_FAM_H in engine/b3-book.js has heights only for grace, tom, rose, deedee, tnb and nara; every other party member falls back to 150 design px, which B3_GROW does not multiply, so Amy, Justin, Olivia and Boppy stand far shorter than Tom (231). Give every party member in B3_CAST a height: adults from their real height in data/heights.json at Tom's scale (175 for 71 inches) times B3_GROW, children by the rule the table already uses for Grace and Rose, and make the fallback grow too. Add their width shares to B3SB_FAM_W measured from their idle pictures. Look at Battle Lab NEW 9 and NEW 10 at 951 x 648 and on iPhone upright, run node tools/b3_lineup_test.js (add a check that every B3_CAST member has a height), python3 tools/b3_layout_test.py and python3 tools/smoke.py, add one Tom play card for the look (it is the card's after), write the docs/CHANGES.md heading b3famsize, then python3 tools/ship.py b3famsize. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "started_at": "2026-12-04T14:45:00+00:00"
+   "started_at": "2026-12-04T14:45:00+00:00",
+   "after": "t-b3famsize-play"
   },
   {
    "id": "c-lambyhug3",
@@ -13205,6 +13210,33 @@
    "blocks": [],
    "created": "2026-12-03",
    "changed": "2026-12-03"
+  },
+  {
+   "id": "t-b3famsize-play",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle System",
+   "title": "Look: Amy, Justin, Olivia and Boppy on the battle screen",
+   "ask": "play",
+   "fyi": true,
+   "blocks": [],
+   "jump": {
+    "fight": "new",
+    "i": 9
+   },
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "next": "Open the game, press RELOAD on the title screen, and check the build chip says b3famsize or a later name. Then ADMIN > BATTLE LAB > NEW BATTLE > NEW 10: AMY, JUSTIN AND OLIVIA (BIG ONE) (or Take me there on the dashboard), then NEW 9: BOPPY JOINS. Look at height only: Justin (6'4) should now stand taller than Tom, Amy and Olivia a little shorter than Tom, Boppy about Amy's height, and everyone still readable in the line. Do not review animations. Then press All good, or Something is wrong and type what you saw.",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Created by the b3famsize session: the look of the new heights."
+    }
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukESB4689sC3PqDZff3",
+    "opening": "created by the b3famsize session"
+   }
   }
  ],
  "sessions": [
