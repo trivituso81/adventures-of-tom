@@ -13213,29 +13213,6 @@
    ]
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-03",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-03",
-   "changed": "2026-12-03"
-  },
-  {
    "id": "t-b3famsize-play",
    "lane": "tom",
    "col": "up",
@@ -13472,6 +13449,29 @@
      "t": "Made by the v12overpep session: Stage C is Sonnet 5.5 at xhigh, which the board cannot start by itself (auto is only Sonnet 5.5 at medium)."
     }
    ]
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04"
   }
  ],
  "sessions": [
@@ -20362,35 +20362,6 @@
     "c-projclean",
     "t-projclean-run"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCoFX44DPtEdpaTz4Q",
-   "title": "Board: stop showing START cards as In progress when nothing is running",
-   "first": "2026-11-20T17:28:04-08:00",
-   "last": "2026-11-20T17:44:09-08:00",
-   "tags": [
-    "ghost1"
-   ],
-   "cards": [
-    "c-ghost1",
-    "c-fix-artgen2look",
-    "c-reports-5",
-    "c-takes-987c82",
-    "t-projclean-run"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukET7MxhBU662PA8H6L",
-   "title": "Install the Gate Zero pictures (no plane, plane)",
-   "first": "2026-11-20T17:43:59Z",
-   "last": "2026-11-20T17:43:59Z",
-   "tags": [
-    "board-gatezero"
-   ],
-   "cards": [
-    "c-gatezero",
-    "t-gatezero-decide"
-   ]
   }
  ],
  "seen": {
@@ -20532,8 +20503,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "3a416c57c7b4063db165f9f8cd5076a0ec269217",
- "synced_at": "2026-12-04T17:43:32+00:00",
+ "synced": "34ac4c239362f52e9d10667a1c828c84c354075e",
+ "synced_at": "2026-12-04T17:44:29+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
