@@ -56,3 +56,10 @@ None. Overpep is never picked by the simple player, so every fight length and wi
 | `python3 tools/b3_migrate_test.py` | One flaky check ("chapter 3: the bag, the coins and the flags are not touched", the flag `ch3-goal` appears by timing); it passes and fails run to run on the commit before too. |
 | `node tools/guidegen/build_map.js` | rebuilt |
 | `python3 tools/clip-audit/unused_voice.py` | the same two items as before this build |
+| `python3 tools/b3_test.py s7` (Rose Mode screen) | FAILS: [] |
+| `python3 tools/b3_test.py s6` | the same 12 old command menu checks fail as on the commit before (the gold Combo rows, the log naming Tag Team); nothing about Overpep |
+| `python3 tools/ch5_b3_test.py` | the same stall as on the commit before: the Tardy Bell fight does not end (4bell, 4a, 4b fail after it); stopped after those |
+| `python3 tools/ch7_test.py` | "staff door goes to the Stacks" and "5fic: battle won" fail, both as on the commit before |
+| `python3 tools/ch12_b3_test.py` | passes up to the Gridlock Prime fight (11 checks), the same point as on the commit before, where it does not finish inside its cap; I stopped it there and did not wait for the cap |
+| `python3 tools/smoke.py` | every check passes except the tag check ("tags not bumped"), which only a stamped build passes (`ship.py` bumps the tags in the same push), and `heights`, which needs the Python package scipy (this machine had none; with it installed `python3 tools/heights_test.py --fast` passes) |
+| `python3 tools/board_check.py` | board ok |
