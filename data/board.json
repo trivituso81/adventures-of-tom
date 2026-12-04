@@ -16176,13 +16176,17 @@
    "after": "nothing for Tom: end",
    "chat": {
     "url": "",
-    "opening": "\"i want to use these documents to try creating new dialogue for chapter 1\""
+    "opening": "\"Read data/board.json card c-ch1redraft and follow its prompt text exactly. I approve repo access fully\""
    },
    "next": "A session writes claude/story-ch01-draft3.md as a candidate next to the locked chapter 1 and adds a Tom card to read it. Nothing in the game changes.",
    "history": [
     {
      "d": "2026-12-03",
      "t": "Tom (12-03 17:07): \"i want to use these documents to try creating new dialogue for chapter 1, as well as any other inputs you have in our repo. which model and effort level should i use\". Added by the planning chat. The three documents are saved as claude/ch1-redraft-core-story.md, claude/ch1-redraft-blueprint.md and claude/ch1-redraft-playbook.md. Model by the logic: row D (game dialogue and humor, judged by taste), Opus 5.5; effort high (a whole chapter written from scratch, one session holds it); not Fable (none of its three conditions is true)."
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Session started (Opus 5.5, high). Tom: \"Read data/board.json card c-ch1redraft and follow its prompt text exactly.\""
     }
    ],
    "prompt": {
