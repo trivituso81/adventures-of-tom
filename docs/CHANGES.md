@@ -1,3 +1,7 @@
+## board-ch1redraft (2026-12-03): A card for a trial chapter 1 script, and the three new story documents saved in the repo
+
+Card c-ch1redraft. Tom (12-03 17:07): "i want to use these documents to try creating new dialogue for chapter 1, as well as any other inputs you have in our repo. which model and effort level should i use". The documents are `claude/ch1-redraft-core-story.md`, `claude/ch1-redraft-blueprint.md` and `claude/ch1-redraft-playbook.md` (text only, taken from his uploads). The card is Opus 5.5 at high effort (row D, a chapter written from scratch). Locked chapter 1 and the game are untouched, so no game test was run (board and docs only).
+
 ## effortfit1 (2026-12-03): Every effort level, xhigh and max included, is now chosen by what the task needs; the old ban is gone
 
 Card c-effortfit1. Tom (12-03 15:36), asked why the project never used xhigh or max: "it should only be recommended when it's appropriate ... based on what these effort levels were designed for and the types of tasks they were defined for." He then gave full approval to make the change permanent and do it at once.
