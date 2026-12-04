@@ -3249,6 +3249,35 @@
    "id": "v-body-tom-guard-t5",
    "kind": "video",
    "flip": false
+  },
+  "v-body-tom-victory-t3": {
+   "lane": "vid",
+   "anim": "body:tom:victory",
+   "who": "tom",
+   "take": 3,
+   "route": "own",
+   "prompt": "",
+   "promptRev": 0,
+   "start": "",
+   "note": "Your own video",
+   "cap": 0,
+   "at": "2026-12-04T22:41:09Z",
+   "state": "queued",
+   "since": "2026-12-04T22:41:09Z",
+   "run": 0,
+   "fal": null,
+   "tries": 0,
+   "cost": 0,
+   "why": "",
+   "do": "",
+   "result": null,
+   "use": null,
+   "left": false,
+   "dry": false,
+   "replay": "uploads/vid-body-tom-victory-t3-1796424067.webm",
+   "id": "v-body-tom-victory-t3",
+   "kind": "video",
+   "flip": false
   }
  }
 }
