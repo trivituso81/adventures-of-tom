@@ -338,9 +338,11 @@ function b3RenderList() {
     const short=x.ruckus?bxW(B3_RUCKUS[x.ruckus].short,names):(x.S.short||''),desc=x.ruckus?bxW(B3_RUCKUS[x.ruckus].desc,names):(x.S.desc||'');
     const kind=bxKind(x);
     const txt=btEsc(bxW((hi&&det?desc:short)||'',names))+(hi&&why&&(x.ruckus||x.item)?' <b class="why">'+btEsc(why[0].toUpperCase()+why.slice(1))+'.</b>':'');
-    if(hi) rib={top:price(x,r)+wk,id:i,poor:!!why,use:x.item&&x.S.target==='all_family'?W.itUseAll:W.use,
+    // v12overpep: the Overpep pill (spec 2.3 and 2.7): above Use on the scroll, at the foot of the open line on the other screens. Not in Rose Mode (the entry has no `ov` there).
+    const ovp=hi&&x.ov?'<button type="button" class="ovp'+(x.over?' on':'')+(x.ov.why&&!x.over?' no':'')+'" data-over="1" aria-pressed="'+!!x.over+'" title="'+btEsc(x.over?W.ovOn:x.ov.why||W.ovHint)+'"><b>'+btEsc(W.ovName)+'</b><span>'+btEsc(bxW(W.ovCost,{n:B3_RULES.overpep.pep}))+'</span></button>':'';
+    if(hi) rib={ovp,top:price(x,r)+wk,id:i,poor:!!why,use:x.item&&x.S.target==='all_family'?W.itUseAll:W.use,
       plq:x.item?'<span class="rp it"><b>'+btEsc(W.itCat[x.cat])+'</b></span>':'<span class="rp">'+blFlIcon(fl[0]||'support')+'<b>'+btEsc(x.ruckus?(x.P.partner?bxW(W.withP,{p:x.P.partner.name}):W.badge.combo):x.S.flavor.map(f=>B3_FLAVORS[f].name).join(' and '))+'</b></span>',txt};
-    const line=side!=='rib'&&(hi||det)?'<div class="dsc'+(hi?' open':'')+'" data-i="'+i+'">'+(hi?txt:btEsc(bxW(short,names)))+'</div>':side==='rib'&&det&&!hi?'<div class="dsc" data-i="'+i+'">'+btEsc(bxW(short,names))+'</div>':'';
+    const line=side!=='rib'&&(hi||det)?'<div class="dsc'+(hi?' open':'')+'" data-i="'+i+'">'+(hi?txt+ovp:btEsc(bxW(short,names)))+'</div>':side==='rib'&&det&&!hi?'<div class="dsc" data-i="'+i+'">'+btEsc(bxW(short,names))+'</div>':'';
     return '<div class="row'+(hi?' hi':'')+(why?' poor':'')+(basic?' basic':'')+(x.ruckus?' combo':'')+(r.free?' free':'')+(wk?' haswk':'')+'" data-i="'+i+'" data-id="'+btEsc(x.id)+'" role="button" aria-pressed="'+hi+'">'
       +blFR(hi?'f-band':'f-row')+'<span class="ic">'+ic+'</span><span class="nm">'+price(x,r)+(wkRow==null?wk:wkRow)+btEsc(x.name)+'</span>'+(det?'<span class="kd">'+btEsc(kind)+'</span>':'')+'</div>'+line;
   };
@@ -395,7 +397,7 @@ function b3PlaceScroll(bar,scr,g,r,rib,det,moved) {
   const z=g.z||1,B=bar.getBoundingClientRect(),H=hi.getBoundingClientRect(),SR=scr.getBoundingClientRect(),P=bar.querySelector('.pnl').getBoundingClientRect();
   if(H.bottom<SR.top+6||H.top>SR.bottom-6) return;   // the row is scrolled out of the list's window
   const d=document.createElement('div'); d.className='dscroll'+(rib.poor?' poor':'');
-  d.innerHTML='<i class="dbg"></i><i class="curl ctop"></i><div class="dtop">'+rib.top+'</div>'+rib.plq+'<p class="tx">'+rib.txt+'</p><button type="button" class="use" data-i="'+rib.id+'"'+(rib.poor?' disabled':'')+'>'+btEsc(rib.use||B3_FORECAST.use)+'</button><i class="curl"></i>';
+  d.innerHTML='<i class="dbg"></i><i class="curl ctop"></i><div class="dtop">'+rib.top+'</div>'+rib.plq+'<p class="tx">'+rib.txt+'</p>'+(rib.ovp||'')+'<button type="button" class="use" data-i="'+rib.id+'"'+(rib.poor?' disabled':'')+'>'+btEsc(rib.use||B3_FORECAST.use)+'</button><i class="curl"></i>';
   bar.appendChild(d);
   const w=det&&r.w>=300?132:108,right=(P.right-B.left)/z-7; let top=(H.top-B.top)/z-2;
   Object.assign(d.style,{left:(right-w)+'px',width:w+'px',top:top+'px'});

@@ -30,9 +30,11 @@ function b3DeckBuild() {
     const P=b3RuckusPlan(F,u,k);
     out.push({id:'ruckus:'+k,ruckus:k,P,S:null,name:k==='full'&&P.ok?b3SkinName(F,u,P.partner,b3RuckusName(k)):b3RuckusName(k),grp:'ruckus',menu:'combo',can:P.ok?{ok:true,why:''}:{ok:false,why:P.why},cost:0,opts:P.ok?P.foeOpts:[],rec:!!(rc&&rc.skill==='ruckus:'+k)});
   }
-  for(const S of b3Skills(F,u)) {
+  for(const base of b3Skills(F,u)) {
+    // v12overpep: a Core Skill with Overpep open carries `ov` ({why: '' when it can be turned on, on, cost}); with the pill on, the entry is the Overpepped Skill (same id, `over:true`).
+    const ovOpen=!free&&b3OverOpen(u,base),ovWhy=ovOpen?b3OverWhy(F,u,base):'',ovOn=ovOpen&&!ovWhy&&B3.over===base.id,S=ovOn?b3OverDerive(base):base;
     const opts=b3Options(F,u,S),can=b3CanUse(F,u,S);
-    out.push({id:S.id,S,name:S.name,grp:S.slot==='basic'?'basic':S.id==='pick_me_up'?'any':u.pocketSkills&&u.pocketSkills.includes(S.id)?'pocket':'main',menu:'moves',
+    out.push({id:S.id,S,over:ovOn,ov:ovOpen&&!b3RecOn()?{why:ovWhy,on:ovOn,cost:base.pep+B3_RULES.overpep.pep}:null,name:S.name,grp:S.slot==='basic'?'basic':S.id==='pick_me_up'?'any':u.pocketSkills&&u.pocketSkills.includes(S.id)?'pocket':'main',menu:'moves',
       can:can.ok&&!opts.length?{ok:false,why:B3_FORECAST.noTarget}:can,cost:b3Cost(F,u,S),opts,rec:!!(rc&&rc.skill===S.id)});
   }
   if(!free&&typeof b3ItemEntries==='function') out.push(...b3ItemEntries(F,u));   // battlecmd1: the Items list (engine/b3-command.js)
@@ -110,9 +112,9 @@ function b3PvCompute() {
   if(!e.can.ok) { B3.pvNow={ok:false,why:e.can.why,P:null,moved:{}}; return; }
   const o=b3AimOpt(),key=e.ruckus?(e.opts.length?B3.aimK:null):(o&&!o.no?o.key:undefined);
   if(key===undefined) { B3.pvNow={ok:false,why:o&&o.no?o.no:B3_FORECAST.noTarget,P:null,moved:{}}; return; }
-  const ck=[e.id,key,u.key,F.clock,F.turnLog.length,F.ruckus,F.round,F.grant?1:0,u.pep].join('|');
+  const ck=[e.id,e.over?1:0,key,u.key,F.clock,F.turnLog.length,F.ruckus,F.round,F.grant?1:0,u.pep].join('|');
   if(B3.pvC&&B3.pvC.k===ck) { B3.pvNow=B3.pvC.v; return; }
-  const P=b3Preview(F,u,e.id,key),v={ok:P.ok,why:P.why||'',P:P.ok?P:null,moved:{}};
+  const P=b3Preview(F,u,e.id+(e.over?'~op':''),key),v={ok:P.ok,why:P.why||'',P:P.ok?P:null,moved:{}};
   if(P.ok) for(const m of P.moves) if(!v.moved[m.tgt]) v.moved[m.tgt]={kind:m.kind,n:m.n}; else v.moved[m.tgt].n+=m.n;
   B3.pvC={k:ck,v}; B3.pvNow=v;
 }
@@ -144,6 +146,7 @@ function b3Nope(text) { b3Sfx('nope'); if(text) { B3.note=text; b3Say(text); } }
 // Highlight a move (the first tap). It starts aimed (rule 3) and any unit shown on the plate is put away.
 function b3Select(i) {
   if(!B3.active||battle.state!=='command'||B3.ui!=='deck'||!B3.deck[i]) return;
+  if(B3.over&&B3.deck[i].id!==B3.over) { B3.over=null; B3.deck=b3DeckBuild(); }   // v12overpep: the pill belongs to the move it was turned on for
   const e=B3.deck[i]; if(e.menu&&B3.menu!==e.menu) { B3.menu=e.menu; B3.cmdSel=B3_CMD.indexOf(e.menu); }   // battlecmd1: highlighting an entry opens its list (a Combo bar mark, the test hooks)
   B3.sel=i; B3.look=null; B3.note=''; B3.sheet=null; b3AimDefault(e); b3Sfx('move');
   const MC=e.S?msClipOf('move:'+e.S.id):null; if(MC) { b3cWant(MC,12000); b3cWant(b3cOf(B3.actor.id,'run'),12000); }   // start loading the move's clip while the player reads it
@@ -160,7 +163,16 @@ function b3Use() {
   if(key===undefined) { b3Nope(o&&o.no?o.no:B3_FORECAST.noTarget); return false; }
   if(e.opts.length>1&&key) B3.last[u.key+'|'+e.id]=key;
   b3Sfx('select'); B3.say=u.name+' uses '+e.name+'.';
-  return b3Commit(e.id,key);
+  // v12overpep (spec 2.7): in Rose Mode the game Overpeps the starred move by itself when its rule holds; otherwise the pill decides.
+  if(!e.ruckus&&!e.over&&e.rec&&e.S&&b3RecOn()&&b3RoseOver(B3.F,u,e.S)) { const rp=b3RosePick(B3.F,u,{skill:e.id,target:key}); if(rp.over) return b3Commit(rp.skill,rp.target); }
+  return b3Commit(e.id+(e.over?'~op':''),key);
+}
+// The Overpep pill (spec 2.3): turns Overpep on or off for the highlighted move, for this one use. The aim starts again, since a wider Skill offers other choices.
+function b3OverToggle() {
+  if(!B3.active||battle.state!=='command'||B3.ui!=='deck') return;
+  const e=b3Entry(); if(!e||!e.ov) return;
+  if(!e.over&&e.ov.why) { b3Nope(e.ov.why); return; }
+  B3.over=e.over?null:e.id; b3Sfx('select'); b3DeckRefresh(); b3AimDefault(b3Entry()); b3Render();
 }
 // A tap on a move: highlight it, or use it when it is the highlighted one. Also the Battle Lab's hook (window.__LE.b3Pick).
 function b3Pick(i) {
@@ -271,6 +283,7 @@ const b3UnitAt=(cx,cy)=>{ const q=btCanvasPt(cx,cy); if(!q||!q.inside) return nu
     if(B3.menu==='run'||B3.menu==='cmd') { if(e.target.closest('#b3-list,#b3-run')) return; }
     const sh=e.target.closest('[data-sheet]'); if(sh) { b3OpenSheet(sh.dataset.sheet); return; }
     if(e.target.closest('#b3-sheet')) return;
+    const ovp=e.target.closest('#b3-list [data-over]'); if(ovp) { e.stopPropagation(); b3OverToggle(); return; }
     const mv=e.target.closest('#b3-list [data-i]'); if(mv) { b3Pick(Number(mv.dataset.i)); return; }
     const pc=e.target.closest('#b3-cards .pc[data-i]'); if(pc) { b3TapUnit(B3.F.party[Number(pc.dataset.i)]); return; }
     const ck=e.target.closest('#b3-combo [data-i]'); if(ck) { b3Pick(Number(ck.dataset.i)); return; }

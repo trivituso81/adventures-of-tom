@@ -83,6 +83,7 @@ const B3_FORECAST={
   crest:{1:'Main',2:'Minor'},   // the medallion on the Main and the Minor (Pocket) Vibe crest (Tom 12-01: "the 1 ... MAIN, the 2 ... MINOR")
   locked:'Unlocked at Level {n}',   // the dotted space of a Skill its Vibe's Rank has not unlocked yet (Tom 12-01, his words)
   use:'Use',
+  ovName:'Overpep',ovCost:'+{n} Pep',ovOn:'Overpep is on for this move',ovHint:'Tap to add 2 Pep for a bigger move',   // v12overpep: the pill above Use (spec 2.7)
   // battlecmd1 (Tom 12-02, the command menu and the Items list; claude/battlecmd-plan.md)
   cmd:{moves:'Moves',combo:'Combo',items:'Items',guard:'Guard',run:'Escape'},
   back:'Back',

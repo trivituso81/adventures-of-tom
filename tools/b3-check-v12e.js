@@ -86,7 +86,10 @@ module.exports=function(T) {
     ok(!roseOver(F,u,SK[u.basic]),'Rose Mode: a Basic is never Overpepped');
     F.foes[1].ko=true; F.foes[2].ko=true; F.foes[1].hp=F.foes[2].hp=0; ok(!roseOver(F,u,S),'Rose Mode: one monster left, no Overpep');
     const r1=mk('overhead_bin_bag_bash',{rank:1}); ok(!roseOver(r1.F,r1.u,S),'Rose Mode: Rank 1, no Overpep');
-    const rec=recommend(F,u); ok(!rec||typeof rec.over==='boolean','the recommended move says whether it is Overpepped'); }
+    const rec=recommend(F,u); ok(!rec||typeof rec.over==='boolean','the recommended move says whether it is Overpepped');
+    { const {F:F2,u:u2}=mk('overhead_bin_bag_bash'); const rp=G('b3RosePick')(F2,u2,{skill:'overhead_bin_bag_bash',target:'f0'}); ok(rp.over&&rp.skill==='overhead_bin_bag_bash~op'&&rp.target==='row:front','Rose Mode plays the starred Skill Overpepped, the aimed monster becoming its row: '+J(rp));
+      F2.acting=u2; const r=act(F2,u2,rp.skill,rp.target); ok(r.ok,'and the game can play it');
+      u2.pep=5; const rp2=G('b3RosePick')(F2,u2,{skill:'overhead_bin_bag_bash',target:'f0'}); ok(!rp2.over&&rp2.skill==='overhead_bin_bag_bash','with 5 Pep the starred move is played as it is'); } }
   // The Overpepped Skill is a Skill like any other to the Lock, the cooldown and the forecast
   { const {F,u}=mk('sofa_cushion_citadel'); const D=derive(SK.sofa_cushion_citadel); ok(D.cooldown===SK.sofa_cushion_citadel.cooldown&&canUse(F,u,D).ok,'an Overpepped Skill keeps its cooldown and can be asked about'); }
 

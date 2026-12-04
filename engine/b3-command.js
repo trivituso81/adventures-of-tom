@@ -95,13 +95,13 @@ function b3CmdPick(k) {
   const st=b3CmdState(k); if(!st.ok) { b3Nope(st.why); return; }
   B3.cmdSel=B3_CMD.indexOf(k);
   if(k==='guard') { const S=b3GuardSkill(); B3.say=B3.actor.name+' guards.'; b3Sfx('select'); b3Commit(S.id,B3.actor.key); return; }
-  B3.menu=k; B3.sel=-1; B3.look=null; B3.note=''; B3.aimK=null; B3.runSel=1; BL.shown=false; b3Sfx('select');
+  B3.menu=k; B3.sel=-1; B3.over=null; B3.look=null; B3.note=''; B3.aimK=null; B3.runSel=1; BL.shown=false; b3Sfx('select');
   b3Render();
 }
 // Back to the ribbons (Back tag, Esc, B). A free Skill's list has no way back.
 function b3CmdBack() {
   if(!b3MenuOpen()||B3.menu==='cmd'||b3Granted()===B3.actor) return false;
-  B3.menu='cmd'; B3.sel=-1; B3.aimK=null; B3.look=null; B3.note=''; BL.shown=false; b3Sfx('move'); b3Render(); return true;
+  B3.menu='cmd'; B3.sel=-1; B3.over=null; B3.aimK=null; B3.look=null; B3.note=''; BL.shown=false; b3Sfx('move'); b3Render(); return true;
 }
 // The deck indexes the list on screen shows, in order.
 const b3MenuIdx=()=>B3.deck.map((e,i)=>e.menu===B3.menu?i:-1).filter(i=>i>=0);

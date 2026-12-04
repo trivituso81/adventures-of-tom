@@ -74,6 +74,9 @@ CHECK="""(phone)=>{
   const BX=document.getElementById('battle'); o.bat={w:BX.clientWidth,h:BX.clientHeight};   // the battle's own box, before any turn of the stage
   o.trayOver=tray?(tray.scrollHeight>tray.clientHeight+1||tray.scrollWidth>tray.clientWidth+1):false;
   o.use=document.querySelectorAll('#b3-list .use').length;
+  // v12overpep: the Overpep pill (spec 2.7): one pill when the highlighted move can be Overpepped (not in Rose Mode), none otherwise; it is a tap target and stays on the battle screen
+  const pills=[...document.querySelectorAll('#b3-list .ovp')].filter(vis); o.ovp=pills.map(e=>({on:e.classList.contains('on'),h:e.getBoundingClientRect().height,inBattle:inside(e.getBoundingClientRect(),bat,1),inList:inside(e.getBoundingClientRect(),sb,1)||inside(e.getBoundingClientRect(),document.getElementById('b3-list').getBoundingClientRect(),40)}));
+  const be=B3.deck&&B3.deck[B3.sel]; o.ovWant=be&&be.ov?1:0; o.ovOn=!!(be&&be.over);
   o.selRect=sel>=0?(()=>{ const r=rowEls[sel].getBoundingClientRect(); return {inScroll:r.top>=sb.top-1&&r.bottom<=sb.bottom+1&&r.left>=sb.left-1&&r.right<=sb.right+1,inBattle:inside(r,bat,1)}; })():null;
   o.rowsInView=rowEls.filter(r=>{ const q=r.getBoundingClientRect(); return q.top>=sb.top-1&&q.bottom<=sb.bottom+1; }).length;
   o.pageScroll=document.documentElement.scrollHeight>window.innerHeight+1||document.documentElement.scrollWidth>window.innerWidth+1;
@@ -129,6 +132,11 @@ def judge(v,pt,w,h,rot,opening=False):
     if v['trayOver']: fails.append(f'{pt}: the caption text overflows its box')
     if v['pageScroll']: fails.append(f'{pt}: the page scrolls')
     if v['use']>1: fails.append(f'{pt}: {v["use"]} Use buttons')
+    if len(v['ovp'])!=v['ovWant']: fails.append(f'{pt}: {len(v["ovp"])} Overpep pills, wanted {v["ovWant"]}')
+    for q in v['ovp']:
+        if q['h']<43.5: fails.append(f'{pt}: the Overpep pill is {q["h"]:.0f} px tall')
+        if not q['inBattle']: fails.append(f'{pt}: the Overpep pill is off the battle screen')
+        if q['on']!=v['ovOn']: fails.append(f'{pt}: the pill says {q["on"]}, the move is Overpepped: {v["ovOn"]}')
     B=v['bat']
     for m in v['stand']:
         if not (0<m['cx']<B['w'] and m['b']<=B['h']+1): fails.append(f'{pt}: {m["id"]} stands off the screen (x {m["cx"]:.0f} of {B["w"]}, feet {m["b"]:.0f} of {B["h"]})')
@@ -180,6 +188,19 @@ def run_size(br,name,w,h,rot,fit):
                         # at the start of a turn the list must show the moves the plan promises without scrolling
                         if v['rowsInView']<min(fit,v['n']): fails.append(f'{pt}: only {v["rowsInView"]} of {v["n"]} moves are in view (the plan promises {fit})')
                         p=os.path.join(OUT,f'b3-layout-{name}-f{idx}.png'); pg.screenshot(path=p); shots.append(p)
+                if det==0 and turn==0:
+                    # v12overpep: turn the pill on for the first move that can be Overpepped, look at the screen, turn it off again
+                    j=pg.evaluate("()=>B3.deck.findIndex(e=>e.ov&&!e.ov.why)")
+                    if j>=0:
+                        pg.evaluate("(i)=>b3Select(i)",j); pg.wait_for_timeout(200)
+                        pg.evaluate("()=>b3OverToggle()"); pg.wait_for_timeout(260)
+                        v=pg.evaluate(CHECK,phone); pt=f'{tag} Overpep on, move {v["sel"]}'
+                        if not v['ovOn']: fails.append(f'{pt}: the pill did not turn Overpep on')
+                        judge(v,pt,w,h,rot,False)
+                        if v['sel']>=0 and idx==FIGHTS[0]:
+                            p=os.path.join(OUT,f'b3-layout-{name}-overpep.png'); pg.screenshot(path=p); shots.append(p)
+                        pg.evaluate("()=>b3OverToggle()"); pg.wait_for_timeout(200)
+                        if pg.evaluate("()=>!!(b3Entry()&&b3Entry().over)"): fails.append(f'{pt}: the pill did not turn Overpep off')
                 # play the turn with the Basic so the next member comes up
                 pg.evaluate("()=>{ const i=B3.deck.findIndex(e=>e.grp==='basic'); if(i>=0) b3Select(i); }"); pg.wait_for_timeout(150)
                 pg.evaluate("()=>b3Use()");

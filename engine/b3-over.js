@@ -41,3 +41,11 @@ function b3RoseOver(F,u,S) {
   if(!S||!b3OverOpen(u,S)||u.pep==null||u.pep<R.roseMinPep||b3Live(F,b3Other(u.side)).length<R.roseMinFoes) return false;
   return !b3OverWhy(F,u,S);
 }
+// The move and aim Rose Mode plays for a starred move (b3Recommend): the Overpepped Skill when the rule holds, with the aim carried over (a monster picked becomes the row or all
+// monsters it stands in), else the move as starred.
+function b3RosePick(F,u,rec) {
+  const S=B3_SKILLS[rec.skill]; if(!S||!b3RoseOver(F,u,S)) return {skill:rec.skill,target:rec.target,over:false};
+  const D=b3OverDerive(S),O=b3Options(F,u,D).filter(o=>!o.no); if(!O.length) return {skill:rec.skill,target:rec.target,over:false};
+  const base=b3Options(F,u,S).find(o=>o.key===rec.target),aim=base&&base.units[0],hit=O.find(o=>o.key===rec.target)||(aim&&O.find(o=>o.units.includes(aim)))||O[0];
+  return {skill:S.id+'~op',target:hit.key,over:true};
+}

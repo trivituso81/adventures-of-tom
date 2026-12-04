@@ -56,7 +56,7 @@ function play(cfg,log,opt) {
         if(pick&&!rk&&!recP&&pick.sc<-50) pick=null;   // nothing useful to set up (the ward is already up, the floor is already wet)
         if(pick&&!rk&&!recP) out.support++; else if(!pick) pick=b3Auto(F,u);
         if(!pick) throw new Error(u.name+' has nothing to do');
-        const r=rk?G('b3Ruckus')(F,u,rk.kind,rk.target):b3Act(F,u,pick.skill,pick.target); if(!r.ok) throw new Error('simple player picked an illegal move: '+r.why);
+        const play1=recP&&recP.over?G('b3RosePick')(F,u,recP):pick,r=rk?G('b3Ruckus')(F,u,rk.kind,rk.target):b3Act(F,u,play1.skill,play1.target); if(!r.ok) throw new Error('simple player picked an illegal move: '+r.why);
         beats=beats.concat(r.beats); out.moves[pick.skill]=(out.moves[pick.skill]||0)+1;
         // A granted action (Ultra-Rare Golden Squishy Share): that family member picks a free Skill at once, before the clock moves.
         while(F.grant&&!F.over) { const g=F.units.find(x=>x.key===F.grant.key),gp=(opt&&opt.rec&&G('b3Recommend')(F,g))||b3Auto(F,g); if(!gp) { F.grant=null; break; }

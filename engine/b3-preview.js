@@ -122,13 +122,12 @@ function b3Recommend(F,u) {
     const P=b3Preview(F,u,id,key); if(!P.ok) return;
     const val=b3PreviewValue(F,u,P),sc=val.v-R.cost*cost+bonus;
     const why=val.why||(kind==='basic'?'Free, and it builds Pep.':val.dealt>0?'A strong hit right now.':val.helps?'This helps the family.':'');
-    if(!best||sc>best.sc+1e-9) best={skill:id,target:key,sc,why,kind,over:/~op$/.test(id)};
+    if(!best||sc>best.sc+1e-9) best={skill:id,target:key,sc,why,kind};
   };
   for(const S of b3Skills(F,u)) {
     if(!b3CanUse(F,u,S).ok) continue;
     for(const O of b3Options(F,u,S)) { if(O.no) continue; consider(S.id,O.key,b3Cost(F,u,S,O),S.slot==='basic'?R.basic:0,S.slot==='basic'?'basic':'skill'); }
-    // v12overpep (spec 2.7): when the game would Overpep the move it stars, it is asked about the Overpepped Skill too, and the answer says `over`.
-    if(b3RoseOver(F,u,S)) { const D=b3OverDerive(S),id=S.id+'~op'; if(b3CanUse(F,u,D).ok) for(const O of b3Options(F,u,D)) { if(O.no) continue; consider(id,O.key,b3Cost(F,u,D,O),0,'skill'); } }
+
   }
   if(!F.grant) for(const kind of ['full','double']) {
     const P=b3RuckusPlan(F,u,kind); if(!P.ok) continue;
@@ -136,5 +135,6 @@ function b3Recommend(F,u) {
     for(const k of keys) consider('ruckus:'+kind,k,0,-(kind==='full'?R.full:R.double),'ruckus');
   }
   if(best&&best.kind==='ruckus'&&!best.why) best.why='The Super Tag Team is ready!';
+  if(best) best.over=best.kind==='skill'&&b3RoseOver(F,u,B3_SKILLS[best.skill]);   // v12overpep (spec 2.7): the game Overpeps the starred move by itself when its rule holds (b3RosePick)
   return best;
 }

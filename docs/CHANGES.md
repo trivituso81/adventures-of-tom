@@ -1,3 +1,12 @@
+## v12overpep (2026-12-04): Battle spec v12.1 Stage B: Overpep, a pill on the move's scroll that spends 2 more Pep for a wider or stronger version of any Core Skill
+
+Card c-v12overpep, Stage B. Spec `claude/battle-spec-v12.1.md` 2.1, 2.3, 2.7 and the Overpep line of each Core Skill in section 4; handoff `docs/handoff/v12overpep.md`.
+
+- **The rule:** from Rank 2 a Vibe's Core Skills (Skills 1 to 4) can be used with Overpep: 2 Pep more, Base Recovery 110, and the effect the spec prints after "Overpep". A Skill that Overpep turns from one monster into a row uses 75% of its tier per monster. The Basic, the Capstone and free (granted) moves have none.
+- **The 120 lines:** `data/b3-overpep.js`, one row per Core Skill, each with a plain sentence. A new target `foe_front` (the Front row) and `whole_family`, and some new effect selectors, in `engine/b3-core.js` and `engine/b3-ops.js`.
+- **The pill:** above Use on the scroll (a tap target of 44 px); the price, the aim, the forecast and the turn bar all show the Overpepped move while it is on. Rose Mode has no pill: the game Overpeps the starred move by itself only for a Core Skill with 8 or more Pep and 2 or more monsters standing.
+- **Fights:** the simple player never picks Overpep, so no fight length or win rate moved and no monster number changed.
+- **Checks:** new group `tools/b3-check-v12e.js` (the rules, and every one of the 120 lines played once and compared with what its row prints); the layout test looks at the pill at the six sizes, on and off.
 ## combosingest (2026-12-04): the new combos spec is in the battle spec and the stage cards
 
 Card c-combos-ingest. Tom's combos spec is saved as `claude/battle-combos-v12.2.md`; every change it makes to `claude/battle-spec-v12.1.md` is a row of `claude/battle-combos-ingest.md` (21 rows). Docs and board only; the full game test was skipped under the Battle Guide and docs rule.
