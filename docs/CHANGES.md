@@ -1,3 +1,12 @@
+## ch1redraft (2026-12-03): A trial chapter 1 script written from the three new story documents, next to the locked chapter 1; nothing in the game changed
+
+Card c-ch1redraft. Tom (12-03 17:07): "i want to use these documents to try creating new dialogue for chapter 1". Written by Opus 5.5 at high effort with the method v2 loop.
+
+- **New files:** `claude/story-ch01-draft3.md` (the candidate script: 15 short triggers plus one optional, 72 lines on the main path and 76 with the optional Aunt Ellie scene, voice scripts, delivery notes, facts table, a "Compared with locked chapter 1" table, a carry list for chapter 2), `claude/story-ch01-pitches.md` (the playbook's six thresholds fitted to the real map), `claude/story-ch01-candidates.md` (three or more versions of every exchange, three rounds) and `claude/story-ch01-review.md` (a fresh reviewer agent's verdicts: round 1 picked 39 of 46 exchanges and rejected 7, mostly for copying the locked chapter or Voice Studio examples).
+- **Length:** the locked chapter 1 plays 88 lines on the main path. The draft is 72, under the playbook's 95 to 115, because the reviewer rejected every line whose only job was length, copying or a plant for a later chapter; no padding was added back. The reviewer's Cut first list takes it to 59. Joke share is about 42 percent, over the one-in-three target.
+- **Checks:** copy check against bank.txt, old.txt, data/scenes.js, story-ch01.md and story-ch01-draft2.md (only canon phrases and plain facts are shared); every voice script matches its line word for word; no em dashes. Chapters 2 and 3 still fit (carry list in the draft).
+- Locked chapter 1, `engine/` and `data/` are untouched (except the board), so the full game test was not run (docs and board only).
+
 ## board-ch1redraft (2026-12-03): A card for a trial chapter 1 script, and the three new story documents saved in the repo
 
 Card c-ch1redraft. Tom (12-03 17:07): "i want to use these documents to try creating new dialogue for chapter 1, as well as any other inputs you have in our repo. which model and effort level should i use". The documents are `claude/ch1-redraft-core-story.md`, `claude/ch1-redraft-blueprint.md` and `claude/ch1-redraft-playbook.md` (text only, taken from his uploads). The card is Opus 5.5 at high effort (row D, a chapter written from scratch). Locked chapter 1 and the game are untouched, so no game test was run (board and docs only).

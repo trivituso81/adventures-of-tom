@@ -16150,12 +16150,12 @@
    "blocks": [],
    "created": "2026-12-03",
    "changed": "2026-12-03",
-   "after": "nothing for Tom: end",
+   "after": "t-ch1redraft-read",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukF6vTP3EWwsDooNEC5",
     "opening": "\"Read data/board.json card c-ch1redraft and follow its prompt text exactly. I approve repo access fully\""
    },
-   "next": "A session writes claude/story-ch01-draft3.md as a candidate next to the locked chapter 1 and adds a Tom card to read it. Nothing in the game changes.",
+   "next": "Done: claude/story-ch01-draft3.md is written (72 lines on the main path in 15 short triggers, 76 with the optional Aunt Ellie scene, against 88 in the locked chapter 1), with claude/story-ch01-pitches.md, claude/story-ch01-candidates.md (three rounds) and claude/story-ch01-review.md (a fresh reviewer's verdicts). Nothing in the game changed. Tom's card t-ch1redraft-read points him at it.",
    "history": [
     {
      "d": "2026-12-03",
@@ -16168,6 +16168,10 @@
     {
      "d": "2026-12-03",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Shipped as ch1redraft. Draft 3 written by the method v2 loop: 46 exchanges in round 1 (39 picked, 7 rejected, most for copying), then rounds 2 and 3 for the gaps. Calls: recorded intro not reused (card rule); twos shown, not named; Boppy's flicker is silent action; TNB's mid-chase text dropped (it spent chapter 2's opening); the muffin count rides a three-per-leg wrapper trail; the built scene 2b would be replaced by a new optional Aunt Ellie trigger. Length is under the playbook's 95 to 115 because the reviewer rejected every line whose only job was length; the reviewer's Cut first list takes it to 59. Joke share about 42 percent, over the one-in-three target."
     }
    ],
    "prompt": {
@@ -16225,6 +16229,29 @@
    "blocks": [],
    "created": "2026-12-03",
    "changed": "2026-12-03"
+  },
+  {
+   "id": "t-ch1redraft-read",
+   "title": "Read the trial chapter 1 script (draft 3) and its comparison",
+   "theme": "Story and Dialogue",
+   "lane": "tom",
+   "col": "up",
+   "ask": "script",
+   "fyi": true,
+   "next": "Open https://github.com/trivituso81/adventures-of-tom/blob/main/claude/story-ch01-draft3.md on GitHub and read the section \"Compared with locked chapter 1\" first, then the scenes T1 to T15. It is a candidate only: nothing in the game changed and the locked chapter 1 is still live. If you want any of it in the game, say so in a new conversation and name what to take.",
+   "blocks": [],
+   "created": "2026-12-03",
+   "changed": "2026-12-03",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-03",
+     "t": "Added by c-ch1redraft (build ch1redraft): the trial script written from Tom's three new documents is claude/story-ch01-draft3.md, with pitches, candidates and the fresh reviewer's verdicts beside it."
+    }
+   ]
   }
  ],
  "sessions": [
