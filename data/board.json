@@ -16090,6 +16090,10 @@
     {
      "d": "2026-12-03",
      "t": "Part a shipped as build v12kitsa. Rewrote next and prompt for part b (v12kitsb). Tom: \"build ONLY part a of Stage A\"."
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Part shipped as v12kitsa: Battle spec v12.1 Stage A part a: five skill slots, new Ranks, Vibe unlock by chapter, save migration, renames and 60 SOON moves"
     }
    ],
    "prompt": {
@@ -16274,6 +16278,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukGy5xoSMTugNpXTZfZ",
+   "title": "Battle v12.1 Stage A, part b: new moves of four kits",
+   "first": "2026-12-03T15:36:52-08:00",
+   "last": "2026-12-03T19:39:28-08:00",
+   "tags": [
+    "v12kitsa"
+   ],
+   "cards": [
+    "c-v12kits"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFkcMGzeq427b98yMw",
    "title": "Battle spec v12.1: lock spec with producer overrides",
    "first": "2026-12-03T15:18:59-08:00",
@@ -16323,16 +16339,6 @@
    ],
    "cards": [
     "c-effortfit1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGy5xoSMTugNpXTZfZ",
-   "title": "Battle v12.1 Stage A: six-move kits and chapter unlocks",
-   "first": "2026-12-03T15:36:52-08:00",
-   "last": "2026-12-03T15:36:52-08:00",
-   "tags": [],
-   "cards": [
-    "c-v12kits"
    ]
   },
   {
@@ -24269,30 +24275,6 @@
    "cards": [
     "c-heistart"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukE1YEHdcXNecL1wDgq",
-   "title": "Fix what you found on: Look at the SKILLS list text and icons on your phone",
-   "first": "2026-11-20T03:24:10Z",
-   "last": "2026-11-20T03:30:13Z",
-   "tags": [
-    "fix-skilllist1look-2"
-   ],
-   "cards": [
-    "c-fix-skilllist1look-2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGvcdtn5b951ZTb9pW",
-   "title": "Fix what you found on: Look at the chapter 1 pictures in the game",
-   "first": "2026-11-20T03:16:26Z",
-   "last": "2026-11-20T03:19:34Z",
-   "tags": [
-    "fix-cutpolish4b-3"
-   ],
-   "cards": [
-    "c-fix-cutpolish4b-3"
-   ]
   }
  ],
  "seen": {
@@ -24434,8 +24416,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "049b8ae68d68670096644fe72f37e154dc6e3d9b",
- "synced_at": "2026-12-04T03:13:59+00:00",
+ "synced": "6d460e83ade9de37f068c994aaf5de3f5f3380e6",
+ "synced_at": "2026-12-04T03:40:57+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
