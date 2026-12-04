@@ -1,25 +1,10 @@
 {
  "v": 1,
  "id": "body:tom:hit",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
-   "clip": "tom_hit",
-   "cut": {
-    "n": 48,
-    "lo": 16,
-    "hi": 39,
-    "parts": [
-     {
-      "from": 0,
-      "to": 47,
-      "speed": 1,
-      "hold": 0,
-      "name": "",
-      "del": false
-     }
-    ]
-   }
+   "clip": "tom_hit"
   }
  },
  "draft": null,
@@ -47,6 +32,12 @@
    "at": "2026-11-29T05:22:10Z",
    "by": "claude",
    "what": "body:tom:hit: trim pictures 16 to 39"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-04T23:29:19Z",
+   "by": "claude",
+   "what": "body:tom:hit: video tom_hit from the Battle Guide"
   }
  ]
 }

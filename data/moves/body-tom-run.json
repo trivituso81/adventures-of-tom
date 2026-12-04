@@ -1,25 +1,10 @@
 {
  "v": 1,
  "id": "body:tom:run",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
-   "clip": "tom_run",
-   "cut": {
-    "n": 75,
-    "lo": 20,
-    "hi": 59,
-    "parts": [
-     {
-      "from": 0,
-      "to": 74,
-      "speed": 1,
-      "hold": 0,
-      "name": "",
-      "del": false
-     }
-    ]
-   }
+   "clip": "tom_run"
   }
  },
  "draft": null,
@@ -36,6 +21,12 @@
    "at": "2026-11-29T17:38:17Z",
    "by": "claude",
    "what": "body:tom:run: trim pictures 20 to 59 (the running stretch; the video stands still before and after)"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-04T23:29:55Z",
+   "by": "claude",
+   "what": "body:tom:run: video tom_run from the Battle Guide"
   }
  ]
 }

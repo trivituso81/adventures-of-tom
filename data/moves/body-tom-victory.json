@@ -1,25 +1,10 @@
 {
  "v": 1,
  "id": "body:tom:victory",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
-   "clip": "tom_victory",
-   "cut": {
-    "n": 75,
-    "lo": 15,
-    "hi": 74,
-    "parts": [
-     {
-      "from": 0,
-      "to": 74,
-      "speed": 1,
-      "hold": 0,
-      "name": "",
-      "del": false
-     }
-    ]
-   }
+   "clip": "tom_victory"
   }
  },
  "draft": null,
@@ -42,6 +27,12 @@
    "at": "2026-11-29T05:51:32Z",
    "by": "claude",
    "what": "body:tom:victory: trim pictures 15 to 74"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-04T23:30:03Z",
+   "by": "claude",
+   "what": "body:tom:victory: video tom_victory from the Battle Guide"
   }
  ]
 }

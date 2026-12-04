@@ -1,3 +1,14 @@
+## guideuse-47446814763 (2026-12-04): Dodge (tom), Getting hit (tom), Idle (standing and breathing) (tom), Knocked out (tom), Running in (tom), Victory (tom) now plays a video chosen in the Battle Guide
+
+Card c-guidegen, batched by c-guideflow-7. USE THIS ONE in the Battle Guide (the `use` of a row in queue.json, Action guide-apply). Not seen on the phone yet.
+- Dodge (`body:tom:dodge`, your upload, take 3): your own video, saved as art/raw/clips/own-tom-dodge-t3.mp4; clip tom_dodge cut (26 pictures, 0 to 50 step 2); body:tom:dodge plays clip tom_dodge (data/moves/body-tom-dodge.json)
+- Getting hit (`body:tom:hit`, your upload, take 2): your own video, saved as art/raw/clips/own-tom-hit-t2.mp4; clip tom_hit cut (20 pictures, 0 to 38 step 2, 1.5x); body:tom:hit plays clip tom_hit (data/moves/body-tom-hit.json)
+- Idle (standing and breathing) (`body:tom:idle`, your upload, take 12): your own video, saved as art/raw/clips/own-tom-idle-t12.mp4; clip tom_idle cut (37 pictures, 0 to 72 step 2, loop wrap); body:tom:idle plays clip tom_idle (data/moves/body-tom-idle.json)
+- Knocked out (`body:tom:ko`, your upload, take 4): your own video, saved as art/raw/clips/own-tom-ko-t4.mp4; clip tom_ko cut (31 pictures, 0 to 60 step 2, 1.5x); body:tom:ko plays clip tom_ko (data/moves/body-tom-ko.json)
+- Running in (`body:tom:run`, your upload, take 3): your own video, saved as art/raw/clips/own-tom-run-t3.mp4; clip tom_run cut (20 pictures, 0 to 38 step 2, loop wrap); body:tom:run plays clip tom_run (data/moves/body-tom-run.json)
+- Victory (`body:tom:victory`, your upload, take 3): your own video, saved as art/raw/clips/own-tom-victory-t3.mp4; clip tom_victory cut (17 pictures, 0 to 32 step 2); body:tom:victory plays clip tom_victory (data/moves/body-tom-victory.json)
+- start picture of tom is now in `art/clips/start/tom-hero.png` (you uploaded it; used exactly as painted)
+
 ## v12ledger (2026-12-04): Battle spec v12.1 Stage C: the move list with MAIN and MINOR, the Extra Vibes Picker, two stars at Rank 3, the 240 fork paths, the new Casual Mode and one counter badge
 
 Card c-v12ledger, Stage C. Spec `claude/battle-spec-v12.1.md` 0.4, 1.3, 1.4, 1.5, 2.1, 2.7; handoff `docs/handoff/v12ledger.md`; rules `docs/BATTLE3.md` "What Stage C holds".

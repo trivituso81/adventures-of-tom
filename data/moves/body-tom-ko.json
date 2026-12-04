@@ -1,25 +1,10 @@
 {
  "v": 1,
  "id": "body:tom:ko",
- "rev": 4,
+ "rev": 5,
  "live": {
   "body": {
-   "clip": "tom_ko",
-   "cut": {
-    "n": 75,
-    "lo": 13,
-    "hi": 74,
-    "parts": [
-     {
-      "from": 0,
-      "to": 74,
-      "speed": 1,
-      "hold": 0,
-      "name": "",
-      "del": false
-     }
-    ]
-   }
+   "clip": "tom_ko"
   }
  },
  "draft": null,
@@ -53,6 +38,12 @@
    "at": "2026-11-29T05:51:32Z",
    "by": "claude",
    "what": "body:tom:ko: trim pictures 13 to 74"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-04T23:29:46Z",
+   "by": "claude",
+   "what": "body:tom:ko: video tom_ko from the Battle Guide"
   }
  ]
 }
