@@ -37,7 +37,7 @@
 | A6 | No VP wallet. Stars come with Vibe Rank; the Rank 5 fork is a free switch; all 120 Core Skills have a fork. |
 | A7 | One Combo Attack formula, flavor from each partner's Main Vibe Basic, no rider or aura that needs a locked Vibe. |
 | A8 | Chapter gates in code; passives on Gear; "Keepsake" not reused. |
-| A9 | Seven rows at most on the list, a Stage C mock before the Pocket picker is wired, Rose Mode rules (2.7). |
+| A9 | Seven rows at most on the list, a Stage C mock before the Extra Vibes Picker is wired, Rose Mode rules (2.7). |
 | B1 to B12 | 2.4 (Capstone tiers), 2.6 (Stuffed, Skill Lock, defined terms), 1.3 (late joiners), 2.7 (one counter badge), section 3 (Pins), section 8 (old names). B11 is kept as Tom wrote it (0.4). |
 
 ### 0.3 Corrections made to Tom's v12.1 text (facts found in the live data)
@@ -284,7 +284,7 @@ As live: Elites 4 or 5 pips, Bosses 6 to 8, regular monsters none. One action sh
 - MAIN shows at most 7 rows: the Basic, S1 to S4, the Capstone, Pick-Me-Up.
 - From chapter 7 a MINOR pennant on the list's left edge switches the same frame to the MINOR rows: the 2 picked skills (3 in Casual Mode) and the second Basic if it is switched on.
 - The Overpep pill sits above Use on the scroll.
-- Gate: Tom signs off a mock of the MAIN and MINOR switch at 7 rows before the Pocket picker is wired.
+- Gate: Tom signs off a mock of the MAIN and MINOR switch at 7 rows before the Extra Vibes Picker is wired.
 - One counter badge on a portrait: the Main Vibe's counter. Any other counter is in the tap list.
 
 **Rose Mode** (the difficulty for Rose, who cannot read: picture menus, one starred recommended move, automatic loadouts).
@@ -1104,7 +1104,7 @@ Rules for every stage: the bestiary and every monster number stay as they are (o
 |---|---|---|---|
 | A | c-v12kits, `v12kits` (parts `v12kitsa` to `v12kitsc`, then `v12kits`) | Part a, structure: slots s3 and s4; the rank table and thresholds (2.1); the unlock order and chapter gates with their three flags (1.2); the save migration (1.5); the renames, slot moves and swaps of section 7 (Pizza King, Greased and Redirected included); Sugar-Cube Pop at Rank 2; the 60 new moves entered with name and sentence and marked `soon:true`. Three more parts write the rules of the new moves: b for Tom, Grace, Rose and Deedee; c for TNB, Nara and Boppy; the last, `v12kits`, for Amy, Justin and Olivia. Fact to expect: until Stage C there is no MINOR tab and no picker, so from chapter 7 the Pocket is that Vibe's S1 and S2 and the one list can reach 9 rows and scroll. | `node tools/b3-sim.js check` has no fails with the checks updated; the migration test passes on six saves; every chapter's story test still runs to its end; no move shows SOON. |
 | B | c-v12overpep, `v12overpep` | The `overpep` line of each of the 120 Core Skills, the pill on the scroll, Base Recovery 110, the 75% widening share, the Rose Mode rule. | A rule check per Overpep line; the pill at the six test sizes. |
-| C | c-v12ledger, `v12ledger` | The list with the MAIN and MINOR pennants at 7 rows, built with no stop for Tom. Then the Pocket picker (2 skills, optional second Basic), two stars at Rank 3, the 240 fork paths, the new Casual Mode, the one counter badge. | No scroll at 7 rows on the Duo; a rule check per fork path. Tom checks the finished list at the end of the chain. |
+| C | c-v12ledger, `v12ledger` | The list with the MAIN and MINOR pennants at 7 rows, built with no stop for Tom. Then the Extra Vibes Picker (2 skills, optional second Basic), two stars at Rank 3, the 240 fork paths, the new Casual Mode, the one counter badge. | No scroll at 7 rows on the Duo; a rule check per fork path. Tom checks the finished list at the end of the chain. |
 | D | c-v12pins, `v12pins` | Passives on the 13 live signature items, the 7 new items, certain drops and no selling, the win counter from chapter 7, the Pin slot and the Scrapbook page, Rose Mode's Pin. | Chapters 1 to 6 fights give the same numbers as before the stage; a Pin appears after the 4th win. |
 | E | c-v12bonds, `v12bonds` | Bond ranks and the fast track, Combo Attack and flavors, the 45 riders and 45 auras, the 135 new titles on screen with the 26 skin ids, flags and lines kept and each recorded line played or skipped by the N1 rule of 5.1, the new pip caps, the combo clip and Vibe object lookup of 5.2a (v12.2: Set-Up, Strike and Attack Extension per hero, 30 Vibe objects, the 45 rows' clip sequences and Bond III auras of 5.3). The seven open calls are settled (0.5): every Super Tag Team hits all foes at 70% (N2), the Attack Extension goes to the Set-Up partner in 12 pairs (N5), beats run 4.0 s Tag Team and 7.0 s to 10.0 s Super Tag Team (N7), the lookups use stand-ins and nothing waits on a clip (N3, N6), no finisher slot is built (N4). | All 45 pairs fire in the Battle Lab at each Bond rank with the stand-ins where a clip is not made yet; the 26 skins keep their ids and flags, and each of their lines plays or is skipped by the N1 rule with the skipped list in the handoff. |
 | Later, not carded | | A bestiary v12 and a simulator pass, after the chapter scripts are rewritten. | |
@@ -1385,6 +1385,14 @@ Tom: "I decided to change Double Team to Tag Team and Family Ruckus to Super Tag
 |---|---|---|
 | Double Team | Tag Team | yes |
 | Family Ruckus | Super Tag Team | yes |
+
+### 7.6 Renamed by Tom (2026-12-04)
+
+Tom (12-04 10:49): "rename it Extra Vibes Picker". The screen where the player picks the 2 Core Skills (and the optional second Basic) of the Pocket Vibe is called Extra Vibes Picker everywhere a player sees it (the screen title, buttons, the Battle Guide, the Lab, help text). Stage C builds it under that name. Ids, save fields and code names keep their working names (`pocket`, `pocket2`), as in 7.5. The Pocket Vibe itself still shows as MINOR in the list; only the picker is renamed.
+
+| Old name | New name | Keep id |
+|---|---|---|
+| Pocket picker | Extra Vibes Picker | yes |
 
 ## 8. Old names still used by bestiary v11 and older notes
 
