@@ -1,4 +1,10 @@
 [
+{"tag":"movebench9","at":"2026-11-27T12:08:20+00:00","what":"The Move Workbench has a Stage editor for steps that need no picture, and a Sound section","card":"c-movebench-9","theme":"Battle Animations"},
+{"tag":"movebench8","at":"2026-11-27T11:30:54+00:00","what":"The game plays each move's stage from its settings file; the old staging file is deleted and a family move with no stage can be made","card":"c-movebench-8","theme":"Battle Animations"},
+{"tag":"movebench7","at":"2026-11-27T10:16:21+00:00","what":"The Move Workbench has an Effects section: add any of the 37 effects to a move, set when it plays, on whom, and every setting of it","card":"c-movebench-7","theme":"Battle Animations"},
+{"tag":"movebench6","at":"2026-11-27T09:51:08+00:00","what":"The Move Workbench saves your changes (Save draft, Undo, Earlier versions) and Finished puts a move in the game as a new build; the Animations list shows your progress","card":"c-movebench-6","theme":"Battle Animations"},
+{"tag":"movebench5","at":"2026-11-27T01:21:16-08:00","what":"The Battle Guide opens an animation as the Move Workbench: preview, Body video and Timing you can change and watch at once","card":"c-movebench-5","theme":"Battle Animations"},
+{"tag":"movebench4","at":"2026-11-26T23:33:30-08:00","what":"The game plays each move's hit moment, freeze, shake, run-in and effects from its settings file; the old timing files and the Pass-1 draft review are deleted","card":"c-movebench-4","theme":"Battle Animations"},
 {"tag":"movebench3","at":"2026-11-26T21:52:23-08:00","what":"Every animation has a settings file, and the game's timeline is recorded before the engine moves onto them","card":"c-movebench-3","theme":"Battle Animations"},
 {"tag":"movebench2","at":"2026-11-26T21:10:05-08:00","what":"Drag the preview to any moment, step one picture, and play body states, wind-ups, answers and moves with no video yet","card":"c-movebench-2","theme":"Battle Animations"},
 {"tag":"movebench1","at":"2026-11-26T20:07:54-08:00","what":"The Battle Guide plays the whole move, with the game's own battle code, above the video player","card":"c-movebench-1","theme":"Battle Animations"},
