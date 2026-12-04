@@ -8731,15 +8731,35 @@
    "note": "Your own video",
    "cap": 0,
    "at": "2026-12-04T22:12:38Z",
-   "state": "checking",
-   "since": "2026-12-04T22:12:47Z",
+   "state": "done",
+   "since": "2026-12-04T22:13:05Z",
    "run": 47435597704,
    "fal": null,
    "tries": 1,
-   "cost": 0,
+   "cost": 0.0,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/body-tom-run/t3.js",
+    "img": "takes/body-tom-run/t3.webp",
+    "frames": 20,
+    "kb": 265,
+    "words": "0 to 38 step 2, loop wrap",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "size: grows to 1.09x the start picture while the game shows it"
+     ],
+     "faults": [
+      "size"
+     ],
+     "vision_ran": false,
+     "spent": 0.0,
+     "error": null,
+     "words": "The clip gate flags this take: size: grows to 1.09x the start picture while the game shows it."
+    },
+    "n": 3
+   },
    "use": null,
    "left": false,
    "dry": false,
