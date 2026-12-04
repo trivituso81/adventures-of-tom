@@ -3160,7 +3160,7 @@
    "run": 47435597704,
    "fal": null,
    "tries": 1,
-   "cost": 0.0,
+   "cost": 0,
    "why": "",
    "do": "",
    "result": {
@@ -3178,7 +3178,7 @@
       "size"
      ],
      "vision_ran": false,
-     "spent": 0.0,
+     "spent": 0,
      "error": null,
      "words": "The clip gate flags this take: size: grows to 1.09x the start picture while the game shows it."
     },
@@ -3191,6 +3191,35 @@
    "id": "v-body-tom-run-t3",
    "kind": "video",
    "flip": false
+  },
+  "u-tom-1796423837": {
+   "lane": "pic",
+   "anim": "",
+   "who": "tom",
+   "take": 0,
+   "route": "",
+   "prompt": "",
+   "promptRev": 0,
+   "start": "",
+   "note": "",
+   "cap": 0,
+   "at": "2026-12-04T22:37:29Z",
+   "state": "queued",
+   "since": "2026-12-04T22:37:29Z",
+   "run": 0,
+   "fal": null,
+   "tries": 0,
+   "cost": 0,
+   "why": "",
+   "do": "",
+   "result": null,
+   "use": null,
+   "left": false,
+   "dry": false,
+   "replay": "",
+   "id": "u-tom-1796423837",
+   "kind": "upload",
+   "upload": "uploads/tom-1796423837.png"
   }
  }
 }
