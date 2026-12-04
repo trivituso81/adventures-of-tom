@@ -12976,7 +12976,9 @@
    "night": false,
    "title": "Battle v12.1 Stage A part c: new moves of TNB, Nara, Boppy",
    "next": "Part c shipped in build v12kitsc: the 18 new moves of TNB, Nara and Boppy have their rules, nothing of theirs shows SOON, and the Pizza King, Planter and Cross-Country Story marks are in. Next is the last part, build tag v12kits: Amy, Justin and Olivia, plus the Tag Team and Super Tag Team names for the Double Team and Family Ruckus words a player sees. That part also adds the Stage B card c-v12overpep (it starts by itself). Numbers that moved, my calls and what I found: docs/handoff/v12kitsc.md.",
-   "blocks": [],
+   "blocks": [
+    "c-combos-ingest"
+   ],
    "created": "2026-12-03",
    "changed": "2026-12-04",
    "history": [
@@ -13039,6 +13041,10 @@
     {
      "d": "2026-12-04",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Card c-combos-ingest (Tom's combos spec ingest) now waits on this card: listed in blocks. Nothing else on this card changed."
     }
    ],
    "prompt": {
@@ -13246,6 +13252,40 @@
     "url": "https://claude.ai/code/session_01RXeukESB4689sC3PqDZff3",
     "opening": "created by the b3famsize session"
    }
+  },
+  {
+   "id": "c-combos-ingest",
+   "title": "Battle combos: ingest the new combos spec into the stages",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "wait",
+   "tag": "combosingest",
+   "night": false,
+   "next": "Waits on c-v12kits (Battle v12.1 Stage A last part), then starts by itself. It saves Tom's combos spec as claude/battle-combos-v12.2.md, lists every change to claude/battle-spec-v12.1.md in claude/battle-combos-ingest.md, applies the ones that do not conflict, rewrites the stage cards the change touches, and marks each conflict NEEDS CALL with a recommendation.",
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "prompt": {
+    "what": "Ingests Tom's updated combos spec into the battle spec v12.1 and the Stage B to E cards, docs and board only, and lists every conflict as NEEDS CALL.",
+    "before": [
+     "Nothing to do first. This card starts by itself when c-v12kits is Done."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written, the work is a table and edits to docs, and the board can only start Sonnet 5.5 at medium by itself)",
+    "effort": "medium (every step is written; the board's START runs only medium. Tom asked for high: raise it by hand if a conflict needs deeper thought)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and the board (data/board.json) in trivituso81/adventures-of-tom. Your card is c-combos-ingest (lane Claude, theme Battle System, tag combosingest). If it is not on the board, add it with these fields: col \"wait\", blocks [\"c-v12kits\"], auto true, model \"Claude Sonnet 5.5\", effort \"high\", title \"Battle combos: ingest the new combos spec into the stages\" (under 60 characters), and a full prompt (this text). Then stop and do nothing else until c-v12kits is Done: the Stage A last part is running and this work must not touch it. Check the board before every step; if c-v12kits is not Done, do not edit the spec, the stage cards or any game file.\n\nWhen c-v12kits is Done (the board job starts this card when it is):\n1. Your first push is the commit \"board: start c-combos-ingest\".\n2. The attached file is Tom's updated combos spec. Save it verbatim to claude/battle-combos-v12.2.md (no rewording). (A run started by the board cannot see attachments: the session that made this card already saved Tom's upload at that path. Check it is there and leave it unchanged.) Then read it in full and write claude/battle-combos-ingest.md: a table of every change it makes to claude/battle-spec-v12.1.md (section, old text, new text, reason in Tom's words). Keep Tom's decisions as he wrote them, and record every conflict with the spec in its own row, marked \"NEEDS CALL\" with your recommendation.\n3. Apply the changes that do not conflict to claude/battle-spec-v12.1.md. Renames stay in force: Double Team is Tag Team and Family Ruckus is Super Tag Team (display names only; ids unchanged, section 7.5). Stage E's row in section 6 and the Bond and combo sections (5.1 to 5.4) must match the new file.\n4. For each stage card in section 6 that the change touches (c-v12overpep, c-v12ledger, c-v12pins, c-v12bonds): if the card exists on the board, rewrite its next and prompt to the new spec; if it does not exist, record the change in the spec's stage row so the card written later uses it. Stage B to E keep auto true, Sonnet 5.5 medium and blocks on the card before them.\n5. Run python3 tools/board_check.py and python3 tools/claude_index.py. Then ship with python3 tools/ship.py combosingest (the build heading goes in docs/CHANGES.md first: \"## combosingest (2026-12-04): the new combos spec is in the battle spec and the stage cards\").\n6. This is docs and board only, so the full game test does not apply; say so in the card history.\n7. Write the result on this card: the table's row count, the NEEDS CALL rows, and the list of cards changed. Set `after` to \"nothing for Tom: c-v12overpep\" if the NEEDS CALL list is empty, otherwise to a Tom decide card that lists each NEEDS CALL row with its choices.\n\nDo not make any choice that the spec leaves open; list it as NEEDS CALL. Never add an em dash to anything you write for Tom or put in the spec.\n\nAttach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Added by the session that received Tom's updated combos spec (Tom 12-04 07:28: \"Then stop and do nothing else until c-v12kits is Done\"). The spec upload is saved in the repo at claude/battle-combos-v12.2.md. Two calls: the card waits by being listed in c-v12kits blocks (a card waits only when another card lists it), and effort is medium because auto needs Sonnet 5.5 medium (tools/board_check.py)."
+    }
+   ],
+   "waiting_on": "claude",
+   "auto": true
   }
  ],
  "sessions": [

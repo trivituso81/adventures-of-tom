@@ -131,6 +131,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | battle-architecture.md | The Adventures of Tom: architecture for the new battle system (2026-11-18) | 2026-11-18 |
 | battle-background-spec.md | Battle backgrounds: the HD set and the stage-zone rule (bghd1, 2026-12-02) | 2026-12-02 |
 | battle-build.md | The Adventures of Tom: new battle system, build tracker | 2026-12-03 |
+| battle-combos-v12.2.md | THE ADVENTURES OF TOM: JRPG BATTLE SYSTEM & ROSTER SPEC (v12.1 REVISED SPECIFICATION) |  |
 | battle-design.md | LITTLE ELSEWHERE: COMPLETE BATTLE SYSTEM DESIGN BIBLE | 2026-12-02 |
 | battle-fix-prompts-index.txt | PROMPT PACK: battle animation fixes | 2026-12-02 |
 | battle-kit-ops.md | The Adventures of Tom: the 210 kit lines sorted into "ops" or "custom" (2026-11-18) | 2026-11-18 |
@@ -966,7 +967,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | story-ch01-draft2.md | Chapter 1. LOCKED by Tom 2026-11-17 15:46 ("everything is locked in"). The file name still says draft; the tex | 2026-11-17 |
 | story-ch01-draft3.md | Chapter 1. Muffin to See Here. DRAFT 3, a candidate written 2026-12-03 (card c-ch1redraft). Not built. The loc | 2026-12-03 |
 | story-ch01-pitches.md | Chapter 1 pitches, redraft 3 (card c-ch1redraft, 2026-12-03). A trial of Tom's three new planning documents. N | 2026-12-03 |
-| story-ch01-review.md | Chapter 1 redraft 3: reviewer verdicts (fresh-context reviewer, round 1) |  |
+| story-ch01-review.md | Chapter 1 redraft 3: reviewer verdicts (fresh-context reviewer, round 1) | 2026-12-03 |
 | story-ch01.md | Chapter 1: The Big One | 2026-12-02 |
 | story-ch02-blind-scene-v2.md | Chapter 2 loft scene, second blind rewrite, TNB Energy 3 (2026-11-17 13:50). Not locked. Waiting for Tom's rea | 2026-11-17 |
 | story-ch02-blind-scene.md | Chapter 2 loft scene, written blind (2026-11-17 13:45). Not locked. Waiting for Tom's reaction. | 2026-11-17 |
