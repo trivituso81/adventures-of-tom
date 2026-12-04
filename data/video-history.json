@@ -1,6 +1,6 @@
 {
  "about": "videohist1: every battle video the wan-gen Action made (branch wangen), why it passed or was rejected, and whether it is in the game. Built by tools/videohist/build.py.",
- "built": "2026-12-01T07:56Z",
+ "built": "2026-12-04T23:33Z",
  "videos": [
   {
    "file": "deedee-cast-r3.mp4",
@@ -1503,7 +1503,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-cushion-kling-r1.webp",
    "pad": null,
-   "model": "kling"
+   "model": null
   },
   {
    "file": "rose-dodge-r3.mp4",
@@ -1552,7 +1552,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-doublelamby-a2-r2.webp",
    "pad": 0.8,
-   "model": "alibaba"
+   "model": null
   },
   {
    "file": "rose-doublelamby-r2.mp4",
@@ -1569,7 +1569,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-doublelamby-r2.webp",
    "pad": 0.8,
-   "model": "alibaba"
+   "model": null
   },
   {
    "file": "rose-doublelamby-a2-r1.mp4",
@@ -1585,7 +1585,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-doublelamby-a2-r1.webp",
    "pad": 0.8,
-   "model": "alibaba"
+   "model": null
   },
   {
    "file": "rose-doublelamby-r1.mp4",
@@ -1601,7 +1601,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-doublelamby-r1.webp",
    "pad": 0.8,
-   "model": "alibaba"
+   "model": null
   },
   {
    "file": "rose-dtm-bite-a2-r1.mp4",
@@ -1617,7 +1617,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-dtm-bite-a2-r1.webp",
    "pad": 0.8,
-   "model": "alibaba"
+   "model": null
   },
   {
    "file": "rose-dtm-bite-r1.mp4",
@@ -1633,7 +1633,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-dtm-bite-r1.webp",
    "pad": 0.8,
-   "model": "alibaba"
+   "model": null
   },
   {
    "file": "rose-dtm-fling-a2-r1.mp4",
@@ -1650,7 +1650,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-dtm-fling-a2-r1.webp",
    "pad": 0.8,
-   "model": "alibaba"
+   "model": null
   },
   {
    "file": "rose-dtm-fling-r1.mp4",
@@ -1667,7 +1667,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-dtm-fling-r1.webp",
    "pad": 0.8,
-   "model": "alibaba"
+   "model": null
   },
   {
    "file": "rose-dtm-guilty-r1.mp4",
@@ -1676,12 +1676,12 @@
    "attempt": 1,
    "at": "2026-12-01T07:45:02.815722Z",
    "price": 0.3,
-   "verdict": "in_game",
+   "verdict": "passed",
    "reasons": [],
-   "in_game": "rose-dtm-guilty",
+   "in_game": null,
    "strip": "art/video-history/rose-dtm-guilty-r1.webp",
    "pad": 0.8,
-   "model": "alibaba"
+   "model": null
   },
   {
    "file": "rose-giddyup-r8.mp4",
@@ -1699,7 +1699,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-giddyup-r8.webp",
    "pad": 0.65,
-   "model": "kling"
+   "model": null
   },
   {
    "file": "rose-giddyup-r7.mp4",
@@ -1716,7 +1716,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-giddyup-r7.webp",
    "pad": 0.65,
-   "model": "kling"
+   "model": null
   },
   {
    "file": "rose-giddyup-r6.mp4",
@@ -1733,7 +1733,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-giddyup-r6.webp",
    "pad": 0.65,
-   "model": "kling"
+   "model": null
   },
   {
    "file": "rose-giddyup-r5.mp4",
@@ -1749,7 +1749,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-giddyup-r5.webp",
    "pad": null,
-   "model": "kling"
+   "model": null
   },
   {
    "file": "rose-giddyup-r4.mp4",
@@ -1765,7 +1765,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-giddyup-r4.webp",
    "pad": null,
-   "model": "kling"
+   "model": null
   },
   {
    "file": "rose-giddyup-r3.mp4",
@@ -1781,7 +1781,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-giddyup-r3.webp",
    "pad": null,
-   "model": "kling"
+   "model": null
   },
   {
    "file": "rose-giddyup-r2.mp4",
@@ -1797,7 +1797,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-giddyup-r2.webp",
    "pad": null,
-   "model": "kling"
+   "model": null
   },
   {
    "file": "rose-giddyup-r1.mp4",
@@ -1813,7 +1813,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-giddyup-r1.webp",
    "pad": null,
-   "model": "kling"
+   "model": null
   },
   {
    "file": "rose-give-r1.mp4",
@@ -1957,7 +1957,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-jol-lick-a2-r1.webp",
    "pad": 0.8,
-   "model": "alibaba"
+   "model": null
   },
   {
    "file": "rose-jol-lick-r1.mp4",
@@ -1973,7 +1973,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-jol-lick-r1.webp",
    "pad": 0.8,
-   "model": "alibaba"
+   "model": null
   },
   {
    "file": "rose-jol-whack-a2-r1.mp4",
@@ -1990,7 +1990,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-jol-whack-a2-r1.webp",
    "pad": 0.8,
-   "model": "alibaba"
+   "model": null
   },
   {
    "file": "rose-jol-whack-r1.mp4",
@@ -2007,7 +2007,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-jol-whack-r1.webp",
    "pad": 0.8,
-   "model": "alibaba"
+   "model": null
   },
   {
    "file": "rose-kingdom-a2-r2.mp4",
@@ -2119,7 +2119,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-lava-r4.webp",
    "pad": null,
-   "model": "alibaba"
+   "model": null
   },
   {
    "file": "rose-lava-r3.mp4",
@@ -2135,7 +2135,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-lava-r3.webp",
    "pad": null,
-   "model": "alibaba"
+   "model": null
   },
   {
    "file": "rose-lava-r2.mp4",
@@ -2151,7 +2151,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-lava-r2.webp",
    "pad": null,
-   "model": "alibaba"
+   "model": null
   },
   {
    "file": "rose-lava-r1.mp4",
@@ -2167,7 +2167,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-lava-r1.webp",
    "pad": null,
-   "model": "alibaba"
+   "model": null
   },
   {
    "file": "rose-lava-kling-r1.mp4",
@@ -2199,7 +2199,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-lavahop-a2-r2.webp",
    "pad": 0.8,
-   "model": "alibaba"
+   "model": null
   },
   {
    "file": "rose-lavahop-r2.mp4",
@@ -2215,7 +2215,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-lavahop-r2.webp",
    "pad": 0.8,
-   "model": "alibaba"
+   "model": null
   },
   {
    "file": "rose-lavahop-a2-r1.mp4",
@@ -2231,7 +2231,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-lavahop-a2-r1.webp",
    "pad": 0.8,
-   "model": "alibaba"
+   "model": null
   },
   {
    "file": "rose-lavahop-r1.mp4",
@@ -2247,7 +2247,7 @@
    "in_game": null,
    "strip": "art/video-history/rose-lavahop-r1.webp",
    "pad": 0.8,
-   "model": "alibaba"
+   "model": null
   },
   {
    "file": "rose-pretzel-a2-r2.mp4",
@@ -3464,8 +3464,6 @@
   "rose-run": "",
   "rose-cast": "wanch2: Kling r2 (pad 0.8) made the cast with no rings, but the outstretched hands left the left edge (this start picture fills the frame more than Grace's); one change: pad 0.65, as rose-tackle r4 that passed",
   "rose-tackle": "wanch2: Kling r3 has one lamb (the Wan fault is gone) but her reaching hand left the left edge at the lunge; one change: pad 0.65 (was 0.8)",
-  "rose-lava": "",
-  "rose-giddyup": "candycrusher (Tom 2026-11-30, card c-candycrusher, Set C Mom Said One): new body prompt for One For You, One For Me (Candy Crusher Skill 2), written in the BOOP_APPROVED pattern: WHAT THIS IS and CAMERA AND BACKGROUND kept word for word from the prompt of the take the game plays, MOTION rewritten from the Set C steps in claude/candycrusher-proposals.md, one held prop (the treat). The old prompt files of this job are purged (git history keeps them). No run is started: Tom makes the video in ADMIN > BATTLE GUIDE. Model, start picture, pad, bake and wire unchanged.",
   "deedee-idle": "",
   "deedee-guard": "",
   "deedee-hit": "",
@@ -3482,7 +3480,6 @@
   "deedee-give": "",
   "deedee-windex": "",
   "skeeter-bite": "wanch3: full Grok never brought the Darting Bite back to its start pose (twice, wanch2 stop-loss). Different method: Wan 3.0 with the start picture as first AND last frame (end_image_url forces the return); the Art Library entry clip-skeeter-bite prompt (promptRev 3) word for word, MOTION unchanged; 4:3 at 480p and 3 s like the entry. Result r1: passed, baked as skeeter_bite.",
-  "rose-cushion-kling": "rose-lava-xftr: Kling 4.0 with the lava in the prompt (one try, $0.78, job rose-lava-kling, now removed; video rose-lava-kling-r1.mp4 on branch wangen) told the story right but the lava touched the left edge in 66 of 121 pictures; so the same settings (start picture rose-cushion, pad 0.8, start frame only) with the lava taken out of the prompt (wan-rose-cushion-hop-v1.txt = wan-rose-lava-v3.txt minus the lava); the game draws the lava under her (engine/clip-ground.js)",
   "tom-suitedoor": "movestage1: body layer of a staged move (claude/move-staging-plan.md section 8, stage section of its spec in data/moves/). The person acting only; what leaves the hand is drawn by the stage. pad 0.8: arms reach wide or high (as tom-blockade r4 and the casts). bake: the settings of data/clips/tom-loungepass.js (every 4th picture, played at 2x, kind strike; marks found from the video); wire: only the clip and its script tag, the spec of the move in data/moves/ names the clip (movestage2).",
   "tom-controller": "movestage1: body layer of a staged move (claude/move-staging-plan.md section 8, stage section of its spec in data/moves/). The person acting only; what leaves the hand is drawn by the stage. pad 0.8: arms reach wide or high (as tom-blockade r4 and the casts). bake: the settings of data/clips/tom-loungepass.js (every 4th picture, played at 2x, kind strike; marks found from the video); wire: only the clip and its script tag, the spec of the move in data/moves/ names the clip (movestage2). wanstop-tom-controller-r1: both rev 1 videos do the move by eye (the open hand flings left, then a fist is raised beside the shoulder), but the hand touched the left edge in 14 to 15 pictures. One change: pad 0.8 to 0.65 (the next pad of _bulk.pads); prompt, start picture and settings kept.",
   "tom-shell": "movestage1: body layer of a staged move (claude/move-staging-plan.md section 8, stage section of its spec in data/moves/). The person acting only; what leaves the hand is drawn by the stage. pad 0.8: arms reach wide or high (as tom-blockade r4 and the casts). bake: the settings of data/clips/tom-loungepass.js (every 4th picture, played at 2x, kind strike; marks found from the video); wire: only the clip and its script tag, the spec of the move in data/moves/ names the clip (movestage2).",
@@ -3497,8 +3494,6 @@
   "stage-tom-fireball-vid": "movestage2: object-only video of the stage asset. First frame = the passed picture as it is (and last frame too for a loop), 480p, 3 s, the motion file word for word. Nobody is in it.",
   "stage-tom-starbeam-vid": "movestage2: object-only video of the stage asset. First frame = the passed picture as it is (and last frame too for a loop), 480p, 3 s, the motion file word for word. Nobody is in it. Rev 2: the star hardly moved in rev 1 (motion 0.6 of 255, needs 2.0, both tries). Kept: start picture, resolution, duration, seed, camera and background text. Changed one thing: the motion sentence now says the star pulses brighter and dimmer three times with the trail flickering.",
   "stage-tom-meteor-vid": "movestage2: object-only video of the stage asset. First frame = the passed picture as it is (and last frame too for a loop), 480p, 3 s, the motion file word for word. Nobody is in it.",
-  "rose-lavahop": "candyfit (Tom 2026-11-30 20:38: prompts appropriate for each duration): MOTION fitted to 4 s: the held ending is cut; nothing else changed. Before that: candycrusher (Tom 2026-11-30, card c-candycrusher, Set C Mom Said One): new body prompt for Three Nerds (Candy Crusher Skill 1), written in the BOOP_APPROVED pattern: WHAT THIS IS and CAMERA AND BACKGROUND kept word for word from the prompt of the take the game plays, MOTION rewritten from the Set C steps in claude/candycrusher-proposals.md, one held prop (the treat). The old prompt files of this job are purged (git history keeps them). No run is started: Tom makes the video in ADMIN > BATTLE GUIDE. Model, start picture, pad, bake and wire unchanged.",
-  "rose-doublelamby": "candyfit (Tom 2026-11-30 20:38: prompts appropriate for each duration): MOTION fitted to 7 s: a look and grin before the bite, one shiver after it, bounces that grow; nothing else changed. Before that: candycrusher (Tom 2026-11-30, card c-candycrusher, Set C Mom Said One): new body prompt for Don't Tell Mom (Candy Crusher Capstone), written in the BOOP_APPROVED pattern: WHAT THIS IS and CAMERA AND BACKGROUND kept word for word from the prompt of the take the game plays, MOTION rewritten from the Set C steps in claude/candycrusher-proposals.md, one held prop (the treat). The old prompt files of this job are purged (git history keeps them). No run is started: Tom makes the video in ADMIN > BATTLE GUIDE. Model, start picture, pad, bake and wire unchanged, except airborne true: she bounces six times and the r1 tries of this job failed the feet check on bouncing.",
   "rose-pretzel": "movestage3: body layer of a staged move (claude/move-staging-plan.md, stage section of its spec in data/moves/). Rose acting only; what leaves her hand is drawn by the stage. Pattern of tom-controller (wan-tom-controller-v1.txt). pad 0.8: arms reach wide or high. rev 2 (wanstop r1): both tries moved her feet (up to 1.7 percent) and put her on the left edge, from the sentence she darts one quick step forward; the one change is that sentence (now she leans forward from the waist with her feet planted); the bonk, the pretzel pat, pad, seed, frame and model are kept.",
   "rose-boomerang": "movestage3: body layer of a staged move (claude/move-staging-plan.md, stage section of its spec in data/moves/). Rose acting only; what leaves her hand is drawn by the stage. Pattern of tom-controller (wan-tom-controller-v1.txt). pad 0.8: arms reach wide or high. wanstop r1: both tries failed feet and edge (the two lunges slid her feet and she reached off the left edge); kept the whole prompt, start picture, seed and pad, changed ONE sentence: the lunges now bend the knees and lean the shoulders with both feet planted.",
   "rose-citadel": "movestage3: body layer of a staged move (claude/move-staging-plan.md, stage section of its spec in data/moves/). Rose acting only; what leaves her hand is drawn by the stage. Pattern of tom-controller (wan-tom-controller-v1.txt). pad 0.8: arms reach wide or high. rev 2 (wanstop r1): the start picture has empty hands and the plush popped in and out in both tries, so the one change is the prompt: the plush sentence is replaced by both hands stay empty (the tom-controller wording); pad, seed, frame, model kept.",
@@ -3507,11 +3502,6 @@
   "rose-raspberry": "movestage3: body layer of a staged move (claude/move-staging-plan.md, stage section of its spec in data/moves/). Rose acting only; what leaves her hand is drawn by the stage. Pattern of tom-controller (wan-tom-controller-v1.txt). pad 0.8: arms reach wide or high.",
   "rose-baitswitch": "movestage3: body layer of a staged move (claude/move-staging-plan.md, stage section of its spec in data/moves/). Rose acting only; what leaves her hand is drawn by the stage. Pattern of tom-controller (wan-tom-controller-v1.txt). pad 0.8: arms reach wide or high.",
   "rose-whoopee": "movestage3: body layer of a staged move (claude/move-staging-plan.md, stage section of its spec in data/moves/). Rose acting only; what leaves her hand is drawn by the stage. Pattern of tom-controller (wan-tom-controller-v1.txt). pad 0.8: arms reach wide or high.",
-  "rose-tacklelunge": "candylick2 (Tom 2026-11-30, take 3 licked about three times): ONE change, the lick sentence now says once and without repeating the lick (the BOOP_APPROVED count wording); everything else word for word. Before that: candylick (Tom 2026-11-30): MOTION is now the prompt of the Lamb-Tuck take that is in the game with only the prop and one lick changed; length and bake speed back to 5 s at 2x, the settings of that take. Before that: candyfit (Tom 2026-11-30 20:38: prompts appropriate for each duration): MOTION fitted to 3 s: the held ending is cut; nothing else changed. Before that: candycrusher (Tom 2026-11-30, card c-candycrusher, Set C Mom Said One): new body prompt for Just One Lick (Candy Crusher Basic), written in the BOOP_APPROVED pattern: WHAT THIS IS and CAMERA AND BACKGROUND kept word for word from the prompt of the take the game plays, MOTION rewritten from the Set C steps in claude/candycrusher-proposals.md, one held prop (the treat). The old prompt files of this job are purged (git history keeps them). No run is started: Tom makes the video in ADMIN > BATTLE GUIDE. Model, start picture, pad, bake and wire unchanged.",
-  "rose-jol-lick": "movefile1 (Tom 2026-11-30): one single-action clip of an assembled move (docs/MOVE_FILES.md). 3 s from the standard start picture, starting and ending on it. WHAT THIS IS and CAMERA AND BACKGROUND are word for word those of the prompt of rose-tacklelunge; only MOTION is new. Played at 3.75x it lasts 0.8 s in the move.",
-  "rose-jol-whack": "movefile1 (Tom 2026-11-30): one single-action clip of an assembled move (docs/MOVE_FILES.md). 3 s from the standard start picture, starting and ending on it. WHAT THIS IS and CAMERA AND BACKGROUND are word for word those of the prompt of rose-tacklelunge; only MOTION is new. Played at 5.5x it lasts 0.55 s; the move plays it twice, a hit each.",
-  "rose-dtm-bite": "movefile1 (Tom 2026-11-30): one single-action clip of an assembled move (docs/MOVE_FILES.md). 3 s from the standard start picture, starting and ending on it. WHAT THIS IS and CAMERA AND BACKGROUND are word for word those of the prompt of rose-tacklelunge; only MOTION is new. Played at 1.67x it lasts 1.8 s. One held prop, the cone.",
-  "rose-dtm-fling": "movefile1 (Tom 2026-11-30): one single-action clip of an assembled move (docs/MOVE_FILES.md). 3 s from the standard start picture, starting and ending on it. WHAT THIS IS and CAMERA AND BACKGROUND are word for word those of the prompt of rose-tacklelunge; only MOTION is new. Played at 2.1x it lasts 1.4 s. The hand throws EMPTY: the game draws the scoop and its ricochets from the hand (a thing that leaves the hand is drawn by the game).",
-  "rose-dtm-guilty": "movefile1 (Tom 2026-11-30): one single-action clip of an assembled move (docs/MOVE_FILES.md). 3 s from the standard start picture, starting and ending on it. WHAT THIS IS and CAMERA AND BACKGROUND are word for word those of the prompt of rose-tacklelunge; only MOTION is new. Played at 1.67x it lasts 1.8 s."
+  "rose-tacklelunge": "candylick2 (Tom 2026-11-30, take 3 licked about three times): ONE change, the lick sentence now says once and without repeating the lick (the BOOP_APPROVED count wording); everything else word for word. Before that: candylick (Tom 2026-11-30): MOTION is now the prompt of the Lamb-Tuck take that is in the game with only the prop and one lick changed; length and bake speed back to 5 s at 2x, the settings of that take. Before that: candyfit (Tom 2026-11-30 20:38: prompts appropriate for each duration): MOTION fitted to 3 s: the held ending is cut; nothing else changed. Before that: candycrusher (Tom 2026-11-30, card c-candycrusher, Set C Mom Said One): new body prompt for Just One Lick (Candy Crusher Basic), written in the BOOP_APPROVED pattern: WHAT THIS IS and CAMERA AND BACKGROUND kept word for word from the prompt of the take the game plays, MOTION rewritten from the Set C steps in claude/candycrusher-proposals.md, one held prop (the treat). The old prompt files of this job are purged (git history keeps them). No run is started: Tom makes the video in ADMIN > BATTLE GUIDE. Model, start picture, pad, bake and wire unchanged."
  }
 }
