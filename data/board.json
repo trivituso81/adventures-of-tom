@@ -13266,7 +13266,7 @@
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukDT3cShmnFzNLx3UeA",
     "opening": "not started"
    },
    "prompt": {
@@ -13299,6 +13299,17 @@
    ],
    "cards": [
     "c-b3famsize"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukDT3cShmnFzNLx3UeA",
+   "title": "Battle combos: ingest the new combos spec into the stages",
+   "first": "2026-12-04T07:34:01-08:00",
+   "last": "2026-12-04T07:34:01-08:00",
+   "tags": [],
+   "cards": [
+    "c-combos-ingest",
+    "c-v12kits"
    ]
   },
   {
@@ -20571,93 +20582,6 @@
    "cards": [
     "c-ch2build"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGiA3jV2jT4TYuLzs2",
-   "title": "Build chapter 2 to the locked script",
-   "first": "2026-11-20T15:31:55Z",
-   "last": "2026-11-20T15:34:31Z",
-   "tags": [],
-   "cards": [
-    "c-ch2build"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEYAxmwWRNTjwsrEmZ",
-   "title": "Fix: Watch the new muffin theft in Deedee's kitchen",
-   "first": "2026-11-20T15:23:59Z",
-   "last": "2026-11-20T15:33:33Z",
-   "tags": [
-    "fix-heist1play"
-   ],
-   "cards": [
-    "c-fix-heist1play"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDEhxpGxy5knknCF2p",
-   "title": "Board redesign 3: four views, search and the wide layout",
-   "first": "2026-11-20T09:12:57Z",
-   "last": "2026-11-20T15:33:01Z",
-   "tags": [
-    "boardux3",
-    "itembanner1",
-    "backlogtab"
-   ],
-   "cards": [
-    "c-boardux3",
-    "c-itembanner1",
-    "c-backlogtab"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDTjJ4EF5ZqM4W3ovf",
-   "title": "Fix the report backlog (7 open)",
-   "first": "2026-11-20T15:27:30Z",
-   "last": "2026-11-20T15:32:15Z",
-   "tags": [
-    "reports-2026-11-20"
-   ],
-   "cards": [
-    "c-reports-2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGcYhoWvxrUB3VsP1V",
-   "title": "Own favicon and Home Screen icon for BOARD and ADMIN",
-   "first": "2026-11-20T15:27:27Z",
-   "last": "2026-11-20T15:28:03Z",
-   "tags": [
-    "adminicons1"
-   ],
-   "cards": [
-    "c-adminicons1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFJM32kdS8NhdQvMYp",
-   "title": "Install the Gate Zero pictures (no plane, plane)",
-   "first": "2026-11-20T15:27:09Z",
-   "last": "2026-11-20T15:27:20Z",
-   "tags": [],
-   "cards": [
-    "c-gatezero"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEqDeTjHXNr6y3HmJR",
-   "title": "Fix the report backlog (4 open)",
-   "first": "2026-11-20T14:56:02-08:00",
-   "last": "2026-11-20T15:19:34-08:00",
-   "tags": [
-    "reports-2026-11-20c"
-   ],
-   "cards": [
-    "c-reports-5",
-    "c-reports-2",
-    "c-reports-3",
-    "c-reports-4"
-   ]
   }
  ],
  "seen": {
@@ -20799,8 +20723,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "3257c4e15c600af7d47b45a5dd8549a188ebd9e1",
- "synced_at": "2026-12-04T15:06:48+00:00",
+ "synced": "a65aada7d630a35f42855137be2e211694aee92f",
+ "synced_at": "2026-12-04T15:34:59+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
