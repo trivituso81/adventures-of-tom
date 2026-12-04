@@ -1348,6 +1348,15 @@ Facts read from `data/b3-kit-*.js` and `data/b3-tombo-skins.js` on main 048c1e3.
 | `ff3` | Fifty-One Years & Counting | Deedee & Boppy (25) | Bond III |
 | `wish` | Birthday Wish | Tom & Rose (02), Tom & Grace (01) | rank 4, bonus chapter |
 
+### 7.5 Renamed by Tom (2026-12-03)
+
+Tom: "I decided to change Double Team to Tag Team and Family Ruckus to Super Tag Team." Rule for every stage: change the names a player sees (menus, banners, the Battle Guide, the Lab, the spec's own words, the 45-pair table's headings), and keep every id and key (`ruckus`, `family_ruckus`, and any code or save field that holds them) so saves and data keep working. Where a live string is shown, it changes in the same stage that builds the thing it names. Stage A part b is already running and was not told, so the rename is for Stage A's final part, with Stage E checking the 45-pair table and every Bond line that names either move.
+
+| Old name | New name | Keep id |
+|---|---|---|
+| Double Team | Tag Team | yes |
+| Family Ruckus | Super Tag Team | yes |
+
 ## 8. Old names still used by bestiary v11 and older notes
 
 The bestiary is not edited (override 1). Read an old name as the new one.

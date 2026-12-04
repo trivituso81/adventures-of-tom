@@ -180,3 +180,4 @@ SUPERSEDED 2026-11-13 by the section "Whole-game story thread" below and by clau
 - Target shows portraits and enemy sprites with HP bars. LOOK shows HP, the pink Warmth bar and revealed weaknesses as pictures.
 - Same input as the text UI (touch with tap-to-preview, keyboard, gamepad, gold recommended-move glow).
 - New files: data/battle-icons.js (pixel icon DSL plus BI_ART) and engine/battle-pictures.js (wraps b2RenderCmd). RULE: every new move, Tombo or battle item needs a BI_ART entry (`'<char>.<movekey>'`, tombo id, item id) or it shows no picture. No new words, no em dashes, original art.
+- 2026-12-03 (Tom, 12-03 19:43): Double Team is renamed Tag Team and Family Ruckus is renamed Super Tag Team. Display names only; ids stay (battle-spec-v12.1.md section 7.5).
