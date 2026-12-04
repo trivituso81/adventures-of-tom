@@ -20,17 +20,17 @@ Status: Applied (written into the spec), None (compared, no change), NEEDS CALL 
 | 4 | 5.1 Bond beats | Bond II and III described by numbers only | Bond I: Set-Up then Strike relay. Bond II: same clips, dual-object fusion VFX. Bond III: same sequence then the Attack Extension clip, never a static pose | "Additive Attack Evolution (Zero Show-Off Poses)" | Applied |
 | 5 | 5.1 gauge, spend levels, power, pips, Bond unlocking | Gauge gains, 1.5x / 2.4x / 2.8x / 3.2x, pips 2/3/4/4/5, Bond II after 4 battles or from chapter 9, Bond III from chapter 12 | Same numbers and same rules | none given | None |
 | 6 | 5.1 Combo Attack and flavors | Attack average, two equal flavor halves | Same (50 and 50 of the Main Vibes' primary flavors) | none given | None |
-| 7 | 5.1 and 5.3 Super Tag Team target | Per row: a hit count or AoE word decides, else one monster; Bond II splash 50% for one-monster rows | "wide shockwaves hitting all foes" for every Super Tag Team; the hit counts of the old rows ("4-hit", "3-hit", "6-hit", "5-hit") are not in the new aura cells | "Super Tag Team (100% Gauge): Dimmed stage + twin cut-in + wide shockwaves hitting all foes" | NEEDS CALL N2 |
+| 7 | 5.1 and 5.3 Super Tag Team target | Per row: a hit count or AoE word decides, else one monster; Bond II splash 50% for one-monster rows | "wide shockwaves hitting all foes" for every Super Tag Team; the hit counts of the old rows ("4-hit", "3-hit", "6-hit", "5-hit") are not in the new aura cells | "Super Tag Team (100% Gauge): Dimmed stage + twin cut-in + wide shockwaves hitting all foes" | Settled N2 (Tom, 12-04) |
 | 8 | 5.3 aura, Bond III values | Where a row printed no Bond III value, "half again as big" | The new file prints explicit Bond III values on all 45 rows (for example #08 Defense +38%, twice a round) | "Bond 3 ★ ... 1.5x Aura" | Applied (31 rows that had none now carry the printed value) |
-| 9 | 5.2 | Rank 4 skins and ten finisher slots (`<hero>_ruckus_finisher`) | No finisher in 5.2 (his 5.2 is the clip and object table). His A4 row and his Stage E row still say "10 optional Bond 3 Topper clips" | the file contradicts itself | NEEDS CALL N4 |
+| 9 | 5.2 | Rank 4 skins and ten finisher slots (`<hero>_ruckus_finisher`) | No finisher in 5.2 (his 5.2 is the clip and object table). His A4 row and his Stage E row still say "10 optional Bond 3 Topper clips" | the file contradicts itself | Settled N4 (Tom, 12-04) |
 | 10 | New 5.2a | none | Table of 32 clips and 30 Vibe objects by hero and Vibe | his 5.2 | Applied (as 5.2a, with lookup names and stand-ins) |
 | 11 | 5.3 titles, 35 pairs with no recorded skin | v12.1 titles | New same-theme titles (Bond I, II, and III add a word: "Tata-Niece Alley-Oop", "Charged ...", "Showstopper ... ★") | "Same-Theme Titles" | Applied |
-| 12 | 5.3 titles, 10 pairs with recorded skins (#01 to #07, #20, #22, #25) | The 26 recorded skins keep their names, ids, flags and lines (7.4) | New titles for all three Bonds, which replaces the recorded names | none given | NEEDS CALL N1 |
+| 12 | 5.3 titles, 10 pairs with recorded skins (#01 to #07, #20, #22, #25) | The 26 recorded skins keep their names, ids, flags and lines (7.4) | New titles for all three Bonds, which replaces the recorded names | none given | Settled N1 (Tom, 12-04) |
 | 13 | 5.3 column | "Art Library Bridge Prop (Bond II+)", 45 pair pictures | "Reusable Clip Sequence": who plays Set-Up, Strike and the Bond III extension | his 5.3 header | Applied (clip column; bridge props and their count removed) |
 | 14 | 5.3 riders and auras | 45 riders, 45 auras | Same effects and numbers, new wording | none given | None (wording only; the spec's row text stays) |
-| 15 | 5.3 #02 Tom and Rose | No clip text | One connected silhouette, Rose on Tom's shoulders, 2 combined clips | "#02 Tom & Rose Shoulder-Ride Exception" | NEEDS CALL N6 |
-| 16 | 5.3 clip sequence, 12 pairs | none | In #03, #04, #06, #08, #09, #18, #23, #26, #27, #34, #38 and #43 the Bond III extension is played by the same person as the Strike, so two clips of one body play back to back | the file chains "directly out of Beat 2" | NEEDS CALL N5 |
-| 17 | 5.1 length of a beat | none | No seconds given for any of the three beats | not stated | NEEDS CALL N7 |
+| 15 | 5.3 #02 Tom and Rose | No clip text | One connected silhouette, Rose on Tom's shoulders, 2 combined clips | "#02 Tom & Rose Shoulder-Ride Exception" | Settled N6 (Tom, 12-04) |
+| 16 | 5.3 clip sequence, 12 pairs | none | In #03, #04, #06, #08, #09, #18, #23, #26, #27, #34, #38 and #43 the Bond III extension is played by the same person as the Strike, so two clips of one body play back to back | the file chains "directly out of Beat 2" | Settled N5 (Tom, 12-04) |
+| 17 | 5.1 length of a beat | none | No seconds given for any of the three beats | not stated | Settled N7 (Tom, 12-04) |
 | 18 | 5.4 counts | Clips that block Stage E 0; 10 finishers; 45 bridge props | 32 clips; 30 Vibe objects | follows rows 2 to 13 | Applied (blocker count pending N3) |
 | 19 | 6 Stage E row | "the finisher clip lookup" | His Stage E row: Layer 1 plus `<hero>_bond3_topper` lookup | his section 6 | Applied (row now names the 5.2a lookup and the open calls) |
 | 20 | 6 Stages A to D, chaining | Unchanged | Same stage text | none given | None |
@@ -38,7 +38,9 @@ Status: Applied (written into the spec), None (compared, no change), NEEDS CALL 
 
 Rows: 21. Applied: 9 (rows 2, 3, 4, 8, 10, 11, 13, 18, 19). None: 6 (rows 1, 5, 6, 14, 20, 21). NEEDS CALL: 6 rows (7, 9, 12, 15, 16, 17), which are N2, N4, N1, N6, N5 and N7; the seventh call, N3 (does Stage E wait on the 32 clips and 30 cutouts), comes from row 18's blocker count.
 
-## NEEDS CALL
+## NEEDS CALL (all seven settled by Tom, 2026-12-04 09:54)
+
+Tom's answers: N1 b, N2 a, N3 a, N4 a, N5 b, N6 a, N7 a. His words are in `claude/battle-spec-v12.1.md` section 0.5; the rows below stay as the record of the question.
 
 Each row is one question. The spec text keeps the recommendation as the working rule until Tom answers, so a Stage E card written later can start without waiting.
 

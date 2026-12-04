@@ -13366,7 +13366,7 @@
    "title": "Combos spec: 7 calls before Stage E is written",
    "theme": "Battle System",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "fyi": true,
    "next": "Fact: Tom's combos spec (v12.2) is in the battle spec. Seven points conflict with v12.1 and were not decided for you: N1 recorded skin names against the new pair titles, N2 Super Tag Team hits all foes, N3 whether Stage E waits on the 32 combo clips and 30 Vibe objects, N4 the 10 Topper clips against the Attack Extension clip, N5 12 pairs where one person plays Strike and the extension back to back, N6 the two person Shoulder-Ride clips, N7 length of each beat. Open claude/battle-combos-ingest.md, section NEEDS CALL, for each row's choices. Tap one answer below; the Stage E card is written after you answer.",
@@ -13387,8 +13387,15 @@
     {
      "d": "2026-12-04",
      "t": "Made by c-combos-ingest from Tom's combos spec upload (12-04 07:28)."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom answered in the chat (12-04 09:54): N1 (b) the new 3-rank titles always show and recorded lines play only where they are generic or fitting, a line that names a cut move or food is skipped; N2 (a) every Super Tag Team hits all foes at 70%; N3 (a) stand-ins, nothing waits on a clip; N4 (a) the Attack Extension replaces the toppers and finishers; N5 (b) the extension goes to the Set-Up partner in the 12 pairs (A, B, A); N6 (a) #02 uses solo stand-ins until one test passes; N7 (a) Tag Team 4.0 s, Super Tag Team 7.0 s and up to 10.0 s at Bond III. Written into the spec (section 0.5, 5.1, 5.2, 5.2a, 5.3, 5.4, 6, 7.4). Stage E card is written by the Stage D session from spec section 6; no board card waits on this one."
     }
-   ]
+   ],
+   "answer": "Answered all seven in chat: N1 b, N2 a, N3 a, N4 a, N5 b, N6 a, N7 a",
+   "note": "Tom (12-04 09:54): locked answers for N1 to N7 sent in the chat. N1 (b) and N5 (b) differ from the recommendation; N2, N3, N4, N6, N7 are (a). His words are copied word for word in claude/battle-spec-v12.1.md section 0.5.",
+   "done": "2026-12-04"
   },
   {
    "id": "c-v12ledger",
