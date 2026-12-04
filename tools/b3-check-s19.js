@@ -51,7 +51,8 @@ module.exports=function(T) {
         const O=options(F,u,SK[s]).filter(o=>!o.no); if(!O.length) throw new Error('no target');
         const r=(F.acting=u,act(F,u,s,O[0].key)); if(!r.ok) throw new Error(r.why); n++;
       } catch(e) { bad.push(s+': '+e.message); } } }
-    ok(!bad.length&&n===40,'all 40 moves run in a four-member party: '+n+' '+J(bad)); }
+    const want=IDS.reduce((a,id)=>a+[VIBES[THIRD[id]].basic,...VIBES[THIRD[id]].skills].filter(x=>!SK[x].soon).length,0);   // v12kitsb: every built move (SOON rows of v12.1 are left out until their part writes them; 48 after part b)
+    ok(!bad.length&&n===want&&n>=48,'all '+want+' built moves run in a four-member party: '+n+' '+J(bad)); }
 
   // ---------- 3. Whole fights with each third Vibe as the Main Vibe never stall ----------
   for(const id of IDS) { let msg='ok'; try { const r=play({party:[id,'tom','grace','amy'].filter((x,i,a)=>a.indexOf(x)===i).slice(0,4),formation:'mudling',level:2,seed:3,rank:3,

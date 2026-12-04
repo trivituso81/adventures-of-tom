@@ -53,16 +53,21 @@ function b3GearSum(list) {
 // A family member in a fight. What they bring comes from their loadout (engine/b3-progress.js): cfg.loadouts[id], or a fresh
 // one with every Vibe at cfg.rank (1 when left out). The Main Vibe's Lean is applied here: Max HP is raised at once, the rest
 // are mods of kind 'lean', so they multiply with every other kind of bonus (spec 2.4).
-// The bare unit of cfg.plain keeps the Vibe it was written against (v12.1 moved three starting Vibes: Deedee, Amy and Olivia), and its two Skills are the first two built
-// Skills of that Vibe in slot order. Test affordance only: the story and the Lab never read it.
+// The bare unit of cfg.plain keeps the Vibe it was written against (v12.1 moved three starting Vibes: Deedee, Amy and Olivia), and its two Skills are the ones those
+// tests were written against, named in B3_PLAIN_SKILLS (v12kitsb: written down by name, because the new Skill 2s of v12.1 would otherwise take the place of the old ones).
+// A member not in the table gets the first two built Skills of that Vibe in slot order. Test affordance only: the story and the Lab never read it.
 const B3_PLAIN_VIBE={deedee:'deedee_neat',amy:'amy_fitness',olivia:'olivia_rope'};
+const B3_PLAIN_SKILLS={tom:['zone_one_blockade','suite_door_slide'],grace:['needoh_stretch_pass','crunchy_sugar_cube_pop'],rose:['the_floor_is_lava','giddyup_tata_launch'],
+  deedee:['wet_floor_hazard','hand_me_my_glasses_scrub'],amy:['burpee_blitz','pace_partner_run'],boppy:['nobody_gets_past_me','cross_country_story_1970'],
+  justin:['demo_day_prybar','hang_fresh_drywall'],nara:['jittery_shake_it_off','vacuum_cleaner_bolt'],olivia:['better_than_bobby_hype','criss_cross_double_under'],
+  tnb:['center_the_bowl','three_am_kiln_firing']};
 // cfg.plain (rule tests of stages 1 to 3): the bare unit those tests were written against. First Vibe only, its Skill 1 and
 // Skill 2, no Pocket Vibe, no Lean, no Trait, no Quirks.
 function b3PartyUnit(F,id,level,slot) {
   const C=B3_CAST[id]; if(!C) throw new Error('Battle 3 has no kit yet for '+id);
   const cfg=F.cfg,S=b3LevelStats(level),u=b3BlankUnit('p'+slot,'party',slot);
   let K;
-  if(cfg.plain) { const V=B3_VIBES[B3_PLAIN_VIBE[C.id]||C.vibes[0]]; K={main:V.id,pocket:null,basic:V.basic,skills:V.skills.filter(s=>B3_SKILLS[s]&&!B3_SKILLS[s].soon&&B3_SKILLS[s].slot!=='cap').slice(0,2),pocketSkills:[],trait:null,quirks:[],lean:null,row:B3_RULES.rowByLean[V.lean]||'front',counters:[],rank:2}; }
+  if(cfg.plain) { const V=B3_VIBES[B3_PLAIN_VIBE[C.id]||C.vibes[0]]; K={main:V.id,pocket:null,basic:V.basic,skills:B3_PLAIN_SKILLS[C.id]?B3_PLAIN_SKILLS[C.id].slice():V.skills.filter(s=>B3_SKILLS[s]&&!B3_SKILLS[s].soon&&B3_SKILLS[s].slot!=='cap').slice(0,2),pocketSkills:[],trait:null,quirks:[],lean:null,row:B3_RULES.rowByLean[V.lean]||'front',counters:[],rank:2}; }
   else K=b3Kit(id,b3FixLoadout(id,(cfg.loadouts&&cfg.loadouts[id])||b3NewLoadout(id,cfg.rank)));
   Object.assign(u,{id,name:C.name,level,row:(cfg.rows&&cfg.rows[id])||K.row,vibe:K.main,pocket:K.pocket,pocket2:K.pocket2||null,lean:K.lean,rank:K.rank,basic:K.basic,
     skills:K.skills.slice(),pocketSkills:K.pocketSkills.slice(),trait:K.trait,traits:K.traits||(K.trait?[K.trait]:[]),quirks:K.quirks.slice(),pep:B3_RULES.pep.start});

@@ -1,3 +1,15 @@
+## v12kitsb (2026-12-03): Battle spec v12.1 Stage A part b: the 24 new moves of Tom, Grace, Rose and Deedee work in a fight, and their marked moves follow the spec
+
+Card c-v12kits, part b. Tom (12-03): "Build part b of Stage A, build tag v12kitsb, and nothing else". Spec `claude/battle-spec-v12.1.md` 4.1 to 4.4 and 7.2; handoff `docs/handoff/v12kitsb.md`.
+
+- **New moves:** every SOON row of Tom, Grace, Rose and Deedee has its rules (power, hits, effects, one plain sentence, a short line). Nothing of theirs shows SOON on the Vibes page. Overpep, stars and forks are not built (Stages B and C).
+- **Marked live moves:** Hold On It's Paused is a Racket hit and its surge is heavy Razzle with 1 Composure pip; Ultra-Rare Golden Squishy Share also heals 30% and clears debuffs; Warm-Blanket Triage Ward regens 10% a turn; Lift Your Feet Vacuum Ram is heavy and cuts Defense when there is no buff to take; Bait & Switch's ambush is heavy. Million-Miler Widebody Flyover, Bao-Bun Squishy Pop, Triple-Threat Encore Finale and Power-Washer Suds Tsunami got their new words. Every id kept.
+- **Engine:** four small seams in `engine/b3-ops.js` (target backFoe, row room, steal give, condition notStripped), written in docs/BATTLE3.md. 18 new statuses in `data/b3-status.js`. The bare test unit of the stage 1 to 3 checks names its two Skills (`B3_PLAIN_SKILLS`).
+- **No voice:** no spoken line added (no new move has a stage spec yet); the spec's quoted words are listed for the animation thread in the handoff. No clip built, wired or reviewed.
+- **Checks:** new group `tools/b3-check-v12b.js`; checks that name a changed move updated; six simulator bounds loosened with old and new numbers (Capstones stop being used because the new 2 to 4 Pep Skills are spent first); two of part a's loosened bounds are back at their old values. `node tools/b3-sim.js check`: FAILS [] (5712 checks).
+- **Browser tests:** each run here and on the untouched commit before it, side by side: `b3_test.py` s7 passes; s4, s5, s5b and s5c fail only where the old commit fails (the B3V overlay and Tom's tap list, the free-Skill deck crash, the Trait list, the Lamby log text); `battle_guide_test.py` passes; `b3_migrate_test.py` fails only its chapter 3 flags check, the same on the old commit; the story tests of chapters 5, 7 and 12 stop at the same fights on both (Tardy Bell, the 5fic fight, Gridlock Prime) and hit the 30 minute cap; `smoke.py` is clean up to the cache-tag check, which ship.py's stamp fixes.
+- The Battle Guide's move list (`data/guide-anims.json`) was rebuilt: the 24 moves are listed with no video.
+
 ## v12kitsa (2026-12-03): Battle spec v12.1 Stage A part a: five skill slots, new Ranks, Vibe unlock by chapter, save migration, renames and 60 SOON moves
 
 Card c-v12kits, part a. Tom asked for the structure of spec v12.1 first (`claude/battle-spec-v12.1.md` 1.2, 1.5, 2.1, 7.1 to 7.3) and no rules for the new moves yet.

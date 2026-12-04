@@ -299,13 +299,13 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
         check(name + ': Tom has 3 Vibes and his moves', pg.locator('#detail .seg button:not(.planbtn)').count() == 3 and pg.locator('#detail .card').count() >= 8)
         # battleguide2 Part 2: an In a fight button on every move, and its address
         fl = pg.eval_on_selector_all('#detail a.play.fight', 'a=>a.map(x=>x.getAttribute("href"))')
-        check(name + ': every move of Tom has an In a fight button with the game address', len(fl) == 4 and all(re.match(r'^index\.html\?go=new&i=\d+&move=[a-z0-9_]+$', h) for h in fl), fl)
+        check(name + ': every move of Tom has an In a fight button with the game address', len(fl) == pg.evaluate("()=>{const V=B3_VIBES.tom_flier;return [V.basic,...V.skills].filter(s=>B3_SKILLS[s]&&!B3_SKILLS[s].soon).length}") and all(re.match(r'^index\.html\?go=new&i=\d+&move=[a-z0-9_]+$', h) for h in fl), fl)
         # stage 19: his third Vibe is built, so it is a real button with a Play and fight button on every move and nothing is marked PLANNED
         check(name + ': Tom shows no PLANNED Vibe button (the third Vibe is built)', pg.locator('#detail .seg button.planbtn').count() == 0)
         pg.click('#detail .seg button:not(.planbtn) >> nth=2'); pg.wait_for_timeout(250); dt = pg.locator('#detail').inner_text()
         check(name + ': the third Vibe has name, Lean, Trait, moves and Quirks and is not marked PLANNED', dt.count('PLANNED') == pg.evaluate("()=>Object.values(B3_SKILLS).filter(s=>s.vibe==='tom_baker'&&s.soon).length") and all(k in dt for k in ('Star Baker', 'Sheet-Pan Bribe')), dt[:400])   # v12.1: a SOON move shows PLANNED, nothing else does
         fl3 = pg.eval_on_selector_all('#detail a.play.fight', 'a=>a.map(x=>x.getAttribute("href"))')
-        check(name + ': every move of the third Vibe has an In a fight button', len(fl3) == 4 and all(re.match(r'^index\.html\?go=new&i=\d+&move=[a-z0-9_]+$', h) for h in fl3), fl3)
+        check(name + ': every move of the third Vibe has an In a fight button', len(fl3) == pg.evaluate("()=>{const V=B3_VIBES.tom_baker;return [V.basic,...V.skills].filter(s=>B3_SKILLS[s]&&!B3_SKILLS[s].soon).length}") and all(re.match(r'^index\.html\?go=new&i=\d+&move=[a-z0-9_]+$', h) for h in fl3), fl3)
         check(name + ': the third Vibe fits the page', pg.evaluate("document.documentElement.scrollWidth<=innerWidth+1"))
         pg.screenshot(path=os.path.join(out, 'battleguide-%s-third-vibe.png' % name))
         pg.click('#detail .seg button:not(.planbtn) >> nth=0')

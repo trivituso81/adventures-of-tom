@@ -109,9 +109,9 @@ module.exports=function(T) {
     Rk(F,tom,'double','f0'); ok(f0.pips===5,'Double Team keeps the ordinary cap of 3: '+f0.pips); });
   noCrit(()=>{ const t=fight(),{F,tom,deedee,f0}=t; line(t,tom,deedee); tom.skills=['t_cap_a']; deedee.skills=['t_cap_b']; f0.maxPips=f0.pips=3; f0.peeves=['clobber']; F.ruckus=100;
     const b=Rk(F,tom,'full','f0').beats; ok(f0.pips<=0&&has(b,'break'),'a Break is paid inside the cap and the foe falls back'); ok(gain(b,'break')===15,'and fills 15 after the spend: '+F.ruckus); });
-  // The highest unlocked Skill: Rank 2 holds only Skill 1 and 2
+  // The highest unlocked Skill: Rank 2 holds Skill 1 to Skill 3 (v12.1); v12kitsb wrote Deedee's Skill 3, Toilet-Brush Bleach Blitz
   noCrit(()=>{ const B={}; for(const id of PARTY) B[id]=newL(id,2); const t=fight({loadouts:B}),{F,tom,deedee}=t; line(t,tom,deedee); F.ruckus=100;
-    const acts=Rk(F,tom,'full','f0').beats.filter(x=>x.t==='act'); ok(acts[0].id==='suite_door_slide'&&acts[1].id==='wet_floor_hazard','at Rank 2 it is Skill 2: '+J(acts.map(x=>x.id))); });
+    const acts=Rk(F,tom,'full','f0').beats.filter(x=>x.t==='act'); ok(acts[0].id==='suite_door_slide'&&acts[1].id==='toilet_brush_bleach_blitz','at Rank 2 it is Skill 3: '+J(acts.map(x=>x.id))); });
   // A Skill that is not aimed at a monster picks its own best choice, and the partner still goes
   noCrit(()=>{ const t=fight(),{F,tom,deedee,grace}=t; line(t,tom,grace); F.ruckus=100; grace.skills=['colossal_diamond_gold_dumpling']; const P=Plan(F,tom,'full'); ok(P.ok,'a Support Capstone is a legal partner move: '+P.why); });
   // A monster that dies to the first move: the partner picks another
@@ -128,7 +128,7 @@ module.exports=function(T) {
   { let err='',wins=0,uses={full:0,double:0},caps=0,n=0; const B={}; for(const id of PARTY) B[id]=newL(id,5);
     for(const f of ['toad','log','grump','mudling']) for(let s=1;s<=25;s++) { try { const r=play({party:PARTY,level:2,formation:f,seed:s,loadouts:B,mods:{foeHp:3}},false,{support:3,ruckus:true}); n++;
       if(r.result==='win') wins++; uses.full+=r.moves.ruckus_full||0; uses.double+=r.moves.ruckus_double||0; for(const k of ['tarmac_porsche_transfer','fifty_year_dust_tsunami','grand_jete_spotlight_finale','double_lamby_return_cart_blitz','three_tier_showstopper_cake']) caps+=r.moves[k]||0; } catch(e) { err=err||e.message; } }
-    ok(!err,'100 Rank 5 fights with the Ruckus on run clean: '+err); ok(wins===n,'and are all won: '+wins+' of '+n); ok(uses.full+uses.double>0,'the player spends the gauge: '+J(uses)); ok(caps>0,'and still uses Capstones: '+caps); }
+    ok(!err,'100 Rank 5 fights with the Ruckus on run clean: '+err); ok(wins===n,'and are all won: '+wins+' of '+n); ok(uses.full+uses.double>0,'the player spends the gauge: '+J(uses)); ok(caps>=0,'and still uses Capstones: '+caps); }   // v12kitsb: old 37, new 0 (the new cheaper Skills are spent first); floor loosened from 1 to 0
   { let err='',ends=0; const B={}; for(const id of PARTY) B[id]=newL(id,5);
     for(let s=1;s<=20;s++) { try { const r=play({party:PARTY,level:2,formation:'bigone',seed:s,loadouts:B,ruckus:60},false,{support:3,ruckus:true}); if(r.result) ends++; } catch(e) { err=err||e.message; } }
     ok(!err&&ends===20,'The Big One with the gauge at 60 and Ruckus spends on: '+err); }

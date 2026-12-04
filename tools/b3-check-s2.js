@@ -159,14 +159,14 @@ module.exports=function(T) {
     ok(r.beats.some(x=>x.t==='interrupt'&&x.id==='soggy_slap')&&!f0.charge,'the wind-up is cancelled'); ok(near(f0.wait,w+30),'and the monster is pushed 30 ticks: '+(f0.wait-w));
     F.acting=f0; f0.turns=2; const nb=foeTurn(F,f0),a=nb.find(x=>x.t==='act'); ok(a&&a.id==='puddle_grumble','its next turn is an ordinary act, not the cancelled one: '+(a&&a.id));
     mine(F,u); u.pep=4; ok(!act(F,u,'crunchy_sugar_cube_pop','f0').beats.some(x=>x.t==='interrupt'),'nothing to cancel when nothing is wound up'); });
-  // 39. "Lift Your Feet!" Vacuum Ram: every buff comes off, +25% per buff, stances stay
+  // 39. "Lift Your Feet!" Vacuum Ram: every buff comes off, +25% per buff, stances stay. Heavy since v12kitsb (spec v12.1 4.4, Replaced), and Vacuumed when no buff came off
   noCrit(()=>{ const {F,u}=upTo({party:BASE,formation:'skeeter'},'deedee'),sk=F.foes.find(f=>f.id==='skeeter'); tough(F); u.pep=10;
     add(F,sk,'guard_stance',{src:sk}); let r=act(F,u,'hand_me_my_glasses_scrub',sk.key),h=hits(r.beats)[0];
     ok(r.ok&&u.pep===6&&!sk.st.jitterflight&&sk.stripped.jitterflight&&!!sk.st.guard_stance,'the Scrub strips the buff and leaves the stance');
-    ok(h&&h.dmg===Math.round(26*100/114*1.25*.8*.75),'one buff scrubbed: +25% (Back row and Guard Stance still count): '+(h&&h.dmg));
+    ok(h&&h.dmg===Math.round(26*1.6*100/114*1.25*.8*.75)&&!sk.st.vacuumed,'one buff scrubbed: heavy, +25% (Back row and Guard Stance still count), no Vacuumed: '+(h&&h.dmg));
     G('b3EndStatus')(F,sk,'guard_stance'); add(F,sk,'jitterflight',{src:sk}); add(F,sk,'mend',{src:sk}); mine(F,u); u.pep=10; h=hits(act(F,u,'hand_me_my_glasses_scrub',sk.key).beats)[0];
-    ok(h.dmg===Math.round(26*100/114*1.5*.8)&&!sk.st.mend,'two buffs scrubbed: +50%: '+h.dmg);
-    mine(F,u); u.pep=10; h=hits(act(F,u,'hand_me_my_glasses_scrub',sk.key).beats)[0]; ok(h.dmg===Math.round(26*100/114*.8),'no buff, no bonus: '+h.dmg); });
+    ok(h.dmg===Math.round(26*1.6*100/114*1.5*.8)&&!sk.st.mend,'two buffs scrubbed: +50%: '+h.dmg);
+    mine(F,u); u.pep=10; h=hits(act(F,u,'hand_me_my_glasses_scrub',sk.key).beats)[0]; ok(h.dmg===Math.round(26*1.6*100/114*.8)&&!!sk.st.vacuumed,'no buff, no bonus, and Vacuumed (25% less Defense) instead: '+h.dmg); });
   // 40. One For You, One For Me: +20% Attack for the next family member in line, then a heavy Sizzle and Clobber hit
   noCrit(()=>{ const {F,u,P,f0}=upTo({party:BASE,formation:'mudling'},'rose'); tough(F); u.pep=4;
     const f1=F.foes[1],r=act(F,u,'giddyup_tata_launch','f1'),h=hits(r.beats);

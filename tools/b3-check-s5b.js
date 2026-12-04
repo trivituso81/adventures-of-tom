@@ -70,14 +70,14 @@ module.exports=function(T) {
     roundStart(F,[]); fire(F,'counter',{src:tom,tgt:f0,g:'x',c:{}},[]); ok(!!tom.st.new_game_plus,'a new round: a counter sets it up'); });
   noCrit(()=>{ const {F,tom,grace,f0}=fight({tom:['new_game_plus']}); fire(F,'counter',{src:grace,tgt:f0,g:'x',c:{}},[]); ok(!tom.st.new_game_plus,'only Tom’s own counters count'); });
 
-  // 105. "Hold On, It’s Paused!": a Clobber hit; the shell on the monster slams down for a free Razzle hit if it attacks before Tom's next turn
-  noCrit(()=>{ const {F,tom,f0,f1}=fight(); tom.hp=tom.maxHp=9000; tom.pep=10; const b=go(F,tom,'winged_shell_lock_on','f0');
-    const h=hits(b,'f0')[0]; ok(h&&h.flavor==='clobber'&&h.dmg===Math.round(stat(tom,'atk')*100/(100+def(f0))),'a standard Clobber hit: '+(h&&h.dmg)); ok(tom.pep===6,'4 Pep');
+  // 105. "Hold On, It’s Paused!": a Racket hit (v12kitsb, spec v12.1 4.1 Replaced); the Paused mark blasts a free heavy Razzle surge if it attacks before Tom's next turn
+  noCrit(()=>{ const {F,tom,f0,f1}=fight(); tom.hp=tom.maxHp=9000; tom.pep=10; f0.peeves=[];   /* the Mudling hates Racket: v12kitsb made the hit Racket, so the Pet Peeve is taken off to test the plain tier */ const b=go(F,tom,'winged_shell_lock_on','f0');
+    const h=hits(b,'f0')[0]; ok(h&&h.flavor==='racket'&&h.dmg===Math.round(stat(tom,'atk')*100/(100+def(f0))),'a standard Racket hit: '+(h&&h.dmg)); ok(tom.pep===6,'4 Pep');
     const s=f0.st.winged_shell; ok(s&&s.src===tom.key&&s.unit==='srcBegin'&&!f1.st.winged_shell,'the shell is on that monster only, and it is Tom’s');
-    ok(carried(F,f0).some(r=>r.short==='SHELL'&&/Tom/.test(r.left)),'the list says it goes at Tom’s next turn: '+J(carried(F,f0).filter(r=>r.short==='SHELL')));
+    ok(carried(F,f0).some(r=>r.short==='PAUSED'&&/Tom/.test(r.left)),'the list says it goes at Tom’s next turn: '+J(carried(F,f0).filter(r=>r.short==='PAUSED')));
     f0.turns=5; f0.lastUse={}; const w=foeTurn(F,f0); ok(has(w,'telegraph')&&!!f0.st.winged_shell&&!has(w,'react'),'a wind-up is not an attack: the shell waits');
     const a=foeTurn(F,f0),r=hits(a,'f0').filter(x=>x.src===tom.key);
-    ok(has(a,'react',x=>x.src===tom.key&&x.tgt==='f0')&&r.length===1&&r[0].flavor==='razzle'&&r[0].dmg===Math.round(stat(tom,'atk')*100/(100+def(f0))),'when the wound-up attack goes off, Tom’s shell slams it: one standard Razzle hit '+J(r.map(x=>x.dmg)));
+    ok(has(a,'react',x=>x.src===tom.key&&x.tgt==='f0')&&r.length===1&&r[0].flavor==='razzle'&&r[0].dmg===Math.round(stat(tom,'atk')*1.6*100/(100+def(f0))),'when the wound-up attack goes off, unpausing blasts it: one heavy Razzle hit '+J(r.map(x=>x.dmg)));
     ok(!f0.st.winged_shell&&has(a,'statusEnd',x=>x.id==='winged_shell'),'and the shell is used up');
     const c=foeAct(F,f0,'wobble'); ok(!hits(c,'f0').some(x=>x.src===tom.key),'the next attack meets no shell'); });
   noCrit(()=>{ const {F,tom,f0}=fight(); tom.hp=tom.maxHp=9000; tom.pep=10; go(F,tom,'winged_shell_lock_on','f0'); beginTurn(F,f0,[]); ok(!!f0.st.winged_shell,'another unit’s turn beginning does not end it');

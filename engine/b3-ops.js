@@ -62,6 +62,8 @@ function b3Who(F,c,to) {
   // lowestOtherAlly: the hurt ally with the lowest share of HP that is not the actor (Cone Head's Scoop Pass).
   if(to==='lowestOtherAlly') return b3Live(F,c.actor.side).filter(o=>o!==c.actor).sort((x,y)=>x.hp/x.maxHp-y.hp/y.maxHp||x.slot-y.slot).slice(0,1);
   if(to==='firstTarget') { const t=c.targets[0]; return t&&b3Alive(t)?[t]:[]; }
+  // v12kitsb. backFoe: one monster standing in the Back row (the lowest slot), wherever the act was aimed (Gate-Podium Mic Change calls it to the front).
+  if(to==='backFoe') return b3Live(F,b3Other(c.actor.side)).filter(o=>b3EffRow(F,o)==='back').sort((x,y)=>x.slot-y.slot).slice(0,1);
   if(to==='target'||to==null) return c.tgt?[c.tgt]:(c.didDamage?c.hit.slice():c.targets.slice());
   throw new Error('Battle 3 effect target not built yet: '+to);
 }
@@ -275,8 +277,10 @@ const B3_OPS={
     a.row=rb; b.row=ra; b3FrameMove(a); b3FrameMove(b);
     c.beats.push({t:'rowTrade',a:a.key,b:b.key,rowA:a.row,rowB:b.row,g:c.g});
   },
+  // v12kitsb: `room:true` moves a monster only when its new row has a free place (B3_RULES.add.room: 3 in Front, 2 in Back), so a family move never overfills a row.
   row(F,c,e) {
     for(const t of b3Who(F,c,e.to)) { const to=e.row==='swap'?(t.row==='back'?'front':'back'):e.row; if(t.side!=='foe'||t.row===to) continue;   // row:'swap' (chapter 19): the other row
+      if(e.room&&b3Live(F,t.side).filter(o=>(o.row==='back'?'back':'front')===to).length>=B3_RULES.add.room[to]) continue;
       t.row=to; b3Reslot(F);
       c.beats.push({t:'row',tgt:t.key,row:to,g:c.g}); b3Fire(F,'rowMoved',{src:c.actor,tgt:t,g:c.g,c},c.beats); }   // (stage 19: 2006 Lucky Boat Lure listens)
   },
@@ -309,11 +313,12 @@ const B3_OPS={
   // steal (stage 9c, "No Take, Only Throw!"): the actor rips n buffs off each chosen unit (the heaviest first) and wears them for the
   // turns they had left. A buff whose row says `noSteal` stays where it is. c.stolen counts what was taken (effects may carry
   // `when:'stolen'` or `when:'notStolen'`).
+  // v12kitsb: `give:'<to>'` hands what was taken to that unit instead of the actor (Nana's Joy-Buzzer High-Five: a random family member, b3Who's randomAlly).
   steal(F,c,e) {
     for(const t of b3Who(F,c,e.to)) { if(!b3Alive(t)) continue;
       const ids=Object.keys(t.st).filter(id=>B3_STATUS[id].kind==='buff'&&!B3_STATUS[id].noSteal).sort((a,b)=>B3_STATUS[b].weight-B3_STATUS[a].weight).slice(0,e.n||1);
-      for(const id of ids) { const s=t.st[id]; b3EndStatus(F,t,id,'strip'); c.beats.push({t:'statusEnd',tgt:t.key,id,why:'strip',g:c.g});
-        b3AddStatus(F,c.actor,id,{src:c.actor,n:s.n}); c.beats.push({t:'status',tgt:c.actor.key,id,g:c.g});
+      for(const id of ids) { const s=t.st[id],w=(e.give&&b3Who(F,c,e.give)[0])||c.actor; b3EndStatus(F,t,id,'strip'); c.beats.push({t:'statusEnd',tgt:t.key,id,why:'strip',g:c.g});
+        b3AddStatus(F,w,id,{src:c.actor,n:s.n}); c.beats.push({t:'status',tgt:w.key,id,g:c.g});
         c.stolen=(c.stolen||0)+1; b3Fire(F,'buffStripped',{src:c.actor,tgt:t,id,g:c.g,c},c.beats); } }
   },
   // tick (stage 9c, The Ghost One That Looks Back): every damage-over-time status of the chosen flavor on the chosen units ticks n times
@@ -377,7 +382,8 @@ const B3_OPS={
 //   revived   a revive in this action brought someone back;  notRevived  none did (To the Moon & Back heals the living instead)
 //   stolen    a steal in this action took a buff;  notStolen  none did (No Take, Only Throw! then gives Nara the Attack bonus instead)
 //   targetDebuffed  a monster this action hit carries a debuff (Grip-Chicken Snap)
-const B3_EFFECT_WHEN=['targetBuffed','peeveHit','targetCharging','chargingBoost','crit','cleansed','stripped','revived','notRevived','stolen','notStolen','targetDebuffed','mixHot'];
+//   notStripped  no strip in this action took anything off (v12kitsb: "Lift Your Feet!" Vacuum Ram cuts Defense instead when it finds no buff)
+const B3_EFFECT_WHEN=['targetBuffed','peeveHit','targetCharging','chargingBoost','crit','cleansed','stripped','notStripped','revived','notRevived','stolen','notStolen','targetDebuffed','mixHot'];
 // c.scale below 1 (a rider held for the later hits of a multi-hit move, engine/b3-custom.js): only the ops whose size can be
 // cut run, at that share; an effect that cannot be split (1 Pep, a status) does not repeat.
 const B3_SCALABLE=['damage','splash','heal','shield'];
@@ -387,7 +393,7 @@ function b3RunEffects(F,c,effects) {
     if(e.needCounter&&!((c.actor.counters[e.needCounter.id]||0)>=e.needCounter.min)) continue;
     if(c.scale!=null&&c.scale<1&&!B3_SCALABLE.includes(e.op)&&!(c.bounce&&e.op==='status'&&B3_STATUS[e.id]&&B3_STATUS[e.id].kind==='buff')) continue;   // (a Tupperware bounce also carries a buff, whole)
     if(e.when) { if(!B3_EFFECT_WHEN.includes(e.when)) throw new Error('Battle 3 effect condition not built yet: '+e.when);
-      const hold=e.when==='notRevived'?!(c.revived>0):e.when==='notStolen'?!(c.stolen>0):e.when==='targetDebuffed'?(c.hit||[]).some(t=>Object.keys(t.st).some(id=>B3_STATUS[id].kind==='debuff')):e.when==='targetBuffed'?(c.hit||[]).some(t=>Object.keys(t.st).some(id=>B3_STATUS[id].kind==='buff')):e.when==='peeveHit'?(c.hit||[]).some(t=>(c.ledger&&c.ledger[t.key]&&c.ledger[t.key].peeve)||(c.detonated&&c.detonated[t.key])):e.when==='targetCharging'?(c.hit||[]).some(t=>t.charge):e.when==='chargingBoost'?(c.hit||[]).some(t=>t.charge&&((c.ledger&&c.ledger[t.key]&&c.ledger[t.key].peeve)||(c.detonated&&c.detonated[t.key]))):(c[e.when]>0);   // stage 19: Supersonic Raspberry reads whether the monster is winding up an act, and whether this was a Pet Peeve hit or a Detonation
+      const hold=e.when==='notRevived'?!(c.revived>0):e.when==='notStripped'?!(c.stripped>0):e.when==='notStolen'?!(c.stolen>0):e.when==='targetDebuffed'?(c.hit||[]).some(t=>Object.keys(t.st).some(id=>B3_STATUS[id].kind==='debuff')):e.when==='targetBuffed'?(c.hit||[]).some(t=>Object.keys(t.st).some(id=>B3_STATUS[id].kind==='buff')):e.when==='peeveHit'?(c.hit||[]).some(t=>(c.ledger&&c.ledger[t.key]&&c.ledger[t.key].peeve)||(c.detonated&&c.detonated[t.key])):e.when==='targetCharging'?(c.hit||[]).some(t=>t.charge):e.when==='chargingBoost'?(c.hit||[]).some(t=>t.charge&&((c.ledger&&c.ledger[t.key]&&c.ledger[t.key].peeve)||(c.detonated&&c.detonated[t.key]))):(c[e.when]>0);   // stage 19: Supersonic Raspberry reads whether the monster is winding up an act, and whether this was a Pet Peeve hit or a Detonation
       if(!hold) continue; }
     fn(F,c,e); }
 }

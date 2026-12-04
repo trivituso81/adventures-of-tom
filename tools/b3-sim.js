@@ -63,7 +63,7 @@ function play(cfg,log,opt) {
           const gr=b3Act(F,g,gp.skill,gp.target); if(!gr.ok) throw new Error('simple player picked an illegal free Skill: '+gr.why);
           beats=beats.concat(gr.beats); out.moves[gp.skill]=(out.moves[gp.skill]||0)+1; out.free=(out.free||0)+1;
           if(log) console.log(`           free: ${g.name.padEnd(8)} ${SK[gp.skill].name}`); }
-        if(log) console.log(`  r${F.round} t${N.beats.find(b=>b.t==='turn').clock.toFixed(1).padStart(6)}  ${u.name.padEnd(14)} ${(SK[pick.skill]||{name:pick.skill.toUpperCase()}).name}${!pick.target||pick.target==='*'?'':' -> '+F.units.find(x=>x.key===pick.target).name}`);
+        if(log) console.log(`  r${F.round} t${N.beats.find(b=>b.t==='turn').clock.toFixed(1).padStart(6)}  ${u.name.padEnd(14)} ${(SK[pick.skill]||{name:pick.skill.toUpperCase()}).name}${!pick.target||pick.target==='*'?'':' -> '+(String(pick.target).startsWith('row:')?pick.target.slice(4)+' row':F.units.find(x=>x.key===pick.target).name)}`);
       } else {
         const fb=b3FoeTurn(F,u); beats=beats.concat(fb);
         const a=fb.find(b=>b.t==='act'),tg=fb.find(b=>b.t==='telegraph');
@@ -308,6 +308,8 @@ function check() {
   // Stage 22, chapter 19 (the lost-mail office): the Dead-Letter Censor's REDACTED stamp, the Wax-Seal Ward that bounces, the Courier's Wall Perch.
   require('./b3-check-s22ch19.js')({G:GL,ok,near,play,noCrit});
   require('./b3-check-s22ch20.js')({G:GL,ok,near,play,noCrit});
+  // Spec v12.1 Stage A part b (build v12kitsb): the new moves of Tom, Grace, Rose and Deedee, and the marks on their live moves.
+  require('./b3-check-v12b.js')({G,ok,near,play,noCrit});
   console.log('CHECKS:',checks);
   console.log('FAILS:',JSON.stringify(fails,null,1));
   process.exit(fails.length?1:0);

@@ -28,12 +28,12 @@ B3_SKILLS.suite_door_slide={id:'suite_door_slide',vibe:'tom_flier',slot:'s3',nam
   short:'For 2 turns, Tom takes hits for the family beside him.',
   desc:'For 2 turns, a hit aimed only at the family next to Tom lands on Tom instead, 35% weaker. Each one he takes gives him 1 Pep.'};
 
-// Tarmac Porsche Transfer (Grand Capstone): the spec prints "heavy AoE" (heavy tier at the all-monsters share), "strips 1 buff"
-// and "locks aggro". My calls: 1 buff comes off each monster it hits, and the lock is a taunt that lasts 2 turns.
+// Million-Miler Widebody Flyover (live id tarmac_porsche_transfer; Grand Capstone; spec v12.1 4.1, Updated): heavy Racket on every monster (all-monsters share),
+// 1 buff off each monster it hits, and the Marshal Wands taunt (data/b3-status.js high_beams) for 2 turns. The rules were already these; v12kitsb rewrote the words.
 B3_SKILLS.tarmac_porsche_transfer={id:'tarmac_porsche_transfer',vibe:'tom_flier',slot:'cap',name:'Million-Miler Widebody Flyover',pep:5,flavor:['racket'],power:'heavy',hits:1,
   target:'all_foes',tags:[],composure:0,effects:[{op:'damage'},{op:'strip',kind:'buff',n:1,to:'target'},{op:'taunt',id:'high_beams',to:'self'}],line:null,
   short:'Heavy hit on every monster. Then they all aim at Tom.',
-  desc:'Heavy Racket hit on every monster. Each one it hits loses 1 buff. For 2 turns, any attack aimed at one family member has to aim at Tom.'};
+  desc:'Tom waves glowing marshal wands and a widebody jet roars low over the stage: a heavy Racket hit on every monster. Each one it hits loses 1 buff. For 2 turns, any attack aimed at one family member has to aim at Tom.'};
 // Priority Boarding: the Guard Stance is put on as the fight begins and is counted like one Tom put on during his own turn,
 // so it lasts until his second turn ends and covers the monsters' first attacks (my call: counted from the fight's start it
 // would end before most monsters have moved). The 20% is its own kind of reduction: it adds to Suite Door Slide's 35%.
@@ -76,7 +76,7 @@ B3_QUIRKS.elixir_hoarder={id:'elixir_hoarder',vibe:'tom_gamer',name:'Elixir Hoar
   desc:'When Tom starts his turn with 6 Pep or more, he gets 15% more Speed and crits 15% more often.'};
 // New Game Plus: one shared "once a round" (`limitKey`) for both triggers. The status it puts on lasts until the end of Tom's next
 // turn, so it covers the next Skill he can use; a Detonation or counter on that turn keeps it going. A counter is a counterattack
-// (Zone One Blockade's hip-check, a Winged Shell is not one); Million-Miler Status's step-in answer is not.
+// (Zone One Blockade's hip-check; the Paused surge is not one); Million-Miler Status's step-in answer is not.
 B3_QUIRKS.new_game_plus={id:'new_game_plus',vibe:'tom_gamer',name:'New Game Plus',
   listen:[{on:'detonation',carrier:'source',limit:'round',limitKey:'new_game_plus',effects:[{op:'status',id:'new_game_plus',to:'self'}]},
     {on:'counter',carrier:'source',limit:'round',limitKey:'new_game_plus',effects:[{op:'status',id:'new_game_plus',to:'self'}]}],
@@ -91,12 +91,12 @@ B3_SKILLS.controller_toss={id:'controller_toss',vibe:'tom_gamer',slot:'basic',na
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'foresee'}],line:null,
   short:'Light hit. Shows who the monster will attack next.',
   desc:'Light Clobber hit. Shows who the monster will aim its next attack at, and it keeps to that.'};
-// Winged Shell Lock-On: the spec says "Smacks foe" (Clobber, 4 Pep) and a free Razzle explosion if it attacks. Both are standard
-// power (my call: the spec names no tier). The explosion is the shell's own status row (data/b3-status.js winged_shell).
-B3_SKILLS.winged_shell_lock_on={id:'winged_shell_lock_on',vibe:'tom_gamer',slot:'s4',name:'"Hold On, It\u2019s Paused!"',pep:4,flavor:['clobber'],power:'standard',hits:1,
+// "Hold On, It's Paused!" (live id winged_shell_lock_on; spec v12.1 4.1, Replaced in v12kitsb): a standard Racket hit (was Clobber), then the Paused mark
+// (data/b3-status.js winged_shell): if the monster attacks before Tom's next turn, unpausing blasts it with a free heavy Razzle surge that takes 1 Composure pip.
+B3_SKILLS.winged_shell_lock_on={id:'winged_shell_lock_on',vibe:'tom_gamer',slot:'s4',name:'"Hold On, It\u2019s Paused!"',pep:4,flavor:['racket'],power:'standard',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'winged_shell',to:'target'}],line:null,
-  short:'Hit. If it attacks before Tom’s turn, the shell explodes.',
-  desc:'Clobber hit. A blue winged shell hovers over the monster until Tom’s next turn. If it attacks before then, the shell slams down in a free Razzle explosion.'};
+  short:'Hit. If it attacks before Tom\u2019s turn, a static blast.',
+  desc:'Tom pauses the monster on his handheld: a standard Racket hit. If it attacks before Tom\u2019s next turn, unpausing blasts it with a free heavy Razzle static surge that knocks off 1 Composure pip.'};
 // Konami Code (Grand Capstone): 6 Pep, Razzle, heavy at the all-monsters share, 2 Composure pips, and each monster's crit chance
 // rises 15% for every Prime on it. "Tom glows rainbow-invincible" is the picture only (my call: nothing acts during his own
 // action, so a rule would change nothing; it is not a turn of untargetable).
@@ -153,28 +153,40 @@ B3_QUIRKS.caramelized_crust={id:'caramelized_crust',vibe:'tom_baker',name:'Caram
     {on:'shieldEnded',shieldBy:'holder',limit:'round',limitKey:'caramel',show:true,effects:[{op:'damage',flavor:['sizzle'],power:'light',to:'randomFoe'}]}],
   desc:'When a shield Tom gave breaks or runs out, sugar-glass shatters on a random monster for a light Sizzle hit (once a round).'};
 
-// v12.1 new moves (build v12kitsa): rows with soon:true show as SOON on the Vibes page and cannot be used until a later part writes their rules (effects and power).
-B3_SKILLS.overhead_bin_bag_bash={id:'overhead_bin_bag_bash',vibe:'tom_flier',slot:'s2',name:'Overhead-Bin Bag Bash',pep:2,flavor:['clobber'],power:0,hits:0,
-  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
-  short:'Standard hit. The monster\u2019s Attack drops.',
+// v12.1 new moves (spec v12.1 section 4.1). Entered as SOON rows in v12kitsa; their rules are written in v12kitsb. Overpep (Stage B) is not built.
+// Overhead-Bin Bag Bash: standard Clobber, then Bag Bashed (20% less Attack, 2 turns).
+B3_SKILLS.overhead_bin_bag_bash={id:'overhead_bin_bag_bash',vibe:'tom_flier',slot:'s2',name:'Overhead-Bin Bag Bash',pep:2,flavor:['clobber'],power:'standard',hits:1,
+  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'bag_bash',to:'target'}],line:null,
+  short:'Hit. The monster\u2019s Attack drops.',
   desc:'Tom heaves his overstuffed roller bag into the monster: a standard Clobber hit that cuts its Attack by 20% for 2 turns.'};
-B3_SKILLS.gate_podium_mic_change={id:'gate_podium_mic_change',vibe:'tom_flier',slot:'s4',name:'Gate-Podium Mic Change',pep:4,flavor:['racket'],power:0,hits:0,
-  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
-  short:'Row hit. Strips a buff, pulls a back foe forward.',
-  desc:'Tom announces a gate change over the podium mic: a standard Racket hit on a row that strips 1 buff from each monster and swaps 1 back-row monster to the front.'};
-B3_SKILLS.strategy_guide_bookmark={id:'strategy_guide_bookmark',vibe:'tom_gamer',slot:'s2',name:'Strategy-Guide Bookmark',pep:2,flavor:['razzle'],power:0,hits:0,
-  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+// Gate-Podium Mic Change: standard Racket on a row, 1 buff off each monster it hits, then one Back-row monster is called to the Front
+// (`backFoe`, engine/b3-ops.js). My calls: "swaps 1 Back-row foe to Front" moves the Back-row monster in the lowest slot, whichever row was hit,
+// and only when the Front row has a free place (`room:true`); with no Back row left nothing moves.
+B3_SKILLS.gate_podium_mic_change={id:'gate_podium_mic_change',vibe:'tom_flier',slot:'s4',name:'Gate-Podium Mic Change',pep:4,flavor:['racket'],power:'standard',hits:1,
+  target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'strip',kind:'buff',n:1,to:'target'},{op:'row',row:'front',room:true,to:'backFoe'}],line:null,
+  short:'Row hit. Strips a buff, calls a back monster forward.',
+  desc:'Tom announces a gate change over the podium mic: a standard Racket hit on a row that strips 1 buff from each monster it hits. Then one monster in the back row moves to the front, if the front has room.'};
+// Strategy-Guide Bookmark: light Razzle (the hit leaves Dazzled by the normal Prime rule) and Walkthrough (20% less Defense, 2 turns).
+B3_SKILLS.strategy_guide_bookmark={id:'strategy_guide_bookmark',vibe:'tom_gamer',slot:'s2',name:'Strategy-Guide Bookmark',pep:2,flavor:['razzle'],power:'light',hits:1,
+  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'walkthrough',to:'target'}],line:null,
   short:'Light hit. Dazzles and lowers Defense.',
   desc:'Tom flips open a walkthrough: a light Razzle hit that leaves the monster Dazzled and cuts its Defense by 20% for 2 turns.'};
-B3_SKILLS.four_player_couch_co_op={id:'four_player_couch_co_op',vibe:'tom_gamer',slot:'s3',name:'Four-Player Couch Co-Op',pep:3,flavor:['razzle','racket'],power:0,hits:0,
-  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
-  short:'Row hit. Pulls one ally up the turn bar.',
-  desc:'Tom passes controllers down the couch: a Razzle and Racket hit on a row, and one chosen family member moves 15 ticks up the turn bar.'};
-B3_SKILLS.proofing_drawer_warmth={id:'proofing_drawer_warmth',vibe:'tom_baker',slot:'s2',name:'Proofing-Drawer Warmth',pep:2,flavor:['sizzle'],power:0,hits:0,
-  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+// Four-Player Couch Co-Op: standard Razzle and Racket on a row (Razzle first, so the Racket half sets off the Dazzled the Razzle half just put on,
+// the way Trophy Striper Haul's Clobber half sets off its own Drenched). My call: a row move cannot also pick a family member, so the controller goes
+// to the slowest other family member (`slowestAlly`), who moves 15 ticks up the turn bar.
+B3_SKILLS.four_player_couch_co_op={id:'four_player_couch_co_op',vibe:'tom_gamer',slot:'s3',name:'Four-Player Couch Co-Op',pep:3,flavor:['razzle','racket'],power:'standard',hits:1,
+  target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'pull',n:15,to:'slowestAlly'}],line:null,
+  short:'Row hit. The slowest family member moves up the bar.',
+  desc:'Tom passes spare controllers down the couch: a Razzle and Racket hit on a row. The slowest other family member moves 15 ticks up the turn bar.'};
+// Proofing-Drawer Warmth: standard Sizzle (it leaves Toasty), Proofing Steam (15% slower, 2 turns) and +1 Oven Temp (3 at most).
+B3_SKILLS.proofing_drawer_warmth={id:'proofing_drawer_warmth',vibe:'tom_baker',slot:'s2',name:'Proofing-Drawer Warmth',pep:2,flavor:['sizzle'],power:'standard',hits:1,
+  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'proof_steam',to:'target'},{op:'counter',id:'oven',n:1,max:3,to:'self'}],line:null,
   short:'Hit. Toasty, slows it, and heats the oven.',
-  desc:'Warm steam from the proofing box: a standard Sizzle hit that leaves the monster Toasty, cuts its Speed by 15% and adds 1 Oven Temp.'};
-B3_SKILLS.pastry_torch_creme_brulee={id:'pastry_torch_creme_brulee',vibe:'tom_baker',slot:'s3',name:'Pastry-Torch Creme Brulee',pep:3,flavor:['sizzle'],power:0,hits:0,
-  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
-  short:'Hits a monster and shields an ally.',
-  desc:'A kitchen torch caramelizes the sugar: a standard Sizzle hit on one monster (its Defense drops 20% if it is Toasty) and a sugar-glass shield of 20% Max HP on one family member.'};
+  desc:'Warm steam from the proofing box: a standard Sizzle hit that leaves the monster Toasty, cuts its Speed by 15% for 2 turns and adds 1 Oven Temp.'};
+// Pastry-Torch Creme Brulee: "-20% Def if Toasty" is read before the torch lands (the Sizzle hit always leaves Toasty), so the `upgrade` runs first:
+// a monster that is already Toasty gets Burnt Sugar (20% less Defense, 2 turns). My call for "1 ally": the family member with the smallest share of HP
+// left, Tom included (`lowestAlly`), gets the sugar-glass shield of 20% Max HP.
+B3_SKILLS.pastry_torch_creme_brulee={id:'pastry_torch_creme_brulee',vibe:'tom_baker',slot:'s3',name:'Pastry-Torch Creme Brulee',pep:3,flavor:['sizzle'],power:'standard',hits:1,
+  target:'foe',tags:[],composure:0,effects:[{op:'upgrade',from:'toasty',id:'brulee_crust',to:'target'},{op:'damage'},{op:'shield',pct:.20,to:'lowestAlly'}],line:null,
+  short:'Hits a monster and shields the most hurt ally.',
+  desc:'A kitchen torch caramelizes the sugar: a standard Sizzle hit on one monster (its Defense drops 20% for 2 turns if it was already Toasty) and a sugar-glass shield of 20% Max HP on whoever in the family is hurt the most.'};

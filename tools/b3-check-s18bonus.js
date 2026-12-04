@@ -76,9 +76,9 @@ module.exports=function(T) {
   // (tools/ns_b3_test.py reads the real level); played with Rose Mode's recommended moves it is won nearly every time at 7 and about half the time at 6.
   { const wins=[],at6=[];
     for(let seed=1;seed<=20;seed++) { wins.push(play(cfg('nsBoss2',seed,{level:7}),null,{rec:true}).result); at6.push(play(cfg('nsBoss2',seed,{level:6}),null,{rec:true}).result); }
-    // v12.1 (handoff v12kitsa): 60 new moves are SOON rows and cannot be used until parts b, c and the last, so the recommended player has fewer moves. Old: 20 of 20 at level 7, 11 of 20 at level 6. New: 11 and 3. Floors loosened from 15 and 5 to 8 and 2; no monster number moved.
-    ok(wins.filter(r=>r==='win').length>=8,'phase 2 is winnable at level 7 ('+wins.filter(r=>r==='win').length+' of 20 won with the recommended moves)');
-    ok(at6.filter(r=>r==='win').length>=2,'phase 2 is not hopeless at level 6 ('+at6.filter(r=>r==='win').length+' of 20)');
+    // v12.1: v12kitsa loosened the floors to 8 and 2 while 60 new moves were SOON (11 and 3 won). v12kitsb wrote the new moves of Tom, Grace, Rose and Deedee: 20 and 20 won, so the old floors 15 and 5 are back.
+    ok(wins.filter(r=>r==='win').length>=15,'phase 2 is winnable at level 7 ('+wins.filter(r=>r==='win').length+' of 20 won with the recommended moves)');
+    ok(at6.filter(r=>r==='win').length>=5,'phase 2 is not hopeless at level 6 ('+at6.filter(r=>r==='win').length+' of 20)');
     ok(wins.concat(at6).every(r=>r==='win'||r==='lose'),'phase 2 only ends in a win or a loss'); }
   { const F=NF(cfg('nsBoss2',6)),bf=U(F,'brainfreeze'); F.round=0;
     // adds arrive at the usual half HP, are marked added by the boss, and a full row takes none

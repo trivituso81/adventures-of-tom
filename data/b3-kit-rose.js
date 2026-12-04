@@ -116,13 +116,13 @@ B3_SKILLS.supersonic_raspberry={id:'supersonic_raspberry',vibe:'rose_prank',slot
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'composure',n:1,to:'target',when:'targetCharging'},{op:'composure',n:1,to:'target',when:'chargingBoost'}],line:null,
   short:'Light hit. Pips off a monster winding up an act.',
   desc:'Light Racket hit. If the monster is winding up an act it loses 1 Composure pip, 2 if this was a Pet Peeve hit or set off a Prime.'};
-// Backup-Lamby Bait & Switch: standard Racket (my call). The bait draws the monsters’ aim: Rose cannot be aimed at until her next turn begins, then
-// the later part (the `later` op, as Give Lamby Back! is) hits with a push of 35.
-B3_SKILLS.backup_lamby_bait_and_switch={id:'backup_lamby_bait_and_switch',vibe:'rose_prank',slot:'s4',name:'Backup-Lamby Bait & Switch',pep:4,flavor:['racket'],power:'standard',hits:1,
+// Backup-Lamby Bait & Switch (spec v12.1 4.3, Updated in v12kitsb): heavy Racket (was standard). The bait draws the monsters' aim: Rose cannot be aimed at
+// until her next turn begins, then the later part (the `later` op, as Give Lamby Back! is) leaps out from behind the monster with a push of 35.
+B3_SKILLS.backup_lamby_bait_and_switch={id:'backup_lamby_bait_and_switch',vibe:'rose_prank',slot:'s4',name:'Backup-Lamby Bait & Switch',pep:4,flavor:['racket'],power:'heavy',hits:1,
   target:'foe',tags:[],composure:0,
-  effects:[{op:'status',id:'lamby_hide',to:'self'},{op:'later',name:'BOOOOO!',effects:[{op:'damage',flavor:['racket'],power:'standard',to:'target'},{op:'push',n:35,to:'target'}]}],line:null,
-  short:'Hide now, leap out next turn: hit and push 35.',
-  desc:'Rose sets Backup Lamby down as bait and hides: monsters cannot aim at her until her next turn begins. Then she leaps out for a standard Racket hit that pushes the monster back 35 ticks.'};
+  effects:[{op:'status',id:'lamby_hide',to:'self'},{op:'later',name:'BOOOOO!',effects:[{op:'damage',flavor:['racket'],power:'heavy',to:'target'},{op:'push',n:35,to:'target'}]}],line:null,
+  short:'Hide now, leap out next turn: heavy hit, push 35.',
+  desc:'Rose sets Backup Lamby down as bait and hides: monsters cannot aim at her until her next turn begins. Then she leaps out from right behind the monster for a heavy Racket hit that pushes it back 35 ticks.'};
 B3_SKILLS.mega_whoopee_cushion_trap={id:'mega_whoopee_cushion_trap',vibe:'rose_prank',slot:'cap',name:'Mega Whoopee-Cushion Trap',pep:5,flavor:['racket'],power:'standard',hits:1,
   target:'all_foes',tags:[],composure:0,
   effects:[{op:'damage'},{op:'strip',kind:'stance',to:'target'},{op:'status',id:'embarrassed',to:'nonBossTargets'},{op:'status',id:'shamed',to:'bossTargets'},{op:'composure',n:1,to:'bossTargets'}],line:null,
@@ -137,28 +137,35 @@ B3_QUIRKS.upside_down_pilot_wings={id:'upside_down_pilot_wings',vibe:'rose_prank
   mods:[{stat:'pierce',kind:'wings',v:1,when:{notBasic:true,pepAtLeast:8}}],
   desc:'With 8 or more Pep, Rose’s Skills ignore monster shields, Evasion and Guard Stances.'};
 
-// v12.1 new moves (build v12kitsa): rows with soon:true show as SOON on the Vibes page and cannot be used until a later part writes their rules (effects and power).
-B3_SKILLS.giant_bubble_gum_pop={id:'giant_bubble_gum_pop',vibe:'rose_sugar',slot:'s1',name:'Giant Bubble-Gum POP!',pep:2,flavor:['clobber'],power:0,hits:0,
-  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+// v12.1 new moves (spec v12.1 section 4.3). Entered as SOON rows in v12kitsa; their rules are written in v12kitsb. Overpep (Stage B) is not built.
+// Giant Bubble-Gum POP!: standard Clobber and Bubble Gum (15% less Defense and 15% slower, 2 turns).
+B3_SKILLS.giant_bubble_gum_pop={id:'giant_bubble_gum_pop',vibe:'rose_sugar',slot:'s1',name:'Giant Bubble-Gum POP!',pep:2,flavor:['clobber'],power:'standard',hits:1,
+  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'gum_stuck',to:'target'}],line:null,
   short:'Hit. Lowers the monster\u2019s Defense and Speed.',
   desc:'Rose blows a gum bubble bigger than her head and it bursts in the monster\u2019s face: a standard Clobber hit that cuts Defense and Speed by 15% for 2 turns.'};
-B3_SKILLS.piping_hot_cocoa_splash={id:'piping_hot_cocoa_splash',vibe:'rose_sugar',slot:'s3',name:'Piping-Hot Cocoa Splash',pep:3,flavor:['sizzle'],power:0,hits:0,
-  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+// Piping-Hot Cocoa Splash: standard Sizzle on a row (Toasty, 2 turns, by the normal Prime rule) and Cocoa Rush on Rose (15% faster, 1 turn).
+B3_SKILLS.piping_hot_cocoa_splash={id:'piping_hot_cocoa_splash',vibe:'rose_sugar',slot:'s3',name:'Piping-Hot Cocoa Splash',pep:3,flavor:['sizzle'],power:'standard',hits:1,
+  target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'cocoa_rush',to:'self'}],line:null,
   short:'Row hit. Toasty, and a Speed boost for Rose.',
   desc:'Rose tips a steaming mug of cocoa across a row: a standard Sizzle hit that leaves them Toasty for 2 turns and gives Rose 15% more Speed for 1 turn.'};
+// Backup-Lamby Snuggle Tuck: a standard heal (20%), the heaviest debuff cleared, and Snuggle Tuck (15% more Defense, 2 turns).
 B3_SKILLS.backup_lamby_snuggle_tuck={id:'backup_lamby_snuggle_tuck',vibe:'rose_cozy',slot:'s2',name:'Backup-Lamby Snuggle Tuck',pep:2,flavor:['support'],power:0,hits:0,
-  target:'ally',tags:[],composure:0,effects:[],line:null,soon:true,
+  target:'ally',tags:[],composure:0,effects:[{op:'heal',pct:'standard'},{op:'cleanse',n:1},{op:'status',id:'snuggled',to:'target'}],line:null,
   short:'Heals an ally, clears a debuff, adds Defense.',
   desc:'Rose wraps an ally in a fleece blanket and tucks Backup Lamby in: a 20% heal, clears 1 debuff and gives 15% more Defense for 2 turns.'};
-B3_SKILLS.lamby_floor_is_lava={id:'lamby_floor_is_lava',vibe:'rose_cozy',slot:'s3',name:'The Floor Is Lava!',pep:3,flavor:['sizzle'],power:0,hits:0,
-  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+// The Floor Is Lava!: standard Sizzle on a row (Toasty, 2 turns) and a pillow shield of 15% Max HP on Rose.
+B3_SKILLS.lamby_floor_is_lava={id:'lamby_floor_is_lava',vibe:'rose_cozy',slot:'s3',name:'The Floor Is Lava!',pep:3,flavor:['sizzle'],power:'standard',hits:1,
+  target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'shield',pct:.15,to:'self'}],line:null,
   short:'Row hit. Toasty, and a pillow shield for Rose.',
   desc:'Rose yells that the floor is lava and hops across the pillows: a standard Sizzle hit on a row that leaves them Toasty for 2 turns and gives Rose a shield of 15% Max HP.'};
-B3_SKILLS.nanas_joy_buzzer_high_five={id:'nanas_joy_buzzer_high_five',vibe:'rose_prank',slot:'s2',name:'Nana\u2019s Joy-Buzzer High-Five',pep:3,flavor:['racket'],power:0,hits:0,
-  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+// Nana's Joy-Buzzer High-Five: standard Racket, 1 buff stolen and handed to a random family member (the steal op's `give`, engine/b3-ops.js), and Buzzed
+// (20% less Defense, 2 turns). My call: "a random ally" may be Rose herself, as randomAlly is everywhere else.
+B3_SKILLS.nanas_joy_buzzer_high_five={id:'nanas_joy_buzzer_high_five',vibe:'rose_prank',slot:'s2',name:'Nana\u2019s Joy-Buzzer High-Five',pep:3,flavor:['racket'],power:'standard',hits:1,
+  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'steal',n:1,give:'randomAlly',to:'target'},{op:'status',id:'buzzed',to:'target'}],line:null,
   short:'Shock hit. Steals a buff, lowers Defense.',
   desc:'Rose offers a high five with a buzzer in her hand: a standard Racket hit that steals 1 buff for a random family member and cuts Defense by 20% for 2 turns.'};
-B3_SKILLS.rubber_snake_toss={id:'rubber_snake_toss',vibe:'rose_prank',slot:'s3',name:'Rubber-Snake Toss',pep:3,flavor:['racket'],power:0,hits:0,
-  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+// Rubber-Snake Toss: standard Racket on a row, each monster it hit pushed 15 ticks back, and every stance dropped (Guard Stance and the monsters' own guards).
+B3_SKILLS.rubber_snake_toss={id:'rubber_snake_toss',vibe:'rose_prank',slot:'s3',name:'Rubber-Snake Toss',pep:3,flavor:['racket'],power:'standard',hits:1,
+  target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'push',n:15,to:'target'},{op:'strip',kind:'stance',to:'target'}],line:null,
   short:'Row hit. Pushes foes back, drops their guard.',
   desc:'Rose flings a rubber snake across the floor: a standard Racket hit on a row that pushes each monster 15 ticks back down the turn bar and drops Guard Stance.'};

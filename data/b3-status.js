@@ -79,8 +79,8 @@ const B3_STATUS={
     short:'WINDEX',color:'#8fd0ff',weight:4,desc:'Each of its attacks has a 15% chance to miss.'},
   // ---- Kit statuses: the Traits, Quirks and Capstones of the first Sig Vibes (stage 5a) ----
   // Tarmac Porsche Transfer "locks aggro": a taunt on Tom for 2 turns (my call: the spec gives no length; 2 turns is the common one).
-  high_beams:{id:'high_beams',name:'High Beams',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[],flags:['taunt'],
-    short:'ALL EYES',color:'#ffd27a',weight:7,desc:'The Porsche\u2019s high beams are on Tom: any attack aimed at one family member has to aim at him.'},
+  high_beams:{id:'high_beams',name:'Marshal Wands',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[],flags:['taunt'],
+    short:'ALL EYES',color:'#ffd27a',weight:7,desc:'Tom\u2019s glowing marshal wands wave every monster his way: any attack aimed at one family member has to aim at him.'},
   // Sensory Satisfying: on whoever is next on the bar as Grace's turn ends, for their next turn.
   so_satisfying:{id:'so_satisfying',name:'So Satisfying',kind:'buff',group:null,dur:{n:1,unit:'turn'},mods:[{stat:'out',kind:'satisfying',v:.15},{stat:'healGiven',kind:'satisfying',v:.15}],flags:[],
     short:'SATISFYING',color:'#f5b8d0',weight:4,desc:'Acting right after Grace: this turn hits 15% harder and heals 15% more.'},
@@ -110,11 +110,12 @@ const B3_STATUS={
   // lands on it: a free standard Razzle hit (the spec says "free Razzle explosion"; the tier is my call). `answer:'putter'` makes
   // the reaction Tom's and `consume` uses the shell up, so a fast monster that acts twice is hit once. A wind-up turn is not an
   // attack (it deals nothing), so the shell waits for the act that lands. Not a counterattack: `quiet`.
-  winged_shell:{id:'winged_shell',name:'Winged Shell',kind:'mark',group:null,dur:{n:1,unit:'srcBegin'},mods:[],flags:[],
+  // v12kitsb: "Hold On, It's Paused!" (spec v12.1 4.1, Replaced) keeps this id. The surge is heavy Razzle and takes 1 Composure pip.
+  winged_shell:{id:'winged_shell',name:'Paused',kind:'mark',group:null,dur:{n:1,unit:'srcBegin'},mods:[],flags:[],
     on:{actionDeclared:{carrier:'source',attacks:true,answer:'putter',react:true,quiet:true,consume:true,
-      effects:[{op:'damage',flavor:['razzle'],power:'standard',to:'attacker'}]}},
-    short:'SHELL',color:'#7aa8ff',weight:7,
-    desc:'Tom\u2019s blue winged shell hovers over it until his next turn. If it attacks before then, the shell slams down on it in a free Razzle explosion.'},
+      effects:[{op:'damage',flavor:['razzle'],power:'heavy',to:'attacker'},{op:'composure',n:1,to:'attacker'}]}},
+    short:'PAUSED',color:'#7aa8ff',weight:7,
+    desc:'Tom paused it: PAUSED, DO NOT TOUCH. If it attacks before Tom\u2019s next turn, unpausing blasts it with a free heavy Razzle static surge that knocks off 1 Composure pip.'},
   // Masterpiece Portrait Makeover: Razzle is one of its Pet Peeves for 2 of its turns (a Razzle hit does 50% more and takes a pip).
   razzle_weak:{id:'razzle_weak',name:'Razzle Weakness',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[],flags:[],peeve:['razzle'],
     short:'RAZZLE WEAK',color:'#ffe27a',weight:7,
@@ -266,8 +267,9 @@ const B3_STATUS={
     short:'FORT',color:'#c9d8f0',weight:6,desc:'Pillow fort with Lamby and Backup Lamby on lookout: this family member cannot be pushed back on the turn bar.'},
   // "Bring a Jacket!" Ward: 20% of Max HP back in all over 3 turns (7% a turn: my call, the spec says "20% HP regen (3t)"), and the
   // first knock-out is held at 1 HP. The `survive` flag is used up the first time it saves someone; the regen goes on.
-  jacket:{id:'jacket',name:'Extra Jacket',kind:'buff',group:null,dur:{n:3,unit:'turn'},mods:[],flags:['survive'],regen:.07,
-    short:'JACKET',color:'#8fe3a6',weight:7,desc:'Deedee bundled them in an extra jacket: heals a little at the start of each turn, and the first hit that would knock them out leaves them on 1 HP.'},
+  // v12kitsb: Warm-Blanket Triage Ward (spec v12.1 4.4, Replaced) keeps this id: 10% regen a turn for 3 turns (was 7%), and the first knock-out held at 1 HP.
+  jacket:{id:'jacket',name:'Warm Blanket',kind:'buff',group:null,dur:{n:3,unit:'turn'},mods:[],flags:['survive'],regen:.10,
+    short:'BLANKET',color:'#8fe3a6',weight:7,desc:'Wrapped in a warm hospital blanket with a triage band on: heals 10% of Max HP at the start of each turn, and the first hit that would knock them out leaves them on 1 HP.'},
   // ---- Enemy statuses: chapters 2 to 4 (stage 11, bestiary v11 section 2) ----
   // Starting evasion buffs: each is jitterflight under its own name (20% Evasion, 2 turns, can be stripped).
   paper_swirl:{id:'paper_swirl',name:'Paper Swirl',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'eva',kind:'paperSwirl',v:.20}],flags:[],
@@ -661,4 +663,45 @@ Object.assign(B3_STATUS,{
   // Stage 22, chapter 20 (The Collector): Shutter Blade Snap.
   shutter_cut:{id:'shutter_cut',name:'Shutter Cut',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'def',kind:'shutterCut',v:-.25}],flags:[],
     short:'DEF DOWN',color:'#c8a040',weight:5,desc:'The shutter blade came down across you: 25% less Defense.'}
+});
+
+// v12.1 Stage A part b (build v12kitsb): the statuses the new and marked moves of Tom, Grace, Rose and Deedee put on (spec v12.1 section 4).
+// Each is its own stacking kind, so it multiplies with any other cut. Durations are the spec's; "2t" is 2 of the carrier's turns.
+Object.assign(B3_STATUS,{
+  bag_bash:{id:'bag_bash',name:'Bag Bashed',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'atk',kind:'bagBash',v:-.20}],flags:[],
+    short:'ATK DOWN',color:'#f2c94c',weight:5,desc:'Flattened by Tom\u2019s overstuffed roller bag: 20% less Attack.'},
+  walkthrough:{id:'walkthrough',name:'Walkthrough',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'def',kind:'walkthrough',v:-.20}],flags:[],
+    short:'DEF DOWN',color:'#ffe27a',weight:5,desc:'Tom found its page in the strategy guide: 20% less Defense.'},
+  proof_steam:{id:'proof_steam',name:'Proofing Steam',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'spd',kind:'proofSteam',v:-.15}],flags:[],
+    short:'SLOW',color:'#ffb27a',weight:4,desc:'Warm, sleepy steam from the proofing drawer: 15% slower.'},
+  brulee_crust:{id:'brulee_crust',name:'Burnt Sugar',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'def',kind:'brulee',v:-.20}],flags:[],
+    short:'DEF DOWN',color:'#d9893a',weight:5,desc:'Torched while it was Toasty: a brittle sugar crust, 20% less Defense.'},
+  mochi_glare:{id:'mochi_glare',name:'Glitter Eyes',kind:'debuff',group:null,dur:{n:1,unit:'turn'},mods:[{stat:'acc',kind:'mochiGlare',v:-.15}],flags:[],
+    short:'GLITTER',color:'#ffe27a',weight:4,desc:'Glitter from a mochi squishy in its eyes: each of its attacks has a 15% chance to miss.'},
+  blind_box_daze:{id:'blind_box_daze',name:'Holo-Card Shower',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'spd',kind:'blindBox',v:-.15}],flags:[],
+    short:'SLOW',color:'#c9a4f5',weight:4,desc:'Buried in holo cards from a blind box: 15% slower.'},
+  scissor_snip:{id:'scissor_snip',name:'Snipped',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'def',kind:'scissorSnip',v:-.20}],flags:[],
+    short:'DEF DOWN',color:'#7ad1ff',weight:5,desc:'Paper zigzags snipped all around its armor: 20% less Defense.'},
+  sticker_eyes:{id:'sticker_eyes',name:'Googly Eyes',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'acc',kind:'stickerEyes',v:-.20}],flags:[],
+    short:'STICKERS',color:'#ff9ad5',weight:4,desc:'Covered in puffy stickers and googly eyes: each of its attacks has a 20% chance to miss.'},
+  isolation_pop:{id:'isolation_pop',name:'Popped',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'def',kind:'isolationPop',v:-.20}],flags:[],
+    short:'DEF DOWN',color:'#d7a4f5',weight:5,desc:'Caught by a three-count hip-hop pop: 20% less Defense.'},
+  gum_stuck:{id:'gum_stuck',name:'Bubble Gum',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'def',kind:'gumStuck',v:-.15},{stat:'spd',kind:'gumStuck',v:-.15}],flags:[],
+    short:'STICKY',color:'#ff8fc8',weight:5,desc:'Pink bubble gum all over its face: 15% less Defense and 15% slower.'},
+  cocoa_rush:{id:'cocoa_rush',name:'Cocoa Rush',kind:'buff',group:null,dur:{n:1,unit:'turn'},mods:[{stat:'spd',kind:'cocoaRush',v:.15}],flags:[],
+    short:'SPEED UP',color:'#c88a5a',weight:4,desc:'Hot cocoa and mini marshmallows: 15% faster for a turn.'},
+  snuggled:{id:'snuggled',name:'Snuggle Tuck',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'def',kind:'snuggled',v:.15}],flags:[],
+    short:'DEF UP',color:'#ffd6e8',weight:4,desc:'Tucked in a fleece blanket with Backup Lamby: 15% more Defense.'},
+  buzzed:{id:'buzzed',name:'Buzzed',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'def',kind:'buzzed',v:-.20}],flags:[],
+    short:'DEF DOWN',color:'#d7a4f5',weight:5,desc:'Still rattling from Nana\u2019s joy buzzer: 20% less Defense.'},
+  swabbed:{id:'swabbed',name:'Swabbed',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'atk',kind:'swabbed',v:-.15}],flags:[],
+    short:'ATK DOWN',color:'#7cc4f2',weight:5,desc:'Swabbed clean with an alcohol pad, and it stings: 15% less Attack.'},
+  bleached:{id:'bleached',name:'Bleached',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'def',kind:'bleached',v:-.15}],flags:[],
+    short:'DEF DOWN',color:'#e8f27a',weight:5,desc:'Splashed with lemon-bleach water from a toilet brush: 15% less Defense.'},
+  vacuumed:{id:'vacuumed',name:'Vacuumed',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'def',kind:'vacuumed',v:-.25}],flags:[],
+    short:'DEF DOWN',color:'#9db4d6',weight:5,desc:'Run over by Deedee\u2019s upright vacuum, with nothing to suck off: 25% less Defense.'},
+  well_done:{id:'well_done',name:'Well Done',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'atk',kind:'wellDone',v:-.15}],flags:[],
+    short:'ATK DOWN',color:'#ff8c5a',weight:5,desc:'Broiled until certain: 15% less Attack.'},
+  salmon_crit:{id:'salmon_crit',name:'Certain Salmon',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'crit',kind:'salmonCrit',v:.20}],flags:[],
+    short:'CRIT UP',color:'#ffb08a',weight:4,desc:'Stuffed with salmon cooked all the way through: 20% more Crit Rate.'}
 });

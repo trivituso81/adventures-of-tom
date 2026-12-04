@@ -892,3 +892,21 @@ Spec `claude/battle-spec-v12.1.md`. Handoff `docs/handoff/v12kitsa.md`.
 - **Migration:** `b3MigrateV12`, saved as `b3:{v:2,ruckus,reach}`; `b3ReachOfSave` reads the furthest chapter of an older save. Replaying an early chapter never lowers `reach`.
 - **SOON rows:** `soon:true`, no effects, no power; `b3Ladder` reports `built:false, soon:true`; `b3Kit` leaves them out; the Vibes page shows SOON.
 - Tests: `node tools/b3-sim.js check`, `python3 tools/b3_migrate_test.py`.
+
+## What Stage A part b holds (build `v12kitsb`, 2026-12-03)
+
+Spec `claude/battle-spec-v12.1.md` 4.1 to 4.4. Handoff `docs/handoff/v12kitsb.md`.
+
+- **Moves:** the 24 new moves of Tom, Grace, Rose and Deedee have their rules; no move of those four kits is SOON. The marked live moves follow section 4 (Replaced: Hold On It's Paused, Ultra-Rare Golden Squishy Share, Warm-Blanket Triage Ward, Lift Your Feet Vacuum Ram, Power-Washer Suds Tsunami; Updated: Million-Miler Widebody Flyover, Bao-Bun Squishy Pop, Triple-Threat Encore Finale, Backup-Lamby Bait & Switch). Their statuses are the last block of `data/b3-status.js`.
+- **Seams added (engine/b3-ops.js, no new op):**
+
+| Seam | What it does | Used by |
+|---|---|---|
+| `to:'backFoe'` (b3Who) | The monster standing in the Back row in the lowest slot, wherever the act was aimed | Gate-Podium Mic Change |
+| `room:true` on the `row` op | Moves a monster only into a row with a free place (`B3_RULES.add.room`: 3 Front, 2 Back) | Gate-Podium Mic Change |
+| `give:'<to>'` on the `steal` op | The stolen buffs go to that unit (any b3Who target) instead of the actor | Nana's Joy-Buzzer High-Five (`randomAlly`) |
+| `when:'notStripped'` | The effect runs only if no strip in this action took anything off (`B3_EFFECT_WHEN`) | "Lift Your Feet!" Vacuum Ram's Vacuumed |
+
+- **Order matters once:** an `upgrade` placed before the `damage` effect reads the target as it was before the hit (Pastry-Torch Creme Brulee: Burnt Sugar only on a monster that was already Toasty).
+- **Test unit:** `B3_PLAIN_SKILLS` in `engine/b3-core.js` names the two Skills of the bare `cfg.plain` unit for every member (the v11 pairs), so new Skill 2s do not change the stage 1 to 3 rule tests.
+- Tests: `node tools/b3-sim.js check` (its group `tools/b3-check-v12b.js`).

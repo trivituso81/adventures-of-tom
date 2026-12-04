@@ -3,8 +3,8 @@
  "counts": {
   "manifestMoves": 123,
   "matched": 121,
-  "gameFamilyMoves": 121,
-  "gameMovesWithNoManifestEntry": 0,
+  "gameFamilyMoves": 145,
+  "gameMovesWithNoManifestEntry": 24,
   "libraryAssets": 37,
   "effectNamesUsed": 277
  },
@@ -12,7 +12,32 @@
   "univ-double-team: Double Team",
   "univ-full-ruckus: Full Family Ruckus"
  ],
- "gameMovesWithNoManifestEntry": [],
+ "gameMovesWithNoManifestEntry": [
+  "alcohol_swab_wipe",
+  "backup_lamby_snuggle_tuck",
+  "broiled_until_certain_salmon",
+  "cherry_cup_liquid_medicine",
+  "four_player_couch_co_op",
+  "gate_podium_mic_change",
+  "giant_bubble_gum_pop",
+  "hip_hop_isolation_pop",
+  "lamby_floor_is_lava",
+  "mystery_blind_box_unbox",
+  "nanas_joy_buzzer_high_five",
+  "overhead_bin_bag_bash",
+  "pastry_torch_creme_brulee",
+  "piping_hot_cocoa_splash",
+  "proofing_drawer_warmth",
+  "rubber_snake_toss",
+  "safety_scissor_trim",
+  "showstopper_ringmaster_belt",
+  "sparkle_gel_mochi_bounce",
+  "sticker_book_collage_bomb",
+  "strategy_guide_bookmark",
+  "toilet_brush_bleach_blitz",
+  "tupperware_leftover_pack",
+  "twisted_towel_laundry_snap"
+ ],
  "moves": [
   {
    "manifestId": "tom-ff-basic",

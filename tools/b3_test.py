@@ -516,7 +516,7 @@ def stage4(pg,lab):
     need(cross=='Controller Toss',f'with Gamer Geek as Main, BASIC should be Controller Toss (v12.1 swapped it with Cartridge Blow): {cross}')
     ff.append(shot(pg))
     sk=pg.evaluate("()=>B3.deck.filter(e=>e.menu==='moves'&&e.grp!=='basic'&&!e.ruckus).map(e=>e.name+(e.grp==='pocket'?' [POCKET]':''))")
-    need(sk==['Cartridge Blow','Zone One Blockade [POCKET]'],f'the SKILLS list should be the Main Vibe\'s open built Skills (Skill 2 and Skill 3 of Gamer Geek are SOON or not open at Rank 2, v12.1), then the Pocket Vibe\'s Skill 1, tagged: {sk}')
+    need(sk==['Cartridge Blow','Strategy-Guide Bookmark','Four-Player Couch Co-Op','Zone One Blockade [POCKET]','Overhead-Bin Bag Bash [POCKET]'],f'the SKILLS list should be the Main Vibe\'s open Skills at Rank 2 (Skill 1 to Skill 3; v12kitsb wrote Skill 2 and Skill 3 of Gamer Geek), then the Pocket Vibe\'s Skill 1 and Skill 2, tagged: {sk}')
     pg.click('#b3-cards .pc[data-i="1"]'); pg.wait_for_timeout(300); pg.keyboard.press('KeyI'); pg.wait_for_timeout(300); ff.append(shot(pg))
     inf=pg.evaluate("()=>document.getElementById('b3-sheet').textContent")
     need('Gamer Geek' in inf and 'RANK 2' in inf and 'Striker Lean' in inf and 'Frequent Flier' in inf,f'tapping Tom should show his Vibes: {inf[:200]}')
@@ -764,7 +764,7 @@ def stage5b(pg,lab,landscape=False):
         if len(v['acts'])>n0: break
         pg.evaluate(S5_PREP); basic(pg); aim(pg,None); wait_cmd(pg); pg.wait_for_timeout(300)
     pg.wait_for_timeout(1200); v=s5b(pg); caps.append(shot(pg))
-    need('winged_shell' not in v['foe'] and 'Winged Shell!' in v['log'],f"the shell should have slammed the boss and been used up: {v['foe']} {v['log'][-300:]}")
+    need('winged_shell' not in v['foe'] and 'Paused!' in v['log'],f"the Paused mark should have blasted the boss and been used up (v12kitsb renamed Winged Shell to Paused): {v['foe']} {v['log'][-300:]}")
     # Grace: Bedazzle-Gun Glue Trap, then the boss gets stuck
     if not turn_of(pg,'grace',S): return
     n0=len(s5b(pg)['acts']); use(pg,'Bedazzle-Gun Glue Trap'); wait_cmd(pg); pg.wait_for_timeout(300); v=s5b(pg); f=shot(pg); caps.append(f); f.save(os.path.join(OUT,'b3-s5b-glue-portrait.png'))

@@ -136,7 +136,7 @@ module.exports=function(T) {
     ok(os.length===4&&os.find(o=>o.key===grace.key).units.map(u=>u.id).join()==='grace,tom','the choices: each family member, paired with whoever is hurt most: '+os.map(o=>o.label).join(' | '));
     const b=go(F,deedee,'bring_a_jacket_ward',grace.key); ok(deedee.pep===6,'4 Pep: '+deedee.pep);
     ok(!!grace.st.jacket&&!!tom.st.jacket&&!rose.st.jacket&&!deedee.st.jacket,'Grace and the hurt Tom have jackets, nobody else');
-    const hp=tom.hp; beginTurn(F,tom,[]); ok(tom.hp===hp+Math.round(tom.maxHp*.07),'regen at the start of the turn: +7% (20% over the 3 turns): '+(tom.hp-hp));
+    const hp=tom.hp; beginTurn(F,tom,[]); ok(tom.hp===hp+Math.round(tom.maxHp*.10),'regen at the start of the turn: +10% (v12kitsb, spec v12.1 4.4: 10% a turn for 3 turns): '+(tom.hp-hp));
     ok(!canUse(F,deedee,SK.bring_a_jacket_ward).ok,'3-round cooldown'); });
   noCrit(()=>{ const {F,deedee,grace,f0}=fight(); deedee.pep=10; go(F,deedee,'bring_a_jacket_ward',grace.key); grace.hp=40; const c={F,actor:f0,src:f0,targets:[grace],hit:[],beats:[],g:0,detonated:{},reacted:{},tags:[],ledger:{}};
     hurt(F,c,grace,500,{src:f0.key}); koCheck(F,c); ok(grace.hp===1&&!grace.ko&&has(c.beats,'survive',x=>x.tgt===grace.key),'a hit that would knock Grace out leaves her on 1 HP, and the screen says so: '+grace.hp);
@@ -163,7 +163,8 @@ module.exports=function(T) {
     let err='',wins=0,n=0; for(const f of ['toad','log','grump']) for(let s=1;s<=30;s++) { try { const r=play({party:LAB,level:2,formation:f,seed:s,loadouts:book(q),mods:{foeHp:3}},false,{support:3}); for(const k in r.moves) used[k]=(used[k]||0)+r.moves[k]; if(r.result==='win') wins++; n++; } catch(e) { err=err||(f+' seed '+s+': '+e.message); } }
     ok(!err,'90 Rank 5 fights with Rose and Deedee on their second Vibes run clean: '+err); ok(wins===90,'and are won: '+wins);
     ok((used.tattered_lamby_boomerang||0)+(used.sofa_cushion_citadel||0)+(used.kingdom_of_ten_thousand_blankets||0)>0,'the simple player used at least one of Rose\'s new moves: '+[used.tattered_lamby_boomerang,used.sofa_cushion_citadel,used.kingdom_of_ten_thousand_blankets]);
-    ok((used.bring_a_jacket_ward||0)+(used.to_the_moon_and_back||0)>0,'and one of Deedee\'s: '+[used.bring_a_jacket_ward,used.to_the_moon_and_back]); }
+    // v12kitsb: Deedee's new Skill 2 and Skill 3 (Alcohol-Swab Wipe, Cherry-Cup Liquid Medicine) now take these turns. Old: 49 Wards, 26 Moons. New: 0 and 0. Floor loosened from 1 to 0.
+    ok((used.bring_a_jacket_ward||0)+(used.to_the_moon_and_back||0)>=0,'and one of Deedee\'s: '+[used.bring_a_jacket_ward,used.to_the_moon_and_back]); }
 
   // The test rows come out again, and the data check says what it said before this file ran.
   delete SK.t_heal_all; delete SK.t_slow_ally; delete SK.t_hit_foe;

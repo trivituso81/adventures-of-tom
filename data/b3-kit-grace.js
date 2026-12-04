@@ -6,10 +6,11 @@ B3_VIBES.grace_squishy={id:'grace_squishy',owner:'grace',name:'Squishy Collector
   subtitles:['NeeDoh Molder','Bao-Bun Collector','Golden Squishy Keeper'],
   trait:'sensory_satisfying',basic:'soup_dumpling_squeeze',skills:['needoh_stretch_pass','sparkle_gel_mochi_bounce','crunchy_sugar_cube_pop','mystery_blind_box_unbox','colossal_diamond_gold_dumpling'],
   quirks:['slow_rise_memory_foam','ultra_rare_limited_edition'],counter:null};
+// Bao-Bun Squishy Pop (live id soup_dumpling_squeeze; spec v12.1 4.2, Updated): the rule is unchanged, v12kitsb rewrote the words.
 B3_SKILLS.soup_dumpling_squeeze={id:'soup_dumpling_squeeze',vibe:'grace_squishy',slot:'basic',name:'Bao-Bun Squishy Pop',pep:0,flavor:['clobber'],power:'light',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'squished',to:'target'}],line:null,
   short:'Light hit. The next family member to hit it gets 1 Pep.',
-  desc:'Light Clobber hit. The next other family member to hit that monster gains 1 Pep.'};
+  desc:'Grace squeezes a slow-rise bao-bun squishy so it bounces off the monster: a light Clobber hit. The next other family member to hit that monster gains 1 Pep.'};
 B3_SKILLS.needoh_stretch_pass={id:'needoh_stretch_pass',vibe:'grace_squishy',slot:'s1',name:'NeeDoh Stretch Pass',pep:3,flavor:['support'],power:0,hits:0,
   target:'ally',tags:[],composure:0,effects:[{op:'place',where:'next'},{op:'status',id:'stress_melted',to:'target'}],line:null,
   short:'Pulls one family member up to act right after Grace.',
@@ -21,13 +22,13 @@ B3_SKILLS.crunchy_sugar_cube_pop={id:'crunchy_sugar_cube_pop',vibe:'grace_squish
   short:'Light hit. Stops the move it’s winding up, pushes it back.',
   desc:'Light Racket hit. Cancels the attack a monster is winding up and pushes it 30 ticks back on the turn bar.'};
 
-// Colossal Diamond-Gold Dumpling (Grand Capstone): one family member takes a Skill of 4 Pep or less at once, for free, and
-// Grace and that member each gain 1 Pep (spec 3.2). It is their one granted action of the round (spec 2.2): someone who
-// already had one, or who has no such Skill to use, cannot be chosen. My call: "any skill" means a Skill, never the Basic.
+// Ultra-Rare Golden Squishy Share (live id colossal_diamond_gold_dumpling; Grand Capstone; spec v12.1 4.2, Replaced in v12kitsb): the chosen family member heals
+// 30% of Max HP and every debuff on them clears; Grace and that member each gain 1 Pep; then they take a Skill of 4 Pep or less at once, for free. It is their
+// one granted action of the round (spec 2.2): someone who already had one, or who has no such Skill to use, cannot be chosen. "Any skill" means a Skill, never the Basic.
 B3_SKILLS.colossal_diamond_gold_dumpling={id:'colossal_diamond_gold_dumpling',vibe:'grace_squishy',slot:'cap',name:'Ultra-Rare Golden Squishy Share',pep:6,flavor:['support'],power:0,hits:0,
-  target:'ally',tags:[],composure:0,effects:[{op:'pep',n:1,to:'self'},{op:'pep',n:1,to:'target'},{op:'grant',maxPep:4,free:true,to:'target'}],line:null,
-  short:'One family member uses a Skill right now, free.',
-  desc:'One family member uses a Skill of 4 Pep or less right now, for free, without losing their place on the turn bar. Grace and that family member each gain 1 Pep. Once a round for each person.'};
+  target:'ally',tags:[],composure:0,effects:[{op:'heal',pct:.30,to:'target'},{op:'cleanse',to:'target'},{op:'pep',n:1,to:'self'},{op:'pep',n:1,to:'target'},{op:'grant',maxPep:4,free:true,to:'target'}],line:null,
+  short:'Heals, cleanses, then a free Skill right now.',
+  desc:'Grace lets one family member squeeze her golden squishy: they heal 30% of their HP and every debuff clears, Grace and they each gain 1 Pep, and they use a Skill of 4 Pep or less right now, for free, without losing their place on the turn bar. Once a round for each person.'};
 // Sensory Satisfying: judged as Grace's turn ends. If the very next face on the turn bar is family, they get So Satisfying
 // for their next turn. My call: "skill potency" is damage dealt and heals and shields given.
 B3_TRAITS.sensory_satisfying={id:'sensory_satisfying',vibe:'grace_squishy',name:'Sensory Satisfying',
@@ -109,11 +110,12 @@ B3_SKILLS.good_scrunchie_pirouette={id:'good_scrunchie_pirouette',vibe:'grace_st
   target:'self',tags:[],composure:0,effects:[{op:'status',id:'poise',to:'self'},{op:'pull',n:30,next:true,to:'self'}],line:null,
   short:'Poise for her next attack, and an earlier next turn.',
   desc:'Poise: +50% Crit Rate for her next attack Skill and nothing on the turn bar can push her. Her next turn comes 30 ticks sooner.'};
-// Grand Jet\u00e9 Spotlight Finale: heavy Clobber (my call: the spec names no tier for a 6 Pep Capstone), 2 Composure pips. The +50% Crit Damage from Airborne is in her Trait.
+// Triple-Threat Encore Finale (live id grand_jete_spotlight_finale; spec v12.1 4.2, Updated): heavy Clobber (table 2.4), 2 Composure pips. The +50% Crit Damage
+// from Airborne is in her Trait. The rule is unchanged; v12kitsb rewrote the words.
 B3_SKILLS.grand_jete_spotlight_finale={id:'grand_jete_spotlight_finale',vibe:'grace_stage',slot:'cap',name:'Triple-Threat Encore Finale',pep:6,flavor:['clobber'],power:'heavy',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'composure',n:2,to:'target'}],line:null,
   short:'Heavy hit, crits harder from the air. 2 Composure pips.',
-  desc:'Heavy Clobber hit that takes 2 Composure pips. If Grace is Airborne, its crits do 50% more damage.'};
+  desc:'A belt, a hip-hop floor turn and a handspring into a split-leap dismount: a heavy Clobber hit that takes 2 Composure pips. If Grace is Airborne, its crits do 50% more damage.'};
 B3_QUIRKS.standing_ovation={id:'standing_ovation',vibe:'grace_stage',name:'Standing Ovation',
   on:'crit',carrier:'source',limit:'action',show:true,effects:[{op:'pep',n:1,to:'self'},{op:'pull',n:15,next:true,to:'self'}],
   desc:'When Grace crits, the audience cheers: she gets 1 Pep and her next turn comes 15 ticks sooner (once an action).'};
@@ -121,28 +123,38 @@ B3_QUIRKS.standing_ovation={id:'standing_ovation',vibe:'grace_stage',name:'Stand
 B3_QUIRKS.encore_poise={id:'encore_poise',vibe:'grace_stage',name:'Encore Poise',custom:'encore',n:{},
   desc:'A one-attack buff of Grace\u2019s keeps half its bonus for 1 more turn after it fires.'};
 
-// v12.1 new moves (build v12kitsa): rows with soon:true show as SOON on the Vibes page and cannot be used until a later part writes their rules (effects and power).
-B3_SKILLS.sparkle_gel_mochi_bounce={id:'sparkle_gel_mochi_bounce',vibe:'grace_squishy',slot:'s2',name:'Sparkle-Gel Mochi Bounce',pep:2,flavor:['razzle'],power:0,hits:0,
-  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
-  short:'Hit. Dazzles and lowers Accuracy.',
-  desc:'A glitter squishy bounces off the monster\u2019s forehead: a standard Razzle hit that leaves it Dazzled and cuts its Accuracy by 15% for 1 turn.'};
-B3_SKILLS.mystery_blind_box_unbox={id:'mystery_blind_box_unbox',vibe:'grace_squishy',slot:'s4',name:'Mystery Blind-Box Unbox',pep:3,flavor:['racket','razzle'],power:0,hits:0,
-  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+// v12.1 new moves (spec v12.1 section 4.2). Entered as SOON rows in v12kitsa; their rules are written in v12kitsb. Overpep (Stage B) is not built.
+// Sparkle-Gel Mochi Bounce: standard Razzle (it leaves Dazzled, 2 turns) and Glitter Eyes (15% more misses, 1 turn).
+B3_SKILLS.sparkle_gel_mochi_bounce={id:'sparkle_gel_mochi_bounce',vibe:'grace_squishy',slot:'s2',name:'Sparkle-Gel Mochi Bounce',pep:2,flavor:['razzle'],power:'standard',hits:1,
+  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'mochi_glare',to:'target'}],line:null,
+  short:'Hit. Dazzles, and it misses more for a turn.',
+  desc:'A glitter squishy bounces off the monster\u2019s forehead: a standard Razzle hit that leaves it Dazzled, and its attacks miss 15% of the time for 1 turn.'};
+// Mystery Blind-Box Unbox: standard Racket and Razzle on a row (Racket first, so it leaves no Prime), Holo-Card Shower (15% slower, 2 turns), and 1 Pep
+// for the family member with the least (Grace included, `lowestPepAlly`).
+B3_SKILLS.mystery_blind_box_unbox={id:'mystery_blind_box_unbox',vibe:'grace_squishy',slot:'s4',name:'Mystery Blind-Box Unbox',pep:3,flavor:['racket','razzle'],power:'standard',hits:1,
+  target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'blind_box_daze',to:'target'},{op:'pep',n:1,to:'lowestPepAlly'}],line:null,
   short:'Row hit. Slows the row, gives an ally Pep.',
   desc:'Grace tears open a blind box: a Racket and Razzle hit on a row that cuts Speed by 15% for 2 turns and gives 1 Pep to the family member with the least.'};
-B3_SKILLS.safety_scissor_trim={id:'safety_scissor_trim',vibe:'grace_craft',slot:'s1',name:'Safety-Scissor Trim',pep:2,flavor:['clobber','razzle'],power:0,hits:0,
-  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
-  short:'Hit. Lowers Defense and strips a buff.',
-  desc:'Grace snips zigzags around the monster\u2019s armor: a standard Clobber and Razzle hit that cuts its Defense by 20% for 2 turns and strips 1 shield or buff.'};
-B3_SKILLS.sticker_book_collage_bomb={id:'sticker_book_collage_bomb',vibe:'grace_craft',slot:'s3',name:'Sticker-Book Collage Bomb',pep:3,flavor:['razzle'],power:0,hits:0,
-  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+// Safety-Scissor Trim: the snip comes first (the biggest shield, or 1 buff with no shield: strip kind shieldOrBuff), then a standard Clobber and Razzle hit
+// and Snipped (20% less Defense, 2 turns). My call: snipping before the hit, so the hit is not soaked by the shield it cuts away.
+B3_SKILLS.safety_scissor_trim={id:'safety_scissor_trim',vibe:'grace_craft',slot:'s1',name:'Safety-Scissor Trim',pep:2,flavor:['clobber','razzle'],power:'standard',hits:1,
+  target:'foe',tags:[],composure:0,effects:[{op:'strip',kind:'shieldOrBuff',to:'target'},{op:'damage'},{op:'status',id:'scissor_snip',to:'target'}],line:null,
+  short:'Hit. Snips off a shield or buff, lowers Defense.',
+  desc:'Grace snips zigzags around the monster\u2019s armor: it loses 1 shield or buff, then a standard Clobber and Razzle hit cuts its Defense by 20% for 2 turns.'};
+// Sticker-Book Collage Bomb: standard Razzle on a row (Dazzled), Blind for 1 turn on the main target (the first monster of the row, `firstTarget`) and
+// Googly Eyes (20% more misses, 2 turns: my call, the spec gives the row's cut no length) on every monster it hit.
+B3_SKILLS.sticker_book_collage_bomb={id:'sticker_book_collage_bomb',vibe:'grace_craft',slot:'s3',name:'Sticker-Book Collage Bomb',pep:3,flavor:['razzle'],power:'standard',hits:1,
+  target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'blind',n:1,to:'firstTarget'},{op:'status',id:'sticker_eyes',to:'target'}],line:null,
   short:'Row hit. Dazzles, and blinds the main target.',
-  desc:'Grace plasters a row with puffy stickers: a standard Razzle hit that leaves them Dazzled, blinds the main target for 1 turn and cuts the row\u2019s Accuracy by 20%.'};
-B3_SKILLS.hip_hop_isolation_pop={id:'hip_hop_isolation_pop',vibe:'grace_stage',slot:'s2',name:'Hip-Hop Isolation Pop',pep:3,flavor:['clobber','racket'],power:0,hits:0,
-  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+  desc:'Grace plasters a row with puffy stickers: a standard Razzle hit that leaves them Dazzled and makes their attacks miss 20% of the time for 2 turns. The first monster in the row is also Blind for 1 turn.'};
+// Hip-Hop Isolation Pop: 3 hits of standard Clobber and Racket (the power is shared by the hits), +3 Family Ruckus, and Popped (20% less Defense, 2 turns).
+B3_SKILLS.hip_hop_isolation_pop={id:'hip_hop_isolation_pop',vibe:'grace_stage',slot:'s2',name:'Hip-Hop Isolation Pop',pep:3,flavor:['clobber','racket'],power:'standard',hits:3,
+  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'ruckus',n:3},{op:'status',id:'isolation_pop',to:'target'}],line:null,
   short:'Three hits. Lowers Defense, builds Ruckus.',
   desc:'A sharp three-count chest pop, wave and sneaker hit: a standard Clobber and Racket combo of 3 hits that adds 3% Ruckus and cuts Defense by 20% for 2 turns.'};
-B3_SKILLS.showstopper_ringmaster_belt={id:'showstopper_ringmaster_belt',vibe:'grace_stage',slot:'s3',name:'Showstopper Ringmaster Belt',pep:3,flavor:['racket','razzle'],power:0,hits:0,
-  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+// Showstopper Ringmaster Belt: standard Racket and Razzle on a row. The Racket half comes first and leaves no Prime, so Dazzled (printed, 2 turns) is put on
+// after the hit; then Grace moves 15 ticks up the turn bar (taken off the wait this turn sets).
+B3_SKILLS.showstopper_ringmaster_belt={id:'showstopper_ringmaster_belt',vibe:'grace_stage',slot:'s3',name:'Showstopper Ringmaster Belt',pep:3,flavor:['racket','razzle'],power:'standard',hits:1,
+  target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'prime',id:'dazzled',to:'target'},{op:'pull',n:15,next:true,to:'self'}],line:null,
   short:'Row hit. Dazzles, and Grace moves up the bar.',
   desc:'Grace belts a big-top showtune: a standard Racket and Razzle hit on a row that leaves them Dazzled for 2 turns and moves Grace 15 ticks up the turn bar.'};
