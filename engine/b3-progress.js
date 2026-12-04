@@ -284,6 +284,12 @@ function b3AwardAll(book,vp) { const out={}; for(const id in book) if(b3HasKit(i
 // the rule its Trait states for building a counter. It builds while that Vibe is the Main Vibe, and also while it is the
 // Pocket Vibe if one of the Skills it brings reads the counter (the Skill row names it in `counter`). The Trait's other
 // bonuses stay with the Main Vibe, because the Trait itself does.
+// v12overpep: the Skills of a kit that may be Overpepped: a Core Skill (s1 to s4) with an Overpep row whose own Vibe is at the Rank that opens Overpep (the Main and the Pocket Vibe each count their own Rank).
+function b3OverList(L,vibes,skills) {
+  const need=B3_RULES.rankUnlock.overpep,ok=new Set();
+  for(const V of vibes) if(V&&b3VibeRank(L,V.id)>=need) for(const s of V.skills) ok.add(s);
+  return skills.filter(s=>ok.has(s)&&B3_SKILLS[s]&&B3_SKILLS[s].overpep&&B3_RULES.skillSlots.slice(0,4).includes(B3_SKILLS[s].slot));
+}
 function b3Kit(id,L) {
   if(b3IsFree(L.main)) return b3KitFree(id,L);
   const V=B3_VIBES[L.main],P=L.pocket?B3_VIBES[L.pocket]:null;
@@ -295,7 +301,7 @@ function b3Kit(id,L) {
   if(V.counter) counters.push(V.counter);
   if(P&&P.counter&&pocketSkills.some(s=>B3_SKILLS[s].counter===P.counter.id)) counters.push(P.counter);
   return {main:V.id,pocket:P?P.id:null,pocket2:null,basic:V.basic,skills:[...mainSkills,...pocketSkills],pocketSkills,trait:V.trait,traits:[V.trait],quirks:L.quirks.filter(Boolean),
-    lean:V.lean,row:b3RowOf(L),counters,rank:b3VibeRank(L,V.id)};
+    lean:V.lean,row:b3RowOf(L),counters,rank:b3VibeRank(L,V.id),overpep:b3OverList(L,[V,P],[...mainSkills,...pocketSkills])};
 }
 // Casual Mode's kit: no Skills of its own, so every Skill comes through the two Pocket Vibes (the Pocket rules apply to it: a Skill Lock covers
 // them); the Basic is the chosen one; every Trait of the member's Vibes is on, and so is each Vibe's Portable Counter (the Trait states how it
@@ -305,7 +311,7 @@ function b3KitFree(id,L) {
   const skills=[]; for(const v of [L.pocket,L.pocket2]) if(v) for(const s of open(B3_VIBES[v])) if(!skills.includes(s)) skills.push(s);
   const traits=ids.map(v=>B3_VIBES[v].trait),counters=ids.map(v=>B3_VIBES[v].counter).filter(Boolean);
   return {main:B3_FREELANCER,pocket:L.pocket||null,pocket2:L.pocket2||null,basic:L.basic||b3Basics(id)[0],skills,pocketSkills:skills.slice(),trait:traits[0],traits,quirks:L.quirks.filter(Boolean),
-    lean:null,row:b3RowOf(L),counters,rank:b3MaxRank()};
+    lean:null,row:b3RowOf(L),counters,rank:b3MaxRank(),overpep:b3OverList(L,[L.pocket,L.pocket2].map(v=>v&&B3_VIBES[v]),skills)};
 }
 // What a kit's Trait and equipped Quirks (those whose rule is written) put on a unit:
 //   listeners  flat rows for the hook bus (engine/b3-hooks.js). A row with `on` is one listener; a row with `listen:[...]` is

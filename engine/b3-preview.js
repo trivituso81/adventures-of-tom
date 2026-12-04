@@ -47,7 +47,7 @@ function b3Matchups(F,u,S) {
 // What using a move would do, read from the beats of a played copy.
 function b3Preview(F,u,id,optKey) {
   const C=b3Clone(F); C.preview=true;
-  const cu=b3Unit(C,u.key),isR=/^ruckus:/.test(id),S=isR?null:B3_SKILLS[id];
+  const cu=b3Unit(C,u.key),isR=/^ruckus:/.test(id),S=isR?null:b3SkillBy(id);
   const r=isR?b3Ruckus(C,cu,id.slice(7),optKey):b3Act(C,cu,id,optKey);
   if(!r.ok) return {ok:false,why:r.why};
   const P={ok:true,id,key:optKey,actor:u.key,name:isR?b3RuckusName(id.slice(7)):S.name,flavor:isR?[]:S.flavor.slice(),
@@ -122,11 +122,13 @@ function b3Recommend(F,u) {
     const P=b3Preview(F,u,id,key); if(!P.ok) return;
     const val=b3PreviewValue(F,u,P),sc=val.v-R.cost*cost+bonus;
     const why=val.why||(kind==='basic'?'Free, and it builds Pep.':val.dealt>0?'A strong hit right now.':val.helps?'This helps the family.':'');
-    if(!best||sc>best.sc+1e-9) best={skill:id,target:key,sc,why,kind};
+    if(!best||sc>best.sc+1e-9) best={skill:id,target:key,sc,why,kind,over:/~op$/.test(id)};
   };
   for(const S of b3Skills(F,u)) {
     if(!b3CanUse(F,u,S).ok) continue;
     for(const O of b3Options(F,u,S)) { if(O.no) continue; consider(S.id,O.key,b3Cost(F,u,S,O),S.slot==='basic'?R.basic:0,S.slot==='basic'?'basic':'skill'); }
+    // v12overpep (spec 2.7): when the game would Overpep the move it stars, it is asked about the Overpepped Skill too, and the answer says `over`.
+    if(b3RoseOver(F,u,S)) { const D=b3OverDerive(S),id=S.id+'~op'; if(b3CanUse(F,u,D).ok) for(const O of b3Options(F,u,D)) { if(O.no) continue; consider(id,O.key,b3Cost(F,u,D,O),0,'skill'); } }
   }
   if(!F.grant) for(const kind of ['full','double']) {
     const P=b3RuckusPlan(F,u,kind); if(!P.ok) continue;

@@ -66,6 +66,21 @@ function b3Who(F,c,to) {
   if(to==='firstTarget') { const t=c.targets[0]; return t&&b3Alive(t)?[t]:[]; }
   // v12kitsb. backFoe: one monster standing in the Back row (the lowest slot), wherever the act was aimed (Gate-Podium Mic Change calls it to the front).
   if(to==='backFoe') return b3Live(F,b3Other(c.actor.side)).filter(o=>b3EffRow(F,o)==='back').sort((x,y)=>x.slot-y.slot).slice(0,1);
+  // v12overpep: who the Overpep rows name. frontFoes: the monsters standing in Front. attackerNeighbors: the monsters beside the one that acted (a hook's c.src).
+  // actorNeighbor(s): the family member beside the actor (the lower slot), or all of them. nextAllies2: the two other family members due next on the turn bar.
+  // targetRow: the monsters in the same row as the first one chosen (it included); targetRowOthers: the rest of that row. backHexers: Back-row Hexers among the monsters reached.
+  // alliesBelowHalf: family members under half HP. foesWith:<id>: monsters wearing that status. targetsWith:<id>: those the act reached that wear it. targetsBuffed: those reached that carry a buff.
+  if(to==='frontFoes') return b3Live(F,b3Other(c.actor.side)).filter(o=>b3EffRow(F,o)==='front');
+  if(to==='attackerNeighbors') return c.src?b3Adjacent(F,c.src):[];
+  if(to==='actorNeighbors') return b3Adjacent(F,c.actor);
+  if(to==='actorNeighbor') return b3Adjacent(F,c.actor).sort((x,y)=>x.slot-y.slot).slice(0,1);
+  if(to==='nextAllies2') { const n=b3TurnOrder(F).filter(o=>o.side===c.actor.side&&o!==c.actor).slice(0,2); return n.length?n:[c.actor]; }
+  if(to==='targetRow'||to==='targetRowOthers') { const p=c.tgt||c.targets[0]; if(!p) return []; const r=b3EffRow(F,p); return b3Live(F,p.side).filter(o=>b3EffRow(F,o)===r&&(to==='targetRow'||o!==p)); }
+  if(to==='backHexers') return (c.didDamage?c.hit:c.targets).filter(t=>b3Alive(t)&&t.D&&t.D.role==='hexer'&&b3EffRow(F,t)==='back');
+  if(to==='alliesBelowHalf') return b3Live(F,c.actor.side).filter(o=>o.hp<o.maxHp*.5);
+  if(typeof to==='string'&&to.startsWith('foesWith:')) { const id=to.slice(9); return b3Live(F,b3Other(c.actor.side)).filter(o=>o.st[id]); }
+  if(typeof to==='string'&&to.startsWith('targetsWith:')) { const id=to.slice(12); return (c.didDamage?c.hit:c.targets).filter(t=>b3Alive(t)&&t.st[id]); }
+  if(to==='targetsBuffed') return (c.didDamage?c.hit:c.targets).filter(t=>b3Alive(t)&&Object.keys(t.st).some(id=>B3_STATUS[id].kind==='buff'));
   if(to==='target'||to==null) return c.tgt?[c.tgt]:(c.didDamage?c.hit.slice():c.targets.slice());
   throw new Error('Battle 3 effect target not built yet: '+to);
 }
@@ -118,7 +133,7 @@ const B3_OPS={
   strip(F,c,e) {
     if(e.kind==='hazard') {
       // (Only what the other side laid: a vessel of the family's own, TNB's Grand Amphora, stays.)
-      for(const hz of F.hazards.filter(h=>{ const o=b3Unit(F,h.src); return h.side===c.actor.side&&(!o||o.side!==c.actor.side); })) { F.hazards.splice(F.hazards.indexOf(hz),1); c.stripped=(c.stripped||0)+1;
+      for(const hz of F.hazards.filter(h=>{ const o=b3Unit(F,h.src); return h.side===c.actor.side&&(!o||o.side!==c.actor.side); }).slice(0,e.hazards||99)) { F.hazards.splice(F.hazards.indexOf(hz),1); c.stripped=(c.stripped||0)+1;
         c.beats.push({t:'hazardEnd',id:hz.id,side:hz.side,why:'strip',g:c.g}); b3Fire(F,'buffStripped',{src:c.actor,tgt:null,id:hz.id,hazard:true,g:c.g,c},c.beats); }
       return;
     }
@@ -153,9 +168,9 @@ const B3_OPS={
   heal(F,c,e) {
     let pct=typeof e.pct==='number'?e.pct:B3_RULES.heal[e.pct];
     // `perCounter` adds `add` for every point the actor has built of a Portable Counter; spend:true empties it when the action ends (Diaper-Bag Snack Drop).
-    if(e.perCounter) { const n=c.actor.counters[e.perCounter.counter]||0; pct+=e.perCounter.add*n; if(e.perCounter.spend&&n) (c.spend=c.spend||{})[c.actor.key+':'+e.perCounter.counter]=true; }
+    if(e.perCounter) { const n=e.perCounter.fixed!=null?e.perCounter.fixed:(c.actor.counters[e.perCounter.counter]||0); pct+=e.perCounter.add*n; if(e.perCounter.spend&&n&&e.perCounter.fixed==null) (c.spend=c.spend||{})[c.actor.key+':'+e.perCounter.counter]=true; }
     // Forty Years a Nurse (a one-off of the Trait row, `custom:'cleanBill'`): a share of the healing that goes past full HP becomes a shield.
-    const cb=c.actor.custom&&c.actor.custom.cleanBill;
+    const cb=e.cleanBill?{share:1,cap:.25}:c.actor.custom&&c.actor.custom.cleanBill;   // v12overpep: Cherry-Cup's Overpep turns all the overheal into a shield, up to 25% Max HP
     for(const t of b3Who(F,c,e.to)) { const want=e.flat!=null?Math.round(e.flat*(c.scale||1)):Math.round(t.maxHp*pct*b3Mult(c.actor,'healGiven',{F,c,a:c.actor,t,tgt:t,skill:c.skill})*(c.scale||1)),alive=b3Alive(t),got=b3Heal(F,t,want);   // battlecmd1: `flat` heals that many HP (a bag item), no giver bonus
       if(got) { c.beats.push({t:'heal',tgt:t.key,n:got,hp:t.hp,g:c.g}); b3Fire(F,'healed',{src:c.actor,tgt:t,n:got,g:c.g,c},c.beats); }
       if(cb&&alive&&want>got) { const sh=b3AddShield(F,t,Math.min((want-got)*cb.share,t.maxHp*cb.cap),{src:c.actor});
@@ -174,7 +189,7 @@ const B3_OPS={
   },
   // Stage 19. extend: a status the target already wears lasts n turns longer (Starter Splash on an ally, Investigative Scoop on a boss).
   extend(F,c,e) {
-    for(const t of b3Who(F,c,e.to)) for(const id of Object.keys(t.st)) { const S=B3_STATUS[id]; if(e.kind&&S.kind!==e.kind) continue; if(S.dur.unit==='permanent') continue; t.st[id].n+=e.n; c.beats.push({t:'extend',tgt:t.key,id,n:e.n,g:c.g}); } },
+    for(const t of b3Who(F,c,e.to)) for(const id of Object.keys(t.st)) { const S=B3_STATUS[id]; if(e.kind&&S.kind!==e.kind) continue; if(e.ids&&!e.ids.includes(id)) continue; if(S.dur.unit==='permanent') continue; t.st[id].n+=e.n; c.beats.push({t:'extend',tgt:t.key,id,n:e.n,g:c.g}); } },
   // swapBar: the actor and the target trade places on the turn bar (Backstage Pass, Fire Drill Shuffle).
   swapBar(F,c,e) {
     const a=c.actor; for(const t of b3Who(F,c,e.to||'target')) { if(t===a||!b3Alive(t)) continue; const w=a.wait; a.wait=t.wait; t.wait=w;
@@ -355,8 +370,8 @@ const B3_OPS={
   steal(F,c,e) {
     for(const t of b3Who(F,c,e.to)) { if(!b3Alive(t)) continue;
       const ids=Object.keys(t.st).filter(id=>B3_STATUS[id].kind==='buff'&&!B3_STATUS[id].noSteal).sort((a,b)=>B3_STATUS[b].weight-B3_STATUS[a].weight).slice(0,e.n||1);
-      for(const id of ids) { const s=t.st[id],w=(e.give&&b3Who(F,c,e.give)[0])||c.actor; b3EndStatus(F,t,id,'strip'); c.beats.push({t:'statusEnd',tgt:t.key,id,why:'strip',g:c.g});
-        b3AddStatus(F,w,id,{src:c.actor,n:s.n}); c.beats.push({t:'status',tgt:w.key,id,g:c.g});
+      for(const id of ids) { const s=t.st[id],ws=e.give==='allies'?b3Live(F,c.actor.side):[(e.give&&b3Who(F,c,e.give)[0])||c.actor]; b3EndStatus(F,t,id,'strip'); c.beats.push({t:'statusEnd',tgt:t.key,id,why:'strip',g:c.g});
+        for(const w of ws) { b3AddStatus(F,w,id,{src:c.actor,n:s.n}); c.beats.push({t:'status',tgt:w.key,id,g:c.g}); }   // v12overpep: give:'allies' copies the buff to the whole family
         c.stolen=(c.stolen||0)+1; b3Fire(F,'buffStripped',{src:c.actor,tgt:t,id,g:c.g,c},c.beats); } }
   },
   // tick (stage 9c, The Ghost One That Looks Back): every damage-over-time status of the chosen flavor on the chosen units ticks n times
@@ -421,7 +436,7 @@ const B3_OPS={
 //   stolen    a steal in this action took a buff;  notStolen  none did (No Take, Only Throw! then gives Nara the Attack bonus instead)
 //   targetDebuffed  a monster this action hit carries a debuff (Grip-Chicken Snap)
 //   notStripped  no strip in this action took anything off (v12kitsb: "Lift Your Feet!" Vacuum Ram cuts Defense instead when it finds no buff)
-const B3_EFFECT_WHEN=['targetBuffed','peeveHit','targetCharging','chargingBoost','crit','cleansed','stripped','notStripped','revived','notRevived','stolen','notStolen','targetDebuffed','mixHot','detonated','targetDebuffs2','actorSpiced'];
+const B3_EFFECT_WHEN=['targetBuffed','peeveHit','targetCharging','chargingBoost','crit','cleansed','stripped','notStripped','revived','notRevived','stolen','notStolen','targetDebuffed','mixHot','detonated','targetDebuffs2','actorSpiced','actorAirborne'];
 // c.scale below 1 (a rider held for the later hits of a multi-hit move, engine/b3-custom.js): only the ops whose size can be
 // cut run, at that share; an effect that cannot be split (1 Pep, a status) does not repeat.
 const B3_SCALABLE=['damage','splash','heal','shield'];
@@ -431,7 +446,7 @@ function b3RunEffects(F,c,effects) {
     if(e.needCounter&&!((c.actor.counters[e.needCounter.id]||0)>=e.needCounter.min)) continue;
     if(c.scale!=null&&c.scale<1&&!B3_SCALABLE.includes(e.op)&&!(c.bounce&&e.op==='status'&&B3_STATUS[e.id]&&B3_STATUS[e.id].kind==='buff')) continue;   // (a Tupperware bounce also carries a buff, whole)
     if(e.when) { if(!B3_EFFECT_WHEN.includes(e.when)) throw new Error('Battle 3 effect condition not built yet: '+e.when);
-      const hold=e.when==='notRevived'?!(c.revived>0):e.when==='notStripped'?!(c.stripped>0):e.when==='notStolen'?!(c.stolen>0):e.when==='targetDebuffed'?(c.hit||[]).some(t=>Object.keys(t.st).some(id=>B3_STATUS[id].kind==='debuff')):e.when==='detonated'?(c.hit||[]).some(t=>c.detonated&&c.detonated[t.key]):e.when==='targetDebuffs2'?(c.hit||[]).some(t=>Object.keys(t.st).filter(id=>['debuff','mark'].includes(B3_STATUS[id].kind)).length>=2):e.when==='actorSpiced'?!!c.actor.st.spiced_up:e.when==='targetBuffed'?(c.hit||[]).some(t=>Object.keys(t.st).some(id=>B3_STATUS[id].kind==='buff')):e.when==='peeveHit'?(c.hit||[]).some(t=>(c.ledger&&c.ledger[t.key]&&c.ledger[t.key].peeve)||(c.detonated&&c.detonated[t.key])):e.when==='targetCharging'?(c.hit||[]).some(t=>t.charge):e.when==='chargingBoost'?(c.hit||[]).some(t=>t.charge&&((c.ledger&&c.ledger[t.key]&&c.ledger[t.key].peeve)||(c.detonated&&c.detonated[t.key]))):(c[e.when]>0);   // stage 19: Supersonic Raspberry reads whether the monster is winding up an act, and whether this was a Pet Peeve hit or a Detonation
+      const hold=e.when==='notRevived'?!(c.revived>0):e.when==='notStripped'?!(c.stripped>0):e.when==='notStolen'?!(c.stolen>0):e.when==='targetDebuffed'?(c.hit||[]).some(t=>Object.keys(t.st).some(id=>B3_STATUS[id].kind==='debuff')):e.when==='detonated'?(c.hit||[]).some(t=>c.detonated&&c.detonated[t.key]):e.when==='targetDebuffs2'?(c.hit||[]).some(t=>Object.keys(t.st).filter(id=>['debuff','mark'].includes(B3_STATUS[id].kind)).length>=2):e.when==='actorSpiced'?!!c.actor.st.spiced_up:e.when==='actorAirborne'?!!c.actor.st.airborne:e.when==='targetBuffed'?(c.hit||[]).some(t=>Object.keys(t.st).some(id=>B3_STATUS[id].kind==='buff')):e.when==='peeveHit'?(c.hit||[]).some(t=>(c.ledger&&c.ledger[t.key]&&c.ledger[t.key].peeve)||(c.detonated&&c.detonated[t.key])):e.when==='targetCharging'?(c.hit||[]).some(t=>t.charge):e.when==='chargingBoost'?(c.hit||[]).some(t=>t.charge&&((c.ledger&&c.ledger[t.key]&&c.ledger[t.key].peeve)||(c.detonated&&c.detonated[t.key]))):(c[e.when]>0);   // stage 19: Supersonic Raspberry reads whether the monster is winding up an act, and whether this was a Pet Peeve hit or a Detonation
       if(!hold) continue; }
     fn(F,c,e); }
 }

@@ -7,6 +7,10 @@ const B3_RULES={
   // Timeline (spec 2.2). A wait is in ticks. Recovery Ticks = Base Recovery x 100 / Speed.
   round:100,                                  // a round is a 100-tick window; a divider sits at every multiple
   recovery:{basic:80,s1:100,s2:100,s3:100,s4:100,cap:120},  // Base Recovery by skill slot (v12.1 spec 2.1: s3 and s4 added)
+  // Overpep (v12.1 spec 2.1 and 2.3, build v12overpep): a Core Skill used with Overpep costs `pep` more, waits `rec` Base Recovery (an item with the mod stat 'overRec' may take some off:
+  // the Brass Light Meter of Stage D), and a skill that Overpep turns from one target into a row or all monsters uses `share` of its tier (a skill that is a row or all monsters to begin with stays at aoeShare).
+  // Rose Mode (spec 2.7) Overpeps its starred move by itself only for a Core Skill when the member holds `roseMinPep` or more Pep and `roseMinFoes` or more monsters stand.
+  overpep:{pep:2,rec:110,share:.75,roseMinPep:8,roseMinFoes:2},
   telegraph:80,                               // an enemy's announce turn (charge_up) uses this Base Recovery (my call: matches Big Glare and Inlet Submerge)
   startWait:{party:50,foe:75},                // opening waits, x 100 / Speed (architecture section 6)
   arrive:100,                                 // a revived family member rejoins the bar waiting this x 100 / Speed (spec 2.1's rule for arriving)
@@ -42,8 +46,8 @@ const B3_RULES={
   // v12.1 (spec 1.3 and 2.1, build v12kitsa): 60, 200, 420, 750 (live v11 was 60, 220, 450, 800).
   rankVp:[0,60,200,420,750],
   // The Rank that unlocks each part of a Vibe. The Trait, the Basic, Skill 1 and Skill 2 come at Rank 1 (v12.1: s3 at 2, s4 and Quirk A at 3).
-  // Overpep (Rank 2), stars (Rank 3) and forks (Rank 5) are later stages (v12overpep, v12ledger) and are not rules yet.
-  rankUnlock:{trait:1,basic:1,s1:1,s2:1,s3:2,s4:3,quirkA:3,cap:4,quirkB:5},
+  // Overpep opens at Rank 2 (`overpep`, v12overpep). Stars (Rank 3) and forks (Rank 5) are later stages (v12ledger) and are not rules yet.
+  rankUnlock:{trait:1,basic:1,s1:1,s2:1,s3:2,s4:3,quirkA:3,cap:4,quirkB:5,overpep:2},
   // The five Core Skill slots of a Vibe, in order; a Vibe's `skills` list is these slots then the Grand Capstone (last).
   skillSlots:['s1','s2','s3','s4','cap'],
   // Vibes unlock by chapter (v12.1 spec 1.2). `n` Vibes of a member's `B3_CAST[id].vibes` are open from the chapter, or from the story flag.

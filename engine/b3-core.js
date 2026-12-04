@@ -69,7 +69,7 @@ function b3PartyUnit(F,id,level,slot) {
   let K;
   if(cfg.plain) { const V=B3_VIBES[B3_PLAIN_VIBE[C.id]||C.vibes[0]]; K={main:V.id,pocket:null,basic:V.basic,skills:B3_PLAIN_SKILLS[C.id]?B3_PLAIN_SKILLS[C.id].slice():V.skills.filter(s=>B3_SKILLS[s]&&!B3_SKILLS[s].soon&&B3_SKILLS[s].slot!=='cap').slice(0,2),pocketSkills:[],trait:null,quirks:[],lean:null,row:B3_RULES.rowByLean[V.lean]||'front',counters:[],rank:2}; }
   else K=b3Kit(id,b3FixLoadout(id,(cfg.loadouts&&cfg.loadouts[id])||b3NewLoadout(id,cfg.rank)));
-  Object.assign(u,{id,name:C.name,level,row:(cfg.rows&&cfg.rows[id])||K.row,vibe:K.main,pocket:K.pocket,pocket2:K.pocket2||null,lean:K.lean,rank:K.rank,basic:K.basic,
+  Object.assign(u,{id,name:C.name,level,row:(cfg.rows&&cfg.rows[id])||K.row,vibe:K.main,pocket:K.pocket,pocket2:K.pocket2||null,lean:K.lean,rank:K.rank,overpep:K.overpep||[],basic:K.basic,
     skills:K.skills.slice(),pocketSkills:K.pocketSkills.slice(),trait:K.trait,traits:K.traits||(K.trait?[K.trait]:[]),quirks:K.quirks.slice(),pep:B3_RULES.pep.start});
   // Traits and Quirks listen on the hook bus (engine/b3-hooks.js), and so does the rule that builds a Portable Counter.
   // A Trait or Quirk may also carry mods (some with a `when`), a counter of its own, and the name of a one-off rule.
@@ -224,7 +224,7 @@ function b3OverBeats(F,beats,g) {
 //         skillFlavor:X: (ctx.skill) the move has flavor X (Load-Bearing Swing).  supportSkill: (ctx.skill) the move is a Support Skill: not a Basic,
 //         deals no damage and builds no counter of its own (b3IsSupport).  oncePerRound:key: counts the first time each round (b3Act marks it).
 //         tagsAny:[..]: the act in progress carries one of these tags (Drywall: melee or projectile; Cool-Mist: projectile or aoe), stage 10.
-const B3_TARGETS=['foe','ally','family','self','random_foes','all_foes','ko_ally','adjacent_allies','field','ally_pair','family_or_ko','foe_row','either'];
+const B3_TARGETS=['foe','ally','family','self','random_foes','all_foes','ko_ally','adjacent_allies','field','ally_pair','family_or_ko','foe_row','either','foe_front','whole_family'];
 const B3_MOD_WHEN=['flavorAny','phaseAtMost','flavor','notBasic','by','steppingIn','allySkill','peeveOrPrime','skillPep','tgtBelow','basic','shielded','aoe','skillFlavor','oncePerRound','supportSkill','tagsAny','skillId','pepAtLeast','attackerPips','has','attackerDebuffed','tgtWeak','allyStands','jumped','attackerFast'];
 // A foe's Pet Peeves right now: its own, plus any a status forces on it for a while (Masterpiece Portrait Makeover).
 function b3Peeves(u) {
@@ -292,7 +292,7 @@ const b3Sum=(u,stat,ctx)=>{ const M=b3Mods(u,stat,ctx); let s=0; for(const k in 
 const b3Mult=(u,stat,ctx)=>{ const M=b3Mods(u,stat,ctx); let m=1; for(const k in M) m*=Math.max(0,1+M[k]); return m; };
 // The Base Recovery of a move for the unit using it: the slot's number, times what its Quirks say about that kind of move
 // (stat 'moveRec': Ultra-Rare Limited Edition). Fatigue and the like change every Recovery and are applied in b3WaitFor.
-const b3MoveRec=(F,u,S)=>(S.rec!=null?S.rec:B3_RULES.recovery[S.slot])*b3Mult(u,'moveRec',{skill:S,F});   // a Skill may print its own Base Recovery in `rec` (Longboard Push & Carve)
+const b3MoveRec=(F,u,S)=>(S.over?Math.max(1,S.rec+b3Sum(u,'overRec'))*b3Mult(u,'moveRec',{skill:S,F}):(S.rec!=null?S.rec:B3_RULES.recovery[S.slot])*b3Mult(u,'moveRec',{skill:S,F}));   // v12overpep: an Overpepped Skill waits its own 110 (an item's `overRec` mod takes some off)   // a Skill may print its own Base Recovery in `rec` (Longboard Push & Carve)
 // Attack, Defense or Speed with every mod applied. A crack is a battle-long cut of base Defense, 25% at most in total (spec 2.4).
 // Pressed Against Your Shins (Nara, stage 9c, `custom:'shins'`): her Attack also grows by `share` of the Speed bonuses she wears (the
 // positive Speed mods of her statuses and Quirks, not her Lean).
@@ -496,6 +496,10 @@ function b3Options(F,u,S) {
   if(S.target==='foe_row') { const out=[];
     for(const row of ['front','back']) { const L=foes.filter(f=>b3EffRow(F,f)===row); if(L.length) out.push({key:'row:'+row,label:(row==='front'?'Front row: ':'Back row: ')+L.map(f=>f.name).join(', '),units:L}); }
     return out; }
+  // v12overpep: the whole family in one choice (Overpep widens a pair or a few allies to everyone; the user is in it).
+  if(S.target==='whole_family') return mates.length?[{key:'*',label:'The whole family',units:mates,ally:true}]:[];
+  // v12overpep: the Front Row (Overpep turns some one-target Skills into a sweep of the front); with nobody in Front the Back row is what stands.
+  if(S.target==='foe_front') { const fr=foes.filter(f=>b3EffRow(F,f)==='front'),L=fr.length?fr:foes; return L.length?[{key:'*',label:(fr.length?'Front row: ':'Back row: ')+L.map(f=>f.name).join(', '),units:L}]:[]; }
   if(S.target==='random_foes'||S.target==='all_foes') return foes.length?[{key:'*',label:S.target==='all_foes'?'All monsters':'Random monsters',units:foes}]:[];
   throw new Error('Battle 3 target kind not built yet: '+S.target);
 }
@@ -548,7 +552,7 @@ function b3AutoScore(F,u,S,O) {
         const p=Math.min(R.composure.capPerAction,(S.flavor.some(fl=>b3Peeves(t).includes(fl))?R.composure.peeve:0)+(det?det.pips:0)+(S.composure||0));
         sc+=p*3+(p>=t.pips?14:0); }
     } else {
-      sc+=O.units.reduce((s,t)=>s+per(t),0)/O.units.length*(S.target==='all_foes'||S.target==='foe_row'?O.units.length*R.aoeShare:1);
+      sc+=O.units.reduce((s,t)=>s+per(t),0)/O.units.length*(S.target==='all_foes'||S.target==='foe_row'||S.target==='foe_front'?O.units.length*(S.widened?R.overpep.share:R.aoeShare):1);
       // A move on every monster: buffs it strips, a floor it clears, the pips it should take, and a taunt while the family is hurt.
       for(const e of S.effects) if(e.op==='strip') {
         if(e.kind==='hazard') sc+=F.hazards.filter(h=>h.side===u.side).length*8;

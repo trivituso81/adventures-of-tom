@@ -23,8 +23,8 @@ const ROOT=path.dirname(__dirname);
 const DATA=['data/b3-rules.js','data/b3-gear.js','data/b3-status.js',
   ...fs.readdirSync(path.join(ROOT,'data')).filter(f=>/^b3-kit-.*\.js$/.test(f)).sort().map(f=>'data/'+f),
   ...fs.readdirSync(path.join(ROOT,'data')).filter(f=>/^b3-foes-.*\.js$/.test(f)).sort().map(f=>'data/'+f),
-  'data/b3-lab.js','data/b3-story.js'];
-const RULES=['data/move-specs.js','engine/b3-spec.js','engine/b3-core.js','engine/b3-progress.js','engine/b3-timeline.js','engine/b3-hooks.js','engine/b3-ops.js','engine/b3-last.js','engine/b3-custom.js','engine/b3-resolve.js','engine/b3-ruckus.js','engine/b3-preview.js','engine/b3-foe.js','engine/b3-script.js'];
+  'data/b3-overpep.js','data/b3-lab.js','data/b3-story.js'];
+const RULES=['data/move-specs.js','engine/b3-spec.js','engine/b3-core.js','engine/b3-progress.js','engine/b3-over.js','engine/b3-timeline.js','engine/b3-hooks.js','engine/b3-ops.js','engine/b3-last.js','engine/b3-custom.js','engine/b3-resolve.js','engine/b3-ruckus.js','engine/b3-preview.js','engine/b3-foe.js','engine/b3-script.js'];
 function load() {
   const ctx=vm.createContext({Math,JSON,Object,Array,String,Number,Error,console:{log(){},error(){}}});
   for(const f of [...DATA,...RULES]) vm.runInContext(fs.readFileSync(path.join(ROOT,f),'utf8'),ctx,{filename:f});
@@ -313,6 +313,8 @@ function check() {
   // Spec v12.1 Stage A part c (build v12kitsc): the new moves of TNB, Nara and Boppy, the Pizza King rules, the Planter and Cross-Country Story marks.
   require('./b3-check-v12c.js')({G,ok,near,play,noCrit});
   require('./b3-check-v12d.js')({G,ok,near,play,noCrit});
+  // Spec v12.1 Stage B (build v12overpep): Overpep, the pill's rules and the Overpep line of every Core Skill.
+  require('./b3-check-v12e.js')({G,ok,near,play,noCrit});
   console.log('CHECKS:',checks);
   console.log('FAILS:',JSON.stringify(fails,null,1));
   process.exit(fails.length?1:0);

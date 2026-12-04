@@ -254,10 +254,11 @@ function b3FindDetonation(t,flavor,a) {
 //   targetHas  the target carries one of `ids`
 //   tookHit    the attacker took or blocked a hit since its last turn ended (a burn tick is not a hit)
 // A bonus with grow:true is counted once for every hit of the move so far (hit 3 of a move gets three times `add`).
-const B3_CONDS=['targetHas','tookHit','targetDebuffs'];
+const B3_CONDS=['targetHas','tookHit','targetDebuffs','always'];
 function b3Cond(F,c,cond,t) {
   if(cond.if==='targetHas') return cond.ids.some(id=>t.st[id]);
   if(cond.if==='tookHit') return !!c.actor.hitSince;
+  if(cond.if==='always') return true;   // v12overpep: Cartridge Blow's Overpep always gets its bonus
   if(cond.if==='targetDebuffs') return Object.keys(t.st).filter(id=>['debuff','mark'].includes(B3_STATUS[id].kind)).length>=cond.min;   // stage 19: Compliments of the Chef (2 or more)
   throw new Error('Battle 3 condition not built yet: '+cond.if);
 }
@@ -362,11 +363,11 @@ function b3Interceptor(F,t) {
 // whoever `to` names and its beats stay in the part of the action it was set off in.
 function b3DamageOp(F,c,e) {
   const own=e.power!=null,S=own?{flavor:e.flavor,power:e.power,hits:e.hits||1,target:'foe'}:c.skill;
-  const a=c.actor,hits0=b3HitsOf(a,S),hits=a.side==='foe'&&b3HasFlag(a,'fumble')?1:hits0,all=own?!!e.aoe:(S.target==='all_foes'||S.target==='foe_row');
+  const a=c.actor,hits0=b3HitsOf(a,S),hits=a.side==='foe'&&b3HasFlag(a,'fumble')?1:hits0,all=own?!!e.aoe:(S.target==='all_foes'||S.target==='foe_row'||S.target==='foe_front');
   const tier=typeof S.power==='number'?S.power:B3_RULES.power[S.power];
   // A move with `hitsBy`: its power is for `base` hits, and every hit past that adds `grow` of it (Criss-Cross Double-Under).
   const grow=S.hitsBy?1+S.hitsBy.grow*(hits-S.hitsBy.base):1;
-  const per=tier*grow*(all&&a.side==='party'?B3_RULES.aoeShare:1)/hits0/S.flavor.length*(c.scale||1);   // stage 19: a Fumbled monster (Mega Whoopee-Cushion Trap) lands only the first hit of a multi-hit act
+  const per=tier*grow*(all&&a.side==='party'?(S.widened?B3_RULES.overpep.share:B3_RULES.aoeShare):1)/hits0/S.flavor.length*(c.scale||1);   // stage 19: a Fumbled monster (Mega Whoopee-Cushion Trap) lands only the first hit of a multi-hit act
   if(own) { for(let h=0;h<hits;h++) for(const t of b3Who(F,c,e.to).filter(b3Alive)) b3Hit(F,c,t,per,S.flavor,e,!all); return; }
   c.didDamage=true;
   if(a.side==='foe'&&b3VesselTake(F,c)) { c.g='post'; return; }   // a vessel on the family's floor soaked the whole act
@@ -396,7 +397,9 @@ function b3DamageOp(F,c,e) {
 function b3Act(F,u,skillId,optKey) {
   const G=F.grant&&F.grant.key===u.key?F.grant:null;
   if(F.grant&&!G) F.grant=null;   // someone else is acting: the door is closed
-  const S=B3_SKILLS[skillId];
+  const S=b3SkillBy(skillId);
+  if(!S) return {ok:false,why:'That move is not built yet.'};
+  if(S.over) { const why=b3OverWhy(F,u,B3_SKILLS[S.overOf]); if(why) return {ok:false,why}; }   // v12overpep: Overpep is open, paid for and has someone to hit
   if(G&&!b3GrantSkills(F,u,G).includes(S)) return {ok:false,why:'That is not a Skill '+u.name+' can take for free right now.'};
   const can=b3CanUse(F,u,S);
   if(!can.ok) return {ok:false,why:can.why};
@@ -409,7 +412,7 @@ function b3Act(F,u,skillId,optKey) {
   if(u.custom&&u.custom.mailbox&&['s1','s2','s3','s4','cap'].includes(S.slot)) u.lastSkill=S.id;   // "The Mailbox Moved": counters copy this Skill (engine/b3-custom.js)
   F.grant=null;
   const c={F,actor:u,src:u,skill:S,rec,targets:O.units.slice(),hit:[],beats,g:'pre',detonated:{},reacted:{},tags:S.tags||[],ledger:{}};
-  beats.push({t:'act',src:u.key,id:S.id,name:S.name,flavor:S.flavor,shape:S.shape||((S.target==='either'&&O.ally)?'give':msShapeOf(S.id)||'strike'),hits:b3HitsOf(u,S),tgts:O.units.map(t=>t.key),free:!!G,g:'pre'});
+  beats.push({t:'act',src:u.key,id:S.id,name:S.name,flavor:S.flavor,shape:S.shape||((S.target==='either'&&O.ally)?'give':msShapeOf(S.id)||'strike'),hits:b3HitsOf(u,S),tgts:O.units.map(t=>t.key),free:!!G,over:!!S.over,g:'pre'});
   if(cost) { b3Pep(F,u,-cost,'cost'); beats.push({t:'pep',tgt:u.key,n:-cost,pep:u.pep,g:'pre'}); }
   if(S.slot==='basic') { const got=b3Pep(F,u,B3_RULES.pep.basic,'basic'); if(got) beats.push({t:'pep',tgt:u.key,n:got,pep:u.pep,g:'pre'}); }
   b3Fire(F,'actionDeclared',{src:u,g:'pre'},beats);
