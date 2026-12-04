@@ -20450,18 +20450,6 @@
     "c-probe-opus",
     "c-probe-sonnet-high"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukG9K6Rpr6n2qBhKfoJ",
-   "title": "Recast and baker pages: key boxes",
-   "first": "2026-11-20T16:30:36-08:00",
-   "last": "2026-11-20T16:41:19-08:00",
-   "tags": [
-    "keysecrets5"
-   ],
-   "cards": [
-    "c-keysecrets5"
-   ]
   }
  ],
  "seen": {
@@ -20603,8 +20591,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "e05c4b42ca94121da1b6ae6b8fae74164f6c71c2",
- "synced_at": "2026-12-04T16:41:11+00:00",
+ "synced": "8c852fa61792483b217b0709f7c77a8099ce59e7",
+ "synced_at": "2026-12-04T16:42:13+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
