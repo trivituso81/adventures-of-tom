@@ -8539,15 +8539,35 @@
    "note": "Your own video",
    "cap": 0,
    "at": "2026-12-04T22:10:22Z",
-   "state": "checking",
-   "since": "2026-12-04T22:10:41Z",
+   "state": "done",
+   "since": "2026-12-04T22:10:57Z",
    "run": 47435597704,
    "fal": null,
    "tries": 1,
-   "cost": 0,
+   "cost": 0.0,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "js": "takes/body-tom-hit/t2.js",
+    "img": "takes/body-tom-hit/t2.webp",
+    "frames": 20,
+    "kb": 312,
+    "words": "0 to 38 step 2, 1.5x",
+    "gate": {
+     "hold": true,
+     "reasons": [
+      "hit_no_stumble: the body moves back only 3% of the height (should stumble backwards)"
+     ],
+     "faults": [
+      "hit_no_stumble"
+     ],
+     "vision_ran": false,
+     "spent": 0.0,
+     "error": null,
+     "words": "The clip gate flags this take: hit_no_stumble: the body moves back only 3% of the height (should stumble backwards)."
+    },
+    "n": 2
+   },
    "use": null,
    "left": false,
    "dry": false,
