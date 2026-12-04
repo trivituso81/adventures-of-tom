@@ -1082,6 +1082,8 @@ Rules for every stage: the bestiary and every monster number stay as they are (o
 | E | c-v12bonds, `v12bonds` | Bond ranks and the fast track, Combo Attack and flavors, the 45 riders and 45 auras, titles with the recorded skins untouched, the new pip caps, the finisher clip lookup. | All 45 pairs fire in the Battle Lab at each Bond rank with no clip missing; the 26 skins still play their lines. |
 | Later, not carded | | A bestiary v12 and a simulator pass, after the chapter scripts are rewritten. | |
 
+**Chaining (Tom, 2026-12-03: "make B start automatically after A").** Stage A is started by Tom's paste and stays at high effort, so it cannot be automatic. Its final part creates the Stage B card with `auto: true`, lane Claude, model Claude Sonnet 5.5 at medium effort, and `blocks` set so it waits on c-v12kits. When c-v12kits ships, the board job starts B by itself (chainstart1 in `tools/board_sync.py`). Stage B's route is checked in its own prompt before the card is made. Stages C to E are chained the same way, each to the card before it, but only when their routes are Sonnet medium; otherwise Tom starts them by hand.
+
 ## 7. Ids: the spec against the live data
 
 Facts read from `data/b3-kit-*.js` and `data/b3-tombo-skins.js` on main 048c1e3. An id never changes when a name does.
