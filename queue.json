@@ -3307,15 +3307,43 @@
    "note": "",
    "cap": 0,
    "at": "2026-12-04T22:41:32Z",
-   "state": "checking",
-   "since": "2026-12-04T22:41:52Z",
+   "state": "done",
+   "since": "2026-12-04T22:41:57Z",
    "run": 47440404562,
    "fal": null,
    "tries": 1,
    "cost": 0,
    "why": "",
    "do": "",
-   "result": null,
+   "result": {
+    "path": "startpics/tom-hero.png",
+    "mirrored": false,
+    "own": true,
+    "checks": [
+     {
+      "id": "magenta",
+      "ok": true,
+      "say": "the background is flat magenta (FF00FF is asked for)"
+     },
+     {
+      "id": "flat",
+      "ok": true,
+      "say": "the edges are clear (98.6 percent background)"
+     },
+     {
+      "id": "inside",
+      "ok": true,
+      "say": "the whole figure is inside the frame (smallest margin 0.8 percent of the picture)"
+     },
+     {
+      "id": "tall",
+      "ok": true,
+      "say": "the figure is 98 percent of the picture height (at least 60)"
+     }
+    ],
+    "main": false,
+    "note": "The see-through background was filled with flat magenta."
+   },
    "use": null,
    "left": false,
    "dry": false,
