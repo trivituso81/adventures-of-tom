@@ -11,6 +11,10 @@ Card c-v12ledger, Stage C. Spec `claude/battle-spec-v12.1.md` 0.4, 1.3, 1.4, 1.5
 - **Fights:** the simple player wins about 5 to 12 percent faster at Ranks 3 and 5 (stars and Path A); no check asserts those numbers and no monster number moved (numbers in the handoff).
 - **Checks:** `tools/b3-check-v12f.js` (213 checks), `tools/b3-check-v12f-paths.js`, `tools/b3_ledger_test.py` (the list, the pennant, the Vibes page, the save); `tools/b3_test.py` stage 21 and the golden test's Casual Mode check were rewritten for the new shape. The Battle Guide's rules text names the Extra Vibes Picker, Casual Mode, stars and paths.
 
+## board-reservecard (2026-12-04): New card for Tom's Reserve Card Flex video bundle
+
+New Claude card c-reservecard1 (Battle Animations): replace Lounge Pass Flex's single clip with the 7-state Reserve Card Flex timeline. Board only, no game files changed.
+
 ## v12overpep (2026-12-04): Battle spec v12.1 Stage B: Overpep, a pill on the move's scroll that spends 2 more Pep for a wider or stronger version of any Core Skill
 
 Card c-v12overpep, Stage B. Spec `claude/battle-spec-v12.1.md` 2.1, 2.3, 2.7 and the Overpep line of each Core Skill in section 4; handoff `docs/handoff/v12overpep.md`.
