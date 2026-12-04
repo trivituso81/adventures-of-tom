@@ -3105,12 +3105,11 @@
     "n": 3
    },
    "use": {
-    "state": "applying",
+    "state": "live",
     "at": "2026-12-04T23:25:24Z",
-    "since": "2026-12-04T23:25:24Z",
-    "build": "",
-    "why": "",
-    "run": 47446814763
+    "since": "2026-12-04T23:31:40Z",
+    "build": "guideuse-47446814763",
+    "why": ""
    },
    "left": false,
    "dry": false,
