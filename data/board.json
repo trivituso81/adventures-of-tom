@@ -16146,7 +16146,7 @@
    "title": "Try a new chapter 1 script from the three new documents",
    "theme": "Story and Dialogue",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "blocks": [],
    "created": "2026-12-03",
    "changed": "2026-12-03",
@@ -16172,6 +16172,10 @@
     {
      "d": "2026-12-03",
      "t": "Shipped as ch1redraft. Draft 3 written by the method v2 loop: 46 exchanges in round 1 (39 picked, 7 rejected, most for copying), then rounds 2 and 3 for the gaps. Calls: recorded intro not reused (card rule); twos shown, not named; Boppy's flicker is silent action; TNB's mid-chase text dropped (it spent chapter 2's opening); the muffin count rides a three-per-leg wrapper trail; the built scene 2b would be replaced by a new optional Aunt Ellie trigger. Length is under the playbook's 95 to 115 because the reviewer rejected every line whose only job was length; the reviewer's Cut first list takes it to 59. Joke share about 42 percent, over the one-in-three target."
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Shipped as ch1redraft: A trial chapter 1 script written from the three new story documents, next to the locked chapter 1; nothing in the game changed"
     }
    ],
    "prompt": {
@@ -16182,7 +16186,8 @@
     "model": "Claude Opus 5.5 (row D: game dialogue and humor, judged by taste)",
     "effort": "high (a whole chapter written from scratch; one session can hold it)",
     "text": "Write a new draft of the chapter 1 script of The Adventures of Tom, from scratch, as a trial of three new planning documents. Do not build it into the game and do not change claude/story-ch01.md or any file in engine/ or data/ (except the board card). Chapter 1 is built, Tom has played it and he cut and reworded about 20 of its lines himself; that locked chapter stays the live one until Tom decides otherwise. Your file is a candidate he can compare with it.\n\nBOARD: your card is c-ch1redraft (Claude lane, tag ch1redraft, Opus 5.5, effort high). If it already exists on main, use it and do not make a second one. Your first push is the commit \"board: start c-ch1redraft\".\n\nREAD FIRST (repo): CLAUDE.md; claude/story-next.md; claude/story-method-v2.md; claude/story-line-rules.md (rules 1 to 16 and \"The red pen pass\"); claude/tom-line-edits.md (his 20 chapter 1 edits are the humor guide, read them before writing a single joke); claude/voice-tag-style.md; claude/story-benchmark.md; claude/story-engine-capabilities.md; claude/story-thread.md (canon, it wins over everything else); claude/story-ch02-pitches.md (the pitch format); claude/story-ch02-draft4.md and claude/story-ch09-draft1.md if present (the format and tone to match); claude/voice-studio.md. Then the three new documents, which Tom wrote with an outside AI: claude/ch1-redraft-playbook.md (micro-scene structure: about 15 to 18 triggers of 4 to 8 lines, six thresholds, the four-beat volley, pair table), claude/ch1-redraft-blueprint.md (the five layers, the 85/15 braided episode rule, lock tiers) and claude/ch1-redraft-core-story.md (the emotional pillars and the upgrades: two-directional FOMO, Tom's three seconds of temptation is for chapter 18, the phone photo ritual, Boppy's first slowing flicker, Grace's list, TNB's Kintsugi gold, Rule of Twos as the moral spine). Treat those three as proposals from outside the project: story-thread.md and the line rules win wherever they disagree, and a claim about what a file contains is checked against the file before you rely on it. Read claude/story-ch01.md ONLY for events, places, the boss and what is built. Never reuse, reword or lightly adapt any of its dialogue.\n\nVoice Studio (the humor engine): read the live database with the artifact tools, slug 5b10727d-815c-473e-9bd4-38498079edde, collections voices and pairs plus the doc config/global. Use every speaker's sliders, signature moves, running bits, never/always rules and pair rules. TNB is written at Energy 3 (the database still says 1).\n\nSTEPS\n1. Write claude/story-ch01-pitches.md as a table like the chapter 2 pitches: the six thresholds of the playbook mapped to this chapter's real map, about 15 triggers, what happens, the one funny thing in each, which Core Story seed (if any) the trigger plants, and a \"what I am deliberately not doing\" list. Chapter 1 plants only what chapter 1 can honestly plant: Tom's two coasts, one private flicker for Boppy, Grace's list, the Rule of Twos. It does not carry chapter 18's temptation scene.\n2. Write the dialogue with the method v2 loop: at least 3 candidates per exchange, each joke built from a named move's mechanism plus this scene's own content (never copy an approved sample or a line from story-ch01.md). Then a SEPARATE reviewer agent with fresh context scores every candidate against line rules 1 to 16, the speaker's Never rules, the benchmark and Tom's edits. Rewrite rejected slots until they pass.\n3. Apply the line rules and Tom's edits WHILE writing, but do NOT run a separate red pen pass. Length: follow the playbook's 4 to 8 lines per trigger, and report the final line count next to the locked chapter 1 count. Where the playbook's length and Tom's cutting lessons pull apart, write the playbook length and list in the file the lines you would cut first, so Tom can see both.\n4. Assemble claude/story-ch01-draft3.md in the format of story-ch02-draft4.md: status header, what happens, what the family knows at the end, scenes with action lines and dialogue, delivery notes, voice scripts tagged by claude/voice-tag-style.md, a facts table. Action lines use only what claude/story-engine-capabilities.md allows; anything else is tagged NEW ART with its cost. Add a section \"Compared with locked chapter 1\": what the draft keeps, drops, adds and why, in a short table.\n5. End the file with a carry list for chapter 2, and a line on whether chapter 2's opening still fits.\n6. Add the docs/CHANGES.md heading, then python3 tools/ship.py ch1redraft. Add one Tom card (fyi, ask script) naming claude/story-ch01-draft3.md and the comparison section; run python3 tools/board_check.py. Set the card's `after` to that Tom card.\n\nTom may be present but is not required: make every call yourself and record each one in your file. PUSH: other sessions push at the same time; ship.py fetches and rebases. Never push conflict markers. END: write the result onto your card, then tell Tom in two lines what you did and which file to read. No em dashes anywhere. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-03"
   },
   {
    "id": "b-board-ch1redraft",
@@ -16259,8 +16264,10 @@
    "url": "https://claude.ai/code/session_01RXeukF6vTP3EWwsDooNEC5",
    "title": "Try a new chapter 1 script from the three new documents",
    "first": "2026-12-03T17:16:21-08:00",
-   "last": "2026-12-03T17:16:21-08:00",
-   "tags": [],
+   "last": "2026-12-03T17:55:10-08:00",
+   "tags": [
+    "ch1redraft"
+   ],
    "cards": [
     "c-ch1redraft"
    ]
@@ -24352,104 +24359,6 @@
     "c-alvarez",
     "t-alvarezplay"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDSFVbmbuiGhUt1pZJ",
-   "title": "Merge 13 new voice takes",
-   "first": "2026-11-20T01:51:14Z",
-   "last": "2026-11-20T01:55:05Z",
-   "tags": [
-    "takes1"
-   ],
-   "cards": [
-    "c-takes-2337ed"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukE8mJ9n4LpdvqgpDKT",
-   "title": "Pose sizes: walk stand frames, Grace, Rose, Deedee poses",
-   "first": "2026-11-20T01:12:39-08:00",
-   "last": "2026-11-20T01:54:22-08:00",
-   "tags": [
-    "posesizes"
-   ],
-   "cards": [
-    "c-posesizes"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCxabcwDEBWbVvd2mv",
-   "title": "Battle system stage 9c: Nara and Boppy kits, late joiners",
-   "first": "2026-11-20T01:13:56-08:00",
-   "last": "2026-11-20T01:52:59-08:00",
-   "tags": [
-    "b3s9c"
-   ],
-   "cards": [
-    "c-b3s9c"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukH4syNcCKR4tfmUd8W",
-   "title": "Install the approved chapter 1 pictures (empty counter, muffin pan, empty pan, papers, phone on seat)",
-   "first": "2026-11-20T01:49:21Z",
-   "last": "2026-11-20T01:49:21Z",
-   "tags": [
-    "cutpolish4b"
-   ],
-   "cards": [
-    "c-cutpolish4b"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGFwiBJp2ia8MCGBjn",
-   "title": "Cutscene polish phase 5: movement and listener reactions (cutpolish5)",
-   "first": "2026-11-20T01:48:15Z",
-   "last": "2026-11-20T01:48:15Z",
-   "tags": [],
-   "cards": [
-    "c-cutpolish5"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGnrZZnUF1s6ufzVfe",
-   "title": "Publishing speed, step 2: art/raw off the site",
-   "first": "2026-11-20T01:38:35Z",
-   "last": "2026-11-20T01:43:13Z",
-   "tags": [
-    "pubfast2",
-    "board-pagessource"
-   ],
-   "cards": [
-    "c-pubfast2",
-    "t-pagessource"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCgyEnHzinmUbTyX44",
-   "title": "Chapter 1 staging leftovers: Amy, Aunt Ellie, Gus and Bean",
-   "first": "2026-11-20T01:14:18-08:00",
-   "last": "2026-11-20T01:39:24-08:00",
-   "tags": [
-    "ch1leftovers"
-   ],
-   "cards": [
-    "c-ch1leftovers",
-    "c-amber14"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHJDQke3jpTcqvDBk6",
-   "title": "Test START on one real card (starttest)",
-   "first": "2026-11-20T01:28:08Z",
-   "last": "2026-11-20T01:30:12Z",
-   "tags": [
-    "starttest"
-   ],
-   "cards": [
-    "c-starttest",
-    "c-copydocs"
-   ]
   }
  ],
  "seen": {
@@ -24591,8 +24500,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "0f153c269ec3f38abbf2fa4c9bbab4222dd3ba6b",
- "synced_at": "2026-12-04T01:17:41+00:00",
+ "synced": "893324c52164ed8dee1200732d257e4d5777f72f",
+ "synced_at": "2026-12-04T01:56:02+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
