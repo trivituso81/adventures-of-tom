@@ -16213,29 +16213,6 @@
    "changed": "2026-12-03"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-03",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-03",
-   "changed": "2026-12-03"
-  },
-  {
    "id": "t-ch1redraft-read",
    "title": "Read the trial chapter 1 script (draft 3) and its comparison",
    "theme": "Story and Dialogue",
@@ -16257,6 +16234,29 @@
      "t": "Added by c-ch1redraft (build ch1redraft): the trial script written from Tom's three new documents is claude/story-ch01-draft3.md, with pitches, candidates and the fresh reviewer's verdicts beside it."
     }
    ]
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-03",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-03",
+   "changed": "2026-12-03"
   }
  ],
  "sessions": [
