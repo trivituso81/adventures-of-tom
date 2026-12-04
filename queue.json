@@ -8515,7 +8515,7 @@
    "run": 47435597704,
    "fal": null,
    "tries": 1,
-   "cost": 0.0,
+   "cost": 0,
    "why": "",
    "do": "",
    "result": {
@@ -8533,7 +8533,7 @@
       "blink_none"
      ],
      "vision_ran": false,
-     "spent": 0.0,
+     "spent": 0,
      "error": null,
      "words": "The clip gate flags this take: blink_none: no blink in the stretch the game loops (blinks in the whole video: none)."
     },
@@ -8564,7 +8564,7 @@
    "run": 47435597704,
    "fal": null,
    "tries": 1,
-   "cost": 0.0,
+   "cost": 0,
    "why": "",
    "do": "",
    "result": {
@@ -8582,7 +8582,7 @@
       "hit_no_stumble"
      ],
      "vision_ran": false,
-     "spent": 0.0,
+     "spent": 0,
      "error": null,
      "words": "The clip gate flags this take: hit_no_stumble: the body moves back only 3% of the height (should stumble backwards)."
     },
@@ -8593,6 +8593,35 @@
    "dry": false,
    "replay": "uploads/vid-body-tom-hit-t2-1796422219.mp4",
    "id": "v-body-tom-hit-t2",
+   "kind": "video",
+   "flip": false
+  },
+  "v-body-tom-guard-t4": {
+   "lane": "vid",
+   "anim": "body:tom:guard",
+   "who": "tom",
+   "take": 4,
+   "route": "own",
+   "prompt": "",
+   "promptRev": 0,
+   "start": "",
+   "note": "Your own video",
+   "cap": 0,
+   "at": "2026-12-04T22:11:22Z",
+   "state": "queued",
+   "since": "2026-12-04T22:11:22Z",
+   "run": 0,
+   "fal": null,
+   "tries": 0,
+   "cost": 0,
+   "why": "",
+   "do": "",
+   "result": null,
+   "use": null,
+   "left": false,
+   "dry": false,
+   "replay": "uploads/vid-body-tom-guard-t4-1796422279.mp4",
+   "id": "v-body-tom-guard-t4",
    "kind": "video",
    "flip": false
   }
