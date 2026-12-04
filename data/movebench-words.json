@@ -22,7 +22,7 @@
   "act": "Monster attack",
   "wind": "Wind-up",
   "state": "Body state",
-  "ruckus": "Family Ruckus"
+  "ruckus": "Super Tag Team"
  },
  "tier": {
   "basic": "Basic",
@@ -1961,13 +1961,13 @@
   "screen_right": "The edge behind the monster"
  },
  "ruckus": {
-  "owner": "Family Ruckus",
-  "double": "Double Team",
-  "full": "Full Family Ruckus",
+  "owner": "Super Tag Team",
+  "double": "Tag Team",
+  "full": "Full Super Tag Team",
   "hint": "Each member plays their own move, so there is no video here. The preview plays the spend with two members: the link first, then their two moves.",
   "video_note": "No video: each member plays their own move. Everything here plays at the moment they link up.",
   "preview": "Preview the spend with two members",
-  "tag": "THE WHOLE FAMILY RUCKUS",
+  "tag": "THE WHOLE SUPER TAG TEAM",
   "sub": "The link before the two moves.",
   "lane": "Their moves"
  },

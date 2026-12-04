@@ -243,8 +243,9 @@ const B3_STATUS={
   bobby_hype:{id:'bobby_hype',name:'Hyped Up',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'crit',kind:'bobby',v:.30}],flags:[],
     short:'CRIT UP',color:'#ffd27a',weight:4,desc:'Trash talk worked: 30% more likely to crit.'},
   // Cool-Mist Humidifier: 25% less damage from thrown acts and acts on the whole family for 2 turns.
-  cool_mist:{id:'cool_mist',name:'Cool Mist',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'reduce',kind:'coolMist',v:.25,when:{tagsAny:['projectile','aoe']}}],flags:[],
-    short:'COOL MIST',color:'#7cc4f2',weight:5,desc:'Cool mist in the air: takes 25% less damage from thrown attacks and attacks on the whole family.'},
+  // v12kits: the status of Organic Juice-Box Bomb (Replaced; the id stays from Cool-Mist Humidifier).
+  cool_mist:{id:'cool_mist',name:'Juice Geyser',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'reduce',kind:'coolMist',v:.25,when:{tagsAny:['projectile','aoe']}}],flags:[],
+    short:'JUICE GEYSER',color:'#7cc4f2',weight:5,desc:'A sticky juice geyser has everyone laughing: takes 25% less damage from thrown attacks and attacks on the whole family.'},
   // Childproofed Locks: blocks the next debuff aimed at the carrier (engine/b3-ops.js b3PutStatus, the blockDebuff flag).
   childproofed:{id:'childproofed',name:'Childproofed',kind:'buff',group:null,dur:{n:3,unit:'turn'},mods:[],flags:['blockDebuff'],
     short:'CHILDPROOF',color:'#8fe3a6',weight:5,desc:'Cabinet locks on: the next debuff aimed at this family member bounces off, and then the lock is used up.'},
@@ -736,4 +737,38 @@ Object.assign(B3_STATUS,{
     short:'ATK DOWN',color:'#ff8c5a',weight:5,desc:'Dared to try one: 25% less Attack.'},
   wake_splashed:{id:'wake_splashed',name:'Wake-Splashed',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'eva',kind:'wakeSplash',v:-.20}],flags:[],
     short:'EVASION DOWN',color:'#8fd0ff',weight:4,desc:'Soaked in chum-bucket spray: 20% less Evasion.'}
+});
+
+// ---- v12.1 Stage A part d (build v12kits): the statuses of the new Amy, Justin and Olivia moves ----
+Object.assign(B3_STATUS,{
+  green_checked:{id:'green_checked',name:'Checked Off',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'atk',kind:'greenCheck',v:-.25}],flags:[],
+    short:'ATK DOWN',color:'#6fcf7a',weight:5,desc:'Ticked off in green pen: 25% less Attack.'},
+  meeting_circle:{id:'meeting_circle',name:'Circle Time',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'atk',kind:'circleTime',v:-.15},{stat:'spd',kind:'circleTime',v:-.15}],flags:[],
+    short:'ATK, SPEED DOWN',color:'#f2c46b',weight:5,desc:'Called to sit in the circle: 15% less Attack and 15% slower.'},
+  slam_circuit:{id:'slam_circuit',name:'Slam Shockwave',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'def',kind:'slamCircuit',v:-.15}],flags:[],
+    short:'DEF DOWN',color:'#e07a5a',weight:5,desc:'Rattled by the medicine ball slam: 15% less Defense.'},
+  purse_look:{id:'purse_look',name:'Stern Look',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'atk',kind:'sternLook',v:-.20}],flags:[],
+    short:'ATK DOWN',color:'#b48ad6',weight:5,desc:'Got The Look from a mom with wipes: 20% less Attack.'},
+  binder_slam:{id:'binder_slam',name:'Binder Slammed',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'def',kind:'binderSlam',v:-.20}],flags:[],
+    short:'DEF DOWN',color:'#7ab0e8',weight:5,desc:'Slammed shut in a color-coded binder: 20% less Defense.'},
+  chalk_snapped:{id:'chalk_snapped',name:'Chalk Line',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'eva',kind:'chalkLine',v:-.20},{stat:'critTaken',kind:'chalkLine',v:.15}],flags:[],
+    short:'EVA DOWN, CRIT',color:'#e8e8f2',weight:5,desc:'Snapped with a blue chalk line: 20% less Evasion, and attacks against it crit 15% more often.'},
+  sawdusted:{id:'sawdusted',name:'Sawdust Cloud',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'atk',kind:'sawdust',v:-.15}],flags:[],
+    short:'ATK DOWN',color:'#d9b27a',weight:5,desc:'Coughing in a cloud of basement sawdust: 15% less Attack.'},
+  whistle_hurry:{id:'whistle_hurry',name:'Hurry-Up Offense',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'spd',kind:'hurryUp',v:.15},{stat:'atk',kind:'hurryUp',v:.15}],flags:[],
+    short:'SPEED, ATK UP',color:'#ffe27a',weight:5,desc:'The two-minute warning is on: 15% faster and 15% more Attack.'},
+  heckled:{id:'heckled',name:'Heckled',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'def',kind:'heckled',v:-.20}],flags:[],
+    short:'DEF DOWN',color:'#ffd27a',weight:5,desc:'Booed off the field from the bleachers: 20% less Defense.'},
+  quoted:{id:'quoted',name:'Quoted',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'atk',kind:'quoted',v:-.20},{stat:'def',kind:'quoted',v:-.15}],flags:[],
+    short:'ATK, DEF DOWN',color:'#7ab0e8',weight:5,desc:'Its own words on a lower-third banner: 20% less Attack and 15% less Defense.'},
+  fact_exposed:{id:'fact_exposed',name:'Exposed',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'def',kind:'factExposed',v:-.25}],flags:[],
+    short:'DEF DOWN',color:'#f27a7a',weight:5,desc:'Fact-checked with nothing to back it up: 25% less Defense.'},
+  rapid_bulletin:{id:'rapid_bulletin',name:'Rapid Bulletin',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'spd',kind:'rapidBulletin',v:-.15}],flags:[],
+    short:'SPEED DOWN',color:'#9db4d6',weight:4,desc:'Talked over at breaking-news speed: 15% slower.'},
+  calendar_block:{id:'calendar_block',name:'Calendar Block',kind:'buff',group:null,dur:{n:3,unit:'turn'},mods:[],flags:['blockDebuff','blockPush'],
+    short:'BLOCKED OUT',color:'#8fe3a6',weight:5,desc:'Time blocked off on the family calendar: the next push back or debuff aimed at this family member bounces off, and then the block is used up.'},
+  bowled_over:{id:'bowled_over',name:'Bowled Over',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'atk',kind:'bowledOver',v:-.20}],flags:[],
+    short:'ATK DOWN',color:'#ff9f7a',weight:5,desc:'Barreled through by a mom with a toddler on her hip: 20% less Attack.'},
+  relay_momentum:{id:'relay_momentum',name:'Relay Momentum',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'spd',kind:'relayMomentum',v:.25},{stat:'crit',kind:'relayMomentum',v:.25}],flags:[],
+    short:'SPEED, CRIT UP',color:'#ffb86b',weight:5,desc:'Handed the double-Dutch rhythm: 25% faster and 25% more Crit Rate.'}
 });

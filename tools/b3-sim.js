@@ -48,7 +48,7 @@ function play(cfg,log,opt) {
       out.turns++;
       if(u.side==='party') {
         const n=acted[u.key]=(acted[u.key]||0)+1;
-        // Stage 6: with opt.ruckus the player also spends the Family Ruckus (engine/b3-ruckus.js b3AutoRuckus); the older groups leave it off.
+        // Stage 6: with opt.ruckus the player also spends the Super Tag Team (engine/b3-ruckus.js b3AutoRuckus); the older groups leave it off.
         // Stage 7: with opt.rec the player is Rose Mode's recommended move (engine/b3-preview.js b3Recommend) instead of the simple player.
         const recP=opt&&opt.rec?G('b3Recommend')(F,u):null;
         const rk=recP?(recP.kind==='ruckus'?{kind:recP.skill.slice(7),target:recP.target}:null):opt&&opt.ruckus?G('b3AutoRuckus')(F,u):null;
@@ -263,7 +263,7 @@ function check() {
   require('./b3-check-s5b.js')({G:GL,ok,near,play,noCrit});
   // Stage 5c's groups (114 on): Rose's Cozy Rosie and Deedee's Registered Nut complete.
   require('./b3-check-s5c.js')({G:GL,ok,near,play,noCrit});
-  // Stage 6's groups (127 on): the Family Ruckus gauge, its gains, Double Team and Full Family Ruckus.
+  // Stage 6's groups (127 on): the Super Tag Team gauge, its gains, Tag Team and Full Super Tag Team.
   require('./b3-check-s6.js')({G:GL,ok,near,play,noCrit});
   // Stage 7's groups (135 on): the preview on a copy of the fight, and the recommended move.
   require('./b3-check-s7.js')({G:GL,ok,near,play,noCrit});
@@ -285,7 +285,7 @@ function check() {
   require('./b3-check-s17.js')({G:GL,ok,near,play,noCrit});
   require('./b3-check-s18.js')({G:GL,ok,near,play,noCrit});
   require('./b3-check-s18bonus.js')({G:GL,ok,near,play,noCrit});
-  // Stage 16's groups: the Tombo skins on the Full Family Ruckus (data/b3-tombo-skins.js, engine/b3-skins.js; the page side is tested by tools/b3_test.py s16).
+  // Stage 16's groups: the Tombo skins on the Full Super Tag Team (data/b3-tombo-skins.js, engine/b3-skins.js; the page side is tested by tools/b3_test.py s16).
   require('./b3-check-s16.js')({G:GL,ok,near,play,noCrit});
   // Stage 19's groups: the ten third Vibes (Star Baker, Stage Performer, Prankster, SuperMom, Home Cook, Boat Angler, Pizza King, Picky Princess, Armchair Ref, News Anchor).
   require('./b3-check-s19.js')({G:GL,ok,near,play,noCrit});
@@ -312,6 +312,7 @@ function check() {
   require('./b3-check-v12b.js')({G,ok,near,play,noCrit});
   // Spec v12.1 Stage A part c (build v12kitsc): the new moves of TNB, Nara and Boppy, the Pizza King rules, the Planter and Cross-Country Story marks.
   require('./b3-check-v12c.js')({G,ok,near,play,noCrit});
+  require('./b3-check-v12d.js')({G,ok,near,play,noCrit});
   console.log('CHECKS:',checks);
   console.log('FAILS:',JSON.stringify(fails,null,1));
   process.exit(fails.length?1:0);

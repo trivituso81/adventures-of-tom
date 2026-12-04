@@ -1,6 +1,6 @@
-// tools/b3-check-s6.js — Battle 3 rule tests for stage 6: the Family Ruckus (spec 2.10). The gauge's gains (Mix +5, Detonation +8,
-// extra hits +1, Break +15), what it keeps between fights (cfg.ruckus), and the two spends of Dual Ruckus: Double Team (50%, both
-// use their Main Vibe's Basic at +50%) and Full Family Ruckus (100%, both fire their highest unlocked Main Vibe Skill free, Composure
+// tools/b3-check-s6.js — Battle 3 rule tests for stage 6: the Super Tag Team (spec 2.10). The gauge's gains (Mix +5, Detonation +8,
+// extra hits +1, Break +15), what it keeps between fights (cfg.ruckus), and the two spends of Dual Ruckus: Tag Team (50%, both
+// use their Main Vibe's Basic at +50%) and Full Super Tag Team (100%, both fire their highest unlocked Main Vibe Skill free, Composure
 // cap 4). The pair is one action, costs no Pep and the partner keeps their own coming turn. Code: engine/b3-ruckus.js.
 // `node tools/b3-sim.js check` runs it after the file for stage 5c. Real loadouts (no cfg.plain), every Vibe at Rank 5.
 'use strict';
@@ -62,8 +62,8 @@ module.exports=function(T) {
     ok(gain(b,'break')===15&&gain(b,'mix')===5,'a Break and a Mix in one action both count: '+J(b.filter(x=>x.t==='ruckus').map(x=>x.why+x.n))); });
 
   // 130. Who may spend it, and when
-  noCrit(()=>{ const t=fight(),{F,tom,grace,deedee}=t; line(t,deedee,grace); F.ruckus=49; let P=Plan(F,deedee,'double'); ok(!P.ok&&/49%/.test(P.why)&&/50%/.test(P.why),'49% is not enough for Double Team: '+P.why);
-    F.ruckus=50; P=Plan(F,deedee,'double'); ok(P.ok&&P.partner===grace&&P.parts.length===2,'50% is, with Grace next on the bar'); P=Plan(F,deedee,'full'); ok(!P.ok,'Full Family Ruckus needs 100%: '+P.why);
+  noCrit(()=>{ const t=fight(),{F,tom,grace,deedee}=t; line(t,deedee,grace); F.ruckus=49; let P=Plan(F,deedee,'double'); ok(!P.ok&&/49%/.test(P.why)&&/50%/.test(P.why),'49% is not enough for Tag Team: '+P.why);
+    F.ruckus=50; P=Plan(F,deedee,'double'); ok(P.ok&&P.partner===grace&&P.parts.length===2,'50% is, with Grace next on the bar'); P=Plan(F,deedee,'full'); ok(!P.ok,'Full Super Tag Team needs 100%: '+P.why);
     F.ruckus=100; ok(Plan(F,deedee,'full').ok,'at 100% it works'); const r=Rk(F,deedee,'double','f0'); ok(r.ok,'(refused: '+r.why+')'); });
   noCrit(()=>{ const t=fight(),{F,tom,grace,deedee,f0}=fight(); F.ruckus=100; F.acting=deedee; for(const x of F.units) x.wait=50; deedee.wait=0; f0.wait=1; grace.wait=20;
     const P=Plan(F,deedee,'double'); ok(!P.ok&&/monster is up next/.test(P.why),'a monster next on the bar: no spend: '+P.why); const r=Rk(F,deedee,'double','f0'); ok(!r.ok&&F.ruckus===100,'and nothing is spent when it is refused: '+F.ruckus); });
@@ -71,9 +71,9 @@ module.exports=function(T) {
   noCrit(()=>{ const t=fight(),{F,grace,deedee,f0}=t; line(t,deedee,grace); F.ruckus=100; F.grant={key:deedee.key,maxPep:4,free:true,by:grace.key}; ok(!Plan(F,deedee,'double').ok,'not during a granted free Skill'); });
   noCrit(()=>{ const t=fight(),{F,grace,deedee,f0}=t; line(t,deedee,grace); F.ruckus=100; ok(!Rk(F,deedee,'double',null).ok&&F.ruckus===100,'a move aimed at one monster needs the monster picked'); ok(!Rk(F,deedee,'double','p0').ok,'and a family member is not a monster'); });
 
-  // 131. Double Team: both Basics, +50% power, no Pep, one action, the partner keeps their turn
+  // 131. Tag Team: both Basics, +50% power, no Pep, one action, the partner keeps their turn
   noCrit(()=>{ const t=fight(),{F,tom,grace,rose,deedee,f0}=t; line(t,deedee,grace); F.ruckus=60; const pd=deedee.pep,pg=grace.pep,wg=grace.wait,tg=grace.turns;
-    const r=Rk(F,deedee,'double','f0'); ok(r.ok,'Double Team goes: '+r.why); const b=r.beats;
+    const r=Rk(F,deedee,'double','f0'); ok(r.ok,'Tag Team goes: '+r.why); const b=r.beats;
     const sp=b.find(x=>x.t==='ruckus'&&x.why==='spend'),gains=b.filter(x=>x.t==='ruckus'&&x.n>0).reduce((v,x)=>v+x.n,0); ok(sp&&sp.n===-50&&F.ruckus===10+gains,'it costs 50% and the pair\u2019s own Detonation and Mix fill some back: '+F.ruckus+' (gains '+gains+')'); ok(deedee.pep===pd&&grace.pep===pg+1,'no Pep is spent and no +2 for the Basics; Grace\u2019s +1 is the Detonation\u2019s: '+deedee.pep+', '+grace.pep);
     const acts=b.filter(x=>x.t==='act'); ok(acts.length===2&&acts[0].src===deedee.key&&acts[0].id===deedee.basic&&acts[1].src===grace.key&&acts[1].id===grace.basic&&acts[1].part2&&!acts[0].part2,'two Basics: Deedee’s and Grace’s, the second marked part2: '+J(acts.map(x=>x.id)));
     ok(has(b,'ruckusSpend',x=>x.kind==='double'&&x.src===deedee.key&&x.partner===grace.key),'a ruckusSpend beat names the pair');
@@ -98,15 +98,15 @@ module.exports=function(T) {
   // The partner may be a different Vibe's Basic: Tom's Lounge Pass Flex
   noCrit(()=>{ const t=fight(),{F,tom,deedee,f0}=t; line(t,tom,deedee); F.ruckus=100; const w=deedee.wait; const r=Rk(F,tom,'double','f0'); ok(r.ok&&near(deedee.wait,w),'any two family members next to each other on the bar work: '+(r.why||'')); });
 
-  // 132. Full Family Ruckus: both fire their highest unlocked Main Vibe Skill, free, with a Composure cap of 4
+  // 132. Full Super Tag Team: both fire their highest unlocked Main Vibe Skill, free, with a Composure cap of 4
   noCrit(()=>{ const t=fight(),{F,tom,grace,rose,deedee,f0}=t; line(t,tom,deedee); F.ruckus=100; tom.pep=0; deedee.pep=0;
-    const r=Rk(F,tom,'full','f0'); ok(r.ok,'Full Family Ruckus goes: '+r.why); const b=r.beats,acts=b.filter(x=>x.t==='act');
+    const r=Rk(F,tom,'full','f0'); ok(r.ok,'Full Super Tag Team goes: '+r.why); const b=r.beats,acts=b.filter(x=>x.t==='act');
     ok(acts.length===2&&acts[0].id==='tarmac_porsche_transfer'&&acts[1].id==='fifty_year_dust_tsunami','Tom’s Million-Miler Widebody Flyover and Deedee’s Power-Washer Suds Tsunami (their Capstones): '+J(acts.map(x=>x.id)));
     const sp=b.find(x=>x.t==='ruckus'&&x.why==='spend'); ok(sp&&sp.n===-100&&tom.pep===0&&deedee.pep===0,'100% spent and no Pep (both had none, and Capstones cost 5 or 6): '+J(sp)+', '+tom.pep+', '+deedee.pep); ok(acts.every(x=>x.free),'both are marked free'); });
   noCrit(()=>{ const t=fight(),{F,tom,deedee,f0}=t; line(t,tom,deedee); tom.skills=['t_cap_a']; deedee.skills=['t_cap_b']; f0.maxPips=f0.pips=8; F.ruckus=100;
     const b=Rk(F,tom,'full','f0').beats; ok(f0.pips===4,'two Skills of 3 Composure: the cap is 4 for this action: '+f0.pips); });
   noCrit(()=>{ const t=fight(),{F,tom,deedee,f0}=t; line(t,tom,deedee); tom.basic='t_basic_pip'; deedee.basic='t_basic_pip'; f0.maxPips=f0.pips=8; F.ruckus=50;
-    Rk(F,tom,'double','f0'); ok(f0.pips===5,'Double Team keeps the ordinary cap of 3: '+f0.pips); });
+    Rk(F,tom,'double','f0'); ok(f0.pips===5,'Tag Team keeps the ordinary cap of 3: '+f0.pips); });
   noCrit(()=>{ const t=fight(),{F,tom,deedee,f0}=t; line(t,tom,deedee); tom.skills=['t_cap_a']; deedee.skills=['t_cap_b']; f0.maxPips=f0.pips=3; f0.peeves=['clobber']; F.ruckus=100;
     const b=Rk(F,tom,'full','f0').beats; ok(f0.pips<=0&&has(b,'break'),'a Break is paid inside the cap and the foe falls back'); ok(gain(b,'break')===15,'and fills 15 after the spend: '+F.ruckus); });
   // The highest unlocked Skill: Rank 2 holds Skill 1 to Skill 3 (v12.1); v12kitsb wrote Deedee's Skill 3, Toilet-Brush Bleach Blitz
@@ -122,9 +122,9 @@ module.exports=function(T) {
   noCrit(()=>{ const t=fight(),{F,tom,grace,deedee,f0}=t; line(t,deedee,grace); F.ruckus=50; const b=Rk(F,deedee,'double','f0').beats; const sp=b.find(x=>x.t==='ruckus'&&x.why==='spend');
     ok(sp&&sp.n===-50&&sp.v===0,'the spend is the first beat and shows 0 left: '+J(sp)); ok(F.ruckus===b.filter(x=>x.t==='ruckus').reduce((v,x)=>x.v,0),'the last beat’s value is the gauge'); ok(F.ruckus>=8,'the Detonation and the Mix of the pair fill the gauge again: '+F.ruckus); });
 
-  // 134. The simple player: spends Full at 100, Double Team only when a Basic was all it could do; whole fights run clean and Capstones stay in use
+  // 134. The simple player: spends Full at 100, Tag Team only when a Basic was all it could do; whole fights run clean and Capstones stay in use
   noCrit(()=>{ const t=fight(),{F,tom,grace,deedee}=t; line(t,deedee,grace); F.ruckus=100; deedee.pep=10; const a=AutoRk(F,deedee); ok(a&&a.kind==='full','at 100% it spends Full: '+J(a));
-    F.ruckus=50; ok(AutoRk(F,deedee)===null,'at 50% with Skills it could pay for, it keeps the gauge'); deedee.pep=0; const a2=AutoRk(F,deedee); ok(a2&&a2.kind==='double','with only a Basic to do, it spends Double Team: '+J(a2)); F.ruckus=49; ok(AutoRk(F,deedee)===null,'and nothing under 50%'); });
+    F.ruckus=50; ok(AutoRk(F,deedee)===null,'at 50% with Skills it could pay for, it keeps the gauge'); deedee.pep=0; const a2=AutoRk(F,deedee); ok(a2&&a2.kind==='double','with only a Basic to do, it spends Tag Team: '+J(a2)); F.ruckus=49; ok(AutoRk(F,deedee)===null,'and nothing under 50%'); });
   { let err='',wins=0,uses={full:0,double:0},caps=0,n=0; const B={}; for(const id of PARTY) B[id]=newL(id,5);
     for(const f of ['toad','log','grump','mudling']) for(let s=1;s<=25;s++) { try { const r=play({party:PARTY,level:2,formation:f,seed:s,loadouts:B,mods:{foeHp:3}},false,{support:3,ruckus:true}); n++;
       if(r.result==='win') wins++; uses.full+=r.moves.ruckus_full||0; uses.double+=r.moves.ruckus_double||0; for(const k of ['tarmac_porsche_transfer','fifty_year_dust_tsunami','grand_jete_spotlight_finale','double_lamby_return_cart_blitz','three_tier_showstopper_cake']) caps+=r.moves[k]||0; } catch(e) { err=err||e.message; } }

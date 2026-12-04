@@ -1,3 +1,13 @@
+## v12kits (2026-12-04): Battle spec v12.1 Stage A, the last part: the 18 new moves of Amy, Justin and Olivia work in a fight, their marked moves follow the spec, and Double Team and Family Ruckus are now Tag Team and Super Tag Team
+
+Card c-v12kits, part d of four. Tom (12-04): "Build the last part of Stage A, build tag v12kits, and nothing else". Spec `claude/battle-spec-v12.1.md` 4.8 to 4.10, 7.2 and 7.5; handoff `docs/handoff/v12kits.md`.
+
+- **New moves:** every SOON row of Amy, Justin and Olivia has its rules (power, hits, effects, one plain sentence, a short line). No move of the six Vibes shows SOON any more. Overpep, stars and forks are not built (Stage B and later).
+- **Marks on live ids:** Four-Tab Binder and "Is This Real?" Fact-Check are Retuned; Stubbed-Toe Halftime Roar, "Lachlan, NO!" Tackle and Organic Juice-Box Bomb are Replaced. Every id is kept.
+- **Seams:** `row:'trade'` (a Front and a Back monster trade places), the `unmark` op (a monster loses the Mark it put on a family member; a Taunt ends) and the status flag `blockPush`, all in `engine/b3-ops.js` (the play layer shows the `unmark` beat). Fifteen new statuses in `data/b3-status.js`.
+- **Rename (spec 7.5):** Double Team is Tag Team and Family Ruckus is Super Tag Team in every name a player sees (book, log, deck, Battle Guide, Lab, toasts and tips, the spec's own words). Every id and key is kept.
+- **Checks:** new group `tools/b3-check-v12d.js`; the six-Vibe row count counts 6 built per Vibe; the Gold Knight top is back at 7 (7.31 to 5.96), the Gold Armor floor is 5.5 (6.13 to 5.90) and the Censor floor is 3.5 (4.17 to 3.90). Numbers in `docs/handoff/v12kits.md`.
+- **Battle Guide:** `data/guide-anims.json` rebuilt by `node tools/guidegen/build_map.js`; the Manifest panel shows the new team names. Nothing was made, paid or started. No line was added (no unused voice).
 ## b3famsize (2026-12-04): Battle screen: Amy, Justin, Olivia and Boppy are drawn at their real heights
 
 Card c-b3famsize. Cause: `B3SB_FAM_H` in `engine/b3-book.js` listed only grace, tom, rose, deedee, tnb and nara, so everyone else fell back to 150 design px, which `B3_GROW` does not multiply (150 beside Tom's 231).

@@ -33,7 +33,7 @@ function b3LabFirst(cfg) {
   if(b3VibeRank(L,V.id)<need) { L.vp[V.id]=B3_RULES.rankVp[need-1]; if(L.pool) L.pool.total=Math.max(L.pool.total,b3VibeTotal(V.owner,L)); }
   cfg.loadouts[V.owner]=L; cfg.keepLoadout=(cfg.keepLoadout||[]).concat(V.owner);
 }
-// The Family Ruckus gauge keeps its value between Lab fights (spec 2.10), on this device. A saved game keeps its own (stage 15 joins them).
+// The Super Tag Team gauge keeps its value between Lab fights (spec 2.10), on this device. A saved game keeps its own (stage 15 joins them).
 const B3_RUCKUS_KEY='aot-b3-ruckus';
 function b3LabRuckus() { try { const v=Number(JSON.parse(localStorage.getItem(B3_RUCKUS_KEY)||'0')); return v>0?Math.min(B3_RULES.ruckus.full,Math.round(v)):0; } catch(e) { return 0; } }
 function b3LabRuckusSave(v) { try { localStorage.setItem(B3_RUCKUS_KEY,JSON.stringify(Math.round(v||0))); } catch(e) {} }

@@ -3,7 +3,7 @@
 // Four small tables and nothing else (b3look removed B3_REACH: the tray names who a move reaches). A word is edited here and nowhere else; engine/b3-deck.js only fills the {placeholders}.
 //   B3_KIND      what kind of move it is, said after its flavor ("Racket basic"): the slot of a Skill (basic, s1 to s4, cap), or revive.
 //   B3_SIZE      how big the hit is, keyed by the move's `power`; `hits` is the line for a move that hits more than once ({n} hits).
-//   B3_RUCKUS    the two Combos (Double Team, Family Ruckus): the one `short` line and the full description. {a} is who is up, {p} their partner
+//   B3_RUCKUS    the two Combos (Tag Team, Super Tag Team): the one `short` line and the full description. {a} is who is up, {p} their partner
 //                (the row already says who with: B3_FORECAST.withP).
 //   B3_FORECAST  what the tray says will happen, one line per thing the preview (engine/b3-preview.js) can report.
 //                {n} {left} {max} {name} {who} {flavor} are filled in by engine/b3-deck.js.

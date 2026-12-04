@@ -51,7 +51,7 @@ function bnRng(seed) { let a=seed>>>0; return ()=>{ a=(a+0x6D2B79F5)>>>0; let t=
 
 // ---------- what an animation id means ----------
 // 'move:<skill id>' a family move; 'act:<monster id>:<act id>' a monster attack (its wind-up plays first); 'wind:<monster id>:<act id>' the wind-up alone;
-// 'body:<owner>:<state>' a body state (one of BN_STATES); 'ruckus:double' and 'ruckus:full' (movebench15) the Family Ruckus spend: the link, then the two members' own moves.
+// 'body:<owner>:<state>' a body state (one of BN_STATES); 'ruckus:double' and 'ruckus:full' (movebench15) the Super Tag Team spend: the link, then the two members' own moves.
 function bnParse(id) {
   const p=String(id||'').split(':');
   if(p[0]==='ruckus'&&(p[1]==='double'||p[1]==='full')&&p.length===2) return {kind:'ruckus',mode:p[1],owner:BN_FILL[0]};
@@ -184,7 +184,7 @@ function bnPlayMove(P,done) {
 }
 // Plays the monster attack: an attack that is wound up (a charge_up act with a `wind` video, or a wind-up act that `then` leads to) takes two monster turns, so the
 // wind-up plays first and the attack on the monster's next turn (b3FirstSet's way: e.force on the first turn, then the charge the rules left on the monster).
-// movebench15: the Family Ruckus spend in the stub fight: the gauge is full, the spender is first on the turn bar and the next family member second (the partner the rules take), the monsters wait. Returns the rules' plan.
+// movebench15: the Super Tag Team spend in the stub fight: the gauge is full, the spender is first on the turn bar and the next family member second (the partner the rules take), the monsters wait. Returns the rules' plan.
 function bnRuckusSet(F,u,kind) {
   for(const x of F.units) { x.hp=x.maxHp; x.wait=60; x.pri=0; if(x.side==='party') x.pep=Math.max(x.pep,9); }
   const partner=F.party.find(x=>x!==u); if(!partner) return {ok:false,why:'the stub fight has no partner for the spend'};

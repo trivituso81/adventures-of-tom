@@ -33,7 +33,7 @@ const b3gPartsOf=R=>R&&R.parts&&R.parts.length?R.parts:null;   // movefile1: bod
 const b3gGuestClips=R=>{ const out=[]; for(const s of [].concat((R&&R.steps)||[],(R&&R.setpiece&&R.setpiece.steps)||[])) if(s.do==='guest'&&s.clip&&!out.includes(s.clip)) out.push(s.clip); return out; };
 const b3gHoldsAll=R=>!!(R&&[].concat(R.steps||[],R.setpiece&&R.setpiece.steps||[]).some(s=>(s.do==='status'&&s.all===true)||(s.do==='hug'&&s.beat==='care')));   // lambyhug1: the hug's care beat lands the heals and shields one member at a time
 const b3gHolds=R=>!!(R&&[].concat(R.steps||[],R.setpiece&&R.setpiece.steps||[]).some(s=>s.do==='status'||(s.do==='hug'&&s.beat==='care')));   // candystagea: the move shows its status beat itself, at a step (the buff lands when the first bar does)
-const b3gNoVideo=R=>!!(R&&R.body&&(R.nobody||(!BCLIPS[R.body.clip]&&(b3gBench()||b3gAssembling(R)))));   // movebench15: a row with no body at all (the Family Ruckus, R.nobody) always plays on the stand-in, in the game too
+const b3gNoVideo=R=>!!(R&&R.body&&(R.nobody||(!BCLIPS[R.body.clip]&&(b3gBench()||b3gAssembling(R)))));   // movebench15: a row with no body at all (the Super Tag Team, R.nobody) always plays on the stand-in, in the game too
 // The stand-in for the missing clip: as long as the row's budget, with a picture every 1/24 s (a mark {pic:n} is n/24 s, never past 95% of the budget).
 function b3gStandIn(R) {
   const key=R.body.clip+'|'+(R.budget||3); if(B3G.stand[key]) return B3G.stand[key];
@@ -64,7 +64,7 @@ const b3gReady0=R=>b3gDefined(R)&&(b3gNoVideo(R)||b3gPink()?b3gAssetsOf(R).every
 const b3gReady=R=>{ const P=b3gPartsOf(R); if(!P) return b3gReady0(R); if(!b3gDefined(R)) return false; return P.every(p=>!BCLIPS[p.clip]||b3cReady(p.clip))&&b3gGuestClips(R).every(c=>!BCLIPS[c]||b3cReady(c))&&b3gAssetsOf(R).every(k=>!B3G.A[k]||B3G.A[k].atlas.ready); };
 // The row of the move or attack this `act` beat plays, or null (a move or attack with no stage in its spec, a row that is not baked yet). movebench14: a monster's attack has one too, from its spec 'act:<monster>:<attack>'.
 function b3gRowFor(head) {
-  if(!head||(head.t!=='act'&&head.t!=='ruckusSpend')||!head.id||!head.src) return null;   // movebench15: the Family Ruckus spend beat (a head made by b3RuckusHead in engine/b3-play.js) has a row too
+  if(!head||(head.t!=='act'&&head.t!=='ruckusSpend')||!head.id||!head.src) return null;   // movebench15: the Super Tag Team spend beat (a head made by b3RuckusHead in engine/b3-play.js) has a row too
   if(head.later&&typeof msLaterRow==='function') return msLaterRow(head.id);   // cozyrosie2: the next-turn part of a move (b3LaterHead in engine/b3-play.js)
   const id=msIdOf(head),R=id?msStageRow(id):null; return R&&b3gDefined(R)?R:null;
 }

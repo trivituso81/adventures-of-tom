@@ -244,7 +244,7 @@ SCENES.ch12Alvarez=[
   {talk:'TNB',lines:['Pupusas next door, laps in here. Anything warm enough gets the amber moving. Good to know. I have a feeling we’re going to need it.']},
   {talk:'Tom',lines:['That wasn’t a lap. That was a Tombo. Run With Us, Mommy. Amy, Grace and Rose, together.']},
   {flag:'tombo:ff2'},
-  {if:()=>!B3_CH_ON(12),then:[{call:()=>showToast&&showToast('New Tombo: Run With Us, Mommy! (Amy, Grace and Rose in front). 75% HEART.',5)}],else:[{toast:'New Tombo skin: Run With Us, Mommy! (Rose + Amy). It shows when they fire a Full Family Ruckus.',time:5}]},
+  {if:()=>!B3_CH_ON(12),then:[{call:()=>showToast&&showToast('New Tombo: Run With Us, Mommy! (Amy, Grace and Rose in front). 75% HEART.',5)}],else:[{toast:'New Tombo skin: Run With Us, Mommy! (Rose + Amy). It shows when they fire a Full Super Tag Team.',time:5}]},
   {talk:'Mrs. Alvarez',lines:['Take lemons. Take ALL the lemons. Every yard in this city has too many and somebody always leaves them on my step.']},
   {give:'lemons'},
   {talk:'Daisy',lines:['Is it okay if I say that was the best thing that has ever happened in our kitchen?']},

@@ -69,7 +69,7 @@ B3_VIBES.tom_gamer={id:'tom_gamer',owner:'tom',name:'Gamer Geek',sig:2,lean:'str
 B3_TRAITS.gamers_intuition={id:'gamers_intuition',vibe:'tom_gamer',name:'Gamer’s Intuition',
   on:'detonation',carrier:'source',effects:[{op:'ruckus',n:5}],
   mods:[{stat:'out',kind:'gamersIntuition',v:.20,when:{peeveOrPrime:true}}],
-  desc:'Tom deals 20% more damage to a monster’s Pet Peeve and to a monster with a Prime on it. His Detonations fill the Family Ruckus gauge 5% more.'};
+  desc:'Tom deals 20% more damage to a monster’s Pet Peeve and to a monster with a Prime on it. His Detonations fill the Super Tag Team gauge 5% more.'};
 // Elixir Hoarder: judged as Tom's turn starts (his Pep is what he saved up). The buff ends as his next turn begins.
 B3_QUIRKS.elixir_hoarder={id:'elixir_hoarder',vibe:'tom_gamer',name:'Elixir Hoarder',
   on:'turnStart',carrier:'source',pepAtLeast:6,show:true,effects:[{op:'status',id:'elixir_buzz',to:'self'}],

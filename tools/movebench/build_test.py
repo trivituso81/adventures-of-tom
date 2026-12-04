@@ -32,7 +32,7 @@ B26 the draft with speed, smooth and a new order passes the move file schema; a 
 B27 nothing scrolls sideways and no page error in step 4 at phone, Duo and desktop sizes.
 partsflow5 (one flow):
 B28 a move with no written plan, a standard pose and a monster's attack each show a plan of one part: no Approve, no Rewrite, step 4 says Not needed; B29 the Video tab is folded into the Build tab as its small tabs Plan, Videos, Pictures and settings;
-B30 every animation of data/guide-anims.json (all kinds but the Family Ruckus) has a plan of one part or a written plan, and opens on a working Build tab; B31 the words of the old tab (New video settings, the Video rail tab) are gone from the page and the words file."""
+B30 every animation of data/guide-anims.json (all kinds but the Super Tag Team) has a plan of one part or a written plan, and opens on a working Build tab; B31 the words of the old tab (New video settings, the Video rail tab) are gone from the page and the words file."""
 import os, sys, re, json, base64, threading, http.server, socketserver, functools
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -425,7 +425,7 @@ with sync_playwright() as p:
             check('B5 a broken answer shows why and changes nothing', 'part 2 has two actions' in txt(pg, '#bldbad') and pg.locator('.bldpart').count() == 3 and pg.locator('#blduse').count() == 0)
         if name == 'desktop':
             bad = pg.evaluate("(()=>{const out=[];for(const id of Object.keys(ANIM_BY)){const a=ANIM_BY[id];if(a.kind==='ruckus')continue;if(!bldHas(a)){out.push(id+' has no Build tab');continue;}const E=bldEntry(a);if(!E||!E.plan||!E.plan.parts||E.plan.parts.length<1||!E.plan.parts[0].action)out.push(id+' has no plan of one part');}return out;})()")
-            check('B30 every animation but the Family Ruckus has a Build tab with a plan', not bad and pg.evaluate("Object.keys(ANIM_BY).length") > 600, bad[:5])
+            check('B30 every animation but the Super Tag Team has a Build tab with a plan', not bad and pg.evaluate("Object.keys(ANIM_BY).length") > 600, bad[:5])
             for mid in ('body:tom:guard', 'act:mudling:mud_flick', 'move:lounge_pass_flex'):
                 open_move(pg, mid); tab(pg)
                 check('B30 %s opens on a working Build tab' % mid, pg.locator('#bldbody .bldpart').count() >= 1 and pg.locator('#wbnav [data-wbgo=build]').get_attribute('aria-pressed') == 'true', mid)

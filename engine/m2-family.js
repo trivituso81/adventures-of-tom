@@ -7,7 +7,7 @@
 // big as the painting made it. No height labels (Tom 11-21).
 // Under each person: name, level, health, Main Vibe with Rank stars, Front row or Back row, and a New skill tag after a Rank-up until
 // their Vibes page is opened. Everyone recruited who is not in the party waits on the bench; Change swaps them in (benchSwap,
-// benchToParty in engine/bench.js). The Family Ruckus gauge has its marks at 50 and 100.
+// benchToParty in engine/bench.js). The Super Tag Team gauge has its marks at 50 and 100.
 const M2_V='menu2',M2_FIG=.935,M2_FEET=.04,M2_ASPECT=547/820;
 const m2Inches=m=>(typeof WALK_SCALE!=='undefined'&&WALK_SCALE[m.id]&&WALK_SCALE[m.id].inches)||0;
 const m2Bench=()=>(typeof benchMembers==='function'?benchMembers():[]);
@@ -74,8 +74,8 @@ const m2Outs=()=>extras().filter(x=>canLeave(x)&&!(typeof benchNever==='function
 function m2RuckusFoot() {
   const p=m2RuckusPct();
   return '<div class="m2-foot"><div class="m2-ruck-box"><div class="m2-ruck-head"><b>Combos</b><span><b>'+p+'%</b></span></div>'+
-    '<div class="m2-gauge" role="img" aria-label="Combos '+p+' percent. Double Team at 50, Family Ruckus at 100"><i style="width:'+p+'%"></i><u class="m50"></u><u class="m100"></u></div>'+
-    '<div class="m2-marks"><span style="left:calc(50% - 38px)">Double Team</span><span style="right:0">Family Ruckus</span></div></div></div>';
+    '<div class="m2-gauge" role="img" aria-label="Combos '+p+' percent. Tag Team at 50, Super Tag Team at 100"><i style="width:'+p+'%"></i><u class="m50"></u><u class="m100"></u></div>'+
+    '<div class="m2-marks"><span style="left:calc(50% - 38px)">Tag Team</span><span style="right:0">Super Tag Team</span></div></div></div>';
 }
 
 function m2FamilyBody(d) {

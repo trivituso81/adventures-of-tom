@@ -1,7 +1,7 @@
 'use strict';
 // engine/b3-command.js: the battle command menu (battlecmd1, Tom 2026-12-02; plan claude/battlecmd-plan.md).
 // A family member's turn opens on five ribbons, "<Name>'s turn!" above them, where the move list stood: Moves, Combo, Items, Guard, Escape.
-//   Moves  the move list as before (B3.menu 'moves').         Combo  Double Team and Family Ruckus (B3.menu 'combo').
+//   Moves  the move list as before (B3.menu 'moves').         Combo  Tag Team and Super Tag Team (B3.menu 'combo').
 //   Items  the Family Bag's battle items (B3.menu 'items').    Guard  used at once: Guard Stance and 1 Pep, a Quick wait.
 //   Escape the Run away? panel (B3.menu 'run'); greyed on a boss and in a story-scene fight.
 // B3.ui stays 'deck' the whole time the player picks; B3.menu says which list shows. B3.deck holds every entry of every list (the combo, moves and

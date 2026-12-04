@@ -116,7 +116,7 @@ module.exports=function(T) {
       [...V[Ld.main].quirks,...(Ld.pocket?V[Ld.pocket].quirks:[])].filter(q=>pl.includes(q)&&!Q[q].soon).slice(0,2).forEach((q,i)=>setQ(m,Ld,i,q)); cfg.loadouts[m]=Ld; }
     return cfg; };
   const run=(id,n)=>{ const out=[]; for(let s=1;s<=n;s++) out.push(play(Object.assign(lab(id),{seed:s}),false,{support:4})); return out; };
-  // v12kitsc: the Gold Knight ran 8.22 rounds after v12kitsb and 7.31 after the TNB, Nara and Boppy rows; the old top of 7 is not met, so the top comes down from 9 to 7.5 (docs/handoff/v12kitsc.md).
-  for(const [id,lo,hi,what] of [['new71',2,4.5,'the Elite with a Hexer'],['new72',5,7,'the Drill Worm'],['new73',5,7.5,'the Gold Knight']]) { const r=run(id,8),avg=r.reduce((a,x)=>a+x.rounds,0)/r.length;
+  // v12kitsc: the Gold Knight ran 8.22 rounds after v12kitsb and 7.31 after the TNB, Nara and Boppy rows; the old top of 7 is not met, so the top comes down from 9 to 7.5 (docs/handoff/v12kitsc.md). // v12kits: the Gold Knight is back to its old top of 7 (7.31 before this build and 5.96 after: the 18 Amy, Justin and Olivia rows shortened the fight), docs/handoff/v12kits.md.
+  for(const [id,lo,hi,what] of [['new71',2,4.5,'the Elite with a Hexer'],['new72',5,7,'the Drill Worm'],['new73',5,7,'the Gold Knight']]) { const r=run(id,8),avg=r.reduce((a,x)=>a+x.rounds,0)/r.length;
     ok(r.every(x=>x.result==='win')&&avg>=lo&&avg<=hi,what+': won every time in '+avg.toFixed(2)+' rounds on average (target '+lo+' to '+hi+')'); }
 };

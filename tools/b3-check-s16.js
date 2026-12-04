@@ -1,5 +1,5 @@
-// tools/b3-check-s16.js — Battle 3 checks for stage 16, the Tombo skins on the Full Family Ruckus (data/b3-tombo-skins.js, engine/b3-skins.js).
-// The page side (the skin's name on the tray and on the screen at a Full Family Ruckus, portrait and landscape) is tested in a browser by
+// tools/b3-check-s16.js — Battle 3 checks for stage 16, the Tombo skins on the Full Super Tag Team (data/b3-tombo-skins.js, engine/b3-skins.js).
+// The page side (the skin's name on the tray and on the screen at a Full Super Tag Team, portrait and landscape) is tested in a browser by
 // `python3 tools/b3_test.py s16`. This file holds what is plain data and the choosing rule: the table matches battle 2's Tombos, every recorded
 // line it plays exists, the live skin for a pair follows the rank and the story flags, and the Tombo toasts of the switched chapters have a
 // Battle 3 version that names a skin in the table. `node tools/b3-sim.js check` runs it after the file for stage 18's bonus chapter.
@@ -43,7 +43,7 @@ module.exports=function(T) {
 
   // 2. The live skin for a pair
   clear();
-  ok(live('tom','grace')===null&&live('grace','tom')===null,'no flags set: no skin, the plain Full Family Ruckus');
+  ok(live('tom','grace')===null&&live('grace','tom')===null,'no flags set: no skin, the plain Full Super Tag Team');
   flags['tombo:grace1']=true;
   ok(live('tom','grace')==='grace1'&&live('grace','tom')==='grace1','tombo:grace1 set: Squishy Delivery is live for Tom and Grace, in either order');
   ok(live('tom','rose')===null,'a skin is only live for its own pair');

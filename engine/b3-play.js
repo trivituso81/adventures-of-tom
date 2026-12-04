@@ -53,7 +53,7 @@ function b3ViewSync() {
   V.aim=V.aim||{};
   for(const u of F.units) V.u[u.key]=Object.assign(V.u[u.key]||{},{hp:u.hp,maxHp:u.maxHp,pep:u.pep,st:Object.keys(u.st),ko:u.ko,sh:b3ShieldTotal(u),pips:u.pips,maxPips:u.maxPips,ctr:b3CounterShown(u)});
   V.haz=F.hazards.map(h=>({id:h.id,side:h.side,uses:h.uses}));
-  V.ruckus=F.ruckus;   // the Family Ruckus gauge (0 to 100)
+  V.ruckus=F.ruckus;   // the Super Tag Team gauge (0 to 100)
   // The aim Cartridge Blow showed (a monster's `intent`): kept while it holds, gone when the monster's turn spends it.
   for(const f of F.foes) { if(f.intent&&f.intent.aim) V.aim[f.key]=f.intent.aim; else delete V.aim[f.key]; }
   for(const f of F.foes) { if(f.charge) V.charge[f.key]=f.charge.name; else delete V.charge[f.key]; if(f.mark) V.mark[f.key]=f.mark; else delete V.mark[f.key]; }
@@ -178,6 +178,7 @@ function b3Show(b) {
     if(b.src[0]==='f') B3P.fa[b.src].hold=now+.4*K; else B3P.body[b.src]={kind:'pose',f:B3_BODY.strike,t0:now,dur:.6*K};
     B3P.fx.push({kind:'proj',x0:a.x,y0:a.y,x1:z.x,y1:z.y,color:(S&&S.color)||'#fff1cb',t0:now+.05,dur:.28*K,arc:22}); b3Sfx('whoosh');
   }
+  else if(b.t==='unmark') { delete V.mark[b.foe]; b3Pop(b.tgt,'MARK CLEARED','#ffe27a',{sc:2}); b3Say(b3Name(b.foe)+' loses its Mark on '+b3Name(b.tgt)+'.'); }   // v12kits: Third-Row Carpool Swap
   else if(b.t==='interrupt') { delete V.charge[b.tgt]; delete V.mark[b.tgt]; if(B3P.fa[b.tgt]) B3P.fa[b.tgt].windId=null; b3Pop(b.tgt,b.why==='break'?'LOST IT':'INTERRUPTED','#ffe27a',{sc:2}); b3Sfx('combo'); b3Say(b3Name(b.tgt)+' loses '+b.name+'. It was cancelled.'); }
   else if(b.t==='pips') {
     vu.pips=b.left; vu.maxPips=b.max;
@@ -247,10 +248,10 @@ function b3Show(b) {
   // A granted action: the family member who got it picks a free Skill as soon as this move has played (engine/b3-ui.js b3AfterAct).
   else if(b.t==='grant') { b3Pop(b.tgt,'FREE SKILL!','#ffe27a'); b3Sfx('combo'); b3Say(b3Name(b.tgt)+' gets a free Skill from '+b3Name(b.src)+'. It does not use up '+b3Name(b.tgt)+'’s turn.'); }
   else if(b.t==='grantEnd') { V.bar=b.bar; b3RenderBar(); }
-  // The Family Ruckus (stage 6): the gauge moves (the RUCKUS button is its bar), a Mix is named, and a spend is announced.
+  // The Super Tag Team (stage 6): the gauge moves (the RUCKUS button is its bar), a Mix is named, and a spend is announced.
   else if(b.t==='ruckus') { V.ruckus=b.v; b3RenderCombo(); if(b.n>0) coCombo(b.n); }   // the gain sparks on the Combo bar (R25)
   else if(b.t==='mix') { b3Pop(b.tgt,'MIX!','#ffe27a',{sc:2}); b3Sfx('combo'); b3Say('A Mix: '+b3Name(b.src)+' hit '+b3Name(b.tgt)+' with a different flavor than their teammate.'); }
-  // A Full Family Ruckus with a live Tombo skin (engine/b3-skins.js) shows the skin's name and plays the pair's recorded lines; the result is the rule's.
+  // A Full Super Tag Team with a live Tombo skin (engine/b3-skins.js) shows the skin's name and plays the pair's recorded lines; the result is the rule's.
   else if(b.t==='ruckusSpend') { const sk=b.kind==='full'?b3SkinForUnits(B3.F,b.src,b.partner):null,nm=sk?sk.name:b.name;
     b3Word(nm.toUpperCase()+'!','#ffd36b'); b3Sfx('combo'); b3Say(b3Name(b.src)+' and '+b3Name(b.partner)+': '+nm+'!');
     if(sk) b3SkinSay(sk,b3Unit(B3.F,b.src).id,b3Unit(B3.F,b.partner).id); }
@@ -304,13 +305,13 @@ function b3Play(beats,done) {
   let wait=0,link=null;
   for(const b of lead) { if(b.t==='over') continue; const w=wait; b3After(w,()=>b3Show(b)); if(b.t==='round') wait+=.55; else if(b.t==='stance'||b.t==='stamp'||b.t==='phase'||b.t==='frame') wait+=.7; else if(b.t==='repick') wait+=.6; else if(b.t==='hit'||b.t==='heal') wait+=.45; else if(b.t==='ko') wait+=.5; else if(b.t==='hazardTrip') wait+=.6; else if(b.t==='skip') wait+=.8; else if(b.t==='script') wait+=1.7; else if(b.t==='ruckusSpend') { wait+=.9; if(rest.length&&lead.filter(x=>x.t!=='over').pop()===b&&b3RuckusLinked(b)) link={b,w}; } }
   if(!rest.length) { b3After(wait+.05,done); return; }
-  // A Family Ruckus spend is one action with two moves in it: the second move's `act` beat is marked part2 and plays after the first.
+  // A Super Tag Team spend is one action with two moves in it: the second move's `act` beat is marked part2 and plays after the first.
   const segs=[]; let cur=[]; for(const b of rest) { if(b.t==='act'&&b.part2&&cur.length) { segs.push(cur); cur=[]; } cur.push(b); } segs.push(cur);
   const run=k=>b3PlayMove(segs[k],k+1<segs.length?()=>run(k+1):done,k+1<segs.length);
-  if(link) { b3gWarmLink(link.b); b3After(link.w,()=>b3RuckusLink(link.b,()=>run(0))); return; }   // movebench15: a Family Ruckus with a spec plays its link (stage, effects, sound) at the spend beat, then the two moves
+  if(link) { b3gWarmLink(link.b); b3After(link.w,()=>b3RuckusLink(link.b,()=>run(0))); return; }   // movebench15: a Super Tag Team with a spec plays its link (stage, effects, sound) at the spend beat, then the two moves
   b3After(wait,()=>run(0));
 }
-// ---------- The Family Ruckus link (movebench15) ----------
+// ---------- The Super Tag Team link (movebench15) ----------
 // The beat that spends the gauge ('ruckusSpend') has a spec of its own ('ruckus:double', 'ruckus:full'; data/moves/ruckus-*.json): timing (the moment the link shows, the freeze of the two members, the shake),
 // stage steps, effects and sound. They play where the two members link up, BEFORE their own moves, and the first move starts when the link has finished (never before the .9 s the beat always took).
 // The caster is the member who spends, the target the partner whose turn goes with it. A spend with no spec (or an empty one) plays exactly as before. Nothing here changes the fight.
@@ -334,7 +335,7 @@ function b3RuckusLink(b,cont,waited) {
     cue(b3cLandAt({dur:bud*1000},msTiming(H))); end();   // no stage (or not baked): the effects, the freeze and the shake alone, the same moment the stage would have used
   } catch(err) { try { gameFault('ruckus link',err); } catch(e) {} end(); }
 }
-function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Family Ruckus pair (the screen is synced when the pair has finished)
+function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Super Tag Team pair (the screen is synced when the pair has finished)
   const head=beats[0];
   // Clips (engine/b3-clips.js): ask for what this move will show. A move whose clip is still loading waits for it (2.5 s at most), then plays its default animation.
   b3cWarmBeats(beats);

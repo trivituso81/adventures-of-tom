@@ -52,7 +52,7 @@ module.exports=function(T) {
       const {F,P,f}=fight({formation:'bigone'}); use(F,P.grace,'s3_'+f1,'f0'); const before=f.pips; use(F,P.tom,'s3_'+f2,'f0');
       ok(before-f.pips===want,why+': took '+(before-f.pips)); } });
 
-  // 49. The cap: 3 pips from one foe in one action, from every source together; 4 when the action says so (Full Family Ruckus)
+  // 49. The cap: 3 pips from one foe in one action, from every source together; 4 when the action says so (Full Super Tag Team)
   noCrit(()=>{ tfoe('s3_wet',{peeves:['drench'],pips:8});
     const {F,P,f}=fight({foes:[{id:'s3_wet'}]}); use(F,P.grace,'s3_sizzle','f0');
     const b=use(F,P.tom,'s3_printed','f0');   // Steam Cloud! 2 + Drench Pet Peeve 1 + printed 2 = 5

@@ -80,12 +80,12 @@ B3_SKILLS.diaper_bag_snack_drop={id:'diaper_bag_snack_drop',vibe:'olivia_mom',sl
   effects:[{op:'heal',pct:.10,to:'allies',perCounter:{counter:'momprep',add:.04,spend:true}},{op:'pep',n:1,to:'lowestPepAlly',needCounter:{id:'momprep',min:3}}],line:null,
   short:'The whole family heals a little. Mom Prep makes it more.',
   desc:'Snacks and sippy cups for everyone: the whole family heals 10%, plus 4% for each Mom Prep, which is used up. At 3 Mom Prep the family member with the least Pep gets 1 Pep.'};
-// Cool-Mist Humidifier: the family takes 25% less damage from thrown (projectile) acts and from acts that hit the whole family, for 2 turns, and every
-// monster is left Drenched. It deals no damage (the spec prints none).
+// Organic Juice-Box Bomb (id `cool_mist_humidifier`; Replaced, v12kits: the old Cool-Mist Humidifier became a shaken juice box): every monster is left Drenched for 2 turns and the family takes
+// 25% less damage from thrown (projectile) acts and from acts that hit the whole family, for 2 turns (the status keeps its id `cool_mist`, now named Juice Geyser). It deals no damage.
 B3_SKILLS.cool_mist_humidifier={id:'cool_mist_humidifier',vibe:'olivia_mom',slot:'s4',name:'Organic Juice-Box Bomb',pep:4,flavor:['drench'],power:0,hits:0,
   target:'self',tags:[],composure:0,party:true,effects:[{op:'status',id:'cool_mist',to:'allies'},{op:'status',id:'drenched',to:'foes'}],line:null,
-  short:'Drenches every monster and softens attacks on the family.',
-  desc:'Isla’s cool-mist humidifier: for 2 turns the family takes 25% less damage from thrown attacks and from attacks on everyone, and every monster is left Drenched.'};
+  short:'Drenches all monsters. Family takes less from wide attacks.',
+  desc:'Olivia jams a straw into an over-shaken juice box and hurls it as it erupts: every monster is left Drenched for 2 turns, and the family takes 25% less damage from thrown attacks and attacks on everyone for 2 turns.'};
 // Nap-Window Efficiency: the spec's "add 0 extra Recovery Ticks" has nothing to be compared with, so (my call) a Support Skill waits as little as a Basic
 // does: 80 instead of 100, which is 20% less. A Support Capstone gets the same 20%. A "Support Skill" deals no damage and builds no counter.
 B3_QUIRKS.nap_window_efficiency={id:'nap_window_efficiency',vibe:'olivia_mom',name:'Nap-Window Efficiency',
@@ -123,11 +123,12 @@ B3_SKILLS.camera_crew_spotlight={id:'camera_crew_spotlight',vibe:'olivia_news',s
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'splash',of:'dealt',share:.25,flavor:'racket',to:'otherFoes'}],line:null,
   short:'Dazzles. A quarter of the hit splashes to the rest.',
   desc:'Standard Razzle hit that leaves the monster Dazzled. 25% of the damage splashes as Racket to every other monster.'};
-// "Is This Real?" Fact-Check: standard Racket (my call), +35% for every buff the monster has (counted before the swap), then its heaviest buff turns into the matching debuff.
+// "Is This Real?" Fact-Check (Retuned, v12kits): standard Racket, +35% for every buff the monster has (counted before the swap), then its heaviest buff turns into the matching
+// debuff; when no buff could be inverted (`when:'notStripped'`), it is left Exposed instead: 25% less Defense for 2 turns.
 B3_SKILLS.is_this_real_fact_check={id:'is_this_real_fact_check',vibe:'olivia_news',slot:'s3',name:'"Is This Real?" Fact-Check',pep:3,flavor:['racket'],power:'standard',hits:1,
-  target:'foe',tags:[],composure:0,effects:[{op:'damage',bonus:{targetBuffs:true,add:.35}},{op:'invert',n:1,to:'target'}],line:null,
+  target:'foe',tags:[],composure:0,effects:[{op:'damage',bonus:{targetBuffs:true,add:.35}},{op:'invert',n:1,to:'target'},{op:'status',id:'fact_exposed',to:'target',when:'notStripped'}],line:null,
   short:'+35% per buff on it, then turns one buff against it.',
-  desc:'Standard Racket hit, 35% stronger for every buff the monster has. Then its heaviest buff is inverted into the matching debuff.'};
+  desc:'Standard Racket hit, 35% stronger for every buff the monster has. Its heaviest buff is inverted into the matching debuff; a monster with no buff to invert is left Exposed, with 25% less Defense for 2 turns.'};
 B3_SKILLS.livnews_breaking_exclusive={id:'livnews_breaking_exclusive',vibe:'olivia_news',slot:'cap',name:'LivNews Breaking Exclusive',pep:5,flavor:['racket'],power:'standard',hits:1,
   target:'all_foes',tags:[],composure:0,
   effects:[{op:'status',id:'ruckus_boost',to:'self'},{op:'damage'},{op:'status',id:'stripped_defenses',to:'target'},{op:'composure',n:2,ifBuffed:true,to:'target'}],line:null,
@@ -139,28 +140,32 @@ B3_QUIRKS.inverted_pyramid={id:'inverted_pyramid',vibe:'olivia_news',name:'Inver
 B3_QUIRKS.investigative_scoop={id:'investigative_scoop',vibe:'olivia_news',name:'Investigative Scoop',custom:'scoop',n:{},
   desc:'The first debuff Olivia puts on a Boss lasts 1 turn longer and cannot be cleansed.'};
 
-// v12.1 new moves (build v12kitsa): rows with soon:true show as SOON on the Vibes page and cannot be used until a later part writes their rules (effects and power).
-B3_SKILLS.on_the_record_quote={id:'on_the_record_quote',vibe:'olivia_news',slot:'s1',name:'On-The-Record Quote',pep:2,flavor:['racket'],power:0,hits:0,
-  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+// v12.1 new moves (build v12kitsa wrote the names, descs and shorts; build v12kits wrote their rules). Mom Prep and Cadence build by themselves (the Vibe's counter), so the "+1" in a move's text needs no effect of its own;
+// the Skill only carries `counter` so the counter also runs when its Vibe is the Pocket Vibe.
+// On-The-Record Quote: standard Racket, Quoted (20% less Attack, 15% less Defense). Teleprompter Speed-Read: standard Racket on a row, 15% less Speed; Olivia and the family member due next on the turn bar move 20 ticks up (a move takes one target, the monsters).
+// Color-Coded Calendar Block: 25% shield and a Calendar Block (the next push back or debuff aimed at them bounces off) on one family member. "Lachlan, NO!" Tackle: standard Clobber and Racket on a row, 20% less Attack, and one Front monster trades rows with one Back monster (`row:'trade'`).
+// Jump-Rope Tripwire Sweep: standard Clobber on a row, Slow, Guard Stance ends. Dutch-Rope Relay Pass: heavy Clobber and Racket on one monster; the family member due next gets Relay Momentum (25% more Speed and Crit Rate, 2 turns).
+B3_SKILLS.on_the_record_quote={id:'on_the_record_quote',vibe:'olivia_news',slot:'s1',name:'On-The-Record Quote',pep:2,flavor:['racket'],power:'standard',hits:1,
+  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'quoted',to:'target'}],line:null,
   short:'Hit. Lowers Attack and Defense. Quoted.',
   desc:'Olivia flashes a quote banner: a standard Racket hit that leaves the monster Quoted and cuts Attack by 20% and Defense by 15% for 2 turns.'};
-B3_SKILLS.teleprompter_speed_read={id:'teleprompter_speed_read',vibe:'olivia_news',slot:'s4',name:'Teleprompter Speed-Read',pep:4,flavor:['racket'],power:0,hits:0,
-  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+B3_SKILLS.teleprompter_speed_read={id:'teleprompter_speed_read',vibe:'olivia_news',slot:'s4',name:'Teleprompter Speed-Read',pep:4,flavor:['racket'],power:'standard',hits:1,
+  target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'rapid_bulletin',to:'target'},{op:'pull',n:20,next:true,to:'self'},{op:'pull',n:20,to:'nextAlly'}],line:null,
   short:'Row hit. Slows it, pulls Olivia and an ally up.',
   desc:'Olivia reads a rapid bulletin: a standard Racket hit on a row that cuts Speed by 15% for 2 turns, and Olivia and one chosen family member move 20 ticks up the turn bar.'};
-B3_SKILLS.color_coded_calendar_block={id:'color_coded_calendar_block',vibe:'olivia_mom',slot:'s1',name:'Color-Coded Calendar Block',pep:2,flavor:['support'],power:0,hits:0,
-  target:'ally',tags:[],composure:0,effects:[],line:null,soon:true,
+B3_SKILLS.color_coded_calendar_block={id:'color_coded_calendar_block',vibe:'olivia_mom',slot:'s1',name:'Color-Coded Calendar Block',pep:2,flavor:['support'],power:0,hits:0,counter:'momprep',
+  target:'ally',tags:[],composure:0,effects:[{op:'shield',pct:.25,to:'target'},{op:'status',id:'calendar_block',to:'target'}],line:null,
   short:'Shields an ally, blocks a hit, adds Mom Prep.',
   desc:'Olivia locks in the family calendar: one family member gets a shield of 25% Max HP and blocks 1 pushback or debuff, and Olivia adds 1 Mom Prep.'};
-B3_SKILLS.lachlan_no_tackle={id:'lachlan_no_tackle',vibe:'olivia_mom',slot:'s3',name:'“Lachlan, NO!” Tackle',pep:3,flavor:['clobber','racket'],power:0,hits:0,
-  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+B3_SKILLS.lachlan_no_tackle={id:'lachlan_no_tackle',vibe:'olivia_mom',slot:'s3',name:'“Lachlan, NO!” Tackle',pep:3,flavor:['clobber','racket'],power:'standard',hits:1,counter:'momprep',
+  target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'bowled_over',to:'target'},{op:'row',row:'trade'}],line:null,
   short:'Row hit. Lowers Attack, swaps a foe, adds Prep.',
   desc:'Olivia gasps, scoops up Lachlan and barrels through a row: a standard Clobber and Racket hit that cuts Attack by 20% for 2 turns, swaps 1 front and back monster and adds 1 Mom Prep.'};
-B3_SKILLS.jump_rope_tripwire_sweep={id:'jump_rope_tripwire_sweep',vibe:'olivia_rope',slot:'s3',name:'Jump-Rope Tripwire Sweep',pep:3,flavor:['clobber'],power:0,hits:0,
-  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+B3_SKILLS.jump_rope_tripwire_sweep={id:'jump_rope_tripwire_sweep',vibe:'olivia_rope',slot:'s3',name:'Jump-Rope Tripwire Sweep',pep:3,flavor:['clobber'],power:'standard',hits:1,counter:'cadence',
+  target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'slow',to:'target'},{op:'strip',kind:'stance',to:'target'}],line:null,
   short:'Row sweep. Slows them, drops Guard, adds Cadence.',
   desc:'Olivia spins the rope low across the floor: a standard Clobber hit on a row that cuts Speed by 20% for 2 turns, drops Guard Stance and adds 1 Cadence.'};
-B3_SKILLS.dutch_rope_relay_pass={id:'dutch_rope_relay_pass',vibe:'olivia_rope',slot:'s4',name:'Dutch-Rope Relay Pass',pep:4,flavor:['clobber','racket'],power:0,hits:0,
-  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+B3_SKILLS.dutch_rope_relay_pass={id:'dutch_rope_relay_pass',vibe:'olivia_rope',slot:'s4',name:'Dutch-Rope Relay Pass',pep:4,flavor:['clobber','racket'],power:'heavy',hits:1,counter:'cadence',
+  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'relay_momentum',to:'nextAlly'}],line:null,
   short:'Heavy hit. Passes Speed and Crit to an ally.',
   desc:'Olivia turns in to double Dutch: a heavy Clobber and Racket hit on one monster, and one family member gets 25% more Speed and Crit Rate for 2 turns.'};

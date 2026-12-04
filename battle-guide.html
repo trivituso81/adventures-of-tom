@@ -631,7 +631,7 @@ function statusesOf(effects){const out=[];(function walk(a){(a||[]).forEach(e=>{
 // An animation is: a body state of someone (idle, hit...), a family move, or a monster act (plus its wind-up). `clip` is its video's id when it has one.
 let ANIMS=[],ANIM_BY={};
 function owners(){return Object.keys(B3_CAST).concat(Object.keys(B3_FOES));}
-const ownerName=id=>((GUIDE&&GUIDE.owners&&GUIDE.owners[id])||{}).name||(B3_CAST[id]||B3_FOES[id]||{}).name||(id==='team'?'Everyone':id==='ruckus'?'Family Ruckus':cap(id));   // movebench6: team holds Pick-Me-Up, the move every family member has
+const ownerName=id=>((GUIDE&&GUIDE.owners&&GUIDE.owners[id])||{}).name||(B3_CAST[id]||B3_FOES[id]||{}).name||(id==='team'?'Everyone':id==='ruckus'?'Super Tag Team':cap(id));   // movebench6: team holds Pick-Me-Up, the move every family member has
 // movebench12: the spec's body of an animation, {clip, motion} (null clip when it has none)
 const msBodyClipOf=id=>{const b=typeof msLive==='function'&&msLive(id);return {clip:(b&&b.body&&b.body.clip)||null,motion:(b&&b.body&&b.body.motion)||''};};
 function buildAnims(){
@@ -653,7 +653,7 @@ function buildAnims(){
       if(ga){const sp=typeof msLive==='function'?msLive('move:'+s.id):null,c=sp&&sp.answer&&sp.answer.clip||null;add({id:'answer:'+s.id,owner:id,kind:'answer',name:ga.name,clip:c,what:'counter video of move '+s.id,vibe:B3_VIBES[s.vibe].name});}});
   });
   if(B3_SKILLS.pick_me_up)add({id:'move:pick_me_up',owner:'team',kind:'move',name:B3_SKILLS.pick_me_up.name,clip:null,shape:'',what:'move pick_me_up in data/b3-rules.js'});   // movebench6: the universal move gets a row of its own
-  if(typeof b3Ruckus==='function')[['double','Double Team'],['full','Full Family Ruckus']].forEach(k=>add({id:'ruckus:'+k[0],owner:'ruckus',kind:'ruckus',name:k[1],clip:null,shape:'',what:'the Family Ruckus spend '+k[0]+' in engine/b3-ruckus.js'}));   // movebench15: the two spends of the Family Ruckus gauge, each with a link that plays before the two members' own moves
+  if(typeof b3Ruckus==='function')[['double','Tag Team'],['full','Full Super Tag Team']].forEach(k=>add({id:'ruckus:'+k[0],owner:'ruckus',kind:'ruckus',name:k[1],clip:null,shape:'',what:'the Super Tag Team spend '+k[0]+' in engine/b3-ruckus.js'}));   // movebench15: the two spends of the Super Tag Team gauge, each with a link that plays before the two members' own moves
   Object.values(B3_FOES).forEach(f=>{body(f.id);
     f.acts.forEach(act=>{const a=msBodyClipOf('act:'+f.id+':'+act.id),wc=msBodyClipOf('wind:'+f.id+':'+act.id).clip;
       add({id:'act:'+f.id+':'+act.id,owner:f.id,kind:'act',name:act.name,clip:a.clip,what:'act '+act.id+' of '+f.id+' in data/b3-foes-ch'+String(f.ch).padStart(2,'0')+'.js'});
@@ -808,7 +808,7 @@ function renderList(){
       return rowHtml('anims',id,ownerName(id),esc(W('list.person',{f:o.fin,n:o.n}))+(g?' &middot; '+esc(W('list.match',{k})):''),facePic(id));};
     const grp=(t,ids)=>{const r=ids.map(line).join('');return r?'<div class="grp">'+t+'</div>'+r:'';};
     h+=grp('Family',Object.keys(B3_CAST).concat(['team']));
-    h+=grp('Family Ruckus',['ruckus']);
+    h+=grp('Super Tag Team',['ruckus']);
     const by={};Object.values(B3_FOES).forEach(f=>{(by[f.ch]=by[f.ch]||[]).push(f);});
     h+=Object.keys(by).map(ch=>grp((isNaN(ch)?cap(ch)+' chapter':'Chapter '+ch)+' monsters',by[ch].map(f=>f.id))).join('');
     if(MS_GROUP[MF]&&!h.includes('class="row'))h+='<p class="hint">'+esc(W('list.none'))+'</p>';
@@ -877,7 +877,7 @@ function moveStatus(a){
   if(typeof WB!=='undefined'&&WB.a&&WB.id===a.id){
     if(wbChanges()>0)return 'inprogress';
     const d=WB.file;   // the file as just read answers before the index does (the index is rebuilt only when move-apply runs); the same rules as status_of in tools/movebench/apply.py
-    if(d)return d.draft!=null?'inprogress':d.finished?(d.finished.rev===d.rev?'finished':'changed'):((a.video||a.kind==='ruckus')?'todo':'novideo');   // movebench15: a Family Ruckus row has no video to make, so it starts at To do
+    if(d)return d.draft!=null?'inprogress':d.finished?(d.finished.rev===d.rev?'finished':'changed'):((a.video||a.kind==='ruckus')?'todo':'novideo');   // movebench15: a Super Tag Team row has no video to make, so it starts at To do
   }
   return e?e.status:((a.video||a.kind==='ruckus')?'todo':'novideo');
 }
@@ -939,7 +939,7 @@ function rulesTopics(){
     +'<tr><td><b>Prime</b></td><td>Sizzle leaves Toasty, Drench leaves Drenched, Razzle leaves Dazzled, for '+R.primeTurns+' of the monster\'s turns.</td></tr>'
     +'<tr><td><b>Detonation</b></td><td>Hit a Primed monster with the right second flavor: a bonus effect, +'+P.detonation+' Pep, pips off.</td></tr>'
     +'<tr><td><b>Composure</b></td><td>Elites and bosses have pips. At 0 they are Flustered: sent to the back of the bar and take '+pct(C.flusteredTaken)+' more damage.</td></tr>'
-    +'<tr><td><b>Ruckus</b></td><td>Shared gauge. '+K.doubleTeam+'%: Double Team. '+K.full+'%: Full Family Ruckus.</td></tr>'
+    +'<tr><td><b>Ruckus</b></td><td>Shared gauge. '+K.doubleTeam+'%: Tag Team. '+K.full+'%: Full Super Tag Team.</td></tr>'
     +'<tr><td><b>Vibes</b></td><td>Each person wears a Main Vibe and a Pocket Vibe, plus 2 Quirks. Vibes rank up 1 to 5 with Vibe Points.</td></tr></table>'
     +'<h3>Where to play it</h3>'+li(['<b>Battle Lab</b>: SOLO (anyone alone, every move open), '+(typeof B3_LAB!=='undefined'?B3_LAB.length:'the')+' test fights, and VIBES AND RANKS to set loadouts. <a href="battle-lab.html">Open the Battle Lab</a>.',
       '<b>Story</b>: chapter'+(B3_STORY.chapters.length===1?' ':'s ')+B3_STORY.chapters.join(', ')+' plays on the new battle (ADMIN &gt; Battle system &gt; Story battles).'+(planOf('chapter').length?' The rest is planned: see <a href="#rules/coming">What is coming</a>.':''),
@@ -979,7 +979,7 @@ function rulesTopics(){
     li(['Elites and bosses have Composure pips (shown under their name).',
      'A hit with a flavor it hates (Pet Peeve) takes <b>'+C.peeve+' pip</b> per action, not per hit.',
      'A Detonation takes the pips in its table. Some Skills and Quirks print their own number.',
-     'One action takes at most <b>'+C.capPerAction+' pips</b> from one monster ('+C.capFullRuckus+' for a Full Family Ruckus).',
+     'One action takes at most <b>'+C.capPerAction+' pips</b> from one monster ('+C.capFullRuckus+' for a Full Super Tag Team).',
      '<b>At 0 pips it is Flustered</b>: it goes behind everyone due in the next '+C.flusterWindow+' ticks, loses the move it was winding up, takes <b>'+pct(C.flusteredTaken)+' more damage</b>, and drops its counters until its next turn.',
      'Then its pips refill, and it cannot lose pips again until that turn ends. It always gets that turn.',
      'A Break fills the Ruckus gauge '+K.brk+'%.',
@@ -1002,13 +1002,13 @@ function rulesTopics(){
      'Common statuses last '+R.statusTurns+' turns unless their entry says otherwise. A Stun on a boss is a '+R.stunBossTicks+' tick push instead of a lost turn.',
      'Each unit shows at most 3 status icons. Tap the unit for the full list. The <a href="#glossary">Statuses</a> tab has every one.',
      'At '+pct(R.lowHp)+' HP or less a person shows the low HP look.'])});
-  T.push({id:'ruckus',title:'Family Ruckus',sub:'The shared gauge and team-ups',html:()=>
+  T.push({id:'ruckus',title:'Super Tag Team',sub:'The shared gauge and team-ups',html:()=>
     li(['One gauge for the whole family, 0 to 100%. It keeps its value between fights.',
      'It fills from: a Mix +'+K.mix+'%, a Detonation +'+K.detonation+'%, each extra hit of a multi-hit move +'+K.extraHit+'%, a Break +'+K.brk+'%.',
      'On your turn, if the next one on the bar is also family, the pair can spend it in place of the first one\'s move. It costs 0 Pep and does not use the second one\'s turn.'])
     +'<table><tr><th>Spend</th><th>Name</th><th>What happens</th></tr>'
-    +'<tr><td>'+K.doubleTeam+'%</td><td><b>Double Team</b></td><td>Both use their Main Vibe\'s Basic on one monster at +'+pct(K.doubleTeamPower)+' power. Both flavors count, so the pair can Prime and Detonate alone.</td></tr>'
-    +'<tr><td>'+K.full+'%</td><td><b>Full Family Ruckus</b></td><td>Both fire their best unlocked Main Vibe Skill for free, as one action. It can take '+C.capFullRuckus+' pips.</td></tr></table>'+(MANI?manifestBlock('univ-double-team')+manifestBlock('univ-full-ruckus'):'')});
+    +'<tr><td>'+K.doubleTeam+'%</td><td><b>Tag Team</b></td><td>Both use their Main Vibe\'s Basic on one monster at +'+pct(K.doubleTeamPower)+' power. Both flavors count, so the pair can Prime and Detonate alone.</td></tr>'
+    +'<tr><td>'+K.full+'%</td><td><b>Full Super Tag Team</b></td><td>Both fire their best unlocked Main Vibe Skill for free, as one action. It can take '+C.capFullRuckus+' pips.</td></tr></table>'+(MANI?manifestBlock('univ-double-team')+manifestBlock('univ-full-ruckus'):'')});
   T.push({id:'vibes',title:'Vibes, Ranks and Quirks',sub:'How the family grows',html:()=>
     li(['A <b>Vibe</b> is a job: a Trait, a Basic, two Skills, a Grand Capstone and two Quirks.',
      '<b>Main Vibe</b>: gives its Trait, its Basic, its unlocked Skills and its Lean.',
@@ -1245,7 +1245,7 @@ function qMakeBtn(a,g,cur,ctx){   // the one tap that makes a video (or another 
   if(!n&&cur&&qLine(cur,ctx||'list').btns.some(b=>b.a==='again'))return '';   // the newest take's own line already offers Make another
   return '<span class="qbtns"><button type="button" class="'+(n?'':'gold')+'" data-qa="make" data-qid="'+esc(a.id)+'" data-qkey="anim:'+esc(a.id)+'">'+(n?'Add another take to the line':again?'Make another':'Make this video')+' ('+money(vidPrice(a,g))+')</button></span>';
 }
-const KINDW={state:'Body',move:'Move',act:'Attack',wind:'Wind-up',answer:'Counter',ruckus:'Family Ruckus'};
+const KINDW={state:'Body',move:'Move',act:'Attack',wind:'Wind-up',answer:'Counter',ruckus:'Super Tag Team'};
 function qRowHtml(a){   // the part of an animation's row under its name: kind, the status line or VIDEO / NO VIDEO YET, and the one button
   const g=G(a),n=openNotes(a.id).length,cur=qCur(a.id),key='anim:'+a.id;
   const bd=[cur?'':a.video?'<span class="badge v">VIDEO</span>':'<span class="badge n">NO VIDEO YET</span>',''].filter(Boolean);
@@ -1652,7 +1652,7 @@ function animsHtml(id){
   if(o.route==='wan')h+='<div class="card qtop" data-qtop="'+esc(id)+'"></div>';
   if(o.route==='wan')h+='<div class="qall" data-qall="'+esc(id)+'"></div>';
   h+='<div class="seg">'+[['all','All'],['video','Videos'],['none','No video yet'],['work','In the works']].map(x=>'<button type="button" data-af="'+x[0]+'" aria-pressed="'+(f===x[0])+'">'+x[1]+'</button>').join('')+'</div>';
-  const grp=[['state','Body'],['move','Moves'],['ruckus','Family Ruckus'],['act','Attacks'],['wind','Wind-ups']];
+  const grp=[['state','Body'],['move','Moves'],['ruckus','Super Tag Team'],['act','Attacks'],['wind','Wind-ups']];
   grp.forEach(g=>{const r=show.filter(a=>a.kind===g[0]);if(r.length)h+='<h3>'+g[1]+'</h3>'+r.map(animRow).join('');});
   if(!show.length)h+='<p class="hint">Nothing in this filter.</p>';
   return h;
@@ -2330,8 +2330,8 @@ function W(path,vars){let v=WORDS;for(const k of path.split('.'))v=v&&v[k];
   return vars?v.replace(/\{(\w+)\}/g,(m,k)=>vars[k]!=null?vars[k]:''):v;}
 function WA(path){let v=WORDS;for(const k of path.split('.'))v=v&&v[k];return Array.isArray(v)?v:[];}
 // movebench14: a monster attack has Timing (hit, freeze, shake), Stage, Effects and Sound like a move; "the monster" and "him" are said from the monster's side (words.act_side)
-const wbHas=a=>!!a&&(a.kind==='move'||a.kind==='act'||a.kind==='ruckus'),wbIsAct=()=>!!(WB.a&&WB.a.kind==='act'),wbIsRk=()=>!!(WB.a&&WB.a.kind==='ruckus');   // movebench15: a Family Ruckus spend has Timing, Stage, Effects and Sound
-const wbSide=()=>wbIsAct()?WORDS.act_side:wbIsRk()?WORDS.ruckus_side:null;   // the words said from the other side: a monster's attack, or the spend of the Family Ruckus (the member who spends it, the partner who links in)
+const wbHas=a=>!!a&&(a.kind==='move'||a.kind==='act'||a.kind==='ruckus'),wbIsAct=()=>!!(WB.a&&WB.a.kind==='act'),wbIsRk=()=>!!(WB.a&&WB.a.kind==='ruckus');   // movebench15: a Super Tag Team spend has Timing, Stage, Effects and Sound
+const wbSide=()=>wbIsAct()?WORDS.act_side:wbIsRk()?WORDS.ruckus_side:null;   // the words said from the other side: a monster's attack, or the spend of the Super Tag Team (the member who spends it, the partner who links in)
 const WAS=path=>{const L=WA(path),m=wbSide(),dr=(m&&m.drop)||[];return m?L.filter(o=>!(o&&typeof o==='object'&&dr.indexOf(o.k)>=0)).map(o=>o&&typeof o==='object'&&m[o.k]?Object.assign({},o,{label:m[o.k]}):o):L;};
 const WOn=k=>wbSide()&&wbSide()['on.'+k]||W('on.'+k);
 const wbOnList=()=>{const dr=(wbSide()&&wbSide().drop)||[];return ['auto','target','each_target','self','each_ally','field'].filter(o=>dr.indexOf('on.'+o)<0);};
@@ -3215,7 +3215,7 @@ const wbStaged=()=>{const c=(((WB.draft||WB.base)&&(WB.draft||WB.base).timing)||
 function wbClipStart(){const tl=BENCH.tl;if(!tl)return 0;const L=tl.lanes.find(l=>l.id==='video'||l.id==='wind');const g=L&&L.segs.find(x=>x.k==='video');return g?g.a:0;}
 function wbMoment(){return BENCH.drag?BENCH.dragT:(BENCH.st&&BENCH.st.t!=null?BENCH.st.t:null);}
 const wbFmt=x=>(Math.round(x*100)/100).toString();
-const wbTW=path=>{if(wbIsRk()){let v=WORDS;for(const k of path.replace(/^timing\./,'timing.ruckus.').split('.'))v=v&&v[k];if(typeof v==='string')return v;}return W(path);};   // movebench15: the Family Ruckus says the hit, the freeze and the shake as the link
+const wbTW=path=>{if(wbIsRk()){let v=WORDS;for(const k of path.replace(/^timing\./,'timing.ruckus.').split('.'))v=v&&v[k];if(typeof v==='string')return v;}return W(path);};   // movebench15: the Super Tag Team says the hit, the freeze and the shake as the link
 function wbSeg(words,field,steps,cur){
   return '<div class="wbseg" role="group" aria-label="'+esc(W('timing.'+words+'.label'))+'">'+steps.map(s=>'<button type="button" data-wb="'+field+':'+s.v+'" aria-pressed="'+(s.v===cur?'true':'false')+'">'+esc(s.label)+'</button>').join('')+'</div>';
 }
@@ -3326,7 +3326,7 @@ const WB_ICON={
   note:'<rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 8l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/>'
 };
 function wbHtml(a,videoHtml){
-  const RK=a.kind==='ruckus',C=wbHas(a)?wbSpecCounts(a):null;   // movebench15: the Family Ruckus has no body video, so no Body video section
+  const RK=a.kind==='ruckus',C=wbHas(a)?wbSpecCounts(a):null;   // movebench15: the Super Tag Team has no body video, so no Body video section
   const nav=[];   // [tab, word, count, id of the count badge]
   const TK=RK?'':genTakes(a);
   if(bldHas(a))nav.push(['build','nav.tab_build',0,'']);   // partsflow1: the first tab of a move

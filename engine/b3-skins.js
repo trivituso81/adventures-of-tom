@@ -1,10 +1,10 @@
 'use strict';
-// engine/b3-skins.js — Battle 3 stage 16: Tombo skins on the Full Family Ruckus. PLAY LAYER: it reads story flags, so the rules files
+// engine/b3-skins.js — Battle 3 stage 16: Tombo skins on the Full Super Tag Team. PLAY LAYER: it reads story flags, so the rules files
 // (engine/b3-ruckus.js and the others the simulator loads) never see it. Table: data/b3-tombo-skins.js.
 //
 // Which skin is live for a pair of family members: among the skins whose `pairs` hold exactly these two ids and whose story flag is set
 // (in a Battle Lab fight, cfg.lab, every skin counts as unlocked, as battle 2's Lab has every Tombo), the one with the highest `rank`;
-// on a tie the later row (the newest unlocked in story order is the higher tier of that partner). No skin: the plain Full Family Ruckus.
+// on a tie the later row (the newest unlocked in story order is the higher tier of that partner). No skin: the plain Full Super Tag Team.
 
 function b3SkinUnlocked(s) {
   if(typeof B3!=='undefined'&&B3.cfg&&B3.cfg.lab) return true;
@@ -19,7 +19,7 @@ function b3SkinFor(idA,idB) {
   }
   return best;
 }
-// The same, for the two units of a Full Family Ruckus (unit keys).
+// The same, for the two units of a Full Super Tag Team (unit keys).
 function b3SkinForUnits(F,keyA,keyB) {
   const a=b3Unit(F,keyA),b=b3Unit(F,keyB);
   return a&&b?b3SkinFor(a.id,b.id):null;
@@ -32,7 +32,7 @@ function b3SkinSay(s,idA,idB) {
   if(typeof say!=='function') return;
   b3SkinLines(s,idA,idB).forEach((l,i)=>say(l[0],l[1],.15+i*1.7));
 }
-// The name the deck shows for a Family Ruckus the pair can fire now (b3look: its row's kind line still says "Family Ruckus with <partner>").
+// The name the deck shows for a Super Tag Team the pair can fire now (b3look: its row's kind line still says "Super Tag Team with <partner>").
 function b3SkinName(F,u,partner,fallback) {
   const s=b3SkinFor(u.id,partner.id); return s?s.name:fallback;
 }

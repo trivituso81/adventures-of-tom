@@ -62,7 +62,7 @@ module.exports=function(T) {
     if(heal) { const P=Prev(F,deedee,heal.id,tom.key); ok(P.heals.some(h=>h.tgt===tom.key&&h.n>0),'a heal preview says who is healed and how much: '+J(P.heals)); ok(tom.hp===40,'(Tom is still at 40)'); }
     else ok(false,'no heal found for Deedee to test'); });
   noCrit(()=>{ const t=fight(),{F,tom,deedee}=t; turnOf(t,deedee); tom.hp=0; tom.ko=true; deedee.pep=10; const P=Prev(F,deedee,'pick_me_up',tom.key); ok(P.ok&&P.revives.includes(tom.key),'Pick-Me-Up previews a revive: '+J(P.revives)); ok(tom.ko,'(Tom is still down)'); });
-  noCrit(()=>{ const t=fight(),{F,tom,deedee,grace}=t; turnOf(t,tom); grace.wait=1; F.ruckus=100; const P=Prev(F,tom,'ruckus:full',F.foes[0].key); ok(P.ok&&P.dealt>0&&P.ruckus<=0,'a Full Family Ruckus can be previewed: '+P.ok+' dealt '+P.dealt+' gauge '+P.ruckus); ok(F.ruckus===100,'(the real gauge is still 100)');
+  noCrit(()=>{ const t=fight(),{F,tom,deedee,grace}=t; turnOf(t,tom); grace.wait=1; F.ruckus=100; const P=Prev(F,tom,'ruckus:full',F.foes[0].key); ok(P.ok&&P.dealt>0&&P.ruckus<=0,'a Full Super Tag Team can be previewed: '+P.ok+' dealt '+P.dealt+' gauge '+P.ruckus); ok(F.ruckus===100,'(the real gauge is still 100)');
     F.ruckus=10; const Q=Prev(F,tom,'ruckus:double',F.foes[0].key); ok(!Q.ok&&/needs 50/.test(Q.why),'and the refusal is the rule\'s own words: '+Q.why); });
   // A move that cannot be used says why, and costs the preview nothing
   { const t=fight(),{F,tom}=t; turnOf(t,tom); tom.pep=0; const S=tom.skills.map(id=>SK[id]).find(S=>S.pep>0); const P=Prev(F,tom,S.id,F.foes[0].key); ok(!P.ok&&/Pep/i.test(P.why),'not enough Pep is refused in words: '+P.why); }

@@ -72,14 +72,13 @@ B3_SKILLS.eyes_on_me_clap={id:'eyes_on_me_clap',vibe:'amy_classroom',slot:'basic
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'strip',kind:'buff',n:1,stat:['spd','eva'],to:'target'}],line:null,
   short:'Light hit. Knocks off one of its speed or dodge boosts.',
   desc:'Light Racket hit. It knocks 1 Speed or Evasion buff off the monster.'};
-// Four-Tab Binder: a light Racket slam (my call: the spec prints no damage, and a Racket Skill that hits nothing has nothing to set off)
-// and the Binder mark for 2 monster turns. The first time two different family members hit the marked monster with two different flavors
-// inside one round (a Mix, engine/b3-ruckus.js), it loses 1 pip, 2 if either hit struck a Pet Peeve or set off a Detonation, and everyone
-// in the party gains 1 Pep. The Binder is used up when it goes off.
-B3_SKILLS.four_tab_binder={id:'four_tab_binder',vibe:'amy_classroom',slot:'s2',name:'Four-Tab Binder',pep:3,flavor:['racket'],power:'light',hits:1,
-  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'binder',to:'target'}],line:null,
-  short:'Light hit. Two different flavors on it in a round earn Pep.',
-  desc:'A light Racket slam with a color-coded binder that marks the monster for 2 of its turns. The first time two family members hit it with two different flavors in one round, it loses 1 Composure pip (2 if either hit struck a Pet Peeve or set off a Detonation) and the whole party gains 1 Pep.'};
+// Four-Tab Binder (Retuned, v12kits): a standard Racket slam (was light), 20% less Defense for 2 turns (Binder Slammed) and the Binder mark for 2 monster turns.
+// The first time two different family members hit the marked monster with two different flavors inside one round (a Mix, engine/b3-ruckus.js), it
+// loses 1 pip, 2 if either hit struck a Pet Peeve or set off a Detonation, and everyone in the party gains 1 Pep. The Binder is used up when it goes off.
+B3_SKILLS.four_tab_binder={id:'four_tab_binder',vibe:'amy_classroom',slot:'s2',name:'Four-Tab Binder',pep:3,flavor:['racket'],power:'standard',hits:1,
+  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'binder_slam',to:'target'},{op:'status',id:'binder',to:'target'}],line:null,
+  short:'Hit. Lowers Defense. Two flavors on it in a round earn Pep.',
+  desc:'A standard Racket slam with a color-coded binder that cuts Defense by 20% for 2 turns and marks the monster for 2 of its turns. The first time two family members hit it with two different flavors in one round, it loses 1 Composure pip (2 if either hit struck a Pet Peeve or set off a Detonation) and the whole party gains 1 Pep.'};
 // Gold-Star Sticker: +35% damage and +35% healing and shields given, for 2 turns (my call: "potency" is both, as in Sensory Satisfying),
 // and "guaranteed accuracy": their hits ignore accuracy penalties and the monster's Evasion (not a Blind: that stays).
 B3_SKILLS.gold_star_sticker={id:'gold_star_sticker',vibe:'amy_classroom',slot:'s4',name:'Gold-Star Sticker',pep:3,flavor:['razzle'],power:0,hits:0,
@@ -139,28 +138,32 @@ B3_QUIRKS.the_rivituso_rule={id:'the_rivituso_rule',vibe:'amy_super',name:'The R
   on:'afterHit',from:'foe',tgtAlly:true,hurtOver:.25,orCrit:true,limit:'round',show:true,effects:[{op:'pep',n:1,to:'self'}],
   desc:'When a family member takes a crit, or a heavy hit (a quarter of their Max HP) with no shield in the way, Amy gets 1 Pep (once a round).'};
 
-// v12.1 new moves (build v12kitsa): rows with soon:true show as SOON on the Vibes page and cannot be used until a later part writes their rules (effects and power).
-B3_SKILLS.green_pen_checkmark={id:'green_pen_checkmark',vibe:'amy_classroom',slot:'s1',name:'Green-Pen Checkmark',pep:2,flavor:['racket'],power:0,hits:0,
-  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+// v12.1 new moves (build v12kitsa wrote the names, descs and shorts; build v12kits wrote their rules). Amy's Reps build by themselves on every Skill she finishes, so "+1 Rep" needs no effect of its own.
+// Green-Pen Checkmark: standard Racket, 25% less Attack. Morning-Meeting Circle: standard Racket on a row, 15% less Attack and Speed, Fatigue.
+// Resistance-Band Snap: standard Clobber, the common Slow. Medicine-Ball Slam Circuit: standard Clobber on a row, 15% less Defense.
+// Third-Row Carpool Swap: the two family members trade rows when one stands Front and one Back (`tradeRows`), the `unmark` op takes every Mark and Taunt off both, 20% shield each.
+// Purse-Wipe & Stern Look: standard Drench and Racket on a row, 20% less Attack, strips 1 buff from each.
+B3_SKILLS.green_pen_checkmark={id:'green_pen_checkmark',vibe:'amy_classroom',slot:'s1',name:'Green-Pen Checkmark',pep:2,flavor:['racket'],power:'standard',hits:1,
+  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'green_checked',to:'target'}],line:null,
   short:'Hit. Lowers the monster\u2019s Attack.',
   desc:'Amy taps her schedule card in green ink: a standard Racket hit that cuts the monster\u2019s Attack by 25% for 2 turns.'};
-B3_SKILLS.morning_meeting_circle={id:'morning_meeting_circle',vibe:'amy_classroom',slot:'s3',name:'Morning-Meeting Circle',pep:4,flavor:['racket'],power:0,hits:0,
-  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+B3_SKILLS.morning_meeting_circle={id:'morning_meeting_circle',vibe:'amy_classroom',slot:'s3',name:'Morning-Meeting Circle',pep:4,flavor:['racket'],power:'standard',hits:1,
+  target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'meeting_circle',to:'target'},{op:'status',id:'fatigue',to:'target'}],line:null,
   short:'Row hit. Lowers Attack and Speed, Fatigue.',
   desc:'Amy rings her chime bar to call order: a standard Racket hit on a row that cuts Attack and Speed by 15% for 2 turns and leaves them Fatigued.'};
-B3_SKILLS.resistance_band_snap={id:'resistance_band_snap',vibe:'amy_fitness',slot:'s2',name:'Resistance-Band Snap',pep:2,flavor:['clobber'],power:0,hits:0,
-  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+B3_SKILLS.resistance_band_snap={id:'resistance_band_snap',vibe:'amy_fitness',slot:'s2',name:'Resistance-Band Snap',pep:2,flavor:['clobber'],power:'standard',hits:1,counter:'reps',
+  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'slow',to:'target'}],line:null,
   short:'Hit. Slows the monster and adds a Rep.',
   desc:'Amy anchors a gym band and snaps it: a standard Clobber hit that cuts Speed by 20% for 2 turns and adds 1 Rep.'};
-B3_SKILLS.medicine_ball_slam_circuit={id:'medicine_ball_slam_circuit',vibe:'amy_fitness',slot:'s3',name:'Medicine-Ball Slam Circuit',pep:3,flavor:['clobber'],power:0,hits:0,
-  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+B3_SKILLS.medicine_ball_slam_circuit={id:'medicine_ball_slam_circuit',vibe:'amy_fitness',slot:'s3',name:'Medicine-Ball Slam Circuit',pep:3,flavor:['clobber'],power:'standard',hits:1,counter:'reps',
+  target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'slam_circuit',to:'target'}],line:null,
   short:'Row shockwave. Lowers Defense, adds a Rep.',
   desc:'Amy slams a medicine ball: a standard Clobber shockwave across a row that cuts Defense by 15% for 2 turns and adds 1 Rep.'};
 B3_SKILLS.third_row_carpool_swap={id:'third_row_carpool_swap',vibe:'amy_super',slot:'s2',name:'Third-Row Carpool Swap',pep:3,flavor:['support'],power:0,hits:0,
-  target:'ally_pair',tags:[],composure:0,effects:[],line:null,soon:true,
+  target:'ally_pair',tags:[],composure:0,effects:[{op:'tradeRows'},{op:'unmark',to:'target'},{op:'shield',pct:.20,to:'target'}],line:null,
   short:'Swaps two allies, clears marks, shields both.',
-  desc:'Amy reorganizes the car in a flash: two family members swap places, lose any Mark or Taunt and each get a shield of 20% Max HP.'};
-B3_SKILLS.purse_wipe_stern_look={id:'purse_wipe_stern_look',vibe:'amy_super',slot:'s3',name:'Purse-Wipe & Stern Look',pep:3,flavor:['drench','racket'],power:0,hits:0,
-  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+  desc:'Amy reorganizes the car in a flash: a Front and a Back family member trade rows, both lose any Mark or Taunt on them, and each gets a shield of 20% Max HP.'};
+B3_SKILLS.purse_wipe_stern_look={id:'purse_wipe_stern_look',vibe:'amy_super',slot:'s3',name:'Purse-Wipe & Stern Look',pep:3,flavor:['drench','racket'],power:'standard',hits:1,
+  target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'purse_look',to:'target'},{op:'strip',kind:'buff',n:1,to:'target'}],line:null,
   short:'Row hit. Lowers Attack and strips a buff.',
   desc:'Amy pulls out travel wipes and gives the look: a standard Drench and Racket hit on a row that cuts Attack by 20% for 2 turns and strips 1 buff.'};

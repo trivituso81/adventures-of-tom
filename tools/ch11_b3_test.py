@@ -19,7 +19,7 @@ check('3 the Standby Sprite (Elite, Battle 3)',run("()=>flag('battle:standbyspri
 check('the Standby Sprite fight had its Elite: Standby Sprite in Front, Red-Eye in Back',any(f['foes']==['standbysprite','redeye'] for f in L.fights))
 at('concourse',33,10)
 check('4 TNB and Nara arrive',run("()=>flag('ch11-met')===true"+QUIET,'4meet',1500) is True)
-check('the Sleepover toast names the skin and the Full Family Ruckus, not HEART',any('Sleepover at Tom' in t and 'Full Family Ruckus' in t and 'HEART' not in t for t in TOASTS()))
+check('the Sleepover toast names the skin and the Full Super Tag Team, not HEART',any('Sleepover at Tom' in t and 'Full Super Tag Team' in t and 'HEART' not in t for t in TOASTS()))
 check('TNB and Nara waited on the bench',pg.evaluate("()=>benchIds().includes('tnb')&&benchIds().includes('nara')"))
 # one swap at a gold bench: TNB takes Amy's place, then Amy comes back, so the fight is the usual four and each is a real fighter
 check('bench swap works with the kits (TNB in, then back)',pg.evaluate("()=>{ const M=MEMBERS(); const a=benchSwap(M.tnb,M.amy); const inP=party.some(p=>p.id==='tnb'); const f=b3sFighters().map(p=>p.id); const b=benchSwap(M.amy,M.tnb); return a&&inP&&f.length===4&&b&&party.some(p=>p.id==='amy')&&!party.some(p=>p.id==='tnb'); }"))

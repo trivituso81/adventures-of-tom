@@ -188,8 +188,8 @@ Everything in `claude/battle-spec-v11.md` section 2 and in `data/b3-rules.js` st
 | Skill slots | basic, s1, s2, cap | basic, s1, s2, s3, s4, cap | A |
 | `recovery` | basic 80, s1 100, s2 100, cap 120 | adds s3 100, s4 100, and 110 for any Overpepped Core Skill | A, B |
 | Row widening share | none | 75% of the tier when Overpep turns a one-target skill into a row skill (a skill that is a row or all-monster skill to begin with stays at 70%) | B |
-| `composure` caps | 3 per action; 4 for a Full Family Ruckus | 3 per action; Double Team 2 (3 from Bond II); Family Ruckus 4 (5 at Bond III) | E |
-| `ruckus` power | Double Team: both Basics at 50% more power. Full: both top skills | The Combo Attack table in 5.1 | E |
+| `composure` caps | 3 per action; 4 for a Full Super Tag Team | 3 per action; Tag Team 2 (3 from Bond II); Super Tag Team 4 (5 at Bond III) | E |
+| `ruckus` power | Tag Team: both Basics at 50% more power. Full: both top skills | The Combo Attack table in 5.1 | E |
 | `casual` | 2 Pocket Vibes, chosen Basic, all Traits, no Lean | 3 MINOR skills, all Traits, the Main Vibe's Lean and Capstone | C |
 | Pocket | all unlocked skills of the Pocket Vibe | 2 picked Core Skills, optional second Basic | C |
 
@@ -364,7 +364,7 @@ Facts: the live game has wearable gear only for chapters 1 to 10, so rows 08 and
 
 - **Role & Lean:** Console Trickster & Pet-Peeve Spellblade (`Striker`: `+15% Attack`)
 - **Subtitles:** `Button Smasher` -> `Pro Controller Owner` -> `Epic Completionist ★`
-- **Trait `Gamer's Intuition`:** Deals `+20%` damage against enemy Pet Peeves or Primed foes, and builds `+5%` extra Family Ruckus on Detonations.
+- **Trait `Gamer's Intuition`:** Deals `+20%` damage against enemy Pet Peeves or Primed foes, and builds `+5%` extra Super Tag Team on Detonations.
 - **Quirk A (`Elixir Hoarder`):** Starting a turn at `6+ Pep` grants `+15%` Speed and `+15%` Crit Rate.
 - **Quirk B (`New Game Plus`):** Triggering a Detonation or Counterattack cuts the Pep cost of Tom's next non-Capstone skill by `2` (`1/round`, min `1 Pep`).
 - **All 4 Core Skill `★★★` Forks (Unlocked Free at Vibe Rank 5 ★):** *Cartridge Blow* (**Path A Dust Storm:** `-20%` foe Defense `2t` | **Path B Double Tap:** hits a second random foe at `60%` power); *"Hold On, It's Paused!"* (**Path A Screen Glare:** `+50%` unpause surge damage vs buffed/fastest foe | **Path B Static Arc:** unpause blast splashes `50%` Razzle to adjacent foes); *Strategy-Guide Bookmark* (**Path A Lingering Effect:** `+1` turn status/buff duration | **Path B Pep Spark:** refunds `+1 Pep` on Pet Peeve or Cleanse, `1/round`); *Four-Player Couch Co-Op* (**Path A Wide Reach:** `+20%` AoE/row potency | **Path B Tempo Shove:** pushes hit foes `15` ticks or pulls target ally `15` ticks).
@@ -458,7 +458,7 @@ Facts: the live game has wearable gear only for chapters 1 to 10, so rows 08 and
 
 - **Role & Lean:** Multi-Hit Ricochet Brawler & Ruckus Engine (`Striker`: `+15% Attack`)
 - **Subtitles:** `Just One` -> `Okay Three` -> `Who's Counting ★`
-- **Trait `Can't Sit Still`:** Every hit of a move that hits more than once fills the Family Ruckus gauge `2%` more.
+- **Trait `Can't Sit Still`:** Every hit of a move that hits more than once fills the Super Tag Team gauge `2%` more.
 - **Quirk A (`Sticky Fingers`):** A bonus someone left on a monster for the next hit (such as Deedee's Spit Shine) is not used up by the first hit of Rose's multi-hit moves: every later hit gets it too, at `40%` strength.
 - **Quirk B (`Sugar Zoomies`):** Landing `3` or more hits in one turn gives Rose `25%` more Speed until her next turn.
 - **All 4 Core Skill `★★★` Forks (Unlocked Free at Vibe Rank 5 ★):** *Nerds Toss* (**Path A Sour Batch:** each bounce applies `-10%` Def, stacking to `-20%` | **Path B Focus Handful:** all 3 bounces lock onto 1 target); *Chocolate Sharesies* (**Path A Extra Square:** ally buff rises to `+30%` Atk | **Path B Melty Mess:** leaves target `Toasty` `2t`); *Giant Bubble-Gum POP!* (**Path A Quick Tempo:** `-15` Base Recovery Ticks | **Path B Heavy Impact:** `+25%` potency/shield); *Piping-Hot Cocoa Splash* (**Path A Wide Reach:** `+20%` AoE/row potency | **Path B Tempo Shove:** pushes hit foes `15` ticks or pulls target ally `15` ticks).
@@ -600,7 +600,7 @@ Facts: the live game has wearable gear only for chapters 1 to 10, so rows 08 and
 | **Skill 2 (R1)** | `Metro TAP-Card Hop` *(NEW)* | `2 Pep`, Support | 1 Ally | `5 s` | Taps blue transit card with a clean beep: safely swaps `1` ally between Front/Back row, pulls them `20` ticks forward, and grants `+20%` Evasion (`2t`). **Overpep (`4p`):** Pulls **2 Allies** `20` ticks forward. |
 | **Skill 3 (R2)** | `Crosswalk Kickturn Spray` *(NEW)* | `3 Pep`, Clobber/Razzle | Enemy Row | `7 s` | Sharp urethane-wheel powerslide kicking reflective street grit across an Enemy Row: standard Clobber/Razzle hit (`Dazzled`) and `15`-tick pushback. **Overpep (`5p`):** Sweeps **all foes** (`20`-tick pushback). |
 | **Skill 4 (R3)** | `Waymo Tailgate Rescue` | `4 Pep`, Razzle | All Foes & 1 Ally | `7 s` | Self-driving SUV spins roof lidar for an AoE Razzle flash (`Blind`, `1t` on all foes) while popping the door to revive a KO'd ally at `40% HP` (or equalize HP with healthiest ally). **Overpep (`6p`):** Revives at `70% HP` (or heals both `20%` after equalizing). |
-| **Capstone (R4)** | `Baxter Hill Longboard Express` | `5 Pep`, Razzle | All Foes & Party | `10 s` | Bombs steep Baxter Street beside an LA Metro train: heavy AoE Razzle (`Dazzled`), doubles and refreshes all active *E-Bike* buffs (`2t`), and adds `+20%` Family Ruckus. |
+| **Capstone (R4)** | `Baxter Hill Longboard Express` | `5 Pep`, Razzle | All Foes & Party | `10 s` | Bombs steep Baxter Street beside an LA Metro train: heavy AoE Razzle (`Dazzled`), doubles and refreshes all active *E-Bike* buffs (`2t`), and adds `+20%` Super Tag Team. |
 
 #### Vibe 3 (Unlocked Ch. 12): Pizza King *(Updated Canon Override, ID `tnb_scream`)*
 
@@ -902,11 +902,11 @@ Facts: the live game has wearable gear only for chapters 1 to 10, so rows 08 and
 | **Skill 4 (R3)** | `Dutch-Rope Relay Pass` *(NEW)* | `4 Pep`, Clobber/Racket | 1 Foe & 1 Ally | `7 s` | Double-Dutch turn-in cue: heavy Clobber/Racket hit on `1` foe while passing Olivia's momentum to `1` ally (`+25%` Speed and `+25%` Crit Rate, `2t`). **Overpep (`6p`):** Also pulls that ally right behind Olivia on the turn bar. |
 | **Capstone (R4)** | `Regional Championship Freestyle` | `6 Pep`, Clobber | 1 Foe | `10 s` | Gym bleachers and pyro flare for `4` rapid Clobber strikes + `1` per *Cadence* rank (up to `7` hits; `+10%` power per active buff on Olivia), finishing with a `-2` Composure slam. |
 
-## 5. Double Team, Family Ruckus and the 45 pairs (Stage E)
+## 5. Tag Team, Super Tag Team and the 45 pairs (Stage E)
 
 ### 5.1 Rules
 
-**As live:** one gauge for the party, 0 to 100%, kept between battles. It fills by 5% on a Mix, 8% on a Detonation, 1% for each hit after the first of a multi-hit move, 15% on a Break. On a family member's turn, if the next unit on the turn bar is also family, the pair may spend 50% (Double Team) or 100% (Family Ruckus) in place of the first one's action. It costs no Pep and the partner keeps their coming turn.
+**As live:** one gauge for the party, 0 to 100%, kept between battles. It fills by 5% on a Mix, 8% on a Detonation, 1% for each hit after the first of a multi-hit move, 15% on a Break. On a family member's turn, if the next unit on the turn bar is also family, the pair may spend 50% (Tag Team) or 100% (Super Tag Team) in place of the first one's action. It costs no Pep and the partner keeps their coming turn.
 
 **New in v12.1:**
 
@@ -915,14 +915,14 @@ Facts: the live game has wearable gear only for chapters 1 to 10, so rows 08 and
 | Combo Attack | (Partner A's Attack + Partner B's Attack) / 2, each with its buffs at that moment. |
 | Flavor | The combo's damage is two equal halves. Half 1 is the flavor of Partner A's Main Vibe Basic, half 2 the flavor of Partner B's (the first flavor, if a Basic has two). Half 1 can Prime and half 2 can Detonate it. |
 | The combo's own gauge gains | Not added. Only a rider that prints a gain ("builds 10% Ruckus") adds to the gauge. |
-| Family Ruckus targets | Stage E gives each of the 45 rows a `target` by its words: a hit count means that many hits on random monsters sharing the power; "all foes", AoE, wave, sweep, surge, blast, eruption, blitz, overload, blackout, decree or lockdown means every monster at the 70% share; anything else is one monster. The tier words in a row ("heavy", "piercing") are description; the power is the table below. |
+| Super Tag Team targets | Stage E gives each of the 45 rows a `target` by its words: a hit count means that many hits on random monsters sharing the power; "all foes", AoE, wave, sweep, surge, blast, eruption, blitz, overload, blackout, decree or lockdown means every monster at the 70% share; anything else is one monster. The tier words in a row ("heavy", "piercing") are description; the power is the table below. |
 | Wind-ups | A rider or Ruckus that cancels wind-ups does not stop an act flagged `noInterrupt` (2.5). |
 | The three-person Birthday Wish | Stays a skin (5.2). It adds no third attacker and no numbers. |
 
 | | Bond I | Bond II | Bond III |
 |---|---|---|---|
-| **Double Team (50%)** | 1.5 x Combo Attack on one monster (0.75 in each flavor). At most 2 pips. | Adds the pair's rider (5.3). At most 3 pips. | Also refunds 1 Pep to both (inside the 3-a-round cap). |
-| **Family Ruckus (100%)** | 2.4 x Combo Attack (1.2 in each flavor), plus the pair's aura for 2 rounds. At most 4 pips. | 2.8 x. A one-monster Ruckus also splashes 50% onto every other monster. At most 4 pips. | 3.2 x. At most 5 pips. The aura is stronger: where the row prints a Bond III value, that value; where it prints none, its numbers are half again as big and an on or off effect lasts 3 rounds. |
+| **Tag Team (50%)** | 1.5 x Combo Attack on one monster (0.75 in each flavor). At most 2 pips. | Adds the pair's rider (5.3). At most 3 pips. | Also refunds 1 Pep to both (inside the 3-a-round cap). |
+| **Super Tag Team (100%)** | 2.4 x Combo Attack (1.2 in each flavor), plus the pair's aura for 2 rounds. At most 4 pips. | 2.8 x. A one-monster Ruckus also splashes 50% onto every other monster. At most 4 pips. | 3.2 x. At most 5 pips. The aura is stronger: where the row prints a Bond III value, that value; where it prints none, its numbers are half again as big and an on or off effect lasts 3 rounds. |
 
 **Bond ranks.**
 
@@ -940,8 +940,8 @@ Facts this is built for: 18 of the 45 pairs cross the two coasts and can only me
 
 | Layer | What plays | Blocks Stage E? |
 |---|---|---|
-| 1, always | Both partners' own move clips on the battle canvas, as built in stage 6: their Basics for a Double Team, each one's top unlocked Main Vibe move for a Family Ruckus. Twin banners, the recorded lines, and the pair's bridge prop picture from Bond II. | No. It uses clips the moves already have. |
-| 2, optional | If a clip named `<hero>_ruckus_finisher` exists for a partner, a Family Ruckus plays it in place of that partner's move clip. One per hero, 10 in all, made in the parts flow like any move (about 5 s on screen, one person, rules of 2.8). | No. Each is used when Tom has curated it. |
+| 1, always | Both partners' own move clips on the battle canvas, as built in stage 6: their Basics for a Tag Team, each one's top unlocked Main Vibe move for a Super Tag Team. Twin banners, the recorded lines, and the pair's bridge prop picture from Bond II. | No. It uses clips the moves already have. |
+| 2, optional | If a clip named `<hero>_ruckus_finisher` exists for a partner, a Super Tag Team plays it in place of that partner's move clip. One per hero, 10 in all, made in the parts flow like any move (about 5 s on screen, one person, rules of 2.8). | No. Each is used when Tom has curated it. |
 
 ### 5.2 Rank 4 skins and the ten finisher slots
 
@@ -970,7 +970,7 @@ Facts this is built for: 18 of the 45 pairs cross the two coasts and can only me
 
 #### Group A: Tom's 9 Pairings (`#01` to `#09`)
 
-| \# | Pair | Bond I -> Bond II -> Bond III ★ Titles | Art Library Bridge Prop (Bond II+) | Double Team Pair Rider (`50%`, Bond II+) | Family Ruckus Effect & 2-Round Pair Aura (`100%`) |
+| \# | Pair | Bond I -> Bond II -> Bond III ★ Titles | Art Library Bridge Prop (Bond II+) | Tag Team Pair Rider (`50%`, Bond II+) | Super Tag Team Effect & 2-Round Pair Aura (`100%`) |
 | --- | --- | --- | --- | --- | --- |
 | **01** | **Tom & Grace** | `Squishy Delivery` -> `Uncle Spotter Toss` -> `The Golden Dumpling Wish ★` | Giant bamboo sky-steamer & glittering gold dumpling cutout | Pulls Grace `15` ticks forward and grants `+1 Pep` to the next ally who hits that foe | Heavy dual strike + **Aura:** Party skills cost `-1 Pep` (min `1`) and gain `+15%` Crit Rate (`-2 Pep` / `+25%` Crit at Bond III ★). |
 | **02** | **Tom & Rose** | `Double-Decker Airplane` -> `Seat 1A Stowaway` -> `Headphones in the Dark ★` | Oversized noise-canceling headphones & first-class boarding pass | Steals `1` positive buff from target and builds `+10%` Ruckus Gauge | `4`-hit shoulder-dive barrage + **Aura:** Multi-hit moves add bonus Racket/Razzle chip and `+20%` Speed (`+30%` Spd at Bond III ★). |
@@ -984,7 +984,7 @@ Facts this is built for: 18 of the 45 pairs cross the two coasts and can only me
 
 #### Group B: Grace's Remaining 8 Pairings (`#10` to `#17`)
 
-| \# | Pair | Bond I -> Bond II -> Bond III ★ Titles | Art Library Bridge Prop (Bond II+) | Double Team Pair Rider (`50%`, Bond II+) | Family Ruckus Effect & 2-Round Pair Aura (`100%`) |
+| \# | Pair | Bond I -> Bond II -> Bond III ★ Titles | Art Library Bridge Prop (Bond II+) | Tag Team Pair Rider (`50%`, Bond II+) | Super Tag Team Effect & 2-Round Pair Aura (`100%`) |
 | --- | --- | --- | --- | --- | --- |
 | **10** | **Grace & Rose** | `Living-Room Eight-Count` -> `Twin-Lamby Cartwheel` -> `Gregori Sister Spotlight ★` | Runaway library book-cart draped in neon craft ribbons | Adds `2` extra Clobber/Razzle bounces and builds `+10%` Ruckus Gauge | `6`-hit choreographed sister finale + **Aura:** Party gains `+20%` Speed, pushback immunity, and `+15%` Crit Damage (`+30%` Spd at Bond III ★). |
 | **11** | **Grace & Deedee** | `Craft-Table Band-Aid` -> `Glitter on the Windex` -> `Granddaughter's Masterpiece ★` | Bedazzled blue spray bottle & gold-framed watercolor heart | Cleanses `1` party debuff, strips `1` foe buff, and applies `Dazzled` | Sparkling soapy-glitter AoE wave + `25%` party heal + **Aura:** Party immune to debuffs and heals `10% HP` on turn start. |
@@ -997,7 +997,7 @@ Facts this is built for: 18 of the 45 pairs cross the two coasts and can only me
 
 #### Group C: Rose's Remaining 7 Pairings (`#18` to `#24`)
 
-| \# | Pair | Bond I -> Bond II -> Bond III ★ Titles | Art Library Bridge Prop (Bond II+) | Double Team Pair Rider (`50%`, Bond II+) | Family Ruckus Effect & 2-Round Pair Aura (`100%`) |
+| \# | Pair | Bond I -> Bond II -> Bond III ★ Titles | Art Library Bridge Prop (Bond II+) | Tag Team Pair Rider (`50%`, Bond II+) | Super Tag Team Effect & 2-Round Pair Aura (`100%`) |
 | --- | --- | --- | --- | --- | --- |
 | **18** | **Rose & Deedee** | `Extra Muffin Crumb` -> `Warm-Blanket Burrito` -> `Deedee's Little Helper ★` | Cozy quilt fort stacked with warm apple muffins & Backup Lamby | Heals party `15% HP` and wraps Rose & Deedee in `20%` shields | Cozy blanket-and-muffin party surge (`35%` heal + AoE Sizzle) + **Aura:** `1 HP` fatal-hit ward on party (`1/cast`) + `+1 Pep` per turn. |
 | **19** | **Rose & Boppy** | `BOO! Behind the Chair` -> `Rubber Snake & Pepper` -> `Boppy's Biggest Catch ★` | Giant pink whoopee cushion tucked onto Boppy's folding chair | Startles target `25` ticks back and inflicts `-20%` Atk (`2t`) | Tuba-blasting jump-scare & pepper roar + **Aura:** Foes below `50%` Composure deal `-30%` damage and take `+25%` damage. |
@@ -1009,7 +1009,7 @@ Facts this is built for: 18 of the 45 pairs cross the two coasts and can only me
 
 #### Group D: Deedee's Remaining 6 Pairings (`#25` to `#30`)
 
-| \# | Pair | Bond I -> Bond II -> Bond III ★ Titles | Art Library Bridge Prop (Bond II+) | Double Team Pair Rider (`50%`, Bond II+) | Family Ruckus Effect & 2-Round Pair Aura (`100%`) |
+| \# | Pair | Bond I -> Bond II -> Bond III ★ Titles | Art Library Bridge Prop (Bond II+) | Tag Team Pair Rider (`50%`, Bond II+) | Super Tag Team Effect & 2-Round Pair Aura (`100%`) |
 | --- | --- | --- | --- | --- | --- |
 | **25** | **Deedee & Boppy** | `Porch Spritz & Rap` -> `Warm Tin & Iron Gate` -> `Fifty-One Years & Counting ★` *(recorded, `tombo:ff3`)* | Wrought-iron gate draped in warm oven mitts & golden anniversary seal | Strips `1` foe buff, inflicts `-20%` Atk (`2t`), and heals lowest ally `15%` | Soapy-and-spicy 51-year tidal slam + **Aura:** `25% Max HP` party shields, `-30%` AoE damage taken, and Sizzle/Drench thorns (`35%` / `-45%` at Bond III ★). |
 | **26** | **Deedee & TNB** | `Coasters on the Table` -> `Stoneware Muffin Dish` -> `Second Favorite Son-in-Law ★` | Hand-thrown glazed ceramic muffin platter & coasters | Puts `25% Max HP` shields onto the `2` lowest-HP allies | Kiln-warmed feast & soapy glaze sweep + **Aura:** Overhealing converts `100%` into `30%`-reflective shields (`2` rounds). |
@@ -1020,7 +1020,7 @@ Facts this is built for: 18 of the 45 pairs cross the two coasts and can only me
 
 #### Group E: Boppy's Remaining 5 Pairings (`#31` to `#35`)
 
-| \# | Pair | Bond I -> Bond II -> Bond III ★ Titles | Art Library Bridge Prop (Bond II+) | Double Team Pair Rider (`50%`, Bond II+) | Family Ruckus Effect & 2-Round Pair Aura (`100%`) |
+| \# | Pair | Bond I -> Bond II -> Bond III ★ Titles | Art Library Bridge Prop (Bond II+) | Tag Team Pair Rider (`50%`, Bond II+) | Super Tag Team Effect & 2-Round Pair Aura (`100%`) |
 | --- | --- | --- | --- | --- | --- |
 | **31** | **Boppy & TNB** | `Slow-Lane Skate` -> `Kiln-Fired Chili Jar` -> `Two Coasts, Zero Hurry ★` | Kiln-glowing stoneware pepper crock & cruising longboard | Applies `Toasty` and `-25%` Defense (`2t`) on target | Molten chili-glaze AoE eruption + **Aura:** Party immune to `Slow` and pushback; Sizzle and Razzle hits deal `+25%` damage. |
 | **32** | **Boppy & Nara** | `Dropped Crust on Purpose` -> `Porch-Step Watchdogs` -> `Nobody Touches the Dog ★` | Porch rocking chair & Neighborhood Watch badge | Pulls Back-row foe Front, locks aggro onto Boppy, and heals Nara `20%` | Double porch-guardian roar & pounce + **Aura:** Any enemy hitting an ally triggers a free Boppy/Nara counter-bite (`1/round`). |
@@ -1030,7 +1030,7 @@ Facts this is built for: 18 of the 45 pairs cross the two coasts and can only me
 
 #### Group F: TNB's Remaining 4 Pairings (`#36` to `#39`)
 
-| \# | Pair | Bond I -> Bond II -> Bond III ★ Titles | Art Library Bridge Prop (Bond II+) | Double Team Pair Rider (`50%`, Bond II+) | Family Ruckus Effect & 2-Round Pair Aura (`100%`) |
+| \# | Pair | Bond I -> Bond II -> Bond III ★ Titles | Art Library Bridge Prop (Bond II+) | Tag Team Pair Rider (`50%`, Bond II+) | Super Tag Team Effect & 2-Round Pair Aura (`100%`) |
 | --- | --- | --- | --- | --- | --- |
 | **36** | **TNB & Nara** | `Skate-Leash Trot` -> `Pizza-Crust Peace Treaty` -> `Jefferson Park Morning Loop ★` | Folded NY pizza box & slack braided dog leash | Inflicts `Blind` (`1t`), `-20%` Attack, and `Drenched` (`2t`) and pulls both `15` ticks forward | Fast Jefferson Park carve-and-pounce across all foes + **Aura:** Party gains `+25%` Speed and `+25%` Evasion (`2` rounds). |
 | **37** | **TNB & Amy** | `Cold-Brew Handoff` -> `Two-Speed Jog & Carve` -> `East-Meets-West Tempo ★` | Amy's iced coffee and TNB's grape soda clinking mid-stride | Pulls slowest ally `20` ticks forward and grants `+20%` Speed (`2t`) | Relentless tempo blitz across all foes + **Aura:** All allies gain `25%` faster Recovery Ticks (`35%` at Bond III ★). |
@@ -1039,7 +1039,7 @@ Facts this is built for: 18 of the 45 pairs cross the two coasts and can only me
 
 #### Group G: Nara's Remaining 3 Pairings (`#40` to `#42`)
 
-| \# | Pair | Bond I -> Bond II -> Bond III ★ Titles | Art Library Bridge Prop (Bond II+) | Double Team Pair Rider (`50%`, Bond II+) | Family Ruckus Effect & 2-Round Pair Aura (`100%`) |
+| \# | Pair | Bond I -> Bond II -> Bond III ★ Titles | Art Library Bridge Prop (Bond II+) | Tag Team Pair Rider (`50%`, Bond II+) | Super Tag Team Effect & 2-Round Pair Aura (`100%`) |
 | --- | --- | --- | --- | --- | --- |
 | **40** | **Nara & Amy** | `Road-Run Leash Pace` -> `Sneaked Protein Bite` -> `Good-Girl Gold Star ★` | Giant gold star pinned to Nara's Watch kerchief | Pulls Amy `15` ticks forward, heals Nara `20%`, and inflicts `-20%` Def (`2t`) | Full-sprint neighborhood workout blitz + **Aura:** Party gains `+20%` Attack, `+20%` Speed, and `Slow`/`Fatigue` immunity. |
 | **41** | **Nara & Justin** | `Sawdust Sneeze & Bark` -> `Squirrel on the Fence!` -> `Backyard Perimeter Lock ★` | Backyard cedar fence post & spotlight beam | Pulls Back-row foe Front, strips `Guard Stance`, and inflicts `-25%` Def (`2t`) | Backyard ambush pounce & toolbox slam + **Aura:** Back-row foes lose row-damage protection and take `+25%` Clobber/Razzle damage. |
@@ -1047,14 +1047,14 @@ Facts this is built for: 18 of the 45 pairs cross the two coasts and can only me
 
 #### Group H: Amy's Remaining 2 Pairings (`#43` to `#44`)
 
-| \# | Pair | Bond I -> Bond II -> Bond III ★ Titles | Art Library Bridge Prop (Bond II+) | Double Team Pair Rider (`50%`, Bond II+) | Family Ruckus Effect & 2-Round Pair Aura (`100%`) |
+| \# | Pair | Bond I -> Bond II -> Bond III ★ Titles | Art Library Bridge Prop (Bond II+) | Tag Team Pair Rider (`50%`, Bond II+) | Super Tag Team Effect & 2-Round Pair Aura (`100%`) |
 | --- | --- | --- | --- | --- | --- |
 | **43** | **Amy & Justin** | `Clipboard & Prybar` -> `Drywall & Chime Bar` -> `Gregori House Rules ★` | Door plaque `GREGORI`, yellow penalty flag & green-ink binder | Cracks `15%` foe Defense (`2t`), strips `Guard Stance`, and pushes `20` ticks | Full-court Gregori lockdown (`-25%` Atk/Def all foes) + **Aura:** `+25%` Composure damage (`+1` pip on Pet Peeves) and `+20%` party Attack. |
 | **44** | **Amy & Olivia** | `Working-Mom Coffee Toast` -> `Color-Coded Master Schedule` -> `Two-Coast SuperMoms ★` | Synchronized color-coded family planner & twin iced coffees | Heals party `15% HP`, clears `1` debuff, and grants both partners `+20%` Speed (`2t`) | Unstoppable mom-command AoE wave + `30%` party heal + **Aura:** Party buffs do not tick down for `2` rounds and allies gain `+1 Pep`/turn. |
 
 #### Group I: Justin & Olivia's Final Pairing (`#45`)
 
-| \# | Pair | Bond I -> Bond II -> Bond III ★ Titles | Art Library Bridge Prop (Bond II+) | Double Team Pair Rider (`50%`, Bond II+) | Family Ruckus Effect & 2-Round Pair Aura (`100%`) |
+| \# | Pair | Bond I -> Bond II -> Bond III ★ Titles | Art Library Bridge Prop (Bond II+) | Tag Team Pair Rider (`50%`, Bond II+) | Super Tag Team Effect & 2-Round Pair Aura (`100%`) |
 | --- | --- | --- | --- | --- | --- |
 | **45** | **Justin & Olivia** | `Boom-Light & Breaker Switch` -> `Fact-Check the Contractor` -> `Live From the Jobsite ★` | Studio lighting truss cross-wired to a basement breaker panel | Cancels enemy `charge_up`, inverts `1` buff, and applies `Dazzled` (`2t`) | 240-volt broadcast blackout across all foes + **Aura:** Enemy counters and buffs are disabled (`1t`) and party Razzle/Racket deals `+25%` damage. |
 

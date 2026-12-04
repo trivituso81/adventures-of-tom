@@ -91,11 +91,11 @@ B3_QUIRKS.tap_card_transfer={id:'tap_card_transfer',vibe:'tnb_boarder',name:'TAP
   on:'turnStart',carrier:'source',limit:'round',show:true,effects:[{op:'pull',n:15,to:'slowestAlly'}],
   desc:'The buffs TNB gives last 1 turn longer, he dodges 10% more attacks, and at the start of his turn the slowest family member moves 15 ticks up the turn bar.'};
 // Baxter Hill Longboard Express: a heavy Razzle wave on every monster at the all-monsters share (the tier is my call, the same as the other
-// 5 Pep Capstones), then every E-Bike buff on the family is doubled and set to last 2 turns (b3DoubleBuff), then +20% Family Ruckus.
+// 5 Pep Capstones), then every E-Bike buff on the family is doubled and set to last 2 turns (b3DoubleBuff), then +20% Super Tag Team.
 B3_SKILLS.baxter_hill_longboard_express={id:'baxter_hill_longboard_express',vibe:'tnb_boarder',slot:'cap',name:'Baxter Hill Longboard Express',pep:5,flavor:['razzle'],power:'heavy',hits:1,
   target:'all_foes',tags:[],composure:0,effects:[{op:'damage'},{op:'double',id:'e_bike',n:2,to:'allies'},{op:'ruckus',n:20}],line:null,
   short:'Heavy hit on every monster. Leaves them Dazzled.',
-  desc:'TNB bombs down Baxter Street next to a Metro train: a heavy Razzle hit on every monster that leaves them Dazzled. Every E-Bike buff on the family is doubled and lasts 2 turns, and the Family Ruckus gauge jumps 20%.'};
+  desc:'TNB bombs down Baxter Street next to a Metro train: a heavy Razzle hit on every monster that leaves them Dazzled. Every E-Bike buff on the family is doubled and lasts 2 turns, and the Super Tag Team gauge jumps 20%.'};
 // No Car, No Tickets: Slow never lands on TNB, and the first time his hit sets off a Dazzled Detonation on a monster, that monster's
 // Defense is cut 10% for the rest of the fight (once per monster).
 B3_QUIRKS.no_car_no_tickets={id:'no_car_no_tickets',vibe:'tnb_boarder',name:'No Car, No Tickets',

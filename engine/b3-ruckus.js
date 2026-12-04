@@ -1,5 +1,5 @@
 'use strict';
-// engine/b3-ruckus.js — Battle 3 Family Ruckus (spec 2.10): the gauge's gains and the two spends. RULES FILE: no drawing, no page, no timers.
+// engine/b3-ruckus.js — Battle 3 Super Tag Team (spec 2.10): the gauge's gains and the two spends. RULES FILE: no drawing, no page, no timers.
 //
 // The gauge is F.ruckus (0 to 100, shared by the party; cfg.ruckus is what the party walks in with, and the screen keeps it between fights).
 // Gains (numbers in B3_RULES.ruckus):
@@ -9,8 +9,8 @@
 //   Break      +15  a family member's action Breaks a monster.
 // Spends (Dual Ruckus): on an ally's turn, when the next unit on the turn bar is also a family member, the two may spend the gauge in
 // place of the first ally's action. It costs no Pep and the partner keeps their own coming turn (their wait is not touched).
-//   Double Team          50   both use their Main Vibe's Basic, each at +50% power (B3_RULES.ruckus.doubleTeamPower). No Pep is gained.
-//   Full Family Ruckus  100   both fire their highest unlocked Main Vibe Skill free. The action's Composure cap is 4 pips.
+//   Tag Team          50   both use their Main Vibe's Basic, each at +50% power (B3_RULES.ruckus.doubleTeamPower). No Pep is gained.
+//   Full Super Tag Team  100   both fire their highest unlocked Main Vibe Skill free. The action's Composure cap is 4 pips.
 // The pair is ONE action: one Composure ledger and one cap, one Detonation per monster at most, the Ruckus gains of every hit, and one
 // turn end for the first ally (their recovery is their own move's). The partner's move is a second `act` beat marked `part2`, with its
 // hit groups numbered after the first move's (c.gOff in engine/b3-resolve.js b3DamageOp), so the screen plays them one after the other.
@@ -37,7 +37,7 @@ function b3RuckusMix(F,c,a,t,fl,hot) {
 
 // ---------- The spends ----------
 const B3_RK_SLOT={s1:1,s2:2,s3:3,s4:4,cap:5};
-const b3RuckusName=kind=>kind==='full'?'Family Ruckus':'Double Team';   // the names the player sees (b3look: Tom's words of 11-22, the menu's)
+const b3RuckusName=kind=>kind==='full'?'Super Tag Team':'Tag Team';   // the names the player sees (b3look: Tom's words of 11-22, the menu's)
 const b3RuckusCost=kind=>kind==='full'?B3_RULES.ruckus.full:B3_RULES.ruckus.doubleTeam;
 // The choices a Ruckus move may take: a move aimed at a monster or a family member (Baby-Wipe Swipe) is only ever used on a monster here.
 const b3RkOpts=(F,x,S)=>b3Options(F,x,S).filter(o=>!o.no&&!(S.target==='either'&&o.ally));
@@ -52,14 +52,14 @@ function b3RuckusSkill(F,x,kind) {
 // foeOpts: the monsters the player picks from, when either move is aimed at one (empty: nobody to pick).
 function b3RuckusPlan(F,u,kind) {
   const cost=b3RuckusCost(kind),no=why=>({ok:false,why,kind,cost,parts:[],foeOpts:[]});
-  if(F.over||!b3Alive(u)||u.side!=='party') return no('Only the family can use the Family Ruckus.');
+  if(F.over||!b3Alive(u)||u.side!=='party') return no('Only the family can use the Super Tag Team.');
   if(F.grant) return no('A free Skill is waiting. Take it first.');
   if(F.ruckus<cost) return no('The Combos gauge is at '+F.ruckus+'%. '+b3RuckusName(kind)+' needs '+cost+'%.');
   const partner=b3TurnOrder(F).find(x=>x!==u);
   if(!partner||partner.side!=='party') return no('A monster is up next. '+b3RuckusName(kind)+' needs a family member next on the turn bar.');
   const parts=[];
   for(const x of [u,partner]) {
-    const S=b3RuckusSkill(F,x,kind); if(!S) return no(x.name+' has no Skill unlocked for a Family Ruckus yet.');
+    const S=b3RuckusSkill(F,x,kind); if(!S) return no(x.name+' has no Skill unlocked for a Super Tag Team yet.');
     const opts=b3RkOpts(F,x,S); if(!opts.length) return no('Nobody to use '+S.name+' on right now.');
     parts.push({unit:x,S,opts});
   }
@@ -113,7 +113,7 @@ function b3Ruckus(F,u,kind,optKey) {
 }
 
 // ---------- The simple player ----------
-// Full Family Ruckus whenever it is there. Double Team when the gauge allows and the member could only Basic this turn (no Skill they
+// Full Super Tag Team whenever it is there. Tag Team when the gauge allows and the member could only Basic this turn (no Skill they
 // can pay for), so the gauge is spent where a turn would be spent on a Basic. Returns {kind, target} or null.
 function b3AutoRuckus(F,u) {
   for(const kind of ['full','double']) {

@@ -1,7 +1,7 @@
 'use strict';
-// data/b3-tombo-skins.js — Battle 3 stage 16: the Tombos return as SKINS on the Full Family Ruckus (docs/BATTLE3.md "Tombo skins").
-// A skin carries no numbers. When two family members fire a Full Family Ruckus and a skin is live for that pair, the screen shows the skin's
-// name in place of "Full Family Ruckus" and plays the pair's recorded Tombo lines (data/lines.js, the same clips battle 2 plays). The result
+// data/b3-tombo-skins.js — Battle 3 stage 16: the Tombos return as SKINS on the Full Super Tag Team (docs/BATTLE3.md "Tombo skins").
+// A skin carries no numbers. When two family members fire a Full Super Tag Team and a skin is live for that pair, the screen shows the skin's
+// name in place of "Full Super Tag Team" and plays the pair's recorded Tombo lines (data/lines.js, the same clips battle 2 plays). The result
 // is still the rule's (both top Skills, engine/b3-ruckus.js). The two moves play their own videos or the default animation; a skin has no
 // animation of its own (Tom, 2026-11-19: animation review is out of scope for the battle system).
 //

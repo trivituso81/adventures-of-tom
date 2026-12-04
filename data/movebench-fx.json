@@ -278,7 +278,7 @@
    "category": "Core Primitive",
    "layer": "unit_overlay",
    "color": "#0ea5e9",
-   "summary": "Immediately communicates timeline manipulation (10%-35% pushback, 15%-30% turn pull, 25-tick swap, bonus mini-turn ring) plus +1/+2 Pep stars and +20%/+25% Family Ruckus surge arcs.",
+   "summary": "Immediately communicates timeline manipulation (10%-35% pushback, 15%-30% turn pull, 25-tick swap, bonus mini-turn ring) plus +1/+2 Pep stars and +20%/+25% Super Tag Team surge arcs.",
    "params": {
     "targetIds": {
      "kind": "who"
@@ -908,11 +908,11 @@
    }
   },
   "setpiece_gym_bleachers_and_ruckus_crest": {
-   "name": "Neon Gym Bleachers Pyro & 100% Family Ruckus Crest",
+   "name": "Neon Gym Bleachers Pyro & 100% Super Tag Team Crest",
    "category": "Custom Set-Piece",
    "layer": "screen_lighting",
    "color": "#4f46e5",
-   "summary": "Shared climactic arena overlays: neon championship gym bleachers and pyro for Olivia's Rope Champ Capstone, plus the 50% Double Team link flash and 100% Full Family Ruckus storybook crest.",
+   "summary": "Shared climactic arena overlays: neon championship gym bleachers and pyro for Olivia's Rope Champ Capstone, plus the 50% Tag Team link flash and 100% Full Super Tag Team storybook crest.",
    "params": {
     "mode": {
      "kind": "choice",

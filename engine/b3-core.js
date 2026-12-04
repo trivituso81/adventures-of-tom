@@ -166,7 +166,7 @@ function b3AllyModsRefresh(F) {
 function b3NewFight(cfg) {
   const seed=cfg.seed==null?Math.floor(Math.random()*2147483647):cfg.seed;
   const F={cfg,seed,rng:seed|0,clock:0,round:1,over:null,acting:null,priSeq:0,stamp:1,turnLog:[],hazards:[],reactions:[],reactSeq:0,later:[],opening:[],
-    ruckus:Math.max(0,Math.min(B3_RULES.ruckus.full,cfg.ruckus||0)),   // the Family Ruckus gauge (spec 2.10); cfg.ruckus is what the party walked in with
+    ruckus:Math.max(0,Math.min(B3_RULES.ruckus.full,cfg.ruckus||0)),   // the Super Tag Team gauge (spec 2.10); cfg.ruckus is what the party walked in with
     grant:null,                                                       // a granted action waiting to be taken (the `grant` op)
     mods:Object.assign({foeHp:1,taken:1,foeSpeed:1},cfg.mods||{})};
   F.party=cfg.party.slice(0,4).map((id,i)=>b3PartyUnit(F,id,(cfg.levels&&cfg.levels[id])||cfg.level||1,i));

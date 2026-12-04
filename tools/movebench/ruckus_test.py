@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""movebench/ruckus_test.py (movebench15): the two Family Ruckus spends (ruckus:double, ruckus:full) have a spec: effects, stage steps, sound, a freeze and a shake that play on the
+"""movebench/ruckus_test.py (movebench15): the two Super Tag Team spends (ruckus:double, ruckus:full) have a spec: effects, stage steps, sound, a freeze and a shake that play on the
 ruckusSpend beat of engine/b3-play.js before the two members' own moves, by the game's own engine (the stub fight of engine/b3-bench.js, never a second implementation).
 Checks: the schema (and what it refuses: a body video, a start picture, an answer, a lasting thing, a set piece, a monster step); the file's own spec (the library set piece as the link effect, at
 about half a second); a test spec's effect, sound, stage steps, freeze and shake on the link; a spec with no content plays no link and the two moves start at once; the same for both spends;
@@ -31,7 +31,7 @@ bad = {'v': 1, 'id': 'ruckus:double', 'rev': 2, 'draft': None, 'finished': None,
        'live': {'body': {'clip': 'x'}, 'start': {'picture': 'standard'}, 'answer': {'clip': None, 'effects': []},
                 'stage': {'lasting': [{'while': 'x', 'do': 'glow'}], 'setpiece': {'dur': 4}, 'steps': [{'do': 'foe', 'at': 0.3, 'react': 'knock'}]}}}
 E, W = schema.validate(bad, C); print('  refusals:', E)
-check('the schema refuses on a Family Ruckus spend: five different faults', len(E) >= 5, E)
+check('the schema refuses on a Super Tag Team spend: five different faults', len(E) >= 5, E)
 # ---------- 2. play ----------
 REC = """async ([id,live])=>{ msReset(); if(live!==null) msSet(id,live); const r=await B3BENCH.golden(id,true); msReset(); return r; }"""
 SIZES = [(466, 657), (678, 445), (951, 648), (669, 869)]

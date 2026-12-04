@@ -14,6 +14,7 @@
 //   status {tgt, id}  statusEnd {tgt, id, why}
 //   detonate {src, tgt, id, name, prime}
 //   push {tgt, n, bar}  pull {tgt, n, bar, placed}
+//   unmark {foe, tgt}                 a monster loses the Mark it had put on a family member (v12kits, the `unmark` op)
 //   pep {tgt, n, pep}
 //   telegraph {src, id, name, mark}   an enemy announces a charged act; mark: the key of the family member it is aimed at, if it Marked one
 //   pips {tgt, n, left, max, refill}  Composure pips come off (refill: they are back to full as its next turn begins)
@@ -31,7 +32,7 @@
 //   counter {tgt, id, v}  crack {tgt, v}
 //   passive {src, id, name}           a Trait or Quirk went off (only the ones whose row says show:true)
 //   grant {src, tgt}                  tgt may take one Skill at once, out of turn; grantEnd {who, bar} closes that free action
-//   ruckus {n, v}                     the Family Ruckus gauge moved (the screen shows it from stage 6 on)
+//   ruckus {n, v}                     the Super Tag Team gauge moved (the screen shows it from stage 6 on)
 //   endTurn {who, bar}                the actor's wait is set (`g` is 'end' for everything a turn's end writes)
 //   over {result}
 
@@ -199,7 +200,7 @@ function b3Pips(c,t,n,peeve) {
   if(peeve) L.peeve=true; else L.n+=n;
 }
 // The ledger is paid when the action ends: 3 pips at most from one foe, from every source together (c.pipCap raises it to 4
-// for a Full Family Ruckus). A foe whose pips are locked loses none. At 0 pips the foe Breaks.
+// for a Full Super Tag Team). A foe whose pips are locked loses none. At 0 pips the foe Breaks.
 function b3PayLedger(F,c) {
   const R=B3_RULES.composure,cap=c.pipCap||R.capPerAction,LG=c.ledger||{},paid=c.paid||(c.paid={});
   // A Trait that answers a shave with one more pip (Spotless Floor) writes into the same ledger while it is being paid, so it
@@ -282,7 +283,7 @@ function b3Hit(F,c,t,per,flavors,e,single) {
   // A pierce hit (Stunt-Double Squirrel Intercept) ignores Evasion and shields. A hit that is part of a party-wide act is `wide`.
   const ev=pierce||ta?0:b3Evasion(t,!single,{F,c,a,t,fl:flavors[0]}); if(ev>0&&b3Rand(F)<ev) { B.push({t:'miss',src:a.key,tgt:t.key,why:'dodge',g:c.g}); b3Fire(F,'dodge',{src:a,tgt:t,g:c.g},B); return; }
   c.landed=(c.landed||0)+1;   // hits this action has landed so far (Sugar Zoomies)
-  // Family Ruckus: each hit after the first of a multi-hit move that lands (engine/b3-ruckus.js).
+  // Super Tag Team: each hit after the first of a multi-hit move that lands (engine/b3-ruckus.js).
   if(a.side==='party'&&t.side==='foe'&&e.power==null&&c.skill&&b3HitsOf(a,c.skill)>1&&(c.hitNo||0)>=1) b3RuckusAdd(F,B,c.g,B3_RULES.ruckus.extraHit,a.key,'hits');
   // One crit roll per hit: base rate, the attacker's own bonus, and what the target gives away (Dazzled).
   // Measure Twice, Cut Once (`guaranteeCrit`, with `critFlavors`): the next Clobber or Razzle hit is a sure crit, and that status is used up by it.

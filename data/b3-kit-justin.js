@@ -124,40 +124,46 @@ B3_SKILLS.giant_dad_sneeze={id:'giant_dad_sneeze',vibe:'justin_ref',slot:'s4',na
   target:'all_foes',tags:[],composure:0,effects:[{op:'damage'},{op:'push',n:20,to:'target'}],line:null,
   short:'Standard hit on every monster, pushes them all back 20.',
   desc:'Standard Racket blast on every monster. A Racket hit already sets off Toasty and Dazzled. Every monster is pushed back 20 ticks.'};
-// Jumbotron Instant Replay: Justin picks the offender. Half of the last hit a monster landed on the family (F.lastAllyHit, set in b3Hurt) is
-// dealt to whoever landed it (`replay`, engine/b3-ops.js), and the offender takes a heavy Racket strike and 25% less Defense for 2 turns.
-B3_SKILLS.jumbotron_instant_replay={id:'jumbotron_instant_replay',vibe:'justin_ref',slot:'cap',name:'Stubbed-Toe Halftime Roar',pep:5,flavor:['racket'],power:'heavy',hits:1,
-  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'under_review',to:'target'},{op:'replay',share:.5}],line:null,
-  short:'Heavy hit, -25% Defense, replays half the last hit.',
-  desc:'Heavy Racket hit and 25% less Defense for 2 turns. Half of the last hit a monster landed on the family is dealt back to that monster.'};
+// Stubbed-Toe Halftime Roar (id `jumbotron_instant_replay`; Replaced, v12kits): a capstone Racket hit (was heavy) on the monster Justin picks, 25% less Defense for 2 turns
+// (Under Review), 2 Composure pips, a 35% Racket splash on every other monster (of what the hit did to the first one; listed before the replay so the replay does not
+// add to it), and half of the last hit a monster landed on the family is dealt to whoever landed it (`replay`, engine/b3-ops.js; F.lastAllyHit, set in b3Hurt).
+B3_SKILLS.jumbotron_instant_replay={id:'jumbotron_instant_replay',vibe:'justin_ref',slot:'cap',name:'Stubbed-Toe Halftime Roar',pep:5,flavor:['racket'],power:'capstone',hits:1,
+  target:'foe',tags:[],composure:2,effects:[{op:'damage'},{op:'status',id:'under_review',to:'target'},{op:'splash',flavor:'racket',share:.35,of:'dealt',to:'otherFoes'},{op:'replay',share:.5}],line:null,
+  short:'Huge hit. -25% Defense, 2 pips, replays half the last hit.',
+  desc:'A tumbler lands on his toes and Justin roars: a capstone Racket hit that cuts Defense by 25% for 2 turns and knocks 2 Composure pips off, splashes 35% as Racket to the other monsters, and deals half of the last hit the family took back to whoever landed it.'};
 B3_QUIRKS.home_field_advantage={id:'home_field_advantage',vibe:'justin_ref',name:'Home-Field Advantage',
   on:'barMoved',carrier:'source',crossed:true,tgtFoe:true,show:true,effects:[{op:'composure',n:1,to:'target'}],
   desc:'When Justin pushes a monster past a round divider on the turn bar, 1 more Composure pip comes off it.'};
 B3_QUIRKS.unmailed_invitations={id:'unmailed_invitations',vibe:'justin_ref',name:'"Unmailed Invitations"',custom:'unmailed',n:{},
   desc:'Once a fight, one of Justin\u2019s 2 or 3 Pep Racket Skills is delivered again for free at half power.'};
 
-// v12.1 new moves (build v12kitsa): rows with soon:true show as SOON on the Vibes page and cannot be used until a later part writes their rules (effects and power).
-B3_SKILLS.laser_level_chalk_snap={id:'laser_level_chalk_snap',vibe:'justin_basement',slot:'s1',name:'Laser-Level Chalk Snap',pep:2,flavor:['razzle','clobber'],power:0,hits:0,
-  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+// v12.1 new moves (build v12kitsa wrote the names, descs and shorts; build v12kits wrote their rules).
+// Laser-Level Chalk Snap: light Razzle and Clobber on a row (the Razzle half leaves Dazzled and the Clobber half sets it off), 20% less Evasion and 15% more Crit Rate against them.
+// Shop-Vac Sawdust Blast: standard Racket and Clobber on a row, Blind for 1 turn on the first monster only (`firstTarget`), 15% less Attack on all.
+// Zip-Tie Cable Bundle: standard Clobber and Razzle, the monster hit comes to the Front if there is room (`row` with `room`), then Slow.
+// Work-Lamp Floodlight Sweep: standard Razzle on a row (Dazzled from the flavor), Wired, and every Evasion buff stripped.
+// Two-Minute Warning Whistle: two family members 15 ticks up (`next` so Justin himself counts), 15% more Speed and Attack for 2 turns. Bleacher Heckle Wave: standard Racket on a row, 20% less Defense, 10 ticks back.
+B3_SKILLS.laser_level_chalk_snap={id:'laser_level_chalk_snap',vibe:'justin_basement',slot:'s1',name:'Laser-Level Chalk Snap',pep:2,flavor:['razzle','clobber'],power:'light',hits:1,
+  target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'chalk_snapped',to:'target'}],line:null,
   short:'Light row hit. Lowers Evasion, raises Crit taken.',
   desc:'Justin snaps a chalk line across a row: a light Razzle and Clobber hit that cuts Evasion by 20% and raises the Crit Rate against them by 15% for 2 turns.'};
-B3_SKILLS.shop_vac_sawdust_blast={id:'shop_vac_sawdust_blast',vibe:'justin_basement',slot:'s3',name:'Shop-Vac Sawdust Blast',pep:3,flavor:['racket','clobber'],power:0,hits:0,
-  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+B3_SKILLS.shop_vac_sawdust_blast={id:'shop_vac_sawdust_blast',vibe:'justin_basement',slot:'s3',name:'Shop-Vac Sawdust Blast',pep:3,flavor:['racket','clobber'],power:'standard',hits:1,
+  target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'blind',n:1,to:'firstTarget'},{op:'status',id:'sawdusted',to:'target'}],line:null,
   short:'Row hit. Blinds the first foe, lowers Attack.',
   desc:'Justin reverses the shop vac in a cloud of sawdust: a standard Racket and Clobber hit on a row that blinds the main target for 1 turn and cuts Attack by 15% for 2 turns.'};
-B3_SKILLS.zip_tie_cable_bundle={id:'zip_tie_cable_bundle',vibe:'justin_wire',slot:'s1',name:'Zip-Tie Cable Bundle',pep:2,flavor:['clobber','razzle'],power:0,hits:0,
-  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+B3_SKILLS.zip_tie_cable_bundle={id:'zip_tie_cable_bundle',vibe:'justin_wire',slot:'s1',name:'Zip-Tie Cable Bundle',pep:2,flavor:['clobber','razzle'],power:'standard',hits:1,
+  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'row',row:'front',room:true,to:'target'},{op:'status',id:'slow',to:'target'}],line:null,
   short:'Hit. Pulls a back foe forward and slows it.',
   desc:'Justin cinches heavy zip ties: a standard Clobber and Razzle hit on any monster that pulls a back-row monster to the front and slows it for 2 turns.'};
-B3_SKILLS.work_lamp_floodlight_sweep={id:'work_lamp_floodlight_sweep',vibe:'justin_wire',slot:'s3',name:'Work-Lamp Floodlight Sweep',pep:3,flavor:['razzle'],power:0,hits:0,
-  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+B3_SKILLS.work_lamp_floodlight_sweep={id:'work_lamp_floodlight_sweep',vibe:'justin_wire',slot:'s3',name:'Work-Lamp Floodlight Sweep',pep:3,flavor:['razzle'],power:'standard',hits:1,
+  target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'wired',to:'target'},{op:'strip',kind:'buff',stat:['eva'],all:true,to:'target'}],line:null,
   short:'Row hit. Dazzled and Wired. Strips Evasion buffs.',
   desc:'Justin sweeps twin work lamps across a row: a standard Razzle hit that leaves them Dazzled and Wired for 2 turns and strips their Evasion buffs.'};
 B3_SKILLS.two_minute_warning_whistle={id:'two_minute_warning_whistle',vibe:'justin_ref',slot:'s2',name:'Two-Minute Warning Whistle',pep:3,flavor:['support'],power:0,hits:0,
-  target:'ally_pair',tags:[],composure:0,effects:[],line:null,soon:true,
+  target:'ally_pair',tags:[],composure:0,effects:[{op:'pull',n:15,next:true,to:'target'},{op:'status',id:'whistle_hurry',to:'target'}],line:null,
   short:'Two allies move up and gain Speed and Attack.',
   desc:'Justin calls hurry-up offense: two family members move 15 ticks up the turn bar and get 15% more Speed and Attack for 2 turns.'};
-B3_SKILLS.bleacher_heckle_wave={id:'bleacher_heckle_wave',vibe:'justin_ref',slot:'s3',name:'Bleacher Heckle Wave',pep:3,flavor:['racket'],power:0,hits:0,
-  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+B3_SKILLS.bleacher_heckle_wave={id:'bleacher_heckle_wave',vibe:'justin_ref',slot:'s3',name:'Bleacher Heckle Wave',pep:3,flavor:['racket'],power:'standard',hits:1,
+  target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'heckled',to:'target'},{op:'push',n:10,to:'target'}],line:null,
   short:'Row hit. Lowers Defense and pushes it back.',
   desc:'A booming call from the sideline: a standard Racket hit on a row that cuts Defense by 20% for 2 turns and pushes each monster 10 ticks back.'};

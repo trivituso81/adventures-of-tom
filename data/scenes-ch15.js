@@ -185,7 +185,7 @@ SCENES.ch15After=()=>[
   {hearts:'tom'},{hearts:'amy'},
   {talk:'Boppy',lines:['Don’t make it weird.']},
   {call:()=>{ setFlag('tombo:ff3'); sfx.levelChime&&sfx.levelChime(); }},
-  {if:()=>!B3_CH_ON(15),then:[{toast:'New Family Finish: Fifty-One Years & Counting (Deedee, Boppy and Tom).',time:8}],else:[{toast:'New Tombo skin: Fifty-One Years & Counting (Deedee and Boppy). It shows when they fire a Full Family Ruckus.',time:8}]},
+  {if:()=>!B3_CH_ON(15),then:[{toast:'New Family Finish: Fifty-One Years & Counting (Deedee, Boppy and Tom).',time:8}],else:[{toast:'New Tombo skin: Fifty-One Years & Counting (Deedee and Boppy). It shows when they fire a Full Super Tag Team.',time:8}]},
   {trace:'ch15-wrap'},{hearts:'tom'},{hearts:'tnb'},
   {call:()=>{ ch15RemoveTable(); for(const id of ['deedee','boppy']) { const m=MEMBERS()[id]; if(m&&typeof onBench==='function'&&onBench(m)) benchRemove(m); } }},
   {flag:'ch15-after'},

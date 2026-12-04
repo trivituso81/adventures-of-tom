@@ -133,6 +133,6 @@ function b3Recommend(F,u) {
     const keys=P.foeOpts.length?P.foeOpts.map(o=>o.key):[null];
     for(const k of keys) consider('ruckus:'+kind,k,0,-(kind==='full'?R.full:R.double),'ruckus');
   }
-  if(best&&best.kind==='ruckus'&&!best.why) best.why='The Family Ruckus is ready!';
+  if(best&&best.kind==='ruckus'&&!best.why) best.why='The Super Tag Team is ready!';
   return best;
 }

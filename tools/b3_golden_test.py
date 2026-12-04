@@ -100,8 +100,8 @@ ROWS = [
     (3, 'combo: the gauge',                   'X:gz',      ['l', 't', 'r', 'b']),
     (3, 'combo: the medallion',               'X:cmd',     ['l', 't', 'r', 'b']),
     (3, 'combo: the label',                   'X:cpl',     ['l', 't', 'r', 'b']),
-    (3, 'combo: Double Team mark',            'X:c1',      ['l', 't', 'r', 'b']),
-    (3, 'combo: Family Ruckus mark',          'X:c2',      ['l', 't', 'r', 'b']),
+    (3, 'combo: Tag Team mark',            'X:c1',      ['l', 't', 'r', 'b']),
+    (3, 'combo: Super Tag Team mark',          'X:c2',      ['l', 't', 'r', 'b']),
     (3, 'plate: the plate or the info',       'X:plate',   ['l', 't', 'r', 'b']),
     (3, 'plate: the HP bar',                  'X*:mhp',    ['l', 't', 'r', 'b']),
     (3, 'plate: a row of coins and chips',    'X*:mrw',    ['l', 't', 'r', 'b']),
@@ -798,9 +798,9 @@ def check_stage3(br):
         if g['list']: ok(True, '')
     # the Combo bar: a lit mark highlights its Combo, a second tap uses it
     open_game(pg, 'combo65'); g = cards(pg); lit = pg.evaluate("()=>[...document.querySelectorAll('#b3-combo .cchip')].map(e=>[e.className,e.disabled])")
-    ok('on' in lit[0][0].split() and lit[1][1], f'Combo: at 65% the Double Team mark is lit and Family Ruckus is not ({lit})')
+    ok('on' in lit[0][0].split() and lit[1][1], f'Combo: at 65% the Tag Team mark is lit and Super Tag Team is not ({lit})')
     pg.evaluate("()=>window.__LE.b3Set({move:B3.deck.findIndex(e=>!e.ruckus)})"); pg.wait_for_timeout(120); pg.evaluate("()=>document.querySelector('#b3-combo .cchip.c1').click()"); pg.wait_for_timeout(200); g = cards(pg)
-    ok(g['deck'][g['sel']]['ruckus'] == 'double', f'Combo: a tap on the lit Double Team mark highlights {g["deck"][g["sel"]]["id"]}')
+    ok(g['deck'][g['sel']]['ruckus'] == 'double', f'Combo: a tap on the lit Tag Team mark highlights {g["deck"][g["sel"]]["id"]}')
     ok(pg.evaluate("()=>document.querySelector('#b3-combo .cchip.c1').classList.contains('hi')"), 'Combo: the highlighted mark is not drawn highlighted')
     pg.evaluate("()=>document.querySelector('#b3-combo .cchip.c1').click()"); pg.wait_for_timeout(300)
     ok(pg.evaluate("()=>B3.ui!=='deck'||battle.state!=='command'"), 'Combo: a second tap on the highlighted mark did not use the Combo')

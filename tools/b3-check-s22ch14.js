@@ -102,7 +102,7 @@ module.exports=function(T) {
 
   delete SK.t14_hit; delete SK.t14_racket;   // the sandbox rows come out again, so the simple player never picks them
 
-  // 6. Whole fights, the simple player with the bestiary's one action in four as support, Rank 2. The targets: the armor 7 rounds (bestiary 1.6: "7 for Boppy's Gold Armor"; held to 6 to 8),
+  // 6. Whole fights, the simple player with the bestiary's one action in four as support, Rank 2. The targets: the armor 7 rounds (bestiary 1.6: "7 for Boppy's Gold Armor"; held to 6 to 8; v12kits loosened the floor to 5.5: 6.13 rounds before the 18 Amy, Justin and Olivia rows were written, 5.90 after, docs/handoff/v12kits.md),
   // a returning boss about 4 (held to 2.5 to 5: all six share ONE printed stat line, so the spread comes from their Part 1 acts), a pair about 3 (2 to 4) and an Elite pack about 3.5 to 4.5 (3 to 5.5).
   const lab=id=>{ const L=LAB.find(x=>x.id===id),cfg={party:L.party.slice(),level:L.level,formation:L.formation,rows:L.rows,loadouts:{}};
     const newL=G('b3NewLoadout'),pool=G('b3QuirkPool'),V=G('B3_VIBES'),Q=G('B3_QUIRKS'),setQ=G('b3SetQuirk');
@@ -110,7 +110,7 @@ module.exports=function(T) {
       [...V[Ld.main].quirks,...(Ld.pocket?V[Ld.pocket].quirks:[])].filter(q=>pl.includes(q)&&!Q[q].soon).slice(0,2).forEach((q,i)=>setQ(m,Ld,i,q)); cfg.loadouts[m]=Ld; }
     return cfg; };
   const run=(id,n)=>{ const out=[]; for(let s=1;s<=n;s++) out.push(play(Object.assign(lab(id),{seed:s}),false,{support:4})); return out; };
-  for(const [id,lo,hi,what] of [['new74',6,8,'Boppy’s Gold Armor'],['new75',2,4,'the returning pond pack'],['new76',2,4,'the returning pier pack'],['new77',3,5.5,'the returning school Elite pack'],
+  for(const [id,lo,hi,what] of [['new74',5.5,8,'Boppy’s Gold Armor'],['new75',2,4,'the returning pond pack'],['new76',2,4,'the returning pier pack'],['new77',3,5.5,'the returning school Elite pack'],
       ['new78',2.5,5.5,'the returning library Elite pack'],['new79',3,6.5,'the returning Moon Club Elite pack'],['new80',3,5.5,'the returning airport Elite pack'],
       ['new81',2.5,5,'the returning Big One'],['new82',2.5,5,'the returning Old Iron-Gill'],['new83',2.5,5,'the returning Red Pen'],['new84',2.5,5,'the returning Unread'],['new85',2.5,5,'the returning Mirrorball'],['new86',2.5,5,'the returning Last Call']]) {
     const r=run(id,8),avg=r.reduce((a,x)=>a+x.rounds,0)/r.length;

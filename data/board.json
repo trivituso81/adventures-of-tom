@@ -12974,8 +12974,8 @@
    "col": "prog",
    "theme": "Battle System",
    "night": false,
-   "title": "Battle v12.1 Stage A part c: new moves of TNB, Nara, Boppy",
-   "next": "Part c shipped in build v12kitsc: the 18 new moves of TNB, Nara and Boppy have their rules, nothing of theirs shows SOON, and the Pizza King, Planter and Cross-Country Story marks are in. Next is the last part, build tag v12kits: Amy, Justin and Olivia, plus the Tag Team and Super Tag Team names for the Double Team and Family Ruckus words a player sees. That part also adds the Stage B card c-v12overpep (it starts by itself). Numbers that moved, my calls and what I found: docs/handoff/v12kitsc.md.",
+   "title": "Battle v12.1 Stage A last part: Amy, Justin, Olivia",
+   "next": "Stage A is finished: build v12kits gave Amy, Justin and Olivia their 18 new moves (nothing of theirs shows SOON), applied the Retuned and Replaced marks, and renamed Double Team to Tag Team and Family Ruckus to Super Tag Team in everything a player sees. Next is Stage B, card c-v12overpep, which starts by itself. Details and the numbers that moved: docs/handoff/v12kits.md.",
    "blocks": [
     "c-combos-ingest"
    ],
@@ -13045,6 +13045,10 @@
     {
      "d": "2026-12-04",
      "t": "Card c-combos-ingest (Tom's combos spec ingest) now waits on this card: listed in blocks. Nothing else on this card changed."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Last part shipped as v12kits: the 18 new moves of Amy, Justin and Olivia work, their marks are applied, and the Tag Team and Super Tag Team names are in. Stage B card c-v12overpep added (blocks this card, auto, Sonnet 5.5 medium). Tom: \"Build the last part of Stage A, build tag v12kits, and nothing else\"."
     }
    ],
    "prompt": {
@@ -13060,7 +13064,7 @@
     "url": "https://claude.ai/code/session_01RXeukH9BCL129JtkX37SAL",
     "opening": "\"i Approve repo access for the following: Read CLAUDE.md\""
    },
-   "after": "nothing for Tom: c-v12kits"
+   "after": "nothing for Tom: c-v12overpep"
   },
   {
    "id": "c-effortfit1",
@@ -13284,6 +13288,39 @@
      "t": "Added by the session that received Tom's updated combos spec (Tom 12-04 07:28: \"Then stop and do nothing else until c-v12kits is Done\"). The spec upload is saved in the repo at claude/battle-combos-v12.2.md. Two calls: the card waits by being listed in c-v12kits blocks (a card waits only when another card lists it), and effort is medium because auto needs Sonnet 5.5 medium (tools/board_check.py)."
     }
    ],
+   "waiting_on": "claude",
+   "auto": true
+  },
+  {
+   "id": "c-v12overpep",
+   "tag": "v12overpep",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle System",
+   "night": false,
+   "title": "Battle v12.1 Stage B: Overpep on the 120 Core Skills",
+   "next": "Waits on c-v12kits (Stage A, now finished in build v12kits), then starts by itself. It writes the Overpep line of each of the 120 Core Skills, the pill above Use on the scroll, Base Recovery 110, the 75% widening share and the Rose Mode rule, with a rule check per line. It ends by adding the Stage C card c-v12ledger. Nothing for you to do.",
+   "blocks": [
+    "c-v12kits"
+   ],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Added by the v12kits session (last part of Stage A), as the spec's section 6 and Tom's chain (12-03: \"make B start automatically after A\") ask. Route checked against claude/handoff-rules.md: row B (the next stage of a written spec: every Overpep line is printed in the spec and each gets a rule check) so Sonnet 5.5, and medium (the steps are known and tests catch a miss; the effort table's one example of high is a stage with nothing written to follow). If it ends Stuck on thought, the rule is to raise the effort one step and start it by hand."
+    }
+   ],
+   "prompt": {
+    "what": "Writes the Overpep line of each of the 120 Core Skills so each plays as its spec row prints it, adds the pill above Use on the scroll, Base Recovery 110 for an Overpepped skill, the 75% widening share and the Rose Mode rule, with a rule check per line. Ids stay. No monster number changes.",
+    "before": [
+     "Nothing to do first. This card starts by itself when c-v12kits ships; if it does not, open a NEW conversation, choose Claude Sonnet 5.5 and set effort to medium, then paste the prompt."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the next stage of a written spec; every Overpep line, the pill and the numbers are printed in it and a rule check per line catches a miss; none of the three Fable conditions holds)",
+    "effort": "medium (the steps are known: the spec prints each line and number, and tests catch a mistake)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, docs/BATTLE3.md (Files, Changing things, Testing, What Stage A part d holds), docs/handoff/v12kits.md and cards c-v12overpep and c-v12kits in data/board.json. Then read claude/battle-spec-v12.1.md: How to read it, sections 0.4, 2 (2.1, 2.2 and 2.3 above all, and 2.7 for Rose Mode), 6 and 7, and section 4 for the Overpep line printed at the end of every Core Skill row (S1 to S4) of the ten kits. Your first push is the commit board: start c-v12overpep. Build Stage B, build tag v12overpep, and nothing else: (1) the `overpep` line of each of the 120 Core Skills exactly as its spec row prints it after \"Overpep\" (the Basic and the Capstone have none; the Capstone gift in Grace's Ultra-Rare Golden Squishy Share is judged on the skill's base cost and is never Overpepped); keep every id and every name; (2) the rules: Overpep opens for a Vibe at Rank 2 on its Core Skills only, costs 2 Pep more, uses Base Recovery 110 (Brass Light Meter's chapter 17 item keeps 100), and a skill that Overpep turns from one target into a row uses 75% of its tier (a skill that is a row or all-monster skill to begin with stays at 70%); (3) the pill above Use on the selected move's scroll that turns Overpep on for one use (the screen words and sizes are in 2.7; the pill is hidden in Rose Mode, where the game Overpeps the starred move by itself only when it is a Core Skill, the member holds 8 or more Pep and 2 or more monsters stand); (4) a rule check for every Overpep line in a new file tools/b3-check-v12e.js in the shape of tools/b3-check-v12d.js, wired into tools/b3-sim.js, and the pill checked at the six test sizes of tools/b3_layout_test.py. Overstars, forks, the ledger list and the Pocket picker are Stage C and later: do not build them. Do not build, wire or review any clip, and never ask Tom to review an animation. A spoken line only where the spec gives one and a stage spec already speaks (no unused voice: run python3 tools/clip-audit/unused_voice.py). Do not edit claude/bestiary-v11.md or any monster number; where a check asserts a fight length or win rate that moved because the kits changed, write the old and new number in docs/handoff/v12overpep.md and loosen only that assertion, then try to bring it back to its old bound and say what you found. Before the push run node tools/b3-sim.js check, python3 tools/b3_test.py for what you touched, python3 tools/b3_migrate_test.py, node tools/guidegen/build_map.js, the story tests of chapters 5, 7 and 12 and python3 tools/smoke.py (several browser tests fail on this machine on the commit before too: docs/handoff/v12kitsa.md lists them). When Stage B ships, add the Stage C card c-v12ledger from spec section 6 (id c-v12ledger, tag v12ledger, lane claude, theme Battle System, blocks [\"c-v12overpep\"], with a full prompt in this same shape: before-steps, model with row letter, effort with fit, and a text ending with the add_repo sentence). Check its route against claude/handoff-rules.md first: it is auto true only if the route is Sonnet 5.5 at medium, and otherwise it is a hand start that you write as a Tom card with the exact paste. Set the after of c-v12overpep to \"nothing for Tom: c-v12ledger\" (or that Tom card), and write this card's result and the next card's full prompt. Build name v12overpep. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
    "waiting_on": "claude",
    "auto": true
   }

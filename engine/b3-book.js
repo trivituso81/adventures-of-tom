@@ -495,7 +495,7 @@ function b3RenderCards() {
   if(wide) { el.style.height='auto'; el.style.top='auto'; el.style.bottom=(g.H-g.cards.y-g.cards.h)+'px'; } else el.style.bottom='auto';
 }
 
-// ---------- the Combo bar (R13's neighbour; the gauge, the medallion, the Double Team and Family Ruckus marks) ----------
+// ---------- the Combo bar (R13's neighbour; the gauge, the medallion, the Tag Team and Super Tag Team marks) ----------
 function b3RenderCombo() {
   const el=$('b3-combo'),g=B3SB.g; if(!el||!g||!B3.F||!B3.view) return;
   const c=Math.max(0,Math.min(100,Math.round(B3.view.ruckus||0))),wide=g.mode==='wide',cmd=B3.active&&battle.state==='command'&&B3.ui==='deck',small=1;

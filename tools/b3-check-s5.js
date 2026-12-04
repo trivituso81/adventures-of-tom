@@ -138,7 +138,7 @@ module.exports=function(T) {
   noCrit(()=>{ const {F,grace,rose,f0,f1}=fight(4); next(F); grace.pep=10; f0.hp=f0.maxHp=1; f1.hp=0; f1.ko=true;
     act(F,grace,'colossal_diamond_gold_dumpling',rose.key); const r=act(F,rose,'giddyup_tata_launch','f0'); ok(F.over==='win'&&has(r.beats,'over',x=>x.result==='win'),'a free Skill can win the fight'); });
 
-  // 91. Can't Sit Still: +2% Family Ruckus for each hit of a move that hits more than once
+  // 91. Can't Sit Still: +2% Super Tag Team for each hit of a move that hits more than once
   noCrit(()=>{ const {F,rose,tom,f0}=fight(1); ok(F.ruckus===0,'the gauge starts empty');
     let b=go(F,rose,'lamb_tuck_ankle_tackle','f0'); ok(F.ruckus===5&&b.filter(x=>x.t==='ruckus'&&x.why==='trait').length===2&&b.filter(x=>x.why==='hits').length===1,'two hits: 2% each from Can’t Sit Still and 1% for the second hit: '+F.ruckus);
     rose.pep=10; go(F,rose,'the_floor_is_lava','*'); ok(F.ruckus===13,'three more hits: 3 x 2% and 2 x 1%: '+F.ruckus);

@@ -147,7 +147,7 @@ B3_SKILLS.sticker_book_collage_bomb={id:'sticker_book_collage_bomb',vibe:'grace_
   target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'blind',n:1,to:'firstTarget'},{op:'status',id:'sticker_eyes',to:'target'}],line:null,
   short:'Row hit. Dazzles, and blinds the main target.',
   desc:'Grace plasters a row with puffy stickers: a standard Razzle hit that leaves them Dazzled and makes their attacks miss 20% of the time for 2 turns. The first monster in the row is also Blind for 1 turn.'};
-// Hip-Hop Isolation Pop: 3 hits of standard Clobber and Racket (the power is shared by the hits), +3 Family Ruckus, and Popped (20% less Defense, 2 turns).
+// Hip-Hop Isolation Pop: 3 hits of standard Clobber and Racket (the power is shared by the hits), +3 Super Tag Team, and Popped (20% less Defense, 2 turns).
 B3_SKILLS.hip_hop_isolation_pop={id:'hip_hop_isolation_pop',vibe:'grace_stage',slot:'s2',name:'Hip-Hop Isolation Pop',pep:3,flavor:['clobber','racket'],power:'standard',hits:3,
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'ruckus',n:3},{op:'status',id:'isolation_pop',to:'target'}],line:null,
   short:'Three hits. Lowers Defense, builds Ruckus.',

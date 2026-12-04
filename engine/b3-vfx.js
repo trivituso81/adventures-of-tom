@@ -55,7 +55,7 @@ function b3vHitStopSec(T){ const f=T&&T.hitStop; return typeof f==='number'&&isF
 const b3vSideOf=key=>{ try { const u=b3Unit(B3.F,key); return !!u&&u.side==='foe'; } catch(e) { return key&&key[0]==='f'; } };
 // Arm a hold for a move whose first hit shows at fight time t0: the member and the foes the move is aimed at. A unit plays one move at a time: its older hold is dropped.
 function b3vHold(head,t0,T){
-  const link=!!head&&head.t==='ruckusSpend';   // movebench15: the Family Ruckus spend holds the two members who link up
+  const link=!!head&&head.t==='ruckusSpend';   // movebench15: the Super Tag Team spend holds the two members who link up
   if(!head||(head.t!=='act'&&!link)||!head.src||!isFinite(t0)) return;
   const dur=b3vHitStopSec(T); if(!(dur>0)) return;
   // movebench14: a monster's attack holds too: the monster and the family members it hits (the other side from the mover)
@@ -101,8 +101,8 @@ function b3vArm(head,cid,sec,hit){
   let T=null; try { T=msTiming(head); } catch(err) { T=null; }
   try { if(hit&&T&&!T.noHit&&typeof sec==='number'&&isFinite(sec)) { b3vHold(head,B3P.t+Math.max(0,sec),T); if(head&&head.src) b3vShake(B3P.t+Math.max(0,sec),T.shake); } } catch(err) { try { gameFault('hit stop armed',err); } catch(e) {} }
   try {
-    B3V.lastLen=0;   // movebench15: how long the effects just armed play, in seconds from the contact (the Family Ruckus link waits for it before the two moves start)
-    const link=!!head&&head.t==='ruckusSpend';   // movebench15: the Family Ruckus spend beat arms like a move; its target is the partner who links up, its caster the member who spends
+    B3V.lastLen=0;   // movebench15: how long the effects just armed play, in seconds from the contact (the Super Tag Team link waits for it before the two moves start)
+    const link=!!head&&head.t==='ruckusSpend';   // movebench15: the Super Tag Team spend beat arms like a move; its target is the partner who links up, its caster the member who spends
     if(!head||(head.t!=='act'&&!link)||!head.src||typeof sec!=='number'||!isFinite(sec)) return false;   // movebench14: a monster's attack arms its effects like a family move (a spec with none arms nothing)
     const E=msEffects(head); if(!E.length||!E.some(e=>P1_VFX[e.fx]||b3gBench())) return false;   try { if(typeof vpPreload==='function') vpPreload(vpNeeds(E.map(e=>e.fx))); } catch(x) {}   // vfxpaint2: the painted pictures these effects draw start loading now   // movebench7: in the workbench preview an effect with no drawer still arms, to show its pink box
     const tg=link?[head.partner||head.src]:(head.tgts&&head.tgts.length?head.tgts:[head.src]).slice(), t0=B3P.t+Math.max(0,sec), imp=T&&T.impactMs!=null?T.impactMs:0; let maxLen=0;

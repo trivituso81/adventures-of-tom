@@ -26,13 +26,13 @@ const B3_STORY={
       {id:'skills',who:'grace',text:'▶ SKILLS cost Pep and hit harder. Tap the i beside a Skill to read what it does before you use it.'},
       {id:'peeve',who:'rose',text:'Tap a Mudling (or press I) to see what it can’t stand. A move of that flavor hits it where it hurts.'},
       {id:'support',who:'deedee',text:'Deedee’s support Skills heal and shield. Spend a little Pep on them before somebody gets low.',when:(F,u)=>F.party.some(p=>p.hp<p.maxHp*.75)},
-      {id:'ruckus',who:'*',text:'The RUCKUS bar (◀) fills as the family fights. At 50% two people can team up: a Double Team.',when:(F)=>(F.ruckus||0)>=40}
+      {id:'ruckus',who:'*',text:'The RUCKUS bar (◀) fills as the family fights. At 50% two people can team up: a Tag Team.',when:(F)=>(F.ruckus||0)>=40}
     ],
     bigone:[
       {id:'pips',who:'*',text:'The Big One has 6 Composure pips. A move of a flavor it hates, Razzle or Racket, breaks one. At zero it is Flustered: it loses its turn’s plan and takes extra damage.'},
       {id:'crown',who:'*',text:'Deedee’s muffin tin is its crown: 15% more Attack and a little healing each turn. A Skill that strips a buff knocks it off.',when:(F)=>b3Live(F,'foe').some(f=>f.id==='bigone')},
       {id:'glare',who:'*',text:'It glared at someone. That person gets bitten on its next turn. Heal or shield them before it lands.',when:(F)=>F.foes.some(f=>f.mark)},
-      {id:'ruckusb',who:'*',text:'At 50% on the Combos gauge, two people can Double Team. At 100% it’s a Family Ruckus: free Skills for both.',when:(F)=>(F.ruckus||0)>=50}
+      {id:'ruckusb',who:'*',text:'At 50% on the Combos gauge, two people can Tag Team. At 100% it’s a Super Tag Team: free Skills for both.',when:(F)=>(F.ruckus||0)>=50}
     ],
     // ---- Chapter 2 (stage 17a): Tom, TNB and Nara in Los Angeles. A fight's tips are keyed by the `tut` name its scene step uses. ----
     ch2lawn:[
@@ -294,7 +294,7 @@ const B3_STORY={
       {id:'phases',who:'*',text:'The Collector has three phases. Damage past a phase line is lost: its HP stops at two thirds and at one third, and the next phase starts at once. When one ends you pick your four again.'},
       {id:'frame',who:'*',text:'Still Frame: before or on your next turn, move on the turn bar or take part in a Mix or a Detonation. Waiting for your turn to come does not count. Anyone who does neither loses 2 Pep and is Slowed.',when:(F)=>F.foes.some(f=>f.id==='leviathan'&&(f.phase||1)===1)&&F.party.some(p=>p.frame)},
       {id:'lenses',who:'*',text:'The Blue Lens halves Sizzle and Razzle on the Collector. The Orange Lens cuts all damage by a quarter. Knock a lens out and the Collector loses 2 pips and some HP. Pulls and ranged Skills reach the Back.',when:(F)=>F.foes.some(f=>f.id==='bluelens'||f.id==='orangelens')},
-      {id:'countdown',who:'*',text:'The Countdown is on (!!): it counts down 200 ticks, two round dividers, to The Biggest Picture. Only a Break stops it. Interrupts do nothing, and a Full Family Ruckus takes 4 pips in one action.',when:(F)=>F.foes.some(f=>f.id==='leviathan'&&f.charge&&f.charge.id==='the_biggest_picture')}
+      {id:'countdown',who:'*',text:'The Countdown is on (!!): it counts down 200 ticks, two round dividers, to The Biggest Picture. Only a Break stops it. Interrupts do nothing, and a Full Super Tag Team takes 4 pips in one action.',when:(F)=>F.foes.some(f=>f.id==='leviathan'&&f.charge&&f.charge.id==='the_biggest_picture')}
     ]
   }
 };
@@ -310,17 +310,17 @@ B3_STORY.setup={
   nsGremlin:{vp:15}, nsSlug:{vp:15}, nsCone:{vp:15}, nsGarden:{vp:15},
   // Run 1 at the pond: at half HP the lid slams, Rose freezes mid boo, a Deep Freeze hits everyone, and the family runs (result 'flee').
   nsBoss1:{midpoint:{foe:'brainfreeze',at:.5,hold:.45,result:'flee',word:'RUN!',line:'Brain Freeze wins this one. The family runs for it.',steps:[
-    {say:'Brain Freeze slams its lid shut. ICE SHELL! Nothing gets through. Not even a Double Team.',word:'ICE SHELL',color:'#aee6ff',sfx:'thud'},
+    {say:'Brain Freeze slams its lid shut. ICE SHELL! Nothing gets through. Not even a Tag Team.',word:'ICE SHELL',color:'#aee6ff',sfx:'thud'},
     {say:'BRAIN FREEZE! Rose freezes solid. Mid boo.',word:'FROZEN',color:'#aee6ff',sfx:'stun',status:{id:'frozen',to:'rose',n:9}},
     {say:'DEEP FREEZE! The cold hits everyone at once.',sfx:'thud',hurt:{to:'party',pct:.35,leave:1,flavor:'drench'}},
-    {say:'Nothing works. Not Double Teams. Not hugs. Not raspberries.'},
+    {say:'Nothing works. Not Tag Teams. Not hugs. Not raspberries.'},
     {say:'Tom: Grace. Grab Rose. We’re LEAVING.',sfx:'run'}]}},
   // Run 2: the lid slams at half HP again, but Rose is spicy now and stays thawed; the fight ends (result 'shell') and the pond scene takes over.
   nsBoss1b:{midpoint:{foe:'brainfreeze',at:.5,hold:.45,result:'shell',word:'ICE SHELL',line:'The ICE SHELL holds. Time for a different idea.',steps:[
     {say:'Brain Freeze slams its lid shut. ICE SHELL! Nothing gets through.',word:'ICE SHELL',color:'#aee6ff',sfx:'thud'},
     {say:'BRAIN FREEZE! It aims the cold at Rose...',sfx:'stun'},
     {say:'Rose: Not this time! I ate a pepper. Half a pepper. The hose flinched.',sfx:'raspberry'},
-    {say:'The ICE SHELL holds. Nothing gets through. Not Double Teams. Not peppers. Not yet.'}]}},
+    {say:'The ICE SHELL holds. Nothing gets through. Not Tag Teams. Not peppers. Not yet.'}]}},
   // Phase 2: Brain Freeze starts at half HP (Frosted Lid and Deep Freeze are open to him at once), and every third round from the third
   // two Sprinkle Gremlins at most skitter out of the freezer. This is the fight that is won.
   nsBoss2:{vp:30,foeHp:{brainfreeze:.5},adds:{foe:'brainfreeze',id:'gremlin',row:'front',first:3,every:3,maxLive:2}}
@@ -335,7 +335,7 @@ const NS_CHARGING=(F,id)=>F.foes.some(f=>f.charge&&(!id||f.id===id));
 B3_STORY.tips.nsGremlin=[
   {id:'peeve',who:'tom',text:'Tom’s turn. Sprinkle Gremlins can’t stand Sizzle or Drench. Tap one (or press I) to check, then use a Skill of that flavor.'},
   {id:'spray',who:'grace',text:'A gremlin’s Sprinkle Spray hits everyone and dazzles them. Keep somebody’s Pep up and heal whoever drops low.',when:(F)=>F.party.some(p=>p.hp<p.maxHp*.7)},
-  {id:'ruckus',who:'*',text:'The RUCKUS bar (◀) fills as the family fights. At 50% two people can team up: a Double Team.',when:(F)=>(F.ruckus||0)>=40}
+  {id:'ruckus',who:'*',text:'The RUCKUS bar (◀) fills as the family fights. At 50% two people can team up: a Tag Team.',when:(F)=>(F.ruckus||0)>=40}
 ];
 B3_STORY.tips.nsSlug=[
   {id:'elite',who:'tom',text:'The Slushie Slug is an Elite: 4 Composure pips. It can’t stand Sizzle or Razzle and shrugs off Drench, so skip Drench.'},

@@ -41,7 +41,7 @@ module.exports=function(T) {
   ok(!CAST.amy.late&&!CAST.justin.late&&!CAST.olivia.late,'none of the three is a late joiner');
   ok(['refresh','prybar'].every(k=>typeof OPS[k]==='function'),'the two new ops are built');
   ok(typeof CUSTOM.muscleMemory==='string','Muscle Memory is a one-off switch');
-  ok(Object.keys(SK).filter(k=>SIX.includes(SK[k].vibe)).length===SIX.length*6&&Object.keys(SK).filter(k=>SIX.includes(SK[k].vibe)&&!SK[k].soon).length===SIX.length*4,'36 Skill rows (6 per Vibe: 4 built, 2 SOON) exist for the six Vibes (v12.1: was 4 per Vibe)');
+  ok(Object.keys(SK).filter(k=>SIX.includes(SK[k].vibe)).length===SIX.length*6&&Object.keys(SK).filter(k=>SIX.includes(SK[k].vibe)&&!SK[k].soon).length===SIX.length*6,'36 Skill rows (6 per Vibe, all 6 built since v12kits: Amy, Justin and Olivia lost their SOON rows) exist for the six Vibes (v12.1: was 4 per Vibe)');
 
   // ---------- 2. Amy: Fitness Queen ----------
   const FQ={amy:{main:'amy_fitness',quirks:['walk_it_off_hydrate','active_recovery']}};
@@ -261,6 +261,6 @@ module.exports=function(T) {
     const t=L[0],c={F,actor:f0,src:f0,targets:[t],hit:[],beats:[],g:'pre',tgt:t}; OPS.status(F,c,{id:'slow',to:'target'}); ok(!t.st.slow&&!t.st.childproofed,'it bounces the next debuff aimed at them and is used up');
     const m=mk(WM); m.olivia.pep=10; go(m.F,m.olivia,'cool_mist_humidifier',m.olivia.key); ok(m.F.party.filter(p=>p.st.childproofed).length===1,'a party-wide buff does it too, once'); });
   noCrit(()=>{ const {F,olivia,tom,f0}=mk(WM); F.ruckus=60; for(const u of F.units) u.wait=99; olivia.wait=0; tom.wait=1; F.acting=olivia;
-    const P=G('b3RuckusPlan')(F,olivia,'double'); ok(P.ok&&P.foeOpts.length===F.foes.length,'Double Team with Baby-Wipe Swipe only offers monsters: '+P.why);
+    const P=G('b3RuckusPlan')(F,olivia,'double'); ok(P.ok&&P.foeOpts.length===F.foes.length,'Tag Team with Baby-Wipe Swipe only offers monsters: '+P.why);
     const r=G('b3Ruckus')(F,olivia,'double','f0'); ok(r.ok&&r.beats.some(x=>x.t==='hit'),'and it hits a monster: '+(r.why||'')); });
 };

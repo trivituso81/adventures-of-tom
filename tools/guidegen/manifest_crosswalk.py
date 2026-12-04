@@ -36,6 +36,11 @@ js = "const B=require(%r);const G=B.loadGame();process.stdout.write(JSON.stringi
 G = json.loads(subprocess.run(['node', '-e', js], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
 skills = {k: s for k, s in G['S'].items() if not s.get('soon') and ((s.get('vibe') and (G['V'].get(s['vibe']) or {}).get('owner')) or s.get('common'))}   # the three team moves (Pick-Me-Up, Double Team, Full Family Ruckus) are common skills
 by_name = {norm(s['name']): k for k, s in skills.items()}
+
+def shown(name):   # v12kits (spec 7.5): the pipeline manifests keep the old words; the Guide shows the new names. Ids keep the old ones.
+    for a, b in (('FAMILY RUCKUS', 'SUPER TAG TEAM'), ('Family Ruckus', 'Super Tag Team'), ('DOUBLE TEAM', 'TAG TEAM'), ('Double Team', 'Tag Team')): name = name.replace(a, b)
+    return name
+
 lib = {a['id']: a for a in J('data/stage2/vfx-library-v11.json')['assets']}
 used_by = {}
 for a in lib.values():
@@ -50,7 +55,7 @@ for p in ('pass1', 'pass2', 'pass3'):
         sk = skills.get(gid) if gid else None
         row = G['ST'].get(gid) if gid else None
         fx = [re.split(r'\s*[\(\[]|\s+(?:OR|/)\s+', v)[0].strip() for v in e['vfxPrimitives']]
-        rec = {'manifestId': m['id'], 'pass': p, 'owner': m['character'], 'vibe': m['vibe'], 'tier': m['tier'], 'name': m['name'], 'moveId': gid,
+        rec = {'manifestId': m['id'], 'pass': p, 'owner': m['character'], 'vibe': m['vibe'], 'tier': m['tier'], 'name': shown(m['name']), 'moveId': gid,
                'seconds': w['durationSec'], 'frames': w['numFrames'], 'beatsSec': e['beatsSec'], 'contactSec': e['contactTriggerSec'], 'hitStopFrames': e['hitStopFrames'],
                'motion': motion, 'effects': fx, 'libraryAssets': used_by.get(m['id'], []), 'counterClip': bool(m.get('reactiveCounterClip')),
                'check': {'inManifest': True, 'inGame': bool(sk),
@@ -62,10 +67,10 @@ for p in ('pass1', 'pass2', 'pass3'):
         if rw and sk:
             rec.update(name=sk['name'], vibe=(G['V'].get(sk.get('vibe')) or {}).get('name', rec['vibe']), motion=rw['motion'], effects=list(rw['effects']), reworded=True)
         moves.append(rec)
-        if not gid: unmatched.append(m['id'] + ': ' + m['name'])
+        if not gid: unmatched.append(m['id'] + ': ' + shown(m['name']))
 mi = {m['moveId'] for m in moves if m['moveId']}
 not_in_manifest = sorted(k for k in skills if k not in mi)
-assets = [{'id': a['id'], 'name': a['name'], 'category': a['category'], 'status': a['buildStatus'], 'sfx': a.get('sfxHook', ''), 'usedBy': a['usedBy']} for a in lib.values()]
+assets = [{'id': a['id'], 'name': shown(a['name']), 'category': a['category'], 'status': a['buildStatus'], 'sfx': a.get('sfxHook', ''), 'usedBy': a['usedBy']} for a in lib.values()]
 no_lib = sorted({e for m in moves for e in m['effects']} )
 doc = {'about': 'Written by tools/guidegen/manifest_crosswalk.py. The manifests give each move its motion text, timing, effects and sound hooks; the game gives its id. Style and negative prompt of the manifests are left out on purpose (pipeline lock).',
        'counts': {'manifestMoves': len(moves), 'matched': len(moves) - len(unmatched), 'gameFamilyMoves': len(skills), 'gameMovesWithNoManifestEntry': len(not_in_manifest), 'libraryAssets': len(lib), 'effectNamesUsed': len(no_lib)},

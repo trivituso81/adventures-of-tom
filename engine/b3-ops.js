@@ -5,12 +5,12 @@
 // "not built yet", so the simulator names any kit line that is ahead of the engine.
 const B3_OP_LIST=['damage','heal','shield','status','prime','cleanse','strip','steal','invert','push','pull','swapBar','place','pep','ruckus',
   'composure','revive','counter','ward','intercept','mark','hazard','grant','aggro','taunt','pullForward','interrupt','detonateAll','splash',
-  'crack','later','summon','row','foresee','vitrify','double','rebalance','tick','upgrade','treasure','goldBall','refresh','prybar','eat','hpLoss','extend','swapGap','replay','tradeRows','bounce','stance','passDebuff'];
+  'crack','later','summon','row','foresee','vitrify','double','rebalance','tick','upgrade','treasure','goldBall','refresh','prybar','eat','hpLoss','extend','swapGap','replay','tradeRows','bounce','stance','passDebuff','unmark'];
 // c is the action in progress: {F, actor, src, skill, rec, targets (chosen), hit (units a damage op landed on), beats, g (which
 // part of the move the beats belong to), detonated, tgt (set while a Detonation's, a hook's or a hazard's effects run), partDmg,
 // tags (the act's tags), outExtra ({kind: amount} damage modifiers for this action only), stripped and cleansed (counts so far),
 // inter (who took a hit for whom), lost and soak (HP lost and shield soaked per target this action),
-// ledger (Composure this action has shaved per foe, paid at its end: engine/b3-resolve.js b3PayLedger), pipCap (4 for a Full Family Ruckus)}.
+// ledger (Composure this action has shaved per foe, paid at its end: engine/b3-resolve.js b3PayLedger), pipCap (4 for a Full Super Tag Team)}.
 // Also kept on c: landed (hits landed so far), hitNo (which hit of the move is landing), detPrime (the Prime this action set off
 // per target), reacted (what has already answered this action: "once per action"), spend (counters a bonus cashed in), relay and
 // scale (engine/b3-custom.js). Every event an op fires carries c, so a listener can be limited to once per action.
@@ -200,7 +200,11 @@ const B3_OPS={
     const dmg=Math.max(1,Math.round(L.dmg*e.share*(c.scale||1)));
     b3Hurt(F,c,src,dmg,{src:c.actor.key,flavor:L.flavor||undefined,splash:true}); F.lastAllyHit=null; },
   push(F,c,e) {
-    for(const t of b3Who(F,c,e.to)) { const w0=t.wait,amt=b3Push(F,t,e.n); if(!amt) continue;
+    for(const t of b3Who(F,c,e.to)) {
+      // v12kits: a status with the `blockPush` flag (Color-Coded Calendar Block) turns away the next push the other side aims at its carrier, and is used up.
+      if(t.side!==c.actor.side) { const bp=Object.keys(t.st).find(i=>B3_STATUS[i].flags.includes('blockPush'));
+        if(bp&&b3Alive(t)) { b3EndStatus(F,t,bp,'used'); c.beats.push({t:'immune',tgt:t.key,id:'push',g:c.g},{t:'statusEnd',tgt:t.key,id:bp,g:c.g}); continue; } }
+      const w0=t.wait,amt=b3Push(F,t,e.n); if(!amt) continue;
       // `crossed`: the push carried the unit past a round divider on the turn bar (Home-Field Advantage).
       const R=B3_RULES.round,crossed=Math.floor((F.clock+t.wait)/R+1e-9)>Math.floor((F.clock+w0)/R+1e-9);
       c.beats.push({t:'push',tgt:t.key,n:amt,bar:b3BarSnap(F,F.acting,c.rec),g:c.g}); b3Fire(F,'barMoved',{src:c.actor,tgt:t,n:amt,crossed,g:c.g,c},c.beats); }
@@ -284,7 +288,18 @@ const B3_OPS={
   // v12kitsb: `room:true` moves a monster only when its new row has a free place (B3_RULES.add.room: 3 in Front, 2 in Back), so a family move never overfills a row.
   // v12kitsc: a monster with the `rowLock` flag (Cellblock Roll-Call Whistle) cannot change rows. `row:'swap'` also works on a family member (Metro TAP-Card Hop):
   // they walk to the other row of their own side; the play layer shows it as TO THE BACK or TO THE FRONT.
+  // v12kits: `row:'trade'` swaps rows between two monsters (the "Lachlan, NO!" Tackle): the first monster this action was aimed at and the lowest-slot monster
+  // standing in the other row trade places. Nothing happens when every monster stands in one row, or when either carries the `rowLock` flag.
   row(F,c,e) {
+    if(e.row==='trade') {
+      const a=(c.targets||[]).find(x=>x&&b3Alive(x)&&x.side==='foe'); if(!a) return;
+      const want=b3EffRow(F,a)==='front'?'back':'front';
+      const b=b3Live(F,a.side).filter(o=>o!==a&&b3EffRow(F,o)===want).sort((x,y)=>x.slot-y.slot)[0];
+      if(!b||b3HasFlag(a,'rowLock')||b3HasFlag(b,'rowLock')) return;
+      const ra=a.row==='back'?'back':'front',rb=b.row==='back'?'back':'front'; a.row=rb; b.row=ra; b3Reslot(F);
+      for(const t of [a,b]) { c.beats.push({t:'row',tgt:t.key,row:t.row==='back'?'back':'front',g:c.g}); b3Fire(F,'rowMoved',{src:c.actor,tgt:t,g:c.g,c},c.beats); }
+      return;
+    }
     for(const t of b3Who(F,c,e.to)) { const to=e.row==='swap'?(t.row==='back'?'front':'back'):e.row;
       if(t.side==='party'&&e.row==='swap'&&b3Alive(t)) { t.row=to; b3FrameMove(t);
         c.beats.push({t:'row',tgt:t.key,row:to,g:c.g}); continue; }
@@ -300,6 +315,13 @@ const B3_OPS={
     const id=Object.keys(a.st).filter(i=>B3_STATUS[i].kind==='debuff'&&!a.st[i].noCleanse&&!B3_STATUS[i].flags.includes('noCleanse')).sort((x,y)=>B3_STATUS[y].weight-B3_STATUS[x].weight)[0];
     if(!id) return; const n=a.st[id].n; b3EndStatus(F,a,id,'cleanse'); c.beats.push({t:'statusEnd',tgt:a.key,id,why:'cleanse',g:c.g});
     b3PutStatus(F,c,t,{id,n}); },
+  // unmark (v12kits, Third-Row Carpool Swap): the chosen family members lose every Mark a monster has put on them (the monster's follow-up then
+  // goes by aggro, as when a Marked ally is knocked out) and every Taunt status they wear (a status with the `taunt` flag).
+  unmark(F,c,e) {
+    for(const t of b3Who(F,c,e.to)) { if(!b3Alive(t)) continue;
+      for(const f of F.foes) if(f.mark===t.key&&b3Alive(f)) { f.mark=null; c.beats.push({t:'unmark',foe:f.key,tgt:t.key,g:c.g}); }
+      for(const id of Object.keys(t.st)) if(B3_STATUS[id].flags.includes('taunt')) { b3EndStatus(F,t,id,'cleanse'); c.beats.push({t:'statusEnd',tgt:t.key,id,why:'cleanse',g:c.g}); } }
+  },
   // hazard: lays a B3_HAZARDS row on one side's floor. Laying the same one again replaces it.
   hazard(F,c,e) {
     const H=B3_HAZARDS[e.id],side=H.side==='foe'?b3Other(c.actor.side):c.actor.side;
@@ -349,7 +371,7 @@ const B3_OPS={
   // treasure and goldBall: Nara's Sandbox Clue Digger and Locked On the Gold Ball (engine/b3-custom.js).
   treasure(F,c,e) { b3Treasure(F,c); },
   goldBall(F,c,e) { b3GoldBall(F,c); },
-  // ruckus: adds to the Family Ruckus gauge (0 to 100, shared by the party). The gauge's own gains and the two spends are in
+  // ruckus: adds to the Super Tag Team gauge (0 to 100, shared by the party). The gauge's own gains and the two spends are in
   // engine/b3-ruckus.js; this is how a Trait, Quirk or Skill that prints its own gain adds to them.
   ruckus(F,c,e) { b3RuckusAdd(F,c.beats,c.g,e.n,c.actor&&c.actor.key,'trait'); },
   // grant: the chosen family member takes one Skill at once, out of turn (spec 2.2 "Granted actions": one per unit per round).

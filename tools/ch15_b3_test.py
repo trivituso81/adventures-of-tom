@@ -28,7 +28,7 @@ check('the pods are drawn in the gap in front of HUSH-9, not behind it (left of 
 check('the fight is one battle step (HUSH-9), in the retry scene and spread into the opening scene, so two in all',pg.evaluate("()=>{ let n=0; const walk=(st)=>{ for(const o of (st||[])) { if(!o||typeof o!=='object') continue; if('battle' in o) n++; if(o.then) walk(o.then); if(o.else) walk(o.else); } }; for(const k of Object.keys(SCENES)) { if(!/^ch15/.test(k)) continue; let l=SCENES[k]; if(typeof l==='function') { try{ l=l(); }catch(e){ continue; } } walk(l); } return n===2; }"))
 check('the boss win set the kind flag (the kind ending plays after it)',pg.evaluate("()=>!!flag('kind:hush9final')"))
 check('3 after the fight: the chip cracks, Vance’s message, the Hush Chip, chapter complete',run("()=>flag('ch15-done')===true"+QUIET,'3after',2500) is True)
-check('the Family Finish toast is the Battle 3 Tombo skin one (Fifty-One Years & Counting, Full Family Ruckus)',any('Tombo skin: Fifty-One Years' in t and 'Full Family Ruckus' in t for t in TOASTS()))
+check('the Family Finish toast is the Battle 3 Tombo skin one (Fifty-One Years & Counting, Full Super Tag Team)',any('Tombo skin: Fifty-One Years' in t and 'Full Super Tag Team' in t for t in TOASTS()))
 check('the Fifty-One Years & Counting Tombo flag is set',pg.evaluate("()=>!!flag('tombo:ff3')"))
 pg.wait_for_timeout(2500); snap('4end'); print(L.state())
 L.finish(15)

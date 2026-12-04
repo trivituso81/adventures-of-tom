@@ -5,7 +5,7 @@
 #                     python3 tools/b3_test.py s4         only the stage 4 section (the Vibes screen, the Lab's Ranks, the save fields), about 2 min
 #                     python3 tools/b3_test.py s5         only the stage 5a section (Rank 5 on The Big One: the four Capstones, the free Skill, Traits and Quirks), about 3 min
 #                     python3 tools/b3_test.py s8         only the stage 8 section (video clips: idle loops, clip moves on the impact frame, The Big One's acts, body states, the fallback), about 4 min
-#                     python3 tools/b3_test.py s16        only the stage 16 section (Tombo skins: the skin's name on the tray and the screen at a Full Family Ruckus, the recorded lines, portrait and landscape), about 1 min
+#                     python3 tools/b3_test.py s16        only the stage 16 section (Tombo skins: the skin's name on the tray and the screen at a Full Super Tag Team, the recorded lines, portrait and landscape), about 1 min
 #                     python3 tools/b3_test.py s21        only the stage 21 section (Casual Mode: the Freelancer chip locked at Rank 4 and open at Rank 5, its Basic and two Secondary Vibes, a Lab fight in it, portrait and landscape), about 2 min
 #                     python3 tools/b3_test.py s7         only the stage 7 section (Rose Mode: pictures, preview, the recommended move, keys and pad), about 2 min
 # Env: CHROMIUM = chromium binary (optional), SEED = the fight's seed (default 7), OUT = folder for the sheets (default tools/shots).
@@ -837,22 +837,22 @@ def stage6(pg,lab,landscape=False):
     # Fill it to 100: the meter is full and the two gold moves lead the deck.
     pg.evaluate("()=>{ B3.F.ruckus=100; b3ViewSync(); b3Render(); }"); pg.wait_for_timeout(200); v=s6(pg)
     need(v['btn']=='100%' and '100%' in v['fill'],f"RUCKUS at 100% should be full: {v['btn']} {v['fill']}")
-    need(len(v['rows'])==2 and v['gold'][:2]==[True,True] and v['rows'][0].upper()=='DOUBLE TEAM' and v['rows'][1].upper()=='FAMILY RUCKUS' and v['costs']==['50%','100%'],f"the gold moves should lead the deck with both spends: {v['rows']} {v['costs']} {v['gold']}")
+    need(len(v['rows'])==2 and v['gold'][:2]==[True,True] and v['rows'][0].upper()=='TAG TEAM' and v['rows'][1].upper()=='SUPER TAG TEAM' and v['costs']==['50%','100%'],f"the gold moves should lead the deck with both spends: {v['rows']} {v['costs']} {v['gold']}")
     caps.append(R(shot(pg)))
-    # Double Team: the first member of a party turn, partner next on the bar. The first tap only shows it, the second uses it.
+    # Tag Team: the first member of a party turn, partner next on the bar. The first tap only shows it, the second uses it.
     turns0=s6(pg)['turns']; peps=s6(pg)['pep']; who0=who(pg); nxt=s6(pg)['next'][1]
     pg.keyboard.press('Digit1'); pg.wait_for_timeout(250); caps.append(R(shot(pg)))
-    need(pg.evaluate("()=>[B3.ui,B3.deck[B3.sel].ruckus]")==['deck','double'] and s6(pg)['turns']==turns0,'the first press on Double Team should only highlight it')
+    need(pg.evaluate("()=>[B3.ui,B3.deck[B3.sel].ruckus]")==['deck','double'] and s6(pg)['turns']==turns0,'the first press on Tag Team should only highlight it')
     pg.keyboard.press('Enter'); pg.wait_for_timeout(500)
-    need(s6(pg)['ui']=='busy' or s6(pg)['ui']=='deck','Double Team on a lone boss should go without choosing a target')
+    need(s6(pg)['ui']=='busy' or s6(pg)['ui']=='deck','Tag Team on a lone boss should go without choosing a target')
     pg.wait_for_timeout(1500); caps.append(R(shot(pg)))
     wait_cmd(pg); pg.wait_for_timeout(500); v=s6(pg)
-    need('Double Team' in v['log'],f"the log should name Double Team: {v['log'][-240:]}")
+    need('Tag Team' in v['log'],f"the log should name Tag Team: {v['log'][-240:]}")
     need(v['ruckus']<100 and v['ruckus']>=50,f"50% was spent (and the pair's own hits filled some): {v['ruckus']}")
     # The partner kept their own turn: it is now the partner's.
     need(who(pg) is not None,'a family member should be up after the pair')
     caps.append(R(shot(pg)))
-    # Full Family Ruckus needs a family member next: find a turn where one is, fill the gauge and spend it.
+    # Full Super Tag Team needs a family member next: find a turn where one is, fill the gauge and spend it.
     for _ in range(10):
         pg.evaluate("()=>{ B3.F.ruckus=100; b3ViewSync(); b3Render(); }"); pg.wait_for_timeout(150)
         nx=pg.evaluate("()=>{ const o=b3TurnOrder(B3.F).filter(x=>x!==B3.actor)[0]; return o&&o.side; }")
@@ -860,9 +860,9 @@ def stage6(pg,lab,landscape=False):
         pg.evaluate(S5_PREP); basic(pg); aim(pg,None); wait_cmd(pg); pg.wait_for_timeout(300)
     pg.keyboard.press('Digit2'); pg.wait_for_timeout(250)
     v=s6(pg); need(pg.evaluate("()=>B3.deck[B3.sel].ruckus")=='full','the deck should have the Full spend highlighted: '+str(v['ui'])); caps.append(R(shot(pg)))
-    full_name=pg.evaluate("()=>B3.deck[B3.sel].name")   # b3s16: a pair with a live Tombo skin reads the skin's name; the others read Full Family Ruckus
+    full_name=pg.evaluate("()=>B3.deck[B3.sel].name")   # b3s16: a pair with a live Tombo skin reads the skin's name; the others read Full Super Tag Team
     pg.keyboard.press('Enter'); pg.wait_for_timeout(2500); wait_cmd(pg); pg.wait_for_timeout(600); v=s6(pg)
-    need(full_name+'!' in v['log'],f"the log should name {full_name} (Family Ruckus or the pair's Tombo skin): {v['log'][-240:]}")
+    need(full_name+'!' in v['log'],f"the log should name {full_name} (Super Tag Team or the pair's Tombo skin): {v['log'][-240:]}")
     caps.append(R(shot(pg)))
     # The gauge goes on to the next fight: leave and read what the Lab stored.
     g=s6(pg)['ruckus']; pg.click('#b3-exit'); pg.wait_for_timeout(500)
@@ -871,7 +871,7 @@ def stage6(pg,lab,landscape=False):
     pg.evaluate("()=>localStorage.removeItem('aot-b3-ruckus')")
 
 def stage16(pg,lab,landscape=False):
-    """Stage 16: Tombo skins. A Full Family Ruckus in a Lab fight shows the live skin's name on the tray and on the screen, says the pair's
+    """Stage 16: Tombo skins. A Full Super Tag Team in a Lab fight shows the live skin's name on the tray and on the screen, says the pair's
     recorded lines, and the plain name comes back for a pair with no skin. Story flags and the Lab's all-unlocked rule are checked on the page."""
     S='stage 16'+(' landscape' if landscape else '')+': '; caps=[]; idx=lab.index('new6')
     rot=landscape and pg.evaluate("()=>layout.rotated")
@@ -901,8 +901,8 @@ def stage16(pg,lab,landscape=False):
     def fire(label):
         pg.evaluate("()=>{ window.__said.length=0; }")
         info=pg.evaluate("""()=>{ const u=B3.actor,p=b3TurnOrder(B3.F).filter(x=>x!==u)[0],sk=b3SkinFor(u.id,p.id),e=B3.deck.find(d=>d.ruckus==='full'); return {a:u.id,b:p.id,skin:sk&&sk.name,deck:e&&e.name,lines:sk?b3SkinLines(sk,u.id,p.id).map(l=>l.join('.')):[]}; }""")
-        nm=info['skin'] or 'Family Ruckus'
-        need(info['deck']==nm,f"{label}: the Family Ruckus row should read {nm}: {info}")
+        nm=info['skin'] or 'Super Tag Team'
+        need(info['deck']==nm,f"{label}: the Super Tag Team row should read {nm}: {info}")
         pg.keyboard.press('Digit2'); pg.wait_for_timeout(300)
         row=pg.evaluate("()=>{ const r=document.querySelector('#b3-list .pnl .row.hi .nm'); return r?r.innerText:''; }"); tray=pg.evaluate("()=>(document.querySelector('#b3-cap')||{}).innerText||''")
         need(nm in row and nm not in tray,f"{label}: the highlighted row should name {nm} and the caption should not repeat it (b3look): {row} | {tray[:120]}"); caps.append(R(shot(pg)))
@@ -1568,9 +1568,9 @@ with sync_playwright() as pw:
         print('stage 5c: Cozy Rosie and Registered Nut'); stage5c(pg,lab)
         pg.evaluate("()=>{ B7.speed=1; splash.active=false; toggleLayout(); }"); pg.wait_for_timeout(500); stage5c(pg,lab,True)
         pg.click('#b3-exit'); pg.wait_for_timeout(500); pg.evaluate("()=>{ toggleLayout(); }"); pg.wait_for_timeout(400)
-    # 6f. stage 6: the Family Ruckus (portrait, then a pass in landscape)
+    # 6f. stage 6: the Super Tag Team (portrait, then a pass in landscape)
     if 's6' in sys.argv or not only and len(want)==len(lab):
-        print('stage 6: Family Ruckus'); stage6(pg,lab)
+        print('stage 6: Super Tag Team'); stage6(pg,lab)
         pg.evaluate("()=>{ B7.speed=1; splash.active=false; toggleLayout(); }"); pg.wait_for_timeout(500); stage6(pg,lab,True)
         pg.evaluate("()=>{ toggleLayout(); }"); pg.wait_for_timeout(400)
     # 6g. stage 7: tap to preview, Rose Mode pictures, the recommended move (portrait, then a pass in landscape)

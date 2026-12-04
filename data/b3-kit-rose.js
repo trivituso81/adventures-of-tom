@@ -31,11 +31,11 @@ B3_SKILLS.double_lamby_return_cart_blitz={id:'double_lamby_return_cart_blitz',vi
   target:'random_foes',tags:[],composure:0,effects:[{op:'damage',bonus:{if:'targetHas',ids:['flustered'],add:.10,grow:true}}],line:null,
   short:'Six hits on random monsters.',
   desc:'Six Clobber hits, each on a random monster. On a Flustered monster each hit is harder than the last: 10% more for the 1st, up to 60% more for the 6th.'};
-// Can't Sit Still: +2% Family Ruckus for every hit that lands of a move that hits more than once. The gauge is counted now; the
+// Can't Sit Still: +2% Super Tag Team for every hit that lands of a move that hits more than once. The gauge is counted now; the
 // screen's bar and what the gauge buys arrive with stage 6.
 B3_TRAITS.bouncy_physics={id:'bouncy_physics',vibe:'rose_sugar',name:'Can’t Sit Still',
   on:'afterHit',carrier:'source',multiHit:true,effects:[{op:'ruckus',n:2}],
-  desc:'Every hit of a move that hits more than once fills the Family Ruckus gauge 2% more.'};
+  desc:'Every hit of a move that hits more than once fills the Super Tag Team gauge 2% more.'};
 // Sticky Fingers: one of the lines that needs its own function (engine/b3-custom.js says exactly what it does). `n.share` is the 40%.
 B3_QUIRKS.twin_lamb_relay={id:'twin_lamb_relay',vibe:'rose_sugar',name:'Sticky Fingers',
   custom:'twinLambRelay',n:{share:.40},

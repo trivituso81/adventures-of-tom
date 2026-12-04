@@ -11,7 +11,7 @@ const B3_GEAR={
   off:{
     stats:{warmth:'Warmth was the old Magic stat; the new battle has no such stat',cool:'Cool was the old resist stat; the new battle has no such stat'},
     perks:{crit:'the new battle has no crit chance (hits are not random)',evade:'the new battle has no dodge chance',regen:'no heal over time yet',
-      startVp:'Vibe Points are not earned that way in the new battle',heart:'HEART is gone (the Family Ruckus replaced it)',coins:'coins are paid after a fight, not by a battle rule',
+      startVp:'Vibe Points are not earned that way in the new battle',heart:'HEART is gone (the Super Tag Team replaced it)',coins:'coins are paid after a fight, not by a battle rule',
       kind:'Kindness Scrapbook is retired',immune:'the old battle\'s status ids do not match the new statuses (Tom can decide a new immunity list later)'}
   }
 };
