@@ -18,7 +18,8 @@ const B3SB={on:false,g:null,key:'',cv:null,fam:{},foe:{},spc:{},ro:null};
 const B3SB_D={turns:{x:12,y:15,w:446,h:63},toolsR:18,bar:{x:373,w:280,top:76,bottom:476,wider:40},plate:{x:96,y:466,w:255},mi:{x:127,y:473,w:238},combo:{x:35,y:546,w:390,h:96},cards:{x:460,y:554,w:435,h:78}};
 // The family's heights in design pixels (the comp's, times B3_GROW).
 const B3_GROW=1.32;   // grow1 (then grow2, 12-01 23:50: another 10%, 1.2 x 1.1) (Tom 2026-12-01: "now that we've redone the battle area and we have so much more space"): every party member and every enemy except a boss is drawn 20% larger
-const B3SB_FAM_H={grace:155*B3_GROW,tom:175*B3_GROW,rose:117*B3_GROW,deedee:159*B3_GROW,tnb:175*B3_GROW,nara:97*B3_GROW};
+const B3SB_FAM_H={grace:155*B3_GROW,tom:175*B3_GROW,rose:117*B3_GROW,deedee:159*B3_GROW,tnb:175*B3_GROW,nara:97*B3_GROW,
+  amy:175*65/71*B3_GROW,justin:175*76/71*B3_GROW,olivia:175*68/71*B3_GROW,boppy:175*67/71*B3_GROW};   // b3famsize: adults at Tom's scale (175 for 71 in, data/heights.json) times B3_GROW
 // lineup2 (Tom 12-02 06:38, after rowcol1's two upright lines: "too much overlap and you can't see some characters ... ensures each character is mostly visible in the default lineup stance.
 // You may use spacing, staggering or any other layout technique"): the family's standing spots (centre x, feet y, design pixels).
 // The rule is the staggered line of the classic side-view battles: nobody stands directly in front of anybody. A figure here is about 85 wide and 231 tall and the family's ground is
@@ -34,7 +35,7 @@ const B3SB_FAM_H={grace:155*B3_GROW,tom:175*B3_GROW,rose:117*B3_GROW,deedee:159*
 //    of a short screen). Test: node tools/b3_lineup_test.js.
 const B3SB_LINE={left:684,right:926,top:436,bottom:512,gap:24,cover:.15,step:10,spare:.25};
 function b3StoryFormation(P) {   // P: the party (array of units with .id, .key, .row and .slot). Returns {key:[x,y]} in design pixels (feet), or {}.
-  const L=B3SB_LINE,H=u=>B3SB_FAM_H[u.id]||150,W=u=>H(u)*(B3SB_FAM_W[u.id]||.4),out={};
+  const L=B3SB_LINE,H=u=>B3SB_FAM_H[u.id]||150*B3_GROW,W=u=>H(u)*(B3SB_FAM_W[u.id]||.4),out={};
   const rows=['front','back'].map(r=>P.filter(u=>(u.row==='back'?'back':'front')===r).sort((a,b)=>a.slot-b.slot)).filter(c=>c.length),line=[].concat(...rows),n=line.length;
   if(!n) return out;
   const mid=(L.top+L.bottom)/2,Y=[]; for(const col of rows) col.forEach((u,j)=>Y.push(col.length>1?L.top+j*(L.bottom-L.top)/(col.length-1):mid));
@@ -51,7 +52,7 @@ function b3StoryFormation(P) {   // P: the party (array of units with .id, .key,
   return out;
 }
 // Each figure's width over its height in the mock's own pictures: the list's step and its pointer stand off the figure's box, as the mock's famPos does.
-const B3SB_FAM_W={grace:.4176,tom:.3574,rose:.3456,deedee:.3588,tnb:.3897,nara:.6338};
+const B3SB_FAM_W={grace:.4176,tom:.3574,rose:.3456,deedee:.3588,tnb:.3897,nara:.6338,amy:.36,justin:.32,olivia:.39,boppy:.40};   // b3famsize: mean row width over height of their idle pictures, scaled like the others'
 // The monsters: one stands where The Big One stands in the comp; more than one share that ground, Front row nearer the family.
 // FOE_W is the width of the one monster the comp draws (The Big One). FOE_ONE_MAX caps a single other boss at that width.
 const B3SB_FOE_W={bigone:311},B3SB_FOE_ONE=[188,452];
@@ -74,7 +75,7 @@ function b3StorySafe() {
 // The family's places in design pixels, for the list's step (g.act). Width from the picture's own shape.
 function b3StoryFamBoxes(g) {
   const out={},P=B3.F.party,T=b3StoryFormation(P);
-  P.forEach(u=>{ const at=T[u.key]; if(!at) return; const h=(B3SB_FAM_H[u.id]||150)*g.ks,w=h*(B3SB_FAM_W[u.id]||.4),cx=g.sxR(at[0]),feet=g.syB(at[1]); out[u.key]={x:cx-w/2,y:feet-h,w,h,cx,feet}; });
+  P.forEach(u=>{ const at=T[u.key]; if(!at) return; const h=(B3SB_FAM_H[u.id]||150*B3_GROW)*g.ks,w=h*(B3SB_FAM_W[u.id]||.4),cx=g.sxR(at[0]),feet=g.syB(at[1]); out[u.key]={x:cx-w/2,y:feet-h,w,h,cx,feet}; });
   return out;
 }
 function b3StoryGeo(RW,RH,sf) {
@@ -164,7 +165,7 @@ function b3StoryFamilySpots() {
   const T=b3StoryFormation(F.party),z=g.z;
   F.party.forEach(u=>{
     const at=T[u.key]; if(!at) return; const w=b3StoryW(g.sxR(at[0])*z,g.syB(at[1])*z);
-    const sp=typeof BATTLE_SPRITES!=='undefined'&&BATTLE_SPRITES[u.id],H=sp&&sp.idle?b3StoryIdleVis(u)*sp.scale:0,hPx=(B3SB_FAM_H[u.id]||150)*g.ks*z;
+    const sp=typeof BATTLE_SPRITES!=='undefined'&&BATTLE_SPRITES[u.id],H=sp&&sp.idle?b3StoryIdleVis(u)*sp.scale:0,hPx=(B3SB_FAM_H[u.id]||150*B3_GROW)*g.ks*z;
     B3SB.fam[u.key]={cx:w.x,base:w.y,fs:H?hPx/(B3SB.cv.k*H):1};
   });
 }

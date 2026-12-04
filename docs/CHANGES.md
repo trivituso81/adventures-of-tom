@@ -1,3 +1,12 @@
+## b3famsize (2026-12-04): Battle screen: Amy, Justin, Olivia and Boppy are drawn at their real heights
+
+Card c-b3famsize. Cause: `B3SB_FAM_H` in `engine/b3-book.js` listed only grace, tom, rose, deedee, tnb and nara, so everyone else fell back to 150 design px, which `B3_GROW` does not multiply (150 beside Tom's 231).
+
+- **Heights:** Amy 160, Justin 187, Olivia 168 and Boppy 165 at Tom's scale (175 for 71 in, `data/heights.json`), each times `B3_GROW`. The fallback is now `150*B3_GROW` everywhere it is read.
+- **Widths:** `B3SB_FAM_W` gets amy .36, justin .32, olivia .39, boppy .40 (mean row width over height of their idle pictures, scaled by the same factor the six older rows show against that measure).
+- **Test:** `tools/b3_lineup_test.js` L7 fails when a `B3_CAST` member has no height or width. A party of four tall adults in one row shows 70% of each (the older fours show 75% or more), so the one-row floor in L2 is 70% (it was 75%); heads still show 55% or more.
+- **Not done:** no art, voice or animation touched; the full-game test is described in the reply.
+
 ## v12kitsc (2026-12-03): Battle spec v12.1 Stage A part c: the 18 new moves of TNB, Nara and Boppy work in a fight, and their marked moves follow the spec
 
 Card c-v12kits, part c. Tom (12-03): "Build part c of Stage A, build tag v12kitsc, and nothing else". Spec `claude/battle-spec-v12.1.md` 4.5 to 4.7 and 7.2; handoff `docs/handoff/v12kitsc.md`.

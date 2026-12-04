@@ -60,7 +60,7 @@ if '--quick' not in sys.argv:
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     FIGHTS = [0, 1, 4, 5, 9, 21, 26]   # 2 front, front and back, Elite and back, boss, 4 grown-ups, 3 front with a 3-member party, a boss that calls adds
     M = """()=>{ const cv=B3SB.cv,g=B3SB.g,F=B3.F,o=[];
-     for(const u of F.party){ const f=B3SB.fam[u.key]; if(!f) continue; const h=(B3SB_FAM_H[u.id]||150)*g.ks*g.z/cv.k; o.push([u.id,f.cx/576,f.base/324,(f.base-h)/324]); }
+     for(const u of F.party){ const f=B3SB.fam[u.key]; if(!f) continue; const h=(B3SB_FAM_H[u.id]||150*B3_GROW)*g.ks*g.z/cv.k; o.push([u.id,f.cx/576,f.base/324,(f.base-h)/324]); }
      for(const f of F.foes){ const L=B3P.foe[f.key]; if(!L) continue; o.push([f.id,L.px/576,L.py/324,(L.py-L.def.sprite.length*L.sc)/324]); }
      return o; }"""
     fx, fy, by = zn['feet']['x'], zn['feet']['y'], zn['bodies']['y']
