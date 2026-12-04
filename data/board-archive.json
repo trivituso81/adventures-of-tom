@@ -14335,6 +14335,1114 @@
      "t": "Retired by a session (2026-11-30): Tom asked for Sugar Rush to become Candy Crusher with new animations, so more tries on the old video would be wasted. The new video comes with c-candycrusher."
     }
    ]
+  },
+  {
+   "id": "b-board-b3port2bretry",
+   "title": "card c-b3port2b is started once more after its first START ran but pushed nothing",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-b3port2bretry",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-b3port2bretry. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-b3port3retry",
+   "title": "card c-b3port3 is started again for Tom, who asked Claude to do board steps himself",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-b3port3retry",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-b3port3retry. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-b3port4merge",
+   "title": "cards 4b and 4c changed to match what build b3port4a already shipped",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-b3port4merge",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-b3port4merge. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-b3port4retry",
+   "title": "card c-b3port4 is started once more after its first START pushed nothing",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-b3port4retry",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-b3port4retry. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-b3port4split",
+   "title": "card c-b3port4 split into three parts after the third try pushed nothing",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-b3port4split",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-b3port4split. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-b3storyvok",
+   "title": "Tom's okay on the battle screen mock is recorded, so the game card c-b3port2b can start",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-b3storyvok",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-b3storyvok. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-chainstart",
+   "title": "a card set to start by itself now starts the moment the Claude card before it ships",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-chainstart",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-chainstart. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-cozyplan",
+   "title": "Rose's approved Cozy Rosie plans saved; nothing built",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-cozyplan",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-cozyplan. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-histfix",
+   "title": "the board job works again after history lines with the wrong keys stopped it",
+   "theme": "Tools",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-histfix",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-histfix. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-lambymake",
+   "title": "the make sheet for Rose's four Lamby Lover moves; nothing in the game changed",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-lambymake",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-lambymake. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-lambyprompt",
+   "title": "the two prompts that build Rose's Lamby Lover moves from Tom's own clips; nothing in the game changed",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-lambyprompt",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-lambyprompt. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-partsdefaults",
+   "title": "the settings of Tom's own picture and clips are written into the parts flow plan as the defaults, each one changeable in an admin Settings s",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-partsdefaults",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-partsdefaults. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-partsdefaults2",
+   "title": "the settings file and Settings screen move from phase 1 to phase 2 of the parts flow plan; nothing in the game changed",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-partsdefaults2",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-partsdefaults2. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-partsflow",
+   "title": "the plan for making battle animations from parts in the Battle Guide, and new move length limits; nothing in the game changed",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-partsflow",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-partsflow. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-partsflow-unblock",
+   "title": "phase 2 no longer waits for Tom to read the two plans",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-partsflow-unblock",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-partsflow-unblock. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-partsflow3card",
+   "title": "the Tom card of phase 3 names Chocolate Sharesies, because Nerds Toss was built by hand meanwhile",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-partsflow3card",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-partsflow3card. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-pizzaname",
+   "title": "TNB's pizza Vibe will be named Slice King; nothing in the game changed",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-pizzaname",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-pizzaname. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-pizzaname2",
+   "title": "TNB's pizza Vibe will be named Pizza King; nothing in the game changed",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-pizzaname2",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-pizzaname2. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-pizzaworkshop-card",
+   "title": "a workshop of TNB's four pizza abilities comes before the build",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-pizzaworkshop-card",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-pizzaworkshop-card. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-board-prankster2",
+   "title": "card c-prankster2 and Tom's make card; the Prankster make sheet is in claude/; nothing in the game changed",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "board-prankster2",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as board-prankster2. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-movespec-46707989901",
+   "title": "1 animation finished in the Move Workbench is now in the game",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "movespec-46707989901",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as movespec-46707989901. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-vlmerge2",
+   "title": "Ms. Cathy's \"Who wants chocolate?\" and three Rose Lamby lines merged into the game.",
+   "theme": "Story and Dialogue",
+   "lane": "claude",
+   "col": "done",
+   "tag": "vlmerge2",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as vlmerge2. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "c-b3port2",
+   "title": "Battle screen in the game 2: the list of moves",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "b3port2",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as b3port2: the storybook list of moves in Battle 3: wooden frame, Basic badge, Vibe crests, coin prices, one gold ribbon, the pointer and the steps"
+    }
+   ]
+  },
+  {
+   "id": "c-b3port2b",
+   "title": "Battle screen in the game 2b: selected move and scroll",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "b3port2b",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as b3port2b: the battle screen's list of moves follows the acting member, with a title, a gold row and a detail scroll with Use"
+    }
+   ]
+  },
+  {
+   "id": "c-b3port3",
+   "title": "Battle screen in the game 3: cards, Combo bar, plates",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "b3port3",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as b3port3: the storybook party cards, Combo bar and monster plates in Battle 3; several monsters stand in the mock's Front and Back columns"
+    }
+   ]
+  },
+  {
+   "id": "c-b3port4",
+   "title": "Battle screen in the game 4a: hit layer",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "b3port4a",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Note: this build also covered the caption and All details (card 4b) and the end panel, Pick your four and the tray purge (card 4c); the two cards were changed to match (board-b3port4merge)."
+    }
+   ]
+  },
+  {
+   "id": "c-b3port4b",
+   "title": "Battle screen in the game 4b: callouts and knock-outs",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "b3port4b",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as b3port4b: the callouts in the storybook look (numbers, stamps, status pills, ribbons, meter news); the old canvas numbers and big words are gone"
+    }
+   ]
+  },
+  {
+   "id": "c-b3port5",
+   "title": "Battle screen in the game 5: small screens and the tests",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "b3port5",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as b3port5: the new battle screen on short and upright screens, the knock-out order and tag-in banner, the layout test rewritten"
+    }
+   ]
+  },
+  {
+   "id": "c-b3story-v",
+   "title": "Battle screen mock: selected move and details, new comp",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "b3storyv",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as b3storyv: the battle screen mock shows the selected move as a gold row with a detail scroll and a Use button, beside whoever's turn it is"
+    }
+   ]
+  },
+  {
+   "id": "c-candyplans1",
+   "title": "Save Tom's approved Candy Crusher move plans",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "candyplans1",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as candyplans1: Tom's approved plans for Rose's four Candy Crusher moves are saved"
+    }
+   ]
+  },
+  {
+   "id": "c-cathyvoice1",
+   "title": "Ms. Cathy uses Amy's voice (no new ElevenLabs voice)",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "cathyvoice1",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as cathyvoice1: Ms. Cathy uses Amy's voice, so her line \"Who wants chocolate?\" can be taken in the Voice Library"
+    }
+   ]
+  },
+  {
+   "id": "c-cathyvoice2",
+   "title": "Ms. Cathy: older Long Island voice (Deedee's)",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "cathyvoice2",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as cathyvoice2: Ms. Cathy now uses Deedee's voice, with an older Long Island accent in her take directions."
+    }
+   ]
+  },
+  {
+   "id": "c-cozyrosie3",
+   "title": "Build Fort Lamby and the Lamby Group Hug Capstone",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "cozyrosie3",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as cozyrosie3: Rose's Fort Lamby and Lamby Group Hug play from Tom's own fal videos, and Lamby now waits on the ground in front of the monster"
+    }
+   ]
+  },
+  {
+   "id": "c-deckfit1",
+   "title": "Battle deck: drop the Rank line, fit without scroll",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "deckfit1",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as deckfit1: the battle ability list loses its Rank line and sits higher, so Rose's seven rows need no scroll"
+    }
+   ]
+  },
+  {
+   "id": "c-editmarks",
+   "title": "Edit clip: keep the hit on the right picture",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "editmarks1",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Closed by cutdraft1: a cut is part of the draft now (body.cut) and no longer a new take, so there is no edited take whose hit and named moments need carrying over. The engine maps them through the cut (pmap in engine/b3-clips.js), tested in tools/movebench/cut_test.py."
+    }
+   ]
+  },
+  {
+   "id": "c-editretry",
+   "title": "Fix: a failed clip edit shows upload words and no Try again",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "editretry1",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Closed by cutdraft1: Edit clip rows and the Make take button are deleted, so a failed edit row can no longer happen."
+    }
+   ]
+  },
+  {
+   "id": "c-fix-b3storyv-play",
+   "title": "Fix: Battle screen mock: selected move and detail",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "fix-b3storyv-play",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as fix-b3storyv-play: the ability list in the battle screen mock is 25% wider, right edge unchanged"
+    }
+   ]
+  },
+  {
+   "id": "c-icf-check",
+   "title": "Ice Cream Fling: check the 7 pictures in a fight",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "icfcheck",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Retired: build icfcut1 (card c-icfcut) cut out the seven pictures, checked them in real fights and added the play card t-icf-play, in the conversation where Tom said he had approved them."
+    }
+   ]
+  },
+  {
+   "id": "c-icfbanner",
+   "title": "Ice Cream Fling: banner, words beside, line timing",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "icfbanner1",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as icfbanner1: Ice Cream Fling: the banner stays 1.5 seconds with a new banner sound, the words sit beside the monster, the line starts when Rose opens her mouth"
+    }
+   ]
+  },
+  {
+   "id": "c-icfcount",
+   "title": "Ice Cream Fling: the counts grow, the cone's words biggest",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "icfcount1",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as icfcount1: Ice Cream Fling's scoop counts grow, and \"...and the cone!\" is the biggest"
+    }
+   ]
+  },
+  {
+   "id": "c-icfinisher",
+   "title": "Ice Cream Fling: the three-act finisher (second work order)",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "icfinisher1",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as icfinisher1: Rose's Ice Cream Fling is a three-act finisher: cut-in, coloured held scoops, picture scoops that squash and stack, the cone slam, about 6.7 s"
+    }
+   ]
+  },
+  {
+   "id": "c-nerdsline1",
+   "title": "Nerds Toss: Have some Nerds! starts with the animation",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "nerdsline1",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as nerdsline1: Rose's Nerds Toss: \"Have some Nerds!\" starts with the take-out, so \"Grape!\" has room after it"
+    }
+   ]
+  },
+  {
+   "id": "c-nerdstoss-purge",
+   "title": "Purge what the old Floor Is Lava left behind",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "nerdstosspurge",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as nerdstosspurge: the old Floor Is Lava video, lava pool and cushion are removed now that Nerds Toss plays from its own parts"
+    }
+   ]
+  },
+  {
+   "id": "c-nerdstoss1",
+   "title": "Nerds Toss: built from Tom's two videos",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "nerdstoss1",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as nerdstoss1: Nerds Toss is a timeline of parts built from Tom's two videos"
+    }
+   ]
+  },
+  {
+   "id": "c-nerdstoss3",
+   "title": "Nerds Toss: bigger Nerd explosions",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "nerdstoss3",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as nerdstoss3: the Nerd landing explosions are 1.6 times bigger"
+    }
+   ]
+  },
+  {
+   "id": "c-nerdstoss4",
+   "title": "Nerds Toss: flying Nerds a bit smaller",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "nerdstoss4",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as nerdstoss4: the flying Nerds are a bit smaller"
+    }
+   ]
+  },
+  {
+   "id": "c-nerdstoss5",
+   "title": "Nerds Toss: Strawberry and Lemon said sooner",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "nerdstoss5",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as nerdstoss5: Strawberry and Lemon are said at the toss, not the landing"
+    }
+   ]
+  },
+  {
+   "id": "c-nocaption1",
+   "title": "Remove the caption banner in battle",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "nocaption1",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as nocaption1: no more cream banner in battle (\"Rose: Chocolate Sharesies.\", \"Two Mudlings show up!\")"
+    }
+   ]
+  },
+  {
+   "id": "c-partsflow1",
+   "title": "Parts flow 1: new lengths, old pipeline out, the Plan step",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "partsflow1",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as partsflow1: the Build tab with its Plan step, new move length limits, the old art factory pipeline removed, and family move videos made one per tap"
+    }
+   ]
+  },
+  {
+   "id": "c-partsflow3",
+   "title": "Parts flow 3: a video per part, with automatic checks",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "partsflow3",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "The test move for Tom is Chocolate Sharesies, not Three Nerds (already built by hand as Nerds Toss, c-nerdstoss1)."
+    }
+   ]
+  },
+  {
+   "id": "c-rosehold1",
+   "title": "Fix: Rose's guard holds her arms up until the guard ends",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guardhold2",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as guardhold2: Rose's guard holds her raised arms until the guard ends"
+    }
+   ]
+  },
+  {
+   "id": "c-sharesies-back",
+   "title": "Ms. Cathy farther back, and a smoke puff entry",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "sharesiesback",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as sharesiesback: Ms. Cathy stands a few yards back from Rose, and the smoke puff picture is ready for Tom to make"
+    }
+   ]
+  },
+  {
+   "id": "c-sundaestack",
+   "title": "Ice Cream Fling: the Slapstick Sundae Stack rework",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "sundaestack1",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom failed this build (17:48) and sent a second work order: card c-icfinisher."
+    }
+   ]
+  },
+  {
+   "id": "c-vibeicons1",
+   "title": "Put the 30 approved Vibe icons in the battle list",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "vibeicons1",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as vibeicons1: all 30 Vibe icons are in the battle list's crests, and Grace's two old crest pictures are gone"
+    }
+   ]
+  },
+  {
+   "id": "c-vlindex1",
+   "title": "Voice Library list stopped updating: fix the list builder",
+   "theme": "Voice Clips",
+   "lane": "claude",
+   "col": "done",
+   "tag": "vlindex1",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as vlindex1: The Voice Library list rebuilds again: its builder loads the stat tables first, so Rose's new Candy Crusher lines show under No clip yet"
+    }
+   ]
+  },
+  {
+   "id": "c-wanstop-rose-dtm-bite-r1",
+   "title": "Fix the stopped video rose-dtm-bite",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "wanstop-rose-dtm-bite-r1",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Retired by partsflow1: the old way of making a move (one pipeline job per clip, automatic re-rolls) is replaced by the Build tab of the Move Workbench (claude/parts-flow-plan.md). Don't Tell Mom is remade part by part in the Build tab."
+    }
+   ]
+  },
+  {
+   "id": "c-wanstop-rose-dtm-fling-r1",
+   "title": "Fix the stopped video rose-dtm-fling",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "wanstop-rose-dtm-fling-r1",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Retired by partsflow1: the old way of making a move (one pipeline job per clip, automatic re-rolls) is replaced by the Build tab of the Move Workbench (claude/parts-flow-plan.md). Don't Tell Mom is remade part by part in the Build tab."
+    }
+   ]
+  },
+  {
+   "id": "c-wanstop-stage-rose-dtmcutin-r1",
+   "title": "Fix the stopped video stage-rose-dtmcutin",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "wanstop-stage-rose-dtmcutin-r1",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Retired by partsflow1: the old way of making a move (one pipeline job per clip, automatic re-rolls) is replaced by the Build tab of the Move Workbench (claude/parts-flow-plan.md). Don't Tell Mom is remade part by part in the Build tab."
+    }
+   ]
+  },
+  {
+   "id": "t-b3storyv-play",
+   "title": "Battle screen mock: selected move and detail scroll",
+   "theme": "Battle System",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (12-01 08:59): \"why do I need to look at something when the mock was fine? ... I'm happy with how the mock currently looks.\" Counted as All good; c-b3port2b is released."
+    }
+   ]
+  },
+  {
+   "id": "t-candycrusher-anims",
+   "title": "Make Rose's four Candy Crusher videos",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Retired by partsflow1: replaced by the Build tab: the plans for Rose's Candy Crusher moves (Pelt ’Em With Nerds, Candy Share & Smack) are drafted there (card t-partsflow1-read) and the videos are made part by part in phases 2 and 3."
+    }
+   ]
+  },
+  {
+   "id": "t-deckfit1-fyi",
+   "title": "Check Rose's ability list fits (FYI)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Retired by deckfit2: the Choose an ability line it names is gone; t-deckfit2-fyi checks the list as it is now."
+    }
+   ]
+  },
+  {
+   "id": "t-icf-pictures",
+   "title": "Generate the 7 Ice Cream Fling pictures",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Retired by nocaption1: all 7 pictures it asks for are already approved in the Art Library, so the board check stopped every push."
+    }
+   ]
+  },
+  {
+   "id": "t-kidsizeplay",
+   "title": "Look at everyone's new size in battle",
+   "theme": "Characters",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom: all good."
+    }
+   ]
+  },
+  {
+   "id": "t-lambypics",
+   "title": "Generate the three Lamby pictures for Fort and Hug",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Done by the board: you approved stage-rose-lambypillow, stage-rose-lambyarms, stage-rose-backuparms in the Art Library."
+    }
+   ]
+  },
+  {
+   "id": "t-movefile1-make",
+   "title": "Make 3 clips and 2 pictures for Ice Cream Fling (paused)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "candystageb: the Double Lamby and Don't Tell Mom video jobs were deleted from wangen-jobs.json (Ice Cream Fling is built from Tom's own videos), so 3 job name(s) were dropped from this retired card."
+    }
+   ]
+  },
+  {
+   "id": "t-nerdstoss1-art",
+   "title": "Approve the Nerd candy picture (three Nerds in one picture)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Done by the board: you decided every picture. Approved: none. Rejected: stage-rose-nerds."
+    }
+   ]
+  },
+  {
+   "id": "t-partsflow1-read",
+   "title": "Read two drafted plans in the Build tab",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Retired by c-nerdstoss1: replaced by Tom's approved plan for Nerds Toss (the draft plan for this move in data/guide-plans.json is replaced by it)."
+    }
+   ]
+  },
+  {
+   "id": "t-partsflow3-videos",
+   "title": "Make Chocolate Sharesies part by part, then play it",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Retired by candyplans1: the Chocolate Sharesies plan it used was replaced by Tom's approved version 3 (Ms. Cathy)."
+    }
+   ]
+  },
+  {
+   "id": "t-sharesies-puff",
+   "title": "Make and approve the smoke puff picture for Ms. Cathy",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Done by the board: you approved stage-cathy-puff in the Art Library."
+    }
+   ]
+  },
+  {
+   "id": "t-sharesies-splat",
+   "title": "Generate the melty chocolate splat for Chocolate Sharesies",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Done by the board: you approved stage-rose-chocosplat in the Art Library."
+    }
+   ]
+  },
+  {
+   "id": "t-stuck-b3port3",
+   "title": "Stuck twice: Battle screen in the game 3: cards, Combo bar,",
+   "theme": "Battle System",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Closed by Claude: Tom asked Claude to restart c-b3port3 himself."
+    }
+   ]
+  },
+  {
+   "id": "t-sundaestack-play",
+   "title": "Play the new Ice Cream Fling and judge it",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (17:48, in chat): \"FAIL. use this new work order to revise\". Closed; the second work order is card c-icfinisher, and your next look is card t-icf-play after the pictures."
+    }
+   ]
+  },
+  {
+   "id": "t-vibeicons",
+   "title": "Generate the 30 Vibe icons",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Done by the board: you approved prop-vibe-tom-flier, prop-vibe-tom-gamer, prop-vibe-tom-baker, prop-vibe-grace-squishy, prop-vibe-grace-craft, prop-vibe-grace-stage, prop-vibe-rose-sugar, prop-vibe-rose-cozy, prop-vibe-rose-prank, prop-vibe-amy-fitness, prop-vibe-amy-classroom, prop-vibe-amy-super, prop-vibe-justin-basement, prop-vibe-justin-wire, prop-vibe-justin-ref, prop-vibe-deedee-neat, prop-vibe-deedee-nurse, prop-vibe-deedee-cook, prop-vibe-boppy-dep, prop-vibe-boppy-pepper, prop-vibe-boppy-angler, prop-vibe-tnb-potter, prop-vibe-tnb-boarder, prop-vibe-tnb-scream, prop-vibe-nara-pup, prop-vibe-nara-guard, prop-vibe-nara-princess, prop-vibe-olivia-rope, prop-vibe-olivia-mom, prop-vibe-olivia-news in the Art Library."
+    }
+   ]
+  },
+  {
+   "id": "t-wanpause-rose-dtm-fling",
+   "title": "Rose's Don't Tell Mom fling video: accept or retry",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Retired by partsflow1: the old way of making a move (one pipeline job per clip, automatic re-rolls) is replaced by the Build tab of the Move Workbench (claude/parts-flow-plan.md). Don't Tell Mom is remade part by part in the Build tab."
+    }
+   ]
+  },
+  {
+   "id": "t-wanpause-stage-rose-dtmcutin",
+   "title": "Rose's Don't Tell Mom cut-in picture: retry or leave it",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Retired by partsflow1: the old way of making a move (one pipeline job per clip, automatic re-rolls) is replaced by the Build tab of the Move Workbench (claude/parts-flow-plan.md). Don't Tell Mom is remade part by part in the Build tab."
+    }
+   ]
   }
  ]
 }
