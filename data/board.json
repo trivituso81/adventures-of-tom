@@ -13275,7 +13275,7 @@
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukEdcPyGScCQEwoFWg3",
+    "url": "https://claude.ai/code/session_01RXeukEdcPyGScCQEwoFWg3",
     "opening": "not started"
    },
    "prompt": {
@@ -13303,6 +13303,10 @@
     {
      "d": "2026-12-04",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "auto": true,
@@ -13359,6 +13363,16 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukEdcPyGScCQEwoFWg3",
+   "title": "Battle combos: ingest the new combos spec into the stages",
+   "first": "2026-12-04T16:46:14Z",
+   "last": "2026-12-04T16:46:14Z",
+   "tags": [],
+   "cards": [
+    "c-combos-ingest"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukESB4689sC3PqDZff3",
    "title": "Battle screen: Amy, Justin, Olivia, Boppy drawn too small",
@@ -20412,44 +20426,6 @@
    "cards": [
     "c-probe-opus"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukeXUMa3dmbsoRVSk657e",
-   "title": "GENERATE VIDEO: fix stuck button and let Tom review",
-   "first": "2026-11-20T16:46:20-08:00",
-   "last": "2026-11-20T16:46:20-08:00",
-   "tags": [
-    "clipstuck1a"
-   ],
-   "cards": [
-    "c-clipstuck1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEr7TsVB12Hmyn1q2x",
-   "title": "Builds screen: Refresh button and checking again by itself",
-   "first": "2026-11-20T16:35:17-08:00",
-   "last": "2026-11-20T16:44:45-08:00",
-   "tags": [
-    "refresh1"
-   ],
-   "cards": [
-    "c-refresh1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEiCDyJ9kqKJEwycow",
-   "title": "Fix the START tasks for Opus medium and Sonnet high",
-   "first": "2026-11-20T16:30:19-08:00",
-   "last": "2026-11-20T16:43:01-08:00",
-   "tags": [
-    "board-startfix"
-   ],
-   "cards": [
-    "c-startfix",
-    "c-probe-opus",
-    "c-probe-sonnet-high"
-   ]
   }
  ],
  "seen": {
@@ -20591,8 +20567,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "8c852fa61792483b217b0709f7c77a8099ce59e7",
- "synced_at": "2026-12-04T16:42:13+00:00",
+ "synced": "c1a289d27ea0b02f12e8a85017fd7164e248b5da",
+ "synced_at": "2026-12-04T16:47:11+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
