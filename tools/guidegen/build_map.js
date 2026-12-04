@@ -61,7 +61,7 @@ function listAnims(G) {
   };
   Object.keys(G.CAST).forEach(id => {
     body(id);
-    Object.values(G.SKILLS).filter(s => s.vibe && G.VIBES[s.vibe] && G.VIBES[s.vibe].owner === id).forEach(s => {
+    Object.values(G.SKILLS).filter(s => !s.soon && s.vibe && G.VIBES[s.vibe] && G.VIBES[s.vibe].owner === id).forEach(s => {
       const a = specBody(G, 'move:' + s.id);
       const sp = G.SPECS['move:' + s.id] || {};   // movebench12: the video the game plays now: a staged move plays `until` while its stage picture is not made, so that is the one the Guide shows
       A.push({ id: 'move:' + s.id, owner: id, kind: 'move', name: s.name, clip: (sp.stage && a.until) || a.clip || null, shape: a.motion || '', what: 'move ' + s.id + ' in data/b3-kit-' + id + '.js', src: s });

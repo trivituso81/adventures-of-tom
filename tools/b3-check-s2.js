@@ -159,7 +159,7 @@ module.exports=function(T) {
     ok(r.beats.some(x=>x.t==='interrupt'&&x.id==='soggy_slap')&&!f0.charge,'the wind-up is cancelled'); ok(near(f0.wait,w+30),'and the monster is pushed 30 ticks: '+(f0.wait-w));
     F.acting=f0; f0.turns=2; const nb=foeTurn(F,f0),a=nb.find(x=>x.t==='act'); ok(a&&a.id==='puddle_grumble','its next turn is an ordinary act, not the cancelled one: '+(a&&a.id));
     mine(F,u); u.pep=4; ok(!act(F,u,'crunchy_sugar_cube_pop','f0').beats.some(x=>x.t==='interrupt'),'nothing to cancel when nothing is wound up'); });
-  // 39. "Hand Me My Glasses" Scrub: every buff comes off, +25% per buff, stances stay
+  // 39. "Lift Your Feet!" Vacuum Ram: every buff comes off, +25% per buff, stances stay
   noCrit(()=>{ const {F,u}=upTo({party:BASE,formation:'skeeter'},'deedee'),sk=F.foes.find(f=>f.id==='skeeter'); tough(F); u.pep=10;
     add(F,sk,'guard_stance',{src:sk}); let r=act(F,u,'hand_me_my_glasses_scrub',sk.key),h=hits(r.beats)[0];
     ok(r.ok&&u.pep===6&&!sk.st.jitterflight&&sk.stripped.jitterflight&&!!sk.st.guard_stance,'the Scrub strips the buff and leaves the stance');

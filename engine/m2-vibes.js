@@ -119,29 +119,33 @@ function m2LoadoutHead(m,L) {
 }
 function m2VibeCard(m,L,v) {
   const free=b3IsFree(v),V=b3VibeOf(v),role=L.main===v?'main':(L.pocket===v||L.pocket2===v)?'pocket':'none',sel=v===M2.vibe;
-  const max=b3MaxRank(),rk=free?max:b3VibeRank(L,v),mast=rk>=max;
+  const lock=!free&&!b3OpenIds(m.id,L).includes(v);   // v12.1: a Vibe the story has not opened yet (spec 1.2) shows when it opens and has no buttons
+  const max=b3MaxRank(),rk=free?max:lock?0:b3VibeRank(L,v),mast=!lock&&rk>=max;
   let line2,line3,frac;
-  if(free) { line2='Casual Mode'; line3='<span class="m2-vi">'+m2Icon('spark',14)+'</span>No stat bonus'; frac=1; }
+  if(lock) { line2='Opens in chapter '+b3GateChapter(m.id,v); line3='<span class="m2-vi">'+m2Icon(M2_LEANI[V.lean]||'spark',14)+'</span>'+m2Esc(m2LeanShort(V)); frac=0; }
+  else if(free) { line2='Casual Mode'; line3='<span class="m2-vi">'+m2Icon('spark',14)+'</span>No stat bonus'; frac=1; }
   else {
     const vp=L.vp[v]||0,T=B3_RULES.rankVp,next=mast?b3MasterVp():T[rk];
     line2=(mast?'Mastered':'<b>'+vp+'</b>/'+next+'<span class="m2-vpw"> VP</span>'); frac=mast?1:Math.max(0,Math.min(1,vp/next));
     line3='<span class="m2-vi">'+m2Icon(M2_LEANI[V.lean]||'spark',14)+'</span>'+m2Esc(m2LeanShort(V))+(role==='main'?'':'<span class="m2-sfx"> (Primary)</span>');
   }
   const seg=(act,on,t,extra)=>'<button type="button" class="m2-seg '+act+(on?' on':'')+'" data-m2="'+act+'" data-a="'+v+'" data-k="'+act+'-'+v+'" aria-pressed="'+on+'">'+t+'</button>';
-  return '<div class="m2-vcard '+role+(free?' free':'')+(sel?' sel':'')+'">'+
+  const segs=lock?'':'<div class="m2-segs m2-rs" role="group" aria-label="'+m2Esc(V.name)+' is">'+seg('main',role==='main','Primary')+(free||!b3PocketOpen(L)?'':seg('pocket',role==='pocket','Secondary'))+seg('off',role==='none','Off')+'</div>';
+  return '<div class="m2-vcard '+role+(free?' free':'')+(lock?' lock':'')+(sel?' sel':'')+'">'+
     '<button type="button" class="m2-vcb" data-m2="vibe" data-a="'+v+'" data-k="vc-'+v+'" aria-pressed="'+sel+'" aria-label="'+m2Esc(V.name)+', see its abilities">'+
       '<b>'+m2Esc(V.name)+'</b><span class="m2-vm">'+m2Stars(rk,max,11)+'<span>'+line2+'</span></span><span class="m2-vlean">'+line3+'</span></button>'+
-    '<div class="m2-segs m2-rs" role="group" aria-label="'+m2Esc(V.name)+' is">'+seg('main',role==='main','Primary')+(free?'':seg('pocket',role==='pocket','Secondary'))+seg('off',role==='none','Off')+'</div>'+
+    segs+
     '<span class="m2-vbar" aria-hidden="true"><i style="width:'+Math.round(frac*100)+'%"></i></span></div>';
 }
 function m2LoadoutHtml(m,L) {
   const ids=B3_CAST[m.id].vibes.slice(),open=b3CasualOpen(m.id,L);
-  let h='<div class="m2-lo">'+m2LoadoutHead(m,L)+'<div class="m2-cards">'+ids.map(v=>m2VibeCard(m,L,v)).join('')+(open?m2VibeCard(m,L,B3_FREELANCER):'')+'</div></div>';
+  const gnote=L.gate&&!L.gate.pocket?'<p class="m2-note">'+(L.gate.n>1?'A Secondary Vibe opens in chapter '+B3_RULES.pocketGate.chapter+'.':'Your other Vibes open in chapter '+B3_RULES.gates[0].chapter+'.')+'</p>':'';
+  let h='<div class="m2-lo">'+m2LoadoutHead(m,L)+gnote+'<div class="m2-cards">'+ids.map(v=>m2VibeCard(m,L,v)).join('')+(open?m2VibeCard(m,L,B3_FREELANCER):'')+'</div></div>';
   return h;
 }
 // What each number would do if the Vibe being looked at became the Primary (the +/- shown on the Gear screen).
 function m2VibeDelta(m,L) {
-  if(!L||M2.pick!=null||!B3_VIBES[M2.vibe]||L.main===M2.vibe) return null;
+  if(!L||M2.pick!=null||!B3_VIBES[M2.vibe]||L.main===M2.vibe||!b3OpenIds(m.id,L).includes(M2.vibe)) return null;
   const a=m2Stats(m),keep=L.main; L.main=M2.vibe; let b; try { b=m2Stats(m); } finally { L.main=keep; }
   const d={}; for(const [k] of M2_STATN) d[k]=b[k]-a[k]; return d;
 }
@@ -152,11 +156,13 @@ function m2RowInfo(r,L,role) {
   if(r.kind==='trait') return {icon:'<span class="m2-fl t">'+m2Icon('shield',16)+'</span>',tag:'Trait',desc:T?T.desc:'',pill:role==='main'?'Passive':'Primary only',pc:'soft'};
   if(r.kind==='quirk') return {icon:'<span class="m2-fl q">'+m2Icon('spark',16)+'</span>',tag:'Quirk',desc:Q?Q.desc:'',pill:L.quirks.includes(r.id)?'In a slot':'',pc:'soft'};
   const fn=m2FlName(S&&S.flavor),tag=r.kind==='basic'?fn+' basic':r.kind==='cap'?'Capstone':fn+' skill';
-  return {icon:m2FlIcon(S&&S.flavor,16),tag,desc:S?S.desc:'',target:S&&M2_TGT[S.target],pill:r.kind==='basic'?'Free':(S&&S.pep!=null?S.pep+' Pep':''),pc:r.kind==='basic'?'ok':'pep'};
+  // v12.1: a SOON row has its name and one sentence but no rules yet. Until the Pocket picker (Stage C) a Pocket Vibe brings only its Skill 1 and Skill 2.
+  const pocketOnly=role==='pocket'&&S&&(S.slot==='s3'||S.slot==='s4'||S.slot==='cap');
+  return {icon:m2FlIcon(S&&S.flavor,16),tag,desc:S?S.desc:'',target:S&&M2_TGT[S.target],pill:S&&S.soon?'SOON':pocketOnly?'Primary only':r.kind==='basic'?'Free':(S&&S.pep!=null?S.pep+' Pep':''),pc:S&&S.soon||pocketOnly?'soft':r.kind==='basic'?'ok':'pep'};
 }
 function m2KitRow(r,V,L,role,fresh) {
   const I=m2RowInfo(r,L,role),showD=m2Details();
-  const soon=r.built?'':' <small class="m2-soon-t">Not working in this build yet</small>';
+  const soon=r.built||r.soon?'':' <small class="m2-soon-t">Not working in this build yet</small>';
   return '<div class="m2-kr"><span>'+I.icon+'</span><div class="m2-kh"><b>'+m2Esc(r.name)+'</b><small class="m2-ch">'+I.tag+'</small>'+(I.target?'<small>· '+I.target+'</small>':'')+(fresh?'<span class="m2-newt">New</span>':'')+'</div>'+
     (I.pill?'<span class="m2-kc"><span class="m2-pill '+I.pc+'">'+I.pill+'</span></span>':'')+(showD?'<p>'+m2Chipify(I.desc)+soon+'</p>':'')+'</div>';
 }
@@ -173,7 +179,7 @@ function m2DetailSwitch() {
   return '<button type="button" class="m2-dsw" role="switch" aria-checked="'+on+'" data-m2="details" data-k="details"><span>Descriptions</span><span class="m2-tog" aria-hidden="true"><i></i></span></button>';
 }
 function m2AbHead(title,role,sub,free) {
-  const st=role==='main'?(free?'All Traits & your Basic Active':'Trait, Basic & Skills Active'):role==='pocket'?'Skills Active':'Not in use';
+  const st=role==='main'?(free?'All Traits & your Basic Active':'Trait, Basic & Skills Active'):role==='pocket'?'Skill 1 and Skill 2 Active':'Not in use';
   return '<div class="m2-ah"><h2>'+m2Esc(title)+' Abilities</h2>'+m2DetailSwitch()+'</div>'+
     '<div class="m2-as"><span class="m2-pill '+(role==='none'?'soft':'ok')+'">'+st+'</span>'+(sub?'<span class="m2-sub">'+m2Esc(sub)+'</span>':'')+'</div>';
 }
@@ -200,18 +206,17 @@ function m2FreeDetail(m,L) {
 // The abilities panel: {head, body} so the title row stays put while the list scrolls.
 function m2VibeDetail(m,L,fresh) {
   if(M2.vibe===B3_FREELANCER) return m2FreeDetail(m,L);
-  const V=B3_VIBES[M2.vibe],rank=b3VibeRank(L,V.id),role=L.main===V.id?'main':(L.pocket===V.id||L.pocket2===V.id)?'pocket':'none';
+  const V=B3_VIBES[M2.vibe],lock=!b3OpenIds(m.id,L).includes(V.id),rank=lock?0:b3VibeRank(L,V.id),role=L.main===V.id?'main':(L.pocket===V.id||L.pocket2===V.id)?'pocket':'none';
   const rows=b3Ladder(V,rank),open=rows.filter(r=>r.open),fut=rows.filter(r=>!r.open);
-  let b='<div class="m2-lab m2-sec">Unlocked abilities</div><div class="m2-kit">';
-  for(const r of open) b+=m2KitRow(r,V,L,role,fresh&&r.rank===rank&&rank>1);
-  b+='</div>';
+  let b=lock?'<p class="m2-note">'+m2Esc(V.name)+' opens in chapter '+b3GateChapter(m.id,V.id)+'. Here is what it holds.</p>':'<div class="m2-lab m2-sec">Unlocked abilities</div><div class="m2-kit">';
+  if(!lock) { for(const r of open) b+=m2KitRow(r,V,L,role,fresh&&r.rank===rank&&rank>1); b+='</div>'; }
   if(fut.length) {
     const lo=Math.min(...fut.map(r=>r.rank)),hi=Math.max(...fut.map(r=>r.rank));
-    b+='<div class="m2-sech"><span class="m2-lab m2-sec">Future ranks (tap row to peek)</span><span class="m2-lab">'+(lo===hi?'Rank '+lo:'Ranks '+lo+' to '+hi)+'</span></div><div class="m2-kit">'+fut.map(r=>m2FutureRow(r,L,role)).join('')+'</div>';
+    b+='<div class="m2-sech"><span class="m2-lab m2-sec">'+(lock?'Everything it holds':'Future ranks (tap row to peek)')+'</span><span class="m2-lab">'+(lo===hi?'Rank '+lo:'Ranks '+lo+' to '+hi)+'</span></div><div class="m2-kit">'+fut.map(r=>m2FutureRow(r,L,role)).join('')+'</div>';
   }
   b+=m2SharedCmd();
   if(!b3sOn()&&!M2.lab) b+='<button type="button" class="m2-link" data-m2="legacy" data-a="stamps" data-k="stampcard">Old Stampcard</button>';
-  return {head:m2AbHead(V.name,role,b3Subtitle(V,rank)),body:b};
+  return {head:m2AbHead(V.name,role,lock?'Opens in chapter '+b3GateChapter(m.id,V.id):b3Subtitle(V,rank)),body:b};
 }
 function m2PoolBlock(m,L) {
   if(!b3PoolOpen(L)) return '';

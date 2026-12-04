@@ -197,8 +197,8 @@ const B3_STATUS={
   finale_pace:{id:'finale_pace',name:'Finale Pace',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'moveRec',kind:'finale',v:-.20}],flags:[],
     short:'QUICK MOVES',color:'#9be39a',weight:4,desc:'Still pumped from the finale: waits 20% less after each move.'},
   // "I'm Counting to Three": 20% less Attack for 2 turns.
-  detention:{id:'detention',name:'Detention',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'atk',kind:'detention',v:-.20}],flags:[],
-    short:'DETENTION',color:'#c9a27a',weight:4,desc:'Sent to the corner: 20% less Attack.'},
+  detention:{id:'detention',name:'Redirected',kind:'debuff',group:null,dur:{n:2,unit:'turn'},mods:[{stat:'atk',kind:'detention',v:-.20}],flags:[],
+    short:'REDIRECTED',color:'#c9a27a',weight:4,desc:'Sent the wrong way: 20% less Attack.'},
   // Four-Tab Binder: a mark. When two family members hit it with two different flavors in one round (a Mix) it loses a Composure pip (2 if either hit struck
   // a Pet Peeve or set off a Detonation) and the whole family gains 1 Pep. Then the Binder is used up.
   binder:{id:'binder',name:'Four-Tab Binder',kind:'mark',group:null,dur:{n:2,unit:'turn'},mods:[],flags:[],
@@ -501,10 +501,10 @@ Object.assign(B3_STATUS,{
     short:'DEF UP',color:'#b0c7e8',weight:2,desc:'15% more Defense for a turn.'},
   dinner_spd:{id:'dinner_spd',name:'Seconds (Speed)',kind:'buff',group:null,dur:{n:1,unit:'turn'},mods:[{stat:'spd',kind:'dinner',v:.15}],flags:[],
     short:'SPEED UP',color:'#b7e8a8',weight:2,desc:'15% more Speed for a turn.'},
-  // TNB, Scream King. Spooked: its next hit misses 30% more and does 30% less; anyone faster than it, or Airborne, crits it for sure.
-  spooked:{id:'spooked',name:'Spooked',kind:'debuff',group:'mental',dur:{n:2,unit:'turn'},mods:[{stat:'acc',kind:'spooked',v:-.30},{stat:'out',kind:'spooked',v:-.30},{stat:'critTaken',kind:'spooked',v:1,when:{attackerFast:true}}],flags:[],
+  // TNB, Scream King. Greased (the status id is still `spooked`; renamed in v12.1): its next hit misses 30% more and does 30% less; anyone faster than it, or Airborne, crits it for sure.
+  spooked:{id:'spooked',name:'Greased',kind:'debuff',group:'mental',dur:{n:2,unit:'turn'},mods:[{stat:'acc',kind:'spooked',v:-.30},{stat:'out',kind:'spooked',v:-.30},{stat:'critTaken',kind:'spooked',v:1,when:{attackerFast:true}}],flags:[],
     on:{afterHit:{carrier:'source',limit:'action',consume:true,effects:[]}},
-    short:'SPOOKED',color:'#a78bd6',weight:5,desc:'Its next hit misses 30% more and does 30% less. A faster family member, or one in the air, always crits it.'},
+    short:'GREASED',color:'#a78bd6',weight:5,desc:'Its next hit misses 30% more and does 30% less. A faster family member, or one in the air, always crits it.'},
   // Nara, Picky Princess. Unimpressed Sniff: the monster's next hit does 20% less.
   snubbed:{id:'snubbed',name:'Snubbed',kind:'debuff',group:'mental',dur:{n:2,unit:'turn'},mods:[{stat:'out',kind:'snub',v:-.20}],flags:[],
     on:{afterHit:{carrier:'source',limit:'action',consume:true,effects:[]}},

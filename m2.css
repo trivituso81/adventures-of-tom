@@ -269,6 +269,8 @@
 #m2 .m2-kr p,#m2 .m2-qo p{margin:3px 0 0;font-size:14.5px;line-height:1.35;color:var(--ink)}
 #m2 .m2-newt{background:var(--lamp);border-radius:99px;padding:0 9px;font-size:12.5px;font-weight:700;line-height:1.5}
 #m2 .m2-soon-t{color:var(--coral);font-weight:600}
+#m2 .m2-vcard.lock{opacity:.72}
+#m2 .m2-vcard.lock .m2-vm span{font-weight:600}
 /* Choose a Quirk */
 #m2 .m2-qh{display:flex;align-items:center;gap:12px;flex:none;margin-bottom:6px}
 #m2 .m2-qh h2{margin:0;font:800 22px/1.1 var(--disp);letter-spacing:-.01em}

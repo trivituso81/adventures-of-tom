@@ -1,5 +1,5 @@
 // tools/b3-check-s19.js — Battle 3 rule tests for stage 19: the ten third Vibes (Tom Star Baker, Grace Stage Performer, Rose Prankster,
-// Amy SuperMom, Deedee Home Cook, Boppy Boat Angler, TNB Scream King, Nara Picky Princess, Justin Armchair Ref, Olivia News Anchor).
+// Amy SuperMom, Deedee Home Cook, Boppy Boat Angler, TNB Pizza King, Nara Picky Princess, Justin Armchair Ref, Olivia News Anchor).
 // New pieces it covers: the ops `extend`, `swapGap`, `replay` and `invert`, shield `perCounter`, status `oneOf`, the mod conditions (skillId, pepAtLeast,
 // attackerPips, has, attackerDebuffed, tgtWeak, attackerFast, jumped), the listener conditions (srcCrit, fromParty, tgtOther, hurtOver, skillVibe,
 // peeveHit, cooldown, pushed, crossed), the hooks `allyBelowHp` and `rowMoved`, the one-offs (encore, unmailed, tupperware, couch, scoop), the
@@ -14,7 +14,7 @@ module.exports=function(T) {
     options=G('b3Options'),CAST=G('B3_CAST'),CUSTOM=G('B3_CUSTOM'),mods=G('b3Mods'),hasFlag=G('b3HasFlag'),sumOf=G('b3Sum'),hurt=G('b3Hurt'),
     pull=G('b3Pull'),push=G('b3Push'),order=G('b3TurnOrder'),stat=G('b3Stat'),endSt=G('b3EndStatus'),
     J=x=>JSON.stringify(x);
-  const THIRD={tom:'tom_baker',grace:'grace_stage',rose:'rose_prank',amy:'amy_super',deedee:'deedee_cook',boppy:'boppy_angler',tnb:'tnb_scream',nara:'nara_princess',justin:'justin_ref',olivia:'olivia_news'};
+  const THIRD={tom:'tom_baker',grace:'grace_stage',rose:'rose_prank',amy:'amy_super',deedee:'deedee_cook',boppy:'boppy_angler',tnb:'tnb_scream',nara:'nara_princess',justin:'justin_ref',olivia:'olivia_rope'};
   const IDS=Object.keys(THIRD);
   const mk=(party,spec,foes)=>{
     const loadouts={};
@@ -31,8 +31,8 @@ module.exports=function(T) {
   ok(J(blank().filter(x=>!/\bt_|\bt13_/.test(x)))==='[]','the data check is clean with all thirty Vibes in: '+J(blank().filter(x=>!/\bt_|\bt13_/.test(x))));
   for(const id of IDS) { const v=THIRD[id],V=VIBES[v];
     ok(CAST[id].vibes.length===3&&CAST[id].vibes[2]===v&&V.owner===id&&V.sig===0,id+' has the third Vibe as the third entry of the cast row, sig 0');
-    const L=ladder(V,5),un=L.filter(x=>!x.built||!x.open).map(x=>x.id);
-    ok(L.length===7&&!un.length,v+' is complete at Rank 5: '+J(un));
+    const L=ladder(V,5),un=L.filter(x=>!x.soon&&(!x.built||!x.open)).map(x=>x.id);
+    ok(L.length===9&&!un.length,v+' is complete at Rank 5: '+J(un));
     ok(!V.skills.some(s=>SOON[s])&&!V.quirks.some(q=>QUIRKS[q].soon)&&!TRAITS[V.trait].soon,v+': nothing is still a name only');
     for(const s of [V.basic,...V.skills]) ok(SK[s].desc&&SK[s].desc.length>40&&!/—/.test(SK[s].desc+SK[s].short),s+' has a full plain description');
     for(const q of [TRAITS[V.trait],...V.quirks.map(x=>QUIRKS[x])]) ok(q.desc&&q.desc.length>30&&!/—/.test(q.desc+q.name),q.id+' has a full plain description'); }
@@ -44,7 +44,7 @@ module.exports=function(T) {
     const parties={tom:['tom','grace','rose','amy'],grace:['grace','tom','rose','amy'],rose:['rose','tom','grace','amy'],amy:['amy','tom','grace','rose'],deedee:['deedee','tom','grace','rose'],
       boppy:['boppy','tom','grace','rose'],tnb:['tnb','tom','grace','rose'],nara:['nara','tom','grace','rose'],justin:['justin','tom','grace','rose'],olivia:['olivia','tom','grace','rose']};
     for(const id of IDS) { const V=VIBES[THIRD[id]];
-      for(const s of [V.basic,...V.skills]) { try {
+      for(const s of [V.basic,...V.skills].filter(x=>!SK[x].soon)) { try {
         const {F,U}=mk(parties[id],{[id]:{main:THIRD[id]}}); const u=U[id]; u.pep=10; for(const c of Object.keys(u.counterInfo||{})) u.counters[c]=Math.max(u.counters[c]||0,2);
         for(const f of F.foes) { f.hp=f.maxHp=9999; }
         U[id===('tom')?'grace':'tom'].hp=100;   // someone low, so heals have work
@@ -72,7 +72,7 @@ module.exports=function(T) {
 
   // ---------- 6. Grace: Stage Performer ----------
   { const {F,U,f0,f1}=mk(['grace','tom','rose','amy'],{grace:{main:'grace_stage'}}),g=U.grace;
-    go(F,g,'five_six_seven_eight',f0.key); ok(hasFlag(g,'airborne'),'the Basic puts Grace in the air (Airborne)');
+    g.pep=10; go(F,g,'jazz_hands_cartwheel',f0.key); ok(hasFlag(g,'airborne'),'the Basic (Jazz-Hands Cartwheel since v12.1) puts Grace in the air (Airborne)');
     g.st={}; g.jumped=0;
     // jumped counts icons leapt on the bar
     for(const u of F.units) u.wait=0; F.foes[0].wait=10; F.foes[1].wait=20; U.tom.wait=30; U.rose.wait=40; U.amy.wait=50; g.wait=60; g.pulls=0; pull(F,g,60);
@@ -80,15 +80,15 @@ module.exports=function(T) {
     const m=mods(g,'out',{F,c:{skill:SK.five_six_seven_eight},a:g,t:f0,fl:'clobber'}); ok(m.momentum>=.25-1e-9,'2 or more icons since her last turn is +25% damage: '+J(m));
     g.jumped=0; ok(!mods(g,'out',{F,c:{skill:SK.five_six_seven_eight},a:g,t:f0,fl:'clobber'}).momentum,'with no leap the bonus is gone');
     // Poise and its echo
-    go(F,g,'good_scrunchie_pirouette',g.key); ok(g.st.poise,'the Pirouette gives Poise'); ok(hasFlag(g,'pushImmune'),'Poise makes her push-proof');
+    g.pep=10; go(F,g,'good_scrunchie_pirouette',g.key); ok(g.st.poise,'the Pirouette gives Poise'); ok(hasFlag(g,'pushImmune'),'Poise makes her push-proof');
     endSt(F,g,'poise','used'); ok(g.st.poise_echo||!g.custom.encore,'without the Quirk Poise leaves no echo');
     const L2=mk(['grace','tom','rose','amy'],{grace:{main:'grace_stage',quirks:['encore_poise']}}); const g2=L2.U.grace; add(L2.F,g2,'poise',{src:g2}); endSt(L2.F,g2,'poise','used'); ok(g2.st.poise_echo,'Encore Poise: a used-up Poise leaves its half-strength echo');
     ok(near(sumOf(g2,'crit'),.25,1e-9)||sumOf(g2,'crit')>=.25-1e-9,'the echo is +25% Crit Rate');
     // Cartwheel swaps with the next monster
     for(const u of F.units) u.wait=0; f0.wait=40; f1.wait=70; U.tom.wait=90; U.rose.wait=95; U.amy.wait=99; g.pulls=0; f0.pushes=0; f1.pushes=0;
-    go(F,g,'jazz_hands_cartwheel',f1.key); ok(f0.wait>=64&&f0.wait<=66,'Jazz-Hands Cartwheel pushes the next monster back by up to 25 ticks: '+f0.wait);
+    g.pep=10; go(F,g,'five_six_seven_eight',f1.key); ok(f0.wait>=64&&f0.wait<=66,'Five-Six-Seven-Eight! (Skill 1 since v12.1) pushes the next monster back by up to 25 ticks: '+f0.wait);
     const gA=g.wait; const C=mk(['grace','tom','rose','amy'],{grace:{main:'grace_stage'}}); for(const u of C.F.units) u.wait=0; C.f0.wait=0; C.f1.wait=70; C.U.tom.wait=90; C.U.rose.wait=95; C.U.amy.wait=99;
-    go(C.F,C.U.grace,'jazz_hands_cartwheel',C.f1.key); ok(Math.abs((C.U.grace.wait-gA)-25)<1.5,'and moves Grace up by the same: '+gA+' against '+C.U.grace.wait+' with no gap to close'); }
+    C.U.grace.pep=10; go(C.F,C.U.grace,'five_six_seven_eight',C.f1.key); ok(Math.abs((C.U.grace.wait-gA)-25)<1.5,'and moves Grace up by the same: '+gA+' against '+C.U.grace.wait+' with no gap to close'); }
 
   // ---------- 7. Rose: Prankster ----------
   { const {F,U,f0}=mk(['rose','tom','grace','amy'],{rose:{main:'rose_prank'}},'mudling'),r=U.rose;
@@ -140,13 +140,13 @@ module.exports=function(T) {
     const S2=mk(['boppy','tom','grace','rose'],{boppy:{main:'boppy_dep',quirks:['star_in_graces_key']}}); ok(!!S2.F&&S2.U.boppy.quirks.includes('star_in_graces_key'),'Star in Grace’s Key can be equipped with any Main Vibe');
     const B=mk(['boppy','tom','grace','rose'],{boppy:{main:'boppy_angler',quirks:['star_in_graces_key']}}); G('b3Fire')(B.F,'battleStart',{},[]); ok(B.U.boppy.counters.tally>=2,'Star in Grace’s Key: the Tally starts at 2: '+B.U.boppy.counters.tally); }
 
-  // ---------- 11. TNB: Scream King ----------
+  // ---------- 11. TNB: Pizza King ----------
   { const {F,U,f0}=mk(['tnb','tom','grace','rose'],{tnb:{main:'tnb_scream',quirks:['forty_seven_rewatches','sequel_hook']}}),t=U.tnb;
-    f0.wait=100; t.wait=0; U.tom.wait=50; ok(mods(t,'out',{F,a:t,t:f0,fl:'racket',c:{}}).behind>=.30-1e-9,'"Don’t Look Behind You": +30% against a slower monster');
+    f0.wait=100; t.wait=0; U.tom.wait=50; ok(mods(t,'out',{F,a:t,t:f0,fl:'racket',c:{}}).behind>=.30-1e-9,'Never Met a Bad Slice: +30% against a slower monster');
     f0.wait=0; for(const u of F.party) u.wait=200; t.wait=0;
-    t.pep=10; go(F,t,'flying_popcorn_jump_scare',f0.key); ok(f0.st.spooked,'the Jump-Scare Spooks the monster');
-    ok(sumOf(f0,'critTaken',{a:U.tom,t:f0})>=0,'a Spooked monster can be crit by a faster family member');
-    const f1=F.foes[1]; ok(mods(t,'eva',{a:f1,t,c:{}}).rewatch===undefined,'Forty-Seven Rewatches does nothing against a clean monster'); add(F,f1,'slow',{src:t});
+    t.pep=10; go(F,t,'flying_popcorn_jump_scare',f0.key); ok(f0.st.spooked,'the Jump-Scare makes the monster Greased');
+    ok(sumOf(f0,'critTaken',{a:U.tom,t:f0})>=0,'a Greased monster can be crit by a faster family member');
+    const f1=F.foes[1]; ok(mods(t,'eva',{a:f1,t,c:{}}).rewatch===undefined,'Late-Night Box Stack does nothing against a clean monster'); add(F,f1,'slow',{src:t});
     ok(mods(t,'eva',{a:f1,t,c:{}}).rewatch>=.20-1e-9,'+20% Evasion against a debuffed monster');
     t.pep=10; f0.st={}; add(F,f0,'slow',{src:t}); add(F,f0,'fatigue',{src:t}); const hp0=f0.hp; go(F,t,'act_three_mask_reveal',f0.key); const big=hp0-f0.hp;
     const R=mk(['tnb','tom','grace','rose'],{tnb:{main:'tnb_scream'}}); R.U.tnb.pep=10; const h2=R.f0.hp; go(R.F,R.U.tnb,'act_three_mask_reveal',R.f0.key); ok(big>(h2-R.f0.hp)*1.2,'the Mask Reveal does about 1.5 times as much to a monster with 2 or more debuffs: '+big+' vs '+(h2-R.f0.hp)); }

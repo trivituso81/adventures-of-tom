@@ -37,8 +37,8 @@
 #   6c. Stage 5a, once, on The Big One with every Vibe at Rank 5 and both Quirks of the first Sig Vibes equipped (portrait, then a
 #      short pass in landscape): Tom starts in Guard Stance; a tap list names the Trait and the Quirks; Grace's Colossal
 #      Diamond-Gold Dumpling opens the FREE SKILL list for Rose (no way back out of it, FREE on every row) and Rose's free Skill
-#      plays without moving her on the bar; Deedee's Fifty-Year Dust Tsunami scrubs the Crown, leaves the boss Drenched and
-#      Shined and the family with Attack up; Tom's Tarmac Porsche Transfer puts ALL EYES on him and the boss then aims at him;
+#      plays without moving her on the bar; Deedee's Power-Washer Suds Tsunami scrubs the Crown, leaves the boss Drenched and
+#      Shined and the family with Attack up; Tom's Million-Miler Widebody Flyover puts ALL EYES on him and the boss then aims at him;
 #      Rose's Don't Tell Mom lands six hits and gives her Speed; Tom steps in for Grace, stamps a Certificate
 #      (the number on his portrait) and answers with Million-Miler Status; Controller Toss cashes the Certificates; Deedee's
 #      Scrub on the Drenched boss shows Spotless Floor's extra pip.
@@ -176,8 +176,7 @@ def select_row(pg,name):
     names=deck_names(pg)
     if name not in names: fails.append(f'{name} is not in the deck: {names}'); return names
     i=names.index(name)
-    if i<9: pg.keyboard.press('Digit'+str(i+1))
-    else: pg.evaluate("(i)=>b3Select(i)",i)
+    pg.evaluate("(i)=>b3Select(i)",i)   # v12.1: the number keys count the rows of the open menu (Moves), not the whole deck, and Moves is longer now
     pg.wait_for_timeout(180); return pg.evaluate("()=>B3.deck.filter(e=>e.grp!=='basic'&&!e.ruckus).map(e=>e.name)")
 def skill(pg,name):
     """Highlights a Skill in the deck (the first tap or key: it only shows the move). The next Enter uses it. Returns the names in the deck."""
@@ -514,15 +513,15 @@ def stage4(pg,lab):
         pg.evaluate("()=>{ const p=b3Auto(B3.F,B3.actor); b3Commit(p.skill,p.target); }"); wait_cmd(pg); pg.wait_for_timeout(200)
     need(who(pg)=='tom','never reached Tom\'s turn in the Lab fight')
     cross=pg.evaluate("()=>B3.deck.find(e=>e.grp==='basic').name"); ff.append(shot(pg))
-    need(cross=='Cartridge Blow',f'with Gamer Geek as Main, BASIC should be Cartridge Blow: {cross}')
+    need(cross=='Controller Toss',f'with Gamer Geek as Main, BASIC should be Controller Toss (v12.1 swapped it with Cartridge Blow): {cross}')
     ff.append(shot(pg))
-    sk=pg.evaluate("()=>B3.deck.filter(e=>e.grp!=='basic'&&!e.ruckus).map(e=>e.name+(e.grp==='pocket'?' [POCKET]':''))")
-    need(sk==['Controller Toss','Winged Shell Lock-On','Zone One Blockade [POCKET]','Suite Door Slide [POCKET]'],f'the SKILLS list should be the Main Vibe\'s two Skills, then the Pocket Vibe\'s two, tagged: {sk}')
+    sk=pg.evaluate("()=>B3.deck.filter(e=>e.menu==='moves'&&e.grp!=='basic'&&!e.ruckus).map(e=>e.name+(e.grp==='pocket'?' [POCKET]':''))")
+    need(sk==['Cartridge Blow','Zone One Blockade [POCKET]'],f'the SKILLS list should be the Main Vibe\'s open built Skills (Skill 2 and Skill 3 of Gamer Geek are SOON or not open at Rank 2, v12.1), then the Pocket Vibe\'s Skill 1, tagged: {sk}')
     pg.click('#b3-cards .pc[data-i="1"]'); pg.wait_for_timeout(300); pg.keyboard.press('KeyI'); pg.wait_for_timeout(300); ff.append(shot(pg))
     inf=pg.evaluate("()=>document.getElementById('b3-sheet').textContent")
     need('Gamer Geek' in inf and 'RANK 2' in inf and 'Striker Lean' in inf and 'Frequent Flier' in inf,f'tapping Tom should show his Vibes: {inf[:200]}')
     frows=pg.evaluate("()=>B3.F.party.map(p=>p.id+':'+p.row+':'+p.vibe)")
-    need(frows==['grace:back:grace_squishy','tom:front:tom_gamer','rose:back:rose_sugar','deedee:back:deedee_neat'],f'the fight should use the rows and Vibes set on the screen: {frows}')
+    need(frows==['grace:back:grace_squishy','tom:front:tom_gamer','rose:back:rose_sugar','deedee:back:deedee_nurse'],f'the fight should use the rows and Vibes set on the screen: {frows}')
     stats=pg.evaluate("()=>{ const t=B3.F.party[1]; return {hp:t.maxHp,atk:Math.round(b3Stat(t,'atk')*10)/10}; }")
     need(stats=={'hp':115,'atk':29.9},f'Tom with the Striker Lean: 115 HP and 29.9 Attack at level 2: {stats}')
     pg.keyboard.press('Escape'); pg.wait_for_timeout(150); pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
@@ -578,8 +577,8 @@ def stage4(pg,lab):
       saveGame('8',true); const again=readSave('8').members.find(m=>m.id==='tom'); out.resaved=!!(again.vibes&&again.vibes.main==='tom_flier'&&'stamps' in again);
       for(const slot of ['7','8','9','10']) { delete SAVE_CACHE[slot]; localStorage.removeItem('aot-save-'+slot); }
       return out; }""")
-    need(old['8']=={'ok':True,'tom':'tom_flier,tom_gamer,0,0,','grace':'grace_squishy,0,','deedee':'deedee_neat'},f"a save from before the Vibe fields should load with fresh loadouts: {old['8']}")
-    need(old['9']=={'ok':True,'tom':'tom_flier,tom_gamer,0,0,','grace':'grace_squishy,800,','deedee':'deedee_neat'},f"junk in the fields should be repaired, not crash: {old['9']}")
+    need(old['8']=={'ok':True,'tom':'tom_flier,tom_gamer,0,0,','grace':'grace_squishy,0,','deedee':'deedee_nurse'},f"a save from before the Vibe fields should load with fresh loadouts: {old['8']}")
+    need(old['9']=={'ok':True,'tom':'tom_flier,tom_gamer,0,0,','grace':'grace_squishy,750,','deedee':'deedee_nurse'},f"junk in the fields should be repaired, not crash: {old['9']}")
     need(old['10']['ok'] and old['10']['tom']=='tom_flier,tom_gamer,0,0,',f"a very old save with no member list should load with fresh loadouts: {old['10']}")
     need(old['resaved'],'saving an old save again should add the Vibe fields and keep the old ones')
     pg.evaluate("()=>{ if(menuOpen) closeMenu(); b3LabReset(); }"); pg.wait_for_timeout(200)
@@ -637,8 +636,8 @@ def stage5(pg,lab):
     pg.keyboard.press('KeyI'); pg.wait_for_timeout(300); txt=pg.evaluate("()=>document.getElementById('b3-sheet').innerText"); f=shot(pg); f.save(os.path.join(OUT,'b3-s5-info-portrait.png')); caps.append(f)
     need('Sensory Satisfying' in txt and 'TRAIT' in txt and 'Slow-Rise Memory Foam' in txt and 'Ultra-Rare Limited Edition' in txt and 'QUIRK' in txt,f"Grace's list should name her Trait and both Quirks: {txt[:300]}")
     pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
-    # Grace: Colossal Diamond-Gold Dumpling for Rose
-    names=skill(pg,'Colossal Diamond-Gold Dumpling'); caps.append(shot(pg)); need(pg.evaluate("()=>[B3.ui,B3.deck[B3.sel].name]")==['deck','Colossal Diamond-Gold Dumpling'],'the first press should only highlight the Capstone')
+    # Grace: Ultra-Rare Golden Squishy Share for Rose
+    names=skill(pg,'Ultra-Rare Golden Squishy Share'); caps.append(shot(pg)); need(pg.evaluate("()=>[B3.ui,B3.deck[B3.sel].name]")==['deck','Ultra-Rare Golden Squishy Share'],'the first press should only highlight the Capstone')
     before=s5(pg); need(any(k.endswith('?') for k in before['bar']),f"the turn bar shows Grace's ghost for the highlighted Capstone: {before['bar']}")
     aim(pg,'Rose'); pg.keyboard.press('Enter'); pg.wait_for_timeout(250); caps+=burst(pg,3,330)
     pg.wait_for_function("()=>window.__LE.battle.state==='command'&&B3.actor&&B3.ui==='deck'&&!!b3Granted()",timeout=20000); pg.wait_for_timeout(300)
@@ -657,13 +656,13 @@ def stage5(pg,lab):
     need(abs((v['roseWait']+v['clock'])-(w0+c0))<1e-6,f"Rose keeps her place on the bar: due at {w0+c0:.2f} before, {v['roseWait']+v['clock']:.2f} after")
     need(v['actor']=='deedee',f"the turn order carries on with Deedee: {v['actor']}")
     L=log(pg,40); need('gets a free Skill from Grace' in L and 'for free' in L,f'the log should say who got the free Skill and that it was free: {L[-400:]}')
-    # Deedee: Fifty-Year Dust Tsunami
-    pg.evaluate(S5_PREP); p0=s5(pg)['pips']; use(pg,'Fifty-Year Dust Tsunami'); caps+=burst(pg,4,330); wait_cmd(pg); pg.wait_for_timeout(300); v=s5(pg); caps.append(shot(pg))
+    # Deedee: Power-Washer Suds Tsunami
+    pg.evaluate(S5_PREP); p0=s5(pg)['pips']; use(pg,'Power-Washer Suds Tsunami'); caps+=burst(pg,4,330); wait_cmd(pg); pg.wait_for_timeout(300); v=s5(pg); caps.append(shot(pg))
     need('muffin_crown' not in v['foe'] and 'drenched' in v['foe'] and 'spit_shine' in v['foe'],f"the Tsunami should scrub the Crown and leave the boss Drenched and Shined: {v['foe']}")
     need(all('crumb_free' in v[k] for k in ('tom','grace','rose','deedee')),f"Car-Crumb Vacuum: the whole family should have Attack up: {[v[k] for k in ('tom','grace','rose','deedee')]}")
     need(v['actor']=='tom',f"Tom is up after Deedee: {v['actor']}")
-    # Tom: Tarmac Porsche Transfer
-    pg.evaluate(S5_PREP); h0=s5(pg)['hp']; use(pg,'Tarmac Porsche Transfer'); caps+=burst(pg,4,330); wait_cmd(pg); pg.wait_for_timeout(300); v=s5(pg); caps.append(shot(pg))
+    # Tom: Million-Miler Widebody Flyover
+    pg.evaluate(S5_PREP); h0=s5(pg)['hp']; use(pg,'Million-Miler Widebody Flyover'); caps+=burst(pg,4,330); wait_cmd(pg); pg.wait_for_timeout(300); v=s5(pg); caps.append(shot(pg))
     need('high_beams' in v['tom'] and 'High Beams' in v['chips'][1],f"High Beams should be on Tom with its chip: {v['tom']} {v['chips'][1]}")
     need(v['hp']<h0,'the Porsche should hurt the boss')
     # Rose: Don't Tell Mom
@@ -693,7 +692,7 @@ def stage5(pg,lab):
     # Deedee's Scrub on the Drenched boss: Hydro-Slip! and Spotless Floor's extra pip
     if turn_of(pg,'deedee',S):
         pg.evaluate("()=>{ const F=B3.F,f=F.foes[0]; if(!f.st.drenched) b3AddStatus(F,f,'drenched',{src:F.party[3]}); f.pips=f.maxPips; f.pipLock=false; F.party[3].used={}; b3ViewSync(); b3Render(); }")
-        p0=s5(pg)['pips']; use(pg,'"Hand Me My Glasses" Scrub'); qk+=burst(pg,4,330); wait_cmd(pg); pg.wait_for_timeout(250); v=s5(pg); L=log(pg,30); qk.append(shot(pg))
+        p0=s5(pg)['pips']; use(pg,'"Lift Your Feet!" Vacuum Ram'); qk+=burst(pg,4,330); wait_cmd(pg); pg.wait_for_timeout(250); v=s5(pg); L=log(pg,30); qk.append(shot(pg))
         need('Deedee: Spotless Floor.' in L and v['pips']==p0-2,f"Spotless Floor: Hydro-Slip!'s pip and 1 more should come off ({p0} to {v['pips']}): {L[-300:]}")
     sheet(qk,5,os.path.join(OUT,'b3-s5-quirks.png'))
     pg.click('#b3-exit'); pg.wait_for_timeout(500)
@@ -701,14 +700,14 @@ def stage5(pg,lab):
     pg.evaluate("()=>{ toggleLayout(); }"); pg.wait_for_timeout(500); rot=pg.evaluate("()=>layout.rotated"); R=lambda f: f.rotate(90,expand=True) if rot else f; fr=[]
     pg.evaluate(S5_BOOK); start(pg,idx,{'seed':SEED},keep=True); wait_cmd(pg); pg.evaluate(POKE_ROWS); pg.evaluate(S5_PREP); pg.wait_for_timeout(300); fr.append(R(shot(pg)))
     pg.keyboard.press('KeyI'); pg.wait_for_timeout(300); fr.append(R(shot(pg))); pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
-    use(pg,'Colossal Diamond-Gold Dumpling','Rose'); fr+=[R(f) for f in burst(pg,2,400)]
+    use(pg,'Ultra-Rare Golden Squishy Share','Rose'); fr+=[R(f) for f in burst(pg,2,400)]
     pg.wait_for_function("()=>window.__LE.battle.state==='command'&&B3.actor&&B3.ui==='deck'&&!!b3Granted()",timeout=20000); pg.wait_for_timeout(300); v=s5(pg); f=R(shot(pg)); f.save(os.path.join(OUT,'b3-s5-free-landscape.png')); fr.append(f)
     need(v['actor']=='rose' and v['free']=='Free for Rose',f"landscape: the free Skill list should open for Rose: {v['actor']} '{v['free']}'")
     vis=pg.evaluate("()=>{ const h=document.querySelector('#b3-list .bdg'),b=document.getElementById('battle').getBoundingClientRect(),r=h.getBoundingClientRect(); return r.width>0&&r.height>0&&r.top>=b.top-1&&r.bottom<=b.bottom+1&&r.left>=b.left-1&&r.right<=b.right+1; }")
     need(vis,'landscape: the Free badge is not inside the screen')
     pick_row(pg,'Chocolate Sharesies'); aim(pg,None); fr+=[R(f) for f in burst(pg,3,400)]; wait_cmd(pg); pg.wait_for_timeout(250)
     need(s5(pg)['actor']=='deedee','landscape: the turn order should carry on with Deedee after the free Skill')
-    pg.evaluate(S5_PREP); use(pg,'Fifty-Year Dust Tsunami'); fr+=[R(f) for f in burst(pg,3,400)]; wait_cmd(pg); pg.wait_for_timeout(250); fr.append(R(shot(pg)))
+    pg.evaluate(S5_PREP); use(pg,'Power-Washer Suds Tsunami'); fr+=[R(f) for f in burst(pg,3,400)]; wait_cmd(pg); pg.wait_for_timeout(250); fr.append(R(shot(pg)))
     pg.click('#b3-exit'); pg.wait_for_timeout(500)
     if pg.evaluate("()=>splash.mode")!='lab' or pg.evaluate("()=>B3.active"): fails.append(S+'landscape: EXIT did not go back to the list')
     sheet(fr,4,os.path.join(OUT,'b3-s5-land.png'))
@@ -756,9 +755,9 @@ def stage5b(pg,lab,landscape=False):
     need(v['intent'] is None and v['viewAim'] is None and not any(v['cards']),f"the boss's turn spends what it showed, on the field and the cards: {v['intent']} {v['cards']}")
     if landscape:
         sheet(caps,3,os.path.join(OUT,'b3-s5b-land.png'),scale=.6); return
-    # Winged Shell Lock-On, then the boss attacks into it
+    # "Hold On, It’s Paused!", then the boss attacks into it
     if not turn_of(pg,'tom',S): return
-    n0=len(s5b(pg)['acts']); use(pg,'Winged Shell Lock-On'); wait_cmd(pg); pg.wait_for_timeout(300); v=s5b(pg); caps.append(shot(pg))
+    n0=len(s5b(pg)['acts']); use(pg,'"Hold On, It’s Paused!"'); wait_cmd(pg); pg.wait_for_timeout(300); v=s5b(pg); caps.append(shot(pg))
     need('winged_shell' in v['foe'],f"the shell should be on the boss: {v['foe']}")
     for _ in range(8):
         v=s5b(pg)
@@ -784,7 +783,7 @@ def stage5b(pg,lab,landscape=False):
     need(v['pips']<=p0-2 or v['pips']==0,f"Konami Code should take 2 Composure pips off the boss: {p0} to {v['pips']}")
     sheet(caps,4,os.path.join(OUT,'b3-s5b.png'),scale=.55)
 S5C_BOOK="""()=>{ const B=b3LabReset(5),Q={rose:['mint_condition_backup','emergency_stuffy_swap'],deedee:['first_ring_pickup','warm_beats_cold']};
-  for(const id of ['rose','deedee']) b3SetMain(id,B[id],B[id].pocket);
+  for(const id of ['rose']) b3SetMain(id,B[id],B[id].pocket);   // v12.1: Registered Nut is Deedee's first Vibe now, so only Rose changes her Main
   for(const id in Q) Q[id].forEach((q,i)=>b3SetQuirk(id,B[id],i,q)); b3LabSave(); return Object.keys(Q).map(id=>B[id].main+':'+B[id].quirks.join('+')); }"""
 def s5c(pg): return pg.evaluate("""()=>{ const F=B3.F,P={}; for(const p of F.party) P[p.id]=p; const f=F.foes[0];
   return {shield:F.party.map(p=>(p.shields||[]).reduce((a,x)=>a+x.amt,0)),fort:F.party.map(p=>!!p.st.pillow_fort),jacket:F.party.map(p=>!!p.st.jacket),
@@ -807,7 +806,7 @@ def stage5c(pg,lab,landscape=False):
     if not landscape: R(shot(pg)).save(os.path.join(OUT,'b3-s5c-citadel-portrait.png'))
     need(all(x>0 for x in v['shield']) and all(v['fort']),f"Citadel should put a shield and a pillow fort on all four: {v['shield']} {v['fort']}")
     if not turn_of(pg,'deedee',S): return
-    use(pg,'"Bring a Jacket!" Ward'); wait_cmd(pg); pg.wait_for_timeout(500); v=s5c(pg); caps.append(R(shot(pg)))
+    use(pg,'Warm-Blanket Triage Ward'); wait_cmd(pg); pg.wait_for_timeout(500); v=s5c(pg); caps.append(R(shot(pg)))
     need(sum(v['jacket'])==2,f"the Ward should put a jacket on exactly two family members: {v['jacket']}")
     if not turn_of(pg,'rose',S): return
     use(pg,'Lamby Launch'); wait_cmd(pg); pg.wait_for_timeout(500); v=s5c(pg); caps.append(R(shot(pg)))
@@ -1040,8 +1039,8 @@ def stage10(pg,lab,landscape=False):
     pg.evaluate("()=>{ B7.speed=1; }")
     start(pg,lab.index('new10'),{'seed':SEED}); wait_cmd(pg); pg.evaluate(S5_PREP); pg.wait_for_timeout(300)
     names=pg.evaluate("()=>B3.F.party.map(p=>p.id)"); need(sorted(names)==['amy','justin','olivia','tom'],f'the stage 10 party is Tom, Amy, Justin and Olivia: {names}')
-    vib=pg.evaluate("()=>B3.F.party.map(p=>p.id+':'+p.vibe+'/'+(p.pocket||''))"); need(any(v.startswith('amy:amy_fitness/amy_classroom') for v in vib) and any(v.startswith('justin:justin_basement/justin_wire') for v in vib) and any(v.startswith('olivia:olivia_rope/olivia_mom') for v in vib),f'each of them has their Sig 1 Main and Sig 2 Pocket: {vib}')
-    for who_,trait,sk in (('amy','Workout Streak','Burpee Blitz'),('justin','Load-Bearing Swing','Demo-Day Prybar'),('olivia','Unbroken Rhythm','Criss-Cross Double-Under')):
+    vib=pg.evaluate("()=>B3.F.party.map(p=>p.id+':'+p.vibe+'/'+(p.pocket||''))"); need(any(v.startswith('amy:amy_classroom/amy_fitness') for v in vib) and any(v.startswith('justin:justin_basement/justin_wire') for v in vib) and any(v.startswith('olivia:olivia_news/olivia_mom') for v in vib),f'each of them has their Sig 1 Main and Sig 2 Pocket: {vib}')
+    for who_,trait,sk in (('amy','Check the Schedule','Burpee Blitz'),('justin','Load-Bearing Swing','Demo-Day Prybar'),('olivia','On The Record','Camera-Crew Spotlight')):   # v12.1: Classroom Boss and News Anchor are the first Vibes of Amy and Olivia now
         if not turn_of(pg,who_,S): return
         caps.append(R(shot(pg)))
         if not landscape: R(shot(pg)).save(os.path.join(OUT,f'b3-s10-{who_}-portrait.png'))
@@ -1140,7 +1139,7 @@ def stage21(pg,lab,landscape=False):
         if who(pg)=='tom': break
         pg.evaluate("()=>{ const p=b3Auto(B3.F,B3.actor); b3Commit(p.skill,p.target); }"); wait_cmd(pg); pg.wait_for_timeout(200)
     need(who(pg)=='tom',"never reached Tom's turn")
-    f=pg.evaluate("()=>{ const t=B3.F.party.find(p=>p.id==='tom'); return {vibe:t.vibe,lean:t.lean,traits:t.traits.length,basic:B3.deck.find(e=>e.grp==='basic').id,want:t.basic,groups:[...new Set(B3.deck.filter(e=>!e.ruckus&&e.grp!=='basic'&&e.grp!=='any').map(e=>e.grp))]}; }")
+    f=pg.evaluate("()=>{ const t=B3.F.party.find(p=>p.id==='tom'); return {vibe:t.vibe,lean:t.lean,traits:t.traits.length,basic:B3.deck.find(e=>e.grp==='basic').id,want:t.basic,groups:[...new Set(B3.deck.filter(e=>e.menu==='moves'&&!e.ruckus&&e.grp!=='basic'&&e.grp!=='any').map(e=>e.grp))]}; }")
     need(f['vibe']=='freelancer' and f['lean'] is None and f['traits']==3 and f['basic']==f['want']==other,f'the fight should use Casual Mode and the picked Basic: {f}')
     need(f['groups']==['pocket'],f'every Skill of a Freelancer comes through a Pocket Vibe: {f}')
     caps.append(R(shot(pg)))
@@ -1153,7 +1152,7 @@ def stage21(pg,lab,landscape=False):
         if pg.evaluate("()=>B3.ui")=='done': break
         pg.evaluate("()=>{ const p=b3Auto(B3.F,B3.actor); b3Commit(p.skill,p.target); }"); wait_cmd(pg,60000); pg.wait_for_timeout(120)
     won=pg.evaluate("()=>({over:B3.F.over,vp:b3LabBook().tom.vp,main:b3LabBook().tom.main})")
-    need(won['over']=='win' and won['main']=='freelancer' and set(won['vp'].values())=={800},f'the win should leave Casual Mode on and give it no Vibe Points: {won}')
+    need(won['over']=='win' and won['main']=='freelancer' and set(won['vp'].values())=={750},f'the win should leave Casual Mode on and give it no Vibe Points: {won}')
     pg.click('#b3-exit'); pg.wait_for_timeout(500)
     # back out: Primary on a real Vibe's card makes it Primary again
     pg.evaluate("()=>{ const el=document.getElementById('splash'); el.hidden=false; el.classList.remove('out'); splash.active=true; splashSetMode('lab'); m2OpenLab(); M2.who='tom'; m2Render(); }"); pg.wait_for_timeout(400)
@@ -1179,7 +1178,7 @@ def stage9b(pg,lab,landscape=False):
     pg.keyboard.press('KeyI'); pg.wait_for_timeout(300); txt=pg.evaluate("()=>document.getElementById('b3-sheet').innerText")
     need('Wet Clay to Stoneware' in txt and 'Coaster Policy' in txt and 'Kintsugi Gold Seam' in txt,f"TNB's list should name his Trait and both Quirks: {txt[:300]}")
     pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
-    names=pg.evaluate("()=>B3.deck.filter(e=>e.grp!=='basic'&&!e.ruckus).map(e=>e.name)"); need(all(n in names for n in ['Center the Bowl','Three-AM Kiln Firing','Grand Amphora Masterpiece']),f'the SKILLS list should hold his three Ceramicist Skills: {names}')
+    names=pg.evaluate("()=>B3.deck.filter(e=>e.grp!=='basic'&&!e.ruckus).map(e=>e.name)"); need(all(n in names for n in ['Center the Bowl','Three-AM Kiln Firing','Colossal Speckled-Clay Planter']),f'the SKILLS list should hold his three Ceramicist Skills: {names}')
     use(pg,'Center the Bowl','Grace'); wait_cmd(pg); pg.wait_for_timeout(500); v=s9b(pg); caps.append(R(shot(pg)))
     if not landscape: R(shot(pg)).save(os.path.join(OUT,'b3-s9b-bowl-portrait.png'))
     need(v['sh'][0] and v['sh'][0][0]['clay'],f"Center the Bowl should give Grace a clay shield: {v['sh']}")
@@ -1188,7 +1187,7 @@ def stage9b(pg,lab,landscape=False):
     need(any(x['glaze'] for x in v['sh'][0]) or not v['sh'][0],f"Kiln Firing should fire Grace's clay shield into Fired Glaze (or it was already used up): {v['sh'][0]}")
     need(all('kiln_glow' in st for st in v['st']),f"the whole family should have Kiln Glow: {v['st']}"); need('toasty' in v['foe'],f"the monster should be Toasty: {v['foe']}")
     if not turn_of(pg,'tnb',S): return
-    use(pg,'Grand Amphora Masterpiece'); wait_cmd(pg); pg.wait_for_timeout(500); v=s9b(pg); caps.append(R(shot(pg)))
+    use(pg,'Colossal Speckled-Clay Planter'); wait_cmd(pg); pg.wait_for_timeout(500); v=s9b(pg); caps.append(R(shot(pg)))
     if not landscape: R(shot(pg)).save(os.path.join(OUT,'b3-s9b-amphora-portrait.png'))
     need(any(h.startswith('amphora:party') for h in v['haz']) or 'Grand Amphora' in v['log'],f"the Grand Amphora should stand on the family's floor: {v['haz']}")
     for _ in range(8):

@@ -458,7 +458,7 @@ function vlChair(g,x,y,u,z,p){ p=vlP(p,{seatHeightPx:28,decreeBarks:3}); const H
   if(u>.4){ g.globalAlpha=a; for(let i=0;i<6;i++){ const t=vlClamp(((u-.4)*1.2+vlRnd(i)*.5)%1,0,1); g.globalAlpha=a*Math.sin(t*Math.PI); g.fillStyle=i%2?'#fef08a':'#86efac'; vlStar(g,cx+(vlRnd(i+6)-.5)*70*z,fy-sh-t*H*1.2,3*z,1*z,4,t*5); g.fill(); } g.globalAlpha=a; vlChev(g,cx-44*z,fy-sh-24*z,5*z,'#14b8a6',true); vlChev(g,cx-54*z,fy-sh-24*z,5*z,'#14b8a6',true); }   // party cleanse sparkles and the pull chevrons
   g.restore(); }
 
-// 35. Stadium Jumbotron Instant Replay Screen: { rewindAllyId, offenderEnemyId, rewindPct: .5 }
+// 35. Stadium Stubbed-Toe Halftime Roar Screen: { rewindAllyId, offenderEnemyId, rewindPct: .5 }
 // Draws on the foe (the offender): a jumbotron lowers from above on cables and plays an instant replay of the last hit, its scrub bar rewinding rewindPct of the way back with a rewind glyph; a beam of racket rings runs from the screen to the foe, whose -25% Def penalty shows over it.
 const VL_JUMBO_MS=2500;
 function vlJumbo(g,x,y,u,z,p){ p=vlP(p,{rewindAllyId:'',offenderEnemyId:'',rewindPct:.5}); const H=vlH(p,z), a=vlFade(u,.18), dn=vlEase(vlClamp(u/.2,0,1)), rp=vlClamp(+p.rewindPct||.5,.1,1), JW=150*z, JS=vpSize('jumbotron',JW), JH=JS.h||JW*.88, sx=VL_W*.5, jt=-JH-10*z+dn*(JH+16*z), tm=u*VL_JUMBO_MS/1000; g.save(); g.globalAlpha=a; g.lineWidth=2.4*z; g.lineJoin='round';

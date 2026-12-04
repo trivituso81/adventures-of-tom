@@ -31,17 +31,17 @@ module.exports=function(T) {
   const lost=(u,fn)=>{ const h=u.hp; fn(); return h-u.hp; };
 
   // ---------- 1. All six Vibes are complete, plain and clean ----------
-  for(const v of SIX) { const L=ladder(VIBES[v],5),un=L.filter(x=>!x.built||!x.open).map(x=>x.id);
-    ok(L.length===7&&!un.length,v+' is complete at Rank 5: '+J(un));
+  for(const v of SIX) { const L=ladder(VIBES[v],5),un=L.filter(x=>!x.soon&&(!x.built||!x.open)).map(x=>x.id);
+    ok(L.length===9&&!un.length,v+' is complete at Rank 5: '+J(un));
     ok(!VIBES[v].skills.some(s=>SOON[s])&&!VIBES[v].quirks.some(q=>QUIRKS[q].soon)&&!TRAITS[VIBES[v].trait].soon,v+': nothing is still a name only');
     for(const s of [VIBES[v].basic,...VIBES[v].skills]) ok(SK[s].desc&&SK[s].desc.length>40&&!/—/.test(SK[s].desc),s+' has a full plain description');
     for(const q of [TRAITS[VIBES[v].trait],...VIBES[v].quirks.map(x=>QUIRKS[x])]) ok(q.desc&&q.desc.length>30&&!/—/.test(q.desc+q.name),q.id+' has a full plain description'); }
   ok(bad0==='[]','the data check is clean with Amy, Justin and Olivia in: '+bad0);
-  ok(J(CAST.amy.vibes.slice(0,2))==='["amy_fitness","amy_classroom"]'&&J(CAST.justin.vibes.slice(0,2))==='["justin_basement","justin_wire"]'&&J(CAST.olivia.vibes.slice(0,2))==='["olivia_rope","olivia_mom"]','the three are in the cast with their two Sig Vibes');
+  ok(J(CAST.amy.vibes.slice(0,2))==='["amy_classroom","amy_fitness"]'&&J(CAST.justin.vibes.slice(0,2))==='["justin_basement","justin_wire"]'&&J(CAST.olivia.vibes.slice(0,2))==='["olivia_news","olivia_mom"]','the three are in the cast with their two Sig Vibes');
   ok(!CAST.amy.late&&!CAST.justin.late&&!CAST.olivia.late,'none of the three is a late joiner');
   ok(['refresh','prybar'].every(k=>typeof OPS[k]==='function'),'the two new ops are built');
   ok(typeof CUSTOM.muscleMemory==='string','Muscle Memory is a one-off switch');
-  ok(Object.keys(SK).filter(k=>SIX.includes(SK[k].vibe)).length===SIX.length*4,'24 Skill rows (4 per Vibe) exist for the six Vibes');
+  ok(Object.keys(SK).filter(k=>SIX.includes(SK[k].vibe)).length===SIX.length*6&&Object.keys(SK).filter(k=>SIX.includes(SK[k].vibe)&&!SK[k].soon).length===SIX.length*4,'36 Skill rows (6 per Vibe: 4 built, 2 SOON) exist for the six Vibes (v12.1: was 4 per Vibe)');
 
   // ---------- 2. Amy: Fitness Queen ----------
   const FQ={amy:{main:'amy_fitness',quirks:['walk_it_off_hydrate','active_recovery']}};
@@ -89,9 +89,9 @@ module.exports=function(T) {
   // ---------- 3. Amy: Classroom Boss ----------
   const CB={amy:{main:'amy_classroom',quirks:['good_try_margin_note','never_late_once']}};
   noCrit(()=>{ const {F,amy,f0}=mk(CB,'bigone'); F.turnLog=['f0']; beginTurn(F,f0,[]);
-    ok(f0.st.detention&&f0.st.detention.n===2,'a monster that acts twice before the family acts gets Detention for 2 turns');
-    near(stat(f0,'atk')/f0.atk,.8,.0001,'Detention is 20% less Attack: '+stat(f0,'atk')/f0.atk);
-    const m=mk(CB,'bigone'); m.F.turnLog=['f0','p1']; beginTurn(m.F,m.f0,[]); ok(!m.f0.st.detention,'no Detention when a family member acted in between');
+    ok(f0.st.detention&&f0.st.detention.n===2,'a monster that acts twice before the family acts gets Redirected for 2 turns');
+    near(stat(f0,'atk')/f0.atk,.8,.0001,'Redirected is 20% less Attack: '+stat(f0,'atk')/f0.atk);
+    const m=mk(CB,'bigone'); m.F.turnLog=['f0','p1']; beginTurn(m.F,m.f0,[]); ok(!m.f0.st.detention,'no Redirected when a family member acted in between');
     const k=mk(CB,'mudling'); k.F.turnLog=['f0','f1']; beginTurn(k.F,k.f0,[]); ok(!!k.f0.st.detention,'another monster in between does not break it: the family still has not acted');
     const q=mk(CB,'bigone'); beginTurn(q.F,q.f0,[]); ok(!q.f0.st.detention,'a monster’s first turn gets none'); });
   noCrit(()=>{ const {F,amy,f0}=mk(CB); add(F,f0,'jitterflight',{src:f0}); add(F,f0,'giddyup',{src:f0}); amy.pep=6;
@@ -248,7 +248,7 @@ module.exports=function(T) {
     ok(b.olivia.counters.momprep===1,'the Mom Prep is spent (the turn that follows builds 1): '+b.olivia.counters.momprep); ok(b.tom.pep===1,'at 3 Mom Prep the family member with the least Pep gets 1: '+b.tom.pep);
     ok(a.tom.pep>=a.tom.pep&&!(a.F.party.some(p=>p!==a.olivia&&p.pep!==RULES.pep.start&&p.pep!==a.tom.pep)),'without it nobody gets the Pep'); });
   noCrit(()=>{ const {F,olivia,tom,f0}=mk(WM); olivia.pep=10; go(F,olivia,'cool_mist_humidifier',olivia.key);
-    ok(F.party.every(p=>p.st.cool_mist&&p.st.cool_mist.n===2)&&F.foes.every(f=>f.st.drenched),'Cool-Mist Humidifier: the family is misted for 2 turns and every monster is Drenched');
+    ok(F.party.every(p=>p.st.cool_mist&&p.st.cool_mist.n===2)&&F.foes.every(f=>f.st.drenched),'Organic Juice-Box Bomb: the family is misted for 2 turns and every monster is Drenched');
     const M=r=>mods(tom,'reduce',r).coolMist||0; near(M({c:{tags:['projectile']}}),.25,.0001,'25% less from a thrown act'); near(M({c:{tags:['aoe']}}),.25,.0001,'and from an act on everyone'); ok(M({c:{tags:['melee']}})===0&&M({})===0,'but not from a melee hit'); });
   noCrit(()=>{ const a=mk(WM),b=mk({olivia:{main:'olivia_mom',quirks:['childproofed_locks']}}); const w=(m,S)=>moveRec(m.F,m.olivia,SK[S]);
     near(w(a,'diaper_bag_snack_drop')/w(b,'diaper_bag_snack_drop'),.8,.0001,'Nap-Window Efficiency: a Support Skill waits 20% less: '+w(a,'diaper_bag_snack_drop')+' vs '+w(b,'diaper_bag_snack_drop'));

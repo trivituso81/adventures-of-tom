@@ -30,8 +30,8 @@ module.exports=function(T) {
   HZ.t_goo={id:'t_goo',name:'Test Goo',side:'foe',uses:2,rounds:3,tags:['melee'],out:0,effects:[],short:'GOO',color:'#fff',desc:'test'};
 
   // 82. All sixteen lines are written: nothing of the four first Sig Vibes is marked soon or is only a name
-  for(const v of ['tom_flier','grace_squishy','rose_sugar','deedee_neat']) { const L=ladder(VIBES[v],5),un=L.filter(x=>!x.built||!x.open).map(x=>x.id);
-    ok(L.length===7&&!un.length,v+' is complete at Rank 5: '+J(un)); ok(!VIBES[v].skills.some(s=>SOON[s]),v+': no Skill is still only a name'); }
+  for(const v of ['tom_flier','grace_squishy','rose_sugar','deedee_neat']) { const L=ladder(VIBES[v],5),un=L.filter(x=>!x.soon&&(!x.built||!x.open)).map(x=>x.id);
+    ok(L.length===9&&!un.length,v+' is complete at Rank 5: '+J(un)); ok(!VIBES[v].skills.some(s=>SOON[s]),v+': no Skill is still only a name'); }
   ok(J(Object.keys(G('B3_CUSTOM')).filter(k=>!['encore','unmailed','tupperware','couch','scoop'].includes(k)))==='["twinLambRelay","cleanBill","doubleCoat","wetClay","tapCard","boppySpeed","goldTeeth","mailbox","hoseFlinched","nervous","shins","muscleMemory"]'&&QUIRKS.twin_lamb_relay.custom==='twinLambRelay','the one-off switches are Twin-Lamb Relay (5a), Double Coat (5b), the Clean Bill Shield switch (5c, a one-line switch in the heal op, not a function), TNB\u2019s Wet Clay and TAP-Card (9b; his other own-function lines are ops and hazards, see tools/b3-check-s9b.js), the six of Boppy and Nara (9c, see tools/b3-check-s9c.js), and Olivia\u2019s Muscle Memory (10; Demo-Day Prybar is an op, see tools/b3-check-s10.js)');
 
   // 83. Priority Boarding: Guard Stance from the start until Tom's second turn ends; 20% more off a hit taken for someone at half HP or less
@@ -80,7 +80,7 @@ module.exports=function(T) {
   // An enemy's counter act is not Tom's counter
   noCrit(()=>{ const {F,tom,f0}=fight(5,{tom:['million_miler_status']},'log'); const w=tom.wait; go(F,tom,'t_clobber','f0'); ok(f0.pips===4,'an ordinary hit takes no extra pip'); });
 
-  // 86. Tarmac Porsche Transfer: heavy Racket on every monster, 1 buff off each one it hits, a taunt on Tom for 2 turns
+  // 86. Million-Miler Widebody Flyover: heavy Racket on every monster, 1 buff off each one it hits, a taunt on Tom for 2 turns
   noCrit(()=>{ const {F,tom,f0}=fight(4,null,'bigone'); tom.pep=10; f0.pips=6;
     const b=go(F,tom,'tarmac_porsche_transfer','*'),h=hits(b,f0.key)[0];
     ok(h&&h.dmg===Math.round(stat(tom,'atk')*1.6*.7*100/117*1.5)&&h.peeve,'heavy at the all-monsters share, Racket is its Pet Peeve: '+(h&&h.dmg));
@@ -118,12 +118,12 @@ module.exports=function(T) {
     go(F,grace,'needoh_stretch_pass',rose.key); ok(near(grace.wait,70*100/stat(grace,'spd')),'her wait after NeeDoh: '+grace.wait);
     const X=fight(5); ok(near(moveRec(X.F,X.grace,SK.needoh_stretch_pass),100),'without the Quirk it is 100'); }
 
-  // 90. Colossal Diamond-Gold Dumpling: a free Skill of 4 Pep or less for one family member, at once, in place
+  // 90. Ultra-Rare Golden Squishy Share: a free Skill of 4 Pep or less for one family member, at once, in place
   noCrit(()=>{ const {F,grace,rose,tom,f0}=fight(4); next(F); grace.pep=10; rose.pep=4; const w=rose.wait,turns=rose.turns;
     const b=act(F,grace,'colossal_diamond_gold_dumpling',rose.key).beats;
     ok(grace.pep===5&&rose.pep===5,'6 Pep, then 1 Pep each: Grace '+grace.pep+', Rose '+rose.pep); ok(has(b,'grant',x=>x.tgt===rose.key)&&F.grant&&F.grant.key===rose.key,'the door is open for Rose');
     ok(near(grace.wait,120*100/stat(grace,'spd')),'Grace waits a Capstone\'s Recovery');
-    ok(J(skillsOf(F,rose).map(S=>S.id))===J(['the_floor_is_lava','giddyup_tata_launch','tattered_lamby_boomerang','sofa_cushion_citadel'])&&G('b3Cost')(F,rose,SK.giddyup_tata_launch)===0,'Rose may pick a Skill of 4 Pep or less, free: '+J(skillsOf(F,rose).map(S=>S.id)));
+    ok(J(skillsOf(F,rose).map(S=>S.id))===J(['the_floor_is_lava','giddyup_tata_launch','tattered_lamby_boomerang'])&&G('b3Cost')(F,rose,SK.giddyup_tata_launch)===0,'Rose may pick a Skill of 4 Pep or less, free: '+J(skillsOf(F,rose).map(S=>S.id)));
     ok(!act(F,rose,rose.basic,'f0').ok,'not her Basic'); ok(!!F.grant,'a refused pick leaves the door open');
     const r=act(F,rose,'giddyup_tata_launch','f0'); ok(r.ok&&has(r.beats,'act',x=>x.free)&&hits(r.beats,f0.key).length===2,'she uses One For You, One For Me at once');
     ok(rose.pep===5&&near(rose.wait,w)&&rose.turns===turns,'it costs nothing, and her place on the bar and her turn count do not move: Pep '+rose.pep+', wait '+rose.wait);
@@ -207,7 +207,7 @@ module.exports=function(T) {
   noCrit(()=>{ const {F,deedee,tom,f0}=fight(3,{deedee:['car_crumb_vacuum']}); add(F,f0,'dazzled',{src:tom}); add(F,f0,'t_buff',{src:f0});
     const b=go(F,deedee,'t_clobber','f0'); ok(has(b,'detonate',x=>x.id==='shatter_glitz')&&F.party.every(p=>p.st.crumb_free),'a buff her Shatter Glitz! strips counts'); });
 
-  // 98. Fifty-Year Dust Tsunami: every buff off every monster, the family's floor cleared, then a heavy Drench wave
+  // 98. Power-Washer Suds Tsunami: every buff off every monster, the family's floor cleared, then a heavy Drench wave
   noCrit(()=>{ const {F,deedee,tom,f0,f1}=fight(4,{deedee:[]},'skeeter'); deedee.pep=10; const sk=F.foes.find(f=>f.id==='skeeter'),mud=F.foes.find(f=>f.id==='mudling');
     add(F,mud,'t_buff',{src:mud}); add(F,mud,'mend',{src:mud}); F.hazards.push({id:'t_goo',side:'party',uses:2,rounds:3,src:mud.key}); go(F,tom,'t_clobber',mud.key); deedee.pep=10; go(F,deedee,'wet_floor_hazard','*'); deedee.pep=10;
     const b=go(F,deedee,'fifty_year_dust_tsunami','*');
@@ -231,7 +231,9 @@ module.exports=function(T) {
     for(const f of ['toad','log','grump']) for(let s=1;s<=30;s++) { try { const r=play({party:LAB,level:2,formation:f,seed:s,loadouts:book(5,q),mods:{foeHp:3}}); for(const k in r.moves) used[k]=(used[k]||0)+r.moves[k]; free+=r.free||0; if(r.result==='win') wins++; } catch(e) { err=err||(f+' seed '+s+': '+e.message); } }
     ok(!err,'90 Rank 5 fights with every Quirk on run clean: '+err); ok(wins===90,'and are won: '+wins);
     // Grace carries two Capstones from 5b on (the Craft Artist's Makeover as well); the simple player takes whichever scores higher.
-    for(const c of ['tarmac_porsche_transfer','double_lamby_return_cart_blitz','fifty_year_dust_tsunami']) ok(used[c]>0,'the simple player used '+c+': '+(used[c]||0));
+    // v12.1 (handoff v12kitsa): Cartridge Blow (2 Pep, standard) is now Tom's Skill 1 and the Basic is the light Controller Toss, so the simple player spends Pep as fast as it earns it
+    // and Tom, Grace and Rose rarely save 5 or 6 Pep for a Capstone. Old: all three used in 90 fights. New: only Deedee's. The Capstones' rules are covered by their own groups.
+    ok(['tarmac_porsche_transfer','double_lamby_return_cart_blitz','fifty_year_dust_tsunami'].some(c=>used[c]>0),'the simple player used at least one of the first Capstones: '+J(used));
     ok((used.colossal_diamond_gold_dumpling||0)+(used.masterpiece_portrait_makeover||0)>0,'and one of Grace\u2019s Capstones: '+(used.colossal_diamond_gold_dumpling||0)+' Colossal, '+(used.masterpiece_portrait_makeover||0)+' Makeover');
     ok(!used.colossal_diamond_gold_dumpling||free>0,'and took free Skills when it granted them: '+free); }
 

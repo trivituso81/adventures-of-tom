@@ -17,8 +17,8 @@ module.exports=function(T) {
   const go=(F,u,skill,key)=>{ F.acting=u; const r=act(F,u,skill,key); if(!r.ok) throw new Error('test move refused: '+skill+': '+r.why); return r.beats; };
 
   // 1. Both Vibes of both newcomers are complete, with plain descriptions; the data check is clean
-  for(const v of ['nara_pup','nara_guard','boppy_dep','boppy_pepper']) { const L=ladder(VIBES[v],5),un=L.filter(x=>!x.built||!x.open).map(x=>x.id);
-    ok(L.length===7&&!un.length,v+' is complete at Rank 5: '+J(un));
+  for(const v of ['nara_pup','nara_guard','boppy_dep','boppy_pepper']) { const L=ladder(VIBES[v],5),un=L.filter(x=>!x.soon&&(!x.built||!x.open)).map(x=>x.id);
+    ok(L.length===9&&!un.length,v+' is complete at Rank 5: '+J(un));
     ok(!VIBES[v].skills.some(s=>SOON[s])&&!(VIBES[v].quirks||[]).some(q=>QUIRKS[q].soon)&&!TRAITS[VIBES[v].trait].soon,v+': nothing is still a name only');
     for(const s of [VIBES[v].basic,...VIBES[v].skills]) ok(SK[s].desc&&SK[s].desc.length>40&&!/—/.test(SK[s].desc),s+' has a full plain description'); }
   ok(bad0==='[]','the data check is clean with Nara and Boppy in: '+bad0);

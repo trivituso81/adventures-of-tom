@@ -16,7 +16,7 @@ const B3_HOOKS=['battleStart','roundStart','turnStart','actionDeclared','beforeH
 //            (once a round) or 'battle' (once a fight), per holder; 'roundAll': once a round for every holder together (a banner on two monsters)
 //   limitKey a name two listeners share, so one `limit` counts both of them (Creative Mess, New Game Plus)
 //   answer   'putter' (a status's reaction): the answer is the one who put the status on, aimed at the one carrying it
-//            (Winged Shell Lock-On: Tom's shell slams the monster, the monster does not answer itself)
+//            ("Hold On, It’s Paused!": Tom's shell slams the monster, the monster does not answer itself)
 //   react    true: the effects run as a REACTION after the action that set them off has finished (a ward's answer, a counter).
 //            The holder is the attacker of the reaction and `to:'attacker'` aims at the unit that set it off.
 //            A reaction shares the `reacted` record of the action that set it off, so an "once per action" answer cannot be
@@ -55,7 +55,7 @@ const B3_HOOKS=['battleStart','roundStart','turnStart','actionDeclared','beforeH
 // Stage 19 (third Vibes): B3_LOW_HP is the share of Max HP under which a family member is "low" (`allyBelowHp` fires once as they cross it).
 //   tgtOther     the event's target is not the holder.  hurtOver:X  the hit took X of the target's Max HP or more and no shield soaked any of it (with
 //   orCrit:true a crit counts too: The Rivituso Rule).  skillVibe:'<id>'  the move in progress belongs to that Vibe (Whopper Tally builds on every Angler move).
-//   peeveHit  the hit's flavor is one of the target's Pet Peeves (Inverted Pyramid).  notPeeveHit  it is not (a hit with no flavor does not count).  tgtWeak  the target is slower than the holder or carries a debuff (Scream King).
+//   peeveHit  the hit's flavor is one of the target's Pet Peeves (Inverted Pyramid).  notPeeveHit  it is not (a hit with no flavor does not count).  tgtWeak  the target is slower than the holder or carries a debuff (Pizza King).
 //   cooldown:N  once it has gone off it cannot go off again for N rounds (Eyes in the Back of Her Head).  crossed  the bar move carried the unit past a round divider (Home-Field Advantage).
 const B3_LOW_HP=.35;
 const B3_LISTEN_IF=['pushed','crossed','srcCrit','fromParty','tgtOther','hurtOver','orCrit','skillVibe','peeveHit','tgtWeak','cooldown','crossed','ids','flavor','multiHit','landed','targetPrime','pepAtLeast','kinds','tgtFoe','attacks','every','shieldBy','tgtAlly','pushed','byAlly','tgtBoss',

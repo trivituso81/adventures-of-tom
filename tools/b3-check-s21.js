@@ -37,7 +37,7 @@ module.exports=function(T) {
     ok(K.main===FREE&&K.lean===null&&K.rank===RANK5&&K.row==='front'&&rowOf(L)==='front',id+': no Lean, Rank '+RANK5+', Front row');
     ok(J(K.traits)===J(ids.map(v=>VIBES[v].trait)),id+': all of the member\'s Traits are on: '+J(K.traits));
     ok(K.basic===basicA,id+': the kit\'s Basic is the chosen one');
-    const own=ids.flatMap(v=>VIBES[v].skills),fromPockets=[L.pocket,L.pocket2].flatMap(v=>VIBES[v].skills.filter(s=>SK[s]));
+    const own=ids.flatMap(v=>VIBES[v].skills),fromPockets=[L.pocket,L.pocket2].flatMap(v=>VIBES[v].skills.filter(s=>SK[s]&&!SK[s].soon));
     ok(K.skills.every(s=>fromPockets.includes(s))&&K.skills.length===fromPockets.length&&J(K.pocketSkills)===J(K.skills),id+': every Skill comes through a Pocket Vibe, none of Freelancer\'s own: '+K.skills.length+' of '+fromPockets.length);
     const third=ids.find(v=>v!==L.pocket&&v!==L.pocket2);
     ok(!K.skills.some(s=>VIBES[third].skills.includes(s)),id+': the Vibe left out brings no Skill');

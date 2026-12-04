@@ -9,7 +9,7 @@ B3_CAST.justin={id:'justin',name:'Justin',vibes:['justin_basement','justin_wire'
 // ---------------------------------------------------------------- Basement Boss (first Sig Vibe) ----------------------------------------------------------------
 B3_VIBES.justin_basement={id:'justin_basement',owner:'justin',name:'Basement Boss',sig:1,lean:'guard',
   subtitles:['Stud Finder','Drywall Pro','Master Gut-Renovator'],
-  trait:'load_bearing_swing',basic:'stud_finder_beep_and_knock',skills:['demo_day_prybar','hang_fresh_drywall','dropped_screw_toolbox_punt'],
+  trait:'load_bearing_swing',basic:'stud_finder_beep_and_knock',skills:['laser_level_chalk_snap','demo_day_prybar','shop_vac_sawdust_blast','hang_fresh_drywall','dropped_screw_toolbox_punt'],
   quirks:['measure_twice_cut_once','store_bought_bread_peace_offering'],counter:null};
 // Load-Bearing Swing: a Clobber move leaves him waiting 15% longer (the `skillFlavor` condition on a Recovery mod), and once a round a
 // Clobber hit on a monster that is shielded, or whose Defense is at least his own, knocks 1 extra pip off it (my call: "high-Def" is
@@ -25,13 +25,13 @@ B3_SKILLS.stud_finder_beep_and_knock={id:'stud_finder_beep_and_knock',vibe:'just
 // Demo-Day Prybar: a standard Clobber hit that first rips every shield and Guard Stance off the monster (so nothing soaks or softens it), then
 // blasts the broken barrier's value at the monsters standing next to it as Clobber splash. A shield's value is what it had left; a Guard
 // Stance's is 25% of the damage the hit did. With no barrier it is a plain standard hit. Broken shields set off "shield broken" listeners.
-B3_SKILLS.demo_day_prybar={id:'demo_day_prybar',vibe:'justin_basement',slot:'s1',name:'Demo-Day Prybar',pep:3,flavor:['clobber'],power:'standard',hits:1,
+B3_SKILLS.demo_day_prybar={id:'demo_day_prybar',vibe:'justin_basement',slot:'s2',name:'Demo-Day Prybar',pep:3,flavor:['clobber'],power:'standard',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'prybar'}],line:null,
   short:'Rips off its shields, then hits it and the ones beside it.',
   desc:'A standard Clobber hit that rips every shield and Guard Stance off the monster first. What they were worth blasts into the monsters next to it as Clobber splash.'};
 // Hang Fresh Drywall: the 2 family members next to Justin each get a wall that halves the next 2 melee or thrown hits aimed at them
 // (the status field `hits`, engine/b3-resolve.js b3WearDown). It lasts at most 3 turns if nobody tests it (my call).
-B3_SKILLS.hang_fresh_drywall={id:'hang_fresh_drywall',vibe:'justin_basement',slot:'s2',name:'Hang Fresh Drywall',pep:4,flavor:['support'],power:0,hits:0,
+B3_SKILLS.hang_fresh_drywall={id:'hang_fresh_drywall',vibe:'justin_basement',slot:'s4',name:'Hang Fresh Drywall',pep:4,flavor:['support'],power:0,hits:0,
   target:'adjacent_allies',tags:[],composure:0,effects:[{op:'status',id:'drywall',to:'target'}],line:null,
   short:'A wall halves the next 2 hits on the family beside Justin.',
   desc:'Justin screws up a wall in front of the 2 family members next to him. It cuts the next 2 melee or thrown hits on each of them in half.'};
@@ -55,7 +55,7 @@ B3_QUIRKS.store_bought_bread_peace_offering={id:'store_bought_bread_peace_offeri
 // ---------------------------------------------------------------- Live Wire (second Sig Vibe) ----------------------------------------------------------------
 B3_VIBES.justin_wire={id:'justin_wire',owner:'justin',name:'Live Wire',sig:2,lean:'striker',
   subtitles:['Flashlight Holder','Copper-Banner Pro','High-Voltage Grid Wizard'],
-  trait:'live_circuit',basic:'voltage_tester_poke',skills:['dont_touch_the_copper_banner','main_breaker_flip','flashlight_block_rewire'],
+  trait:'live_circuit',basic:'voltage_tester_poke',skills:['zip_tie_cable_bundle','dont_touch_the_copper_banner','work_lamp_floodlight_sweep','main_breaker_flip','flashlight_block_rewire'],
   quirks:['rubber_soled_workboots','rare_heart_emoji_text'],counter:null};
 // Live Circuit: a monster Justin hits while it is Dazzled or Drenched becomes Wired for 2 turns (the Prime the hit itself set off counts). A hit
 // on a monster that was already Wired arcs 30% of the damage the action did to it, as Razzle, to every other monster (once per action
@@ -71,14 +71,14 @@ B3_SKILLS.voltage_tester_poke={id:'voltage_tester_poke',vibe:'justin_wire',slot:
 // "Don't Touch the Copper!" Banner: a light Razzle hit (my call, as for the Four-Tab Binder) and a copper banner strung between the monster and
 // the one standing next to it (the lower slot, if both sides have one) for 2 monster turns. Once a round, when either loses Composure the other
 // loses 1 pip too (`limit:'roundAll'`: the banner as a whole, not each monster).
-B3_SKILLS.dont_touch_the_copper_banner={id:'dont_touch_the_copper_banner',vibe:'justin_wire',slot:'s1',name:'“Don’t Touch the Copper!” Banner',pep:3,flavor:['razzle'],power:'light',hits:1,
+B3_SKILLS.dont_touch_the_copper_banner={id:'dont_touch_the_copper_banner',vibe:'justin_wire',slot:'s2',name:'“Don’t Touch the Copper!” Banner',pep:3,flavor:['razzle'],power:'light',hits:1,
   target:'foe',tags:[],composure:0,
   effects:[{op:'damage'},{op:'status',id:'copper_link',to:'target'},{op:'status',id:'copper_link',to:'targetNeighbor'}],line:null,
   short:'Light hit. Links two monsters to lose Composure together.',
   desc:'A light Razzle hit, and a light-up copper banner strung between the monster and the one next to it for 2 turns. Once a round, when one of them loses Composure, the other loses 1 pip too.'};
 // Main Breaker Flip: a heavy Razzle hit that cancels a wound-up act (the `interrupt` op) and blacks the monster out for 1 turn: its counter acts
 // (its passives) do not answer. Composure: 1 pip printed; the Pet Peeve pip and a Detonation's own pips add to it as for every Skill (cap 3).
-B3_SKILLS.main_breaker_flip={id:'main_breaker_flip',vibe:'justin_wire',slot:'s2',name:'Main Breaker Flip',pep:4,flavor:['razzle'],power:'heavy',hits:1,
+B3_SKILLS.main_breaker_flip={id:'main_breaker_flip',vibe:'justin_wire',slot:'s4',name:'Main Breaker Flip',pep:4,flavor:['razzle'],power:'heavy',hits:1,
   target:'foe',tags:[],composure:1,effects:[{op:'damage'},{op:'interrupt',to:'target'},{op:'status',id:'blackout',to:'target'}],line:null,
   short:'Heavy hit. Stops its wind-up and knocks 1 Composure off.',
   desc:'A heavy Razzle hit and a blackout. The monster loses an attack it was winding up, and for 1 turn its counter attacks cannot answer. Knocks 1 Composure pip off.'};
@@ -103,7 +103,7 @@ B3_QUIRKS.rare_heart_emoji_text={id:'rare_heart_emoji_text',vibe:'justin_wire',n
 // ---------------------------------------------------------------- Armchair Ref (third Vibe, stage 19; sig 0) ----------------------------------------------------------------
 B3_VIBES.justin_ref={id:'justin_ref',owner:'justin',name:'Armchair Ref',sig:0,lean:'tempo',
   subtitles:['Couch Heckler','Replay Judge','Hall-of-Fame Whistleblower'],
-  trait:'are_you_blind_ref',basic:'couch_side_boo',skills:['flag_on_the_play','giant_dad_sneeze','jumbotron_instant_replay'],
+  trait:'are_you_blind_ref',basic:'couch_side_boo',skills:['flag_on_the_play','two_minute_warning_whistle','bleacher_heckle_wave','giant_dad_sneeze','jumbotron_instant_replay'],
   quirks:['home_field_advantage','unmailed_invitations'],counter:null};
 // "ARE YOU BLIND, REF?!": a monster's crit, or a monster taking two turns in a row, throws the yellow flag on it (once an action).
 B3_TRAITS.are_you_blind_ref={id:'are_you_blind_ref',vibe:'justin_ref',name:'"ARE YOU BLIND, REF?!"',
@@ -120,13 +120,13 @@ B3_SKILLS.flag_on_the_play={id:'flag_on_the_play',vibe:'justin_ref',slot:'s1',na
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'push',n:25,to:'target'},{op:'status',id:'flag_lock',to:'target'}],line:null,
   short:'Hit, push 25, and its next turn has no big or buffing act.',
   desc:'Light Racket hit. Pushes the monster back 25 ticks. On its next turn it cannot use an act that hits the whole family or buffs its side.'};
-B3_SKILLS.giant_dad_sneeze={id:'giant_dad_sneeze',vibe:'justin_ref',slot:'s2',name:'Giant Dad-Sneeze',pep:4,flavor:['racket'],power:'standard',hits:1,
+B3_SKILLS.giant_dad_sneeze={id:'giant_dad_sneeze',vibe:'justin_ref',slot:'s4',name:'Giant Dad-Sneeze',pep:4,flavor:['racket'],power:'standard',hits:1,
   target:'all_foes',tags:[],composure:0,effects:[{op:'damage'},{op:'push',n:20,to:'target'}],line:null,
   short:'Standard hit on every monster, pushes them all back 20.',
   desc:'Standard Racket blast on every monster. A Racket hit already sets off Toasty and Dazzled. Every monster is pushed back 20 ticks.'};
 // Jumbotron Instant Replay: Justin picks the offender. Half of the last hit a monster landed on the family (F.lastAllyHit, set in b3Hurt) is
 // dealt to whoever landed it (`replay`, engine/b3-ops.js), and the offender takes a heavy Racket strike and 25% less Defense for 2 turns.
-B3_SKILLS.jumbotron_instant_replay={id:'jumbotron_instant_replay',vibe:'justin_ref',slot:'cap',name:'Jumbotron Instant Replay',pep:5,flavor:['racket'],power:'heavy',hits:1,
+B3_SKILLS.jumbotron_instant_replay={id:'jumbotron_instant_replay',vibe:'justin_ref',slot:'cap',name:'Stubbed-Toe Halftime Roar',pep:5,flavor:['racket'],power:'heavy',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'under_review',to:'target'},{op:'replay',share:.5}],line:null,
   short:'Heavy hit, -25% Defense, replays half the last hit.',
   desc:'Heavy Racket hit and 25% less Defense for 2 turns. Half of the last hit a monster landed on the family is dealt back to that monster.'};
@@ -135,3 +135,29 @@ B3_QUIRKS.home_field_advantage={id:'home_field_advantage',vibe:'justin_ref',name
   desc:'When Justin pushes a monster past a round divider on the turn bar, 1 more Composure pip comes off it.'};
 B3_QUIRKS.unmailed_invitations={id:'unmailed_invitations',vibe:'justin_ref',name:'"Unmailed Invitations"',custom:'unmailed',n:{},
   desc:'Once a fight, one of Justin\u2019s 2 or 3 Pep Racket Skills is delivered again for free at half power.'};
+
+// v12.1 new moves (build v12kitsa): rows with soon:true show as SOON on the Vibes page and cannot be used until a later part writes their rules (effects and power).
+B3_SKILLS.laser_level_chalk_snap={id:'laser_level_chalk_snap',vibe:'justin_basement',slot:'s1',name:'Laser-Level Chalk Snap',pep:2,flavor:['razzle','clobber'],power:0,hits:0,
+  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Light row hit. Lowers Evasion, raises Crit taken.',
+  desc:'Justin snaps a chalk line across a row: a light Razzle and Clobber hit that cuts Evasion by 20% and raises the Crit Rate against them by 15% for 2 turns.'};
+B3_SKILLS.shop_vac_sawdust_blast={id:'shop_vac_sawdust_blast',vibe:'justin_basement',slot:'s3',name:'Shop-Vac Sawdust Blast',pep:3,flavor:['racket','clobber'],power:0,hits:0,
+  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Row hit. Blinds the first foe, lowers Attack.',
+  desc:'Justin reverses the shop vac in a cloud of sawdust: a standard Racket and Clobber hit on a row that blinds the main target for 1 turn and cuts Attack by 15% for 2 turns.'};
+B3_SKILLS.zip_tie_cable_bundle={id:'zip_tie_cable_bundle',vibe:'justin_wire',slot:'s1',name:'Zip-Tie Cable Bundle',pep:2,flavor:['clobber','razzle'],power:0,hits:0,
+  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Hit. Pulls a back foe forward and slows it.',
+  desc:'Justin cinches heavy zip ties: a standard Clobber and Razzle hit on any monster that pulls a back-row monster to the front and slows it for 2 turns.'};
+B3_SKILLS.work_lamp_floodlight_sweep={id:'work_lamp_floodlight_sweep',vibe:'justin_wire',slot:'s3',name:'Work-Lamp Floodlight Sweep',pep:3,flavor:['razzle'],power:0,hits:0,
+  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Row hit. Dazzled and Wired. Strips Evasion buffs.',
+  desc:'Justin sweeps twin work lamps across a row: a standard Razzle hit that leaves them Dazzled and Wired for 2 turns and strips their Evasion buffs.'};
+B3_SKILLS.two_minute_warning_whistle={id:'two_minute_warning_whistle',vibe:'justin_ref',slot:'s2',name:'Two-Minute Warning Whistle',pep:3,flavor:['support'],power:0,hits:0,
+  target:'ally_pair',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Two allies move up and gain Speed and Attack.',
+  desc:'Justin calls hurry-up offense: two family members move 15 ticks up the turn bar and get 15% more Speed and Attack for 2 turns.'};
+B3_SKILLS.bleacher_heckle_wave={id:'bleacher_heckle_wave',vibe:'justin_ref',slot:'s3',name:'Bleacher Heckle Wave',pep:3,flavor:['racket'],power:0,hits:0,
+  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Row hit. Lowers Defense and pushes it back.',
+  desc:'A booming call from the sideline: a standard Racket hit on a row that cuts Defense by 20% for 2 turns and pushes each monster 10 ticks back.'};

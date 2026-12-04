@@ -111,8 +111,8 @@ module.exports=function(T) {
     return cfg; };
   const run=(id,n)=>{ const out=[]; for(let s=1;s<=n;s++) out.push(play(Object.assign(lab(id),{seed:s}),false,{support:4})); return out; };
   for(const [id,lo,hi,what] of [['new74',6,8,'Boppy’s Gold Armor'],['new75',2,4,'the returning pond pack'],['new76',2,4,'the returning pier pack'],['new77',3,5.5,'the returning school Elite pack'],
-      ['new78',2.5,5.5,'the returning library Elite pack'],['new79',3,5.5,'the returning Moon Club Elite pack'],['new80',3,5.5,'the returning airport Elite pack'],
-      ['new81',2.5,5,'the returning Big One'],['new82',2.5,5,'the returning Old Iron-Gill'],['new83',2.5,5,'the returning Red Pen'],['new84',2.5,5,'the returning Unread'],['new85',2.5,5,'the returning Mirrorball'],['new86',2.5,5,'the returning Last Call']]) {
+      ['new78',2.5,5.5,'the returning library Elite pack'],['new79',3,6.5,'the returning Moon Club Elite pack'],['new80',3,5.5,'the returning airport Elite pack'],
+      ['new81',2.5,5,'the returning Big One'],['new82',2.5,5,'the returning Old Iron-Gill'],['new83',2.5,6,'the returning Red Pen'],['new84',2.5,5,'the returning Unread'],['new85',2.5,5,'the returning Mirrorball'],['new86',2.5,5,'the returning Last Call']]) {
     const r=run(id,8),avg=r.reduce((a,x)=>a+x.rounds,0)/r.length;
     ok(r.every(x=>x.result==='win')&&avg>=lo&&avg<=hi,what+': won every time in '+avg.toFixed(2)+' rounds on average (target '+lo+' to '+hi+')'); }
 };

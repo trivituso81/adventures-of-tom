@@ -611,7 +611,7 @@ const WHO={
  olivia:['The Jump-Rope Legend and Working Mom','Quick feet and a full calendar. Fast rope hits and help for whoever needs it.']
 };
 const LEAN_PLAY={guard:'takes hits for the family',striker:'hits hard',tempo:'acts often and moves the turn order',support:'heals and shields'};
-const SLOT={basic:['Basic','rank 1, free, +2 Pep'],s1:['Skill 1',''],s2:['Skill 2',''],cap:['Grand Capstone','']};
+const SLOT={basic:['Basic','rank 1, free, +2 Pep'],s1:['Skill 1',''],s2:['Skill 2',''],s3:['Skill 3',''],s4:['Skill 4',''],cap:['Grand Capstone','']};
 const TARGET={foe:'one monster',all_foes:'every monster',foe_row:'one row of monsters',random_foes:'random monsters',self:'themself',ally:'one family member',adjacent_allies:'the family next to them',
  family:'the whole family',ko_ally:'a knocked-out family member',family_or_ko:'the family, knocked out or not',ally_pair:'two family members',field:'the field',either:'a monster or a family member'};
 const HITS={one:'one family member',all:'the whole family',self:'itself',marked:'the one it marked',foes:'its own side',attacker:'whoever just hit it',two_random:'two random family members',field:'the field'};
@@ -647,7 +647,7 @@ function buildAnims(){
     });
   };
   Object.keys(B3_CAST).forEach(id=>{body(id);
-    Object.values(B3_SKILLS).filter(s=>s.vibe&&B3_VIBES[s.vibe]&&B3_VIBES[s.vibe].owner===id).forEach(s=>{const a=msBodyClipOf('move:'+s.id);
+    Object.values(B3_SKILLS).filter(s=>!s.soon&&s.vibe&&B3_VIBES[s.vibe]&&B3_VIBES[s.vibe].owner===id).forEach(s=>{const a=msBodyClipOf('move:'+s.id);
       add({id:'move:'+s.id,owner:id,kind:'move',name:s.name,clip:a.clip,shape:a.motion||'',what:'move '+s.id+' in data/b3-kit-'+id+'.js',vibe:B3_VIBES[s.vibe].name});
       const ga=GUIDE&&GUIDE.anims&&GUIDE.anims['answer:'+s.id];   // movebench11: a move with a counter video has a row of its own (data/guide-anims.json), made through the same Make this video flow
       if(ga){const sp=typeof msLive==='function'?msLive('move:'+s.id):null,c=sp&&sp.answer&&sp.answer.clip||null;add({id:'answer:'+s.id,owner:id,kind:'answer',name:ga.name,clip:c,what:'counter video of move '+s.id,vibe:B3_VIBES[s.vibe].name});}});
@@ -1054,8 +1054,8 @@ function familyHtml(id){
   h+='<div class="card"><div class="k">Lean (as Main Vibe)</div><h4>'+esc(L.name)+'</h4><p>'+esc(cap(L.desc))+'.</p><p class="hint">Titles by Rank: '+v.subtitles.map((s,i)=>'Rank '+B3_RULES.subtitleRank[i]+' '+esc(s)).join(' → ')+'</p></div>';
   h+=moveCard('trait','Trait',B3_TRAITS[v.trait],1);
   h+='<h3>Moves</h3>'+moveCard('skill','Basic',B3_SKILLS[v.basic],1,'move:'+v.basic);
-  ['s1','s2','cap'].forEach((k,i)=>{const sid=v.skills[i];if(!sid)return;const row=B3_SKILLS[sid];
-    h+=row?moveCard('skill',SLOT[k][0],row,rankOf(k),'move:'+sid):'<div class="card plan"><div class="k">'+SLOT[k][0]+' · '+pbadge+' not in the game yet</div><h4>'+esc((typeof B3_SOON!=='undefined'&&B3_SOON||{})[sid]||words(sid))+'</h4></div>';});
+  ['s1','s2','s3','s4','cap'].forEach((k,i)=>{const sid=v.skills[i];if(!sid)return;const row=B3_SKILLS[sid];
+    h+=row?moveCard('skill',SLOT[k][0],row,rankOf(k),row.soon?'':'move:'+sid):'<div class="card plan"><div class="k">'+SLOT[k][0]+' · '+pbadge+' not in the game yet</div><h4>'+esc((typeof B3_SOON!=='undefined'&&B3_SOON||{})[sid]||words(sid))+'</h4></div>';});
   h+='<h3>Quirks</h3>'+v.quirks.map((q,i)=>moveCard('quirk','Quirk '+'AB'[i],B3_QUIRKS[q],rankOf(i?'quirkB':'quirkA'))).join('');
   if(v.counter) h+='<div class="card"><div class="k">Counter</div><h4>'+esc(v.counter.name)+'</h4><p>Counts up to '+v.counter.max+'. It shows as a number on '+esc(c.name)+'\'s portrait, and it comes along when this Vibe is in the Pocket.</p></div>';
   const body=animsOf(id).filter(a=>a.kind==='state');

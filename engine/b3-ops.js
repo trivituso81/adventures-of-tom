@@ -188,7 +188,7 @@ const B3_OPS={
     const amt=Math.min(e.max,Math.max(0,nx.wait)); if(amt<=0) return;
     B3_OPS.push(F,Object.assign({},c,{tgt:nx}),{n:amt,to:'target'});
     B3_OPS.pull(F,c,{n:amt,next:true,to:'self'}); },
-  // replay: the monster's last hit on the family is dealt again, in part, to its own side (Jumbotron Instant Replay).
+  // replay: the monster's last hit on the family is dealt again, in part, to its own side (Stubbed-Toe Halftime Roar).
   replay(F,c,e) {
     const L=F.lastAllyHit; if(!L) return; const src=b3Unit(F,L.src); if(!src||!b3Alive(src)) return;
     const dmg=Math.max(1,Math.round(L.dmg*e.share*(c.scale||1)));

@@ -6,7 +6,7 @@ FAILS when:
     or does not LEAVE when its status ends; or the page's Answers control does not change the run (set to It does nothing, the throw and the words do not fire any more);
   - the Lasting section does not list the move's lasting thing as a sentence, a control (While, On whom, It looks like, It enters, When a monster attacks, It leaves) does not change the draft
     through the right field, or a change is more than one field of the diff (`lasting`), or the draft does not pass tools/movebench/schema.py when saved against the stand-in GitHub;
-  - the set piece's length does not change the run (Tarmac Porsche Transfer: 3 to 10 s, the run is that much shorter) or the dim control does not change how dark the field goes (the dim step
+  - the set piece's length does not change the run (Million-Miler Widebody Flyover: 3 to 10 s, the run is that much shorter) or the dim control does not change how dark the field goes (the dim step
     the preview fires carries the chosen amount, Off carries none);
   - the Set piece section appears on a move that is not a Capstone with no set piece, Add a set piece does not add one, or Edit its steps does not make the Stage section edit the set piece's steps;
   - the counter video is not a row of Make this video (the 7 counter moves have an `answer:` animation of their own with the prompt and button of every other row), or the wiring of a made
@@ -180,9 +180,9 @@ with sync_playwright() as pw:
 
     # ---------- 4. the set piece: length and dark ----------
     open_wb(pg, SET, play=True)
-    if 's-setpiece' not in pg.evaluate("()=>[...document.querySelectorAll('.wbs')].map(s=>s.id)"): fail('Tarmac Porsche Transfer has no Set piece section')
+    if 's-setpiece' not in pg.evaluate("()=>[...document.querySelectorAll('.wbs')].map(s=>s.id)"): fail('Million-Miler Widebody Flyover has no Set piece section')
     r0 = play_run(pg, False); L0 = r0['len']; D0 = [x.get('amount') for x in r0['L'] if x['do'] == 'dim']
-    if not L0 or L0 < 6: fail('the preview of Tarmac Porsche Transfer should run its 7.5 s set piece, it ran %r' % L0)
+    if not L0 or L0 < 6: fail('the preview of Million-Miler Widebody Flyover should run its 7.5 s set piece, it ran %r' % L0)
     click(pg, '#wbsp [data-sp=dur][data-v="10"]'); pg.wait_for_timeout(500)
     sp = pg.evaluate('()=>JSON.parse(JSON.stringify(spGet()))')
     if sp['dur'] != 10: fail('Length 10 s wrote dur %r' % sp['dur'])

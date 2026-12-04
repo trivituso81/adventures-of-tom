@@ -12,7 +12,7 @@
 B3_CAST.tom={id:'tom',name:'Tom',vibes:['tom_flier','tom_gamer','tom_baker'],stat:{hp:1,atk:1,def:1,spd:1}};
 B3_VIBES.tom_flier={id:'tom_flier',owner:'tom',name:'Frequent Flier',sig:1,lean:'guard',
   subtitles:['Sky Club Applicant','Diamond Medallion','Delta 360 VIP'],
-  trait:'priority_boarding',basic:'lounge_pass_flex',skills:['zone_one_blockade','suite_door_slide','tarmac_porsche_transfer'],
+  trait:'priority_boarding',basic:'lounge_pass_flex',skills:['zone_one_blockade','overhead_bin_bag_bash','suite_door_slide','gate_podium_mic_change','tarmac_porsche_transfer'],
   quirks:['upgrade_certificate','million_miler_status'],counter:null};
 B3_SKILLS.lounge_pass_flex={id:'lounge_pass_flex',vibe:'tom_flier',slot:'basic',name:'Lounge Pass Flex',pep:0,flavor:['racket'],power:'light',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'eyes_on_me',to:'self'}],line:null,
@@ -23,14 +23,14 @@ B3_SKILLS.zone_one_blockade={id:'zone_one_blockade',vibe:'tom_flier',slot:'s1',n
   short:'For 2 turns, Tom hip-checks any monster that hits him.',
   desc:'For 2 turns, any monster that hits Tom with a melee or thrown attack gets a Clobber hip-check back.'};
 // The family next to Tom when he slides the doors shut are the ones covered (the status sits on them, engine/b3-ops.js `intercept`).
-B3_SKILLS.suite_door_slide={id:'suite_door_slide',vibe:'tom_flier',slot:'s2',name:'Suite Door Slide',pep:3,flavor:['support'],power:0,hits:0,
+B3_SKILLS.suite_door_slide={id:'suite_door_slide',vibe:'tom_flier',slot:'s3',name:'Suite Door Slide',pep:3,flavor:['support'],power:0,hits:0,
   target:'adjacent_allies',tags:[],composure:0,effects:[{op:'intercept',id:'suite_door'}],line:null,
   short:'For 2 turns, Tom takes hits for the family beside him.',
   desc:'For 2 turns, a hit aimed only at the family next to Tom lands on Tom instead, 35% weaker. Each one he takes gives him 1 Pep.'};
 
 // Tarmac Porsche Transfer (Grand Capstone): the spec prints "heavy AoE" (heavy tier at the all-monsters share), "strips 1 buff"
 // and "locks aggro". My calls: 1 buff comes off each monster it hits, and the lock is a taunt that lasts 2 turns.
-B3_SKILLS.tarmac_porsche_transfer={id:'tarmac_porsche_transfer',vibe:'tom_flier',slot:'cap',name:'Tarmac Porsche Transfer',pep:5,flavor:['racket'],power:'heavy',hits:1,
+B3_SKILLS.tarmac_porsche_transfer={id:'tarmac_porsche_transfer',vibe:'tom_flier',slot:'cap',name:'Million-Miler Widebody Flyover',pep:5,flavor:['racket'],power:'heavy',hits:1,
   target:'all_foes',tags:[],composure:0,effects:[{op:'damage'},{op:'strip',kind:'buff',n:1,to:'target'},{op:'taunt',id:'high_beams',to:'self'}],line:null,
   short:'Heavy hit on every monster. Then they all aim at Tom.',
   desc:'Heavy Racket hit on every monster. Each one it hits loses 1 buff. For 2 turns, any attack aimed at one family member has to aim at Tom.'};
@@ -60,7 +60,7 @@ B3_QUIRKS.million_miler_status={id:'million_miler_status',vibe:'tom_flier',name:
 // ---- Gamer Geek (second Sig Vibe) ----
 B3_VIBES.tom_gamer={id:'tom_gamer',owner:'tom',name:'Gamer Geek',sig:2,lean:'striker',
   subtitles:['Button Smasher','Pro Controller Owner','Epic Completionist'],
-  trait:'gamers_intuition',basic:'cartridge_blow',skills:['controller_toss','winged_shell_lock_on','konami_code'],
+  trait:'gamers_intuition',basic:'controller_toss',skills:['cartridge_blow','strategy_guide_bookmark','four_player_couch_co_op','winged_shell_lock_on','konami_code'],
   quirks:['elixir_hoarder','new_game_plus'],counter:null};
 // Gamer's Intuition: "Pet Peeves or Primed States" is one condition on a damage mod (`peeveOrPrime`, engine/b3-core.js): the
 // target has this flavor as a Pet Peeve, or carries any Prime when the hit lands (a hit that sets the Prime off counts: the Prime
@@ -83,17 +83,17 @@ B3_QUIRKS.new_game_plus={id:'new_game_plus',vibe:'tom_gamer',name:'New Game Plus
   desc:'After Tom sets off a Detonation or counters, his next Skill costs 2 Pep less. Once a round, and only for Skills that cost 4 Pep or less.'};
 // Cartridge Blow: the light Racket hit, then the `foresee` op (engine/b3-custom.js, claude/battle-kit-ops.md line 9) picks the
 // monster's next target early and holds it to that choice. The screen marks that family member NEXT TARGET.
-B3_SKILLS.cartridge_blow={id:'cartridge_blow',vibe:'tom_gamer',slot:'basic',name:'Cartridge Blow',pep:0,flavor:['racket'],power:'light',hits:1,
-  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'foresee'}],line:null,
-  short:'Light hit. Shows who the monster will attack next.',
-  desc:'Light Racket hit. Shows who the monster will aim its next attack at, and it keeps to that.'};
-B3_SKILLS.controller_toss={id:'controller_toss',vibe:'tom_gamer',slot:'s1',name:'Controller Toss',pep:2,flavor:['clobber'],power:'standard',hits:1,
+B3_SKILLS.cartridge_blow={id:'cartridge_blow',vibe:'tom_gamer',slot:'s1',name:'Cartridge Blow',pep:2,flavor:['racket'],power:'standard',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'damage',bonus:{if:'tookHit',add:.40}}],line:null,
   short:'Hit. Stronger if Tom just took a hit.',
-  desc:'Clobber hit. 40% stronger if Tom took or blocked a hit since his last turn.'};
+  desc:'Racket hit. 40% stronger if Tom took or blocked a hit since his last turn.'};
+B3_SKILLS.controller_toss={id:'controller_toss',vibe:'tom_gamer',slot:'basic',name:'Controller Toss',pep:0,flavor:['clobber'],power:'light',hits:1,
+  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'foresee'}],line:null,
+  short:'Light hit. Shows who the monster will attack next.',
+  desc:'Light Clobber hit. Shows who the monster will aim its next attack at, and it keeps to that.'};
 // Winged Shell Lock-On: the spec says "Smacks foe" (Clobber, 4 Pep) and a free Razzle explosion if it attacks. Both are standard
 // power (my call: the spec names no tier). The explosion is the shell's own status row (data/b3-status.js winged_shell).
-B3_SKILLS.winged_shell_lock_on={id:'winged_shell_lock_on',vibe:'tom_gamer',slot:'s2',name:'Winged Shell Lock-On',pep:4,flavor:['clobber'],power:'standard',hits:1,
+B3_SKILLS.winged_shell_lock_on={id:'winged_shell_lock_on',vibe:'tom_gamer',slot:'s4',name:'"Hold On, It\u2019s Paused!"',pep:4,flavor:['clobber'],power:'standard',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'winged_shell',to:'target'}],line:null,
   short:'Hit. If it attacks before Tom’s turn, the shell explodes.',
   desc:'Clobber hit. A blue winged shell hovers over the monster until Tom’s next turn. If it attacks before then, the shell slams down in a free Razzle explosion.'};
@@ -108,7 +108,7 @@ B3_SKILLS.konami_code={id:'konami_code',vibe:'tom_gamer',slot:'cap',name:'Konami
 // ---- Star Baker (third Vibe, stage 19) ----
 B3_VIBES.tom_baker={id:'tom_baker',owner:'tom',name:'Star Baker',sig:0,lean:'support',
   subtitles:['Underproofer','Stand-Mixer Pro','Grand Pâtissier'],
-  trait:'preheated_oven',basic:'starter_splash',skills:['sheet_pan_bribe','five_hundred_degree_boule','three_tier_showstopper'],
+  trait:'preheated_oven',basic:'starter_splash',skills:['sheet_pan_bribe','proofing_drawer_warmth','pastry_torch_creme_brulee','five_hundred_degree_boule','three_tier_showstopper'],
   quirks:['parchment_lined','caramelized_crust'],
   counter:{id:'oven',name:'Oven Temp',max:3,on:'turnEnd',carrier:'source',n:1}};
 // Preheated Oven: Oven Temp is a Portable Counter (+1 Stage at the end of each of Tom's turns, 3 at most). Each Stage is +10% on
@@ -131,7 +131,7 @@ B3_SKILLS.sheet_pan_bribe={id:'sheet_pan_bribe',vibe:'tom_baker',slot:'s1',name:
   desc:'Slides a warm cinnamon roll to a family member: a small heal now. Sugar Kick comes at the start of Tom’s next turn: a second small heal and 2 Pep for them.'};
 // Five-Hundred-Degree Boule: standard Sizzle on every monster (the hit leaves them Toasty), then every family member gets a golden-crust
 // shield of 10% Max HP for each Oven Temp Stage (a shield op with `perCounter`).
-B3_SKILLS.five_hundred_degree_boule={id:'five_hundred_degree_boule',vibe:'tom_baker',slot:'s2',name:'Five-Hundred-Degree Boule',pep:4,flavor:['sizzle'],power:'standard',hits:1,
+B3_SKILLS.five_hundred_degree_boule={id:'five_hundred_degree_boule',vibe:'tom_baker',slot:'s4',name:'Five-Hundred-Degree Boule',pep:4,flavor:['sizzle'],power:'standard',hits:1,
   target:'all_foes',tags:[],composure:0,effects:[{op:'damage'},{op:'shield',pct:0,perCounter:{counter:'oven',add:.10},to:'allies'}],line:null,
   short:'Sizzle on all monsters. Shields the family.',
   desc:'Uncovers a 500 degree Dutch oven: Sizzle hit on every monster, which leaves them Toasty. Every family member gets a golden-crust shield of 10% Max HP for each Oven Temp Stage.'};
@@ -152,3 +152,29 @@ B3_QUIRKS.caramelized_crust={id:'caramelized_crust',vibe:'tom_baker',name:'Caram
   listen:[{on:'shieldBroken',shieldBy:'holder',limit:'round',limitKey:'caramel',show:true,effects:[{op:'damage',flavor:['sizzle'],power:'light',to:'randomFoe'}]},
     {on:'shieldEnded',shieldBy:'holder',limit:'round',limitKey:'caramel',show:true,effects:[{op:'damage',flavor:['sizzle'],power:'light',to:'randomFoe'}]}],
   desc:'When a shield Tom gave breaks or runs out, sugar-glass shatters on a random monster for a light Sizzle hit (once a round).'};
+
+// v12.1 new moves (build v12kitsa): rows with soon:true show as SOON on the Vibes page and cannot be used until a later part writes their rules (effects and power).
+B3_SKILLS.overhead_bin_bag_bash={id:'overhead_bin_bag_bash',vibe:'tom_flier',slot:'s2',name:'Overhead-Bin Bag Bash',pep:2,flavor:['clobber'],power:0,hits:0,
+  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Standard hit. The monster\u2019s Attack drops.',
+  desc:'Tom heaves his overstuffed roller bag into the monster: a standard Clobber hit that cuts its Attack by 20% for 2 turns.'};
+B3_SKILLS.gate_podium_mic_change={id:'gate_podium_mic_change',vibe:'tom_flier',slot:'s4',name:'Gate-Podium Mic Change',pep:4,flavor:['racket'],power:0,hits:0,
+  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Row hit. Strips a buff, pulls a back foe forward.',
+  desc:'Tom announces a gate change over the podium mic: a standard Racket hit on a row that strips 1 buff from each monster and swaps 1 back-row monster to the front.'};
+B3_SKILLS.strategy_guide_bookmark={id:'strategy_guide_bookmark',vibe:'tom_gamer',slot:'s2',name:'Strategy-Guide Bookmark',pep:2,flavor:['razzle'],power:0,hits:0,
+  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Light hit. Dazzles and lowers Defense.',
+  desc:'Tom flips open a walkthrough: a light Razzle hit that leaves the monster Dazzled and cuts its Defense by 20% for 2 turns.'};
+B3_SKILLS.four_player_couch_co_op={id:'four_player_couch_co_op',vibe:'tom_gamer',slot:'s3',name:'Four-Player Couch Co-Op',pep:3,flavor:['razzle','racket'],power:0,hits:0,
+  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Row hit. Pulls one ally up the turn bar.',
+  desc:'Tom passes controllers down the couch: a Razzle and Racket hit on a row, and one chosen family member moves 15 ticks up the turn bar.'};
+B3_SKILLS.proofing_drawer_warmth={id:'proofing_drawer_warmth',vibe:'tom_baker',slot:'s2',name:'Proofing-Drawer Warmth',pep:2,flavor:['sizzle'],power:0,hits:0,
+  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Hit. Toasty, slows it, and heats the oven.',
+  desc:'Warm steam from the proofing box: a standard Sizzle hit that leaves the monster Toasty, cuts its Speed by 15% and adds 1 Oven Temp.'};
+B3_SKILLS.pastry_torch_creme_brulee={id:'pastry_torch_creme_brulee',vibe:'tom_baker',slot:'s3',name:'Pastry-Torch Creme Brulee',pep:3,flavor:['sizzle'],power:0,hits:0,
+  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Hits a monster and shields an ally.',
+  desc:'A kitchen torch caramelizes the sugar: a standard Sizzle hit on one monster (its Defense drops 20% if it is Toasty) and a sugar-glass shield of 20% Max HP on one family member.'};

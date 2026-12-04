@@ -1939,7 +1939,7 @@
   "move:tarmac_porsche_transfer": {
    "owner": "tom",
    "kind": "move",
-   "name": "Tarmac Porsche Transfer",
+   "name": "Million-Miler Widebody Flyover",
    "clip": "tom_porsche",
    "video": true,
    "newClip": "tom_porsche",
@@ -1960,7 +1960,7 @@
    "recipe": "strike",
    "figRows": 99,
    "brief": {
-    "name": "Tarmac Porsche Transfer",
+    "name": "Million-Miler Widebody Flyover",
     "kind": "move",
     "owner": "tom",
     "desc": "Heavy Racket hit on every monster. Each one it hits loses 1 buff. For 2 turns, any attack aimed at one family member has to aim at Tom.",
@@ -2001,13 +2001,13 @@
     "name": "Cartridge Blow",
     "kind": "move",
     "owner": "tom",
-    "desc": "Light Racket hit. Shows who the monster will aim its next attack at, and it keeps to that.",
+    "desc": "Racket hit. 40% stronger if Tom took or blocked a hit since his last turn.",
     "flavor": [
      "racket"
     ],
     "shape": "cast",
     "target": "one monster",
-    "does": "Light Racket hit. Shows who the monster will aim its next attack at, and it keeps to that. (1 hit)",
+    "does": "Racket hit. 40% stronger if Tom took or blocked a hit since his last turn. (1 hit)",
     "listRow": {
      "clip": "Own",
      "body": "Blows into a cartridge",
@@ -2045,13 +2045,13 @@
     "name": "Controller Toss",
     "kind": "move",
     "owner": "tom",
-    "desc": "Clobber hit. 40% stronger if Tom took or blocked a hit since his last turn.",
+    "desc": "Light Clobber hit. Shows who the monster will aim its next attack at, and it keeps to that.",
     "flavor": [
      "clobber"
     ],
     "shape": "throw",
     "target": "one monster",
-    "does": "Clobber hit. 40% stronger if Tom took or blocked a hit since his last turn. (1 hit)",
+    "does": "Light Clobber hit. Shows who the monster will aim its next attack at, and it keeps to that. (1 hit)",
     "listRow": {
      "clip": "Own",
      "body": "Throw",
@@ -2064,7 +2064,7 @@
   "move:winged_shell_lock_on": {
    "owner": "tom",
    "kind": "move",
-   "name": "Winged Shell Lock-On",
+   "name": "\"Hold On, It’s Paused!\"",
    "clip": "tom_shell",
    "video": true,
    "newClip": "tom_shell",
@@ -2086,7 +2086,7 @@
    "recipe": "strike",
    "figRows": 99,
    "brief": {
-    "name": "Winged Shell Lock-On",
+    "name": "\"Hold On, It’s Paused!\"",
     "kind": "move",
     "owner": "tom",
     "desc": "Clobber hit. A blue winged shell hovers over the monster until Tom’s next turn. If it attacks before then, the shell slams down in a free Razzle explosion.",
@@ -2095,12 +2095,7 @@
     ],
     "shape": "throw",
     "target": "one monster",
-    "does": "Clobber hit. A blue winged shell hovers over the monster until Tom’s next turn. If it attacks before then, the shell slams down in a free Razzle explosion. (1 hit)",
-    "listRow": {
-     "clip": "Own",
-     "body": "Swat",
-     "engine": "Shell hovering over the foe, Razzle burst"
-    }
+    "does": "Clobber hit. A blue winged shell hovers over the monster until Tom’s next turn. If it attacks before then, the shell slams down in a free Razzle explosion. (1 hit)"
    },
    "what": "move winged_shell_lock_on in data/b3-kit-tom.js",
    "slug": "move-winged-shell-lock-on"
@@ -2108,14 +2103,14 @@
   "answer:winged_shell_lock_on": {
    "owner": "tom",
    "kind": "answer",
-   "name": "Winged Shell Lock-On counter",
+   "name": "\"Hold On, It’s Paused!\" counter",
    "clip": null,
    "video": false,
    "newClip": "tom_winged_shell_lock_on_counter",
    "route": "wan",
    "job": null,
    "entry": null,
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving his exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with his feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: WINGED SHELL LOCK-ON COUNTER\nFrom his starting relaxed stance, he lunges forward once with one arm in one quick, clear motion, as if making the move \"Winged Shell Lock-On counter\". Without repeating the motion, he steps back onto the same spot. He returns to his starting relaxed stance and remains completely still in that pose for the rest of the clip.",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving his exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with his feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: \"HOLD ON, IT’S PAUSED!\" COUNTER\nFrom his starting relaxed stance, he lunges forward once with one arm in one quick, clear motion, as if making the move \"\"Hold On, It’s Paused!\" counter\". Without repeating the motion, he steps back onto the same spot. He returns to his starting relaxed stance and remains completely still in that pose for the rest of the clip.",
    "promptSource": "rule-draft",
    "promptRev": 0,
    "promptFile": null,
@@ -2129,7 +2124,7 @@
    "recipe": "strike",
    "figRows": 99,
    "brief": {
-    "name": "Winged Shell Lock-On counter",
+    "name": "\"Hold On, It’s Paused!\" counter",
     "kind": "answer",
     "owner": "tom",
     "desc": "Clobber hit. A blue winged shell hovers over the monster until Tom’s next turn. If it attacks before then, the shell slams down in a free Razzle explosion.",
@@ -2137,7 +2132,7 @@
      "clobber"
     ],
     "target": "one monster",
-    "does": "The video the owner plays when what Winged Shell Lock-On left behind answers a hit. Clobber hit. A blue winged shell hovers over the monster until Tom’s next turn. If it attacks before then, the shell slams down in a free Razzle explosion."
+    "does": "The video the owner plays when what \"Hold On, It’s Paused!\" left behind answers a hit. Clobber hit. A blue winged shell hovers over the monster until Tom’s next turn. If it attacks before then, the shell slams down in a free Razzle explosion."
    },
    "what": "counter video of move winged_shell_lock_on (the answer of its spec, data/moves/)",
    "slug": "answer-winged-shell-lock-on"
@@ -2650,7 +2645,7 @@
   "move:soup_dumpling_squeeze": {
    "owner": "grace",
    "kind": "move",
-   "name": "Soup-Dumpling Squeeze",
+   "name": "Bao-Bun Squishy Pop",
    "clip": "grace_squeeze",
    "video": true,
    "newClip": "grace_squeeze",
@@ -2671,7 +2666,7 @@
    "recipe": "strike",
    "figRows": 90,
    "brief": {
-    "name": "Soup-Dumpling Squeeze",
+    "name": "Bao-Bun Squishy Pop",
     "kind": "move",
     "owner": "grace",
     "desc": "Light Clobber hit. The next other family member to hit that monster gains 1 Pep.",
@@ -2680,12 +2675,7 @@
     ],
     "shape": "strike",
     "target": "one monster",
-    "does": "Light Clobber hit. The next other family member to hit that monster gains 1 Pep. (1 hit)",
-    "listRow": {
-     "clip": "Own",
-     "body": "Two-hand squeeze",
-     "engine": "Squish-pop, foe bounce"
-    }
+    "does": "Light Clobber hit. The next other family member to hit that monster gains 1 Pep. (1 hit)"
    },
    "what": "move soup_dumpling_squeeze in data/b3-kit-grace.js",
    "slug": "move-soup-dumpling-squeeze"
@@ -2779,7 +2769,7 @@
   "move:colossal_diamond_gold_dumpling": {
    "owner": "grace",
    "kind": "move",
-   "name": "Colossal Diamond-Gold Dumpling",
+   "name": "Ultra-Rare Golden Squishy Share",
    "clip": "pf_grace_sc_cap",
    "video": true,
    "newClip": "pf_grace_sc_cap",
@@ -2800,7 +2790,7 @@
    "recipe": "strike",
    "figRows": 90,
    "brief": {
-    "name": "Colossal Diamond-Gold Dumpling",
+    "name": "Ultra-Rare Golden Squishy Share",
     "kind": "move",
     "owner": "grace",
     "desc": "One family member uses a Skill of 4 Pep or less right now, for free, without losing their place on the turn bar. Grace and that family member each gain 1 Pep. Once a round for each person.",
@@ -3045,13 +3035,13 @@
     "name": "Five-Six-Seven-Eight!",
     "kind": "move",
     "owner": "grace",
-    "desc": "Light Clobber hit. Grace snaps an eight-count pose and springs Airborne until her next turn ends: monster ground sweeps miss her.",
+    "desc": "Standard Clobber hit. Grace then trades places on the turn bar with the monster due to act next: it is pushed back and she moves up by the gap, 25 ticks at most.",
     "flavor": [
      "clobber"
     ],
     "shape": "strike",
     "target": "one monster",
-    "does": "Light Clobber hit. Grace snaps an eight-count pose and springs Airborne until her next turn ends: monster ground sweeps miss her. (1 hit)",
+    "does": "Standard Clobber hit. Grace then trades places on the turn bar with the monster due to act next: it is pushed back and she moves up by the gap, 25 ticks at most. (1 hit)",
     "listRow": {
      "clip": "Own + extra",
      "body": "Dance pose, then springs up",
@@ -3088,13 +3078,13 @@
     "name": "Jazz-Hands Cartwheel",
     "kind": "move",
     "owner": "grace",
-    "desc": "Standard Clobber hit. Grace then trades places on the turn bar with the monster due to act next: it is pushed back and she moves up by the gap, 25 ticks at most.",
+    "desc": "Light Clobber hit. Grace ends a cartwheel in a jazz-hands pose and springs Airborne until her next turn ends: monster ground sweeps miss her.",
     "flavor": [
      "clobber"
     ],
     "shape": "strike",
     "target": "one monster",
-    "does": "Standard Clobber hit. Grace then trades places on the turn bar with the monster due to act next: it is pushed back and she moves up by the gap, 25 ticks at most. (1 hit)",
+    "does": "Light Clobber hit. Grace ends a cartwheel in a jazz-hands pose and springs Airborne until her next turn ends: monster ground sweeps miss her. (1 hit)",
     "listRow": {
      "clip": "Own",
      "body": "Cartwheel past the foe",
@@ -3150,7 +3140,7 @@
   "move:grand_jete_spotlight_finale": {
    "owner": "grace",
    "kind": "move",
-   "name": "Grand Jeté Spotlight Finale",
+   "name": "Triple-Threat Encore Finale",
    "clip": null,
    "video": false,
    "newClip": "grace_grand_jete_spotlight_finale",
@@ -3171,7 +3161,7 @@
    "recipe": "strike",
    "figRows": 90,
    "brief": {
-    "name": "Grand Jeté Spotlight Finale",
+    "name": "Triple-Threat Encore Finale",
     "kind": "move",
     "owner": "grace",
     "desc": "Heavy Clobber hit that takes 2 Composure pips. If Grace is Airborne, its crits do 50% more damage.",
@@ -4552,7 +4542,7 @@
      "key": "rose/cushion3q",
      "name": "whoopee_cushion_3q_inflated",
      "entry": "stage-rose-cushion3q",
-     "made": false,
+     "made": true,
      "promptFile": "tools/art-library/prompts/stage-rose-cushion3q-v1.txt",
      "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture is for the drawing style only; do not draw the girl or anything else from it.\n\nMake one new picture of one object for a game: a giant, trampoline-sized whoopee cushion made of plump bubblegum-pink rubber, fully inflated and puffy, sitting flat on the ground. It is seen from ground level in a three-quarter view, the way a battle scene camera sees it: its wide rounded puffy top is foreshortened into a broad oval and its rounded front side shows below, so it is much wider than tall. Fine dark-brown ink ribbing lines curve around its puffed rim, and one simple round ink star emblem is drawn in the middle of its top. Its short rubber neck and round nozzle stick out from the right end, pointing to the right.\n\nDrawn in hand-drawn colored pencil with fine dark-brown ink contours, visible pencil hatching and paper grain, and a warm storybook palette, the same as the picture. Flat pure magenta (hex FF00FF) background, edge to edge, the cushion centered with a margin and filling most of the width. Crisp, clean outlines all the way around so it can be cut out. No people, no ground, no shadow, no glow, no other objects, no text.\n\nFamily friendly for ages 6 and up.",
      "job": null
@@ -4561,7 +4551,7 @@
      "key": "rose/cushionflat",
      "name": "whoopee_cushion_3q_deflated",
      "entry": "stage-rose-cushionflat",
-     "made": false,
+     "made": true,
      "promptFile": "tools/art-library/prompts/stage-rose-cushionflat-v1.txt",
      "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture is for the drawing style only; do not draw the girl or anything else from it.\n\nMake one new picture of one object for a game: a giant, trampoline-sized whoopee cushion made of bubblegum-pink rubber, completely deflated after it burst: flattened into a limp, wrinkled pink rubber pancake lying flat on the ground, with soft folds and creases. It is seen from ground level in a three-quarter view, the way a battle scene camera sees it, so it is a wide, very thin oval, much wider than tall. Fine dark-brown ink wrinkle lines, one simple round ink star emblem crumpled in the middle of its top, and its short rubber neck and round nozzle flopped limp on the ground at the right end.\n\nDrawn in hand-drawn colored pencil with fine dark-brown ink contours, visible pencil hatching and paper grain, and a warm storybook palette, the same as the picture. Flat pure magenta (hex FF00FF) background, edge to edge, the cushion centered with a margin and filling most of the width. Crisp, clean outlines all the way around so it can be cut out. No people, no ground, no shadow, no glow, no other objects, no text.\n\nFamily friendly for ages 6 and up.",
      "job": null
@@ -4570,7 +4560,7 @@
      "key": "rose/tubaburst",
      "name": "whoopee_racket_shockwave_burst",
      "entry": "stage-rose-tubaburst",
-     "made": false,
+     "made": true,
      "promptFile": "tools/art-library/prompts/stage-rose-tubaburst-v1.txt",
      "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture is for the drawing style only; do not draw the girl or anything else from it.\n\nMake one new picture of one effect for a game: a wide burst of sound spreading out across the ground. Three golden brass-colored concentric sound wave rings, drawn as wide flat ovals as if lying on the ground seen from low, one inside the other around an open middle, with a few crooked storybook musical notes flying outward and small round comic dust puffs and air puff clouds at the outer edge. It is much wider than tall.\n\nDrawn in hand-drawn colored pencil with fine dark-brown ink contours, visible pencil hatching and paper grain, and a warm storybook palette, the same as the picture. Flat pure magenta (hex FF00FF) background, edge to edge, the burst centered with a margin. Crisp, clean outlines all the way around so it can be cut out. No people, no animals, no glow, no blur, no shadow, no text.\n\nFamily friendly for ages 6 and up.",
      "job": null
@@ -5033,7 +5023,7 @@
   "move:hand_me_my_glasses_scrub": {
    "owner": "deedee",
    "kind": "move",
-   "name": "\"Hand Me My Glasses\" Scrub",
+   "name": "\"Lift Your Feet!\" Vacuum Ram",
    "clip": "deedee_scrub",
    "video": true,
    "newClip": "deedee_scrub",
@@ -5055,7 +5045,7 @@
    "recipe": "strike",
    "figRows": 99.3,
    "brief": {
-    "name": "\"Hand Me My Glasses\" Scrub",
+    "name": "\"Lift Your Feet!\" Vacuum Ram",
     "kind": "move",
     "owner": "deedee",
     "desc": "Scrubs every buff off one monster, then a Clobber hit that is 25% stronger for each buff scrubbed away.",
@@ -5064,12 +5054,7 @@
     ],
     "shape": "strike",
     "target": "one monster",
-    "does": "Scrubs every buff off one monster, then a Clobber hit that is 25% stronger for each buff scrubbed away. (1 hit)",
-    "listRow": {
-     "clip": "Own",
-     "body": "Glasses on, rolling-pin scrub",
-     "engine": "Buff icons scrubbed off"
-    }
+    "does": "Scrubs every buff off one monster, then a Clobber hit that is 25% stronger for each buff scrubbed away. (1 hit)"
    },
    "what": "move hand_me_my_glasses_scrub in data/b3-kit-deedee.js",
    "slug": "move-hand-me-my-glasses-scrub"
@@ -5077,14 +5062,14 @@
   "move:fifty_year_dust_tsunami": {
    "owner": "deedee",
    "kind": "move",
-   "name": "Fifty-Year Dust Tsunami",
+   "name": "Power-Washer Suds Tsunami",
    "clip": "pf_deedee_nf_cap",
    "video": true,
    "newClip": "pf_deedee_nf_cap",
    "route": "wan",
    "job": null,
    "entry": null,
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: FIFTY-YEAR DUST TSUNAMI\nFrom her starting relaxed stance, she draws both open hands in to her chest and then thrusts both palms forward once, as if casting a spell, holding them out for a moment. Without repeating the gesture, she lowers her arms. She returns to her starting relaxed stance and remains completely still in that pose for the rest of the clip.",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: POWER-WASHER SUDS TSUNAMI\nFrom her starting relaxed stance, she draws both open hands in to her chest and then thrusts both palms forward once, as if casting a spell, holding them out for a moment. Without repeating the gesture, she lowers her arms. She returns to her starting relaxed stance and remains completely still in that pose for the rest of the clip.",
    "promptSource": "rule-draft",
    "promptRev": 0,
    "promptFile": null,
@@ -5098,7 +5083,7 @@
    "recipe": "strike",
    "figRows": 99.3,
    "brief": {
-    "name": "Fifty-Year Dust Tsunami",
+    "name": "Power-Washer Suds Tsunami",
     "kind": "move",
     "owner": "deedee",
     "desc": "Scrubs every buff off every monster and clears anything they left on the family’s floor. Then a heavy Drench wave hits them all and leaves them Drenched.",
@@ -5201,14 +5186,14 @@
   "move:bring_a_jacket_ward": {
    "owner": "deedee",
    "kind": "move",
-   "name": "\"Bring a Jacket!\" Ward",
+   "name": "Warm-Blanket Triage Ward",
    "clip": null,
    "video": false,
    "newClip": "deedee_bring_a_jacket_ward",
    "route": "wan",
    "job": null,
    "entry": null,
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: \"BRING A JACKET!\" WARD\nFrom her starting relaxed stance, she reaches one open hand out forward at chest height, palm up, once, as if handing something to a friend. Without repeating the gesture, she pulls her arm back. She returns to her starting relaxed stance and remains completely still in that pose for the rest of the clip.",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: WARM-BLANKET TRIAGE WARD\nFrom her starting relaxed stance, she reaches one open hand out forward at chest height, palm up, once, as if handing something to a friend. Without repeating the gesture, she pulls her arm back. She returns to her starting relaxed stance and remains completely still in that pose for the rest of the clip.",
    "promptSource": "rule-draft",
    "promptRev": 0,
    "promptFile": null,
@@ -5222,7 +5207,7 @@
    "recipe": "strike",
    "figRows": 99.3,
    "brief": {
-    "name": "\"Bring a Jacket!\" Ward",
+    "name": "Warm-Blanket Triage Ward",
     "kind": "move",
     "owner": "deedee",
     "desc": "Deedee bundles two family members in extra jackets: the one you pick and whoever is hurt most. They heal a little each turn for 3 turns, and the first hit that would knock them out leaves them on 1 HP. Deedee needs 3 rounds before she can do it again.",
@@ -5231,12 +5216,7 @@
     ],
     "shape": "give",
     "target": "two family members",
-    "does": "Deedee bundles two family members in extra jackets: the one you pick and whoever is hurt most. They heal a little each turn for 3 turns, and the first hit that would knock them out leaves them on 1 HP. Deedee needs 3 rounds before she can do it again.",
-    "listRow": {
-     "clip": "Cast",
-     "body": "",
-     "engine": "Jackets on 2 allies"
-    }
+    "does": "Deedee bundles two family members in extra jackets: the one you pick and whoever is hurt most. They heal a little each turn for 3 turns, and the first hit that would knock them out leaves them on 1 HP. Deedee needs 3 rounds before she can do it again."
    },
    "what": "move bring_a_jacket_ward in data/b3-kit-deedee.js",
    "slug": "move-bring-a-jacket-ward"
@@ -5794,14 +5774,14 @@
   "move:grand_amphora_masterpiece": {
    "owner": "tnb",
    "kind": "move",
-   "name": "Grand Amphora Masterpiece",
+   "name": "Colossal Speckled-Clay Planter",
    "clip": "pf_tnb_cer_cap",
    "video": true,
    "newClip": "pf_tnb_cer_cap",
    "route": "wan",
    "job": null,
    "entry": null,
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving his exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with his feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: GRAND AMPHORA MASTERPIECE\nFrom his starting relaxed stance, he draws both open hands in to his chest and then thrusts both palms forward once, as if casting a spell, holding them out for a moment. Without repeating the gesture, he lowers his arms. He returns to his starting relaxed stance and remains completely still in that pose for the rest of the clip.",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving his exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with his feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: COLOSSAL SPECKLED-CLAY PLANTER\nFrom his starting relaxed stance, he draws both open hands in to his chest and then thrusts both palms forward once, as if casting a spell, holding them out for a moment. Without repeating the gesture, he lowers his arms. He returns to his starting relaxed stance and remains completely still in that pose for the rest of the clip.",
    "promptSource": "rule-draft",
    "promptRev": 0,
    "promptFile": null,
@@ -5815,7 +5795,7 @@
    "recipe": "strike",
    "figRows": 100,
    "brief": {
-    "name": "Grand Amphora Masterpiece",
+    "name": "Colossal Speckled-Clay Planter",
     "kind": "move",
     "owner": "tnb",
     "desc": "Sets a towering terracotta vase in front of the family. It soaks the next 2 monster attacks whole, then shatters into a heavy Clobber and Razzle hit on every monster that also knocks 2 Composure pips off each. If nobody attacks it, it shatters by itself when 4 rounds have passed.",
@@ -5984,14 +5964,14 @@
   "move:flashlight_under_chin": {
    "owner": "tnb",
    "kind": "move",
-   "name": "Flashlight Under Chin",
+   "name": "Fridge-Light Cold Slice",
    "clip": null,
    "video": false,
    "newClip": "tnb_flashlight_under_chin",
    "route": "wan",
    "job": null,
    "entry": null,
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving his exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with his feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: FLASHLIGHT UNDER CHIN\nFrom his starting relaxed stance, he draws both open hands in to his chest and then thrusts both palms forward once, as if casting a spell, holding them out for a moment. Without repeating the gesture, he lowers his arms. He returns to his starting relaxed stance and remains completely still in that pose for the rest of the clip.",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving his exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with his feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: FRIDGE-LIGHT COLD SLICE\nFrom his starting relaxed stance, he draws both open hands in to his chest and then thrusts both palms forward once, as if casting a spell, holding them out for a moment. Without repeating the gesture, he lowers his arms. He returns to his starting relaxed stance and remains completely still in that pose for the rest of the clip.",
    "promptSource": "rule-draft",
    "promptRev": 0,
    "promptFile": null,
@@ -6005,16 +5985,16 @@
    "recipe": "strike",
    "figRows": 100,
    "brief": {
-    "name": "Flashlight Under Chin",
+    "name": "Fridge-Light Cold Slice",
     "kind": "move",
     "owner": "tnb",
-    "desc": "Spooky campfire uplighting: a light Razzle hit that leaves the monster Dazzled.",
+    "desc": "TNB pulls a cold leftover slice out of the fridge: a light Razzle hit that leaves the monster Dazzled.",
     "flavor": [
      "razzle"
     ],
     "shape": "cast",
     "target": "one monster",
-    "does": "Spooky campfire uplighting: a light Razzle hit that leaves the monster Dazzled. (1 hit)"
+    "does": "TNB pulls a cold leftover slice out of the fridge: a light Razzle hit that leaves the monster Dazzled. (1 hit)"
    },
    "what": "move flashlight_under_chin in data/b3-kit-tnb.js",
    "slug": "move-flashlight-under-chin"
@@ -6022,14 +6002,14 @@
   "move:flying_popcorn_jump_scare": {
    "owner": "tnb",
    "kind": "move",
-   "name": "Flying Popcorn Jump-Scare",
+   "name": "You Gotta Fold It",
    "clip": null,
    "video": false,
    "newClip": "tnb_flying_popcorn_jump_scare",
    "route": "wan",
    "job": null,
    "entry": null,
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving his exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with his feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: FLYING POPCORN JUMP-SCARE\nFrom his starting relaxed stance, he winds one arm back and throws it forward once, as if tossing something small. Without repeating the throw, he lowers his arm. He returns to his starting relaxed stance and remains completely still in that pose for the rest of the clip.",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving his exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with his feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: YOU GOTTA FOLD IT\nFrom his starting relaxed stance, he winds one arm back and throws it forward once, as if tossing something small. Without repeating the throw, he lowers his arm. He returns to his starting relaxed stance and remains completely still in that pose for the rest of the clip.",
    "promptSource": "rule-draft",
    "promptRev": 0,
    "promptFile": null,
@@ -6043,16 +6023,16 @@
    "recipe": "strike",
    "figRows": 100,
    "brief": {
-    "name": "Flying Popcorn Jump-Scare",
+    "name": "You Gotta Fold It",
     "kind": "move",
     "owner": "tnb",
-    "desc": "Light Racket hit with a horror sting. The monster is Spooked: its next hit misses 30% more and does 30% less, and a faster or Airborne family member always crits it.",
+    "desc": "A crisp folded slice slap: a light Racket hit. The monster is Greased: its next hit misses 30% more and does 30% less, and a faster or Airborne family member always crits it.",
     "flavor": [
      "racket"
     ],
     "shape": "throw",
     "target": "one monster",
-    "does": "Light Racket hit with a horror sting. The monster is Spooked: its next hit misses 30% more and does 30% less, and a faster or Airborne family member always crits it. (1 hit)"
+    "does": "A crisp folded slice slap: a light Racket hit. The monster is Greased: its next hit misses 30% more and does 30% less, and a faster or Airborne family member always crits it. (1 hit)"
    },
    "what": "move flying_popcorn_jump_scare in data/b3-kit-tnb.js",
    "slug": "move-flying-popcorn-jump-scare"
@@ -6060,14 +6040,14 @@
   "move:dont_go_in_the_basement": {
    "owner": "tnb",
    "kind": "move",
-   "name": "\"Don’t Go In The Basement!\"",
+   "name": "Chicago Cheese Pull",
    "clip": null,
    "video": false,
    "newClip": "tnb_dont_go_in_the_basement",
    "route": "wan",
    "job": null,
    "entry": null,
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving his exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with his feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: \"DON’T GO IN THE BASEMENT!\"\nFrom his starting relaxed stance, he draws both open hands in to his chest and then thrusts both palms forward once, as if casting a spell, holding them out for a moment. Without repeating the gesture, he lowers his arms. He returns to his starting relaxed stance and remains completely still in that pose for the rest of the clip.",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving his exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with his feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: CHICAGO CHEESE PULL\nFrom his starting relaxed stance, he draws both open hands in to his chest and then thrusts both palms forward once, as if casting a spell, holding them out for a moment. Without repeating the gesture, he lowers his arms. He returns to his starting relaxed stance and remains completely still in that pose for the rest of the clip.",
    "promptSource": "rule-draft",
    "promptRev": 0,
    "promptFile": null,
@@ -6081,16 +6061,16 @@
    "recipe": "strike",
    "figRows": 100,
    "brief": {
-    "name": "\"Don’t Go In The Basement!\"",
+    "name": "Chicago Cheese Pull",
     "kind": "move",
     "owner": "tnb",
-    "desc": "VHS static and a slamming cellar door: a standard Racket hit on every monster, and the next family member due to act moves 20 ticks up the turn bar.",
+    "desc": "TNB stretches a deep-dish cheese pull across every monster: a standard Racket hit on all of them, and the next family member due to act moves 20 ticks up the turn bar.",
     "flavor": [
      "racket"
     ],
     "shape": "cast",
     "target": "every monster",
-    "does": "VHS static and a slamming cellar door: a standard Racket hit on every monster, and the next family member due to act moves 20 ticks up the turn bar. (1 hit)"
+    "does": "TNB stretches a deep-dish cheese pull across every monster: a standard Racket hit on all of them, and the next family member due to act moves 20 ticks up the turn bar. (1 hit)"
    },
    "what": "move dont_go_in_the_basement in data/b3-kit-tnb.js",
    "slug": "move-dont-go-in-the-basement"
@@ -6098,14 +6078,14 @@
   "move:act_three_mask_reveal": {
    "owner": "tnb",
    "kind": "move",
-   "name": "Act-Three Mask Reveal",
+   "name": "Compliments of the Chef",
    "clip": null,
    "video": false,
    "newClip": "tnb_act_three_mask_reveal",
    "route": "wan",
    "job": null,
    "entry": null,
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving his exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with his feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: ACT-THREE MASK REVEAL\nFrom his starting relaxed stance, he draws both open hands in to his chest and then thrusts both palms forward once, as if casting a spell, holding them out for a moment. Without repeating the gesture, he lowers his arms. He returns to his starting relaxed stance and remains completely still in that pose for the rest of the clip.",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving his exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with his feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: COMPLIMENTS OF THE CHEF\nFrom his starting relaxed stance, he draws both open hands in to his chest and then thrusts both palms forward once, as if casting a spell, holding them out for a moment. Without repeating the gesture, he lowers his arms. He returns to his starting relaxed stance and remains completely still in that pose for the rest of the clip.",
    "promptSource": "rule-draft",
    "promptRev": 0,
    "promptFile": null,
@@ -6119,16 +6099,16 @@
    "recipe": "strike",
    "figRows": 100,
    "brief": {
-    "name": "Act-Three Mask Reveal",
+    "name": "Compliments of the Chef",
     "kind": "move",
     "owner": "tnb",
-    "desc": "The lights die and purple fog floods the stage: a heavy Racket hit that does 50% more to a monster carrying 2 or more debuffs.",
+    "desc": "TNB serves a pie in the face with a polite bow: a heavy Racket hit that does 50% more to a monster carrying 2 or more debuffs.",
     "flavor": [
      "racket"
     ],
     "shape": "cast",
     "target": "one monster",
-    "does": "The lights die and purple fog floods the stage: a heavy Racket hit that does 50% more to a monster carrying 2 or more debuffs. (1 hit)"
+    "does": "TNB serves a pie in the face with a polite bow: a heavy Racket hit that does 50% more to a monster carrying 2 or more debuffs. (1 hit)"
    },
    "what": "move act_three_mask_reveal in data/b3-kit-tnb.js",
    "slug": "move-act-three-mask-reveal"
@@ -8922,14 +8902,14 @@
   "move:jumbotron_instant_replay": {
    "owner": "justin",
    "kind": "move",
-   "name": "Jumbotron Instant Replay",
+   "name": "Stubbed-Toe Halftime Roar",
    "clip": null,
    "video": false,
    "newClip": "justin_jumbotron_instant_replay",
    "route": "wan",
    "job": null,
    "entry": null,
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving his exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with his feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: JUMBOTRON INSTANT REPLAY\nFrom his starting relaxed stance, he draws both open hands in to his chest and then thrusts both palms forward once, as if casting a spell, holding them out for a moment. Without repeating the gesture, he lowers his arms. He returns to his starting relaxed stance and remains completely still in that pose for the rest of the clip.",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving his exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with his feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: STUBBED-TOE HALFTIME ROAR\nFrom his starting relaxed stance, he draws both open hands in to his chest and then thrusts both palms forward once, as if casting a spell, holding them out for a moment. Without repeating the gesture, he lowers his arms. He returns to his starting relaxed stance and remains completely still in that pose for the rest of the clip.",
    "promptSource": "rule-draft",
    "promptRev": 0,
    "promptFile": null,
@@ -8943,7 +8923,7 @@
    "recipe": "strike",
    "figRows": 93,
    "brief": {
-    "name": "Jumbotron Instant Replay",
+    "name": "Stubbed-Toe Halftime Roar",
     "kind": "move",
     "owner": "justin",
     "desc": "Heavy Racket hit and 25% less Defense for 2 turns. Half of the last hit a monster landed on the family is dealt back to that monster.",
@@ -9419,14 +9399,14 @@
   "move:cool_mist_humidifier": {
    "owner": "olivia",
    "kind": "move",
-   "name": "Cool-Mist Humidifier",
+   "name": "Organic Juice-Box Bomb",
    "clip": null,
    "video": false,
    "newClip": "olivia_cool_mist_humidifier",
    "route": "wan",
    "job": null,
    "entry": null,
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: COOL-MIST HUMIDIFIER\nFrom her starting relaxed stance, she draws both open hands in to her chest and then thrusts both palms forward once, as if casting a spell, holding them out for a moment. Without repeating the gesture, she lowers her arms. She returns to her starting relaxed stance and remains completely still in that pose for the rest of the clip.",
+   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: ORGANIC JUICE-BOX BOMB\nFrom her starting relaxed stance, she draws both open hands in to her chest and then thrusts both palms forward once, as if casting a spell, holding them out for a moment. Without repeating the gesture, she lowers her arms. She returns to her starting relaxed stance and remains completely still in that pose for the rest of the clip.",
    "promptSource": "rule-draft",
    "promptRev": 0,
    "promptFile": null,
@@ -9440,7 +9420,7 @@
    "recipe": "strike",
    "figRows": 105,
    "brief": {
-    "name": "Cool-Mist Humidifier",
+    "name": "Organic Juice-Box Bomb",
     "kind": "move",
     "owner": "olivia",
     "desc": "Isla’s cool-mist humidifier: for 2 turns the family takes 25% less damage from thrown attacks and from attacks on everyone, and every monster is left Drenched.",

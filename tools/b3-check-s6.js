@@ -78,7 +78,7 @@ module.exports=function(T) {
     const acts=b.filter(x=>x.t==='act'); ok(acts.length===2&&acts[0].src===deedee.key&&acts[0].id===deedee.basic&&acts[1].src===grace.key&&acts[1].id===grace.basic&&acts[1].part2&&!acts[0].part2,'two Basics: Deedee’s and Grace’s, the second marked part2: '+J(acts.map(x=>x.id)));
     ok(has(b,'ruckusSpend',x=>x.kind==='double'&&x.src===deedee.key&&x.partner===grace.key),'a ruckusSpend beat names the pair');
     const hs=b.filter(x=>x.t==='hit'&&x.tgt==='f0'); ok(hs.length===2,'two hits on the monster: '+hs.length);
-    // Windex Spritz (Drench) then Soup-Dumpling Squeeze (Clobber) is a Hydro-Slip! all by itself.
+    // Windex Spritz (Drench) then Bao-Bun Squishy Pop (Clobber) is a Hydro-Slip! all by itself.
     ok(has(b,'detonate',x=>x.id==='hydro_slip'),'the pair Primed and Detonated by themselves (Hydro-Slip!)');
     ok(hs[0].dmg===Math.round(stat(deedee,'atk')*PW.light*1.5*100/(100+def(f0))*1)||hs[0].dmg>0,'Deedee’s hit is boosted');
     ok(near(grace.wait,wg)&&grace.turns===tg,'Grace’s wait and turn count are untouched: '+grace.wait+', '+grace.turns); ok(near(deedee.wait,80*100/stat(deedee,'spd'),1e-6)||deedee.wait>0,'Deedee waits as after a Basic: '+deedee.wait);
@@ -101,7 +101,7 @@ module.exports=function(T) {
   // 132. Full Family Ruckus: both fire their highest unlocked Main Vibe Skill, free, with a Composure cap of 4
   noCrit(()=>{ const t=fight(),{F,tom,grace,rose,deedee,f0}=t; line(t,tom,deedee); F.ruckus=100; tom.pep=0; deedee.pep=0;
     const r=Rk(F,tom,'full','f0'); ok(r.ok,'Full Family Ruckus goes: '+r.why); const b=r.beats,acts=b.filter(x=>x.t==='act');
-    ok(acts.length===2&&acts[0].id==='tarmac_porsche_transfer'&&acts[1].id==='fifty_year_dust_tsunami','Tom’s Tarmac Porsche Transfer and Deedee’s Fifty-Year Dust Tsunami (their Capstones): '+J(acts.map(x=>x.id)));
+    ok(acts.length===2&&acts[0].id==='tarmac_porsche_transfer'&&acts[1].id==='fifty_year_dust_tsunami','Tom’s Million-Miler Widebody Flyover and Deedee’s Power-Washer Suds Tsunami (their Capstones): '+J(acts.map(x=>x.id)));
     const sp=b.find(x=>x.t==='ruckus'&&x.why==='spend'); ok(sp&&sp.n===-100&&tom.pep===0&&deedee.pep===0,'100% spent and no Pep (both had none, and Capstones cost 5 or 6): '+J(sp)+', '+tom.pep+', '+deedee.pep); ok(acts.every(x=>x.free),'both are marked free'); });
   noCrit(()=>{ const t=fight(),{F,tom,deedee,f0}=t; line(t,tom,deedee); tom.skills=['t_cap_a']; deedee.skills=['t_cap_b']; f0.maxPips=f0.pips=8; F.ruckus=100;
     const b=Rk(F,tom,'full','f0').beats; ok(f0.pips===4,'two Skills of 3 Composure: the cap is 4 for this action: '+f0.pips); });
@@ -111,7 +111,7 @@ module.exports=function(T) {
     const b=Rk(F,tom,'full','f0').beats; ok(f0.pips<=0&&has(b,'break'),'a Break is paid inside the cap and the foe falls back'); ok(gain(b,'break')===15,'and fills 15 after the spend: '+F.ruckus); });
   // The highest unlocked Skill: Rank 2 holds only Skill 1 and 2
   noCrit(()=>{ const B={}; for(const id of PARTY) B[id]=newL(id,2); const t=fight({loadouts:B}),{F,tom,deedee}=t; line(t,tom,deedee); F.ruckus=100;
-    const acts=Rk(F,tom,'full','f0').beats.filter(x=>x.t==='act'); ok(acts[0].id==='suite_door_slide'&&acts[1].id==='hand_me_my_glasses_scrub','at Rank 2 it is Skill 2: '+J(acts.map(x=>x.id))); });
+    const acts=Rk(F,tom,'full','f0').beats.filter(x=>x.t==='act'); ok(acts[0].id==='suite_door_slide'&&acts[1].id==='wet_floor_hazard','at Rank 2 it is Skill 2: '+J(acts.map(x=>x.id))); });
   // A Skill that is not aimed at a monster picks its own best choice, and the partner still goes
   noCrit(()=>{ const t=fight(),{F,tom,deedee,grace}=t; line(t,tom,grace); F.ruckus=100; grace.skills=['colossal_diamond_gold_dumpling']; const P=Plan(F,tom,'full'); ok(P.ok,'a Support Capstone is a legal partner move: '+P.why); });
   // A monster that dies to the first move: the partner picks another

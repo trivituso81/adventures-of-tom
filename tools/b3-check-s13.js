@@ -179,16 +179,17 @@ module.exports=function(T) {
     ok(e.charge&&e.charge.id==='petal_storm','Petal Storm is announced first'); F.acting=e; turn(F,e,3); ok(F.party.every(p=>p.st.dazzled&&p.st.dazzled.n===2),'then it Dazzles all four for 2 turns'); });
 
   // ---------- The Mirrorball ----------
+  // (v12.1 handoff: Facet Dazzle blinds a random member and the seed now picks Grace, so the two tests below clear the blind first.)
   const mb=()=>{ const F=mk9([{id:'mirrorball',row:'front'}]),e=F.foes[0]; for(const p of F.party) { p.hp=p.maxHp=Math.max(p.maxHp,900); p.pep=8; } return {F,e}; };
   noCrit(()=>{ const {F,e}=mb(); e.actIx=e.D.acts.findIndex(a=>a.id==='facet_dazzle'); e.aimLock=null; F.acting=e; delete e.st.facet_spin; turn(F,e,2);
     const t=F.party.find(p=>p.st.blind); ok(t&&t.st.blind.n===1,'Facet Dazzle blinds its target for 1 turn');
     ok(e.st.facet_spin&&e.st.facet_spin.n===2,'puts Facet Spin up again on her'); ok(e.st.dazzled&&e.st.dazzled.n===2,'and leaves The Mirrorball herself Dazzled for 2 turns'); });
   noCrit(()=>{ const {F,e}=mb(); e.actIx=e.D.acts.findIndex(a=>a.id==='facet_dazzle'); F.acting=e; turn(F,e,2);
-    const g=F.party.find(p=>p.id==='grace'); e.peeves=['clobber']; const pips0=e.pips; const b=go(F,g,'t13_clobber',e.key);
+    const g=F.party.find(p=>p.id==='grace'); delete g.st.blind; e.peeves=['clobber']; const pips0=e.pips; const b=go(F,g,'t13_clobber',e.key);
     ok(b.some(x=>x.t==='detonate'&&x.id==='shatter_glitz'),'a Clobber hit on her Dazzled sets off Shatter Glitz!'); ok(!e.st.facet_spin,'which strips her Facet Spin');
     ok(pips0-e.pips===2,'and takes 2 pips (1 for the Detonation, 1 for the Clobber Pet Peeve): '+pips0+' to '+e.pips); });
   noCrit(()=>{ const {F,e}=mb(); e.actIx=e.D.acts.findIndex(a=>a.id==='facet_dazzle'); F.acting=e; turn(F,e,2);
-    const g=F.party.find(p=>p.id==='tom'); e.peeves=['racket']; const pips0=e.pips; const b=go(F,g,'t13_racket',e.key);
+    const g=F.party.find(p=>p.id==='tom'); delete g.st.blind; e.peeves=['racket']; const pips0=e.pips; const b=go(F,g,'t13_racket',e.key);
     ok(b.some(x=>x.t==='detonate'&&x.id==='sensory_overload'),'a Racket hit on her Dazzled sets off Sensory Overload!'); ok(pips0-e.pips===2,'and takes 2 pips with the Racket Pet Peeve: '+pips0+' to '+e.pips); });
   noCrit(()=>{ const {F,e}=mb(); e.actIx=e.D.acts.findIndex(a=>a.id==='chain_swing'); F.acting=e; turn(F,e,2); ok(!e.st.dazzled,'Chain Swing and Glitter Beam leave her cool: the opening is only Facet Dazzle and Spotlight Solo'); });
   noCrit(()=>{ const {F,e}=mb(); e.actIx=e.D.acts.findIndex(a=>a.id==='glitter_beam'); F.acting=e; const hp0=F.party.map(p=>p.hp); turn(F,e,2);

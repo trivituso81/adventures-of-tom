@@ -28,8 +28,8 @@ module.exports=function(T) {
   const hc=(F,actor)=>({F,actor,src:actor,beats:[],g:0,hit:[],targets:[],detonated:{},reacted:{},ledger:{}});
 
   // 1. TNB is complete: both Vibes have all seven rows built and open, nothing is a name only, the data check is clean
-  for(const v of ['tnb_potter','tnb_boarder']) { const L=ladder(VIBES[v],5),un=L.filter(x=>!x.built||!x.open).map(x=>x.id);
-    ok(L.length===7&&!un.length,v+' is complete at Rank 5: '+J(un));
+  for(const v of ['tnb_potter','tnb_boarder']) { const L=ladder(VIBES[v],5),un=L.filter(x=>!x.soon&&(!x.built||!x.open)).map(x=>x.id);
+    ok(L.length===9&&!un.length,v+' is complete at Rank 5: '+J(un));
     ok(!VIBES[v].skills.some(s=>SOON[s])&&!(VIBES[v].quirks||[]).some(q=>QUIRKS[q].soon)&&!TRAITS[VIBES[v].trait].soon,v+': no Skill, Trait or Quirk is still a name only');
     for(const s of [VIBES[v].basic,...VIBES[v].skills]) ok(SK[s].desc&&SK[s].desc.length>40&&!/—/.test(SK[s].desc),s+' has a full plain description'); }
   ok(bad0==='[]','the data check is clean with TNB in: '+bad0);
@@ -100,7 +100,7 @@ module.exports=function(T) {
   noCrit(()=>{ const {F,tnb,grace,f0}=fight({tnb:['kintsugi_gold_seam']}); grace.hp=100; addShield(F,grace,10,{src:tnb}); addShield(F,grace,10,{src:tnb}); const c=hc(F,f0); hurt(F,c,grace,50,{src:f0.key,flavor:'racket'});
     ok(grace.hp<=100-30+Math.round(grace.maxHp*.15*mult(tnb,'healGiven'))+1,'two shields breaking in one action heal once: HP '+grace.hp); });
 
-  // 9. Grand Amphora Masterpiece: soaks the next 2 monster attacks whole, then bursts
+  // 9. Colossal Speckled-Clay Planter: soaks the next 2 monster attacks whole, then bursts
   noCrit(()=>{ const {F,tnb,grace,f0,f1}=fight(); tnb.pep=9; const b=go(F,tnb,'grand_amphora_masterpiece','*');
     ok(!hits(b).length&&F.hazards.length===1&&F.hazards[0].id==='amphora'&&F.hazards[0].side==='party'&&F.hazards[0].uses===2&&tnb.pep===4,'set down: no damage, 5 Pep, 2 hits left, on the family’s side: '+J(F.hazards));
     ok(carried(F,grace).some(r=>r.short==='AMPHORA'&&/2 hits/.test(r.left)),'the list shows it with 2 hits left: '+J(carried(F,grace).filter(r=>r.short==='AMPHORA').map(r=>r.left)));

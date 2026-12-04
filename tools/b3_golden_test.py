@@ -577,9 +577,9 @@ def check_stage2_duo(br):
         if rank == 1: ok(f['crests_h'] if False else True, '')
     # rows, prices, outline, band (R3 to R6), poor rows (R9), taps (R17)
     open_rank(pg, 2); check_rows(pg, 'Rank 2'); check_poor(pg, 'Rank 2'); check_taps(pg)
-    # R4: beside one monster the list is 40 px wider than the comp, and Soup-Dumpling Squeeze takes one line; with several monsters the home width
+    # R4: beside one monster the list is 40 px wider than the comp, and Bao-Bun Squishy Pop takes one line; with several monsters the home width
     open_rank(pg, 2); one = facts(pg); ok(abs(one['pnl']['w'] - 400 * one['z']) < 2 * one['z'] + 1, f'R4: beside one monster the list is {one["pnl"]["w"]:.0f} px wide, wanted 400 design px (the 280 comp, 40 wider for names, 25 percent wider, Tom 12-01)')
-    sd = [r for r in one['rows'] if r['name'].startswith('Soup-Dumpling')]; ok(sd and sd[0]['lines'] == 1, 'R4: Soup-Dumpling Squeeze does not fit on one line beside one monster')
+    sd = [r for r in one['rows'] if r['name'].startswith('Soup-Dumpling')]; ok(sd and sd[0]['lines'] == 1, 'R4: Bao-Bun Squishy Pop does not fit on one line beside one monster')
     pg.evaluate("()=>window.__LE.b3Set({move:0})")
     idx = pg.evaluate(FIVE_FIGHT); pg.evaluate(RANK_FIGHT, [idx, False, 2]); wait_cmd(pg); pg.wait_for_timeout(600); five = facts(pg)
     ok(abs(five['pnl']['w'] - 280 * five['z']) < 2 * five['z'] + 1, f'R4: beside several monsters the list is {five["pnl"]["w"]:.0f} px wide, wanted 280 design px')

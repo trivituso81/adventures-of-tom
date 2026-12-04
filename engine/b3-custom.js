@@ -182,7 +182,7 @@ function b3ShieldRow(sh,left) {
   return row;
 }
 
-// ---------- Grand Amphora Masterpiece (spec 3.7: "a vessel absorbing 2 hits before shattering") ----------
+// ---------- Colossal Speckled-Clay Planter (spec 3.7: "a vessel absorbing 2 hits before shattering") ----------
 // The vessel is a hazard on the family's floor (B3_HAZARDS.amphora, `vessel:true`). A monster's damaging act that would hit the
 // family is soaked whole when a vessel with hits left stands there: no damage, no rider status (the act's `c.soak` is marked so
 // b3Soaked is true), one hit used up. My calls: an act is one hit however many family members it was aimed at or times it strikes;

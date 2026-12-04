@@ -1,5 +1,5 @@
 // tools/b3-check-s5c.js — Battle 3 rule tests for stage 5c: everything of Rose's Cozy Rosie and Deedee's Registered Nut that stage 4
-// left as a name: Tattered Lamby Boomerang, Sofa-Cushion Citadel, Kingdom of Ten-Thousand Blankets, "Bring a Jacket!" Ward, To the
+// left as a name: Tattered Lamby Boomerang, Sofa-Cushion Citadel, Kingdom of Ten-Thousand Blankets, Warm-Blanket Triage Ward, To the
 // Moon & Back, Well-Loved Original, Forty Years a Nurse, Mint-Condition Backup, Emergency Stuffy Swap, First-Ring Pickup and
 // "Warm Beats Cold". The pieces they needed: the `later` op (effects that run when the actor's next turn begins), a Skill
 // `cooldown`, immunity (`immune`), a shield from overheal (the `cleanBill` switch in the heal op), survive-at-1-HP (the `survive`
@@ -33,8 +33,8 @@ module.exports=function(T) {
   SK.t_hit_foe={id:'t_hit_foe',vibe:'rose_cozy',slot:'s1',name:'Test foe hit',pep:0,flavor:['clobber'],power:'standard',hits:1,target:'foe',tags:[],composure:0,effects:[{op:'damage'}]};
 
   // 114. Both second Sig Vibes are complete: nothing is a name only any more
-  for(const v of ['rose_cozy','deedee_nurse']) { const L=ladder(VIBES[v],5),un=L.filter(x=>!x.built||!x.open).map(x=>x.id);
-    ok(L.length===7&&!un.length,v+' is complete at Rank 5: '+J(un)); ok(!VIBES[v].skills.some(s=>SOON[s])&&!(VIBES[v].quirks||[]).some(q=>QUIRKS[q].soon)&&!TRAITS[VIBES[v].trait].soon,v+': no Skill, Trait or Quirk is still only a name'); }
+  for(const v of ['rose_cozy','deedee_nurse']) { const L=ladder(VIBES[v],5),un=L.filter(x=>!x.soon&&(!x.built||!x.open)).map(x=>x.id);
+    ok(L.length===9&&!un.length,v+' is complete at Rank 5: '+J(un)); ok(!VIBES[v].skills.some(s=>SOON[s])&&!(VIBES[v].quirks||[]).some(q=>QUIRKS[q].soon)&&!TRAITS[VIBES[v].trait].soon,v+': no Skill, Trait or Quirk is still only a name'); }
   ok(Object.keys(SOON).length===0||!['tattered_lamby_boomerang','sofa_cushion_citadel','kingdom_of_ten_thousand_blankets','bring_a_jacket_ward','to_the_moon_and_back'].some(s=>SOON[s]),'B3_SOON no longer names the five Skills');
 
   // 115. Well-Loved Original: Rose gets 1 Pep at the start of every 2nd round
@@ -131,7 +131,7 @@ module.exports=function(T) {
     deedee.hp=Math.round(deedee.maxHp*.5); add(F,deedee,'bleed',{src:tom}); const h2=deedee.hp; go(F,deedee,'deedee_makes_it_better',deedee.key); ok(deedee.hp>h2+Math.round(deedee.maxHp*.2),'she can cleanse herself too: '+(deedee.hp-h2)); });
   noCrit(()=>{ const {F,deedee,tom}=fight({}); go(F,tom,'t_slow_ally',deedee.key); ok(!!deedee.st.slow&&!!deedee.st.stun,'without the Quirk both land'); });
 
-  // 124. "Bring a Jacket!" Ward: two family members, regen over 3 turns, the first knock-out held at 1 HP, 3-round cooldown
+  // 124. Warm-Blanket Triage Ward: two family members, regen over 3 turns, the first knock-out held at 1 HP, 3-round cooldown
   noCrit(()=>{ const {F,deedee,grace,tom,rose}=fight(); deedee.pep=10; tom.hp=Math.round(tom.maxHp*.3); const os=options(F,deedee,SK.bring_a_jacket_ward);
     ok(os.length===4&&os.find(o=>o.key===grace.key).units.map(u=>u.id).join()==='grace,tom','the choices: each family member, paired with whoever is hurt most: '+os.map(o=>o.label).join(' | '));
     const b=go(F,deedee,'bring_a_jacket_ward',grace.key); ok(deedee.pep===6,'4 Pep: '+deedee.pep);

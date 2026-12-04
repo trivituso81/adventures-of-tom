@@ -3,10 +3,10 @@
 // Artist (stage 5b). A Trait or Quirk row marked `soon:true` has a name and a sentence but no rule yet.
 B3_CAST.grace={id:'grace',name:'Grace',vibes:['grace_squishy','grace_craft','grace_stage'],stat:{hp:1,atk:1,def:1,spd:1}};
 B3_VIBES.grace_squishy={id:'grace_squishy',owner:'grace',name:'Squishy Collector',sig:1,lean:'tempo',
-  subtitles:['NeeDoh Molder','Dumpling Squeezer','Golden Squishy Keeper'],
-  trait:'sensory_satisfying',basic:'soup_dumpling_squeeze',skills:['needoh_stretch_pass','crunchy_sugar_cube_pop','colossal_diamond_gold_dumpling'],
+  subtitles:['NeeDoh Molder','Bao-Bun Collector','Golden Squishy Keeper'],
+  trait:'sensory_satisfying',basic:'soup_dumpling_squeeze',skills:['needoh_stretch_pass','sparkle_gel_mochi_bounce','crunchy_sugar_cube_pop','mystery_blind_box_unbox','colossal_diamond_gold_dumpling'],
   quirks:['slow_rise_memory_foam','ultra_rare_limited_edition'],counter:null};
-B3_SKILLS.soup_dumpling_squeeze={id:'soup_dumpling_squeeze',vibe:'grace_squishy',slot:'basic',name:'Soup-Dumpling Squeeze',pep:0,flavor:['clobber'],power:'light',hits:1,
+B3_SKILLS.soup_dumpling_squeeze={id:'soup_dumpling_squeeze',vibe:'grace_squishy',slot:'basic',name:'Bao-Bun Squishy Pop',pep:0,flavor:['clobber'],power:'light',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'squished',to:'target'}],line:null,
   short:'Light hit. The next family member to hit it gets 1 Pep.',
   desc:'Light Clobber hit. The next other family member to hit that monster gains 1 Pep.'};
@@ -16,7 +16,7 @@ B3_SKILLS.needoh_stretch_pass={id:'needoh_stretch_pass',vibe:'grace_squishy',slo
   desc:'Pulls one family member up the turn bar to act right after Grace, with 20% more Speed for 2 turns. Once a round for each person.'};
 // Crunchy Sugar-Cube Pop: 4 Pep and the full 30-tick push (decision 3 in claude/battle-v11-decisions.md). Light power is my call:
 // the spec names no damage tier, and the cancel and the push are what the 4 Pep buys.
-B3_SKILLS.crunchy_sugar_cube_pop={id:'crunchy_sugar_cube_pop',vibe:'grace_squishy',slot:'s2',name:'Crunchy Sugar-Cube Pop',pep:4,flavor:['racket'],power:'light',hits:1,
+B3_SKILLS.crunchy_sugar_cube_pop={id:'crunchy_sugar_cube_pop',vibe:'grace_squishy',slot:'s3',name:'Crunchy Sugar-Cube Pop',pep:4,flavor:['racket'],power:'light',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'interrupt',to:'target'},{op:'push',n:30,to:'target'}],line:null,
   short:'Light hit. Stops the move it’s winding up, pushes it back.',
   desc:'Light Racket hit. Cancels the attack a monster is winding up and pushes it 30 ticks back on the turn bar.'};
@@ -24,7 +24,7 @@ B3_SKILLS.crunchy_sugar_cube_pop={id:'crunchy_sugar_cube_pop',vibe:'grace_squish
 // Colossal Diamond-Gold Dumpling (Grand Capstone): one family member takes a Skill of 4 Pep or less at once, for free, and
 // Grace and that member each gain 1 Pep (spec 3.2). It is their one granted action of the round (spec 2.2): someone who
 // already had one, or who has no such Skill to use, cannot be chosen. My call: "any skill" means a Skill, never the Basic.
-B3_SKILLS.colossal_diamond_gold_dumpling={id:'colossal_diamond_gold_dumpling',vibe:'grace_squishy',slot:'cap',name:'Colossal Diamond-Gold Dumpling',pep:6,flavor:['support'],power:0,hits:0,
+B3_SKILLS.colossal_diamond_gold_dumpling={id:'colossal_diamond_gold_dumpling',vibe:'grace_squishy',slot:'cap',name:'Ultra-Rare Golden Squishy Share',pep:6,flavor:['support'],power:0,hits:0,
   target:'ally',tags:[],composure:0,effects:[{op:'pep',n:1,to:'self'},{op:'pep',n:1,to:'target'},{op:'grant',maxPep:4,free:true,to:'target'}],line:null,
   short:'One family member uses a Skill right now, free.',
   desc:'One family member uses a Skill of 4 Pep or less right now, for free, without losing their place on the turn bar. Grace and that family member each gain 1 Pep. Once a round for each person.'};
@@ -45,7 +45,7 @@ B3_QUIRKS.ultra_rare_limited_edition={id:'ultra_rare_limited_edition',vibe:'grac
 // ---- Craft Artist (second Sig Vibe) ----
 B3_VIBES.grace_craft={id:'grace_craft',owner:'grace',name:'Craft Artist',sig:2,lean:'striker',
   subtitles:['Finger-Paint Dabbler','Serial Bedazzler','Grand Mixed-Media Master'],
-  trait:'creative_mess',basic:'glitter_brush_flick',skills:['open_string_violin_screech','bedazzle_gun_glue_trap','masterpiece_portrait_makeover'],
+  trait:'creative_mess',basic:'glitter_brush_flick',skills:['safety_scissor_trim','open_string_violin_screech','sticker_book_collage_bomb','bedazzle_gun_glue_trap','masterpiece_portrait_makeover'],
   quirks:['permanent_marker','double_coat'],counter:null};
 // Creative Mess: 25% of the damage the action dealt to that monster (a standard hit's worth when it dealt none: a hazard's Fatigue)
 // splashes as Razzle onto the monsters next to it. A Prime and a debuff put on the same monster in one action splash once
@@ -69,12 +69,12 @@ B3_SKILLS.glitter_brush_flick={id:'glitter_brush_flick',vibe:'grace_craft',slot:
   short:'Light hit. Leaves the monster Dazzled.',
   desc:'Light Razzle hit. Leaves the monster Dazzled.'};
 // Open-String Violin Screech: standard power at the all-monsters share (70%). It sets off Dazzled by the normal Racket rule.
-B3_SKILLS.open_string_violin_screech={id:'open_string_violin_screech',vibe:'grace_craft',slot:'s1',name:'Open-String Violin Screech',pep:3,flavor:['racket'],power:'standard',hits:1,
+B3_SKILLS.open_string_violin_screech={id:'open_string_violin_screech',vibe:'grace_craft',slot:'s2',name:'Open-String Violin Screech',pep:3,flavor:['racket'],power:'standard',hits:1,
   target:'all_foes',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'off_key',to:'target'}],line:null,
   short:'Hits every monster and makes them weaker for 2 turns.',
   desc:'Racket hit on every monster. Each one it hits has 20% less Attack for 2 turns. It sets off Dazzled.'};
 // Bedazzle-Gun Glue Trap: lays the Glue Trap hazard (data/b3-status.js) on the monsters' floor for 2 rounds.
-B3_SKILLS.bedazzle_gun_glue_trap={id:'bedazzle_gun_glue_trap',vibe:'grace_craft',slot:'s2',name:'Bedazzle-Gun Glue Trap',pep:4,flavor:['sizzle'],power:0,hits:0,
+B3_SKILLS.bedazzle_gun_glue_trap={id:'bedazzle_gun_glue_trap',vibe:'grace_craft',slot:'s4',name:'Bedazzle-Gun Glue Trap',pep:4,flavor:['sizzle'],power:0,hits:0,
   target:'field',tags:[],composure:0,effects:[{op:'hazard',id:'glue_trap'}],line:null,
   short:'For 2 rounds, monsters that move take a hit and wait longer.',
   desc:'Covers the monsters\u2019 floor in hot glue and rhinestones for 2 rounds. Every monster that acts takes a light Sizzle and Razzle hit and waits 20% longer after its move.'};
@@ -89,28 +89,28 @@ B3_SKILLS.masterpiece_portrait_makeover={id:'masterpiece_portrait_makeover',vibe
 // ---- Stage Performer (third Vibe, stage 19; sig 0) ----
 B3_VIBES.grace_stage={id:'grace_stage',owner:'grace',name:'Stage Performer',sig:0,lean:'striker',
   subtitles:['Back-Row Dancer','Recital Soloist','Spotlight Headliner'],
-  trait:'choreographed_momentum',basic:'five_six_seven_eight',skills:['jazz_hands_cartwheel','good_scrunchie_pirouette','grand_jete_spotlight_finale'],
+  trait:'choreographed_momentum',basic:'jazz_hands_cartwheel',skills:['five_six_seven_eight','hip_hop_isolation_pop','showstopper_ringmaster_belt','good_scrunchie_pirouette','grand_jete_spotlight_finale'],
   quirks:['standing_ovation','encore_poise'],counter:null};
 // Choreographed Momentum: the turn bar counts the icons Grace leaps past (b3Pull in engine/b3-timeline.js, `jumped`); 2 or more since her last turn
 // is +25% damage. The two stances are Airborne (Five-Six-Seven-Eight!) and the ordinary Grounded one, which is simply no stance (my call).
 B3_TRAITS.choreographed_momentum={id:'choreographed_momentum',vibe:'grace_stage',name:'Choreographed Momentum',
   mods:[{stat:'out',kind:'momentum',v:.25,when:{jumped:2}},{stat:'critDmg',kind:'finale',v:.50,when:{skillId:'grand_jete_spotlight_finale',has:'airborne'}}],
   desc:'When Grace leaps past 2 or more icons on the turn bar since her last turn, her hits do 25% more damage. In the air (Airborne) her Grand Jet\u00e9 crits harder.'};
-B3_SKILLS.five_six_seven_eight={id:'five_six_seven_eight',vibe:'grace_stage',slot:'basic',name:'Five-Six-Seven-Eight!',pep:0,flavor:['clobber'],power:'light',hits:1,
-  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'airborne',to:'self'}],line:null,
-  short:'Light hit. Grace springs into the air.',
-  desc:'Light Clobber hit. Grace snaps an eight-count pose and springs Airborne until her next turn ends: monster ground sweeps miss her.'};
-// Jazz-Hands Cartwheel: standard Clobber (my call: the spec says "Clobber damage"). The swap is the `swapGap` op (engine/b3-ops.js).
-B3_SKILLS.jazz_hands_cartwheel={id:'jazz_hands_cartwheel',vibe:'grace_stage',slot:'s1',name:'Jazz-Hands Cartwheel',pep:2,flavor:['clobber'],power:'standard',hits:1,
+B3_SKILLS.five_six_seven_eight={id:'five_six_seven_eight',vibe:'grace_stage',slot:'s1',name:'Five-Six-Seven-Eight!',pep:2,flavor:['clobber'],power:'standard',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'swapGap',max:25}],line:null,
   short:'Hit, then swap places with the next monster to act.',
   desc:'Standard Clobber hit. Grace then trades places on the turn bar with the monster due to act next: it is pushed back and she moves up by the gap, 25 ticks at most.'};
-B3_SKILLS.good_scrunchie_pirouette={id:'good_scrunchie_pirouette',vibe:'grace_stage',slot:'s2',name:'Good-Scrunchie Pirouette',pep:3,flavor:['support'],power:0,hits:0,
+// Jazz-Hands Cartwheel: standard Clobber (my call: the spec says "Clobber damage"). The swap is the `swapGap` op (engine/b3-ops.js).
+B3_SKILLS.jazz_hands_cartwheel={id:'jazz_hands_cartwheel',vibe:'grace_stage',slot:'basic',name:'Jazz-Hands Cartwheel',pep:0,flavor:['clobber'],power:'light',hits:1,
+  target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'airborne',to:'self'}],line:null,
+  short:'Light hit. Grace springs into the air.',
+  desc:'Light Clobber hit. Grace ends a cartwheel in a jazz-hands pose and springs Airborne until her next turn ends: monster ground sweeps miss her.'};
+B3_SKILLS.good_scrunchie_pirouette={id:'good_scrunchie_pirouette',vibe:'grace_stage',slot:'s4',name:'Good-Scrunchie Pirouette',pep:3,flavor:['support'],power:0,hits:0,
   target:'self',tags:[],composure:0,effects:[{op:'status',id:'poise',to:'self'},{op:'pull',n:30,next:true,to:'self'}],line:null,
   short:'Poise for her next attack, and an earlier next turn.',
   desc:'Poise: +50% Crit Rate for her next attack Skill and nothing on the turn bar can push her. Her next turn comes 30 ticks sooner.'};
 // Grand Jet\u00e9 Spotlight Finale: heavy Clobber (my call: the spec names no tier for a 6 Pep Capstone), 2 Composure pips. The +50% Crit Damage from Airborne is in her Trait.
-B3_SKILLS.grand_jete_spotlight_finale={id:'grand_jete_spotlight_finale',vibe:'grace_stage',slot:'cap',name:'Grand Jet\u00e9 Spotlight Finale',pep:6,flavor:['clobber'],power:'heavy',hits:1,
+B3_SKILLS.grand_jete_spotlight_finale={id:'grand_jete_spotlight_finale',vibe:'grace_stage',slot:'cap',name:'Triple-Threat Encore Finale',pep:6,flavor:['clobber'],power:'heavy',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'composure',n:2,to:'target'}],line:null,
   short:'Heavy hit, crits harder from the air. 2 Composure pips.',
   desc:'Heavy Clobber hit that takes 2 Composure pips. If Grace is Airborne, its crits do 50% more damage.'};
@@ -120,3 +120,29 @@ B3_QUIRKS.standing_ovation={id:'standing_ovation',vibe:'grace_stage',name:'Stand
 // Encore Poise: a buff that fires once and is used up (Poise) leaves its half-strength echo for one more turn (b3EndStatus, `custom:'encore'`).
 B3_QUIRKS.encore_poise={id:'encore_poise',vibe:'grace_stage',name:'Encore Poise',custom:'encore',n:{},
   desc:'A one-attack buff of Grace\u2019s keeps half its bonus for 1 more turn after it fires.'};
+
+// v12.1 new moves (build v12kitsa): rows with soon:true show as SOON on the Vibes page and cannot be used until a later part writes their rules (effects and power).
+B3_SKILLS.sparkle_gel_mochi_bounce={id:'sparkle_gel_mochi_bounce',vibe:'grace_squishy',slot:'s2',name:'Sparkle-Gel Mochi Bounce',pep:2,flavor:['razzle'],power:0,hits:0,
+  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Hit. Dazzles and lowers Accuracy.',
+  desc:'A glitter squishy bounces off the monster\u2019s forehead: a standard Razzle hit that leaves it Dazzled and cuts its Accuracy by 15% for 1 turn.'};
+B3_SKILLS.mystery_blind_box_unbox={id:'mystery_blind_box_unbox',vibe:'grace_squishy',slot:'s4',name:'Mystery Blind-Box Unbox',pep:3,flavor:['racket','razzle'],power:0,hits:0,
+  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Row hit. Slows the row, gives an ally Pep.',
+  desc:'Grace tears open a blind box: a Racket and Razzle hit on a row that cuts Speed by 15% for 2 turns and gives 1 Pep to the family member with the least.'};
+B3_SKILLS.safety_scissor_trim={id:'safety_scissor_trim',vibe:'grace_craft',slot:'s1',name:'Safety-Scissor Trim',pep:2,flavor:['clobber','razzle'],power:0,hits:0,
+  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Hit. Lowers Defense and strips a buff.',
+  desc:'Grace snips zigzags around the monster\u2019s armor: a standard Clobber and Razzle hit that cuts its Defense by 20% for 2 turns and strips 1 shield or buff.'};
+B3_SKILLS.sticker_book_collage_bomb={id:'sticker_book_collage_bomb',vibe:'grace_craft',slot:'s3',name:'Sticker-Book Collage Bomb',pep:3,flavor:['razzle'],power:0,hits:0,
+  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Row hit. Dazzles, and blinds the main target.',
+  desc:'Grace plasters a row with puffy stickers: a standard Razzle hit that leaves them Dazzled, blinds the main target for 1 turn and cuts the row\u2019s Accuracy by 20%.'};
+B3_SKILLS.hip_hop_isolation_pop={id:'hip_hop_isolation_pop',vibe:'grace_stage',slot:'s2',name:'Hip-Hop Isolation Pop',pep:3,flavor:['clobber','racket'],power:0,hits:0,
+  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Three hits. Lowers Defense, builds Ruckus.',
+  desc:'A sharp three-count chest pop, wave and sneaker hit: a standard Clobber and Racket combo of 3 hits that adds 3% Ruckus and cuts Defense by 20% for 2 turns.'};
+B3_SKILLS.showstopper_ringmaster_belt={id:'showstopper_ringmaster_belt',vibe:'grace_stage',slot:'s3',name:'Showstopper Ringmaster Belt',pep:3,flavor:['racket','razzle'],power:0,hits:0,
+  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Row hit. Dazzles, and Grace moves up the bar.',
+  desc:'Grace belts a big-top showtune: a standard Racket and Razzle hit on a row that leaves them Dazzled for 2 turns and moves Grace 15 ticks up the turn bar.'};

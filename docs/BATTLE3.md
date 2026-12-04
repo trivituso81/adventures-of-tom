@@ -882,3 +882,13 @@ Design, the table of what each bag item does and Claude's calls: `claude/battlec
 the bag, Escape), `B3.menu` in `engine/b3-deck.js` and `engine/b3-book.js`, targets `item_hurt`, `item_pep`, `all_family` in `b3Options`, the `flat` heal and the `itemHit` op
 in `engine/b3-ops.js`. Story fights use the real bag; Battle Lab fights their own (`b3LabBag`). Test: `python3 tools/battlecmd_test.py`.
 
+
+## What Stage A part a holds (build `v12kitsa`, 2026-12-03)
+
+Spec `claude/battle-spec-v12.1.md`. Handoff `docs/handoff/v12kitsa.md`.
+
+- **Slots:** `B3_RULES.skillSlots` is s1, s2, s3, s4, cap; `B3_KIND` has s3 and s4; `V.skills` has five entries. `rankVp` 0, 60, 200, 420, 750; `rankUnlock` in `data/b3-rules.js`.
+- **Gates:** `B3_RULES.gates`, `pocketGate`, `maxReach`; `b3GateFor`, `b3OpenIds`, `b3PocketOpen`, `b3GateChapter` in `engine/b3-progress.js`; the story layer keeps `B3S.reach` and `b3GateNow()` (null outside a full story game). A loadout carries `L.gate` (never saved) and `L.bank`.
+- **Migration:** `b3MigrateV12`, saved as `b3:{v:2,ruckus,reach}`; `b3ReachOfSave` reads the furthest chapter of an older save. Replaying an early chapter never lowers `reach`.
+- **SOON rows:** `soon:true`, no effects, no power; `b3Ladder` reports `built:false, soon:true`; `b3Kit` leaves them out; the Vibes page shows SOON.
+- Tests: `node tools/b3-sim.js check`, `python3 tools/b3_migrate_test.py`.

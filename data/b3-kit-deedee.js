@@ -2,22 +2,22 @@
 // data/b3-kit-deedee.js — Battle 3 kit: Deedee (spec section 3.5). Built so far: all of Neat Freak (stage 5a wrote its Trait, both
 // Quirks and its Grand Capstone); Registered Nut's Basic and Skill 1. Trait and Quirk rows marked `soon:true` have a name and
 // a sentence but no rule yet (stage 5b).
-B3_CAST.deedee={id:'deedee',name:'Deedee',vibes:['deedee_neat','deedee_nurse','deedee_cook'],stat:{hp:1,atk:1,def:1,spd:1}};
-B3_VIBES.deedee_neat={id:'deedee_neat',owner:'deedee',name:'Neat Freak',sig:1,lean:'tempo',
-  subtitles:['Crumb Spotter','Mop Marshal','Supreme Dust Terminator'],
-  trait:'spotless_floor',basic:'windex_spritz',skills:['wet_floor_hazard','hand_me_my_glasses_scrub','fifty_year_dust_tsunami'],
+B3_CAST.deedee={id:'deedee',name:'Deedee',vibes:['deedee_nurse','deedee_neat','deedee_cook'],stat:{hp:1,atk:1,def:1,spd:1}};
+B3_VIBES.deedee_neat={id:'deedee_neat',owner:'deedee',name:'Neat Freak',sig:2,lean:'tempo',
+  subtitles:['Crumb Spotter','Bleach Marshal','Supreme Suds Terminator'],
+  trait:'spotless_floor',basic:'windex_spritz',skills:['twisted_towel_laundry_snap','wet_floor_hazard','toilet_brush_bleach_blitz','hand_me_my_glasses_scrub','fifty_year_dust_tsunami'],
   quirks:['car_crumb_vacuum','spit_shine'],counter:null};
 B3_SKILLS.windex_spritz={id:'windex_spritz',vibe:'deedee_neat',slot:'basic',name:'Windex Spritz',pep:0,flavor:['drench'],power:'light',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'windexed',to:'target'}],line:null,
   short:'Light hit. Leaves it Drenched, so it misses more.',
   desc:'Light Drench hit. Leaves the monster Drenched, and its attacks miss 15% of the time for 2 turns.'};
-B3_SKILLS.wet_floor_hazard={id:'wet_floor_hazard',vibe:'deedee_neat',slot:'s1',name:'Wet-Floor Hazard',pep:3,flavor:['drench'],power:0,hits:0,
+B3_SKILLS.wet_floor_hazard={id:'wet_floor_hazard',vibe:'deedee_neat',slot:'s2',name:'Wet-Floor Hazard',pep:3,flavor:['drench'],power:0,hits:0,
   target:'field',tags:[],composure:0,effects:[{op:'hazard',id:'wet_floor'}],line:null,
   short:'The next 2 monsters to attack up close slip and fall.',
   desc:'Mops the monsters\u2019 floor. The next 2 monsters to use a melee attack slip: a light Clobber fall, and that attack does 25% less damage.'};
 // "Hand Me My Glasses" Scrub: every buff comes off first, then one standard Clobber hit that is 25% stronger for each buff removed
 // (my call: the spec's "+25% Drench dmg/buff removed" is added to this Skill's own hit, which the spec lists as Clobber).
-B3_SKILLS.hand_me_my_glasses_scrub={id:'hand_me_my_glasses_scrub',vibe:'deedee_neat',slot:'s2',name:'"Hand Me My Glasses" Scrub',pep:4,flavor:['clobber'],power:'standard',hits:1,
+B3_SKILLS.hand_me_my_glasses_scrub={id:'hand_me_my_glasses_scrub',vibe:'deedee_neat',slot:'s4',name:'"Lift Your Feet!" Vacuum Ram',pep:4,flavor:['clobber'],power:'standard',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'strip',kind:'buff',all:true,to:'target'},{op:'damage',bonus:{per:'stripped',add:.25}}],line:null,
   short:'Scrubs off its boosts, then hits harder for each one.',
   desc:'Scrubs every buff off one monster, then a Clobber hit that is 25% stronger for each buff scrubbed away.'};
@@ -26,7 +26,7 @@ B3_SKILLS.hand_me_my_glasses_scrub={id:'hand_me_my_glasses_scrub',vibe:'deedee_n
 // on the family's floor), then hits. The spec names no damage tier; my call is heavy at the all-monsters share, the same as the
 // other 5 Pep Capstone that does print one (Tarmac Porsche Transfer). Its Drench leaves every monster it hits Drenched by the
 // normal rule (not one whose Toasty it set off: spec 2.5).
-B3_SKILLS.fifty_year_dust_tsunami={id:'fifty_year_dust_tsunami',vibe:'deedee_neat',slot:'cap',name:'Fifty-Year Dust Tsunami',pep:5,flavor:['drench'],power:'heavy',hits:1,
+B3_SKILLS.fifty_year_dust_tsunami={id:'fifty_year_dust_tsunami',vibe:'deedee_neat',slot:'cap',name:'Power-Washer Suds Tsunami',pep:5,flavor:['drench'],power:'heavy',hits:1,
   target:'all_foes',tags:[],composure:0,effects:[{op:'strip',kind:'buff',all:true,to:'target'},{op:'strip',kind:'hazard'},{op:'damage'}],line:null,
   short:'Scrubs every monster clean, then a heavy wave Drenches all.',
   desc:'Scrubs every buff off every monster and clears anything they left on the family\u2019s floor. Then a heavy Drench wave hits them all and leaves them Drenched.'};
@@ -47,9 +47,9 @@ B3_QUIRKS.spit_shine={id:'spit_shine',vibe:'deedee_neat',name:'Spit Shine',
   desc:'A monster Deedee leaves Drenched takes 30% more damage from the next Clobber hit by someone else in the family.'};
 
 // ---- Registered Nut (second Sig Vibe) ----
-B3_VIBES.deedee_nurse={id:'deedee_nurse',owner:'deedee',name:'Registered Nut',sig:2,lean:'support',
+B3_VIBES.deedee_nurse={id:'deedee_nurse',owner:'deedee',name:'Registered Nut',sig:1,lean:'support',
   subtitles:['Band-Aid Dispenser','Forty-Year Floor Nurse','Matron of Moon & Back'],
-  trait:'forty_years_a_nurse',basic:'little_pinch_syringe_poke',skills:['deedee_makes_it_better','bring_a_jacket_ward','to_the_moon_and_back'],
+  trait:'forty_years_a_nurse',basic:'little_pinch_syringe_poke',skills:['deedee_makes_it_better','alcohol_swab_wipe','cherry_cup_liquid_medicine','bring_a_jacket_ward','to_the_moon_and_back'],
   quirks:['first_ring_pickup','warm_beats_cold'],counter:null};
 // Forty Years a Nurse: the overheal rule lives in the heal op (engine/b3-ops.js), switched on by this row's `custom`. Of the healing
 // that goes past full HP, `share` becomes a shield, no more than `cap` of the target's Max HP at once. Heals only; a regen tick is not a heal.
@@ -77,7 +77,7 @@ B3_SKILLS.deedee_makes_it_better={id:'deedee_makes_it_better',vibe:'deedee_nurse
 
 // "Bring a Jacket!" Ward: the pick and the family member with the smallest share of HP left (target kind ally_pair). The Extra Jacket status
 // regens 20% of Max HP over its 3 turns and holds the first knock-out at 1 HP (data/b3-status.js). 3-round cooldown.
-B3_SKILLS.bring_a_jacket_ward={id:'bring_a_jacket_ward',vibe:'deedee_nurse',slot:'s2',name:'"Bring a Jacket!" Ward',pep:4,flavor:['support'],power:0,hits:0,
+B3_SKILLS.bring_a_jacket_ward={id:'bring_a_jacket_ward',vibe:'deedee_nurse',slot:'s4',name:'Warm-Blanket Triage Ward',pep:4,flavor:['support'],power:0,hits:0,
   target:'ally_pair',tags:[],composure:0,cooldown:3,
   effects:[{op:'status',id:'jacket',to:'target'}],line:null,
   short:'Two family members heal each turn and survive one big hit.',
@@ -94,7 +94,7 @@ B3_SKILLS.to_the_moon_and_back={id:'to_the_moon_and_back',vibe:'deedee_nurse',sl
 // ---- Home Cook (third Vibe, stage 19; sig 0) ----
 B3_VIBES.deedee_cook={id:'deedee_cook',owner:'deedee',name:'Home Cook',sig:0,lean:'support',
   subtitles:['Muffin-Tin Baker','Sunday-Roast Pro','Holiday Feast Matriarch'],
-  trait:'did_you_eat',basic:'wooden_spoon_taste_test',skills:['warm_apple_muffins','wine_o_clock_pour','full_house_sunday_dinner'],
+  trait:'did_you_eat',basic:'wooden_spoon_taste_test',skills:['tupperware_leftover_pack','warm_apple_muffins','wine_o_clock_pour','broiled_until_certain_salmon','full_house_sunday_dinner'],
   quirks:['tupperware_send_off','everything_gives_me_gas'],counter:null};
 // "Did You Eat?": the Trait gives the whole family a mod that counts only while that family member is Stuffed (`allyMods`).
 B3_TRAITS.did_you_eat={id:'did_you_eat',vibe:'deedee_cook',name:'"Did You Eat?"',
@@ -104,13 +104,13 @@ B3_SKILLS.wooden_spoon_taste_test={id:'wooden_spoon_taste_test',vibe:'deedee_coo
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'stuffed',to:'randomAlly'}],line:null,
   short:'Light hit. A random family member gets Stuffed.',
   desc:'Light Sizzle smack with the wooden spoon. A random family member gets a sample and is Stuffed for 2 turns.'};
-B3_SKILLS.warm_apple_muffins={id:'warm_apple_muffins',vibe:'deedee_cook',slot:'s1',name:'Warm Apple Muffins',pep:3,flavor:['sizzle'],power:0,hits:0,
+B3_SKILLS.warm_apple_muffins={id:'warm_apple_muffins',vibe:'deedee_cook',slot:'s2',name:'Warm Apple Muffins',pep:3,flavor:['sizzle'],power:0,hits:0,
   target:'self',tags:[],composure:0,party:true,effects:[{op:'heal',pct:'party',to:'allies'},{op:'status',id:'stuffed_ward',to:'allies'}],line:null,
   short:'Heals the family. Stuffed: burns up-close attackers.',
   desc:'A tin of warm cinnamon-apple muffins: a party heal, and everyone is Stuffed for 2 turns. A monster that hits a Stuffed family member up close takes a light Sizzle burn.'};
 // Wine O'Clock Pour: a light Drench hit on one row of monsters (10% less Evasion for a turn). The spec's +2 Pep goes to "target ally"; there is no
 // ally in a row target, so my call is the family member (Deedee too) with the least Pep.
-B3_SKILLS.wine_o_clock_pour={id:'wine_o_clock_pour',vibe:'deedee_cook',slot:'s2',name:'Wine O\u2019Clock Pour',pep:3,flavor:['drench'],power:'light',hits:1,
+B3_SKILLS.wine_o_clock_pour={id:'wine_o_clock_pour',vibe:'deedee_cook',slot:'s3',name:'Wine O\u2019Clock Pour',pep:3,flavor:['drench'],power:'light',hits:1,
   target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'tipsy',to:'target'},{op:'pep',n:2,to:'lowestPepAlly'}],line:null,
   short:'Drench a row, -10% Evasion. +2 Pep for the lowest.',
   desc:'A light Drench splash on one row of monsters: 10% less Evasion for a turn. The family member with the least Pep gets 2 Pep.'};
@@ -124,3 +124,29 @@ B3_QUIRKS.tupperware_send_off={id:'tupperware_send_off',vibe:'deedee_cook',name:
 B3_QUIRKS.everything_gives_me_gas={id:'everything_gives_me_gas',vibe:'deedee_cook',name:'"Everything Gives Me Gas"',
   on:'statusEnded',ids:['stuffed','stuffed_ward'],show:true,effects:[{op:'pep',n:1,to:'target'}],
   desc:'When Stuffed runs out on a family member, it bursts: they get 1 Pep.'};
+
+// v12.1 new moves (build v12kitsa): rows with soon:true show as SOON on the Vibes page and cannot be used until a later part writes their rules (effects and power).
+B3_SKILLS.alcohol_swab_wipe={id:'alcohol_swab_wipe',vibe:'deedee_nurse',slot:'s2',name:'Alcohol-Swab Wipe',pep:2,flavor:['drench'],power:0,hits:0,
+  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Hit. Strips a buff and lowers Attack.',
+  desc:'Deedee swabs the monster clean: a standard Drench hit that strips 1 buff and cuts its Attack by 15% for 2 turns.'};
+B3_SKILLS.cherry_cup_liquid_medicine={id:'cherry_cup_liquid_medicine',vibe:'deedee_nurse',slot:'s3',name:'Cherry-Cup Liquid Medicine',pep:3,flavor:['support'],power:0,hits:0,
+  target:'family',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Heals the party. Clears Slow, Fatigue, Bleed.',
+  desc:'Deedee passes out little cups of cherry medicine: it heals the whole family by 15% and clears Slow, Fatigue and Bleed.'};
+B3_SKILLS.twisted_towel_laundry_snap={id:'twisted_towel_laundry_snap',vibe:'deedee_neat',slot:'s1',name:'Twisted-Towel Laundry Snap',pep:2,flavor:['clobber'],power:0,hits:0,
+  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Hit. Strips a speed buff, then slows it.',
+  desc:'Deedee snaps a twisted bath towel across the monster: a standard Clobber hit that strips 1 Evasion or Speed buff and cuts Speed by 20% for 2 turns.'};
+B3_SKILLS.toilet_brush_bleach_blitz={id:'toilet_brush_bleach_blitz',vibe:'deedee_neat',slot:'s3',name:'Toilet-Brush Bleach Blitz',pep:3,flavor:['drench'],power:0,hits:0,
+  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Row hit. Drenches and lowers Defense.',
+  desc:'Deedee flicks bleach water from a toilet brush across a row: a standard Drench hit that leaves them Drenched and cuts Defense by 15% for 2 turns.'};
+B3_SKILLS.tupperware_leftover_pack={id:'tupperware_leftover_pack',vibe:'deedee_cook',slot:'s1',name:'Tupperware Leftover Pack',pep:2,flavor:['support'],power:0,hits:0,
+  target:'ally',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Heals, shields and fills up one ally.',
+  desc:'Deedee snaps a lid on a warm meal: it heals one family member by 20%, gives a shield of 15% Max HP and leaves them Stuffed for 2 turns.'};
+B3_SKILLS.broiled_until_certain_salmon={id:'broiled_until_certain_salmon',vibe:'deedee_cook',slot:'s4',name:'Broiled-Until-Certain Salmon',pep:4,flavor:['sizzle'],power:0,hits:0,
+  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Row hit. Toasty, weaker Attack, Stuffed crit up.',
+  desc:'Deedee cranks the broiler: a standard Sizzle hit on a row that leaves them Toasty and cuts Attack by 15% for 2 turns, and Stuffed family members get 20% more Crit Rate.'};

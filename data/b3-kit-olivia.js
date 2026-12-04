@@ -5,15 +5,15 @@
 // Two Portable Counters: Cadence (Rope Champ) and Mom Prep (Working Mom), both written on the Vibe rows and built by engine/b3-progress.js.
 // A Skill that reads a counter carries `counter:'<id>'`, so it still works when its Vibe is the Pocket Vibe.
 // Every number the spec leaves out is a call, written where it is made and listed in claude/battle-build.md "Calls made that Tom has not confirmed".
-B3_CAST.olivia={id:'olivia',name:'Olivia',vibes:['olivia_rope','olivia_mom','olivia_news'],stat:{hp:1,atk:1,def:1,spd:1}};
+B3_CAST.olivia={id:'olivia',name:'Olivia',vibes:['olivia_news','olivia_mom','olivia_rope'],stat:{hp:1,atk:1,def:1,spd:1}};
 
 // ---------------------------------------------------------------- Rope Champ (first Sig Vibe) ----------------------------------------------------------------
 // Cadence (Portable Counter, max 3: 0 is no rhythm yet, then 1x, 2x, 3x): every turn Olivia attacks builds 1 (a Basic builds its own, so each
 // attacking turn is worth exactly 1, as for Amy's Reps; Better Than Bobby builds 1 too). A turn spent on a Support Skill, one that deals no damage and
 // builds no Cadence, takes it all away. Muscle Memory pauses it instead. The reset travels with the counter, so it holds in the Pocket too.
-B3_VIBES.olivia_rope={id:'olivia_rope',owner:'olivia',name:'Rope Champ',sig:1,lean:'striker',
+B3_VIBES.olivia_rope={id:'olivia_rope',owner:'olivia',name:'Rope Champ',sig:0,lean:'striker',
   subtitles:['Rusty Champ','Double-Under Machine','Undisputed Freestyle Legend'],
-  trait:'unbroken_rhythm',basic:'rusty_speed_rope_snap',skills:['criss_cross_double_under','better_than_bobby_hype','regional_championship_freestyle'],
+  trait:'unbroken_rhythm',basic:'rusty_speed_rope_snap',skills:['better_than_bobby_hype','criss_cross_double_under','jump_rope_tripwire_sweep','dutch_rope_relay_pass','regional_championship_freestyle'],
   quirks:['muscle_memory','trophy_shelf_ego'],
   counter:{id:'cadence',name:'Cadence',max:3,on:'actionEnd',carrier:'source',attacks:true,notBasic:true,n:1,
     extra:[{on:'actionEnd',carrier:'source',supportTurn:true,lacksCustom:'muscleMemory',effects:[{op:'counter',id:'cadence',n:-9,to:'self'}]}]}};
@@ -28,14 +28,14 @@ B3_SKILLS.rusty_speed_rope_snap={id:'rusty_speed_rope_snap',vibe:'olivia_rope',s
   desc:'Light Clobber whip with an old jump rope. Builds 1 Cadence.'};
 // Criss-Cross Double-Under: the spec's "2 to 5 hits by Cadence" is `hitsBy`: 2 hits plus 1 per rank. The standard tier is the power at 2 hits; each extra
 // hit adds 15% of it (my call: a flat split would make Cadence's extra hits worth almost nothing). Then +20% Evasion and +15% Attack for 2 turns.
-B3_SKILLS.criss_cross_double_under={id:'criss_cross_double_under',vibe:'olivia_rope',slot:'s1',name:'Criss-Cross Double-Under',pep:3,flavor:['clobber'],power:'standard',hits:2,
+B3_SKILLS.criss_cross_double_under={id:'criss_cross_double_under',vibe:'olivia_rope',slot:'s2',name:'Criss-Cross Double-Under',pep:3,flavor:['clobber'],power:'standard',hits:2,
   hitsBy:{counter:'cadence',base:2,per:1,max:5,grow:.15},target:'foe',tags:[],composure:0,counter:'cadence',
   effects:[{op:'damage'},{op:'status',id:'criss_cross',to:'self'}],line:null,
   short:'A flurry of hits, plus one more for each Cadence.',
   desc:'A Clobber flurry of 2 hits, plus 1 for each Cadence rank (up to 5). Each hit past the second adds 15% to the move’s power. Olivia then has 20% more Evasion and 15% more Attack for 2 turns.'};
 // "Better Than Bobby!" Hype: builds 1 Cadence, +30% Crit Rate for 2 turns, and her next turn comes 25 ticks sooner (the `next` pull: it takes 25 off
 // the wait this very turn sets, engine/b3-ops.js). It deals no damage and builds Cadence itself, so it is not a Support turn and does not reset it.
-B3_SKILLS.better_than_bobby_hype={id:'better_than_bobby_hype',vibe:'olivia_rope',slot:'s2',name:'“Better Than Bobby!” Hype',pep:2,flavor:['racket'],power:0,hits:0,
+B3_SKILLS.better_than_bobby_hype={id:'better_than_bobby_hype',vibe:'olivia_rope',slot:'s1',name:'“Better Than Bobby!” Hype',pep:2,flavor:['racket'],power:0,hits:0,
   target:'self',tags:[],composure:0,counter:'cadence',
   effects:[{op:'counter',id:'cadence',n:1,max:3,to:'self'},{op:'status',id:'bobby_hype',to:'self'},{op:'pull',n:25,next:true,to:'self'}],line:null,
   short:'Builds 1 Cadence, and Olivia’s next turn comes sooner.',
@@ -60,7 +60,7 @@ B3_QUIRKS.trophy_shelf_ego={id:'trophy_shelf_ego',vibe:'olivia_rope',name:'Troph
 // Mom Prep (Portable Counter, max 3): every turn Olivia takes builds 1, whatever she does. Diaper-Bag Snack Drop spends it.
 B3_VIBES.olivia_mom={id:'olivia_mom',owner:'olivia',name:'Working Mom',sig:2,lean:'support',
   subtitles:['One-Handed Emailer','Double-Stroller General','CEO of Bedtime'],
-  trait:'multitasking_pro',basic:'baby_wipe_swipe',skills:['diaper_bag_snack_drop','cool_mist_humidifier','michael_grab_the_kids'],
+  trait:'multitasking_pro',basic:'baby_wipe_swipe',skills:['color_coded_calendar_block','diaper_bag_snack_drop','lachlan_no_tackle','cool_mist_humidifier','michael_grab_the_kids'],
   quirks:['nap_window_efficiency','childproofed_locks'],
   counter:{id:'momprep',name:'Mom Prep',max:3,on:'turnEnd',carrier:'source',n:1}};
 // Multitasking Pro: the rule is the Vibe's counter (so it comes along in the Pocket); the Trait row names it for the Vibes screen.
@@ -75,14 +75,14 @@ B3_SKILLS.baby_wipe_swipe={id:'baby_wipe_swipe',vibe:'olivia_mom',slot:'basic',n
   desc:'Pick a monster for a light Drench swat with a cold wet wipe. Pick a family member to clear 1 minor debuff (Slow, Fatigue, an accuracy drop) and heal 10%.'};
 // Diaper-Bag Snack Drop: a party heal of 10% plus 4% for each Mom Prep (spent): 10% to 22%. At 3 Mom Prep the family member with the least Pep also
 // gets 1 Pep. The tote is party-wide (`party:true`, read by Childproofed Locks).
-B3_SKILLS.diaper_bag_snack_drop={id:'diaper_bag_snack_drop',vibe:'olivia_mom',slot:'s1',name:'Diaper-Bag Snack Drop',pep:3,flavor:['support'],power:0,hits:0,
+B3_SKILLS.diaper_bag_snack_drop={id:'diaper_bag_snack_drop',vibe:'olivia_mom',slot:'s2',name:'Diaper-Bag Snack Drop',pep:3,flavor:['support'],power:0,hits:0,
   target:'self',tags:[],composure:0,party:true,counter:'momprep',
   effects:[{op:'heal',pct:.10,to:'allies',perCounter:{counter:'momprep',add:.04,spend:true}},{op:'pep',n:1,to:'lowestPepAlly',needCounter:{id:'momprep',min:3}}],line:null,
   short:'The whole family heals a little. Mom Prep makes it more.',
   desc:'Snacks and sippy cups for everyone: the whole family heals 10%, plus 4% for each Mom Prep, which is used up. At 3 Mom Prep the family member with the least Pep gets 1 Pep.'};
 // Cool-Mist Humidifier: the family takes 25% less damage from thrown (projectile) acts and from acts that hit the whole family, for 2 turns, and every
 // monster is left Drenched. It deals no damage (the spec prints none).
-B3_SKILLS.cool_mist_humidifier={id:'cool_mist_humidifier',vibe:'olivia_mom',slot:'s2',name:'Cool-Mist Humidifier',pep:4,flavor:['drench'],power:0,hits:0,
+B3_SKILLS.cool_mist_humidifier={id:'cool_mist_humidifier',vibe:'olivia_mom',slot:'s4',name:'Organic Juice-Box Bomb',pep:4,flavor:['drench'],power:0,hits:0,
   target:'self',tags:[],composure:0,party:true,effects:[{op:'status',id:'cool_mist',to:'allies'},{op:'status',id:'drenched',to:'foes'}],line:null,
   short:'Drenches every monster and softens attacks on the family.',
   desc:'Isla’s cool-mist humidifier: for 2 turns the family takes 25% less damage from thrown attacks and from attacks on everyone, and every monster is left Drenched.'};
@@ -106,9 +106,9 @@ B3_QUIRKS.childproofed_locks={id:'childproofed_locks',vibe:'olivia_mom',name:'Ch
   desc:'When Olivia heals or buffs the whole family, a random family member gets Childproofed: the next debuff aimed at them bounces off.'};
 
 // ---------------------------------------------------------------- News Anchor (third Vibe, stage 19; sig 0) ----------------------------------------------------------------
-B3_VIBES.olivia_news={id:'olivia_news',owner:'olivia',name:'News Anchor',sig:0,lean:'tempo',
+B3_VIBES.olivia_news={id:'olivia_news',owner:'olivia',name:'News Anchor',sig:1,lean:'tempo',
   subtitles:['Curbside Reporter','Live Fact-Checker','Prime-Time Broadcast Queen'],
-  trait:'on_the_record',basic:'hot_mic_question',skills:['camera_crew_spotlight','is_this_real_fact_check','livnews_breaking_exclusive'],
+  trait:'on_the_record',basic:'hot_mic_question',skills:['on_the_record_quote','camera_crew_spotlight','is_this_real_fact_check','teleprompter_speed_read','livnews_breaking_exclusive'],
   quirks:['inverted_pyramid','investigative_scoop'],counter:null};
 // On The Record: every monster is marked at the start of the fight and crits 15% more from the family. The spec's "reveals Pet Peeves and Composure"
 // needs nothing here: Battle 3 never hides a monster's Pet Peeves or Composure pips, so the exposure is the mark.
@@ -119,12 +119,12 @@ B3_SKILLS.hot_mic_question={id:'hot_mic_question',vibe:'olivia_news',slot:'basic
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'mic_in_face',to:'target'}],line:null,
   short:'Light hit. It cannot dodge for 2 turns.',
   desc:'Light Racket hit. The mic is in its face: it cannot dodge for 2 turns.'};
-B3_SKILLS.camera_crew_spotlight={id:'camera_crew_spotlight',vibe:'olivia_news',slot:'s1',name:'Camera-Crew Spotlight',pep:3,flavor:['razzle'],power:'standard',hits:1,
+B3_SKILLS.camera_crew_spotlight={id:'camera_crew_spotlight',vibe:'olivia_news',slot:'s2',name:'Camera-Crew Spotlight',pep:3,flavor:['razzle'],power:'standard',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'splash',of:'dealt',share:.25,flavor:'racket',to:'otherFoes'}],line:null,
   short:'Dazzles. A quarter of the hit splashes to the rest.',
   desc:'Standard Razzle hit that leaves the monster Dazzled. 25% of the damage splashes as Racket to every other monster.'};
 // "Is This Real?" Fact-Check: standard Racket (my call), +35% for every buff the monster has (counted before the swap), then its heaviest buff turns into the matching debuff.
-B3_SKILLS.is_this_real_fact_check={id:'is_this_real_fact_check',vibe:'olivia_news',slot:'s2',name:'"Is This Real?" Fact-Check',pep:3,flavor:['racket'],power:'standard',hits:1,
+B3_SKILLS.is_this_real_fact_check={id:'is_this_real_fact_check',vibe:'olivia_news',slot:'s3',name:'"Is This Real?" Fact-Check',pep:3,flavor:['racket'],power:'standard',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'damage',bonus:{targetBuffs:true,add:.35}},{op:'invert',n:1,to:'target'}],line:null,
   short:'+35% per buff on it, then turns one buff against it.',
   desc:'Standard Racket hit, 35% stronger for every buff the monster has. Then its heaviest buff is inverted into the matching debuff.'};
@@ -138,3 +138,29 @@ B3_QUIRKS.inverted_pyramid={id:'inverted_pyramid',vibe:'olivia_news',name:'Inver
   desc:'When Olivia hits a monster\u2019s Pet Peeve she gets 1 Pep (once an action).'};
 B3_QUIRKS.investigative_scoop={id:'investigative_scoop',vibe:'olivia_news',name:'Investigative Scoop',custom:'scoop',n:{},
   desc:'The first debuff Olivia puts on a Boss lasts 1 turn longer and cannot be cleansed.'};
+
+// v12.1 new moves (build v12kitsa): rows with soon:true show as SOON on the Vibes page and cannot be used until a later part writes their rules (effects and power).
+B3_SKILLS.on_the_record_quote={id:'on_the_record_quote',vibe:'olivia_news',slot:'s1',name:'On-The-Record Quote',pep:2,flavor:['racket'],power:0,hits:0,
+  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Hit. Lowers Attack and Defense. Quoted.',
+  desc:'Olivia flashes a quote banner: a standard Racket hit that leaves the monster Quoted and cuts Attack by 20% and Defense by 15% for 2 turns.'};
+B3_SKILLS.teleprompter_speed_read={id:'teleprompter_speed_read',vibe:'olivia_news',slot:'s4',name:'Teleprompter Speed-Read',pep:4,flavor:['racket'],power:0,hits:0,
+  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Row hit. Slows it, pulls Olivia and an ally up.',
+  desc:'Olivia reads a rapid bulletin: a standard Racket hit on a row that cuts Speed by 15% for 2 turns, and Olivia and one chosen family member move 20 ticks up the turn bar.'};
+B3_SKILLS.color_coded_calendar_block={id:'color_coded_calendar_block',vibe:'olivia_mom',slot:'s1',name:'Color-Coded Calendar Block',pep:2,flavor:['support'],power:0,hits:0,
+  target:'ally',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Shields an ally, blocks a hit, adds Mom Prep.',
+  desc:'Olivia locks in the family calendar: one family member gets a shield of 25% Max HP and blocks 1 pushback or debuff, and Olivia adds 1 Mom Prep.'};
+B3_SKILLS.lachlan_no_tackle={id:'lachlan_no_tackle',vibe:'olivia_mom',slot:'s3',name:'“Lachlan, NO!” Tackle',pep:3,flavor:['clobber','racket'],power:0,hits:0,
+  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Row hit. Lowers Attack, swaps a foe, adds Prep.',
+  desc:'Olivia gasps, scoops up Lachlan and barrels through a row: a standard Clobber and Racket hit that cuts Attack by 20% for 2 turns, swaps 1 front and back monster and adds 1 Mom Prep.'};
+B3_SKILLS.jump_rope_tripwire_sweep={id:'jump_rope_tripwire_sweep',vibe:'olivia_rope',slot:'s3',name:'Jump-Rope Tripwire Sweep',pep:3,flavor:['clobber'],power:0,hits:0,
+  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Row sweep. Slows them, drops Guard, adds Cadence.',
+  desc:'Olivia spins the rope low across the floor: a standard Clobber hit on a row that cuts Speed by 20% for 2 turns, drops Guard Stance and adds 1 Cadence.'};
+B3_SKILLS.dutch_rope_relay_pass={id:'dutch_rope_relay_pass',vibe:'olivia_rope',slot:'s4',name:'Dutch-Rope Relay Pass',pep:4,flavor:['clobber','racket'],power:0,hits:0,
+  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Heavy hit. Passes Speed and Crit to an ally.',
+  desc:'Olivia turns in to double Dutch: a heavy Clobber and Racket hit on one monster, and one family member gets 25% more Speed and Crit Rate for 2 turns.'};

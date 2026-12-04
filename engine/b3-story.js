@@ -11,16 +11,19 @@
 // A story fight on Battle 3 pays what a battle 2 fight pays (XP, coins, a drop, the monster leaving the map, HP carried) plus Vibe
 // Points, and ends on the same victory card (engine/feel.js b7ShowCard) with a Vibe Point line per person and the Ruckus gauge.
 //
-// SAVES (add fields, remove none): the save gains `b3` ({v:1, ruckus}). The Ruckus gauge (0 to 100) carries from fight to fight. A save from
+// SAVES (add fields, remove none): the save gains `b3` ({v:2, ruckus, reach}; v1 had no `reach`, and a v1 save is migrated on load, engine/b3-menu.js b3VibesFromSave). The Ruckus gauge (0 to 100) carries from fight to fight. A save from
 // before it loads with the gauge at 0. Levels and Vibe Points are floors worked out from the chapter reached (b3sMigrate): the Character
 // Level is raised to B3_STORY.levelFloor for the chapter, never lowered, and each member's Vibes hold at least a pool of 135 per chapter
 // finished, two thirds to the first Sig Vibe and one third to the second. Running it again changes nothing that is already at the floor.
-const B3S={key:'aot-b3-story',ruckus:0,tut:null,fight:null,card:null,levelled:null};
+// `reach` is the furthest chapter reached (0 to 20, saved): it decides which Vibes are open (v12.1 spec 1.2; b3GateNow in engine/b3-menu.js). It only goes up, in a story game.
+const B3S={key:'aot-b3-story',ruckus:0,reach:0,hold:null,tut:null,fight:null,card:null,levelled:null};
 
 // ---------- The switch ----------
 function b3sMode() { let v=null; try { v=localStorage.getItem(B3S.key); } catch(e) {} return v==='old'||v==='new'||v==='chapter'?v:'chapter'; }
 function b3sSetMode(m) { if(m!=='old'&&m!=='new'&&m!=='chapter') return b3sMode(); try { localStorage.setItem(B3S.key,m); } catch(e) {} if(typeof b3sMigrate==='function') b3sMigrate(); return m; }
 const b3sFull=()=>typeof STORY!=='undefined'&&STORY.mode==='full';
+// Entering chapter n (1 to 20; the bonus chapter never counts) raises the furthest chapter reached, and the Vibes it opens.
+function b3sReachTo(n) { if(!b3sFull()) return; n=Math.floor(Number(n)); if(n>=1&&n<=B3_RULES.maxReach&&n>B3S.reach) B3S.reach=n; }
 // Does the switch send this chapter's story fights to Battle 3?
 function b3sChapterOn(n) { const m=b3sMode(); if(m==='old') return false; if(m==='new') return true; return B3_STORY.chapters.includes(n); }
 const b3sOn=()=>b3sFull()&&b3sChapterOn(STORY.chapter);
@@ -154,11 +157,11 @@ function b3sEnd(result) {
 
 // ---------- Saves, fresh games, jumps ----------
 const LE_saveSnapshot_b3s=saveSnapshot;
-saveSnapshot=function() { const s=LE_saveSnapshot_b3s(); s.b3={v:1,ruckus:Math.round(B3S.ruckus)}; return s; };
+saveSnapshot=function() { const s=LE_saveSnapshot_b3s(); s.b3={v:2,ruckus:Math.round(B3S.ruckus),reach:Math.max(0,Math.min(B3_RULES.maxReach,Math.floor(B3S.reach||0)))}; return s; };
 const LE_loadGame_b3s=loadGame;
 loadGame=function(slot) {
   const sv=readSave(slot),ok=LE_loadGame_b3s(slot);
-  if(ok&&sv) { B3S.ruckus=sv.b3&&Number.isFinite(Number(sv.b3.ruckus))?Math.max(0,Math.min(100,Math.round(Number(sv.b3.ruckus)))):0; b3sMigrate(); }
+  if(ok&&sv) { B3S.reach=b3ReachOfSave(sv); B3S.ruckus=sv.b3&&Number.isFinite(Number(sv.b3.ruckus))?Math.max(0,Math.min(100,Math.round(Number(sv.b3.ruckus)))):0; b3sMigrate(); }
   return ok;
 };
 // The Character Level and Vibe Point floors for the chapter reached. Idempotent: a member already at or above a floor is left alone.
@@ -175,31 +178,37 @@ function b3sMigrate(chapter) {
   for(const m of ALL_MEMBERS()) {
     if(!b3HasKit(m.id)||b3IsLate(m.id)) continue;
     const L=b3MemberLoadout(m),ids=B3_CAST[m.id].vibes; if(!L) continue;
-    let a=Math.round(pool*B3_STORY.split[0]),b=pool-a;
-    if(a>M) { b+=a-M; a=M; } if(b>M) b=M;
-    if(ids[0]) L.vp[ids[0]]=Math.max(L.vp[ids[0]]||0,a);
-    if(ids[1]) L.vp[ids[1]]=Math.max(L.vp[ids[1]]||0,b);
+    let a=Math.round(pool*B3_STORY.split[0]),b=pool-a,rest=0;
+    if(a>M) { b+=a-M; a=M; } if(b>M) { rest=b-M; b=M; }
+    // v12.1: a Vibe the story has not opened yet cannot hold points; its floor waits in the bank and is paid in when it opens (b3PayBank). The overflow goes on to the third.
+    const open=b3OpenIds(m.id,L),floor=(v,n)=>{ if(v&&n>0&&open.includes(v)) L.vp[v]=Math.max(L.vp[v]||0,Math.min(M,n)); };
+    floor(ids[0],a); floor(ids[1],b); floor(ids[2],rest);
+    const wait=(ids[1]&&!open.includes(ids[1])?b:0)+(ids[2]&&!open.includes(ids[2])?rest:0);
+    if(wait>0&&L.gate) L.bank=Math.max(L.bank||0,wait);
   }
 }
 // A new game: everyone starts at Rank 1 with the gauge empty. (Chapter Select: below.)
-function b3sFresh() { B3S.ruckus=0; for(const m of ALL_MEMBERS()) m.vibes=null; }
+function b3sFresh() { B3S.ruckus=0; B3S.reach=0; for(const m of ALL_MEMBERS()) m.vibes=null; }
 const LE_beginOpening_b3s=beginOpening;
-beginOpening=function() { b3sFresh(); return LE_beginOpening_b3s(); };
+beginOpening=function() { const hold=B3S.hold; b3sFresh(); if(hold!=null) B3S.reach=hold; B3S.hold=null; return LE_beginOpening_b3s(); };
 // Chapter Select: everyone starts from fresh loadouts, then the floors for the chapter chosen. Chapter 1 is a brand new start.
 const LE_chapterJump_b3s=chapterJump;
 chapterJump=function(n) {
-  b3sFresh();
+  // Replaying an early chapter from Chapter Select never locks a Vibe again (spec 1.5 step 2): inside a story game the furthest chapter reached is kept.
+  const keep=b3sFull()?B3S.reach:0;
+  B3S.hold=keep; b3sFresh(); B3S.reach=keep;
   const r=LE_chapterJump_b3s(n);
+  B3S.hold=null; b3sReachTo(n);
   if(n>=2) b3sMigrate(n);
   return r;
 };
 // Entering a chapter brings the floors up to it (a player who skipped fights is never behind the chapter).
 const LE_setChapter_b3s=setChapter;
-setChapter=function(n,o) { const r=LE_setChapter_b3s(n,o); b3sMigrate(n); return r; };
+setChapter=function(n,o) { const r=LE_setChapter_b3s(n,o); b3sReachTo(n); b3sMigrate(n); return r; };
 // A late joiner's loadout is made when the story brings them in, from the pool of that moment (spec section 1).
 const LE_recruitJoin_b3s=recruitJoin;
 recruitJoin=function(m,...rest) { const r=LE_recruitJoin_b3s(m,...rest); if(m&&b3IsLate(m.id)&&inParty(m)) b3MemberLoadout(m); return r; };
 const LE_benchAdd_b3s=benchAdd;
 benchAdd=function(m) { const r=LE_benchAdd_b3s(m); if(r&&m&&b3IsLate(m.id)) b3MemberLoadout(m); return r; };
 
-window.addEventListener('DOMContentLoaded',()=>{ if(window.__LE) Object.assign(window.__LE,{B3S,b3sMode,b3sSetMode,b3sOn,b3sPlan,b3sMigrate,b3sChapterOn}); });
+window.addEventListener('DOMContentLoaded',()=>{ if(window.__LE) Object.assign(window.__LE,{B3S,b3sMode,b3sSetMode,b3sOn,b3sPlan,b3sMigrate,b3sChapterOn,b3sReachTo}); });

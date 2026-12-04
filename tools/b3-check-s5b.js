@@ -1,5 +1,5 @@
 // tools/b3-check-s5b.js — Battle 3 rule tests for stage 5b: everything of Tom's Gamer Geek and Grace's Craft Artist that stage 5a
-// left as a name: Winged Shell Lock-On, Konami Code, Bedazzle-Gun Glue Trap, Masterpiece Portrait Makeover, Gamer's Intuition,
+// left as a name: "Hold On, It’s Paused!", Konami Code, Bedazzle-Gun Glue Trap, Masterpiece Portrait Makeover, Gamer's Intuition,
 // Creative Mess, Elixir Hoarder, New Game Plus, Permanent Marker, Double Coat, and Cartridge Blow's second half (a monster's
 // next aim, shown and kept). The pieces they needed: the `srcBegin` duration, a status's answer that is its putter's, listener
 // conditions (pepAtLeast, kinds, tgtFoe, attacks, actionTarget, limitKey), mods that read Pet Peeves, Primes and a Skill's Pep,
@@ -34,8 +34,8 @@ module.exports=function(T) {
   ST.t_aim={id:'t_aim',name:'Test Aim',kind:'buff',group:null,dur:{n:99,unit:'turn'},mods:[],flags:['taunt'],weight:1,short:'AIM',color:'#fff',desc:'test'};
 
   // 101. Both second Sig Vibes are complete: nothing is a name only any more
-  for(const v of ['tom_gamer','grace_craft']) { const L=ladder(VIBES[v],5),un=L.filter(x=>!x.built||!x.open).map(x=>x.id);
-    ok(L.length===7&&!un.length,v+' is complete at Rank 5: '+J(un)); ok(!VIBES[v].skills.some(s=>SOON[s])&&!(VIBES[v].quirks||[]).some(q=>QUIRKS[q].soon)&&!TRAITS[VIBES[v].trait].soon,v+': no Skill, Trait or Quirk is still only a name'); }
+  for(const v of ['tom_gamer','grace_craft']) { const L=ladder(VIBES[v],5),un=L.filter(x=>!x.soon&&(!x.built||!x.open)).map(x=>x.id);
+    ok(L.length===9&&!un.length,v+' is complete at Rank 5: '+J(un)); ok(!VIBES[v].skills.some(s=>SOON[s])&&!(VIBES[v].quirks||[]).some(q=>QUIRKS[q].soon)&&!TRAITS[VIBES[v].trait].soon,v+': no Skill, Trait or Quirk is still only a name'); }
   ok(!SOON.winged_shell_lock_on&&!SOON.konami_code&&!SOON.bedazzle_gun_glue_trap&&!SOON.masterpiece_portrait_makeover,'B3_SOON no longer names the four Skills');
 
   // 102. Gamer's Intuition: +20% to a Pet Peeve or a Prime (once, not both), and Detonations fill the Ruckus gauge 5 more
@@ -59,7 +59,7 @@ module.exports=function(T) {
   noCrit(()=>{ const {F,tom}=fight(); tom.pep=9; beginTurn(F,tom,[]); ok(!tom.st.elixir_buzz,'without the Quirk equipped, nothing'); });
 
   // 104. New Game Plus: after a Detonation or a counter, the next Skill of 4 Pep or less costs 2 less (1 at the least); once a round
-  noCrit(()=>{ const {F,tom,grace,f0}=fight({tom:['new_game_plus']}); const S=SK.winged_shell_lock_on,T=SK.controller_toss;
+  noCrit(()=>{ const {F,tom,grace,f0}=fight({tom:['new_game_plus']}); const S=SK.winged_shell_lock_on,T=SK.cartridge_blow;
     ok(cost(F,tom,S)===4&&!tom.st.new_game_plus,'at first a 4 Pep Skill costs 4');
     add(F,f0,'dazzled',{src:grace}); const b=go(F,tom,'t_racket','f0'); ok(has(b,'detonate')&&!!tom.st.new_game_plus&&tom.st.new_game_plus.n===1,'a Detonation puts New Game Plus on Tom');
     ok(cost(F,tom,S)===2&&cost(F,tom,T)===1&&cost(F,tom,SK.t_five)===5&&cost(F,tom,SK.konami_code)===6,'a 4 Pep Skill costs 2, a 2 Pep Skill costs 1 (never 0), a 5 Pep Skill and a Capstone are unchanged: '+[cost(F,tom,S),cost(F,tom,T),cost(F,tom,SK.t_five),cost(F,tom,SK.konami_code)]);
@@ -70,7 +70,7 @@ module.exports=function(T) {
     roundStart(F,[]); fire(F,'counter',{src:tom,tgt:f0,g:'x',c:{}},[]); ok(!!tom.st.new_game_plus,'a new round: a counter sets it up'); });
   noCrit(()=>{ const {F,tom,grace,f0}=fight({tom:['new_game_plus']}); fire(F,'counter',{src:grace,tgt:f0,g:'x',c:{}},[]); ok(!tom.st.new_game_plus,'only Tom’s own counters count'); });
 
-  // 105. Winged Shell Lock-On: a Clobber hit; the shell on the monster slams down for a free Razzle hit if it attacks before Tom's next turn
+  // 105. "Hold On, It’s Paused!": a Clobber hit; the shell on the monster slams down for a free Razzle hit if it attacks before Tom's next turn
   noCrit(()=>{ const {F,tom,f0,f1}=fight(); tom.hp=tom.maxHp=9000; tom.pep=10; const b=go(F,tom,'winged_shell_lock_on','f0');
     const h=hits(b,'f0')[0]; ok(h&&h.flavor==='clobber'&&h.dmg===Math.round(stat(tom,'atk')*100/(100+def(f0))),'a standard Clobber hit: '+(h&&h.dmg)); ok(tom.pep===6,'4 Pep');
     const s=f0.st.winged_shell; ok(s&&s.src===tom.key&&s.unit==='srcBegin'&&!f1.st.winged_shell,'the shell is on that monster only, and it is Tom’s');
@@ -127,25 +127,25 @@ module.exports=function(T) {
   noCrit(()=>{ const {F,grace,f0}=fight({grace:['double_coat']}); f0.maxPips=f0.pips=8; f0.peeves=['racket']; grace.pep=10; go(F,grace,'t_razzle','f0'); f0.st={}; go(F,grace,'t_racket','f0');
     ok(f0.pips===6,'it shares the 3-pip cap with a Pet Peeve pip: the Peeve and the free pip both count, '+f0.pips); });
 
-  // 110. Cartridge Blow: the monster's next aim is shown, and it keeps to it
+  // 110. Controller Toss: the monster's next aim is shown, and it keeps to it
   noCrit(()=>{ let matched=0,shown=0; for(let s=1;s<=12;s++) { const {F,tom,f0}=fight({},'mudling',{seed:s}); tom.hp=tom.maxHp=9000; f0.actIx=0; f0.turns=0;
-      const b=go(F,tom,'cartridge_blow','f0'),fs=b.find(x=>x.t==='foresee'); if(!fs||!fs.tgt) continue; shown++;
+      const b=go(F,tom,'controller_toss','f0'),fs=b.find(x=>x.t==='foresee'); if(!fs||!fs.tgt) continue; shown++;
       const a=foeTurn(F,f0).find(x=>x.t==='act'); if(a&&a.tgts.length===1&&a.tgts[0]===fs.tgt) matched++; }
-    ok(shown===12&&matched===12,'12 fights: Cartridge Blow named the aim every time and the monster went exactly there: '+shown+' shown, '+matched+' kept'); });
-  noCrit(()=>{ const {F,tom,grace,f0}=fight(); tom.hp=tom.maxHp=9000; f0.actIx=0; f0.turns=0; const b=go(F,tom,'cartridge_blow','f0'),fs=b.find(x=>x.t==='foresee');
+    ok(shown===12&&matched===12,'12 fights: Controller Toss named the aim every time and the monster went exactly there: '+shown+' shown, '+matched+' kept'); });
+  noCrit(()=>{ const {F,tom,grace,f0}=fight(); tom.hp=tom.maxHp=9000; f0.actIx=0; f0.turns=0; const b=go(F,tom,'controller_toss','f0'),fs=b.find(x=>x.t==='foresee');
     ok(fs&&fs.foe==='f0'&&fs.kind==='strike'&&fs.name==='Wobble'&&f0.intent&&f0.intent.aim===fs.tgt&&f0.aimLock.key===fs.tgt,'the beat names the monster, its act ("Wobble") and the aim: '+J(fs));
     ok(has(b,'hit')&&b.findIndex(x=>x.t==='hit')<b.findIndex(x=>x.t==='foresee'),'the hit comes first, then the foresight');
     const aim=F.units.find(u=>u.key===fs.tgt),other=F.party.find(p=>p!==aim);
     add(F,other,'t_aim',{}); intentRefresh(F); ok(f0.intent===null&&f0.aimLock===null,'a taunt on someone else takes the aim away: what was shown is cleared');
     const c=foeAct(F,f0,'wobble').find(x=>x.t==='act'); ok(c.tgts[0]===other.key,'and the monster goes for the taunter');
     ok(f0.intent===null&&f0.aimLock===null,'a monster’s turn spends what it was shown'); });
-  noCrit(()=>{ const {F,tom,f0}=fight(); tom.hp=tom.maxHp=9000; f0.actIx=0; f0.turns=0; const fs=go(F,tom,'cartridge_blow','f0').find(x=>x.t==='foresee'),aim=F.units.find(u=>u.key===fs.tgt);
+  noCrit(()=>{ const {F,tom,f0}=fight(); tom.hp=tom.maxHp=9000; f0.actIx=0; f0.turns=0; const fs=go(F,tom,'controller_toss','f0').find(x=>x.t==='foresee'),aim=F.units.find(u=>u.key===fs.tgt);
     aim.hp=0; koCheck(F,{beats:[],g:0}); intentRefresh(F); ok(f0.intent===null,'if the one it was going for is knocked out, the shown aim is cleared');
-    const {F:F2,tom:t2,f0:g0}=fight(); t2.hp=t2.maxHp=9000; g0.actIx=0; g0.turns=0; go(F2,t2,'cartridge_blow','f0'); g0.actIx=1; intentRefresh(F2); ok(g0.intent===null&&g0.aimLock===null,'if a different act is now due, it is cleared too'); });
-  noCrit(()=>{ const {F,tom,f0}=fight(); tom.hp=tom.maxHp=9000; f0.turns=5; f0.lastUse={}; f0.actIx=0; const fs=go(F,tom,'cartridge_blow','f0').find(x=>x.t==='foresee');
+    const {F:F2,tom:t2,f0:g0}=fight(); t2.hp=t2.maxHp=9000; g0.actIx=0; g0.turns=0; go(F2,t2,'controller_toss','f0'); g0.actIx=1; intentRefresh(F2); ok(g0.intent===null&&g0.aimLock===null,'if a different act is now due, it is cleared too'); });
+  noCrit(()=>{ const {F,tom,f0}=fight(); tom.hp=tom.maxHp=9000; f0.turns=5; f0.lastUse={}; f0.actIx=0; const fs=go(F,tom,'controller_toss','f0').find(x=>x.t==='foresee');
     ok(fs&&fs.kind==='wind'&&fs.tgt===null&&fs.name==='Mud Pie'&&!f0.aimLock,'a monster that will wind up an attack has no aim yet: it says what it is doing ("Mud Pie") and nothing is held'); });
   noCrit(()=>{ const {F,tom,f0}=fight({},'skeeter'); tom.hp=tom.maxHp=9000; const sk=F.foes[1]; sk.st={}; sk.stripped={jitterflight:true}; sk.actIx=1; sk.turns=0;
-    const fs=go(F,tom,'cartridge_blow',sk.key).find(x=>x.t==='foresee'); ok(fs&&fs.kind==='self'&&fs.tgt===null,'a monster that will not attack at all (Buzz Cloud) has no aim to show'); });
+    const fs=go(F,tom,'controller_toss',sk.key).find(x=>x.t==='foresee'); ok(fs&&fs.kind==='self'&&fs.tgt===null,'a monster that will not attack at all (Buzz Cloud) has no aim to show'); });
 
   // 111. Bedazzle-Gun Glue Trap: every monster that acts takes a light Sizzle and Razzle chip and waits 20% longer, for 2 rounds
   noCrit(()=>{ const {F,grace,f0,f1}=fight({}); f0.peeves=[]; f1.peeves=[]; grace.pep=10; const b=go(F,grace,'bedazzle_gun_glue_trap','*');

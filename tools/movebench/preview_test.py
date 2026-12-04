@@ -182,7 +182,7 @@ with sync_playwright() as pw:
     # a move whose body video is not made yet plays its stage and effects over the standing video
     nv=pg.evaluate("""()=>{ const out=[]; for(const id of msStagedIds().map(i=>i.slice(5))) { const R=msStageRow('move:'+id),S=B3_SKILLS[id]; if(S&&S.vibe&&R.body&&!BCLIPS[R.body.clip]) out.push(id); } return out; }""")
     notes.append('stage rows with no body video: %s'%nv)
-    if not nv: fail('no stage row without a body video was found to play (expected Tarmac Porsche Transfer or another)')
+    if not nv: fail('no stage row without a body video was found to play (expected Million-Miler Widebody Flyover or another)')
     for mid in nv[:3]:
         r=pg.evaluate("(a)=>__play(a,false)",'move:'+mid)
         if r['st']['state']!='ended': fail('%s (no video yet) did not play to the end: %s %s'%(mid,r['st']['state'],r['st']['msg'])); continue

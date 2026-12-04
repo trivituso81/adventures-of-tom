@@ -5,21 +5,21 @@
 // A multi-hit move's `power` is the whole move's power, shared evenly by its hits (my call: the spec gives one tier per move).
 B3_CAST.rose={id:'rose',name:'Rose',vibes:['rose_sugar','rose_cozy','rose_prank'],stat:{hp:1,atk:1,def:1,spd:1}};
 B3_VIBES.rose_sugar={id:'rose_sugar',owner:'rose',name:'Candy Crusher',sig:1,lean:'striker',
-  subtitles:['Just One','Okay Three','Who’s Counting'],
-  trait:'bouncy_physics',basic:'lamb_tuck_ankle_tackle',skills:['the_floor_is_lava','giddyup_tata_launch','double_lamby_return_cart_blitz'],
+  subtitles:['Just One','Okay Three','Who\u2019s Counting'],
+  trait:'bouncy_physics',basic:'lamb_tuck_ankle_tackle',skills:['giant_bubble_gum_pop','the_floor_is_lava','piping_hot_cocoa_splash','giddyup_tata_launch','double_lamby_return_cart_blitz'],
   quirks:['twin_lamb_relay','its_our_longboard_now'],counter:null};
 B3_SKILLS.lamb_tuck_ankle_tackle={id:'lamb_tuck_ankle_tackle',vibe:'rose_sugar',slot:'basic',name:'Lollipop Whack',pep:0,flavor:['clobber'],power:'light',hits:2,
   target:'foe',tags:[],composure:0,effects:[{op:'damage'}],line:null,
   short:'Two quick hits on one monster.',
   desc:'Two quick Clobber hits on one monster.'};
-B3_SKILLS.the_floor_is_lava={id:'the_floor_is_lava',vibe:'rose_sugar',slot:'s1',name:'Nerds Toss',pep:3,flavor:['clobber'],power:'standard',hits:3,
+B3_SKILLS.the_floor_is_lava={id:'the_floor_is_lava',vibe:'rose_sugar',slot:'s2',name:'Nerds Toss',pep:3,flavor:['clobber'],power:'standard',hits:3,
   target:'random_foes',tags:[],composure:0,effects:[{op:'damage',bonus:{if:'targetHas',ids:['toasty','dazzled'],add:.25}}],line:null,
   short:'Three hits on random monsters.',
   desc:'Three Clobber hits, each on a random monster. Each hit is 25% harder on a Toasty or Dazzled monster.'};
 // One For You, One For Me: the spec's header says Sizzle and its text says "heavy Clobber + Sizzle friction", so it is a two-flavor
 // move, Sizzle first (it leaves Toasty), heavy in total. My calls: the family member Rose shares with is the next one due on the
 // turn bar, and their +20% Attack lasts the common 2 turns.
-B3_SKILLS.giddyup_tata_launch={id:'giddyup_tata_launch',vibe:'rose_sugar',slot:'s2',name:'Chocolate Sharesies',pep:4,flavor:['sizzle','clobber'],power:'heavy',hits:1,
+B3_SKILLS.giddyup_tata_launch={id:'giddyup_tata_launch',vibe:'rose_sugar',slot:'s4',name:'Chocolate Sharesies',pep:4,flavor:['sizzle','clobber'],power:'heavy',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'status',id:'giddyup',to:'nextAlly'},{op:'damage'}],line:null,
   short:'Powers up the next family member, then a heavy hit.',
   desc:'The next family member in line gets 20% more Attack for 2 turns. Then one heavy Sizzle and Clobber hit on one monster.'};
@@ -49,7 +49,7 @@ B3_QUIRKS.its_our_longboard_now={id:'its_our_longboard_now',vibe:'rose_sugar',na
 // ---- Lamby Lover (second Sig Vibe; was Cozy Rosie until 2026-12-01) ----
 B3_VIBES.rose_cozy={id:'rose_cozy',owner:'rose',name:'Lamby Lover',sig:2,lean:'support',
   subtitles:['Blanket Burrito','Fort Architect','Keeper of the Two Lambies'],
-  trait:'well_loved_original',basic:'pocket_pretzel_and_pat',skills:['tattered_lamby_boomerang','sofa_cushion_citadel','kingdom_of_ten_thousand_blankets'],
+  trait:'well_loved_original',basic:'pocket_pretzel_and_pat',skills:['tattered_lamby_boomerang','backup_lamby_snuggle_tuck','lamby_floor_is_lava','sofa_cushion_citadel','kingdom_of_ten_thousand_blankets'],
   quirks:['mint_condition_backup','emergency_stuffy_swap'],counter:null};
 // Well-Loved Original: Rose always holds Lamby, so the Pep comes at the start of every 2nd round (rounds 2, 4, 6...).
 B3_TRAITS.well_loved_original={id:'well_loved_original',vibe:'rose_cozy',name:'Well-Loved Original',
@@ -83,7 +83,7 @@ B3_SKILLS.tattered_lamby_boomerang={id:'tattered_lamby_boomerang',vibe:'rose_coz
   short:'Light hit now, two more next turn, and a small shield.',
   desc:'Rose throws Lamby at a monster: a light Clobber hit, and Lamby stays stuck on it. When her next turn begins she tackles it to get him back: two quick Clobber hits, then a hug with both Lambies gives her a small shield.'};
 // Fort Lamby (was Sofa-Cushion Citadel): a 25% Max HP shield on every family member, and nobody can be pushed back for 3 turns. 3-round cooldown.
-B3_SKILLS.sofa_cushion_citadel={id:'sofa_cushion_citadel',vibe:'rose_cozy',slot:'s2',name:'Fort Lamby',pep:3,flavor:['support'],power:0,hits:0,
+B3_SKILLS.sofa_cushion_citadel={id:'sofa_cushion_citadel',vibe:'rose_cozy',slot:'s4',name:'Fort Lamby',pep:3,flavor:['support'],power:0,hits:0,
   target:'self',tags:[],composure:0,cooldown:3,
   effects:[{op:'shield',pct:.25,to:'allies'},{op:'status',id:'pillow_fort',to:'allies'}],line:null,
   short:'Shields the whole family. Nobody gets pushed back.',
@@ -100,8 +100,8 @@ B3_SKILLS.kingdom_of_ten_thousand_blankets={id:'kingdom_of_ten_thousand_blankets
 
 // ---- Prankster (third Vibe, stage 19; sig 0) ----
 B3_VIBES.rose_prank={id:'rose_prank',owner:'rose',name:'Prankster',sig:0,lean:'tempo',
-  subtitles:['Giggle Bug','Twin-Lamb Trickster','Master of Mischief'],
-  trait:'too_loud_for_secrets',basic:'sneaky_nose_boop',skills:['supersonic_raspberry','backup_lamby_bait_and_switch','mega_whoopee_cushion_trap'],
+  subtitles:['Giggle Bug','Twin-Lamb Trickster','Playground Legend'],
+  trait:'too_loud_for_secrets',basic:'sneaky_nose_boop',skills:['supersonic_raspberry','nanas_joy_buzzer_high_five','rubber_snake_toss','backup_lamby_bait_and_switch','mega_whoopee_cushion_trap'],
   quirks:['nanas_card_trick','upside_down_pilot_wings'],counter:null};
 // Too Loud for Secrets: a monster with less than half its Composure pips left deals 20% less to Rose (a `reduce` mod, read in b3Hit with the attacker in view).
 B3_TRAITS.too_loud_for_secrets={id:'too_loud_for_secrets',vibe:'rose_prank',name:'Too Loud for Secrets',
@@ -118,7 +118,7 @@ B3_SKILLS.supersonic_raspberry={id:'supersonic_raspberry',vibe:'rose_prank',slot
   desc:'Light Racket hit. If the monster is winding up an act it loses 1 Composure pip, 2 if this was a Pet Peeve hit or set off a Prime.'};
 // Backup-Lamby Bait & Switch: standard Racket (my call). The bait draws the monsters’ aim: Rose cannot be aimed at until her next turn begins, then
 // the later part (the `later` op, as Give Lamby Back! is) hits with a push of 35.
-B3_SKILLS.backup_lamby_bait_and_switch={id:'backup_lamby_bait_and_switch',vibe:'rose_prank',slot:'s2',name:'Backup-Lamby Bait & Switch',pep:4,flavor:['racket'],power:'standard',hits:1,
+B3_SKILLS.backup_lamby_bait_and_switch={id:'backup_lamby_bait_and_switch',vibe:'rose_prank',slot:'s4',name:'Backup-Lamby Bait & Switch',pep:4,flavor:['racket'],power:'standard',hits:1,
   target:'foe',tags:[],composure:0,
   effects:[{op:'status',id:'lamby_hide',to:'self'},{op:'later',name:'BOOOOO!',effects:[{op:'damage',flavor:['racket'],power:'standard',to:'target'},{op:'push',n:35,to:'target'}]}],line:null,
   short:'Hide now, leap out next turn: hit and push 35.',
@@ -136,3 +136,29 @@ B3_QUIRKS.nanas_card_trick={id:'nanas_card_trick',vibe:'rose_prank',name:'Nana�
 B3_QUIRKS.upside_down_pilot_wings={id:'upside_down_pilot_wings',vibe:'rose_prank',name:'Upside-Down Pilot Wings',
   mods:[{stat:'pierce',kind:'wings',v:1,when:{notBasic:true,pepAtLeast:8}}],
   desc:'With 8 or more Pep, Rose’s Skills ignore monster shields, Evasion and Guard Stances.'};
+
+// v12.1 new moves (build v12kitsa): rows with soon:true show as SOON on the Vibes page and cannot be used until a later part writes their rules (effects and power).
+B3_SKILLS.giant_bubble_gum_pop={id:'giant_bubble_gum_pop',vibe:'rose_sugar',slot:'s1',name:'Giant Bubble-Gum POP!',pep:2,flavor:['clobber'],power:0,hits:0,
+  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Hit. Lowers the monster\u2019s Defense and Speed.',
+  desc:'Rose blows a gum bubble bigger than her head and it bursts in the monster\u2019s face: a standard Clobber hit that cuts Defense and Speed by 15% for 2 turns.'};
+B3_SKILLS.piping_hot_cocoa_splash={id:'piping_hot_cocoa_splash',vibe:'rose_sugar',slot:'s3',name:'Piping-Hot Cocoa Splash',pep:3,flavor:['sizzle'],power:0,hits:0,
+  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Row hit. Toasty, and a Speed boost for Rose.',
+  desc:'Rose tips a steaming mug of cocoa across a row: a standard Sizzle hit that leaves them Toasty for 2 turns and gives Rose 15% more Speed for 1 turn.'};
+B3_SKILLS.backup_lamby_snuggle_tuck={id:'backup_lamby_snuggle_tuck',vibe:'rose_cozy',slot:'s2',name:'Backup-Lamby Snuggle Tuck',pep:2,flavor:['support'],power:0,hits:0,
+  target:'ally',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Heals an ally, clears a debuff, adds Defense.',
+  desc:'Rose wraps an ally in a fleece blanket and tucks Backup Lamby in: a 20% heal, clears 1 debuff and gives 15% more Defense for 2 turns.'};
+B3_SKILLS.lamby_floor_is_lava={id:'lamby_floor_is_lava',vibe:'rose_cozy',slot:'s3',name:'The Floor Is Lava!',pep:3,flavor:['sizzle'],power:0,hits:0,
+  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Row hit. Toasty, and a pillow shield for Rose.',
+  desc:'Rose yells that the floor is lava and hops across the pillows: a standard Sizzle hit on a row that leaves them Toasty for 2 turns and gives Rose a shield of 15% Max HP.'};
+B3_SKILLS.nanas_joy_buzzer_high_five={id:'nanas_joy_buzzer_high_five',vibe:'rose_prank',slot:'s2',name:'Nana\u2019s Joy-Buzzer High-Five',pep:3,flavor:['racket'],power:0,hits:0,
+  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Shock hit. Steals a buff, lowers Defense.',
+  desc:'Rose offers a high five with a buzzer in her hand: a standard Racket hit that steals 1 buff for a random family member and cuts Defense by 20% for 2 turns.'};
+B3_SKILLS.rubber_snake_toss={id:'rubber_snake_toss',vibe:'rose_prank',slot:'s3',name:'Rubber-Snake Toss',pep:3,flavor:['racket'],power:0,hits:0,
+  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Row hit. Pushes foes back, drops their guard.',
+  desc:'Rose flings a rubber snake across the floor: a standard Racket hit on a row that pushes each monster 15 ticks back down the turn bar and drops Guard Stance.'};

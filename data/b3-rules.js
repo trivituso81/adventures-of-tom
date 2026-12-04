@@ -6,7 +6,7 @@
 const B3_RULES={
   // Timeline (spec 2.2). A wait is in ticks. Recovery Ticks = Base Recovery x 100 / Speed.
   round:100,                                  // a round is a 100-tick window; a divider sits at every multiple
-  recovery:{basic:80,s1:100,s2:100,cap:120},  // Base Recovery by skill slot
+  recovery:{basic:80,s1:100,s2:100,s3:100,s4:100,cap:120},  // Base Recovery by skill slot (v12.1 spec 2.1: s3 and s4 added)
   telegraph:80,                               // an enemy's announce turn (charge_up) uses this Base Recovery (my call: matches Big Glare and Inlet Submerge)
   startWait:{party:50,foe:75},                // opening waits, x 100 / Speed (architecture section 6)
   arrive:100,                                 // a revived family member rejoins the bar waiting this x 100 / Speed (spec 2.1's rule for arriving)
@@ -39,9 +39,19 @@ const B3_RULES={
   // Family Ruckus (spec 2.10). Built in stage 6.
   ruckus:{mix:5,detonation:8,extraHit:1,brk:15,doubleTeam:50,full:100,doubleTeamPower:.5},
   // Vibe Mastery (spec section 1; engine/b3-progress.js). rankVp[k] is the VP that reaches Rank k+1; the last one is mastery.
-  rankVp:[0,60,220,450,800],
-  // The Rank that unlocks each part of a Vibe. The Trait, the Basic and Skill 1 come at Rank 1.
-  rankUnlock:{trait:1,basic:1,s1:1,s2:2,quirkA:3,cap:4,quirkB:5},
+  // v12.1 (spec 1.3 and 2.1, build v12kitsa): 60, 200, 420, 750 (live v11 was 60, 220, 450, 800).
+  rankVp:[0,60,200,420,750],
+  // The Rank that unlocks each part of a Vibe. The Trait, the Basic, Skill 1 and Skill 2 come at Rank 1 (v12.1: s3 at 2, s4 and Quirk A at 3).
+  // Overpep (Rank 2), stars (Rank 3) and forks (Rank 5) are later stages (v12overpep, v12ledger) and are not rules yet.
+  rankUnlock:{trait:1,basic:1,s1:1,s2:1,s3:2,s4:3,quirkA:3,cap:4,quirkB:5},
+  // The five Core Skill slots of a Vibe, in order; a Vibe's `skills` list is these slots then the Grand Capstone (last).
+  skillSlots:['s1','s2','s3','s4','cap'],
+  // Vibes unlock by chapter (v12.1 spec 1.2). `n` Vibes of a member's `B3_CAST[id].vibes` are open from the chapter, or from the story flag.
+  // The Pocket (MINOR) Vibe opens at `pocket`. The gate reads the furthest chapter a save has reached (B3S.reach) or the flag. Chapters
+  // above `maxReach` (the bonus chapter, 21) never count as reached. The Battle Lab, the simulator and the tests have no gate: everything is open.
+  gates:[{n:2,chapter:5,flag:'unlock_vibe2'},{n:3,chapter:12,flag:'unlock_vibe3'}],
+  pocketGate:{chapter:7,flag:'unlock_pocket'},
+  maxReach:20,
   subtitleRank:[1,3,5],                       // the Rank at which each of a Vibe's three Subtitles takes over
   pocketVp:.5,                                // the equipped Pocket Vibe earns this share of a fight's VP (the Main Vibe earns all of it)
   quirkSlots:2,

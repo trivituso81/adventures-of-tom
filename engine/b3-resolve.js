@@ -170,7 +170,7 @@ function b3Hurt(F,c,t,dmg,info) {
   if(gold) { const got=b3Pep(F,t,gold.pep,'effect'); if(got) c.beats.push({t:'pep',tgt:t.key,n:got,pep:t.pep,g:c.g}); }
   for(const [sh,a] of glazed) b3GlazeReflect(F,c,t,sh,a,info);   // Fired Glaze throws back what it soaked
   for(const sh of broke) { c.beats.push({t:'shieldBroken',tgt:t.key,g:c.g}); b3Fire(F,'shieldBroken',{src:c.actor,tgt:t,by:sh.src,g:c.g,c},c.beats); }
-  // Stage 19. The last hit a monster dealt to the family (Jumbotron Instant Replay rewinds half of it), and the moment a family member
+  // Stage 19. The last hit a monster dealt to the family (Stubbed-Toe Halftime Roar rewinds half of it), and the moment a family member
   // drops below B3_LOW_HP of their Max HP (Eyes in the Back of Her Head).
   if(t.side==='party'&&info&&!info.tick&&info.src&&left+soak>0) { const sU=b3Unit(F,info.src); if(sU&&sU.side!==t.side) F.lastAllyHit={tgt:t.key,src:info.src,dmg:left+soak,flavor:info.flavor||null}; }
   if(t.side==='party'&&t.hp>0&&hp0>=t.maxHp*B3_LOW_HP&&t.hp<t.maxHp*B3_LOW_HP) b3Fire(F,'allyBelowHp',{src:c.actor,tgt:t,g:c.g,c},c.beats);
@@ -257,7 +257,7 @@ const B3_CONDS=['targetHas','tookHit','targetDebuffs'];
 function b3Cond(F,c,cond,t) {
   if(cond.if==='targetHas') return cond.ids.some(id=>t.st[id]);
   if(cond.if==='tookHit') return !!c.actor.hitSince;
-  if(cond.if==='targetDebuffs') return Object.keys(t.st).filter(id=>['debuff','mark'].includes(B3_STATUS[id].kind)).length>=cond.min;   // stage 19: Act-Three Mask Reveal (2 or more)
+  if(cond.if==='targetDebuffs') return Object.keys(t.st).filter(id=>['debuff','mark'].includes(B3_STATUS[id].kind)).length>=cond.min;   // stage 19: Compliments of the Chef (2 or more)
   throw new Error('Battle 3 condition not built yet: '+cond.if);
 }
 // The chance a hit crits: the base rate, the attacker's own bonus, what the target gives away (Dazzled), and a Skill that crits more
@@ -405,7 +405,7 @@ function b3Act(F,u,skillId,optKey) {
   // A Recovery mod that counts once a round (Active Recovery) is marked used now that this move has had it.
   if(!G) for(const m of u.mods) if(m.stat==='moveRec'&&m.when&&m.when.oncePerRound&&b3ModWhen(u,m,{skill:S,F},null)) u.used['pr:'+m.when.oncePerRound]=F.round;
   if(S.cooldown) u.cd[S.id]=F.round+S.cooldown;
-  if(u.custom&&u.custom.mailbox&&['s1','s2','cap'].includes(S.slot)) u.lastSkill=S.id;   // "The Mailbox Moved": counters copy this Skill (engine/b3-custom.js)
+  if(u.custom&&u.custom.mailbox&&['s1','s2','s3','s4','cap'].includes(S.slot)) u.lastSkill=S.id;   // "The Mailbox Moved": counters copy this Skill (engine/b3-custom.js)
   F.grant=null;
   const c={F,actor:u,src:u,skill:S,rec,targets:O.units.slice(),hit:[],beats,g:'pre',detonated:{},reacted:{},tags:S.tags||[],ledger:{}};
   beats.push({t:'act',src:u.key,id:S.id,name:S.name,flavor:S.flavor,shape:S.shape||((S.target==='either'&&O.ally)?'give':msShapeOf(S.id)||'strike'),hits:b3HitsOf(u,S),tgts:O.units.map(t=>t.key),free:!!G,g:'pre'});

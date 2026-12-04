@@ -1,7 +1,7 @@
 'use strict';
 // data/b3-ux-words.js: the words the Battle 3 screen adds to the rules' own text (build battleux1).
 // Four small tables and nothing else (b3look removed B3_REACH: the tray names who a move reaches). A word is edited here and nowhere else; engine/b3-deck.js only fills the {placeholders}.
-//   B3_KIND      what kind of move it is, said after its flavor ("Racket basic"): the slot of a Skill (basic, s1, s2, cap), or revive.
+//   B3_KIND      what kind of move it is, said after its flavor ("Racket basic"): the slot of a Skill (basic, s1 to s4, cap), or revive.
 //   B3_SIZE      how big the hit is, keyed by the move's `power`; `hits` is the line for a move that hits more than once ({n} hits).
 //   B3_RUCKUS    the two Combos (Double Team, Family Ruckus): the one `short` line and the full description. {a} is who is up, {p} their partner
 //                (the row already says who with: B3_FORECAST.withP).
@@ -10,7 +10,7 @@
 // c-b3port2: the list of moves (engine/b3-book.js b3RenderList) says Weak! on a Pet Peeve row and has no Use bar, so the Use words are gone.
 // b3look (claude/b3look-plan.md) put these in the menu's words: Combos, Primary, Secondary, sentence case, nothing said twice.
 // battleux2 wrote the one-line `short` of every family move into data/b3-kit-*.js (checked by node tools/b3-sim.js check) and edited these words.
-const B3_KIND={basic:'basic',s1:'skill',s2:'skill',cap:'capstone',revive:'revive'};
+const B3_KIND={basic:'basic',s1:'skill',s2:'skill',s3:'skill',s4:'skill',cap:'capstone',revive:'revive'};
 const B3_SIZE={light:'Light hit',standard:'Hit',heavy:'Heavy hit',capstone:'Huge hit',hits:'{n} hits'};
 const B3_FORECAST={
   peeveTag:'Pet Peeve',

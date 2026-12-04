@@ -9,7 +9,7 @@ B3_CAST.tnb={id:'tnb',name:'TNB',vibes:['tnb_potter','tnb_boarder','tnb_scream']
 // ---------------------------------------------------------------- Ceramicist (first Sig Vibe) ----------------------------------------------------------------
 B3_VIBES.tnb_potter={id:'tnb_potter',owner:'tnb',name:'Ceramicist',sig:1,lean:'support',
   subtitles:['Pinch-Pot Dabbler','Spring-Street Wheel Thrower','Master of Kintsugi'],
-  trait:'wet_clay_to_stoneware',basic:'wheel_thrown_lump',skills:['center_the_bowl','three_am_kiln_firing','grand_amphora_masterpiece'],
+  trait:'wet_clay_to_stoneware',basic:'wheel_thrown_lump',skills:['bisque_shard_sling','center_the_bowl','stoneware_slip_splash','three_am_kiln_firing','grand_amphora_masterpiece'],
   quirks:['coaster_policy','kintsugi_gold_seam'],counter:null};
 // Wet Clay to Stoneware (one-off `wetClay`, engine/b3-custom.js): a "clay shield" is a shield made by one of TNB's Ceramicist Skills (the
 // shield op's `clay:true`). While this Trait is on, a clay shield soaks `soak` more Clobber damage than its size (20%), and a Sizzle hit
@@ -24,13 +24,13 @@ B3_SKILLS.wheel_thrown_lump={id:'wheel_thrown_lump',vibe:'tnb_potter',slot:'basi
   desc:'Light Clobber hit with a lump of wet clay. The monster is 10% slower for 2 turns.'};
 // Center the Bowl: the spec's "30% Max HP clay carapace" is a clay shield of 30% of the target's Max HP (the Support Lean makes it bigger);
 // it clears Toasty and Bleed. Any family member can be picked, TNB too (my call).
-B3_SKILLS.center_the_bowl={id:'center_the_bowl',vibe:'tnb_potter',slot:'s1',name:'Center the Bowl',pep:3,flavor:['support'],power:0,hits:0,
+B3_SKILLS.center_the_bowl={id:'center_the_bowl',vibe:'tnb_potter',slot:'s2',name:'Center the Bowl',pep:3,flavor:['support'],power:0,hits:0,
   target:'family',tags:[],composure:0,effects:[{op:'cleanse',ids:['toasty','bleed'],to:'target'},{op:'shield',pct:.30,clay:true,to:'target'}],line:null,
   short:'Clay shield on one family member. Clears Toasty and Bleed.',
   desc:'Puts a pottery wheel under a family member and shapes a clay shield around them worth 30% of their HP. It clears Toasty and Bleed.'};
 // Three-AM Kiln Firing: the spec prints no tier for the Sizzle wave, so it is standard at the all-monsters share (my call).
 // The firing, the Kiln Glow (+15% Attack, 2 turns) and the wave all land at once; the glow goes on every family member, TNB included.
-B3_SKILLS.three_am_kiln_firing={id:'three_am_kiln_firing',vibe:'tnb_potter',slot:'s2',name:'Three-AM Kiln Firing',pep:4,flavor:['sizzle'],power:'standard',hits:1,
+B3_SKILLS.three_am_kiln_firing={id:'three_am_kiln_firing',vibe:'tnb_potter',slot:'s4',name:'Three-AM Kiln Firing',pep:4,flavor:['sizzle'],power:'standard',hits:1,
   target:'all_foes',tags:[],composure:0,effects:[{op:'damage'},{op:'vitrify',to:'allies'},{op:'status',id:'kiln_glow',to:'allies'}],line:null,
   short:'Hits all monsters, leaves them Toasty, family gets stronger.',
   desc:'A standard Sizzle wave hits every monster and leaves them Toasty. It fires every clay shield on the family into Fired Glaze, and the whole family gets 15% more Attack for 2 turns.'};
@@ -43,7 +43,7 @@ B3_QUIRKS.coaster_policy={id:'coaster_policy',vibe:'tnb_potter',name:'Coaster Po
 // Grand Amphora Masterpiece: the vessel is a hazard on the family's floor (B3_HAZARDS.amphora). It soaks the next 2 monster attacks whole
 // (engine/b3-custom.js b3VesselTake); the second one it soaks, or the end of its 4th round, breaks it into a heavy Clobber and Razzle wave
 // on every monster and 2 Composure pips off each (b3VesselBurst). Deals nothing the turn it is set down.
-B3_SKILLS.grand_amphora_masterpiece={id:'grand_amphora_masterpiece',vibe:'tnb_potter',slot:'cap',name:'Grand Amphora Masterpiece',pep:5,flavor:['clobber'],power:0,hits:0,
+B3_SKILLS.grand_amphora_masterpiece={id:'grand_amphora_masterpiece',vibe:'tnb_potter',slot:'cap',name:'Colossal Speckled-Clay Planter',pep:5,flavor:['clobber'],power:0,hits:0,
   target:'field',tags:[],composure:0,effects:[{op:'hazard',id:'amphora'}],line:null,
   short:'A big vase blocks 2 attacks, then smashes every monster.',
   desc:'Sets a towering terracotta vase in front of the family. It soaks the next 2 monster attacks whole, then shatters into a heavy Clobber and Razzle hit on every monster that also knocks 2 Composure pips off each. If nobody attacks it, it shatters by itself when 4 rounds have passed.'};
@@ -57,7 +57,7 @@ B3_QUIRKS.kintsugi_gold_seam={id:'kintsugi_gold_seam',vibe:'tnb_potter',name:'Ki
 // ---------------------------------------------------------------- Longboarder (second Sig Vibe) ----------------------------------------------------------------
 B3_VIBES.tnb_boarder={id:'tnb_boarder',owner:'tnb',name:'Longboarder',sig:2,lean:'tempo',
   subtitles:['Sidewalk Pusher','Baxter-Hill Bomber','Car-Free Street Legend'],
-  trait:'carving_momentum',basic:'longboard_push_and_carve',skills:['e_bike_tag_along','waymo_tailgate_rescue','baxter_hill_longboard_express'],
+  trait:'carving_momentum',basic:'longboard_push_and_carve',skills:['e_bike_tag_along','metro_tap_card_hop','crosswalk_kickturn_spray','waymo_tailgate_rescue','baxter_hill_longboard_express'],
   quirks:['tap_card_transfer','no_car_no_tickets'],counter:null};
 // Carving Momentum: his Basic's wait is 10% shorter (a Recovery mod that only counts for a Basic, `when:{basic:true}`).
 B3_TRAITS.carving_momentum={id:'carving_momentum',vibe:'tnb_boarder',name:'Carving Momentum',
@@ -77,7 +77,7 @@ B3_SKILLS.e_bike_tag_along={id:'e_bike_tag_along',vibe:'tnb_boarder',slot:'s1',n
   desc:'Unlocks a rental e-bike for a family member. It clears their debuffs, blocks the next debuff for 2 turns, and gives 15% more Speed, Attack and Defense for 2 turns.'};
 // Waymo Tailgate Rescue: a standard Razzle flash on every monster (no tier in the spec: my call) that also blinds each one. Picked on a
 // knocked-out family member it brings them back at 40% of their HP; picked on anyone else it is a safe HP rebalance (b3Rebalance).
-B3_SKILLS.waymo_tailgate_rescue={id:'waymo_tailgate_rescue',vibe:'tnb_boarder',slot:'s2',name:'Waymo Tailgate Rescue',pep:4,flavor:['razzle'],power:0,hits:0,
+B3_SKILLS.waymo_tailgate_rescue={id:'waymo_tailgate_rescue',vibe:'tnb_boarder',slot:'s4',name:'Waymo Tailgate Rescue',pep:4,flavor:['razzle'],power:0,hits:0,
   target:'family_or_ko',tags:[],composure:0,
   effects:[{op:'damage',flavor:['razzle'],power:'standard',aoe:true,to:'foes'},{op:'status',id:'blind',to:'foes'},{op:'revive',hp:.40,to:'target'},{op:'rebalance',to:'target',when:'notRevived'}],
   line:null,
@@ -104,37 +104,63 @@ B3_QUIRKS.no_car_no_tickets={id:'no_car_no_tickets',vibe:'tnb_boarder',name:'No 
   desc:'TNB cannot be Slowed. The first time he sets off a Dazzled Detonation on a monster, its Defense is cut 10% for the rest of the fight.'};
 
 // ---------------------------------------------------------------- Scream King (third Vibe, stage 19; sig 0) ----------------------------------------------------------------
-B3_VIBES.tnb_scream={id:'tnb_scream',owner:'tnb',name:'Scream King',sig:0,lean:'striker',
-  subtitles:['Popcorn Tosser','Slasher Scholar','Untouchable Final Boy'],
-  trait:'dont_look_behind_you',basic:'flashlight_under_chin',skills:['flying_popcorn_jump_scare','dont_go_in_the_basement','act_three_mask_reveal'],
+B3_VIBES.tnb_scream={id:'tnb_scream',owner:'tnb',name:'Pizza King',sig:0,lean:'striker',
+  subtitles:['Has a Coupon','Has a Guy','Has a Reservation'],
+  trait:'dont_look_behind_you',basic:'flashlight_under_chin',skills:['flying_popcorn_jump_scare','pizza_wheel_slice_cut','dont_go_in_the_basement','brick_oven_peel_toss','act_three_mask_reveal'],
   quirks:['forty_seven_rewatches','sequel_hook'],counter:null};
 // "Don't Look Behind You": my call for "Racket-debuffed or slower": a monster that carries any debuff or mark, or is slower than TNB (`tgtWeak`).
-B3_TRAITS.dont_look_behind_you={id:'dont_look_behind_you',vibe:'tnb_scream',name:'"Don\u2019t Look Behind You"',
+B3_TRAITS.dont_look_behind_you={id:'dont_look_behind_you',vibe:'tnb_scream',name:'Never Met a Bad Slice',
   mods:[{stat:'out',kind:'behind',v:.30,when:{tgtWeak:true}}],
   on:'afterHit',carrier:'source',tgtFoe:true,tgtWeak:true,limit:'actionTarget',show:true,effects:[{op:'composure',n:1,to:'target'}],
   desc:'TNB hits a monster 30% harder, and takes 1 more Composure pip, if it carries a debuff or is slower than he is.'};
-B3_SKILLS.flashlight_under_chin={id:'flashlight_under_chin',vibe:'tnb_scream',slot:'basic',name:'Flashlight Under Chin',pep:0,flavor:['razzle'],power:'light',hits:1,
+B3_SKILLS.flashlight_under_chin={id:'flashlight_under_chin',vibe:'tnb_scream',slot:'basic',name:'Fridge-Light Cold Slice',pep:0,flavor:['razzle'],power:'light',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'damage'}],line:null,
   short:'Light Razzle hit. Leaves it Dazzled.',
-  desc:'Spooky campfire uplighting: a light Razzle hit that leaves the monster Dazzled.'};
-B3_SKILLS.flying_popcorn_jump_scare={id:'flying_popcorn_jump_scare',vibe:'tnb_scream',slot:'s1',name:'Flying Popcorn Jump-Scare',pep:3,flavor:['racket'],power:'light',hits:1,
+  desc:'TNB pulls a cold leftover slice out of the fridge: a light Razzle hit that leaves the monster Dazzled.'};
+B3_SKILLS.flying_popcorn_jump_scare={id:'flying_popcorn_jump_scare',vibe:'tnb_scream',slot:'s1',name:'You Gotta Fold It',pep:3,flavor:['racket'],power:'light',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'spooked',to:'target'}],line:null,
-  short:'Light hit. Spooks it: weaker next hit, crits on it.',
-  desc:'Light Racket hit with a horror sting. The monster is Spooked: its next hit misses 30% more and does 30% less, and a faster or Airborne family member always crits it.'};
-B3_SKILLS.dont_go_in_the_basement={id:'dont_go_in_the_basement',vibe:'tnb_scream',slot:'s2',name:'"Don\u2019t Go In The Basement!"',pep:4,flavor:['racket'],power:'standard',hits:1,
+  short:'Light hit. Greases it: weaker next hit, crits on it.',
+  desc:'A crisp folded slice slap: a light Racket hit. The monster is Greased: its next hit misses 30% more and does 30% less, and a faster or Airborne family member always crits it.'};
+B3_SKILLS.dont_go_in_the_basement={id:'dont_go_in_the_basement',vibe:'tnb_scream',slot:'s3',name:'Chicago Cheese Pull',pep:4,flavor:['racket'],power:'standard',hits:1,
   target:'all_foes',tags:[],composure:0,effects:[{op:'damage'},{op:'pull',n:20,to:'nextAlly'}],line:null,
   short:'Standard hit on all. Pulls the next ally up 20.',
-  desc:'VHS static and a slamming cellar door: a standard Racket hit on every monster, and the next family member due to act moves 20 ticks up the turn bar.'};
+  desc:'TNB stretches a deep-dish cheese pull across every monster: a standard Racket hit on all of them, and the next family member due to act moves 20 ticks up the turn bar.'};
 // Act-Three Mask Reveal: one heavy Racket hit (my call: the spec says "ambush" and a multiplier, so it is a single-target hit), 1.5 times as strong on a monster with 2 or more debuffs.
-B3_SKILLS.act_three_mask_reveal={id:'act_three_mask_reveal',vibe:'tnb_scream',slot:'cap',name:'Act-Three Mask Reveal',pep:6,flavor:['racket'],power:'heavy',hits:1,
+B3_SKILLS.act_three_mask_reveal={id:'act_three_mask_reveal',vibe:'tnb_scream',slot:'cap',name:'Compliments of the Chef',pep:6,flavor:['racket'],power:'heavy',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'damage',bonus:{if:'targetDebuffs',min:2,add:.5}}],line:null,
   short:'Heavy hit, 1.5 times as strong on 2+ debuffs.',
-  desc:'The lights die and purple fog floods the stage: a heavy Racket hit that does 50% more to a monster carrying 2 or more debuffs.'};
-B3_QUIRKS.forty_seven_rewatches={id:'forty_seven_rewatches',vibe:'tnb_scream',name:'Forty-Seven Rewatches',
+  desc:'TNB serves a pie in the face with a polite bow: a heavy Racket hit that does 50% more to a monster carrying 2 or more debuffs.'};
+B3_QUIRKS.forty_seven_rewatches={id:'forty_seven_rewatches',vibe:'tnb_scream',name:'Late-Night Box Stack',
   mods:[{stat:'eva',kind:'rewatch',v:.20,when:{attackerDebuffed:true}}],
-  desc:'TNB knows every trope: 20% more Evasion against a monster that carries a debuff.'};
+  desc:'TNB has 20% more Evasion against a monster that carries a debuff.'};
 // Sequel Hook: a KO or a Composure Break by TNB refunds 2 Pep, once a round between the two.
-B3_QUIRKS.sequel_hook={id:'sequel_hook',vibe:'tnb_scream',name:'Sequel Hook',
+B3_QUIRKS.sequel_hook={id:'sequel_hook',vibe:'tnb_scream',name:'Save Me a Corner Piece',
   listen:[{on:'ko',carrier:'source',tgtFoe:true,limit:'round',limitKey:'sequel',show:true,effects:[{op:'pep',n:2,to:'self'}]},
     {on:'break',carrier:'source',limit:'round',limitKey:'sequel',show:true,effects:[{op:'pep',n:2,to:'self'}]}],
   desc:'When TNB knocks out a monster or Breaks its Composure he gets 2 Pep back (once a round).'};
+
+// v12.1 new moves (build v12kitsa): rows with soon:true show as SOON on the Vibes page and cannot be used until a later part writes their rules (effects and power).
+B3_SKILLS.stoneware_slip_splash={id:'stoneware_slip_splash',vibe:'tnb_potter',slot:'s3',name:'Stoneware Slip Splash',pep:3,flavor:['drench','clobber'],power:0,hits:0,
+  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Row hit. Drenches and lowers Defense.',
+  desc:'TNB splashes wet clay slip across a row: a standard Drench and Clobber hit that leaves them Drenched and cuts Defense by 15% for 2 turns.'};
+B3_SKILLS.metro_tap_card_hop={id:'metro_tap_card_hop',vibe:'tnb_boarder',slot:'s2',name:'Metro TAP-Card Hop',pep:2,flavor:['support'],power:0,hits:0,
+  target:'ally',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Swaps an ally\u2019s row, moves them up, Evasion.',
+  desc:'TNB taps a transit card: one family member swaps between the front and back row, moves 20 ticks up the turn bar and gets 20% more Evasion for 2 turns.'};
+B3_SKILLS.crosswalk_kickturn_spray={id:'crosswalk_kickturn_spray',vibe:'tnb_boarder',slot:'s3',name:'Crosswalk Kickturn Spray',pep:3,flavor:['clobber','razzle'],power:0,hits:0,
+  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Row hit. Dazzles and pushes the row back.',
+  desc:'TNB powerslides across the crosswalk: a standard Clobber and Razzle hit on a row that leaves them Dazzled and pushes each monster 15 ticks back.'};
+B3_SKILLS.pizza_wheel_slice_cut={id:'pizza_wheel_slice_cut',vibe:'tnb_scream',slot:'s2',name:'Pizza-Wheel Slice Cut',pep:3,flavor:['sizzle','clobber'],power:0,hits:0,
+  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Hit. Toasty, and lowers Defense.',
+  desc:'TNB rolls a pizza wheel across a hot pie: a standard Sizzle and Clobber hit that leaves the monster Toasty and cuts its Defense by 20% for 2 turns.'};
+B3_SKILLS.brick_oven_peel_toss={id:'brick_oven_peel_toss',vibe:'tnb_scream',slot:'s4',name:'Brick-Oven Peel Toss',pep:4,flavor:['sizzle','clobber'],power:0,hits:0,
+  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Heavy row hit. Debuffs last 1 turn longer.',
+  desc:'TNB flips a row with a long pizza peel: a heavy Sizzle and Clobber hit that makes every debuff on the monsters it hits last 1 turn longer.'};
+B3_SKILLS.bisque_shard_sling={id:'bisque_shard_sling',vibe:'tnb_potter',slot:'s1',name:'Bisque-Shard Sling',pep:2,flavor:['sizzle','clobber'],power:0,hits:0,
+  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Hit. Toasty, and heals the weakest ally.',
+  desc:'TNB skips a hot test tile off the monster: a standard Sizzle and Clobber hit that leaves it Toasty for 2 turns and heals the family member with the lowest HP by 15%.'};

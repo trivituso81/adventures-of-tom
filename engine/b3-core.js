@@ -53,13 +53,16 @@ function b3GearSum(list) {
 // A family member in a fight. What they bring comes from their loadout (engine/b3-progress.js): cfg.loadouts[id], or a fresh
 // one with every Vibe at cfg.rank (1 when left out). The Main Vibe's Lean is applied here: Max HP is raised at once, the rest
 // are mods of kind 'lean', so they multiply with every other kind of bonus (spec 2.4).
+// The bare unit of cfg.plain keeps the Vibe it was written against (v12.1 moved three starting Vibes: Deedee, Amy and Olivia), and its two Skills are the first two built
+// Skills of that Vibe in slot order. Test affordance only: the story and the Lab never read it.
+const B3_PLAIN_VIBE={deedee:'deedee_neat',amy:'amy_fitness',olivia:'olivia_rope'};
 // cfg.plain (rule tests of stages 1 to 3): the bare unit those tests were written against. First Vibe only, its Skill 1 and
 // Skill 2, no Pocket Vibe, no Lean, no Trait, no Quirks.
 function b3PartyUnit(F,id,level,slot) {
   const C=B3_CAST[id]; if(!C) throw new Error('Battle 3 has no kit yet for '+id);
   const cfg=F.cfg,S=b3LevelStats(level),u=b3BlankUnit('p'+slot,'party',slot);
   let K;
-  if(cfg.plain) { const V=B3_VIBES[C.vibes[0]]; K={main:V.id,pocket:null,basic:V.basic,skills:V.skills.slice(0,2).filter(s=>B3_SKILLS[s]),pocketSkills:[],trait:null,quirks:[],lean:null,row:B3_RULES.rowByLean[V.lean]||'front',counters:[],rank:2}; }
+  if(cfg.plain) { const V=B3_VIBES[B3_PLAIN_VIBE[C.id]||C.vibes[0]]; K={main:V.id,pocket:null,basic:V.basic,skills:V.skills.filter(s=>B3_SKILLS[s]&&!B3_SKILLS[s].soon&&B3_SKILLS[s].slot!=='cap').slice(0,2),pocketSkills:[],trait:null,quirks:[],lean:null,row:B3_RULES.rowByLean[V.lean]||'front',counters:[],rank:2}; }
   else K=b3Kit(id,b3FixLoadout(id,(cfg.loadouts&&cfg.loadouts[id])||b3NewLoadout(id,cfg.rank)));
   Object.assign(u,{id,name:C.name,level,row:(cfg.rows&&cfg.rows[id])||K.row,vibe:K.main,pocket:K.pocket,pocket2:K.pocket2||null,lean:K.lean,rank:K.rank,basic:K.basic,
     skills:K.skills.slice(),pocketSkills:K.pocketSkills.slice(),trait:K.trait,traits:K.traits||(K.trait?[K.trait]:[]),quirks:K.quirks.slice(),pep:B3_RULES.pep.start});
@@ -225,7 +228,7 @@ function b3Peeves(u) {
   return out;
 }
 const b3PrimeCount=u=>Object.keys(u.st).filter(id=>B3_STATUS[id].kind==='prime').length;
-// Stage 19: a foe is "weak" to a unit when it is slower than that unit or carries any debuff or mark (Scream King's Trait).
+// Stage 19: a foe is "weak" to a unit when it is slower than that unit or carries any debuff or mark (Pizza King's Trait).
 const b3TgtWeak=(u,t)=>!!t&&t.side!==u.side&&(b3Stat(t,'spd')<b3Stat(u,'spd')||Object.keys(t.st).some(i=>['debuff','mark'].includes(B3_STATUS[i].kind)));
 function b3ModWhen(u,m,ctx,putBy) {
   const W=m.when,c=ctx.c;
@@ -246,13 +249,13 @@ function b3ModWhen(u,m,ctx,putBy) {
     else if(k==='supportSkill') { if(!b3IsSupport(ctx.skill)) return false; }
     else if(k==='oncePerRound') { const F=ctx.F; if(!F||u.used['pr:'+W.oncePerRound]===F.round) return false; }
     else if(k==='tagsAny') { if(!(c&&c.tags&&W.tagsAny.some(t=>c.tags.includes(t)))) return false; }
-    else if(k==='skillId') { const S=c&&c.skill; if(!S||S.id!==W.skillId) return false; }                      // stage 19: the move in progress is this one (Grand Jeté Spotlight Finale)
+    else if(k==='skillId') { const S=c&&c.skill; if(!S||S.id!==W.skillId) return false; }                      // stage 19: the move in progress is this one (Triple-Threat Encore Finale)
     else if(k==='pepAtLeast') { if(!(u.pep>=W.pepAtLeast)) return false; }                                   // the holder has this much Pep right now (Upside-Down Pilot Wings)
     else if(k==='attackerPips') { const a=ctx.a; if(!a||!a.maxPips||!(a.pips<a.maxPips*W.attackerPips)) return false; }   // the attacker has less than this share of its Composure left (Too Loud for Secrets)
     else if(k==='has') { if(![].concat(W.has).some(i=>u.st[i])) return false; }                              // the holder wears one of these statuses (Did You Eat?)
-    else if(k==='attackerDebuffed') { const a=ctx.a; if(!a||!Object.keys(a.st).some(i=>['debuff','mark'].includes(B3_STATUS[i].kind))) return false; }   // Forty-Seven Rewatches
+    else if(k==='attackerDebuffed') { const a=ctx.a; if(!a||!Object.keys(a.st).some(i=>['debuff','mark'].includes(B3_STATUS[i].kind))) return false; }   // Late-Night Box Stack
     else if(k==='tgtWeak') { if(!b3TgtWeak(u,ctx.t)) return false; }                                          // the target is slower than the holder or carries a debuff (Don't Look Behind You)
-    else if(k==='attackerFast') { const a=ctx.a; if(!a||!(b3Stat(a,'spd')>b3Stat(u,'spd')||b3HasFlag(a,'airborne'))) return false; }   // the attacker is faster than the holder, or Airborne (Spooked)
+    else if(k==='attackerFast') { const a=ctx.a; if(!a||!(b3Stat(a,'spd')>b3Stat(u,'spd')||b3HasFlag(a,'airborne'))) return false; }   // the attacker is faster than the holder, or Airborne (Greased)
     else if(k==='jumped') { if(!((u.jumped||0)>=W.jumped)) return false; }                                   // the holder has leapt past this many icons on the turn bar since its last turn (Choreographed Momentum)
     else if(k==='allyStands') { const F=ctx.F; if(!F||!b3Live(F,u.side).some(o=>o!==u&&o.id===W.allyStands)) return false; }   // stage 22: a monster of this id stands on the holder's side (a boss's helper link)
     else if(k==='tgtBelow') { const t=ctx.tgt; if(!t||t.side!==u.side||t.ko||!(t.hp<t.maxHp*W.tgtBelow)) return false; }
@@ -475,7 +478,7 @@ function b3Options(F,u,S) {
   if(S.target==='all_family') return mates.length?[{key:'*',label:B3_FORECAST.itEveryone,units:mates,ally:true}]:[];
   // Either a monster or a family member (the user included): Baby-Wipe Swipe. A monster picked gets the Skill's `effects`, a family member its `allyEffects`.
   if(S.target==='either') return [...foes.map(f=>({key:f.key,label:f.name,units:[f]})),...mates.map(m=>({key:m.key,label:m.name,units:[m],ally:true}))];
-  // Two family members: the one picked and whoever else in the family has the smallest share of HP left ("Bring a Jacket!" Ward).
+  // Two family members: the one picked and whoever else in the family has the smallest share of HP left (Warm-Blanket Triage Ward).
   if(S.target==='ally_pair') return mates.map(m=>{ const o=mates.filter(x=>x!==m).sort((x,y)=>x.hp/x.maxHp-y.hp/y.maxHp||x.slot-y.slot)[0],units=o?[m,o]:[m];
     return {key:m.key,label:units.map(x=>x.name).join(' and '),units,ally:true}; });
   // Anyone in the family, knocked out or not (To the Moon & Back revives one and heals the rest).
@@ -532,7 +535,7 @@ function b3AutoScore(F,u,S,O) {
       const bonus=has('damage')&&has('damage').bonus,d=per(t)*(1+(bonus&&bonus.per==='stripped'?nb*bonus.add:0));
       sc+=d+(d>=t.hp?20:0)+(1-t.hp/t.maxHp)*2+(S.flavor.some(fl=>b3FindDetonation(t,fl,u))?8:0)+nb*6;
       if(has('interrupt')&&t.charge) sc+=25;
-      // A shell that answers the monster's next attack with a hit of its own (Winged Shell Lock-On): worth most of that hit while it is not already on.
+      // A shell that answers the monster's next attack with a hit of its own ("Hold On, It’s Paused!"): worth most of that hit while it is not already on.
       const sh=S.effects.find(e=>e.op==='status'&&B3_STATUS[e.id]&&B3_STATUS[e.id].on&&B3_STATUS[e.id].on.actionDeclared);
       if(sh&&!t.st[sh.id]) sc+=std(t)*R.power.standard*.4;
       // Composure: each pip this move should knock off is worth a little, and the pip that Breaks is worth a lot.
@@ -623,13 +626,13 @@ function b3CheckData() {
     if(!H.any&&!(H.tags||[]).length) bad.push('hazard '+id+': needs tags, or any:true'); effects('hazard '+id,H.effects); }
   for(const D of B3_DETONATIONS) { if(!B3_STATUS[D.prime]||B3_STATUS[D.prime].kind!=='prime') bad.push('detonation '+D.id+': '+D.prime+' is not a Prime'); if(!B3_FLAVORS[D.flavor]) bad.push('detonation '+D.id+': unknown flavor'); effects('detonation '+D.id,D.effects); }
   for(const k in B3_FLAVORS) { const p=B3_FLAVORS[k].prime; if(p&&!B3_STATUS[p]) bad.push('flavor '+k+': unknown Prime '+p); }
-  for(const id in B3_VIBES) { const V=B3_VIBES[id],w='vibe '+id,slots=['s1','s2','cap'];
+  for(const id in B3_VIBES) { const V=B3_VIBES[id],w='vibe '+id,slots=B3_RULES.skillSlots;
     if(V.id!==id) bad.push(w+': id does not match its key');
     if(!B3_CAST[V.owner]) bad.push(w+': unknown owner'); else if(!B3_CAST[V.owner].vibes.includes(id)) bad.push(w+': its owner\'s cast row does not list it');
     if(!B3_SKILLS[V.basic]||B3_SKILLS[V.basic].slot!=='basic') bad.push(w+': its Basic '+V.basic+' has no Basic row');
     if(!B3_RULES.leans[V.lean]||!B3_LEANS[V.lean]) bad.push(w+': unknown Lean');
     if(!Array.isArray(V.subtitles)||V.subtitles.length!==B3_RULES.subtitleRank.length) bad.push(w+': needs '+B3_RULES.subtitleRank.length+' Subtitles');
-    if(!Array.isArray(V.skills)||V.skills.length!==3) bad.push(w+': needs Skill 1, Skill 2 and a Grand Capstone');
+    if(!Array.isArray(V.skills)||V.skills.length!==slots.length) bad.push(w+': needs Skill 1 to Skill 4 and a Grand Capstone');
     else V.skills.forEach((s,i)=>{ const S=B3_SKILLS[s];
       if(!S&&!B3_SOON[s]) bad.push(w+': Skill '+s+' has neither a row nor a name in B3_SOON');
       if(S&&(S.slot!==slots[i]||S.vibe!==id)) bad.push(w+': Skill '+s+' should be slot '+slots[i]+' of this Vibe'); });
@@ -669,7 +672,8 @@ function b3CheckData() {
     if(B3_RULES.recovery[S.slot]==null) bad.push(w+': unknown slot '+S.slot); if(!flav(S.flavor)) bad.push(w+': unknown flavor');
     if(typeof S.power!=='number'&&B3_RULES.power[S.power]==null) bad.push(w+': unknown power '+S.power);
     if(S.rec!=null&&!(S.rec>0)) bad.push(w+': rec must be a Base Recovery number');
-    if(S.slot==='basic'&&S.pep!==0) bad.push(w+': a Basic costs 0 Pep'); effects(w,S.effects); }
+    if(S.slot==='basic'&&S.pep!==0) bad.push(w+': a Basic costs 0 Pep'); effects(w,S.effects);
+    if(S.soon&&((S.effects||[]).length||S.power)) bad.push(w+': a SOON row (soon:true) has no effects and no power until its rule is written'); }
   for(const id in B3_FOES) { const D=B3_FOES[id],w='foe '+id;
     if(D.id!==id) bad.push(w+': id does not match its key'); if(!flav(D.peeves)||!flav(D.resists)) bad.push(w+': unknown Pet Peeve or Resist flavor');
     for(const s of D.start) if(!B3_STATUS[s]) bad.push(w+': unknown starting status '+s);

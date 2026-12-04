@@ -16065,8 +16065,8 @@
    "col": "prog",
    "theme": "Battle System",
    "night": false,
-   "title": "Battle v12.1 Stage A: six-move kits and chapter unlocks",
-   "next": "Ready to start (part a of four). Part a builds the structure: six move slots, the new Rank table, one starting Vibe that grows at chapters 5, 7 and 12, the save migration, and the renames (Pizza King included). The 60 new moves show as SOON until parts b, c and the last part write their rules. Nothing is rebalanced. Do not start while card c-b3s23c is in progress (same story files).",
+   "title": "Battle v12.1 Stage A, part b: new moves of four kits",
+   "next": "Part a shipped in build v12kitsa (five skill slots, the new Ranks, Vibes that open at chapters 5, 7 and 12, the save migration, every rename and swap, and the 60 new moves as SOON rows). Next is part b, build tag v12kitsb: the rules of the 24 new moves of Tom, Grace, Rose and Deedee, so they stop showing as SOON. Then part c (TNB, Nara, Boppy) and the last part (Amy, Justin, Olivia, plus the Stage B card c-v12overpep). Details of part a, the loosened checks and what was left on purpose: docs/handoff/v12kitsa.md.",
    "blocks": [],
    "created": "2026-12-03",
    "changed": "2026-12-03",
@@ -16086,21 +16086,26 @@
     {
      "d": "2026-12-03",
      "t": "Tom (12-03 19:12): \"C should go right into D and then E until it's all complete, and then I'll check ... I want it all to connect automatically\". Recorded in claude/battle-spec-v12.1.md section 6: Stage C has no stop for Tom; B, C, D and E each chain to the card before with auto true, Sonnet 5.5 medium and blocks; Tom checks once at the end on a Milestone card made by E."
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Part a shipped as build v12kitsa. Rewrote next and prompt for part b (v12kitsb). Tom: \"build ONLY part a of Stage A\"."
     }
    ],
    "prompt": {
-    "what": "Builds part a of Stage A of battle spec v12.1: six move slots per Vibe, the new Rank table, Vibes that unlock by chapter, the save migration and the renames (Pizza King included). The 60 new moves appear by name but cannot be used until the next three parts. Nothing is rebalanced and no monster number changes.",
+    "what": "Writes the rules of the 24 new moves of Tom, Grace, Rose and Deedee (spec 7.2) so they work in a fight instead of showing as SOON, and applies the Updated, Retuned and Replaced marks on their live moves. Ids stay. Nothing outside those four kits changes.",
     "before": [
      "Nothing to do first."
     ],
-    "model": "Claude Sonnet 5.5 (row C: a build across several engine and data files; the rules are written in the spec, the steps are not)",
-    "effort": "high (large: slots, Ranks, chapter gates, a save migration, and several thousand rule checks that name the old slots)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md, docs/BATTLE3.md (Files, Changing things, Testing) and card c-v12kits in data/board.json. Then read claude/battle-spec-v12.1.md: How to read it, sections 0.4, 1, 2.1, 2.4, 2.6, 6 and 7 in full, and section 4 only for the Vibe you are working on. Build part a of Stage A, build tag v12kitsa, and nothing else: (1) skill slots s3 and s4 in the data, the rules, the battle list and the Vibes page; (2) rankVp and rankUnlock of spec 2.1 (Overpep, stars and forks are later stages: do not build them); (3) the unlock order of spec 1.2 as the order of B3_CAST[id].vibes, the chapter gates and their three flags, with the Battle Lab ignoring the gates; (4) the save migration of spec 1.5 with a new test tools/b3_migrate_test.py on saves at chapters 1, 3, 5, 7, 12 and 20, each loaded twice; (5) every rename, slot move and swap of spec 7.1 to 7.3, keeping every id (Pizza King, Greased and Redirected included; claude/pizzavibe-build.md lists where the old Scream King and Spooked words sit, but its names are superseded by the spec), and Crunchy Sugar-Cube Pop at Rank 2; (6) the 60 moves that spec 7.2 marks NEW as rows with their id, name, slot, cost, flavor and one plain sentence, marked soon:true so they show as SOON and cannot be used. Until Stage C there is no picker: from chapter 7 the Pocket is that Vibe's S1 and S2. Do not edit claude/bestiary-v11.md or any monster number and do not retune anything: where a check or a simulator assertion names an old slot, Rank or threshold, update the check; where it asserts a fight length or win rate that moved, write the old and the new number in docs/handoff/v12kitsa.md and loosen only that assertion. Do not build, wire or review any clip, and never ask me to review an animation. Run node tools/b3-sim.js check, python3 tools/b3_test.py for what you touched, the story tests of chapters 1, 5, 7 and 12, and python3 tools/smoke.py before the push. If card c-b3s23c is In progress when you start, stop and tell me, because it changes the same story files. Your first push is the commit board: start c-v12kits. When part a ships, rewrite this card's next and prompt for part b, build tag v12kitsb (the rules of the new moves of Tom, Grace, Rose and Deedee), then part c, v12kitsc (TNB, Nara, Boppy), then the last part, v12kits (Amy, Justin, Olivia), which also adds the Stage B card c-v12overpep from spec section 6. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "model": "Claude Sonnet 5.5 (row C: effects and numbers are written in the spec, but the ops and checks they need are not)",
+    "effort": "high (large: 24 new moves, the marked live moves of four kits, and the sim checks that name them)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, docs/BATTLE3.md (Files, Changing things, Testing, and What Stage A part a holds), docs/handoff/v12kitsa.md and card c-v12kits in data/board.json. Then read claude/battle-spec-v12.1.md: How to read it, sections 0.4, 2, 6 and 7, and section 4 only for the four Vibes of Tom, Grace, Rose and Deedee. Build part b of Stage A, build tag v12kitsb, and nothing else: (1) every row of the kits data/b3-kit-tom.js, b3-kit-grace.js, b3-kit-rose.js and b3-kit-deedee.js that has soon:true gets its rules from spec 7.2 (target, power, hits, flavor, composure, effects, one plain sentence in desc and a short of at most 60 characters), then loses soon:true; reuse the ops that exist and add a new op only when no existing one fits, in engine/b3-ops.js or engine/b3-custom.js, with the seam written in docs/BATTLE3.md; (2) the marks Updated, Retuned and Replaced of spec 7.2 on the live ids of those four kits, keeping every id and changing only what the spec row says; (3) Overpep, stars and forks are Stage B and later: do not build them, and leave their text out of the rows; (4) a spoken line only where the spec gives one, wired in the same change (no unused voice, run python3 tools/clip-audit/unused_voice.py). Do not edit claude/bestiary-v11.md or any monster number and do not retune anything else: where a check or simulator assertion names a changed move, update the check; where it asserts a fight length or win rate that moved, write the old and the new number in docs/handoff/v12kitsb.md and loosen only that assertion (the five loosened in v12kitsa are listed in docs/handoff/v12kitsa.md; try to bring each back to its old bound and say what you found). Do not build, wire or review any clip, and never ask me to review an animation. Run node tools/b3-sim.js check, python3 tools/b3_test.py for what you touched, python3 tools/b3_migrate_test.py, the story tests of chapters 5, 7 and 12 and python3 tools/smoke.py before the push. Your first push is the commit board: start c-v12kits. When part b ships, rewrite this card's next and prompt for part c, build tag v12kitsc (TNB, Nara, Boppy; Bisque-Shard Sling and the Pizza King rules of spec section 4 come in this part), then the last part, v12kits (Amy, Justin, Olivia), which also adds the Stage B card c-v12overpep from spec section 6. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukGy5xoSMTugNpXTZfZ",
     "opening": "unknown"
-   }
+   },
+   "after": "nothing for Tom: c-v12kits"
   },
   {
    "id": "c-effortfit1",

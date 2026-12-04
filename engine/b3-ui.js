@@ -3,7 +3,7 @@
 // It asks the rules what happened (b3Next, b3Act, b3FoeTurn), hands the beats to the play layer (engine/b3-play.js) and waits for it to finish.
 // It never changes the fight itself. The screen the player picks moves on (the deck, the aim, the tray, the party cards, the input) is
 // engine/b3-deck.js; its look is b3-deck.css, scoped to #battle.v3; the words it adds are data/b3-ux-words.js.
-// A granted free Skill (Grace's Colossal Diamond-Gold Dumpling; the rules keep it in F.grant): when the move that granted it has played, the
+// A granted free Skill (Grace's Ultra-Rare Golden Squishy Share; the rules keep it in F.grant): when the move that granted it has played, the
 // deck opens for the family member who got it, holding only the Skills they may take, each marked FREE, with no way out, as before.
 // Difficulties with `recommend` (Rose Mode): one move glows (b3Recommend); a turn still opens with nothing highlighted (deckfit2).
 

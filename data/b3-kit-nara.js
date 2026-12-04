@@ -10,7 +10,7 @@ B3_CAST.nara={id:'nara',name:'Nara',vibes:['nara_pup','nara_guard','nara_princes
 // ---------------------------------------------------------------- Attached Pup (first Sig Vibe) ----------------------------------------------------------------
 B3_VIBES.nara_pup={id:'nara_pup',owner:'nara',name:'Attached Pup',sig:1,lean:'tempo',
   subtitles:['Porch-Step Waiter','Vacuum Survivor','Stage-Five Clinger'],
-  trait:'nervous_vibrations',basic:'startled_water_bowl_flip',skills:['jittery_shake_it_off','vacuum_cleaner_bolt','dont_leave_me_meltdown'],
+  trait:'nervous_vibrations',basic:'startled_water_bowl_flip',skills:['clingy_shin_lean','jittery_shake_it_off','vacuum_cleaner_bolt','doorbell_panic_bark','dont_leave_me_meltdown'],
   quirks:['where_are_you_going','pressed_against_your_shins'],counter:null};
 // Nervous Vibrations: +3% Evasion for every Pep she is holding, up to +30%, and half of that against an attack that hits the whole family
 // (`nervous`, engine/b3-core.js b3Evasion). It is read every time a monster's hit is rolled, so it follows her Pep as it rises and falls.
@@ -25,14 +25,14 @@ B3_SKILLS.startled_water_bowl_flip={id:'startled_water_bowl_flip',vibe:'nara_pup
   desc:'Light Drench hit when Nara jumps at a noise and flips her water bowl. The monster is Drenched.'};
 // Jittery Shake-It-Off: the spec's "AoE Drenched" is the Drenched Prime on every monster with no damage (the ops list says so); it clears Nara's
 // debuffs and gives her +25% Evasion for 1 turn.
-B3_SKILLS.jittery_shake_it_off={id:'jittery_shake_it_off',vibe:'nara_pup',slot:'s1',name:'Jittery Shake-It-Off',pep:3,flavor:['drench'],power:0,hits:0,
+B3_SKILLS.jittery_shake_it_off={id:'jittery_shake_it_off',vibe:'nara_pup',slot:'s2',name:'Jittery Shake-It-Off',pep:3,flavor:['drench'],power:0,hits:0,
   target:'all_foes',tags:[],composure:0,effects:[{op:'status',id:'drenched',to:'foes'},{op:'cleanse',to:'self'},{op:'status',id:'jitter_shake',to:'self'}],line:null,
   short:'Drenches every monster. Nara dodges more for 1 turn.',
   desc:'A full-body nervous shake sprays every monster: they are all Drenched. It clears Nara’s debuffs, and she dodges 25% more attacks for 1 turn.'};
 // Vacuum-Cleaner Bolt!: a light Clobber hit on one row of monsters (a row hits like an AoE, at 70%: the tier is my call), kicked debris cuts their
 // accuracy 20% for 2 turns, and Nara hides behind Tom's legs: 50% less damage from an attack on the whole family for 1 turn. "Tom's legs" is the
 // picture: it works whoever is in the family.
-B3_SKILLS.vacuum_cleaner_bolt={id:'vacuum_cleaner_bolt',vibe:'nara_pup',slot:'s2',name:'Vacuum-Cleaner Bolt!',pep:3,flavor:['clobber'],power:'light',hits:1,
+B3_SKILLS.vacuum_cleaner_bolt={id:'vacuum_cleaner_bolt',vibe:'nara_pup',slot:'s3',name:'Vacuum-Cleaner Bolt!',pep:3,flavor:['clobber'],power:'light',hits:1,
   target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'debris',to:'target'},{op:'status',id:'behind_legs',to:'self'}],line:null,
   short:'Light hit on a row of monsters, then Nara hides behind Tom.',
   desc:'Nara spots the vacuum and bolts, kicking debris at a row of monsters: a light Clobber hit on each, and each misses 20% more for 2 turns. Then she hides behind Tom’s legs and takes 50% less damage from an attack on the whole family for 1 turn.'};
@@ -56,7 +56,7 @@ B3_QUIRKS.pressed_against_your_shins={id:'pressed_against_your_shins',vibe:'nara
 // ---------------------------------------------------------------- Guard Dog (second Sig Vibe) ----------------------------------------------------------------
 B3_VIBES.nara_guard={id:'nara_guard',owner:'nara',name:'Guard Dog',sig:2,lean:'striker',
   subtitles:['Window Tree-Growler','Porch Patrol Officer','Alpha Block Guardian'],
-  trait:'locked_on_the_gold_ball',basic:'grip_chicken_snap',skills:['relentless_tug_of_war','no_take_only_throw','stunt_double_squirrel_intercept'],
+  trait:'locked_on_the_gold_ball',basic:'grip_chicken_snap',skills:['backyard_squirrel_lunge','relentless_tug_of_war','no_take_only_throw','porch_rail_perimeter_bark','stunt_double_squirrel_intercept'],
   quirks:['sandbox_clue_digger','forty_pound_counterweight'],counter:null};
 // Locked On the Gold Ball: a monster that Nara hits in two of her actions in a row is marked My Toy for 2 of its turns (`goldBall` op, engine/b3-custom.js
 // b3GoldBall, run as each of her actions ends). A My Toy monster takes 20% more Clobber damage, from the whole family (my call: the spec says "+20% Clobber"
@@ -70,13 +70,13 @@ B3_SKILLS.grip_chicken_snap={id:'grip_chicken_snap',vibe:'nara_guard',slot:'basi
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'heal',pct:.05,to:'self',when:'targetDebuffed'}],line:null,
   short:'Quick bite. Heals Nara if the monster has a bad effect.',
   desc:'Quick Clobber bite. If the monster has a debuff on it, Nara gets a plain-chicken snack and heals 5% of her HP.'};
-B3_SKILLS.relentless_tug_of_war={id:'relentless_tug_of_war',vibe:'nara_guard',slot:'s1',name:'Relentless Tug-of-War',pep:3,flavor:['clobber'],power:'standard',hits:1,
+B3_SKILLS.relentless_tug_of_war={id:'relentless_tug_of_war',vibe:'nara_guard',slot:'s2',name:'Relentless Tug-of-War',pep:3,flavor:['clobber'],power:'standard',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'tugged',to:'target'},{op:'strip',kind:'stance',to:'target'}],line:null,
   short:'Hit. The monster is weaker for 2 turns.',
   desc:'Nara clamps on and pulls. A standard Clobber hit, the monster has 25% less Attack and Defense for 2 turns, and she yanks it out of any stance.'};
 // "No Take, Only Throw!": a standard Clobber hit, then she rips the heaviest buff off the monster and wears it for the turns it had left. If it had
 // no buff she could take (none, or the Big One's crown, which is stuck on: `noSteal`), she gets +35% Attack for 2 turns instead.
-B3_SKILLS.no_take_only_throw={id:'no_take_only_throw',vibe:'nara_guard',slot:'s2',name:'“No Take, Only Throw!”',pep:3,flavor:['clobber'],power:'standard',hits:1,
+B3_SKILLS.no_take_only_throw={id:'no_take_only_throw',vibe:'nara_guard',slot:'s3',name:'“No Take, Only Throw!”',pep:3,flavor:['clobber'],power:'standard',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'steal',n:1,to:'target'},{op:'status',id:'gold_grip',to:'self',when:'notStolen'}],line:null,
   short:'Hit. Nara steals one of its boosts for herself.',
   desc:'Nara clenches the gold tennis ball in her teeth. A standard Clobber hit, and she rips one buff off the monster to wear herself. If there is no buff to take, she gets 35% more Attack for 2 turns instead.'};
@@ -99,7 +99,7 @@ B3_QUIRKS.forty_pound_counterweight={id:'forty_pound_counterweight',vibe:'nara_g
 // ---- Picky Princess (third Vibe, stage 19; sig 0) ----
 B3_VIBES.nara_princess={id:'nara_princess',owner:'nara',name:'Picky Princess',sig:0,lean:'support',
   subtitles:['Bowl Snubber','Plate Bandit','Forbidden Couch Royalty'],
-  trait:'high_standards_trait',basic:'unimpressed_sniff',skills:['weaponized_puppy_eyes','only_off_your_plate','eighth_chair_pie_crust_decree'],
+  trait:'high_standards_trait',basic:'unimpressed_sniff',skills:['floor_kibble_nose_shove','weaponized_puppy_eyes','only_off_your_plate','velvet_cushion_claim','eighth_chair_pie_crust_decree'],
   quirks:['belly_rub_tax','allowed_on_the_couch'],counter:null};
 // High Standards: a family member who heals Nara or buffs her gets 1 Pep and 15% more Crit Rate for 2 turns (my call: a Nara who heals or buffs herself does not count).
 B3_TRAITS.high_standards_trait={id:'high_standards_trait',vibe:'nara_princess',name:'High Standards',
@@ -110,12 +110,12 @@ B3_SKILLS.unimpressed_sniff={id:'unimpressed_sniff',vibe:'nara_princess',slot:'b
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'snubbed',to:'target'}],line:null,
   short:'Light hit. Its next hit does 20% less.',
   desc:'Light Racket hit. Nara sniffs the monster like cold kibble and looks away: its next hit does 20% less damage.'};
-B3_SKILLS.weaponized_puppy_eyes={id:'weaponized_puppy_eyes',vibe:'nara_princess',slot:'s1',name:'Weaponized Puppy Eyes',pep:3,flavor:['racket'],power:'light',hits:1,
+B3_SKILLS.weaponized_puppy_eyes={id:'weaponized_puppy_eyes',vibe:'nara_princess',slot:'s2',name:'Weaponized Puppy Eyes',pep:3,flavor:['racket'],power:'light',hits:1,
   target:'foe',tags:[],composure:0,
   effects:[{op:'damage'},{op:'status',id:'puppy_eyes',to:'target'},{op:'composure',n:1,to:'target',when:'targetBuffed'},{op:'composure',n:1,to:'target',when:'peeveHit'}],line:null,
   short:'Light hit. It will not aim at Nara and hits weaker.',
   desc:'Light Racket hit. For its next turn the monster will not aim at Nara and does 35% less damage. 1 Composure pip off a monster with a buff, 1 more on a Pet Peeve hit or a Detonation.'};
-B3_SKILLS.only_off_your_plate={id:'only_off_your_plate',vibe:'nara_princess',slot:'s2',name:'"Only Off Your Plate"',pep:3,flavor:['sizzle'],power:0,hits:0,
+B3_SKILLS.only_off_your_plate={id:'only_off_your_plate',vibe:'nara_princess',slot:'s3',name:'"Only Off Your Plate"',pep:3,flavor:['sizzle'],power:0,hits:0,
   target:'ally',tags:[],composure:0,
   effects:[{op:'heal',pct:.30,to:'target'},{op:'heal',pct:.30,to:'self'},{op:'shield',pct:.10,to:'target'},{op:'shield',pct:.10,to:'self'},{op:'status',id:'plate_warm',to:'target'},{op:'status',id:'plate_warm',to:'self'}],line:null,
   short:'Nara and an ally each heal 30%, shield, and hit harder.',
@@ -130,3 +130,29 @@ B3_QUIRKS.belly_rub_tax={id:'belly_rub_tax',vibe:'nara_princess',name:'Belly-Rub
   desc:'When a monster hits Nara for 20% of her Max HP or more with no shield in the way, the family fusses over her: 15% more Speed for 2 turns (once a round).'};
 B3_QUIRKS.allowed_on_the_couch={id:'allowed_on_the_couch',vibe:'nara_princess',name:'Allowed on the Couch',custom:'couch',n:{},
   desc:'A single buff put on Nara is copied, for half as many turns, onto the family member with the lowest HP.'};
+
+// v12.1 new moves (build v12kitsa): rows with soon:true show as SOON on the Vibes page and cannot be used until a later part writes their rules (effects and power).
+B3_SKILLS.clingy_shin_lean={id:'clingy_shin_lean',vibe:'nara_pup',slot:'s1',name:'Clingy Shin-Lean',pep:2,flavor:['drench'],power:0,hits:0,
+  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Light hit. Pulls an ally up, Evasion for both.',
+  desc:'Nara leans on an ally\u2019s legs and flicks a wet paw at a monster: a light Drench hit, the ally moves 15 ticks up the turn bar, and the ally and Nara get 20% more Evasion for 2 turns.'};
+B3_SKILLS.doorbell_panic_bark={id:'doorbell_panic_bark',vibe:'nara_pup',slot:'s4',name:'Doorbell Panic Bark',pep:4,flavor:['racket'],power:0,hits:0,
+  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Heavy hit. Pushes the monster far back.',
+  desc:'Nara hears a phantom doorbell and barks in a panic: a heavy Racket hit that pushes the monster 25 ticks back, and puts Drenched back on if it sets off a Detonation.'};
+B3_SKILLS.backyard_squirrel_lunge={id:'backyard_squirrel_lunge',vibe:'nara_guard',slot:'s1',name:'Backyard Squirrel Lunge',pep:2,flavor:['clobber'],power:0,hits:0,
+  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Hit. Pulls a back foe forward, marks it My Toy.',
+  desc:'Nara bounds across the grass: a standard Clobber hit on any monster that pulls a back-row monster to the front and marks it My Toy.'};
+B3_SKILLS.porch_rail_perimeter_bark={id:'porch_rail_perimeter_bark',vibe:'nara_guard',slot:'s4',name:'Porch-Rail Perimeter Bark',pep:4,flavor:['clobber','racket'],power:0,hits:0,
+  target:'foe_row',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Row hit. Slows the row, then counter-bites.',
+  desc:'Nara paces the porch barking: a standard Clobber and Racket hit on a row that cuts Speed by 15% for 2 turns and puts Nara in a counter-bite stance for 2 turns.'};
+B3_SKILLS.floor_kibble_nose_shove={id:'floor_kibble_nose_shove',vibe:'nara_princess',slot:'s1',name:'Floor-Kibble Nose Shove',pep:2,flavor:['racket'],power:0,hits:0,
+  target:'foe',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Hit. Lowers Defense, moves a debuff over.',
+  desc:'Nara nudges a plain bowl of kibble into the monster\u2019s shins: a standard Racket hit that cuts Defense by 20% for 2 turns and moves 1 debuff from Nara onto the monster.'};
+B3_SKILLS.velvet_cushion_claim={id:'velvet_cushion_claim',vibe:'nara_princess',slot:'s4',name:'Velvet-Cushion Claim',pep:4,flavor:['support'],power:0,hits:0,
+  target:'family',tags:[],composure:0,effects:[],line:null,soon:true,
+  short:'Party gets Speed and Crit. Clears Slow, Fatigue.',
+  desc:'Nara circles the best sofa cushion three times and curls up: the family gets 15% more Speed and Crit Rate for 2 turns and loses Slow and Fatigue.'};

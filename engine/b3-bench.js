@@ -431,7 +431,7 @@ async function bngRun(id,withReport) {   // withReport (movebench14, tools/moveb
 // The animations the golden record covers: every family move, every monster attack with a video or a wind-up, every wind-up alone, every body state that has a video.
 function bngIds() {
   const ids=[];
-  for(const S of Object.values(B3_SKILLS)) if(S.vibe&&B3_VIBES[S.vibe]) ids.push('move:'+S.id);
+  for(const S of Object.values(B3_SKILLS)) if(!S.soon&&S.vibe&&B3_VIBES[S.vibe]) ids.push('move:'+S.id);
   for(const f of Object.values(B3_FOES)) for(const a of f.acts) { if(a.hits==='attacker') continue;
     if(msClipOf('act:'+f.id+':'+a.id)||msWindClip(f.id,a.id)) ids.push('act:'+f.id+':'+a.id);
     if(msWindClip(f.id,a.id)&&bnParse('wind:'+f.id+':'+a.id)) ids.push('wind:'+f.id+':'+a.id); }

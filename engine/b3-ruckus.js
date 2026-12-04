@@ -36,7 +36,7 @@ function b3RuckusMix(F,c,a,t,fl,hot) {
 }
 
 // ---------- The spends ----------
-const B3_RK_SLOT={s1:1,s2:2,cap:3};
+const B3_RK_SLOT={s1:1,s2:2,s3:3,s4:4,cap:5};
 const b3RuckusName=kind=>kind==='full'?'Family Ruckus':'Double Team';   // the names the player sees (b3look: Tom's words of 11-22, the menu's)
 const b3RuckusCost=kind=>kind==='full'?B3_RULES.ruckus.full:B3_RULES.ruckus.doubleTeam;
 // The choices a Ruckus move may take: a move aimed at a monster or a family member (Baby-Wipe Swipe) is only ever used on a monster here.

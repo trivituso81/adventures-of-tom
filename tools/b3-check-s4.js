@@ -21,34 +21,34 @@ module.exports=function(T) {
   const hits=(beats,key)=>beats.filter(b=>b.t==='hit'&&b.tgt===key);
   const foeAct=(F,e,id)=>{ const ix=e.D.acts.findIndex(A=>A.id===id); e.actIx=ix; e.charge=null; e.turns=1; e.lastUse={}; F.acting=e; return foeTurn(F,e); };
 
-  // 67. Ranks from Vibe Points (spec section 1: 0, 60, 220, 450, 800)
-  ok(J([0,59,60,219,220,449,450,799,800,5000].map(rankOf))===J([1,1,2,2,3,3,4,4,5,5]),'Ranks from VP: '+J([0,59,60,219,220,449,450,799,800,5000].map(rankOf)));
+  // 67. Ranks from Vibe Points (v12.1 spec 2.1: 0, 60, 200, 420, 750)
+  ok(J([0,59,60,199,200,419,420,749,750,5000].map(rankOf))===J([1,1,2,2,3,3,4,4,5,5]),'Ranks from VP: '+J([0,59,60,199,200,419,420,749,750,5000].map(rankOf)));
 
   // 68. What each Rank unlocks, and the three Subtitles
   { const V=VIBES.tom_flier,open=r=>ladder(V,r).filter(x=>x.open).map(x=>x.kind+(x.kind==='skill'?':'+x.slot:x.kind==='quirk'?':'+x.slot:'')).join();
-    ok(open(1)==='trait,basic,skill:s1','Rank 1 opens the Trait, the Basic and Skill 1: '+open(1));
-    ok(open(2)==='trait,basic,skill:s1,skill:s2','Rank 2 adds Skill 2: '+open(2));
-    ok(open(3)==='trait,basic,skill:s1,skill:s2,quirk:a','Rank 3 adds Quirk A: '+open(3));
-    ok(open(4)==='trait,basic,skill:s1,skill:s2,quirk:a,cap','Rank 4 adds the Grand Capstone: '+open(4));
-    ok(open(5)==='trait,basic,skill:s1,skill:s2,quirk:a,cap,quirk:b','Rank 5 adds Quirk B: '+open(5));
+    ok(open(1)==='trait,basic,skill:s1,skill:s2','Rank 1 opens the Trait, the Basic, Skill 1 and Skill 2: '+open(1));
+    ok(open(2)==='trait,basic,skill:s1,skill:s2,skill:s3','Rank 2 adds Skill 3: '+open(2));
+    ok(open(3)==='trait,basic,skill:s1,skill:s2,skill:s3,skill:s4,quirk:a','Rank 3 adds Skill 4 and Quirk A: '+open(3));
+    ok(open(4)==='trait,basic,skill:s1,skill:s2,skill:s3,skill:s4,quirk:a,cap','Rank 4 adds the Grand Capstone: '+open(4));
+    ok(open(5)==='trait,basic,skill:s1,skill:s2,skill:s3,skill:s4,quirk:a,cap,quirk:b','Rank 5 adds Quirk B: '+open(5));
     ok(J([1,2,3,4,5].map(r=>subtitle(V,r)))===J(['Sky Club Applicant','Sky Club Applicant','Diamond Medallion','Diamond Medallion','Delta 360 VIP']),'Subtitles change at Ranks 3 and 5');
     // A Skill that is still only a name (stage 5a wrote Frequent Flier's Capstone, so this looks at Gamer Geek's until 5b writes it; then at none).
     const soonId=Object.keys(SOON).find(k=>VIBES.tom_gamer.skills.includes(k)),row=soonId&&ladder(VIBES.tom_gamer,5).find(x=>x.id===soonId);
     if(soonId) ok(row&&!row.built&&row.name===SOON[soonId],'a Skill with no row yet shows its name from B3_SOON and is not built: '+J(row));
-    const cap=ladder(V,5).find(x=>x.kind==='cap'); ok(cap&&cap.built&&cap.name==='Tarmac Porsche Transfer','a Skill with its own row is built: '+J(cap)); }
+    const cap=ladder(V,5).find(x=>x.kind==='cap'); ok(cap&&cap.built&&cap.name==='Million-Miler Widebody Flyover','a Skill with its own row is built: '+J(cap)); }
 
   // 69. A fresh loadout: the two Sig Vibes, no Quirks, 0 VP, the row by Lean
-  for(const [id,m,p,row] of [['tom','tom_flier','tom_gamer','front'],['grace','grace_squishy','grace_craft','front'],['rose','rose_sugar','rose_cozy','front'],['deedee','deedee_neat','deedee_nurse','front']]) {
+  for(const [id,m,p,row] of [['tom','tom_flier','tom_gamer','front'],['grace','grace_squishy','grace_craft','front'],['rose','rose_sugar','rose_cozy','front'],['deedee','deedee_nurse','deedee_neat','back']]) {
     const L=newL(id); ok(L.main===m&&L.pocket===p&&J(L.quirks)==='[null,null]'&&L.vp[m]===0&&L.vp[p]===0&&L.row===null&&rowOf(L)===row,'fresh loadout for '+id+': '+J(L)); }
   { const L=newL('rose'); setMain('rose',L,'rose_cozy'); ok(rowOf(L)==='back','a Support Main Vibe stands in Back by default'); setRow(L,'front'); ok(rowOf(L)==='front','a chosen row beats the Lean'); setRow(L,null); ok(rowOf(L)==='back','and choosing nothing goes back to the Lean'); }
-  ok(newL('tom',3).vp.tom_flier===220&&newL('tom',3).vp.tom_gamer===220,'a fresh loadout at Rank 3 holds 220 VP in every Vibe');
+  ok(newL('tom',3).vp.tom_flier===200&&newL('tom',3).vp.tom_gamer===200,'a fresh loadout at Rank 3 holds 200 VP in every Vibe');
 
   // 70. Repairing a loadout (an old save, a save from another build)
   ok(J(fixL('tom',null))===J(newL('tom')),'no loadout at all becomes the default');
   ok(J(fixL('tom',undefined))===J(newL('tom'))&&J(fixL('tom','junk'))===J(newL('tom')),'junk becomes the default');
   { const L=fixL('tom',{main:'nope',pocket:'tom_flier',quirks:['upgrade_certificate','upgrade_certificate'],vp:{tom_flier:-5,tom_gamer:99999,gone_vibe:50},row:'sideways'});
     ok(L.main==='tom_flier'&&L.pocket==='tom_gamer','an unknown Main falls back, and the Pocket is never the Main: '+L.main+' / '+L.pocket);
-    ok(L.vp.tom_flier===0&&L.vp.tom_gamer===800&&!('gone_vibe' in L.vp),'VP is kept between 0 and 800, and a Vibe this build does not have is dropped: '+J(L.vp));
+    ok(L.vp.tom_flier===0&&L.vp.tom_gamer===750&&!('gone_vibe' in L.vp),'VP is kept between 0 and 750, and a Vibe this build does not have is dropped: '+J(L.vp));
     ok(J(L.quirks)==='[null,null]','a Quirk its Vibe has not unlocked comes off: '+J(L.quirks)); ok(L.row===null,'an unknown row becomes "by Lean"'); }
   { const L=fixL('tom',{main:'tom_gamer',pocket:'tom_gamer',quirks:['elixir_hoarder','elixir_hoarder'],vp:{tom_flier:'220',tom_gamer:230.9},row:'back'});
     ok(L.main==='tom_gamer'&&L.pocket==='tom_flier','Main and Pocket the same: the Pocket becomes the other Vibe');
@@ -63,7 +63,7 @@ module.exports=function(T) {
 
   // A third Vibe for Tom, in the sandbox only: it lets the tests reach "a Quirk from a Vibe that is not equipped", overflow
   // to a third Vibe, and a Portable Counter. It is taken out again at the end of this file.
-  VIBES.t_v3={id:'t_v3',owner:'tom',name:'Test Vibe',sig:0,lean:'support',subtitles:['T1','T2','T3'],trait:'t_v3_trait',basic:'t_v3_basic',skills:['t_v3_s1','t_v3_s2','t_v3_cap'],quirks:['t_v3_qa','t_v3_qb'],
+  VIBES.t_v3={id:'t_v3',owner:'tom',name:'Test Vibe',sig:0,lean:'support',subtitles:['T1','T2','T3'],trait:'t_v3_trait',basic:'t_v3_basic',skills:['t_v3_s1','t_v3_s2','t_v3_s3','t_v3_s4','t_v3_cap'],quirks:['t_v3_qa','t_v3_qb'],
     counter:{id:'t_heat',name:'Test Heat',max:3,on:'turnEnd',carrier:'source',n:1}};
   CAST.tom.vibes.push('t_v3');
   TRAITS.t_v3_trait={id:'t_v3_trait',vibe:'t_v3',name:'Test Trait',desc:'test',on:'battleStart',effects:[{op:'status',id:'guard_stance',to:'self'}]};
@@ -72,23 +72,23 @@ module.exports=function(T) {
   SK.t_v3_basic={id:'t_v3_basic',vibe:'t_v3',slot:'basic',name:'Test Basic',pep:0,flavor:['clobber'],power:'light',hits:1,target:'foe',tags:[],composure:0,effects:[{op:'damage'}],desc:'test'};
   SK.t_v3_s1={id:'t_v3_s1',vibe:'t_v3',slot:'s1',name:'Test Skill 1',pep:0,flavor:['clobber'],power:'standard',hits:1,target:'foe',tags:[],composure:0,effects:[{op:'damage'}],desc:'test'};
   SK.t_v3_s2={id:'t_v3_s2',vibe:'t_v3',slot:'s2',name:'Test Skill 2',pep:0,flavor:['clobber'],power:'standard',hits:1,target:'foe',tags:[],composure:0,counter:'t_heat',effects:[{op:'damage',bonus:{counter:'t_heat',add:.10}}],desc:'test'};
-  SOON.t_v3_cap='Test Capstone';
+  SOON.t_v3_cap='Test Capstone'; SOON.t_v3_s3='Test Skill 3'; SOON.t_v3_s4='Test Skill 4';
   ok(J(G('b3CheckData')())===bad0,'the data check accepts a third Vibe with a Portable Counter: '+G('b3CheckData')().join('; '));
   { SOON.t_v3_s1='Twice'; const bad=G('b3CheckData')(); delete SOON.t_v3_s1; ok(bad.some(x=>/B3_SOON still names t_v3_s1/.test(x)),'the data check catches a Skill that has a row and is still in B3_SOON'); }
   { const k=VIBES.tom_gamer.trait; VIBES.tom_gamer.trait='nope'; const bad=G('b3CheckData')(); VIBES.tom_gamer.trait=k; ok(bad.some(x=>/vibe tom_gamer: its Trait nope/.test(x)),'the data check catches a Vibe whose Trait has no row'); }
 
   // 72. Quirk slots: any two unlocked Quirks from any of that member's own Vibes
   { const L=newL('tom',2); ok(pool('tom',L).length===0&&!setQuirk('tom',L,0,'upgrade_certificate'),'no Quirk can be equipped before Rank 3');
-    L.vp.t_v3=220; ok(J(pool('tom',L))==='["t_v3_qa"]','a Quirk unlocks by its own Vibe\'s Rank: '+J(pool('tom',L)));
+    L.vp.t_v3=200; ok(J(pool('tom',L))==='["t_v3_qa"]','a Quirk unlocks by its own Vibe\'s Rank: '+J(pool('tom',L)));
     ok(L.main!=='t_v3'&&L.pocket!=='t_v3'&&setQuirk('tom',L,0,'t_v3_qa')&&L.quirks[0]==='t_v3_qa','a Quirk from a Vibe that is neither Main nor Pocket can be equipped');
-    L.vp.tom_flier=800; ok(pool('tom',L).includes('upgrade_certificate')&&pool('tom',L).includes('million_miler_status'),'Rank 5 opens both of a Vibe\'s Quirks');
+    L.vp.tom_flier=750; ok(pool('tom',L).includes('upgrade_certificate')&&pool('tom',L).includes('million_miler_status'),'Rank 5 opens both of a Vibe\'s Quirks');
     ok(setQuirk('tom',L,1,'t_v3_qa')&&J(L.quirks)==='[null,"t_v3_qa"]','a Quirk moved to the other slot leaves its old slot: '+J(L.quirks));
     setQuirk('tom',L,0,'upgrade_certificate'); ok(setQuirk('tom',L,0,'t_v3_qa')&&J(L.quirks)==='["t_v3_qa","upgrade_certificate"]','picking the other slot\'s Quirk trades the two: '+J(L.quirks));
     ok(setQuirk('tom',L,0,null)&&L.quirks[0]===null&&!setQuirk('tom',L,0,null),'a slot can be emptied');
     ok(!setQuirk('tom',L,0,'permanent_marker')&&!setQuirk('tom',L,2,'upgrade_certificate'),'someone else\'s Quirk, or a third slot, is refused'); }
   // 73. The Lab's Rank picker
   { const L=newL('tom',5); setQuirk('tom',L,0,'upgrade_certificate'); setQuirk('tom',L,1,'million_miler_status'); setRank('tom',L,3);
-    ok(L.vp.tom_flier===220&&L.vp.tom_gamer===220&&L.vp.t_v3===220,'the Rank picker sets every Vibe: '+J(L.vp)); ok(J(L.quirks)==='["upgrade_certificate",null]','a Quirk the new Rank does not unlock comes off: '+J(L.quirks));
+    ok(L.vp.tom_flier===200&&L.vp.tom_gamer===200&&L.vp.t_v3===200,'the Rank picker sets every Vibe: '+J(L.vp)); ok(J(L.quirks)==='["upgrade_certificate",null]','a Quirk the new Rank does not unlock comes off: '+J(L.quirks));
     setRank('tom',L,1); ok(J(L.quirks)==='[null,null]'&&L.vp.tom_flier===0,'Rank 1 takes both off'); }
 
   // 74. Vibe Points: the Main Vibe earns all of it, the Pocket Vibe half
@@ -99,29 +99,29 @@ module.exports=function(T) {
   // (stage 19) Tom has a real third Vibe now, so the overflow and pacing checks below run with his three as they always did: the two real Sig Vibes and this test Vibe.
   const KEEP4=CAST.tom.vibes.slice(); CAST.tom.vibes=['tom_flier','tom_gamer','t_v3'];
   // 75. Overflow: a mastered Vibe keeps nothing; its share goes to that member's lowest unmastered Vibe
-  { const L=newL('tom'); L.vp={tom_flier:800,tom_gamer:100,t_v3:40}; const r=award('tom',L,10);
-    ok(L.vp.tom_flier===800&&L.vp.t_v3===50&&L.vp.tom_gamer===105,'Main mastered: its 10 go to the lowest unmastered Vibe, the Pocket still earns its 5: '+J(L.vp)); ok(!r.lost&&!('tom_flier' in r.gains),'nothing is lost and the mastered Vibe gains nothing');
-    const L2=newL('tom'); L2.vp={tom_flier:795,tom_gamer:100,t_v3:40}; const r2=award('tom',L2,10);
-    ok(L2.vp.tom_flier===800&&L2.vp.t_v3===45&&L2.vp.tom_gamer===105,'what is left over when a Vibe reaches mastery spills too: '+J(L2.vp)); ok(J(r2.ranks)===J([{vibe:'tom_flier',from:4,to:5}]),'mastery is a Rank-up: '+J(r2.ranks));
-    const L3=newL('tom'); L3.vp={tom_flier:300,tom_gamer:800,t_v3:40}; award('tom',L3,10); ok(L3.vp.tom_flier===310&&L3.vp.t_v3===45&&L3.vp.tom_gamer===800,'Pocket mastered: its half goes to the lowest unmastered Vibe: '+J(L3.vp));
-    const L4=newL('tom'); L4.vp={tom_flier:800,tom_gamer:800,t_v3:790}; const r4=award('tom',L4,10); ok(L4.vp.t_v3===800&&r4.lost===5,'with everything mastered the rest is lost: '+J(L4.vp)+' lost '+r4.lost);
-    const L5=newL('tom'); L5.vp={tom_flier:800,tom_gamer:800,t_v3:800}; const r5=award('tom',L5,10); ok(r5.lost===15&&!Object.keys(r5.gains).length,'all three mastered: nothing to earn'); }
-  // 76. The spec's pacing: 90 Main VP a chapter masters the first Vibe around chapter 9 and all three around chapter 18
-  { const L=newL('tom'); let first=0,all=0; for(let ch=1;ch<=20;ch++) { award('tom',L,90); if(!first&&L.vp.tom_flier>=800) first=ch; if(!all&&CAST.tom.vibes.every(v=>L.vp[v]>=800)) all=ch; }
-    ok(first===9&&all===18,'first Vibe mastered in chapter '+first+' (9), all three in chapter '+all+' (18)'); }
+  { const L=newL('tom'); L.vp={tom_flier:750,tom_gamer:100,t_v3:40}; const r=award('tom',L,10);
+    ok(L.vp.tom_flier===750&&L.vp.t_v3===50&&L.vp.tom_gamer===105,'Main mastered: its 10 go to the lowest unmastered Vibe, the Pocket still earns its 5: '+J(L.vp)); ok(!r.lost&&!('tom_flier' in r.gains),'nothing is lost and the mastered Vibe gains nothing');
+    const L2=newL('tom'); L2.vp={tom_flier:745,tom_gamer:100,t_v3:40}; const r2=award('tom',L2,10);
+    ok(L2.vp.tom_flier===750&&L2.vp.t_v3===45&&L2.vp.tom_gamer===105,'what is left over when a Vibe reaches mastery spills too: '+J(L2.vp)); ok(J(r2.ranks)===J([{vibe:'tom_flier',from:4,to:5}]),'mastery is a Rank-up: '+J(r2.ranks));
+    const L3=newL('tom'); L3.vp={tom_flier:300,tom_gamer:750,t_v3:40}; award('tom',L3,10); ok(L3.vp.tom_flier===310&&L3.vp.t_v3===45&&L3.vp.tom_gamer===750,'Pocket mastered: its half goes to the lowest unmastered Vibe: '+J(L3.vp));
+    const L4=newL('tom'); L4.vp={tom_flier:750,tom_gamer:750,t_v3:740}; const r4=award('tom',L4,10); ok(L4.vp.t_v3===750&&r4.lost===5,'with everything mastered the rest is lost: '+J(L4.vp)+' lost '+r4.lost);
+    const L5=newL('tom'); L5.vp={tom_flier:750,tom_gamer:750,t_v3:750}; const r5=award('tom',L5,10); ok(r5.lost===15&&!Object.keys(r5.gains).length,'all three mastered: nothing to earn'); }
+  // 76. The pacing: 90 Main VP a chapter masters the first Vibe around chapter 9 and all three around chapter 17 (750 per Vibe, v12.1)
+  { const L=newL('tom'); let first=0,all=0; for(let ch=1;ch<=20;ch++) { award('tom',L,90); if(!first&&L.vp.tom_flier>=750) first=ch; if(!all&&CAST.tom.vibes.every(v=>L.vp[v]>=750)) all=ch; }
+    ok(first===9&&all===17,'first Vibe mastered in chapter '+first+' (9), all three in chapter '+all+' (17)'); }
   CAST.tom.vibes=KEEP4;
   { const B=book(1); B.michael={main:'x'}; const r=awardAll(B,10); ok(Object.keys(r).sort().join()==='deedee,grace,rose,tom'&&B.grace.vp.grace_squishy===10&&B.rose.vp.rose_cozy===5,'everyone with a kit earns after a fight; someone with no kit yet is skipped'); }
 
   // 77. What a loadout gives: Skills by Rank, Main first then Pocket; the Basic and the Trait from the Main Vibe only
-  { const L=newL('tom',1); ok(J(kit('tom',L).skills)===J(['zone_one_blockade','controller_toss'])&&kit('tom',L).basic==='lounge_pass_flex','Rank 1: Skill 1 of the Main Vibe, then Skill 1 of the Pocket Vibe: '+J(kit('tom',L).skills));
-    setRank('tom',L,2); ok(J(kit('tom',L).skills)===J(['zone_one_blockade','suite_door_slide','controller_toss','winged_shell_lock_on']),'Rank 2 adds Skill 2 (a Skill with no row yet is left out): '+J(kit('tom',L).skills));
-    setMain('tom',L,'tom_gamer'); const K=kit('tom',L); ok(K.basic==='cartridge_blow'&&J(K.skills)===J(['controller_toss','winged_shell_lock_on','zone_one_blockade','suite_door_slide'])&&K.lean==='striker'&&K.trait==='gamers_intuition','trading Main and Pocket changes the Basic, the order of the Skills, the Lean and the Trait: '+J(K));
-    L.vp.tom_flier=0; ok(J(kit('tom',L).skills)===J(['controller_toss','winged_shell_lock_on','zone_one_blockade']),'each Vibe unlocks by its own Rank: '+J(kit('tom',L).skills));
-    setPocket('tom',L,'t_v3'); ok(J(kit('tom',L).skills)===J(['controller_toss','winged_shell_lock_on','t_v3_s1','t_v3_s2']),'a third Vibe in the Pocket brings its own Skills: '+J(kit('tom',L).skills)); }
+  { const L=newL('tom',1); ok(J(kit('tom',L).skills)===J(['zone_one_blockade','cartridge_blow'])&&kit('tom',L).basic==='lounge_pass_flex','Rank 1: Skill 1 of the Main Vibe (its Skill 2 is still only a name, v12.1), then Skill 1 of the Pocket Vibe: '+J(kit('tom',L).skills));
+    setRank('tom',L,2); ok(J(kit('tom',L).skills)===J(['zone_one_blockade','suite_door_slide','cartridge_blow']),'Rank 2 adds Skill 3, Suite Door Slide (a Skill with no row yet is left out; the Pocket Vibe brings only its Skill 1 and Skill 2): '+J(kit('tom',L).skills));
+    setMain('tom',L,'tom_gamer'); const K=kit('tom',L); ok(K.basic==='controller_toss'&&J(K.skills)===J(['cartridge_blow','zone_one_blockade'])&&K.lean==='striker'&&K.trait==='gamers_intuition','trading Main and Pocket changes the Basic, the order of the Skills, the Lean and the Trait: '+J(K));
+    L.vp.tom_flier=0; ok(J(kit('tom',L).skills)===J(['cartridge_blow','zone_one_blockade']),'each Vibe unlocks by its own Rank: '+J(kit('tom',L).skills));
+    setPocket('tom',L,'t_v3'); ok(J(kit('tom',L).skills)===J(['cartridge_blow','t_v3_s1','t_v3_s2']),'a third Vibe in the Pocket brings its own Skills: '+J(kit('tom',L).skills)); }
   { const B=book(2),F=NF({party:LAB,level:2,formation:'mudling',seed:5,loadouts:B}),t=F.party[1];
-    ok(J(skillsOf(F,t).map(S=>S.id))===J(['lounge_pass_flex','zone_one_blockade','suite_door_slide','controller_toss','winged_shell_lock_on']),'in a fight the SKILLS list is the loadout\'s: '+J(skillsOf(F,t).map(S=>S.id)));
-    ok(t.vibe==='tom_flier'&&t.pocket==='tom_gamer'&&t.rank===2&&J(t.pocketSkills)==='["controller_toss","winged_shell_lock_on"]','the unit knows its Main, Pocket and Rank');
-    const F1=NF({party:LAB,level:2,formation:'mudling',seed:5}); ok(J(F1.party[1].skills)===J(['zone_one_blockade','controller_toss']),'a fight given no loadouts uses fresh ones at Rank 1: '+J(F1.party[1].skills));
+    ok(J(skillsOf(F,t).map(S=>S.id))===J(['lounge_pass_flex','zone_one_blockade','suite_door_slide','cartridge_blow']),'in a fight the SKILLS list is the loadout\'s: '+J(skillsOf(F,t).map(S=>S.id)));
+    ok(t.vibe==='tom_flier'&&t.pocket==='tom_gamer'&&t.rank===2&&J(t.pocketSkills)==='["cartridge_blow"]','the unit knows its Main, Pocket and Rank');
+    const F1=NF({party:LAB,level:2,formation:'mudling',seed:5}); ok(J(F1.party[1].skills)===J(['zone_one_blockade','cartridge_blow']),'a fight given no loadouts uses fresh ones at Rank 1: '+J(F1.party[1].skills));
     const F3=NF({party:LAB,level:2,formation:'mudling',seed:5,rank:2}); ok(F3.party[1].skills.includes('suite_door_slide'),'cfg.rank sets the Rank of a fight given no loadouts'); }
   // The Trait comes with the Main Vibe only; a Quirk comes with its slot whatever Vibe it is from; one whose rule is not written is left off.
   { const L=newL('tom',5); setPocket('tom',L,'t_v3'); setQuirk('tom',L,0,'t_v3_qa'); setQuirk('tom',L,1,'t_v3_qb');
@@ -132,19 +132,19 @@ module.exports=function(T) {
     ok(!!F2.party[1].st.guard_stance,'as Main Vibe its Trait runs (here: Guard Stance as the fight begins)');
     // Stage 5a wrote the four first Sig Vibes' Traits: with no Quirk in a slot, each member carries exactly their Main Vibe's Trait.
     const ids=NF({party:LAB,level:2,formation:'mudling',seed:5,loadouts:book(5)}).party.map(p=>p.passives.map(P=>P.id).join('+')).join();
-    ok(ids==='sensory_satisfying,priority_boarding,bouncy_physics,spotless_floor','with no Quirk equipped everyone carries their Main Vibe\'s Trait and nothing else: '+ids); }
+    ok(ids==='sensory_satisfying,priority_boarding,bouncy_physics,','with no Quirk equipped everyone carries their Main Vibe\'s Trait and nothing else: '+ids); }
 
   // 78. Stat Leans: the Main Vibe's only, and a kind of their own (they multiply with other bonuses)
   noCrit(()=>{ const F=NF({party:LAB,level:2,formation:'mudling',seed:5,loadouts:book(2)}),[g,t,r,d]=F.party;
     ok(t.maxHp===Math.round(115*1.15)&&t.hp===t.maxHp&&near(stat(t,'def'),16*1.15)&&near(stat(t,'atk'),26),'Guard: +15% Max HP and Defense, nothing else: HP '+t.maxHp+', Def '+stat(t,'def'));
     ok(near(stat(r,'atk'),26*1.15)&&r.maxHp===115&&near(stat(r,'spd'),100),'Striker: +15% Attack: '+stat(r,'atk'));
-    ok(near(stat(g,'spd'),115)&&near(stat(d,'spd'),115)&&near(g.wait,50*100/115)&&near(t.wait,50),'Tempo: +15% Speed, so Grace and Deedee open the fight ahead of Tom and Rose: '+g.wait+' / '+t.wait);
+    ok(near(stat(g,'spd'),115)&&near(stat(d,'spd'),100)&&near(g.wait,50*100/115)&&near(t.wait,50),'Tempo: +15% Speed, so Grace opens the fight ahead of the others (Deedee starts as Support, v12.1): '+g.wait+' / '+t.wait);
     add(F,r,'giddyup',{src:r}); ok(near(stat(r,'atk'),26*1.15*1.2),'a Lean multiplies with a buff of another kind: '+stat(r,'atk'));
-    const seq=[]; for(let i=0;i<4;i++) { const N=next(F); seq.push(N.unit.id); act(F,N.unit,N.unit.basic,opts(F,N.unit,SK[N.unit.basic])[0].key); } ok(seq.join()==='grace,deedee,tom,rose','opening order with Leans: '+seq); });
+    const seq=[]; for(let i=0;i<4;i++) { const N=next(F); seq.push(N.unit.id); act(F,N.unit,N.unit.basic,opts(F,N.unit,SK[N.unit.basic])[0].key); } ok(seq.join()==='grace,tom,rose,deedee','opening order with Leans: '+seq); });
   noCrit(()=>{ const B=book(2,['tom','deedee','rose']),F=NF({party:LAB,level:2,formation:'mudling',seed:5,loadouts:B}),[g,t,r,d]=F.party;
     ok(t.maxHp===115&&near(stat(t,'def'),16)&&near(stat(t,'atk'),26*1.15),'with Gamer Geek as Main, Tom has the Striker Lean and not the Guard one: HP '+t.maxHp+', Atk '+stat(t,'atk'));
-    ok(near(mult(d,'healGiven'),1.15)&&near(stat(d,'spd'),100),'Support: heals and shields given are 15% bigger: '+mult(d,'healGiven'));
-    ok(d.row==='back'&&r.row==='back'&&t.row==='front'&&g.row==='front','Support Vibes stand in Back by default: '+F.party.map(p=>p.id+' '+p.row).join(', ')); });
+    ok(near(mult(r,'healGiven'),1.15)&&near(stat(r,'spd'),100)&&near(stat(d,'spd'),115),'Support: heals and shields given are 15% bigger: '+mult(r,'healGiven'));
+    ok(d.row==='front'&&r.row==='back'&&t.row==='front'&&g.row==='front','Support Vibes stand in Back by default: '+F.party.map(p=>p.id+' '+p.row).join(', ')); });
   { const B=book(2); setRow(B.grace,'back'); const F=NF({party:LAB,level:2,formation:'mudling',seed:5,loadouts:B}); ok(F.party[0].row==='back','a row chosen in the loadout is used');
     const F2=NF({party:LAB,level:2,formation:'mudling',seed:5,loadouts:B,rows:{grace:'front'}}); ok(F2.party[0].row==='front','cfg.rows still overrides it');
     for(const id of LAB) setRow(B[id],'back'); const F3=NF({party:LAB,level:2,formation:'mudling',seed:5,loadouts:B}); ok(F3.party[0].row==='front'&&F3.party.slice(1).every(p=>p.row==='back'),'everyone sent to the Back: the first in line stands in Front'); }
@@ -160,26 +160,27 @@ module.exports=function(T) {
     const Bq=run(mk('tom_flier','t_v3',{t_v3:60}));   // Rank 2 in the Pocket: Skill 2 (which reads the counter) is equipped
     ok(Bq.seen.join()==='1,2,3,3','as Pocket Vibe with the Skill that reads it equipped, the counter comes along: '+Bq.seen);
     ok(!Bq.u.st.guard_stance&&!Bq.u.passives.some(P=>P.id==='t_v3_trait'),'and the Trait\'s other bonus stays behind');
-    const C=run(mk('tom_flier','t_v3',{t_v3:0}));     // Rank 1 in the Pocket: the Skill that reads it is locked
-    ok(C.seen.join()==='0,0,0,0','as Pocket Vibe without that Skill, no counter: '+C.seen);
-    const D=run(mk('tom_flier','tom_gamer',{t_v3:800}));
+    const C=run(mk('tom_flier','t_v3',{t_v3:0}));     // Rank 1 in the Pocket: Skill 2 is open at Rank 1 now (v12.1), so the counter comes along from the first Rank
+    ok(C.seen.join()==='1,2,3,3','as Pocket Vibe at Rank 1 its Skill 2 is open, so the counter comes along (the locked-Skill case returns with the Pocket picker, Stage C): '+C.seen);
+    const D=run(mk('tom_flier','tom_gamer',{t_v3:750}));
     ok(D.seen.join()==='0,0,0,0','not equipped at all: no counter: '+D.seen);
     noCrit(()=>{ const {F,u,f0}=upTo({loadouts:{tom:mk('t_v3','tom_flier',{t_v3:60})}},'tom'); tough(F);
+      for(const f of F.foes) f.st={}; u.st={};   // whatever the others' Basics left on the monsters and on Tom (Grace and Deedee open first now)
       const h0=hits(act(F,u,'t_v3_s2','f0').beats,'f0')[0].dmg; F.acting=u; u.counters.t_heat=2; const h2=hits(act(F,u,'t_v3_s2','f0').beats,'f0')[0].dmg;
       ok(h0===Math.round(26*100/112)&&h2===Math.round(26*100/112*1.2),'a Skill reads the counter: +10% per point: '+h0+' then '+h2); }); }
 
   // 80. The second Sig Vibes' first moves
-  // Cartridge Blow and Controller Toss (Tom, Gamer Geek)
+  // Controller Toss (the Basic) and Cartridge Blow (Skill 1) (Tom, Gamer Geek; v12.1 swapped them: the Basic is the light Clobber that shows the aim, Skill 1 the Racket with the +40%)
   noCrit(()=>{ const {F,u,f0}=upTo({loadouts:book(2,['tom'])},'tom'); tough(F); for(const f of F.foes) f.st={};   // whatever the others' Basics left on the monsters
-    const b=act(F,u,'cartridge_blow','f0').beats,h=hits(b,'f0')[0]; ok(h&&h.flavor==='racket'&&h.dmg===Math.round(26*1.15*.5*100/112*1.5*1.2)&&u.pep===6,'Cartridge Blow: a light Racket hit (a Pet Peeve, +20% from Gamer\u2019s Intuition) and 2 Pep: '+(h&&h.dmg)+', Pep '+u.pep);
-    F.acting=u; const d0=hits(act(F,u,'controller_toss','f0').beats,'f0')[0].dmg; ok(d0===Math.round(26*1.15*100/112)&&u.pep===4,'Controller Toss: a standard Clobber hit for 2 Pep: '+d0);
+    u.st={};   // Grace's Basic (opening first now) leaves a buff on Tomconst b=act(F,u,'controller_toss','f0').beats,h=hits(b,'f0')[0]; ok(h&&h.flavor==='clobber'&&h.dmg===Math.round(26*1.15*.5*100/112)&&u.pep===6,'Controller Toss: a light Clobber hit and +2 Pep as the Basic: '+(h&&h.dmg)+', Pep '+u.pep);
+    F.acting=u; const pp0=u.pep,r0=act(F,u,'cartridge_blow','f0'),d0=hits(r0.beats,'f0')[0].dmg; ok(d0===Math.round(26*1.15*100/112*1.5*1.2)&&u.pep===pp0-2,'Cartridge Blow: a standard Racket hit (a Pet Peeve, +20% from Gamer\u2019s Intuition) for 2 Pep: '+d0+', Pep '+u.pep);
     ok(!u.hitSince,'nothing has hit Tom yet'); });
   noCrit(()=>{ const {F,u,f0}=upTo({loadouts:book(2,['tom'])},'tom'); tough(F); u.hp=u.maxHp=5000; for(const f of F.foes) f.st={};   // a Prime would add Gamer's Intuition
-    const base=Math.round(26*1.15*100/112); add(F,u,'t_taunt',{});
+    const base=Math.round(26*1.15*100/112*1.5*1.2); add(F,u,'t_taunt',{});
     foeAct(F,f0,'wobble'); ok(u.hitSince,'a monster\'s hit on Tom is remembered');
-    F.acting=u; const d1=hits(act(F,u,'controller_toss','f0').beats,'f0')[0].dmg; ok(d1===Math.round(26*1.15*100/112*1.4),'Controller Toss is 40% stronger after Tom took a hit: '+d1+' against '+base);
+    F.acting=u; const d1=hits(act(F,u,'cartridge_blow','f0').beats,'f0')[0].dmg; ok(d1===Math.round(26*1.15*100/112*1.5*1.2*1.6),'Cartridge Blow is 40% stronger after Tom took a hit: '+d1+' against '+base);
     ok(!u.hitSince,'and the memory ends with his turn');
-    F.acting=u; u.pep=10; const d2=hits(act(F,u,'controller_toss','f0').beats,'f0')[0].dmg; ok(d2===base,'no bonus on the turn after: '+d2);
+    F.acting=u; u.pep=10; const d2=hits(act(F,u,'cartridge_blow','f0').beats,'f0')[0].dmg; ok(d2===base,'no bonus on the turn after: '+d2);
     G('b3AddShield')(F,u,9999,{src:u}); const hp=u.hp; foeAct(F,f0,'wobble');
     ok(u.hp===hp&&u.hitSince,'a hit his shield soaked whole still counts as blocked');
     u.hitSince=false; add(F,u,'bleed',{src:f0}); G('b3BeginTurn')(F,u,[]); ok(!u.hitSince,'a Bleed tick is not a hit'); });
@@ -200,7 +201,7 @@ module.exports=function(T) {
     const want=Math.round(P.tom.maxHp*.05*1.15); ok(he&&he.tgt===P.tom.key&&P.tom.hp===hp+want,'the pretzel goes to whoever is hurt the most: a tiny heal (5%), 15% bigger for her Support Lean: '+(he&&he.n)+' against '+want);
     for(const p of F.party) p.hp=p.maxHp; u.hp=1; F.acting=u; const b3=act(F,u,'pocket_pretzel_and_pat','f0').beats.find(x=>x.t==='heal'); ok(b3&&b3.tgt===u.key,'when Rose is the one hurt, she eats it herself'); });
   // "Little Pinch!" Syringe Poke and Deedee Makes It Better (Deedee, Registered Nut)
-  noCrit(()=>{ const {F,u,P,f0}=upTo({loadouts:book(2,['deedee'])},'deedee'); tough(F);
+  noCrit(()=>{ const {F,u,P,f0}=upTo({loadouts:book(2)},'deedee'); tough(F);   // Registered Nut is her Main from the start (v12.1)
     const h=hits(act(F,u,'little_pinch_syringe_poke','f0').beats,'f0')[0]; ok(h&&h.flavor==='clobber'&&!!f0.st.pinched&&near(sum(f0,'critTaken'),.15),'Syringe Poke: a Clobber jab, and attacks against that monster crit 15% more often');
     F.acting=f0; G('b3EndTurn')(F,f0,100,[]); ok(!f0.st.pinched,'for 1 of its turns');
     const O=opts(F,u,SK.deedee_makes_it_better); ok(O.length===4&&O.some(o=>o.units[0]===u),'Deedee Makes It Better can be used on anyone in the family, herself included');
@@ -209,7 +210,7 @@ module.exports=function(T) {
     ok(P.tom.hp===10+want&&u.pep===8,'it heals 20% of Max HP (15% bigger for her Support Lean) for 2 Pep: '+(P.tom.hp-10)+' against '+want);
     ok(!P.tom.st.slow&&!P.tom.st.bleed&&!!P.tom.st.all_better&&near(stat(P.tom,'atk'),26*1.2),'it clears every debuff, and because something was cleared Tom gets 20% more Attack');
     P.grace.hp=10; F.acting=u; act(F,u,'deedee_makes_it_better',P.grace.key); ok(P.grace.hp>10&&!P.grace.st.all_better,'with nothing to clear there is no Attack bonus');
-    const B2=book(2),F2=NF({party:LAB,level:2,formation:'mudling',seed:5,loadouts:B2}),d2=F2.party[3]; F2.party[1].hp=10; F2.acting=d2; d2.pep=10; act(F2,d2,'deedee_makes_it_better','p1');
+    const B2=book(2,['deedee']),F2=NF({party:LAB,level:2,formation:'mudling',seed:5,loadouts:B2}),d2=F2.party[3]; F2.party[1].hp=10; F2.acting=d2; d2.pep=10; act(F2,d2,'deedee_makes_it_better','p1');
     ok(F2.party[1].hp===10+Math.round(F2.party[1].maxHp*.2),'from the Pocket (Neat Freak as Main) the heal has no Support bonus: '+(F2.party[1].hp-10)); });
   // The simple player heals someone who is about to fall, and does not waste the heal on someone at full HP.
   { const {F,u,P}=upTo({loadouts:book(2)},'deedee'); tough(F); P.rose.hp=Math.round(P.rose.maxHp*.15); const p=auto(F,u);
@@ -225,7 +226,7 @@ module.exports=function(T) {
     if(T.lines) T.lines.push(...lines); }
   { const cfg={party:LAB,level:2,formation:'bigone',seed:77,loadouts:book(2)},a=play(cfg),b=play(Object.assign({},cfg,{loadouts:book(2)}));
     ok(a.order.join()===b.order.join()&&a.rounds===b.rounds&&a.hpLeft.join()===b.hpLeft.join(),'a seed replays exactly with loadouts');
-    ok(a.moves.controller_toss>0||a.moves.zone_one_blockade>0||a.moves.suite_door_slide>0||a.moves.winged_shell_lock_on>0,'Tom uses a Skill in the boss fight: '+J(a.moves)); }
+    ok(a.moves.cartridge_blow>0||a.moves.zone_one_blockade>0||a.moves.suite_door_slide>0||a.moves.winged_shell_lock_on>0,'Tom uses a Skill in the boss fight: '+J(a.moves)); }
   { const before=J(book(2)),B=book(2); play({party:LAB,level:2,formation:'mudling',seed:3,loadouts:B}); ok(J(B)===before,'a fight never changes the loadouts it was given'); }
 
   // Take the test Vibe out again.

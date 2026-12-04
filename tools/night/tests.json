@@ -190,6 +190,12 @@
    "minutes": 70
   },
   {
+   "id": "b3_migrate_test",
+   "cmd": "python3 -I tools/b3_migrate_test.py",
+   "group": "g2",
+   "minutes": 6
+  },
+  {
    "id": "board_newcard_test",
    "cmd": "python3 -I tools/board_newcard_test.py",
    "group": "g1",

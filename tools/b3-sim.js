@@ -58,7 +58,7 @@ function play(cfg,log,opt) {
         if(!pick) throw new Error(u.name+' has nothing to do');
         const r=rk?G('b3Ruckus')(F,u,rk.kind,rk.target):b3Act(F,u,pick.skill,pick.target); if(!r.ok) throw new Error('simple player picked an illegal move: '+r.why);
         beats=beats.concat(r.beats); out.moves[pick.skill]=(out.moves[pick.skill]||0)+1;
-        // A granted action (Colossal Diamond-Gold Dumpling): that family member picks a free Skill at once, before the clock moves.
+        // A granted action (Ultra-Rare Golden Squishy Share): that family member picks a free Skill at once, before the clock moves.
         while(F.grant&&!F.over) { const g=F.units.find(x=>x.key===F.grant.key),gp=(opt&&opt.rec&&G('b3Recommend')(F,g))||b3Auto(F,g); if(!gp) { F.grant=null; break; }
           const gr=b3Act(F,g,gp.skill,gp.target); if(!gr.ok) throw new Error('simple player picked an illegal free Skill: '+gr.why);
           beats=beats.concat(gr.beats); out.moves[gp.skill]=(out.moves[gp.skill]||0)+1; out.free=(out.free||0)+1;
@@ -103,6 +103,10 @@ function check() {
   // no Trait (cfg.plain in engine/b3-core.js). They keep it, so their numbers stay what they were. Stage 4's file tests real loadouts.
   const NF=cfg=>G('b3NewFight')(Object.assign({plain:true},cfg)),playPlain=(cfg,log,opt)=>play(Object.assign({plain:true},cfg),log,opt);
   const base={party:['tom','grace','rose','deedee'],level:2};
+  // v12.1 moved the starting Vibe of Deedee, Amy and Olivia (spec 1.2). The groups of stages 5 to 22 were written with the old starts, so the loadouts they build
+  // (b3NewLoadout through GL) start on those Vibes; stage 4, the Casual Mode group and the migration test use the real ones.
+  const LEGACY_MAIN={deedee:'deedee_neat',amy:'amy_fitness',olivia:'olivia_rope'};
+  const GL=name=>name==='b3NewLoadout'?((id,rank,pool,gate)=>{ const L=G('b3NewLoadout')(id,rank,pool,gate); if(LEGACY_MAIN[id]&&L.main!==LEGACY_MAIN[id]) G('b3SetMain')(id,L,LEGACY_MAIN[id]); return L; }):G(name);
   // 1. Data (before any test row is added)
   const bad=G('b3CheckData')(); ok(bad.length===0,'data check: '+bad.join('; '));
   // battleux2: every family move (and Pick-Me-Up) has its one plain line for the battle screen, 60 characters at most, no em dash.
@@ -244,7 +248,7 @@ function check() {
   // 25. An op that is not built says so
   { const {F,u}=tom0(); let msg=''; try { act(F,u,'t_unbuilt',u.key); } catch(e) { msg=e.message; } ok(/not built yet: ward/.test(msg),'unbuilt op error: '+msg); }
   // 26. Win and lose
-  { const w=playPlain({party:base.party,level:2,formation:'mudling',seed:1}); ok(w.result==='win','new1 can be won'); const l=playPlain({party:base.party,level:2,formation:'mudling',seed:1,hpPct:.02,mods:{foeHp:20}}); ok(l.result==='lose'&&l.kos===4,'a party at 2% HP against 20x monsters loses: '+l.result); }
+  { const w=playPlain({party:base.party,level:2,formation:'mudling',seed:1}); ok(w.result==='win','new1 can be won'); const l=playPlain({party:base.party,level:2,formation:'mudling',seed:1,hpPct:.02,mods:{foeHp:20}}); ok(l.result==='lose'&&l.kos===4,'a party at 2% HP against 20x monsters loses: '+l.result+' kos '+l.kos); }
   // 27. Same seed, same fight
   { const a=playPlain({party:base.party,level:2,formation:'skeeter',seed:77}),b=playPlain({party:base.party,level:2,formation:'skeeter',seed:77}); ok(a.order.join()===b.order.join()&&a.rounds===b.rounds,'a seed replays exactly'); }
   // Stage 2's groups (28 on) live in their own file.
@@ -254,56 +258,56 @@ function check() {
   // Stage 4's groups (67 on): Ranks, Vibe Points, overflow, loadouts, Leans, Portable Counters, the second Sig Vibes' first moves.
   require('./b3-check-s4.js')({G,ok,near,play,noCrit});
   // Stage 5a's groups (82 on): the Traits, Quirks and Capstones of the four first Sig Vibes, and the general pieces they needed.
-  require('./b3-check-s5.js')({G,ok,near,play,noCrit});
+  require('./b3-check-s5.js')({G:GL,ok,near,play,noCrit});
   // Stage 5b's groups (101 on): the second Sig Vibes of Tom and Grace complete (Gamer Geek, Craft Artist).
-  require('./b3-check-s5b.js')({G,ok,near,play,noCrit});
+  require('./b3-check-s5b.js')({G:GL,ok,near,play,noCrit});
   // Stage 5c's groups (114 on): Rose's Cozy Rosie and Deedee's Registered Nut complete.
-  require('./b3-check-s5c.js')({G,ok,near,play,noCrit});
+  require('./b3-check-s5c.js')({G:GL,ok,near,play,noCrit});
   // Stage 6's groups (127 on): the Family Ruckus gauge, its gains, Double Team and Full Family Ruckus.
-  require('./b3-check-s6.js')({G,ok,near,play,noCrit});
+  require('./b3-check-s6.js')({G:GL,ok,near,play,noCrit});
   // Stage 7's groups (135 on): the preview on a copy of the fight, and the recommended move.
-  require('./b3-check-s7.js')({G,ok,near,play,noCrit});
+  require('./b3-check-s7.js')({G:GL,ok,near,play,noCrit});
   // Stage 9b's groups: TNB complete (Ceramicist and Longboarder).
-  require('./b3-check-s9b.js')({G,ok,near,play,noCrit});
-  require('./b3-check-s9c.js')({G,ok,near,play,noCrit});
+  require('./b3-check-s9b.js')({G:GL,ok,near,play,noCrit});
+  require('./b3-check-s9c.js')({G:GL,ok,near,play,noCrit});
   // Stage 10's groups: Amy, Justin and Olivia complete (Fitness Queen, Classroom Boss, Basement Boss, Live Wire, Rope Champ, Working Mom).
-  require('./b3-check-s10.js')({G,ok,near,play,noCrit});
+  require('./b3-check-s10.js')({G:GL,ok,near,play,noCrit});
   // Stage 11's groups: the chapter 2 to 4 bestiary (16 monsters, three bosses), the dive, Skill Lock, ACTION! and CUT!.
-  require('./b3-check-s11.js')({G,ok,near,play,noCrit});
+  require('./b3-check-s11.js')({G:GL,ok,near,play,noCrit});
   // Stage 12's groups: the chapter 5 to 7 bestiary (stage 12a: the school, The Red Pen).
-  require('./b3-check-s12.js')({G,ok,near,play,noCrit});
+  require('./b3-check-s12.js')({G:GL,ok,near,play,noCrit});
   // Stage 13's groups: the chapter 8 to 10 and bonus bestiary (stage 13a: the car barn, Old Ironbelly).
-  require('./b3-check-s13.js')({G,ok,near,play,noCrit});
+  require('./b3-check-s13.js')({G:GL,ok,near,play,noCrit});
   // Stage 15's groups: the chapter 1 story switch (data/b3-story.js; the page side is tested by tools/b3_test.py s15).
-  require('./b3-check-s15.js')({G,ok,near,play,noCrit});
-  require('./b3-check-gear.js')({G,ok,near,play,noCrit});
+  require('./b3-check-s15.js')({G:GL,ok,near,play,noCrit});
+  require('./b3-check-gear.js')({G:GL,ok,near,play,noCrit});
   // Stage 17's groups: chapters 2 to 5 on Battle 3 (data/b3-story.js; the page side is tested by tools/ch2_b3_test.py to ch5_b3_test.py).
-  require('./b3-check-s17.js')({G,ok,near,play,noCrit});
-  require('./b3-check-s18.js')({G,ok,near,play,noCrit});
-  require('./b3-check-s18bonus.js')({G,ok,near,play,noCrit});
+  require('./b3-check-s17.js')({G:GL,ok,near,play,noCrit});
+  require('./b3-check-s18.js')({G:GL,ok,near,play,noCrit});
+  require('./b3-check-s18bonus.js')({G:GL,ok,near,play,noCrit});
   // Stage 16's groups: the Tombo skins on the Full Family Ruckus (data/b3-tombo-skins.js, engine/b3-skins.js; the page side is tested by tools/b3_test.py s16).
-  require('./b3-check-s16.js')({G,ok,near,play,noCrit});
-  // Stage 19's groups: the ten third Vibes (Star Baker, Stage Performer, Prankster, SuperMom, Home Cook, Boat Angler, Scream King, Picky Princess, Armchair Ref, News Anchor).
-  require('./b3-check-s19.js')({G,ok,near,play,noCrit});
+  require('./b3-check-s16.js')({G:GL,ok,near,play,noCrit});
+  // Stage 19's groups: the ten third Vibes (Star Baker, Stage Performer, Prankster, SuperMom, Home Cook, Boat Angler, Pizza King, Picky Princess, Armchair Ref, News Anchor).
+  require('./b3-check-s19.js')({G:GL,ok,near,play,noCrit});
   // Stage 21's groups: Casual Mode ("Freelancer", the fourth Vibe) and the Stampcard, Polish Points and Remix Tickets gone from Battle 3.
   require('./b3-check-s21.js')({G,ok,near,play,noCrit});
   // Stage 22's groups: chapter 11 (the Endless Concourse) on Battle 3: the Standby Sprite and FINAL CALL, Gate Change's row trade, Rebooking Stampede; and the 30 Traits and 60 Quirks guard.
-  require('./b3-check-s22.js')({G,ok,near,play,noCrit});
+  require('./b3-check-s22.js')({G:GL,ok,near,play,noCrit});
   // Stage 22, chapter 12 (Tom's street): Gridlock Prime, the Gridlock it calls and the Four-Way Red Light.
-  require('./b3-check-s22ch12.js')({G,ok,near,play,noCrit});
+  require('./b3-check-s22ch12.js')({G:GL,ok,near,play,noCrit});
   // Stage 22, chapter 13 (the tunnel and the dent in the dome wall): the Drill Worm's helper link and feedback, the Gold Knight.
-  require('./b3-check-s22ch13.js')({G,ok,near,play,noCrit});
-  require('./b3-check-s22ch14.js')({G,ok,near,play,noCrit});
-  require('./b3-check-s22ch15.js')({G,ok,near,play,noCrit});
+  require('./b3-check-s22ch13.js')({G:GL,ok,near,play,noCrit});
+  require('./b3-check-s22ch14.js')({G:GL,ok,near,play,noCrit});
+  require('./b3-check-s22ch15.js')({G:GL,ok,near,play,noCrit});
   // Stage 22, chapter 16 (the town square): Marlowe, the Grey Notes and the Eclipse wall that bounces.
-  require('./b3-check-s22ch16.js')({G,ok,near,play,noCrit});
+  require('./b3-check-s22ch16.js')({G:GL,ok,near,play,noCrit});
   // Stage 22, chapter 17 (Julian's building): the Pause Sprite, the Brass Desk Weight, the Curator and the Twin Lenses' two stances.
-  require('./b3-check-s22ch17.js')({G,ok,near,play,noCrit});
+  require('./b3-check-s22ch17.js')({G:GL,ok,near,play,noCrit});
   // Stage 22, chapter 18 (the studio on the top floor): The Studio Rig, Spotlight Lock then Big Flash, the backdrop that Panic Boil! brings down.
-  require('./b3-check-s22ch18.js')({G,ok,near,play,noCrit});
+  require('./b3-check-s22ch18.js')({G:GL,ok,near,play,noCrit});
   // Stage 22, chapter 19 (the lost-mail office): the Dead-Letter Censor's REDACTED stamp, the Wax-Seal Ward that bounces, the Courier's Wall Perch.
-  require('./b3-check-s22ch19.js')({G,ok,near,play,noCrit});
-  require('./b3-check-s22ch20.js')({G,ok,near,play,noCrit});
+  require('./b3-check-s22ch19.js')({G:GL,ok,near,play,noCrit});
+  require('./b3-check-s22ch20.js')({G:GL,ok,near,play,noCrit});
   console.log('CHECKS:',checks);
   console.log('FAILS:',JSON.stringify(fails,null,1));
   process.exit(fails.length?1:0);

@@ -1,3 +1,13 @@
+## v12kitsa (2026-12-03): Battle spec v12.1 Stage A part a: five skill slots, new Ranks, Vibe unlock by chapter, save migration, renames and 60 SOON moves
+
+Card c-v12kits, part a. Tom asked for the structure of spec v12.1 first (`claude/battle-spec-v12.1.md` 1.2, 1.5, 2.1, 7.1 to 7.3) and no rules for the new moves yet.
+
+- **Slots and Ranks:** every Vibe has Skill 1 to Skill 4 and a Capstone; Ranks open at 0, 60, 200, 420 and 750 VP (Skill 3 at Rank 2, Skill 4 and the first Quirk at Rank 3, the Capstone at Rank 4, the second Quirk at Rank 5).
+- **Unlock order and gates:** each person's Vibes come in the spec's order; in a story game the second Vibe opens in chapter 5, the Pocket in chapter 7 and the third Vibe in chapter 12 (flags `unlock_vibe2`, `unlock_pocket`, `unlock_vibe3`). The Battle Lab ignores the gates. Until the Stage C picker, the Pocket Vibe brings its Skill 1 and Skill 2 only.
+- **Save migration (v1 to v2):** a saved family's Vibe Points are poured into the Vibes that are open (Main first, up to 750 each), the rest waits in a bank and is paid in when a Vibe opens; Level, XP, items, gear and flags are untouched. Test: `python3 tools/b3_migrate_test.py`.
+- **Names and moves:** all renames, slot moves and swaps of spec 7 (ids kept); statuses Greased and Redirected; Pizza King texts. 60 new moves are rows marked SOON and cannot be used yet.
+- **Checks:** old slots, Ranks and starting Vibes updated in the sim checks; five fight-length or win-rate bounds loosened with old and new numbers in `docs/handoff/v12kitsa.md`.
+- Full game test run. The Battle Guide's Vibe card lists Skill 3 and Skill 4.
 ## ch1redraft (2026-12-03): A trial chapter 1 script written from the three new story documents, next to the locked chapter 1; nothing in the game changed
 
 Card c-ch1redraft. Tom (12-03 17:07): "i want to use these documents to try creating new dialogue for chapter 1". Written by Opus 5.5 at high effort with the method v2 loop.

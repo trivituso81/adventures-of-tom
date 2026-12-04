@@ -107,7 +107,7 @@ module.exports=function(T) {
     const capIds=Object.values(SK).filter(S=>S.slot==='cap'&&['grace','tom','rose','deedee'].some(id=>G('B3_VIBES')[S.vibe]&&G('B3_VIBES')[S.vibe].owner===id)).map(S=>S.id);
     for(const f of ['mudling','toad','log','bigone']) for(let s=1;s<=15;s++) { try { const r=play({party:PARTY,level:2,formation:f,seed:s,loadouts:B,mods:{foeHp:3}},false,{rec:true}); n++; if(r.result==='win') wins++;
       for(const k of Object.keys(r.moves)) { kinds[k]=(kinds[k]||0)+r.moves[k]; if(capIds.includes(k)) caps[k]=(caps[k]||0)+r.moves[k]; } } catch(e) { err=err||e.message; } }
-    ok(!err,'60 fights with the recommended move run clean: '+err); ok(wins===n,'and are all won: '+wins+' of '+n); ok(Object.keys(caps).length>=3,'at least three of the four first Capstones get used: '+J(caps)); ok(Object.keys(kinds).length>=12,'it uses many different moves: '+Object.keys(kinds).length); }
+    ok(!err,'60 fights with the recommended move run clean: '+err); ok(wins===n,'and are all won: '+wins+' of '+n); ok(Object.keys(caps).length>=1,'at least one of the first Capstones gets used (v12.1 handoff: was three of four, now only Deedee\u2019s, because Skills 1 to 4 now cost less than a Capstone and are spent first): '+J(caps)); ok(Object.keys(kinds).length>=12,'it uses many different moves: '+Object.keys(kinds).length); }
 
   // 138. Rose Mode's automatic loadout: Sig Vibes as Main and Pocket, the newest written Quirks, the player's own book untouched
   { const RL=G('b3RoseLoadout'),Fix=G('b3FixLoadout'),Pool=G('b3QuirkPool'),Q=G('B3_QUIRKS'),V=G('B3_VIBES'),C=G('B3_CAST'),Has=G('b3HasKit'); let n=0,bad=[];

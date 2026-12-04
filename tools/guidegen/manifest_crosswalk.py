@@ -12,7 +12,9 @@ OUT = os.path.join(ROOT, 'data', 'guide-manifest.json')
 # the game's names win where a manifest name differs in more than punctuation (Tom: the game is canon)
 RENAMED = {'rose-sr-cap': 'double_lamby_return_cart_blitz', 'nara-ap-s2': 'vacuum_cleaner_bolt', 'boppy-ba-s1': 'lead_sinker_boat_slam',
            'rose-sr-basic': 'lamb_tuck_ankle_tackle', 'rose-sr-s1': 'the_floor_is_lava', 'rose-sr-s2': 'giddyup_tata_launch',
-           'rose-cr-basic': 'pocket_pretzel_and_pat', 'rose-cr-s1': 'tattered_lamby_boomerang', 'rose-cr-s2': 'sofa_cushion_citadel', 'rose-cr-cap': 'kingdom_of_ten_thousand_blankets'}
+           'rose-cr-basic': 'pocket_pretzel_and_pat', 'rose-cr-s1': 'tattered_lamby_boomerang', 'rose-cr-s2': 'sofa_cushion_citadel', 'rose-cr-cap': 'kingdom_of_ten_thousand_blankets',
+           # v12kitsa: the game renamed these moves (spec v12.1 7.1 to 7.3) and kept their ids
+           'tom-ff-cap': 'tarmac_porsche_transfer', 'grace-sc-basic': 'soup_dumpling_squeeze', 'grace-sc-cap': 'colossal_diamond_gold_dumpling', 'deedee-nf-s2': 'hand_me_my_glasses_scrub', 'deedee-nf-cap': 'fifty_year_dust_tsunami', 'tnb-cer-cap': 'grand_amphora_masterpiece', 'tom-gg-s2': 'winged_shell_lock_on', 'deedee-rn-s2': 'bring_a_jacket_ward', 'olivia-wm-s2': 'cool_mist_humidifier', 'grace-sp-cap': 'grand_jete_spotlight_finale', 'tnb-sk-basic': 'flashlight_under_chin', 'tnb-sk-s1': 'flying_popcorn_jump_scare', 'tnb-sk-s2': 'dont_go_in_the_basement', 'tnb-sk-cap': 'act_three_mask_reveal', 'justin-ar-cap': 'jumbotron_instant_replay'}
 # candycrusher (Tom 2026-11-30, Set C Mom Said One, claude/candycrusher-proposals.md): Rose's first Vibe is Candy Crusher and its four moves are new
 # treats. The manifests (pipeline files) keep the old words; these rows take the game's name and Vibe, the Set C steps as the motion and the treat
 # effects instead. Timing, beats and library assets stay the manifest's. `reworded` tells the Battle Guide test the effects were replaced on purpose.
@@ -32,7 +34,7 @@ def norm(s):
     return re.sub(r'[^a-z0-9]+', ' ', s).strip()
 js = "const B=require(%r);const G=B.loadGame();process.stdout.write(JSON.stringify({S:G.SKILLS,V:G.VIBES,ST:Object.fromEntries(Object.entries(G.SPECS).filter(([k,v])=>k.indexOf('move:')===0&&v.stage).map(([k,v])=>[k.slice(5),{body:{clip:(v.body||{}).clip}}])),SP:Object.fromEntries(Object.entries(G.SPECS).filter(([k,v])=>k.indexOf('move:')===0).map(([k,v])=>[k.slice(5),(v.body||{}).clip||null])),F:G.FOES}));" % os.path.join(ROOT, 'tools', 'guidegen', 'build_map.js')
 G = json.loads(subprocess.run(['node', '-e', js], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
-skills = {k: s for k, s in G['S'].items() if (s.get('vibe') and (G['V'].get(s['vibe']) or {}).get('owner')) or s.get('common')}   # the three team moves (Pick-Me-Up, Double Team, Full Family Ruckus) are common skills
+skills = {k: s for k, s in G['S'].items() if not s.get('soon') and ((s.get('vibe') and (G['V'].get(s['vibe']) or {}).get('owner')) or s.get('common'))}   # the three team moves (Pick-Me-Up, Double Team, Full Family Ruckus) are common skills
 by_name = {norm(s['name']): k for k, s in skills.items()}
 lib = {a['id']: a for a in J('data/stage2/vfx-library-v11.json')['assets']}
 used_by = {}
