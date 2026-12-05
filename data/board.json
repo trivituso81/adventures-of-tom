@@ -16954,7 +16954,7 @@
    "id": "c-zonewall2",
    "tag": "zonewall2",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Baggage Blockade: put the bag wall in the game",
    "next": "Built as zonewall2: the three bag pictures were approved and baked, the bag wall and the thrown-bag counter are live in Baggage Blockade (still 5.00 s). Tom plays it on t-zonewallplay.",
@@ -16974,6 +16974,10 @@
     {
      "d": "2026-12-05",
      "t": "Tom: \"you can make and approve the needed images yourself\". Approved and baked the three bag pictures, promoted the draft to live, replayed the bench and a real fight, updated zoneone_test.py."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as zonewall2: Baggage Blockade's wall of bags is live in the game"
     }
    ],
    "prompt": {
@@ -16986,8 +16990,10 @@
     "text": "Read CLAUDE.md, then card c-zonewall2 and c-zonewall1 in data/board.json, and the draft in data/moves/move-zone-one-blockade.json. Your first push is the commit board: start c-zonewall2. Check data/stage/ has tom-bagduffel, tom-bagred and tom-bagtan baked. Copy the draft stage and lasting into live, run python3 -I tools/movebench/bundle.py, look at the bench play and a real fight (portrait), update tools/movebench/zoneone_test.py to the new move, create the Tom play card t-zonewallplay (ask play, jump to the fight) and ship as zonewall2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "chat": {
+    "url": "https://claude.ai/code/session_01RXeukENnuc2sJeRtHESfRH",
     "opening": "\"i approve full repo access: Read CLAUDE.md, then card c-zonewall2 and c-zonewall1 ... you can make and approve the needed images yourself\""
-   }
+   },
+   "done": "2026-12-05"
   },
   {
    "id": "t-milertransferpics",
@@ -17378,6 +17384,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukENnuc2sJeRtHESfRH",
+   "title": "Baggage Blockade: put the bag wall in the game",
+   "first": "2026-12-05T02:40:32-08:00",
+   "last": "2026-12-05T02:58:03-08:00",
+   "tags": [
+    "zonewall2"
+   ],
+   "cards": [
+    "c-zonewall2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDFJg8LPLmLX7nTKJq",
    "title": "Radial ability menu in the Battle Lab (Tom's graphics)",
    "first": "2026-12-05T02:29:29-08:00",
@@ -17401,16 +17419,6 @@
     "c-milertransfer1",
     "b-board-milerpics1",
     "t-milertransferpics"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukENnuc2sJeRtHESfRH",
-   "title": "Baggage Blockade: put the bag wall in the game",
-   "first": "2026-12-05T02:40:32-08:00",
-   "last": "2026-12-05T02:40:32-08:00",
-   "tags": [],
-   "cards": [
-    "c-zonewall2"
    ]
   },
   {
@@ -23586,18 +23594,6 @@
    "cards": [
     "c-buildpill1"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCahTgscwXC8bRcWMp",
-   "title": "Saved portrait crops reach every screen, automatically",
-   "first": "2026-11-21T10:25:32-08:00",
-   "last": "2026-11-21T10:55:02-08:00",
-   "tags": [
-    "idea-savedportraits"
-   ],
-   "cards": [
-    "c-idea-savedportraits"
-   ]
   }
  ],
  "seen": {
@@ -23747,8 +23743,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "3eff8da6b5bb5d86d472e6c7bb2fda3f3a9e0c6d",
- "synced_at": "2026-12-05T10:54:05+00:00",
+ "synced": "c9202ec556ca5e4bf2dc066e51eb92276a698807",
+ "synced_at": "2026-12-05T10:58:19+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
