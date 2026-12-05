@@ -81,6 +81,7 @@ Change one only on evidence, one at a time, with a dated line in section 11.
 | Hold and mouth | The hold picture B is the matted clip's own last frame, never a separately made picture. B_talk is that same frame with the mouth oval of the approved B_talk picture pasted in. Claude makes both. |
 | Background | #808080 inside the generators and nowhere else. Exact #FF00FF only in the frames Claude hands to the baker. Any other backdrop is an experiment on one picture (slate blue tinted Tom's shirt and jeans). |
 | Game format | Lossless frames into `tools/clip-bake/bake_clip.py --key exact`. Never H.264 or MP4 after the matte. One bake path. |
+| Run in and run home | The character's run video, 0.55 s in and 0.50 s home, with the dust puff on braking. Tom (12-04, after playing Reserve Card Flex at 0.35 and 0.25 s): "his running animation is too fast" (build reservecard2). Every plan counts these 1.05 s inside the move's length. |
 | Props | One held prop per clip. Its colour must stand apart from the clothes and the grey (a navy card on a navy shirt, a grey card on grey were both caught late). Real things and names (a Delta Reserve card is purple) are confirmed in words on the plan page. |
 | Money | Nothing runs without Tom's paste. One seed. A second seed only when Tom asks for it. Two paid misses of the same picture or clip for the same reason is the stop-loss: stop and say what is going wrong. Free edits (resize, recolour a flat prop, paste) are never paid for. A spend cap never changes a verdict. |
 
@@ -227,6 +228,8 @@ Not known. The pilot (c-studiopilot1) answers each one and writes the answer her
 |---|---|
 | Does the talk hold look alive in a real fight | Answered 12-04 on Reserve Card Flex: yes (Tom's All good). Every move uses it. |
 | Do the fast draw and put-away read, or blur | Answered 12-04 on Reserve Card Flex: they read (Tom's All good). Decides how short state 2 clips can be. |
+| Are the grey jeans solid after the exact key | Answered 12-04 on Reserve Card Flex: yes (Tom's All good; the pinhole test was 0 on the jeans). The exact key of `bake_clip.py --key exact` stays the one bake path. |
+| Is the run in and home at the right speed | Answered 12-04: no, 0.35 and 0.25 s were too fast (Tom: "his running animation is too fast"); 0.55 and 0.50 s since reservecard2, waiting on his play card t-reservecard2play. Now a row of section 3. |
 | How many jobs the fal assistant runs from one message without stopping, and whether file names come back exact | Sets the batch size |
 | Whether a 1.5 to 2 s clip holds the quality of a 3 s one | Halves the cost of entries |
 | Whether Bria's see-through file decodes here (`ffmpeg -c:v libvpx-vp9`) and the repair leaves clean edges | Lets Claude drop the assistant's magenta files |
@@ -258,6 +261,8 @@ Not known. The pilot (c-studiopilot1) answers each one and writes the answer her
 
 - 2026-12-04, c-animstudio1: first version. Written from Tom's Gemini chat for Move 1, the research report, the repo and the board. No picture, clip or matte was made.
 - 2026-12-04, animstudio2: GPT-6.2 Astra's outside review, 8 of its 9 findings taken: joins planned with their pictures, idle and run included (section 2); the throw handoff (type 2 row); scale and ground line instead of identical height, and a paste mask that covers the old limb (sections 3, 6); the talking clip named as the one exception (section 3); Bria's settings named and black backgrounds failed (section 3); matte repair only inside solid body parts, untouched matte kept (section 6); a failed job skips the jobs made from it, links recorded as they arrive (section 5); decoded memory measured in a full-party fight (section 6); the link-as-source test (section 9); states as a checklist (section 2); Nara's exceptions (section 8); Tom's minutes per accepted move recorded (section 5). Not taken: waiting for the recorded line before making videos, because the hold is free to lengthen (section 4). Tom also played Reserve Card Flex: All good ("it looks awesome! im finally very happy with a result").
+
+- 2026-12-04, studiopilot1: what Tom said on Reserve Card Flex written in before the pilot planned: the talk hold, the fast draw and the grey jeans all read (section 9); the run in and home go from 0.35 and 0.25 s to 0.55 and 0.50 s (new row in section 3).
 
 ## 12. The order to start (12-04)
 

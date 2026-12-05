@@ -10,6 +10,10 @@ Card c-v12pins, Stage D. Spec `claude/battle-spec-v12.1.md` 0.1, 0.4, 1.2, 1.4, 
 - **Rose Mode** wears the first Pin in the Scrapbook that nobody else wears.
 - **Checks:** `tools/b3-check-v12g.js`, `tools/b3_pins_test.py`; the item banner, item picture, migration and Stage 4 tests were updated for the new items, the empty Scrapbook in every save and the sixth tab. No monster number moved and no fight check was loosened.
 - **Not built:** Bonds, Tag Team rules, Combo Attack, riders and auras (Stage E). No clip, no new spoken line.
+## studiopilot1a (2026-12-04): the studio pilot's plan for Overhead-Bin Bag Bash is written, waiting for Tom's go
+
+Docs only, nothing paid, no game file changed (full test skipped: docs and board only). claude/animation-studio.md: Tom's answers on Reserve Card Flex written into sections 3, 9 and 11 before planning (talk hold, fast draw and grey jeans read; run in 0.55 s and home 0.50 s, reservecard2). New record claude/studio/batch-00-pilot.md: the plan of the pilot (5.00 s, seven states, three pictures, three clips of 1.5, 2.0 and 1.5 s, the bag dropped onto his raised hands and thrown by the game, planned $0.81, cap $2.50), the line "Items may have shifted." proposed for Tom to word.
+
 ## reservecard2 (2026-12-04): Reserve Card Flex runs in and home at the game's normal speed
 
 Card t-reservecardplay, Tom 12-04 17:34: "his running animation is too fast". The run in was 0.35 s and the run home 0.25 s (the order's numbers); they are now 0.55 s in and 0.50 s home, the same as every other move that runs to the monster. The braking puff and the landing puff moved with them. Because the order's 3.80 s did not leave room, the move is now 4.25 s (4.47 s with the landing puff), which is OVER the 4 s Basic limit by about 0.4 s; the Battle Guide will say so. Not seen on a phone. Test: `python3 -I tools/movebench/reservecard_test.py` (times updated to 0.55, 1.10, 2.55, 3.25, 3.50, 3.75, 4.25; flaps at 1.75 and 2.05).

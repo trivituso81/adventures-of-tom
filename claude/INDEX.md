@@ -853,7 +853,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | parts-flow-plan.md | The parts flow: how a battle animation is made from now on (plan, 2026-12-01) | 2026-12-01 |
 | pending-baker-status.md | Pending Baker: MERGED AND LIVE (2026-10-27, game v323) | 2026-10-27 |
 | pending-my-action.md | Pending Tom's action (REPLACED by the Admin BOARD, 2026-11-19, board1) | 2026-11-19 |
-| perf-audit-measure.py | !/usr/bin/env python3 |  |
+| perf-audit-measure.py | !/usr/bin/env python3 | 2026-12-05 |
 | perf-audit.md | Performance audit: saves, approvals, deploy, release tests (perfaudit1, 2026-12-04) | 2026-12-04 |
 | pizza-vibe-proposals.md | TNB's pizza Vibe: three proposals to replace Scream King (2026-11-30) | 2026-11-30 |
 | pizzavibe-build.md | Build instructions: TNB's pizza Vibe, Pizza King (card c-pizzavibe, build tag pizzavibe) | 2026-12-05 |
@@ -1065,6 +1065,12 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | storybook-tom-stretch-sheet-prompt.txt | Draw the man in the attached picture as a stretching animation sheet. | 2026-12-05 |
 | storybook-tom-tnb-greeting-kiss-sheet-prompt.txt | Draw the two men in the attached pictures greeting each other, as a pose sheet. | 2026-12-05 |
 | storybook-walk-sheet-prompt.txt | Draw the character in the attached picture as a walk sheet. | 2026-12-05 |
+
+## studio
+
+| File | First line | Date |
+|---|---|---|
+| studio/batch-00-pilot.md | Batch 00: the pilot, Tom's Overhead-Bin Bag Bash (card c-studiopilot1) |  |
 
 ## tom
 
