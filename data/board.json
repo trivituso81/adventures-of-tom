@@ -14380,7 +14380,7 @@
    "id": "c-ilan-heroprompts",
    "tag": "ilanhero1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Characters",
    "night": false,
    "title": "Write Ilan's hero and walk prompts in the Art Library",
@@ -14392,13 +14392,17 @@
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
-    "url": "",
-    "opening": "created by c-ilan-kit"
+    "url": "https://claude.ai/code/session_01RXeukFaTv1FzgEeHtNXq1C",
+    "opening": "\"I approve full repo access for: Read CLAUDE.md (sections Images only in the Art Library...\""
    },
    "history": [
     {
      "d": "2026-12-04",
      "t": "Created by c-ilan-kit: no hero, walk sheet or portrait of Ilan exists in art/raw/characters and the Art Library has no entry for them, so the entries come before your pictures card."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started: this conversation claimed the card."
     }
    ],
    "prompt": {
