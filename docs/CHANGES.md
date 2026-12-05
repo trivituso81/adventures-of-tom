@@ -1,3 +1,13 @@
+## v12bondsa (2026-12-04): Battle spec v12.1 Stage E part a: every pair has a Bond rank and three titles, and Tag Team and Super Tag Team use the new Combo Attack numbers
+
+Card c-v12bonds, part a of three (`v12bondsa`, `v12bondsb` the 45 riders, `v12bonds` the 45 auras and the Milestone card). Spec `claude/battle-spec-v12.1.md` 0.5 and section 5. Handoff `docs/handoff/v12bonds.md` (my calls, the numbers that moved, the 12 muted lines, the tests). Rules in `docs/BATTLE3.md` "What Stage E holds".
+
+- **Bonds.** `data/b3-bonds.js` has the 45 pairs with their 135 titles, riders and auras as the spec prints them; `engine/b3-bond.js` holds the ranks (Bond II after 4 won battles together, Bond III from chapter 12 once both have mastered a Vibe; Justin and Olivia pairs and pairs that first fight together from chapter 9 start at Bond II) and the record that a save keeps (`save.b3.bond`, made once for an older save, the same result when run again). A won story fight counts a battle for each pair that fought it and the victory card says "Bond up: ..." when a pair reaches a new Bond.
+- **Combo Attack.** Tag Team is two halves of the average Attack of the pair, 1.5 x in all with a Composure cap of 2, 3, 3; Super Tag Team 2.4, 2.8, 3.2 x with 4, 4, 5 and hits every monster at the 70% share for all 45 pairs. The combo adds nothing to the gauge. A Bond III Tag Team gives 1 Pep back to both.
+- **Titles.** The Combo rows, the herald ribbon, the log and the preview show the pair's Bond title for every pair. A long title wraps onto two lines of the ribbon (one line ran off a phone screen). The 26 recorded skins keep their ids, flags and lines; 12 lines that name a retired item are muted. The Battle Lab list has a BOND RANK row.
+- **Lookups.** The combo clip and Vibe object names (`<hero>_combo_setup`, `_strike`, `_ext`, `vobj_<vibe id>`) are looked up with the partner's own move and the Main Vibe icon as stand-ins; the 44 standard pairs run Set-Up, Strike, Set-Up at Bond III; the meant lengths are 4.0, 7.0 and 10.0 seconds. Nothing waits on any clip.
+- **Not done in this part:** the 45 riders and 45 auras (parts b and c). No clip, no line and no monster number was added or changed.
+- **Tests:** `node tools/b3-sim.js check` (new group `tools/b3-check-v12h.js`), `python3 tools/b3_bonds_test.py` (new), the old tests that moved are listed in the handoff.
 ## stdposes11d (2026-12-05): Amy, Rose, Olivia, Grace and Deedee have their long-hair redo clips, and TNB his clean-hair clips and a new guard
 
 Card c-stdposes11. Tom (12-04): "because of artifacts from cutting out, ive replaced many animations. here they are for you to implement". Not seen on the phone yet.

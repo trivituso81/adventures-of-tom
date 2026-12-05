@@ -111,8 +111,12 @@ module.exports=function(T) {
     delete ASSETS.clips[name]; ok(sp2.seq[0].clip===name&&sp2.seq[0].stand===false&&sp2.seq[0].move===null&&sp2.seq[1].stand===true,'once a clip of that name exists the game takes it and the other beats keep their stand-ins');
     const vn=sq[0].vobj.asked; ASSETS.objects[vn]=true; const sp3=(()=>{ const F3=mk('tom','grace',3),u3=F3.party[0]; line(F3,u3,F3.party[1]); F3.ruckus=100; return Rk(F3,u3,'full',null).beats.find(x=>x.t==='ruckusSpend'); })(); delete ASSETS.objects[vn];
     ok(sp3.seq[0].vobj.obj===vn&&sp3.seq[0].vobj.stand===false,'and the same for a Vibe object cutout'); });
-  noCrit(()=>{ const F=mk('tom','rose',3),u=F.party[0]; line(F,u,F.party[1]); F.ruckus=100; const sq=Rk(F,u,'full',null).beats.find(x=>x.t==='ruckusSpend').seq;
-    ok(sq[0].combined==='tomrose_combined_charge'&&sq[1].combined==='tomrose_combined_slam'&&sq.every(x=>x.stand&&x.move),'#02 Tom and Rose asks for its two combined Shoulder-Ride clips and takes the standard solo stand-ins (N6)'); });
+  noCrit(()=>{ const sp=r=>{ const F=mk('tom','rose',r),u=F.party[0]; line(F,u,F.party[1]); F.ruckus=100; return Rk(F,u,'full',null).beats.find(x=>x.t==='ruckusSpend').seq; };
+    const C=['tomrose_combined_charge','tomrose_combined_slam'],s1=sp(1),s3=sp(3);
+    ok(s1.every(x=>J(x.combined)===J([C[0]])&&x.stand&&x.move)&&s3.every(x=>J(x.combined)===J(C)&&x.stand&&x.move),'#02 Tom and Rose asks for the combined Shoulder-Ride Charge at Bond I and II and Charge then Overhead Slam at Bond III, and meanwhile runs the standard solo stand-ins (N6)');
+    ok(s1.length===2&&s3.length===3,'the stand-ins run Set-Up, Strike (Bond I, II) and Set-Up, Strike, Set-Up (Bond III) like every pair');
+    for(const n of C) ASSETS.clips[n]=true; const r1=sp(1),r3=sp(3); for(const n of C) delete ASSETS.clips[n];
+    ok(r1.length===1&&r1[0].clip===C[0]&&!r1[0].stand&&r3.length===2&&r3[1].clip===C[1],'once both combined clips are made the spend plays them: one at Bond I and II, two at Bond III'); });
   { const keys=(o,acc)=>{ if(o&&typeof o==='object') for(const k of Object.keys(o)) { acc.push(k); keys(o[k],acc); } return acc; };
     const slots=new Set(Object.values(SK).map(s=>s.slot)),rk=keys(R,[]);
     ok(![...slots].some(x=>/^(topper|finisher)/i.test(x))&&!rk.some(k=>/^(topper|finisher)/i.test(k)),'no topper or finisher slot is left in the skill slots or the rules (N4): slots '+[...slots].join()); }

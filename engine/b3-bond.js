@@ -81,11 +81,18 @@ const b3ComboClipName=(heroId,beat)=>heroId+'_combo_'+beat;
 const b3VibeObjectName=vibeId=>'vobj_'+vibeId;
 function b3ComboClipLookup(heroId,beat,standMove) { const asked=b3ComboClipName(heroId,beat),real=!!B3_COMBO_ASSETS.clips[asked]; return {asked,clip:real?asked:null,stand:!real,move:real?null:standMove}; }
 function b3VibeObjectLookup(vibeId) { const asked=b3VibeObjectName(vibeId),real=!!B3_COMBO_ASSETS.objects[asked]; return {asked,obj:real?asked:null,stand:!real,icon:real?null:vibeId}; }
+// #02 Tom and Rose (spec 5.3, N6 a): the two combined Shoulder-Ride clips are the Charge (Bond I and II) and the Charge then the Overhead Slam (Bond III). While they are not made the spend
+// runs the standard stand-ins like any other pair and each beat names the combined clips that will replace it (`combined`); when every one of them exists the spend plays them instead.
+const B3_COMBINED_02=['tomrose_combined_charge','tomrose_combined_slam'];
 function b3ComboSeq(P) {
   const A=P.A,B=P.B,n=P.rank>=3?3:2,out=[];
   for(let i=0;i<n;i++) { const who=i===1?B:A,beat=B3_COMBO_BEATS[i],L=b3ComboClipLookup(who.id,beat,who.basic);
-    if(P.row.combined&&i<2) L.combined=i?'tomrose_combined_slam':'tomrose_combined_charge';   // #02: its two combined clips, which the stand-ins cover until a test has made them
     out.push(Object.assign({beat,unit:who.key,vobj:b3VibeObjectLookup(who.vibe)},L)); }
+  if(P.row.combined) {
+    const names=P.rank>=3?B3_COMBINED_02.slice():[B3_COMBINED_02[0]];
+    for(const e of out) e.combined=names.slice();
+    if(names.every(x=>!!B3_COMBO_ASSETS.clips[x])) return names.map((x,i)=>({beat:i?'slam':'charge',unit:A.key,vobj:b3VibeObjectLookup(A.vibe),asked:x,clip:x,stand:false,move:null,combined:names.slice()}));
+  }
   return out;
 }
 const b3ComboSecs=(kind,rank)=>kind==='full'?B3_RULES.combo.secs.sup[Math.max(1,Math.min(3,rank))-1]:B3_RULES.combo.secs.tag;

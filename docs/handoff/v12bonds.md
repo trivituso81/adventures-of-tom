@@ -1,0 +1,98 @@
+# Handoff: v12bonds (Battle 3, spec v12.1 Stage E: the Bonds), 2026-12-04
+
+Card c-v12bonds, in three parts: `v12bondsa` (this file's part a), `v12bondsb` (the 45 riders), `v12bonds` (the 45 auras and the Milestone card). Spec: `claude/battle-spec-v12.1.md` 0.5 (N1 to N7), 5.1 to 5.4, 7.4. Rules written up in `docs/BATTLE3.md` "What Stage E holds".
+
+## Part a (`v12bondsa`): what is built
+
+| Item | State |
+|---|---|
+| 45 pairs and 135 titles | `data/b3-bonds.js` (`B3_BONDS`): the spec's 45 rows in order, each with its two members, the Set-Up and Strike partners, its three titles and its rider and aura words as printed. `tools/b3-check-v12h.js` reads the spec file and compares every title, rider and aura with the data. |
+| Bond ranks and the fast track | `engine/b3-bond.js`: Bond II after 4 won battles together, Bond III from chapter 12 after 4 battles together once both have mastered one Vibe. A pair with Justin or Olivia, or one that first fights together from chapter 9, is Bond II at once and Bond III after 2 battles. A pair's Bond never resets when a Vibe is swapped. |
+| The save | `save.b3.bond = {v, seeded, first, n}`, always written. A save with no record gets one once; a damaged one is put right; both run twice with no change (`tools/b3_migrate_test.py`, `b3_bonds_test.py` part d, the rule check). A replay from Chapter Select keeps the Bonds. |
+| Story fights | A fight is handed every pair's rank (`cfg.bonds`); a pair is born when it first fights together; a won fight counts one battle for each pair; the victory card names a pair whose Bond went up (`Bond up: <title> (Bond II).`, a line under the rows like the Pin line). |
+| Combo Attack | `data/b3-rules.js` `combo`: Tag Team 1.5 x (both halves together) with a Composure cap of 2, 3, 3; Super Tag Team 2.4, 2.8, 3.2 x with 4, 4, 5; Bond III Tag Team gives 1 Pep back to both. Each half is (Attack of A + Attack of B) / 2 times half the multiplier, in the flavors of the partners' Basics. The combo adds nothing to the gauge. Super Tag Team hits every monster at the 70% share for all 45 pairs (N2). A wind-up cancelled by a rider never stops a `noInterrupt` act. |
+| Titles on screen | The Combo rows, the herald ribbon, the log and the Preview show the pair's Bond title for every pair, locked skin or not. A long title wraps onto a second line of the ribbon inside the stage (it did not fit on a phone before: 736 px against 393). Birthday Wish and The Extra Place still replace the title by their story flag (`b3SkinTitle`). |
+| The 26 skins | Ids, flags and lines are untouched. 12 lines are muted (below). The Lab no longer renames a pair by its skin. The toasts of the old skins name the pair, not the old skin. |
+| Lookups with stand-ins (N3, N5, N6, N7) | `b3ComboSeq`: Set-Up, Strike, and at Bond III Set-Up again (the Attack Extension), so the 44 standard pairs run A, B, A. Names `<hero>_combo_setup`, `_strike`, `_ext` and `vobj_<vibe id>` (`B3_COMBO_ASSETS`); until one exists the partner's own Basic move and the Main Vibe icon stand in. #02 asks for the combined Shoulder-Ride Charge (Bond I and II) and Charge then Overhead Slam (Bond III) and runs the standard stand-ins meanwhile. Lengths: Tag Team 4.0 s, Super Tag Team 7.0 s and 10.0 s at Bond III (`ruckusSpend.secs`). |
+| The Battle Lab | A BOND RANK row on the Lab list turns I, II, III (starts at III, kept on the device) so every pair's numbers show. |
+| Not built in part a | The 45 riders (part b) and the 45 auras (part c). Until then a Tag Team at Bond II and III and a Super Tag Team do the damage above and nothing more. No clip was built, wired or reviewed. No line was added (no unused voice). No monster number moved. |
+
+## My calls (part a)
+
+| Call | Why |
+|---|---|
+| A half is (Attack of A + Attack of B) / 2 times half the table's multiplier | The spec calls the base "Combo Attack" and prints only the multiplier for both halves together (1.5 x at every Bond). The average of the two Attack stats is the plain reading; two equal partners give the old +50% total. |
+| Recorded lines play for a Super Tag Team only | As before. A Tag Team shows its title and plays no recorded line. |
+| 12 lines are muted (N1 b) | The spec says skip a legacy clip whose words name a retired thing. I read every recorded line of the 26 skins (53 in all) and muted the 12 below. All the lines of the Family Finishes and Birthday Wish (11) stay. The clips and the lines stay in the data. |
+| The toasts of the old skins | They now read "New recorded lines: Tom + Grace ..." (the pair), because the old name no longer shows anywhere. Birthday Wish's toast keeps its name: it replaces a title. |
+| The Battle Lab starts at Bond III | So the strongest numbers and the Bond III beat show first; the row turns it. A saved game's pairs are at the rank the story gave them. |
+| The Attack Extension is a beat of the plan, not a third act | The damage is two halves. The Extension is the Bond III clip beat (`seq`), so there is no extra hit and no third ledger entry. |
+| The combo adds nothing to the gauge, but a Break's own gain is kept | `F.comboNoGain` holds only until the first Composure payment. The spend's Break, Mix and Detonation add nothing back. Riders and auras may print a gain; those pass `why: 'rider'` or `'aura'` and are allowed (part b). |
+| A long title wraps on the ribbon | `coRibbon` sets a width when the title is wider than the stage and the ribbon breaks it at a hyphen or space. The ribbon was already one line of capitals; nothing else about it changed. |
+| #02 Tom and Rose | The spec lists the two combined clips as Charge for Bond I and II and Charge plus Overhead Slam at Bond III. The stand-ins stay the standard A, B (A) beats until both combined clips exist. |
+
+## The 12 muted lines (N1 b), with the item each names
+
+| Skin | Line | What it says | The retired thing it names |
+|---|---|---|---|
+| `grace1` Squishy Delivery | grace.tombo | "Ta-Ta, I need a new squishy! Pleeease!" | the squishy |
+| `grace1` | tom.tombograce | "Fine. One squishy. Just one." | the squishy |
+| `grace3` The Golden Dumpling Wish | grace.tombo3 | "Ta-Ta, make a wish on my dumpling! A BIG one!" | the dumpling |
+| `deedee2` Pick the Rhubarb | tom.tombodeedee2 | "The rhubarb is fighting back." | the rhubarb |
+| `tnb1` Popcorn Jump | tom.tombotnb | "I was NOT scared. The popcorn was." | the popcorn |
+| `tnb3` Cone Six Across the Miles | tnb.tombo3 | "First cup I ever threw. It always brings you home." | the first cup |
+| `nara1` Sit. Paw. Treat. | tom.tombofetch | "Sit. Good. Paw. ...Gentle paw, Nara." | the treat trick |
+| `boppy1` You Hold the Net | boppy.tombo | "Hold the net STILL. Why's it moving?" | the net |
+| `boppy1` | tom.tombopier | "It's a very big fish, Dad." | the fish |
+| `boppy3` Garden Lesson | boppy.tombo3 | "A tomato needs a cage, Tom. Like an inmate." | the tomato |
+| `amy2` Ymamot Creation | amy.tombo2 | "Ketchup, pickles, chocolate. It's a Ymamot Creation!" | the Ymamot food |
+| `amy2` | tom.tomboamy2 | "Yama-Mott. It's Tom backwards. We were six." | the Ymamot food |
+
+The other 41 lines are generic or fit the new title (for example "Nobody gets past us!" and "Knock it off!" kept). `python3 tools/clip-audit/unused_voice.py` is run in the tests below; the muted clips still have live lines, so they are not reported as unused.
+
+## Numbers that moved (part a)
+
+| Thing | Old | New |
+|---|---|---|
+| Tag Team damage | each partner's Basic at +50% power on its own Attack | two halves of Combo Attack: 0.75 x the average Attack each, so 1.5 x in all (the same total for two equal partners) |
+| Super Tag Team | both fire their highest Skill free at one monster, 2 hits | two halves in the Basics' flavors on every monster at the 70% share, 2.4 x, 2.8 x, 3.2 x (N2) |
+| Composure cap of one spend | Tag Team 3, Super Tag Team 4, plus each move's printed Composure | Tag Team 2, 3, 3 and Super Tag Team 4, 4, 5 by Bond; a move's printed Composure is no longer added |
+| Gauge after a spend | Detonation, Mix and Break filled it back | 0 gain from the combo itself |
+| Time on screen | not set | 4.0 s Tag Team, 7.0 s Super Tag Team, 10.0 s at Bond III (meant, nothing waits on it) |
+
+No assertion about a fight length or a win rate moved (the simulator's whole-fight groups pass unchanged), so none was loosened.
+
+## Fixed in the old tests
+
+| Test | What changed |
+|---|---|
+| `tools/b3-check-s3.js` line 60 | The Composure cap of the Super Tag Team is read from `RULES.combo.sup.pips[0]`. |
+| `tools/b3-check-s6.js` | The gauge numbers no longer include `doubleTeamPower`. The "+50% power" check is two halves of 0.75 x Combo Attack. The hit-group and pip-cap checks follow the new rule (a move's printed Composure is not part of a combo; each half is one hit group). Section 132 is rewritten for Super Tag Team on every monster (plan, pips, share, free, two halves each). The gauge checks after a spend, a Detonation and a Break expect no combo gain. The dead-target check asserts the last hit's target is not the dead monster. |
+| `tools/b3-check-s16.js` | The skins' toasts name the pair; the line order, the muted lines (12, none among rank 4) and the title rule (`b3SkinTitle`) are checked. The test constant `T` that clashed was renamed `TF`. |
+| `tools/b3_migrate_test.py` | The next save carries the Bond record (made once, run again with no change); the old strip of `scrap` also strips `bond`. |
+| `tools/ch11_b3_test.py`, `ch12_b3_test.py`, `ch15_b3_test.py` | The toast strings ("New recorded lines: ..."). |
+| `tools/b3_test.py` sections s6 and s16 | The Combo rows and the Super Tag Team name are the pair's Bond title. (Both sections fail on the commit before for another reason, see below.) |
+| `tools/night/tests.json` | A row for `tools/b3_bonds_test.py`. |
+
+## Finding: topper and finisher slots
+
+N4 says remove the leftover topper and finisher slots. I searched the data, rules, engine and Battle Guide for slots or rules named topper or finisher (`b3-check-v12h.js` checks the skill slots and every key of the rules). None is left: Stage A removed them (the ten finisher clips were not built). The words "finisher" in `engine/b3-hug.js` and `engine/b3-sundae.js` are comments about Rose's Capstone shows, which stay.
+
+## Tests run (part a)
+
+Browser tests ran one at a time. "Before" means the commit before this build (`50bdb2b`), run in a clean copy.
+
+| Test | Result |
+|---|---|
+| `node tools/b3-sim.js check` (new group `tools/b3-check-v12h.js`) | 6313 checks, 0 fails |
+| `python3 tools/b3_bonds_test.py` (new: the titles at five sizes, the longest three on the row and the ribbon, Tag Team and Super Tag Team at each rank in a Lab fight, a story fight with the Bond line in portrait and landscape, the save) | all passed |
+| `python3 tools/b3_migrate_test.py` | only "chapter 3: the bag, the coins and the flags are not touched" (listed in v12kitsb, v12kitsc, v12ledger, v12overpep and v12pins as failing on and off before) |
+| `python3 tools/b3_pins_test.py` | all passed |
+| `python3 tools/b3_test.py` s6 and s16 | the same failures as on the commit before (the test finds no Combo row in the list, then the checks after it fail) |
+
+TESTS_TO_FILL
+
+## Failures that were there before this build
+
+- `python3 tools/b3_test.py s6` and `s16`: fail on `50bdb2b` the same way (the test finds no Combo row in the list; I did not find out why, the move list changed in Stages C and before). I updated their asserts to the new titles anyway so they are right when the selectors are fixed.
+- `python3 tools/battle_guide_test.py`: crashes at line 953 (`#list .row.plan >> text=Collector`, timeout) and prints two "generator:" lines, the same 308 checks passing on `50bdb2b`. The Battle Guide's own text for the Combo rule was updated (`R.combo.*`); that change is read by the page and is not covered by a passing test.
