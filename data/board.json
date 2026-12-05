@@ -16215,6 +16215,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukCiupgWdvm6ZRHvL5F",
+   "title": "Install the new standard battle clips for all characters",
+   "first": "2026-12-04T21:14:27-08:00",
+   "last": "2026-12-04T21:40:05-08:00",
+   "tags": [
+    "stdposes11d"
+   ],
+   "cards": [
+    "c-stdposes11"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
    "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
    "first": "2026-12-04T17:42:36-08:00",
@@ -16241,16 +16253,6 @@
    ],
    "cards": [
     "c-studiopilot1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCiupgWdvm6ZRHvL5F",
-   "title": "Install the new standard battle clips for all characters",
-   "first": "2026-12-04T21:14:27-08:00",
-   "last": "2026-12-04T21:14:27-08:00",
-   "tags": [],
-   "cards": [
-    "c-stdposes11"
    ]
   },
   {
@@ -22340,38 +22342,6 @@
    "cards": [
     "c-b3s14"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukG2EwxznnZ2UoseGRC",
-   "title": "People walk on roofs and signs in the Square and the Row",
-   "first": "2026-11-21T05:35:27Z",
-   "last": "2026-11-21T05:35:40Z",
-   "tags": [
-    "qa-bug03"
-   ],
-   "cards": [
-    "c-qa-bug03"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEKCcEXQqe68a9DEqQ",
-   "title": "Old battle screen problems: check them in the new battle",
-   "first": "2026-11-21T05:32:16Z",
-   "last": "2026-11-21T05:32:16Z",
-   "tags": [],
-   "cards": [
-    "c-qa-battle2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDJfpyDsqM68emmxXe",
-   "title": "Battle system stage 14: balance pass",
-   "first": "2026-11-21T05:31:26Z",
-   "last": "2026-11-21T05:31:26Z",
-   "tags": [],
-   "cards": [
-    "c-b3s14"
-   ]
   }
  ],
  "seen": {
@@ -22517,8 +22487,8 @@
    "takes/20261205T043545-ikm/state.json"
   ]
  },
- "synced": "11c927361fb7235ff95eda13a3d13a2e7f8e6e3c",
- "synced_at": "2026-12-05T05:28:03+00:00",
+ "synced": "3eb7f1e1c107904fd1b29d559ee8cca46269cbb1",
+ "synced_at": "2026-12-05T05:40:23+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
