@@ -18002,6 +18002,29 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "b-board-talkjaw1",
+   "tag": "board-talkjaw1",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-04",
+   "theme": "Areas",
+   "title": "batch 1's three talk pictures no longer cut the chin flat",
+   "next": "Done: batch 1's three talk pictures no longer cut the chin flat",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukECkv4Cp3PsEuYkJU3",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as board-talkjaw1. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04"
   }
  ],
  "sessions": [
@@ -18039,6 +18062,19 @@
    ],
    "cards": [
     "c-bcc3"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukECkv4Cp3PsEuYkJU3",
+   "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
+   "first": "2026-12-04T23:13:08-08:00",
+   "last": "2026-12-04T23:32:34-08:00",
+   "tags": [
+    "board-talkjaw1"
+   ],
+   "cards": [
+    "c-studiobatch1",
+    "b-board-talkjaw1"
    ]
   },
   {
@@ -18146,16 +18182,6 @@
     "t-studiobatch1pics",
     "t-studiobatch1clips",
     "t-studiobatch1matte"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukECkv4Cp3PsEuYkJU3",
-   "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
-   "first": "2026-12-04T23:13:08-08:00",
-   "last": "2026-12-04T23:13:24-08:00",
-   "tags": [],
-   "cards": [
-    "c-studiobatch1"
    ]
   },
   {
@@ -24375,8 +24401,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "23a78e8aea1271f5f7c1e406630f90bb83e2250b",
- "synced_at": "2026-12-05T07:28:13+00:00",
+ "synced": "c6cd2d1f31664652a4bf76f4fc2dadd4d57ee888",
+ "synced_at": "2026-12-05T07:32:56+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
