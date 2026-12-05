@@ -142,7 +142,7 @@
    "id": "c-bcc2",
    "tag": "bcc2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Game Shell",
    "night": false,
    "title": "Build Command Center: tabs, shared counts, Overview",
@@ -178,6 +178,10 @@
     {
      "d": "2026-12-04",
      "t": "Built bcc2 per 20-overview.md: four tabs, buildCounts(), Overview; buildlog_test B18 and the moved older checks pass (portrait and landscape), full smoke passes, every picture looked at. Not seen on the phone yet."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as bcc2: Builds screen: four tabs (Overview, Pipeline, My Tests, History) and a new Overview with every number counted in one place"
     }
    ],
    "prompt": {
@@ -188,13 +192,14 @@
     "model": "Claude Sonnet 5.5 (row C: the tab move changes many older checks and the session works out how each one maps; none of the three Fable conditions holds)",
     "effort": "high (a new tab bar and a counting function that three views share, with older tests to move; one session can hold it)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/build-command-center/02-shared-invariants.md, claude/build-command-center/20-overview.md and card c-bcc2 in data/board.json. Your first push is the commit board: start c-bcc2. Build tag bcc2, and nothing else. Follow the package file exactly: its Instructions, Edge cases and Acceptance tests, run python3 tools/buildlog_test.py and the full python3 tools/smoke.py, look at every picture, write the Built notes into the package file, then ship with python3 tools/ship.py bcc2. If an instruction conflicts with the code, stop and write ended without shipping on the card with the one conflict. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-04"
   },
   {
    "id": "c-bcc3",
    "tag": "bcc3",
    "lane": "claude",
-   "col": "wait",
+   "col": "up",
    "theme": "Game Shell",
    "night": false,
    "title": "Build Command Center: Pipeline",
@@ -213,6 +218,10 @@
     {
      "d": "2026-12-04",
      "t": "Created by c-bcc1 from Tom's BUILD COMMAND CENTER spec v1.0 (claude/build-command-center/00-product-spec.md); package file 30-pipeline.md."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Unblocked: Build Command Center: tabs, shared counts, Overview is done."
     }
    ],
    "prompt": {
@@ -223,8 +232,7 @@
     "model": "Claude Sonnet 5.5 (row B: the steps are written in the package file and tests catch mistakes)",
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/build-command-center/02-shared-invariants.md, claude/build-command-center/30-pipeline.md and card c-bcc3 in data/board.json. Your first push is the commit board: start c-bcc3. Build tag bcc3, and nothing else. Follow the package file exactly: its Instructions, Edge cases and Acceptance tests, run python3 tools/buildlog_test.py and the full python3 tools/smoke.py, look at every picture, write the Built notes into the package file, then ship with python3 tools/ship.py bcc3. If an instruction conflicts with the code, stop and write ended without shipping on the card with the one conflict. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "waiting_on": "claude"
+   }
   },
   {
    "id": "c-bcc4",
@@ -11823,8 +11831,8 @@
    "lane": "claude",
    "col": "up",
    "theme": "Voice Clips",
-   "count": 2,
-   "title": "Merge 2 new voice takes",
+   "count": 4,
+   "title": "Merge 4 new voice takes",
    "next": "New voice takes were saved on branch takes. Merge them into the game.",
    "prompt": {
     "what": "Merges the voice takes you recorded on your phone.",
@@ -11843,11 +11851,15 @@
     {
      "d": "2026-12-02",
      "t": "Added by board-sync: new files on branch takes."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "2 more take file(s) arrived."
     }
    ],
    "blocks": [],
    "created": "2026-12-02",
-   "changed": "2026-12-02"
+   "changed": "2026-12-04"
   },
   {
    "id": "b-vlmerge3",
@@ -14215,6 +14227,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukGnvncksYM6YchykW3",
+   "title": "Build Command Center: tabs, shared counts, Overview",
+   "first": "2026-12-04T19:06:24-08:00",
+   "last": "2026-12-04T19:30:40-08:00",
+   "tags": [
+    "bcc2"
+   ],
+   "cards": [
+    "c-bcc2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFwMm8MEhodFr4MVYr",
    "title": "Bobby, Ilan and Cast: what I need from you",
    "first": "2026-12-04T19:28:08-08:00",
@@ -14255,16 +14279,6 @@
    ],
    "cards": [
     "c-tomguardown1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGnvncksYM6YchykW3",
-   "title": "Build Command Center: tabs, shared counts, Overview",
-   "first": "2026-12-04T19:06:24-08:00",
-   "last": "2026-12-04T19:06:24-08:00",
-   "tags": [],
-   "cards": [
-    "c-bcc2"
    ]
   },
   {
@@ -20393,30 +20407,6 @@
    "cards": [
     "c-qa-bug12"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDEgy2X4Dv7jdvw1DX",
-   "title": "Rose asks for a piggyback right after the piggyback scene",
-   "first": "2026-11-21T03:28:53Z",
-   "last": "2026-11-21T03:30:48Z",
-   "tags": [
-    "qa-coh04"
-   ],
-   "cards": [
-    "c-qa-coh04"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGpaW1o4Mr6QMGPE5R",
-   "title": "Orange cube replays its first look after the boss",
-   "first": "2026-11-21T03:28:56Z",
-   "last": "2026-11-21T03:29:54Z",
-   "tags": [
-    "qa-coh06"
-   ],
-   "cards": [
-    "c-qa-coh06"
-   ]
   }
  ],
  "seen": {
@@ -20555,11 +20545,13 @@
    "takes/20261202T033305-aqm/part-001.json",
    "takes/20261202T033305-aqm/state.json",
    "takes/20261202T193607-7cw/part-001.json",
-   "takes/20261202T193607-7cw/state.json"
+   "takes/20261202T193607-7cw/state.json",
+   "takes/20261205T032942-w5p/part-001.json",
+   "takes/20261205T032942-w5p/state.json"
   ]
  },
- "synced": "9bae261e9e40af107d4051f5a9f8c03cc8f6fbee",
- "synced_at": "2026-12-05T03:29:42+00:00",
+ "synced": "bc2d692c6cfa4181545fdc80df59643f03f19a5d",
+ "synced_at": "2026-12-05T03:30:53+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
