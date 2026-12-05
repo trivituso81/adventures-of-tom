@@ -18560,6 +18560,29 @@
     "text": "Read CLAUDE.md and the card c-nt-night-night-test in data/board.json with its history. Your first push is the commit board: start c-nt-night-night-test.\n\nThe night test run (tools/night/tests.json) found that the test night__night_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47559499693). Command: python3 -I tools/night/night_test.py\n\nLast lines of its output:\ntom/adventures-of-tom/tools/night/report.py\", line 155, in f\n    check_night_cards(b, box['added'], a.repo)\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/night/report.py\", line 173, in check_night_cards\n    if p.returncode: raise RuntimeError('board_check refused the night cards: ' + p.stdout[-600:])\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: board_check refused the night cards: Traceback (most recent call last):\n  File \"/tmp/tmpxoqbl1jq/wk/tools/board_check.py\", line 202, in (module)\n    import studiocheck\nModuleNotFoundError: No module named 'studiocheck'\n\n\nFAIL the card is on the remote main \nFAIL the malformed unrelated card is still on the board, unchanged, and shown as a WARN in the report log tures-of-tom/tools/night/report.py\", line 173, in check_night_cards\n    if p.returncode: raise RuntimeError('board_check refused the night cards: ' + p.stdout[-600:])\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: board_check refused the night cards: Traceback (most recent call last):\n  File \"/tmp/tmpxoqbl1jq/wk/tools/board_check.py\", line 202, in (module)\n    import studiocheck\nModuleNotFoundError: No module named 'studiocheck'\n\n\nok   latest.json is on branch night\nok   a third night with the same failure adds nothing\nok   N1 a row limit is 1.5 x its minutes (b3_test 105 minutes, not 140)\nok   N2 only a row declared under 10 minutes is retried, and never after a timeout\nok   N3 the slowest row of the real manifest (b3_test) can take at most the budget, with its retry\nok   N4 every real group declares at most the budget (cap less 20 percent)\nok   N5 b3_test is a group of its own\nok   N6 the workflow runs every group of the manifest and installs opencv-python-headless\nok   N7 a group stops starting rows when its budget is spent and lists the rest\nok   N8 no row runs past the group budget: the 2.5 s row is cut at the 3 s budget (it still ran, a 1 minute row has a 3 minute limit)\nok   N9 a row cut by the budget is a failure with TIMEOUT in its tail and is not retried (about 1.8 s, not 3.6)\nok   N10 manifest_check refuses a group that declares more than the budget\nok   N11 manifest_check refuses a group that is not in the workflow matrix\nFAILS: ['second night adds the card', 'the card is on the remote main', 'the malformed unrelated card is still on the board, unchanged, and shown as a WARN in the report log']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-night-night-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end"
+  },
+  {
+   "id": "svc-art-bake",
+   "service": "art-bake",
+   "lane": "github",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "art-bake is running",
+   "next": "art-bake is running",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47575879208",
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "art-bake started."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05"
   }
  ],
  "sessions": [
