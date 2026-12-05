@@ -17492,7 +17492,7 @@
   {
    "id": "t-studiobatch1matte",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "setup",
    "title": "Batch 1 matte: cut Tom out of the 7 clips",
@@ -17507,7 +17507,7 @@
     "c-studiobatch1"
    ],
    "created": "2026-12-04",
-   "changed": "2026-12-04",
+   "changed": "2026-12-05",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
     "opening": "Tap Cut out the clips on the card, twice"
@@ -17521,12 +17521,26 @@
     "done_when_made": true,
     "want": false,
     "run": {
-     "state": "running",
+     "state": "done",
      "step": "matte",
-     "at": "2026-12-05T07:13:01Z",
+     "at": "2026-12-05T07:14:52Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47492865566",
-     "n": 7,
-     "est": 1.59
+     "made": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+     ],
+     "already": [],
+     "failed": [],
+     "skipped": [],
+     "held": [],
+     "pending": [],
+     "spent": 1.5925,
+     "cap": 2.41
     },
     "jobs": {
      "26": {
@@ -17715,8 +17729,17 @@
      "d": "2026-12-04",
      "t": "Tom approved: Cut out the clips (7 jobs, about $1.61, cap $2.41). Tom (23:12): \"i cant find it, i approve you to do it here\" - started by Claude with the same commit the button writes.",
      "at": "2026-12-05T07:12:32.000Z"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Studio run, cut out the clips: made 7 jobs (26, 27, 28, 29, 30, 31, 32). Booked about $1.59 (an estimate: fal reports no charge)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Done: every job of this card is made. The results are on branch studiogen."
     }
-   ]
+   ],
+   "done": "2026-12-05"
   },
   {
    "id": "t-svc-voice-gen",
