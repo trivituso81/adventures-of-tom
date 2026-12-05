@@ -16049,7 +16049,7 @@
    "id": "c-milertransfer1",
    "tag": "milertransfer1",
    "lane": "claude",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle Animations",
    "night": false,
    "title": "Wire Tom's Million-Miler Transfer Capstone (10 s)",
@@ -16096,9 +16096,12 @@
      "d": "2026-12-05",
      "t": "Tom (chat, 02:44): \"Can you just continue this work here in this conversation and just make all of the assets you need via the services you want to do? I approve everything\". The same session continues: it starts the pictures job, approves the pictures that pass its own look, and builds the move.",
      "at": "2026-12-05T10:45:39Z"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Unblocked: Generate the four stage pictures for Million-Miler Transfer is done."
     }
-   ],
-   "waiting_on": "tom"
+   ]
   },
   {
    "id": "c-guardfresh1",
@@ -16959,7 +16962,7 @@
   {
    "id": "t-milertransferpics",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "pictures",
    "title": "Generate the four stage pictures for Million-Miler Transfer",
@@ -17002,6 +17005,10 @@
     {
      "d": "2026-12-05",
      "t": "Pictures job: made 4 pictures, QA: 12 of 13, 13 of 15, 11 of 15, 11 of 12. Spent about $0.21."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Done by the board: you approved stage-tom-porschefront, stage-tom-porscheopen, stage-tom-airstairs, stage-tom-redcarpet in the Art Library."
     }
    ],
    "gen": {
@@ -17110,7 +17117,8 @@
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukF5yem56uVRPiSmQTp",
     "opening": "unknown"
-   }
+   },
+   "done": "2026-12-05"
   },
   {
    "id": "b-board-milerpics1",
@@ -17246,7 +17254,7 @@
    "url": "https://claude.ai/code/session_01RXeukF5yem56uVRPiSmQTp",
    "title": "Wire Tom's Million-Miler Transfer Capstone (10 s)",
    "first": "2026-12-05T02:34:29-08:00",
-   "last": "2026-12-05T02:45:40-08:00",
+   "last": "2026-12-05T02:47:24-08:00",
    "tags": [
     "board-milerpics1"
    ],
@@ -23610,8 +23618,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "e322f01d5deb58f002656c48f573c679b0ea717b",
- "synced_at": "2026-12-05T10:46:01+00:00",
+ "synced": "6f6cdd8b83da4dad7fd15839ca6753b27f9ff403",
+ "synced_at": "2026-12-05T10:47:38+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
