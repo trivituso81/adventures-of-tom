@@ -14154,9 +14154,9 @@
    "theme": "Characters",
    "night": false,
    "title": "Design Ilan's three Vibes and 18 moves",
-   "next": "Opus 5.5 high, in a new conversation. Designs his three Vibes and 18 moves with you one move at a time, then writes claude/ilan-kit-spec.md and the install cards. Run this one first so Bobby's session can check its themes.",
+   "next": "Shipped as ilankit1: claude/ilan-kit-spec.md (Brain Doc, Red-Eye Pro, Future Pilot, 18 moves, approved by Tom 19:50), canon lines, Tag Team ideas. Next: c-ilan-heroprompts writes his hero and walk entries, then t-ilan-heroart, then c-ilan-install.",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "nothing for Tom: c-ilan-heroprompts",
    "created": "2026-12-05",
    "changed": "2026-12-04",
    "chat": {
@@ -14176,6 +14176,10 @@
     {
      "d": "2026-12-04",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom approved the three Vibes at 19:36 (\"ok proceed\"), corrected 19:43 (\"Ilan doesnt work with humans he's only worked in labs with rats. and you can give me all his moves in one big table\") and 19:48 (\"his first vibe is too rat heavy\"), and approved the whole kit at 19:50 (\"ok approved\"). Spec written to claude/ilan-kit-spec.md; added c-ilan-heroprompts, t-ilan-heroart and c-ilan-install."
     }
    ],
    "prompt": {
@@ -14384,6 +14388,107 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "c-ilan-heroprompts",
+   "tag": "ilanhero1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Characters",
+   "night": false,
+   "title": "Write Ilan's hero and walk prompts in the Art Library",
+   "next": "Opus 5.5 medium, in a new conversation. Adds the Art Library entries ilan-hero and ilan-walking-sheet (copied from Michael's two entries, no photos: his reference is art/raw/studio/guard/ilan-start.png), so you can generate them on card t-ilan-heroart.",
+   "blocks": [
+    "t-ilan-heroart"
+   ],
+   "after": "t-ilan-heroart",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "created by c-ilan-kit"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Created by c-ilan-kit: no hero, walk sheet or portrait of Ilan exists in art/raw/characters and the Art Library has no entry for them, so the entries come before your pictures card."
+    }
+   ],
+   "prompt": {
+    "what": "Adds the two Art Library entries for Ilan's hero painting and walking sheet, so Tom can press Generate on card t-ilan-heroart.",
+    "before": [
+     "Nothing to do first. Open a NEW conversation in the Little Elsewhere Project, choose Claude Opus 5.5, set effort to medium, then paste the prompt."
+    ],
+    "model": "Claude Opus 5.5 (row D: a prompt for a picture generator, judged by taste)",
+    "effort": "medium (one prompt pair adapted from Michael's entries, which worked)",
+    "text": "Read CLAUDE.md (sections Images only in the Art Library, Image and video prompts: clean, each thing once, New characters and ability pose sheets), claude/handoff-rules.md, docs/CHARACTER_PIPELINE.md (sections 3 and 3A), card c-ilan-heroprompts in data/board.json, claude/next-addendum-ilan.md (Update 2026-12-04) and the Ilan lines of claude/canon-addendum.md. Your first push is the commit board: start c-ilan-heroprompts. TASK: add two Characters entries to the Art Library in data/art-prompts.json, group Ilan: ilan-hero (one full-body hero painting, ar 2:3) and ilan-walking-sheet (3 x 3 walk, ar 1:1, ref art/raw/characters/ilan-hero-ref-v1.png, which the approval writes). Copy the shape and wording of the entries michael-hero and michael-walking-sheet exactly and change only what is about the person. Tom said no photos are needed: the hero's reference is art/raw/studio/guard/ilan-start.png (his approved look, also the first frame of his standard clips art/raw/clips/std-ilan-*); look at it and describe nothing it already shows. He is 5'8, an adult (head share about 0.21 to 0.22). No banned style words (16-bit, 32-bit, SNES, Final Fantasy, pixel art, retro, sprite), no left or right words. Mirror any entry list the Library builds from (tools/art-library/char-prompts.js GROUP and PRONOUN he), print the entry count before and after, assert no other entry changed, run node tools/art-library/validate.js and the Characters EXPECT count in the Art Library test, python3 tools/board_check.py. Then make card t-ilan-heroart Up next (col up, drop waiting_on), write the CHANGES heading ## ilanhero1 and ship with python3 tools/ship.py ilanhero1. Tell Tom the Generate cost before he presses. Do not run any paid job. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "t-ilan-heroart",
+   "lane": "tom",
+   "col": "wait",
+   "waiting_on": "claude",
+   "theme": "Characters",
+   "ask": "pictures",
+   "title": "Make Ilan's hero painting and walking sheet",
+   "next": "Starts when card c-ilan-heroprompts has added the two entries. ADMIN > ART LIBRARY > Characters, group Ilan: press Generate on Ilan hero painting and Approve the one you like; then press Generate on Ilan walking sheet (it copies the approved hero) and Approve it. That unblocks Ilan's install (card c-ilan-install).",
+   "blocks": [
+    "c-ilan-install"
+   ],
+   "done_when": {
+    "art_approved": [
+     "ilan-hero",
+     "ilan-walking-sheet"
+    ]
+   },
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "created by c-ilan-kit"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Created by c-ilan-kit: the install needs his walk sheet, hero picture and portrait, and none exists yet (no photos needed, Tom 12-04 19:19)."
+    }
+   ]
+  },
+  {
+   "id": "c-ilan-install",
+   "tag": "ilaninstall1",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Characters",
+   "night": false,
+   "title": "Install Ilan: party, kit, lines, recruit at Sol",
+   "next": "Sonnet 5.5 high, in a new conversation, after your card t-ilan-heroart. Installs Ilan as an optional LA recruit with his approved kit (claude/ilan-kit-spec.md): party data, the three Vibes and 18 moves, lines, Sol's recruit option, Battle Guide entries.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "created by c-ilan-kit"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Created by c-ilan-kit when Tom approved the kit (19:50). Waits on t-ilan-heroart (hero painting and walk sheet)."
+    }
+   ],
+   "prompt": {
+    "what": "Installs Ilan as an optional Los Angeles recruit with his approved kit: party data, three Vibes and 18 moves, spoken lines, Sol's recruit option and the Battle Guide entries.",
+    "before": [
+     "Card t-ilan-heroart must be done: Ilan hero painting and Ilan walking sheet approved in the Art Library.",
+     "Open a NEW conversation in the Little Elsewhere Project, choose Claude Sonnet 5.5, set effort to high, then paste the prompt."
+    ],
+    "model": "Claude Sonnet 5.5 (row B and C: the kit and the recruit rules are written down, tests catch mistakes; the wiring across files is worked out in the session)",
+    "effort": "high (a whole character across several files: party, kit, lines, recruit rules, Battle Guide, but one session holds it)",
+    "text": "Read CLAUDE.md (sections Hard rules, No unused voice, ElevenLabs voice limit, Real heights, Dialogue faces never use hero paintings, Designing a move, Battle animations are out of scope for the battle system), claude/handoff-rules.md, card c-ilan-install in data/board.json, claude/ilan-kit-spec.md (the approved kit: do not change a name, line, number or fork), claude/next-addendum-ilan.md (Part A: install and Sol's recruit option; the 2026-12-04 update replaces the placeholder kit with the real one) and claude/battle-spec-v12.1.md sections 1.2, 1.3, 2.6 and 4.9 (Justin is the model of an optional recruit). Your first push is the commit board: start c-ilan-install. Build tag ilaninstall1. TASK: (1) Character: install his approved walk sheet and hero from the Art Library per docs/CHARACTER_PIPELINE.md section 6, height 5'8 in data/heights.json, member entry ilan (home la, shared XP), talk face and dialogue portrait (never the hero crop for dialogue), menu portrait, the Capstone banner bust (tools/clip-bake/make_bust.py); his standard battle clips art/raw/clips/std-ilan-* wired like the other recruits. (2) Kit: data/b3-kit-ilan.js in the same format as data/b3-kit-justin.js with the ids of the spec, the three Vibes in B3_CAST order ilan_brain, ilan_redeye, ilan_pilot, the Vibe-owned statuses foggy and well_rested and the counter checklist exactly as the spec defines them, Capstone tiers per the spec, forks, Overpep, picture entries in engine/b3-pictures.js for every new move and status (Rose Mode), and Battle Guide words for any new value it needs. Every move uses anim kind default (no clip work). (3) Lines: one line per move in data/lines.js, the exact words of the spec, wired to its move; a speaker for Ilan in data/dialog-cast.js; check the ElevenLabs slot count first and if no slot is free, play through speech synthesis and say so (never delete a voice). python3 tools/clip-audit/unused_voice.py must report 0. (4) Recruit: Part A2 and A3 of the addendum (Sol's option on blvd, the gate table, swap-out, the flight goodbye, late-joiner Vibes per v12.1 1.2 and 1.3). (5) Tests: python3 tools/b3_test.py, node tools/b3-sim.js check, python3 tools/kit_test.py ilan, the party-rule cases of A4, python3 tools/battle_guide_test.py, python3 tools/smoke.py with IDS=tom,ilan, look at the frames in portrait and landscape. Add one canon line per new decision to claude/canon-addendum.md in the repo and the Project. Write ## ilaninstall1 in docs/CHANGES.md, set after on this card (a Tom play card if he must judge something by eye, else nothing for Tom: end), ship with python3 tools/ship.py ilaninstall1. Do not run any paid job and do not ask Tom to review a battle animation. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [

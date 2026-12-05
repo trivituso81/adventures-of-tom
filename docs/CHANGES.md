@@ -1,3 +1,13 @@
+## ilankit1 (2026-12-04): Ilan's kit is designed and approved: Brain Doc, Red-Eye Pro and Future Pilot, 18 moves
+
+Card c-ilan-kit. Designed with Tom one step at a time: the three Vibes (19:36 "ok proceed"), then all 18 moves in one table at his ask, two corrections ("Ilan doesnt work with humans he's only worked in labs with rats"; "his first vibe is too rat heavy"), approved at 19:50 ("ok approved").
+
+- **Spec:** `claude/ilan-kit-spec.md` in the format of battle spec v12.1 section 4: Brain Doc (starting Vibe, Tempo: lab neuroscience and his regulatory job; Capstone Rat Race), Red-Eye Pro (chapter 5, Support: sleep, time zones, arriving fresh; Capstone Hotel Wake-Up Call), Future Pilot (chapter 12, Striker: checklist, headset, pilot alphabet; Capstone First Solo Flight). Spoken lines, what each video shows and what the game draws, ids for the install, five Tag Team pair ideas.
+- **Checked against all ten kits:** no airline status, lounge, bags, airliner or marshal wands (Tom's), no food, no blankets or pillows (Rose's), no medicine (Deedee's), no binders or pens (Amy's). New owned statuses Foggy and Well Rested and the counter Checklist collide with nothing in the live data.
+- **Canon:** five dated lines in `claude/canon-addendum.md` (repo and Project).
+- **Next cards:** c-ilan-heroprompts (his hero and walk entries in the Art Library), t-ilan-heroart (Tom generates and approves them), c-ilan-install (the install, Sonnet 5.5 high).
+- **Not changed:** no engine, game data, art, voice or clips. Docs and the board only, so the full game test was skipped (Battle Guide and docs rule).
+
 ## guardpics1 (2026-12-04): the ten clean guard pictures from the animator are filed, and the clip step is queued
 
 Tom's zip "new guard poses": a guard pose and a start picture for amy, bobby, boppy, deedee, grace, ilan, justin, olivia, rose and tnb on flat magenta with no ground smear (the beige smear of the first batch of clips is gone from every picture). Saved as `art/raw/studio/guard/<name>-guard-pose.png` and `<name>-start.png`. Next: Tom pastes the clip message (card t-guardclips-paste) and the clips are checked and baked (card c-guardclips). No game file changed.

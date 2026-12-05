@@ -214,7 +214,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | build-command-center/01-architecture.md | Build Command Center: architecture and decisions (technical architect pass, 2026-12-04, build bcc1) | 2026-12-04 |
 | build-command-center/02-shared-invariants.md | Build Command Center: shared invariants (apply to every package) | 2026-12-05 |
 | build-command-center/10-live-status.md | Package P0 (card c-bcc1, build bcc1): live and this-phone header, sync, honest states. BUILT 2026-12-04 | 2026-12-04 |
-| build-command-center/20-overview.md | Package P1 (card c-bcc2, build bcc2): navigation, shared counts, Overview | 2026-12-05 |
+| build-command-center/20-overview.md | Package P1 (card c-bcc2, build bcc2): navigation, shared counts, Overview | 2026-12-04 |
 | build-command-center/30-pipeline.md | Package P2a (card c-bcc3, build bcc3): Pipeline | 2026-12-05 |
 | build-command-center/40-testing-inbox.md | Package P2b (card c-bcc4, build bcc4): My Tests inbox | 2026-12-05 |
 | build-command-center/50-history.md | Package P3a (card c-bcc5, build bcc5): History | 2026-12-05 |
@@ -835,11 +835,12 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | grump-hollow-redo.md | Grump Hollow redo: prompt and install plan (written 2026-10-30) | 2026-10-30 |
 | guide-flow-plan.md | Battle Guide animation flow: the plan (guideflow-plan, 2026-11-22) | 2026-11-22 |
 | guidegen-plan.md | Battle Guide makes and remakes battle videos (guidegen), plan and state | 2026-12-05 |
-| handoff-rules.md | How every next-session prompt is given to Tom (standing rules) | 2026-12-05 |
+| handoff-rules.md | How every next-session prompt is given to Tom (standing rules) | 2026-12-04 |
 | heist-fix5-plan.md | Muffin theft, fix round 5: the Mudling's whole path (plan, 2026-11-20) | 2026-11-20 |
 | heist-redo-plan.md | The muffin theft scene redo (chapter 1, Deedee's kitchen, scene `ch1Theft`) | 2026-12-05 |
 | icf-held-scoop-tint-strip.png | �PNG | 2026-12-05 |
 | idle-history.md | Tom's battle idle: the one history page and the method (idlebreath1, 2026-11-28) | 2026-11-28 |
+| ilan-kit-spec.md | Ilan's kit: 3 Vibes, 18 moves (approved by Tom 2026-12-04 19:50) | 2026-12-04 |
 | ipad-mode.md | iPad mode (`tab1`, 2026-11-02, 97c6439 on main, CHANGES (106)) | 2026-11-02 |
 | keysecrets-plan.md | Stop pasting API keys (keysecrets), plan and state | 2026-12-05 |
 | kit-recipe.md | Recipe: build one character's Option 3 Primary kit (phases 3c, 3d, 4) | 2026-12-05 |
@@ -1086,7 +1087,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 
 | File | First line | Date |
 |---|---|---|
-| studio/batch-00-pilot.md | Batch 00: the pilot, Tom's Overhead-Bin Bag Bash (card c-studiopilot1) | 2026-12-05 |
+| studio/batch-00-pilot.md | Batch 00: the pilot, Tom's Overhead-Bin Bag Bash (card c-studiopilot1) | 2026-12-04 |
 
 ## tom
 
