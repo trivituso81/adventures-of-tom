@@ -16863,6 +16863,31 @@
       "why": "",
       "at": "2026-12-05T06:34:23Z",
       "charged": true
+     },
+     "24": {
+      "n": 24,
+      "name": "studio-tom-mmt-B-t2",
+      "step": "pictures",
+      "rev": 1,
+      "state": "done",
+      "url": "https://v3b.fal.media/files/b/0ab52b40/ZXqSScA4d2dL4VOocWz3d_DGF6A13B.png",
+      "file": "results/batch-01/studio-tom-mmt-B-t2.png",
+      "endpoint": "google/nano-banana-2.1/edit",
+      "settings": {
+       "aspect_ratio": "9:16",
+       "resolution": "1K",
+       "output_format": "png",
+       "num_images": 1,
+       "seed": 1
+      },
+      "seed": 1,
+      "charge": 0.04,
+      "charge_basis": "estimate, $0.04: the higher of the planned unit price and fal's own ($0.04) times one picture. fal reports no charge; fal billing has the real one.",
+      "w": 768,
+      "h": 1376,
+      "why": "",
+      "at": "2026-12-05T06:34:44Z",
+      "charged": true
      }
     }
    },
