@@ -16667,7 +16667,7 @@
     "c-studiobatch1"
    ],
    "created": "2026-12-04",
-   "changed": "2026-12-04",
+   "changed": "2026-12-05",
    "chat": {
     "url": "",
     "opening": "Tap Make the pictures on the card, twice"
@@ -16681,12 +16681,38 @@
     "done_when_made": true,
     "want": false,
     "run": {
-     "state": "running",
+     "state": "done",
      "step": "pictures",
-     "at": "2026-12-05T06:31:58Z",
+     "at": "2026-12-05T06:35:29Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47489379129",
-     "n": 9,
-     "est": 0.36
+     "made": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+     ],
+     "already": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "failed": [],
+     "skipped": [],
+     "held": [],
+     "pending": [],
+     "spent": 0.36,
+     "cap": 0.45
     },
     "jobs": {
      "17": {
@@ -16930,6 +16956,10 @@
      "d": "2026-12-04",
      "t": "Tom did this.",
      "at": "2026-12-05T06:31:36.857Z"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Studio run, make the pictures: made 9 jobs (17, 18, 19, 20, 21, 22, 23, 24, 25); 9 already made. Booked about $0.36 (an estimate: fal reports no charge)."
     }
    ],
    "done": "2026-12-04"
