@@ -1,3 +1,7 @@
+## perfaudit0 (2026-12-04): board only, a card for the performance audit of saves, approvals, deploy and release tests
+
+Card c-perfaudit (Project Ops). Tom asked which model and effort should audit the system; the card holds the full prompt (Sonnet 5.5, xhigh). No game, tool or workflow file changed.
+
 ## reservecard1 (2026-12-04): Tom's Lounge Pass Flex is now Reserve Card Flex, seven states in 3.80 s from his own videos
 
 Card c-reservecard1. Tom's Frequent Flier Basic (`tom-ff-basic` bundle), move id `lounge_pass_flex` kept. Not seen on the phone yet; looked at in the Battle Guide preview and the bench fight (frames at every state boundary), not on a phone.
