@@ -13138,6 +13138,10 @@
     {
      "d": "2026-12-04",
      "t": "Part shipped as studiopilot1e: the pilot needs no brace picture; the clip message for fal is written"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Part shipped as studiopilot1f: Tom keeps the brace picture; the clip message has three clips"
     }
    ],
    "prompt": {
@@ -14136,6 +14140,23 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
+   "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
+   "first": "2026-12-04T17:42:36-08:00",
+   "last": "2026-12-04T19:22:17-08:00",
+   "tags": [
+    "studiopilot1a",
+    "studiopilot1b",
+    "studiopilot1c",
+    "studiopilot1d",
+    "studiopilot1e",
+    "studiopilot1f"
+   ],
+   "cards": [
+    "c-studiopilot1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
    "title": "Put Tom's own Defend video in the game and remove the old Wan Tom videos",
    "first": "2026-12-04T17:35:16-08:00",
@@ -14146,22 +14167,6 @@
    ],
    "cards": [
     "c-tomguardown1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
-   "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
-   "first": "2026-12-04T17:42:36-08:00",
-   "last": "2026-12-04T19:14:03-08:00",
-   "tags": [
-    "studiopilot1a",
-    "studiopilot1b",
-    "studiopilot1c",
-    "studiopilot1d",
-    "studiopilot1e"
-   ],
-   "cards": [
-    "c-studiopilot1"
    ]
   },
   {
@@ -20509,8 +20514,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "7763ed178694867b2a01101de1de41d82ae61a57",
- "synced_at": "2026-12-05T03:16:20+00:00",
+ "synced": "82904483588e2baa675bf8bf99206016f0d3e69d",
+ "synced_at": "2026-12-05T03:22:40+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
