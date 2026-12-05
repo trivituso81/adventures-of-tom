@@ -16049,11 +16049,11 @@
    "id": "c-milertransfer1",
    "tag": "milertransfer1",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Wire Tom's Million-Miler Transfer Capstone (10 s)",
-   "next": "A session makes the stage pictures through the Art Library first (you approve them), then builds the 1 s banner plus 10 second Capstone from batch 1's files and hands you one play card. Nothing is paid by the session.",
+   "next": "Waits on t-milertransferpics (the four stage pictures approved). Done so far (build board-milerpics1): the four pictures are Art Library entries with their prompts (the two car pictures are edits of the existing side picture), held in the move's draft. Next session: bake the approved pictures, bake the two clips and the talk hold, wire the 1 s banner plus 10 s assembly from batch-01.md Move 3, add the line, purge the old jet, wands, runway lights and glare art, test, and hand Tom one play card.",
    "created": "2026-12-04",
    "changed": "2026-12-05",
    "blocks": [],
@@ -16087,8 +16087,13 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Ended without shipping the move, on purpose: stage art comes first. Pushed board-milerpics1: four Art Library entries (stage-tom-porschefront, stage-tom-porscheopen, stage-tom-airstairs, stage-tom-redcarpet; prompts in tools/art-library/prompts/, the car pictures use art/raw/stage/tom-porsche.png as the reference; held in the move's draft, the live move is unchanged). The three-quarter front car is made because the side picture cannot read as driving toward the camera from the distance. Queued behind Tom's card t-milertransferpics. Nothing was generated or spent."
     }
-   ]
+   ],
+   "waiting_on": "tom"
   },
   {
    "id": "c-guardfresh1",
@@ -16960,6 +16965,46 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "t-milertransferpics",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "pictures",
+   "title": "Generate the four stage pictures for Million-Miler Transfer",
+   "next": "Open this card on the board and press Generate all 4 pictures (two taps; the page shows the price first, about $0.18), or open ADMIN > ART LIBRARY > Props > Battle stage and press Generate on each. Then Approve or Reject each one. What each should be: (1) stage-tom-porschefront: your black Porsche from the three-quarter front, headlights on, wheels turned a little left (a side-on car cannot drive toward the camera, so this is the car coming from the distance before it swerves round); (2) stage-tom-porscheopen: the same car from the side, facing left, the rear door nearest you swung wide open with the TOM card in its window (you step out in front of it); (3) stage-tom-airstairs: a private jet's white boarding stairs with gold handrails and a red carpet down the steps, top platform at the left (it slides in behind the monsters and lands on them); (4) stage-tom-redcarpet: one long straight red carpet with gold trim, flat (it rolls out from the stairs to the car). The two car pictures are made from the existing side picture of the Porsche, so they should look like the same car. Approving all four starts card c-milertransfer1, which builds the move.",
+   "done_when": {
+    "art_approved": [
+     "stage-tom-porschefront",
+     "stage-tom-porscheopen",
+     "stage-tom-airstairs",
+     "stage-tom-redcarpet"
+    ]
+   },
+   "links": [
+    {
+     "to": "art",
+     "ids": [
+      "stage-tom-porschefront",
+      "stage-tom-porscheopen",
+      "stage-tom-airstairs",
+      "stage-tom-redcarpet"
+     ],
+     "label": "Open the four pictures"
+    }
+   ],
+   "blocks": [
+    "c-milertransfer1"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the c-milertransfer1 session (build board-milerpics1): the move's stage needs four new pictures (the car from the front, the car with its door open, the private stairs, the red carpet). They exist as Art Library entries only. Nothing was generated or spent."
+    }
+   ]
   }
  ],
  "sessions": [

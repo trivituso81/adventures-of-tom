@@ -1,3 +1,13 @@
+## board-milerpics1 (2026-12-05): the four stage pictures of Million-Miler Transfer wait for Tom in the Art Library
+
+Card c-milertransfer1 (queued, not shipped). The card's rule is stage art first: the move is wired only after its pictures are approved, so this push adds the pictures and stops. No game file changed and nothing was generated or spent; the full game test is skipped (Battle Guide and Art Library data only).
+
+- **Four new Art Library entries** (Props > Battle stage), each with a hand-written prompt in `tools/art-library/prompts/`: `stage-tom-porschefront` (the black Porsche from the three-quarter front, headlights on, wheels turned left), `stage-tom-porscheopen` (the same car from the side, facing left, the near rear door swung open, the TOM card in its window), `stage-tom-airstairs` (a private jet's white boarding stairs with gold handrails and a red carpet down the steps, top platform at the left) and `stage-tom-redcarpet` (one long straight red carpet with gold trim, 2:1). The two car pictures are edits of the existing side picture `art/raw/stage/tom-porsche.png` (its reference), so they stay the same car.
+- **Why a front picture:** the existing car picture is exactly side-on; growing it while it moves sideways reads as sliding, not as driving toward the camera from the distance. The front picture carries the approach, the side picture the swerve and the stop, the door-open picture the arrival.
+- **Where they sit:** in the move's `draft` (`data/moves/move-tarmac-porsche-transfer.json`); the live move and `data/move-specs.js` are unchanged. A stage object may now name its picture shape (`ar`, one of 1:1, 3:2, 2:1, 4:3, 16:9: `tools/art-library/stage-prompts.js`, `tools/movebench/schema.py`).
+- **Checks:** the spec validates, `bundle.py --check`, `build_map.js --check`, `stage_bake_test.py` and `board_check.py` pass.
+- **Board:** new Tom card t-milertransferpics (pictures, about $0.18); c-milertransfer1 is queued behind it and builds the move once the four are approved.
+
 ## guardidle1 (2026-12-05): a guard idle loop plays after the guard rises and until the guard ends
 
 Card c-guardidle1. Tom (with a zip of 11 videos): "additional guard animations - to be changed after a character raises their guard, and then when the guard ends it should transition from this to removing the guard animation. we could call this guard idle".
