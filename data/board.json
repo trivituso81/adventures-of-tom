@@ -22330,18 +22330,6 @@
    "cards": [
     "c-qa-battle2"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEcJ1iNbSZTib9nw9o",
-   "title": "Battle system stage 14: balance pass",
-   "first": "2026-11-21T05:31:48Z",
-   "last": "2026-11-21T05:40:34Z",
-   "tags": [
-    "b3s14"
-   ],
-   "cards": [
-    "c-b3s14"
-   ]
   }
  ],
  "seen": {
@@ -22487,8 +22475,8 @@
    "takes/20261205T043545-ikm/state.json"
   ]
  },
- "synced": "3eb7f1e1c107904fd1b29d559ee8cca46269cbb1",
- "synced_at": "2026-12-05T05:40:23+00:00",
+ "synced": "d2ca96b6cdf5af4c021a9118ce51ae6287dcea31",
+ "synced_at": "2026-12-05T05:40:38+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
