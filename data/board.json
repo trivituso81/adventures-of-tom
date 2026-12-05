@@ -14877,6 +14877,10 @@
     {
      "d": "2026-12-04",
      "t": "Smug pictures made (jobs 17 to 25, $0.36), fitted, checked and filed as -t2. Sheets sent to Tom; waiting for his verdict. On go, t-studiobatch1clips gets its button back."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Part shipped as studiobatch1g: the nine smug pictures of batch 1 were made, fitted and checked and are filed"
     }
    ]
   },
@@ -17212,6 +17216,26 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
+   "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
+   "first": "2026-12-04T21:02:15-08:00",
+   "last": "2026-12-04T22:39:02-08:00",
+   "tags": [
+    "studiobatch1a",
+    "studiobatch1b",
+    "studiobatch1c",
+    "studiobatch1d",
+    "studiobatch1e",
+    "studiobatch1f",
+    "studiobatch1g"
+   ],
+   "cards": [
+    "c-studiobatch1",
+    "t-studiobatch1pics",
+    "t-studiobatch1clips"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukCiupgWdvm6ZRHvL5F",
    "title": "Install the new standard battle clips for all characters",
    "first": "2026-12-04T21:14:27-08:00",
@@ -17282,25 +17306,6 @@
     "c-guardrise1",
     "t-tomguardshadow",
     "b-board-tomguard"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
-   "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
-   "first": "2026-12-04T21:02:15-08:00",
-   "last": "2026-12-04T22:26:42-08:00",
-   "tags": [
-    "studiobatch1a",
-    "studiobatch1b",
-    "studiobatch1c",
-    "studiobatch1d",
-    "studiobatch1e",
-    "studiobatch1f"
-   ],
-   "cards": [
-    "c-studiobatch1",
-    "t-studiobatch1pics",
-    "t-studiobatch1clips"
    ]
   },
   {
@@ -23501,8 +23506,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "baabe6c78072ba7e547a8146735ac379c3aea652",
- "synced_at": "2026-12-05T06:37:46+00:00",
+ "synced": "d96024c30ce9b5940c33727ec236f2878883f029",
+ "synced_at": "2026-12-05T06:39:25+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
