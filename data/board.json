@@ -14768,7 +14768,7 @@
     "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
     "opening": "pasted by Tom from the board"
    },
-   "after": "t-studiobatch1pics",
+   "after": "t-studiobatch1clips",
    "prompt": {
     "what": "Makes the three remaining Frequent Flier moves of batch 1 by the studio steps through the API: plan page, pictures, clips, matte, hand-off. Tom approves the plan and taps one button per step.",
     "before": [
@@ -14807,6 +14807,10 @@
     {
      "d": "2026-12-04",
      "t": "Part shipped as studiobatch1b: batch 1's nine pictures were made, fitted and checked; the contact sheet is with Tom"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom passed the nine pictures (\"go\"). Step 3: seven clip jobs (10 to 16) written to batch-01; pictures filed as art/raw/stage/studio-tom-<name>.png; Tom card t-studiobatch1clips created."
     }
    ]
   },
@@ -16565,6 +16569,45 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "t-studiobatch1clips",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "title": "Batch 1 clips: make Tom's 7 Frequent Flier clips",
+   "next": "Tap the one button on this card, 'About $0.84: Make the clips (7 clips)', then tap it again to confirm (at most $1.25). The studio-gen Action makes the seven clips in about 10 minutes and closes this card by itself, then c-studiobatch1 checks every frame and builds one preview video per move for you to watch. Nothing to copy or paste.",
+   "steps": [
+    "Open this card on the board and find the button 'About $0.84: Make the clips (7 clips)'.",
+    "Tap it once. It changes to 'Tap again to confirm: about $0.84, at most $1.25'.",
+    "Tap it again within 4 seconds. The button says 'Asked. Waiting for the job to start...' and then 'Making...'.",
+    "Nothing more. When the seven clips are made this card closes by itself and c-studiobatch1 checks them."
+   ],
+   "blocks": [
+    "c-studiobatch1"
+   ],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "Tap Make the clips on the card, twice"
+   },
+   "studio": {
+    "batch": "batch-01",
+    "steps": [
+     "clips"
+    ],
+    "cap": 1.25,
+    "done_when_made": true,
+    "want": false
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Made by studiobatch1c. Tom looked at the pictures sheet (12-04 22:08: \"go\"): the nine pictures stand as made. Seven clips, one seed, 1.5 s each, first and last frame from the fitted pictures."
+    }
+   ]
   }
  ],
  "sessions": [
