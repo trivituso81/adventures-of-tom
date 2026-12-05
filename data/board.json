@@ -16888,6 +16888,31 @@
       "why": "",
       "at": "2026-12-05T06:34:44Z",
       "charged": true
+     },
+     "25": {
+      "n": 25,
+      "name": "studio-tom-mmt-Btalk-t2",
+      "step": "pictures",
+      "rev": 1,
+      "state": "done",
+      "url": "https://v3b.fal.media/files/b/0ab52b42/IKjVdogD_5l98OBOVTWLC_dHd6kV7Q.png",
+      "file": "results/batch-01/studio-tom-mmt-Btalk-t2.png",
+      "endpoint": "google/nano-banana-2.1/edit",
+      "settings": {
+       "aspect_ratio": "9:16",
+       "resolution": "1K",
+       "output_format": "png",
+       "num_images": 1,
+       "seed": 1
+      },
+      "seed": 1,
+      "charge": 0.04,
+      "charge_basis": "estimate, $0.04: the higher of the planned unit price and fal's own ($0.04) times one picture. fal reports no charge; fal billing has the real one.",
+      "w": 768,
+      "h": 1376,
+      "why": "",
+      "at": "2026-12-05T06:35:05Z",
+      "charged": true
      }
     }
    },
