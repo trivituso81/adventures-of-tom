@@ -13644,6 +13644,16 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukEuPR98ypqEKdLFLJ2",
+   "title": "Build Command Center: plan and live status header",
+   "first": "2026-12-04T18:40:19-08:00",
+   "last": "2026-12-04T18:40:19-08:00",
+   "tags": [],
+   "cards": [
+    "c-bcc1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGRs1J39kv6k6vcKQf",
    "title": "Fewer board-sync, art-gen and voice-index runs",
    "first": "2026-12-04T18:17:57-08:00",
@@ -20023,8 +20033,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "47b257ac51e1940832d14001b62b1c8b65fa352a",
- "synced_at": "2026-12-05T02:34:04+00:00",
+ "synced": "fe5c8b9c5d786ba93f0f162198814250910a58e1",
+ "synced_at": "2026-12-05T02:40:33+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
