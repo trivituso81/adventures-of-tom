@@ -27,6 +27,10 @@ Tom: "I would love for your first statement to me to be what you actually did...
 
 Then only what he needs to judge the work (decisions I made, one line each). The two-line handoff and next prompt at the end of a session stay as before.
 
+## Every reply links the card it names (standing rule, Tom 2026-12-04)
+
+Tom (12-04 19:02): "do cards have a direct link? if not they need to. and then all future responses that you do whever in this proejct should have a direct link to the card refrenced ALWAYS." Every card opens from its own address: `https://trivituso81.github.io/adventures-of-tom/board.html?card=<card id>` (`board.html` reads `?card=`, builds2). In EVERY reply in this Project, whenever a card is named (the card the session works on, the next card, a Tom card, a card another card waits on), write its id as a markdown link to that address, for example [c-bcc2](https://trivituso81.github.io/adventures-of-tom/board.html?card=c-bcc2). This holds for the first line, the closing two lines, handoffs and prompts shown in chat; it does not apply inside files or card text, where the plain id stays. A reply that names a card without its link is an error.
+
 ## The board: check every request against it (standing rule, Tom 2026-11-19 12:42)
 
 Tom: "for any conversation i initiate, check against the board to see if it's an update or change to an existing item, or a new item needs to be added." `data/board.json` (ADMIN > BOARD) is the one list of open work. Rules in `claude/handoff-rules.md` section "The board"; facts in `claude/next-addendum-board1.md`. In short, at the START of every session, whatever Tom opens with, read the board and decide which of these his request is, and say it in the first line of your reply ("Board: updates card X", "Board: new card Y", "Board: no change"):
