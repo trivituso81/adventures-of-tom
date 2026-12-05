@@ -17936,6 +17936,16 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukCrNHTXMxVMBmcCNMn",
+   "title": "Merge Tom's 3 kept takes: Go away, Miler, Flight canceled",
+   "first": "2026-12-05T11:11:06-08:00",
+   "last": "2026-12-05T11:11:06-08:00",
+   "tags": [],
+   "cards": [
+    "c-voicemerge-1205"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukH11K2wA1erNzRtGtB",
    "title": "Design Bobby's three Vibes and 18 moves",
    "first": "2026-12-05T10:04:41Z",
@@ -23760,8 +23770,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "5ade25051300748100a9870a70cd40af9adbb7c1",
- "synced_at": "2026-12-05T19:09:51+00:00",
+ "synced": "e9d8a261bbb6d585dd08d54e0193036a841899c1",
+ "synced_at": "2026-12-05T19:11:22+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
