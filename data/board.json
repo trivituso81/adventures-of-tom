@@ -12670,6 +12670,10 @@
     {
      "d": "2026-12-04",
      "t": "Added by c-animstudio1 (claude/animation-studio.md section 12, step 4). Tom: \"Quality comes first, cost second, and my copy-paste time is a real cost.\" One move, because nobody has tested how big a list the fal assistant runs or whether it keeps exact names, and a heaved thing is a type no move has played in the game yet."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "animstudio2: the process file now carries GPT-6.2 Astra's review (joins with their pictures, the throw handoff, Bria settings, matte repair limits, failed jobs skip their dependents, the link-as-source test). The pilot reads it as written."
     }
    ],
    "prompt": {
@@ -12811,6 +12815,30 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "c-animstudio2",
+   "tag": "animstudio2",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Studio process: take in the outside review (GPT-6.2 Astra)",
+   "next": "Applying 8 of Astra's 9 findings to claude/animation-studio.md before the pilot spends anything.",
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukEfcBnL47bUJYEFzjg",
+    "opening": "\"I've been using the attached spec for Gemini to help me with producing the assets\""
+   },
+   "after": "nothing for Tom: c-studiopilot1",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Tom sent GPT-6.2 Astra's review of claude/animation-studio.md (\"here is the answer from astra\")."
+    }
+   ]
   }
  ],
  "sessions": [
