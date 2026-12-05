@@ -182,6 +182,7 @@ function b3FixLoadout(id,L,gate) {
     if(ids.includes(main)) out.main=main;
     out.pocket=!pocketOk?null:ids.includes(L.pocket)&&L.pocket!==out.main?L.pocket:ids.find(v=>v!==out.main)||null;
   }
+  if(L.pin&&B3_PINS[L.pin]&&pocketOk) out.pin=L.pin;   // v12pins: the Pin slot opens with the Pocket (chapter 7); the Scrapbook's own rules (one wearer, drawn Pins only) are engine/b3-pins.js b3PinFixBook
   b3PayBank(id,out);
   const pool=b3QuirkPool(id,out),seen={};
   out.quirks=out.quirks.map((_,i)=>{ const q=Array.isArray(L.quirks)?L.quirks[i]:null; if(!q||!pool.includes(q)||seen[q]) return null; seen[q]=true; return q; });
@@ -342,7 +343,7 @@ function b3Kit(id,L) {
   const counters=[],traits=casual?[V.trait,...allV.filter(X=>X!==V).map(X=>X.trait)]:[V.trait];
   if(casual) { for(const X of allV) if(X.counter) counters.push(X.counter); }   // every Trait is on, and so is each Vibe's Portable Counter (the Trait states how it builds)
   else { if(V.counter) counters.push(V.counter); if(P&&P.counter&&pocketSkills.some(s=>B3_SKILLS[s].counter===P.counter.id)) counters.push(P.counter); }
-  return {main:V.id,pocket:P?P.id:null,pocket2:P2?P2.id:null,basic:V.basic,skills:[...mainSkills,...pocketSkills],pocketSkills,trait:V.trait,traits,quirks:L.quirks.filter(Boolean),
+  return {pin:L.pin||null,pinOpen:b3PocketOpen(L),main:V.id,pocket:P?P.id:null,pocket2:P2?P2.id:null,basic:V.basic,skills:[...mainSkills,...pocketSkills],pocketSkills,trait:V.trait,traits,quirks:L.quirks.filter(Boolean),
     lean:V.lean,row:b3RowOf(L),counters,rank:b3VibeRank(L,V.id),casual,overpep:b3OverList(L,vibes,core),stars:b3StarList(L,vibes,core),fork:b3ForkMap(L,vibes,core)};
 }
 // What a kit's Trait and equipped Quirks (those whose rule is written) put on a unit:
@@ -352,9 +353,10 @@ function b3Kit(id,L) {
 //   counters   counters a Quirk keeps for itself ({id, name, max}: Upgrade Certificate)
 //   custom     {<one-off rule name>: its numbers} (engine/b3-custom.js)
 //   allyMods   mods the Quirk gives every family member as the fight begins (Coaster Policy: engine/b3-core.js b3NewFight)
-function b3KitPassives(K) {
+// `pins` (v12pins): the ids of the Pins this member has working, from b3PinsOn (engine/b3-pins.js); their rows are laid out the same way.
+function b3KitPassives(K,pins) {
   const out={listeners:[],mods:[],counters:[],custom:{},immune:[],shieldMods:[],allyMods:[]};
-  for(const P of [...(K.traits||[K.trait]).map(t=>B3_TRAITS[t]),...K.quirks.map(q=>B3_QUIRKS[q])]) {
+  for(const P of [...(K.traits||[K.trait]).map(t=>B3_TRAITS[t]),...K.quirks.map(q=>B3_QUIRKS[q]),...(pins||[]).map(i=>B3_PINS[i])]) {   // v12pins: the Pins in play are rows of the same shape
     if(!P||P.soon) continue;
     if(P.on) out.listeners.push(P);
     (P.listen||[]).forEach((L,i)=>out.listeners.push(Object.assign({},L,{id:P.id+':'+i,pid:P.id,name:P.name})));

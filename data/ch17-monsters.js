@@ -69,6 +69,7 @@ const TWINLENS_SPRITE=(()=>{
 Object.assign(MONSTERS,{
   twinlens:{id:'twinlens',coins:260,coinStep:18,name:'The Archivist’s Twin Lenses',the:'the Archivist’s Twin Lenses',short:'Twin Lenses',sprite:TWINLENS_SPRITE,pal:TWINLENS_PAL,scale:4,eyes:[[20,34],[60,34]],mouth:[40,48],
     hp:330,hpStep:18,atk:5,xp:170,xpStep:10,level:25,rank:'BOSS',
+    drop:{id:'lightmeter',chance:1,once:true,msg:'The Archivist\u2019s brass light meter dropped out of the gantry. It says the room is fine. It went in a pocket.'},   // v12pins: the chapter's signature item, a certain drop the first time (data/b3-pins.js)
     intro:'A brass gantry unfolds out of the ceiling with a cold lens on one side and an amber one on the other. Both of them are looking at you. A very calm voice says, Please hold still. I am making space.',
     attacks:['The Twin Lenses focus a pinpoint of light on {t}.','The Twin Lenses take a snapshot of {t}.','The Twin Lenses rack focus, and {t} goes soft at the edges.'],
     special:{name:'Long Exposure',every:3,kind:'all',msg:'LONG EXPOSURE! The Twin Lenses hold the shutter open and everyone is stuck in the frame!'},

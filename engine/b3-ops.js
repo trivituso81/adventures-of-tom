@@ -91,6 +91,8 @@ function b3PutStatus(F,c,t,e) {
   const S=B3_STATUS[e.id];
   // Warm Beats Cold: some units cannot be given some statuses at all.
   if(t.immune&&t.immune.includes(e.id)) { c.beats.push({t:'immune',tgt:t.key,id:e.id,g:c.g}); return; }
+  // v12pins, Priority Tag: in its first rounds a monster cannot give its wearer Fatigue (engine/b3-custom.js b3PinGuard).
+  if(e.id==='fatigue'&&c.actor.side!==t.side&&b3PinGuard(F,t)) { c.beats.push({t:'immune',tgt:t.key,id:e.id,g:c.g}); return; }
   // Privacy Screen (v12ledger, a Suite Door Slide fork): a family member with the `noRiders` flag is not given a status by an attack from the other side.
   if((S.kind==='debuff'||S.kind==='mark')&&c.actor.side!==t.side&&b3HasFlag(t,'noRiders')) { c.beats.push({t:'immune',tgt:t.key,id:e.id,g:c.g}); return; }
   // Inside Voice (`debuffImmune`): nothing bad from the other side lands while it lasts.
@@ -242,6 +244,7 @@ const B3_OPS={
   },
   pep(F,c,e) {
     for(const t of b3Who(F,c,e.to)) { if(t.pep==null||!b3Alive(t)) continue;
+      if(e.n<0&&c.actor.side!==t.side&&b3PinGuard(F,t)) { c.beats.push({t:'immune',tgt:t.key,id:'pep',g:c.g}); continue; }   // v12pins, Priority Tag: a monster takes no Pep in its first rounds
       const got=b3Pep(F,t,e.n,'effect'); if(got) c.beats.push({t:'pep',tgt:t.key,n:got,pep:t.pep,g:c.g}); }
   },
   // interrupt: the act a foe is winding up is cancelled, and its Mark with it (bestiary 1.1). Its "every Nth turn" count starts again.
@@ -429,8 +432,10 @@ const B3_OPS={
       if(e.of==='dealt'&&c.didDamage&&dealt<=0) return; }
     const base=e.of==='dealt'?(dealt>0?dealt:b3Stat(c.actor,'atk')*B3_RULES.power.standard):(c.partDmg||0);
     for(const t of b3Who(F,c,e.to)) { if(!b3Alive(t)) continue;
+      // v12pins: `of:'standard'` is a standard hit's worth of the actor's Attack on this monster (its Defense counts), whatever the action did (Lucky Bobber's Drench splash).
+      const own=e.of==='standard'?b3Stat(c.actor,'atk')*B3_RULES.power.standard*100/(100+b3Stat(t,'def')):base;
       const pv=b3Peeves(t).includes(e.flavor),rs=t.resists.includes(e.flavor);
-      const dmg=Math.max(1,Math.round(base*e.share*b3Sc(c,F)*(pv?B3_RULES.peeve:1)*(rs?B3_RULES.resist:1)*b3TakenMult(t)));
+      const dmg=Math.max(1,Math.round(own*e.share*b3Sc(c,F)*(pv?B3_RULES.peeve:1)*(rs?B3_RULES.resist:1)*b3TakenMult(t)));
       b3Hurt(F,c,t,dmg,{src:c.actor.key,flavor:e.flavor,peeve:pv,resist:rs,splash:true});
       if(pv&&c.actor.side==='party') b3Pips(c,t,0,true); }
   }

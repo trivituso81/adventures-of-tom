@@ -25,6 +25,7 @@ const HUSH9F_SPRITE=(()=>{
 Object.assign(MONSTERS,{
   hush9final:{id:'hush9final',coins:200,coinStep:15,name:'HUSH-9 Final Form',the:'HUSH-9',short:'HUSH-9',sprite:HUSH9F_SPRITE,pal:HUSH9F_PAL,scale:3,eyes:[[22,27],[42,27]],mouth:[32,40],
     hp:260,hpStep:14,atk:5,xp:130,xpStep:9,level:21,rank:'BOSS',
+    drop:{id:'teacup',chance:1,once:true,msg:'A porcelain teacup rolled out from under HUSH-9. Not one chip. It went in a pocket, very quietly.'},   // v12pins: the chapter's signature item, a certain drop the first time (data/b3-pins.js)
     intro:'The dining room door does not open. It folds. HUSH-9 ducks in under the frame with its glove raised, and every plate on the table goes quiet. “THIS IS A QUIET CAR.” It has turned its hush chip all the way up.',
     attacks:['HUSH-9 holds its glove up at {t}. Everything goes very soft.','HUSH-9 rolls into {t} without a sound.','HUSH-9 presses its grille to {t}. “Shh.”'],
     special:{name:'Dead Air',every:3,kind:'all',msg:'DEAD AIR! HUSH-9 pulls the sound out of the whole room!'},

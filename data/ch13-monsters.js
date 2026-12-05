@@ -62,6 +62,7 @@ const DRILLWORM_SPRITE=(()=>{
 Object.assign(MONSTERS,{
   drillworm:{id:'drillworm',coins:120,coinStep:12,name:'Dual-Coast Drill Worm',the:'the Dual-Coast Drill Worm',short:'Drill Worm',sprite:DRILLWORM_SPRITE,pal:DRILLWORM_PAL,scale:4,eyes:[[20,26],[44,26]],mouth:[32,42],
     hp:170,hpStep:12,atk:4,xp:90,xpStep:8,level:18,rank:'BOSS',
+    drop:{id:'brassloupe',chance:1,once:true,msg:'A little brass loupe fell out of the Drill Worm\u2019s chip. It makes small things look big. It went in a pocket.'},   // v12pins: the chapter's signature item, a certain drop the first time (data/b3-pins.js)
     intro:'The rock wall shudders. A steel drum the size of a cab noses out of the dirt, hard hat first. Its bit is orange on one side and green on the other, and it has been spinning in place for years.',
     attacks:['The Drill Worm grinds against {t}.','The Drill Worm bores a little hole in {t}’s plans.','The Drill Worm throws a shower of gravel at {t}.'],
     special:{name:'Cave-In',every:3,kind:'all',msg:'CAVE-IN! The Drill Worm brings the ceiling down on everyone!'},

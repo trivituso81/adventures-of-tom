@@ -88,11 +88,13 @@ const SOLO_NOTE = {
 const sheets = [];
 for (let i = 0; i < ITEMS.length; i += PER) sheets.push(ITEMS.slice(i, i + PER));
 const pad = n => String(n).padStart(2, '0');
+// v12pins (2026-12-04): the seven new signature items (data/b3-pins.js) come after the first 288, so the last sheet holds fewer than 16. A sheet of 9 or fewer is a 3 x 3
+// sheet like a redo sheet (`--grid=3`, the redo prompt's layout and plain surfaces); the first 18 sheets are as they were.
 const entries = sheets.map((items, i) => ({
   id: `prop-item-${pad(i + 1)}`, tab: 'Props', group: 'Item pictures',
   title: `Item pictures, sheet ${i + 1} of ${sheets.length} (${items.length} items, ${items[0].name} to ${items[items.length - 1].name})`,
-  ar: '1:1', refs: [REF_KEY], prompt: sheetPrompt(items),
-  bake: { script: 'bake_item_sheet.py', args: [`item-${pad(i + 1)}`, ...items.map(it => SKIP.has(it.id) ? '-' : it.id)], src: `tools/sprite-bake/src/items/item-${pad(i + 1)}.png`, key: 'corner' },
+  ar: '1:1', refs: [REF_KEY], prompt: sheetPrompt(items, items.length < PER),
+  bake: { script: 'bake_item_sheet.py', args: [`item-${pad(i + 1)}`, ...(items.length < PER ? ['--grid=3'] : []), ...items.map(it => SKIP.has(it.id) ? '-' : it.id)], src: `tools/sprite-bake/src/items/item-${pad(i + 1)}.png`, key: 'corner' },
 }));
 for (let i = 0; i < REDO.length; i += RPER) {
   const k = i / RPER + 1, rs = REDO.slice(i, i + RPER), items = rs.map(r => ({ id: r.item.id, name: r.item.name, note: r.note }));

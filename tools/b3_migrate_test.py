@@ -129,7 +129,7 @@ with sync_playwright() as pw:
         check(tag+'the bag, the coins and the flags are not touched',s1['coins']==123 and s1['bag']==['juice_box','kazoo'] and s1['flags']==saved['flags'],(s1['coins'],s1['bag']))
         check(tag+'the Ruckus gauge is kept',s1['ruckus']==37,s1['ruckus'])
         # 4: the load writes v2, and a v2 save loads without a second migration
-        check(tag+'the next save is v2 with the furthest chapter',s1['snap']=={'v':2,'ruckus':37,'reach':c},s1['snap'])
+        check(tag+'the next save is v2 with the furthest chapter',s1['snap']=={'v':2,'ruckus':37,'reach':c,'scrap':{'wins':{},'pins':[]}},s1['snap'])   # v12pins: the save always carries the Family Scrapbook (empty until chapter 7)
         again=pg.evaluate("""()=>{ saveGame('8',true); const s=readSave('8'); const first=JSON.stringify(s.members.filter(m=>m.vibes).map(m=>[m.id,m.vibes])); for(const m of ALL_MEMBERS()) m.vibes=null; B3S.reach=0; const ok=loadGame('8');
           const out=JSON.stringify(ALL_MEMBERS().filter(m=>m.vibes).map(m=>[m.id,(()=>{ const L=m.vibes,o={main:L.main,pocket:L.pocket,quirks:L.quirks,vp:L.vp}; if(L.pocket2) o.pocket2=L.pocket2; if(L.basic) o.basic=L.basic; if(L.bank>0) o.bank=L.bank; if(L.pool) o.pool={total:L.pool.total,set:!!L.pool.set}; return o; })()]));
           return {ok,b3:s.b3,reach:B3S.reach,first,out}; }""")

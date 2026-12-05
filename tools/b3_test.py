@@ -549,7 +549,7 @@ def stage4(pg,lab):
     mm=[shot(pg)]
     v=pg.evaluate("()=>({open:M2.open,lab:M2.lab,people:[...document.querySelectorAll('#m2 .m2-fc')].map(b=>b.dataset.a),rank:document.querySelectorAll('#m2 [data-m2=rank]').length,tabs:document.querySelectorAll('#m2 .m2-tab').length})")
     need(v['open'] and not v['lab'] and v['people']==['tom','grace','rose'],f"the menu's Vibes page should list the party: {v}")
-    need(v['rank']==0 and v['tabs']==5,f"the Rank picker belongs to the Lab only, and the menu keeps its five tabs: {v}")
+    need(v['rank']==0 and v['tabs']==6,f"the Rank picker belongs to the Lab only, and the menu keeps its six tabs (v12pins added Pins): {v}")
     vib(pg,'main-tom_gamer',350); vib(pg,'w-grace',250); vib(pg,'row-back',250); mm.append(shot(pg))
     pg.keyboard.press('KeyM'); pg.wait_for_timeout(300)
     pg.evaluate("()=>{ M2.keys=true; toggleLayout(); }"); pg.wait_for_timeout(600); rot=pg.evaluate("()=>layout.rotated"); f=shot(pg); land=f.rotate(90,expand=True) if rot else f

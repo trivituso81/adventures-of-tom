@@ -73,7 +73,9 @@ function b3PartyUnit(F,id,level,slot) {
     skills:K.skills.slice(),pocketSkills:K.pocketSkills.slice(),trait:K.trait,traits:K.traits||(K.trait?[K.trait]:[]),quirks:K.quirks.slice(),pep:B3_RULES.pep.start});
   // Traits and Quirks listen on the hook bus (engine/b3-hooks.js), and so does the rule that builds a Portable Counter.
   // A Trait or Quirk may also carry mods (some with a `when`), a counter of its own, and the name of a one-off rule.
-  if(!cfg.plain) { const KP=b3KitPassives(K); u.passives=KP.listeners; u.mods.push(...KP.mods); Object.assign(u.custom,KP.custom); u.immune.push(...KP.immune); u.shieldMods.push(...KP.shieldMods); u.allyMods=KP.allyMods;
+  // v12pins: the Pins this member has working (the signature items worn and the one in the Pin slot, from chapter 7; engine/b3-pins.js) add their rows to what the kit gives.
+  u.pins=cfg.plain?[]:b3PinsOn(K,cfg.gear&&cfg.gear[id]);
+  if(!cfg.plain) { const KP=b3KitPassives(K,u.pins); u.passives=KP.listeners; u.mods.push(...KP.mods); Object.assign(u.custom,KP.custom); u.immune.push(...KP.immune); u.shieldMods.push(...KP.shieldMods); u.allyMods=KP.allyMods;
     for(const Ct of KP.counters) u.counterInfo[Ct.id]={name:Ct.name,max:Ct.max}; }
   for(const Ct of K.counters) u.counterInfo[Ct.id]={name:Ct.name,max:Ct.max};
   { const MV=B3_VIBES[K.main]; u.badge=MV&&MV.counter&&u.counterInfo[MV.counter.id]?MV.counter.id:null; }   // v12ledger (spec 2.7): the one counter badge on a portrait is the Main Vibe's counter; every other counter is in the tap list
@@ -183,6 +185,7 @@ function b3NewFight(cfg) {
   // A Quirk that gives the whole family a mod (TNB's Coaster Policy) puts it on every family member as the fight begins.
   b3AllyModsRefresh(F);
   for(const u of F.units) u.wait=b3WaitFor(F,u,B3_RULES.startWait[u.side],true);
+  for(const u of F.party) { const ah=b3Sum(u,'startAhead'); if(ah>0) u.wait=Math.max(0,u.wait-ah); }   // v12pins: Pond Hoodie starts its wearer further ahead on the turn bar
   for(const f of F.foes) for(const id of f.D.start) b3AddStatus(F,f,id,{src:f});
   b3Fire(F,'battleStart',{g:'pre'},F.opening);
   b3SetupStart(F);   // a story fight's own start: HP shares, an HP floor, statuses a member begins with (engine/b3-script.js)
@@ -225,8 +228,9 @@ function b3OverBeats(F,beats,g) {
 //         skillFlavor:X: (ctx.skill) the move has flavor X (Load-Bearing Swing).  supportSkill: (ctx.skill) the move is a Support Skill: not a Basic,
 //         deals no damage and builds no counter of its own (b3IsSupport).  oncePerRound:key: counts the first time each round (b3Act marks it).
 //         tagsAny:[..]: the act in progress carries one of these tags (Drywall: melee or projectile; Cool-Mist: projectile or aoe), stage 10.
+//         v12pins: roundAtMost:N (ctx.F) the fight is in round N or earlier.  tgtHas:id (ctx.t) the hit's target carries that status.  twoFlavor: the move has two flavors.  lastHit: the hit landing is the last of a multi-hit move.
 const B3_TARGETS=['foe','ally','family','self','random_foes','all_foes','ko_ally','adjacent_allies','field','ally_pair','family_or_ko','foe_row','either','foe_front','whole_family'];
-const B3_MOD_WHEN=['flavorAny','phaseAtMost','flavor','notBasic','by','steppingIn','allySkill','peeveOrPrime','skillPep','tgtBelow','basic','shielded','aoe','skillFlavor','oncePerRound','supportSkill','tagsAny','skillId','pepAtLeast','attackerPips','has','attackerDebuffed','tgtWeak','allyStands','jumped','attackerFast','flavorOrAoe'];
+const B3_MOD_WHEN=['flavorAny','phaseAtMost','flavor','notBasic','by','steppingIn','allySkill','peeveOrPrime','skillPep','tgtBelow','basic','shielded','aoe','skillFlavor','oncePerRound','supportSkill','tagsAny','skillId','pepAtLeast','attackerPips','has','attackerDebuffed','tgtWeak','allyStands','jumped','attackerFast','flavorOrAoe','roundAtMost','tgtHas','twoFlavor','lastHit'];
 // A foe's Pet Peeves right now: its own, plus any a status forces on it for a while (Masterpiece Portrait Makeover).
 function b3Peeves(u) {
   let out=u.peeves;
@@ -265,6 +269,10 @@ function b3ModWhen(u,m,ctx,putBy) {
     else if(k==='jumped') { if(!((u.jumped||0)>=W.jumped)) return false; }                                   // the holder has leapt past this many icons on the turn bar since its last turn (Choreographed Momentum)
     else if(k==='allyStands') { const F=ctx.F; if(!F||!b3Live(F,u.side).some(o=>o!==u&&o.id===W.allyStands)) return false; }   // stage 22: a monster of this id stands on the holder's side (a boss's helper link)
     else if(k==='flavorOrAoe') { if(!(ctx.fl===W.flavorOrAoe||(c&&c.tags&&c.tags.includes('aoe')))) return false; }   // v12ledger: this flavor, or any area attack (Surge Protector)
+    else if(k==='roundAtMost') { const F=ctx.F; if(!F||!(F.round<=W.roundAtMost)) return false; }              // v12pins: only in the first rounds of a fight (Chalk Slate: Skills in round 1 cost 1 Pep less)
+    else if(k==='tgtHas') { const t=ctx.t; if(!t||!t.st[W.tgtHas]) return false; }                           // v12pins: the hit's target carries this status (Wallflower Corsage: Dazzled)
+    else if(k==='twoFlavor') { const S=c&&c.skill; if(!S||!S.flavor||S.flavor.length<2) return false; }      // v12pins: the move has two flavors (Porcelain Teacup)
+    else if(k==='lastHit') { const S=c&&c.skill,n=S?b3HitsOf(u,S):1; if(!(S&&n>1&&(c.hitNo||0)===n-1)) return false; }   // v12pins: the hit landing is the last of a multi-hit move (Tasting Spoon)
     else if(k==='tgtBelow') { const t=ctx.tgt; if(!t||t.side!==u.side||t.ko||!(t.hp<t.maxHp*W.tgtBelow)) return false; }
     else throw new Error('Battle 3 mod condition not built yet: '+k);
   }
@@ -437,7 +445,7 @@ function b3Pep(F,u,n,source) {
 function b3Cost(F,u,S,O) {
   if(F.grant&&F.grant.key===u.key&&F.grant.free) return 0;
   if(!(S.pep>0)) return 0;
-  const at=t=>Math.max(B3_RULES.pep.costFloor,S.pep+b3Sum(u,'cost',{skill:S,tgt:t})),one=o=>o.units.length===1?o.units[0]:null;
+  const at=t=>Math.max(B3_RULES.pep.costFloor,S.pep+b3Sum(u,'cost',{skill:S,tgt:t,F})),one=o=>o.units.length===1?o.units[0]:null;
   if(O) return at(one(O));
   if(u.mods.some(m=>m.stat==='cost'&&m.when&&m.when.tgtBelow!=null)) { const os=b3Options(F,u,S).filter(o=>!o.no); if(os.length) return Math.min(...os.map(o=>at(one(o)))); }
   return at(null);
@@ -618,7 +626,7 @@ function b3CheckData() {
     if(e.op==='ruckus'&&typeof e.n!=='number') bad.push(where+': a ruckus effect needs n');
     if(e.op==='intercept'&&B3_STATUS[e.id]&&!B3_STATUS[e.id].intercept) bad.push(where+': status '+e.id+' has no intercept field');
     if(e.op==='hazard'&&!B3_HAZARDS[e.id]) bad.push(where+': unknown hazard '+e.id);
-    if(e.op==='splash'&&e.of&&e.of!=='dealt') bad.push(where+': splash "of" must be "dealt" (or left out), not '+e.of);
+    if(e.op==='splash'&&e.of&&e.of!=='dealt'&&e.of!=='standard') bad.push(where+': splash "of" must be "dealt" or "standard" (or left out), not '+e.of);
     if(e.op==='damage'&&e.critPerPrime!=null&&typeof e.critPerPrime!=='number') bad.push(where+': critPerPrime must be a number');
     if(e.op==='later') { if(!Array.isArray(e.effects)||!e.name) bad.push(where+': a later effect needs a name and effects'); else effects(where+' later',e.effects); }
     if(e.op==='summon'&&!B3_FOES[e.id]) bad.push(where+': unknown foe to call '+e.id);
@@ -667,6 +675,17 @@ function b3CheckData() {
     if(P.custom&&!B3_CUSTOM[P.custom]) bad.push(w+': one-off rule "'+P.custom+'" is not in engine/b3-custom.js');
     mods(w,P.allyMods);
     if(!Ls.length&&!(P.mods||[]).length&&!P.custom&&!P.immune&&!P.shieldMods&&!P.allyMods&&!P.viaVibe) bad.push(w+': not marked soon, but it has no listener, no mods and no one-off rule'); }
+  // v12pins: the Family Scrapbook's 20 Pins (data/b3-pins.js): each is a working listener, mods or one-off rule, with the spec's words in `text`.
+  if(typeof B3_PINS!=='undefined') { const seen={};
+    for(const k of B3_PIN_ORDER) { const P=B3_PINS[k],w='pin '+k;
+      if(P.item!==k||P.id!=='pin_'+k) bad.push(w+': item and id must match its key'); if(!P.name||!P.text||!P.found) bad.push(w+': needs name, text and found (the Scrapbook shows them)');
+      if(seen[P.no]) bad.push(w+': two Pins share table row '+P.no); seen[P.no]=true;
+      const Ls=[...(P.on?[P]:[]),...(P.listen||[])];
+      for(const L of Ls) { if(!B3_HOOKS.includes(L.on)) bad.push(w+': unknown hook '+L.on); for(const f in L) if(!['on','carrier','from','tags','limit','limitKey','effects','show','id','no','item','name','ch','text','found','custom','n','mods','listen',...B3_LISTEN_IF].includes(f)) bad.push(w+': listener field "'+f+'" not built yet'); effects(w,L.effects); }
+      mods(w,P.mods);
+      if(P.custom&&!B3_CUSTOM[P.custom]) bad.push(w+': one-off rule "'+P.custom+'" is not in engine/b3-custom.js');
+      if(!Ls.length&&!(P.mods||[]).length&&!P.custom) bad.push(w+': has no listener, no mods and no one-off rule'); }
+    if(B3_PIN_ORDER.length!==20) bad.push('pins: the spec has 20 rows, this has '+B3_PIN_ORDER.length); }
   for(const id in B3_CAST) { const C=B3_CAST[id];
     for(const v of C.vibes) if(!B3_VIBES[v]) bad.push('cast '+id+': unknown vibe '+v);
     for(const n of [1,2]) if(C.vibes.filter(v=>B3_VIBES[v]&&B3_VIBES[v].sig===n).length>1) bad.push('cast '+id+': two Vibes are marked sig '+n);

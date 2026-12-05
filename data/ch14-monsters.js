@@ -24,6 +24,7 @@ const WARDEN_SPRITE=(()=>{
 Object.assign(MONSTERS,{
   warden:{id:'warden',coins:180,coinStep:14,name:'Warden Boppy',the:'Warden Boppy',short:'Warden Boppy',sprite:WARDEN_SPRITE,pal:WARDEN_PAL,scale:4,eyes:[[19,15],[32,15]],mouth:[26,23],
     hp:240,hpStep:14,atk:4,xp:110,xpStep:9,level:20,rank:'BOSS',
+    drop:{id:'goldshard',chance:1,once:true,msg:'One shard of gold armor stayed in the dirt, still warm. Boppy says keep it. It went in a pocket.'},   // v12pins: the chapter's signature item, a certain drop the first time (data/b3-pins.js)
     intro:'The gold armor hums. Warden Boppy stands in front of the Rivituso door with the gate bar across his knees, and he does not so much as blink. The glass behind him stays up. That is the deal.',
     attacks:['Warden Boppy lowers the gate bar at {t}.','Warden Boppy plants the bar in front of {t}. “Halt.”','Warden Boppy bumps {t} back with a gold shoulder.'],
     special:{name:'Gate Slam',every:3,kind:'all',msg:'GATE SLAM! Warden Boppy brings the bar down across the whole yard!'},

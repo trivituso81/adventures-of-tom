@@ -20,12 +20,20 @@ const B3_CUSTOM={
   scoop:'Olivia, News Anchor, Quirk B: the first debuff she puts on a Boss lasts a turn longer and cannot be cleansed (engine/b3-ops.js b3PutStatus)',
   couch:'Nara, Picky Princess, Quirk B: a single buff on her is copied for half its turns onto the family member with the lowest HP (engine/b3-ops.js b3PutStatus)',
   tupperware:'Deedee, Home Cook, Quirk A: a single heal or buff bounces at half size to a second family member, sometimes (b3Tupperware)',
-  unmailed:'Justin, Armchair Ref, Quirk B: once a fight a 2 or 3 Pep Racket Skill is repeated free at half power (b3Unmailed)'
+  unmailed:'Justin, Armchair Ref, Quirk B: once a fight a 2 or 3 Pep Racket Skill is repeated free at half power (b3Unmailed)',
+  priorityTag:'Priority Tag (Pin, v12pins): in rounds 1 and 2 a monster cannot give its wearer Fatigue or take their Pep (engine/b3-ops.js, b3PinGuard below)',
+  goldShard:'Gold Armor Shard (Pin, v12pins): above 70% HP the pushes on its wearer are halved (engine/b3-timeline.js b3Push, b3PushShare below)'
 };
 
 // ---------- Boppy Speed (spec 3.6: "timeline pushback immune >50% HP") ----------
 // True while Boppy stands above `above` of his Max HP: b3Push then does nothing to him. (A status's `pushImmune` flag is the same thing for a while.)
 function b3SpeedHold(u) { const n=u.custom&&u.custom.boppySpeed; return !!n&&u.hp>u.maxHp*n.above; }
+
+// ---------- Pins (v12pins) ----------
+// Priority Tag: true while the fight is in one of its first `rounds` rounds and the unit wears the Pin: the monsters' Fatigue and Pep loss do not land.
+const b3PinGuard=(F,u)=>{ const n=u.custom&&u.custom.priorityTag; return !!n&&F.round<=n.rounds; };
+// Gold Armor Shard: the share a push on this unit keeps (1 for anyone else, and for its wearer at 70% HP or less).
+const b3PushShare=u=>{ const n=u.custom&&u.custom.goldShard; return n&&u.hp>u.maxHp*n.above?n.share:1; };
 
 // ---------- "The Mailbox Moved" (spec 3.6: "counters inherit element & riders of Boppy's last Active Skill") ----------
 // An answer Boppy gives (the grumpy counter of "Nobody Gets Past Me!", the Iron Gate's thorns) takes the flavor of his last Skill (Skill 1,

@@ -384,7 +384,7 @@ function effectText(item) {
 const battleUsable=item=>!!(item.heal||item.healAll||item.vp||item.revive||item.dmg||item.confuse||item.atkDown||item.pep);
 const fieldUsable=item=>!!(item.heal||item.healAll||item.revive);
 // Selling pays half the shop price. Family things have no price and cannot be sold.
-const sellValue=item=>item.price?Math.max(1,Math.floor(item.price/2)):(item.sell||0);
+const sellValue=item=>item.sig?0:item.price?Math.max(1,Math.floor(item.price/2)):(item.sell||0);   // v12pins: a signature item (`sig`, data/b3-pins.js) is never sold; its `sell` number stays, so the item keeps its live price
 const canWear=(m,item)=>!item.who||item.who===m.id;
 const memberById=id=>({tom:hero,grace,rose,amy,deedee,boppy,tnb,nara,justin,olivia})[id];
 const ALL_MEMBERS=()=>[hero,grace,rose,amy,deedee,boppy,tnb,nara,justin,olivia];

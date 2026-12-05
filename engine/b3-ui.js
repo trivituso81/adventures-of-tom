@@ -28,6 +28,7 @@ function b3Start(cfg) {
   if(!cfg.plain&&typeof b7Diff==='function'&&b7Diff().pictures&&(loadouts||cfg.rank)) {
     const src=loadouts||{}; loadouts={};
     for(const id of cfg.party) if(typeof b3HasKit==='function'&&b3HasKit(id)) loadouts[id]=(cfg.keepLoadout||[]).includes(id)&&src[id]?src[id]:b3RoseLoadout(id,src[id]||b3NewLoadout(id,cfg.rank));   // keepLoadout: the Battle Guide's "See it in a fight" needs this member's Vibe as set
+    if(cfg.scrap) b3RosePins(cfg.party.filter(id=>b3HasKit(id)&&!(cfg.keepLoadout||[]).includes(id)),loadouts,cfg.scrap,cfg.gear);   // v12pins (spec 2.7): Rose Mode wears the first Pin in the Scrapbook that nobody else wears
   }
   B3.F=b3NewFight({party:cfg.party,level:cfg.level,levels:cfg.levels,formation:cfg.formation,foes:cfg.foes,seed:cfg.seed,hpPct:cfg.hpPct,hpShare:cfg.hpShare,gear:cfg.gear,rows:cfg.rows,setup:cfg.setup,reserve:cfg.reserve,
     loadouts,rank:cfg.rank,plain:cfg.plain,mods,ruckus:cfg.ruckus,solo:cfg.solo});

@@ -56,6 +56,7 @@ const RUBBERSTAMP_SPRITE=(()=>{
 Object.assign(MONSTERS,{
   censor:{id:'censor',coins:300,coinStep:20,name:'The Oblivion Censor',the:'the Oblivion Censor',short:'Censor',sprite:CENSOR_SPRITE,pal:CENSOR_PAL,scale:3,eyes:[[28,14],[36,14]],mouth:[32,20],
     hp:330,hpStep:18,atk:5,xp:190,xpStep:10,level:26,rank:'BOSS',
+    drop:{id:'deadletterstamp',chance:1,once:true,msg:'The Censor set his stamp down on the desk. It says DELIVERED. It went in a pocket.'},   // v12pins: the chapter's signature item, a certain drop the first time (data/b3-pins.js)
     intro:'A tall man in a green eyeshade stands behind the Claim Desk. His face is one black bar with two small white eyes in it. In one hand he holds a marker. In the other, a stamp the size of a pie. He says, very politely: NO SUCH PERSON.',
     attacks:['The Censor blacks out {t}’s name with a marker.','The Censor stamps RETURN TO SENDER on {t} and gives a small shove.','The Censor reads out a form. NO SUCH PERSON. {t} flinches.'],
     special:{name:'Strike It Out',every:3,kind:'all',msg:'STRIKE IT OUT! The Censor draws a long black line through the whole family!'},

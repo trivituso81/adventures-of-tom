@@ -175,6 +175,7 @@ function b3Hurt(F,c,t,dmg,info) {
   // drops below B3_LOW_HP of their Max HP (Eyes in the Back of Her Head).
   if(t.side==='party'&&info&&!info.tick&&info.src&&left+soak>0) { const sU=b3Unit(F,info.src); if(sU&&sU.side!==t.side) F.lastAllyHit={tgt:t.key,src:info.src,dmg:left+soak,flavor:info.flavor||null}; }
   if(t.side==='party'&&t.hp>0&&hp0>=t.maxHp*B3_LOW_HP&&t.hp<t.maxHp*B3_LOW_HP) b3Fire(F,'allyBelowHp',{src:c.actor,tgt:t,g:c.g,c},c.beats);
+  return {soak,left};   // v12pins: what the shields took and what was lost, for the hit that asked
 }
 function b3KoCheck(F,c) {
   for(const u of F.units) if(!u.ko&&u.hp<=0) {
@@ -265,7 +266,7 @@ function b3Cond(F,c,cond,t) {
 }
 // The chance a hit crits: the base rate, the attacker's own bonus, what the target gives away (Dazzled), and a Skill that crits more
 // often for every Prime on the target (`critPerPrime` on its damage effect: Konami Code).
-const b3CritChance=(a,t,e)=>B3_RULES.crit.rate+b3Sum(a,'crit')+b3Sum(t,'critTaken',{a,t})+(e&&e.critPerPrime?e.critPerPrime*b3PrimeCount(t):0);
+const b3CritChance=(a,t,e,ctx)=>B3_RULES.crit.rate+b3Sum(a,'crit',ctx)+b3Sum(t,'critTaken',{a,t})+(e&&e.critPerPrime?e.critPerPrime*b3PrimeCount(t):0);
 // One hit on one target. `per` is the Skill Power of each flavor part of this hit.
 function b3Hit(F,c,t,per,flavors,e,single) {
   const a=c.actor,B=c.beats;
@@ -291,7 +292,7 @@ function b3Hit(F,c,t,per,flavors,e,single) {
   // Measure Twice, Cut Once (`guaranteeCrit`, with `critFlavors`): the next Clobber or Razzle hit is a sure crit, and that status is used up by it.
   let gcId=null; if(!F.preview) for(const id of Object.keys(a.st)) { const S=B3_STATUS[id]; if(S.flags.includes('guaranteeCrit')&&flavors.some(f=>S.critFlavors.includes(f))) { gcId=id; break; } }
   if(gcId) { b3EndStatus(F,a,gcId,'used'); B.push({t:'statusEnd',tgt:a.key,id:gcId,g:c.g}); }
-  const crit=!!gcId||!!(e&&e.crit)||(!F.preview&&b3Rand(F)<b3CritChance(a,t,e));   // v12ledger: `crit:true` on a damage effect is a sure crit (Jump-Scare)   // a preview (engine/b3-preview.js) never shows luck
+  const crit=!!gcId||!!(e&&e.crit)||(!F.preview&&b3Rand(F)<b3CritChance(a,t,e,{F,c,a,t,fl:flavors[0]}));   // v12ledger: `crit:true` on a damage effect is a sure crit (Jump-Scare)   // a preview (engine/b3-preview.js) never shows luck
   if(crit) b3Fire(F,'crit',{src:a,tgt:t,g:c.g},B);
   // An intercepted hit lands that much weaker on the one who stepped in.
   const red=c.inter&&c.inter[t.key]?c.inter[t.key].reduce:0;
@@ -316,7 +317,7 @@ function b3Hit(F,c,t,per,flavors,e,single) {
     const pv=b3Peeves(t).includes(fl),rs=t.resists.includes(fl)&&!b3HasFlag(t,'resistStep');   // stage 19: Breaking Exclusive lowers a resistance one step (it becomes neutral)
     // What this hit is, for the mods that only count on some hits (a Quirk's `when`, a rider like Spit Shine): b3Mods in engine/b3-core.js.
     const mx={F,c,a,t,fl,pierce};
-    let dmg=b3Stat(a,'atk')*per*100/(100+b3Stat(t,'def'))*b3OutMult(a,bonus,mx)*(pv?B3_RULES.peeve:1)*(rs?B3_RULES.resist:1)*(crit?B3_RULES.crit.dmg*(1+b3Sum(a,'critDmg',mx)):1)*b3TakenMult(t,red,mx);
+    let dmg=b3Stat(a,'atk')*per*100/(100+b3Stat(t,'def'))*b3OutMult(a,bonus,mx)*(pv?B3_RULES.peeve+b3Sum(a,'peeveAdd'):1)*(rs?B3_RULES.resist:1)*(crit?B3_RULES.crit.dmg*(1+b3Sum(a,'critDmg',mx)):1)*b3TakenMult(t,red,mx);
     if(single&&fl==='clobber'&&b3EffRow(F,t)==='back') dmg*=1-B3_RULES.backRowClobber;
     if(t.side==='party') dmg*=F.mods.taken;
     const stamped=a.side==='party'&&t.side==='foe'&&t.stamp===fl;
@@ -332,7 +333,7 @@ function b3Hit(F,c,t,per,flavors,e,single) {
       b3Fire(F,'detonation',{src:a,tgt:t,id:det.id,g:c.g,c},B);
       det=every?b3FindDetonation(t,fl,a):null;
     }
-    b3Hurt(F,c,t,dmg,Object.assign({src:a.key,flavor:fl,crit,peeve:pv,resist:rs},pierce?{pierce:true}:null));
+    const hu=b3Hurt(F,c,t,dmg,Object.assign({src:a.key,flavor:fl,crit,peeve:pv,resist:rs},pierce?{pierce:true}:null));
     b3RuckusMix(F,c,a,t,fl,pv||!!c.detonated[t.key]);
     if(!c.hit.includes(t)) c.hit.push(t);
     if(t.dmgLog&&a.side==='party'&&!F.preview) t.dmgLog[fl]=(t.dmgLog[fl]||0)+dmg;   // the Censor reads this at the next round divider
@@ -345,7 +346,7 @@ function b3Hit(F,c,t,per,flavors,e,single) {
     if(P&&a.side==='party'&&t.side==='foe'&&!c.detonated[t.key]&&t.hp>0) {
       b3AddStatus(F,t,P,{src:a}); B.push({t:'status',tgt:t.key,id:P,g:c.g}); b3Fire(F,'primeApplied',{src:a,tgt:t,id:P,g:c.g,c},B);
     }
-    b3Fire(F,'afterHit',{src:a,tgt:t,dmg,flavor:fl,crit,part:fi,g:c.g,tags:c.tags||[],c},B);
+    b3Fire(F,'afterHit',{src:a,tgt:t,dmg,flavor:fl,crit,part:fi,soakWhole:!!(hu&&hu.soak>0&&hu.left<=0),g:c.g,tags:c.tags||[],c},B);   // v12pins: soakWhole, a shield took all of this hit (Lucky Hubcap)
   }
   // A status with `hits:{n, tagsAny}` (Hang Fresh Drywall) wears down by one for each hit that lands on its carrier from the other side with one of those tags.
   if(a.side!==t.side) for(const id of Object.keys(t.st)) { const H=B3_STATUS[id].hits; if(!H||!(c.tags&&H.tagsAny.some(x=>c.tags.includes(x)))) continue;

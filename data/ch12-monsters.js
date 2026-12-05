@@ -32,6 +32,7 @@ const GRIDPRIME_SPRITE=(()=>{
 Object.assign(MONSTERS,{
   gridlockprime:{id:'gridlockprime',coins:110,coinStep:12,name:'Gridlock Prime',the:'Gridlock Prime',short:'Gridlock Prime',sprite:GRIDPRIME_SPRITE,pal:GRIDPRIME_PAL,scale:4,eyes:[[18,35],[46,35]],mouth:[32,42],
     hp:160,hpStep:12,atk:4,xp:80,xpStep:8,level:16,rank:'BOSS',
+    drop:{id:'rosebud',chance:1,once:true,msg:'A pressed rosebud was tucked in Gridlock Prime\u2019s visor. Somebody meant to say something once. It went in a pocket.'},   // v12pins: the chapter's signature item, a certain drop the first time (data/b3-pins.js)
     intro:'Every light on Jefferson Boulevard turns red at once. A car the size of an intersection rolls into the middle of it and parks across all four lanes. Its headlights are pointed at the ground.',
     attacks:['Gridlock Prime honks at {t}. For a very long time.','Gridlock Prime inches into {t}.','Gridlock Prime merges into {t} without signaling.'],
     special:{name:'Rush Hour',every:3,kind:'all',msg:'RUSH HOUR! Gridlock Prime floors it into everyone!'},

@@ -36,7 +36,7 @@
 #m2 .m2-coin small{font-size:13px;opacity:.9}
 #m2 .m2-x{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,241,214,.14);color:var(--cream);display:flex;align-items:center;justify-content:center}
 
-/* ---- the five tabs ---- */
+/* ---- the six tabs (v12pins added Pins) ---- */
 #m2 .m2-tabs{display:flex;box-sizing:border-box}
 #m2 .m2-tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px;font-weight:700;color:var(--cream);background:rgba(255,241,214,.13);text-align:center}
 #m2 .m2-tab[aria-selected="true"]{background:var(--paper);color:var(--ink)}
@@ -47,7 +47,8 @@
 #m2.m2-wide .m2-tab{min-height:64px;padding:8px 6px;border-radius:14px 0 0 14px;margin-left:10px;margin-right:0}
 #m2.m2-wide .m2-tab[aria-selected="true"]{margin-left:0;margin-right:-8px;box-shadow:0 2px 0 var(--deep);z-index:2}
 #m2.m2-wide .m2-dot{top:8px;right:12px}
-#m2.m2-compact .m2-tab{min-height:58px;padding:4px 6px;font-size:13px;gap:2px}
+#m2.m2-compact .m2-tab{min-height:46px;padding:2px 6px;font-size:13px;gap:2px}   /* six tabs down a phone held sideways: 46 px each still clears the 44 px tap size */
+#m2.m2-compact .m2-tabs{gap:4px;padding-top:8px}
 /* tall: the same tabs along the bottom edge */
 #m2.m2-tall .m2-tabs{flex-direction:row;gap:5px;padding:0 8px}
 #m2.m2-tall .m2-tab{flex:1 1 0;min-width:0;min-height:52px;padding:6px 2px;margin-top:8px;border-radius:0 0 14px 14px;font-size:13px;gap:3px}
@@ -590,3 +591,20 @@
 #sqcap[hidden]{display:none}
 #sqcap .sq-main{font:800 clamp(18px,7cqw,34px)/1.1 var(--disp);letter-spacing:-.01em;color:#FFCF6E;text-shadow:0 2px 0 #2B1A33,0 0 14px rgba(43,26,51,.8)}
 #sqcap .sq-sub{margin-top:4px;font:700 clamp(12px,4cqw,20px)/1.2 var(--text);letter-spacing:.14em;text-indent:.14em;text-transform:uppercase;color:#FCE6C3;text-shadow:0 2px 0 #2B1A33,0 0 10px rgba(43,26,51,.8)}
+
+/* ---- the Pins page: the Family Scrapbook (v12pins, engine/m2-pins.js) ---- */
+#m2 .m2-pins .m2-gs{min-height:68px}
+#m2 .m2-pinrow{display:flex;align-items:center;gap:12px;border-top:1.5px solid var(--rule);padding:8px 0;min-height:76px}
+#m2 .m2-pinrow .m2-gt .m2-pintxt{font-size:14px;line-height:1.3}
+#m2 .m2-pinrow .m2-pinst{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:13px;font-weight:600;color:var(--soft)}
+#m2 .m2-pinrow .m2-pinst em{font-style:normal}
+#m2 .m2-pinrow.drawn .m2-pinst{color:var(--goodink)}
+#m2 .m2-pinrow.lost .m2-gt b{color:var(--soft)}
+#m2 .m2-pinrow .m2-btn{flex:none;max-width:42%;white-space:normal;line-height:1.15;padding:6px 14px;text-align:center}
+#m2 .m2-pinpic.dim img{opacity:.45;filter:grayscale(1)}
+#m2 .m2-pinwins{display:inline-flex;gap:4px}
+#m2 .m2-pinwins i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(43,26,51,.45)}
+#m2 .m2-pinwins i.on{background:var(--gold);box-shadow:inset 0 0 0 1.5px rgba(168,98,0,.9)}
+#m2 .m2-pins .m2-lab{margin:10px 0 4px}
+#m2.m2-compact .m2-pinrow{min-height:68px}
+#m2.m2-compact .m2-pinrow .m2-ip,#m2.m2-compact .m2-pins .m2-gs .m2-ip{width:44px;height:44px}

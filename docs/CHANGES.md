@@ -1,3 +1,15 @@
+## v12pins (2026-12-04): Battle spec v12.1 Stage D: the 20 signature passives, the Family Scrapbook with its Pins and Pin slots, from chapter 7
+
+Card c-v12pins, Stage D. Spec `claude/battle-spec-v12.1.md` 0.1, 0.4, 1.2, 1.4, 2.7 and section 3; handoff `docs/handoff/v12pins.md`; rules `docs/BATTLE3.md` "What Stage D holds".
+
+- **20 passives:** each signature item (13 live, 7 new Charms) carries the passive its spec row prints, in the spec's words and numbers (`data/b3-pins.js`). Before chapter 7 they do nothing; a rule check plays chapter 1 to 6 fights with each item worn and compares them with no item.
+- **Drops and selling:** every one of the 20 is a certain drop the first time (the 7 new ones from one boss of their chapter) and none can be sold; every other drop chance and every live price is unchanged.
+- **The win counter:** from chapter 7 each win with a signature item worn counts for that item; the 4th win draws its Pin into the Family Scrapbook for good, and the victory card says so.
+- **The Pin slot:** one per person from chapter 7, gives the passive only, one person per Pin, and the same passive never counts twice on one person. The save and the loadout have new fields with a migration that changes nothing the second time.
+- **The Scrapbook page:** a new Pins tab in the menu book (phone first, 44 px taps), with each person's Pin slot and the 20 Pins. Every Pin has a picture entry (`engine/b3-pictures.js`); the 7 new items have Art Library notes and a 19th item sheet.
+- **Rose Mode** wears the first Pin in the Scrapbook that nobody else wears.
+- **Checks:** `tools/b3-check-v12g.js`, `tools/b3_pins_test.py`; the item banner, item picture, migration and Stage 4 tests were updated for the new items, the empty Scrapbook in every save and the sixth tab. No monster number moved and no fight check was loosened.
+- **Not built:** Bonds, Tag Team rules, Combo Attack, riders and auras (Stage E). No clip, no new spoken line.
 ## reservecard2 (2026-12-04): Reserve Card Flex runs in and home at the game's normal speed
 
 Card t-reservecardplay, Tom 12-04 17:34: "his running animation is too fast". The run in was 0.35 s and the run home 0.25 s (the order's numbers); they are now 0.55 s in and 0.50 s home, the same as every other move that runs to the monster. The braking puff and the landing puff moved with them. Because the order's 3.80 s did not leave room, the move is now 4.25 s (4.47 s with the landing puff), which is OVER the 4 s Basic limit by about 0.4 s; the Battle Guide will say so. Not seen on a phone. Test: `python3 -I tools/movebench/reservecard_test.py` (times updated to 0.55, 1.10, 2.55, 3.25, 3.50, 3.75, 4.25; flaps at 1.75 and 2.05).

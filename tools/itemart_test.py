@@ -1,6 +1,6 @@
 # Item pictures test (itembannerart1, 2026-11-20). No browser needed except for the banner part, which tools/itembanner_test.py covers.
 # Checks: (1) tools/art-library/itemart-items.json has exactly the items the game has (ids from the real items table, dumped by a headless game; the file keeps its own order, new items go at the end),
-#         each with a note and a name, and no word or character the Art Library refuses; (2) the 18 sheet entries cover every item once, in order, with a
+#         each with a note and a name, and no word or character the Art Library refuses; (2) the 19 sheet entries cover every item once, in order, with a
 #         `bake` field that names every id; (3) bake_item_sheet.py cuts a made-up 4 x 4 sheet into one picture per item, rewrites data/item-art.js and
 #         stops, naming the item, when a cell is empty; (4) every file in art/items/ is a real item and is listed in data/item-art.js.
 # Usage: python3 tools/itemart_test.py
@@ -41,8 +41,8 @@ allent = json.loads(r.stdout)
 entries = [e for e in allent if not e['id'].startswith(('prop-item-redo-', 'prop-item-solo-'))]
 redos = [e for e in allent if e['id'].startswith('prop-item-redo-')]
 solos = [e for e in allent if e['id'].startswith('prop-item-solo-')]
-check('18 sheet entries', len(entries) == 18)
-flat = [i for e in entries for i in e['bake']['args'][1:]]
+check('19 sheet entries (18 of 16 items, a last 3 x 3 sheet of 7: v12pins)', len(entries) == 19)
+flat = [i for e in entries for i in e['bake']['args'][1:] if not i.startswith('--')]
 check('the sheets hold every item in the order of the notes file, a redone cell as -', len(flat) == len(ids) and all(f in ('-', i) for f, i in zip(flat, ids)))
 redone = [i for e in redos for i in e['bake']['args'][1:] if not i.startswith('--')]
 skipped = [i for f, i in zip(flat, ids) if f == '-']
@@ -52,11 +52,11 @@ solo_ids = [e['bake']['args'][-1] for e in solos]
 check('fix-itembannerart-pics: every skipped cell is on exactly one redo sheet, and no other item is', sorted(redone + solo_ids) == sorted(skipped) and len(redo_cells) == len(skipped))
 check('fix-itembannerart-pics-2: a redo cell named - is made alone (one picture, --grid=1, own source path), and nothing else is', sorted(solo_ids) == sorted(set(skipped) - set(redone)) and len(solos) == 3 and all('--grid=1' in e['bake']['args'] and len(e['bake']['args']) == 3 and 'One object only' in e['prompt'] and e['bake']['src'].endswith(e['bake']['args'][0] + '.png') for e in solos))
 check('redo sheets are 3 x 3 (9 or fewer items, --grid=3), plain surfaces, own source path', all('--grid=3' in e['bake']['args'] and len(e['bake']['args']) <= 11 and '3 columns by 3 rows' in e['prompt'] and 'not even blurred' in e['prompt'] and e['bake']['src'].endswith(e['bake']['args'][0] + '.png') for e in redos))
-check('every sheet has 16 items and its own source path', all(len(e['bake']['args']) == 17 and e['bake']['src'].endswith(e['bake']['args'][0] + '.png') for e in entries))
+check('every sheet but the last has 16 items; the last is a 3 x 3 sheet of 9 or fewer (--grid=3); each has its own source path', all(len(e['bake']['args']) == 17 and e['bake']['src'].endswith(e['bake']['args'][0] + '.png') for e in entries[:-1]) and '--grid=3' in entries[-1]['bake']['args'] and len(entries[-1]['bake']['args']) <= 11 and '3 columns by 3 rows' in entries[-1]['prompt'] and entries[-1]['bake']['src'].endswith(entries[-1]['bake']['args'][0] + '.png'))
 check('every prompt lists its items by name', all(all(n['name'] in e['prompt'] for n in notes[k * 16:(k + 1) * 16]) for k, e in enumerate(entries)))
 doc = json.load(open(os.path.join(ROOT, 'data', 'art-prompts.json'), encoding='utf-8'))['entries']
 live = {e['id']: e for e in doc}
-check('data/art-prompts.json carries all 18 entries and the redo sheets with the same prompt and bake', all(e['id'] in live and live[e['id']]['prompt'] == e['prompt'] and live[e['id']]['bake'] == e['bake'] and live[e['id']].get('group') == 'Item pictures' for e in allent))
+check('data/art-prompts.json carries all 19 entries and the redo sheets with the same prompt and bake', all(e['id'] in live and live[e['id']]['prompt'] == e['prompt'] and live[e['id']]['bake'] == e['bake'] and live[e['id']].get('group') == 'Item pictures' for e in allent))
 
 # 3. the baker on a made-up sheet
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'sprite-bake'))

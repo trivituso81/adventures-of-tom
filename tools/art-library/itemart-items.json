@@ -1438,5 +1438,40 @@
   "id": "g_bsash",
   "name": "Birthday Sash",
   "note": "A gold sparkly birthday sash with a big gold bow, draped."
+ },
+ {
+  "id": "pinkspoon",
+  "name": "Tasting Spoon",
+  "note": "A small pink enamel tasting spoon with a round bowl and a long thin handle, a smear of pink frosting in the bowl."
+ },
+ {
+  "id": "rosebud",
+  "name": "Pressed Rosebud",
+  "note": "A single pressed red rosebud, flattened and dried, with a short green stem and two small leaves, laid flat."
+ },
+ {
+  "id": "brassloupe",
+  "name": "Pocket Loupe",
+  "note": "A small brass pocket loupe with a round glass lens in a brass ring on a short folding handle."
+ },
+ {
+  "id": "goldshard",
+  "name": "Gold Armor Shard",
+  "note": "A curved shard of gold armor plating, scratched and a little dented, with a bright polished edge, standing on its edge."
+ },
+ {
+  "id": "teacup",
+  "name": "Porcelain Teacup",
+  "note": "A white porcelain teacup on a matching saucer, with a thin gold rim and a small pink flower painted on the side."
+ },
+ {
+  "id": "lightmeter",
+  "name": "Brass Light Meter",
+  "note": "A small handheld brass light meter with a round dial and a little needle, a round white window on top and a short strap."
+ },
+ {
+  "id": "deadletterstamp",
+  "name": "Dead-Letter Stamp",
+  "note": "A wooden rubber stamp with a round brass handle, a red ink pad beside it and a smudge of red ink on its flat base. No letters."
  }
 ]

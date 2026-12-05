@@ -51,7 +51,7 @@ saveSnapshot=function() {
     const m=b3Member(sm.id),L=b3MemberLoadout(m)||(m&&m.vibes)||null;   // someone with no kit yet keeps whatever their save held
     // pocket2 and basic are Casual Mode's two added fields (stage 21); no field is removed. v12ledger adds casual (Casual Mode on), minor (the Extra Vibes Picker's picks, once the player has picked)
     // and fork (the Core Skills on Path B); a save without them reads as the defaults (b3FixLoadout), and a save in the old Casual shape is read into the new one there.
-    if(L) { sm.vibes={main:L.main,pocket:L.pocket,quirks:(L.quirks||[]).slice(),vp:Object.assign({},L.vp)}; if(L.pocket2) sm.vibes.pocket2=L.pocket2; if(L.basic) sm.vibes.basic=L.basic; if(L.casual) sm.vibes.casual=true; if(Array.isArray(L.minor)) sm.vibes.minor=L.minor.slice(); if(L.fork&&Object.keys(L.fork).length) sm.vibes.fork=Object.assign({},L.fork); if(L.pool) sm.vibes.pool={total:L.pool.total,set:!!L.pool.set}; if(L.bank>0) sm.vibes.bank=L.bank; sm.row=L.row||null; }
+    if(L) { sm.vibes={main:L.main,pocket:L.pocket,quirks:(L.quirks||[]).slice(),vp:Object.assign({},L.vp)}; if(L.pocket2) sm.vibes.pocket2=L.pocket2; if(L.basic) sm.vibes.basic=L.basic; if(L.casual) sm.vibes.casual=true; if(Array.isArray(L.minor)) sm.vibes.minor=L.minor.slice(); if(L.fork&&Object.keys(L.fork).length) sm.vibes.fork=Object.assign({},L.fork); if(L.pool) sm.vibes.pool={total:L.pool.total,set:!!L.pool.set}; if(L.bank>0) sm.vibes.bank=L.bank; if(L.pin) sm.vibes.pin=L.pin; sm.row=L.row||null; }   // v12pins: the Pin slot (an item id), written only when something is in it
   }
   return s;
 };

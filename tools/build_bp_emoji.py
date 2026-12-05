@@ -34,6 +34,9 @@ MAP={
 # Items
 'roll':'🥐','biscuit':'🥯','cookie':'🍪','mudpie':'🥧','honey':'🍯','fogjuice':'🌫️','dodgeitem':'🔴','acorn':'🌰','sapjar':'🫙','peanuts':'🥜','flatpage':'📄','popcard':'💌','tepidcoffee':'☕','leftovers':'🍝','hotsauce':'🌶️','cufflink':'🌙','pretzels':'🥨','coldbrew':'🧊','juice':'🧃','bandage':'🩹','picnic':'🧺','lemonade':'🍹','cocoa':'🍫','whistle':'🔔','balloon':'🎈','popper':'🎉','cushion':'💨','kazoo':'🎵','goldstar':'⭐','jerky':'🍖',
 'bandage1':'🩹','bandage2':'🩹','bandage3':'🩺','picnic1':'🧺','picnic2':'🍔','picnic3':'🦃','popper1':'🎊','popper2':'🎆','popper3':'🚀','ramen':'🍜','greenjuice':'🥬','popcorn':'🍿','lemons':'🍋','praline':'🍬','pupusa':'🫓','sweettea':'🍵','kombucha':'🍶','oatlatte':'🥛','nspepper':'🌶️',
+# Pins (the Family Scrapbook, v12pins): one picture per signature item, keyed by the item id (engine/b3-pictures.js B3_PIN_PIC)
+'pin.lilyhat':'🐸','pin.hoodie':'🧥','pin.bandana':'🧣','pin.hubcap':'🛞','pin.luckybobber':'🎣','pin.slate':'📝','pin.hallpass':'🎫','pin.pinkspoon':'🥄','pin.binoculars':'🔭','pin.readglasses':'👓',
+'pin.draftstopper':'🌬️','pin.corsage':'💐','pin.prioritytag':'🏷️','pin.eyemask':'😴','pin.rosebud':'🌹','pin.brassloupe':'🔎','pin.goldshard':'🛡️','pin.teacup':'🍵','pin.lightmeter':'💡','pin.deadletterstamp':'📮',
 }
 def names(e):
     cps=[c for c in e]; hexs=[format(ord(c),'x') for c in cps]

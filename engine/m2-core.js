@@ -11,7 +11,7 @@
 // Files: engine/m2-core.js (this), engine/m2-family.js (the Family page), m2.css, fonts/bricolage.woff2 and figtree.woff2,
 // art/menu/<id>.webp (tools/sprite-bake/bake_menu_heroes.py).
 const M2={open:false,lab:false,labIds:null,tab:'family',legacy:false,back:'family',who:null,bench:false,vibe:null,pick:null,slot:null,peek:null,dirty:false,sel:0,change:null,keys:false,mode:'',dims:null,built:false,root:null,z:1,say:'',sig:''};
-const M2_TABS=[{id:'family',label:'Party'},{id:'vibes',label:'Vibes'},{id:'gear',label:'Gear'},{id:'bag',label:'Bag'},{id:'system',label:'System'}];
+const M2_TABS=[{id:'family',label:'Party'},{id:'vibes',label:'Vibes'},{id:'gear',label:'Gear'},{id:'pins',label:'Pins'},{id:'bag',label:'Bag'},{id:'system',label:'System'}];
 // The picture for each tab (the same line icons as the drawings), always shown with its word.
 const M2_ICON={
  family:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
@@ -120,6 +120,7 @@ function m2Render() {
   if(M2.tab==='family') body=m2FamilyBody(d);
   else if(M2.tab==='vibes') body=m2VibesBody(d);
   else if(M2.tab==='gear') body=m2GearBody(d);
+  else if(M2.tab==='pins') body=m2PinsBody(d);   // v12pins: the Family Scrapbook (engine/m2-pins.js)
   else if(M2.tab==='bag') body=m2BagBody(d);
   else body=m2SystemBody(d);
   if(d.wide) {
@@ -202,7 +203,7 @@ function m2Act(act,a,el) {
   if(act==='close') { m2CloseNew(); return; }
   if(act==='tab') { m2Tab(a); return; }
   if(act==='legacy') { m2OpenLegacy(a); return; }
-  if(M2.tab==='family') m2FamilyAct(act,a,el); else if(M2.tab==='bag'||M2.tab==='system') m2BagAct(act,a,el); else m2PersonAct(act,a,el);
+  if(M2.tab==='family') m2FamilyAct(act,a,el); else if(M2.tab==='bag'||M2.tab==='system') m2BagAct(act,a,el); else if(M2.tab==='pins') m2PinsAct(act,a,el); else m2PersonAct(act,a,el);
 }
 function m2Tab(id) {
   if(id===M2.tab) return;
@@ -237,6 +238,11 @@ function m2Move(dir) {
   sfx.move(); best.focus({preventScroll:true});
 }
 function m2Cycle(d) {
+  if(M2.tab==='pins') {   // v12pins: Q and E (or the shoulder buttons) pick the next person whose Pin slot the page works on
+    const all=m2PinPeople(); if(all.length<2) return;
+    const w=m2PinWho(),i=Math.max(0,all.findIndex(x=>x.id===w.id)),m=all[(i+d+all.length)%all.length];
+    M2.pinWho=m.id; sfx.tab(); M2.focusNext=M2.keys?'pw-'+m.id:null; m2Render(); return;
+  }
   if(M2.tab==='vibes'||M2.tab==='gear') {
     const all=m2FaceList(); if(all.length<2) return;
     const i=Math.max(0,all.findIndex(x=>x.id===M2.who)),m=all[(i+d+all.length)%all.length];

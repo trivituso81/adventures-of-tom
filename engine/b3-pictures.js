@@ -15,4 +15,9 @@ Object.assign(BI_ART,{
 const B3P_FLAV={clobber:'b3f_clobber',sizzle:'b3f_sizzle',drench:'b3f_drench',razzle:'b3f_razzle',racket:'b3f_racket',support:'b3f_support'};
 const b3pOn=()=>typeof bpOn==='function'&&bpOn();
 const b3pDrops=(n,px)=>n>0?bpIcon('m_drop',px||14).repeat(Math.min(n,10)):bpIcon('m_hand',px||14);
-
+// The Pins (Stage D, v12pins; spec 2.7: every new move, Pin and combo needs its picture entry here, or it shows no picture). One picture per Pin, keyed by the item id.
+// The pictures themselves are in data/battle-emoji.js under 'pin.<item id>' (tools/build_bp_emoji.py). b3pPin draws one; the Scrapbook page and the Pin slot use it in Rose Mode.
+const B3_PIN_PIC={lilyhat:'pin.lilyhat',hoodie:'pin.hoodie',bandana:'pin.bandana',hubcap:'pin.hubcap',luckybobber:'pin.luckybobber',slate:'pin.slate',hallpass:'pin.hallpass',pinkspoon:'pin.pinkspoon',
+  binoculars:'pin.binoculars',readglasses:'pin.readglasses',draftstopper:'pin.draftstopper',corsage:'pin.corsage',prioritytag:'pin.prioritytag',eyemask:'pin.eyemask',rosebud:'pin.rosebud',
+  brassloupe:'pin.brassloupe',goldshard:'pin.goldshard',teacup:'pin.teacup',lightmeter:'pin.lightmeter',deadletterstamp:'pin.deadletterstamp'};
+const b3pPin=(id,px,cls,grey)=>B3_PIN_PIC[id]?bpIcon(B3_PIN_PIC[id],px,cls,grey):'';

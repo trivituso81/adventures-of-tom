@@ -56,10 +56,11 @@ const B3_HOOKS=['battleStart','roundStart','turnStart','actionDeclared','beforeH
 //   tgtOther     the event's target is not the holder.  hurtOver:X  the hit took X of the target's Max HP or more and no shield soaked any of it (with
 //   orCrit:true a crit counts too: The Rivituso Rule).  skillVibe:'<id>'  the move in progress belongs to that Vibe (Whopper Tally builds on every Angler move).
 //   peeveHit  the hit's flavor is one of the target's Pet Peeves (Inverted Pyramid).  notPeeveHit  it is not (a hit with no flavor does not count).  tgtWeak  the target is Greased, Slow, or carries a debuff a Racket move put on it (Pizza King).
+// v12pins (the Scrapbook's Pins): soakWhole  a shield took the whole hit and no HP was lost (afterHit).  pulled  the bar move pulled its target up (barMoved with n below 0).  inMix  the holder is one of the allies who made the Mix (the `mix` event's `mixers`).
 //   cooldown:N  once it has gone off it cannot go off again for N rounds (Eyes in the Back of Her Head).  crossed  the bar move carried the unit past a round divider (Home-Field Advantage).
 const B3_LOW_HP=.35;
 const B3_LISTEN_IF=['pushed','crossed','srcCrit','fromParty','tgtOther','hurtOver','orCrit','skillVibe','peeveHit','tgtWeak','cooldown','crossed','ids','flavor','multiHit','landed','targetPrime','pepAtLeast','kinds','tgtFoe','attacks','every','shieldBy','tgtAlly','pushed','byAlly','tgtBoss',
-  'notBasic','supportTurn','partySkill','lacksCustom','everyOwnTurn','tgtGuarded','tgtHasStatus','tgtPrimeAny','tgtDebuffedBy','notPeeveHit'];
+  'notBasic','supportTurn','partySkill','lacksCustom','everyOwnTurn','tgtGuarded','tgtHasStatus','tgtPrimeAny','tgtDebuffedBy','notPeeveHit','soakWhole','pulled','inMix'];
 function b3ListenOk(F,u,L,ev,putBy,useKey) {
   if(L.limitKey) useKey='lk:'+L.limitKey;
   if(L.carrier==='target'&&ev.tgt!==u) return false;
@@ -101,6 +102,9 @@ function b3ListenOk(F,u,L,ev,putBy,useKey) {
   if(L.notPeeveHit&&!(ev.tgt&&ev.flavor&&!b3Peeves(ev.tgt).includes(ev.flavor))) return false;   // the hit's flavor is NOT one of the target's Pet Peeves (the Square's Sign bounces those)
   if(L.tgtWeak&&!b3TgtWeak(u,ev.tgt)) return false;
   if(L.crossed&&!ev.crossed) return false;
+  if(L.soakWhole&&!ev.soakWhole) return false;                                // v12pins: a shield took the whole hit and no HP was lost (Lucky Hubcap)
+  if(L.pulled&&!(ev.n<0)) return false;                                       // v12pins: the bar move pulled the unit up (Hall Pass)
+  if(L.inMix&&!(ev.mixers&&ev.mixers.includes(u.key))) return false;          // v12pins: the holder is one of the two allies who made the Mix (Reading Glasses)
   if(L.cooldown&&u.used[useKey]!=null&&F.round-u.used[useKey]<L.cooldown) return false;
   if(L.limit==='roundAll'&&F.usedAll&&F.usedAll[useKey]===F.round) return false;
   if(L.limit==='round'&&u.used[useKey]===F.round) return false;
