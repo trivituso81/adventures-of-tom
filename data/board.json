@@ -12379,9 +12379,9 @@
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-12-05",
-   "changed": "2026-12-04",
+   "changed": "2026-12-05",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukCZeCwwG2Z9XvH7KHu",
+    "url": "https://claude.ai/code/cse_01RXeukH11K2wA1erNzRtGtB",
     "opening": "\"I approve full repo access for: Read CLAUDE.md (the sections Designing a move, Battle Guide pushes skip the full game test...\""
    },
    "history": [
@@ -12397,6 +12397,10 @@
     {
      "d": "2026-12-04",
      "t": "Started: this conversation claimed the card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Rescue started (Quiet: the conversation may have stopped). One automatic session decides: finish it, back to Tom, start next, or retire."
     }
    ],
    "prompt": {
@@ -12407,7 +12411,15 @@
     "model": "Claude Opus 5.5 (row D: you judge the moves by taste, humor and the real-person test; Fable's conditions are not met)",
     "effort": "high (a whole kit of 18 moves designed from scratch with no written kit for him, but one session holds it; xhigh is not needed because the rules are locked in v12.1)",
     "text": "Read CLAUDE.md (the sections Designing a move, Battle Guide pushes skip the full game test, Battle animations are out of scope for the battle system, No unused voice), claude/handoff-rules.md, card c-bobby-kit in data/board.json, claude/battle-spec-v12.1.md (sections 0, 1.2, 2.4, 2.8 and 4.0, plus two finished kits as the format: 4.1 Tom and 4.9 Justin), claude/kit-recipe.md (the move review rules 1 to 6 at the top) and claude/olivia-character-spec.md and the Olivia kit in section 4.10 (his sister), and claude/next-addendum-ilan.md only for the install steps a new recruit needs.  Your first push is the commit board: start c-bobby-kit. TASK: design Bobby's kit with Tom, in the v12.1 format: 3 Vibes (starting Vibe, second Vibe open from chapter 5, third Vibe open from chapter 12; he is an optional recruit, so he gets every Vibe the family already has open when he joins, like Justin and Olivia), each with Role and Lean, Subtitles, Trait, Quirk A, Quirk B, six moves (Basic, Skill 1 to 4, Capstone) with Anim lengths from section 2.8, and the Rank 5 forks. FACTS FROM TOM (12-04, use only these, invent no other biography): Bobby, Tom's cousin and Olivia's brother. Recruitable optional character, 5'10. Ivy League, plays golf, preppy, a corporate lawyer living in Southern California, a partner at his law firm. He makes a great deal of money and is very modest about it. Married to his wife Sara, with two children: 3-year-old Baby Bobby and 6-month-old Genevieve. He works 12 to 16 hour days every day and sometimes weekends. His standard battle clips (idle, run, hit, dodge, guard, knocked out, victory) are already saved as art/raw/clips/std-bobby-*; he is not a party member yet. RULES THAT ALREADY EXIST: names are short, cute, say what happens, and use the real word for a thing; every move has a spoken line of 12 words or fewer with contractions and no em dashes; the video is one simple action and everything extra (flights, glows, props that leave the hand) is drawn by the game; nothing is stuck on a monster's body; the Capstone is a full-screen experience that opens with the 1 second banner and runs 10 seconds; no overlap with any other kit or Vibe (read all ten kits in section 4 and check every theme, prop and joke against them); the three Vibes use at least two different roles from Guard, Support, Striker and Tempo; jokes come from the person's real habits and are kind, never at his expense. OVERLAP TO WATCH: Olivia has the live move Better Than Bobby! Hype (section 4.10, and the Olivia kit), where she trash-talks him; Bobby's kit must not repeat it and may answer it once, as a sibling joke that is affectionate on both sides. Real-person test for his family: a 3-year-old and a 6-month-old only do what a real 3-year-old and baby do, and Sara and the children appear as a moment or a line, never as party members. His money is never a brag: any joke on it is his understatement. His long workdays are a pace and a bit, never a complaint about Sara. Check every move against Justin (a working dad) and Olivia (his sister, also a working parent) first. If claude/ilan-kit-spec.md exists, read it too and avoid its themes. PROCESS (Tom's standing rule: one move at a time and wait for an explicit go before building). Step 1: send Tom the three Vibes only (name, role, one line of concept each, which existing Vibes they sit next to and why they do not overlap) and wait for his go or his changes. Step 2: for each Vibe, one move per message: name, spoken line, one sentence of what the video shows, cost and flavor, target, effect and Overpep, the Anim length; wait for his go before the next move. If Tom says go all, send a whole Vibe at once. Do not ask him to choose between options: make the call and say which call you made. WHEN ALL MOVES ARE APPROVED: write claude/bobby-kit-spec.md in the same table format as section 4 of claude/battle-spec-v12.1.md (do not edit v12.1 itself); add one dated line per new canon decision to claude/canon-addendum.md in the repo and write the same file to the Project with project_write (path claude/canon-addendum.md, local_path); list 3 to 5 Tag Team pair ideas with the existing cast (ideas only, the numbers belong to the install); write docs/CHANGES.md with the heading ## bobbykit1 and rebuild claude/INDEX.md with python3 tools/claude_index.py. Then add the next Claude card c-bobby-install (Sonnet 5.5, effort high, the install of Bobby from claude/next-addendum-ilan.md Part A style steps and the new kit spec: party data, kit data, lines, recruit rules, Battle Guide entries) and, because no walk sheet, hero picture or portrait exists for him in art/raw/characters, one Tom card for his hero and walk pictures that blocks it. Push the cards with the board check passing (python3 tools/board_check.py). DO NOT: change engine code, game data, art, voice or clips; run any paid job; ask Tom to review a battle animation; hand-edit data/board.json cards other than your own. Finish by telling Tom in two lines what happens next and where, with the card links. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "rescue": {
+    "at": "2026-12-05T10:03:47+00:00",
+    "n": 1,
+    "why": "Quiet: the conversation may have stopped",
+    "url": "https://claude.ai/code/cse_01RXeukH11K2wA1erNzRtGtB",
+    "prev": "https://claude.ai/code/session_01RXeukCZeCwwG2Z9XvH7KHu"
+   },
+   "started_at": "2026-12-05T10:03:47+00:00"
   },
   {
    "id": "b-board-kits",
@@ -23241,8 +23253,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "8aec4d3c63056e93aea5d2a97f3b0c105b76a931",
- "synced_at": "2026-12-05T09:58:58+00:00",
+ "synced": "a734bf1d09d22057c035f45d36c2d18ed3afcb41",
+ "synced_at": "2026-12-05T10:03:49+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
