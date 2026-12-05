@@ -13192,6 +13192,10 @@
     {
      "d": "2026-12-04",
      "t": "Part shipped as studiopilot1h: Tom's own push and talk pictures are fitted and replace B and B_talk"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Part shipped as studiopilot1i: the pilot's shove and settle clips are to be made again on Tom's new push picture"
     }
    ],
    "prompt": {
@@ -14565,7 +14569,7 @@
    "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
    "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
    "first": "2026-12-04T17:42:36-08:00",
-   "last": "2026-12-04T20:09:55-08:00",
+   "last": "2026-12-04T20:12:10-08:00",
    "tags": [
     "studiopilot1a",
     "studiopilot1b",
@@ -14574,7 +14578,8 @@
     "studiopilot1e",
     "studiopilot1f",
     "studiopilot1g",
-    "studiopilot1h"
+    "studiopilot1h",
+    "studiopilot1i"
    ],
    "cards": [
     "c-studiopilot1"
@@ -20826,8 +20831,8 @@
    "takes/20261205T032942-w5p/state.json"
   ]
  },
- "synced": "c1f3d4bb73a39dec090ff1c4e32d3e82a29b8802",
- "synced_at": "2026-12-05T04:10:14+00:00",
+ "synced": "d5aa195dcf6ff5723c686d16215079b3e0d948b1",
+ "synced_at": "2026-12-05T04:12:27+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
