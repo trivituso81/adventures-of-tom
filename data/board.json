@@ -14897,6 +14897,10 @@
     {
      "d": "2026-12-04",
      "t": "Clips made (jobs 10 to 16, $0.91 booked), measured and looked at; one preview video per move sent to Tom. Waiting for his verdict before the matte step."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Part shipped as studiobatch1i: batch 1's seven clips were made, measured and put into one preview video per move"
     }
    ]
   },
@@ -17526,6 +17530,28 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
+   "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
+   "first": "2026-12-04T21:02:15-08:00",
+   "last": "2026-12-04T22:52:15-08:00",
+   "tags": [
+    "studiobatch1a",
+    "studiobatch1b",
+    "studiobatch1c",
+    "studiobatch1d",
+    "studiobatch1e",
+    "studiobatch1f",
+    "studiobatch1g",
+    "studiobatch1h",
+    "studiobatch1i"
+   ],
+   "cards": [
+    "c-studiobatch1",
+    "t-studiobatch1pics",
+    "t-studiobatch1clips"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDXgfXjAYFD1Qx2CUi",
    "title": "Make every character breathe and blink at the same rate",
    "first": "2026-12-04T22:44:26-08:00",
@@ -17566,27 +17592,6 @@
    "cards": [
     "c-studiopilot1",
     "t-bagbashvoice"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
-   "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
-   "first": "2026-12-04T21:02:15-08:00",
-   "last": "2026-12-04T22:42:32-08:00",
-   "tags": [
-    "studiobatch1a",
-    "studiobatch1b",
-    "studiobatch1c",
-    "studiobatch1d",
-    "studiobatch1e",
-    "studiobatch1f",
-    "studiobatch1g",
-    "studiobatch1h"
-   ],
-   "cards": [
-    "c-studiobatch1",
-    "t-studiobatch1pics",
-    "t-studiobatch1clips"
    ]
   },
   {
@@ -23830,8 +23835,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "8ee0733906e38cfe6ee19465932cb1181495899d",
- "synced_at": "2026-12-05T06:44:44+00:00",
+ "synced": "68f0d107ec4d3f127dc83e2484846eb447730968",
+ "synced_at": "2026-12-05T06:52:33+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
