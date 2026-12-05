@@ -16652,7 +16652,7 @@
     "c-studiobatch1"
    ],
    "created": "2026-12-04",
-   "changed": "2026-12-04",
+   "changed": "2026-12-05",
    "chat": {
     "url": "",
     "opening": "Tap Make the clips on the card, twice"
@@ -16683,6 +16683,14 @@
      "d": "2026-12-04",
      "t": "Tom did this.",
      "at": "2026-12-05T06:44:18.819Z"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Studio run, make the clips: made 7 jobs (10, 11, 12, 13, 14, 15, 16). Booked about $0.91 (an estimate: fal reports no charge)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Done: every job of this card is made. The results are on branch studiogen."
     }
    ],
    "studio": {
@@ -16694,12 +16702,26 @@
     "done_when_made": true,
     "want": false,
     "run": {
-     "state": "running",
+     "state": "done",
      "step": "clips",
-     "at": "2026-12-05T06:44:37Z",
+     "at": "2026-12-05T06:46:15Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47490466086",
-     "n": 7,
-     "est": 0.84
+     "made": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "already": [],
+     "failed": [],
+     "skipped": [],
+     "held": [],
+     "pending": [],
+     "spent": 0.91,
+     "cap": 1.25
     },
     "jobs": {
      "10": {
@@ -16893,7 +16915,7 @@
      }
     }
    },
-   "done": "2026-12-04"
+   "done": "2026-12-05"
   },
   {
    "id": "t-studiobatch1face",
