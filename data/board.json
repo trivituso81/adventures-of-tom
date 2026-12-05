@@ -12773,6 +12773,40 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "c-stdposes11",
+   "tag": "stdposes11",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Install the new standard battle clips for all characters",
+   "next": "Installing the idle, run, hit, dodge, guard, knocked out and victory videos Tom made for every playable character straight into the game (the same cut Use this one does), so he does not upload them one by one. Cast clips are removed. Bobby and Ilan clips are kept in the repo; they need heights and a character install before they can appear.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "\"i approve full repo access to you: attached are all new battle animations for all playable characters and 2 new playable characters Bobby and Ilan\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made from Tom's message: he does not want to upload each standard animation in Battle Guide himself. Zips: battle-moves-66-clips and victory-transparent-webm.",
+     "at": "2026-12-05T01:31:37.000Z"
+    }
+   ],
+   "prompt": {
+    "what": "Installs Tom's new standard battle clips for every playable character.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "high",
+    "text": "Read CLAUDE.md and card c-stdposes11 in data/board.json. Finish installing Tom's standard battle clips (idle, run, hit, dodge, guard, ko, victory) for the nine existing characters, remove Cast, and stage Bobby and Ilan. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
