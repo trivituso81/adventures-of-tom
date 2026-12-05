@@ -17712,7 +17712,7 @@
    "id": "c-polishloop1",
    "tag": "polishloop1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Studio: a polish loop, so moves arrive finished",
@@ -17736,6 +17736,10 @@
     {
      "d": "2026-12-05",
      "t": "Tom (12-05 09:49): \"the results of every single move other than reserve card and overweight bag came out looking really bad, like a 2 out of 10, and those are the ones ... that I spent hours curating, which tells me that there's a fundamental discrepancy between my expectation and what our process is allowing us to do. I want polish. I want the timing to be perfect. I want it to be hilarious. I want to have beautiful visuals and animations, and the capstone needs to be epic, but I just can't possibly spend the next few weeks working hours every day on every single move set ... we need to fine tune it more so that you can build move kits without me having to curate every single animation\". New card (build board-polishloop); folds in c-ffretro2."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "chat": {
@@ -17902,6 +17906,16 @@
    "tags": [],
    "cards": [
     "c-bobby-kit"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukH33LfyRd6AwPPfV7j",
+   "title": "Studio: a polish loop, so moves arrive finished",
+   "first": "2026-12-05T09:57:26-08:00",
+   "last": "2026-12-05T09:57:26-08:00",
+   "tags": [],
+   "cards": [
+    "c-polishloop1"
    ]
   },
   {
@@ -23810,8 +23824,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "27a1b10744e7e653fa3e4ad584f927ca794cf619",
- "synced_at": "2026-12-05T17:56:49+00:00",
+ "synced": "93494843cf8d59739a1a05dbebbaad1700bc8ff1",
+ "synced_at": "2026-12-05T17:57:42+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
