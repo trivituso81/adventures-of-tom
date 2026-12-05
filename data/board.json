@@ -61,7 +61,7 @@
    "id": "c-radialfix2",
    "tag": "radialfix2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "fix": true,
    "title": "Radial menu: Tom's second QA notes",
@@ -100,9 +100,14 @@
     {
      "d": "2026-12-05",
      "t": "Built radialfix2; tools/radial_test.py passes. Cartridge Blow left as Racket only (rules data)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as radialfix2: the radial menu after your second QA notes: tails on letters, emblems as the badge, matching chips, slate and gold switch"
     }
    ],
-   "after": "t-radialplay"
+   "after": "t-radialplay",
+   "done": "2026-12-05"
   },
   {
    "id": "c-radialfix1",
@@ -18906,6 +18911,14 @@
     {
      "d": "2026-12-05",
      "t": "Tom: \"Go ahead with your proposed patch (no rewrite, fix the three failing night tests and README.md in the same push)\" with four adjustments: a trigger is a conversation (3 to 4 per chunk), no Chapter 1 in the vault, required Writer docs are only canon-and-characters.md, comedy-bible.md and the new Hard World-State Facts note, and the linter drops the 35 character minimum and adds the same-speaker check."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Rescue started (Its note starts with Shipped but the card is open). One automatic session decides: finish it, back to Tom, start next, or retire."
     }
    ],
    "prompt": {
@@ -18916,7 +18929,19 @@
     "model": "Claude Sonnet 5.5",
     "effort": "medium (the plan is written and approved)",
     "text": "Read CLAUDE.md and the card c-studioloop1 in data/board.json. Your first push is the commit board: start c-studioloop1. Script Studio (tools/script-studio/README.md) runs Step 1 World-State Check, Step 2 Writer in chunks of 3 or 4 conversations from the approved check, Step 3 fresh-context Checker. If a change is needed, edit tools/script-studio/src/App.jsx, run npm run build in tools/script-studio, and run python3 -I tools/script-studio/qa_test.py, epnote_test.py, audit_test.py, e2e_test.py and read_test.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "chat": {
+    "url": "https://claude.ai/code/cse_01RXeukEoH4nL6qh6uQarZjV",
+    "opening": "unknown"
+   },
+   "rescue": {
+    "at": "2026-12-05T23:38:20+00:00",
+    "n": 1,
+    "why": "Its note starts with Shipped but the card is open",
+    "url": "https://claude.ai/code/cse_01RXeukEoH4nL6qh6uQarZjV",
+    "prev": "https://claude.ai/code/session_01RXeukCjT4sDZHLoqpC3ZfL"
+   },
+   "started_at": "2026-12-05T23:38:20+00:00"
   }
  ],
  "sessions": [
@@ -18933,17 +18958,28 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukCjT4sDZHLoqpC3ZfL",
+   "title": "Script Studio: the 3-step loop and three night tests",
+   "first": "2026-12-05T15:38:16-08:00",
+   "last": "2026-12-05T15:38:16-08:00",
+   "tags": [],
+   "cards": [
+    "c-studioloop1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
    "title": "Radial menu: Tom's v3 mockup and cutouts",
    "first": "2026-12-05T13:00:14-08:00",
-   "last": "2026-12-05T15:27:46-08:00",
+   "last": "2026-12-05T15:38:05-08:00",
    "tags": [
     "radialmenu4",
     "radialmenu5",
     "turnhalo1",
     "radialmenu6",
     "radialmenu7",
-    "radialfix1"
+    "radialfix1",
+    "radialfix2"
    ],
    "cards": [
     "c-radialmenu4",
@@ -24126,8 +24162,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "e8efa4d8f719631d17126b47e970acd121064eba",
- "synced_at": "2026-12-05T23:28:00+00:00",
+ "synced": "9e001e3fec527c2b864ba1d4623349858da8fb01",
+ "synced_at": "2026-12-05T23:38:22+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
