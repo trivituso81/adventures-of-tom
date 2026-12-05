@@ -1,4 +1,5 @@
 [
+{"tag":"board-b3story","at":"2026-11-27T16:12:02-08:00","what":"Tom's storybook mockup of the battle screen was assessed, and a board card holds the proposal that comes next","card":"b-board-b3story","theme":"Battle System","kind":"house"},
 {"tag":"movebench13","at":"2026-11-27T16:00:19-08:00","what":"Each move can say what it holds (one thing) and what it wears, and have its own start picture made from the Hero with only the hands edited","card":"c-movebench-13","theme":"Battle Animations"},
 {"tag":"movebench12","at":"2026-11-27T14:30:10-08:00","what":"Which video an animation plays is in its settings file, and the Workbench can trim a video's first and last picture","card":"c-movebench-12","theme":"Battle Animations"},
 {"tag":"movebench11","at":"2026-11-27T11:38:12-08:00","what":"The Move Workbench has lasting things, a counter video and its effects, and a Capstone's set piece","card":"c-movebench-11","theme":"Battle Animations"},
