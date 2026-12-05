@@ -17191,7 +17191,7 @@
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukCiupgWdvm6ZRHvL5F",
     "opening": "\"I need to start a routine that's going to look through each character and make sure that the breathing rate is what I want it to be, and that the blinking rate is what it's going to be.\""
    },
    "history": [
@@ -17236,7 +17236,7 @@
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukCiupgWdvm6ZRHvL5F",
     "opening": "made by c-stdposes11"
    },
    "history": []
@@ -17280,6 +17280,25 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukCiupgWdvm6ZRHvL5F",
+   "title": "Install the new standard battle clips for all characters",
+   "first": "2026-12-04T21:14:27-08:00",
+   "last": "2026-12-04T22:40:10-08:00",
+   "tags": [
+    "stdposes11d",
+    "stdposes11e",
+    "stdposes11f",
+    "stdposes11g",
+    "stdposes11h",
+    "stdposes11i"
+   ],
+   "cards": [
+    "c-stdposes11",
+    "c-idlerate1",
+    "t-idlerate1-pick"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
    "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
    "first": "2026-12-04T21:02:15-08:00",
@@ -17297,23 +17316,6 @@
     "c-studiobatch1",
     "t-studiobatch1pics",
     "t-studiobatch1clips"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCiupgWdvm6ZRHvL5F",
-   "title": "Install the new standard battle clips for all characters",
-   "first": "2026-12-04T21:14:27-08:00",
-   "last": "2026-12-04T22:37:32-08:00",
-   "tags": [
-    "stdposes11d",
-    "stdposes11e",
-    "stdposes11f",
-    "stdposes11g",
-    "stdposes11h",
-    "stdposes11i"
-   ],
-   "cards": [
-    "c-stdposes11"
    ]
   },
   {
@@ -23570,8 +23572,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "d96024c30ce9b5940c33727ec236f2878883f029",
- "synced_at": "2026-12-05T06:39:25+00:00",
+ "synced": "518f0f5e4766df1d33e722dfc9c090a659460c6e",
+ "synced_at": "2026-12-05T06:40:25+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
