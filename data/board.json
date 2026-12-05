@@ -23584,19 +23584,6 @@
    "cards": [
     "c-fix-artgen3try-2"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGvHoJRHbmTxvW7YaR",
-   "title": "Auto-approve pictures that pass QA",
-   "first": "2026-11-21T10:53:07-08:00",
-   "last": "2026-11-21T18:59:11Z",
-   "tags": [
-    "artgen3"
-   ],
-   "cards": [
-    "c-artgen3",
-    "c-wanch2"
-   ]
   }
  ],
  "seen": {
@@ -23746,8 +23733,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "2f9d40fcd791ce4b99ca22244f19089774538cbc",
- "synced_at": "2026-12-05T18:58:22+00:00",
+ "synced": "c7c3bf730c722cb254cb5f71674c901b95657c40",
+ "synced_at": "2026-12-05T18:59:26+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
