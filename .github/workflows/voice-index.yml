@@ -18,6 +18,16 @@ on:
       - '!data/voice-index.json'
       - '!data/board.json'
       - '!data/board-archive.json'
+      # perftriggers1 (claude/perf-audit.md 3.2): the Art Library's record files are not inputs of rebuild.py. Each approval commits data/art-prompts.json and started a 126 s run that
+      # could change nothing; a GENERATE press commits data/art-requests.json or data/clip-requests.json, and a paid run logs data/costs.json. Proof (2026-12-05): rebuild.py's three steps
+      # (battle-scripts.py, harvest.py, make-index.js) run on a tree with these five files deleted wrote byte for byte the same data/voice-index.json, harvest.json and
+      # battle-scripts.json as on the full tree, while removing a real input (docs/line-gaps.tsv) changed the index. Test: tools/voice-library/rebuild_test.py (the path filter
+      # is evaluated there, and no script of the rebuild names these files).
+      - '!data/art-prompts.json'
+      - '!data/art-requests.json'
+      - '!data/clip-requests.json'
+      - '!data/art-ingame.json'
+      - '!data/costs.json'
       - '!data/build-history.js'
       - '!tools/voice-library/harvest.json'
       - '!tools/voice-library/battle-scripts.json'

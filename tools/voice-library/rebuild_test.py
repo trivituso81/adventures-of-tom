@@ -39,5 +39,32 @@ ok('concurrency' in wf and 'workflow_dispatch' in wf, 'the Action has a concurre
 for f in rebuild.OUTS:
     ok(f in open(os.path.join(HERE, 'rebuild.py'), encoding='utf8').read(), 'rebuild.py restores ' + f + ' when nothing changed')
 
+# ---- perftriggers1 (3): pushes that touch only the Art Library's record files do not start the Action. GitHub's rule: a push starts the run when at least one changed file
+# matches a pattern and the last pattern that matches it is not a "!" one.
+import fnmatch
+PATHS = re.findall(r"^      - '([^']+)'", wf.split('paths:')[1].split('workflow_dispatch')[0], re.M)
+def _rx(g): return re.compile('^' + re.escape(g).replace(r'\*\*', '\0').replace(r'\*', '[^/]*').replace('\0', '.*') + '$')
+def starts(files):
+    def hit(f):
+        r = False
+        for g in PATHS:
+            neg = g.startswith('!'); 
+            if _rx(g[1:] if neg else g).match(f): r = not neg
+        return r
+    return any(hit(f) for f in files)
+RECORDS = ['data/art-prompts.json', 'data/art-requests.json', 'data/clip-requests.json', 'data/art-ingame.json', 'data/costs.json']
+ok(not starts(['data/art-prompts.json']), 'an Art Library approval record (data/art-prompts.json) does not start the Action')
+ok(all(not starts([f]) for f in RECORDS), 'none of the Art Library record files starts the Action')
+ok(not starts(RECORDS), 'all the record files together do not start it')
+ok(not starts(['data/board.json', 'data/build-history.js', 'data/voice-index.json']), 'the files that were already excluded still do not start it')
+ok(starts(['data/lines.js']) and starts(['data/voice/tom.js']) and starts(['data/scenes-ch3.js']), 'a change to the game words or a baked clip starts the Action')
+ok(starts(['engine/feel.js']) and starts(['index.html']) and starts(['tools/voice-library/make-index.js']) and starts(['tools/clip-audit/harvest.js']), 'engine, index.html and the voice tools still start it')
+ok(starts(RECORDS + ['data/lines.js']), 'a push with a record file and a real input starts it')
+ok(not starts(['art/raw/props/x-v1.png']), 'the picture file of an approval does not start it')
+# no script of the rebuild names a record file (a future read of one must also remove it from the filter)
+chain = ['rebuild.py', 'battle-scripts.py', 'harvest.py', 'make-index.js', os.path.join('..', 'battle-baker', 'build.py'), os.path.join('..', 'battle-baker', 'dump.js'), os.path.join('..', 'clip-audit', 'harvest.js')]
+named = [(c, r) for c in chain for r in RECORDS if os.path.exists(os.path.join(HERE, c)) and os.path.basename(r) in open(os.path.join(HERE, c), encoding='utf8', errors='replace').read()]
+ok(not named, 'no script of the rebuild names an Art Library record file ' + str(named))
+
 print('FAILS', fails)
 sys.exit(1 if fails else 0)
