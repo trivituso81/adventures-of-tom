@@ -653,7 +653,7 @@ function buildAnims(){
       if(ga){const sp=typeof msLive==='function'?msLive('move:'+s.id):null,c=sp&&sp.answer&&sp.answer.clip||null;add({id:'answer:'+s.id,owner:id,kind:'answer',name:ga.name,clip:c,what:'counter video of move '+s.id,vibe:B3_VIBES[s.vibe].name});}});
   });
   if(B3_SKILLS.pick_me_up)add({id:'move:pick_me_up',owner:'team',kind:'move',name:B3_SKILLS.pick_me_up.name,clip:null,shape:'',what:'move pick_me_up in data/b3-rules.js'});   // movebench6: the universal move gets a row of its own
-  if(typeof b3Ruckus==='function')[['double','Tag Team'],['full','Full Super Tag Team']].forEach(k=>add({id:'ruckus:'+k[0],owner:'ruckus',kind:'ruckus',name:k[1],clip:null,shape:'',what:'the Super Tag Team spend '+k[0]+' in engine/b3-ruckus.js'}));   // movebench15: the two spends of the Super Tag Team gauge, each with a link that plays before the two members' own moves
+  if(typeof b3Ruckus==='function')[['double','Tag Team'],['full','Super Tag Team']].forEach(k=>add({id:'ruckus:'+k[0],owner:'ruckus',kind:'ruckus',name:k[1],clip:null,shape:'',what:'the Super Tag Team spend '+k[0]+' in engine/b3-ruckus.js'}));   // movebench15: the two spends of the Super Tag Team gauge, each with a link that plays before the two members' own moves
   Object.values(B3_FOES).forEach(f=>{body(f.id);
     f.acts.forEach(act=>{const a=msBodyClipOf('act:'+f.id+':'+act.id),wc=msBodyClipOf('wind:'+f.id+':'+act.id).clip;
       add({id:'act:'+f.id+':'+act.id,owner:f.id,kind:'act',name:act.name,clip:a.clip,what:'act '+act.id+' of '+f.id+' in data/b3-foes-ch'+String(f.ch).padStart(2,'0')+'.js'});
@@ -979,7 +979,7 @@ function rulesTopics(){
     li(['Elites and bosses have Composure pips (shown under their name).',
      'A hit with a flavor it hates (Pet Peeve) takes <b>'+C.peeve+' pip</b> per action, not per hit.',
      'A Detonation takes the pips in its table. Some Skills and Quirks print their own number.',
-     'One action takes at most <b>'+C.capPerAction+' pips</b> from one monster ('+C.capFullRuckus+' for a Full Super Tag Team).',
+     'One action takes at most <b>'+C.capPerAction+' pips</b> from one monster. A Tag Team takes '+R.combo.tag.pips.join(', ')+' and a Super Tag Team '+R.combo.sup.pips.join(', ')+' at Bond I, II and III.',
      '<b>At 0 pips it is Flustered</b>: it goes behind everyone due in the next '+C.flusterWindow+' ticks, loses the move it was winding up, takes <b>'+pct(C.flusteredTaken)+' more damage</b>, and drops its counters until its next turn.',
      'Then its pips refill, and it cannot lose pips again until that turn ends. It always gets that turn.',
      'A Break fills the Ruckus gauge '+K.brk+'%.',
@@ -1007,8 +1007,8 @@ function rulesTopics(){
      'It fills from: a Mix +'+K.mix+'%, a Detonation +'+K.detonation+'%, each extra hit of a multi-hit move +'+K.extraHit+'%, a Break +'+K.brk+'%.',
      'On your turn, if the next one on the bar is also family, the pair can spend it in place of the first one\'s move. It costs 0 Pep and does not use the second one\'s turn.'])
     +'<table><tr><th>Spend</th><th>Name</th><th>What happens</th></tr>'
-    +'<tr><td>'+K.doubleTeam+'%</td><td><b>Tag Team</b></td><td>Both use their Main Vibe\'s Basic on one monster at +'+pct(K.doubleTeamPower)+' power. Both flavors count, so the pair can Prime and Detonate alone.</td></tr>'
-    +'<tr><td>'+K.full+'%</td><td><b>Full Super Tag Team</b></td><td>Both fire their best unlocked Main Vibe Skill for free, as one action. It can take '+C.capFullRuckus+' pips.</td></tr></table>'+(MANI?manifestBlock('univ-double-team')+manifestBlock('univ-full-ruckus'):'')});
+    +'<tr><td>'+K.doubleTeam+'%</td><td><b>Tag Team</b></td><td>A Combo Attack on one monster: (the two Attacks added, then halved) times '+R.combo.tag.mult.join(', ')+' at Bond I, II and III, in two halves in the two partners\' Basic flavors, so the pair can Prime and Detonate alone. At most '+R.combo.tag.pips.join(', ')+' pips. From Bond II the pair\'s rider; at Bond III 1 Pep back to both. The combo adds nothing to the gauge.</td></tr>'
+    +'<tr><td>'+K.full+'%</td><td><b>Super Tag Team</b></td><td>A Combo Attack on every monster at the standard 70% share: times '+R.combo.sup.mult.join(', ')+' at Bond I, II and III, then the pair\'s effect and its aura for '+R.combo.auraRounds+' rounds. At most '+R.combo.sup.pips.join(', ')+' pips. It runs '+R.combo.secs.sup.join(', ')+' seconds on screen (a Tag Team '+R.combo.secs.tag+').</td></tr></td></tr></table>'+(MANI?manifestBlock('univ-double-team')+manifestBlock('univ-full-ruckus'):'')});
   T.push({id:'vibes',title:'Vibes, Ranks and Quirks',sub:'How the family grows',html:()=>
     li(['A <b>Vibe</b> is a job: a Trait, a Basic, two Skills, a Grand Capstone and two Quirks.',
      '<b>Main Vibe</b>: gives its Trait, its Basic, its unlocked Skills and its Lean.',

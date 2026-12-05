@@ -322,6 +322,7 @@ function check() {
   require('./b3-check-v12f.js')({G,ok,near,play,noCrit});
   // Spec v12.1 Stage D (build v12pins): the 20 signature passives, the gate before chapter 7, certain drops, the win counter, the Pin slot and Rose Mode's Pin.
   require('./b3-check-v12g.js')({G,ok,near,play,noCrit});
+  require('./b3-check-v12h.js')({G,ok,near,play,noCrit});
   console.log('CHECKS:',checks);
   console.log('FAILS:',JSON.stringify(fails,null,1));
   process.exit(fails.length?1:0);
