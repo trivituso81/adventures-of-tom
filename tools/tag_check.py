@@ -21,7 +21,7 @@ def git(*a):
 
 LIT = re.compile(r'([A-Za-z0-9_./-]+\.(?:js|webp|png|jpe?g|mp3|json|css|svg))\?v=([A-Za-z0-9_.-]+)')
 ERE = r'[A-Za-z0-9_./-]+\.(js|webp|png|jpe?g|mp3|json|css|svg)\?v=[A-Za-z0-9_.-]+'
-SCAN = ['index.html', 'voices.html', 'bake.html', 'engine', 'data', ':(exclude)data/voice', ':(exclude)data/voice-clips.js']
+SCAN = ['index.html', 'voices.html', 'bake.html', 'builds.html', 'engine', 'data', ':(exclude)data/voice', ':(exclude)data/voice-clips.js']
 CONSTS = [  # (name, file, pattern, folders it tags)
     ('ART_V', 'engine/painted.js', r"const ART_V='([^']+)'", ('art/chars/', 'art/foes/')),
     ('BG_V', 'engine/battle-draw.js', r"const BG_V='([^']+)'", ('bgs/',)),

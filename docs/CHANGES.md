@@ -141,6 +141,10 @@ Card c-ilan-kit. Designed with Tom one step at a time: the three Vibes (19:36 "o
 
 Tom's zip "new guard poses": a guard pose and a start picture for amy, bobby, boppy, deedee, grace, ilan, justin, olivia, rose and tnb on flat magenta with no ground smear (the beige smear of the first batch of clips is gone from every picture). Saved as `art/raw/studio/guard/<name>-guard-pose.png` and `<name>-start.png`. Next: Tom pastes the clip message (card t-guardclips-paste) and the clips are checked and baked (card c-guardclips). No game file changed.
 
+## fix-bccplay (2026-12-05): Admin > Builds page (builds.html) now loads the new Builds screen, so the desktop browser no longer shows the old one
+
+Tom on t-bccplay (12-05): "im looking on my dekstop brwoser the ui looks unchanged". Cause: `builds.html`, the page Admin > Builds opens in a desktop browser, still loaded `engine/build-history.js` and `build-history.css` with the old tag `?v=buildpill1`, and the service worker serves a tagged file from cache for good. The bump tool never scanned `builds.html`, so bcc1 to bcc3 never reached it. Fixed: the tags are now `bcc3` (script and style) and `studiobatch1d` (data), the same as `index.html`; `tools/art-library/bump_tags.py` and `tools/tag_check.py` now scan `builds.html`, so a later change moves its tags too. Not done: the page test (`tools/buildlog_test.py`) did not run here (no browser installed); the tag check passes.
+
 ## bcc3 (2026-12-05): Builds Pipeline tab: four sections (Publishing now, Being built, Queued, Failed or blocked), each count with its scope words and no invented progress
 
 Card c-bcc3 (Build Command Center, P2a; package `claude/build-command-center/30-pipeline.md`). Pipeline now lists Publishing now (a pushed build with "publishing 4 min", words only), Being built (cards in progress with their start time), Queued (cards up next, closed, 5 rows then "Show all N") and Failed or blocked (the last failed publish with its time linking to the publish runs, then each Claude card that waits with "waiting on <lane>" and the newest line of its history, cut to 2 lines; open when not empty).

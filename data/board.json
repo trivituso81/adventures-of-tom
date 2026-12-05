@@ -407,7 +407,7 @@
    "ask": "play",
    "where": "phone",
    "fyi": true,
-   "next": "Open the game, RELOAD, then tap the build chip at the top left of the welcome screen. Judge by eye: the Live now and This phone lines are the first thing you see, the four tabs (Overview, Pipeline, My Tests, History) are easy to tell apart and tap, Overview shows what needs you and what is being built, and a build pushed while the screen is open appears by itself within about 10 seconds. Report anything off with the REPORT tab.",
+   "next": "Reload Admin > Builds in your desktop browser (hard refresh: Ctrl+Shift+R), or open the game, RELOAD, and tap the build chip top left. You should see the Live now and This phone lines first and four tabs: Overview, Pipeline, My Tests, History. Then judge by eye that they are easy to tell apart and tap, and report anything off with the REPORT tab.",
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04",
@@ -424,6 +424,10 @@
      "d": "2026-12-04",
      "t": "Tom: something is wrong: im looking on my dekstop brwoser the ui looks unchanged Sent to Claude as card c-fix-bccplay; this card waits on it and comes back to you when the fix ships.",
      "at": "2026-12-05T06:18:27.298Z"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Fix fix-bccplay: builds.html (the desktop Builds page) loaded old files, tags now current."
     }
    ],
    "first": "Wait until card c-bcc7 has shipped (this card then moves to Up next by itself).",
@@ -16735,6 +16739,10 @@
     {
      "d": "2026-12-04",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Cause: builds.html kept the old ?v=buildpill1 tags. Fixed tags and the bump tool; shipping as fix-bccplay."
     }
    ],
    "prompt": {

@@ -11,7 +11,7 @@ import os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHECK = os.path.join(ROOT, 'tools', 'tag_check.py')
-SCAN_ROOTS = ['index.html', 'voices.html', 'bake.html', 'engine', 'data']
+SCAN_ROOTS = ['index.html', 'voices.html', 'bake.html', 'builds.html', 'engine', 'data']
 CONST_PAT = {  # name -> (regex with one group around the value)
     'ART_V': r"(const ART_V=')([^']+)(')",
     'BG_V': r"(const BG_V=')([^']+)(')",
