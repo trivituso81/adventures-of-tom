@@ -333,6 +333,14 @@ Source: https://v3b.fal.media/files/b/0ab527fd/ABFIblA3rcLZ9c07bziim_minimax-h3.
 REPLY FORMAT: one line per job, in order: job number, file name, permanent link, model, settings, length in seconds, frame size and frame rate, whether it has an alpha channel, charge. Then the total charge. Then any saved rule or account setting of yours that changed a job, or "none".
 ```
 
+Tom (20:24), on preview 2: "his hands never touch the luggage. how can we fix this? i think the luggage needs to be much bigger / longer", then "actually it would be funny if it were comically big". Fixed in the plan, free (the bag is the game's stage object, so its size and place cost nothing):
+- Size: 3.0 times its picture's own scale in Tom's frame: the shell top reaches his eyes and the handle stands above his head (about 925 px against Tom's 770). Tried 1.7, 1.9, 2.1, 2.6 and 3.0 on A2 and shove frames 16, 18, 19, 21.
+- Place: the back of the shell at x 172 of Tom's frame, wheels on his foot row 1101, drawn behind Tom, so both palms rest on its back at A2 (his forward fingertips are at x 152, rows 674 to 757).
+- Release: shove t2 frame 17 (forward fingertips back at x 145 after the gather, about to drive), at 0.60 + (17 - 6) / 25 x 0.50 = 0.82 s; the bag leads his hands from there.
+- Flight: low (120 px arc) and heavy, tipping forward about 35 degrees, landing on the monster at 1.30 (the hit), then toppling and fading by 1.75. A bigger squash on the drop (0.50 to 0.62) and a bigger shake at both the drop and the hit.
+- At 3x the bag picture (169 by 309 px) is enlarged; Tom is drawn at about a third of his frame on the phone, so the bag shows near its own pixel size. If it reads soft in the game, a larger bag picture is one picture edit.
+- Preview 3 sent to Tom (`bagbash-preview-3.mp4`). The clips and the matte message are unchanged.
+
 Reply 6: (waiting)
 
 
