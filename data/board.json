@@ -14091,6 +14091,24 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "t-guardnoshadow",
+   "title": "Ask the animator to redo the 10 guard clips with no ground shadow",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "setup",
+   "fyi": true,
+   "next": "Paste into the fal animator chat for the 10 cast-guard-hold clips (grace, rose, deedee, boppy, tnb, olivia, bobby, justin, amy, ilan): \"Redo these clips with the same motion and the same first and last frame, but no ground shadow and no floor patch under the feet: the feet stand directly on the flat #FF00FF background with nothing painted around them.\" Then attach the new zip to a new conversation here. Why: the beige smear on the ground is the same color as the cream shoes of Grace, Rose, Deedee and Olivia, so removing it by code cut into their shoes.",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Tom: \"i didnt like most of the guards so i had the animator redo all of them. clean up the beige artifacts.\" Claude ended without shipping: three automatic cleanups of the beige ground smear (flood from the magenta, thin-part removal, outline-protected) each removed the smear on dark or saturated shoes (Justin, Bobby, Amy, Ilan, TNB) but cut into the pale shoes (Grace, Rose, Deedee, Olivia, partly Boppy). Nothing baked, nothing in the game."
+    }
+   ]
   }
  ],
  "sessions": [

@@ -1,3 +1,7 @@
+## board-guardnoshadow (2026-12-04): board only, a card to ask the animator for guard clips with no ground shadow
+
+Tom's new batch of 10 guard clips has a beige ground smear under the feet. Three automatic cleanups failed on the pale shoes (same color as the smear), so nothing was baked. Card t-guardnoshadow.
+
 ## cardlinkrule (2026-12-04): every reply in this Project now links the board card it names
 
 Card c-cardlinkrule. Tom asked whether cards have a direct link (they do: `board.html?card=<id>` opens the card sheet, since builds2) and made quoting it a standing rule. Written into CLAUDE.md and claude/handoff-rules.md (and its Project mirror). Docs only, no game file changed, so the full game test was skipped under the docs rule; `tools/board_check.py` run.
