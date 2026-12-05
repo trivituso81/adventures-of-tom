@@ -8,6 +8,17 @@ Card c-guardidle1. Tom (with a zip of 11 videos): "additional guard animations -
 - **Sources.** The 11 videos are `art/raw/studio/guard/<name>-guard-idle.mp4`. Bobby and Ilan are not in the party, so their two files are filed and wired to nothing (same as their rise and lower clips). The file named `amy-guard-idle-2-v1.mp4` is Amy (checked against her start picture).
 - **Tests.** New `python3 -I tools/guardidle_test.py` (per person: rise then idle then lowering, idle starts on its first picture and loops through its end, lowering starts at the pose and ends standing; it fails on the old engine). `python3 -I tools/guardrise_test.py`, `tools/tag_check.py`, `bundle.py --check` and `build_map.js --check` pass. Not caused by this change, they fail the same on the unchanged main: `tools/movebench/spec_test.py` (KeyError 'parts'), `golden_test.py` (about 20 moves differ from the golden record) and `tools/battle_guide_test.py` (waits for `[data-qall]`).
 
+## zonewall1 (2026-12-05): Zone One Blockade is now Baggage Blockade: a wall of falling bags and a bag thrown back (draft, pictures needed)
+
+Card c-zonewall1. Tom: "instead of the same roller i think a few different suitcases or duffel bags should fall from the sky and create a wall that appears until the barrier is gone"; "instead of a hipcheck return he could throw a bag from the pile at the enemy. we should renam this Baggage Blockade".
+
+- **Wall (draft only):** three different bags (duffel, red suitcase, tan suitcase) drop from above with a small bounce and stand in a pile beside Tom for the 2 turns of the ward. New engine support in `engine/b3-stage.js`: a lasting object may `enter.from: 'above'` and has an `offset`; matching of lasting objects now also compares the picture. Schema: `offset` in `tools/movebench/schema.py`.
+- **Counter:** the tan bag carries the thrown-bag counter (Tom throws a bag from the pile at the monster that hit him) instead of the hip check.
+- **Rename:** Baggage Blockade in `data/b3-kit-tom.js`, `data/b3-status.js`, `data/b3-forks.js`, `tools/b3_test.py`; short line "For 2 turns, Tom throws a bag at monsters that hit him." (55 characters, the sim limit is 60).
+- **Not live:** the wall is in the move's `draft`; the live move is still the zoneonefix1 one. The three pictures (`stage-tom-bagduffel`, `stage-tom-bagred`, `stage-tom-bagtan`) are Art Library entries waiting for Tom's Generate and Approve (nothing spent). The spoken line "Zone One on-ly." and the gold ZONE 1 shimmer are unchanged.
+- **Looked at:** the bench with pink placeholders (the wall stays, all three bags show), and a real Battle Lab fight. Not looked at: the Duo sideways layout and landscape.
+- **Tests:** `node tools/b3-sim.js check`, `bundle.py --check`, guide map and `board_check.py` pass. `b3_test.py new3` has two fails: "never used slip" and Tom's SKILLS list showing more than the two names the test expects; neither is about the rename. Not compared against a stash.
+- **Board:** new Tom card t-zonewallpics (pictures); c-zonewall2 (wire the wall) waits behind it; t-zoneoneplay retired as superseded.
 ## studiopilot1v (2026-12-05): Tom's Skill 2 is now called Overweight Bag Bash
 
 Game change (name only). Tom: "it shoudl be renamed to Overweight Bag Bash". The move's name in data/b3-kit-tom.js and the Battle Guide list (rebuilt), the battle spec v12.1, the studio move list and a canon line are changed; the id overhead_bin_bag_bash, the Bag Bashed status and the spoken line are unchanged, so nothing else moves. The play card t-bagbashplay is retitled.

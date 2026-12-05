@@ -18,10 +18,10 @@ B3_SKILLS.lounge_pass_flex={id:'lounge_pass_flex',vibe:'tom_flier',slot:'basic',
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'eyes_on_me',to:'self'}],line:null,
   short:'Light hit. Monsters aim at Tom more.',
   desc:'Light Racket hit. Eyes On Me: monsters aim at Tom more until his next turn ends.'};
-B3_SKILLS.zone_one_blockade={id:'zone_one_blockade',vibe:'tom_flier',slot:'s1',name:'Zone One Blockade',pep:2,flavor:['clobber'],power:0,hits:0,
+B3_SKILLS.zone_one_blockade={id:'zone_one_blockade',vibe:'tom_flier',slot:'s1',name:'Baggage Blockade',pep:2,flavor:['clobber'],power:0,hits:0,
   target:'self',tags:[],composure:0,effects:[{op:'status',id:'zone_one',to:'self'}],line:null,
-  short:'For 2 turns, Tom hip-checks any monster that hits him.',
-  desc:'For 2 turns, any monster that hits Tom with a melee or thrown attack gets a Clobber hip-check back.'};
+  short:'For 2 turns, Tom throws a bag at monsters that hit him.',
+  desc:'For 2 turns, any monster that hits Tom with a melee or thrown attack gets a Clobber bag thrown back from the wall.'};
 // The family next to Tom when he slides the doors shut are the ones covered (the status sits on them, engine/b3-ops.js `intercept`).
 B3_SKILLS.suite_door_slide={id:'suite_door_slide',vibe:'tom_flier',slot:'s3',name:'Suite Door Slide',pep:3,flavor:['support'],power:0,hits:0,
   target:'adjacent_allies',tags:[],composure:0,effects:[{op:'intercept',id:'suite_door'}],line:null,

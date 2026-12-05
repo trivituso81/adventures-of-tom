@@ -59,11 +59,11 @@ const B3_STATUS={
     short:'EYES ON ME',color:'#ffd27a',weight:4,desc:'Monsters aim at Tom more often.'},
   // Zone One Blockade (spec 3.1): a ward. Each enemy action that hits Tom with a melee or projectile act is answered once.
   // The Clobber answer is standard power (my call: the spec gives no tier). Its Composure pip is paid when the answer ends (an answer has its own 3-pip cap).
-  zone_one:{id:'zone_one',name:'Zone One Blockade',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[],flags:[],
+  zone_one:{id:'zone_one',name:'Baggage Blockade',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[],flags:[],
     on:{afterHit:{carrier:'target',from:'foe',tags:['melee','projectile'],limit:'action',react:true,
       effects:[{op:'damage',flavor:['clobber'],power:'standard',to:'attacker'},{op:'composure',n:1,to:'attacker'}]}},
     short:'BLOCKADE',color:'#f0c27b',weight:6,
-    desc:'A monster that hits Tom with a melee or thrown attack gets a Clobber hip-check back.'},
+    desc:'A monster that hits Tom with a melee or thrown attack gets a Clobber bag thrown back from the wall.'},
   // Suite Door Slide (spec 3.1): sits on the family next to Tom. `intercept.reduce` is the "-35% damage" Tom takes the hit at.
   suite_door:{id:'suite_door',name:'Suite Door',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[],flags:[],intercept:{reduce:.35},
     short:'SUITE DOOR',color:'#c9d8f0',weight:6,

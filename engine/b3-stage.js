@@ -487,9 +487,9 @@ function b3gReconcile(t) {
   const defs=b3gLastingDefs(),want=[];
   for(const def of defs) for(const key of b3gCarriers(def)) want.push({def,key});
   for(const e of B3G.els) b3gWarmDef(e.def);
-  for(const w of want) { let e=B3G.els.find(x=>x.def.id===w.def.id&&x.def.L.while===w.def.L.while&&x.key===w.key&&!x.leaving);
+  for(const w of want) { let e=B3G.els.find(x=>x.def.id===w.def.id&&x.def.L.while===w.def.L.while&&x.def.L.asset===w.def.L.asset&&x.key===w.key&&!x.leaving);   // zonewall1: several things of one ward (a wall of bags) are told apart by their picture
     if(!e) { b3gWarmDef(w.def); e={def:w.def,L:w.def.L,key:w.key,t0:t,leaving:null,hideUntil:0}; B3G.els.push(e); } }
-  for(const e of B3G.els) if(!e.leaving&&!want.some(w=>w.def.id===e.def.id&&w.def.L.while===e.L.while&&w.key===e.key)) e.leaving={t0:t,dur:(e.L.exit&&e.L.exit.dur)||.35};
+  for(const e of B3G.els) if(!e.leaving&&!want.some(w=>w.def.id===e.def.id&&w.def.L.while===e.L.while&&w.def.L.asset===e.L.asset&&w.key===e.key)) e.leaving={t0:t,dur:(e.L.exit&&e.L.exit.dur)||.35};
   B3G.els=B3G.els.filter(e=>!e.leaving||t-e.leaving.t0<e.leaving.dur+.05);
 }
 function b3gWarmDef(def) { for(const k of b3gAssetsOf(def.R)) if(B3G.A[k]) B3C.need.set('stage_'+B3G.A[k].fk,performance.now()+B3G_KEEP); const A=msAnswer('move:'+def.id); if(A&&A.clip) b3cWant(A.clip,B3G_KEEP); }
@@ -614,10 +614,11 @@ function b3gDrawEls(t) {
     if(L.do==='glow') { const s=b3Spot(key); gfx.save(); gfx.globalCompositeOperation='lighter'; gfx.globalAlpha=.35+.1*Math.sin(t*5); const g=gfx.createRadialGradient(s.x,s.y,4,s.x,s.y,b3gH(key)*.8); g.addColorStop(0,L.color||'#ffd27a'); g.addColorStop(1,'rgba(0,0,0,0)'); gfx.fillStyle=g; gfx.fillRect(s.x-70,s.y-70,140,140); gfx.restore(); continue; }
     const ownP=b3gIsFoe(key)?B3.F.party.find(u=>u.id===String(asset).split('/')[0]):null,sz=b3gSize(asset,R.assets[asset].size,ownP?Object.assign({},ctx,{src:ownP.key}):ctx);   // cozyrosie3: a thing its owner left on a monster is drawn at the owner's scale, the size it had in flight
     if(L.do==='place') {   // the carry-on stands in front of the fighter, slid in from behind on entry, away across the floor on exit
-      const foeP=b3gIsFoe(key)?b3Spot(key):null,h=foeP?null:b3gHome(key),fx=foeP?foeP.x-38*b3gDir(key):h.cx-38,fy=(foeP?foeP.base:h.base)-sz.h*.5-2; let x=fx+(1-b3gEase(q))*(L.enter&&L.enter.from==='behind'?40:0),y=fy,a=al;   // cozyrosie3: on a monster it stands on the ground in front of it (Lamby waits where Rose tackles)
+      const foeP=b3gIsFoe(key)?b3Spot(key):null,h=foeP?null:b3gHome(key),fx=(foeP?foeP.x-38*b3gDir(key):h.cx-38)-(L.offset?L.offset[0]*(foeP?b3gDir(key):1):0),fy=(foeP?foeP.base:h.base)-sz.h*.5-2-(L.offset?L.offset[1]:0); let drop=0,bob=0; if(L.enter&&L.enter.from==='above') { const ed=L.enter.dur||.4,dq=Math.min(1,Math.max(0,age)/ed),ba=age-ed; drop=-(L.enter.rise||190)*(1-dq*dq); if(ba>0&&ba<.2) bob=-5*Math.sin(Math.PI*ba/.2); }   // zonewall1: `offset` [dx toward the monsters, dy up] in pixels puts each thing of a wall at its own spot; enter.from above drops it from the top of the screen (it falls faster and faster and bounces once on landing) instead of fading in
+      let x=fx+(1-b3gEase(q))*(L.enter&&L.enter.from==='behind'?40:0),y=fy+drop+bob,a=al;   // cozyrosie3: on a monster it stands on the ground in front of it (Lamby waits where Rose tackles)
       if(e.leaving&&L.exit&&L.exit.do==='cross') { const lq=b3gEase((t-e.leaving.t0)/e.leaving.dur); x=fx+(650-fx)*lq; a=1; }
       if(e.leaving&&L.exit&&L.exit.do==='fly') y-=b3gEase((t-e.leaving.t0)/e.leaving.dur)*120;   // movebench11: Tom can choose that it flies up and out instead
-      b3gDraw1(asset,x,y,sz,age*1000,{alpha:a*(b3gEase(Math.min(1,age/.15))),flip:!!foeP}); }   // on a monster it is turned the other way (Tom: it faced the wrong way)
+      const aa=a*(L.enter&&L.enter.from==='above'?1:b3gEase(Math.min(1,age/.15))); if(!b3gDraw1(asset,x,y,sz,age*1000,{alpha:aa,flip:!!foeP})&&b3gPink()&&!B3G.A[asset]) b3gDrawPink({name:R.assets[asset].name,size:sz},x,y,0,1,aa); }   // on a monster it is turned the other way (Tom: it faced the wrong way)
     else if(L.do==='surround') {   // a pair of doors, one each side of the carrier
       const s=b3Spot(key),gap=26,k=L.pair?[-1,1]:[0]; const slide=e.leaving?(L.exit&&L.exit.do==='fade'?1:1-b3gEase((t-e.leaving.t0)/e.leaving.dur)):b3gEase(q);   // movebench11: exit fade only fades
       for(const side of k) b3gDraw1(asset,s.x+side*(gap+(1-slide)*40),s.base-sz.h*.5,sz,0,{alpha:e.leaving&&L.exit&&L.exit.do==='fade'?al:Math.min(1,slide*1.3),flip:side>0}); }

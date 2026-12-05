@@ -218,6 +218,9 @@ def check_stage(st,path,C,E,W):
         if l.get('on') not in (None,'self','carrier'): E.append(q+'.on: self or carrier')
         if l.get('do') not in LASTING_DO: E.append('%s.do: %r is not one of %s'%(q,l.get('do'),LASTING_DO))
         elif l['do']!='glow' and not l.get('asset'): E.append(q+'.asset: a thing that stands, floats or closes in needs an object')
+        if 'offset' in l:   # zonewall1: where this thing of a wall stands, [pixels toward the monsters, pixels up]
+            o=l['offset']
+            if not (isinstance(o,list) and len(o)==2 and all(isnum(v) and -400<=v<=400 for v in o)): E.append(q+'.offset: [pixels toward the monsters, pixels up], each between -400 and 400')
         if 'color' in l and not (isinstance(l['color'],str) and re.match(r'^#[0-9a-fA-F]{6}$',l['color'])): E.append(q+'.color: a colour like #ffd27a')
         en=l.get('enter')
         if en is not None:

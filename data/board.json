@@ -10803,7 +10803,7 @@
     "effort": "high (large and uncertain, but one session can hold the whole problem)",
     "text": "Read CLAUDE.md and card c-zoneone1 in data/board.json. Card c-reservecard1 (Reserve Card Flex) must be Done first because this move reuses what it built (the magenta .mov keying and pinhole test, the lip-sync step, the layered assembly); if it is not Done, write the history line ended without shipping saying so and stop. Your first push is the commit board: start c-zoneone1. Tom attached tom-ff-skill1-zone-one-blockade-bundle.zip to this message (720x1280, 24 fps: 01-guard-plant 16 pictures 0.667 s, 02-palm-block 21 pictures 0.875 s, both as lossless #FF00FF .mov/.mkv and transparent .webm; stills 03-frame-b-hold, 04-frame-b-talk-hold and 05-carryon-roller as magenta and transparent PNG). Wire Tom's Frequent Flier Skill 1, Zone One Blockade (move id zone_one_blockade, data/moves/move-zone-one-blockade.json, B3_SKILLS in data/b3-kit-tom.js), as an assembly of exactly 5.00 s (5000 ms; the First skill limit is 5 s) in docs/MOVE_FILES.md format, replacing its single tom_blockade clip. Same format rule as c-reservecard1: key the magenta .mov with tools/clip-bake/bake_clip.py, never through H.264 or MP4; the webm path is not used. Also bake the three stills from the MAGENTA PNGs through the same key, not from the transparent PNGs, so the clip's last picture and still 03 get the same edge treatment (that decides whether the seam in state 3 shows). Timeline: (1) 0.00 to 0.55 idle to run: tom run cycle sliding to the forward guard position in front of the ally (use the closest existing timing.approach mode and say in one line which). (2) 0.55 to 1.22: 01-guard-plant at 1.0x; stage object tom/carryon (the 05 roller) glides in on the ground line, ease-out caster roll, drawn directly behind Tom's near fist, so that its top handle (picture y 795) meets Tom's grip at 1.22 and its wheels (picture y 1099) sit on Tom's foot line (picture y 1098); use the measured pixels of the baked pictures, not the order's 794, 1098 and 1100. (3) 1.22 to 2.10: 02-palm-block at 1.0x; impact beat at 1.64 (picture 10 of 21): roller snaps 18 px toward Tom's front with a 2.5 degree rock-and-settle spring and a small wheel-scuff puff on the floor, 90 ms hit-stop, 6 px crisp horizontal screen shake, a short vertical gold ZONE 1 stanchion shimmer in front of Tom's palm, and the target's existing knock reaction. Seam: from 1.98 to 2.10 (the last 3 pictures of 02) fade still 03-frame-b-hold from 0 to 1 over it and drop 02 at 2.10. (4) 2.10 to 3.45: hold on 03; swap to 04-frame-b-talk-hold in these windows while the line Zone One on-ly. plays: 2.20 to 2.38 Zone, 2.46 to 2.64 One, 2.74 to 2.92 on-, 2.98 to 3.16 ly, closed 03 everywhere else; when a baked clip of the line exists, drive the swaps from its amplitude envelope (built in c-reservecard1) and use these windows only for speech synthesis; at 2.35 pop the status callout WARD UP (2T). (5) 3.45 to 4.35: 02 reversed at 1.75x (3.45 to 3.95), then 01 reversed at 1.67x (3.95 to 4.35); the roller rolls back toward Tom's trailing side from 3.55 to 4.20, alpha 1 to 0 over the last 150 ms. (6) 4.35 to 5.00: run back (return slide 4.35 to 4.88), then lock onto the Tom battle idle (the repo's idle video, not any name from the order) at 4.88 with no pop. Decisions already made, do not ask Tom: (a) the order only blends 02 into 03 going forward; going into the reverse stow at 3.45 the same hand-outline jump happens the other way, so apply the mirror fade (03 to 02-last, 3.45 to 3.57) so the join at the start of the reverse is hidden the same way; (b) the order's register tom_vibe_obj_ff does not exist in the repo: register the roller as the stage object tom/carryon in the move's stage.objects (replacing the old carry-on art, purge the old picture, entry and prompt file stage-tom-carryon per the purge rule) so any later Tom move or combo can point at tom/carryon; invent no registry; (c) keep the move's existing lasting ward (while zone_one the bag stands in front and flies at the attacker with PLEASE WAIT TO BE CALLED) but with the new art; (d) the move has hits 0 and noHit, and the order's target reaction is a picture only: use the existing foe knock reaction, change no rules, and if the rules give no -1 Composure show no such text and say so on the card; if the status zone_one does not last 2 turns say what it lasts and change nothing; (e) the spoken line Zone One on-ly. is new: find the move's current line first (data/lines.js, data/voice/tom.js), add the new text to data/lines.js (never edit a baked line), run python3 tools/clip-audit/unused_voice.py and purge the old line, and add one Tom card with ask voice (voices key for the new line) so he can press Generate; (f) 02 plays 21 pictures at 24 fps from 1.22 and ends exactly at 2.10, so every state boundary is on a picture. Checks before pushing: the pinhole test from c-reservecard1 on all 37 clip pictures and the three stills (report the grey jeans on their own); a timeline test asserting the six segments start and end at the seconds above and the total is 5000 ms; contact sheet of every state boundary in portrait and landscape; the roller's handle meets the grip at 1.22 and its wheels sit on the foot line (measure it and look at frame crops at 3x); packed clip sizes reported. The deliverable question, answered in docs/CHANGES.md and in your reply, is whether the 1.98 to 2.10 fade completely hides the 02 to 03 hand-outline join: measure it (the largest change in the ink outline of the upright hand between consecutive blended pictures against the normal picture to picture change inside 02, and the same for the reverse join at 3.45), look at crops at 3x, and answer yes or no with the numbers. Confirm the move plays at exactly 5.00 s in ADMIN > BATTLE LAB > NEW BATTLE (and in Battle Guide > Animations > Tom > Zone One Blockade). Run python3 tools/smoke.py (engine and clip files change), add one Tom play card (ask play, with a jump to a fight where Tom uses the move) as this card's after, write the docs/CHANGES.md heading zoneone1, then python3 tools/ship.py zoneone1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-zoneoneplay",
+   "after": "nothing for Tom: c-zonewall1",
    "done": "2026-12-04"
   },
   {
@@ -12100,40 +12100,6 @@
      "t": "Tom (6:56 pm): the run should take longer to get there, not play slower; the line is said with the card held up (c-reservecard4)."
     }
    ]
-  },
-  {
-   "id": "t-zoneoneplay",
-   "title": "Play Zone One Blockade in the Battle Guide",
-   "theme": "Battle Animations",
-   "lane": "tom",
-   "col": "up",
-   "ask": "play",
-   "where": "phone",
-   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says zoneonefix1 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Zone One Blockade, press Whole move, Play at 1x, then play it again at 1/2. Look at: (1) Tom runs in, plants his feet and raises his fists while a gray hard-shell rolling carry-on suitcase slides in beside him, drawn flat in front of him; (2) he pushes one palm out like a stop sign: small shake, gold ZONE 1 shimmer, the suitcase gives a little bump; (3) he holds the palm, says Zone One on-ly (computer voice until you record it) and WARD UP (2T) shows; (4) he lowers the palm and fists and runs home, and the suitcase stays standing in front of the family for the 2 turns of the ward; (5) the whole move feels like 5 seconds. Then tap All good, or Something is wrong and say which part.",
-   "blocks": [
-    "c-studiopilot1"
-   ],
-   "created": "2026-12-04",
-   "changed": "2026-12-05",
-   "chat": {
-    "url": "https://claude.ai/code/session_01RXeukGeXu",
-    "opening": "\"Okay, now I think I need a prompt for this one\""
-   },
-   "history": [
-    {
-     "d": "2026-12-04",
-     "t": "Created by the zoneone1 session: Tom plays the new Zone One Blockade in the Battle Guide."
-    },
-    {
-     "d": "2026-12-04",
-     "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
-    },
-    {
-     "d": "2026-12-05",
-     "t": "Tom (01:27, screen recording): \"doesnt look anything like it\". The card text had called the carry-on a purple paper roller behind his fist, which was wrong; rewritten to what the move plays."
-    }
-   ],
-   "fyi": true
   },
   {
    "id": "t-zoneonevoice",
@@ -16690,7 +16656,7 @@
      "t": "Shipped as zoneonefix1: Zone One Blockade carry-on in front of Tom, bigger, and it stays"
     }
    ],
-   "after": "t-zoneoneplay",
+   "after": "t-zonewallpics",
    "done": "2026-12-05"
   },
   {
@@ -16891,6 +16857,100 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-zonewall1",
+   "tag": "zonewall1",
+   "lane": "claude",
+   "col": "done",
+   "theme": "Battle Animations",
+   "title": "Baggage Blockade: a wall of falling bags, and a bag thrown back",
+   "next": "Built as zonewall1 (draft only): the move is renamed Baggage Blockade; the wall of three different bags that drop from the sky and stay while the ward lasts is in the move's draft; the counter is Tom throwing a bag from the pile. The three bag pictures wait for Tom (t-zonewallpics).",
+   "blocks": [],
+   "after": "t-zonewallpics",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "done": "2026-12-05",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukEoyUuuvrxzCmPtfPP",
+    "opening": "\"instead of the same roller i think a few different suitcases or duffel bags should fall from the sky and create a wall\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom: \"instead of the same roller i think a few different suitcases or duffel bags should fall from the sky and create a wall that appears until the barrier is gone\", then \"go\"; and \"instead of a hipcheck return he could throw a bag from the pile at the enemy. we should renam this Baggage Blockade\"."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as zonewall1: Baggage Blockade bag wall and thrown-bag counter (draft; pictures needed)"
+    }
+   ]
+  },
+  {
+   "id": "t-zonewallpics",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "pictures",
+   "title": "Generate the three bags for Baggage Blockade",
+   "next": "Open ADMIN > Art Library > Props > Battle stage, press Generate on stage-tom-bagduffel, stage-tom-bagred and stage-tom-bagtan, then Approve or Reject each. After that c-zonewall2 puts the wall in the game.",
+   "blocks": [
+    "c-zonewall2"
+   ],
+   "done_when": {
+    "art_approved": [
+     "stage-tom-bagduffel",
+     "stage-tom-bagred",
+     "stage-tom-bagtan"
+    ]
+   },
+   "links": [
+    {
+     "to": "art",
+     "ids": [
+      "stage-tom-bagduffel",
+      "stage-tom-bagred",
+      "stage-tom-bagtan"
+     ],
+     "label": "Open the three bags"
+    }
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by zonewall1: the wall needs three bag pictures (a duffel, a red suitcase and a tan suitcase). Nothing was generated or spent."
+    }
+   ]
+  },
+  {
+   "id": "c-zonewall2",
+   "tag": "zonewall2",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "title": "Baggage Blockade: put the bag wall in the game",
+   "next": "Waits on t-zonewallpics (the three bag pictures approved and baked). Then move the draft into live, play it in the Battle Guide and a real fight, ship.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by zonewall1: the second part, wiring the wall once the pictures are baked."
+    }
+   ],
+   "prompt": {
+    "what": "Moves Baggage Blockade's bag wall from draft to live once its three pictures are baked, then checks it in the bench and a real fight.",
+    "before": [
+     "Tom approves the three bag pictures (t-zonewallpics)."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, then card c-zonewall2 and c-zonewall1 in data/board.json, and the draft in data/moves/move-zone-one-blockade.json. Your first push is the commit board: start c-zonewall2. Check data/stage/ has tom-bagduffel, tom-bagred and tom-bagtan baked. Copy the draft stage and lasting into live, run python3 -I tools/movebench/bundle.py, look at the bench play and a real fight (portrait), update tools/movebench/zoneone_test.py to the new move, create the Tom play card t-zonewallplay (ask play, jump to the fight) and ship as zonewall2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [

@@ -54,7 +54,7 @@ fkSt('pace_run_atk','Tempo Push','buff',2,[{stat:'atk',kind:'tempoPush',v:.20}],
 
 // ================================ Tom ================================
 fk('zone_one_blockade',
-  {n:'Gate Agent',t:'The counter hip-check also inflicts -20% Spd.',fn:(D,T)=>T.swap(D,'zone_one','a',S=>{ S.name='Gate Agent Blockade'; S.on.afterHit.effects.push({op:'status',id:'slow',to:'attacker'}); })},
+  {n:'Gate Agent',t:'The counter bag throw also inflicts -20% Spd.',fn:(D,T)=>T.swap(D,'zone_one','a',S=>{ S.name='Gate Agent Blockade'; S.on.afterHit.effects.push({op:'status',id:'slow',to:'attacker'}); })},
   {n:'Pre-Board',t:'Grants Tom a 15% Max HP shield on cast.',add:[{op:'shield',pct:.15,to:'self'}]});
 fk('suite_door_slide',
   {n:'Pod Upgrade',t:'A hit it redirects pays Tom 2 Pep instead of 1, once a round.',fn:(D,T)=>T.swap(D,'suite_door','a',S=>{ S.name='Pod Upgrade'; S.intercept.pep=2; })},
