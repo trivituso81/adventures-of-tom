@@ -16,6 +16,23 @@
    "script": "[arrogant] Zone One [emphasis]only.",
    "at": 1796441033441,
    "rid": "r1796441033441-tdp"
+  },
+  {
+   "kind": "tts",
+   "line": "b|tom|Do you take AmEx?",
+   "voice_id": "cjVigY5qzO86Huf0OWal",
+   "fallback_ids": [],
+   "text": "[condescendingly, curious] Do you take AmEx?",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.85,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[condescendingly, curious] Do you take AmEx?",
+   "at": 1796441049004,
+   "rid": "r1796441049004-yp1"
   }
  ],
  "cancel": []
