@@ -1,3 +1,7 @@
+## stdposes11i (2026-12-04): Grace's idle blinks again, once every 5 seconds, quickly
+
+Tom (22:35): "grace never blinks now?" True: the loop I cut in stdposes11g had no blink in it. Her loop is now calm breathing (forward and back) then her original blink and head dip played at 2x, 5.2 s in all.
+
 ## stdposes11h (2026-12-04): idles keep quick blinks inside the slower breathing
 
 Tom (22:25): "but now they blink too slow". Slowing the whole idle also slowed each blink. Rose, Deedee, Olivia and Tom play their blink stretches at the original speed (`--pace`) and the rest at 0.55 to 0.6x; TNB and Amy (no clear blink found by measuring) play at 0.8x.
