@@ -58,6 +58,37 @@
  ],
  "cards": [
   {
+   "id": "c-radialmenu4",
+   "tag": "radialmenu4",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "title": "Radial menu: Tom's v3 mockup and cutouts",
+   "next": "Building: the radial ability menu redrawn from Tom's v3 mockup (generation-15) with his traced cutouts: ability tiles (body, trim, icon slot or split, cost block, basic glow, disabled), Vibe header plates with badge, rank strip and stars, Back and Overpep chips, and the beaded brackets.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "prompt": {
+    "what": "Rebuild the radial menu's look from Tom's v3 mockup and cutouts.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: a look Tom judges by taste)",
+    "effort": "high (a whole new look worked out with nothing written)",
+    "text": "Read CLAUDE.md, then card c-radialmenu4 in data/board.json and engine/b3-radial.js. The cutouts are in art/raw/ui-radial-v3/ with manifest.json. Finish the rebuild, run tools/radial_test.py and tools/smoke.py, ship radialmenu4. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "\"i have a new battle ui design that id like you to implement\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 12:56): i have a new battle ui design that id like you to implement, the mockup is attached as a reference and all the cut outs i think you need. if you need more, just give me the specs and i will pass to the image generator"
+    }
+   ]
+  },
+  {
    "id": "c-cardlinkrule",
    "tag": "cardlinkrule",
    "lane": "claude",
