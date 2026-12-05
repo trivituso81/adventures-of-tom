@@ -18167,29 +18167,6 @@
    "after": "t-guardclipsplay"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-04",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-04",
-   "changed": "2026-12-04"
-  },
-  {
    "id": "t-v12milestone",
    "title": "Milestone: check the move list, Pins and Bonds",
    "theme": "Battle System",
@@ -18215,6 +18192,29 @@
      "t": "Created by the v12bonds session (the last part of Stage E): the one Milestone card of spec section 6 and Tom's chain (12-03: \"I'll check at the end\"), for the finished move list (Stage C), the Pins and the Scrapbook (Stage D) and the Bonds (Stage E). Jump set to the Lab fight NEW 40 (list index 39), a chapter 7 fight with Tom, Grace, Rose and Boppy, where the Bond rank row, Tag Team, Super Tag Team and the move list all show. The Pins page is in the menu book, which the Lab fight cannot open."
     }
    ]
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04"
   }
  ],
  "sessions": [
