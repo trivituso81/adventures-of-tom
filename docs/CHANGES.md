@@ -1,3 +1,6 @@
+## studiobatch1g (2026-12-04): the nine smug pictures of batch 1 were made, fitted and checked and are filed
+
+Card c-studiobatch1, part g. Tom tapped Make the pictures on t-studiobatch1face (jobs 17 to 25, $0.36 booked); all nine were made. Fitted like the first set (feet row 1102, legs and shoes copied from the source, talk pictures mouth-only) and looked at: every face now reads smug, poses unchanged, and all nine heads turn toward the camera. Filed as `art/raw/stage/studio-tom-<move>-<state>-t2.png`; record in `claude/studio/batch-01.md`. The clips card stays held until Tom passes them. Nothing paid beyond his tap, nothing in the game changed (full test skipped under the rule for pushes that change only the board, docs and raw sources).
 ## stdposes11i (2026-12-04): Grace's idle blinks again, once every 5 seconds, quickly
 
 Tom (22:35): "grace never blinks now?" True: the loop I cut in stdposes11g had no blink in it. Her loop is now calm breathing (forward and back) then her original blink and head dip played at 2x, 5.2 s in all.

@@ -140,6 +140,23 @@ Cause found: the plan's words "eyes looking straight ahead" and "chin lifted a l
 
 Tom passed the nine pictures at 22:08 ("go"), filed them, wrote clip jobs 10 to 16 and the clips card; at 22:12, before any clip tap: "im just a little worried he doesnt look smug enough. his face looks so unexpressive in most of these". Faces belong to the pictures (section 3), so the clips card was retired unpaid and the nine pictures are remade as jobs 17 to 25 (names end -t2, the first nine stay in the repo until Tom picks). One change: the expression words are now "a smug look: one eyebrow raised, eyes half-lidded, the corner of his mouth pulled up in a closed-lip smirk" (fcx-A, with the fist over the mouth: half-lidded eyes, one eyebrow raised, lips closed). The old "brows level", "lips closed in a straight line" and "eyes open" are gone; the head words ("chin lifted a little", "looking straight ahead") are kept so the head angle can be compared. The three talk pictures keep their words (mouth only). Clip jobs 10 to 16 now point at the -t2 pictures. $0.36 planned, cap $0.45.
 
+
+Made 2026-12-04 22:3x by the studio-gen Action (run 47489379129), nine of nine made, none failed, $0.36 booked, Tom's pastes 0.
+
+| Job | Name | Link | Seed | Booked |
+|---|---|---|---|---|
+| 17 | studio-tom-sds-A-t2 | https://v3b.fal.media/files/b/0ab52b30/4JJsJeCBqI_kCc-Njm30V_7ke9EcHl.png | 1 | $0.04 |
+| 18 | studio-tom-sds-B-t2 | https://v3b.fal.media/files/b/0ab52b33/eQd58me8QW2daH8yLVqzc_xPkI7506.png | 1 | $0.04 |
+| 19 | studio-tom-sds-Atalk-t2 | https://v3b.fal.media/files/b/0ab52b35/5siztPjX74q6ghN-9G-T1_C16ilRMh.png | 1 | $0.04 |
+| 20 | studio-tom-fcx-A-t2 | https://v3b.fal.media/files/b/0ab52b37/Q94M97gaKNVazcYzmd5OR_FrtoTC7K.png | 1 | $0.04 |
+| 21 | studio-tom-fcx-B-t2 | https://v3b.fal.media/files/b/0ab52b3a/V4yqhxYSAcDIjH3gkkoTs_EofAqH23.png | 1 | $0.04 |
+| 22 | studio-tom-fcx-Btalk-t2 | https://v3b.fal.media/files/b/0ab52b3c/B4jjlYFUlIq1kD1z1hsCw_CNcwIhkb.png | 1 | $0.04 |
+| 23 | studio-tom-mmt-A-t2 | https://v3b.fal.media/files/b/0ab52b3e/jis8ncW4AuVcFgUFXk0po_cn3gSgmO.png | 1 | $0.04 |
+| 24 | studio-tom-mmt-B-t2 | https://v3b.fal.media/files/b/0ab52b40/ZXqSScA4d2dL4VOocWz3d_DGF6A13B.png | 1 | $0.04 |
+| 25 | studio-tom-mmt-Btalk-t2 | https://v3b.fal.media/files/b/0ab52b42/IKjVdogD_5l98OBOVTWLC_dHd6kV7Q.png | 1 | $0.04 |
+
+Fitted the same way as the first set (shift 0,0 for all nine, feet row 1102, legs and shoes identical to the source picture in the B and talk pictures, talk pictures mouth-only, flat background). Looked at, 3x face crops against the first set: every face now has one eyebrow raised, half-lidded eyes and a closed-lip smirk (fcx-A: the fist covers the mouth, so only eyes and brow show it; in the mmt pictures the half-lidded eyes show through the aviator lenses). Poses are as before. Head angle: all nine heads are now turned toward the camera, including sds-A, which kept the anchor's left turn in the first set (the expression words changed it); the head words were kept on purpose so the angle could be compared. Pictures filed as `art/raw/stage/studio-tom-<move>-<state>-t2.png`; the first set stays until Tom picks.
+
 ## 3. What was learned
 
 (at the hand-off)
