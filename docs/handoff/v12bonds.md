@@ -89,8 +89,17 @@ Browser tests ran one at a time. "Before" means the commit before this build (`5
 | `python3 tools/b3_migrate_test.py` | only "chapter 3: the bag, the coins and the flags are not touched" (listed in v12kitsb, v12kitsc, v12ledger, v12overpep and v12pins as failing on and off before) |
 | `python3 tools/b3_pins_test.py` | all passed |
 | `python3 tools/b3_test.py` s6 and s16 | the same failures as on the commit before (the test finds no Combo row in the list, then the checks after it fail) |
-
-TESTS_TO_FILL
+| `python3 tools/b3_ledger_test.py` | all passed |
+| `python3 tools/b3_test.py` sections s4, s5, s7, s21 | s7 and s21 pass. s4 fails two checks ("the old Vibes overlay is still defined: ['B3V']" and "tapping Tom should show his Vibes"), s5 stops on a null `b3Entry()` read; both are the failures the earlier handoffs list on the commit before (v12kitsa, v12ledger) and are not in anything this build touches |
+| `python3 tools/b3_layout_test.py` at six sizes | 222 lines, every one the Battle Lab clock text under 12.5 px (before too); no other line |
+| `node tools/guidegen/build_map.js` | runs (746 animations) and prints "data/guide-anims.json is OLD" on this commit and on the commit before; I did not change that file |
+| `python3 tools/clip-audit/unused_voice.py` | the same two old items as before (`rose.sharing_caring` has a baked clip with no live line, and one dialogue clip is not in the harvest); no new line was added |
+| `python3 tools/ch5_b3_test.py` | stops at the Tardy Bell victory card, as before |
+| `python3 tools/ch7_test.py` | stops at "staff door goes to the Stacks" and "5fic: battle won" (the check repeats; I stopped it), as before |
+| `python3 tools/ch12_test.py` | the same four checks fail on this build and on the commit before (boss won, ending, greenlight given, colour returned: the boss fight lists no monsters) |
+| `python3 tools/ch12_b3_test.py` | 11 checks pass, up to the Gridlock Prime fight, which does not finish; I stopped it there, as the earlier handoffs did. The Run With Us, Mommy! toast check passes |
+| `python3 tools/smoke.py` | everything passes except "tags not bumped" for the files this build changes; `tools/ship.py` bumps them |
+| Not run | `ch11_b3_test.py`, `ch14_b3_test.py`, `ch15_b3_test.py` (about 30 minutes each; I did not record a baseline for them). I changed only the toast strings in them; `ch12_b3_test.py` checks the same string. |
 
 ## Failures that were there before this build
 
