@@ -23480,22 +23480,6 @@
    "cards": [
     "c-night-qa"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukG23YgrNLwpd1VDRJY",
-   "title": "Fix the report backlog (1 open)",
-   "first": "2026-11-21T21:11:19Z",
-   "last": "2026-11-21T21:19:09Z",
-   "tags": [
-    "reports-2026-11-21",
-    "guardwin1"
-   ],
-   "cards": [
-    "c-reports-10",
-    "c-guardwin1",
-    "c-reports-8",
-    "c-reports-9"
-   ]
   }
  ],
  "seen": {
@@ -23647,8 +23631,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "8ac584516de7073389fc3d9148283b7a12dab1e2",
- "synced_at": "2026-12-05T21:17:19+00:00",
+ "synced": "8a56fec8d80ff4af575f7c8bea9a0dc309610194",
+ "synced_at": "2026-12-05T21:21:34+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
