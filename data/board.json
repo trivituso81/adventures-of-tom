@@ -17804,7 +17804,7 @@
    "id": "c-suitedoor1",
    "tag": "suitedoor1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Wire Tom's Suite Door Slide (7 s)",
@@ -17813,7 +17813,7 @@
    "changed": "2026-12-04",
    "blocks": [],
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukEe6umq8XDU4UjxT2e",
     "opening": "made by c-studiobatch1"
    },
    "prompt": {
@@ -17829,6 +17829,10 @@
     {
      "d": "2026-12-04",
      "t": "Made by studiobatch1 (c-studiobatch1): the move's clips are made and matted, the hold stills are filed, the plan and timeline are in claude/studio/batch-01.md."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   },
@@ -17955,6 +17959,16 @@
    ],
    "cards": [
     "c-bcc3"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukEe6umq8XDU4UjxT2e",
+   "title": "Wire Tom's Suite Door Slide (7 s)",
+   "first": "2026-12-04T23:25:28-08:00",
+   "last": "2026-12-04T23:25:28-08:00",
+   "tags": [],
+   "cards": [
+    "c-suitedoor1"
    ]
   },
   {
@@ -24279,8 +24293,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "8655fe66b0e30f7d58451cff67c475a21d8deab1",
- "synced_at": "2026-12-05T07:24:18+00:00",
+ "synced": "0945d7ebfb6df7f8fbcb3da612f252fb0af6f540",
+ "synced_at": "2026-12-05T07:25:40+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
