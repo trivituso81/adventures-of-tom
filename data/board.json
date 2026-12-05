@@ -65,7 +65,7 @@
    "theme": "Battle System",
    "fix": true,
    "title": "Radial menu: Tom's second QA notes",
-   "next": "Fixing Tom's second round of QA notes on the radial menu.",
+   "next": "Shipped radialfix2: your second QA notes are in. Cartridge Blow stays one well because it is Racket only in the battle rules; the split well shows on the 23 moves that have two types. Waiting on your look: card t-radialplay.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -96,8 +96,13 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Built radialfix2; tools/radial_test.py passes. Cartridge Blow left as Racket only (rules data)."
     }
-   ]
+   ],
+   "after": "t-radialplay"
   },
   {
    "id": "c-radialfix1",
@@ -17633,6 +17638,10 @@
     {
      "d": "2026-12-05",
      "t": "radialfix1: your nine QA notes are fixed; look again."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "radialfix2: your second QA notes are fixed; look again."
     }
    ]
   },

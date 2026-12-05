@@ -84,6 +84,11 @@ def main():
     near = sil.filter(ImageFilter.MaxFilter(15))
     r, g, b_, a = turn.split(); a = ImageChops.multiply(a, near); turn = Image.merge('RGBA', (r, g, b_, a))
     out['header-turn'] = save(turn, 'header-turn')
+    # radialfix2 (Tom: "Remove the square backing card"): the Vibe header's plate with no badge; the sticker emblem is the badge itself
+    plate = stack([shade(H + 'header-drop-shadow', B), tint(H + 'plate-trim', P['peach_trim']), tint(H + 'plate-fill', P['navy']), shade(H + 'plate-highlight', W), shade(H + 'plate-shade', B)], hs)
+    near2 = ld(H + 'plate-silhouette').getchannel('A').filter(ImageFilter.MaxFilter(15))
+    r, g, b_, a = plate.split(); plate = Image.merge('RGBA', (r, g, b_, ImageChops.multiply(a, near2)))
+    out['plate'] = save(plate, 'plate')
     # radialfix1: the Rank strip on its own (Tom: 5 star slots), so it can run longer than the plate when a Rank title needs the room (drawn as a 3-slice)
     strip = stack([tint(H + 'rank-strip-trim', darker(gold, .72)), tint(H + 'rank-strip', gold), shade(H + 'strip-highlight', W), shade(H + 'strip-shade', B)], hs)
     out['strip'] = save(strip, 'strip', ld(H + 'rank-strip').getbbox())
@@ -91,11 +96,16 @@ def main():
     out['star-off'] = save(tint('stars/star-outline', P['navy'], .7), 'star-off')
     # Back and Overpep chips (one shared canvas in the cutouts; each saved cropped to its own box)
     C = 'controls/'; cs = tuple(M['controls']['canvas_1x'])
-    trimc = '#C99A7C'   # "muted peach"
+    trimc = P['peach_trim']   # radialfix2: one navy-and-peach style for both chips (was a muted peach)
     back = stack([shade(C + 'back-drop-shadow', B), tint(C + 'back-chip-trim', trimc), tint(C + 'back-chip-fill', P['navy']), shade(C + 'back-chip-highlight', W), shade(C + 'back-chip-shade', B)], cs)
     ovp = stack([shade(C + 'overpep-drop-shadow', B), tint(C + 'overpep-chip-trim', trimc), tint(C + 'overpep-chip-fill', P['navy']), shade(C + 'overpep-chip-highlight', W), shade(C + 'overpep-chip-shade', B)], cs)
     bb = ld(C + 'back-drop-shadow').getbbox(); ob = ld(C + 'overpep-drop-shadow').getbbox()
-    out['back'] = save(back, 'chip-back', bb); out['overpep'] = save(ovp, 'chip-overpep', ob)
+    ovc = ovp.crop(ob); out['overpep'] = save(ovc, 'chip-overpep')
+    # radialfix2 (Tom: "Back and Overpep chips should match ... the same height"): the Back chip is the Overpep chip's two ends joined, so it has the same height,
+    # slant, trim and bevel; it is as wide as the kit's Back chip
+    # (a join of the Overpep chip's two ends steps, because the chip is slanted, so the kit's Back chip is stretched to the Overpep chip's height instead)
+    bk = back.crop(bb); bk = bk.resize((bk.width, ovc.height), Image.LANCZOS)
+    out['back'] = save(bk, 'chip-back')
     out['_boxes'] = {'back': bb, 'overpep': ob}
     # the beaded brackets (bow away from the tiles; the game flips them for the other side)
     A = 'ability-bracket/'
@@ -143,11 +153,19 @@ def emblems():
     for e in EM['emblems']:
         vid = IDS.get(e['name'])
         if not vid: continue
-        c = None
-        for l in sorted(EM['layers'], key=lambda l: l['order']):
-            im = Image.open(os.path.join(D, 'vibe-%02d-%s%s.png' % (e['id'], e['name'], l['suffix']))).convert('RGBA')
-            t = Image.new('RGBA', im.size, tints[l['suffix']] + (0,)); t.putalpha(im.getchannel('A'))
-            c = t if c is None else Image.alpha_composite(c, t)
+        # radialfix2 (Tom: "the emblem body is peach and the thick outline is navy ... the navy outline is the outer edge"): the body is tinted the badge's peach,
+        # the detail navy, and the body's cream sticker ring outside the navy outline is cut away (the body is kept only inside the outline's outer edge).
+        import numpy as np
+        from scipy import ndimage
+        body = Image.open(os.path.join(D, 'vibe-%02d-%s-body.png' % (e['id'], e['name']))).convert('RGBA')
+        det = Image.open(os.path.join(D, 'vibe-%02d-%s-detail.png' % (e['id'], e['name']))).convert('RGBA')
+        dm = np.asarray(det.getchannel('A')) > 100
+        inside = ndimage.binary_fill_holes(ndimage.binary_closing(dm, iterations=2))
+        keep = inside.astype(np.float32)
+        ba = (np.asarray(body.getchannel('A')).astype(np.float32) * keep).astype(np.uint8)
+        bt = Image.new('RGBA', body.size, hexrgb(P['emblem_peach']) + (0,)); bt.putalpha(Image.fromarray(ba))
+        dt = Image.new('RGBA', det.size, hexrgb(P['navy']) + (0,)); dt.putalpha(det.getchannel('A'))
+        c = Image.alpha_composite(bt, dt)
         save(c, 'emblem/' + vid); done.append(vid)
     done.sort()
     with open(os.path.join(ROOT, 'data', 'vibe-emblems.js'), 'w') as f:

@@ -93,7 +93,7 @@ with sync_playwright() as p:
               const basic=B3.deck.findIndex(e=>e.grp==='basic'), bt=document.querySelector('#b3-rad .rp[data-i="'+basic+'"] .tf');
               const w=[...document.querySelectorAll('#b3-rad .rp[data-i]:not(.off) .w1')].map(e=>e.style.getPropertyValue('--c'));
               return {v3:tf.length>0&&tf.every(b=>b.includes('radial3/tile-')),basic:!!bt&&cs(bt).backgroundImage.includes('tile-basic'),wells:w,
-                head:[...document.querySelectorAll('#b3-rad .hd .hpl')].length>0&&[...document.querySelectorAll('#b3-rad .hd .hpl')].every(e=>cs(e).backgroundImage.includes('radial3/header')),brk:document.querySelectorAll('#b3-rad .brk').length,
+                head:[...document.querySelectorAll('#b3-rad .hd .hpl')].length>0&&[...document.querySelectorAll('#b3-rad .hd .hpl')].every(e=>/radial3\/(plate|header)/.test(cs(e).backgroundImage)),brk:document.querySelectorAll('#b3-rad .brk').length,
                 chip:!!document.querySelector('#b3-rad .ctl .bk')&&cs(document.querySelector('#b3-rad .ctl .bk')).backgroundImage.includes('radial3/chip-back')}; }""")
             check(bool(tb) and tb['stars'] and all(n == 5 for n in tb['stars']), f'{tag} R8: every Rank ribbon has 5 star slots (radialfix1) {tb and tb["stars"]}')
             check(r10['v3'] and r10['basic'] and r10['head'] and r10['chip'] and r10['brk'] >= 2 and all(c.strip().startswith('#') for c in r10['wells']), f'{tag} R10: Tom\'s v3 tiles, headers, chips and brackets, wells tinted per flavor {r10}')

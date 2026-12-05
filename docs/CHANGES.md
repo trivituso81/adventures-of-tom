@@ -114,6 +114,27 @@ Card c-milertransfer1. Tom's design of 12-04 21:38 (claude/studio/batch-01.md, M
 - **Looked at:** Battle Guide preview (951 x 535) at 0.4, 0.9, 1.6, 2.0, 2.15, 2.6, 3.3, 3.62, 4.0, 4.45, 4.78, 4.84, 5.4, 6.6, 8.6, 9.4, 9.88 and 10.02 s, and a real fight through the See it in a fight address at 844 x 390, 390 x 844 and the Duo sideways layout (951 x 648, two Mudlings, 39 damage on each at the stairs) and at 844 x 390 against Bog Toad and Skeeter. The stairs land on the monsters' side partly off the top left of the screen; the carpet runs along the family's ground line; Tom appears at the open door when his step-out clip starts (no walk out of the car: the car art cannot show it, which is Tom's call at the play).
 - **Board:** card c-milertransfer1 hands Tom t-milertransferplay (where phone).
 
+## radialfix2 (2026-12-05): the radial menu after your second QA notes: tails on letters, emblems as the badge, matching chips, slate and gold switch
+
+Card c-radialfix2. Tom (15:26, second QA notes), each note and what changed:
+
+| Note | Now |
+|---|---|
+| Letter tails cut off ("Cartridae") | The move names have room under each line (line height 1.12, 1.08 with a Weak! line, a taller name box), so g, y and p show whole. |
+| Split well on Cartridge Blow | Not changed, and on purpose: in the battle rules Cartridge Blow is Racket only (the mockup gave it two types). The split well with the gold divider shows on every move that really has two, 23 in the game (for example Safety-Scissor Trim, Mystery Blind-Box Unbox, Shop-Vac Sawdust Blast). Giving Cartridge Blow Razzle would be a rules change. |
+| Overpep switch colours | Off: a slate track; on: a gold track with a glow; the knob is cream. |
+| Left bracket on the Gamer Geek column | It was there but thin and lost over the grass and the monster; every bracket now has a soft dark edge so it reads. |
+| Back and Overpep chips | Same height and the same navy and peach style (the Back chip is the kit's, drawn at the Overpep chip's height). |
+| "Reserve Card Flex" against the cost block | The name box ends 9 px before the cost block. |
+| Emblem on a backing card | The square card is gone from the Vibe headers (new plate piece `plate.webp` with no badge); the sticker emblem is the badge. The turn nameplate keeps its portrait card. |
+| Emblem tint reversed | Body peach (the old card's colour), detail navy. |
+| Cream sticker ring | Cut away when baking: the body is kept only inside the navy outline (`tools/radial/bake_v3.py`), so no new kit files were needed. All 30 checked on a contact sheet. |
+| Tilt and position | Turned 9 degrees counterclockwise, larger, set lower so its bottom drops past the ribbon. |
+| Drop shadow | A soft dark shadow under the emblem. |
+
+- Also: "Unlocks at Rank N" stays on one line.
+- **Tests.** `python3 tools/radial_test.py` passes at 951 x 648 and 1440 x 900 (R10 reads the new plate). Looked at both menus at the Duo size. `python3 tools/smoke.py`.
+
 ## radialfix1 (2026-12-05): the radial menu after your QA notes: no floating title, 5 star slots, big emblems, slate and gold switch, gold glow, cream names, right bracket, bigger nameplate
 
 Card c-radialfix1. Tom (14:45, QA results), each note and what changed:
