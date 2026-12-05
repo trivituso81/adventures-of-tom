@@ -13926,13 +13926,17 @@
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukExSDdaCZtHdLcLrxt",
+    "url": "https://claude.ai/code/session_01RXeukGGbuEkeEMKspG1tGm",
     "opening": "\"i approve full repo access to do the following: what would be the best model and effort level to assess our system\""
    },
    "history": [
     {
      "d": "2026-12-04",
      "t": "Tom: \"what would be the best model and effort level to assess our system, the repo, and the game architecture as well as our product development process to increase performance? i find that times to make changes in the admin app via APIs is very slow, saving art to github, approval flows, and especially deployment, and the overhead of full end to end testing every release\". Sized: Sonnet 5.5 xhigh (row C, xhigh: five interlocking systems where one missed interaction breaks cache tags, board rules or saves). Early numbers are in the prompt. Card added by build perfaudit0 (board only)."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started: the conversation claimed this card."
     },
     {
      "d": "2026-12-04",
@@ -13986,6 +13990,16 @@
    "cards": [
     "c-v12overpep",
     "c-v12ledger"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGGbuEkeEMKspG1tGm",
+   "title": "Performance audit: saves, approvals, deploy, release tests",
+   "first": "2026-12-04T17:02:58-08:00",
+   "last": "2026-12-04T17:02:58-08:00",
+   "tags": [],
+   "cards": [
+    "c-perfaudit"
    ]
   },
   {
@@ -20303,8 +20317,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "18091876489128ffa37ceedddd0a7e09a6e70872",
- "synced_at": "2026-12-05T00:59:40+00:00",
+ "synced": "a8cb2e38a02a6da609232aa11c247f758970b15c",
+ "synced_at": "2026-12-05T01:03:56+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
