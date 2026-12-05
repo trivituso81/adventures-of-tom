@@ -14811,6 +14811,10 @@
     {
      "d": "2026-12-04",
      "t": "Tom passed the nine pictures (\"go\"). Step 3: seven clip jobs (10 to 16) written to batch-01; pictures filed as art/raw/stage/studio-tom-<name>.png; Tom card t-studiobatch1clips created."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Part shipped as studiobatch1c: batch 1's nine pictures are filed and its seven clips are ready to make from one board button"
     }
    ]
   },
@@ -16590,7 +16594,7 @@
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
     "opening": "Tap Make the clips on the card, twice"
    },
    "studio": {
@@ -16639,14 +16643,16 @@
    "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
    "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
    "first": "2026-12-04T21:02:15-08:00",
-   "last": "2026-12-04T22:04:13-08:00",
+   "last": "2026-12-04T22:11:03-08:00",
    "tags": [
     "studiobatch1a",
-    "studiobatch1b"
+    "studiobatch1b",
+    "studiobatch1c"
    ],
    "cards": [
     "c-studiobatch1",
-    "t-studiobatch1pics"
+    "t-studiobatch1pics",
+    "t-studiobatch1clips"
    ]
   },
   {
@@ -22906,8 +22912,8 @@
    "takes/20261205T043545-ikm/state.json"
   ]
  },
- "synced": "c42a8f94c595dc30b6b8571da604c580efafa87c",
- "synced_at": "2026-12-05T06:04:30+00:00",
+ "synced": "06f9400c8e1a4f0555a97d141d7bda2a861ccdb5",
+ "synced_at": "2026-12-05T06:11:18+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
