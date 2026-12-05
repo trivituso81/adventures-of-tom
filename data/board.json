@@ -14842,6 +14842,10 @@
     {
      "d": "2026-12-04",
      "t": "Part shipped as studiobatch1d: batch 1's nine pictures are remade with a smug look before any clip is made"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Part shipped as studiobatch1e: the retired clips card t-studiobatch1clips is really gone from the board"
     }
    ]
   },
@@ -16809,12 +16813,13 @@
    "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
    "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
    "first": "2026-12-04T21:02:15-08:00",
-   "last": "2026-12-04T22:17:53-08:00",
+   "last": "2026-12-04T22:20:39-08:00",
    "tags": [
     "studiobatch1a",
     "studiobatch1b",
     "studiobatch1c",
-    "studiobatch1d"
+    "studiobatch1d",
+    "studiobatch1e"
    ],
    "cards": [
     "c-studiobatch1",
@@ -23084,8 +23089,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "dc4810267cb5f9718a965fe94b32ce039ede1491",
- "synced_at": "2026-12-05T06:19:41+00:00",
+ "synced": "006224ff37c7f952af2a5141f42cb29ca1f50e16",
+ "synced_at": "2026-12-05T06:20:53+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
