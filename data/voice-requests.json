@@ -16,6 +16,23 @@
    "script": "[urgent] Million Miler coming through!",
    "at": 1796497084120,
    "rid": "r1796497084120-ac6"
+  },
+  {
+   "kind": "tts",
+   "line": "b|tom|Go away.",
+   "voice_id": "cjVigY5qzO86Huf0OWal",
+   "fallback_ids": [],
+   "text": "[polite, very fast] Go-a-way.",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.85,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[polite, very fast] Go-a-way.",
+   "at": 1796497096504,
+   "rid": "r1796497096504-7s0"
   }
  ],
  "cancel": []
