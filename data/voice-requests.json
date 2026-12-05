@@ -1,22 +1,4 @@
 {
- "requests": [
-  {
-   "kind": "tts",
-   "line": "b|tom|Go away.",
-   "voice_id": "cjVigY5qzO86Huf0OWal",
-   "fallback_ids": [],
-   "text": "[polite, stern, very fast] Go-a-way.",
-   "model": "eleven_v4",
-   "stability": 0.5,
-   "similarity": 0.85,
-   "speed": null,
-   "seed": true,
-   "tries": 3,
-   "label": "new take",
-   "script": "[polite, stern, very fast] Go-a-way.",
-   "at": 1796497056241,
-   "rid": "r1796497056241-dax"
-  }
- ],
+ "requests": [],
  "cancel": []
 }
