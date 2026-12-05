@@ -23607,18 +23607,6 @@
    "cards": [
     "c-menu1"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEp7AN4783dFHhPrzP",
-   "title": "Animation note: Rose, Getting hit",
-   "first": "2026-11-21T18:23:07Z",
-   "last": "2026-11-21T19:13:34Z",
-   "tags": [
-    "anim-rose-hit-uy5r"
-   ],
-   "cards": [
-    "c-anim-rose-hit-uy5r"
-   ]
   }
  ],
  "seen": {
@@ -23770,8 +23758,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "e9d8a261bbb6d585dd08d54e0193036a841899c1",
- "synced_at": "2026-12-05T19:11:22+00:00",
+ "synced": "b9369fb1fbe1c2806a6cf81987ca5c8d972daf27",
+ "synced_at": "2026-12-05T19:13:44+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
