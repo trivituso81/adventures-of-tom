@@ -17005,6 +17005,29 @@
      "t": "Made by the c-milertransfer1 session (build board-milerpics1): the move's stage needs four new pictures (the car from the front, the car with its door open, the private stairs, the red carpet). They exist as Art Library entries only. Nothing was generated or spent."
     }
    ]
+  },
+  {
+   "id": "b-board-milerpics1",
+   "tag": "board-milerpics1",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-05",
+   "theme": "Tools",
+   "title": "the four stage pictures of Million-Miler Transfer wait for Tom in the Art Library",
+   "next": "Done: the four stage pictures of Million-Miler Transfer wait for Tom in the Art Library",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukF5yem56uVRPiSmQTp",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as board-milerpics1. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05"
   }
  ],
  "sessions": [
@@ -17094,10 +17117,13 @@
    "url": "https://claude.ai/code/session_01RXeukF5yem56uVRPiSmQTp",
    "title": "Wire Tom's Million-Miler Transfer Capstone (10 s)",
    "first": "2026-12-05T02:34:29-08:00",
-   "last": "2026-12-05T02:34:29-08:00",
-   "tags": [],
+   "last": "2026-12-05T02:39:56-08:00",
+   "tags": [
+    "board-milerpics1"
+   ],
    "cards": [
-    "c-milertransfer1"
+    "c-milertransfer1",
+    "b-board-milerpics1"
    ]
   },
   {
@@ -23444,8 +23470,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "ea5bb27c64207450c3e77d11747ffe64bb2cb1f1",
- "synced_at": "2026-12-05T10:37:11+00:00",
+ "synced": "03e9ab366b2446978fcac44a3e83e7610f7adddb",
+ "synced_at": "2026-12-05T10:40:12+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
