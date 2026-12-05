@@ -12555,7 +12555,7 @@
    "id": "c-v12bonds",
    "tag": "v12bonds",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "night": false,
    "title": "Battle v12.1 Stage E: Bonds, Combo Attack, riders and auras",
@@ -12597,8 +12597,13 @@
     {
      "d": "2026-12-04",
      "t": "Built as build v12bonds in three parts (v12bondsa: ranks, Combo Attack, titles and lookups; v12bondsb: the 45 riders; v12bonds: the 45 auras). No Claude card follows, so this card hands to the Milestone card t-v12milestone. Result and calls: docs/handoff/v12bonds.md."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as v12bonds: Battle spec v12.1 Stage E part c: the 45 Super Tag Team auras, and the Bonds are done"
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "t-start-v12pins",
@@ -12654,8 +12659,13 @@
     {
      "d": "2026-12-04",
      "t": "Made by the v12pins session: Stage E is Sonnet 5.5 at xhigh, which the board cannot start by itself (auto is only Sonnet 5.5 at medium)."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
     }
-   ]
+   ],
+   "fyi": true
   },
   {
    "id": "c-reservecard1",
@@ -18281,6 +18291,20 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFU1DCjVqxrmY6jtLz",
+   "title": "Battle v12.1 Stage E: Bonds, Combo Attack, riders and auras",
+   "first": "2026-12-04T18:18:55-08:00",
+   "last": "2026-12-04T23:47:06-08:00",
+   "tags": [
+    "v12bondsa",
+    "v12bondsb",
+    "v12bonds"
+   ],
+   "cards": [
+    "c-v12bonds"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFo5BepZ4WFx5yi5s5",
    "title": "Fresh Tom guard animation, no ground shadow",
    "first": "2026-12-04T23:36:11-08:00",
@@ -18451,19 +18475,6 @@
     "c-stdposes11",
     "c-idlerate1",
     "t-idlerate1-pick"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFU1DCjVqxrmY6jtLz",
-   "title": "Battle v12.1 Stage E: Bonds, Combo Attack, riders and auras",
-   "first": "2026-12-04T18:18:55-08:00",
-   "last": "2026-12-04T22:25:41-08:00",
-   "tags": [
-    "v12bondsa",
-    "v12bondsb"
-   ],
-   "cards": [
-    "c-v12bonds"
    ]
   },
   {
@@ -24641,8 +24652,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "63b62a644cba09f549dd41b2dc8f35c3c79c5e6c",
- "synced_at": "2026-12-05T07:45:43+00:00",
+ "synced": "e50949921d500e75d655f9eaada12c02eb491095",
+ "synced_at": "2026-12-05T07:47:21+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
