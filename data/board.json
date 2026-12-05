@@ -14274,7 +14274,7 @@
    "id": "c-studioapi1",
    "tag": "studioapi1",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Studio by the API: one tap per step, no copy and paste",
@@ -14313,10 +14313,13 @@
     {
      "d": "2026-12-04",
      "t": "studioapi1a shipped: the Action (studio-gen), data/studio-requests.json, the board step buttons and the checks are built and tested with a stand-in fal queue; nothing was paid or run for real. Parity first, as asked: Tom's card t-studioparity1 has one button that replays the pilot's job 7 (shove clip, A2 to B, 2.0 s, seed 1, same prompt) through the API for about $0.16. This card waits on that tap, then a session compares the frames and either finishes (section 7, batch 1 card) or stops."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Part shipped as studioapi1a: the Animation Studio can run its fal steps itself from one board button, and the first thing it will run is a 16 cent parity replay of one pilot clip"
     }
    ],
-   "after": "t-studioparity1",
-   "waiting_on": "tom"
+   "after": "t-studioparity1"
   },
   {
    "id": "t-guardclips-paste",
@@ -14554,29 +14557,6 @@
    ]
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-04",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-04",
-   "changed": "2026-12-04"
-  },
-  {
    "id": "t-studioparity1",
    "lane": "tom",
    "col": "up",
@@ -14613,6 +14593,29 @@
      "t": "Made by studioapi1a. Tom (12-04): \"Tom has seen a prompt do worse through an API than through the fal chat before\" (the card's own rule): this one clip is the pilot's job 7, same pictures, same prompt, same seed 1, so the frames can be compared with the chat's clip before anything else is built on the API."
     }
    ]
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04"
   }
  ],
  "sessions": [
@@ -14626,6 +14629,18 @@
    ],
    "cards": [
     "c-bcc3"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukHFUhqzc7sQTefUoio",
+   "title": "Studio by the API: one tap per step, no copy and paste",
+   "first": "2026-12-04T19:54:29-08:00",
+   "last": "2026-12-04T20:19:35-08:00",
+   "tags": [
+    "studioapi1a"
+   ],
+   "cards": [
+    "c-studioapi1"
    ]
   },
   {
@@ -14697,16 +14712,6 @@
    ],
    "cards": [
     "c-ilan-kit"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHFUhqzc7sQTefUoio",
-   "title": "Studio by the API: one tap per step, no copy and paste",
-   "first": "2026-12-04T19:54:29-08:00",
-   "last": "2026-12-04T19:54:29-08:00",
-   "tags": [],
-   "cards": [
-    "c-studioapi1"
    ]
   },
   {
@@ -20896,8 +20901,8 @@
    "takes/20261205T032942-w5p/state.json"
   ]
  },
- "synced": "193499a5b35a07d7febbeeadf43c37ebb3a40a26",
- "synced_at": "2026-12-05T04:15:53+00:00",
+ "synced": "227222f57c203e4816135166e8ab830d9f435c53",
+ "synced_at": "2026-12-05T04:20:04+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
