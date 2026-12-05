@@ -4291,7 +4291,7 @@
   {
    "id": "t-guideflow-phone",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "play",
    "fyi": true,
@@ -4309,7 +4309,7 @@
    ],
    "blocks": [],
    "created": "2026-11-22",
-   "changed": "2026-11-23",
+   "changed": "2026-12-04",
    "chat": {
     "url": "",
     "opening": "made by the planning session c-guideflow-plan"
@@ -4327,6 +4327,10 @@
     {
      "d": "2026-11-23",
      "t": "Unblocked: Remove the old Guide path; free test run on GitHub is done."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: it asks for a $0.15 picture and a $0.50 video of Justin by the Guide's first flow of 11-22, which the Build tab replaced on 12-01 (partsflow5). Tom now uploads each character's standard poses himself. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
    ],
    "build": "guideflow9",
@@ -4334,12 +4338,13 @@
     "at": "2026-11-24T07:12:49+00:00",
     "verdict": "yours",
     "why": "needs the real phone: touch and how the animation flow feels"
-   }
+   },
+   "done": "2026-12-04"
   },
   {
    "id": "t-wangaveup-stage-tom-jetwash-vid-r2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "fyi": true,
@@ -4356,7 +4361,7 @@
    "blocks": [],
    "wan_card": "t-movestage-lab",
    "created": "2026-11-23",
-   "changed": "2026-11-23",
+   "changed": "2026-12-04",
    "chat": {
     "url": "",
     "opening": "added by the wan-gen job"
@@ -4365,13 +4370,18 @@
     {
      "d": "2026-11-23",
      "t": "Added by the wan-gen job (45086310646): stage-tom-jetwash-vid used 4 tries ($0.60)."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired as Keep the move without a video for now: 4 more tries would spend up to $3.20 on the old automatic Wan path. Tom's moves are remade on the new hero, one Vibe at a time; the jetwash belongs to his Capstone, which is in batch 1 of the studio process. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "t-wangaveup-stage-tom-glare-vid-r2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "fyi": true,
@@ -4388,7 +4398,7 @@
    "blocks": [],
    "wan_card": "t-movestage-lab",
    "created": "2026-11-23",
-   "changed": "2026-11-23",
+   "changed": "2026-12-04",
    "chat": {
     "url": "",
     "opening": "added by the wan-gen job"
@@ -4397,8 +4407,13 @@
     {
      "d": "2026-11-23",
      "t": "Added by the wan-gen job (45087298919): stage-tom-glare-vid used 4 tries ($0.60)."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired as Keep the move without a video for now: 4 more tries would spend up to $3.20 on the old automatic Wan path. Tom's moves are remade on the new hero, one Vibe at a time. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "t-b3s22ch13",
@@ -4962,7 +4977,7 @@
    "id": "c-pass1final",
    "tag": "pass1final1",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Wire the Pass-1 1080p finals and the counter clips",
    "next": "When Tom has made battle_move_final videos in the Art Factory, rebake them over the pf- drafts with tools/clip-bake/bake_factory.py, write each clip's timing and effects into its spec file in data/moves/ (not data/pass1-meta.js), and decide how a counter clip and a team-up clip play in Battle 3.",
@@ -4978,11 +4993,15 @@
     {
      "d": "2026-11-26",
      "t": "Prompt rewritten by movebench3 (risk 10 of the Move Workbench plan): spec files in data/moves/ take the place of rows of data/pass1-meta.js, which phase 4 deletes."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: the Art Factory pipeline it finishes was purged on 12-01 (partsflow1; its baker bake_factory.py is gone), and every family move is remade on the new battle heroes. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
    ],
    "blocks": [],
    "created": "2026-11-25",
-   "changed": "2026-11-26",
+   "changed": "2026-12-04",
    "prompt": {
     "what": "Replace the Pass-1 draft clips with the 1080p finals and give counter clips a slot.",
     "before": [
@@ -4991,7 +5010,8 @@
     "model": "Claude Opus 5.5 (row D: engine design for counter and team-up clips)",
     "effort": "medium (the bake tool exists)",
     "text": "Read the c-pass1final card, its blocking Tom card t-pass1draftplay (note and answer), docs/CHANGES.md pass1draft1 and movebench3, and the Built notes of claude/movebench-plan.md. Point PREVIEW in tools/clip-bake/bake_factory.py at the battle_move_final folders for every final that passed QA in art-factory/queue.json and rebake, add any new move whose kit row has no video, then design how a counter clip (deedee-nf-s1_counter, boppy-dep-s1_counter) plays in Battle 3. Do not write rows of data/pass1-meta.js (the Move Workbench replaces that file): a clip's timing, shake, approach and effects go in its file in data/moves/ (named by the animation's slug) under live.timing and live.effects, hit stop in frames at 24 a second, then run python3 tools/movebench/bundle.py, python3 -I tools/movebench/spec_test.py and python3 -I tools/movebench/golden_test.py. Run python3 tools/pass1_preview_test.py and python3 tools/smoke.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-04"
   },
   {
    "id": "t-stuck-night-qa",
@@ -5071,7 +5091,7 @@
    "title": "Battle Guide: four decisions the manifest crosswalk lists",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "fyi": true,
    "next": "Open ADMIN > BATTLE GUIDE > Animations > What Tom has to do and read the four lines under Decide (name differences 3, Capstone clips longer than 5.0 s 28, one effect with no library asset, one weak effect match). Then tap one answer here. Nothing is built from your answer yet; the next session that makes clips or effects reads it.",
@@ -5085,7 +5105,7 @@
    ],
    "blocks": [],
    "created": "2026-11-26",
-   "changed": "2026-11-27",
+   "changed": "2026-12-04",
    "history": [
     {
      "d": "2026-11-26",
@@ -5094,8 +5114,13 @@
     {
      "d": "2026-11-27",
      "t": "movebench13: the seven two-held-prop lines are gone. Each of those moves now has one held thing and the rest worn in its own Start picture settings, so only four decisions are left."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: the four questions come from the Art Factory's manifests (clips longer than 5 s, effect matches), and that pipeline was purged on 12-01. Lengths are one table now, section 4. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "c-tomframes",
@@ -5224,7 +5249,7 @@
   {
    "id": "t-wangaveup-rose-citadel-r2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "fyi": true,
@@ -5241,7 +5266,7 @@
    "blocks": [],
    "wan_card": "t-rosestage-lab",
    "created": "2026-11-26",
-   "changed": "2026-11-26",
+   "changed": "2026-12-04",
    "chat": {
     "url": "",
     "opening": "added by the wan-gen job"
@@ -5250,8 +5275,13 @@
     {
      "d": "2026-11-26",
      "t": "Added by the wan-gen job (45822234075): rose-citadel used 4 tries ($2.00)."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired as Keep the move without a video for now: 4 more tries would spend up to $3.20 on the old automatic Wan path. Rose's moves were rebuilt from Tom's own clips on 12-01 and 12-02. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "c-wanstop-rose-raspberry-r1",
@@ -5364,7 +5394,7 @@
   {
    "id": "t-wanwatch-rose-raspberry-r1",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "fyi": true,
@@ -5372,7 +5402,7 @@
    "next": "Open ADMIN > BATTLE GUIDE, find each animation named below, press PLAY and watch it once on your phone. Tap All good, or Something is wrong and say what you saw. New: rose-raspberry; rose-whoopee. Newest build wanstop-rose-whoopee-r1.",
    "blocks": [],
    "created": "2026-11-26",
-   "changed": "2026-11-26",
+   "changed": "2026-12-04",
    "chat": {
     "url": "",
     "opening": "added by the wan-gen job"
@@ -5381,17 +5411,22 @@
     {
      "d": "2026-11-26",
      "t": "Added by the stop session of c-wanstop-rose-raspberry-r1: rose-raspberry plays the move (hands on hips, cheeks puffed, lean, arms crossed, back to idle). The look check read it too literally (Tom 2026-11-21: the purpose counts), so it was accepted, baked and wired with no new try."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: both videos were replaced. Supersonic Raspberry was rebuilt from Tom's own clip (prankster2a) and Mega Whoopee-Cushion Trap as a full show (whoopee1, whoopee2); their own cards cover them (t-prank-watch, t-whoopeeplay). Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
    ],
    "wanwatch": [
     "rose-raspberry",
     "rose-whoopee"
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "t-wangaveup-rose-pretzel-r2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "fyi": true,
@@ -5408,7 +5443,7 @@
    "blocks": [],
    "wan_card": "t-rosestage-lab",
    "created": "2026-11-26",
-   "changed": "2026-11-26",
+   "changed": "2026-12-04",
    "chat": {
     "url": "",
     "opening": "added by the wan-gen job"
@@ -5417,13 +5452,18 @@
     {
      "d": "2026-11-26",
      "t": "Added by the wan-gen job (45823476031): rose-pretzel used 4 tries ($2.00)."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired as Keep the move without a video for now: 4 more tries would spend up to $3.20 on the old automatic Wan path. Rose's moves were rebuilt from Tom's own clips on 12-01 and 12-02. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "t-wangaveup-rose-boomerang-r2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "fyi": true,
@@ -5440,7 +5480,7 @@
    "blocks": [],
    "wan_card": "t-rosestage-lab",
    "created": "2026-11-26",
-   "changed": "2026-11-26",
+   "changed": "2026-12-04",
    "chat": {
     "url": "",
     "opening": "added by the wan-gen job"
@@ -5449,13 +5489,18 @@
     {
      "d": "2026-11-26",
      "t": "Added by the wan-gen job (45823476031): rose-boomerang used 4 tries ($2.00)."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired as Keep the move without a video for now: 4 more tries would spend up to $3.20 on the old automatic Wan path. Rose's moves were rebuilt from Tom's own clips on 12-01 and 12-02. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "t-wangaveup-rose-kingdom-r2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "fyi": true,
@@ -5472,7 +5517,7 @@
    "blocks": [],
    "wan_card": "t-rosestage-lab",
    "created": "2026-11-26",
-   "changed": "2026-11-26",
+   "changed": "2026-12-04",
    "chat": {
     "url": "",
     "opening": "added by the wan-gen job"
@@ -5481,13 +5526,18 @@
     {
      "d": "2026-11-26",
      "t": "Added by the wan-gen job (45823476031): rose-kingdom used 4 tries ($2.00)."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired as Keep the move without a video for now: 4 more tries would spend up to $3.20 on the old automatic Wan path. Rose's moves were rebuilt from Tom's own clips on 12-01 and 12-02. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "t-wangaveup-rose-boop-r2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "fyi": true,
@@ -5504,7 +5554,7 @@
    "blocks": [],
    "wan_card": "t-rosestage-lab",
    "created": "2026-11-26",
-   "changed": "2026-11-26",
+   "changed": "2026-12-04",
    "chat": {
     "url": "",
     "opening": "added by the wan-gen job"
@@ -5513,8 +5563,13 @@
     {
      "d": "2026-11-26",
      "t": "Added by the wan-gen job (45823476031): rose-boop used 4 tries ($2.00)."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired as Keep the move without a video for now: 4 more tries would spend up to $3.20 on the old automatic Wan path. Rose's moves were rebuilt from Tom's own clips on 12-01 and 12-02 (Sneaky Nose Boop in prankster2a). Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "c-tomstretch3",
@@ -6375,7 +6430,7 @@
    "title": "Approve the Move Workbench plan and drawings",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "next": "Open the drawings: https://github.com/trivituso81/adventures-of-tom/tree/main/claude/movebench-mock and scroll down past the file list (32 pictures of the page: your phone upright and sideways, the Duo open both ways, and the wide monitor; the same pictures are in the chat that made this card). Then open claude/movebench-plan.md in the same place and read only the first table, What you get. Tap one answer here; type any change in the note box. This card blocks the first build card, Move Workbench 1: preview the whole move (c-movebench-1), and holds the card Move Lab for any person, starting with Rose (c-movelab-rose), which this plan replaces.",
    "steps": [
@@ -6398,7 +6453,7 @@
     "c-movelab-rose"
    ],
    "created": "2026-11-26",
-   "changed": "2026-11-26",
+   "changed": "2026-12-04",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukDPakuV4EMmLKJKdoF",
     "opening": "\"You are designing a feature for The Adventures of Tom. This session is DESIGN ONLY.\""
@@ -6411,9 +6466,14 @@
     {
      "d": "2026-11-26",
      "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: answered by the work itself. The Move Workbench was built through all sixteen phases (movebench16) and is in use. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
    ],
-   "fyi": true
+   "fyi": true,
+   "done": "2026-12-04"
   },
   {
    "id": "c-movebench-1",
@@ -6633,7 +6693,7 @@
    "title": "Try the whole-move preview on your phone",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "play",
    "where": "phone",
    "fyi": true,
@@ -6645,7 +6705,7 @@
    ],
    "blocks": [],
    "created": "2026-11-26",
-   "changed": "2026-11-26",
+   "changed": "2026-12-04",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukECBgnxBZp8d9JQrAb",
     "opening": "Move Workbench phase 2"
@@ -6654,8 +6714,13 @@
     {
      "d": "2026-11-26",
      "t": "Made by c-movebench-2 (movebench2): the bar, step, body states, wind-ups, answers and moves with no video yet."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: the preview it tests was redesigned twice since (animux1, deskedit2: it starts by itself now), and Lounge Pass Flex is now Reserve Card Flex with its own play card (t-reservecardplay). Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "t-movebench-6-try",
@@ -6903,20 +6968,25 @@
    "title": "Try Room for a reaching arm on Lounge Pass Flex",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "play",
    "fyi": true,
    "where": "phone",
    "next": "Open Admin > Battle Guide > Animations > Tom > Lounge Pass Flex. In Body video, choose Room for a reaching arm, press Save draft, then Make another ($0.75). When the take finishes, compare Now in the game with New take: the arm should not be cut off. Press All good, or Something is wrong and say what you saw.",
    "blocks": [],
    "created": "2026-11-28",
-   "changed": "2026-11-28",
+   "changed": "2026-12-04",
    "history": [
     {
      "d": "2026-11-28",
      "t": "Added with c-wideframe (wideframe1)."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired, so its $0.75 Make another is no longer asked for: the wide frame was a fix for the single Lounge Pass Flex video, which Reserve Card Flex replaced on 12-04 (reservecard1). Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "c-stageapproach",
@@ -7044,23 +7114,28 @@
    "title": "Watch Lounge Pass Flex run to the monster",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "play",
    "fyi": true,
    "next": "Open ADMIN > BATTLE GUIDE, open Lounge Pass Flex, and in Timing set How he gets there to Runs to the monster. Press Preview the whole move. You should see Tom run to the monster, swing, and run back. The hit now lands later by the run time; to change when it lands, move the swat moment in Stage and objects.",
    "blocks": [],
    "created": "2026-11-27",
-   "changed": "2026-11-27",
+   "changed": "2026-12-04",
    "history": [
     {
      "d": "2026-11-27",
      "t": "Added with c-stageapproach."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: Lounge Pass Flex is now Reserve Card Flex, which runs to the monster as built (reservecard1). Its play card t-reservecardplay covers the run. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
    ],
    "chat": {
     "url": "",
     "opening": ""
-   }
+   },
+   "done": "2026-12-04"
   },
   {
    "id": "c-idlewan",
@@ -7107,7 +7182,7 @@
   {
    "id": "t-idlewan-watch",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "fyi": true,
@@ -7115,7 +7190,7 @@
    "next": "Open ADMIN > ART FACTORY, pick Character Tom, find the newest battle_idle result and press play. It measured over the limit (the head top moves 0.70 percent of the figure height, limit 0.4), so Claude has not accepted it. Tap All good if it looks calm to you, or Something is wrong and say what you see. Claude's follow-up is the card Art Factory idle: send the approved picture frame.",
    "blocks": [],
    "created": "2026-11-28",
-   "changed": "2026-11-28",
+   "changed": "2026-12-04",
    "chat": {
     "url": "",
     "opening": "added by the session of c-idlewan"
@@ -7124,8 +7199,13 @@
     {
      "d": "2026-11-28",
      "t": "Added by the session of c-idlewan: the one take failed the head-motion measure, so it is shown for your eye, not as a finished idle."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: the Art Factory page it points to was purged on 12-01, and Tom's six standard poses are now his own videos on the new battle hero (build guideuse-47446814763, 12-04). Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "c-guideclear",
@@ -7178,14 +7258,14 @@
    "title": "Look at the clearer take card in the Battle Guide",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "play",
    "fyi": true,
    "where": "phone",
    "next": "Open ADMIN > BATTLE GUIDE > Animations > Tom > Idle (standing and breathing). Tap nothing that costs money. Under the video the green line says Ready. Watch it here, and under its buttons a small line says Take 6, made, with a time. Lower down the same line sits over the two pictures and the right picture is labelled New take 6. Under PROMPT a chip starts with Today and shows dollars. Press All good, or Something is wrong and say what you saw.",
    "blocks": [],
    "created": "2026-11-28",
-   "changed": "2026-11-28",
+   "changed": "2026-12-04",
    "history": [
     {
      "d": "2026-11-28",
@@ -7194,9 +7274,14 @@
     {
      "d": "2026-11-28",
      "t": "Steps written: guideclear1 shipped."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: the take card it describes moved into the Build tab's small tab Videos on 12-01 (partsflow5), and Tom's idle is now his own upload (take 12), so the words on this card no longer match the screen. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
    ],
-   "build": "guideclear1"
+   "build": "guideclear1",
+   "done": "2026-12-04"
   },
   {
    "id": "t-idlerecut-watch",
@@ -7301,14 +7386,14 @@
    "title": "Look at the Takes list in the Battle Guide",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "play",
    "fyi": true,
    "where": "phone",
    "next": "On your phone, open Admin > Battle Guide > Tom > Idle (standing and breathing). Under the green status line you should see a bold line such as '6 takes so far, $3.04. 1 today.' and, under the take picture, a list called Takes, newest first, each row with the take number, when it was made, the cost and the check in short words. Tap an older row: the New take box shows that take and a note says the buttons act on the newest one. If you do not see the line or the list, or a tap does nothing, press Something is wrong.\nBuild guidetakes1.",
    "blocks": [],
    "created": "2026-11-28",
-   "changed": "2026-11-30",
+   "changed": "2026-12-04",
    "history": [
     {
      "d": "2026-11-28",
@@ -7317,8 +7402,13 @@
     {
      "d": "2026-11-30",
      "t": "c-guidetakes shipped as guidetakes1: ready to look at."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: the Takes list it describes moved into the Build tab's small tab Videos on 12-01 (partsflow5), and Tom's idle is now his own upload (take 12), so the words on this card no longer match the screen. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "c-wideroom",
@@ -7381,19 +7471,24 @@
    "title": "Make Lounge Pass Flex in the wide frame",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "animations",
    "fyi": true,
    "next": "Open ADMIN > BATTLE GUIDE > Animations > Tom > Lounge Pass Flex and reload the page. The Make another button should now say $0.75 (the wide frame). Press it once and wait for Ready. What you should see: his whole arm and the card stay inside the picture when he reaches, the way the old version did. Press All good or Something is wrong.",
    "blocks": [],
    "created": "2026-11-28",
-   "changed": "2026-11-28",
+   "changed": "2026-12-04",
    "history": [
     {
      "d": "2026-11-28",
      "t": "Added by c-wideroom."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired, so its $0.75 Make another is no longer asked for: the wide frame was a fix for the single Lounge Pass Flex video, which Reserve Card Flex replaced on 12-04 (reservecard1). Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "c-idlestart",
@@ -7452,28 +7547,32 @@
    "title": "Make take 8 of Tom's idle (prompt expansion off)",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "setup",
    "next": "Open ADMIN > BATTLE GUIDE > Animations > Tom > Idle (standing and breathing) and press Make another once ($0.50, charged once). Wait for the line to say Ready (6 to 8 minutes). Do not press Use this take. Then press I did this here. Why: take 2 was made from the old picture with the approved prompt and settings and still huffed, so the picture is not the cause. This take changes one thing: the video service no longer rewrites the prompt before the video model reads it. Claude measures it before it goes in the game. Blocks the card Tom idle: measure take 8 (prompt expansion off).",
    "blocks": [
     "c-idletake8"
    ],
    "created": "2026-11-28",
-   "changed": "2026-11-28",
+   "changed": "2026-12-04",
    "links": [],
    "history": [
     {
      "d": "2026-11-28",
      "t": "Added by c-idlestart (build idlestart1): the start picture was ruled out by take 2; take 8 tests prompt expansion off."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired, so its $0.50 Make another is no longer asked for: Tom's six standard poses are now his own videos on the new battle hero (build guideuse-47446814763, 12-04). Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "c-idletake8",
    "tag": "idletake8",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Tom idle: measure take 8 (prompt expansion off)",
@@ -7481,7 +7580,7 @@
    "blocks": [],
    "after": "t-idlerecut-watch",
    "created": "2026-11-28",
-   "changed": "2026-11-28",
+   "changed": "2026-12-04",
    "prompt": {
     "what": "Measures Tom's idle take 8, the first made with Wan's prompt expansion off, and puts it in the game only if it breathes small and blinks at rest.",
     "before": [
@@ -7495,8 +7594,13 @@
     {
      "d": "2026-11-28",
      "t": "New card from c-idlestart (build idlestart1), waits on t-idletake8."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: Tom's six standard poses are now his own videos on the new battle hero (build guideuse-47446814763, 12-04), so the old idle experiments are closed. Nothing was spent. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "c-hittrim",
@@ -7545,20 +7649,25 @@
    "title": "Check the hit reactions of Tom, TNB and Rose",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "play",
    "where": "phone",
    "fyi": true,
    "next": "Open the game, press RELOAD on the title screen, start any fight, and let Tom, TNB and Rose get hit. Check: each one starts to flinch the moment the hit lands, and the flinch still shows its start (a head turn and squint) instead of popping straight into the hunch. If one is still late or pops, tap Something is wrong and say which one.",
    "blocks": [],
    "created": "2026-11-28",
-   "changed": "2026-11-28",
+   "changed": "2026-12-04",
    "history": [
     {
      "d": "2026-11-28",
      "t": "Added by c-hittrim (build hittrim1)."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: the trims were made on the old videos. Tom's six standard poses are now his own videos on the new battle hero (build guideuse-47446814763, 12-04), and he is replacing every character's the same way. A pose that starts late after an upload is reported with the pencil tab. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "c-idlereplay",
@@ -7651,30 +7760,35 @@
    "title": "Check dodge, guard, KO, victory and cast timing",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "play",
    "where": "phone",
    "fyi": true,
    "next": "Open the game, press RELOAD on the title screen, start a fight with Tom, TNB and Rose. Check: Rose's dodge and give, Tom's and TNB's guard, Tom's and Rose's cast, Tom's KO and the Tom and Rose victory poses each start moving right when the action starts, with no standing around first. If one is late or cut off, tap Something is wrong and name it.",
    "blocks": [],
    "created": "2026-11-28",
-   "changed": "2026-11-28",
+   "changed": "2026-12-04",
    "history": [
     {
      "d": "2026-11-28",
      "t": "Added by c-trimall (build trimall2)."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: the trims were made on the old videos. Tom's six standard poses are now his own videos on the new battle hero (build guideuse-47446814763, 12-04), and he is replacing every character's the same way. A pose that starts late after an upload is reported with the pencil tab. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "t-idlereplay",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "title": "Make the exact replay of Tom's first idle ($0.50)",
    "created": "2026-11-28",
-   "changed": "2026-11-28",
+   "changed": "2026-12-04",
    "next": "Open ADMIN > BOARD, open this card and tap Generate all 1 video (about $0.50), then Tap again to confirm. That is all: it is made once, exactly as the approved idle was asked for on 11-21 (same picture bytes, prompt, seed 81, prompt expansion on), with no checks and no second try, and nothing goes in the game. About 2 to 8 minutes later this card's line says it was made. Then tell Claude in the chat, or paste the prompt of card Tom idle: measure the exact replay. Worth knowing before you tap: Battle Guide take 2 turned out to be this same request already, and it huffed, so this is a second draw.",
    "wan": {
     "jobs": [
@@ -7691,20 +7805,24 @@
     {
      "d": "2026-11-28",
      "t": "Added by c-idlereplay (build idlereplay1). Tom (21:19): \"give Tom one card with one tap to make it ($0.50)\"."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired, and its $0.50 Generate button with it: Tom's six standard poses are now his own videos on the new battle hero (build guideuse-47446814763, 12-04), so an exact replay of the 11-21 idle answers nothing. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "c-idlereplay-measure",
    "tag": "idlereplay2",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Tom idle: measure the exact replay",
    "created": "2026-11-28",
-   "changed": "2026-11-28",
+   "changed": "2026-12-04",
    "next": "Waits on Tom card Make the exact replay of Tom's first idle. Then measure tom-idle-r1replay-r1.mp4 (branch wangen) and add row 12 of claude/idle-history.md. Nothing goes in the game.",
    "blocks": [],
    "after": "nothing for Tom: end",
@@ -7725,12 +7843,17 @@
     {
      "d": "2026-11-28",
      "t": "Session at 22:01 ended without shipping: the replay video is not made yet. Card t-idlereplay has no wgen (Tom's Generate tap has not happened), branch wangen has no tom-idle-r1replay files, and the only wan-gen run for it (46231328099, 05:57 UTC) was the dry run from idlereplay1. Nothing pushed but this line; the card stays waiting on t-idlereplay."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: Tom's six standard poses are now his own videos on the new battle hero (build guideuse-47446814763, 12-04), so the old idle experiments are closed. Nothing was spent. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukGPugqofSecBg6tV2Z",
     "opening": "unknown"
-   }
+   },
+   "done": "2026-12-04"
   },
   {
    "id": "c-idlewords",
@@ -7781,26 +7904,31 @@
    "title": "Make one idle take with the new motion words",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "animations",
    "fyi": true,
    "next": "Open ADMIN > BATTLE GUIDE > Animations > Tom > Idle (standing and breathing) and reload the page. In the PROMPT box the last part must start MOTION: STANDING STILL; if it still says BREATHING IDLE, press Reset to original. Press Make another once ($0.50). What you should see: he stands nearly still, a small breath in the chest only, shoulders and head not lifting, one blink. If you like it, tap Use this one, then Yes, use it. Then All good or Something is wrong here.",
    "blocks": [],
    "created": "2026-11-28",
-   "changed": "2026-11-28",
+   "changed": "2026-12-04",
    "history": [
     {
      "d": "2026-11-28",
      "t": "Added by c-idlewords."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired, so its $0.50 Make another is no longer asked for: Tom's six standard poses are now his own videos on the new battle hero (build guideuse-47446814763, 12-04). Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
    ],
-   "build": "idlewords1"
+   "build": "idlewords1",
+   "done": "2026-12-04"
   },
   {
    "id": "c-ownvideo-cut",
    "tag": "ownvideo1",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Put Tom's own Lounge Pass Flex video through the checks",
@@ -7808,7 +7936,7 @@
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-11-29",
-   "changed": "2026-11-29",
+   "changed": "2026-12-04",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukFqHtgL1uY1WawEene",
     "opening": "\"I want to try generating an animation by myself and then give it back to you as a test\""
@@ -7839,9 +7967,13 @@
     {
      "d": "2026-11-29",
      "t": "Tom (12:47): made the move in the fal Agent (screenshot: model H3 Max chosen by Auto, 8 s) and says it is \"far better\" than every Battle Guide take. The MP4 he attached is byte for byte the 12:11 file, so the fal video itself has not been seen. Compared the outside video with Guide takes 7 and 8: same prompt and start picture; what differs is the model, the length (8 s against 5 s) and that the Guide also sends the start picture as the last frame."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: it waited for a fal video of the old Lounge Pass Flex. That move is now Reserve Card Flex, built from Tom's own clips on 12-04 (reservecard1). Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
    ],
-   "done": "2026-11-29"
+   "done": "2026-12-04"
   },
   {
    "id": "c-vfxpaint3",
@@ -7939,7 +8071,7 @@
    "title": "Clip editor and new animation screen: say go",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
    "fyi": true,
    "next": "Three drawings of the Battle Guide's animation screen at the Duo's sideways size are in the chat that made this card (and in the repo at claude/animux-mock). One stage, one timeline, one section at a time, and Edit clip: trim, split into parts, speed a part, hold a pose, save as a new free take. Tap one answer; it starts Claude card c-animux1, Build the clearer animation screen (Duo sideways).",
@@ -7957,7 +8089,7 @@
     "c-animux1"
    ],
    "created": "2026-11-29",
-   "changed": "2026-11-29",
+   "changed": "2026-12-04",
    "history": [
     {
      "d": "2026-11-29",
@@ -7966,8 +8098,13 @@
     {
      "d": "2026-11-29",
      "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: answered by the work itself. Tom said to continue, and both the clearer screen and the clip editor were built (animux1, animux2). Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "c-animux1",
@@ -8032,7 +8169,7 @@
    "title": "Look at the new animation screen on the Duo",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "play",
    "where": "phone",
    "fyi": true,
@@ -8047,7 +8184,7 @@
    ],
    "blocks": [],
    "created": "2026-11-29",
-   "changed": "2026-11-29",
+   "changed": "2026-12-04",
    "history": [
     {
      "d": "2026-11-29",
@@ -8056,8 +8193,13 @@
     {
      "d": "2026-11-29",
      "t": "No longer blocks anything: Tom said 'You can just continue the work here', so c-animux2 was built before this look."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: the tabs it lists (Video, Timing, Stage, Effects, Sound, Saves, Note) became five tabs on 11-30 (deskedit2), and Video became Build on 12-01 (partsflow5). The current layout is on card t-partsflow5-fyi. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "c-deskedit",
@@ -8110,7 +8252,7 @@
    "title": "Look at animation editing on your computer",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "play",
    "fyi": true,
    "first": "Nothing: build deskedit2 is pushed.",
@@ -8124,7 +8266,7 @@
    ],
    "blocks": [],
    "created": "2026-11-30",
-   "changed": "2026-11-30",
+   "changed": "2026-12-04",
    "history": [
     {
      "d": "2026-11-30",
@@ -8133,8 +8275,13 @@
     {
      "d": "2026-11-30",
      "t": "Rewritten by c-deskedit2 after Tom's 11-30 18:00 note that the studio was still confusing: five tabs, the preview starting by itself, the Final mark."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: its tab list (Video, Cut, Timing, Effects & sound, More) is out of date since Video became Build on 12-01 (partsflow5). The current layout is on card t-partsflow5-fyi. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "c-pizzavibe",
@@ -8197,13 +8344,13 @@
    "id": "c-gracestage",
    "tag": "gracestage1",
    "lane": "claude",
-   "col": "wait",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Grace's ten unwritten moves: real video prompts",
    "next": "Nothing landed on main: the earlier session's 11 prompts were never pushed (data/guide-prompts.json has no Grace entries; 11 Grace rows are still rule-draft; no gracestage1 heading in docs/CHANGES.md). Do the card's prompt from the top: write the 11 MOTION parts into data/guide-prompts.json on the head of wan-grace-squeeze-v5.txt, rebuild data/guide-anims.json, push once as gracestage1 and flip t-gracestage-make to Up next.",
    "blocks": [],
    "created": "2026-11-30",
-   "changed": "2026-11-30",
+   "changed": "2026-12-04",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukG3UcFeZAKUS6dhFA5",
     "opening": "\"why are grace's animation prompts so terribly boring?\""
@@ -8261,6 +8408,10 @@
     {
      "d": "2026-11-30",
      "t": "Stuck twice: The rescue started 4:44 PM and went quiet for 2 hours. Waiting on Tom (card t-stuck-gracestage)."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: its eleven prompts are for the old way (one long video per move) and never reached main. Grace's moves are made by the studio process on her turn; they are a row of the ledger, section 8. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
    ],
    "after": "t-gracestage-make",
@@ -8271,8 +8422,7 @@
     "url": "https://claude.ai/code/cse_01RXeukE3UK6Qe2XMrJx3EhH",
     "prev": "https://claude.ai/code/session_01RXeukG3UcFeZAKUS6dhFA5"
    },
-   "done": "2026-11-30",
-   "waiting_on": "tom"
+   "done": "2026-12-04"
   },
   {
    "id": "t-vfxpaint3-play",
@@ -8337,13 +8487,13 @@
    "title": "Make Grace's eleven move videos",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "animations",
    "fyi": true,
    "next": "Open ADMIN > BATTLE GUIDE > Animations > Grace and reload the page. Open each of these, read the MOTION part at the end of the PROMPT box, and press Make (the price, $0.50, is on the button): NeeDoh Stretch Pass, Colossal Diamond-Gold Dumpling, Glitter-Brush Flick, Open-String Violin Screech, Bedazzle-Gun Glue Trap, Bedazzle-Gun Glue Trap counter, Masterpiece Portrait Makeover, Five-Six-Seven-Eight!, Jazz-Hands Cartwheel, Good-Scrunchie Pirouette, Grand Jeté Spotlight Finale. You can queue all eleven; they wait in line. For a take you like, tap Use this one, then Yes, use it. If a prompt or a video is wrong, press Something is wrong here and say which move and what you saw. The three most likely to miss: the cartwheel, the scrunchie spin and the split leap (big body turns on one spot).",
    "blocks": [],
    "created": "2026-11-30",
-   "changed": "2026-11-30",
+   "changed": "2026-12-04",
    "history": [
     {
      "d": "2026-11-30",
@@ -8356,9 +8506,14 @@
     {
      "d": "2026-11-30",
      "t": "Unblocked: nothing was left for it to wait on."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: the prompts it points to never shipped, and eleven $0.50 videos by the old way are no longer wanted. Grace's moves are made by the studio process on her turn. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
    ],
-   "build": "gracestage1"
+   "build": "gracestage1",
+   "done": "2026-12-04"
   },
   {
    "id": "c-candycrusher-stage",
@@ -8563,11 +8718,11 @@
    "title": "Thrown things in the other moves that have a video",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "next": "Look at the videos of the moves that pass or throw something and have no stage (Glitter-Brush Flick, Colossal Diamond-Gold Dumpling, Center the Bowl) and rebuild each one that shows a thing leaving the hand the way NeeDoh Stretch Pass was rebuilt.",
    "blocks": [],
    "created": "2026-11-30",
-   "changed": "2026-11-30",
+   "changed": "2026-12-04",
    "after": "nothing for Tom: end",
    "prompt": {
     "what": "Apply the thrown-thing rule to the other family moves that have a video and no stage.",
@@ -8586,13 +8741,18 @@
     {
      "d": "2026-11-30",
      "t": "Added by c-throwstage1. Tom (19:30): \"We need a different approach for moves like this\"."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: patching old videos where a thing leaves the hand is replaced by remaking those moves on the new heroes. The three moves (Glitter-Brush Flick, Colossal Diamond-Gold Dumpling, Center the Bowl) are a row of the ledger, section 8. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "t-stuck-gracestage",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "unstick",
    "unstick": {
@@ -8612,15 +8772,20 @@
     {
      "d": "2026-11-30",
      "t": "Added by board-sync: card c-gracestage stalled after its rescue"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired as Not needed: card c-gracestage is retired, so there is nothing to start again. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
    ],
    "created": "2026-11-30",
-   "changed": "2026-11-30"
+   "changed": "2026-12-04",
+   "done": "2026-12-04"
   },
   {
    "id": "t-movefile1-play",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "play",
    "fyi": true,
@@ -8628,7 +8793,7 @@
    "next": "Press RELOAD. Open ADMIN > BATTLE GUIDE > Family > Rose > Just One Lick, tap See it in a fight, and pick Just One Lick on Rose's first turn. You should see her pull the lollipop from her pocket (fast), lick it, dash to the monster, whack twice (a freeze at each hit), dash back and put it away (the pocket clip in reverse). All four clips are your own videos. Then look at Don't Tell Mom: its clips are still stand-ins.",
    "blocks": [],
    "created": "2026-11-30",
-   "changed": "2026-11-30",
+   "changed": "2026-12-04",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukGgDhhHTfXpR58dLnc",
     "opening": "\"Read data/board.json and claude/handoff-rules.md first. Add a Claude card 'Assembled moves'\""
@@ -8641,8 +8806,13 @@
     {
      "d": "2026-12-01",
      "t": "Updated by c-ownclips1: Just One Lick now plays your lick, whack and pocket videos (pocket first, played backward last)."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: Just One Lick is now Lollipop Whack and Don't Tell Mom became Ice Cream Fling, both rebuilt since. Their own cards cover them (t-partsflow4-assemble, t-icf-play). Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "c-ownclips1",
@@ -9194,7 +9364,7 @@
   {
    "id": "t-partsflow2-pictures",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "play",
    "title": "Make one picture in the Pictures step and say if it is right",
@@ -9202,7 +9372,7 @@
    "blocks": [],
    "fyi": true,
    "created": "2026-12-01",
-   "changed": "2026-12-01",
+   "changed": "2026-12-04",
    "chat": {
     "url": "",
     "opening": "added by c-partsflow2"
@@ -9211,8 +9381,13 @@
     {
      "d": "2026-12-01",
      "t": "Added by c-partsflow2: the one judgement of looks the phase names (are the pictures right on the first try). Made fyi because Tom (10:56) said steps that wait on him hold up the process."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired, so its $0.06 Make this picture is no longer asked for: it judges the 12-01 picture recipe (2K on magenta), which the studio process replaced. The Build tab gets the new recipe when the process is ported, section 7. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "c-nerdstoss2",
@@ -9320,7 +9495,7 @@
   {
    "id": "t-lamby-make",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "fyi": true,
@@ -9328,7 +9503,7 @@
    "next": "Open claude/lamby-lover-make-sheet.md. Make picture P1 (Rose holding both lambs), then clip 1 (Lamby Bop) and check the near hand holds the grey patched Lamby and the far hand the white Backup Lamby in the first frame, last frame and between. If it holds, make P2 and clips 2 to 5, then pictures O1 to O3. Send each file you keep, with the fal seed and request id, to the session that builds c-cozyrosie2. First try of everything is about $3.80.",
    "blocks": [],
    "created": "2026-12-01",
-   "changed": "2026-12-01",
+   "changed": "2026-12-04",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukDX8SDjwhcH7HPTwPC",
     "opening": "\"im ready to start manually producing animations for Rose's Lamby Lover vibe\""
@@ -9337,8 +9512,13 @@
     {
      "d": "2026-12-01",
      "t": "Added with the make sheet. Tom (15:16): \"im ready to start manually producing animations for Rose's Lamby Lover vibe\". Fyi: his own process, nothing waits on it to start."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: done. Lamby Bop, Lamby Launch, Fort Lamby and Lamby Group Hug were built from the files Tom made (cozyrosie2, cozyrosie3, lambyhug1 to lambyhug3), and this make sheet is the 12-01 recipe the studio process replaced. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "t-partsflow5-fyi",
@@ -9535,7 +9715,7 @@
   {
    "id": "t-sharesies-play",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "title": "Play Chocolate Sharesies and judge it",
@@ -9543,7 +9723,7 @@
    "blocks": [],
    "fyi": true,
    "created": "2026-12-01",
-   "changed": "2026-12-01",
+   "changed": "2026-12-04",
    "chat": {
     "url": "",
     "opening": "added by sharesiesbake"
@@ -9556,8 +9736,13 @@
     {
      "d": "2026-12-01",
      "t": "Tom (12-01 18:18): \"ms cathy is standing too close to Rose - she should be back a few yards from rose as long as she's not overlapping an enemy. she should also appear and disappear in a giant puff of smoke instead of the current graphic\". Cards c-sharesies-back (distance) and c-sharesies-smokebake (smoke) follow; the play card t-sharesies-play2 comes back to you after."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: replaced by Play Chocolate Sharesies again (t-sharesies-play2), which checks the same move after Tom's notes of 12-01 18:18 were built (sharesiesback, sharesiessmoke). Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "c-sharesies-purge",
@@ -10076,14 +10261,14 @@
    "id": "c-prankster2",
    "tag": "prankster2",
    "lane": "claude",
-   "col": "wait",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Build Rose's four Prankster moves from Tom's own clips",
    "next": "Shipped: prankster2a (Sneaky Nose Boop, Supersonic Raspberry), prankster2b (Bait & Switch next turn), prankster2c (Capstone). Still waiting on Tom's files: the bait lob clip, pictures P1, B1 (Backup Lamby sitting) and R1 (sound rings; a stand-in is in the game). When they arrive: bake the lob clip with --erase white:<frame>, replace art/raw/stage/rose-backuplamby.png and rose-ripple.png, build the first turn of Bait & Switch. The Bait & Switch kit description still says the worn Lamby hides; edit only when Tom says.",
    "blocks": [],
    "created": "2026-12-01",
-   "changed": "2026-12-02",
+   "changed": "2026-12-04",
    "chat": {
     "url": "https://claude.ai/code/cse_01RXeukEWMLPhjeSDp67jMiC",
     "opening": "\"Read CLAUDE.md, claude/handoff-rules.md, claude/parts-flow-plan.md ... The attached prankster-make-sheet.md is the plan for Rose's third Vibe, Prankster\""
@@ -10136,6 +10321,10 @@
     {
      "d": "2026-12-02",
      "t": "Stuck twice: The rescue started 12:02 AM and went quiet for 2 hours. Waiting on Tom (card t-stuck-prankster2)."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired with three of its parts shipped (prankster2a, prankster2b, prankster2c). What is left, the first turn of Backup-Lamby Bait & Switch and the pictures of Backup Lamby sitting and the sound rings, waited on files from the old make sheet; it is now a row of the ledger, section 8, and is made by the studio process. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
    ],
    "after": "t-prank-watch",
@@ -10147,12 +10336,12 @@
     "prev": "https://claude.ai/code/session_01RXeukFpaU2eCL38gx77zUA"
    },
    "started_at": "2026-12-02T08:02:56+00:00",
-   "waiting_on": "tom"
+   "done": "2026-12-04"
   },
   {
    "id": "t-prank-make",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "fyi": true,
@@ -10160,7 +10349,7 @@
    "next": "Open claude/prankster-make-sheet.md, section 1. Make picture P1 (Rose holding Backup Lamby), then clip 3 (the bait lob) and check Backup Lamby leaves her near hand and does not come back. If it holds, make clips 4, 1, 2, 5, 6 and 7, then pictures B1 and R1. Send each file you keep, with the fal seed and request id, to the session that builds c-prankster2. First try of everything is about $5.10.",
    "blocks": [],
    "created": "2026-12-01",
-   "changed": "2026-12-01",
+   "changed": "2026-12-04",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukFpaU2eCL38gx77zUA",
     "opening": "\"Read CLAUDE.md ... The attached prankster-make-sheet.md\""
@@ -10169,8 +10358,13 @@
     {
      "d": "2026-12-01",
      "t": "Added with c-prankster2. Fyi: Tom's own process, nothing waits on it to start."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: this make sheet is the 12-01 recipe (about $5.10 for a first try of everything). The Prankster moves were built from the clips Tom did send; what is left is a row of the ledger, section 8. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "t-lambyplay2",
@@ -11563,7 +11757,7 @@
   {
    "id": "t-stuck-prankster2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "unstick",
    "unstick": {
@@ -11583,10 +11777,15 @@
     {
      "d": "2026-12-02",
      "t": "Added by board-sync: card c-prankster2 stalled after its rescue"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired as Not needed: card c-prankster2 is retired and its leftover is a row of the ledger, section 8. Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
    ],
    "created": "2026-12-02",
-   "changed": "2026-12-02"
+   "changed": "2026-12-04",
+   "done": "2026-12-04"
   },
   {
    "id": "c-learnup1",
@@ -11639,7 +11838,7 @@
   {
    "id": "t-lambyhugplay",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "play",
    "fyi": true,
@@ -11648,13 +11847,18 @@
    "next": "On your phone: Admin > Battle Guide > Rose > Lamby Group Hug, press Play (or use it in any fight with Rose on Lamby Lover at 5 Pep). Judge the feel: the cut-in, the spotlight push on Rose, the two Lambies hopping in, the hang before the smash-hug, and the 6.8 s pace. Report anything off with the pencil tab.",
    "blocks": [],
    "created": "2026-12-02",
-   "changed": "2026-12-02",
+   "changed": "2026-12-04",
    "history": [
     {
      "d": "2026-12-02",
      "t": "Added with c-lambyhug2 after the four cutouts were baked."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Retired: replaced by Watch Rose's Lamby Group Hug on your phone (t-lambyhug3play), which checks the same move after its later fixes (lambyhug3). Retired by c-animstudio1; the process is claude/animation-studio.md."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "c-whoopee1",
@@ -13615,8 +13819,10 @@
    "col": "up",
    "theme": "Battle Animations",
    "title": "Wire Tom's Zone One Blockade from his new video bundle",
-   "next": "Waits for the card Wire Tom's Reserve Card Flex from his new video bundle (c-reservecard1) to be Done, because this move reuses its magenta keying, pinhole test, lip-sync step and layered assembly. When that card is Done this one moves to Up next by itself. Then open a NEW conversation in the Little Elsewhere Project, attach tom-ff-skill1-zone-one-blockade-bundle.zip to the first message and paste this card's prompt (Claude Sonnet 5.5, high effort). Nothing was built.",
-   "blocks": [],
+   "next": "Ready to start: Reserve Card Flex shipped as reservecard1, so this card is unblocked. First play Reserve Card Flex (card Play Reserve Card Flex in the Battle Guide): if its mouth or joins are wrong, the fix lands before this move is built on the same parts. Then open a NEW conversation in the Little Elsewhere Project, attach tom-ff-skill1-zone-one-blockade-bundle.zip to the first message and paste this card's prompt (Claude Sonnet 5.5, high effort). This move is the second proof of the studio process and the first set piece; it and its play card open the card Studio pilot: make Overhead-Bin Bag Bash by the batch steps (c-studiopilot1).",
+   "blocks": [
+    "c-studiopilot1"
+   ],
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
@@ -13639,6 +13845,10 @@
     {
      "d": "2026-12-04",
      "t": "Unblocked: Wire Tom's Reserve Card Flex from his new video bundle is done."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "c-animstudio1: c-reservecard1 is Done (reservecard1). Order of the studio process (claude/animation-studio.md section 12): Tom plays Reserve Card Flex, then this card, then the pilot. Next step reworded; this card now also blocks c-studiopilot1."
     }
    ],
    "prompt": {
@@ -13830,9 +14040,10 @@
    "col": "up",
    "ask": "play",
    "where": "phone",
-   "fyi": true,
-   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says reservecard1 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Reserve Card Flex, press Whole move, Play at 1x, then tap the 1/2 button and play it again. Look at: (1) Tom runs in with a puff of dust, pulls the purple card out, flicks it twice at the Mudling (the second flick knocks it back and NOT ON THE LIST shows), stands holding the card while he says Reserved. (computer voice until you record it), puts the card away and runs home with no jump; (2) his grey jeans in every picture: no tiny see-through dots; (3) the mouth: it opens and closes while the line plays and ends closed. Then tap All good, or Something is wrong and say which part.",
-   "blocks": [],
+   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says reservecard1 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Reserve Card Flex, press Whole move, Play at 1x, then tap the 1/2 button and play it again. Look at: (1) Tom runs in with a puff of dust, pulls the purple card out, flicks it twice at the Mudling (the second flick knocks it back and NOT ON THE LIST shows), stands holding the card while he says Reserved. (computer voice until you record it), puts the card away and runs home with no jump; (2) his grey jeans in every picture: no tiny see-through dots; (3) the mouth: it opens and closes while the line plays and ends closed. Then tap All good, or Something is wrong and say which part. Two more things to judge, because every later move is built the same way: (4) while he says the line, does he look alive, or like a frozen picture with a moving mouth; (5) the card coming out of the pocket and going back: can you read it, or is it a blur. Your answer opens the card Studio pilot: make Overhead-Bin Bag Bash by the batch steps (c-studiopilot1): nothing new is paid for until this move has played.",
+   "blocks": [
+    "c-studiopilot1"
+   ],
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
@@ -13843,6 +14054,10 @@
     {
      "d": "2026-12-04",
      "t": "Created by the reservecard1 session: Tom plays the new Reserve Card Flex in the Battle Guide."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "c-animstudio1: this play is the gate of the studio process (claude/animation-studio.md section 12, step 1). It now blocks the pilot card and asks two more questions: the talking hold and the speed of the pocket draw."
     }
    ]
   },
@@ -13885,7 +14100,7 @@
    "col": "prog",
    "theme": "Battle Animations",
    "title": "Battle animations: one final production process",
-   "next": "In progress: judging Gemini's keyframe method and the batch proposal, writing the final process as claude/animation-studio.md, retiring the old Battle Animations cards and adding the cards for the first steps. Nothing is generated or spent.",
+   "next": "Done: the final process is claude/animation-studio.md (verdict, the seven states, locked settings, the length table, the batch steps, what Claude checks, the ledger, the order to start). 42 old Battle Animations cards are retired, each with its reason. First steps: play Reserve Card Flex (t-reservecardplay), wire and play Zone One Blockade (c-zoneone1), then the one-move pilot (c-studiopilot1). No fal message was written and nothing was spent.",
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04",
@@ -13901,6 +14116,10 @@
     {
      "d": "2026-12-04",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Result: Gemini's method stays; the batch idea stays with four changes (the fal assistant does the picture fit and paste so the pictures stay inside fal, 8 to 10 pastes not 6, batch size 1 then 3 then one Vibe, clip length planned from time on screen). Found on the way: Reserve Card Flex shipped during this session (reservecard1); the length question is settled by battle spec v12.1 (Skill 1 and 2 at 5 s, Skill 3 and 4 at 7 s, Capstone 1 s banner plus 10 s); the fal chat is a bridge and the Battle Guide's Build tab the destination. Checked by this session: fal links download here and frames extract. Not checked: anything that costs money."
     }
    ],
    "prompt": {
@@ -13912,7 +14131,7 @@
     "effort": "high (large and uncertain with nothing written to follow, but one session can hold the whole problem)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-animstudio1 in data/board.json. Your first push is the commit board: start c-animstudio1. Review and finalize the battle animation production process: read Tom's attached Gemini chat (its AoT Animation Studio Blueprint v2 and its last 500 lines) and the research report, every open Battle Animations card, docs/MOVE_FILES.md, claude/parts-flow-plan.md and claude/movebench-plan.md. Deliver a short verdict on the batch proposal, the final process as claude/animation-studio.md, the safe order to start, the old cards retired with a history line each, and the cards for the first steps with full prompts. Write no fal message and spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: c-studiopilot1"
   },
   {
    "id": "c-perfaudit",
@@ -13976,6 +14195,109 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "c-studiopilot1",
+   "tag": "studiopilot1",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
+   "next": "Waits on two things: your play of Reserve Card Flex (card Play Reserve Card Flex in the Battle Guide, All good) and Zone One Blockade wired and played (card Wire Tom's Zone One Blockade from his new video bundle). Then one conversation with you makes Tom's Skill 2, Overhead-Bin Bag Bash, by the batch steps of claude/animation-studio.md: a plan you approve, three messages you paste into fal (pictures, clips, matte), Claude checks every result itself. About $1 of fal, cap $2.50. It is one move on purpose: it tests the steps before a batch of three.",
+   "blocks": [
+    "c-studiowire1"
+   ],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "made by c-animstudio1"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Added by c-animstudio1 (claude/animation-studio.md section 12, step 4). Tom: \"Quality comes first, cost second, and my copy-paste time is a real cost.\" One move, because nobody has tested how big a list the fal assistant runs or whether it keeps exact names, and a heaved thing is a type no move has played in the game yet."
+    }
+   ],
+   "prompt": {
+    "what": "Makes Tom's Overhead-Bin Bag Bash by the new batch steps, as a pilot of one move: a plan you approve, then pictures, clips and matte through three pastes into fal, each result checked by Claude from the real files.\nWrites down how the steps held up (pastes, names, links, costs) and adds the card for the first batch of three.",
+    "before": [
+     "Open ADMIN > BOARD and check two things: the card Wire Tom's Zone One Blockade from his new video bundle is Done, and you tapped All good on the play cards of Reserve Card Flex and Zone One Blockade. If one is not, wait.",
+     "Open a NEW conversation in the Little Elsewhere Project. Attach nothing.",
+     "Open a NEW chat with the fal assistant and leave it open. Its library must hold @Tom_Idle_Grey (the grey picture of Tom that Gemini had you save).",
+     "Have about $2.50 of fal credit. Nothing is spent until you paste the first message into fal."
+    ],
+    "model": "Claude Opus 5.5 (row D: it writes picture and video generator prompts that you judge by taste, and a miss costs generation money)",
+    "effort": "high (the first run of a new process with nothing proven to follow, but one session can hold the whole problem)",
+    "text": "Read CLAUDE.md, then all of claude/animation-studio.md (it is the process; where this card and that file differ, the file wins), then card c-studiopilot1 in data/board.json. Your first push is the commit board: start c-studiopilot1. Stop conditions, checked before anything else: card c-zoneone1 is Done, and Tom's play cards for Reserve Card Flex (t-reservecardplay) and for Zone One Blockade (the after of c-zoneone1) are answered All good with no open fix card. If one is not, write a history line containing ended without shipping that says which, and stop. Read what Tom wrote on those two cards and on any fix card: what he said about the talking hold, the speed of the pocket draw and the grey jeans goes into sections 3 and 9 of the file before you plan. This conversation is the pilot of the batch steps (section 5) for ONE move: Tom's Frequent Flier Skill 2, Overhead-Bin Bag Bash (move id overhead_bin_bag_bash, 5.0 s, type 2, a heaved thing; battle spec v12.1 section 4.1 in claude/battle-spec-v12.1.md). The bag is never inside a body video: the body clips show Tom's stance and heave, and the game moves the bag (CLAUDE.md, A thing that leaves the hand is drawn by the game). Use the stage object zoneone1 registered for the roller bag, and plan a new picture of the bag only if the yellow HEAVY tag needs one. Find the move's spoken line in data/lines.js; if it has none, propose one on the plan page and use Tom's wording; never ship a line he has not worded. Work through section 5 with Tom, one step at a time. (1) The plan page in the chat, one dense table as section 5 lists it, checked against sections 2 to 4; wait for his go. (2) The picture message for the fal chat as ONE copy block; when he pastes the reply back, download every link yourself, run the checks of section 6 and send him ONE contact sheet. (3) After his go, the clip message as ONE copy block; when the reply comes back, download every clip, extract every frame, run the checks and send him one preview video of the move at the planned speeds. (4) After his go, the matte message as ONE copy block; then decode, repair, make the hold and mouth pictures and the game's frames, and run tools/movebench/pinhole_test.py on them. (5) The hand-off. Every message to fal is whole and in one block (Tom never assembles a paste), carries what the list under the table of section 5 names, and is written by the prompt rules of section 3 and CLAUDE.md (clean, each thing once, only what should be seen). The spend cap for this pilot is $2.50 of fal charges as the assistant reports them; at the cap stop and say so, and the cap never changes a verdict. One seed per clip; a second try of anything only when Tom asks; two misses the same way is the stop-loss. Measure the protocol and write it down, because that is what the pilot is for: how many times Tom copied or pasted, how many jobs the assistant ran from one message without stopping, which file names came back changed, which links failed to download, whether a clip of 1.5 to 2 s held up, whether Bria's see-through file decodes here (ffmpeg -c:v libvpx-vp9) and the repair leaves clean edges, and, only if a picture needs your own fix, whether the assistant takes a picture by a public repo link. Hand-off: the sources in art/raw/clips/ named studio-tom-ffs2-(part)-t1, the record claude/studio/batch-00-pilot.md (the approved plan, the timeline in seconds, every job with its settings, link and charge, planned against charged cost, the protocol numbers), the ledger row in section 8, the answers in section 9, and a dated line in section 11 for every setting the pilot changed. Then rewrite the prompt of card c-studiowire1 so it carries the facts a wiring session needs, and add the card for batch 1 (Suite Door Slide, Gate-Podium Mic Change, Million-Miler Widebody Flyover) with its full prompt by claude/handoff-rules.md only if the protocol held; if it did not, say in a few plain sentences what failed and what to change, by the stop-loss rule. This push is docs, board and raw sources: skip python3 tools/smoke.py unless you touched a file the game loads through index.html. Write the docs/CHANGES.md heading studiopilot1, rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py studiopilot1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: c-studiowire1"
+  },
+  {
+   "id": "c-studiowire1",
+   "tag": "studiowire1",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "claude",
+   "theme": "Battle Animations",
+   "title": "Wire the pilot move, Overhead-Bin Bag Bash",
+   "next": "Waits for the card Studio pilot: make Overhead-Bin Bag Bash by the batch steps (c-studiopilot1) to be Done. Then a session builds the 5 second move in the game from the files the pilot left in the repo, tests it and hands you one play card. Nothing is paid.",
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "made by c-animstudio1"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Added by c-animstudio1 (claude/animation-studio.md section 12, step 5). The pilot session rewrites this prompt with the facts of its bundle."
+    }
+   ],
+   "prompt": {
+    "what": "Builds Overhead-Bin Bag Bash in the game from the pilot's files: the timeline, the bake, the tests, and one play card for you.\nWrites the wiring steps into the studio file so later moves are wired from written steps.",
+    "before": [
+     "Check ADMIN > BOARD: the card Studio pilot: make Overhead-Bin Bag Bash by the batch steps is Done.",
+     "Open a NEW conversation in the Little Elsewhere Project. Attach nothing: the files are in the repo."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the first heaved thing staged from studio files; the steps are not written yet)",
+    "effort": "high (a new kind of move across the move file, the bake and the tests, but one session can hold it)",
+    "text": "Read CLAUDE.md, claude/animation-studio.md and claude/studio/batch-00-pilot.md (the pilot's record: the approved plan, the timeline in seconds and the source files), then card c-studiowire1 in data/board.json. Your first push is the commit board: start c-studiowire1. If the record does not exist, or says the pilot stopped before its hand-off, write a history line containing ended without shipping and stop. Wire Tom's Frequent Flier Skill 2, Overhead-Bin Bag Bash (move id overhead_bin_bag_bash), as an assembly in docs/MOVE_FILES.md format that runs 5.0 s on the Battle Lab clock, the way reservecard1 and zoneone1 wired their moves (their headings in docs/CHANGES.md): bake the clips from the lossless sources in art/raw/clips/ with tools/clip-bake/bake_clip.py --key exact, never through H.264 or MP4; the talking hold is the lipsync part; the bag is the stage object the record names, with a release mark, a fly step from Tom's hand to the target and the hit at its landing (CLAUDE.md, A thing that leaves the hand is drawn by the game); no rule of the move changes. Checks before pushing: tools/movebench/pinhole_test.py on every baked picture with the grey jeans reported on their own; a timeline test that asserts each state starts and ends at the record's seconds, the total is 5.0 s and the hit lands where the record says; the packed size of each clip against the existing ones; frames of every state boundary in portrait and landscape from the Battle Guide preview and from a bench fight, looked at. Run python3 tools/smoke.py (game files change). Add one Tom play card (ask play, where phone) as this card's after: where to open the move, what to look at (the heave, the bag's flight and landing, the mouth, the joins), All good or Something is wrong. Then write the wiring recipe as a new section of claude/animation-studio.md (what a wiring session reads, bakes and tests, as steps), so the next moves are wired from written steps; update the ledger row in section 8; write the docs/CHANGES.md heading studiowire1 and run python3 tools/ship.py studiowire1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "c-studiolen1",
+   "tag": "studiolen1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "title": "Battle Guide planner: the locked move length table",
+   "next": "The Battle Guide's planner still holds the 12-01 table (first skill 5 s, second skill 7 s, nothing for the third and fourth). A session changes it to the locked one: Basic 4, Skill 1 and 2 5, Skill 3 and 4 7, Capstone 1 s banner plus 10. Nothing for you to do; it starts by itself in the night shift.",
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "made by c-animstudio1"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Added by c-animstudio1. Gemini's Blueprint (Skill 2 at 7 s) and the repo's planner (s2 at 7 s, no s3 or s4) both disagree with battle spec v12.1 section 2.8, locked 12-03. CLAUDE.md, docs/MOVE_FILES.md and claude/animation-studio.md section 4 were corrected in animstudio1; this card is the code."
+    }
+   ],
+   "prompt": {
+    "what": "Puts the locked length table into the Battle Guide's planner and its words, so the length bar of every move is measured against the right number.\nChanges no move, no clip and nothing the player sees.",
+    "before": [
+     "Nothing to do first. It starts by itself in the night shift. To run it sooner, open a NEW conversation in the Little Elsewhere Project and paste this prompt."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: written steps, tests catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md and card c-studiolen1 in data/board.json. Your first push is the commit board: start c-studiolen1. The length table is claude/animation-studio.md section 4, from battle spec v12.1 section 2.8 and build rosepace1: Basic 4 s; Skill 1 and Skill 2 5 s; Skill 3 and Skill 4 7 s; Capstone a 1 s banner, then 10 s; targets as well as limits. The Battle Guide's planner still holds the 12-01 table: in tools/guidegen/plan.py LIMIT is basic 4, s1 5, s2 7, cap 10 with no s3 or s4, and SLOTW has no third or fourth skill. Change LIMIT to basic 4, s1 5, s2 5, s3 7, s4 7, cap 10, SLOTW to Basic, Skill 1, Skill 2, Skill 3, Skill 4, Capstone, and the rule text the drafter hands the model in the same file. Then grep for every other place the old table or the words first skill and second skill are written as the rule (battle-guide.html, data/movebench-words.json, tools/movebench/, tools/guidegen/, docs/BATTLE_GUIDE.md) and change them to the same table; in claude/parts-flow-plan.md section 5 add one dated line that points to claude/animation-studio.md section 4 and rewrite nothing else there. Before you change LIMIT, list every move with slot s2, s3 or s4 whose planned or measured length the new table turns yellow or stops turning yellow, and put that list in docs/CHANGES.md; change no move file and no clip. Rebuild data/guide-plans.json with the drafter only if python3 -I tools/guidegen/plan_test.py asks for it. Tests: python3 -I tools/guidegen/plan_test.py, python3 -I tools/movebench/build_test.py, python3 -I tools/movebench/assembly_test.py, python3 tools/rose_pace_test.py, python3 tools/battle_guide_test.py; the failures docs/CHANGES.md lists under reservecard1 and partsflow4 as already there are not yours, name any new one. Remove the sentence about card c-studiolen1 from the Lengths line of docs/MOVE_FILES.md. This is a Battle Guide push: skip python3 tools/smoke.py unless you touched a file the game loads through index.html. Nothing for Tom to judge: it is a fact you test yourself. Write the docs/CHANGES.md heading studiolen1 and run python3 tools/ship.py studiolen1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
   }
  ],
  "sessions": [
