@@ -64,4 +64,14 @@ Same failures "before" means the baselines in `docs/handoff/v12kitsa.md`, `v12ov
 | `python3 tools/b3_ledger_test.py` | all passed |
 | `python3 tools/b3_migrate_test.py` | only "chapter 3: the bag, the coins and the flags are not touched" (it fails on and off before as well) |
 
-TESTS_PLACEHOLDER
+| `python3 tools/b3_test.py` s7, s21 | pass |
+| s4 | the same 2 failures as before (the old Vibes overlay `B3V` is still defined; tapping Tom shows no Vibes) |
+| s5 | stops on the same line as on a clean copy of the commit before (the free Skill deck check after Esc, `b3Entry()` is null) |
+| `python3 tools/b3_layout_test.py` (all sizes) | 222 lines, every one the Battle Lab clock text under 12.5 px (before too); no other line |
+| Story tests, chapters 5, 7 and 12 | stop at the same places as before (ch5 at the Tardy Bell victory card, ch7 at "staff door goes to the Stacks" and "5fic: battle won", ch12 stalls in the Gridlock Prime fight) |
+| `node tools/guidegen/build_map.js` | wrote the same file (no change) |
+| `python3 tools/clip-audit/unused_voice.py` | the same two old items (one battle clip with no live line, one dialogue clip not in harvest); no line was added |
+| `python3 tools/board_check.py` | ok |
+| `python3 tools/smoke.py` (on the code merged with the other sessions' newest main) | everything passes except "tags not bumped", which `ship.py` sets when it stamps the build; it also found that the night test list needed a row for `tools/b3_pins_test.py` (added) |
+
+Browser tests ran one at a time: two at once crash the pages on this machine.

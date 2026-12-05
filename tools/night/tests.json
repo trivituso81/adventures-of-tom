@@ -1651,6 +1651,12 @@
    "minutes": 6
   },
   {
+   "id": "b3_pins_test",
+   "cmd": "python3 -I tools/b3_pins_test.py",
+   "group": "g4",
+   "minutes": 3
+  },
+  {
    "id": "pairmove_test",
    "cmd": "python3 -I tools/pairmove_test.py",
    "group": "g2",
