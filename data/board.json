@@ -17842,7 +17842,7 @@
    "id": "c-geminiff1",
    "tag": "geminiff1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Gemini live QA of Tom's six Frequent Flier moves",
@@ -17862,6 +17862,10 @@
     {
      "d": "2026-12-05",
      "t": "Both files written, nothing paid, nothing in the game changed. Next: Tom pastes the line into Gemini (t-geminiff1run)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as geminiff1: a visual bible and a live-web Gemini task for Tom's six Frequent Flier moves; nothing in the game changed"
     }
    ],
    "after": "t-geminiff1run",
@@ -17873,7 +17877,8 @@
     "model": "Claude Sonnet 5.5",
     "effort": "medium",
     "text": "Read CLAUDE.md, claude/qa/tom-frequent-flier-visual-bible.md and claude/qa/gemini-task-tom-ff-visual-audit.md. Revise both from the Gemini report Tom pastes. Change no game file. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-05"
   },
   {
    "id": "t-geminiff1run",
@@ -17916,6 +17921,18 @@
    "tags": [],
    "cards": [
     "c-bobby-kit"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukHHZiLBE9NUb5BS1s8",
+   "title": "Gemini live QA of Tom's six Frequent Flier moves",
+   "first": "2026-12-05T09:56:03-08:00",
+   "last": "2026-12-05T09:56:35-08:00",
+   "tags": [
+    "geminiff1"
+   ],
+   "cards": [
+    "c-geminiff1"
    ]
   },
   {
@@ -23812,8 +23829,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "a9460352d179f20b555723b9674e7a8c136953b8",
- "synced_at": "2026-12-05T17:52:25+00:00",
+ "synced": "27a1b10744e7e653fa3e4ad584f927ca794cf619",
+ "synced_at": "2026-12-05T17:56:49+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
