@@ -12794,6 +12794,10 @@
     {
      "d": "2026-12-04",
      "t": "Part shipped as studiopilot1b: Tom said go on the pilot plan with his line; the roller picture is in the repo and the picture message for fal is written"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Part shipped as studiopilot1c: Tom's grey anchor picture is in the repo, because the fal account had none"
     }
    ],
    "prompt": {
@@ -13013,7 +13017,7 @@
    "id": "c-perf-triggers1",
    "tag": "perftriggers1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Tools",
    "title": "Fewer board-sync, art-gen and voice-index runs",
    "next": "Built as perftriggers1: board-sync no longer starts for an art-gen run that did nothing, checks out 14 files with no history file versions, and voice-index ignores the Art Library record files. The checkout seconds of the first new board-sync run are written in this card history after the push. When the build heading is on main the board job closes this card.",
@@ -13044,6 +13048,10 @@
     {
      "d": "2026-12-04",
      "t": "perftriggers1: built, three commits. (1) board-sync does not start for an art-gen run that completed as skipped or was started by a push that is not a tap; its concurrency group moved from the workflow to the job so a skipped run cannot replace a waiting real one. (2) board-sync checks out 14 files (non-cone list) with filter blob:none, fetch-depth stays 100. Finding: the 39 s was the history download, not the working files. Measured outside Actions: depth 100 with file versions 74 s and 3.5 GB, with blob:none 0.6 s and 0.5 MB. A sparse list alone would not have fixed it. The depth stays because board_sync.py reads git log from the board's synced commit; the worst case for the later CHANGES.md reads, 95 commits behind, is 8.5 s. (3) voice-index ignores data/art-prompts.json, art-requests.json, clip-requests.json, art-ingame.json and costs.json: rebuild.py's three steps wrote identical files with all five deleted. Measured BEFORE (python3 -I claude/perf-audit-measure.py, 2026-12-05): board-sync last 100 runs over 1.6 h, 36 success and 64 cancelled, events workflow_run 76 and push 24, success median 60 s, p90 102 s; art-gen had 17 runs in that window, all skipped, so up to 34 of the 100 starts were art-gen (34 percent, the audit estimated about half); voice-index last 100 runs over 59.7 h, 40 success and 60 cancelled, median 127 s, of the 100 runs 34 started by an Art Library record commit and 60 by a ship stamp. AFTER (local proofs): board_sync_test 215 ok (21 new, each checked to fail when its change is undone), rebuild_test 26 pass, board_test FAILS: [], workflow_check and workflow_check_test pass. Not fixed: a ship stamp changes index.html and engine/main.js, so 60 of 100 voice-index runs still start; and the voice-index paths leave out docs/dialogue-scripts-*.json, docs/line-gaps.tsv, tools/battle-baker and tools/clip-audit/extra-battle.json, which rebuild.py reads. The full game test (smoke.py) was skipped under the rule for pushes that change only tools, workflows, docs and the board."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as perftriggers1: fewer wasted GitHub runs: board-sync skips art-gen runs that did nothing and checks out only what it reads, voice-index ignores Art Library records"
     }
    ],
    "after": "nothing for Tom: c-perf-boardsize1",
@@ -13056,7 +13064,8 @@
     "model": "Claude Sonnet 5.5 (row B: the changes are written in the audit and the tests catch a missing path)",
     "effort": "medium (the steps are known: three small workflow edits, each proved by a test or a run)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-perf-triggers1 in data/board.json, then section 3.3 (and the voice-index paragraph at the end of 3.2) of claude/perf-audit.md (the measured evidence from the audit perfaudit1; do not audit again, only re-measure what you change with python3 -I claude/perf-audit-measure.py). Your first push is the commit board: start c-perf-triggers1. Card c-perf-boardcheck1 must be Done first; if it is not, write the history line \"ended without shipping\" saying so and stop. Evidence: in 21.3 hours board-sync ran 100 times (push 26, workflow_run 71, schedule 3), 60 seconds median, of which 39 seconds is the checkout (fetch-depth 100, sparse cone data docs tools .github, which pulls data/voice 215 MB, tools/sprite-bake/src 299 MB and docs 53 MB) for a script that runs in 2 seconds; every art-gen run starts board-sync twice (requested and completed) even when art-gen did nothing, because the guard is on one step; voice-index runs 126 seconds (checkout 78, Playwright install 20, rebuild 6) on every push that touches data/**, including the art record data/art-prompts.json that each Art Library approval writes. Do three things, one commit each, and prove each. (1) .github/workflows/board-sync.yml: do not start board-sync for an art-gen workflow_run that did nothing (check the event's conclusion and the action, so a skipped or push-without-tap art-gen run costs no runner); a run that moved or could move a card must still start it. (2) The checkout of board-sync.yml: replace the cone list with a non-cone sparse list of exactly what tools/board_sync.py, board_check.py, board_archive.py and the things they import read (find them by grep and by running python3 tools/board_sync_test.py in a checkout that has only those paths; fetch-depth stays whatever the git reads need, say what you found). (3) .github/workflows/voice-index.yml: keep the run off pushes that cannot change the voice index (read tools/voice-library/rebuild.py for its inputs; data/art-prompts.json and the other Art Library record files are not inputs). art-gen is a PAID workflow: do not touch its concurrency, secrets or schedule, and never run it; python3 tools/workflow_check.py runs by itself and must pass. Prove with python3 tools/board_sync_test.py, python3 tools/board_test.py /tmp/board, python3 tools/workflow_check_test.py; after the push read the first new board-sync run's steps with python3 -I claude/perf-audit-measure.py steps board-sync.yml 3 and write the checkout seconds (was 39, estimate now about 10) on the card. Expected: about half the runs and about 28 seconds each (an estimate; write what you measure). Finish: write the docs/CHANGES.md heading \"## perftriggers1 (date): one plain line\" first, run python3 tools/board_check.py, then python3 tools/ship.py perftriggers1 (one push). Run the tests of what you touched plus what bump_tags.py runs; say in your reply whether the full game test ran or was skipped under the rule for pushes that change only tools, workflows, docs and the board. Write the measured before and after numbers into this card's history. Do not start the Load time work (voice audio as mp3 files, a loading bar, sprite loading per member): the standing rule in CLAUDE.md holds it until Tom names it. Change one thing at a time and prove each (the rule \"Fix a miss with the smallest change\"). Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-04"
   },
   {
    "id": "c-perf-artbake1",
@@ -13599,6 +13608,32 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukGRs1J39kv6k6vcKQf",
+   "title": "Fewer board-sync, art-gen and voice-index runs",
+   "first": "2026-12-04T18:17:57-08:00",
+   "last": "2026-12-04T18:32:44-08:00",
+   "tags": [
+    "perftriggers1"
+   ],
+   "cards": [
+    "c-perf-triggers1"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
+   "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
+   "first": "2026-12-04T17:42:36-08:00",
+   "last": "2026-12-04T18:31:51-08:00",
+   "tags": [
+    "studiopilot1a",
+    "studiopilot1b",
+    "studiopilot1c"
+   ],
+   "cards": [
+    "c-studiopilot1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFvHWtpr8P79HQjgXN",
    "title": "Wire Tom's Reserve Card Flex from his new video bundle",
    "first": "2026-12-04T15:33:03-08:00",
@@ -13634,29 +13669,6 @@
    "tags": [],
    "cards": [
     "c-v12bonds"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGRs1J39kv6k6vcKQf",
-   "title": "Fewer board-sync, art-gen and voice-index runs",
-   "first": "2026-12-04T18:17:57-08:00",
-   "last": "2026-12-04T18:17:57-08:00",
-   "tags": [],
-   "cards": [
-    "c-perf-triggers1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
-   "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
-   "first": "2026-12-04T17:42:36-08:00",
-   "last": "2026-12-04T18:17:28-08:00",
-   "tags": [
-    "studiopilot1a",
-    "studiopilot1b"
-   ],
-   "cards": [
-    "c-studiopilot1"
    ]
   },
   {
@@ -19975,8 +19987,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "977df93a8db91772a1556ff9199a5a05bdcbe0c4",
- "synced_at": "2026-12-05T02:21:15+00:00",
+ "synced": "a4cd690b5653c6abacab5ae561deaba11465cb9b",
+ "synced_at": "2026-12-05T02:32:47+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
