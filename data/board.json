@@ -64,7 +64,7 @@
    "col": "prog",
    "theme": "Battle System",
    "title": "Battle: Tom's gold halo under the acting member",
-   "next": "Building: Tom's new gold halo replaces the old one under the member whose turn it is, drawn on the floor under every character (the old one was a top layer over them).",
+   "next": "Shipped turnhalo1: your gold halo is under the member whose turn it is, drawn on the floor so every character stands over it. Waiting on your look: card t-radialplay.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -89,8 +89,13 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Built turnhalo1 (b3rDrawHalo on the canvas floor layer). tools/radial_test.py passes."
     }
-   ]
+   ],
+   "after": "t-radialplay"
   },
   {
    "id": "c-radialmenu5",
@@ -17392,7 +17397,7 @@
    "changed": "2026-12-05",
    "blocks": [],
    "first": "Nothing: build radialmenu1 is pushed.",
-   "next": "On the Duo unfolded, held sideways (or the desktop): open the game, tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. The menu now uses your v3 mockup pieces. Each turn opens with the first menu: the Tom's Turn! nameplate with the portrait, then tiles with your icons (Abilities, Combo, Items, Guard, Escape); tap Abilities. Look at: the tiles (flavor-coloured icon well, cream name, navy cost; the Basic glows gold with a green +Pep; a move you can't use is grey), the navy Vibe headers with the badge and the gold Rank strip, Back and the Overpep chip under the outer column, the beaded brackets, and the turn title left of the Main Vibe header. One tap on a move uses it; press and hold a move to open its card on its left. Judge look and feel only; Claude tested the yes or no facts. Tap All good, or Something is wrong and say what to change.",
+   "next": "On the Duo unfolded, held sideways (or the desktop): open the game, tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. The menu now uses your v3 mockup pieces. Each turn opens with the first menu: the Tom's Turn! nameplate with the portrait, then tiles with your icons (Abilities, Combo, Items, Guard, Escape); tap Abilities. Look at: the tiles (flavor-coloured icon well, cream name, navy cost; the Basic glows gold with a green +Pep; a move you can't use is grey), the navy Vibe headers with the badge and the gold Rank strip, Back and the Overpep chip under the outer column, the beaded brackets, and the turn title left of the Main Vibe header. One tap on a move uses it; press and hold a move to open its card on its left. Also look at your gold halo under the member whose turn it is (people in front of them stand over it). Judge look and feel only; Claude tested the yes or no facts. Tap All good, or Something is wrong and say what to change.",
    "steps": [
     "Duo unfolded sideways or desktop: RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1.",
     "Each turn: look at the first menu as tiles, then tap Moves and compare with your mockup.",
@@ -17423,6 +17428,10 @@
     {
      "d": "2026-12-05",
      "t": "radialmenu5: the first menu now follows your first-screen mockup; look at it too."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "turnhalo1: your gold halo under the acting member, under every character; added to what to look at."
     }
    ]
   },

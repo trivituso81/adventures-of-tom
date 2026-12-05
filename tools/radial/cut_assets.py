@@ -4,7 +4,7 @@
 Text and icons painted into the sample pills and the sample card are removed (inpainted from the paper around them) so the game can
 write any move's own name, cost and words on top. Nothing is redrawn: every edge, rim, well, cap and box is Tom's picture.
 radialmenu4: the pills, arcs, stars and badge of this first set were replaced by Tom's v3 cutouts (tools/radial/bake_v3.py, art/ui/radial3/);
-this file now cuts only the flavor icons, the halo and the ability card.
+this file now cuts only the flavor icons and the ability card (turnhalo1: the halo is Tom's own picture, bake_v3.py).
 Run: python3 tools/radial/cut_assets.py   (it prints each file it writes)
 """
 import os, sys
@@ -79,11 +79,6 @@ def icons():
         sq = np.zeros((side, side, 4), np.uint8); sq[(side - h) // 2:(side - h) // 2 + h, (side - w) // 2:(side - w) // 2 + w] = s
         save(sq, 'fl-' + k + '.webp', h=128)
 
-# ---------------- ornaments ----------------
-def ornaments():
-    a = load('ornaments.png')
-    save(a[200:510, 60:820], 'halo.webp', w=480)
-
 # ---------------- the ability card ----------------
 def card():
     a = load('ability-card.png')
@@ -109,4 +104,4 @@ def box_of(a, b):
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    icons(); ornaments(); card()
+    icons(); card()

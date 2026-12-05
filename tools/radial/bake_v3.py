@@ -114,5 +114,21 @@ def icons():
         out[name] = save(c, 'ic-' + name)
     return out
 
+
+# ---------------- turnhalo1: Tom's gold halo for the member whose turn it is ----------------
+def turn_halo():
+    """art/raw/ui-radial-v3/turn-halo.png: its soft outer edge has red and yellow fringe pixels; they are recoloured to the glow's gold (alpha kept),
+    then the picture is trimmed to its glow and saved 640 px wide as art/ui/radial3/turn-halo.webp. The game draws it on the floor (b3Draw)."""
+    import numpy as np
+    a = np.asarray(Image.open(os.path.join(SRC, 'turn-halo.png')).convert('RGBA')).astype(float)
+    r, g, b, al = a[..., 0], a[..., 1], a[..., 2], a[..., 3]
+    gold = np.array([243., 193., 115.])
+    fringe = ((g < r * .62) | (b > g + 10) | (al < 60)) & (al < 230)
+    a[fringe, :3] = gold
+    a[al < 6, 3] = 0
+    im = Image.fromarray(a.astype(np.uint8), 'RGBA'); im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 6 else 0).getbbox())
+    im = im.resize((640, round(im.height * 640 / im.width)), Image.LANCZOS)
+    return save(im, 'turn-halo')
+
 if __name__ == '__main__':
-    main(); print(json.dumps(icons()))
+    main(); print(json.dumps(icons())); print(turn_halo())

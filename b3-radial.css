@@ -6,8 +6,6 @@
 #b3-rad{position:absolute;left:0;top:0;width:0;height:0;z-index:31;pointer-events:none;color:#1E2240;font-family:var(--s-text);--r3-navy:#2E3358;--r3-ink:#1E2240;--r3-peach:#F5C6A2;--r3-cream:#F6E2CC;--r3-red:#B3261E;--r3-grey:#7E7C79;--r3-cond:'Barlow Semi Condensed','Arial Narrow',sans-serif;--r3-disp:'Barlow Condensed','Arial Narrow',sans-serif}
 #b3-rad:not(.on){display:none}
 #b3-rad>*{position:absolute}
-#b3-rad .halo{background:url(art/ui/radial/halo.webp?v=radialmenu5) center/100% 100% no-repeat;mix-blend-mode:screen;opacity:.9;animation:b3r-halo 1.8s ease-in-out infinite alternate}
-@keyframes b3r-halo{from{opacity:.65}to{opacity:1}}
 #b3-rad .brk{pointer-events:none}
 #b3-rad .brk.flip{transform:scaleX(-1)}
 

@@ -91,6 +91,15 @@ Card c-milertransfer1. Tom's design of 12-04 21:38 (claude/studio/batch-01.md, M
 - **Looked at:** Battle Guide preview (951 x 535) at 0.4, 0.9, 1.6, 2.0, 2.15, 2.6, 3.3, 3.62, 4.0, 4.45, 4.78, 4.84, 5.4, 6.6, 8.6, 9.4, 9.88 and 10.02 s, and a real fight through the See it in a fight address at 844 x 390, 390 x 844 and the Duo sideways layout (951 x 648, two Mudlings, 39 damage on each at the stairs) and at 844 x 390 against Bog Toad and Skeeter. The stairs land on the monsters' side partly off the top left of the screen; the carpet runs along the family's ground line; Tom appears at the open door when his step-out clip starts (no walk out of the car: the car art cannot show it, which is Tom's call at the play).
 - **Board:** card c-milertransfer1 hands Tom t-milertransferplay (where phone).
 
+## turnhalo1 (2026-12-05): your gold halo under the member whose turn it is, on the floor under every character
+
+Card c-turnhalo1. Tom (14:06, with a gold halo picture): "use this for the active characters turn instead of the halo you currently have. also all characters should overlay the hero - you incorrectly currently have it as a top layer".
+
+- **Your halo.** The member whose turn it is stands in your gold ring (a gentle pulse), on the radial menus of Battle Lab fights (Duo sideways, desktop), where the old halo showed. Its soft edge had red and yellow fringe pixels; they are recoloured to the glow's gold (nothing redrawn). `tools/radial/bake_v3.py` (`turn_halo`) writes `art/ui/radial3/turn-halo.webp` from `art/raw/ui-radial-v3/turn-halo.png`.
+- **Under the characters.** It is now drawn on the battle canvas right after the floor and before every monster and member (`b3rDrawHalo`, called in `b3Draw`, engine/b3-play.js), so anyone standing in front of the acting member covers it. The old halo was a picture in the menu layer over the whole scene.
+- **Purged.** The old halo (`art/ui/radial/halo.webp`, its source `art/raw/ui-radial/ornaments.png`, its cutting code in `tools/radial/cut_assets.py`, its styles).
+- **Tests.** `python3 tools/radial_test.py` passes at 951 x 648 and 1440 x 900; looked at Tom's and Grace's turns at the Duo size (Rose and Grace stand over the ring). `python3 tools/smoke.py`.
+
 ## radialmenu5 (2026-12-05): the first battle menu in the v3 style, from your mockup and icons
 
 Card c-radialmenu5. Tom (13:44, with a mockup and an icon sheet): "now the first screen in the same style, here is a mockup and all the icon assets you should need"; (13:46, with ui-icons-v2.zip): "sorry here is the icon file you actually need".

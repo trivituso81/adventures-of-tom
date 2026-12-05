@@ -485,6 +485,7 @@ function b3Draw() {
     if(foe) for(const f of L) { const P=B3P.foe[f.key]; if(P) ellipse(P.px,P.py+1,P.def.sprite[0].length*P.sc*.62,7,H.color); }
     else for(const u of F.party) { const hm=b3PartyHome(u); ellipse(hm.cx,hm.base,34,6,H.color); }
     gfx.globalAlpha=1; b3Text(H.short+(h.uses<90?' x'+h.uses:''),foe?70:500,14,H.color,2); }
+  if(typeof b3rDrawHalo==='function') b3rDrawHalo(t);   // turnhalo1: the turn halo on the floor, under every character (engine/b3-radial.js)
   // vfxfight1 (engine/b3-vfx.js): a library effect is drawn at its own layer's point: the ones on the floor and the ones standing behind the units come first.
   b3vDraw('ground_decal',t); b3vDraw('behind_units',t);
   // Enemies, back to front.

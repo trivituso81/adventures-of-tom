@@ -9,13 +9,13 @@
 // Layout, in design pixels of #b3-bar: two curved columns of pills directly LEFT of the acting member, bowed around them (the middle pill farthest out,
 // as in Tom's screenshot). Inner column: the Main Vibe (its Basic, its Skills, the Rank locks). Outer column: the Minor Vibe(s); Pick-Me-Up sits at the
 // foot of the outer column, or of the inner one when there is no Minor Vibe. Each column has a header (the Vibe's icon, name, Rank title, Rank stars).
-// The turn title sits left of the Main Vibe header, level with the Vibe's name, with Back under it; under the acting member Tom's halo.
+// The turn title sits left of the Main Vibe header, level with the Vibe's name, with Back under it; under the acting member Tom's gold halo, on the floor (b3rDrawHalo).
 // radialmenu2 (Tom 12-05 03:03): one tap on a pill uses the move; tap and hold (B3RAD_HOLD ms) opens the ability card directly left of that pill. The card stays
 // open after the finger lifts (so its Overpep box can be tapped) until a move is used or the card is tapped. A move used with one tap aims at the monster tapped
 // before it (B3.look) when it can reach it, else at the usual pick (b3AimDefault).
 // radialmenu4 (Tom 12-05 12:56, his v3 mockup gen-15 and its cutouts): the tiles, Vibe headers, Back and Overpep chips and beaded brackets are Tom's v3 pieces
 // (art/raw/ui-radial-v3/, baked to art/ui/radial3/ by tools/radial/bake_v3.py, drawn at B3R3.S of the mockup's pixel scale). Back and the Overpep switch sit under
-// the outer column as in the mockup. The flavor icons, the halo and the ability card are still the first set:
+// the outer column as in the mockup. The turn halo is Tom's own picture, drawn on the floor (turnhalo1). The flavor icons and the ability card are still the first set:
 // art/ui/radial/ (cut from Tom's pictures in art/raw/ui-radial/ by tools/radial/cut_assets.py). Every rule and number comes from the deck
 // (B3.deck, engine/b3-deck.js) and the preview (b3Preview); nothing here changes a rule.
 
@@ -69,9 +69,25 @@ function b3RadEl() {
   if(!el) { el=document.createElement('div'); el.id='b3-rad'; bar.appendChild(el); b3rWireHold(el); b3rPreload(); }
   return el;
 }
-function b3RadHide() { const el=$('b3-rad'); if(el&&el.innerHTML) { el.innerHTML=''; el.className=''; } B3RAD.shownFor=null; B3RAD.peek=null; }
+function b3RadHide() { const el=$('b3-rad'); if(el&&el.innerHTML) { el.innerHTML=''; el.className=''; } B3RAD.shownFor=null; B3RAD.peek=null; B3RAD.halo=null; }
+// turnhalo1 (Tom 12-05 14:06: "use this for the active characters turn instead of the halo you currently have. also all characters should overlay the hero
+// - you incorrectly currently have it as a top layer"): Tom's gold halo (art/ui/radial3/turn-halo.webp, tools/radial/bake_v3.py) under the acting member's feet.
+// It is drawn on the battle canvas right after the floor hazards and before any monster or member (b3Draw, engine/b3-play.js), so every character stands on it.
+// Its place is worked out here in design px from the member's box and turned into canvas units through the two elements' screen boxes.
+const B3R_HALO=new Image(); B3R_HALO.src='art/ui/radial3/turn-halo.webp?v=turnhalo1';
+function b3rPlaceHalo(u,fa,g) {
+  const cv=typeof fightCtx!=='undefined'&&fightCtx&&fightCtx.canvas,bar=$('b3-bar'); B3RAD.halo=null; if(!cv||!bar) return;
+  const C=cv.getBoundingClientRect(),Bb=bar.getBoundingClientRect(); if(!C.width||!C.height) return;
+  const z=g.z||1,w=fa.w*2.2,h=w*B3R_HALO_AR,sx=576/C.width,sy=324/C.height;
+  B3RAD.halo={key:u.key,x:(Bb.left+(fa.cx-w/2)*z-C.left)*sx,y:(Bb.top+(fa.feet-h*.52)*z-C.top)*sy,w:w*z*sx,h:h*z*sy};
+}
+const B3R_HALO_AR=233/640;   // the baked picture's height over its width
+function b3rDrawHalo(t) {
+  const H=B3RAD.halo; if(!H||!B3.active||battle.state!=='command'||!B3.actor||H.key!==B3.actor.key||!B3R_HALO.complete||!B3R_HALO.naturalWidth) return;
+  const sm=gfx.imageSmoothingEnabled; gfx.save(); gfx.imageSmoothingEnabled=true; gfx.globalAlpha=.82+.18*Math.sin(t*3.4); gfx.drawImage(B3R_HALO,H.x,H.y,H.w,H.h); gfx.restore(); gfx.imageSmoothingEnabled=sm;
+}
 // Every graphic of the menu is asked for once, when the menu is first made, so no pill or card is drawn before its picture has arrived.
-const B3R_FILES=['halo','card-frame','card-well','card-divider','card-gold','card-over','card-bolt','fl-clobber','fl-sizzle','fl-drench','fl-razzle','fl-racket','fl-support','fl-heal'];
+const B3R_FILES=['card-frame','card-well','card-divider','card-gold','card-over','card-bolt','fl-clobber','fl-sizzle','fl-drench','fl-razzle','fl-racket','fl-support','fl-heal'];
 const B3R3_FILES=['header-turn','ic-back','ic-chevron','ic-abilities','ic-combo','ic-items','ic-guard','ic-escape','ic-racket','ic-razzle','ic-burst','ic-heart','tile-normal','tile-basic','tile-disabled','tile-top','well-slot','well-split-a','well-split-b','well-divider','header','star-on','star-off','chip-back','chip-overpep','bracket-long','bracket-short'];
 function b3rPreload() { B3RAD.pre=B3R_FILES.map(f=>{ const im=new Image(); im.src=b3rImg(f); return im; }).concat(B3R3_FILES.map(f=>{ const im=new Image(); im.src=b3r3Img(f); return im; })); }
 // Tap and hold: a press on a move pill that lasts B3RAD_HOLD ms (and does not slide away) opens its card; the click that follows that press is swallowed.
@@ -221,7 +237,8 @@ function b3RenderRadial(g) {
   const cols=cmd?[{side:'inner',head:{turn:true,u},rows:B3_CMD.map((k,i)=>({cmd:k,ci:i}))}]:b3rColumns(u),P=B3RAD;
   const top=g.TB+P.TT+6,bottom=g.cards.y-8,cy=Math.max(top+P.HH+120,Math.min(bottom-120,fa.y+fa.h*.42));
   const xr0=fa.x-30;   // the inner column's right edge at the bow's middle
-  let h='<div class="halo" style="left:'+(fa.cx-fa.w*1.05)+'px;top:'+(fa.feet-fa.w*.42)+'px;width:'+(fa.w*2.1)+'px;height:'+(fa.w*.84)+'px"></div>';
+  b3rPlaceHalo(u,fa,g);   // turnhalo1: the turn halo is drawn on the floor by the canvas, under every character
+  let h='';
   const lay=[];
   cols.forEach((C,ci)=>{
     const R=P.R+ci*(P.PW+P.CG),xr=xr0-ci*(P.PW+P.CG),n=C.rows.length;
