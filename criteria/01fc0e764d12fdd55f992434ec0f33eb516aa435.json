@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is there exactly one single object visible?",
+  "Is the object a fort built from sofa cushions and blankets with an arched doorway?",
+  "Is there a flag on top of the fort?",
+  "Are there exactly two small stuffed lamb toys looking out from the tower?",
+  "Is the fort seen from the front?",
+  "Does the fort fill about 80 percent of the picture width?",
+  "Is the fort centered with a clear margin around it and fully inside the picture?",
+  "Are the colors of the fort cozy?",
+  "Are there no people visible in or on the fort?",
+  "Are there no ground, floor, or shadow visible?"
+ ]
+}

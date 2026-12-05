@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is the image a grid of exactly 4 columns by 2 rows of equal square cells?",
+  "Is each of the 8 animation frames centered in its own cell on the same center point?",
+  "Does frame 1 show only a small bright pink point?",
+  "Does frame 2 show one thin glowing ring spreading out?",
+  "Does frame 3 show three nested round shock rings of hot pink and white light filling about 70 percent of the cell as the strongest frame?",
+  "Does frame 4 show rings that are wider and thinner than in frame 3?",
+  "Does frame 5 show rings that are large and faint?",
+  "Does frame 6 show a ghost of two rings?",
+  "Does frame 7 show one very faint ring?",
+  "Does frame 8 show almost nothing but a faint pink haze?"
+ ]
+}

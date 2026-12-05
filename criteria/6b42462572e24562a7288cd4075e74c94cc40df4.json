@@ -1,0 +1,13 @@
+{
+ "requirements": [
+  "Is there exactly one big melty chocolate splat as the only object in the picture?",
+  "Is the chocolate splat a round glossy puddle of dark brown melted chocolate?",
+  "Does the chocolate splat have thick drips?",
+  "Are there a few round chocolate squares and crumbs flying outward from the middle of the splat?",
+  "Are there exactly three soft curls of white steam rising from the top of the splat?",
+  "Is the splat seen from the front?",
+  "Is the splat and its steam centered in the picture?",
+  "Is there a wide empty margin on every side around the splat and steam?",
+  "Does the splat have only brown shades with no pink or purple shades visible?"
+ ]
+}

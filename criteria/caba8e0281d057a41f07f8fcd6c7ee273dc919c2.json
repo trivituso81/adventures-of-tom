@@ -1,0 +1,11 @@
+{
+ "requirements": [
+  "Is there exactly one teal kettlebell shown?",
+  "Is a bright pink sweatband looped over the kettlebell's handle?",
+  "Is the kettlebell complete and centered?",
+  "Does the kettlebell fill about 75 percent of the picture?",
+  "Is there at least 12 percent empty margin on every side around the kettlebell?",
+  "Is only the kettlebell and sweatband visible with no other objects?",
+  "Are there no people or hands visible?"
+ ]
+}

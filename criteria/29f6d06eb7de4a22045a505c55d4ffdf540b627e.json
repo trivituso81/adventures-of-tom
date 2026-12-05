@@ -1,0 +1,11 @@
+{
+ "requirements": [
+  "Is there exactly one chunky video game controller shown?",
+  "Is the video game controller centered in the picture?",
+  "Does the video game controller fill about 75 percent of the picture?",
+  "Is there at least 12 percent empty margin on every side around the controller?",
+  "Does the controller have a plus-shaped direction pad?",
+  "Does the controller have four round colored buttons?",
+  "Is the controller a plain shell with no logo?"
+ ]
+}

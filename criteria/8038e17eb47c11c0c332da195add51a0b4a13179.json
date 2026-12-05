@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is there exactly one wide horizontal banner image?",
+  "Does the dog occupy the right third of the image?",
+  "Is the dog shown from the front with head and front paws visible?",
+  "Is the dog facing directly toward the viewer?",
+  "Are the dog's front paws raised up?",
+  "Is the dog's mouth open in a happy bark?",
+  "Are the dog's ears perked up?",
+  "Does the dog's face exactly match the attached reference picture?",
+  "Does the dog's fur and markings exactly match the attached reference picture?",
+  "Does the dog's painted style exactly match the attached reference picture?"
+ ]
+}

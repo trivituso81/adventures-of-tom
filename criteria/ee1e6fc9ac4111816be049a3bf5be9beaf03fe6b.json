@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is there exactly one airport gate podium visible?",
+  "Is the podium a tall narrow lectern of charcoal gray?",
+  "Does it have a slanted top?",
+  "Is there a small softly glowing blue screen set into the slanted top?",
+  "Is there a thin silver gooseneck microphone curving up from the top edge?",
+  "Does it have a plain navy front panel with one thin gold stripe across it?",
+  "Is the podium seen from the side facing left?",
+  "Is the podium standing upright on its own with the slanted top and microphone pointing toward the left edge of the picture?",
+  "Is the whole object centered with a wide empty margin on every side?",
+  "Are there no people, hands, or logos anywhere?"
+ ]
+}

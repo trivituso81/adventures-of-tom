@@ -1,0 +1,10 @@
+{
+ "requirements": [
+  "Is there exactly one complete handmade speckled clay vase centered in the image?",
+  "Does the vase fill about 75 percent of the picture?",
+  "Is there at least 12 percent empty margin on every side around the vase?",
+  "Is the vase shown as a single bold object with a clear silhouette?",
+  "Does the vase have a thick blue glaze visibly dripping down from its rim?",
+  "Is the image exactly one single icon picture with nothing else present?"
+ ]
+}

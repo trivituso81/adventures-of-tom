@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is the image of a sleek black luxury SUV with tinted windows and polished silver wheels matching the reference car?",
+  "Is the car shown from a three-quarter front view with the front facing the viewer and turned toward the left?",
+  "Are both headlights switched on and visible as bright white lamps?",
+  "Are the front wheels turned a little toward the left as if the car is steering?",
+  "Is the car centered with a wide empty margin on every side?",
+  "Are there no people visible anywhere in the image?",
+  "Is nobody visible inside the car?",
+  "Are there no hands visible in the image?",
+  "Are there no logos or badges visible on the car?",
+  "Is there no license plate visible on the car?"
+ ]
+}

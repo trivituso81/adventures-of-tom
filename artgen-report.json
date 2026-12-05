@@ -1,0 +1,97 @@
+{
+ "card": "t-milertransferpics",
+ "auto": false,
+ "approved": [],
+ "held": [],
+ "state": "done",
+ "estimate": 0.18,
+ "cap": 1.0,
+ "dry_run": false,
+ "made": [
+  "stage-tom-airstairs",
+  "stage-tom-porschefront",
+  "stage-tom-porscheopen",
+  "stage-tom-redcarpet"
+ ],
+ "already": [],
+ "skipped": [],
+ "failed": [],
+ "spent": 0.21,
+ "svc": {
+  "stage-tom-airstairs": "xai",
+  "stage-tom-porschefront": "xai",
+  "stage-tom-porscheopen": "xai",
+  "stage-tom-redcarpet": "xai"
+ },
+ "qa": {
+  "stage-tom-airstairs": {
+   "file": "results/stage-tom-airstairs/20261205T104606.png",
+   "yes": 12,
+   "of": 13,
+   "failed": [
+    {
+     "id": "f_paint",
+     "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+     "why": "Has visible thick black outlines, not purely soft painted."
+    }
+   ]
+  },
+  "stage-tom-porschefront": {
+   "file": "results/stage-tom-porschefront/20261205T104616.png",
+   "yes": 13,
+   "of": 15,
+   "failed": [
+    {
+     "id": "f_text",
+     "q": "Is the picture free of letters, words, numbers, watermarks and signatures that the prompt does not ask for?",
+     "why": "Small Porsche badge visible on hood."
+    },
+    {
+     "id": "p9",
+     "q": "Are there no logos or badges visible on the car?",
+     "why": "Porsche badge logo on hood."
+    }
+   ]
+  },
+  "stage-tom-porscheopen": {
+   "file": "results/stage-tom-porscheopen/20261205T104621.png",
+   "yes": 11,
+   "of": 15,
+   "failed": [
+    {
+     "id": "f_paint",
+     "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+     "why": "Thick black outlines visible, not smooth soft shading."
+    },
+    {
+     "id": "p1",
+     "q": "Is the black car exactly the same as in the reference picture?",
+     "why": "Car body and details differ from reference."
+    },
+    {
+     "id": "p4",
+     "q": "Is the car the same size and in the same place as in the reference?",
+     "why": "Different size and position vs reference."
+    },
+    {
+     "id": "p8",
+     "q": "Are the tinted windows, polished silver wheels, and headlights switched on exactly as in the reference?",
+     "why": "Headlights not switched on, other details differ."
+    }
+   ]
+  },
+  "stage-tom-redcarpet": {
+   "file": "results/stage-tom-redcarpet/20261205T104624.png",
+   "yes": 11,
+   "of": 12,
+   "failed": [
+    {
+     "id": "f_paint",
+     "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+     "why": "Appears as a digital render, not hand-painted with soft shading"
+    }
+   ]
+  }
+ },
+ "stopped": []
+}

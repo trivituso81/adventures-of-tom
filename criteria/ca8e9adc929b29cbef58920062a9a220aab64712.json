@@ -1,0 +1,12 @@
+{
+ "requirements": [
+  "Is there exactly one single Nerds candy pebble shown?",
+  "Is the candy small, lumpy and nugget-shaped?",
+  "Is the candy colored pale grey-white?",
+  "Does the candy have a speckled sugar crust?",
+  "Are a few glittering sugar crystals visible on the candy?",
+  "Is the candy viewed from slightly above and flat to the viewer?",
+  "Is the whole candy centered in the picture?",
+  "Is there a wide empty margin on every side around the candy?"
+ ]
+}

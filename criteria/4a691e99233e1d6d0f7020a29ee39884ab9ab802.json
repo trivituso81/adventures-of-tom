@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is the image a grid of exactly 4 columns by 2 rows of equal square cells?",
+  "Is every frame centered in its own cell with nothing touching any cell edge?",
+  "Does cell 1 show a wide horizontal cone of cool white LED headlight beam that is narrow and bright at one end and widens and fades at the other?",
+  "Does cell 2 show the same headlight beam but a little brighter with a faint shimmer inside it?",
+  "Does cell 3 show a soft bright white-blue glare with four long thin rays?",
+  "Does cell 4 show a small tight puff of pale warm cream road dust?",
+  "Does cell 5 show a larger swirl of pale warm cream dust with one thin loose ring?",
+  "Does cell 6 show the biggest wide soft swirl of pale warm cream dust with two thin rings?",
+  "Does cell 7 show thinner and more broken pale warm cream dust?",
+  "Does cell 8 show almost gone pale warm cream dust as a few drifting specks?"
+ ]
+}

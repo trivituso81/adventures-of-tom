@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is the image exactly a grid of 4 columns by 2 rows of equal square cells?",
+  "Is there a faint ring of gold light in the first frame?",
+  "Is there a thin glowing dome in the second frame?",
+  "Is the third frame the strongest with a large glowing dome filling about 70 percent of the cell?",
+  "Is there a small ripple of light across the dome in the fourth frame?",
+  "Is there a slower ripple across the dome in the fifth frame?",
+  "Does the dome dim a little in the sixth frame?",
+  "Is the dome thin and fading in the seventh frame?",
+  "Is there a faint ring in the eighth frame?",
+  "Is every part of the effect bright with a hot bright center falling off softly to pure black at the edges?"
+ ]
+}

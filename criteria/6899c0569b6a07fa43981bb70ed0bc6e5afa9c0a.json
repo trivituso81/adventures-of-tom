@@ -1,0 +1,13 @@
+{
+ "requirements": [
+  "Is there exactly one object shown?",
+  "Is the object a small gold crown with pink gems resting on top of a white dog bone?",
+  "Is the object complete?",
+  "Is the object centered in the picture?",
+  "Does the object fill about 75 percent of the picture?",
+  "Is there at least 12 percent empty margin on every side around the object?",
+  "Are there no people or hands visible?",
+  "Are there no words, letters, numbers or print visible anywhere?",
+  "Are there no real brands, logos or copyrighted characters visible?"
+ ]
+}

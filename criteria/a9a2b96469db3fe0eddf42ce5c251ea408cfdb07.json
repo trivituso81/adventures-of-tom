@@ -1,0 +1,11 @@
+{
+ "requirements": [
+  "Is there exactly one complete heavy iron ring holding a bunch of big old brass keys centered in the image?",
+  "Does the object fill about 75 percent of the picture?",
+  "Is there at least 12 percent empty margin on every side around the object?",
+  "Is only the single object shown with nothing else visible?",
+  "Are there no people or hands depicted?",
+  "Are there no words, letters, numbers, or print anywhere?",
+  "Are there no real brands, logos, or copyrighted characters present?"
+ ]
+}

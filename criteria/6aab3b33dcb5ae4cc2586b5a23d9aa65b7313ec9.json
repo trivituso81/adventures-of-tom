@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is there exactly one scoop of ice cream in the picture?",
+  "Is the ice cream chunky and sculpted in shape?",
+  "Does the ice cream have colorful rainbow jimmies?",
+  "Does the ice cream have pink frosting swirls?",
+  "Does the ice cream have curly ridges along its bottom edge?",
+  "Is the ice cream viewed directly from the front?",
+  "Is the entire scoop of ice cream centered in the frame?",
+  "Is there a wide empty margin on every side of the ice cream?",
+  "Is there no cone present?",
+  "Is there no bowl present?"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is there exactly one object shown?",
+  "Is the object a claw hammer standing on its head on top of a plain red metal toolbox?",
+  "Is the object complete and centered?",
+  "Does the object fill about 75 percent of the picture?",
+  "Is there at least 12 percent empty margin on every side around the object?",
+  "Is the hammer standing on its head?",
+  "Is the toolbox a plain red metal toolbox?",
+  "Are there no people or hands visible?",
+  "Are there no words, letters, numbers or print visible anywhere?",
+  "Are there no real brands, logos or copyrighted characters visible?"
+ ]
+}

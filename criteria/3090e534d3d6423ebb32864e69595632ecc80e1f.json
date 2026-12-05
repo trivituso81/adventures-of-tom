@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is the black car exactly the same as in the reference picture?",
+  "Is the car viewed exactly from the side with the front facing left?",
+  "Are both wheels resting on one level line?",
+  "Is the car the same size and in the same place as in the reference?",
+  "Is the rear door nearest the viewer swung wide open hinged at its front edge and standing out toward the viewer at an angle?",
+  "Is the dark interior and a tan leather back seat visible through the open door?",
+  "Is a small white card reading TOM propped inside the window of the open door?",
+  "Are the tinted windows, polished silver wheels, and headlights switched on exactly as in the reference?",
+  "Is the car shown with no people inside or around it?",
+  "Are there no shadows, no floor, and no light beams or glow around the car?"
+ ]
+}

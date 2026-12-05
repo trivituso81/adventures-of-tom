@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is there exactly one picture showing three Nerds candy pieces?",
+  "Are the three candies arranged in a row side by side?",
+  "Are the three candies far apart from each other?",
+  "Are all three candies the same size?",
+  "Is the left candy deep violet-blue?",
+  "Is the middle candy strong strawberry red?",
+  "Is the right candy bright lemon yellow?",
+  "Are the three candies seen from slightly above and flat to the viewer?",
+  "Do the three candies sit on one level line?",
+  "Do the three candies have wide empty gaps between them and wide empty margins around them?"
+ ]
+}

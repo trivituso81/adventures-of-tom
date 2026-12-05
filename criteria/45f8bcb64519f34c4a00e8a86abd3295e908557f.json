@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is the image a grid of exactly 4 columns by 2 rows of equal square cells?",
+  "Is the effect shown as exactly eight animation frames in reading order row by row?",
+  "Does frame 1 show only a small hot orange glow centered in its cell?",
+  "Does frame 2 show a rolling wave of heat shimmer in orange and gold with a few embers centered in its cell?",
+  "Does frame 3 show a wide rolling wave of glowing orange and yellow heat with curling tongues of flame light and many bright glowing embers filling about 70 percent of the cell?",
+  "Does frame 4 show the wave rolling on and thinning with embers rising, centered in its cell?",
+  "Does frame 5 show a lower red-orange glow with embers drifting up, centered in its cell?",
+  "Does frame 6 show a dim ember bed glow with a few rising embers, centered in its cell?",
+  "Does frame 7 show a few embers fading, centered in its cell?",
+  "Does frame 8 show two or three last embers, centered in its cell?"
+ ]
+}

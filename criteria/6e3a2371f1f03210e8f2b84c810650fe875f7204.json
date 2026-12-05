@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is there exactly one object shown?",
+  "Is the object a pink whoopee cushion?",
+  "Is the whoopee cushion puffed up and round?",
+  "Is the little nozzle of the whoopee cushion positioned at the front?",
+  "Is the object complete and centered?",
+  "Does the object fill about 75 percent of the picture?",
+  "Is there at least 12 percent empty margin on every side?",
+  "Is the object shown as a single bold shape with a clear silhouette?",
+  "Does the image contain no people?",
+  "Does the image contain no hands?"
+ ]
+}

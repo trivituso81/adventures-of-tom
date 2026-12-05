@@ -1,0 +1,12 @@
+{
+ "requirements": [
+  "Is there exactly one complete centered object filling about 75 percent of the picture?",
+  "Is the object an artist's wooden paint palette?",
+  "Are there bright dabs of paint on the palette?",
+  "Is a paintbrush resting across the palette?",
+  "Are a few rhinestones sparkling on the palette's edge?",
+  "Is the object shown with at least 12 percent empty margin on every side?",
+  "Does the picture contain no people or hands?",
+  "Is only the single requested object shown with nothing else present?"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is the image exactly a grid of 4 columns by 2 rows of equal square cells?",
+  "Is the image filled with a flat pure black background with nothing between the cells?",
+  "Does frame 1 show one whole glowing round teal bead?",
+  "Does frame 2 show a bright crack of light across the bead?",
+  "Does frame 3 show the bead bursting into many sharp glowing teal and white shards with a flash of light at the center filling about 70 percent of the cell?",
+  "Does frame 4 show the shards spread outward and spinning?",
+  "Does frame 5 show the shards larger apart and dimmer?",
+  "Does frame 6 show a few shards drifting with a thin teal glow?",
+  "Does frame 7 show a few tiny glints?",
+  "Does frame 8 show one or two glints?"
+ ]
+}

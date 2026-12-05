@@ -1,0 +1,10 @@
+{
+ "requirements": [
+  "Is there exactly one complete red dog leash curled into the shape of a heart?",
+  "Is the dog leash clip positioned at the bottom of the heart shape?",
+  "Is the dog leash the only object shown with nothing else present?",
+  "Does the dog leash fill about 75 percent of the picture?",
+  "Is there at least 12 percent empty margin on every side around the object?",
+  "Is the dog leash centered in the picture?"
+ ]
+}

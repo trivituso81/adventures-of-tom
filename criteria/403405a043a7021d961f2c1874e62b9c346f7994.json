@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is the image a single wide 16:9 landscape picture showing a mossy woodland pond scene in the afternoon?",
+  "Does the top third of the image consist of a narrow strip of still dark-green pond water containing lily pads, a few white water lilies, and one long mossy log?",
+  "Are there mossy boulders, ferns, and old twisted oaks visible on the far shore of the pond?",
+  "Does the very top edge of the image show a calm plain band of leafy green canopy with small patches of pale sky and warm sunlight filtering through?",
+  "Is there one straight level ground line running horizontally across the entire picture approximately one third of the way down from the top?",
+  "Does the pond's near bank along the ground line feature soft moss with reed and cattail tufts?",
+  "Do the bottom two thirds of the image depict a wide forest clearing of packed brown earth and soft green moss that appears solid, open, flat, and walkable from edge to edge?",
+  "Is the ground in the bottom two thirds evenly lit with mid brightness and a gentle low-contrast texture?",
+  "Is there a thin slightly darker fringe of moss and small ferns along the bottom edge of the image?",
+  "Does the main landmark sit near the middle of the image with all important elements contained inside the middle 70 percent of the width?"
+ ]
+}

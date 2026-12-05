@@ -1,0 +1,12 @@
+{
+ "requirements": [
+  "Is there exactly one tan leather weekender travel bag shown?",
+  "Does the bag have brown handles?",
+  "Does the bag have a brass buckle strap?",
+  "Is the bag standing upright?",
+  "Is the bag seen from the side facing left?",
+  "Is the bag standing on its own?",
+  "Is the whole bag centered in the picture?",
+  "Is there a wide empty margin on every side of the bag?"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is the image exactly one grid of 4 columns by 2 rows of equal square cells?",
+  "Are there exactly eight animation frames of a purple electricity bolt with glitter shown in reading order?",
+  "Is frame 1 a small violet spark centered in its cell?",
+  "Is frame 2 a jagged purple-white arc forming with tiny glitter centered in its cell?",
+  "Is frame 3 a bright jagged forked bolt of violet and white lightning with soft glowing branches and a spray of glitter that fills about 70 percent of its cell?",
+  "Is frame 4 a thinner flickering bolt with falling glitter centered in its cell?",
+  "Is frame 5 a faint broken arc with drifting glitter centered in its cell?",
+  "Is frame 6 a ghost of the bolt with a few glitter specks centered in its cell?",
+  "Is frame 7 a few sparkling specks centered in its cell?",
+  "Is frame 8 one or two specks centered in its cell?"
+ ]
+}

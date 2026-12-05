@@ -1,0 +1,10 @@
+{
+ "requirements": [
+  "Is there exactly one object shown?",
+  "Is the object a wooden spoon resting across the top of a warm golden apple muffin?",
+  "Is the object complete and centered?",
+  "Does the object fill about 75 percent of the picture?",
+  "Is there at least 12 percent empty margin on every side?",
+  "Is there nothing else in the picture besides the one object?"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "requirements": [
+  "Is there exactly one single object shown with nothing else?",
+  "Are there three weathered wooden pier pilings with rope?",
+  "Is a huge friendly striped sea fish leaping out of the water behind the pilings?",
+  "Is the fish seen from the side with shining scales?",
+  "Does the object fill about 80 percent of the picture width?",
+  "Is the object centered with a clear margin and fully inside the picture?",
+  "Are there no people visible?",
+  "Is there no ground, floor or shadow visible?",
+  "Is there no scenery visible?"
+ ]
+}

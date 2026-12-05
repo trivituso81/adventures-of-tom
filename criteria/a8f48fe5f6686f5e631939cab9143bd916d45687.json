@@ -1,0 +1,12 @@
+{
+ "requirements": [
+  "Is there exactly one object visible in the image?",
+  "Is the object a tall black stage lighting stand with three round spotlights and two big camera flash units?",
+  "Are all five lights (three spotlights and two flash units) switched on with visibly glowing lenses?",
+  "Is the object shown from the front view?",
+  "Does the object fill about 80 percent of the picture width?",
+  "Is the object complete and fully inside the picture with a clear margin around it?",
+  "Are there no people, ground, floor, shadow or scenery visible?",
+  "Is the object free of any logo, brand, lettering or numbers?"
+ ]
+}

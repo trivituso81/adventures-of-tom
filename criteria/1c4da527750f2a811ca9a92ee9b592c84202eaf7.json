@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is there exactly one spray bottle of blue glass cleaner visible?",
+  "Does the spray bottle have a white trigger?",
+  "Does the spray bottle have a plain label?",
+  "Are there a few sparkles beside the nozzle?",
+  "Is the object complete and centered?",
+  "Does the object fill about 75 percent of the picture?",
+  "Is there at least 12 percent empty margin on every side?",
+  "Is there only one single object shown with nothing else?",
+  "Are there no people or hands visible?",
+  "Are there no real brands, logos or copyrighted characters?"
+ ]
+}

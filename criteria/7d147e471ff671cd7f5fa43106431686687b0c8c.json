@@ -1,0 +1,10 @@
+{
+ "requirements": [
+  "Is there exactly one single centered object filling about 75 percent of the picture?",
+  "Is the object a white nurse's cap?",
+  "Is there a small red heart on the front of the cap?",
+  "Is the nurse's cap shown as a complete object with a clear silhouette?",
+  "Is the entire object visible without any cropping?",
+  "Is there at least 12 percent empty margin on every side around the object?"
+ ]
+}

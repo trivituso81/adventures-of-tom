@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is there exactly one image showing a grid of 4 columns by 2 rows of equal square cells?",
+  "Is the glowing lava-light patch centered in each of its 8 cells on the same center point?",
+  "Does nothing in any frame touch a cell edge?",
+  "Is the patch in frame 1 a small glowing patch?",
+  "Does the patch in frame 2 spread wider than in frame 1?",
+  "Is frame 3 the strongest and widest flat oval patch filling about 70 percent of the cell?",
+  "Does frame 4 show the patch pulsing brighter at its cracks?",
+  "Does frame 5 show the patch dimming a little with bubbles popping?",
+  "Does frame 6 show the patch pulsing again?",
+  "Does frame 8 show only a dim glow?"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is there exactly one silver and red modern commuter train car shown from the side?",
+  "Does the train car have large windows?",
+  "Are the train wheels shown resting on a flat line?",
+  "Is the train car's headlight turned on?",
+  "Is the train car free of any logos, brands, lettering or numbers?",
+  "Is the train car empty with no people in it or on it?",
+  "Is the train car centered in the image?",
+  "Is the train car shown completely with a clear margin around it?",
+  "Does the train car fill about 80 percent of the picture width?",
+  "Is there no ground, floor, shadow or scenery visible?"
+ ]
+}

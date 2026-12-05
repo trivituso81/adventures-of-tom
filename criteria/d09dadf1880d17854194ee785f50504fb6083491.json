@@ -1,0 +1,13 @@
+{
+ "requirements": [
+  "Is there exactly one white driverless electric SUV visible?",
+  "Is the SUV seen from the side with its nose facing one direction?",
+  "Is there a small spinning sensor dome on the SUV's roof?",
+  "Is there a faint blue glow at the SUV's sensors?",
+  "Does the SUV have no logo, brand, lettering or numbers?",
+  "Is the SUV empty with nobody in it or on it?",
+  "Does the SUV fill about 80 percent of the picture width?",
+  "Is the SUV centered with a clear margin around it and fully inside the picture?",
+  "Are the SUV's edges crisp and clean?"
+ ]
+}

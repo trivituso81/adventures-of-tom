@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is there exactly one big round 'no flying' sign visible?",
+  "Is the sign composed of a thick bright red ring with a wide red diagonal slash from upper left to lower right over a white circle?",
+  "Is there a simple black airplane seen from above positioned in the middle of the white circle?",
+  "Does the red slash pass across the airplane?",
+  "Does the sign look like a freshly stamped rubber stamp with a few small worn gaps in the red and a slightly rough edge?",
+  "Is there a soft white outer glow around the sign?",
+  "Is the sign seen straight from the front, flat, and perfectly round?",
+  "Is the whole graphic centered with a wide empty margin on every side?",
+  "Is there no shadow visible anywhere?",
+  "Are there no people, hands, logos, badges, or any other objects besides the single sign?"
+ ]
+}

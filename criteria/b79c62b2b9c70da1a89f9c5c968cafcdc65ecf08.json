@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is the image exactly one grid of 4 columns by 2 rows of equal square cells in reading order?",
+  "Does the water effect in each frame appear centered in its cell with nothing touching the cell edges?",
+  "Is the water pale cool blue and white only with sharp glassy highlights and no dark blue or grey anywhere?",
+  "Is every part of the water bright with a hot bright center that falls off softly to pure black at the edges?",
+  "Does frame 1 show a small bright burst of water leaving the center with a few droplets?",
+  "Does frame 2 show a fan of water spraying outward and upward with a bright rim of light on its edge and glossy round droplets?",
+  "Does frame 3 show a wide crown-shaped splash filling about 70 percent of the cell with sheets of pale translucent water, bright white highlights, foam, many glossy droplets of different sizes, and light mist?",
+  "Does frame 4 show the crown collapsing outward with droplets arcing up and out?",
+  "Does frame 5 show droplets arcing downward with a thin veil of mist?",
+  "Does frame 6 show droplets falling with a thin flat ring of ripples starting to spread along the bottom?"
+ ]
+}

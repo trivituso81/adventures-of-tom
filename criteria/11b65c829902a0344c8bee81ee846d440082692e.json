@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is the image a single grid with exactly 4 columns and 2 rows of equal square cells?",
+  "Are the 8 explosion frames arranged in reading order from left to right then top to bottom?",
+  "Is frame 1 a small white-yellow flash centered in its cell?",
+  "Is frame 2 a bright round cream and yellow blast centered in its cell?",
+  "Is frame 3 a big round fiery pop with white core, yellow and orange colors, puffy glowing edges and a ring of small bright sparks filling about 70 percent of the cell?",
+  "Is frame 4 an expanding and cooling orange fireball with flying sparks centered in its cell?",
+  "Is frame 5 a large fading orange puff with trailing sparks centered in its cell?",
+  "Is frame 6 a thin ghost puff with slow sparks centered in its cell?",
+  "Is frame 7 a few embers centered in its cell?",
+  "Is frame 8 one or two embers centered in its cell?"
+ ]
+}

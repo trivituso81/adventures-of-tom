@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is there exactly one single object visible?",
+  "Is the object a long wooden family dinner table?",
+  "Is the table set with plates, a roast, bowls of food and candles?",
+  "Are there exactly eight empty wooden chairs around the table?",
+  "Is the table seen from the side?",
+  "Does the table fill about 80 percent of the picture width?",
+  "Is the table centered with a clear margin around it?",
+  "Is the entire object fully inside the picture with crisp clean edges?",
+  "Is there no ground, floor or shadow visible?",
+  "Are there no people visible in or on the table?"
+ ]
+}

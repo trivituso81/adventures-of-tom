@@ -1,0 +1,11 @@
+{
+ "requirements": [
+  "Is there exactly one shiny red hot chili pepper shown?",
+  "Does the chili pepper have a green stem?",
+  "Is there a small flame curling off the tip of the chili pepper?",
+  "Is the chili pepper the only object in the image?",
+  "Is the chili pepper complete and centered?",
+  "Does the chili pepper fill about 75 percent of the picture?",
+  "Is there at least 12 percent empty margin on every side around the chili pepper?"
+ ]
+}

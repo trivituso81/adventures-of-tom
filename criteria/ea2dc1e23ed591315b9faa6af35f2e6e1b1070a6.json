@@ -1,0 +1,11 @@
+{
+ "requirements": [
+  "Is there exactly one long straight plush red carpet runner shown?",
+  "Does the carpet have a thin gold trim along both long edges?",
+  "Is the carpet laid completely flat on the ground with no folds?",
+  "Is the carpet viewed from the side and a little above?",
+  "Does the top of the carpet appear as one long thin red band of constant width running from near the left edge to near the right edge?",
+  "Are both ends of the carpet cut straight with no rolled end visible?",
+  "Is the carpet centered in the picture with an empty margin on every side?"
+ ]
+}

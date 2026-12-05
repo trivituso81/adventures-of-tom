@@ -1,0 +1,13 @@
+{
+ "requirements": [
+  "Is there exactly one single object visible in the image?",
+  "Is the object a giant classic gamepad shown from above and slightly in front?",
+  "Does the gamepad have a cross-shaped direction pad?",
+  "Does the gamepad have exactly two round buttons and two small pill-shaped buttons?",
+  "Is the gamepad made of dark grey plastic with red buttons?",
+  "Are all buttons completely blank with no symbols, letters, numbers, logos or branding?",
+  "Does the gamepad fill about 80 percent of the picture width while remaining fully inside with a clear margin around it?",
+  "Is the gamepad lying flat?",
+  "Is the image free of any people, ground, floor, shadow or scenery?"
+ ]
+}

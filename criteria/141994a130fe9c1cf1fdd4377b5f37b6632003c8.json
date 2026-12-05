@@ -1,0 +1,12 @@
+{
+ "requirements": [
+  "Is there exactly one single centered object filling about 75 percent of the picture with at least 12 percent empty margin on every side?",
+  "Is the object a pair of pink ballet slippers tied together by their long satin ribbons?",
+  "Is the object shown as one bold complete shape with a clear silhouette that would read at a glance if the icon were 40 pixels wide?",
+  "Is only the one requested object shown with nothing else present?",
+  "Are there no people or hands visible in the image?",
+  "Is the entire object shown completely rather than cropped?",
+  "Are the ballet slippers shown as a single pair tied together by the ribbons?",
+  "Is the object positioned in the center of the image?"
+ ]
+}

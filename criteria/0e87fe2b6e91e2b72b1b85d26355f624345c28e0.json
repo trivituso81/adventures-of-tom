@@ -1,0 +1,13 @@
+{
+ "requirements": [
+  "Is there exactly one complete lollipop shown?",
+  "Is the lollipop centered in the image?",
+  "Does the lollipop fill about 75 percent of the picture?",
+  "Is there at least 12 percent empty margin on every side around the lollipop?",
+  "Is the lollipop a big round shape with a rainbow swirl pattern?",
+  "Does the lollipop have a white stick?",
+  "Is the entire object shown as a single bold form with a clear silhouette?",
+  "Are there no people or hands visible anywhere?",
+  "Are there no words, letters, numbers, brands or logos present?"
+ ]
+}

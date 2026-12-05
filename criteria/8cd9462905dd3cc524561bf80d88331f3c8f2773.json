@@ -1,0 +1,10 @@
+{
+ "requirements": [
+  "Is there exactly one small silver passenger jet shown from the side?",
+  "Is the jet's nose tilted upward as if climbing?",
+  "Is there a little puff of cloud visible under one wing?",
+  "Is the jet the single complete object centered in the image?",
+  "Does the jet fill about 75 percent of the picture area?",
+  "Is there at least 12 percent empty margin on every side around the jet?"
+ ]
+}

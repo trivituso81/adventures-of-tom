@@ -1,0 +1,11 @@
+{
+ "requirements": [
+  "Is there exactly one single object visible in the image?",
+  "Is the object a big black stadium video screen in a thick frame on a steel stand seen from the front?",
+  "Does the screen show only a soft blue glow and a replay arrow shape with no letters or numbers?",
+  "Does the object fill about 80 percent of the picture width and is it centered with a clear margin around it?",
+  "Is the object fully inside the picture with crisp clean edges?",
+  "Is the object painted with the same hand painted realistic storybook look, smooth soft shading, fine visible brush texture, rich natural color and warm golden light from the upper left as the attached battle painting?",
+  "Is there no ground, floor, shadow, people or scenery visible?"
+ ]
+}

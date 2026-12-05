@@ -1,0 +1,10 @@
+{
+ "requirements": [
+  "Is there exactly one complete round golden sourdough loaf centered in the image?",
+  "Does the loaf fill about 75 percent of the picture with at least 12 percent empty margin on every side?",
+  "Is there a deep scored cut visible across the crust of the loaf?",
+  "Is there a dusting of flour visible on top of the loaf?",
+  "Is the object shown as a single bold shape with a clear silhouette?",
+  "Is the entire object a sourdough loaf with no people or hands present?"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "requirements": [
+  "Is there exactly one complete jump rope with two wooden handles shown?",
+  "Is the jump rope coiled in a loose loop?",
+  "Is the object centered in the picture?",
+  "Does the object fill about 75 percent of the picture?",
+  "Is there at least 12 percent empty margin on every side around the object?",
+  "Is the object shown as one bold shape with a clear silhouette?",
+  "Is only the single requested object visible with nothing else added?"
+ ]
+}

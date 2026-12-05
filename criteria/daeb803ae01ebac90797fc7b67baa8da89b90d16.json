@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is the image a grid of exactly 4 columns by 2 rows of equal square cells?",
+  "Is there a small bright spark rising in the center of the first frame?",
+  "Does the second frame show a gold burst beginning in the center?",
+  "Does the third frame show the strongest big round firework burst of gold, magenta and cyan streaks and sparks with a round glowing ring of light behind it filling about 70 percent of the cell?",
+  "Does the fourth frame show the burst opening wider with streaks falling in the center?",
+  "Does the fifth frame show drooping sparkling trails in the center?",
+  "Does the sixth frame show a few falling sparks in the center?",
+  "Does the seventh frame show a few glints in the center?",
+  "Does the eighth frame show one or two glints in the center?",
+  "Are all elements made only of bright gold, magenta, cyan and white light with a hot bright center falling off softly to pure black at the edges?"
+ ]
+}

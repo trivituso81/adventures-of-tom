@@ -1,0 +1,14 @@
+{
+ "requirements": [
+  "Is the image a single wide 16:9 landscape picture?",
+  "Is the top third occupied by a still blue-green pond with a far shore showing a white church steeple near the middle, a few cottages with red and grey roofs, oaks, dark evergreens, and a big leafy oak at each outer edge whose canopy reaches the top?",
+  "Does the very top edge consist of a calm plain band of soft blue sky with a few big gentle clouds?",
+  "Is there one level ground line running straight across the whole picture approximately one third of the way down from the top?",
+  "Along the ground line at the foot of the backdrop, is there a pond's near shore with a soft grassy bank, a few cattail tufts, and a small wooden dock reaching into the water?",
+  "Do the bottom two thirds consist of a sunny meadow of short green grass with soft patches of worn sandy dirt that appears solid, open, flat, and walkable from edge to edge?",
+  "Is the ground evenly lit with mid brightness and gentle low-contrast texture?",
+  "Along the bottom edge, is there a thin slightly darker fringe of short grass and tiny wildflowers?",
+  "Does the main landmark sit near the middle of the image?",
+  "Does everything important stay inside the middle 70 percent of the width while the outer edges continue the scene?"
+ ]
+}
