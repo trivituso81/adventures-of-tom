@@ -16695,6 +16695,10 @@
      "d": "2026-12-05",
      "t": "Tom approved generating 1 picture (about $0.04).",
      "at": "2026-12-05T10:02:43.198Z"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Pictures job: made 1 picture, QA: 14 of 15. Spent about $0.05."
     }
    ],
    "gen": {
@@ -16706,10 +16710,33 @@
     "est": 0.04,
     "mode": "review",
     "run": {
-     "state": "running",
-     "at": "2026-12-05T10:02:58Z",
+     "state": "done",
+     "at": "2026-12-05T10:03:25Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47507328168",
-     "n": 1
+     "made": [
+      "stage-tom-noflying"
+     ],
+     "already": [],
+     "skipped": [],
+     "failed": [],
+     "spent": 0.05,
+     "svc": {
+      "stage-tom-noflying": "xai"
+     },
+     "qa": {
+      "stage-tom-noflying": {
+       "file": "results/stage-tom-noflying/20261205T100313.png",
+       "yes": 14,
+       "of": 15,
+       "failed": [
+        {
+         "id": "f_paint",
+         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+         "why": "Has thick black outlines and pencil texture, not smooth painted."
+        }
+       ]
+      }
+     }
     }
    }
   },
