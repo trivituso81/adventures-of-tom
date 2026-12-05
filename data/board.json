@@ -12942,7 +12942,7 @@
    "id": "c-perf-boardcheck1",
    "tag": "perfboardcheck1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Tools",
    "title": "Board check: block only on what a run changed",
    "next": "Built as perfboardcheck1: python3 tools/board_check.py --changed <board before the run> blocks only on a file that is not valid JSON, conflict markers, a duplicate id, a card the run added or changed and the pushed card; every other broken card is a WARN line. board-sync and the night report use it; plain board_check and --push are unchanged. When the build heading is on main the board job closes this card and the three cards it blocks start.",
@@ -12973,6 +12973,10 @@
     {
      "d": "2026-12-04",
      "t": "perfboardcheck1: built. Mode name: --changed <before.json>. board_test.py was stale (a Build pill link on a card In progress took the click; page unchanged, board.html not touched) plus four more stale checks, now FAILS: []. Night report cause: (1) the whole-board check ran in a folder with no board-archive.json, so cards that point at archived cards (c-startfix) were unknown ids; (2) a failing test's traceback line File \"<string>\" ... <module> put a \"<\" in the fix card prompt, read as a blank for Tom. Both fixed; the report now checks only the cards it creates. Correction to the audit: tests/<date>.json is written to branch night every night (12-04 too); what was lost is the fix cards. Measured BEFORE: board_sync_test 173 ok; night_test.py 21 ok, 3 fail; board_test.py crashed at line 240; board-sync last 100 runs (2.1 h) 31 success, 64 cancelled, 5 failure, success median 58 s, p90 105 s (audit window 21.3 h: 17 of 47 finished failed at Check the board file); night report failed 12 of 12 scheduled nights. AFTER: board_sync_test 194 ok (21 new checks); night_test.py 30 ok, 0 fail; board_test.py FAILS: []; workflow_check_test and night/rules_check pass. Run numbers after the push are measurable from the next board-sync failures and the night of 2026-12-05 (cron 11:23 UTC): python3 -I claude/perf-audit-measure.py runs board-sync.yml 100, and tests/latest.json on branch night. The full game test (smoke.py) was skipped under the rule for pushes that change only tools, workflows, docs and the board."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as perfboardcheck1: one broken card no longer stops every card move or the night's fix cards"
     }
    ],
    "after": "nothing for Tom: c-perf-triggers1",
@@ -12985,13 +12989,14 @@
     "model": "Claude Sonnet 5.5 (row C: the rule for \"what a run changed\" is not written down, the session works out the design)",
     "effort": "high (one session can hold it: board_check.py, the board-sync step, the night report and the ship check touch each other, and a weakened check would hurt Tom's flows)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-perf-boardcheck1 in data/board.json, then sections 3.3 and 3.5 of claude/perf-audit.md (the measured evidence from the audit perfaudit1; do not audit again, only re-measure what you change with python3 -I claude/perf-audit-measure.py). Your first push is the commit board: start c-perf-boardcheck1. Evidence: 17 of 47 finished board-sync runs failed at the step \"Check the board file\" in under 1 second (example run 47452755598: \"board FAIL: c-note-combos-calls: missing next\"), so one card written by a session or Tom's phone stopped every later card move; and the night report step failed in 12 of 12 scheduled nights because tools/night/report.py (around line 150) runs board_check.py on the night cards and raised \"board_check refused the night cards: ... blocks unknown id c-startfix ... the prompt has a blank\", so no night result has been written since 2026-11-21. First, python3 tools/board_test.py /tmp/board already fails on main before any change (checked 2026-12-04, with and without the audit's cards): it times out at line 240 waiting for the Copy prompt button after clicking the first ready Claude card (line 196 picks it from the board). Find out in one step whether the test is stale or the page is wrong, and fix whichever it is as the first commit, so the tests below can pass. Do, in this order. (1) Add a mode to tools/board_check.py (name is your call, say it in one line) in which a failure BLOCKS only for: a file that is not valid JSON, merge-conflict markers, a duplicate id, and any card the run or push added or changed compared with the board it started from (and the pushed card under --push). Every other card's failures print as WARN lines and the exit code stays 0. Plain python3 tools/board_check.py and --push stay exactly as strict as today for the cards they cover; do not weaken them. (2) Point the step \"Check the board file\" of .github/workflows/board-sync.yml (line 99 today) at the new mode, comparing with the board as it was before the sync step ran; keep every other step. (3) Make tools/night/report.py check only the cards it creates, and find why the night cards it builds fail today (an id c-startfix that is not a card, a blank in the prompt): reproduce with python3 tools/night/night_test.py, fix the cause so a newly failing test produces a valid fix card, and say what it was. Prove it with new cases: a board with one malformed unrelated card still lets board_sync.py move another card (tools/board_sync_test.py), the same board fails when the malformed card is the one that changed, --push is unchanged, and the night report writes its cards with a malformed unrelated card on the board. Run python3 tools/board_sync_test.py, python3 tools/board_test.py /tmp/board, python3 tools/night/night_test.py, python3 tools/workflow_check_test.py and python3 tools/night/rules_check.py. Risk to watch: the check protects Tom's flows (every Claude card needs a tag and a prompt, an open Tom card needs an ask), so a malformed card must still be reported loudly on the page and in the run log, just not block unrelated cards. Do not change board.html, except that if the page itself is what is wrong in the board_test failure you change only the one line that is wrong and say so. Finish: write the docs/CHANGES.md heading \"## perfboardcheck1 (date): one plain line\" first, run python3 tools/board_check.py, then python3 tools/ship.py perfboardcheck1 (one push). Run the tests of what you touched plus what bump_tags.py runs; say in your reply whether the full game test ran or was skipped under the rule for pushes that change only tools, workflows, docs and the board. Write the measured before and after numbers into this card's history. Do not start the Load time work (voice audio as mp3 files, a loading bar, sprite loading per member): the standing rule in CLAUDE.md holds it until Tom names it. Change one thing at a time and prove each (the rule \"Fix a miss with the smallest change\"). Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-04"
   },
   {
    "id": "c-perf-triggers1",
    "tag": "perftriggers1",
    "lane": "claude",
-   "col": "wait",
+   "col": "up",
    "theme": "Tools",
    "title": "Fewer board-sync, art-gen and voice-index runs",
    "next": "Waits for the card Board check: block only on what a run changed (c-perf-boardcheck1). Then it removes the board-sync runs that do nothing and trims board-sync's checkout, so a card moves 30 to 60 seconds sooner.",
@@ -13010,6 +13015,10 @@
     {
      "d": "2026-12-04",
      "t": "perfboardcheck1: board-sync.yml now has a first step after the checkout, Save the board as this run found it (cp data/board.json /tmp/board-before.json), and the check step runs board_check.py --changed /tmp/board-before.json. Keep both when you change the checkout. What board_check reads: data/board.json, data/board-archive.json, data/art-prompts.json, data/battle-lab-index.json, tools/art-library/wangen-jobs.json and wanbake.py, board.html (conflict markers), tools/*.py; with fetch-depth 100 it also runs git show origin/main:data/board.json for the title rule."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Unblocked: Board check: block only on what a run changed is done."
     }
    ],
    "after": "nothing for Tom: c-perf-boardsize1",
@@ -13022,8 +13031,7 @@
     "model": "Claude Sonnet 5.5 (row B: the changes are written in the audit and the tests catch a missing path)",
     "effort": "medium (the steps are known: three small workflow edits, each proved by a test or a run)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-perf-triggers1 in data/board.json, then section 3.3 (and the voice-index paragraph at the end of 3.2) of claude/perf-audit.md (the measured evidence from the audit perfaudit1; do not audit again, only re-measure what you change with python3 -I claude/perf-audit-measure.py). Your first push is the commit board: start c-perf-triggers1. Card c-perf-boardcheck1 must be Done first; if it is not, write the history line \"ended without shipping\" saying so and stop. Evidence: in 21.3 hours board-sync ran 100 times (push 26, workflow_run 71, schedule 3), 60 seconds median, of which 39 seconds is the checkout (fetch-depth 100, sparse cone data docs tools .github, which pulls data/voice 215 MB, tools/sprite-bake/src 299 MB and docs 53 MB) for a script that runs in 2 seconds; every art-gen run starts board-sync twice (requested and completed) even when art-gen did nothing, because the guard is on one step; voice-index runs 126 seconds (checkout 78, Playwright install 20, rebuild 6) on every push that touches data/**, including the art record data/art-prompts.json that each Art Library approval writes. Do three things, one commit each, and prove each. (1) .github/workflows/board-sync.yml: do not start board-sync for an art-gen workflow_run that did nothing (check the event's conclusion and the action, so a skipped or push-without-tap art-gen run costs no runner); a run that moved or could move a card must still start it. (2) The checkout of board-sync.yml: replace the cone list with a non-cone sparse list of exactly what tools/board_sync.py, board_check.py, board_archive.py and the things they import read (find them by grep and by running python3 tools/board_sync_test.py in a checkout that has only those paths; fetch-depth stays whatever the git reads need, say what you found). (3) .github/workflows/voice-index.yml: keep the run off pushes that cannot change the voice index (read tools/voice-library/rebuild.py for its inputs; data/art-prompts.json and the other Art Library record files are not inputs). art-gen is a PAID workflow: do not touch its concurrency, secrets or schedule, and never run it; python3 tools/workflow_check.py runs by itself and must pass. Prove with python3 tools/board_sync_test.py, python3 tools/board_test.py /tmp/board, python3 tools/workflow_check_test.py; after the push read the first new board-sync run's steps with python3 -I claude/perf-audit-measure.py steps board-sync.yml 3 and write the checkout seconds (was 39, estimate now about 10) on the card. Expected: about half the runs and about 28 seconds each (an estimate; write what you measure). Finish: write the docs/CHANGES.md heading \"## perftriggers1 (date): one plain line\" first, run python3 tools/board_check.py, then python3 tools/ship.py perftriggers1 (one push). Run the tests of what you touched plus what bump_tags.py runs; say in your reply whether the full game test ran or was skipped under the rule for pushes that change only tools, workflows, docs and the board. Write the measured before and after numbers into this card's history. Do not start the Load time work (voice audio as mp3 files, a loading bar, sprite loading per member): the standing rule in CLAUDE.md holds it until Tom names it. Change one thing at a time and prove each (the rule \"Fix a miss with the smallest change\"). Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "waiting_on": "claude"
+   }
   },
   {
    "id": "c-perf-artbake1",
@@ -13064,7 +13072,7 @@
    "id": "c-perf-nightfix1",
    "tag": "perfnightfix1",
    "lane": "claude",
-   "col": "wait",
+   "col": "up",
    "theme": "Project Ops",
    "title": "Night tests: finish under the cap and write the result",
    "next": "Waits for the card Board check: block only on what a run changed (c-perf-boardcheck1). Then it makes the night tests finish and write a result, which they have not done once in 12 scheduled nights.",
@@ -13086,6 +13094,10 @@
     {
      "d": "2026-12-04",
      "t": "perfboardcheck1: step (1) of the prompt is already done. tools/night/report.py checks only the cards it creates (check_night_cards) and night_test.py passes (30 ok). The two causes were the missing board-archive.json beside the checked board and a \"<\" from a traceback in the fix card prompt (now written with parentheses). Correction to the evidence above: the result file tests/<date>.json IS written to branch night every night (2026-11-21 to 2026-12-04); the step failed after saving it, so what was lost is the fix cards (a newly failing test was \"still failing\" the next night and never got a card). Start from step (2)."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Unblocked: Board check: block only on what a run changed is done."
     }
    ],
    "after": "nothing for Tom: c-perf-nighttriage1",
@@ -13098,8 +13110,7 @@
     "model": "Claude Sonnet 5.5 (row B: the causes are found and written in the audit; the night tests check the change)",
     "effort": "medium (the steps are known: split or cap one group, add one install, confirm the report step)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-perf-nightfix1 in data/board.json, then section 3.5 of claude/perf-audit.md (the measured evidence from the audit perfaudit1; do not audit again, only re-measure what you change with python3 -I claude/perf-audit-measure.py). Your first push is the commit board: start c-perf-nightfix1. Card c-perf-boardcheck1 must be Done first (it fixes the report step's board check); if it is not, write the history line \"ended without shipping\" saying so and stop. Evidence: night-tests ran 13 times (2026-11-21 to 2026-12-04); group g1 was cancelled at the 240 minute cap in 13 of 13; after 22 of its 57 rows (36 minutes) it reaches b3_test, declared 70 minutes, whose row limit is 2 times the declared minutes per try (140 minutes) with one retry when it fails, so one row can take up to 280 minutes against a 240 minute job cap (tools/night/run_tests.py, tools/night/tests.json). 12 of 12 scheduled runs failed at the step \"Write the night's result and the fix cards\", so nothing has been written to branch night since the first hand-started run. 16 of 22 g1 rows fail, among them ModuleNotFoundError: No module named cv2 (the night job installs playwright pillow numpy scipy; the art-bake job installs opencv-python-headless). A night uses about 952 runner minutes (g2 107, g4 97, g6 130, g3 138, g1 240, g5 240). Do, one change at a time. (1) Check that tools/night/report.py already uses the new check mode from c-perf-boardcheck1 and that python3 tools/night/night_test.py passes; fix only what is still wrong. (2) Add opencv-python-headless to the pip install of the night job in .github/workflows/night-tests.yml. (3) Make every group finish under its cap with at least 20 percent margin: put the b3_test row in a group of its own or lower the per-row limit to 1.5 times the declared minutes and retry only rows declared under 10 minutes (your call, say which and why; keep the declared minutes true to measured seconds from the last results). python3 tools/night/manifest_check.py must pass. Prove with python3 tools/night/night_test.py, python3 tools/night/manifest_check.py, python3 tools/workflow_check_test.py. Then start ONE manual night-tests run (workflow_dispatch, not a paid job, takes up to 4 hours; do not wait for it), write its run id and the exact command to read its result (the file on branch night) into this card's history, and say the proof is that result: a result written, no group cancelled. A row that fails for a test or game reason is NOT fixed here (card c-perf-nighttriage1 sorts them); you only make the night produce a result. Finish: write the docs/CHANGES.md heading \"## perfnightfix1 (date): one plain line\" first, run python3 tools/board_check.py, then python3 tools/ship.py perfnightfix1 (one push). Run the tests of what you touched plus what bump_tags.py runs; say in your reply whether the full game test ran or was skipped under the rule for pushes that change only tools, workflows, docs and the board. Write the measured before and after numbers into this card's history. Do not start the Load time work (voice audio as mp3 files, a loading bar, sprite loading per member): the standing rule in CLAUDE.md holds it until Tom names it. Change one thing at a time and prove each (the rule \"Fix a miss with the smallest change\"). Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "waiting_on": "claude"
+   }
   },
   {
    "id": "c-perf-smoke1",
@@ -13138,7 +13149,7 @@
    "id": "c-perf-boardsize1",
    "tag": "perfboardsize1",
    "lane": "claude",
-   "col": "wait",
+   "col": "up",
    "theme": "Tools",
    "title": "Board file: stub Done cards, 304 on unchanged reads",
    "next": "Waits for the card Board check: block only on what a run changed (c-perf-boardcheck1). Then it shrinks data/board.json from 1.05 MB to under 0.6 MB and makes an unchanged board cost almost nothing to read, so saves are faster and the 1 MiB limit stops being a risk.",
@@ -13153,6 +13164,10 @@
     {
      "d": "2026-12-04",
      "t": "Made by perfaudit1 (claude/perf-audit.md section 3.1). Rank 6: the board file sits 2,891 bytes under the 1 MiB cliff and every open board page downloads 1.42 MB a minute."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Unblocked: Board check: block only on what a run changed is done."
     }
    ],
    "after": "nothing for Tom: end",
@@ -13165,8 +13180,7 @@
     "model": "Claude Sonnet 5.5 (row C: the readers of a Done card's fields must be found first)",
     "effort": "high (several readers share the card fields: build history, board-sync rule R3, the archive, the Copy prompt button; one missed reader breaks a flow)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-perf-boardsize1 in data/board.json, then section 3.1 of claude/perf-audit.md (the measured evidence from the audit perfaudit1; do not audit again, only re-measure what you change with python3 -I claude/perf-audit-measure.py). Your first push is the commit board: start c-perf-boardsize1. Card c-perf-boardcheck1 must be Done first (both change the board tools); if it is not, write the history line \"ended without shipping\" saying so and stop. Evidence: data/board.json is 1,045,685 bytes on main, 2,891 under 1 MiB (1,048,576), the size above which the GitHub contents API returns an empty content (the 2026-11-20 outage, bigboard1; the page then needs a second read through git/blobs). Done cards are 178 of 316 cards and 647 KB of the 895 KB the cards take (prompt 387 KB and history 230 KB are the largest fields). board.html reads the board every 60 seconds while open (setInterval(reload, 60000) and visibilitychange), 1.42 MB a read, about 85 MB an hour per open page. Done cards move to data/board-archive.json when they are more than 2 days old and no open card names them (DAYS = 2 in tools/board_archive.py, run by board_sync.py R13; CLAUDE.md says 7 days, which is stale), so the file swings between about 0.92 MB just after an archive pass and 1.1 MB before one; the board's sessions list is a second 144 KB, 14 percent of the file. Do, one change at a time. (1) First list every reader of a Done card's prompt, history and steps (grep board.html, tools/build_history.py, tools/board_sync.py R3, tools/board_archive.py, tools/board_check.py --push, tools/night) and write the list into this card's history. (2) Find what writes the sessions list and which of its entries anything still reads, and trim the rest if that is safe (say what you kept). (3) When board_sync.py marks a card Done, replace its bulky fields with a stub that keeps what those readers need (id, tag, title, lane, theme, done, after, blocks, answer, note and the history lines a build or tag lookup reads); say exactly which fields are kept. Never hand-edit data/board-archive.json. (4) In board.html store the ETag of the board read and send If-None-Match, so an unchanged board is a 304; keep the blob fallback for an empty content. Prove with python3 tools/board_big_test.py, python3 tools/board_archive_test.py, python3 tools/board_test.py /tmp/board, python3 tools/board_sync_test.py, python3 tools/board_check.py; data/board.json under 600,000 bytes; every stubbed or archived tag still resolves under board_check.py --push; and a read with If-None-Match returns 304 (show it with gh api -i). Write the file with json.dumps(board, indent=1, ensure_ascii=False) plus a newline: that reproduces the file byte for byte. Game saves are not touched. Expected: about 0.92 to 1.1 MB now to about 0.45 MB, or about 0.3 MB with the sessions list trimmed (estimates). Finish: write the docs/CHANGES.md heading \"## perfboardsize1 (date): one plain line\" first, run python3 tools/board_check.py, then python3 tools/ship.py perfboardsize1 (one push). Run the tests of what you touched plus what bump_tags.py runs; say in your reply whether the full game test ran or was skipped under the rule for pushes that change only tools, workflows, docs and the board. Write the measured before and after numbers into this card's history. Do not start the Load time work (voice audio as mp3 files, a loading bar, sprite loading per member): the standing rule in CLAUDE.md holds it until Tom names it. Change one thing at a time and prove each (the rule \"Fix a miss with the smallest change\"). Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "waiting_on": "claude"
+   }
   },
   {
    "id": "c-perf-artbake2",
@@ -13475,6 +13489,19 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukCdbLeN9yh7GVvxtGw",
+   "title": "Board check: block only on what a run changed",
+   "first": "2026-12-04T17:45:00-08:00",
+   "last": "2026-12-04T18:05:40-08:00",
+   "tags": [
+    "tools",
+    "perfboardcheck1"
+   ],
+   "cards": [
+    "c-perf-boardcheck1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
    "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
    "first": "2026-12-04T17:42:36-08:00",
@@ -13484,16 +13511,6 @@
    ],
    "cards": [
     "c-studiopilot1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCdbLeN9yh7GVvxtGw",
-   "title": "Board check: block only on what a run changed",
-   "first": "2026-12-04T17:45:00-08:00",
-   "last": "2026-12-04T17:45:00-08:00",
-   "tags": [],
-   "cards": [
-    "c-perf-boardcheck1"
    ]
   },
   {
@@ -19813,8 +19830,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "41167c8417ac30a01bc37f24802a4fc1a05cc5f6",
- "synced_at": "2026-12-05T01:49:35+00:00",
+ "synced": "bd0a5d3a81c86d6e6de1816e0e2446173d243b60",
+ "synced_at": "2026-12-05T02:06:31+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
