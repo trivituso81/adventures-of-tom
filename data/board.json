@@ -14828,6 +14828,1359 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "c-nt-art-library-keysecrets2-test",
+   "tag": "ntfix-art-library-keysecrets2-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:art-library__keysecrets2_test",
+   "theme": "Tools",
+   "title": "Fix the night test art-library/keysecrets2_test",
+   "next": "The night test run found that art-library__keysecrets2_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: art-library__keysecrets2_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test art-library__keysecrets2_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-art-library-keysecrets2-test in data/board.json with its history. Your first push is the commit board: start c-nt-art-library-keysecrets2-test.\n\nThe night test run (tools/night/tests.json) found that the test art-library__keysecrets2_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/art-library/keysecrets2_test.py\n\nLast lines of its output:\nPASS the Art Library page and its clip code hold no xAI key, relay, browser video call or video code: []\nPASS no key box or relay box is built\nPASS no GitHub token: it says to paste the token and sends nothing\nFAIL the card offers GENERATE VIDEO, its price, and says GitHub makes it\nPASS NO xAI request left the page\nPASS one commit of data/clip-requests.json on main named \"clip: generate (id)\": [{'github': 'PUT', 'path': 'data/clip-requests.json', 'bytes': 192, 'msg': 'clip: generate clip-rose-boop', 'branch': 'main'}]\nPASS the request holds the prompt on screen and a cap a little over the price: {'id': 'clip-rose-boop', 'prompt': 'EDITED VIDEO PROMPT ', 'cap': 1, 'at': 1796439168269}\nPASS the button changes to ASKED, WAITING\nPASS a second press for the same clip replaces the first request\nPASS a press for another clip queues beside it\nPASS approved: the card says made and approved, the game is cutting it\nPASS once approved the button is not stuck on ASKED, WAITING\nPASS the answer is kept on the device for the next time the page opens\nPASS held: the gate's reason is on the card\nPASS nothing is pending any more\nPASS still: the card says so in plain words (\"hardly moves\") and is shown as needing attention\nPASS failed: the card says so in plain words (\"XAI_API_KEY\") and is shown as needing attention\nPASS blocked: the card says so in plain words (\"start picture missing\") and is shown as needing attention\nPASS a press still pending when the page reopens is watched again\nPASS the keys card keeps only the GitHub token\nPASS no page error: []\nFAILS: ['the card offers GENERATE VIDEO, its price, and says GitHub makes it']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-art-library-keysecrets2-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-b3-test",
+   "tag": "ntfix-b3-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:b3_test",
+   "theme": "Tools",
+   "title": "Fix the night test b3_test",
+   "next": "The night test run found that b3_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: b3_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test b3_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-b3-test in data/board.json with its history. Your first push is the commit board: start c-nt-b3-test.\n\nThe night test run (tools/night/tests.json) found that the test b3_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/b3_test.py\n\nLast lines of its output:\nt right after all 6 turns\n  sheet tools/shots/b3-new11-lose.png 7 frames\n  sheet tools/shots/b3-new11-land.png 16 frames\nfight new12\n  sheet tools/shots/b3-new12-hand.png 16 frames\n  same 8 turns as the simulator, win in 1.49 rounds\n  the bar named the next unit right after all 8 turns\n  sheet tools/shots/b3-new12-lose.png 7 frames\n  sheet tools/shots/b3-new12-land.png 16 frames\nfight new13\n  sheet tools/shots/b3-new13-hand.png 16 frames\n  same 8 turns as the simulator, win in 1.49 rounds\n  the bar named the next unit right after all 8 turns\n  sheet tools/shots/b3-new13-lose.png 8 frames\n  sheet tools/shots/b3-new13-land.png 16 frames\nfight new14\n  sheet tools/shots/b3-new14-hand.png 16 frames\n  same 7 turns as the simulator, win in 1.49 rounds\n  the bar named the next unit right after all 7 turns\n  sheet tools/shots/b3-new14-lose.png 7 frames\n  sheet tools/shots/b3-new14-land.png 16 frames\nfight new15\n  sheet tools/shots/b3-new15-hand.png 18 frames\n  same 17 turns as the simulator, win in 3.36 rounds\n  the bar named the next unit right after all 17 turns\n  sheet tools/shots/b3-new15-lose.png 8 frames\n  sheet tools/shots/b3-new15-land.png 16 frames\nfight new16\n  sheet tools/shots/b3-new16-hand.png 19 frames\n  same 24 turns as the simulator, win in 5.60 rounds\n  the bar named the next unit right after all 24 turns\n  sheet tools/shots/b3-new16-lose.png 8 frames\n  sheet tools/shots/b3-new16-land.png 16 frames\nfight new17\n  sheet tools/shots/b3-new17-hand.png 18 frames\n  same 4 turns as the simulator, win in 0.49 rounds\n  the bar named the next unit right after all 4 turns\n  sheet tools/shots/b3-new17-lose.png 8 frames\n  sheet tools/shots/b3-new17-land.png 16 frames\nfight new18\n  sheet tools/shots/b3-new18-hand.png 18 frames\n  same 5 turns as the simulator, win in 0.64 rounds\n  the bar named the next unit right after all 4 turns\n  sheet tools/shots/b3-new18-lose.png 8 frames\n  sheet tools/shots/b3-new18-land.png 16 frames\nfight new19\n  sheet tools/shots/b3-new19-hand.png 19 frames\n  same 9 turns as the simulator, win in 1.47 rounds\n  sheet tools/shots/b3-new19-lose.png 8 frames\n  sheet tools/shots/b3-new19-land.png 16 frames\nfight new20\n  sheet tools/shots/b3-new20-hand.png 21 frames\n  same 14 turns as the simulator, win in 2.25 rounds\n  sheet tools/shots/b3-new20-lose.png 8 frames\n  sheet tools/shots/b3-new20-land.png 16 frames\nfight new21\n  sheet tools/shots/b3-new21-hand.png 25 frames\n  same 23 turns as the simulator, win in 4.35 rounds\nTIMEOUT after 6300 s\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-b3-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-board-newcard-test",
+   "tag": "ntfix-board-newcard-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:board_newcard_test",
+   "theme": "Tools",
+   "title": "Fix the night test board_newcard_test",
+   "next": "The night test run found that board_newcard_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: board_newcard_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test board_newcard_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-board-newcard-test in data/board.json with its history. Your first push is the commit board: start c-nt-board-newcard-test.\n\nThe night test run (tools/night/tests.json) found that the test board_newcard_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/board_newcard_test.py\n\nLast lines of its output:\nnch-12\n  c-idletake8: after 't-idlerecut-watch' must be a Tom card id (with an ask) or \"nothing for Tom: (next Claude card id or end)\"\n  t-animux-decide: blocks unknown id c-animux1\n  c-b3port4c: blocks unknown id c-b3port5\n  c-b3port4c: after 'nothing for Tom: c-b3port5' must be a Tom card id (with an ask) or \"nothing for Tom: (next Claude card id or end)\"\n\nok   wide: + New card is on the page and it does not scroll sideways\nok   wide: nothing is sized before he types\nok   wide: empty idea is refused\nok   wide: the size shows as he types\nok   wide: the card name shows\nok   wide: no auto-start box for a size that never starts by itself (only Sonnet 5.5 medium does)\nok   wide: one card was added\nok   wide: it is a Claude card, Up next, with an idea- tag\nok   wide: model and effort with their reasons\nok   wide: his words are in the prompt and the history, with no blank\nok   wide: the prompt claims the card and ends with the permission line\nok   wide: not auto-started\nok   wide: the made screen shows the size and Copy prompt\nok   wide: Sonnet high now offers START as well (startmore)\nok   wide: the card is in the Claude view\nok   wide: a second card with the same name gets its own id\nok   wide: the auto-start box shows, ticked\nok   wide: Sonnet medium is saved with auto and start\nok   wide: the made screen says it starts by itself\nok   wide: unticked saves no start and offers START\nok   wide: a picked model shows at once\nok   wide: typing more keeps his pick\nok   wide: the pick is saved as his choice\nok   wide: Opus medium has no auto-start box\nok   wide: Opus medium is saved without auto or start\nok   wide: Opus medium offers START and Copy prompt\nok   wide: Fable has no auto-start box\nok   wide: Fable is saved without auto or start\nok   wide: Fable shows Copy prompt and no START\nFAIL wide: tools/board_check.py accepts the saved board  movebench-11: blocks unknown id c-movebench-12\n  c-idletake8: after 't-idlerecut-watch' must be a Tom card id (with an ask) or \"nothing for Tom: (next Claude card id or end)\"\n  t-animux-decide: blocks unknown id c-animux1\n  c-b3port4c: blocks unknown id c-b3port5\n  c-b3port4c: after 'nothing for Tom: c-b3port5' must be a Tom card id (with an ask) or \"nothing for Tom: (next Claude card id or end)\"\n\nok   no token: the form says this browser cannot save and nothing is saved\npictures in /tmp/night/board_newcard_test\nFAILS: ['phone: tools/board_check.py accepts the saved board', 'wide: tools/board_check.py accepts the saved board']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-board-newcard-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-board-ux1-test",
+   "tag": "ntfix-board-ux1-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:board_ux1_test",
+   "theme": "Tools",
+   "title": "Fix the night test board_ux1_test",
+   "next": "The night test run found that board_ux1_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: board_ux1_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test board_ux1_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-board-ux1-test in data/board.json with its history. Your first push is the commit board: start c-nt-board-ux1-test.\n\nThe night test run (tools/night/tests.json) found that the test board_ux1_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/board_ux1_test.py\n\nLast lines of its output:\n\"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px', 'A9 phone with a Claude card open: SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px', 'A9 phone claude view: SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px', 'A9 phone shipped view: SPAN.bst \"Shipped\" 6.68 11px', 'A9 phone for view: SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px', 'A9 phone theme list: SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px', 'A9 wide page: SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px', 'A9 wide shipped view: SPAN.bst \"Shipped\" 6.68 11px', 'A9 no-token menu: SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px', 'A9 with the behind bar: SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px', 'A9 with the since line: SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-board-ux1-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-ch11-b3-test",
+   "tag": "ntfix-ch11-b3-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:ch11_b3_test",
+   "theme": "Tools",
+   "title": "Fix the night test ch11_b3_test",
+   "next": "The night test run found that ch11_b3_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: ch11_b3_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test ch11_b3_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-ch11-b3-test in data/board.json with its history. Your first push is the commit board: start c-nt-ch11-b3-test.\n\nThe night test run (tools/night/tests.json) found that the test ch11_b3_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/ch11_b3_test.py\n\nLast lines of its output:\nok   switch defaults to BY CHAPTER and chapter 11 is on Battle 3\nok   1 the house, Flight Zero and Gate 00 play\nok   Amy joined the party on the plane\nok   2 the concourse\nok   map monsters of the concourse are in the world (Lost Luggage, Red-Eye, the Standby Sprite, FINAL CALL)\nFAIL 3stby: fight standbysprite+redeye ended on Battle 3 and the victory card showed\nok   3stby: no Warmth bar, WARMTH or HEART on the fight screen \nok   3stby: Tom's Vibe Points paid (15 for a 10 VP fight: Main 10 plus Pocket half)\nok   3stby: tips for 'ch11a' came from B3_STORY.tips and none showed twice (saw 2: ['The Standby Sprite is an Eli', 'Seat Seventeen slows whoever'])\nFAIL 3 the Standby Sprite (Elite, Battle 3)\nok   the Standby Sprite fight had its Elite: Standby Sprite in Front, Red-Eye in Back\nFAIL 4 TNB and Nara arrive\nok   the Sleepover toast names the skin and the Full Super Tag Team, not HEART\nFAIL TNB and Nara waited on the bench\nFAIL bench swap works with the kits (TNB in, then back)\n\nTIMEOUT after 990 s\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-ch11-b3-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-ch13-b3-test",
+   "tag": "ntfix-ch13-b3-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:ch13_b3_test",
+   "theme": "Tools",
+   "title": "Fix the night test ch13_b3_test",
+   "next": "The night test run found that ch13_b3_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: ch13_b3_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test ch13_b3_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-ch13-b3-test in data/board.json with its history. Your first push is the commit board: start c-nt-ch13-b3-test.\n\nThe night test run (tools/night/tests.json) found that the test ch13_b3_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/ch13_b3_test.py\n\nLast lines of its output:\nok   switch defaults to BY CHAPTER and chapter 13 is on Battle 3\nok   starts at the cab stand\nok   1 Sol sends the family down: the depot, TNB and Nara join\nok   the party is Tom, Amy, TNB and Nara (the four the Lab fights use)\nok   2 the depot scene plays\nok   the tunnel monsters are in the world (Hushling, Signal Fault, Turnstile Grump)\nok   every monster of the tunnel has a Battle 3 fight\nok   3signal: fight signalfault+hushling ended on Battle 3 and the victory card showed\nok   3signal: no Warmth bar, WARMTH or HEART on the fight screen \nok   3signal: Tom's Vibe Points paid (11 for a 7 VP fight: Main 7 plus Pocket half)\nok   3signal: tips for 'None' came from B3_STORY.tips and none showed twice (saw 0: [])\nok   3 the Signal Fault (Elite, Battle 3)\nok   the Signal Fault fight had its Hushling in Back\nok   4 HUSH-9 debuts\nFAIL 5boss: fight drillworm+relayhushling ended on Battle 3 and the victory card showed\nok   5boss: no Warmth bar, WARMTH or HEART on the fight screen \nok   5boss: Tom's Vibe Points paid (27 for a 18 VP fight: Main 18 plus Pocket half)\nok   5boss: tips for 'ch13' came from B3_STORY.tips and none showed twice (saw 3: ['The Drill Worm takes 25% les', 'The Drill Worm has 7 Composu', 'Tunnel Friction Spark leaves'])\nFAIL 5 the Drill Worm rises, the boss fight (Battle 3)\nok   the Drill Worm fight started with the Worm in Front and a Wired Relay Hushling in Back\nok   the Drill Worm fight showed the chapter 13 tips (the helper link tip among them)\nok   the Battle 3 toasts name the helper link, not Chatter, Kinetic or TAKE FIVE\nok   the Gold Knight is in no chapter 13 scene (his fight waits for a scene card)\n\nTIMEOUT after 810 s\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-ch13-b3-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-ch14-b3-test",
+   "tag": "ntfix-ch14-b3-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:ch14_b3_test",
+   "theme": "Tools",
+   "title": "Fix the night test ch14_b3_test",
+   "next": "The night test run found that ch14_b3_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: ch14_b3_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test ch14_b3_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-ch14-b3-test in data/board.json with its history. Your first push is the commit board: start c-nt-ch14-b3-test.\n\nThe night test run (tools/night/tests.json) found that the test ch14_b3_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/ch14_b3_test.py\n\nLast lines of its output:\nok   switch defaults to BY CHAPTER and chapter 14 is on Battle 3\nok   1 the family arrives at the Rivituso door and Boppy says halt\nok   2 Deedee on the porch: the amber scene plays\nFAIL 3gate: fight warden ended on Battle 3 and the victory card showed\nok   3gate: no Warmth bar, WARMTH or HEART on the fight screen \nok   3gate: Tom's Vibe Points paid (45 for a 30 VP fight: Main 30 plus Pocket half)\nok   3gate: tips for 'ch14' came from B3_STORY.tips and none showed twice (saw 3: ['You are hitting the gold arm', 'The armor has 8 Composure pi', 'Nothing pushes Boppy back on'])\n\nTIMEOUT after 720 s\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-ch14-b3-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-ch17-b3-test",
+   "tag": "ntfix-ch17-b3-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:ch17_b3_test",
+   "theme": "Tools",
+   "title": "Fix the night test ch17_b3_test",
+   "next": "The night test run found that ch17_b3_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: ch17_b3_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test ch17_b3_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-ch17-b3-test in data/board.json with its history. Your first push is the commit board: start c-nt-ch17-b3-test.\n\nThe night test run (tools/night/tests.json) found that the test ch17_b3_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/ch17_b3_test.py\n\nLast lines of its output:\nok   switch defaults to BY CHAPTER and chapter 17 is on Battle 3\nok   starts at the cab stand\nok   1 Sol starts chapter 17 and the family reaches the boulevard\nok   team stairs: Tom, Grace, Rose, with the adults on the bench\nok   2 the glass doors, the lobby and Sol's scene\nok   the stairs hold every kind of monster of the chapter (Pause Sprite, Brass Desk Weight, Curator) and each has a Battle 3 fight\nok   the curator on the stairs starts its fight\nFAIL 3curator: fight curator+pausesprite ended on Battle 3 and the victory card showed\nok   3curator: no Warmth bar, WARMTH or HEART on the fight screen \nok   3curator: Tom's Vibe Points paid (8 for a 5 VP fight: Main 5 plus Pocket half)\nok   3curator: tips for 'None' came from B3_STORY.tips and none showed twice (saw 0: [])\nFAIL 3 stairs fight against the curator (Battle 3)\nok   the curator fight opened with curator in Front and a pausesprite in Back, Tom, Grace and Rose fighting\nok   the curator fight paid its 5 Vibe Points\nok   the paperweight on the stairs starts its fight\nFAIL 3paperweight: fight paperweight+pausesprite ended on Battle 3 and the victory card showed\nok   3paperweight: no Warmth bar, WARMTH or HEART on the fight screen \nok   3paperweight: Tom's Vibe Points paid (8 for a 5 VP fight: Main 5 plus Pocket half)\nok   3paperweight: tips for 'None' came from B3_STORY.tips and none showed twice (saw 0: [])\nFAIL 3 stairs fight against the paperweight (Battle 3)\nok   the paperweight fight opened with paperweight in Front and a pausesprite in Back, Tom, Grace and Rose fighting\nok   the paperweight fight paid its 5 Vibe Points\nok   the pausesprite on the stairs starts its fight\n\nTIMEOUT after 1530 s\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-ch17-b3-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-ch18-b3-test",
+   "tag": "ntfix-ch18-b3-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:ch18_b3_test",
+   "theme": "Tools",
+   "title": "Fix the night test ch18_b3_test",
+   "next": "The night test run found that ch18_b3_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: ch18_b3_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test ch18_b3_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-ch18-b3-test in data/board.json with its history. Your first push is the commit board: start c-nt-ch18-b3-test.\n\nThe night test run (tools/night/tests.json) found that the test ch18_b3_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/ch18_b3_test.py\n\nLast lines of its output:\nok   switch defaults to BY CHAPTER and chapter 18 is on Battle 3\nok   starts in the Vault with Tom, Grace, Rose and Amy out front and TNB and Nara on the bench\nFAIL chapter 18 is on Battle 3 and the switch says so at the Vault\nok   1 the ride up: chapter 18 begins on floor 60 (the Loom Chamber scene starts by itself when the ride ends)\nFAIL 2fight: fight vance ended on Battle 3 and the victory card showed\nok   2fight: no Warmth bar, WARMTH or HEART on the fight screen \nFAIL 2fight: Tom's Vibe Points paid (0 for a 90 VP fight: Main 90 plus Pocket half)\nok   2fight: tips for 'ch18' came from B3_STORY.tips and none showed twice (saw 4: ['The Studio Rig has 8 Composu', 'Backdrop Wall: the rig takes', 'Spotlight Lock aims the ligh', 'Big Flash is charging (!!). '])\n\nTIMEOUT after 720 s\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-ch18-b3-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-ch19-b3-test",
+   "tag": "ntfix-ch19-b3-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:ch19_b3_test",
+   "theme": "Tools",
+   "title": "Fix the night test ch19_b3_test",
+   "next": "The night test run found that ch19_b3_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: ch19_b3_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test ch19_b3_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-ch19-b3-test in data/board.json with its history. Your first push is the commit board: start c-nt-ch19-b3-test.\n\nThe night test run (tools/night/tests.json) found that the test ch19_b3_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/ch19_b3_test.py\n\nLast lines of its output:\nok   switch defaults to BY CHAPTER and chapter 19 is on Battle 3\nok   starts in Jefferson Park, chapter 19, Tom gone\nok   Grace, Rose, Amy and TNB out front; Nara on the bench\nFAIL chapter 19 is on Battle 3 and chapter 20 is not\nok   1 the opening scene finishes\nok   2 the ride down: the hub\nok   the hub scene plays\nok   the Censor is hidden until the Claim Desk\nok   grace: three memories read and the keepsake is placed\nok   rose: three memories read and the keepsake is placed\nok   amy: three memories read and the keepsake is placed\nok   tnb: three memories read and the keepsake is placed\nok   all four keepsakes: the desk is ready\nok   the Dead Letter in the hall starts a fight\nFAIL the Dead Letter fight ended on Battle 3 and was won with a victory card\nFAIL 3 the Dead Letter fight happened and was won on Battle 3\nok   the hall fight showed no Battle 2 words\nok   the Dead Letter stood alone in Front (one Elite, not two)\nok   the party in the hall was Grace, Rose, Amy and TNB\nok   the Dead Letter fight paid its 10 Vibe Points\n\nTIMEOUT after 1080 s\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-ch19-b3-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-ch20-b3-test",
+   "tag": "ntfix-ch20-b3-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:ch20_b3_test",
+   "theme": "Tools",
+   "title": "Fix the night test ch20_b3_test",
+   "next": "The night test run found that ch20_b3_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: ch20_b3_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test ch20_b3_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-ch20-b3-test in data/board.json with its history. Your first push is the commit board: start c-nt-ch20-b3-test.\n\nThe night test run (tools/night/tests.json) found that the test ch20_b3_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/ch20_b3_test.py\n\nLast lines of its output:\nok   switch defaults to BY CHAPTER and chapter 20 is on Battle 3\nok   starts in the Vault, chapter 20, Tom, Grace, Rose and Amy out front, the other four on the bench\nok   chapter 20 is on Battle 3 and there is no chapter left that is off\nok   1 the ride up: the Stillness Core\nFAIL 2 all eight doors open and the Engine lift is ready\nok   Tom, Grace, Rose and Amy are still out front with the bench behind them (the four the picker offers)\nFAIL 3 the Engine scene runs and The Collector is played on Battle 3, to the end of the chapter\nFAIL the Collector fight happened exactly once and was won\nFAIL it was the only fight of the chapter: Julian is a scene, not a fight\nFAIL the party at the start was Tom, Grace, Rose and Amy\nFAIL the fight opened with the Collector alone in Front (the lenses come at phase 2)\nFAIL the fight paid its 90 Vibe Points (the whole chapter)\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/ch20_b3_test.py\", line 49, in (module)\n    check('the pick-your-four page opened at both phase changes',len(bf[0]['repicks'])==2)\n                                                                     ~~^^^\nIndexError: list index out of range\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-ch20-b3-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-ch5-school-test",
+   "tag": "ntfix-ch5-school-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:ch5_school_test",
+   "theme": "Tools",
+   "title": "Fix the night test ch5_school_test",
+   "next": "The night test run found that ch5_school_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: ch5_school_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test ch5_school_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-ch5-school-test in data/board.json with its history. Your first push is the commit board: start c-nt-ch5-school-test.\n\nThe night test run (tools/night/tests.json) found that the test ch5_school_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/ch5_school_test.py\n\nLast lines of its output:\nok   in the school\nok   painted plate is drawn\n{'badObjects': [], 'npcOffFloor': [], 'trig': [['ch5-art', True], ['ch5-music', True], ['ch5-gym', True]]}\nok   every object touchable\nok   NPCs on reachable floor\nok   room triggers reachable\nok   doors closed: no exit at (27,8) or (28,8)\nok   clocks set: both door tiles are exits\nFAIL walking up into the doors leads to the Cafetorium\nok   the Cafetorium door (painted double doors at 1,5) lands below the school doors\nFAILS: ['walking up into the doors leads to the Cafetorium']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-ch5-school-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-clip-gate-vision-test",
+   "tag": "ntfix-clip-gate-vision-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:clip-gate__vision_test",
+   "theme": "Tools",
+   "title": "Fix the night test clip-gate/vision_test",
+   "next": "The night test run found that clip-gate__vision_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: clip-gate__vision_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test clip-gate__vision_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-clip-gate-vision-test in data/board.json with its history. Your first push is the commit board: start c-nt-clip-gate-vision-test.\n\nThe night test run (tools/night/tests.json) found that the test clip-gate__vision_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/clip-gate/vision_test.py\n\nLast lines of its output:\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/clip-gate/vision_test.py\", line 44, in (module)\n    d = json.load(open(out))\n                  ^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpoql22oyf/v.json'\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-clip-gate-vision-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-closeup-ch2-test",
+   "tag": "ntfix-closeup-ch2-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:closeup_ch2_test",
+   "theme": "Tools",
+   "title": "Fix the night test closeup_ch2_test",
+   "next": "The night test run found that closeup_ch2_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: closeup_ch2_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test closeup_ch2_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-closeup-ch2-test in data/board.json with its history. Your first push is the commit board: start c-nt-closeup-ch2-test.\n\nThe night test run (tools/night/tests.json) found that the test closeup_ch2_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/closeup_ch2_test.py\n\nLast lines of its output:\nok   portrait: op registered\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/closeup_ch2_test.py\", line 33, in (module)\n    ok=pg.wait_for_function(\"()=)closeup.active&&closeup.reveal&&!dialog.active\",timeout=6000) is not None\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 21268, in wait_for_function\n    self._sync(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 124, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py\", line 1609, in wait_for_function\n    return await self._main_frame.wait_for_function(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py\", line 1209, in wait_for_function\n    result = await self._channel.waitForFunction(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 398, in _mapped\n    return mapper(await awaitable)\n                  ^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 6000ms exceeded.\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-closeup-ch2-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-closeup-ch4-story-test",
+   "tag": "ntfix-closeup-ch4-story-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:closeup_ch4_story_test",
+   "theme": "Tools",
+   "title": "Fix the night test closeup_ch4_story_test",
+   "next": "The night test run found that closeup_ch4_story_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: closeup_ch4_story_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test closeup_ch4_story_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-closeup-ch4-story-test in data/board.json with its history. Your first push is the commit board: start c-nt-closeup-ch4-story-test.\n\nThe night test run (tools/night/tests.json) found that the test closeup_ch4_story_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/closeup_ch4_story_test.py\n\nLast lines of its output:\nok   portrait: op registered\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/closeup_ch4_story_test.py\", line 33, in (module)\n    ok=pg.wait_for_function(\"()=)closeup.active&&closeup.reveal&&!dialog.active\",timeout=6000) is not None\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 21268, in wait_for_function\n    self._sync(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 124, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py\", line 1609, in wait_for_function\n    return await self._main_frame.wait_for_function(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py\", line 1209, in wait_for_function\n    result = await self._channel.waitForFunction(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 398, in _mapped\n    return mapper(await awaitable)\n                  ^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 6000ms exceeded.\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-closeup-ch4-story-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-dashboard-test",
+   "tag": "ntfix-dashboard-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:dashboard_test",
+   "theme": "Tools",
+   "title": "Fix the night test dashboard_test",
+   "next": "The night test run found that dashboard_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: dashboard_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test dashboard_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-dashboard-test in data/board.json with its history. Your first push is the commit board: start c-nt-dashboard-test.\n\nThe night test run (tools/night/tests.json) found that the test dashboard_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/dashboard_test.py\n\nLast lines of its output:\nhange page lists Effects\nPASS Change page lists Area Builder\nFAIL Change page lists Battle Guide\nFAIL Change page lists Battle Lab\nPASS Change page lists AI Costs\nPASS Change page lists Builds\nPASS Change page does not list the dashboard itself\nPASS Change page starts with Admin (every tool), so a pane can go back to the tool list\nPASS Change page puts the chosen tool in this pane (pane 1 shows music.html)\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/dashboard_test.py\", line 300, in (module)\n    pg.click('#pane1 [data-a=change]'); pg.wait_for_selector('#menu button', state='visible'); pg.click('#menu button:text-is(\"Board\")'); pg.wait_for_timeout(1500)\n                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/movebench/railshim.py\", line 34, in f\n    return orig(self, selector, *a, **k)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 16300, in click\n    self._sync(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 124, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py\", line 1125, in click\n    return await self._main_frame.click(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py\", line 587, in click\n    return await self._channel.click(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.TimeoutError: Page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#menu button:text-is(\\\"Board\\\")\")\n\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-dashboard-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-foes-test",
+   "tag": "ntfix-foes-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:foes_test",
+   "theme": "Tools",
+   "title": "Fix the night test foes_test",
+   "next": "The night test run found that foes_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: foes_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test foes_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-foes-test in data/board.json with its history. Your first push is the commit board: start c-nt-foes-test.\n\nThe night test run (tools/night/tests.json) found that the test foes_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/foes_test.py\n\nLast lines of its output:\ncument.getElementById('splash').hidden=true;\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 16876, in evaluate\n    self._sync(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 124, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py\", line 894, in evaluate\n    return await self._main_frame.evaluate(expression=expression, arg=arg)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py\", line 380, in evaluate\n    result = await self._channel.evaluateExpression(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 398, in _mapped\n    return mapper(await awaitable)\n                  ^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.Error: Page.evaluate: TypeError: Cannot read properties of undefined (reading 'sprite')\n    at btThumb (http://127.0.0.1:43829/engine/bt-shell.js?v=deckfit2:61:28)\n    at http://127.0.0.1:43829/engine/battle2-ui.js?v=labsolo1:310:30\n    at Array.map ((anonymous))\n    at b2RenderRibbon (http://127.0.0.1:43829/engine/battle2-ui.js?v=labsolo1:308:61)\n    at b2Render (http://127.0.0.1:43829/engine/battle2-ui.js?v=labsolo1:569:3)\n    at b2Start (http://127.0.0.1:43829/engine/battle2.js?v=winitem1:81:19)\n    at b2Start (http://127.0.0.1:43829/engine/story.js?v=battlecmd1:1558:3)\n    at b2Start (http://127.0.0.1:43829/engine/benchcall.js:15:11)\n    at b2Start (http://127.0.0.1:43829/data/ch15-battle.js?v=bghdinst1:52:10)\n    at b2Start (http://127.0.0.1:43829/data/ch20-battle.js?v=gem-pillar-rhubarb:235:51)\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-foes-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-gate00-test",
+   "tag": "ntfix-gate00-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:gate00_test",
+   "theme": "Tools",
+   "title": "Fix the night test gate00_test",
+   "next": "The night test run found that gate00_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: gate00_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test gate00_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-gate00-test in data/board.json with its history. Your first push is the commit board: start c-nt-gate00-test.\n\nThe night test run (tools/night/tests.json) found that the test gate00_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/gate00_test.py\n\nLast lines of its output:\nok   in Gate 00\nok   painted plate is drawn\n{'badObjects': ['Gate seats@14,4'], 'badStands': [], 'tiles': 114}\nFAIL every object touchable\nok   spawn, podium front, doorway tiles walkable and connected\nFAIL podium text opens\nok   walked up the aisle\nok   east doorway leads to the Endless Concourse\nFAIL west door returns to Gate 00 on walkable floor\nok   amber flag reads true\nok   no page errors\nFAILS: ['every object touchable', 'podium text opens', 'west door returns to Gate 00 on walkable floor']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-gate00-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-guide-manifest-test",
+   "tag": "ntfix-guide-manifest-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:guide_manifest_test",
+   "theme": "Tools",
+   "title": "Fix the night test guide_manifest_test",
+   "next": "The night test run found that guide_manifest_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: guide_manifest_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test guide_manifest_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-guide-manifest-test in data/board.json with its history. Your first push is the commit board: start c-nt-guide-manifest-test.\n\nThe night test run (tools/night/tests.json) found that the test guide_manifest_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/guide_manifest_test.py\n\nLast lines of its output:\nok   data/guide-manifest.json is current\nok   every manifest move is in the file\nok   only the two team moves with no game skill are unmatched\nFAIL every game family move has a manifest entry  ['alcohol_swab_wipe', 'back_porch_scoville_dare', 'backup_lamby_snuggle_tuck', 'backyard_squirrel_lunge', 'bisque_shard_sling', 'bleacher_heckle_wave', 'brass_keyring_jingle', 'brick_oven_peel_toss', 'broiled_until_certain_salmon', 'cellblock_roll_call_whistle', 'cherry_cup_liquid_medicine', 'chum_b\nok   no green screen or gouache style in the file (pipeline lock)\nok   the Guide page loads the file (the Manifest panel) and the old What is done block is gone\nFAILS: ['every game family move has a manifest entry']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-guide-manifest-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-justin-test",
+   "tag": "ntfix-justin-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:justin_test",
+   "theme": "Tools",
+   "title": "Fix the night test justin_test",
+   "next": "The night test run found that justin_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: justin_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test justin_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-justin-test in data/board.json with its history. Your first push is the commit board: start c-nt-justin-test.\n\nThe night test run (tools/night/tests.json) found that the test justin_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/justin_test.py\n\nLast lines of its output:\n{'tom': {'h': 42, 'painted': False}, 'tnb': {'h': 45, 'painted': False}, 'boppy': {'h': 42, 'painted': False}, 'justin': {'h': 51, 'painted': False}, 'michael': {'h': 53, 'painted': False}, 'amy': {'h': 42, 'painted': False}, 'deedee': {'h': 42, 'painted': False}}\nok   OW.justin exists \nFAIL Justin taller than Michael 51 vs 53\nok   Justin taller than Tom 51 vs 42\njustin npc {'x': 7, 'y': 3, 'sheet': 'justin', 'away': True}\nok   no page errors []\nFAILS: ['Justin taller than Michael']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-justin-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-linegap-test",
+   "tag": "ntfix-linegap-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:linegap_test",
+   "theme": "Tools",
+   "title": "Fix the night test linegap_test",
+   "next": "The night test run found that linegap_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: linegap_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test linegap_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-linegap-test in data/board.json with its history. Your first push is the commit board: start c-nt-linegap-test.\n\nThe night test run (tools/night/tests.json) found that the test linegap_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/linegap_test.py\n\nLast lines of its output:\nok   ch1Amy played all 5 lines to the end with no button press (saw 5)\nok   AUTO was ON on every page of the scene\nok   every page has the gap of its tsv row: 0.65 0.65 0.65 0.15 0.65\nok   with a clip the hold is exactly the gap\nFAIL with no clip the read time is kept (a snap never shortens reading)\nok   turned off in a scene: the next line opens with AUTO OFF\nok   only the scene setting was saved: ['off', None]\nok   an ordinary conversation still opens with AUTO OFF\nok   no page errors []\nFAILS: ['with no clip the read time is kept (a snap never shortens reading)']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-linegap-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-movebench-build-test",
+   "tag": "ntfix-movebench-build-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:movebench_build_test",
+   "theme": "Tools",
+   "title": "Fix the night test movebench_build_test",
+   "next": "The night test run found that movebench_build_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: movebench_build_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test movebench_build_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-movebench-build-test in data/board.json with its history. Your first push is the commit board: start c-nt-movebench-build-test.\n\nThe night test run (tools/night/tests.json) found that the test movebench_build_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/movebench/build_test.py\n\nLast lines of its output:\nble: not needed, there is only one part.']]\nFAIL B1 phone: steps 2 to 4 are locked and say what they will do  [['1 Plan', True, False, ''], ['2 Pictures', True, False, 'Pictures: go to the pictures this move needs'], ['3 Videos', True, False, 'Videos: go to the video of each part'], ['4 Assemble Not needed', False, True, 'Assemble: not needed, there is only one part.']]\nPASS B1 phone: no page text sideways\nFAIL B2 phone: a first draft says Not approved yet  \nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/movebench/build_test.py\", line 131, in (module)\n    ln = txt(pg, '#bldlen')\n         ^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/movebench/build_test.py\", line 93, in txt\n    def txt(pg, sel): return pg.inner_text(sel)\n                             ^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 18720, in inner_text\n    self._sync(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 124, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py\", line 1357, in inner_text\n    return await self._main_frame.inner_text(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py\", line 903, in inner_text\n    await self._channel.innerText(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 398, in _mapped\n    return mapper(await awaitable)\n                  ^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.TimeoutError: Page.inner_text: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#bldlen\")\n\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-movebench-build-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-movebench-timing-test",
+   "tag": "ntfix-movebench-timing-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:movebench_timing_test",
+   "theme": "Tools",
+   "title": "Fix the night test movebench_timing_test",
+   "next": "The night test run found that movebench_timing_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: movebench_timing_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test movebench_timing_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-movebench-timing-test in data/board.json with its history. Your first push is the commit board: start c-nt-movebench-timing-test.\n\nThe night test run (tools/night/tests.json) found that the test movebench_timing_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/movebench/timing_test.py\n\nLast lines of its output:\nFAIL the engine files load and run in Node  engine/vfx-library.js:165\n  if(glyph==='up'||glyph==='down'){ vpDraw(g,'status-badges',x,y,r*4.6,0,{f0:3,f1:3,hold:true,tint:col,rot:glyph==='up'?-Math.PI/2:Math.PI/2,alpha:g.globalAlpha}); return; }\n                                    ^\n\nReferenceError: vpDraw is not defined\n    at vlBadge (engine/vfx-library.js:165:37)\n    at Object.vlBadges [as vfx_core_status_debuff_badges] (engine/vfx-library\nFAIL the spec bundle holds every animation file (225)  None\nFAIL a beat finds its spec: a family move is move:(id), a monster attack act:(monster):(act), anything else none  (None, None, None)\nFAIL a move with no spec plays every default and no effects, and a null beat cannot break it  (None, None)\nFAIL timing numbers are clamped (hit stop 0 to 12 frames, shake 0 to 12 px, gap .15 to .8 s, run-in and return .2 to 1.2 s) and an unknown approach or a text impact falls back to the default  {}\nFAIL the effects list keeps the spec's order, leaves out an effect that is off, and fills at and on  None\nFAIL a spec's own timing is read as written (3 frames, shake 4, stays at home, gap .5 s, impact 700 ms)  None\nFAIL a move that hits holds the member and the foes it is aimed at for hitStop / 24 s from the hit moment, and shakes the field from it  {}\nFAIL a cue is armed from the spec's effects (impact 700 ms, params by effect)  None\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/movebench/timing_test.py\", line 182, in (module)\n    all(not (x.get('holds') or x.get('shake')) for x in [o.get('armNoHit'), o.get('armFoe')] + (o.get('armBadSec') or []) + [o.get('armNoSpec'), o.get('armNoHitSpec')]), [o.get(k) for k in ('armNoHit', 'armFoe', 'armBadSec', 'armNoSpec', 'armNoHitSpec')])\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/movebench/timing_test.py\", line 182, in (genexpr)\n    all(not (x.get('holds') or x.get('shake')) for x in [o.get('armNoHit'), o.get('armFoe')] + (o.get('armBadSec') or []) + [o.get('armNoSpec'), o.get('armNoHitSpec')]), [o.get(k) for k in ('armNoHit', 'armFoe', 'armBadSec', 'armNoSpec', 'armNoHitSpec')])\n             ^^^^^\nAttributeError: 'NoneType' object has no attribute 'get'\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-movebench-timing-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-music-library-test",
+   "tag": "ntfix-music-library-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:music-library__test",
+   "theme": "Tools",
+   "title": "Fix the night test music-library/test",
+   "next": "The night test run found that music-library__test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: music-library__test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test music-library__test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-music-library-test in data/board.json with its history. Your first push is the commit board: start c-nt-music-library-test.\n\nThe night test run (tools/night/tests.json) found that the test music-library__test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/music-library/test.py\n\nLast lines of its output:\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/music-library/test.py\", line 197, in (module)\n    asyncio.run(main())\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py\", line 195, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py\", line 691, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/music-library/test.py\", line 51, in main\n    srv = socketserver.TCPServer(('127.0.0.1', BRS), functools.partial(Cors, directory=SERVED)); threading.Thread(target=srv.serve_forever, daemon=True).start()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socketserver.py\", line 457, in __init__\n    self.server_bind()\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socketserver.py\", line 478, in server_bind\n    self.socket.bind(self.server_address)\nOSError: [Errno 98] Address already in use\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-music-library-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-pass1-preview-test",
+   "tag": "ntfix-pass1-preview-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:pass1_preview_test",
+   "theme": "Tools",
+   "title": "Fix the night test pass1_preview_test",
+   "next": "The night test run found that pass1_preview_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: pass1_preview_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test pass1_preview_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-pass1-preview-test in data/board.json with its history. Your first push is the commit board: start c-nt-pass1-preview-test.\n\nThe night test run (tools/night/tests.json) found that the test pass1_preview_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/pass1_preview_test.py\n\nLast lines of its output:\ncolossal_diamond_gold_dumpling pf_grace_sc_cap fight 0 pictures 5 errors 0\ncenter_the_bowl pf_tnb_cer_s1 fight 6 pictures 5 errors 0\ngrand_amphora_masterpiece pf_tnb_cer_cap fight 6 pictures 5 errors 0\nkettlebell_swing pf_amy_fq_basic fight 9 pictures 5 errors 0\nburpee_blitz pf_amy_fq_s1 fight 9 pictures 5 errors 0\nstud_finder_beep_and_knock pf_justin_bb_basic fight 9 pictures 5 errors 0\nfifty_year_dust_tsunami pf_deedee_nf_cap fight 0 pictures 0 errors 0\nFAILS: ['P3 fifty_year_dust_tsunami: the fight never played pf_deedee_nf_cap on deedee']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-pass1-preview-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-pose-unflip-test",
+   "tag": "ntfix-pose-unflip-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:pose_unflip_test",
+   "theme": "Tools",
+   "title": "Fix the night test pose_unflip_test",
+   "next": "The night test run found that pose_unflip_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: pose_unflip_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test pose_unflip_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-pose-unflip-test in data/board.json with its history. Your first push is the commit board: start c-nt-pose-unflip-test.\n\nThe night test run (tools/night/tests.json) found that the test pose_unflip_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/pose_unflip_test.py\n\nLast lines of its output:\n8 frames checked, 3 failures\n  FAIL boppytalkStory tk_tell: box 157,30 holds almost no lettering (0 light pixels)\n  FAIL boppytalkStory tk_point: box 143,18 holds almost no lettering (0 light pixels)\n  FAIL boppytalkStory tk_answer: box 184,34 holds almost no lettering (0 light pixels)\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-pose-unflip-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-room-scale-test",
+   "tag": "ntfix-room-scale-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:room_scale_test",
+   "theme": "Tools",
+   "title": "Fix the night test room_scale_test",
+   "next": "The night test run found that room_scale_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: room_scale_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test room_scale_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-room-scale-test in data/board.json with its history. Your first push is the commit board: start c-nt-room-scale-test.\n\nThe night test run (tools/night/tests.json) found that the test room_scale_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/room_scale_test.py\n\nLast lines of its output:\n   269\nok   cinema back: Tom within 8% of 5 ft 11 at this spot\nboards       front tile 8,14  Tom   290 art px  target   293\nok   boards front: Tom within 8% of 5 ft 11 at this spot\nboards       back  tile 3,5  Tom   285 art px  target   293\nok   boards back: Tom within 8% of 5 ft 11 at this spot\nlacab        front tile 8,14  Tom   307 art px  target   308\nok   lacab front: Tom within 8% of 5 ft 11 at this spot\nlacab        back  tile 12,5  Tom   306 art px  target   308\nok   lacab back: Tom within 8% of 5 ft 11 at this spot\nnickels      front tile 8,14  Tom   282 art px  target   281\nok   nickels front: Tom within 8% of 5 ft 11 at this spot\nnickels      back  tile 8,6  Tom   275 art px  target   281\nok   nickels back: Tom within 8% of 5 ft 11 at this spot\npupuseria    front tile 8,14  Tom   294 art px  target   299\nok   pupuseria front: Tom within 8% of 5 ft 11 at this spot\npupuseria    back  tile 8,6  Tom   297 art px  target   299\nok   pupuseria back: Tom within 8% of 5 ft 11 at this spot\nwardrobe     front tile 8,14  Tom   277 art px  target   290\nok   wardrobe front: Tom within 8% of 5 ft 11 at this spot\nwardrobe     back  tile 8,5  Tom   283 art px  target   290\nok   wardrobe back: Tom within 8% of 5 ft 11 at this spot\ncreole       front tile 8,14  Tom   301 art px  target   302\nok   creole front: Tom within 8% of 5 ft 11 at this spot\ncreole       back  tile 8,6  Tom   294 art px  target   302\nok   creole back: Tom within 8% of 5 ft 11 at this spot\ncasa         front tile 8,14  Tom    36 art px  target   207\n     (not measured: something covers Tom here; see the shot)\ncasa         back  tile 4,3  Tom   212 art px  target   207\nok   casa back: Tom within 8% of 5 ft 11 at this spot\njordansam    front tile 8,14  Tom   266 art px  target   266\nok   jordansam front: Tom within 8% of 5 ft 11 at this spot\njordansam    back  tile 8,5  Tom   266 art px  target   266\nok   jordansam back: Tom within 8% of 5 ft 11 at this spot\ntower        front tile 8,14  Tom   312 art px  target   311\nok   tower front: Tom within 8% of 5 ft 11 at this spot\ntower        back  tile 8,3  Tom   309 art px  target   311\nok   tower back: Tom within 8% of 5 ft 11 at this spot\ndakota       front tile 8,14  Tom   295 art px  target   299\nok   dakota front: Tom within 8% of 5 ft 11 at this spot\ndakota       back  tile 6,4  Tom   297 art px  target   299\nok   dakota back: Tom within 8% of 5 ft 11 at this spot\nok   no page errors\nFAILS: ['lofts back: Tom within 8% of 5 ft 11 at this spot']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-room-scale-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-run-always-test",
+   "tag": "ntfix-run-always-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:run_always_test",
+   "theme": "Tools",
+   "title": "Fix the night test run_always_test",
+   "next": "The night test run found that run_always_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: run_always_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test run_always_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-run-always-test in data/board.json with its history. Your first push is the commit board: start c-nt-run-always-test.\n\nThe night test run (tools/night/tests.json) found that the test run_always_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/run_always_test.py\n\nLast lines of its output:\nFAIL tom run video: every step of the stretch the game plays (pictures 0 to 19) shows movement; smallest step 0.6, needs 4.0 (no trim in the spec)\nFAIL grace run video: every step of the stretch the game plays (pictures 0 to 19) shows movement; smallest step 1.0, needs 4.0 (no trim in the spec)\nok   rose run video: every step of the stretch the game plays (pictures 0 to 19) shows movement; smallest step 4.1, needs 4.0 (no trim in the spec)\nFAIL deedee run video: every step of the stretch the game plays (pictures 0 to 19) shows movement; smallest step 0.9, needs 4.0 (no trim in the spec)\nok   normal loading: 50 moves of grace 6, tom 15, rose 15, deedee 14 played\nok   normal loading: no crossing drew the idle video sliding\nFAIL normal loading: every member who moved was drawn from their run video (uses {})\nok   run video made to load late (1 s): 50 moves of grace 6, tom 15, rose 15, deedee 14 played\nok   run video made to load late (1 s): no crossing drew the idle video sliding\nFAIL run video made to load late (1 s): every member who moved was drawn from their run video (uses {})\nok   no page errors []\nFAILS: ['tom run video: every step of the stretch the game plays (pictures 0 to 19) shows movement; smallest step 0.6, needs 4.0 (no trim in the spec)', 'grace run video: every step of the stretch the game plays (pictures 0 to 19) shows movement; smallest step 1.0, needs 4.0 (no trim in the spec)', 'deedee run video: every step of the stretch the game plays (pictures 0 to 19) shows movement; smallest step 0.9, needs 4.0 (no trim in the spec)', 'normal loading: every member who moved was drawn from their run video (uses {})', 'run video made to load late (1 s): every member who moved was drawn from their run video (uses {})']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-run-always-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-script-studio-audit-test",
+   "tag": "ntfix-script-studio-audit-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:script_studio_audit_test",
+   "theme": "Tools",
+   "title": "Fix the night test script_studio_audit_test",
+   "next": "The night test run found that script_studio_audit_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: script_studio_audit_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test script_studio_audit_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-script-studio-audit-test in data/board.json with its history. Your first push is the commit board: start c-nt-script-studio-audit-test.\n\nThe night test run (tools/night/tests.json) found that the test script_studio_audit_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/script-studio/audit_test.py\n\nLast lines of its output:\n1 - - [05/Dec/2026 04:24:12] \"GET /script-studio/reference-vault/battle-spec-v11.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:24:12] \"GET /script-studio/reference-vault/bestiary-v11.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:24:12] \"GET /script-studio/reference-vault/story-thread.md HTTP/1.1\" 200 -\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/script-studio/audit_test.py\", line 60, in (module)\n    pg.get_by_role('button', name='API').click(); pg.wait_for_timeout(300)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 11045, in click\n    self._sync(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 124, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/locator.py\", line 222, in click\n    return await self._frame.click(\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py\", line 587, in click\n    return await self._channel.click(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.Error: Locator.click: Error: strict mode violation: get_by_role(\"button\", name=\"API\") resolved to 2 elements:\n    1) (button class=\"inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 text-indigo-200 border border-indigo-500/40 transition\")…(/button) aka get_by_role(\"button\", name=\"API\", exact=True)\n    2) (button class=\"underline-offset-2 hover:underline text-white font-medium\")1. Add Gemini API Key(/button) aka get_by_role(\"button\", name=\"Add Gemini API Key\")\n\nCall log:\n  - waiting for get_by_role(\"button\", name=\"API\")\n\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-script-studio-audit-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-script-studio-epnote-test",
+   "tag": "ntfix-script-studio-epnote-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:script_studio_epnote_test",
+   "theme": "Tools",
+   "title": "Fix the night test script_studio_epnote_test",
+   "next": "The night test run found that script_studio_epnote_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: script_studio_epnote_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test script_studio_epnote_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-script-studio-epnote-test in data/board.json with its history. Your first push is the commit board: start c-nt-script-studio-epnote-test.\n\nThe night test run (tools/night/tests.json) found that the test script_studio_epnote_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/script-studio/epnote_test.py\n\nLast lines of its output:\n1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:35] \"GET /script-studio/reference-vault/workshop-and-map-spec.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:35] \"GET /script-studio/reference-vault/canon-and-characters.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:35] \"GET /script-studio/reference-vault/comedy-bible.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:35] \"GET /script-studio/reference-vault/battle-spec-v11.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:35] \"GET /script-studio/reference-vault/bestiary-v11.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:35] \"GET /script-studio/reference-vault/story-thread.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:37] \"GET /script-studio/ HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:37] \"GET /script-studio/assets/index-C_UbPbUz.js HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:37] \"GET /script-studio/assets/index-DWylgxfN.css HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:37] \"GET /script-studio/reference-vault/canon-and-characters.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:37] \"GET /script-studio/reference-vault/comedy-bible.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:37] \"GET /script-studio/reference-vault/workshop-and-map-spec.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:37] \"GET /script-studio/reference-vault/battle-spec-v11.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:37] \"GET /script-studio/reference-vault/bestiary-v11.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:37] \"GET /script-studio/reference-vault/story-thread.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:40] \"GET /script-studio/ HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:40] \"GET /script-studio/assets/index-C_UbPbUz.js HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:40] \"GET /script-studio/assets/index-DWylgxfN.css HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:40] \"GET /script-studio/reference-vault/canon-and-characters.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:40] \"GET /script-studio/reference-vault/comedy-bible.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:40] \"GET /script-studio/reference-vault/workshop-and-map-spec.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:40] \"GET /script-studio/reference-vault/battle-spec-v11.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:40] \"GET /script-studio/reference-vault/bestiary-v11.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:40] \"GET /script-studio/reference-vault/story-thread.md HTTP/1.1\" 200 -\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-script-studio-epnote-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-script-studio-qa-test",
+   "tag": "ntfix-script-studio-qa-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:script_studio_qa_test",
+   "theme": "Tools",
+   "title": "Fix the night test script_studio_qa_test",
+   "next": "The night test run found that script_studio_qa_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: script_studio_qa_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test script_studio_qa_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-script-studio-qa-test in data/board.json with its history. Your first push is the commit board: start c-nt-script-studio-qa-test.\n\nThe night test run (tools/night/tests.json) found that the test script_studio_qa_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/script-studio/qa_test.py\n\nLast lines of its output:\no/reference-vault/battle-spec-v11.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:12:19] \"GET /script-studio/reference-vault/workshop-and-map-spec.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:12:19] \"GET /script-studio/reference-vault/story-thread.md HTTP/1.1\" 200 -\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/script-studio/qa_test.py\", line 100, in (module)\n    reqs, st, seen, summary, detail, errs, nlines, fixinfo = run('fix1')\n                                                             ^^^^^^^^^^^\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/script-studio/qa_test.py\", line 80, in run\n    summary = pg.locator('details summary').first.inner_text()\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 12447, in inner_text\n    self._sync(self._impl_obj.inner_text(timeout=to_milliseconds(timeout)))\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 124, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/locator.py\", line 656, in inner_text\n    return await self._frame.inner_text(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py\", line 903, in inner_text\n    await self._channel.innerText(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 398, in _mapped\n    return mapper(await awaitable)\n                  ^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.TimeoutError: Locator.inner_text: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"details summary\").first\n\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-script-studio-qa-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-sfx-test",
+   "tag": "ntfix-sfx-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:sfx_test",
+   "theme": "Tools",
+   "title": "Fix the night test sfx_test",
+   "next": "The night test run found that sfx_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: sfx_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test sfx_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-sfx-test in data/board.json with its history. Your first push is the commit board: start c-nt-sfx-test.\n\nThe night test run (tools/night/tests.json) found that the test sfx_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/sfx_test.py\n\nLast lines of its output:\nok   S1 every registered sound is also a synthesized sound of the sfx table (the fallback, and a name move files accept) []\nok   S2 every voice cue names a registered sound and a time\nok   S3 the raspberry cue is keyed to the exact words of Rose's raspberry line\nok   S4 the whoopee blast plays the whoopeeFart sound\nok   S5 index.html loads the registry and the cues before the engine file, after speech.js\nok   S6 a dry run sends nothing and writes nothing g a loud, wet raspberry with lips and tongue: a short, \n04:13:24 sfxgen: dry run: nothing was sent, nothing was changed\n\nok   S7 over the cap of seconds: nothing is sent\nFAIL S8 a run makes both files, asks for the registry's length and influence, and commits raspberry with lips and tongue: a short, \n04:13:25 sfxgen: FAILED whoopeeFart No module named 'requests'\n04:13:25 sfxgen: FAILED raspberry No module named 'requests'\n04:13:25 sfxgen: nothing was made\n\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/sfx_test.py\", line 61, in (module)\n    man = json.load(open(os.path.join(tmp, 'sfx', 'manifest.json')))\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp69_mbzo_/sfx/manifest.json'\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-sfx-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-stacks-test",
+   "tag": "ntfix-stacks-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:stacks_test",
+   "theme": "Tools",
+   "title": "Fix the night test stacks_test",
+   "next": "The night test run found that stacks_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: stacks_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test stacks_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-stacks-test in data/board.json with its history. Your first push is the commit board: start c-nt-stacks-test.\n\nThe night test run (tools/night/tests.json) found that the test stacks_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/stacks_test.py\n\nLast lines of its output:\nok   in the Stacks\nok   painted plate is drawn\n{'badObjects': [], 'npcOffFloor': [], 'trig': [['ch7-fic', True], ['ch7-non', True], ['ch7-pic', True]], 'objects': 15}\nok   every object touchable\nok   monsters on reachable floor\nok   wing triggers reachable\nFAIL walking left out of the hall leads to the library\nok   Reading Room doors shut: object at (14,1)\nok   doors open: no object, both tiles are exits to the Reading Room\nFAIL walking up the runner leads to the Reading Room\nok   the Reading Room exits land on the runner (14,2) and (15,2)\nFAILS: ['walking left out of the hall leads to the library', 'walking up the runner leads to the Reading Room']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-stacks-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-stacks-walk-test",
+   "tag": "ntfix-stacks-walk-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:stacks_walk_test",
+   "theme": "Tools",
+   "title": "Fix the night test stacks_walk_test",
+   "next": "The night test run found that stacks_walk_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: stacks_walk_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test stacks_walk_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-stacks-walk-test in data/board.json with its history. Your first push is the commit board: start c-nt-stacks-walk-test.\n\nThe night test run (tools/night/tests.json) found that the test stacks_walk_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/stacks_walk_test.py\n\nLast lines of its output:\nok   in the Stacks\nwalkable tiles 234 (was 199)\nok   more floor than before (at least 225 walkable tiles)\nok   no walkable tile is cut off from the spawn\nok   every monster, bosses included, can be reached with the others standing still\nok   all three wing bosses are in the list\nok   every object can be touched\nok   no straight one-tile corridor of 5 or more\nFAIL walk east along row 8, behind the globe and the cart, reaches x 19 [9, 8]\nFAIL walk back west along row 8 to x 10 or less [19, 8]\nFAIL walk east along row 10 under the props reaches x 21 or more [9, 10]\nFAIL walk up the Fiction aisle to row 3 [5, 7]\nFAIL walk up the Nonfiction dark aisle (the free side, the Dog-Ear stands at x 24) to row 3 [23, 7]\nFAIL walk up into the reading nook beside the Know-It-All [26, 7]\nFAIL walk down the gap into Picture Books [15, 13]\nFAIL walk west along row 19, in front of the low shelves, to x 6 [16, 19]\nFAIL walk east under the rocker along row 17 to x 10 [6, 17]\nFAIL walk east between the angled shelves (row 17) to x 20 [17, 17]\nFAIL walk on through the channel to the puppet corner (x 21 to 22, row 14 or 15) [21, 16]\nFAILS: ['walk east along row 8, behind the globe and the cart, reaches x 19', 'walk back west along row 8 to x 10 or less', 'walk east along row 10 under the props reaches x 21 or more', 'walk up the Fiction aisle to row 3', 'walk up the Nonfiction dark aisle (the free side, the Dog-Ear stands at x 24) to row 3', 'walk up into the reading nook beside the Know-It-All', 'walk down the gap into Picture Books', 'walk west along row 19, in front of the low shelves, to x 6', 'walk east under the rocker along row 17 to x 10', 'walk east between the angled shelves (row 17) to x 20', 'walk on through the channel to the puppet corner (x 21 to 22, row 14 or 15)']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-stacks-walk-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-tomhouse-test",
+   "tag": "ntfix-tomhouse-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:tomhouse_test",
+   "theme": "Tools",
+   "title": "Fix the night test tomhouse_test",
+   "next": "The night test run found that tomhouse_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: tomhouse_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test tomhouse_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-tomhouse-test in data/board.json with its history. Your first push is the commit board: start c-nt-tomhouse-test.\n\nThe night test run (tools/night/tests.json) found that the test tomhouse_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/tomhouse_test.py\n\nLast lines of its output:\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/tomhouse_test.py\", line 25, in (module)\n    b=p.chromium.launch(executable_path=glob.glob('/opt/pw-browsers/chromium*/chrome-linux*/chrome')[0],args=['--headless=new'])\n                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\nIndexError: list index out of range\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-tomhouse-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-voice-learn-voicegen-test",
+   "tag": "ntfix-voice-learn-voicegen-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:voice-learn__voicegen_test",
+   "theme": "Tools",
+   "title": "Fix the night test voice-learn/voicegen_test",
+   "next": "The night test run found that voice-learn__voicegen_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: voice-learn__voicegen_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test voice-learn__voicegen_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-voice-learn-voicegen-test in data/board.json with its history. Your first push is the commit board: start c-nt-voice-learn-voicegen-test.\n\nThe night test run (tools/night/tests.json) found that the test voice-learn__voicegen_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/voice-learn/voicegen_test.py\n\nLast lines of its output:\nPASS dry run exits 0 and says nothing was sent\nPASS dry run made no request\nPASS dry run logged no spend\nFAIL dry run counts every line with no clip when limit is 0 :: 75\nPASS limit 5 plans 5 lines of 5 voices\nFAIL real run exits 0 :: me='__main__')\n  File \"(frozen runpy)\", line 287, in run_path\n  File \"(frozen runpy)\", line 98, in _run_module_code\n  File \"(frozen runpy)\", line 88, in _run_code\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/voice-learn/voicegen.py\", line 305, in (module)\n    sys.exit(main())\n\nPASS the secret key is never printed\nFAIL requests: 5 lines + 1 regenerate for the once-flagged + 1 for the twice-flagged = 7 :: 0\nPASS every request has the key header and seed and the Voice Library body\nPASS the script is sent unchanged\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/voice-learn/voicegen_test.py\", line 94, in (module)\n    c0 = [c for c in CALLS if c['body']['text'] == once['s']][0]\n         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\nIndexError: list index out of range\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-voice-learn-voicegen-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-voice-library-pending-test",
+   "tag": "ntfix-voice-library-pending-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:voice-library__pending_test",
+   "theme": "Tools",
+   "title": "Fix the night test voice-library/pending_test",
+   "next": "The night test run found that voice-library__pending_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: voice-library__pending_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test voice-library__pending_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-voice-library-pending-test in data/board.json with its history. Your first push is the commit board: start c-nt-voice-library-pending-test.\n\nThe night test run (tools/night/tests.json) found that the test voice-library__pending_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/voice-library/pending_test.py\n\nLast lines of its output:\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/voice-library/pending_test.py\", line 83, in (module)\n    asyncio.run(main())\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py\", line 195, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py\", line 691, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/voice-library/pending_test.py\", line 26, in main\n    await page.goto(BASE+'voices.html'); await page.wait_for_timeout(1500)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/async_api/_generated.py\", line 18392, in goto\n    await self._impl_obj.goto(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py\", line 600, in goto\n    return await self._main_frame.goto(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py\", line 217, in goto\n    await self._channel.goto(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 398, in _mapped\n    return mapper(await awaitable)\n                  ^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.Error: Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8011/voices.html\nCall log:\n  - navigating to \"http://127.0.0.1:8011/voices.html\", waiting until \"load\"\n\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-voice-library-pending-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-voice-library-test",
+   "tag": "ntfix-voice-library-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:voice-library__test",
+   "theme": "Tools",
+   "title": "Fix the night test voice-library/test",
+   "next": "The night test run found that voice-library__test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: voice-library__test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test voice-library__test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-voice-library-test in data/board.json with its history. Your first push is the commit board: start c-nt-voice-library-test.\n\nThe night test run (tools/night/tests.json) found that the test voice-library__test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/voice-library/test.py\n\nLast lines of its output:\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/voice-library/test.py\", line 189, in (module)\n    asyncio.run(main())\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py\", line 195, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py\", line 691, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/voice-library/test.py\", line 43, in main\n    await page.goto(BASE + 'voices.html'); await page.evaluate(\"localStorage.clear()\")\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/async_api/_generated.py\", line 18392, in goto\n    await self._impl_obj.goto(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py\", line 600, in goto\n    return await self._main_frame.goto(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py\", line 217, in goto\n    await self._channel.goto(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 398, in _mapped\n    return mapper(await awaitable)\n                  ^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.Error: Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/voices.html\nCall log:\n  - navigating to \"http://localhost:8000/voices.html\", waiting until \"load\"\n\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-voice-library-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-voiceboard-test",
+   "tag": "ntfix-voiceboard-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:voiceboard_test",
+   "theme": "Tools",
+   "title": "Fix the night test voiceboard_test",
+   "next": "The night test run found that voiceboard_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: voiceboard_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test voiceboard_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-voiceboard-test in data/board.json with its history. Your first push is the commit board: start c-nt-voiceboard-test.\n\nThe night test run (tools/night/tests.json) found that the test voiceboard_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/voiceboard_test.py\n\nLast lines of its output:\nth no clip in the index (the test needs some)\nPASS first tap arms: Tap again to confirm: make 14 (about 581 credits)\nPASS the first tap saved nothing\nPASS second tap commit: ['board: vgen t-v-ch']\nPASS vgen written: {'want': True, 'at': '2026-12-05T04:44:04Z', 'n': 14, 'chars': 1320, 'est': 581}\nPASS history line: Tom approved generating 14 voices (about 581 credits).\nPASS button disabled with the Started text after the tap\nPASS portrait: list card button: Generate all 3 voices (about 149 credits)\nPASS portrait: nothing to make is disabled: Nothing to make right now.\nPASS portrait: waiting card: Waiting on: Tom\nPASS portrait: finished run shows \"Last run: finished\"\nPASS portrait: finished run shows \"about 1,234 credits\"\nPASS portrait: finished run shows \"Made and in the game: 2 (build voices-t-v-done-7)\"\nPASS portrait: finished run shows \"Could not make (1)\"\nPASS portrait: finished run shows \"Failed tom|x: ElevenLabs error\"\nPASS portrait: no sideways scroll (390)\nPASS portrait: page errors []\nFAIL board_check accepts the board the page wrote:  unknown id c-animux1\n  c-b3port4c: blocks unknown id c-b3port5\n  c-b3port4c: after 'nothing for Tom: c-b3port5' must be a Tom card id (with an ask) or \"nothing for Tom: (next Claude card id or end)\"\n\nPASS landscape: list card names the count\nPASS landscape: chapter button text 'Asked. Waiting for the job to start...' wants 'Asked (the portrait tap is saved)'\nPASS landscape: sheet names the count\nPASS chapter 2 has lines with no clip in the index (the test needs some)\nPASS landscape: list card button: Generate all 3 voices (about 149 credits)\nPASS landscape: nothing to make is disabled: Nothing to make right now.\nPASS landscape: waiting card: Waiting on: Tom\nPASS landscape: finished run shows \"Last run: finished\"\nPASS landscape: finished run shows \"about 1,234 credits\"\nPASS landscape: finished run shows \"Made and in the game: 2 (build voices-t-v-done-7)\"\nPASS landscape: finished run shows \"Could not make (1)\"\nPASS landscape: finished run shows \"Failed tom|x: ElevenLabs error\"\nPASS landscape: no sideways scroll (844)\nPASS landscape: page errors []\nFAIL t-ch2voices exists: ask voice, voice_chapter 2\nFAIL t-ch2voices waits on t-ch2play\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/voiceboard_test.py\", line 117, in (module)\n    ok(rc['c-voiceboard'].get('after') == 't-ch2voices', 'c-voiceboard hands to t-ch2voices')\n       ~~^^^^^^^^^^^^^^^^\nKeyError: 'c-voiceboard'\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-voiceboard-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-welcome-layout-test",
+   "tag": "ntfix-welcome-layout-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:welcome_layout_test",
+   "theme": "Tools",
+   "title": "Fix the night test welcome_layout_test",
+   "next": "The night test run found that welcome_layout_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: welcome_layout_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test welcome_layout_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-welcome-layout-test in data/board.json with its history. Your first push is the commit board: start c-nt-welcome-layout-test.\n\nThe night test run (tools/night/tests.json) found that the test welcome_layout_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/welcome_layout_test.py\n\nLast lines of its output:\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/welcome_layout_test.py\", line 5, in (module)\n    CH=os.environ['CHROMIUM']; out='/tmp/wl'; os.makedirs(out,exist_ok=True)\n       ~~~~~~~~~~^^^^^^^^^^^^\n  File \"(frozen os)\", line 715, in __getitem__\nKeyError: 'CHROMIUM'\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-welcome-layout-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
+  },
+  {
+   "id": "c-nt-workflow-check-test",
+   "tag": "ntfix-workflow-check-test",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "fix_of": "night:workflow_check_test",
+   "theme": "Tools",
+   "title": "Fix the night test workflow_check_test",
+   "next": "The night test run found that workflow_check_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by the night test run: workflow_check_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the night test workflow_check_test, which newly fails on main.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the failing test and the commits to suspect are written on the card)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md and the card c-nt-workflow-check-test in data/board.json with its history. Your first push is the commit board: start c-nt-workflow-check-test.\n\nThe night test run (tools/night/tests.json) found that the test workflow_check_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/workflow_check_test.py\n\nLast lines of its output:\nworkflow_check: PyYAML is missing (pip install pyyaml)\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-workflow-check-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
   }
  ],
  "sessions": [
