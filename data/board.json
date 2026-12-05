@@ -13158,7 +13158,7 @@
    "col": "done",
    "theme": "Project Ops",
    "title": "Night tests: finish under the cap and write the result",
-   "next": "Waits for the card Board check: block only on what a run changed (c-perf-boardcheck1). Then it makes the night tests finish and write a result, which they have not done once in 12 scheduled nights.",
+   "next": "Built as perfnightfix1: opencv installed in the night job, b3_test alone in g7, row limit 1.5 x declared minutes, retry only under 10 minutes and never after a timeout, a 180 minute budget per group. Proof still to read: the manual run 47469821282 (about 4 hours), a result written to branch night and no group cancelled; the exact commands are in the history. Then c-perf-nighttriage1 sorts the failing rows.",
    "blocks": [
     "c-perf-nighttriage1",
     "c-perf-testselect1"
@@ -13193,6 +13193,10 @@
     {
      "d": "2026-12-04",
      "t": "Shipped as perfnightfix1: the night tests can finish: b3_test has a group of its own, every row has a shorter limit, and the browser job installs opencv"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "perfnightfix1: manual night-tests run started (workflow_dispatch, not a paid job, up to 4 hours, not waited for): run id 47469821282, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282 (commit 5f77eab, which holds g7, limits.py and opencv). THE PROOF is its result: a result written to branch night and no group cancelled. To read it once the run has finished: gh run view 47469821282 --json status,conclusion,jobs --jq '{status,conclusion,jobs:[.jobs[]|{name,conclusion}]}'   then   gh api 'repos/trivituso81/adventures-of-tom/contents/tests/latest.json?ref=night' -H 'Accept: application/vnd.github.raw' | python3 -I -c \"import json,sys;d=json.load(sys.stdin);print(d['run'],d['date'],len(d['tests']),sum(1 for t in d['tests'] if not t['ok']))\"   (latest.json has date 2026-12-05 and run 47469821282 when it is this run). Expected: g1 to g7 each end with success or a failed row, none cancelled; the Write the night's result step succeeds. A row that fails for a test or game reason is not fixed here (c-perf-nighttriage1). If a group is still cancelled or the report step fails, that is a new miss: write it on this card."
     }
    ],
    "after": "nothing for Tom: c-perf-nighttriage1",
