@@ -18,8 +18,8 @@ const B3SB={on:false,g:null,key:'',cv:null,fam:{},foe:{},spc:{},ro:null};
 const B3SB_D={turns:{x:12,y:15,w:446,h:63},toolsR:18,bar:{x:373,w:280,top:76,bottom:476,wider:40},plate:{x:96,y:466,w:255},mi:{x:127,y:473,w:238},combo:{x:35,y:546,w:390,h:96},cards:{x:460,y:554,w:435,h:78}};
 // The family's heights in design pixels (the comp's, times B3_GROW).
 const B3_GROW=1.32;   // grow1 (then grow2, 12-01 23:50: another 10%, 1.2 x 1.1) (Tom 2026-12-01: "now that we've redone the battle area and we have so much more space"): every party member and every enemy except a boss is drawn 20% larger
-const B3SB_FAM_H={grace:155*B3_GROW,tom:175*B3_GROW,rose:117*B3_GROW,deedee:159*B3_GROW,tnb:175*B3_GROW,nara:97*B3_GROW,
-  amy:175*65/71*B3_GROW,justin:175*76/71*B3_GROW,olivia:175*68/71*B3_GROW,boppy:175*67/71*B3_GROW};   // b3famsize: adults at Tom's scale (175 for 71 in, data/heights.json) times B3_GROW
+const B3SB_FAM_H={grace:175*50/71*B3_GROW,tom:175*B3_GROW,rose:175*40/71*B3_GROW,deedee:175*65/71*B3_GROW,tnb:175*70/71*B3_GROW,nara:175*42/71*B3_GROW,
+  amy:175*65/71*B3_GROW,justin:175*76/71*B3_GROW,olivia:175*68/71*B3_GROW,boppy:175*67/71*B3_GROW};   // b3famsize, heightfix1 (Tom 12-04: Grace looked almost as tall as Tom): everyone at Tom's scale (175 for 71 in) times their real inches over 71 (data/heights.json), no comp heights
 // lineup2 (Tom 12-02 06:38, after rowcol1's two upright lines: "too much overlap and you can't see some characters ... ensures each character is mostly visible in the default lineup stance.
 // You may use spacing, staggering or any other layout technique"): the family's standing spots (centre x, feet y, design pixels).
 // The rule is the staggered line of the classic side-view battles: nobody stands directly in front of anybody. A figure here is about 85 wide and 231 tall and the family's ground is
@@ -49,6 +49,8 @@ function b3StoryFormation(P) {   // P: the party (array of units with .id, .key,
   const free=Math.max(0,room-span(c)),gap=brk<0?0:Math.min(L.gap,free);
   let x=L.left+W(line[0])/2+(free-gap)*L.spare;
   line.forEach((u,i)=>{ out[u.key]=[x,Y[i]]; if(i<n-1) x+=dx(pair[i],c)*fit+(i===brk?gap:0); });
+  // heightfix1: a small member standing last behind a big one must not leave the big one's picture past the ground's edge (the room above counts only the last box)
+  for(let i=n-1;i>=0;i--) { const u=line[i],lim=L.right-W(u)/2,nx=i<n-1?Math.min(lim,out[line[i+1].key][0]-L.step):lim; if(out[u.key][0]>nx) out[u.key][0]=nx; }
   return out;
 }
 // Each figure's width over its height in the mock's own pictures: the list's step and its pointer stand off the figure's box, as the mock's famPos does.

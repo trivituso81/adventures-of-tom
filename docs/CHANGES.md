@@ -1,3 +1,11 @@
+## stdposes11c (2026-12-04): Grace, Rose, Deedee, TNB and Nara are drawn at their real heights next to Tom in a fight
+
+Card c-stdposes11. Tom (screenshot of a fight): "grace is almost the same height as Tom - this can't be right". Fact: the battle clips were already at real height (checked: every clip within 1%), but the fight screen rescales each person to a height table, `B3SB_FAM_H` in `engine/b3-book.js`, and five rows of it came from the layout mock: Grace 155 and Rose 117 against Tom's 175, Deedee 159, TNB 175, Nara 97. Grace was drawn at 89% of Tom, real is 70%.
+
+- **Changed:** every row is now `175 x real inches / 71` (data/heights.json), times `B3_GROW`, the rule the adults already used. Grace 123, Rose 99, Deedee 160, TNB 173, Nara 104 (before the grow factor). Tom, Amy, Justin, Olivia and Boppy are unchanged. No head size or picture was touched, only the size each person is drawn at.
+- **Also:** `b3StoryFormation` now keeps every box inside the ground's edge; with smaller kids a small member standing last behind Tom pushed Tom past it (`node tools/b3_lineup_test.js` failed L1 before the clamp).
+- **Looked at:** a Solo fight, Tom with Grace, before and after (Grace 88% of Tom, then 72%).
+
 ## bcc2 (2026-12-04): Builds screen: four tabs (Overview, Pipeline, My Tests, History) and a new Overview with every number counted in one place
 
 Card c-bcc2 (Build Command Center, P1; package `claude/build-command-center/20-overview.md`). The three tabs Recent, In the works and Archive are now Overview (where the screen opens), Pipeline, My Tests and History. Not yet seen on the phone.

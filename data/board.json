@@ -13299,6 +13299,10 @@
     {
      "d": "2026-12-05",
      "t": "Tom: \"these should have rose's victory and boppy's revised victory\" (victory zip, and Rose's six moves as transparent WebM). Installed as stdposes11b."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom: \"grace is almost the same height as Tom - this can't be right\" (screenshot of a fight). Cause: the fight screen drew people at a table of heights from the layout mock (Grace 155 against Tom 175, Rose 117, Deedee 159, TNB 175, Nara 97) instead of real heights. Now every height is 175 x real inches / 71. Installed as stdposes11c."
     }
    ],
    "prompt": {
