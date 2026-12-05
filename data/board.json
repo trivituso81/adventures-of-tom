@@ -17515,12 +17515,24 @@
     ],
     "cap": 2.41,
     "done_when_made": true,
-    "want": false
+    "want": {
+     "step": "matte",
+     "at": "2026-12-05T07:12:32Z",
+     "n": 7,
+     "est": 1.61,
+     "max": 2.31,
+     "cap": 2.41
+    }
    },
    "history": [
     {
      "d": "2026-12-04",
      "t": "Made by studiobatch1j. Tom passed the clip previews (23:01: \"looks good to me\"). Matte step: Bria background removal on all seven clips, whole clip, transparent, WebM with alpha."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom approved: Cut out the clips (7 jobs, about $1.61, cap $2.41). Tom (23:12): \"i cant find it, i approve you to do it here\" - started by Claude with the same commit the button writes.",
+     "at": "2026-12-05T07:12:32.000Z"
     }
    ]
   },
