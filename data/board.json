@@ -13240,6 +13240,48 @@
      "t": "Made by perfaudit1 (claude/perf-audit.md sections 4 and 5). The only decision from the performance audit that cannot be undone cheaply. The numbers are measured from data/art-prompts.json against art/raw."
     }
    ]
+  },
+  {
+   "id": "c-tomguardown1",
+   "tag": "tomguardown1",
+   "lane": "claude",
+   "col": "done",
+   "theme": "Battle Animations",
+   "title": "Put Tom's own Defend video in the game and remove the old Wan Tom videos",
+   "next": "Shipped as tomguardown1: Tom's Defend (guard) is now his own take 5 upload (rise, held X, lower, 37 pictures). The old Wan guard and idle videos are deleted. Waiting on Tom's play card t-tomguardplay.",
+   "after": "t-tomguardplay",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Tom: \"i'm still seeing Tom's old defend and idle animations in the battle lab... can we remove those old video files from the repo?\" Found: the idle was already his own upload (take 12); his Defend uploads (takes 4 and 5, the same file) were refused by the free check 'The video hardly moves' (a held guard barely moves) so the old Wan guard still played. Tom said: \"yes, bake my guard upload\"."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as tomguardown1: guard clip baked from take 5 (hold from video frame 18, lowering from 46), four old Wan videos removed (wan-tom-guard-v1, v2, wan-tom-idle-v2, v3). The Wan job records and prompt files stay."
+    }
+   ]
+  },
+  {
+   "id": "t-tomguardplay",
+   "title": "Play Tom's new Defend in the Battle Guide",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "todo",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says tomguardown1 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Guard and play it, and start a test fight and choose DEFEND. Look at: the arms rise into an X, hold, then lower and he stands back up; no old Wan version. Then tap All good, or Something is wrong and say what you saw.",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Created by the tomguardown1 session."
+    }
+   ]
   }
  ],
  "sessions": [
