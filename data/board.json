@@ -16637,7 +16637,7 @@
   {
    "id": "t-studiobatch1clips",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "setup",
    "title": "Batch 1 clips: make Tom's 7 Frequent Flier clips",
@@ -16678,6 +16678,11 @@
      "d": "2026-12-04",
      "t": "Tom approved: Make the clips (7 jobs, about $0.84, cap $1.25).",
      "at": "2026-12-05T06:44:10.183Z"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom did this.",
+     "at": "2026-12-05T06:44:18.819Z"
     }
    ],
    "studio": {
@@ -16695,7 +16700,8 @@
      "max": 1.26,
      "cap": 1.25
     }
-   }
+   },
+   "done": "2026-12-04"
   },
   {
    "id": "t-studiobatch1face",
