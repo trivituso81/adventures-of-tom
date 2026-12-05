@@ -37,11 +37,14 @@ const B3_RULES={
   rowByLean:{guard:'front',striker:'front',tempo:'front',support:'back'},
   // Composure (spec 2.7). One action shaves 3 pips at most from one foe (4 for a Full Super Tag Team). At 0 pips the foe is
   // Flustered: it goes behind every unit due inside the next `flusterWindow` ticks and takes `flusteredTaken` more damage.
-  composure:{capPerAction:3,capFullRuckus:4,flusteredTaken:.35,peeve:1,flusterWindow:100},
+  composure:{capPerAction:3,flusteredTaken:.35,peeve:1,flusterWindow:100},
   // Adds (bestiary 1.1): a foe called in mid-fight arrives at this share of its entry's HP, with 0 pips. A side shows 3 in Front and 2 in Back at most.
   add:{hp:.5,room:{front:3,back:2}},
   // Super Tag Team (spec 2.10). Built in stage 6.
-  ruckus:{mix:5,detonation:8,extraHit:1,brk:15,doubleTeam:50,full:100,doubleTeamPower:.5},
+  ruckus:{mix:5,detonation:8,extraHit:1,brk:15,doubleTeam:50,full:100},
+  // Stage E (spec v12.1 5.1, build v12bonds): Combo Attack = (A's Attack + B's Attack) / 2. Tag Team (50%) is `mult` x Combo Attack on one monster, Super Tag Team (100%) on every monster at the standard 70% share
+  // (aoeShare); `mult` is both halves together, one entry per Bond rank (I, II, III); `pips` is the most Composure the action may shave; `refund` is the Pep a Bond III Tag Team gives back to both (inside the 3-a-round cap).
+  combo:{tag:{mult:[1.5,1.5,1.5],pips:[2,3,3]},sup:{mult:[2.4,2.8,3.2],pips:[4,4,5]},refund:1,auraRounds:2},
   // Vibe Mastery (spec section 1; engine/b3-progress.js). rankVp[k] is the VP that reaches Rank k+1; the last one is mastery.
   // v12.1 (spec 1.3 and 2.1, build v12kitsa): 60, 200, 420, 750 (live v11 was 60, 220, 450, 800).
   rankVp:[0,60,200,420,750],

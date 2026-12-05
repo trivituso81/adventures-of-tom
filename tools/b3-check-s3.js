@@ -57,7 +57,7 @@ module.exports=function(T) {
     const {F,P,f}=fight({foes:[{id:'s3_wet'}]}); use(F,P.grace,'s3_sizzle','f0');
     const b=use(F,P.tom,'s3_printed','f0');   // Steam Cloud! 2 + Drench Pet Peeve 1 + printed 2 = 5
     ok(f.pips===5&&of(b,'pips')[0].n===3,'one action stops at 3 pips: '+f.pips);
-    const pay=G('b3PayLedger'),c={F,actor:P.tom,beats:[],g:'post',ledger:{f0:{n:9,peeve:true}},pipCap:RULES.composure.capFullRuckus};
+    const pay=G('b3PayLedger'),c={F,actor:P.tom,beats:[],g:'post',ledger:{f0:{n:9,peeve:true}},pipCap:RULES.combo.sup.pips[0]};
     pay(F,c); ok(f.pips===1,'a 4-pip cap takes 4: '+f.pips);
     ok(use(F,P.tom,'s3_quiet','f0').some(x=>x.t==='pips'&&x.n===1)&&f.pips===0,'a printed Composure number lands with no damage dealt'); });
 

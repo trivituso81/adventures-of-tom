@@ -17,6 +17,11 @@ const B3_OP_LIST=['damage','heal','shield','status','prime','cleanse','strip','s
 // Who an effect lands on.
 function b3Who(F,c,to) {
   if(to==='self') return [c.actor];
+  // Stage E: carrier: the unit that holds the status or passive whose listener is running (c.carrier).  bondPair: the two members of the Combo that was just spent (Partner A first).
+  // unit:<id>: the family member with that id, if they are up (a pair's rider names its partners: unit:grace).  bondA and bondB: the Set-Up and the Strike partner.
+  if(to==='carrier') return c.carrier&&b3Alive(c.carrier)?[c.carrier]:[];
+  if(to==='bondPair'||to==='bondA'||to==='bondB') { const K=c.combo?[c.combo.A.key,c.combo.B.key]:(F.bondPair&&F.bondPair.keys); if(!K) return []; const U=K.map(k=>b3Unit(F,k)).filter(b3Alive); return to==='bondPair'?U:U.slice(to==='bondA'?0:1,to==='bondA'?1:2); }
+  if(typeof to==='string'&&to.startsWith('unit:')) return F.party.filter(o=>o.id===to.slice(5)&&b3Alive(o));
   if(to==='attacker') return c.src?[c.src]:[];
   if(to==='adjacent') return c.tgt?b3Adjacent(F,c.tgt):[];
   if(to==='allies') return b3Live(F,c.actor.side);

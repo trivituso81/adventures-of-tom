@@ -317,7 +317,7 @@ function b3Hit(F,c,t,per,flavors,e,single) {
     const pv=b3Peeves(t).includes(fl),rs=t.resists.includes(fl)&&!b3HasFlag(t,'resistStep');   // stage 19: Breaking Exclusive lowers a resistance one step (it becomes neutral)
     // What this hit is, for the mods that only count on some hits (a Quirk's `when`, a rider like Spit Shine): b3Mods in engine/b3-core.js.
     const mx={F,c,a,t,fl,pierce};
-    let dmg=b3Stat(a,'atk')*per*100/(100+b3Stat(t,'def'))*b3OutMult(a,bonus,mx)*(pv?B3_RULES.peeve+b3Sum(a,'peeveAdd'):1)*(rs?B3_RULES.resist:1)*(crit?B3_RULES.crit.dmg*(1+b3Sum(a,'critDmg',mx)):1)*b3TakenMult(t,red,mx);
+    let dmg=(c.comboAtk!=null?c.comboAtk:b3Stat(a,'atk'))*per*100/(100+b3Stat(t,'def'))*b3OutMult(a,bonus,mx)*(pv?B3_RULES.peeve+b3Sum(a,'peeveAdd'):1)*(rs?B3_RULES.resist:1)*(crit?B3_RULES.crit.dmg*(1+b3Sum(a,'critDmg',mx)):1)*b3TakenMult(t,red,mx);
     if(single&&fl==='clobber'&&b3EffRow(F,t)==='back') dmg*=1-B3_RULES.backRowClobber;
     if(t.side==='party') dmg*=F.mods.taken;
     const stamped=a.side==='party'&&t.side==='foe'&&t.stamp===fl;
