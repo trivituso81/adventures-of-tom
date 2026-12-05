@@ -17523,6 +17523,33 @@
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47492865566",
      "n": 7,
      "est": 1.59
+    },
+    "jobs": {
+     "26": {
+      "n": 26,
+      "name": "studio-tom-sds-open-matte",
+      "step": "matte",
+      "rev": 1,
+      "state": "done",
+      "url": "https://v3b.fal.media/files/b/0ab52c27/Q81GD53Ubo3Xn9EN2mOVN_4352638d-2e35-4c9f-abd6-0a0fde6eaea5.webm",
+      "file": "results/batch-01/studio-tom-sds-open-matte.webm",
+      "endpoint": "bria/video/background-removal",
+      "settings": {
+       "background_color": "Transparent",
+       "output_container_and_codec": "webm_vp9",
+       "preserve_audio": false
+      },
+      "charge": 0.2275,
+      "charge_basis": "estimate, $0.14: the higher of the planned unit price and fal's own ($0.14) times 1.625 s. fal reports no charge; fal billing has the real one.",
+      "secs": 1.625,
+      "w": 768,
+      "h": 1344,
+      "fps": 24.0,
+      "frames": 39,
+      "why": "",
+      "at": "2026-12-05T07:13:04Z",
+      "charged": true
+     }
     }
    },
    "history": [
