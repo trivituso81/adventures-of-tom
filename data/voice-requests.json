@@ -33,6 +33,23 @@
    "script": "[bragging] Million Miler coming through!",
    "at": 1796496945733,
    "rid": "r1796496945733-97j"
+  },
+  {
+   "kind": "tts",
+   "line": "b|tom|Go away.",
+   "voice_id": "cjVigY5qzO86Huf0OWal",
+   "fallback_ids": [],
+   "text": "[sterm, very fast] Go. away.",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.85,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[sterm, very fast] Go. away.",
+   "at": 1796496952374,
+   "rid": "r1796496952374-x25"
   }
  ],
  "cancel": []
