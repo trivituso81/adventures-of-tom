@@ -18574,29 +18574,6 @@
    "after": "nothing for Tom: end"
   },
   {
-   "id": "svc-art-bake",
-   "service": "art-bake",
-   "lane": "github",
-   "col": "prog",
-   "theme": "Tools",
-   "title": "art-bake is running",
-   "next": "art-bake is running",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47575879208",
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-05",
-     "t": "art-bake started."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-05",
-   "changed": "2026-12-05"
-  },
-  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -23741,49 +23718,6 @@
    "cards": [
     "c-stale-tests"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEJKXVspWj8C79SgbR",
-   "title": "Remake Rose's Giddyup and Deedee's Wet-Floor videos",
-   "first": "2026-11-21T16:32:27-08:00",
-   "last": "2026-11-21T22:19:54-08:00",
-   "tags": [
-    "wanch5",
-    "wanauto1",
-    "wanmop1",
-    "giddyupbake1",
-    "pairmove1",
-    "wanstuck1",
-    "wanstuck1b",
-    "videohist1",
-    "wanpurpose1",
-    "wanqueue1",
-    "wanfeedback1"
-   ],
-   "cards": [
-    "c-wanch5",
-    "c-wanauto1",
-    "c-wanmop1",
-    "c-giddyupbake1",
-    "c-pairmove1",
-    "c-wanstuck1",
-    "c-videohist1",
-    "c-wanpurpose1",
-    "c-wanqueue1",
-    "c-wanfeedback1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDLUieFcPSCe8LNEhP",
-   "title": "Repair three tests that already failed on main",
-   "first": "2026-11-21T22:09:52Z",
-   "last": "2026-11-21T22:19:53Z",
-   "tags": [
-    "staletests1"
-   ],
-   "cards": [
-    "c-stale-tests"
-   ]
   }
  ],
  "seen": {
@@ -23935,8 +23869,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "e07d42a9cd846ece6da8a3ad8cf96d97d0e4223d",
- "synced_at": "2026-12-05T22:17:51+00:00",
+ "synced": "db421c345fb1dc796506846dfa9e6f9d3d241fca",
+ "synced_at": "2026-12-05T22:20:12+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
