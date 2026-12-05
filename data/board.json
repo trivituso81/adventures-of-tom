@@ -14263,6 +14263,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGSbuHVeukGSbuH9Ah4HLKzJJKx",
+   "title": "Install the new standard battle clips for all characters",
+   "first": "2026-12-04T19:40:24-08:00",
+   "last": "2026-12-04T19:40:53-08:00",
+   "tags": [
+    "stdposes11c"
+   ],
+   "cards": [
+    "c-stdposes11"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
    "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
    "first": "2026-12-04T17:42:36-08:00",
@@ -20346,20 +20358,6 @@
    "cards": [
     "c-voiceboard"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGPY7Epbtv1rgdkxsq",
-   "title": "Fix: Play the Grump Hollow wrapper trail",
-   "first": "2026-11-21T03:22:40Z",
-   "last": "2026-11-21T03:40:35Z",
-   "tags": [
-    "fix-hollowtrail-play-2",
-    "board-qa2"
-   ],
-   "cards": [
-    "c-fix-hollowtrail-play-2",
-    "b-board-qa2"
-   ]
   }
  ],
  "seen": {
@@ -20503,8 +20501,8 @@
    "takes/20261205T032942-w5p/state.json"
   ]
  },
- "synced": "0ed6355c8cc1281b3ff6bd2730984cbff0406ae3",
- "synced_at": "2026-12-05T03:40:18+00:00",
+ "synced": "ae292d81dac40688dd8a1ed17afb8e964858ce87",
+ "synced_at": "2026-12-05T03:41:07+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
