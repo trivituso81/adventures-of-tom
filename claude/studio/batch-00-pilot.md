@@ -2,7 +2,7 @@
 
 Process: claude/animation-studio.md. This record is written as the batch runs: every fal reply's links and charges go in the moment the reply arrives (section 5, step 5).
 
-Status: plan approved by Tom 2026-12-04 18:13 ("go"), with his line. Picture message sent.
+Status: finished 2026-12-04 23:3x. Plan approved 18:13; the move approved 22:45; mattes made and checked; sources in the repo. Next: wiring (c-studiowire1).
 
 ## 1. The plan (approved 12-04 18:13)
 
@@ -391,15 +391,65 @@ Tom (22:35), on preview 12: "his mouth needs to start moving as soon as he says 
 - Preview 13 sent (`bagbash-preview-13.mp4`, voice on the 1x half).
 - For the game (c-studiowire1): the engine's `lipsync` swaps two stills on a hold only. This move needs the mouth on moving clips too: bake a second, mouth-open copy of brace f7 to f25 and shove f6 to f24 (the matte frames, the mouth pasted by the table) and have the part swap between the two copies frame for frame by the line's envelope (data/lipsync.js). One new field on a part, no change to the move's rules.
 
-Reply 6: (waiting)
+Reply 6 (Tom pasted it back 12-04 23:14, with the three .webm files attached; not needed): all 3 mattes ran once, none failed.
 
+| Job | File | Link (permanent) | Made | Charge |
+|---|---|---|---|---|
+| 14 | studio-tom-ffs2-brace-t1-matte.webm | https://v3b.fal.media/files/b/0ab52b9d/FV6muJIhHxzFvX-soMUFa_studio-tom-ffs2-brace-t1-matte.webm | 1.624 s, 768x1344, 24 fps, alpha | not reported |
+| 15 | studio-tom-ffs2-shove-t2-matte.webm | https://v3b.fal.media/files/b/0ab52b9e/u8j2wnDqgiA2p4DA2JOKr_studio-tom-ffs2-shove-t2-matte.webm | 2.333 s, 768x1344, 24 fps, alpha | not reported |
+| 16 | studio-tom-ffs2-settle-t2-matte.webm | https://v3b.fal.media/files/b/0ab52b9d/PpDn4yDQOSbr5zBpMuPfi_studio-tom-ffs2-settle-t2-matte.webm | 1.624 s, 768x1344, 24 fps, alpha | not reported |
+
+Claude's checks and the frames for the game:
+- Decoded with `ffmpeg -c:v libvpx-vp9` (ALPHA_MODE 1): 39, 56 and 39 RGBA frames; fitted as the clips (scale to 720x1260, pad 10 rows): feet on row 1101, top 335.
+- Alpha: 85 percent fully clear, 11 percent fully solid, 3.3 percent soft, all of it on the outline (hair, fingers). The grey jeans: no soft or see-through pixels inside them. Enclosed see-through areas up to 1,161 px are the real gap between the wristwatch arm and the body (brace and settle), kept. Looked at on a dark and a light background at 1x and 3x: clean.
+- Repair: only holes under 40 px, ringed by solid body, where the clip shows the body: 2 holes, 6 px (brace frame 1) and 30 px (settle frame 21), both at x 456, row 821 (his wrist by the hip), filled from the clip. 36 and 175 px of small enclosed gaps where the clip shows background were kept. The untouched mattes are kept as `art/raw/clips/studio-tom-ffs2-<part>-matte.webm`.
+- Game sources (lossless #FF00FF, hard edges, for `bake_clip.py --key exact`; no figure pixel is exactly the key colour): `art/raw/clips/studio-tom-ffs2-brace-t1.mov` (39 frames), `studio-tom-ffs2-shove-t2.mov` (56), `studio-tom-ffs2-settle-t2.mov` (39); mouth-open copies for the parts that play while he talks, `studio-tom-ffs2-brace-t1-talk-f7-f25.mov` (19 frames, all with the mouth) and `studio-tom-ffs2-shove-t2-talk-f6-f24.mov` (19 frames; 15 with the mouth, frames 15 to 18 unchanged); the hold pictures `studio-tom-ffs2-hold-t1-closed.png` (shove t2 frame 24) and `-open.png` (the same frame with the talk mouth, moved by the table).
+- Exact key check (the game's own `key_exact` on every frame, the pinhole test's method): no pinholes in the jeans; the only enclosed holes left are the kept real gaps; the hold pictures have none. Note: `tools/movebench/pinhole_test.py` names Reserve Card Flex's files only, so it was run in its method on these files (`claude/studio/` does not hold the script; the check is in this record).
+- Joins on the final cuts: brace f25 to shove f6 0.986 (2.4%), the hold (shove f24) to settle f4 0.959 (3.9%), settle f25 to the idle 0.984, the idle to brace f7 0.976.
+
+## 2b. The move as approved (12-04 22:45, Tom: "ok looks good lets finish this move")
+
+| Part | Seconds | Source | Frames | Speed | Notes |
+|---|---|---|---|---|---|
+| brace | 0.00 to 0.50 | studio-tom-ffs2-brace-t1.mov | 7 to 25 (19) | 1.58x | no run in; the bag drops 0.15 to 0.50 |
+| hold A2 | 0.50 to 0.60 | brace frame 25 | pad | | |
+| shove | 0.60 to 0.98 | studio-tom-ffs2-shove-t2.mov | 6 to 24 (19) | 2.08x | release mark frame 22 (0.92 s, full reach) |
+| line hold | 0.98 to 4.35 | studio-tom-ffs2-hold-t1-closed.png / -open.png | lipsync | | line from 0.15; mouth by the take's envelope |
+| settle | 4.35 to 5.00 | studio-tom-ffs2-settle-t2.mov | 4 to 25 (22) | 1.41x | no run home |
+| total | 5.00 | | | | |
+
+The line: tom.bag_bash, "Oops, I think I went over the weight limit again.", Tom's take (script "Oops! [sarcastic, fast] I think I went over the weight limit again.", 3.00 s, speech to 2.72 s) merged in data/voice/tom.js; said at 0.15 s (data/moves/move-overhead-bin-bag-bash.json rev 2). While the brace and shove play (0.15 to 0.98) the mouth comes from the talk copies, frame for frame, wherever the voice is loud (envelope at 10 ms, open above 4 percent of the peak, flipping every 0.09 s); then on the hold the two hold pictures swap the same way, ending closed.
+
+The bag: `art/raw/stage/studio-carryon-heavy-t2.png` (transparent, the roller in a 720x1280 frame at x 275 to 443, rows 793 to 1101, lightened 18 percent except the tag). Drawn at 3.0 times that size relative to Tom's frame, always in front of Tom. Its floor line is row 1191 of Tom's frame (90 px below his feet). Its back edge at hand height (column 164 of the bag's crop, times 3) is at x 225 of Tom's frame, so at full reach his near (wristwatch) hand is covered up to the watch. It drops from above the screen 0.15 to 0.50 (falling faster as it goes), squashes 0.50 to 0.62 with a `thump` and a 6 px shake; stands still until 0.92; slides upright on its wheels to the monster's near edge, slowing a little, arriving at 1.30 (the hit: freeze 80 ms, knock 18 px, `thud`, 10 px shake); tumbles forward 95 degrees about its front bottom corner over 0.40 s, speeding up, with a 7 px shake as it lands (about 1.66); fades out 1.70 to 2.10. Zone One's `roll` step (keys of x, y, rot, alpha) may carry the drop, the slide and the tumble; a turn about a corner rather than the centre may need one new field.
 
 ## 3. Protocol numbers
 
 | Measure | Value |
 |---|---|
-| Tom's pastes and copies | 1 (this card's prompt into the conversation) |
+| Messages Tom pasted into the fal chat | 7 (pictures twice, the redo of A, clips, the clip redo, the matte twice: the first matte message was withdrawn unsent) |
+| Replies Tom copied back | 6, plus 4 sets of files he downloaded and attached (not needed: Claude downloads every link) |
+| Pastes per move | about 13 to fal and back, against about 25 round trips on Reserve Card Flex |
+| Jobs run from one message without stopping | 4 pictures, 3 clips, 3 mattes, once each message said it was the OK |
+| File names | exact in every reply; changed in every zip |
+| Links that failed to download | 0 of 13 |
+| Clips of 1.5 to 2 s | held up (1.625 and 2.333 s made) |
+| Bria decodes here | yes, with clean edges and 36 px repaired in all |
+| Picture by repo link | yes (4 links, every one taken) |
+| Jobs paid | 5 pictures, 5 clips (1 shove and 1 settle made again after Tom's new push picture), 3 mattes |
+| Charges | not reported by the assistant for any job (Nano Banana bills by tokens); planned at about $0.81 for one clean pass, about $1.20 with the redo. Read the real total in fal billing. |
+| Time | 17:40 to 23:14, about 5.5 hours of conversation, most of it free retiming and placing of the game-drawn bag (13 previews) |
+| Stops by the stop-loss | none (the overhead pose and the brace picture missed different ways; the brace picture was kept by Tom's eye) |
 
 ## 4. What was learned
 
-(at the hand-off)
+| Lesson | Rule it leaves |
+|---|---|
+| The fal account had no @Tom_Idle_Grey | The anchor is a repo picture given by link, made by Claude from the hero at the idle video's scale |
+| "Run without asking" did not override the account's ask-first setting | Every message says it is the OK to run now |
+| fal stretches pictures to 768x1376 and makes clips at 768x1344 (scale and crop) | Claude fits both back; never resize a clip non-uniformly |
+| Arms overhead on a big-headed caricature looked distorted | Poses that need long reach (overhead) are avoided; check proportions in the plan |
+| Claude read the brace picture as "explaining"; Tom saw "getting ready to push" | Tom's eye decides a pose; measurements only flag |
+| Tom made his own push picture mid-batch | The next clip that ends or starts on a changed picture is remade; the earlier matte message is withdrawn |
+| Most of the conversation was placing the game-drawn bag | Show a rough game-drawn object in the first preview, sized and placed by the edge where the hands meet it, drawn in front of the body, standing a little in front of the feet |
+| Tom wanted the line from the first beat and the mouth with it | Plan the line from the first beat when he asks; mouth-open copies of moving frames, placed by a tracked table, cover the clips made with the mouth closed |
+| Charges never came back | Read the batch's spend in fal billing; keep the cap as a plan, not a live meter |
