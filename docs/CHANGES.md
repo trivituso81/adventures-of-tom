@@ -1,3 +1,7 @@
+## board-flightcancelq (2026-12-05): Flight Canceled waits for Tom to approve the podium and the CANCELED board, and its last-part prompt is rewritten
+
+Card c-flightcancel1 (board only, no game file changed, so the full test was skipped under the Battle Guide and board rule). A session claimed the card to finish it, found the two stage props made (QA 15 of 15 and 14 of 15, $0.09) but still `draft` in the Art Library, so it moved the card to Queued behind t-flightcancelart and wrote "ended without shipping" on it. The card's prompt now covers only what is left: confirm the baked props, look at the move with the real pictures, ship flightcancel1. Nothing was built, generated or spent.
+
 ## studiowire1 (2026-12-05): Tom's Overhead-Bin Bag Bash plays from the studio pilot's own videos, four parts in exactly 5.00 s, with the HEAVY bag as a stage object
 
 Card c-studiowire1 (the third proof of the studio process, the first thrown thing). Nothing was generated or spent; every picture is from the pilot's lossless #FF00FF sources. `python3 tools/smoke.py` ran: every check passed except the tag bump, which `ship.py` does. Under the studio plan (claude/studio/batch-00-pilot.md section 2b), no part, second, frame or setting was changed.

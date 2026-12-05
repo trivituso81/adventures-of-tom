@@ -15973,11 +15973,11 @@
    "id": "c-flightcancel1",
    "tag": "flightcancel1",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Wire Tom's Flight Canceled (7 s)",
-   "next": "Part one is built and pushed as flightcancel1a: the 7.000 s move (ahem 1.00, cross 1.30, line hold 3.10, settle 1.60), clips baked from the lossless keyed frames, the line, the new name, tests and frames. It waits on your card t-flightcancelart (approve the podium and the CANCELED board). Then a session confirms the art-bake Action baked them to data/stage/, looks at the move in a bench fight with the real pictures, ships flightcancel1 and hands you t-flightcancelplay. Nothing was paid.",
+   "next": "Waits on your card t-flightcancelart. The podium and the CANCELED board pictures are made (QA 15 of 15 and 14 of 15) but not approved: open that card, press Open the podium and the CANCELED board, look at both, Approve or Reject each. The move itself is built and tested (flightcancel1a). When both are approved, a session confirms the art-bake Action baked them to data/stage/, looks at the move in a bench fight with the real pictures, ships flightcancel1 and hands you t-flightcancelplay. Nothing was paid by this session.",
    "created": "2026-12-04",
    "changed": "2026-12-05",
    "blocks": [
@@ -15988,13 +15988,13 @@
     "opening": "pasted by Tom from the board"
    },
    "prompt": {
-    "what": "Builds Flight Canceled in the game from batch 1's files, with the podium and board pictures made in the Art Library, and one play card for you.",
+    "what": "Last part of Flight Canceled: bake the approved podium and CANCELED board, look at the move with the real pictures, ship flightcancel1, hand Tom one play card.",
     "before": [
-     "Open a NEW conversation in the Little Elsewhere Project. Attach nothing: the files are in the repo."
+     "Wait until Tom's card t-flightcancelart is Done (both pictures approved). Then open a NEW conversation in the Little Elsewhere Project. Attach nothing: the files are in the repo."
     ],
-    "model": "Claude Sonnet 5.5 (row C: a move staged from studio files; two new stage props)",
-    "effort": "high",
-    "text": "Read CLAUDE.md, claude/animation-studio.md (sections 2, 3, 6 and 8), claude/studio/batch-01.md (the approved plan, the timelines in seconds, every file and what was learned) and docs/MOVE_FILES.md, then card c-flightcancel1 in data/board.json. Your first push is the commit board: start c-flightcancel1. Wire the move as an assembly in docs/MOVE_FILES.md format the way reservecard1, zoneone1 and studiowire1 wired theirs (their headings in docs/CHANGES.md): bake the clips from the sources in art/raw/clips/ with tools/clip-bake/studio_matte.py frames (lossless keyed frames) into tools/clip-bake/bake_clip.py --key exact, never through H.264 or MP4; the hold stills are the baked pictures of the talk hold (the lipsync part: the hold still and its talk still, ending closed); the game draws everything the plan's table lists as game-drawn, never a video; no rule, number or id of the move changes. Checks before pushing: tools/movebench/pinhole_test.py on every baked picture with the grey jeans reported on their own; a timeline test that asserts each state starts and ends at the plan's seconds and the total is exactly the planned length; the packed size of each clip against the existing ones; frames of every state boundary in portrait and landscape from the Battle Guide preview and from a bench fight, looked at. Run python3 tools/smoke.py (game files change). Wire Tom's Frequent Flier Skill 4, renamed Flight Canceled (display name only: the id gate_podium_mic_change and its file names stay; rename it in data/b3-kit-tom.js, the Battle Guide words and anywhere a player reads it), 7.0 s, from the timeline in batch-01.md 'Move 2': clip studio-tom-fcx-ahem-t1 on screen 1.00 s (the podium slides in), clip studio-tom-fcx-cross-t1 1.30 s (the split-flap board flips to CANCELED), the line hold on holdB with holdBtalk swapped for 3.10 s, then clip studio-tom-fcx-settle-t1 1.60 s (the podium slides out). The line is my working draft, not Tom's wording: 'Your flight is canceled. Enjoy the terminal.' (11 syllables). Add it to data/lines.js wired to this move (run python3 tools/clip-audit/unused_voice.py before pushing) and make the play card's second question whether Tom wants it worded differently (ask script is not needed: he says it in the card's note). The effects are the spec's: standard Racket on an enemy row, strip 1 buff from each monster hit, pull one back-row monster to the front; the damage lands on the announcement's boom at 'terminal' (about 5.2 s on the move clock) and the hit is drawn by the game (a shout wave from the podium), never a video. Nothing is thrown. The podium and the split-flap board (CANCELED) are new stage props: add them as Art Library entries by the Props flow (docs/PROP_ART.md, tools/art-library/), write one Tom pictures card (ask pictures, with links) for them, and bake them as stage objects once approved; if they are not approved yet when the rest is built, move this card to Queued behind that Tom card with a history line and stop (CLAUDE.md, Images only in the Art Library). Then add one Tom play card (ask play, where phone) as this card's after: where to open the move, what to look at (the cancel X, the podium and board, the line and the boom, the smug face), All good or Something is wrong. Update the ledger row in section 8 of claude/animation-studio.md, write the docs/CHANGES.md heading flightcancel1 and run python3 tools/ship.py flightcancel1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "model": "Claude Sonnet 5.5 (last part: bake two approved props, look at the move, ship)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, then card c-flightcancel1 and card t-flightcancelart in data/board.json, and the heading flightcancel1a in docs/CHANGES.md (the move is already built: assembly of four parts, 7.000 s, line, rename, tests flightcancel_test.py and flightcancel_pinhole_test.py). Your first push is the commit board: start c-flightcancel1. 1) Confirm stage-tom-podium and stage-tom-splitflap are approved in data/art-prompts.json and that the art-bake Action baked them to data/stage/ (key tom/podium and tom/splitflap); if the Action has not, run tools/clip-bake/bake_stage.py the way docs/PROP_ART.md says. If either is not approved, add one history line saying why and move the card back to Queued behind t-flightcancelart, then stop. 2) Look at the move with the real pictures: frames of every state boundary (0.5, 1.0, 1.7, 2.3, 3.5, 5.2, 5.4, 6.2, 6.95 s) in portrait and landscape, from the Battle Guide preview and from a bench fight, and look at them; check the podium slides in and out, the board shows CANCELED spelled exactly, the shout wave lands on the boom at 5.2 s, the monsters are knocked back and one back-row monster is pulled forward. Fix only what the frames show, one change per try. 3) Run python3 -I tools/movebench/flightcancel_test.py, python3 -I tools/movebench/flightcancel_pinhole_test.py, python3 tools/clip-audit/unused_voice.py and python3 tools/smoke.py (game files change). 4) Update the ledger row in section 8 of claude/animation-studio.md, write the docs/CHANGES.md heading flightcancel1 and run python3 tools/ship.py flightcancel1. Tom's play card t-flightcancelplay already exists: move it to Up next with the right words if they changed, keep its second question (does he want the line 'Your flight is canceled. Enjoy the terminal.' worded differently). Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
@@ -16025,9 +16025,14 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Ended without shipping: a session claimed this card to finish it, but the podium and the CANCELED board are made and not yet approved (Art Library status draft, pictures on branch artgen), and the rule is that stage props are baked only once Tom approves them (CLAUDE.md, Images only in the Art Library). Moved to Queued behind t-flightcancelart; nothing was built or changed in the game, nothing was spent."
     }
    ],
-   "after": "t-flightcancelplay"
+   "after": "t-flightcancelplay",
+   "waiting_on": "tom"
   },
   {
    "id": "c-milertransfer1",
