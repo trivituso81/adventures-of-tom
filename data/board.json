@@ -14746,8 +14746,10 @@
    "url": "https://claude.ai/code/session_01RXeukCyY9HpB9ME83PcenL",
    "title": "Studio by the API: one tap per step, no copy and paste",
    "first": "2026-12-05T04:25:29Z",
-   "last": "2026-12-05T04:25:29Z",
-   "tags": [],
+   "last": "2026-12-05T04:27:51Z",
+   "tags": [
+    "studioapi1"
+   ],
    "cards": [
     "c-studioapi1"
    ]
@@ -21035,8 +21037,8 @@
    "takes/20261205T032942-w5p/state.json"
   ]
  },
- "synced": "0dbf73beead0cd23ebf5fc471f94c06ae14e1c0f",
- "synced_at": "2026-12-05T04:25:48+00:00",
+ "synced": "178b23b948e4a1e6706750e07933b97d0af0a241",
+ "synced_at": "2026-12-05T04:28:10+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
