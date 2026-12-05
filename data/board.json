@@ -13273,6 +13273,10 @@
     {
      "d": "2026-12-04",
      "t": "Part shipped as studiopilot1t: Tom's recorded Bag Bash line is in the game and starts as the bag drops"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Part shipped as studiopilot1u: in the pilot's preview Tom's mouth moves from \"Oops\""
     }
    ],
    "prompt": {
@@ -17294,6 +17298,39 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
+   "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
+   "first": "2026-12-04T17:42:36-08:00",
+   "last": "2026-12-04T22:44:01-08:00",
+   "tags": [
+    "studiopilot1a",
+    "studiopilot1b",
+    "studiopilot1c",
+    "studiopilot1d",
+    "studiopilot1e",
+    "studiopilot1f",
+    "studiopilot1g",
+    "studiopilot1h",
+    "studiopilot1i",
+    "studiopilot1j",
+    "studiopilot1k",
+    "studiopilot1l",
+    "studiopilot1m",
+    "studiopilot1n",
+    "studiopilot1o",
+    "studiopilot1p",
+    "studiopilot1q",
+    "studiopilot1r",
+    "studiopilot1s",
+    "studiopilot1t",
+    "studiopilot1u"
+   ],
+   "cards": [
+    "c-studiopilot1",
+    "t-bagbashvoice"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
    "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
    "first": "2026-12-04T21:02:15-08:00",
@@ -17331,38 +17368,6 @@
     "c-stdposes11",
     "c-idlerate1",
     "t-idlerate1-pick"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
-   "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
-   "first": "2026-12-04T17:42:36-08:00",
-   "last": "2026-12-04T22:30:37-08:00",
-   "tags": [
-    "studiopilot1a",
-    "studiopilot1b",
-    "studiopilot1c",
-    "studiopilot1d",
-    "studiopilot1e",
-    "studiopilot1f",
-    "studiopilot1g",
-    "studiopilot1h",
-    "studiopilot1i",
-    "studiopilot1j",
-    "studiopilot1k",
-    "studiopilot1l",
-    "studiopilot1m",
-    "studiopilot1n",
-    "studiopilot1o",
-    "studiopilot1p",
-    "studiopilot1q",
-    "studiopilot1r",
-    "studiopilot1s",
-    "studiopilot1t"
-   ],
-   "cards": [
-    "c-studiopilot1",
-    "t-bagbashvoice"
    ]
   },
   {
@@ -23587,8 +23592,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "9cb07d541933ae9698795fffb4dbcfa5edcb7d77",
- "synced_at": "2026-12-05T06:42:47+00:00",
+ "synced": "e12630dc900587c41b40e3ad9bec58497e8804e9",
+ "synced_at": "2026-12-05T06:44:16+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
