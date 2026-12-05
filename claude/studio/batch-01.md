@@ -2,9 +2,9 @@
 
 Process: claude/animation-studio.md. Route: the API (section 7), one board button per step, docs/STUDIO_API.md. This record is written as the batch runs.
 
-Status: plan revised 2026-12-04 21:4x after Tom's notes (Suite Door line first; Skill 4 renamed Flight Canceled; Capstone now follows Tom's own design: the Porsche transfer with private stairs and a red carpet). Waiting for Tom's go. Nothing is paid.
+Status: plan approved 2026-12-04 21:49 (Tom: "Go"). Step 2 pictures made 2026-12-04 21:56 by the studio-gen Action (9 jobs, $0.36 booked, one tap), downloaded and fitted by Claude; waiting for Tom's verdict on the contact sheet. Nothing else is paid.
 
-## 1. The plan (draft, not yet approved)
+## 1. The plan (as approved)
 
 Common to all three: Tom, the anchor `art/raw/stage/studio-tom-idle-grey.png` (feet row 1101, 770 px tall), seed 1, H3 Max 768P, hand names "the forward arm, the one without the wristwatch" and "the wristwatch arm". No move runs in or home: Tom stays on his home spot and the game slides the set pieces in, so the 1.05 s of running is in no plan. Every plan adds to its length exactly.
 
@@ -102,7 +102,39 @@ Every picture also carries: "His legs, feet, clothes and the flat grey backgroun
 
 ## 2. Jobs, links and charges
 
-(written as each step runs)
+Step 2, pictures. Action run https://github.com/trivituso81/adventures-of-tom/actions/runs/47486275343, Tom's taps 21:55, all nine made, none failed, $0.36 booked (an estimate: fal reports no charge). Tom's pastes: 0 (one two-tap button).
+
+| Job | Name | Made from | Link | Seed | Booked |
+|---|---|---|---|---|---|
+| 1 | studio-tom-sds-A | anchor | https://v3b.fal.media/files/b/0ab52a58/PXQ6xzFbVRJ7hAc0B6pl-_9q2ybCDx.png | 1 | $0.04 |
+| 2 | studio-tom-sds-B | job 1 | https://v3b.fal.media/files/b/0ab52a5b/GJs6S8VZqPhoJNHUWm9u3_m0qcqprI.png | 1 | $0.04 |
+| 3 | studio-tom-sds-Atalk | job 1 | https://v3b.fal.media/files/b/0ab52a5d/R-3TqoCh-c8esfYAwRUjV_PVPDdd2E.png | 1 | $0.04 |
+| 4 | studio-tom-fcx-A | anchor | https://v3b.fal.media/files/b/0ab52a5f/2SU1qjXDB8kxkdACSb8mT_5vcgcFS8.png | 1 | $0.04 |
+| 5 | studio-tom-fcx-B | job 4 | https://v3b.fal.media/files/b/0ab52a62/ftei3pAu5ypGatvUJG1Q0_uN6tBVF0.png | 1 | $0.04 |
+| 6 | studio-tom-fcx-Btalk | job 5 | https://v3b.fal.media/files/b/0ab52a64/Q21Jivm7hVgskRB-9TL6__kgOaHmj2.png | 1 | $0.04 |
+| 7 | studio-tom-mmt-A | anchor | https://v3b.fal.media/files/b/0ab52a66/NzCnY7_2Kko0YfUt5w_U5_pNBRFIqX.png | 1 | $0.04 |
+| 8 | studio-tom-mmt-B | job 7 | https://v3b.fal.media/files/b/0ab52a68/ZosCQfNURgLSlEjZng9e0_EiYbif1y.png | 1 | $0.04 |
+| 9 | studio-tom-mmt-Btalk | job 8 | https://v3b.fal.media/files/b/0ab52a6b/BmZsdErhTs79wP_GAFYPS_bpwfx2Ls.png | 1 | $0.04 |
+
+### Fit and checks (Claude, free, 2026-12-04)
+
+Each raw picture is 768x1376. Fit: scaled by 1280/1376 and centred on a 720x1280 #808080 canvas; alignment search found shift 0,0 for all nine; feet row 1102 in all nine (anchor 1102). Region paste: rows 900 and below (legs, shoes, lower hands) come from the source picture exactly (difference 0 in the B and talk pictures; at most 10 levels on the A pictures where grey pixels at the figure's edge were set to flat 128); above row 900 only the changed region (difference above 28, closed and widened) is new. The three talk pictures are the B picture with only a feathered mouth box (about x 285 to 420, y 495 to 600) taken from the generated talk picture, which is how they will be used. Background set to flat 128 everywhere it connects to the border (the generator's background was 126 to 127 with faint ghost bands where arms had been).
+
+Looked at (3x face crops against the anchor and the pilot's pictures):
+
+| Picture | What is drawn | Flag |
+|---|---|---|
+| sds-A | Both arms straight out to his sides at chest height, palms forward, fingers together, hands empty, watch on the far arm. Head turned left like the anchor, eyes looking left, small smile. | none |
+| sds-B | Palms pressed together at the chest, fingers up. Head turned toward the camera, eyes looking at the viewer, small closed smile. | head angle differs from sds-A and the anchor |
+| sds-Atalk | Mouth open in an oval, eyes and head as sds-A. | none |
+| fcx-A | Forward fist at his mouth, the knuckles against the lower lip; the watch arm hangs. Head turned toward the camera, eyes at the viewer. | head angle; the lips under the fist show a slightly open mouth |
+| fcx-B | Forearms crossed in an X, fists at the shoulders, watch visible. Head toward the camera, brows level, lips closed. | head angle |
+| fcx-Btalk | As fcx-B with the mouth open. | head angle (as fcx-B) |
+| mmt-A | Dark aviators on, arms at his sides, lips closed. Head toward the camera. | head angle |
+| mmt-B | Forward hand up, index finger on the bridge of the aviators; the hand overlaps the near cheek. Head toward the camera, lips closed. | head angle |
+| mmt-Btalk | As mmt-B with the mouth open. | head angle (as mmt-B) |
+
+Cause found: the plan's words "eyes looking straight ahead" and "chin lifted a little" read as "at the camera" for 7 of the 9 pictures (the pilot's B kept the head turned left). sds-A, with no head words, kept the anchor's head angle.
 
 ## 3. What was learned
 
