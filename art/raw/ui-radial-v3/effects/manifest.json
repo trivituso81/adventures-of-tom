@@ -1,0 +1,91 @@
+{
+  "style": "white tintable glyphs on transparent background, shared scale so relative sizes match",
+  "glyph_tint": "#F3E6C8",
+  "sizes": [
+    64,
+    128,
+    256
+  ],
+  "icons": [
+    {
+      "name": "effect-clobber",
+      "files": [
+        "effect-clobber-64.png",
+        "effect-clobber-128.png",
+        "effect-clobber-256.png"
+      ],
+      "suggested_block_color": "#B8322A",
+      "represents": "Clobber hit, no status"
+    },
+    {
+      "name": "effect-sizzle",
+      "files": [
+        "effect-sizzle-64.png",
+        "effect-sizzle-128.png",
+        "effect-sizzle-256.png"
+      ],
+      "suggested_block_color": "#D9772B",
+      "represents": "Sizzle, also Toasty status"
+    },
+    {
+      "name": "effect-drench",
+      "files": [
+        "effect-drench-64.png",
+        "effect-drench-128.png",
+        "effect-drench-256.png"
+      ],
+      "suggested_block_color": "#2F7FC1",
+      "represents": "Drench, also Drenched status"
+    },
+    {
+      "name": "effect-razzle",
+      "files": [
+        "effect-razzle-64.png",
+        "effect-razzle-128.png",
+        "effect-razzle-256.png"
+      ],
+      "suggested_block_color": "#C9A23A",
+      "represents": "Razzle, also Dazzled status"
+    },
+    {
+      "name": "effect-racket",
+      "files": [
+        "effect-racket-64.png",
+        "effect-racket-128.png",
+        "effect-racket-256.png"
+      ],
+      "suggested_block_color": "#8A4FC4",
+      "represents": "Racket, no status"
+    },
+    {
+      "name": "effect-buffs",
+      "files": [
+        "effect-buffs-64.png",
+        "effect-buffs-128.png",
+        "effect-buffs-256.png"
+      ],
+      "suggested_block_color": "#2A9D8F",
+      "represents": "Buffs"
+    },
+    {
+      "name": "effect-debuffs",
+      "files": [
+        "effect-debuffs-64.png",
+        "effect-debuffs-128.png",
+        "effect-debuffs-256.png"
+      ],
+      "suggested_block_color": "#7B3F6E",
+      "represents": "Debuffs"
+    },
+    {
+      "name": "effect-heal",
+      "files": [
+        "effect-heal-64.png",
+        "effect-heal-128.png",
+        "effect-heal-256.png"
+      ],
+      "suggested_block_color": "#5E9E3A",
+      "represents": "Heal"
+    }
+  ]
+}

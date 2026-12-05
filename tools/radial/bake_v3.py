@@ -152,5 +152,18 @@ def emblems():
                 "// (engine/b3-radial.js b3rHead). Written by tools/radial/bake_v3.py; never edit by hand.\nconst VIBE_EMBLEMS=" + json.dumps(done) + ";\n")
     return len(done)
 
+
+# ---------------- radialmenu7: Tom's ability effect icons (one per flavor, plus Heal, Buffs, Debuffs split out of Support) ----------------
+def effects():
+    """art/raw/ui-radial-v3/effects/effect-<name>-128.png tinted with the manifest's glyph cream into art/ui/radial3/fx-<name>.webp
+    (fx-clobber, fx-sizzle, fx-drench, fx-razzle, fx-racket, fx-buffs, fx-debuffs, fx-heal). The well colours are the manifest's suggested_block_color,
+    copied into B3R_FX in engine/b3-radial.js."""
+    D = os.path.join(SRC, 'effects'); EM = json.load(open(os.path.join(D, 'manifest.json'))); tint = hexrgb(EM.get('glyph_tint', '#F3E6C8')); out = {}
+    for e in EM['icons']:
+        im = Image.open(os.path.join(D, e['name'] + '-128.png')).convert('RGBA')
+        c = Image.new('RGBA', im.size, tint + (0,)); c.putalpha(im.getchannel('A'))
+        out[e['name']] = (save(c, 'fx-' + e['name'].replace('effect-', '')), e['suggested_block_color'])
+    return out
+
 if __name__ == '__main__':
-    main(); print(json.dumps(icons())); print(turn_halo()); print('emblems', emblems())
+    main(); print(json.dumps(icons())); print(turn_halo()); print('emblems', emblems()); print(json.dumps(effects()))

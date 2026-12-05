@@ -70,42 +70,6 @@
       ],
       "suggested_glyph_tint": "#F3E6C8",
       "suggested_block": "#1F2A4A"
-    },
-    "racket": {
-      "files": [
-        "icon-racket-master.png",
-        "icon-racket@2x.png",
-        "icon-racket@1x.png"
-      ],
-      "suggested_glyph_tint": "#F3E6C8",
-      "suggested_block": "#7B3FB8"
-    },
-    "razzle": {
-      "files": [
-        "icon-razzle-master.png",
-        "icon-razzle@2x.png",
-        "icon-razzle@1x.png"
-      ],
-      "suggested_glyph_tint": "#F3E6C8",
-      "suggested_block": "#C9962B"
-    },
-    "burst": {
-      "files": [
-        "icon-burst-master.png",
-        "icon-burst@2x.png",
-        "icon-burst@1x.png"
-      ],
-      "suggested_glyph_tint": "#F3E6C8",
-      "suggested_block": "#B3261E"
-    },
-    "heart": {
-      "files": [
-        "icon-heart-master.png",
-        "icon-heart@2x.png",
-        "icon-heart@1x.png"
-      ],
-      "suggested_glyph_tint": "#F3E6C8",
-      "suggested_block": "#5E9A2E"
     }
   },
   "palette": {
@@ -115,5 +79,6 @@
     "razzle_block": "#C9962B",
     "burst_block": "#B3261E",
     "heart_block": "#5E9A2E"
-  }
+  },
+  "_note": "radialmenu7: racket, razzle, burst and heart were replaced on the tiles by the ability effect icons (../effects/) and removed."
 }

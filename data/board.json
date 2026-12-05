@@ -64,7 +64,7 @@
    "col": "prog",
    "theme": "Battle System",
    "title": "Radial menu: effect icons, Support split in three",
-   "next": "Building: Tom's ability effect icons and well colours on every move tile (Clobber, Sizzle, Drench, Razzle, Racket, Heal, Buffs, Debuffs), with each Support move shown as a Heal, a Buff or a Debuff by what it does.",
+   "next": "Shipped radialmenu7: your effect icons and well colours are on every move tile; Support moves show as Heal (9) or Buff (16); no Support move debuffs a monster today, so Debuff shows nowhere yet. The battle rules still read one Support type. Waiting on your look: card t-radialplay.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -89,8 +89,13 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Built radialmenu7 (B3R_FX, b3rSupportKind). tools/radial_test.py passes."
     }
-   ]
+   ],
+   "after": "t-radialplay"
   },
   {
    "id": "c-radialmenu6",
@@ -17521,6 +17526,10 @@
     {
      "d": "2026-12-05",
      "t": "radialmenu6: the Vibe headers now carry your sticker emblems."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "radialmenu7: tiles now carry your effect icons; Support moves show as Heal or Buff."
     }
    ]
   },

@@ -103,6 +103,17 @@ Card c-milertransfer1. Tom's design of 12-04 21:38 (claude/studio/batch-01.md, M
 - **Looked at:** Battle Guide preview (951 x 535) at 0.4, 0.9, 1.6, 2.0, 2.15, 2.6, 3.3, 3.62, 4.0, 4.45, 4.78, 4.84, 5.4, 6.6, 8.6, 9.4, 9.88 and 10.02 s, and a real fight through the See it in a fight address at 844 x 390, 390 x 844 and the Duo sideways layout (951 x 648, two Mudlings, 39 damage on each at the stairs) and at 844 x 390 against Bog Toad and Skeeter. The stairs land on the monsters' side partly off the top left of the screen; the carpet runs along the family's ground line; Tom appears at the open door when his step-out clip starts (no walk out of the car: the car art cannot show it, which is Tom's call at the play).
 - **Board:** card c-milertransfer1 hands Tom t-milertransferplay (where phone).
 
+## radialmenu7 (2026-12-05): your ability effect icons on every move tile, and Support split into Heal, Buff and Debuff
+
+Card c-radialmenu7. Tom (14:19, with ability-effect-icons.zip): "here are the ability effects icon which pair with another change - separating out heals, buffs, and debuffs from the Support group".
+
+- **Icons and colours.** Every move tile's well now uses your effect icon and your suggested well colour: Clobber, Sizzle, Drench, Razzle, Racket, Heal, Buffs, Debuffs (cream glyphs). Sizzle and Drench no longer borrow the old icons.
+- **Support split in three.** A Support move shows as Heal when it heals or revives (9 moves: Pick-Me-Up, Sheet Pan Bribe, Colossal Diamond Gold Dumpling, Backup-Lamby Snuggle Tuck, Deedee Makes It Better, Cherry Cup Liquid Medicine, Tupperware Leftover Pack, Dairy-Free Snack Pack, Diaper Bag Snack Drop), as Debuff when it puts a debuff on a monster (no Support move does that today, so the Debuff icon shows nowhere yet), and as Buff otherwise (16 moves, such as Suite Door Slide and NeeDoh Stretch Pass). The split is in what the menu shows: the battle rules still treat these moves as one Support type, so nothing about how a move works or what a monster is weak to changed.
+- **Purged.** The megaphone, sparkle, burst and heart from ui-icons-v2 (the effect icons replace them on the tiles), their files and manifest entries.
+- **Graphics.** `art/raw/ui-radial-v3/effects/` (your 128 px files and manifest); `python3 tools/radial/bake_v3.py` (`effects`) writes `art/ui/radial3/fx-<name>.webp`.
+- **Code.** `B3R_FX`, `b3rSupportKind`, `b3rFx` in `engine/b3-radial.js`.
+- **Tests.** `python3 tools/radial_test.py` passes at 951 x 648 and 1440 x 900; looked at Tom's and Grace's lists at the Duo size. `python3 tools/smoke.py`.
+
 ## radialmenu6 (2026-12-05): your sticker Vibe emblems on the Abilities menu's Vibe headers
 
 Card c-radialmenu6. Tom (14:10, with vibe-emblems-sticker.zip): "here are all the vibe icons for the abilities menu".

@@ -22,12 +22,12 @@
 const B3RAD={PW:201,PH:48,GAP:5,CG:44,R:470,HH:76,TT:0,CARD:212,peek:null,hold:null,swallow:false,ov:false};   // ov: the Overpep switch of the Moves list (radialmenu3)
 const B3RAD_HOLD=420;   // how long a press must last to open the ability card instead of using the move   // pill width and height, gap between pills, gap between columns, the bow's radius, header and title heights, card width
 const B3R_ART='art/ui/radial/';
-const B3R_V='radialmenu6';
+const B3R_V='radialmenu7';
 const B3R3_ART='art/ui/radial3/';
 // The v3 pieces, in design pixels: S is the scale of the mockup's pixels (a tile's canvas is 544 x 147 there). Boxes come from manifest.json.
 const B3R3={S:.39,tile:[544,147],tileVis:[11,9],head:[655,189],ctl:[424,118],back:[5,11,122,109],ovp:[115,4,420,118],long:[91,830],short:[62,310]};
 // The well's colour per flavor (manifest palette: racket purple, razzle gold, the red of Clobber, the green of Support; Sizzle and Drench added in the same weight)
-const B3R_FC={clobber:'#B3261E',sizzle:'#D2622A',drench:'#2F7DBF',razzle:'#D19A2E',racket:'#9A45C2',support:'#6E9B2E',cmd:'#2E3358',off:'#A9A6A2'};
+const B3R_FC={cmd:'#2E3358',off:'#A9A6A2'};   // the command well and the grey well (the flavor wells are B3R_FX, radialmenu7)
 const B3R_LOCK='<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="#fff"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#fff" stroke-width="2.4"/></svg>';
 const b3r3Img=f=>B3R3_ART+f+'.webp?v='+B3R_V;
 // The flavor icons from Tom's collection; a support move that heals shows the green cross instead of the heart
@@ -44,12 +44,21 @@ function b3rIcons(x) {
   const fl=x.S?x.S.flavor:[];
   return fl.map(f=>B3R_FL[f]==='fl-support'&&b3rHeals(x.S)?'fl-heal':B3R_FL[f]).filter(Boolean).slice(0,2);
 }
-// radialmenu5: the tile's own icons are Tom's cream glyphs (ui-icons-v2) where he made one; Sizzle, Drench and the heal cross keep the first set, drawn white
-const B3R_IC={racket:'racket',razzle:'razzle',clobber:'burst',support:'heart'};
-function b3rTileIcons(x) {
-  return b3rIcons(x).map((f,k)=>{ const fl=b3rFlavors(x)[k]; return f!=='fl-heal'&&B3R_IC[fl]?'<img class="cr" src="'+b3r3Img('ic-'+B3R_IC[fl])+'" alt="">':'<img src="'+b3rImg(f)+'" alt="">'; }).join('');
+// radialmenu7 (Tom 12-05 14:19, his ability effect icons: "separating out heals, buffs, and debuffs from the Support group"): a tile's well shows what the
+// move does, with his icon and well colour (manifest suggested_block_color). The five damage flavors as before; a Support move is shown as a Heal (it heals or
+// revives), a Debuff (it puts a debuff on a monster) or a Buff (anything else it does for the family). The rules still read one Support flavor.
+const B3R_FX={clobber:'#B8322A',sizzle:'#D9772B',drench:'#2F7FC1',razzle:'#C9A23A',racket:'#8A4FC4',heal:'#5E9E3A',buffs:'#2A9D8F',debuffs:'#7B3F6E'};
+function b3rSupportKind(S) {
+  const E=(S&&S.effects)||[];
+  if(E.some(e=>e.op==='heal'||e.op==='revive')) return 'heal';
+  if(E.some(e=>e.op==='status'&&B3_STATUS[e.id]&&B3_STATUS[e.id].kind==='debuff'&&(e.on==='target'||e.on==='foes'||!e.on)&&/foe/.test(S.target||''))) return 'debuffs';
+  return 'buffs';
 }
-function b3rFlavors(x) { return (x.S?x.S.flavor:[]).filter(f=>B3R_FL[f]).slice(0,2); }
+function b3rFx(x) {
+  const S=x.S; if(!S) return [];
+  return (S.flavor||[]).map(f=>f==='support'?b3rSupportKind(S):f).filter(f=>B3R_FX[f]).filter((f,i,a)=>a.indexOf(f)===i).slice(0,2);
+}
+function b3rTileIcons(fx) { return fx.map(f=>'<img class="cr" src="'+b3r3Img('fx-'+f)+'" alt="">').join(''); }
 // A v3 tile's painted layers (frame for its state, the icon well tinted per flavor, the bevel on top). The words sit over them.
 function b3rTile(state,wells) {
   const w=wells.length===2?'<i class="w1 sa" style="--c:'+wells[0]+'"></i><i class="w2" style="--c:'+wells[1]+'"></i><i class="wd"></i>':'<i class="w1" style="--c:'+(wells[0]||B3R_FC.off)+'"></i>';
@@ -88,7 +97,7 @@ function b3rDrawHalo(t) {
 }
 // Every graphic of the menu is asked for once, when the menu is first made, so no pill or card is drawn before its picture has arrived.
 const B3R_FILES=['card-frame','card-well','card-divider','card-gold','card-over','card-bolt','fl-clobber','fl-sizzle','fl-drench','fl-razzle','fl-racket','fl-support','fl-heal'];
-const B3R3_FILES=['header-turn','ic-back','ic-chevron','ic-abilities','ic-combo','ic-items','ic-guard','ic-escape','ic-racket','ic-razzle','ic-burst','ic-heart','tile-normal','tile-basic','tile-disabled','tile-top','well-slot','well-split-a','well-split-b','well-divider','header','star-on','star-off','chip-back','chip-overpep','bracket-long','bracket-short'];
+const B3R3_FILES=['header-turn','ic-back','ic-chevron','ic-abilities','ic-combo','ic-items','ic-guard','ic-escape','fx-clobber','fx-sizzle','fx-drench','fx-razzle','fx-racket','fx-heal','fx-buffs','fx-debuffs','tile-normal','tile-basic','tile-disabled','tile-top','well-slot','well-split-a','well-split-b','well-divider','header','star-on','star-off','chip-back','chip-overpep','bracket-long','bracket-short'];
 function b3rPreload() { B3RAD.pre=B3R_FILES.map(f=>{ const im=new Image(); im.src=b3rImg(f); return im; }).concat(B3R3_FILES.map(f=>{ const im=new Image(); im.src=b3r3Img(f); return im; })); }
 // Tap and hold: a press on a move pill that lasts B3RAD_HOLD ms (and does not slide away) opens its card; the click that follows that press is swallowed.
 function b3rWireHold(el) {
@@ -163,10 +172,10 @@ function b3rPill(r,have,af,pv,u) {
   let ovc='',ovOk=false;
   if(B3RAD.ov) { if(x.ov&&(!x.ov.why||x.over)) { c.n='✦'+x.ov.cost; c.word=null; ovc=' ovr'; ovOk=true; } else ovc=' ovno'; }
   const state=off&&!ovOk?'disabled':basic?'basic':'normal';
-  const wells=state==='disabled'?b3rFlavors(x).map(()=>B3R_FC.off):b3rFlavors(x).map(f=>B3R_FC[f]);
-  return '<div class="rp '+state+(ic.length<2?' one':' two')+(wk?' wkon':'')+(hi?' hi':'')+(state==='disabled'?' off':'')+(x.over?' ovon':'')+ovc+'" data-i="'+i+'" role="button" aria-pressed="'+hi+'" aria-label="'+btEsc(x.name)+'">'
+  const fx=b3rFx(x),wells=fx.map(f=>state==='disabled'?B3R_FC.off:B3R_FX[f]);
+  return '<div class="rp '+state+(fx.length<2?' one':' two')+(wk?' wkon':'')+(hi?' hi':'')+(state==='disabled'?' off':'')+(x.over?' ovon':'')+ovc+'" data-i="'+i+'" role="button" aria-pressed="'+hi+'" aria-label="'+btEsc(x.name)+'">'
     +b3rTile(state,wells.length?wells:[B3R_FC.off])
-    +'<span class="wl">'+b3rTileIcons(x)+'</span>'
+    +'<span class="wl">'+b3rTileIcons(fx)+'</span>'
     +'<span class="nm"><b>'+btEsc(x.name)+'</b>'+wk+'</span>'
     +'<span class="cp"><b>'+btEsc(c.n)+'</b>'+(c.word===''?'':'<i>'+btEsc(B3_FORECAST.pepWord)+'</i>')+'</span></div>';
 }
