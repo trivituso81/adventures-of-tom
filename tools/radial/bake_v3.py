@@ -50,7 +50,7 @@ def main():
     # tile frames per state, without the icon well (the game tints and stacks the well, then the bevel on top: tile-top)
     def base(state):
         s = st[state]; L = [shade(T + 'tile-drop-shadow', B)]
-        if state == 'basic_attack': L += [tint(T + 'tile-basic-glow', P['basic_trim_gold'])] * 2   # radialfix1 (Tom: the gold glow did not stand out): the glow drawn twice
+        # radialfix3 (Tom: "I want to remove the halo around the reserve card flex card"): no glow in the Basic's frame; the glow is its own piece (tile-glow), used on Overpep tiles
         trim = P[s['tile-trim']] if s['tile-trim'] in P else s['tile-trim']
         body = s.get('tile-body', 'cream_body'); body = P[body] if body in P else body
         cost = P[s['tile-cost']] if s['tile-cost'] in P else s['tile-cost']
@@ -60,6 +60,7 @@ def main():
     out['tile-normal'] = save(base('normal'), 'tile-normal')
     out['tile-basic'] = save(base('basic_attack'), 'tile-basic')
     out['tile-disabled'] = save(base('disabled'), 'tile-disabled')
+    out['tile-glow'] = save(stack([tint(T + 'tile-basic-glow', P['basic_trim_gold'])] * 2, ts), 'tile-glow')
     out['tile-top'] = save(stack([shade(T + 'tile-highlight', W), shade(T + 'tile-shade', B)], ts), 'tile-top')
     for k in ('tile-icon-slot', 'tile-icon-split-a', 'tile-icon-split-b'):
         out[k] = mask(T + k, k.replace('tile-icon-', 'well-'))
@@ -76,8 +77,8 @@ def main():
     out['header'] = save(hdr, 'header')
     # radialmenu5: the turn nameplate of the first menu (Tom's mockup): the same plate and badge with no Rank strip
     turn = stack([shade(H + 'header-drop-shadow', B),
-                  tint(H + 'plate-trim', P['peach_trim']), tint(H + 'plate-fill', P['navy']), shade(H + 'plate-highlight', W), shade(H + 'plate-shade', B),
-                  tint(H + 'badge-outline', P['navy']), tint(H + 'badge-fill', P['emblem_peach']), shade(H + 'badge-highlight', W), shade(H + 'badge-shade', B)], hs)
+                  tint(H + 'plate-trim', P['cream_body']), tint(H + 'plate-fill', P['navy']), shade(H + 'plate-highlight', W), shade(H + 'plate-shade', B),
+                  tint(H + 'badge-outline', P['navy']), tint(H + 'badge-fill', P['cream_body']), shade(H + 'badge-highlight', W), shade(H + 'badge-shade', B)], hs)
     # the drop shadow under the missing strip is cleared: keep shadow only near the plate and badge
     sil = Image.alpha_composite(ld(H + 'plate-silhouette'), ld(H + 'badge-silhouette')).getchannel('A')
     from PIL import ImageFilter
@@ -85,7 +86,7 @@ def main():
     r, g, b_, a = turn.split(); a = ImageChops.multiply(a, near); turn = Image.merge('RGBA', (r, g, b_, a))
     out['header-turn'] = save(turn, 'header-turn')
     # radialfix2 (Tom: "Remove the square backing card"): the Vibe header's plate with no badge; the sticker emblem is the badge itself
-    plate = stack([shade(H + 'header-drop-shadow', B), tint(H + 'plate-trim', P['peach_trim']), tint(H + 'plate-fill', P['navy']), shade(H + 'plate-highlight', W), shade(H + 'plate-shade', B)], hs)
+    plate = stack([shade(H + 'header-drop-shadow', B), tint(H + 'plate-trim', P['cream_body']), tint(H + 'plate-fill', P['navy']), shade(H + 'plate-highlight', W), shade(H + 'plate-shade', B)], hs)
     near2 = ld(H + 'plate-silhouette').getchannel('A').filter(ImageFilter.MaxFilter(15))
     r, g, b_, a = plate.split(); plate = Image.merge('RGBA', (r, g, b_, ImageChops.multiply(a, near2)))
     out['plate'] = save(plate, 'plate')
@@ -163,7 +164,7 @@ def emblems():
         inside = ndimage.binary_fill_holes(ndimage.binary_closing(dm, iterations=2))
         keep = inside.astype(np.float32)
         ba = (np.asarray(body.getchannel('A')).astype(np.float32) * keep).astype(np.uint8)
-        bt = Image.new('RGBA', body.size, hexrgb(P['emblem_peach']) + (0,)); bt.putalpha(Image.fromarray(ba))
+        bt = Image.new('RGBA', body.size, hexrgb(P['cream_body']) + (0,)); bt.putalpha(Image.fromarray(ba))   # radialfix3 (Tom): the tile's inside colour, not beige
         dt = Image.new('RGBA', det.size, hexrgb(P['navy']) + (0,)); dt.putalpha(det.getchannel('A'))
         c = Image.alpha_composite(bt, dt)
         save(c, 'emblem/' + vid); done.append(vid)

@@ -22,7 +22,7 @@
 const B3RAD={PW:201,PH:48,GAP:5,CG:44,R:470,HH:84,TT:0,CARD:212,peek:null,hold:null,swallow:false,ov:false};   // ov: the Overpep switch of the Moves list (radialmenu3)
 const B3RAD_HOLD=420;   // how long a press must last to open the ability card instead of using the move   // pill width and height, gap between pills, gap between columns, the bow's radius, header and title heights, card width
 const B3R_ART='art/ui/radial/';
-const B3R_V='radialfix2';
+const B3R_V='radialfix3';
 const B3R3_ART='art/ui/radial3/';
 // The v3 pieces, in design pixels: S is the scale of the mockup's pixels (a tile's canvas is 544 x 147 there). Boxes come from manifest.json.
 const B3R3={stars:5,S:.39,tile:[544,147],tileVis:[11,9],head:[655,189],ctl:[424,118],back:[5,4,122,118],ovp:[115,4,420,118],long:[91,830],short:[62,310]};
@@ -62,7 +62,7 @@ function b3rTileIcons(fx) { return fx.map(f=>'<img class="cr" src="'+b3r3Img('fx
 // A v3 tile's painted layers (frame for its state, the icon well tinted per flavor, the bevel on top). The words sit over them.
 function b3rTile(state,wells) {
   const w=wells.length===2?'<i class="w1 sa" style="--c:'+wells[0]+'"></i><i class="w2" style="--c:'+wells[1]+'"></i><i class="wd"></i>':'<i class="w1" style="--c:'+(wells[0]||B3R_FC.off)+'"></i>';
-  return '<i class="tf '+state+'"></i>'+w+'<i class="tb"></i>';
+  return '<i class="gl"></i><i class="tf '+state+'"></i>'+w+'<i class="tb"></i>';   // gl: the kit's gold glow, shown on a tile that will be Overpepped (radialfix3)
 }
 
 // Wanted on this render? (b3RenderList asks before drawing its own list.)
@@ -97,7 +97,7 @@ function b3rDrawHalo(t) {
 }
 // Every graphic of the menu is asked for once, when the menu is first made, so no pill or card is drawn before its picture has arrived.
 const B3R_FILES=['card-frame','card-well','card-divider','card-gold','card-over','card-bolt','fl-clobber','fl-sizzle','fl-drench','fl-razzle','fl-racket','fl-support','fl-heal'];
-const B3R3_FILES=['plate','strip','header-turn','ic-back','ic-chevron','ic-abilities','ic-combo','ic-items','ic-guard','ic-escape','fx-clobber','fx-sizzle','fx-drench','fx-razzle','fx-racket','fx-heal','fx-buffs','fx-debuffs','tile-normal','tile-basic','tile-disabled','tile-top','well-slot','well-split-a','well-split-b','well-divider','header','star-on','star-off','chip-back','chip-overpep','bracket-long','bracket-short'];
+const B3R3_FILES=['tile-glow','plate','strip','header-turn','ic-back','ic-chevron','ic-abilities','ic-combo','ic-items','ic-guard','ic-escape','fx-clobber','fx-sizzle','fx-drench','fx-razzle','fx-racket','fx-heal','fx-buffs','fx-debuffs','tile-normal','tile-basic','tile-disabled','tile-top','well-slot','well-split-a','well-split-b','well-divider','header','star-on','star-off','chip-back','chip-overpep','bracket-long','bracket-short'];
 function b3rPreload() { B3RAD.pre=B3R_FILES.map(f=>{ const im=new Image(); im.src=b3rImg(f); return im; }).concat(B3R3_FILES.map(f=>{ const im=new Image(); im.src=b3r3Img(f); return im; })); }
 // Tap and hold: a press on a move pill that lasts B3RAD_HOLD ms (and does not slide away) opens its card; the click that follows that press is swallowed.
 function b3rWireHold(el) {
@@ -190,7 +190,9 @@ function b3rHead(h) {
   if(!h||!h.v) return '';
   // radialfix1 (Tom 12-05 14:45): "the rank ribbons show only 3 filled stars. They should show 5 slots, with the unearned ones as hollow outlines". The ribbon is
   // its own 3-slice piece under the plate, so it runs longer when a Rank title needs the room (it may pass the plate's right end).
-  const art=b3rEmblem(h.vid),max=(h.v.subtitles&&h.v.subtitles.length)||3,rk=Math.min(max,h.rank||1),sub=h.v.subtitles&&h.v.subtitles[rk-1];
+  // radialfix3 (Tom 12-05 15:48: "the stars basically need to be filled out based on what rank the player has achieved for that vibe"): one filled star per Rank
+  // (1 to 5, B3_RULES.rankVp), the Rank title from b3Subtitle (the title of the highest tier reached). Before, the stars stopped at the 3 titles.
+  const art=b3rEmblem(h.vid),rk=Math.max(1,Math.min(B3R3.stars,h.rank||1)),sub=h.v.subtitles&&h.v.subtitles.length?b3Subtitle(h.v,rk):null;
   let st=''; for(let k=0;k<B3R3.stars;k++) st+='<img src="'+b3r3Img(k<rk?'star-on':'star-off')+'" alt="">';
   const nm=String(h.v.name||'');
   return '<div class="hd"><span class="hsx"><span class="st" title="Rank '+rk+'">'+st+'</span><i>'+btEsc(sub||h.word)+'</i></span><i class="hpl"></i>'

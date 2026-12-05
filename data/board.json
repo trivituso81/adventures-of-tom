@@ -65,7 +65,7 @@
    "theme": "Battle System",
    "fix": true,
    "title": "Radial menu: Tom's third QA notes",
-   "next": "Fixing Tom's third round of QA notes on the radial menu.",
+   "next": "Shipped radialfix3: cream emblems and plate borders, stars by real Rank, smaller Back icon and Overpep word, no halo on the Basic, the gold glow on Overpep tiles. Waiting on your look: card t-radialplay.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -96,8 +96,13 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Built radialfix3; tools/radial_test.py passes."
     }
-   ]
+   ],
+   "after": "t-radialplay"
   },
   {
    "id": "c-radialfix2",
@@ -17704,6 +17709,10 @@
     {
      "d": "2026-12-05",
      "t": "radialfix2: your second QA notes are fixed; look again."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "radialfix3: your third QA notes are fixed; look again."
     }
    ]
   },

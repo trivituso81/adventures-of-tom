@@ -128,6 +128,22 @@ Card c-milertransfer1. Tom's design of 12-04 21:38 (claude/studio/batch-01.md, M
 - **Looked at:** Battle Guide preview (951 x 535) at 0.4, 0.9, 1.6, 2.0, 2.15, 2.6, 3.3, 3.62, 4.0, 4.45, 4.78, 4.84, 5.4, 6.6, 8.6, 9.4, 9.88 and 10.02 s, and a real fight through the See it in a fight address at 844 x 390, 390 x 844 and the Duo sideways layout (951 x 648, two Mudlings, 39 damage on each at the stairs) and at 844 x 390 against Bog Toad and Skeeter. The stairs land on the monsters' side partly off the top left of the screen; the carpet runs along the family's ground line; Tom appears at the open door when his step-out clip starts (no walk out of the car: the car art cannot show it, which is Tom's call at the play).
 - **Board:** card c-milertransfer1 hands Tom t-milertransferplay (where phone).
 
+## radialfix3 (2026-12-05): emblems and plate borders in the tiles' cream, stars by real Rank, the gold glow moved from the Basic to Overpep tiles
+
+Card c-radialfix3. Tom (15:48), each note and what changed:
+
+| Note | Now |
+|---|---|
+| Emblem background and the Vibe plate's border are beige | Both are the tiles' cream (#F6E2CC). The turn nameplate's border and portrait card match. |
+| Stars by the Rank reached | One filled star per Rank, 1 to 5 (a Vibe at Rank 5 shows 5 filled). Before, the stars stopped at 3. The Rank title now comes from the game's own rule (`b3Subtitle`: the title of the highest tier reached), so at Rank 2 Frequent Flier reads "Sky Club Applicant". |
+| Back icon too big | 10% smaller, centred in its chip. |
+| Overpep word close to the left edge | 1 px smaller with a little room on its left. |
+| Halo around Reserve Card Flex | Removed (the Basic keeps its gold trim and green +Pep block). |
+| Overpep cards' effect | Tiles that will be Overpepped now get that gold glow (the kit's glow layer and the soft gold glow around it) in place of the old thin glow. |
+
+- **Graphics.** `tools/radial/bake_v3.py`: the Basic's frame has no glow; the glow is its own piece `tile-glow.webp`; the plate trims and emblem bodies are cream.
+- **Tests.** `python3 tools/radial_test.py` passes at 951 x 648 and 1440 x 900. Looked at both menus at the Duo size, and a Rank 5 member with Overpep on. `python3 tools/smoke.py`.
+
 ## radialfix2 (2026-12-05): the radial menu after your second QA notes: tails on letters, emblems as the badge, matching chips, slate and gold switch
 
 Card c-radialfix2. Tom (15:26, second QA notes), each note and what changed:
