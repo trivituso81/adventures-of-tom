@@ -17359,6 +17359,26 @@
    "done": "2026-12-05"
   },
   {
+   "id": "t-milertransferplay",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "play",
+   "where": "phone",
+   "title": "Play Million-Miler Transfer on your phone",
+   "next": "Open the game, press RELOAD on the title screen and check the build chip at the top left says milertransfer1 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Million-Miler Transfer and tap In a fight (Tom opens the fight with it), or press Whole move and Play at 1x to watch it on its own. Look at: (1) the 1 s banner with your bust; (2) you back off screen to the right and the black Porsche drives in from the far background, swerves round and stops, with nothing hitting the monsters yet; (3) the private stairs with the red carpet swing in from the left and slam down on the monsters (flash, shake, damage on all of them); (4) the red carpet rolls out to the car and the back door opens; (5) you are standing at the open door in your aviators and push them up (this is the step out: judge whether it reads as getting out of the car); (6) the line Million Miler coming through. (computer voice until you record it) with the mouth moving and ending closed; (7) the monsters lurch at you and ALL EYES shows (every attack aimed at your family has to aim at you for 2 turns); (8) the hand comes down, the lights come back and a white flash cuts to your idle. Then tap All good, or Something is wrong and say which part.",
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by milertransfer1 (card c-milertransfer1): Tom's own design wired as an assembly, the 1 s banner then exactly 10.00 s, from batch 1's two clips and talk hold plus four new stage pictures."
+    }
+   ],
+   "fyi": true
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -17380,26 +17400,6 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
-  },
-  {
-   "id": "t-milertransferplay",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Battle Animations",
-   "ask": "play",
-   "where": "phone",
-   "title": "Play Million-Miler Transfer on your phone",
-   "next": "Open the game, press RELOAD on the title screen and check the build chip at the top left says milertransfer1 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Million-Miler Transfer and tap In a fight (Tom opens the fight with it), or press Whole move and Play at 1x to watch it on its own. Look at: (1) the 1 s banner with your bust; (2) you back off screen to the right and the black Porsche drives in from the far background, swerves round and stops, with nothing hitting the monsters yet; (3) the private stairs with the red carpet swing in from the left and slam down on the monsters (flash, shake, damage on all of them); (4) the red carpet rolls out to the car and the back door opens; (5) you are standing at the open door in your aviators and push them up (this is the step out: judge whether it reads as getting out of the car); (6) the line Million Miler coming through. (computer voice until you record it) with the mouth moving and ending closed; (7) the monsters lurch at you and ALL EYES shows (every attack aimed at your family has to aim at you for 2 turns); (8) the hand comes down, the lights come back and a white flash cuts to your idle. Then tap All good, or Something is wrong and say which part.",
-   "blocks": [],
-   "created": "2026-12-05",
-   "changed": "2026-12-05",
-   "history": [
-    {
-     "d": "2026-12-05",
-     "t": "Made by milertransfer1 (card c-milertransfer1): Tom's own design wired as an assembly, the 1 s banner then exactly 10.00 s, from batch 1's two clips and talk hold plus four new stage pictures."
-    }
-   ],
-   "fyi": true
   }
  ],
  "sessions": [
