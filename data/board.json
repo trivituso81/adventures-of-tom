@@ -12838,7 +12838,16 @@
      "d": "2026-12-04",
      "t": "Tom sent GPT-6.2 Astra's review of claude/animation-studio.md (\"here is the answer from astra\")."
     }
-   ]
+   ],
+   "prompt": {
+    "what": "Applies GPT-6.2 Astra's outside review to claude/animation-studio.md.\nThe pilot then reads the corrected process.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: rules for picture and video work, where a miss costs money)",
+    "effort": "medium (the findings are written; each edit is small)",
+    "text": "Read CLAUDE.md and card c-animstudio2 in data/board.json. Your first push is the commit board: start c-animstudio2. Apply GPT-6.2 Astra's review to claude/animation-studio.md as listed in the card's history, write the docs/CHANGES.md heading animstudio2 and run python3 tools/ship.py animstudio2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
