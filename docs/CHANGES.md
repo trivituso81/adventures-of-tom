@@ -1,3 +1,7 @@
+## board-zoneone1 (2026-12-04): Zone One Blockade card waits for Reserve Card Flex
+
+Board only, no game files changed. A session started c-zoneone1 with Tom's zip, found its blocker c-reservecard1 not Done, and stopped as the card's prompt says. c-zoneone1 now waits behind c-reservecard1 (listed in its blocks) and returns to Up next by itself when that card is Done.
+
 ## board-notenext1 (2026-12-04): board-sync works again: the note card it makes now has its next step
 
 Board only, no game files changed. `board-sync` failed on every push since a note card was made for the finished Tom card t-combos-calls, because a comment in `r10_notes` (`tools/board_sync.py`) swallowed the `'next'` key, so the new card c-note-combos-calls had no next step and `python3 tools/board_check.py` stopped the job ("c-note-combos-calls: missing next"). Cards could not move, so the start commit `board: start c-zoneone1` left the card in Up next. The comment now sits on its own line. Test: `python3 tools/board_sync_test.py` (new R10 check that the note card has a next step; it fails without the fix and passes with it). `python3 tools/board_test.py /tmp/board` times out waiting for `#bcopy` in this cloud workspace both with and without the change, so it was not a check of this fix.
