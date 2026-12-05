@@ -12752,29 +12752,6 @@
    "after": "nothing for Tom: end"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-04",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-04",
-   "changed": "2026-12-04"
-  },
-  {
    "id": "c-stdposes11",
    "tag": "stdposes11",
    "lane": "claude",
@@ -12811,6 +12788,29 @@
     "effort": "high",
     "text": "Read CLAUDE.md and card c-stdposes11 in data/board.json. Finish installing Tom's standard battle clips (idle, run, hit, dodge, guard, ko, victory) for the nine existing characters, remove Cast, and stage Bobby and Ilan. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04"
   }
  ],
  "sessions": [
