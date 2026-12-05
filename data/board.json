@@ -23572,18 +23572,6 @@
    "cards": [
     "c-anim-rose-hit-uy5r"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukD3aizZ58zvZWuqKjr",
-   "title": "Fix: Try auto-approve on Grace's and Rose's party",
-   "first": "2026-11-21T18:59:00-08:00",
-   "last": "2026-11-21T19:03:57-08:00",
-   "tags": [
-    "fix-artgen3try-2"
-   ],
-   "cards": [
-    "c-fix-artgen3try-2"
-   ]
   }
  ],
  "seen": {
@@ -23733,8 +23721,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "c7c3bf730c722cb254cb5f71674c901b95657c40",
- "synced_at": "2026-12-05T18:59:26+00:00",
+ "synced": "1fc2de25ae7e477ba045fc86060657ab0e997ae3",
+ "synced_at": "2026-12-05T19:03:59+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
