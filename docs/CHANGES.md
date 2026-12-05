@@ -1,3 +1,7 @@
+## geminiff1 (2026-12-05): a visual bible and a live-web Gemini task for Tom's six Frequent Flier moves; nothing in the game changed
+
+Card c-geminiff1. Tom (09:50): Gemini must test the live build itself with no recording from him. Files: `claude/qa/tom-frequent-flier-visual-bible.md` (the pass bar and second-by-second blueprint of each move) and `claude/qa/gemini-task-tom-ff-visual-audit.md` (three passes of two moves, a strict check plus a candid look and feel score). Nothing paid; the full game test was skipped (docs and board only).
+
 ## board-polishloop (2026-12-05): new cards for a polish loop, so family moves arrive finished without Tom curating them
 
 Tom (09:49): only Reserve Card Flex and Overweight Bag Bash, the two he curated for hours, look good; the other four Frequent Flier moves are about 2 out of 10; he wants polish, perfect timing, comedy and an epic Capstone without curating every animation. New card c-polishloop1 (design and build the loop: his notes as a checklist, a beat sheet per move, an animatic, a record-and-critique loop by a second agent, the engine's missing polish tools) and c-polishloop2 (prove it on the four weak moves, one reel for Tom). Retired: t-ffretro1 (answered in chat), c-ffretro2 and c-milerstage1 (folded in), and the play cards of the four weak moves. Board only; no game file changed, nothing paid.
