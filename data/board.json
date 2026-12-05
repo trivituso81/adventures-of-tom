@@ -20413,18 +20413,6 @@
    "cards": [
     "c-qa-coh06"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCqqno6Qtzw2doduvF",
-   "title": "The Big One's Inspect text describes a frog",
-   "first": "2026-11-21T03:28:22Z",
-   "last": "2026-11-21T03:29:41Z",
-   "tags": [
-    "qa-coh01"
-   ],
-   "cards": [
-    "c-qa-coh01"
-   ]
   }
  ],
  "seen": {
@@ -20566,8 +20554,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "f6ad389aa5b597d460f2b0b53182059c4a73bef7",
- "synced_at": "2026-12-05T03:29:13+00:00",
+ "synced": "9bae261e9e40af107d4051f5a9f8c03cc8f6fbee",
+ "synced_at": "2026-12-05T03:29:42+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
