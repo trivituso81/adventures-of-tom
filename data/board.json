@@ -13142,7 +13142,7 @@
    "id": "c-perf-nightfix1",
    "tag": "perfnightfix1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Project Ops",
    "title": "Night tests: finish under the cap and write the result",
    "next": "Waits for the card Board check: block only on what a run changed (c-perf-boardcheck1). Then it makes the night tests finish and write a result, which they have not done once in 12 scheduled nights.",
@@ -13153,7 +13153,7 @@
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukDRU7LHpMe3BJTRaa1",
     "opening": "not started"
    },
    "history": [
@@ -13168,6 +13168,10 @@
     {
      "d": "2026-12-04",
      "t": "Unblocked: Board check: block only on what a run changed is done."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "after": "nothing for Tom: c-perf-nighttriage1",
@@ -13643,6 +13647,16 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukDRU7LHpMe3BJTRaa1",
+   "title": "Night tests: finish under the cap and write the result",
+   "first": "2026-12-04T18:41:21-08:00",
+   "last": "2026-12-04T18:41:21-08:00",
+   "tags": [],
+   "cards": [
+    "c-perf-nightfix1"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukEuPR98ypqEKdLFLJ2",
    "title": "Build Command Center: plan and live status header",
@@ -20033,8 +20047,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "fe5c8b9c5d786ba93f0f162198814250910a58e1",
- "synced_at": "2026-12-05T02:40:33+00:00",
+ "synced": "7741d7c9932c1954baba83d32021256462986d03",
+ "synced_at": "2026-12-05T02:41:36+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
