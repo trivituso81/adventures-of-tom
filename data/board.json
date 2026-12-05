@@ -14384,7 +14384,7 @@
    "id": "c-ilan-heroprompts",
    "tag": "ilanhero1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Characters",
    "night": false,
    "title": "Write Ilan's hero and walk prompts in the Art Library",
@@ -14411,6 +14411,10 @@
     {
      "d": "2026-12-04",
      "t": "Done in ilanhero1: two entries added (1218 to 1220, Characters 436 to 438, no other entry changed). The hero prompt is Michael's with only the photo lines changed to the attached picture; the walk prompt is Tom's walk prompt word for word (it keeps \"viewer's left/right\" and the left-edge profile, which name sides of the picture, not hands). Builders mirrored: hero-prompts.js, walk-sheet-prompts.js, groups.js, char-prompts.js GROUP and PRONOUN."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as ilanhero1: Ilan's hero painting and walking sheet are ready to generate in the Art Library"
     }
    ],
    "prompt": {
@@ -14421,7 +14425,8 @@
     "model": "Claude Opus 5.5 (row D: a prompt for a picture generator, judged by taste)",
     "effort": "medium (one prompt pair adapted from Michael's entries, which worked)",
     "text": "Read CLAUDE.md (sections Images only in the Art Library, Image and video prompts: clean, each thing once, New characters and ability pose sheets), claude/handoff-rules.md, docs/CHARACTER_PIPELINE.md (sections 3 and 3A), card c-ilan-heroprompts in data/board.json, claude/next-addendum-ilan.md (Update 2026-12-04) and the Ilan lines of claude/canon-addendum.md. Your first push is the commit board: start c-ilan-heroprompts. TASK: add two Characters entries to the Art Library in data/art-prompts.json, group Ilan: ilan-hero (one full-body hero painting, ar 2:3) and ilan-walking-sheet (3 x 3 walk, ar 1:1, ref art/raw/characters/ilan-hero-ref-v1.png, which the approval writes). Copy the shape and wording of the entries michael-hero and michael-walking-sheet exactly and change only what is about the person. Tom said no photos are needed: the hero's reference is art/raw/studio/guard/ilan-start.png (his approved look, also the first frame of his standard clips art/raw/clips/std-ilan-*); look at it and describe nothing it already shows. He is 5'8, an adult (head share about 0.21 to 0.22). No banned style words (16-bit, 32-bit, SNES, Final Fantasy, pixel art, retro, sprite), no left or right words. Mirror any entry list the Library builds from (tools/art-library/char-prompts.js GROUP and PRONOUN he), print the entry count before and after, assert no other entry changed, run node tools/art-library/validate.js and the Characters EXPECT count in the Art Library test, python3 tools/board_check.py. Then make card t-ilan-heroart Up next (col up, drop waiting_on), write the CHANGES heading ## ilanhero1 and ship with python3 tools/ship.py ilanhero1. Tell Tom the Generate cost before he presses. Do not run any paid job. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-04"
   },
   {
    "id": "t-ilan-heroart",
@@ -14530,6 +14535,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFaTv1FzgEeHtNXq1C",
+   "title": "Write Ilan's hero and walk prompts in the Art Library",
+   "first": "2026-12-04T20:02:33-08:00",
+   "last": "2026-12-04T20:06:34-08:00",
+   "tags": [
+    "ilanhero1"
+   ],
+   "cards": [
+    "c-ilan-heroprompts"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukCZeCwwG2Z9XvH7KHu",
    "title": "Design Bobby's three Vibes and 18 moves",
    "first": "2026-12-04T20:03:38-08:00",
@@ -14537,16 +14554,6 @@
    "tags": [],
    "cards": [
     "c-bobby-kit"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFaTv1FzgEeHtNXq1C",
-   "title": "Write Ilan's hero and walk prompts in the Art Library",
-   "first": "2026-12-04T20:02:33-08:00",
-   "last": "2026-12-04T20:02:33-08:00",
-   "tags": [],
-   "cards": [
-    "c-ilan-heroprompts"
    ]
   },
   {
@@ -20791,8 +20798,8 @@
    "takes/20261205T032942-w5p/state.json"
   ]
  },
- "synced": "3cb4a5859d896ff14c851d6264902c36cbf88e16",
- "synced_at": "2026-12-05T04:03:50+00:00",
+ "synced": "462d15a298dc1d9b16cf82525034486bb6a94bc9",
+ "synced_at": "2026-12-05T04:06:54+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
