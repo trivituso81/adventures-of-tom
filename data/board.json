@@ -23183,18 +23183,6 @@
     "c-anim-grace-cubepop-tvik",
     "c-wanch2"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGAuLzLbsY54jqp2Q1",
-   "title": "Pictures: xAI first, WAN after 2 misses, stop after 4",
-   "first": "2026-11-21T10:07:31-08:00",
-   "last": "2026-11-21T10:07:31-08:00",
-   "tags": [
-    "board-artfallback"
-   ],
-   "cards": [
-    "c-artfallback"
-   ]
   }
  ],
  "seen": {
@@ -23344,8 +23332,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "97ab867a1411bc5fa037bc3224654efe350d48af",
- "synced_at": "2026-12-05T10:06:28+00:00",
+ "synced": "8204c83a650d660b8300f8c9a72b3b3d82bf511c",
+ "synced_at": "2026-12-05T10:11:42+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
