@@ -13188,6 +13188,10 @@
     {
      "d": "2026-12-04",
      "t": "Tom (19:43) finds the process still onerous. At the hand-off, write the batch 1 card to wait on c-studioapi1 (one-tap API steps), not as another round of fal chat pastes."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Part shipped as studiopilot1h: Tom's own push and talk pictures are fitted and replace B and B_talk"
     }
    ],
    "prompt": {
@@ -14535,6 +14539,25 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
+   "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
+   "first": "2026-12-04T17:42:36-08:00",
+   "last": "2026-12-04T20:09:55-08:00",
+   "tags": [
+    "studiopilot1a",
+    "studiopilot1b",
+    "studiopilot1c",
+    "studiopilot1d",
+    "studiopilot1e",
+    "studiopilot1f",
+    "studiopilot1g",
+    "studiopilot1h"
+   ],
+   "cards": [
+    "c-studiopilot1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFaTv1FzgEeHtNXq1C",
    "title": "Write Ilan's hero and walk prompts in the Art Library",
    "first": "2026-12-04T20:02:33-08:00",
@@ -14618,24 +14641,6 @@
    ],
    "cards": [
     "c-stdposes11"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
-   "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
-   "first": "2026-12-04T17:42:36-08:00",
-   "last": "2026-12-04T19:36:06-08:00",
-   "tags": [
-    "studiopilot1a",
-    "studiopilot1b",
-    "studiopilot1c",
-    "studiopilot1d",
-    "studiopilot1e",
-    "studiopilot1f",
-    "studiopilot1g"
-   ],
-   "cards": [
-    "c-studiopilot1"
    ]
   },
   {
@@ -20798,8 +20803,8 @@
    "takes/20261205T032942-w5p/state.json"
   ]
  },
- "synced": "462d15a298dc1d9b16cf82525034486bb6a94bc9",
- "synced_at": "2026-12-05T04:06:54+00:00",
+ "synced": "c1f3d4bb73a39dec090ff1c4e32d3e82a29b8802",
+ "synced_at": "2026-12-05T04:10:14+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
