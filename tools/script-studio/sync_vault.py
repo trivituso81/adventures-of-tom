@@ -1,6 +1,6 @@
 """Refreshes script-studio/reference-vault/ from the repo's own docs. Run from anywhere: python3 tools/script-studio/sync_vault.py
 
-Four files are straight copies. Two are built from the closest repo docs (the studio expects one file for each):
+Five files are straight copies (world-state-facts.md is hand-written in claude/ and is the required hard-lock note). Two are built from the closest repo docs (the studio expects one file for each):
   canon-and-characters.md    = docs/CANON.md + claude/canon-addendum.md
   workshop-and-map-spec.md   = claude/script-workshop-plan.md + docs/SCRIPT_EDITOR.md + docs/MAP_SIZES.md
 To use a hand-written version instead, drop a file with that name into script-studio/reference-vault/ and stop running this script for that name.
@@ -19,7 +19,7 @@ def wr(name, text):
         f.write(text)
     print('wrote', name, len(text), 'chars')
 
-for name in ('comedy-bible.md', 'battle-spec-v11.md', 'bestiary-v11.md', 'story-thread.md'):
+for name in ('comedy-bible.md', 'battle-spec-v11.md', 'bestiary-v11.md', 'story-thread.md', 'world-state-facts.md'):
     wr(name, rd('claude/' + name))
 
 def combo(title, note, parts):

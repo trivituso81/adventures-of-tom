@@ -53,9 +53,13 @@ const CORE_VAULT_DOCS = [
   { id: 'battle-spec-v11.md', name: 'battle-spec-v11.md', core: true },
   { id: 'bestiary-v11.md', name: 'bestiary-v11.md', core: true },
   { id: 'story-thread.md', name: 'story-thread.md', core: true },
+  { id: 'world-state-facts.md', name: 'world-state-facts.md', core: true },
 ];
 
-// Hosted reference vault: the six core docs live next to this page (script-studio/reference-vault/) and are fetched at
+// The Writer, the Blueprint check and the Checker read ONLY these docs. If one is missing, empty or unchecked, the run stops with an error.
+const REQUIRED_WRITER_DOCS = ['canon-and-characters.md', 'comedy-bible.md', 'world-state-facts.md'];
+
+// Hosted reference vault: the seven core docs live next to this page (script-studio/reference-vault/) and are fetched at
 // runtime, so updating the .md files in the repo needs no rebuild. Relative to the page, so it works at any subpath.
 const VAULT_BASE = './reference-vault/';
 
@@ -97,7 +101,7 @@ function mergeHostedDefaults(vaultDocs, hosted) {
   return next;
 }
 
-// Sync Hosted Defaults: reset the six core slots to the hosted files (custom docs are left alone).
+// Sync Hosted Defaults: reset the seven core slots to the hosted files (custom docs are left alone).
 function resetCoreToHosted(vaultDocs, hosted) {
   const next = [...vaultDocs];
   for (const core of CORE_VAULT_DOCS) {
@@ -211,6 +215,7 @@ function createEmptyScene(chapterNum, sceneIndex, overrides = {}) {
     sliders: { ...DEFAULT_SLIDERS, ...(overrides.sliders || {}) },
     lines: overrides.lines || [],
     history: [],
+    blueprintCheck: null,
   };
 }
 
@@ -450,13 +455,7 @@ function lintLine(line, activeBannedWords) {
   const mood = (line.mood || 'none').trim();
 
   if (type === 'dialogue') {
-    if (text.length > 0 && text.length < 35) {
-      warnings.push({
-        code: 'SHORT',
-        severity: 'warn',
-        message: `Short box (${text.length} ch; target 35–115)`,
-      });
-    } else if (text.length > 115) {
+    if (text.length > 115) {
       warnings.push({
         code: 'LONG',
         severity: 'error',
@@ -615,7 +614,7 @@ function compileSlidersPrompt(sliders, activeBannedWords) {
         : 'Allow open family warmth and sincere emotional beats without melodrama.'
     })`,
     `- Target Spoken Dialogue Line Count: STRICTLY between ${s.minLines} and ${s.maxLines} lines of type "dialogue".`,
-    `- Hard Engine Rules: Every "dialogue" line MUST be 35–115 chars. ZERO em dashes ("—"). TNB NEVER uses "!" or ALL-CAPS words. Nara NEVER has type "dialogue" (always "action"). Mood/pose MUST be a single valid value from [${ALL_MOOD_POSE_OPTIONS.join(', ')}] (Vance/Clara/Mr. Pistachio must use "none").`,
+    `- Hard Engine Rules: Every "dialogue" line MUST be 115 chars or fewer. ZERO em dashes ("—"). TNB NEVER uses "!" or ALL-CAPS words. Nara NEVER has type "dialogue" (always "action"). Mood/pose MUST be a single valid value from [${ALL_MOOD_POSE_OPTIONS.join(', ')}] (Vance/Clara/Mr. Pistachio must use "none").`,
     `- Active Banned Words for This Chapter (DO NOT USE): ${
       activeBannedWords.length > 0 ? activeBannedWords.join(', ') : '(none)'
     }.`,
@@ -971,12 +970,9 @@ function migrateModelSettings(settings) {
 // ============================================================================
 
 // ============================================================================
-// SCENE QA PIPELINE (Generate Scene = Draft > Format > QA gate > Auto-rewrite)
+// SCENE LOOP: 1 World-State Check (Blueprint) > 2 Writer chunk (3 to 4 conversations) > 3 Fresh-context Checker. The Linter is the only mechanical gate.
 // ============================================================================
 
-const QA_MAX_RETRIES = 4;
-const QA_STALL_LIMIT = 2; // stop early after this many consecutive retries that do not beat the best score
-const QA_PASS_SCORE = 8;
 // EP Note: a one-line instruction from Tom, injected at the very top of the Writer prompt for one run.
 const epNoteLine = (note) =>
   note && note.trim()
@@ -993,10 +989,6 @@ const branchLabel = (line) => {
   const label = `${kw} ${cond}`.toUpperCase();
   return label.length > 44 ? `${label.slice(0, 43)}\u2026` : label;
 };
-// A scene passes ONLY with score >= QA_PASS_SCORE, 0 linter errors and no high-severity issue in these categories.
-const QA_BLOCKING_CATEGORIES = ['Logic', 'Canon', 'Voice', 'KnowledgeGate'];
-const isBlockingIssue = (i) => i && i.severity === 'high' && QA_BLOCKING_CATEGORIES.includes(i.category);
-
 const DEPRECATED_TERMS = ['Tombo', 'Marlowe', 'Little Elsewhere', 'rhubarb crisp', 'amber', 'Tommy'];
 
 const AI_COMEDY_CLICHES = [
@@ -1044,6 +1036,18 @@ function lintScene(lines, activeBannedWords) {
 
     if (text.includes('—') || (line.speaker || '').includes('—')) {
       push(idx, line, 'EM_DASH', 'Contains an em dash. Use a comma, period or en dash instead.');
+    }
+
+    // Two spoken lines in a row from the same speaker read as one block. Split them with a reply or an action.
+    const prev = idx > 0 ? lines[idx - 1] : null;
+    if (
+      type === 'dialogue' &&
+      prev &&
+      (prev.type || 'dialogue') === 'dialogue' &&
+      speakerLower &&
+      speakerLower === (prev.speaker || '').trim().toLowerCase()
+    ) {
+      push(idx, line, 'SAME_SPEAKER', `Same speaker as the line before (${line.speaker}). Another character must reply in between.`);
     }
 
     if (type === 'dialogue') {
@@ -1148,14 +1152,7 @@ function docText(vaultDocs, name) {
 
 function extractGlobalComedyRules(vaultDocs) {
   const comedy = docText(vaultDocs, 'comedy-bible.md');
-  const spec = docText(vaultDocs, 'workshop-and-map-spec.md');
-  const globalComedy = comedy
-    ? comedy.split(/\n(?=##\s+2\.)/)[0].trim()
-    : '';
-  const addressMatrix = spec
-    ? spec.split(/\n(?=##\s+2\.)/)[0].trim()
-    : '';
-  return [globalComedy, addressMatrix].filter(Boolean).join('\n\n');
+  return comedy ? comedy.split(/\n(?=##\s+2\.)/)[0].trim() : '';
 }
 
 function compileSceneFacts(chapter, scene) {
@@ -1230,11 +1227,48 @@ async function callGeminiText({ apiKey, modelId, prompt, temperature }) {
   return text;
 }
 
-const CRITIC_SCHEMA = {
+const BLUEPRINT_FIELDS = [
+  ['location', 'Location'],
+  ['who_is_present_and_why', 'Who is present and why'],
+  ['already_known_from_prior_scene', 'Already known from prior scene'],
+  ['single_new_beat', 'Single new beat'],
+  ['wayfinding_target', 'Wayfinding target'],
+];
+
+const BLUEPRINT_CHECK_SCHEMA = {
   type: 'OBJECT',
   properties: {
-    pass: { type: 'BOOLEAN' },
-    score: { type: 'NUMBER' },
+    triggers: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: {
+          title: { type: 'STRING' },
+          location: { type: 'STRING' },
+          who_is_present_and_why: { type: 'STRING' },
+          already_known_from_prior_scene: { type: 'STRING' },
+          single_new_beat: { type: 'STRING' },
+          wayfinding_target: { type: 'STRING' },
+        },
+        required: [
+          'title',
+          'location',
+          'who_is_present_and_why',
+          'already_known_from_prior_scene',
+          'single_new_beat',
+          'wayfinding_target',
+        ],
+      },
+    },
+  },
+  required: ['triggers'],
+};
+
+const CHECKER_CATEGORIES = ['Physical', 'Repeat', 'NonSequitur', 'Warmth', 'Clump'];
+
+const CHECKER_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
     issues: {
       type: 'ARRAY',
       items: {
@@ -1242,7 +1276,7 @@ const CRITIC_SCHEMA = {
         properties: {
           lineIndex: { type: 'INTEGER' },
           speaker: { type: 'STRING' },
-          category: { type: 'STRING', enum: ['Comedy', 'Voice', 'Logic', 'Canon', 'KnowledgeGate'] },
+          category: { type: 'STRING', enum: CHECKER_CATEGORIES },
           severity: { type: 'STRING', enum: ['high', 'medium', 'low'] },
           problem: { type: 'STRING' },
           fix: { type: 'STRING' },
@@ -1251,7 +1285,7 @@ const CRITIC_SCHEMA = {
       },
     },
   },
-  required: ['pass', 'score', 'issues'],
+  required: ['issues'],
 };
 
 const HARD_FORMAT_RULES = (activeBannedWords) =>
@@ -1259,7 +1293,8 @@ const HARD_FORMAT_RULES = (activeBannedWords) =>
     'HARD RULES:',
     '- Contractions always in spoken dialogue (I\'m, it\'s, don\'t). ZERO em dashes.',
     '- Never put spoken dialogue (quoted speech) inside an "action" line. Speech is always its own "dialogue" line.',
-    '- Every "dialogue" line is 35 to 115 characters.',
+    '- Every "dialogue" line is 115 characters or fewer.',
+    '- Never two "dialogue" lines in a row from the same speaker.',
     '- TNB never uses "!" or ALL-CAPS words. Nara never speaks (her sounds are "action" lines).',
     '- On screen, the girls\' name for Tom is written "Tata" (no hyphen), never "Ta-Ta". Hyphenated "Ta-Ta" is for TTS pronunciation only.',
     `- Mood/pose is one single value from [${ALL_MOOD_POSE_OPTIONS.join(', ')}]. Julian Vance, Clara and Mr. Pistachio use "none".`,
@@ -1289,82 +1324,267 @@ function toLineObjects(items) {
   }));
 }
 
-function buildQAContext({ vaultDocs, chapter, scene }) {
-  const speakers = scene.requiredSpeakers || [];
-  const comedyBible = extractGlobalComedyRules(vaultDocs);
-  const canon = docText(vaultDocs, 'canon-and-characters.md');
-  const dossiers = extractSpeakerDossiers(vaultDocs, speakers);
-  const facts = compileSceneFacts(chapter, scene);
-  const combatDocs = ''; // Never inject battle-spec-v11.md or bestiary-v11.md into scene dialogue prompts
-  const s = scene.sliders || DEFAULT_SLIDERS;
-  return { comedyBible, canon, dossiers, facts, combatDocs, s };
+// The Writer, the Blueprint check and the Checker may only run when the three required docs are loaded and switched on.
+function requireWriterDocs(vaultDocs) {
+  const problems = [];
+  for (const name of REQUIRED_WRITER_DOCS) {
+    const d = (vaultDocs || []).find((x) => x.name.toLowerCase() === name);
+    if (!d || !d.content || !d.content.trim()) problems.push(`${name} is missing or empty`);
+    else if (!d.inject) problems.push(`${name} is switched off (Inject is unchecked)`);
+  }
+  if (problems.length) {
+    throw new Error(
+      `Required Reference Vault docs are not ready: ${problems.join('; ')}. Open Tab 1 (Vault), use Sync Hosted Defaults, and check Inject on all three.`
+    );
+  }
 }
 
-async function runCriticPass({ ctx, apiKey, auditModelId, lines }) {
-  const { comedyBible, canon, facts } = ctx;
-  const criticPrompt = [
-    'You are a harsh, experienced sitcom Showrunner reviewing a script for the family JRPG "The Adventures of Tom". You protect the comedy, the characters and the canon. Be specific and unsentimental.',
-    'Judge the numbered draft against comedy-bible.md, canon-and-characters.md and the scene\'s knowledge gate.',
-    'Look for: jokes that are not funny or are AI-generic; lines that do not sound like that character; lines that make no sense in the moment; sitcom-cheesy or on-the-nose lines; a beat owned by the wrong character; anyone knowing or referencing something the knowledge gate says they do not know yet; canon violations; character-sheet trivia shoehorned in where nobody would say it.',
-    'Do NOT flag a line merely because its wording differs from a mandatory beat or from text quoted in a beat; beats are plot facts, not a script. Flag beat-related lines ONLY when the dialogue is a flat, unfunny paraphrase, or when the plot fact itself is missing or wrong.',
-    'SCORE CALIBRATION: cap the score at 6.5 or lower if the scene has ANY of: (a) bloated back-and-forth padding on a mundane beat (a simple handoff or prop beat like borrowing a pencil stretched across several turns); (b) awkward or unnatural phrasing that makes the reader pause to work out what it means (invented shorthand, quirky coined phrases); (c) sitcom tropes or meta-jargon (video-game terms like "side quest", recycled travel or aviation puns, a nickname repeated as a tag); (d) a character narrating the scene title or announcing the scene. Flag each such line as an issue. Only award 8 or higher if the scene is lean, immediately clear on first read and genuinely sharp. Do not be generous: a scene that is merely fine scores 6 or 7.',
-    `Score 1 to 10. Set "pass" to false if the score is below ${QA_PASS_SCORE}, OR if any single line is nonsensical, out of character, sitcom-cheesy, or gives the wrong character ownership of a beat. Also set "pass" to false if any issue has severity high in Logic, Canon, Voice or KnowledgeGate. Otherwise true.`,
-    'For each problem give lineIndex (the L number, 1-based), the speaker, a category (Comedy, Voice, Logic, Canon or KnowledgeGate), a severity (high = breaks logic, canon, the character voice or the knowledge gate; medium = clearly weak; low = polish), what is wrong, and a concrete fix. Return an empty issues list only if there is truly nothing to fix.',
+function buildQAContext({ vaultDocs, chapter, scene }) {
+  requireWriterDocs(vaultDocs);
+  return {
+    comedyBible: extractGlobalComedyRules(vaultDocs),
+    canon: docText(vaultDocs, 'canon-and-characters.md'),
+    worldFacts: docText(vaultDocs, 'world-state-facts.md'),
+    dossiers: extractSpeakerDossiers(vaultDocs, scene.requiredSpeakers || []),
+    facts: compileSceneFacts(chapter, scene),
+    combatDocs: '', // Never inject battle-spec-v11.md or bestiary-v11.md into scene dialogue prompts
+    s: scene.sliders || DEFAULT_SLIDERS,
+  };
+}
+
+function toTriggerObjects(items) {
+  return (items || []).map((t) => ({
+    id: uid('trg'),
+    title: String(t.title || '').trim(),
+    location: String(t.location || '').trim(),
+    who_is_present_and_why: String(t.who_is_present_and_why || '').trim(),
+    already_known_from_prior_scene: String(t.already_known_from_prior_scene || '').trim(),
+    single_new_beat: String(t.single_new_beat || '').trim(),
+    wayfinding_target: String(t.wayfinding_target || '').trim(),
+    drafted: false,
+  }));
+}
+
+function formatTrigger(t, position, total) {
+  return [
+    `CONVERSATION ${position} of ${total}: ${t.title || '(untitled)'}`,
+    ...BLUEPRINT_FIELDS.map(([key, label]) => `  ${label.toUpperCase()}: ${t[key] || '(none)'}`),
+  ].join('\n');
+}
+
+// Everything already written before this scene (last scene of the previous written chapter, then earlier scenes of this chapter).
+function priorScenesText(chapters, chapter, scene, maxChars = 14000) {
+  const parts = [];
+  const prevChapter = [...(chapters || [])]
+    .filter((c) => c.number < chapter.number && c.scenes.some((sc) => sc.lines.length > 0))
+    .sort((a, b) => a.number - b.number)
+    .pop();
+  if (prevChapter) {
+    const last = [...prevChapter.scenes].reverse().find((sc) => sc.lines.length > 0);
+    if (last) parts.push(`--- PRIOR CHAPTER ${prevChapter.number}, LAST SCENE ${last.sceneId} (${last.title}) ---\n${numberedScript(last.lines)}`);
+  }
+  const idx = chapter.scenes.findIndex((sc) => sc.id === scene.id);
+  chapter.scenes
+    .slice(0, Math.max(idx, 0))
+    .filter((sc) => sc.lines.length > 0)
+    .forEach((sc) => parts.push(`--- EARLIER SCENE ${sc.sceneId} (${sc.title}) ---\n${numberedScript(sc.lines)}`));
+  let text = parts.join('\n\n');
+  if (text.length > maxChars) text = `(older text trimmed)\n${text.slice(text.length - maxChars)}`;
+  return text || '(No earlier scenes are written yet.)';
+}
+
+// STEP 1: the world-state check. Zero dialogue. One entry per conversation (trigger) of the scene.
+async function runBlueprintCheck({ apiKey, auditModelId, vaultDocs, chapters, chapter, scene }) {
+  const ctx = buildQAContext({ vaultDocs, chapter, scene });
+  const prompt = [
+    'You are the continuity planner for the family comedy JRPG "The Adventures of Tom". Produce a WORLD-STATE CHECK for one scene. Write ZERO dialogue: no quotes, no jokes, no lines of speech.',
+    'Split the scene into its conversations (triggers) in playing order. A conversation is one stretch of talk in one place with one purpose; start a new one when the place, the cast or the purpose changes. Use as few as the scene needs.',
+    'For EVERY conversation fill exactly these fields:',
+    '- title: a short plain label.',
+    '- location: the exact in-game place where the player is standing for this conversation.',
+    '- who_is_present_and_why: each person on screen and the concrete reason they are there. Obey the WORLD-STATE FACTS about who lives where and who owns what.',
+    '- already_known_from_prior_scene: only facts the EARLIER TEXT or the knowledge gate really established. Never invent a fact here. Write "nothing yet" if there is none.',
+    '- single_new_beat: exactly ONE new plot fact or turn this conversation adds. If a mandatory beat is too big, split it across conversations.',
+    '- wayfinding_target: the map destination the player is sent to next and the landmark that gets them there. Write "none, the player stays here" only when they do not move.',
+    'The WORLD-STATE FACTS are hard locks. If a mandatory beat would break one, plan around it and say how in who_is_present_and_why.',
     '',
-    `=== REFERENCE DOC: comedy-bible.md ===\n${comedyBible || '(not loaded)'}\n=== END ===`,
+    `=== REFERENCE DOC: world-state-facts.md ===\n${ctx.worldFacts}\n=== END ===`,
     '',
-    `=== REFERENCE DOC: canon-and-characters.md ===\n${canon || '(not loaded)'}\n=== END ===`,
+    '=== SPEAKER DOSSIERS (from canon-and-characters.md and comedy-bible.md) ===',
+    ctx.dossiers || '(No required speakers set.)',
+    '=== END DOSSIERS ===',
     '',
     '=== SCENE ===',
-    facts,
+    ctx.facts,
     '=== END SCENE ===',
     '',
+    '=== EARLIER TEXT (what the player has already seen) ===',
+    priorScenesText(chapters, chapter, scene),
+    '=== END EARLIER TEXT ===',
+    '',
+    'Return strict JSON only.',
+  ].join('\n');
+  const r = await callGeminiJSON({ apiKey, modelId: auditModelId, prompt, schema: BLUEPRINT_CHECK_SCHEMA, temperature: 0.2 });
+  const triggers = toTriggerObjects(r.triggers);
+  if (!triggers.length) throw new Error('The world-state check came back with no conversations.');
+  return triggers;
+}
+
+// STEP 2: draft 3 to 4 conversations at a time, strictly from the approved blueprint.
+async function runChunkDraft({ apiKey, genModelId, vaultDocs, chapters, chapter, scene, triggers, activeBannedWords, epNote = '' }) {
+  const ctx = buildQAContext({ vaultDocs, chapter, scene });
+  const all = scene.blueprintCheck.triggers;
+  const n = triggers.length;
+  const share = (v) => Math.max(1, Math.round(((Number(v) || 1) * n) / Math.max(1, all.length)));
+  const s = { ...ctx.s, minLines: share(ctx.s.minLines) };
+  s.maxLines = Math.max(share(ctx.s.maxLines), s.minLines);
+  const blueprint = triggers
+    .map((t) => formatTrigger(t, all.findIndex((x) => x.id === t.id) + 1, all.length))
+    .join('\n\n');
+  const soFar = scene.lines.slice(-12);
+  const soFarText = soFar.length
+    ? soFar
+        .map((l, i) => {
+          const num = scene.lines.length - soFar.length + i + 1;
+          return `L${num} [${l.type}] ${l.speaker}${l.mood && l.mood !== 'none' ? ` (${l.mood})` : ''}: ${l.text}`;
+        })
+        .join('\n')
+    : '(Nothing is written yet. This is the opening of the scene.)';
+  const prompt = [
+    ...(epNote && epNote.trim() ? [epNoteLine(epNote), ''] : []),
+    `You are the Head Writer and Comedy Showrunner of the turn-based JRPG "The Adventures of Tom". Write ONLY the ${n} conversation${n === 1 ? '' : 's'} listed in the APPROVED BLUEPRINT below, in order, as a lean, sharp plain-text script.`,
+    'Voice target: Hacks, Schitt\'s Creek, Abbott Elementary, and Early Modern Family. Build every laugh out of the scene\'s COMIC PREMISE and each character\'s specific dossier engine.',
+    'CHUNK RULES:',
+    '- Write the SINGLE NEW BEAT of each listed conversation and nothing else. Do not write conversations that are not listed and do not pre-empt a later beat.',
+    '- Stage every conversation at its LOCATION with exactly the people in WHO IS PRESENT AND WHY.',
+    '- Never repeat anything under ALREADY KNOWN or anything already said in the script so far.',
+    '- Continue directly from the script so far. Your first line must not come from the speaker of its last line.',
+    '- Never two "dialogue" lines in a row from the same speaker. Put another character\'s reply or an action between them.',
+    '- The WORLD-STATE FACTS are hard locks. Obey every line of them.',
+    'Never announce a beat, never narrate the scene title, never speak UI map waypoint labels aloud, and strictly obey the Knowledge Gate.',
+    ...WRITER_CRAFT_RULES,
+    '',
+    compileSlidersPrompt(s, activeBannedWords),
+    '(The line counts above are for THIS chunk only.)',
+    '',
+    'PLAIN-TEXT OUTPUT FORMAT (one item per line, zero markdown fences, zero commentary):',
+    '  ACTION: short concrete physical action supported by the 2D engine (never contains quoted speech)',
+    '  SPEAKER (mood): spoken dialogue (115 characters or fewer, contractions always, zero em dashes)',
+    '  [TEXT_MESSAGE] SPEAKER: text message content (only when scene has a text message beat)',
+    '  [CLOSEUP] painted close-up description (only when scene has a close-up trigger)',
+    '  [FIGHT] encounter name (only when scene has a combat trigger)',
+    `Allowed mood/pose tags (pick ONE or omit): ${ALL_MOOD_POSE_OPTIONS.filter((x) => x !== 'none').join(', ')}.`,
+    'On screen, ALWAYS spell Tom\'s nickname "Tata" (no hyphen), never "Ta-Ta".',
+    `Never use these words/phrases: ${[...new Set([...(activeBannedWords || []), ...DEPRECATED_TERMS, ...AI_COMEDY_CLICHES])].join(', ')}.`,
+    '',
+    `=== REFERENCE DOC: world-state-facts.md ===\n${ctx.worldFacts}\n=== END ===`,
+    '',
+    `=== REFERENCE DOC: comedy-bible.md (global rules) ===\n${ctx.comedyBible || '(not loaded)'}\n=== END ===`,
+    '',
+    '=== SPEAKER DOSSIERS (from canon-and-characters.md and comedy-bible.md) ===',
+    ctx.dossiers || '(No required speakers set.)',
+    '=== END DOSSIERS ===',
+    '',
+    '=== SCENE BACKGROUND (do not cover beats that belong to conversations not listed below) ===',
+    ctx.facts,
+    '=== END SCENE BACKGROUND ===',
+    '',
+    '=== APPROVED BLUEPRINT ===',
+    blueprint,
+    '=== END APPROVED BLUEPRINT ===',
+    '',
+    '=== SCRIPT SO FAR (this scene) ===',
+    soFarText,
+    '=== END SCRIPT SO FAR ===',
+    '',
+    'Output ONLY the script lines now.',
+  ].join('\n');
+  const draftText = await callGeminiText({ apiKey, modelId: genModelId, prompt, temperature: 0.75 });
+  const lines = parsePlainDraftToLines(draftText);
+  if (!lines.length) throw new Error('Model returned no parseable script lines.');
+  return lines;
+}
+
+// STEP 3: a fresh-context audit. It sees the facts, the blueprint, the earlier text and the draft, and nothing from the Writer.
+async function runFreshChecker({ apiKey, auditModelId, vaultDocs, chapters, chapter, scene }) {
+  const ctx = buildQAContext({ vaultDocs, chapter, scene });
+  const bp = scene.blueprintCheck?.triggers?.length
+    ? scene.blueprintCheck.triggers.map((t, i, arr) => formatTrigger(t, i + 1, arr.length)).join('\n\n')
+    : '(No blueprint was approved for this scene.)';
+  const prompt = [
+    'You are an adversarial continuity and logic auditor for the family comedy JRPG "The Adventures of Tom". You did NOT write this script and you owe it nothing. Assume it contains mistakes and find them. Be specific and unsentimental.',
+    'Audit ONLY these five things:',
+    '1. Physical: any contradiction with the WORLD-STATE FACTS, the blueprint locations, or the EARLIER TEXT about where people live, who owns or looks after what, who is where, or what is physically possible (for example gear indoors, someone in two places, someone using something they do not have).',
+    '2. Repeat: information that was already given, texted or established earlier in this scene or in the EARLIER TEXT and is explained again as if new.',
+    '3. NonSequitur: a line that does not follow from the line before it, a reply that does not answer what was said, or a sudden jump of topic with no reason.',
+    '4. Warmth: a line that is colder, more dismissive or more out of voice than the speaker and relationship allow per the dossiers and the facts. Teasing is fine only when it is buffered by care.',
+    '5. Clump: two or more recruitable party-member joins in one conversation, or several new characters arriving at once.',
+    'Do NOT report line length, em dashes, contractions, banned words, repeated speakers, mood tags, spelling of names, or whether a joke is funny. A separate linter handles the mechanical rules.',
+    'For each problem give lineIndex (the L number, 1-based, in the DRAFT below), the speaker, a category (Physical, Repeat, NonSequitur, Warmth or Clump), a severity (high = breaks continuity or a world-state fact, medium = clearly wrong, low = polish), what is wrong, and a concrete fix. Return an empty issues list only if there is truly nothing to fix.',
+    '',
+    `=== REFERENCE DOC: world-state-facts.md ===\n${ctx.worldFacts}\n=== END ===`,
+    '',
+    '=== SPEAKER DOSSIERS (from canon-and-characters.md and comedy-bible.md) ===',
+    ctx.dossiers || '(No required speakers set.)',
+    '=== END DOSSIERS ===',
+    '',
+    '=== SCENE ===',
+    ctx.facts,
+    '=== END SCENE ===',
+    '',
+    '=== APPROVED BLUEPRINT ===',
+    bp,
+    '=== END APPROVED BLUEPRINT ===',
+    '',
+    '=== EARLIER TEXT (what the player has already seen) ===',
+    priorScenesText(chapters, chapter, scene),
+    '=== END EARLIER TEXT ===',
+    '',
     '=== DRAFT ===',
-    numberedScript(lines),
+    numberedScript(scene.lines),
     '=== END DRAFT ===',
     '',
     'Return strict JSON only.',
   ].join('\n');
-  const r = await callGeminiJSON({ apiKey, modelId: auditModelId, prompt: criticPrompt, schema: CRITIC_SCHEMA, temperature: 0.2 });
-  const score = Number(r.score) || 0;
-  const issues = (r.issues || []).map((i) => ({ ...i, lineIndex: Number(i.lineIndex) || 0 }));
+  const r = await callGeminiJSON({ apiKey, modelId: auditModelId, prompt, schema: CHECKER_SCHEMA, temperature: 0.2 });
+  return (r.issues || []).map((i) => ({ ...i, lineIndex: Number(i.lineIndex) || 0 }));
+}
+
+// The saved QA record for a scene. Only the Linter and a high-severity Checker finding can fail a scene.
+function buildCheckerQA(linter, issues, retries = 0) {
   return {
-    pass: r.pass === true && score >= QA_PASS_SCORE && !issues.some(isBlockingIssue),
-    score,
+    passed: linter.length === 0 && !issues.some((i) => i.severity === 'high'),
+    score: null,
+    mode: 'checker',
+    retries,
+    notes: [
+      ...linter.map((e) => `L${e.lineIndex + 1} (${e.speaker || 'n/a'}) [${e.code}]: ${e.message}`),
+      ...issues.map((i) => `L${i.lineIndex} (${i.speaker}) ${i.category} [${i.severity}]: ${i.problem}`),
+    ],
     issues,
+    at: new Date().toISOString(),
   };
 }
 
-async function evaluateScene({ ctx, apiKey, auditModelId, activeBannedWords, lines }) {
-  const linter = lintScene(lines, activeBannedWords);
-  let critic;
-  try {
-    critic = await runCriticPass({ ctx, apiKey, auditModelId, lines });
-  } catch (err) {
-    critic = { pass: false, score: 0, issues: [], unavailable: String(err.message || err) };
-  }
-  return { lines, linter, critic, ok: linter.length === 0 && critic.pass };
-}
-
-// PASS 4 prompt: surgical. Passing lines are kept word for word; only flagged lines (and neighbours needed for logic) change.
+// Surgical rewrite prompt. Passing lines are kept word for word; only flagged lines (and neighbours needed for logic) change.
 function buildRewritePrompt({ ctx, activeBannedWords, ev }) {
-  const { comedyBible, dossiers, facts, combatDocs, epNote } = ctx;
+  const { comedyBible, dossiers, facts, worldFacts, epNote } = ctx;
   const linterList = ev.linter.length
     ? ev.linter.map((e) => `- L${e.lineIndex + 1} (${e.speaker}) [${e.code}]: ${e.message}`).join('\n')
     : '(none)';
-  const criticList = ev.critic.issues.length
-    ? ev.critic.issues.map((i) => `- L${i.lineIndex} (${i.speaker}) [${i.category}]: ${i.problem} FIX: ${i.fix}`).join('\n')
+  const issueList = ev.issues.length
+    ? ev.issues.map((i) => `- L${i.lineIndex} (${i.speaker}) [${i.category}]: ${i.problem} FIX: ${i.fix}`).join('\n')
     : '(none)';
-  const flagged = [...new Set([...ev.linter.map((e) => e.lineIndex + 1), ...ev.critic.issues.map((i) => i.lineIndex)])]
+  const flagged = [...new Set([...ev.linter.map((e) => e.lineIndex + 1), ...ev.issues.map((i) => i.lineIndex)])]
     .filter((n) => n > 0)
     .sort((a, b) => a - b);
   return [
     ...(epNote && epNote.trim() ? [epNoteLine(epNote), ''] : []),
-    'You are the head writer of "The Adventures of Tom". Your draft failed QA. Fix it SURGICALLY.',
+    'You are the head writer of "The Adventures of Tom". Your draft failed its checks. Fix it SURGICALLY.',
     `FLAGGED LINES: ${flagged.length ? flagged.map((n) => `L${n}`).join(', ') : '(none by number; fix the issues listed below)'}.`,
     '- PRESERVE every UNFLAGGED line exactly as written (same words, speaker, type and mood). Do not polish, reorder or reword lines that were not flagged.',
     '- Rewrite ONLY the flagged lines, plus any adjacent lines that must change so the logic and the flow still make sense (for example a reply that no longer follows). You may split, add or delete a line only when a flagged line\'s fix requires it.',
-    '- You MUST rewrite EVERY flagged line (every L number listed under FLAGGED LINES, from the linter or the Showrunner). Returning the same text for a flagged line is a failure. Each Showrunner "FIX" is a direction, not final wording: write fresh, funnier dialogue that solves the problem.',
+    '- You MUST rewrite EVERY flagged line (every L number listed under FLAGGED LINES, from the linter or the Checker). Returning the same text for a flagged line is a failure. Each Checker "FIX" is a direction, not final wording: write fresh, funnier dialogue that solves the problem.',
     '- Fix the cause, not the symptom: a flat joke needs a better joke, not a synonym.',
     ...WRITER_CRAFT_RULES,
     '',
@@ -1373,7 +1593,9 @@ function buildRewritePrompt({ ctx, activeBannedWords, ev }) {
     '=== SPEAKER DOSSIERS ===',
     dossiers || '(none)',
     '=== END DOSSIERS ===',
-    combatDocs ? `\n${combatDocs}\n` : '',
+    '',
+    `=== REFERENCE DOC: world-state-facts.md (hard locks, obey every line) ===\n${worldFacts || '(not loaded)'}\n=== END ===`,
+    '',
     '=== SCENE ===',
     facts,
     '=== END SCENE ===',
@@ -1386,98 +1608,22 @@ function buildRewritePrompt({ ctx, activeBannedWords, ev }) {
     '',
     `=== LINTER ERRORS (must all be fixed) ===\n${linterList}\n=== END ===`,
     '',
-    `=== SHOWRUNNER ISSUES (score ${ev.critic.score}/10) ===\n${criticList}\n=== END ===`,
+    `=== CHECKER FINDINGS ===\n${issueList}\n=== END ===`,
     '',
     'Return the full scene (kept lines plus fixed lines, in order) as JSON matching the schema.',
   ].join('\n');
 }
 
-// Lower is better: a usable critic verdict first, then the higher score, then fewer total problems.
-// Linter errors are mechanical and never outweigh a better Critic score.
-function qualityRank(ev) {
-  const unavailable = Boolean(ev.critic.unavailable);
-  return [
-    unavailable ? 1 : 0,
-    unavailable ? 0 : -ev.critic.score,
-    ev.critic.issues.filter(isBlockingIssue).length,
-    ev.linter.length + ev.critic.issues.length,
-  ];
-}
-function isStrictlyWorse(a, b) {
-  const x = qualityRank(a);
-  const y = qualityRank(b);
-  for (let i = 0; i < x.length; i++) {
-    if (x[i] > y[i]) return true;
-    if (x[i] < y[i]) return false;
-  }
-  return false;
-}
-
-const normLineText = (t) => String(t || '').toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, ' ').trim();
-
-// Critic-flagged lines whose exact text came back unchanged in the rewrite.
-function unchangedFlaggedLines(oldLines, newLines, issues) {
-  const newTexts = new Set(newLines.map((l) => normLineText(l.text)));
-  const seen = new Set();
-  const out = [];
-  for (const i of issues || []) {
-    const old = oldLines[(Number(i.lineIndex) || 0) - 1];
-    if (!old || seen.has(i.lineIndex)) continue;
-    seen.add(i.lineIndex);
-    if (newTexts.has(normLineText(old.text))) out.push({ lineNumber: i.lineIndex, speaker: old.speaker, text: old.text });
-  }
-  return out;
-}
-
-// One rewrite call, plus one forced redo if any Critic-flagged line came back word for word.
-async function rewriteScene({ ctx, apiKey, genModelId, activeBannedWords, ev }) {
-  const prompt = buildRewritePrompt({ ctx, activeBannedWords, ev });
-  const call = async (text, temperature) =>
-    toLineObjects((await callGeminiJSON({ apiKey, modelId: genModelId, prompt: text, schema: SCENE_GEN_SCHEMA, temperature })).lines);
-  let out = await call(prompt, 0.6);
-  const stale = out.length ? unchangedFlaggedLines(ev.lines, out, ev.critic.issues) : [];
-  if (stale.length) {
-    const again = await call(
-      [
-        prompt,
-        '',
-        '=== YOUR LAST ATTEMPT FAILED ===',
-        'You returned these flagged lines word for word. That is not allowed. Rewrite each one now with new, funnier dialogue that fixes its Showrunner issue, and keep everything else as you had it:',
-        ...stale.map((l) => `- L${l.lineNumber} (${l.speaker}): "${l.text}"`),
-        '=== END ===',
-      ].join('\n'),
-      0.8
-    );
-    if (again.length) out = again;
-  }
-  return out;
-}
-
-function buildQAReport(ev, retries) {
-  const notes = [];
-  for (const e of ev.linter) notes.push(`L${e.lineIndex + 1} (${e.speaker || 'n/a'}) linter: ${e.message}`);
-  for (const i of ev.critic.issues) notes.push(`L${i.lineIndex} (${i.speaker}) ${i.category}${i.severity ? ` [${i.severity}]` : ''}: ${i.problem}`);
-  if (ev.critic.unavailable) notes.push(`Showrunner critic unavailable: ${ev.critic.unavailable}`);
-  return {
-    passed: ev.ok,
-    score: ev.critic.unavailable ? null : ev.critic.score,
-    retries,
-    notes,
-    issues: ev.critic.issues,
-    at: new Date().toISOString(),
-  };
-}
-
-// "Fix Linter / Saved Issues": 1 single surgical call + $0 deterministic linter (no hidden Critic loop).
+// "Fix Linter / Saved Issues": 1 single surgical call + $0 deterministic linter (no hidden checker loop).
 async function runFixPass({ apiKey, genModelId, vaultDocs, chapter, scene, activeBannedWords, setStatus }) {
   const prevQa = scene.qa || {};
   const ctx = buildQAContext({ vaultDocs, chapter, scene });
   const before = {
     lines: scene.lines,
     linter: lintScene(scene.lines, activeBannedWords),
-    critic: { pass: false, score: prevQa.score ?? 0, issues: prevQa.issues || [] },
+    issues: prevQa.issues || [],
   };
-  if (before.linter.length === 0 && before.critic.issues.length === 0) {
+  if (before.linter.length === 0 && before.issues.length === 0) {
     throw new Error('Zero linter errors or saved issues to fix.');
   }
   setStatus(`Fixing flagged issues in 1 pass (${genModelId})...`);
@@ -1624,64 +1770,35 @@ function parsePlainDraftToLines(draftText) {
   return out;
 }
 
-// Lean Single-Pass Pipeline: 1 API call (plain screenplay prose for maximum comedic timing) + $0 JS parser + $0 deterministic linter.
-// Zero hidden Critic calls and zero multi-pass auto-rewrite loops.
-async function runSceneQAPipeline({ apiKey, genModelId, vaultDocs, chapter, scene, activeBannedWords, setStatus, epNote = '' }) {
-  const ctx = { ...buildQAContext({ vaultDocs, chapter, scene }), epNote };
-  const { comedyBible, dossiers, facts, s } = ctx;
-  const slidersBlock = compileSlidersPrompt(s, activeBannedWords);
-
-  setStatus(`Drafting scene (1 single pass on ${genModelId})...`);
-  const draftPrompt = [
-    ...(epNote && epNote.trim() ? [epNoteLine(epNote), ''] : []),
-    'You are the Head Writer and Comedy Showrunner of the turn-based JRPG "The Adventures of Tom". Write ONE scene as a lean, sharp plain-text script.',
-    'Voice target: Hacks, Schitt\'s Creek, Abbott Elementary, and Early Modern Family. Build every laugh out of the scene\'s COMIC PREMISE and each character\'s specific dossier engine.',
-    'Never announce a beat, never narrate the scene title, never speak UI map waypoint labels aloud, and strictly obey the Knowledge Gate.',
-    ...WRITER_CRAFT_RULES,
-    '',
-    slidersBlock,
-    '',
-    'PLAIN-TEXT OUTPUT FORMAT (one item per line, zero markdown fences, zero commentary):',
-    '  ACTION: short concrete physical action supported by the 2D engine (never contains quoted speech)',
-    '  SPEAKER (mood): spoken dialogue (35 to 115 characters, contractions always, zero em dashes)',
-    '  [TEXT_MESSAGE] SPEAKER: text message content (only when scene has a text message beat)',
-    '  [CLOSEUP] painted close-up description (only when scene has a close-up trigger)',
-    '  [FIGHT] encounter name (only when scene has a combat trigger)',
-    `Allowed mood/pose tags (pick ONE or omit): ${ALL_MOOD_POSE_OPTIONS.filter((x) => x !== 'none').join(', ')}.`,
-    'On screen, ALWAYS spell Tom\'s nickname "Tata" (no hyphen), never "Ta-Ta".',
-    `Never use these words/phrases: ${[...new Set([...(activeBannedWords || []), ...DEPRECATED_TERMS, ...AI_COMEDY_CLICHES])].join(', ')}.`,
-    '',
-    `=== GLOBAL COMEDY & DIRECT-ADDRESS RULES ===\n${comedyBible || '(not loaded)'}\n=== END GLOBAL RULES ===`,
-    '',
-    '=== SCENE SPEAKER DOSSIERS ===',
-    dossiers || '(No required speakers set.)',
-    '=== END SPEAKER DOSSIERS ===',
-    '',
-    '=== SCENE BLUEPRINT ===',
-    facts,
-    '=== END SCENE BLUEPRINT ===',
-    '',
-    'Output ONLY the script lines now.',
-  ].join('\n');
-
-  const draftText = await callGeminiText({ apiKey, modelId: genModelId, prompt: draftPrompt, temperature: 0.75 });
-  const parsedLines = parsePlainDraftToLines(draftText);
-  if (!parsedLines.length) {
-    throw new Error('Model returned no parseable script lines.');
+// STEP 2 driver: drafts the next 3 to 4 undrafted conversations of the approved blueprint and returns the new scene state.
+async function draftNextChunk({ apiKey, genModelId, vaultDocs, chapters, chapter, scene, size, activeBannedWords, setStatus, epNote = '' }) {
+  const bp = scene.blueprintCheck;
+  if (!bp || !bp.approved || !bp.triggers?.length) {
+    throw new Error('Approve the World-State Check first (left panel, Scene Blueprint tab).');
   }
-
-  const linterErrors = lintScene(parsedLines, activeBannedWords);
-  const qa = {
-    passed: linterErrors.length === 0,
-    score: null,
-    mode: 'lean-linter',
-    retries: 0,
-    notes: linterErrors.map((e) => `L${e.lineIndex + 1} (${e.speaker || 'n/a'}) [${e.code}]: ${e.message}`),
-    issues: [],
-    at: new Date().toISOString(),
+  const pending = bp.triggers.filter((t) => !t.drafted);
+  if (pending.length === 0) throw new Error('Every conversation of this scene is already drafted. Run the Checker.');
+  const batch = pending.slice(0, size === 4 ? 4 : 3);
+  setStatus(`Drafting ${batch.length} of ${pending.length} remaining conversation${pending.length === 1 ? '' : 's'} on ${genModelId}...`);
+  const added = await runChunkDraft({ apiKey, genModelId, vaultDocs, chapters, chapter, scene, triggers: batch, activeBannedWords, epNote });
+  const lines = [...scene.lines, ...added];
+  const done = new Set(batch.map((t) => t.id));
+  const linter = lintScene(lines, activeBannedWords);
+  return {
+    lines,
+    blueprintCheck: { ...bp, triggers: bp.triggers.map((t) => (done.has(t.id) ? { ...t, drafted: true } : t)) },
+    remaining: pending.length - batch.length,
+    drafted: batch.length,
+    qa: {
+      passed: linter.length === 0,
+      score: null,
+      mode: 'lean-linter',
+      retries: 0,
+      notes: linter.map((e) => `L${e.lineIndex + 1} (${e.speaker || 'n/a'}) [${e.code}]: ${e.message}`),
+      issues: [],
+      at: new Date().toISOString(),
+    },
   };
-
-  return { lines: parsedLines, qa };
 }
 
 function formatWorkshopScene(scene) {
@@ -1850,6 +1967,7 @@ export default function App() {
   stateRef.current = state;
   const [chapterRun, setChapterRun] = useState(null); // { running, chapterLabel, total, passed, failed:[{id,note}], stopped, aborted }
   const chapterStopRef = useRef(false);
+  const [chunkSize, setChunkSize] = useState(3); // conversations drafted per Writer call: 3 or 4
   const [errorBanner, setErrorBanner] = useState('');
   const [toast, setToast] = useState('');
 
@@ -1865,7 +1983,7 @@ export default function App() {
     saveStateSafe(state);
   }, [state]);
 
-  // Auto-load the six hosted reference docs on startup (merge keeps every local edit and upload).
+  // Auto-load the seven hosted reference docs on startup (merge keeps every local edit and upload).
   useEffect(() => {
     let cancelled = false;
     fetchHostedDocs().then(({ docs, failed }) => {
@@ -1886,7 +2004,7 @@ export default function App() {
     setConfirmModal({
       title: 'Sync Hosted Defaults?',
       message:
-        'This re-fetches the six core reference docs from the website and replaces your current text in those six slots (edits and uploads included). Docs you added yourself are not touched.',
+        'This re-fetches the seven core reference docs from the website and replaces your current text in those seven slots (edits and uploads included). Docs you added yourself are not touched.',
       confirmLabel: 'Sync Hosted Defaults',
       onConfirm: async () => {
         setConfirmModal(null);
@@ -2391,48 +2509,121 @@ export default function App() {
     return [snap, ...(scene.history || [])].slice(0, 15);
   };
 
-  const handleGenerateScene = async () => {
+  // STEP 1: world-state check (Blueprint). Zero dialogue. The user reviews and approves it before the Writer can run.
+  const handleBuildBlueprintCheck = () => {
+    if (!activeChapter || !activeScene) return;
+    const run = async () => {
+      setErrorBanner('');
+      setLoadingStatus('Building the world-state check (no dialogue)...');
+      try {
+        const triggers = await runBlueprintCheck({
+          apiKey: state.settings.apiKey,
+          auditModelId,
+          vaultDocs: state.vaultDocs,
+          chapters: state.chapters,
+          chapter: activeChapter,
+          scene: activeScene,
+        });
+        updateActiveScene((sc) => ({ ...sc, blueprintCheck: { approved: false, triggers, at: new Date().toISOString() } }));
+        setLeftPaneTab('blueprint');
+        showToast(`World-state check ready: ${triggers.length} conversation${triggers.length === 1 ? '' : 's'}. Review and approve it (left panel).`);
+      } catch (err) {
+        setErrorBanner(err.message || 'World-state check failed.');
+      } finally {
+        setLoadingStatus('');
+      }
+    };
+    if (activeScene.blueprintCheck?.triggers?.some((t) => t.drafted)) {
+      setConfirmModal({
+        title: 'Rebuild the World-State Check?',
+        message: 'Some conversations are already drafted. Rebuilding resets the drafted markers and the approval. The lines you have stay as they are.',
+        confirmLabel: 'Rebuild',
+        onConfirm: () => {
+          setConfirmModal(null);
+          run();
+        },
+      });
+    } else {
+      run();
+    }
+  };
+
+  const updateTrigger = (triggerId, patch) => {
+    updateActiveScene((sc) => ({
+      ...sc,
+      blueprintCheck: {
+        ...sc.blueprintCheck,
+        triggers: sc.blueprintCheck.triggers.map((t) => (t.id === triggerId ? { ...t, ...patch } : t)),
+      },
+    }));
+  };
+
+  // STEP 2: draft the next 3 to 4 conversations, strictly from the approved blueprint.
+  const handleDraftChunk = async () => {
     if (!activeChapter || !activeScene) return;
     setErrorBanner('');
     setLoadingStatus('Drafting...');
     const note = epNote.trim();
     try {
-      const { lines: generatedLines, qa } = await runSceneQAPipeline({
+      const res = await draftNextChunk({
         epNote: note,
         apiKey: state.settings.apiKey,
         genModelId,
-        auditModelId,
         vaultDocs: state.vaultDocs,
+        chapters: state.chapters,
         chapter: activeChapter,
         scene: activeScene,
+        size: chunkSize,
         activeBannedWords,
         setStatus: setLoadingStatus,
       });
-
       updateActiveScene((sc) => ({
         ...sc,
-        history:
-          sc.lines.length > 0
-            ? pushSceneSnapshot(sc, `Before Generate (${sc.lines.length}L)`)
-            : sc.history,
-        lines: generatedLines,
-        qa,
+        history: sc.lines.length > 0 ? pushSceneSnapshot(sc, `Before Draft Chunk (${sc.lines.length}L)`) : sc.history,
+        lines: res.lines,
+        blueprintCheck: res.blueprintCheck,
+        qa: res.qa,
       }));
       showToast(
-        `Generated ${generatedLines.length} lines in 1 call (${genModelId}). Linter: ${
-          qa.notes.length === 0 ? 'clean' : `${qa.notes.length} note(s)`
-        }.`
+        `Drafted ${res.drafted} conversation${res.drafted === 1 ? '' : 's'} (${genModelId}). ${
+          res.remaining > 0 ? `${res.remaining} left to draft.` : 'All drafted. Run the Checker.'
+        } Linter: ${res.qa.notes.length === 0 ? 'clean' : `${res.qa.notes.length} note(s)`}.`
       );
     } catch (err) {
-      setErrorBanner(err.message || 'Scene generation failed.');
+      setErrorBanner(err.message || 'Chunk drafting failed.');
     } finally {
       setLoadingStatus('');
       if (note) setEpNote('');
     }
   };
 
+  // STEP 3: fresh-context Checker. Sees the facts, blueprint, earlier text and draft only.
+  const handleRunChecker = async () => {
+    if (!activeChapter || !activeScene || activeScene.lines.length === 0) return;
+    setErrorBanner('');
+    setLoadingStatus('Running the fresh-context Checker...');
+    try {
+      const issues = await runFreshChecker({
+        apiKey: state.settings.apiKey,
+        auditModelId,
+        vaultDocs: state.vaultDocs,
+        chapters: state.chapters,
+        chapter: activeChapter,
+        scene: activeScene,
+      });
+      const linter = lintScene(activeScene.lines, activeBannedWords);
+      const qa = buildCheckerQA(linter, issues, activeScene.qa?.retries || 0);
+      updateActiveScene((sc) => ({ ...sc, qa }));
+      showToast(qa.passed ? 'Checker passed.' : `Checker found ${issues.length} issue${issues.length === 1 ? '' : 's'}.`);
+    } catch (err) {
+      setErrorBanner(err.message || 'Checker failed.');
+    } finally {
+      setLoadingStatus('');
+    }
+  };
 
-  // Generate Chapter: full 4-pass QA pipeline on every empty scene, in order, saving each scene as it finishes.
+  // Generate Chapter: scenes without a world-state check get one built (you approve it, then run again);
+  // scenes with an approved check are drafted chunk by chunk and then checked.
   const handleGenerateChapter = async () => {
     if (!activeChapter || chapterRun?.running) return;
     const chapterId = activeChapter.id;
@@ -2449,35 +2640,78 @@ export default function App() {
     const run = { running: true, chapterLabel: startChapter.label, total: targets.length, passed: 0, failed: [], stopped: false, aborted: false };
     setChapterRun({ ...run });
     let consecutiveErrors = 0;
+    const tick = () => new Promise((resolve) => setTimeout(resolve, 40)); // lets React commit the saved scene before it is read again
     for (const t of targets) {
       if (chapterStopRef.current) {
         run.stopped = true;
         break;
       }
       const prefix = `Scene ${t.pos}/${total}: ${t.sceneId || t.id} - `;
-      setLoadingStatus(`${prefix}Drafting...`);
       try {
-        const cur = stateRef.current;
-        const chapter = cur.chapters.find((c) => c.id === chapterId);
-        const scene = chapter?.scenes.find((x) => x.id === t.id);
+        const find = () => {
+          const cur = stateRef.current;
+          const chapter = cur.chapters.find((c) => c.id === chapterId);
+          return { cur, chapter, scene: chapter?.scenes.find((x) => x.id === t.id) };
+        };
+        let { cur, chapter, scene } = find();
         if (!scene) continue;
-        const { lines, qa } = await runSceneQAPipeline({
-          apiKey: cur.settings.apiKey,
-          genModelId,
-          auditModelId,
-          vaultDocs: cur.vaultDocs,
-          chapter,
-          scene,
-          activeBannedWords,
-          setStatus: (m) => setLoadingStatus(prefix + m),
-        });
-        updateChapter(chapterId, (ch) => ({
-          ...ch,
-          scenes: ch.scenes.map((sc) => (sc.id === t.id ? { ...sc, lines, qa } : sc)),
-        }));
+        if (!scene.blueprintCheck?.triggers?.length) {
+          setLoadingStatus(`${prefix}Building world-state check...`);
+          const triggers = await runBlueprintCheck({
+            apiKey: cur.settings.apiKey,
+            auditModelId,
+            vaultDocs: cur.vaultDocs,
+            chapters: cur.chapters,
+            chapter,
+            scene,
+          });
+          updateChapter(chapterId, (ch) => ({
+            ...ch,
+            scenes: ch.scenes.map((sc) => (sc.id === t.id ? { ...sc, blueprintCheck: { approved: false, triggers, at: new Date().toISOString() } } : sc)),
+          }));
+          run.failed.push({ id: t.sceneId || t.id, note: 'check built, approve it' });
+        } else if (!scene.blueprintCheck.approved) {
+          run.failed.push({ id: t.sceneId || t.id, note: 'check not approved' });
+        } else {
+          for (let guard = 0; guard < 20; guard++) {
+            ({ cur, chapter, scene } = find());
+            if (scene.blueprintCheck.triggers.every((x) => x.drafted)) break;
+            const res = await draftNextChunk({
+              apiKey: cur.settings.apiKey,
+              genModelId,
+              vaultDocs: cur.vaultDocs,
+              chapters: cur.chapters,
+              chapter,
+              scene,
+              size: chunkSize,
+              activeBannedWords,
+              setStatus: (m) => setLoadingStatus(prefix + m),
+            });
+            updateChapter(chapterId, (ch) => ({
+              ...ch,
+              scenes: ch.scenes.map((sc) => (sc.id === t.id ? { ...sc, lines: res.lines, blueprintCheck: res.blueprintCheck, qa: res.qa } : sc)),
+            }));
+            await tick();
+          }
+          ({ cur, chapter, scene } = find());
+          setLoadingStatus(`${prefix}Running the Checker...`);
+          const issues = await runFreshChecker({
+            apiKey: cur.settings.apiKey,
+            auditModelId,
+            vaultDocs: cur.vaultDocs,
+            chapters: cur.chapters,
+            chapter,
+            scene,
+          });
+          const qa = buildCheckerQA(lintScene(scene.lines, activeBannedWords), issues, 0);
+          updateChapter(chapterId, (ch) => ({
+            ...ch,
+            scenes: ch.scenes.map((sc) => (sc.id === t.id ? { ...sc, qa } : sc)),
+          }));
+          if (qa.passed) run.passed += 1;
+          else run.failed.push({ id: t.sceneId || t.id, note: '' });
+        }
         consecutiveErrors = 0;
-        if (qa.passed) run.passed += 1;
-        else run.failed.push({ id: t.sceneId || t.id, note: '' });
       } catch (err) {
         consecutiveErrors += 1;
         run.failed.push({ id: t.sceneId || t.id, note: 'error' });
@@ -2518,7 +2752,7 @@ export default function App() {
       showToast(
         kept
           ? 'The fix pass made things worse, so the previous version was kept.'
-          : `Fix pass done. QA ${qa.score == null ? 'unavailable' : `${qa.score}/10`}.`
+          : 'Fix pass done. Run the Checker again to confirm.'
       );
     } catch (err) {
       setErrorBanner(err.message || 'Fix Remaining Issues failed.');
@@ -2561,10 +2795,12 @@ export default function App() {
           ...activeScene.lines.map((l) => (l.speaker || '').trim()).filter(Boolean),
         ])
       );
+      requireWriterDocs(state.vaultDocs);
       const globalRules = extractGlobalComedyRules(state.vaultDocs);
       const speakerDossiers = extractSpeakerDossiers(state.vaultDocs, lineSpeakers);
       const vaultText = [
-        `=== GLOBAL COMEDY & DIRECT-ADDRESS RULES ===\n${globalRules || '(not loaded)'}\n=== END GLOBAL RULES ===`,
+        `=== REFERENCE DOC: world-state-facts.md (hard locks, obey every line) ===\n${docText(state.vaultDocs, 'world-state-facts.md')}\n=== END ===`,
+        `=== GLOBAL COMEDY RULES ===\n${globalRules || '(not loaded)'}\n=== END GLOBAL RULES ===`,
         `=== SCENE SPEAKER DOSSIERS ===\n${speakerDossiers || '(none)'}\n=== END SPEAKER DOSSIERS ===`,
       ].join('\n\n');
       const blueprintText = compileBlueprintPrompt(activeChapter, activeScene);
@@ -3147,7 +3383,7 @@ export default function App() {
                 <button
                   onClick={handleSyncHostedDefaults}
                   className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition"
-                  title="Reset the 6 core slots to the latest hosted files"
+                  title="Reset the 7 core slots to the latest hosted files"
                 >
                   <RefreshCw className="w-3.5 h-3.5 text-slate-400" />
                   Sync Hosted Defaults
@@ -3494,7 +3730,7 @@ export default function App() {
                       vaultStats.loadedCount > 0 ? 'text-emerald-400 line-through' : 'text-white font-medium'
                     }`}
                   >
-                    2. Load Reference Vault ({vaultStats.loadedCount}/6)
+                    2. Load Reference Vault ({vaultStats.loadedCount}/7)
                   </button>
                   <span className="text-slate-600">→</span>
                   <span className="text-slate-300">3. Auto-Fill Chapter or Paste Script</span>
@@ -3540,7 +3776,7 @@ export default function App() {
                     onClick={handleGenerateChapter}
                     disabled={Boolean(loadingStatus) || activeChapter.scenes.every((sc) => sc.lines.length > 0) || activeChapter.scenes.length === 0}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-200 border border-emerald-500/40 disabled:opacity-40 transition"
-                    title="Run the full 4-pass QA pipeline on every empty scene in this chapter, in order"
+                    title="Builds a world-state check for each empty scene, then drafts and checks every scene whose check you approved"
                     data-testid="generate-chapter"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
@@ -3578,7 +3814,7 @@ export default function App() {
                 <div className="mt-2.5 pt-2.5 border-t border-slate-800/80 flex items-start justify-between gap-3 text-xs" data-testid="chapter-summary">
                   <div className="text-slate-200">
                     <span className="font-semibold">
-                      {chapterRun.chapterLabel}: {chapterRun.passed} of {chapterRun.total} scene{chapterRun.total === 1 ? '' : 's'} passed the strict QA bar
+                      {chapterRun.chapterLabel}: {chapterRun.passed} of {chapterRun.total} scene{chapterRun.total === 1 ? '' : 's'} passed the Checker
                     </span>
                     {chapterRun.stopped && <span className="text-amber-300"> (stopped early)</span>}
                     {chapterRun.aborted && <span className="text-rose-300"> (aborted after errors)</span>}
@@ -3998,6 +4234,66 @@ export default function App() {
                           </div>
                         </div>
                       </div>
+
+                      {/* STEP 1 OUTPUT: world-state check per conversation (trigger) */}
+                      <div className="space-y-2 pt-2 border-t border-slate-800/80" data-testid="blueprint-check">
+                        <div className="flex items-center justify-between gap-2">
+                          <label className="text-[11px] font-semibold uppercase text-sky-300">
+                            World-State Check ({activeScene.blueprintCheck?.triggers?.length || 0} conversations)
+                          </label>
+                          {activeScene.blueprintCheck?.triggers?.length > 0 && (
+                            <button
+                              onClick={() =>
+                                updateActiveScene((sc) => ({
+                                  ...sc,
+                                  blueprintCheck: { ...sc.blueprintCheck, approved: !sc.blueprintCheck.approved },
+                                }))
+                              }
+                              data-testid="approve-blueprint"
+                              className={`text-[11px] px-2 py-1 rounded-md border font-semibold transition ${
+                                activeScene.blueprintCheck.approved
+                                  ? 'bg-emerald-500/20 text-emerald-200 border-emerald-500/40 hover:bg-emerald-500/30'
+                                  : 'bg-sky-500/20 text-sky-100 border-sky-500/40 hover:bg-sky-500/30'
+                              }`}
+                            >
+                              {activeScene.blueprintCheck.approved ? 'Approved (tap to unapprove)' : 'Approve for Writer'}
+                            </button>
+                          )}
+                        </div>
+                        {!activeScene.blueprintCheck?.triggers?.length ? (
+                          <p className="text-[11px] text-slate-500">
+                            Click <strong>1. World-State Check</strong> to build it. It lists where each conversation happens, who is there and why, what is already known, the one new beat and where the player goes next. No dialogue.
+                          </p>
+                        ) : (
+                          activeScene.blueprintCheck.triggers.map((t, ti) => (
+                            <div key={t.id} className="rounded-lg border border-slate-800 bg-slate-950/60 p-2 space-y-1.5">
+                              <div className="flex items-center gap-2">
+                                <span className="text-[10px] font-mono text-slate-500">{ti + 1}.</span>
+                                <input
+                                  type="text"
+                                  value={t.title}
+                                  onChange={(e) => updateTrigger(t.id, { title: e.target.value })}
+                                  className="flex-1 bg-slate-950 border border-slate-800 rounded-md px-2 py-1 text-xs font-semibold text-white focus:outline-none focus:border-sky-500"
+                                />
+                                {t.drafted && (
+                                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">drafted</span>
+                                )}
+                              </div>
+                              {BLUEPRINT_FIELDS.map(([key, label]) => (
+                                <div key={key}>
+                                  <label className="text-[10px] uppercase text-slate-500">{label}</label>
+                                  <textarea
+                                    value={t[key]}
+                                    onChange={(e) => updateTrigger(t.id, { [key]: e.target.value })}
+                                    rows={2}
+                                    className="w-full bg-slate-950 border border-slate-800 rounded-md p-1.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500"
+                                  />
+                                </div>
+                              ))}
+                            </div>
+                          ))
+                        )}
+                      </div>
                     </div>
                   )}
 
@@ -4142,13 +4438,48 @@ export default function App() {
                   <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
                       <button
-                        onClick={handleGenerateScene}
+                        onClick={handleBuildBlueprintCheck}
                         disabled={Boolean(loadingStatus)}
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sky-600/20 hover:bg-sky-600/30 disabled:opacity-40 text-sky-200 border border-sky-500/40 transition"
+                        title="Step 1: a structured world-state check for each conversation of this scene. No dialogue. You review and approve it in the left panel."
+                        data-testid="step-blueprint"
+                      >
+                        <Compass className="w-4 h-4" />
+                        1. World-State Check
+                      </button>
+
+                      <button
+                        onClick={handleDraftChunk}
+                        disabled={Boolean(loadingStatus) || !activeScene.blueprintCheck?.approved}
                         className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white shadow transition"
-                        title="Single-pass generation + $0 instant JS linter"
+                        title="Step 2: write the next conversations strictly from the approved world-state check. Needs the three required vault docs."
+                        data-testid="step-draft"
                       >
                         <Sparkles className="w-4 h-4" />
-                        Generate Scene
+                        2. Draft Next {chunkSize}
+                      </button>
+
+                      <select
+                        value={chunkSize}
+                        onChange={(e) => setChunkSize(Number(e.target.value))}
+                        disabled={Boolean(loadingStatus)}
+                        title="How many conversations the Writer drafts per call"
+                        data-testid="chunk-size"
+                        className="bg-slate-950 border border-slate-800 rounded-lg px-1.5 py-2 text-xs text-slate-300 focus:outline-none focus:border-indigo-500"
+                      >
+                        <option value={3}>3 at a time</option>
+                        <option value={4}>4 at a time</option>
+                      </select>
+
+                      <button
+                        onClick={handleRunChecker}
+                        disabled={Boolean(loadingStatus) || activeScene.lines.length === 0}
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-600/20 hover:bg-amber-600/30 disabled:opacity-40 text-amber-200 border border-amber-500/40 transition"
+                        title="Step 3: a fresh-context auditor that has not seen the Writer's prompt. Checks physical facts, repeats, non-sequiturs, warmth and clumped joins."
+                        data-testid="step-checker"
+                      >
+                        <ShieldCheck className="w-4 h-4" />
+                        3. Run Checker
                       </button>
 
                       <button
@@ -4245,7 +4576,7 @@ export default function App() {
                         Ready to write <span className="font-mono text-indigo-300">{activeScene.sceneId}</span>
                       </p>
                       <p className="text-xs text-slate-500 max-w-md mx-auto">
-                        Review the Blueprint & Tone sliders on the left, then click <strong>Generate Scene</strong>, <strong>Paste Script</strong>, or <strong>+ Line</strong>.
+                        Review the Blueprint & Tone sliders on the left, then run <strong>1. World-State Check</strong>, approve it in the left panel, and click <strong>2. Draft Next</strong>. <strong>Paste Script</strong> and <strong>+ Line</strong> still work.
                       </p>
                     </div>
                   ) : (
@@ -4261,8 +4592,12 @@ export default function App() {
                           <summary className="cursor-pointer select-none font-semibold flex flex-wrap items-center gap-x-3 gap-y-1">
                             <span>
                               {activeScene.qa.score == null
-                                ? activeScene.qa.passed
-                                  ? 'Linter clean (1-pass)'
+                                ? activeScene.qa.mode === 'checker'
+                                  ? activeScene.qa.passed
+                                    ? 'Checker passed'
+                                    : 'Checker: needs a look'
+                                  : activeScene.qa.passed
+                                  ? 'Linter clean (Checker not run)'
                                   : 'Linter: needs a look'
                                 : activeScene.qa.passed
                                 ? 'QA passed'
@@ -4304,11 +4639,9 @@ export default function App() {
                         const charBadgeColor =
                           line.type !== 'dialogue'
                             ? 'text-slate-400 bg-slate-800'
-                            : charLen >= 35 && charLen <= 115
+                            : charLen <= 115
                             ? 'text-emerald-300 bg-emerald-500/15'
-                            : charLen > 115
-                            ? 'text-rose-300 bg-rose-500/15'
-                            : 'text-amber-300 bg-amber-500/15';
+                            : 'text-rose-300 bg-rose-500/15';
 
                         return (
                           <div

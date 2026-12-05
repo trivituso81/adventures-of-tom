@@ -904,6 +904,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | ux-audit-builders.md | UX audit: Art Library (art.html) and Voice Library (voices.html) | 2026-12-05 |
 | vfxpaint-plan.md | Painted move effects (vfxpaint plan, 2026-11-28) | 2026-11-28 |
 | video-battle-plan.md | Battle animation by video: why WAN was dropped, the API routes, and the Grace guard proof (wanplan, 2026-11-20 | 2026-11-20 |
+| world-state-facts.md | Hard World-State Facts |  |
 
 ## pose editor
 

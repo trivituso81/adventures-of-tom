@@ -1,3 +1,17 @@
+## studioloop1 (2026-12-05): Script Studio now writes a scene in three steps (World-State Check, Writer in chunks of 3 or 4 conversations, fresh-context Checker), and its three failing night tests are fixed
+
+Tom (12-05): "Go ahead with your proposed patch (no rewrite, fix the three failing night tests and README.md in the same push)", with four adjustments: a trigger is a conversation, no Chapter 1 in the vault, three required Writer docs, and a new linter list.
+
+- What changed (fact, a patch to `tools/script-studio/src/App.jsx`, built into `script-studio/`): the old 4-pass Generate Scene (draft, format, Showrunner critic, auto-rewrites) is replaced by `1. World-State Check`, `2. Draft Next 3 or 4` and `3. Run Checker`.
+  - Step 1 splits the scene into conversations and fills location, who is present and why, what is already known, the one new beat and the wayfinding target for each, with zero dialogue. You edit and approve it in the left panel; Step 2 stays off until you do.
+  - Step 2 writes only the next 3 or 4 undrafted conversations from the approved check (a drop-down picks 3 or 4).
+  - Step 3 is a fresh audit: it never sees the Writer prompt. It looks only for physical or living-arrangement contradictions, repeated information, non-sequiturs, warmth and voice, and clumped joins. A high-severity finding fails the scene.
+  - Generate Chapter builds a check for each empty scene (you approve it, then run again) and drafts and checks the scenes whose check is approved. Fix Remaining Issues now fixes from the saved Checker findings.
+- Required docs: `canon-and-characters.md`, `comedy-bible.md` and the new `world-state-facts.md` (your Hard World-State Facts note, `claude/world-state-facts.md`, copied to the hosted vault by `sync_vault.py`). If one is missing, empty or switched off, every step stops with a plain message and sends nothing. No Chapter 1 file was added.
+- Linter (free): the 35 character minimum is gone; added no two dialogue lines in a row from the same speaker; kept 115 characters at most, no em dashes, TNB no ! or ALL-CAPS, Nara never speaks.
+- Night tests: `qa_test.py` and `epnote_test.py` rewritten for the new loop; `audit_test.py` had an ambiguous button name and a stale model expectation (Gen default is Neon). All five Script Studio tests pass (qa, audit, epnote, e2e, read). The full game test was skipped: only Script Studio, claude/, docs and the board changed. `canon-and-characters.md` in the hosted vault was not re-synced, so the three other docs are unchanged.
+- Card c-studioloop1; the three night-fix cards (qa, audit, epnote) are retired.
+
 ## polishloop2s (2026-12-05): Baggage Blockade rewritten to your overpacking note, and the board now asks for your note before it saves "Change it"
 
 Tom (14:36): "i dont understand what happened to polish2-blockage i didnt get a chance toi p-ut my feedback in it", then his note: replace the gate-agent premise with an overpacking joke; "I may have overpacked." with a bag on each word and the biggest on "overpacked"; the counter says "See? This is why I pack extra." with smug satisfaction; a sheepish shrug instead of the palm; retime the animation and mouth; keep the luggage wall, counter mechanic and impact effects.
