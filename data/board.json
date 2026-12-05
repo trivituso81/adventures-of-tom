@@ -12589,7 +12589,7 @@
    "id": "c-perfaudit",
    "tag": "perfaudit1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Project Ops",
    "title": "Performance audit: saves, approvals, deploy, release tests",
    "next": "Done: claude/perf-audit.md is written (a ranked table first, then the five paths with measured seconds) and ten fix cards are on the board: c-perf-boardcheck1 first (it unblocks three more), c-perf-artbake1 and c-perf-smoke1 can start at once. One decision card for Tom: t-perf-artraw-decide. No game, tool or workflow file was changed.",
@@ -12616,6 +12616,10 @@
     {
      "d": "2026-12-04",
      "t": "Result (perfaudit1): the GitHub API calls are fast (board read 0.34 s); the waits are in the Actions that run after a save: art-bake 303 s (171 s checkout), board-sync 60 s (39 s checkout, 17 of 47 finished runs failed), night-tests no result in 12 scheduled nights, publish 137 s, smoke 172 s. Ten fix cards in the order of saving per hour of work, one Tom decide card. Next: start c-perf-boardcheck1 (Sonnet 5.5, high); c-perf-artbake1 and c-perf-smoke1 (Sonnet 5.5, medium) are independent. The cards after them start when their blockers ship."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as perfaudit1: performance audit of saves, approvals, deploy and release tests (claude/perf-audit.md), ten fix cards and one decision card"
     }
    ],
    "after": "t-perf-artraw-decide",
@@ -12627,7 +12631,8 @@
     "model": "Claude Sonnet 5.5 (row C: steps not written, an audit that must work out causes itself; not Fable, none of the three step 2 conditions is true because the audit builds no foundation)",
     "effort": "xhigh (many systems that touch each other: a missed interaction between ship.py, publish.yml, the service worker cache tags and board-sync means rework across the game)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-perfaudit in data/board.json. Your first push is the commit board: start c-perfaudit. This is an AUDIT, not a build: change no game, tool or workflow file. Tom's complaint (2026-12-04): making changes in the admin app through the GitHub APIs is slow, saving art to GitHub is slow, approval flows are slow, deployment is slow, and a full end to end test of every release is heavy overhead. Measure first, with numbers from `gh api` run timings, git and the repo (the evidence already in hand: publish workflow median 138 s plus Pages deploy; checkout is 46 s of it; the repo is 3.7 GB with art/raw 2.6 GB; data/board.json is 1.12 MB, over the 1 MiB contents API limit, so the page falls back to the blob API; board-sync failed 17 of its last 41 runs; art-bake median 310 s then a publish; tools/smoke.py takes about 10 minutes; night-tests runs 303 test rows). Then trace each of the five slow paths end to end (admin save through the contents API; art save and approve through art-bake and publish; board and approval flows through board-sync; deploy through ship.py, publish.yml and the service worker cache tags; test overhead through smoke.py, tag_check.py and the night rows). For each path write: where the time goes in seconds, the cause, the fix, the expected saving, the risk to cache tags, board rules and saves, and the test that proves it. Also review the architecture for performance (script load order, 306 script tags, base64 voice in JS, repo size growth) but only as ranked findings. Rank everything by saving per hour of work. Write the report to claude/perf-audit.md in the repo (a table first, top-down, no em dashes), add one Claude card per recommended fix with its own full prompt, model and effort chosen by claude/handoff-rules.md, and one Tom decide card only for a choice that cannot be undone (for example moving art/raw out of git). Do not implement anything. Write the docs/CHANGES.md heading perfaudit1, run python3 tools/board_check.py and python3 tools/ship.py perfaudit1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-04"
   },
   {
    "id": "b-perfaudit0",
@@ -12824,7 +12829,7 @@
    "id": "c-animstudio2",
    "tag": "animstudio2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Studio process: take in the outside review (GPT-6.2 Astra)",
@@ -12841,6 +12846,10 @@
     {
      "d": "2026-12-04",
      "t": "Tom sent GPT-6.2 Astra's review of claude/animation-studio.md (\"here is the answer from astra\")."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as animstudio2: the animation studio process takes in GPT-6.2 Astra's outside review before the pilot spends anything"
     }
    ],
    "prompt": {
@@ -12851,7 +12860,8 @@
     "model": "Claude Opus 5.5 (row D: rules for picture and video work, where a miss costs money)",
     "effort": "medium (the findings are written; each edit is small)",
     "text": "Read CLAUDE.md and card c-animstudio2 in data/board.json. Your first push is the commit board: start c-animstudio2. Apply GPT-6.2 Astra's review to claude/animation-studio.md as listed in the card's history, write the docs/CHANGES.md heading animstudio2 and run python3 tools/ship.py animstudio2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-04"
   },
   {
    "id": "c-perf-boardcheck1",
@@ -13247,6 +13257,31 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGGbuEkeEMKspG1tGm",
+   "title": "Performance audit: saves, approvals, deploy, release tests",
+   "first": "2026-12-04T17:02:58-08:00",
+   "last": "2026-12-04T17:34:59-08:00",
+   "tags": [
+    "perfaudit1"
+   ],
+   "cards": [
+    "c-perfaudit"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukEfcBnL47bUJYEFzjg",
+   "title": "Play Reserve Card Flex in the Battle Guide",
+   "first": "2026-12-04T17:18:20-08:00",
+   "last": "2026-12-04T17:34:14-08:00",
+   "tags": [
+    "animstudio2"
+   ],
+   "cards": [
+    "t-reservecardplay",
+    "c-animstudio2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGSbuH9Ah4HLKzJJKx",
    "title": "Install the new standard battle clips for all characters",
    "first": "2026-12-04T17:31:43-08:00",
@@ -13273,16 +13308,6 @@
    ]
   },
   {
-   "url": "https://claude.ai/code/session_01RXeukEfcBnL47bUJYEFzjg",
-   "title": "Play Reserve Card Flex in the Battle Guide",
-   "first": "2026-12-04T17:18:20-08:00",
-   "last": "2026-12-04T17:18:20-08:00",
-   "tags": [],
-   "cards": [
-    "t-reservecardplay"
-   ]
-  },
-  {
    "url": "https://claude.ai/code/session_01RXeukDss7G2SybRyKWRZwr",
    "title": "Battle animations: one final production process",
    "first": "2026-12-04T16:53:45-08:00",
@@ -13292,16 +13317,6 @@
    ],
    "cards": [
     "c-animstudio1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGGbuEkeEMKspG1tGm",
-   "title": "Performance audit: saves, approvals, deploy, release tests",
-   "first": "2026-12-04T17:02:58-08:00",
-   "last": "2026-12-04T17:02:58-08:00",
-   "tags": [],
-   "cards": [
-    "c-perfaudit"
    ]
   },
   {
@@ -19535,8 +19550,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "ebc127c8903c5ceece1910390811e377274c4626",
- "synced_at": "2026-12-05T01:32:33+00:00",
+ "synced": "a379920c732d324f36addb9c4e7f2f4fe80c04a3",
+ "synced_at": "2026-12-05T01:35:08+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
