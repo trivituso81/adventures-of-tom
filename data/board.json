@@ -17653,6 +17653,31 @@
       "why": "",
       "at": "2026-12-05T07:14:07Z",
       "charged": true
+     },
+     "31": {
+      "n": 31,
+      "name": "studio-tom-mmt-out-matte",
+      "step": "matte",
+      "rev": 1,
+      "state": "done",
+      "url": "https://v3b.fal.media/files/b/0ab52c2e/5GZJQMrS399J8nmAiiT1T_1a59e0c0-eb3a-4d4f-b32f-6c42c7885289.webm",
+      "file": "results/batch-01/studio-tom-mmt-out-matte.webm",
+      "endpoint": "bria/video/background-removal",
+      "settings": {
+       "background_color": "Transparent",
+       "output_container_and_codec": "webm_vp9",
+       "preserve_audio": false
+      },
+      "charge": 0.2275,
+      "charge_basis": "estimate, $0.14: the higher of the planned unit price and fal's own ($0.14) times 1.625 s. fal reports no charge; fal billing has the real one.",
+      "secs": 1.625,
+      "w": 768,
+      "h": 1344,
+      "fps": 24.0,
+      "frames": 39,
+      "why": "",
+      "at": "2026-12-05T07:14:21Z",
+      "charged": true
      }
     }
    },
