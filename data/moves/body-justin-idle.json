@@ -1,0 +1,26 @@
+{
+ "v": 1,
+ "id": "body:justin:idle",
+ "rev": 2,
+ "live": {
+  "body": {
+   "clip": "justin_idle"
+  }
+ },
+ "draft": null,
+ "finished": null,
+ "log": [
+  {
+   "rev": 1,
+   "at": "2026-12-05T02:19:32Z",
+   "by": "claude",
+   "what": "body:justin:idle: video justin_idle from the Battle Guide"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-05T02:27:26Z",
+   "by": "claude",
+   "what": "body:justin:idle: video justin_idle from the Battle Guide"
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:tom:hit",
- "rev": 4,
+ "rev": 5,
  "live": {
   "body": {
    "clip": "tom_hit"
@@ -36,6 +36,12 @@
   {
    "rev": 4,
    "at": "2026-12-04T23:29:19Z",
+   "by": "claude",
+   "what": "body:tom:hit: video tom_hit from the Battle Guide"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-05T02:10:47Z",
    "by": "claude",
    "what": "body:tom:hit: video tom_hit from the Battle Guide"
   }

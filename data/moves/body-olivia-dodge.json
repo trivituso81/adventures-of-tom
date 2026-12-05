@@ -1,0 +1,26 @@
+{
+ "v": 1,
+ "id": "body:olivia:dodge",
+ "rev": 2,
+ "live": {
+  "body": {
+   "clip": "olivia_dodge"
+  }
+ },
+ "draft": null,
+ "finished": null,
+ "log": [
+  {
+   "rev": 1,
+   "at": "2026-12-05T02:21:11Z",
+   "by": "claude",
+   "what": "body:olivia:dodge: video olivia_dodge from the Battle Guide"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-05T02:30:52Z",
+   "by": "claude",
+   "what": "body:olivia:dodge: video olivia_dodge from the Battle Guide"
+  }
+ ]
+}

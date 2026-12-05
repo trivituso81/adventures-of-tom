@@ -1,25 +1,10 @@
 {
  "v": 1,
  "id": "body:rose:dodge",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
-   "clip": "rose_dodge",
-   "cut": {
-    "n": 58,
-    "lo": 17,
-    "hi": 57,
-    "parts": [
-     {
-      "from": 0,
-      "to": 57,
-      "speed": 1,
-      "hold": 0,
-      "name": "",
-      "del": false
-     }
-    ]
-   }
+   "clip": "rose_dodge"
   }
  },
  "draft": null,
@@ -42,6 +27,12 @@
    "at": "2026-11-29T05:51:32Z",
    "by": "claude",
    "what": "body:rose:dodge: trim pictures 17 to 57"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-05T02:13:16Z",
+   "by": "claude",
+   "what": "body:rose:dodge: video rose_dodge from the Battle Guide"
   }
  ]
 }

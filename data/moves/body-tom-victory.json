@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:tom:victory",
- "rev": 4,
+ "rev": 5,
  "live": {
   "body": {
    "clip": "tom_victory"
@@ -31,6 +31,12 @@
   {
    "rev": 4,
    "at": "2026-12-04T23:30:03Z",
+   "by": "claude",
+   "what": "body:tom:victory: video tom_victory from the Battle Guide"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-05T02:11:23Z",
    "by": "claude",
    "what": "body:tom:victory: video tom_victory from the Battle Guide"
   }

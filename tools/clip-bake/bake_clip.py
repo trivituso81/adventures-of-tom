@@ -46,6 +46,7 @@ picture). Frame numbers count the video's own frames from 0.
                   bundle: .mov or .mkv, never H.264). A pixel is background only when it is exactly that colour, so nothing of the person can be taken
                   for background: soft is the default (a colour key with a tolerance and a rule for floor shadows, which also took the dark purple of
                   a held card for a shadow and left pinholes in it). tools/movebench/pinhole_test.py checks the result.
+  --unshadow      (stdposes11) paint the tan floor-shadow patch under the shoes the background colour before keying (Tom's own standard-pose videos carry one)
   --k             atlas pixels per sprite row (4: the standing figure is fig-rows x 4 pixels tall)
   --stand         VIDEO:F: (nerdstoss1) take the standing outline (height, feet line, middle) from video frame F of ANOTHER video of the same person
                   made from the same start picture, instead of from this clip's first kept frame. For a clip whose first picture is not the
@@ -85,6 +86,41 @@ def key(a):
     spill = np.clip(np.minimum(rgb[..., 0], rgb[..., 2]) - rgb[..., 1] - 12, 0, None) * edge
     rgb[..., 0] -= spill * .9; rgb[..., 2] -= spill * .9
     return np.dstack([np.clip(rgb, 0, 255), alpha * 255]).astype('uint8')
+
+def unshadow(a):
+    """stdposes11: --unshadow. Tom's own standard-pose videos carry a flat floor-shadow patch (tan, pink or grey-beige, it differs per person) on the ground between the shoes and a faint
+    trace along their soles. Colour cannot tell it from the shoes (Boppy's and Olivia's soles are the same beige), so it is found by where it is: every shoe is bounded below by a dark
+    outline, and the shadow lies below that line or in the columns between the feet. In the bottom 9 percent of the figure, in each column: the painted pixels more than 2 px below the lowest dark
+    outline pixel (up to 18 px) go; a column that has no dark pixel and is open background above (the gap between the feet) loses its painted pixels in the lowest half of the band. A column
+    with neither is left alone. The removed pixels are painted the background colour so key() takes them away."""
+    a = np.asarray(a).astype(float)
+    corners = np.concatenate([a[:30, :30].reshape(-1, 3), a[:30, -30:].reshape(-1, 3)]); bg = np.median(corners, 0)
+    far = np.abs(a - bg).sum(2) > 120
+    ys, xs = np.where(far)
+    if not len(ys): return a.astype('uint8')
+    y0, y1 = ys.min(), ys.max(); h = y1 - y0; H, W = far.shape
+    top, mid = int(y1 - .09 * h), int(y1 - .045 * h)
+    lum = a.mean(2); dark = far & (lum < 135)
+    dark = ndi.binary_opening(dark, structure=np.ones((1, 3)))        # a drawn line, not a speck
+    rem = np.zeros(far.shape, bool)
+    for x in range(int(xs.min()), int(xs.max()) + 1):
+        d = np.where(dark[top:y1 + 1, x])[0]
+        if len(d):
+            lo = top + d.max()
+            rem[lo + 3: min(H, lo + 19), x] = True
+        elif not far[top:mid, x].any():
+            rem[mid:, x] = True
+    rem &= far
+    rem = ndi.binary_opening(rem, structure=np.ones((2, 1))) | (rem & ~ndi.binary_opening(rem))   # keep it as it is; thin one-pixel rows are part of the trace
+    near = ndi.binary_dilation(rem, iterations=1) & far & (a[..., 0] > 170) & (a[..., 2] > a[..., 1]) & ~dark
+    left = far & ~(rem | near)
+    lab, n = ndi.label(left)                       # a loose bit of shadow that is no longer joined to the person (in the foot band, small) goes too
+    if n > 1:
+        sizes = ndi.sum(left, lab, range(1, n + 1)); big = sizes.max()
+        for k, (sl, sz) in enumerate(zip(ndi.find_objects(lab), sizes), 1):
+            if sz < .05 * big and sl[0].start >= top: rem[lab == k] = True
+    out = a.copy(); out[rem | near] = bg
+    return out.astype('uint8')
 
 def key_exact(a):
     """reservecard1: RGBA from an RGB frame whose background is exactly 255,0,255 (lossless source, hard edges). Alpha is 255 for every pixel that is not
@@ -240,8 +276,10 @@ def main():
     ap.add_argument('--k', type=int, default=4); ap.add_argument('--fps', type=float, default=30)
     ap.add_argument('--stamp', default=''); ap.add_argument('--tag', default='clip0'); ap.add_argument('--quality', type=int, default=86); ap.add_argument('--sheet', default='')
     ap.add_argument('--key', default='soft', choices=['soft', 'exact']); ap.add_argument('--erase', default=''); ap.add_argument('--detach', default=''); ap.add_argument('--stand', default=''); ap.add_argument('--blend', default='')
+    ap.add_argument('--unshadow', action='store_true')
     A = ap.parse_args()
     KEY = key_exact if A.key == 'exact' else key
+    if A.unshadow: KEY0 = KEY; KEY = lambda a: KEY0(unshadow(a))
     root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     tmp = tempfile.mkdtemp()
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', A.clip, f'{tmp}/r%04d.png'], check=True)

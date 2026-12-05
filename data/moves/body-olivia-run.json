@@ -1,0 +1,26 @@
+{
+ "v": 1,
+ "id": "body:olivia:run",
+ "rev": 2,
+ "live": {
+  "body": {
+   "clip": "olivia_run"
+  }
+ },
+ "draft": null,
+ "finished": null,
+ "log": [
+  {
+   "rev": 1,
+   "at": "2026-12-05T02:20:53Z",
+   "by": "claude",
+   "what": "body:olivia:run: video olivia_run from the Battle Guide"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-05T02:30:05Z",
+   "by": "claude",
+   "what": "body:olivia:run: video olivia_run from the Battle Guide"
+  }
+ ]
+}

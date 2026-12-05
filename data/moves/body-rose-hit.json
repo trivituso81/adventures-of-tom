@@ -1,25 +1,10 @@
 {
  "v": 1,
  "id": "body:rose:hit",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
-   "clip": "rose_hit",
-   "cut": {
-    "n": 55,
-    "lo": 10,
-    "hi": 54,
-    "parts": [
-     {
-      "from": 0,
-      "to": 54,
-      "speed": 1.5,
-      "hold": 0,
-      "name": "",
-      "del": false
-     }
-    ]
-   }
+   "clip": "rose_hit"
   }
  },
  "draft": null,
@@ -47,6 +32,12 @@
    "at": "2026-12-01T09:51:15-08:00",
    "by": "tom",
    "what": "Cut: 30 pictures play, from 11 to 55 of 55"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-05T02:13:07Z",
+   "by": "claude",
+   "what": "body:rose:hit: video rose_hit from the Battle Guide"
   }
  ]
 }

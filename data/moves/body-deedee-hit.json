@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:deedee:hit",
- "rev": 1,
+ "rev": 2,
  "live": {
   "body": {
    "clip": "deedee_hit"
@@ -15,6 +15,12 @@
    "at": "2026-11-26T22:00:00-08:00",
    "by": "migration",
    "what": "written from the tables the engine reads today"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-05T02:14:35Z",
+   "by": "claude",
+   "what": "body:deedee:hit: video deedee_hit from the Battle Guide"
   }
  ]
 }

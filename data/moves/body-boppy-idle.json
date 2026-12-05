@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:boppy:idle",
- "rev": 1,
+ "rev": 2,
  "live": {
   "body": {
    "clip": "boppy_idle"
@@ -13,6 +13,12 @@
   {
    "rev": 1,
    "at": "2026-11-29T06:22:17Z",
+   "by": "claude",
+   "what": "body:boppy:idle: video boppy_idle from the Battle Guide"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-05T02:15:30Z",
    "by": "claude",
    "what": "body:boppy:idle: video boppy_idle from the Battle Guide"
   }

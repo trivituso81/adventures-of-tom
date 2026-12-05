@@ -184,6 +184,8 @@ def _use(req, state, root, G, tag):
         notes.append('%s is version %d of %s' % (rel, k, entry['id']))
     os.makedirs(os.path.dirname(os.path.join(root, rel)), exist_ok=True); shutil.copyfile(vsrc, os.path.join(root, rel))
     args, words, kept = RC.bake_args(entry, os.path.join(root, rel), marks)
+    if own and a['kind'] == 'state' and a.get('owner') in G['guide']['owners'] and os.environ.get('STD_UNSHADOW', '1') == '1': args.append('--unshadow')   # stdposes11: the tan floor patch in Tom's own standard-pose videos
+    if os.environ.get('STD_K') and '--k' in args: args[args.index('--k') + 1] = os.environ['STD_K']   # stdposes11: a tall figure at 4 px a row overflows WebP's 16383 px (Olivia's idle: 37 pictures)
     r = subprocess.run([sys.executable, '-I', os.path.join(root, 'tools', 'clip-bake', 'bake_clip.py'), os.path.join(root, rel), c['id'], c['owner'], *args, '--stamp', stamp_for(words)], capture_output=True, text=True, cwd=root)
     if r.returncode: raise RuntimeError('the baker failed: ' + (r.stderr or r.stdout)[-300:])
     notes.append('clip %s cut (%d pictures, %s)' % (clip_key, len(kept), words))

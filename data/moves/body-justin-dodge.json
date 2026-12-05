@@ -1,0 +1,26 @@
+{
+ "v": 1,
+ "id": "body:justin:dodge",
+ "rev": 2,
+ "live": {
+  "body": {
+   "clip": "justin_dodge"
+  }
+ },
+ "draft": null,
+ "finished": null,
+ "log": [
+  {
+   "rev": 1,
+   "at": "2026-12-05T02:19:58Z",
+   "by": "claude",
+   "what": "body:justin:dodge: video justin_dodge from the Battle Guide"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-05T02:28:22Z",
+   "by": "claude",
+   "what": "body:justin:dodge: video justin_dodge from the Battle Guide"
+  }
+ ]
+}

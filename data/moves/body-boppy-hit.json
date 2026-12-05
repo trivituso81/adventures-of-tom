@@ -1,0 +1,20 @@
+{
+ "v": 1,
+ "id": "body:boppy:hit",
+ "rev": 1,
+ "live": {
+  "body": {
+   "clip": "boppy_hit"
+  }
+ },
+ "draft": null,
+ "finished": null,
+ "log": [
+  {
+   "rev": 1,
+   "at": "2026-12-05T02:15:46Z",
+   "by": "claude",
+   "what": "body:boppy:hit: video boppy_hit from the Battle Guide"
+  }
+ ]
+}

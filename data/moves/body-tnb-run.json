@@ -1,0 +1,20 @@
+{
+ "v": 1,
+ "id": "body:tnb:run",
+ "rev": 1,
+ "live": {
+  "body": {
+   "clip": "tnb_run"
+  }
+ },
+ "draft": null,
+ "finished": null,
+ "log": [
+  {
+   "rev": 1,
+   "at": "2026-12-05T02:16:46Z",
+   "by": "claude",
+   "what": "body:tnb:run: video tnb_run from the Battle Guide"
+  }
+ ]
+}

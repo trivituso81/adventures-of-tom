@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:grace:dodge",
- "rev": 4,
+ "rev": 5,
  "live": {
   "body": {
    "clip": "grace_dodge"
@@ -38,6 +38,12 @@
    "at": "2026-11-30T17:14:17-08:00",
    "by": "tom",
    "what": "finished with no change"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-05T02:12:00Z",
+   "by": "claude",
+   "what": "body:grace:dodge: video grace_dodge from the Battle Guide"
   }
  ]
 }

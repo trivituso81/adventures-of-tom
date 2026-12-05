@@ -1,25 +1,10 @@
 {
  "v": 1,
  "id": "body:tnb:hit",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
-   "clip": "tnb_hit",
-   "cut": {
-    "n": 48,
-    "lo": 11,
-    "hi": 47,
-    "parts": [
-     {
-      "from": 0,
-      "to": 47,
-      "speed": 1,
-      "hold": 0,
-      "name": "",
-      "del": false
-     }
-    ]
-   }
+   "clip": "tnb_hit"
   }
  },
  "draft": null,
@@ -36,6 +21,12 @@
    "at": "2026-11-29T05:22:10Z",
    "by": "claude",
    "what": "body:tnb:hit: trim pictures 11 to 47"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-05T02:16:55Z",
+   "by": "claude",
+   "what": "body:tnb:hit: video tnb_hit from the Battle Guide"
   }
  ]
 }

@@ -1,0 +1,26 @@
+{
+ "v": 1,
+ "id": "body:justin:run",
+ "rev": 2,
+ "live": {
+  "body": {
+   "clip": "justin_run"
+  }
+ },
+ "draft": null,
+ "finished": null,
+ "log": [
+  {
+   "rev": 1,
+   "at": "2026-12-05T02:19:42Z",
+   "by": "claude",
+   "what": "body:justin:run: video justin_run from the Battle Guide"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-05T02:27:45Z",
+   "by": "claude",
+   "what": "body:justin:run: video justin_run from the Battle Guide"
+  }
+ ]
+}

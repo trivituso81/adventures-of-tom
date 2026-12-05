@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:tom:dodge",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
    "clip": "tom_dodge"
@@ -30,6 +30,12 @@
   {
    "rev": 3,
    "at": "2026-12-04T23:29:12Z",
+   "by": "claude",
+   "what": "body:tom:dodge: video tom_dodge from the Battle Guide"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-05T02:10:55Z",
    "by": "claude",
    "what": "body:tom:dodge: video tom_dodge from the Battle Guide"
   }

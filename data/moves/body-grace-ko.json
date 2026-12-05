@@ -1,25 +1,10 @@
 {
  "v": 1,
  "id": "body:grace:ko",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
-   "clip": "grace_ko",
-   "cut": {
-    "n": 75,
-    "lo": 21,
-    "hi": 74,
-    "parts": [
-     {
-      "from": 0,
-      "to": 74,
-      "speed": 1,
-      "hold": 0,
-      "name": "",
-      "del": false
-     }
-    ]
-   }
+   "clip": "grace_ko"
   }
  },
  "draft": null,
@@ -47,6 +32,12 @@
    "at": "2026-11-30T16:39:33-08:00",
    "by": "tom",
    "what": "Trim: pictures 22 to 75"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-05T02:12:21Z",
+   "by": "claude",
+   "what": "body:grace:ko: video grace_ko from the Battle Guide"
   }
  ]
 }

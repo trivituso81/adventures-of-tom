@@ -1,0 +1,26 @@
+{
+ "v": 1,
+ "id": "body:olivia:guard",
+ "rev": 2,
+ "live": {
+  "body": {
+   "clip": "olivia_guard"
+  }
+ },
+ "draft": null,
+ "finished": null,
+ "log": [
+  {
+   "rev": 1,
+   "at": "2026-12-05T02:21:24Z",
+   "by": "claude",
+   "what": "body:olivia:guard: video olivia_guard from the Battle Guide"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-05T02:31:24Z",
+   "by": "claude",
+   "what": "body:olivia:guard: video olivia_guard from the Battle Guide"
+  }
+ ]
+}

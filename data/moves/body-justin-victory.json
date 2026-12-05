@@ -1,0 +1,26 @@
+{
+ "v": 1,
+ "id": "body:justin:victory",
+ "rev": 2,
+ "live": {
+  "body": {
+   "clip": "justin_victory"
+  }
+ },
+ "draft": null,
+ "finished": null,
+ "log": [
+  {
+   "rev": 1,
+   "at": "2026-12-05T02:20:27Z",
+   "by": "claude",
+   "what": "body:justin:victory: video justin_victory from the Battle Guide"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-05T02:29:36Z",
+   "by": "claude",
+   "what": "body:justin:victory: video justin_victory from the Battle Guide"
+  }
+ ]
+}

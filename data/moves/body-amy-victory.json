@@ -1,0 +1,20 @@
+{
+ "v": 1,
+ "id": "body:amy:victory",
+ "rev": 1,
+ "live": {
+  "body": {
+   "clip": "amy_victory"
+  }
+ },
+ "draft": null,
+ "finished": null,
+ "log": [
+  {
+   "rev": 1,
+   "at": "2026-12-05T02:19:19Z",
+   "by": "claude",
+   "what": "body:amy:victory: video amy_victory from the Battle Guide"
+  }
+ ]
+}

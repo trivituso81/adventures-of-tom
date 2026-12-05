@@ -12923,11 +12923,11 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Install the new standard battle clips for all characters",
-   "next": "Installing the idle, run, hit, dodge, guard, knocked out and victory videos Tom made for every playable character straight into the game (the same cut Use this one does), so he does not upload them one by one. Cast clips are removed. Bobby and Ilan clips are kept in the repo; they need heights and a character install before they can appear.",
+   "next": "Shipped as stdposes11: 62 standard clips (idle, run, hit, dodge, guard, ko, victory) installed for Tom, Grace, Rose, Deedee, Boppy, TNB, Amy, Justin and Olivia through the Battle Guide's own cut, beige foot shadow removed, Justin and Olivia sized to real height. Not done: Rose's victory (no file in the zip), Cast, Bobby and Ilan (cards t-stdposes11-ask, t-stdposes11-play).",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "t-stdposes11-play",
    "created": "2026-12-05",
-   "changed": "2026-12-04",
+   "changed": "2026-12-05",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukGSbuH9Ah4HLKzJJKx",
     "opening": "\"i approve full repo access to you: attached are all new battle animations for all playable characters and 2 new playable characters Bobby and Ilan\""
@@ -12941,6 +12941,10 @@
     {
      "d": "2026-12-04",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom, mid-session: \"im seeing a lot of artifacts by characters feets (shadow remnants that are beige colored) are you able to remove that?\" Added bake_clip.py --unshadow, used for every uploaded state video. Small slivers can remain on Boppy and Olivia."
     }
    ],
    "prompt": {
@@ -13644,6 +13648,65 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "fyi": true,
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "made by c-stdposes11"
+   },
+   "id": "t-stdposes11-play",
+   "title": "Look at the new standard clips in a fight",
+   "ask": "play",
+   "where": "phone",
+   "next": "Open ADMIN > BATTLE GUIDE > Animations, pick Tom, and play Idle, Run, Hit, Dodge, Guard, Knocked out and Victory in the preview. Then start a test fight and look at the feet (no beige patch) and the height next to Tom. Repeat for Justin and Olivia (their sizes changed) and one more person. Tap All good, or Something is wrong and name the person and state.",
+   "steps": [
+    "Open ADMIN > BATTLE GUIDE > Animations > Tom and play each of the seven standard poses in the preview.",
+    "Start a test fight (ADMIN > BATTLE LAB) and look at everyone's feet and height next to Tom.",
+    "Check Justin and Olivia especially: their height was changed to match real height.",
+    "Tap All good, or Something is wrong with the person and the pose."
+   ],
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by c-stdposes11 (stdposes11)."
+    }
+   ]
+  },
+  {
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "fyi": true,
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "made by c-stdposes11"
+   },
+   "id": "t-stdposes11-ask",
+   "title": "Bobby, Ilan and Cast: what I need from you",
+   "ask": "setup",
+   "next": "Their clips are saved but Bobby and Ilan are not in the game yet. Start a new chat in this Project and send: each one's real height in feet and inches, a line on look and personality (job, what he loves, one quirk), and his walk sheet and battle sheets. Also say whether to remove Cast: it is the default motion of 55 moves (the card of the full list is in docs/CHANGES.md stdposes11), so removing it is an engine change; the default is to keep it.",
+   "steps": [
+    "Open a new chat in the Little Elsewhere Project.",
+    "Send Bobby's and Ilan's heights in feet and inches and a line on each one's look and personality.",
+    "Attach their walk sheet and standard battle sheets.",
+    "Say Remove Cast or Keep Cast."
+   ],
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by c-stdposes11: Bobby has no canon entry, Ilan's install (claude/next-addendum-ilan.md) waits on his height and look."
+    }
+   ]
   }
  ],
  "sessions": [

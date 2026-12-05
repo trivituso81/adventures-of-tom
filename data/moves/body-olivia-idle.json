@@ -1,0 +1,26 @@
+{
+ "v": 1,
+ "id": "body:olivia:idle",
+ "rev": 2,
+ "live": {
+  "body": {
+   "clip": "olivia_idle"
+  }
+ },
+ "draft": null,
+ "finished": null,
+ "log": [
+  {
+   "rev": 1,
+   "at": "2026-12-05T02:20:44Z",
+   "by": "claude",
+   "what": "body:olivia:idle: video olivia_idle from the Battle Guide"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-05T02:32:58Z",
+   "by": "claude",
+   "what": "body:olivia:idle: video olivia_idle from the Battle Guide"
+  }
+ ]
+}

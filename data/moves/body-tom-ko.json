@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:tom:ko",
- "rev": 5,
+ "rev": 6,
  "live": {
   "body": {
    "clip": "tom_ko"
@@ -42,6 +42,12 @@
   {
    "rev": 5,
    "at": "2026-12-04T23:29:46Z",
+   "by": "claude",
+   "what": "body:tom:ko: video tom_ko from the Battle Guide"
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-05T02:11:16Z",
    "by": "claude",
    "what": "body:tom:ko: video tom_ko from the Battle Guide"
   }

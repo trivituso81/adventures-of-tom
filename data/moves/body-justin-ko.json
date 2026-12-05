@@ -1,0 +1,26 @@
+{
+ "v": 1,
+ "id": "body:justin:ko",
+ "rev": 2,
+ "live": {
+  "body": {
+   "clip": "justin_ko"
+  }
+ },
+ "draft": null,
+ "finished": null,
+ "log": [
+  {
+   "rev": 1,
+   "at": "2026-12-05T02:20:19Z",
+   "by": "claude",
+   "what": "body:justin:ko: video justin_ko from the Battle Guide"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-05T02:29:14Z",
+   "by": "claude",
+   "what": "body:justin:ko: video justin_ko from the Battle Guide"
+  }
+ ]
+}
