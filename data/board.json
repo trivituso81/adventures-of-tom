@@ -199,7 +199,7 @@
    "id": "c-bcc3",
    "tag": "bcc3",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Game Shell",
    "night": false,
    "title": "Build Command Center: Pipeline",
@@ -211,7 +211,7 @@
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukFDqgQAeoEktDN3WSi",
     "opening": "created by c-bcc1"
    },
    "history": [
@@ -227,6 +227,10 @@
      "d": "2026-12-04",
      "t": "Tom tapped START.",
      "at": "2026-12-05T03:33:26.722Z"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -238,7 +242,7 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/build-command-center/02-shared-invariants.md, claude/build-command-center/30-pipeline.md and card c-bcc3 in data/board.json. Your first push is the commit board: start c-bcc3. Build tag bcc3, and nothing else. Follow the package file exactly: its Instructions, Edge cases and Acceptance tests, run python3 tools/buildlog_test.py and the full python3 tools/smoke.py, look at every picture, write the Built notes into the package file, then ship with python3 tools/ship.py bcc3. If an instruction conflicts with the code, stop and write ended without shipping on the card with the one conflict. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "start": true
+   "started_at": "2026-12-05T03:33:42+00:00"
   },
   {
    "id": "c-bcc4",
@@ -20381,30 +20385,6 @@
    "cards": [
     "c-qa-txt04"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDomYWFaksqaEKjbZk",
-   "title": "Big One's win line has it splash away before its talk",
-   "first": "2026-11-21T03:30:07Z",
-   "last": "2026-11-21T03:33:23Z",
-   "tags": [
-    "qa-coh02"
-   ],
-   "cards": [
-    "c-qa-coh02"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGbQzVNxbtCiq6WdE8",
-   "title": "Item banner: tiny icon, empty circle, prompt on the border",
-   "first": "2026-11-21T03:32:24Z",
-   "last": "2026-11-21T03:32:24Z",
-   "tags": [
-    "qa-bug02"
-   ],
-   "cards": [
-    "c-qa-bug02"
-   ]
   }
  ],
  "seen": {
@@ -20548,8 +20528,8 @@
    "takes/20261205T032942-w5p/state.json"
   ]
  },
- "synced": "78c736d0036bd9c5c04efaafe895883799421a4a",
- "synced_at": "2026-12-05T03:32:13+00:00",
+ "synced": "902c326526102fb745dc268d50b39733d7d3d307",
+ "synced_at": "2026-12-05T03:33:44+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
