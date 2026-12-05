@@ -367,6 +367,8 @@ Tom (20:50), with a paused frame of preview 6 marked with two arrows (toward him
 
 Tom (20:55), on preview 7: "you moved it down enough but still not close enough to him". Changed, free: the bag's back edge at hand height now stands 130 px past his fingertips at full reach (x 175 of his frame), so both hands are behind the bag up to the wrists when his arms are out, and his forward hand already meets it at the brace. It still clears his front shoe (x 226). Floor line unchanged (90 px below his feet). Preview 8 sent (`bagbash-preview-8.mp4`).
 
+Tom (21:17), on preview 8: "It needs to be a little bit closer so that at least most of his hand that's closest to the viewer is covered". The hand nearest the viewer at full reach is the wristwatch hand (fingers at x 150 to 235 of his frame, the watch at x 230 to 258, rows 620 to 660). Changed, free: the bag's back edge at hand height moves 50 px closer, to x 225, so that hand is covered up to the watch at full reach (checked on the frame at 0.91 s; only the heel of the hand by the watch shows). The edge now meets the tip of his front shoe, behind the bag. Preview 9 sent (`bagbash-preview-9.mp4`).
+
 Reply 6: (waiting)
 
 
