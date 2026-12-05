@@ -16083,17 +16083,17 @@
    "id": "c-milertransfer1",
    "tag": "milertransfer1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Wire Tom's Million-Miler Transfer Capstone (10 s)",
    "next": "A session makes the stage pictures through the Art Library first (you approve them), then builds the 1 s banner plus 10 second Capstone from batch 1's files and hands you one play card. Nothing is paid by the session.",
    "created": "2026-12-04",
-   "changed": "2026-12-04",
+   "changed": "2026-12-05",
    "blocks": [],
    "chat": {
     "url": "",
-    "opening": "made by c-studiobatch1"
+    "opening": "pasted by Tom from the board"
    },
    "prompt": {
     "what": "Builds the Million-Miler Transfer Capstone in the game: stage pictures through the Art Library first, then the 10 second move from batch 1's files and one play card for you.",
@@ -16112,6 +16112,11 @@
     {
      "d": "2026-12-04",
      "t": "The talk stills (hold plus open mouth) were made again on 12-05 (build board-talkjaw1): the first ones cut the chin flat where the jaw drops. If you baked studio-tom-sds-holdAtalk-t1.png, studio-tom-fcx-holdBtalk-t1.png or studio-tom-mmt-holdBtalk-t1.png before that build, bake it again; the holds and clips are unchanged. Notes: claude/studio/batch-01.md section 5."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom copied the prompt to paste it into a new conversation.",
+     "at": "2026-12-05T10:30:46.352Z"
     }
    ]
   },
