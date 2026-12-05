@@ -1,0 +1,47 @@
+{
+ "move": "tarmac_porsche_transfer",
+ "name": "Million-Miler Transfer",
+ "who": "tom",
+ "slot": "cap",
+ "seconds": 10.0,
+ "note": "Written by polishloop2a (2026-12-05) from the round 1 recording at 951 x 648 (tools/shots/polish/tarmac_porsche_transfer/r1). Tom's own design (12-04 21:38) and his baked line Million Miler coming through. are kept beat for beat: he backs off screen, the Porsche comes from the distance and swerves to a stop, the private stairs hit the monsters, the red carpet, he gets out in aviators and says the line, the monsters turn on him. The four staging changes of claude/studio/retro-batch-01.md section 7 are in: (1) he slides out from behind the open door before the step-out clip; (2) the car stops in the open ground between the family and the monsters, not on the family's spot (the recording shows Grace, Rose and Amy in front of the car for 5 s); (3) the car comes bigger and faster and a dust cloud hides the cut from the front picture to the side picture; (4) the stairs stay fully on screen and land in front of the monsters' row (the recording shows them cut by the screen edge for 1.1 s and the carpet for 6.2 s). Added: the takeover (rule E25).",
+ "idea": "Tom drives up in a black Porsche, a private jet's stairs slam down on the monsters, a red carpet rolls out, and he steps out in aviators.",
+ "beat": {"kind": "epic", "what": "The private stairs slam down on the monsters, then Tom steps out of his Porsche onto the red carpet like a VIP and says Million Miler coming through", "setup_at": 0.8, "payoff_at": 3.6, "room": 0.8},
+ "line": {"text": "Million Miler coming through.", "whose": "tom", "at": 6.62, "seconds": 2.0, "pose": "standing at the open car door on the red carpet, one finger on his aviators", "mouth": "the two hold pictures swapped on the seven windows of your recorded take, ending closed at 8.62 s", "late_why": "Tom's design (12-04 21:38): the line comes after he gets out of the car, the last beat of the arrival"},
+ "beats": [
+  {"n": 1, "at": 0.0, "to": 0.8, "name": "Takeover", "sees": "After the 1 second banner the fight's panels fade, black bars close in at the top and bottom, the light turns gold and dim, and Tom backs away off the right edge of the screen.", "face": "chin up, a small smug smile, eyes on the monster", "body": "game"},
+  {"n": 2, "at": 0.8, "to": 2.1, "name": "The car", "sees": "A black Porsche with its headlights on drives toward us from the far background, growing fast from small to as tall as Tom's chest.", "body": "game", "sound": "an engine roar coming closer"},
+  {"n": 3, "at": 2.1, "to": 2.6, "name": "The skid", "sees": "It swerves round in a skid, a painted dust cloud hides the turn, and it stops side-on, facing the monsters, in the open ground between the family and the monsters.", "body": "game", "sound": "a tyre squeal and a bump"},
+  {"n": 4, "at": 2.6, "to": 3.6, "name": "The stairs", "sees": "A private jet's white stairs with gold rails and a red runner swing in from the top left, fully on screen, and hang over the monsters.", "body": "game", "sound": "a whoosh"},
+  {"n": 5, "at": 3.6, "to": 4.4, "name": "Stairs slam", "sees": "The stairs slam down in front of the monsters' row onto them: the screen flashes to its negative, the camera punches in, everything slows for half a second, a heavy rumble, the damage numbers show and each monster loses a buff.", "body": "game", "sound": "a thud and a tuba blast"},
+  {"n": 6, "at": 4.4, "to": 5.0, "name": "Carpet and door", "sees": "A red carpet unrolls from the foot of the stairs to the car, and the car's rear door swings open toward us.", "body": "game"},
+  {"n": 7, "at": 5.0, "to": 6.3, "name": "He gets out", "sees": "Tom slides out from behind the open door's edge onto the carpet, the door drawn in front of him until he is clear, then pushes his aviators up with one finger.", "face": "aviators on, chin up, lips closed in a cool straight line", "body": "clip"},
+  {"n": 8, "at": 6.3, "to": 9.2, "name": "Million Miler", "sees": "He stands at the door on the carpet and says Million Miler coming through; on the last word the monsters turn on him and a gold glow shows they now have to aim at Tom.", "face": "aviators on, one eyebrow raised above the glasses, mouth moving, then a smug closed smile", "body": "hold"},
+  {"n": 9, "at": 9.2, "to": 10.0, "name": "Back", "sees": "He lowers his hand, the bars open, the panels return, the light comes back, and a quick white flash takes him back to his place in the family line.", "face": "smug, mouth closed", "body": "clip"}
+ ],
+ "things": [
+  {"name": "the black Porsche, front view", "made": "have", "h": 0.75, "layer": "back", "from": 0.8, "to": 2.35, "where": "from the far background on the lake side to the open ground between the family and the monsters", "enters": "small in the distance, grows fast as it comes toward us", "leaves": "the dust cloud hides the swap to the side view", "key": true},
+  {"name": "the black Porsche, side view", "made": "have", "h": 0.75, "layer": "back", "from": 2.3, "to": 4.45, "where": "stopped side-on, facing left, in the open ground between the family and the monsters, wheels on the floor line, nobody in front of it", "enters": "comes out of the dust cloud at the end of the skid", "leaves": "swapped for the open-door picture of the same car", "key": true},
+  {"name": "the Porsche with its rear door open", "made": "have", "h": 0.75, "layer": "back", "from": 4.4, "to": 10.0, "where": "the same place, the open rear door toward us, Tom stepping out in front of it", "enters": "the rear door swings open (the swap to the open-door picture)", "leaves": "fades under the last white flash", "key": true},
+  {"name": "the private stairs", "made": "have", "h": 1.35, "layer": "front", "from": 2.6, "to": 10.0, "where": "fully on screen, their foot landing in front of the monsters' row, top platform toward the left edge", "enters": "swing in from the top left", "leaves": "fade under the last white flash", "key": true},
+  {"name": "the red carpet", "made": "have", "h": 0.12, "layer": "back", "from": 4.4, "to": 10.0, "where": "flat on the grass from the foot of the stairs to the car's open door, fully on screen", "enters": "unrolls from the stairs to the car", "leaves": "fades under the last white flash"},
+  {"name": "skid dust cloud", "made": "picture", "h": 0.5, "layer": "front", "from": 2.1, "to": 3.1, "where": "round the car's wheels where it skids to a stop", "enters": "puffs up as the car swerves, hiding the swap from the front picture to the side picture", "leaves": "drifts and fades"}
+ ],
+ "polish": [
+  {"at": 0.0, "do": "takeover", "why": "a Capstone is a full-screen experience: the panels go and black bars close in after the banner"},
+  {"at": 0.0, "do": "dim", "why": "gold, dim light for the VIP arrival, as in Tom's design"},
+  {"at": 0.0, "do": "music", "why": "the fight's music drops under the takeover so the engine and the tuba blast carry it (no new track is made)"},
+  {"at": 2.55, "do": "shake", "why": "a small jolt as the car stops hard"},
+  {"at": 3.6, "do": "impact", "why": "the biggest hit of the move, once: two frames of negative as the stairs land"},
+  {"at": 3.6, "do": "punch", "why": "the payoff: the camera punches in on the monsters under the stairs"},
+  {"at": 3.6, "do": "shake", "why": "a heavy rumble that swells and dies with the stairs' weight"},
+  {"at": 3.62, "do": "slow", "why": "one slow half second of the Capstone, as the stairs crush down (no line is spoken here)"},
+  {"at": 6.0, "do": "punch", "why": "a push in on his face as he pushes up his aviators, the cool beat before the line"},
+  {"at": 9.2, "do": "takeover", "why": "the takeover ends: bars open and the panels return for a clean return"},
+  {"at": 9.85, "do": "flash", "why": "a 0.15 s white flash hides the cut back to his place at home"}
+ ],
+ "paid": [
+  {"what": "skid dust cloud: one new painted picture (no painted dust effect exists yet)", "est": 0.05}
+ ],
+ "status": "draft"
+}

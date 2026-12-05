@@ -17772,19 +17772,19 @@
    "id": "c-polishloop2",
    "tag": "polishloop2",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Polish loop proof: remake Tom's four weak Frequent Fliers",
-   "next": "Waits for c-polishloop1. Then a session writes the beat sheets of Baggage Blockade, Suite Door Slide, Flight Canceled and Million-Miler Transfer and gives you one card for each to approve in words (numbered 1 of 4 to 4 of 4). After your answers it stages each move, runs it through the polish loop at the Duo unfolded sideways size (951 x 648, the only size for now) until it passes or stops, and gives you ONE reel card: BATTLE LAB > SOLO > TOM > REEL: FREQUENT FLIER. The proof is your score: 7 out of 10 or better without curating.",
+   "next": "Part A shipped (polishloop2a): Reserve Card Flex scored as the reference (2 to 6 out of 10, so the bar of 7 is read against it), the four moves recorded at 951 x 648 and a beat sheet written for each. Waits for your four cards t-polish2-blockade, t-polish2-suitedoor, t-polish2-flightcancel and t-polish2-miler (1 of 4 to 4 of 4). Then Part B: the animatic, the staging made real, the critique loop to a pass or a stop, and one reel card.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "t-polish2-blockade",
    "prompt": {
     "what": "Runs Tom's four weak Frequent Flier moves through the polish loop: beat sheets for his approval first, then the animatic, free staging and the critique rounds, then one reel card.\nSpends nothing; a paid picture or clip only through a priced Tom card.",
     "before": [
-     "Nothing to do first. (If the four beat sheet cards 1 of 4 to 4 of 4 are in For you, answer them first: the same prompt then does the second part.)"
+     "Answer the four cards t-polish2-blockade, t-polish2-suitedoor, t-polish2-flightcancel and t-polish2-miler (Go or Change it, with a note for a change)."
     ],
     "model": "Claude Opus 5.5 (row D: comedy, timing and staging that Tom judges by taste)",
     "effort": "high (four moves designed and staged from their beat sheets; the steps are written, the designs are not)",
@@ -17814,12 +17814,17 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Result (polishloop2a): the reference first. Reserve Card Flex, recorded as it plays today and scored by a fresh critic, got 2 to 6 (lowest 2 on the mouth, the card's size and the code-drawn effects); the version recorded has three builds since Tom's awesome that he never saw, one of which stopped the mouth moving. The bar stays 7 and is read against it (claude/studio/polish-loop.md section 10). The four moves recorded as they are; what the frames showed is in each sheet's note. Four beat sheets pass the check; four Tom decide cards (1 of 4 to 4 of 4). Paid if he says go: three new pictures, about $0.15. Nothing paid."
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukDgz1so2TvQeCMCwBj",
     "opening": "\"Read CLAUDE.md (the section The polish loop), claude/studio/polish-loop.md (all)\""
-   }
+   },
+   "waiting_on": "tom"
   },
   {
    "id": "b-board-polishloop",
@@ -18058,6 +18063,118 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "t-polish2-blockade",
+   "title": "Baggage Blockade: approve the beat sheet (1 of 4)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "Baggage Blockade (Tom, Skill 1, 5 seconds)\n\nWhat you see: Tom holds up a palm like a gate agent and says Zone One only, and with each word a bag drops from the sky until a wall of luggage blocks the monsters.\nThe joke: Each word of Zone One on-ly drops one bag, and the last and biggest bag slams on top exactly on ly, finishing a wall as tall as Tom that he peeks over. Setup at 0.45 s, payoff at 1.83 s, then 0.8 s of room.\nThe line: \"Zone One on-ly.\" (your wording), said from 0.95 s for about 1.06 s, standing at the gate spot, his near palm held up flat toward the monster. Mouth: the two hold pictures swapped on the four words of your recorded take, ending closed at 2.01 s.\n\n| Seconds | Beat | What you see | Face |\n|---|---|---|---|\n| 0 to 0.45 | To the gate | Tom runs a few steps forward from his place to an open spot in front of the family, at the run video's own pace. | brows level, eyes on the monster, a small closed smile |\n| 0.45 to 0.95 | Palm up | He plants his feet and raises his near hand flat toward the monster, like a gate agent stopping a passenger who is not boarding yet. | brows flat, eyelids half down and bored, mouth closed, eyes on the monster |\n| 0.95 to 1.83 | Zone, One, on | He says the line, and on each word a bag falls from the top of the screen and thuds onto the grass in front of him: the navy duffel, then the red suitcase, then the grey carry-on, side by side into a growing wall. | brows flat, eyes half shut and bored, mouth moving on each word |\n| 1.83 to 3.1 | The wall is done | On the last word the big tan weekender slams down on top of the row, the camera jolts in on the wall and everything holds still for a moment; the luggage now stands as tall as Tom, and he peeks over it at the monster. | one eyebrow up, eyes on the monster over the bags, mouth closed in a smug line |\n| 3.1 to 4.2 | Palm down | He lowers his palm, gives the wall a satisfied look and turns to go home, leaving the wall standing. | a smug closed smile, eyes on the wall |\n| 4.2 to 4.6 | Home | He runs back to his place in the family line at the run video's own pace, passing behind the wall, never through it. | a smug closed smile |\n| 4.6 to 5 | Settled | He settles into his standing pose with no jump; the wall of luggage stands in the open ground between the family and the monsters, where it stays for the 2 turns of the ward. | smug, mouth closed |\n\n| The game draws | Size | Where | Comes and goes |\n|---|---|---|---|\n| navy duffel | waist high (0.50 of Tom) | left end of the bottom row of the wall, in front of Tom on the monster side, in the open ground left of Grace, on a floor line a tenth of his height below his feet, in front of the people | 0.75 to 5 s: falls from above the top of the screen, seen falling for about 0.3 s, and lands at 1.05 s with a squash and a thump; stays after the move for the 2 turns of the ward, then fades |\n| red suitcase (new: picture) | chest high (0.75 of Tom) | standing upright in the middle of the bottom row, against the duffel, in front of the people | 1.01 to 5 s: falls from above the screen and lands at 1.31 s with a squash and a thump; stays for the 2 turns of the ward, then fades |\n| grey carry-on roller | chest high (0.60 of Tom) | standing upright at the right end of the bottom row, nearest Tom, in front of the people | 1.29 to 5 s: falls from above the screen and lands at 1.59 s with a squash and a thump; stays for the 2 turns of the ward, then fades |\n| tan weekender | waist high (0.55 of Tom) | lying on top of the bottom row, so the top of the wall is about level with Tom's eyes, in front of the people | 1.53 to 5 s: falls from above the screen and slams onto the row at 1.83 s, the hardest landing; stays for the 2 turns of the ward; it is the bag Tom throws back at a monster that hits him, and it returns to the top of the wall |\n\nPolish: shake at 1.05 s (a small jolt as the first bag lands; the next two get the same, smaller than the last); punch at 1.83 s (the payoff: the camera jolts in on the finished wall); shake at 1.83 s (the heaviest bag lands on top, a hard jolt); beat at 2.06 s (a hold just after the line ends, so the wall and his look over it land).\n\nPaid: red suitcase: the picture made again (its body was cut out with its pink background) about $0.05. Total about $0.05. Nothing is made before you say go.\n\nReference for the scores: the second Claude scored Reserve Card Flex, the move you called awesome, 2 to 6 out of 10 in a real fight today (its mouth no longer moves since a later build, its card is small, its effects are drawn in code). The bar stays 7 and is read against that: a move that reaches 7 on every line scores above your favourite as it plays today, and your reel decides.\n\nTap Go or Change it. Your answer is read by Claude card c-polishloop2 (it starts when all four of these cards are answered).",
+   "choices": [
+    "Go (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude plays this plan with stand-ins in a real fight and fixes the staging for free until it passes, then makes it real in the game. The one new picture (about $0.05) goes on one priced card for your two taps; nothing is paid on this tap.",
+    "Nothing is built. Write what to change in the note; Claude rewrites the sheet before anything else and the move waits for it."
+   ],
+   "blocks": [
+    "c-polishloop2"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created by polishloop2a (card c-polishloop2): the beat sheet claude/studio/beats/zone_one_blockade.json, written from a real-time recording at 951 x 648; it passes beatsheet.py check."
+    }
+   ]
+  },
+  {
+   "id": "t-polish2-suitedoor",
+   "title": "Suite Door Slide: approve the beat sheet (2 of 4)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "Suite Door Slide (Tom, Skill 3, 7 seconds)\n\nWhat you see: Tom flings his arms wide, says Go away, and slams a pair of tall hotel doors shut in the monster's face to shield the family beside him.\nThe joke: The snooty Go away, then the hotel doors slam shut in the monster's face with a ding, and the monster bumps its nose on them. Setup at 1.3 s, payoff at 3.25 s, then 0.8 s of room.\nThe line: \"Go away.\" (your wording), said from 1.6 s for about 0.9 s, arms still wide between the open doors, chin up, looking down his nose at the monster. Mouth: the two hold pictures swapped on the three windows of your recorded take, ending closed before the clap.\n\n| Seconds | Beat | What you see | Face |\n|---|---|---|---|\n| 0 to 1.3 | Doors open | Tom swings both arms out wide as two tall hotel doors slide in from both sides and stand open in front of him and the family member on each side of him, like a suite he is showing off. | chin up, eyes half closed, lips pressed in a snooty little smile |\n| 1.3 to 2.8 | Go away | He holds the pose between the open doors and says Go away, looking down his nose at the monster. | brows raised, eyes looking down at the monster, mouth moving on the words, then closed |\n| 2.8 to 3.25 | The clap | He claps both hands together in front of his chest and the doors swing shut fast. | eyes shut in a quick nod, lips pressed |\n| 3.25 to 4.05 | Slam | The doors bang shut with a jolt of the camera and a hotel ding, everything holds still for a moment, and the DO NOT DISTURB hanger on the handle swings. | hidden behind the shut doors |\n| 4.05 to 5.4 | Turned away | The monster leans in toward the doors and bounces back as if it bumped its nose, while the hanger swings to a stop and the doors stay shut. | hidden behind the shut doors |\n| 5.4 to 6.3 | Doors open | The doors swing open again and Tom stands there with his hands still together, pleased with himself. | one eyebrow up, a smug closed smile, eyes on the monster |\n| 6.3 to 7 | Back to standing | He drops his arms into his standing pose with no jump as the doors slide away to both sides. | smug, mouth closed |\n\n| The game draws | Size | Where | Comes and goes |\n|---|---|---|---|\n| the suite doors (new: picture) | taller than he is (1.15 of Tom) | a pair of tall wooden hotel doors standing on the grass right in front of Tom and the family member on each side of him, wide enough to cover the three, their bottom edge a little below his feet, in front of the people | 0.2 to 6.95 s: slide in from both sides and stand open, framing the three; slide away to both sides at the end; after the move the SUITE DOOR tag stays on each covered family member for the 2 turns, with no doors drawn |\n| the DO NOT DISTURB hanger (new: picture) | ankle high (0.20 of Tom) | hanging from the handle of the left door, painted as part of the doors picture so its letters are painted, not drawn in code, in front of the people | 0.2 to 6.95 s: with the doors; with the doors |\n\nPolish: punch at 3.25 s (the payoff: the camera snaps in on the slammed doors); shake at 3.25 s (the doors bang shut, a hard jolt); beat at 3.28 s (a hold right after the bang, so the slam lands before the ding and the hanger swing); shake at 4.45 s (a small jolt when the monster bumps the doors).\n\nPaid: the suite doors and the DO NOT DISTURB hanger: one new picture of a pair of tall wooden hotel doors with a gold room number and the hanger on the handle about $0.05. Total about $0.05. Nothing is made before you say go.\n\nReference for the scores: the second Claude scored Reserve Card Flex, the move you called awesome, 2 to 6 out of 10 in a real fight today (its mouth no longer moves since a later build, its card is small, its effects are drawn in code). The bar stays 7 and is read against that: a move that reaches 7 on every line scores above your favourite as it plays today, and your reel decides.\n\nTap Go or Change it. Your answer is read by Claude card c-polishloop2 (it starts when all four of these cards are answered).",
+   "choices": [
+    "Go (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude plays this plan with stand-ins in a real fight and fixes the staging for free until it passes, then makes it real in the game. The one new picture (about $0.05) goes on one priced card for your two taps; nothing is paid on this tap.",
+    "Nothing is built. Write what to change in the note; Claude rewrites the sheet before anything else and the move waits for it."
+   ],
+   "blocks": [
+    "c-polishloop2"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created by polishloop2a (card c-polishloop2): the beat sheet claude/studio/beats/suite_door_slide.json, written from a real-time recording at 951 x 648; it passes beatsheet.py check."
+    }
+   ]
+  },
+  {
+   "id": "t-polish2-flightcancel",
+   "title": "Flight Canceled: approve the beat sheet (3 of 4)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "Flight Canceled (Tom, Skill 4, 7 seconds)\n\nWhat you see: Tom steps up to an airport gate podium and announces that the monsters' flight is canceled, and the announcement blasts them back.\nThe joke: The deadpan gate announcement: Your flight is canceled while the board flips to CANCELED, a pause, then Enjoy the terminal, and on the word terminal the loudspeaker blast knocks the row back under a no-flying stamp. Setup at 2 s, payoff at 4.9 s, then 0.8 s of room.\nThe line: \"Your flight is canceled. Enjoy the terminal.\" (your wording), said from 2.3 s for about 2.9 s, behind the podium, forearms crossed in an X, leaning to the microphone. Mouth: the two hold pictures swapped on the eleven windows of your recorded take, ending closed at 5.2 s.\n\n| Seconds | Beat | What you see | Face |\n|---|---|---|---|\n| 0 to 0.9 | The podium | A gate podium as high as Tom's chest slides in from the right and stops right in front of him, its microphone at his mouth, and he clears his throat into his fist. | chin up, brows level, eyes on the monster, mouth closed behind the fist |\n| 0.9 to 2 | The cancel sign | He crosses both forearms in an X over his chest behind the podium, the sign for canceled. | brows flat, eyes half shut, lips in a straight line |\n| 2 to 3.4 | Your flight is canceled | An airport chime sounds and he leans to the microphone: Your flight is canceled. On the word canceled a departures board drops in behind the family, high above their heads, and clacks to CANCELED in red letters, every letter in view. | deadpan: brows flat, eyes half shut, mouth moving on the words |\n| 3.4 to 4.9 | Enjoy the terminal | A short pause under the CANCELED board, then he starts Enjoy the terminal with a small smug smile. | one eyebrow up, a thin smug smile while he talks, eyes on the monsters |\n| 4.9 to 5.7 | Boom | On the word terminal the loudspeaker booms: a painted burst of sound rings comes out of the microphone, the screen flashes to its negative for two frames, the camera punches in on the monsters, they are knocked back under a red no-flying stamp, and the damage number shows above them. | smug, mouth finishing the word, then closed |\n| 5.7 to 7 | Gate closed | The stamp shrinks away, the board lifts out of view, he uncrosses his arms into his standing pose and the podium slides back out to the right; in a fight with a back row, one back monster has been called up to the front. | a satisfied closed smile |\n\n| The game draws | Size | Where | Comes and goes |\n|---|---|---|---|\n| the gate podium | chest high (0.65 of Tom) | directly in front of Tom, its top at his chest, the microphone at his mouth, on a floor line a little below his feet, in front of the people | 0 to 6.9 s: slides in from the right and stops in front of him; slides back out to the right |\n| the departures board | shoulder high (0.95 of Tom) | behind the family, raised on its two legs above their heads on Tom's side of the field, every letter of CANCELED in view and clear of the people and the panels, behind the people | 2.75 to 6.3 s: drops in from above on the word canceled with a clack and a small bounce; lifts up out of view |\n| the no-flying stamp | shoulder high (0.90 of Tom) | over the monsters' row, centred on them, under the damage number, in front of the people | 4.9 to 5.95 s: slams down from bigger to its size on the boom; shrinks away and fades |\n| the sound rings (new: paint) | chest high (0.60 of Tom) | bursting from the podium's microphone toward the monsters, in front of the people | 4.9 to 5.4 s: burst out on the boom; spread and fade |\n\nPolish: shake at 2.95 s (a small jolt when the board lands); impact at 4.9 s (the biggest hit of the move, once: two frames of negative on the boom); punch at 4.9 s (the payoff: the camera punches in on the monsters as they are knocked back); shake at 4.9 s (the boom, a hard jolt); paint at 4.9 s (the noise of the announcement made visible as painted sound rings, not rings drawn in code); beat at 5.25 s (a hold right after the last word, so the boom and the stamp land).\n\nPaid: nothing.\n\nReference for the scores: the second Claude scored Reserve Card Flex, the move you called awesome, 2 to 6 out of 10 in a real fight today (its mouth no longer moves since a later build, its card is small, its effects are drawn in code). The bar stays 7 and is read against that: a move that reaches 7 on every line scores above your favourite as it plays today, and your reel decides.\n\nTap Go or Change it. Your answer is read by Claude card c-polishloop2 (it starts when all four of these cards are answered).",
+   "choices": [
+    "Go (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude plays this plan with stand-ins in a real fight and fixes the staging for free until it passes, then makes it real in the game. Nothing is paid at all.",
+    "Nothing is built. Write what to change in the note; Claude rewrites the sheet before anything else and the move waits for it."
+   ],
+   "blocks": [
+    "c-polishloop2"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created by polishloop2a (card c-polishloop2): the beat sheet claude/studio/beats/gate_podium_mic_change.json, written from a real-time recording at 951 x 648; it passes beatsheet.py check."
+    }
+   ]
+  },
+  {
+   "id": "t-polish2-miler",
+   "title": "Million-Miler Transfer: approve the beat sheet (4 of 4)",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "Million-Miler Transfer (Tom, Capstone, 10 seconds, after the 1 second banner)\n\nWhat you see: Tom drives up in a black Porsche, a private jet's stairs slam down on the monsters, a red carpet rolls out, and he steps out in aviators.\nThe big beat: The private stairs slam down on the monsters, then Tom steps out of his Porsche onto the red carpet like a VIP and says Million Miler coming through. Setup at 0.8 s, payoff at 3.6 s, then 0.8 s of room.\nThe line: \"Million Miler coming through.\" (your wording), said from 6.62 s for about 2 s, standing at the open car door on the red carpet, one finger on his aviators. Mouth: the two hold pictures swapped on the seven windows of your recorded take, ending closed at 8.62 s.\n\n| Seconds | Beat | What you see | Face |\n|---|---|---|---|\n| 0 to 0.8 | Takeover | After the 1 second banner the fight's panels fade, black bars close in at the top and bottom, the light turns gold and dim, and Tom backs away off the right edge of the screen. | chin up, a small smug smile, eyes on the monster |\n| 0.8 to 2.1 | The car | A black Porsche with its headlights on drives toward us from the far background, growing fast from small to as tall as Tom's chest. |  |\n| 2.1 to 2.6 | The skid | It swerves round in a skid, a painted dust cloud hides the turn, and it stops side-on, facing the monsters, in the open ground between the family and the monsters. |  |\n| 2.6 to 3.6 | The stairs | A private jet's white stairs with gold rails and a red runner swing in from the top left, fully on screen, and hang over the monsters. |  |\n| 3.6 to 4.4 | Stairs slam | The stairs slam down in front of the monsters' row onto them: the screen flashes to its negative, the camera punches in, everything slows for half a second, a heavy rumble, the damage numbers show and each monster loses a buff. |  |\n| 4.4 to 5 | Carpet and door | A red carpet unrolls from the foot of the stairs to the car, and the car's rear door swings open toward us. |  |\n| 5 to 6.3 | He gets out | Tom slides out from behind the open door's edge onto the carpet, the door drawn in front of him until he is clear, then pushes his aviators up with one finger. | aviators on, chin up, lips closed in a cool straight line |\n| 6.3 to 9.2 | Million Miler | He stands at the door on the carpet and says Million Miler coming through; on the last word the monsters turn on him and a gold glow shows they now have to aim at Tom. | aviators on, one eyebrow raised above the glasses, mouth moving, then a smug closed smile |\n| 9.2 to 10 | Back | He lowers his hand, the bars open, the panels return, the light comes back, and a quick white flash takes him back to his place in the family line. | smug, mouth closed |\n\n| The game draws | Size | Where | Comes and goes |\n|---|---|---|---|\n| the black Porsche, front view | chest high (0.75 of Tom) | from the far background on the lake side to the open ground between the family and the monsters, behind the people | 0.8 to 2.35 s: small in the distance, grows fast as it comes toward us; the dust cloud hides the swap to the side view |\n| the black Porsche, side view | chest high (0.75 of Tom) | stopped side-on, facing left, in the open ground between the family and the monsters, wheels on the floor line, nobody in front of it, behind the people | 2.3 to 4.45 s: comes out of the dust cloud at the end of the skid; swapped for the open-door picture of the same car |\n| the Porsche with its rear door open | chest high (0.75 of Tom) | the same place, the open rear door toward us, Tom stepping out in front of it, behind the people | 4.4 to 10 s: the rear door swings open (the swap to the open-door picture); fades under the last white flash |\n| the private stairs | taller than he is (1.35 of Tom) | fully on screen, their foot landing in front of the monsters' row, top platform toward the left edge, in front of the people | 2.6 to 10 s: swing in from the top left; fade under the last white flash |\n| the red carpet | ankle high (0.12 of Tom) | flat on the grass from the foot of the stairs to the car's open door, fully on screen, behind the people | 4.4 to 10 s: unrolls from the stairs to the car; fades under the last white flash |\n| skid dust cloud (new: picture) | waist high (0.50 of Tom) | round the car's wheels where it skids to a stop, in front of the people | 2.1 to 3.1 s: puffs up as the car swerves, hiding the swap from the front picture to the side picture; drifts and fades |\n\nPolish: takeover at 0 s (a Capstone is a full-screen experience: the panels go and black bars close in after the banner); dim at 0 s (gold, dim light for the VIP arrival, as in Tom's design); music at 0 s (the fight's music drops under the takeover so the engine and the tuba blast carry it (no new track is made)); shake at 2.55 s (a small jolt as the car stops hard); impact at 3.6 s (the biggest hit of the move, once: two frames of negative as the stairs land); punch at 3.6 s (the payoff: the camera punches in on the monsters under the stairs); shake at 3.6 s (a heavy rumble that swells and dies with the stairs' weight); slow at 3.62 s (one slow half second of the Capstone, as the stairs crush down (no line is spoken here)); punch at 6 s (a push in on his face as he pushes up his aviators, the cool beat before the line); takeover at 9.2 s (the takeover ends: bars open and the panels return for a clean return); flash at 9.85 s (a 0.15 s white flash hides the cut back to his place at home).\n\nPaid: skid dust cloud: one new painted picture (no painted dust effect exists yet) about $0.05. Total about $0.05. Nothing is made before you say go.\n\nReference for the scores: the second Claude scored Reserve Card Flex, the move you called awesome, 2 to 6 out of 10 in a real fight today (its mouth no longer moves since a later build, its card is small, its effects are drawn in code). The bar stays 7 and is read against that: a move that reaches 7 on every line scores above your favourite as it plays today, and your reel decides.\n\nTap Go or Change it. Your answer is read by Claude card c-polishloop2 (it starts when all four of these cards are answered).",
+   "choices": [
+    "Go (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude plays this plan with stand-ins in a real fight and fixes the staging for free until it passes, then makes it real in the game. The one new picture (about $0.05) goes on one priced card for your two taps; nothing is paid on this tap.",
+    "Nothing is built. Write what to change in the note; Claude rewrites the sheet before anything else and the move waits for it."
+   ],
+   "blocks": [
+    "c-polishloop2"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created by polishloop2a (card c-polishloop2): the beat sheet claude/studio/beats/tarmac_porsche_transfer.json, written from a real-time recording at 951 x 648; it passes beatsheet.py check."
+    }
+   ]
   }
  ],
  "sessions": [

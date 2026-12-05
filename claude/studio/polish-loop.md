@@ -223,16 +223,32 @@ The dry run (12-05, 951 x 648, log `claude/studio/polish/overhead_bin_bag_bash.m
 | About 1.3 s near the end in which nothing on screen changes (the bag has faded by 2.25 s, Tom holds the pose to 4.35 s). | Yes (the frames from 3.00 to 4.50 s are one picture). |
 | The bag is not seen falling in or lying on the monster (it is there at 0.48 s, half faded at 1.97 s); the hit's own burst is small squares drawn in code (the engine's default hit flash, not this move's); the mouth holds one open shape through the hold; the smug face does not change at the hit. | Not checked one by one. |
 
+**The reference (c-polishloop2, build polishloop2a, 12-05 12:14, 951 x 648, log `claude/studio/polish/lounge_pass_flex.md`).** Reserve Card Flex is the one move Tom has played on his phone and called awesome (12-04 17:18, t-reservecardplay: "it looks awesome! im finally very happy with a result"). It was recorded as it is in the game today, both fights, and a fresh critic scored it from the packet with no beat sheet (none exists for it). The move was NOT changed.
+
+| Line | L1 | L2 | L3 | L4 | L5 | L6 | L7 | L8 | L9 | L10 | L11 | L12 | L13 | Lowest |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Overweight Bag Bash, dry run (Tom curated it, not played in a fight) | 7 | 5 | 5 | 6 | 6 | 6 | 7 | 5 | 7 | 5 | 5 | 6 | 6 | 5 |
+| Reserve Card Flex, reference (Tom played it and called it awesome) | 5 | 4 | 5 | 2 | 6 | 6 | 2 | 6 | 6 | 3 | 2 | 4 | 4 | 2 |
+
+**Tom's favourite scores under 7: on every line, lowest 2.** By the rule above, the bar of 7 is not moved; it is read against this reference, and every card written from here says so: a move that reaches 7 on every line is scored well above the move Tom called awesome, and his reel decides whether the critic is right. Three facts make the reference weaker than it looks, and are part of the reading:
+
+| Fact | What it means for the reference |
+|---|---|
+| The version recorded is not the one Tom called awesome. Three builds changed it after his word and none was seen on a phone: reservecard2 (run 0.55 and 0.50 s), reservecard3 (the line became "Do you take AmEx?") and reservecard4 (run 0.45 and 0.38 s; the line moved to the card-up pose, and the mouth-still part left the timeline, so his mouth does not move while he says it, docs/CHANGES.md reservecard4). | The critic's 2 on L4 (the mouth closed in every frame) is about a fault made after Tom's word, and it is real. |
+| Tom judged it on his phone with sound and in motion; the critic judges silent frames. | Timing and the joke (L2, L3) may read better with his voice than on a strip. |
+| The critic named things Tom has also named on other moves: code-drawn effects and pixel words (E12, L11 at 2), a prop too small to read (E04, L7 at 2: the card is about a tenth of his height), words hidden behind the turn bar (L10 at 3). | On those lines the critic agrees with Tom's own rules, so a low score there is not strictness. |
+
 What it means, plainly: the critic scored a move Tom likes under the bar. Either it is stricter than Tom, or the real fight shows faults he has not seen yet, or both. That is the first open question below, and only his reel answers it. The first three findings go on the reel card as questions for him.
 
 | Not proven yet | Who answers it |
 |---|---|
-| That a critic's 7 is Tom's 7 | Two things. First a reference: c-polishloop2 records Reserve Card Flex, the one move Tom has played on his phone and called awesome, and has a critic score it; that score and the dry run's are written here. If the critic puts Tom's own favourite under 7, the bar is read against that reference and the reel card says so; the bar is not moved silently. Then his first reel (section 7, last row). |
+| That a critic's 7 is Tom's 7 | The reference is done (above): the critic put Tom's favourite at 2 to 6, so the bar is read against it and every card says so; the bar is not moved. What answers it now is his first reel (section 7, last row). |
 | That an animatic's score predicts the finished move's | The first four moves through the loop. |
 | How many rounds a weak move needs | The same four. If most need all 4, raise `rounds` or fix the kit, on that evidence. |
 | The takeover on Tom's real Duo (its safe areas, the fold) | His first Capstone on a reel. |
 
 ## 11. Change log
 
+- 2026-12-05, polishloop2a (c-polishloop2): the reference. Reserve Card Flex recorded at 951 x 648 and scored by a fresh critic: 2 to 6, lowest 2 on L4, L7 and L11 (section 10). The bar stays 7 and is read against it. Beat sheets of the four weak moves written from their round 1 recordings (`claude/studio/beats/`).
 - 2026-12-05, polishloop1, scope (Tom 11:36, build board-polishduo): one screen size, 951 x 648. The recorder's default, the tests, the checklist's lines L5, L7 and L10 and rules E11, E20 and E28, and the dry run were all changed to it before this was first pushed.
 - 2026-12-05, polishloop1 (c-polishloop1): first version. Built: Tom's eye (32 rules from his notes of 12-01 to 12-05 and the postmortem), the beat sheet and its check, the recorder with the animatic mode, the facts, packet and score tools, the polish kit in the engine with its test, the Solo reel. Dry run of the loop on Overweight Bag Bash: the critic scored it 5 to 7 (section 10); the move was not changed. Nothing was paid.

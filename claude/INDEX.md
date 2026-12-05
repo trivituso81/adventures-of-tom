@@ -937,8 +937,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 
 | File | First line | Date |
 |---|---|---|
-| qa/gemini-task-tom-ff-visual-audit.md | Gemini task: visual audit of Tom's six Frequent Flier moves (live web build) | 2026-12-05 |
-| qa/tom-frequent-flier-visual-bible.md | Tom's Frequent Flier: the Visual Bible (QA pass bar for six moves) | 2026-12-05 |
+| qa/gemini-video-review.md | Gemini review of Tom's Frequent Flier animations (from Tom's own videos) | 2026-12-05 |
 
 ## rose
 
@@ -1098,8 +1097,14 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/batch-00-mouthtrack.py | import numpy as np, glob, json, sys | 2026-12-05 |
 | studio/batch-00-pilot.md | Batch 00: the pilot, Tom's Overhead-Bin Bag Bash (card c-studiopilot1) | 2026-12-05 |
 | studio/batch-01.md | Batch 01: Tom's Frequent Flier Skill 3, Skill 4 and Capstone (card c-studiobatch1) | 2026-12-05 |
+| studio/beats/gate_podium_mic_change.json | { |  |
 | studio/beats/overhead_bin_bag_bash.json | { | 2026-12-05 |
+| studio/beats/suite_door_slide.json | { |  |
+| studio/beats/tarmac_porsche_transfer.json | { |  |
+| studio/beats/zone_one_blockade.json | { |  |
 | studio/polish-loop.md | The polish loop: how a family move arrives finished (2026-12-05) | 2026-12-05 |
+| studio/polish/lounge_pass_flex.json | { |  |
+| studio/polish/lounge_pass_flex.md | Polish log: lounge_pass_flex |  |
 | studio/polish/overhead_bin_bag_bash.json | { | 2026-12-05 |
 | studio/polish/overhead_bin_bag_bash.md | Polish log: overhead_bin_bag_bash | 2026-12-05 |
 | studio/retro-batch-01-mmt.jpg | ���� JFIF      �� C  | 2026-12-05 |

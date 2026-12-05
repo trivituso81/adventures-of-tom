@@ -1,0 +1,36 @@
+{
+ "move": "zone_one_blockade",
+ "name": "Baggage Blockade",
+ "who": "tom",
+ "slot": "s1",
+ "seconds": 5.0,
+ "note": "Written by polishloop2a (2026-12-05) from the round 1 recording at 951 x 648 (tools/shots/polish/zone_one_blockade/r1). Kept from Tom: the wall of falling bags, the bag thrown back at a monster that hits him (unchanged, after the move), the line Zone One on-ly. (his baked take). What the recording showed: 1.6 s of stepping and posing before anything happens; the bags are knee high (0.40 to 0.55 of Tom) and land in a heap that reads as a pile, not a wall; the red suitcase's body was cut out with its background, so it shows as a red outline; the pixel words ZONE 1 and WARD UP (2T) collide with the BLOCKADE tag; the gold ribbon is drawn in code; the pile sits over Grace's place and Tom runs back through it. Removed by this sheet: the ribbon and both pixel words (rule E12).",
+ "idea": "Tom holds up a palm like a gate agent and says Zone One only, and with each word a bag drops from the sky until a wall of luggage blocks the monsters.",
+ "beat": {"kind": "joke", "what": "Each word of Zone One on-ly drops one bag, and the last and biggest bag slams on top exactly on ly, finishing a wall as tall as Tom that he peeks over", "setup_at": 0.45, "payoff_at": 1.83, "room": 0.8},
+ "line": {"text": "Zone One on-ly.", "whose": "tom", "at": 0.95, "seconds": 1.06, "pose": "standing at the gate spot, his near palm held up flat toward the monster", "mouth": "the two hold pictures swapped on the four words of your recorded take, ending closed at 2.01 s", "late_why": "each word drops one bag, so the line waits until his gate-agent palm is up (after a 0.45 s run in and 0.5 s to raise the palm)"},
+ "beats": [
+  {"n": 1, "at": 0.0, "to": 0.45, "name": "To the gate", "sees": "Tom runs a few steps forward from his place to an open spot in front of the family, at the run video's own pace.", "face": "brows level, eyes on the monster, a small closed smile", "body": "clip"},
+  {"n": 2, "at": 0.45, "to": 0.95, "name": "Palm up", "sees": "He plants his feet and raises his near hand flat toward the monster, like a gate agent stopping a passenger who is not boarding yet.", "face": "brows flat, eyelids half down and bored, mouth closed, eyes on the monster", "body": "clip"},
+  {"n": 3, "at": 0.95, "to": 1.83, "name": "Zone, One, on", "sees": "He says the line, and on each word a bag falls from the top of the screen and thuds onto the grass in front of him: the navy duffel, then the red suitcase, then the grey carry-on, side by side into a growing wall.", "face": "brows flat, eyes half shut and bored, mouth moving on each word", "body": "hold", "sound": "a thud on each landing"},
+  {"n": 4, "at": 1.83, "to": 3.1, "name": "The wall is done", "sees": "On the last word the big tan weekender slams down on top of the row, the camera jolts in on the wall and everything holds still for a moment; the luggage now stands as tall as Tom, and he peeks over it at the monster.", "face": "one eyebrow up, eyes on the monster over the bags, mouth closed in a smug line", "body": "hold", "sound": "a heavier thud on the last bag"},
+  {"n": 5, "at": 3.1, "to": 4.2, "name": "Palm down", "sees": "He lowers his palm, gives the wall a satisfied look and turns to go home, leaving the wall standing.", "face": "a smug closed smile, eyes on the wall", "body": "clip"},
+  {"n": 6, "at": 4.2, "to": 4.6, "name": "Home", "sees": "He runs back to his place in the family line at the run video's own pace, passing behind the wall, never through it.", "face": "a smug closed smile", "body": "clip"},
+  {"n": 7, "at": 4.6, "to": 5.0, "name": "Settled", "sees": "He settles into his standing pose with no jump; the wall of luggage stands in the open ground between the family and the monsters, where it stays for the 2 turns of the ward.", "face": "smug, mouth closed", "body": "clip"}
+ ],
+ "things": [
+  {"name": "navy duffel", "made": "have", "h": 0.5, "layer": "front", "from": 0.75, "to": 5.0, "where": "left end of the bottom row of the wall, in front of Tom on the monster side, in the open ground left of Grace, on a floor line a tenth of his height below his feet", "enters": "falls from above the top of the screen, seen falling for about 0.3 s, and lands at 1.05 s with a squash and a thump", "leaves": "stays after the move for the 2 turns of the ward, then fades", "key": true},
+  {"name": "red suitcase", "made": "picture", "h": 0.75, "layer": "front", "from": 1.01, "to": 5.0, "where": "standing upright in the middle of the bottom row, against the duffel", "enters": "falls from above the screen and lands at 1.31 s with a squash and a thump", "leaves": "stays for the 2 turns of the ward, then fades", "key": true},
+  {"name": "grey carry-on roller", "made": "have", "h": 0.6, "layer": "front", "from": 1.29, "to": 5.0, "where": "standing upright at the right end of the bottom row, nearest Tom", "enters": "falls from above the screen and lands at 1.59 s with a squash and a thump", "leaves": "stays for the 2 turns of the ward, then fades", "key": true},
+  {"name": "tan weekender", "made": "have", "h": 0.55, "layer": "front", "from": 1.53, "to": 5.0, "where": "lying on top of the bottom row, so the top of the wall is about level with Tom's eyes", "enters": "falls from above the screen and slams onto the row at 1.83 s, the hardest landing", "leaves": "stays for the 2 turns of the ward; it is the bag Tom throws back at a monster that hits him, and it returns to the top of the wall", "key": true}
+ ],
+ "polish": [
+  {"at": 1.05, "do": "shake", "why": "a small jolt as the first bag lands; the next two get the same, smaller than the last"},
+  {"at": 1.83, "do": "punch", "why": "the payoff: the camera jolts in on the finished wall"},
+  {"at": 1.83, "do": "shake", "why": "the heaviest bag lands on top, a hard jolt"},
+  {"at": 2.06, "do": "beat", "why": "a hold just after the line ends, so the wall and his look over it land"}
+ ],
+ "paid": [
+  {"what": "red suitcase: the picture made again (its body was cut out with its pink background)", "est": 0.05}
+ ],
+ "status": "draft"
+}
