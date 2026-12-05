@@ -14529,6 +14529,25 @@
    }
   },
   {
+   "id": "t-guardclipsplay",
+   "title": "Play the new Defend of the family",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says guardclips1 or a later name. Start a test fight and choose DEFEND for Amy, Boppy, Deedee, Grace, Justin, Olivia, Rose and TNB (ADMIN > Battle Guide > Animations > the person > Guard plays it too). Look at: the person rises from standing into the guard, the fists stay up and breathe while guarding, and when the guard ends they go back to standing; no beige patch on the ground. Then tap All good, or Something is wrong and say who.",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Created by the guardclips1 session."
+    }
+   ]
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -14550,25 +14569,6 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
-  },
-  {
-   "id": "t-guardclipsplay",
-   "title": "Play the new Defend of the family",
-   "theme": "Battle Animations",
-   "lane": "tom",
-   "col": "up",
-   "ask": "play",
-   "where": "phone",
-   "fyi": true,
-   "created": "2026-12-04",
-   "changed": "2026-12-04",
-   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says guardclips1 or a later name. Start a test fight and choose DEFEND for Amy, Boppy, Deedee, Grace, Justin, Olivia, Rose and TNB (ADMIN > Battle Guide > Animations > the person > Guard plays it too). Look at: the person rises from standing into the guard, the fists stay up and breathe while guarding, and when the guard ends they go back to standing; no beige patch on the ground. Then tap All good, or Something is wrong and say who.",
-   "history": [
-    {
-     "d": "2026-12-04",
-     "t": "Created by the guardclips1 session."
-    }
-   ]
   }
  ],
  "sessions": [
