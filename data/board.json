@@ -16900,6 +16900,22 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukCiupgWdvm6ZRHvL5F",
+   "title": "Install the new standard battle clips for all characters",
+   "first": "2026-12-04T21:14:27-08:00",
+   "last": "2026-12-04T22:29:37-08:00",
+   "tags": [
+    "stdposes11d",
+    "stdposes11e",
+    "stdposes11f",
+    "stdposes11g",
+    "stdposes11h"
+   ],
+   "cards": [
+    "c-stdposes11"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
    "title": "Put Tom's own Defend video in the game and remove the old Wan Tom videos",
    "first": "2026-12-04T17:35:16-08:00",
@@ -16953,21 +16969,6 @@
    ],
    "cards": [
     "c-v12bonds"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCiupgWdvm6ZRHvL5F",
-   "title": "Install the new standard battle clips for all characters",
-   "first": "2026-12-04T21:14:27-08:00",
-   "last": "2026-12-04T22:16:11-08:00",
-   "tags": [
-    "stdposes11d",
-    "stdposes11e",
-    "stdposes11f",
-    "stdposes11g"
-   ],
-   "cards": [
-    "c-stdposes11"
    ]
   },
   {
@@ -23186,8 +23187,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "87066194e2c6831ee0bd05af32c846bb1cbefa4a",
- "synced_at": "2026-12-05T06:28:34+00:00",
+ "synced": "9dc8d16d26511ca6146306663432e0a0c2ba8998",
+ "synced_at": "2026-12-05T06:29:49+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
