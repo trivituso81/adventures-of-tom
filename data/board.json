@@ -16473,12 +16473,12 @@
   {
    "id": "t-flightcancelplay",
    "lane": "tom",
-   "col": "up",
+   "col": "wait",
    "theme": "Battle Animations",
    "ask": "play",
    "where": "phone",
    "title": "Play Flight Canceled in the Battle Guide",
-   "first": "Wait until card c-flightcancel1 has shipped (this card then moves to Up next by itself).",
+   "first": "Wait until card c-flightcancel2 has shipped (this card then moves to Up next by itself).",
    "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says flightcancel1 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Flight Canceled, press Whole move, Play at 1x. To see the damage and the monsters pulled forward, tap See it in a fight on the same page and use the move on Tom's turn. Look at: (1) the cancel X: Tom's crossed arms land hard and the split-flap board flips to CANCELED; (2) the podium slides in at the start, the board flips to CANCELED when his arms cross and the whole word stays readable, and both slide out at the end; (3) the line Your flight is canceled. Enjoy the terminal. (computer voice until you record it), with the mouth moving and ending closed, and the boom on the last word as a shout wave, with the monsters knocked back; (4) his smug face while he holds the pose; (5) the recovery: no jump, ending on his idle; (6) the whole move feels like 7 seconds. Then tap All good, or Something is wrong and say which part. Second question, answer it in this card's note: do you want the line worded differently? The current words are a draft from the session, not yours.",
    "blocks": [],
    "fyi": true,
@@ -16492,8 +16492,14 @@
     {
      "d": "2026-12-05",
      "t": "Unblocked: Wire Tom's Flight Canceled (7 s) is done."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom: something is wrong: it looks reall bad. the sound effect looks amateur and probably needs custom graphic, the podium is super tiny, the cancelled sign is just on the ground? its not funny, the timing is off and it takes away the comedy Sent to Claude as card c-flightcancel2; this card waits on it and comes back to you when the fix ships.",
+     "at": "2026-12-05T09:42:00.000Z"
     }
-   ]
+   ],
+   "waiting_on": "claude"
   },
   {
    "id": "b-board-flightcancelq",
@@ -16585,6 +16591,52 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-flightcancel2",
+   "tag": "flightcancel2",
+   "lane": "claude",
+   "col": "prog",
+   "fix": true,
+   "theme": "Battle Animations",
+   "title": "Fix: Flight Canceled looks bad and is not funny",
+   "next": "Tom watched his phone recording of Flight Canceled (flightcancel1) and said: the podium is tiny, the CANCELED sign just sits on the ground, the effect at the boom looks amateur and needs a custom graphic, the timing is off and kills the comedy. This session retimes and re-stages the game-drawn parts with the same clips and seconds, and asks for a custom boom graphic through the Art Library.",
+   "blocks": [
+    "t-flightcancelplay"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "reports": [
+    {
+     "at": "2026-12-05T09:42:00.000Z",
+     "card": "t-flightcancelplay",
+     "title": "Play Flight Canceled in the Battle Guide",
+     "ask": "play",
+     "words": "it looks reall bad. the sound effect looks amateur and probably needs custom graphic, the podium is super tiny, the cancelled sign is just on the ground? its not funny, the timing is off and it takes away the comedy",
+     "shot": "",
+     "asked": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says flightcancel1 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Flight Canceled, press Whole move, Play at 1x. To see the damage and the monsters pulled forward, tap See it in a fight on the same page and use the move on Tom's turn. Look at: (1) the cancel X: Tom's crossed arms land hard and the split-flap board flips to CANCELED; (2) the podium slides in at the start, the board flips to CANCELED when his arms cross and the whole word stays readable, and both slide out at the end; (3) the line Your flight is canceled. Enjoy the terminal. (computer voice until you record it), with the mouth moving and ending closed, and the boom on the last word as a shout wave, with the monsters knocked back; (4) his smug face while he holds the pose; (5) the recovery: no jump, ending on his idle; (6) the whole move feels like 7 seconds. Then tap All good, or Something is wrong and say which part. Second question, answer it in this card's note: do you want the line worded differently? The current words are a draft from the session, not yours."
+    }
+   ],
+   "chat": {
+    "url": "",
+    "opening": "it looks reall bad. the sound effect looks amateur"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom: something is wrong (chat, with a phone screen recording): it looks reall bad. the sound effect looks amateur and probably needs custom graphic, the podium is super tiny, the cancelled sign is just on the ground? its not funny, the timing is off and it takes away the comedy"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes what you reported on Flight Canceled: tiny podium, sign on the ground, amateur boom effect, timing that kills the joke.",
+    "before": [
+     "Nothing to do first. Your words are on the card; the recording was read in the session that filed it."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: re-staging a move from the same clips)",
+    "effort": "high",
+    "text": "Read CLAUDE.md, then cards c-flightcancel2 and t-flightcancelplay in data/board.json, history included, and the flightcancel1 heading in docs/CHANGES.md. Your first push is the commit board: start c-flightcancel2. Tom's words: it looks reall bad. the sound effect looks amateur and probably needs custom graphic, the podium is super tiny, the cancelled sign is just on the ground? its not funny, the timing is off and it takes away the comedy. Keep the clips and their seconds (ahem 1.00, cross 1.30, line hold 3.10, settle 1.60) and every rule, number and id of the move; change only what the game draws and when: the podium bigger and in front of Tom, the board not spoiling the line (it comes in on the word canceled) and not standing on the ground, and a custom painted graphic for the boom made through the Art Library (one Tom pictures card, bake it once approved). Look at frames in the Battle Guide preview and a real fight in portrait and landscape before pushing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "t-flightcancelplay"
   }
  ],
  "sessions": [
