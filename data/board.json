@@ -15017,7 +15017,7 @@
    "id": "c-nt-art-library-keysecrets2-test",
    "tag": "ntfix-art-library-keysecrets2-test",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "fix": true,
    "fix_of": "night:art-library__keysecrets2_test",
    "theme": "Tools",
@@ -15045,6 +15045,10 @@
     {
      "d": "2026-12-05",
      "t": "Reproduced once in 5 runs (flaky, not a game change); test now waits for the card text. 6 runs pass."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as ntfix-art-library-keysecrets2-test: the Art Library video-request test no longer fails by chance"
     }
    ],
    "prompt": {
@@ -15057,28 +15061,37 @@
     "text": "Read CLAUDE.md and the card c-nt-art-library-keysecrets2-test in data/board.json with its history. Your first push is the commit board: start c-nt-art-library-keysecrets2-test.\n\nThe night test run (tools/night/tests.json) found that the test art-library__keysecrets2_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/art-library/keysecrets2_test.py\n\nLast lines of its output:\nPASS the Art Library page and its clip code hold no xAI key, relay, browser video call or video code: []\nPASS no key box or relay box is built\nPASS no GitHub token: it says to paste the token and sends nothing\nFAIL the card offers GENERATE VIDEO, its price, and says GitHub makes it\nPASS NO xAI request left the page\nPASS one commit of data/clip-requests.json on main named \"clip: generate (id)\": [{'github': 'PUT', 'path': 'data/clip-requests.json', 'bytes': 192, 'msg': 'clip: generate clip-rose-boop', 'branch': 'main'}]\nPASS the request holds the prompt on screen and a cap a little over the price: {'id': 'clip-rose-boop', 'prompt': 'EDITED VIDEO PROMPT ', 'cap': 1, 'at': 1796439168269}\nPASS the button changes to ASKED, WAITING\nPASS a second press for the same clip replaces the first request\nPASS a press for another clip queues beside it\nPASS approved: the card says made and approved, the game is cutting it\nPASS once approved the button is not stuck on ASKED, WAITING\nPASS the answer is kept on the device for the next time the page opens\nPASS held: the gate's reason is on the card\nPASS nothing is pending any more\nPASS still: the card says so in plain words (\"hardly moves\") and is shown as needing attention\nPASS failed: the card says so in plain words (\"XAI_API_KEY\") and is shown as needing attention\nPASS blocked: the card says so in plain words (\"start picture missing\") and is shown as needing attention\nPASS a press still pending when the page reopens is watched again\nPASS the keys card keeps only the GitHub token\nPASS no page error: []\nFAILS: ['the card offers GENERATE VIDEO, its price, and says GitHub makes it']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-art-library-keysecrets2-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end",
-   "started_at": "2026-12-05T07:33:12+00:00"
+   "started_at": "2026-12-05T07:33:12+00:00",
+   "done": "2026-12-04"
   },
   {
    "id": "c-nt-b3-test",
    "tag": "ntfix-b3-test",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "fix": true,
    "fix_of": "night:b3_test",
    "theme": "Tools",
    "title": "Fix the night test b3_test",
    "next": "The night test run found that b3_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-04",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukGnUFYFsJpfj92C7Yn",
     "opening": "not started"
    },
    "history": [
     {
      "d": "2026-12-05",
      "t": "Made by the night test run: b3_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started by the night shift."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -15090,7 +15103,8 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and the card c-nt-b3-test in data/board.json with its history. Your first push is the commit board: start c-nt-b3-test.\n\nThe night test run (tools/night/tests.json) found that the test b3_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/b3_test.py\n\nLast lines of its output:\nt right after all 6 turns\n  sheet tools/shots/b3-new11-lose.png 7 frames\n  sheet tools/shots/b3-new11-land.png 16 frames\nfight new12\n  sheet tools/shots/b3-new12-hand.png 16 frames\n  same 8 turns as the simulator, win in 1.49 rounds\n  the bar named the next unit right after all 8 turns\n  sheet tools/shots/b3-new12-lose.png 7 frames\n  sheet tools/shots/b3-new12-land.png 16 frames\nfight new13\n  sheet tools/shots/b3-new13-hand.png 16 frames\n  same 8 turns as the simulator, win in 1.49 rounds\n  the bar named the next unit right after all 8 turns\n  sheet tools/shots/b3-new13-lose.png 8 frames\n  sheet tools/shots/b3-new13-land.png 16 frames\nfight new14\n  sheet tools/shots/b3-new14-hand.png 16 frames\n  same 7 turns as the simulator, win in 1.49 rounds\n  the bar named the next unit right after all 7 turns\n  sheet tools/shots/b3-new14-lose.png 7 frames\n  sheet tools/shots/b3-new14-land.png 16 frames\nfight new15\n  sheet tools/shots/b3-new15-hand.png 18 frames\n  same 17 turns as the simulator, win in 3.36 rounds\n  the bar named the next unit right after all 17 turns\n  sheet tools/shots/b3-new15-lose.png 8 frames\n  sheet tools/shots/b3-new15-land.png 16 frames\nfight new16\n  sheet tools/shots/b3-new16-hand.png 19 frames\n  same 24 turns as the simulator, win in 5.60 rounds\n  the bar named the next unit right after all 24 turns\n  sheet tools/shots/b3-new16-lose.png 8 frames\n  sheet tools/shots/b3-new16-land.png 16 frames\nfight new17\n  sheet tools/shots/b3-new17-hand.png 18 frames\n  same 4 turns as the simulator, win in 0.49 rounds\n  the bar named the next unit right after all 4 turns\n  sheet tools/shots/b3-new17-lose.png 8 frames\n  sheet tools/shots/b3-new17-land.png 16 frames\nfight new18\n  sheet tools/shots/b3-new18-hand.png 18 frames\n  same 5 turns as the simulator, win in 0.64 rounds\n  the bar named the next unit right after all 4 turns\n  sheet tools/shots/b3-new18-lose.png 8 frames\n  sheet tools/shots/b3-new18-land.png 16 frames\nfight new19\n  sheet tools/shots/b3-new19-hand.png 19 frames\n  same 9 turns as the simulator, win in 1.47 rounds\n  sheet tools/shots/b3-new19-lose.png 8 frames\n  sheet tools/shots/b3-new19-land.png 16 frames\nfight new20\n  sheet tools/shots/b3-new20-hand.png 21 frames\n  same 14 turns as the simulator, win in 2.25 rounds\n  sheet tools/shots/b3-new20-lose.png 8 frames\n  sheet tools/shots/b3-new20-land.png 16 frames\nfight new21\n  sheet tools/shots/b3-new21-hand.png 25 frames\n  same 23 turns as the simulator, win in 4.35 rounds\nTIMEOUT after 6300 s\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-b3-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "started_at": "2026-12-05T07:38:47+00:00"
   },
   {
    "id": "c-nt-board-newcard-test",
@@ -18055,6 +18069,18 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukCe3sRo4mmPDmQZBTA",
+   "title": "Fix the night test art-library/keysecrets2_test",
+   "first": "2026-12-05T07:38:05Z",
+   "last": "2026-12-05T07:38:33Z",
+   "tags": [
+    "ntfix-art-library-keysecrets2-test"
+   ],
+   "cards": [
+    "c-nt-art-library-keysecrets2-test"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukDt6FeYnjpZQEHrumn",
    "title": "Fix: Judge the new Builds screen on your phone",
@@ -24448,8 +24474,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "275784bb67e4badb63fa40dbb51843abd25e1cfc",
- "synced_at": "2026-12-05T07:36:16+00:00",
+ "synced": "163ca5236d416154b546e49ef105e83ffe63043e",
+ "synced_at": "2026-12-05T07:38:48+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -24654,6 +24680,11 @@
     {
      "id": "c-nt-art-library-keysecrets2-test",
      "at": "2026-12-05T07:33:12+00:00",
+     "kind": "fix"
+    },
+    {
+     "id": "c-nt-b3-test",
+     "at": "2026-12-05T07:38:47+00:00",
      "kind": "fix"
     }
    ]
