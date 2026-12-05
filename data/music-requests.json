@@ -1,3 +1,11 @@
 {
- "requests": []
+ "requests": [
+  {
+   "id": "victory",
+   "prompt": "{\n  \"chunks\": [\n    {\n      \"text\": \"[Victory Fanfare]\",\n      \"duration_ms\": 5000,\n      \"positive_styles\": [\"short triumphant victory fanfare sting\", \"bright trumpets play three quick repeated notes then a rising run\", \"French horns\", \"short timpani roll\", \"sparkling glockenspiel flourish\", \"one joyful full orchestra final chord that rings out\", \"D major\", \"classic Japanese role-playing game victory jingle\", \"proud and a little playful\", \"great production quality\"],\n      \"negative_styles\": [\"vocals\", \"synthesizers\", \"organ\", \"loop\", \"second phrase\", \"fade out\", \"abrupt ending\"],\n      \"context_adherence\": \"high\"\n    }\n  ]\n} Instrumental only, no vocals. A short musical sting that starts immediately and ends cleanly on its final note. Rich, detailed, modern production. Family-friendly adventure game score.",
+   "len": 5,
+   "model": "music_v2_5",
+   "at": 1796458875639
+  }
+ ]
 }
