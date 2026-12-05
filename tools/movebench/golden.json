@@ -9036,34 +9036,34 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 1.867,
+     "t": 2.067,
      "tgt": "f0"
     }
    ],
    "effects": [],
-   "end": 4.617,
+   "end": 5.067,
    "faults": [],
    "finished": true,
-   "hit": 1.867,
+   "hit": 2.067,
    "hold": [
     {
      "dur": 0.083,
-     "t": 1.867,
+     "t": 2.067,
      "units": 2
     }
    ],
    "id": "move:lounge_pass_flex",
    "kind": "move",
-   "len": 4.017,
+   "len": 4.467,
    "loaded": true,
    "run": {
-    "budget": 3.8,
-    "hitAt": 1.85,
+    "budget": 4.25,
+    "hitAt": 2.05,
     "marks": {
-     "draw.card": 0.79,
-     "shoo.flap1": 1.55,
-     "shoo.flap2": 1.85,
-     "talk.go": 2.35
+     "draw.card": 0.99,
+     "shoo.flap1": 1.75,
+     "shoo.flap2": 2.05,
+     "talk.go": 2.55
     },
     "noVideo": false
    },
@@ -9074,19 +9074,19 @@
     },
     {
      "name": "ding",
-     "t": 0.817
+     "t": 1.017
     },
     {
      "name": "whoosh",
-     "t": 1.583
+     "t": 1.783
     },
     {
      "name": "whoosh",
-     "t": 1.867
+     "t": 2.067
     },
     {
      "name": "hitEnemy",
-     "t": 1.867
+     "t": 2.067
     }
    ],
    "stage": [
@@ -9096,7 +9096,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 0.317,
+     "t": 0.533,
      "text": null
     },
     {
@@ -9105,7 +9105,7 @@
      "dur": null,
      "id": null,
      "sfx": "ding",
-     "t": 0.817,
+     "t": 1.017,
      "text": null
     },
     {
@@ -9114,7 +9114,7 @@
      "dur": null,
      "id": null,
      "sfx": "whoosh",
-     "t": 1.583,
+     "t": 1.783,
      "text": null
     },
     {
@@ -9123,7 +9123,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 1.583,
+     "t": 1.783,
      "text": null
     },
     {
@@ -9132,7 +9132,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 1.583,
+     "t": 1.783,
      "text": null
     },
     {
@@ -9141,7 +9141,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 1.867,
+     "t": 2.067,
      "text": null
     },
     {
@@ -9150,7 +9150,7 @@
      "dur": null,
      "id": null,
      "sfx": "whoosh",
-     "t": 1.867,
+     "t": 2.067,
      "text": null
     },
     {
@@ -9159,7 +9159,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 1.867,
+     "t": 2.067,
      "text": null
     },
     {
@@ -9168,7 +9168,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 1.867,
+     "t": 2.067,
      "text": "NOT ON THE LIST"
     },
     {
@@ -9177,7 +9177,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 2.383,
+     "t": 2.583,
      "text": null
     },
     {
@@ -9186,68 +9186,68 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 3.75,
+     "t": 4.2,
      "text": null
     }
    ],
    "ticks": [
     {
      "name": "draw.card",
-     "t": 0.807
+     "t": 1.007
     },
     {
      "name": "shoo.flap1",
-     "t": 1.567
+     "t": 1.767
     },
     {
      "name": "shoo.flap2",
-     "t": 1.867
+     "t": 2.067
     },
     {
      "name": "talk.go",
-     "t": 2.367
+     "t": 2.567
     }
    ],
    "video": [
     {
      "a": 0.017,
-     "b": 0.35,
+     "b": 0.55,
      "k": "default",
      "label": "Runs in"
     },
     {
-     "a": 0.367,
-     "b": 0.9,
+     "a": 0.567,
+     "b": 1.1,
      "k": "video",
      "label": "tom ffb draw"
     },
     {
-     "a": 0.917,
-     "b": 2.367,
+     "a": 1.117,
+     "b": 2.567,
      "k": "video",
      "label": "tom ffb shoo"
     },
     {
-     "a": 2.383,
-     "b": 3.067,
+     "a": 2.583,
+     "b": 3.267,
      "k": "video",
      "label": "tom ffb talk"
     },
     {
-     "a": 3.083,
-     "b": 3.317,
+     "a": 3.283,
+     "b": 3.517,
      "k": "video",
      "label": "tom ffb shoo"
     },
     {
-     "a": 3.333,
-     "b": 3.583,
+     "a": 3.533,
+     "b": 3.783,
      "k": "video",
      "label": "tom ffb draw"
     },
     {
-     "a": 3.6,
-     "b": 4.017,
+     "a": 3.8,
+     "b": 4.467,
      "k": "default",
      "label": "Runs home"
     }

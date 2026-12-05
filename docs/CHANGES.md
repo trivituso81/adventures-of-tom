@@ -1,3 +1,7 @@
+## reservecard2 (2026-12-04): Reserve Card Flex runs in and home at the game's normal speed
+
+Card t-reservecardplay, Tom 12-04 17:34: "his running animation is too fast". The run in was 0.35 s and the run home 0.25 s (the order's numbers); they are now 0.55 s in and 0.50 s home, the same as every other move that runs to the monster. The braking puff and the landing puff moved with them. Because the order's 3.80 s did not leave room, the move is now 4.25 s (4.47 s with the landing puff), which is OVER the 4 s Basic limit by about 0.4 s; the Battle Guide will say so. Not seen on a phone. Test: `python3 -I tools/movebench/reservecard_test.py` (times updated to 0.55, 1.10, 2.55, 3.25, 3.50, 3.75, 4.25; flaps at 1.75 and 2.05).
+
 ## board-perfprompt1 (2026-12-04): board only, the prompt of card c-perf-boardcheck1 no longer contradicts itself about board.html
 
 ## tomguardown1 (2026-12-04): Tom's Defend is now his own video (take 5), and the old Wan Tom guard and idle videos are removed

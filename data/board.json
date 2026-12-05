@@ -12504,6 +12504,10 @@
     {
      "d": "2026-12-04",
      "t": "Tom: all good. \"it looks awesome! im finally very happy with a result.\" (tapped for him by Claude in the Gemini handoff chat)"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom (5:34 pm): \"his running animation is too fast\". Fixed by c-reservecard2."
     }
    ],
    "done": "2026-12-04"
@@ -13320,6 +13324,46 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "lane": "claude",
+   "col": "done",
+   "theme": "Battle Animations",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "id": "c-reservecard2",
+   "tag": "reservecard2",
+   "title": "Slow down Reserve Card Flex's run in and run home",
+   "next": "Shipped as reservecard2: run in 0.55 s and run home 0.50 s (were 0.35 and 0.25). The move is now 4.25 s, 0.25 s over the 4 s Basic limit (4.47 s with the landing puff). Waiting on Tom's play card t-reservecard2play.",
+   "blocks": [],
+   "after": "t-reservecard2play",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Tom (5:34 pm, after the first play): \"his running animation is too fast\". The run in was 0.35 s and the run home 0.25 s (the order's numbers). Made them the game standard 0.55 s and 0.50 s; the move grows to 4.25 s, over the 4 s Basic limit, said to Tom."
+    }
+   ],
+   "done": "2026-12-04"
+  },
+  {
+   "id": "t-reservecard2play",
+   "title": "Watch the slower run in Reserve Card Flex",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says reservecard2 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Reserve Card Flex, press Whole move and Play at 1x. Look at: the run in and the run home (slower now, about half a second each). Then tap All good, or Something is wrong and say which part. The Battle Guide will say the move is a little over the 4 second limit: that is from the slower run, say if you want it trimmed elsewhere.",
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Created by the reservecard2 session after Tom said the run was too fast."
+    }
+   ]
   }
  ],
  "sessions": [

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:lounge_pass_flex",
- "rev": 9,
+ "rev": 10,
  "live": {
   "body": {
    "clip": "tom_ffb_shoo",
@@ -21,7 +21,7 @@
    "contact": {
     "mark": "flap2"
    },
-   "budget": 3.8,
+   "budget": 4.25,
    "impactMs": 1850,
    "hitStop": 2,
    "shake": 0,
@@ -53,7 +53,7 @@
   },
   "assembly": {
    "assembling": true,
-   "budget": 3.8,
+   "budget": 4.25,
    "parts": [
     {
      "id": "draw",
@@ -160,8 +160,8 @@
    ],
    "timing": {
     "approach": "run",
-    "approachSec": 0.35,
-    "returnSec": 0.25,
+    "approachSec": 0.55,
+    "returnSec": 0.5,
     "hits": [
      "shoo.flap2"
     ]
@@ -175,7 +175,7 @@
     },
     "steps": [
      {
-      "at": 0.3,
+      "at": 0.5,
       "do": "poof",
       "on": "stand_feet",
       "dur": 0.3,
@@ -240,7 +240,7 @@
       "kind": "reserve_card"
      },
      {
-      "at": 3.72,
+      "at": 4.17,
       "do": "poof",
       "on": "self_feet",
       "dur": 0.1,
@@ -312,6 +312,12 @@
    "at": "2026-12-04T16:10:00-08:00",
    "by": "claude",
    "what": "c-reservecard1: Reserve Card Flex from Tom's video bundle (tom-ff-basic): 7 states, 3.80 s, replaces the single tom_loungepass clip"
+  },
+  {
+   "rev": 10,
+   "by": "claude",
+   "at": "2026-12-04T17:50:00-08:00",
+   "what": "Tom 12-04 (t-reservecardplay): \"his running animation is too fast\". Run in 0.35 to 0.55 s and run home 0.25 to 0.50 s (the game standard); puffs moved with them; the move is 4.25 s"
   }
  ]
 }

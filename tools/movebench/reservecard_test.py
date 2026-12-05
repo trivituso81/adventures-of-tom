@@ -22,7 +22,7 @@ def ok(m): print('ok  ', m, flush=True)
 def check(m, c, extra=''):
     (ok if c else fail)(m + ('' if c else '  ' + str(extra)))
 ID = 'move:lounge_pass_flex'
-BOUND = [0, .35, .90, 2.35, 3.05, 3.30, 3.55, 3.80]
+BOUND = [0, .55, 1.10, 2.55, 3.25, 3.50, 3.75, 4.25]
 spec = json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-lounge-pass-flex.json'), encoding='utf-8'))
 A = spec['live']['assembly']; parts = A['parts']
 check('the spec holds the five parts in order: draw, shoo, talk, unshoo, undraw', [p['id'] for p in parts] == ['draw', 'shoo', 'talk', 'unshoo', 'undraw'], [p['id'] for p in parts])
@@ -44,30 +44,30 @@ with sync_playwright() as pw:
         return {parts:out,timing:T,lipEnv,long:{dur:lipLong.dur,seq:lipLong.seq,ms:lipLong.ms},none:{dur:lipNone.dur,seq:lipNone.seq,ms:lipNone.ms},speed:rows,max:B3C_SPEEDMAX,minpps:B3C_MINPPS}; }""")
     br.close(); srv.shutdown()
 # S1 the seven states
-T = P['timing']; check('the move runs in (0.35 s) and home (0.25 s) on its own timing', abs(T['approachSec'] - .35) < 1e-9 and abs(T['returnSec'] - .25) < 1e-9 and T['approach'] == 'run', T)
+T = P['timing']; check('the move runs in (0.55 s) and home (0.50 s) on its own timing', abs(T['approachSec'] - .55) < 1e-9 and abs(T['returnSec'] - .5) < 1e-9 and T['approach'] == 'run', T)
 t = T['approachSec']; starts = [0, t]; plan = []
 for p in P['parts']:
     s = t; t += p['dur'] + p['pad']; plan.append((p['id'], round(s, 3), round(t, 3)))
-t += T['returnSec']; check('the total of the parts and the two runs is 3.80 s (plus or minus 0.02)', abs(t - 3.80) <= .02, round(t, 4))
-ends = [e for _, _, e in plan] + [t]; begins = [.35] + [s for _, s, _ in plan]
-want = [(.35, .90), (.90, 2.35), (2.35, 3.05), (3.05, 3.30), (3.30, 3.55)]
+t += T['returnSec']; check('the total of the parts and the two runs is 4.25 s (plus or minus 0.02)', abs(t - 4.25) <= .02, round(t, 4))
+ends = [e for _, _, e in plan] + [t]; begins = [.55] + [s for _, s, _ in plan]
+want = [(.55, 1.10), (1.10, 2.55), (2.55, 3.25), (3.25, 3.50), (3.50, 3.75)]
 for (pid, s, e), (ws, we) in zip(plan, want): check('state %s runs %.2f to %.2f (is %.3f to %.3f)' % (pid, ws, we, s, e), abs(s - ws) <= .02 and abs(e - we) <= .02, (s, e))
-check('the run home is 3.55 to 3.80', abs(plan[-1][2] - 3.55) <= .02 and abs(t - 3.80) <= .02, (plan[-1][2], t))
+check('the run home is 3.75 to 4.25', abs(plan[-1][2] - 3.75) <= .02 and abs(t - 4.25) <= .02, (plan[-1][2], t))
 # the same read back from the engine's own play (the bench fight steps the clock 1/60 s, so a start can be up to .035 s late)
 vid = {i: s for i, s in enumerate(g['video'])}; segs = [(s['label'], s['a'], s['b']) for s in g['video']]
 check('the real play has seven video segments in order (run in, draw, shoo, talk, shoo, draw, run home)', [s[0] for s in segs] == ['Runs in', 'tom ffb draw', 'tom ffb shoo', 'tom ffb talk', 'tom ffb shoo', 'tom ffb draw', 'Runs home'], [s[0] for s in segs])
 if len(segs) == 7:
-    exp = [(0, .35), (.35, .90), (.90, 2.35), (2.35, 3.05), (3.05, 3.30), (3.30, 3.55), (3.55, 3.80)]
+    exp = [(0, .55), (.55, 1.10), (1.10, 2.55), (2.55, 3.25), (3.25, 3.50), (3.50, 3.75), (3.75, 4.25)]
     for (lab, a, b), (ea, eb) in zip(segs[:-1], exp[:-1]): check('engine: %s starts at %.2f (%.3f)' % (lab, ea, a), abs(a - ea) <= .04, a)
-    check('engine: the run home starts at 3.55 (%.3f)' % segs[-1][1], abs(segs[-1][1] - 3.55) <= .06, segs[-1][1])
+    check('engine: the run home starts at 3.75 (%.3f)' % segs[-1][1], abs(segs[-1][1] - 3.75) <= .06, segs[-1][1])
 # S2 flaps, hit, freeze
 mk = g['run']['marks']
-check('flap 1 is at 1.55 s and flap 2 at 1.85 s', abs(mk.get('shoo.flap1', 0) - 1.55) <= .005 and abs(mk.get('shoo.flap2', 0) - 1.85) <= .005, mk)
-check('the hit is on flap 2 (1.85 s)', abs((g['run']['hitAt'] or 0) - 1.85) <= .005, g['run']['hitAt'])
-check('the freeze is 0.08 s (2 frames) and starts on flap 2', len(g['hold']) == 1 and abs(g['hold'][0]['dur'] - .083) <= .004 and abs(g['hold'][0]['t'] - 1.85) <= .04, g['hold'])
-check('the move is 3.80 s long plus the 0.2 s landing puff, and the budget says 3.8', g['run']['budget'] == 3.8 and g['len'] <= 4.2, (g['run']['budget'], g['len']))
+check('flap 1 is at 1.75 s and flap 2 at 2.05 s', abs(mk.get('shoo.flap1', 0) - 1.75) <= .005 and abs(mk.get('shoo.flap2', 0) - 2.05) <= .005, mk)
+check('the hit is on flap 2 (2.05 s)', abs((g['run']['hitAt'] or 0) - 2.05) <= .005, g['run']['hitAt'])
+check('the freeze is 0.08 s (2 frames) and starts on flap 2', len(g['hold']) == 1 and abs(g['hold'][0]['dur'] - .083) <= .004 and abs(g['hold'][0]['t'] - 2.05) <= .04, g['hold'])
+check('the move is 4.25 s long plus the landing puff, and the budget says 4.25', g['run']['budget'] == 4.25 and g['len'] <= 4.6, (g['run']['budget'], g['len']))
 stage = {(s['do'], round(s['t'], 2)) for s in g['stage']}
-check('the stage fires the rope brush on flap 1 and the second brush, the foe knock and the words on flap 2', all(x in stage for x in (('ribbon', 1.58), ('foe', 1.58), ('freeze', 1.87), ('foe', 1.87), ('words', 1.87), ('say', 2.38))), sorted(stage))
+check('the stage fires the rope brush on flap 1 and the second brush, the foe knock and the words on flap 2', all(x in stage for x in (('ribbon', 1.78), ('foe', 1.78), ('freeze', 2.07), ('foe', 2.07), ('words', 2.07), ('say', 2.58))), sorted(stage))
 # S3 reverse parts end on the pictures they should
 by = {p['id']: p for p in P['parts']}
 check('the shoo backward ends on the first picture of the shoo clip (picture 0) and starts higher up', by['unshoo']['orig'][-1] == 0 and by['unshoo']['orig'][0] == 8 and by['unshoo']['orig'] == sorted(by['unshoo']['orig'], reverse=True), by['unshoo']['orig'])
