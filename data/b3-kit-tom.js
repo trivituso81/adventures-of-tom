@@ -154,8 +154,8 @@ B3_QUIRKS.caramelized_crust={id:'caramelized_crust',vibe:'tom_baker',name:'Caram
   desc:'When a shield Tom gave breaks or runs out, sugar-glass shatters on a random monster for a light Sizzle hit (once a round).'};
 
 // v12.1 new moves (spec v12.1 section 4.1). Entered as SOON rows in v12kitsa; their rules are written in v12kitsb. Overpep (Stage B) is not built.
-// Overhead-Bin Bag Bash: standard Clobber, then Bag Bashed (20% less Attack, 2 turns).
-B3_SKILLS.overhead_bin_bag_bash={id:'overhead_bin_bag_bash',vibe:'tom_flier',slot:'s2',name:'Overhead-Bin Bag Bash',pep:2,flavor:['clobber'],power:'standard',hits:1,
+// Overweight Bag Bash (was Overhead-Bin Bag Bash; Tom 12-05): standard Clobber, then Bag Bashed (20% less Attack, 2 turns).
+B3_SKILLS.overhead_bin_bag_bash={id:'overhead_bin_bag_bash',vibe:'tom_flier',slot:'s2',name:'Overweight Bag Bash',pep:2,flavor:['clobber'],power:'standard',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'bag_bash',to:'target'}],line:null,
   short:'Hit. The monster\u2019s Attack drops.',
   desc:'Tom heaves his overstuffed roller bag into the monster: a standard Clobber hit that cuts its Attack by 20% for 2 turns.'};

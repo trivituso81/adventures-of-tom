@@ -8,6 +8,10 @@ Card c-guardidle1. Tom (with a zip of 11 videos): "additional guard animations -
 - **Sources.** The 11 videos are `art/raw/studio/guard/<name>-guard-idle.mp4`. Bobby and Ilan are not in the party, so their two files are filed and wired to nothing (same as their rise and lower clips). The file named `amy-guard-idle-2-v1.mp4` is Amy (checked against her start picture).
 - **Tests.** New `python3 -I tools/guardidle_test.py` (per person: rise then idle then lowering, idle starts on its first picture and loops through its end, lowering starts at the pose and ends standing; it fails on the old engine). `python3 -I tools/guardrise_test.py`, `tools/tag_check.py`, `bundle.py --check` and `build_map.js --check` pass. Not caused by this change, they fail the same on the unchanged main: `tools/movebench/spec_test.py` (KeyError 'parts'), `golden_test.py` (about 20 moves differ from the golden record) and `tools/battle_guide_test.py` (waits for `[data-qall]`).
 
+## studiopilot1v (2026-12-05): Tom's Skill 2 is now called Overweight Bag Bash
+
+Game change (name only). Tom: "it shoudl be renamed to Overweight Bag Bash". The move's name in data/b3-kit-tom.js and the Battle Guide list (rebuilt), the battle spec v12.1, the studio move list and a canon line are changed; the id overhead_bin_bag_bash, the Bag Bashed status and the spoken line are unchanged, so nothing else moves. The play card t-bagbashplay is retitled.
+
 ## flightcancel2a (2026-12-05): Flight Canceled is re-staged: a chest-high podium in front of Tom, the board drops in on "canceled", the boom gets a painted stamp
 
 Card c-flightcancel2 (part a). Tom watched a phone recording of flightcancel1 (12-05): "it looks reall bad. the sound effect looks amateur and probably needs custom graphic, the podium is super tiny, the cancelled sign is just on the ground? its not funny, the timing is off and it takes away the comedy". The clips, their seconds (7.000 s), the line and every rule are unchanged; only what the game draws and when changed (`data/moves/move-gate-podium-mic-change.json`, rev 3, bundle rebuilt).

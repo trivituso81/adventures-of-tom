@@ -11273,6 +11273,10 @@
     {
      "d": "2026-12-04",
      "t": "Shipped as studiopilot1: the studio pilot is finished: Overhead-Bin Bag Bash is made, checked and ready to wire"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom (02:15): \"it shoudl be renamed to Overweight Bag Bash\". Done in studiopilot1v: the move's name in the game and the Battle Guide, the spec, the studio list and a canon line; the id stays overhead_bin_bag_bash."
     }
    ],
    "prompt": {
@@ -11359,13 +11363,13 @@
   },
   {
    "id": "t-bagbashplay",
-   "title": "Play Overhead-Bin Bag Bash in the Battle Guide",
+   "title": "Play Overweight Bag Bash in the Battle Guide",
    "theme": "Battle Animations",
    "lane": "tom",
    "col": "up",
    "ask": "play",
    "where": "phone",
-   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says studiowire1 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Overhead-Bin Bag Bash, press Whole move, Play at 1x, then tap the 1/2 button and play it again. Look at: (1) the big HEAVY bag drops in from the top of the screen beside Tom and lands with a thump and a small shake; (2) Tom brings both hands up, then shoves, and his hands meet the bag exactly as it starts to slide; the bag stays in front of his hands and below his feet; (3) the bag slides to the monster, hits it (a short freeze, a knock, a thud), then tumbles forward and fades; (4) Tom's mouth moves from the very first word of Oops, I think I went over the weight limit again (your recording) and ends closed; (5) the joins between brace, shove, the held pose and the settle show no flicker or jump, and he ends on his standing pose; (6) the whole move feels like 5 seconds. To see it in a fight, tap See it in a fight on the same page. Then tap All good, or Something is wrong and say which part.",
+   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says studiowire1 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Overweight Bag Bash, press Whole move, Play at 1x, then tap the 1/2 button and play it again. Look at: (1) the big HEAVY bag drops in from the top of the screen beside Tom and lands with a thump and a small shake; (2) Tom brings both hands up, then shoves, and his hands meet the bag exactly as it starts to slide; the bag stays in front of his hands and below his feet; (3) the bag slides to the monster, hits it (a short freeze, a knock, a thud), then tumbles forward and fades; (4) Tom's mouth moves from the very first word of Oops, I think I went over the weight limit again (your recording) and ends closed; (5) the joins between brace, shove, the held pose and the settle show no flicker or jump, and he ends on his standing pose; (6) the whole move feels like 5 seconds. To see it in a fight, tap See it in a fight on the same page. Then tap All good, or Something is wrong and say which part.",
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05",
@@ -11377,6 +11381,10 @@
     {
      "d": "2026-12-05",
      "t": "Created by the studiowire1 session: Tom plays the wired Overhead-Bin Bag Bash in the Battle Guide."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Renamed by Tom (02:15): \"it shoudl be renamed to Overweight Bag Bash\" (build studiopilot1v); the Battle Guide lists it under the new name."
     }
    ],
    "fyi": true

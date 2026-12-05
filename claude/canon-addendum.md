@@ -193,3 +193,4 @@ SUPERSEDED 2026-11-13 by the section "Whole-game story thread" below and by clau
 - 2026-12-04 19:48 (Tom): "his first vibe is too rat heavy": Ilan has one rat move only, the Capstone Rat Race; the rats are drawn by the game.
 - 2026-12-04 (card c-ilan-kit): airline status jokes stay Tom's; the Tom and Ilan status rivalry is kept for their Tag Team, never in Ilan's Vibes. Ilan's Vibes have no food: his taste for the finer things is a silk eye mask, a two-dial watch, a garment steamer and a hotel suite.
 - 2026-12-04 (card c-ilan-kit): Ilan's Vibes own three new things: the statuses Foggy (Brain Doc) and Well Rested (Red-Eye Pro) and the counter Checklist (Future Pilot); rules in claude/ilan-kit-spec.md.
+- 2026-12-05 02:15 (Tom): Tom's Frequent Flier Skill 2 is named Overweight Bag Bash (was Overhead-Bin Bag Bash); the id overhead_bin_bag_bash, the status Bag Bashed and the line stay.
