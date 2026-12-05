@@ -12371,7 +12371,7 @@
    "id": "c-bobby-kit",
    "tag": "bobbykit1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Characters",
    "night": false,
    "title": "Design Bobby's three Vibes and 18 moves",
@@ -12381,7 +12381,7 @@
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukH11K2wA1erNzRtGtB",
+    "url": "https://claude.ai/code/session_01RXeukH11K2wA1erNzRtGtB",
     "opening": "\"I approve full repo access for: Read CLAUDE.md (the sections Designing a move, Battle Guide pushes skip the full game test...\""
    },
    "history": [
@@ -12406,6 +12406,10 @@
      "d": "2026-12-05",
      "t": "Rescue: START NEXT. Nothing was designed or pushed by the stopped session; this card needs Tom live (one move at a time, wait for go), so it cannot run unattended. Back in Up next with the same prompt; c-ilan-kit is done, so its spec can be read for overlap.",
      "at": "2026-12-05T10:10:00.000Z"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -16782,6 +16786,16 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukH11K2wA1erNzRtGtB",
+   "title": "Design Bobby's three Vibes and 18 moves",
+   "first": "2026-12-05T10:04:41Z",
+   "last": "2026-12-05T10:04:51Z",
+   "tags": [],
+   "cards": [
+    "c-bobby-kit"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukDJPDJ3Si2guHY8XBc",
    "title": "Fix the night test board_newcard_test",
@@ -23258,8 +23272,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "a734bf1d09d22057c035f45d36c2d18ed3afcb41",
- "synced_at": "2026-12-05T10:03:49+00:00",
+ "synced": "e17899d0203e3e035824967d58f8e145ccf3b501",
+ "synced_at": "2026-12-05T10:04:56+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
