@@ -35756,8 +35756,23 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/stage-tom-noflying-v1.png",
+     "date": "2026-12-05",
+     "from": "v1",
+     "at": 1796467020650,
+     "srv": "stage-tom-noflying@20261205T100313",
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.933,
+     "qaFail": [
+      "f_paint"
+     ]
+    }
+   ],
    "rejects": [],
    "id": "stage-tom-noflying",
    "tab": "Props",
@@ -35765,7 +35780,7 @@
    "title": "Battle stage object: No flying sign (tom, gate podium mic change)",
    "ar": "1:1",
    "refs": [],
-   "prompt": "ONE PICTURE OF ONE GRAPHIC FOR A GAME.\n\nOne big round \"no flying\" sign: a thick bright red ring with a wide red diagonal slash from the upper left to the lower right, over a white circle, with a simple black airplane seen from above in the middle of the circle, the slash passing across the airplane. It looks like a freshly stamped rubber stamp: a few small worn gaps in the red, a slightly rough edge, and a soft white outer glow. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen straight from the front, flat, perfectly round. The whole graphic is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
+   "prompt": "ONE PICTURE OF ONE GRAPHIC FOR A GAME.\n\nOne big round \"no flying\" sign: a thick bright red ring with a wide red diagonal slash from the upper left to the lower right, over a white circle, with a simple black airplane seen from above in the middle of the circle, the slash passing across the airplane. It looks like a freshly stamped rubber stamp: a few small worn gaps in the red, a slightly rough edge, and a soft white outer glow. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen straight from the front, flat, perfectly round. The whole graphic is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.",
    "stage": {
     "key": "tom/noflying",
     "kind": "prop",
