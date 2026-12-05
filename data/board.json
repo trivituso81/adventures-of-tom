@@ -12498,7 +12498,7 @@
    "title": "Play Reserve Card Flex in the Battle Guide",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "play",
    "where": "phone",
    "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says reservecard1 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Reserve Card Flex, press Whole move, Play at 1x, then tap the 1/2 button and play it again. Look at: (1) Tom runs in with a puff of dust, pulls the purple card out, flicks it twice at the Mudling (the second flick knocks it back and NOT ON THE LIST shows), stands holding the card while he says Reserved. (computer voice until you record it), puts the card away and runs home with no jump; (2) his grey jeans in every picture: no tiny see-through dots; (3) the mouth: it opens and closes while the line plays and ends closed. Then tap All good, or Something is wrong and say which part. Two more things to judge, because every later move is built the same way: (4) while he says the line, does he look alive, or like a frozen picture with a moving mouth; (5) the card coming out of the pocket and going back: can you read it, or is it a blur. Your answer opens the card Studio pilot: make Overhead-Bin Bag Bash by the batch steps (c-studiopilot1): nothing new is paid for until this move has played.",
@@ -12519,8 +12519,13 @@
     {
      "d": "2026-12-04",
      "t": "c-animstudio1: this play is the gate of the studio process (claude/animation-studio.md section 12, step 1). It now blocks the pilot card and asks two more questions: the talking hold and the speed of the pocket draw."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom: all good. \"it looks awesome! im finally very happy with a result.\" (tapped for him by Claude in the Gemini handoff chat)"
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "c-loungepass-purge",
