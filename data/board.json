@@ -17806,8 +17806,15 @@
     {
      "d": "2026-12-05",
      "t": "Unblocked: Studio: a polish loop, so moves arrive finished is done."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Started (12:06): this conversation claimed the card for Part A (the reference score of Reserve Card Flex, recordings and beat sheets of the four moves, four Tom cards)."
     }
-   ]
+   ],
+   "chat": {
+    "opening": "\"Read CLAUDE.md (the section The polish loop), claude/studio/polish-loop.md (all)\""
+   }
   },
   {
    "id": "b-board-polishloop",
