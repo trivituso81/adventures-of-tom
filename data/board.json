@@ -14377,12 +14377,12 @@
    "id": "c-nt-script-studio-audit-test",
    "tag": "ntfix-script-studio-audit-test",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "fix": true,
    "fix_of": "night:script_studio_audit_test",
    "theme": "Tools",
    "title": "Fix the night test script_studio_audit_test",
-   "next": "The night test run found that script_studio_audit_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "next": "Done: fixed by studioloop1 (the test now checks the 3-step loop).",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "chat": {
@@ -14393,6 +14393,10 @@
     {
      "d": "2026-12-05",
      "t": "Made by the night test run: script_studio_audit_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Fixed by studioloop1: the test was rewritten for the 3-step loop and passes locally. Retired by the session."
     }
    ],
    "prompt": {
@@ -14404,18 +14408,19 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and the card c-nt-script-studio-audit-test in data/board.json with its history. Your first push is the commit board: start c-nt-script-studio-audit-test.\n\nThe night test run (tools/night/tests.json) found that the test script_studio_audit_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/script-studio/audit_test.py\n\nLast lines of its output:\n1 - - [05/Dec/2026 04:24:12] \"GET /script-studio/reference-vault/battle-spec-v11.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:24:12] \"GET /script-studio/reference-vault/bestiary-v11.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:24:12] \"GET /script-studio/reference-vault/story-thread.md HTTP/1.1\" 200 -\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/script-studio/audit_test.py\", line 60, in (module)\n    pg.get_by_role('button', name='API').click(); pg.wait_for_timeout(300)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 11045, in click\n    self._sync(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 124, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/locator.py\", line 222, in click\n    return await self._frame.click(\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py\", line 587, in click\n    return await self._channel.click(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.Error: Locator.click: Error: strict mode violation: get_by_role(\"button\", name=\"API\") resolved to 2 elements:\n    1) (button class=\"inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 text-indigo-200 border border-indigo-500/40 transition\")…(/button) aka get_by_role(\"button\", name=\"API\", exact=True)\n    2) (button class=\"underline-offset-2 hover:underline text-white font-medium\")1. Add Gemini API Key(/button) aka get_by_role(\"button\", name=\"Add Gemini API Key\")\n\nCall log:\n  - waiting for get_by_role(\"button\", name=\"API\")\n\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-script-studio-audit-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "done": "2026-12-05"
   },
   {
    "id": "c-nt-script-studio-epnote-test",
    "tag": "ntfix-script-studio-epnote-test",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "fix": true,
    "fix_of": "night:script_studio_epnote_test",
    "theme": "Tools",
    "title": "Fix the night test script_studio_epnote_test",
-   "next": "The night test run found that script_studio_epnote_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "next": "Done: fixed by studioloop1 (the test now checks the 3-step loop).",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "chat": {
@@ -14426,6 +14431,10 @@
     {
      "d": "2026-12-05",
      "t": "Made by the night test run: script_studio_epnote_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Fixed by studioloop1: the test was rewritten for the 3-step loop and passes locally. Retired by the session."
     }
    ],
    "prompt": {
@@ -14437,18 +14446,19 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and the card c-nt-script-studio-epnote-test in data/board.json with its history. Your first push is the commit board: start c-nt-script-studio-epnote-test.\n\nThe night test run (tools/night/tests.json) found that the test script_studio_epnote_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/script-studio/epnote_test.py\n\nLast lines of its output:\n1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:35] \"GET /script-studio/reference-vault/workshop-and-map-spec.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:35] \"GET /script-studio/reference-vault/canon-and-characters.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:35] \"GET /script-studio/reference-vault/comedy-bible.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:35] \"GET /script-studio/reference-vault/battle-spec-v11.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:35] \"GET /script-studio/reference-vault/bestiary-v11.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:35] \"GET /script-studio/reference-vault/story-thread.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:37] \"GET /script-studio/ HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:37] \"GET /script-studio/assets/index-C_UbPbUz.js HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:37] \"GET /script-studio/assets/index-DWylgxfN.css HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:37] \"GET /script-studio/reference-vault/canon-and-characters.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:37] \"GET /script-studio/reference-vault/comedy-bible.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:37] \"GET /script-studio/reference-vault/workshop-and-map-spec.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:37] \"GET /script-studio/reference-vault/battle-spec-v11.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:37] \"GET /script-studio/reference-vault/bestiary-v11.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:37] \"GET /script-studio/reference-vault/story-thread.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:40] \"GET /script-studio/ HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:40] \"GET /script-studio/assets/index-C_UbPbUz.js HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:40] \"GET /script-studio/assets/index-DWylgxfN.css HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:40] \"GET /script-studio/reference-vault/canon-and-characters.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:40] \"GET /script-studio/reference-vault/comedy-bible.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:40] \"GET /script-studio/reference-vault/workshop-and-map-spec.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:40] \"GET /script-studio/reference-vault/battle-spec-v11.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:40] \"GET /script-studio/reference-vault/bestiary-v11.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:26:40] \"GET /script-studio/reference-vault/story-thread.md HTTP/1.1\" 200 -\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-script-studio-epnote-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "done": "2026-12-05"
   },
   {
    "id": "c-nt-script-studio-qa-test",
    "tag": "ntfix-script-studio-qa-test",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "fix": true,
    "fix_of": "night:script_studio_qa_test",
    "theme": "Tools",
    "title": "Fix the night test script_studio_qa_test",
-   "next": "The night test run found that script_studio_qa_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "next": "Done: fixed by studioloop1 (the test now checks the 3-step loop).",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "chat": {
@@ -14459,6 +14469,10 @@
     {
      "d": "2026-12-05",
      "t": "Made by the night test run: script_studio_qa_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Fixed by studioloop1: the test was rewritten for the 3-step loop and passes locally. Retired by the session."
     }
    ],
    "prompt": {
@@ -14470,7 +14484,8 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and the card c-nt-script-studio-qa-test in data/board.json with its history. Your first push is the commit board: start c-nt-script-studio-qa-test.\n\nThe night test run (tools/night/tests.json) found that the test script_studio_qa_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/script-studio/qa_test.py\n\nLast lines of its output:\no/reference-vault/battle-spec-v11.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:12:19] \"GET /script-studio/reference-vault/workshop-and-map-spec.md HTTP/1.1\" 200 -\n127.0.0.1 - - [05/Dec/2026 04:12:19] \"GET /script-studio/reference-vault/story-thread.md HTTP/1.1\" 200 -\nTraceback (most recent call last):\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/script-studio/qa_test.py\", line 100, in (module)\n    reqs, st, seen, summary, detail, errs, nlines, fixinfo = run('fix1')\n                                                             ^^^^^^^^^^^\n  File \"/home/runner/work/adventures-of-tom/adventures-of-tom/tools/script-studio/qa_test.py\", line 80, in run\n    summary = pg.locator('details summary').first.inner_text()\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 12447, in inner_text\n    self._sync(self._impl_obj.inner_text(timeout=to_milliseconds(timeout)))\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 124, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/locator.py\", line 656, in inner_text\n    return await self._frame.inner_text(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py\", line 903, in inner_text\n    await self._channel.innerText(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 398, in _mapped\n    return mapper(await awaitable)\n                  ^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.TimeoutError: Locator.inner_text: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"details summary\").first\n\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-script-studio-qa-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "done": "2026-12-05"
   },
   {
    "id": "c-nt-sfx-test",
@@ -18874,6 +18889,34 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-studioloop1",
+   "tag": "studioloop1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "Script Studio: the 3-step loop and three night tests",
+   "next": "Done when live: Script Studio runs World-State Check, Writer in chunks of 3 or 4 conversations, then a fresh-context Checker, with the three required vault docs and the new linter rules; the three failing night tests pass.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom: \"Go ahead with your proposed patch (no rewrite, fix the three failing night tests and README.md in the same push)\" with four adjustments: a trigger is a conversation (3 to 4 per chunk), no Chapter 1 in the vault, required Writer docs are only canon-and-characters.md, comedy-bible.md and the new Hard World-State Facts note, and the linter drops the 35 character minimum and adds the same-speaker check."
+    }
+   ],
+   "prompt": {
+    "what": "Patches the existing Script Studio (tools/script-studio/src/App.jsx) into the 3-step loop. Not a rewrite.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium (the plan is written and approved)",
+    "text": "Read CLAUDE.md and the card c-studioloop1 in data/board.json. Your first push is the commit board: start c-studioloop1. Script Studio (tools/script-studio/README.md) runs Step 1 World-State Check, Step 2 Writer in chunks of 3 or 4 conversations from the approved check, Step 3 fresh-context Checker. If a change is needed, edit tools/script-studio/src/App.jsx, run npm run build in tools/script-studio, and run python3 -I tools/script-studio/qa_test.py, epnote_test.py, audit_test.py, e2e_test.py and read_test.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
