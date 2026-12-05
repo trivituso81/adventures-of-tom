@@ -606,5 +606,64 @@ r = subprocess.run([sys.executable, os.path.join(HERE, 'board_check.py'), '/tmp/
 check('boardwedge1 B: seven equals signs inside a line are not a marker', 'merge-conflict' not in r.stdout, r.stdout[-300:])
 
 
+# --- perfboardcheck1: `board_check.py --changed <before.json>` blocks only on what the run changed (claude/perf-audit.md 3.3).
+# Evidence: 17 of 47 finished board-sync runs failed at "Check the board file" because ONE card (written by a session or a phone) had a failure, and no later card moved.
+def pbc_run(before, after, *flags, name='board.json'):
+    """Writes before.json, board.json and a copy of the archive in a folder of their own; runs board_check.py with the flags (the string 'BEFORE' stands for the before file)."""
+    dd = tempfile.mkdtemp(prefix='pbc_')
+    shutil.copy(os.path.join(HERE, '..', 'data', 'board-archive.json'), os.path.join(dd, 'board-archive.json'))
+    open(os.path.join(dd, 'before.json'), 'w').write(json.dumps(before)); open(os.path.join(dd, name), 'w').write(after if isinstance(after, str) else json.dumps(after))
+    args = [os.path.join(dd, 'before.json') if f == 'BEFORE' else f for f in flags]
+    r = subprocess.run([sys.executable, os.path.join(HERE, 'board_check.py')] + args + [os.path.join(dd, name)], capture_output=True, text=True)
+    shutil.rmtree(dd, ignore_errors=True); return r
+live = json.load(open(os.path.join(HERE, '..', 'data', 'board.json'), encoding='utf-8'))
+orphan = dict(id='t-pbc-orphan', lane='tom', col='wait', waiting_on='claude', ask='play', fyi=True, theme='Tools', title='Try it', next='Try the thing.', changed='2026-12-01', created='2026-12-01',
+              blocks=[], chat={'url': '', 'opening': 'x'}, history=[])
+victim = next(c for c in live['cards'] if c['lane'] == 'claude' and c['col'] == 'up' and c.get('prompt'))   # the malformed, unrelated card
+good_before = copy.deepcopy(live); good_before['cards'].append(copy.deepcopy(orphan))
+bad_before = copy.deepcopy(good_before); next(c for c in bad_before['cards'] if c['id'] == victim['id']).pop('next')   # a card a session or a phone left without a next step
+# the sync runs on a board that already holds the malformed card: it moves the orphan and leaves the malformed card alone
+run_board = copy.deepcopy(bad_before); bs.sync(run_board, [], None, None, None, NOW)
+check('pbc: board_sync.py still moves a card while an unrelated card is malformed', card(run_board, 't-pbc-orphan')['col'] == 'up', card(run_board, 't-pbc-orphan')['col'])
+check('pbc: the sync did not touch the malformed card', card(run_board, victim['id']) == card(bad_before, victim['id']))
+r = pbc_run(bad_before, run_board, '--changed', 'BEFORE')
+check('pbc: --changed lets the moved card through, exit 0', r.returncode == 0, r.stdout[-400:])
+check('pbc: ... and names the malformed card as a WARN line', 'WARN %s: missing next' % victim['id'] in r.stdout and 'not blocking' in r.stdout, r.stdout[-400:])
+r = pbc_run(bad_before, run_board)
+check('pbc: the plain check on that same board still fails (not weakened)', r.returncode == 1 and '%s: missing next' % victim['id'] in r.stdout, r.stdout[-300:])
+r = pbc_run(bad_before, run_board, '--push', 'nobuild-xyz')
+check('pbc: --push on that same board still fails (not weakened)', r.returncode == 1 and '%s: missing next' % victim['id'] in r.stdout, r.stdout[-300:])
+# the same board fails when the malformed card is the one the run changed
+ch_board = copy.deepcopy(good_before); next(c for c in ch_board['cards'] if c['id'] == victim['id']).pop('next')
+r = pbc_run(good_before, ch_board, '--changed', 'BEFORE')
+check('pbc: --changed fails when the malformed card is the one the run changed', r.returncode == 1 and '%s: missing next' % victim['id'] in r.stdout and 'WARN' not in r.stdout, r.stdout[-300:])
+add_board = copy.deepcopy(good_before); nc = copy.deepcopy(next(c for c in add_board['cards'] if c['id'] == victim['id'])); nc['id'] = 'c-pbc-new'; nc['tag'] = 'pbcnew'; nc.pop('next'); add_board['cards'].append(nc)
+r = pbc_run(good_before, add_board, '--changed', 'BEFORE')
+check('pbc: --changed fails for a card the run added', r.returncode == 1 and 'c-pbc-new: missing next' in r.stdout, r.stdout[-300:])
+# a card that is malformed in a way the card rules name (a Claude card with no tag, a prompt with a blank, an open Tom card with no ask) is a WARN while unchanged and a failure once changed
+for label, mut, want in (('a Claude card with no tag', lambda c: c.pop('tag'), 'needs a tag'), ('a prompt with a blank for Tom', lambda c: c['prompt'].update(text=c['prompt']['text'] + ' <blank>'), 'blank')):
+    b0 = copy.deepcopy(good_before); mut(next(c for c in b0['cards'] if c['id'] == victim['id']))
+    r = pbc_run(b0, b0, '--changed', 'BEFORE'); check('pbc: %s, unchanged: WARN and exit 0' % label, r.returncode == 0 and want in r.stdout and 'WARN' in r.stdout, r.stdout[-300:])
+    b1 = copy.deepcopy(good_before); mut(next(c for c in b1['cards'] if c['id'] == victim['id']))
+    r = pbc_run(good_before, b1, '--changed', 'BEFORE'); check('pbc: %s, changed by the run: exit 1' % label, r.returncode == 1 and want in r.stdout, r.stdout[-300:])
+tomv = next(c for c in live['cards'] if c['lane'] == 'tom' and c['col'] in ('up', 'prog') and c.get('ask'))
+b0 = copy.deepcopy(good_before); next(c for c in b0['cards'] if c['id'] == tomv['id']).pop('ask')
+r = pbc_run(b0, b0, '--changed', 'BEFORE'); check('pbc: an open Tom card with no ask, unchanged: WARN and exit 0', r.returncode == 0 and 'needs an ask' in r.stdout and 'WARN' in r.stdout, r.stdout[-300:])
+# what always blocks: a duplicate id, conflict markers, a file that is not JSON, a broken themes list, an unreadable before file
+dup = copy.deepcopy(good_before); dup['cards'].append(copy.deepcopy(dup['cards'][3]))
+r = pbc_run(dup, dup, '--changed', 'BEFORE'); check('pbc: a duplicate id blocks even when no card changed', r.returncode == 1 and 'duplicate card id' in r.stdout, r.stdout[-300:])
+r = pbc_run(good_before, json.dumps(good_before, indent=1).replace('{\n', '{\n<<<<<<< HEAD\n', 1), '--changed', 'BEFORE'); check('pbc: conflict markers block', r.returncode == 1 and 'merge-conflict markers' in r.stdout, r.stdout[-300:])
+r = pbc_run(good_before, '{"cards": [', '--changed', 'BEFORE'); check('pbc: a file that is not JSON blocks', r.returncode == 1 and 'cannot read' in r.stdout, r.stdout[-300:])
+th = copy.deepcopy(good_before); th['themes'] = th['themes'][:-1]
+r = pbc_run(good_before, th, '--changed', 'BEFORE'); check('pbc: a broken themes list (the file as a whole) blocks', r.returncode == 1 and 'themes list' in r.stdout, r.stdout[-300:])
+r = pbc_run(bad_before, run_board, '--changed', os.path.join(HERE, 'no-such-before.json')); check('pbc: an unreadable before file makes every card count as changed (strict)', r.returncode == 1 and 'cannot read the board before' in r.stdout and '%s: missing next' % victim['id'] in r.stdout, r.stdout[-300:])
+# the pushed card is held to every rule under --changed --push, and a build on no card is refused
+r = pbc_run(bad_before, run_board, '--changed', 'BEFORE', '--push', 'nobuild-xyz'); check('pbc: --changed --push refuses a build on no card', r.returncode == 1 and 'not on any card' in r.stdout, r.stdout[-300:])
+pc = copy.deepcopy(bad_before); vc = next(c for c in pc['cards'] if c['id'] == victim['id'])
+r = pbc_run(pc, pc, '--changed', 'BEFORE', '--push', vc['tag']); check('pbc: --changed --push holds the pushed card to the rules even when unchanged', r.returncode == 1 and '%s: missing next' % victim['id'] in r.stdout, r.stdout[-300:])
+# the workflow runs the sync step, then the check in this mode against the board it saved before the sync
+wf = open(os.path.join(HERE, '..', '.github', 'workflows', 'board-sync.yml'), encoding='utf-8').read()
+check('pbc: board-sync.yml saves the board before the sync and checks with --changed', 'cp data/board.json /tmp/board-before.json' in wf and 'board_check.py --changed /tmp/board-before.json' in wf and wf.index('cp data/board.json /tmp/board-before.json') < wf.index('python3 tools/board_sync.py --service') < wf.index('python3 tools/board_sync.py | tee /tmp/git.txt'))   # before the first step that writes the board (the service step)
+
 print('board_sync_test: %s' % ('FAILED: ' + ', '.join(fails) if fails else 'all passed'))
 sys.exit(1 if fails else 0)

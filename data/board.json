@@ -12945,7 +12945,7 @@
    "col": "prog",
    "theme": "Tools",
    "title": "Board check: block only on what a run changed",
-   "next": "Ready to start: open a NEW conversation, choose Claude Sonnet 5.5, set effort to high and paste this card's prompt. This is the first of the performance fixes: it stops one bad card from freezing every card move and the night report. Start it before the other performance cards.",
+   "next": "Built as perfboardcheck1: python3 tools/board_check.py --changed <board before the run> blocks only on a file that is not valid JSON, conflict markers, a duplicate id, a card the run added or changed and the pushed card; every other broken card is a WARN line. board-sync and the night report use it; plain board_check and --push are unchanged. When the build heading is on main the board job closes this card and the three cards it blocks start.",
    "blocks": [
     "c-perf-triggers1",
     "c-perf-nightfix1",
@@ -12969,6 +12969,10 @@
     {
      "d": "2026-12-04",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "perfboardcheck1: built. Mode name: --changed <before.json>. board_test.py was stale (a Build pill link on a card In progress took the click; page unchanged, board.html not touched) plus four more stale checks, now FAILS: []. Night report cause: (1) the whole-board check ran in a folder with no board-archive.json, so cards that point at archived cards (c-startfix) were unknown ids; (2) a failing test's traceback line File \"<string>\" ... <module> put a \"<\" in the fix card prompt, read as a blank for Tom. Both fixed; the report now checks only the cards it creates. Correction to the audit: tests/<date>.json is written to branch night every night (12-04 too); what was lost is the fix cards. Measured BEFORE: board_sync_test 173 ok; night_test.py 21 ok, 3 fail; board_test.py crashed at line 240; board-sync last 100 runs (2.1 h) 31 success, 64 cancelled, 5 failure, success median 58 s, p90 105 s (audit window 21.3 h: 17 of 47 finished failed at Check the board file); night report failed 12 of 12 scheduled nights. AFTER: board_sync_test 194 ok (21 new checks); night_test.py 30 ok, 0 fail; board_test.py FAILS: []; workflow_check_test and night/rules_check pass. Run numbers after the push are measurable from the next board-sync failures and the night of 2026-12-05 (cron 11:23 UTC): python3 -I claude/perf-audit-measure.py runs board-sync.yml 100, and tests/latest.json on branch night. The full game test (smoke.py) was skipped under the rule for pushes that change only tools, workflows, docs and the board."
     }
    ],
    "after": "nothing for Tom: c-perf-triggers1",
@@ -13002,6 +13006,10 @@
     {
      "d": "2026-12-04",
      "t": "Made by perfaudit1 (claude/perf-audit.md section 3.3). Waits for c-perf-boardcheck1 so its before and after run counts are not confused by runs that fail on an unrelated card."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "perfboardcheck1: board-sync.yml now has a first step after the checkout, Save the board as this run found it (cp data/board.json /tmp/board-before.json), and the check step runs board_check.py --changed /tmp/board-before.json. Keep both when you change the checkout. What board_check reads: data/board.json, data/board-archive.json, data/art-prompts.json, data/battle-lab-index.json, tools/art-library/wangen-jobs.json and wanbake.py, board.html (conflict markers), tools/*.py; with fetch-depth 100 it also runs git show origin/main:data/board.json for the title rule."
     }
    ],
    "after": "nothing for Tom: c-perf-boardsize1",
@@ -13074,6 +13082,10 @@
     {
      "d": "2026-12-04",
      "t": "Made by perfaudit1 (claude/perf-audit.md section 3.5). Rank 4 and a gate: no night result for 12 nights means a newly failing test cannot be seen, and test selection (c-perf-testselect1) depends on that safety net."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "perfboardcheck1: step (1) of the prompt is already done. tools/night/report.py checks only the cards it creates (check_night_cards) and night_test.py passes (30 ok). The two causes were the missing board-archive.json beside the checked board and a \"<\" from a traceback in the fix card prompt (now written with parentheses). Correction to the evidence above: the result file tests/<date>.json IS written to branch night every night (2026-11-21 to 2026-12-04); the step failed after saving it, so what was lost is the fix cards (a newly failing test was \"still failing\" the next night and never got a card). Start from step (2)."
     }
    ],
    "after": "nothing for Tom: c-perf-nighttriage1",

@@ -40,6 +40,9 @@ jobs:
             docs
             tools
             .github
+      - name: Save the board as this run found it (perfboardcheck1)
+        # the check at the end blocks only on cards this run changed, compared with this copy (tools/board_check.py --changed)
+        run: cp data/board.json /tmp/board-before.json
       - name: numpy for the stage-job check in board_check.py (boardnumpy1)
         run: pip install numpy --break-system-packages -q || pip install numpy -q || echo "numpy not installed; board_check skips the stage-job check"
       - name: A pushed board file holds merge-conflict markers (boardwedge1)
@@ -96,7 +99,8 @@ jobs:
           BOARD_FIRED: /tmp/board-fired.json
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python3 tools/board_check.py
+          # perfboardcheck1: a card that is broken but that this run did not touch is a WARN line (and a warning on the run page); it no longer stops every later card move
+          python3 tools/board_check.py --changed /tmp/board-before.json
           if git diff --quiet data/board.json data/board-archive.json; then echo "Nothing moved."; exit 0; fi
           msg=$(grep -h '^board-sync:' /tmp/msgs.txt | grep -v 'nothing to move' | head -2 | tr '\n' ' ' | cut -c1-200)
           git config user.name "github-actions[bot]"

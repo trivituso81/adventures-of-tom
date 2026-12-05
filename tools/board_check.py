@@ -15,17 +15,26 @@ is the repo's data/board.json and git can read origin/main; otherwise every open
 dash3 (docs/DASHBOARD.md "Take me there"): `jump` and `where` are only for a Tom card with ask play. `where` is "phone" (a check that needs touch, sound timing or speed;
 the board shows On your phone and the dashboard offers no Take me there), and a card with it has no `jump`. `jump` is {chapter: 1 to 20 or "B", map?: a map id (the dashboard test proves it opens),
 flags?: [story flag names]} or {fight: "new", i: an `i` of the b3 list of data/battle-lab-index.json}; exactly one of chapter or fight, and map and flags only with chapter.
+perfboardcheck1 (claude/perf-audit.md 3.3): `--changed <before.json>` is the mode for a run that moves cards (the board-sync job and the night report). The same rules run on every card, but a
+failure BLOCKS (exit 1) only for: a file that is not valid JSON, merge-conflict markers, a duplicate id, a failure of the file as a whole (themes, columns, lanes, an archive overlap), and a card the run
+added or changed compared with <before.json> (the board as the run started; with --push also the card of the pushed build). A failure of any other card prints as a WARN line (and a GitHub
+Actions warning) and the exit code stays 0, so one card written by a session or a phone no longer stops every later card move. If <before.json> cannot be read, every card counts as changed.
+Plain runs and --push are exactly as strict as before.
 Run: python3 tools/board_check.py [path]
-     python3 tools/board_check.py --push <tag> [path]   the build being pushed must be on a card (tag equal, a part of it, or named in a history line)"""
+     python3 tools/board_check.py --push <tag> [path]   the build being pushed must be on a card (tag equal, a part of it, or named in a history line)
+     python3 tools/board_check.py --changed <before.json> [--push <tag>] [path]   block only on what the run changed (see above)"""
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import board_archive   # bigboard1: stubs of Done cards older than 7 days (data/board-archive.json)
 args = sys.argv[1:]
 push_tag = None
-if args[:1] == ['--push']:
-    if len(args) < 2: print('usage: board_check.py --push <tag> [path]'); raise SystemExit(2)
-    push_tag, args = args[1], args[2:]
+changed_base = None   # perfboardcheck1: --changed <board before the run>
+while args[:1] in (['--push'], ['--changed']):
+    if len(args) < 2: print('usage: board_check.py [--changed <before.json>] [--push <tag>] [path]'); raise SystemExit(2)
+    if args[0] == '--push': push_tag = args[1]
+    else: changed_base = args[1]
+    args = args[2:]
 DEFAULT = os.path.join(HERE, '..', 'data', 'board.json')
 path = args[0] if args else DEFAULT
 ASKS = ['play', 'pictures', 'animations', 'voice', 'script', 'decide', 'setup', 'unstick']
@@ -224,6 +233,42 @@ if push_tag:
             bad.append('%s: the build %r is being pushed but the card has no `after`: set it to the Tom card this build hands to you (created in this push, with its ask) or "nothing for Tom: <next Claude card id or end>". Plan: claude/board3-plan.md part C.' % (c.get('id'), push_tag))
     if not any(on_card(c) for c in d.get('cards', []) + ARCH) and not push_tag.startswith('board'):
         bad.append('the build %r being pushed is not on any card: add a card with tag %r (or name the build in a history line of the card it belongs to), then push. Plan: claude/board2-plan.md section 4.' % (push_tag, push_tag))
+if changed_base is not None:
+    # perfboardcheck1: which failures block. A message that starts with the id of a card on the board belongs to that card (every card rule writes "<id>: ...");
+    # any other message (the file, the themes, columns, lanes, a duplicate id, the markers, the build being pushed) is about the file as a whole and always blocks.
+    try:
+        _before = {c.get('id'): c for c in json.load(open(changed_base, encoding='utf-8')).get('cards', [])}
+        _before_noid = [c for c in json.load(open(changed_base, encoding='utf-8')).get('cards', []) if not c.get('id')]
+    except Exception as e:
+        print('board WARN: cannot read the board before the run (%s): every card counts as changed' % e); _before, _before_noid = None, []
+    def _pushed(c):
+        t = c.get('tag')
+        return bool(push_tag) and bool(t) and (push_tag == t or (push_tag.startswith(t) and len(push_tag) == len(t) + 1 and push_tag[-1].isalpha()))
+    _changed = set(); _noid_changed = False
+    for c in d.get('cards', []):
+        i = c.get('id')
+        if _before is None or (i and _before.get(i) != c) or (not i and c not in _before_noid): _changed.add(i if i else '?')
+        elif _pushed(c): _changed.add(i if i else '?')
+    _ids = {c.get('id') for c in d.get('cards', []) if c.get('id')}
+    block, warn = [], []
+    for m in bad:
+        mm = re.match(r'(\S+): ', m)
+        owner = mm.group(1) if mm and (mm.group(1) in _ids or mm.group(1) == '?') else None
+        (warn if owner is not None and owner not in _changed else block).append(m)
+    if warn:
+        print('board WARN: %d failure(s) on cards this run did not change (not blocking; fix these cards):' % len(warn))
+        for m in warn:
+            print('  WARN ' + m)
+            if os.environ.get('GITHUB_ACTIONS'): print('::warning title=Board card needs repair::' + m.replace('%', '%25').replace('\r', '').replace('\n', ' '))
+        _sum = os.environ.get('GITHUB_STEP_SUMMARY')
+        if _sum:
+            try:
+                with open(_sum, 'a', encoding='utf-8') as _f: _f.write('### Board cards that need repair (not blocking)\n' + ''.join('- %s\n' % m for m in warn))
+            except OSError: pass
+    if block:
+        print('board FAIL (a card this run changed, or the file itself):'); [print('  ' + b) for b in block]; raise SystemExit(1)
+    print('board ok (%d cards, %d lanes; %d changed by this run, %d warnings)' % (len(d['cards']), len(d['lanes']), len(_changed), len(warn)))
+    raise SystemExit(0)
 if bad:
     print('board FAIL:'); [print('  ' + b) for b in bad]; raise SystemExit(1)
 print('board ok (%d cards, %d lanes)' % (len(d['cards']), len(d['lanes'])))

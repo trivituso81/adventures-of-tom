@@ -58,17 +58,52 @@ check('one fix card added for b', added == ['c-nt-b'], added)
 card = next(c for c in board['cards'] if c['id'] == 'c-nt-b')
 check('card is a Sonnet 5.5 medium fix card', card['fix'] and card['prompt']['model'].startswith('Claude Sonnet 5.5') and card['prompt']['effort'].startswith('medium') and card['fix_of'] == 'night:b')
 check('card prompt holds command and output', 'python3 tools/b_test.py' in card['prompt']['text'] and 'boom line' in card['prompt']['text'])
-tp = os.path.join(tmp, 'board.json'); json.dump(board, open(tp, 'w'))
+ck = os.path.join(tmp, 'check'); os.makedirs(ck); tp = os.path.join(ck, 'board.json'); json.dump(board, open(tp, 'w'))
+shutil.copy(os.path.join(ROOT, 'data', 'board-archive.json'), os.path.join(ck, 'board-archive.json'))   # board_check reads archived cards from the folder of the file it checks (perfboardcheck1: so did the night report, and did not have one)
 bc = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'board_check.py'), tp], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 check('the card passes board_check.py', bc.returncode == 0, bc.stdout[-500:])
 added2, _ = report.apply_to_board(board, today, d, [], '', '2026-11-22', fake)
 check('a second report adds no duplicate while the card is open', added2 == [])
+# perfboardcheck1: the cause of "board_check refused the night cards: ... blocks unknown id c-startfix ... the prompt has a "<" blank" (12 of 12 scheduled nights, 2026-11-21 to 2026-12-04)
+# (1) a test's output tail holds `File "<string>", line 1, in <module>`: the card's prompt then held a "<" and board_check refused the card
+tb_tail = 'Traceback (most recent call last):\n  File "<string>", line 1, in <module>\nAssertionError: the door \u2014 shut <now>'
+board_t = json.load(open(os.path.join(ROOT, 'data', 'board.json')))
+row_t = dict(today[1], tail=tb_tail, id='tb')
+report.MANIFEST['tb'] = {'id': 'tb', 'cmd': 'python3 tools/tb_test.py'}
+added_t, _ = report.apply_to_board(board_t, [row_t], {'new_fail': ['tb'], 'fixed': []}, [], '', '2026-11-22', fake)
+card_t = next(c for c in board_t['cards'] if c['id'] == 'c-nt-tb')
+check('a test tail with <module> and an em dash makes a card prompt with neither', '<' not in json.dumps(card_t['prompt']) and '\u2014' not in json.dumps(card_t, ensure_ascii=False) and 'in (module)' in card_t['prompt']['text'], card_t['prompt']['text'][-300:])
+try: report.check_night_cards(board_t, added_t, ROOT); ok_t = True
+except RuntimeError as e: ok_t = False; why_t = str(e)[-300:]
+check('the card built from that tail passes the night check', ok_t, '' if ok_t else why_t)
+# (2) a card that points at an archived card (c-startfix) is found, because the archive goes with the checked file
+arch_ids = [x['id'] for x in json.load(open(os.path.join(ROOT, 'data', 'board-archive.json')))['cards']]
+board_a = json.load(open(os.path.join(ROOT, 'data', 'board.json')))
+pointer = next(c for c in board_a['cards'] if c['lane'] == 'tom' and c['col'] != 'done'); pointer['blocks'] = list(pointer.get('blocks', [])) + [arch_ids[0]]
+row_a = dict(today[1], tail='boom', id='ta'); report.MANIFEST['ta'] = {'id': 'ta', 'cmd': 'python3 tools/ta_test.py'}
+added_a, _ = report.apply_to_board(board_a, [row_a], {'new_fail': ['ta'], 'fixed': []}, [], '', '2026-11-22', fake)
+try: report.check_night_cards(board_a, added_a, ROOT); ok_a = True
+except RuntimeError as e: ok_a = False; why_a = str(e)[-300:]
+check('a card that blocks an archived card does not make the night check fail', ok_a, '' if ok_a else why_a)
+# (3) only the cards the report created are checked: a malformed unrelated card is a WARN, a malformed created card still stops the report
+board_m = json.load(open(os.path.join(ROOT, 'data', 'board.json')))
+victim = next(c for c in board_m['cards'] if c['lane'] == 'claude' and c['col'] == 'up' and c.get('prompt')); victim.pop('next')
+row_m = dict(today[1], tail='boom', id='tm'); report.MANIFEST['tm'] = {'id': 'tm', 'cmd': 'python3 tools/tm_test.py'}
+added_m, _ = report.apply_to_board(board_m, [row_m], {'new_fail': ['tm'], 'fixed': []}, [], '', '2026-11-22', fake)
+try: report.check_night_cards(board_m, added_m, ROOT); ok_m = True
+except RuntimeError as e: ok_m = False; why_m = str(e)[-300:]
+check('a malformed unrelated card on the board does not stop the night cards', ok_m and added_m == ['c-nt-tm'], '' if ok_m else why_m)
+next(c for c in board_m['cards'] if c['id'] == 'c-nt-tm').pop('next')
+try: report.check_night_cards(board_m, added_m, ROOT); ok_m2 = False
+except RuntimeError as e: ok_m2 = 'c-nt-tm: missing next' in str(e)
+check('a malformed card the report created still stops it', ok_m2)
 # full report against a local remote
 bare = os.path.join(tmp, 'remote.git'); subprocess.run(['git', 'init', '-q', '--bare', '-b', 'main', bare]); wk = os.path.join(tmp, 'wk')
 subprocess.run(['git', 'clone', '-q', bare, wk], stderr=subprocess.DEVNULL)
 subprocess.run(['git', '-C', wk, 'checkout', '-q', '-b', 'main'])
 os.makedirs(os.path.join(wk, 'data')); os.makedirs(os.path.join(wk, 'tools', 'night'))
 board0 = json.load(open(os.path.join(ROOT, 'data', 'board.json')))
+victim0 = next(c for c in board0['cards'] if c['lane'] == 'claude' and c['col'] == 'up' and c.get('prompt')); victim0.pop('next')   # perfboardcheck1: a card a session or a phone left malformed, on the board the report writes to
 json.dump(board0, open(os.path.join(wk, 'data', 'board.json'), 'w'))
 shutil.copy(os.path.join(ROOT, 'tools', 'board_check.py'), os.path.join(wk, 'tools', 'board_check.py')); shutil.copy(os.path.join(ROOT, 'tools', 'board_archive.py'), os.path.join(wk, 'tools', 'board_archive.py'))
 shutil.copy(mp, os.path.join(wk, 'tools', 'night', 'tests.json'))
@@ -86,6 +121,7 @@ bad = [{'id': 'a', 'ok': True, 'tail': '', 'seconds': 5}, {'id': 'b', 'ok': Fals
 p2 = run_report(bad, '2026-11-22'); check('second night adds the card', p2.returncode == 0 and "added ['c-nt-b']" in p2.stdout, p2.stdout[-800:])
 subprocess.run(['git', '-C', wk, 'fetch', '-q', 'origin', 'main']); shown = subprocess.run(['git', '-C', wk, 'show', 'origin/main:data/board.json'], stdout=subprocess.PIPE, text=True).stdout
 check('the card is on the remote main', '"c-nt-b"' in shown)
+shown_b = json.loads(shown); check('the malformed unrelated card is still on the board, unchanged, and shown as a WARN in the report log', next(c for c in shown_b['cards'] if c['id'] == victim0['id']) == victim0 and ('WARN %s: missing next' % victim0['id']) in p2.stdout, p2.stdout[-500:])
 subprocess.run(['git', '-C', wk, 'fetch', '-q', 'origin', 'night']); lt = subprocess.run(['git', '-C', wk, 'show', 'FETCH_HEAD:tests/latest.json'], stdout=subprocess.PIPE, text=True).stdout
 check('latest.json is on branch night', json.loads(lt)['date'] == '2026-11-22' if lt else False)
 p3 = run_report(bad, '2026-11-23'); check('a third night with the same failure adds nothing', 'added' not in p3.stdout and p3.returncode == 0, p3.stdout[-500:])

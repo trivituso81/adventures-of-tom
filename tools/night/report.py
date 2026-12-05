@@ -6,7 +6,7 @@ the night before has its card already); a flaky row (passed on the second try) i
 baseline and no cards; a known_fail row that passes is listed as "passes now, remove the flag". A fix card whose test passes again gets a history line.
 Usage: python3 -I tools/night/report.py --results DIR [--repo ROOT] [--out WORKDIR] [--date YYYY-MM-DD] [--dry-run]
        python3 tools/night/report.py --write-minutes latest.json     (step 6: measured minutes into tests.json, then python3 tools/night/seed.py --rebalance)"""
-import argparse, datetime, glob, json, math, os, re, subprocess, sys
+import argparse, copy, datetime, glob, json, math, os, re, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'art-library'))
@@ -43,6 +43,11 @@ def card_id(tid, board):
     ids = {c['id']: c for c in board['cards']}
     return base, ids.get(base)
 
+def clean(text):
+    """perfboardcheck1: board_check refuses a card whose prompt holds a "<" (a blank for Tom to fill in) or an em dash. A test's output tail has both (a traceback line
+    `File "<string>", line 1, in <module>`), and every fix card the night report built from such a tail was refused, so no night wrote its cards. Same words, other signs."""
+    return str(text).replace('\u2014', '-').replace('\u2013', '-').replace('<', '(').replace('>', ')')
+
 def build_card(row, commits, run_url, date, cid, tag):
     title = 'Fix the night test %s' % row['id'].replace('__', '/')
     if len(title) > 60: title = title[:59].rstrip() + '.'
@@ -52,7 +57,8 @@ def build_card(row, commits, run_url, date, cid, tag):
             'Last lines of its output:\n%s\n\nCommits on main since this test last passed (newest first):\n%s\n\n'
             'Reproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, '
             'and give the build %s a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. '
-            'If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card. ' % (cid, cid, row['id'], date, (', ' + run_url) if run_url else '', row['cmd'] if 'cmd' in row else row['id'], tail, '\n'.join(commits) or '(not known: no earlier passing night)', tag)) + PERM
+            'If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card. ' % (cid, cid, row['id'], date, (', ' + run_url) if run_url else '', row['cmd'] if 'cmd' in row else row['id'], tail, '\n'.join(commits) or '(not known: no earlier passing night)', tag))
+    text = clean(text) + ' ' + PERM
     return {'id': cid, 'tag': tag, 'lane': 'claude', 'col': 'up', 'fix': True, 'fix_of': 'night:' + row['id'], 'theme': 'Tools', 'title': title,
             'next': 'The night test run found that %s newly fails (%s). Tap START: it finds the commit that broke it and fixes it.' % (row['id'], date),
             'created': date, 'changed': date,
@@ -146,12 +152,25 @@ def main():
         def f(b):
             box['added'], box['notes'] = apply_to_board(b, today, d, hist, run_url, date, a.repo)
             if not box['added'] and not box['notes']: raise _Nothing()
-            tmp = os.path.join(a.out, 'board-check.json'); json.dump(b, open(tmp, 'w'))
-            p = subprocess.run([sys.executable, os.path.join(a.repo, 'tools', 'board_check.py'), tmp], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-            if p.returncode: raise RuntimeError('board_check refused the night cards: ' + p.stdout[-600:])
+            check_night_cards(b, box['added'], a.repo)
         try: repo.update_board('night: tests %s' % date, f)
         except _Nothing: print('board: nothing to add'); return
         print('board: added', box['added'], box['notes'])
+
+def check_night_cards(board, added, repo):
+    """perfboardcheck1: only the cards this report created are checked (board_check.py --changed); any other card that fails prints as a WARN line and never stops the night result.
+    The board goes in a folder of its own with a copy of the archive, because board_check reads archived cards from the folder of the file it checks (without it every card
+    that points at an archived card, such as c-startfix, failed as an unknown id)."""
+    dd = tempfile.mkdtemp(prefix='night_check_')
+    try:
+        arch = os.path.join(repo, 'data', 'board-archive.json')
+        if os.path.exists(arch): shutil.copy(arch, os.path.join(dd, 'board-archive.json'))
+        before = copy.deepcopy(board); before['cards'] = [c for c in before['cards'] if c.get('id') not in added]   # what the report did not create counts as unchanged (a history line on an old card cannot break a rule)
+        json.dump(before, open(os.path.join(dd, 'before.json'), 'w')); json.dump(board, open(os.path.join(dd, 'board.json'), 'w'))
+        p = subprocess.run([sys.executable, os.path.join(repo, 'tools', 'board_check.py'), '--changed', os.path.join(dd, 'before.json'), os.path.join(dd, 'board.json')], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    finally: shutil.rmtree(dd, ignore_errors=True)
+    if 'WARN' in p.stdout: print(p.stdout.strip()[-1500:])
+    if p.returncode: raise RuntimeError('board_check refused the night cards: ' + p.stdout[-600:])
 
 class _Nothing(Exception): pass
 
