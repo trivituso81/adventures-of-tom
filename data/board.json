@@ -16669,6 +16669,11 @@
     {
      "d": "2026-12-04",
      "t": "Tom passed the smug pictures (22:41: \"ok its good\"). Button restored: seven clips, 1.5 s each, seed 1, first and last frame from the -t2 pictures."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom approved: Make the clips (7 jobs, about $0.84, cap $1.25).",
+     "at": "2026-12-05T06:44:10.183Z"
     }
    ],
    "studio": {
@@ -16678,7 +16683,14 @@
     ],
     "cap": 1.25,
     "done_when_made": true,
-    "want": false
+    "want": {
+     "step": "clips",
+     "at": "2026-12-05T06:44:10Z",
+     "n": 7,
+     "est": 0.84,
+     "max": 1.26,
+     "cap": 1.25
+    }
    }
   },
   {
