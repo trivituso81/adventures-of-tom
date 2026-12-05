@@ -16,6 +16,23 @@
    "script": "[valley guy] Do you take AmEx?",
    "at": 1796441169321,
    "rid": "r1796441169321-0gp"
+  },
+  {
+   "kind": "tts",
+   "line": "b|tom|Zone One on-ly.",
+   "voice_id": "cjVigY5qzO86Huf0OWal",
+   "fallback_ids": [],
+   "text": "[snobbishly] Zone One only.",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.85,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[snobbishly] Zone One only.",
+   "at": 1796441179243,
+   "rid": "r1796441179243-m3k"
   }
  ],
  "cancel": []
