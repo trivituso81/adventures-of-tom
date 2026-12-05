@@ -18091,6 +18091,10 @@
     {
      "d": "2026-12-05",
      "t": "Tom (14:36): Change it on t-polish2-blockade, with his note given in chat (the board had closed the card before he could type it; the board page now asks for the note before it saves a choice that names one). Result (polishloop2s): the Baggage Blockade sheet is rewritten to the overpacking joke and waits on t-polish2-blockade2."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Part shipped as polishloop2s: Baggage Blockade rewritten to your overpacking note, and the board now asks for your note before it saves \"Change it\""
     }
    ],
    "chat": {
@@ -18750,6 +18754,19 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukDeC6PDMMK1J9vVcts",
+   "title": "Polish loop proof: remake Tom's four weak Frequent Fliers",
+   "first": "2026-12-05T14:25:31-08:00",
+   "last": "2026-12-05T14:42:47-08:00",
+   "tags": [
+    "polishloop2r",
+    "polishloop2s"
+   ],
+   "cards": [
+    "c-polishloop2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
    "title": "Radial menu: Tom's v3 mockup and cutouts",
    "first": "2026-12-05T13:00:14-08:00",
@@ -18767,18 +18784,6 @@
     "c-turnhalo1",
     "c-radialmenu6",
     "c-radialmenu7"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDeC6PDMMK1J9vVcts",
-   "title": "Polish loop proof: remake Tom's four weak Frequent Fliers",
-   "first": "2026-12-05T14:25:31-08:00",
-   "last": "2026-12-05T14:30:03-08:00",
-   "tags": [
-    "polishloop2r"
-   ],
-   "cards": [
-    "c-polishloop2"
    ]
   },
   {
@@ -23991,8 +23996,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "9967a5f9e92ccf00fcd5fc63d0fd4cdc592b3b47",
- "synced_at": "2026-12-05T22:40:09+00:00",
+ "synced": "43ae55fce1278a3d23b6462dea65ac79e6140c8e",
+ "synced_at": "2026-12-05T22:43:06+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
