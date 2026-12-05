@@ -2345,22 +2345,18 @@
   {
    "id": "t-lastnight",
    "lane": "tom",
-   "col": "done",
+   "col": "up",
    "theme": "Project Ops",
    "title": "Last night: what the night shift did",
    "ask": "setup",
    "fyi": true,
    "blocks": [],
-   "next": "Night of 2026-12-03. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: nothing. Starts used: 0 of 5. Limits of the night QA: the test browser is Chromium on a server, not Safari on the iPhone; it cannot hear, cannot judge touch, and cannot see the Duo fold.",
+   "next": "Night of 2026-12-04. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Start Battle Stage D by hand (Sonnet 5.5, xhigh): 1. Open a NEW conversation in Claude Code on the web (or the app) for trivituso81/adventures-of-tom. 2. Choose the model Claude Sonnet 5.5 and set effort to xhigh. 3. Press Copy this text below and paste it as your first message, then send it. Stage D card ... (full steps on the card). Starts used: 0 of 5. Limits of the night QA: the test browser is Chromium on a server, not Safari on the iPhone; it cannot hear, cannot judge touch, and cannot see the Duo fold.",
    "chat": {
     "url": "https://claude.ai/code/cse_01RXeukEJLmj5a5ydSskzMGQ",
     "opening": "board"
    },
    "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Started by START on Claude Sonnet 5.5, effort medium."
-    },
     {
      "d": "2026-11-26",
      "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
@@ -2397,10 +2393,14 @@
     {
      "d": "2026-12-02",
      "t": "Night of 2026-12-02: Night of 2026-12-02. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Stuc"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Night of 2026-12-04: Night of 2026-12-04. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Star"
     }
    ],
    "created": "2026-11-21",
-   "changed": "2026-12-02",
+   "changed": "2026-12-04",
    "sections": [
     [
      "Ran",
@@ -2429,7 +2429,7 @@
     [
      "Needs you",
      [
-      "nothing"
+      "Start Battle Stage D by hand (Sonnet 5.5, xhigh): 1. Open a NEW conversation in Claude Code on the web (or the app) for trivituso81/adventures-of-tom. 2. Choose the model Claude Sonnet 5.5 and set effort to xhigh. 3. Press Copy this text below and paste it as your first message, then send it. Stage D card ... (full steps on the card)"
      ]
     ],
     [
@@ -2445,10 +2445,9 @@
      ]
     ]
    ],
-   "night_key": "2026-12-03",
+   "night_key": "2026-12-04",
    "tag": "t-lastnight",
-   "after": "nothing for Tom: end",
-   "done": "2026-12-03"
+   "after": "nothing for Tom: end"
   },
   {
    "id": "c-night-clean",
@@ -13391,17 +13390,22 @@
     {
      "d": "2026-12-04",
      "t": "Tom answered in the chat (12-04 09:54): N1 (b) the new 3-rank titles always show and recorded lines play only where they are generic or fitting, a line that names a cut move or food is skipped; N2 (a) every Super Tag Team hits all foes at 70%; N3 (a) stand-ins, nothing waits on a clip; N4 (a) the Attack Extension replaces the toppers and finishers; N5 (b) the extension goes to the Set-Up partner in the 12 pairs (A, B, A); N6 (a) #02 uses solo stand-ins until one test passes; N7 (a) Tag Team 4.0 s, Super Tag Team 7.0 s and up to 10.0 s at Bond III. Written into the spec (section 0.5, 5.1, 5.2, 5.2a, 5.3, 5.4, 6, 7.4). Stage E card is written by the Stage D session from spec section 6; no board card waits on this one."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "The note was handed to Claude on card c-note-combos-calls."
     }
    ],
    "answer": "Answered all seven in chat: N1 b, N2 a, N3 a, N4 a, N5 b, N6 a, N7 a",
    "note": "Tom (12-04 09:54): locked answers for N1 to N7 sent in the chat. N1 (b) and N5 (b) differ from the recommendation; N2, N3, N4, N6, N7 are (a). His words are copied word for word in claude/battle-spec-v12.1.md section 0.5.",
-   "done": "2026-12-04"
+   "done": "2026-12-04",
+   "note_seen": true
   },
   {
    "id": "c-v12ledger",
    "tag": "v12ledger",
    "lane": "claude",
-   "col": "wait",
+   "col": "done",
    "theme": "Battle System",
    "night": false,
    "title": "Battle v12.1 Stage C: list, Extra Vibes Picker, stars, forks",
@@ -13411,7 +13415,7 @@
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukEZa4TnHopt2REwVoc",
+    "url": "https://claude.ai/code/session_01RXeukDPKz1uW6kB1U1nqTQ",
     "opening": "not started"
    },
    "prompt": {
@@ -13435,9 +13439,17 @@
     {
      "d": "2026-12-04",
      "t": "Built as build v12ledger. Route of Stage D checked against claude/handoff-rules.md: row C (the Pin slot, the Scrapbook page and the win counter are designed in the session; the 20 passives are written in spec section 3), Sonnet 5.5, and xhigh effort (a change across gear data, the loadout and save format, the drop and shop rules, a new menu page, Rose Mode and 20 rule checks, so one missed interaction is rework across the game; the effort table's xhigh row). Board START runs only Sonnet 5.5 at medium, so c-v12pins is not auto: the Tom card t-start-v12pins holds the exact text."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as v12ledger: Battle spec v12.1 Stage C: the move list with MAIN and MINOR, the Extra Vibes Picker, two stars at Rank 3, the 240 fork paths, the new Casual Mode and one counter badge"
     }
    ],
-   "waiting_on": "tom"
+   "done": "2026-12-04"
   },
   {
    "id": "t-start-v12ledger",
@@ -13501,7 +13513,7 @@
    "id": "c-v12pins",
    "tag": "v12pins",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle System",
    "night": false,
    "title": "Battle v12.1 Stage D: Pins on the signature items",
@@ -13511,7 +13523,7 @@
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukCkiE6peZq4zomJkzb",
     "opening": "not started"
    },
    "prompt": {
@@ -13527,9 +13539,12 @@
     {
      "d": "2026-12-04",
      "t": "Added by the v12ledger session (last part of Stage C), as spec section 6 and Tom's chain (12-03: \"C goes right into D and then E\") ask. Route checked against claude/handoff-rules.md: row C and xhigh effort, as Stage C. Board START runs only Sonnet 5.5 at medium, so this card is not auto: Tom's card t-start-v12pins holds the text and the steps."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started: the conversation claimed this card."
     }
-   ],
-   "waiting_on": "tom"
+   ]
   },
   {
    "id": "t-start-v12pins",
@@ -13561,7 +13576,7 @@
    "id": "c-reservecard1",
    "tag": "reservecard1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "title": "Wire Tom's Reserve Card Flex from his new video bundle",
    "next": "Replace Lounge Pass Flex's single clip with the 7-state Reserve Card Flex timeline (3.80 s) from Tom's zip. Needs the zip attached to the new conversation.",
@@ -13569,7 +13584,7 @@
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukGS79iYv5MZG6qz36J",
+    "url": "https://claude.ai/code/session_01RXeukFvHWtpr8P79HQjgXN",
     "opening": "\"Assess the change below and tell me what subsequent actions we need to do\""
    },
    "history": [
@@ -13580,6 +13595,10 @@
     {
      "d": "2026-12-04",
      "t": "Order: Zone One Blockade (c-zoneone1) waits for this card to be Done, because it reuses the magenta keying, the pinhole test and the lip-sync step built here."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -13597,7 +13616,7 @@
    "id": "c-guardfps1",
    "tag": "guardfps1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Guard uploads at 24 pictures a second cut properly",
    "next": "Shipped the fix. Tom re-uploads his two guard videos once the build is live; nothing else for a session to do.",
@@ -13612,6 +13631,10 @@
     {
      "d": "2026-12-04",
      "t": "Tom: \"That check is stupid because the guard animation was fine\". Cause found: the guard marks were counted at 30 pictures a second but his upload is 24, so the baker ran past the last picture and the page said \"The video hardly moves.\" Fix: recipe.py bake_args scales a guard's marks by the video's own picture rate. His guard take 4 now cuts to 34 pictures here."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as guardfps1: a guard video from a 24 pictures a second camera cuts instead of failing"
     }
    ],
    "after": "t-guardfps1-upload",
@@ -13623,7 +13646,8 @@
     "model": "Claude Sonnet 5.5 (row C: one small change in the take baker, tests catch a miss)",
     "effort": "medium (the cause is known and the change is one line)",
     "text": "Read CLAUDE.md and card c-guardfps1 in data/board.json. Check that bake_args in tools/guidegen/recipe.py scales a guard's marks by fps / FPS, run python3 -I tools/guidegen/take_test.py and worker_test.py, and close the card. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-04"
   },
   {
    "id": "t-guardfps1-upload",
@@ -13652,7 +13676,7 @@
    "id": "c-zoneone1",
    "tag": "zoneone1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "title": "Wire Tom's Zone One Blockade from his new video bundle",
    "next": "Replace Zone One Blockade's single clip with the 5.00 s, 6-segment timeline from Tom's zip. Start it only after c-reservecard1 is Done. Needs the zip attached to the new conversation.",
@@ -13660,13 +13684,17 @@
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukGS79iYv5MZG6qz36J",
+    "url": "https://claude.ai/code/session_01RXeukGeXu",
     "opening": "\"Okay, now I think I need a prompt for this one\""
    },
    "history": [
     {
      "d": "2026-12-04",
      "t": "Tom: \"Wire Tom Move #2 (tom-ff-skill1 - Zone One Blockade, Frequent Flier Skill 1, Exact 5.00s Runtime) into Battle 3 Canvas / Battle Lab ... report whether the 1.98s - 2.10s crossfade completely hides the 02 -> 03 hand-outline transition.\" Checked against the bundle and repo: frame counts and the 5.00 s sum are right (0.55+0.67+0.88+1.35+0.90+0.65); prop and foot lines measure 795 to 1099 and 1098; the registry tom_vibe_obj_ff does not exist (the stage object tom/carryon does); the order hides only the forward 02 to 03 join, the reverse join at 3.45 needs the same fade; it reuses c-reservecard1's keying, pinhole test and lip-sync step."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -13680,6 +13708,129 @@
     "effort": "high (large and uncertain, but one session can hold the whole problem)",
     "text": "Read CLAUDE.md and card c-zoneone1 in data/board.json. Card c-reservecard1 (Reserve Card Flex) must be Done first because this move reuses what it built (the magenta .mov keying and pinhole test, the lip-sync step, the layered assembly); if it is not Done, write the history line ended without shipping saying so and stop. Your first push is the commit board: start c-zoneone1. Tom attached tom-ff-skill1-zone-one-blockade-bundle.zip to this message (720x1280, 24 fps: 01-guard-plant 16 pictures 0.667 s, 02-palm-block 21 pictures 0.875 s, both as lossless #FF00FF .mov/.mkv and transparent .webm; stills 03-frame-b-hold, 04-frame-b-talk-hold and 05-carryon-roller as magenta and transparent PNG). Wire Tom's Frequent Flier Skill 1, Zone One Blockade (move id zone_one_blockade, data/moves/move-zone-one-blockade.json, B3_SKILLS in data/b3-kit-tom.js), as an assembly of exactly 5.00 s (5000 ms; the First skill limit is 5 s) in docs/MOVE_FILES.md format, replacing its single tom_blockade clip. Same format rule as c-reservecard1: key the magenta .mov with tools/clip-bake/bake_clip.py, never through H.264 or MP4; the webm path is not used. Also bake the three stills from the MAGENTA PNGs through the same key, not from the transparent PNGs, so the clip's last picture and still 03 get the same edge treatment (that decides whether the seam in state 3 shows). Timeline: (1) 0.00 to 0.55 idle to run: tom run cycle sliding to the forward guard position in front of the ally (use the closest existing timing.approach mode and say in one line which). (2) 0.55 to 1.22: 01-guard-plant at 1.0x; stage object tom/carryon (the 05 roller) glides in on the ground line, ease-out caster roll, drawn directly behind Tom's near fist, so that its top handle (picture y 795) meets Tom's grip at 1.22 and its wheels (picture y 1099) sit on Tom's foot line (picture y 1098); use the measured pixels of the baked pictures, not the order's 794, 1098 and 1100. (3) 1.22 to 2.10: 02-palm-block at 1.0x; impact beat at 1.64 (picture 10 of 21): roller snaps 18 px toward Tom's front with a 2.5 degree rock-and-settle spring and a small wheel-scuff puff on the floor, 90 ms hit-stop, 6 px crisp horizontal screen shake, a short vertical gold ZONE 1 stanchion shimmer in front of Tom's palm, and the target's existing knock reaction. Seam: from 1.98 to 2.10 (the last 3 pictures of 02) fade still 03-frame-b-hold from 0 to 1 over it and drop 02 at 2.10. (4) 2.10 to 3.45: hold on 03; swap to 04-frame-b-talk-hold in these windows while the line Zone One on-ly. plays: 2.20 to 2.38 Zone, 2.46 to 2.64 One, 2.74 to 2.92 on-, 2.98 to 3.16 ly, closed 03 everywhere else; when a baked clip of the line exists, drive the swaps from its amplitude envelope (built in c-reservecard1) and use these windows only for speech synthesis; at 2.35 pop the status callout WARD UP (2T). (5) 3.45 to 4.35: 02 reversed at 1.75x (3.45 to 3.95), then 01 reversed at 1.67x (3.95 to 4.35); the roller rolls back toward Tom's trailing side from 3.55 to 4.20, alpha 1 to 0 over the last 150 ms. (6) 4.35 to 5.00: run back (return slide 4.35 to 4.88), then lock onto the Tom battle idle (the repo's idle video, not any name from the order) at 4.88 with no pop. Decisions already made, do not ask Tom: (a) the order only blends 02 into 03 going forward; going into the reverse stow at 3.45 the same hand-outline jump happens the other way, so apply the mirror fade (03 to 02-last, 3.45 to 3.57) so the join at the start of the reverse is hidden the same way; (b) the order's register tom_vibe_obj_ff does not exist in the repo: register the roller as the stage object tom/carryon in the move's stage.objects (replacing the old carry-on art, purge the old picture, entry and prompt file stage-tom-carryon per the purge rule) so any later Tom move or combo can point at tom/carryon; invent no registry; (c) keep the move's existing lasting ward (while zone_one the bag stands in front and flies at the attacker with PLEASE WAIT TO BE CALLED) but with the new art; (d) the move has hits 0 and noHit, and the order's target reaction is a picture only: use the existing foe knock reaction, change no rules, and if the rules give no -1 Composure show no such text and say so on the card; if the status zone_one does not last 2 turns say what it lasts and change nothing; (e) the spoken line Zone One on-ly. is new: find the move's current line first (data/lines.js, data/voice/tom.js), add the new text to data/lines.js (never edit a baked line), run python3 tools/clip-audit/unused_voice.py and purge the old line, and add one Tom card with ask voice (voices key for the new line) so he can press Generate; (f) 02 plays 21 pictures at 24 fps from 1.22 and ends exactly at 2.10, so every state boundary is on a picture. Checks before pushing: the pinhole test from c-reservecard1 on all 37 clip pictures and the three stills (report the grey jeans on their own); a timeline test asserting the six segments start and end at the seconds above and the total is 5000 ms; contact sheet of every state boundary in portrait and landscape; the roller's handle meets the grip at 1.22 and its wheels sit on the foot line (measure it and look at frame crops at 3x); packed clip sizes reported. The deliverable question, answered in docs/CHANGES.md and in your reply, is whether the 1.98 to 2.10 fade completely hides the 02 to 03 hand-outline join: measure it (the largest change in the ink outline of the upright hand between consecutive blended pictures against the normal picture to picture change inside 02, and the same for the reverse join at 3.45), look at crops at 3x, and answer yes or no with the numbers. Confirm the move plays at exactly 5.00 s in ADMIN > BATTLE LAB > NEW BATTLE (and in Battle Guide > Animations > Tom > Zone One Blockade). Run python3 tools/smoke.py (engine and clip files change), add one Tom play card (ask play, with a jump to a fight where Tom uses the move) as this card's after, write the docs/CHANGES.md heading zoneone1, then python3 tools/ship.py zoneone1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "b-board-reservecard",
+   "tag": "board-reservecard",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-04",
+   "theme": "Game Shell",
+   "title": "New card for Tom's Reserve Card Flex video bundle",
+   "next": "Done: New card for Tom's Reserve Card Flex video bundle",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGS79iYv5MZG6qz36J",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as board-reservecard. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04"
+  },
+  {
+   "id": "b-guideuse-47446814763",
+   "tag": "guideuse-47446814763",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-04",
+   "theme": "Battle System",
+   "title": "Dodge (tom), Getting hit (tom), Idle (standing and breathing) (tom), Knocked out (tom), Running in (tom), Victory (tom) now plays a video ch",
+   "next": "Done: Dodge (tom), Getting hit (tom), Idle (standing and breathing) (tom), Knocked out (tom), Running in (tom), Victory (tom) now plays a video chosen in the Battle Guide",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as guideuse-47446814763. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04"
+  },
+  {
+   "id": "b-board-zoneone",
+   "tag": "board-zoneone",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-04",
+   "theme": "Game Shell",
+   "title": "New card for Tom's Zone One Blockade video bundle",
+   "next": "Done: New card for Tom's Zone One Blockade video bundle",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGS79iYv5MZG6qz36J",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as board-zoneone. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04"
+  },
+  {
+   "id": "b-board-notenext1",
+   "tag": "board-notenext1",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-04",
+   "theme": "Tools",
+   "title": "board-sync works again: the note card it makes now has its next step",
+   "next": "Done: board-sync works again: the note card it makes now has its next step",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGeXu",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as board-notenext1. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04"
+  },
+  {
+   "id": "c-note-combos-calls",
+   "tag": "note-combos-calls",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle System",
+   "title": "Your note on: Combos spec: 7 calls before Stage E is written",
+   "next": "You left a note when you finished \"Combos spec: 7 calls before Stage E is written\": Tom (12-04 09:54): locked answers for N1 to N7 sent in the chat. N1 (b) and N5 (b) differ from the recommendation; N2, N3, N4, N6, N7 are (a). His words are copied word for word in claude/battle-spec-",
+   "prompt": {
+    "what": "Reads the note you left on a finished card and acts on it or answers it.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are in the note and the card history)",
+    "effort": "medium (one small piece of work)",
+    "text": "Read claude/handoff-rules.md. Tom left a note on board card t-combos-calls (Combos spec: 7 calls before Stage E is written) when he finished it: Tom (12-04 09:54): locked answers for N1 to N7 sent in the chat. N1 (b) and N5 (b) differ from the recommendation; N2, N3, N4, N6, N7 are (a). His words are copied word for word in claude/battle-spec-v12.1.md section 0.5.. Read that card's history in data/board.json, work out what the note asks for, do it or rewrite this card for the next session, and tell Tom what you did. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Added by board-sync: Tom finished \"Combos spec: 7 calls before Stage E is written\" with a note and the card blocks nothing."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04"
   }
  ],
  "sessions": [
@@ -13709,6 +13860,79 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGeXu",
+   "title": "Wire Tom's Zone One Blockade from his new video bundle",
+   "first": "2026-12-04T16:13:09-08:00",
+   "last": "2026-12-04T16:20:05-08:00",
+   "tags": [
+    "board-notenext1"
+   ],
+   "cards": [
+    "c-zoneone1",
+    "b-board-notenext1"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGS79iYv5MZG6qz36J",
+   "title": "Wire Tom's Reserve Card Flex from his new video bundle",
+   "first": "2026-12-04T15:27:19-08:00",
+   "last": "2026-12-04T16:06:12-08:00",
+   "tags": [
+    "board-reservecard",
+    "board-zoneone"
+   ],
+   "cards": [
+    "c-reservecard1",
+    "b-board-reservecard",
+    "c-zoneone1",
+    "b-board-zoneone"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukDFmxer5R8WfN5z21g",
+   "title": "Guard uploads at 24 pictures a second cut properly",
+   "first": "2026-12-04T15:44:23-08:00",
+   "last": "2026-12-04T15:45:07-08:00",
+   "tags": [
+    "guardfps1"
+   ],
+   "cards": [
+    "c-guardfps1"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukFvHWtpr8P79HQjgXN",
+   "title": "Wire Tom's Reserve Card Flex from his new video bundle",
+   "first": "2026-12-04T15:33:03-08:00",
+   "last": "2026-12-04T15:33:03-08:00",
+   "tags": [],
+   "cards": [
+    "c-reservecard1"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukCkiE6peZq4zomJkzb",
+   "title": "Battle v12.1 Stage D: Pins on the signature items",
+   "first": "2026-12-04T15:16:21-08:00",
+   "last": "2026-12-04T15:16:21-08:00",
+   "tags": [],
+   "cards": [
+    "c-v12pins"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukD7pDgm84X6nyzDgsb",
+   "title": "Battle v12.1 Stage C: list, Extra Vibes Picker, stars, forks",
+   "first": "2026-12-04T15:11:19-08:00",
+   "last": "2026-12-04T15:11:52-08:00",
+   "tags": [
+    "v12ledger"
+   ],
+   "cards": [
+    "c-v12ledger"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukESB4689sC3PqDZff3",
    "title": "Battle screen: Amy, Justin, Olivia, Boppy drawn too small",
    "first": "2026-12-04T15:05:21Z",
@@ -13721,6 +13945,30 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukDPKz1uW6kB1U1nqTQ",
+   "title": "Battle v12.1 Stage C: list, Extra Vibes Picker, stars, forks",
+   "first": "2026-12-04T11:09:01-08:00",
+   "last": "2026-12-04T11:09:01-08:00",
+   "tags": [],
+   "cards": [
+    "c-v12ledger"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukDT3cShmnFzNLx3UeA",
+   "title": "Battle combos: ingest the new combos spec into the stages",
+   "first": "2026-12-04T07:34:01-08:00",
+   "last": "2026-12-04T10:52:48-08:00",
+   "tags": [
+    "board-combocalls",
+    "board-pickername"
+   ],
+   "cards": [
+    "c-combos-ingest",
+    "c-v12kits"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukH9BCL129JtkX37SAL",
    "title": "Battle v12.1 Stage A last part: Amy, Justin, Olivia",
    "first": "2026-12-04T06:44:01-08:00",
@@ -13729,17 +13977,6 @@
     "v12kits"
    ],
    "cards": [
-    "c-v12kits"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDT3cShmnFzNLx3UeA",
-   "title": "Battle combos: ingest the new combos spec into the stages",
-   "first": "2026-12-04T07:34:01-08:00",
-   "last": "2026-12-04T07:34:01-08:00",
-   "tags": [],
-   "cards": [
-    "c-combos-ingest",
     "c-v12kits"
    ]
   },
@@ -19838,738 +20075,6 @@
    "cards": [
     "c-fix-keysecrets2-try-5"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFzARn9vLzhxvD8GmY",
-   "title": "Merge 2 new voice takes",
-   "first": "2026-11-21T00:07:30Z",
-   "last": "2026-11-21T00:07:30Z",
-   "tags": [
-    "takes-2026-11-20b"
-   ],
-   "cards": [
-    "c-takes-56fb01",
-    "c-takes-987c82"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHJeCgoaH585hZBtik",
-   "title": "Move the Project docs into the repo (Project is 97% full)",
-   "first": "2026-11-20T23:22:37-08:00",
-   "last": "2026-11-21T00:01:21-08:00",
-   "tags": [
-    "projclean1f",
-    "projclean1"
-   ],
-   "cards": [
-    "c-projclean"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDpgN44Gv34Chmyg4V",
-   "title": "Fix: Make and approve 18 item picture sheets (288",
-   "first": "2026-11-20T23:35:37-08:00",
-   "last": "2026-11-20T23:56:20-08:00",
-   "tags": [
-    "fix-itembannerart-pics-3",
-    "board-itemart-refs"
-   ],
-   "cards": [
-    "c-fix-itembannerart-pics-3",
-    "c-itemart-refs"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEFveyJjLzGjhxUQUA",
-   "title": "Fix: Play chapter 1 and watch people listen",
-   "first": "2026-11-20T23:54:00Z",
-   "last": "2026-11-20T23:55:18Z",
-   "tags": [
-    "fix-listen1-play"
-   ],
-   "cards": [
-    "c-fix-listen1-play"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFeUGJNd3JxnfEJ18k",
-   "title": "Fix: Try GENERATE VIDEO on one clip",
-   "first": "2026-11-20T23:54:46Z",
-   "last": "2026-11-20T23:54:46Z",
-   "tags": [
-    "fix-keysecrets2-try-4"
-   ],
-   "cards": [
-    "c-fix-keysecrets2-try-4"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDsC4h8a7k5HsZNDTs",
-   "title": "Battle system stage 15: chapter 1 story switch",
-   "first": "2026-11-20T23:38:10-08:00",
-   "last": "2026-11-20T23:38:10-08:00",
-   "tags": [],
-   "cards": [
-    "c-b3s15"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHDMDjx8dfDTwZjaC6",
-   "title": "Boppy's unimpressed pose still wears the old Big Fish cap",
-   "first": "2026-11-20T23:29:13-08:00",
-   "last": "2026-11-20T23:37:57-08:00",
-   "tags": [
-    "boppy-bigfisha",
-    "board-boppy-bigfish"
-   ],
-   "cards": [
-    "c-boppy-bigfish"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFByJyxLbrgovhZzou",
-   "title": "Move the Project docs into the repo (Project is 97% full)",
-   "first": "2026-11-20T21:40:01-08:00",
-   "last": "2026-11-20T23:15:06-08:00",
-   "tags": [
-    "projclean1a",
-    "projclean1b",
-    "projclean2a",
-    "projclean2b",
-    "projclean1c",
-    "projclean1d",
-    "projclean1e"
-   ],
-   "cards": [
-    "c-projclean",
-    "b-projclean2a",
-    "b-projclean2b"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDmYMf6wjBdJVho9Gf",
-   "title": "Balance pass follow-up: Rank 2 and Rank 5 check",
-   "first": "2026-11-20T21:51:25-08:00",
-   "last": "2026-11-20T23:13:36-08:00",
-   "tags": [
-    "b3s14b",
-    "board-b3s15"
-   ],
-   "cards": [
-    "c-b3s14b",
-    "c-b3s14",
-    "c-b3s15"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCpdcFMZWaA7mYZvLA",
-   "title": "Fix: Try GENERATE VIDEO on one clip",
-   "first": "2026-11-20T23:11:58Z",
-   "last": "2026-11-20T23:11:58Z",
-   "tags": [
-    "fix-keysecrets2-try-3"
-   ],
-   "cards": [
-    "c-fix-keysecrets2-try-3"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEDERsWxc2T9srXWo7",
-   "title": "Fix the report backlog (22 open)",
-   "first": "2026-11-20T22:55:38Z",
-   "last": "2026-11-20T23:04:02Z",
-   "tags": [
-    "reports-2026-11-20b"
-   ],
-   "cards": [
-    "c-reports-5",
-    "c-reports-2",
-    "c-reports-3",
-    "c-reports-4"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCf5dxEs5Zj4xH87pM",
-   "title": "Fix: Try GENERATE VIDEO on one clip",
-   "first": "2026-11-20T22:55:41Z",
-   "last": "2026-11-20T22:55:51Z",
-   "tags": [
-    "fix-keysecrets2-try-2"
-   ],
-   "cards": [
-    "c-fix-keysecrets2-try-2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukELMZXjj5p7XhpH4Rn",
-   "title": "Fix: Try GENERATE VIDEO on one clip",
-   "first": "2026-11-20T22:01:15Z",
-   "last": "2026-11-20T22:01:46Z",
-   "tags": [
-    "fix-keysecrets2-try"
-   ],
-   "cards": [
-    "c-fix-keysecrets2-try"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGhbJajd4cUkbJiFVv",
-   "title": "Art Library videos through repo secrets",
-   "first": "2026-11-20T21:26:18Z",
-   "last": "2026-11-20T21:51:06Z",
-   "tags": [
-    "keysecrets2"
-   ],
-   "cards": [
-    "c-keysecrets2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCYMKUG2mJbWxJECYC",
-   "title": "Purge Rhubarb Crisp from the game everywhere",
-   "first": "2026-11-20T21:22:44Z",
-   "last": "2026-11-20T21:35:44Z",
-   "tags": [
-    "gem-pillar-rhubarb"
-   ],
-   "cards": [
-    "c-gem-pillar-rhubarb"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCe4s7AKboq4xirQLv",
-   "title": "Music makes through repo secrets",
-   "first": "2026-11-20T21:29:43Z",
-   "last": "2026-11-20T21:33:16Z",
-   "tags": [
-    "keysecrets4"
-   ],
-   "cards": [
-    "c-keysecrets4"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCfB6Lgq1Cpqbxxyo9",
-   "title": "Type the welcome page change you want",
-   "first": "2026-11-20T21:31:38Z",
-   "last": "2026-11-20T21:31:38Z",
-   "tags": [],
-   "cards": [
-    "t-welcomepage-request"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCdmkaZuGaBZcvcTNq",
-   "title": "Merge 2 new voice takes",
-   "first": "2026-11-20T21:25:47Z",
-   "last": "2026-11-20T21:26:12Z",
-   "tags": [
-    "takes-2026-11-20"
-   ],
-   "cards": [
-    "c-takes-987c82",
-    "c-takes-56fb01"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFxcAPTykx1Dr76QGY",
-   "title": "Battle system stage 12: bestiary chapters 5 to 7 and bosses",
-   "first": "2026-11-20T21:20:00Z",
-   "last": "2026-11-20T21:20:00Z",
-   "tags": [],
-   "cards": [
-    "c-b3s12"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukE1egNAF5Bcb9RuE5E",
-   "title": "Make card prompts use the wording the repo check accepts",
-   "first": "2026-11-20T20:58:35Z",
-   "last": "2026-11-20T20:58:35Z",
-   "tags": [
-    "permwording1"
-   ],
-   "cards": [
-    "c-permwording1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGKsqbybZat369d8fU",
-   "title": "Battle system stage 13: bestiary chapters 8 to 10, bonus",
-   "first": "2026-11-20T19:03:50-08:00",
-   "last": "2026-11-20T20:56:03-08:00",
-   "tags": [
-    "b3s13a",
-    "b3s13b",
-    "b3s13c",
-    "b3s13"
-   ],
-   "cards": [
-    "c-b3s13"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCs6STg2FTuGLCNgc4",
-   "title": "Make and check every chapter 1 battle video",
-   "first": "2026-11-20T17:37:42-08:00",
-   "last": "2026-11-20T20:43:47-08:00",
-   "tags": [
-    "wanch1a",
-    "wanch1b",
-    "wanch1c",
-    "wanch1d",
-    "wanch1e",
-    "wanch1f",
-    "wanch1g",
-    "wanch1h",
-    "wanch1"
-   ],
-   "cards": [
-    "c-wanch1",
-    "c-wanch2",
-    "t-wanch1-watch"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCnimLJ8v3hBYtoU3c",
-   "title": "Boppy's cap lettering is mirrored on his shocked art",
-   "first": "2026-11-20T19:28:44-08:00",
-   "last": "2026-11-20T20:12:33-08:00",
-   "tags": [
-    "qa-bug12c"
-   ],
-   "cards": [
-    "c-qa-bug12c",
-    "c-qa-bug12"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukD5FwA82cZJTQom5TT",
-   "title": "Item banners as JRPG item definitions",
-   "first": "2026-11-20T19:18:42-08:00",
-   "last": "2026-11-20T20:08:21-08:00",
-   "tags": [
-    "itemdef1",
-    "itemdef-css"
-   ],
-   "cards": [
-    "c-itemdef1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFVfSKr5GPp8cLJbDZ",
-   "title": "Install the listening poses",
-   "first": "2026-11-20T19:40:48Z",
-   "last": "2026-11-20T20:06:54Z",
-   "tags": [
-    "listen1"
-   ],
-   "cards": [
-    "c-listen1-install"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukE5CVoXbNDax28aKv1",
-   "title": "Fix: Make and approve 6 gate pictures (Amy's door, open",
-   "first": "2026-11-20T19:35:42-08:00",
-   "last": "2026-11-20T20:02:22-08:00",
-   "tags": [
-    "fix-gatelayer-pics-2a",
-    "fix-gatelayer-pics-2b",
-    "fix-gatelayer-pics-2"
-   ],
-   "cards": [
-    "c-fix-gatelayer-pics-2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEcSSNUR3b4McSpsKS",
-   "title": "Big One asks about a folding chair; the spot has a bench",
-   "first": "2026-11-20T19:28:37-08:00",
-   "last": "2026-11-20T19:59:52-08:00",
-   "tags": [
-    "qa-coh03"
-   ],
-   "cards": [
-    "c-qa-coh03"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFFqUo38kGY8K14nh9",
-   "title": "Fix: Make and approve 18 item picture sheets (288",
-   "first": "2026-11-20T19:27:52-08:00",
-   "last": "2026-11-20T19:56:56-08:00",
-   "tags": [
-    "fix-itembannerart-pics-2"
-   ],
-   "cards": [
-    "c-fix-itembannerart-pics-2",
-    "t-itembannerart-pics"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGoQZ4t9cFsFpscQxs",
-   "title": "Grump Hollow fights show a town pond with a steeple",
-   "first": "2026-11-20T19:27:12-08:00",
-   "last": "2026-11-20T19:52:14-08:00",
-   "tags": [
-    "qa-coh05"
-   ],
-   "cards": [
-    "c-qa-coh05"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFNkCr1k6xT3RqhfT1",
-   "title": "Fix the report backlog (1 open)",
-   "first": "2026-11-20T19:44:58Z",
-   "last": "2026-11-20T19:44:58Z",
-   "tags": [],
-   "cards": [
-    "c-reports-5"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFPqwb1ZYQTWSoJnuP",
-   "title": "Build history redesign 3: archive, search and its own page",
-   "first": "2026-11-20T19:13:47Z",
-   "last": "2026-11-20T19:29:01Z",
-   "tags": [
-    "builds3"
-   ],
-   "cards": [
-    "c-builds3"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFpmswtfed1tngHAER",
-   "title": "Fix: Look at the QA results on a real pictures card",
-   "first": "2026-11-20T18:58:03-08:00",
-   "last": "2026-11-20T19:24:44-08:00",
-   "tags": [
-    "fix-artgen2look"
-   ],
-   "cards": [
-    "c-fix-artgen2look"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGqHgJ",
-   "title": "Board only: cards from the second chapter 1 QA report",
-   "first": "2026-11-20T19:12:28-08:00",
-   "last": "2026-11-20T19:15:15-08:00",
-   "tags": [
-    "board-qa2"
-   ],
-   "cards": [
-    "b-board-qa2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFugoiMUKnQaUUEhir",
-   "title": "Purge Rhubarb Crisp from the game everywhere",
-   "first": "2026-11-20T19:13:55Z",
-   "last": "2026-11-20T19:13:59Z",
-   "tags": [],
-   "cards": [
-    "c-gem-pillar-rhubarb",
-    "t-rhubarb-scope"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukExaQvGdnDirJdCBFw",
-   "title": "Build history redesign 2: statuses and what is pending",
-   "first": "2026-11-20T19:12:08Z",
-   "last": "2026-11-20T19:12:08Z",
-   "tags": [
-    "builds2"
-   ],
-   "cards": [
-    "c-builds2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCfzTbkBvgvEBi3CQt",
-   "title": "Cut chapter 2's dialogue by your chapter 1 lessons",
-   "first": "2026-11-20T18:36:01-08:00",
-   "last": "2026-11-20T19:09:14-08:00",
-   "tags": [
-    "board-voiceboard"
-   ],
-   "cards": [
-    "c-ch2lessons",
-    "c-voiceboard"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGcWDU2BzMyfE8qWxv",
-   "title": "Fix: Make and approve 18 item picture sheets (288",
-   "first": "2026-11-20T18:58:39-08:00",
-   "last": "2026-11-20T19:08:21-08:00",
-   "tags": [
-    "fix-itembannerart-pics"
-   ],
-   "cards": [
-    "c-fix-itembannerart-pics"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGaYe7UufYgejbmA1E",
-   "title": "board-audit1120: today's 167 builds all have cards; 22 no-build and duplicate cards marked retired so Shipped lists only real shipments",
-   "first": "2026-11-20T19:06:22-08:00",
-   "last": "2026-11-20T19:06:22-08:00",
-   "tags": [
-    "board-audit1120"
-   ],
-   "cards": []
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCXuJ3gjXrFd37Vn42",
-   "title": "Battle system stage 12: bestiary chapters 5 to 7 and bosses",
-   "first": "2026-11-20T17:27:52-08:00",
-   "last": "2026-11-20T19:01:55-08:00",
-   "tags": [
-    "b3s12a",
-    "b3s12b",
-    "b3s12"
-   ],
-   "cards": [
-    "c-b3s12"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFHUxGjPYqYd39CFN9",
-   "title": "Merge 8 Chapter 1 phone clips (Export pending clips)",
-   "first": "2026-11-20T18:50:56-08:00",
-   "last": "2026-11-20T18:58:58-08:00",
-   "tags": [
-    "ch1clips8"
-   ],
-   "cards": [
-    "c-ch1clips8"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFmQjEQBPFWqM9vS6h",
-   "title": "Fix: Look at the Effects page in Admin",
-   "first": "2026-11-20T18:58:01Z",
-   "last": "2026-11-20T18:58:28Z",
-   "tags": [
-    "fix-effectslook-3"
-   ],
-   "cards": [
-    "c-fix-effectslook-3"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukG5PxQccZYRRv3wYEz",
-   "title": "Fix: board saves fail once board.json passes 1 MB",
-   "first": "2026-11-20T17:48:44-08:00",
-   "last": "2026-11-20T18:26:03-08:00",
-   "tags": [
-    "bigboard1"
-   ],
-   "cards": [
-    "c-bigboard1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCZmu9BDyRxwTXwtHu",
-   "title": "Fix: Open the Battle Lab page on your home screen",
-   "first": "2026-11-20T18:17:47Z",
-   "last": "2026-11-20T18:20:47Z",
-   "tags": [
-    "fix-battlelabpagetry-3"
-   ],
-   "cards": [
-    "c-fix-battlelabpagetry-3"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGdRYLmrQ3KvdjxXB8",
-   "title": "Chapter 1 subtitles now match your new voice clips",
-   "first": "2026-11-20T17:34:21-08:00",
-   "last": "2026-11-20T18:16:35-08:00",
-   "tags": [
-    "idea-madelot"
-   ],
-   "cards": [
-    "c-idea-madelot"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEYKQ8AVWTjtj5CY9a",
-   "title": "Build the Grace guard video proof",
-   "first": "2026-11-20T12:41:05-08:00",
-   "last": "2026-11-20T18:16:06-08:00",
-   "tags": [
-    "wanproofa",
-    "wanproofb",
-    "wanproof",
-    "fix-wanproof-watch"
-   ],
-   "cards": [
-    "c-wanproof",
-    "c-fix-wanproof-watch",
-    "c-startfix",
-    "t-startfix-look",
-    "c-wanch1",
-    "c-wanidle",
-    "t-wanch1-fal",
-    "c-ch2lessons",
-    "c-ch3lessons"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDCjPdhWiTjqaKzKQt",
-   "title": "Fix: Look at the Effects page in Admin",
-   "first": "2026-11-20T18:16:02Z",
-   "last": "2026-11-20T18:16:02Z",
-   "tags": [
-    "fix-effectslook-2"
-   ],
-   "cards": [
-    "c-fix-effectslook-2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEEY5DfFUdRMybmFjx",
-   "title": "Fix the report backlog (3 open)",
-   "first": "2026-11-20T18:04:32Z",
-   "last": "2026-11-20T18:15:03Z",
-   "tags": [
-    "reports-2026-11-20"
-   ],
-   "cards": [
-    "c-reports-4",
-    "c-reports-2",
-    "c-reports-3"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEhdz3K8a1vVuo5v2g",
-   "title": "Fix: Open the Battle Lab page on your home screen",
-   "first": "2026-11-20T18:08:46Z",
-   "last": "2026-11-20T18:08:46Z",
-   "tags": [
-    "fix-battlelabpagetry-2"
-   ],
-   "cards": [
-    "c-fix-battlelabpagetry-2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGRvj5YBSMvPY8Zknj",
-   "title": "Run the Project clean-up inside the Project",
-   "first": "2026-11-20T18:04:42Z",
-   "last": "2026-11-20T18:05:09Z",
-   "tags": [],
-   "cards": [
-    "t-projclean-run"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHDKjTb9tfnY6bJ9uX",
-   "title": "Merge 2 new voice takes",
-   "first": "2026-11-20T18:04:14Z",
-   "last": "2026-11-20T18:04:22Z",
-   "tags": [
-    "board-takes"
-   ],
-   "cards": [
-    "c-takes-56fb01"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGvfNDsKG9zQ49DJge",
-   "title": "Fix: Make and approve 6 gate pictures (Amy's door, open",
-   "first": "2026-11-20T17:40:50-08:00",
-   "last": "2026-11-20T18:02:19-08:00",
-   "tags": [
-    "fix-gatelayer-pics"
-   ],
-   "cards": [
-    "c-fix-gatelayer-pics",
-    "t-gatelayer-pics",
-    "t-hollowtrail-play"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGjLjN9fGXpe6ZtFWw",
-   "title": "Painted pictures for the item gained banners",
-   "first": "2026-11-20T17:36:08-08:00",
-   "last": "2026-11-20T17:58:48-08:00",
-   "tags": [
-    "itembannerart1"
-   ],
-   "cards": [
-    "c-itembannerart1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEeg94gABBmqmKonrd",
-   "title": "Fix: Look at the Effects page in Admin",
-   "first": "2026-11-20T17:55:59Z",
-   "last": "2026-11-20T17:58:20Z",
-   "tags": [
-    "fix-effectslook"
-   ],
-   "cards": [
-    "c-fix-effectslook"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGLRLwqv73KbUgoYtz",
-   "title": "Fix: Open the Battle Lab page on your home screen",
-   "first": "2026-11-20T17:54:28Z",
-   "last": "2026-11-20T17:55:09Z",
-   "tags": [
-    "fix-battlelabpagetry"
-   ],
-   "cards": [
-    "c-fix-battlelabpagetry"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFEfHJ4Qb2GBqAXJFo",
-   "title": "Fix: Watch the new muffin theft in Deedee's kitchen",
-   "first": "2026-11-20T17:54:39Z",
-   "last": "2026-11-20T17:54:39Z",
-   "tags": [],
-   "cards": [
-    "c-fix-heist1play-5"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDzNmpsEQk5DXD5bJh",
-   "title": "Fix: Check the new welcome buttons and chapter list top",
-   "first": "2026-11-20T17:54:19Z",
-   "last": "2026-11-20T17:54:24Z",
-   "tags": [],
-   "cards": [
-    "c-fix-welcomepage-play"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEuenpkNF2iFcioPMr",
-   "title": "Move the Project docs into the repo (Project is 97% full)",
-   "first": "2026-11-20T17:48:03-08:00",
-   "last": "2026-11-20T17:48:03-08:00",
-   "tags": [],
-   "cards": [
-    "c-projclean"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukD7sCjzp3NJTWyxHVn",
-   "title": "Move the Project docs into the repo (Project is 97% full)",
-   "first": "2026-11-20T17:45:19Z",
-   "last": "2026-11-20T17:45:27Z",
-   "tags": [],
-   "cards": [
-    "c-projclean",
-    "t-projclean-run"
-   ]
   }
  ],
  "seen": {
@@ -20711,8 +20216,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "34ac4c239362f52e9d10667a1c828c84c354075e",
- "synced_at": "2026-12-04T17:44:29+00:00",
+ "synced": "9120dd3270335aed1309f79302dd2b3e5964da74",
+ "synced_at": "2026-12-05T00:21:02+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -20909,6 +20414,6 @@
     }
    ]
   },
-  "reported": "2026-12-03"
+  "reported": "2026-12-04"
  }
 }
