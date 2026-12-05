@@ -415,9 +415,10 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Super
   if(!hits.length) {
     const tg=head.tgts[0];
     const lp=vfx(.5*K);
-    if(foe) B3P.fa[src].hold=B3P.t+.5*K; else if(!b3cBodyClip(src,shape==='give'?'give':'cast')) B3P.body[src]={kind:'pose',f:shape==='give'?B3_BODY.give:B3_BODY.cast,t0:B3P.t,dur:.75*K};
+    // guardrise1 (Tom 12-04: "currently all characters are going into a give animation (an old frame) between idle and guard"): the Guard command plays no pose or clip of its own; the guard video's own rise is the move
+    if(foe) B3P.fa[src].hold=B3P.t+.5*K; else if(head.id!=='cmd_guard'&&!b3cBodyClip(src,shape==='give'?'give':'cast')) B3P.body[src]={kind:'pose',f:shape==='give'?B3_BODY.give:B3_BODY.cast,t0:B3P.t,dur:.75*K};
     if(tg&&tg!==src&&!lp) { const a=b3Spot(src),z=b3Spot(tg); B3P.fx.push({kind:'proj',x0:a.x,y0:a.y,x1:z.x,y1:z.y,color:fl.color,t0:B3P.t+.2*K,dur:.3*K,arc:40}); }
-    at(.5,()=>{ for(const b of late) b3Show(b); });
+    at(head.id==='cmd_guard'?.05:.5,()=>{ for(const b of late) b3Show(b); });
     finish(.6); return;
   }
   let t=.05;

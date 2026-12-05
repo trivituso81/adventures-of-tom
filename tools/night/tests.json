@@ -1437,6 +1437,12 @@
    "minutes": 2
   },
   {
+   "id": "guardrise_test",
+   "cmd": "python3 -I tools/guardrise_test.py",
+   "group": "g5",
+   "minutes": 1
+  },
+  {
    "id": "guardwin_test",
    "cmd": "python3 -I tools/guardwin_test.py",
    "group": "g5",
