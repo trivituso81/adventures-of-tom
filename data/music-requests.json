@@ -1,11 +1,3 @@
 {
- "requests": [
-  {
-   "id": "victory",
-   "prompt": "Short triumphant victory fanfare sting, 5 seconds, single musical phrase, 140 BPM, in D major, instrumental only. Bright trumpets play three quick repeated notes followed by a bold rising fanfare run, supported by French horns and a short rolling timpani crescendo, with sparkling glockenspiel runs and a cheeky little glockenspiel flourish just before the end. Resolves on one joyful full-orchestra final chord with crash cymbal that rings out and decays naturally into silence. Classic Japanese role-playing game battle victory jingle, celebratory, proud, a little playful. Live scoring stage recording, high-fidelity, warm analog mix, natural room warmth, no second phrase, no loop, no fade-out, no organs, no synthesizers, no MIDI timbres, no vocals. Instrumental only, no vocals. A short musical sting that starts immediately and ends cleanly on its final note. Rich, detailed, modern production. Family-friendly adventure game score.",
-   "len": 5,
-   "model": "music_v2_5",
-   "at": 1796458792942
-  }
- ]
+ "requests": []
 }
