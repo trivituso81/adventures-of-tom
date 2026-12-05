@@ -1,3 +1,7 @@
+## geminiff2 (2026-12-05): Gemini reviews Tom's own videos of the six Frequent Flier moves; nothing in the game changed
+
+Card c-geminiff2. Tom (11:31): "too much detail. i just want gemini to review a video i made of each animation and check that the duration of each ability is correct and that it matches the vision". One file, `claude/qa/gemini-video-review.md`, replaces the two long geminiff1 files (deleted). Full game test skipped (docs and board only).
+
 ## 2026-12-05 (6): Art Library bake, stage-tom-bagtan (`artbake1843`, made by the art-bake Action)
 
 - Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).

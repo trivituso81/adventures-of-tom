@@ -17832,6 +17832,10 @@
     {
      "d": "2026-12-05",
      "t": "Shipped as geminiff1: a visual bible and a live-web Gemini task for Tom's six Frequent Flier moves; nothing in the game changed"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Superseded by c-geminiff2: Tom wanted a short video review, not a live-web audit. Both files deleted."
     }
    ],
    "after": "t-geminiff1run",
@@ -17848,13 +17852,13 @@
   },
   {
    "id": "t-geminiff1run",
-   "title": "Run the Gemini audit of Frequent Flier",
+   "title": "Run the Gemini review of Frequent Flier videos",
    "theme": "Battle Animations",
    "lane": "tom",
    "col": "up",
    "ask": "setup",
    "fyi": true,
-   "next": "Open Gemini, attach claude/qa/tom-frequent-flier-visual-bible.md and claude/qa/gemini-task-tom-ff-visual-audit.md, and paste the one line from the c-geminiff1 reply. Bring the report back to a chat.",
+   "next": "Record each of the six moves in the Battle Lab, open Gemini, attach the videos and claude/qa/gemini-video-review.md, and paste the message at the top of that file. Bring the table back to a chat.",
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05",
@@ -17862,6 +17866,10 @@
     {
      "d": "2026-12-05",
      "t": "Created by the geminiff1 session (card c-geminiff1)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Retargeted to the short video review (c-geminiff2)."
     }
    ]
   },
@@ -17925,6 +17933,40 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-geminiff2",
+   "tag": "geminiff2",
+   "lane": "claude",
+   "col": "done",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Gemini reviews Tom's recorded Frequent Flier videos",
+   "next": "Done: one short file, claude/qa/gemini-video-review.md (paste message plus target length and intended animation of the six moves). It replaces the two long live-web files of c-geminiff1, which are deleted. Your step: t-geminiff1run.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "after": "t-geminiff1run",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukHHZiLBE9NUb5BS1s8",
+    "opening": "\"too much detail. i just want gemini to review a video i made of each animation and check that the duration of each ability is correct\""
+   },
+   "prompt": {
+    "what": "Revises the Gemini review file if Tom's results show it misses something.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium",
+    "text": "Read CLAUDE.md and claude/qa/gemini-video-review.md. Revise it from the Gemini report Tom pastes. Change no game file. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom: too much detail; he records the videos and Gemini checks duration and match to the vision. Replaced the two long files with one short one."
+    }
+   ],
+   "done": "2026-12-05"
   }
  ],
  "sessions": [
