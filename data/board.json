@@ -16937,6 +16937,41 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
+   "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
+   "first": "2026-12-04T17:42:36-08:00",
+   "last": "2026-12-05T02:22:54-08:00",
+   "tags": [
+    "studiopilot1a",
+    "studiopilot1b",
+    "studiopilot1c",
+    "studiopilot1d",
+    "studiopilot1e",
+    "studiopilot1f",
+    "studiopilot1g",
+    "studiopilot1h",
+    "studiopilot1i",
+    "studiopilot1j",
+    "studiopilot1k",
+    "studiopilot1l",
+    "studiopilot1m",
+    "studiopilot1n",
+    "studiopilot1o",
+    "studiopilot1p",
+    "studiopilot1q",
+    "studiopilot1r",
+    "studiopilot1s",
+    "studiopilot1t",
+    "studiopilot1u",
+    "studiopilot1",
+    "studiopilot1v"
+   ],
+   "cards": [
+    "c-studiopilot1",
+    "t-bagbashvoice"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGNwe6DDodwmKM7YCj",
    "title": "Guard idle loop between the guard rise and lowering",
    "first": "2026-12-05T02:05:34-08:00",
@@ -17133,40 +17168,6 @@
     "b-board-tomguard",
     "c-guardtom1",
     "b-guardtom2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
-   "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
-   "first": "2026-12-04T17:42:36-08:00",
-   "last": "2026-12-04T23:23:56-08:00",
-   "tags": [
-    "studiopilot1a",
-    "studiopilot1b",
-    "studiopilot1c",
-    "studiopilot1d",
-    "studiopilot1e",
-    "studiopilot1f",
-    "studiopilot1g",
-    "studiopilot1h",
-    "studiopilot1i",
-    "studiopilot1j",
-    "studiopilot1k",
-    "studiopilot1l",
-    "studiopilot1m",
-    "studiopilot1n",
-    "studiopilot1o",
-    "studiopilot1p",
-    "studiopilot1q",
-    "studiopilot1r",
-    "studiopilot1s",
-    "studiopilot1t",
-    "studiopilot1u",
-    "studiopilot1"
-   ],
-   "cards": [
-    "c-studiopilot1",
-    "t-bagbashvoice"
    ]
   },
   {
@@ -23161,36 +23162,6 @@
     "c-anim-rose-lava-xftr",
     "c-wanch2"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFNpBVJJ5eFTao3VSz",
-   "title": "Board: fold and unfold the groups inside For you",
-   "first": "2026-11-21T10:05:51-08:00",
-   "last": "2026-11-21T10:13:52-08:00",
-   "tags": [
-    "boardsubfold1"
-   ],
-   "cards": [
-    "c-boardsubfold1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukF9WjVVKeeGBWGLkax",
-   "title": "Animation note: Grace, Dodge",
-   "first": "2026-11-21T09:15:53-08:00",
-   "last": "2026-11-21T10:12:34-08:00",
-   "tags": [
-    "anim-grace-give-q4es",
-    "anim-grace-squeeze-qxim",
-    "anim-grace-cubepop-tvik"
-   ],
-   "cards": [
-    "c-anim-grace-dodge-p7wh",
-    "c-anim-grace-give-q4es",
-    "c-anim-grace-squeeze-qxim",
-    "c-anim-grace-cubepop-tvik",
-    "c-wanch2"
-   ]
   }
  ],
  "seen": {
@@ -23340,8 +23311,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "8204c83a650d660b8300f8c9a72b3b3d82bf511c",
- "synced_at": "2026-12-05T10:11:42+00:00",
+ "synced": "d8d9109d1ba4daf1dc3842ad6cca14c4ac0a6d00",
+ "synced_at": "2026-12-05T10:23:09+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
