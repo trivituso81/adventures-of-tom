@@ -1,0 +1,709 @@
+{
+  "description": "Vibe emblems, chunky sticker style. Two white tintable layers per emblem on transparent canvas.",
+  "layers": [
+    {
+      "order": 1,
+      "suffix": "-body",
+      "tint": "#F3E6C8",
+      "note": "full silhouette incl. sticker border"
+    },
+    {
+      "order": 2,
+      "suffix": "-detail",
+      "tint": "#1F2A4A",
+      "note": "outlines and inner detail, draw on top of body"
+    }
+  ],
+  "sizes": {
+    "1x": 64,
+    "2x": 128,
+    "master": 256
+  },
+  "padding": "emblem fits 88% of square canvas, centered",
+  "emblems": [
+    {
+      "id": 1,
+      "name": "frequent-flier",
+      "label": "Frequent Flier",
+      "files": {
+        "1x": [
+          "1x/vibe-01-frequent-flier-body.png",
+          "1x/vibe-01-frequent-flier-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-01-frequent-flier-body.png",
+          "2x/vibe-01-frequent-flier-detail.png"
+        ],
+        "master": [
+          "master/vibe-01-frequent-flier-body.png",
+          "master/vibe-01-frequent-flier-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "name": "gamer-geek",
+      "label": "Gamer Geek",
+      "files": {
+        "1x": [
+          "1x/vibe-02-gamer-geek-body.png",
+          "1x/vibe-02-gamer-geek-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-02-gamer-geek-body.png",
+          "2x/vibe-02-gamer-geek-detail.png"
+        ],
+        "master": [
+          "master/vibe-02-gamer-geek-body.png",
+          "master/vibe-02-gamer-geek-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "name": "star-baker",
+      "label": "Star Baker",
+      "files": {
+        "1x": [
+          "1x/vibe-03-star-baker-body.png",
+          "1x/vibe-03-star-baker-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-03-star-baker-body.png",
+          "2x/vibe-03-star-baker-detail.png"
+        ],
+        "master": [
+          "master/vibe-03-star-baker-body.png",
+          "master/vibe-03-star-baker-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "name": "ceramicist",
+      "label": "Ceramicist",
+      "files": {
+        "1x": [
+          "1x/vibe-04-ceramicist-body.png",
+          "1x/vibe-04-ceramicist-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-04-ceramicist-body.png",
+          "2x/vibe-04-ceramicist-detail.png"
+        ],
+        "master": [
+          "master/vibe-04-ceramicist-body.png",
+          "master/vibe-04-ceramicist-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "name": "longboarder",
+      "label": "Longboarder",
+      "files": {
+        "1x": [
+          "1x/vibe-05-longboarder-body.png",
+          "1x/vibe-05-longboarder-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-05-longboarder-body.png",
+          "2x/vibe-05-longboarder-detail.png"
+        ],
+        "master": [
+          "master/vibe-05-longboarder-body.png",
+          "master/vibe-05-longboarder-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "name": "pizza-king",
+      "label": "Pizza King",
+      "files": {
+        "1x": [
+          "1x/vibe-06-pizza-king-body.png",
+          "1x/vibe-06-pizza-king-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-06-pizza-king-body.png",
+          "2x/vibe-06-pizza-king-detail.png"
+        ],
+        "master": [
+          "master/vibe-06-pizza-king-body.png",
+          "master/vibe-06-pizza-king-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "name": "squishy-collector",
+      "label": "Squishy Collector",
+      "files": {
+        "1x": [
+          "1x/vibe-07-squishy-collector-body.png",
+          "1x/vibe-07-squishy-collector-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-07-squishy-collector-body.png",
+          "2x/vibe-07-squishy-collector-detail.png"
+        ],
+        "master": [
+          "master/vibe-07-squishy-collector-body.png",
+          "master/vibe-07-squishy-collector-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "name": "craft-artist",
+      "label": "Craft Artist",
+      "files": {
+        "1x": [
+          "1x/vibe-08-craft-artist-body.png",
+          "1x/vibe-08-craft-artist-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-08-craft-artist-body.png",
+          "2x/vibe-08-craft-artist-detail.png"
+        ],
+        "master": [
+          "master/vibe-08-craft-artist-body.png",
+          "master/vibe-08-craft-artist-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "name": "stage-performer",
+      "label": "Stage Performer",
+      "files": {
+        "1x": [
+          "1x/vibe-09-stage-performer-body.png",
+          "1x/vibe-09-stage-performer-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-09-stage-performer-body.png",
+          "2x/vibe-09-stage-performer-detail.png"
+        ],
+        "master": [
+          "master/vibe-09-stage-performer-body.png",
+          "master/vibe-09-stage-performer-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "name": "candy-crusher",
+      "label": "Candy Crusher",
+      "files": {
+        "1x": [
+          "1x/vibe-10-candy-crusher-body.png",
+          "1x/vibe-10-candy-crusher-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-10-candy-crusher-body.png",
+          "2x/vibe-10-candy-crusher-detail.png"
+        ],
+        "master": [
+          "master/vibe-10-candy-crusher-body.png",
+          "master/vibe-10-candy-crusher-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "name": "lamby-lover",
+      "label": "Lamby Lover",
+      "files": {
+        "1x": [
+          "1x/vibe-11-lamby-lover-body.png",
+          "1x/vibe-11-lamby-lover-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-11-lamby-lover-body.png",
+          "2x/vibe-11-lamby-lover-detail.png"
+        ],
+        "master": [
+          "master/vibe-11-lamby-lover-body.png",
+          "master/vibe-11-lamby-lover-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "name": "prankster",
+      "label": "Prankster",
+      "files": {
+        "1x": [
+          "1x/vibe-12-prankster-body.png",
+          "1x/vibe-12-prankster-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-12-prankster-body.png",
+          "2x/vibe-12-prankster-detail.png"
+        ],
+        "master": [
+          "master/vibe-12-prankster-body.png",
+          "master/vibe-12-prankster-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "name": "classroom-boss",
+      "label": "Classroom Boss",
+      "files": {
+        "1x": [
+          "1x/vibe-13-classroom-boss-body.png",
+          "1x/vibe-13-classroom-boss-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-13-classroom-boss-body.png",
+          "2x/vibe-13-classroom-boss-detail.png"
+        ],
+        "master": [
+          "master/vibe-13-classroom-boss-body.png",
+          "master/vibe-13-classroom-boss-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "name": "fitness-queen",
+      "label": "Fitness Queen",
+      "files": {
+        "1x": [
+          "1x/vibe-14-fitness-queen-body.png",
+          "1x/vibe-14-fitness-queen-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-14-fitness-queen-body.png",
+          "2x/vibe-14-fitness-queen-detail.png"
+        ],
+        "master": [
+          "master/vibe-14-fitness-queen-body.png",
+          "master/vibe-14-fitness-queen-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "name": "supermom",
+      "label": "SuperMom",
+      "files": {
+        "1x": [
+          "1x/vibe-15-supermom-body.png",
+          "1x/vibe-15-supermom-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-15-supermom-body.png",
+          "2x/vibe-15-supermom-detail.png"
+        ],
+        "master": [
+          "master/vibe-15-supermom-body.png",
+          "master/vibe-15-supermom-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "name": "basement-boss",
+      "label": "Basement Boss",
+      "files": {
+        "1x": [
+          "1x/vibe-16-basement-boss-body.png",
+          "1x/vibe-16-basement-boss-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-16-basement-boss-body.png",
+          "2x/vibe-16-basement-boss-detail.png"
+        ],
+        "master": [
+          "master/vibe-16-basement-boss-body.png",
+          "master/vibe-16-basement-boss-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "name": "live-wire",
+      "label": "Live Wire",
+      "files": {
+        "1x": [
+          "1x/vibe-17-live-wire-body.png",
+          "1x/vibe-17-live-wire-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-17-live-wire-body.png",
+          "2x/vibe-17-live-wire-detail.png"
+        ],
+        "master": [
+          "master/vibe-17-live-wire-body.png",
+          "master/vibe-17-live-wire-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "name": "armchair-ref",
+      "label": "Armchair Ref",
+      "files": {
+        "1x": [
+          "1x/vibe-18-armchair-ref-body.png",
+          "1x/vibe-18-armchair-ref-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-18-armchair-ref-body.png",
+          "2x/vibe-18-armchair-ref-detail.png"
+        ],
+        "master": [
+          "master/vibe-18-armchair-ref-body.png",
+          "master/vibe-18-armchair-ref-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "name": "registered-nut",
+      "label": "Registered Nut",
+      "files": {
+        "1x": [
+          "1x/vibe-19-registered-nut-body.png",
+          "1x/vibe-19-registered-nut-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-19-registered-nut-body.png",
+          "2x/vibe-19-registered-nut-detail.png"
+        ],
+        "master": [
+          "master/vibe-19-registered-nut-body.png",
+          "master/vibe-19-registered-nut-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "name": "neat-freak",
+      "label": "Neat Freak",
+      "files": {
+        "1x": [
+          "1x/vibe-20-neat-freak-body.png",
+          "1x/vibe-20-neat-freak-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-20-neat-freak-body.png",
+          "2x/vibe-20-neat-freak-detail.png"
+        ],
+        "master": [
+          "master/vibe-20-neat-freak-body.png",
+          "master/vibe-20-neat-freak-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "name": "home-cook",
+      "label": "Home Cook",
+      "files": {
+        "1x": [
+          "1x/vibe-21-home-cook-body.png",
+          "1x/vibe-21-home-cook-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-21-home-cook-body.png",
+          "2x/vibe-21-home-cook-detail.png"
+        ],
+        "master": [
+          "master/vibe-21-home-cook-body.png",
+          "master/vibe-21-home-cook-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "name": "the-dep",
+      "label": "The Dep",
+      "files": {
+        "1x": [
+          "1x/vibe-22-the-dep-body.png",
+          "1x/vibe-22-the-dep-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-22-the-dep-body.png",
+          "2x/vibe-22-the-dep-detail.png"
+        ],
+        "master": [
+          "master/vibe-22-the-dep-body.png",
+          "master/vibe-22-the-dep-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "name": "pepper-boss",
+      "label": "Pepper Boss",
+      "files": {
+        "1x": [
+          "1x/vibe-23-pepper-boss-body.png",
+          "1x/vibe-23-pepper-boss-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-23-pepper-boss-body.png",
+          "2x/vibe-23-pepper-boss-detail.png"
+        ],
+        "master": [
+          "master/vibe-23-pepper-boss-body.png",
+          "master/vibe-23-pepper-boss-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "name": "boat-angler",
+      "label": "Boat Angler",
+      "files": {
+        "1x": [
+          "1x/vibe-24-boat-angler-body.png",
+          "1x/vibe-24-boat-angler-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-24-boat-angler-body.png",
+          "2x/vibe-24-boat-angler-detail.png"
+        ],
+        "master": [
+          "master/vibe-24-boat-angler-body.png",
+          "master/vibe-24-boat-angler-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "name": "news-anchor",
+      "label": "News Anchor",
+      "files": {
+        "1x": [
+          "1x/vibe-25-news-anchor-body.png",
+          "1x/vibe-25-news-anchor-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-25-news-anchor-body.png",
+          "2x/vibe-25-news-anchor-detail.png"
+        ],
+        "master": [
+          "master/vibe-25-news-anchor-body.png",
+          "master/vibe-25-news-anchor-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "name": "working-mom",
+      "label": "Working Mom",
+      "files": {
+        "1x": [
+          "1x/vibe-26-working-mom-body.png",
+          "1x/vibe-26-working-mom-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-26-working-mom-body.png",
+          "2x/vibe-26-working-mom-detail.png"
+        ],
+        "master": [
+          "master/vibe-26-working-mom-body.png",
+          "master/vibe-26-working-mom-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "name": "rope-champ",
+      "label": "Rope Champ",
+      "files": {
+        "1x": [
+          "1x/vibe-27-rope-champ-body.png",
+          "1x/vibe-27-rope-champ-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-27-rope-champ-body.png",
+          "2x/vibe-27-rope-champ-detail.png"
+        ],
+        "master": [
+          "master/vibe-27-rope-champ-body.png",
+          "master/vibe-27-rope-champ-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "name": "attached-pup",
+      "label": "Attached Pup",
+      "files": {
+        "1x": [
+          "1x/vibe-28-attached-pup-body.png",
+          "1x/vibe-28-attached-pup-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-28-attached-pup-body.png",
+          "2x/vibe-28-attached-pup-detail.png"
+        ],
+        "master": [
+          "master/vibe-28-attached-pup-body.png",
+          "master/vibe-28-attached-pup-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "name": "guard-dog",
+      "label": "Guard Dog",
+      "files": {
+        "1x": [
+          "1x/vibe-29-guard-dog-body.png",
+          "1x/vibe-29-guard-dog-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-29-guard-dog-body.png",
+          "2x/vibe-29-guard-dog-detail.png"
+        ],
+        "master": [
+          "master/vibe-29-guard-dog-body.png",
+          "master/vibe-29-guard-dog-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "name": "picky-princess",
+      "label": "Picky Princess",
+      "files": {
+        "1x": [
+          "1x/vibe-30-picky-princess-body.png",
+          "1x/vibe-30-picky-princess-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-30-picky-princess-body.png",
+          "2x/vibe-30-picky-princess-detail.png"
+        ],
+        "master": [
+          "master/vibe-30-picky-princess-body.png",
+          "master/vibe-30-picky-princess-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "name": "corporate-lawyer",
+      "label": "Corporate Lawyer",
+      "files": {
+        "1x": [
+          "1x/vibe-31-corporate-lawyer-body.png",
+          "1x/vibe-31-corporate-lawyer-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-31-corporate-lawyer-body.png",
+          "2x/vibe-31-corporate-lawyer-detail.png"
+        ],
+        "master": [
+          "master/vibe-31-corporate-lawyer-body.png",
+          "master/vibe-31-corporate-lawyer-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 32,
+      "name": "weekend-golfer",
+      "label": "Weekend Golfer",
+      "files": {
+        "1x": [
+          "1x/vibe-32-weekend-golfer-body.png",
+          "1x/vibe-32-weekend-golfer-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-32-weekend-golfer-body.png",
+          "2x/vibe-32-weekend-golfer-detail.png"
+        ],
+        "master": [
+          "master/vibe-32-weekend-golfer-body.png",
+          "master/vibe-32-weekend-golfer-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 33,
+      "name": "family-man",
+      "label": "Family Man",
+      "files": {
+        "1x": [
+          "1x/vibe-33-family-man-body.png",
+          "1x/vibe-33-family-man-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-33-family-man-body.png",
+          "2x/vibe-33-family-man-detail.png"
+        ],
+        "master": [
+          "master/vibe-33-family-man-body.png",
+          "master/vibe-33-family-man-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 34,
+      "name": "brain-doc",
+      "label": "Brain Doc",
+      "files": {
+        "1x": [
+          "1x/vibe-34-brain-doc-body.png",
+          "1x/vibe-34-brain-doc-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-34-brain-doc-body.png",
+          "2x/vibe-34-brain-doc-detail.png"
+        ],
+        "master": [
+          "master/vibe-34-brain-doc-body.png",
+          "master/vibe-34-brain-doc-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 35,
+      "name": "red-eye-pro",
+      "label": "Red-Eye Pro",
+      "files": {
+        "1x": [
+          "1x/vibe-35-red-eye-pro-body.png",
+          "1x/vibe-35-red-eye-pro-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-35-red-eye-pro-body.png",
+          "2x/vibe-35-red-eye-pro-detail.png"
+        ],
+        "master": [
+          "master/vibe-35-red-eye-pro-body.png",
+          "master/vibe-35-red-eye-pro-detail.png"
+        ]
+      }
+    },
+    {
+      "id": 36,
+      "name": "future-pilot",
+      "label": "Future Pilot",
+      "files": {
+        "1x": [
+          "1x/vibe-36-future-pilot-body.png",
+          "1x/vibe-36-future-pilot-detail.png"
+        ],
+        "2x": [
+          "2x/vibe-36-future-pilot-body.png",
+          "2x/vibe-36-future-pilot-detail.png"
+        ],
+        "master": [
+          "master/vibe-36-future-pilot-body.png",
+          "master/vibe-36-future-pilot-detail.png"
+        ]
+      }
+    }
+  ]
+}

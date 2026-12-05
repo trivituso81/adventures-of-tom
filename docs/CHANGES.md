@@ -91,6 +91,16 @@ Card c-milertransfer1. Tom's design of 12-04 21:38 (claude/studio/batch-01.md, M
 - **Looked at:** Battle Guide preview (951 x 535) at 0.4, 0.9, 1.6, 2.0, 2.15, 2.6, 3.3, 3.62, 4.0, 4.45, 4.78, 4.84, 5.4, 6.6, 8.6, 9.4, 9.88 and 10.02 s, and a real fight through the See it in a fight address at 844 x 390, 390 x 844 and the Duo sideways layout (951 x 648, two Mudlings, 39 damage on each at the stairs) and at 844 x 390 against Bog Toad and Skeeter. The stairs land on the monsters' side partly off the top left of the screen; the carpet runs along the family's ground line; Tom appears at the open door when his step-out clip starts (no walk out of the car: the car art cannot show it, which is Tom's call at the play).
 - **Board:** card c-milertransfer1 hands Tom t-milertransferplay (where phone).
 
+## radialmenu6 (2026-12-05): your sticker Vibe emblems on the Abilities menu's Vibe headers
+
+Card c-radialmenu6. Tom (14:10, with vibe-emblems-sticker.zip): "here are all the vibe icons for the abilities menu".
+
+- **On the headers.** Each Vibe header's tilted badge on the Abilities menu now shows your sticker emblem of that Vibe (cream body, navy detail, your manifest's two tints), a little larger on the badge than the old icon. The rest of the game (menu Vibes pages, storybook list crests) keeps the painted Vibe icons.
+- **All 30 Vibes in the game** are matched by name. Bobby's three (Corporate Lawyer, Weekend Golfer, Family Man) and Ilan's three (Brain Doc, Red-Eye Pro, Future Pilot) are kept in `art/raw/ui-radial-v3/emblems/` with no Vibe id yet; when cards c-bobby-kit and c-ilan-install add their Vibes, give the ids in `vibe-ids.json` and rerun the bake.
+- **Graphics.** `art/raw/ui-radial-v3/emblems/` (your 2x files, manifest, `vibe-ids.json`); `python3 tools/radial/bake_v3.py` (`emblems`) stacks the two layers into `art/ui/radial3/emblem/<vibe id>.webp` and writes `data/vibe-emblems.js` (in `index.html`).
+- **Code.** `b3rEmblem` in `engine/b3-radial.js`, `b3-radial.css`.
+- **Tests.** `python3 tools/radial_test.py` passes at 951 x 648 and 1440 x 900 (every graphic loads); looked at Tom's and Grace's headers at the Duo size. `python3 tools/smoke.py`.
+
 ## turnhalo1 (2026-12-05): your gold halo under the member whose turn it is, on the floor under every character
 
 Card c-turnhalo1. Tom (14:06, with a gold halo picture): "use this for the active characters turn instead of the halo you currently have. also all characters should overlay the hero - you incorrectly currently have it as a top layer".

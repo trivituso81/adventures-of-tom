@@ -36,7 +36,7 @@ W, B = (255, 255, 255), (0, 0, 0)
 
 def save(im, name, crop=None):
     if crop: im = im.crop(crop)
-    os.makedirs(OUT, exist_ok=True)
+    os.makedirs(os.path.dirname(os.path.join(OUT, name)), exist_ok=True)
     im.save(os.path.join(OUT, name + '.webp'), 'WEBP', quality=92, method=6)
     return im.size
 
@@ -130,5 +130,27 @@ def turn_halo():
     im = im.resize((640, round(im.height * 640 / im.width)), Image.LANCZOS)
     return save(im, 'turn-halo')
 
+
+# ---------------- radialmenu6: Tom's sticker Vibe emblems for the Abilities menu headers ----------------
+def emblems():
+    """art/raw/ui-radial-v3/emblems/ (his zip's 2x files): a body (tint #F3E6C8) and a detail layer (tint #1F2A4A) per emblem, stacked into
+    art/ui/radial3/emblem/<vibe id>.webp by vibe-ids.json; an emblem whose Vibe is not in the game yet (null) is not baked. Writes data/vibe-emblems.js."""
+    D = os.path.join(SRC, 'emblems'); EM = json.load(open(os.path.join(D, 'manifest.json'))); IDS = json.load(open(os.path.join(D, 'vibe-ids.json')))['map']
+    tints = {l['suffix']: hexrgb(l['tint']) for l in EM['layers']}; done = []
+    for e in EM['emblems']:
+        vid = IDS.get(e['name'])
+        if not vid: continue
+        c = None
+        for l in sorted(EM['layers'], key=lambda l: l['order']):
+            im = Image.open(os.path.join(D, 'vibe-%02d-%s%s.png' % (e['id'], e['name'], l['suffix']))).convert('RGBA')
+            t = Image.new('RGBA', im.size, tints[l['suffix']] + (0,)); t.putalpha(im.getchannel('A'))
+            c = t if c is None else Image.alpha_composite(c, t)
+        save(c, 'emblem/' + vid); done.append(vid)
+    done.sort()
+    with open(os.path.join(ROOT, 'data', 'vibe-emblems.js'), 'w') as f:
+        f.write("'use strict';\n// radialmenu6: the Vibes with one of Tom's sticker emblems (art/ui/radial3/emblem/<id>.webp), shown on the Abilities menu's Vibe headers\n"
+                "// (engine/b3-radial.js b3rHead). Written by tools/radial/bake_v3.py; never edit by hand.\nconst VIBE_EMBLEMS=" + json.dumps(done) + ";\n")
+    return len(done)
+
 if __name__ == '__main__':
-    main(); print(json.dumps(icons())); print(turn_halo())
+    main(); print(json.dumps(icons())); print(turn_halo()); print('emblems', emblems())

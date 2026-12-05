@@ -22,7 +22,7 @@
 const B3RAD={PW:201,PH:48,GAP:5,CG:44,R:470,HH:76,TT:0,CARD:212,peek:null,hold:null,swallow:false,ov:false};   // ov: the Overpep switch of the Moves list (radialmenu3)
 const B3RAD_HOLD=420;   // how long a press must last to open the ability card instead of using the move   // pill width and height, gap between pills, gap between columns, the bow's radius, header and title heights, card width
 const B3R_ART='art/ui/radial/';
-const B3R_V='radialmenu5';
+const B3R_V='radialmenu6';
 const B3R3_ART='art/ui/radial3/';
 // The v3 pieces, in design pixels: S is the scale of the mockup's pixels (a tile's canvas is 544 x 147 there). Boxes come from manifest.json.
 const B3R3={S:.39,tile:[544,147],tileVis:[11,9],head:[655,189],ctl:[424,118],back:[5,11,122,109],ovp:[115,4,420,118],long:[91,830],short:[62,310]};
@@ -171,12 +171,15 @@ function b3rPill(r,have,af,pv,u) {
     +'<span class="cp"><b>'+btEsc(c.n)+'</b>'+(c.word===''?'':'<i>'+btEsc(B3_FORECAST.pepWord)+'</i>')+'</span></div>';
 }
 
+// radialmenu6 (Tom 12-05 14:10: "here are all the vibe icons for the abilities menu"): the badge shows his sticker emblem of the Vibe (cream and navy,
+// art/ui/radial3/emblem/, data/vibe-emblems.js), else the painted Vibe icon the rest of the game uses.
+function b3rEmblem(vid) { return typeof VIBE_EMBLEMS!=='undefined'&&VIBE_EMBLEMS.includes(vid)?b3r3Img('emblem/'+vid):blVibeArt(vid); }
 // radialmenu4: the Vibe header is Tom's v3 plate (navy nameplate, peach trim, tilted badge, gold Rank strip). The game writes the Vibe's name, its icon on the
 // badge, the Rank stars and the Rank title.
 function b3rHead(h) {
   if(h&&h.turn) return b3rTurnHead(h.u);
   if(!h||!h.v) return '';
-  const art=blVibeArt(h.vid),max=(h.v.subtitles&&h.v.subtitles.length)||3,rk=Math.min(max,h.rank||1),sub=h.v.subtitles&&h.v.subtitles[rk-1];
+  const art=b3rEmblem(h.vid),max=(h.v.subtitles&&h.v.subtitles.length)||3,rk=Math.min(max,h.rank||1),sub=h.v.subtitles&&h.v.subtitles[rk-1];
   let st=''; for(let k=0;k<max;k++) st+='<img src="'+b3r3Img(k<rk?'star-on':'star-off')+'" alt="">';
   const nm=String(h.v.name||'');
   return '<div class="hd"><span class="va">'+(art?'<img src="'+art+'" alt="">':blStarArt)+'</span><b class="hn'+(nm.length>13?' long':'')+'">'+btEsc(nm)+'</b>'

@@ -15,8 +15,8 @@
 
 /* a column's header: Tom's v3 plate (canvas 655 x 189 at .39 = 255.5 x 73.7); title box 190..610 x 34..94, stars at 187 + 31n, 131, the badge's emblem at 80, 92 turned -12 deg */
 #b3-rad .hdw{width:255.5px;height:73.7px;pointer-events:none}
-#b3-rad .hd{position:absolute;inset:0;background:url(art/ui/radial3/header.webp?v=radialmenu5) 0 0/100% 100% no-repeat}
-#b3-rad .hd .va{position:absolute;left:14.4px;top:16.4px;width:33.5px;height:39px;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg)}
+#b3-rad .hd{position:absolute;inset:0;background:url(art/ui/radial3/header.webp?v=radialmenu6) 0 0/100% 100% no-repeat}
+#b3-rad .hd .va{position:absolute;left:10.2px;top:15.4px;width:42px;height:41px;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg)}
 #b3-rad .hd .va img,#b3-rad .hd .va svg{max-width:100%;max-height:100%;filter:drop-shadow(0 1px 0 rgba(30,34,64,.35))}
 #b3-rad .hd .hn{position:absolute;left:72px;top:11px;width:166px;height:27px;display:flex;align-items:center;font:800 italic 25px/1 var(--r3-disp);color:var(--r3-peach);text-shadow:0 2px 1px rgba(10,12,30,.55);white-space:nowrap;overflow:hidden;letter-spacing:.2px}
 #b3-rad .hd .hn.long{font-size:20px}
@@ -29,14 +29,14 @@
 #b3-rad .rpw{pointer-events:none}
 #b3-rad .rp{position:relative;box-sizing:border-box;width:100%;height:100%;pointer-events:auto;cursor:pointer;transition:transform .12s ease-out,filter .12s;transform-origin:80% 50%;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #b3-rad .rp>i{position:absolute;left:-4.3px;top:-3.5px;width:212.2px;height:57.3px;pointer-events:none}
-#b3-rad .rp>.tf{background:url(art/ui/radial3/tile-normal.webp?v=radialmenu5) 0 0/100% 100% no-repeat}
-#b3-rad .rp>.tf.basic{background-image:url(art/ui/radial3/tile-basic.webp?v=radialmenu5)}
-#b3-rad .rp>.tf.disabled{background-image:url(art/ui/radial3/tile-disabled.webp?v=radialmenu5)}
-#b3-rad .rp>.w1,#b3-rad .rp>.w2{background:var(--c);-webkit-mask:url(art/ui/radial3/well-slot.webp?v=radialmenu5) 0 0/100% 100% no-repeat;mask:url(art/ui/radial3/well-slot.webp?v=radialmenu5) 0 0/100% 100% no-repeat}
-#b3-rad .rp>.w1.sa{-webkit-mask-image:url(art/ui/radial3/well-split-a.webp?v=radialmenu5);mask-image:url(art/ui/radial3/well-split-a.webp?v=radialmenu5)}
-#b3-rad .rp>.w2{-webkit-mask-image:url(art/ui/radial3/well-split-b.webp?v=radialmenu5);mask-image:url(art/ui/radial3/well-split-b.webp?v=radialmenu5)}
-#b3-rad .rp>.wd{background:url(art/ui/radial3/well-divider.webp?v=radialmenu5) 0 0/100% 100% no-repeat}
-#b3-rad .rp>.tb{background:url(art/ui/radial3/tile-top.webp?v=radialmenu5) 0 0/100% 100% no-repeat}
+#b3-rad .rp>.tf{background:url(art/ui/radial3/tile-normal.webp?v=radialmenu6) 0 0/100% 100% no-repeat}
+#b3-rad .rp>.tf.basic{background-image:url(art/ui/radial3/tile-basic.webp?v=radialmenu6)}
+#b3-rad .rp>.tf.disabled{background-image:url(art/ui/radial3/tile-disabled.webp?v=radialmenu6)}
+#b3-rad .rp>.w1,#b3-rad .rp>.w2{background:var(--c);-webkit-mask:url(art/ui/radial3/well-slot.webp?v=radialmenu6) 0 0/100% 100% no-repeat;mask:url(art/ui/radial3/well-slot.webp?v=radialmenu6) 0 0/100% 100% no-repeat}
+#b3-rad .rp>.w1.sa{-webkit-mask-image:url(art/ui/radial3/well-split-a.webp?v=radialmenu6);mask-image:url(art/ui/radial3/well-split-a.webp?v=radialmenu6)}
+#b3-rad .rp>.w2{-webkit-mask-image:url(art/ui/radial3/well-split-b.webp?v=radialmenu6);mask-image:url(art/ui/radial3/well-split-b.webp?v=radialmenu6)}
+#b3-rad .rp>.wd{background:url(art/ui/radial3/well-divider.webp?v=radialmenu6) 0 0/100% 100% no-repeat}
+#b3-rad .rp>.tb{background:url(art/ui/radial3/tile-top.webp?v=radialmenu6) 0 0/100% 100% no-repeat}
 #b3-rad .rp>span{position:absolute}
 /* the well: one icon centred at 74, 70 of the canvas; two icons at 60, 52 and 87, 87 */
 #b3-rad .rp .wl{left:0;top:0;width:46px;height:48px}
@@ -80,7 +80,7 @@
 #b3-rad .rp.cmd .cp img.chev{width:22px;height:22px;filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}
 #b3-rad .rp.off .cp img.chev{opacity:.75}
 /* the turn header of the first menu: the plate without its Rank strip, the member's portrait on the badge */
-#b3-rad .hd.turn{background-image:url(art/ui/radial3/header-turn.webp?v=radialmenu5)}
+#b3-rad .hd.turn{background-image:url(art/ui/radial3/header-turn.webp?v=radialmenu6)}
 #b3-rad .hd.turn .pf{position:absolute;left:10.5px;top:13px;width:41px;height:45px;transform:rotate(-12deg);border-radius:3px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 #b3-rad .hd.turn .pf img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 #b3-rad .hd.turn .pf b{font:800 italic 26px/1 var(--r3-disp);color:var(--r3-navy)}
@@ -91,9 +91,9 @@
 #b3-rad .ctl{pointer-events:none}
 #b3-rad .ctl>button{position:absolute;pointer-events:auto;border:0;padding:0;margin:0;cursor:pointer;background:0 0/100% 100% no-repeat;-webkit-touch-callout:none;user-select:none;touch-action:manipulation}
 #b3-rad .ctl>button:after{content:'';position:absolute;inset:-4px}
-#b3-rad .ctl .bk{background-image:url(art/ui/radial3/chip-back.webp?v=radialmenu5);color:var(--r3-cream)}
+#b3-rad .ctl .bk{background-image:url(art/ui/radial3/chip-back.webp?v=radialmenu6);color:var(--r3-cream)}
 #b3-rad .ctl .bk img{position:absolute;left:10px;top:6px;width:26px;height:26px;filter:drop-shadow(0 1px 0 rgba(0,0,0,.4))}
-#b3-rad .ctl .ovt{background-image:url(art/ui/radial3/chip-overpep.webp?v=radialmenu5)}
+#b3-rad .ctl .ovt{background-image:url(art/ui/radial3/chip-overpep.webp?v=radialmenu6)}
 #b3-rad .ctl .ovt b{position:absolute;left:11.3px;top:10.1px;width:49px;height:23.4px;display:flex;align-items:center;justify-content:center;font:700 italic 17px/1 var(--r3-cond);color:var(--r3-cream);text-shadow:0 1px 1px rgba(0,0,0,.45)}
 #b3-rad .ctl .ovt .sw{position:absolute;left:65px;top:11.5px;width:38px;height:21px;border-radius:11px;background:linear-gradient(#cfcac4,#e6e2dc);box-shadow:inset 0 1px 2px rgba(10,12,30,.55),0 0 0 1px rgba(10,12,30,.35);transition:background .15s}
 #b3-rad .ctl .ovt .sw i{position:absolute;left:2px;top:2px;width:17px;height:17px;border-radius:50%;background:linear-gradient(#ffffff,#e9e4de);box-shadow:0 1px 2px rgba(10,12,30,.55);transition:left .15s}
@@ -108,10 +108,10 @@
 /* the ability card: Tom's card frame, with his well, cost badge, divider, gold Detonation box and Overpep box */
 #b3-rad .rcw{pointer-events:auto;animation:b3r-card .16s ease-out}
 @keyframes b3r-card{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
-#b3-rad .rc{position:relative;box-sizing:border-box;padding:3px 4px 2px;border-style:solid;border-width:13px;border-image:url(art/ui/radial/card-frame.webp?v=radialmenu5) 44 fill / 13px stretch;filter:drop-shadow(0 4px 5px rgba(40,20,5,.45))}
+#b3-rad .rc{position:relative;box-sizing:border-box;padding:3px 4px 2px;border-style:solid;border-width:13px;border-image:url(art/ui/radial/card-frame.webp?v=radialmenu6) 44 fill / 13px stretch;filter:drop-shadow(0 4px 5px rgba(40,20,5,.45))}
 #b3-rad .rc>*{position:relative}
 #b3-rad .ctop{display:flex;align-items:flex-start;gap:6px;margin:0 -4px 0 -5px}
-#b3-rad .cwl{flex:none;width:44px;height:42px;display:flex;align-items:center;justify-content:center;background:url(art/ui/radial/card-well.webp?v=radialmenu5) center/100% 100% no-repeat}
+#b3-rad .cwl{flex:none;width:44px;height:42px;display:flex;align-items:center;justify-content:center;background:url(art/ui/radial/card-well.webp?v=radialmenu6) center/100% 100% no-repeat}
 #b3-rad .cwl img{width:19px;height:19px}
 #b3-rad .cwl img:only-child{width:26px;height:26px}
 #b3-rad .cn{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
@@ -125,11 +125,11 @@
 #b3-rad .cdv{display:block;width:100%;height:10px;margin:6px 0 4px}
 #b3-rad .cd{margin:0;font:500 12.5px/1.28 var(--s-text);color:#3b220f}
 #b3-rad .cw{margin:5px 0 0;font:700 12.5px/1.2 var(--s-text);color:#8a1f1f}
-#b3-rad .cg{display:flex;gap:5px;align-items:flex-start;margin:7px -4px 0;padding:7px 8px;background:url(art/ui/radial/card-gold.webp?v=radialmenu5) center/100% 100% no-repeat;border-radius:8px}
+#b3-rad .cg{display:flex;gap:5px;align-items:flex-start;margin:7px -4px 0;padding:7px 8px;background:url(art/ui/radial/card-gold.webp?v=radialmenu6) center/100% 100% no-repeat;border-radius:8px}
 #b3-rad .cg .bolt{flex:none;width:16px;height:17px;margin-top:1px}
 #b3-rad .cg p{margin:0;font:500 12.5px/1.22 var(--s-text);color:#3a1f08}
 #b3-rad .cg b{font-family:var(--s-disp);font-weight:800}
-#b3-rad .rov{display:block;box-sizing:border-box;width:calc(100% + 8px);margin:7px -4px 0;padding:6px 8px;text-align:left;border:0;cursor:pointer;background:url(art/ui/radial/card-over.webp?v=radialmenu5) center/100% 100% no-repeat;border-radius:9px;color:#3b220f;font:inherit}
+#b3-rad .rov{display:block;box-sizing:border-box;width:calc(100% + 8px);margin:7px -4px 0;padding:6px 8px;text-align:left;border:0;cursor:pointer;background:url(art/ui/radial/card-over.webp?v=radialmenu6) center/100% 100% no-repeat;border-radius:9px;color:#3b220f;font:inherit}
 #b3-rad .rov .rovh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:6px}
 #b3-rad .rov .rovh b{font:800 13px/1.1 var(--s-disp);color:#2f1806;white-space:nowrap}
 #b3-rad .rov .rovh i{font:600 11px/1.1 var(--s-text);font-style:normal;white-space:nowrap}

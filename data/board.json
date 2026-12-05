@@ -64,7 +64,7 @@
    "col": "prog",
    "theme": "Battle System",
    "title": "Radial menu: Tom's sticker Vibe emblems on the headers",
-   "next": "Building: Tom's 36 sticker Vibe emblems (cream body, navy detail) on the Vibe header badges of the Abilities menu; the 30 with a Vibe in the game now, Bobby's and Ilan's six kept for their kits.",
+   "next": "Shipped radialmenu6: your sticker emblems are on the Vibe header badges of the Abilities menu for all 30 Vibes; Bobby's and Ilan's six wait for their Vibes. Waiting on your look: card t-radialplay.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -89,8 +89,13 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Built radialmenu6 (bake_v3.py emblems, data/vibe-emblems.js). tools/radial_test.py passes."
     }
-   ]
+   ],
+   "after": "t-radialplay"
   },
   {
    "id": "c-turnhalo1",
@@ -17472,6 +17477,10 @@
     {
      "d": "2026-12-05",
      "t": "turnhalo1: your gold halo under the acting member, under every character; added to what to look at."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "radialmenu6: the Vibe headers now carry your sticker emblems."
     }
    ]
   },
