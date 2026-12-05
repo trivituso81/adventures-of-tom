@@ -12508,7 +12508,7 @@
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukEfcBnL47bUJYEFzjg",
     "opening": "unknown"
    },
    "history": [
@@ -12783,6 +12783,16 @@
    "cards": [
     "c-v12overpep",
     "c-v12ledger"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukEfcBnL47bUJYEFzjg",
+   "title": "Play Reserve Card Flex in the Battle Guide",
+   "first": "2026-12-04T17:18:20-08:00",
+   "last": "2026-12-04T17:18:20-08:00",
+   "tags": [],
+   "cards": [
+    "t-reservecardplay"
    ]
   },
   {
@@ -18933,18 +18943,6 @@
    "cards": [
     "t-startfix-look"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCgd9rrJq3SjHCeya2",
-   "title": "Cut chapter 2's dialogue by your chapter 1 lessons",
-   "first": "2026-11-21T00:47:05-08:00",
-   "last": "2026-11-21T01:12:57-08:00",
-   "tags": [
-    "ch2lessons"
-   ],
-   "cards": [
-    "c-ch2lessons"
-   ]
   }
  ],
  "seen": {
@@ -19086,8 +19084,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "54f917552a1d5803d023e1c287f6f0d3b30c37c9",
- "synced_at": "2026-12-05T01:06:25+00:00",
+ "synced": "92a74b018d4df68e535750288d20d4e45cf1bc12",
+ "synced_at": "2026-12-05T01:19:10+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
