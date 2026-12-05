@@ -1,4 +1,5 @@
 [
+{"tag":"guideclear1","at":"2026-11-28T12:46:40-08:00","what":"The Battle Guide says when each take was made, shows that a take is loading, and adds up what today cost","card":"c-guideclear","theme":"Battle Animations"},
 {"tag":"idlewan1b","at":"2026-11-28T12:02:30-08:00","what":"The one Tom idle from the new recipe was measured and still bobs; the Art Factory stage label says Wan 3.0","card":"c-idlewan","theme":"Battle Animations"},
 {"tag":"idlewan1","at":"2026-11-28T11:45:41-08:00","what":"The Art Factory battle idle uses the recipe of the approved Tom idle (Wan 3.0, 5 seconds, no negative prompt)","card":"c-idlewan","theme":"Battle Animations"},
 {"tag":"wideframe1","at":"2026-11-28T00:38:38-08:00","what":"A move can ask for a square video frame so a reaching arm is not cut off; Lounge Pass Flex asks for it","card":"c-wideframe","theme":"Battle Animations"},
