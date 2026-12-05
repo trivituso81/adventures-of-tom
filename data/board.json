@@ -58,6 +58,44 @@
  ],
  "cards": [
   {
+   "id": "c-radialfix1",
+   "tag": "radialfix1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "fix": true,
+   "title": "Radial menu: Tom's nine QA notes",
+   "next": "Fixing Tom's nine QA notes on the radial menu.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "reports": [
+    {
+     "d": "2026-12-05",
+     "t": "Abilities screen: old floating title still there, drop it; rank ribbons should show 5 star slots with unearned ones hollow; Vibe emblems too small, use the sticker emblems larger on the tilted card; Overpep toggle needs a slate track off and gold on; Reserve Card Flex lacks the gold glowing border; Vibe name font colour should match the tile background. Command screen: right bracket missing; nameplate and portrait badge small next to the tiles; Tom's Turn font colour should match the tile background."
+    }
+   ],
+   "prompt": {
+    "what": "Fix Tom's nine QA notes on the radial menu.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: a look Tom judges by taste)",
+    "effort": "medium (the notes are specific)",
+    "text": "Read CLAUDE.md, then card c-radialfix1 in data/board.json (reports has Tom's notes) and engine/b3-radial.js. Fix each note, run tools/radial_test.py and tools/smoke.py, ship radialfix1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "\"QA results: Abilities screen\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 14:45): QA results. Abilities screen: old floating title still there, drop it; rank ribbons should show 5 star slots with unearned ones hollow; Vibe emblems too small, use the sticker emblems larger on the tilted card; Overpep toggle needs a slate track off and gold on; Reserve Card Flex lacks the gold glowing border; Vibe name font colour should match the tile background. Command screen: right bracket missing; nameplate and portrait badge small next to the tiles; Tom's Turn font colour should match the tile background."
+    }
+   ]
+  },
+  {
    "id": "c-radialmenu7",
    "tag": "radialmenu7",
    "lane": "claude",
