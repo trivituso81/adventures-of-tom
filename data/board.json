@@ -11853,8 +11853,8 @@
    "lane": "claude",
    "col": "up",
    "theme": "Voice Clips",
-   "count": 4,
-   "title": "Merge 4 new voice takes",
+   "count": 6,
+   "title": "Merge 6 new voice takes",
    "next": "New voice takes were saved on branch takes. Merge them into the game.",
    "prompt": {
     "what": "Merges the voice takes you recorded on your phone.",
@@ -11873,6 +11873,10 @@
     {
      "d": "2026-12-02",
      "t": "Added by board-sync: new files on branch takes."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "2 more take file(s) arrived."
     },
     {
      "d": "2026-12-04",
@@ -13204,6 +13208,10 @@
     {
      "d": "2026-12-04",
      "t": "Part shipped as studiopilot1k: the pilot's bag is comically big and touches Tom's hands"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Part shipped as studiopilot1l: the pilot's bag slides along the floor and tumbles when it hits"
     }
    ],
    "prompt": {
@@ -14836,6 +14844,29 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
+   "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
+   "first": "2026-12-04T17:42:36-08:00",
+   "last": "2026-12-04T20:36:38-08:00",
+   "tags": [
+    "studiopilot1a",
+    "studiopilot1b",
+    "studiopilot1c",
+    "studiopilot1d",
+    "studiopilot1e",
+    "studiopilot1f",
+    "studiopilot1g",
+    "studiopilot1h",
+    "studiopilot1i",
+    "studiopilot1j",
+    "studiopilot1k",
+    "studiopilot1l"
+   ],
+   "cards": [
+    "c-studiopilot1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
    "title": "Put Tom's own Defend video in the game and remove the old Wan Tom videos",
    "first": "2026-12-04T17:35:16-08:00",
@@ -14852,28 +14883,6 @@
     "c-guardpics1",
     "c-guardclips",
     "c-guardclips2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
-   "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
-   "first": "2026-12-04T17:42:36-08:00",
-   "last": "2026-12-04T20:29:34-08:00",
-   "tags": [
-    "studiopilot1a",
-    "studiopilot1b",
-    "studiopilot1c",
-    "studiopilot1d",
-    "studiopilot1e",
-    "studiopilot1f",
-    "studiopilot1g",
-    "studiopilot1h",
-    "studiopilot1i",
-    "studiopilot1j",
-    "studiopilot1k"
-   ],
-   "cards": [
-    "c-studiopilot1"
    ]
   },
   {
@@ -21106,11 +21115,13 @@
    "takes/20261202T193607-7cw/part-001.json",
    "takes/20261202T193607-7cw/state.json",
    "takes/20261205T032942-w5p/part-001.json",
-   "takes/20261205T032942-w5p/state.json"
+   "takes/20261205T032942-w5p/state.json",
+   "takes/20261205T043545-ikm/part-001.json",
+   "takes/20261205T043545-ikm/state.json"
   ]
  },
- "synced": "47d33199a849de44fb51caf402f01e0652393446",
- "synced_at": "2026-12-05T04:35:19+00:00",
+ "synced": "19dcda87040ea522e62c24ce118c5618e8f598d8",
+ "synced_at": "2026-12-05T04:36:53+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
