@@ -13181,6 +13181,10 @@
     {
      "d": "2026-12-04",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "perfnightfix1: built, three changes each proved alone. (1) Nothing to fix: report.py already uses board_check --changed and night_test.py passed (30 ok). (2) opencv-python-headless added to the night job's pip install. (3) Both options, because one alone does not fit: b3_test is group g7 alone (limit 105 minutes, no retry) AND every row's limit is 1.5 x declared minutes with a retry only for rows declared under 10 minutes and never after a timeout AND a group stops starting rows at 180 minutes (cap 240 less 20 percent; rows not started are listed in skipped-<group>.json). Declared minutes now follow the measured seconds of 12-02 to 12-04 (38 rows changed) and the rows are spread 143, 143, 142, 142, 142, 142 plus g7 70 (before 194, 105, 98, 108, 213, 127). Measured BEFORE (perf-audit-measure steps night-tests.yml 13 cancelled, median Run the group): g1 14,292 s (cancelled at the cap 13 of 13), g2 3,608, g3 8,042, g4 5,694, g5 10,307 (max 14,287, cancelled at the cap in some runs), g6 5,666. AFTER: planned only (every group under the 180 minute budget by construction, manifest_check enforces it); the measured after is the manual night-tests run below. night_test.py 30 to 41 ok, manifest_check ok, workflow_check_test ok. Full game test skipped (workflow, tools, docs, board only)."
     }
    ],
    "after": "nothing for Tom: c-perf-nighttriage1",
