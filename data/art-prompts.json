@@ -35909,6 +35909,21 @@
      ],
      "srv": "stage-tom-bagtan@20261205T103434",
      "approvedBy": "claude (Tom allowed it, 12-05)"
+    },
+    {
+     "n": 1,
+     "file": "art/raw/props/stage-tom-bagtan-v2.png",
+     "date": "2026-12-05",
+     "from": "v1",
+     "at": 1796497784395,
+     "srv": "stage-tom-bagtan@20261205T103434",
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.846,
+     "qaFail": [
+      "f_paint",
+      "p4"
+     ]
     }
    ],
    "rejects": [],
@@ -35918,7 +35933,7 @@
    "title": "Battle stage object: Tan leather weekender (tom, zone one blockade)",
    "ar": "1:1",
    "refs": [],
-   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA tan leather weekender travel bag with brown handles and a brass buckle strap, standing upright. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing on its own. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA tan leather weekender travel bag with brown handles and a brass buckle strap, standing upright. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing on its own. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.",
    "stage": {
     "key": "tom/bagtan",
     "kind": "prop",
