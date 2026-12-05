@@ -127,9 +127,9 @@ function b3EndTurn(F,u,recovery,beats) {
     // A pull this turn asked for after its wait was set ("Better Than Bobby!": the next turn comes sooner).
     if(u.nextPull) { const amt=b3Pull(F,u,u.nextPull); u.nextPull=0; if(amt) beats.push({t:'pull',tgt:u.key,n:amt,bar:b3BarSnap(F,null,0),g:'end'}); }
     if(u.side==='party') b3FrameCheck(F,u,beats);   // chapter 20: Still Frame is judged as a family member's turn ends
-    for(const id of Object.keys(u.st)) { const s=u.st[id]; if(!s||s.unit!=='turn') continue;   /* a status an earlier one's end took away: Toasty ending ends Five-Alarm Burn with it (found in stage 11) */
+    for(const id of Object.keys(u.st)) { const s=u.st[id]; if(!s||s.unit!=='turn'||b3Frozen(u,id)) continue;   /* a status an earlier one's end took away: Toasty ending ends Five-Alarm Burn with it (found in stage 11) */
       if(s.skip) { s.skip=false; continue; }
-      if(--s.n<=0) { b3EndStatus(F,u,id,'time'); beats.push({t:'statusEnd',tgt:u.key,id,g:'end'}); b3Fire(F,'statusEnded',{src:u,tgt:u,id,g:'end'},beats); } }
+      if(--s.n<=0) { b3EndStatus(F,u,id,'time'); beats.push({t:'statusEnd',tgt:u.key,id,g:'end'}); b3Fire(F,'statusEnded',{src:u,tgt:u,id,g:'end'},beats); b3AuraEnd(F,u,id,beats); } }
     for(const sh of u.shields.slice()) {
       if(sh.skip) { sh.skip=false; continue; }
       if(--sh.n<=0) { u.shields.splice(u.shields.indexOf(sh),1); beats.push({t:'shieldEnd',tgt:u.key,sh:b3ShieldTotal(u),g:'end'}); b3Fire(F,'shieldEnded',{src:u,tgt:u,by:sh.src,g:'end'},beats); } }
@@ -151,7 +151,7 @@ function b3Hurt(F,c,t,dmg,info) {
   let left=dmg,soak=0; const broke=[];
   b3ClaySizzle(F,c,t,info);   // a Sizzle hit fires a stone clay shield first
   const glazed=[];
-  for(const sh of (info&&info.pierce?[]:t.shields)) { if(left<=0) break; const pw=b3ShieldPower(sh,info),a=Math.min(sh.amt*pw,left); sh.amt-=a/pw; left-=a; soak+=a; if(sh.glaze||sh.reflect) glazed.push([sh,a]); if(sh.amt<=1e-9) { sh.amt=0; broke.push(sh); } }
+  for(const sh of (info&&info.pierce?[]:t.shields)) { if(left<=0) break; const pw=b3ShieldPower(sh,info),a=Math.min(sh.amt*pw,left); sh.amt-=a/pw; left-=a; soak+=a; if(sh.glaze||sh.reflect||b3AuraReflect(t)) glazed.push([sh,a]); if(sh.amt<=1e-9) { sh.amt=0; broke.push(sh); } }
   if(broke.length) t.shields=t.shields.filter(sh=>sh.amt>0);
   // A status with the `survive` flag (the Ward's jacket) keeps its carrier at 1 HP the first time a hit would knock them out, then is spent.
   let held=null,gold=null;
@@ -280,7 +280,7 @@ function b3Hit(F,c,t,per,flavors,e,single) {
   if(a.side==='foe'&&t.side==='party'&&c.tags&&c.tags.includes('ground_sweep')&&b3HasFlag(t,'airborne')) { B.push({t:'miss',src:a.key,tgt:t.key,why:'airborne',g:c.g}); return; }
   // Upside-Down Pilot Wings (a `pierce` mod) or a pierce effect: the hit ignores Evasion, shields and a Guard Stance.
   const pierce=!!(e&&e.pierce)||b3Sum(a,'pierce',{F,c,a,t,fl:flavors[0]})>0;
-  const guardless=pierce||!!(e&&e.ignoreGuard);   // v12bondsb: `ignoreGuard` ignores shields and a Guard Stance only; Evasion still counts (Rose and Justin's rider)
+  const guardless=pierce||!!(e&&e.ignoreGuard)||b3AuraPierce(a,c);   // v12bondsb: `ignoreGuard` ignores shields and a Guard Stance only; Evasion still counts (Rose and Justin's rider)
   // Gold-Star Sticker (`trueAim`): the carrier's hits ignore accuracy penalties and Evasion. A Blind still makes the next single-target hit miss.
   const ta=b3HasFlag(a,'trueAim');
   const mc=ta?0:b3MissChance(a); if(mc>0&&b3Rand(F)<mc) { B.push({t:'miss',src:a.key,tgt:t.key,why:'acc',g:c.g}); return; }
@@ -288,7 +288,7 @@ function b3Hit(F,c,t,per,flavors,e,single) {
   const ev=pierce||ta?0:b3Evasion(t,!single,{F,c,a,t,fl:flavors[0]}); if(ev>0&&b3Rand(F)<ev) { B.push({t:'miss',src:a.key,tgt:t.key,why:'dodge',g:c.g}); b3Fire(F,'dodge',{src:a,tgt:t,g:c.g},B); return; }
   c.landed=(c.landed||0)+1;   // hits this action has landed so far (Sugar Zoomies)
   // Super Tag Team: each hit after the first of a multi-hit move that lands (engine/b3-ruckus.js).
-  if(a.side==='party'&&t.side==='foe'&&e.power==null&&c.skill&&b3HitsOf(a,c.skill)>1&&(c.hitNo||0)>=1) b3RuckusAdd(F,B,c.g,B3_RULES.ruckus.extraHit,a.key,'hits');
+  if(a.side==='party'&&t.side==='foe'&&e.power==null&&c.skill&&b3HitsOf(a,c.skill)>1&&(c.hitNo||0)>=1) b3RuckusAdd(F,B,c.g,B3_RULES.ruckus.extraHit*(b3HasFlag(a,'ruckusHits2')?2:1),a.key,'hits');   // v12bondsc: pair 24's aura doubles it
   // One crit roll per hit: base rate, the attacker's own bonus, and what the target gives away (Dazzled).
   // Measure Twice, Cut Once (`guaranteeCrit`, with `critFlavors`): the next Clobber or Razzle hit is a sure crit, and that status is used up by it.
   let gcId=null; if(!F.preview) for(const id of Object.keys(a.st)) { const S=B3_STATUS[id]; if(S.flags.includes('guaranteeCrit')&&flavors.some(f=>S.critFlavors.includes(f))) { gcId=id; break; } }
@@ -319,7 +319,8 @@ function b3Hit(F,c,t,per,flavors,e,single) {
     // What this hit is, for the mods that only count on some hits (a Quirk's `when`, a rider like Spit Shine): b3Mods in engine/b3-core.js.
     const mx={F,c,a,t,fl,pierce:guardless};
     let dmg=(c.comboAtk!=null?c.comboAtk:b3Stat(a,'atk'))*per*100/(100+b3Stat(t,'def'))*b3OutMult(a,bonus,mx)*(pv?B3_RULES.peeve+b3Sum(a,'peeveAdd'):1)*(rs?B3_RULES.resist:1)*(crit?B3_RULES.crit.dmg*(1+b3Sum(a,'critDmg',mx)):1)*b3TakenMult(t,red,mx);
-    if(single&&fl==='clobber'&&b3EffRow(F,t)==='back') dmg*=1-B3_RULES.backRowClobber;
+    if(e&&e.vsStatus&&t.st[e.vsStatus]) dmg*=e.vsMult||2;   // v12bondsc: 2x vs Flustered (pair 23's Super Tag Team)
+    if(single&&fl==='clobber'&&b3EffRow(F,t)==='back'&&!b3HasFlag(t,'noRowGuard')) dmg*=1-B3_RULES.backRowClobber;   // v12bondsc: pair 41's aura strips that protection
     if(t.side==='party') dmg*=F.mods.taken;
     const stamped=a.side==='party'&&t.side==='foe'&&t.stamp===fl;
     if(stamped) dmg*=t.D.redact.dmg;   // REDACTED: the stamped flavor part does half damage
@@ -432,6 +433,7 @@ function b3Act(F,u,skillId,optKey) {
   b3DoubleCoat(F,c);     // Grace's Razzle-then-Racket chain (engine/b3-custom.js)
   b3Tupperware(F,c);     // Deedee's "Tupperware Send-Off": a single heal or buff bounces to a second ally (engine/b3-custom.js)
   b3Unmailed(F,c);       // Justin's "Unmailed Invitations": a Racket Skill repeated for free (engine/b3-custom.js)
+  b3AuraExtra(F,c);      // v12bondsc: pair 20's aura, a Basic hits one more time at part power (engine/b3-bond-aura.js)
   b3KoCheck(F,c);
   // Composure is paid before anything answers: a foe this action Broke has lost its counter (architecture 2.6, step 6).
   b3PayLedger(F,c);

@@ -15,6 +15,7 @@ function b3BondWho(F,c,to) {
     return L.slice(0,1);
   }
   if(to==='targetBack') { const p=c.tgt||c.targets[0]; return p&&b3Alive(p)&&b3EffRow(F,p)==='back'?[p]:[]; }
+  if(to==='backFoes') return b3Live(F,b3Other(c.actor.side)).filter(o=>b3EffRow(F,o)==='back');   // pair 41's aura
   if(to==='chosenAlly') {
     const K=c.combo?[c.combo.A.key,c.combo.B.key]:[];
     return b3Live(F,c.actor.side).filter(o=>!K.includes(o.key)).sort((x,y)=>y.wait-x.wait||x.slot-y.slot).slice(0,1);

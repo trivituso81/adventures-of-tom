@@ -155,3 +155,48 @@ Browser tests ran one at a time, on the newest main (14ebf72 and its stamp commi
 | `python3 tools/b3_test.py` sections s7 and s21 | pass |
 | `python3 tools/smoke.py` | everything passes except "tags not bumped" for the files this build changes (`tools/ship.py` bumps them) and "night manifest FAIL": `tools/board_studio_test.py` and `tools/art-library/studiogen_test.py` are not in `tools/night/tests.json`. That second one is on `origin/main` (14ebf72) too and is not from this build. |
 | Not run for part b | the layout test at six sizes, s4, s5, the story tests of chapters 5, 7 and 12: part b changes rules, not screens, and they run for the last part. |
+
+## Part c (`v12bonds`): the 45 Super Tag Team auras
+
+| Item | State |
+|---|---|
+| The auras | `data/b3-bond-aura.js` gives every row of `B3_BOND_FX` an `aura`: `cast` (and `cast3`), `st` (and `st3` at Bond III) and `rounds`. `b3BondFx` (engine/b3-bond.js) runs the cast, puts the statuses on the family or the monsters and pushes an `aura` beat (a pop on the spender and a line in the log: "<title>: the pair's aura is up for N rounds."). |
+| Statuses | `au<pair no><a for Bond I and II, c for Bond III><letter>`: 45 pairs x 2 sets, each a buff on the family (`aura:true`) or a debuff on the monsters, 2 rounds (3 where a Bond III on or off effect grows; pair 45's monster status lasts 1 turn). The pill reads "AURA", "EXPOSED", "SHAKEN", "RESIST DOWN" or "DISABLED"; the card text is the printed effect. |
+| Bond I and II | One aura for both ranks (the spec prints one set of numbers for Bond I and II). |
+| Bond III | The value the row prints where it prints one; where it prints none, half again as big (whole percent, ties to the even number: 15 to 22, 25 to 38, 35 to 52; a count of Pep or ticks the same way) and an on or off effect lasts 3 rounds (`r3`). A line the spec prints "for 2 rounds" at Bond III stays 2 rounds. |
+| New rule pieces | Mod conditions `inFront`, `selfPipsBelow`, `afterAlly`, `tgtDrenchedOrBare`, `skillFlavorAny` (and `selfWhen` on a mod, so a condition that looks only at its holder counts for Speed too); flags `matchSpd`, `freezeBuffs`, `noPush`, `counterX2`, `ruckusHits2`, `noRowGuard`, `noCounterAct`, `noBuffAct`; status fields `reflectAll`, `pierceFlavors`, `extraHit`, `overheal`, `immune`, `onEnd`; hook fields `limit`, `limitKey`, `peeveHit`, `multiHit`, `answer:'thorns'`; the op `matchSpeed`. `engine/b3-bond-aura.js` holds the rules the old code did not have. |
+| Checks | `tools/b3-check-v12h.js` section 7: every aura at Bond I, II and III in both orders (statuses, numbers, lengths, casts, the Bond III rule) and what each of the 45 does in a real fight against the same fight without it. I broke 20 aura rules on purpose, one at a time, and each was caught. `tools/b3_bonds_test.py` Part F: the auras on screen. |
+| Not built in part c | No clip, Vibe object or animation was built, wired or reviewed. No line was added (no unused voice). No monster number moved. |
+
+## My calls (part c), where the spec prints no number, no target or an unclear one
+
+| Pair | Call | Why |
+|---|---|---|
+| all | A cast is the printed effect of the row (a heal, Toasty, a shield, a status on every monster) and runs once when the Super Tag Team is spent, before the aura statuses go on. Heals and shields use the game's own caps (a shield stops at 40% of Max HP). | The spec prints the effect in the same cell as the aura. |
+| all | Where a row prints a Bond III value, it is used; where it prints none the number is half again as big and an on or off effect lasts 3 rounds. The Bond I and II value is the printed one. | The N-rule of section 0.5 (A Bond III aura with no printed Bond III value). |
+| 2 | The chip is 15% of the hit, split into a Racket chip and a Razzle chip (7.5% each) on every hit of a multi-hit move; 22% at Bond III, 3 rounds. | The spec prints no size. |
+| 4 | The counter is a light Clobber hit by the family member who was hit, once a round for each, on a melee hit; 3 rounds at Bond III. | The spec prints no power. |
+| 5 | Both Pep refunds count against the 3-a-round refund cap; the Detonation refund is once a round for the whole family. | The spec says "within cap" and "1/round". |
+| 8 | "Twice/round" at Bond III is two separate once-a-round shaves. | The spec prints no other reading. |
+| 14 | The pull is held to the end of the actor's own turn (`next:true`), once a round for the whole family; a dodge and a crit share it. | Otherwise the turn's own end puts the unit back (the same as the riders). |
+| 18 | "1/cast" at Bond I and II is one ward for each family member (the first fatal hit leaves them on 1 HP); at Bond III a second status gives a second ward, and the 10% heal comes with the +1 Pep as their turn starts. | The spec prints the counts. |
+| 20 | The extra hit is X of what each hit of the Basic was (a Basic's power is split over its hits), and a Basic that already hit more than once still gets one extra hit. | The spec prints "an extra time at 35% power". |
+| 23 | "+20% Attack" is +20% damage on Clobber and Racket moves only, because it is printed next to those moves. | The spec prints no other reading. |
+| 25 | "Sizzle/Drench thorns" is: a monster that hits a family member is set Toasty and Drenched (once a round for each member). | The two flavors the thorns carry. |
+| 32 | The counter-bite is one bite a round for the whole family, by whoever spent the combo (Boppy or Nara), at 1 x power (1.5 x at Bond III, which the spec prints). | The spec prints no Bond I and II power. |
+| 38 | A Toasty set arcs Sizzle, a Drenched or Dazzled set arcs Razzle, each a share of what the move dealt, on the monsters beside the target. | "Razzle/Sizzle" in the spec; the Primes carry the flavors. |
+| 43 | "+25% Composure damage (+1 pip on Pet Peeves)" is built as the +1 pip on a hit on a Pet Peeve (and any hit once an action at Bond III). The percent is not built: Composure is whole pips, nothing in the rules scales them. | **Open reading.** If the author meant a share of hits that shave a second pip, that is a one-line change in `A[43]` of `data/b3-bond-aura.js` and a new line in the rule check. |
+| 44 | "Buffs do not tick down" freezes every buff on the family except the aura's own statuses, which do. | Otherwise the aura holds itself forever. |
+
+## Numbers that moved (part c)
+
+None. No assertion about a fight length or a win rate moved. A Super Tag Team now adds its cast and aura; the damage, the pips and the gauge are part a's numbers.
+
+## Fixed in the old tests (part c)
+
+| Test | What changed |
+|---|---|
+| `tools/b3-sim.js` | The two new files are in its `DATA` and `RULES` lists. |
+| `tools/b3_bonds_test.py` | Part F added (the auras on screen). |
+
+TESTS_C_TO_FILL

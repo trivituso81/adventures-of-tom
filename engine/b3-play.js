@@ -244,6 +244,7 @@ function b3Show(b) {
   else if(b.t==='rebalance') { V.u[b.src].hp=b.hpSrc; vu.hp=b.hp; b3Pop(b.src,'-'+b.n,'#8fe3a6'); b3Pop(b.tgt,'+'+b.n,'#8fe3a6'); b3Sfx('heal'); b3Say(b3Name(b.src)+' shares '+b.n+' HP with '+b3Name(b.tgt)+'.'); }
   else if(b.t==='crack') { b3Pop(b.tgt,'CRACKED','#e6b08a',{sc:2}); }
   // A Trait or Quirk went off (only the ones whose row asks to be named: engine/b3-hooks.js `show`).
+  else if(b.t==='aura') { b3Pop(b.src,'AURA','#ffd27a',{sc:2}); b3Say(b.name+': the pair\u2019s aura is up for '+b.rounds+' rounds.'); }   // v12bonds: the Super Tag Team's aura (its statuses show on the cards)
   else if(b.t==='passive') { b3Pop(b.src,b.name.toUpperCase(),'#c9e6a8',{sc:2}); b3Say(b3Name(b.src)+': '+b.name+'.'); }
   // A granted action: the family member who got it picks a free Skill as soon as this move has played (engine/b3-ui.js b3AfterAct).
   else if(b.t==='grant') { b3Pop(b.tgt,'FREE SKILL!','#ffe27a'); b3Sfx('combo'); b3Say(b3Name(b.tgt)+' gets a free Skill from '+b3Name(b.src)+'. It does not use up '+b3Name(b.tgt)+'’s turn.'); }

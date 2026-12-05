@@ -115,8 +115,9 @@ function b3BondFx(F,c,P) {
   c.tgt=null;
   const A=FX.aura; if(!A) return;
   F.bondPair={keys:[P.A.key,P.B.key],no:P.row.no,rank:P.rank,round:F.round};
-  if(A.cast&&A.cast.length) b3RunEffects(F,c,A.cast);
+  const cast=P.rank>=3&&A.cast3?A.cast3:A.cast;   // v12bondsc: a cast that grows at Bond III (shield sizes)
+  if(cast&&cast.length) b3RunEffects(F,c,cast);
   const st=P.rank>=3&&A.st3?A.st3:A.st;
   for(const e of (st||[])) b3RunEffects(F,c,[Object.assign({op:'status',n:A.rounds&&A.rounds[P.rank>=3?1:0]},e)]);
-  B.push({t:'aura',src:c.actor.key,pair:P.row.no,rank:P.rank,name:P.row.titles[Math.max(1,P.rank)-1],g:'post'});
+  B.push({t:'aura',src:c.actor.key,pair:P.row.no,rank:P.rank,name:P.row.titles[Math.max(1,P.rank)-1],rounds:(A.rounds&&A.rounds[P.rank>=3?1:0])||2,g:'post'});
 }

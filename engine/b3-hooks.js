@@ -60,7 +60,7 @@ const B3_HOOKS=['battleStart','roundStart','turnStart','actionDeclared','beforeH
 //   cooldown:N  once it has gone off it cannot go off again for N rounds (Eyes in the Back of Her Head).  crossed  the bar move carried the unit past a round divider (Home-Field Advantage).
 const B3_LOW_HP=.35;
 const B3_LISTEN_IF=['pushed','crossed','srcCrit','fromParty','tgtOther','hurtOver','orCrit','skillVibe','peeveHit','tgtWeak','cooldown','crossed','ids','flavor','multiHit','landed','targetPrime','pepAtLeast','kinds','tgtFoe','attacks','every','shieldBy','tgtAlly','pushed','byAlly','tgtBoss',
-  'notBasic','supportTurn','partySkill','lacksCustom','everyOwnTurn','tgtGuarded','tgtHasStatus','tgtPrimeAny','tgtDebuffedBy','notPeeveHit','soakWhole','pulled','inMix'];
+  'notBasic','supportTurn','partySkill','lacksCustom','everyOwnTurn','tgtGuarded','tgtHasStatus','tgtPrimeAny','tgtDebuffedBy','notPeeveHit','soakWhole','pulled','inMix','flavorAny'];
 function b3ListenOk(F,u,L,ev,putBy,useKey) {
   if(L.limitKey) useKey='lk:'+L.limitKey;
   if(L.carrier==='target'&&ev.tgt!==u) return false;
@@ -70,6 +70,7 @@ function b3ListenOk(F,u,L,ev,putBy,useKey) {
   if(L.tags&&!(ev.tags&&L.tags.some(t=>ev.tags.includes(t)))) return false;
   if(L.ids&&!L.ids.includes(ev.id)) return false;
   if(L.flavor&&ev.flavor!==L.flavor) return false;
+  if(L.flavorAny&&!L.flavorAny.includes(ev.flavor)) return false;   // v12bondsc: the hit's flavor is one of these (pair 16: Razzle and Clobber)
   if(L.multiHit&&!(ev.c&&ev.c.skill&&b3HitsOf(ev.c.actor,ev.c.skill)>1&&!ev.part)) return false;
   if(L.landed&&!(ev.c&&(ev.c.landed||0)>=L.landed)) return false;
   if(L.targetPrime&&!(ev.tgt&&(ev.tgt.st[L.targetPrime]||(ev.c&&ev.c.detPrime&&ev.c.detPrime[ev.tgt.key]===L.targetPrime)))) return false;

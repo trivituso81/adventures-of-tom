@@ -230,7 +230,7 @@ function b3OverBeats(F,beats,g) {
 //         tagsAny:[..]: the act in progress carries one of these tags (Drywall: melee or projectile; Cool-Mist: projectile or aoe), stage 10.
 //         v12pins: roundAtMost:N (ctx.F) the fight is in round N or earlier.  tgtHas:id (ctx.t) the hit's target carries that status.  twoFlavor: the move has two flavors.  lastHit: the hit landing is the last of a multi-hit move.
 const B3_TARGETS=['foe','ally','family','self','random_foes','all_foes','ko_ally','adjacent_allies','field','ally_pair','family_or_ko','foe_row','either','foe_front','whole_family'];
-const B3_MOD_WHEN=['flavorAny','phaseAtMost','flavor','notBasic','by','steppingIn','allySkill','peeveOrPrime','skillPep','tgtBelow','basic','shielded','aoe','skillFlavor','oncePerRound','supportSkill','tagsAny','skillId','pepAtLeast','attackerPips','has','attackerDebuffed','tgtWeak','allyStands','jumped','attackerFast','flavorOrAoe','roundAtMost','tgtHas','twoFlavor','lastHit'];
+const B3_MOD_WHEN=['flavorAny','phaseAtMost','flavor','notBasic','by','steppingIn','allySkill','peeveOrPrime','skillPep','tgtBelow','basic','shielded','aoe','skillFlavor','oncePerRound','supportSkill','tagsAny','skillId','pepAtLeast','attackerPips','has','attackerDebuffed','tgtWeak','allyStands','jumped','attackerFast','flavorOrAoe','roundAtMost','tgtHas','twoFlavor','lastHit','inFront','selfPipsBelow','afterAlly','tgtDrenchedOrBare','skillFlavorAny'];
 // A foe's Pet Peeves right now: its own, plus any a status forces on it for a while (Masterpiece Portrait Makeover).
 function b3Peeves(u) {
   let out=u.peeves;
@@ -273,6 +273,11 @@ function b3ModWhen(u,m,ctx,putBy) {
     else if(k==='tgtHas') { const t=ctx.t; if(!t||!t.st[W.tgtHas]) return false; }                           // v12pins: the hit's target carries this status (Wallflower Corsage: Dazzled)
     else if(k==='twoFlavor') { const S=c&&c.skill; if(!S||!S.flavor||S.flavor.length<2) return false; }      // v12pins: the move has two flavors (Porcelain Teacup)
     else if(k==='lastHit') { const S=c&&c.skill,n=S?b3HitsOf(u,S):1; if(!(S&&n>1&&(c.hitNo||0)===n-1)) return false; }   // v12pins: the hit landing is the last of a multi-hit move (Tasting Spoon)
+    else if(k==='inFront') { const F=ctx.F; if(!F||b3EffRow(F,u)!=='front') return false; }                  // v12bondsc: the holder stands in the Front row (pair 34's aura)
+    else if(k==='selfPipsBelow') { if(!u.maxPips||!(u.pips<u.maxPips*W.selfPipsBelow)) return false; }       // v12bondsc: the holder has less than this share of its own Composure left (pair 19: a foe below 50%)
+    else if(k==='afterAlly') { const F=ctx.F,L=F&&F.turnLog,p=L&&L.length>1?b3Unit(F,L[L.length-2]):null; if(!p||p===u||p.side!==u.side) return false; }   // v12bondsc: the turn before this one was another member of the holder's side (pair 15: acting back-to-back)
+    else if(k==='tgtDrenchedOrBare') { const t=ctx.t; if(!t||!(t.st.drenched||b3BuffCount(t)===0)) return false; }   // v12bondsc: the target is Drenched or wears no buff (pair 29)
+    else if(k==='skillFlavorAny') { const S=ctx.skill||(c&&c.skill); if(!S||!(S.flavor||[]).some(f=>W.skillFlavorAny.includes(f))) return false; }   // v12bondsc: the move has one of these flavors (pair 23: Clobber and Racket)
     else if(k==='tgtBelow') { const t=ctx.tgt; if(!t||t.side!==u.side||t.ko||!(t.hp<t.maxHp*W.tgtBelow)) return false; }
     else throw new Error('Battle 3 mod condition not built yet: '+k);
   }
@@ -287,7 +292,7 @@ const b3BuffCount=u=>Object.keys(u.st).filter(id=>B3_STATUS[id].kind==='buff').l
 function b3Mods(u,stat,ctx) {
   const out={};
   const add=(m,stId)=>{ if(m.stat!==stat) return; let v=m.v;
-    if(m.when) { if(!ctx||!b3ModWhen(u,m,ctx,stId?u.st[stId].src:null)) return; if(stId) v*=b3RelayMod(ctx.c,u,stId); }
+    if(m.when) { if(!(ctx||m.selfWhen)||!b3ModWhen(u,m,ctx||{},stId?u.st[stId].src:null)) return; if(stId&&ctx) v*=b3RelayMod(ctx.c,u,stId); }   // v12bondsc: `selfWhen` marks a mod whose condition looks only at the holder (a shield up), so it counts with no ctx (Speed)
     if(m.per&&m.per.buffs) v*=Math.min(m.per.max==null?99:m.per.max,b3BuffCount(u));   // Trophy-Shelf Ego: once for each different buff
     else if(m.per) { v*=Math.min(m.per.max==null?99:m.per.max,u.counters[m.per.counter]||0); if(m.per.spend&&v&&ctx&&ctx.c) (ctx.c.spend=ctx.c.spend||{})[u.key+':'+m.per.counter]=true; }
     if(stId&&u.st[stId].mult) v*=u.st[stId].mult;   // a doubled buff (Baxter Hill Longboard Express)
@@ -311,7 +316,7 @@ const b3StatPlain=(u,stat)=>u[stat]*(stat==='def'?1-u.crack:1)*b3Mult(u,stat)*(s
 // Pace-Partner Run (Amy, stage 10): a status with the `paceRun` flag carries a Speed VALUE (`v`, Amy's Speed when she called them). Their Speed is
 // raised to it and never lowered by it.
 function b3Stat(u,stat) { const v=b3StatPlain(u,stat); if(stat!=='spd') return v;
-  let best=v; for(const id in u.st) if(u.st[id].v!=null&&B3_STATUS[id].flags.includes('paceRun')) best=Math.max(best,u.st[id].v); return best; }
+  let best=v; for(const id in u.st) if(u.st[id].v!=null&&(B3_STATUS[id].flags.includes('paceRun')||B3_STATUS[id].flags.includes('matchSpd'))) best=Math.max(best,u.st[id].v); return best; }   // v12bondsc: matchSpd (pair 22's aura) raises Speed to the fastest ally's, the way a Pace-Partner Run does
 // Damage dealt. `extra` is {kind: amount} from the move itself. Bonuses are capped at +100% in total (spec 2.4); penalties are not.
 function b3OutMult(u,extra,ctx) {
   const M=b3Mods(u,'out',ctx); for(const k in (extra||{})) M[k]=(M[k]||0)+extra[k];
@@ -627,7 +632,7 @@ function b3CheckData() {
     if(e.op==='ruckus'&&typeof e.n!=='number') bad.push(where+': a ruckus effect needs n');
     if(e.op==='intercept'&&B3_STATUS[e.id]&&!B3_STATUS[e.id].intercept) bad.push(where+': status '+e.id+' has no intercept field');
     if(e.op==='hazard'&&!B3_HAZARDS[e.id]) bad.push(where+': unknown hazard '+e.id);
-    if(e.op==='splash'&&e.of&&e.of!=='dealt'&&e.of!=='standard') bad.push(where+': splash "of" must be "dealt" or "standard" (or left out), not '+e.of);
+    if(e.op==='splash'&&e.of&&e.of!=='dealt'&&e.of!=='standard'&&e.of!=='hit') bad.push(where+': splash "of" must be "dealt", "hit" or "standard" (or left out), not '+e.of);
     if(e.op==='damage'&&e.critPerPrime!=null&&typeof e.critPerPrime!=='number') bad.push(where+': critPerPrime must be a number');
     if(e.op==='later') { if(!Array.isArray(e.effects)||!e.name) bad.push(where+': a later effect needs a name and effects'); else effects(where+' later',e.effects); }
     if(e.op==='summon'&&!B3_FOES[e.id]) bad.push(where+': unknown foe to call '+e.id);

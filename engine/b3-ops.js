@@ -5,7 +5,7 @@
 // "not built yet", so the simulator names any kit line that is ahead of the engine.
 const B3_OP_LIST=['damage','heal','shield','status','prime','cleanse','strip','steal','invert','push','pull','swapBar','place','pep','ruckus',
   'composure','revive','counter','ward','intercept','mark','hazard','grant','aggro','taunt','pullForward','interrupt','detonateAll','splash',
-  'crack','later','summon','row','foresee','vitrify','double','rebalance','tick','upgrade','treasure','goldBall','refresh','prybar','eat','hpLoss','extend','swapGap','replay','tradeRows','bounce','stance','passDebuff','unmark','lock','breakShields','pullBehind','bondSplash'];
+  'crack','later','summon','row','foresee','vitrify','double','rebalance','tick','upgrade','treasure','goldBall','refresh','prybar','eat','hpLoss','extend','swapGap','replay','tradeRows','bounce','stance','passDebuff','unmark','lock','breakShields','pullBehind','bondSplash','matchSpeed'];
 // c is the action in progress: {F, actor, src, skill, rec, targets (chosen), hit (units a damage op landed on), beats, g (which
 // part of the move the beats belong to), detonated, tgt (set while a Detonation's, a hook's or a hazard's effects run), partDmg,
 // tags (the act's tags), outExtra ({kind: amount} damage modifiers for this action only), stripped and cleansed (counts so far),
@@ -97,6 +97,10 @@ function b3PutStatus(F,c,t,e) {
   const S=B3_STATUS[e.id];
   // Warm Beats Cold: some units cannot be given some statuses at all.
   if(t.immune&&t.immune.includes(e.id)) { c.beats.push({t:'immune',tgt:t.key,id:e.id,g:c.g}); return; }
+  // v12bondsc: a status with an `immune` list (a Super Tag Team's aura: Slow, Fatigue) turns those statuses away when the other side sends them.
+  if(c.actor.side!==t.side&&Object.keys(t.st).some(i=>(B3_STATUS[i].immune||[]).includes(e.id))) { c.beats.push({t:'immune',tgt:t.key,id:e.id,g:c.g}); return; }
+  // v12bondsc: a monster with the `noBuffAct` flag (pair 45's aura) cannot put a buff on anyone.
+  if(S.kind==='buff'&&c.actor.side==='foe'&&b3HasFlag(c.actor,'noBuffAct')) { c.beats.push({t:'immune',tgt:t.key,id:e.id,g:c.g}); return; }
   // v12pins, Priority Tag: in its first rounds a monster cannot give its wearer Fatigue (engine/b3-custom.js b3PinGuard).
   if(e.id==='fatigue'&&c.actor.side!==t.side&&b3PinGuard(F,t)) { c.beats.push({t:'immune',tgt:t.key,id:e.id,g:c.g}); return; }
   // Privacy Screen (v12ledger, a Suite Door Slide fork): a family member with the `noRiders` flag is not given a status by an attack from the other side.
@@ -186,7 +190,8 @@ const B3_OPS={
     const cb=e.cleanBill?{share:1,cap:.25}:c.actor.custom&&c.actor.custom.cleanBill;   // v12overpep: Cherry-Cup's Overpep turns all the overheal into a shield, up to 25% Max HP
     for(const t of b3Who(F,c,e.to)) { const want=e.flat!=null?Math.round(e.flat*(c.scale||1)):Math.round(t.maxHp*pct*b3Mult(c.actor,'healGiven',{F,c,a:c.actor,t,tgt:t,skill:c.skill})*b3Sc(c,F)),alive=b3Alive(t),got=b3Heal(F,t,want);   // battlecmd1: `flat` heals that many HP (a bag item), no giver bonus
       if(got) { c.beats.push({t:'heal',tgt:t.key,n:got,hp:t.hp,g:c.g}); b3Fire(F,'healed',{src:c.actor,tgt:t,n:got,g:c.g,c},c.beats); }
-      if(cb&&alive&&want>got) { const sh=b3AddShield(F,t,Math.min((want-got)*cb.share,t.maxHp*cb.cap),{src:c.actor});
+      const cbt=cb||b3OverhealOf(t);   // v12bondsc: pair 26's aura turns every overheal on its carrier into a shield
+      if(cbt&&alive&&want>got) { const sh=b3AddShield(F,t,Math.min((want-got)*cbt.share,t.maxHp*cbt.cap),{src:c.actor,reflect:cbt.reflect});
         if(sh) c.beats.push({t:'shield',tgt:t.key,n:sh,sh:b3ShieldTotal(t),g:c.g}); } }
   },
   shield(F,c,e) {
@@ -232,6 +237,7 @@ const B3_OPS={
       // v12kits: a status with the `blockPush` flag (Color-Coded Calendar Block) turns away the next push the other side aims at its carrier, and is used up.
       if(t.side!==c.actor.side) { const bp=Object.keys(t.st).find(i=>B3_STATUS[i].flags.includes('blockPush'));
         if(bp&&b3Alive(t)) { b3EndStatus(F,t,bp,'used'); c.beats.push({t:'immune',tgt:t.key,id:'push',g:c.g},{t:'statusEnd',tgt:t.key,id:bp,g:c.g}); continue; } }
+      if(t.side!==c.actor.side&&b3Alive(t)&&b3HasFlag(t,'noPush')) { c.beats.push({t:'immune',tgt:t.key,id:'push',g:c.g}); continue; }   // v12bondsc: a Super Tag Team's pushback immunity (pairs 10, 31)
       const w0=t.wait,amt=b3Push(F,t,e.n); if(!amt) continue;
       // `crossed`: the push carried the unit past a round divider on the turn bar (Home-Field Advantage).
       const R=B3_RULES.round,crossed=Math.floor((F.clock+t.wait)/R+1e-9)>Math.floor((F.clock+w0)/R+1e-9);
@@ -361,7 +367,7 @@ const B3_OPS={
   // counter: adds to (or, with a negative n, spends from) a Portable Counter.
   // When it fills to its max the `counterFull` hook fires (Walk It Off, Hydrate).
   // id '*' (stage 19, Star in Grace's Key): every Portable Counter the unit keeps.
-  counter(F,c,e) { for(const t of b3Who(F,c,e.to||'self')) for(const id of (e.id==='*'?Object.keys(t.counterInfo||{}):[e.id])) { const was=t.counters[id]||0,mx=e.max!=null?e.max:(t.counterInfo[id]||{}).max,v=b3Counter(t,id,e.n,e.max); c.beats.push({t:'counter',tgt:t.key,id,v,g:c.g});
+  counter(F,c,e) { for(const t of b3Who(F,c,e.to||'self')) for(const id of (e.id==='*'?Object.keys(t.counterInfo||{}):[e.id])) { const was=t.counters[id]||0,mx=e.max!=null?e.max:(t.counterInfo[id]||{}).max,v=b3Counter(t,id,e.n>0&&b3HasFlag(t,'counterX2')?e.n*2:e.n,e.max); c.beats.push({t:'counter',tgt:t.key,id,v,g:c.g});
     if(mx!=null&&v>=mx&&was<mx) b3Fire(F,'counterFull',{src:t,tgt:t,id,g:c.g,c},c.beats); } },
   // crack: a battle-long cut of base Defense, 25% in total at most. once:'<name>' lets each foe take that crack one time.
   crack(F,c,e) {
@@ -436,7 +442,7 @@ const B3_OPS={
     // In a Skill's own list `of:'dealt'` is what this action took off the first monster it was aimed at (Flashlight Block Rewire); a miss arcs nothing.
     let dealt=c.dealt; if(dealt==null) { const p=c.tgt||c.targets[0]; dealt=p?((c.lost&&c.lost[p.key])||0)+((c.soak&&c.soak[p.key])||0):0;
       if(e.of==='dealt'&&c.didDamage&&dealt<=0) return; }
-    const base=e.of==='dealt'?(dealt>0?dealt:b3Stat(c.actor,'atk')*B3_RULES.power.standard):(c.partDmg||0);
+    const base=e.of==='hit'?(c.hitDmg||0):e.of==='dealt'?(dealt>0?dealt:b3Stat(c.actor,'atk')*B3_RULES.power.standard):(c.partDmg||0);   // v12bondsc: `of:'hit'` is the hit that set the listener off (pairs 2 and 16)
     for(const t of b3Who(F,c,e.to)) { if(!b3Alive(t)) continue;
       // v12pins: `of:'standard'` is a standard hit's worth of the actor's Attack on this monster (its Defense counts), whatever the action did (Lucky Bobber's Drench splash).
       const own=e.of==='standard'?b3Stat(c.actor,'atk')*B3_RULES.power.standard*100/(100+b3Stat(t,'def')):base;

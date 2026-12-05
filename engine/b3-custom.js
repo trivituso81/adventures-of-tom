@@ -178,7 +178,7 @@ const b3ShieldPower=(sh,info)=>sh.clay&&sh.stone&&info&&info.flavor==='clobber'?
 // What a Fired Glaze shield throws back: a share of what it soaked from a monster's hit.
 function b3GlazeReflect(F,c,t,sh,soaked,info) {
   const a=c&&c.actor;
-  const share=sh.glaze||sh.reflect;
+  const share=sh.glaze||sh.reflect||b3AuraReflect(t);   // v12bondsc: pair 5's aura makes every active shield reflect
   if(!share||soaked<=0||(info&&info.reflect)||!a||a.side===t.side||!b3Alive(a)) return;
   const dmg=Math.max(1,Math.round(soaked*share));
   b3Hurt(F,c,a,dmg,sh.glaze?{src:t.key,flavor:'sizzle',reflect:true}:{src:t.key,reflect:true});   // v12bondsb: a Tag Team's reflective shield (pair 13) throws back plain damage

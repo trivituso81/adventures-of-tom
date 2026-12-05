@@ -25,7 +25,7 @@ function b3RoundStart(F,beats) {
   beats.push({t:'round',n:F.round});
   for(const u of F.units) {
     u.pushes=0; u.pulls=0; u.placed=false; u.granted=0; u.pepRound=0;
-    for(const id of Object.keys(u.st)) { const s=u.st[id]; if(s.unit==='round'&&--s.n<=0) { b3EndStatus(F,u,id,'time'); beats.push({t:'statusEnd',tgt:u.key,id}); } }
+    for(const id of Object.keys(u.st)) { const s=u.st[id]; if(s.unit==='round'&&!b3Frozen(u,id)&&--s.n<=0) { b3EndStatus(F,u,id,'time'); beats.push({t:'statusEnd',tgt:u.key,id}); b3AuraEnd(F,u,id,beats); } }
   }
   // Hazards dry up after their rounds.
   // (A vessel, TNB's Grand Amphora, breaks when its rounds run out: engine/b3-custom.js b3VesselExpire.)

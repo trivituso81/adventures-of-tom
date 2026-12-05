@@ -16,6 +16,9 @@ Part D  the save: the Bond record goes into a save and comes back; a save from b
 Part E  (part b, v12bondsb) the 45 Tag Team riders on screen: in a Lab fight with Tom, Grace, Rose and Amy a Tag Team at Bond I leaves no Bond status, at Bond II and III a rider that puts a
         status on the monster shows it on the monster (the rules and the view), a rider's beats play out and the fight goes on without a page error; Rose's follow-up from Amy's pair
         (pair 22) is handed to the screen as a free Basic that hits once.
+Part F  (part c, v12bonds) the 45 Super Tag Team auras on screen: in the same Lab fight a Super Tag Team at Bond I, II and III puts the pair's aura statuses on every family member
+        (and the monsters' on the monsters), the aura beat plays, the screen's status list shows them, an aura that heals or shields leaves the family better off, and the fight goes
+        on without a page error.
 Run (repo root): python3 tools/b3_bonds_test.py     Env: OUT = folder for the screenshots (default tools/shots).
 """
 import functools, http.server, json, os, socketserver, sys, threading
@@ -389,6 +392,58 @@ def part_e(br):
     pg.context.close()
 
 
+# Part F (v12bonds): the auras on screen.
+FSPEND = """([rank,gauge])=>{ B3.F.cfg.bondRank=rank; B3.F.ruckus=gauge; for(const f of B3.F.foes) { f.hp=f.maxHp=99999; f.st={}; } for(const p of B3.F.party) { p.hp=Math.round(p.maxHp*.6); p.pep=Math.max(p.pep,5); }
+  const hp0=B3.F.party.map(p=>p.hp),sh0=B3.F.party.map(p=>b3ShieldTotal(p));
+  b3ViewSync(); b3Render(); b3Set({ruckus:gauge,move:'ruckus:full'}); const e=B3.deck.find(d=>d.ruckus==='full'); if(!e||!e.can.ok) return {err:'cannot: '+(e&&e.can.why)};
+  const actor=B3.actor.id,partner=e.P.partner&&e.P.partner.id,o=window.b3Play; let beats=null; window.b3Play=function(b,cb){ beats=b; window.b3Play=o; return o.apply(this,arguments); };
+  const ok=b3Commit('ruckus:full',null); window.b3Play=o; const F=B3.F,row=B3_BOND_BY_KEY[[actor,partner].sort((x,y)=>B3_BOND_ORDER.indexOf(x)-B3_BOND_ORDER.indexOf(y)).join('|')];
+  const A=(B3_BOND_FX[row.no]||{}).aura||null,L=A?(rank>=3?A.st3:A.st):[];
+  const C=A?((rank>=3&&A.cast3)?A.cast3:A.cast)||[]:[];
+  return {ok,actor,partner,no:row.no,rank,aura:L.map(e=>({id:e.id,to:e.to})),castFoe:C.filter(e=>e.op==='status'&&e.to==='foes').map(e=>e.id),
+    foeSt:F.foes.map(f=>[f.key,Object.keys(f.st)]),partySt:F.party.map(u=>[u.key,Object.keys(u.st)]),beatTypes:(beats||[]).map(x=>x.t),auraBeat:(beats||[]).filter(x=>x.t==='aura').length,
+    better:F.party.map((u,i)=>[u.id,u.hp-hp0[i],b3ShieldTotal(u)-sh0[i]])}; }"""
+VIEWST = """()=>({party:Object.fromEntries(B3.F.party.map(u=>[u.key,(B3.view.u[u.key]||{}).st||[]])),foes:Object.fromEntries(B3.F.foes.map(f=>[f.key,(B3.view.u[f.key]||{}).st||[]]))})"""
+
+
+def part_f(br):
+    t = 'auras'
+    pg, errs = lab_fight(br, 393, 852, '', 'new28', 'f', speed=3)
+    pairs, three, shot = set(), 0, False
+    for turn in range(45):
+        if len(pairs) >= 6 and three >= 2:
+            break
+        check(to_partner(pg), f'{t}: a turn with a partner next came up (turn {turn})')
+        rank = (1, 2, 3)[turn % 3]
+        v = pg.evaluate(FSPEND, [rank, 100])
+        if v.get('err'):
+            check(False, f'{t}: Super Tag Team at Bond {rank}: {v["err"]}')
+            break
+        pairs.add(v['no'])
+        three += 1 if rank == 3 else 0
+        tag = f'{t}: pair {v["no"]} ({v["actor"]} and {v["partner"]}) at Bond {rank}'
+        ally = [e['id'] for e in v['aura'] if e['to'] == 'allies']
+        foe = [e['id'] for e in v['aura'] if e['to'] in ('foes', 'backFoes')]
+        check(bool(v['aura']) and all(i.startswith(f'au{v["no"]}{"c" if rank >= 3 else "a"}') for e in v['aura'] for i in [e['id']]), f'{tag}: the aura is the pair\'s own {"Bond III" if rank >= 3 else "Bond I and II"} set: {v["aura"]}')
+        check(all(i in st for _, st in v['partySt'] for i in ally), f'{tag}: every family member wears the aura {ally}: {v["partySt"]}')
+        check(all(i in st for _, st in v['foeSt'] for i in foe) or v['no'] == 41, f'{tag}: every monster wears the aura {foe}: {v["foeSt"]}')
+        check(all(i in st for _, st in v['foeSt'] for i in v['castFoe']), f'{tag}: every monster wears what the spend cast on it {v["castFoe"]}: {v["foeSt"]}')
+        check(v['auraBeat'] == 1 and 'ruckusSpend' in v['beatTypes'], f'{tag}: the spend plays its beat and then the aura\'s ({v["auraBeat"]})')
+        if v['no'] in (3, 11, 18, 21, 22, 25, 30, 44):
+            check(any(h > 0 or s > 0 for _, h, s in v['better']), f'{tag}: a heal or a shield came with it: {v["better"]}')
+        pg.wait_for_function("()=>battle.state==='command'&&(B3.actor||B3.ui==='done')", timeout=90000)
+        a = pg.evaluate(VIEWST)
+        for k, st in v['partySt']:
+            now = pg.evaluate("(k)=>Object.keys(B3.F.party.find(u=>u.key===k).st)", k)
+            check(all(i in a['party'][k] for i in ally if i in now), f'{tag}: the screen\'s status list for {k} shows the aura: {a["party"][k]}')
+        if rank == 3 and not shot:
+            shot = True
+            pg.screenshot(path=os.path.join(OUT, 'b3-bonds-aura.png'))
+    check(len(pairs) >= 6 and three >= 2, f'{t}: saw {len(pairs)} pairs {sorted(pairs)} and {three} spends at Bond III')
+    check(not real(errs), f'{t}: page errors {real(errs)[:3]}')
+    pg.context.close()
+
+
 with sync_playwright() as p:
     br = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
     part_a(br)
@@ -396,6 +451,7 @@ with sync_playwright() as p:
     part_c(br)
     part_d(br)
     part_e(br)
+    part_f(br)
     br.close()
 
 if fails:
