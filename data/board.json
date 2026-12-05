@@ -17315,6 +17315,41 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-radialmenu3",
+   "tag": "radialmenu3",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "title": "Radial menu: Overpep switch, title one step up",
+   "next": "Add an Overpep switch to the radial Moves list and move the turn title up one pill step on both radial menus.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "prompt": {
+    "what": "Tom's two changes to the radial menu in the Battle Lab.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: a look Tom judges by taste)",
+    "effort": "medium (the steps are known and the piece is small)",
+    "text": "Read CLAUDE.md, then card c-radialmenu3 in data/board.json (history has Tom's words) and engine/b3-radial.js. Make the two changes, run tools/radial_test.py and tools/smoke.py, ship radialmenu3. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "\"In the ability screen, we also need a way to toggle over Pep\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 03:21): In the ability screen, we also need a way to toggle over Pep"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 03:22): Move Tom's turn up as if it were parallel with another pill that was above the top pill on the right side. Do this on both initial menu and the abilities menu"
+    }
+   ]
   }
  ],
  "sessions": [
