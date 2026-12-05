@@ -14820,7 +14820,7 @@
    "changed": "2026-12-04",
    "blocks": [],
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
+    "url": "https://claude.ai/code/session_01RXeukECkv4Cp3PsEuYkJU3",
     "opening": "pasted by Tom from the board"
    },
    "after": "t-studiobatch1matte",
@@ -14918,6 +14918,10 @@
     {
      "d": "2026-12-04",
      "t": "Part shipped as studiobatch1j: Tom passed batch 1's clips and the matte button is ready"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   },
@@ -17646,6 +17650,16 @@
    ],
    "cards": [
     "c-bcc3"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukECkv4Cp3PsEuYkJU3",
+   "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
+   "first": "2026-12-04T23:13:08-08:00",
+   "last": "2026-12-04T23:13:24-08:00",
+   "tags": [],
+   "cards": [
+    "c-studiobatch1"
    ]
   },
   {
@@ -23956,8 +23970,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "0476f9eba9bb05e8047ae5294c239a84e65bb8cd",
- "synced_at": "2026-12-05T07:12:45+00:00",
+ "synced": "72603188233eaebf04859e3e4c4e518b0e748e73",
+ "synced_at": "2026-12-05T07:13:26+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
