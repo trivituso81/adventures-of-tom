@@ -384,6 +384,13 @@ Tom (21:31): "All right, let's record the voice for it now so I can hear it alto
 Tom (22:11): "can he start talking as soon as the bag starts falling"; asked which fall, he chose the drop from above (0.15 s), knowing the mouth stays shut until the hold (the brace and shove clips were made mouth closed). Done: the say step moved to 0.15 s (move file rev 2).
 Tom (22:22) exported his kept take (`local-clips-pending_11_.json`: 3 clips, Bag Bash plus newer takes of "Do you take AmEx?" and "Zone One on-ly."); merged with merge-local.js into data/voice/tom.js (3 added), Voice Library index rebuilt. His script: "Oops! [sarcastic, fast] I think I went over the weight limit again." The take is 3.00 s with speech to 2.72 s, so the line runs 0.15 to 2.87 s; the mouth moves on the hold from 0.98 to 2.87, then the hold stays closed to 4.35. Wiring note for c-studiowire1: the line starts during the brace, before the lipsync part; the lipsync windows start at the hold. Preview 12 sent with his voice (`bagbash-preview-12.mp4`, the 1x half only).
 
+Tom (22:35), on preview 12: "his mouth needs to start moving as soon as he says oops". Done in the preview, free; it needs one new thing in the game (below):
+- His voice in the take (envelope at 10 ms, open above 4 percent of the peak): "Oops" at 0.04 to 0.21 s of the take, then speech on and off to 2.65 s. With the line at 0.15 s the mouth is open from 0.19 s.
+- While the brace and shove clips play (0.15 to 0.98), the open mouth of B_talk is pasted onto each video frame where the voice is loud, moved to where his mouth is in that frame: found by matching the closed mouth and chin box (x 285 to 370, rows 515 to 570) of the anchor and of B in a 40 px search. Brace frames move 0 to 1 px; shove frames 6 to 14 move up to 10 px; shove 15 to 18 (head dipped, match error over 19) keep the mouth closed, 4 frames, about 0.08 s; shove 19 to 24 move 27 px down and left, back to 3 px. Checked on the rendered frames: the open mouth sits on his face in brace and shove frames. The table is `claude/studio/batch-00-mouthtrack.json`, the script `claude/studio/batch-00-mouthtrack.py`.
+- On the hold (0.98 to 2.87) the mouth now follows the same voice envelope instead of a fixed 0.12 s flip.
+- Preview 13 sent (`bagbash-preview-13.mp4`, voice on the 1x half).
+- For the game (c-studiowire1): the engine's `lipsync` swaps two stills on a hold only. This move needs the mouth on moving clips too: bake a second, mouth-open copy of brace f7 to f25 and shove f6 to f24 (the matte frames, the mouth pasted by the table) and have the part swap between the two copies frame for frame by the line's envelope (data/lipsync.js). One new field on a part, no change to the move's rules.
+
 Reply 6: (waiting)
 
 
