@@ -16504,7 +16504,7 @@
    "col": "prog",
    "theme": "Game Shell",
    "title": "Merge Tom's second music export (Dec 5)",
-   "next": "Find which tracks in Tom's second music export are not in the game yet, merge them, test, push.",
+   "next": "Done: Battle and Boss are Tom's new takes in the game; the other 32 tracks in his export were already in.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "chat": {
@@ -16519,6 +16519,10 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "musicmerge5: 2 of 34 tracks were new (battle, boss) and are merged; 32 matched the game."
     }
    ],
    "blocks": [],
@@ -16530,7 +16534,8 @@
     "model": "Claude Sonnet 5.5 (row B: known merge steps in docs/MUSIC_LIBRARY.md section 4)",
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md, docs/MUSIC_LIBRARY.md section 4 and the card c-musicmerge5 in data/board.json. Your first push is the commit board: start c-musicmerge5. Tom's export is the local-music-export JSON attached to the conversation. Compare every track with the live mp3 (same peak level and loudness as recorded in music/manifest.json, or a waveform correlation near 1, means the same take), merge only the tracks that differ with tools/music-library/merge-local.py and its --only option, run node tools/music-library/make-index.js, check each merged loop seam with tools/music-library/seam.py, run python3 -I tools/music-library/test.py and python3 tools/smoke.py, then ship with python3 tools/ship.py musicmerge5. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "after": "nothing for Tom: end"
   },
   {
    "id": "t-svc-voice-gen",

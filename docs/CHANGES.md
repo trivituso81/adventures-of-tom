@@ -1,3 +1,15 @@
+## musicmerge5 (2026-12-05): Tom's new Battle and Boss music are in the game
+
+Card c-musicmerge5. Tom sent a second Music Library export (34 tracks) an hour after musicmerge4. Same check as musicmerge4 (loudness and peak against `music/manifest.json`, waveform correlation where the manifest had no record).
+
+| Track | Result |
+|---|---|
+| battle | NEW: music_v1 take of Tom's new indie-rock prompt (150 BPM, E minor). 75 s take, its 3.5 s fade-out cut, loops at 71.5 s. Seam: no level drop at the join; a short break in the music about 4 s before the end is part of the tune. Its first 4 s are softer than the body. |
+| boss | NEW: music_v2_5 take of the same prompt as before. 90 s take, fade-out cut, loops at 86.4 s. The prompt asks for a standalone intro, so the intro plays again each time it loops. Seam: steady level. |
+| the other 32 | Same take as the game (town, levelup and ns_win match the musicmerge4 merge exactly; victory is not in this export and stays as merged in musicmerge4) |
+
+tracks.json prompts were not changed: as in earlier merges, the exact prompt that made each take is in `music/manifest.json`, and Tom's phone keeps his edited prompt text (his battle prompt has dashes, which tracks.json refuses). Tests: `python3 -I tools/music-library/test.py` 48 of 48, `python3 tools/smoke.py`.
+
 ## board-flightcancelq (2026-12-05): Flight Canceled waits for Tom to approve the podium and the CANCELED board, and its last-part prompt is rewritten
 
 Card c-flightcancel1 (board only, no game file changed, so the full test was skipped under the Battle Guide and board rule). A session claimed the card to finish it, found the two stage props made (QA 15 of 15 and 14 of 15, $0.09) but still `draft` in the Art Library, so it moved the card to Queued behind t-flightcancelart and wrote "ended without shipping" on it. The card's prompt now covers only what is left: confirm the baked props, look at the move with the real pictures, ship flightcancel1. Nothing was built, generated or spent.

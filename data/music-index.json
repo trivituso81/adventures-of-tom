@@ -28,8 +28,8 @@
    "where": "Every regular fight",
    "prompt": "Energetic adventure battle theme at 152 beats per minute. A driving string ostinato, punchy brass stabs, crunchy electric guitar doubling a heroic playful melody, taiko-style drums and a busy rolling bass line. Exciting and fun, a little cheeky, never scary. Big hook that comes back every sixteen bars.",
    "auto": false,
-   "sec": 75.08,
-   "bytes": 901269
+   "sec": 71.55,
+   "bytes": 858951
   },
   {
    "id": "boss",
@@ -41,8 +41,8 @@
    "where": "Boss fights",
    "prompt": "Epic boss battle theme at 164 beats per minute. Pounding war drums, aggressive staccato strings, a pipe organ and a wordless choir pad, snarling low brass, fast electric guitar runs. Urgent and dramatic with a sense of towering stakes, but with a streak of adventure-comedy mischief so it stays family-friendly. Builds in waves with a huge main theme.",
    "auto": false,
-   "sec": 88.35,
-   "bytes": 1060511
+   "sec": 86.41,
+   "bytes": 1037315
   },
   {
    "id": "victory",
