@@ -16687,6 +16687,33 @@
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47489379129",
      "n": 9,
      "est": 0.36
+    },
+    "jobs": {
+     "17": {
+      "n": 17,
+      "name": "studio-tom-sds-A-t2",
+      "step": "pictures",
+      "rev": 1,
+      "state": "done",
+      "url": "https://v3b.fal.media/files/b/0ab52b30/4JJsJeCBqI_kCc-Njm30V_7ke9EcHl.png",
+      "file": "results/batch-01/studio-tom-sds-A-t2.png",
+      "endpoint": "google/nano-banana-2.1/edit",
+      "settings": {
+       "aspect_ratio": "9:16",
+       "resolution": "1K",
+       "output_format": "png",
+       "num_images": 1,
+       "seed": 1
+      },
+      "seed": 1,
+      "charge": 0.04,
+      "charge_basis": "estimate, $0.04: the higher of the planned unit price and fal's own ($0.04) times one picture. fal reports no charge; fal billing has the real one.",
+      "w": 768,
+      "h": 1376,
+      "why": "",
+      "at": "2026-12-05T06:32:02Z",
+      "charged": true
+     }
     }
    },
    "history": [
