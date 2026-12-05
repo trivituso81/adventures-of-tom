@@ -1,3 +1,7 @@
+## studiobatch1f (2026-12-04): the held clips card has no button until the smug pictures are passed
+
+Card c-studiobatch1, part f. The board merge in `tools/ship.py` restores a card a session deletes (it only lays changed cards onto upstream), so `t-studiobatch1clips` could not be removed twice. Instead it is held: column Waiting, its `studio` button removed, text saying nothing is to be tapped yet. It gets its button back after Tom passes the new pictures. Board only; nothing paid, nothing in the game changed.
+
 ## v12bondsb (2026-12-04): Battle spec v12.1 Stage E part b: the 45 Tag Team riders do what the spec prints at Bond II and III
 
 Card c-v12bonds, part b of three (`v12bondsa` shipped, `v12bondsb` this one, `v12bonds` the 45 auras and the Milestone card). Spec `claude/battle-spec-v12.1.md` 5.3 (the rider column). Handoff `docs/handoff/v12bonds.md` (every call I made where the spec prints no number or no target). Rules in `docs/BATTLE3.md` "What Stage E holds".

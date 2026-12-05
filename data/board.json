@@ -16600,16 +16600,13 @@
   {
    "id": "t-studiobatch1clips",
    "lane": "tom",
-   "col": "up",
+   "col": "wait",
    "theme": "Battle Animations",
    "ask": "setup",
-   "title": "Batch 1 clips: make Tom's 7 Frequent Flier clips",
-   "next": "Tap the one button on this card, 'About $0.84: Make the clips (7 clips)', then tap it again to confirm (at most $1.25). The studio-gen Action makes the seven clips in about 10 minutes and closes this card by itself, then c-studiobatch1 checks every frame and builds one preview video per move for you to watch. Nothing to copy or paste.",
+   "title": "Batch 1 clips: waits for the smug faces",
+   "next": "Nothing to tap yet. The seven clips are made after you pass the new smug pictures on t-studiobatch1face; then this card gets its Make the clips button back (about $0.84, at most $1.25).",
    "steps": [
-    "Open this card on the board and find the button 'About $0.84: Make the clips (7 clips)'.",
-    "Tap it once. It changes to 'Tap again to confirm: about $0.84, at most $1.25'.",
-    "Tap it again within 4 seconds. The button says 'Asked. Waiting for the job to start...' and then 'Making...'.",
-    "Nothing more. When the seven clips are made this card closes by itself and c-studiobatch1 checks them."
+    "Do nothing on this card until c-studiobatch1 tells you the new pictures are checked."
    ],
    "blocks": [
     "c-studiobatch1"
@@ -16617,24 +16614,20 @@
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
-    "opening": "Tap Make the clips on the card, twice"
-   },
-   "studio": {
-    "batch": "batch-01",
-    "steps": [
-     "clips"
-    ],
-    "cap": 1.25,
-    "done_when_made": true,
-    "want": false
+    "url": "",
+    "opening": "Waits for the new pictures; nothing to do"
    },
    "history": [
     {
      "d": "2026-12-04",
      "t": "Made by studiobatch1c. Tom looked at the pictures sheet (12-04 22:08: \"go\"): the nine pictures stand as made. Seven clips, one seed, 1.5 s each, first and last frame from the fitted pictures."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Held before any tap: Tom (22:12) wants the faces smugger, so the pictures are remade first (t-studiobatch1face). Button removed; it returns when the new pictures are passed."
     }
-   ]
+   ],
+   "waiting_on": "claude"
   },
   {
    "id": "t-studiobatch1face",
