@@ -14523,6 +14523,16 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukCZeCwwG2Z9XvH7KHu",
+   "title": "Design Bobby's three Vibes and 18 moves",
+   "first": "2026-12-04T20:03:38-08:00",
+   "last": "2026-12-04T20:03:38-08:00",
+   "tags": [],
+   "cards": [
+    "c-bobby-kit"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFaTv1FzgEeHtNXq1C",
    "title": "Write Ilan's hero and walk prompts in the Art Library",
    "first": "2026-12-04T20:02:33-08:00",
@@ -20774,8 +20784,8 @@
    "takes/20261205T032942-w5p/state.json"
   ]
  },
- "synced": "a5e73dbf92dbbe5e05afc3f0aa439d44aeb6dbd6",
- "synced_at": "2026-12-05T04:02:44+00:00",
+ "synced": "3cb4a5859d896ff14c851d6264902c36cbf88e16",
+ "synced_at": "2026-12-05T04:03:50+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
