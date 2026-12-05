@@ -250,7 +250,8 @@ def check_stage(st,path,C,E,W):
         q='%s.objects.%s'%(path,oid)
         if not isinstance(o,dict): E.append(q+': must be an object'); continue
         for k in o:
-            if k not in ('name','kind','bg','size','loop','entry','prompt','motion','words','video','px','group','refs'): E.append('%s: unknown field %s'%(q,k))
+            if k not in ('name','kind','bg','size','loop','entry','prompt','motion','words','video','px','group','refs','ar'): E.append('%s: unknown field %s'%(q,k))
+        if 'ar' in o and o['ar'] not in ('1:1','3:2','2:1','4:3','16:9'): E.append(q+'.ar: the Art Library picture shape, 1:1, 3:2, 2:1, 4:3 or 16:9 (milertransfer1)')
         if o.get('kind') not in ('prop','obj'): E.append(q+'.kind: prop or obj')
         if o.get('bg') not in ('magenta','black','flat','flatkey','alpha'): E.append(q+'.bg: magenta, black, flat (a picture on another flat colour, icfinisher1) or alpha (a picture that is already a cut-out, studiowire1)')
         sz=o.get('size')

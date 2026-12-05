@@ -35842,6 +35842,82 @@
     "bg": "magenta",
     "px": 384
    }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-porschefront",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Black Porsche, three-quarter front (tom, tarmac porsche transfer)",
+   "ar": "3:2",
+   "refs": [
+    "art/raw/stage/tom-porsche.png"
+   ],
+   "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture of the black car (the reference, for the car's exact look and the drawing style). Nothing else.\n\nMake one new picture: the same black car as the reference (a sleek black luxury SUV with tinted windows and polished silver wheels), now seen from a three-quarter front view: the front of the car faces the viewer and is turned toward the left edge, so the whole front with both headlights and the near side of the car show. Both headlights are switched on as bright white lamps. The front wheels are turned a little toward the left, as if the car is steering. The same hand-drawn colored pencil and ink drawing style as the reference, with soft shading and warm golden light from the upper left, no thick outlines, not pixel art. Flat pure magenta (hex FF00FF) background, edge to edge, the car centered with a wide empty margin on every side. Crisp, clean edges all the way around so it can be cut out. No people, nobody visible inside, no hands, no logos or badges, no license plate, no light beams or glow around the car, no shadow, no floor, no text.\n\nFamily friendly for ages 6 and up.\n",
+   "stage": {
+    "key": "tom/porschefront",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 512
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-porscheopen",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Black Porsche, rear door open (tom, tarmac porsche transfer)",
+   "ar": "3:2",
+   "refs": [
+    "art/raw/stage/tom-porsche.png"
+   ],
+   "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture of the black car (the reference, for the car's exact look, its view and the drawing style). Nothing else.\n\nMake one new picture: the same black car exactly as in the reference, seen exactly from the side, the front of the car facing left, both wheels on one level line, at the same size and in the same place. The one change: the rear door nearest the viewer is swung wide open, hinged at its front edge, standing out toward the viewer at an angle, so the dark interior and a tan leather back seat show through the opening. The small white card reading TOM stands propped inside the window of the open door. Everything else stays exactly as in the reference: the body, the tinted windows, the polished silver wheels and the headlights switched on. The same hand-drawn colored pencil and ink drawing style as the reference, with soft shading and warm golden light from the upper left, no thick outlines, not pixel art. Flat pure magenta (hex FF00FF) background, edge to edge, the car centered with a wide empty margin on every side. Crisp, clean edges all the way around so it can be cut out. No people, nobody sitting in the car, no hands, no logos or badges, no license plate, no light beams or glow around the car, no shadow, no floor, no other text.\n\nFamily friendly for ages 6 and up.\n",
+   "stage": {
+    "key": "tom/porscheopen",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 512
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-airstairs",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Private jet stairs (tom, tarmac porsche transfer)",
+   "ar": "3:2",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA private jet's mobile boarding staircase standing on its own: a white staircase with polished gold handrails on both sides and a small square platform at the top, on a low white base with four small black wheels. A plush red carpet runs down every step, from the platform to the bottom step. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen exactly from the side: the platform is at the top left, the steps go down toward the right, and the bottom step reaches the ground at the right. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo airplane, no people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
+   "stage": {
+    "key": "tom/airstairs",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 512
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-redcarpet",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Red carpet (tom, tarmac porsche transfer)",
+   "ar": "2:1",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA long, straight, plush red carpet runner laid flat on the ground, with a thin gold trim along both long edges. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side and a little above, so the top of the carpet shows as one long thin red band running from near the left edge of the picture to near the right edge, the same width all the way, flat and smooth with no folds and no rolled end. Both ends are cut straight. The whole carpet is centered with an empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no ropes or posts, no logos or badges, no text, letters or numbers anywhere.\n",
+   "stage": {
+    "key": "tom/redcarpet",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 768
+   }
   }
  ]
 }

@@ -1,0 +1,7 @@
+IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.
+
+ATTACH: the picture of the black car (the reference, for the car's exact look and the drawing style). Nothing else.
+
+Make one new picture: the same black car as the reference (a sleek black luxury SUV with tinted windows and polished silver wheels), now seen from a three-quarter front view: the front of the car faces the viewer and is turned toward the left edge, so the whole front with both headlights and the near side of the car show. Both headlights are switched on as bright white lamps. The front wheels are turned a little toward the left, as if the car is steering. The same hand-drawn colored pencil and ink drawing style as the reference, with soft shading and warm golden light from the upper left, no thick outlines, not pixel art. Flat pure magenta (hex FF00FF) background, edge to edge, the car centered with a wide empty margin on every side. Crisp, clean edges all the way around so it can be cut out. No people, nobody visible inside, no hands, no logos or badges, no license plate, no light beams or glow around the car, no shadow, no floor, no text.
+
+Family friendly for ages 6 and up.
