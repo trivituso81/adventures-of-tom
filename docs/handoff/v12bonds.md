@@ -160,8 +160,8 @@ Browser tests ran one at a time, on the newest main (14ebf72 and its stamp commi
 
 | Item | State |
 |---|---|
-| The auras | `data/b3-bond-aura.js` gives every row of `B3_BOND_FX` an `aura`: `cast` (and `cast3`), `st` (and `st3` at Bond III) and `rounds`. `b3BondFx` (engine/b3-bond.js) runs the cast, puts the statuses on the family or the monsters and pushes an `aura` beat (a pop on the spender and a line in the log: "<title>: the pair's aura is up for N rounds."). |
-| Statuses | `au<pair no><a for Bond I and II, c for Bond III><letter>`: 45 pairs x 2 sets, each a buff on the family (`aura:true`) or a debuff on the monsters, 2 rounds (3 where a Bond III on or off effect grows; pair 45's monster status lasts 1 turn). The pill reads "AURA", "EXPOSED", "SHAKEN", "RESIST DOWN" or "DISABLED"; the card text is the printed effect. |
+| The auras | `data/b3-bond-aura.js` gives every row of `B3_BOND_FX` an `aura`: `cast` (and `cast3`), `st` (and `st3` at Bond III) and `rounds`. `b3BondFx` (engine/b3-bond.js) runs the cast, puts the statuses on the family or the monsters and pushes an `aura` beat (a gold AURA stamp on the spender and a message line: "<title>: the pair’s aura is up for N rounds."). |
+| Statuses | `au<pair no><a for Bond I and II, c for Bond III><letter>`: 45 pairs x 2 sets, each a buff on the family (`aura:true`) or a debuff on the monsters, 2 rounds (3 where a Bond III on or off effect grows; pair 45's monster status lasts 1 turn). A status that lands shows a pill over the head that reads "AURA", "EXPOSED", "SHAKEN", "RESIST DOWN" or "DISABLED". The family cards draw no status icons in a fight (Details is off since deckfit2): a member's aura is read on the All details sheet a tap on her card opens ("<pair> Aura (2 rounds left)" and the printed effect); a monster's statuses are chips on its plate. |
 | Bond I and II | One aura for both ranks (the spec prints one set of numbers for Bond I and II). |
 | Bond III | The value the row prints where it prints one; where it prints none, half again as big (whole percent, ties to the even number: 15 to 22, 25 to 38, 35 to 52; a count of Pep or ticks the same way) and an on or off effect lasts 3 rounds (`r3`). A line the spec prints "for 2 rounds" at Bond III stays 2 rounds. |
 | New rule pieces | Mod conditions `inFront`, `selfPipsBelow`, `afterAlly`, `tgtDrenchedOrBare`, `skillFlavorAny` (and `selfWhen` on a mod, so a condition that looks only at its holder counts for Speed too); flags `matchSpd`, `freezeBuffs`, `noPush`, `counterX2`, `ruckusHits2`, `noRowGuard`, `noCounterAct`, `noBuffAct`; status fields `reflectAll`, `pierceFlavors`, `extraHit`, `overheal`, `immune`, `onEnd`; hook fields `limit`, `limitKey`, `peeveHit`, `multiHit`, `answer:'thorns'`; the op `matchSpeed`. `engine/b3-bond-aura.js` holds the rules the old code did not have. |
@@ -199,4 +199,29 @@ None. No assertion about a fight length or a win rate moved. A Super Tag Team no
 | `tools/b3-sim.js` | The two new files are in its `DATA` and `RULES` lists. |
 | `tools/b3_bonds_test.py` | Part F added (the auras on screen). |
 
-TESTS_C_TO_FILL
+## Tests run (part c)
+
+Browser tests ran one at a time on the newest main with parts a and b already shipped. The failures listed under "Failures that were there before this build" above are unchanged.
+
+| Test | Result |
+|---|---|
+| `node tools/b3-sim.js check` (group `tools/b3-check-v12h.js`, section 7 is the auras) | 6333 checks, no failures. 20 deliberate breakages of the aura rules were each caught |
+| `python3 tools/b3_bonds_test.py` (Parts A to F) | all passed. Part F spends Super Tag Team at Bond I, II and III in the Lab fight and checks the aura statuses on the family and the monsters, what the spend cast on the monsters, the aura beat, the heal or shield for pairs 3, 11, 18, 21, 22, 25, 30 and 44, the screen's status list, and that a tap on a family card opens her details with the aura, its rounds left and its effect |
+| `python3 tools/b3_ledger_test.py`, `python3 tools/b3_pins_test.py` | all passed |
+| `python3 tools/b3_migrate_test.py` | one line fails, "chapter 3: the bag, the coins and the flags are not touched", as on the commit before |
+| `python3 tools/b3_test.py` s7 and s21 | passed |
+| `python3 tools/b3_test.py` s4 | the same two failures as before ("the old Vibes overlay is still defined: ['B3V']", "tapping Tom should show his Vibes") |
+| `python3 tools/b3_test.py` s5 | stops on a null `b3Entry()` read, as before |
+| `python3 tools/b3_layout_test.py` (six sizes plus the rotated phone) | 222 lines, every one the Battle Lab clock text under 12.5 px (before too); no other line |
+| `python3 tools/dashboard_test.py` | crashes at its Change page step ("waiting for locator #menu button Board"), after 132 checks pass; the same on the pushed part b commit (e4686ef), so it is not this build. Because it never reaches its real-board jump checks, I proved the new card's jump by hand: Take me there with `{fight:'new', i:39}` on the dashboard puts the game in NEW 40: TWO DOG-EARS with Tom, Grace, Rose and Boppy against Dog-Ear A and B, the pane header names the fight, no page errors |
+| `node tools/guidegen/build_map.js` | runs (746 animations) and changes no file |
+| `python3 tools/clip-audit/unused_voice.py` | the same two old items as before (`rose.sharing_caring`, one dialogue clip not in the harvest); no line was added |
+| `python3 tools/smoke.py` (the full game test; this build changes engine files) | everything passes except "tags not bumped" (`tools/ship.py` bumps them) and "night manifest FAIL" for `tools/board_studio_test.py` and `tools/art-library/studiogen_test.py`, two tests added by other sessions that are on origin/main the same way |
+| `python3 tools/ch5_b3_test.py` | stops at the Tardy Bell victory card, as before (8 checks pass) |
+| `python3 tools/ch7_test.py` | stops at "staff door goes to the Stacks" and "5fic: battle won", as before (5 checks pass) |
+| `python3 tools/ch12_b3_test.py` | 11 checks pass, up to the Gridlock Prime fight, which does not finish; I stopped it there, as the earlier handoffs did |
+| Not run | `ch11_b3_test.py`, `ch14_b3_test.py`, `ch15_b3_test.py` (about 30 minutes each, no baseline recorded); `b3_test.py` s6 and s16 (they fail on the base) |
+
+## Where the aura shows on screen
+
+The fight screen's family cards never draw status icons (Details has been off since deckfit2, `b3Details()` is false), so there is no AURA pill on a card. What shows: a gold AURA stamp over the spender and a message line when the spend lands, a short pill over each head as a status lands (AURA on the family; EXPOSED, SHAKEN, RESIST DOWN or DISABLED on a monster), a chip on a monster's plate for each status it carries, and, on a tap on a family card, the details sheet with "<pair> Aura (N rounds left)" and the printed effect (screenshot `tools/shots/b3-bonds-aura.png`). Auras from different pairs stack when two Super Tag Teams land within 2 rounds of each other (the test sets the gauge to 100 each time to do it); I did not measure how often that can happen in real play. The only screen code part c added is the aura beat's stamp and message line in `b3Show` (`engine/b3-play.js`).

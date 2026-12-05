@@ -436,9 +436,18 @@ def part_f(br):
         for k, st in v['partySt']:
             now = pg.evaluate("(k)=>Object.keys(B3.F.party.find(u=>u.key===k).st)", k)
             check(all(i in a['party'][k] for i in ally if i in now), f'{tag}: the screen\'s status list for {k} shows the aura: {a["party"][k]}')
-        if rank == 3 and not shot:
+        if rank == 3 and not shot and ally:
+            # the fight screen's family cards draw no status icons (Details is off since deckfit2): a member's aura is read on the All details sheet a tap opens
             shot = True
+            key = pg.evaluate("()=>B3.F.party.find(u=>u!==B3.actor).key")
+            pg.click(f'#b3-cards .pc[data-key="{key}"]')
+            pg.wait_for_function("()=>!$('b3-sheet').hidden", timeout=5000)
+            sheet = pg.evaluate("()=>$('b3-sheet').innerText")
+            name = pg.evaluate("(id)=>B3_STATUS[id].name", ally[0])
+            check(name in sheet and 'rounds left' in sheet, f'{tag}: tapping a member opens her details with the aura "{name}" and its rounds left: {sheet!r}')
+            pg.wait_for_timeout(600)   # the sheet fades in
             pg.screenshot(path=os.path.join(OUT, 'b3-bonds-aura.png'))
+            pg.click('#b3-sheet [data-close]')
     check(len(pairs) >= 6 and three >= 2, f'{t}: saw {len(pairs)} pairs {sorted(pairs)} and {three} spends at Bond III')
     check(not real(errs), f'{t}: page errors {real(errs)[:3]}')
     pg.context.close()

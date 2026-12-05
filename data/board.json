@@ -12559,9 +12559,9 @@
    "theme": "Battle System",
    "night": false,
    "title": "Battle v12.1 Stage E: Bonds, Combo Attack, riders and auras",
-   "next": "Waits on c-v12pins (Stage D, shipped as build v12pins) and on the Tom card t-start-v12bonds, which hands you the exact text to paste into a new Sonnet 5.5 conversation at xhigh effort. It builds the Bond ranks and the fast track, Combo Attack and its flavors, the Tag Team and Super Tag Team numbers and pip caps, the 45 riders and 45 auras, the 135 titles on screen with the 26 recorded skins kept and their lines played or skipped by the N1 rule, and the combo clip and Vibe object lookups with stand-ins. It ends by making the one Milestone card for Tom.",
+   "next": "Stage E is finished: build v12bonds, shipped in three parts (v12bondsa, v12bondsb, v12bonds). Every pair has a Bond rank (I to III; Bond II after 4 won battles together, Bond III from chapter 12; the fast track for pairs with Justin or Olivia and pairs that first fight together from chapter 9) kept in the save with a migration that changes nothing the second time. Combo Attack has the table's Tag Team and Super Tag Team numbers and pip caps at each rank, adds nothing to the gauge, and a Super Tag Team hits every monster at the 70% share for all 45 pairs. The 45 riders (Tag Team, Bond II and III) and the 45 auras (Super Tag Team, 2 rounds) do what the spec prints; where Bond III prints no number it is half again as big and an on or off effect lasts 3 rounds. The 135 titles show on screen for every pair, the 26 recorded skins keep their ids, flags and lines (12 lines are skipped by the N1 rule, listed in the handoff), and the combo clip and Vibe object lookups use stand-ins. My calls where the spec prints no number, and one open reading (pair 43's '+25% Composure damage'): docs/handoff/v12bonds.md. No monster number moved, no check was loosened and no clip was built. Next is your Milestone card t-v12milestone: open it on the board and follow its steps. No Claude card follows.",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "t-v12milestone",
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
@@ -12593,6 +12593,10 @@
     {
      "d": "2026-12-04",
      "t": "Part shipped as v12bondsb: Battle spec v12.1 Stage E part b: the 45 Tag Team riders do what the spec prints at Bond II and III"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Built as build v12bonds in three parts (v12bondsa: ranks, Combo Attack, titles and lookups; v12bondsb: the 45 riders; v12bonds: the 45 auras). No Claude card follows, so this card hands to the Milestone card t-v12milestone. Result and calls: docs/handoff/v12bonds.md."
     }
    ]
   },
@@ -18174,6 +18178,33 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "t-v12milestone",
+   "title": "Milestone: check the move list, Pins and Bonds",
+   "theme": "Battle System",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says v12bonds or a later name. Then ADMIN > BATTLE LAB > NEW BATTLE > NEW 40: TWO DOG-EARS with Tom, Grace, Rose and Boppy (or Take me there on the dashboard, which opens that fight). About 20 minutes. Judge the mechanics only. 1. The Bonds (the new part). Go back to the Lab list and press BOND RANK once so it reads BOND RANK: I (it starts at III), then start the fight. When the Combo bar at the bottom reaches 50%, press Tag Team: the herald ribbon at the top shows the pair's new title (Tom and Grace: Tata-Niece Alley-Oop at Bond I, Charged Tata-Niece Alley-Oop at II, Showstopper Tata-Niece Alley-Oop at III; a long title wraps onto two lines). Then do it again at BOND RANK: III (press BOND RANK twice more): after a Tag Team at Bond II or III the monster it hit carries the pair's rider on its card (tap it to read the words), and at Bond III both partners get 1 Pep back. At 100% press Super Tag Team: every monster is hit, a gold AURA stamp pops over the spender, the message line says the aura is up for 2 rounds, and a green AURA pill shows over each family member. The family cards draw no status icons in a fight, so tap a family card to read her aura: the details sheet lists it with its rounds left and its printed effect. A heal or a shield or a status on the monsters comes with it for some pairs (a monster's statuses are chips on its plate). Try two different pairs and ask: does each button read clearly, is it worth waiting for, is the aura easy to understand from its words. 2. The finished move list. On a turn, open the list: it shows at most 7 rows with no scrolling. To get the MINOR rows, go back to the Lab list, ADMIN > BATTLE LAB > VIBES AND RANKS, pick Grace, and in the Extra Vibes Picker choose 2 Core Skills of another Vibe; in the fight a MINOR pennant sits on the list's left edge and switches to the Minor moves and back (it reads MAIN there). Ask: is the list easy to read, is the pennant easy to find and tap. 3. The Pins. Open the game menu from the map (CHAPTERS > Chapter 7 puts you at chapter 7), then the menu book's Pins tab (Family Scrapbook): the 20 Pins with their pictures and words, where each is found, and one Pin slot for each person. A Pin joins the Scrapbook after the 4th win with its item worn, so only the page itself can be judged here: does it read clearly and feel good to use? On purpose: no monster number changed; the clips for the combos and the Vibe objects are stand-ins (the partner's own Basic move and the Main Vibe's icon), so do not review animations; Pair 43's printed '+25% Composure damage' is built only as its '+1 pip on Pet Peeves'. Then press All good on this card, or Something is wrong and type what you saw. Stage E's notes and every call I made where the spec prints no number: docs/handoff/v12bonds.md.",
+   "blocks": [],
+   "fyi": true,
+   "jump": {
+    "fight": "new",
+    "i": 39
+   },
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFU1DCjVqxrmY6jtLz",
+    "opening": "created by the v12bonds session"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Created by the v12bonds session (the last part of Stage E): the one Milestone card of spec section 6 and Tom's chain (12-03: \"I'll check at the end\"), for the finished move list (Stage C), the Pins and the Scrapbook (Stage D) and the Bonds (Stage E). Jump set to the Lab fight NEW 40 (list index 39), a chapter 7 fight with Tom, Grace, Rose and Boppy, where the Bond rank row, Tag Team, Super Tag Team and the move list all show. The Pins page is in the menu book, which the Lab fight cannot open."
+    }
+   ]
   }
  ],
  "sessions": [
