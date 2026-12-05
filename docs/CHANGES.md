@@ -1,3 +1,7 @@
+## studiobatch1e (2026-12-04): the retired clips card t-studiobatch1clips is really gone from the board
+
+Card c-studiobatch1, part e. studiobatch1d deleted `t-studiobatch1clips`, but the board merge in `tools/ship.py` put it back from upstream (a card deleted on one side comes back). Deleted again, board only. It would have failed its preflight unpaid (its pictures end -t2 and do not exist yet); the clips card returns after Tom passes the new pictures. Nothing paid, nothing in the game changed.
+
 ## studiobatch1d (2026-12-04): batch 1's nine pictures are remade with a smug look before any clip is made
 
 Card c-studiobatch1, part d. Tom (12-04 22:12): "im just a little worried he doesnt look smug enough. his face looks so unexpressive in most of these". Faces are made in the pictures and never asked of a clip (claude/animation-studio.md section 3), and no clip had been made, so the clips card `t-studiobatch1clips` was retired unpaid and `data/studio-requests.json` batch `batch-01` got jobs 17 to 25: the same nine pictures with one change, a smug look (one eyebrow raised, half-lidded eyes, a closed-lip smirk); names end -t2, the first nine stay in `art/raw/stage/`. Clip jobs 10 to 16 now point at the -t2 pictures. Tom card `t-studiobatch1face` has the Make the pictures button ($0.36, cap $0.45). Nothing paid was run and nothing in the game changed (full test skipped under the rule for pushes that change only the board, docs and request file).
