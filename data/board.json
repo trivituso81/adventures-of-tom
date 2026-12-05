@@ -16446,6 +16446,10 @@
       }
      }
     }
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukEc3PXtEWeZt6e6LsT",
+    "opening": "unknown"
    }
   },
   {
@@ -16487,6 +16491,29 @@
     {
      "d": "2026-12-05",
      "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05"
+  },
+  {
+   "id": "b-board-flightcancelq",
+   "tag": "board-flightcancelq",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-05",
+   "theme": "Tools",
+   "title": "Flight Canceled waits for Tom to approve the podium and the CANCELED board, and its last-part prompt is rewritten",
+   "next": "Done: Flight Canceled waits for Tom to approve the podium and the CANCELED board, and its last-part prompt is rewritten",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukEc3PXtEWeZt6e6LsT",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as board-flightcancelq. Added by board-sync because the build had no card."
     }
    ],
    "blocks": [],
@@ -16571,10 +16598,14 @@
    "url": "https://claude.ai/code/session_01RXeukEc3PXtEWeZt6e6LsT",
    "title": "Wire Tom's Flight Canceled (7 s)",
    "first": "2026-12-05T00:49:20-08:00",
-   "last": "2026-12-05T00:49:20-08:00",
-   "tags": [],
+   "last": "2026-12-05T00:50:42-08:00",
+   "tags": [
+    "board-flightcancelq"
+   ],
    "cards": [
-    "c-flightcancel1"
+    "c-flightcancel1",
+    "t-flightcancelart",
+    "b-board-flightcancelq"
    ]
   },
   {
@@ -22968,8 +22999,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "8715822136b6aa95c1f1dc35b635182c3724f032",
- "synced_at": "2026-12-05T08:49:34+00:00",
+ "synced": "eac7d88b19a7fb8286990e546d612b23443fc054",
+ "synced_at": "2026-12-05T08:51:01+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
