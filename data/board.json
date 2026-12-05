@@ -17963,6 +17963,29 @@
    },
    "after": "nothing for Tom: end",
    "done": "2026-12-04"
+  },
+  {
+   "id": "b-guardtom2",
+   "tag": "guardtom2",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-04",
+   "theme": "Game Shell",
+   "title": "Tom's guard is his own upload again; the colour cleanup is undone",
+   "next": "Done: Tom's guard is his own upload again; the colour cleanup is undone",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as guardtom2. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04"
   }
  ],
  "sessions": [
@@ -18000,6 +18023,34 @@
    ],
    "cards": [
     "c-bcc3"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
+   "title": "Put Tom's own Defend video in the game and remove the old Wan Tom videos",
+   "first": "2026-12-04T17:35:16-08:00",
+   "last": "2026-12-04T23:26:55-08:00",
+   "tags": [
+    "tomguardown1",
+    "board-guardnoshadow",
+    "guardpics1",
+    "guardclips1",
+    "guardclips2",
+    "guardrise1",
+    "board-tomguard",
+    "guardtom1",
+    "guardtom2"
+   ],
+   "cards": [
+    "c-tomguardown1",
+    "c-guardpics1",
+    "c-guardclips",
+    "c-guardclips2",
+    "c-guardrise1",
+    "t-tomguardshadow",
+    "b-board-tomguard",
+    "c-guardtom1",
+    "b-guardtom2"
    ]
   },
   {
@@ -18069,32 +18120,6 @@
     "t-studiobatch1pics",
     "t-studiobatch1clips",
     "t-studiobatch1matte"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
-   "title": "Put Tom's own Defend video in the game and remove the old Wan Tom videos",
-   "first": "2026-12-04T17:35:16-08:00",
-   "last": "2026-12-04T23:15:57-08:00",
-   "tags": [
-    "tomguardown1",
-    "board-guardnoshadow",
-    "guardpics1",
-    "guardclips1",
-    "guardclips2",
-    "guardrise1",
-    "board-tomguard",
-    "guardtom1"
-   ],
-   "cards": [
-    "c-tomguardown1",
-    "c-guardpics1",
-    "c-guardclips",
-    "c-guardclips2",
-    "c-guardrise1",
-    "t-tomguardshadow",
-    "b-board-tomguard",
-    "c-guardtom1"
    ]
   },
   {
@@ -24175,16 +24200,6 @@
     "c-costs1icon",
     "c-costsduoplan"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukD93dnwrF3uibZJwt4",
-   "title": "Old battle screen problems: check them in the new battle",
-   "first": "2026-11-21T07:26:17Z",
-   "last": "2026-11-21T07:26:17Z",
-   "tags": [],
-   "cards": [
-    "c-qa-battle2"
-   ]
   }
  ],
  "seen": {
@@ -24334,8 +24349,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "0945d7ebfb6df7f8fbcb3da612f252fb0af6f540",
- "synced_at": "2026-12-05T07:25:40+00:00",
+ "synced": "c5b7093ac19f9a8c2b7002d8594ee909d8b2c132",
+ "synced_at": "2026-12-05T07:27:11+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
