@@ -15532,7 +15532,7 @@
    "id": "c-idlerate1",
    "tag": "idlerate1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Make every character breathe and blink at the same rate",
@@ -15540,7 +15540,7 @@
    "blocks": [],
    "after": "t-idlerate1-look",
    "created": "2026-12-05",
-   "changed": "2026-12-04",
+   "changed": "2026-12-05",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukDXgfXjAYFD1Qx2CUi",
     "opening": "pasted by Tom from the board"
@@ -15566,6 +15566,10 @@
     {
      "d": "2026-12-05",
      "t": "Built tools/idle_rate.py (measuring), tools/idle_loop.py (loops) and bake_clip.py --seq. Every family idle is now a 20 s loop of five 4 s breaths (15 a minute) with six blinks (gaps 3.2 to 4.8 s, all different, one double, 0.16 to 0.20 s long), offset between people. Played 120 s by the tool: 15 breaths a minute for all nine. Limits told on the card t-idlerate1-look: the uploads put a small hop in the body at each blink."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as idlerate1: all nine family idles breathe 15 times a minute and blink every 3 to 5 seconds, offset between people"
     }
    ],
    "prompt": {
@@ -15576,7 +15580,8 @@
     "model": "Claude Sonnet 5.5",
     "effort": "high",
     "text": "Read CLAUDE.md and card c-idlerate1 in data/board.json, and docs/CHANGES.md stdposes11g, h and i. Goal: every family idle (Tom, TNB, Rose, Amy, Olivia, Grace, Deedee, Boppy, Justin) has the SAME breathing rate and the SAME blink rhythm (same typical gap between blinks, same blink length), blinks offset between people. Order matters: first measure and set the breathing rate (a playback speed per idle), then build each idle's loop so blinks come at the target gap without changing the breathing; slowing a clip slows its blinks, so blinks are set last with `--pace` in tools/clip-bake/bake_clip.py (a blink plays at its own speed) and by how many calm breathing cycles sit between blinks (a loop is built from the person's own upload frames, never new generations, nothing paid). Build a measuring tool first (tools/idle_rate.py): per idle, find the blinks (eye region, checked by looking at a contact sheet for each person, the earlier dark-pixel count was too noisy) and the breath period, print a table of people against breaths per minute, seconds between blinks, blink length, then bake, then print the table again. Install with tools/clip-bake/bake_clip.py (Olivia must stay at step 2, WebP height limit), new ?v= tag on every sheet, full tools/smoke.py. Never repeat a clip's picture edits. Then make one Tom play card (ask play, phone) to look at it. Attach trivituso81/adventures-of-tom with push access (add_repo). TARGETS (Tom 12-04 22:40: he has no example he likes and wants modern game best practice; these are the starting numbers, the session may check them against a quick search and says so if it changes one): blink every 3 to 5 seconds, each gap random inside that range (never a fixed beat), now and then a double blink; one blink lasts 0.15 to 0.25 s (close fast, open a little slower); breathing one full cycle every 4 seconds (about 15 a minute), a small even movement; same numbers for every person, blinks offset between people so they never match."
-   }
+   },
+   "done": "2026-12-05"
   },
   {
    "id": "t-studiobatch1matte",
@@ -16418,6 +16423,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukDXgfXjAYFD1Qx2CUi",
+   "title": "Make every character breathe and blink at the same rate",
+   "first": "2026-12-04T22:44:26-08:00",
+   "last": "2026-12-05T00:36:32-08:00",
+   "tags": [
+    "idlerate1"
+   ],
+   "cards": [
+    "c-idlerate1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukEe6umq8XDU4UjxT2e",
    "title": "Wire Tom's Suite Door Slide (7 s)",
    "first": "2026-12-04T23:25:28-08:00",
@@ -16612,16 +16629,6 @@
     "t-studiobatch1pics",
     "t-studiobatch1clips",
     "t-studiobatch1matte"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDXgfXjAYFD1Qx2CUi",
-   "title": "Make every character breathe and blink at the same rate",
-   "first": "2026-12-04T22:44:26-08:00",
-   "last": "2026-12-04T22:44:26-08:00",
-   "tags": [],
-   "cards": [
-    "c-idlerate1"
    ]
   },
   {
@@ -22818,8 +22825,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "36c4b6f912cfb6f12a527f0edf187bb455f0e571",
- "synced_at": "2026-12-05T08:24:48+00:00",
+ "synced": "0896e3a516364057243dcb0defae3b623a97438d",
+ "synced_at": "2026-12-05T08:36:49+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
