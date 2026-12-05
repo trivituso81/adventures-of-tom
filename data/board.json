@@ -2605,16 +2605,12 @@
    "ask": "setup",
    "fyi": true,
    "blocks": [],
-   "next": "Night of 2026-12-04. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Start Battle Stage D by hand (Sonnet 5.5, xhigh): 1. Open a NEW conversation in Claude Code on the web (or the app) for trivituso81/adventures-of-tom. 2. Choose the model Claude Sonnet 5.5 and set effort to xhigh. 3. Press Copy this text below and paste it as your first message, then send it. Stage D card ... (full steps on the card). Starts used: 0 of 5. Limits of the night QA: the test browser is Chromium on a server, not Safari on the iPhone; it cannot hear, cannot judge touch, and cannot see the Duo fold.",
+   "next": "Night of 2026-12-05. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Stuck twice: Design Bobby's three Vibes and 18 moves: Card c-bobby-kit (Design Bobby's three Vibes and 18 moves) stalled again after its one automatic rescue. The rescue started 2:03 AM and went quiet for 2 hours. Tap Start again to give it a fresh session, or Not needed to retire it. Starts used: 0 of 5. Limits of the night QA: the test browser is Chromium on a server, not Safari on the iPhone; it cannot hear, cannot judge touch, and cannot see the Duo fold.",
    "chat": {
     "url": "https://claude.ai/code/cse_01RXeukEJLmj5a5ydSskzMGQ",
     "opening": "board"
    },
    "history": [
-    {
-     "d": "2026-11-26",
-     "t": "Not running: START fired the task but its conversation pushed nothing in 30 minutes. Back to Up next. Use Copy prompt or START again."
-    },
     {
      "d": "2026-11-26",
      "t": "Started by the night shift."
@@ -2651,10 +2647,14 @@
     {
      "d": "2026-12-04",
      "t": "Night of 2026-12-04: Night of 2026-12-04. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Star"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Night of 2026-12-05: Night of 2026-12-05. Ran: nothing started. Shipped: nothing. Tests: no test run yet (it is built by card c-nighttests). Closed for you: nothing. Needs you: Stuc"
     }
    ],
    "created": "2026-11-21",
-   "changed": "2026-12-04",
+   "changed": "2026-12-05",
    "sections": [
     [
      "Ran",
@@ -2683,7 +2683,7 @@
     [
      "Needs you",
      [
-      "Start Battle Stage D by hand (Sonnet 5.5, xhigh): 1. Open a NEW conversation in Claude Code on the web (or the app) for trivituso81/adventures-of-tom. 2. Choose the model Claude Sonnet 5.5 and set effort to xhigh. 3. Press Copy this text below and paste it as your first message, then send it. Stage D card ... (full steps on the card)"
+      "Stuck twice: Design Bobby's three Vibes and 18 moves: Card c-bobby-kit (Design Bobby's three Vibes and 18 moves) stalled again after its one automatic rescue. The rescue started 2:03 AM and went quiet for 2 hours. Tap Start again to give it a fresh session, or Not needed to retire it."
      ]
     ],
     [
@@ -2699,7 +2699,7 @@
      ]
     ]
    ],
-   "night_key": "2026-12-04",
+   "night_key": "2026-12-05",
    "tag": "t-lastnight",
    "after": "nothing for Tom: end"
   },
@@ -17716,7 +17716,7 @@
    "id": "c-polishloop1",
    "tag": "polishloop1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Studio: a polish loop, so moves arrive finished",
@@ -17756,19 +17756,23 @@
     {
      "d": "2026-12-05",
      "t": "Result (polishloop1): built and tested at 951 x 648 only, nothing paid, no existing move changed. Dry run on Overweight Bag Bash (a move you like): the second Claude scored its 13 lines from 5 to 7 out of 10 from a real fight, so it would not have passed. Three of its findings I checked on the frames and they are real: with three small monsters the bag hits one Mudling and falls on the other; in the real fight line-up your pushed-out hands end over Grace's face for about three seconds; about 1.3 s near the end in which nothing changes. Not proven yet: that the second Claude's 7 is your 7 (c-polishloop2 scores Reserve Card Flex as a reference first, and your first reel answers it). The two board changes of the postmortem (R5, R9) are card c-boardone1."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as polishloop1: a polish loop so family moves arrive finished: your notes as a checklist, a beat sheet you approve in words, a second Claude that scores a real recording, new polish tools in battle, and a reel that plays a whole Vibe"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukH33LfyRd6AwPPfV7j",
     "opening": "\"Open card c-polishloop1 on the board and use Copy prompt.\""
-   }
+   },
+   "done": "2026-12-05"
   },
   {
    "id": "c-polishloop2",
    "tag": "polishloop2",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "claude",
+   "col": "up",
    "theme": "Battle Animations",
    "night": false,
    "title": "Polish loop proof: remake Tom's four weak Frequent Fliers",
@@ -17798,6 +17802,10 @@
     {
      "d": "2026-12-05",
      "t": "Prompt rewritten by polishloop1 with the real files and tools (claude/studio/polish-loop.md, tools/polish/). Two parts on one prompt: the beat sheets for Tom's approval first (polishloop2a), then the loop and the reel."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Unblocked: Studio: a polish loop, so moves arrive finished is done."
     }
    ]
   },
@@ -18077,6 +18085,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukH33LfyRd6AwPPfV7j",
+   "title": "Studio: a polish loop, so moves arrive finished",
+   "first": "2026-12-05T09:57:26-08:00",
+   "last": "2026-12-05T12:04:13-08:00",
+   "tags": [
+    "polishloop1"
+   ],
+   "cards": [
+    "c-polishloop1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDeFJtu4SBjCXLhRta",
    "title": "Postmortem: Tom's whole Frequent Flier Vibe (six moves)",
    "first": "2026-12-05T09:31:25-08:00",
@@ -18126,16 +18146,6 @@
    "tags": [],
    "cards": [
     "c-bobby-kit"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukH33LfyRd6AwPPfV7j",
-   "title": "Studio: a polish loop, so moves arrive finished",
-   "first": "2026-12-05T09:57:26-08:00",
-   "last": "2026-12-05T09:57:26-08:00",
-   "tags": [],
-   "cards": [
-    "c-polishloop1"
    ]
   },
   {
@@ -23510,228 +23520,6 @@
    "cards": [
     "c-reports-8"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFoLKSmJfeAAAAP5kf",
-   "title": "Fix: Play the Grump Hollow wrapper trail",
-   "first": "2026-11-21T19:42:45Z",
-   "last": "2026-11-21T19:50:38Z",
-   "tags": [
-    "fix-hollowtrail-play-3",
-    "nighttests",
-    "fix-qa-bug03-look",
-    "wanch2a",
-    "fix-ch1flight-2",
-    "guidestatus1-restore2",
-    "board-dashboard",
-    "b3s18d",
-    "b3s18c",
-    "gem1v",
-    "b3s18",
-    "guidestatus1-restore",
-    "b3s18e",
-    "guideprompts1a",
-    "guidestatus1",
-    "fix-anim-grace-squeeze-qxim",
-    "board-night",
-    "b3s18b",
-    "buildpill1",
-    "portraits2",
-    "b3s18a",
-    "guidegen1",
-    "anim-tom-dodge-ner3",
-    "artgen3",
-    "fix-anim-grace-squeeze-qxima",
-    "idea-savedportraits",
-    "idea-tomgrace",
-    "artfallback1",
-    "anim-rose-hit-uy5r",
-    "anim-tom-loungepass-lf2z",
-    "anim-rose-dodge-v89r",
-    "b3s17",
-    "boardsubfold1",
-    "anim-grace-cubepop-tvik",
-    "anim-deedee-scrub-1irj",
-    "anim-deedee-windex-z9p8",
-    "anim-deedee-give-yy1o",
-    "anim-deedee-ko-yes1",
-    "board-artfallback",
-    "anim-grace-squeeze-qxim",
-    "guidegen1b",
-    "anim-rose-give-w5ws",
-    "anim-rose-victory-vqjc",
-    "guidegen1a",
-    "board-guidegen",
-    "anim-grace-give-q4es",
-    "board-guideplanned",
-    "board-guidevibe3",
-    "b3s17c",
-    "costsduo1",
-    "b3s17b",
-    "costsduoplan",
-    "b3s17a",
-    "costs1icon",
-    "battleguide1",
-    "costs1",
-    "qa-battle2",
-    "voicepurge221",
-    "ch2lessons",
-    "b3s15",
-    "fix-itembannerart-pics-4",
-    "projclean1",
-    "board-itemart-refs",
-    "fix-itembannerart-pics-3",
-    "projclean1f",
-    "fix-conflictmarks",
-    "board-boppy-bigfish",
-    "boppy-bigfisha",
-    "projclean1e",
-    "board-b3s15",
-    "projclean1d",
-    "projclean1c",
-    "projclean2b",
-    "projclean2a",
-    "projclean1b",
-    "projclean1a",
-    "b3s14b",
-    "b3s14",
-    "qa-bug03",
-    "b3s13",
-    "wanch1",
-    "b3s13c",
-    "b3s13b",
-    "wanch1h",
-    "qa-bug12c",
-    "itemdef-css",
-    "fix-gatelayer-pics-2",
-    "itemdef1",
-    "qa-coh03",
-    "fix-itembannerart-pics-2",
-    "b3s13a",
-    "fix-gatelayer-pics-2b",
-    "qa-coh05",
-    "voiceboard1",
-    "fix-gatelayer-pics-2a",
-    "fix-hollowtrail-play-2",
-    "board-qa2",
-    "qa-coh07",
-    "wanch1g",
-    "fix-ch1flight",
-    "wanch1f",
-    "qa-bug01",
-    "qa-txt04",
-    "qa-coh02",
-    "qa-bug02",
-    "qa-bug12",
-    "qa-bug08"
-   ],
-   "cards": [
-    "c-fix-hollowtrail-play-3",
-    "b-board-artfallback",
-    "b-board-b3s15",
-    "b-board-boppy-bigfish",
-    "b-board-dashboard",
-    "b-board-guidegen",
-    "b-board-guideplanned",
-    "b-board-guidevibe3",
-    "b-board-itemart-refs",
-    "b-board-night",
-    "b-board-qa2",
-    "b-fix-conflictmarks",
-    "b-guidestatus1-restore",
-    "b-guidestatus1-restore2",
-    "b-portraits2",
-    "b-projclean2a",
-    "b-projclean2b",
-    "c-anim-deedee-give-yy1o",
-    "c-anim-deedee-ko-yes1",
-    "c-anim-deedee-scrub-1irj",
-    "c-anim-deedee-windex-z9p8",
-    "c-anim-grace-cubepop-tvik",
-    "c-anim-grace-give-q4es",
-    "c-anim-grace-squeeze-qxim",
-    "c-anim-rose-dodge-v89r",
-    "c-anim-rose-give-w5ws",
-    "c-anim-rose-hit-uy5r",
-    "c-anim-rose-victory-vqjc",
-    "c-anim-tom-dodge-ner3",
-    "c-anim-tom-loungepass-lf2z",
-    "c-artfallback",
-    "c-artgen3",
-    "c-b3s13",
-    "c-b3s14",
-    "c-b3s14b",
-    "c-b3s15",
-    "c-b3s17",
-    "c-b3s18",
-    "c-battleguide",
-    "c-boardsubfold1",
-    "c-boppy-bigfish",
-    "c-buildpill1",
-    "c-ch2lessons",
-    "c-costs1",
-    "c-costs1icon",
-    "c-costsduo1",
-    "c-costsduoplan",
-    "c-fix-anim-grace-squeeze-qxim",
-    "c-fix-ch1flight",
-    "c-fix-ch1flight-2",
-    "c-fix-gatelayer-pics-2",
-    "c-fix-hollowtrail-play-2",
-    "c-fix-itembannerart-pics-2",
-    "c-fix-itembannerart-pics-3",
-    "c-fix-itembannerart-pics-4",
-    "c-fix-qa-bug03-look",
-    "c-gem1v",
-    "c-guidegen",
-    "c-guideprompts",
-    "c-guidestatus",
-    "c-idea-savedportraits",
-    "c-idea-tomgrace",
-    "c-itemdef1",
-    "c-nighttests",
-    "c-projclean",
-    "c-qa-battle2",
-    "c-qa-bug01",
-    "c-qa-bug02",
-    "c-qa-bug03",
-    "c-qa-bug08",
-    "c-qa-bug12",
-    "c-qa-bug12c",
-    "c-qa-coh02",
-    "c-qa-coh03",
-    "c-qa-coh05",
-    "c-qa-coh07",
-    "c-qa-txt04",
-    "c-voiceboard",
-    "c-voicepurge221",
-    "c-wanch1",
-    "c-wanch2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCqw1GyaN2utsod3GN",
-   "title": "Fix: Look for people on roofs in the Square and the Row",
-   "first": "2026-11-21T19:42:50Z",
-   "last": "2026-11-21T19:47:19Z",
-   "tags": [
-    "fix-qa-bug03-look"
-   ],
-   "cards": [
-    "c-fix-qa-bug03-look"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFoJq8UAVPg4TrsQtF",
-   "title": "Fix: Check chapter 1 ends in the flight",
-   "first": "2026-11-21T19:42:38Z",
-   "last": "2026-11-21T19:44:12Z",
-   "tags": [
-    "fix-ch1flight-2"
-   ],
-   "cards": [
-    "c-fix-ch1flight-2"
-   ]
   }
  ],
  "seen": {
@@ -23883,8 +23671,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "656e6af17bfa5a01af5cd0ecec8bae0b579083cf",
- "synced_at": "2026-12-05T19:38:23+00:00",
+ "synced": "d35a17625cabf216041811fe951fbfe0a9950ee3",
+ "synced_at": "2026-12-05T20:04:30+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -24108,6 +23896,6 @@
     }
    ]
   },
-  "reported": "2026-12-04"
+  "reported": "2026-12-05"
  }
 }
