@@ -1,3 +1,15 @@
+## 2026-12-05 (3): Art Library bake, 7 entries (`artbake1839`, made by the art-bake Action)
+
+- Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
+- stage-tom-bagduffel: stage object `tom/bagduffel` baked from art/raw/props/stage-tom-bagduffel-v1.png. tom/bagduffel prop pictures 1 box px 384 330 sheet (386, 332) in memory mb 0.51 kb 35
+- stage-tom-bagred: stage object `tom/bagred` baked from art/raw/props/stage-tom-bagred-v1.png. tom/bagred prop pictures 1 box px 216 384 sheet (218, 386) in memory mb 0.34 kb 20
+- stage-tom-bagtan: stage object `tom/bagtan` baked from art/raw/props/stage-tom-bagtan-v1.png. tom/bagtan prop pictures 1 box px 384 376 sheet (386, 378) in memory mb 0.58 kb 44
+- stage-tom-porschefront: stage object `tom/porschefront` baked from art/raw/props/stage-tom-porschefront-v1.png. tom/porschefront prop pictures 1 box px 512 230 sheet (514, 232) in memory mb 0.48 kb 28
+- stage-tom-porscheopen: stage object `tom/porscheopen` baked from art/raw/props/stage-tom-porscheopen-v1.png. tom/porscheopen prop pictures 1 box px 512 187 sheet (514, 189) in memory mb 0.39 kb 28
+- stage-tom-airstairs: stage object `tom/airstairs` baked from art/raw/props/stage-tom-airstairs-v1.png. tom/airstairs prop pictures 1 box px 512 452 sheet (514, 454) in memory mb 0.93 kb 72
+- stage-tom-redcarpet: stage object `tom/redcarpet` baked from art/raw/props/stage-tom-redcarpet-v1.png. tom/redcarpet prop pictures 1 box px 768 92 sheet (770, 94) in memory mb 0.29 kb 33
+- Not seen on the phone yet. If something is stale, press RELOAD on the title screen first.
+
 ## zonewall2 (2026-12-05): Baggage Blockade's wall of bags is live in the game
 
 Card c-zonewall2. Tom: "you can make and approve the needed images yourself". The three bag pictures from the zonewall1 draft are approved, baked and in the live move.
