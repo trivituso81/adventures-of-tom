@@ -4,30 +4,30 @@
  "who": "tom",
  "slot": "s1",
  "seconds": 5.0,
- "note": "Written by polishloop2a (2026-12-05) from the round 1 recording at 951 x 648 (tools/shots/polish/zone_one_blockade/r1). Kept from Tom: the wall of falling bags, the bag thrown back at a monster that hits him (unchanged, after the move), the line Zone One on-ly. (his baked take). What the recording showed: 1.6 s of stepping and posing before anything happens; the bags are knee high (0.40 to 0.55 of Tom) and land in a heap that reads as a pile, not a wall; the red suitcase's body was cut out with its background, so it shows as a red outline; the pixel words ZONE 1 and WARD UP (2T) collide with the BLOCKADE tag; the gold ribbon is drawn in code; the pile sits over Grace's place and Tom runs back through it. Removed by this sheet: the ribbon and both pixel words (rule E12). Later in the fight (added by polishloop2r after Tom 12-05 14:22 asked about the counter): the counter is the bag thrown back. Today it plays as a 0.45 s flight of the tan bag to the monster and back with an 18 px knock and the pixel words PLEASE WAIT TO BE CALLED; this sheet times it, puts the knock after the contact (rule E07), and turns the pixel words into storybook words (rule E12). Tom has no counter video and none is planned: his hit video and his standing video play, so it costs nothing.",
- "idea": "Tom holds up a palm like a gate agent and says Zone One only, and with each word a bag drops from the sky until a wall of luggage blocks the monsters.",
+ "note": "Rewritten by polishloop2s (2026-12-05) from Tom's Change it note (14:36): \"Replace the gate-agent premise with an overpacking joke. Main animation: I may have overpacked. One bag drops on each word, with the biggest bag slamming down on overpacked. Counterattack: See? This is why I pack extra. Delivered with smug satisfaction, as though Tom has just justified his excessive holiday packing to the family. Remove the gate-agent palm gesture and replace it with a sheepish shrug or similarly understated gesture. Retiming the animation and mouth movements to the new dialogue is required. Keep the luggage wall, counterattack mechanic and impact effects unchanged.\" Kept unchanged: the four bags, their sizes, places and layers, the wall they make, the counter (the tan weekender thrown back and returned, the knock after the contact) and every impact effect. Changed: both lines (his new wording; neither is recorded yet, so both play on the computer voice until he records them, and the old baked take of Zone One on-ly. is removed from the game when this is wired), the palm and fist guard (his own six-part palm assembly) replaced by one sheepish shrug, the drop order retimed to the new words, the storybook words Please wait to be called. removed from the counter (the spoken line replaces the gate-agent joke). Seconds of unrecorded lines are counted at 0.3 s a syllable (claude/animation-studio.md section 5) and are retimed to his take when he records it. From the round 1 recording (polishloop2a): 1.6 s of stepping and posing before anything happened; knee-high bags in a heap; the red suitcase's body was cut out with its background; pixel words collided with the BLOCKADE tag; the pile sat over Grace's place. Removed: the ribbon and the pixel words (rule E12).",
+ "idea": "Tom shrugs sheepishly and admits I may have overpacked, and with each word a bag drops from the sky until a wall of luggage blocks the monsters.",
  "beat": {
   "kind": "joke",
-  "what": "Each word of Zone One on-ly drops one bag, and the last and biggest bag slams on top exactly on ly, finishing a wall as tall as Tom that he peeks over",
+  "what": "Each word of I may have overpacked drops one bag, and the biggest bag slams on top exactly on overpacked, finishing a wall of luggage that proves him right",
   "setup_at": 0.45,
-  "payoff_at": 1.83,
+  "payoff_at": 2.35,
   "room": 0.8
  },
  "line": {
-  "text": "Zone One on-ly.",
+  "text": "I may have overpacked.",
   "whose": "tom",
-  "at": 0.95,
-  "seconds": 1.06,
-  "pose": "standing at the gate spot, his near palm held up flat toward the monster",
-  "mouth": "the two hold pictures swapped on the four words of your recorded take, ending closed at 2.01 s",
-  "late_why": "each word drops one bag, so the line waits until his gate-agent palm is up (after a 0.45 s run in and 0.5 s to raise the palm)"
+  "at": 1.05,
+  "seconds": 1.6,
+  "pose": "standing at his spot in front of the family, shoulders up in a small sheepish shrug, palms turned up at his hips",
+  "mouth": "the two shrug pictures (mouth closed, mouth open) swapped on the six syllables of his take, ending closed at 2.65 s",
+  "late_why": "each word drops one bag, so the line waits until his shrug is up (after a 0.45 s run in and a 0.6 s shrug)"
  },
  "beats": [
   {
    "n": 1,
    "at": 0.0,
    "to": 0.45,
-   "name": "To the gate",
+   "name": "To the spot",
    "sees": "Tom runs a few steps forward from his place to an open spot in front of the family, at the run video's own pace.",
    "face": "brows level, eyes on the monster, a small closed smile",
    "body": "clip"
@@ -35,39 +35,39 @@
   {
    "n": 2,
    "at": 0.45,
-   "to": 0.95,
-   "name": "Palm up",
-   "sees": "He plants his feet and raises his near hand flat toward the monster, like a gate agent stopping a passenger who is not boarding yet.",
-   "face": "brows flat, eyelids half down and bored, mouth closed, eyes on the monster",
+   "to": 1.05,
+   "name": "The shrug",
+   "sees": "He plants his feet and lifts his shoulders in a small sheepish shrug, palms turned up at his hips, like a man caught with too many suitcases.",
+   "face": "brows raised and pinched up in the middle, a lopsided guilty smile, eyes glancing up at the sky",
    "body": "clip"
   },
   {
    "n": 3,
-   "at": 0.95,
-   "to": 1.83,
-   "name": "Zone, One, on",
-   "sees": "He says the line, and on each word a bag falls from the top of the screen and thuds onto the grass in front of him: the navy duffel, then the red suitcase, then the grey carry-on, side by side into a growing wall.",
-   "face": "brows flat, eyes half shut and bored, mouth moving on each word",
+   "at": 1.05,
+   "to": 2.35,
+   "name": "I may have",
+   "sees": "He says the line, and on each word a bag falls from the top of the screen and thuds onto the grass in front of him: the navy duffel on I, the red suitcase on may, the grey carry-on on have, side by side into a growing wall.",
+   "face": "brows pinched up, a guilty lopsided smile, eyes flicking up at each falling bag, mouth moving on each word",
    "body": "hold",
    "sound": "a thud on each landing"
   },
   {
    "n": 4,
-   "at": 1.83,
-   "to": 3.1,
-   "name": "The wall is done",
-   "sees": "On the last word the big tan weekender slams down on top of the row, the camera jolts in on the wall and everything holds still for a moment; the luggage now stands as tall as Tom, and he peeks over it at the monster.",
-   "face": "one eyebrow up, eyes on the monster over the bags, mouth closed in a smug line",
+   "at": 2.35,
+   "to": 3.4,
+   "name": "Overpacked",
+   "sees": "On overpacked the big tan weekender slams down on top of the row, the camera jolts in on the wall and everything holds still for a moment; the luggage now stands as tall as Tom, and he peeks over it with a wince.",
+   "face": "brows up, eyes wide, teeth showing in an awkward grimace of a smile, mouth closed after the last word",
    "body": "hold",
    "sound": "a heavier thud on the last bag"
   },
   {
    "n": 5,
-   "at": 3.1,
+   "at": 3.4,
    "to": 4.2,
-   "name": "Palm down",
-   "sees": "He lowers his palm, gives the wall a satisfied look and turns to go home, leaving the wall standing.",
-   "face": "a smug closed smile, eyes on the wall",
+   "name": "Shrug down",
+   "sees": "He lets the shrug drop, gives the wall a guilty little look and turns to go home, leaving the wall standing.",
+   "face": "a sheepish closed smile, eyes on the wall",
    "body": "clip"
   },
   {
@@ -76,7 +76,7 @@
    "to": 4.6,
    "name": "Home",
    "sees": "He runs back to his place in the family line at the run video's own pace, passing behind the wall, never through it.",
-   "face": "a smug closed smile",
+   "face": "a sheepish closed smile",
    "body": "clip"
   },
   {
@@ -85,7 +85,7 @@
    "to": 5.0,
    "name": "Settled",
    "sees": "He settles into his standing pose with no jump; the wall of luggage stands in the open ground between the family and the monsters, where it stays for the 2 turns of the ward.",
-   "face": "smug, mouth closed",
+   "face": "a small sheepish smile, mouth closed",
    "body": "clip"
   }
  ],
@@ -95,10 +95,10 @@
    "made": "have",
    "h": 0.5,
    "layer": "front",
-   "from": 0.75,
+   "from": 0.9,
    "to": 5.0,
    "where": "left end of the bottom row of the wall, in front of Tom on the monster side, in the open ground left of Grace, on a floor line a tenth of his height below his feet",
-   "enters": "falls from above the top of the screen, seen falling for about 0.3 s, and lands at 1.05 s with a squash and a thump",
+   "enters": "falls from above the top of the screen, seen falling for about 0.3 s, and lands at 1.2 s on I with a squash and a thump",
    "leaves": "stays after the move for the 2 turns of the ward, then fades",
    "key": true
   },
@@ -107,10 +107,10 @@
    "made": "picture",
    "h": 0.75,
    "layer": "front",
-   "from": 1.01,
+   "from": 1.2,
    "to": 5.0,
    "where": "standing upright in the middle of the bottom row, against the duffel",
-   "enters": "falls from above the screen and lands at 1.31 s with a squash and a thump",
+   "enters": "falls from above the screen and lands at 1.5 s on may with a squash and a thump",
    "leaves": "stays for the 2 turns of the ward, then fades",
    "key": true
   },
@@ -119,10 +119,10 @@
    "made": "have",
    "h": 0.6,
    "layer": "front",
-   "from": 1.29,
+   "from": 1.5,
    "to": 5.0,
    "where": "standing upright at the right end of the bottom row, nearest Tom",
-   "enters": "falls from above the screen and lands at 1.59 s with a squash and a thump",
+   "enters": "falls from above the screen and lands at 1.8 s on have with a squash and a thump",
    "leaves": "stays for the 2 turns of the ward, then fades",
    "key": true
   },
@@ -131,34 +131,34 @@
    "made": "have",
    "h": 0.55,
    "layer": "front",
-   "from": 1.53,
+   "from": 2.05,
    "to": 5.0,
    "where": "lying on top of the bottom row, so the top of the wall is about level with Tom's eyes",
-   "enters": "falls from above the screen and slams onto the row at 1.83 s, the hardest landing",
-   "leaves": "stays for the 2 turns of the ward; it is the bag Tom throws back at a monster that hits him, and it returns to the top of the wall",
+   "enters": "falls from above the screen and slams onto the row at 2.35 s on overpacked, the hardest landing",
+   "leaves": "stays for the 2 turns of the ward; it is the bag thrown back at a monster that hits Tom, and it returns to the top of the wall",
    "key": true
   }
  ],
  "polish": [
   {
-   "at": 1.05,
+   "at": 1.2,
    "do": "shake",
    "why": "a small jolt as the first bag lands; the next two get the same, smaller than the last"
   },
   {
-   "at": 1.83,
+   "at": 2.35,
    "do": "punch",
    "why": "the payoff: the camera jolts in on the finished wall"
   },
   {
-   "at": 1.83,
+   "at": 2.35,
    "do": "shake",
-   "why": "the heaviest bag lands on top, a hard jolt"
+   "why": "the biggest bag lands on top, a hard jolt"
   },
   {
-   "at": 2.06,
+   "at": 2.7,
    "do": "beat",
-   "why": "a hold just after the line ends, so the wall and his look over it land"
+   "why": "a hold just after the line ends, so the wall and his wince over it land"
   }
  ],
  "later": [
@@ -166,7 +166,15 @@
    "name": "Bag thrown back",
    "when": "A monster hits Tom with a melee or thrown attack while the wall stands, once per monster action, for the 2 turns of the ward.",
    "status": "zone_one",
-   "seconds": 1.8,
+   "seconds": 3.5,
+   "line": {
+    "text": "See? This is why I pack extra.",
+    "whose": "tom",
+    "at": 1.0,
+    "seconds": 2.4,
+    "pose": "in his standing pose, chin up, glancing back toward the family as if he has just won an argument about packing",
+    "mouth": "two new pictures of his standing pose with only the face changed (smug, mouth closed and mouth open) swapped on the eight syllables of his take, ending closed at 3.4 s"
+   },
    "beats": [
     {
      "n": 1,
@@ -183,7 +191,7 @@
      "to": 0.8,
      "name": "Bag thrown back",
      "sees": "The tan weekender lifts off the top of the wall and flies in a low arc all the way to the monster, turning over once, while Tom settles back into his standing pose.",
-     "face": "brows flat, eyelids half down, eyes on the monster, mouth closed",
+     "face": "one eyebrow up, eyes on the monster, the corner of his mouth starting to curl",
      "body": "clip"
     },
     {
@@ -191,18 +199,27 @@
      "at": 0.8,
      "to": 1.1,
      "name": "Thump",
-     "sees": "The bag hits the monster with a heavy thump: everything stops for a moment, the camera jolts, the Clobber number pops, and only then the monster is knocked back a step.",
-     "face": "brows flat, eyes on the monster, a small closed smile",
-     "body": "clip"
+     "sees": "The bag hits the monster with a heavy thump: everything stops for a moment, the camera jolts, the Clobber number pops, and only then the monster is knocked back a step; on the thump Tom starts See?",
+     "face": "one eyebrow raised, eyes half-lidded, mouth opening on See",
+     "body": "hold"
     },
     {
      "n": 4,
      "at": 1.1,
      "to": 1.8,
      "name": "Back on the wall",
-     "sees": "The bag bounces back in a short arc and lands on top of the wall again with a small thud, ready for the next hit, while storybook words Please wait to be called. show above the monster.",
-     "face": "brows flat, eyes half shut, a small closed smile",
-     "body": "clip"
+     "sees": "The bag bounces back in a short arc and lands on top of the wall again with a small thud, ready for the next hit, while Tom keeps talking.",
+     "face": "one eyebrow raised, eyes half-lidded, mouth moving on the words",
+     "body": "hold"
+    },
+    {
+     "n": 5,
+     "at": 1.8,
+     "to": 3.5,
+     "name": "This is why I pack extra",
+     "sees": "Tom finishes This is why I pack extra with smug satisfaction, eyes sliding back toward the family as if the wall has settled every argument about his suitcases, then closes his mouth in a smirk.",
+     "face": "chin up, one eyebrow raised, eyes half-lidded and glancing back toward the family, the corner of his mouth pulled up in a closed-lip smirk at the end",
+     "body": "hold"
     }
    ],
    "things": [
@@ -217,17 +234,6 @@
      "enters": "lifts off the top of the wall",
      "leaves": "lands back on top of the wall",
      "flight": true
-    },
-    {
-     "name": "Please wait to be called.",
-     "made": "words",
-     "h": 0.12,
-     "layer": "front",
-     "from": 0.8,
-     "to": 1.8,
-     "where": "in storybook lettering in the open sky above the monster, at a fixed spot, never stuck to the monster",
-     "enters": "fades in on the thump",
-     "leaves": "fades out as the bag lands back on the wall"
     }
    ],
    "polish": [
@@ -248,6 +254,18 @@
   {
    "what": "red suitcase: the picture made again (its body was cut out with its pink background)",
    "est": 0.05
+  },
+  {
+   "what": "the shrug: two pictures of Tom in a sheepish shrug, mouth closed and mouth open (picture edits of his grey anchor)",
+   "est": 0.08
+  },
+  {
+   "what": "the shrug clip: his standing pose into the shrug, one H3 Max clip of 1.5 s with its matte (played backward for the shrug down)",
+   "est": 0.36
+  },
+  {
+   "what": "the smug face for the counter line: two pictures of his standing pose with only the face changed, mouth closed and mouth open",
+   "est": 0.08
   }
  ],
  "status": "draft"

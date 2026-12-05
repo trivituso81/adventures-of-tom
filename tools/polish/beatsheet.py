@@ -16,9 +16,9 @@ The fields (all required unless marked):
   polish      [{at, do: punch | impact | beat | slow | shake | takeover | paint | flash | dim | music, why}]   the kit steps of engine/b3-stage.js, each with its reason
   paid        [{what, est}]   everything that would cost money, with a dollar estimate (may be empty)
   status      draft | approved, and when approved: approved {by, when, words}
-  later       [{name, when, status, seconds, beats, things (optional), polish (optional)}]   REQUIRED when the move leaves something that acts later in the fight
+  later       [{name, when, status, seconds, beats, line (optional, same fields as the move's), things (optional), polish (optional)}]   REQUIRED when the move leaves something that acts later in the fight
               (a counter: `answer:<move>` in data/guide-anims.json; a lasting piece with a `then`, such as a redirect, in data/moves/move-<id>.json).
-              One entry per later moment, timed from its trigger (0) to the end (2 s at most, it plays inside a monster's turn), with the same beat, thing and
+              One entry per later moment, timed from its trigger (0) to the end (2 s at most, it plays inside a monster's turn; 3.5 s with a spoken line), with the same beat, thing and
               polish rules as the move (Tom 2026-12-05 14:22: "ive noticed in the past that you forget to consider counter animations").
 """
 import json, os, sys
@@ -26,6 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 LENGTH = {'basic': 4.0, 's1': 5.0, 's2': 5.0, 's3': 7.0, 's4': 7.0, 'cap': 10.0}   # claude/animation-studio.md section 4 (battle spec v12.1 section 2.8); a Capstone's 1 s banner comes before its 10 s
 SLOT = {'basic': 'Basic', 's1': 'Skill 1', 's2': 'Skill 2', 's3': 'Skill 3', 's4': 'Skill 4', 'cap': 'Capstone'}
 LATER_MAX = 2.0   # seconds; a counter or redirect plays inside the monster's turn, so it stays short (my call, polishloop2r)
+LATER_MAX_LINE = 3.5   # with a spoken line (Tom 12-05 14:36 gave Baggage Blockade's counter one; 8 syllables at 0.3 s plus the hit; my call, polishloop2s)
 KIT = ('punch', 'impact', 'beat', 'slow', 'shake', 'takeover', 'paint', 'flash', 'dim', 'music')
 DASH = chr(0x2014)
 def path_of(x): return x if os.path.exists(x) else os.path.join(BEATS, x.replace('move:', '') + '.json')
@@ -83,7 +84,17 @@ def check_later(B, E):
         w = 'later[%d] %s' % (j, X.get('name', ''))
         for k in ('name', 'when', 'status', 'seconds', 'beats'):
             if X.get(k) in (None, '', []): E.append('%s: %s is missing' % (w, k))
-        if not (num(X.get('seconds')) and 0 < X['seconds'] <= LATER_MAX + 1e-6): E.append('%s.seconds: from the trigger to the end, %.1f s at most (it plays inside a monster\'s turn)' % (w, LATER_MAX)); continue
+        top = LATER_MAX_LINE if X.get('line') else LATER_MAX
+        if not (num(X.get('seconds')) and 0 < X['seconds'] <= top + 1e-6): E.append('%s.seconds: from the trigger to the end, %.1f s at most (it plays inside a monster\'s turn%s)' % (w, top, ', with its line' if X.get('line') else '')); continue
+        Lx = X.get('line')
+        if Lx:
+            for k in ('text', 'whose', 'pose', 'mouth'):
+                if Lx.get(k) in (None, '', []): E.append('%s.line: %s is missing' % (w, k))
+            if Lx.get('whose') not in ('tom', 'draft'): E.append(w + '.line.whose: tom or draft')
+            if not (num(Lx.get('at')) and num(Lx.get('seconds')) and Lx['at'] >= 0 and Lx['at'] + Lx['seconds'] <= X['seconds'] + .011): E.append(w + '.line: at and seconds, the whole line inside it')
+            else:
+                for q in X.get('polish') or []:
+                    if q.get('do') in ('beat', 'slow') and num(q.get('at')) and Lx['at'] - .011 <= q['at'] <= Lx['at'] + Lx['seconds'] + .011: E.append('%s.polish: a %s at %.2f s is inside the spoken line' % (w, q['do'], q['at']))
         if len(str(X.get('when', ''))) < 25: E.append(w + '.when: what sets it off, in a full sentence')
         check_beats(X.get('beats') or [], X['seconds'], w + '.beats', E)
         check_things(X.get('things') or [], X['seconds'], B, w + '.things', E)
@@ -155,6 +166,8 @@ def words(B):
         o.append(''); o.append('Polish: ' + '; '.join('%s at %s s (%s)' % (p['do'], sec(p['at']), p['why']) for p in B['polish']) + '.')
     for X in B.get('later') or []:
         o.append(''); o.append('Later in the fight: %s (%s s). When: %s' % (X['name'], sec(X['seconds']), X['when'].rstrip('.') + '.'))
+        Lx = X.get('line')
+        if Lx: o.append('The line: "%s" (%s), said from %s s for about %s s, %s. Mouth: %s.' % (Lx['text'], 'your wording' if Lx['whose'] == 'tom' else 'MY DRAFT, yours to word', sec(Lx['at']), sec(Lx['seconds']), Lx['pose'], Lx['mouth']))
         o.append(''); o.append('| Seconds | Beat | What you see | Face |'); o.append('|---|---|---|---|')
         for b in X['beats']: o.append('| %s to %s | %s | %s | %s |' % (sec(b['at']), sec(b['to']), b['name'], b['sees'], b.get('face', '')))
         if X.get('things'): o.append(''); o.append('It draws: ' + '; '.join(('the words "%s" in storybook lettering' % T['name'].rstrip('.') if T['made'] == 'words' else '%s, %s (%.2f of %s)' % (T['name'], tall(T['h']), T['h'], who)) + ', %s to %s s: %s; %s' % (sec(T['from']), sec(T['to']), T['enters'], T['leaves']) for T in X['things']) + '.')

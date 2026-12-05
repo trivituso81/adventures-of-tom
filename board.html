@@ -1402,7 +1402,10 @@ document.addEventListener('click',e=>{
   if(chb){const id=cur,c=cardById(id);if(!c)return;
     if(chb.dataset.choice==='other'){showAct('<input type="text" id="ntxt" placeholder="Your answer"><button class="gold" id="bchgo" type="button">Save my answer</button>');return;}
     const ans=clean(String(c.choices[+chb.dataset.choice]).replace(/\s*\(Recommended\)$/,''));
+    if(/\bnote\b/i.test(ans)){showAct('<textarea id="ntxt" placeholder="Your note: what to change and how. Claude reads it first."></textarea><button class="gold" id="bnotego" data-ans="'+esc(ans)+'" type="button">Save my answer and note</button>');return;}
     run('board: answer '+id,d=>{const z=d.cards.find(q=>q.id===id);if(z){z.col='done';z.done=today();z.answer=ans;delete z.waiting_on;delete z.quiet;touch(z,'Tom chose: '+ans);}return d;},'Answer saved',()=>savedScreen(id));return;}
+  if(t.id==='bnotego'){const id=cur,ans=t.dataset.ans,tx=clean($('ntxt').value);if(!tx){$('serr').textContent='Write your note first: this choice needs it.';return;}
+    run('board: answer '+id,d=>{const z=d.cards.find(q=>q.id===id);if(z){z.col='done';z.done=today();z.answer=ans;z.note=tx;delete z.waiting_on;delete z.quiet;touch(z,'Tom chose: '+ans+'. Note: '+tx);}return d;},'Answer saved',()=>savedScreen(id));return;}
   if(t.id==='bchgo'){const id=cur,tx=clean($('ntxt').value);if(!tx){$('serr').textContent='Type your answer first.';return;}
     run('board: answer '+id,d=>{const z=d.cards.find(q=>q.id===id);if(z){z.col='done';z.done=today();z.answer=tx;delete z.waiting_on;delete z.quiet;touch(z,'Tom answered: '+tx);}return d;},'Answer saved',()=>savedScreen(id));return;}
   if(t.id==='bstart'){startCard(cur);return;}
