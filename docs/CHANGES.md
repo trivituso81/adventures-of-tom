@@ -1,3 +1,9 @@
+## bcc3 (2026-12-05): Builds Pipeline tab: four sections (Publishing now, Being built, Queued, Failed or blocked), each count with its scope words and no invented progress
+
+Card c-bcc3 (Build Command Center, P2a; package `claude/build-command-center/30-pipeline.md`). Pipeline now lists Publishing now (a pushed build with "publishing 4 min", words only), Being built (cards in progress with their start time), Queued (cards up next, closed, 5 rows then "Show all N") and Failed or blocked (the last failed publish with its time linking to the publish runs, then each Claude card that waits with "waiting on <lane>" and the newest line of its history, cut to 2 lines; open when not empty).
+
+- **Counts.** `buildBoardCards('queued')` is now only Claude cards in Up next; the new kind `'blocked'` is Claude cards that wait. `buildCounts()` gains `blocked`, and `failed` is the failed publish plus the blocked cards. Overview and the tab badges are unchanged. The "usually live in 4 min" estimate is gone (nothing estimated, I8).
+- **Test.** `python3 tools/buildlog_test.py /tmp/bl`: B10 and B18 updated to the new names and counts, new B19 checks (four groups with scope words, blocked rows, no history line shows nothing extra, 2 line cut, no percent or bar, counts equal rows).
 ## stdposes11c (2026-12-04): Grace, Rose, Deedee, TNB and Nara are drawn at their real heights next to Tom in a fight
 
 Card c-stdposes11. Tom (screenshot of a fight): "grace is almost the same height as Tom - this can't be right". Fact: the battle clips were already at real height (checked: every clip within 1%), but the fight screen rescales each person to a height table, `B3SB_FAM_H` in `engine/b3-book.js`, and five rows of it came from the layout mock: Grace 155 and Rose 117 against Tom's 175, Deedee 159, TNB 175, Nara 97. Grace was drawn at 89% of Tom, real is 70%.

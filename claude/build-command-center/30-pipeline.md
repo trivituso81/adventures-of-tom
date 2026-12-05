@@ -35,4 +35,4 @@ As P1: tests in both layouts, pictures looked at, smoke, CHANGES `## bcc3`, Buil
 `wait` cards carry no field that says what they wait on and the lane name alone makes the section misleading.
 
 ## Built notes
-(not built yet)
+Built 2026-12-05 (bcc3). Done in `engine/build-history.js`: `buildBoardCards` (queued = `up` only, new kind `blocked` = `wait`), `buildCounts` (adds `blocked`; `failed` = publish failure + blocked), `buildWorksGroup` (options `scope`, `limit`, `all`), `buildElapsed`, `buildFailedRows`, `buildWorksHtml`. Styles in `build-history.css` (`bl-gs`, `bl-note`, chips `failed` and `blocked`). Decisions: the function names `buildWorksHtml`, `buildWorksGroup`, `buildWorksCount` were kept, not renamed (I2). Publishing and Being built keep their 3 row preview with "N more"; Queued uses 5 rows and "Show all N". The Being built heading lost "now" (spec name). Test changes: BOARD2 has 2 `up` cards plus 2 `wait` cards (one with a `waiting_on` and long history line, one with no history); B10 and B18 updated; B19 added. Failed or blocked is open only when it has rows. Real board: `waiting_on` is the lane name (claude or tom), so the row shows that word.

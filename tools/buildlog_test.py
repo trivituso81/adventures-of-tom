@@ -64,7 +64,9 @@ HIST_PUSHED='// x\nconst BUILD_HISTORY=[\n'+',\n'.join(json.dumps(r) for r in [P
 BOARD2={'cards':BOARD['cards']+[
  {'id':'c-b%d'%i,'title':'Building card %d'%i,'theme':'Tools','lane':'claude','col':'prog','tag':'build%d'%i,'started_at':at(0,9,10+i)} for i in range(1,5)]+[
  {'id':'c-q1','title':'Queued one','theme':'Areas','lane':'claude','col':'up','tag':'queue1'},
- {'id':'c-q2','title':'Queued two','theme':'Areas','lane':'claude','col':'wait','tag':'queue2'},
+ {'id':'c-q2','title':'Queued two','theme':'Areas','lane':'claude','col':'up','tag':'queue2'},
+ {'id':'c-w1','title':'Blocked on a decision','theme':'Areas','lane':'claude','col':'wait','tag':'wait1','waiting_on':'tom','history':[{'d':'2026-12-01','t':'First line, older'},{'d':'2026-12-04','t':'Waits for the decision card before the next part can start. '*4}]},
+ {'id':'c-w2','title':'Blocked, no history','lane':'claude','col':'wait','tag':'wait2','waiting_on':'claude'},
  {'id':'c-qb','title':'Parked card','lane':'claude','col':'up','tag':'parked','backlog':{'at':'2026-11-19'}},
  {'id':'c-x','title':'Card that hands to the pictures test','theme':'Characters','lane':'claude','col':'done','tag':'fix-foo-3','after':'t-test2'},
  {'id':'t-test2','title':'Look at the pictures','lane':'tom','col':'up','ask':'pictures','next':'Open the Art Library.'},
@@ -385,10 +387,10 @@ with sync_playwright() as pw:
         # B10: Pipeline and My Tests (the old In the works), read from the board
         GH['pushed']=(200,HIST_PUSHED); GH['board']=(200,json.dumps(BOARD2)); reopen(pg,'pipeline')
         gh=pg.eval_on_selector_all('.bl-gh',"els=>els.map(e=>e.innerText.replace(/\\s+/g,' ').trim())")
-        need(gh==['PUBLISHING NOW 1 ▾','BEING BUILT NOW 4 ▾','QUEUED 2 ▸'], f'{layout} B10: Pipeline has three groups with counts, Queued closed ({gh})')
+        need(gh==['PUBLISHING NOW 1 ▾ 1 pushed, not on the site yet','BEING BUILT 4 ▾ 4 cards in progress','QUEUED 2 ▸ 2 cards up next','FAILED OR BLOCKED 2 ▾ 2 need attention'], f'{layout} B10/B19: Pipeline has four groups with counts and scope words, Queued closed, Failed or blocked open ({gh})')
         need(pg.inner_text('.bl-views [data-view="pipeline"]').replace('\n',' ')=='Pipeline 5' and pg.inner_text('.bl-views [data-view="tests"]').replace('\n',' ')=='My Tests 2', f'{layout} B10: the badges count building plus publishing on Pipeline and your tests on My Tests ({pg.inner_text(".bl-views")!r})')
         rows=pg.eval_on_selector_all('.bl-list .bl-row',"els=>els.map(e=>(e.getAttribute('href')||e.dataset.tag)+'|'+e.innerText.replace(/\\s+/g,' ').trim())")
-        need(len(rows)==1+3 and rows[0].startswith('pub-new|') and 'pushed' in rows[0] and 'usually live in 4 min' in rows[0], f'{layout} B10: publishing row and three building rows with "N more" ({len(rows)} rows)')
+        need(len(rows)==1+3 and rows[0].startswith('pub-new|') and 'pushed' in rows[0] and 'usually live' not in rows[0] and '%' not in rows[0], f'{layout} B10: publishing row and three building rows with "N more" ({len(rows)} rows)')
         need(rows[1].startswith('board.html?card=c-b4|') and 'build4' in rows[1] and 'started 9:14 AM' in rows[1], f'{layout} B10: a building row names the card, build and start time ({rows[1]!r})')
         need(any('more' in b for b in pg.eval_on_selector_all('.bl-more',"els=>els.map(e=>e.innerText)")), f'{layout} B10: more than three rows show N more')
         PILLS="els=>els.map(e=>(e.querySelector('.bl-chips .bl-chip')||{}).innerText+':'+e.querySelector('.bl-name').className.replace('bl-chip bl-name ',''))"
@@ -402,6 +404,14 @@ with sync_playwright() as pw:
         pg.tap('.bl-gh >> nth=2'); pg.wait_for_timeout(200)
         qs=pg.eval_on_selector_all('.bl-row[href*="c-q"]',"els=>els.map(e=>e.innerText.replace(/\\s+/g,' ').trim())")
         need(len(qs)==2 and 'parked' not in ' '.join(qs) and 'QUEUED' in qs[0], f'{layout} B10: Queued opens with two cards, the parked one is left out ({qs})')
+        # B19 (bcc3, plan claude/build-command-center/30-pipeline.md): Failed or blocked, scoped counts, no invented progress
+        fb=pg.eval_on_selector_all('.bl-row[href*="c-w"]',"els=>els.map(e=>e.innerText.replace(/\\s+/g,' ').trim())")
+        need(len(fb)==2 and 'BLOCKED' in fb[0] and 'waiting on tom' in fb[0] and 'Waits for the decision card' in fb[0], f'{layout} B19: a blocked row names who it waits on and its newest history line ({fb})')
+        need('waiting on claude' in fb[1] and not pg.locator('.bl-row[href*="c-w2"] .bl-note').count(), f'{layout} B19: a blocked card with no history line shows nothing extra ({fb[1]!r})')
+        need(pg.evaluate("()=>{ const e=document.querySelector('.bl-row[href*=c-w1] .bl-note'); return getComputedStyle(e).webkitLineClamp==='2'; }"), f'{layout} B19: the history line is cut to 2 lines')
+        need(pg.locator('.bl-list [role=progressbar], .bl-list progress, .bl-list .bl-bar').count()==0 and '%' not in pg.inner_text('.bl-list'), f'{layout} B19: no percentage and no progress bar on Pipeline')
+        need(pg.evaluate("()=>BUILDLOG.board&&buildCounts().failed")==2 and pg.evaluate("()=>buildCounts().blocked")==2 and pg.evaluate("()=>buildCounts().queued")==2, f'{layout} B19: counts equal rows (failed 2, blocked 2, queued 2)')
+        need(pg.locator('.bl-row[href*="c-b"][href*="c-b1"]').count()>=0 and pg.eval_on_selector_all('.bl-row[href*="c-q"]',"els=>els.filter(e=>!e.querySelector('.bl-meta').innerText.includes('up next')).length")==0, f'{layout} B19: queued rows say up next')
         pg.screenshot(path=f'{OUT}/{layout}-15-pipeline-queued.png')
         tab(pg,'tests')
         gh2=pg.eval_on_selector_all('.bl-gh',"els=>els.map(e=>e.innerText.replace(/\\s+/g,' ').trim())")
@@ -417,7 +427,7 @@ with sync_playwright() as pw:
         def n_of(heads_,title): return int(re.match(title+r' (\d+) ',[h for h in heads_ if h.startswith(title)][0]).group(1))
         tab(pg,'overview'); sec=sections(pg)
         ctr=pg.eval_on_selector_all('.bl-ctr',"els=>els.map(e=>e.innerText.replace(/\\s+/g,' ').trim())")
-        need(ctr==['4 building now','2 queued','1 publishing'] and [n_of(gh,'BEING BUILT NOW'),n_of(gh,'QUEUED'),n_of(gh,'PUBLISHING NOW')]==[4,2,1], f'{layout} B18: the Overview counters equal the Pipeline groups ({ctr} vs {gh})')
+        need(ctr==['4 building now','2 queued','1 publishing'] and [n_of(gh,'BEING BUILT'),n_of(gh,'QUEUED'),n_of(gh,'PUBLISHING NOW')]==[4,2,1], f'{layout} B18: the Overview counters equal the Pipeline groups ({ctr} vs {gh})')
         need(len(sec['ACTIVE BUILDS']['rows'])==4 and sec['ACTIVE BUILDS']['count']=='4 building now' and sec['ACTIVE BUILDS']['rows'][0]=='c-b4', f'{layout} B18: Active builds lists the Being built rows with their count ({sec["ACTIVE BUILDS"]})')
         nt=sec['NEEDS YOUR ATTENTION']
         need(nt['count']=='2 waiting on your test' and nt['rows']==['t-foo-play','t-test2'] and '2 in total' in nt['text'] and n_of(gh2,'WAITING ON YOUR TEST')==2, f'{layout} B18: Needs your attention equals My Tests and says 2 in total ({nt})')

@@ -304,7 +304,8 @@ function buildBoardCards(kind) {
   const b=BUILDLOG.board; if(!b||!b.cards) return [];
   const ok=c=>!c.backlog&&c.col!=='done';
   if(kind==='built') return b.cards.filter(c=>c.lane==='claude'&&c.col==='prog'&&ok(c));
-  if(kind==='queued') return b.cards.filter(c=>c.lane==='claude'&&(c.col==='up'||c.col==='wait')&&ok(c));
+  if(kind==='queued') return b.cards.filter(c=>c.lane==='claude'&&c.col==='up'&&ok(c));
+  if(kind==='blocked') return b.cards.filter(c=>c.lane==='claude'&&c.col==='wait'&&ok(c));   // bcc3: a Claude card that waits is blocked, not queued
   return b.cards.filter(c=>c.lane==='tom'&&c.col!=='wait'&&ok(c)&&BUILD_ASKS.includes(c.ask));   // test: the Tom cards that are a test or a look
 }
 function buildWhen(iso) {
@@ -328,22 +329,32 @@ function buildTomBuild(c) {   // the build a Tom card is about: the tag of the n
 // run), so when that list was not read the scope says so and the count is 0. needsYou is the My Tests count for now.
 function buildCounts() {
   const m=buildMemo(), ready=!!(BUILDLOG.board&&BUILDLOG.board.cards), pushed=!!BUILDLOG.pushed;
-  const c={building:buildBoardCards('built').length,queued:buildBoardCards('queued').length,publishing:m.pub.size,failed:BUILDLOG.fail?1:0,tests:buildBoardCards('test').length,boardReady:ready};
+  const blocked=buildBoardCards('blocked').length;
+  const c={building:buildBoardCards('built').length,queued:buildBoardCards('queued').length,blocked:blocked,publishing:m.pub.size,failed:(BUILDLOG.fail?1:0)+blocked,tests:buildBoardCards('test').length,boardReady:ready};
   c.needsYou=c.tests;
   c.scope={building:'building now',queued:'queued',publishing:pushed?'publishing':'publishing, from the GitHub list (not read)',
-    failed:BUILDLOG.gh==='ok'?'failed publish (the last run)':'failed publish, from the GitHub list (not read)',tests:'waiting on your test',needsYou:'waiting on your test'};
+    failed:'need attention (a failed publish and cards that wait)',blocked:'cards that wait',tests:'waiting on your test',needsYou:'waiting on your test'};
   return c;
 }
 function buildWorksCount() { const c=buildCounts(); return c.publishing+c.building+c.tests; }
-function buildWorksGroup(key,title,rows,openDefault) {
+// opt: scope (the words written after the count, I7), limit (rows shown before the more button, default 3), all (the button says "Show all N").
+function buildWorksGroup(key,title,rows,openDefault,opt) {
+  opt=opt||{}; const lim=opt.limit||3;
   const on=BUILDLOG.gopen[key]==null?openDefault:BUILDLOG.gopen[key], more=!!BUILDLOG.gmore[key], n=rows.length;
-  let h='<button type="button" class="bl-dayhead bl-gh" data-act="group" data-g="'+key+'" aria-expanded="'+on+'"><span>'+buildEsc(title.toUpperCase())+'</span><span class="bl-dc">'+n+' '+(on?'&#9662;':'&#9656;')+'</span></button>';
+  let h='<button type="button" class="bl-dayhead bl-gh" data-act="group" data-g="'+key+'" aria-expanded="'+on+'"><span>'+buildEsc(title.toUpperCase())+'</span><span class="bl-dc">'+n+' '+(on?'&#9662;':'&#9656;')+'</span>'+(opt.scope?'<span class="bl-gs">'+n+' '+buildEsc(opt.scope)+'</span>':'')+'</button>';
   if(!on) return h;
   if(!n) return h+'<div class="bl-empty small">Nothing here.</div>';
-  const shown=more?rows:rows.slice(0,3);
+  const shown=more?rows:rows.slice(0,lim);
   h+=shown.join('');
-  if(n>3) h+='<button type="button" class="bl-more" data-act="more" data-g="'+key+'">'+(more?'Show fewer':(n-3)+' more &#9662;')+'</button>';
+  if(n>lim) h+='<button type="button" class="bl-more" data-act="more" data-g="'+key+'">'+(more?'Show fewer':opt.all?'Show all '+n+' &#9662;':(n-lim)+' more &#9662;')+'</button>';
   return h;
+}
+// bcc3 (I8): elapsed time in words from a stored start time only; empty when the time is missing, in the future or not a date.
+function buildElapsed(iso) {
+  const t=new Date(iso).getTime(); if(!iso||isNaN(t)) return '';
+  const m=Math.floor((Date.now()-t)/60000); if(m<0) return '';
+  if(m<1) return 'under 1 min';
+  return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':'');
 }
 // The rows of the Pipeline, My Tests and Overview screens. Each returns html strings, so the three screens list the same rows the same way.
 function buildCardRow(c,tag,meta,chip) { return '<a class="bl-row" href="board.html?card='+encodeURIComponent(c.id)+'">'+buildNamePill(tag||'no build name yet',tag?chip[0]:'queue')+(chip?'<span class="bl-chips"><span class="bl-chip '+chip[0]+'">'+chip[1]+'</span></span>':'')+'<span class="bl-what">'+buildEsc(c.title||c.id)+'</span><span class="bl-meta">'+meta.map(buildEsc).join(' &middot; ')+'</span></a>'; }
@@ -351,9 +362,18 @@ function buildBoardMsg() {   // empty when the board is read
   if(BUILDLOG.board) return '';
   return BUILDLOG.boardState==='fail'?'<div class="bl-empty">Could not read the board.<button type="button" class="bl-clear" data-act="check">Try again</button></div>':'<div class="bl-empty">Reading the board...</div>';
 }
-function buildPubRows() { const m=buildMemo(); return buildAllRows().filter(r=>m.pub.has(r.tag)).map(r=>'<div class="bl-row" role="button" tabindex="0" data-act="sheet" data-tag="'+buildEsc(r.tag)+'">'+buildNamePill(r.tag,'pub')+'<span class="bl-chips"><span class="bl-chip pub">PUBLISHING</span></span><span class="bl-what">'+buildEsc(r.what||r.tag)+'</span><span class="bl-meta">pushed '+buildEsc(buildWhen(r.at))+', usually live in 4 min</span></div>'); }
+function buildPubRows() { const m=buildMemo(); return buildAllRows().filter(r=>m.pub.has(r.tag)).map(r=>'<div class="bl-row" role="button" tabindex="0" data-act="sheet" data-tag="'+buildEsc(r.tag)+'">'+buildNamePill(r.tag,'pub')+'<span class="bl-chips"><span class="bl-chip pub">PUBLISHING</span></span><span class="bl-what">'+buildEsc(r.what||r.tag)+'</span><span class="bl-meta">pushed '+buildEsc(buildWhen(r.at))+(buildElapsed(r.at)?' &middot; publishing '+buildEsc(buildElapsed(r.at)):'')+'</span></div>'); }
 function buildBuiltRows() { return buildBoardCards('built').sort((x,y)=>String(y.started_at||'').localeCompare(String(x.started_at||''))).map(c=>{ const st=buildStarted(c); return buildCardRow(c,c.tag,[c.theme||'No theme'].concat(st?['started '+st]:[]),['build','BUILDING']); }); }
-function buildQueuedRows() { return buildBoardCards('queued').map(c=>buildCardRow(c,c.tag,[c.theme||'No theme',c.col==='wait'?'waiting':'up next'],['queue','QUEUED'])); }
+function buildQueuedRows() { return buildBoardCards('queued').map(c=>buildCardRow(c,c.tag,[c.theme||'No theme','up next'],['queue','QUEUED'])); }
+// Failed or blocked (bcc3): the last publish failure first (a link to the publish runs), then each Claude card that waits with who it waits on and its newest history line.
+function buildFailedRows() {
+  const rows=[];
+  if(BUILDLOG.fail) rows.push('<a class="bl-row" href="https://github.com/trivituso81/adventures-of-tom/actions/workflows/publish.yml" target="_blank" rel="noopener">'+buildNamePill('publish','failed')+'<span class="bl-chips"><span class="bl-chip failed">FAILED</span></span><span class="bl-what">Last publish failed</span><span class="bl-meta">'+buildEsc(buildTime(new Date(BUILDLOG.fail)))+'</span></a>');
+  return rows.concat(buildBoardCards('blocked').map(c=>{
+    const h=(c.history||[]).filter(x=>x&&x.t), last=h.length?h[h.length-1].t:'';
+    return buildCardRow(c,c.tag,[c.theme||'No theme','waiting on '+(c.waiting_on||'unknown')],['blocked','BLOCKED']).replace('</a>',(last?'<span class="bl-note">'+buildEsc(last)+'</span>':'')+'</a>');
+  }));
+}
 // A Tom test card: the build it is about and where that build is ("still publishing", "reload first", "on this phone", or not named / not found).
 function buildTestWhere(c) {
   const tag=buildTomBuild(c), e=tag?buildEntry(tag):null, s=e?buildStat(e):null;
@@ -368,9 +388,11 @@ function buildAttentionCards() {
 }
 function buildWorksHtml() {   // Pipeline
   const b=BUILDLOG.board;
-  const h=buildWorksGroup('pub','Publishing now',buildPubRows(),true);
+  const c=buildCounts(), fr=buildFailedRows();
+  const h=buildWorksGroup('pub','Publishing now',buildPubRows(),true,{scope:'pushed, not on the site yet'});
   if(!b) return h+buildBoardMsg();
-  return h+buildWorksGroup('built','Being built now',buildBuiltRows(),true)+buildWorksGroup('queued','Queued',buildQueuedRows(),false);
+  return h+buildWorksGroup('built','Being built',buildBuiltRows(),true,{scope:'cards in progress'})+buildWorksGroup('queued','Queued',buildQueuedRows(),false,{scope:'cards up next',limit:5,all:true})+
+    buildWorksGroup('failed','Failed or blocked',fr,fr.length>0,{scope:'need attention'});
 }
 function buildTestsHtml() {   // My Tests
   if(!BUILDLOG.board) return buildBoardMsg();
