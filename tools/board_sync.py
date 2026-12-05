@@ -337,7 +337,8 @@ def r10_notes(B):
         if B.get(cid): continue
         ttl, note = plain(c['title']), plain(c['note'])
         B.add({'id': cid, 'tag': 'note-' + c['id'].replace('t-', '', 1), 'lane': 'claude', 'col': 'up', 'theme': c.get('theme', 'Project Ops'),
-               'title': 'Your note on: ' + ttl[:46].strip(),   # boardux2: titles are 60 characters or less 'next': 'You left a note when you finished "%s": %s' % (ttl[:100], note[:200]),
+               'title': 'Your note on: ' + ttl[:46].strip(),   # boardux2: titles are 60 characters or less
+               'next': 'You left a note when you finished "%s": %s' % (ttl[:100], note[:200]),
                'prompt': {'what': 'Reads the note you left on a finished card and acts on it or answers it.', 'before': ['Nothing to do first.'],
                           'model': 'Claude Sonnet 5.5 (row B: the steps are in the note and the card history)', 'effort': 'medium (one small piece of work)',
                           'text': 'Read claude/handoff-rules.md. Tom left a note on board card %s (%s) when he finished it: %s. Read that card\'s history in data/board.json, work out what the note asks for, do it or rewrite this card for the next session, and tell Tom what you did.' % (c['id'], ttl[:100], note) + PERM},
