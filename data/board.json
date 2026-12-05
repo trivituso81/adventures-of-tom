@@ -17515,13 +17515,14 @@
     ],
     "cap": 2.41,
     "done_when_made": true,
-    "want": {
+    "want": false,
+    "run": {
+     "state": "running",
      "step": "matte",
-     "at": "2026-12-05T07:12:32Z",
+     "at": "2026-12-05T07:13:01Z",
+     "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47492865566",
      "n": 7,
-     "est": 1.61,
-     "max": 2.31,
-     "cap": 2.41
+     "est": 1.59
     }
    },
    "history": [
