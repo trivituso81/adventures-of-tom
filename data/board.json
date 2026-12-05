@@ -17887,6 +17887,39 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-voicemerge-1205",
+   "tag": "voicemerge1205",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Voice Clips",
+   "night": false,
+   "title": "Merge Tom's 3 kept takes: Go away, Miler, Flight canceled",
+   "next": "Merging the three takes from local-clips-pending (12-05 11:04) into data/voice/tom.js with their scripts, rebuilding the Voice Library list, testing, pushing.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukCrNHTXMxVMBmcCNMn",
+    "opening": "\"I approve full repository access in order to update these voice clips.\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (11:07): \"I approve full repository access in order to update these voice clips.\" with local-clips-pending (12).json: three kept battle takes for Tom (Go away., Million Miler coming through., Your flight is canceled. Enjoy the terminal.), all new lines with no earlier clip."
+    }
+   ],
+   "prompt": {
+    "what": "Merges the three voice takes Tom exported from his phone (Go away, Million Miler, Flight canceled).",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the merge steps are written in the repo docs)",
+    "effort": "medium (steps are known)",
+    "text": "Read claude/handoff-rules.md and docs/VOICE_LIBRARY.md, then merge Tom's local-clips-pending export with tools/voice-library/merge-local.js. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
