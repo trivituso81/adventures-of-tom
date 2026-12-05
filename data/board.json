@@ -14578,7 +14578,7 @@
     "c-studioapi1"
    ],
    "created": "2026-12-04",
-   "changed": "2026-12-04",
+   "changed": "2026-12-05",
    "chat": {
     "url": "",
     "opening": "Tap Make the clips on the card, twice"
@@ -14592,12 +14592,20 @@
     "done_when_made": true,
     "want": false,
     "run": {
-     "state": "running",
+     "state": "done",
      "step": "clips",
-     "at": "2026-12-05T04:22:23Z",
+     "at": "2026-12-05T04:22:38Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47478261027",
-     "n": 1,
-     "est": 0.16
+     "made": [
+      1
+     ],
+     "already": [],
+     "failed": [],
+     "skipped": [],
+     "held": [],
+     "pending": [],
+     "spent": 0.1866,
+     "cap": 0.5
     },
     "jobs": {
      "1": {
@@ -14643,9 +14651,17 @@
      "d": "2026-12-04",
      "t": "Tom did this.",
      "at": "2026-12-05T04:22:27.672Z"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Studio run, make the clips: made 1 job (1). Booked about $0.19 (an estimate: fal reports no charge)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Done: every job of this card is made. The results are on branch studiogen."
     }
    ],
-   "done": "2026-12-04"
+   "done": "2026-12-05"
   },
   {
    "id": "t-svc-voice-gen",
