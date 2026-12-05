@@ -1,0 +1,108 @@
+name: studio-gen
+
+# studioapi1 (2026-12-04, card c-studioapi1). The Animation Studio's own fal run: it replaces the fal chat. On a studio card of the board Tom taps one
+# button per step (Make the pictures, Make the clips, Cut out the clips); the page saves data/board.json with the commit message "board: studio <card id> <step>"
+# and this workflow runs on that push only (every other push skips it without a checkout). It runs the numbered jobs of that step from data/studio-requests.json
+# in order (tools/art-library/studiogen.py, the queue code is falq.py), keeps the results on branch `studiogen` (never merged, never served) and on the card.
+# Needs the repo secret FAL_KEY (never printed). A session never runs it for real: the first paid run is Tom's tap (workflow_dispatch defaults to a dry run).
+# The commits this job makes itself start with "board: studio-gen" (no space after studio), so they never start it again.
+
+on:
+  push:
+    branches: [main]
+    paths: ['data/board.json']
+  workflow_dispatch:
+    inputs:
+      card:
+        description: 'Studio card id whose step to run.'
+        required: true
+        default: ''
+      step:
+        description: 'pictures, clips or matte.'
+        required: true
+        default: 'clips'
+      cap:
+        description: 'Most dollars sent to fal in this run (0 = the card''s or the batch''s cap).'
+        required: false
+        default: '0'
+      dry_run:
+        description: 'true: list what would be made and the cost, call nothing, spend nothing.'
+        required: false
+        default: 'true'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  gen:
+    if: "github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'board: studio ')"
+    runs-on: ubuntu-latest
+    # wanstuck1: one run at a time, set on the JOB, not the workflow (at workflow level an unrelated push cancels a waiting paid run).
+    concurrency:
+      group: studio-gen
+      cancel-in-progress: false
+    timeout-minutes: 120
+    env:
+      CI: 'true'
+      COSTS_LOG_REPO: ${{ github.workspace }}   # costs2: tools/costlog.py writes this run's spend to data/costs.json on main
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/board.json
+            /data/studio-requests.json
+            /data/costs.json
+            /data/board-archive.json
+            /tools/art-library/
+            /tools/costlog.py
+            /.github/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - name: Install and check ffmpeg (a matte's see-through background is checked with it)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          command -v ffmpeg ffprobe
+          ffmpeg -hide_banner -decoders | grep libvpx-vp9
+      - name: Restore what the studiogen branch already holds
+        run: |
+          mkdir -p "$RUNNER_TEMP/studiogen"
+          if git ls-remote --exit-code --heads origin studiogen >/dev/null 2>&1; then
+            git fetch --depth 1 origin studiogen
+            git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/studiogen"
+          fi
+          ls -la "$RUNNER_TEMP/studiogen"
+      - name: Run the step
+        env:
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          CARD: ${{ inputs.card }}
+          STEP: ${{ inputs.step }}
+          CAP: ${{ inputs.cap }}
+          DRY: ${{ inputs.dry_run }}
+          EVENT: ${{ github.event_name }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          ARGS=(--out "$RUNNER_TEMP/studiogen")
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            ARGS+=(--card "$CARD" --step "$STEP" --cap "${CAP:-0}")
+            [ "$DRY" = "true" ] && ARGS+=(--dry-run)
+          fi
+          python3 -I tools/art-library/studiogen.py "${ARGS[@]}" 2>&1 | tee "$RUNNER_TEMP/run.log"
+          { echo '### studio-gen'; echo '```'; tail -60 "$RUNNER_TEMP/run.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the results on the studiogen branch
+        if: ${{ always() && inputs.dry_run != 'true' }}
+        run: python3 -I tools/art-library/studiogen.py --save-only --out "$RUNNER_TEMP/studiogen"
+      - name: Keep a copy as a workflow artifact
+        if: ${{ always() && inputs.dry_run != 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: studio-gen-output
+          path: ${{ runner.temp }}/studiogen
+          retention-days: 30

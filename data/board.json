@@ -14274,11 +14274,11 @@
    "id": "c-studioapi1",
    "tag": "studioapi1",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Studio by the API: one tap per step, no copy and paste",
-   "next": "Replaces the fal chat with the repo's own fal key: the board gets Make the pictures, Make the clips and Cut out the clips buttons on a studio card, the Action runs the exact settings the pilot recorded, and Claude still checks every frame. A 25 cent replay of one pilot clip comes first, to prove the API matches the chat. Start it after the pilot hands off.",
+   "next": "Built and tested as studioapi1a: the studio-gen Action, the request file and the board buttons. Waits for Tom's one tap on the parity card (t-studioparity1, about $0.16), which replays one pilot clip through the API. Then a new session compares it with the chat's clip and either makes the API the route (section 7, batch 1 card) or stops.",
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "blocks": [],
@@ -14287,14 +14287,14 @@
     "opening": "pasted by Tom from the board"
    },
    "prompt": {
-    "what": "Builds one-tap studio steps on the board that run the pilot's exact fal settings through the repo's key, so you never copy and paste between Claude and fal.\nFirst a 25 cent replay of one pilot clip proves the API matches the fal chat.",
+    "what": "Compares the clip the API made with the chat's clip, then either makes the API the route for family moves (studio file section 7, the batch 1 card) or stops and leaves the fal chat.",
     "before": [
-     "Wait until the card Studio pilot: make Overhead-Bin Bag Bash by the batch steps (c-studiopilot1) has handed off (it writes claude/studio/batch-00-pilot.md, which this session reads).",
+     "Wait until Tom's card t-studioparity1 is Done (the studio-gen Action made the one clip). The board then moves this card to Up next by itself.",
      "Open a new conversation in this Project. Attach nothing."
     ],
-    "model": "Claude Sonnet 5.5 (row C: a new tool whose steps are not written: an Action, a request file and board buttons)",
-    "effort": "high (large and new, but one session can hold it; the patterns exist in art-gen and guide-work)",
-    "text": "Read CLAUDE.md, claude/animation-studio.md (all of it), claude/studio/batch-00-pilot.md (every job the pilot sent to the fal chat, with its exact model, settings, sources and prompt) and card c-studioapi1 in data/board.json. Your first push is the commit board: start c-studioapi1. Goal, in Tom's words (12-04): \"what about the workflow and all the research we did? this process is still onerous\". The pilot proved the method but Tom still carried every step by hand between Claude and the fal chat (about five paste-and-copy-back round trips for one move, and the assistant stopped to ask questions, renamed files, could not report charges and had no audio-off setting). The pilot also proved the two things that made the chat necessary are gone: fal takes pictures by public repo link, and Claude does the fit and region paste itself. Replace the fal chat with the repo's own fal key, so Tom's part is: approve the plan, tap one button per step on the board, judge one contact sheet and one preview. No copy and paste. Build: (1) a request file data/studio-requests.json and an Action studio-gen.yml (repo secret FAL_KEY, concurrency on the job never the workflow, cost logged with tools/costlog.py and COSTS_LOG_REPO, preflight of its tools before the first paid request, never hide a failed command behind a pipe) that runs a numbered job list in order with the exact endpoints and settings the pilot recorded: Nano Banana 2.1 edit at 1K, 9:16, PNG; MiniMax H3 Max image to video at 768P with first and last frame, seed 1, prompt expansion off; Bria Video Background Removal v3 with transparent background, alpha output, no crop, no audio (a black background or alpha fallback is a failed job). Sources are repo links or earlier job outputs; a failed job skips every job made from it; results with links, settings, seed and charge are written to a branch studiogen (never merge it) and onto the card as they finish. Reuse tools/art-library/falq.py (never copy it) and the patterns of the art-gen and guide-work Actions. (2) On a studio card the board shows one button per step (Make the pictures, Make the clips, Cut out the clips) with the price first and two taps, like the artgen1 Generate button; the tap saves the request with a board commit and starts the Action. (3) The Claude session of a batch then downloads the results, checks them by section 6 and posts the contact sheet or preview, exactly as in the pilot. Parity first: before anything else is built past the Action, add one Tom card that replays ONE of the pilot's approved H3 Max clip jobs by the API with identical sources, prompt and seed (about 25 cents; the first paid run is Tom's tap, never yours). Compare the frames with the chat's clip (section 6 measures). Tom has seen a prompt do worse through an API than through the fal chat before, so if the replay is clearly worse, stop, say what differs, and leave the fal chat as the route. If it matches, finish the build, rewrite section 7 of claude/animation-studio.md (the API route replaces the fal chat for family moves; dated line in section 11) and make the batch 1 card (Suite Door Slide, Gate-Podium Mic Change, Million-Miler Widebody Flyover) use the new buttons. Never run a paid job yourself. Tests for the request file, the job order and skip rule, the board buttons and the Action with a stand-in fal server, like tools/art-library/artgen_test.py. Write the docs/CHANGES.md heading studioapi1 and run python3 tools/ship.py studioapi1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "model": "Claude Sonnet 5.5 (row C: a judgment on frames, then a doc rewrite and one card; the build is done)",
+    "effort": "high (the parity verdict decides the route, so the frames are looked at closely)",
+    "text": "Read CLAUDE.md, claude/animation-studio.md (all of it), docs/STUDIO_API.md, card c-studioapi1 in data/board.json (its history first) and card t-studioparity1 (what Tom did is on it). Your first push is the commit board: start c-studioapi1. Facts: studioapi1a (12-04) built the API route: data/studio-requests.json, tools/art-library/studiogen.py, the studio-gen Action and the board buttons (a studio card shows Make the pictures, Make the clips and Cut out the clips; price first, two taps). Tom's tap on t-studioparity1 made ONE clip through the API: job 1 of batch parity-h3, which is the pilot's job 7 (the shove clip, first frame studio-tom-ffs2-A2-t1.png, last frame studio-tom-ffs2-B-t1.png, 2.0 s, seed 1, the prompt word for word). Your work, in order. (1) Fetch the result: python3 -I tools/art-library/studiogen.py --pull --out a folder outside the repo lists the job with its link, seed and charge; download results/parity-h3/studio-tom-ffs2-shove-api-t1.mp4 from branch studiogen. (2) Compare it with the chat's clip art/raw/clips/studio-tom-ffs2-shove-t1.mp4 by section 6 of the studio file: length, frames, fps, size, feet held on the same spot, first frame equals A2-t1, last frame equals B-t1, when the shove starts and lands, mouth closed, hands empty. Extract the frames yourself and describe what you see before you give a verdict; never repeat a summary as a finding. fal does not promise the same video for the same seed, so judge by eye whether the API clip is as good for the move, not whether it is identical. (3) If it is clearly worse, STOP: say in plain words what differs, write a dated line in section 11 of claude/animation-studio.md, leave the fal chat as the route (no change to section 7), write the result on c-studioapi1 and ship with the heading studioapi1. If it matches, finish the build: (a) rewrite section 7 of claude/animation-studio.md so the API route replaces the fal chat for family moves (the chat stays only as a fallback if Tom asks for it), with a dated line in section 11; (b) make the batch 1 card (Suite Door Slide, Gate-Podium Mic Change, Million-Miler Widebody Flyover) use the new buttons: if the pilot session already wrote it, change its steps, otherwise write it by section 12 step 6 of the studio file. (4) Never run a paid job yourself and never run studiogen.py without --dry-run, --check or --pull. Tests: python3 tools/art-library/studiogen_test.py, python3 tools/board_studio_test.py, python3 tools/board_check.py. Write the docs/CHANGES.md heading studioapi1, then run python3 tools/ship.py studioapi1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
@@ -14309,8 +14309,14 @@
     {
      "d": "2026-12-04",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "studioapi1a shipped: the Action (studio-gen), data/studio-requests.json, the board step buttons and the checks are built and tested with a stand-in fal queue; nothing was paid or run for real. Parity first, as asked: Tom's card t-studioparity1 has one button that replays the pilot's job 7 (shove clip, A2 to B, 2.0 s, seed 1, same prompt) through the API for about $0.16. This card waits on that tap, then a session compares the frames and either finishes (section 7, batch 1 card) or stops."
     }
-   ]
+   ],
+   "after": "t-studioparity1",
+   "waiting_on": "tom"
   },
   {
    "id": "t-guardclips-paste",
@@ -14569,6 +14575,44 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "t-studioparity1",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "title": "Parity test: replay one pilot clip through the API",
+   "next": "Tap the one button on this card, 'About $0.16: Make the clips (1 clip)', then tap it again to confirm (at most $0.50). The studio-gen Action makes the one clip in about 5 minutes and closes this card by itself, then c-studioapi1 compares it with the chat's clip. Nothing to copy or paste.",
+   "steps": [
+    "Open this card on the board and find the button 'About $0.16: Make the clips (1 clip)'.",
+    "Tap it once. It changes to 'Tap again to confirm: about $0.16, at most $0.50'.",
+    "Tap it again within 4 seconds. The button now says 'Asked. Waiting for the job to start...' and then 'Making...'.",
+    "Nothing more. When the clip is made this card closes by itself and c-studioapi1 moves to Up next."
+   ],
+   "blocks": [
+    "c-studioapi1"
+   ],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "Tap Make the clips on the card, twice"
+   },
+   "studio": {
+    "batch": "parity-h3",
+    "steps": [
+     "clips"
+    ],
+    "cap": 0.5,
+    "done_when_made": true
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Made by studioapi1a. Tom (12-04): \"Tom has seen a prompt do worse through an API than through the fal chat before\" (the card's own rule): this one clip is the pilot's job 7, same pictures, same prompt, same seed 1, so the frames can be compared with the chat's clip before anything else is built on the API."
+    }
+   ]
   }
  ],
  "sessions": [

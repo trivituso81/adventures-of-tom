@@ -189,6 +189,20 @@ for c in d['cards']:
             for p in specp: bad.append('%s: job %s: %s' % (n, j, p))
         top = float((WJ.get('_bulk') or {}).get('cap', 20))
         if 'cap' in w and not (isinstance(w['cap'], (int, float)) and 0 < w['cap'] <= top): bad.append('%s: wan.cap is a number above 0 and at most the job file\'s _bulk.cap (%s)' % (n, top))
+# studioapi1: the shape of `studio` (the step buttons of the Animation Studio's fal run) on a Tom card; the rules are tools/art-library/studiocheck.py (no dependencies)
+def _studio_doc():
+    for p in (os.path.join(os.path.dirname(os.path.abspath(path)), '..', 'data', 'studio-requests.json'), os.path.join(HERE, '..', 'data', 'studio-requests.json')):
+        if os.path.exists(p):
+            try: return json.load(open(p, encoding='utf-8'))
+            except Exception: return {'batches': 'unreadable'}
+    return None
+SD = _studio_doc()
+if any('studio' in c for c in d['cards']) or SD is not None:
+    sys.path.insert(0, os.path.join(HERE, 'art-library'))
+    import studiocheck
+    if SD is not None: bad += ['data/studio-requests.json: ' + x for x in studiocheck.check_doc(SD)]
+    for c in d['cards']:
+        if 'studio' in c: bad += studiocheck.check_card(c, SD or {'batches': {}})
 # dash3: the shape of `jump` and `where` on a Tom play card
 def _lab_index():
     for p in (os.path.join(os.path.dirname(os.path.abspath(path)), 'battle-lab-index.json'), os.path.join(HERE, '..', 'data', 'battle-lab-index.json')):

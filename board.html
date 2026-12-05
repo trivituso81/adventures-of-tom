@@ -503,6 +503,7 @@ function actsHtml(c,ctx){
     const st=startable(c),solid=st?'':(ctx==='queued'?'ob':'gold');
     return '<div class="acts">'+(st?'<button class="small gold" type="button" data-act="start" data-id="'+esc(c.id)+'">START</button><button class="small tb" type="button" data-act="copy" data-id="'+esc(c.id)+'">Copy prompt</button>':'<button class="small '+solid+'" type="button" data-act="copy" data-id="'+esc(c.id)+'">Copy prompt</button>')+'<span class="mdl">'+esc(modelShort(c))+'</span></div>';
   }
+  if(hasStudio(c)&&(c.col==='up'||c.col==='prog'))return studioHtml(c,true);
   return '';
 }
 function cardHtml(c,ctx){
@@ -586,7 +587,7 @@ const SPEND_PER=.04,SPEND_REF=.01,CHAINRE=/^art\/raw\/([a-z]+)\/([a-z0-9-]+)-v\d
 const picIds=c=>(c.done_when&&c.done_when.art_approved)||[];
 const hasPics=c=>!!c&&c.lane==='tom'&&c.col!=='done'&&c.ask==='pictures'&&picIds(c).length>0;
 async function loadArt(){
-  await loadVidx();await loadWjobs();
+  await loadVidx();await loadWjobs();await loadStudio();
   if(!B||!B.cards.some(hasPics)||ART)return;
   try{const r=await fetch((Q.get('prompts')||'data/art-prompts.json')+'?t='+Date.now(),{cache:'no-store'});if(r.ok){const d=await r.json();ART={};d.entries.forEach(e=>{ART[e.id]=e;});}}catch(e){}
 }
@@ -854,6 +855,77 @@ function wgenTap(id){
   save('board: wan generate '+id,d=>{const z=d.cards.find(q=>q.id===id);if(z){z.wgen={want:true,at:new Date().toISOString().replace(/\.\d+Z$/,'Z'),n,est:Math.round(est*100)/100};touch(z,'Tom approved generating '+n+' video'+(n===1?'':'s')+' (about '+wMoney(est)+').');}return d;})
     .then(()=>{toast('Started');rerender();}).catch(e=>{toast(e.message);rerender();});
 }
+// ---- studioapi1 (2026-12-04, claude/animation-studio.md section 7): the Animation Studio's own fal run. A Tom card with `studio: {batch, steps: ['pictures','clips','matte'], cap?, done_when_made?}`
+// shows one button per step that has numbered jobs in data/studio-requests.json (written by the Claude session of the batch). The price is first and it takes two taps; the second saves
+// `studio.want` with the commit "board: studio <id> <step>", and the studio-gen Action (tools/art-library/studiogen.py) makes that step's jobs in order, keeps the results on branch
+// studiogen and writes each job on the card (studio.jobs). A job that fal accepted and failed is held until a session raises its rev; one that was refused before it was taken is tried again.
+let STUDIO=null,STARM='';
+const STUDIO_PATH='data/studio-requests.json',STUDIO_STEPS=['pictures','clips','matte'];
+const STUDIO_NAME={pictures:'Make the pictures',clips:'Make the clips',matte:'Cut out the clips'};
+const STUDIO_NOUN={pictures:['picture','pictures'],clips:['clip','clips'],matte:['cut-out','cut-outs']};
+const hasStudio=c=>!!c&&c.lane==='tom'&&c.col!=='done'&&!c.backlog&&!!c.studio&&!!c.studio.batch;
+async function loadStudio(){
+  if(!B||!B.cards.some(hasStudio))return;
+  let j=null;const tok=lsGet(TOKEN);
+  if(!Q.get('studio')&&(tok||Q.get('gh'))){try{const g=await ghFile(STUDIO_PATH,tok);if(g)j=g.doc;}catch(e){}}
+  if(!j){try{const r=await fetch((Q.get('studio')||STUDIO_PATH)+'?t='+Date.now(),{cache:'no-store'});if(r.ok)j=await r.json();}catch(e){}}
+  if(j)STUDIO=j;
+}
+const stBatch=c=>STUDIO&&STUDIO.batches?STUDIO.batches[c.studio.batch]:null;
+const stJobs=(c,step)=>{const b=stBatch(c);return b?(b.jobs||[]).filter(j=>j.step===step).sort((x,y)=>x.n-y.n):[];};
+const stRec=(c,j)=>{const r=(c.studio.jobs||{})[String(j.n)];return r&&r.rev===(j.rev||1)?r:null;};
+function stState(c,j){const r=stRec(c,j);if(!r)return 'todo';if(r.state==='done')return 'done';if(r.state==='pending')return 'pending';if(r.state==='failed'&&r.charged)return 'held';return 'todo';}
+const stLeft=(c,step)=>stJobs(c,step).filter(j=>{const s=stState(c,j);return s==='todo'||s==='pending';});
+function stEst(c,step){let e=0,m=0;stLeft(c,step).forEach(j=>{if(stState(c,j)==='pending')return;e+=+j.est||0;m+=+j.max||0;});return [e,m];}
+function stCap(c,step){const b=stBatch(c);return +c.studio.cap||+(b&&b.cap)||Math.max(1,2*stEst(c,step)[1]);}
+function stDeps(j){const out=[];[].concat(j.sources||[],[j.first,j.last,j.source]).forEach(x=>{if(x&&typeof x.job==='number')out.push(x.job);});return out;}
+function stWaitFor(c,step){   // the first job of an EARLIER step that a job of this step is made from and that is not done yet, or '' (a job made from another job of its own step is made in order by the run)
+  const b=stBatch(c);for(const j of stLeft(c,step)){for(const m of stDeps(j)){const d=(b.jobs||[]).find(x=>x.n===m);if(d&&d.step!==step&&stState(c,d)!=='done')return 'Job '+m+' ('+d.name+') is not made yet';}}return '';
+}
+function studioHtml(c,compact){
+  if(!hasStudio(c))return '';
+  const head='<div class="pics"><h4>Studio steps</h4>';
+  if(!STUDIO)return head+'<div class="gm">Loading the job list...</div></div>';
+  if(!stBatch(c))return head+'<div class="gm">The job list has no batch '+esc(c.studio.batch)+' yet. It is read again every minute.</div></div>';
+  const s=c.studio,run=s.run||{};
+  const stale=run.state==='running'&&run.at&&(Date.now()-Date.parse(run.at))>3*3600e3;
+  const busy=!!s.want||(run.state==='running'&&!stale);
+  let h=head+'<div class="gm" style="margin:0">'+esc(stBatch(c).title||s.batch)+'</div>';
+  let any=false;
+  (s.steps||[]).forEach(st=>{
+    const jobs=stJobs(c,st);if(!jobs.length)return;any=true;
+    const left=stLeft(c,st),n=left.length,held=jobs.filter(j=>stState(c,j)==='held').length,noun=STUDIO_NOUN[st];
+    const e=stEst(c,st)[0],cap=stCap(c,st),arm=STARM===c.id+'|'+st;
+    let why='';
+    if(busy)why=s.want?'Asked. Waiting for the job to start...':'Making...';
+    else if(c.col==='wait'){const by2=blockedBy(c);why='Waiting on: '+(by2.length?by2.map(x=>x.title).join('; '):laneName(c.waiting_on||''));}
+    else if(!n)why=held?held+' '+noun[held===1?0:1]+' failed after fal took the job; a Claude session looks at '+(held===1?'it':'them')+' first.':'All '+noun[1]+' of this step are made.';
+    else why=stWaitFor(c,st);
+    const price=e>0?'About '+wMoney(e):'No new charge';
+    const label=why?why:arm?'Tap again to confirm: '+price.toLowerCase()+', at most '+wMoney(cap):price+': '+STUDIO_NAME[st]+' ('+n+' '+noun[n===1?0:1]+')';
+    h+='<button type="button" class="gen'+(arm?' armed':'')+'" data-act="studio" data-st="'+esc(st)+'" data-id="'+esc(c.id)+'"'+(why?' disabled':'')+'>'+esc(label)+'</button>';
+  });
+  if(!any)h+='<div class="gm">No step of this card has jobs in the list yet.</div>';
+  else if(!busy)h+='<div class="gm">Each tap makes only that step\'s jobs, once each, and shows the price first. The results wait on branch studiogen; a Claude session checks them before you judge anything.</div>';
+  if(busy)h+='<div class="gm">'+(s.want?'Started. Each job is made in order; about 3 to 8 minutes per clip.':'The job is running. The card tells you when it is done.')+'</div>';
+  if(!compact){
+    const rows=(s.steps||[]).flatMap(st=>stJobs(c,st)).map(j=>{const r=stRec(c,j);if(!r)return '';
+      return '<li>Job '+j.n+' '+esc(j.name)+': '+esc(r.state)+(r.secs?', '+r.secs+' s':'')+(r.w?', '+r.w+'x'+r.h:'')+(r.charge?', about '+wMoney(+r.charge):'')+(r.why?' ('+esc(String(r.why).slice(0,140))+')':'')+'</li>';}).join('');
+    if(rows)h+='<div class="gm"><b>Jobs so far</b></div><ul class="todo">'+rows+'</ul>';
+    if(!busy&&run.state&&run.state!=='running')h+='<div class="gm"><b>Last run: '+esc(run.state)+'</b>'+(run.spent!=null?' (about '+wMoney(+run.spent)+', an estimate: fal reports no charge)':'')+'</div>';
+  }
+  return h+'</div>';
+}
+function studioTap(id,st){
+  const c=cardById(id);if(!c||!hasStudio(c)||!STUDIO)return;
+  const left=stLeft(c,st);if(!left.length||stWaitFor(c,st))return;
+  const key=id+'|'+st;
+  if(STARM!==key){STARM=key;rerender();clearTimeout(studioTap.h);studioTap.h=setTimeout(()=>{if(STARM===key){STARM='';rerender();}},4000);return;}
+  STARM='';clearTimeout(studioTap.h);
+  const em=stEst(c,st),n=left.length,cap=stCap(c,st),r2=x=>Math.round(x*100)/100;
+  save('board: studio '+id+' '+st,d=>{const z=d.cards.find(q=>q.id===id);if(z&&z.studio){z.studio.want={step:st,at:new Date().toISOString().replace(/\.\d+Z$/,'Z'),n,est:r2(em[0]),max:r2(em[1]),cap};touch(z,'Tom approved: '+STUDIO_NAME[st]+' ('+n+' job'+(n===1?'':'s')+', about '+wMoney(em[0])+', cap '+wMoney(cap)+').');}return d;})
+    .then(()=>{toast('Started');rerender();}).catch(e=>{toast(e.message);rerender();});
+}
 function rerender(){render();if(cur&&sheetOpen()&&$('sheet').querySelector('.sh-body')&&$('sheet').dataset.kind==='card'){const b=$('sheet').querySelector('.sh-body'),y=b.scrollTop,m=moreOpen;openSheet(cur);moreOpen=m;if(m)toggleMore(true);$('sheet').querySelector('.sh-body').scrollTop=y;}}
 
 function render(){
@@ -905,7 +977,7 @@ function openSheet(id){
     const where=(String(c.next||'').match(PATHRE)||[])[0];   // the screen to go to, on its own line above the instruction
     body+='<h4>What to do</h4>'+(c.first&&open_?'<p class="first">First: '+withPaths(c.first)+'</p>':'')+(where&&open_?'<p class="where"><code class="path">'+esc(where)+'</code></p>':'');
     body+=(c.steps||[]).length?'<p>'+withPaths(c.next)+'</p><ol class="todo">'+c.steps.map(x=>'<li>'+withPaths(x)+'</li>').join('')+'</ol>':todoHtml(c.next);
-    body+=linksHtml(c)+jumpHtml(c)+picsHtml(c,false)+voicesHtml(c,false)+wanHtml(c,false);
+    body+=linksHtml(c)+jumpHtml(c)+picsHtml(c,false)+voicesHtml(c,false)+wanHtml(c,false)+studioHtml(c,false);
     if(c.paste) body+='<h4>Text to paste</h4><pre id="ptxt2">'+esc(c.paste)+'</pre><button class="small gold" id="bpaste" type="button">Copy this text</button>';
     if(isReview(c)&&c.col!=='wait') body+='<p class="hint" style="margin-top:10px">Something is wrong sends your words to Claude as a fix. This card then waits on the fix and comes back to you to check.</p>';
   }else{
@@ -1305,6 +1377,7 @@ document.addEventListener('click',e=>{
   if(act&&act.dataset.act==='gen'){genTap(act.dataset.id,act.dataset.mode);e.stopPropagation();return;}
   if(act&&act.dataset.act==='vgen'){vgenTap(act.dataset.id);e.stopPropagation();return;}
   if(act&&act.dataset.act==='wgen'){wgenTap(act.dataset.id);e.stopPropagation();return;}
+  if(act&&act.dataset.act==='studio'){studioTap(act.dataset.id,act.dataset.st);e.stopPropagation();return;}
   if(act&&act.dataset.act==='good'){allGood(act.dataset.id);e.stopPropagation();return;}
   if(act&&act.dataset.act==='wrong'){wrongForm(act.dataset.id);e.stopPropagation();return;}
   if(t.id==='wpick'){$('wshot').click();return;}

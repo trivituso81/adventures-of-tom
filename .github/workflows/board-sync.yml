@@ -71,6 +71,8 @@ jobs:
             /tools/art-library/wanbake.py
             /tools/art-library/wanstage.py
             /tools/art-library/wanqa.py
+            /tools/art-library/studiocheck.py
+            /data/studio-requests.json
       - name: Save the board as this run found it (perfboardcheck1)
         # the check at the end blocks only on cards this run changed, compared with this copy (tools/board_check.py --changed)
         run: cp data/board.json /tmp/board-before.json

@@ -264,6 +264,8 @@ Not known. The pilot (c-studiopilot1) answers each one and writes the answer her
 
 - 2026-12-04, studiopilot1: what Tom said on Reserve Card Flex written in before the pilot planned: the talk hold, the fast draw and the grey jeans all read (section 9); the run in and home go from 0.35 and 0.25 s to 0.55 and 0.50 s (new row in section 3).
 
+- 2026-12-04, studioapi1a: the API route is built (docs/STUDIO_API.md: the `studio-gen` Action, `data/studio-requests.json`, a board button per step) but NOT yet the route. The fal chat stays the route until the parity replay of the pilot's shove clip (card t-studioparity1, about $0.16) is judged against the chat's clip; then c-studioapi1 rewrites section 7 or stops.
+
 ## 12. The order to start (12-04)
 
 | # | Step | Who | Cost |
