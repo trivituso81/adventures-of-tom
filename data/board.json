@@ -12919,7 +12919,7 @@
    "id": "c-stdposes11",
    "tag": "stdposes11",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Install the new standard battle clips for all characters",
@@ -12927,7 +12927,7 @@
    "blocks": [],
    "after": "t-stdposes11-play",
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-04",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukGSbuH9Ah4HLKzJJKx",
     "opening": "\"i approve full repo access to you: attached are all new battle animations for all playable characters and 2 new playable characters Bobby and Ilan\""
@@ -12945,6 +12945,10 @@
     {
      "d": "2026-12-05",
      "t": "Tom, mid-session: \"im seeing a lot of artifacts by characters feets (shadow remnants that are beige colored) are you able to remove that?\" Added bake_clip.py --unshadow, used for every uploaded state video. Small slivers can remain on Boppy and Olivia."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as stdposes11: Tom's new idle, run, hit, dodge, guard, knocked out and victory videos are in the game for nine characters, with the beige foot shadow removed"
     }
    ],
    "prompt": {
@@ -12955,7 +12959,8 @@
     "model": "Claude Sonnet 5.5",
     "effort": "high",
     "text": "Read CLAUDE.md and card c-stdposes11 in data/board.json. Finish installing Tom's standard battle clips (idle, run, hit, dodge, guard, ko, victory) for the nine existing characters, remove Cast, and stage Bobby and Ilan. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-04"
   },
   {
    "id": "c-animstudio2",
@@ -13711,6 +13716,18 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukGSbuH9Ah4HLKzJJKx",
+   "title": "Install the new standard battle clips for all characters",
+   "first": "2026-12-04T17:31:43-08:00",
+   "last": "2026-12-04T18:42:03-08:00",
+   "tags": [
+    "stdposes11"
+   ],
+   "cards": [
+    "c-stdposes11"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDRU7LHpMe3BJTRaa1",
    "title": "Night tests: finish under the cap and write the result",
    "first": "2026-12-04T18:41:21-08:00",
@@ -13871,16 +13888,6 @@
    ],
    "cards": [
     "c-tomguardown1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGSbuH9Ah4HLKzJJKx",
-   "title": "Install the new standard battle clips for all characters",
-   "first": "2026-12-04T17:31:43-08:00",
-   "last": "2026-12-04T17:31:43-08:00",
-   "tags": [],
-   "cards": [
-    "c-stdposes11"
    ]
   },
   {
@@ -20110,8 +20117,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "7741d7c9932c1954baba83d32021256462986d03",
- "synced_at": "2026-12-05T02:41:36+00:00",
+ "synced": "da612dda8d8c0a7a10cb1d42905418b0d5e2923d",
+ "synced_at": "2026-12-05T02:42:29+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
