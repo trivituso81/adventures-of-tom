@@ -61,7 +61,7 @@
    "id": "c-radialmenu5",
    "tag": "radialmenu5",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Radial menu: first screen in the v3 style",
    "next": "Shipped radialmenu5: the first battle menu is redrawn from your mockup (Tom's Turn! nameplate with the portrait, v3 tiles with your icons, chevrons, Abilities), and your icons are on the Back chip and the flavor tiles. Waiting on your look: card t-radialplay.",
@@ -97,9 +97,14 @@
     {
      "d": "2026-12-05",
      "t": "Built radialmenu5 from the zip's icons (the sheet picture was not used). tools/radial_test.py passes (R7 rewritten)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as radialmenu5: the first battle menu in the v3 style, from your mockup and icons"
     }
    ],
-   "after": "t-radialplay"
+   "after": "t-radialplay",
+   "done": "2026-12-05"
   },
   {
    "id": "c-radialmenu4",
@@ -18294,9 +18299,10 @@
    "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
    "title": "Radial menu: Tom's v3 mockup and cutouts",
    "first": "2026-12-05T13:00:14-08:00",
-   "last": "2026-12-05T13:45:54-08:00",
+   "last": "2026-12-05T13:56:35-08:00",
    "tags": [
-    "radialmenu4"
+    "radialmenu4",
+    "radialmenu5"
    ],
    "cards": [
     "c-radialmenu4",
@@ -23469,18 +23475,6 @@
    "cards": [
     "t-costs2keys"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDnzg2ftCCDy78SEfB",
-   "title": "Grump Hollow monsters sometimes slip past the boss fence",
-   "first": "2026-11-21T21:52:59Z",
-   "last": "2026-11-21T21:52:59Z",
-   "tags": [
-    "hollowfencec"
-   ],
-   "cards": [
-    "c-hollowfence"
-   ]
   }
  ],
  "seen": {
@@ -23632,8 +23626,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "004ca2b37c2814dab91e42ac08cd53965e57590b",
- "synced_at": "2026-12-05T21:45:59+00:00",
+ "synced": "6fc3cf84641046f22ba7110a5d8e556dd7c19516",
+ "synced_at": "2026-12-05T21:56:50+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
