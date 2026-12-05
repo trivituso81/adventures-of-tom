@@ -1318,6 +1318,12 @@
    "minutes": 3
   },
   {
+   "id": "b3_bonds_test",
+   "cmd": "python3 -I tools/b3_bonds_test.py",
+   "group": "g5",
+   "minutes": 4
+  },
+  {
    "id": "backlot_test",
    "cmd": "python3 -I tools/backlot_test.py",
    "group": "g5",

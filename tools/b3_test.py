@@ -840,7 +840,9 @@ def stage6(pg,lab,landscape=False):
     # Fill it to 100: the meter is full and the two gold moves lead the deck.
     pg.evaluate("()=>{ B3.F.ruckus=100; b3ViewSync(); b3Render(); }"); pg.wait_for_timeout(200); v=s6(pg)
     need(v['btn']=='100%' and '100%' in v['fill'],f"RUCKUS at 100% should be full: {v['btn']} {v['fill']}")
-    need(len(v['rows'])==2 and v['gold'][:2]==[True,True] and v['rows'][0].upper()=='TAG TEAM' and v['rows'][1].upper()=='SUPER TAG TEAM' and v['costs']==['50%','100%'],f"the gold moves should lead the deck with both spends: {v['rows']} {v['costs']} {v['gold']}")
+    # v12bonds: a spend's row reads the pair's Bond title (Bond III in the Lab by default) once a partner is next, and the plain name when the next one is a monster.
+    want=pg.evaluate("()=>B3.deck.filter(d=>d.ruckus).map(d=>{ const p=d.P.partner; return p?b3BondTitle(b3BondRow(B3.actor.id,p.id),b3BondOf(B3.F,B3.actor,p)):b3RuckusName(d.ruckus); })")
+    need(len(v['rows'])==2 and v['gold'][:2]==[True,True] and [r.upper() for r in v['rows']]==[w.upper() for w in want] and v['costs']==['50%','100%'],f"the gold moves should lead the deck with both spends, named for the pair's Bond: {v['rows']} {want} {v['costs']} {v['gold']}")
     caps.append(R(shot(pg)))
     # Tag Team: the first member of a party turn, partner next on the bar. The first tap only shows it, the second uses it.
     turns0=s6(pg)['turns']; peps=s6(pg)['pep']; who0=who(pg); nxt=s6(pg)['next'][1]
@@ -850,7 +852,7 @@ def stage6(pg,lab,landscape=False):
     need(s6(pg)['ui']=='busy' or s6(pg)['ui']=='deck','Tag Team on a lone boss should go without choosing a target')
     pg.wait_for_timeout(1500); caps.append(R(shot(pg)))
     wait_cmd(pg); pg.wait_for_timeout(500); v=s6(pg)
-    need('Tag Team' in v['log'],f"the log should name Tag Team: {v['log'][-240:]}")
+    need(want[0]+'!' in v['log'] or 'Tag Team' in v['log'],f"the log should name the pair's Tag Team title ({want[0]}): {v['log'][-240:]}")
     need(v['ruckus']<100 and v['ruckus']>=50,f"50% was spent (and the pair's own hits filled some): {v['ruckus']}")
     # The partner kept their own turn: it is now the partner's.
     need(who(pg) is not None,'a family member should be up after the pair')
@@ -863,9 +865,9 @@ def stage6(pg,lab,landscape=False):
         pg.evaluate(S5_PREP); basic(pg); aim(pg,None); wait_cmd(pg); pg.wait_for_timeout(300)
     pg.keyboard.press('Digit2'); pg.wait_for_timeout(250)
     v=s6(pg); need(pg.evaluate("()=>B3.deck[B3.sel].ruckus")=='full','the deck should have the Full spend highlighted: '+str(v['ui'])); caps.append(R(shot(pg)))
-    full_name=pg.evaluate("()=>B3.deck[B3.sel].name")   # b3s16: a pair with a live Tombo skin reads the skin's name; the others read Full Super Tag Team
+    full_name=pg.evaluate("()=>B3.deck[B3.sel].name")   # v12bonds: the row reads the pair's Bond title
     pg.keyboard.press('Enter'); pg.wait_for_timeout(2500); wait_cmd(pg); pg.wait_for_timeout(600); v=s6(pg)
-    need(full_name+'!' in v['log'],f"the log should name {full_name} (Super Tag Team or the pair's Tombo skin): {v['log'][-240:]}")
+    need(full_name+'!' in v['log'],f"the log should name {full_name} (the pair's Super Tag Team title): {v['log'][-240:]}")
     caps.append(R(shot(pg)))
     # The gauge goes on to the next fight: leave and read what the Lab stored.
     g=s6(pg)['ruckus']; pg.click('#b3-exit'); pg.wait_for_timeout(500)
@@ -874,8 +876,8 @@ def stage6(pg,lab,landscape=False):
     pg.evaluate("()=>localStorage.removeItem('aot-b3-ruckus')")
 
 def stage16(pg,lab,landscape=False):
-    """Stage 16: Tombo skins. A Full Super Tag Team in a Lab fight shows the live skin's name on the tray and on the screen, says the pair's
-    recorded lines, and the plain name comes back for a pair with no skin. Story flags and the Lab's all-unlocked rule are checked on the page."""
+    """Stage 16 (v12bonds): Tombo skins. A Super Tag Team in a Lab fight shows the pair's Bond title on the tray and on the screen (the skin's old name is gone), says the
+    pair's recorded lines that are not muted (N1), and a pair with no skin says nothing extra. Story flags and the Lab's all-unlocked rule are checked on the page."""
     S='stage 16'+(' landscape' if landscape else '')+': '; caps=[]; idx=lab.index('new6')
     rot=landscape and pg.evaluate("()=>layout.rotated")
     R=lambda f: f.rotate(90,expand=True) if rot else f
@@ -903,9 +905,10 @@ def stage16(pg,lab,landscape=False):
         return False
     def fire(label):
         pg.evaluate("()=>{ window.__said.length=0; }")
-        info=pg.evaluate("""()=>{ const u=B3.actor,p=b3TurnOrder(B3.F).filter(x=>x!==u)[0],sk=b3SkinFor(u.id,p.id),e=B3.deck.find(d=>d.ruckus==='full'); return {a:u.id,b:p.id,skin:sk&&sk.name,deck:e&&e.name,lines:sk?b3SkinLines(sk,u.id,p.id).map(l=>l.join('.')):[]}; }""")
-        nm=info['skin'] or 'Super Tag Team'
-        need(info['deck']==nm,f"{label}: the Super Tag Team row should read {nm}: {info}")
+        info=pg.evaluate("""()=>{ const u=B3.actor,p=b3TurnOrder(B3.F).filter(x=>x!==u)[0],sk=b3SkinFor(u.id,p.id),e=B3.deck.find(d=>d.ruckus==='full'),rk=b3BondOf(B3.F,u,p);
+          return {a:u.id,b:p.id,skin:sk&&sk.name,title:b3BondTitle(b3BondRow(u.id,p.id),rk),rank:rk,deck:e&&e.name,nall:sk?b3SkinLines(sk,u.id,p.id).length:0,lines:sk?b3SkinPlay(sk,u.id,p.id).map(l=>l.slice(0,2).join('.')):[]}; }""")
+        nm=info['title']
+        need(info['deck']==nm and nm!=info['skin'],f"{label}: the Super Tag Team row should read the pair's Bond title {nm} and not the skin's old name: {info}")
         pg.keyboard.press('Digit2'); pg.wait_for_timeout(300)
         row=pg.evaluate("()=>{ const r=document.querySelector('#b3-list .pnl .row.hi .nm'); return r?r.innerText:''; }"); tray=pg.evaluate("()=>(document.querySelector('#b3-cap')||{}).innerText||''")
         need(nm in row and nm not in tray,f"{label}: the highlighted row should name {nm} and the caption should not repeat it (b3look): {row} | {tray[:120]}"); caps.append(R(shot(pg)))
@@ -921,10 +924,10 @@ def stage16(pg,lab,landscape=False):
         need((info['a'] and nm+'!' in lg),f"{label}: the log should name {nm}: {lg[-240:]}")
         need(['.'.join(x) for x in said]==info['lines'],f"{label}: the pair's recorded lines should play in order {info['lines']}: {said}")
         return info
-    # A pair with no skin keeps the plain name and says nothing extra; then a Tom pair shows its skin and speaks its lines.
+    # A pair with no skin shows its Bond title and says nothing extra; then a Tom pair shows its Bond title and speaks the lines of its skin that are not muted.
     need(find_pair(False),'a family pair with no skin should come up in the Lab'); fire('no skin')
     need(find_pair(True),'a Tom pair with a skin should come up in the Lab'); info=fire('skin '+str(pg.evaluate("()=>B3.actor&&B3.actor.id")))
-    need(info['skin'] is not None and len(info['lines'])==2,f"a Tom pair's skin plays two lines: {info}")
+    need(info['skin'] is not None and info['nall']==2 and len(info['lines'])<=2,f"a Tom pair's skin has two recorded lines, and only the ones not muted play: {info}")
     caps.append(R(shot(pg)))
     pg.click('#b3-exit'); pg.wait_for_timeout(400)
     sheet(caps,4,os.path.join(OUT,'b3-s16'+('-land' if landscape else '')+'.png'),scale=.5)

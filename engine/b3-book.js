@@ -770,7 +770,7 @@ function coStatus(key,text,kind,fl) { const q=B3CO.stq[key]; if(q) { q.list.push
 // D. the stage ribbon, hung under the turn bar in the middle of the screen. kind: quiet, herald, redacted, still, ice
 function coRibbon(text,kind) { const g=B3SB.g,box=coLayer(); if(!g||!box) return; box.querySelectorAll('.rib').forEach(e=>e.remove());
   const pl=$('b3-plate'),pr=pl&&pl.style.display!=='none'&&pl.offsetHeight&&pl.offsetTop<g.turns.y+g.turns.h+60?pl.offsetLeft+pl.offsetWidth+10:0;
-  const e=coNode('rib '+(kind||'quiet'),'<span class="e l"></span><b>'+btEsc(text)+'</b><span class="e r"></span>',0,g.turns.y+g.turns.h+8,CO_T.ribMs); if(!e) return; const hw=e.offsetWidth/2;
+  const e=coNode('rib '+(kind||'quiet'),'<span class="e l"></span><b>'+btEsc(text)+'</b><span class="e r"></span>',0,g.turns.y+g.turns.h+8,CO_T.ribMs); if(!e) return; const maxW=Math.max(120,g.W-16-pr); if(e.offsetWidth>maxW) { e.style.width=maxW+'px'; e.classList.add('wrap'); } const hw=e.offsetWidth/2;   // v12bonds: a long Bond title wraps onto a second line inside the stage
   e.style.left=Math.max(pr+hw,Math.min(g.W-8-hw,g.x0+g.W/2))+'px';
   if(kind==='still') { const f=document.createElement('div'); f.className='co flash'; box.appendChild(f); setTimeout(()=>f.remove(),700); } }
 // ---- meter news goes to its meter
