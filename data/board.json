@@ -17800,7 +17800,7 @@
    "id": "c-guardtom1",
    "tag": "guardtom1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Tom guard from the animator clips",
    "blocks": [],
@@ -17815,6 +17815,10 @@
     {
      "d": "2026-12-04",
      "t": "Tom: \"its not cached im in an icognito browser and it still shows the old guard\""
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as guardtom1: Tom's guard is the animator's boxing guard, like everyone else's"
     }
    ],
    "prompt": {
@@ -17866,6 +17870,32 @@
    ],
    "cards": [
     "c-bcc3"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
+   "title": "Put Tom's own Defend video in the game and remove the old Wan Tom videos",
+   "first": "2026-12-04T17:35:16-08:00",
+   "last": "2026-12-04T23:15:57-08:00",
+   "tags": [
+    "tomguardown1",
+    "board-guardnoshadow",
+    "guardpics1",
+    "guardclips1",
+    "guardclips2",
+    "guardrise1",
+    "board-tomguard",
+    "guardtom1"
+   ],
+   "cards": [
+    "c-tomguardown1",
+    "c-guardpics1",
+    "c-guardclips",
+    "c-guardclips2",
+    "c-guardrise1",
+    "t-tomguardshadow",
+    "b-board-tomguard",
+    "c-guardtom1"
    ]
   },
   {
@@ -17962,30 +17992,6 @@
     "c-stdposes11",
     "c-idlerate1",
     "t-idlerate1-pick"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
-   "title": "Put Tom's own Defend video in the game and remove the old Wan Tom videos",
-   "first": "2026-12-04T17:35:16-08:00",
-   "last": "2026-12-04T22:28:19-08:00",
-   "tags": [
-    "tomguardown1",
-    "board-guardnoshadow",
-    "guardpics1",
-    "guardclips1",
-    "guardclips2",
-    "guardrise1",
-    "board-tomguard"
-   ],
-   "cards": [
-    "c-tomguardown1",
-    "c-guardpics1",
-    "c-guardclips",
-    "c-guardclips2",
-    "c-guardrise1",
-    "t-tomguardshadow",
-    "b-board-tomguard"
    ]
   },
   {
@@ -24186,8 +24192,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "72603188233eaebf04859e3e4c4e518b0e748e73",
- "synced_at": "2026-12-05T07:13:26+00:00",
+ "synced": "658c34842dd9dff2ac788b848e042490e0f2b404",
+ "synced_at": "2026-12-05T07:16:13+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
