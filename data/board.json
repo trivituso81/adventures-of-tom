@@ -17542,7 +17542,7 @@
    "id": "c-ffretro1",
    "tag": "ffretro1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Postmortem: Tom's whole Frequent Flier Vibe (six moves)",
@@ -17551,7 +17551,7 @@
    "changed": "2026-12-05",
    "blocks": [],
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukDeFJtu4SBjCXLhRta",
     "opening": "\"I give you my full approval to the repo to do the following: Read CLAUDE.md and claude/animation-studio.md. Run a postmortem on Tom's Frequent Flier batch 1\""
    },
    "after": "nothing for Tom: end",
@@ -17568,6 +17568,10 @@
     {
      "d": "2026-12-05",
      "t": "Tom (09:25): \"Run a postmortem on Tom's Frequent Flier batch 1 ... Do not change any game file or the process yet. Write the findings page (timeline, cost and time per issue, causes, what to change, whether the Million-Miler Transfer design should change) as a new card plus claude/studio/retro-batch-01.md\"; (09:26): \"To be clear I want this analysis for all of toms ff vibe kit\". New card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   }
@@ -17593,6 +17597,16 @@
    "tags": [],
    "cards": [
     "c-bobby-kit"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukDeFJtu4SBjCXLhRta",
+   "title": "Postmortem: Tom's whole Frequent Flier Vibe (six moves)",
+   "first": "2026-12-05T09:31:25-08:00",
+   "last": "2026-12-05T09:31:25-08:00",
+   "tags": [],
+   "cards": [
+    "c-ffretro1"
    ]
   },
   {
@@ -23338,32 +23352,6 @@
    "cards": [
     "c-voicefast1"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGzcjuTUzBAU4zUzH1",
-   "title": "Fix the stopped video rose-giddyup",
-   "first": "2026-11-21T17:14:14-08:00",
-   "last": "2026-11-21T17:26:31-08:00",
-   "tags": [
-    "wanstop-rose-giddyup-r6",
-    "wanstop-deedee-wetfloor-r5"
-   ],
-   "cards": [
-    "c-wanstop-rose-giddyup-r6",
-    "c-wanstop-deedee-wetfloor-r5"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGtj38istztwz8E76R",
-   "title": "AI Costs on the Duo: folded and unfolded layouts",
-   "first": "2026-11-21T16:49:30Z",
-   "last": "2026-11-21T17:05:31Z",
-   "tags": [
-    "costsduo1"
-   ],
-   "cards": [
-    "c-costsduo1"
-   ]
   }
  ],
  "seen": {
@@ -23513,8 +23501,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "aea79becd554607c04d0659a19504ec4402f560e",
- "synced_at": "2026-12-05T17:02:34+00:00",
+ "synced": "0956b57f08e57199eb3ed94a48787636924ff32a",
+ "synced_at": "2026-12-05T17:31:42+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
