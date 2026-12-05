@@ -2,7 +2,7 @@
 
 Process: claude/animation-studio.md. Route: the API (section 7), one board button per step, docs/STUDIO_API.md. This record is written as the batch runs.
 
-Status (updated 12-04 22:5x: clips made, previews with Tom): plan approved 2026-12-04 21:49 (Tom: "Go"). Step 2 pictures made 2026-12-04 21:56 by the studio-gen Action (9 jobs, $0.36 booked, one tap), downloaded and fitted by Claude; waiting for Tom's verdict on the contact sheet. Nothing else is paid.
+Status: all five steps done 2026-12-04 23:3x. Plan approved 21:49, pictures 21:56, smug remake 22:35, clips 22:46, matte 23:15. Three wiring cards (c-suitedoor1, c-flightcancel1, c-milertransfer1) are in Up next. Nothing in the game changed yet.
 
 ## 1. The plan (as approved)
 
@@ -197,6 +197,34 @@ Looked at (strips of 8 frames per clip, 3x face and upper-body crops at mid-moti
 
 Previews: one video per move, clips in play order at the planned seconds (plan table), the mouth swap showing only the line's rhythm (the talk picture's mouth pasted onto the hold frame); `preview-1-suite-door-slide.mp4` 7.0 s, `preview-2-flight-canceled.mp4` 7.0 s, `preview-3-million-miler-transfer.mp4` 10.0 s (the car, stairs and carpet are the game's and are only named in the caption bar). Sent to Tom in the conversation; not kept in the repo.
 
+
+### Step 4, matte (2026-12-04 23:12)
+
+Tom could not find the card in the board ("i cant find it, i approve you to do it here"), so I started the run with the same commit the button writes (`board: studio t-studiobatch1matte matte`, his approval quoted on the card). Action run https://github.com/trivituso81/adventures-of-tom/actions/runs/47492865566, seven of seven made, none failed, $1.59 booked (an estimate at $0.14 a second). Bria background removal, transparent, WebM VP9 with alpha, whole clip.
+
+| Job | Name | Source clip | Link | Made | Booked |
+|---|---|---|---|---|---|
+| 26 | studio-tom-sds-open-matte | job 10 | https://v3b.fal.media/files/b/0ab52c27/Q81GD53Ubo3Xn9EN2mOVN_4352638d-2e35-4c9f-abd6-0a0fde6eaea5.webm | 1.625 s, 768x1344, 24 fps, 39 frames | $0.23 |
+| 27 | studio-tom-sds-slide-matte | job 11 | https://v3b.fal.media/files/b/0ab52c28/nqXxKBvl1SO9esNfDcOBH_20175898-21f3-451d-bec5-c7916400ed39.webm | 1.625 s, 768x1344, 24 fps, 39 frames | $0.23 |
+| 28 | studio-tom-fcx-ahem-matte | job 12 | https://v3b.fal.media/files/b/0ab52c2a/Mht-22L_VvZNnhmRaLKls_a584b804-6a45-4762-b01a-3cad557316a9.webm | 1.625 s, 768x1344, 24 fps, 39 frames | $0.23 |
+| 29 | studio-tom-fcx-cross-matte | job 13 | https://v3b.fal.media/files/b/0ab52c2b/9bWyoktIN5vh9nM6PJMPy_1312267e-6609-469d-91bb-94dc5be4259b.webm | 1.625 s, 768x1344, 24 fps, 39 frames | $0.23 |
+| 30 | studio-tom-fcx-settle-matte | job 14 | https://v3b.fal.media/files/b/0ab52c2d/PNCHMIfGegJduws1EDrEv_e0ed9306-1b22-45ba-9659-83eefae48eb8.webm | 1.625 s, 768x1344, 24 fps, 39 frames | $0.23 |
+| 31 | studio-tom-mmt-out-matte | job 15 | https://v3b.fal.media/files/b/0ab52c2e/5GZJQMrS399J8nmAiiT1T_1a59e0c0-eb3a-4d4f-b32f-6c42c7885289.webm | 1.625 s, 768x1344, 24 fps, 39 frames | $0.23 |
+| 32 | studio-tom-mmt-lower-matte | job 16 | https://v3b.fal.media/files/b/0ab52c30/cHuVCTRnYco15KAAGo7Y3_d6b8e0ad-af3d-4378-ac90-612d9ad89503.webm | 1.625 s, 768x1344, 24 fps, 39 frames | $0.23 |
+
+Checked (every frame decoded with the VP9 decoder): all four corners of the picture fully transparent in every frame checked; the matte's outline overlaps the raw clip's figure at 0.951 to 0.959 (the same as the clips against their pictures); inside the figure at most 22 pixels per frame were lost (mmt-out) and none touches a hole that the raw clip shows as body except 7 pixels in sds-open. Enclosed see-through holes are the real gaps (arm against body, fist against the face): between 3 and 32 frames per clip have one, all background in the raw clip. Repair (`tools/clip-bake/studio_matte.py`, new): fills an enclosed hole only when the raw clip shows the figure there; it filled 8 pixels in sds-open and nothing else, and left every gap alone. Grey jeans: solid in all seven (looked at on a light and a dark background). The seven holds are sharp on both backgrounds with no halo. The pinhole test of Reserve Card Flex (`tools/movebench/pinhole_test.py`) is written for that move's files only, so the same check is in the repair tool's counts and in the looking above; the wiring sessions run `pinhole_test.py` on the baked pictures.
+
+Filed in `art/raw/clips/`: `studio-tom-<clip>-t1.mp4` (the raw clips) and `studio-tom-<clip>-t1-matte.webm` (the untouched mattes) for the seven clips; hold stills with alpha (repaired matte last frames): `studio-tom-sds-holdA-t1.png`, `studio-tom-sds-holdAtalk-t1.png`, `studio-tom-sds-holdB-t1.png`, `studio-tom-fcx-holdB-t1.png`, `studio-tom-fcx-holdBtalk-t1.png`, `studio-tom-mmt-holdB-t1.png`, `studio-tom-mmt-holdBtalk-t1.png` (the talk stills are the hold with only the feathered mouth box of the talk picture pasted in). Keyed frames over exact #FF00FF for the baker are made from these by `python3 -I tools/clip-bake/studio_matte.py frames <matte.webm> <raw.mp4> <outdir>` (alpha above 127 keeps the figure, the rest is exact magenta, lossless PNG).
+
 ## 3. What was learned
 
-(at the hand-off)
+Totals: pictures $0.72 (18 pictures, nine of them the smug remake), clips $0.91, matte $1.59: $3.22 booked, against $2.67 planned and $3.75 ceiling. Tom's pastes: 0 (three buttons tapped twice by him; the matte run was started by me at his word). Tom's active minutes on the batch: about 30, mostly the plan page (four rounds of notes on the three designs) and one pictures verdict.
+
+1. Faces belong to the pictures and must be judged before any clip is paid for: the first nine pictures read blank (brows level, lips straight) and Tom caught it at the clips button, so the pictures were remade once (nine pictures, $0.36) and the clips cost nothing extra. A plan page should show the face of every picture in words (the expression), not only the pose.
+2. "Eyes looking straight ahead" and "chin lifted a little" made the picture model turn the head to the camera in 7 of 9 pictures (the anchor and the pilot look left); with the smug words all nine did. Tom kept the camera-facing heads. If a move should keep the left-looking head, say "eyes looking toward the left edge".
+3. H3 Max made every 1.5 s request 1.625 s (39 frames at 24 fps); plan the matte and the clip cost at 1.625 s, not 1.5.
+4. A matte of a clip with a hand against the body or a fist at the face has real enclosed gaps; counting enclosed holes is not a defect count. The rule "repair only where the raw clip shows the figure" found 8 pixels to fix in seven clips.
+5. A clip with a first and last frame that share the pose of its neighbour joins at outline overlap 0.957 to 0.963 (compression and resampling), so the 0.95 join threshold is about what a clip against its own picture gives; do not read it as a visible jump.
+6. Mid-motion frames show the eyes closed in three of seven clips (a blink as the head dips). Tom saw the previews and passed them.
+7. The ship tool's board merge restores a card a session deletes (only changed cards are laid on upstream): hold a card with column Waiting and no `studio` field instead of deleting it.
+8. Tom could not find the matte card on his phone ("i cant find it"); it was in Up next with its button. A session can start a studio step with the button's own commit when Tom says so in the conversation, quoting him on the card.

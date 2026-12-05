@@ -172,9 +172,9 @@ Tom, Frequent Flier (Vibe 1):
 | Basic | Reserve Card Flex (`lounge_pass_flex`) | 4.0 | 1 | played 12-04, All good | Gemini's Move 1. Tom (12-04, t-reservecardplay): "it looks awesome! im finally very happy with a result", so the talk hold and the fast draw both read. Line "Reserved." was written by the build, not by Tom. |
 | Skill 1 | Zone One Blockade (`zone_one_blockade`) | 5.0 | 3 | matted, bundle with Tom | Gemini's Move 2. Card c-zoneone1. Old clip `tom_blockade` plays until then. |
 | Skill 2 | Overhead-Bin Bag Bash (`overhead_bin_bag_bash`) | 5.0 | 2 | not started | The pilot (c-studiopilot1). Reuses Zone One's roller picture. |
-| Skill 3 | Suite Door Slide (`suite_door_slide`) | 7.0 | 3 | old clip | Batch 1 |
-| Skill 4 | Gate-Podium Mic Change (`gate_podium_mic_change`) | 7.0 | 3 | not started | Batch 1 |
-| Capstone | Million-Miler Widebody Flyover (`tarmac_porsche_transfer`) | 1 + 10 | 4 | old clip (the Porsche) | Batch 1, last |
+| Skill 3 | Suite Door Slide (`suite_door_slide`) | 7.0 | 3 | matted, wiring card c-suitedoor1 | Batch 1 (claude/studio/batch-01.md). Tom's line "Go away." just before the doors close, a quick slam. Old clip plays until wired. |
+| Skill 4 | Flight Canceled (was Gate-Podium Mic Change; id `gate_podium_mic_change`) | 7.0 | 3 | matted, wiring card c-flightcancel1 | Batch 1. Tom 12-04: "way too ambiguous", Tom announces his flight is canceled. The line is my draft, not Tom's. |
+| Capstone | Million-Miler Transfer (was Widebody Flyover; id `tarmac_porsche_transfer`) | 1 + 10 | 4 | matted, wiring card c-milertransfer1 | Batch 1. Tom's own design (12-04 21:38): car, private stairs and red carpet; he gets out in aviators and says "Million Miler coming through." Needs new stage art. |
 
 Tom, Gamer Geek (Vibe 2):
 
@@ -267,6 +267,8 @@ Not known. The pilot (c-studiopilot1) answers each one and writes the answer her
 - 2026-12-04, studioapi1a: the API route is built (docs/STUDIO_API.md: the `studio-gen` Action, `data/studio-requests.json`, a board button per step) but NOT yet the route. The fal chat stays the route until the parity replay of the pilot's shove clip (card t-studioparity1, about $0.16) is judged against the chat's clip; then c-studioapi1 rewrites section 7 or stops.
 
 - 2026-12-05, studioapi1: parity replay judged (job 1 of batch parity-h3 through the API against the pilot's chat clip `studio-tom-ffs2-shove-t1.mp4`). Both: 768x1344, 24 fps, 56 frames, 2.333 s; the feet stay on the same spot; the first frame is A2 and the last is B (mean pixel difference 5.6 and 5.1 on the API clip, 5.4 and 8.1 on the chat clip); mouth closed, hands empty; the shove tips the body forward into the same outstretched pose. Differences by eye: the API clip starts the shove about a quarter second earlier (turned by frame 14, the chat's by frame 21), and its chest badge is not visible once he turns while the chat's stays. Neither changes the move, so the API is the route (section 7 rewritten). Charged: about $0.19 booked (an estimate).
+
+- 2026-12-04, studiobatch1 (c-studiobatch1): batch 1 made through the API route, three moves, $3.22 booked, 0 pastes (record claude/studio/batch-01.md). Evidence added, no setting changed: (a) in a picture prompt "eyes looking straight ahead" and "chin lifted a little" turn the head to the camera; the smug look is asked for in the picture as "one eyebrow raised, eyes half-lidded, the corner of his mouth pulled up in a closed-lip smirk"; (b) H3 Max makes a 1.5 s request 1.625 s (39 frames), so price clips and mattes at 1.625 s per 1.5 s; (c) the matte repair is `tools/clip-bake/studio_matte.py` (holes filled only where the raw clip shows the figure; the hold stills and B talk are made by it). Section 3's Hold and mouth row is what it implements.
 
 ## 12. The order to start (12-04)
 
