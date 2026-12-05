@@ -17869,7 +17869,7 @@
    "id": "c-voicemerge-1205",
    "tag": "voicemerge1205",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Voice Clips",
    "night": false,
    "title": "Merge Tom's 3 kept takes: Go away, Miler, Flight canceled",
@@ -17886,6 +17886,10 @@
     {
      "d": "2026-12-05",
      "t": "Tom (11:07): \"I approve full repository access in order to update these voice clips.\" with local-clips-pending (12).json: three kept battle takes for Tom (Go away., Million Miler coming through., Your flight is canceled. Enjoy the terminal.), all new lines with no earlier clip."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as voicemerge1205: Tom's three kept takes play in the game: Go away, Million Miler, Flight canceled"
     }
    ],
    "prompt": {
@@ -17896,7 +17900,8 @@
     "model": "Claude Sonnet 5.5 (row B: the merge steps are written in the repo docs)",
     "effort": "medium (steps are known)",
     "text": "Read claude/handoff-rules.md and docs/VOICE_LIBRARY.md, then merge Tom's local-clips-pending export with tools/voice-library/merge-local.js. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-05"
   },
   {
    "id": "t-svc-voice-gen",
@@ -17939,8 +17944,10 @@
    "url": "https://claude.ai/code/session_01RXeukCrNHTXMxVMBmcCNMn",
    "title": "Merge Tom's 3 kept takes: Go away, Miler, Flight canceled",
    "first": "2026-12-05T11:11:06-08:00",
-   "last": "2026-12-05T11:11:06-08:00",
-   "tags": [],
+   "last": "2026-12-05T11:15:55-08:00",
+   "tags": [
+    "voicemerge1205"
+   ],
    "cards": [
     "c-voicemerge-1205"
    ]
@@ -23758,8 +23765,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "b9369fb1fbe1c2806a6cf81987ca5c8d972daf27",
- "synced_at": "2026-12-05T19:13:44+00:00",
+ "synced": "e352fe96da45ef1c867515cb15c65ea9a6f2c7a9",
+ "synced_at": "2026-12-05T19:16:10+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
