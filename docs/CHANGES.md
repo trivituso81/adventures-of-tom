@@ -1,3 +1,6 @@
+## voicemerge1205 (2026-12-05): Tom's three kept takes play in the game: Go away, Million Miler, Flight canceled
+
+Card c-voicemerge-1205. Tom (11:07): "I approve full repository access in order to update these voice clips." His local-clips-pending export (11:04) held three kept battle takes for Tom, all new lines with no earlier clip: "Go away." (`[staccato, snobbish, extremely fast] Go-a-way.`, kept after 11 takes), "Million Miler coming through." (`[urgent, boasting]`, kept after 6) and "Your flight is canceled. Enjoy the terminal." (`[stern] ... [taunting, smug]`, kept after 2). Merged into data/voice/tom.js with `merge-local.js`; his scripts are recorded in tools/voice-library/battle-overrides.json; Voice Library list rebuilt; data/merged-takes.json updated so the phone clears them from Pending. No line was reworded. unused_voice.py reports two older Rose items (rose.sharing_caring clip, "Come on, Tata! Let's go!") that this change did not touch.
 ## 2026-12-05 (5): Art Library bake, stage-tom-bagduffel, stage-tom-bagred, stage-tom-bagtan (`artbake1841`, made by the art-bake Action)
 
 - Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).

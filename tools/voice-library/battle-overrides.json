@@ -411,5 +411,8 @@
 "tom|It just arrived. It was NOT cheap!": "[defensive, emphatic] It just arrived. It was NOOOT cheap!",
 "tom|Well! Good job, team!": "[pleased, upbeat] Well! Good job, team!",
 "tom|Very proud of you two!": "[warm, proud] Very proud of you two!",
-"deedee|My favorite son!": "[delighted, warm] My favorite son!"
+"deedee|My favorite son!": "[delighted, warm] My favorite son!",
+"tom|Go away.": "[staccato, snobbish, extremely fast] Go-a-way.",
+"tom|Million Miler coming through.": "[urgent, boasting] Million Miler coming through!",
+"tom|Your flight is canceled. Enjoy the terminal.": "[stern] Your flight is canceled. [taunting, smug]Enjoy the terminal!"
 }
