@@ -14105,7 +14105,7 @@
    "title": "Ask the animator for 10 guard clips with no ground shadow",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "setup",
    "fyi": true,
    "next": "Paste into the fal animator chat for the 10 cast-guard-hold clips (grace, rose, deedee, boppy, tnb, olivia, bobby, justin, amy, ilan): \"Redo these clips with the same motion and the same first and last frame, but no ground shadow and no floor patch under the feet: the feet stand directly on the flat #FF00FF background with nothing painted around them.\" Then attach the new zip to a new conversation here. Why: the beige smear on the ground is the same color as the cream shoes of Grace, Rose, Deedee and Olivia, so removing it by code cut into their shoes.",
@@ -14115,8 +14115,13 @@
     {
      "d": "2026-12-04",
      "t": "Tom: \"i didnt like most of the guards so i had the animator redo all of them. clean up the beige artifacts.\" Claude ended without shipping: three automatic cleanups of the beige ground smear (flood from the magenta, thin-part removal, outline-protected) each removed the smear on dark or saturated shoes (Justin, Bobby, Amy, Ilan, TNB) but cut into the pale shoes (Grace, Rose, Deedee, Olivia, partly Boppy). Nothing baked, nothing in the game."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom: \"new guard poses\" (a zip of 20 clean pictures: a guard pose and a start picture for amy, bobby, boppy, deedee, grace, ilan, justin, olivia, rose, tnb, all on flat magenta with no ground smear). Checked: every background is exact magenta (99.6 percent or more of the background pixels are exactly #FF00FF), the feet are clean in all ten, and the start picture scaled to 768 wide puts its feet on the guard picture's ground row. They are pictures, not clips: the clips are the next step. Saved as art/raw/studio/guard/ in build guardpics1."
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "b-board-guardnoshadow",
@@ -14317,6 +14322,78 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "t-guardclips-paste",
+   "title": "Paste the guard clip message into the fal chat",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "setup",
+   "blocks": [
+    "c-guardclips"
+   ],
+   "next": "Open a new chat with the fal animator and paste the message from the card text below as one message (it is also in the reply that named this card). Then copy the animator's whole reply, with its links, into a NEW conversation here with the line: the guard clips are made. This unblocks the card c-guardclips (Check and bake the ten guard clips). Cost: 10 clips of 2 seconds, about $1.60. Why a rise clip only: the game plays the lowering as this same clip backward and holds the last pictures back and forth, so one clip per person is enough.\n\nMESSAGE TO PASTE:\nRun the whole list without asking. Do not run a job twice. If a job fails, write FAILED and the reason and go on with the jobs that do not depend on it. These settings replace your saved rules for this list; tell me any saved rule that changed a job.\n\nSettings for all 10 jobs: H3 Max image to video, 768P, duration 2 seconds, 1 seed, prompt expansion off, no audio, first frame and last frame both locked (two different pictures), MP4 out. Before each job, fit the first picture to the 768x1344 frame by scaling it by 768/720 with no crop and no stretch, so its feet sit on the same ground row as the last picture's feet. Use the last picture as made.\n\nPrompt for every job, nothing added: \"Locked camera. The figure stands relaxed with both feet on the ground. In one smooth move the figure bends both knees, widens the stance and raises both fists in front of the chin with the elbows tucked in. The figure then settles into the exact final frame and holds still. Mouth closed. The background stays flat #FF00FF magenta for the whole clip and the feet stand directly on it with nothing painted around them.\"\n\nJobs (first picture, last picture, output file name):\n1. amy-start-clean-720x1280, amy-guard-pose-clean-768x1344, amy-guard-rise-v1.mp4\n2. bobby-start-clean-720x1280, bobby-guard-pose-clean-768x1344, bobby-guard-rise-v1.mp4\n3. boppy-start-clean-720x1280, boppy-guard-pose-clean-768x1344, boppy-guard-rise-v1.mp4\n4. deedee-start-clean-720x1280, deedee-guard-pose-clean-768x1344, deedee-guard-rise-v1.mp4\n5. grace-start-clean-720x1280, grace-guard-pose-clean-768x1344, grace-guard-rise-v1.mp4\n6. ilan-start-clean, ilan-guard-pose-clean, ilan-guard-rise-v1.mp4\n7. justin-start-clean, justin-guard-pose-clean, justin-guard-rise-v1.mp4\n8. olivia-start-clean, olivia-guard-pose-clean, olivia-guard-rise-v1.mp4\n9. rose-start-clean, rose-guard-pose-clean, rose-guard-rise-v1.mp4\n10. tnb-start-clean, tnb-guard-pose-clean, tnb-guard-rise-v1.mp4\n\nReply with one line per job: job number, file name, permanent link, model, settings, seed, prompt as sent, length made, charge.",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Created by guardpics1: the ten clean guard pictures are in; the clips are made next."
+    }
+   ]
+  },
+  {
+   "id": "c-guardclips",
+   "tag": "guardclips1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "title": "Check and bake the ten guard clips",
+   "blocks": [],
+   "next": "Waits on Tom card t-guardclips-paste. When Tom brings the animator's reply, a session downloads the ten clips, looks at every frame, bakes each as a guard state (rise, hold back and forth, lowering as the rise backward) and replaces the old guard clips of the people who have one.",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "made by guardpics1"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Added by guardpics1."
+    }
+   ],
+   "prompt": {
+    "what": "Takes the ten new guard rise clips from the animator, checks them frame by frame, bakes each into the game as that person's Guard state and removes the old guard videos it replaces.\nBobby and Ilan are not party members yet: their clips are kept in art/raw/studio/guard/ and not wired.",
+    "before": [
+     "Paste the message of card t-guardclips-paste into the fal animator chat (it is on that card), then copy the animator's whole reply with its links.",
+     "Open a NEW conversation in the Little Elsewhere Project and paste the prompt below together with the animator's reply."
+    ],
+    "model": "Claude Opus 5.5 (the clips are judged by eye, ten of them)",
+    "effort": "medium (the steps are known, the frames need a careful look)",
+    "text": "Read CLAUDE.md, claude/animation-studio.md sections 5 and 6, and card c-guardclips in data/board.json. Your first push is the commit board: start c-guardclips. NAME stands for each person in the list. Tom pasted the animator's reply below. Download the ten clips by their links (amy, bobby, boppy, deedee, grace, ilan, justin, olivia, rose, tnb; file names NAME-guard-rise-v1.mp4). For every clip extract every frame, measure the foot row in every frame, the first frame against art/raw/studio/guard/NAME-start.png scaled to 768 wide, the last frame against art/raw/studio/guard/NAME-guard-pose.png, and look for any beige patch or shadow on the ground; write one literal description per clip (start, middle, end, face and hands) and then a line saying clean or flagged with the reason. Show Tom ONE contact sheet and wait for his go on any flagged clip. For the passed clips build the guard video as the rise, then the last 6 pictures back and forth for the hold, then the rise backward for the lowering, and bake it with python3 tools/clip-bake/bake_clip.py --kind guard --key soft (the clip is a lossy MP4 on magenta), into data/clips/NAME-guard.js and art/clips/NAME-guard.webp for amy, boppy, deedee, grace, justin, olivia, rose and tnb; keep the stamp line naming the source file; copy each source video into art/raw/clips/studio-NAME-guard-rise-t1.mp4 and delete the old guard video of that person from art/raw/clips/ when nothing references it. Bobby and Ilan have no party entry: keep their two files in art/raw/clips/ and wire nothing. Look at each baked sheet. Tests: python3 tools/smoke.py, python3 -I tools/video_only_test.py. Write docs/CHANGES.md heading ## guardclips1, create a Tom play card (ask play, where phone) that blocks nothing and is fyi, set after on c-guardclips to it, and ship with python3 tools/ship.py guardclips1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "c-guardpics1",
+   "tag": "guardpics1",
+   "lane": "claude",
+   "col": "done",
+   "theme": "Battle Animations",
+   "title": "File the ten clean guard pictures from the animator",
+   "blocks": [],
+   "after": "t-guardclips-paste",
+   "done": "2026-12-04",
+   "next": "Shipped as guardpics1: the 20 clean guard and start pictures are in art/raw/studio/guard/. Waiting on Tom's card t-guardclips-paste.",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Tom: \"new guard poses\". Checked the 20 pictures (magenta background, clean feet, feet rows line up after scaling) and filed them. Shipped as guardpics1."
+    }
+   ]
   }
  ],
  "sessions": [
