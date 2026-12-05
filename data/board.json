@@ -16836,29 +16836,6 @@
    ]
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-05",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-05",
-   "changed": "2026-12-05"
-  },
-  {
    "id": "c-zonewall1",
    "tag": "zonewall1",
    "lane": "claude",
@@ -16951,6 +16928,29 @@
     "effort": "medium",
     "text": "Read CLAUDE.md, then card c-zonewall2 and c-zonewall1 in data/board.json, and the draft in data/moves/move-zone-one-blockade.json. Your first push is the commit board: start c-zonewall2. Check data/stage/ has tom-bagduffel, tom-bagred and tom-bagtan baked. Copy the draft stage and lasting into live, run python3 -I tools/movebench/bundle.py, look at the bench play and a real fight (portrait), update tools/movebench/zoneone_test.py to the new move, create the Tom play card t-zonewallplay (ask play, jump to the fight) and ship as zonewall2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05"
   }
  ],
  "sessions": [
