@@ -16585,6 +16585,20 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukCiupgWdvm6ZRHvL5F",
+   "title": "Install the new standard battle clips for all characters",
+   "first": "2026-12-04T21:14:27-08:00",
+   "last": "2026-12-04T22:00:44-08:00",
+   "tags": [
+    "stdposes11d",
+    "stdposes11e",
+    "stdposes11f"
+   ],
+   "cards": [
+    "c-stdposes11"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
    "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
    "first": "2026-12-04T21:02:15-08:00",
@@ -16626,19 +16640,6 @@
    "cards": [
     "c-studiopilot1",
     "t-bagbashvoice"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCiupgWdvm6ZRHvL5F",
-   "title": "Install the new standard battle clips for all characters",
-   "first": "2026-12-04T21:14:27-08:00",
-   "last": "2026-12-04T21:43:07-08:00",
-   "tags": [
-    "stdposes11d",
-    "stdposes11e"
-   ],
-   "cards": [
-    "c-stdposes11"
    ]
   },
   {
@@ -22853,8 +22854,8 @@
    "takes/20261205T043545-ikm/state.json"
   ]
  },
- "synced": "630c2a24aebc69bcbf749abcb3078396e9029414",
- "synced_at": "2026-12-05T05:55:13+00:00",
+ "synced": "e463814b1aa79cb3160c9106dbfac29f6f10f5c1",
+ "synced_at": "2026-12-05T06:00:59+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
