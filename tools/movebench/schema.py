@@ -7,7 +7,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB=os.path.join(ROOT,'data','stage2','vfx-library-v11.json')
 EXTRA_FX=['vfx_red_stud_led_ping']
 MOTIONS=['strike','cast','throw','give']
-STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','cutin','say','status','guest','spot','sprinkles','music','cam','stepout','hop','wash','launch','shadow','scoop','conehat','detonate','heart','hug','whoopee','ribbon','rings','poof','roll']   # whoopee1: whoopee (Mega Whoopee-Cushion Trap's beats, engine/b3-whoopee.js: cutin, launch, callout, sit, blast, exit);   # lambyhug1: hug (Lamby Group Hug's beats, engine/b3-hug.js: cutin, widen, care, lambs, callout, brace, smash, exit); sundaestack1: the drawn show of Ice Cream Fling (engine/b3-sundae.js): cam (a zoom about the mover, a tug), streak, shadow, scoop (a drawn scoop that stacks on its monster), conehat, detonate; candystageb: spot (a spotlight on the mover), sprinkles (a rain of them over the whole screen), music (a Music Library track plays as a jingle); candystagea: status (the move shows its held status beat now) and guest (another person stands beside the mover and plays her own videos); movefile1; nerdstoss1: say (the mover speaks one of their lines): freeze (a hold on one hit) and cutin (the close-up banner)
+STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','cutin','say','status','guest','spot','sprinkles','music','cam','stepout','hop','wash','launch','shadow','scoop','conehat','detonate','heart','hug','whoopee','ribbon','rings','poof','roll','punch','impact','beat','slow','takeover','paint']   # whoopee1: whoopee (Mega Whoopee-Cushion Trap's beats, engine/b3-whoopee.js: cutin, launch, callout, sit, blast, exit);   # lambyhug1: hug (Lamby Group Hug's beats, engine/b3-hug.js: cutin, widen, care, lambs, callout, brace, smash, exit); sundaestack1: the drawn show of Ice Cream Fling (engine/b3-sundae.js): cam (a zoom about the mover, a tug), streak, shadow, scoop (a drawn scoop that stacks on its monster), conehat, detonate; candystageb: spot (a spotlight on the mover), sprinkles (a rain of them over the whole screen), music (a Music Library track plays as a jingle); candystagea: status (the move shows its held status beat now) and guest (another person stands beside the mover and plays her own videos); movefile1; nerdstoss1: say (the mover speaks one of their lines): freeze (a hold on one hit) and cutin (the close-up banner)
 ON_WORDS=['auto','target','each_target','self','each_ally','field','most_hurt','family']
 APPROACH=['auto','stay','run']
 SECTIONS=['start','body','timing','stage','effects','answer','note','assembly']
@@ -144,6 +144,7 @@ def check_stage(st,path,C,E,W):
             for k,(lo,hi) in STEP_RANGE.items():
                 if k=='ms' and s.get('do') in ('hug','whoopee'): continue   # whoopee1: the ms of a hug or whoopee callout is how long the pill stays (checked below)
                 if k=='px' and s.get('do')=='stepout': continue   # milertransfer1: a stepout's px is checked below (it may be negative)
+                if s.get('do') in ('punch','takeover','paint') and k in ('hold','in','out','dur'): continue   # polishloop1: the polish kit's own ranges are checked below
                 if k in s and isnum(s[k]): _rng(s[k],lo,hi,q+'.'+k,E)
             if s.get('do') in ('hug','whoopee') and 'ms' in s and not(isnum(s['ms']) and 200<=s['ms']<=2000): E.append(q+'.ms: how long the callout stays, 200 to 2000 ms')
             if 'for_hit' in s and not(isint(s['for_hit']) and 1<=s['for_hit']<=12): E.append(q+'.for_hit: a whole number from 1 to 12 (the hit this step is aimed at)')
@@ -160,6 +161,38 @@ def check_stage(st,path,C,E,W):
                 if 'tug' in s and not(isnum(s['tug']) and 0<s['tug']<=48): E.append(q+'.tug: up to 48 pixels')
                 if 'on' in s and s['on'] not in ('self','targets'): E.append(q+'.on: self or targets')
                 if 'zoom' not in s and 'tug' not in s: E.append(q+': a cam step has a zoom, a tug or both')
+            # polishloop1: the polish kit (engine/b3-stage.js, b3xDo; claude/studio/polish-loop.md section 6)
+            if s.get('do')=='punch':
+                if not(isnum(s.get('zoom')) and 1.02<=s['zoom']<=1.6): E.append(q+'.zoom: 1.02 to 1.6 (how far the camera punches in)')
+                if 'on' in s and not(isinstance(s['on'],str) and s['on']): E.append(q+'.on: self, target, targets or an anchor name')
+                for kk,lo,hi in (('in',.05,.5),('hold',0,1.5),('out',.05,1.5)):
+                    if kk in s and not(isnum(s[kk]) and lo<=s[kk]<=hi): E.append('%s.%s: %s to %s seconds, on a punch'%(q,kk,lo,hi))
+            if s.get('do')=='impact':
+                if 'frames' in s and not(isint(s['frames']) and 1<=s['frames']<=4): E.append(q+'.frames: 1 to 4 pictures (24 a second)')
+                if 'style' in s and s['style'] not in ('invert','white','black'): E.append(q+'.style: invert, white or black')
+                if 'color' in s and not(isinstance(s['color'],str) and re.match(r'^#[0-9a-fA-F]{6}$',s['color'])): E.append(q+'.color: a colour like #ffffff')
+            if s.get('do')=='beat' and not(isnum(s.get('sec')) and .04<=s['sec']<=1.2): E.append(q+'.sec: 0.04 to 1.2 real seconds (everything on screen holds still)')
+            if s.get('do')=='slow' and not(isnum(s.get('rate')) and .1<=s['rate']<=.9 and isnum(s.get('sec')) and .1<=s['sec']<=1.5): E.append(q+': slow motion names rate (0.1 to 0.9) and sec (0.1 to 1.5 real seconds)')
+            if s.get('do')=='takeover':
+                if s.get('end') is True:
+                    if 'out' in s and not(isnum(s['out']) and .05<=s['out']<=1): E.append(q+'.out: 0.05 to 1 second')
+                else:
+                    if 'end' in s: E.append(q+'.end: true, on the step that ends a takeover')
+                    if 'bars' in s and not(isnum(s['bars']) and 0<=s['bars']<=.2): E.append(q+'.bars: 0 to 0.2 (each bar as a share of the field height)')
+                    if 'in' in s and not(isnum(s['in']) and .05<=s['in']<=1): E.append(q+'.in: 0.05 to 1 second')
+                    if 'sting' in s and not(isinstance(s['sting'],str) and re.match(r'^[a-z0-9_]{2,40}$',s['sting'])): E.append(q+'.sting: a Music Library track id')
+            if s.get('do')=='paint':
+                if not(isinstance(s.get('fx'),str) and re.match(r'^[a-z0-9-]{2,40}$',s['fx'])): E.append(q+'.fx: the id of a painted battle effect (data/vfx-paint.js), for example clobber-impact')
+                if 'h' in s and not(isnum(s['h']) and .2<=s['h']<=6): E.append(q+'.h: 0.2 to 6 (its size as a share of the mover\'s standing height)')
+                if 'dur' in s and not(isnum(s['dur']) and .1<=s['dur']<=4): E.append(q+'.dur: 0.1 to 4 seconds')
+                if 'rot' in s and not(isnum(s['rot']) and -360<=s['rot']<=360): E.append(q+'.rot: degrees, -360 to 360')
+                for kk in ('dx','dy'):
+                    if kk in s and not(isnum(s[kk]) and -300<=s[kk]<=300): E.append('%s.%s: pixels off the point (-300 to 300)'%(q,kk))
+                for kk in ('back','flip'):
+                    if kk in s and not isinstance(s[kk],bool): E.append('%s.%s: true or false'%(q,kk))
+            if 'curve' in s and not(s.get('do')=='shake' and s['curve'] in ('jolt','rumble','even')): E.append(q+'.curve: jolt, rumble or even, on a shake')
+            if 'freq' in s and not(s.get('do')=='shake' and isnum(s['freq']) and 4<=s['freq']<=40): E.append(q+'.freq: 4 to 40 shakes a second, on a shake')
+            if 'style' in s and s.get('do')=='words' and s['style']!='story': E.append(q+'.style: story (storybook lettering), on a words step')
             if s.get('do')=='hop' and not(s.get('on') in ('carrier','self','target') and isnum(s.get('px')) and 4<=s['px']<=24 and (s.get('dur') is None or (isnum(s['dur']) and .1<=s['dur']<=1))): E.append(q+': a hop names who (carrier, self or target), px (4 to 24) and dur (0.1 to 1 second)')
             if s.get('do')=='stepout' and not(isnum(s.get('px')) and -320<=s['px']<=200): E.append(q+'.px: -320 to 200 pixels out of the line (a negative px backs away, milertransfer1)')   # lambyhug3: a Capstone steps its mover well out (150), 60 was the old top
             if 'clear' in s and not(s.get('do')=='stepout' and isnum(s['clear']) and 0<s['clear']<=300): E.append(q+'.clear: up to 300 pixels, on a stepout step (the least space kept between the mover and each family member)')

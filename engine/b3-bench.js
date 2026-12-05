@@ -277,7 +277,7 @@ const bnRound=sec=>Math.round(sec/BN_STEP);
 // ---------- the bar, read from the run ----------
 const bnFxName=id=>String(id).replace(/^(vfx_core_|vfx_|proj_|setpiece_)/,'').replace(/_/g,' ');
 const bnClipName=id=>String(id||'').replace(/_/g,' ');
-const bnStageName=s=>({words:'Words: '+(s.text||''),shake:'Shake',flash:'Flash',dim:'Dim',glow:'Glow',fly:'Thing flies',drop:'Thing drops',cross:'Thing crosses',rain:'Things rain',pop:'Thing pops',place:'Thing put in front',hover:'Thing floats',surround:'Things close around',foe:'Monster pushed',sfx:'Sound: '+(s.sfx||'')}[s.do]||s.do);
+const bnStageName=s=>({words:'Words: '+(s.text||''),shake:'Shake',flash:'Flash',dim:'Dim',glow:'Glow',fly:'Thing flies',drop:'Thing drops',cross:'Thing crosses',rain:'Things rain',pop:'Thing pops',place:'Thing put in front',hover:'Thing floats',surround:'Things close around',foe:'Monster pushed',sfx:'Sound: '+(s.sfx||''),punch:'Camera punch-in',impact:'Impact frame',beat:'Everything holds',slow:'Slow motion',takeover:s.end?'Takeover ends':'Takeover',paint:'Painted effect: '+(s.fx||'')}[s.do]||s.do);   // polishloop1: the polish kit's steps in plain words
 function bnRecNew() { return {lanes:{video:[],wind:[],stage:[],fx:[],snd:[]},cur:{},cues:new Set(),holds:new Set(),snd:[],hit:null,run:null,stageDone:false,rep:{hold:null,shake:null,runIn:null,back:false,hits:[]}}; }
 function bnSeg(lane,key,label,k,t) {
   const R=BN.rec,L=R.cur[lane+'|'+key];

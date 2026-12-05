@@ -65,6 +65,7 @@ function splashGoTool(name,arg,extra) {
   // fight (B3_LAB index), solo = the Solo fighter picker (engine/b3-lab.js).
   // battle-guide.html's See it in a fight: &move=<skill id> or &act=<monster id>:<act id> (engine/b3-lab.js b3LabFirst)
   if(name==='new'&&B3_LAB[n]) { b3LabGo(n,b3LabFirstOpt(extra)||undefined); return; }
+  if(name==='reel'&&typeof B3_VIBES!=='undefined'&&B3_VIBES[arg]&&typeof b3LabSolo==='function') { b3LabSolo(B3_VIBES[arg].owner,arg,true); return; }   // polishloop1: index.html?go=reel&i=<vibe id> opens that Vibe's Solo reel
   const tools={
     'solo':()=>splashSetMode('solo'),
     'welcome-layout':()=>splashEditOpen(),

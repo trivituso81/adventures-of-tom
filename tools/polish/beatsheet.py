@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""tools/polish/beatsheet.py (polishloop1): the beat sheet of one family move, checked before any paid step. Process: claude/studio/polish-loop.md section 3.
+A beat sheet is claude/studio/beats/<move id>.json. It is the ONE thing Tom approves for a move, in words: the joke or the epic beat timed to the second, the spoken line,
+what the audience sees at each beat, and every thing the game draws with its size as a share of the mover's height. Seconds are SCREEN seconds (what a stopwatch shows).
+
+  python3 tools/polish/beatsheet.py check <file or move id>     prints FAILS: [] when the sheet is whole (exit 1 otherwise); warnings never fail
+  python3 tools/polish/beatsheet.py words <file or move id>     the page Tom reads and answers (plain words, no em dash); this text goes on his card
+
+The fields (all required unless marked):
+  move, name, who, slot (basic s1 s2 s3 s4 cap), seconds (the slot's length: 4, 5, 5, 7, 7, 10)
+  idea        one sentence a stranger could say after watching once with the sound off
+  beat        {kind: joke | epic, what, setup_at, payoff_at, room}   room: seconds after the payoff in which nothing new starts (0.3 or more)
+  line        {text, whose: tom | draft, at, seconds, pose, mouth, late_why (only when it starts more than 0.3 s after the first action)}
+  beats       [{n, at, to, name, sees, face (when a person is in view), body: clip | hold | game | none, sound (optional)}]   end to end, the last `to` is `seconds`
+  things      [{name, made: have | picture | paint | words, h, layer: front | back, from, to, where, enters, leaves, key (optional true), flight (optional true), touch (optional {hand, at})}]
+  polish      [{at, do: punch | impact | beat | slow | shake | takeover | paint | flash | dim | music, why}]   the kit steps of engine/b3-stage.js, each with its reason
+  paid        [{what, est}]   everything that would cost money, with a dollar estimate (may be empty)
+  status      draft | approved, and when approved: approved {by, when, words}
+"""
+import json, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); BEATS = os.path.join(ROOT, 'claude', 'studio', 'beats')
+LENGTH = {'basic': 4.0, 's1': 5.0, 's2': 5.0, 's3': 7.0, 's4': 7.0, 'cap': 10.0}   # claude/animation-studio.md section 4 (battle spec v12.1 section 2.8); a Capstone's 1 s banner comes before its 10 s
+SLOT = {'basic': 'Basic', 's1': 'Skill 1', 's2': 'Skill 2', 's3': 'Skill 3', 's4': 'Skill 4', 'cap': 'Capstone'}
+KIT = ('punch', 'impact', 'beat', 'slow', 'shake', 'takeover', 'paint', 'flash', 'dim', 'music')
+DASH = chr(0x2014)
+def path_of(x): return x if os.path.exists(x) else os.path.join(BEATS, x.replace('move:', '') + '.json')
+def num(x): return isinstance(x, (int, float)) and not isinstance(x, bool)
+def check(B):
+    E, W = [], []
+    def need(o, keys, where):
+        for k in keys:
+            if o.get(k) in (None, '', []): E.append('%s: %s is missing' % (where, k))
+    need(B, ('move', 'name', 'who', 'slot', 'seconds', 'idea', 'beat', 'line', 'beats', 'things', 'polish', 'status'), 'sheet')
+    if E: return E, W
+    if DASH in json.dumps(B, ensure_ascii=False): E.append('an em dash in the sheet (Tom reads this text)')
+    slot = B['slot']; L = LENGTH.get(slot)
+    if L is None: E.append('slot: basic, s1, s2, s3, s4 or cap'); return E, W
+    if not (num(B['seconds']) and abs(B['seconds'] - L) < 1e-6): E.append('seconds: a %s is %.1f s on screen, the sheet says %s (a target, not only a limit)' % (SLOT[slot], L, B['seconds']))
+    if len(str(B['idea']).split()) > 32 or str(B['idea']).count('.') > 1: E.append('idea: one sentence a stranger could say (32 words at most)')
+    # the beats, end to end
+    bs = B['beats']; t = 0.0
+    for i, b in enumerate(bs):
+        w = 'beats[%d]' % i; need(b, ('n', 'name', 'sees', 'body'), w)
+        if not (num(b.get('at')) and num(b.get('to')) and b['to'] > b['at']): E.append(w + ': at and to are seconds, to after at'); continue
+        if abs(b['at'] - t) > .011: E.append('%s: starts at %.2f but the beat before ends at %.2f (beats run end to end, no gap, no overlap)' % (w, b['at'], t))
+        t = b['to']
+        if b.get('body') not in ('clip', 'hold', 'game', 'none'): E.append(w + '.body: clip (a video of the person), hold (a held picture), game (the game moves the person or only things) or none')
+        if b.get('body') in ('clip', 'hold') and not b.get('face'): E.append(w + ': a person is in view, so the face is named (brows, eyes, mouth, where he looks)')
+        if len(str(b.get('sees', ''))) < 25: E.append(w + '.sees: what the audience sees, in a full sentence')
+    if bs and abs(t - L) > .011: E.append('the beats end at %.2f s, the move is %.1f s' % (t, L))
+    # the joke or the epic beat
+    J = B['beat']; need(J, ('kind', 'what'), 'beat')
+    if J.get('kind') not in ('joke', 'epic'): E.append('beat.kind: joke or epic')
+    if slot == 'cap' and J.get('kind') != 'epic': W.append('a Capstone usually names an epic beat (it may also be funny)')
+    if not (num(J.get('setup_at')) and num(J.get('payoff_at')) and 0 <= J['setup_at'] < J['payoff_at'] <= L): E.append('beat: setup_at comes before payoff_at, both inside the move')
+    elif not (num(J.get('room')) and J['room'] >= .3): E.append('beat.room: 0.3 s or more after the payoff in which nothing new starts, so it can be read')
+    else:
+        late = [b for b in bs if num(b.get('at')) and J['payoff_at'] + .011 < b['at'] < J['payoff_at'] + J['room'] - .011]
+        if late: E.append('beat.room: beat %s starts %.2f s after the payoff, inside its %.2f s of room' % (late[0].get('n'), late[0]['at'] - J['payoff_at'], J['room']))
+        if not any(num(b.get('at')) and abs(b['at'] - J['payoff_at']) < .011 for b in bs): E.append('beat.payoff_at (%.2f): the payoff is the start of a beat' % J['payoff_at'])
+    # the line
+    Ln = B['line']; need(Ln, ('text', 'whose', 'pose', 'mouth'), 'line')
+    if Ln.get('whose') not in ('tom', 'draft'): E.append('line.whose: tom (his own wording) or draft (a session wrote it; Tom words or approves it on this sheet)')
+    if not (num(Ln.get('at')) and num(Ln.get('seconds')) and Ln['at'] >= 0 and Ln['at'] + Ln['seconds'] <= L + .011): E.append('line: at and seconds, the whole line inside the move')
+    else:
+        first = next((b['at'] for b in bs if b.get('body') in ('clip', 'game') and num(b.get('at'))), 0.0)
+        if Ln['at'] > first + .3 + 1e-6 and not Ln.get('late_why'): E.append('line: it starts %.2f s after the first action (%.2f); say why in late_why, or start it with the action (rule E14)' % (Ln['at'] - first, first))
+        for p in B['polish']:
+            if p.get('do') in ('beat', 'slow') and num(p.get('at')) and Ln['at'] - .011 <= p['at'] <= Ln['at'] + Ln['seconds'] + .011: E.append('polish: a %s at %.2f s is inside the spoken line (%.2f to %.2f); sound does not hold or slow, so the mouth would drift' % (p['do'], p['at'], Ln['at'], Ln['at'] + Ln['seconds']))
+    if Ln.get('whose') == 'draft' and B['status'] == 'approved' and not (B.get('approved') or {}).get('line_ok'): E.append('line: a draft line on an approved sheet needs approved.line_ok true (Tom said yes to the words)')
+    # the things the game draws
+    for i, T in enumerate(B['things']):
+        w = 'things[%d] %s' % (i, T.get('name', '')); need(T, ('name', 'made', 'layer', 'where', 'enters', 'leaves'), w)
+        if T.get('made') not in ('have', 'picture', 'paint', 'words'): E.append(w + '.made: have (the picture exists), picture (a new Art Library picture, listed under paid), paint (a painted battle effect), words (storybook lettering)')
+        if T.get('layer') not in ('front', 'back'): E.append(w + '.layer: front (over the people) or back (behind them)')
+        if not (num(T.get('h')) and .05 <= T['h'] <= 6): E.append(w + '.h: its height as a share of the mover\'s standing height (0.05 to 6)')
+        elif T.get('key') and T['h'] < .5: E.append('%s: a thing the move is about is at least half the mover\'s height (h %.2f; rule E04)' % (w, T['h']))
+        if not (num(T.get('from')) and num(T.get('to')) and 0 <= T['from'] < T['to'] <= L + .011): E.append(w + ': from and to are seconds inside the move')
+        elif not T.get('flight') and T.get('made') != 'paint' and T['to'] - T['from'] < 1.0: E.append('%s: on screen %.2f s; a prop or set piece stays at least 1 s (rule E08), or mark it flight' % (w, T['to'] - T['from']))
+        if T.get('touch') and not (isinstance(T['touch'], dict) and T['touch'].get('hand') and num(T['touch'].get('at'))): E.append(w + '.touch: {hand, at} (which hand meets it, and the second of contact)')
+        if T.get('touch') and T.get('layer') != 'front': E.append(w + ': a thing the mover touches is drawn in front of him (rule E01)')
+        if T.get('made') == 'picture' and not any(T['name'].lower() in str(p.get('what', '')).lower() for p in B.get('paid') or []): E.append(w + ': a new picture is listed under paid with its estimate')
+    # the polish
+    for i, p in enumerate(B['polish']):
+        w = 'polish[%d]' % i
+        if p.get('do') not in KIT: E.append('%s.do: one of %s' % (w, ', '.join(KIT)))
+        if not (num(p.get('at')) and 0 <= p['at'] <= L): E.append(w + '.at: a second inside the move')
+        if len(str(p.get('why', ''))) < 12: E.append(w + '.why: the reason in a few words (polish with no reason is noise)')
+    dos = [p.get('do') for p in B['polish']]
+    if slot == 'cap':
+        if 'takeover' not in dos: E.append('polish: a Capstone has a takeover (the fight\'s panels gone, the field alone on the dark screen; rule E25)')
+        if 'music' not in dos: W.append('a Capstone usually has music or a sting')
+    elif not any(d in dos for d in ('punch', 'impact', 'beat', 'shake')): W.append('no punch, impact, beat or shake: a hit usually has one at the contact (rule E31)')
+    for i, p in enumerate(B.get('paid') or []):
+        if not (p.get('what') and num(p.get('est')) and p['est'] >= 0): E.append('paid[%d]: what and est (dollars)' % i)
+    if B['status'] not in ('draft', 'approved'): E.append('status: draft or approved')
+    if B['status'] == 'approved' and not all((B.get('approved') or {}).get(k) for k in ('by', 'when', 'words')): E.append('approved: by, when and Tom\'s words')
+    return E, W
+def tall(h):
+    for lim, w in ((.2, 'ankle high'), (.35, 'knee high'), (.55, 'waist high'), (.75, 'chest high'), (.95, 'shoulder high'), (1.1, 'as tall as he is'), (1.6, 'taller than he is'), (9, 'towering over him')):
+        if h <= lim: return w
+def sec(x): return ('%.2f' % x).rstrip('0').rstrip('.')
+def words(B):
+    L = LENGTH[B['slot']]; J = B['beat']; Ln = B['line']; who = B['who'].capitalize(); o = []
+    o.append('%s (%s, %s, %s seconds%s)' % (B['name'], who, SLOT[B['slot']], ('%g' % L), ', after the 1 second banner' if B['slot'] == 'cap' else ''))
+    o.append(''); o.append('What you see: ' + B['idea'])
+    o.append('The %s: %s Setup at %s s, payoff at %s s, then %s s of room.' % ('joke' if J['kind'] == 'joke' else 'big beat', J['what'].rstrip('.') + '.', sec(J['setup_at']), sec(J['payoff_at']), sec(J['room'])))
+    o.append('The line: "%s" (%s), said from %s s for about %s s, %s. Mouth: %s.' % (Ln['text'], 'your wording' if Ln['whose'] == 'tom' else 'MY DRAFT, yours to word', sec(Ln['at']), sec(Ln['seconds']), Ln['pose'], Ln['mouth']))
+    o.append(''); o.append('| Seconds | Beat | What you see | Face |'); o.append('|---|---|---|---|')
+    for b in B['beats']: o.append('| %s to %s | %s | %s | %s |' % (sec(b['at']), sec(b['to']), b['name'], b['sees'], b.get('face', '')))
+    if B['things']:
+        o.append(''); o.append('| The game draws | Size | Where | Comes and goes |'); o.append('|---|---|---|---|')
+        for T in B['things']: o.append('| %s%s | %s (%.2f of %s) | %s, %s the people | %s to %s s: %s; %s |' % (T['name'], '' if T['made'] == 'have' else ' (new: %s)' % T['made'], tall(T['h']), T['h'], who, T['where'], 'in front of' if T['layer'] == 'front' else 'behind', sec(T['from']), sec(T['to']), T['enters'], T['leaves']))
+    if B['polish']:
+        o.append(''); o.append('Polish: ' + '; '.join('%s at %s s (%s)' % (p['do'], sec(p['at']), p['why']) for p in B['polish']) + '.')
+    paid = B.get('paid') or []
+    o.append(''); o.append('Paid: ' + ('; '.join('%s about $%.2f' % (p['what'], p['est']) for p in paid) + '. Total about $%.2f. Nothing is made before you say go.' % sum(p['est'] for p in paid) if paid else 'nothing.'))
+    return '\n'.join(o)
+def main():
+    if len(sys.argv) < 3 or sys.argv[1] not in ('check', 'words'): sys.exit(__doc__)
+    B = json.load(open(path_of(sys.argv[2]), encoding='utf-8')); E, W = check(B)
+    if sys.argv[1] == 'check':
+        for w in W: print('note:', w)
+        print('FAILS:', E); sys.exit(1 if E else 0)
+    if E: sys.exit('the sheet is not whole yet:\n  ' + '\n  '.join(E))
+    print(words(B))
+if __name__ == '__main__': main()

@@ -55,3 +55,17 @@ html.landscape #battle.v3 .has-item>.b7-item{border-top:0;border-left:1.5px soli
 #battle.v3 .b7-irows dd{color:var(--ink);font-size:13px}
 #battle.v3 .b7-foot{font:600 13px var(--text);letter-spacing:0;color:var(--soft)}
 #battle.v3 .b7-tap{color:var(--soft)}
+
+/* polishloop1: a move's takeover (engine/b3-stage.js, the polish kit: b3xTake). The fight's panels fade, the field stands alone on black. On a phone held upright the field
+   slides to the middle of the screen (--b3x-dy); where the field fills the screen two bars close in (#b3x-take, --b3x-bar). The damage numbers (#b3-fx) and callouts (#b3-co)
+   stay and move with the field. .b3x-out is kept for a second after the takeover so everything eases back. Nothing here applies outside those two classes. */
+#battle.v3 #b3-app.b3x-take{background:#000}
+#battle.v3 #b3-app.b3x-take #b3-bar>:not(#b3-fx):not(#b3-co),#battle.v3 #b3-app.b3x-take #b3-side{opacity:0!important;pointer-events:none!important;transition:opacity var(--b3x-sec,.25s) ease}
+#battle.v3 #b3-app.b3x-out #b3-bar>:not(#b3-fx):not(#b3-co),#battle.v3 #b3-app.b3x-out #b3-side{transition:opacity var(--b3x-sec,.3s) ease}
+#battle.v3 #b3-app.b3x-take .battle-stage,#battle.v3 #b3-app.b3x-take #b3-top,#battle.v3 #b3-app.b3x-take #b3-fx,#battle.v3 #b3-app.b3x-take #b3-co,#battle.v3 #b3-app.b3x-take #b3x-take{transform:translateY(var(--b3x-dy,0px));transition:transform var(--b3x-sec,.25s) ease}
+#battle.v3 #b3-app.b3x-out .battle-stage,#battle.v3 #b3-app.b3x-out #b3-top,#battle.v3 #b3-app.b3x-out #b3-fx,#battle.v3 #b3-app.b3x-out #b3-co,#battle.v3 #b3-app.b3x-out #b3x-take{transition:transform var(--b3x-sec,.3s) ease}
+#b3x-take{position:absolute;z-index:20;pointer-events:none;overflow:hidden}
+#b3x-take>i{position:absolute;left:0;right:0;height:var(--b3x-bar,0px);background:#000;transition:transform var(--b3x-sec,.25s) ease}
+#b3x-take>i:first-child{top:0;transform:translateY(-101%)}
+#b3x-take>i:last-child{bottom:0;transform:translateY(101%)}
+#battle.v3 #b3-app.b3x-take #b3x-take>i{transform:none}

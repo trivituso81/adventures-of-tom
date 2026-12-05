@@ -91,11 +91,14 @@ function b3SoloLoadout(id,vibe) {
 // the fighter (Tom, or Grace when the fighter is Tom). The stand-in never takes a turn and never loses HP (engine/b3-core.js, b3-timeline.js);
 // it is there so a move aimed at another family member (Suite Door Slide, NeeDoh Stretch Pass, Pace Partner Run...) has someone to land on.
 const b3SoloPartner=id=>id==='tom'?'grace':'tom';
-function b3LabSolo(id,vibe) {
+// polishloop1 (claude/studio/polish-loop.md section 7): `reel` true makes the fight a REEL: the fighter plays the Vibe's moves in order, one a turn (Basic, the four Skills, the Capstone),
+// with sound, in the real game; then the fight is the player's, so any move can be played again. It is how Tom watches a whole Vibe once.
+const b3ReelMoves=vibe=>{ const V=B3_VIBES[vibe]; return V?[V.basic,...V.skills].filter(s=>B3_SKILLS[s]&&!B3_SKILLS[s].soon):[]; };
+function b3LabSolo(id,vibe,reel) {
   splash.solo={id,vibe};
   const mate=b3SoloPartner(id),book=b3LabBook();
   b3LabGo(0,{party:[id,mate],reserve:undefined,formation:null,foes:[{id:B3_SOLO.foe,row:'front'}],level:B3_SOLO.level,bg:B3_SOLO.bg,rows:undefined,
-    solo:true,loadouts:{[id]:b3SoloLoadout(id,vibe),[mate]:JSON.parse(JSON.stringify(book[mate]))},keepLoadout:[id],award:null});
+    solo:true,loadouts:{[id]:b3SoloLoadout(id,vibe),[mate]:JSON.parse(JSON.stringify(book[mate]))},keepLoadout:[id],award:null,reel:reel?b3ReelMoves(vibe):undefined});
 }
 // At the start of every turn in Solo: Pep full for everyone, no Skill resting, every Portable Counter full (Boppy's Leviathan needs 2 Whopper Tally),
 // and the once-a-round limits on the stand-in cleared, so every move in the deck can be used at any time.
@@ -115,6 +118,7 @@ SPLASH_MODES.soloVibe={get tab(){ const C=B3_CAST[splash.soloWho]; return 'Solo:
   choices:()=>{ const id=splash.soloWho,vs=(B3_CAST[id]||{vibes:[]}).vibes;
     return [...vs.map((v,k)=>{ const V=B3_VIBES[v],P=vs.length>1?B3_VIBES[vs[(k+1)%vs.length]]:null,sk=x=>[x.basic,...x.skills].filter(s=>B3_SKILLS[s]).map(s=>B3_SKILLS[s].name);
         return {name:V.name.toUpperCase(),sub:sk(V).join(', ')+(P?'. Secondary: '+P.name+'.':'.'),cast:[id],act:()=>b3LabSolo(id,v)}; }),
+      ...vs.map(v=>({name:'REEL: '+B3_VIBES[v].name.toUpperCase(),sub:'Plays its '+b3ReelMoves(v).length+' moves in order, one a turn, then the fight is yours.',cast:[id],act:()=>b3LabSolo(id,v,true)})),
       {name:'BACK',sub:'',cls:'back',act:splashBack}]; }};
 SPLASH_PARENT.solo='lab'; SPLASH_PARENT.soloVibe='solo';
 // Back on the Battle Lab list after a fight (win, lose or EXIT); after a Solo fight, on that fighter's Vibe list with the same Vibe picked.

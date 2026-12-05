@@ -175,6 +175,18 @@ Tom (12-04): "Review and finalize the battle animation production process ... Qu
 - **The fal chat is a bridge.** The Battle Guide's Build tab is the destination, ported only when a whole Vibe has played in the game from this process (section 7 of the file). Until then do not use the Build tab's Make buttons for a family move: its defaults are the 12-01 recipe.
 - **The ledger** (section 8 of the file) is the list of every family move and its state; change a move's row in the same push that changes the move.
 
+## The polish loop: a family move reaches Tom finished (standing rule, Tom 2026-12-05)
+
+Tom (12-05 09:49): "the results of every single move other than reserve card and overweight bag came out looking really bad, like a 2 out of 10 ... I want polish. I want the timing to be perfect. I want it to be hilarious. I want to have beautiful visuals and animations, and the capstone needs to be epic, but I just can't possibly spend the next few weeks working hours every day on every single move set ... we need to fine tune it more so that you can build move kits without me having to curate every single animation". The process is `claude/studio/polish-loop.md` (card c-polishloop1), part of the Animation Studio; a session that designs, stages, checks or fixes a family move reads it first. In short:
+
+- **Tom's two touches.** He approves each move's beat sheet in words (one card per move) before anything is paid, and he watches one reel per Vibe (BATTLE LAB > SOLO > the person > REEL). Never hand him a single move to play, a preview to place a prop, or a picture or clip to judge one by one.
+- **Tom's eye** (`tools/polish/toms-eye.json`, tables in the process file): every note he has given on a battle move, as a rule with its source. A new note is added the same day (`python3 tools/polish/eye.py add ...`, then `table --write`), so he never gives the same note twice.
+- **Beat sheet first** (`claude/studio/beats/<move>.json`, `python3 tools/polish/beatsheet.py check`): the joke or the epic beat timed to the second, the line, every beat, every face, every thing the game draws with its size as a share of the mover's height.
+- **Animatic before money**: the draft move file played with stand-ins in a real fight (`python3 -I tools/polish/record.py <move> --animatic --spec <draft>`). Nothing is paid for a move whose staging has not passed.
+- **The critique loop** on the finished move: recorded in real time in real fights (one big monster, three small ones) at 390 x 844, 844 x 390 and 951 x 648, measured (`python3 tools/polish/loop.py facts`), scored by a separate agent that has not seen the plan (`loop.py packet`, then `loop.py score`), fixed by the smallest free change, again. PASS is every line 7 or more; STOP after 4 rounds or when a line gains nothing two rounds running. The session that built a move never scores it.
+- **The polish kit** (`engine/b3-stage.js`, steps `punch`, `impact`, `beat`, `slow`, `takeover`, `paint`, a shake's `curve` and `freq`, `words` with `style: story`): docs/MOVE_FILES.md. No family move uses rings, puffs, ribbons, hearts or pixel words drawn in code from now on. Never a `beat` or `slow` while a line is spoken.
+- Tests: `python3 -I tools/polish/kit_test.py`, `reel_test.py`, `loop_test.py`; `python3 tools/polish/eye.py check`.
+
 ## Designing a move (standing rule, Tom 2026-12-01, the Lamby Lover review)
 
 Tom reviewed Rose's moves one at a time on 12-01; the rules he set, in force for every move design. Worked example and the full record: `claude/cozy-rosie-plan.md`.

@@ -4,7 +4,7 @@
 // row, timed to marks on the body clip) and, for a Capstone, a SET PIECE (the row's `setpiece`: dim, the stage fills the screen, restore).
 // Drawing and timing only: nothing here changes the fight (Battle 3 resolved the whole result before this plays). A move whose row exists but whose body clip or
 // assets are not ready plays what the move plays today (b3PlayMove). Times in a row are seconds at 1x on the BATTLE CLOCK: B3_TEMPO is not applied.
-// The only stage actions are those of plan 4.1: fly hover drop cross rain surround place pop words foe shake flash dim glow sfx (and, since movefile1, candystagea and candystageb: freeze cutin say status guest spot sprinkles music). No move has code of its own.
+// The only stage actions are those of plan 4.1: fly hover drop cross rain surround place pop words foe shake flash dim glow sfx (and, since movefile1, candystagea and candystageb: freeze cutin say status guest spot sprinkles music; since polishloop1 the polish kit at the end of this file: punch impact beat slow takeover paint). No move has code of its own.
 // Assets (data/stage/*.js, baked by tools/clip-bake/bake_stage.py) are lazy atlases named clip_stage_<owner>-<name>: they are asked for through B3C.need like a clip,
 // so they count toward the clip memory limit (b3cLoaded) and are released with the clips.
 // Field: the monsters stand on the LEFT, the party on the right; a fighter faces left.
@@ -186,6 +186,7 @@ function b3gDraw1(key,x,y,sz,ms,o) {
   gfx.globalAlpha=Math.max(0,Math.min(1,o&&o.alpha!=null?o.alpha:1));
   if(o&&o.blend==='add') gfx.globalCompositeOperation='lighter';
   gfx.drawImage(o&&o.tint?b3gTinted(A,o.tint):A.atlas.img,R[0],R[1],R[2],R[3],-sz.w/2+R[4]*sx,-sz.h/2+R[5]*sy,R[2]*sx,R[3]*sy);
+  if(B3X.tap) b3xTap(key,sz,false);
   gfx.restore(); return true;
 }
 
@@ -222,6 +223,7 @@ function b3gDo(a,ctx0,t0) {
     // sundaestack1: icfinisher1: the show of Ice Cream Fling (camera, step out, sky wash, launch, shadows, scoop pictures that stack, the cone hat, the burst) lives in engine/b3-sundae.js
     case 'hug': if(typeof b3hgDo==='function') b3hgDo(a,ctx,now); break;   // lambyhug1: Lamby Group Hug's three acts (engine/b3-hug.js)
     case 'whoopee': if(typeof b3wpDo==='function') b3wpDo(a,ctx,now); break;   // whoopee1: Mega Whoopee-Cushion Trap's three acts (engine/b3-whoopee.js)
+    case 'punch': case 'impact': case 'beat': case 'slow': case 'takeover': case 'paint': b3xDo(a,ctx,now); break;   // polishloop1: the polish kit (end of this file)
     case 'cam': case 'stepout': case 'wash': case 'launch': case 'shadow': case 'scoop': case 'conehat': case 'detonate': if(typeof b3sdDo==='function') b3sdDo(a,ctx,now); break;
     // candystagea: the status beats the move held back (b3PlayMove, env.held) show now: the buff lands on the one who caught the first bar.
     case 'status': { const hb=B3G.held.splice(0); for(const b of hb) b3Show(b); if(hb.length&&typeof b3ViewSync==='function') b3ViewSync(); break; }
@@ -255,7 +257,7 @@ function b3gDo(a,ctx0,t0) {
     // movefile1: a cut-in. A diagonal banner slides across the middle with a close-up picture of the mover (an object of the row) and the move's name; the mover's standing picture keeps breathing under it, so a join of two body clips can hide behind it.
     case 'cutin': { b3Sfx('banner');   // icfbanner1 (Tom: "a cool sound effect for this and all capstone banners")
       const o=R.assets[a.asset]; B3G.cutins.push({t0:now,dur:a.dur||1.6,asset:a.asset,name:(o||{}).name||'cut-in',text:a.text||'',story:a.story===true,color:a.color||'#fff1cb',size:b3gSize(a.asset,(o&&o.size)||{sw:.38},ctx)}); break; }
-    case 'shake': B3G.shake={t0:now,dur:a.dur||.3,amp:a.amp||3,axis:a.axis==='y'||a.axis==='x'?a.axis:null}; break;   // icfinisher1: `axis: 'y'` shakes up and down only (a slam from above)
+    case 'shake': B3G.shake={t0:now,dur:a.dur||.3,amp:a.amp||3,axis:a.axis==='y'||a.axis==='x'?a.axis:null,curve:a.curve||null,freq:a.freq>0?a.freq:0}; break;   // polishloop1: `curve` jolt (hard, gone in a third of the time), rumble (swells then dies) or even; `freq` (shakes a second) makes it a steady judder instead of a random one   // icfinisher1: `axis: 'y'` shakes up and down only (a slam from above)
     case 'flash':
       if(a.on==='carrier'&&ctx.carrier) B3G.glows.push({key:ctx.carrier,t0:now,dur:a.dur||.3,color:a.color||'#ffffff'});
       else B3P.flash={t0:now,dur:a.dur||.3,color:a.color||'#ffffff',a:.55};
@@ -266,7 +268,7 @@ function b3gDo(a,ctx0,t0) {
     case 'words': {
       const where=b3gWordsAt(a.where,ctx); const sc=a.size||2;
       if(a.glyphs) { const p=where[0]||{x:288,y:162}; B3G.words.push({glyphs:a.glyphs,x:p.x,y:p.y,sc,color:a.color||'#fff1cb',t0:now,each:a.each||.2,hold:a.hold||.6}); }
-      else for(const p of where) B3G.words.push({text:a.text,x:p.x,y:p.y,sc,color:a.color||'#fff1cb',t0:now,hold:a.hold||1});
+      else for(const p of where) B3G.words.push({text:a.text,x:p.x,y:p.y,sc,color:a.color||'#fff1cb',t0:now,hold:a.hold||1,style:a.style==='story'?'story':null});   // polishloop1: `style: story` is the Capstone banner's storybook lettering with an ink outline, popped in, instead of pixel letters
       break; }
     case 'foe': { const ks=a.on==='attacker'&&ctx.attacker?[ctx.attacker]:a.on==='carrier'&&ctx.carrier?[ctx.carrier]:(ctx.tgts||[]).filter(k=>k[0]==='f'); const aim=ctx.attacker&&!ks.length?[ctx.attacker]:ks;
       for(const k of aim) if(B3P.fa[k]) B3P.fa[k].stage=a.react==='squash'&&a.sy?{t0:now,dur:a.dur||.14,kind:'squash',sy:a.sy,sx:a.sx||1,dy:a.dy||0}:{t0:now,dur:a.react==='squash'?.5:.55,kind:a.react||'knock',px:a.px||14}; break; }   // icfinisher1: a squash may name its own shape (sy, sx: how flat and how wide at the hit; dy: pixels down) and springs back over dur
@@ -341,7 +343,7 @@ function b3gCleanup(now,src) {
   try { if(typeof b3sdZoomAt==='function'&&Math.abs(b3sdZoomAt(now)-1)>.01&&typeof b3sdDo==='function') b3sdDo({do:'cam',zoom:1,in:.35},{src:src||B3SD.cam.key,tgts:[]},now); } catch(e) {}
 }
 function b3gDimAt(t) { const d=B3G.dim; if(!d.dur) return d.to; return d.from+(d.to-d.from)*b3gEase((t-d.t0)/d.dur); }
-function b3gShakeAt(t) { const s=B3G.shake; if(!s) return null; const q=(t-s.t0)/s.dur; if(q>=1) { B3G.shake=null; return null; } if(q<0) return null; const k=s.amp*(1-q); if(s.wave) return {x:Math.round(Math.sin(q*Math.PI*5)*k),y:0};   // lambyhug1: `wave` swings side to side (a directional shake), settling over dur
+function b3gShakeAt(t) { const s=B3G.shake; if(!s) return null; const q=(t-s.t0)/s.dur; if(q>=1) { B3G.shake=null; return null; } if(q<0) return null; const k=s.amp*(s.curve==='jolt'?Math.exp(-5*q):s.curve==='rumble'?Math.sin(Math.PI*q):s.curve==='even'?1:(1-q)); if(s.freq&&!s.wave) { const w=2*Math.PI*s.freq*(t-s.t0); return {x:s.axis==='y'?0:Math.round(Math.sin(w)*k),y:s.axis==='x'?0:Math.round(Math.cos(w*1.31)*k*(s.axis==='y'?1:.6))}; } if(s.wave) return {x:Math.round(Math.sin(q*Math.PI*5)*k),y:0};   // lambyhug1: `wave` swings side to side (a directional shake), settling over dur
   return {x:s.axis==='y'?0:Math.round((Math.random()-.5)*2*k),y:s.axis==='x'?0:Math.round((Math.random()-.5)*2*k)}; }
 // icfinisher1: how much of a named squash is left at q (0 to 1 of its time): all of it at the hit, then a spring back with one small overshoot.
 const b3gSquashK=q=>{ q=Math.max(0,Math.min(1,q)); return (1-q)*(1-q)*Math.cos(q*4.2); };
@@ -438,6 +440,7 @@ function b3gPlay(R,env) {
   const run=B3G.run={id:head.id,t0:now,hitAt:env.hits.length?hitT:lateT,hitReal:null,marks,ids:Object.assign({},ids),setpiece:!!R.setpiece,budget:R.budget,end:null,len:null,noVideo:standIn&&!R.nobody,clipSec:dur,wrap:R.timing&&typeof R.timing.wrap==='number'?Math.max(0,R.timing.wrap):null};   // lambyhug1: timing.wrap is the wait after the move before the next turn (.6 s when left out)
   ctx.ids=ids; ctx.O=O;
   if(env.cue&&!PL) env.cue(env.hits.length?hitT:lateT);   // movefile1: a move of parts has its freezes, shakes and effects as steps   // vfxfight1: the move's library effects play from the hit's moment (engine/b3-vfx.js)
+  b3xBegin(steps,run);   // polishloop1: the painted effects of the move are asked for now; the run notes how long its holds and slow motion add
   for(const s of steps) { b3After(s._T,()=>{ ctx.stepT=s._T; b3gDo(s,ctx); }); }
   // THE HIT (or, for a move with no hit, its effects) shows at its moment.
   const reveal=env.reveal,mark=()=>{ if(run.hitReal==null) run.hitReal=B3P.t-run.t0; };
@@ -449,7 +452,7 @@ function b3gPlay(R,env) {
   const SE=R.timing&&typeof R.timing.settle==='number'?Math.max(0,Math.min(.15,R.timing.settle)):null;   // zoneone1: timing.settle is the time kept after the move's own end before it hands over (.1 and .15 when left out); a move that is exactly its length (Zone One Blockade, 5.00 s) says 0
   const end=Math.max(O+dur+(SE==null?.1:SE),lastEnd+(SE==null?.15:SE),(env.hits.length?hitMoment(env.hits.length-1):lateT)+.3,R.setpiece?R.setpiece.dur:0);
   run.len=end;
-  b3After(end,()=>{ run.end=B3P.t-run.t0; b3gCleanup(B3P.t,src); if(typeof b3sdEnd==='function') b3sdEnd(); if(typeof b3hgEnd==='function') b3hgEnd(); if(typeof b3wpEnd==='function') b3wpEnd(); B3G.dim.solo=null; b3gLetGo(R); B3G.at=null; B3G.pinkRun=false; B3G.guest=null; for(const b of B3G.held.splice(0)) b3Show(b); try { if(steps.some(s=>s.do==='music')&&typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} env.finishNow(); });
+  b3After(end,()=>{ run.end=B3P.t-run.t0; run.extra=B3X.extra-(run.x0||0); b3xEnd(); b3gCleanup(B3P.t,src); if(typeof b3sdEnd==='function') b3sdEnd(); if(typeof b3hgEnd==='function') b3hgEnd(); if(typeof b3wpEnd==='function') b3wpEnd(); B3G.dim.solo=null; b3gLetGo(R); B3G.at=null; B3G.pinkRun=false; B3G.guest=null; for(const b of B3G.held.splice(0)) b3Show(b); try { if(steps.some(s=>s.do==='music')&&typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} env.finishNow(); });
   return true;
 }
 
@@ -566,6 +569,7 @@ function b3gDrawPink(i,x,y,rot,sq,alpha) {
   gfx.fillStyle='rgba(255,91,210,.22)'; gfx.fillRect(-w/2,-h/2,w,h); gfx.strokeStyle='#ff5bd2'; gfx.lineWidth=2; gfx.setLineDash([6,4]); gfx.strokeRect(-w/2,-h/2,w,h); gfx.setLineDash([]);
   gfx.rotate(-(rot||0)); gfx.fillStyle='#ff5bd2'; gfx.font='700 9px sans-serif'; gfx.textAlign='center'; gfx.textBaseline='middle';
   gfx.fillText(String(i.name||'object').slice(0,18),0,h>26?-5:0); if(h>26) gfx.fillText('NOT FINAL',0,9);
+  if(B3X.tap) { b3xTap(String(i.name||i.asset||'object'),{w,h},true); }
   gfx.restore();
 }
 // movebench10: a placed, floating or surrounding object (a step, not a lasting thing): slides or drops in over .3 s, stays for `dur`, fades out over the last .25 s.
@@ -641,6 +645,7 @@ function b3gDrawWords(t) {
       for(let k=0;k<shown;k++) { const g=w.glyphs[k],x=x0+k*sw;
         if(g.length>1) { gfx.save(); gfx.translate(x,w.y); gfx.rotate({up:Math.PI,down:0,left:Math.PI/2,right:-Math.PI/2}[g]||0); gfx.scale(w.sc/2,w.sc/2); b3Arrow(0,-3,w.color); gfx.restore(); }
         else b3Text(g,x,w.y-w.sc*2,w.color,w.sc); } }
+    else if(w.style==='story') b3xStoryWord(w,e,life);
     else b3Text(w.text,Math.max(40,Math.min(536,w.x)),Math.max(6,w.y-Math.min(1,e)*8),w.color,w.sc);
     gfx.globalAlpha=1;
   }
@@ -753,6 +758,111 @@ function b3gDrawRolls(t,front) {
     gfx.restore();
   }
 }
-function b3gDrawBack(t) { try { b3gReconcile(t); b3gDrawDim(t); b3gDrawSpot(t); b3gDrawRolls(t); if(typeof b3sdDrawBack==='function') b3sdDrawBack(t); if(typeof b3hgDrawBack==='function') b3hgDrawBack(t); if(typeof b3wpDrawBack==='function') b3wpDrawBack(t); b3gDrawGuest(t); } catch(e) { gameFault('stage',e); } }
-function b3gDrawFront(t) { try { b3gDrawRolls(t,true); b3gDrawEls(t); b3gDrawIns(t); if(typeof b3sdDrawFront==='function') b3sdDrawFront(t); if(typeof b3hgDrawFront==='function') b3hgDrawFront(t); if(typeof b3wpDrawFront==='function') b3wpDrawFront(t); b3gDrawGlows(t); b3gDrawCutins(t); b3gDrawSprinkles(t); b3gDrawWords(t); } catch(e) { gameFault('stage',e); } }
-function b3gReset() { if(typeof b3sdReset==='function') b3sdReset(); if(typeof b3hgReset==='function') b3hgReset(); if(typeof b3wpReset==='function') b3wpReset(); B3G.guest=null; B3G.held=[]; B3G.rolls=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.banner=null; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.hops=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.spot=null; B3G.spr=[]; B3G.shake=null; B3G.run=null; try { if(typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} }
+function b3gDrawBack(t) { try { b3gReconcile(t); b3gDrawDim(t); b3gDrawSpot(t); b3gDrawRolls(t); b3xDrawPaints(t,true); if(typeof b3sdDrawBack==='function') b3sdDrawBack(t); if(typeof b3hgDrawBack==='function') b3hgDrawBack(t); if(typeof b3wpDrawBack==='function') b3wpDrawBack(t); b3gDrawGuest(t); } catch(e) { gameFault('stage',e); } }
+function b3gDrawFront(t) { try { b3gDrawRolls(t,true); b3gDrawEls(t); b3gDrawIns(t); if(typeof b3sdDrawFront==='function') b3sdDrawFront(t); if(typeof b3hgDrawFront==='function') b3hgDrawFront(t); if(typeof b3wpDrawFront==='function') b3wpDrawFront(t); b3xDrawPaints(t,false); b3gDrawGlows(t); b3gDrawCutins(t); b3gDrawSprinkles(t); b3gDrawWords(t); } catch(e) { gameFault('stage',e); } }
+function b3gReset() { if(typeof b3sdReset==='function') b3sdReset(); if(typeof b3hgReset==='function') b3hgReset(); if(typeof b3wpReset==='function') b3wpReset(); B3G.guest=null; B3G.held=[]; B3G.rolls=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.banner=null; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.hops=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.spot=null; B3G.spr=[]; B3G.shake=null; B3G.run=null; b3xReset(); try { if(typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} }
+
+// ---------- polishloop1: the polish kit (claude/studio/polish-loop.md section 6; Tom 2026-12-05: "I want polish. I want the timing to be perfect ... the capstone needs to be epic") ----------
+// Six stage actions any move file may use, so a move is staged like a finished animation and not only moved around the field:
+//   punch    {zoom, on, in, hold, out}     a camera punch-in: the field snaps to `zoom` (1.02 to 1.6) about a point (self, target, targets or any anchor), overshoots a little, holds, eases back
+//   impact   {frames, style, color}        an impact frame: for 1 to 4 pictures (24 a second) the whole field is shown as its negative (`invert`), or as one flat `white` or `black` frame
+//   beat     {sec}                         everything on screen holds still for `sec` real seconds (0.04 to 1.2): a comic pause before the punchline, or a full hit-stop
+//   slow     {rate, sec}                   slow motion for one beat: the fight's clock runs at `rate` (0.1 to 0.9) for `sec` real seconds (0.1 to 1.5)
+//   takeover {bars, in, sting} / {end, out}  the fight's panels fade and the field stands alone on black (centred on a phone held upright; with two bars closing in when the field fills the screen); `sting` is a Music Library jingle
+//   paint    {fx, on, h, dur, tint, rot, dx, dy, back, flip}   a painted battle effect (Art Library group Battle effects, engine/vfx-paint.js: clobber-impact, racket-rings, sizzle-wave ...) in place of rings and puffs drawn in code
+// and two options on old actions: a shake's `curve` and `freq` (b3gShakeAt), and `style: 'story'` on words (b3xStoryWord).
+// beat and slow change how fast the BATTLE CLOCK runs (engine/b3-play.js b3Update asks b3xDt), so the body video, the stage objects and the effects hold or slow together. Sound does not slow,
+// so a move never holds or slows while its line is spoken (tools/polish/lint.py refuses it). B3X.extra counts the real seconds they add: a move's time on screen is its clock length plus run.extra.
+// Nothing here changes the fight. Everything ends with the move (b3xEnd) and with the fight (b3xReset); a takeover also ends by itself after 14 s, so no panel can stay hidden.
+const B3X={punch:null,impact:null,rate:null,take:null,paints:[],extra:0,wall:0,log:[],tap:null};
+const b3xClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const b3xBack=q=>{ const s=1.70158; q=b3xClamp(q,0,1)-1; return 1+(s+1)*q*q*q+s*q*q; };   // out-back: passes its end by about a tenth, then settles on it
+// engine/b3-play.js b3Update: the real seconds of this frame in, the battle clock's seconds out.
+function b3xDt(dt) {
+  B3X.wall+=dt;
+  if(B3X.impact&&B3X.wall-B3X.impact.w0>=B3X.impact.dur) B3X.impact=null;   // what the kit shows ends here, on the clock's own step, so it ends whether or not a picture is drawn
+  if(B3X.paints.length) B3X.paints=B3X.paints.filter(p=>B3P.t-p.t0<p.dur);
+  if(B3X.take&&B3X.wall>B3X.take.until) b3xTakeEnd(.2);
+  const r=B3X.rate; if(!r) return dt;
+  const use=Math.min(dt,r.left); r.left-=use; if(r.left<=1e-6) B3X.rate=null;
+  B3X.extra+=use*(1-r.k); return use*r.k+(dt-use);
+}
+function b3xFocus(on,ctx) {
+  let p=null;
+  try {
+    if(!on||on==='self') { const s=b3Spot(ctx.src); p={x:s.x,y:s.y}; }
+    else if(on==='targets') { const ks=(ctx.tgts||[]); let x=0,y=0,n=0; for(const k of ks) { const s=b3Spot(k); x+=s.x; y+=s.y; n++; } if(n) p={x:x/n,y:y/n}; }
+    else p=b3gPts(on,ctx)[0]||null;
+  } catch(e) {}
+  p=p||{x:288,y:200}; return {x:b3xClamp(p.x,0,576),y:b3xClamp(p.y,0,324)};
+}
+function b3xDo(a,ctx,now) {
+  switch(a.do) {
+    case 'punch': { const f=b3xFocus(a.on,ctx);
+      B3X.punch={t0:now,z:b3xClamp(a.zoom||1.2,1.02,1.6),inn:b3xClamp(a.in||.08,.03,.5),hold:b3xClamp(a.hold==null?.12:a.hold,0,1.5),out:b3xClamp(a.out||.3,.05,1.5),fx:f.x,fy:f.y};
+      B3X.log.push({do:'punch',t:now,zoom:B3X.punch.z,x:f.x,y:f.y}); break; }
+    case 'impact': B3X.impact={w0:B3X.wall,dur:b3xClamp(Math.round(a.frames||2),1,4)/24,style:a.style==='white'||a.style==='black'?a.style:'invert',color:a.color||null}; B3X.log.push({do:'impact',t:now,frames:Math.round(B3X.impact.dur*24)}); break;
+    case 'beat': B3X.rate={k:0,left:b3xClamp(a.sec||.3,.04,1.2)}; B3X.log.push({do:'beat',t:now,sec:B3X.rate.left}); break;
+    case 'slow': B3X.rate={k:b3xClamp(a.rate||.3,.1,.9),left:b3xClamp(a.sec||.5,.1,1.5)}; B3X.log.push({do:'slow',t:now,rate:B3X.rate.k,sec:B3X.rate.left}); break;
+    case 'takeover': if(a.end===true) b3xTakeEnd(a.out); else b3xTake(a,now); break;
+    case 'paint': {
+      if(typeof vpDraw!=='function'||typeof VFXPAINT_DATA==='undefined'||!VFXPAINT_DATA[a.fx]) break;
+      const H=b3gIsFoe(ctx.src)?60:b3gH(ctx.src),side=H*b3xClamp(a.h||1,.2,6);
+      for(const p of (a.on==='floor'?[{x:288,y:300}]:b3gPts(a.on||'target',ctx))) B3X.paints.push({fx:a.fx,x:p.x+(a.dx||0),y:p.y+(a.dy||0),side,t0:now,dur:b3xClamp(a.dur||.5,.1,4),tint:a.tint||null,rot:(a.rot||0)*Math.PI/180,back:a.back===true,flip:a.flip===true});
+      B3X.log.push({do:'paint',t:now,fx:a.fx,share:side/H}); break; }
+  }
+}
+// The camera punch: b3Draw asks once a frame (after the sundae camera): null, or {z, fx, fy}.
+function b3xCam(t) {
+  const p=B3X.punch; if(!p) return null; const e=t-p.t0; if(e<0) return null; let k;
+  if(e<p.inn) k=b3xBack(e/p.inn); else if(e<p.inn+p.hold) k=1; else { const q=(e-p.inn-p.hold)/p.out; if(q>=1) { B3X.punch=null; return null; } k=1-b3gEase(q); }
+  const z=1+(p.z-1)*k; return Math.abs(z-1)<.0005?null:{z,fx:p.fx,fy:p.fy};
+}
+// Over everything on the field (b3Draw's last step): the impact frame, timed on real seconds so it also shows through a beat.
+function b3xDrawOver(t) {
+  const m=B3X.impact;
+  if(m&&B3X.wall-m.w0<m.dur) { gfx.save(); gfx.setTransform(BS,0,0,BS,0,0); gfx.globalAlpha=1;
+    if(m.style==='invert') { gfx.globalCompositeOperation='difference'; gfx.fillStyle='#ffffff'; } else gfx.fillStyle=m.color||(m.style==='white'?'#ffffff':'#0b0d12');
+    gfx.fillRect(0,0,576,324); gfx.restore(); }
+}
+function b3xDrawPaints(t,back) {
+  if(!B3X.paints.length) return;
+  for(const p of B3X.paints) { if(!!p.back!==!!back) continue; const u=(t-p.t0)/p.dur; if(u<0||u>=1) continue;
+    try { if(vpDraw(gfx,p.fx,p.x,p.y,p.side,u,{tint:p.tint,rot:p.rot,flip:p.flip})&&B3X.tap) { gfx.save(); gfx.translate(p.x,p.y); b3xTap('paint:'+p.fx,{w:p.side,h:p.side},false); gfx.restore(); } } catch(e) {} }
+}
+// Storybook lettering for a words step (`style: story`): the Capstone banner's face and ink outline, popped in over 0.16 s, tilted a little, kept on the screen.
+function b3xStoryWord(w,e,life) {
+  const px=10+w.sc*6,k=.5+.5*b3xBack(e/.16),al=e>life-.2?Math.max(0,(life-e)/.2):1;
+  gfx.save(); gfx.font='italic 900 '+px+'px Fraunces, Georgia, serif'; const half=gfx.measureText(w.text).width/2+6;
+  gfx.globalAlpha=al; gfx.translate(b3xClamp(w.x,Math.min(288,half),Math.max(288,576-half)),b3xClamp(w.y,px,324-px)); gfx.rotate(-.07); gfx.scale(k,k);
+  gfx.textAlign='center'; gfx.textBaseline='middle'; gfx.lineJoin='round'; gfx.strokeStyle='#3A2618'; gfx.lineWidth=Math.max(3,Math.round(px*.2)); gfx.strokeText(w.text,0,0); gfx.fillStyle=w.color; gfx.fillText(w.text,0,0);
+  gfx.restore();
+}
+// The takeover. The panels are faded by a class on #b3-app (b3-deck.css, .b3x-take); the damage numbers and callouts stay. On a phone held upright the field is a band at the top of the
+// screen, so it slides to the middle of the black screen (the dark above and below is the letterbox); where the field fills the screen two bars close in instead.
+function b3xTake(a,now) {
+  const sec=b3xClamp(a.in||.25,.05,1),bars=b3xClamp(a.bars==null?.1:a.bars,0,.2);
+  B3X.take={t0:now,until:B3X.wall+14,bars,sting:a.sting||null}; B3X.log.push({do:'takeover',t:now,bars});
+  try { const app=document.getElementById('b3-app'),cv=document.getElementById('battle-canvas'),st=cv&&cv.parentNode;
+    if(app&&st) { const sr=st.getBoundingClientRect(),ar=app.getBoundingClientRect(),tall=sr.height<ar.height*.6;
+      let w=document.getElementById('b3x-take'); if(!w) { w=document.createElement('div'); w.id='b3x-take'; w.innerHTML='<i></i><i></i>'; app.appendChild(w); }
+      w.style.cssText='left:'+(sr.left-ar.left)+'px;top:'+(sr.top-ar.top)+'px;width:'+sr.width+'px;height:'+sr.height+'px';
+      app.style.setProperty('--b3x-sec',sec+'s'); app.style.setProperty('--b3x-dy',tall?Math.round((ar.height-sr.height)/2-(sr.top-ar.top))+'px':'0px'); app.style.setProperty('--b3x-bar',tall?'0px':Math.round(sr.height*bars)+'px');
+      B3X.take.tall=tall; void app.offsetWidth; app.classList.remove('b3x-out'); app.classList.add('b3x-take'); } } catch(e) {}
+  if(a.sting) { let ok=false; try { if(typeof mcMoveMusic==='function'&&typeof MC_TRACKS!=='undefined'&&MC_TRACKS[a.sting]) { ok=true; const go=k=>{ if(mcMoveMusic(a.sting,true)||k>=8) return; b3After(.25,()=>go(k+1)); }; go(0); } } catch(e) {} if(!ok) b3Sfx('banner'); }   // a jingle that is not made yet: the banner sound, so the moment is never silent
+}
+function b3xTakeEnd(out) {
+  const T=B3X.take; if(!T) return; B3X.take=null;
+  try { const app=document.getElementById('b3-app'); if(app) { app.style.setProperty('--b3x-sec',b3xClamp(out||.3,.05,1)+'s'); app.classList.add('b3x-out'); app.classList.remove('b3x-take'); setTimeout(()=>{ if(!B3X.take) app.classList.remove('b3x-out'); },1100); } } catch(e) {}
+  try { if(T.sting&&typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {}
+}
+const b3xTakeOn=()=>!!B3X.take;
+// A move starts: its painted effects are asked for (a picture not loaded draws nothing), and the run notes the kit's clock so its extra seconds can be read at the end.
+function b3xBegin(steps,run) { try { run.x0=B3X.extra; if(typeof vpPreload==='function') vpPreload(steps.filter(s=>s.do==='paint'&&s.fx).map(s=>s.fx)); } catch(e) {} }
+// A move ends: nothing of the kit outlives it (the clock runs at full speed again, the panels come back).
+function b3xEnd() { B3X.rate=null; B3X.impact=null; B3X.punch=null; if(B3X.take) b3xTakeEnd(.3); }
+function b3xReset() { B3X.rate=null; B3X.impact=null; B3X.punch=null; B3X.paints=[]; B3X.log=[]; if(B3X.take) b3xTakeEnd(.05); try { const app=document.getElementById('b3-app'); if(app) app.classList.remove('b3x-take','b3x-out'); } catch(e) {} }
+// The real seconds a row's holds and slow motion add to its clock length (the same sum tools/polish/lint.py makes from the move file).
+function b3xExtraOf(R) { let x=0; for(const s of [].concat((R&&R.steps)||[],(R&&R.setpiece&&R.setpiece.steps)||[])) { if(s.do==='beat') x+=b3xClamp(s.sec||.3,.04,1.2); else if(s.do==='slow') x+=b3xClamp(s.sec||.5,.1,1.5)*(1-b3xClamp(s.rate||.3,.1,.9)); } return x; }
+// The polish recorder (tools/polish/record.py) sets B3X.tap to a list: every stage picture and pink box drawn is noted with where it is and how big it shows on the field (576 x 324 units), zoom included.
+function b3xTap(name,sz,pink) { try { const m=gfx.getTransform(),k=Math.hypot(m.a,m.b)/BS; B3X.tap.push({k:name,t:B3P.t,x:m.e/BS,y:m.f/BS,w:sz.w*k,h:sz.h*k,pink:!!pink}); } catch(e) {} }

@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""tools/polish/record.py (polishloop1): record one family move playing in REAL TIME in a REAL Battle Lab fight, at phone size, and cut what a critic needs to judge it.
+Process: claude/studio/polish-loop.md sections 4 (the animatic) and 5 (the critique loop).
+
+  python3 -I tools/polish/record.py <move id> [--round N] [--out DIR] [--sizes 390x844,844x390,951x648] [--fights big,trio]
+                                    [--spec FILE] [--beats FILE] [--animatic] [--step SEC]
+
+For every size and fight it starts the fight from the game's own Battle Lab entry (b3LabGo; the move's owner opens with the move, exactly like the Battle Guide's
+"See it in a fight"), films the real screen while the move plays (the browser's own screencast, each picture with its real time), and reads the fight's clock every frame.
+Nothing is stepped, sped up or seeked: a status the move starts, a hold, a slow motion and the panels all show as they do on the phone.
+
+  big   one big monster (The Big One)                 trio  three small ones (two Mudlings in front, a Skeeter Swarm in back)
+  party Grace, Tom, Rose, Deedee in their real standing order (data/b3-lab.js); a move of another family member puts its owner in Tom's place.
+
+--spec FILE   a move file (data/moves shape, or only its `live` part) laid over the game's in memory before the fight: an ANIMATIC of a draft, or a change tried before it is written.
+--animatic    marks the outputs ANIMATIC; a part whose video is not baked plays on the idle video for its planned seconds and a picture not made yet is a pink NOT FINAL box of its true size (the engine's own stand-ins).
+--beats FILE  a beat sheet (claude/studio/beats/<move>.json): its beats are the stills cut at full size, and the strip is marked where each beat starts.
+
+Writes into <out> (default tools/shots/polish/<move>/r<round>/):
+  <size>-<fight>.mp4          the real-time film (no sound)
+  <size>-<fight>-strip-<p>.jpg the move as pages of frames at even clock steps, each with its second; phone-upright strips show the field band at twice its size
+  <size>-<fight>-beat-<n>.jpg one full-screen frame per beat (or per hit and stage step when no beat sheet is given), from the film
+  <size>-<fight>-sharp-<n>.jpg the same beats as sharp stills (three device pixels a point, like the phone) from a second play; first size and fight only; --no-sharp skips it
+  <size>-<fight>-beats-sheet.jpg the sharp stills' field on one small page (the picture loop.py score keeps in the repo beside the log)
+  report.json                 per capture: real seconds, clock seconds, frames a second, page errors, and every thing the game drew: its size as a share of the mover's
+                              standing height, when it showed, for how many seconds the screen edge cut it and for how many a panel covered it (more than 15 percent of it)
+Exit code 1 when a capture did not play the move, was not filmed in real time (under 24 frames a second, or more than 0.12 s lost to slow frames, after two more tries) or raised a page error."""
+import argparse, asyncio, base64, io, json, os, shutil, subprocess, sys, tempfile
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, os.path.join(ROOT, 'tools', 'movebench'))
+import golden
+from PIL import Image, ImageDraw, ImageFont
+from playwright.async_api import async_playwright
+
+FIGHTS = {'big': [{'id': 'bigone', 'row': 'front'}], 'trio': [{'id': 'mudling', 'row': 'front'}, {'id': 'mudling', 'row': 'front'}, {'id': 'skeeter', 'row': 'back'}]}
+PARTY = ['grace', 'tom', 'rose', 'deedee']
+PANELS = ['b3-plate', 'b3-cards', 'b3-combo', 'b3-turns', 'b3-tools', 'b3-side']
+
+START = """([move,foes,party,spec])=>{
+  const S=B3_SKILLS[move]; if(!S) return {error:'no such move: '+move};
+  const owner=B3_VIBES[S.vibe].owner; if(!party.includes(owner)) party=party.map(p=>p==='tom'?owner:p);
+  if(spec) { const id='move:'+move,L=spec.live||spec; msSet(id,JSON.parse(JSON.stringify(L))); }
+  const P=window.__pol={move,owner,tr:[],boxes:{},err:[]};
+  B3X.tap={push(o){ const b=P.boxes[o.k]||(P.boxes[o.k]={n:0,t0:o.t,t1:o.t,h:0,w:0,pink:o.pink,at:[]}); b.n++; b.t1=o.t; if(o.h>b.h) { b.h=o.h; b.w=o.w; b.big={t:o.t,x:o.x,y:o.y,w:o.w,h:o.h}; } if(!b.at.length||o.t-b.at[b.at.length-1].t>=.1) b.at.push({t:o.t,x:o.x,y:o.y,w:o.w,h:o.h}); }};
+  const tick=()=>{ try { const r=B3G.run,mine=r&&r.id===move; if(mine&&P.stopAt!=null&&!P.stopped&&B3P.t-r.t0>=P.stopAt) { B3X.rate={k:0,left:60}; P.stopped=true; } P.tr.push([Date.now()/1000,B3P.t,mine?r.t0:null,mine&&r.end!=null?1:0,B3G.banner?B3G.banner.t0:null,B3X.wall]); } catch(e) {} requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+  b3LabGo(0,Object.assign({party,formation:null,foes,level:2,bg:'pond',award:null},b3LabFirstOpt({move})));
+  return {owner};
+}"""
+FACTS = """()=>{ const P=window.__pol,r=B3G.run,cv=document.getElementById('battle-canvas').getBoundingClientRect(),st=document.querySelector('#b3-app .battle-stage').getBoundingClientRect();
+  const u=B3.F.party.find(p=>p.id===P.owner),R=msStageRow('move:'+P.move),rect=id=>{ const e=document.getElementById(id); if(!e) return null; const b=e.getBoundingClientRect(),cs=getComputedStyle(e); return cs.display==='none'||b.width<2||b.height<2?null:[b.x,b.y,b.width,b.height]; };
+  const panels={}; for(const id of %s) { const b=rect(id); if(b) panels[id]=b; }
+  return {tr:P.tr,boxes:P.boxes,run:r?{id:r.id,t0:r.t0,end:r.end,len:r.len,hitAt:r.hitAt,hitReal:r.hitReal,extra:r.extra||0,ids:r.ids,marks:r.marks}:null,banner:B3G.banner||null,
+    canvas:[cv.x,cv.y,cv.width,cv.height],stage:[st.x,st.y,st.width,st.height],view:[innerWidth,innerHeight],moverH:b3gH(u.key),mover:u.id,steps:R?[].concat(R.steps||[],R.setpiece?R.setpiece.steps:[]).map(s=>({do:s.do,T:s._T})):[],
+    pink:!!B3G.pink,assembling:!!(R&&R.assembling),panels,kit:B3X.log.slice()}; }""" % json.dumps(PANELS)
+
+def font(px):
+    for f in ('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'):
+        if os.path.exists(f): return ImageFont.truetype(f, px)
+    return ImageFont.load_default()
+
+async def capture(br, base, move, size, fight, spec, dsf=2):
+    W, H = size
+    ctx = await br.new_context(viewport={'width': W, 'height': H}, device_scale_factor=dsf); pg = await ctx.new_page(); errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'favicon' not in m.text else None)
+    await pg.goto(base + '/index.html')
+    await pg.wait_for_function("()=>typeof B3_LAB!=='undefined'&&typeof b3LabGo==='function'&&typeof msSet==='function'&&typeof B3X!=='undefined'", timeout=120000)
+    await pg.wait_for_timeout(1200)
+    cdp = await ctx.new_cdp_session(pg); frames = []
+    def on_frame(ev):
+        frames.append((ev['metadata']['timestamp'], base64.b64decode(ev['data'])))
+        asyncio.ensure_future(cdp.send('Page.screencastFrameAck', {'sessionId': ev['sessionId']}))
+    cdp.on('Page.screencastFrame', on_frame)
+    st = await pg.evaluate(START, [move, FIGHTS[fight], PARTY, spec])
+    if st.get('error'): await ctx.close(); return {'error': st['error']}
+    try:
+        await pg.wait_for_function("()=>B3.active&&B3.F&&(B3G.banner||(B3G.run&&B3G.run.id===window.__pol.move)||B3.ui==='busy')", timeout=60000)
+    except Exception:
+        pass
+    await cdp.send('Page.startScreencast', {'format': 'jpeg', 'quality': 82, 'everyNthFrame': 1, 'maxWidth': W * dsf, 'maxHeight': H * dsf})
+    try:
+        await pg.wait_for_function("()=>B3G.run&&B3G.run.id===window.__pol.move", timeout=30000)
+        await pg.wait_for_function("()=>B3G.run&&B3G.run.id===window.__pol.move&&B3G.run.end!=null", timeout=40000)
+        await pg.wait_for_timeout(700)
+    except Exception as e:
+        errs.append('the move did not play to its end: ' + str(e)[:120])
+    await cdp.send('Page.stopScreencast')
+    facts = await pg.evaluate(FACTS)
+    await ctx.close()
+    return {'frames': frames, 'facts': facts, 'errs': errs, 'dsf': dsf}
+
+async def sharp_stills(br, base, move, size, fight, spec, times):
+    """A second play of the same fight for sharp pictures only (three device pixels a point, like the phone): one screenshot as the move's clock passes each time. Not real-time evidence: a still."""
+    W, H = size; ctx = await br.new_context(viewport={'width': W, 'height': H}, device_scale_factor=3); pg = await ctx.new_page(); out = []
+    try:
+        await pg.goto(base + '/index.html')
+        await pg.wait_for_function("()=>typeof B3_LAB!=='undefined'&&typeof b3LabGo==='function'&&typeof msSet==='function'&&typeof B3X!=='undefined'", timeout=120000)
+        await pg.wait_for_timeout(1200)
+        st = await pg.evaluate(START, [move, FIGHTS[fight], PARTY, spec])
+        if st.get('error'): return out
+        await pg.wait_for_function("()=>B3G.run&&B3G.run.id===window.__pol.move", timeout=60000)
+        for n, at, clk in times:   # the fight's clock is stopped at the beat's own moment (the polish kit's hold), the picture taken, the clock let go
+            try:
+                await pg.evaluate("(c)=>{ const P=window.__pol; P.stopAt=c; P.stopped=false; }", clk)
+                await pg.wait_for_function("()=>window.__pol.stopped||(B3G.run&&B3G.run.end!=null)", timeout=30000)
+            except Exception: break
+            await pg.wait_for_timeout(60); png = await pg.screenshot(); mt = await pg.evaluate("()=>{ const P=window.__pol,m=B3P.t-B3G.run.t0; B3X.rate=null; P.stopAt=null; P.stopped=false; return m; }"); out.append((n, at, mt, png))
+    finally:
+        await ctx.close()
+    return out
+
+def clock_of(tr, ts):
+    """the fight's clock at a real time (linear between the page's own frame samples)"""
+    lo, hi = 0, len(tr) - 1
+    if ts <= tr[0][0]: return tr[0][1]
+    if ts >= tr[hi][0]: return tr[hi][1]
+    while hi - lo > 1:
+        m = (lo + hi) // 2
+        if tr[m][0] <= ts: lo = m
+        else: hi = m
+    a, b = tr[lo], tr[hi]; q = (ts - a[0]) / max(1e-6, b[0] - a[0]); return a[1] + (b[1] - a[1]) * q
+
+def beat_marks(F, beats):
+    run = F['run']; marks = [(b.get('n', i + 1), b['at'], b.get('name', '')) for i, b in enumerate((beats or {}).get('beats', []))]
+    if not marks:
+        ts_ = sorted(set([round(run['hitReal'], 2)] if run.get('hitReal') is not None else []) | set(round(x['T'], 2) for x in F['steps'] if x.get('T') is not None and x['do'] not in ('say', 'sfx')))
+        marks = [(i + 1, t_, 'step') for i, t_ in enumerate(ts_)][:12]
+    return marks
+
+def build(cap, tag, out, beats, step, animatic, log):
+    F = cap['facts']; run = F['run']; tr = F['tr']; frames = cap['frames']; res = {'tag': tag, 'errors': cap['errs'][:6]}
+    if not run or run.get('end') is None or not frames:
+        res['played'] = False; return res
+    t0 = run['t0']; lead = 1.0 if F.get('banner') else 0.25; tail = .45
+    mine = [r for r in tr if r[2] is not None]; real = mine[-1][0] - mine[0][0] if mine else 0
+    endr = next((r for r in mine if r[3]), mine[-1]); wall = endr[5] - mine[0][5]; real_len = endr[0] - mine[0][0]
+    fps = len([r for r in mine if r[0] <= endr[0]]) / max(.01, real_len)
+    w0 = mine[0][0] - max(0.0, min(.25, mine[0][1] - t0)); send = endr[0] - w0   # the move began a frame or so before the first sample that saw it: screen second 0 is the clock's own start
+    def screen_of(clk):   # a clock moment as screen seconds
+        for r in mine:
+            if r[1] >= clk: return r[0] - w0
+        return send
+    screen_of_hit = next((r[0] - w0 for r in mine if run.get('hitReal') is not None and r[1] >= t0 + run['hitReal']), None)
+    res.update(played=True, clock_seconds=round(run['end'], 3), extra_seconds=round(run.get('extra') or 0, 3), on_screen_seconds=round(run['end'] + (run.get('extra') or 0), 3), filmed_seconds=round(send, 3),
+               frames_a_second=round(fps, 1), banner=bool(F.get('banner')), hit_at=round(screen_of_hit, 3) if screen_of_hit is not None else None, animatic=bool(animatic or F['pink']), pink=F['pink'], kit=F['kit'])
+    # every filmed picture with the move's clock; a picture is kept from the lead-in to the tail
+    # SCREEN seconds: real time since the move's own first frame (the same as the fight's clock unless the move holds or slows it); every picture, caption and beat below is in screen seconds
+    pics = [(ts, ts - w0, jpg) for ts, jpg in frames]; pics = [p for p in pics if -lead - .05 <= p[1] <= send + tail]
+    if len(pics) < 8: res['played'] = False; return res
+    res['filmed_frames'] = len(pics); res['filmed_frames_a_second'] = round(len(pics) / max(.01, pics[-1][0] - pics[0][0]), 1)
+    def near(mt): return min(pics, key=lambda p: abs(p[1] - mt))
+    def img(p): return Image.open(io.BytesIO(p[2])).convert('RGB')
+    # the film
+    tmp = tempfile.mkdtemp(prefix='polrec-'); lst = []
+    for i, (ts, mt, jpg) in enumerate(pics):
+        fn = os.path.join(tmp, '%05d.jpg' % i); open(fn, 'wb').write(jpg); d = (pics[i + 1][0] - ts) if i + 1 < len(pics) else 1 / 30; lst.append("file '%s'\nduration %.5f\n" % (fn, max(.001, d)))
+    lst.append("file '%s'\n" % os.path.join(tmp, '%05d.jpg' % (len(pics) - 1))); open(os.path.join(tmp, 'list.txt'), 'w').write(''.join(lst))
+    mp4 = os.path.join(out, tag + '.mp4')
+    r = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', os.path.join(tmp, 'list.txt'), '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2', '-fps_mode', 'vfr', '-pix_fmt', 'yuv420p', '-c:v', 'libx264', '-crf', '20', mp4], capture_output=True, text=True)
+    if r.returncode: res['errors'].append('ffmpeg: ' + r.stderr[-200:])
+    res['film'] = os.path.relpath(mp4, ROOT)
+    VW, VH = F['view']; sx, sy, sw, sh = F['stage']; upright = sh < VH * .6; dsf = img(pics[0]).width / VW; res['filmed_scale'] = round(dsf, 2)   # the scale the browser filmed at (it may film at 1 whatever the page's own scale)
+    # the strip: even clock steps
+    end = send; st = step or (.25 if end <= 6.5 else .5); times = []; t = -lead if F.get('banner') else 0.0
+    while t <= end + .001: times.append(round(t, 3)); t += st
+    # a page is at most 1560 px on its long side, so a reader that shrinks big pictures still sees every frame at the size it was laid out
+    if upright: crop = (int(sx * dsf), int(max(0, sy) * dsf), int((sx + sw) * dsf), int((sy + sh) * dsf)); cols, cw = 2, 776; ch = int(sh * cw / sw)      # the field band, about twice its size on the phone
+    elif VW <= 900: crop = None; cols, cw = 2, 776; ch = int(VH * cw / VW)
+    else: crop = None; cols, cw = 3, 516; ch = int(VH * cw / VW)
+    cap_h = 26; per = cols * max(1, (1560 - 34) // (ch + cap_h + 6)); f1 = font(17); f2 = font(15)
+    bt = {round(b['at'], 2): b for b in (beats or {}).get('beats', [])}; res['strips'] = []; pages = [times[i:i + per] for i in range(0, len(times), per)]
+    for pn, chunk in enumerate(pages):
+        rows = -(-len(chunk) // cols); sheet = Image.new('RGB', (cols * (cw + 6) + 6, rows * (ch + cap_h + 6) + 34), '#11161d'); dr = ImageDraw.Draw(sheet)
+        head = '%s%s   %s   page %d of %d   real time, %s frames a second   on screen %.2f s' % ('ANIMATIC  ' if res['animatic'] else '', F['run']['id'], tag, pn + 1, len(pages), res['frames_a_second'], res['on_screen_seconds'])
+        dr.text((8, 7), head, fill='#ffe7a8', font=f2)
+        for i, mt in enumerate(chunk):
+            p = near(mt); im = img(p); im = im.crop(crop) if crop else im; im = im.resize((cw, ch), Image.LANCZOS)
+            x = 6 + (i % cols) * (cw + 6); y = 34 + (i // cols) * (ch + cap_h + 6); sheet.paste(im, (x, y))
+            lab = '%.2f s' % p[1]; b = next((bb for a_, bb in bt.items() if mt <= a_ < mt + st), None)
+            if b: lab += '   beat %s: %s' % (b.get('n', ''), b.get('name', ''))
+            dr.text((x + 4, y + ch + 3), lab[:int(cw / 8.5)], fill='#ffe7a8' if b else '#cdd6e0', font=f1)
+        strip = os.path.join(out, '%s-strip-%d.jpg' % (tag, pn + 1)); sheet.save(strip, quality=88); res['strips'].append(os.path.relpath(strip, ROOT))
+    res['strip_step'] = st
+    # the beats: one full-screen picture each
+    marks = beat_marks(F, beats) if beats else [(n, round(screen_of(t0 + at), 2), name) for n, at, name in beat_marks(F, None)]
+    res['beats'] = []; res['beat_clock'] = [(n, at, round(clock_of(tr, w0 + at) - t0, 3)) for n, at, name in marks if at >= 0]
+    for n, at, name in marks:
+        p = near(at + .06); fn = os.path.join(out, '%s-beat-%s.jpg' % (tag, n)); im = img(p)
+        if max(im.size) > 1560: k = 1560 / max(im.size); im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
+        im.save(fn, quality=90); res['beats'].append({'n': n, 'at': at, 'name': name, 'shown_at': round(p[1], 3), 'file': os.path.relpath(fn, ROOT)})
+    # what the game drew
+    cx, cy, cwid, chei = F['canvas']; H0 = F['moverH']; things = []
+    def scr(b): return (cx + (b['x'] - b['w'] / 2) / 576 * cwid, cy + (b['y'] - b['h'] / 2) / 324 * chei, b['w'] / 576 * cwid, b['h'] / 324 * chei)
+    for k, b in sorted(F['boxes'].items(), key=lambda kv: kv[1]['t0']):
+        cut_s = cov_s = 0.0; worst_cut = worst_cover = 0.0; by = {}; hs = sorted(a['h'] for a in b['at']); ws = sorted(a['w'] for a in b['at'])
+        for i, a in enumerate(b['at']):
+            x, y, w, h = scr(a); area = max(1.0, w * h); dt = (b['at'][i + 1]['t'] - a['t']) if i + 1 < len(b['at']) else .1; dt = min(dt, .3)
+            vis_w = max(0, min(x + w, sx + sw) - max(x, sx)); vis_h = max(0, min(y + h, min(sy + sh, VH)) - max(y, max(sy, 0))); cut = 1 - vis_w * vis_h / area; worst_cut = max(worst_cut, cut)
+            if cut > .15: cut_s += dt
+            cov = 0; who = None
+            for pid, (px, py, pw_, ph) in F['panels'].items():
+                ov = max(0, min(x + w, px + pw_) - max(x, px)) * max(0, min(y + h, py + ph) - max(y, py)) / area
+                if ov > cov: cov, who = ov, pid
+            worst_cover = max(worst_cover, cov)
+            if cov > .15: cov_s += dt; by[who] = by.get(who, 0) + dt
+        med_h = hs[len(hs) // 2]; med_w = ws[len(ws) // 2]
+        things.append({'thing': k, 'placeholder': bool(b.get('pink')), 'from': round(screen_of(b['t0']), 2), 'to': round(screen_of(b['t1']), 2), 'height_share_of_mover': round(med_h / H0, 2), 'width_share_of_mover': round(med_w / H0, 2), 'biggest_height_share': round(b['h'] / H0, 2),
+                       'height_on_screen_px': round(med_h / 324 * chei, 1), 'seconds_cut_by_screen_edge': round(cut_s, 2), 'worst_cut': round(worst_cut, 2), 'seconds_behind_a_panel': round(cov_s, 2), 'worst_cover': round(worst_cover, 2), 'panel': max(by, key=by.get) if by else None})
+    res['clock_note'] = 'seconds are screen seconds (real time from the move\'s first frame); the fight clock ran %.2f s and the move\'s holds and slow motion added %.2f s' % (run['end'], run.get('extra') or 0)
+    res['mover'] = F['mover']; res['mover_height_on_screen_px'] = round(H0 / 324 * chei, 1); res['things'] = things
+    res['stall_seconds'] = round(max(0.0, send - run['end'] - (run.get('extra') or 0)), 3)   # real seconds the test machine lost to slow frames (the game caps a long frame, so the clock falls behind)
+    res['real_time'] = res['frames_a_second'] >= 24 and res['stall_seconds'] <= .12
+    shutil.rmtree(tmp, ignore_errors=True)
+    return res
+
+async def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('move'); ap.add_argument('--round', type=int, default=1); ap.add_argument('--out'); ap.add_argument('--sizes', default='390x844,844x390,951x648'); ap.add_argument('--fights', default='big,trio')
+    ap.add_argument('--spec'); ap.add_argument('--beats'); ap.add_argument('--animatic', action='store_true'); ap.add_argument('--step', type=float); ap.add_argument('--no-sharp', action='store_true')
+    a = ap.parse_args(); move = a.move.replace('move:', '')
+    out = a.out or os.path.join(ROOT, 'tools', 'shots', 'polish', move, ('animatic' if a.animatic else 'r%d' % a.round)); os.makedirs(out, exist_ok=True)
+    spec = json.load(open(a.spec, encoding='utf-8')) if a.spec else None; beats = json.load(open(a.beats, encoding='utf-8')) if a.beats else None
+    sizes = [tuple(int(x) for x in s.split('x')) for s in a.sizes.split(',') if s]; fights = [f for f in a.fights.split(',') if f in FIGHTS]
+    report = {'move': move, 'round': a.round, 'animatic': a.animatic, 'spec': a.spec, 'beats': a.beats, 'captures': []}; bad = []
+    srv = golden.serve(); base = 'http://127.0.0.1:%d' % srv.server_address[1]
+    async with async_playwright() as pw:
+        br = await pw.chromium.launch(**golden.launch_kw())
+        for size in sizes:
+            for fight in fights:
+                tag = '%dx%d-%s' % (size[0], size[1], fight)
+                cap = await capture(br, base, move, size, fight, spec, dsf=2 if max(size) <= 900 else 1)   # phones at twice their points (their screens are sharper still); the desktop pane as it is
+                if cap.get('error'): print('FAIL', tag, cap['error']); bad.append(tag); continue
+                res = build(cap, tag, out, beats, a.step, a.animatic, print)
+                for again in (1, 2):   # a capture the test machine stalled on is filmed again, twice at most
+                    if not res.get('played') or res.get('real_time'): break
+                    cap = await capture(br, base, move, size, fight, spec, dsf=2 if max(size) <= 900 else 1); res = build(cap, tag, out, beats, a.step, a.animatic, print); res['filmed_again'] = again
+                report['captures'].append(res)
+                if res.get('played') and not a.no_sharp and size == sizes[0] and fight == fights[0]:   # sharp stills of every beat, once, at the first size and fight
+                    res['sharp'] = []
+                    for n, at, mt, png in await sharp_stills(br, base, move, size, fight, spec, res['beat_clock']):
+                        im = Image.open(io.BytesIO(png)).convert('RGB'); k = min(1.0, 1560 / max(im.size)); im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
+                        fn = os.path.join(out, '%s-sharp-%s.jpg' % (tag, n)); im.save(fn, quality=92); res['sharp'].append({'n': n, 'at': at, 'clock': round(mt, 3), 'file': os.path.relpath(fn, ROOT)})
+                    if res['sharp']:   # one small page of the beats (the field only), the picture a log keeps in the repo
+                        F = cap['facts']; VW, VH = F['view']; sx, sy, sw, sh = F['stage']; ims = []
+                        for sh_ in res['sharp']:
+                            im = Image.open(os.path.join(ROOT, sh_['file'])); k = im.width / VW; ims.append((sh_, im.crop((int(sx * k), int(max(0, sy) * k), int((sx + sw) * k), int(min(VH, sy + sh) * k)))))
+                        cols = 2 if len(ims) > 1 else 1; cw = 760; ch = int(ims[0][1].height * cw / ims[0][1].width); rows = -(-len(ims) // cols); f1 = font(16)
+                        sheet = Image.new('RGB', (cols * (cw + 6) + 6, rows * (ch + 28) + 6), '#11161d'); dr = ImageDraw.Draw(sheet); names = {b_[0]: b_[2] for b_ in beat_marks(F, beats)} if beats else {}
+                        for i, (sh_, im) in enumerate(ims):
+                            x = 6 + (i % cols) * (cw + 6); y = 6 + (i // cols) * (ch + 28); sheet.paste(im.resize((cw, ch), Image.LANCZOS), (x, y)); dr.text((x + 4, y + ch + 4), ('beat %s at %.2f s  %s' % (sh_['n'], sh_['at'], names.get(sh_['n'], '')))[:88], fill='#ffe7a8', font=f1)
+                        fn = os.path.join(out, '%s-beats-sheet.jpg' % tag); sheet.save(fn, quality=80); res['beats_sheet'] = os.path.relpath(fn, ROOT)
+                ok = res.get('played') and res.get('real_time') and not res['errors']
+                print(('ok   ' if ok else 'FAIL ') + '%s: %s' % (tag, 'on screen %.2f s (clock %.2f, holds and slow motion %.2f), %s frames a second, %d things drawn' % (res['on_screen_seconds'], res['clock_seconds'], res['extra_seconds'], res['frames_a_second'], len(res['things'])) if res.get('played') else 'the move did not play'), res['errors'][:2] if res['errors'] else '', flush=True)
+                if not ok: bad.append(tag)
+        await br.close()
+    srv.shutdown()
+    json.dump(report, open(os.path.join(out, 'report.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    print('out:', out); print('FAILS:', bad); sys.exit(1 if bad else 0)
+
+if __name__ == '__main__':
+    asyncio.run(main())

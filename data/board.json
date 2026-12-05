@@ -17720,7 +17720,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Studio: a polish loop, so moves arrive finished",
-   "next": "A session designs and builds how Claude makes a family move polished, funny and well timed without you curating it: your notes from every move become a checklist Claude scores itself against, every move is played and recorded in a real fight at the Duo unfolded sideways size (951 x 648, the only size for now) and judged by a second Claude that has not seen the plan, Claude fixes and replays until it passes, and the engine gets the missing polish tools (camera punch-in, impact frames, slow motion, a full-screen Capstone takeover, painted effects instead of code-drawn rings and words). Your touch: approve each move's beat sheet in words before anything is paid for, then watch one finished reel per Vibe.",
+   "next": "Done: the polish loop is built and is now the process (claude/studio/polish-loop.md). Your notes are a checklist of 32 rules (Tom's eye); every move gets a beat sheet you approve in words; a draft is played with stand-ins in a real fight before anything is paid; the finished move is recorded in real time at three screen sizes and scored by a second Claude that has not seen the plan, fixed and scored again until every line is 7 or more (4 rounds at most); the engine has the missing polish tools (camera punch-in, impact frame, a hold, slow motion, a full-screen Capstone takeover, painted effects and storybook words); and BATTLE LAB > SOLO has a REEL that plays a whole Vibe in order. Next: c-polishloop2 proves it on the four weak moves.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [
@@ -17748,6 +17748,10 @@
     {
      "d": "2026-12-05",
      "t": "Tom (11:36): \"i only need it to do iphone duo unfolded landscape viewport for now - otherwie the task will be way too complicated\". Scope set: the polish loop records, scores and fixes at the Duo unfolded sideways size only (951 x 648); other sizes are out of scope for now (board-polishduo)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Result (polishloop1): built and tested, nothing paid. Dry run on Overweight Bag Bash (a move you like, not changed): the second Claude scored it 3 to 7 out of 10 from a real fight. Three of its findings I checked on the frames and they are real: with three small monsters the bag falls on a different monster than the one that takes the damage; on a phone held sideways the fall is hidden behind the monster plate; in the real fight line-up your pushed-out hands end over Grace's face. Not proven yet: that the critic's 7 is Tom's 7 (his first reel answers it). The two board changes of the postmortem (R5, R9) are card c-boardone1."
     }
    ],
    "chat": {
@@ -17764,19 +17768,19 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Polish loop proof: remake Tom's four weak Frequent Fliers",
-   "next": "Waits for c-polishloop1. Then a session runs Baggage Blockade, Suite Door Slide, Flight Canceled and Million-Miler Transfer through the polish loop (beat sheets first, for your words), fixes them until each passes, and hands you one reel of the four. The proof is your score: 7 out of 10 or better without curating.",
+   "next": "Waits for c-polishloop1. Then a session writes the beat sheets of Baggage Blockade, Suite Door Slide, Flight Canceled and Million-Miler Transfer and gives you one card for each to approve in words (numbered 1 of 4 to 4 of 4). After your answers it stages each move, runs it through the polish loop until it passes or stops, and gives you ONE reel card: BATTLE LAB > SOLO > TOM > REEL: FREQUENT FLIER. The proof is your score: 7 out of 10 or better without curating.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
    "after": "nothing for Tom: end",
    "prompt": {
-    "what": "Remakes Tom's four weak Frequent Flier moves through the polish loop and hands him one reel. c-polishloop1 rewrites this prompt with its file names.",
+    "what": "Runs Tom's four weak Frequent Flier moves through the polish loop: beat sheets for his approval first, then the animatic, free staging and the critique rounds, then one reel card.\nSpends nothing; a paid picture or clip only through a priced Tom card.",
     "before": [
-     "Nothing to do first."
+     "Nothing to do first. (If the four beat sheet cards 1 of 4 to 4 of 4 are in For you, answer them first: the same prompt then does the second part.)"
     ],
-    "model": "Claude Opus 5.5 (row D: comedy, timing and staging Tom judges by taste)",
-    "effort": "high (four moves worked out from beat sheets, nothing written to follow yet)",
-    "text": "Read CLAUDE.md, claude/animation-studio.md, claude/studio/polish-loop.md, claude/studio/retro-batch-01.md section 7, then cards c-polishloop2 and c-polishloop1 in data/board.json. Your first push is the commit board: start c-polishloop2. Run Baggage Blockade, Suite Door Slide, Flight Canceled and Million-Miler Transfer (including the four staging fixes in retro-batch-01.md section 7) through the polish loop exactly as polish-loop.md says: beat sheets to Tom first, then free staging work and the critique rounds; a paid picture or clip only through a priced Tom card. Record and judge at the iPhone Duo unfolded sideways size only (951 x 648). Hand Tom one reel of the four as a play card. Write the docs/CHANGES.md heading polishloop2, then python3 tools/ship.py polishloop2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "model": "Claude Opus 5.5 (row D: comedy, timing and staging that Tom judges by taste)",
+    "effort": "high (four moves designed and staged from their beat sheets; the steps are written, the designs are not)",
+    "text": "Read CLAUDE.md (the section The polish loop), claude/studio/polish-loop.md (all), claude/animation-studio.md sections 5, 8 and 13, claude/studio/retro-batch-01.md section 7, tools/polish/toms-eye.json, the worked example claude/studio/beats/overhead_bin_bag_bash.json with its log claude/studio/polish/overhead_bin_bag_bash.md, then cards c-polishloop2 and c-polishloop1 in data/board.json (history and any answer or note first). Your first push is the commit board: start c-polishloop2. Run python3 tools/polish/eye.py check and python3 -I tools/polish/loop_test.py before anything else. The four moves: Baggage Blockade (id zone_one_blockade), Suite Door Slide (suite_door_slide), Flight Canceled (gate_podium_mic_change), Million-Miler Transfer (tarmac_porsche_transfer). PART A, when no beat sheet card of these moves is answered yet (ship it as polishloop2a): for each move record it as it is (python3 -I tools/polish/record.py followed by the id, with --round 1) and read the strips and report yourself; then write its beat sheet claude/studio/beats/ plus the id plus .json so that python3 tools/polish/beatsheet.py check passes. Keep what is Tom's own (Baggage Blockade's wall of falling bags and the bag thrown back, the line Go away, the Million-Miler design and its line Million Miler coming through); mark the Flight Canceled line a draft; name each move's joke or epic beat and time it; give every thing the game draws its size as a share of Tom's height; plan the kit steps the move lacks, each with its reason; Million-Miler gets the four staging changes of the postmortem's section 7 and a takeover. Make one Tom card per move (ask decide, first choice Go (Recommended), second Change it: my note says how, one leads line each; the card text is the output of beatsheet.py words; titles numbered 1 of 4 to 4 of 4; each blocks c-polishloop2), write the docs/CHANGES.md heading polishloop2a, ship, and stop. PART B, when the four cards are answered (read each card's answer and note first, write them into approved on the sheets, and change a sheet he asked to change before anything else): for each move with a Go write the draft move file, play the animatic (record.py --animatic --spec with the draft and --beats with the sheet), run python3 tools/polish/loop.py facts and a critic on lines L1, L2, L3, L7, L8, L9 and L10, and fix until they pass. Then make the staging real in data/moves (free changes only: the move file, the kit steps, layers, sizes, seconds; python3 tools/movebench/bundle.py; the move's own test in tools/movebench still passes) and run the critique loop exactly as polish-loop.md section 5 says: record, loop.py facts, loop.py packet, a fresh general-purpose agent as the critic for every round with the prompt of section 5 (you never score your own move), loop.py score with --changed, the smallest free change, again, to PASS or STOP. A change that needs a new picture or clip is not made: list it on one priced Tom card for the Vibe. Every note Tom gives goes into Tom's eye the same day (python3 tools/polish/eye.py add, then table --write). When the four have passed or stopped: update the ledger (claude/animation-studio.md section 8) and write ONE Tom card, the reel (ask play, where phone): ADMIN > BATTLE LAB > SOLO > TOM > REEL: FREQUENT FLIER, the six moves in order with each one's lowest line and score from its log, any line still on the computer voice, anything stopped and why, and the one question of polish-loop.md section 7; the three checked findings of Overweight Bag Bash's dry run (polish-loop.md section 10) go on the reel card as questions for him, and neither that move nor Reserve Card Flex is changed without his word. Spend nothing; no paid job. Tests: the tests of every file you touch, python3 -I tools/polish/kit_test.py, python3 -I tools/polish/reel_test.py, python3 tools/smoke.py when game data changed, python3 tools/board_check.py. Write the docs/CHANGES.md heading polishloop2, rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py with the tag. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
@@ -17786,6 +17790,10 @@
     {
      "d": "2026-12-05",
      "t": "Tom (11:36): \"i only need it to do iphone duo unfolded landscape viewport for now - otherwie the task will be way too complicated\". Scope set: the polish loop records, scores and fixes at the Duo unfolded sideways size only (951 x 648); other sizes are out of scope for now (board-polishduo)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Prompt rewritten by polishloop1 with the real files and tools (claude/studio/polish-loop.md, tools/polish/). Two parts on one prompt: the beat sheets for Tom's approval first (polishloop2a), then the loop and the reel."
     }
    ]
   },
@@ -18021,6 +18029,34 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-boardone1",
+   "tag": "boardone1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Project Ops",
+   "title": "Board: one conversation per card, and numbered cards first",
+   "next": "A session makes the board refuse a second start on a card that another conversation already has In progress, or whose blocker is still open, and say so on the card; and puts a set of numbered cards (1 of 6) first in For you, in order. These are changes R5 and R9 of the Frequent Flier postmortem: two sessions wired Suite Door Slide at once, and you could not find the matte card.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Makes the board refuse a second conversation on a card that is already In progress or still blocked, and sorts numbered Tom cards first.\nBoard and tools only: no game file changes.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a board job rule and a page order whose steps are not written yet)",
+    "effort": "medium (a small piece: one rule in the board job, one sort on the board page, their tests)",
+    "text": "Read CLAUDE.md (the board sections), claude/studio/retro-batch-01.md section 8 (R5 and R9) and section 5 (issues 3, 11, 12 and 13), then card c-boardone1 in data/board.json. Your first push is the commit board: start c-boardone1. Build two things. (1) One conversation per card: in tools/board_sync.py, rule R4 refuses a board: start on a card that is already In progress from another conversation (a different Claude-Session link) or that an open card still blocks (a card that lists it in blocks and is not Done). The card does not move; one history line says which conversation has it, or which card it waits on; the refused conversation is still listed in sessions. The same conversation starting its own card again is not refused, and a rescue session (attn1) and the night shift (R14) keep working. Add a case for each to tools/board_sync_test.py. (2) Numbered cards first: on board.html, open Tom cards whose title starts with a number of a set (1 of 6) sort first in For you, in number order. Add the case to tools/board_test.py. Change no game file. Tests: python3 tools/board_sync_test.py, python3 tools/board_test.py /tmp/board, python3 tools/board_check.py; this is a board and tools push, so python3 tools/smoke.py is skipped. Add one line to the board section of CLAUDE.md, write the docs/CHANGES.md heading boardone1, rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py boardone1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by polishloop1 (card c-polishloop1): changes R5 and R9 of the Frequent Flier postmortem, the two that are board work. They were on c-ffretro2, which was folded into c-polishloop1."
+    }
+   ]
   }
  ],
  "sessions": [

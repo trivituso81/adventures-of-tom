@@ -35,7 +35,7 @@ const B3_BODY={idle:'idle',hit:'hurtPose',low:'kneel',windup:'windup',dash:'leap
 // ---------- Timing: everything runs on the battle clock, so 2x speed and the REPORT freeze both work ----------
 function b3After(sec,fn) { B3P.q.push({at:B3P.t+sec,fn}); }
 function b3Update(dt) {
-  B3P.t+=dt;
+  B3P.t+=typeof b3xDt==='function'?b3xDt(dt):dt;   // polishloop1: a move's beat (everything holds) or slow motion runs the battle clock slower for a moment (engine/b3-stage.js, the polish kit)
   for(let guard=0;guard<200;guard++) {
     let k=-1; for(let i=0;i<B3P.q.length;i++) if(B3P.q[i].at<=B3P.t&&(k<0||B3P.q[i].at<B3P.q[k].at)) k=i;
     if(k<0) break;
@@ -467,6 +467,7 @@ function b3Draw() {
   const skk=typeof b3gShakeAt==='function'?b3gShakeAt(t):null; if(skk) gfx.translate(skk.x,skk.y);   // movestage2: a stage shake moves the whole field
   const vsk=typeof b3vShakeAt==='function'?b3vShakeAt(t):null; if(vsk) gfx.translate(vsk.x,vsk.y);
   const cam=typeof b3sdCam==='function'?b3sdCam(t):null; if(cam) { gfx.translate(cam.fx,cam.fy+cam.dy); gfx.scale(cam.z,cam.z); gfx.translate(-cam.fx,-cam.fy); }   // sundaestack1: a move's camera push about the mover and its short tug (engine/b3-sundae.js)   // movebench4: a move's own screen shake (timing.shake, engine/b3-vfx.js)
+  const pch=typeof b3xCam==='function'?b3xCam(t):null; if(pch) { gfx.translate(pch.fx,pch.fy); gfx.scale(pch.z,pch.z); gfx.translate(-pch.fx,-pch.fy); }   // polishloop1: a move's camera punch-in (engine/b3-stage.js, the polish kit)
   const bg=bgImage((B3.cfg&&B3.cfg.bg)||'pond');
   if(bg&&bg.complete&&bg.naturalWidth) { const sm=gfx.imageSmoothingEnabled; gfx.imageSmoothingEnabled=true; gfx.imageSmoothingQuality='high'; gfx.drawImage(bg,0,0,576,324); gfx.imageSmoothingEnabled=sm; }
   else rect(0,0,576,324,'#14141c');
@@ -503,6 +504,7 @@ function b3Draw() {
   b3vDraw('foreground_sweep',t);   // vfxfight1: waves, beams, vehicles and projectiles that cross the whole field
   if(B3P.flash) { const q=(t-B3P.flash.t0)/B3P.flash.dur; gfx.globalAlpha=(B3P.flash.a||.3)*(1-q); rect(0,0,576,324,B3P.flash.color); gfx.globalAlpha=1; }
   b3vDraw('screen_lighting',t);   // vfxfight1: dims, spotlights and the moon: over the whole field, under the numbers and the big words
+  if(typeof b3xDrawOver==='function') b3xDrawOver(t);   // polishloop1: an impact frame over the whole field
   gfx=ctx;
 }
 function b3DrawFoe(f,t) {

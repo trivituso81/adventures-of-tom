@@ -1,0 +1,29 @@
+{
+ "move": "overhead_bin_bag_bash",
+ "name": "Overweight Bag Bash",
+ "who": "tom",
+ "slot": "s2",
+ "seconds": 5.0,
+ "note": "The worked example. Written after Tom approved the move (2026-12-04 22:45), from its record: claude/studio/batch-00-pilot.md section 2b. Every number is the approved move's; nothing here is a new design.",
+ "idea": "A suitcase taller than Tom drops in front of him, he shoves it with both hands, and it slides into the monster and topples onto it.",
+ "beat": {"kind": "joke", "what": "The bag is absurdly big, and he says oops about the weight limit while it flattens the monster", "setup_at": 0.0, "payoff_at": 1.3, "room": 0.8},
+ "line": {"text": "Oops, I think I went over the weight limit again.", "whose": "tom", "at": 0.15, "seconds": 2.72, "pose": "hands on the bag, then both arms pushed out", "mouth": "from the first word: mouth-open copies of the brace and shove clips, then the two hold pictures, ending closed"},
+ "beats": [
+  {"n": 1, "at": 0.0, "to": 0.6, "name": "The bag drops", "sees": "A grey roller bag with a yellow HEAVY tag, taller than Tom, drops from above and thumps down in front of him. He sets both hands on its back and starts the line.", "face": "smug: one eyebrow up, eyes on the bag, mouth saying Oops", "body": "clip", "sound": "a thump and a small shake as it lands"},
+  {"n": 2, "at": 0.6, "to": 1.3, "name": "The shove", "sees": "He shoves with both arms. At full reach, and not before, the bag sets off and slides fast across the grass to the monster's near edge.", "face": "smug, eyes following the bag, mouth moving with the line", "body": "clip"},
+  {"n": 3, "at": 1.3, "to": 2.1, "name": "The hit", "sees": "The bag stops against the monster with a thud and a shake, the damage number shows, then the bag tips over its front corner, lands flat on the monster and fades.", "face": "smug, arms still out, mouth moving with the line", "body": "hold", "sound": "a thud at the hit, a smaller one when it lands flat"},
+  {"n": 4, "at": 2.1, "to": 4.35, "name": "He finishes the line", "sees": "Tom holds the pushed-out pose and finishes the line, his mouth moving on the words and closed when they end.", "face": "smug, one eyebrow up, mouth moving then closed", "body": "hold"},
+  {"n": 5, "at": 4.35, "to": 5.0, "name": "Back to standing", "sees": "His arms come down and he settles into his standing pose, with no jump.", "face": "smug, mouth closed", "body": "clip"}
+ ],
+ "things": [
+  {"name": "the HEAVY roller bag", "asset": "tom/bagbash", "made": "have", "h": 1.16, "layer": "front", "from": 0.15, "to": 2.1, "where": "in front of Tom, its back edge under his hands, on a floor line a little below his feet", "enters": "drops from above the screen with a squash and a thump", "leaves": "fades after it lands flat on the monster", "key": true, "touch": {"hand": "both hands", "at": 0.5}}
+ ],
+ "polish": [
+  {"at": 0.5, "do": "shake", "why": "the bag lands with weight"},
+  {"at": 1.3, "do": "shake", "why": "the hit, with the engine's freeze on Tom and the monster"},
+  {"at": 1.7, "do": "shake", "why": "a smaller one as the bag lands flat"}
+ ],
+ "paid": [],
+ "status": "approved",
+ "approved": {"by": "Tom", "when": "2026-12-04 22:45", "words": "ok looks good lets finish this move"}
+}

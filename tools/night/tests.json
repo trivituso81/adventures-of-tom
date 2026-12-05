@@ -2019,6 +2019,24 @@
    "cmd": "python3 -I tools/radial_test.py",
    "group": "g1",
    "minutes": 2
+  },
+  {
+   "id": "polish_kit_test",
+   "cmd": "python3 -I tools/polish/kit_test.py",
+   "group": "g3",
+   "minutes": 2
+  },
+  {
+   "id": "polish_reel_test",
+   "cmd": "python3 -I tools/polish/reel_test.py",
+   "group": "g3",
+   "minutes": 3
+  },
+  {
+   "id": "polish_loop_test",
+   "cmd": "python3 -I tools/polish/loop_test.py",
+   "group": "g3",
+   "minutes": 1
   }
  ]
 }
