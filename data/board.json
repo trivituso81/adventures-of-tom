@@ -14113,29 +14113,6 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
-  },
-  {
-   "id": "svc-art-bake",
-   "service": "art-bake",
-   "lane": "github",
-   "col": "prog",
-   "theme": "Tools",
-   "title": "art-bake is running",
-   "next": "art-bake is running",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47472876762",
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-04",
-     "t": "art-bake started."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-04",
-   "changed": "2026-12-04"
   }
  ],
  "sessions": [
