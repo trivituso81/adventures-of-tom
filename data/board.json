@@ -17244,7 +17244,7 @@
    "id": "c-radialmenu2",
    "tag": "radialmenu2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Radial menu: title spot, one-tap use, command pills",
    "next": "Shipped radialmenu2: the turn title sits left of the Main Vibe header with a bigger Back under it, one tap uses a move, tap and hold opens the ability card left of the pill, and the first menu (Moves, Combo, Items, Guard, Escape) is pills in the same style. Waiting on Tom's look: card t-radialplay.",
@@ -17284,9 +17284,14 @@
     {
      "d": "2026-12-05",
      "t": "Built radialmenu2: the three changes in engine/b3-radial.js and b3-radial.css (tap handling in engine/b3-deck.js). tools/radial_test.py passes (new checks R7 and R8)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as radialmenu2: radial menu: the turn title beside the Main Vibe, one tap uses a move, hold for its card, the first menu as pills"
     }
    ],
-   "after": "t-radialplay"
+   "after": "t-radialplay",
+   "done": "2026-12-05"
   },
   {
    "id": "t-svc-voice-gen",
@@ -17399,9 +17404,10 @@
    "url": "https://claude.ai/code/session_01RXeukDFJg8LPLmLX7nTKJq",
    "title": "Radial ability menu in the Battle Lab (Tom's graphics)",
    "first": "2026-12-05T02:29:29-08:00",
-   "last": "2026-12-05T03:12:09-08:00",
+   "last": "2026-12-05T03:17:15-08:00",
    "tags": [
-    "radialmenu1"
+    "radialmenu1",
+    "radialmenu2"
    ],
    "cards": [
     "c-radialmenu1",
@@ -23756,8 +23762,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "ed0bf6a9586b06a2dcf3dce82e57ac271e38e269",
- "synced_at": "2026-12-05T11:12:26+00:00",
+ "synced": "501405142d5d4ba08203278e966d1955dd554250",
+ "synced_at": "2026-12-05T11:17:29+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
