@@ -14245,29 +14245,6 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
-  },
-  {
-   "id": "svc-art-bake",
-   "service": "art-bake",
-   "lane": "github",
-   "col": "prog",
-   "theme": "Tools",
-   "title": "art-bake is running",
-   "next": "art-bake is running",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47474163803",
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-04",
-     "t": "art-bake started."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-04",
-   "changed": "2026-12-04"
   }
  ],
  "sessions": [
@@ -20379,30 +20356,6 @@
     "c-fix-hollowtrail-play-2",
     "b-board-qa2"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDnDXrnG3wwzVJgE4p",
-   "title": "Muffin pan missing from the island before the theft",
-   "first": "2026-11-21T03:30:28Z",
-   "last": "2026-11-21T03:39:23Z",
-   "tags": [
-    "qa-coh07"
-   ],
-   "cards": [
-    "c-qa-coh07"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDnxgPFMumUZDtFZgi",
-   "title": "Fix: Check chapter 1 ends in the flight",
-   "first": "2026-11-21T03:37:36Z",
-   "last": "2026-11-21T03:37:36Z",
-   "tags": [
-    "fix-ch1flight"
-   ],
-   "cards": [
-    "c-fix-ch1flight"
-   ]
   }
  ],
  "seen": {
@@ -20546,8 +20499,8 @@
    "takes/20261205T032942-w5p/state.json"
   ]
  },
- "synced": "9898c468e5d1a6a5fc3394f93c8977183bb3941f",
- "synced_at": "2026-12-05T03:36:58+00:00",
+ "synced": "0ed6355c8cc1281b3ff6bd2730984cbff0406ae3",
+ "synced_at": "2026-12-05T03:40:18+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
