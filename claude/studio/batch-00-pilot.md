@@ -270,6 +270,11 @@ Source: https://v3b.fal.media/files/b/0ab526e9/kXddbhA4A9i5xx6vIVjD5_minimax-h3.
 REPLY FORMAT: one line per job, in order: job number, file name, permanent link, model, settings, length in seconds, frame size and frame rate, whether it has an alpha channel, charge. Then the total charge. Then any saved rule or account setting of yours that changed a job, or "none".
 ```
 
+Tom (20:04), instead of the matte reply: two new pictures he made himself (a new push frame and its talk frame, both 768x1376 on grey), with "Please fit these two new pictures the same way you fitted studio-tom-ffs2-A2-t1.png ... Name them studio-tom-ffs2-B-t1.png and studio-tom-ffs2-Btalk-t1.png." Done 12-04 20:1x, replacing the earlier B and B_talk at the same paths (git keeps the old ones; the shove and settle clips of reply 4 were locked to the old B):
+- Both are the same fal stretch of a 720x1280 picture (matched on the legs: x 1.0695, y 1.075, offset under 1 px), so the fit is a resize back to 720x1280; the figure keeps the anchor's scale.
+- B: feet on row 1101, top 334, flat 128 grey (corner variation 0.37). Arms straight out toward the left edge, both palms forward, fingers spread, watch on the wristwatch arm; brows low, eyes to the left, lips closed. The anchor pasted back from row 900 down with a 30-row blend: no seam in the 3x crop.
+- B_talk: Tom's talk frame redrew 10,075 pixels besides the mouth, so only its mouth is taken (an ellipse round the changed blob, y 532 to 552, x 305 to 346, blended) and put on the new B: 2,965 pixels differ from B, all at the mouth. Mouth open, upper teeth and tongue showing.
+
 Reply 5: (waiting)
 
 

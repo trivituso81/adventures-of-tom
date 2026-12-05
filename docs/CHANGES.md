@@ -48,6 +48,10 @@ Card c-bcc2 (Build Command Center, P1; package `claude/build-command-center/20-o
 - **Tests.** `python3 tools/buildlog_test.py`: new check B18 (tabs, counts equal the rows under them, priority and the 3 row cap, card links, search from every tab, board reading and unreadable, no pushed list), and the older checks moved to the new tab names (B2 to B13, B15, B16 on History, Pipeline and My Tests; B12 now: the archive is read once, when History opens or a search is typed). Every picture looked at, portrait and landscape.
 - **Not changed.** No new script, data file or board logic; the screen still never writes the board.
 
+## studiopilot1h (2026-12-04): Tom's own push and talk pictures are fitted and replace B and B_talk
+
+Raw sources and docs only (full test skipped). Tom sent a new push frame and talk frame for Overhead-Bin Bag Bash; both are fitted to 720x1280 at the anchor's scale, feet on row 1101, flat #808080, the anchor's legs pasted back from the knees down, and only the mouth taken from the talk frame. They replace art/raw/stage/studio-tom-ffs2-B-t1.png and studio-tom-ffs2-Btalk-t1.png. Record: claude/studio/batch-00-pilot.md.
+
 ## studiopilot1g (2026-12-04): the pilot's three clips are made and checked frame by frame; preview sent to Tom
 
 Raw sources and docs only (full test skipped). fal made the brace, shove and settle clips (H3 Max, 1.6 to 2.3 s) from one message; they are in art/raw/clips/studio-tom-ffs2-<part>-t1.mp4. Every frame was extracted: feet on one row throughout, every join overlaps 0.976 or more in outline, the action sits in the middle third of each clip so the parts are cut rather than sped up (1.3x to 2.1x). The bag's release is shove frame 23. Record and the matte message: claude/studio/batch-00-pilot.md.
