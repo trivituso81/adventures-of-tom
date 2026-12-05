@@ -1975,6 +1975,15 @@
    "unit": "credits",
    "at": "2026-12-02T19:25:28Z",
    "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/46951151083"
+  },
+  {
+   "service": "fal",
+   "date": "2026-12-04",
+   "amount": 0.1866,
+   "what": "Animation Studio clips (batch parity-h3: jobs 1) made by the studio-gen Action. A booked estimate: fal reports no charge.",
+   "source": "studio-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/47478261027",
+   "at": "2026-12-05T04:22:36Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47478261027"
   }
  ],
  "balances": [
