@@ -702,5 +702,46 @@ check('pt1: every other workflow still starts it, skipped or not', all(_runs('wo
 check('pt1: board-sync concurrency is on the job, not at the top of the file', not _re.search(r'^concurrency:', wf, _re.M) and _re.search(r'^    concurrency:\n      group: board-sync\n      cancel-in-progress: false', wf, _re.M))
 check('pt1: the R6 step keeps its own guard', "github.event.workflow_run.name == 'art-gen'" in wf and "startsWith(github.event.workflow_run.head_commit.message, 'board: generate ')" in wf)
 
+# ---- perftriggers1 (2): the checkout of board-sync.yml is a non-cone list of exactly what the scripts read, with no file versions of the history downloaded.
+# The list is read from the workflow, copied into an empty folder, and the scripts are run there.
+import shutil as _sh, tempfile as _tf
+_m = _re.search(r'^        with:\n          ref: main\n(.*?)\n      - name:', wf, _re.M | _re.S)
+_blk = _m.group(1) if _m else ''
+check('pt2: the checkout is non-cone', 'sparse-checkout-cone-mode: false' in _blk)
+check('pt2: the checkout downloads no file versions of the history (filter blob:none), depth stays 100', 'filter: blob:none' in _blk and 'fetch-depth: 100' in _blk)
+_paths = _re.findall(r'^            /(\S+)\s*$', _blk, _re.M)
+check('pt2: the list names the files the scripts read', {'data/board.json', 'data/board-archive.json', 'data/art-prompts.json', 'data/battle-lab-index.json', 'docs/CHANGES.md', 'board.html', 'tools/board_sync.py', 'tools/board_check.py', 'tools/board_archive.py', 'tools/night/lastnight.py', 'tools/art-library/wangen-jobs.json', 'tools/art-library/wanbake.py', 'tools/art-library/wanstage.py', 'tools/art-library/wanqa.py'} <= set(_paths), _paths)
+check('pt2: no folder in the list (every entry is one file)', all(os.path.isfile(os.path.join(HERE, '..', p)) for p in _paths), [p for p in _paths if not os.path.isfile(os.path.join(HERE, '..', p))])
+# nothing the scripts name is missing from the list: every .json, .html or docs path they open must be in it
+_named = set()
+for _f in ('board_sync.py', 'board_check.py', 'board_archive.py', os.path.join('night', 'lastnight.py')):
+    _t = open(os.path.join(HERE, _f), encoding='utf-8').read()
+    _named |= set(_re.findall(r"""['"]((?:data|docs)/[A-Za-z0-9_./-]+\.(?:json|md))['"]""", _t))
+check('pt2: every data and docs file the scripts name is in the list', _named <= set(_paths), sorted(_named - set(_paths)))
+_tmp = _tf.mkdtemp()
+try:
+    for _p in _paths:
+        os.makedirs(os.path.dirname(os.path.join(_tmp, _p)) or _tmp, exist_ok=True); _sh.copy(os.path.join(HERE, '..', _p), os.path.join(_tmp, _p))
+    _env = dict(os.environ); _env.pop('PYTHONPATH', None)
+    _r = subprocess.run([sys.executable, '-I', os.path.join(_tmp, 'tools', 'board_check.py')], capture_output=True, text=True, cwd=_tmp)
+    check('pt2: board_check passes on the real board with only those files', _r.returncode == 0 and 'board ok' in _r.stdout, (_r.stdout + _r.stderr)[-300:])
+    _r = subprocess.run([sys.executable, '-I', '-c', 'import sys; sys.path.insert(0, "tools"); import board_sync, board_archive; print("imports ok")'], capture_output=True, text=True, cwd=_tmp)
+    check('pt2: board_sync and board_archive import with only those files', 'imports ok' in _r.stdout, (_r.stdout + _r.stderr)[-300:])
+    # a card with a video job reaches wanbake, wanstage and wanqa: the stage check must run (a bad job is named) and not be skipped
+    _wj = json.load(open(os.path.join(_tmp, 'tools', 'art-library', 'wangen-jobs.json'), encoding='utf-8'))
+    _sj = next((k for k, v in _wj.items() if not k.startswith('_') and isinstance(v, dict) and v.get('stage')), None)
+    if _sj:
+        _wj[_sj]['stage']['kind'] = 'zzz'; json.dump(_wj, open(os.path.join(_tmp, 'tools', 'art-library', 'wangen-jobs.json'), 'w', encoding='utf-8'))
+        _bd = json.load(open(os.path.join(_tmp, 'data', 'board.json'), encoding='utf-8'))
+        _cd = next((c for c in _bd['cards'] if c.get('lane') == 'tom' and c.get('col') != 'done' and c.get('ask') == 'animations'), None)
+        if _cd:
+            _cd['wan'] = {'jobs': [_sj]}; json.dump(_bd, open(os.path.join(_tmp, 'data', 'board.json'), 'w', encoding='utf-8'), indent=1)
+            _r = subprocess.run([sys.executable, '-I', os.path.join(_tmp, 'tools', 'board_check.py')], capture_output=True, text=True, cwd=_tmp)
+            try: import numpy as _np; _have_np = True
+            except ImportError: _have_np = False
+            check('pt2: the stage-job check of a card with a video job still runs on only those files', (not _have_np) or ('stage.kind is prop or obj' in _r.stdout and _r.returncode == 1), (_r.stdout + _r.stderr)[-300:])
+finally:
+    _sh.rmtree(_tmp, ignore_errors=True)
+
 print('board_sync_test: %s' % ('FAILED: ' + ', '.join(fails) if fails else 'all passed'))
 sys.exit(1 if fails else 0)

@@ -38,15 +38,39 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        # perftriggers1 (claude/perf-audit.md 3.3): 39 s of the 60 s median was this step. Measured outside Actions on 2026-12-05: fetching 100 commits of history WITH every file
+        # version they hold took 74 s and 3.5 GB; the same fetch with `filter: blob:none` (commits and folders only, a file is fetched when something reads it) took 0.6 s and 0.5 MB.
+        # So the cost was the history, not the working files, and the filter is what removes it. fetch-depth stays 100: board_sync.py reads `git log <board's synced commit>..HEAD`,
+        # which must reach that commit, and with no file versions to download the depth costs nothing. A later `git show` of docs/CHANGES.md fetches that one file by itself
+        # (95 commits behind: 8.5 s, the most it can cost; normally 1 to 3 commits and under a second).
+        # The list below is non-cone and holds exactly what the three scripts read, found by grep and by leaving each path out of a checkout and running
+        # board_sync.py, board_check.py --changed and tools/board_sync_test.py:
+        #   data/board.json, data/board-archive.json (board_sync, board_check, board_archive), data/art-prompts.json (board_sync: art decisions; board_check: pictures already approved),
+        #   data/battle-lab-index.json (board_check: jump fights), docs/CHANGES.md (board_sync: shipped builds), board.html (the conflict-marker check below and in board_check),
+        #   tools/board_sync.py, board_check.py, board_archive.py, night/lastnight.py (board_sync imports it),
+        #   tools/art-library/wangen-jobs.json, wanbake.py, wanstage.py, wanqa.py (board_check's check of a card's video jobs; a missing one skips that check WITHOUT an error, so keep all four).
+        # A new file one of these scripts reads must be added here; python3 tools/board_sync_test.py in a checkout of only these paths plus tools/board_sync_test.py,
+        # tools/board_sync_fixtures/ and .github/workflows/board-sync.yml is the proof.
         with:
           ref: main
           fetch-depth: 100
-          sparse-checkout-cone-mode: true
+          filter: blob:none
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            data
-            docs
-            tools
-            .github
+            /data/board.json
+            /data/board-archive.json
+            /data/art-prompts.json
+            /data/battle-lab-index.json
+            /docs/CHANGES.md
+            /board.html
+            /tools/board_sync.py
+            /tools/board_check.py
+            /tools/board_archive.py
+            /tools/night/lastnight.py
+            /tools/art-library/wangen-jobs.json
+            /tools/art-library/wanbake.py
+            /tools/art-library/wanstage.py
+            /tools/art-library/wanqa.py
       - name: Save the board as this run found it (perfboardcheck1)
         # the check at the end blocks only on cards this run changed, compared with this copy (tools/board_check.py --changed)
         run: cp data/board.json /tmp/board-before.json
