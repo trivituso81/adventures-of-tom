@@ -16283,6 +16283,26 @@
    ]
   },
   {
+   "id": "t-idlerate1-look",
+   "title": "Watch the family stand and breathe in a fight",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "next": "On your phone open the game, tap RELOAD, and check the build chip top left says idlerate1. Start any story fight with a full party (chapter select, any chapter's first fight) and just watch your four fighters stand for about 30 seconds. You should see each of them breathe slowly at the same pace (one breath about every 4 seconds), blink every 3 to 5 seconds at different moments (never two together), and now and then a quick double blink. Look at the moment each person blinks: a small hop of the body on a blink is known (the uploads move a little there). Tap All good, or Something is wrong and name the person and what you saw.",
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Added by c-idlerate1: the one look check for the new breathing and blinking; the rates themselves were measured by the session (15 breaths a minute, blink gaps 3 to 5 s, blink 0.16 to 0.20 s)."
+    }
+   ]
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -16304,49 +16324,6 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
-  },
-  {
-   "id": "svc-voice-gen",
-   "service": "voice-gen",
-   "lane": "elevenlabs",
-   "col": "prog",
-   "theme": "Tools",
-   "title": "voice-gen is running",
-   "next": "voice-gen is running",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47498937562",
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-05",
-     "t": "voice-gen started."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-05",
-   "changed": "2026-12-05"
-  },
-  {
-   "id": "t-idlerate1-look",
-   "title": "Watch the family stand and breathe in a fight",
-   "theme": "Battle Animations",
-   "lane": "tom",
-   "col": "up",
-   "ask": "play",
-   "where": "phone",
-   "fyi": true,
-   "next": "On your phone open the game, tap RELOAD, and check the build chip top left says idlerate1. Start any story fight with a full party (chapter select, any chapter's first fight) and just watch your four fighters stand for about 30 seconds. You should see each of them breathe slowly at the same pace (one breath about every 4 seconds), blink every 3 to 5 seconds at different moments (never two together), and now and then a quick double blink. Look at the moment each person blinks: a small hop of the body on a blink is known (the uploads move a little there). Tap All good, or Something is wrong and name the person and what you saw.",
-   "blocks": [],
-   "created": "2026-12-05",
-   "changed": "2026-12-05",
-   "history": [
-    {
-     "d": "2026-12-05",
-     "t": "Added by c-idlerate1: the one look check for the new breathing and blinking; the rates themselves were measured by the session (15 breaths a minute, blink gaps 3 to 5 s, blink 0.16 to 0.20 s)."
-    }
-   ]
   }
  ],
  "sessions": [
