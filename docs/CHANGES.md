@@ -1,3 +1,16 @@
+## flightcancel2a (2026-12-05): Flight Canceled is re-staged: a chest-high podium in front of Tom, the board drops in on "canceled", the boom gets a painted stamp
+
+Card c-flightcancel2 (part a). Tom watched a phone recording of flightcancel1 (12-05): "it looks reall bad. the sound effect looks amateur and probably needs custom graphic, the podium is super tiny, the cancelled sign is just on the ground? its not funny, the timing is off and it takes away the comedy". The clips, their seconds (7.000 s), the line and every rule are unchanged; only what the game draws and when changed (`data/moves/move-gate-podium-mic-change.json`, rev 3, bundle rebuilt).
+
+- **What the frames showed:** the podium was a thin thing beside Tom, the board stood on the grass from 1.3 s on (it showed the joke before the line said it), the boom was four clipped oval rings plus tiny pixel text in the corner of the screen.
+- **Podium:** now in front of Tom (front layer), chest-high, size 0.6 of his height (was 0.5 and off to the side), slides in at the start and out at the end as before.
+- **Board:** no longer there from 1.3 s. It drops in from above at 2.85 s and lands on the word "canceled" (3.05 s) with a thud, a short shake and the Mudlings flinching, stands in the open field clear of the family (checked at 390 x 844 and 844 x 390), and is gone before the boom.
+- **Boom:** the rings and the pixel words are removed. One painted no-flying stamp (a round red ring with a slash across an airplane, new Art Library picture `stage-tom-noflying`, prompt `tools/art-library/prompts/stage-tom-noflying-v1.txt`) slams onto the monsters at 5.2 s with a flash, on top of the existing freeze, shake, thud and knock. Until Tom approves the picture and art-bake bakes it, the game shows the engine's pink NOT FINAL box in its place.
+- **Looked at:** preview frames at 1.0, 2.0, 3.1, 3.4, 4.5 and 5.25 s (guide frame 951 x 535) and a real fight (Mudlings, fight 0) at 390 x 844 and 844 x 390 at 1.6, 3.4, 4.5 and 5.5 s.
+- **Tests:** `flightcancel_test.py` (expectations changed for the stamp, the flash and the board's 2.85 s drop; no rings or words step), `flightcancel_pinhole_test.py`, `bundle.py --check` and the guide map pass. Full `smoke.py` runs in this push (game data changed).
+- **Not done:** the stamp picture is not made (Tom's tap, about $0.04); the line is still the computer voice; I did not judge whether it is funny now: that is Tom's play card.
+- **Board:** new Tom card t-flightcancelstamp (pictures); c-flightcancel2 is queued behind it for the last part (bake, look, ship flightcancel2); t-flightcancelplay still waits on c-flightcancel2.
+
 ## zoneonefix1 (2026-12-05): Zone One Blockade's carry-on stands flat in front of Tom, is bigger, and stays
 
 Card c-zoneonefix1. Tom (screen recording, 01:40): "the suit case appears behind tom 3 dimensionally instead of 2d in front of him and it goes away right a way and it looks really small". I reproduced it in the bench first: the roll step drew the suitcase in the back layer (behind Tom's legs), it was 0.387 of the stage height and rolled away at 3.5 s. Only the move file changed (`data/moves/move-zone-one-blockade.json`, then `bundle.py`); no engine, picture or clip changed and nothing was generated or spent.

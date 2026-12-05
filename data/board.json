@@ -16482,7 +16482,7 @@
    "ask": "play",
    "where": "phone",
    "title": "Play Flight Canceled in the Battle Guide",
-   "first": "Wait until card c-flightcancel2 has shipped (this card then moves to Up next by itself).",
+   "first": "Wait until card c-flightcancel2 has shipped (this card then moves to Up next by itself). The board and the podium are already re-staged; the boom's stamp waits for your approval on card t-flightcancelstamp.",
    "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says flightcancel1 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Flight Canceled, press Whole move, Play at 1x. To see the damage and the monsters pulled forward, tap See it in a fight on the same page and use the move on Tom's turn. Look at: (1) the cancel X: Tom's crossed arms land hard and the split-flap board flips to CANCELED; (2) the podium slides in at the start, the board flips to CANCELED when his arms cross and the whole word stays readable, and both slide out at the end; (3) the line Your flight is canceled. Enjoy the terminal. (computer voice until you record it), with the mouth moving and ending closed, and the boom on the last word as a shout wave, with the monsters knocked back; (4) his smug face while he holds the pose; (5) the recovery: no jump, ending on his idle; (6) the whole move feels like 7 seconds. Then tap All good, or Something is wrong and say which part. Second question, answer it in this card's note: do you want the line worded differently? The current words are a draft from the session, not yours.",
    "blocks": [],
    "fyi": true,
@@ -16577,11 +16577,11 @@
    "id": "c-flightcancel2",
    "tag": "flightcancel2",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "fix": true,
    "theme": "Battle Animations",
    "title": "Fix: Flight Canceled looks bad and is not funny",
-   "next": "Tom watched his phone recording of Flight Canceled (flightcancel1) and said: the podium is tiny, the CANCELED sign just sits on the ground, the effect at the boom looks amateur and needs a custom graphic, the timing is off and kills the comedy. This session retimes and re-stages the game-drawn parts with the same clips and seconds, and asks for a custom boom graphic through the Art Library.",
+   "next": "Part flightcancel2a shipped: the podium is bigger and chest-high in front of Tom; the CANCELED board now drops in on the word canceled (it no longer sits on the ground from the start) and the monsters flinch; the rings and the pixel text are gone. The boom's custom graphic (a painted no-flying stamp) waits for Tom: card t-flightcancelstamp. Last part: bake it, look at the move with it, ship flightcancel2.",
    "blocks": [
     "t-flightcancelplay"
    ],
@@ -16610,18 +16610,23 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Part flightcancel2a: re-staged the game-drawn parts (podium bigger and in front of Tom, board drops in on the word canceled, monsters flinch, rings and pixel text removed, one painted no-flying stamp added as a new Library picture). Queued behind t-flightcancelstamp for the last part."
     }
    ],
    "prompt": {
-    "what": "Fixes what you reported on Flight Canceled: tiny podium, sign on the ground, amateur boom effect, timing that kills the joke.",
+    "what": "Last part of the Flight Canceled fix: bake the approved no-flying stamp, look at the move with it in a fight at both phone sizes, ship flightcancel2, hand Tom the play card again.",
     "before": [
-     "Nothing to do first. Your words are on the card; the recording was read in the session that filed it."
+     "Wait until Tom's card t-flightcancelstamp is Done (the stamp approved). Then open a NEW conversation in the Little Elsewhere Project. Attach nothing: the files are in the repo."
     ],
-    "model": "Claude Sonnet 5.5 (row C: re-staging a move from the same clips)",
-    "effort": "high",
-    "text": "Read CLAUDE.md, then cards c-flightcancel2 and t-flightcancelplay in data/board.json, history included, and the flightcancel1 heading in docs/CHANGES.md. Your first push is the commit board: start c-flightcancel2. Tom's words: it looks reall bad. the sound effect looks amateur and probably needs custom graphic, the podium is super tiny, the cancelled sign is just on the ground? its not funny, the timing is off and it takes away the comedy. Keep the clips and their seconds (ahem 1.00, cross 1.30, line hold 3.10, settle 1.60) and every rule, number and id of the move; change only what the game draws and when: the podium bigger and in front of Tom, the board not spoiling the line (it comes in on the word canceled) and not standing on the ground, and a custom painted graphic for the boom made through the Art Library (one Tom pictures card, bake it once approved). Look at frames in the Battle Guide preview and a real fight in portrait and landscape before pushing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "model": "Claude Sonnet 5.5 (last part: bake one approved picture, look at the move, ship)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, then cards c-flightcancel2, t-flightcancelstamp and t-flightcancelplay in data/board.json (history included), and the flightcancel2a heading in docs/CHANGES.md (the move was re-staged; clips, seconds and rules unchanged; test flightcancel_test.py updated). Your first push is the commit board: start c-flightcancel2. 1) Confirm stage-tom-noflying is approved in data/art-prompts.json and that the art-bake Action baked it to data/stage/tom-noflying.js (key tom/noflying); if the Action has not, run tools/clip-bake/bake_stage.py the way docs/PROP_ART.md says. If it is not approved, add one history line saying why, move the card back to Queued behind t-flightcancelstamp, then stop. 2) Look at the move with the real stamp: frames at 3.1, 4.5, 5.2, 5.3, 5.5 and 6.2 s in a real fight (index.html?go=new&i=0&move=gate_podium_mic_change) in portrait (390x844) and landscape (844x390), and from the Battle Guide preview. Check the stamp lands on the monsters at 5.2 s with the flash and reads as a no-flying sign, covers no member of the family, and is gone by 6.5 s; the pop step's `scale` and `grow` in data/moves/move-gate-podium-mic-change.json (live.assembly.stage.steps) set its size. Fix only what the frames show, one change per try; the clips and their seconds stay. 3) Run python3 -I tools/movebench/flightcancel_test.py, python3 -I tools/movebench/flightcancel_pinhole_test.py, python3 tools/clip-audit/unused_voice.py and python3 tools/smoke.py (game files change). 4) Update the ledger row in section 8 of claude/animation-studio.md, write the docs/CHANGES.md heading flightcancel2 and run python3 tools/ship.py flightcancel2. Tom's play card t-flightcancelplay waits on this card: when it ships, put what he should look at into its next (the podium, the board dropping on canceled, the stamp), and keep its second question about the line's wording. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-flightcancelplay"
+   "after": "t-flightcancelplay",
+   "waiting_on": "tom"
   },
   {
    "id": "c-zoneonefix1",
@@ -16673,6 +16678,40 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "t-flightcancelstamp",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "pictures",
+   "title": "Generate the no-flying stamp for Flight Canceled",
+   "next": "Open this card on the board and press Generate all 1 pictures (two taps; the page shows the price first), or open ADMIN > ART LIBRARY > Props > Battle stage, find stage-tom-noflying and press Generate. Then Approve or Reject it. It should be one big round red no-flying sign: a red ring with a slash across a black airplane, like a worn rubber stamp, no letters. It replaces the small rings and pixel text that looked amateur; in the move it slams onto the monsters on the word terminal. Approving it starts the last part of card c-flightcancel2, which looks at the move with the real stamp.",
+   "done_when": {
+    "art_approved": [
+     "stage-tom-noflying"
+    ]
+   },
+   "links": [
+    {
+     "to": "art",
+     "ids": [
+      "stage-tom-noflying"
+     ],
+     "label": "Open the no-flying stamp"
+    }
+   ],
+   "blocks": [
+    "c-flightcancel2"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created by the flightcancel2a session (card c-flightcancel2): Tom said the effect at the boom looks amateur and needs a custom graphic. The move now slams one painted stamp there; the picture exists as an Art Library entry only. Nothing was generated or spent."
+    }
+   ]
   }
  ],
  "sessions": [

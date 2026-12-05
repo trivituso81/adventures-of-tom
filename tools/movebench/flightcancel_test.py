@@ -62,8 +62,10 @@ check('both monsters of the row take the hit, in one beat at the boom', len(hits
 st = [(s['do'], round(s['t'] - .017, 2)) for s in g['stage']]
 def at(d, x, tol=.05): return any(a == d and abs(b - x) <= tol for a, b in st)
 check('the ding is at 2.3 s and the line is said at 2.6 s (after the 0.3 s beat)', at('sfx', 2.3) and at('say', 2.6), st)
-for d in ('rings', 'shake', 'foe', 'words', 'freeze'): check('%s is on the boom, 5.2 s' % d, at(d, 5.2), st)
-check('the podium and the board are rolled in at 0 and 1.0 s', at('roll', 0.0) and at('roll', 1.0), st)
+for d in ('shake', 'foe', 'freeze', 'flash', 'pop'): check('%s is on the boom, 5.2 s' % d, at(d, 5.2), st)   # flightcancel2: the painted no-flying stamp (pop) and a flash replace the rings and the small pixel words
+check('the board lands on the word canceled (3.05 s): a thud, a shake and the monsters flinch', at('sfx', 3.05) and at('shake', 3.05) and at('foe', 3.05), st)
+check('no rings and no pixel words any more', not any(d in ('rings', 'words') for d, _ in st), st)
+check('the podium rolls in at 0 s and the board drops in at 2.85 s', at('roll', 0.0) and at('roll', 2.85), st)
 check('nothing is thrown and nobody runs: no fly, drop, cross, run, hop or move step', not any(d in ('fly', 'drop', 'cross', 'run', 'hop', 'move') for d, _ in st), st)
 check('no fault in the play', not g.get('faults'), g.get('faults'))
 # F3 the shapes in the file

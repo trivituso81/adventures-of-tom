@@ -2725,6 +2725,15 @@
      "promptFile": "tools/art-library/prompts/stage-tom-splitflap-v1.txt",
      "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne airport split-flap departures board on a short black stand: a wide, dark charcoal rectangle in a thick metal frame, holding ONE single row of big black flip tiles, each tile showing one large bright red letter that spells CANCELED. Every other part of the board is plain, dark and empty. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen straight from the front, standing upright on its own on two short black legs. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no other words. The lettering reads exactly: CANCELED. It is painted by you, spelled exactly as given, big, clear and easy to read.",
      "job": null
+    },
+    {
+     "key": "tom/noflying",
+     "name": "No flying sign",
+     "entry": "stage-tom-noflying",
+     "made": false,
+     "promptFile": "tools/art-library/prompts/stage-tom-noflying-v1.txt",
+     "prompt": "ONE PICTURE OF ONE GRAPHIC FOR A GAME.\n\nOne big round \"no flying\" sign: a thick bright red ring with a wide red diagonal slash from the upper left to the lower right, over a white circle, with a simple black airplane seen from above in the middle of the circle, the slash passing across the airplane. It looks like a freshly stamped rubber stamp: a few small worn gaps in the red, a slightly rough edge, and a soft white outer glow. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen straight from the front, flat, perfectly round. The whole graphic is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.",
+     "job": null
     }
    ],
    "price": 0.5,

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:gate_podium_mic_change",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "clip": "tom_fcx_cross",
@@ -191,19 +191,13 @@
     ]
    },
    "stage": {
-    "anchors": {
-     "mic": [
-      20,
-      44
-     ]
-    },
     "steps": [
      {
       "at": 0,
       "do": "roll",
       "asset": "tom/podium",
       "rest": [
-       20,
+       0,
        0
       ],
       "keys": [
@@ -254,7 +248,8 @@
         "a": 0,
         "ease": "lin"
        }
-      ]
+      ],
+      "front": true
      },
      {
       "at": 0.05,
@@ -262,83 +257,63 @@
       "sfx": "whoosh"
      },
      {
-      "at": "cross.go",
+      "at": 2.85,
       "do": "roll",
       "asset": "tom/splitflap",
       "rest": [
-       92,
+       110,
        0
       ],
       "keys": [
        {
         "t": 0,
-        "x": 0,
-        "y": 26,
-        "rot": -6,
-        "a": 0
+        "x": 75,
+        "y": 330,
+        "rot": -3,
+        "a": 1
        },
        {
-        "t": 0.1,
-        "x": 0,
+        "t": 0.2,
+        "x": 75,
         "y": 0,
-        "rot": 4,
+        "rot": 0,
+        "a": 1,
+        "ease": "in",
+        "sy": 0.9
+       },
+       {
+        "t": 0.28,
+        "x": 75,
+        "y": 16,
+        "rot": 0,
         "a": 1,
         "ease": "out"
        },
        {
-        "t": 0.2,
-        "x": 0,
-        "y": 0,
-        "rot": -3,
-        "a": 1,
-        "ease": "smooth"
-       },
-       {
-        "t": 0.3,
-        "x": 0,
-        "y": 0,
-        "rot": 2,
-        "a": 1,
-        "ease": "smooth"
-       },
-       {
-        "t": 0.4,
-        "x": 0,
+        "t": 0.36,
+        "x": 75,
         "y": 0,
         "rot": 0,
         "a": 1,
-        "ease": "smooth"
+        "ease": "in"
        },
        {
-        "t": 4.4,
-        "x": 0,
+        "t": 2.3,
+        "x": 75,
         "y": 0,
         "rot": 0,
         "a": 1,
         "ease": "lin"
        },
        {
-        "t": 5.2,
-        "x": -110,
-        "y": 0,
-        "rot": 0,
-        "a": 1,
-        "ease": "smooth"
-       },
-       {
-        "t": 5.32,
-        "x": -116,
+        "t": 2.5,
+        "x": 75,
         "y": 0,
         "rot": 0,
         "a": 0,
         "ease": "lin"
        }
       ]
-     },
-     {
-      "at": "cross.go",
-      "do": "sfx",
-      "sfx": "tab"
      },
      {
       "at": "talk.go",
@@ -363,15 +338,6 @@
      },
      {
       "at": "talk.boom",
-      "do": "rings",
-      "on": "mic",
-      "px": 200,
-      "n": 4,
-      "dur": 0.9,
-      "color": "#ffd25a"
-     },
-     {
-      "at": "talk.boom",
       "do": "shake",
       "dur": 0.25,
       "amp": 5,
@@ -385,18 +351,46 @@
       "for_hit": 1
      },
      {
-      "at": "talk.boom",
-      "do": "words",
-      "text": "CANCELED",
-      "where": "over:target",
-      "size": 2,
-      "color": "#ff6a55",
-      "hold": 1.1
-     },
-     {
       "at": "settle.go",
       "do": "sfx",
       "sfx": "whoosh"
+     },
+     {
+      "at": 3.05,
+      "do": "sfx",
+      "sfx": "thud"
+     },
+     {
+      "at": 3.05,
+      "do": "shake",
+      "dur": 0.2,
+      "amp": 4,
+      "axis": "y"
+     },
+     {
+      "at": "talk.boom",
+      "do": "flash"
+     },
+     {
+      "at": "talk.boom",
+      "do": "pop",
+      "asset": "tom/noflying",
+      "on": "target",
+      "hold": 1.2,
+      "scale": 1.0,
+      "grow": [
+       2.2,
+       1.0
+      ]
+     },
+     {
+      "at": 3.05,
+      "do": "foe",
+      "react": "squash",
+      "sy": 0.88,
+      "sx": 1.06,
+      "dy": 4,
+      "dur": 0.25
      }
     ],
     "objects": {
@@ -405,7 +399,7 @@
       "kind": "prop",
       "bg": "magenta",
       "size": {
-       "h": 0.5
+       "h": 0.6
       },
       "entry": "stage-tom-podium",
       "prompt": "tools/art-library/prompts/stage-tom-podium-v1.txt",
@@ -416,11 +410,22 @@
       "kind": "prop",
       "bg": "magenta",
       "size": {
-       "h": 0.62
+       "h": 0.95
       },
       "entry": "stage-tom-splitflap",
       "prompt": "tools/art-library/prompts/stage-tom-splitflap-v1.txt",
       "words": "An airport split-flap departures board on a short black stand with one row of red flip letters that reads CANCELED"
+     },
+     "tom/noflying": {
+      "name": "No flying sign",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.9
+      },
+      "entry": "stage-tom-noflying",
+      "prompt": "tools/art-library/prompts/stage-tom-noflying-v1.txt",
+      "words": "A big round red no-flying sign: a red ring with a slash across a black airplane, like a worn rubber stamp"
      }
     }
    }
@@ -440,6 +445,12 @@
    "at": "2026-12-05T01:45:00-08:00",
    "by": "claude",
    "what": "c-flightcancel1 part c: the real podium and board pictures are baked (tom/podium, tom/splitflap). Seen with them in the Battle Guide preview and a real fight in portrait and landscape: the board stood at rest 40 and its last letter hid behind Tom and Grace (it read CANCELE), so its resting place moved to 92 rows toward the monsters. Nothing else changed: no rule, number, id or time."
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-05T02:30:00-08:00",
+   "by": "claude",
+   "what": "c-flightcancel2 (Tom, watching it on his phone: the podium is super tiny, the CANCELED sign is just on the ground, the sound effect looks amateur, the timing takes away the comedy): podium bigger and centred in front of Tom; the board drops from above on the word canceled (2.85 s, lands 3.05 s) and is gone before the boom; the rings and the small pixel CANCELED text are replaced by one painted no-flying stamp (tom/noflying, new Library picture) that slams on the monsters at the boom with a flash. Clips, seconds, rules and id unchanged."
   }
  ]
 }
