@@ -20482,18 +20482,6 @@
    "cards": [
     "c-b3s14"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDRBkPQu5XdZQN2bXK",
-   "title": "Make voices from the board and save them to the game",
-   "first": "2026-11-21T03:27:05Z",
-   "last": "2026-11-21T03:51:03Z",
-   "tags": [
-    "voiceboard1"
-   ],
-   "cards": [
-    "c-voiceboard"
-   ]
   }
  ],
  "seen": {
@@ -20637,8 +20625,8 @@
    "takes/20261205T032942-w5p/state.json"
   ]
  },
- "synced": "8c527e39d6135158f97c5687739b693d1e756904",
- "synced_at": "2026-12-05T03:48:15+00:00",
+ "synced": "d2c46b18b6f911422cdb409ee8238e11e90b8355",
+ "synced_at": "2026-12-05T03:51:25+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
