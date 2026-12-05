@@ -1,3 +1,11 @@
+## 2026-12-05 (4): Art Library bake, stage-tom-bagduffel, stage-tom-bagred, stage-tom-bagtan (`artbake1840`, made by the art-bake Action)
+
+- Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
+- stage-tom-bagduffel: stage object `tom/bagduffel` baked from art/raw/props/stage-tom-bagduffel-v1.png. tom/bagduffel prop pictures 1 box px 384 330 sheet (386, 332) in memory mb 0.51 kb 35
+- stage-tom-bagred: stage object `tom/bagred` baked from art/raw/props/stage-tom-bagred-v1.png. tom/bagred prop pictures 1 box px 216 384 sheet (218, 386) in memory mb 0.34 kb 20
+- stage-tom-bagtan: stage object `tom/bagtan` baked from art/raw/props/stage-tom-bagtan-v1.png. tom/bagtan prop pictures 1 box px 384 376 sheet (386, 378) in memory mb 0.58 kb 44
+- Not seen on the phone yet. If something is stale, press RELOAD on the title screen first.
+
 ## 2026-12-05 (3): Art Library bake, 7 entries (`artbake1839`, made by the art-bake Action)
 
 - Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
