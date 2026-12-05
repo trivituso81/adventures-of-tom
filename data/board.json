@@ -16834,7 +16834,7 @@
    "id": "c-radialmenu1",
    "tag": "radialmenu1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Radial ability menu in the Battle Lab (Tom's graphics)",
    "next": "Shipped radialmenu1: the radial ability menu shows in Battle Lab fights on the Duo unfolded sideways and desktop, and Tom's 30 new Vibe icons are in. Waiting on Tom's look: card t-radialplay. His notes come back as a fix card.",
@@ -16870,9 +16870,14 @@
     {
      "d": "2026-12-05",
      "t": "Built radialmenu1: engine/b3-radial.js and b3-radial.css (two curved columns, Minor outside, Main inside, headers, turn title, halo, arcs, the ability card on focus, tap again to use), graphics cut from Tom's files by tools/radial/cut_assets.py. Test tools/radial_test.py passes at the Duo unfolded and desktop sizes."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as radialmenu1: a new radial ability menu in Battle Lab fights, built from your graphics, and your new Vibe icons everywhere"
     }
    ],
-   "after": "t-radialplay"
+   "after": "t-radialplay",
+   "done": "2026-12-05"
   },
   {
    "id": "c-zonewall1",
@@ -17321,6 +17326,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukDFJg8LPLmLX7nTKJq",
+   "title": "Radial ability menu in the Battle Lab (Tom's graphics)",
+   "first": "2026-12-05T02:29:29-08:00",
+   "last": "2026-12-05T02:53:03-08:00",
+   "tags": [
+    "radialmenu1"
+   ],
+   "cards": [
+    "c-radialmenu1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukF5yem56uVRPiSmQTp",
    "title": "Wire Tom's Million-Miler Transfer Capstone (10 s)",
    "first": "2026-12-05T02:34:29-08:00",
@@ -17356,16 +17373,6 @@
    "cards": [
     "c-zoneonefix1",
     "c-zonewall1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDFJg8LPLmLX7nTKJq",
-   "title": "Radial ability menu in the Battle Lab, built from Tom's graphics",
-   "first": "2026-12-05T02:29:29-08:00",
-   "last": "2026-12-05T02:29:29-08:00",
-   "tags": [],
-   "cards": [
-    "c-radialmenu1"
    ]
   },
   {
@@ -23688,8 +23695,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "6f6cdd8b83da4dad7fd15839ca6753b27f9ff403",
- "synced_at": "2026-12-05T10:47:38+00:00",
+ "synced": "4a83c6c5f7356b09a49bd966415b002e0234603d",
+ "synced_at": "2026-12-05T10:53:21+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
