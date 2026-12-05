@@ -15536,9 +15536,9 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Make every character breathe and blink at the same rate",
-   "next": "Ready to start. Targets are chosen (blink every 3 to 5 s at random, 0.15 to 0.25 s long, breathing every 4 s, same for everyone, offset between people). Measure every family idle, set breathing first, then blinks, bake, show the table, hand Tom one play card.",
+   "next": "Built and installed in build idlerate1, waiting for the push. Tom's look card is t-idlerate1-look: watch four fighters stand for 30 seconds on the phone. If something is off, the fix card reads docs/CHANGES.md idlerate1 and tools/idle_loop.py, tools/idle_rate.py.",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "t-idlerate1-look",
    "created": "2026-12-05",
    "changed": "2026-12-04",
    "chat": {
@@ -15562,6 +15562,10 @@
     {
      "d": "2026-12-04",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Built tools/idle_rate.py (measuring), tools/idle_loop.py (loops) and bake_clip.py --seq. Every family idle is now a 20 s loop of five 4 s breaths (15 a minute) with six blinks (gaps 3.2 to 4.8 s, all different, one double, 0.16 to 0.20 s long), offset between people. Played 120 s by the tool: 15 breaths a minute for all nine. Limits told on the card t-idlerate1-look: the uploads put a small hop in the body at each blink."
     }
    ],
    "prompt": {
@@ -16318,6 +16322,26 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "t-idlerate1-look",
+   "title": "Watch the family stand and breathe in a fight",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "next": "On your phone open the game, tap RELOAD, and check the build chip top left says idlerate1. Start any story fight with a full party (chapter select, any chapter's first fight) and just watch your four fighters stand for about 30 seconds. You should see each of them breathe slowly at the same pace (one breath about every 4 seconds), blink every 3 to 5 seconds at different moments (never two together), and now and then a quick double blink. Look at the moment each person blinks: a small hop of the body on a blink is known (the uploads move a little there). Tap All good, or Something is wrong and name the person and what you saw.",
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Added by c-idlerate1: the one look check for the new breathing and blinking; the rates themselves were measured by the session (15 breaths a minute, blink gaps 3 to 5 s, blink 0.16 to 0.20 s)."
+    }
+   ]
   }
  ],
  "sessions": [

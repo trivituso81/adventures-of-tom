@@ -22,7 +22,9 @@ function bclipDefine(id,D) {
   const fw=D.w*D.k,fh=D.h*D.k,rects={},blank='.'.repeat(D.w),frames=[];
   for(let i=0;i<D.n;i++) rects[i]=D.rects[i].concat(fw,fh);   // x,y,w,h in the picture; ox,oy inside the full fw x fh frame (paintedCanvas puts it back)
   paintedAtlas('clip_'+id,D.src,rects,D.k);
-  for(let i=0;i<D.n;i++) { const rows=paintRows(Array(D.h).fill(blank),'clip_'+id,i,false);
+  const shown={};   // idlerate1: a loop built with --seq shows the same picture many times (its rect is the same); one entry, one canvas copy, shared
+  for(let i=0;i<D.n;i++) { const key=D.rects[i].join(','); if(shown[key]!==undefined) { frames.push(frames[shown[key]]); continue; } shown[key]=i;
+    const rows=paintRows(Array(D.h).fill(blank),'clip_'+id,i,false);
     rows._clip=true; rows._ft={dx:D.feet[i][0],w:D.feet[i][1]};   // where the shadow goes (feetOf, engine/battle-draw.js): measured by the baker
     frames.push(rows); }
   BCLIPS[id]=Object.assign({id,frames,kind:'strike'},D);

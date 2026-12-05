@@ -13,6 +13,11 @@ picture). Frame numbers count the video's own frames from 0.
   --pace          F:STEP:SPEED[,F:STEP:SPEED...]  from video frame F on, keep every STEP-th picture and play at SPEED
                   instead of --step and --speed. For a part that must run at its own pace: a blink that stays quick
                   inside a body sway that is slowed right down (clippace1).
+  --seq           FILE.json (idlerate1; kind loop only) the loop is a list of pictures in play order, each with its own time: {"frames":[video frame, ...], "ms":[how long each stays up, ...]}.
+                  --pace for a loop that shows the same pictures again and again (breathing cycles, with a blink put in between at its own speed). Every
+                  distinct video frame is keyed and packed once; an entry that shows it again points at the same place in the picture, so the sheet is
+                  no bigger than for the frames used once. --first is the standing frame (its outline sets the figure's size and feet line); --last,
+                  --step, --pace, --speed and --wrap are not used (the list is the loop, and it is played forward only: D.wrap). tools/idle_loop.py writes it.
   --stamp         TEXT: written into data/clips/<id>.js as "// Baked from: TEXT" (art_bake.py: the approved file and its marks; a later run
                   cuts the clip again when the approval no longer matches, art_bake.stale_clips)
   --calm          SECONDS (kind loop only): inside --first..--last, keep only the stretch of about that many seconds in which the
@@ -236,7 +241,7 @@ def pack(sizes, pad=2, max_w=2560):
             if x + w + pad > W: x = 0; y += shelf; shelf = 0
             at[i] = (x, y); x += w + pad; shelf = max(shelf, h + pad)
         H = y + shelf
-        score = (H > max_w, W * H)                # never taller than max_w if any width allows it (phones shrink very long pictures)
+        score = (H > max_w, H if H > max_w else 0, W * H)   # never taller than max_w if any width allows it (phones shrink very long pictures); if none does, the shortest (a one-column sheet of big pictures passes WebP's 16383 pixel limit, idlerate1)
         if best is None or score < best[0]: best = (score, (W, H, at))
     return best[1]
 
@@ -276,7 +281,7 @@ def main():
     ap.add_argument('--k', type=int, default=4); ap.add_argument('--fps', type=float, default=30)
     ap.add_argument('--stamp', default=''); ap.add_argument('--tag', default='clip0'); ap.add_argument('--quality', type=int, default=86); ap.add_argument('--sheet', default='')
     ap.add_argument('--key', default='soft', choices=['soft', 'exact']); ap.add_argument('--erase', default=''); ap.add_argument('--detach', default=''); ap.add_argument('--stand', default=''); ap.add_argument('--blend', default='')
-    ap.add_argument('--unshadow', action='store_true')
+    ap.add_argument('--unshadow', action='store_true'); ap.add_argument('--seq', default='')
     A = ap.parse_args()
     KEY = key_exact if A.key == 'exact' else key
     if A.unshadow: KEY0 = KEY; KEY = lambda a: KEY0(unshadow(a))
@@ -288,6 +293,7 @@ def main():
     if A.calm:
         if A.kind != 'loop': sys.exit('--calm is for kind loop only')
         A.first, A.last = calm_window(files, A.first, A.last, A.fps, A.calm); print(f'calm stretch: video frames {A.first} to {A.last}')
+    if A.seq and (A.kind != 'loop' or A.wrap or A.calm or A.pace): sys.exit('--seq is for kind loop only and replaces --wrap, --calm and --pace')
     if A.wrap:
         A.last = wrap_end(files, A.first, A.last); print(f'forward-only loop ends at video frame {A.last} (nearest the start picture)')
     segs = [(A.first, A.step, A.speed)] + sorted((int(a), int(b), float(c)) for a, b, c in (x.split(':') for x in A.pace.split(',') if x))
@@ -295,6 +301,9 @@ def main():
     picks, durs = [], []                         # each kept picture and how long it stays up, by the pace of its own part
     for j, (f0, st, sp) in enumerate(segs):
         for p in range(f0, (segs[j + 1][0] - 1 if j + 1 < len(segs) else A.last) + 1, st): picks.append(p); durs.append(st / A.fps * 1000 / sp)
+    if A.seq:                                    # idlerate1: the loop is the list in the file, repeated pictures included
+        sq = json.load(open(A.seq)); picks = [int(f) for f in sq['frames']]; durs = [float(m) for m in sq['ms']]
+        if not picks or len(picks) != len(durs) or min(picks) < 0 or max(picks) >= len(files) or min(durs) <= 0: sys.exit(f'--seq: frames and ms must be equal lists of real frames and positive times: {A.seq}')
     if A.kind == 'strike' and A.impact not in picks: sys.exit(f'impact frame {A.impact} is not one of the kept frames {picks}')
     if A.kind == 'guard':
         if A.rise_end not in picks or A.lower_start not in picks or not A.rise_end < A.lower_start: sys.exit(f'--rise-end and --lower-start must be kept frames, rise first: {picks}')
@@ -317,9 +326,11 @@ def main():
             al = fa + fb; rgb = (k[..., :3] * fa + st[..., :3] * fb) / np.maximum(al, 1e-6)
             k = np.dstack([np.clip(rgb, 0, 255).astype(np.uint8), np.clip(al * 255, 0, 255).astype(np.uint8)])
         return k
-    keyed = [prep(i) for i in picks]
+    uniq = sorted(set(picks)) if A.seq else picks        # --seq: each distinct frame is keyed and cut once
+    uid = [uniq.index(f) for f in picks] if A.seq else list(range(len(picks)))
+    keyed = [prep(i) for i in uniq]
     # The standing pose (first kept frame) sets height, feet line and middle.
-    ref = keyed[0]
+    ref = prep(A.first) if A.seq else keyed[0]
     if A.stand:                                  # --stand VIDEO:F: the standing outline comes from a frame of another video
         sv, sf = A.stand.rsplit(':', 1)
         rt = tempfile.mkdtemp()
@@ -338,7 +349,6 @@ def main():
     H = int(np.ceil((feet - ys.min()) / px_per_row)) + 1
     fw, fh = W * A.k, H * A.k
     x0 = mid - W * px_per_row / 2; y0 = feet - H * px_per_row
-    n = len(keyed)
     cells, feet_info = [], []
     for i, k in enumerate(keyed):
         im = Image.fromarray(k, 'RGBA').transform((fw, fh), Image.AFFINE,
@@ -349,7 +359,7 @@ def main():
         band = al[max(0, low - max(3, round(fh * .07))):low]
         cs = np.where(band.any(0))[0]
         feet_info.append([0, W * .5] if not len(cs) else [float(round(((cs.min() + cs.max()) / 2 - fw / 2) / A.k, 1)), float(round((cs.max() - cs.min() + 1) / A.k, 1))])
-    ii = picks.index(A.impact) if A.kind == 'strike' else 0
+    ii = picks.index(A.impact) if A.kind == 'strike' else 0   # (for a strike uid is the identity)
     al = np.asarray(cells[ii])[..., 3] > 100
     cs = np.where(al.any(0))[0]; lx = cs.min(); ly = np.where(al[:, lx:lx + 3 * A.k].any(1))[0]
     reach = [float(round((fw / 2 - lx) / A.k, 1)), float(round((fh - (ly.min() + ly.max()) / 2) / A.k, 1))]   # the leading point (fist) at the hit: rows left of the middle, rows above the feet
@@ -360,6 +370,7 @@ def main():
     sheet = Image.new('RGBA', (sw, sh), (0, 0, 0, 0))
     for c, b, (x, y) in zip(cells, boxes, at): sheet.paste(c.crop(b), (x, y))
     rects = [[x, y, b[2] - b[0], b[3] - b[1], b[0], b[1]] for b, (x, y) in zip(boxes, at)]
+    rects = [rects[u] for u in uid]; feet_info = [feet_info[u] for u in uid]; n = len(picks)    # one entry for every showing of a picture
     os.makedirs(f'{root}/art/clips', exist_ok=True); os.makedirs(f'{root}/data/clips', exist_ok=True)
     out = f'{root}/art/clips/{A.id}.webp'
     sheet.save(out, 'WEBP', quality=A.quality, method=6)
@@ -368,16 +379,16 @@ def main():
              dur=round(sum(durs)), kind=A.kind, impact=ii, reach=reach, feet=feet_info)
     if A.kind != 'strike': del D['impact'], D['reach']
     if A.kind == 'guard': D['rise'], D['lower'] = rise_i, lower_i   # the hold is pictures rise..lower-1 (engine/b3-clips.js b3cGuardFrame)
-    if A.wrap: D['wrap'] = 1                     # the game plays this loop forward only (engine/clips.js bclipLoopFrame): something falls or turns in it
+    if A.wrap or A.seq: D['wrap'] = 1            # the game plays this loop forward only (engine/clips.js bclipLoopFrame): something falls or turns in it
     # src carries its own cache tag: tools/tag_check.py reads it and bump_tags.py moves it when the picture changes
     key_id = A.id.replace('-', '_')
     with open(f'{root}/data/clips/{A.id}.js', 'w') as f:
         f.write("'use strict';\n// data/clips/%s.js: GENERATED by tools/clip-bake/bake_clip.py; do not hand-edit. Read by engine/clips.js.\n" % A.id)
-        f.write('// Source frames %d to %d of the video, every %d, %s, played at %sx.\n' % (A.first, A.last, A.step, 'impact at video frame %d' % A.impact if A.kind == 'strike' else 'kind guard: hold from video frame %d, lowering from %d' % (A.rise_end, A.lower_start) if A.kind == 'guard' else 'kind ' + A.kind, A.speed) + ('// Pace changes (video frame:step:speed): %s\n' % A.pace if A.pace else '') + ('// Loop plays forward only.\n' if A.wrap else '') + ('// Erased: a %s thing from video frame %d on (the game draws it as a stage object).\n' % (er_col, er_from) if A.erase else '') + ('// Baked from: %s\n' % A.stamp.replace('\n', ' ') if A.stamp else ''))
+        f.write(('// Source frames %d to %d of the video, in the order of the --seq list (each picture with its own time), kind loop.\n' % (A.first, A.last) if A.seq else '// Source frames %d to %d of the video, every %d, %s, played at %sx.\n' % (A.first, A.last, A.step, 'impact at video frame %d' % A.impact if A.kind == 'strike' else 'kind guard: hold from video frame %d, lowering from %d' % (A.rise_end, A.lower_start) if A.kind == 'guard' else 'kind ' + A.kind, A.speed)) + ('// Pace changes (video frame:step:speed): %s\n' % A.pace if A.pace else '') + ('// Loop plays forward only.\n' if A.wrap or A.seq else '') + ('// Loop built from %d distinct video frames shown %d times (--seq).\n' % (len(set(picks)), len(picks)) if A.seq else '') + ('// Erased: a %s thing from video frame %d on (the game draws it as a stage object).\n' % (er_col, er_from) if A.erase else '') + ('// Baked from: %s\n' % A.stamp.replace('\n', ' ') if A.stamp else ''))
         f.write('bclipDefine(%s,%s);\n' % (json.dumps(key_id), json.dumps(D, separators=(',', ':'))))
     print(key_id, 'frames', n, 'frame px', fw, fh, 'rows', W, H, 'sheet', sheet.size, 'in memory mb', round(sw * sh * 4 / 1e6, 1), '(as a grid %s)' % round(n * fw * fh * 4 / 1e6, 1), 'kb', os.path.getsize(out) // 1024, 'dur ms', D['dur'], 'kind', A.kind, 'impact ms', ms[ii], 'reach', reach)
     if A.sheet:                                  # a contact sheet on grey, for looking at the cutout: every full frame in a grid
-        cols = min(n, max(1, 2400 // fw)); bgc = Image.new('RGBA', (cols * fw, -(-n // cols) * fh), (96, 120, 96, 255))
+        nc = len(cells); cols = min(nc, max(1, 2400 // fw)); bgc = Image.new('RGBA', (cols * fw, -(-nc // cols) * fh), (96, 120, 96, 255))
         for i, c in enumerate(cells): bgc.alpha_composite(c, ((i % cols) * fw, (i // cols) * fh))
         bgc.convert('RGB').save(A.sheet)
 

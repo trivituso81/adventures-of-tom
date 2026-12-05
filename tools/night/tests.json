@@ -54,6 +54,12 @@
    "minutes": 2
   },
   {
+   "id": "idle_loop_test",
+   "cmd": "python3 -I tools/idle_loop_test.py",
+   "group": "g2",
+   "minutes": 1
+  },
+  {
    "id": "art-library__clip_lib_test",
    "cmd": "python3 -I tools/art-library/clip_lib_test.py",
    "group": "g1",

@@ -234,7 +234,7 @@ function b3cMemberFrame(u,vu,t,B) {
   const guard=b3cGuarding(u)?b3cGet(u.id,'guard'):null;
   if(guard) return bclipLoopFrame(guard,t*1000+u.slot*700);
   const I=b3cGet(u.id,'idle',9000);
-  return I?bclipLoopFrame(I,t*1000+u.slot*700):null;
+  return I?bclipLoopFrame(I,t*1000+(B3C_IDLE_SET[u.id]?0:u.slot*700)):null;   // idlerate1: the nine family idles are 20 s loops that already start each person at their own point (tools/idle_loop.py), so no slot shift on top
 }
 // A monster's clip picture right now, or null. Order: dying, a hit or slip playing, a move's clip, a wound-up hold, Flustered, the idle loop.
 function b3cFoeFrame(f,A,vu,t,hurtish) {
@@ -253,3 +253,4 @@ function b3cFoeClip(key,state) {
   if(A.cl&&B3P.t<A.cl.t0+A.cl.dur*.4) return true;
   A.cl={id:C.id,C,t0:B3P.t,dur:C.dur/1000}; return true;
 }
+const B3C_IDLE_SET={tom:1,tnb:1,rose:1,amy:1,olivia:1,grace:1,deedee:1,boppy:1,justin:1};   // idlerate1: whose idle loop carries its own offset (blinks and breaths of two people never line up)
