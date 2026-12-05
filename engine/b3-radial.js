@@ -3,16 +3,21 @@
 // Tom: "implement a new ability menu system laid out like the above, but using totally different graphics ... the abilities should be in a vertical
 // radial layout like in the screenshot, with the minor vibe abilities on the outside and main vibe abilities on the inside, each with a header ...
 // so i can view in battle lab."
-// Where it shows: Battle Lab fights Tom opens (cfg.lab and cfg.radial, set by b3LabGo) on a wide screen (Duo unfolded sideways, desktop), for the Moves list only. Story fights, the Combo and
-// Items lists, a free Skill's list and the upright and short screens keep the storybook list (engine/b3-book.js b3RenderList), which hands over here.
+// Where it shows: Battle Lab fights Tom opens (cfg.lab and cfg.radial, set by b3LabGo) on a wide screen (Duo unfolded sideways, desktop), for the command menu
+// (Moves, Combo, Items, Guard, Escape, as one column of pills: radialmenu2) and the Moves list. Story fights, the Combo and Items lists, a free Skill's list and the
+// upright and short screens keep the storybook list (engine/b3-book.js b3RenderList), which hands over here.
 // Layout, in design pixels of #b3-bar: two curved columns of pills directly LEFT of the acting member, bowed around them (the middle pill farthest out,
 // as in Tom's screenshot). Inner column: the Main Vibe (its Basic, its Skills, the Rank locks). Outer column: the Minor Vibe(s); Pick-Me-Up sits at the
 // foot of the outer column, or of the inner one when there is no Minor Vibe. Each column has a header (the Vibe's icon, name, Rank title, Rank stars).
-// Over them the turn title; under the acting member Tom's halo. Tap a pill to focus it (the ability card opens beside the columns); tap it again to use it.
+// The turn title sits left of the Main Vibe header, level with the Vibe's name, with Back under it; under the acting member Tom's halo.
+// radialmenu2 (Tom 12-05 03:03): one tap on a pill uses the move; tap and hold (B3RAD_HOLD ms) opens the ability card directly left of that pill. The card stays
+// open after the finger lifts (so its Overpep box can be tapped) until a move is used or the card is tapped. A move used with one tap aims at the monster tapped
+// before it (B3.look) when it can reach it, else at the usual pick (b3AimDefault).
 // Graphics: art/ui/radial/ (cut from Tom's pictures in art/raw/ui-radial/ by tools/radial/cut_assets.py). Every rule and number comes from the deck
 // (B3.deck, engine/b3-deck.js) and the preview (b3Preview); nothing here changes a rule.
 
-const B3RAD={PW:196,PH:48,GAP:6,CG:28,R:430,HH:52,TT:40,CARD:212};   // pill width and height, gap between pills, gap between columns, the bow's radius, header and title heights, card width
+const B3RAD={PW:196,PH:48,GAP:6,CG:28,R:430,HH:52,TT:40,CARD:212,peek:null,hold:null,swallow:false};
+const B3RAD_HOLD=420;   // how long a press must last to open the ability card instead of using the move   // pill width and height, gap between pills, gap between columns, the bow's radius, header and title heights, card width
 const B3R_ART='art/ui/radial/';
 const B3R_V='radialmenu1';
 // The flavor icons from Tom's collection; a support move that heals shows the green cross instead of the heart
@@ -20,7 +25,7 @@ const B3R_FL={clobber:'fl-clobber',sizzle:'fl-sizzle',drench:'fl-drench',razzle:
 const B3R_TGT={foe:'One foe',ally:'One family member',family:'One family member',self:'Self',random_foes:'Random foes',all_foes:'All foes',ko_ally:'A knocked-out member',
   adjacent_allies:'The members beside',field:'The whole field',ally_pair:'Two family members',family_or_ko:'One family member',foe_row:'Enemy row',either:'Anyone',foe_front:'Front row',whole_family:'Whole family'};
 const B3R_W={main:'Main Vibe',minor:'Minor Vibe',any:'Anytime',locked:'Unlocks at Rank {n}',trig:'Triggers',on:'on',over:'Overpep Upgrade',overOn:'Overpep is ON',
-  tapAgain:'Tap again to use',composure:'−{n} Composure',rec:'{n}t Rec'};
+  tapUse:'Tap the move to use it',composure:'−{n} Composure',rec:'{n}t Rec'};
 
 const b3rSent=t=>{ t=String(t||''); t=t[0]?t[0].toUpperCase()+t.slice(1):t; return /[.!?]$/.test(t)?t:t+'.'; };
 const b3rImg=f=>B3R_ART+f+'.webp?v='+B3R_V;
@@ -33,17 +38,48 @@ function b3rIcons(x) {
 // Wanted on this render? (b3RenderList asks before drawing its own list.)
 function b3RadWant(g) {
   if(!g||g.mode!=='wide'||!B3SB.on||!B3.F||!B3.cfg||!B3.cfg.lab||!B3.cfg.radial) return false;
-  if(!B3.active||battle.state!=='command'||B3.ui!=='deck'||!B3.actor||B3.menu!=='moves') return false;
+  if(!B3.active||battle.state!=='command'||B3.ui!=='deck'||!B3.actor||(B3.menu!=='moves'&&B3.menu!=='cmd')) return false;
   if(b3Granted()===B3.actor) return false;   // a free Skill's list keeps the storybook list
   try { if(localStorage.getItem('aot-b3-radial')==='off') return false; } catch(e) {}
   return true;
 }
 function b3RadEl() {
   let el=$('b3-rad'); const bar=$('b3-bar'); if(!bar) return null;
-  if(!el) { el=document.createElement('div'); el.id='b3-rad'; bar.appendChild(el); }
+  if(!el) { el=document.createElement('div'); el.id='b3-rad'; bar.appendChild(el); b3rWireHold(el); b3rPreload(); }
   return el;
 }
-function b3RadHide() { const el=$('b3-rad'); if(el&&el.innerHTML) { el.innerHTML=''; el.className=''; } B3RAD.shownFor=null; }
+function b3RadHide() { const el=$('b3-rad'); if(el&&el.innerHTML) { el.innerHTML=''; el.className=''; } B3RAD.shownFor=null; B3RAD.peek=null; }
+// Every graphic of the menu is asked for once, when the menu is first made, so no pill or card is drawn before its picture has arrived.
+const B3R_FILES=['pill-gold','pill-gold-1','pill-dark','pill-dark-1','pill-green','pill-green-1','halo','arc-a','arc-b','arc-small','star-on','star-off',
+  'card-frame','card-well','card-badge','card-divider','card-gold','card-over','card-bolt','fl-clobber','fl-sizzle','fl-drench','fl-razzle','fl-racket','fl-support','fl-heal'];
+function b3rPreload() { B3RAD.pre=B3R_FILES.map(f=>{ const im=new Image(); im.src=b3rImg(f); return im; }); }
+// Tap and hold: a press on a move pill that lasts B3RAD_HOLD ms (and does not slide away) opens its card; the click that follows that press is swallowed.
+function b3rWireHold(el) {
+  const stop=()=>{ const H=B3RAD.hold; if(H) clearTimeout(H.t); B3RAD.hold=null; };
+  el.addEventListener('pointerdown',e=>{ B3RAD.swallow=false; stop(); const p=e.target.closest('.rp[data-i]'); if(!p) return; const i=Number(p.dataset.i);
+    B3RAD.hold={i,x:e.clientX,y:e.clientY,t:setTimeout(()=>{ B3RAD.hold=null; B3RAD.swallow=true; b3RadPeek(i); },B3RAD_HOLD)}; });
+  el.addEventListener('pointermove',e=>{ const H=B3RAD.hold; if(H&&Math.hypot(e.clientX-H.x,e.clientY-H.y)>12) stop(); });
+  el.addEventListener('pointerup',stop); el.addEventListener('pointercancel',stop);
+  el.addEventListener('contextmenu',e=>{ if(e.target.closest('.rp')) e.preventDefault(); });
+}
+// Open the card of move i (it is highlighted, so the aim ring shows where it would land).
+function b3RadPeek(i) {
+  if(!B3.active||battle.state!=='command'||B3.ui!=='deck'||!B3.deck[i]) return;
+  B3RAD.peek=i; if(B3.sel!==i) b3Select(i); else b3Render();
+}
+// One tap on a move pill: use it. Aimed at the monster tapped before, when the move can reach it.
+function b3RadTap(i) {
+  if(B3RAD.swallow) { B3RAD.swallow=false; return; }
+  if(!B3.active||battle.state!=='command'||B3.ui!=='deck'||!B3.deck[i]) return;
+  const look=B3.look; B3RAD.peek=null;
+  if(B3.sel!==i) {
+    b3Select(i);
+    if(look) { const os=B3.deck[i].opts||[]; let k=os.findIndex(o=>o.units[0]&&o.units[0].key===look); if(k<0) k=os.findIndex(o=>o.units.some(t=>t.key===look)); if(k>=0&&!os[k].no) B3.aimK=os[k].key; }
+  }
+  b3Use();
+}
+// Tapping the open card (not its Overpep box) closes it.
+function b3RadCloseCard() { if(B3RAD.peek==null) return; B3RAD.peek=null; b3Sfx('move'); b3Render(); }
 
 // The columns: [{side:'inner'|'outer', head:{vid,v,rank}|null, rows:[{i,x}|{lock:n}]}]
 function b3rColumns(u) {
@@ -114,14 +150,24 @@ function b3rCard(x,u,have,cols) {
     +'<span class="cb '+c.cls+'"><b>'+btEsc(c.n)+'</b>'+(c.word===''?'':'<i>'+btEsc(B3_FORECAST.pepWord)+'</i>')+'</span></div>'
     +'<img class="cdv" src="'+b3rImg('card-divider')+'" alt="">'
     +'<p class="cd">'+btEsc(desc)+'</p>'+why+trig+ov
-    +(x.can.ok?'<p class="rtap">'+btEsc(B3R_W.tapAgain)+'</p>':'')+'</div>';
+    +(x.can.ok?'<p class="rtap">'+btEsc(B3R_W.tapUse)+'</p>':'')+'</div>';
+}
+
+// The command menu as one column of pills (radialmenu2, Tom 12-05 03:04: "the initial menu ... should be done in the same style as the ability's page"):
+// the command's own icon in the well, its word, the reason under it when it cannot be used now, and a chevron in the cap.
+function b3rCmdPill(k,i) {
+  const W=B3_FORECAST,st=b3CmdState(k),hi=B3.cmdSel===i&&B3.keys,rc=b3pOn()?(b3Rec()||null):null,recK=rc?(String(rc.skill).indexOf('ruckus:')===0?'combo':'moves'):null;
+  const sub=!st.ok?'<i class="why">'+btEsc(b3rSent(st.why))+'</i>':recK===k?'<i class="why rec">'+btEsc(W.recTag)+'</i>':'';
+  return '<div class="rp one cmd k-'+k+' '+(st.ok?'gold':'dark poor')+(hi?' hi':'')+'" data-cmd="'+k+'" role="button"'+(st.ok?'':' aria-disabled="true"')+' aria-label="'+btEsc(W.cmd[k])+'">'
+    +'<span class="wl"><span class="ci">'+B3_CMD_ICON[k]+'</span></span><span class="nm"><b>'+btEsc(W.cmd[k])+'</b>'+sub+'</span><span class="cp"><b class="chev">›</b></span></div>';
 }
 
 function b3RenderRadial(g) {
   const el=b3RadEl(); if(!el) return;
   const u=B3.actor,fa=b3StoryFamBoxes(g)[u.key]; if(!fa) { b3RadHide(); return; }
-  const v=B3.view&&B3.view.u[u.key],have=v?v.pep:u.pep,pv=B3.pvNow,os=b3AimOpt(),af=os?os.units.filter(t=>t.side==='foe'):[];
-  const cols=b3rColumns(u),P=B3RAD;
+  const cmd=B3.menu==='cmd',fresh=B3RAD.shownFor!==u.key+(cmd?':cmd':':moves'); if(fresh) B3RAD.peek=null;
+  const v=B3.view&&B3.view.u[u.key],have=v?v.pep:u.pep,pv=B3.pvNow,os=cmd?null:b3AimOpt(),af=os?os.units.filter(t=>t.side==='foe'):[];
+  const cols=cmd?[{side:'inner',head:null,rows:B3_CMD.map((k,i)=>({cmd:k,ci:i}))}]:b3rColumns(u),P=B3RAD;
   const top=g.TB+P.TT+4,bottom=g.cards.y-8,cy=Math.max(top+P.HH+120,Math.min(bottom-120,fa.y+fa.h*.42));
   const xr0=fa.x-30;   // the inner column's right edge at the bow's middle
   let h='<div class="halo" style="left:'+(fa.cx-fa.w*1.05)+'px;top:'+(fa.feet-fa.w*.42)+'px;width:'+(fa.w*2.1)+'px;height:'+(fa.w*.84)+'px"></div>';
@@ -143,18 +189,37 @@ function b3RenderRadial(g) {
   // headers and pills
   lay.forEach(L=>{ const f=L.rows[0];
     if(L.C.head) h+='<div class="hdw" style="left:'+(f.x-14)+'px;top:'+(L.y0-P.HH)+'px;width:'+(P.PW+28)+'px">'+b3rHead(L.C.head)+'</div>';
-    L.rows.forEach(o=>{ h+='<div class="rpw" style="left:'+o.x+'px;top:'+o.y+'px;width:'+P.PW+'px;height:'+P.PH+'px">'+b3rPill(o.r,have,af,pv,u)+'</div>'; }); });
-  // the turn title, over the columns, ending at the inner column's right edge
-  const allX=lay.flatMap(L=>L.rows.map(o=>o.x)),left=Math.min(...allX),hy=Math.min(...lay.map(L=>L.y0-P.HH));
+    L.rows.forEach(o=>{ h+='<div class="rpw" style="left:'+o.x+'px;top:'+o.y+'px;width:'+P.PW+'px;height:'+P.PH+'px">'+(o.r.cmd?b3rCmdPill(o.r.cmd,o.r.ci):b3rPill(o.r,have,af,pv,u))+'</div>'; }); });
+  // the turn title, left of the Main Vibe header and level with the Vibe's name (Tom 12-05 03:02); Back under it. Placed after render (b3rPlaceTitle).
   const ttl=bxW(B3_FORECAST.turnOf,{n:u.name});
-  h+='<div class="tt" style="left:'+left+'px;width:'+(xr0-left)+'px;top:'+(hy-P.TT)+'px"><span data-t="'+btEsc(ttl)+'">'+btEsc(ttl)+'</span></div>';
-  h+='<button type="button" class="bk" data-back="1" style="left:'+(xr0-64)+'px;top:'+(hy-P.TT-26)+'px">‹ '+btEsc(B3_FORECAST.back)+'</button>';
-  // the focused move's card, left of the columns, level with its pill
-  const sel=B3.deck[B3.sel],hiO=lay.flatMap(L=>L.rows).find(o=>!o.r.lock&&o.r.i===B3.sel);
-  if(sel&&hiO&&sel.S) h+='<div class="rcw" data-cy="'+(hiO.y+P.PH/2)+'" style="left:'+Math.max(6,left-P.CARD-14)+'px;top:'+top+'px;width:'+P.CARD+'px">'+b3rCard(sel,u,have,cols)+'</div>';
-  const fresh=B3RAD.shownFor!==u.key; B3RAD.shownFor=u.key;
-  el.innerHTML=h; el.className='on'+(fresh?' in':'');
+  h+='<div class="tt"><span data-t="'+btEsc(ttl)+'">'+btEsc(ttl)+'</span></div>';
+  if(!cmd) h+='<button type="button" class="bk" data-back="1">‹ '+btEsc(B3_FORECAST.back)+'</button>';
+  // the ability card: after a tap and hold (or while the keys move the highlight), directly left of that move's pill
+  const sel=B3.deck[B3.sel],hiO=cmd?null:lay.flatMap(L=>L.rows).find(o=>!o.r.lock&&o.r.i===B3.sel),showCard=!cmd&&sel&&sel.S&&hiO&&(B3RAD.peek===B3.sel||B3.keys);
+  if(showCard) h+='<div class="rcw" data-cy="'+(hiO.y+P.PH/2)+'" style="left:'+Math.max(6,hiO.x-P.CARD-12)+'px;top:'+top+'px;width:'+P.CARD+'px">'+b3rCard(sel,u,have,cols)+'</div>';
+  B3RAD.shownFor=u.key+(cmd?':cmd':':moves');
+  el.innerHTML=h; el.className='on'+(fresh?' in':'')+(cmd?' cmdm':'');
+  b3rPlaceTitle(el,lay,P,g);
   // the card: centred on its pill, kept between the turn bar and the party cards
   const cw=el.querySelector('.rcw');
   if(cw) { const ch=cw.offsetHeight,want=Number(cw.dataset.cy)-ch/2; cw.style.top=Math.max(g.TB+4,Math.min(g.cards.y-8-ch,want))+'px'; }
+}
+
+// The turn title's right edge is 10 px left of the Main Vibe header, its middle level with the middle of the Vibe's name (the command menu, which has no
+// header: left of its first pill, level with it); Back sits under the title, right-aligned with it. Measured after render (the name may wrap). If the title
+// and Back would run into the Minor Vibe header, they move up above that header instead.
+function b3rPlaceTitle(el,lay,P,g) {
+  const tt=el.querySelector('.tt'),bk=el.querySelector('.bk'),hds=el.querySelectorAll('.hdw'); if(!tt) return;
+  const L0=lay[0],f=L0.rows[0],ih=L0.C.head?hds[0]:null;
+  let rx,cy;
+  if(ih) { const hy=L0.y0-P.HH,hd=ih.querySelector('.hd'),nm=ih.querySelector('.ht b'); rx=f.x-14-10; cy=hy+P.HH/2; if(hd&&nm) cy=hy+hd.offsetTop+nm.offsetTop+nm.offsetHeight/2; }
+  else { rx=f.x-12; cy=f.y+P.PH/2; }
+  const th=tt.offsetHeight,tw=tt.offsetWidth,bh=bk?bk.offsetHeight:0,bw=bk?bk.offsetWidth:0,gap=bk?6:0;
+  let ty=cy-th/2;
+  const oh=lay[1]&&lay[1].C.head?{x:lay[1].rows[0].x-14,y:lay[1].y0-P.HH,w:P.PW+28,h:P.HH}:null;
+  const hits=t=>oh&&rx-Math.max(tw,bw)<oh.x+oh.w&&rx>oh.x&&t<oh.y+oh.h&&t+th+gap+bh>oh.y;
+  if(hits(ty)) ty=oh.y-th-gap-bh-6;
+  ty=Math.max(g.TB+4,ty);
+  Object.assign(tt.style,{left:(rx-tw)+'px',top:ty+'px'});
+  if(bk) Object.assign(bk.style,{left:(rx-bw)+'px',top:(ty+th+gap)+'px'});
 }

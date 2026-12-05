@@ -277,17 +277,18 @@ const b3UnitAt=(cx,cy)=>{ const q=btCanvasPt(cx,cy); if(!q||!q.inside) return nu
     if(battle.state!=='command'||B3.ui!=='deck') return;
     if(e.target.closest('[data-close]')) { b3Back(); return; }
     // battlecmd1: the command ribbons, the list's Back tag and Run away?
-    const cm=e.target.closest('#b3-list [data-cmd]'); if(cm) { b3CmdPick(cm.dataset.cmd); return; }
+    const cm=e.target.closest('#b3-list [data-cmd],#b3-rad [data-cmd]'); if(cm) { b3CmdPick(cm.dataset.cmd); return; }
     if(e.target.closest('#b3-list [data-back]')) { b3CmdBack(); return; }
     const rn=e.target.closest('#b3-run [data-run]'); if(rn) { if(rn.dataset.run==='go') b3RunAway(); else b3CmdBack(); return; }
-    if(B3.menu==='run'||B3.menu==='cmd') { if(e.target.closest('#b3-list,#b3-run')) return; }
+    if(B3.menu==='run'||B3.menu==='cmd') { if(e.target.closest('#b3-list,#b3-run,#b3-rad')) return; }
     const sh=e.target.closest('[data-sheet]'); if(sh) { b3OpenSheet(sh.dataset.sheet); return; }
     if(e.target.closest('#b3-sheet')) return;
     if(e.target.closest('#b3-list [data-pen]')) { e.stopPropagation(); blSwitchTab(); return; }   // v12ledger: the MAIN / MINOR pennant
     const ovp=e.target.closest('#b3-list [data-over]'); if(ovp) { e.stopPropagation(); b3OverToggle(); return; }
     if(e.target.closest('#b3-rad [data-back]')) { b3CmdBack(); return; }   // radialmenu1 (engine/b3-radial.js)
     const rov=e.target.closest('#b3-rad [data-over]'); if(rov) { e.stopPropagation(); b3OverToggle(); return; }
-    const rmv=e.target.closest('#b3-rad [data-i]'); if(rmv) { b3Pick(Number(rmv.dataset.i)); return; }
+    const rmv=e.target.closest('#b3-rad [data-i]'); if(rmv) { b3RadTap(Number(rmv.dataset.i)); return; }   // radialmenu2: one tap uses the move (tap and hold opens its card)
+    if(e.target.closest('#b3-rad .rcw')) { b3RadCloseCard(); return; }
     const mv=e.target.closest('#b3-list [data-i]'); if(mv) { b3Pick(Number(mv.dataset.i)); return; }
     const pc=e.target.closest('#b3-cards .pc[data-i]'); if(pc) { b3TapUnit(B3.F.party[Number(pc.dataset.i)]); return; }
     const ck=e.target.closest('#b3-combo [data-i]'); if(ck) { b3Pick(Number(ck.dataset.i)); return; }

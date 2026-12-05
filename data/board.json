@@ -17191,11 +17191,11 @@
    "changed": "2026-12-05",
    "blocks": [],
    "first": "Nothing: build radialmenu1 is pushed.",
-   "next": "On the Duo unfolded, held sideways (or the desktop): open the game, tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. On each family member's turn tap Moves. Look at: the two curved columns left of the member (Minor Vibe outside, Main Vibe inside) with their headers and your new Vibe icons, the pills (gold, dark and green caps), and the ability card that opens when you tap a pill once (tap it again to use the move). Judge look and feel only; Claude tested the yes or no facts. Tap All good, or Something is wrong and say what to change.",
+   "next": "On the Duo unfolded, held sideways (or the desktop): open the game, tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. Each turn opens with the first menu as pills (Moves, Combo, Items, Guard, Escape); tap Moves. Look at: the turn title left of the Main Vibe header with Back under it, the two curved columns (Minor Vibe outside, Main Vibe inside) with your new Vibe icons, and the pills. One tap on a move uses it; press and hold a move to open its card on its left (tap a monster first to choose who the move goes to). Judge look and feel only; Claude tested the yes or no facts. Tap All good, or Something is wrong and say what to change.",
    "steps": [
     "Duo unfolded sideways or desktop: RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1.",
-    "On each turn tap Moves and look at the radial menu.",
-    "Tap a pill once to see its ability card, tap it again to use it.",
+    "Each turn: look at the first menu as pills, then tap Moves.",
+    "Press and hold a move to see its card; one tap uses a move.",
     "Tap All good, or Something is wrong with what to change."
    ],
    "chat": {
@@ -17206,6 +17206,10 @@
     {
      "d": "2026-12-05",
      "t": "Added by radialmenu1: your look at the new radial ability menu built from your graphics."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "radialmenu2: what to look at now includes the new title spot, one-tap use, tap and hold for the card, and the first menu as pills."
     }
    ]
   },
@@ -17242,8 +17246,8 @@
    "lane": "claude",
    "col": "prog",
    "theme": "Battle System",
-   "title": "Radial menu: title spot, one-tap use, hold for card, command pills",
-   "next": "Move the turn title left of the Main Vibe header with Back under it, one tap uses a move, tap and hold opens the card left of the pill, and the command menu as pills.",
+   "title": "Radial menu: title spot, one-tap use, command pills",
+   "next": "Shipped radialmenu2: the turn title sits left of the Main Vibe header with a bigger Back under it, one tap uses a move, tap and hold opens the ability card left of the pill, and the first menu (Moves, Combo, Items, Guard, Escape) is pills in the same style. Waiting on Tom's look: card t-radialplay.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -17276,8 +17280,13 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Built radialmenu2: the three changes in engine/b3-radial.js and b3-radial.css (tap handling in engine/b3-deck.js). tools/radial_test.py passes (new checks R7 and R8)."
     }
-   ]
+   ],
+   "after": "t-radialplay"
   },
   {
    "id": "t-svc-voice-gen",

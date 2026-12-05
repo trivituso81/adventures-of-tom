@@ -322,8 +322,8 @@ function b3RenderList() {
   b3ListHome(g);
   app.classList.toggle('rose',b3pOn());
   if(!cmd||B3.menu==='run') { el.classList.remove('show'); el.style.display='none'; BL.shown=false; return; }
+  if(typeof b3RadWant==='function'&&b3RadWant(g)) { el.classList.remove('show'); el.style.display='none'; BL.shown=false; b3RenderRadial(g); return; }   // radialmenu1 and radialmenu2: the Moves list and the command menu of Battle Lab fights on a wide screen (engine/b3-radial.js)
   if(B3.menu==='cmd') { b3PlaceCmd(el,g,wide,up); return; }   // battlecmd1: the command ribbons (engine/b3-command.js)
-  if(typeof b3RadWant==='function'&&b3RadWant(g)) { el.classList.remove('show'); el.style.display='none'; BL.shown=false; b3RenderRadial(g); return; }   // radialmenu1: Battle Lab fights on a wide screen (engine/b3-radial.js)
   const u=B3.actor,v=B3.view.u[u.key],have=v?v.pep:u.pep,det=b3Details(),W=B3_FORECAST,free=b3Granted()===u,rose=b3pOn(),side=wide?'rib':false;
   const pv=B3.pvNow,os=b3AimOpt(),af=os?os.units.filter(t=>t.side==='foe'):[],rec=rose?(b3Rec()||null):null;
   const partner=blPartner(u),names={a:u.name,p:partner};
