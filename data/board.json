@@ -58,6 +58,44 @@
  ],
  "cards": [
   {
+   "id": "c-radialfix3",
+   "tag": "radialfix3",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "fix": true,
+   "title": "Radial menu: Tom's third QA notes",
+   "next": "Fixing Tom's third round of QA notes on the radial menu.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "reports": [
+    {
+     "d": "2026-12-05",
+     "t": "Vibe emblem background and the Vibe name plate's border should be the tile's inside colour (not beige); stars filled by the Vibe's real rank (5 filled at rank 5); Back icon about 10% smaller in its frame; Overpep word slightly smaller (too close to the left edge); remove the gold halo around Reserve Card Flex and use that glow on the Overpep cards instead of their current one."
+    }
+   ],
+   "prompt": {
+    "what": "Fix Tom's third round of QA notes on the radial menu.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: a look Tom judges by taste)",
+    "effort": "low (known small edits)",
+    "text": "Read CLAUDE.md, then card c-radialfix3 in data/board.json (reports has Tom's notes) and engine/b3-radial.js. Fix each note, run tools/radial_test.py and tools/smoke.py, ship radialfix3. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "\"The background of the vibe icon and also the border color of the vibe name\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 15:48): Vibe emblem background and the Vibe name plate's border should be the tile's inside colour (not beige); stars filled by the Vibe's real rank (5 filled at rank 5); Back icon about 10% smaller in its frame; Overpep word slightly smaller (too close to the left edge); remove the gold halo around Reserve Card Flex and use that glow on the Overpep cards instead of their current one."
+    }
+   ]
+  },
+  {
    "id": "c-radialfix2",
    "tag": "radialfix2",
    "lane": "claude",
