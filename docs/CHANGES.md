@@ -1,3 +1,7 @@
+## studiobatch1j (2026-12-04): Tom passed batch 1's clips and the matte button is ready
+
+Card c-studiobatch1, part j. Tom (12-04 23:01): "looks good to me". `data/studio-requests.json` batch `batch-01` has jobs 26 to 32 (Bria background removal on the seven clips, whole clip, transparent WebM) and Tom card `t-studiobatch1matte` has the button. Board and request file only; nothing paid, nothing in the game changed (full test skipped under the rule for such pushes).
+
 ## studiobatch1i (2026-12-04): batch 1's seven clips were made, measured and put into one preview video per move
 
 Card c-studiobatch1, part i. Tom tapped Make the clips on t-studiobatch1clips (jobs 10 to 16, $0.91 booked, an estimate; each clip ran 1.625 s). I extracted every frame: first and last frames match their pictures (outline overlap 0.95), feet rows hold within 2 px, background flat, joins 0.957 to 0.963. Looked at: every clip reaches its pose and holds still; flags are eyes closed mid-motion in three clips, a wave-like swing in sds-slide and a thumb-out hand mid-way in mmt-lower. Three previews at the planned speeds went to Tom. Record: `claude/studio/batch-01.md` section 2. Docs only; nothing paid beyond the tap, nothing in the game changed (full test skipped under the rule for docs-only pushes).

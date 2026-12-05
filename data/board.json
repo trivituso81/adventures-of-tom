@@ -14814,7 +14814,7 @@
     "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
     "opening": "pasted by Tom from the board"
    },
-   "after": "t-studiobatch1clips",
+   "after": "t-studiobatch1matte",
    "prompt": {
     "what": "Makes the three remaining Frequent Flier moves of batch 1 by the studio steps through the API: plan page, pictures, clips, matte, hand-off. Tom approves the plan and taps one button per step.",
     "before": [
@@ -14901,6 +14901,10 @@
     {
      "d": "2026-12-04",
      "t": "Part shipped as studiobatch1i: batch 1's seven clips were made, measured and put into one preview video per move"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom passed the clip previews (\"looks good to me\"). Step 4: matte jobs 26 to 32 written; Tom card t-studiobatch1matte created."
     }
    ]
   },
@@ -17490,6 +17494,45 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "t-studiobatch1matte",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "title": "Batch 1 matte: cut Tom out of the 7 clips",
+   "next": "Tap the one button on this card, 'About $1.61: Cut out the clips (7 clips)', then tap it again to confirm (at most $2.41). The studio-gen Action cuts the seven clips out in about 10 minutes and closes this card by itself, then c-studiobatch1 repairs the cutouts, makes the hold and mouth pictures and hands the three moves off for wiring. Nothing to copy or paste.",
+   "steps": [
+    "Open this card on the board and find the button 'About $1.61: Cut out the clips (7 clips)'.",
+    "Tap it once. It changes to 'Tap again to confirm'.",
+    "Tap it again within 4 seconds. The button says 'Asked...' and then 'Making...'.",
+    "Nothing more. The card closes by itself when all seven are cut out."
+   ],
+   "blocks": [
+    "c-studiobatch1"
+   ],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "Tap Cut out the clips on the card, twice"
+   },
+   "studio": {
+    "batch": "batch-01",
+    "steps": [
+     "matte"
+    ],
+    "cap": 2.41,
+    "done_when_made": true,
+    "want": false
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Made by studiobatch1j. Tom passed the clip previews (23:01: \"looks good to me\"). Matte step: Bria background removal on all seven clips, whole clip, transparent, WebM with alpha."
+    }
+   ]
   }
  ],
  "sessions": [

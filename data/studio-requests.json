@@ -419,6 +419,90 @@
      "prompt": "Mouth open in a relaxed oval, as if mid-word. Nothing else. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
      "est": 0.04,
      "max": 0.04
+    },
+    {
+     "n": 26,
+     "step": "matte",
+     "name": "studio-tom-sds-open-matte",
+     "rev": 1,
+     "source": {
+      "job": 10
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 27,
+     "step": "matte",
+     "name": "studio-tom-sds-slide-matte",
+     "rev": 1,
+     "source": {
+      "job": 11
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 28,
+     "step": "matte",
+     "name": "studio-tom-fcx-ahem-matte",
+     "rev": 1,
+     "source": {
+      "job": 12
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 29,
+     "step": "matte",
+     "name": "studio-tom-fcx-cross-matte",
+     "rev": 1,
+     "source": {
+      "job": 13
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 30,
+     "step": "matte",
+     "name": "studio-tom-fcx-settle-matte",
+     "rev": 1,
+     "source": {
+      "job": 14
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 31,
+     "step": "matte",
+     "name": "studio-tom-mmt-out-matte",
+     "rev": 1,
+     "source": {
+      "job": 15
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 32,
+     "step": "matte",
+     "name": "studio-tom-mmt-lower-matte",
+     "rev": 1,
+     "source": {
+      "job": 16
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
     }
    ]
   }
