@@ -17258,6 +17258,45 @@
     "fight": "new",
     "i": 2
    }
+  },
+  {
+   "id": "c-radialmenu2",
+   "tag": "radialmenu2",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "title": "Radial menu: title spot, one-tap use, hold for card, command pills",
+   "next": "Move the turn title left of the Main Vibe header with Back under it, one tap uses a move, tap and hold opens the card left of the pill, and the command menu as pills.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "prompt": {
+    "what": "Tom's three changes to the radial ability menu in the Battle Lab.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: a look Tom judges by taste)",
+    "effort": "medium (the steps are known and the piece is small)",
+    "text": "Read CLAUDE.md, then card c-radialmenu2 in data/board.json (history has Tom's words) and engine/b3-radial.js. Make the three changes, run tools/radial_test.py and tools/smoke.py, ship radialmenu2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "\"Put Tom's turn, whoever's turning this directly to the left of their main vibe name\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 03:02): Put Tom's turn, whoever's turning this directly to the left of their main vibe name, so it's like aligned in the same way, and then move the back button below the Tom's turn text and make the back button just slightly bigger"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 03:03): Instead of having to tap on an ability twice to use it, tapping on it once will use it. tapping and holding will show the informational window that you're currently showing after the first tap and the informational window should always be shown to the left of the ability being tapped and held"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 03:04): the initial menu that is displayed with abilities, combos, etc., should be done in the same style as the ability's page, so each of those menu items should be a pill in the same style with icons, just transpose everything as best you can"
+    }
+   ]
   }
  ],
  "sessions": [
