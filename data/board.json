@@ -23245,18 +23245,6 @@
    "cards": [
     "c-idea-savedportraits"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukD2m7YJcoTDgoPfND7",
-   "title": "No painted frames in battle for Tom, Grace, Rose, Deedee",
-   "first": "2026-11-21T09:34:32-08:00",
-   "last": "2026-11-21T10:35:21-08:00",
-   "tags": [
-    "idea-tomgrace"
-   ],
-   "cards": [
-    "c-idea-tomgrace"
-   ]
   }
  ],
  "seen": {
@@ -23406,8 +23394,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "69273572dcd1f9b87935e055ae508e11f1d5bcb6",
- "synced_at": "2026-12-05T10:34:36+00:00",
+ "synced": "8b9b4fc272c99f8a1edf3f9743370db0b5806721",
+ "synced_at": "2026-12-05T10:35:45+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
