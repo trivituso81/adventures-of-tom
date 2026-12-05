@@ -15977,7 +15977,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Wire Tom's Flight Canceled (7 s)",
-   "next": "Waits on your card t-flightcancelart. The podium and the CANCELED board pictures are made (QA 15 of 15 and 14 of 15) but not approved: open that card, press Open the podium and the CANCELED board, look at both, Approve or Reject each. The move itself is built and tested (flightcancel1a). When both are approved, a session confirms the art-bake Action baked them to data/stage/, looks at the move in a bench fight with the real pictures, ships flightcancel1 and hands you t-flightcancelplay. Nothing was paid by this session.",
+   "next": "Shipped as flightcancel1: Flight Canceled plays with its real podium and CANCELED board (7.000 s, seen in the preview and a real fight in portrait and landscape). Tom's play card t-flightcancelplay is next.",
    "created": "2026-12-04",
    "changed": "2026-12-05",
    "blocks": [
@@ -16474,7 +16474,7 @@
    "where": "phone",
    "title": "Play Flight Canceled in the Battle Guide",
    "first": "Wait until card c-flightcancel1 has shipped (this card then moves to Up next by itself).",
-   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says flightcancel1 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Flight Canceled, press Whole move, Play at 1x. To see the damage and the monsters pulled forward, tap See it in a fight on the same page and use the move on Tom's turn. Look at: (1) the cancel X: Tom's crossed arms land hard and the split-flap board flips to CANCELED; (2) the podium slides in at the start and out at the end and the board stays put until the line; (3) the line Your flight is canceled. Enjoy the terminal. (computer voice until you record it), with the mouth moving and ending closed, and the boom on the last word as a shout wave, with the monsters knocked back; (4) his smug face while he holds the pose; (5) the recovery: no jump, ending on his idle; (6) the whole move feels like 7 seconds. Then tap All good, or Something is wrong and say which part. Second question, answer it in this card's note: do you want the line worded differently? The current words are a draft from the session, not yours.",
+   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says flightcancel1 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Flight Canceled, press Whole move, Play at 1x. To see the damage and the monsters pulled forward, tap See it in a fight on the same page and use the move on Tom's turn. Look at: (1) the cancel X: Tom's crossed arms land hard and the split-flap board flips to CANCELED; (2) the podium slides in at the start, the board flips to CANCELED when his arms cross and the whole word stays readable, and both slide out at the end; (3) the line Your flight is canceled. Enjoy the terminal. (computer voice until you record it), with the mouth moving and ending closed, and the boom on the last word as a shout wave, with the monsters knocked back; (4) his smug face while he holds the pose; (5) the recovery: no jump, ending on his idle; (6) the whole move feels like 7 seconds. Then tap All good, or Something is wrong and say which part. Second question, answer it in this card's note: do you want the line worded differently? The current words are a draft from the session, not yours.",
    "blocks": [],
    "fyi": true,
    "created": "2026-12-05",
