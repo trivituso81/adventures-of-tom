@@ -56,7 +56,7 @@ Tom's own design (12-04 21:38, after he rejected the jet, then the Porsche alone
 | 3 | Stairs | 1.20 | none | private stairs slide in from the left behind the monsters, the steps come down on them: flash, shake, heavy hit, each monster loses a buff (about 3.6 s) |
 | 4 | Carpet | 1.00 | none | the red carpet rolls out from the stairs to the car, the car door opens (a second car picture) |
 | 5 | Gets out | 1.30 | clip 1 A to B: he steps out of the car and pushes the aviators up his nose with the forward hand | |
-| 6 | Spoken line | 3.10 | hold on B, mouth swap for "Million Miler coming through." (2.0 s) | the monsters turn on him; PLEASE ENJOY YOUR TRANSFER |
+| 6 | Spoken line | 3.10 | hold on B, mouth swap for "Million Miler coming through." (2.0 s) | the monsters turn on him |
 | 7 | Recovery | 0.80 | clip 2 B to A: hand lowers | dim out, white flash 0.15 s hides the cut to idle at home |
 | | Body in all | 2.90 | slide 0.8, clip 1 1.3, clip 2 0.8 | |
 | | Total | 10.00 | | |
