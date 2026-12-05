@@ -9,6 +9,10 @@ Card c-bcc2 (Build Command Center, P1; package `claude/build-command-center/20-o
 - **Tests.** `python3 tools/buildlog_test.py`: new check B18 (tabs, counts equal the rows under them, priority and the 3 row cap, card links, search from every tab, board reading and unreadable, no pushed list), and the older checks moved to the new tab names (B2 to B13, B15, B16 on History, Pipeline and My Tests; B12 now: the archive is read once, when History opens or a search is typed). Every picture looked at, portrait and landscape.
 - **Not changed.** No new script, data file or board logic; the screen still never writes the board.
 
+## studiopilot1g (2026-12-04): the pilot's three clips are made and checked frame by frame; preview sent to Tom
+
+Raw sources and docs only (full test skipped). fal made the brace, shove and settle clips (H3 Max, 1.6 to 2.3 s) from one message; they are in art/raw/clips/studio-tom-ffs2-<part>-t1.mp4. Every frame was extracted: feet on one row throughout, every join overlaps 0.976 or more in outline, the action sits in the middle third of each clip so the parts are cut rather than sped up (1.3x to 2.1x). The bag's release is shove frame 23. Record and the matte message: claude/studio/batch-00-pilot.md.
+
 ## board-kits (2026-12-05): Ilan and Bobby each get their own kit design card, and their facts are written down
 
 Cards c-ilan-kit and c-bobby-kit (Opus 5.5, effort high, one conversation each, Ilan first so Bobby's session can check its themes). Tom (12-04 19:19): both are optional recruits, Ilan 5'8 and Bobby 5'10, photos not needed because their standard battle clips are saved, "they should each get their own design session", with their jobs and personalities. The card t-stdposes11-ask is retired (answered; Cast stays by default). Facts are in claude/canon-addendum.md (also written to the Project) and claude/next-addendum-ilan.md. Board and docs only: nothing in the game changed, nothing was run that costs money, and the full game test was skipped under the Battle Guide and board rule.

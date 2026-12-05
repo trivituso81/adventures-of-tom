@@ -230,7 +230,47 @@ Prompt: Locked camera, flat grey background, silent. His feet stay planted on th
 REPLY FORMAT: one line per job, in order: job number, file name, permanent link, model, settings, seed, prompt as sent, length made in seconds, frame size and frame rate, charge. Then the total charge. Then any saved rule or account setting of yours that changed a job, or "none".
 ```
 
-Reply 4: (waiting)
+Reply 4 (Tom pasted it back 12-04 19:31): all 3 clips ran once, none failed, no stop.
+
+| Job | File | Link | Asked | Made | Charge |
+|---|---|---|---|---|---|
+| 6 | studio-tom-ffs2-brace-t1.mp4 | https://v3b.fal.media/files/b/0ab526e8/CRp62HzSKmDW97MQRJc4X_minimax-h3.mp4 | 1.5 s | 1.625 s, 39 frames, 768x1344, 24 fps | not reported |
+| 7 | studio-tom-ffs2-shove-t1.mp4 | https://v3b.fal.media/files/b/0ab526e8/zKkdz5feKUkQRDwMAb--9_minimax-h3.mp4 | 2.0 s | 2.333 s, 56 frames, 768x1344, 24 fps | not reported |
+| 8 | studio-tom-ffs2-settle-t1.mp4 | https://v3b.fal.media/files/b/0ab526e9/kXddbhA4A9i5xx6vIVjD5_minimax-h3.mp4 | 1.5 s | 1.625 s, 39 frames, 768x1344, 24 fps | not reported |
+
+Model minimax/h3-max/image-to-video, seed 1. The assistant: no audio-off setting (every clip has a sound track; clip 7's is audible, which does not matter, the game never plays it), no aspect setting (9:16 came from the pictures), GitHub pictures copied to fal storage first. All 3 links downloaded on the first try. Saved as `art/raw/clips/studio-tom-ffs2-<part>-t1.mp4`.
+
+Claude's checks (every frame extracted):
+- Geometry: 768x1344 is the 720x1280 picture scaled by 1.0667 and cropped 10.5 rows top and bottom (a plain resize back put the feet at 1108). Fit: scale to 720x1260 and pad 10 rows. Then the feet sit on row 1101 in every frame of all 3 clips (no slide), top 328 to 351 (the dip of the shove).
+- First and last frames against their pictures: 4.0 to 4.3 percent of pixels differ (compression and grain; Reserve Card Flex measured 2.6 at 720 px). Background 123 to 124, not 128 (as section 9 says of clips); corner variation under 1.3 levels, no blotches seen.
+- Brace (39 frames): f1 to f8 the idle, still. f9 to f16 both hands rise from his sides to in front of his belly, forward hand open toward the left edge, wristwatch hand turned in at the belly, as A2. f17 to f39 holds A2 with drift under 0.2 levels a frame. Face as the anchor throughout, mouth closed. Clean.
+- Shove (56 frames): f1 to f15 holds A2. f16 to f18 his eyes close and his head dips (a blink). f19 to f22 he gathers: both hands pulled up to his chest, torso turned a little away so the controller on his shirt is hidden, knees bent, eyes half closed looking down (the wind-up). f23 to f26 both arms drive out toward the left edge, eyes open, brows low and level, mouth closed; the arms reach about 10 px past B at f24 to f26. f27 to f56 settles into B and holds. Hands empty in every frame. Clean; flagged only for Tom's eye: the blink and the wind-up last 7 frames.
+- Settle (39 frames): f1 to f8 holds B. f9 to f18 the arms drop to his sides and he straightens; a blink at f13 with the head tipped down. f19 to f39 the idle, still. Clean.
+- The action sits in the middle third of every clip; the rest is still frames. So the parts are cut, not sped up: brace f7 to f25 (19 frames in 0.50 s, 1.58x), shove f11 to f35 (25 frames in 0.50 s, 2.08x), settle f6 to f25 (20 frames in 0.65 s, 1.28x). Every part plays close to its own speed; nothing near the 4x line.
+- Release mark: shove frame 23, the first frame the hands move toward the target after the gather (at f15, the first moving frame, the hands go back, not forward). On the clock: 0.60 + (23 - 11) / 25 x 0.50 = 0.84 s.
+- Joins (outline overlap, the reservecard rule is 0.95; pixels differing): anchor (the idle video's picture) to brace f7: 0.976, 4.6%; brace f25 to shove f11: 0.992, 1.6%; shove f35 (the hold) to settle f6: 0.990, 2.0%; settle f25 to the anchor: 0.984, 4.2%. A mask by difference from the grey misses the grey jeans; the measure fills the outline first.
+- Preview: `bagbash-preview.mp4` sent to Tom (18 s: the move at 1x, then at half speed, a rough bag drawn by Claude to judge the heave, B and B_talk swapped every 0.12 s while the line plays).
+
+### Step 4: the matte message (given to Tom with the preview; to be sent only if the preview passes)
+
+```
+MATTE LIST: Tom, Overhead-Bin Bag Bash. 3 background-removal jobs. This message is my OK to run all 3 now, without asking again. Run each job exactly once. If a job fails, write FAILED and the reason and go on with the others. Do not make any new video, picture or extra version.
+
+Settings for every job: Bria Video Background Removal v3. Whole clip, no trim, no crop, no resize. Background: transparent. Output: WebM, VP9, with an alpha channel. No audio. Save each result to the library under its file name. If a result has no alpha channel, or comes back with a black or colored background instead of a transparent one, write FAILED for it and say what came back.
+
+JOB 9. File: studio-tom-ffs2-brace-t1-matte.webm
+Source: https://v3b.fal.media/files/b/0ab526e8/CRp62HzSKmDW97MQRJc4X_minimax-h3.mp4
+
+JOB 10. File: studio-tom-ffs2-shove-t1-matte.webm
+Source: https://v3b.fal.media/files/b/0ab526e8/zKkdz5feKUkQRDwMAb--9_minimax-h3.mp4
+
+JOB 11. File: studio-tom-ffs2-settle-t1-matte.webm
+Source: https://v3b.fal.media/files/b/0ab526e9/kXddbhA4A9i5xx6vIVjD5_minimax-h3.mp4
+
+REPLY FORMAT: one line per job, in order: job number, file name, permanent link, model, settings, length in seconds, frame size and frame rate, whether it has an alpha channel, charge. Then the total charge. Then any saved rule or account setting of yours that changed a job, or "none".
+```
+
+Reply 5: (waiting)
 
 
 ## 3. Protocol numbers
