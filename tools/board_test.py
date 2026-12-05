@@ -5,7 +5,7 @@ three Tom cards), loads board.html at 390x844, 951x648 and 1440x900 (screenshots
 quiet flag, copy-prompt and layout rules, then drives All good, I did this, Claude takes this, Not needed, Note and (board4) Something is wrong with a screenshot through the stub and checks
 what was written: the fix card, its prompt, the merge into a fix card not started yet, auto-start for a Sonnet 5.5 medium fix, the tested card waiting.
 Prints FAILS: []."""
-import base64, copy, datetime, json, os, subprocess, sys, tempfile, time, urllib.request
+import base64, copy, datetime, json, os, shutil, subprocess, sys, tempfile, time, urllib.request
 from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..')
 out = sys.argv[1] if len(sys.argv) > 1 else '/tmp/board'; os.makedirs(out, exist_ok=True)
@@ -34,7 +34,7 @@ b['cards'].append({'id': 'c-rescuing', 'tag': 'rescuing', 'lane': 'claude', 'col
 b['cards'].append({'id': 'c-stalled', 'tag': 'stalled', 'lane': 'claude', 'col': 'wait', 'waiting_on': 'tom', 'theme': 'Tools', 'title': 'A stalled card', 'next': 'Waits behind a card for you.', 'blocks': [], 'changed': T, 'created': T,
                    'chat': {'url': '', 'opening': 'x'}, 'history': [], 'prompt': PR('Claude Sonnet 5.5 (row B)', 'medium (x)')})
 b['cards'] += [tomcard('t-qa-yours', 'QA yours card', 'Look at the thing.', ask='play', fyi=True, machine={'at': iso(1), 'verdict': 'yours', 'why': 'how the joke times is for a person'}),
-               tomcard('t-qa-pass', 'QA pass card', 'Check the button.', ask='play', fyi=True, col='done', machine={'at': iso(1), 'verdict': 'pass', 'saw': 'the button is on screen in all three sizes', 'shots': ['qa/t-qa-pass/2026-11-21/portrait.png']})]   # nightqa1
+               tomcard('t-qa-pass', 'QA pass card', 'Check the button.', ask='play', fyi=True, col='done', done=T, machine={'at': iso(1), 'verdict': 'pass', 'saw': 'the button is on screen in all three sizes', 'shots': ['qa/t-qa-pass/2026-11-21/portrait.png']})]   # nightqa1
 b['cards'] += [tomcard('t-test1', 'Test card one', 'Open ADMIN > TEST and tap it.', [target], 'play'), tomcard('t-test2', 'Test card two', 'Do the second thing.', ask='pictures', fyi=True),
                tomcard('t-test3', 'Test card three', 'Do the third thing.', ask='animations', fyi=True),
                tomcard('t-test4', 'Test decide four', 'Pick one.', ask='decide', fyi=True, choices=['Option A (Recommended)', 'Option B'], leads=['A leads to the quick road.', 'B leads to the long road.']),
@@ -74,14 +74,14 @@ oc = [c for c in b['cards'] if c['col'] != 'done' and not c.get('backlog')]   # 
 E_MINE = len([c for c in oc if c['lane'] == 'tom' and c['col'] in ('up', 'prog')])
 E_READY = len([c for c in oc if c['lane'] == 'claude' and c['col'] == 'up' and not c.get('nightly') and not c.get('start') and not any(c['id'] in k.get('blocks', []) for k in oc)])
 # boardux1: the status words (plan 3.2). Needs attention = a Claude or service card that is quiet, says Shipped, Done or Built while open, or has a failed run or START.
-WAITFIX = lambda c: c['lane'] == 'tom' and c['col'] == 'wait' and any(k['lane'] == 'claude' and c['id'] in k.get('blocks', []) for k in oc)
+WAITFIX = lambda c: c['lane'] == 'tom' and c['col'] == 'wait' and any(k['lane'] == 'claude' and k['col'] != 'done' and c['id'] in k.get('blocks', []) for k in b['cards'])   # perfboardcheck1: a parked (backlog) fix card still holds the tested card, as in the page's waitsOnClaude
 BLOCKED = lambda c: any(c['id'] in k.get('blocks', []) for k in b['cards'] if k['col'] != 'done')   # a parked (backlog) blocker still blocks, as in the page's blockedBy
 import re as _re
 RESCUING = lambda c: bool(c.get('rescue')) and c['col'] == 'prog' and (NOW - datetime.datetime.fromisoformat(c['rescue']['at'])) < datetime.timedelta(hours=2)   # attn1: a rescue running is Working now, not red
 ATTN = lambda c: c['lane'] != 'tom' and not RESCUING(c) and (c.get('start_error') or (c.get('service') and c['col'] == 'wait' and not BLOCKED(c)) or (c['col'] == 'prog' and (c.get('quiet') or _re.match(r'\s*(shipped|done|built)\b', c['next'], _re.I))) or (c['col'] == 'wait' and c.get('waiting_on') in ('tom', 'claude') and not BLOCKED(c)))
 E_ATTN = len([c for c in oc if ATTN(c)])
 E_RUN = len([c for c in oc if c['lane'] != 'tom' and not ATTN(c) and (c['col'] == 'prog' or c.get('start'))])
-E_QUEUED = len([c for c in oc if (c['lane'] != 'tom' and not ATTN(c) and not (c['col'] == 'prog' or c.get('start')) and (c['col'] == 'wait' or BLOCKED(c))) or (c['lane'] == 'tom' and c['col'] == 'wait' and not WAITFIX(c))])
+E_QUEUED = len([c for c in oc if (c['lane'] != 'tom' and not ATTN(c) and not c.get('nightly') and not (c['col'] == 'prog' or c.get('start')) and (c['col'] == 'wait' or BLOCKED(c))) or (c['lane'] == 'tom' and c['col'] == 'wait' and not WAITFIX(c))])
 E_BACK = len([c for c in oc if WAITFIX(c)])
 ORDER = ['play', 'pictures', 'animations', 'voice', 'script', 'decide', 'setup', 'unstick']
 PARTS = ', '.join('%d %s' % (n, k) for k in ORDER for n in [len([c for c in oc if c['lane'] == 'tom' and c['col'] in ('up', 'prog') and c.get('ask') == k])] if n)
@@ -237,7 +237,7 @@ try:
                 os_ = pg.inner_text('#sheet')
                 if 'Opus 5.5, high' not in os_ or 'Open the Project in Claude' not in os_ or pg.query_selector('#bstart'): fails.append('Opus card sheet: want large model and effort, the Project link, no START')
                 pg.click('#bclose')
-                pg.click(f'.card[data-id="{first}"]'); pg.wait_for_selector('#bcopy')
+                pg.click(f'.card[data-id="{first}"] .t'); pg.wait_for_selector('#bcopy')   # perfboardcheck1: a card In progress shows a Build pill link (buildpill2); the middle of the card is that link, so click the title
                 if 'I did this' in pg.inner_text('#sheet'): fails.append('a Claude card offers I did this')
                 pg.click('#bclose')
             else:
@@ -372,15 +372,21 @@ try:
             if got != want: fails.append(f'startmore: routineIn({m[:16]}, {e[:6]}) gave {got}, wanted {want}')
         if card('c-fix-test2').get('auto'): fails.append('startmore: an Opus fix card must not be auto')
         pg.click('#bclose')
-        open('/tmp/board_after.json', 'w').write(json.dumps(stored()))
-        r = subprocess.run([sys.executable, os.path.join(HERE, 'board_check.py'), '/tmp/board_after.json'], capture_output=True, text=True)
+        chk = tempfile.mkdtemp()   # perfboardcheck1: board_check reads the archived cards (board-archive.json) from the folder of the file it checks
+        open(os.path.join(chk, 'board.json'), 'w').write(json.dumps(stored()))
+        shutil.copy(os.path.join(ROOT, 'data', 'board-archive.json'), os.path.join(chk, 'board-archive.json'))
+        r = subprocess.run([sys.executable, os.path.join(HERE, 'board_check.py'), os.path.join(chk, 'board.json')], capture_output=True, text=True)
         if r.returncode: fails.append('board_check fails on the board the page wrote: ' + r.stdout[-300:])
         if len(stored()['cards']) != len(b['cards']) + 2: fails.append('cards lost on save')
         if stored().get('sessions') != b['sessions']: fails.append('sessions list changed by a phone save')
         nputs = sum(1 for l in json.load(urllib.request.urlopen('http://127.0.0.1:8092/log')) if l.get('github') == 'PUT')
         print('PUTLOG', [(l['path'], (l.get('message') or l.get('msg') or '')[:50]) for l in json.load(urllib.request.urlopen('http://127.0.0.1:8092/log')) if l.get('github') == 'PUT'])
-        want_puts = 14 + (1 if next(c for c in b['cards'] if c['id'] == target)['col'] == 'up' else 0)   # syncfix1: copying the hand-back card moves it to In progress, one more save, when it starts in Up next
-        if nputs != want_puts: fails.append(f'{nputs} PUTs, want {want_puts}')
+        # perfboardcheck1: one save per action the test takes, named (a bare count hid which save was extra). Copying a card that is In Up next moves it to In progress: one save each (board5, syncfix1).
+        want_puts = ['board: night off', 'board: night on', 'board: copied ' + first, 'board: all good t-test1'] + (['board: copied ' + target] if next(c for c in b['cards'] if c['id'] == target)['col'] == 'up' else []) + \
+            ['board: done t-test6', 'board: take t-test7', 'board: retire t-test8', 'board: answer t-test4', 'board: answer t-test5', 'board: start-request c-startme', 'board: note t-test3', 'board: screenshot for t-test2',
+             'board: something is wrong t-test2', 'board: something is wrong t-test3', 'board: copied c-fix-test2', 'board: something is wrong t-test9']
+        got_puts = [(l.get('message') or l.get('msg') or '')[:60] for l in json.load(urllib.request.urlopen('http://127.0.0.1:8092/log')) if l.get('github') == 'PUT']
+        if got_puts != want_puts: fails.append(f'{nputs} PUTs, want {len(want_puts)}: got {got_puts}')
         pg.screenshot(path=f'{out}/board-after.png'); ctx.close()
         # no token: the button says so, and the page reads the site copy
         ctx = br.new_context(viewport={'width': 390, 'height': 844}); pg = ctx.new_page()
