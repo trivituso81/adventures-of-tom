@@ -13262,7 +13262,11 @@
      "d": "2026-12-04",
      "t": "Shipped as tomguardown1: guard clip baked from take 5 (hold from video frame 18, lowering from 46), four old Wan videos removed (wan-tom-guard-v1, v2, wan-tom-idle-v2, v3). The Wan job records and prompt files stay."
     }
-   ]
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
+    "opening": "unknown"
+   }
   },
   {
    "id": "t-tomguardplay",
@@ -13296,6 +13300,18 @@
    "cards": [
     "c-v12overpep",
     "c-v12ledger"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
+   "title": "Put Tom's own Defend video in the game and remove the old Wan Tom videos",
+   "first": "2026-12-04T17:35:16-08:00",
+   "last": "2026-12-04T17:35:16-08:00",
+   "tags": [
+    "tomguardown1"
+   ],
+   "cards": [
+    "c-tomguardown1"
    ]
   },
   {
@@ -19441,16 +19457,6 @@
    "cards": [
     "c-takes-ae5d7d"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEBLqbkjs74eCG6Myp",
-   "title": "Check the Grump Hollow wrapper trail paintings in the game",
-   "first": "2026-11-21T01:35:34Z",
-   "last": "2026-11-21T01:35:34Z",
-   "tags": [],
-   "cards": [
-    "c-hollowtrail2"
-   ]
   }
  ],
  "seen": {
@@ -19592,8 +19598,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "a379920c732d324f36addb9c4e7f2f4fe80c04a3",
- "synced_at": "2026-12-05T01:35:08+00:00",
+ "synced": "3fc868ebd84c65545f444abcc536d3155001daef",
+ "synced_at": "2026-12-05T01:36:05+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
