@@ -14791,6 +14791,10 @@
     {
      "d": "2026-12-04",
      "t": "Plan approved (Tom: \"Go\"). Step 2: nine picture jobs written to data/studio-requests.json batch-01; Tom card t-studiobatch1pics created."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Part shipped as studiobatch1a: batch 1 of Tom's Frequent Flier moves has its nine pictures ready to make from one board button"
     }
    ]
   },
@@ -16261,7 +16265,7 @@
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
     "opening": "Tap Make the pictures on the card, twice"
    },
    "studio": {
@@ -16304,6 +16308,19 @@
    ],
    "cards": [
     "c-bcc3"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
+   "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
+   "first": "2026-12-04T21:02:15-08:00",
+   "last": "2026-12-04T21:54:58-08:00",
+   "tags": [
+    "studiobatch1a"
+   ],
+   "cards": [
+    "c-studiobatch1",
+    "t-studiobatch1pics"
    ]
   },
   {
@@ -16360,16 +16377,6 @@
    ],
    "cards": [
     "c-v12bonds"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
-   "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
-   "first": "2026-12-04T21:02:15-08:00",
-   "last": "2026-12-04T21:02:15-08:00",
-   "tags": [],
-   "cards": [
-    "c-studiobatch1"
    ]
   },
   {
@@ -22572,8 +22579,8 @@
    "takes/20261205T043545-ikm/state.json"
   ]
  },
- "synced": "edbd9c65ce05566c955bcc7e28fc893466af3e9d",
- "synced_at": "2026-12-05T05:44:22+00:00",
+ "synced": "630c2a24aebc69bcbf749abcb3078396e9029414",
+ "synced_at": "2026-12-05T05:55:13+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
