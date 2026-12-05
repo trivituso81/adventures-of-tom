@@ -17975,6 +17975,29 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "b-board-polishduo",
+   "tag": "board-polishduo",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-05",
+   "theme": "Game Shell",
+   "title": "the polish loop works at the Duo unfolded sideways size only, for now",
+   "next": "Done: the polish loop works at the Duo unfolded sideways size only, for now",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDeFJtu4SBjCXLhRta",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as board-polishduo. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05"
   }
  ],
  "sessions": [
@@ -17988,6 +18011,22 @@
    ],
    "cards": [
     "c-flightcancel2"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukDeFJtu4SBjCXLhRta",
+   "title": "Postmortem: Tom's whole Frequent Flier Vibe (six moves)",
+   "first": "2026-12-05T09:31:25-08:00",
+   "last": "2026-12-05T11:38:05-08:00",
+   "tags": [
+    "ffretro1",
+    "board-polishloop",
+    "board-polishduo"
+   ],
+   "cards": [
+    "c-ffretro1",
+    "b-board-polishloop",
+    "b-board-polishduo"
    ]
   },
   {
@@ -18034,20 +18073,6 @@
    "tags": [],
    "cards": [
     "c-polishloop1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDeFJtu4SBjCXLhRta",
-   "title": "Postmortem: Tom's whole Frequent Flier Vibe (six moves)",
-   "first": "2026-12-05T09:31:25-08:00",
-   "last": "2026-12-05T09:52:05-08:00",
-   "tags": [
-    "ffretro1",
-    "board-polishloop"
-   ],
-   "cards": [
-    "c-ffretro1",
-    "b-board-polishloop"
    ]
   },
   {
@@ -23644,28 +23669,6 @@
    "cards": [
     "c-fix-ch1flight-2"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFpP5APDFFAHcmE8xg",
-   "title": "Night test run: every test, every night, on GitHub",
-   "first": "2026-11-21T19:37:23Z",
-   "last": "2026-11-21T19:37:23Z",
-   "tags": [],
-   "cards": [
-    "c-nighttests"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGSsXRqTDND47YH7MH",
-   "title": "New menu: the look and the Family screen",
-   "first": "2026-11-21T18:58:38-08:00",
-   "last": "2026-11-21T19:34:57-08:00",
-   "tags": [
-    "menu1"
-   ],
-   "cards": [
-    "c-menu1"
-   ]
   }
  ],
  "seen": {
@@ -23817,8 +23820,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "4d276bd1d636b9870d9f142a2ce1d39fe83ca911",
- "synced_at": "2026-12-05T19:32:58+00:00",
+ "synced": "656e6af17bfa5a01af5cd0ecec8bae0b579083cf",
+ "synced_at": "2026-12-05T19:38:23+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
