@@ -14336,7 +14336,7 @@
    "id": "c-guardclips",
    "tag": "guardclips1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "title": "Check and bake the ten guard clips",
    "blocks": [],
@@ -14351,6 +14351,10 @@
     {
      "d": "2026-12-04",
      "t": "Added by guardpics1."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started by the guardclips1 session in the same conversation as tomguardown1 and guardpics1."
     }
    ],
    "prompt": {
