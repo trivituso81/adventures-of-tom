@@ -11366,6 +11366,21 @@
    ]
   },
   {
+   "id": "c-guideflow-9",
+   "title": "Remove the old Guide path; free test run on GitHub",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideflow9",
+   "done": "2026-11-23",
+   "history": [
+    {
+     "d": "2026-11-23",
+     "t": "Shipped as guideflow9: The old Battle Guide path is gone, the whole new flow ran free on GitHub, and Tom's phone check is ready"
+    }
+   ]
+  },
+  {
    "id": "c-movestage-build",
    "title": "Build the move stage and Move Lab for Tom's eight moves",
    "theme": "Battle Animations",
@@ -11888,6 +11903,21 @@
    ]
   },
   {
+   "id": "c-guide-crosswalk",
+   "title": "Battle Guide: manifest crosswalk and per-ability needs",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guidecross1",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as guidecross1: The Battle Guide now shows every Stage 2 manifest move with its clip facts and effects, and lists what Tom has to do per ability"
+    }
+   ]
+  },
+  {
    "id": "c-guide-editprompt",
    "title": "Battle Guide: edit the animation prompt before generating",
    "theme": "Battle Animations",
@@ -11978,6 +12008,36 @@
    ]
   },
   {
+   "id": "c-movebench-1",
+   "title": "Move Workbench 1: preview the whole move",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "movebench1",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as movebench1: the Battle Guide plays the whole move, with the game's own battle code, above the video player"
+    }
+   ]
+  },
+  {
+   "id": "c-movebench-2",
+   "title": "Move Workbench 2: drag to any moment, every kind",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "movebench2",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as movebench2: drag the preview to any moment, step one picture, and play body states, wind-ups, answers and moves with no video yet"
+    }
+   ]
+  },
+  {
    "id": "c-movebench-3",
    "title": "Move Workbench 3: the spec files",
    "theme": "Battle Animations",
@@ -12004,6 +12064,36 @@
     {
      "d": "2026-11-26",
      "t": "Shipped as movebench4: the game plays each move's hit moment, freeze, shake, run-in and effects from its settings file; the old timing files and the Pass-1 draft review are deleted"
+    }
+   ]
+  },
+  {
+   "id": "c-movebench-design",
+   "title": "Design the Move Workbench in the Battle Guide",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "movebench-design",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as movebench-design: a plan and drawings for the Move Workbench in the Battle Guide; nothing in the game changed"
+    }
+   ]
+  },
+  {
+   "id": "c-movelab-rose",
+   "title": "Move Lab for any person, starting with Rose",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "movelab2",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Retired by c-movebench-1: the workbench preview replaces the Move Lab (claude/movebench-plan.md, phase 16 deletes engine/b3-movelab.js)."
     }
    ]
   },
@@ -12203,6 +12293,21 @@
    ]
   },
   {
+   "id": "c-wanstop-rose-raspberry-r1",
+   "title": "Fix the stopped video rose-raspberry",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "wanstop-rose-raspberry-r1",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as wanstop-rose-raspberry-r1: Rose's raspberry video is accepted and put in the game"
+    }
+   ]
+  },
+  {
    "id": "c-wanstop-rose-tacklelunge-r1",
    "title": "Fix the stopped video rose-tacklelunge",
    "theme": "Battle Animations",
@@ -12218,6 +12323,21 @@
    ]
   },
   {
+   "id": "c-wanstop-rose-whoopee-r1",
+   "title": "Fix the stopped video rose-whoopee",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "wanstop-rose-whoopee-r1",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Shipped as wanstop-rose-whoopee-r1: Rose's whoopee cushion trap video accepted by eye and put in the game"
+    }
+   ]
+  },
+  {
    "id": "t-guideedit-try",
    "title": "Try editing an animation prompt in the Battle Guide",
    "theme": "Battle Animations",
@@ -12228,6 +12348,20 @@
     {
      "d": "2026-11-26",
      "t": "Tom: all good."
+    }
+   ]
+  },
+  {
+   "id": "t-pass1draftplay",
+   "title": "Watch the seven Pass-1 draft moves in a fight",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-26",
+   "history": [
+    {
+     "d": "2026-11-26",
+     "t": "Retired by movebench4: the PASS-1 DRAFT REVIEW row of the Battle Lab is deleted; the workbench preview replaces it (Move Workbench plan, phase 4)."
     }
    ]
   },
@@ -12784,6 +12918,21 @@
    ]
   },
   {
+   "id": "c-guideclear",
+   "title": "Battle Guide: when a take was made, loading, cost",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guideclear1",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as guideclear1: the Battle Guide says when each take was made, shows that a take is loading, and adds up what today cost"
+    }
+   ]
+  },
+  {
    "id": "c-guideseed",
    "title": "Battle Guide: a new take is a new performance (new seed)",
    "theme": "Battle Animations",
@@ -12795,6 +12944,21 @@
     {
      "d": "2026-11-28",
      "t": "guideseed1b: the automatic session's guideseed1 set a field nothing reads (job seed, not the input seed), so the seed sent stayed 81. Fixed and worker_test run before any take was made."
+    }
+   ]
+  },
+  {
+   "id": "c-hittrim",
+   "title": "Family hit reactions start at the flinch (Tom, TNB, Rose)",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "hittrim1",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as hittrim1: Tom, TNB and Rose start their hit reaction at the flinch"
     }
    ]
   },
@@ -12829,6 +12993,36 @@
    ]
   },
   {
+   "id": "c-idlereplay",
+   "title": "Tom idle: exact replay of the approved rev 1 request",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "idlereplay1",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as idlereplay1: one exact replay of Tom's approved idle request is ready to make from the board, and the stray \"his mouth stays closed\" is gone"
+    }
+   ]
+  },
+  {
+   "id": "c-idlestart",
+   "title": "Tom idle: a start picture the video breathes from",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "idlestart1",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as idlestart1: Tom's idle huff is not caused by the start picture; his next take is sent with prompt expansion off"
+    }
+   ]
+  },
+  {
    "id": "c-idletake7",
    "title": "Tom idle: cut take 7 with breath and blink",
    "theme": "Battle Animations",
@@ -12844,6 +13038,21 @@
    ]
   },
   {
+   "id": "c-idlewan",
+   "title": "Art Factory idle: use the approved Wan recipe",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "idlewan1",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Tom: \"measure the take before showing Tom ... If it still huffs, stop\". Take measured: head top 0.70 percent (limit 0.4), still stretch 0.17 s. Failed on the head. Stopped, no second take, no new prompt. Notes: claude/next-addendum-idlewan1.md."
+    }
+   ]
+  },
+  {
    "id": "c-idlewan2",
    "title": "Art Factory idle: send the approved picture frame",
    "theme": "Battle Animations",
@@ -12855,6 +13064,21 @@
     {
      "d": "2026-11-28",
      "t": "Retired, not wanted. Tom answered Recut on t-idlerecut-decide (2026-11-28 13:26)."
+    }
+   ]
+  },
+  {
+   "id": "c-idlewords",
+   "title": "Tom idle: the prompt asks his shoulders to rise",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "idlewords1",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as idlewords1: Tom's idle prompt no longer asks his shoulders to rise"
     }
    ]
   },
@@ -12889,6 +13113,21 @@
    ]
   },
   {
+   "id": "c-stageapproach",
+   "title": "Make Runs to the monster work on moves with stage steps",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "stageapproach1",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as stageapproach1: Runs to the monster now works on moves with stage steps, and the staged hit says where it comes from"
+    }
+   ]
+  },
+  {
    "id": "c-tapfeel",
    "title": "Battle Guide: buttons answer at once; takes save fast",
    "theme": "Battle Animations",
@@ -12900,6 +13139,21 @@
     {
      "d": "2026-11-28",
      "t": "Shipped as tapfeel1: Battle Guide buttons answer a tap at once, and a finished take is saved in seconds instead of four minutes"
+    }
+   ]
+  },
+  {
+   "id": "c-trimall",
+   "title": "Body videos start at their first movement",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "trimall2",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as trimall2: the other body videos start at their first movement"
     }
    ]
   },
@@ -12934,6 +13188,36 @@
    ]
   },
   {
+   "id": "c-wideframe",
+   "title": "Wider video frame for moves with a reaching arm",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "wideframe1",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as wideframe1: a move can ask for a square video frame so a reaching arm is not cut off; Lounge Pass Flex asks for it"
+    }
+   ]
+  },
+  {
+   "id": "c-wideroom",
+   "title": "Battle Guide: Room for a reaching arm was ignored",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "wideroom1",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Shipped as wideroom1: the video job now reads a move's wide frame setting"
+    }
+   ]
+  },
+  {
    "id": "t-idlerecut-decide",
    "title": "Tom idle sighs: recut take 6 slow, or keep making videos",
    "theme": "Battle Animations",
@@ -12944,6 +13228,20 @@
     {
      "d": "2026-11-28",
      "t": "Tom answered in the chat (2026-11-28 13:26): \"Recut take 6 slow and put it in the game\". Unblocks c-idlerecut; c-idlewan2 (keep making videos) is not wanted."
+    }
+   ]
+  },
+  {
+   "id": "t-idlerecut-watch",
+   "title": "Watch Tom's recut idle",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-11-28",
+   "history": [
+    {
+     "d": "2026-11-28",
+     "t": "Closed: Tom answered in the chat (15:13)."
     }
    ]
   },
@@ -13047,6 +13345,21 @@
     {
      "d": "2026-11-29",
      "t": "Shipped as movespec-46330878880. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "c-animux-plan",
+   "title": "Design: edit a clip yourself, clearer animation screen",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "animux-plan",
+   "done": "2026-11-29",
+   "history": [
+    {
+     "d": "2026-11-29",
+     "t": "Shipped as animux-plan: a design, nothing built: edit a clip yourself in the Battle Guide, and a clearer animation screen for the Duo held sideways"
     }
    ]
   },
@@ -13529,6 +13842,21 @@
    ]
   },
   {
+   "id": "c-animux1",
+   "title": "Build the clearer animation screen (Duo sideways)",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "animux1",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as watchfit1: Watch on the Move Workbench fits a wide desktop browser (clip box starts as the whole window, stage width worked out from the real height of what is under it). Six sizes checked, page_test fail count unchanged."
+    }
+   ]
+  },
+  {
    "id": "c-b3port1",
    "title": "Battle screen in the game 1: frame and standing spots",
    "theme": "Battle System",
@@ -13859,6 +14187,36 @@
    ]
   },
   {
+   "id": "c-deskedit",
+   "title": "Animation editing on a desktop: one section, takes tab",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "deskedit1",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as deskedit1: editing an animation on a computer shows the preview and one section at a time; the takes have their own tab"
+    }
+   ]
+  },
+  {
+   "id": "c-deskedit2",
+   "title": "Animation studio: five tabs, clear saving, Final mark",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "deskedit2",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as deskedit2: the animation studio has five tabs, the preview starts on your first change, and you can mark an animation Final"
+    }
+   ]
+  },
+  {
    "id": "c-editclipbg",
    "title": "Fix: Grace dodge clip edit failed the background check",
    "theme": "Battle Animations",
@@ -13915,6 +14273,21 @@
     {
      "d": "2026-11-30",
      "t": "Shipped as guardhold1: Grace's guard holds her crossed arms until the guard ends"
+    }
+   ]
+  },
+  {
+   "id": "c-guidetakes",
+   "title": "Battle Guide: show every take of an animation",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "guidetakes1",
+   "done": "2026-11-30",
+   "history": [
+    {
+     "d": "2026-11-30",
+     "t": "Shipped as guidetakes1: the Battle Guide shows every take of an animation, with a count line and a Takes list"
     }
    ]
   },
@@ -14817,6 +15190,21 @@
    ]
   },
   {
+   "id": "c-cozyrosie1",
+   "title": "Cozy Rosie redesign: Lamby and Backup Lamby in every move",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "cozyrosie1",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (10:16 to 10:18): \"Lamby and Backup Lamby (never called tattered lamby) need to appear in every move. only one move should focus on a blanket fort\"; \"snacks overlap too much with the sugar vibe\"; \"Lamby Bop\"."
+    }
+   ]
+  },
+  {
    "id": "c-cozyrosie3",
    "title": "Build Fort Lamby and the Lamby Group Hug Capstone",
    "theme": "Battle Animations",
@@ -14952,6 +15340,66 @@
    ]
   },
   {
+   "id": "c-lambylover1",
+   "title": "Rename Rose's Cozy Rosie vibe to Lamby Lover",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "lambylover1",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (11:30): \"youve saved all the information and decisions in this chat for the Cozy Rosie vibe? if not do it, either way rename the vibe to Lamby Lover\"."
+    }
+   ]
+  },
+  {
+   "id": "c-movenames1",
+   "title": "Rose's four Candy Crusher moves renamed to say what they do",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "movenames1",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (08:37): \"The names of all her moves are too vague ... they need to more accurately describe what is happening in the move in a cuter way\"."
+    }
+   ]
+  },
+  {
+   "id": "c-movenames2",
+   "title": "Rose's Candy Crusher names: shorter and cuter",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "movenames2",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (08:57): \"too literal and also they're too long. I'm fine with lollipop whack, but the others need something different\"."
+    }
+   ]
+  },
+  {
+   "id": "c-movenames3",
+   "title": "Rose's Candy Crusher names final; banner removed from Ice Cream Fling",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "movenames3",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (09:54 to 09:58): \"lock in Nerds Toss\"; \"Chocolate Sharesies is good\"; \"it's Ice Cream Fling for sure. remove the dont tell mom banner from this move\"."
+    }
+   ]
+  },
+  {
    "id": "c-nerdsline1",
    "title": "Nerds Toss: Have some Nerds! starts with the animation",
    "theme": "Battle Animations",
@@ -15057,6 +15505,51 @@
    ]
   },
   {
+   "id": "c-ownclips1",
+   "title": "Install Tom's own Just One Lick clips",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ownclips1",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (00:27 and 00:38): \"Install the clips and assemble Just One Lick\"; \"Add [the pocket clip] to the start of Just One Lick, played fast, and play it in reverse at the end\"."
+    }
+   ]
+  },
+  {
+   "id": "c-ownclips2",
+   "title": "Slow Just One Lick's lick; load every part before the press",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ownclips2",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (01:06 and 01:07): \"slow down the lick part of the animation\"; \"almost a one-second lag from when the user presses the button to when the animation begins\"."
+    }
+   ]
+  },
+  {
+   "id": "c-ownclips3",
+   "title": "Slow the pocket clip in Just One Lick to 0.6 s",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ownclips3",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Tom (01:31): \"make the pocket pull out just a little bit slower ... .6 seconds\"."
+    }
+   ]
+  },
+  {
    "id": "c-partsflow1",
    "title": "Parts flow 1: new lengths, old pipeline out, the Plan step",
    "theme": "Battle Animations",
@@ -15068,6 +15561,21 @@
     {
      "d": "2026-12-01",
      "t": "Shipped as partsflow1: the Build tab with its Plan step, new move length limits, the old art factory pipeline removed, and family move videos made one per tap"
+    }
+   ]
+  },
+  {
+   "id": "c-partsflow2",
+   "title": "Parts flow 2: the Pictures step",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "partsflow2",
+   "done": "2026-12-01",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as partsflow2: the Pictures step of the Build tab, the Settings screen, and a new kind of picture row"
     }
    ]
   },
