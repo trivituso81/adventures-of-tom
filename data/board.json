@@ -13586,10 +13586,30 @@
      "d": "2026-12-04",
      "t": "Tom (6:17 pm): \"instead of Reserve he should say \\\"Do you take AmEx?\\\"\". Line changed in data/lines.js and the move file; no recording existed for the old line."
     }
-   ]
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFvHWtpr8P79HQjgXN",
+    "opening": "unknown"
+   }
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukFvHWtpr8P79HQjgXN",
+   "title": "Wire Tom's Reserve Card Flex from his new video bundle",
+   "first": "2026-12-04T15:33:03-08:00",
+   "last": "2026-12-04T18:21:03-08:00",
+   "tags": [
+    "reservecard1",
+    "reservecard2",
+    "reservecard3"
+   ],
+   "cards": [
+    "c-reservecard1",
+    "c-reservecard2",
+    "c-reservecard3"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukG2CyHm1pykEgZ3nzU",
    "title": "Wire Tom's Zone One Blockade from his new video bundle",
@@ -13671,20 +13691,6 @@
    ],
    "cards": [
     "c-v12pins"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFvHWtpr8P79HQjgXN",
-   "title": "Wire Tom's Reserve Card Flex from his new video bundle",
-   "first": "2026-12-04T15:33:03-08:00",
-   "last": "2026-12-04T17:38:33-08:00",
-   "tags": [
-    "reservecard1",
-    "reservecard2"
-   ],
-   "cards": [
-    "c-reservecard1",
-    "c-reservecard2"
    ]
   },
   {
@@ -19965,8 +19971,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "4727de3f0006a28d8666c4cb61a0aed9c41155bd",
- "synced_at": "2026-12-05T02:20:21+00:00",
+ "synced": "977df93a8db91772a1556ff9199a5a05bdcbe0c4",
+ "synced_at": "2026-12-05T02:21:15+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
