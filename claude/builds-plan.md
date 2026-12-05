@@ -1,5 +1,7 @@
 # Build history redesign: UX audit and plan (2026-11-20, PLAN, not built)
 
+Update 2026-12-04: the Build Command Center (claude/build-command-center/) is the next redesign of this screen and wins where it differs: tabs Overview, Pipeline, My Tests, History, and a live header. This plan's data rules (section 4) and Built notes still describe what exists.
+
 Source: Tom 2026-11-20 10:18: "do a UX audit of the build history screen and create a plan to improve it to make it more usable. think about me as a user looking to see which builds have been done recently, which are currently pending and any subset of deployment status, with older builds archived and easily searchable/finable etc"
 
 This file lives in the repo only (the Project is 97% full, card c-projclean). Mockup of the target: `claude/builds-mock.png` (source `claude/builds-mock.html`; its rows and counts are examples, not real data).

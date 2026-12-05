@@ -15,7 +15,8 @@
 // page, builds.html (BUILDLOG.page: no close button, always open; this phone's build comes from localStorage 'aot-build', saved by the game at boot).
 
 const BUILDLOG={open:false,fresh:null,el:null,q:'',days:null,tries:{},sheet:null,board:null,recentDays:7,
-  view:'recent',fsheet:false,f:{theme:[],status:[],house:false},gh:'idle',pushed:null,fail:null,boardState:'idle',checkedAt:0,busy:0,updatedAt:0,gopen:{},gmore:{},memo:null,page:false,arch:null,archState:'idle',amonths:{},adays:{}};
+  view:'recent',fsheet:false,f:{theme:[],status:[],house:false},gh:'idle',pushed:null,fail:null,boardState:'idle',checkedAt:0,busy:0,updatedAt:0,gopen:{},gmore:{},memo:null,page:false,arch:null,archState:'idle',amonths:{},adays:{},
+  sync:{okAt:0,failAt:0,fail:false},polledAt:0,freshSig:'',sig:null,changed:{}};
 const BUILD_REPO='trivituso81/adventures-of-tom', BUILD_THEMES=['Story and Dialogue','Tools','Voice Clips','Game Shell','Battle System','Battle Animations','Areas','Characters','Project Ops','No theme'];
 const BUILD_ASKS=['play','pictures','animations','voice','script'];   // the Tom cards that are a test or a look
 
@@ -124,8 +125,34 @@ function buildFilterPass(r) {
 function buildFilterCount() { const f=BUILDLOG.f; return f.theme.length+f.status.length+(f.house?1:0); }
 function buildIsHouse(r,mine) { return r.kind==='house'&&r.tag!==mine; }   // the build this phone runs is never hidden
 
+// bcc1 (Build Command Center P0, claude/build-command-center/10-live-status.md): the header always names the LIVE build (the newest row of the
+// list the site itself serves, which is only written when a publish has finished: never guessed from a build being made or from this phone's
+// version) and THIS PHONE's build, and says in words, not color alone, whether the phone is up to date, has an update available, or is unknown
+// (its build is not in the list). A third line says how fresh the data is: live sync, stale, or offline. Refreshing never reloads the game:
+// only the UPDATE GAME button does.
+function buildLive() { const r=buildRows(); return r.length?r[0].tag:''; }
+function buildDeviceState() {   // 'ok' (newest), 'update' (newer builds are live) or 'unknown' (no list, no phone build, or the phone's build is not in the list)
+  const m=buildMemo(), mine=buildMine();
+  if(!m.live.length||!mine||m.mineIdx<0) return 'unknown';
+  return m.mineIdx>0?'update':'ok';
+}
+// checking: nothing read yet. live: the last read worked and is recent. stale: the last read worked but is older than BUILD_STALE (timers were
+// paused, e.g. the app was in the background). offline: the last read failed or the browser says it is offline.
+function buildSyncState() {
+  const s=BUILDLOG.sync;
+  if(s.fail||(typeof navigator!=='undefined'&&navigator.onLine===false)) return 'offline';
+  if(!s.okAt) return 'checking';
+  return Date.now()-s.okAt>BUILD_STALE?'stale':'live';
+}
+function buildSyncHtml() {
+  const st=buildSyncState(), t=BUILDLOG.sync.okAt?buildTimeSec(new Date(BUILDLOG.sync.okAt)):'';
+  const txt={checking:'Checking the site&hellip;',live:'Live sync. Last updated '+t+'.',stale:'Not updated since '+t+'. Checking again.',
+    offline:(t?'Offline. Last synced '+t+'.':'Offline. Not synced yet.')+' Trying again every '+(BUILD_POLL/1000)+' seconds.'}[st];
+  return '<div class="bl-st4 '+st+'" data-sync="'+st+'"><span class="bl-dot" aria-hidden="true"></span><span>'+txt+'</span></div>';
+}
+function buildTimeSec(d) { return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'}); }
 function buildStatusHtml() {
-  const rows=buildRows(), m=buildMemo(), mine=buildMine(), idx=m.mineIdx, newer=idx>0?idx:0, np=m.pub.size;
+  const rows=buildRows(), m=buildMemo(), mine=buildMine(), idx=m.mineIdx, newer=idx>0?idx:0, np=m.pub.size, dev=buildDeviceState(), live=buildLive();
   let line;
   if(!rows.length||!mine) line='';
   else if(idx<0) line='This build is not in the list yet.';
@@ -134,8 +161,11 @@ function buildStatusHtml() {
   if(np) line+=' '+np+(newer?(np===1?' more is publishing.':' more are publishing.'):(np===1?' build is publishing.':' builds are publishing.'));
   const fail=BUILDLOG.fail?'<div class="bl-st3">The last publish failed at '+buildEsc(buildTime(new Date(BUILDLOG.fail)))+'.</div>':'';
   const no=BUILDLOG.gh==='fail'?'<div class="bl-st3 dim">Could not check GitHub.</div>':'';
-  return '<div class="bl-st" data-act="check"><div class="bl-st1">'+(mine?'This phone: <b>'+buildEsc(mine)+'</b>':'Open the game once on this phone.')+'</div>'+(line?'<div class="bl-st2">'+buildEsc(line.trim())+'</div>':'')+fail+no+'</div>'+
-    (newer?'<button type="button" class="bl-reload" data-act="reload">RELOAD</button>':'');
+  const word={ok:'Up to date',update:'Update available',unknown:'Unknown'}[dev];
+  const liveLine='<div class="bl-st0">Live now: '+(live?'<b>'+buildEsc(live)+'</b>':'<span class="dim">not known yet</span>')+'</div>';
+  const phone=mine?'<div class="bl-st1">This phone: <b>'+buildEsc(mine)+'</b> <span class="bl-dev '+dev+'">'+word+'</span></div>':'<div class="bl-st1">Open the game once on this phone. <span class="bl-dev unknown">Unknown</span></div>';
+  return '<div class="bl-st" data-act="check">'+liveLine+phone+(line?'<div class="bl-st2">'+buildEsc(line.trim())+'</div>':'')+buildSyncHtml()+fail+no+'</div>'+
+    (newer?'<button type="button" class="bl-reload" data-act="reload">UPDATE GAME</button>':'');
 }
 
 // The build name as a pill (buildpill1): the same pill style as the status chips, colored by the build's status
@@ -151,7 +181,7 @@ function buildChips(r) {
 function buildRowHtml(r,opt) {
   const d=new Date(r.at), mine=buildMine(), w=opt.words||[];
   const meta=[]; if(r.theme) meta.push(buildMark(r.theme,w)); meta.push(buildEsc(opt.dateTime?buildDateTime(d):buildTime(d)));
-  const main='<div class="bl-row'+(r.tag===mine?' mine':'')+(opt.sub?' sub':'')+'" role="button" tabindex="0" data-act="sheet" data-tag="'+buildEsc(r.tag)+'">'+
+  const main='<div class="bl-row'+(r.tag===mine?' mine':'')+(opt.sub?' sub':'')+(buildIsNew(r.tag)?' bl-new':'')+'" role="button" tabindex="0" data-act="sheet" data-tag="'+buildEsc(r.tag)+'">'+
     buildNamePill(r.tag,buildNameClass(r),w)+buildChips(r)+'<span class="bl-what">'+buildMark(r.what||r.tag,w)+'</span>'+
     '<span class="bl-meta">'+meta.join(' &middot; ')+'</span>';
   let tries='';
@@ -234,7 +264,7 @@ function buildArchiveHtml() {
   return out;
 }
 
-function buildRenderStatus() { const s=BUILDLOG.el&&BUILDLOG.el.querySelector('.bl-status'); if(s) s.innerHTML=buildStatusHtml(); buildRenderChrome(); }
+function buildRenderStatus() { const s=BUILDLOG.el&&BUILDLOG.el.querySelector('.bl-status'); if(s) { BUILDLOG.stHtml=buildStatusHtml(); s.innerHTML=BUILDLOG.stHtml; } buildRenderChrome(); }
 // The parts around the list that depend on the data: the view buttons (with the In the works count), the Filters button, the chips of applied filters.
 function buildRenderChrome() {
   const el=BUILDLOG.el; if(!el) return;
@@ -362,7 +392,7 @@ function buildGh(path,raw) {
   return fetch('https://api.github.com/repos/'+BUILD_REPO+path,{cache:'no-store',headers:h}).then(r=>{ if(!r.ok) throw new Error('GitHub '+r.status); return raw?r.text():r.json(); });
 }
 function buildParseList(t) { const rows=[]; for(const line of String(t).split('\n')){ const s=line.trim().replace(/,$/,''); if(s[0]==='{') try{ rows.push(JSON.parse(s)); }catch(e){} } return rows; }
-function buildRefresh() { buildInvalidate(); if(!BUILDLOG.open) return; buildRenderStatus(); buildRenderList(); if(BUILDLOG.sheet) buildSheetRender(); buildRenderUpd(); }
+function buildRefresh() { buildInvalidate(); if(!BUILDLOG.open) return; buildNoteChanges(); buildRenderStatus(); buildRenderList(); if(BUILDLOG.sheet) buildSheetRender(); buildRenderUpd(); }
 // refresh1: the Refresh button in the header (every tab) and "Updated 4:31 PM" beside it; while a check runs the button reads Checking.
 function buildRenderUpd() {
   const el=BUILDLOG.el; if(!el) return;
@@ -370,13 +400,44 @@ function buildRenderUpd() {
   if(b) { b.disabled=BUILDLOG.busy>0; b.innerHTML=BUILDLOG.busy>0?'Checking&hellip;':'&#8635; Refresh'; }
   if(u) u.textContent=BUILDLOG.updatedAt?'Updated '+buildTime(new Date(BUILDLOG.updatedAt)):'';
 }
+// bcc1: the site poll. The site's own file is static, so it is read every BUILD_POLL ms while the screen is open and in view (GitHub's API is not:
+// it keeps the slower gap below). A read that fails marks the sync offline and the next tick tries again; a read that works and changed nothing only
+// refreshes the header, so the list, an open sheet and the scroll position are not redrawn every 10 seconds.
+const BUILD_POLL=10000, BUILD_STALE=35000;
+function buildPollSite(done) {
+  BUILDLOG.polledAt=Date.now();
+  const fin=()=>{ if(done) done(); };
+  if(typeof navigator!=='undefined'&&navigator.onLine===false) { buildSyncFail(); fin(); return; }
+  fetch('data/build-history.js',{cache:'no-store'}).then(r=>{ if(!r.ok) throw new Error('site '+r.status); return r.text(); }).then(t=>{
+    const rows=buildParseList(t); if(!rows.length) throw new Error('empty');
+    const sig=rows.map(r=>r.tag+'|'+(r.what||'')).join('\n');
+    BUILDLOG.sync.okAt=Date.now(); BUILDLOG.sync.fail=false;
+    if(sig!==BUILDLOG.freshSig||!BUILDLOG.fresh) { BUILDLOG.freshSig=sig; BUILDLOG.fresh=rows; buildRefresh(); } else buildRenderSync();
+  }).catch(()=>{ buildSyncFail(); }).then(fin);
+}
+function buildSyncFail() { BUILDLOG.sync.fail=true; BUILDLOG.sync.failAt=Date.now(); buildRenderSync(); }
+// Only the sync line and the header's Live and phone lines (cheap, no list redraw).
+function buildRenderSync() {
+  const s=BUILDLOG.open&&BUILDLOG.el&&BUILDLOG.el.querySelector('.bl-status'); if(!s) return;
+  const h=buildStatusHtml(); if(h!==BUILDLOG.stHtml) { BUILDLOG.stHtml=h; s.innerHTML=h; }
+}
+// A build that appeared, or moved from publishing to live, since the last draw is marked for 4 seconds (the row gets bl-new).
+function buildIsNew(tag) { const t=BUILDLOG.changed[tag]; return !!t&&Date.now()-t<4000; }
+function buildNoteChanges() {
+  const m=buildMemo(), now={}, t=Date.now(); let any=false;
+  for(const r of m.live) now[r.tag]='live';
+  for(const k of m.pub) now[k]='pub';
+  if(BUILDLOG.sig) for(const k in now) if(BUILDLOG.sig[k]!==now[k]) { BUILDLOG.changed[k]=t; any=true; }
+  BUILDLOG.sig=now;
+  if(any&&BUILDLOG.el) setTimeout(()=>{ if(BUILDLOG.el) BUILDLOG.el.querySelectorAll('.bl-new').forEach(e=>e.classList.remove('bl-new')); },4100);
+}
 // force: from the status strip or the first open; otherwise reads at most once in 20 seconds (GitHub allows 60 reads an hour without a token).
 function buildCheck(force) {
   if(!force&&Date.now()-BUILDLOG.checkedAt<20000) return;
   BUILDLOG.checkedAt=Date.now(); BUILDLOG.gh='busy'; if(!BUILDLOG.board) BUILDLOG.boardState='busy';
   BUILDLOG.busy=3; buildRenderUpd();
   const done=()=>{ BUILDLOG.busy=Math.max(0,BUILDLOG.busy-1); if(!BUILDLOG.busy) BUILDLOG.updatedAt=Date.now(); buildRenderUpd(); };
-  fetch('data/build-history.js',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{ const rows=buildParseList(t); if(rows.length) { BUILDLOG.fresh=rows; buildRefresh(); } }).catch(()=>{}).then(done);
+  buildPollSite(done);
   const pushed=buildGh('/contents/data/build-history.js?ref=main',true).then(t=>{ const rows=buildParseList(t); if(!rows.length) throw new Error('empty'); BUILDLOG.pushed=rows; return true; });
   const runs=buildGh('/actions/workflows/publish.yml/runs?per_page=3',false).then(j=>{ const done=(j.workflow_runs||[]).find(x=>x.status==='completed'); BUILDLOG.fail=done&&done.conclusion==='failure'?(done.updated_at||done.created_at):null; return true; });
   Promise.all([pushed.catch(()=>false),runs.catch(()=>false)]).then(ok=>{ BUILDLOG.gh=ok[0]&&ok[1]?'ok':'fail'; if(!ok[0]) BUILDLOG.pushed=null; if(!ok[1]) BUILDLOG.fail=null; buildRefresh(); }).then(done);
@@ -389,12 +450,17 @@ function buildCheck(force) {
 const BUILD_AUTO_TOKEN=60000, BUILD_AUTO_NOTOKEN=300000;
 function buildAutoGap() { return buildLs('aot-gh-token')?BUILD_AUTO_TOKEN:BUILD_AUTO_NOTOKEN; }
 function buildAutoTick() {
-  if(!BUILDLOG.open||BUILDLOG.busy||document.visibilityState==='hidden') return;
-  if(Date.now()-BUILDLOG.checkedAt>=buildAutoGap()) buildCheck(true);
+  if(!BUILDLOG.open||document.visibilityState==='hidden') return;
+  if(Date.now()-BUILDLOG.polledAt>=BUILD_POLL-1000) buildPollSite(); else buildRenderSync();
+  if(!BUILDLOG.busy&&Date.now()-BUILDLOG.checkedAt>=buildAutoGap()) buildCheck(true);
 }
-setInterval(buildAutoTick,10000);
-document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&BUILDLOG.open) buildCheck(false); });
-window.addEventListener('pageshow',e=>{ if(e.persisted&&BUILDLOG.open) buildCheck(false); });
+setInterval(buildAutoTick,BUILD_POLL);
+// Coming back into view, getting the network back or the page returning from the back-forward cache reads at once (the site always, GitHub at most
+// once in 20 seconds); losing the network marks the sync offline without waiting for a failed read.
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&BUILDLOG.open) { buildPollSite(); buildCheck(false); } });
+window.addEventListener('pageshow',e=>{ if(e.persisted&&BUILDLOG.open) { buildPollSite(); buildCheck(false); } });
+window.addEventListener('online',()=>{ if(BUILDLOG.open) { buildPollSite(); buildCheck(true); } });
+window.addEventListener('offline',()=>{ if(BUILDLOG.open) buildSyncFail(); });
 
 // ---- Filters sheet (plan 3.7): Theme, Status, Show housekeeping
 function buildFiltersHtml() {
@@ -467,6 +533,7 @@ function buildHistoryBuild() {
 function buildHistoryOpen() {
   if(BUILDLOG.open) return;
   BUILDLOG.open=true; BUILDLOG.days=null; BUILDLOG.tries={}; BUILDLOG.amonths={}; BUILDLOG.adays={}; BUILDLOG.sheet=null; BUILDLOG.fsheet=false; BUILDLOG.q=''; BUILDLOG.view='recent'; BUILDLOG.f={theme:[],status:[],house:false};
+  BUILDLOG.sig=null; BUILDLOG.changed={}; BUILDLOG.freshSig=''; BUILDLOG.sync={okAt:0,failAt:0,fail:false}; buildInvalidate(); buildNoteChanges();
   if(typeof sfx!=='undefined'&&sfx.select) sfx.select();
   let el=BUILDLOG.el;
   if(!el) {

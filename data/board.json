@@ -64,9 +64,11 @@
    "col": "prog",
    "theme": "Game Shell",
    "title": "Build Command Center: plan and live status header",
-   "next": "In progress. This session turns Tom's BUILD COMMAND CENTER spec v1.0 (claude/build-command-center/00-product-spec.md) into context files and one card per package (P1 Overview and navigation, P2 Pipeline and My Tests, P3 History and details, P4 polish and regression), then builds P0: the always-visible live and this-phone status header with the 10 second site poll and the honest stale and offline states, on top of the existing Builds screen (engine/build-history.js, claude/builds-plan.md).",
-   "blocks": [],
-   "after": "nothing for Tom: end",
+   "next": "Shipped as bcc1: the Builds screen header now names the Live build and this phone's build with a word status, polls the site every 10 seconds, shows live, stale and offline sync honestly and marks new builds. The plan is in claude/build-command-center/ (spec, architecture, invariants, one file per package). Next: c-bcc2, then c-bcc3 to c-bcc7 in order; Tom gets one play card, t-bccplay, at the end.",
+   "blocks": [
+    "c-bcc2"
+   ],
+   "after": "nothing for Tom: c-bcc2",
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
@@ -77,6 +79,10 @@
     {
      "d": "2026-12-04",
      "t": "Tom, with the BUILD COMMAND CENTER spec v1.0 from ChatGPT: \"i approve full repo access for you to assess and being implementing anything related to this\". New card: no open card covers the Builds screen redesign beyond builds1 to builds3 (shipped 2026-11-20)."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Built P0 (claude/build-command-center/10-live-status.md) and wrote the plan: six package cards c-bcc2 to c-bcc7 and Tom's play card t-bccplay."
     }
    ],
    "prompt": {
@@ -88,6 +94,242 @@
     "effort": "high (a design across one screen's script and styles with nothing written to follow, one session can hold it)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/builds-plan.md section 8 and claude/build-command-center/00-product-spec.md, then card c-bcc1 in data/board.json. Your first push is the commit board: start c-bcc1. Build tag bcc1. Plan the packages in claude/build-command-center/ and build P0 on engine/build-history.js. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "c-bcc2",
+   "tag": "bcc2",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Game Shell",
+   "night": false,
+   "title": "Build Command Center: tabs, shared counts, Overview",
+   "next": "Starts after c-bcc1 ships. Adds the four tabs (Overview, Pipeline, My Tests, History), the one counting function and the Overview on the Builds screen. Package file: claude/build-command-center/20-overview.md; decisions: 01-architecture.md.",
+   "blocks": [
+    "c-bcc3"
+   ],
+   "after": "nothing for Tom: c-bcc3",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "created by c-bcc1"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Created by c-bcc1 from Tom's BUILD COMMAND CENTER spec v1.0 (claude/build-command-center/00-product-spec.md); package file 20-overview.md."
+    }
+   ],
+   "prompt": {
+    "what": "Adds the four tabs (Overview, Pipeline, My Tests, History), the one counting function and the Overview on the Builds screen.",
+    "before": [
+     "Card c-bcc1 must have shipped. Nothing else."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the tab move changes many older checks and the session works out how each one maps; none of the three Fable conditions holds)",
+    "effort": "high (a new tab bar and a counting function that three views share, with older tests to move; one session can hold it)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/build-command-center/02-shared-invariants.md, claude/build-command-center/20-overview.md and card c-bcc2 in data/board.json. Your first push is the commit board: start c-bcc2. Build tag bcc2, and nothing else. Follow the package file exactly: its Instructions, Edge cases and Acceptance tests, run python3 tools/buildlog_test.py and the full python3 tools/smoke.py, look at every picture, write the Built notes into the package file, then ship with python3 tools/ship.py bcc2. If an instruction conflicts with the code, stop and write ended without shipping on the card with the one conflict. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "waiting_on": "claude"
+  },
+  {
+   "id": "c-bcc3",
+   "tag": "bcc3",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Game Shell",
+   "night": false,
+   "title": "Build Command Center: Pipeline",
+   "next": "Starts after c-bcc2 ships. Makes Pipeline four sections (publishing, building, queued, failed or blocked) with scoped counts and no invented progress. Package file: claude/build-command-center/30-pipeline.md; decisions: 01-architecture.md.",
+   "blocks": [
+    "c-bcc4"
+   ],
+   "after": "nothing for Tom: c-bcc4",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "created by c-bcc1"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Created by c-bcc1 from Tom's BUILD COMMAND CENTER spec v1.0 (claude/build-command-center/00-product-spec.md); package file 30-pipeline.md."
+    }
+   ],
+   "prompt": {
+    "what": "Makes Pipeline four sections (publishing, building, queued, failed or blocked) with scoped counts and no invented progress.",
+    "before": [
+     "Card c-bcc2 must have shipped. Nothing else."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in the package file and tests catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/build-command-center/02-shared-invariants.md, claude/build-command-center/30-pipeline.md and card c-bcc3 in data/board.json. Your first push is the commit board: start c-bcc3. Build tag bcc3, and nothing else. Follow the package file exactly: its Instructions, Edge cases and Acceptance tests, run python3 tools/buildlog_test.py and the full python3 tools/smoke.py, look at every picture, write the Built notes into the package file, then ship with python3 tools/ship.py bcc3. If an instruction conflicts with the code, stop and write ended without shipping on the card with the one conflict. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "waiting_on": "claude"
+  },
+  {
+   "id": "c-bcc4",
+   "tag": "bcc4",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Game Shell",
+   "night": false,
+   "title": "Build Command Center: My Tests inbox",
+   "next": "Starts after c-bcc3 ships. Makes My Tests an inbox of Tom cards grouped by feature and typed, each one tap from its card. Package file: claude/build-command-center/40-testing-inbox.md; decisions: 01-architecture.md.",
+   "blocks": [
+    "c-bcc5"
+   ],
+   "after": "nothing for Tom: c-bcc5",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "created by c-bcc1"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Created by c-bcc1 from Tom's BUILD COMMAND CENTER spec v1.0 (claude/build-command-center/00-product-spec.md); package file 40-testing-inbox.md."
+    }
+   ],
+   "prompt": {
+    "what": "Makes My Tests an inbox of Tom cards grouped by feature and typed, each one tap from its card.",
+    "before": [
+     "Card c-bcc3 must have shipped. Nothing else."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in the package file and tests catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/build-command-center/02-shared-invariants.md, claude/build-command-center/40-testing-inbox.md and card c-bcc4 in data/board.json. Your first push is the commit board: start c-bcc4. Build tag bcc4, and nothing else. Follow the package file exactly: its Instructions, Edge cases and Acceptance tests, run python3 tools/buildlog_test.py and the full python3 tools/smoke.py, look at every picture, write the Built notes into the package file, then ship with python3 tools/ship.py bcc4. If an instruction conflicts with the code, stop and write ended without shipping on the card with the one conflict. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "waiting_on": "claude"
+  },
+  {
+   "id": "c-bcc5",
+   "tag": "bcc5",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Game Shell",
+   "night": false,
+   "title": "Build Command Center: History",
+   "next": "Starts after c-bcc4 ships. Merges recent and archived builds into one searchable History with date, theme and status filters. Package file: claude/build-command-center/50-history.md; decisions: 01-architecture.md.",
+   "blocks": [
+    "c-bcc6"
+   ],
+   "after": "nothing for Tom: c-bcc6",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "created by c-bcc1"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Created by c-bcc1 from Tom's BUILD COMMAND CENTER spec v1.0 (claude/build-command-center/00-product-spec.md); package file 50-history.md."
+    }
+   ],
+   "prompt": {
+    "what": "Merges recent and archived builds into one searchable History with date, theme and status filters.",
+    "before": [
+     "Card c-bcc4 must have shipped. Nothing else."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in the package file and tests catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/build-command-center/02-shared-invariants.md, claude/build-command-center/50-history.md and card c-bcc5 in data/board.json. Your first push is the commit board: start c-bcc5. Build tag bcc5, and nothing else. Follow the package file exactly: its Instructions, Edge cases and Acceptance tests, run python3 tools/buildlog_test.py and the full python3 tools/smoke.py, look at every picture, write the Built notes into the package file, then ship with python3 tools/ship.py bcc5. If an instruction conflicts with the code, stop and write ended without shipping on the card with the one conflict. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "waiting_on": "claude"
+  },
+  {
+   "id": "c-bcc6",
+   "tag": "bcc6",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Game Shell",
+   "night": false,
+   "title": "Build Command Center: build details panel",
+   "next": "Starts after c-bcc5 ships. Gives the details view every field of the spec, as a docked panel on a wide window and a full screen on a phone. Package file: claude/build-command-center/60-build-details.md; decisions: 01-architecture.md.",
+   "blocks": [
+    "c-bcc7"
+   ],
+   "after": "nothing for Tom: c-bcc7",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "created by c-bcc1"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Created by c-bcc1 from Tom's BUILD COMMAND CENTER spec v1.0 (claude/build-command-center/00-product-spec.md); package file 60-build-details.md."
+    }
+   ],
+   "prompt": {
+    "what": "Gives the details view every field of the spec, as a docked panel on a wide window and a full screen on a phone.",
+    "before": [
+     "Card c-bcc5 must have shipped. Nothing else."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in the package file and tests catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/build-command-center/02-shared-invariants.md, claude/build-command-center/60-build-details.md and card c-bcc6 in data/board.json. Your first push is the commit board: start c-bcc6. Build tag bcc6, and nothing else. Follow the package file exactly: its Instructions, Edge cases and Acceptance tests, run python3 tools/buildlog_test.py and the full python3 tools/smoke.py, look at every picture, write the Built notes into the package file, then ship with python3 tools/ship.py bcc6. If an instruction conflicts with the code, stop and write ended without shipping on the card with the one conflict. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "waiting_on": "claude"
+  },
+  {
+   "id": "c-bcc7",
+   "tag": "bcc7",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Game Shell",
+   "night": false,
+   "title": "Build Command Center: visual system and regression",
+   "next": "Starts after c-bcc6 ships. Puts the spec colors in one set of CSS variables, polishes layouts at three widths and proves every acceptance criterion; hands to Tom for one play check. Package file: claude/build-command-center/70-visual-polish.md; decisions: 01-architecture.md.",
+   "blocks": [],
+   "after": "t-bccplay",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "created by c-bcc1"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Created by c-bcc1 from Tom's BUILD COMMAND CENTER spec v1.0 (claude/build-command-center/00-product-spec.md); package file 70-visual-polish.md."
+    }
+   ],
+   "prompt": {
+    "what": "Puts the spec colors in one set of CSS variables, polishes layouts at three widths and proves every acceptance criterion; hands to Tom for one play check.",
+    "before": [
+     "Card c-bcc6 must have shipped. Nothing else."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in the package file and tests catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/build-command-center/02-shared-invariants.md, claude/build-command-center/70-visual-polish.md and card c-bcc7 in data/board.json. Your first push is the commit board: start c-bcc7. Build tag bcc7, and nothing else. Follow the package file exactly: its Instructions, Edge cases and Acceptance tests, run python3 tools/buildlog_test.py and the full python3 tools/smoke.py, look at every picture, write the Built notes into the package file, then ship with python3 tools/ship.py bcc7. If an instruction conflicts with the code, stop and write ended without shipping on the card with the one conflict. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "waiting_on": "claude"
+  },
+  {
+   "id": "t-bccplay",
+   "title": "Judge the new Builds screen on your phone",
+   "theme": "Game Shell",
+   "lane": "tom",
+   "col": "wait",
+   "waiting_on": "claude",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "next": "Open the game, RELOAD, then tap the build chip at the top left of the welcome screen. Judge by eye: the Live now and This phone lines are the first thing you see, the four tabs (Overview, Pipeline, My Tests, History) are easy to tell apart and tap, Overview shows what needs you and what is being built, and a build pushed while the screen is open appears by itself within about 10 seconds. Report anything off with the REPORT tab.",
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Added by c-bcc1: the one look-and-feel check for the whole Build Command Center chain; every yes or no fact is tested by the sessions."
+    }
+   ],
+   "first": "Wait until card c-bcc7 has shipped (this card then moves to Up next by itself)."
   },
   {
    "id": "c-battlecmd1",

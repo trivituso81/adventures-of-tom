@@ -1,3 +1,13 @@
+## bcc1 (2026-12-04): Builds screen: the header now names the Live build and this phone's build with a word status, checks the site every 10 seconds, and says honestly when it is stale or offline
+
+Card c-bcc1 (Build Command Center, P0). Tom sent his BUILD COMMAND CENTER spec v1.0 and approved working on it in the repo. The full plan is in `claude/build-command-center/` (spec, architecture decisions, shared invariants, one file per package, integration checks); six package cards (c-bcc2 to c-bcc7) wait in order and Tom has one play card at the end (t-bccplay).
+
+- **Header.** `Live now: <build>` (the newest row of the list the site itself serves, so it exists only after a publish), `This phone: <build>` with Up to date, Update available or Unknown, the sentence of newer and publishing counts (unchanged), and a sync line: Live sync with the time of the last good read, Not updated since (stale after 35 s), or Offline with the last good time. The reload button is now named UPDATE GAME.
+- **Polling.** The site's list is read every 10 seconds while the screen is open and in view, at once when the app returns to the foreground or the network comes back, and the GitHub reads (publishing, publish failure, board) keep their 60 s with a token and 300 s without. A poll that changes nothing redraws only the header; a poll never reloads the game and never moves the scroll, search, filters or an open sheet. A build that appears or becomes live while open is marked green for 4 seconds (no motion with reduced motion).
+- **Known gap.** The spec asks for 1 to 2 seconds. The site is static hosting with no push channel, so LIVE and phone status refresh in 10 seconds; PUBLISHING, the board and tests in 60 seconds with a saved GitHub token, 5 minutes without.
+- **Not changed.** No data file, no build record, no board logic. Tabs are unchanged until c-bcc2.
+- **Tests.** `python3 tools/buildlog_test.py` check B17 (32 assertions, portrait and landscape: header words, live, stale, offline and recovery, 10 s cadence and no read at 3 s, unchanged poll leaves the list alone, new build marked then cleared, no page reload, Unknown and Up to date phones, 44 px targets), all earlier checks pass; full `tools/smoke.py`; `tools/board_check.py`.
+
 ## stdposes11b (2026-12-05): Rose's victory and her six revised moves, and Boppy's revised victory, are in the game
 
 Card c-stdposes11. Tom (12-04): "these should have rose's victory and boppy's revised victory", with Rose's six moves as see-through WebM. Same path as stdposes11 (the Battle Guide's cut of an uploaded video, `--unshadow`). Not seen on the phone yet.

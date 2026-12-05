@@ -12,8 +12,18 @@
 #buildlog.page .bl-refresh{margin-right:0}
 .bl-status{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px 8px 14px;border-bottom:1px solid #2c3342;color:#cfd5e2;line-height:1.35}
 .bl-st1{font-size:14px}.bl-st1 b{color:#f3dfa8;font-family:ui-monospace,Menlo,monospace;font-weight:600;word-break:break-all}.bl-st2{margin-top:1px;font-size:12px;color:#aeb6c6}
-.bl-reload{flex:none;min-width:84px;height:44px;padding:0 14px;border:1px solid #b8914a;border-radius:5px;background:#3a2f14;color:#f3dfa8;font-size:13px;letter-spacing:.5px}
+.bl-reload{flex:none;min-width:84px;max-width:110px;line-height:1.2;height:44px;padding:0 14px;border:1px solid #b8914a;border-radius:5px;background:#3a2f14;color:#f3dfa8;font-size:13px;letter-spacing:.5px}
 .bl-st3{margin-top:1px;font-size:12px;color:#ff9b8f}.bl-st3.dim{color:#8790a3}
+/* bcc1: live and this-phone header. Status is words first; the color only backs them up (spec 00-product-spec.md, Visual system). */
+.bl-st0{font-size:14px}.bl-st0 b{color:#69d5a0;font-family:ui-monospace,Menlo,monospace;font-weight:600;word-break:break-all}.bl-st0 .dim{color:#8790a3}
+.bl-dev{display:inline-block;margin-left:4px;padding:1px 8px;border:1px solid;border-radius:10px;font:11px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.5px;white-space:nowrap;vertical-align:1px}
+.bl-dev.ok{border-color:#69d5a0;background:#143324;color:#69d5a0}.bl-dev.update{border-color:#e6a16d;background:#3a2615;color:#e6a16d}.bl-dev.unknown{border-color:#6a7283;background:#232834;color:#aeb6c6}
+.bl-st4{display:flex;align-items:center;gap:6px;margin-top:2px;font-size:12px;color:#aeb6c6}
+.bl-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#6a7283}
+.bl-st4.live .bl-dot{background:#69d5a0}.bl-st4.stale{color:#e4c779}.bl-st4.stale .bl-dot{background:#e4c779}.bl-st4.offline{color:#ea7d7d}.bl-st4.offline .bl-dot{background:#ea7d7d}
+.bl-row.bl-new{animation:blnew 4s ease-out}
+@keyframes blnew{0%{background:#69d5a066;box-shadow:inset 3px 0 0 #69d5a0}100%{background:transparent;box-shadow:inset 3px 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.bl-row.bl-new{animation:none;box-shadow:inset 3px 0 0 #69d5a0}}
 .bl-views{display:flex;gap:8px;padding:8px 10px;border-bottom:1px solid #2c3342}
 .bl-views button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 8px;border:1px solid #4b5160;border-radius:5px;background:#232834;color:#f2e6cc;font-size:13px}
 .bl-views button[aria-pressed=true]{border-color:#b8914a;background:#3a2f14;color:#f3dfa8}

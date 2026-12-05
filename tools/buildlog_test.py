@@ -390,6 +390,64 @@ with sync_playwright() as pw:
             need(sent in pg.inner_text('.bl-dwrap .bl-ssent'), f'{layout} B13: ?build={want_tag} opens that build\'s sheet ({pg.inner_text(".bl-dwrap .bl-ssent")[:60]!r})')
             if want_tag=='old-1': pg.screenshot(path=f'{OUT}/{layout}-22-page-sheet-archived.png')
             ctx.close()
+        # B17 (bcc1, Build Command Center P0; plan claude/build-command-center/10-live-status.md): the header names the LIVE build and this phone's build and says in
+        # words whether the phone is up to date, has an update available or is unknown; a sync line says live, stale or offline; the site is polled by itself every
+        # 10 seconds; a poll that changed nothing redraws no list; a new build is marked for 4 seconds; and no poll ever reloads the game.
+        def b17_ctx(saved):
+            c=br.new_context(viewport=vp,has_touch=True,timezone_id='America/Los_Angeles',service_workers='block')
+            if saved: c.add_init_script("try{localStorage.setItem('aot-build','%s')}catch(e){}"%saved)
+            g=c.new_page(); e=[]; g.on('pageerror',lambda x: e.append(str(x))); routes(g)
+            return c,g,e
+        ctx,pg,errs=b17_ctx(MINE)
+        site={'fail':False,'hist':HIST,'n':0}
+        def site_route(r):
+            if 'api.github.com' in r.request.url: r.fallback(); return
+            site['n']+=1
+            if site['fail']: r.fulfill(status=503,body='down')
+            else: r.fulfill(status=200,content_type='application/javascript',body=site['hist'])
+        pg.route('**/data/build-history.js*',site_route)
+        pg.goto(f'http://127.0.0.1:{port}/builds.html'); pg.wait_for_selector('#buildlog.page .bl-row'); pg.wait_for_timeout(900)
+        pg.evaluate("()=>{ window.__keep=1; }")
+        st=pg.inner_text('.bl-status')
+        need('Live now: board-a1' in st and 'This phone: '+MINE in st and 'Update available' in st, f'{layout} B17: the header names the live build and this phone with the word Update available ({st!r})')
+        need(pg.get_attribute('.bl-st4','data-sync')=='live' and 'Live sync. Last updated ' in st, f'{layout} B17: the sync line says live with the time of the last read ({st!r})')
+        need(pg.locator('.bl-reload').inner_text().strip()=='UPDATE GAME', f'{layout} B17: the game update action is named UPDATE GAME')
+        pg.screenshot(path=f'{OUT}/{layout}-24-header-live.png')
+        n0=site['n']; pg.evaluate("()=>{ BUILDLOG.polledAt=Date.now()-10000; buildAutoTick(); }"); pg.wait_for_timeout(500)
+        need(site['n']>n0, f'{layout} B17: the site is read again by itself after 10 seconds')
+        n1=site['n']; pg.evaluate("()=>{ BUILDLOG.polledAt=Date.now()-3000; buildAutoTick(); }"); pg.wait_for_timeout(300)
+        need(site['n']==n1, f'{layout} B17: the site is not read again after only 3 seconds')
+        pg.evaluate("()=>{ document.querySelector('.bl-list .bl-row').dataset.keep='1'; }")
+        pg.evaluate("()=>{ BUILDLOG.polledAt=Date.now()-10000; buildAutoTick(); }"); pg.wait_for_timeout(500)
+        need(pg.evaluate("()=>document.querySelector('.bl-list .bl-row').dataset.keep==='1'"), f'{layout} B17: a poll that changed nothing does not redraw the list')
+        site['fail']=True; pg.evaluate("()=>{ BUILDLOG.polledAt=Date.now()-10000; buildAutoTick(); }"); pg.wait_for_timeout(500)
+        st=pg.inner_text('.bl-status')
+        need(pg.get_attribute('.bl-st4','data-sync')=='offline' and 'Offline. Last synced ' in st and len(tags_in_list(pg))>0, f'{layout} B17: a failed read says Offline with the last good time and keeps the list ({st!r})')
+        pg.screenshot(path=f'{OUT}/{layout}-25-header-offline.png')
+        site['fail']=False; pg.evaluate("()=>{ BUILDLOG.polledAt=Date.now()-10000; buildAutoTick(); }"); pg.wait_for_timeout(500)
+        need(pg.get_attribute('.bl-st4','data-sync')=='live', f'{layout} B17: the next read that works goes back to live by itself')
+        pg.evaluate("()=>{ BUILDLOG.sync.okAt=Date.now()-60000; buildRenderSync(); }")
+        st=pg.inner_text('.bl-status')
+        need(pg.get_attribute('.bl-st4','data-sync')=='stale' and 'Not updated since ' in st, f'{layout} B17: data older than 35 seconds says stale ({st!r})')
+        FRESH={'tag':'fresh-1','at':at(0,11,58),'what':'A build that landed while the screen was open','card':'c-fresh','theme':'Tools'}
+        site['hist']='// x\nconst BUILD_HISTORY=[\n'+',\n'.join(json.dumps(r) for r in [FRESH]+ROWS)+'\n];\n'
+        pg.evaluate("()=>{ BUILDLOG.polledAt=Date.now()-10000; buildAutoTick(); }"); pg.wait_for_timeout(600)
+        need(pg.locator('.bl-row.bl-new[data-tag="fresh-1"]').count()==1 and 'Live now: fresh-1' in pg.inner_text('.bl-status'), f'{layout} B17: a build that lands while open is marked and becomes the live build')
+        pg.screenshot(path=f'{OUT}/{layout}-26-header-new-build.png')
+        pg.wait_for_timeout(4400)
+        need(pg.locator('.bl-row.bl-new').count()==0, f'{layout} B17: the mark goes away after 4 seconds')
+        need(pg.evaluate("()=>window.__keep===1"), f'{layout} B17: no poll reloaded the page')
+        need(not small(pg), f'{layout} B17: everything in the header is 44 px or more ({small(pg)})')
+        need(not errs, f'{layout} B17: no page errors {errs[:3]}')
+        ctx.close()
+        ctx,pg,errs=b17_ctx(None); pg.goto(f'http://127.0.0.1:{port}/builds.html'); pg.wait_for_selector('#buildlog.page .bl-status'); pg.wait_for_timeout(900)
+        st=pg.inner_text('.bl-status')
+        need('Unknown' in st and 'Live now: board-a1' in st and pg.locator('.bl-reload').count()==0, f'{layout} B17: a phone with no saved build says Unknown and offers no update ({st!r})')
+        ctx.close()
+        ctx,pg,errs=b17_ctx('board-a1'); pg.goto(f'http://127.0.0.1:{port}/builds.html'); pg.wait_for_selector('#buildlog.page .bl-status'); pg.wait_for_timeout(900)
+        st=pg.inner_text('.bl-status')
+        need('Up to date' in st and pg.locator('.bl-reload').count()==0, f'{layout} B17: a phone on the live build says Up to date and offers no update ({st!r})')
+        ctx.close()
         # the Admin page offers Builds with a live line
         # B15 (refresh1): a Refresh button and "Updated <time>" in the header on every tab; tapping it reads again and In the works shows the new
         # card; the screen also checks again by itself while open (every minute with a token, 5 without) and when the app comes back into view.
