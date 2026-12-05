@@ -17772,7 +17772,7 @@
    "id": "c-polishloop2",
    "tag": "polishloop2",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Polish loop proof: remake Tom's four weak Frequent Fliers",
@@ -17818,13 +17818,16 @@
     {
      "d": "2026-12-05",
      "t": "Result (polishloop2a): the reference first. Reserve Card Flex, recorded as it plays today and scored by a fresh critic, got 2 to 6 (lowest 2 on the mouth, the card's size and the code-drawn effects); the version recorded has three builds since Tom's awesome that he never saw, one of which stopped the mouth moving. The bar stays 7 and is read against it (claude/studio/polish-loop.md section 10). The four moves recorded as they are; what the frames showed is in each sheet's note. Four beat sheets pass the check; four Tom decide cards (1 of 4 to 4 of 4). Paid if he says go: three new pictures, about $0.15. Nothing paid."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Part shipped as polishloop2a: the polish loop's first step on your four weak Frequent Fliers: a beat sheet for each to approve, and your favourite scored as the reference"
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukDgz1so2TvQeCMCwBj",
     "opening": "\"Read CLAUDE.md (the section The polish loop), claude/studio/polish-loop.md (all)\""
-   },
-   "waiting_on": "tom"
+   }
   },
   {
    "id": "b-board-polishloop",
@@ -18194,8 +18197,10 @@
    "url": "https://claude.ai/code/session_01RXeukDgz1so2TvQeCMCwBj",
    "title": "Polish loop proof: remake Tom's four weak Frequent Fliers",
    "first": "2026-12-05T12:10:04-08:00",
-   "last": "2026-12-05T12:10:04-08:00",
-   "tags": [],
+   "last": "2026-12-05T12:29:56-08:00",
+   "tags": [
+    "polishloop2a"
+   ],
    "cards": [
     "c-polishloop2"
    ]
@@ -23588,54 +23593,6 @@
     "c-reports-9",
     "c-reports-8"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGuUS6mkJhboMf4inb",
-   "title": "Night shift: queued cards start by themselves overnight",
-   "first": "2026-11-21T20:17:27Z",
-   "last": "2026-11-21T20:30:02Z",
-   "tags": [
-    "nightshift"
-   ],
-   "cards": [
-    "c-nightshift"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEPoSEs3hccRneDav9",
-   "title": "Fix: Read a few item banners on your phone",
-   "first": "2026-11-21T20:24:44Z",
-   "last": "2026-11-21T20:24:44Z",
-   "tags": [
-    "fix-itemdefplay"
-   ],
-   "cards": [
-    "c-fix-itemdefplay"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDbVsJeQieoJ7VeKSu",
-   "title": "Ding sound on the Lounge Pass sparkle",
-   "first": "2026-11-21T20:15:28Z",
-   "last": "2026-11-21T20:22:36Z",
-   "tags": [
-    "anim-tom-loungepass-ding"
-   ],
-   "cards": [
-    "c-anim-tom-loungepass-ding"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCazpoWKUkqu97U4wN",
-   "title": "Fix the report backlog (1 open)",
-   "first": "2026-11-21T20:15:22Z",
-   "last": "2026-11-21T20:18:19Z",
-   "tags": [
-    "reports-2026-11-21"
-   ],
-   "cards": [
-    "c-reports-8"
-   ]
   }
  ],
  "seen": {
@@ -23787,8 +23744,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "d372c07c04b6b4b75176cbf4960c8293cc13429f",
- "synced_at": "2026-12-05T20:10:21+00:00",
+ "synced": "21a22297c860bcd92143a63ad50e8682afbcb045",
+ "synced_at": "2026-12-05T20:30:11+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
