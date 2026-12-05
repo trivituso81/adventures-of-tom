@@ -20,13 +20,20 @@ permissions:
   contents: write
   actions: write   # attn1: re-run a failed service job once (tools/board_sync.py make_rerun)
 
-# One at a time, and none is dropped for a newer one: every run reads the commits since the board's `synced` commit.
-concurrency:
-  group: board-sync
-  cancel-in-progress: false
-
 jobs:
   sync:
+    # perftriggers1 (claude/perf-audit.md 3.3): an art-gen run that did nothing does not start this job, so it costs no runner. art-gen is started by every push that
+    # touches data/board.json or data/art-requests.json and its job skips unless the push is a tap ("board: generate ...", "art: generate ...") or a manual run.
+    # Not started: an art-gen workflow_run whose conclusion is skipped (the "completed" event of such a run), or a push-triggered one whose head commit is not a tap
+    # (its "requested" event, where the conclusion is not known yet). Everything else starts it: other workflows, schedule, push, dispatch, and every art-gen tap
+    # or manual run (requested, completed, failed or cancelled).
+    if: "github.event_name != 'workflow_run' || github.event.workflow_run.name != 'art-gen' || (github.event.workflow_run.conclusion != 'skipped' && (github.event.workflow_run.event != 'push' || startsWith(github.event.workflow_run.head_commit.message, 'board: generate ') || startsWith(github.event.workflow_run.head_commit.message, 'art: generate ')))"
+    # One at a time, and none is dropped for a newer one: every run reads the commits since the board's `synced` commit.
+    # perftriggers1: on the JOB, not the workflow (wanstuck1). At workflow level a run whose job is skipped by the `if` above still joined the group and
+    # replaced the one waiting run, so a waiting run that had real cards to move was dropped for a run that does nothing. A skipped job joins no group.
+    concurrency:
+      group: board-sync
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

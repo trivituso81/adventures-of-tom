@@ -665,5 +665,42 @@ r = pbc_run(pc, pc, '--changed', 'BEFORE', '--push', vc['tag']); check('pbc: --c
 wf = open(os.path.join(HERE, '..', '.github', 'workflows', 'board-sync.yml'), encoding='utf-8').read()
 check('pbc: board-sync.yml saves the board before the sync and checks with --changed', 'cp data/board.json /tmp/board-before.json' in wf and 'board_check.py --changed /tmp/board-before.json' in wf and wf.index('cp data/board.json /tmp/board-before.json') < wf.index('python3 tools/board_sync.py --service') < wf.index('python3 tools/board_sync.py | tee /tmp/git.txt'))   # before the first step that writes the board (the service step)
 
+# ---- perftriggers1 (claude/perf-audit.md 3.3): the job-level `if` keeps an art-gen run that did nothing from starting board-sync, and a run that could move a card still starts it.
+# The expression is read from the real workflow file and evaluated here (only ==, !=, &&, ||, !, startsWith and the three contexts it uses).
+import re as _re
+_m = _re.search(r'^    if: "(.*)"\s*$', wf, _re.M)
+check('pt1: board-sync.yml has a job-level if', bool(_m))
+_expr = _m.group(1) if _m else 'True'
+
+
+def _runs(ev, wr=None):
+    wr = wr or {}
+    e = _expr.replace('&&', ' and ').replace('||', ' or ')
+    e = _re.sub(r'!(?!=)', ' not ', e)
+    e = e.replace('github.event_name', 'EV').replace('github.event.workflow_run.head_commit.message', 'MSG')
+    e = _re.sub(r'github\.event\.workflow_run\.(\w+)', r'WR_\1', e)
+    e = _re.sub(r'startsWith\(([A-Z_a-z]+),\s*', r'(\1 or "").startswith(', e)
+    env = {'EV': ev, 'MSG': wr.get('msg'), 'WR_name': wr.get('name'), 'WR_event': wr.get('event'), 'WR_conclusion': wr.get('conclusion')}
+    return bool(eval(e, {'__builtins__': {}}, env))
+
+
+def _ag(event, conclusion, msg):
+    return {'name': 'art-gen', 'event': event, 'conclusion': conclusion, 'msg': msg}
+
+
+check('pt1: a push starts it', _runs('push'))
+check('pt1: the hourly schedule and a manual run start it', _runs('schedule') and _runs('workflow_dispatch'))
+check('pt1: art-gen requested for a push that is no tap does NOT start it', not _runs('workflow_run', _ag('push', None, 'studiopilot1b: stamp')))
+check('pt1: art-gen completed as skipped does NOT start it', not _runs('workflow_run', _ag('push', 'skipped', 'board: start c-x')))
+check('pt1: art-gen completed as skipped does NOT start it (any event)', not _runs('workflow_run', _ag('workflow_dispatch', 'skipped', None)))
+check('pt1: art-gen requested for a board tap starts it', _runs('workflow_run', _ag('push', None, 'board: generate t-kitchen')))
+check('pt1: art-gen completed after a board tap starts it (success, failure, cancelled)', all(_runs('workflow_run', _ag('push', c, 'board: generate t-kitchen')) for c in ('success', 'failure', 'cancelled')))
+check('pt1: art-gen for a Library GENERATE starts it', _runs('workflow_run', _ag('push', None, 'art: generate ch1-x')) and _runs('workflow_run', _ag('push', 'success', 'art: generate ch1-x')))
+check('pt1: a manual art-gen run starts it (requested and completed)', _runs('workflow_run', _ag('workflow_dispatch', None, None)) and _runs('workflow_run', _ag('workflow_dispatch', 'success', None)))
+check('pt1: every other workflow still starts it, skipped or not', all(_runs('workflow_run', {'name': n, 'event': 'push', 'conclusion': c, 'msg': 'x'}) for n in ('clip-gen', 'voice-gen', 'clip-gate', 'art-bake', 'wan-gen') for c in (None, 'success', 'skipped', 'failure')))
+# the concurrency group sits on the job (a skipped job joins no group), never at the top of the file
+check('pt1: board-sync concurrency is on the job, not at the top of the file', not _re.search(r'^concurrency:', wf, _re.M) and _re.search(r'^    concurrency:\n      group: board-sync\n      cancel-in-progress: false', wf, _re.M))
+check('pt1: the R6 step keeps its own guard', "github.event.workflow_run.name == 'art-gen'" in wf and "startsWith(github.event.workflow_run.head_commit.message, 'board: generate ')" in wf)
+
 print('board_sync_test: %s' % ('FAILED: ' + ', '.join(fails) if fails else 'all passed'))
 sys.exit(1 if fails else 0)
