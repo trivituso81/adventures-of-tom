@@ -2,7 +2,7 @@
 
 Process: claude/animation-studio.md. Route: the API (section 7), one board button per step, docs/STUDIO_API.md. This record is written as the batch runs.
 
-Status: plan revised 2026-12-04 21:4x after Tom's notes (Suite Door line first; Skill 4 renamed Flight Canceled; Capstone rebuilt twice, now on Delta Million Miler status itself). Waiting for Tom's go. Nothing is paid.
+Status: plan revised 2026-12-04 21:4x after Tom's notes (Suite Door line first; Skill 4 renamed Flight Canceled; Capstone now follows Tom's own design: the Porsche transfer with private stairs and a red carpet). Waiting for Tom's go. Nothing is paid.
 
 ## 1. The plan (draft, not yet approved)
 
@@ -14,7 +14,7 @@ Common to all three: Tom, the anchor `art/raw/stage/studio-tom-idle-grey.png` (f
 |---|---|---|---|---|
 | Suite Door Slide (`suite_door_slide`) | none | "Go away." said just before the doors close; the close is a quick motion (Tom 12-04 21:15 and 21:23) | Tom's | 3 syllables, 0.9 s |
 | Flight Canceled (was Gate-Podium Mic Change, `gate_podium_mic_change`; Tom 12-04 21:27: "way too ambiguous", "Tom announces your flight is canceled") | none | "Your flight is canceled. Enjoy the terminal." | my draft, snarkier at his request | 11 syllables, 3.1 s |
-| Million-Miler Bump (was Widebody Flyover, `tarmac_porsche_transfer`) | none for this move | "Million Miler. You've been bumped." | my draft, snarky at his request | 7 syllables, 2.0 s |
+| Million-Miler Transfer (was Widebody Flyover, `tarmac_porsche_transfer`) | none for this move | "Million Miler coming through." | Tom's own | 7 syllables, 2.0 s |
 
 The ids, file names and kit keys stay as they are. Only display names change, at wiring.
 
@@ -45,23 +45,23 @@ What it is: Tom makes a gate announcement as an attack. Nothing is thrown. What 
 | 6 | Run home | 0 | none | |
 | | Total | 7.00 | | |
 
-### Move 3: Million-Miler Bump (was Million-Miler Widebody Flyover; id `tarmac_porsche_transfer` stays), Capstone, 1 s banner then 10.00 s, type 4
+### Move 3: Million-Miler Transfer (was Widebody Flyover; id `tarmac_porsche_transfer` stays), Capstone, 1 s banner then 10.00 s, type 4
 
-Tom (12-04 21:27 and 21:32): the flyover "doesn't really match million miler status logic", and the Porsche was "too much like car related and not enough status related, like it should be Delta million miler status specific". What Delta's Million Miler status is (delta.com Million Miler page, thepointsguy.com): lifetime miles flown unlock a Medallion tier (1 million Gold, 2 million Platinum, 3 to 4 million Diamond, 5 million Delta 360), with priority for complimentary upgrades, Sky Priority check-in, security and boarding, special personalized bag tags, and a gift at each milestone. The spec's own Million-Miler Status is priority (Tom is pulled forward in line). The joke built on that: status means you are the last one bumped off a full flight, so Tom flashes his status and everyone else gets bumped. That is the heavy hit; the monsters then all turn on the one passenger who is still aboard, which is the spec's attention lock (every attack aimed at his family has to aim at Tom for 2 turns). Effects are unchanged: heavy Racket on all, strip 1 buff from each (their perks are revoked). No car, jet, wands or sunglasses.
-
-The card is one gold card with MILLION MILER printed on it in small black capitals (one held prop; Delta's page mentions no physical card, so this is a stand-in the game reads as his status). The banner (1.0 s, his bust) covers the cut from his idle to picture A; a white flash hides the cut back to idle.
+Tom's own design (12-04 21:38, after he rejected the jet, then the Porsche alone, then my status rebuild): Tom backs away off screen to the right. A Porsche comes from the distance in the background, swerves round and stops, and nothing has hit the monsters yet. A private staircase with a red carpet comes in from the left behind the monsters and hits them as its steps come down. Then the carpet rolls out, and Tom gets out of the car with his aviator glasses on and says "Million Miler coming through." The VIP arrival is the status: private stairs, red carpet, the car at the plane's foot. Effects unchanged: heavy Racket on all (the staircase hit), strip 1 buff from each, every attack aimed at his family has to aim at Tom for 2 turns (after the line the monsters turn on him).
 
 | # | State | Sec | What plays | Game draws |
 |---|---|---|---|---|
-| 2 | Stance | 1.30 | clip 1 A to B: wristwatch arm drops, the forward hand raises the card beside his face | gold dim, spotlight on Tom |
-| 3 | Action | 1.30 | clip 2 B to C: the forward arm snaps the card out toward the left edge | a gate scanner beeps green, a gold board reads MILLION MILER (about 2.8 s) |
-| 4 | Spoken line | 6.50 | hold on C, mouth swap for the line (2.0 s, said right after the stamps) | a red BUMPED stamp slams down on every monster (about 3.6 s): flash, shake, heavy hit, each loses a buff. The monsters turn to Tom. The board shows the monsters on STANDBY. |
-| 5 | Recovery | 0.90 | clip 3 C to A: arm lowers, the wristwatch arm comes up to check the watch again | dim out, white flash 0.15 s hides the cut to idle |
-| 6 | Run home | 0 | none | |
-| | Body in all | 3.50 | | |
+| 1 | Back away | 0.80 | no clip: the game slides his idle video off screen to the right (the dodge slide) | dim, gold light |
+| 2 | Car arrives | 1.80 | none (he is off screen; the glasses go on here, unseen) | the Porsche comes from the far background, swerves round, stops. No hit. |
+| 3 | Stairs | 1.20 | none | private stairs slide in from the left behind the monsters, the steps come down on them: flash, shake, heavy hit, each monster loses a buff (about 3.6 s) |
+| 4 | Carpet | 1.00 | none | the red carpet rolls out from the stairs to the car, the car door opens (a second car picture) |
+| 5 | Gets out | 1.30 | clip 1 A to B: he steps out of the car and pushes the aviators up his nose with the forward hand | |
+| 6 | Spoken line | 3.10 | hold on B, mouth swap for "Million Miler coming through." (2.0 s) | the monsters turn on him; PLEASE ENJOY YOUR TRANSFER |
+| 7 | Recovery | 0.80 | clip 2 B to A: hand lowers | dim out, white flash 0.15 s hides the cut to idle at home |
+| | Body in all | 2.90 | slide 0.8, clip 1 1.3, clip 2 0.8 | |
 | | Total | 10.00 | | |
 
-The scanner, the gold board and the BUMPED stamp are stage art for the wiring card (Art Library), not studio pictures. The Porsche, jet and runway-light art of the old version is purged there.
+Stage art for the wiring card (Art Library, not studio pictures): the Porsche exists (side view); the door-open picture of it, the private stairs and the red carpet are new, and a three-quarter front picture of the car is needed if the side picture does not read as coming from the distance. If the car art cannot show him stepping out convincingly, the wiring play is where Tom judges it. The banner (1.0 s, his bust) is the engine's. The old jet, wands, runway lights and glare art is purged at wiring.
 
 ### Pictures (Nano Banana 2.1 edit, 1K, seed 1; Claude fits and region-pastes each one after the pull)
 
@@ -73,10 +73,9 @@ The scanner, the gold board and the BUMPED stamp are stage art for the wiring ca
 | 4 | studio-tom-fcx-A | anchor | The forward hand raised in a loose fist just in front of his mouth, elbow bent. The wristwatch arm hangs at his side. Chin lifted a little, eyes open looking straight ahead, brows level. |
 | 5 | studio-tom-fcx-B | 4 | Both forearms crossed in front of his chest in an X, fists near the opposite shoulders. Chin lifted a little, eyes open looking straight ahead, lips closed in a straight line. |
 | 6 | studio-tom-fcx-Btalk | 5 | Mouth open in a relaxed oval, as if mid-word. Nothing else. |
-| 7 | studio-tom-mmt-A | anchor | The forward hand holds one gold card with MILLION MILER printed on it in small black capitals, low at his side, edge toward the floor. The wristwatch arm is raised and bent, the wrist turned toward his face, eyes looking at the watch. Lips closed. |
-| 8 | studio-tom-mmt-B | 7 | The wristwatch arm hangs at his side. The forward hand holds the gold card up beside his face, card facing forward. Chin lifted a little, eyes open looking straight ahead, lips closed. |
-| 9 | studio-tom-mmt-C | 8 | The forward arm stretched straight out toward the left edge at shoulder height, the card held face-out between finger and thumb. The wristwatch hand rests on his belt. Eyes looking straight ahead, lips closed. |
-| 10 | studio-tom-mmt-Ctalk | 9 | Mouth open in a relaxed oval, as if mid-word. Nothing else. |
+| 7 | studio-tom-mmt-A | anchor | Dark aviator sunglasses on his face. Both arms hang relaxed at his sides. Chin lifted a little, lips closed in a straight line. |
+| 8 | studio-tom-mmt-B | 7 | The forward hand raised to his face with one finger on the bridge of the aviators, as if pushing them up. The wristwatch arm hangs at his side. Chin lifted a little, lips closed in a straight line. |
+| 9 | studio-tom-mmt-Btalk | 8 | Mouth open in a relaxed oval, as if mid-word. Nothing else. |
 
 Every picture also carries: "His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow." No arm goes above his head (Tom 12-04: arms overhead looked distorted on the big head).
 
@@ -89,9 +88,8 @@ Every picture also carries: "His legs, feet, clothes and the flat grey backgroun
 | 3 | studio-tom-fcx-ahem | anchor | fcx-A | 1.00 | forward fist rises to his mouth |
 | 4 | studio-tom-fcx-cross | fcx-A | fcx-B | 1.30 | both forearms cross into an X |
 | 5 | studio-tom-fcx-settle | fcx-B | anchor | 1.60 | arms lower, he straightens |
-| 6 | studio-tom-mmt-card | mmt-A | mmt-B | 1.30 | wristwatch arm drops, card rises beside his face |
-| 7 | studio-tom-mmt-snap | mmt-B | mmt-C | 1.30 | forward arm snaps the card out |
-| 8 | studio-tom-mmt-lower | mmt-C | mmt-A | 0.90 | arm lowers, wristwatch arm rises to check the watch |
+| 6 | studio-tom-mmt-out | mmt-A | mmt-B | 1.30 | one step forward, the forward hand rises and pushes the aviators up |
+| 7 | studio-tom-mmt-lower | mmt-B | mmt-A | 0.80 | the hand lowers, he stands relaxed |
 
 ### Cost (studiocheck.estimate; fal reports no charge, so these are estimates)
 
@@ -99,8 +97,8 @@ Every picture also carries: "His legs, feet, clothes and the flat grey backgroun
 |---|---|---|---|---|---|
 | Suite Door Slide | $0.12 | $0.24 | $0.42 | $0.78 | $1.09 |
 | Flight Canceled | $0.12 | $0.36 | $0.63 | $1.11 | $1.57 |
-| Million-Miler Bump | $0.16 | $0.36 | $0.63 | $1.15 | $1.61 |
-| Batch | $0.40 | $0.96 | $1.68 | $3.04 | $4.27 |
+| Million-Miler Transfer | $0.12 | $0.24 | $0.42 | $0.78 | $1.09 |
+| Batch | $0.36 | $0.84 | $1.47 | $2.67 | $3.75 |
 
 ## 2. Jobs, links and charges
 
