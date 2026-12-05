@@ -12102,7 +12102,7 @@
    "id": "c-v12pins",
    "tag": "v12pins",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "night": false,
    "title": "Battle v12.1 Stage D: Pins on the signature items",
@@ -12136,8 +12136,13 @@
     {
      "d": "2026-12-04",
      "t": "Built as build v12pins. Route of Stage E checked against claude/handoff-rules.md: row C (the Bond save fields, the title and recorded-line rule, the lookups and the Bond screens are worked out in the session), Sonnet 5.5, and xhigh effort (a change across many files with a save format and shared state: the gauge and Tag Team rules, Bond ranks, 45 riders and 45 auras, 135 titles with 26 skins and their lines, and a rule check per pair and rank). Board START runs only Sonnet 5.5 at medium, so card c-v12bonds is not auto: Tom's card t-start-v12bonds holds the text and the steps."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as v12pins: Battle spec v12.1 Stage D: the 20 signature passives, the Family Scrapbook with its Pins and Pin slots, from chapter 7"
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "c-v12bonds",
@@ -13459,6 +13464,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukCkiE6peZq4zomJkzb",
+   "title": "Battle v12.1 Stage D: Pins on the signature items",
+   "first": "2026-12-04T15:16:21-08:00",
+   "last": "2026-12-04T17:39:19-08:00",
+   "tags": [
+    "v12pins"
+   ],
+   "cards": [
+    "c-v12pins"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFvHWtpr8P79HQjgXN",
    "title": "Wire Tom's Reserve Card Flex from his new video bundle",
    "first": "2026-12-04T15:33:03-08:00",
@@ -13602,16 +13619,6 @@
    ],
    "cards": [
     "c-guardfps1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCkiE6peZq4zomJkzb",
-   "title": "Battle v12.1 Stage D: Pins on the signature items",
-   "first": "2026-12-04T15:16:21-08:00",
-   "last": "2026-12-04T15:16:21-08:00",
-   "tags": [],
-   "cards": [
-    "c-v12pins"
    ]
   },
   {
@@ -19760,8 +19767,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "13f6a6ff1492b3816a0ff4601acdf3fb9c95dbd0",
- "synced_at": "2026-12-05T01:38:42+00:00",
+ "synced": "7b2c435a96acca4ca8c84034905ec6a0553ba801",
+ "synced_at": "2026-12-05T01:40:24+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
