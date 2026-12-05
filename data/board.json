@@ -16519,7 +16519,7 @@
   {
    "id": "t-flightcancelplay",
    "lane": "tom",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle Animations",
    "ask": "play",
    "where": "phone",
@@ -16543,9 +16543,12 @@
      "d": "2026-12-05",
      "t": "Tom: something is wrong: it looks reall bad. the sound effect looks amateur and probably needs custom graphic, the podium is super tiny, the cancelled sign is just on the ground? its not funny, the timing is off and it takes away the comedy Sent to Claude as card c-flightcancel2; this card waits on it and comes back to you when the fix ships.",
      "at": "2026-12-05T09:42:00.000Z"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Unblocked: Wire Tom's Flight Canceled (7 s), Fix: Flight Canceled looks bad and is not funny is done."
     }
-   ],
-   "waiting_on": "claude"
+   ]
   },
   {
    "id": "b-board-flightcancelq",
@@ -16619,7 +16622,7 @@
    "id": "c-flightcancel2",
    "tag": "flightcancel2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "fix": true,
    "theme": "Battle Animations",
    "title": "Fix: Flight Canceled looks bad and is not funny",
@@ -16672,6 +16675,10 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as flightcancel2: Flight Canceled's no-flying stamp is baked and checked in a real fight; Tom plays it again"
     }
    ],
    "prompt": {
@@ -16691,7 +16698,8 @@
     "url": "https://claude.ai/code/cse_01RXeukFByosQYfMkTNpdCcC",
     "prev": "https://claude.ai/code/session_01RXeukEc3PXtEWeZt6e6LsT"
    },
-   "started_at": "2026-12-05T16:54:11+00:00"
+   "started_at": "2026-12-05T16:54:11+00:00",
+   "done": "2026-12-05"
   },
   {
    "id": "c-zoneonefix1",
@@ -17536,8 +17544,10 @@
    "url": "https://claude.ai/code/session_01RXeukFByosQYfMkTNpdCcC",
    "title": "Fix: Flight Canceled looks bad and is not funny",
    "first": "2026-12-05T16:55:10Z",
-   "last": "2026-12-05T16:55:10Z",
-   "tags": [],
+   "last": "2026-12-05T17:02:21Z",
+   "tags": [
+    "flightcancel2"
+   ],
    "cards": [
     "c-flightcancel2"
    ]
@@ -23470,8 +23480,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "de397b222bb2c3e07df0a99b05133299abed80cb",
- "synced_at": "2026-12-05T16:55:24+00:00",
+ "synced": "aea79becd554607c04d0659a19504ec4402f560e",
+ "synced_at": "2026-12-05T17:02:34+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
