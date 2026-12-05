@@ -125,5 +125,42 @@ shown_b = json.loads(shown); check('the malformed unrelated card is still on the
 subprocess.run(['git', '-C', wk, 'fetch', '-q', 'origin', 'night']); lt = subprocess.run(['git', '-C', wk, 'show', 'FETCH_HEAD:tests/latest.json'], stdout=subprocess.PIPE, text=True).stdout
 check('latest.json is on branch night', json.loads(lt)['date'] == '2026-11-22' if lt else False)
 p3 = run_report(bad, '2026-11-23'); check('a third night with the same failure adds nothing', 'added' not in p3.stdout and p3.returncode == 0, p3.stdout[-500:])
+# perfnightfix1: g1 was cancelled at the 240 minute cap in 13 of 13 nights (b3_test: limit 2 x 70 = 140 minutes a try, one retry, up to 280 minutes)
+import limits
+check('N1 a row limit is 1.5 x its minutes (b3_test 105 minutes, not 140)', limits.limit_seconds({'minutes': 70}) == 105 * 60 and limits.limit_seconds({'minutes': 1}) == 180)
+check('N2 only a row declared under 10 minutes is retried, and never after a timeout', limits.may_retry({'minutes': 9}, False) and not limits.may_retry({'minutes': 10}, False) and not limits.may_retry({'minutes': 70}, False) and not limits.may_retry({'minutes': 5}, True))
+worst_b3 = limits.limit_seconds({'minutes': 70}) / 60 * (2 if limits.may_retry({'minutes': 70}, False) else 1)
+check('N3 the slowest row of the real manifest (b3_test) can take at most the budget, with its retry', worst_b3 <= limits.BUDGET_MIN and worst_b3 <= limits.CAP_MIN * (1 - limits.MARGIN), worst_b3)
+real_rows = json.load(open(os.path.join(ROOT, 'tools', 'night', 'tests.json')))['tests']
+bg = {}
+for r in real_rows: bg[r['group']] = bg.get(r['group'], 0) + r['minutes']
+check('N4 every real group declares at most the budget (cap less 20 percent)', max(bg.values()) <= limits.BUDGET_MIN <= limits.CAP_MIN * (1 - limits.MARGIN), bg)
+check('N5 b3_test is a group of its own', [r['group'] for r in real_rows if r['id'] == 'b3_test'] == ['g7'] and sum(1 for r in real_rows if r['group'] == 'g7') == 1)
+check('N6 the workflow runs every group of the manifest and installs opencv-python-headless', open(os.path.join(ROOT, '.github', 'workflows', 'night-tests.yml')).read().count('opencv-python-headless') == 1 and real.returncode == 0)
+# a hanging row (declared 70) is stopped at 1.5 x, not retried; a group whose budget is spent skips the rest and says so
+tmp2 = tempfile.mkdtemp(); fk = os.path.join(tmp2, 'fake'); os.makedirs(os.path.join(fk, 'tools'))
+open(os.path.join(fk, 'tools', 'slow_test.py'), 'w').write('import time\ntime.sleep(2.5)\nprint("FAILS: []")\n')
+open(os.path.join(fk, 'tools', 'next_test.py'), 'w').write('print("FAILS: []")\n')
+mf = os.path.join(fk, 'm.json')
+json.dump({'tests': [{'id': 'slow', 'cmd': 'python3 tools/slow_test.py', 'group': 'g1', 'minutes': 1}, {'id': 'next', 'cmd': 'python3 tools/next_test.py', 'group': 'g1', 'minutes': 1}]}, open(mf, 'w'))
+o2 = os.path.join(tmp2, 'out')
+pp = subprocess.run([sys.executable, os.path.join(HERE, 'run_tests.py'), 'g1', '--out', o2, '--manifest', mf, '--root', fk, '--budget', '0.05', '--min-row', '2'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+r2 = {r['id']: r for r in json.load(open(os.path.join(o2, 'result-g1.json')))}
+check('N7 a group stops starting rows when its budget is spent and lists the rest', list(r2) == ['slow'] and json.load(open(os.path.join(o2, 'skipped-g1.json'))) == ['next'] and 'SKIP next' in pp.stdout, pp.stdout)
+check('N8 no row runs past the group budget: the 2.5 s row is cut at the 3 s budget (it still ran, a 1 minute row has a 3 minute limit)', r2['slow']['seconds'] < 4, r2['slow'])
+json.dump({'tests': [{'id': 'hang', 'cmd': 'python3 tools/slow_test.py', 'group': 'g1', 'minutes': 1}]}, open(mf, 'w'))
+pp = subprocess.run([sys.executable, os.path.join(HERE, 'run_tests.py'), 'g1', '--out', o2, '--manifest', mf, '--root', fk, '--budget', '0.03', '--min-row', '1'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+r3 = json.load(open(os.path.join(o2, 'result-g1.json')))[0]
+check('N9 a row cut by the budget is a failure with TIMEOUT in its tail and is not retried (about 1.8 s, not 3.6)', not r3['ok'] and 'TIMEOUT after' in r3['tail'] and r3['seconds'] < 3, r3['seconds'])
+# manifest_check refuses a group over the budget and a group that is not in the matrix
+over = {'about': 'x', 'skip': [], 'tests': [{'id': 'big', 'cmd': 'python3 tools/slow_test.py', 'group': 'g1', 'minutes': 181}]}
+json.dump(over, open(mf, 'w'))
+pp = subprocess.run([sys.executable, os.path.join(HERE, 'manifest_check.py'), mf, fk], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+check('N10 manifest_check refuses a group that declares more than the budget', pp.returncode != 0 and 'over the budget' in pp.stdout, pp.stdout)
+os.makedirs(os.path.join(fk, '.github', 'workflows')); open(os.path.join(fk, '.github', 'workflows', 'night-tests.yml'), 'w').write('timeout-minutes: 240\n        matrix:\n          group: [g1, g2]\n')
+json.dump({'about': 'x', 'skip': [{'script': 'tools/next_test.py', 'why': 'x'}], 'tests': [{'id': 'slow', 'cmd': 'python3 tools/slow_test.py', 'group': 'g3', 'minutes': 1}]}, open(mf, 'w'))
+pp = subprocess.run([sys.executable, os.path.join(HERE, 'manifest_check.py'), mf, fk], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+check('N11 manifest_check refuses a group that is not in the workflow matrix', pp.returncode != 0 and 'g3 is not in the matrix' in pp.stdout, pp.stdout)
+shutil.rmtree(tmp2)
 shutil.rmtree(tmp)
 print('FAILS:', FAILS); sys.exit(1 if FAILS else 0)

@@ -36,82 +36,210 @@
  ],
  "tests": [
   {
-   "id": "movebench_preview_test",
-   "cmd": "python3 -I tools/movebench/preview_test.py",
+   "id": "admin_hub_test",
+   "cmd": "python3 -I tools/admin_hub_test.py",
    "group": "g1",
-   "minutes": 4,
+   "minutes": 2
+  },
+  {
+   "id": "airport_test",
+   "cmd": "python3 -I tools/airport_test.py",
+   "group": "g1",
+   "minutes": 3
+  },
+  {
+   "id": "areas_test",
+   "cmd": "python3 -I tools/areas_test.py",
+   "group": "g1",
+   "minutes": 2
+  },
+  {
+   "id": "art-library__clip_lib_test",
+   "cmd": "python3 -I tools/art-library/clip_lib_test.py",
+   "group": "g1",
+   "minutes": 3
+  },
+  {
+   "id": "art-library__clipgen_test",
+   "cmd": "python3 -I tools/art-library/clipgen_test.py",
+   "group": "g1",
+   "minutes": 1,
    "outdir": true
   },
   {
-   "id": "movebench_realfight_test",
-   "cmd": "python3 -I tools/movebench/realfight_test.py",
+   "id": "b3_ledger_test",
+   "cmd": "python3 -I tools/b3_ledger_test.py",
+   "group": "g1",
+   "minutes": 6
+  },
+  {
+   "id": "battle_sound_test",
+   "cmd": "python3 -I tools/battle_sound_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
+   "id": "bg_test",
+   "cmd": "python3 -I tools/bg_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
+   "id": "board_artgen_test",
+   "cmd": "python3 -I tools/board_artgen_test.py",
+   "group": "g1",
+   "minutes": 1,
+   "outdir": true
+  },
+  {
+   "id": "board_newcard_test",
+   "cmd": "python3 -I tools/board_newcard_test.py",
+   "group": "g1",
+   "minutes": 1,
+   "outdir": true
+  },
+  {
+   "id": "cardlinks_test",
+   "cmd": "python3 -I tools/cardlinks_test.py",
+   "group": "g1",
+   "minutes": 1,
+   "outdir": true
+  },
+  {
+   "id": "ch12_b3_test",
+   "cmd": "python3 -I tools/ch12_b3_test.py",
+   "group": "g1",
+   "minutes": 35
+  },
+  {
+   "id": "ch20_test",
+   "cmd": "python3 -I tools/ch20_test.py",
+   "group": "g1",
+   "minutes": 5
+  },
+  {
+   "id": "ch3_b3_test",
+   "cmd": "python3 -I tools/ch3_b3_test.py",
+   "group": "g1",
+   "minutes": 5
+  },
+  {
+   "id": "ch6return_test",
+   "cmd": "python3 -I tools/ch6return_test.py",
+   "group": "g1",
+   "minutes": 10,
+   "outdir": true
+  },
+  {
+   "id": "closeup_ch4_story_test",
+   "cmd": "python3 -I tools/closeup_ch4_story_test.py",
+   "group": "g1",
+   "minutes": 2
+  },
+  {
+   "id": "closeup_ch9_test",
+   "cmd": "python3 -I tools/closeup_ch9_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
+   "id": "edit_test_movebench",
+   "cmd": "python3 -I tools/movebench/edit_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
+   "id": "foreverheart_test",
+   "cmd": "python3 -I tools/foreverheart_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
+   "id": "gatezero_plane_test",
+   "cmd": "python3 -I tools/gatezero_plane_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
+   "id": "gatezero_test",
+   "cmd": "python3 -I tools/gatezero_test.py",
+   "group": "g1",
+   "minutes": 2
+  },
+  {
+   "id": "guideclear_test",
+   "cmd": "python3 -I tools/guideclear_test.py",
+   "group": "g1",
+   "minutes": 1,
+   "outdir": true
+  },
+  {
+   "id": "guidegen__apply_test",
+   "cmd": "python3 -I tools/guidegen/apply_test.py",
+   "group": "g1",
+   "minutes": 7
+  },
+  {
+   "id": "guidegen__expand_test",
+   "cmd": "python3 -I tools/guidegen/expand_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
+   "id": "guidegen__plan_test",
+   "cmd": "python3 -I tools/guidegen/plan_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
+   "id": "guidegen__recut_test",
+   "cmd": "python3 -I tools/guidegen/recut_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
+   "id": "itemart_test",
+   "cmd": "python3 -I tools/itemart_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
+   "id": "itemdef_test",
+   "cmd": "python3 -I tools/itemdef_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
+   "id": "m2_test",
+   "cmd": "python3 -I tools/m2_test.py",
+   "group": "g1",
+   "minutes": 4
+  },
+  {
+   "id": "monster_gone_test",
+   "cmd": "python3 -I tools/monster_gone_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
+   "id": "movebench_build_test",
+   "cmd": "python3 -I tools/movebench/build_test.py",
+   "group": "g1",
+   "minutes": 3,
+   "outdir": true
+  },
+  {
+   "id": "movebench_cut_test",
+   "cmd": "python3 -I tools/movebench/cut_test.py",
    "group": "g1",
    "minutes": 2,
-   "outdir": true
-  },
-  {
-   "id": "movebench_assembly_test",
-   "cmd": "python3 -I tools/movebench/assembly_test.py",
-   "group": "g1",
-   "minutes": 3,
-   "outdir": true
-  },
-  {
-   "id": "movebench_spec_test",
-   "cmd": "python3 -I tools/movebench/spec_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "movebench_reservecard_test",
-   "cmd": "python3 -I tools/movebench/reservecard_test.py",
-   "group": "g1",
-   "minutes": 2
-  },
-  {
-   "id": "movebench_zoneone_test",
-   "cmd": "python3 -I tools/movebench/zoneone_test.py",
-   "group": "g1",
-   "minutes": 2
-  },
-  {
-   "id": "movebench_zoneone_pinhole_test",
-   "cmd": "python3 -I tools/movebench/zoneone_pinhole_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "movebench_pinhole_test",
-   "cmd": "python3 -I tools/movebench/pinhole_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "movebench_fx_test",
-   "cmd": "python3 -I tools/movebench/fx_test.py",
-   "group": "g1",
-   "minutes": 4,
-   "outdir": true
-  },
-  {
-   "id": "movebench_watchfit_test",
-   "cmd": "python3 -I tools/movebench/watchfit_test.py",
-   "group": "g1",
-   "minutes": 3,
    "outdir": true
   },
   {
    "id": "movebench_final_test",
    "cmd": "python3 -I tools/movebench/final_test.py",
    "group": "g1",
-   "minutes": 3,
-   "outdir": true
-  },
-  {
-   "id": "movebench_stage_test",
-   "cmd": "python3 -I tools/movebench/stage_test.py",
-   "group": "g1",
-   "minutes": 8,
+   "minutes": 1,
    "outdir": true
   },
   {
@@ -122,176 +250,90 @@
    "outdir": true
   },
   {
-   "id": "movebench_objects_test",
-   "cmd": "python3 -I tools/movebench/objects_test.py",
-   "group": "g1",
-   "minutes": 8,
-   "outdir": true
-  },
-  {
-   "id": "art-library__stage_bake_test",
-   "cmd": "python3 -I tools/art-library/stage_bake_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "movebench_page_test",
-   "cmd": "python3 -I tools/movebench/page_test.py",
-   "group": "g1",
-   "minutes": 6,
-   "outdir": true
-  },
-  {
-   "id": "movebench_apply_test",
-   "cmd": "python3 -I tools/movebench/apply_test.py",
+   "id": "oak_test",
+   "cmd": "python3 -I tools/oak_test.py",
    "group": "g1",
    "minutes": 3
   },
   {
-   "id": "movebench_cut_test",
-   "cmd": "python3 -I tools/movebench/cut_test.py",
+   "id": "pier_test",
+   "cmd": "python3 -I tools/pier_test.py",
    "group": "g1",
-   "minutes": 2,
-   "outdir": true
+   "minutes": 2
   },
   {
-   "id": "movebench_start_test",
-   "cmd": "python3 -I tools/movebench/start_test.py",
-   "group": "g1",
-   "minutes": 2,
-   "outdir": true
-  },
-  {
-   "id": "movebench_ownstart_test",
-   "cmd": "python3 -I tools/movebench/ownstart_test.py",
+   "id": "pose_editor_test",
+   "cmd": "python3 -I tools/pose_editor_test.py",
    "group": "g1",
    "minutes": 1
   },
   {
-   "id": "movebench_golden_test",
-   "cmd": "python3 -I tools/movebench/golden_test.py",
+   "id": "recruit_justin_test",
+   "cmd": "python3 -I tools/recruit_justin_test.py",
    "group": "g1",
-   "minutes": 3,
-   "outdir": true
+   "minutes": 3
   },
   {
-   "id": "movebench_acts_test",
-   "cmd": "python3 -I tools/movebench/acts_test.py",
-   "group": "g1",
-   "minutes": 4,
-   "outdir": true
-  },
-  {
-   "id": "movebench_ruckus_test",
-   "cmd": "python3 -I tools/movebench/ruckus_test.py",
-   "group": "g1",
-   "minutes": 3,
-   "outdir": true
-  },
-  {
-   "id": "amber_test",
-   "cmd": "python3 -I tools/amber_test.py",
-   "group": "g1",
-   "minutes": 1,
-   "outdir": true
-  },
-  {
-   "id": "amy_scenes_test",
-   "cmd": "python3 -I tools/amy_scenes_test.py",
+   "id": "recruit_olivia_test",
+   "cmd": "python3 -I tools/recruit_olivia_test.py",
    "group": "g1",
    "minutes": 1
   },
   {
-   "id": "battlecmd_test",
-   "cmd": "python3 -I tools/battlecmd_test.py",
+   "id": "script_studio_epnote_test",
+   "cmd": "python3 -I tools/script-studio/epnote_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
+   "id": "sparse_files_test",
+   "cmd": "python3 -I tools/voice-library/sparse_files_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
+   "id": "talkgap_test",
+   "cmd": "python3 -I tools/talkgap_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
+   "id": "towerpinnacle_test",
+   "cmd": "python3 -I tools/towerpinnacle_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
+   "id": "video_only_test",
+   "cmd": "python3 -I tools/video_only_test.py",
    "group": "g1",
    "minutes": 4
   },
   {
-   "id": "b3_test",
-   "cmd": "python3 -I tools/b3_test.py",
+   "id": "voice-library__keysecrets3_test",
+   "cmd": "python3 -I tools/voice-library/keysecrets3_test.py",
    "group": "g1",
-   "minutes": 70
+   "minutes": 2
   },
   {
-   "id": "b3_migrate_test",
-   "cmd": "python3 -I tools/b3_migrate_test.py",
-   "group": "g2",
-   "minutes": 6
+   "id": "voice-library__starving_test",
+   "cmd": "python3 -I tools/voice-library/starving_test.py",
+   "group": "g1",
+   "minutes": 1
   },
   {
-   "id": "board_newcard_test",
-   "cmd": "python3 -I tools/board_newcard_test.py",
+   "id": "wanproof_test",
+   "cmd": "python3 -I tools/wanproof_test.py",
    "group": "g1",
    "minutes": 1,
    "outdir": true
   },
   {
-   "id": "board_ux1_test",
-   "cmd": "python3 -I tools/board_ux1_test.py",
+   "id": "welcome_buttons_test",
+   "cmd": "python3 -I tools/welcome_buttons_test.py",
    "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "bready_test",
-   "cmd": "python3 -I tools/bready_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "cut_life_test",
-   "cmd": "python3 -I tools/cut_life_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "effects_test",
-   "cmd": "python3 -I tools/effects_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "foes_test",
-   "cmd": "python3 -I tools/foes_test.py",
-   "group": "g1",
-   "minutes": 1,
+   "minutes": 2,
    "outdir": true
-  },
-  {
-   "id": "gatezero_plane_test",
-   "cmd": "python3 -I tools/gatezero_plane_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "music-library__test",
-   "cmd": "python3 -I tools/music-library/test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "olivia_battle_test",
-   "cmd": "python3 -I tools/olivia_battle_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "pose_unflip_test",
-   "cmd": "python3 -I tools/pose_unflip_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "reach_test",
-   "cmd": "python3 -I tools/reach_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "voice-library__rebuild_test",
-   "cmd": "python3 -I tools/voice-library/rebuild_test.py",
-   "group": "g1",
-   "minutes": 1
   },
   {
    "id": "welcome_layout_test",
@@ -300,10 +342,10 @@
    "minutes": 1
   },
   {
-   "id": "admin_music_test",
-   "cmd": "python3 -I tools/admin_music_test.py",
-   "group": "g2",
-   "minutes": 2
+   "id": "workflow_check_test",
+   "cmd": "python3 -I tools/workflow_check_test.py",
+   "group": "g1",
+   "minutes": 1
   },
   {
    "id": "art-library__artgen3_test",
@@ -312,34 +354,40 @@
    "minutes": 1
   },
   {
-   "id": "art-library__artgen3fix_test",
-   "cmd": "python3 -I tools/art-library/artgen3fix_test.py",
+   "id": "art-library__clipstuck1_test",
+   "cmd": "python3 -I tools/art-library/clipstuck1_test.py",
    "group": "g2",
    "minutes": 1
   },
   {
-   "id": "art-library__artgen_lib_test",
-   "cmd": "python3 -I tools/art-library/artgen_lib_test.py",
+   "id": "art-library__keysecrets_test",
+   "cmd": "python3 -I tools/art-library/keysecrets_test.py",
    "group": "g2",
    "minutes": 1
   },
   {
-   "id": "art-library__artgen_test",
-   "cmd": "python3 -I tools/art-library/artgen_test.py",
+   "id": "art-library__stage_bake_test",
+   "cmd": "python3 -I tools/art-library/stage_bake_test.py",
    "group": "g2",
    "minutes": 1
   },
   {
-   "id": "art-library__artqa_test",
-   "cmd": "python3 -I tools/art-library/artqa_test.py",
-   "group": "g2",
-   "minutes": 1
-  },
-  {
-   "id": "art-library__clip_lib_test",
-   "cmd": "python3 -I tools/art-library/clip_lib_test.py",
+   "id": "b3-sim-check",
+   "cmd": "node tools/b3-sim.js check",
    "group": "g2",
    "minutes": 3
+  },
+  {
+   "id": "b3_migrate_test",
+   "cmd": "python3 -I tools/b3_migrate_test.py",
+   "group": "g2",
+   "minutes": 6
+  },
+  {
+   "id": "battle_zones_test",
+   "cmd": "python3 -I tools/battle_zones_test.py --quick",
+   "group": "g2",
+   "minutes": 1
   },
   {
    "id": "blockbreak_test",
@@ -349,11 +397,10 @@
    "outdir": true
   },
   {
-   "id": "board_artgen_test",
-   "cmd": "python3 -I tools/board_artgen_test.py",
+   "id": "board_archive_test",
+   "cmd": "python3 -I tools/board_archive_test.py",
    "group": "g2",
-   "minutes": 1,
-   "outdir": true
+   "minutes": 1
   },
   {
    "id": "board_tap_test",
@@ -363,17 +410,34 @@
    "outdir": true
   },
   {
-   "id": "board_ux2_test",
-   "cmd": "python3 -I tools/board_ux2_test.py",
+   "id": "board_ux1_test",
+   "cmd": "python3 -I tools/board_ux1_test.py",
    "group": "g2",
-   "minutes": 1,
-   "outdir": true
+   "minutes": 1
   },
   {
-   "id": "ch14_test",
-   "cmd": "python3 -I tools/ch14_test.py",
+   "id": "bt_alone_test",
+   "cmd": "python3 -I tools/bt_alone_test.py",
    "group": "g2",
-   "minutes": 3
+   "minutes": 2
+  },
+  {
+   "id": "ch11_b3_test",
+   "cmd": "python3 -I tools/ch11_b3_test.py",
+   "group": "g2",
+   "minutes": 11
+  },
+  {
+   "id": "ch13_b3_test",
+   "cmd": "python3 -I tools/ch13_b3_test.py",
+   "group": "g2",
+   "minutes": 9
+  },
+  {
+   "id": "ch15_b3_test",
+   "cmd": "python3 -I tools/ch15_b3_test.py",
+   "group": "g2",
+   "minutes": 29
   },
   {
    "id": "ch15_test",
@@ -382,34 +446,42 @@
    "minutes": 5
   },
   {
-   "id": "ch4_b3_test",
-   "cmd": "python3 -I tools/ch4_b3_test.py",
-   "group": "g2",
-   "minutes": 5
-  },
-  {
-   "id": "clip-gate__gate_test",
-   "cmd": "python3 -I tools/clip-gate/gate_test.py",
+   "id": "ch2_lines_test",
+   "cmd": "python3 -I tools/ch2_lines_test.py",
    "group": "g2",
    "minutes": 1
   },
   {
-   "id": "solo_test",
-   "cmd": "python3 -I tools/solo_test.py",
+   "id": "ch5_school_test",
+   "cmd": "python3 -I tools/ch5_school_test.py",
    "group": "g2",
-   "minutes": 8
+   "minutes": 3
   },
   {
-   "id": "movebench__watchfit_test",
-   "cmd": "python3 -I tools/movebench/watchfit_test.py",
-   "group": "g3",
+   "id": "ch7_test",
+   "cmd": "python3 -I tools/ch7_test.py",
+   "group": "g2",
+   "minutes": 5,
+   "outdir": true
+  },
+  {
+   "id": "closeup_ch17_test",
+   "cmd": "python3 -I tools/closeup_ch17_test.py",
+   "group": "g2",
    "minutes": 1
   },
   {
-   "id": "closeup_ch19_test",
-   "cmd": "python3 -I tools/closeup_ch19_test.py",
+   "id": "coinfinds_test",
+   "cmd": "python3 -I tools/coinfinds_test.py",
    "group": "g2",
-   "minutes": 2
+   "minutes": 1
+  },
+  {
+   "id": "costs_test",
+   "cmd": "python3 -I tools/costs_test.py",
+   "group": "g2",
+   "minutes": 1,
+   "outdir": true
   },
   {
    "id": "crown_jar_test",
@@ -418,89 +490,112 @@
    "minutes": 3
   },
   {
-   "id": "crown_test",
-   "cmd": "python3 -I tools/crown_test.py",
-   "group": "g2",
-   "minutes": 3
-  },
-  {
-   "id": "cut_natural_test",
-   "cmd": "python3 -I tools/cut_natural_test.py",
-   "group": "g2",
-   "minutes": 18,
-   "outdir": true
-  },
-  {
-   "id": "fault_test",
-   "cmd": "python3 -I tools/fault_test.py",
-   "group": "g2",
-   "minutes": 1
-  },
-  {
-   "id": "foreverheart_test",
-   "cmd": "python3 -I tools/foreverheart_test.py",
-   "group": "g2",
-   "minutes": 1
-  },
-  {
    "id": "gate_art_test",
    "cmd": "python3 -I tools/gate_art_test.py",
    "group": "g2",
    "minutes": 1
   },
   {
-   "id": "gatezero_test",
-   "cmd": "python3 -I tools/gatezero_test.py",
+   "id": "gem_canon08_test",
+   "cmd": "python3 -I tools/gem_canon08_test.py",
    "group": "g2",
-   "minutes": 2
+   "minutes": 3
   },
   {
-   "id": "gem_polish06_test",
-   "cmd": "python3 -I tools/gem_polish06_test.py",
-   "group": "g2",
-   "minutes": 2
-  },
-  {
-   "id": "grace_voice_test",
-   "cmd": "python3 -I tools/grace_voice_test.py",
-   "group": "g2",
-   "minutes": 1,
-   "outdir": true
-  },
-  {
-   "id": "grands_walk_test",
-   "cmd": "python3 -I tools/grands_walk_test.py",
+   "id": "guide_manifest_test",
+   "cmd": "python3 -I tools/guide_manifest_test.py",
    "group": "g2",
    "minutes": 1
   },
   {
-   "id": "memgrace_test",
-   "cmd": "python3 -I tools/memgrace_test.py",
-   "group": "g2",
-   "minutes": 2
-  },
-  {
-   "id": "memrose_test",
-   "cmd": "python3 -I tools/memrose_test.py",
+   "id": "guidegen__build_map_test",
+   "cmd": "python3 -I tools/guidegen/build_map_test.py",
    "group": "g2",
    "minutes": 1
   },
   {
-   "id": "reaction_timing_test",
-   "cmd": "python3 -I tools/reaction_timing_test.py",
+   "id": "itembanner_test",
+   "cmd": "python3 -I tools/itembanner_test.py",
    "group": "g2",
-   "minutes": 1,
-   "outdir": true
+   "minutes": 1
   },
   {
-   "id": "readroom_test",
-   "cmd": "python3 -I tools/readroom_test.py",
+   "id": "jojo_test",
+   "cmd": "python3 -I tools/jojo_test.py",
+   "group": "g2",
+   "minutes": 1
+  },
+  {
+   "id": "jpark_test",
+   "cmd": "python3 -I tools/jpark_test.py",
+   "group": "g2",
+   "minutes": 4
+  },
+  {
+   "id": "learnup_test",
+   "cmd": "python3 -I tools/learnup_test.py",
    "group": "g2",
    "minutes": 2
   },
   {
-   "id": "recruit_olivia_test",
-   "cmd": "python3 -I tools/recruit_olivia_test.py",
+   "id": "marsh_test",
+   "cmd": "python3 -I tools/marsh_test.py",
+   "group": "g2",
+   "minutes": 2
+  },
+  {
+   "id": "moonclub_test",
+   "cmd": "python3 -I tools/moonclub_test.py",
+   "group": "g2",
+   "minutes": 1
+  },
+  {
+   "id": "movebench_assembly_test",
+   "cmd": "python3 -I tools/movebench/assembly_test.py",
+   "group": "g2",
+   "minutes": 3,
+   "outdir": true
+  },
+  {
+   "id": "movebench_zoneone_pinhole_test",
+   "cmd": "python3 -I tools/movebench/zoneone_pinhole_test.py",
+   "group": "g2",
+   "minutes": 1
+  },
+  {
+   "id": "music-library__test",
+   "cmd": "python3 -I tools/music-library/test.py",
+   "group": "g2",
+   "minutes": 1
+  },
+  {
+   "id": "pairmove_test",
+   "cmd": "python3 -I tools/pairmove_test.py",
+   "group": "g2",
+   "minutes": 1
+  },
+  {
+   "id": "partsflow_purge_test",
+   "cmd": "python3 -I tools/partsflow_purge_test.py",
+   "group": "g2",
+   "minutes": 1
+  },
+  {
+   "id": "report_test",
+   "cmd": "python3 -I tools/report_test.py",
+   "group": "g2",
+   "minutes": 2,
+   "outdir": true
+  },
+  {
+   "id": "schoolyard_test",
+   "cmd": "python3 -I tools/schoolyard_test.py",
+   "group": "g2",
+   "minutes": 1
+  },
+  {
+   "id": "ship_test",
+   "cmd": "python3 -I tools/ship_test.py",
    "group": "g2",
    "minutes": 1
   },
@@ -517,57 +612,56 @@
    "minutes": 2
   },
   {
-   "id": "subdepot_test",
-   "cmd": "python3 -I tools/subdepot_test.py",
-   "group": "g2",
-   "minutes": 1
-  },
-  {
-   "id": "tomhouse_walk_test",
-   "cmd": "python3 -I tools/tomhouse_walk_test.py",
+   "id": "subtunnel_test",
+   "cmd": "python3 -I tools/subtunnel_test.py",
    "group": "g2",
    "minutes": 2
   },
   {
-   "id": "video_only_test",
-   "cmd": "python3 -I tools/video_only_test.py",
+   "id": "tap_test",
+   "cmd": "python3 -I tools/tap_test.py",
    "group": "g2",
-   "minutes": 4
+   "minutes": 8
   },
   {
-   "id": "voice-library__send_takes_test",
-   "cmd": "python3 -I tools/voice-library/send_takes_test.py",
-   "group": "g2",
-   "minutes": 1
-  },
-  {
-   "id": "voice-library__voicetake_test",
-   "cmd": "python3 -I tools/voice-library/voicetake_test.py",
+   "id": "tapfeel_test",
+   "cmd": "python3 tools/tapfeel_test.py",
    "group": "g2",
    "minutes": 1
   },
   {
-   "id": "areas_test",
-   "cmd": "python3 -I tools/areas_test.py",
-   "group": "g3",
-   "minutes": 2
+   "id": "tombo_test",
+   "cmd": "python3 -I tools/tombo_test.py",
+   "group": "g2",
+   "minutes": 5
   },
   {
-   "id": "art-library__clip_batch_test",
-   "cmd": "python3 -I tools/art-library/clip_batch_test.py",
-   "group": "g3",
+   "id": "tomhouse_test",
+   "cmd": "python3 -I tools/tomhouse_test.py",
+   "group": "g2",
    "minutes": 1
   },
   {
-   "id": "art-library__clipgen_test",
-   "cmd": "python3 -I tools/art-library/clipgen_test.py",
-   "group": "g3",
-   "minutes": 1,
-   "outdir": true
+   "id": "towershelves_test",
+   "cmd": "python3 -I tools/towershelves_test.py",
+   "group": "g2",
+   "minutes": 1
   },
   {
-   "id": "art-library__clipstuck1_test",
-   "cmd": "python3 -I tools/art-library/clipstuck1_test.py",
+   "id": "voice-library__trail_test",
+   "cmd": "python3 -I tools/voice-library/trail_test.py",
+   "group": "g2",
+   "minutes": 1
+  },
+  {
+   "id": "whoopee_test",
+   "cmd": "python3 -I tools/whoopee_test.py",
+   "group": "g2",
+   "minutes": 3
+  },
+  {
+   "id": "art-library__artgen3fix_test",
+   "cmd": "python3 -I tools/art-library/artgen3fix_test.py",
    "group": "g3",
    "minutes": 1
   },
@@ -578,35 +672,60 @@
    "minutes": 1
   },
   {
-   "id": "b3_skip_test",
-   "cmd": "python3 -I tools/b3_skip_test.py",
+   "id": "art-library__review_test",
+   "cmd": "python3 -I tools/art-library/review_test.py",
    "group": "g3",
    "minutes": 1
   },
   {
-   "id": "board_sync_test",
-   "cmd": "python3 -I tools/board_sync_test.py",
+   "id": "b3_story_test",
+   "cmd": "python3 -I tools/b3_story_test.py",
+   "group": "g3",
+   "minutes": 6
+  },
+  {
+   "id": "battle_height_test",
+   "cmd": "python3 -I tools/battle_height_test.py",
    "group": "g3",
    "minutes": 1
   },
   {
-   "id": "board_test",
-   "cmd": "python3 -I tools/board_test.py",
+   "id": "blvd_test",
+   "cmd": "python3 -I tools/blvd_test.py",
    "group": "g3",
-   "minutes": 3,
+   "minutes": 4
+  },
+  {
+   "id": "board_backlog_test",
+   "cmd": "python3 -I tools/board_backlog_test.py",
+   "group": "g3",
+   "minutes": 1,
    "outdir": true
   },
   {
-   "id": "camera_clamp_test",
-   "cmd": "python3 -I tools/camera_clamp_test.py",
+   "id": "board_ux2_test",
+   "cmd": "python3 -I tools/board_ux2_test.py",
+   "group": "g3",
+   "minutes": 1,
+   "outdir": true
+  },
+  {
+   "id": "boilerroom_test",
+   "cmd": "python3 -I tools/boilerroom_test.py",
+   "group": "g3",
+   "minutes": 2
+  },
+  {
+   "id": "bready_test",
+   "cmd": "python3 -I tools/bready_test.py",
    "group": "g3",
    "minutes": 1
   },
   {
-   "id": "cardlinks_test",
-   "cmd": "python3 -I tools/cardlinks_test.py",
+   "id": "buildlog_test",
+   "cmd": "python3 -I tools/buildlog_test.py",
    "group": "g3",
-   "minutes": 1,
+   "minutes": 2,
    "outdir": true
   },
   {
@@ -616,48 +735,28 @@
    "minutes": 2
   },
   {
-   "id": "ch18_test",
-   "cmd": "python3 -I tools/ch18_test.py",
+   "id": "ch14_b3_test",
+   "cmd": "python3 -I tools/ch14_b3_test.py",
+   "group": "g3",
+   "minutes": 8
+  },
+  {
+   "id": "ch16_b3_test",
+   "cmd": "python3 -I tools/ch16_b3_test.py",
+   "group": "g3",
+   "minutes": 29
+  },
+  {
+   "id": "ch4_b3_test",
+   "cmd": "python3 -I tools/ch4_b3_test.py",
    "group": "g3",
    "minutes": 5
   },
   {
-   "id": "ch1_b3_test",
-   "cmd": "python3 -I tools/ch1_b3_test.py",
-   "group": "g3",
-   "minutes": 5,
-   "outdir": true
-  },
-  {
-   "id": "ch20_test",
-   "cmd": "python3 -I tools/ch20_test.py",
-   "group": "g3",
-   "minutes": 5
-  },
-  {
-   "id": "ch2_test",
-   "cmd": "python3 -I tools/ch2_test.py",
-   "group": "g3",
-   "minutes": 5,
-   "outdir": true
-  },
-  {
-   "id": "closeup_ch17_test",
-   "cmd": "python3 -I tools/closeup_ch17_test.py",
+   "id": "clip-gate__vision_test",
+   "cmd": "python3 -I tools/clip-gate/vision_test.py",
    "group": "g3",
    "minutes": 1
-  },
-  {
-   "id": "closeup_ch1_test",
-   "cmd": "python3 -I tools/closeup_ch1_test.py",
-   "group": "g3",
-   "minutes": 2
-  },
-  {
-   "id": "closeup_ch5_test",
-   "cmd": "python3 -I tools/closeup_ch5_test.py",
-   "group": "g3",
-   "minutes": 3
   },
   {
    "id": "closeup_ch8_test",
@@ -666,46 +765,42 @@
    "minutes": 1
   },
   {
-   "id": "gem_bug08_test",
-   "cmd": "python3 -I tools/gem_bug08_test.py",
-   "group": "g3",
-   "minutes": 1
-  },
-  {
-   "id": "griffith_test",
-   "cmd": "python3 -I tools/griffith_test.py",
-   "group": "g3",
-   "minutes": 2
-  },
-  {
-   "id": "guardwin_test",
-   "cmd": "python3 -I tools/guardwin_test.py",
+   "id": "closeup_test",
+   "cmd": "python3 -I tools/closeup_test.py",
    "group": "g3",
    "minutes": 3
   },
   {
-   "id": "guidegen__apply_test",
-   "cmd": "python3 -I tools/guidegen/apply_test.py",
+   "id": "costs_duo_test",
+   "cmd": "python3 -I tools/costs_duo_test.py",
    "group": "g3",
-   "minutes": 5
+   "minutes": 1,
+   "outdir": true
   },
   {
-   "id": "guidegen__purge_test",
-   "cmd": "python3 -I tools/guidegen/purge_test.py",
+   "id": "crown_test",
+   "cmd": "python3 -I tools/crown_test.py",
    "group": "g3",
-   "minutes": 1
+   "minutes": 3
   },
   {
-   "id": "guidegen__expand_test",
-   "cmd": "python3 -I tools/guidegen/expand_test.py",
+   "id": "gate00_test",
+   "cmd": "python3 -I tools/gate00_test.py",
    "group": "g3",
-   "minutes": 1
+   "minutes": 3
   },
   {
-   "id": "guidegen__build_map_test",
-   "cmd": "python3 -I tools/guidegen/build_map_test.py",
+   "id": "gem_polish06_test",
+   "cmd": "python3 -I tools/gem_polish06_test.py",
    "group": "g3",
-   "minutes": 1
+   "minutes": 2
+  },
+  {
+   "id": "grace_voice_test",
+   "cmd": "python3 -I tools/grace_voice_test.py",
+   "group": "g3",
+   "minutes": 1,
+   "outdir": true
   },
   {
    "id": "guidegen__draft_test",
@@ -714,64 +809,119 @@
    "minutes": 1
   },
   {
-   "id": "guidegen__guidegen_test",
-   "cmd": "python3 -I tools/guidegen/guidegen_test.py",
+   "id": "guidegen_propfit_test",
+   "cmd": "python3 -I tools/guidegen/propfit_test.py",
    "group": "g3",
    "minutes": 1
   },
   {
-   "id": "guidegen__store_test",
-   "cmd": "python3 -I tools/guidegen/store_test.py",
+   "id": "justin_test",
+   "cmd": "python3 -I tools/justin_test.py",
    "group": "g3",
    "minutes": 1
   },
   {
-   "id": "guidegen__take_test",
-   "cmd": "python3 -I tools/guidegen/take_test.py",
+   "id": "keep_test",
+   "cmd": "python3 -I tools/guidegen/keep_test.py",
    "group": "g3",
    "minutes": 1
   },
   {
-   "id": "guidegen__worker_test",
-   "cmd": "python3 -I tools/guidegen/worker_test.py",
-   "group": "g3",
-   "minutes": 1
-  },
-  {
-   "id": "jpark_test",
-   "cmd": "python3 -I tools/jpark_test.py",
-   "group": "g3",
-   "minutes": 4
-  },
-  {
-   "id": "marsh_test",
-   "cmd": "python3 -I tools/marsh_test.py",
-   "group": "g3",
-   "minutes": 2
-  },
-  {
-   "id": "memtnb_test",
-   "cmd": "python3 -I tools/memtnb_test.py",
-   "group": "g3",
-   "minutes": 2
-  },
-  {
-   "id": "oak_test",
-   "cmd": "python3 -I tools/oak_test.py",
+   "id": "movebench_apply_test",
+   "cmd": "python3 -I tools/movebench/apply_test.py",
    "group": "g3",
    "minutes": 3
   },
   {
-   "id": "pose_editor_test",
-   "cmd": "python3 -I tools/pose_editor_test.py",
+   "id": "movebench_ownstart_test",
+   "cmd": "python3 -I tools/movebench/ownstart_test.py",
    "group": "g3",
    "minutes": 1
   },
   {
-   "id": "schoolyard_test",
-   "cmd": "python3 -I tools/schoolyard_test.py",
+   "id": "movebench_realfight_test",
+   "cmd": "python3 -I tools/movebench/realfight_test.py",
+   "group": "g3",
+   "minutes": 2,
+   "outdir": true
+  },
+  {
+   "id": "movebench_start_test",
+   "cmd": "python3 -I tools/movebench/start_test.py",
+   "group": "g3",
+   "minutes": 2,
+   "outdir": true
+  },
+  {
+   "id": "movebench_timing_test",
+   "cmd": "python3 -I tools/movebench/timing_test.py",
+   "group": "g3",
+   "minutes": 1,
+   "outdir": true
+  },
+  {
+   "id": "night__clean_test",
+   "cmd": "python3 -I tools/night/clean_test.py",
+   "group": "g3",
+   "minutes": 1
+  },
+  {
+   "id": "night__night_test",
+   "cmd": "python3 -I tools/night/night_test.py",
    "group": "g3",
    "minutes": 2
+  },
+  {
+   "id": "oakpark_test",
+   "cmd": "python3 -I tools/oakpark_test.py",
+   "group": "g3",
+   "minutes": 1
+  },
+  {
+   "id": "olivia_battle_test",
+   "cmd": "python3 -I tools/olivia_battle_test.py",
+   "group": "g3",
+   "minutes": 1
+  },
+  {
+   "id": "pass1_preview_test",
+   "cmd": "python3 -I tools/pass1_preview_test.py",
+   "group": "g3",
+   "minutes": 2
+  },
+  {
+   "id": "room_scale_test",
+   "cmd": "python3 -I tools/room_scale_test.py",
+   "group": "g3",
+   "minutes": 9
+  },
+  {
+   "id": "rooms_test",
+   "cmd": "python3 -I tools/rooms_test.py",
+   "group": "g3",
+   "minutes": 3
+  },
+  {
+   "id": "rose_pace_test",
+   "cmd": "python3 -I tools/rose_pace_test.py",
+   "group": "g3",
+   "minutes": 11,
+   "env": {
+    "VP": "portrait"
+   }
+  },
+  {
+   "id": "script_convo_test",
+   "cmd": "python3 -I tools/script_convo_test.py",
+   "group": "g3",
+   "minutes": 2,
+   "outdir": true
+  },
+  {
+   "id": "script_studio_e2e_test",
+   "cmd": "python3 -I tools/script-studio/e2e_test.py",
+   "group": "g3",
+   "minutes": 1
   },
   {
    "id": "skip_interstitial_test",
@@ -780,63 +930,62 @@
    "minutes": 1
   },
   {
-   "id": "stageset_test",
-   "cmd": "python3 -I tools/stageset_test.py",
+   "id": "subdepot_test",
+   "cmd": "python3 -I tools/subdepot_test.py",
    "group": "g3",
    "minutes": 1
   },
   {
-   "id": "subchamber_test",
-   "cmd": "python3 -I tools/subchamber_test.py",
-   "group": "g3",
-   "minutes": 1
-  },
-  {
-   "id": "terminal_test",
-   "cmd": "python3 -I tools/terminal_test.py",
-   "group": "g3",
-   "minutes": 1
-  },
-  {
-   "id": "tombo_test",
-   "cmd": "python3 -I tools/tombo_test.py",
+   "id": "sw_test",
+   "cmd": "python3 -I tools/sw_test.py",
    "group": "g3",
    "minutes": 5
+  },
+  {
+   "id": "towerstairs_test",
+   "cmd": "python3 -I tools/towerstairs_test.py",
+   "group": "g3",
+   "minutes": 1
   },
   {
    "id": "townsfolk_test",
    "cmd": "python3 -I tools/townsfolk_test.py",
    "group": "g3",
-   "minutes": 2
+   "minutes": 5
   },
   {
-   "id": "voice-library__keysecrets3_test",
-   "cmd": "python3 -I tools/voice-library/keysecrets3_test.py",
+   "id": "videohist_test",
+   "cmd": "python3 tools/videohist/videohist_test.py",
    "group": "g3",
-   "minutes": 2
+   "minutes": 1
   },
   {
-   "id": "wanproof_test",
-   "cmd": "python3 -I tools/wanproof_test.py",
+   "id": "voice-learn__voicegen_test",
+   "cmd": "python3 -I tools/voice-learn/voicegen_test.py",
    "group": "g3",
-   "minutes": 1,
-   "outdir": true
+   "minutes": 1
+  },
+  {
+   "id": "winnow_test",
+   "cmd": "python3 -I tools/winnow_test.py",
+   "group": "g3",
+   "minutes": 1
+  },
+  {
+   "id": "art-library__artgen_lib_test",
+   "cmd": "python3 -I tools/art-library/artgen_lib_test.py",
+   "group": "g4",
+   "minutes": 1
   },
   {
    "id": "art-library__bake_test",
    "cmd": "python3 -I tools/art-library/bake_test.py",
    "group": "g4",
-   "minutes": 2
+   "minutes": 3
   },
   {
-   "id": "art-library__keysecrets_test",
-   "cmd": "python3 -I tools/art-library/keysecrets_test.py",
-   "group": "g4",
-   "minutes": 1
-  },
-  {
-   "id": "art-library__review_test",
-   "cmd": "python3 -I tools/art-library/review_test.py",
+   "id": "art-library__startpic_test",
+   "cmd": "python3 -I tools/art-library/startpic_test.py",
    "group": "g4",
    "minutes": 1
   },
@@ -847,47 +996,54 @@
    "minutes": 1
   },
   {
-   "id": "art-library__wangen_test",
-   "cmd": "python3 -I tools/art-library/wangen_test.py",
-   "group": "g4",
-   "minutes": 5
-  },
-  {
-   "id": "b3-sim-check",
-   "cmd": "node tools/b3-sim.js check",
+   "id": "art-library__validate",
+   "cmd": "node tools/art-library/validate.js",
    "group": "g4",
    "minutes": 1
   },
   {
-   "id": "blvd_test",
-   "cmd": "python3 -I tools/blvd_test.py",
+   "id": "b3_skip_test",
+   "cmd": "python3 -I tools/b3_skip_test.py",
    "group": "g4",
-   "minutes": 4
+   "minutes": 1
   },
   {
-   "id": "buildlog_test",
-   "cmd": "python3 -I tools/buildlog_test.py",
+   "id": "battlecmd_test",
+   "cmd": "python3 -I tools/battlecmd_test.py",
    "group": "g4",
-   "minutes": 2,
+   "minutes": 2
+  },
+  {
+   "id": "board_big_test",
+   "cmd": "python3 -I tools/board_big_test.py",
+   "group": "g4",
+   "minutes": 1,
    "outdir": true
   },
   {
-   "id": "carbarn_test",
-   "cmd": "python3 -I tools/carbarn_test.py",
+   "id": "board_wan_test",
+   "cmd": "python3 -I tools/board_wan_test.py",
    "group": "g4",
-   "minutes": 1
+   "minutes": 1,
+   "outdir": true
   },
   {
-   "id": "ch13_test",
-   "cmd": "python3 -I tools/ch13_test.py",
+   "id": "capbanner_test",
+   "cmd": "python3 -I tools/capbanner_test.py",
    "group": "g4",
-   "minutes": 4
+   "minutes": 3
   },
   {
-   "id": "ch16_test",
-   "cmd": "python3 -I tools/ch16_test.py",
+   "id": "ch11b_test",
+   "cmd": "python3 -I tools/ch11b_test.py",
    "group": "g4",
-   "minutes": 7
+   "minutes": 3
+  },
+  {
+   "id": "ch14_test",
+   "cmd": "python3 -I tools/ch14_test.py",
+   "group": "g4",
+   "minutes": 3
   },
   {
    "id": "ch19_test",
@@ -896,8 +1052,27 @@
    "minutes": 9
   },
   {
-   "id": "ch2_b3_test",
-   "cmd": "python3 -I tools/ch2_b3_test.py",
+   "id": "ch20_b3_test",
+   "cmd": "python3 -I tools/ch20_b3_test.py",
+   "group": "g4",
+   "minutes": 16
+  },
+  {
+   "id": "ch2_test",
+   "cmd": "python3 -I tools/ch2_test.py",
+   "group": "g4",
+   "minutes": 5,
+   "outdir": true
+  },
+  {
+   "id": "ch5_b3_test",
+   "cmd": "python3 -I tools/ch5_b3_test.py",
+   "group": "g4",
+   "minutes": 5
+  },
+  {
+   "id": "clip-gate__gate_test",
+   "cmd": "python3 -I tools/clip-gate/gate_test.py",
    "group": "g4",
    "minutes": 1
   },
@@ -908,40 +1083,74 @@
    "minutes": 2
   },
   {
-   "id": "closeup_ch9_test",
-   "cmd": "python3 -I tools/closeup_ch9_test.py",
-   "group": "g4",
-   "minutes": 1
-  },
-  {
-   "id": "closeup_test",
-   "cmd": "python3 -I tools/closeup_test.py",
-   "group": "g4",
-   "minutes": 3
-  },
-  {
-   "id": "costs2_test",
-   "cmd": "python3 -I tools/costs2_test.py",
-   "group": "g4",
-   "minutes": 3,
-   "outdir": true
-  },
-  {
-   "id": "costs_test",
-   "cmd": "python3 -I tools/costs_test.py",
-   "group": "g4",
-   "minutes": 1,
-   "outdir": true
-  },
-  {
-   "id": "heads_test",
-   "cmd": "python3 -I tools/heads_test.py",
+   "id": "closeup_ch1_test",
+   "cmd": "python3 -I tools/closeup_ch1_test.py",
    "group": "g4",
    "minutes": 2
   },
   {
-   "id": "battle_height_test",
-   "cmd": "python3 -I tools/battle_height_test.py",
+   "id": "closeup_ch2_test",
+   "cmd": "python3 -I tools/closeup_ch2_test.py",
+   "group": "g4",
+   "minutes": 1
+  },
+  {
+   "id": "closeup_ch4_test",
+   "cmd": "python3 -I tools/closeup_ch4_test.py",
+   "group": "g4",
+   "minutes": 2
+  },
+  {
+   "id": "closeup_ch7_test",
+   "cmd": "python3 -I tools/closeup_ch7_test.py",
+   "group": "g4",
+   "minutes": 7
+  },
+  {
+   "id": "concourse_test",
+   "cmd": "python3 -I tools/concourse_test.py",
+   "group": "g4",
+   "minutes": 3
+  },
+  {
+   "id": "cut_life_test",
+   "cmd": "python3 -I tools/cut_life_test.py",
+   "group": "g4",
+   "minutes": 1
+  },
+  {
+   "id": "dome_test",
+   "cmd": "python3 -I tools/dome_test.py",
+   "group": "g4",
+   "minutes": 1
+  },
+  {
+   "id": "grands_walk_test",
+   "cmd": "python3 -I tools/grands_walk_test.py",
+   "group": "g4",
+   "minutes": 1
+  },
+  {
+   "id": "griffith_test",
+   "cmd": "python3 -I tools/griffith_test.py",
+   "group": "g4",
+   "minutes": 1
+  },
+  {
+   "id": "guidegen__guidegen_test",
+   "cmd": "python3 -I tools/guidegen/guidegen_test.py",
+   "group": "g4",
+   "minutes": 1
+  },
+  {
+   "id": "guidegen__take_test",
+   "cmd": "python3 -I tools/guidegen/take_test.py",
+   "group": "g4",
+   "minutes": 4
+  },
+  {
+   "id": "guidegen_defaults_test",
+   "cmd": "python3 -I tools/guidegen/defaults_test.py",
    "group": "g4",
    "minutes": 1
   },
@@ -952,77 +1161,68 @@
    "minutes": 1
   },
   {
-   "id": "hollow_chair_test",
-   "cmd": "python3 -I tools/hollow_chair_test.py",
+   "id": "hidebf_test",
+   "cmd": "python3 -I tools/hidebf_test.py",
+   "group": "g4",
+   "minutes": 1,
+   "outdir": true
+  },
+  {
+   "id": "kit_test",
+   "cmd": "python3 -I tools/kit_test.py",
    "group": "g4",
    "minutes": 1
   },
   {
-   "id": "hollow_trail_test",
-   "cmd": "python3 -I tools/hollow_trail_test.py",
+   "id": "lambyhug_test",
+   "cmd": "python3 -I tools/lambyhug_test.py",
    "group": "g4",
-   "minutes": 1
+   "minutes": 4
   },
   {
-   "id": "itemart_test",
-   "cmd": "python3 -I tools/itemart_test.py",
-   "group": "g4",
-   "minutes": 1
-  },
-  {
-   "id": "itembanner_test",
-   "cmd": "python3 -I tools/itembanner_test.py",
-   "group": "g4",
-   "minutes": 1
-  },
-  {
-   "id": "winitem_test",
-   "cmd": "python3 -I tools/winitem_test.py",
-   "group": "g4",
-   "minutes": 3
-  },
-  {
-   "id": "learnup_test",
-   "cmd": "python3 -I tools/learnup_test.py",
+   "id": "memgrace_test",
+   "cmd": "python3 -I tools/memgrace_test.py",
    "group": "g4",
    "minutes": 2
   },
   {
-   "id": "questbanner_test",
-   "cmd": "python3 -I tools/questbanner_test.py",
+   "id": "movebench_acts_test",
+   "cmd": "python3 -I tools/movebench/acts_test.py",
+   "group": "g4",
+   "minutes": 1,
+   "outdir": true
+  },
+  {
+   "id": "movebench_objects_test",
+   "cmd": "python3 -I tools/movebench/objects_test.py",
+   "group": "g4",
+   "minutes": 8,
+   "outdir": true
+  },
+  {
+   "id": "portraits_test",
+   "cmd": "python3 -I tools/portraits_test.py",
    "group": "g4",
    "minutes": 1
   },
   {
-   "id": "night__clean_test",
-   "cmd": "python3 -I tools/night/clean_test.py",
+   "id": "pose_unflip_test",
+   "cmd": "python3 -I tools/pose_unflip_test.py",
    "group": "g4",
    "minutes": 1
-  },
-  {
-   "id": "pier_test",
-   "cmd": "python3 -I tools/pier_test.py",
-   "group": "g4",
-   "minutes": 2
   },
   {
    "id": "quest_test",
    "cmd": "python3 -I tools/quest_test.py",
    "group": "g4",
-   "minutes": 3
+   "minutes": 1
   },
   {
-   "id": "recruit_justin_test",
-   "cmd": "python3 -I tools/recruit_justin_test.py",
+   "id": "run_always_test",
+   "cmd": "python3 -I tools/run_always_test.py",
    "group": "g4",
-   "minutes": 3
-  },
-  {
-   "id": "script_convo_test",
-   "cmd": "python3 -I tools/script_convo_test.py",
-   "group": "g4",
-   "minutes": 2,
-   "outdir": true
+   "minutes": 6,
+   "outdir": false
   },
   {
    "id": "script_editor_test",
@@ -1032,70 +1232,90 @@
    "outdir": true
   },
   {
-   "id": "script_play_test",
-   "cmd": "python3 -I tools/script_play_test.py",
-   "group": "g4",
-   "minutes": 5
-  },
-  {
-   "id": "stampgrid_test",
-   "cmd": "python3 -I tools/stampgrid_test.py",
+   "id": "script_studio_qa_test",
+   "cmd": "python3 -I tools/script-studio/qa_test.py",
    "group": "g4",
    "minutes": 1
   },
   {
-   "id": "studio_test",
-   "cmd": "python3 -I tools/studio_test.py",
-   "group": "g4",
-   "minutes": 1
-  },
-  {
-   "id": "tap_test",
-   "cmd": "python3 -I tools/tap_test.py",
-   "group": "g4",
-   "minutes": 5
-  },
-  {
-   "id": "towerpinnacle_test",
-   "cmd": "python3 -I tools/towerpinnacle_test.py",
-   "group": "g4",
-   "minutes": 1
-  },
-  {
-   "id": "towershelves_test",
-   "cmd": "python3 -I tools/towershelves_test.py",
-   "group": "g4",
-   "minutes": 1
-  },
-  {
-   "id": "towerstairs_test",
-   "cmd": "python3 -I tools/towerstairs_test.py",
-   "group": "g4",
-   "minutes": 1
-  },
-  {
-   "id": "voice-library__retext_audit_test",
-   "cmd": "python3 -I tools/voice-library/retext_audit_test.py",
+   "id": "sfx_test",
+   "cmd": "python3 -I tools/sfx_test.py",
    "group": "g4",
    "minutes": 2
   },
   {
-   "id": "art-library__validate",
-   "cmd": "node tools/art-library/validate.js",
+   "id": "solo_test",
+   "cmd": "python3 -I tools/solo_test.py",
+   "group": "g4",
+   "minutes": 20
+  },
+  {
+   "id": "stacks_test",
+   "cmd": "python3 -I tools/stacks_test.py",
+   "group": "g4",
+   "minutes": 2
+  },
+  {
+   "id": "stageset_test",
+   "cmd": "python3 -I tools/stageset_test.py",
+   "group": "g4",
+   "minutes": 1
+  },
+  {
+   "id": "vfx_paint_test",
+   "cmd": "python3 -I tools/vfx_paint_test.py",
+   "group": "g4",
+   "minutes": 1,
+   "outdir": true
+  },
+  {
+   "id": "voice-library__pending_test",
+   "cmd": "python3 -I tools/voice-library/pending_test.py",
+   "group": "g4",
+   "minutes": 1
+  },
+  {
+   "id": "voice-library__send_takes_test",
+   "cmd": "python3 -I tools/voice-library/send_takes_test.py",
+   "group": "g4",
+   "minutes": 1
+  },
+  {
+   "id": "admin_music_test",
+   "cmd": "python3 -I tools/admin_music_test.py",
+   "group": "g5",
+   "minutes": 2
+  },
+  {
+   "id": "amber_test",
+   "cmd": "python3 -I tools/amber_test.py",
+   "group": "g5",
+   "minutes": 1,
+   "outdir": true
+  },
+  {
+   "id": "art-library__artgen_test",
+   "cmd": "python3 -I tools/art-library/artgen_test.py",
    "group": "g5",
    "minutes": 1
   },
   {
-   "id": "b3_story_test",
-   "cmd": "python3 -I tools/b3_story_test.py",
+   "id": "art-library__wangen_test",
+   "cmd": "python3 -I tools/art-library/wangen_test.py",
    "group": "g5",
-   "minutes": 6
+   "minutes": 5
   },
   {
-   "id": "bt_alone_test",
-   "cmd": "python3 -I tools/bt_alone_test.py",
+   "id": "b3_golden_test",
+   "cmd": "python3 -I tools/b3_golden_test.py --quick",
    "group": "g5",
-   "minutes": 2
+   "minutes": 20
+  },
+  {
+   "id": "b3_pins_test",
+   "cmd": "python3 -I tools/b3_pins_test.py",
+   "group": "g5",
+   "minutes": 3
   },
   {
    "id": "backlot_test",
@@ -1104,88 +1324,49 @@
    "minutes": 1
   },
   {
-   "id": "banner_hold_test",
-   "cmd": "python3 -I tools/banner_hold_test.py",
+   "id": "board_build_test",
+   "cmd": "python3 -I tools/board_build_test.py",
+   "group": "g5",
+   "minutes": 1,
+   "outdir": true
+  },
+  {
+   "id": "board_sync_test",
+   "cmd": "python3 -I tools/board_sync_test.py",
    "group": "g5",
    "minutes": 1
   },
   {
-   "id": "bg_test",
-   "cmd": "python3 -I tools/bg_test.py",
+   "id": "board_test",
+   "cmd": "python3 -I tools/board_test.py",
+   "group": "g5",
+   "minutes": 3,
+   "outdir": true
+  },
+  {
+   "id": "board_wanstale_test",
+   "cmd": "python3 -I tools/board_wanstale_test.py",
+   "group": "g5",
+   "minutes": 1,
+   "outdir": true
+  },
+  {
+   "id": "carbarn_test",
+   "cmd": "python3 -I tools/carbarn_test.py",
    "group": "g5",
    "minutes": 1
   },
   {
-   "id": "boppy_wind_test",
-   "cmd": "python3 -I tools/boppy_wind_test.py",
+   "id": "ch12_test",
+   "cmd": "python3 -I tools/ch12_test.py",
    "group": "g5",
-   "minutes": 2
+   "minutes": 6
   },
   {
-   "id": "ch11b_test",
-   "cmd": "python3 -I tools/ch11b_test.py",
+   "id": "ch16_test",
+   "cmd": "python3 -I tools/ch16_test.py",
    "group": "g5",
-   "minutes": 3
-  },
-  {
-   "id": "ch2_lines_test",
-   "cmd": "python3 -I tools/ch2_lines_test.py",
-   "group": "g5",
-   "minutes": 1
-  },
-  {
-   "id": "ch3_b3_test",
-   "cmd": "python3 -I tools/ch3_b3_test.py",
-   "group": "g5",
-   "minutes": 5
-  },
-  {
-   "id": "ch5_b3_test",
-   "cmd": "python3 -I tools/ch5_b3_test.py",
-   "group": "g5",
-   "minutes": 5
-  },
-  {
-   "id": "ch11_b3_test",
-   "cmd": "python3 -I tools/ch11_b3_test.py",
-   "group": "g5",
-   "minutes": 8
-  },
-  {
-   "id": "ch12_b3_test",
-   "cmd": "python3 -I tools/ch12_b3_test.py",
-   "group": "g5",
-   "minutes": 15
-  },
-  {
-   "id": "ch13_b3_test",
-   "cmd": "python3 -I tools/ch13_b3_test.py",
-   "group": "g5",
-   "minutes": 14
-  },
-  {
-   "id": "ch14_b3_test",
-   "cmd": "python3 -I tools/ch14_b3_test.py",
-   "group": "g5",
-   "minutes": 14
-  },
-  {
-   "id": "ch15_b3_test",
-   "cmd": "python3 -I tools/ch15_b3_test.py",
-   "group": "g5",
-   "minutes": 14
-  },
-  {
-   "id": "ch16_b3_test",
-   "cmd": "python3 -I tools/ch16_b3_test.py",
-   "group": "g5",
-   "minutes": 14
-  },
-  {
-   "id": "ch17_b3_test",
-   "cmd": "python3 -I tools/ch17_b3_test.py",
-   "group": "g5",
-   "minutes": 14
+   "minutes": 10
   },
   {
    "id": "ch18_b3_test",
@@ -1194,47 +1375,23 @@
    "minutes": 8
   },
   {
+   "id": "ch18_test",
+   "cmd": "python3 -I tools/ch18_test.py",
+   "group": "g5",
+   "minutes": 5
+  },
+  {
    "id": "ch19_b3_test",
    "cmd": "python3 -I tools/ch19_b3_test.py",
    "group": "g5",
    "minutes": 12
   },
   {
-   "id": "ch20_b3_test",
-   "cmd": "python3 -I tools/ch20_b3_test.py",
+   "id": "costs2_test",
+   "cmd": "python3 -I tools/costs2_test.py",
    "group": "g5",
-   "minutes": 16
-  },
-  {
-   "id": "ch5_school_test",
-   "cmd": "python3 -I tools/ch5_school_test.py",
-   "group": "g5",
-   "minutes": 3
-  },
-  {
-   "id": "ch6return_test",
-   "cmd": "python3 -I tools/ch6return_test.py",
-   "group": "g5",
-   "minutes": 5,
+   "minutes": 3,
    "outdir": true
-  },
-  {
-   "id": "clip-gate__vision_test",
-   "cmd": "python3 -I tools/clip-gate/vision_test.py",
-   "group": "g5",
-   "minutes": 1
-  },
-  {
-   "id": "closeup_ch2_test",
-   "cmd": "python3 -I tools/closeup_ch2_test.py",
-   "group": "g5",
-   "minutes": 1
-  },
-  {
-   "id": "closeup_ch4_story_test",
-   "cmd": "python3 -I tools/closeup_ch4_story_test.py",
-   "group": "g5",
-   "minutes": 2
   },
   {
    "id": "cross_test",
@@ -1246,41 +1403,66 @@
    "id": "dashboard_test",
    "cmd": "python3 -I tools/dashboard_test.py",
    "group": "g5",
+   "minutes": 4
+  },
+  {
+   "id": "effects_test",
+   "cmd": "python3 -I tools/effects_test.py",
+   "group": "g5",
+   "minutes": 1
+  },
+  {
+   "id": "flight_test",
+   "cmd": "python3 -I tools/flight_test.py",
+   "group": "g5",
+   "minutes": 2,
+   "outdir": true
+  },
+  {
+   "id": "flightzero_test",
+   "cmd": "python3 -I tools/flightzero_test.py",
+   "group": "g5",
+   "minutes": 1
+  },
+  {
+   "id": "gem_bug08_test",
+   "cmd": "python3 -I tools/gem_bug08_test.py",
+   "group": "g5",
    "minutes": 2
   },
   {
-   "id": "deadletter_test",
-   "cmd": "python3 -I tools/deadletter_test.py",
+   "id": "guardwin_test",
+   "cmd": "python3 -I tools/guardwin_test.py",
    "group": "g5",
    "minutes": 1
   },
   {
-   "id": "gate00_test",
-   "cmd": "python3 -I tools/gate00_test.py",
-   "group": "g5",
-   "minutes": 3
-  },
-  {
-   "id": "itemdef_test",
-   "cmd": "python3 -I tools/itemdef_test.py",
+   "id": "guidegen__join_test",
+   "cmd": "python3 -I tools/guidegen/join_test.py",
    "group": "g5",
    "minutes": 1
   },
   {
-   "id": "jojo_test",
-   "cmd": "python3 -I tools/jojo_test.py",
+   "id": "guidegen__store_test",
+   "cmd": "python3 -I tools/guidegen/store_test.py",
    "group": "g5",
    "minutes": 1
   },
   {
-   "id": "justin_test",
-   "cmd": "python3 -I tools/justin_test.py",
+   "id": "guidevup_test",
+   "cmd": "python3 -I tools/guidevup_test.py",
    "group": "g5",
    "minutes": 1
   },
   {
-   "id": "kit_test",
-   "cmd": "python3 -I tools/kit_test.py",
+   "id": "heads_test",
+   "cmd": "python3 -I tools/heads_test.py",
+   "group": "g5",
+   "minutes": 2
+  },
+  {
+   "id": "hollow_chair_test",
+   "cmd": "python3 -I tools/hollow_chair_test.py",
    "group": "g5",
    "minutes": 1
   },
@@ -1297,28 +1479,79 @@
    "minutes": 1
   },
   {
-   "id": "night__night_test",
-   "cmd": "python3 -I tools/night/night_test.py",
+   "id": "memrose_test",
+   "cmd": "python3 -I tools/memrose_test.py",
+   "group": "g5",
+   "minutes": 1
+  },
+  {
+   "id": "movebench__watchfit_test",
+   "cmd": "python3 -I tools/movebench/watchfit_test.py",
+   "group": "g5",
+   "minutes": 1
+  },
+  {
+   "id": "movebench_golden_test",
+   "cmd": "python3 -I tools/movebench/golden_test.py",
+   "group": "g5",
+   "minutes": 3,
+   "outdir": true
+  },
+  {
+   "id": "movebench_pinhole_test",
+   "cmd": "python3 -I tools/movebench/pinhole_test.py",
+   "group": "g5",
+   "minutes": 1
+  },
+  {
+   "id": "movebench_preview_test",
+   "cmd": "python3 -I tools/movebench/preview_test.py",
+   "group": "g5",
+   "minutes": 4,
+   "outdir": true
+  },
+  {
+   "id": "movebench_reservecard_test",
+   "cmd": "python3 -I tools/movebench/reservecard_test.py",
    "group": "g5",
    "minutes": 2
   },
   {
-   "id": "portrait_test",
-   "cmd": "python3 -I tools/portrait_test.py",
+   "id": "movebench_spec_test",
+   "cmd": "python3 -I tools/movebench/spec_test.py",
    "group": "g5",
-   "minutes": 3
+   "minutes": 1
   },
   {
-   "id": "room_scale_test",
-   "cmd": "python3 -I tools/room_scale_test.py",
+   "id": "movebench_stage_test",
+   "cmd": "python3 -I tools/movebench/stage_test.py",
    "group": "g5",
-   "minutes": 9
+   "minutes": 8,
+   "outdir": true
   },
   {
-   "id": "stacks_test",
-   "cmd": "python3 -I tools/stacks_test.py",
+   "id": "movestage_test",
+   "cmd": "python3 -I tools/movestage_test.py",
+   "group": "g5",
+   "minutes": 1
+  },
+  {
+   "id": "reach_test",
+   "cmd": "python3 -I tools/reach_test.py",
+   "group": "g5",
+   "minutes": 1
+  },
+  {
+   "id": "readroom_test",
+   "cmd": "python3 -I tools/readroom_test.py",
    "group": "g5",
    "minutes": 2
+  },
+  {
+   "id": "script_studio_audit_test",
+   "cmd": "python3 -I tools/script-studio/audit_test.py",
+   "group": "g5",
+   "minutes": 1
   },
   {
    "id": "stacks_walk_test",
@@ -1327,40 +1560,28 @@
    "minutes": 2
   },
   {
-   "id": "stillcore_test",
-   "cmd": "python3 -I tools/stillcore_test.py",
+   "id": "stampgrid_test",
+   "cmd": "python3 -I tools/stampgrid_test.py",
+   "group": "g5",
+   "minutes": 1
+  },
+  {
+   "id": "subchamber_test",
+   "cmd": "python3 -I tools/subchamber_test.py",
+   "group": "g5",
+   "minutes": 1
+  },
+  {
+   "id": "towerlobby_test",
+   "cmd": "python3 -I tools/towerlobby_test.py",
+   "group": "g5",
+   "minutes": 1
+  },
+  {
+   "id": "voice-library__retext_audit_test",
+   "cmd": "python3 -I tools/voice-library/retext_audit_test.py",
    "group": "g5",
    "minutes": 2
-  },
-  {
-   "id": "subtunnel_test",
-   "cmd": "python3 -I tools/subtunnel_test.py",
-   "group": "g5",
-   "minutes": 2
-  },
-  {
-   "id": "talkgap_test",
-   "cmd": "python3 -I tools/talkgap_test.py",
-   "group": "g5",
-   "minutes": 1
-  },
-  {
-   "id": "tomhouse_test",
-   "cmd": "python3 -I tools/tomhouse_test.py",
-   "group": "g5",
-   "minutes": 1
-  },
-  {
-   "id": "voice-learn__voicegen_test",
-   "cmd": "python3 -I tools/voice-learn/voicegen_test.py",
-   "group": "g5",
-   "minutes": 1
-  },
-  {
-   "id": "voice-library__pending_test",
-   "cmd": "python3 -I tools/voice-library/pending_test.py",
-   "group": "g5",
-   "minutes": 1
   },
   {
    "id": "voice-library__test",
@@ -1369,23 +1590,22 @@
    "minutes": 1
   },
   {
-   "id": "voiceboard_test",
-   "cmd": "python3 -I tools/voiceboard_test.py",
+   "id": "voice-library__voicetake_test",
+   "cmd": "python3 -I tools/voice-library/voicetake_test.py",
    "group": "g5",
-   "minutes": 2,
-   "outdir": true
+   "minutes": 1
   },
   {
-   "id": "admin_hub_test",
-   "cmd": "python3 -I tools/admin_hub_test.py",
-   "group": "g6",
-   "minutes": 2
+   "id": "wideframe_test",
+   "cmd": "python3 -I tools/art-library/wideframe_test.py",
+   "group": "g5",
+   "minutes": 1
   },
   {
-   "id": "airport_test",
-   "cmd": "python3 -I tools/airport_test.py",
+   "id": "amy_scenes_test",
+   "cmd": "python3 -I tools/amy_scenes_test.py",
    "group": "g6",
-   "minutes": 3
+   "minutes": 1
   },
   {
    "id": "amyhouse_walk_test",
@@ -1394,370 +1614,22 @@
    "minutes": 1
   },
   {
-   "id": "battle_guide_test",
-   "cmd": "python3 -I tools/battle_guide_test.py",
-   "group": "g6",
-   "minutes": 2,
-   "outdir": true
-  },
-  {
-   "id": "battle_sound_test",
-   "cmd": "python3 -I tools/battle_sound_test.py",
+   "id": "art-library__artqa_test",
+   "cmd": "python3 -I tools/art-library/artqa_test.py",
    "group": "g6",
    "minutes": 1
   },
   {
-   "id": "board_archive_test",
-   "cmd": "python3 -I tools/board_archive_test.py",
+   "id": "art-library__clip_batch_test",
+   "cmd": "python3 -I tools/art-library/clip_batch_test.py",
    "group": "g6",
-   "minutes": 1
-  },
-  {
-   "id": "board_backlog_test",
-   "cmd": "python3 -I tools/board_backlog_test.py",
-   "group": "g6",
-   "minutes": 1,
-   "outdir": true
-  },
-  {
-   "id": "board_big_test",
-   "cmd": "python3 -I tools/board_big_test.py",
-   "group": "g6",
-   "minutes": 1,
-   "outdir": true
-  },
-  {
-   "id": "board_build_test",
-   "cmd": "python3 -I tools/board_build_test.py",
-   "group": "g6",
-   "minutes": 1,
-   "outdir": true
-  },
-  {
-   "id": "boilerroom_test",
-   "cmd": "python3 -I tools/boilerroom_test.py",
-   "group": "g6",
-   "minutes": 2
-  },
-  {
-   "id": "ch12_test",
-   "cmd": "python3 -I tools/ch12_test.py",
-   "group": "g6",
-   "minutes": 3
-  },
-  {
-   "id": "ch17_test",
-   "cmd": "python3 -I tools/ch17_test.py",
-   "group": "g6",
-   "minutes": 9
-  },
-  {
-   "id": "ch7_test",
-   "cmd": "python3 -I tools/ch7_test.py",
-   "group": "g6",
-   "minutes": 5,
-   "outdir": true
-  },
-  {
-   "id": "closeup_ch4_test",
-   "cmd": "python3 -I tools/closeup_ch4_test.py",
-   "group": "g6",
-   "minutes": 2
-  },
-  {
-   "id": "closeup_ch7_story_test",
-   "cmd": "python3 -I tools/closeup_ch7_story_test.py",
-   "group": "g6",
-   "minutes": 1
-  },
-  {
-   "id": "edit_test_movebench",
-   "cmd": "python3 -I tools/movebench/edit_test.py",
-   "group": "g6",
-   "minutes": 1
-  },
-  {
-   "id": "closeup_ch7_test",
-   "cmd": "python3 -I tools/closeup_ch7_test.py",
-   "group": "g6",
-   "minutes": 5
-  },
-  {
-   "id": "coinfinds_test",
-   "cmd": "python3 -I tools/coinfinds_test.py",
-   "group": "g6",
-   "minutes": 1
-  },
-  {
-   "id": "concourse_test",
-   "cmd": "python3 -I tools/concourse_test.py",
-   "group": "g6",
-   "minutes": 3
-  },
-  {
-   "id": "costs_duo_test",
-   "cmd": "python3 -I tools/costs_duo_test.py",
-   "group": "g6",
-   "minutes": 1,
-   "outdir": true
-  },
-  {
-   "id": "dome_test",
-   "cmd": "python3 -I tools/dome_test.py",
-   "group": "g6",
-   "minutes": 1
-  },
-  {
-   "id": "flight_test",
-   "cmd": "python3 -I tools/flight_test.py",
-   "group": "g6",
-   "minutes": 2,
-   "outdir": true
-  },
-  {
-   "id": "flightzero_test",
-   "cmd": "python3 -I tools/flightzero_test.py",
-   "group": "g6",
-   "minutes": 1
-  },
-  {
-   "id": "gem_canon08_test",
-   "cmd": "python3 -I tools/gem_canon08_test.py",
-   "group": "g6",
-   "minutes": 3
-  },
-  {
-   "id": "memamy_test",
-   "cmd": "python3 -I tools/memamy_test.py",
-   "group": "g6",
-   "minutes": 1
-  },
-  {
-   "id": "monster_gone_test",
-   "cmd": "python3 -I tools/monster_gone_test.py",
-   "group": "g6",
-   "minutes": 1
-  },
-  {
-   "id": "moonclub_test",
-   "cmd": "python3 -I tools/moonclub_test.py",
-   "group": "g6",
-   "minutes": 1
-  },
-  {
-   "id": "oakpark_test",
-   "cmd": "python3 -I tools/oakpark_test.py",
-   "group": "g6",
-   "minutes": 1
-  },
-  {
-   "id": "portraits_test",
-   "cmd": "python3 -I tools/portraits_test.py",
-   "group": "g6",
-   "minutes": 2
-  },
-  {
-   "id": "report_test",
-   "cmd": "python3 -I tools/report_test.py",
-   "group": "g6",
-   "minutes": 2,
-   "outdir": true
-  },
-  {
-   "id": "rooms_test",
-   "cmd": "python3 -I tools/rooms_test.py",
-   "group": "g6",
-   "minutes": 3
-  },
-  {
-   "id": "smoke",
-   "cmd": "python3 tools/smoke.py",
-   "group": "g6",
-   "minutes": 6
-  },
-  {
-   "id": "sw_test",
-   "cmd": "python3 -I tools/sw_test.py",
-   "group": "g6",
-   "minutes": 5
-  },
-  {
-   "id": "sync_test",
-   "cmd": "python3 -I tools/sync_test.py",
-   "group": "g6",
-   "minutes": 2
-  },
-  {
-   "id": "towerlobby_test",
-   "cmd": "python3 -I tools/towerlobby_test.py",
-   "group": "g6",
-   "minutes": 1
-  },
-  {
-   "id": "towervault_test",
-   "cmd": "python3 -I tools/towervault_test.py",
-   "group": "g6",
-   "minutes": 1
-  },
-  {
-   "id": "voice-library__starving_test",
-   "cmd": "python3 -I tools/voice-library/starving_test.py",
-   "group": "g6",
-   "minutes": 1
-  },
-  {
-   "id": "voice-library__trail_test",
-   "cmd": "python3 -I tools/voice-library/trail_test.py",
-   "group": "g6",
-   "minutes": 1
-  },
-  {
-   "id": "welcome_buttons_test",
-   "cmd": "python3 -I tools/welcome_buttons_test.py",
-   "group": "g6",
-   "minutes": 2,
-   "outdir": true
-  },
-  {
-   "id": "winnow_test",
-   "cmd": "python3 -I tools/winnow_test.py",
-   "group": "g6",
-   "minutes": 1
-  },
-  {
-   "id": "board_wan_test",
-   "cmd": "python3 -I tools/board_wan_test.py",
-   "group": "g2",
-   "minutes": 1,
-   "outdir": true
-  },
-  {
-   "id": "board_wanstale_test",
-   "cmd": "python3 -I tools/board_wanstale_test.py",
-   "group": "g2",
-   "minutes": 1,
-   "outdir": true
-  },
-  {
-   "id": "hollow_spot_test",
-   "cmd": "python3 -I tools/hollow_spot_test.py",
-   "group": "g6",
-   "minutes": 1
-  },
-  {
-   "id": "sparse_files_test",
-   "cmd": "python3 -I tools/voice-library/sparse_files_test.py",
-   "group": "g2",
-   "minutes": 1
-  },
-  {
-   "id": "m2_test",
-   "cmd": "python3 -I tools/m2_test.py",
-   "group": "g4",
-   "minutes": 3
-  },
-  {
-   "id": "b3_ledger_test",
-   "cmd": "python3 -I tools/b3_ledger_test.py",
-   "group": "g4",
-   "minutes": 6
-  },
-  {
-   "id": "b3_pins_test",
-   "cmd": "python3 -I tools/b3_pins_test.py",
-   "group": "g4",
-   "minutes": 3
-  },
-  {
-   "id": "pairmove_test",
-   "cmd": "python3 -I tools/pairmove_test.py",
-   "group": "g2",
-   "minutes": 2
-  },
-  {
-   "id": "videohist_test",
-   "cmd": "python3 tools/videohist/videohist_test.py",
-   "group": "g4",
-   "minutes": 1
-  },
-  {
-   "id": "art-library__startpic_test",
-   "cmd": "python3 -I tools/art-library/startpic_test.py",
-   "group": "g4",
-   "minutes": 1
-  },
-  {
-   "id": "movestage_test",
-   "cmd": "python3 -I tools/movestage_test.py",
-   "group": "g3",
    "minutes": 1
   },
   {
    "id": "art-library__queue_test",
    "cmd": "python3 -I tools/art-library/queue_test.py",
-   "group": "g4",
+   "group": "g6",
    "minutes": 1
-  },
-  {
-   "id": "workflow_check_test",
-   "cmd": "python3 -I tools/workflow_check_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "ship_test",
-   "cmd": "python3 -I tools/ship_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "script_studio_e2e_test",
-   "cmd": "python3 -I tools/script-studio/e2e_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "script_studio_qa_test",
-   "cmd": "python3 -I tools/script-studio/qa_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "script_studio_audit_test",
-   "cmd": "python3 -I tools/script-studio/audit_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "script_studio_read_test",
-   "cmd": "python3 -I tools/script-studio/read_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "pass1_preview_test",
-   "cmd": "python3 -I tools/pass1_preview_test.py",
-   "group": "g1",
-   "minutes": 2
-  },
-  {
-   "id": "script_studio_epnote_test",
-   "cmd": "python3 -I tools/script-studio/epnote_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "guide_manifest_test",
-   "cmd": "python3 -I tools/guide_manifest_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "movebench_timing_test",
-   "cmd": "python3 -I tools/movebench/timing_test.py",
-   "group": "g1",
-   "minutes": 1,
-   "outdir": true
   },
   {
    "id": "b3_hitstop_test",
@@ -1766,162 +1638,290 @@
    "minutes": 3
   },
   {
-   "id": "hidebf_test",
-   "cmd": "python3 -I tools/hidebf_test.py",
+   "id": "banner_hold_test",
+   "cmd": "python3 -I tools/banner_hold_test.py",
+   "group": "g6",
+   "minutes": 1
+  },
+  {
+   "id": "battle_guide_test",
+   "cmd": "python3 -I tools/battle_guide_test.py",
+   "group": "g6",
+   "minutes": 4,
+   "outdir": true
+  },
+  {
+   "id": "boppy_wind_test",
+   "cmd": "python3 -I tools/boppy_wind_test.py",
+   "group": "g6",
+   "minutes": 2
+  },
+  {
+   "id": "camera_clamp_test",
+   "cmd": "python3 -I tools/camera_clamp_test.py",
+   "group": "g6",
+   "minutes": 1
+  },
+  {
+   "id": "ch13_test",
+   "cmd": "python3 -I tools/ch13_test.py",
+   "group": "g6",
+   "minutes": 8
+  },
+  {
+   "id": "ch17_b3_test",
+   "cmd": "python3 -I tools/ch17_b3_test.py",
+   "group": "g6",
+   "minutes": 17
+  },
+  {
+   "id": "ch17_test",
+   "cmd": "python3 -I tools/ch17_test.py",
+   "group": "g6",
+   "minutes": 10
+  },
+  {
+   "id": "ch1_b3_test",
+   "cmd": "python3 -I tools/ch1_b3_test.py",
+   "group": "g6",
+   "minutes": 5,
+   "outdir": true
+  },
+  {
+   "id": "ch2_b3_test",
+   "cmd": "python3 -I tools/ch2_b3_test.py",
+   "group": "g6",
+   "minutes": 1
+  },
+  {
+   "id": "closeup_ch19_test",
+   "cmd": "python3 -I tools/closeup_ch19_test.py",
+   "group": "g6",
+   "minutes": 2
+  },
+  {
+   "id": "closeup_ch5_test",
+   "cmd": "python3 -I tools/closeup_ch5_test.py",
+   "group": "g6",
+   "minutes": 3
+  },
+  {
+   "id": "closeup_ch7_story_test",
+   "cmd": "python3 -I tools/closeup_ch7_story_test.py",
+   "group": "g6",
+   "minutes": 1
+  },
+  {
+   "id": "cut_natural_test",
+   "cmd": "python3 -I tools/cut_natural_test.py",
+   "group": "g6",
+   "minutes": 18,
+   "outdir": true
+  },
+  {
+   "id": "deadletter_test",
+   "cmd": "python3 -I tools/deadletter_test.py",
+   "group": "g6",
+   "minutes": 1
+  },
+  {
+   "id": "fault_test",
+   "cmd": "python3 -I tools/fault_test.py",
+   "group": "g6",
+   "minutes": 1
+  },
+  {
+   "id": "foes_test",
+   "cmd": "python3 -I tools/foes_test.py",
    "group": "g6",
    "minutes": 1,
    "outdir": true
   },
   {
-   "id": "wideframe_test",
-   "cmd": "python3 -I tools/art-library/wideframe_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "movebench_frame_test",
-   "cmd": "python3 -I tools/movebench/frame_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "guideclear_test",
-   "cmd": "python3 -I tools/guideclear_test.py",
-   "group": "g6",
-   "minutes": 1,
-   "outdir": true
-  },
-  {
-   "id": "tapfeel_test",
-   "cmd": "python3 tools/tapfeel_test.py",
+   "id": "guidegen__partcheck_test",
+   "cmd": "python3 -I tools/guidegen/partcheck_test.py",
    "group": "g6",
    "minutes": 1
   },
   {
-   "id": "keep_test",
-   "cmd": "python3 -I tools/guidegen/keep_test.py",
+   "id": "guidegen__purge_test",
+   "cmd": "python3 -I tools/guidegen/purge_test.py",
    "group": "g6",
    "minutes": 1
   },
   {
-   "id": "vfx_paint_test",
-   "cmd": "python3 -I tools/vfx_paint_test.py",
-   "group": "g2",
-   "minutes": 1,
-   "outdir": true
-  },
-  {
-   "id": "guidevup_test",
-   "cmd": "python3 -I tools/guidevup_test.py",
-   "group": "g2",
+   "id": "guidegen__worker_test",
+   "cmd": "python3 -I tools/guidegen/worker_test.py",
+   "group": "g6",
    "minutes": 1
   },
   {
    "id": "guidequeue_test",
    "cmd": "python3 -I tools/guidequeue_test.py",
-   "group": "g2",
+   "group": "g6",
    "minutes": 1
   },
   {
-   "id": "run_always_test",
-   "cmd": "python3 -I tools/run_always_test.py",
-   "group": "g1",
-   "minutes": 6,
-   "outdir": false
+   "id": "hollow_spot_test",
+   "cmd": "python3 -I tools/hollow_spot_test.py",
+   "group": "g6",
+   "minutes": 1
   },
   {
-   "id": "movebench_build_test",
-   "cmd": "python3 -I tools/movebench/build_test.py",
-   "group": "g1",
+   "id": "hollow_trail_test",
+   "cmd": "python3 -I tools/hollow_trail_test.py",
+   "group": "g6",
+   "minutes": 1
+  },
+  {
+   "id": "memamy_test",
+   "cmd": "python3 -I tools/memamy_test.py",
+   "group": "g6",
+   "minutes": 1
+  },
+  {
+   "id": "memtnb_test",
+   "cmd": "python3 -I tools/memtnb_test.py",
+   "group": "g6",
+   "minutes": 2
+  },
+  {
+   "id": "movebench_frame_test",
+   "cmd": "python3 -I tools/movebench/frame_test.py",
+   "group": "g6",
+   "minutes": 1
+  },
+  {
+   "id": "movebench_fx_test",
+   "cmd": "python3 -I tools/movebench/fx_test.py",
+   "group": "g6",
+   "minutes": 4,
+   "outdir": true
+  },
+  {
+   "id": "movebench_page_test",
+   "cmd": "python3 -I tools/movebench/page_test.py",
+   "group": "g6",
+   "minutes": 6,
+   "outdir": true
+  },
+  {
+   "id": "movebench_ruckus_test",
+   "cmd": "python3 -I tools/movebench/ruckus_test.py",
+   "group": "g6",
    "minutes": 3,
    "outdir": true
   },
   {
-   "id": "guidegen__plan_test",
-   "cmd": "python3 -I tools/guidegen/plan_test.py",
-   "group": "g3",
-   "minutes": 1
-  },
-  {
-   "id": "partsflow_purge_test",
-   "cmd": "python3 -I tools/partsflow_purge_test.py",
-   "group": "g3",
-   "minutes": 1
-  },
-  {
-   "id": "guidegen_propfit_test",
-   "cmd": "python3 -I tools/guidegen/propfit_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "guidegen_defaults_test",
-   "cmd": "python3 -I tools/guidegen/defaults_test.py",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "guidegen__join_test",
-   "cmd": "python3 -I tools/guidegen/join_test.py",
-   "group": "g3",
-   "minutes": 1
-  },
-  {
-   "id": "guidegen__partcheck_test",
-   "cmd": "python3 -I tools/guidegen/partcheck_test.py",
-   "group": "g3",
-   "minutes": 1
-  },
-  {
-   "id": "guidegen__recut_test",
-   "cmd": "python3 -I tools/guidegen/recut_test.py",
-   "group": "g3",
-   "minutes": 3
-  },
-  {
-   "id": "b3_golden_test",
-   "cmd": "python3 -I tools/b3_golden_test.py --quick",
+   "id": "movebench_watchfit_test",
+   "cmd": "python3 -I tools/movebench/watchfit_test.py",
    "group": "g6",
-   "minutes": 20
+   "minutes": 1,
+   "outdir": true
   },
   {
-   "id": "battle_zones_test",
-   "cmd": "python3 -I tools/battle_zones_test.py --quick",
-   "group": "g1",
-   "minutes": 1
-  },
-  {
-   "id": "capbanner_test",
-   "cmd": "python3 -I tools/capbanner_test.py",
-   "group": "g1",
-   "minutes": 3
-  },
-  {
-   "id": "whoopee_test",
-   "cmd": "python3 -I tools/whoopee_test.py",
+   "id": "movebench_zoneone_test",
+   "cmd": "python3 -I tools/movebench/zoneone_test.py",
    "group": "g6",
-   "minutes": 3
-  },
-  {
-   "id": "lambyhug_test",
-   "cmd": "python3 -I tools/lambyhug_test.py",
-   "group": "g6",
-   "minutes": 4
-  },
-  {
-   "id": "sfx_test",
-   "cmd": "python3 -I tools/sfx_test.py",
-   "group": "g1",
    "minutes": 2
   },
   {
-   "id": "rose_pace_test",
-   "cmd": "python3 -I tools/rose_pace_test.py",
+   "id": "portrait_test",
+   "cmd": "python3 -I tools/portrait_test.py",
    "group": "g6",
-   "minutes": 8,
-   "env": {
-    "VP": "portrait"
-   }
+   "minutes": 3
+  },
+  {
+   "id": "questbanner_test",
+   "cmd": "python3 -I tools/questbanner_test.py",
+   "group": "g6",
+   "minutes": 2
+  },
+  {
+   "id": "reaction_timing_test",
+   "cmd": "python3 -I tools/reaction_timing_test.py",
+   "group": "g6",
+   "minutes": 1,
+   "outdir": true
+  },
+  {
+   "id": "script_play_test",
+   "cmd": "python3 -I tools/script_play_test.py",
+   "group": "g6",
+   "minutes": 5
+  },
+  {
+   "id": "script_studio_read_test",
+   "cmd": "python3 -I tools/script-studio/read_test.py",
+   "group": "g6",
+   "minutes": 1
+  },
+  {
+   "id": "smoke",
+   "cmd": "python3 tools/smoke.py",
+   "group": "g6",
+   "minutes": 6
+  },
+  {
+   "id": "stillcore_test",
+   "cmd": "python3 -I tools/stillcore_test.py",
+   "group": "g6",
+   "minutes": 1
+  },
+  {
+   "id": "studio_test",
+   "cmd": "python3 -I tools/studio_test.py",
+   "group": "g6",
+   "minutes": 1
+  },
+  {
+   "id": "sync_test",
+   "cmd": "python3 -I tools/sync_test.py",
+   "group": "g6",
+   "minutes": 2
+  },
+  {
+   "id": "terminal_test",
+   "cmd": "python3 -I tools/terminal_test.py",
+   "group": "g6",
+   "minutes": 1
+  },
+  {
+   "id": "tomhouse_walk_test",
+   "cmd": "python3 -I tools/tomhouse_walk_test.py",
+   "group": "g6",
+   "minutes": 2
+  },
+  {
+   "id": "towervault_test",
+   "cmd": "python3 -I tools/towervault_test.py",
+   "group": "g6",
+   "minutes": 1
+  },
+  {
+   "id": "voice-library__rebuild_test",
+   "cmd": "python3 -I tools/voice-library/rebuild_test.py",
+   "group": "g6",
+   "minutes": 1
+  },
+  {
+   "id": "voiceboard_test",
+   "cmd": "python3 -I tools/voiceboard_test.py",
+   "group": "g6",
+   "minutes": 2,
+   "outdir": true
+  },
+  {
+   "id": "winitem_test",
+   "cmd": "python3 -I tools/winitem_test.py",
+   "group": "g6",
+   "minutes": 3
+  },
+  {
+   "id": "b3_test",
+   "cmd": "python3 -I tools/b3_test.py",
+   "group": "g7",
+   "minutes": 70
   }
  ]
 }

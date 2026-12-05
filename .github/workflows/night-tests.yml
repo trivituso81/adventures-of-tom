@@ -1,7 +1,7 @@
 name: night-tests
 
 # nighttests (Tom 2026-11-21, claude/night-plan.md section 6). Every test of the game, every night at about 3:20 am Los Angeles time
-# (11:23 UTC is 3:23 in winter; GitHub's clock ignores daylight saving). tools/night/tests.json lists the rows in 6 groups; one machine per group runs
+# (11:23 UTC is 3:23 in winter; GitHub's clock ignores daylight saving). tools/night/tests.json lists the rows in 7 groups (g7 is b3_test alone, perfnightfix1; time rules in tools/night/limits.py); one machine per group runs
 # its rows one after another (tools/night/run_tests.py). The last job (tools/night/report.py) writes the night's result to the orphan branch `night`
 # (never merge it) and adds one Claude fix card per test that newly fails. No paid secret is given to this job: no XAI_API_KEY, ELEVENLABS_API_KEY, FAL_KEY.
 # By hand: gh api repos/trivituso81/adventures-of-tom/actions/workflows/night-tests.yml/dispatches -f ref=main  (inputs `group` to run one group, `only` for comma separated row ids)
@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       group:
-        description: 'One group (g1 to g6); empty runs all six'
+        description: 'One group (g1 to g7); empty runs all seven'
         required: false
         default: ''
       only:
@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [g1, g2, g3, g4, g5, g6]
+        group: [g1, g2, g3, g4, g5, g6, g7]
     steps:
       - uses: actions/checkout@v4
         with:

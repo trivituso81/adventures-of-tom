@@ -4,7 +4,7 @@ After the first real run the measured minutes are written back by hand or by rep
 import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'tools', 'night', 'tests.json')
-NGROUPS = 6
+NGROUPS = 6   # g1 to g6; g7 is b3_test alone (perfnightfix1, tools/night/limits.py), so --rebalance must leave it out
 HEAVY = {'tools/b3_test.py': 60, 'tools/cut_natural_test.py': 8, 'tools/art-library/clipgen_test.py': 3, 'tools/voice-learn/voicegen_test.py': 2,
          'tools/wanproof_test.py': 10, 'tools/ch7_test.py': 6, 'tools/closeup_test.py': 4}
 KNOWN = {'tools/ch20_test.py': 'on the failing list in claude/next.md', 'tools/ch17_test.py': 'on the failing list in claude/next.md',
@@ -26,7 +26,7 @@ def needs_out(p):
     return 'sys.argv[1]' in open(os.path.join(ROOT, p), encoding='utf-8', errors='replace').read()
 def balance(rows):
     load = [0.0] * NGROUPS
-    for r in sorted(rows, key=lambda r: -r['minutes']):
+    for r in sorted((r for r in rows if r.get('group') != 'g7'), key=lambda r: -r['minutes']):
         g = min(range(NGROUPS), key=lambda i: load[i]); r['group'] = 'g%d' % (g + 1); load[g] += r['minutes']
     rows.sort(key=lambda r: (r['group'], r['id']))
     return load
