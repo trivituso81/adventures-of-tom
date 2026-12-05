@@ -14775,7 +14775,7 @@
    "id": "c-guardclips2",
    "tag": "guardclips2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Guards from the animator's rise and lower clips",
    "blocks": [],
@@ -14783,13 +14783,17 @@
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
     "opening": "made by guardclips2"
    },
    "history": [
     {
      "d": "2026-12-04",
      "t": "Tom sent the rise and lower clips for every person (transparent webm and magenta mp4). Each guard is rise clip to the pose, the pose loop, then the lower clip from where its lowering starts; seams under 0.35 mean difference."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as guardclips2: the eight guards use the animator's own rise and lower clips"
     }
    ],
    "prompt": {
@@ -14832,6 +14836,25 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
+   "title": "Put Tom's own Defend video in the game and remove the old Wan Tom videos",
+   "first": "2026-12-04T17:35:16-08:00",
+   "last": "2026-12-04T20:35:00-08:00",
+   "tags": [
+    "tomguardown1",
+    "board-guardnoshadow",
+    "guardpics1",
+    "guardclips1",
+    "guardclips2"
+   ],
+   "cards": [
+    "c-tomguardown1",
+    "c-guardpics1",
+    "c-guardclips",
+    "c-guardclips2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
    "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
    "first": "2026-12-04T17:42:36-08:00",
@@ -14863,23 +14886,6 @@
    ],
    "cards": [
     "c-studioapi1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
-   "title": "Put Tom's own Defend video in the game and remove the old Wan Tom videos",
-   "first": "2026-12-04T17:35:16-08:00",
-   "last": "2026-12-04T20:15:36-08:00",
-   "tags": [
-    "tomguardown1",
-    "board-guardnoshadow",
-    "guardpics1",
-    "guardclips1"
-   ],
-   "cards": [
-    "c-tomguardown1",
-    "c-guardpics1",
-    "c-guardclips"
    ]
   },
   {
@@ -21103,8 +21109,8 @@
    "takes/20261205T032942-w5p/state.json"
   ]
  },
- "synced": "64466032109fad0b03f3833fe108adccd792a127",
- "synced_at": "2026-12-05T04:29:49+00:00",
+ "synced": "47d33199a849de44fb51caf402f01e0652393446",
+ "synced_at": "2026-12-05T04:35:19+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
