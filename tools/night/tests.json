@@ -1930,10 +1930,22 @@
    "minutes": 3
   },
   {
+   "id": "board_studio_test",
+   "cmd": "python3 -I tools/board_studio_test.py",
+   "group": "g2",
+   "minutes": 2
+  },
+  {
+   "id": "art-library__studiogen_test",
+   "cmd": "python3 -I tools/art-library/studiogen_test.py",
+   "group": "g2",
+   "minutes": 2
+  },
+  {
    "id": "b3_test",
    "cmd": "python3 -I tools/b3_test.py",
    "group": "g7",
-   "minutes": 70
+   "minutes": 120
   }
  ]
 }

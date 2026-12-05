@@ -15073,7 +15073,7 @@
    "fix_of": "night:b3_test",
    "theme": "Tools",
    "title": "Fix the night test b3_test",
-   "next": "The night test run found that b3_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "next": "Shipped ntfix-b3-test: b3_test now has 120 minutes. The next night run confirms.",
    "created": "2026-12-05",
    "changed": "2026-12-04",
    "chat": {
@@ -15081,6 +15081,10 @@
     "opening": "not started"
    },
    "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Cause: timeout, not a failure (cut off at 105 min while still passing). Declared time raised to 120 min. Next night run checks it."
+    },
     {
      "d": "2026-12-05",
      "t": "Made by the night test run: b3_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"

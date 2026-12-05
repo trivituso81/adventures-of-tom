@@ -1,3 +1,7 @@
+## ntfix-b3-test (2026-12-05): the night run gives b3_test enough time
+
+The night test `b3_test` did not fail: it passed every fight it reached and was cut off at its 105 minute limit (70 declared x 1.5) while playing fight new21. Its declared time is now 120 minutes (limit 180, the group budget; g7 holds it alone). Also added the two rows the manifest check was missing (`board_studio_test`, `art-library/studiogen_test`). The game was not changed. Not run to the end here: the full b3_test takes over an hour; the next night run is the check.
+
 ## ntfix-art-library-keysecrets2-test (2026-12-05): the Art Library video-request test no longer fails by chance
 
 The night test `art-library/keysecrets2_test` failed one run in about five: it read the clip card's text before the card had finished its first paint, so "GitHub makes it" was not there yet. The game was not changed; the test now waits for that text (up to 5 seconds) before checking. Six reruns pass.
