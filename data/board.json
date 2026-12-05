@@ -61,7 +61,7 @@
    "id": "c-radialfix3",
    "tag": "radialfix3",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "fix": true,
    "title": "Radial menu: Tom's third QA notes",
@@ -100,9 +100,14 @@
     {
      "d": "2026-12-05",
      "t": "Built radialfix3; tools/radial_test.py passes."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as radialfix3: emblems and plate borders in the tiles' cream, stars by real Rank, the gold glow moved from the Basic to Overpep tiles"
     }
    ],
-   "after": "t-radialplay"
+   "after": "t-radialplay",
+   "done": "2026-12-05"
   },
   {
    "id": "c-radialfix2",
@@ -19040,7 +19045,7 @@
    "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
    "title": "Radial menu: Tom's v3 mockup and cutouts",
    "first": "2026-12-05T13:00:14-08:00",
-   "last": "2026-12-05T15:49:20-08:00",
+   "last": "2026-12-05T15:57:57-08:00",
    "tags": [
     "radialmenu4",
     "radialmenu5",
@@ -19048,7 +19053,8 @@
     "radialmenu6",
     "radialmenu7",
     "radialfix1",
-    "radialfix2"
+    "radialfix2",
+    "radialfix3"
    ],
    "cards": [
     "c-radialmenu4",
@@ -24055,31 +24061,6 @@
    "last": "2026-11-22T00:09:26-08:00",
    "tags": [],
    "cards": []
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukG7DbKW7f6Jcurm6Gj",
-   "title": "Write the one-line move descriptions",
-   "first": "2026-11-21T22:48:18-08:00",
-   "last": "2026-11-21T23:55:40-08:00",
-   "tags": [
-    "battleux2"
-   ],
-   "cards": [
-    "c-battleux2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFpP5APDFFAhcmE8xg",
-   "title": "Night test run: every test, every night, on GitHub",
-   "first": "2026-11-21T19:48:49Z",
-   "last": "2026-11-21T23:53:32Z",
-   "tags": [
-    "nighttests",
-    "nighttestsb"
-   ],
-   "cards": [
-    "c-nighttests"
-   ]
   }
  ],
  "seen": {
@@ -24231,8 +24212,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "6d6c0ae271dc226ed0fd7f52c388d00c83cd70e0",
- "synced_at": "2026-12-05T23:49:37+00:00",
+ "synced": "fea36e8dcf0dfdb8e9b7d0ebb95ddb22d0503235",
+ "synced_at": "2026-12-05T23:58:11+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
