@@ -17845,6 +17845,10 @@
     {
      "d": "2026-12-04",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "The talk stills (hold plus open mouth) were made again on 12-05 (build board-talkjaw1): the first ones cut the chin flat where the jaw drops. If you baked studio-tom-sds-holdAtalk-t1.png, studio-tom-fcx-holdBtalk-t1.png or studio-tom-mmt-holdBtalk-t1.png before that build, bake it again; the holds and clips are unchanged. Notes: claude/studio/batch-01.md section 5."
     }
    ]
   },
@@ -17877,6 +17881,10 @@
     {
      "d": "2026-12-04",
      "t": "Made by studiobatch1 (c-studiobatch1): the move's clips are made and matted, the hold stills are filed, the plan and timeline are in claude/studio/batch-01.md."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "The talk stills (hold plus open mouth) were made again on 12-05 (build board-talkjaw1): the first ones cut the chin flat where the jaw drops. If you baked studio-tom-sds-holdAtalk-t1.png, studio-tom-fcx-holdBtalk-t1.png or studio-tom-mmt-holdBtalk-t1.png before that build, bake it again; the holds and clips are unchanged. Notes: claude/studio/batch-01.md section 5."
     }
    ]
   },
@@ -17909,6 +17917,10 @@
     {
      "d": "2026-12-04",
      "t": "Made by studiobatch1 (c-studiobatch1): the move's clips are made and matted, the hold stills are filed, the plan and timeline are in claude/studio/batch-01.md."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "The talk stills (hold plus open mouth) were made again on 12-05 (build board-talkjaw1): the first ones cut the chin flat where the jaw drops. If you baked studio-tom-sds-holdAtalk-t1.png, studio-tom-fcx-holdBtalk-t1.png or studio-tom-mmt-holdBtalk-t1.png before that build, bake it again; the holds and clips are unchanged. Notes: claude/studio/batch-01.md section 5."
     }
    ]
   },
