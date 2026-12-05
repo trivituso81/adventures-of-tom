@@ -17983,6 +17983,20 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukHHZiLBE9NUb5BS1s8",
+   "title": "Gemini live QA of Tom's six Frequent Flier moves",
+   "first": "2026-12-05T09:56:03-08:00",
+   "last": "2026-12-05T11:32:42-08:00",
+   "tags": [
+    "geminiff1",
+    "geminiff2"
+   ],
+   "cards": [
+    "c-geminiff1",
+    "c-geminiff2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukCrNHTXMxVMBmcCNMn",
    "title": "Merge Tom's 3 kept takes: Go away, Miler, Flight canceled",
    "first": "2026-12-05T11:11:06-08:00",
@@ -18012,18 +18026,6 @@
    "tags": [],
    "cards": [
     "c-polishloop1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHHZiLBE9NUb5BS1s8",
-   "title": "Gemini live QA of Tom's six Frequent Flier moves",
-   "first": "2026-12-05T09:56:03-08:00",
-   "last": "2026-12-05T09:56:35-08:00",
-   "tags": [
-    "geminiff1"
-   ],
-   "cards": [
-    "c-geminiff1"
    ]
   },
   {
@@ -23807,8 +23809,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "e352fe96da45ef1c867515cb15c65ea9a6f2c7a9",
- "synced_at": "2026-12-05T19:16:10+00:00",
+ "synced": "4d276bd1d636b9870d9f142a2ce1d39fe83ca911",
+ "synced_at": "2026-12-05T19:32:58+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
