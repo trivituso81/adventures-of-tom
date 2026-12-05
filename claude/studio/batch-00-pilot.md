@@ -359,6 +359,12 @@ Tom (20:42): "it shouldnt start moving until his arms are fully extended"; (20:4
 - The hit stays at 1.30 (the slide is 0.38 s now), the line at 1.35.
 - Preview 6 sent to Tom (`bagbash-preview-6.mp4`). The clips and the matte message are unchanged.
 
+Tom (20:50), with a paused frame of preview 6 marked with two arrows (toward him, and down): "youre not understading, i need you to make sure the luggage lands closer to him and down further." What went wrong: Claude placed the bag by its widest point (the middle of the shell), but his hands meet it near the top of the shell, where the rounded back edge sits further from him; at full reach his fingertips only grazed it, and 30 px lower did not read as lower. Changed, free:
+- The bag now lands (from the drop) 55 px deeper toward him, measured at hand height: the back edge at hand height is 164 px of the picture, times 3, placed 55 px past his fingertips at full reach (fingertips at x 43 to 74 of his frame, rows 560 to 640). Drawn in front of him, so his fingers disappear behind its back edge when his arms are out (checked on the rendered frame at 0.91 s).
+- Its floor line is 90 px below his feet (row 1191 of his frame, about 12 percent of his height).
+- Release, hit and line times unchanged (0.92, 1.30, 1.35).
+- Preview 7 sent to Tom (`bagbash-preview-7.mp4`).
+
 Reply 6: (waiting)
 
 
