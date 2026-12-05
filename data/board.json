@@ -15022,7 +15022,7 @@
    "fix_of": "night:art-library__keysecrets2_test",
    "theme": "Tools",
    "title": "Fix the night test art-library/keysecrets2_test",
-   "next": "The night test run found that art-library__keysecrets2_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "next": "Fixed: the test read the card before its first paint finished; it now waits. Shipping as ntfix-art-library-keysecrets2-test.",
    "created": "2026-12-05",
    "changed": "2026-12-04",
    "chat": {
@@ -15041,6 +15041,10 @@
     {
      "d": "2026-12-04",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Reproduced once in 5 runs (flaky, not a game change); test now waits for the card text. 6 runs pass."
     }
    ],
    "prompt": {

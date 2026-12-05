@@ -59,6 +59,8 @@ try:
         c = br.new_context(viewport={'width': 390, 'height': 844}); c.add_init_script("localStorage.setItem('aot-gh-token','test');")
         pg = c.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         open_card(pg, ID)
+        try: pg.wait_for_function("id=>/GitHub makes it/.test((document.querySelector('.card[data-id=\"'+id+'\"]')||{}).innerText||'')", arg=ID, timeout=5000)
+        except Exception: pass   # a slow first paint made this flaky; the check below still reports a real miss
         txt = pg.inner_text(f'.card[data-id="{ID}"]')
         ok('GENERATE VIDEO' in txt and '$0.07' in txt and 'GitHub makes it' in txt, 'the card offers GENERATE VIDEO, its price, and says GitHub makes it')
         pg.evaluate("id=>{ EDITS[id]='EDITED VIDEO PROMPT for the test'; }", ID)

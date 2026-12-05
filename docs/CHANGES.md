@@ -1,3 +1,7 @@
+## ntfix-art-library-keysecrets2-test (2026-12-05): the Art Library video-request test no longer fails by chance
+
+The night test `art-library/keysecrets2_test` failed one run in about five: it read the clip card's text before the card had finished its first paint, so "GitHub makes it" was not there yet. The game was not changed; the test now waits for that text (up to 5 seconds) before checking. Six reruns pass.
+
 ## board-talkjaw1 (2026-12-05): batch 1's three talk pictures no longer cut the chin flat
 
 Card c-studiobatch1 (shipped), a correction found by a second session. In the talk stills of Suite Door Slide, Flight Canceled and Million-Miler Transfer the dropped jaw of the open mouth was clipped to the hold's outline, leaving a hard flat cut at the lower left of the beard. `talk()` in `tools/clip-bake/studio_matte.py` now takes the outline from the talk picture inside the pasted box (small holes filled, real gaps kept, nothing outside the box changes) and the three talk stills in `art/raw/clips/` are made again. Looked at on magenta at 2x and 3x. Notes and the boxes used: `claude/studio/batch-01.md` section 5. No file the game loads changed, so `tools/smoke.py` was skipped under the rule for pushes of docs, board and raw sources. Tests: `studiogen_test.py`, `board_studio_test.py`, `board_check.py`.
