@@ -17017,6 +17017,10 @@
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47511014488",
      "n": 4
     }
+   },
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukF5yem56uVRPiSmQTp",
+    "opening": "unknown"
    }
   },
   {
@@ -17150,6 +17154,20 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukF5yem56uVRPiSmQTp",
+   "title": "Wire Tom's Million-Miler Transfer Capstone (10 s)",
+   "first": "2026-12-05T02:34:29-08:00",
+   "last": "2026-12-05T02:45:40-08:00",
+   "tags": [
+    "board-milerpics1"
+   ],
+   "cards": [
+    "c-milertransfer1",
+    "b-board-milerpics1",
+    "t-milertransferpics"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukENnuc2sJeRtHESfRH",
    "title": "Baggage Blockade: put the bag wall in the game",
    "first": "2026-12-05T02:40:32-08:00",
@@ -17157,19 +17175,6 @@
    "tags": [],
    "cards": [
     "c-zonewall2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukF5yem56uVRPiSmQTp",
-   "title": "Wire Tom's Million-Miler Transfer Capstone (10 s)",
-   "first": "2026-12-05T02:34:29-08:00",
-   "last": "2026-12-05T02:39:56-08:00",
-   "tags": [
-    "board-milerpics1"
-   ],
-   "cards": [
-    "c-milertransfer1",
-    "b-board-milerpics1"
    ]
   },
   {
@@ -23516,8 +23521,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "9e2cec392e2ed94cceef8944f2c65d9c93021f0a",
- "synced_at": "2026-12-05T10:40:45+00:00",
+ "synced": "e322f01d5deb58f002656c48f573c679b0ea717b",
+ "synced_at": "2026-12-05T10:46:01+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
