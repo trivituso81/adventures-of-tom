@@ -1,3 +1,9 @@
+## 2026-12-05 (2): Art Library bake, stage-tom-noflying (`artbake1837`, made by the art-bake Action)
+
+- Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
+- stage-tom-noflying: stage object `tom/noflying` baked from art/raw/props/stage-tom-noflying-v1.png. tom/noflying prop pictures 1 box px 379 384 sheet (381, 386) in memory mb 0.59 kb 84
+- Not seen on the phone yet. If something is stale, press RELOAD on the title screen first.
+
 ## board-milerpics1 (2026-12-05): the four stage pictures of Million-Miler Transfer wait for Tom in the Art Library
 
 Card c-milertransfer1 (queued, not shipped). The card's rule is stage art first: the move is wired only after its pictures are approved, so this push adds the pictures and stops. No game file changed and nothing was generated or spent; the full game test is skipped (Battle Guide and Art Library data only).
