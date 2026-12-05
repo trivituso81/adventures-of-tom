@@ -365,6 +365,8 @@ Tom (20:50), with a paused frame of preview 6 marked with two arrows (toward him
 - Release, hit and line times unchanged (0.92, 1.30, 1.35).
 - Preview 7 sent to Tom (`bagbash-preview-7.mp4`).
 
+Tom (20:55), on preview 7: "you moved it down enough but still not close enough to him". Changed, free: the bag's back edge at hand height now stands 130 px past his fingertips at full reach (x 175 of his frame), so both hands are behind the bag up to the wrists when his arms are out, and his forward hand already meets it at the brace. It still clears his front shoe (x 226). Floor line unchanged (90 px below his feet). Preview 8 sent (`bagbash-preview-8.mp4`).
+
 Reply 6: (waiting)
 
 
