@@ -58,6 +58,37 @@
  ],
  "cards": [
   {
+   "id": "c-radialmenu7",
+   "tag": "radialmenu7",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "title": "Radial menu: effect icons, Support split in three",
+   "next": "Building: Tom's ability effect icons and well colours on every move tile (Clobber, Sizzle, Drench, Razzle, Racket, Heal, Buffs, Debuffs), with each Support move shown as a Heal, a Buff or a Debuff by what it does.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "prompt": {
+    "what": "Put Tom's effect icons on the radial tiles and split Support into heal, buff and debuff.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: steps not written)",
+    "effort": "medium (the piece is small)",
+    "text": "Read CLAUDE.md, then card c-radialmenu7 in data/board.json and engine/b3-radial.js. The icons are in art/raw/ui-radial-v3/effects/. Finish, run tools/radial_test.py and tools/smoke.py, ship radialmenu7. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "\"here are the ability effects icon which pair with another change\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 14:19, with ability-effect-icons.zip): here are the ability effects icon which pair with another change - separating out heals, buffs, and debuffs from the Support group"
+    }
+   ]
+  },
+  {
    "id": "c-radialmenu6",
    "tag": "radialmenu6",
    "lane": "claude",
