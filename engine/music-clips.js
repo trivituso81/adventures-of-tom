@@ -203,7 +203,12 @@ function clipTick() {
   // A decode that never finishes (seen on iPhone) must not block the track forever: drop it and try again.
   { const L=MC.loading.get(want); if(L&&performance.now()-L.t0>20000) { MC.loading.delete(want); MC.log.push('load '+want+': timed out'); } }
   if(!cur||cur.id!==want||cur.dead) {
-    if(!mcBuf(want)) { mcLoad(want); if(!MC.loading.has(want)&&MC.failed.has(want)) return undefined; return true; }
+    if(!mcBuf(want)) {
+      mcLoad(want);
+      // musicfight1: a fight never plays the welcome, admin or area track while its own track is still loading: the old track fades out at once (the battle track fades in when it is ready).
+      if(battle.active&&cur&&!cur.dead&&cur.id!=='battle'&&cur.id!=='boss'&&cur.id!=='ns_boss') { mcFadeOut(cur,.45); MC.cur=null; }
+      if(!MC.loading.has(want)&&MC.failed.has(want)) return undefined; return true;
+    }
     const jingle=MC_TRACKS[want][0]==='j',fast=jingle||want==='battle'||want==='boss'||(cur&&(cur.id==='battle'||cur.id==='boss'));
     const fade=jingle?.05:fast?.45:1.3;
     // Into or out of the admin track the old track leaves quickly, so the admin track is the only music heard.
@@ -220,8 +225,8 @@ function clipTick() {
       if(MC.jingle&&MC.jingle.id===v.id) MC.jingle.end=0;
     }
   }
-  // Warm the cache while idle: the jingles first (small), then the battle track.
-  if(!battle.active&&!MC.loading.size) for(const id of (mcBonus()?['victory','defeat','battle','levelup','ns_win']:['victory','defeat','battle','levelup'])) if(!MC.bufs.has(id)&&mcOk(id)) { mcLoad(id); break; }
+  // Warm the cache while idle: the battle track first (a fight must not wait for it, musicfight1), then the jingles.
+  if(!battle.active&&!MC.loading.size) for(const id of (mcBonus()?['battle','victory','defeat','levelup','ns_win']:['battle','victory','defeat','levelup'])) if(!MC.bufs.has(id)&&mcOk(id)) { mcLoad(id); break; }
   // Duck under spoken lines, same as the synth.
   const talking=c.currentTime<music.duckUntil||(typeof DV!=='undefined'&&DV.playing)||('speechSynthesis'in window&&speechSynthesis.speaking);
   if(MC.duck&&talking!==MC.ducked) { MC.ducked=talking; MC.duck.gain.setTargetAtTime(talking?.4:1,c.currentTime,talking?.05:.25); }

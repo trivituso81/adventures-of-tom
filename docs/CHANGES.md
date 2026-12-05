@@ -1,3 +1,13 @@
+## musicfight1 (2026-12-05): a fight no longer plays the welcome music, and the battle track loads first
+
+Card c-musicfight1. Tom (12-05 08:42): "when I go into battle lab, does the music from the welcome screen keep playing while I'm in battle, while then battle music starts playing? So I'm hearing two musical tracks at the same time".
+
+- **Cause (reproduced in the real game):** `clipTick` in `engine/music-clips.js` keeps the current track playing until the wanted track has downloaded and decoded. With the welcome track playing and the battle track not ready, a fight started with the welcome track still at full volume, then crossfaded to the battle track. The battle track was also third in the idle preload list, behind the victory and defeat jingles, so on a phone the wait was long.
+- **Fix:** while a fight's own track is still loading, any current track that is not a battle track fades out at once (0.45 s) and nothing else plays; the battle track fades in when it is ready. The idle preload now loads the battle track first, then the jingles.
+- **Test:** new `python3 -I tools/music_fight_test.py` holds the battle download back, starts a fight over the playing welcome track and checks that no welcome track is current while it waits, that the battle track starts when released with nothing old left, and that the preload order starts with battle. It fails on the old code (welcome track at gain 1 inside the fight) and passes on the fix.
+- **Not changed:** the area, admin and title picks in `clipWanted`; the 12 s fetch cut-off and retries; the music files.
+- **Board:** card c-musicfight1 hands Tom t-musicfightplay (where phone), a listen on the real iPhone.
+
 ## milertransfer1 (2026-12-05): Tom's Million-Miler Transfer plays as he designed it: the Porsche, the private stairs, the red carpet and his line, 1 s banner then 10 seconds
 
 Card c-milertransfer1. Tom's design of 12-04 21:38 (claude/studio/batch-01.md, Move 3). Tom (02:44): "Can you just continue this work here in this conversation and just make all of the assets you need via the services you want to do? I approve everything", so the same session made the stage pictures, approved them after looking, and built the move. No rule, number or id changed; display names only.

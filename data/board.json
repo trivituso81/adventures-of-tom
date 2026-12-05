@@ -17433,6 +17433,77 @@
    ],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-musicfight1",
+   "tag": "musicfight1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Game Shell",
+   "title": "Welcome music keeps playing into a Battle Lab fight",
+   "next": "Fixed in engine/music-clips.js: a fight silences the welcome, admin or area track at once while its own track loads, and the battle track now preloads first. Waits for Tom's listen on the phone.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGjk3357WfDWdFfzrA",
+    "opening": "\"I approve full repository access in order for you to investigate why when I go into battle lab, does the music from the welcome screen keep playing while I'm in battle\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom: when he goes into Battle Lab the welcome music keeps playing during the fight while the battle music also starts, so two tracks play at once."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Reproduced in the real game: with the welcome track playing and the battle track not yet decoded, the welcome track stays at full volume inside the fight until the battle track is ready, then they crossfade. The battle track was third in the preload queue behind two jingles, so on a phone the window is long."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "musicfight1: a fight fades the old track out at once, and the battle track preloads first. New test tools/music_fight_test.py fails on the old code and passes on the fix."
+    }
+   ],
+   "blocks": [],
+   "prompt": {
+    "what": "Stops the welcome music playing into a fight and preloads the battle track first.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: a small fix with a written test)",
+    "effort": "medium (cause found and fix tested)",
+    "text": "Read CLAUDE.md and the card c-musicfight1 in data/board.json. Your first push is the commit board: start c-musicfight1. The fix is in engine/music-clips.js (clipTick and the warm-up list); run python3 -I tools/music_fight_test.py and python3 tools/smoke.py, then ship with python3 tools/ship.py musicfight1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "t-musicfightplay"
+  },
+  {
+   "id": "t-musicfightplay",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Game Shell",
+   "ask": "play",
+   "fyi": true,
+   "where": "phone",
+   "title": "Listen: no welcome music in a Battle Lab fight",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "first": "Nothing: build musicfight1 is pushed.",
+   "next": "On your phone: tap RELOAD on the title, wait about 5 seconds, then ADMIN > BATTLE LAB > NEW BATTLE > any fight. Listen from the moment the fight starts: you should hear no welcome or admin music at all, then the battle music fades in alone. Judge only the sound. Tap All good, or Something is wrong and say what you heard.",
+   "steps": [
+    "Phone: RELOAD on the title, wait about 5 seconds.",
+    "ADMIN > BATTLE LAB > NEW BATTLE > any fight.",
+    "Listen from the first second of the fight: no welcome music, battle music alone.",
+    "Tap All good, or Something is wrong with what you heard."
+   ],
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Added by musicfight1: your listen to the fix for the welcome music playing into a fight."
+    }
+   ]
   }
  ],
  "sessions": [
