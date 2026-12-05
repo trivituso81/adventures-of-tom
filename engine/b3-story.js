@@ -16,7 +16,7 @@
 // Level is raised to B3_STORY.levelFloor for the chapter, never lowered, and each member's Vibes hold at least a pool of 135 per chapter
 // finished, two thirds to the first Sig Vibe and one third to the second. Running it again changes nothing that is already at the floor.
 // `reach` is the furthest chapter reached (0 to 20, saved): it decides which Vibes are open (v12.1 spec 1.2; b3GateNow in engine/b3-menu.js). It only goes up, in a story game.
-const B3S={key:'aot-b3-story',ruckus:0,reach:0,scrap:b3ScrapNew(),hold:null,tut:null,fight:null,card:null,levelled:null};   // v12pins: `scrap` is the Family Scrapbook (engine/b3-pins.js), saved as save.b3.scrap
+const B3S={key:'aot-b3-story',ruckus:0,reach:0,scrap:b3ScrapNew(),bond:b3BondNew(),hold:null,tut:null,fight:null,card:null,levelled:null};   // v12pins: `scrap` is the Family Scrapbook (engine/b3-pins.js), saved as save.b3.scrap; v12bonds: `bond` is the pairs' Bond record (engine/b3-bond.js), saved as save.b3.bond
 
 // ---------- The switch ----------
 function b3sMode() { let v=null; try { v=localStorage.getItem(B3S.key); } catch(e) {} return v==='old'||v==='new'||v==='chapter'?v:'chapter'; }
@@ -64,7 +64,9 @@ function b3sBegin(npc,opts,plan) {
   const sashed=fighters.some(p=>p.id==='grace')&&typeof grace!=='undefined'&&grace.equipment&&items[grace.equipment.Sash]&&items[grace.equipment.Sash].sash;
   if(sashed) { setup=setup||{}; setup.start=Object.assign({},setup.start,{grace:[{id:'birthday_girl',n:2}]}); }
   B3S.fight={npc,plan,ids:fighters.map(p=>p.id).concat(reserve.map(p=>p.id))}; B3S.card=null; B3S.levelled={};
-  b3Start({party:fighters.map(p=>p.id),reserve:reserve.length?reserve.map(p=>p.id):undefined,levels,hpShare,loadouts,gear,scrap:B3S.scrap,formation:plan.formation,foes:plan.foes,setup:setup&&Object.keys(setup).length?setup:undefined,bg:typeof battleBgKey==='function'?battleBgKey():'pond',
+  // v12bonds: every pair of the party that has not fought together before is born now; the fight is handed every pair's Bond rank (engine/b3-bond.js).
+  const allIds=B3S.fight.ids,chap=STORY.chapter||1; b3BondSeen(B3S.bond,fighters.map(p=>p.id),chap);
+  b3Start({party:fighters.map(p=>p.id),reserve:reserve.length?reserve.map(p=>p.id):undefined,levels,hpShare,loadouts,gear,scrap:B3S.scrap,bonds:b3BondFightMap(B3S.bond,allIds,chap,loadouts),formation:plan.formation,foes:plan.foes,setup:setup&&Object.keys(setup).length?setup:undefined,bg:typeof battleBgKey==='function'?battleBgKey():'pond',
     ruckus:B3S.ruckus,onRuckus:v=>{ B3S.ruckus=Math.max(0,Math.min(100,Math.round(v||0))); },
     award:b3sAward,beforeEnd:b3sShowCard,onTurn:b3sTip,onEnd:b3sEnd,story:true,
     canRun:!opts.scene&&!(npc&&typeof b7IsBoss==='function'&&b7IsBoss(npc))&&!setup&&!plan.repick});   // battlecmd1: Escape only from a map monster that is not a boss
@@ -113,6 +115,8 @@ function b3sAward(F) {
   const pins=[];
   if(b3sPinsOpen()) { const worn=[]; for(const id of fought) { const m=memberById(id); if(m) worn.push(...b3SigsWorn(wearSlots(m).map(s=>m.equipment[s]))); }
     for(const k of b3ScrapWin(B3S.scrap,worn)) { pins.push(k); bench.push('New Pin for the Family Scrapbook: '+B3_PINS[k].name+'. '+B3_PINS[k].text); } }
+  // v12bonds: every pair of the members who fought counts one battle together; a pair that reached a new Bond rank is announced under the rows.
+  for(const k of b3BondWin(B3S.bond,fought,STORY.chapter||1,book)) { const r=B3_BOND_BY_KEY[k],rk=b3BondRankOf(r,B3S.bond,STORY.chapter||1,b3BondMastered(book[r.a])&&b3BondMastered(book[r.b])); bench.push('Bond up: '+b3BondTitle(r,rk)+' ('+B3_BOND_NAME[rk]+').'); }
   let drop=null;
   const dr=d.drop;
   if(dr&&Math.random()<dr.chance&&!(dr.once&&b6Owned(dr.id))) { bag.push(dr.id); const put=typeof autoGear==='function'?autoGear():[]; drop={id:dr.id,name:(items[dr.id]||{}).name||dr.id,msg:put.length?((dr.msg||'')+' '+put.join(' ')).trim():dr.msg}; }   // winitem1: the item shows on the victory card (b7ShowCard), not on its own banner
@@ -162,11 +166,11 @@ function b3sEnd(result) {
 
 // ---------- Saves, fresh games, jumps ----------
 const LE_saveSnapshot_b3s=saveSnapshot;
-saveSnapshot=function() { const s=LE_saveSnapshot_b3s(); s.b3={v:2,ruckus:Math.round(B3S.ruckus),reach:Math.max(0,Math.min(B3_RULES.maxReach,Math.floor(B3S.reach||0))),scrap:b3ScrapFix(B3S.scrap)}; return s; };   // v12pins: scrap is new; a save without it reads as an empty Scrapbook
+saveSnapshot=function() { const s=LE_saveSnapshot_b3s(); s.b3={v:2,ruckus:Math.round(B3S.ruckus),reach:Math.max(0,Math.min(B3_RULES.maxReach,Math.floor(B3S.reach||0))),scrap:b3ScrapFix(B3S.scrap),bond:b3BondFix(B3S.bond)}; return s; };   // v12pins: scrap is new; a save without it reads as an empty Scrapbook. v12bonds: bond is new; a save without it is given one by b3sBondSeed
 const LE_loadGame_b3s=loadGame;
 loadGame=function(slot) {
   const sv=readSave(slot),ok=LE_loadGame_b3s(slot);
-  if(ok&&sv) { B3S.reach=b3ReachOfSave(sv); B3S.ruckus=sv.b3&&Number.isFinite(Number(sv.b3.ruckus))?Math.max(0,Math.min(100,Math.round(Number(sv.b3.ruckus)))):0; B3S.scrap=b3ScrapFix(sv.b3&&sv.b3.scrap); b3sPinFix(); b3sMigrate(); }
+  if(ok&&sv) { B3S.reach=b3ReachOfSave(sv); B3S.ruckus=sv.b3&&Number.isFinite(Number(sv.b3.ruckus))?Math.max(0,Math.min(100,Math.round(Number(sv.b3.ruckus)))):0; B3S.scrap=b3ScrapFix(sv.b3&&sv.b3.scrap); B3S.bond=b3BondFix(sv.b3&&sv.b3.bond); b3sPinFix(); b3sMigrate(); b3sBondSeed(); }
   return ok;
 };
 // The Character Level and Vibe Point floors for the chapter reached. Idempotent: a member already at or above a floor is left alone.
@@ -192,20 +196,22 @@ function b3sMigrate(chapter) {
     if(wait>0&&L.gate) L.bank=Math.max(L.bank||0,wait);
   }
 }
+// v12bonds: a save with no Bond record is given one once (b3BondSeed): the pairs of the family it has now, by the chapter reached. Safe to run again.
+function b3sBondSeed() { return b3BondSeed(B3S.bond,ALL_MEMBERS().filter(m=>b3HasKit(m.id)).map(m=>m.id),STORY.chapter||1); }
 // A new game: everyone starts at Rank 1 with the gauge empty. (Chapter Select: below.)
 // v12pins. Whether the Pin gate is open (chapter 7, or the flag unlock_pocket): wins count and Pins can be worn. Everyone's loadouts and the Scrapbook put right: a Pin not drawn, a slot not open and a second wearer are cleared.
 const b3sPinsOpen=()=>{ const g=typeof b3GateNow==='function'?b3GateNow():null; return !!(g&&g.pocket); };
 function b3sPinBook() { const book={},order=[]; for(const m of ALL_MEMBERS()) if(m.vibes) { book[m.id]=m.vibes; order.push(m.id); } return {book,order}; }
 function b3sPinFix() { const {book,order}=b3sPinBook(); return b3PinFixBook(book,B3S.scrap,order); }
-function b3sFresh() { B3S.ruckus=0; B3S.reach=0; B3S.scrap=b3ScrapNew(); for(const m of ALL_MEMBERS()) m.vibes=null; }
+function b3sFresh() { B3S.ruckus=0; B3S.reach=0; B3S.scrap=b3ScrapNew(); B3S.bond=b3BondNew(); for(const m of ALL_MEMBERS()) m.vibes=null; }
 const LE_beginOpening_b3s=beginOpening;
 beginOpening=function() { const hold=B3S.hold; b3sFresh(); if(hold!=null) B3S.reach=hold; B3S.hold=null; return LE_beginOpening_b3s(); };
 // Chapter Select: everyone starts from fresh loadouts, then the floors for the chapter chosen. Chapter 1 is a brand new start.
 const LE_chapterJump_b3s=chapterJump;
 chapterJump=function(n) {
   // Replaying an early chapter from Chapter Select never locks a Vibe again (spec 1.5 step 2): inside a story game the furthest chapter reached is kept.
-  const keep=b3sFull()?B3S.reach:0,scrap=B3S.scrap;   // v12pins: the Scrapbook, like the furthest chapter, survives a replay from Chapter Select
-  B3S.hold=keep; b3sFresh(); B3S.reach=keep; B3S.scrap=b3ScrapFix(scrap);
+  const keep=b3sFull()?B3S.reach:0,scrap=B3S.scrap,bond=B3S.bond;   // v12pins: the Scrapbook, like the furthest chapter, survives a replay from Chapter Select
+  B3S.hold=keep; b3sFresh(); B3S.reach=keep; B3S.scrap=b3ScrapFix(scrap); B3S.bond=b3BondFix(bond);   // v12bonds: the pairs' Bonds survive a replay too
   const r=LE_chapterJump_b3s(n);
   B3S.hold=null; b3sReachTo(n);
   if(n>=2) b3sMigrate(n);

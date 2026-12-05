@@ -3,7 +3,8 @@
 // Loads after engine/b3-progress.js (it reads b3Mastered) and before engine/b3-ruckus.js. The 45 rows are data/b3-bonds.js.
 //
 // A pair's Bond belongs to the pair and never resets when a Vibe is swapped. The save keeps one record for the whole family (s.b3.bond):
-//   bond = {v:1, first:{<pair key>: the chapter the pair first fought together in}, n:{<pair key>: story battles won together}}
+//   bond = {v:1, seeded:0|1, first:{<pair key>: the chapter the pair first fought together in}, n:{<pair key>: story battles won together}}
+// `seeded` is 1 once the record is the real thing: a new game's is born so, and a save from before Stage E (no record) is given one by b3BondSeed, once.
 // A pair is born the moment two family members start a story fight together (b3BondSeen); a won fight counts one battle together for every pair that fought it (b3BondWin).
 // The rank the pair stands at (b3BondRankOf) comes from that record, the chapter the story is in, and whether BOTH have mastered one Vibe (b3BondMastered).
 // A fight is handed the ranks as `cfg.bonds` ({pair key: 1 to 3}); `cfg.bondRank` (the Battle Lab's picker, tests) puts every pair at one rank. A pair with neither is
@@ -11,14 +12,23 @@
 
 const b3BondKey=(x,y)=>{ const ix=B3_BOND_ORDER.indexOf(x),iy=B3_BOND_ORDER.indexOf(y); return ix<0||iy<0||x===y?null:(ix<iy?x+'|'+y:y+'|'+x); };
 const b3BondRow=(x,y)=>{ const k=b3BondKey(x,y); return k?B3_BOND_BY_KEY[k]:null; };
-const b3BondNew=()=>({v:1,first:{},n:{}});
+const b3BondNew=()=>({v:1,seeded:1,first:{},n:{}});
 // A valid copy of a Bond record: unknown pair keys dropped, a chapter 1 to 20 (or the bonus chapter as 21), a count that is a whole number. Running it twice changes nothing.
 function b3BondFix(S) {
-  const out=b3BondNew(); if(!S||typeof S!=='object') return out;
+  const out={v:1,seeded:S&&S.seeded?1:0,first:{},n:{}}; if(!S||typeof S!=='object') return out;
   const F=S.first&&typeof S.first==='object'?S.first:{},N=S.n&&typeof S.n==='object'?S.n:{};
   for(const k of Object.keys(F)) { const c=Math.floor(Number(F[k])); if(B3_BOND_BY_KEY[k]&&c>=1&&c<=99) out.first[k]=c; }
   for(const k of Object.keys(N)) { const n=Math.floor(Number(N[k])); if(B3_BOND_BY_KEY[k]&&n>0) out.n[k]=Math.min(999,n); }
   return out;
+}
+// A save from before Stage E has no record of who fought together. Its record is made once from the chapter reached and the family it has: every pair among `ids` that has no record
+// first fought in Chapter 1 and has won as many battles together as chapters finished, when the save is in Chapters 1 to 8 (a save past chapter 8 leaves the pair to be born at its next
+// fight, which puts it at Bond II at once). Returns true when it changed anything. Running it again changes nothing: `seeded` is 1 after the first run.
+function b3BondSeed(S,ids,chapter) {
+  if(S.seeded) return false; S.seeded=1;
+  const fin=Math.max(0,Math.floor(chapter||1)-1); if(fin<1||chapter>=B3_BOND_RULES.lateFrom) return true;
+  for(let i=0;i<ids.length;i++) for(let j=i+1;j<ids.length;j++) { const row=b3BondRow(ids[i],ids[j]); if(!row||b3BondLate(row,null)) continue; S.first[row.key]=1; S.n[row.key]=Math.min(999,fin); }
+  return true;
 }
 // "Later": a pair with Justin or Olivia, or one that first fought together from chapter 9 (Bond I is skipped).
 const b3BondLate=(row,first)=>B3_BOND_RULES.lateIds.some(id=>row.a===id||row.b===id)||(first!=null&&first>=B3_BOND_RULES.lateFrom);

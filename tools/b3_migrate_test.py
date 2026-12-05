@@ -12,6 +12,8 @@ each LOADED TWICE from the same file and then saved and loaded once more:
      below it, and a floor for a Vibe that is still locked waits in the bank.
   3. Level, XP, HP, the bag, the coins, the flags and the Ruckus gauge are not touched.
   4. The load writes the save as v2 with `reach` (the chapter, never above 20), and loading that v2 save again changes nothing (no second migration).
+     v12bonds: the save also carries the pairs' Bond record, made once from the chapter reached (chapters 2 to 8: every pair without Justin or Olivia, first fought in
+     chapter 1, chapter-1 battles won together; otherwise empty), and running that migration again changes nothing.
   5. Two loads of the same old file give the same loadouts, member by member.
   6. The three flags: unlock_vibe2, unlock_pocket and unlock_vibe3 open their gate before the chapter does.
   7. A bank is paid into a Vibe the moment it opens (chapter 4 save carried to chapter 5 by the story), and a late joiner's pool is kept and locked.
@@ -129,13 +131,25 @@ with sync_playwright() as pw:
         check(tag+'the bag, the coins and the flags are not touched',s1['coins']==123 and s1['bag']==['juice_box','kazoo'] and s1['flags']==saved['flags'],(s1['coins'],s1['bag']))
         check(tag+'the Ruckus gauge is kept',s1['ruckus']==37,s1['ruckus'])
         # 4: the load writes v2, and a v2 save loads without a second migration
-        check(tag+'the next save is v2 with the furthest chapter',s1['snap']=={'v':2,'ruckus':37,'reach':c,'scrap':{'wins':{},'pins':[]}},s1['snap'])   # v12pins: the save always carries the Family Scrapbook (empty until chapter 7)
+        snap0={k:v for k,v in s1['snap'].items() if k!='bond'}
+        check(tag+'the next save is v2 with the furthest chapter',snap0=={'v':2,'ruckus':37,'reach':c,'scrap':{'wins':{},'pins':[]}},s1['snap'])   # v12pins: the save always carries the Family Scrapbook (empty until chapter 7)
+        # v12bonds: the next save always carries the pairs' Bond record. An old save had none, so it is made once from the chapter reached: in chapters 2 to 8 every pair of the family
+        # that has no Justin or Olivia in it first fought in chapter 1 and has won (chapter - 1) battles together; from chapter 9 (and in chapter 1) no pair has a record yet
+        order=pg.evaluate("()=>B3_BOND_ORDER"); fam=pg.evaluate("()=>ALL_MEMBERS().filter(m=>b3HasKit(m.id)).map(m=>m.id)")
+        want_b={'v':1,'seeded':1,'first':{},'n':{}}
+        if 2<=c<=8:
+            for i,a in enumerate(order):
+                for b in order[i+1:]:
+                    if a in fam and b in fam and not {a,b}&{'justin','olivia'}: want_b['first'][a+'|'+b]=1; want_b['n'][a+'|'+b]=c-1
+        check(tag+'the Bond record is made once from the chapter reached',s1['snap'].get('bond')==want_b,(s1['snap'].get('bond'),want_b))
+        twice=pg.evaluate("()=>{ const a=JSON.stringify(B3S.bond),ch=b3sBondSeed(),b=JSON.stringify(B3S.bond),ch2=b3sMigrate(),b2=JSON.stringify(B3S.bond); return {same:a===b&&b===b2,ch}; }")
+        check(tag+'the Bond migration run again changes nothing',twice['same'] and twice['ch']==False,twice)
         again=pg.evaluate("""()=>{ saveGame('8',true); const s=readSave('8'); const first=JSON.stringify(s.members.filter(m=>m.vibes).map(m=>[m.id,m.vibes])); for(const m of ALL_MEMBERS()) m.vibes=null; B3S.reach=0; const ok=loadGame('8');
           const out=JSON.stringify(ALL_MEMBERS().filter(m=>m.vibes).map(m=>[m.id,(()=>{ const L=m.vibes,o={main:L.main,pocket:L.pocket,quirks:L.quirks,vp:L.vp}; if(L.pocket2) o.pocket2=L.pocket2; if(L.basic) o.basic=L.basic; if(L.bank>0) o.bank=L.bank; if(L.pool) o.pool={total:L.pool.total,set:!!L.pool.set}; return o; })()]));
-          return {ok,b3:s.b3,reach:B3S.reach,first,out}; }""")
+          return {ok,b3:s.b3,reach:B3S.reach,first,out,bond:b3BondFix(B3S.bond)}; }""")
         sv=json.loads(again['first']); ld=json.loads(again['out'])
         stripped=[[i,{k:v for k,v in o.items() if k!='row'}] for i,o in sv]
-        check(tag+'save then load changes nothing (the second load is a plain v2 load)',again['ok'] and again['b3']['v']==2 and again['reach']==c and json.dumps(stripped,sort_keys=True)==json.dumps(ld,sort_keys=True),(again['b3'],again['reach']))
+        check(tag+'save then load changes nothing (the second load is a plain v2 load)',again['ok'] and again['b3']['v']==2 and again['reach']==c and json.dumps(stripped,sort_keys=True)==json.dumps(ld,sort_keys=True) and again['bond']==again['b3']['bond'],(again['b3'],again['reach']))
         pg.evaluate("()=>{ for(const s of ['7','8']) { delete SAVE_CACHE[s]; localStorage.removeItem('aot-save-'+s); } }")
 
     # 6. The three flags open their gate before the chapter does
