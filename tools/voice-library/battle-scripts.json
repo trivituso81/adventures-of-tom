@@ -3,6 +3,7 @@
 "tom|reserve_card|Do you take AmEx?": "[dry, calm] Do you take AmEx?",
 "tom|zone_one|Zone One on-ly.": "[dry, calm] Zone One on-ly.",
 "tom|go_away|Go away.": "[dry, calm] Go away.",
+"tom|flight_canceled|Your flight is canceled. Enjoy the terminal.": "[dry, calm] Your flight is canceled. Enjoy the terminal.",
 "tom|bag_bash|Oops, I think I went over the weight limit again.": "[dry, calm] Oops, I think I went over the weight limit again.",
 "tom|praise|Honestly? Great take. Really. Chef’s kiss.": "[warm, sincere, a little dry] Honestly? Great take. Really. [soft chuckle] Chef's kiss.",
 "tom|praise|That was a GREAT take. I'd watch that twice.": "[dry, calm] That was a [emphasized] GREEEAT take. I'd watch that twice.",
