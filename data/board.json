@@ -14669,7 +14669,7 @@
       "settings": {
        "resolution": "768P",
        "prompt_expansion_mode": "disabled",
-       "duration": 2.0,
+       "duration": 2,
        "seed": 1
       },
       "seed": 1,
@@ -14678,7 +14678,7 @@
       "secs": 2.333,
       "w": 768,
       "h": 1344,
-      "fps": 24.0,
+      "fps": 24,
       "frames": 56,
       "why": "",
       "at": "2026-12-05T04:22:26Z",
@@ -14739,17 +14739,17 @@
    "id": "c-studiobatch1",
    "tag": "studiobatch1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
    "next": "A session writes one plan page for the three moves and asks you go or changes. Then you tap one button per step on a board card (pictures, clips, matte), and nothing is copied or pasted.",
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-04",
    "blocks": [],
    "chat": {
     "url": "",
-    "opening": "made by c-studioapi1"
+    "opening": "pasted by Tom from the board"
    },
    "after": "nothing for Tom: end",
    "prompt": {
@@ -14765,6 +14765,11 @@
     {
      "d": "2026-12-05",
      "t": "Written by c-studioapi1: the parity replay matched, so section 7 of claude/animation-studio.md now makes the API the route and batch 1 uses the board buttons instead of fal chat pastes."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom copied the prompt to paste it into a new conversation.",
+     "at": "2026-12-05T04:56:04.362Z"
     }
    ]
   },
