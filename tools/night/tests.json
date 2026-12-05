@@ -1486,6 +1486,12 @@
    "minutes": 1
   },
   {
+   "id": "guardidle_test",
+   "cmd": "python3 -I tools/guardidle_test.py",
+   "group": "g5",
+   "minutes": 1
+  },
+  {
    "id": "guardwin_test",
    "cmd": "python3 -I tools/guardwin_test.py",
    "group": "g5",

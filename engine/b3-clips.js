@@ -138,7 +138,7 @@ function b3cGet(owner,state,ms) { const id=b3cOf(owner,state); if(!id) return nu
 // plus what was asked for lately.
 function b3cWanted() {
   const out=[]; if(!B3.active||!B3.F) return out;
-  for(const u of B3.F.units) { for(const st of ['idle','guard']) { const id=b3cOf(u.id,st); if(id&&(st==='idle'||(BCLIPS[id].kind==='guard'&&b3cGuarding(u)))&&!out.includes(id)) out.push(id); } }
+  for(const u of B3.F.units) { for(const st of ['idle','guard','guardidle']) { const id=b3cOf(u.id,st); if(id&&(st==='idle'||(st==='guard'?BCLIPS[id].kind==='guard'&&b3cGuarding(u):b3cGuarding(u)))&&!out.includes(id)) out.push(id); } }
   // runwarm1 (Tom 2026-11-28: "he glides without using the running animation"): the run video was asked for only when the move began, and it is a big
   // picture (Tom's is 19 MB), so it was not ready during the half second he crosses and the idle video slid across instead. The run video of the
   // family member whose turn it is is loaded while the player chooses, one at a time.
@@ -213,11 +213,15 @@ function b3cGuarding(u) {
 // A guard clip's picture right now (kind guard): standing on its first picture; when the guard goes up, the rise plays once, then the
 // held stretch (pictures rise..lower-1) loops forward and back; when it comes down, the lowering plays once and the first picture is
 // held again. Going up in the middle of a lowering (or down in the middle of a rise) starts from the picture of the same height.
-function b3cGuardFrame(C,key,on,t) {
+function b3cGuardFrame(C,key,on,t,I) {
   const G=B3C.gs[key]||(B3C.gs[key]={on:false,t0:-99,from:0}),up=C.ms[C.rise],dn=C.ms[C.lower];
   if(on!==G.on) { const was=b3cGuardMs(C,G,t); G.on=on; G.t0=t;
     G.from=on?(was>=dn&&was<C.dur?Math.max(0,up*(1-(was-dn)/Math.max(1,C.dur-dn))):0):(was<up?dn+(C.dur-dn)*(1-was/Math.max(1,up)):dn); }
-  return bclipFrameAt(C,b3cGuardMs(C,G,t));
+  const ms=b3cGuardMs(C,G,t);
+  // guardidle1 (Tom 2026-12-05): once the rise is done and while the guard stays up, the guard idle video (I, the owner's 'guardidle' state) loops
+  // from its first picture, which is the pose the rise ends on; when the guard ends, the lowering plays from the pose as before.
+  if(on&&I&&ms>=up) return bclipLoopFrame(I,Math.max(0,t-G.t0-Math.max(0,up-G.from)/(B3C_GUARD_SPEED*1000))*1000);
+  return bclipFrameAt(C,ms);
 }
 // guardfast1 (Tom 2026-11-28: "Why is the guard animation so slow"): the videos raise a guard in about a second (Tom 1.07 s, Rose 1.20, TNB 1.33,
 // Grace 0.93). The rise and the lowering play at this speed; the held stretch stays at the video's own speed. One number for everyone.
@@ -245,7 +249,7 @@ function b3cKoStandIn(u,t,e) { const H=b3cGet(u.id,'hit',8000),I=H?null:b3cGet(u
 function b3cMemberFrame(u,vu,t,B) {
   const cheering=!vu.ko&&(B3P.cheer||B3P.cheerKey===u.key);   // a won fight: the victory video beats a guard that is still up (guardwin1)
   const GC=!vu.ko&&!cheering&&b3cGuardClip(u),gon=GC&&b3cGuarding(u);
-  if(GC&&(!B||(B.kind==='hit'&&B.guard))&&(b3cGuardActive(GC,u.key,gon,t)||!b3cOf(u.id,'idle'))) { b3cWant(GC.id,9000); if(bclipReady(GC.id)) return b3cGuardFrame(GC,u.key,gon,t); }   // not loaded yet: the idle video below until it is
+  if(GC&&(!B||(B.kind==='hit'&&B.guard))&&(b3cGuardActive(GC,u.key,gon,t)||!b3cOf(u.id,'idle'))) { b3cWant(GC.id,9000); if(bclipReady(GC.id)) return b3cGuardFrame(GC,u.key,gon,t,gon?b3cGet(u.id,'guardidle',9000):null); }   // not loaded yet: the idle video below until it is
   if(vu.ko) { const C=b3cGet(u.id,'ko',8000); if(!C) return null; return b3cOnce(C,B&&B.kind==='ko'?(t-B.t0)*1000:C.dur); }   // plays from the moment they went down, then holds its last picture
   if(B&&B.kind==='cs') { const C=B.C||BCLIPS[B.id]; b3cWant(B.id,3000); return C&&bclipReady(B.id)?b3cOnce(C,(t-B.t0)*1000):null; }
   if(B) return null;   // a painted pose or a path is playing

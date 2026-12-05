@@ -16783,6 +16783,61 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-guardidle1",
+   "tag": "guardidle1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "title": "Guard idle loop between the guard rise and lowering",
+   "blocks": [],
+   "next": "Shipped as guardidle1 (rise, then the animator's guard idle loop while the guard is up, then the animator's lowering); waits on Tom card t-guardidleplay.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGNwe6DDodwmKM7YCj",
+    "opening": "i approve full repo access: additional guard aniamtions"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom: \"additional guard aniamtions - to be chainged after a character raises their guard, and then when the guard ends it should transition from this to removing the guard animation. we could call this guard idle\". Sent a zip of 11 guard idle videos (all 11 people)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Started late: the first push of the session is the board commit and the card itself (the session read the board first but wrote the card with the work)."
+    }
+   ],
+   "after": "t-guardidleplay",
+   "prompt": {
+    "what": "Done in the session that made it.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C, built and tested in one session)",
+    "effort": "medium (known steps, one engine function)",
+    "text": "Done in the session that made it. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "t-guardidleplay",
+   "title": "Watch the new guard idle: rise, hold, lower",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "where": "phone",
+   "fyi": true,
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says guardidle1 or a later name. Start a test fight and choose DEFEND for Tom, Amy, Boppy, Deedee, Grace, Justin, Olivia, Rose and TNB (ADMIN > Battle Guide > Animations > the person > Guard idle lists the new clip). Look at: the person rises into the guard, then the new guard idle loops (a steady breathing and a blink) for as long as the guard stays up, and when the guard ends the lowering plays and they stand again. Look for a jump at the two joins (rise to idle, idle to lowering). Then tap All good, or Something is wrong and say who. Bobby and Ilan have their guard idle videos filed but are not in the party, so nothing shows for them.",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created by the guardidle1 session."
+    }
+   ]
   }
  ],
  "sessions": [

@@ -617,7 +617,7 @@ const TARGET={foe:'one monster',all_foes:'every monster',foe_row:'one row of mon
 const HITS={one:'one family member',all:'the whole family',self:'itself',marked:'the one it marked',foes:'its own side',attacker:'whoever just hit it',two_random:'two random family members',field:'the field'};
 const TAG={melee:'melee',projectile:'thrown',charge_up:'announced a turn ahead',buff:'buff',ground_sweep:'ground sweep',aoe:'hits everyone',guard_stance:'guard stance'};
 const ROLE={swarmer:'Swarmer',hexer:'Hexer',bruiser:'Bruiser',skirmisher:'Skirmisher',elite:'Elite',boss:'Boss',helper:'Helper'};
-const STATE={idle:'Idle (standing and breathing)',guard:'Guard',hit:'Getting hit',ko:'Knocked out',victory:'Victory',run:'Running in',give:'Giving (support moves)',dodge:'Dodge',slip:'Slipping',flustered:'Flustered',die:'Defeated',cast:'Cast'};
+const STATE={idle:'Idle (standing and breathing)',guard:'Guard',guardidle:'Guard idle (while guarding)',hit:'Getting hit',ko:'Knocked out',victory:'Victory',run:'Running in',give:'Giving (support moves)',dodge:'Dodge',slip:'Slipping',flustered:'Flustered',die:'Defeated',cast:'Cast'};
 const flav=f=>{const F=B3_FLAVORS[f]||{name:cap(f)};return '<span class="chip fl-'+esc(f)+'"><i style="background:currentColor"></i>'+esc(F.name)+'</span>';};
 const flavs=a=>(a||[]).map(flav).join('');
 const stName=id=>(B3_STATUS[id]||{}).name||(typeof B3_HAZARDS!=='undefined'&&(B3_HAZARDS[id]||{}).name)||words(id);
@@ -640,7 +640,7 @@ function buildAnims(){
   const body=id=>{
     const C=typeof msStatesOf==='function'?msStatesOf(id):{};   // movebench12: a state's video is its spec's body.clip
     const VO=(typeof B3_VIDEO_ONLY!=='undefined'&&B3_VIDEO_ONLY.includes(id))||!!(B3_CAST[id]&&GUIDE&&GUIDE.anims&&GUIDE.anims['body:'+id+':idle']);   // startpics5: a person the data file lists the family states for (Amy, Boppy, Justin, Olivia, TNB, Nara) lists them here too
-    const order=['idle','guard','hit','dodge','ko','victory','run','give','slip','flustered','die'];
+    const order=['idle','guard','guardidle','hit','dodge','ko','victory','run','give','slip','flustered','die'];
     order.concat(Object.keys(C).filter(k=>!order.includes(k))).forEach(st=>{
       if(C[st]) add({id:'body:'+id+':'+st,owner:id,kind:'state',name:STATE[st]||cap(st),clip:C[st],what:'body state '+st});
       else if(VO&&['idle','guard','hit','dodge','ko','victory','run'].includes(st)) add({id:'body:'+id+':'+st,owner:id,kind:'state',name:STATE[st]||cap(st),clip:null,what:'body state '+st});   // wanch2a: a video-only member lists every family state; one with no clip shows one of their other videos in a fight

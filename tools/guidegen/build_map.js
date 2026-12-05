@@ -37,7 +37,7 @@ const slug = id => id.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLower
 const TARGET = { foe: 'one monster', all_foes: 'every monster', foe_row: 'one row of monsters', random_foes: 'random monsters', self: 'themself', ally: 'one family member', adjacent_allies: 'the family next to them', family: 'the whole family', ko_ally: 'a knocked-out family member', family_or_ko: 'the family, knocked out or not', ally_pair: 'two family members', field: 'the field', either: 'a monster or a family member' };
 const HITS = { one: 'one family member', all: 'the whole family', self: 'itself', marked: 'the one it marked', foes: 'its own side', attacker: 'whoever just hit it', two_random: 'two random family members', field: 'the field' };
 const TAG = { melee: 'melee', projectile: 'thrown', charge_up: 'announced a turn ahead', buff: 'buff', ground_sweep: 'ground sweep', aoe: 'hits everyone', guard_stance: 'guard stance' };
-const STATE = { idle: 'Idle (standing and breathing)', guard: 'Guard', hit: 'Getting hit', ko: 'Knocked out', victory: 'Victory', run: 'Running in', give: 'Giving (support moves)', dodge: 'Dodge', slip: 'Slipping', flustered: 'Flustered', die: 'Defeated', cast: 'Cast' };
+const STATE = { idle: 'Idle (standing and breathing)', guard: 'Guard', guardidle: 'Guard idle (while guarding)', hit: 'Getting hit', ko: 'Knocked out', victory: 'Victory', run: 'Running in', give: 'Giving (support moves)', dodge: 'Dodge', slip: 'Slipping', flustered: 'Flustered', die: 'Defeated', cast: 'Cast' };
 const PRON = { tom: 'he', tnb: 'he', boppy: 'he', justin: 'he', nara: 'it' };   // everyone else of the family is she
 const BODY_ALIAS = { die: 'defeated' };   // the game's state name -> the entry key
 const JOB_ALIAS = { 'grace-guard': 'video' };   // the guard proof's job is named video (wanproof, before one job per clip)
@@ -53,7 +53,7 @@ function listAnims(G) {
   const A = [];
   const body = id => {
     const C = statesOf(G, id), VO = G.VIDEO_ONLY.includes(id) || !!(WAN_JOBS['start-' + id] && G.CAST[id]);   // wanch2a: a video-only member lists every family state; one with no clip has no video yet
-    const order = ['idle', 'guard', 'hit', 'dodge', 'ko', 'victory', 'run', 'give', 'slip', 'flustered', 'die'];
+    const order = ['idle', 'guard', 'guardidle', 'hit', 'dodge', 'ko', 'victory', 'run', 'give', 'slip', 'flustered', 'die'];
     order.concat(Object.keys(C).filter(k => !order.includes(k))).forEach(st => {
       if (C[st]) A.push({ id: 'body:' + id + ':' + st, owner: id, kind: 'state', state: st, name: STATE[st] || cap(st), clip: C[st], what: 'body state ' + st });
       else if (VO && FAMILY_STATES.includes(st)) A.push({ id: 'body:' + id + ':' + st, owner: id, kind: 'state', state: st, name: STATE[st] || cap(st), clip: null, what: 'body state ' + st });
