@@ -47,7 +47,7 @@ module.exports=function(T) {
   // Gate-Podium Mic Change: a row hit, 1 buff off each, and the Back-row monster in the lowest slot comes to the Front when the Front has room
   noCrit(()=>{ const {F,U,f0,f1}=mk(null,[{id:'mudling',row:'front'},{id:'mudling',row:'back'}]); for(const f of [f0,f1]) add(F,f,'jitterflight',{src:f});
     const b=go(F,U.tom,'gate_podium_mic_change','row:front');
-    ok(hits(b,f0.key).length===1&&!hits(b,f1.key).length&&!f0.st.jitterflight&&!!f1.st.jitterflight,'Gate-Podium Mic Change hits the picked row and strips 1 buff from each monster it hit');
+    ok(hits(b,f0.key).length===1&&!hits(b,f1.key).length&&!f0.st.jitterflight&&!!f1.st.jitterflight,'Flight Canceled (gate_podium_mic_change) hits the picked row and strips 1 buff from each monster it hit');
     ok(f1.row==='front'&&has(b,'row',x=>x.tgt===f1.key&&x.row==='front'),'and calls the Back-row monster to the Front: '+f1.row); });
   noCrit(()=>{ const {F,U,f0,f1,f2}=mk(null,[{id:'mudling',row:'front'},{id:'mudling',row:'front'},{id:'mudling',row:'front'},{id:'mudling',row:'back'}]); const f3=F.foes[3];
     f3.hp=f3.maxHp=9999; go(F,U.tom,'gate_podium_mic_change','row:back'); ok(f3.row==='back','a full Front row (3) takes nobody: the Back-row monster stays where it is'); });

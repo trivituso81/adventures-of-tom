@@ -159,13 +159,13 @@ B3_SKILLS.overhead_bin_bag_bash={id:'overhead_bin_bag_bash',vibe:'tom_flier',slo
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'bag_bash',to:'target'}],line:null,
   short:'Hit. The monster\u2019s Attack drops.',
   desc:'Tom heaves his overstuffed roller bag into the monster: a standard Clobber hit that cuts its Attack by 20% for 2 turns.'};
-// Gate-Podium Mic Change: standard Racket on a row, 1 buff off each monster it hits, then one Back-row monster is called to the Front
+// Flight Canceled (id gate_podium_mic_change; the display name changed 12-05, Tom 12-04: "way too ambiguous"): standard Racket on a row, 1 buff off each monster it hits, then one Back-row monster is called to the Front
 // (`backFoe`, engine/b3-ops.js). My calls: "swaps 1 Back-row foe to Front" moves the Back-row monster in the lowest slot, whichever row was hit,
 // and only when the Front row has a free place (`room:true`); with no Back row left nothing moves.
-B3_SKILLS.gate_podium_mic_change={id:'gate_podium_mic_change',vibe:'tom_flier',slot:'s4',name:'Gate-Podium Mic Change',pep:4,flavor:['racket'],power:'standard',hits:1,
+B3_SKILLS.gate_podium_mic_change={id:'gate_podium_mic_change',vibe:'tom_flier',slot:'s4',name:'Flight Canceled',pep:4,flavor:['racket'],power:'standard',hits:1,
   target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'strip',kind:'buff',n:1,to:'target'},{op:'row',row:'front',room:true,to:'backFoe'}],line:null,
   short:'Row hit. Strips a buff, calls a back monster forward.',
-  desc:'Tom announces a gate change over the podium mic: a standard Racket hit on a row that strips 1 buff from each monster it hits. Then one monster in the back row moves to the front, if the front has room.'};
+  desc:'Tom announces over the gate podium that your flight is canceled: a standard Racket hit on a row that strips 1 buff from each monster it hits. Then one monster in the back row is called up to the front, if the front has room.'};
 // Strategy-Guide Bookmark: light Razzle (the hit leaves Dazzled by the normal Prime rule) and Walkthrough (20% less Defense, 2 turns).
 B3_SKILLS.strategy_guide_bookmark={id:'strategy_guide_bookmark',vibe:'tom_gamer',slot:'s2',name:'Strategy-Guide Bookmark',pep:2,flavor:['razzle'],power:'light',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'walkthrough',to:'target'}],line:null,

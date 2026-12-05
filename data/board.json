@@ -15939,14 +15939,16 @@
    "id": "c-flightcancel1",
    "tag": "flightcancel1",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Wire Tom's Flight Canceled (7 s)",
-   "next": "A session builds the 7 second move in the game from the files batch 1 left in the repo, makes the podium and board pictures through the Art Library, tests it and hands you one play card. Nothing is paid by the session.",
+   "next": "Part one is built and pushed as flightcancel1a: the 7.000 s move (ahem 1.00, cross 1.30, line hold 3.10, settle 1.60), clips baked from the lossless keyed frames, the line, the new name, tests and frames. It waits on your card t-flightcancelart (approve the podium and the CANCELED board). Then a session confirms the art-bake Action baked them to data/stage/, looks at the move in a bench fight with the real pictures, ships flightcancel1 and hands you t-flightcancelplay. Nothing was paid.",
    "created": "2026-12-04",
    "changed": "2026-12-05",
-   "blocks": [],
+   "blocks": [
+    "t-flightcancelplay"
+   ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukFWxKAxKggiawrKKgh",
     "opening": "pasted by Tom from the board"
@@ -15977,8 +15979,14 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Built by the flightcancel1 session: assembly of four parts, 7.000 s, damage on the boom at 5.2 s drawn by the game (shout wave, knock, CANCELED words), Tom's Frequent Flier Skill 4 renamed Flight Canceled, draft line flight_canceled added. Tests flightcancel_test.py and flightcancel_pinhole_test.py (89 pictures, 0 pinhole pixels, 0 in the grey jeans). Podium and split-flap board are new Art Library entries, so the card waits on t-flightcancelart. Shipped as part flightcancel1a; flightcancel1 closes the card."
     }
-   ]
+   ],
+   "after": "t-flightcancelplay",
+   "waiting_on": "tom"
   },
   {
    "id": "c-milertransfer1",
@@ -16324,6 +16332,64 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "t-flightcancelart",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "pictures",
+   "title": "Generate the podium and the CANCELED board",
+   "next": "Open this card on the board and press Generate all 2 pictures (two taps; the page shows the price first), or open ADMIN > ART LIBRARY > Props > Battle stage, find stage-tom-podium and stage-tom-splitflap, press Generate on each. Then Approve or Reject each. The podium should be a tall charcoal lectern with a glowing blue screen and a silver gooseneck microphone. The board should be a split-flap departures board on a short stand showing the word CANCELED in red letters, spelled exactly. Approving both starts the last part of card c-flightcancel1, which puts them into the 7 second move.",
+   "done_when": {
+    "art_approved": [
+     "stage-tom-podium",
+     "stage-tom-splitflap"
+    ]
+   },
+   "links": [
+    {
+     "to": "art",
+     "ids": [
+      "stage-tom-podium",
+      "stage-tom-splitflap"
+     ],
+     "label": "Open the podium and the CANCELED board"
+    }
+   ],
+   "blocks": [
+    "c-flightcancel1"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created by the flightcancel1 session (card c-flightcancel1): the move is built and tested, but its podium and split-flap board are new stage objects that exist as Art Library entries only. Nothing was generated or spent."
+    }
+   ]
+  },
+  {
+   "id": "t-flightcancelplay",
+   "lane": "tom",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "ask": "play",
+   "where": "phone",
+   "title": "Play Flight Canceled in the Battle Guide",
+   "first": "Wait until card c-flightcancel1 has shipped (this card then moves to Up next by itself).",
+   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says flightcancel1 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Flight Canceled, press Whole move, Play at 1x. To see the damage and the monsters pulled forward, tap See it in a fight on the same page and use the move on Tom's turn. Look at: (1) the cancel X: Tom's crossed arms land hard and the split-flap board flips to CANCELED; (2) the podium slides in at the start and out at the end and the board stays put until the line; (3) the line Your flight is canceled. Enjoy the terminal. (computer voice until you record it), with the mouth moving and ending closed, and the boom on the last word as a shout wave, with the monsters knocked back; (4) his smug face while he holds the pose; (5) the recovery: no jump, ending on his idle; (6) the whole move feels like 7 seconds. Then tap All good, or Something is wrong and say which part. Second question, answer it in this card's note: do you want the line worded differently? The current words are a draft from the session, not yours.",
+   "blocks": [],
+   "fyi": true,
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created by the flightcancel1 session (card c-flightcancel1): Tom plays the new Flight Canceled once its podium and board pictures are in. Nothing else waits on this card."
+    }
+   ],
+   "waiting_on": "claude"
   }
  ],
  "sessions": [
