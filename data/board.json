@@ -14372,29 +14372,6 @@
    }
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-04",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-04",
-   "changed": "2026-12-04"
-  },
-  {
    "id": "c-ilan-heroprompts",
    "tag": "ilanhero1",
    "lane": "claude",
@@ -14494,6 +14471,29 @@
     "effort": "high (a whole character across several files: party, kit, lines, recruit rules, Battle Guide, but one session holds it)",
     "text": "Read CLAUDE.md (sections Hard rules, No unused voice, ElevenLabs voice limit, Real heights, Dialogue faces never use hero paintings, Designing a move, Battle animations are out of scope for the battle system), claude/handoff-rules.md, card c-ilan-install in data/board.json, claude/ilan-kit-spec.md (the approved kit: do not change a name, line, number or fork), claude/next-addendum-ilan.md (Part A: install and Sol's recruit option; the 2026-12-04 update replaces the placeholder kit with the real one) and claude/battle-spec-v12.1.md sections 1.2, 1.3, 2.6 and 4.9 (Justin is the model of an optional recruit). Your first push is the commit board: start c-ilan-install. Build tag ilaninstall1. TASK: (1) Character: install his approved walk sheet and hero from the Art Library per docs/CHARACTER_PIPELINE.md section 6, height 5'8 in data/heights.json, member entry ilan (home la, shared XP), talk face and dialogue portrait (never the hero crop for dialogue), menu portrait, the Capstone banner bust (tools/clip-bake/make_bust.py); his standard battle clips art/raw/clips/std-ilan-* wired like the other recruits. (2) Kit: data/b3-kit-ilan.js in the same format as data/b3-kit-justin.js with the ids of the spec, the three Vibes in B3_CAST order ilan_brain, ilan_redeye, ilan_pilot, the Vibe-owned statuses foggy and well_rested and the counter checklist exactly as the spec defines them, Capstone tiers per the spec, forks, Overpep, picture entries in engine/b3-pictures.js for every new move and status (Rose Mode), and Battle Guide words for any new value it needs. Every move uses anim kind default (no clip work). (3) Lines: one line per move in data/lines.js, the exact words of the spec, wired to its move; a speaker for Ilan in data/dialog-cast.js; check the ElevenLabs slot count first and if no slot is free, play through speech synthesis and say so (never delete a voice). python3 tools/clip-audit/unused_voice.py must report 0. (4) Recruit: Part A2 and A3 of the addendum (Sol's option on blvd, the gate table, swap-out, the flight goodbye, late-joiner Vibes per v12.1 1.2 and 1.3). (5) Tests: python3 tools/b3_test.py, node tools/b3-sim.js check, python3 tools/kit_test.py ilan, the party-rule cases of A4, python3 tools/battle_guide_test.py, python3 tools/smoke.py with IDS=tom,ilan, look at the frames in portrait and landscape. Add one canon line per new decision to claude/canon-addendum.md in the repo and the Project. Write ## ilaninstall1 in docs/CHANGES.md, set after on this card (a Tom play card if he must judge something by eye, else nothing for Tom: end), ship with python3 tools/ship.py ilaninstall1. Do not run any paid job and do not ask Tom to review a battle animation. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04"
   }
  ],
  "sessions": [
