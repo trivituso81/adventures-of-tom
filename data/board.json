@@ -17176,6 +17176,70 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "c-idlerate1",
+   "tag": "idlerate1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Make every character breathe and blink at the same rate",
+   "next": "Waits on Tom's answer on t-idlerate1-pick (the blink and breath he likes). Then: measure every family idle, set one breathing rate, then one blink rhythm (same gaps between blinks, offsets between people), bake, show a table, and hand Tom one play card.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "\"I need to start a routine that's going to look through each character and make sure that the breathing rate is what I want it to be, and that the blinking rate is what it's going to be.\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (12-04 22:39): \"we should find an example of the blinking rate that we like, and then we should test and ensure that every single character blinks at the same rate... offset from each other a little bit\"; breathing first, blinking after so it is not undone."
+    }
+   ],
+   "prompt": {
+    "what": "Measures and sets one breathing rate and one blink rhythm for every family idle.",
+    "before": [
+     "Answer card t-idlerate1-pick first."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "high",
+    "text": "Read CLAUDE.md, card c-idlerate1 and the Tom card t-idlerate1-pick (his answer) in data/board.json, and docs/CHANGES.md stdposes11g, h and i. Goal: every family idle (Tom, TNB, Rose, Amy, Olivia, Grace, Deedee, Boppy, Justin) has the SAME breathing rate and the SAME blink rhythm (same typical gap between blinks, same blink length), blinks offset between people. Order matters: first measure and set the breathing rate (a playback speed per idle), then build each idle's loop so blinks come at the target gap without changing the breathing; slowing a clip slows its blinks, so blinks are set last with `--pace` in tools/clip-bake/bake_clip.py (a blink plays at its own speed) and by how many calm breathing cycles sit between blinks (a loop is built from the person's own upload frames, never new generations, nothing paid). Build a measuring tool first (tools/idle_rate.py): per idle, find the blinks (eye region, checked by looking at a contact sheet for each person, the earlier dark-pixel count was too noisy) and the breath period, print a table of people against breaths per minute, seconds between blinks, blink length, then bake, then print the table again. Install with tools/clip-bake/bake_clip.py (Olivia must stay at step 2, WebP height limit), new ?v= tag on every sheet, full tools/smoke.py. Never repeat a clip's picture edits. Then make one Tom play card (ask play, phone) to look at it. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "t-idlerate1-pick",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "title": "Pick the blink and breathing you like best",
+   "ask": "decide",
+   "next": "Open the Battle Guide, Animations, Idle, on the person in each choice and watch 10 seconds. Tap the one whose blinking and breathing you want everyone to match. It blocks card c-idlerate1.",
+   "choices": [
+    "Rose (Recommended)",
+    "Deedee",
+    "Olivia",
+    "None, I will describe it in the card note"
+   ],
+   "leads": [
+    "Everyone gets Rose's calm breathing and her quick blink about every 4 to 5 seconds.",
+    "Everyone gets Deedee's slower breathing with her two blinks per loop.",
+    "Everyone gets Olivia's breathing and her blink timing.",
+    "I measure what you describe (breaths per minute, seconds between blinks) and set everyone to it."
+   ],
+   "blocks": [
+    "c-idlerate1"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "",
+    "opening": "made by c-stdposes11"
+   },
+   "history": []
   }
  ],
  "sessions": [
