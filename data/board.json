@@ -17537,6 +17537,39 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-ffretro1",
+   "tag": "ffretro1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Postmortem: Tom's whole Frequent Flier Vibe (six moves)",
+   "next": "A session writes the findings page claude/studio/retro-batch-01.md: timeline, cost and time per issue, causes, what to change in the process, and whether Million-Miler Transfer's design should change. No game file and no process file changes in this card.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "chat": {
+    "url": "",
+    "opening": "\"I give you my full approval to the repo to do the following: Read CLAUDE.md and claude/animation-studio.md. Run a postmortem on Tom's Frequent Flier batch 1\""
+   },
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Writes a postmortem of Tom's whole Frequent Flier Vibe (Reserve Card Flex, Zone One Blockade, Overweight Bag Bash, Suite Door Slide, Flight Canceled, Million-Miler Transfer) from the board, the batch records and git history. Changes no game or process file.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: causes must be worked out, nothing written to follow)",
+    "effort": "high (one session can hold it, but it is large and uncertain)",
+    "text": "Read CLAUDE.md and claude/animation-studio.md. Run a postmortem on Tom's whole Frequent Flier Vibe: cards c-reservecard1 to 4, c-zoneone1, c-zoneonefix1, c-zonewall1 and 2, c-studiopilot1, c-studiowire1, c-studiobatch1, c-suitedoor1, c-flightcancel1 and 2, c-milertransfer1, their Tom cards, claude/studio/batch-00-pilot.md and batch-01.md, and the repo history of the tom-sds, fcx, mmt, ffs2 and ffb files. Do not change any game file or the process. Write claude/studio/retro-batch-01.md (timeline, cost and time per issue, causes, what to change, whether the Million-Miler Transfer design should change), put the findings on this card, write the docs/CHANGES.md heading ffretro1, rebuild the index with python3 tools/claude_index.py, run python3 tools/board_check.py, then python3 tools/ship.py ffretro1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (09:25): \"Run a postmortem on Tom's Frequent Flier batch 1 ... Do not change any game file or the process yet. Write the findings page (timeline, cost and time per issue, causes, what to change, whether the Million-Miler Transfer design should change) as a new card plus claude/studio/retro-batch-01.md\"; (09:26): \"To be clear I want this analysis for all of toms ff vibe kit\". New card."
+    }
+   ]
   }
  ],
  "sessions": [
