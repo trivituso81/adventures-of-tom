@@ -16679,12 +16679,24 @@
     ],
     "cap": 0.45,
     "done_when_made": true,
-    "want": false
+    "want": {
+     "step": "pictures",
+     "at": "2026-12-05T06:31:28Z",
+     "n": 18,
+     "est": 0.72,
+     "max": 0.72,
+     "cap": 0.45
+    }
    },
    "history": [
     {
      "d": "2026-12-04",
      "t": "Made by studiobatch1d. Tom (12-04 22:12): \"im just a little worried he doesnt look smug enough. his face looks so unexpressive in most of these\". The clips were not made yet, so the faces are remade first: the same nine pictures with one change, a smug look (one eyebrow raised, half-lidded eyes, a closed-lip smirk). Names end -t2; the first nine stay in the repo until Tom picks."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom approved: Make the pictures (18 jobs, about $0.72, cap $0.45).",
+     "at": "2026-12-05T06:31:28.937Z"
     }
    ]
   },
