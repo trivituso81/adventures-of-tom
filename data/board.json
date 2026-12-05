@@ -58,6 +58,38 @@
  ],
  "cards": [
   {
+   "id": "c-bcc1",
+   "tag": "bcc1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Game Shell",
+   "title": "Build Command Center: plan and live status header",
+   "next": "In progress. This session turns Tom's BUILD COMMAND CENTER spec v1.0 (claude/build-command-center/00-product-spec.md) into context files and one card per package (P1 Overview and navigation, P2 Pipeline and My Tests, P3 History and details, P4 polish and regression), then builds P0: the always-visible live and this-phone status header with the 10 second site poll and the honest stale and offline states, on top of the existing Builds screen (engine/build-history.js, claude/builds-plan.md).",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukEuPR98ypqEKdLFLJ2",
+    "opening": "\"i approve full repo access for you to assess and being implementing anything related to this\""
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Tom, with the BUILD COMMAND CENTER spec v1.0 from ChatGPT: \"i approve full repo access for you to assess and being implementing anything related to this\". New card: no open card covers the Builds screen redesign beyond builds1 to builds3 (shipped 2026-11-20)."
+    }
+   ],
+   "prompt": {
+    "what": "Plans the Build Command Center (Tom's spec v1.0 in claude/build-command-center/) as dependency-ordered packages on the existing Builds screen and builds P0, the live and this-phone status header with honest sync states.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the packages are worked out from the codebase in the session; none of the three Fable conditions holds)",
+    "effort": "high (a design across one screen's script and styles with nothing written to follow, one session can hold it)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/builds-plan.md section 8 and claude/build-command-center/00-product-spec.md, then card c-bcc1 in data/board.json. Your first push is the commit board: start c-bcc1. Build tag bcc1. Plan the packages in claude/build-command-center/ and build P0 on engine/build-history.js. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
    "id": "c-battlecmd1",
    "tag": "battlecmd1",
    "lane": "claude",
