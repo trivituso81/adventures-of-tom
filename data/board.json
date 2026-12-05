@@ -15119,7 +15119,7 @@
    "id": "c-nt-board-newcard-test",
    "tag": "ntfix-board-newcard-test",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "fix": true,
    "fix_of": "night:board_newcard_test",
    "theme": "Tools",
@@ -15128,7 +15128,7 @@
    "created": "2026-12-05",
    "changed": "2026-12-04",
    "chat": {
-    "url": "https://claude.ai/code/cse_01RXeukDJPDJ3Si2guHY8XBc",
+    "url": "https://claude.ai/code/session_01RXeukDJPDJ3Si2guHY8XBc",
     "opening": "not started"
    },
    "history": [
@@ -15143,6 +15143,14 @@
     {
      "d": "2026-12-04",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as ntfix-board-newcard-test: the New card test finds archived cards"
     }
    ],
    "prompt": {
@@ -15155,28 +15163,37 @@
     "text": "Read CLAUDE.md and the card c-nt-board-newcard-test in data/board.json with its history. Your first push is the commit board: start c-nt-board-newcard-test.\n\nThe night test run (tools/night/tests.json) found that the test board_newcard_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/board_newcard_test.py\n\nLast lines of its output:\nnch-12\n  c-idletake8: after 't-idlerecut-watch' must be a Tom card id (with an ask) or \"nothing for Tom: (next Claude card id or end)\"\n  t-animux-decide: blocks unknown id c-animux1\n  c-b3port4c: blocks unknown id c-b3port5\n  c-b3port4c: after 'nothing for Tom: c-b3port5' must be a Tom card id (with an ask) or \"nothing for Tom: (next Claude card id or end)\"\n\nok   wide: + New card is on the page and it does not scroll sideways\nok   wide: nothing is sized before he types\nok   wide: empty idea is refused\nok   wide: the size shows as he types\nok   wide: the card name shows\nok   wide: no auto-start box for a size that never starts by itself (only Sonnet 5.5 medium does)\nok   wide: one card was added\nok   wide: it is a Claude card, Up next, with an idea- tag\nok   wide: model and effort with their reasons\nok   wide: his words are in the prompt and the history, with no blank\nok   wide: the prompt claims the card and ends with the permission line\nok   wide: not auto-started\nok   wide: the made screen shows the size and Copy prompt\nok   wide: Sonnet high now offers START as well (startmore)\nok   wide: the card is in the Claude view\nok   wide: a second card with the same name gets its own id\nok   wide: the auto-start box shows, ticked\nok   wide: Sonnet medium is saved with auto and start\nok   wide: the made screen says it starts by itself\nok   wide: unticked saves no start and offers START\nok   wide: a picked model shows at once\nok   wide: typing more keeps his pick\nok   wide: the pick is saved as his choice\nok   wide: Opus medium has no auto-start box\nok   wide: Opus medium is saved without auto or start\nok   wide: Opus medium offers START and Copy prompt\nok   wide: Fable has no auto-start box\nok   wide: Fable is saved without auto or start\nok   wide: Fable shows Copy prompt and no START\nFAIL wide: tools/board_check.py accepts the saved board  movebench-11: blocks unknown id c-movebench-12\n  c-idletake8: after 't-idlerecut-watch' must be a Tom card id (with an ask) or \"nothing for Tom: (next Claude card id or end)\"\n  t-animux-decide: blocks unknown id c-animux1\n  c-b3port4c: blocks unknown id c-b3port5\n  c-b3port4c: after 'nothing for Tom: c-b3port5' must be a Tom card id (with an ask) or \"nothing for Tom: (next Claude card id or end)\"\n\nok   no token: the form says this browser cannot save and nothing is saved\npictures in /tmp/night/board_newcard_test\nFAILS: ['phone: tools/board_check.py accepts the saved board', 'wide: tools/board_check.py accepts the saved board']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-board-newcard-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end",
-   "started_at": "2026-12-05T07:41:07+00:00"
+   "started_at": "2026-12-05T07:41:07+00:00",
+   "done": "2026-12-04"
   },
   {
    "id": "c-nt-board-ux1-test",
    "tag": "ntfix-board-ux1-test",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "fix": true,
    "fix_of": "night:board_ux1_test",
    "theme": "Tools",
    "title": "Fix the night test board_ux1_test",
    "next": "The night test run found that board_ux1_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-04",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukGRkoXJpuyceyXMrT6",
     "opening": "not started"
    },
    "history": [
     {
      "d": "2026-12-05",
      "t": "Made by the night test run: board_ux1_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started by the night shift."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -15188,7 +15205,8 @@
     "effort": "medium (steps are known)",
     "text": "Read CLAUDE.md and the card c-nt-board-ux1-test in data/board.json with its history. Your first push is the commit board: start c-nt-board-ux1-test.\n\nThe night test run (tools/night/tests.json) found that the test board_ux1_test newly fails on main (run of 2026-12-05, https://github.com/trivituso81/adventures-of-tom/actions/runs/47469821282). Command: python3 -I tools/board_ux1_test.py\n\nLast lines of its output:\n\"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px', 'A9 phone with a Claude card open: SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px', 'A9 phone claude view: SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px; SPAN.bst \"Being built\" 6.68 11px', 'A9 phone shipped view: SPAN.bst \"Shipped\" 6.68 11px', 'A9 phone for view: SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px', 'A9 phone theme list: SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px', 'A9 wide page: SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px', 'A9 wide shipped view: SPAN.bst \"Shipped\" 6.68 11px', 'A9 no-token menu: SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px', 'A9 with the behind bar: SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px', 'A9 with the since line: SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px; SPAN.bst \"Your test\" 6.68 11px']\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-board-ux1-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "started_at": "2026-12-05T07:43:19+00:00"
   },
   {
    "id": "c-nt-ch11-b3-test",
@@ -18087,6 +18105,18 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukDJPDJ3Si2guHY8XBc",
+   "title": "Fix the night test board_newcard_test",
+   "first": "2026-12-05T07:42:44Z",
+   "last": "2026-12-05T07:43:07Z",
+   "tags": [
+    "ntfix-board-newcard-test"
+   ],
+   "cards": [
+    "c-nt-board-newcard-test"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukGnUFYFsJpfj92C7Yn",
    "title": "Fix the night test b3_test",
@@ -24504,8 +24534,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "76d6cac699d4dc5d993528007a8258d871a113e3",
- "synced_at": "2026-12-05T07:41:08+00:00",
+ "synced": "04ce1c4079ddb69a3f689c367abe8a71bafbdf50",
+ "synced_at": "2026-12-05T07:43:21+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
@@ -24720,6 +24750,11 @@
     {
      "id": "c-nt-board-newcard-test",
      "at": "2026-12-05T07:41:07+00:00",
+     "kind": "fix"
+    },
+    {
+     "id": "c-nt-board-ux1-test",
+     "at": "2026-12-05T07:43:19+00:00",
      "kind": "fix"
     }
    ]
