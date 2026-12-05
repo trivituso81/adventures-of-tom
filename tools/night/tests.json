@@ -1995,6 +1995,12 @@
    "cmd": "python3 -I tools/b3_test.py",
    "group": "g7",
    "minutes": 120
+  },
+  {
+   "id": "radial_test",
+   "cmd": "python3 -I tools/radial_test.py",
+   "group": "g1",
+   "minutes": 2
   }
  ]
 }
