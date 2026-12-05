@@ -14885,6 +14885,10 @@
     {
      "d": "2026-12-04",
      "t": "Tom passed the smug pictures (\"ok its good\"). Clips card t-studiobatch1clips is live again (7 clips, about $0.84, cap $1.25)."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Part shipped as studiobatch1h: Tom passed the smug pictures and the batch 1 clips button is back"
     }
    ]
   },
@@ -17301,6 +17305,27 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
+   "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
+   "first": "2026-12-04T21:02:15-08:00",
+   "last": "2026-12-04T22:42:32-08:00",
+   "tags": [
+    "studiobatch1a",
+    "studiobatch1b",
+    "studiobatch1c",
+    "studiobatch1d",
+    "studiobatch1e",
+    "studiobatch1f",
+    "studiobatch1g",
+    "studiobatch1h"
+   ],
+   "cards": [
+    "c-studiobatch1",
+    "t-studiobatch1pics",
+    "t-studiobatch1clips"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukCiupgWdvm6ZRHvL5F",
    "title": "Install the new standard battle clips for all characters",
    "first": "2026-12-04T21:14:27-08:00",
@@ -17317,26 +17342,6 @@
     "c-stdposes11",
     "c-idlerate1",
     "t-idlerate1-pick"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
-   "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
-   "first": "2026-12-04T21:02:15-08:00",
-   "last": "2026-12-04T22:39:02-08:00",
-   "tags": [
-    "studiobatch1a",
-    "studiobatch1b",
-    "studiobatch1c",
-    "studiobatch1d",
-    "studiobatch1e",
-    "studiobatch1f",
-    "studiobatch1g"
-   ],
-   "cards": [
-    "c-studiobatch1",
-    "t-studiobatch1pics",
-    "t-studiobatch1clips"
    ]
   },
   {
@@ -23593,8 +23598,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "6e25ec6f7d1eda2d728e94f7ac2e5a419aa69dca",
- "synced_at": "2026-12-05T06:41:01+00:00",
+ "synced": "9cb07d541933ae9698795fffb4dbcfa5edcb7d77",
+ "synced_at": "2026-12-05T06:42:47+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
