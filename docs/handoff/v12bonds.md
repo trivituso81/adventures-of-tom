@@ -140,3 +140,18 @@ Browser tests ran one at a time. "Before" means the commit before this build (`5
 ## Numbers that moved (part b)
 
 None. A Tag Team at Bond II and III now adds its rider; the damage, the pips and the gauge cost are the numbers of part a. No assertion about a fight length or a win rate moved.
+
+## Tests run (part b)
+
+Browser tests ran one at a time, on the newest main (14ebf72 and its stamp commits) with part a already shipped. The failures listed under "Failures that were there before this build" above are unchanged.
+
+| Test | Result |
+|---|---|
+| `node tools/b3-sim.js check` (group `tools/b3-check-v12h.js` section 6: every rider in a real Tag Team in both orders against the same fight without it) | 6324 checks, 0 fails |
+| `python3 tools/b3_bonds_test.py` (Part E: the riders on screen) | all passed. The first run found four mistakes in the test, none in the game: a rider's own +10% of the gauge (pairs 2 and 10) is allowed after a spend; a rider status from the turn before was still on a family member at Bond I; and Rose gets one free Basic a round, so a second spend of Rose and Amy in the same round correctly gives none. The test now says so. |
+| `python3 tools/b3_ledger_test.py` | all passed |
+| `python3 tools/b3_pins_test.py` | all passed |
+| `python3 tools/b3_migrate_test.py` | only "chapter 3: the bag, the coins and the flags are not touched", as on the commit before |
+| `python3 tools/b3_test.py` sections s7 and s21 | pass |
+| `python3 tools/smoke.py` | everything passes except "tags not bumped" for the files this build changes (`tools/ship.py` bumps them) and "night manifest FAIL": `tools/board_studio_test.py` and `tools/art-library/studiogen_test.py` are not in `tools/night/tests.json`. That second one is on `origin/main` (14ebf72) too and is not from this build. |
+| Not run for part b | the layout test at six sizes, s4, s5, the story tests of chapters 5, 7 and 12: part b changes rules, not screens, and they run for the last part. |

@@ -142,8 +142,8 @@ SPEND = """([kind,rank,gauge])=>{ B3.F.cfg.bondRank=rank; B3.F.ruckus=gauge; for
   b3ViewSync(); b3Render(); b3Set({ruckus:gauge,move:'ruckus:'+kind}); const e=B3.deck.find(d=>d.ruckus===kind); if(!e||!e.can.ok) return {err:'cannot: '+(e&&e.can.why)};
   const key=(e.opts&&e.opts[0])?e.opts[0].key:null,hp0=B3.F.foes.map(f=>f.hp),actor=B3.actor.id,partner=e.P.partner&&e.P.partner.id,o=window.b3Play; let beats=null; window.b3Play=function(b,cb){ beats=b; window.b3Play=o; return o.apply(this,arguments); };
   const ok=b3Commit('ruckus:'+kind,key); window.b3Play=o; const F=B3.F;
-  const sp=beats&&beats.find(x=>x.t==='ruckusSpend'),gains=(beats||[]).filter(x=>x.t==='ruckus'&&x.n>0&&x.why!=='rider'&&x.why!=='aura').length;
-  return {ok,key,actor,partner,hp:F.foes.map((f,i)=>hp0[i]-f.hp),gauge:F.ruckus,gains,name:sp&&sp.name,secs:sp&&sp.secs,rank:sp&&sp.rank,seq:sp&&sp.seq?sp.seq.map(s=>[s.beat,s.unit,s.stand,s.asked]):null,hits:(beats||[]).filter(x=>x.t==='hit').map(x=>x.tgt)}; }"""
+  const sp=beats&&beats.find(x=>x.t==='ruckusSpend'),gains=(beats||[]).filter(x=>x.t==='ruckus'&&x.n>0&&x.why!=='rider'&&x.why!=='aura').length,rider=(beats||[]).filter(x=>x.t==='ruckus'&&x.n>0&&x.why==='rider').length;
+  return {ok,key,actor,partner,hp:F.foes.map((f,i)=>hp0[i]-f.hp),gauge:F.ruckus,gains,rider,name:sp&&sp.name,secs:sp&&sp.secs,rank:sp&&sp.rank,seq:sp&&sp.seq?sp.seq.map(s=>[s.beat,s.unit,s.stand,s.asked]):null,hits:(beats||[]).filter(x=>x.t==='hit').map(x=>x.tgt)}; }"""
 RIB = "()=>{ const b=document.querySelector('.co.rib b'); return b?b.textContent:null; }"
 
 
@@ -172,7 +172,7 @@ def part_b(br):
             want = by[key]['titles'][rank - 1]
             check(v['ok'] and v['name'] == want and v['rank'] == rank, f'{tag}: the spend names the pair\'s Bond title {want}: {v["name"]}')
             check(v['secs'] == secs[kind][rank - 1], f'{tag}: it is meant to run {secs[kind][rank - 1]} seconds: {v["secs"]}')
-            check(v['gauge'] == 0 and v['gains'] == 0, f'{tag}: it cost the whole {gauge}% and the combo itself added nothing: gauge {v["gauge"]}, gains {v["gains"]}')
+            check(v['gauge'] == 10 * v['rider'] and v['gains'] == 0, f'{tag}: it cost the whole {gauge}% and the combo itself added nothing (only a rider\'s own 10% may, pairs 2 and 10): gauge {v["gauge"]}, gains {v["gains"]}, rider gains {v["rider"]}')
             if kind == 'double':
                 check(sum(1 for x in v['hp'] if x > 0) == 1 and len(set(v['hits'])) == 1, f'{tag}: a Tag Team hits one monster: {v["hp"]} {v["hits"]}')
                 check(len(v['seq']) == (3 if rank >= 3 else 2), f'{tag}: {len(v["seq"])} clip beats: {v["seq"]}')
@@ -308,7 +308,8 @@ def part_d(br):
 
 
 # Part E (v12bondsb): the riders on screen. A spend that keeps what the rider left behind: the statuses on every unit, the gauge, the door of a granted action.
-RSPEND = """([rank,gauge])=>{ B3.F.cfg.bondRank=rank; B3.F.ruckus=gauge; for(const f of B3.F.foes) { f.hp=f.maxHp=99999; f.st={}; } for(const p of B3.F.party) { p.hp=p.maxHp; p.pep=Math.max(p.pep,5); }
+RSPEND = """([rank,gauge])=>{ B3.F.cfg.bondRank=rank; B3.F.ruckus=gauge; for(const f of B3.F.foes) { f.hp=f.maxHp=99999; f.st={}; } for(const p of B3.F.party) { p.hp=p.maxHp; p.pep=Math.max(p.pep,5); for(const id of Object.keys(p.st)) if(id.startsWith('bd_')) delete p.st[id]; }
+  const rose0=B3.F.party.find(u=>u.id==='rose'),granted0=rose0?rose0.granted:0;
   b3ViewSync(); b3Render(); b3Set({ruckus:gauge,move:'ruckus:double'}); const e=B3.deck.find(d=>d.ruckus==='double'); if(!e||!e.can.ok) return {err:'cannot: '+(e&&e.can.why)};
   const key=(e.opts&&e.opts[0])?e.opts[0].key:null,actor=B3.actor.id,partner=e.P.partner&&e.P.partner.id,o=window.b3Play; let beats=null; window.b3Play=function(b,cb){ beats=b; window.b3Play=o; return o.apply(this,arguments); };
   const ok=b3Commit('ruckus:double',key); window.b3Play=o; const F=B3.F,row=B3_BOND_BY_KEY[[actor,partner].sort((x,y)=>B3_BOND_ORDER.indexOf(x)-B3_BOND_ORDER.indexOf(y)).join('|')];
@@ -316,7 +317,7 @@ RSPEND = """([rank,gauge])=>{ B3.F.cfg.bondRank=rank; B3.F.ruckus=gauge; for(con
   return {ok,actor,partner,no:row.no,rank,tgt,fx:(B3_BOND_FX[row.no]||{}).rider||null,gauge:F.ruckus,beatTypes:(beats||[]).map(x=>x.t),
     foeSt:F.foes.map(f=>[f.key,Object.keys(f.st)]),partySt:F.party.map(u=>[u.key,Object.keys(u.st)]),
     grant:F.grant?{key:F.grant.key,id:b3Unit(F,F.grant.key).id,hits:F.grant.hits,basic:F.grant.basic,free:F.grant.free}:null,
-    riderGain:(beats||[]).filter(x=>x.t==='ruckus'&&x.n>0&&x.why==='rider').length}; }"""
+    riderGain:(beats||[]).filter(x=>x.t==='ruckus'&&x.n>0&&x.why==='rider').length,granted0,per:B3_RULES.grantedPerRound}; }"""
 AFTER = """()=>({view:Object.fromEntries(B3.F.foes.map(f=>[f.key,(B3.view.u[f.key]||{}).st||[]])),actor:B3.actor&&B3.actor.id,granted:!!(B3.F.grant),ui:B3.ui,
   deck:(B3.deck||[]).filter(d=>!d.ruckus).map(d=>d.id)})"""
 BASIC_HITS = """()=>{ const F=B3.F,G=F.grant,u=B3.actor; if(!G||!u) return {err:'no grant'}; const p=b3Auto(F,u); const o=window.b3Play; let beats=null; window.b3Play=function(b,cb){ beats=b; window.b3Play=o; return o.apply(this,arguments); };
@@ -358,7 +359,12 @@ def part_e(br):
             if v['no'] == 22:
                 seen['grant'] += 1
                 g = v['grant']
-                check(bool(g) and g['id'] == 'rose' and g['basic'] and g['free'] and g['hits'] == 1, f'{tag}: Rose is handed a free Basic that hits once: {g}')
+                if v['granted0'] >= v['per']:
+                    # one granted action for each unit in a round (spec 2.2): Rose had hers already, so the door stays shut
+                    seen['grant'] -= 1
+                    check(not g, f'{tag}: Rose was already granted this round, so no second free Basic: {g}')
+                else:
+                    check(bool(g) and g['id'] == 'rose' and g['basic'] and g['free'] and g['hits'] == 1, f'{tag}: Rose is handed a free Basic that hits once: {g}')
         pg.wait_for_function("()=>battle.state==='command'&&(B3.actor||B3.ui==='done')", timeout=90000)
         a = pg.evaluate(AFTER)
         if rank >= 2 and v['no'] == 22 and v['grant']:
