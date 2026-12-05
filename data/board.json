@@ -13739,7 +13739,7 @@
    "url": "https://claude.ai/code/session_01RXeukDRU7LHpMe3BJTRaa1",
    "title": "Night tests: finish under the cap and write the result",
    "first": "2026-12-04T18:41:21-08:00",
-   "last": "2026-12-04T18:49:40-08:00",
+   "last": "2026-12-04T18:50:46-08:00",
    "tags": [
     "night-tests",
     "perfnightfix1"
@@ -13752,9 +13752,10 @@
    "url": "https://claude.ai/code/session_01RXeukGSbuH9Ah4HLKzJJKx",
    "title": "Install the new standard battle clips for all characters",
    "first": "2026-12-04T17:31:43-08:00",
-   "last": "2026-12-04T18:42:03-08:00",
+   "last": "2026-12-04T18:50:30-08:00",
    "tags": [
-    "stdposes11"
+    "stdposes11",
+    "stdposes11b"
    ],
    "cards": [
     "c-stdposes11"
@@ -20140,8 +20141,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "a638053164ae78953d0f8850718f06f7289bb232",
- "synced_at": "2026-12-05T02:49:55+00:00",
+ "synced": "835016c66c729f48773aca3e1d50e95fe78c8d48",
+ "synced_at": "2026-12-05T02:50:51+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
