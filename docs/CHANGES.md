@@ -1,3 +1,14 @@
+## zonewall2 (2026-12-05): Baggage Blockade's wall of bags is live in the game
+
+Card c-zonewall2. Tom: "you can make and approve the needed images yourself". The three bag pictures from the zonewall1 draft are approved, baked and in the live move.
+
+- **Pictures:** `stage-tom-bagduffel`, `stage-tom-bagred`, `stage-tom-bagtan` (made by Tom's art-gen tap at 02:34, xAI, QA 10 of 13, 9 of 11, 11 of 13) were approved by me and baked to `art/stage/` and `data/stage/` (`index.html` loads them). I looked at all three: three clearly different bags. The red suitcase's crimson-pink background sits close to its own red, so the normal magenta key ate its body; it is cut with the edge-flood key (`--bg flat`, entry set to flat) and the pink gap between its handle bars is cleared in the baked picture. `stage-tom-noflying` (Tom approved it earlier, still unbaked) was baked by the same run.
+- **Move:** the draft is now the live move in `data/moves/move-zone-one-blockade.json` (rev 5, draft empty), both the `stage` and the `assembly.stage` copy, and `data/move-specs.js` is rebuilt. The wall: navy duffel, red suitcase, the carry-on roller and the tan weekender drop from above one after another on the palm push and stay while the ward lasts; a monster that hits Tom gets the tan bag thrown at it ("PLEASE WAIT TO BE CALLED", knock) and the bag returns to the pile. The duffel's description text was cut under the schema's 140 letters.
+- **Timing unchanged:** still 5.00 s, same six parts, same line "Zone One on-ly.".
+- **Looked at:** the bench play (frames every 0.45 s) and a real fight at 393 x 852 portrait (Pond Grump and Mudling): bags land beside Tom at the push, the wall holds through the round, a Mudling's Wobble sets off the throw, 23 damage, the bag returns. Not looked at: landscape, Duo sideways.
+- **Tests:** `zoneone_test.py` (rewritten for the wall: four bags in order, drop and fade, the tan bag's counter, pictures baked and loaded, three entries approved; no hip check left), `zoneone_pinhole_test.py`, `bundle.py --check` pass. Full `smoke.py` run before the push.
+- **Board:** t-zonewallpics retired (the pictures are approved); new Tom play card t-zonewallplay.
+
 ## radialmenu1 (2026-12-05): a new radial ability menu in Battle Lab fights, built from your graphics, and your new Vibe icons everywhere
 
 Card c-radialmenu1. Tom (with a screenshot and nine graphics): "implement a new ability menu system laid out like the above, but using totally different graphics ... the abilities should be in a vertical radial layout like in the screenshot, with the minor vibe abilities on the outside and main vibe abilities on the inside, each with a header ... so i can view in battle lab." Then (12-05 02:38): "here are all the vibe icons, including ilan's and bobby's new ones".

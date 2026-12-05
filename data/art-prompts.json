@@ -35789,8 +35789,26 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/stage-tom-bagduffel-v1.png",
+     "date": "2026-12-05",
+     "from": "artgen",
+     "at": 1796467292799,
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.769,
+     "qaFail": [
+      "f_paint",
+      "p4",
+      "p5"
+     ],
+     "srv": "stage-tom-bagduffel@20261205T103435",
+     "approvedBy": "claude (Tom allowed it, 12-05)"
+    }
+   ],
    "rejects": [],
    "id": "stage-tom-bagduffel",
    "tab": "Props",
@@ -35808,8 +35826,25 @@
    "promptRev": 1
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/stage-tom-bagred-v1.png",
+     "date": "2026-12-05",
+     "from": "artgen",
+     "at": 1796467292799,
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.818,
+     "qaFail": [
+      "f_paint",
+      "p4"
+     ],
+     "srv": "stage-tom-bagred@20261205T103434",
+     "approvedBy": "claude (Tom allowed it, 12-05)"
+    }
+   ],
    "rejects": [],
    "id": "stage-tom-bagred",
    "tab": "Props",
@@ -35821,13 +35856,30 @@
    "stage": {
     "key": "tom/bagred",
     "kind": "prop",
-    "bg": "magenta",
+    "bg": "flat",
     "px": 384
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/stage-tom-bagtan-v1.png",
+     "date": "2026-12-05",
+     "from": "artgen",
+     "at": 1796467292799,
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.846,
+     "qaFail": [
+      "f_paint",
+      "p4"
+     ],
+     "srv": "stage-tom-bagtan@20261205T103434",
+     "approvedBy": "claude (Tom allowed it, 12-05)"
+    }
+   ],
    "rejects": [],
    "id": "stage-tom-bagtan",
    "tab": "Props",

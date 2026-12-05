@@ -16910,11 +16910,11 @@
   {
    "id": "t-zonewallpics",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "pictures",
    "title": "Generate the three bags for Baggage Blockade",
-   "next": "Open ADMIN > Art Library > Props > Battle stage, press Generate on stage-tom-bagduffel, stage-tom-bagred and stage-tom-bagtan, then Approve or Reject each. After that c-zonewall2 puts the wall in the game.",
+   "next": "Not needed: the three bags were approved by Claude on Tom's say-so (see c-zonewall2).",
    "blocks": [
     "c-zonewall2"
    ],
@@ -16942,19 +16942,24 @@
     {
      "d": "2026-12-05",
      "t": "Made by zonewall1: the wall needs three bag pictures (a duffel, a red suitcase and a tan suitcase). Nothing was generated or spent."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Retired by zonewall2. Tom: \"you can make and approve the needed images yourself\". The three pictures are approved and baked."
     }
-   ]
+   ],
+   "done": "2026-12-05"
   },
   {
    "id": "c-zonewall2",
    "tag": "zonewall2",
    "lane": "claude",
-   "col": "prog",
+   "col": "up",
    "theme": "Battle Animations",
    "title": "Baggage Blockade: put the bag wall in the game",
-   "next": "Waits on t-zonewallpics (the three bag pictures approved and baked). Then move the draft into live, play it in the Battle Guide and a real fight, ship.",
+   "next": "Built as zonewall2: the three bag pictures were approved and baked, the bag wall and the thrown-bag counter are live in Baggage Blockade (still 5.00 s). Tom plays it on t-zonewallplay.",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "t-zonewallplay",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "history": [
@@ -16965,6 +16970,10 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom: \"you can make and approve the needed images yourself\". Approved and baked the three bag pictures, promoted the draft to live, replayed the bench and a real fight, updated zoneone_test.py."
     }
    ],
    "prompt": {
@@ -16977,8 +16986,7 @@
     "text": "Read CLAUDE.md, then card c-zonewall2 and c-zonewall1 in data/board.json, and the draft in data/moves/move-zone-one-blockade.json. Your first push is the commit board: start c-zonewall2. Check data/stage/ has tom-bagduffel, tom-bagred and tom-bagtan baked. Copy the draft stage and lasting into live, run python3 -I tools/movebench/bundle.py, look at the bench play and a real fight (portrait), update tools/movebench/zoneone_test.py to the new move, create the Tom play card t-zonewallplay (ask play, jump to the fight) and ship as zonewall2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukENnuc2sJeRtHESfRH",
-    "opening": "unknown"
+    "opening": "\"i approve full repo access: Read CLAUDE.md, then card c-zonewall2 and c-zonewall1 ... you can make and approve the needed images yourself\""
    }
   },
   {
@@ -17257,6 +17265,33 @@
    "changed": "2026-12-05",
    "reruns": 1,
    "rerun_at": "2026-12-05T10:54:04+00:00"
+  },
+  {
+   "id": "t-zonewallplay",
+   "title": "Play Baggage Blockade in a fight",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "next": "Tap Take me there (or open ADMIN > BATTLE LAB > NEW 3: POND GRUMP AND MUDLING). Grace goes first: use her Basic. On Tom's turn tap SKILLS, then Baggage Blockade, then Use. Look at: (1) four different bags (navy duffel, red suitcase, grey roller, tan leather weekender) drop from the top of the screen one after another as his palm pushes out, with a small bounce; (2) they stand in a pile beside Tom through the rest of the round and the next; (3) when a monster hits Tom, he throws the tan bag at it from the pile, PLEASE WAIT TO BE CALLED shows over the monster, and the bag comes back to the pile; (4) when the ward ends the bags fade away; (5) the move still feels like 5 seconds. Then tap All good, or Something is wrong and say which part.",
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukENnuc2sJeRtHESfRH",
+    "opening": "card c-zonewall2 prompt"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created by the zonewall2 session: Tom plays the live bag wall of Baggage Blockade in a fight."
+    }
+   ],
+   "fyi": true,
+   "jump": {
+    "fight": "new",
+    "i": 2
+   }
   }
  ],
  "sessions": [
