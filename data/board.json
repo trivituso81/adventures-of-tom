@@ -14577,11 +14577,15 @@
    "fyi": true,
    "created": "2026-12-04",
    "changed": "2026-12-04",
-   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says guardclips1 or a later name. Start a test fight and choose DEFEND for Amy, Boppy, Deedee, Grace, Justin, Olivia, Rose and TNB (ADMIN > Battle Guide > Animations > the person > Guard plays it too). Look at: the person rises from standing into the guard, the fists stay up and breathe while guarding, and when the guard ends they go back to standing; no beige patch on the ground. Then tap All good, or Something is wrong and say who.",
+   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says guardclips2 or a later name. Start a test fight and choose DEFEND for Amy, Boppy, Deedee, Grace, Justin, Olivia, Rose and TNB (ADMIN > Battle Guide > Animations > the person > Guard plays it too). Look at: the person rises from standing into the guard, the fists stay up and breathe while guarding, and when the guard ends the animator's own lowering plays and they go back to standing; no beige patch on the ground. Then tap All good, or Something is wrong and say who.",
    "history": [
     {
      "d": "2026-12-04",
      "t": "Created by the guardclips1 session."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "guardclips2: guards rebuilt from the animator's own rise and lower clips (the lowering is no longer the rise backward)."
     }
    ]
   },
@@ -14766,6 +14770,40 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "c-guardclips2",
+   "tag": "guardclips2",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "title": "Guards from the animator's rise and lower clips",
+   "blocks": [],
+   "next": "Shipped as guardclips2; waits on Tom card t-guardclipsplay.",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "made by guardclips2"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Tom sent the rise and lower clips for every person (transparent webm and magenta mp4). Each guard is rise clip to the pose, the pose loop, then the lower clip from where its lowering starts; seams under 0.35 mean difference."
+    }
+   ],
+   "prompt": {
+    "what": "Done in the session that made it.",
+    "before": [
+     "Paste the message of card t-guardclips-paste into the fal animator chat (it is on that card), then copy the animator's whole reply with its links.",
+     "Open a NEW conversation in the Little Elsewhere Project and paste the prompt below together with the animator's reply."
+    ],
+    "model": "Claude Opus 5.5 (the clips are judged by eye, ten of them)",
+    "effort": "medium (the steps are known, the frames need a careful look)",
+    "text": "Read CLAUDE.md, claude/animation-studio.md sections 5 and 6, and card c-guardclips in data/board.json. Your first push is the commit board: start c-guardclips. NAME stands for each person in the list. Tom pasted the animator's reply below. Download the ten clips by their links (amy, bobby, boppy, deedee, grace, ilan, justin, olivia, rose, tnb; file names NAME-guard-rise-v1.mp4). For every clip extract every frame, measure the foot row in every frame, the first frame against art/raw/studio/guard/NAME-start.png scaled to 768 wide, the last frame against art/raw/studio/guard/NAME-guard-pose.png, and look for any beige patch or shadow on the ground; write one literal description per clip (start, middle, end, face and hands) and then a line saying clean or flagged with the reason. Show Tom ONE contact sheet and wait for his go on any flagged clip. For the passed clips build the guard video as the rise, then the last 6 pictures back and forth for the hold, then the rise backward for the lowering, and bake it with python3 tools/clip-bake/bake_clip.py --kind guard --key soft (the clip is a lossy MP4 on magenta), into data/clips/NAME-guard.js and art/clips/NAME-guard.webp for amy, boppy, deedee, grace, justin, olivia, rose and tnb; keep the stamp line naming the source file; copy each source video into art/raw/clips/studio-NAME-guard-rise-t1.mp4 and delete the old guard video of that person from art/raw/clips/ when nothing references it. Bobby and Ilan have no party entry: keep their two files in art/raw/clips/ and wire nothing. Look at each baked sheet. Tests: python3 tools/smoke.py, python3 -I tools/video_only_test.py. Write docs/CHANGES.md heading ## guardclips1, create a Tom play card (ask play, where phone) that blocks nothing and is fyi, set after on c-guardclips to it, and ship with python3 tools/ship.py guardclips1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "t-guardclipsplay",
+   "done": "2026-12-04"
   }
  ],
  "sessions": [
