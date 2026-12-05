@@ -17524,7 +17524,7 @@
    "id": "c-ffretro1",
    "tag": "ffretro1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Postmortem: Tom's whole Frequent Flier Vibe (six moves)",
@@ -17558,8 +17558,13 @@
     {
      "d": "2026-12-05",
      "t": "Findings written to claude/studio/retro-batch-01.md with a frame sheet of Million-Miler Transfer captured from the bench (retro-batch-01-mmt.jpg). Nothing in the game or the process file changed; nothing paid. Retired the stale t-zoneonevoice (its take was merged in studiopilot1t). Hands Tom the decision card t-ffretro1, which opens c-ffretro2 (process changes) and c-milerstage1 (Million-Miler staging)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as ffretro1: a postmortem of Tom's whole Frequent Flier Vibe, with what to change; nothing in the game changed"
     }
-   ]
+   ],
+   "done": "2026-12-05"
   },
   {
    "id": "t-svc-voice-gen",
@@ -17703,8 +17708,10 @@
    "url": "https://claude.ai/code/session_01RXeukDeFJtu4SBjCXLhRta",
    "title": "Postmortem: Tom's whole Frequent Flier Vibe (six moves)",
    "first": "2026-12-05T09:31:25-08:00",
-   "last": "2026-12-05T09:31:25-08:00",
-   "tags": [],
+   "last": "2026-12-05T09:41:04-08:00",
+   "tags": [
+    "ffretro1"
+   ],
    "cards": [
     "c-ffretro1"
    ]
@@ -23440,18 +23447,6 @@
    "cards": [
     "c-battleux-cards"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukJ",
-   "title": "Voice takes take 2 to 3 minutes and never arrive",
-   "first": "2026-11-21T17:41:17-08:00",
-   "last": "2026-11-21T17:41:17-08:00",
-   "tags": [
-    "voicefast1"
-   ],
-   "cards": [
-    "c-voicefast1"
-   ]
   }
  ],
  "seen": {
@@ -23601,8 +23596,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "0956b57f08e57199eb3ed94a48787636924ff32a",
- "synced_at": "2026-12-05T17:31:42+00:00",
+ "synced": "0d9197669b761de1c12558db8177a297613643d8",
+ "synced_at": "2026-12-05T17:41:18+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
