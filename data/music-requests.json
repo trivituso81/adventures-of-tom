@@ -1,3 +1,11 @@
 {
- "requests": []
+ "requests": [
+  {
+   "id": "boss",
+   "prompt": "Intense swashbuckling symphonic rock and grand theatrical orchestral showdown, 156 BPM, in D harmonic minor, instrumental only. Opens with a dramatic standalone intro: a rolling timpani crescendo and low brass swell into a bold full-orchestra fanfare of the main theme, three heavy unison hits with crash cymbals, a held tense string tremolo, then a rapid snare roll launches the full band. Main section: driving crisp drum kit with a pounding double-time rock beat, thunderous timpani accents and tom fills, prominent upfront melodic electric bassline, frantic staccato sixteenth-note violin sections, bold dramatic brass chords and punchy grand piano, with soaring first violins and bright lead electric guitar playing a grand, heroic, hummable main theme in octave unison with complete question-and-answer phrases. A short menacing bridge with low brass, cellos and harpsichord-like piano builds tension, then the main theme returns louder and more triumphant with full brass. Live scoring stage recording, high-fidelity, close-mic'd ensemble, warm analog mix, natural acoustic room warmth, towering high-stakes spectacle with playful larger-than-life villain flair, classic Japanese role-playing game boss battle energy, epic and musical, continuous momentum, no organs, no synthesizers, no MIDI timbres, no fade-out, no vocals. Instrumental only, no vocals. Composed to loop: steady energy from start to finish, no fade-out and no big final ending. Rich, detailed, modern production. Family-friendly adventure game score.",
+   "len": 90,
+   "model": "music_v2_5",
+   "at": 1796458159705
+  }
+ ]
 }
