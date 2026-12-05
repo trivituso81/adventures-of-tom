@@ -13196,6 +13196,10 @@
     {
      "d": "2026-12-04",
      "t": "Part shipped as studiopilot1i: the pilot's shove and settle clips are to be made again on Tom's new push picture"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Part shipped as studiopilot1j: the pilot's shove and settle are remade on Tom's new push picture and checked; preview 2 sent"
     }
    ],
    "prompt": {
@@ -14632,6 +14636,27 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
+   "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
+   "first": "2026-12-04T17:42:36-08:00",
+   "last": "2026-12-04T20:21:30-08:00",
+   "tags": [
+    "studiopilot1a",
+    "studiopilot1b",
+    "studiopilot1c",
+    "studiopilot1d",
+    "studiopilot1e",
+    "studiopilot1f",
+    "studiopilot1g",
+    "studiopilot1h",
+    "studiopilot1i",
+    "studiopilot1j"
+   ],
+   "cards": [
+    "c-studiopilot1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukHFUhqzc7sQTefUoio",
    "title": "Studio by the API: one tap per step, no copy and paste",
    "first": "2026-12-04T19:54:29-08:00",
@@ -14658,26 +14683,6 @@
     "c-tomguardown1",
     "c-guardpics1",
     "c-guardclips"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
-   "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
-   "first": "2026-12-04T17:42:36-08:00",
-   "last": "2026-12-04T20:12:10-08:00",
-   "tags": [
-    "studiopilot1a",
-    "studiopilot1b",
-    "studiopilot1c",
-    "studiopilot1d",
-    "studiopilot1e",
-    "studiopilot1f",
-    "studiopilot1g",
-    "studiopilot1h",
-    "studiopilot1i"
-   ],
-   "cards": [
-    "c-studiopilot1"
    ]
   },
   {
@@ -20901,8 +20906,8 @@
    "takes/20261205T032942-w5p/state.json"
   ]
  },
- "synced": "227222f57c203e4816135166e8ab830d9f435c53",
- "synced_at": "2026-12-05T04:20:04+00:00",
+ "synced": "8148f06c4cb2f7592c3024b64b8342652aca858d",
+ "synced_at": "2026-12-05T04:21:46+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
