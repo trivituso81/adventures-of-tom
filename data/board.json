@@ -16199,6 +16199,16 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukCiupgWdvm6ZRHvL5F",
+   "title": "Install the new standard battle clips for all characters",
+   "first": "2026-12-04T21:14:27-08:00",
+   "last": "2026-12-04T21:14:27-08:00",
+   "tags": [],
+   "cards": [
+    "c-stdposes11"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
    "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
    "first": "2026-12-04T21:02:15-08:00",
@@ -22489,8 +22499,8 @@
    "takes/20261205T043545-ikm/state.json"
   ]
  },
- "synced": "838215fd9e9970a2fbd1d0d069b6b3273f96970b",
- "synced_at": "2026-12-05T05:02:31+00:00",
+ "synced": "0950ada9ab6b9dba44865ff50de9b537445411aa",
+ "synced_at": "2026-12-05T05:14:41+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
