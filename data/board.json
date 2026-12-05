@@ -63,7 +63,7 @@
    "lane": "claude",
    "col": "prog",
    "theme": "Battle System",
-   "title": "Radial menu: first screen in the v3 style (Tom's mockup and icons)",
+   "title": "Radial menu: first screen in the v3 style",
    "next": "Building: the first menu (Abilities, Combo, Items, Guard, Escape) redrawn from Tom's mockup: a Tom's Turn! nameplate with the member's portrait on the badge, the v3 tiles with his cream icons on navy wells, chevrons in the cost blocks, brackets both sides. His icon sheet also gives the Back arrow and the flavor icons on the tiles.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
