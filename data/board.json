@@ -16103,14 +16103,13 @@
    "id": "c-guardfresh2",
    "tag": "guardfresh2",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "title": "Check and bake Tom's fresh guard",
    "blocks": [],
    "next": "Waits on Tom card t-guardfresh-paste (the animator's reply with the links). Then check the feet of every frame and bake only if clean.",
    "created": "2026-12-04",
-   "changed": "2026-12-04",
+   "changed": "2026-12-05",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukDfCcfyJRKHJh8Vi4C",
     "opening": "the animator reply plus the c-guardfresh2 prompt"
@@ -16123,6 +16122,10 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card. The animator reply with the links is in Tom's first message."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -16304,6 +16307,16 @@
    ],
    "cards": [
     "c-bcc3"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukDfCcfyJRKHJh8Vi4C",
+   "title": "Check and bake Tom's fresh guard",
+   "first": "2026-12-05T00:08:03-08:00",
+   "last": "2026-12-05T00:08:03-08:00",
+   "tags": [],
+   "cards": [
+    "c-guardfresh2"
    ]
   },
   {
@@ -22680,8 +22693,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "9c2701c7e77e187cf6f26fed62875a3fa165040f",
- "synced_at": "2026-12-05T08:03:42+00:00",
+ "synced": "2529bf08f85fe498ae1a018e4951169c6397c63b",
+ "synced_at": "2026-12-05T08:08:24+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
