@@ -2,23 +2,6 @@
  "requests": [
   {
    "kind": "tts",
-   "line": "b|tom|Go away.",
-   "voice_id": "cjVigY5qzO86Huf0OWal",
-   "fallback_ids": [],
-   "text": "[stern, snobbish] Go-a-way.",
-   "model": "eleven_v4",
-   "stability": 0.5,
-   "similarity": 0.85,
-   "speed": null,
-   "seed": true,
-   "tries": 3,
-   "label": "new take",
-   "script": "[stern, snobbish] Go-a-way.",
-   "at": 1796497153412,
-   "rid": "r1796497153412-ghz"
-  },
-  {
-   "kind": "tts",
    "line": "b|tom|Million Miler coming through.",
    "voice_id": "cjVigY5qzO86Huf0OWal",
    "fallback_ids": [],
