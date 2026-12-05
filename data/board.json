@@ -13393,8 +13393,9 @@
      "t": "Tom (with a screen recording): \"Tom was like his animation was like spazzing out\". Not reproduced in a test fight; Tom's own clips were not touched. Found and fixed (stdposes11f): six clips pointed at an old cache address for their picture sheet."
     },
     {
-     "at": "2026-12-05T06:10:00Z",
-     "what": "stdposes11g: Tom: \"deedee's breathing animation is too fast - she is blinking constantly and almost heaving. graces eye blink is too slow and frequent but her breathing is good.\" Deedee idle slowed to 0.55x; Grace idle cut to frames 0-34 forward and back (no head dip)."
+     "what": "stdposes11g: Tom: \"deedee's breathing animation is too fast - she is blinking constantly and almost heaving. graces eye blink is too slow and frequent but her breathing is good.\" Deedee idle slowed to 0.55x; Grace idle cut to frames 0-34 forward and back (no head dip).",
+     "t": "",
+     "d": "2026-12-05"
     }
    ],
    "prompt": {
@@ -16648,6 +16649,21 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukCiupgWdvm6ZRHvL5F",
+   "title": "Install the new standard battle clips for all characters",
+   "first": "2026-12-04T21:14:27-08:00",
+   "last": "2026-12-04T22:16:11-08:00",
+   "tags": [
+    "stdposes11d",
+    "stdposes11e",
+    "stdposes11f",
+    "stdposes11g"
+   ],
+   "cards": [
+    "c-stdposes11"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
    "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
    "first": "2026-12-04T21:02:15-08:00",
@@ -16661,20 +16677,6 @@
     "c-studiobatch1",
     "t-studiobatch1pics",
     "t-studiobatch1clips"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCiupgWdvm6ZRHvL5F",
-   "title": "Install the new standard battle clips for all characters",
-   "first": "2026-12-04T21:14:27-08:00",
-   "last": "2026-12-04T22:00:44-08:00",
-   "tags": [
-    "stdposes11d",
-    "stdposes11e",
-    "stdposes11f"
-   ],
-   "cards": [
-    "c-stdposes11"
    ]
   },
   {
@@ -22922,8 +22924,8 @@
    "takes/20261205T061415-oe3/state.json"
   ]
  },
- "synced": "672c9d39c9b9523159756e481fe309a5a0038966",
- "synced_at": "2026-12-05T06:14:52+00:00",
+ "synced": "d82da2588b423527ea5a84b8f0a317125dcf0aaf",
+ "synced_at": "2026-12-05T06:16:28+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
