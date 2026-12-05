@@ -266,8 +266,8 @@ Not known. The pilot (c-studiopilot1) answers each one and writes the answer her
 | 1 | Play Reserve Card Flex (card t-reservecardplay). Judge three things: does he look alive while the mouth moves, do the pocket draw and put-away read at that speed, are the grey jeans solid. | Tom | $0 |
 | 2 | Wire Zone One Blockade from its bundle (card c-zoneone1), then play it. Second proof, and the first set piece. | Claude, then Tom | $0 |
 | 3 | The length table in the Battle Guide's planner (card c-studiolen1). Starts by itself. | Claude | $0 |
-| 4 | Pilot: Overhead-Bin Bag Bash, one move, through section 5 (card c-studiopilot1). Opens when steps 1 and 2 are answered All good. | Claude with Tom | about $1, cap $2.50 |
-| 5 | Wire the pilot move and play it (card c-studiowire1). | Claude, then Tom | $0 |
+| 4 | Pilot: Overhead-Bin Bag Bash, one move, through section 5 (card c-studiopilot1). Opened 12-04 after step 1 was All good: making assets does not wait for step 2 (Tom: "why does that stop us from production"). | Claude with Tom | about $1, cap $2.50 |
+| 5 | Wire the pilot move and play it (card c-studiowire1). Waits for step 2 to ship (it reuses the roller stage object and the fade). | Claude, then Tom | $0 |
 | 6 | Batch 1: Suite Door Slide, Gate-Podium Mic Change, Million-Miler Widebody Flyover. The pilot session writes this card if its protocol held. | Claude with Tom | about $3 to $4 |
 | 7 | Then one Vibe per batch, and the port of section 7 when its two conditions are met. | | |
 
