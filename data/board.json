@@ -13184,6 +13184,10 @@
     {
      "d": "2026-12-04",
      "t": "Part shipped as studiopilot1g: the pilot's three clips are made and checked frame by frame; preview sent to Tom"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom (19:43) finds the process still onerous. At the hand-off, write the batch 1 card to wait on c-studioapi1 (one-tap API steps), not as another round of fal chat pastes."
     }
    ],
    "prompt": {
@@ -14257,6 +14261,39 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "c-studioapi1",
+   "tag": "studioapi1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Studio by the API: one tap per step, no copy and paste",
+   "next": "Replaces the fal chat with the repo's own fal key: the board gets Make the pictures, Make the clips and Cut out the clips buttons on a studio card, the Action runs the exact settings the pilot recorded, and Claude still checks every frame. A 25 cent replay of one pilot clip comes first, to prove the API matches the chat. Start it after the pilot hands off.",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "blocks": [],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukEfcBnL47bUJYEFzjg",
+    "opening": "\"I've been using the attached spec for Gemini to help me with producing the assets\""
+   },
+   "prompt": {
+    "what": "Builds one-tap studio steps on the board that run the pilot's exact fal settings through the repo's key, so you never copy and paste between Claude and fal.\nFirst a 25 cent replay of one pilot clip proves the API matches the fal chat.",
+    "before": [
+     "Wait until the card Studio pilot: make Overhead-Bin Bag Bash by the batch steps (c-studiopilot1) has handed off (it writes claude/studio/batch-00-pilot.md, which this session reads).",
+     "Open a new conversation in this Project. Attach nothing."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a new tool whose steps are not written: an Action, a request file and board buttons)",
+    "effort": "high (large and new, but one session can hold it; the patterns exist in art-gen and guide-work)",
+    "text": "Read CLAUDE.md, claude/animation-studio.md (all of it), claude/studio/batch-00-pilot.md (every job the pilot sent to the fal chat, with its exact model, settings, sources and prompt) and card c-studioapi1 in data/board.json. Your first push is the commit board: start c-studioapi1. Goal, in Tom's words (12-04): \"what about the workflow and all the research we did? this process is still onerous\". The pilot proved the method but Tom still carried every step by hand between Claude and the fal chat (about five paste-and-copy-back round trips for one move, and the assistant stopped to ask questions, renamed files, could not report charges and had no audio-off setting). The pilot also proved the two things that made the chat necessary are gone: fal takes pictures by public repo link, and Claude does the fit and region paste itself. Replace the fal chat with the repo's own fal key, so Tom's part is: approve the plan, tap one button per step on the board, judge one contact sheet and one preview. No copy and paste. Build: (1) a request file data/studio-requests.json and an Action studio-gen.yml (repo secret FAL_KEY, concurrency on the job never the workflow, cost logged with tools/costlog.py and COSTS_LOG_REPO, preflight of its tools before the first paid request, never hide a failed command behind a pipe) that runs a numbered job list in order with the exact endpoints and settings the pilot recorded: Nano Banana 2.1 edit at 1K, 9:16, PNG; MiniMax H3 Max image to video at 768P with first and last frame, seed 1, prompt expansion off; Bria Video Background Removal v3 with transparent background, alpha output, no crop, no audio (a black background or alpha fallback is a failed job). Sources are repo links or earlier job outputs; a failed job skips every job made from it; results with links, settings, seed and charge are written to a branch studiogen (never merge it) and onto the card as they finish. Reuse tools/art-library/falq.py (never copy it) and the patterns of the art-gen and guide-work Actions. (2) On a studio card the board shows one button per step (Make the pictures, Make the clips, Cut out the clips) with the price first and two taps, like the artgen1 Generate button; the tap saves the request with a board commit and starts the Action. (3) The Claude session of a batch then downloads the results, checks them by section 6 and posts the contact sheet or preview, exactly as in the pilot. Parity first: before anything else is built past the Action, add one Tom card that replays ONE of the pilot's approved H3 Max clip jobs by the API with identical sources, prompt and seed (about 25 cents; the first paid run is Tom's tap, never yours). Compare the frames with the chat's clip (section 6 measures). Tom has seen a prompt do worse through an API than through the fal chat before, so if the replay is clearly worse, stop, say what differs, and leave the fal chat as the route. If it matches, finish the build, rewrite section 7 of claude/animation-studio.md (the API route replaces the fal chat for family moves; dated line in section 11) and make the batch 1 card (Suite Door Slide, Gate-Podium Mic Change, Million-Miler Widebody Flyover) use the new buttons. Never run a paid job yourself. Tests for the request file, the job order and skip rule, the board buttons and the Action with a stand-in fal server, like tools/art-library/artgen_test.py. Write the docs/CHANGES.md heading studioapi1 and run python3 tools/ship.py studioapi1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Tom (19:43): \"but what about the workflow and all the research we did? this process is still onerous\". The pilot showed about five hand-carried fal round trips for one move and proved fal takes pictures by repo link, so the fal chat no longer earns its cost in Tom's time. This card moves the port of animation-studio.md section 7 forward, gated on a 25 cent parity replay instead of a whole Vibe."
+    }
+   ]
   }
  ],
  "sessions": [
