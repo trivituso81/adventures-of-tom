@@ -8,6 +8,10 @@ Card c-bcc1 (Build Command Center, P0). Tom sent his BUILD COMMAND CENTER spec v
 - **Not changed.** No data file, no build record, no board logic. Tabs are unchanged until c-bcc2.
 - **Tests.** `python3 tools/buildlog_test.py` check B17 (32 assertions, portrait and landscape: header words, live, stale, offline and recovery, 10 s cadence and no read at 3 s, unchanged poll leaves the list alone, new build marked then cleared, no page reload, Unknown and Up to date phones, 44 px targets), all earlier checks pass; full `tools/smoke.py`; `tools/board_check.py`.
 
+## studiopilot1d (2026-12-04): the pilot's first pictures are checked; arms overhead is replaced by a two-handed shove
+
+Raw sources and docs only (full test skipped). fal made 4 pictures from one message; Claude fitted them (fal stretches 720x1280 to 768x1376), pasted back every unchanged part, and kept B (arms out), B_talk (only its mouth) and the HEAVY bag (only its tag) in art/raw/stage/. Tom on picture A: "The arms overhead pose is distorted ... its very weird looking." The move is now a shove: the bag drops onto the floor in front of him and he pushes it at the monster. One picture (A2) is redone. Record: claude/studio/batch-00-pilot.md.
+
 ## stdposes11b (2026-12-05): Rose's victory and her six revised moves, and Boppy's revised victory, are in the game
 
 Card c-stdposes11. Tom (12-04): "these should have rose's victory and boppy's revised victory", with Rose's six moves as see-through WebM. Same path as stdposes11 (the Battle Guide's cut of an uploaded video, `--unshadow`). Not seen on the phone yet.

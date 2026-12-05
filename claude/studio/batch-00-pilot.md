@@ -23,9 +23,9 @@ Timeline (seconds on the Battle Lab clock at 1x):
 | # | State | From | To | Sec | What plays | Game draws |
 |---|---|---|---|---|---|---|
 | 1 | Run in | | | 0 | none: he heaves from his home spot | |
-| 2 | Hoist (stance entry) | 0.00 | 0.60 | 0.60 | clip 1 Idle to A at 2.50x | the HEAVY bag drops from above the screen 0.30 to 0.60 onto his hands, squash, `thump` |
-| 2b | Hold A | 0.60 | 0.70 | 0.10 | clip 1 last frame (part pad) | bag held on his hands, drawn behind Tom |
-| 3 | Heave (action) | 0.70 | 1.20 | 0.50 | clip 2 A to B at 4.00x | release at clip 2's first moving frame (about 0.75): bag flies across to the target 0.75 to 1.30, arc, half a spin; hit at 1.30 (`timing.contact`): freeze 80 ms, knock 18 px, small shake, `thud`; bag falls to the floor in front of the monster and fades by 1.70 |
+| 2 | Brace (stance entry) | 0.00 | 0.60 | 0.60 | clip 1 Idle to A2 at 2.50x | the HEAVY bag drops from above the screen 0.30 to 0.60 onto the floor in front of him, squash, `thump`; his palms meet its back |
+| 2b | Hold A2 | 0.60 | 0.70 | 0.10 | clip 1 last frame (part pad) | bag standing in front of him, drawn in front of Tom |
+| 3 | Shove (action) | 0.70 | 1.20 | 0.50 | clip 2 A2 to B at 4.00x | release at clip 2's first moving frame (about 0.75): bag flies across to the target 0.75 to 1.30, arc, half a spin; hit at 1.30 (`timing.contact`): freeze 80 ms, knock 18 px, small shake, `thud`; bag falls to the floor in front of the monster and fades by 1.70 |
 | 4 | Spoken line | 1.20 | 4.35 | 3.15 | hold on B (clip 2's matted last frame); B and B_talk swapped while the line plays 1.45 to 4.05, ends closed | the line |
 | 5 | Recovery | 4.35 | 5.00 | 0.65 | clip 3 B to Idle at 2.31x | nothing |
 | 6 | Run home | | | 0 | none: he is home | |
@@ -37,7 +37,7 @@ Pictures (Nano Banana 2.1 edit, 1K, PNG, then the assistant's free fit and regio
 
 | Name | Edited from | Change, in words | Region pasted back from the source |
 |---|---|---|---|
-| studio-tom-ffs2-A | @Tom_Idle_Grey | Both arms raised, both hands together a hand's width above the top of his hair, palms flat and facing up, elbows bent and pointing out to the sides. Face, legs and feet unchanged. | everything below the belt, and the face from the eyebrows to the chin |
+| studio-tom-ffs2-A2 (A was arms overhead: redone 12-04, Tom: "very weird looking") | the anchor, by repo link | Both hands in front of his belly at waist height, palms forward toward the left edge, fingers spread, elbows bent close to his sides. Face, legs and feet unchanged. | Claude: everything but the arms, hands and shirt front |
 | studio-tom-ffs2-B | studio-tom-ffs2-A | Both arms stretched straight out in the direction he faces, at shoulder height, hands open, palms facing forward, fingers spread; upper body tipped forward a little from the waist. Face: eyebrows level, eyes open and looking straight ahead, lips closed in a straight line. Legs and feet unchanged. | everything below the belt |
 | studio-tom-ffs2-Btalk | studio-tom-ffs2-B | Mouth open in a relaxed oval, as if mid-word. Nothing else. | everything but the mouth |
 | studio-carryon-heavy | the roller on #808080, by repo link | The purple tag becomes a bright yellow luggage tag about twice the size, same spot, reading HEAVY in bold black capitals. | done by Claude, not fal (the bag never goes back to fal): every pixel outside the tag from the original, with the original's transparency |
@@ -156,7 +156,43 @@ Prompt: Replace the small purple luggage tag hanging from the top of the suitcas
 REPLY FORMAT: one line per job, in order: job number, file name, permanent link, model, settings, seed, prompt as sent, size made in pixels, charge. Then the total charge. Then any saved rule or account setting of yours that changed a job, or "none".
 ```
 
-Reply 2: (waiting)
+Reply 2 (Tom pasted it back 12-04 18:50, with a zip and two pictures he downloaded himself; not needed, Claude downloads the links): all 4 jobs ran once, no stop.
+
+| Job | File (as asked) | Link | Made | Charge |
+|---|---|---|---|---|
+| 1 | studio-tom-ffs2-A.png | https://v3b.fal.media/files/b/0ab5259b/NxzwTQlqM6DLFaUgs2Bwl_PJJuz7n3.png | 768x1376 | not reported |
+| 2 | studio-tom-ffs2-B.png | https://v3b.fal.media/files/b/0ab5259f/0Yz6OUC7fxwqalkvxx6mG_MLvD87CD.png | 768x1376 | not reported |
+| 3 | studio-tom-ffs2-Btalk.png | https://v3b.fal.media/files/b/0ab525a3/ola02KHCBRYHTpDKfK6TJ_Y3cIUP3n.png | 768x1376 | not reported |
+| 4 | studio-carryon-heavy.png | https://v3b.fal.media/files/b/0ab5259b/JOttwLzXFcXt8qEBZnLnM_IA6p5cvO.png | 768x1376 | not reported |
+
+Model google/nano-banana-2.1/edit, 1K, 9:16, PNG, seed 1 sent (the model does not report the seed used). Charges: the assistant cannot report Nano Banana charges (billed by tokens; they show only in fal billing). The two GitHub pictures were copied to fal storage before use. The zip's file names came back changed (`01-tom-picture-list-job1-ffs2-a.png`, `02-tom-picture-list-job4-carryon-heavy.png`, and only 2 of 4 pictures); the reply's own names were exact. All 4 links downloaded on the first try.
+
+Claude's checks:
+- Size: 768x1376 is a plain stretch of the 720x1280 input (matched on unchanged regions: x 1.0665 to 1.0695, y 1.075 to 1.0775, offset under 3 px), so the fit is a resize back to 720x1280.
+- B: feet on row 1102 (anchor 1101: inside 1 px), top 335 (anchor 333; the lean). Arms straight out toward the left edge at shoulder height, both palms forward, fingers spread, watch on the wristwatch arm; brows low and level, eyes looking ahead and to the left, lips closed, beard as the anchor. Legs laid over the anchor show no ghost; 10 to 14 percent of leg pixels differ by more than 30 levels (redrawn texture), so the anchor is pasted back from row 900 down with a 30-row blend: no seam in the 3x crop.
+- B_talk: the model also moved the eyes (the assistant saw it too) and redrew every pixel a little. Only the mouth is taken (an ellipse at x 327, y 541, 44 by 26 px, blended); 4,166 pixels differ from B, all in the mouth. Mouth open in an oval, upper teeth and tongue showing.
+- HEAVY bag: a big yellow tag tilted on the top corner of the shell, HEAVY in black capitals, readable. The rest of the bag was redrawn too (17,305 pixels differ), so only the tag box (rows 870 to 977, x 309 to 396) is taken from the edit; the rest and the transparency are the original's.
+- A: arms raised in an arch over his head, both hands meeting above the hair, arms longer than his body allows. Tom (18:50): "The arms overhead pose is distorted, i dont think his arms can reach. do we have to do this pose? its very weird looking." Verdict: redo, by a different pose, not a reworded one (the big caricature head leaves no room for arms overhead).
+
+Saved, fitted: `art/raw/stage/studio-tom-ffs2-B-t1.png`, `studio-tom-ffs2-Btalk-t1.png`, `studio-carryon-heavy-t1.png` (transparent).
+
+The plan change (Claude, after Tom's note; nothing paid is lost but A): the bag drops from above onto the floor in front of him (the overhead bin), his hands rest on its back at waist height, and he shoves it at the monster with both arms (B, already made). The bag leaves at the first frame the hands move, so it leads the hands the way a pushed thing does. Clip 1 becomes "brace" (idle to A2), same length and speed.
+
+### Step 2, redo message (sent to Tom 12-04, one copy block)
+
+```
+One picture to redo. This message is my OK to run it now, without asking again. Run it exactly once. Give it to me exactly as the model makes it: no resize, no fit, no copy back.
+
+Settings: Nano Banana 2.1 edit, 1K, 9:16, PNG, 1 image, seed 1. Picture only: no video, no background removal, no zip. Save the result to the library under its file name.
+
+JOB 5. File: studio-tom-ffs2-A2.png
+Source (public link, use it as the input picture): https://raw.githubusercontent.com/trivituso81/adventures-of-tom/main/art/raw/stage/studio-tom-idle-grey.png
+Prompt: Both hands raised in front of his belly at the height of his waist, palms facing forward toward the left edge of the picture, fingers spread, elbows bent and close to his sides, hands empty. The wristwatch stays on the wristwatch arm. His face, legs, feet and the flat grey background stay exactly as they are, with no shadow.
+
+REPLY FORMAT: one line: job number, file name, permanent link, model, settings, seed, prompt as sent, size made in pixels, charge. Then any saved rule or account setting of yours that changed the job, or "none".
+```
+
+Reply 3: (waiting)
 
 
 ## 3. Protocol numbers
