@@ -15872,9 +15872,9 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Wire Tom's Suite Door Slide (7 s)",
-   "next": "A session builds the 7 second move in the game from the files batch 1 left in the repo, tests it and hands you one play card. Nothing is paid.",
+   "next": "Built and pushed as suitedoor1: Suite Door Slide plays from batch 1's videos in six parts, exactly 7.00 s (open 1.30, line hold 1.50, slam 0.50, doors shut 2.10, slide back 0.90, open back 0.70). Tom's play card is the next step. Nothing was paid.",
    "created": "2026-12-04",
-   "changed": "2026-12-04",
+   "changed": "2026-12-05",
    "blocks": [],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukFwpYhriqXMHbkMesr",
@@ -15905,8 +15905,13 @@
     {
      "d": "2026-12-04",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Built by the suitedoor1 session: assembly of six parts, 7.000 s, tests suitedoor_test.py and suitedoor_pinhole_test.py (63 pictures, 0 pinhole pixels, 0 in the grey jeans), five seams at 0.967 overlap or better, frames of every state boundary looked at in portrait and landscape from the Battle Guide preview and a real fight. Hands Tom the card t-suitedoorplay."
     }
-   ]
+   ],
+   "after": "t-suitedoorplay"
   },
   {
    "id": "c-flightcancel1",
@@ -16234,6 +16239,26 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "t-suitedoorplay",
+   "title": "Play Suite Door Slide in the Battle Guide",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "where": "phone",
+   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says suitedoor1 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Suite Door Slide, press Whole move, Play at 1x. To see the doors, the ding and the DO NOT DISTURB sign, tap See it in a fight on the same page and use the move on Tom's turn. Look at: (1) the slam is the joke and must be quick: the doors should shut in half a second, not drift; (2) the line Go away. (computer voice until you record it) lands just before the doors close, with the mouth moving and ending closed; (3) his smug face while the doors stay shut for about two seconds; (4) the recovery: the slide back and the open back with no jump, ending on his idle; (5) the whole move feels like 7 seconds. Then tap All good, or Something is wrong and say which part.",
+   "blocks": [],
+   "fyi": true,
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created by the suitedoor1 session (card c-suitedoor1): Tom plays the new Suite Door Slide. Nothing waits on this card; flightcancel1 and milertransfer1 are separate moves."
+    }
+   ]
   }
  ],
  "sessions": [

@@ -1,30 +1,25 @@
 {
  "v": 1,
  "id": "move:suite_door_slide",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
-   "clip": "tom_suitedoor",
+   "clip": "tom_sds_slide",
    "motion": "give",
    "marks": {
-    "open": {
-     "pic": 7
-    },
     "close": {
-     "pic": 17
-    },
-    "nod": {
-     "pic": 21
+     "f": 0.8889
     }
-   }
+   },
+   "until": "tom_sds_slide"
   },
   "timing": {
    "contact": {
     "mark": "close"
    },
-   "budget": 4.5,
+   "budget": 7.0,
    "noHit": true,
-   "impactMs": 1800
+   "impactMs": 3244
   },
   "stage": {
    "steps": [
@@ -34,7 +29,7 @@
      "sfx": "ding"
     },
     {
-     "at": "nod",
+     "at": "close",
      "do": "words",
      "text": "DO NOT DISTURB",
      "where": "over:each_ally",
@@ -99,7 +94,215 @@
    {
     "fx": "setpiece_delta_one_pod_doors"
    }
-  ]
+  ],
+  "assembly": {
+   "assembling": true,
+   "budget": 7.0,
+   "parts": [
+    {
+     "id": "open",
+     "clip": "tom_sds_open",
+     "budget": 1.3,
+     "at": "home",
+     "marks": {
+      "go": {
+       "f": 0
+      }
+     },
+     "speed": 1.25,
+     "pad": 0,
+     "action": "His arms swing out wide to his sides, like opening a pair of doors."
+    },
+    {
+     "id": "talk",
+     "clip": "tom_sds_talk",
+     "budget": 1.5,
+     "at": "home",
+     "marks": {
+      "say": {
+       "f": 0.2
+      }
+     },
+     "pad": 0,
+     "lipsync": {
+      "line": "tom|Go away.",
+      "sec": 1.2,
+      "hold": 1.5,
+      "toggle": 0.1,
+      "windows": [
+       [
+        0.3,
+        0.52
+       ],
+       [
+        0.62,
+        0.78
+       ],
+       [
+        0.86,
+        1.18
+       ]
+      ]
+     },
+     "action": "He holds his arms out and says Go away. with a smug face: a 0.3 s beat, the line, a 0.3 s beat, mouth closed at the end."
+    },
+    {
+     "id": "slam",
+     "clip": "tom_sds_slide",
+     "budget": 0.5,
+     "at": "home",
+     "cut": {
+      "n": 30,
+      "lo": 0,
+      "hi": 17,
+      "parts": [
+       {
+        "from": 0,
+        "to": 29,
+        "speed": 1,
+        "hold": 0,
+        "name": "",
+        "del": false
+       }
+      ]
+     },
+     "marks": {
+      "go": {
+       "f": 0
+      },
+      "close": {
+       "f": 0.8889
+      }
+     },
+     "speed": 1.5,
+     "pad": 0,
+     "action": "Both hands slam together at his chest and his head tips in a nod."
+    },
+    {
+     "id": "shut",
+     "clip": "tom_sds_holdb",
+     "budget": 2.1,
+     "at": "home",
+     "marks": {
+      "go": {
+       "f": 0
+      }
+     },
+     "pad": 0,
+     "action": "He stands with his hands pressed together, smug, mouth closed, while the doors stay shut."
+    },
+    {
+     "id": "unslam",
+     "clip": "tom_sds_slide",
+     "budget": 0.9,
+     "at": "home",
+     "reverse": true,
+     "reuse": "slam",
+     "speed": 1.8055556,
+     "pad": 0,
+     "action": "The slam played backward from the held pose, hands apart and back to his arms out."
+    },
+    {
+     "id": "unopen",
+     "clip": "tom_sds_open",
+     "budget": 0.7,
+     "at": "home",
+     "reverse": true,
+     "reuse": "open",
+     "speed": 2.3214286,
+     "pad": 0,
+     "action": "The arms-out swing played backward, arms down to his standing pose."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0
+   },
+   "stage": {
+    "anchors": {
+     "sign": [
+      44,
+      95
+     ]
+    },
+    "steps": [
+     {
+      "at": "talk.say",
+      "do": "say",
+      "kind": "go_away"
+     },
+     {
+      "at": "slam.close",
+      "do": "status"
+     },
+     {
+      "at": "slam.close",
+      "do": "sfx",
+      "sfx": "ding"
+     },
+     {
+      "at": "slam.close",
+      "do": "words",
+      "text": "DO NOT DISTURB",
+      "where": "over:sign",
+      "size": 2,
+      "color": "#ffcf8a",
+      "hold": 1.2
+     }
+    ],
+    "lasting": [
+     {
+      "while": "suite_door",
+      "on": "carrier",
+      "do": "surround",
+      "asset": "tom/suitedoor",
+      "pair": true,
+      "enter": {
+       "at": "slam.go",
+       "dur": 0.45
+      },
+      "then": {
+       "beat": "intercept",
+       "do": "flash",
+       "on": "carrier",
+       "color": "#c9d8f0",
+       "dur": 0.25,
+       "also": [
+        {
+         "do": "words",
+         "text": "REDIRECTED TO TOM",
+         "where": "over:carrier",
+         "size": 2,
+         "hold": 1.1
+        },
+        {
+         "do": "shake",
+         "amp": 2,
+         "dur": 0.2
+        }
+       ]
+      },
+      "exit": {
+       "do": "surround",
+       "reverse": true,
+       "dur": 0.35
+      }
+     }
+    ],
+    "objects": {
+     "tom/suitedoor": {
+      "name": "Suite doors",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.55
+      },
+      "entry": "stage-tom-suitedoor",
+      "prompt": "tools/art-library/prompts/stage-tom-suitedoor-v1.txt"
+     }
+    }
+   }
+  }
  },
  "draft": null,
  "finished": null,
@@ -121,6 +324,12 @@
    "at": "2026-12-01T03:20:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-05T00:10:00-08:00",
+   "by": "claude",
+   "what": "c-suitedoor1: Suite Door Slide from the studio batch 1 files: six parts in exactly 7.00 s (open 1.30, the line hold 1.50, the slam 0.50, doors shut 2.10, recovery 0.90 + 0.70), Tom stays home; replaces the old single tom_suitedoor clip. Rules, numbers and id unchanged."
   }
  ]
 }
