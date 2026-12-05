@@ -16660,29 +16660,6 @@
    "done": "2026-12-05"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-05",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-05",
-   "changed": "2026-12-05"
-  },
-  {
    "id": "t-flightcancelstamp",
    "lane": "tom",
    "col": "up",
@@ -16715,6 +16692,29 @@
      "t": "Created by the flightcancel2a session (card c-flightcancel2): Tom said the effect at the boom looks amateur and needs a custom graphic. The move now slams one painted stamp there; the picture exists as an Art Library entry only. Nothing was generated or spent."
     }
    ]
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05"
   }
  ],
  "sessions": [
