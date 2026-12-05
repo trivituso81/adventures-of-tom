@@ -1,3 +1,7 @@
+## studioapi1 (2026-12-05): the studio's API route passed its parity check and is now the route for family moves
+
+Card c-studioapi1 (rescue session). Tom's one tap on t-studioparity1 made the pilot's shove clip through the API. I extracted frames from both it and the chat's clip: same 768x1344, 24 fps, 56 frames; feet stay planted; first frame is A2 and last is B; mouth closed, hands empty. The API shove starts about a quarter second earlier and its chest badge hides once he turns; neither changes the move. `claude/animation-studio.md` section 7 now makes the API the route (the fal chat is a fallback only) with a dated line in section 11, and the batch 1 card c-studiobatch1 uses the board buttons. Docs and board only: the full game test was skipped under the Battle Guide rule. Nothing paid by this session.
+
 ## studioapi1a (2026-12-04): the Animation Studio can run its fal steps itself from one board button, and the first thing it will run is a 16 cent parity replay of one pilot clip
 
 Card c-studioapi1 (Tom 12-04: "what about the workflow and all the research we did? this process is still onerous"). Built and tested, nothing paid and nothing run for real: the paid parity run is Tom's tap on the new card t-studioparity1. This is part a of the card; the rest (section 7 of the studio file, the batch 1 card) waits on what the parity replay shows.

@@ -14278,13 +14278,13 @@
    "id": "c-studioapi1",
    "tag": "studioapi1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Studio by the API: one tap per step, no copy and paste",
-   "next": "Built and tested as studioapi1a: the studio-gen Action, the request file and the board buttons. Waits for Tom's one tap on the parity card (t-studioparity1, about $0.16), which replays one pilot clip through the API. Then a new session compares it with the chat's clip and either makes the API the route (section 7, batch 1 card) or stops.",
+   "next": "Shipped: the parity replay matched the chat's clip, so the API is now the route for family moves (animation-studio.md section 7). Next card: c-studiobatch1.",
    "created": "2026-12-04",
-   "changed": "2026-12-04",
+   "changed": "2026-12-05",
    "blocks": [],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukCyY9HpB9ME83PcenL",
@@ -14329,6 +14329,10 @@
     {
      "d": "2026-12-04",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Parity judged by frames: API clip and the chat's clip have the same size, fps, 56 frames, feet planted, first frame A2, last frame B, mouth closed, hands empty; the API shove starts about a quarter second earlier. Matches, so section 7 was rewritten (API is the route), a dated line is in section 11, and batch 1 is card c-studiobatch1. Rescue outcome: finished."
     }
    ],
    "after": "t-studioparity1",
@@ -14339,7 +14343,8 @@
     "url": "https://claude.ai/code/cse_01RXeukCyY9HpB9ME83PcenL",
     "prev": "https://claude.ai/code/session_01RXeukHFUhqzc7sQTefUoio"
    },
-   "started_at": "2026-12-05T04:22:43+00:00"
+   "started_at": "2026-12-05T04:22:43+00:00",
+   "done": "2026-12-05"
   },
   {
    "id": "t-guardclips-paste",
@@ -14701,6 +14706,39 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "c-studiobatch1",
+   "tag": "studiobatch1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
+   "next": "A session writes one plan page for the three moves and asks you go or changes. Then you tap one button per step on a board card (pictures, clips, matte), and nothing is copied or pasted.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "chat": {
+    "url": "",
+    "opening": "made by c-studioapi1"
+   },
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Makes the three remaining Frequent Flier moves of batch 1 by the studio steps through the API: plan page, pictures, clips, matte, hand-off. Tom approves the plan and taps one button per step.",
+    "before": [
+     "Open a new conversation in this Project. Attach nothing: the files are in the repo."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the pilot proved the steps and the API route; this repeats them for three moves)",
+    "effort": "high (the plan and every frame check decide what is paid for next)",
+    "text": "Read CLAUDE.md, claude/animation-studio.md (all of it), docs/STUDIO_API.md, claude/studio/batch-00-pilot.md, then card c-studiobatch1 in data/board.json (history first). Your first push is the commit board: start c-studiobatch1. Batch 1 is Tom's Frequent Flier Skill 3 Suite Door Slide (suite_door_slide, 7.0 s, type 3), Skill 4 Gate-Podium Mic Change (gate_podium_mic_change, 7.0 s, type 3) and Capstone Million-Miler Widebody Flyover (tarmac_porsche_transfer, 1 s banner then 10 s, type 4), made by the API route (section 7: the fal chat is not used). Find each move's spoken line in data/lines.js; if one has none, propose one on the plan page in Tom's wording and never ship a line he has not worded. Steps. (1) Plan: one dense plan page for the three moves in the chat as section 5 lists it, checked against sections 2 to 4 and the length table; Tom replies go or names changes. (2) Pictures: write the batch's picture jobs into data/studio-requests.json (est and max from studiocheck.estimate), add a Tom card (ask setup, studio field, steps pictures, blocks this card's next part) with the button for Make the pictures, run python3 tools/art-library/studiogen.py --check, push. After Tom taps, pull with studiogen.py --pull --out a folder outside the repo, download every file, run the section 6 checks, send ONE contact sheet; redo only what Tom names, by raising the job's rev. (3) Clips: the same with the clips step, then one preview video per move at the planned speeds. (4) Matte: the same with the matte step, then decode, repair, make B and B_talk, run tools/movebench/pinhole_test.py. (5) Hand-off: sources in art/raw/clips/ named studio-(who)-(move)-(part)-t(n), the record claude/studio/batch-01.md, ledger rows in section 8, a dated line in section 11 for any setting changed, and one wiring card per move. Never run a paid job yourself and never run studiogen.py without --dry-run, --check or --pull; one seed per clip; two misses the same way is the stop-loss. Prompts follow section 3 and CLAUDE.md (clean, each thing once, only what should be seen). Cap for the batch about $4, shown on each card before the tap. This push is docs, board and raw sources: skip python3 tools/smoke.py unless you touched a file the game loads through index.html. Tests: python3 tools/art-library/studiogen_test.py, python3 tools/board_studio_test.py, python3 tools/board_check.py. Write the docs/CHANGES.md heading studiobatch1, rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py studiobatch1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Written by c-studioapi1: the parity replay matched, so section 7 of claude/animation-studio.md now makes the API the route and batch 1 uses the board buttons instead of fal chat pastes."
+    }
+   ]
   }
  ],
  "sessions": [

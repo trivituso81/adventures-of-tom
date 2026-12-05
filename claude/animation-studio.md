@@ -138,16 +138,16 @@ Measurements flag. They never fail a picture or a clip on their own, and nothing
 
 Rules for Claude's own words, from Gemini's failure: never repeat the assistant's summary as a finding; never say a slide, the small screen or the speed will hide a fault; never soften a verdict because the money is spent.
 
-## 7. The fal chat is a bridge. The Battle Guide is the destination.
+## 7. The API is the route. The fal chat is only a fallback.
 
-The Build tab of the Battle Guide (parts flow, approved 12-01) is the same idea inside the game: Plan, Pictures, Videos, Assemble, with the repo's own fal key, so no pasting at all. It is not ready for this method. It makes prop pictures only (no pose pictures, no chain, no region paste), keys magenta, has no Bria step, and its defaults are the 12-01 recipe (Wan 3.0 Prime, 5 s, 2K pictures, prompt expansion on), which this method replaced three days later.
+Decided 2026-12-05 (card c-studioapi1) after the parity replay (section 11): the same pictures, prompt and seed made through the API (H3 Max, 768P, prompt expansion off, first and last frame) gave a clip as good for the move as the chat's. Family moves are now made by the studio-gen Action (docs/STUDIO_API.md), one board button per step, price first, two taps, no copy and paste.
 
 | Rule | |
 |---|---|
-| Until the port | Family moves are made by section 5. The Build tab's Make buttons for a family move are not used: they would spend on the old recipe. Its Assemble, Timing and Effects tabs stay in use for retiming. |
-| When to port | When one whole Vibe (6 moves, all four types) made by this process has played in the game, and section 3 has not changed for two batches in a row. |
-| How | One card then: the settings of section 3 into `data/guide-defaults.json` and the worker (H3 Max, Bria, pose pictures, chain, region paste). Its first act is to replay one approved job by the API from its recorded settings and compare it with the clip the chat made (about 25 cents), because Tom's results in the chat have beaten the same prompt through an API before. |
-| Why not now | Three pipelines were built before their method was proven. The one this replaces cost about $130 for 3 usable clips of 126. |
+| The route | Section 5's steps stay, but the fal chat messages are replaced by `data/studio-requests.json` jobs and a studio card (Make the pictures, Make the clips, Cut out the clips). Claude downloads the results with `studiogen.py --pull` and checks them by section 6 exactly as before. Settings are the section 3 ones, fixed in `LOCKED` in `studiogen.py`. |
+| The fal chat | A fallback only, used when Tom asks for it. |
+| Money | Nothing is paid without Tom's tap on the card. A session never runs a paid job. A held or failed job is made again only by raising its `rev` (one change) and a new tap. |
+| The Battle Guide Build tab | Still not used for a family move: its Make buttons use the 12-01 recipe. Port its defaults only when one whole Vibe made by this route has played in the game and section 3 has not changed for two batches. |
 
 ## 8. The ledger
 
@@ -265,6 +265,8 @@ Not known. The pilot (c-studiopilot1) answers each one and writes the answer her
 - 2026-12-04, studiopilot1: what Tom said on Reserve Card Flex written in before the pilot planned: the talk hold, the fast draw and the grey jeans all read (section 9); the run in and home go from 0.35 and 0.25 s to 0.55 and 0.50 s (new row in section 3).
 
 - 2026-12-04, studioapi1a: the API route is built (docs/STUDIO_API.md: the `studio-gen` Action, `data/studio-requests.json`, a board button per step) but NOT yet the route. The fal chat stays the route until the parity replay of the pilot's shove clip (card t-studioparity1, about $0.16) is judged against the chat's clip; then c-studioapi1 rewrites section 7 or stops.
+
+- 2026-12-05, studioapi1: parity replay judged (job 1 of batch parity-h3 through the API against the pilot's chat clip `studio-tom-ffs2-shove-t1.mp4`). Both: 768x1344, 24 fps, 56 frames, 2.333 s; the feet stay on the same spot; the first frame is A2 and the last is B (mean pixel difference 5.6 and 5.1 on the API clip, 5.4 and 8.1 on the chat clip); mouth closed, hands empty; the shove tips the body forward into the same outstretched pose. Differences by eye: the API clip starts the shove about a quarter second earlier (turned by frame 14, the chat's by frame 21), and its chest badge is not visible once he turns while the chat's stays. Neither changes the move, so the API is the route (section 7 rewritten). Charged: about $0.19 booked (an estimate).
 
 ## 12. The order to start (12-04)
 
