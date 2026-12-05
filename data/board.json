@@ -16832,7 +16832,34 @@
      "d": "2026-12-04",
      "t": "Created: the animator's Tom clips (zip sent 12-04 20:26) show a beige ground patch between the feet."
     }
-   ]
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
+    "opening": "unknown"
+   }
+  },
+  {
+   "id": "b-board-tomguard",
+   "tag": "board-tomguard",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-04",
+   "theme": "Battle Animations",
+   "title": "Tom's guard stays his own upload; the animator's Tom clips have a beige ground patch",
+   "next": "Done: Tom's guard stays his own upload; the animator's Tom clips have a beige ground patch",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as board-tomguard. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04"
   }
  ],
  "sessions": [
@@ -16873,6 +16900,30 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
+   "title": "Put Tom's own Defend video in the game and remove the old Wan Tom videos",
+   "first": "2026-12-04T17:35:16-08:00",
+   "last": "2026-12-04T22:28:19-08:00",
+   "tags": [
+    "tomguardown1",
+    "board-guardnoshadow",
+    "guardpics1",
+    "guardclips1",
+    "guardclips2",
+    "guardrise1",
+    "board-tomguard"
+   ],
+   "cards": [
+    "c-tomguardown1",
+    "c-guardpics1",
+    "c-guardclips",
+    "c-guardclips2",
+    "c-guardrise1",
+    "t-tomguardshadow",
+    "b-board-tomguard"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
    "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
    "first": "2026-12-04T21:02:15-08:00",
@@ -16902,27 +16953,6 @@
    ],
    "cards": [
     "c-v12bonds"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
-   "title": "Put Tom's own Defend video in the game and remove the old Wan Tom videos",
-   "first": "2026-12-04T17:35:16-08:00",
-   "last": "2026-12-04T22:23:57-08:00",
-   "tags": [
-    "tomguardown1",
-    "board-guardnoshadow",
-    "guardpics1",
-    "guardclips1",
-    "guardclips2",
-    "guardrise1"
-   ],
-   "cards": [
-    "c-tomguardown1",
-    "c-guardpics1",
-    "c-guardclips",
-    "c-guardclips2",
-    "c-guardrise1"
    ]
   },
   {
@@ -23156,8 +23186,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "82a059e3f6bceca97335d3ba7b88d759ae72ac6d",
- "synced_at": "2026-12-05T06:26:57+00:00",
+ "synced": "87066194e2c6831ee0bd05af32c846bb1cbefa4a",
+ "synced_at": "2026-12-05T06:28:34+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
