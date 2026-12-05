@@ -15973,7 +15973,7 @@
    "id": "c-flightcancel1",
    "tag": "flightcancel1",
    "lane": "claude",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle Animations",
    "night": false,
    "title": "Wire Tom's Flight Canceled (7 s)",
@@ -16029,10 +16029,13 @@
     {
      "d": "2026-12-05",
      "t": "Ended without shipping: a session claimed this card to finish it, but the podium and the CANCELED board are made and not yet approved (Art Library status draft, pictures on branch artgen), and the rule is that stage props are baked only once Tom approves them (CLAUDE.md, Images only in the Art Library). Moved to Queued behind t-flightcancelart; nothing was built or changed in the game, nothing was spent."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Unblocked: Generate the podium and the CANCELED board is done."
     }
    ],
-   "after": "t-flightcancelplay",
-   "waiting_on": "tom"
+   "after": "t-flightcancelplay"
   },
   {
    "id": "c-milertransfer1",
@@ -23052,8 +23055,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "082909f40183c55a57fb0c820d26cfef8c6cc850",
- "synced_at": "2026-12-05T08:59:11+00:00",
+ "synced": "5d33bb932c4c31e57f315559e3c30b5ece5afb73",
+ "synced_at": "2026-12-05T09:00:06+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
