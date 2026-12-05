@@ -14598,6 +14598,35 @@
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47478261027",
      "n": 1,
      "est": 0.16
+    },
+    "jobs": {
+     "1": {
+      "n": 1,
+      "name": "studio-tom-ffs2-shove-api-t1",
+      "step": "clips",
+      "rev": 1,
+      "state": "done",
+      "url": "https://v3b.fal.media/files/b/0ab52826/5-QLnGVLMWSpwCZk4PNzl_minimax-h3.mp4",
+      "file": "results/parity-h3/studio-tom-ffs2-shove-api-t1.mp4",
+      "endpoint": "minimax/h3-max/image-to-video",
+      "settings": {
+       "resolution": "768P",
+       "prompt_expansion_mode": "disabled",
+       "duration": 2.0,
+       "seed": 1
+      },
+      "seed": 1,
+      "charge": 0.1866,
+      "charge_basis": "estimate, $0.08: the higher of the planned unit price and fal's own ($0.08) times 2.333 s. fal reports no charge; fal billing has the real one.",
+      "secs": 2.333,
+      "w": 768,
+      "h": 1344,
+      "fps": 24.0,
+      "frames": 56,
+      "why": "",
+      "at": "2026-12-05T04:22:26Z",
+      "charged": true
+     }
     }
    },
    "history": [
