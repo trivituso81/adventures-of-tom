@@ -23597,19 +23597,6 @@
     "c-artgen3",
     "c-wanch2"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukE3J9WH3dkmZ5gP2bv",
-   "title": "Battle system: the bonus chapter on the new battle",
-   "first": "2026-11-21T14:50:19-08:00",
-   "last": "2026-11-21T18:58:06-08:00",
-   "tags": [
-    "b3s18bonusa",
-    "b3s18bonus"
-   ],
-   "cards": [
-    "c-b3s18bonus"
-   ]
   }
  ],
  "seen": {
@@ -23759,8 +23746,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "e3a42b633a6520e1941cf2f7eaa2cc8fa2e9358a",
- "synced_at": "2026-12-05T18:55:35+00:00",
+ "synced": "2f9d40fcd791ce4b99ca22244f19089774538cbc",
+ "synced_at": "2026-12-05T18:58:22+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
