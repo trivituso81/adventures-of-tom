@@ -14092,29 +14092,6 @@
    "changed": "2026-12-04"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-04",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-04",
-   "changed": "2026-12-04"
-  },
-  {
    "id": "c-ilan-kit",
    "tag": "ilankit1",
    "lane": "claude",
@@ -14197,6 +14174,29 @@
     {
      "d": "2026-12-04",
      "t": "Shipped as board-kits. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04"
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "voice-gen asked for a person."
     }
    ],
    "blocks": [],
@@ -20420,16 +20420,6 @@
    "cards": [
     "c-qa-coh01"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFuf5FG3gcgaezmc8d",
-   "title": "Speaker names switch from capitals mid-scene",
-   "first": "2026-11-21T03:29:03Z",
-   "last": "2026-11-21T03:29:03Z",
-   "tags": [],
-   "cards": [
-    "c-qa-txt03"
-   ]
   }
  ],
  "seen": {
@@ -20571,8 +20561,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "68727099742ab132ae035329b061b1783598a563",
- "synced_at": "2026-12-05T03:29:00+00:00",
+ "synced": "f6ad389aa5b597d460f2b0b53182059c4a73bef7",
+ "synced_at": "2026-12-05T03:29:13+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
