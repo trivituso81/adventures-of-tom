@@ -12786,9 +12786,9 @@
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-04",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukGSbuH9Ah4HLKzJJKx",
     "opening": "\"i approve full repo access to you: attached are all new battle animations for all playable characters and 2 new playable characters Bobby and Ilan\""
    },
    "history": [
@@ -12796,6 +12796,10 @@
      "d": "2026-12-05",
      "t": "Made from Tom's message: he does not want to upload each standard animation in Battle Guide himself. Zips: battle-moves-66-clips and victory-transparent-webm.",
      "at": "2026-12-05T01:31:37.000Z"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -12821,6 +12825,16 @@
    "cards": [
     "c-v12overpep",
     "c-v12ledger"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGSbuH9Ah4HLKzJJKx",
+   "title": "Install the new standard battle clips for all characters",
+   "first": "2026-12-04T17:31:43-08:00",
+   "last": "2026-12-04T17:31:43-08:00",
+   "tags": [],
+   "cards": [
+    "c-stdposes11"
    ]
   },
   {
@@ -18961,26 +18975,6 @@
    "cards": [
     "c-hollowtrail2"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFFqEDYbBtHjdbx79a",
-   "title": "Look at the two START tasks that still do not push",
-   "first": "2026-11-21T01:25:50Z",
-   "last": "2026-11-21T01:26:45Z",
-   "tags": [],
-   "cards": [
-    "t-startfix-look"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHAU5Y8sJKKLvA88b8",
-   "title": "Look at the two START tasks that still do not push",
-   "first": "2026-11-21T01:26:04Z",
-   "last": "2026-11-21T01:26:04Z",
-   "tags": [],
-   "cards": [
-    "t-startfix-look"
-   ]
   }
  ],
  "seen": {
@@ -19122,8 +19116,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "17d6bfac698ca4c6c64d8d23c78f73450cff5181",
- "synced_at": "2026-12-05T01:22:26+00:00",
+ "synced": "ebc127c8903c5ceece1910390811e377274c4626",
+ "synced_at": "2026-12-05T01:32:33+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
