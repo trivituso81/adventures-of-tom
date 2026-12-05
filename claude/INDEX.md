@@ -212,15 +212,15 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 |---|---|---|
 | build-command-center/00-product-spec.md | Build Command Center: product spec v1.0 (canonical, from Tom via ChatGPT, 2026-12-04) | 2026-12-04 |
 | build-command-center/01-architecture.md | Build Command Center: architecture and decisions (technical architect pass, 2026-12-04, build bcc1) | 2026-12-04 |
-| build-command-center/02-shared-invariants.md | Build Command Center: shared invariants (apply to every package) |  |
+| build-command-center/02-shared-invariants.md | Build Command Center: shared invariants (apply to every package) | 2026-12-05 |
 | build-command-center/10-live-status.md | Package P0 (card c-bcc1, build bcc1): live and this-phone header, sync, honest states. BUILT 2026-12-04 | 2026-12-04 |
-| build-command-center/20-overview.md | Package P1 (card c-bcc2, build bcc2): navigation, shared counts, Overview |  |
-| build-command-center/30-pipeline.md | Package P2a (card c-bcc3, build bcc3): Pipeline |  |
-| build-command-center/40-testing-inbox.md | Package P2b (card c-bcc4, build bcc4): My Tests inbox |  |
-| build-command-center/50-history.md | Package P3a (card c-bcc5, build bcc5): History |  |
-| build-command-center/60-build-details.md | Package P3b (card c-bcc6, build bcc6): build details |  |
-| build-command-center/70-visual-polish.md | Package P4 (card c-bcc7, build bcc7): visual system, responsive polish, regression pass |  |
-| build-command-center/90-integration-tests.md | Build Command Center: integration checks (the spec's acceptance criteria, mapped to tests) |  |
+| build-command-center/20-overview.md | Package P1 (card c-bcc2, build bcc2): navigation, shared counts, Overview | 2026-12-05 |
+| build-command-center/30-pipeline.md | Package P2a (card c-bcc3, build bcc3): Pipeline | 2026-12-05 |
+| build-command-center/40-testing-inbox.md | Package P2b (card c-bcc4, build bcc4): My Tests inbox | 2026-12-05 |
+| build-command-center/50-history.md | Package P3a (card c-bcc5, build bcc5): History | 2026-12-05 |
+| build-command-center/60-build-details.md | Package P3b (card c-bcc6, build bcc6): build details | 2026-12-05 |
+| build-command-center/70-visual-polish.md | Package P4 (card c-bcc7, build bcc7): visual system, responsive polish, regression pass | 2026-12-05 |
+| build-command-center/90-integration-tests.md | Build Command Center: integration checks (the spec's acceptance criteria, mapped to tests) | 2026-12-05 |
 
 ## canon
 

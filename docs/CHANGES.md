@@ -1,3 +1,6 @@
+## board-kits (2026-12-05): Ilan and Bobby each get their own kit design card, and their facts are written down
+
+Cards c-ilan-kit and c-bobby-kit (Opus 5.5, effort high, one conversation each, Ilan first so Bobby's session can check its themes). Tom (12-04 19:19): both are optional recruits, Ilan 5'8 and Bobby 5'10, photos not needed because their standard battle clips are saved, "they should each get their own design session", with their jobs and personalities. The card t-stdposes11-ask is retired (answered; Cast stays by default). Facts are in claude/canon-addendum.md (also written to the Project) and claude/next-addendum-ilan.md. Board and docs only: nothing in the game changed, nothing was run that costs money, and the full game test was skipped under the Battle Guide and board rule.
 ## board-guardnoshadow (2026-12-04): board only, a card to ask the animator for guard clips with no ground shadow
 
 Tom's new batch of 10 guard clips has a beige ground smear under the feet. Three automatic cleanups failed on the pale shoes (same color as the smear), so nothing was baked. Card t-guardnoshadow.

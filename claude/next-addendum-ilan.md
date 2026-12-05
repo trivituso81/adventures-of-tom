@@ -69,3 +69,7 @@ Push per next.md, bump ART_V and tags, CHANGES entry. Final line to Tom: where S
 - Painted look only; banned words (16-bit, 32-bit, SNES, Final Fantasy, pixel art, retro, sprite) never appear; FLINCH, TIRED, NAP, not hurt or KO; no left or right words.
 - Also write the kit data (B8_KITS `ilan` real moves, replace the placeholder) only after Tom approves the sheets; install the approved sheets like TNB (claude/next-addendum-tnb-install.md). Say the Generate cost to Tom BEFORE he presses: one press per sheet.
 - "rt library" in Tom's message is read as the Art Library.
+
+## Update 2026-12-04 19:19 (Tom): facts and who does what
+- Height 5'8 and personality are now known (claude/canon-addendum.md, section "Ilan and Bobby"); his standard battle clips are saved as art/raw/clips/std-ilan-*. Still missing for the install: his walk sheet, hero picture and portrait (make them in the Art Library per docs/CHARACTER_PIPELINE.md; no photos needed, Tom's word).
+- His kit is designed first, in its own session (card c-ilan-kit, claude/ilan-kit-spec.md). The temporary placeholder kit in A1 is not needed once that spec exists: install the real kit.
