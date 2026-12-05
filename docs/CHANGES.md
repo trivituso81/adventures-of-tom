@@ -1,3 +1,10 @@
+## 2026-12-05 (1): Art Library bake, stage-tom-podium, stage-tom-splitflap (`artbake1835`, made by the art-bake Action)
+
+- Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
+- stage-tom-podium: stage object `tom/podium` baked from art/raw/props/stage-tom-podium-v1.png. tom/podium prop pictures 1 box px 152 384 sheet (154, 386) in memory mb 0.24 kb 12
+- stage-tom-splitflap: stage object `tom/splitflap` baked from art/raw/props/stage-tom-splitflap-v1.png. tom/splitflap prop pictures 1 box px 384 237 sheet (386, 239) in memory mb 0.37 kb 14
+- Not seen on the phone yet. If something is stale, press RELOAD on the title screen first.
+
 ## flightcancel1b (2026-12-05): the podium and the CANCELED board for Flight Canceled are approved and go to the art-bake Action
 
 Card c-flightcancel1, part b. Tom (12-05 00:59): "i approved them", after he tapped All good on t-flightcancelart; the Library had no saved approval (both entries were still draft on main), so this push records it the way the Library does (`art/raw/props/stage-tom-podium-v1.png` and `stage-tom-splitflap-v1.png` from branch artgen, status approved, a versions record with the QA result 15 of 15 and 14 of 15). I looked at both pictures first: the board spells CANCELED exactly, the podium has the blue screen and the silver microphone. Nothing was generated or spent. The push touches `art/raw/`, which starts art-bake to bake them to `data/stage/` (keys `tom/podium` and `tom/splitflap`); the last part, flightcancel1, looks at the move with the real pictures and ships.
