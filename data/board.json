@@ -137,7 +137,7 @@
    "id": "c-bcc2",
    "tag": "bcc2",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Game Shell",
    "night": false,
    "title": "Build Command Center: tabs, shared counts, Overview",
@@ -150,7 +150,7 @@
    "changed": "2026-12-04",
    "chat": {
     "url": "",
-    "opening": "created by c-bcc1"
+    "opening": "pasted by Tom from the board"
    },
    "history": [
     {
@@ -160,6 +160,11 @@
     {
      "d": "2026-12-04",
      "t": "Unblocked: Build Command Center: plan and live status header is done."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom copied the prompt to paste it into a new conversation.",
+     "at": "2026-12-05T03:03:20.419Z"
     }
    ],
    "prompt": {
