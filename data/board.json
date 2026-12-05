@@ -58,6 +58,39 @@
  ],
  "cards": [
   {
+   "id": "c-cardlinkrule",
+   "tag": "cardlinkrule",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Project Ops",
+   "night": false,
+   "title": "Every reply links the card it names",
+   "next": "In progress: writes Tom's standing rule (every reply in this Project that names a board card includes its direct link) into CLAUDE.md and claude/handoff-rules.md, and its Project mirror.",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukEuPR98ypqEKdLFLJ2",
+    "opening": "\"do cards have a direct link? if not they need to. and then all future responses ... should have a direct link to the card refrenced ALWAYS\""
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Tom: \"do cards have a direct link? if not they need to. and then all future responses that you do whever in this proejct should have a direct link to the card refrenced ALWAYS\". Cards already open from board.html?card=<id> (builds2); this card makes quoting that link a standing rule."
+    }
+   ],
+   "prompt": {
+    "what": "Writes the standing rule that every reply naming a board card carries that card's direct link.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the text is written, a docs push)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md and claude/handoff-rules.md, then card c-cardlinkrule in data/board.json. Your first push is the commit board: start c-cardlinkrule. Add the card-link rule to both files, ship as cardlinkrule. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
    "id": "c-bcc1",
    "tag": "bcc1",
    "lane": "claude",
