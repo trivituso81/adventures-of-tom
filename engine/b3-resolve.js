@@ -151,7 +151,7 @@ function b3Hurt(F,c,t,dmg,info) {
   let left=dmg,soak=0; const broke=[];
   b3ClaySizzle(F,c,t,info);   // a Sizzle hit fires a stone clay shield first
   const glazed=[];
-  for(const sh of (info&&info.pierce?[]:t.shields)) { if(left<=0) break; const pw=b3ShieldPower(sh,info),a=Math.min(sh.amt*pw,left); sh.amt-=a/pw; left-=a; soak+=a; if(sh.glaze) glazed.push([sh,a]); if(sh.amt<=1e-9) { sh.amt=0; broke.push(sh); } }
+  for(const sh of (info&&info.pierce?[]:t.shields)) { if(left<=0) break; const pw=b3ShieldPower(sh,info),a=Math.min(sh.amt*pw,left); sh.amt-=a/pw; left-=a; soak+=a; if(sh.glaze||sh.reflect) glazed.push([sh,a]); if(sh.amt<=1e-9) { sh.amt=0; broke.push(sh); } }
   if(broke.length) t.shields=t.shields.filter(sh=>sh.amt>0);
   // A status with the `survive` flag (the Ward's jacket) keeps its carrier at 1 HP the first time a hit would knock them out, then is spent.
   let held=null,gold=null;
@@ -280,6 +280,7 @@ function b3Hit(F,c,t,per,flavors,e,single) {
   if(a.side==='foe'&&t.side==='party'&&c.tags&&c.tags.includes('ground_sweep')&&b3HasFlag(t,'airborne')) { B.push({t:'miss',src:a.key,tgt:t.key,why:'airborne',g:c.g}); return; }
   // Upside-Down Pilot Wings (a `pierce` mod) or a pierce effect: the hit ignores Evasion, shields and a Guard Stance.
   const pierce=!!(e&&e.pierce)||b3Sum(a,'pierce',{F,c,a,t,fl:flavors[0]})>0;
+  const guardless=pierce||!!(e&&e.ignoreGuard);   // v12bondsb: `ignoreGuard` ignores shields and a Guard Stance only; Evasion still counts (Rose and Justin's rider)
   // Gold-Star Sticker (`trueAim`): the carrier's hits ignore accuracy penalties and Evasion. A Blind still makes the next single-target hit miss.
   const ta=b3HasFlag(a,'trueAim');
   const mc=ta?0:b3MissChance(a); if(mc>0&&b3Rand(F)<mc) { B.push({t:'miss',src:a.key,tgt:t.key,why:'acc',g:c.g}); return; }
@@ -316,7 +317,7 @@ function b3Hit(F,c,t,per,flavors,e,single) {
       else if(b3Cond(F,c,e.bonus,t)) bonus.skill=e.bonus.add*(e.bonus.grow?(c.hitNo||0)+1:1); }
     const pv=b3Peeves(t).includes(fl),rs=t.resists.includes(fl)&&!b3HasFlag(t,'resistStep');   // stage 19: Breaking Exclusive lowers a resistance one step (it becomes neutral)
     // What this hit is, for the mods that only count on some hits (a Quirk's `when`, a rider like Spit Shine): b3Mods in engine/b3-core.js.
-    const mx={F,c,a,t,fl,pierce};
+    const mx={F,c,a,t,fl,pierce:guardless};
     let dmg=(c.comboAtk!=null?c.comboAtk:b3Stat(a,'atk'))*per*100/(100+b3Stat(t,'def'))*b3OutMult(a,bonus,mx)*(pv?B3_RULES.peeve+b3Sum(a,'peeveAdd'):1)*(rs?B3_RULES.resist:1)*(crit?B3_RULES.crit.dmg*(1+b3Sum(a,'critDmg',mx)):1)*b3TakenMult(t,red,mx);
     if(single&&fl==='clobber'&&b3EffRow(F,t)==='back') dmg*=1-B3_RULES.backRowClobber;
     if(t.side==='party') dmg*=F.mods.taken;
@@ -333,7 +334,7 @@ function b3Hit(F,c,t,per,flavors,e,single) {
       b3Fire(F,'detonation',{src:a,tgt:t,id:det.id,g:c.g,c},B);
       det=every?b3FindDetonation(t,fl,a):null;
     }
-    const hu=b3Hurt(F,c,t,dmg,Object.assign({src:a.key,flavor:fl,crit,peeve:pv,resist:rs},pierce?{pierce:true}:null));
+    const hu=b3Hurt(F,c,t,dmg,Object.assign({src:a.key,flavor:fl,crit,peeve:pv,resist:rs},guardless?{pierce:true}:null));
     b3RuckusMix(F,c,a,t,fl,pv||!!c.detonated[t.key]);
     if(!c.hit.includes(t)) c.hit.push(t);
     if(t.dmgLog&&a.side==='party'&&!F.preview) t.dmgLog[fl]=(t.dmgLog[fl]||0)+dmg;   // the Censor reads this at the next round divider
@@ -401,10 +402,11 @@ function b3DamageOp(F,c,e) {
 function b3Act(F,u,skillId,optKey) {
   const G=F.grant&&F.grant.key===u.key?F.grant:null;
   if(F.grant&&!G) F.grant=null;   // someone else is acting: the door is closed
-  const S=b3ForkFor(u,b3SkillBy(skillId));   // v12ledger: the Skill with this unit's fork path on
+  let S=b3ForkFor(u,b3SkillBy(skillId));   // v12ledger: the Skill with this unit's fork path on
   if(!S) return {ok:false,why:'That move is not built yet.'};
   if(S.over) { const why=b3OverWhy(F,u,B3_SKILLS[S.overOf]); if(why) return {ok:false,why}; }   // v12overpep: Overpep is open, paid for and has someone to hit
   if(G&&!b3GrantSkills(F,u,G).includes(S)) return {ok:false,why:'That is not a Skill '+u.name+' can take for free right now.'};
+  if(G&&G.hits) S=Object.assign({},S,{hits:Math.min(b3HitsOf(u,S),G.hits),hitsBy:null});   // v12bondsb: a granted follow-up that hits at most G.hits times (Rose and Amy's rider)
   const can=b3CanUse(F,u,S);
   if(!can.ok) return {ok:false,why:can.why};
   const O=b3Options(F,u,S).find(o=>o.key===optKey);

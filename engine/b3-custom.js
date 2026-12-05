@@ -178,14 +178,16 @@ const b3ShieldPower=(sh,info)=>sh.clay&&sh.stone&&info&&info.flavor==='clobber'?
 // What a Fired Glaze shield throws back: a share of what it soaked from a monster's hit.
 function b3GlazeReflect(F,c,t,sh,soaked,info) {
   const a=c&&c.actor;
-  if(!sh.glaze||soaked<=0||(info&&info.reflect)||!a||a.side===t.side||!b3Alive(a)) return;
-  const dmg=Math.max(1,Math.round(soaked*sh.glaze));
-  b3Hurt(F,c,a,dmg,{src:t.key,flavor:'sizzle',reflect:true});
+  const share=sh.glaze||sh.reflect;
+  if(!share||soaked<=0||(info&&info.reflect)||!a||a.side===t.side||!b3Alive(a)) return;
+  const dmg=Math.max(1,Math.round(soaked*share));
+  b3Hurt(F,c,a,dmg,sh.glaze?{src:t.key,flavor:'sizzle',reflect:true}:{src:t.key,reflect:true});   // v12bondsb: a Tag Team's reflective shield (pair 13) throws back plain damage
 }
 // The row a shield shows in the full list.
 function b3ShieldRow(sh,left) {
   const row={name:'Shield',short:'SHIELD',color:'#9fd0ff',kind:'buff',left,desc:'Soaks the next '+Math.round(sh.amt)+' damage before HP.'};
-  if(sh.glaze) Object.assign(row,{name:'Fired Glaze',short:'GLAZE',color:'#ffb38a',desc:'A fired clay shield: soaks the next '+Math.round(sh.amt)+' damage, and throws '+Math.round(sh.glaze*100)+'% of what it soaks back at the monster.'});
+  if(sh.reflect) Object.assign(row,{name:'Reflective Shield',short:'REFLECT',color:'#9fd0ff',desc:'Soaks the next '+Math.round(sh.amt)+' damage, and throws '+Math.round(sh.reflect*100)+'% of what it soaks back at the monster.'});
+  else if(sh.glaze) Object.assign(row,{name:'Fired Glaze',short:'GLAZE',color:'#ffb38a',desc:'A fired clay shield: soaks the next '+Math.round(sh.amt)+' damage, and throws '+Math.round(sh.glaze*100)+'% of what it soaks back at the monster.'});
   else if(sh.clay) Object.assign(row,{name:'Clay Shield',short:'CLAY',color:'#d9a47a',desc:'A clay shield: soaks the next '+Math.round(sh.amt)+' damage'+(sh.stone?', and 20% more of any Clobber hit':'')+'. A Sizzle hit or Three-AM Kiln Firing fires it into Fired Glaze.'});
   return row;
 }

@@ -19,6 +19,8 @@ function b3ActOk(F,e,A) {
   const W=A.when||{};
   // Classroom Lights-Out Reset (`noAoe`): for a while it cannot use an act that reaches every family member.
   if(b3HasFlag(e,'noAoe')&&(A.hits==='all'||A.tags.includes('aoe'))) return false;
+  // v12bondsb, Locked Down (`noCharge`): for a while it cannot start a charge-up.
+  if(b3HasFlag(e,'noCharge')&&A.tags.includes('charge_up')) return false;
   // Flag on the Play (`noBuff`): for a while it cannot use an act that puts a buff on its side.
   if(b3HasFlag(e,'noBuff')&&(A.effects||[]).some(x=>(x.op==='status'||x.op==='prime')&&x.id&&B3_STATUS[x.id]&&B3_STATUS[x.id].kind==='buff')) return false;
   if(W.stripped&&!e.stripped[W.stripped]) return false;

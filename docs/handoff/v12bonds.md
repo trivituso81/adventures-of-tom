@@ -105,3 +105,38 @@ Browser tests ran one at a time. "Before" means the commit before this build (`5
 
 - `python3 tools/b3_test.py s6` and `s16`: fail on `50bdb2b` the same way (the test finds no Combo row in the list; I did not find out why, the move list changed in Stages C and before). I updated their asserts to the new titles anyway so they are right when the selectors are fixed.
 - `python3 tools/battle_guide_test.py`: crashes at line 953 (`#list .row.plan >> text=Collector`, timeout) and prints two "generator:" lines, the same 308 checks passing on `50bdb2b`. The Battle Guide's own text for the Combo rule was updated (`R.combo.*`); that change is read by the page and is not covered by a passing test.
+
+## Part b (`v12bondsb`): the 45 Tag Team riders
+
+| Item | State |
+|---|---|
+| The riders | `data/b3-bond-fx.js` `B3_BOND_FX[<pair no>].rider.effects`: the effect list of each pair's rider, in the order the spec prints it. `b3BondFx` (engine/b3-bond.js) runs it on the monster a Tag Team hit, after both halves, at Bond II and III. Bond I has no rider. |
+| Bond III | The rider is the same as Bond II. The only Bond III extra is the 1 Pep back to both partners (the Tag Team table row of the spec). "Half again as big" is read as an Aura rule and is built in part c. |
+| New ops and selectors | `engine/b3-bond-ops.js`: ops `lock`, `breakShields`, `pullBehind`, `bondSplash`; selectors `lowest2Allies`, `mostDebuffedAlly`, `targetBack`, `chosenAlly`. Small changes to existing rules: `ruckus` takes `why`, `shield` takes `reflect`, the damage op takes `ignoreGuard`, a granted action takes `hits`, a monster can carry `noCharge`. |
+| Statuses | 11 generated `bd_<stat>_<d or u><percent>` statuses (a stat moved by that percent, 2 turns unless the effect names a number) and five by hand: `bd_nododge`, `bd_lock`, `bd_nocharge`, `bd_pepmark`, `bd_crit`. All have a short pill name. |
+| Checks | `tools/b3-check-v12h.js` section 6: every rider in a real Tag Team at Bond II in both orders against the same fight without the rider, Bond I equals no rider, Bond III equals Bond II, every printed number is found in the effects, only pairs 2 and 10 add gauge, the reflective shield (13), Rose's 1-hit follow-up (22), the `noInterrupt` wind-up (45). `tools/b3_bonds_test.py` Part E: the riders on screen in a Lab fight. |
+| Not built in part b | The 45 auras (part c) and the Milestone card. No clip was built, wired or reviewed. No line was added. No monster number moved. |
+
+## My calls (part b), where the spec prints no number or no target
+
+| Pair | Call | Why |
+|---|---|---|
+| all | A rider "crack N% Defense (2t)" (4, 23, 43) is a 2-turn Defense debuff of N%; pair 34's "permanently cracks 10% base Def (1/foe)" is the game's own `crack` op, once per monster (`once:'bond34'`). | The spec writes "(2t)" for one and "permanently" for the other. |
+| all | A debuff or buff with no length printed lasts 2 turns; "Dazzled", "Toasty", "Drenched" are applied the way the game applies them (a Prime), with the length printed where there is one. | Matches the statuses' own default and the spec's "(2t)" wherever it prints a length. |
+| 1, 7, 14, 36, 37, 39, 40 | A "pull N ticks forward" on the turn bar is held until the end of the combo's own turn (`next:true`). | Otherwise the spender's own turn end puts the pulled unit back. |
+| 1 | "The next ally who hits that foe" is a Pep Mark on the monster, taken by the first family hit, lasting 3 rounds. | The spec prints no length; 3 rounds is the length the spec gives on/off effects at Bond III. |
+| 4 | "Tom or Boppy" is whichever of the two spent the combo; the lock ends after 2 turns. | A Tag Team has no pick. |
+| 9 | "Reveals/locks enemy target" is the game's `foresee`: the monster says who it will aim at and keeps to it. | The existing op does exactly that. |
+| 10 | "2 extra Clobber/Razzle bounces" are two splashes of 25% of what the Tag Team dealt, one Clobber and one Razzle, each on a monster the dice pick; 25% is my number. | The spec prints no share. |
+| 15 | "Chosen ally" is the family member outside the pair who is furthest back on the turn bar; they are pulled to just behind the partner due next. | A Tag Team has no pick. |
+| 17 | The 40% splash to the Enemy Row is in the Set-Up partner's Basic flavor, on the other monsters of the row. | The spec prints the share, not the flavor. |
+| 22 | Rose's follow-up is a free Basic of hers that hits once (her Basic hits twice; the grant clamps it). | "1-hit follow-up". |
+| 29 | "Frames 20% shields on Front allies" is read as "grants 20% Max HP shields". | I took "frames" for "grants". |
+| 33 | "Locks its charge_up or AoE (1t)" is a 1-turn status: the monster cannot start a charge-up and cannot attack the whole family. | The status carries `noCharge` and `noAoe`. |
+| 13 | A reflective shield throws 30% of what it soaks back at the attacker as plain damage. | The spec prints 30% reflect and no flavor. |
+| 16 | "Guarantees Grace's next Crit" is a status that makes her next hit a sure crit, 2 turns at most. | The spec prints no length. |
+| 23 | "Ignores shields/Guard Stance" applies to both halves of the Tag Team, so the rider is read before the halves (Evasion still counts). | The halves are what the rider is for. |
+
+## Numbers that moved (part b)
+
+None. A Tag Team at Bond II and III now adds its rider; the damage, the pips and the gauge cost are the numbers of part a. No assertion about a fight length or a win rate moved.

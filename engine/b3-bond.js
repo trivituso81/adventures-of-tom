@@ -106,7 +106,7 @@ function b3BondFx(F,c,P) {
   const FX=(typeof B3_BOND_FX!=='undefined'&&B3_BOND_FX[P.row.no])||{},B=c.beats;
   c.combo=Object.assign(c.combo||{},{A:P.A,B:P.B,rank:P.rank,row:P.row,kind:P.kind});
   if(P.kind==='double') {
-    const tg=c.targets.filter(b3Alive)[0]||null; c.tgt=tg;
+    const tg=c.targets.filter(b3Alive)[0]||null; c.tgt=tg; c.didDamage=c.hit.length>0; c.dealt=null;   // v12bondsb: a splash `of:'dealt'` reads what the two halves took off the monster
     if(P.rank>=2&&FX.rider&&FX.rider.effects&&b3Alive(c.actor)) b3RunEffects(F,c,FX.rider.effects);
     if(P.rank>=3) for(const x of [P.A,P.B]) if(b3Alive(x)) { const got=b3Pep(F,x,B3_RULES.combo.refund,'bond'); if(got) B.push({t:'pep',tgt:x.key,n:got,pep:x.pep,g:'post'}); }
     c.tgt=null;

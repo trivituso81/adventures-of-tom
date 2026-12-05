@@ -84,7 +84,7 @@ function b3Ruckus(F,u,kind,optKey) {
   F.ruckus-=P.cost;
   beats.push({t:'ruckus',n:-P.cost,v:F.ruckus,why:'spend',src:u.key,g:'pre'});
   beats.push({t:'ruckusSpend',kind,src:u.key,partner:P.partner.key,name:P.title,rank:P.rank,pair:P.row.no,seq:b3ComboSeq(P),secs:b3ComboSecs(kind,P.rank),g:'pre'});
-  const allHit=[],ran=[];
+  const allHit=[],ran=[],guard=!P.all&&P.rank>=2&&!!((typeof B3_BOND_FX!=='undefined'&&B3_BOND_FX[P.row.no]||{}).rider||{}).ignoreGuard;   // v12bondsb: Rose and Justin's rider: both halves ignore shields and Guard Stance
   F.comboNoGain=true;
   [P.A,P.B].forEach((x,i)=>{
     if(!b3Alive(x)) return;
@@ -97,7 +97,7 @@ function b3Ruckus(F,u,kind,optKey) {
     if(ran.length) act.part2=true;
     beats.push(act);
     b3Fire(F,'actionDeclared',{src:x,g:'pre'},beats);
-    b3RunEffects(F,c,[{op:'damage'}]);
+    b3RunEffects(F,c,[{op:'damage',ignoreGuard:guard}]);
     c.g='post';
     b3KoCheck(F,c);
     for(const t of c.hit) if(!allHit.includes(t)) allHit.push(t);

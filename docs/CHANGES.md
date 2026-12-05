@@ -1,3 +1,11 @@
+## v12bondsb (2026-12-04): Battle spec v12.1 Stage E part b: the 45 Tag Team riders do what the spec prints at Bond II and III
+
+Card c-v12bonds, part b of three (`v12bondsa` shipped, `v12bondsb` this one, `v12bonds` the 45 auras and the Milestone card). Spec `claude/battle-spec-v12.1.md` 5.3 (the rider column). Handoff `docs/handoff/v12bonds.md` (every call I made where the spec prints no number or no target). Rules in `docs/BATTLE3.md` "What Stage E holds".
+
+- **The riders.** A Tag Team at Bond II or III now adds its pair's rider after the two halves: pulls and pushes on the turn bar, a Prime or a debuff with the printed percent and turns, steals, strips, inversions, cleanses, heals, shields (one that throws back 30%), a lock on a monster's aim, a Back-row monster pulled to the Front, shields and Guard Stance shattered, and Rose and Justin's both-halves-ignore-shields hit. Bond I has no rider; Bond III's rider is Bond II's plus the 1 Pep back to both. The effect lists are data (`data/b3-bond-fx.js`), the few new ops are `engine/b3-bond-ops.js`.
+- **Rules touched.** `ruckus` op takes `why`; `shield` takes `reflect`; the damage op takes `ignoreGuard`; a granted action takes `hits`; a monster can carry `noCharge`. Nothing in a monster's numbers changed.
+- **Checks.** `node tools/b3-sim.js check` (group `tools/b3-check-v12h.js`) runs every rider in a real Tag Team, both orders, against the same fight without the rider.
+- **Not built yet (part c):** the 45 auras and the Milestone card.
 ## studiobatch1e (2026-12-04): the retired clips card t-studiobatch1clips is really gone from the board
 
 Card c-studiobatch1, part e. studiobatch1d deleted `t-studiobatch1clips`, but the board merge in `tools/ship.py` put it back from upstream (a card deleted on one side comes back). Deleted again, board only. It would have failed its preflight unpaid (its pictures end -t2 and do not exist yet); the clips card returns after Tom passes the new pictures. Nothing paid, nothing in the game changed.

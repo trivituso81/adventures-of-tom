@@ -69,7 +69,7 @@ module.exports=function(T) {
         const hs=r.beats.filter(x=>x.t==='hit'&&x.tgt==='f0'),sp=r.beats.find(x=>x.t==='ruckusSpend'),acts=r.beats.filter(x=>x.t==='act'),want=Math.round(ca*T.mult[rank-1]/2*100/(100+stat(F.foes[0],'def')));
         if(!(sp&&sp.name===row.titles[rank-1]&&sp.rank===rank&&sp.pair===row.no&&sp.secs===4&&acts.length===2&&acts[0].src===(row.set===a?F.party[0].key:F.party[1].key))) badT.push(tag+' beat '+J([sp&&sp.name,sp&&sp.rank,sp&&sp.secs,acts.length]));
         if(!(hs.length>=2&&Math.abs(hs[0].dmg-want)<=1)) badT.push(tag+' half 1 '+(hs[0]&&hs[0].dmg)+' want '+want);
-        if(r.beats.some(x=>x.t==='hit'&&x.tgt==='f1')) badT.push(tag+' hit the other monster');
+        if(r.beats.some(x=>x.t==='hit'&&x.tgt==='f1'&&!x.splash)) badT.push(tag+' hit the other monster');   // (a rider's bounce or splash may reach it)
         if(F.ruckus!==0&&rank<2) badG.push(tag+' gauge '+F.ruckus);   // Bond II and up add the rider, which may print a gain (part b)
         if(!(P.pips===T.pips[rank-1])) badP.push(tag+' pips'); }
       // Super Tag Team (N2: every monster, the 70% share, all 45 pairs)
@@ -117,6 +117,115 @@ module.exports=function(T) {
     ok(s1.length===2&&s3.length===3,'the stand-ins run Set-Up, Strike (Bond I, II) and Set-Up, Strike, Set-Up (Bond III) like every pair');
     for(const n of C) ASSETS.clips[n]=true; const r1=sp(1),r3=sp(3); for(const n of C) delete ASSETS.clips[n];
     ok(r1.length===1&&r1[0].clip===C[0]&&!r1[0].stand&&r3.length===2&&r3[1].clip===C[1],'once both combined clips are made the spend plays them: one at Bond I and II, two at Bond III'); });
+  // ---------- 6. Part b: the 45 Tag Team riders ----------
+  // Every pair is spent as a Tag Team at Bond II in a small fight built so each rider has something to do (a buff, a Guard Stance and a shield on the monster, debuffs and low HP on the family, a back-row monster).
+  // The same fight is run again with the rider's row taken out (B3_BOND_FX[no] removed) and the two are compared: what differs is the rider. Bond I must equal that run, Bond III must equal Bond II.
+  const FX=G('B3_BOND_FX'),AS=G('b3AddStatus'),ASH=G('b3AddShield'),SHT=G('b3ShieldTotal'),ROW=G('b3EffRow'),ACTOK=G('b3ActOk'),AIM=G('b3AimLocker'),STS=G('B3_STATUS');
+  const third=(a,b)=>['rose','nara','deedee','boppy','grace','tom'].find(x=>x!==a&&x!==b);
+  const buffN=u=>Object.keys(u.st).filter(id=>STS[id].kind==='buff').length,debN=u=>Object.keys(u.st).filter(id=>['debuff','prime','mark'].includes(STS[id].kind)).length;
+  const snap=F=>{ const o={wait:{},hp:{},mhp:{},sh:{},rf:{},st:{},buffs:{},debs:{},pips:{},row:{},crack:{},stance:{}};
+    for(const x of F.units) { const k=x.side==='party'?x.id:x.key; o.wait[k]=Math.round(x.wait*1000)/1000; o.hp[k]=x.hp; o.mhp[k]=x.maxHp; o.sh[k]=SHT(x); o.rf[k]=x.shields.map(h=>h.reflect||0).join();
+      o.st[k]=Object.keys(x.st).sort().map(i=>i+':'+x.st[i].n+(x.st[i].src?'@'+x.st[i].src:'')).join(); o.buffs[k]=buffN(x); o.debs[k]=debN(x); o.pips[k]=x.pips; o.row[k]=ROW(F,x); o.crack[k]=x.crack||0; o.stance[k]=!!Object.keys(x.st).find(i=>STS[i].kind==='stance'); }
+    o.ruckus=F.ruckus; o.grant=F.grant?((F.units.find(x=>x.key===F.grant.key)||{}).id)+':'+(F.grant.free?'free':'')+':'+(F.grant.basic?'basic':''):''; return o; };
+  const RUN=(row,rank,flip,o)=>{ o=o||{}; const a=flip?row.b:row.a,b=flip?row.a:row.b,c3=third(row.a,row.b),L={}; for(const q of [a,b,c3]) L[q]=newL(q,5);
+    const back=[6,32,41].includes(row.no),F=NF({party:[a,b,c3],level:2,seed:5,rank:5,loadouts:L,bondRank:rank,foes:[{id:row.no===45?'bigone':'mudling',row:'front'},{id:'mudling',row:'front'},{id:'mudling',row:'back'}]});
+    for(const f of F.foes) { f.hp=f.maxHp=99999; f.st={}; f.peeves=[]; f.resists=[]; f.pips=f.maxPips=8; }
+    const [u,p,t3]=F.party,[f0,f1,f2]=F.foes; for(const x of F.party) { x.hp=x.maxHp=Math.max(x.maxHp,500); x.pep=5; }
+    t3.hp=Math.round(t3.maxHp*.3); p.hp=Math.round(p.maxHp*.4); u.hp=Math.round(u.maxHp*.7);
+    F.acting=u; for(const x of F.units) x.wait=90; u.wait=0; p.wait=40; t3.wait=70; F.ruckus=50;
+    const hit=back?f2:f0; AS(F,hit,'mend',{src:u,n:2}); AS(F,hit,'jitter_shake',{src:u,n:1}); AS(F,hit,'guard_stance',{src:u,n:2}); ASH(F,hit,40000,{src:u});
+    for(const q of [u,p]) { AS(F,q,'mend',{src:t3,n:2}); AS(F,q,'slow',{src:f0,n:2}); } AS(F,p,'fatigue',{src:f0,n:2});
+    if(row.no===45) { const A=f0.D.acts.find(x=>x.tags.includes('charge_up')); f0.charge=A||null; if(o.noInt&&f0.charge) f0.charge=Object.assign({},A,{noInterrupt:true}); }
+    const tgtKey=hit.key,pre=snap(F),saveFx=FX[row.no]; if(o.noRider) delete FX[row.no];
+    let r; try { r=Rk(F,u,'double',tgtKey); } finally { if(saveFx) FX[row.no]=saveFx; }
+    return {F,r,u,p,t3,f0,f1,f2,hit,pre,post:snap(F),a,b,c3}; };
+  const near2=(x,y,e)=>Math.abs(x-y)<=(e==null?1.01:e);
+  // what each rider must do: [label, test(X, B)] where X is the run with the rider and B the same run without it; ids are family ids, keys f0 f1 f2 the monsters
+  const MULT=G('b3Mult'),K=X=>MULT(X.u,'healGiven');   // heals and shields grow with the giver's healGiven
+  const gain=(X,B,id)=>X.post.hp[id]-B.post.hp[id],hl=(X,B,id,pct)=>near2(gain(X,B,id),X.pre.mhp[id]*pct*K(X)),shd=(X,id,pct)=>near2(X.post.sh[id],X.pre.mhp[id]*pct*K(X));
+  const E={
+    1:[['pulls Grace 15 ticks forward',(X,B)=>B.post.wait.grace-X.post.wait.grace===15],['marks the monster: +1 Pep for the next ally to hit it',X=>/bd_pepmark/.test(X.post.st[X.hit.key])]],
+    2:[['steals 1 buff',(X,B)=>B.post.buffs[X.hit.key]-X.post.buffs[X.hit.key]===1],['builds +10% Ruckus Gauge',(X,B)=>X.post.ruckus-B.post.ruckus===10&&X.r.beats.some(b=>b.t==='ruckus'&&b.why==='rider'&&b.n===10)]],
+    3:[['strips 1 buff',(X,B)=>B.post.buffs[X.hit.key]-X.post.buffs[X.hit.key]===1],['heals the lowest-HP ally 20% Max HP',(X,B)=>hl(X,B,X.t3.id,.20)]],
+    4:[['locks its single-target aim onto the one who spent it',X=>AIM(X.F,X.hit)===X.u],['cracks 15% Def for 2 turns',X=>/bd_def_d15:2/.test(X.post.st[X.hit.key])]],
+    5:[['extends both partners\' buffs by 1 turn',(X,B)=>/mend:\d/.test(X.post.st[X.u.id])&&+X.post.st[X.u.id].match(/mend:(\d)/)[1]-+B.post.st[X.u.id].match(/mend:(\d)/)[1]===1&&+X.post.st[X.p.id].match(/mend:(\d)/)[1]-+B.post.st[X.p.id].match(/mend:(\d)/)[1]===1],['applies Dazzled',X=>/dazzled/.test(X.post.st[X.hit.key])]],
+    6:[['pulls the Back-row monster to the Front',X=>X.pre.row[X.hit.key]==='back'&&X.post.row[X.hit.key]==='front'],['-20% Defense for 2 turns',X=>/bd_def_d20:2/.test(X.post.st[X.hit.key])],['gives Tom a 15% shield',(X,B)=>near2(X.post.sh.tom-B.post.sh.tom,X.pre.mhp.tom*.15*K(X))]],
+    7:[['-20% Atk and -20% Def for 2 turns',X=>/bd_atk_d20:2/.test(X.post.st[X.hit.key])&&/bd_def_d20:2/.test(X.post.st[X.hit.key])],['pulls both partners 10 ticks forward',(X,B)=>B.post.wait[X.u.id]-X.post.wait[X.u.id]===10&&B.post.wait[X.p.id]-X.post.wait[X.p.id]===10]],
+    8:[['shatters every shield and the Guard Stance',X=>X.post.sh[X.hit.key]===0&&!X.post.stance[X.hit.key]],['both partners get 20% shields',(X,B)=>shd(X,X.u.id,.20)&&shd(X,X.p.id,.20)]],
+    9:[['inverts 1 buff into a debuff',(X,B)=>B.post.buffs[X.hit.key]-X.post.buffs[X.hit.key]===1&&X.post.debs[X.hit.key]>B.post.debs[X.hit.key]],['reveals and locks its target',X=>X.r.beats.some(b=>b.t==='foresee'&&b.foe===X.hit.key)]],
+    10:[['2 extra bounces, one Clobber and one Razzle',X=>X.r.beats.filter(b=>b.t==='hit'&&b.splash).length===2&&['clobber','razzle'].every(f=>X.r.beats.some(b=>b.t==='hit'&&b.splash&&b.flavor===f))],['builds +10% Ruckus Gauge',(X,B)=>X.post.ruckus-B.post.ruckus===10]],
+    11:[['cleanses 1 party debuff',(X,B)=>B.post.debs[X.u.id]+B.post.debs[X.p.id]+B.post.debs[X.t3.id]-(X.post.debs[X.u.id]+X.post.debs[X.p.id]+X.post.debs[X.t3.id])===1],['strips 1 buff',(X,B)=>B.post.buffs[X.hit.key]-X.post.buffs[X.hit.key]===1],['applies Dazzled',X=>/dazzled/.test(X.post.st[X.hit.key])]],
+    12:[['Toasty and Dazzled together',X=>/toasty/.test(X.post.st[X.hit.key])&&/dazzled/.test(X.post.st[X.hit.key])],['shaves 1 more Composure',(X,B)=>B.post.pips[X.hit.key]-X.post.pips[X.hit.key]===1]],
+    13:[['20% Max HP shields on both partners that throw back 30%',X=>shd(X,X.u.id,.20)&&shd(X,X.p.id,.20)&&X.u.shields.every(h=>h.reflect===.3)&&X.p.shields.every(h=>h.reflect===.3)]],
+    14:[['pulls Nara and Grace 15 ticks forward',(X,B)=>B.post.wait.nara-X.post.wait.nara===15&&B.post.wait.grace-X.post.wait.grace===15],['+25% Evasion for 1 turn on both',X=>/bd_eva_u25:1/.test(X.post.st.nara)&&/bd_eva_u25:1/.test(X.post.st.grace)]],
+    15:[['pulls the third ally to just behind the partner',X=>X.post.wait[X.t3.id]===X.post.wait[X.p.id]+1],['+25% Atk for 2 turns on them',X=>/bd_atk_u25:2/.test(X.post.st[X.t3.id])]],
+    16:[['Dazzled for 2 turns',X=>/dazzled:2/.test(X.post.st[X.hit.key])],['-20% Defense for 2 turns',X=>/bd_def_d20:2/.test(X.post.st[X.hit.key])],['Grace\'s next hit is a sure crit',X=>/bd_crit/.test(X.post.st.grace)]],
+    17:[['blocks its Evasion for 2 turns',X=>/bd_nododge:2/.test(X.post.st[X.hit.key])],['splashes 40% of the damage to the rest of its row',X=>{ const lost=X.r.beats.filter(b=>b.t==='hit'&&!b.splash&&b.tgt===X.hit.key).reduce((q,b)=>q+b.dmg,0),h=X.r.beats.filter(b=>b.t==='hit'&&b.splash&&b.tgt==='f1'); return h.length===1&&lost>0&&near2(h[0].dmg,lost*.40,Math.max(3,lost*.03)); }]],
+    18:[['heals the party 15%',(X,B)=>[X.p,X.t3].every(q=>hl(X,B,q.id,.15))],['20% shields on Rose and Deedee',X=>shd(X,'rose',.20)&&shd(X,'deedee',.20)]],
+    19:[['startles it 25 ticks back',(X,B)=>X.post.wait[X.hit.key]-B.post.wait[X.hit.key]===25],['-20% Atk for 2 turns',X=>/bd_atk_d20:2/.test(X.post.st[X.hit.key])]],
+    20:[['+25% Speed for 2 turns on both',X=>/bd_spd_u25:2/.test(X.post.st[X.u.id])&&/bd_spd_u25:2/.test(X.post.st[X.p.id])],['15% shields on both',X=>shd(X,X.u.id,.15)&&shd(X,X.p.id,.15)]],
+    21:[['steals 1 buff',(X,B)=>B.post.buffs[X.hit.key]-X.post.buffs[X.hit.key]===1],['Drenches it',X=>/drenched/.test(X.post.st[X.hit.key])],['heals both 15%',(X,B)=>hl(X,B,X.p.id,.15)]],
+    22:[['cleanses Slow and Fatigue on the whole party',X=>X.F.party.every(q=>!q.st.slow&&!q.st.fatigue)],['a free Basic waits for Rose',X=>X.post.grant==='rose:free:basic']],
+    23:[['both halves ignore the shield and the Guard Stance',(X,B)=>X.post.sh[X.hit.key]===X.pre.sh[X.hit.key]&&B.post.sh[X.hit.key]<B.pre.sh[X.hit.key]&&X.pre.hp[X.hit.key]-X.post.hp[X.hit.key]>B.pre.hp[X.hit.key]-B.post.hp[X.hit.key]],['cracks 15% Def for 2 turns',X=>/bd_def_d15:2/.test(X.post.st[X.hit.key])]],
+    24:[['-20% Accuracy and Slow for 2 turns on its whole row',X=>['f0','f1'].every(k=>/bd_acc_d20:2/.test(X.post.st[k])&&/slow:2/.test(X.post.st[k]))&&!/bd_acc_d20|slow/.test(X.post.st.f2)]],
+    25:[['strips 1 buff',(X,B)=>B.post.buffs[X.hit.key]-X.post.buffs[X.hit.key]===1],['-20% Atk for 2 turns',X=>/bd_atk_d20:2/.test(X.post.st[X.hit.key])],['heals the lowest ally 15%',(X,B)=>hl(X,B,X.t3.id,.15)]],
+    26:[['25% Max HP shields on the 2 lowest-HP allies',X=>shd(X,X.t3.id,.25)&&shd(X,X.p.id,.25)&&X.post.sh[X.u.id]===0]],
+    27:[['cleanses every debuff on Nara and Deedee',X=>X.post.debs[X.u.id]===0&&X.post.debs[X.p.id]===0],['Drenches its whole row',X=>/drenched/.test(X.post.st.f0)&&/drenched/.test(X.post.st.f1)&&!/drenched/.test(X.post.st.f2)]],
+    28:[['strips 1 buff',(X,B)=>B.post.buffs[X.hit.key]-X.post.buffs[X.hit.key]===1],['-25% Atk for 2 turns',X=>/bd_atk_d25:2/.test(X.post.st[X.hit.key])],['cleanses 1 ally',(X,B)=>{ const d=q=>B.post.debs[q.id]-X.post.debs[q.id]; const L=[X.u,X.p,X.t3].filter(q=>d(q)>0); return L.length===1&&X.post.debs[L[0].id]===0; }]],
+    29:[['strips every shield and buff',X=>X.post.sh[X.hit.key]===0&&X.post.buffs[X.hit.key]===0],['20% shields on the Front allies',X=>X.F.party.every(q=>ROW(X.F,q)==='front'?shd(X,q.id,.20)&&X.post.sh[q.id]>0:X.post.sh[q.id]===0)&&X.F.party.some(q=>ROW(X.F,q)==='front')]],
+    30:[['heals 2 allies 20%',(X,B)=>hl(X,B,X.t3.id,.20)&&hl(X,B,X.p.id,.20)],['clears their debuffs',X=>X.post.debs[X.p.id]===0&&X.post.debs[X.t3.id]===0],['Drenches it',X=>/drenched/.test(X.post.st[X.hit.key])]],
+    31:[['Toasty',X=>/toasty/.test(X.post.st[X.hit.key])],['-25% Defense for 2 turns',X=>/bd_def_d25:2/.test(X.post.st[X.hit.key])]],
+    32:[['pulls the Back-row monster to the Front',X=>X.pre.row[X.hit.key]==='back'&&X.post.row[X.hit.key]==='front'],['locks its aim onto Boppy',X=>{ const L=AIM(X.F,X.hit); return !!L&&L.id==='boppy'; }],['heals Nara 20%',(X,B)=>hl(X,B,'nara',.20)]],
+    33:[['pushes it 25 ticks back',(X,B)=>X.post.wait[X.hit.key]-B.post.wait[X.hit.key]===25],['locks its charge-up and its attack on the whole family for 1 turn',X=>/bd_nocharge:1/.test(X.post.st[X.hit.key])&&!ACTOK(X.F,X.hit,{tags:['charge_up'],when:{}})&&!ACTOK(X.F,X.hit,{tags:['aoe'],hits:'all',when:{}})&&ACTOK(X.F,X.f1,{tags:['charge_up'],when:{}})]],
+    34:[['shatters the shields and the Guard Stance',X=>X.post.sh[X.hit.key]===0&&!X.post.stance[X.hit.key]],['cracks 10% of its base Defense, once per monster',X=>{ if(X.post.crack[X.hit.key]!==.10) return false; const c={F:X.F,actor:X.u,src:X.u,tgt:X.hit,targets:[X.hit],hit:[X.hit],beats:[],g:'post'}; G('b3RunEffects')(X.F,c,FX[34].rider.effects); return X.hit.crack===.10; }]],
+    35:[['inverts 1 buff into a debuff',(X,B)=>B.post.buffs[X.hit.key]-X.post.buffs[X.hit.key]===1&&X.post.debs[X.hit.key]>B.post.debs[X.hit.key]],['Toasty',X=>/toasty/.test(X.post.st[X.hit.key])],['blocks its Evasion for 2 turns',X=>/bd_nododge:2/.test(X.post.st[X.hit.key])]],
+    36:[['Blind for 1 turn',X=>/blind:1/.test(X.post.st[X.hit.key])],['-20% Attack for 2 turns',X=>/bd_atk_d20:2/.test(X.post.st[X.hit.key])],['Drenched for 2 turns',X=>/drenched:2/.test(X.post.st[X.hit.key])],['pulls both partners 15 ticks forward',(X,B)=>B.post.wait[X.u.id]-X.post.wait[X.u.id]===15&&B.post.wait[X.p.id]-X.post.wait[X.p.id]===15]],
+    37:[['pulls the slowest other ally 20 ticks forward with +20% Speed for 2 turns',(X,B)=>{ const L=X.F.party.filter(q=>q!==X.u).sort((x,y)=>stat(x,'spd')-stat(y,'spd')||x.slot-y.slot)[0]; return B.post.wait[L.id]-X.post.wait[L.id]===20&&/bd_spd_u20:2/.test(X.post.st[L.id]); }]],
+    38:[['Toasty and Dazzled for 2 turns on it and the monster beside it',X=>['f0','f1'].every(k=>/toasty:2/.test(X.post.st[k])&&/dazzled:2/.test(X.post.st[k]))&&!/toasty|dazzled/.test(X.post.st.f2)]],
+    39:[['Dazzled',X=>/dazzled/.test(X.post.st[X.hit.key])],['strips 1 buff',(X,B)=>B.post.buffs[X.hit.key]-X.post.buffs[X.hit.key]===1],['pulls an ally 15 ticks forward',(X,B)=>X.F.party.some(q=>q!==X.u&&B.post.wait[q.id]-X.post.wait[q.id]===15)]],
+    40:[['pulls Amy 15 ticks forward',(X,B)=>B.post.wait.amy-X.post.wait.amy===15],['heals Nara 20%',(X,B)=>hl(X,B,'nara',.20)],['-20% Defense for 2 turns',X=>/bd_def_d20:2/.test(X.post.st[X.hit.key])]],
+    41:[['pulls the Back-row monster to the Front',X=>X.pre.row[X.hit.key]==='back'&&X.post.row[X.hit.key]==='front'],['strips its Guard Stance',X=>X.pre.stance[X.hit.key]&&!X.post.stance[X.hit.key]],['-25% Defense for 2 turns',X=>/bd_def_d25:2/.test(X.post.st[X.hit.key])]],
+    42:[['-20% Evasion',X=>/bd_eva_d20:2/.test(X.post.st[X.hit.key])],['anti-dodge for 2 turns',X=>/bd_nododge:2/.test(X.post.st[X.hit.key])],['-20% Defense',X=>/bd_def_d20:2/.test(X.post.st[X.hit.key])]],
+    43:[['cracks 15% Def for 2 turns',X=>/bd_def_d15:2/.test(X.post.st[X.hit.key])],['strips its Guard Stance',X=>X.pre.stance[X.hit.key]&&!X.post.stance[X.hit.key]],['pushes it 20 ticks',(X,B)=>X.post.wait[X.hit.key]-B.post.wait[X.hit.key]===20]],
+    44:[['heals the party 15%',(X,B)=>[X.p,X.t3].every(q=>hl(X,B,q.id,.15))],['clears 1 debuff',(X,B)=>B.post.debs[X.u.id]+B.post.debs[X.p.id]+B.post.debs[X.t3.id]-(X.post.debs[X.u.id]+X.post.debs[X.p.id]+X.post.debs[X.t3.id])===1],['+20% Speed for 2 turns on both',X=>/bd_spd_u20:2/.test(X.post.st[X.u.id])&&/bd_spd_u20:2/.test(X.post.st[X.p.id])]],
+    45:[['cancels its charge-up',X=>X.pre.st[X.hit.key]!==undefined&&!X.hit.charge],['inverts 1 buff',(X,B)=>B.post.buffs[X.hit.key]-X.post.buffs[X.hit.key]===1],['Dazzled for 2 turns',X=>/dazzled:2/.test(X.post.st[X.hit.key])]]
+  };
+  const badR=[],badRB=[],badRI=[],badRN=[],badNum=[];
+  noCrit(()=>{ for(const row of BONDS) for(const flip of [0,1]) { const tag=row.no+' '+row.a+'+'+row.b+(flip?' (flipped)':'');
+    try {
+      const X=RUN(row,2,flip),B=RUN(row,2,flip,{noRider:true}),X1=RUN(row,1,flip),X3=RUN(row,3,flip);
+      if(!(X.r.ok&&B.r.ok)) { badRN.push(tag+' refused: '+(X.r.why||B.r.why)); continue; }
+      for(let [label,fn] of E[row.no]) { let good=false; try { good=!!fn(X,B); } catch(e) { good=false; label+=' ('+e.message+')'; } if(!good) { badR.push(tag+': '+label); if(process.env.V12DBG) console.log('DBG',tag,label,J({sh:X.post.sh,mhp:X.pre.mhp,K:K(X),hp:X.post.hp,bhp:B.post.hp,grant:X.post.grant,fgrant:X.F.grant,u:X.u.id,p:X.p.id})); } }
+      // Bond I carries no rider: the same fight with the rider's row taken out
+      if(J(X1.post)!==J(RUN(row,1,flip,{noRider:true}).post)) badRB.push(tag);
+      // Bond III's rider is Bond II's (only the 1 Pep back differs, and the Pep is not in the snapshot)
+      if(J(X3.post)!==J(X.post)) badRI.push(tag+' '+Object.keys(X.post).filter(k=>J(X.post[k])!==J(X3.post[k])).join()); }
+    catch(e) { badRN.push(tag+' threw '+e.message); } }
+    // every number the spec prints for a rider is in its effect list
+    for(const row of BONDS) { const txt=row.rider.text,nums=[...txt.matchAll(/\d+/g)].map(m=>+m[0]),E2=J(FX[row.no].rider.effects),have=new Set(); 
+      for(const e of FX[row.no].rider.effects) if(e.id&&STS[e.id]&&STS[e.id].on) (function w(o){ if(typeof o==='number') have.add(o); else if(o&&typeof o==='object') for(const k in o) w(o[k]); })(STS[e.id].on);
+      (function w(o){ if(typeof o==='number') { have.add(o); have.add(Math.round(o*100)); } else if(typeof o==='string') { for(const m of o.matchAll(/\d+/g)) have.add(+m[0]); } else if(o&&typeof o==='object') for(const k in o) w(o[k]); })(JSON.parse(E2));
+      if(/\(1\/foe\)/.test(txt)) have.add(1);
+      const miss=nums.filter(n=>!have.has(n)); if(miss.length) badNum.push(row.no+' misses '+miss.join()); } });
+  ok(BONDS.every(r=>FX[r.no]&&FX[r.no].rider&&FX[r.no].rider.effects.length>0)&&Object.keys(FX).length===45,'45 riders: one effect list for each pair');
+  ok(!badRN.length,'every rider runs in a real Tag Team at Bond II, both ways round, without an error: '+J(badRN.slice(0,3)));
+  ok(!badR.length,'each rider does what the spec prints: '+J(badR.slice(0,40))+' ('+badR.length+' off)');
+  ok(!badRB.length,'Bond I has no rider: '+J(badRB.slice(0,3)));
+  ok(!badRI.length,'the rider is the same at Bond III as at Bond II: '+J(badRI.slice(0,3)));
+  ok(!badNum.length,'every number printed in a rider is in its effects: '+J(badNum.slice(0,5)));
+  ok(!/[—–]/.test(J(STS.bd_def_d20)+J(STS.bd_nododge)+J(STS.bd_lock)+J(STS.bd_nocharge)+J(STS.bd_pepmark)+J(STS.bd_crit)),'the rider statuses carry no dash in their words');
+  // a rider's gauge gain is allowed (pairs 2 and 10 print +10%) and nothing else adds to the gauge: the Tag Team at Bond II adds only a rider gain
+  noCrit(()=>{ const g=[]; for(const row of BONDS) { const X=RUN(row,2,0); const gains=X.r.beats.filter(b=>b.t==='ruckus'&&b.n>0); if(gains.some(b=>b.why!=='rider')||(gains.length>0)!==[2,10].includes(row.no)) g.push(row.no+' '+J(gains.map(b=>b.why+b.n))); }
+    ok(!g.length,'only the riders of pairs 2 and 10 add to the gauge, and their gain is tagged rider: '+J(g.slice(0,3))); });
+  // pair 13's reflective shields: a monster's hit on a shielded partner is thrown back at 30% of what the shield soaked
+  noCrit(()=>{ const X=RUN(BONDS[12],2,0),F=X.F,u=X.u,f=X.f0; f.hp=f.maxHp; f.shields=[]; const sh0=SHT(u),c={F,actor:f,src:f,beats:[],g:'pre',soak:{},lost:{}}; G('b3Hurt')(F,c,u,200,{src:f.key,flavor:'clobber'});
+    ok(sh0>0&&near2(f.maxHp-f.hp,Math.round(Math.min(200,sh0)*.30),1.5)&&c.beats.some(b=>b.t==='hit'&&b.reflect&&b.tgt===f.key),'a hit of 200 on a reflective shield loses the monster 30% of what the shield soaked: '+(f.maxHp-f.hp)); });
+  // pair 22's follow-up is a free Basic with ONE hit (Rose's Basic hits twice on its own turn)
+  noCrit(()=>{ const X=RUN(BONDS[21],2,0),F=X.F,rose=X.F.party.find(q=>q.id==='rose'),hits=r=>r.beats.filter(b=>b.t==='hit'&&b.tgt==='f0'&&!b.splash).length;
+    const r=G('b3Act')(F,rose,rose.basic,'f0'); const Y=RUN(BONDS[21],1,0); Y.F.grant=null; const r2=G('b3Act')(Y.F,Y.F.party.find(q=>q.id==='rose'),rose.basic,'f0');
+    ok(r.ok&&r2.ok&&hits(r)===1&&hits(r2)===2,'Rose takes the free follow-up as a Basic that hits once; the same Basic on her own turn hits twice: '+J([r.ok,hits(r),hits(r2)])); });
+  // a charge-up marked noInterrupt is not cancelled by pair 45's rider
+  noCrit(()=>{ const X=RUN(BONDS[44],2,0,{noInt:true}); ok(X.f0.charge&&X.f0.charge.noInterrupt===true&&/dazzled/.test(X.post.st.f0),'a wind-up marked noInterrupt stays wound up when a rider cancels charge-ups (the rest of the rider still runs)'); });
   { const keys=(o,acc)=>{ if(o&&typeof o==='object') for(const k of Object.keys(o)) { acc.push(k); keys(o[k],acc); } return acc; };
     const slots=new Set(Object.values(SK).map(s=>s.slot)),rk=keys(R,[]);
     ok(![...slots].some(x=>/^(topper|finisher)/i.test(x))&&!rk.some(k=>/^(topper|finisher)/i.test(k)),'no topper or finisher slot is left in the skill slots or the rules (N4): slots '+[...slots].join()); }

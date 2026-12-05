@@ -20,11 +20,11 @@
 'use strict';
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const ROOT=path.dirname(__dirname);
-const DATA=['data/b3-rules.js','data/b3-gear.js','data/b3-status.js','data/b3-pins.js','data/b3-bonds.js',
+const DATA=['data/b3-rules.js','data/b3-gear.js','data/b3-status.js','data/b3-pins.js','data/b3-bonds.js','data/b3-bond-fx.js',
   ...fs.readdirSync(path.join(ROOT,'data')).filter(f=>/^b3-kit-.*\.js$/.test(f)).sort().map(f=>'data/'+f),
   ...fs.readdirSync(path.join(ROOT,'data')).filter(f=>/^b3-foes-.*\.js$/.test(f)).sort().map(f=>'data/'+f),
   'data/b3-overpep.js','data/b3-forks.js','data/b3-lab.js','data/b3-story.js'];
-const RULES=['data/move-specs.js','engine/b3-spec.js','engine/b3-core.js','engine/b3-progress.js','engine/b3-pins.js','engine/b3-bond.js','engine/b3-over.js','engine/b3-timeline.js','engine/b3-hooks.js','engine/b3-ops.js','engine/b3-last.js','engine/b3-custom.js','engine/b3-resolve.js','engine/b3-fork.js','engine/b3-ruckus.js','engine/b3-preview.js','engine/b3-foe.js','engine/b3-script.js'];
+const RULES=['data/move-specs.js','engine/b3-spec.js','engine/b3-core.js','engine/b3-progress.js','engine/b3-pins.js','engine/b3-bond.js','engine/b3-over.js','engine/b3-timeline.js','engine/b3-hooks.js','engine/b3-ops.js','engine/b3-last.js','engine/b3-custom.js','engine/b3-resolve.js','engine/b3-fork.js','engine/b3-bond-ops.js','engine/b3-ruckus.js','engine/b3-preview.js','engine/b3-foe.js','engine/b3-script.js'];
 function load() {
   const ctx=vm.createContext({Math,JSON,Object,Array,String,Number,Error,console:{log(){},error(){}}});
   for(const f of [...DATA,...RULES]) vm.runInContext(fs.readFileSync(path.join(ROOT,f),'utf8'),ctx,{filename:f});

@@ -5,7 +5,7 @@
 // "not built yet", so the simulator names any kit line that is ahead of the engine.
 const B3_OP_LIST=['damage','heal','shield','status','prime','cleanse','strip','steal','invert','push','pull','swapBar','place','pep','ruckus',
   'composure','revive','counter','ward','intercept','mark','hazard','grant','aggro','taunt','pullForward','interrupt','detonateAll','splash',
-  'crack','later','summon','row','foresee','vitrify','double','rebalance','tick','upgrade','treasure','goldBall','refresh','prybar','eat','hpLoss','extend','swapGap','replay','tradeRows','bounce','stance','passDebuff','unmark'];
+  'crack','later','summon','row','foresee','vitrify','double','rebalance','tick','upgrade','treasure','goldBall','refresh','prybar','eat','hpLoss','extend','swapGap','replay','tradeRows','bounce','stance','passDebuff','unmark','lock','breakShields','pullBehind','bondSplash'];
 // c is the action in progress: {F, actor, src, skill, rec, targets (chosen), hit (units a damage op landed on), beats, g (which
 // part of the move the beats belong to), detonated, tgt (set while a Detonation's, a hook's or a hazard's effects run), partDmg,
 // tags (the act's tags), outExtra ({kind: amount} damage modifiers for this action only), stripped and cleansed (counts so far),
@@ -87,6 +87,7 @@ function b3Who(F,c,to) {
   if(typeof to==='string'&&to.startsWith('targetsWith:')) { const id=to.slice(12); return (c.didDamage?c.hit:c.targets).filter(t=>b3Alive(t)&&t.st[id]); }
   if(to==='targetsBuffed') return (c.didDamage?c.hit:c.targets).filter(t=>b3Alive(t)&&Object.keys(t.st).some(id=>B3_STATUS[id].kind==='buff'));
   if(to==='target'||to==null) return c.tgt?[c.tgt]:(c.didDamage?c.hit.slice():c.targets.slice());
+  { const bw=b3BondWho(F,c,to); if(bw) return bw; }   // v12bondsb: the selectors the Tag Team riders added (engine/b3-bond-ops.js)
   { const fw=b3ForkWho(F,c,to); if(fw) return fw; }   // v12ledger: the selectors the fork paths added (engine/b3-fork.js)
   throw new Error('Battle 3 effect target not built yet: '+to);
 }
@@ -191,7 +192,7 @@ const B3_OPS={
   shield(F,c,e) {
     // Stage 19: `perCounter:{counter,add}` makes the shield bigger for each point of that Counter on the actor (Five-Hundred-Degree Boule: +10% per Oven Temp).
     const pc=e.perCounter?(c.actor.counters[e.perCounter.counter]||0)*e.perCounter.add:0;
-    for(const t of b3Who(F,c,e.to)) { const got=b3AddShield(F,t,t.maxHp*(e.pct+pc)*b3Mult(c.actor,'healGiven')*b3Sc(c,F),{src:c.actor,n:e.turns,clay:e.clay});
+    for(const t of b3Who(F,c,e.to)) { const got=b3AddShield(F,t,t.maxHp*(e.pct+pc)*b3Mult(c.actor,'healGiven')*b3Sc(c,F),{src:c.actor,n:e.turns,clay:e.clay,reflect:e.reflect});
       c.beats.push({t:'shield',tgt:t.key,n:got,sh:b3ShieldTotal(t),g:c.g}); }
   },
   revive(F,c,e) {
@@ -402,7 +403,7 @@ const B3_OPS={
   goldBall(F,c,e) { b3GoldBall(F,c); },
   // ruckus: adds to the Super Tag Team gauge (0 to 100, shared by the party). The gauge's own gains and the two spends are in
   // engine/b3-ruckus.js; this is how a Trait, Quirk or Skill that prints its own gain adds to them.
-  ruckus(F,c,e) { b3RuckusAdd(F,c.beats,c.g,e.n,c.actor&&c.actor.key,'trait'); },
+  ruckus(F,c,e) { b3RuckusAdd(F,c.beats,c.g,e.n,c.actor&&c.actor.key,e.why||'trait'); },   // v12bondsb: a rider passes why:'rider' (the combo's own gain is blocked, a rider's is not)
   // grant: the chosen family member takes one Skill at once, out of turn (spec 2.2 "Granted actions": one per unit per round).
   //   maxPep  only Skills that cost this much or less (never a Grand Capstone; a Basic only with basic:true);  free  it costs them nothing.
   // The rules only open the door (F.grant). Whoever drives the fight (the screen, the simulator) asks that member for their
@@ -410,7 +411,7 @@ const B3_OPS={
   // A door nobody used is closed by b3Next.
   grant(F,c,e) {
     const t=b3Who(F,c,e.to)[0]; if(!t||!b3Alive(t)||t.granted>=B3_RULES.grantedPerRound||!b3GrantSkills(F,t,e).length) return;
-    t.granted++; b3FrameMove(t); F.grant={key:t.key,by:c.actor.key,maxPep:e.maxPep,free:!!e.free,basic:!!e.basic};
+    t.granted++; b3FrameMove(t); F.grant={key:t.key,by:c.actor.key,maxPep:e.maxPep,free:!!e.free,basic:!!e.basic,hits:e.hits};   // v12bondsb: `hits` caps how many times the follow-up hits (b3Act in engine/b3-resolve.js; Rose's rider: a free 1-hit follow-up)
     c.beats.push({t:'grant',src:c.actor.key,tgt:t.key,g:c.g});
   },
   // foresee: each monster this move hit says who it will aim its next attack at, and keeps to that (engine/b3-foe.js b3Foresee).

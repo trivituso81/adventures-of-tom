@@ -416,6 +416,7 @@ function b3AddShield(F,u,amt,o) {
   if(!b3Alive(u)) return 0;
   const room=Math.max(0,Math.round(u.maxHp*B3_RULES.caps.shield)-b3ShieldTotal(u)),got=Math.min(room,Math.max(0,Math.round(amt)));
   if(got>0) { const sh={amt:got,n:(o&&o.n)||B3_RULES.shieldTurns,src:o&&o.src?o.src.key:null,skip:F.acting===u,mods:o&&o.src&&o.src.shieldMods&&o.src.shieldMods.length?o.src.shieldMods:null};
+    if(o&&o.reflect) sh.reflect=o.reflect;   // v12bondsb: a reflective shield throws that share of what it soaks back at the attacker (b3GlazeReflect)
     if(o&&o.clay) b3ClayBorn(sh,o.src);   // a clay shield of TNB's (engine/b3-custom.js)
     u.shields.push(sh); }
   return got;

@@ -13,6 +13,9 @@ Part B  a Lab fight with two monsters: at each Bond rank a Tag Team hits one mon
 Part C  a real story fight: the fight is handed every pair's Bond rank, a won fight counts one battle for every pair that fought it, the 4th battle together names the new Bond on the
         victory card (portrait and landscape), and a pair with Justin or Olivia starts at Bond II.
 Part D  the save: the Bond record goes into a save and comes back; a save from before has one made once; a damaged record is put right and loading twice changes nothing.
+Part E  (part b, v12bondsb) the 45 Tag Team riders on screen: in a Lab fight with Tom, Grace, Rose and Amy a Tag Team at Bond I leaves no Bond status, at Bond II and III a rider that puts a
+        status on the monster shows it on the monster (the rules and the view), a rider's beats play out and the fight goes on without a page error; Rose's follow-up from Amy's pair
+        (pair 22) is handed to the screen as a free Basic that hits once.
 Run (repo root): python3 tools/b3_bonds_test.py     Env: OUT = folder for the screenshots (default tools/shots).
 """
 import functools, http.server, json, os, socketserver, sys, threading
@@ -304,12 +307,89 @@ def part_d(br):
     pg.context.close()
 
 
+# Part E (v12bondsb): the riders on screen. A spend that keeps what the rider left behind: the statuses on every unit, the gauge, the door of a granted action.
+RSPEND = """([rank,gauge])=>{ B3.F.cfg.bondRank=rank; B3.F.ruckus=gauge; for(const f of B3.F.foes) { f.hp=f.maxHp=99999; f.st={}; } for(const p of B3.F.party) { p.hp=p.maxHp; p.pep=Math.max(p.pep,5); }
+  b3ViewSync(); b3Render(); b3Set({ruckus:gauge,move:'ruckus:double'}); const e=B3.deck.find(d=>d.ruckus==='double'); if(!e||!e.can.ok) return {err:'cannot: '+(e&&e.can.why)};
+  const key=(e.opts&&e.opts[0])?e.opts[0].key:null,actor=B3.actor.id,partner=e.P.partner&&e.P.partner.id,o=window.b3Play; let beats=null; window.b3Play=function(b,cb){ beats=b; window.b3Play=o; return o.apply(this,arguments); };
+  const ok=b3Commit('ruckus:double',key); window.b3Play=o; const F=B3.F,row=B3_BOND_BY_KEY[[actor,partner].sort((x,y)=>B3_BOND_ORDER.indexOf(x)-B3_BOND_ORDER.indexOf(y)).join('|')];
+  const tgt=(beats||[]).filter(x=>x.t==='hit').map(x=>x.tgt)[0];
+  return {ok,actor,partner,no:row.no,rank,tgt,fx:(B3_BOND_FX[row.no]||{}).rider||null,gauge:F.ruckus,beatTypes:(beats||[]).map(x=>x.t),
+    foeSt:F.foes.map(f=>[f.key,Object.keys(f.st)]),partySt:F.party.map(u=>[u.key,Object.keys(u.st)]),
+    grant:F.grant?{key:F.grant.key,id:b3Unit(F,F.grant.key).id,hits:F.grant.hits,basic:F.grant.basic,free:F.grant.free}:null,
+    riderGain:(beats||[]).filter(x=>x.t==='ruckus'&&x.n>0&&x.why==='rider').length}; }"""
+AFTER = """()=>({view:Object.fromEntries(B3.F.foes.map(f=>[f.key,(B3.view.u[f.key]||{}).st||[]])),actor:B3.actor&&B3.actor.id,granted:!!(B3.F.grant),ui:B3.ui,
+  deck:(B3.deck||[]).filter(d=>!d.ruckus).map(d=>d.id)})"""
+BASIC_HITS = """()=>{ const F=B3.F,G=F.grant,u=B3.actor; if(!G||!u) return {err:'no grant'}; const p=b3Auto(F,u); const o=window.b3Play; let beats=null; window.b3Play=function(b,cb){ beats=b; window.b3Play=o; return o.apply(this,arguments); };
+  const ok=b3Commit(p.skill,p.target); window.b3Play=o; return {ok,skill:p.skill,hits:(beats||[]).filter(x=>x.t==='hit'&&x.src===u.key).length,grantAfter:!!F.grant}; }"""
+
+
+def part_e(br):
+    t = 'riders'
+    pg, errs = lab_fight(br, 393, 852, '', 'new28', 'e', speed=3)
+    order = pg.evaluate("()=>B3_BOND_ORDER")
+    seen = {'status': 0, 'status3': 0, 'rank1': 0, 'gain': 0, 'grant': 0}
+    pairs = set()
+    for turn in range(40):
+        if seen['status'] >= 3 and seen['status3'] >= 1 and seen['rank1'] >= 1 and seen['grant'] >= 1 and seen['gain'] >= 1:
+            break
+        check(to_partner(pg), f'{t}: a turn with a partner next came up (turn {turn})')
+        rank = (1, 2, 3)[turn % 3]
+        v = pg.evaluate(RSPEND, [rank, 50])
+        if v.get('err'):
+            check(False, f'{t}: Tag Team at Bond {rank}: {v["err"]}')
+            break
+        pairs.add(v['no'])
+        tag = f'{t}: pair {v["no"]} ({v["actor"]} and {v["partner"]}) at Bond {rank}'
+        mine = [x for st in v['foeSt'] + v['partySt'] for x in st[1] if x.startswith('bd_')]
+        if rank == 1:
+            seen['rank1'] += 1
+            check(not mine, f'{tag}: Bond I has no rider, so no Bond status is left on anyone: {mine}')
+        else:
+            ids = [e['id'] for e in ((v['fx'] or {}).get('effects') or []) if e.get('op') == 'status' and e.get('to') == 'target' and e['id'].startswith('bd_')]
+            if ids:
+                seen['status'] += 1
+                if rank == 3:
+                    seen['status3'] += 1
+                on = dict(v['foeSt']).get(v['tgt'], [])
+                check(all(i in on for i in ids), f'{tag}: the rider put {ids} on the monster it hit ({v["tgt"]}): {on}')
+            if any(e.get('op') == 'ruckus' for e in ((v['fx'] or {}).get('effects') or [])):
+                seen['gain'] += 1
+                check(v['riderGain'] == 1 and v['gauge'] == 10, f'{tag}: the rider builds 10% of the gauge after the spend took 50: gauge {v["gauge"]}, gains {v["riderGain"]}')
+            if v['no'] == 22:
+                seen['grant'] += 1
+                g = v['grant']
+                check(bool(g) and g['id'] == 'rose' and g['basic'] and g['free'] and g['hits'] == 1, f'{tag}: Rose is handed a free Basic that hits once: {g}')
+        pg.wait_for_function("()=>battle.state==='command'&&(B3.actor||B3.ui==='done')", timeout=90000)
+        a = pg.evaluate(AFTER)
+        if rank >= 2 and v['no'] == 22 and v['grant']:
+            check(a['granted'] and a['actor'] == 'rose', f'{tag}: the screen gives the turn to Rose: {a["actor"]} (grant {a["granted"]})')
+            r = pg.evaluate(BASIC_HITS)
+            check(r.get('ok') and r['hits'] == 1 and not r['grantAfter'], f'{tag}: the follow-up is one hit and the door closes: {r}')
+            pg.wait_for_function("()=>battle.state==='command'&&(B3.actor||B3.ui==='done')", timeout=90000)
+        if rank >= 2:
+            ids = [e['id'] for e in ((v['fx'] or {}).get('effects') or []) if e.get('op') == 'status' and e.get('to') == 'target' and e['id'].startswith('bd_')]
+            if ids:
+                got = dict(v['foeSt']).get(v['tgt'], [])
+                shown = a['view'].get(v['tgt'], [])
+                # a status that ran out in the turns the player played since is not an error; only ones still on the unit must be in the view
+                again = pg.evaluate("(k)=>Object.keys(B3.F.foes.find(f=>f.key===k).st)", v['tgt'])
+                check(all(i in shown for i in ids if i in again), f'{tag}: the screen shows what the rider left on the monster: {shown}')
+        if rank == 3 and v['no'] == 1:
+            pg.screenshot(path=os.path.join(OUT, 'b3-bonds-rider.png'))
+    check(seen['status'] >= 3 and seen['status3'] >= 1, f'{t}: saw riders that put a status on the monster at Bond II ({seen["status"]}) and III ({seen["status3"]}) among pairs {sorted(pairs)}')
+    check(seen['rank1'] >= 1 and seen['gain'] >= 1, f'{t}: saw Bond I ({seen["rank1"]}) and a rider that builds the gauge ({seen["gain"]})')
+    check(seen['grant'] >= 1, f'{t}: saw pair 22 hand Rose her follow-up ({seen["grant"]}); pairs seen {sorted(pairs)}')
+    check(not real(errs), f'{t}: page errors {real(errs)[:3]}')
+    pg.context.close()
+
+
 with sync_playwright() as p:
     br = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
     part_a(br)
     part_b(br)
     part_c(br)
     part_d(br)
+    part_e(br)
     br.close()
 
 if fails:
