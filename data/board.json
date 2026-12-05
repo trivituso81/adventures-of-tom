@@ -13935,7 +13935,7 @@
    "id": "c-animstudio1",
    "tag": "animstudio1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "title": "Battle animations: one final production process",
    "next": "In progress: judging Gemini's keyframe method and the batch proposal, writing the final process as claude/animation-studio.md, retiring the old Battle Animations cards and adding the cards for the first steps. Nothing is generated or spent.",
@@ -13950,6 +13950,10 @@
     {
      "d": "2026-12-04",
      "t": "Tom: \"Review and finalize the battle animation production process for The Adventures of Tom. Quality comes first, cost second, and my copy-paste time is a real cost.\" New card. He attached his full Gemini chat for Move 1 and the research report it started from."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -13976,6 +13980,16 @@
    "cards": [
     "c-v12overpep",
     "c-v12ledger"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukDss7G2SybRyKWRZwr",
+   "title": "Battle animations: one final production process",
+   "first": "2026-12-04T16:53:45-08:00",
+   "last": "2026-12-04T16:53:45-08:00",
+   "tags": [],
+   "cards": [
+    "c-animstudio1"
    ]
   },
   {
@@ -20270,8 +20284,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "456f9b1721190a585219280e8db18849e80bfa3c",
- "synced_at": "2026-12-05T00:52:31+00:00",
+ "synced": "b705847dd73d7ac607020e692ff133b0b4f00445",
+ "synced_at": "2026-12-05T00:54:43+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
