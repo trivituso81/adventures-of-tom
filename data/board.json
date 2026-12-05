@@ -17354,6 +17354,29 @@
      "t": "Started: the conversation claimed this card."
     }
    ]
+  },
+  {
+   "id": "svc-voice-gen",
+   "service": "voice-gen",
+   "lane": "elevenlabs",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "voice-gen is running",
+   "next": "voice-gen is running",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47514628787",
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "voice-gen started."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05"
   }
  ],
  "sessions": [
@@ -23628,19 +23651,6 @@
    "cards": [
     "c-gem1v"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGMJuribVVmWEeAZDa",
-   "title": "Fix: Watch Grace, Soup-Dumpling Squeeze",
-   "first": "2026-11-21T10:53:26-08:00",
-   "last": "2026-11-21T11:28:35-08:00",
-   "tags": [
-    "fix-anim-grace-squeeze-qxima",
-    "fix-anim-grace-squeeze-qxim"
-   ],
-   "cards": [
-    "c-fix-anim-grace-squeeze-qxim"
-   ]
   }
  ],
  "seen": {
@@ -23790,8 +23800,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "92793b8534f50e32c7a00e7193bd6517f98ae40a",
- "synced_at": "2026-12-05T11:28:30+00:00",
+ "synced": "603955eaade659044b164ff3b4e83bac42ac3801",
+ "synced_at": "2026-12-05T11:28:44+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
