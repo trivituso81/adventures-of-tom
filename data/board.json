@@ -18215,6 +18215,37 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "c-musicmerge4",
+   "tag": "musicmerge4",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Game Shell",
+   "title": "Merge Tom's refreshed music takes",
+   "next": "Find which tracks in Tom's music export (Dec 4) are not in the game yet, merge them, test, push.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukEGpFAHZKXfPbzg4bw",
+    "opening": "\"refreshed music file - not all are in the live game but im not sure which\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom sent local-music-export (34 tracks): \"refreshed music file - not all are in the live game but im not sure which\". Card made by musicmerge4."
+    }
+   ],
+   "blocks": [],
+   "prompt": {
+    "what": "Merges the new takes in Tom's music export into the game and pushes.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: known merge steps in docs/MUSIC_LIBRARY.md section 4)",
+    "effort": "medium (steps are known)",
+    "text": "Read CLAUDE.md, docs/MUSIC_LIBRARY.md section 4 and the card c-musicmerge4 in data/board.json. Your first push is the commit board: start c-musicmerge4. Tom's export is local-music-export.json attached to the conversation. Compare every track with the live mp3 (decode both and correlate; same peak level and loudness in music/manifest.json means the same take), merge only the tracks that differ with python3 -I tools/music-library/merge-local.py <export> music --only=<ids>, run node tools/music-library/make-index.js, listen-check each loop seam with tools/music-library/seam.py, run python3 tools/music-library/test.py and python3 tools/smoke.py, then ship with python3 tools/ship.py musicmerge4. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
