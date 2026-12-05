@@ -18002,7 +18002,7 @@
    "theme": "Battle Animations",
    "title": "Fresh Tom guard animation, no ground shadow",
    "blocks": [],
-   "next": "Open a new conversation in the Little Elsewhere Project and paste the prompt (Copy prompt on this card). It writes the animator message and a Tom card.",
+   "next": "Shipped as guardfresh1: Tom start pictures made from his hero; the animator message is on t-guardfresh-paste; the bake is c-guardfresh2.",
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
@@ -18021,6 +18021,10 @@
     {
      "d": "2026-12-04",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "guardfresh1: tom-start.png and tom-start-768x1344.png made free from the approved hero (same box as the studio anchor). One message for the animator (pose picture, then rise and lower clips, no ground shadow) on Tom card t-guardfresh-paste, which blocks the bake card c-guardfresh2. Nothing baked."
     }
    ],
    "prompt": {
@@ -18032,7 +18036,7 @@
     "effort": "medium (known steps, frames judged by eye)",
     "text": "Read CLAUDE.md, claude/animation-studio.md (the whole file) and the history of cards c-guardclips, c-guardclips2, c-guardrise1, c-guardtom1 in data/board.json. Your first push is the commit board: start c-guardfresh1. Facts: Tom's guard in the game is his own arms-crossed upload (art/raw/clips/own-tom-guard-t1.mp4). The animator's Tom rise and lower clips (a boxing stance like the other eight) had a beige ground patch between the feet; two shape-based cleanups failed and a colour cleanup distorted Tom (shoes and outline eaten), so it was undone in guardtom2. Rule from Tom (12-04 23:19): never remove artifacts by cutting pixels; make a fresh animation instead. Do: (1) write the animator message for ONE fresh Tom guard rise clip and ONE guard lower clip in the Animation Studio method (pictures first, then clips): same Tom picture as the other eight use (art/raw/studio/guard/ has their start and pose pictures; if Tom's start and pose pictures are missing, make them the way guardpics1 made the others), the message must say in words: no ground shadow, no contact shadow, no floor patch, no cast shadow under or between the feet, flat #FF00FF background, feet planted, 24 fps, 56 pictures, 720x1280 (names tom-guard-rise and tom-guard-lower). Put the message on a new Tom card (ask setup) that blocks a new Claude card for the bake, with the exact words for Tom to paste in the fal chat. (2) Do NOT bake anything until the clips are in and you have looked at the feet of every frame (crop and enlarge) and found no patch; if a patch is there, do not clean it: say so and ask for a redo. When clean, bake as the other eight were (rise clip, pose loop, lower clip joined at the best matching pair of pictures; see CHANGES guardclips2) with bake_clip.py --kind guard --key soft, then python3 -I tools/guardrise_test.py, python3 -I tools/video_only_test.py, python3 tools/smoke.py, python3 tools/ship.py guardfresh1. Tell Tom with the two-line handoff and card links. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "t-guardfresh-paste"
   },
   {
    "id": "b-guardtom2",
@@ -18102,6 +18106,60 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "t-guardfresh-paste",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "title": "Paste the fresh Tom guard message into the fal animator chat",
+   "ask": "setup",
+   "blocks": [
+    "c-guardfresh2"
+   ],
+   "next": "Open a new chat with the fal animator and paste the message below as one message (it is also in the reply that named this card). Then open a NEW conversation in the Little Elsewhere Project, paste the animator's whole reply with its links, and add the line: the fresh Tom guard is made. That unblocks the card c-guardfresh2 (Check and bake Tom's fresh guard). Cost: one picture and two clips of 2 seconds, about $0.41. Nothing is cut out of pixels: if the feet show any patch or shadow, the next session asks for a redo instead of cleaning it.\n\nMESSAGE TO PASTE:\nGUARD LIST: Tom, fresh guard rise and guard lower. 3 jobs: one picture, then two clips. This message is my OK to run all 3 jobs now, without asking again. Run each job exactly once. If a job fails, write FAILED and the reason, skip every job made from it, and go on with the rest. Do not remove backgrounds, do not make extra versions, no zip. These settings replace your saved rules for this list; tell me any saved rule that changed a job.\n\nThe rule for every job: no ground shadow, no contact shadow, no floor patch, no cast shadow under or between the feet. The background is flat #FF00FF magenta everywhere, and the shoes stand directly on it with nothing painted around them.\n\nJOB 1. File: tom-guard-pose.png\nSettings: Nano Banana 2.1 edit, 1K, 9:16, PNG, 1 image, seed 1.\nSource (public link, use it as the input picture): https://raw.githubusercontent.com/trivituso81/adventures-of-tom/main/art/raw/studio/guard/tom-start.png\nPrompt: He takes a boxing guard. Both knees bent, his feet a little wider apart than now, both feet flat on the ground. His upper body turns a little toward the left edge of the picture. Both fists raised in front of his chin with the elbows tucked in to his sides: the forward arm, the one without the wristwatch, a little ahead toward the left edge; the wristwatch arm's fist just in front of his chin. The wristwatch stays on the wristwatch arm. Eyebrows lowered a little, eyes looking toward the left edge, lips closed. His face, hair, clothes and shoes stay exactly as they are. The background stays flat #FF00FF magenta with no shadow, no contact shadow and no floor patch under or between the feet.\nFree after the edit, in this order: resize the result to exactly 720x1280; then scale it to 768x1365; then cut it to 768x1344 by removing 21 rows from the bottom only. That is exactly how tom-start-768x1344.png (below) was made from tom-start.png, so his feet land on the same row. Use this fitted picture as tom-guard-pose.png in jobs 2 and 3.\n\nSettings for jobs 2 and 3: H3 Max image to video, 768P, 9:16, length 2 seconds (it comes back 2.333 s, 56 pictures at 24 fps: that is what I want), 1 seed (seed 1), prompt expansion off, no audio. First frame and last frame both locked to the pictures given, used exactly as given: no crop, no resize, no edit. Deliver each clip as MP4 at 720x1280, 24 fps, 56 pictures: scale the 768x1344 video to 720x1260 and add 10 rows of #FF00FF at the top and 10 at the bottom (no stretch, no crop).\n\nJOB 2. File: tom-guard-rise.mp4\nFirst frame (public link): https://raw.githubusercontent.com/trivituso81/adventures-of-tom/main/art/raw/studio/guard/tom-start-768x1344.png\nLast frame: tom-guard-pose.png from job 1\nPrompt: Locked camera, flat #FF00FF magenta background, silent. His feet stay planted on the ground the whole time. 0.0 to 0.3 s: he stands still. 0.3 to 1.1 s: in one smooth move he bends both knees, widens his stance and raises both fists in front of his chin with the elbows tucked in, into the pose of the final frame. 1.1 to 2.0 s: he settles into the exact final frame and holds still. Mouth closed the whole time. No ground shadow, no contact shadow, no floor patch, no cast shadow under or between the feet.\n\nJOB 3. File: tom-guard-lower.mp4\nFirst frame: tom-guard-pose.png from job 1\nLast frame (public link): https://raw.githubusercontent.com/trivituso81/adventures-of-tom/main/art/raw/studio/guard/tom-start-768x1344.png\nPrompt: Locked camera, flat #FF00FF magenta background, silent. His feet stay planted on the ground the whole time. 0.0 to 0.3 s: he holds still. 0.3 to 1.1 s: in one smooth move he lowers both fists to his sides and straightens his knees and his stance, into the pose of the final frame. 1.1 to 2.0 s: he settles into the exact final frame and holds still. Mouth closed the whole time. No ground shadow, no contact shadow, no floor patch, no cast shadow under or between the feet.\n\nREPLY FORMAT: one line per job, in order: job number, file name, permanent link, model, settings, seed, prompt as sent, size made in pixels, length and frame count for the clips, charge. Then one line saying what the free fit of job 1 did. Then the total charge. Then any saved rule or account setting of yours that changed a job, or \"none\".",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Created by guardfresh1: Tom's start picture is made from his hero (art/raw/studio/guard/tom-start.png and tom-start-768x1344.png); the animator makes the pose picture and the two clips next."
+    }
+   ]
+  },
+  {
+   "id": "c-guardfresh2",
+   "tag": "guardfresh2",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "title": "Check and bake Tom's fresh guard",
+   "blocks": [],
+   "next": "Waits on Tom card t-guardfresh-paste (the animator's reply with the links). Then check the feet of every frame and bake only if clean.",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": ""
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Created by guardfresh1."
+    }
+   ],
+   "prompt": {
+    "what": "Check the animator's fresh Tom guard (pose picture, rise and lower clips) frame by frame and bake it only if no frame has a ground patch.",
+    "before": [
+     "Paste the message on card t-guardfresh-paste into a new fal animator chat.",
+     "Open a NEW conversation in the Little Elsewhere Project and paste the animator's whole reply, then this prompt."
+    ],
+    "model": "Claude Opus 5.5",
+    "effort": "medium (known steps, frames judged by eye)",
+    "text": "Read CLAUDE.md, claude/animation-studio.md sections 3 and 6, claude/studio/tom-guard-fresh.md, and the cards c-guardfresh1 and t-guardfresh-paste in data/board.json. Your first push is the commit board: start c-guardfresh2. Facts: Tom's guard in the game is his own arms-crossed upload (art/raw/clips/own-tom-guard-t1.mp4). The animator was asked (card t-guardfresh-paste) for job 1 tom-guard-pose.png (768x1344 after its free fit), job 2 tom-guard-rise.mp4 and job 3 tom-guard-lower.mp4 (720x1280, 24 fps, 56 pictures, flat #FF00FF, no ground shadow, no contact shadow, no floor patch, no cast shadow under or between the feet). Tom's start pictures are art/raw/studio/guard/tom-start.png (720x1280, feet row 1102) and tom-start-768x1344.png (feet row 1175). Rule from Tom (12-04 23:19): never remove artifacts by cutting pixels; make a fresh animation instead. The animator's reply with the links is in Tom's first message of this conversation, or in the note or answer on t-guardfresh-paste. Do: (1) download every link into art/raw/studio/guard/ under its file name; check the pose picture is 768x1344 with its feet within 2 rows of 1175, and each clip is 720x1280, 24 fps, 56 pictures; measure each clip's first and last picture against the pictures it was locked to. (2) Do NOT bake anything until you have looked at the feet of every frame of both clips and of the pose picture: crop the band from the knees to 40 rows below the soles, enlarge it 3x, make contact sheets, and look at every frame, including the space between the feet. If any patch, shadow, smear or tint of the floor is there, do not clean it: write what you saw with the frame numbers into the card history, add a Tom card (ask setup) with the same message changed in ONE place for a redo, make it block a copy of this card, and end without shipping (history line with the words ended without shipping). Two misses the same way is the stop-loss. (3) When clean, bake as the other eight were (rise clip, pose loop, lower clip joined at the best matching pair of pictures; see docs/CHANGES.md guardclips2 and the header of data/clips/amy-guard.js) with tools/clip-bake/bake_clip.py --kind guard --key soft into tom_guard (data/clips/tom-guard.js, art/clips/tom-guard.webp, a new ?v= tag), source art/raw/clips/studio-tom-guard-rise-lower-t1.mp4; own-tom-guard-t1.mp4 stays as a Battle Guide take source. Look at the baked sheet and at Tom's Defend in a bench fight in portrait and landscape. Then python3 -I tools/guardrise_test.py, python3 -I tools/video_only_test.py, python3 tools/smoke.py, and python3 tools/ship.py guardfresh2. Set after to t-guardclipsplay and rewrite its next so it names Tom's new boxing guard. Tell Tom with the two-line handoff and card links. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "t-guardclipsplay"
   }
  ],
  "sessions": [
