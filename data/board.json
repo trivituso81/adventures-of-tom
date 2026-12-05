@@ -12961,7 +12961,7 @@
    "id": "c-perf-boardcheck1",
    "tag": "perfboardcheck1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Tools",
    "title": "Board check: block only on what a run changed",
    "next": "Ready to start: open a NEW conversation, choose Claude Sonnet 5.5, set effort to high and paste this card's prompt. This is the first of the performance fixes: it stops one bad card from freezing every card move and the night report. Start it before the other performance cards.",
@@ -12973,7 +12973,7 @@
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukGGbuEkeEMKspG1tGm",
+    "url": "https://claude.ai/code/session_01RXeukCdbLeN9yh7GVvxtGw",
     "opening": "\"Read CLAUDE.md, claude/handoff-rules.md and card c-perf-boardcheck1 in data/board.json, then sections 3.3 and 3.5 of claude/perf-audit.md\""
    },
    "history": [
@@ -12984,6 +12984,10 @@
     {
      "d": "2026-12-04",
      "t": "board-perfprompt1: prompt fixed. It said both \"fix the board_test failure whether the test or the page is wrong\" and \"do not touch board.html\"; it now allows the one wrong line of board.html and nothing else."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "after": "nothing for Tom: c-perf-triggers1",
@@ -13454,6 +13458,16 @@
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukCdbLeN9yh7GVvxtGw",
+   "title": "Board check: block only on what a run changed",
+   "first": "2026-12-04T17:45:00-08:00",
+   "last": "2026-12-04T17:45:00-08:00",
+   "tags": [],
+   "cards": [
+    "c-perf-boardcheck1"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
    "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
@@ -19781,8 +19795,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "ed2044b6b1c84152af57dfe1d02cdd256d961d88",
- "synced_at": "2026-12-05T01:43:26+00:00",
+ "synced": "1849131ebf1e82b22bc7e170f1dd25709f9e4cea",
+ "synced_at": "2026-12-05T01:45:55+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
