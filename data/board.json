@@ -15939,7 +15939,7 @@
    "id": "c-flightcancel1",
    "tag": "flightcancel1",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Wire Tom's Flight Canceled (7 s)",
@@ -15983,10 +15983,13 @@
     {
      "d": "2026-12-05",
      "t": "Built by the flightcancel1 session: assembly of four parts, 7.000 s, damage on the boom at 5.2 s drawn by the game (shout wave, knock, CANCELED words), Tom's Frequent Flier Skill 4 renamed Flight Canceled, draft line flight_canceled added. Tests flightcancel_test.py and flightcancel_pinhole_test.py (89 pictures, 0 pinhole pixels, 0 in the grey jeans). Podium and split-flap board are new Art Library entries, so the card waits on t-flightcancelart. Shipped as part flightcancel1a; flightcancel1 closes the card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Part shipped as flightcancel1a: Tom's Flight Canceled is built as a 7 second move from his own videos; it plays in the game once its podium and CANCELED board pictures are approved"
     }
    ],
-   "after": "t-flightcancelplay",
-   "waiting_on": "tom"
+   "after": "t-flightcancelplay"
   },
   {
    "id": "c-milertransfer1",
@@ -16466,6 +16469,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFWxKAxKggiawrKKgh",
+   "title": "Wire Tom's Flight Canceled (7 s)",
+   "first": "2026-12-05T00:22:00-08:00",
+   "last": "2026-12-05T00:41:41-08:00",
+   "tags": [
+    "flightcancel1a"
+   ],
+   "cards": [
+    "c-flightcancel1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDXgfXjAYFD1Qx2CUi",
    "title": "Make every character breathe and blink at the same rate",
    "first": "2026-12-04T22:44:26-08:00",
@@ -16499,16 +16514,6 @@
    ],
    "cards": [
     "c-guardfresh2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFWxKAxKggiawrKKgh",
-   "title": "Wire Tom's Flight Canceled (7 s)",
-   "first": "2026-12-05T00:22:00-08:00",
-   "last": "2026-12-05T00:22:00-08:00",
-   "tags": [],
-   "cards": [
-    "c-flightcancel1"
    ]
   },
   {
@@ -22703,22 +22708,6 @@
     "c-guidegen",
     "b-board-guidegen"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGu9qeueja9Yb7pRs5",
-   "title": "AI Costs page: plans, balances, every charge, the total",
-   "first": "2026-11-21T07:27:18-08:00",
-   "last": "2026-11-21T08:39:39-08:00",
-   "tags": [
-    "costs1",
-    "costs1icon",
-    "costsduoplan"
-   ],
-   "cards": [
-    "c-costs1",
-    "c-costs1icon",
-    "c-costsduoplan"
-   ]
   }
  ],
  "seen": {
@@ -22868,8 +22857,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "0896e3a516364057243dcb0defae3b623a97438d",
- "synced_at": "2026-12-05T08:36:49+00:00",
+ "synced": "a5afc58f38645913bce3835ea211d9a5a0939c3c",
+ "synced_at": "2026-12-05T08:41:59+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
