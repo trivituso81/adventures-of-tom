@@ -1,4 +1,5 @@
 [
+{"tag":"movebench13","at":"2026-11-27T16:00:19-08:00","what":"Each move can say what it holds (one thing) and what it wears, and have its own start picture made from the Hero with only the hands edited","card":"c-movebench-13","theme":"Battle Animations"},
 {"tag":"movebench12","at":"2026-11-27T14:30:10-08:00","what":"Which video an animation plays is in its settings file, and the Workbench can trim a video's first and last picture","card":"c-movebench-12","theme":"Battle Animations"},
 {"tag":"movebench11","at":"2026-11-27T11:38:12-08:00","what":"The Move Workbench has lasting things, a counter video and its effects, and a Capstone's set piece","card":"c-movebench-11","theme":"Battle Animations"},
 {"tag":"movebench10","at":"2026-11-27T08:45:54-08:00","what":"The Move Workbench has the eight steps that use an object, an objects grid, New object, and a pink box until the picture exists","card":"c-movebench-10","theme":"Battle Animations"},
