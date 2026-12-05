@@ -5,8 +5,10 @@ the way Tom opens them (cfg.radial), for three turns each:
  R2 the inner column holds the Main Vibe's moves, the outer column the Minor Vibe's picks (when there are any); each column has a header
  R3 no two pills overlap; every pill, header and the title are on the screen; no pill covers the acting member
  R4 (radialmenu2) tap and hold opens the ability card directly left of the held pill, on the screen; one tap on a pill uses the move
- R7 (radialmenu2) the command menu is one column of pills (Moves, Combo, Items, Guard, Escape) with the turn title left of its first pill; a tap on Moves opens the moves
- R8 (radialmenu2) the turn title ends left of the Main Vibe header, level with the Vibe's name, and Back sits under it
+ R7 (radialmenu2) the command menu is one column of pills (Moves, Combo, Items, Guard, Escape) with the turn title one pill step above its first pill; a tap on Moves opens the moves
+ R8 (radialmenu3) the turn title is level with a pretend pill above the top of the inner column (above the header on the Moves list), ending left of the
+    header, and Back sits under it
+ R9 (radialmenu3) the Overpep switch: shown beside Back, a tap turns it on, the moves that can be Overpepped show their Overpep cost, and a tap on one uses it Overpepped
  R5 a fight started without cfg.radial (every older test) keeps the storybook list
  R6 no page errors; every graphic it asks for loads
 Writes tools/shots/radial-<size>-t<turn>.png.  Run: python3 tools/radial_test.py
@@ -52,7 +54,7 @@ def wait_turn(pg, tag=None):
         c = pg.evaluate(CMDLOOK)
         check(c['cmds'] == ['moves', 'combo', 'items', 'guard', 'run'] and not c['list'], f'{tag} R7: the command menu is five pills in the radial style ({c["cmds"]})')
         t, f = c['title'], c['first']
-        check(bool(t and f) and t['r'] <= f['x'] + 1 and abs((t['y'] + t['h'] / 2) - (f['y'] + f['h'] / 2)) < 8, f'{tag} R7: the turn title is left of the first command pill, level with it')
+        check(bool(t and f) and t['b'] <= f['y'] + 2 and t['r'] <= f['r'] and (f['y'] - (t['y'] + t['h'] / 2)) < 2.2 * f['h'], f'{tag} R7: the turn title sits one pill step above the first command pill (radialmenu3)')
         pg.click('#b3-rad .rp.cmd[data-cmd=moves]'); pg.wait_for_timeout(350)
         check(pg.evaluate("()=>B3.menu") == 'moves', f'{tag} R7: a tap on the Moves pill opens the moves')
         return
@@ -77,9 +79,8 @@ with sync_playwright() as p:
             wait_turn(pg, f'{name} turn {turn}')
             v = pg.evaluate(LOOK); tag = f'{name} turn {turn} ({v["actor"]})'
             tb = pg.evaluate("""()=>{ const R=e=>e&&e.getBoundingClientRect(); const t=R(document.querySelector('#b3-rad .tt span')),b=R(document.querySelector('#b3-rad .bk')),h=R(document.querySelector('#b3-rad .hdw')),n=R(document.querySelector('#b3-rad .hdw .ht b'));
-              return t&&b&&h&&n?{tr:t.right,ty:t.top+t.height/2,tb:t.bottom,hl:h.left,ny:n.top+n.height/2,bt:b.top,br:b.right,bh:b.height}:null; }""")
-            moved_up = tb and abs(tb['ty'] - tb['ny']) >= 8
-            check(bool(tb) and tb['tr'] <= tb['hl'] + 1 and (abs(tb['ty'] - tb['ny']) < 8 or moved_up), f'{tag} R8: the turn title ends left of the Main Vibe header, level with its name {tb}')
+              return t&&b&&h&&n?{tr:t.right,ty:t.top+t.height/2,tb:t.bottom,hl:h.left,ht:h.top,tbar:document.getElementById('b3-turns').getBoundingClientRect().bottom,ny:n.top+n.height/2,bt:b.top,br:b.right,bh:b.height}:null; }""")
+            check(bool(tb) and tb['tr'] <= tb['hl'] + 1 and (tb['ty'] < tb['ht'] or tb['ty'] <= tb['tbar'] + 40), f'{tag} R8: the turn title is above the Main Vibe header row, ending left of the header (radialmenu3) {tb}')
             check(bool(tb) and tb['bt'] >= tb['tb'] - 1 and abs(tb['br'] - tb['tr']) < 3 and tb['bh'] >= 27, f'{tag} R8: Back sits under the title, right-aligned with it, 28 px tall')
             check(v['on'] and not v['listShown'], f'{tag} R1: the radial menu shows and the storybook list is hidden')
             got = sorted(x['i'] for x in v['pills'] if not x['lock']); want = sorted(m['i'] for m in v['moves'])
@@ -97,6 +98,17 @@ with sync_playwright() as p:
             check(all(on(r) for r in P + v['heads_r'] + ([v['title']] if v['title'] else [])), f'{tag} R3: every pill, header and the title is on the screen')
             check(not any(overlap(r, v['act'], 3) for r in P), f'{tag} R3: no pill covers {v["actor"]}')
             pg.screenshot(path=os.path.join(OUT, f'radial-{name}-t{turn}.png'))
+            if turn == 0:
+                pg.evaluate("()=>{ B3.actor.pep=9; b3Render(); }"); pg.wait_for_timeout(250)
+                check(pg.locator('#b3-rad .ovt').count() == 1, f'{tag} R9: the Overpep switch is shown')
+                pg.click('#b3-rad .ovt'); pg.wait_for_timeout(300)
+                st = pg.evaluate("()=>({on:B3RAD.ov,glow:[...document.querySelectorAll('#b3-rad .rp.ovr')].map(p=>Number(p.dataset.i)),want:B3.deck.map((e,i)=>e.ov&&!e.ov.why?i:-1).filter(i=>i>=0),caps:[...document.querySelectorAll('#b3-rad .rp.ovr .cp b')].map(b=>b.textContent)})")
+                check(st['on'] and st['glow'] and sorted(st['glow']) == sorted(st['want']) and all(c.startswith('✦') for c in st['caps']), f'{tag} R9: switch on, the {len(st["want"])} moves that can be Overpepped show their Overpep cost {st["caps"]}')
+                pg.evaluate("()=>{ const o=window.b3Commit; window.__cm=[]; window.b3Commit=function(a,b){ window.__cm.push(a); window.b3Commit=o; return o.apply(this,arguments); }; }")
+                pg.click(f'#b3-rad .rp[data-i="{st["want"][0]}"]'); pg.wait_for_timeout(300)
+                cm = pg.evaluate("()=>window.__cm")
+                check(bool(cm) and cm[0].endswith('~op'), f'{tag} R9: one tap on a glowing move uses it Overpepped ({cm})')
+                continue
             # R4: tap and hold opens the card directly left of the held pill; one tap uses the move
             j = pg.evaluate("()=>{ let i=B3.deck.findIndex(e=>(!e.menu||e.menu==='moves')&&e.grp!=='basic'&&e.can.ok&&e.S&&(e.S.target==='foe'||e.S.target==='self'||e.S.target==='all_foes')); if(i<0) i=B3.deck.findIndex(e=>e.grp==='basic'); return i; }")
             pr = pg.evaluate("(j)=>{ const b=document.querySelector('#b3-rad .rp[data-i=\"'+j+'\"]').getBoundingClientRect(); return {x:b.left,y:b.top,w:b.width,h:b.height}; }", j)

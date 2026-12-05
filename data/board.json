@@ -17191,7 +17191,7 @@
    "changed": "2026-12-05",
    "blocks": [],
    "first": "Nothing: build radialmenu1 is pushed.",
-   "next": "On the Duo unfolded, held sideways (or the desktop): open the game, tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. Each turn opens with the first menu as pills (Moves, Combo, Items, Guard, Escape); tap Moves. Look at: the turn title left of the Main Vibe header with Back under it, the two curved columns (Minor Vibe outside, Main Vibe inside) with your new Vibe icons, and the pills. One tap on a move uses it; press and hold a move to open its card on its left (tap a monster first to choose who the move goes to). Judge look and feel only; Claude tested the yes or no facts. Tap All good, or Something is wrong and say what to change.",
+   "next": "On the Duo unfolded, held sideways (or the desktop): open the game, tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. Each turn opens with the first menu as pills (Moves, Combo, Items, Guard, Escape); tap Moves. Look at: the turn title one pill step above the top of the right-hand column with Back and the Overpep switch under it (turn the switch on: the moves that can be Overpepped glow with their new cost, and one tap uses them Overpepped), the two curved columns (Minor Vibe outside, Main Vibe inside) with your new Vibe icons, and the pills. One tap on a move uses it; press and hold a move to open its card on its left (tap a monster first to choose who the move goes to). Judge look and feel only; Claude tested the yes or no facts. Tap All good, or Something is wrong and say what to change.",
    "steps": [
     "Duo unfolded sideways or desktop: RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1.",
     "Each turn: look at the first menu as pills, then tap Moves.",
@@ -17210,6 +17210,10 @@
     {
      "d": "2026-12-05",
      "t": "radialmenu2: what to look at now includes the new title spot, one-tap use, tap and hold for the card, and the first menu as pills."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "radialmenu3: added the Overpep switch and the higher turn title to what to look at."
     }
    ]
   },
@@ -17323,7 +17327,7 @@
    "col": "prog",
    "theme": "Battle System",
    "title": "Radial menu: Overpep switch, title one step up",
-   "next": "Add an Overpep switch to the radial Moves list and move the turn title up one pill step on both radial menus.",
+   "next": "Shipped radialmenu3: an Overpep switch beside Back on the radial Moves list (on: the moves that can be Overpepped glow and show their Overpep cost, and one tap uses them Overpepped), and the turn title one pill step higher on both radial menus. Waiting on Tom's look: card t-radialplay.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -17352,8 +17356,13 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Built radialmenu3 in engine/b3-radial.js and b3-radial.css (switch tap in engine/b3-deck.js). tools/radial_test.py passes (new R9, R7 and R8 updated)."
     }
-   ]
+   ],
+   "after": "t-radialplay"
   },
   {
    "id": "svc-voice-gen",

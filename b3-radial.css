@@ -104,3 +104,15 @@
 #b3-rad .rp.cmd .why{font:700 11.5px/1.1 var(--s-text);font-style:normal;color:#5a3814;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #b3-rad .rp.cmd .why.rec{color:#2f6b2a}
 #b3-rad .rp.cmd .cp .chev{font:900 26px/1 var(--s-disp);margin-top:-3px}
+/* radialmenu3: the Overpep switch beside Back (cream and gold like the card's Overpep box; on: gold glow, the knob slides right) */
+#b3-rad .ovt{pointer-events:auto;height:32px;display:flex;align-items:center;gap:7px;padding:0 6px 0 11px;border-radius:16px;border:1.5px solid #6b4518;background:linear-gradient(#fff4dc,#efd3a2);box-shadow:0 1px 2px rgba(40,20,5,.45);cursor:pointer;white-space:nowrap;-webkit-touch-callout:none;user-select:none}
+#b3-rad .ovt b{font:800 14px/1 var(--s-disp);color:#4a2c10}
+#b3-rad .ovt .sw{position:relative;width:34px;height:20px;border-radius:10px;background:#b9a07a;box-shadow:inset 0 1px 2px rgba(40,20,5,.5);transition:background .15s}
+#b3-rad .ovt .sw i{position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff8e6;box-shadow:0 1px 2px rgba(40,20,5,.5);transition:left .15s}
+#b3-rad .ovt.on{background:linear-gradient(#ffe9a8,#e9b24c);box-shadow:0 0 0 2px #ffe08a,0 0 10px #ffd04a,0 1px 2px rgba(40,20,5,.45)}
+#b3-rad .ovt.on .sw{background:#5a8f2a}
+#b3-rad .ovt.on .sw i{left:16px}
+/* with the switch on: the moves that will be Overpepped glow; the rest fade a little */
+#b3-rad .rp.ovr:not(.hi){filter:drop-shadow(0 0 4px #ffd04a)}
+#b3-rad .rp.ovr .cp b{font-size:14px;letter-spacing:-.3px}
+#b3-rad .rp.ovno{opacity:.62}

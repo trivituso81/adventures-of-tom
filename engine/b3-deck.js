@@ -286,6 +286,7 @@ const b3UnitAt=(cx,cy)=>{ const q=btCanvasPt(cx,cy); if(!q||!q.inside) return nu
     if(e.target.closest('#b3-list [data-pen]')) { e.stopPropagation(); blSwitchTab(); return; }   // v12ledger: the MAIN / MINOR pennant
     const ovp=e.target.closest('#b3-list [data-over]'); if(ovp) { e.stopPropagation(); b3OverToggle(); return; }
     if(e.target.closest('#b3-rad [data-back]')) { b3CmdBack(); return; }   // radialmenu1 (engine/b3-radial.js)
+    if(e.target.closest('#b3-rad [data-ovt]')) { e.stopPropagation(); b3RadOvToggle(); return; }   // radialmenu3: the Overpep switch
     const rov=e.target.closest('#b3-rad [data-over]'); if(rov) { e.stopPropagation(); b3OverToggle(); return; }
     const rmv=e.target.closest('#b3-rad [data-i]'); if(rmv) { b3RadTap(Number(rmv.dataset.i)); return; }   // radialmenu2: one tap uses the move (tap and hold opens its card)
     if(e.target.closest('#b3-rad .rcw')) { b3RadCloseCard(); return; }

@@ -16,7 +16,7 @@
 // Graphics: art/ui/radial/ (cut from Tom's pictures in art/raw/ui-radial/ by tools/radial/cut_assets.py). Every rule and number comes from the deck
 // (B3.deck, engine/b3-deck.js) and the preview (b3Preview); nothing here changes a rule.
 
-const B3RAD={PW:196,PH:48,GAP:6,CG:28,R:430,HH:52,TT:40,CARD:212,peek:null,hold:null,swallow:false};
+const B3RAD={PW:196,PH:48,GAP:6,CG:28,R:430,HH:52,TT:40,CARD:212,peek:null,hold:null,swallow:false,ov:false};   // ov: the Overpep switch of the Moves list (radialmenu3)
 const B3RAD_HOLD=420;   // how long a press must last to open the ability card instead of using the move   // pill width and height, gap between pills, gap between columns, the bow's radius, header and title heights, card width
 const B3R_ART='art/ui/radial/';
 const B3R_V='radialmenu1';
@@ -24,7 +24,7 @@ const B3R_V='radialmenu1';
 const B3R_FL={clobber:'fl-clobber',sizzle:'fl-sizzle',drench:'fl-drench',razzle:'fl-razzle',racket:'fl-racket',support:'fl-support'};
 const B3R_TGT={foe:'One foe',ally:'One family member',family:'One family member',self:'Self',random_foes:'Random foes',all_foes:'All foes',ko_ally:'A knocked-out member',
   adjacent_allies:'The members beside',field:'The whole field',ally_pair:'Two family members',family_or_ko:'One family member',foe_row:'Enemy row',either:'Anyone',foe_front:'Front row',whole_family:'Whole family'};
-const B3R_W={main:'Main Vibe',minor:'Minor Vibe',any:'Anytime',locked:'Unlocks at Rank {n}',trig:'Triggers',on:'on',over:'Overpep Upgrade',overOn:'Overpep is ON',
+const B3R_W={main:'Main Vibe',minor:'Minor Vibe',any:'Anytime',locked:'Unlocks at Rank {n}',trig:'Triggers',on:'on',over:'Overpep Upgrade',overOn:'Overpep is ON',ovt:'Overpep',ovtOn:'Overpep on: the next move you tap gets +{n} Pep of power',ovtOff:'Overpep off',
   tapUse:'Tap the move to use it',composure:'−{n} Composure',rec:'{n}t Rec'};
 
 const b3rSent=t=>{ t=String(t||''); t=t[0]?t[0].toUpperCase()+t.slice(1):t; return /[.!?]$/.test(t)?t:t+'.'; };
@@ -72,11 +72,19 @@ function b3RadTap(i) {
   if(B3RAD.swallow) { B3RAD.swallow=false; return; }
   if(!B3.active||battle.state!=='command'||B3.ui!=='deck'||!B3.deck[i]) return;
   const look=B3.look; B3RAD.peek=null;
-  if(B3.sel!==i) {
-    b3Select(i);
-    if(look) { const os=B3.deck[i].opts||[]; let k=os.findIndex(o=>o.units[0]&&o.units[0].key===look); if(k<0) k=os.findIndex(o=>o.units.some(t=>t.key===look)); if(k>=0&&!os[k].no) B3.aimK=os[k].key; }
-  }
-  b3Use();
+  const aimLook=()=>{ if(!look) return; const os=B3.deck[i].opts||[]; let k=os.findIndex(o=>o.units[0]&&o.units[0].key===look); if(k<0) k=os.findIndex(o=>o.units.some(t=>t.key===look)); if(k>=0&&!os[k].no) B3.aimK=os[k].key; };
+  if(B3.sel!==i) { b3Select(i); aimLook(); }
+  // radialmenu3: with the Overpep switch on, a move that can be Overpepped is used Overpepped (the deck entry keeps its index)
+  const e=B3.deck[i];
+  if(B3RAD.ov&&e&&e.ov&&!e.ov.why&&!e.over) { B3.over=e.id; b3DeckRefresh(); b3AimDefault(b3Entry()); aimLook(); }
+  b3Use();   // the switch turns itself off when the turn changes (b3RenderRadial, fresh)
+}
+// The Overpep switch (radialmenu3, Tom 12-05 03:21: "In the ability screen, we also need a way to toggle over Pep"): on, every move that can be Overpepped
+// shows its Overpep cost and is used Overpepped by one tap; off, nothing is. It turns itself off after a move is used and when the turn changes.
+function b3RadOvToggle() {
+  if(!B3.active||battle.state!=='command'||B3.ui!=='deck'||B3.menu!=='moves') return;
+  B3RAD.ov=!B3RAD.ov; if(!B3RAD.ov&&B3.over) { B3.over=null; b3DeckRefresh(); }
+  b3Sfx('select'); b3Render();
 }
 // Tapping the open card (not its Overpep box) closes it.
 function b3RadCloseCard() { if(B3RAD.peek==null) return; B3RAD.peek=null; b3Sfx('move'); b3Render(); }
@@ -113,7 +121,10 @@ function b3rPill(r,have,af,pv,u) {
   else if(x.S&&x.S.power) peeve=bxPeeve(x,false,u);
   const wk=peeve?'<i class="wk">'+btEsc(B3_FORECAST.weak)+' '+bcHeart+' '+B3_RULES.peeve+'x</i>':'';
   const poor=why&&!(x.cost>have);   // can't be used for a reason other than Pep: the whole pill greys out (no Pep: only the cap goes dark)
-  return '<div class="rp '+c.cls+(ic.length<2?' one':'')+(hi?' hi':'')+(poor?' poor':'')+(x.over?' ovon':'')+'" data-i="'+i+'" role="button" aria-pressed="'+hi+'" aria-label="'+btEsc(x.name)+'">'
+  // radialmenu3: with the Overpep switch on, a move that can be Overpepped shows ✦ and its Overpep cost; one that cannot shows its plain cost, faded
+  let ovc='';
+  if(B3RAD.ov) { if(x.ov&&(!x.ov.why||x.over)) { c.cls='gold'; c.n='✦'+x.ov.cost; c.word=null; ovc=' ovr'; } else ovc=' ovno'; }
+  return '<div class="rp '+c.cls+(ic.length<2?' one':'')+(hi?' hi':'')+(poor?' poor':'')+(x.over?' ovon':'')+ovc+'" data-i="'+i+'" role="button" aria-pressed="'+hi+'" aria-label="'+btEsc(x.name)+'">'
     +'<span class="wl">'+ic.map(f=>'<img src="'+b3rImg(f)+'" alt="">').join('')+'</span>'
     +'<span class="nm"><b>'+btEsc(x.name)+'</b>'+wk+'</span>'
     +'<span class="cp"><b>'+btEsc(c.n)+'</b>'+(c.word===''?'':'<i>'+btEsc(B3_FORECAST.pepWord)+'</i>')+'</span></div>';
@@ -165,7 +176,7 @@ function b3rCmdPill(k,i) {
 function b3RenderRadial(g) {
   const el=b3RadEl(); if(!el) return;
   const u=B3.actor,fa=b3StoryFamBoxes(g)[u.key]; if(!fa) { b3RadHide(); return; }
-  const cmd=B3.menu==='cmd',fresh=B3RAD.shownFor!==u.key+(cmd?':cmd':':moves'); if(fresh) B3RAD.peek=null;
+  const cmd=B3.menu==='cmd',fresh=B3RAD.shownFor!==u.key+(cmd?':cmd':':moves'); if(fresh) { B3RAD.peek=null; B3RAD.ov=false; }
   const v=B3.view&&B3.view.u[u.key],have=v?v.pep:u.pep,pv=B3.pvNow,os=cmd?null:b3AimOpt(),af=os?os.units.filter(t=>t.side==='foe'):[];
   const cols=cmd?[{side:'inner',head:null,rows:B3_CMD.map((k,i)=>({cmd:k,ci:i}))}]:b3rColumns(u),P=B3RAD;
   const top=g.TB+P.TT+4,bottom=g.cards.y-8,cy=Math.max(top+P.HH+120,Math.min(bottom-120,fa.y+fa.h*.42));
@@ -180,7 +191,7 @@ function b3RenderRadial(g) {
     const rows=C.rows.map((r,k)=>{ const py=y0+k*(P.PH+gap),dy=py+P.PH/2-cy,dx=R-Math.sqrt(Math.max(0,R*R-dy*dy));
       let right=xr+dx; if(ci===0&&py+P.PH>fa.y+8&&py<fa.feet) right=Math.min(right,fa.x-8);   // never onto the acting member
       return {r,x:right-P.PW,y:py}; });
-    lay.push({C,rows,y0,pillsH,xr});
+    lay.push({C,rows,y0,pillsH,xr,R,cy});
   });
   // arcs (Tom's beaded gold arcs): one along the left of each column, the small one between the inner column and the member
   lay.forEach((L,ci)=>{ const xs=L.rows.map(o=>o.x),mx=Math.min(...xs),bow=Math.max(...xs)-mx;
@@ -194,6 +205,8 @@ function b3RenderRadial(g) {
   const ttl=bxW(B3_FORECAST.turnOf,{n:u.name});
   h+='<div class="tt"><span data-t="'+btEsc(ttl)+'">'+btEsc(ttl)+'</span></div>';
   if(!cmd) h+='<button type="button" class="bk" data-back="1">‹ '+btEsc(B3_FORECAST.back)+'</button>';
+  // radialmenu3: the Overpep switch, beside Back, once Overpep is open for at least one move on the list
+  if(!cmd&&B3.deck.some(x=>(!x.menu||x.menu==='moves')&&x.ov)) h+='<button type="button" class="ovt'+(B3RAD.ov?' on':'')+'" data-ovt="1" aria-pressed="'+B3RAD.ov+'" title="'+btEsc(B3RAD.ov?bxW(B3R_W.ovtOn,{n:B3_RULES.overpep.pep}):B3R_W.ovtOff)+'"><b>✦ '+btEsc(B3R_W.ovt)+'</b><span class="sw"><i></i></span></button>';
   // the ability card: after a tap and hold (or while the keys move the highlight), directly left of that move's pill
   const sel=B3.deck[B3.sel],hiO=cmd?null:lay.flatMap(L=>L.rows).find(o=>!o.r.lock&&o.r.i===B3.sel),showCard=!cmd&&sel&&sel.S&&hiO&&(B3RAD.peek===B3.sel||B3.keys);
   if(showCard) h+='<div class="rcw" data-cy="'+(hiO.y+P.PH/2)+'" style="left:'+Math.max(6,hiO.x-P.CARD-12)+'px;top:'+top+'px;width:'+P.CARD+'px">'+b3rCard(sel,u,have,cols)+'</div>';
@@ -205,21 +218,22 @@ function b3RenderRadial(g) {
   if(cw) { const ch=cw.offsetHeight,want=Number(cw.dataset.cy)-ch/2; cw.style.top=Math.max(g.TB+4,Math.min(g.cards.y-8-ch,want))+'px'; }
 }
 
-// The turn title's right edge is 10 px left of the Main Vibe header, its middle level with the middle of the Vibe's name (the command menu, which has no
-// header: left of its first pill, level with it); Back sits under the title, right-aligned with it. Measured after render (the name may wrap). If the title
-// and Back would run into the Minor Vibe header, they move up above that header instead.
+// The turn title: level with a pretend pill one step above the top of the inner column, ending 10 px left of it; Back (and the Overpep switch, left of Back)
+// sit under the title, right-aligned with it. If they would run into the Minor Vibe header, they move up above that header instead.
 function b3rPlaceTitle(el,lay,P,g) {
-  const tt=el.querySelector('.tt'),bk=el.querySelector('.bk'),hds=el.querySelectorAll('.hdw'); if(!tt) return;
-  const L0=lay[0],f=L0.rows[0],ih=L0.C.head?hds[0]:null;
-  let rx,cy;
-  if(ih) { const hy=L0.y0-P.HH,hd=ih.querySelector('.hd'),nm=ih.querySelector('.ht b'); rx=f.x-14-10; cy=hy+P.HH/2; if(hd&&nm) cy=hy+hd.offsetTop+nm.offsetTop+nm.offsetHeight/2; }
-  else { rx=f.x-12; cy=f.y+P.PH/2; }
-  const th=tt.offsetHeight,tw=tt.offsetWidth,bh=bk?bk.offsetHeight:0,bw=bk?bk.offsetWidth:0,gap=bk?6:0;
+  const tt=el.querySelector('.tt'),bk=el.querySelector('.bk'),ot=el.querySelector('.ovt'),hds=el.querySelectorAll('.hdw'); if(!tt) return;
+  // radialmenu3 (Tom 12-05 03:22: "Move Tom's turn up as if it were parallel with another pill that was above the top pill on the right side"): the title is level
+  // with a pretend pill one step above the top of the inner column (above its header on the Moves list), 10 px left of where that pill would stand on the bow.
+  const L0=lay[0],ih=L0.C.head?hds[0]:null,colTop=ih?L0.y0-P.HH:L0.y0,sy=colTop-P.GAP-P.PH,dyS=sy+P.PH/2-L0.cy;
+  const sx=L0.xr+(L0.R-Math.sqrt(Math.max(0,L0.R*L0.R-dyS*dyS)))-P.PW;
+  const rx=Math.min(sx-10,ih?L0.rows[0].x-14-10:Infinity),cy=sy+P.PH/2;   // never past the Main Vibe header's left edge, so Back and the switch stay clear of it
+  const th=tt.offsetHeight,tw=tt.offsetWidth,bh=Math.max(bk?bk.offsetHeight:0,ot?ot.offsetHeight:0),bw=(bk?bk.offsetWidth:0)+(ot?ot.offsetWidth+8:0),gap=bk?6:0;
   let ty=cy-th/2;
   const oh=lay[1]&&lay[1].C.head?{x:lay[1].rows[0].x-14,y:lay[1].y0-P.HH,w:P.PW+28,h:P.HH}:null;
   const hits=t=>oh&&rx-Math.max(tw,bw)<oh.x+oh.w&&rx>oh.x&&t<oh.y+oh.h&&t+th+gap+bh>oh.y;
   if(hits(ty)) ty=oh.y-th-gap-bh-6;
   ty=Math.max(g.TB+4,ty);
   Object.assign(tt.style,{left:(rx-tw)+'px',top:ty+'px'});
-  if(bk) Object.assign(bk.style,{left:(rx-bw)+'px',top:(ty+th+gap)+'px'});
+  if(bk) Object.assign(bk.style,{left:(rx-bk.offsetWidth)+'px',top:(ty+th+gap+(bh-bk.offsetHeight)/2)+'px'});
+  if(ot) Object.assign(ot.style,{left:(rx-bw)+'px',top:(ty+th+gap+(bh-ot.offsetHeight)/2)+'px'});   // the Overpep switch, left of Back
 }

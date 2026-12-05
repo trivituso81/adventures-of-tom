@@ -1,3 +1,12 @@
+## radialmenu3 (2026-12-05): radial menu: an Overpep switch on the Moves list, and the turn title one pill step higher
+
+Card c-radialmenu3. Tom (03:21): "In the ability screen, we also need a way to toggle over Pep". (03:22): "Move Tom's turn up as if it were parallel with another pill that was above the top pill on the right side. Do this on both initial menu and the abilities menu".
+
+- **Overpep switch.** Under the turn title, left of Back: "✦ Overpep" with an on/off switch, shown once Overpep is open for at least one move on the list. On: every move that can be Overpepped right now glows and its cap shows ✦ and its Overpep cost; the others fade a little and work as usual. One tap on a glowing move uses it Overpepped (the same Overpepped move the card's Overpep box gives). The switch turns itself off when the turn changes. The card's own Overpep box still works.
+- **Turn title one step up.** On the first menu and on the Moves list the title is level with a pretend pill one step above the top of the right-hand column (on the Moves list, above the Main Vibe header), ending 10 px left of where that pill would stand on the curve and never past the header's left edge. Back and the Overpep switch sit under it, right-aligned with it.
+- **Code.** `engine/b3-radial.js` (`b3RadOvToggle`, the switch in `b3RenderRadial`, `b3rPill`, `b3RadTap`, `b3rPlaceTitle`), `b3-radial.css`, one tap line in `engine/b3-deck.js`.
+- **Tests.** `python3 tools/radial_test.py`: new R9 (the switch shows, turning it on marks exactly the moves that can be Overpepped with ✦ costs, a tap uses one Overpepped), R7 and R8 changed to the new title spot; all pass at the Duo unfolded and desktop sizes. `python3 tools/smoke.py`.
+
 ## radialmenu2 (2026-12-05): radial menu: the turn title beside the Main Vibe, one tap uses a move, hold for its card, the first menu as pills
 
 Card c-radialmenu2. Tom (03:02): "Put Tom's turn ... directly to the left of their main vibe name ... move the back button below the Tom's turn text and make the back button just slightly bigger". (03:03): "tapping on it once will use it. tapping and holding will show the informational window ... always be shown to the left of the ability being tapped and held". (03:04): "the initial menu ... should be done in the same style as the ability's page, so each of those menu items should be a pill in the same style with icons".
