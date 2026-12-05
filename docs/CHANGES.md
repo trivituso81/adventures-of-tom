@@ -1,3 +1,7 @@
+## studiobatch1i (2026-12-04): batch 1's seven clips were made, measured and put into one preview video per move
+
+Card c-studiobatch1, part i. Tom tapped Make the clips on t-studiobatch1clips (jobs 10 to 16, $0.91 booked, an estimate; each clip ran 1.625 s). I extracted every frame: first and last frames match their pictures (outline overlap 0.95), feet rows hold within 2 px, background flat, joins 0.957 to 0.963. Looked at: every clip reaches its pose and holds still; flags are eyes closed mid-motion in three clips, a wave-like swing in sds-slide and a thumb-out hand mid-way in mmt-lower. Three previews at the planned speeds went to Tom. Record: `claude/studio/batch-01.md` section 2. Docs only; nothing paid beyond the tap, nothing in the game changed (full test skipped under the rule for docs-only pushes).
+
 ## studiobatch1h (2026-12-04): Tom passed the smug pictures and the batch 1 clips button is back
 
 Card c-studiobatch1, part h. Tom (12-04 22:41): "ok its good". `t-studiobatch1clips` is in Up next again with its Make the clips button (jobs 10 to 16: seven H3 Max clips, 1.5 s each, seed 1, first and last frame from the `-t2` pictures, about $0.84, cap $1.25). Board only; nothing paid, nothing in the game changed.

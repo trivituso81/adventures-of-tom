@@ -2,7 +2,7 @@
 
 Process: claude/animation-studio.md. Route: the API (section 7), one board button per step, docs/STUDIO_API.md. This record is written as the batch runs.
 
-Status: plan approved 2026-12-04 21:49 (Tom: "Go"). Step 2 pictures made 2026-12-04 21:56 by the studio-gen Action (9 jobs, $0.36 booked, one tap), downloaded and fitted by Claude; waiting for Tom's verdict on the contact sheet. Nothing else is paid.
+Status (updated 12-04 22:5x: clips made, previews with Tom): plan approved 2026-12-04 21:49 (Tom: "Go"). Step 2 pictures made 2026-12-04 21:56 by the studio-gen Action (9 jobs, $0.36 booked, one tap), downloaded and fitted by Claude; waiting for Tom's verdict on the contact sheet. Nothing else is paid.
 
 ## 1. The plan (as approved)
 
@@ -156,6 +156,46 @@ Made 2026-12-04 22:3x by the studio-gen Action (run 47489379129), nine of nine m
 | 25 | studio-tom-mmt-Btalk-t2 | https://v3b.fal.media/files/b/0ab52b42/IKjVdogD_5l98OBOVTWLC_dHd6kV7Q.png | 1 | $0.04 |
 
 Fitted the same way as the first set (shift 0,0 for all nine, feet row 1102, legs and shoes identical to the source picture in the B and talk pictures, talk pictures mouth-only, flat background). Looked at, 3x face crops against the first set: every face now has one eyebrow raised, half-lidded eyes and a closed-lip smirk (fcx-A: the fist covers the mouth, so only eyes and brow show it; in the mmt pictures the half-lidded eyes show through the aviator lenses). Poses are as before. Head angle: all nine heads are now turned toward the camera, including sds-A, which kept the anchor's left turn in the first set (the expression words changed it); the head words were kept on purpose so the angle could be compared. Pictures filed as `art/raw/stage/studio-tom-<move>-<state>-t2.png`; the first set stays until Tom picks.
+
+
+### Step 3, clips (2026-12-04 22:46)
+
+Tom tapped Make the clips on t-studiobatch1clips at 22:44 (one two-tap button, 0 pastes). Action run https://github.com/trivituso81/adventures-of-tom/actions/runs/47490466086, seven of seven made, none failed, $0.91 booked (an estimate: fal reports no charge; the plan said $0.84, each clip ran 1.625 s instead of 1.5). H3 Max, 768P, prompt expansion off, seed 1, first and last frame locked.
+
+| Job | Name | First | Last | Link | Seed | Made | Booked |
+|---|---|---|---|---|---|---|---|
+| 10 | studio-tom-sds-open | anchor | sds-A-t2 | https://v3b.fal.media/files/b/0ab52b7c/Dpronrb0tY92r6qC6VuZ7_minimax-h3.mp4 | 1 | 1.625 s, 768x1344, 24 fps, 39 frames | $0.13 |
+| 11 | studio-tom-sds-slide | sds-A-t2 | sds-B-t2 | https://v3b.fal.media/files/b/0ab52b7d/1jBjz41p6_s6zKnohm0u9_minimax-h3.mp4 | 1 | 1.625 s, 768x1344, 24 fps, 39 frames | $0.13 |
+| 12 | studio-tom-fcx-ahem | anchor | fcx-A-t2 | https://v3b.fal.media/files/b/0ab52b7f/H_pYy7F-CBu9S2Bo32kAU_minimax-h3.mp4 | 1 | 1.625 s, 768x1344, 24 fps, 39 frames | $0.13 |
+| 13 | studio-tom-fcx-cross | fcx-A-t2 | fcx-B-t2 | https://v3b.fal.media/files/b/0ab52b80/oHfjIzgIgT-HPGX00ks5x_minimax-h3.mp4 | 1 | 1.625 s, 768x1344, 24 fps, 39 frames | $0.13 |
+| 14 | studio-tom-fcx-settle | fcx-B-t2 | anchor | https://v3b.fal.media/files/b/0ab52b81/Hg2RwbmMlfE3GiyD3ML3w_minimax-h3.mp4 | 1 | 1.625 s, 768x1344, 24 fps, 39 frames | $0.13 |
+| 15 | studio-tom-mmt-out | mmt-A-t2 | mmt-B-t2 | https://v3b.fal.media/files/b/0ab52b82/yMxX7qOiY_eMuxkUMZfG7_minimax-h3.mp4 | 1 | 1.625 s, 768x1344, 24 fps, 39 frames | $0.13 |
+| 16 | studio-tom-mmt-lower | mmt-B-t2 | mmt-A-t2 | https://v3b.fal.media/files/b/0ab52b84/aV3uBQGsJDxJ-nkVuE2kl_minimax-h3.mp4 | 1 | 1.625 s, 768x1344, 24 fps, 39 frames | $0.13 |
+
+Measured (every frame extracted; the clip follows its first picture scaled to 768 wide and centre-cropped to 1344 high, which is how the pictures were mapped for the comparison):
+
+| Measure | Result |
+|---|---|
+| First frame against the first picture, last frame against the last picture | outline overlap 0.946 to 0.951 for all 14 (compression and resampling; never exact), mean difference 4.4 to 4.8 levels, 0.4 to 0.7 percent of pixels differ by more than 40 |
+| Feet row in every frame | 1163 to 1165 in clip space in all seven (the pictures' row 1102 maps to 1164): no drift |
+| Figure top and height | head top moves up to 14 px in sds-open and 12 in fcx-settle (the head dips and returns), 2 to 8 px in the others |
+| Background | 124 to 125 in every frame (the clips are 3 levels darker than the pictures' 128), noise 0.1 to 1.5 levels, no blotches |
+| Joins that share a picture | outline overlap 0.957 (sds-open end to sds-slide start), 0.961 (fcx-ahem to fcx-cross), 0.957 (fcx-cross to fcx-settle), 0.963 (mmt-out end to mmt-lower start); backward parts end on exact frames by construction |
+| When the motion happens | starts at frame 3 to 5 (0.1 to 0.2 s), as asked; fcx-ahem and mmt-lower show movement from frame 0; the rest of each clip holds still |
+
+Looked at (strips of 8 frames per clip, 3x face and upper-body crops at mid-motion):
+
+| Clip | What happens | Flag |
+|---|---|---|
+| sds-open | Anchor; the near arm goes to the hip at 0.33 s, then both arms rise and open to the sides at 0.50 to 0.67 s, smug face held; eyes closed at 0.33 to 0.50 s | eyes closed mid-motion |
+| sds-slide | Arms out; the viewer's-left hand rises beside his head at 0.50 s (a wave), then both hands press together at the chest by 0.67 s; smug face throughout | the swing in passes the head instead of going straight in; the head tips down at 0.5 s |
+| fcx-ahem | Arm bends and the fist rises to the mouth by 0.50 s; eyes closed at 0.33 s; watch arm hangs | eyes closed mid-motion |
+| fcx-cross | Fist leaves the mouth, forearms cross low then up into the X by 0.67 s; face smug | none |
+| fcx-settle | X unfolds, eyes closed and head dipped at 0.33 to 0.50 s, standing at the anchor from 0.67 s and holding to 1.58 s | eyes closed mid-motion; about 0.9 s of the clip is a still hold |
+| mmt-out | The hand rises to the face by 0.67 s and a finger presses the aviator bridge; held | none |
+| mmt-lower | Hand comes off the glasses, at 0.33 s it hangs out at belly height with the thumb out, then down to the side by 0.67 s | the thumb-out hand mid-way |
+
+Previews: one video per move, clips in play order at the planned seconds (plan table), the mouth swap showing only the line's rhythm (the talk picture's mouth pasted onto the hold frame); `preview-1-suite-door-slide.mp4` 7.0 s, `preview-2-flight-canceled.mp4` 7.0 s, `preview-3-million-miler-transfer.mp4` 10.0 s (the car, stairs and carpet are the game's and are only named in the caption bar). Sent to Tom in the conversation; not kept in the repo.
 
 ## 3. What was learned
 
