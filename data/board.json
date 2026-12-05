@@ -12371,11 +12371,11 @@
    "id": "c-bobby-kit",
    "tag": "bobbykit1",
    "lane": "claude",
-   "col": "prog",
+   "col": "up",
    "theme": "Characters",
    "night": false,
    "title": "Design Bobby's three Vibes and 18 moves",
-   "next": "Opus 5.5 high, in a new conversation, after Ilan's session ends so the two kits can be checked against each other. Designs his three Vibes and 18 moves with you one move at a time, then writes claude/bobby-kit-spec.md and the install cards.",
+   "next": "Opus 5.5 high, in a new conversation (Ilan's kit shipped as ilankit1, so claude/ilan-kit-spec.md exists to read). Designs his three Vibes and 18 moves with you one move at a time, then writes claude/bobby-kit-spec.md and the install cards.",
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-12-05",
@@ -12401,6 +12401,11 @@
     {
      "d": "2026-12-05",
      "t": "Rescue started (Quiet: the conversation may have stopped). One automatic session decides: finish it, back to Tom, start next, or retire."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Rescue: START NEXT. Nothing was designed or pushed by the stopped session; this card needs Tom live (one move at a time, wait for go), so it cannot run unattended. Back in Up next with the same prompt; c-ilan-kit is done, so its spec can be read for overlap.",
+     "at": "2026-12-05T10:10:00.000Z"
     }
    ],
    "prompt": {
