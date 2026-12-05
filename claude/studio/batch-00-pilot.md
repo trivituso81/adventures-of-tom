@@ -275,6 +275,28 @@ Tom (20:04), instead of the matte reply: two new pictures he made himself (a new
 - B: feet on row 1101, top 334, flat 128 grey (corner variation 0.37). Arms straight out toward the left edge, both palms forward, fingers spread, watch on the wristwatch arm; brows low, eyes to the left, lips closed. The anchor pasted back from row 900 down with a 30-row blend: no seam in the 3x crop.
 - B_talk: Tom's talk frame redrew 10,075 pixels besides the mouth, so only its mouth is taken (an ellipse round the changed blob, y 532 to 552, x 305 to 346, blended) and put on the new B: 2,965 pixels differ from B, all at the mouth. Mouth open, upper teeth and tongue showing.
 
+The matte message above is withdrawn: its shove and settle clips end and start on the old B, so the new B would never be seen. Clip redo message for those two (sent to Tom 12-04 20:1x, one copy block; brace is unchanged):
+
+```
+CLIP REDO: Tom, Overhead-Bin Bag Bash. 2 clip jobs, made again because the push picture changed. This message is my OK to run both now, without asking again. Run each job exactly once. If a job fails, write FAILED and the reason and go on with the other. Do not remove backgrounds, do not run anything twice, do not make extra versions.
+
+Settings for every job: H3 Max image to video, 768P, 9:16, 1 seed (seed 1), prompt expansion off, no audio. First frame and last frame both locked to the pictures given. Use the pictures exactly as linked, fetched fresh from the links (the push picture at the same link is new): no crop, no resize, no edit. Save each result to the library under its file name.
+
+JOB 12. File: studio-tom-ffs2-shove-t2.mp4
+First frame (public link): https://raw.githubusercontent.com/trivituso81/adventures-of-tom/main/art/raw/stage/studio-tom-ffs2-A2-t1.png
+Last frame (public link): https://raw.githubusercontent.com/trivituso81/adventures-of-tom/main/art/raw/stage/studio-tom-ffs2-B-t1.png
+Length: 2.0 seconds
+Prompt: Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.3 s: he holds still. 0.3 to 1.0 s: he pushes both arms forward in one strong shove, palms open, his upper body tipping forward, into the pose of the final frame. 1.0 to 2.0 s: he settles into the exact final frame and holds still. Mouth closed the whole time. Hands empty.
+
+JOB 13. File: studio-tom-ffs2-settle-t2.mp4
+First frame (public link): https://raw.githubusercontent.com/trivituso81/adventures-of-tom/main/art/raw/stage/studio-tom-ffs2-B-t1.png
+Last frame (public link): https://raw.githubusercontent.com/trivituso81/adventures-of-tom/main/art/raw/stage/studio-tom-idle-grey.png
+Length: 1.5 seconds
+Prompt: Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.3 s: he holds still. 0.3 to 1.0 s: he lowers both arms to his sides and straightens his upper body. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time. Hands empty.
+
+REPLY FORMAT: one line per job, in order: job number, file name, permanent link, model, settings, seed, prompt as sent, length made in seconds, frame size and frame rate, charge. Then the total charge. Then any saved rule or account setting of yours that changed a job, or "none".
+```
+
 Reply 5: (waiting)
 
 
