@@ -1,25 +1,10 @@
 {
  "v": 1,
  "id": "body:rose:victory",
- "rev": 4,
+ "rev": 5,
  "live": {
   "body": {
-   "clip": "rose_victory",
-   "cut": {
-    "n": 67,
-    "lo": 8,
-    "hi": 66,
-    "parts": [
-     {
-      "from": 0,
-      "to": 66,
-      "speed": 1,
-      "hold": 0,
-      "name": "",
-      "del": false
-     }
-    ]
-   }
+   "clip": "rose_victory"
   }
  },
  "draft": null,
@@ -53,6 +38,12 @@
    "at": "2026-11-29T16:43:45-08:00",
    "by": "tom",
    "what": "finished with no change"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-05T02:46:16Z",
+   "by": "claude",
+   "what": "body:rose:victory: video rose_victory from the Battle Guide"
   }
  ]
 }

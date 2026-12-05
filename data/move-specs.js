@@ -107,7 +107,7 @@ const MOVE_SPECS={
  "body:rose:idle":{"body":{"clip":"rose_idle"}},
  "body:rose:ko":{"body":{"clip":"rose_ko"}},
  "body:rose:run":{"body":{"clip":"rose_run"}},
- "body:rose:victory":{"body":{"clip":"rose_victory","cut":{"n":67,"lo":8,"hi":66,"parts":[{"from":0,"to":66,"speed":1,"hold":0,"name":"","del":false}]}}},
+ "body:rose:victory":{"body":{"clip":"rose_victory"}},
  "body:skeeter:idle":{"body":{"clip":"skeeter_idle"}},
  "body:tnb:dodge":{"body":{"clip":"tnb_dodge"}},
  "body:tnb:guard":{"body":{"clip":"tnb_guard"}},

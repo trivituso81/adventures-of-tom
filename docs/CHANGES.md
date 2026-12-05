@@ -1,3 +1,10 @@
+## stdposes11b (2026-12-05): Rose's victory and her six revised moves, and Boppy's revised victory, are in the game
+
+Card c-stdposes11. Tom (12-04): "these should have rose's victory and boppy's revised victory", with Rose's six moves as see-through WebM. Same path as stdposes11 (the Battle Guide's cut of an uploaded video, `--unshadow`). Not seen on the phone yet.
+
+- **Installed:** Rose idle, run, hit, dodge, guard, knocked out and victory (her victory is new: the first zip had no file for her), and Boppy's victory. Old sources `own-rose-*-t1.mp4` and `own-boppy-victory-t1.mp4` were replaced by the new ones (same names).
+- **Not installed:** the other nine victory files in the new victory zip. They match the first set (a re-encode, mean pixel difference under 1 of 255); only Boppy's differs (about 6). Say if any of them is meant to be revised.
+- **Staged:** Bobby's and Ilan's victory files in `art/raw/clips/std-*` were refreshed from the new zip. Battle heights test passes (Rose 79.9 px, Boppy 133.6 px).
 ## perfnightfix1 (2026-12-04): the night tests can finish: b3_test has a group of its own, every row has a shorter limit, and the browser job installs opencv
 
 Card c-perf-nightfix1, from the performance audit (`claude/perf-audit.md` 3.5). No game file changed: one workflow, `tools/night/`, the manifest, docs and the board only, so the full game test (`tools/smoke.py`) was skipped under the rule for pushes that change only tools, workflows, docs and the board. Each change was committed and proved alone.

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:rose:dodge",
- "rev": 4,
+ "rev": 5,
  "live": {
   "body": {
    "clip": "rose_dodge"
@@ -31,6 +31,12 @@
   {
    "rev": 4,
    "at": "2026-12-05T02:13:16Z",
+   "by": "claude",
+   "what": "body:rose:dodge: video rose_dodge from the Battle Guide"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-05T02:45:41Z",
    "by": "claude",
    "what": "body:rose:dodge: video rose_dodge from the Battle Guide"
   }

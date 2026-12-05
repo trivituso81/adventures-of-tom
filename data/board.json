@@ -12923,11 +12923,11 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Install the new standard battle clips for all characters",
-   "next": "Shipped as stdposes11: 62 standard clips (idle, run, hit, dodge, guard, ko, victory) installed for Tom, Grace, Rose, Deedee, Boppy, TNB, Amy, Justin and Olivia through the Battle Guide's own cut, beige foot shadow removed, Justin and Olivia sized to real height. Not done: Rose's victory (no file in the zip), Cast, Bobby and Ilan (cards t-stdposes11-ask, t-stdposes11-play).",
+   "next": "Shipped as stdposes11: 62 standard clips (idle, run, hit, dodge, guard, ko, victory) installed for Tom, Grace, Rose, Deedee, Boppy, TNB, Amy, Justin and Olivia through the Battle Guide's own cut, beige foot shadow removed, Justin and Olivia sized to real height. Rose's victory and six moves and Boppy's revised victory shipped as stdposes11b. Not done: Cast, Bobby and Ilan (cards t-stdposes11-ask, t-stdposes11-play).",
    "blocks": [],
    "after": "t-stdposes11-play",
    "created": "2026-12-05",
-   "changed": "2026-12-04",
+   "changed": "2026-12-05",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukGSbuH9Ah4HLKzJJKx",
     "opening": "\"i approve full repo access to you: attached are all new battle animations for all playable characters and 2 new playable characters Bobby and Ilan\""
@@ -12949,6 +12949,10 @@
     {
      "d": "2026-12-04",
      "t": "Shipped as stdposes11: Tom's new idle, run, hit, dodge, guard, knocked out and victory videos are in the game for nine characters, with the beige foot shadow removed"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom: \"these should have rose's victory and boppy's revised victory\" (victory zip, and Rose's six moves as transparent WebM). Installed as stdposes11b."
     }
    ],
    "prompt": {

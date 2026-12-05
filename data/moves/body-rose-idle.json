@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:rose:idle",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "clip": "rose_idle"
@@ -19,6 +19,12 @@
   {
    "rev": 2,
    "at": "2026-12-05T02:12:51Z",
+   "by": "claude",
+   "what": "body:rose:idle: video rose_idle from the Battle Guide"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-05T02:45:13Z",
    "by": "claude",
    "what": "body:rose:idle: video rose_idle from the Battle Guide"
   }

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:rose:run",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
    "clip": "rose_run"
@@ -25,6 +25,12 @@
   {
    "rev": 3,
    "at": "2026-12-05T02:13:01Z",
+   "by": "claude",
+   "what": "body:rose:run: video rose_run from the Battle Guide"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-05T02:45:24Z",
    "by": "claude",
    "what": "body:rose:run: video rose_run from the Battle Guide"
   }
