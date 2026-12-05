@@ -61,7 +61,7 @@
    "id": "c-cardlinkrule",
    "tag": "cardlinkrule",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Project Ops",
    "night": false,
    "title": "Every reply links the card it names",
@@ -78,6 +78,10 @@
     {
      "d": "2026-12-04",
      "t": "Tom: \"do cards have a direct link? if not they need to. and then all future responses that you do whever in this proejct should have a direct link to the card refrenced ALWAYS\". Cards already open from board.html?card=<id> (builds2); this card makes quoting that link a standing rule."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as cardlinkrule: every reply in this Project now links the board card it names"
     }
    ],
    "prompt": {
@@ -88,7 +92,8 @@
     "model": "Claude Sonnet 5.5 (row B: the text is written, a docs push)",
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md and claude/handoff-rules.md, then card c-cardlinkrule in data/board.json. Your first push is the commit board: start c-cardlinkrule. Add the card-link rule to both files, ship as cardlinkrule. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-04"
   },
   {
    "id": "c-bcc1",
@@ -14085,9 +14090,10 @@
    "url": "https://claude.ai/code/session_01RXeukEuPR98ypqEKdLFLJ2",
    "title": "Build Command Center: plan and live status header",
    "first": "2026-12-04T18:40:19-08:00",
-   "last": "2026-12-04T19:03:02-08:00",
+   "last": "2026-12-04T19:04:55-08:00",
    "tags": [
-    "bcc1"
+    "bcc1",
+    "cardlinkrule"
    ],
    "cards": [
     "c-bcc1",
@@ -20313,23 +20319,6 @@
    "cards": [
     "c-fix-hollowtrail-play"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGZNTTnrivTmMf1GZU",
-   "title": "Fix the report backlog (7 open)",
-   "first": "2026-11-21T03:04:51Z",
-   "last": "2026-11-21T03:04:51Z",
-   "tags": [
-    "reports-2026-11-20"
-   ],
-   "cards": [
-    "c-reports-2",
-    "c-reports-3",
-    "c-reports-4",
-    "c-reports-5",
-    "c-reports-6",
-    "c-reports-7"
-   ]
   }
  ],
  "seen": {
@@ -20471,8 +20460,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "69639eb72a465ff4cb200064ee361115abc5c8c4",
- "synced_at": "2026-12-05T03:03:15+00:00",
+ "synced": "c00fa5d14355cc4de805e7b846b7eab77fe31044",
+ "synced_at": "2026-12-05T03:05:13+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
