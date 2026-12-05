@@ -14150,7 +14150,7 @@
    "id": "c-ilan-kit",
    "tag": "ilankit1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Characters",
    "night": false,
    "title": "Design Ilan's three Vibes and 18 moves",
@@ -14180,6 +14180,10 @@
     {
      "d": "2026-12-04",
      "t": "Tom approved the three Vibes at 19:36 (\"ok proceed\"), corrected 19:43 (\"Ilan doesnt work with humans he's only worked in labs with rats. and you can give me all his moves in one big table\") and 19:48 (\"his first vibe is too rat heavy\"), and approved the whole kit at 19:50 (\"ok approved\"). Spec written to claude/ilan-kit-spec.md; added c-ilan-heroprompts, t-ilan-heroart and c-ilan-install."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as ilankit1: Ilan's kit is designed and approved: Brain Doc, Red-Eye Pro and Future Pilot, 18 moves"
     }
    ],
    "prompt": {
@@ -14190,7 +14194,8 @@
     "model": "Claude Opus 5.5 (row D: you judge the moves by taste, humor and the real-person test; Fable's conditions are not met)",
     "effort": "high (a whole kit of 18 moves designed from scratch with no written kit for him, but one session holds it; xhigh is not needed because the rules are locked in v12.1)",
     "text": "Read CLAUDE.md (the sections Designing a move, Battle Guide pushes skip the full game test, Battle animations are out of scope for the battle system, No unused voice), claude/handoff-rules.md, card c-ilan-kit in data/board.json, claude/battle-spec-v12.1.md (sections 0, 1.2, 2.4, 2.8 and 4.0, plus two finished kits as the format: 4.1 Tom and 4.9 Justin), claude/kit-recipe.md (the move review rules 1 to 6 at the top) and claude/next-addendum-ilan.md (his queued install plan and the facts from 11-06).  Your first push is the commit board: start c-ilan-kit. TASK: design Ilan's kit with Tom, in the v12.1 format: 3 Vibes (starting Vibe, second Vibe open from chapter 5, third Vibe open from chapter 12; he is an optional recruit, so he gets every Vibe the family already has open when he joins, like Justin and Olivia), each with Role and Lean, Subtitles, Trait, Quirk A, Quirk B, six moves (Basic, Skill 1 to 4, Capstone) with Anim lengths from section 2.8, and the Rank 5 forks. FACTS FROM TOM (12-04, use only these, invent no other biography): Ilan, Tom's very good friend from college. Recruitable optional character, 5'8. Doctorate in neuropsychology. Head of regulatory affairs for a pharma company. A frequent flier, American (Tom wrote 'american', read as American Airlines) in contrast to Tom's Delta status; he is always traveling and has better status than Tom. He dreams of leaving his corporate job to become a pilot. He has a taste for the finer things in life. His standard battle clips (idle, run, hit, dodge, guard, knocked out, victory) are already saved as art/raw/clips/std-ilan-*; he is not a party member yet. RULES THAT ALREADY EXIST: names are short, cute, say what happens, and use the real word for a thing; every move has a spoken line of 12 words or fewer with contractions and no em dashes; the video is one simple action and everything extra (flights, glows, props that leave the hand) is drawn by the game; nothing is stuck on a monster's body; the Capstone is a full-screen experience that opens with the 1 second banner and runs 10 seconds; no overlap with any other kit or Vibe (read all ten kits in section 4 and check every theme, prop and joke against them); the three Vibes use at least two different roles from Guard, Support, Striker and Tempo; jokes come from the person's real habits and are kind, never at his expense. OVERLAP TO WATCH: Tom's starting Vibe is Frequent Flier (Delta status, Sky Club, upgrade certificates, carry-on bags, section 4.1), so airline status jokes belong to Tom. Ilan's travel life must be a different mechanic and a different joke (his real habits: red-eye routines, lounge etiquette, tasting menus, a pilot's checklist and headset, regulatory paperwork, the neuropsychology of attention and memory), and the status rivalry with Tom is for a Tag Team pair idea, not for his Vibe. Check every move against Tom, TNB, Justin and Boppy first. If claude/bobby-kit-spec.md exists, read it too and avoid its themes. PROCESS (Tom's standing rule: one move at a time and wait for an explicit go before building). Step 1: send Tom the three Vibes only (name, role, one line of concept each, which existing Vibes they sit next to and why they do not overlap) and wait for his go or his changes. Step 2: for each Vibe, one move per message: name, spoken line, one sentence of what the video shows, cost and flavor, target, effect and Overpep, the Anim length; wait for his go before the next move. If Tom says go all, send a whole Vibe at once. Do not ask him to choose between options: make the call and say which call you made. WHEN ALL MOVES ARE APPROVED: write claude/ilan-kit-spec.md in the same table format as section 4 of claude/battle-spec-v12.1.md (do not edit v12.1 itself); add one dated line per new canon decision to claude/canon-addendum.md in the repo and write the same file to the Project with project_write (path claude/canon-addendum.md, local_path); list 3 to 5 Tag Team pair ideas with the existing cast (ideas only, the numbers belong to the install); write docs/CHANGES.md with the heading ## ilankit1 and rebuild claude/INDEX.md with python3 tools/claude_index.py. Then add the next Claude card c-ilan-install (Sonnet 5.5, effort high, the install of Ilan from claude/next-addendum-ilan.md Part A style steps and the new kit spec: party data, kit data, lines, recruit rules, Battle Guide entries) and, because no walk sheet, hero picture or portrait exists for him in art/raw/characters, one Tom card for his hero and walk pictures that blocks it. Push the cards with the board check passing (python3 tools/board_check.py). DO NOT: change engine code, game data, art, voice or clips; run any paid job; ask Tom to review a battle animation; hand-edit data/board.json cards other than your own. Finish by telling Tom in two lines what happens next and where, with the card links. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-04"
   },
   {
    "id": "c-bobby-kit",
@@ -14505,6 +14510,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukDxSCTT3zTQcu6hoL2",
+   "title": "Design Ilan's three Vibes and 18 moves",
+   "first": "2026-12-04T19:31:59-08:00",
+   "last": "2026-12-04T19:55:38-08:00",
+   "tags": [
+    "ilankit1"
+   ],
+   "cards": [
+    "c-ilan-kit"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukHFUhqzc7sQTefUoio",
    "title": "Studio by the API: one tap per step, no copy and paste",
    "first": "2026-12-04T19:54:29-08:00",
@@ -14572,16 +14589,6 @@
    ],
    "cards": [
     "c-studiopilot1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDxSCTT3zTQcu6hoL2",
-   "title": "Design Ilan's three Vibes and 18 moves",
-   "first": "2026-12-04T19:31:59-08:00",
-   "last": "2026-12-04T19:31:59-08:00",
-   "tags": [],
-   "cards": [
-    "c-ilan-kit"
    ]
   },
   {
@@ -20744,8 +20751,8 @@
    "takes/20261205T032942-w5p/state.json"
   ]
  },
- "synced": "1c205eaaeb1ffc6615abc3298a3e9979ed3080da",
- "synced_at": "2026-12-05T03:54:42+00:00",
+ "synced": "76d8b65da79c1b77141bb461e54d8c5d51f646fb",
+ "synced_at": "2026-12-05T03:55:56+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
