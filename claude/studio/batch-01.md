@@ -12,9 +12,11 @@ Common to all three: Tom, the anchor `art/raw/stage/studio-tom-idle-grey.png` (f
 
 | Move | Line found | Proposal | Syllables, planned seconds |
 |---|---|---|---|
-| Suite Door Slide | none | "Doors closing. Do not disturb." (built from the move's own words DO NOT DISTURB) | 7, 2.1 s at 0.3 s a syllable |
-| Gate-Podium Mic Change | none in lines.js; the locked spec v12.1 (section 4.1 table) quotes "Attention: gate moved to C42" | the spec's quote as written | 10, 3.0 s |
-| Million-Miler Widebody Flyover | none for this move; `delta_ult` (Tom's, old Boarding Group Zero) is "Thank you for being a Million Miler. Goodnight." and has a recording of 3.97 s in data/voice/tom.js | reuse that line and its recording | 12, 3.97 s measured |
+| Suite Door Slide | none | Tom's own wording (12-04 21:15, "he can just say go away"): "Go away." | 3, 0.9 s |
+| Gate-Podium Mic Change | none in lines.js; the locked spec v12.1 quotes "Attention: gate moved to C42" | snarkier at Tom's request (12-04 21:15): "Gate's moved to C42. Try to keep up." (the move pulls a back-row monster forward) | 11, 3.1 s at 0.28 s a syllable |
+| Million-Miler Widebody Flyover | none for this move; the old `delta_ult` line is recorded (3.97 s) but not snarky | snarkier at Tom's request: "Thank you for flying Tom Air. Please enjoy the jet wash. Goodnight." (needs a new recording; the old one stays with the old move) | 13, 3.6 s |
+
+Only "Go away." is Tom's own wording. The other two are my drafts at his request and stay proposals until he approves them. None is in data/lines.js.
 
 ### Move 1: Suite Door Slide (`suite_door_slide`), Skill 3, 7.00 s, type 3
 
@@ -22,8 +24,8 @@ Common to all three: Tom, the anchor `art/raw/stage/studio-tom-idle-grey.png` (f
 |---|---|---|---|---|
 | 1 | Run in | 0 | none, he stays home | |
 | 2 | Stance | 1.00 | clip 1 anchor to A, cut to its motion | doors start to slide in |
-| 3 | Action | 1.40 | clip 2 A to B: both hands sweep shut, head tips in a nod | doors close, `ding`, DO NOT DISTURB |
-| 4 | Spoken line | 3.00 | hold on B, B and B_talk swapped while the line plays (2.1 s), ends closed | doors stay |
+| 3 | Action | 1.50 | clip 2 A to B: both hands sweep shut, head tips in a nod | doors close, `ding`, DO NOT DISTURB |
+| 4 | Spoken line | 2.90 | hold on B: a 0.6 s beat with the doors shut, then "Go away." (0.9 s, B and B_talk swapped, ends closed), then the doors held | doors stay |
 | 5 | Recovery | 1.60 | clip 2 backward 0.90 s, then clip 1 backward 0.70 s (both end on exact pictures) | doors open |
 | 6 | Run home | 0 | none | |
 | | Total | 7.00 | | |
