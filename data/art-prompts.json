@@ -35694,8 +35694,20 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/stage-tom-podium-v1.png",
+     "date": "2026-12-05",
+     "from": "artgen",
+     "at": 1796461303765,
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": []
+    }
+   ],
    "rejects": [],
    "id": "stage-tom-podium",
    "tab": "Props",
@@ -35712,8 +35724,22 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/stage-tom-splitflap-v1.png",
+     "date": "2026-12-05",
+     "from": "artgen",
+     "at": 1796461303765,
+     "svc": "xai",
+     "try": 1,
+     "qa": 1,
+     "qaFail": [
+      "f_paint"
+     ]
+    }
+   ],
    "rejects": [],
    "id": "stage-tom-splitflap",
    "tab": "Props",

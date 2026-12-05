@@ -1,3 +1,7 @@
+## flightcancel1b (2026-12-05): the podium and the CANCELED board for Flight Canceled are approved and go to the art-bake Action
+
+Card c-flightcancel1, part b. Tom (12-05 00:59): "i approved them", after he tapped All good on t-flightcancelart; the Library had no saved approval (both entries were still draft on main), so this push records it the way the Library does (`art/raw/props/stage-tom-podium-v1.png` and `stage-tom-splitflap-v1.png` from branch artgen, status approved, a versions record with the QA result 15 of 15 and 14 of 15). I looked at both pictures first: the board spells CANCELED exactly, the podium has the blue screen and the silver microphone. Nothing was generated or spent. The push touches `art/raw/`, which starts art-bake to bake them to `data/stage/` (keys `tom/podium` and `tom/splitflap`); the last part, flightcancel1, looks at the move with the real pictures and ships.
+
 ## musicmerge5 (2026-12-05): Tom's new Battle and Boss music are in the game
 
 Card c-musicmerge5. Tom sent a second Music Library export (34 tracks) an hour after musicmerge4. Same check as musicmerge4 (loudness and peak against `music/manifest.json`, waveform correlation where the manifest had no record).
