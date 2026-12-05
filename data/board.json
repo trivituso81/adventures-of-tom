@@ -403,7 +403,7 @@
    "title": "Judge the new Builds screen on your phone",
    "theme": "Game Shell",
    "lane": "tom",
-   "col": "up",
+   "col": "wait",
    "ask": "play",
    "where": "phone",
    "fyi": true,
@@ -419,9 +419,15 @@
     {
      "d": "2026-12-04",
      "t": "Unblocked: nothing was left for it to wait on."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom: something is wrong: im looking on my dekstop brwoser the ui looks unchanged Sent to Claude as card c-fix-bccplay; this card waits on it and comes back to you when the fix ships.",
+     "at": "2026-12-05T06:18:27.298Z"
     }
    ],
-   "first": "Wait until card c-bcc7 has shipped (this card then moves to Up next by itself)."
+   "first": "Wait until card c-bcc7 has shipped (this card then moves to Up next by itself).",
+   "waiting_on": "claude"
   },
   {
    "id": "c-battlecmd1",
@@ -16695,6 +16701,65 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "c-fix-bccplay",
+   "tag": "fix-bccplay",
+   "lane": "claude",
+   "col": "up",
+   "fix": true,
+   "theme": "Game Shell",
+   "title": "Fix: Judge the new Builds screen on your phone",
+   "next": "You reported a problem on Judge the new Builds screen on your phone. Claude starts the fix by itself. Latest: im looking on my dekstop brwoser the ui looks unchanged",
+   "blocks": [
+    "t-bccplay"
+   ],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "reports": [
+    {
+     "at": "2026-12-05T06:18:26.446Z",
+     "card": "t-bccplay",
+     "title": "Judge the new Builds screen on your phone",
+     "ask": "play",
+     "words": "im looking on my dekstop brwoser the ui looks unchanged",
+     "shot": "",
+     "asked": "Open the game, RELOAD, then tap the build chip at the top left of the welcome screen. Judge by eye: the Live now and This phone lines are the first thing you see, the four tabs (Overview, Pipeline, My Tests, History) are easy to tell apart and tap, Overview shows what needs you and what is being built, and a build pushed while the screen is open appears by itself within about 10 seconds. Report anything off with the REPORT tab."
+    }
+   ],
+   "chat": {
+    "url": "",
+    "opening": "Something is wrong on t-bccplay"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Made by Something is wrong on t-bccplay.",
+     "at": "2026-12-05T06:18:27.298Z"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom reported on t-bccplay: im looking on my dekstop brwoser the ui looks unchanged",
+     "at": "2026-12-05T06:18:27.298Z"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Auto-start: Tom reported a problem, so this fix starts by itself.",
+     "at": "2026-12-05T06:18:27.298Z"
+    }
+   ],
+   "prompt": {
+    "what": "Fixes the problems you reported on Judge the new Builds screen on your phone.",
+    "before": [
+     "Nothing to do first. Your words and screenshot are on the card."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a fix from your report, the cause is not known yet)",
+    "effort": "medium (one report, a small piece of work)",
+    "text": "Read CLAUDE.md. You can read only the repo: there is no claude/ folder, so do not look for the Project docs. Read cards c-fix-bccplay and t-bccplay in data/board.json, history included. Your first push is the commit board: start c-fix-bccplay.\n\nTom tested and found problems:\n1. Card t-bccplay (Judge the new Builds screen on your phone, ask play). He was asked: Open the game, RELOAD, then tap the build chip at the top left of the welcome screen. Judge by eye: the Live now and This phone lines are the first thing you see, the four tabs (Overview, Pipeline, My Tests, History) are easy to tell apart and tap, Overview shows what needs you and what is being built, and a build pushed while the screen is open appears by itself within about 10 seconds. Report anything off with the REPORT tab. He wrote: im looking on my dekstop brwoser the ui looks unchanged\n\nAlso run python3 tools/reports.py list (docs/REPORTS.md): an in-game pencil report filed since 2026-12-05T06:18:26.446Z about the same thing belongs to this fix. Fix it here and mark it with python3 tools/reports.py done and its id.\n\nFor each problem: reproduce it, fix it, test, and look at the frames in portrait and landscape. A problem you cannot fix without Tom: write why, and the one thing needed, as a history line on his card. Before you push, rewrite the next step of card t-bccplay to say exactly what to look at again (shipping moves it back to Tom), keep after set to t-bccplay, and give the build fix-bccplay a docs/CHANGES.md heading; the entry quotes his words. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "t-bccplay",
+   "auto": true,
+   "start": true
   }
  ],
  "sessions": [
