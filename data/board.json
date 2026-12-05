@@ -16774,7 +16774,7 @@
    "id": "c-guardrise1",
    "tag": "guardrise1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Guard goes straight from idle to guard",
    "blocks": [],
@@ -16789,6 +16789,10 @@
     {
      "d": "2026-12-04",
      "t": "Tom: \"currently all characters are going into a give animation (an old frame) between idle and guard... also are you missing rose's guard aniamtion?\""
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as guardrise1: Guard goes straight from standing to the guard, and the new guard pictures load"
     }
    ],
    "prompt": {
@@ -16840,6 +16844,27 @@
    ],
    "cards": [
     "c-bcc3"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
+   "title": "Put Tom's own Defend video in the game and remove the old Wan Tom videos",
+   "first": "2026-12-04T17:35:16-08:00",
+   "last": "2026-12-04T22:23:57-08:00",
+   "tags": [
+    "tomguardown1",
+    "board-guardnoshadow",
+    "guardpics1",
+    "guardclips1",
+    "guardclips2",
+    "guardrise1"
+   ],
+   "cards": [
+    "c-tomguardown1",
+    "c-guardpics1",
+    "c-guardclips",
+    "c-guardclips2",
+    "c-guardrise1"
    ]
   },
   {
@@ -16916,25 +16941,6 @@
    ],
    "cards": [
     "c-v12bonds"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
-   "title": "Put Tom's own Defend video in the game and remove the old Wan Tom videos",
-   "first": "2026-12-04T17:35:16-08:00",
-   "last": "2026-12-04T20:35:00-08:00",
-   "tags": [
-    "tomguardown1",
-    "board-guardnoshadow",
-    "guardpics1",
-    "guardclips1",
-    "guardclips2"
-   ],
-   "cards": [
-    "c-tomguardown1",
-    "c-guardpics1",
-    "c-guardclips",
-    "c-guardclips2"
    ]
   },
   {
@@ -23122,8 +23128,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "53894ac1492e347e56f556416c923c2960f48ca0",
- "synced_at": "2026-12-05T06:22:01+00:00",
+ "synced": "4b35f0d068017cf200545169865a36bb6c0b7997",
+ "synced_at": "2026-12-05T06:24:15+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
