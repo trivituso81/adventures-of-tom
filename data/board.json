@@ -12106,10 +12106,10 @@
    "title": "Make a take of Tom's new line Zone One on-ly.",
    "theme": "Voice Clips",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "voice",
    "fyi": true,
-   "next": "ADMIN > VOICE LIBRARY: tap Open Tom's line below (the script with its tag is already in the box: [dry, calm] Zone One on-ly.). Make takes, keep one, then press Send my takes to Claude. That makes a merge card for Claude by itself. Until then Zone One Blockade says the line in the computer voice and the mouth still moves in four beats.",
+   "next": "Not needed: your take of \"Zone One on-ly.\" was already merged into the game in build studiopilot1t (12-04 22:28).",
    "blocks": [],
    "links": [
     {
@@ -12121,7 +12121,7 @@
     }
    ],
    "created": "2026-12-04",
-   "changed": "2026-12-04",
+   "changed": "2026-12-05",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukGeXu",
     "opening": "\"Okay, now I think I need a prompt for this one\""
@@ -12130,8 +12130,13 @@
     {
      "d": "2026-12-04",
      "t": "Created by the zoneone1 session: the new spoken line of Zone One Blockade has no recording yet."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Retired as stale by ffretro1: the take was in Tom's export of 12-04 22:22 and merged in studiopilot1t (data/voice/tom.js has it)."
     }
-   ]
+   ],
+   "done": "2026-12-05"
   },
   {
    "id": "c-reservecard3",
@@ -17523,7 +17528,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Postmortem: Tom's whole Frequent Flier Vibe (six moves)",
-   "next": "A session writes the findings page claude/studio/retro-batch-01.md: timeline, cost and time per issue, causes, what to change in the process, and whether Million-Miler Transfer's design should change. No game file and no process file changes in this card.",
+   "next": "Done: the findings page is claude/studio/retro-batch-01.md. In short: all six Frequent Flier moves are in the game (17.5 hours, about 21 sessions, 60 builds, about $5.60 in the studio era, about $0.73 of it rework), but none has an All good on its current version and six play cards wait. Cause 1 (7 of 19 issues): what the game draws (bags, doors, signs, podium, board, car, stairs) was never shown to Tom before it was built; every Something is wrong was about that, never about a clip. Cause 2: batch 1 started before a set piece or a Capstone had played. Million-Miler Transfer: keep your design, change four staging beats before you play it (you appear at the open door instead of getting out; the car parks on the family; the far car is hard to see; the stairs land half off screen). Nine process changes are proposed, none applied. Your decision: t-ffretro1.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -17531,7 +17536,7 @@
     "url": "https://claude.ai/code/session_01RXeukDeFJtu4SBjCXLhRta",
     "opening": "\"I give you my full approval to the repo to do the following: Read CLAUDE.md and claude/animation-studio.md. Run a postmortem on Tom's Frequent Flier batch 1\""
    },
-   "after": "nothing for Tom: end",
+   "after": "t-ffretro1",
    "prompt": {
     "what": "Writes a postmortem of Tom's whole Frequent Flier Vibe (Reserve Card Flex, Zone One Blockade, Overweight Bag Bash, Suite Door Slide, Flight Canceled, Million-Miler Transfer) from the board, the batch records and git history. Changes no game or process file.",
     "before": [
@@ -17549,6 +17554,10 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Findings written to claude/studio/retro-batch-01.md with a frame sheet of Million-Miler Transfer captured from the bench (retro-batch-01-mmt.jpg). Nothing in the game or the process file changed; nothing paid. Retired the stale t-zoneonevoice (its take was merged in studiopilot1t). Hands Tom the decision card t-ffretro1, which opens c-ffretro2 (process changes) and c-milerstage1 (Million-Miler staging)."
     }
    ]
   },
@@ -17574,6 +17583,97 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "t-ffretro1",
+   "title": "Frequent Flier postmortem: adopt the changes?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "Read the short version on card c-ffretro1 (the full page is claude/studio/retro-batch-01.md). Then tap one answer. The first answer opens two Claude cards: c-ffretro2 writes the nine process changes into claude/animation-studio.md and the board, and c-milerstage1 fixes four staging beats of Million-Miler Transfer (you get out of the car instead of appearing at the door, the car stops in the open, the arrival is bigger, the stairs land on screen) before you play it.",
+   "choices": [
+    "Adopt the nine changes and fix Million-Miler before I play it (Recommended)",
+    "Adopt the nine changes; I play Million-Miler as it is first",
+    "Adopt the nine changes only; leave Million-Miler alone"
+   ],
+   "leads": [
+    "Both Claude cards start; your Million-Miler play card comes back after the four staging fixes, nothing paid.",
+    "c-ffretro2 starts; c-milerstage1 waits for your play of t-milertransferplay and takes your notes with it.",
+    "c-ffretro2 starts; c-milerstage1 is retired and Million-Miler stays as built."
+   ],
+   "blocks": [
+    "c-ffretro2",
+    "c-milerstage1"
+   ],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created by the ffretro1 session (card c-ffretro1): the postmortem of the whole Frequent Flier Vibe proposes nine process changes and four Million-Miler staging changes; none is applied until Tom answers."
+    }
+   ]
+  },
+  {
+   "id": "c-ffretro2",
+   "tag": "ffretro2",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Studio process: apply the postmortem changes",
+   "next": "Waits on Tom's answer on t-ffretro1. Then a session writes R1 to R9 of claude/studio/retro-batch-01.md section 8 into claude/animation-studio.md, the board rules and the ledger. No game file and no paid run.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Writes the nine process changes of the Frequent Flier postmortem into the studio process, the board rules and the ledger, as Tom chose on t-ffretro1.",
+    "before": [
+     "Nothing to do first: your answer is already on card t-ffretro1."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the staging preview path and the board start rule are builds whose steps are not written)",
+    "effort": "high (several files and a new check, one session can hold it)",
+    "text": "Read CLAUDE.md, claude/animation-studio.md, claude/studio/retro-batch-01.md (all of it), then cards c-ffretro2 and t-ffretro1 in data/board.json (Tom's answer and note first). Your first push is the commit board: start c-ffretro2. Apply R1 to R9 of section 8 of the postmortem as Tom's answer allows: R1 a staging preview on the plan page (every game-drawn object as a placeholder at true size, place, layer and seconds in the real fight formation, built on the bench's existing missing-picture box), R2 stage pictures as batch jobs, R3 design, line and face per move before a batch, R4 a batch waits for its types to play (a check in tools/board_check.py), R5 tools/board_sync.py refuses a start on a card In progress in another conversation or with an open blocker and says so on the card, R6 real-time checks of game-drawn parts in a real fight, R7 a known miss is fixed not handed over, R8 the facts (Bria $0.14 a second, run 0.45 and 0.38 s, ledger rows, fal billing read once per batch), R9 studio step cards numbered and first in For you. Each change gets a dated line in section 11. Change no game file and run nothing paid. Tests: python3 tools/board_sync_test.py, python3 tools/board_test.py /tmp/board, python3 tools/board_check.py and the test of anything you touch; this is a docs, board and tools push, so skip python3 tools/smoke.py unless you touch a file index.html loads. Write the docs/CHANGES.md heading ffretro2, rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py ffretro2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by ffretro1 (card c-ffretro1): the postmortem's nine process changes, waiting for Tom's answer on t-ffretro1."
+    }
+   ]
+  },
+  {
+   "id": "c-milerstage1",
+   "tag": "milerstage1",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Million-Miler Transfer: four staging fixes",
+   "next": "Waits on Tom's answer on t-ffretro1. Then a session changes only how the game stages the Capstone: Tom gets out from behind the open door, the car stops in the open ground, the arrival is bigger with a skid, the stairs land fully on screen. No new picture, clip or matte.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "after": "t-milertransferplay",
+   "prompt": {
+    "what": "Fixes four staging beats of Tom's Million-Miler Transfer Capstone from the postmortem, then hands Tom his play card again. Nothing paid.",
+    "before": [
+     "Nothing to do first: your answer is already on card t-ffretro1."
+    ],
+    "model": "Claude Opus 5.5 (row D: staging you judge by eye, and the last staged move missed on taste)",
+    "effort": "medium (four named changes to one move file, starting from what is built)",
+    "text": "Read CLAUDE.md, claude/animation-studio.md section 13, claude/studio/retro-batch-01.md section 7 and its picture claude/studio/retro-batch-01-mmt.jpg, docs/CHANGES.md milertransfer1, then cards c-milerstage1, t-ffretro1 and t-milertransferplay in data/board.json (Tom's answer and any notes first). Your first push is the commit board: start c-milerstage1. If Tom's answer says he plays it first, include his notes from t-milertransferplay. Change only the staging in data/moves/move-tarmac-porsche-transfer.json (and engine/b3-stage.js only if a step needs it), one change per beat, keeping the 1 s banner, the 10.000 s length, the stair hit at 3.60 s, the line and the turn at 8.50 s: (1) the open door is drawn in front of Tom and he slides out from behind its edge before tom_mmt_out starts, so he gets out instead of appearing; (2) the car stops in the open ground between the family and the monsters, clear of every family member; (3) the far car comes in bigger and faster and the cut from the front picture to the side picture is hidden in a skid with a dust puff; (4) the stairs stay fully on screen and land in front of the monsters' row. No new picture, clip or matte; if beat 1 still reads as a pop, stop and say so with the frames, do not make a clip. Look at every beat in real time (not by dragging the timeline) in the Battle Guide preview and in real fights against one big monster and three small ones, at 390 x 844, 844 x 390 and 951 x 648. Tests: python3 -I tools/movebench/milertransfer_test.py, milertransfer_pinhole_test.py, python3 tools/smoke.py. Rewrite t-milertransferplay's next for what changed. Write the docs/CHANGES.md heading milerstage1, then python3 tools/ship.py milerstage1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by ffretro1 (card c-ffretro1): four staging beats found in bench frames; waits for Tom's answer on t-ffretro1."
+    }
+   ]
   }
  ],
  "sessions": [

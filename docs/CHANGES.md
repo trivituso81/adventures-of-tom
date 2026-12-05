@@ -1,3 +1,11 @@
+## ffretro1 (2026-12-05): a postmortem of Tom's whole Frequent Flier Vibe, with what to change; nothing in the game changed
+
+Card c-ffretro1. Tom (09:25): "Run a postmortem on Tom's Frequent Flier batch 1 ... Do not change any game file or the process yet"; (09:26): "I want this analysis for all of toms ff vibe kit". The page is `claude/studio/retro-batch-01.md` (timeline, money, 19 issues with cost and time, causes, nine recommended changes, the Million-Miler Transfer verdict), with a frame sheet of Million-Miler Transfer captured read-only from the bench (`claude/studio/retro-batch-01-mmt.jpg`).
+
+- **Findings:** six moves in 17.5 hours, about 21 sessions, 60 builds, about $5.60 in the studio era (about $0.73 rework); no move has an All good on its current version and six play cards wait. The game-drawn staging was never shown to Tom before it was built (7 of 19 issues, every Something is wrong); batch 1 started before a set piece or a Capstone had played. Million-Miler Transfer: keep the design, fix four staging beats (Tom appears at the door instead of getting out, the car parks on the family, the far car is hard to see, the stairs land half off screen).
+- **Board:** new decision card t-ffretro1 opens c-ffretro2 (the nine process changes) and c-milerstage1 (the four staging fixes); the stale t-zoneonevoice is retired (its take was merged in studiopilot1t).
+- **Not changed:** no game file, no process file, nothing paid. The full game test was skipped (docs and board only).
+
 ## musicfight1 (2026-12-05): a fight no longer plays the welcome music, and the battle track loads first
 
 Card c-musicfight1. Tom (12-05 08:42): "when I go into battle lab, does the music from the welcome screen keep playing while I'm in battle, while then battle music starts playing? So I'm hearing two musical tracks at the same time".
