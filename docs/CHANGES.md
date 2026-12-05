@@ -1,3 +1,7 @@
+## stdposes11e (2026-12-05): the Rose lambies picture is filed as the start picture for her new victory
+
+Card c-stdposes11. Tom (12-04): "The Rose Lamy's picture is for her victory pose". Raw source and docs only (full test skipped under the rule for pushes that change only `art/raw/`, docs and the board); nothing paid was run and nothing in the game changed. `art/raw/studio/rose-lambies-swap.png` is now `art/raw/studio/rose-victory-start.png` (768x1376, Rose holding two lambies on flat magenta). It is a still, so it is not drawn in a fight (no painted poses in battle). Rose's victory in the game stays `own-rose-victory-t1.mp4` until a victory video made from this picture is uploaded. The picture is 768x1376 where the other start pictures are 720x1280; it needs resizing to the anchor's scale before it goes to the video model.
+
 ## v12bondsa (2026-12-04): Battle spec v12.1 Stage E part a: every pair has a Bond rank and three titles, and Tag Team and Super Tag Team use the new Combo Attack numbers
 
 Card c-v12bonds, part a of three (`v12bondsa`, `v12bondsb` the 45 riders, `v12bonds` the 45 auras and the Milestone card). Spec `claude/battle-spec-v12.1.md` 0.5 and section 5. Handoff `docs/handoff/v12bonds.md` (my calls, the numbers that moved, the 12 muted lines, the tests). Rules in `docs/BATTLE3.md` "What Stage E holds".

@@ -13333,7 +13333,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Install the new standard battle clips for all characters",
-   "next": "Shipped as stdposes11: 62 standard clips (idle, run, hit, dodge, guard, ko, victory) installed for Tom, Grace, Rose, Deedee, Boppy, TNB, Amy, Justin and Olivia through the Battle Guide's own cut, beige foot shadow removed, Justin and Olivia sized to real height. Rose's victory and six moves and Boppy's revised victory shipped as stdposes11b. Not done: Cast, Bobby and Ilan (cards t-stdposes11-ask, t-stdposes11-play). stdposes11d: long-hair redo clips and TNB clean-hair clips and guard installed. Rose lambies picture filed, wired to nothing (which move?).",
+   "next": "Shipped as stdposes11: 62 standard clips (idle, run, hit, dodge, guard, ko, victory) installed for Tom, Grace, Rose, Deedee, Boppy, TNB, Amy, Justin and Olivia through the Battle Guide's own cut, beige foot shadow removed, Justin and Olivia sized to real height. Rose's victory and six moves and Boppy's revised victory shipped as stdposes11b. Not done: Cast, Bobby and Ilan (cards t-stdposes11-ask, t-stdposes11-play). stdposes11d: long-hair redo clips and TNB clean-hair clips and guard installed. Rose lambies picture is her new victory start picture (stdposes11e); waiting on a video made from it.",
    "blocks": [],
    "after": "t-stdposes11-play",
    "created": "2026-12-05",
@@ -13371,6 +13371,10 @@
     {
      "d": "2026-12-05",
      "t": "Tom: \"because of artifacts from cutting out, ive replaced many animations. here they are for you to implement\". 35 clips (Amy, Rose, Olivia, Grace, Deedee: idle, hit, dodge, victory, ko, run, Rose without victory; TNB: the six) and TNB's new guard (rise, pose loop, lowering is the rise backward). No foot-shadow removal: it cut holes in cream shoes and the redone clips have no patch. Installed as stdposes11d."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom: \"The Rose Lamy's picture is for her victory pose\". Filed as art/raw/studio/rose-victory-start.png (stdposes11e). It is a start picture only: her victory in the game does not change until a victory video made from it is uploaded."
     }
    ],
    "prompt": {
