@@ -1,4 +1,4 @@
-# Build label and build history (buildlog1, redesigned in builds1 to builds3: plan claude/builds-plan.md, checks B1 to B14).
+# Build label and build history (buildlog1, redesigned in builds1 to builds3: plan claude/builds-plan.md, checks B1 to B14; bcc2 adds the four tabs and B18).
 # The label is on the welcome screen and in the menu, a tap opens BUILDS: a status strip, a search box, the last 7 days grouped by day
 # (today open, housekeeping hidden), a marker where this phone is, tries of one card folded into one row, a detail sheet on a tap.
 # The test serves made-up builds and a made-up board (relative to today, so it does not depend on the day it runs), and stands in for the
@@ -70,6 +70,13 @@ BOARD2={'cards':BOARD['cards']+[
  {'id':'t-test2','title':'Look at the pictures','lane':'tom','col':'up','ask':'pictures','next':'Open the Art Library.'},
  {'id':'t-decide','title':'Decide something','lane':'tom','col':'up','ask':'decide','next':'Pick one.'},
 ]}
+# B18 boards: BOARD3 has five open test cards (the play test of this phone's build is the OLDEST change, so priority must beat recency); NOTESTS has none.
+import copy
+BOARD3=copy.deepcopy(BOARD2)
+for c in BOARD3['cards']:
+    if c['id']=='t-foo-play': c['changed']='2026-11-01'
+BOARD3['cards']+=[{'id':'t-x%d'%i,'title':'Play extra %d'%i,'lane':'tom','col':'up','ask':'play','next':'Look.','changed':d} for i,d in ((1,'2026-12-03'),(2,'2026-12-04'),(3,'2026-12-02'))]
+NOTESTS={'cards':[c for c in BOARD2['cards'] if c['lane']!='tom']}
 GH={'pushed':(200,HIST),'runs':(200,json.dumps({'workflow_runs':[{'status':'completed','conclusion':'success','updated_at':at(0,11,0)}]})),'board':(200,json.dumps(BOARD))}
 def arch_route(r):
     ARCH_REQ.append(r.request.url); name=r.request.url.split('?')[0].rsplit('/',1)[1]
@@ -90,8 +97,18 @@ def small(pg):   # interactive things inside BUILDS that are shorter than 44 px 
     return pg.evaluate("""()=>{ const out=[]; for(const e of document.querySelectorAll('#buildlog button,#buildlog [role=button],#buildlog a,#buildlog input')){
       if(!e.offsetParent&&getComputedStyle(e).position!=='fixed') continue; if(e.offsetHeight<44) out.push((e.className||e.tagName)+' '+e.offsetHeight); } return out; }""")
 
-def heads(pg): return pg.eval_on_selector_all('.bl-dayhead',"els=>els.map(e=>({open:e.getAttribute('aria-expanded')==='true',text:e.innerText.replace(/\\s+/g,' ')}))")
-def tags_in_list(pg): return pg.eval_on_selector_all('.bl-list .bl-row',"els=>els.map(e=>e.dataset.tag)")
+DAYH='.bl-dayhead:not(.bl-mh):not(.bl-dh2)'   # the day headings of the last 7 days (History also holds the archive's month and day headings)
+def heads(pg): return pg.eval_on_selector_all(DAYH,"els=>els.map(e=>({open:e.getAttribute('aria-expanded')==='true',text:e.innerText.replace(/\\s+/g,' ')}))")
+def tags_in_list(pg): return pg.eval_on_selector_all('.bl-list .bl-row[data-tag]',"els=>els.map(e=>e.dataset.tag)")
+def arch_tags(pg): return pg.evaluate("()=>{ const d=document.querySelector('.bl-sech[data-sec=older]'); if(!d) return null; return [...document.querySelectorAll('.bl-list .bl-row[data-tag]')].filter(e=>d.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING).map(e=>e.dataset.tag); }")
+def sections(pg):   # the Overview as {section title: {'count': heading count text, 'rows': [card id or build name, ...]}}
+    return pg.evaluate("""()=>{ const out={}; let cur=null; for(const e of document.querySelector('.bl-list').children){
+      if(e.classList.contains('bl-sech')) { const sp=e.querySelectorAll('span'); cur=sp[0].innerText.trim(); out[cur]={count:sp[1]?sp[1].innerText.trim():'',rows:[],text:''}; continue; }
+      if(!cur) continue; out[cur].text+=' '+e.innerText.replace(/\\s+/g,' ').trim();
+      for(const r of (e.classList.contains('bl-row')?[e]:e.querySelectorAll('.bl-row'))) out[cur].rows.push((r.getAttribute('href')||'').replace('board.html?card=','')||r.dataset.tag); } return out; }""")
+def tab_names(pg): return pg.eval_on_selector_all('.bl-views button',"els=>els.map(e=>e.innerText.replace(/\\s+\\d+$/,'').trim())")
+def pressed(pg): return pg.eval_on_selector_all('.bl-views button[aria-pressed=true]',"els=>els.map(e=>e.dataset.view)")
+def tab(pg,v): pg.tap(f'.bl-views [data-view="{v}"]'); pg.wait_for_timeout(250)
 
 with sync_playwright() as pw:
     kw={'args':['--headless=new','--no-proxy-server']}
@@ -113,12 +130,59 @@ with sync_playwright() as pw:
         pg.tap('#build-stamp'); pg.wait_for_timeout(500)
         need(pg.evaluate("()=>BUILDLOG.open&&!document.getElementById('buildlog').hidden"), f'{layout} B14: tap on the welcome label opens BUILDS')
         need(pg.evaluate("()=>splash.active"), f'{layout} B14: the welcome screen did not start a game behind the list')
-        pg.screenshot(path=f'{OUT}/{layout}-2-recent.png')
+        pg.screenshot(path=f'{OUT}/{layout}-2-overview.png')
         st=pg.inner_text('.bl-status')
         need('This phone: '+MINE in st and '4 newer builds are live.' in st, f'{layout}: status strip names this phone and counts newer builds ({st!r})')
 
         # B1: every button and tappable row is at least 44 px tall
         need(not small(pg), f'{layout} B1: all buttons, rows and the search box are 44 px or more ({small(pg)})')
+
+        # B18 (bcc2, Build Command Center P1, plan claude/build-command-center/20-overview.md): four tabs, Overview is where BUILDS opens, every tab keeps the header.
+        need(tab_names(pg)==['Overview','Pipeline','My Tests','History'] and pressed(pg)==['overview'] and pg.evaluate("()=>BUILDLOG.view")=='overview', f'{layout} B18: BUILDS opens on Overview with the tabs Overview, Pipeline, My Tests, History in that order ({tab_names(pg)}, {pressed(pg)})')
+        need(pg.eval_on_selector_all('.bl-views button',"els=>els.every(e=>e.offsetHeight>=44&&e.dataset.act==='view'&&e.hasAttribute('aria-pressed'))"), f'{layout} B18: each tab is a 44 px button with aria-pressed')
+        sec=sections(pg)
+        need(list(sec)==['NEEDS YOUR ATTENTION','PIPELINE','ACTIVE BUILDS','LATEST RELEASES'], f'{layout} B18: Overview has its four sections in order ({list(sec)})')
+        need(sec['NEEDS YOUR ATTENTION']['count']=='1 waiting on your test' and sec['NEEDS YOUR ATTENTION']['rows']==['t-foo-play'] and '1 in total' in sec['NEEDS YOUR ATTENTION']['text'], f'{layout} B18: Needs your attention counts with its scope and says 1 in total ({sec["NEEDS YOUR ATTENTION"]})')
+        need(pg.eval_on_selector_all('.bl-ctr',"els=>els.map(e=>e.innerText.replace(/\\s+/g,' ').trim())")==['0 building now','0 queued','0 publishing'], f'{layout} B18: the pipeline counters carry their scope words')
+        need(sec['ACTIVE BUILDS']['rows']==[] and 'Nothing is being built right now.' in sec['ACTIVE BUILDS']['text'] and sec['ACTIVE BUILDS']['count']=='0 building now', f'{layout} B18: Active builds says so when nothing is being built ({sec["ACTIVE BUILDS"]})')
+        need(sec['LATEST RELEASES']['rows']==['gem-x','fix-foo-3',MINE,'fix-foo','plainbuild'] and sec['LATEST RELEASES']['count']=='5 newest live builds', f'{layout} B18: Latest releases are the 5 newest non-housekeeping live builds, a flat list that does not fold tries ({sec["LATEST RELEASES"]})')
+        r0=pg.locator('.bl-row[data-tag="gem-x"]'); kids=r0.evaluate("e=>[...e.children].map(c=>c.className)")
+        need('bl-name' in kids[0] and 'bl-what' in kids and kids[-1]=='bl-meta' and 'Story and Dialogue' in r0.locator('.bl-meta').inner_text(), f'{layout} B18: an Overview row is the sentence with build name, theme and time ({kids})')
+        pg.screenshot(path=f'{OUT}/{layout}-2-overview.png')
+        # a tap on a Needs your attention row goes to its card; a tap on a latest release opens the details sheet
+        need(pg.get_attribute('.bl-list a.bl-row','href')=='board.html?card=t-foo-play', f'{layout} B18: a Needs your attention row links to board.html?card=<id> ({pg.get_attribute(".bl-list a.bl-row","href")})')
+        pg.tap('.bl-row[data-tag="gem-x"] .bl-what'); pg.wait_for_timeout(300)
+        need(pg.locator('.bl-dwrap .bl-sheet').count()==1 and 'Gem pillar card' in pg.inner_text('.bl-dwrap .bl-sheet'), f'{layout} B18: a tap on a latest release opens the details sheet')
+        pg.tap('.bl-dwrap .bl-sclose'); pg.wait_for_timeout(200)
+        # the header stays on every tab, every tab is looked at
+        for v,shot in (('pipeline','2b-pipeline'),('tests','2c-tests'),('history','2d-history'),('overview',None)):
+            tab(pg,v)
+            need(pressed(pg)==[v] and pg.is_visible('.bl-status') and 'Live now:' in pg.inner_text('.bl-status') and pg.evaluate("()=>{ const a=document.querySelector('.bl-head').getBoundingClientRect(), p=document.querySelector('.bl-panel').getBoundingClientRect(); return a.top>=p.top-1&&a.height>0; }"), f'{layout} B18: the header stays visible on {v}')
+            need(pg.is_visible('.bl-find') and pg.is_visible('.bl-fbtn'), f'{layout} B18: search and Filters show on {v}')
+            need(not small(pg), f'{layout} B1: {v} is 44 px or more ({small(pg)})')
+            if shot: pg.screenshot(path=f'{OUT}/{layout}-{shot}.png')
+            if v=='history': need(pg.locator('.bl-sech[data-sec=older]').count()==1 and pg.locator('.bl-mh').count()==len(AMONTHS), f'{layout} B18: History shows the Archive months under the days ({pg.locator(".bl-mh").count()} months)')
+        need(not ARCH_REQ or len(ARCH_REQ)==1+len(AMONTHS), f'{layout} B12: the archive is read once, when History opens ({ARCH_REQ})')
+        ARCH_REQ.clear()
+        # B18-6: a search typed on Overview shows History results, clearing returns to Overview (Escape, deleting the text, and the Clear search button)
+        pg.evaluate("()=>{ BUILDLOG.arch=null; BUILDLOG.archState='idle'; }")
+        pg.fill('.bl-q','fix-bar'); pg.wait_for_timeout(500)
+        need(pressed(pg)==['history'] and pg.inner_text('.bl-count')=='3 builds' and tags_in_list(pg)==['fix-bar-3','fix-bar-2','fix-bar'], f'{layout} B18: typing on Overview shows History results ({pressed(pg)}, {tags_in_list(pg)})')
+        need(len(ARCH_REQ)==1+len(AMONTHS), f'{layout} B12: a typed search reads the archive index and each month once ({len(ARCH_REQ)} requests)')
+        pg.screenshot(path=f'{OUT}/{layout}-2e-search-from-overview.png')
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(250)
+        need(pressed(pg)==['overview'] and pg.input_value('.bl-q')=='' and pg.locator('.bl-sech').count()==4, f'{layout} B18: Escape clears the search and returns to Overview ({pressed(pg)})')
+        pg.fill('.bl-q','fix-bar'); pg.wait_for_timeout(200); pg.fill('.bl-q',''); pg.wait_for_timeout(250)
+        need(pressed(pg)==['overview'], f'{layout} B18: deleting the search text returns to Overview')
+        pg.fill('.bl-q','nothinglikethis'); pg.wait_for_timeout(200); pg.tap('.bl-list .bl-clear'); pg.wait_for_timeout(250)
+        need(pressed(pg)==['overview'] and pg.input_value('.bl-q')=='', f'{layout} B18: the Clear search button returns to Overview')
+        tab(pg,'pipeline'); pg.fill('.bl-q','fix-bar'); pg.wait_for_timeout(200)
+        need(pressed(pg)==['history'], f'{layout} B18: typing on Pipeline shows History')
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(250)
+        need(pressed(pg)==['pipeline'], f'{layout} B18: clearing returns to the tab it came from (Pipeline)')
+        tab(pg,'history'); pg.fill('.bl-q','fix-bar'); pg.wait_for_timeout(200); pg.keyboard.press('Escape'); pg.wait_for_timeout(250)
+        need(pressed(pg)==['history'], f'{layout} B18: a search typed on History stays on History when cleared')
+        tab(pg,'history')   # the old Recent checks (B2 to B8) run on History, which starts with the same days
 
         # B2: today open, other days closed, counts right; nothing older than 7 days in Recent
         hs=heads(pg)
@@ -190,13 +254,13 @@ with sync_playwright() as pw:
         need(len(tags_in_list(pg))==5 and pg.inner_text('.bl-fbtn')=='Filters', f'{layout} filters: Clear all returns the list')
 
         # B12: no archive file has been asked for yet (the list, filters and sheets were all opened), the live list holds nothing older than 7 days
-        need(not ARCH_REQ, f'{layout} B12: the archive is not requested until Archive is opened or a search is typed ({ARCH_REQ})')
+        need(len(ARCH_REQ)==1+len(AMONTHS), f'{layout} B12: days, tries, filters and sheets do not read the archive again ({len(ARCH_REQ)} requests)')
         # Search (over Recent and the archive, read when the first word is typed)
         pg.fill('.bl-q','fix-bar'); pg.wait_for_timeout(200)
         need(pg.inner_text('.bl-count')=='3 builds' and pg.locator('.bl-list mark').count()>=3, f'{layout}: search by name finds 3 builds and marks the words ({pg.inner_text(".bl-count")!r})')
         pg.screenshot(path=f'{OUT}/{layout}-6-search.png')
         pg.wait_for_timeout(500)
-        need(len(ARCH_REQ)==1+len(AMONTHS), f'{layout} B12: typing a search read the archive index and each month once ({len(ARCH_REQ)} requests)')
+        need(len(ARCH_REQ)==1+len(AMONTHS), f'{layout} B12: typing more search words does not read the archive again ({len(ARCH_REQ)} requests)')
         pg.fill('.bl-q','zebra'); pg.wait_for_timeout(300)
         need(tags_in_list(pg)==['old-1'], f'{layout} B11: search by a word of the sentence finds an archived build ({tags_in_list(pg)})')
         pg.fill('.bl-q','whistle'); pg.wait_for_timeout(300)
@@ -213,23 +277,23 @@ with sync_playwright() as pw:
         pg.fill('.bl-q','nothinglikethis'); pg.wait_for_timeout(200)
         need('No builds match.' in pg.inner_text('.bl-list') and pg.locator('.bl-list .bl-clear').count()==1, f'{layout}: an empty search says so and offers Clear search')
         pg.tap('.bl-list .bl-clear'); pg.wait_for_timeout(200)
-        need(pg.input_value('.bl-q')=='' and pg.locator('.bl-dayhead').count()==3, f'{layout}: Clear search returns to the days')
+        need(pg.input_value('.bl-q')=='' and pg.locator(DAYH).count()==3, f'{layout}: Clear search returns to the days')
 
-        # Archive view: every build older than 7 days, by month then day, the newest month open, everything else closed
-        pg.tap('.bl-views [data-view="archive"]'); pg.wait_for_timeout(400)
+        # Archive, now under the days in History: every build older than 7 days, by month then day, the newest month open, everything else closed
+        tab(pg,'history'); pg.wait_for_timeout(150)
         mh=pg.eval_on_selector_all('.bl-mh',"els=>els.map(e=>({open:e.getAttribute('aria-expanded')==='true',text:e.innerText.replace(/\\s+/g,' ').trim()}))")
         want=sorted(AMONTHS,reverse=True)
         def mname(m): return datetime.date(int(m[:4]),int(m[5:]),1).strftime('%B %Y').upper()
         def vis(m): return len([r for r in AMONTHS[m] if r.get('kind')!='house'])
         need([h['text'] for h in mh]==[f'{mname(m)} {vis(m)} {"build" if vis(m)==1 else "builds"} '+('▾' if i==0 else '▸') for i,m in enumerate(want)], f'{layout} Archive: months newest first, counts right, only the newest open ({[h["text"] for h in mh]})')
         dh=pg.eval_on_selector_all('.bl-dh2',"els=>els.map(e=>({open:e.getAttribute('aria-expanded')==='true',text:e.innerText.replace(/\\s+/g,' ').trim()}))")
-        need(len(dh)>=1 and not any(h['open'] for h in dh) and not tags_in_list(pg), f'{layout} Archive: the days of the open month are closed ({[h["text"] for h in dh]})')
+        need(len(dh)>=1 and not any(h['open'] for h in dh) and not arch_tags(pg), f'{layout} Archive: the days of the open month are closed ({[h["text"] for h in dh]})')
         need(any('1 housekeeping hidden' in h['text'] for h in dh), f'{layout} Archive: a day with a housekeeping build says how many are hidden ({[h["text"] for h in dh]})')
         pg.screenshot(path=f'{OUT}/{layout}-6c-archive.png')
         for i in range(len(dh)):
             pg.tap(f'.bl-dh2 >> nth={i}'); pg.wait_for_timeout(120)
         newest=[r['tag'] for r in ARCH_ROWS if month_of(r['at'])==want[0] and r.get('kind')!='house']
-        need(tags_in_list(pg)==newest, f'{layout} Archive: opening the days shows the newest month\'s builds ({tags_in_list(pg)} vs {newest})')
+        need(arch_tags(pg)==newest, f'{layout} Archive: opening the days shows the newest month\'s builds ({arch_tags(pg)} vs {newest})')
         need(not small(pg), f'{layout} B1: Archive headings and rows are 44 px or more ({small(pg)})')
         pg.screenshot(path=f'{OUT}/{layout}-6d-archive-open.png')
         if len(want)>1:
@@ -237,14 +301,14 @@ with sync_playwright() as pw:
             need(pg.locator('.bl-mh[aria-expanded="true"]').count()==2, f'{layout} Archive: a tap on a closed month opens it')
         pg.tap('.bl-mh >> nth=0'); pg.wait_for_timeout(150)
         need(pg.locator('.bl-mh[aria-expanded="true"]').count()==(1 if len(want)>1 else 0), f'{layout} Archive: a tap on an open month closes it')
-        pg.tap('.bl-views [data-view="recent"]'); pg.wait_for_timeout(200)
+        tab(pg,'pipeline'); tab(pg,'history')
         # an archive that cannot be read says so with Try again
         ARCH['fail']=True; pg.evaluate("()=>{ BUILDLOG.arch=null; BUILDLOG.archState='idle'; buildArchiveLoad(true); }"); pg.wait_for_timeout(400)
-        pg.tap('.bl-views [data-view="archive"]'); pg.wait_for_timeout(300)
+        tab(pg,'pipeline'); tab(pg,'history'); pg.wait_for_timeout(300)
         need('Could not read the archive.' in pg.inner_text('.bl-list') and pg.locator('.bl-list .bl-clear').count()==1, f'{layout} Archive: an unreadable archive says so with Try again')
         ARCH['fail']=False; pg.tap('.bl-list .bl-clear'); pg.wait_for_timeout(500)
         need(pg.locator('.bl-mh').count()==len(want), f'{layout} Archive: Try again reads it')
-        pg.tap('.bl-views [data-view="recent"]'); pg.wait_for_timeout(200)
+        tab(pg,'pipeline'); tab(pg,'history')
 
         # B7: a tap on a row opens the detail sheet, with the card link when the build has a card
         pg.tap('.bl-row[data-tag="gem-x"] .bl-what'); pg.wait_for_timeout(500)
@@ -297,7 +361,7 @@ with sync_playwright() as pw:
         need(pg.evaluate("()=>!BUILDLOG.open&&menuOpen"), f'{layout} B14: Escape closes the list and leaves the menu open')
 
         # B8: a build that is pushed but not on the site yet is PUBLISHING; with GitHub unreachable nothing is guessed
-        GH['pushed']=(200,HIST_PUSHED); reopen(pg)
+        GH['pushed']=(200,HIST_PUSHED); reopen(pg,'history')
         st=pg.inner_text('.bl-status')
         need('4 newer builds are live. 1 more is publishing.' in st, f'{layout} B8: the strip counts the publishing build ({st!r})')
         first=pg.eval_on_selector_all('.bl-list .bl-row',"els=>els.slice(0,2).map(e=>e.dataset.tag+':'+[...e.querySelectorAll('.bl-chips .bl-chip')].map(c=>c.innerText).join('+'))")
@@ -311,44 +375,87 @@ with sync_playwright() as pw:
         st=pg.inner_text('.bl-status')
         need(pg.locator('.bl-chips .bl-chip.pub').count()==0 and 'Could not check GitHub.' in st and 'publishing' not in st, f'{layout} B8: GitHub unreachable shows no PUBLISHING chip and says so ({st!r})')
         pg.screenshot(path=f'{OUT}/{layout}-12-nogithub.png')
+        need(pg.eval_on_selector_all('.bl-ctr',"els=>els.map(e=>e.innerText.replace(/\\s+/g,' ').trim())")[2]=='0 publishing, from the GitHub list (not read)', f'{layout} B18: with the pushed list not read, publishing is 0 and its scope says so')
         # B9: the last publish run failed
         GH['pushed']=(200,HIST); GH['runs']=(200,json.dumps({'workflow_runs':[{'status':'in_progress','conclusion':None,'updated_at':at(0,11,59)},{'status':'completed','conclusion':'failure','updated_at':at(0,11,58)},{'status':'completed','conclusion':'success','updated_at':at(0,11,0)}]})); reopen(pg)
         st=pg.inner_text('.bl-status')
         need('The last publish failed at 11:58 AM.' in st and 'Could not check' not in st, f'{layout} B9: a failed publish run is named with its time ({st!r})')
         pg.screenshot(path=f'{OUT}/{layout}-13-failed.png')
         GH['runs']=(200,json.dumps({'workflow_runs':[{'status':'completed','conclusion':'success','updated_at':at(0,11,0)}]}))
-        # B10: In the works, read from the board
-        GH['pushed']=(200,HIST_PUSHED); GH['board']=(200,json.dumps(BOARD2)); reopen(pg,'works')
+        # B10: Pipeline and My Tests (the old In the works), read from the board
+        GH['pushed']=(200,HIST_PUSHED); GH['board']=(200,json.dumps(BOARD2)); reopen(pg,'pipeline')
         gh=pg.eval_on_selector_all('.bl-gh',"els=>els.map(e=>e.innerText.replace(/\\s+/g,' ').trim())")
-        need(gh==['PUBLISHING NOW 1 ▾','BEING BUILT NOW 4 ▾','WAITING ON YOUR TEST 2 ▾','QUEUED 2 ▸'], f'{layout} B10: four groups with counts, Queued closed ({gh})')
-        need(pg.inner_text('.bl-views [data-view="works"]').replace('\n',' ')=='In the works 7', f'{layout} B10: the view button counts publishing, building and your test ({pg.inner_text(".bl-views [data-view=works]")!r})')
+        need(gh==['PUBLISHING NOW 1 ▾','BEING BUILT NOW 4 ▾','QUEUED 2 ▸'], f'{layout} B10: Pipeline has three groups with counts, Queued closed ({gh})')
+        need(pg.inner_text('.bl-views [data-view="pipeline"]').replace('\n',' ')=='Pipeline 5' and pg.inner_text('.bl-views [data-view="tests"]').replace('\n',' ')=='My Tests 2', f'{layout} B10: the badges count building plus publishing on Pipeline and your tests on My Tests ({pg.inner_text(".bl-views")!r})')
         rows=pg.eval_on_selector_all('.bl-list .bl-row',"els=>els.map(e=>(e.getAttribute('href')||e.dataset.tag)+'|'+e.innerText.replace(/\\s+/g,' ').trim())")
-        need(len(rows)==1+3+2 and rows[0].startswith('pub-new|') and 'pushed' in rows[0] and 'usually live in 4 min' in rows[0], f'{layout} B10: publishing row, three building rows and "N more", two test rows ({len(rows)} rows)')
+        need(len(rows)==1+3 and rows[0].startswith('pub-new|') and 'pushed' in rows[0] and 'usually live in 4 min' in rows[0], f'{layout} B10: publishing row and three building rows with "N more" ({len(rows)} rows)')
         need(rows[1].startswith('board.html?card=c-b4|') and 'build4' in rows[1] and 'started 9:14 AM' in rows[1], f'{layout} B10: a building row names the card, build and start time ({rows[1]!r})')
         need(any('more' in b for b in pg.eval_on_selector_all('.bl-more',"els=>els.map(e=>e.innerText)")), f'{layout} B10: more than three rows show N more')
-        wp=pg.eval_on_selector_all('.bl-list .bl-row',"els=>els.map(e=>(e.querySelector('.bl-chips .bl-chip')||{}).innerText+':'+e.querySelector('.bl-name').className.replace('bl-chip bl-name ',''))")
-        need(all(x.split(':')[0].split(',')[0].lower().replace('your test','test').replace('publishing','pub').replace('building','build').replace('queued','queue')==x.split(':')[1] for x in wp), f'{layout} B16: In the works pills match their status chip ({wp})')
-        tt=[r for r in rows if r.startswith('board.html?card=t-')]
-        need(len(tt)==2 and any('fix-foo-3' in t and 'reload first' in t for t in tt) and any(MINE in t and 'on this phone' in t for t in tt) and not any('t-decide' in t for t in tt), f'{layout} B10: test rows say reload first or on this phone, a decide card is left out ({tt})')
-        need(not small(pg), f'{layout} B1: In the works is 44 px or more ({small(pg)})')
-        pg.screenshot(path=f'{OUT}/{layout}-14-works.png')
+        PILLS="els=>els.map(e=>(e.querySelector('.bl-chips .bl-chip')||{}).innerText+':'+e.querySelector('.bl-name').className.replace('bl-chip bl-name ',''))"
+        def pills_ok(wp): return all(x.split(':')[0].split(',')[0].lower().replace('your test','test').replace('publishing','pub').replace('building','build').replace('queued','queue')==x.split(':')[1] for x in wp)
+        wp=pg.eval_on_selector_all('.bl-list .bl-row',PILLS)
+        need(pills_ok(wp), f'{layout} B16: Pipeline pills match their status chip ({wp})')
+        need(not small(pg), f'{layout} B1: Pipeline is 44 px or more ({small(pg)})')
+        pg.screenshot(path=f'{OUT}/{layout}-14-pipeline.png')
         pg.tap('.bl-more'); pg.wait_for_timeout(200)
         need(pg.locator('.bl-row[href*="c-b1"]').count()==1, f'{layout} B10: N more opens the rest')
-        pg.tap('.bl-gh >> nth=3'); pg.wait_for_timeout(200)
+        pg.tap('.bl-gh >> nth=2'); pg.wait_for_timeout(200)
         qs=pg.eval_on_selector_all('.bl-row[href*="c-q"]',"els=>els.map(e=>e.innerText.replace(/\\s+/g,' ').trim())")
         need(len(qs)==2 and 'parked' not in ' '.join(qs) and 'QUEUED' in qs[0], f'{layout} B10: Queued opens with two cards, the parked one is left out ({qs})')
-        pg.screenshot(path=f'{OUT}/{layout}-15-works-queued.png')
+        pg.screenshot(path=f'{OUT}/{layout}-15-pipeline-queued.png')
+        tab(pg,'tests')
+        gh2=pg.eval_on_selector_all('.bl-gh',"els=>els.map(e=>e.innerText.replace(/\\s+/g,' ').trim())")
+        rows=pg.eval_on_selector_all('.bl-list .bl-row',"els=>els.map(e=>(e.getAttribute('href')||e.dataset.tag)+'|'+e.innerText.replace(/\\s+/g,' ').trim())")
+        need(gh2==['WAITING ON YOUR TEST 2 ▾'] and len(rows)==2, f'{layout} B10: My Tests is the old Waiting on your test group with its two rows ({gh2}, {len(rows)} rows)')
+        need(any('fix-foo-3' in t and 'reload first' in t for t in rows) and any(MINE in t and 'on this phone' in t for t in rows) and not any('t-decide' in t for t in rows), f'{layout} B10: test rows say reload first or on this phone, a decide card is left out ({rows})')
+        wp=pg.eval_on_selector_all('.bl-list .bl-row',PILLS)
+        need(pills_ok(wp), f'{layout} B16: My Tests pills match their status chip ({wp})')
+        need(not small(pg), f'{layout} B1: My Tests is 44 px or more ({small(pg)})')
+        pg.screenshot(path=f'{OUT}/{layout}-14b-tests.png')
+        # B18-2 and B18-3: the Overview counts equal the rows listed under them (invariant I7), with their scope words, and Needs your attention puts the play test
+        # whose build is on this phone first and keeps to 3 rows even when the play test of this phone is the OLDEST change
+        def n_of(heads_,title): return int(re.match(title+r' (\d+) ',[h for h in heads_ if h.startswith(title)][0]).group(1))
+        tab(pg,'overview'); sec=sections(pg)
+        ctr=pg.eval_on_selector_all('.bl-ctr',"els=>els.map(e=>e.innerText.replace(/\\s+/g,' ').trim())")
+        need(ctr==['4 building now','2 queued','1 publishing'] and [n_of(gh,'BEING BUILT NOW'),n_of(gh,'QUEUED'),n_of(gh,'PUBLISHING NOW')]==[4,2,1], f'{layout} B18: the Overview counters equal the Pipeline groups ({ctr} vs {gh})')
+        need(len(sec['ACTIVE BUILDS']['rows'])==4 and sec['ACTIVE BUILDS']['count']=='4 building now' and sec['ACTIVE BUILDS']['rows'][0]=='c-b4', f'{layout} B18: Active builds lists the Being built rows with their count ({sec["ACTIVE BUILDS"]})')
+        nt=sec['NEEDS YOUR ATTENTION']
+        need(nt['count']=='2 waiting on your test' and nt['rows']==['t-foo-play','t-test2'] and '2 in total' in nt['text'] and n_of(gh2,'WAITING ON YOUR TEST')==2, f'{layout} B18: Needs your attention equals My Tests and says 2 in total ({nt})')
+        pg.screenshot(path=f'{OUT}/{layout}-14c-overview-board.png')
+        GH['board']=(200,json.dumps(BOARD3)); reopen(pg); sec=sections(pg); nt=sec['NEEDS YOUR ATTENTION']
+        need(nt['rows']==['t-foo-play','t-x2','t-x1'] and nt['count']=='5 waiting on your test' and '5 in total' in nt['text'], f'{layout} B18: at most 3 rows, the play test of this phone first although it is the oldest change, then newest change ({nt})')
+        pg.screenshot(path=f'{OUT}/{layout}-14d-overview-many.png')
+        pg.tap('.bl-list .bl-more[data-view="tests"]'); pg.wait_for_timeout(250)
+        need(pressed(pg)==['tests'] and n_of(pg.eval_on_selector_all('.bl-gh',"els=>els.map(e=>e.innerText.replace(/\\s+/g,' ').trim())"),'WAITING ON YOUR TEST')==5, f'{layout} B18: the N in total button opens My Tests, whose count is 5')
+        pg.tap('.bl-more'); pg.wait_for_timeout(200)
+        need(pg.locator('.bl-list a.bl-row').count()==5, f'{layout} B18: My Tests lists all 5 rows')
+        GH['board']=(200,json.dumps(NOTESTS)); reopen(pg); sec=sections(pg)
+        need('Nothing needs you right now.' in sec['NEEDS YOUR ATTENTION']['text'] and sec['NEEDS YOUR ATTENTION']['count']=='0 waiting on your test' and pg.locator('.bl-list .bl-more[data-view="tests"]').count()==0, f'{layout} B18: with no test waiting it says Nothing needs you right now ({sec["NEEDS YOUR ATTENTION"]})')
+        pg.screenshot(path=f'{OUT}/{layout}-14e-overview-nothing.png')
+        GH['board']=(200,json.dumps(BOARD2)); reopen(pg)
+        pg.evaluate("()=>{ BUILDLOG.board=null; BUILDLOG.boardState='busy'; buildRefresh(); }"); sec=sections(pg)
+        need(all('Reading the board...' in sec[k]['text'] and not re.search(r'\b0 ',sec[k]['text']+sec[k]['count']) for k in ('NEEDS YOUR ATTENTION','PIPELINE','ACTIVE BUILDS')) and len(sec['LATEST RELEASES']['rows'])==5, f'{layout} B18: before the board is read sections one to three say Reading the board... and show no zero ({[sec[k]["text"] for k in sec]})')
+        pg.screenshot(path=f'{OUT}/{layout}-14f-overview-reading.png')
         GH['board']=(500,'{}')
         pg.route('**/data/board.json*',lambda r: r.fulfill(status=500,body='no'))
-        pg.evaluate("()=>{ BUILDLOG.board=null; }"); reopen(pg,'works')
-        need('Could not read the board.' in pg.inner_text('.bl-list') and pg.locator('.bl-list .bl-clear').count()==1, f'{layout} B10: an unreadable board says so with Try again')
+        pg.evaluate("()=>{ BUILDLOG.board=null; }"); reopen(pg,'pipeline')
+        need('Could not read the board.' in pg.inner_text('.bl-list') and pg.locator('.bl-list .bl-clear').count()==1, f'{layout} B10: an unreadable board says so with Try again on Pipeline')
         pg.screenshot(path=f'{OUT}/{layout}-16-noboard.png')
+        tab(pg,'tests')
+        need('Could not read the board.' in pg.inner_text('.bl-list') and pg.locator('.bl-list .bl-clear').count()==1, f'{layout} B18: an unreadable board says so with Try again on My Tests')
+        tab(pg,'overview'); sec=sections(pg)
+        need(all('Could not read the board.' in sec[k]['text'] and 'Try again' in sec[k]['text'] for k in ('NEEDS YOUR ATTENTION','PIPELINE','ACTIVE BUILDS')) and len(sec['LATEST RELEASES']['rows'])==5 and 'Live now:' in pg.inner_text('.bl-status'), f'{layout} B18: an unreadable board says so in sections one to three while the header and Latest releases still work')
+        need(not small(pg), f'{layout} B1: the unreadable Overview is 44 px or more ({small(pg)})')
+        pg.screenshot(path=f'{OUT}/{layout}-16b-overview-noboard.png')
         pg.unroute('**/data/board.json*'); pg.route('**/data/board.json*',lambda r: r.fulfill(status=200,content_type='application/json',body=json.dumps(BOARD)))
+        GH['board']=(200,json.dumps(BOARD)); pg.tap('.bl-list .bl-clear >> nth=0'); pg.wait_for_timeout(700)
+        need(sections(pg)['NEEDS YOUR ATTENTION']['rows']==['t-foo-play'], f'{layout} B18: Try again reads the board and Overview fills in')
         GH['pushed']=(200,HIST); GH['board']=(200,json.dumps(BOARD)); reopen(pg)
         pg.evaluate("()=>buildHistoryClose()")
 
         # A phone that is on the newest build: no RELOAD, "The newest build." 
         pg.evaluate("()=>{ window.__real=BUILD_TAG; BUILD_TAG='board-a1'; buildHistoryOpen(); }"); pg.wait_for_timeout(500)
+        tab(pg,'history')
         st=pg.inner_text('.bl-status')
         need('The newest build.' in st and pg.locator('.bl-reload').count()==0, f'{layout}: the newest build says so and offers no RELOAD ({st!r})')
         need(pg.locator('.bl-row[data-tag="board-a1"]').count()==1, f'{layout}: the build this phone runs is shown even when it is housekeeping')
@@ -365,18 +472,20 @@ with sync_playwright() as pw:
             routes(pg); ARCH_REQ.clear()
             pg.goto(f'http://127.0.0.1:{port}/builds.html'); pg.wait_for_selector('#buildlog.page .bl-row'); pg.wait_for_timeout(900)
             st=pg.inner_text('.bl-status')
+            need(pressed(pg)==['overview'] and tab_names(pg)==['Overview','Pipeline','My Tests','History'], f'{layout} B18: builds.html opens on Overview with the four tabs ({pressed(pg)})')
             if saved:
-                need('This phone: '+MINE in st and pg.locator('.bl-marker').count()==1, f'{layout} B13: builds.html knows this phone\'s build and shows the marker ({st!r})')
-                need(tags_in_list(pg)[:3]==['gem-x','fix-foo-3',MINE], f'{layout} B13: builds.html shows the same recent list ({tags_in_list(pg)})')
+                need('This phone: '+MINE in st, f'{layout} B13: builds.html knows this phone\'s build ({st!r})')
+                need(tags_in_list(pg)[:3]==['gem-x','fix-foo-3',MINE], f'{layout} B13: builds.html shows the same newest builds on Overview ({tags_in_list(pg)})')
             else:
                 need('Open the game once on this phone.' in st and 'This phone:' not in st and pg.locator('.bl-marker').count()==0 and pg.locator('.bl-reload').count()==0, f'{layout} B13: with no saved build it says to open the game once and shows no marker ({st!r})')
             need(not pg.evaluate("()=>{ const c=document.querySelector('.bl-close'); return c.offsetParent!==null; }"), f'{layout} B13: the page has no close button')
             need(not small(pg), f'{layout} B13: builds.html buttons and rows are 44 px or more ({small(pg)})')
-            need(not ARCH_REQ, f'{layout} B13: builds.html does not read the archive until it is needed ({ARCH_REQ})')
+            need(not ARCH_REQ, f'{layout} B13: builds.html does not read the archive until History is opened or a search is typed ({ARCH_REQ})')
             pg.screenshot(path=f'{OUT}/{layout}-20-page-{"saved" if saved else "unsaved"}.png')
             if saved:
-                pg.tap('.bl-views [data-view="archive"]'); pg.wait_for_timeout(500)
-                need(pg.locator('.bl-mh').count()==len(AMONTHS), f'{layout} B13: Archive works on the page')
+                tab(pg,'history'); pg.wait_for_timeout(300)
+                need(pg.locator('.bl-marker').count()==1 and tags_in_list(pg)[:3]==['gem-x','fix-foo-3',MINE], f'{layout} B13: History on the page shows the marker and the same recent list ({tags_in_list(pg)})')
+                need(len(ARCH_REQ)==1+len(AMONTHS) and pg.locator('.bl-mh').count()==len(AMONTHS), f'{layout} B13: History reads the archive and shows its months on the page ({len(ARCH_REQ)} requests)')
                 pg.keyboard.press('Escape'); pg.wait_for_timeout(100)
                 need(pg.locator('#buildlog.page').count()==1 and pg.is_visible('#buildlog'), f'{layout} B13: Escape does not close the page screen')
                 pg.screenshot(path=f'{OUT}/{layout}-21-page-archive.png')
@@ -449,7 +558,7 @@ with sync_playwright() as pw:
         need('Up to date' in st and pg.locator('.bl-reload').count()==0, f'{layout} B17: a phone on the live build says Up to date and offers no update ({st!r})')
         ctx.close()
         # the Admin page offers Builds with a live line
-        # B15 (refresh1): a Refresh button and "Updated <time>" in the header on every tab; tapping it reads again and In the works shows the new
+        # B15 (refresh1): a Refresh button and "Updated <time>" in the header on every tab; tapping it reads again and Pipeline shows the new
         # card; the screen also checks again by itself while open (every minute with a token, 5 without) and when the app comes back into view.
         ctx=br.new_context(viewport=vp,has_touch=True,timezone_id='America/Los_Angeles',service_workers='block')
         ctx.add_init_script("try{localStorage.setItem('aot-build','%s')}catch(e){}"%MINE)
@@ -458,16 +567,16 @@ with sync_playwright() as pw:
         pg.unroute('**/data/board.json*'); pg.route('**/data/board.json*',lambda r: r.fulfill(status=200,content_type='application/json',body=json.dumps(cur['b'])))
         pg.on('request',lambda r: reads.append(r.url) if 'board.json' in r.url else None)
         pg.goto(f'http://127.0.0.1:{port}/builds.html'); pg.wait_for_selector('#buildlog.page .bl-row'); pg.wait_for_timeout(900)
-        for v in ('recent','works','archive'):
+        for v in ('overview','pipeline','tests','history'):
             pg.tap(f'.bl-views [data-view="{v}"]'); pg.wait_for_timeout(300)
             need(pg.is_visible('.bl-refresh') and pg.inner_text('.bl-upd').startswith('Updated '), f'{layout} B15: Refresh and the time of the last check show on {v} ({pg.inner_text(".bl-upd")!r})')
-        pg.tap('.bl-views [data-view="works"]'); pg.wait_for_timeout(300)
+        tab(pg,'pipeline'); pg.wait_for_timeout(100)
         newc={'id':'c-refresh-new','lane':'claude','col':'prog','title':'Brand new refresh card','tag':'refreshnew1','theme':'Tools','started_at':at(0,9,0)}
         cur['b']={**BOARD,'cards':BOARD['cards']+[newc]}
         GH0=GH['board']; GH['board']=(200,json.dumps(cur['b']))
         need('Brand new refresh card' not in pg.inner_text('.bl-list'), f'{layout} B15: the new card is not there before Refresh')
         pg.tap('.bl-refresh'); pg.wait_for_timeout(900)
-        need('Brand new refresh card' in pg.inner_text('.bl-list'), f'{layout} B15: Refresh reads the board again and In the works shows the new card')
+        need('Brand new refresh card' in pg.inner_text('.bl-list'), f'{layout} B15: Refresh reads the board again and Pipeline shows the new card')
         need(not small(pg), f'{layout} B15: the Refresh button is 44 px or more ({small(pg)})')
         pg.screenshot(path=f'{OUT}/{layout}-23-page-refresh.png')
         n0=len(reads); pg.evaluate("()=>{ BUILDLOG.checkedAt=Date.now()-301000; buildAutoTick(); }"); pg.wait_for_timeout(700)

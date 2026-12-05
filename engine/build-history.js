@@ -13,9 +13,12 @@
 // the Archive view and a typed search read them (buildArchiveLoad), never before. Archive groups them by month, then by day. Search covers
 // Recent and Archive together: build name, sentence, theme, card title and the day ("nov 14", "11-14"). The same script draws the screen as its own
 // page, builds.html (BUILDLOG.page: no close button, always open; this phone's build comes from localStorage 'aot-build', saved by the game at boot).
+// bcc2 (Build Command Center P1, claude/build-command-center/20-overview.md): four tabs, Overview (default), Pipeline, My Tests and History. History is
+// the old Recent list with the Archive months under it; Pipeline is the old In the works without its test group, which is My Tests. Every number the
+// screen shows comes from buildCounts() with its scope written next to it. A typed search switches to History and clearing it returns to the tab it left.
 
 const BUILDLOG={open:false,fresh:null,el:null,q:'',days:null,tries:{},sheet:null,board:null,recentDays:7,
-  view:'recent',fsheet:false,f:{theme:[],status:[],house:false},gh:'idle',pushed:null,fail:null,boardState:'idle',checkedAt:0,busy:0,updatedAt:0,gopen:{},gmore:{},memo:null,page:false,arch:null,archState:'idle',amonths:{},adays:{},
+  view:'overview',prevView:null,prevTop:0,fsheet:false,f:{theme:[],status:[],house:false},gh:'idle',pushed:null,fail:null,boardState:'idle',checkedAt:0,busy:0,updatedAt:0,gopen:{},gmore:{},memo:null,page:false,arch:null,archState:'idle',amonths:{},adays:{},
   sync:{okAt:0,failAt:0,fail:false},polledAt:0,freshSig:'',sig:null,changed:{}};
 const BUILD_REPO='trivituso81/adventures-of-tom', BUILD_THEMES=['Story and Dialogue','Tools','Voice Clips','Game Shell','Battle System','Battle Animations','Areas','Characters','Project Ops','No theme'];
 const BUILD_ASKS=['play','pictures','animations','voice','script'];   // the Tom cards that are a test or a look
@@ -193,15 +196,22 @@ function buildRowHtml(r,opt) {
 }
 
 function buildListHtml() {
-  if(BUILDLOG.view==='works') return buildWorksHtml();
-  if(BUILDLOG.view==='archive'&&!BUILDLOG.q.trim()) return buildArchiveHtml();
-  const rows=buildAllRows(), mine=buildMine(), qy=buildQuery(), words=qy.words;
+  if(BUILDLOG.view==='overview') return buildOverviewHtml();
+  if(BUILDLOG.view==='pipeline') return buildWorksHtml();
+  if(BUILDLOG.view==='tests') return buildTestsHtml();
+  const qy=buildQuery(), words=qy.words;
   if(words.length||qy.days.length) {   // search: one flat list over Recent and Archive, newest first (the filters apply to it too)
+    const rows=buildAllRows();
     const wait=BUILDLOG.archState==='busy'?'<div class="bl-count dim">Still reading the older builds...</div>':BUILDLOG.archState==='fail'?'<div class="bl-count dim">Could not read the older builds.<button type="button" class="bl-link" data-act="archload">Try again</button></div>':'';
     const hit=rows.filter(r=>buildMatch(r,qy)&&buildFilterPass(r));
     if(!hit.length) return wait+'<div class="bl-empty">No builds match.<button type="button" class="bl-clear" data-act="clear">Clear search</button></div>';
     return '<div class="bl-count">'+hit.length+(hit.length===1?' build':' builds')+'</div>'+wait+hit.map(r=>buildRowHtml(r,{dateTime:true,words})).join('');
   }
+  return buildRecentHtml()+'<div class="bl-sech" data-sec="older"><span>OLDER THAN '+BUILDLOG.recentDays+' DAYS</span></div>'+buildArchiveHtml();   // History: the last 7 days by day, then the archive months under them
+}
+// The last 7 days by day (the old Recent tab).
+function buildRecentHtml() {
+  const rows=buildAllRows(), mine=buildMine();
   const cut=Date.now()-BUILDLOG.recentDays*864e5, recent=rows.filter(r=>(new Date(r.at).getTime()>=cut||r.tag===mine)&&(r.tag===mine||buildFilterPass(r)));
   const days=[]; for(const r of recent){ const k=buildDayKey(new Date(r.at)); if(!days.includes(k)) days.push(k); }   // newest day first
   if(!days.length) return '<div class="bl-empty">'+(buildFilterCount()?'No builds match.<button type="button" class="bl-clear" data-act="fclear">Clear filters</button>':'No builds in the last '+BUILDLOG.recentDays+' days.')+'</div>';
@@ -269,13 +279,12 @@ function buildRenderStatus() { const s=BUILDLOG.el&&BUILDLOG.el.querySelector('.
 function buildRenderChrome() {
   const el=BUILDLOG.el; if(!el) return;
   const v=el.querySelector('.bl-views'); if(v) v.innerHTML=buildViewsHtml();
-  const f=el.querySelector('.bl-find'); if(f) { f.hidden=BUILDLOG.view==='works'; const b=f.querySelector('.bl-fbtn'); if(b) b.textContent=buildFilterCount()?'Filters '+buildFilterCount():'Filters'; const c=f.querySelector('.bl-fchips'); if(c) c.innerHTML=buildChipsHtml(); }
+  const f=el.querySelector('.bl-find'); if(f) { const b=f.querySelector('.bl-fbtn'); if(b) b.textContent=buildFilterCount()?'Filters '+buildFilterCount():'Filters'; const c=f.querySelector('.bl-fchips'); if(c) c.innerHTML=buildChipsHtml(); }
 }
 function buildViewsHtml() {
-  const n=buildWorksCount();
-  return '<button type="button" data-act="view" data-view="recent" aria-pressed="'+(BUILDLOG.view==='recent')+'">Recent</button>'+
-    '<button type="button" data-act="view" data-view="works" aria-pressed="'+(BUILDLOG.view==='works')+'">In the works'+(n?' <span class="bl-n">'+n+'</span>':'')+'</button>'+
-    '<button type="button" data-act="view" data-view="archive" aria-pressed="'+(BUILDLOG.view==='archive')+'">Archive</button>';
+  const c=buildCounts(), sc=c.scope;
+  const tabs=[['overview','Overview',0,''],['pipeline','Pipeline',c.building+c.publishing,'building or publishing'],['tests','My Tests',c.tests,sc.tests],['history','History',0,'']];
+  return tabs.map(t=>'<button type="button" data-act="view" data-view="'+t[0]+'" aria-pressed="'+(BUILDLOG.view===t[0])+'"'+(t[2]?' aria-label="'+t[1]+', '+t[2]+' '+buildEsc(t[3])+'" title="'+t[2]+' '+buildEsc(t[3])+'"':'')+'>'+t[1]+(t[2]?' <span class="bl-n">'+t[2]+'</span>':'')+'</button>').join('');
 }
 function buildChipsHtml() {
   const f=BUILDLOG.f, names={pub:'Publishing',live:'Live, not on this phone',phone:'On this phone',test:'Your test'}; let h='';
@@ -313,7 +322,19 @@ function buildTomBuild(c) {   // the build a Tom card is about: the tag of the n
   if(sh.length) return sh[sh.length-1].tag;
   return c.build||(mk.length?mk[mk.length-1].tag:'');
 }
-function buildWorksCount() { return buildMemo().pub.size+buildBoardCards('built').length+buildBoardCards('test').length; }
+// bcc2 (decision D8): the one counting function. Every number the screen shows comes from here, and each key carries the sentence that says what it counts
+// (invariant I7: a count is written next to its scope, and equals the rows listed under it). boardReady is false until the board has been read, so a screen
+// can say "Reading the board..." instead of showing a zero it does not know. Publishing and failed come from GitHub (the pushed list and the last publish
+// run), so when that list was not read the scope says so and the count is 0. needsYou is the My Tests count for now.
+function buildCounts() {
+  const m=buildMemo(), ready=!!(BUILDLOG.board&&BUILDLOG.board.cards), pushed=!!BUILDLOG.pushed;
+  const c={building:buildBoardCards('built').length,queued:buildBoardCards('queued').length,publishing:m.pub.size,failed:BUILDLOG.fail?1:0,tests:buildBoardCards('test').length,boardReady:ready};
+  c.needsYou=c.tests;
+  c.scope={building:'building now',queued:'queued',publishing:pushed?'publishing':'publishing, from the GitHub list (not read)',
+    failed:BUILDLOG.gh==='ok'?'failed publish (the last run)':'failed publish, from the GitHub list (not read)',tests:'waiting on your test',needsYou:'waiting on your test'};
+  return c;
+}
+function buildWorksCount() { const c=buildCounts(); return c.publishing+c.building+c.tests; }
 function buildWorksGroup(key,title,rows,openDefault) {
   const on=BUILDLOG.gopen[key]==null?openDefault:BUILDLOG.gopen[key], more=!!BUILDLOG.gmore[key], n=rows.length;
   let h='<button type="button" class="bl-dayhead bl-gh" data-act="group" data-g="'+key+'" aria-expanded="'+on+'"><span>'+buildEsc(title.toUpperCase())+'</span><span class="bl-dc">'+n+' '+(on?'&#9662;':'&#9656;')+'</span></button>';
@@ -324,19 +345,55 @@ function buildWorksGroup(key,title,rows,openDefault) {
   if(n>3) h+='<button type="button" class="bl-more" data-act="more" data-g="'+key+'">'+(more?'Show fewer':(n-3)+' more &#9662;')+'</button>';
   return h;
 }
-function buildWorksHtml() {
-  const m=buildMemo(), b=BUILDLOG.board;
-  const cardRow=(c,tag,meta,chip)=>'<a class="bl-row" href="board.html?card='+encodeURIComponent(c.id)+'">'+buildNamePill(tag||'no build name yet',tag?chip[0]:'queue')+(chip?'<span class="bl-chips"><span class="bl-chip '+chip[0]+'">'+chip[1]+'</span></span>':'')+'<span class="bl-what">'+buildEsc(c.title||c.id)+'</span><span class="bl-meta">'+meta.map(buildEsc).join(' &middot; ')+'</span></a>';
-  const pubRows=buildAllRows().filter(r=>m.pub.has(r.tag)).map(r=>'<div class="bl-row" role="button" tabindex="0" data-act="sheet" data-tag="'+buildEsc(r.tag)+'">'+buildNamePill(r.tag,'pub')+'<span class="bl-chips"><span class="bl-chip pub">PUBLISHING</span></span><span class="bl-what">'+buildEsc(r.what||r.tag)+'</span><span class="bl-meta">pushed '+buildEsc(buildWhen(r.at))+', usually live in 4 min</span></div>');
-  let h=buildWorksGroup('pub','Publishing now',pubRows,true);
-  if(!b) return h+(BUILDLOG.boardState==='fail'?'<div class="bl-empty">Could not read the board.<button type="button" class="bl-clear" data-act="check">Try again</button></div>':'<div class="bl-empty">Reading the board...</div>');
-  const built=buildBoardCards('built').sort((x,y)=>String(y.started_at||'').localeCompare(String(x.started_at||''))).map(c=>{ const st=buildStarted(c); return cardRow(c,c.tag,[c.theme||'No theme'].concat(st?['started '+st]:[]),['build','BUILDING']); });
-  const test=buildBoardCards('test').sort((x,y)=>String(y.changed||'').localeCompare(String(x.changed||''))).map(c=>{
-    const tag=buildTomBuild(c), e=tag?buildEntry(tag):null, s=e?buildStat(e):null;
-    const where=!tag?'build not named yet':!e?'build not found':s.pub?'still publishing':s.newer?'reload first':'on this phone';
-    return cardRow(c,tag,[where],['test','YOUR TEST']); });
-  const queued=buildBoardCards('queued').map(c=>cardRow(c,c.tag,[c.theme||'No theme',c.col==='wait'?'waiting':'up next'],['queue','QUEUED']));
-  return h+buildWorksGroup('built','Being built now',built,true)+buildWorksGroup('test','Waiting on your test',test,true)+buildWorksGroup('queued','Queued',queued,false);
+// The rows of the Pipeline, My Tests and Overview screens. Each returns html strings, so the three screens list the same rows the same way.
+function buildCardRow(c,tag,meta,chip) { return '<a class="bl-row" href="board.html?card='+encodeURIComponent(c.id)+'">'+buildNamePill(tag||'no build name yet',tag?chip[0]:'queue')+(chip?'<span class="bl-chips"><span class="bl-chip '+chip[0]+'">'+chip[1]+'</span></span>':'')+'<span class="bl-what">'+buildEsc(c.title||c.id)+'</span><span class="bl-meta">'+meta.map(buildEsc).join(' &middot; ')+'</span></a>'; }
+function buildBoardMsg() {   // empty when the board is read
+  if(BUILDLOG.board) return '';
+  return BUILDLOG.boardState==='fail'?'<div class="bl-empty">Could not read the board.<button type="button" class="bl-clear" data-act="check">Try again</button></div>':'<div class="bl-empty">Reading the board...</div>';
+}
+function buildPubRows() { const m=buildMemo(); return buildAllRows().filter(r=>m.pub.has(r.tag)).map(r=>'<div class="bl-row" role="button" tabindex="0" data-act="sheet" data-tag="'+buildEsc(r.tag)+'">'+buildNamePill(r.tag,'pub')+'<span class="bl-chips"><span class="bl-chip pub">PUBLISHING</span></span><span class="bl-what">'+buildEsc(r.what||r.tag)+'</span><span class="bl-meta">pushed '+buildEsc(buildWhen(r.at))+', usually live in 4 min</span></div>'); }
+function buildBuiltRows() { return buildBoardCards('built').sort((x,y)=>String(y.started_at||'').localeCompare(String(x.started_at||''))).map(c=>{ const st=buildStarted(c); return buildCardRow(c,c.tag,[c.theme||'No theme'].concat(st?['started '+st]:[]),['build','BUILDING']); }); }
+function buildQueuedRows() { return buildBoardCards('queued').map(c=>buildCardRow(c,c.tag,[c.theme||'No theme',c.col==='wait'?'waiting':'up next'],['queue','QUEUED'])); }
+// A Tom test card: the build it is about and where that build is ("still publishing", "reload first", "on this phone", or not named / not found).
+function buildTestWhere(c) {
+  const tag=buildTomBuild(c), e=tag?buildEntry(tag):null, s=e?buildStat(e):null;
+  return {tag,where:!tag?'build not named yet':!e?'build not found':s.pub?'still publishing':s.newer?'reload first':'on this phone'};
+}
+function buildTestRow(c) { const w=buildTestWhere(c); return buildCardRow(c,w.tag,[w.where],['test','YOUR TEST']); }
+function buildTestCards() { return buildBoardCards('test').sort((x,y)=>String(y.changed||'').localeCompare(String(x.changed||''))); }   // My Tests order: newest change first
+// Needs your attention: a play test whose build is on this phone first (it can be tried now), then the rest by newest change.
+function buildAttentionCards() {
+  const first=c=>c.ask==='play'&&buildTestWhere(c).where==='on this phone'?1:0;
+  return buildTestCards().sort((x,y)=>first(y)-first(x));   // sort is stable: the newest change stays first inside each half
+}
+function buildWorksHtml() {   // Pipeline
+  const b=BUILDLOG.board;
+  const h=buildWorksGroup('pub','Publishing now',buildPubRows(),true);
+  if(!b) return h+buildBoardMsg();
+  return h+buildWorksGroup('built','Being built now',buildBuiltRows(),true)+buildWorksGroup('queued','Queued',buildQueuedRows(),false);
+}
+function buildTestsHtml() {   // My Tests
+  if(!BUILDLOG.board) return buildBoardMsg();
+  return buildWorksGroup('test','Waiting on your test',buildTestCards().map(buildTestRow),true);
+}
+// Overview (bcc2): what needs Tom, the pipeline in three numbers, what is being built, the newest live builds. Sections (a) to (c) come from the board.
+function buildSec(title,count) { return '<div class="bl-sech"><span>'+buildEsc(title.toUpperCase())+'</span>'+(count?'<span class="bl-dc">'+buildEsc(count)+'</span>':'')+'</div>'; }
+function buildOverviewHtml() {
+  const c=buildCounts(), sc=c.scope, b=BUILDLOG.board, msg=buildBoardMsg();
+  let h=buildSec('Needs your attention',b?c.needsYou+' '+sc.needsYou:'');
+  if(!b) h+=msg;
+  else if(!c.needsYou) h+='<div class="bl-empty small">Nothing needs you right now.</div>';
+  else h+=buildAttentionCards().slice(0,3).map(buildTestRow).join('')+'<button type="button" class="bl-more" data-act="view" data-view="tests">'+c.needsYou+' in total. Open My Tests &#9656;</button>';
+  h+=buildSec('Pipeline','');
+  if(!b) h+=msg;
+  else h+='<div class="bl-ctrs">'+[['building','building now'],['queued','queued'],['publishing','publishing']].map(k=>'<button type="button" class="bl-ctr" data-act="view" data-view="pipeline" data-count="'+k[0]+'"><b>'+c[k[0]]+'</b><span>'+buildEsc(sc[k[0]])+'</span></button>').join('')+'</div>';
+  h+=buildSec('Active builds',b?c.building+' '+sc.building:'');
+  if(!b) h+=msg;
+  else { const rows=buildBuiltRows(); h+=rows.length?rows.join(''):'<div class="bl-empty small">Nothing is being built right now.</div>'; }
+  const latest=buildRows().filter(r=>(BUILDLOG.f.house||r.kind!=='house')&&buildFilterPass(r)).slice(0,5);
+  h+=buildSec('Latest releases',latest.length+' newest live '+(latest.length===1?'build':'builds'));
+  h+=latest.length?latest.map(r=>buildRowHtml(r,{dateTime:true})).join(''):'<div class="bl-empty small">'+(buildFilterCount()?'No builds match.<button type="button" class="bl-clear" data-act="fclear">Clear filters</button>':'No builds yet.')+'</div>';
+  return h;
 }
 
 // ---- detail sheet (plan 3.6)
@@ -488,13 +545,27 @@ function buildReload() {
   else { const u=new URL(location.href); u.searchParams.set('r',Date.now().toString(36)); location.replace(u.toString()); }
 }
 
+// bcc2 (decision D7): typing a search from any tab shows the results in History and remembers the tab (and its scroll) it came from; clearing the
+// search (the Clear button, Escape, or deleting the text) goes back there. Choosing a tab by hand forgets it.
+function buildSearchChanged(q) {
+  const l=BUILDLOG.el&&BUILDLOG.el.querySelector('.bl-list');
+  BUILDLOG.q=q;
+  if(q.trim()) {
+    if(BUILDLOG.view!=='history') { BUILDLOG.prevView=BUILDLOG.view; BUILDLOG.prevTop=l?l.scrollTop:0; BUILDLOG.view='history'; buildRenderChrome(); if(l) l.scrollTop=0; }
+    buildArchiveLoad(false);
+  } else if(BUILDLOG.prevView) {
+    BUILDLOG.view=BUILDLOG.prevView; BUILDLOG.prevView=null; buildRenderChrome(); buildRenderList(); if(l) l.scrollTop=BUILDLOG.prevTop; return;
+  }
+  buildRenderList();
+}
+
 function buildAct(t) {
   const act=t.dataset.act;
   if(act==='sheet') buildSheetOpen(t.dataset.tag);
   else if(act==='sclose') { BUILDLOG.sheet=null; buildSheetRender(); }
   else if(act==='day') { BUILDLOG.days[t.dataset.day]=!BUILDLOG.days[t.dataset.day]; buildRenderList(); }
   else if(act==='tries') { BUILDLOG.tries[t.dataset.key]=!BUILDLOG.tries[t.dataset.key]; buildRenderList(); }
-  else if(act==='view') { BUILDLOG.view=t.dataset.view; buildRenderChrome(); buildRenderList(); const l=BUILDLOG.el.querySelector('.bl-list'); if(l) l.scrollTop=0; if(BUILDLOG.view==='works') buildCheck(false); if(BUILDLOG.view==='archive') buildArchiveLoad(false); }
+  else if(act==='view') { BUILDLOG.view=t.dataset.view; BUILDLOG.prevView=null; buildRenderChrome(); buildRenderList(); const l=BUILDLOG.el.querySelector('.bl-list'); if(l) l.scrollTop=0; if(BUILDLOG.view==='history') buildArchiveLoad(false); else buildCheck(false); }
   else if(act==='check') buildCheck(true);
   else if(act==='archload') buildArchiveLoad(true);
   else if(act==='month') { const m=t.dataset.month, cur=BUILDLOG.amonths[m]==null?m===BUILDLOG.newestMonth:BUILDLOG.amonths[m]; BUILDLOG.amonths[m]=!cur; buildRenderList(); }
@@ -508,7 +579,7 @@ function buildAct(t) {
     buildFilterChanged(); }
   else if(act==='fremove') { const k=t.dataset.k, v=t.dataset.v; if(k==='house') BUILDLOG.f.house=false; else BUILDLOG.f[k]=BUILDLOG.f[k].filter(x=>x!==v); buildFilterChanged(); }
   else if(act==='fclear') { BUILDLOG.f={theme:[],status:[],house:false}; buildFilterChanged(); }
-  else if(act==='clear') { BUILDLOG.q=''; const i=BUILDLOG.el.querySelector('.bl-q'); if(i) i.value=''; buildRenderList(); }
+  else if(act==='clear') { const i=BUILDLOG.el.querySelector('.bl-q'); if(i) i.value=''; buildSearchChanged(''); }
   else if(act==='reload') buildReload();
   else if(act==='copy') {
     const tag=t.dataset.tag, done=()=>{ t.textContent='Copied'; setTimeout(()=>{ t.textContent='Copy name'; },1200); };
@@ -526,13 +597,13 @@ function buildHistoryBuild() {
     '<div class="bl-find"><div class="bl-frow"><input class="bl-q" type="search" placeholder="Search builds" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search builds"><button type="button" class="bl-fbtn" data-act="filters">Filters</button></div><div class="bl-fchips"></div></div>'+
     '<div class="bl-list"></div></div>';
   el.querySelector('.bl-q').value=BUILDLOG.q;
-  el.querySelector('.bl-q').addEventListener('input',e=>{ BUILDLOG.q=e.target.value; if(BUILDLOG.q.trim()) buildArchiveLoad(false); buildRenderList(); });
+  el.querySelector('.bl-q').addEventListener('input',e=>buildSearchChanged(e.target.value));
   buildRenderStatus(); buildRenderList();
 }
 
 function buildHistoryOpen() {
   if(BUILDLOG.open) return;
-  BUILDLOG.open=true; BUILDLOG.days=null; BUILDLOG.tries={}; BUILDLOG.amonths={}; BUILDLOG.adays={}; BUILDLOG.sheet=null; BUILDLOG.fsheet=false; BUILDLOG.q=''; BUILDLOG.view='recent'; BUILDLOG.f={theme:[],status:[],house:false};
+  BUILDLOG.open=true; BUILDLOG.days=null; BUILDLOG.tries={}; BUILDLOG.amonths={}; BUILDLOG.adays={}; BUILDLOG.sheet=null; BUILDLOG.fsheet=false; BUILDLOG.q=''; BUILDLOG.view='overview'; BUILDLOG.prevView=null; BUILDLOG.f={theme:[],status:[],house:false};
   BUILDLOG.sig=null; BUILDLOG.changed={}; BUILDLOG.freshSig=''; BUILDLOG.sync={okAt:0,failAt:0,fail:false}; buildInvalidate(); buildNoteChanges();
   if(typeof sfx!=='undefined'&&sfx.select) sfx.select();
   let el=BUILDLOG.el;

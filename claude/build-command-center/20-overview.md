@@ -37,4 +37,22 @@ All of the above passes in both layouts, pictures of every tab looked at, full s
 The old tabs' tests encode behavior that cannot be kept on the new tabs without a design choice not in this file.
 
 ## Built notes
-(not built yet)
+Built 2026-12-04, build `bcc2`. All in `engine/build-history.js`, `build-history.css` and `tools/buildlog_test.py`; no new script or data file.
+
+What was built, against the Instructions:
+1. `buildCounts()` returns `{building, queued, publishing, failed, needsYou, tests, boardReady, scope}`. `scope` is an object with one sentence per key ("building now", "queued", "publishing", "failed publish (the last run)", "waiting on your test"). Publishing and failed say "from the GitHub list (not read)" when that list was not read. `boardReady` was added beyond the listed keys so a screen can say "Reading the board..." instead of showing a zero. `buildWorksCount` calls it.
+2. Four tabs, `data-view` `overview`, `pipeline`, `tests`, `history`; badges on Pipeline (building + publishing) and My Tests (tests), with an `aria-label` and `title` that carry the scope. Default view is Overview (`buildHistoryOpen`).
+3. `buildListHtml` serves History (new `buildRecentHtml`, then an "Older than 7 days" divider, then `buildArchiveHtml`); `buildWorksHtml` is Pipeline; new `buildTestsHtml` is My Tests (same rows as the old group, same order: newest change first). Shared row builders (`buildCardRow`, `buildPubRows`, `buildBuiltRows`, `buildQueuedRows`, `buildTestRow`) feed all three screens. The archive is read when History opens (`act view`) or a search is typed.
+4. `buildOverviewHtml` with the four sections in the order given. Priority for Needs your attention (`buildAttentionCards`): ask is play and the build is on this phone first, then newest `changed`. Each row is the same `<a href="board.html?card=<id>">` row Pipeline uses.
+5. Search: `buildSearchChanged` switches to History, remembers `BUILDLOG.prevView` (and the scroll), and restores both when the search is cleared by the Clear button, Escape or deleting the text. Choosing a tab by hand forgets `prevView`. The search box and Filters button now show on every tab.
+6. Rows on Overview are the existing rows (build name, sentence, theme and time); a card with no build name shows "no build name yet".
+7. Escape, keyboard rules and sheets are unchanged and work on every tab.
+
+Choices the package did not settle (all small, one line each):
+- Latest releases is a flat list of the newest live rows, so tries of one card are not folded (History still folds them).
+- The Filters "Show housekeeping" switch also shows housekeeping builds in Latest releases; otherwise they are left out.
+- My Tests keeps the old group's order (newest change first). Only Needs your attention puts the play test of this phone first, so the two lists can differ in order until package 40.
+- When the board is not read, the whole Pipeline section of Overview says "Reading the board..." (its publishing count needs only GitHub, but the package says sections a to c).
+- A tab chosen by hand while a search is typed keeps the text in the box and leaves the tab's own list unfiltered.
+
+Tests (`tools/buildlog_test.py`, 376 checks, portrait and landscape, all pass): new B18 covers acceptance 1 to 8 plus the edge cases (board reading, board unreadable with Try again, no pushed list, zero tests, the 3 row cap with the play test of this phone being the oldest change). Older checks that named a tab were moved, none deleted without an equivalent: B2 to B8, B11 and the archive checks run on History; B10 split into Pipeline and My Tests (the "In the works 7" badge became "Pipeline 5" and "My Tests 2"); B12 now says the archive is read once, when History opens or a search is typed (checked from Overview and on builds.html); B13 opens on Overview and checks the marker on History; B15 loops over the four tabs; B16 pills checked on Pipeline and My Tests. The helper `tags_in_list` now lists only rows with a build name. Every picture was looked at (`/tmp/bl`, 2-overview, 2b to 2e, 14 to 16b, 20 to 26).

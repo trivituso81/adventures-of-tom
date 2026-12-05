@@ -24,8 +24,8 @@
 .bl-row.bl-new{animation:blnew 4s ease-out}
 @keyframes blnew{0%{background:#69d5a066;box-shadow:inset 3px 0 0 #69d5a0}100%{background:transparent;box-shadow:inset 3px 0 0 transparent}}
 @media (prefers-reduced-motion:reduce){.bl-row.bl-new{animation:none;box-shadow:inset 3px 0 0 #69d5a0}}
-.bl-views{display:flex;gap:8px;padding:8px 10px;border-bottom:1px solid #2c3342}
-.bl-views button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 8px;border:1px solid #4b5160;border-radius:5px;background:#232834;color:#f2e6cc;font-size:13px}
+.bl-views{display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid #2c3342}
+.bl-views button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 4px;border:1px solid #4b5160;border-radius:5px;background:#232834;color:#f2e6cc;font-size:12.5px;white-space:nowrap}
 .bl-views button[aria-pressed=true]{border-color:#b8914a;background:#3a2f14;color:#f3dfa8}
 .bl-n{padding:1px 7px;border-radius:9px;background:#05070c;color:#f3dfa8;font-size:11px}
 .bl-find{display:grid;gap:8px;padding:8px 10px;border-bottom:1px solid #2c3342;background:#10141d}.bl-find[hidden]{display:none}
@@ -80,6 +80,13 @@ html.landscape .bl-status{grid-column:1;grid-row:2;border-bottom:1px solid #2c33
 html.landscape .bl-find{grid-column:2;grid-row:2}
 html.landscape .bl-views{grid-column:1/-1;grid-row:3;padding:4px 10px}
 html.landscape .bl-list{grid-column:1/-1;grid-row:4}
+/* bcc2: Overview sections (a plain heading with its count and scope, not a button), the three pipeline counters, and the divider before the archive months in History */
+.bl-sech{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-height:32px;padding:8px 14px 6px;border-top:1px solid #2c3342;background:#10141d;color:#f3dfa8;font-size:12px;letter-spacing:.5px}
+.bl-sech:first-child{border-top:0}
+.bl-ctrs{display:flex;gap:8px;padding:8px 10px}
+.bl-ctr{flex:1;min-width:0;display:grid;justify-items:center;align-content:center;gap:2px;min-height:64px;padding:6px 6px;border:1px solid #4b5160;border-radius:5px;background:#232834;color:#f2e6cc;text-align:center}
+.bl-ctr b{font:600 22px/1.1 ui-monospace,Menlo,monospace;color:#f3dfa8}
+.bl-ctr span{font-size:11px;line-height:1.25;color:#cfd5e2}
 /* Archive: months are the gold headings, days under them are indented and quieter */
 .bl-mh{background:#1b212e}
 .bl-dh2{padding-left:26px}
