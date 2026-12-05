@@ -1,3 +1,7 @@
+## stdposes11h (2026-12-04): idles keep quick blinks inside the slower breathing
+
+Tom (22:25): "but now they blink too slow". Slowing the whole idle also slowed each blink. Rose, Deedee, Olivia and Tom play their blink stretches at the original speed (`--pace`) and the rest at 0.55 to 0.6x; TNB and Amy (no clear blink found by measuring) play at 0.8x.
+
 ## studiobatch1f (2026-12-04): the held clips card has no button until the smug pictures are passed
 
 Card c-studiobatch1, part f. The board merge in `tools/ship.py` restores a card a session deletes (it only lays changed cards onto upstream), so `t-studiobatch1clips` could not be removed twice. Instead it is held: column Waiting, its `studio` button removed, text saying nothing is to be tapped yet. It gets its button back after Tom passes the new pictures. Board only; nothing paid, nothing in the game changed.
