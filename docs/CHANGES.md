@@ -1,3 +1,7 @@
+## ntfix-board-newcard-test (2026-12-05): the New card test finds archived cards
+
+The night test `board_newcard_test` failed at its last check: it saved the board to a temporary folder and `board_check.py` looks for `board-archive.json` beside the board file, so a card that waits on an archived card (c-movebench-12, c-animux1, c-b3port5) looked like an unknown id. The test now copies the archive next to the temporary board. The game and the board page were not changed. Test passes (phone and wide).
+
 ## ntfix-b3-test (2026-12-05): the night run gives b3_test enough time
 
 The night test `b3_test` did not fail: it passed every fight it reached and was cut off at its 105 minute limit (70 declared x 1.5) while playing fight new21. Its declared time is now 120 minutes (limit 180, the group budget; g7 holds it alone). Also added the two rows the manifest check was missing (`board_studio_test`, `art-library/studiogen_test`). The game was not changed. Not run to the end here: the full b3_test takes over an hour; the next night run is the check.

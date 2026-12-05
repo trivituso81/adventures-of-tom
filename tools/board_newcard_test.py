@@ -7,7 +7,7 @@ Drives board.html through the stub GitHub at phone (390 x 844) and wide (1440 x 
 - a Sonnet 5.5 medium idea starts by itself (auto and start) unless the box is unticked; other sizes show Copy prompt with the model and effort;
 - a model picked by hand is saved as his choice; a browser with no token saves nothing and says why.
 Saves pictures in outdir. Prints FAILS: []."""
-import base64, json, os, subprocess, sys, tempfile, urllib.request
+import base64, json, os, shutil, subprocess, sys, tempfile, urllib.request
 from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -133,7 +133,9 @@ try:
             check(f'{name}: Fable shows Copy prompt and no START', pg.is_visible(f'#sheet [data-act=copy][data-id="{c7["id"]}"]') and not pg.query_selector('#sheet [data-act=start]'))
             pg.click('#bdone')
             # the saved board passes the board check
-            tf = os.path.join(tempfile.mkdtemp(), 'board.json'); json.dump(saved_doc(), open(tf, 'w'), indent=1)
+            td = tempfile.mkdtemp(); tf = os.path.join(td, 'board.json'); json.dump(saved_doc(), open(tf, 'w'), indent=1)
+            # bigboard1: board_check reads archived cards next to the board file, so the copy needs the archive beside it
+            shutil.copy(os.path.join(HERE, '..', 'data', 'board-archive.json'), os.path.join(td, 'board-archive.json'))
             r = subprocess.run([sys.executable, os.path.join(HERE, 'board_check.py'), tf], capture_output=True, text=True)
             check(f'{name}: tools/board_check.py accepts the saved board', r.returncode == 0, r.stdout[-400:])
             ctx.close()
