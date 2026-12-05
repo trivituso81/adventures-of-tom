@@ -48,6 +48,10 @@ Every move starts and ends on the character's battle idle, at the home slot. A s
 | 5 | Recovery | The start of the state 3 clip played backward (the part before the action repeats), or a B to A clip when backward looks wrong | Usually free |
 | 6 | Put away and run home | The state 2 clip backward, the run video back, the idle | Free |
 
+The seven states are a checklist, not seven clips (Astra 12-04). A prop-free gesture with no in-between pose worth approving uses one clip from the idle picture to the peak picture for states 2 and 3 together. Keep an extra picture only where it controls something (a prop coming out of a pocket, a face).
+
+Every join is planned, not assumed (Astra 12-04). The plan page lists each join with its two pictures: the last frame of one part and the first frame of the next. A backward part that starts partway into a clip starts on that clip's frame at that time, not on the hold picture, so it is a join of its own: the plan names the frame, and the check measures it against the hold. If they do not match, play the whole clip backward, or plan a B to A clip with its cost. The joins with the idle video and the run video count too: their first and last frames are measured against the anchor once per character and written in section 8.
+
 Around these the game draws everything that is not the body: things that leave the hand, set pieces, effects, words, damage, freezes, camera, dimming (CLAUDE.md, "A thing that leaves the hand is drawn by the game", "A move is a timeline of parts").
 
 Four move types (Gemini's, kept):
@@ -55,7 +59,7 @@ Four move types (Gemini's, kept):
 | Type | Example | Body clips | The game draws |
 |---|---|---|---|
 | 1. Close, one held prop | Reserve Card Flex | entry, action | hit, words |
-| 2. Thrown or heaved thing | Overhead-Bin Bag Bash, Controller Toss | entry, a throw that ends as the thing leaves the hand | the thing in flight, the landing |
+| 2. Thrown or heaved thing | Overhead-Bin Bag Bash, Controller Toss | entry, a throw that ends as the thing leaves the hand | the thing in flight, the landing. The plan names the handoff (Astra 12-04): the one release frame; the game object's position, size and rotation at that frame matching the hand; whether it is drawn in front of or behind the hand; a follow-through and a recovery with the hand empty, so the thing never shows twice or comes back when a clip plays backward. Proven on the pilot before a batch holds a second throw. |
 | 3. Set piece | Zone One Blockade, Suite Door Slide | stance, one interaction beside the piece | the piece sliding in and out |
 | 4. Capstone | Million-Miler Widebody Flyover | 2.5 to 3.5 s of body in all | banner, dim, camera, the big picture, every hit |
 
@@ -65,15 +69,15 @@ Change one only on evidence, one at a time, with a dated line in section 11.
 
 | Thing | Setting |
 |---|---|
-| Anchor | One picture per character saved in the fal library as @Name_Idle_Grey: the new battle hero, 720x1280, flat #808080, no shadow. Its foot row and height are written in the ledger. Every picture of that character matches them within 1 pixel. |
+| Anchor | One picture per character saved in the fal library as @Name_Idle_Grey: the new battle hero, 720x1280, flat #808080, no shadow. Its foot row and height are written in the ledger. Every picture of that character keeps the anchor's scale and its ground line (the row of any foot on the ground) within 1 pixel. A pose may change the figure's height and outline (a crouch, a lean, a lifted foot): that is not a fault (Astra 12-04). |
 | Pictures | Nano Banana 2.1 edit, 1K, PNG. The source is the anchor or an approved picture of the same move. The prompt says only what changes. It never describes the outfit, the hair or the drawing style again. |
 | Chain | A is an edit of the idle. B is an edit of A. B_talk is an edit of B (mouth only). A middle picture (card half out of the pocket) is an edit of the idle. |
-| After every picture, free, by the fal assistant | Fit to the anchor's size and foot row. Region paste: every pixel outside the changed region is copied from the source picture, so nothing shimmers. |
-| Clips | H3 Max image to video, 768P, 1 seed, prompt expansion off, no audio. First frame and last frame are both locked, and they are two different pictures. One clip never goes out and comes back. No middle picture exists in H3 Max: use two short clips that share a picture and drop the doubled frame at the join. |
+| After every picture, free, by the fal assistant | Fit to the anchor's size and foot row. Region paste: every pixel outside the changed region is copied from the source picture, so nothing shimmers. The changed region covers both where a limb was and where it is now, or a ghost of the old limb stays. |
+| Clips | H3 Max image to video, 768P, 1 seed, prompt expansion off, no audio. First frame and last frame are both locked, and they are two different pictures. One clip never goes out and comes back. No middle picture exists in H3 Max: use two short clips that share a picture and drop the doubled frame at the join. One exception, named on the plan page when used: a talking clip from the hold picture back to itself with the mouth moving (section 1, item 3), made only if the two-picture mouth fails Tom's eye. |
 | Clip length | Planned from the time on screen. Raw length is at most 4 times the seconds of its slowest play on screen, and at least 1.5 s (the shortest the assistant offered). A second, faster play of the same clip is free (the put-away is the entry clip backward); the engine allows up to 13 times since reservecard1. A slowest play faster than 4 times needs a reason on the plan page. |
 | Clip words | Physical motion only, in timed beats, ending "settles into the exact final frame and holds still". Mouth closed in every clip. No left or right. No feeling or attitude words (smug, snooty), no similes, no fight words, no lists of things to avoid. Name a hand by something you can see on that character (section 8 lists each character's two hand names). |
 | Faces and acting | In the pictures, never asked of a clip. |
-| Matte | Bria Video Background Removal v3, only on a clip Tom has passed, whole clip, no trim, permanent link. |
+| Matte | Bria Video Background Removal v3, only on a clip Tom has passed, whole clip, no trim, permanent link. The message names every setting: transparent background, output with an alpha channel (WebM VP9 with alpha), no crop, no audio. Bria's API fills the background with black when it is not told otherwise, so a reply that mentions black or an alpha fallback is a FAILED job, not a result (Astra 12-04). |
 | Hold and mouth | The hold picture B is the matted clip's own last frame, never a separately made picture. B_talk is that same frame with the mouth oval of the approved B_talk picture pasted in. Claude makes both. |
 | Background | #808080 inside the generators and nowhere else. Exact #FF00FF only in the frames Claude hands to the baker. Any other backdrop is an experiment on one picture (slate blue tinted Tom's shirt and jeans). |
 | Game format | Lossless frames into `tools/clip-bake/bake_clip.py --key exact`. Never H.264 or MP4 after the matte. One bake path. |
@@ -96,7 +100,7 @@ Targets, not only limits (Tom 12-01: "of course i want it to feel bigger"). Meas
 
 Source: battle spec v12.1 section 2.8 (locked 12-03, "extended to four Core Skills by Tom's v12.1") and build rosepace1 (Tom's work order of 12-02: "Capstones 1.0 s banner + 10.0 s"). Gemini's Blueprint table (Skill 2 at 7 s) is wrong, and it disagrees with Gemini's own move list. CLAUDE.md said "first skill 5, second skill 7" because it was written on 12-01, when a Vibe had two skills; it is corrected in this push. The Battle Guide's planner still holds the old table (`tools/guidegen/plan.py`: s2 is 7, no s3 or s4); card c-studiolen1 fixes it.
 
-The seven states of a plan add up to the length exactly. The action and the spoken line together get more than half of it (Reserve Card Flex: 2.15 of 3.80 s).
+The seven states of a plan add up to the length exactly. The spoken line's hold is two pictures swapped by the game, so a recorded line longer than the plan's estimate only lengthens state 4, free; the total is checked again when the line is baked, and nothing waits for the recording. The action and the spoken line together get more than half of it (Reserve Card Flex: 2.15 of 3.80 s).
 
 ## 5. The batch steps
 
@@ -113,12 +117,12 @@ A batch is one character and at most one Vibe (6 moves). One Claude conversation
 | 3 redo | Before any rewording, checks the first and last pictures (the last frame is a hard rule, the words are a suggestion). One change. | One paste, one copy back. | per clip |
 | 4. Matte | ONE message: Bria on the passed clips by exact name, permanent links back. | One paste, one copy back. | small |
 | 4 check | Decodes the matte, repairs it (section 6), makes B and B_talk, writes the game's frames, runs the pinhole test, shows the figure on a light and a dark battle background. | Nothing, unless a flag needs his eye. | $0 |
-| 5. Hand-off | Puts the sources in the repo (`art/raw/clips/`, named `studio-<who>-<move>-<part>-t<n>`), writes the batch record `claude/studio/batch-<nn>.md` (the plan as approved, every job's settings, links and charge, pastes counted, what was learned), updates the ledger, and adds one wiring card per move and one play card for the batch. | Nothing. | $0 |
+| 5. Hand-off | Puts the sources in the repo (`art/raw/clips/`, named `studio-<who>-<move>-<part>-t<n>`), writes the batch record `claude/studio/batch-<nn>.md` (the plan as approved, every job's settings, links and charge, pastes counted, Tom's active minutes per accepted move, what was learned; Claude adds each reply's links and charges to it the moment the reply arrives, so a broken conversation loses nothing, and a redo message lists only the failed and skipped jobs), updates the ledger, and adds one wiring card per move and one play card for the batch. | Nothing. | $0 |
 | 6. Wire and play | A wiring session per move builds the timeline in the move file, bakes, tests and ships (section 6, last table). | Plays the batch on his phone from one card. | $0 |
 
 The plan page, one block per move: slot and length; the spoken line and its seconds (measured from the baked line, or counted at 0.3 s a syllable until it is recorded); the type; the seven states as seconds that add up; each picture (name, edited from, the change in words, which hand); each clip (first, last, raw seconds, seconds on screen, speed, the motion in one line); what the game draws; what is shared with another move; the cost per line and the batch total with a 30 percent redo allowance; the cap.
 
-What every message to the fal chat carries (the wording is written by the session that sends it, never copied from here): the models and settings by name so nothing is left to Auto; every job numbered, with the exact output file name; sources named by library tag or job number, never an attachment; "run the whole list without asking, do not run a job twice, write FAILED and the reason and go on"; "these settings replace your saved rules for this list, and tell me any saved rule that changed a job"; and the reply format: one line per job with number, file name, permanent link, model, settings, seed, prompt as sent, length made, charge.
+What every message to the fal chat carries (the wording is written by the session that sends it, never copied from here): the models and settings by name so nothing is left to Auto; every job numbered, with the exact output file name; sources named by library tag or job number, never an attachment; "run the whole list without asking, do not run a job twice; if a job fails, write FAILED and the reason, skip every job made from it (its later pictures and clips), and go on with the jobs that do not depend on it" (Astra 12-04: a failed A must never be replaced by a stand-in for B to be edited from); "these settings replace your saved rules for this list, and tell me any saved rule that changed a job"; and the reply format: one line per job with number, file name, permanent link, model, settings, seed, prompt as sent, length made, charge.
 
 ## 6. What Claude checks
 
@@ -126,10 +130,10 @@ Measurements flag. They never fail a picture or a clip on their own, and nothing
 
 | On | Measured (flag) | Looked at and written down |
 |---|---|---|
-| A picture | 720x1280. Background flat #808080. Foot row and height against the anchor (1 px). Pixels that differ from the source outside the changed region (should be none after the paste). B_talk differs from B only inside the mouth. | One literal line per picture: head angle, brows, eyes, mouth, each hand, the prop. Then, apart from that, whether it matches the plan's words. |
+| A picture | 720x1280. Background flat #808080. Scale and ground line against the anchor (1 px); a height change is flagged only when the plan's pose does not explain it. Pixels that differ from the source outside the changed region (should be none after the paste). B_talk differs from B only inside the mouth. | One literal line per picture: head angle, brows, eyes, mouth, each hand, the prop. Then, apart from that, whether it matches the plan's words. |
 | A clip | Length, frame rate, frame count. First frame against the first picture and last frame against the last picture (share of pixels that differ; a clip is compressed, so this is never zero). Foot row in every frame. Height change. Background level and blotches, and when they start. The join to the next clip. | Every frame extracted by Claude. A literal description at the start, each quarter, the peak of the motion and the end, with 3x crops of the face, the hands and the prop at the peak. Only then a line saying clean or flagged, with the reason. |
-| A matte | Enclosed see-through pixels inside the body, with the grey jeans counted on their own. Repair: hard edge, holes filled from the raw grey clip, and the count of pixels changed reported. | The figure on a light and a dark background at 1x and 3x. |
-| A wired move | The seven states start and end at the planned seconds, total on the Battle Lab clock, hits at their moments, backward parts end on the right picture, no jump at a join, packed size in phone memory, the pinhole test. | Frames at every state boundary in portrait and landscape, in the Battle Guide preview and a bench fight. |
+| A matte | Enclosed see-through pixels inside the body, with the grey jeans counted on their own. Repair only holes that are fully inside a solid part of the body and touch none of the outline; never a gap that opens to the outside (between fingers, between arm and body, inside a handle). The untouched matte is kept next to the repaired one, and the count of pixels changed is reported (Astra 12-04: a blanket hard edge or fill would erase pencil edges and real gaps). | The figure on a light and a dark background at 1x and 3x. |
+| A wired move | The seven states start and end at the planned seconds, total on the Battle Lab clock, hits at their moments, backward parts end on the right picture, no jump at a join, packed size, decoded memory in a full-party fight with every member's moves loaded and a move used several times in a row on the phone (the pilot measures the first one and writes the budget in section 3), the pinhole test. | Frames at every state boundary in portrait and landscape, in the Battle Guide preview and a bench fight. |
 
 Rules for Claude's own words, from Gemini's failure: never repeat the assistant's summary as a finding; never say a slide, the small screen or the speed will hide a fault; never soften a verdict because the money is spent.
 
@@ -155,6 +159,7 @@ Anchors and hand names:
 | Who | Anchor in fal | Foot row, height | Hand names for prompts | Standard poses (new hero) |
 |---|---|---|---|---|
 | Tom | @Tom_Idle_Grey | feet at row 1103, about 771 px tall (measured 12-04 on the pocket clip; confirm on the anchor in the pilot) | "the wristwatch arm" (the trailing one), "the forward arm, the one without the wristwatch" | In the game 12-04 (idle, run, hit, dodge, knocked out, victory) |
+| Nara (dog) | not made | | paws, not hands | Four paws: her run is a trot or bound, never upright. She has no spoken line, so no mouth picture and no talk hold; state 4 is a game sound with a small body beat. |
 | Everyone else | not made | | to choose from something visible on each | Tom has made them; not all uploaded |
 
 In move files the hands stay `near` and `far` (docs/MOVE_FILES.md). In a prompt, "hand nearer the viewer" made the picture model raise the wrong arm; a visible mark did not.
@@ -163,7 +168,7 @@ Tom, Frequent Flier (Vibe 1):
 
 | Slot | Move (id) | Length | Type | State | Notes |
 |---|---|---|---|---|---|
-| Basic | Reserve Card Flex (`lounge_pass_flex`) | 4.0 | 1 | wired 12-04 (reservecard1), not played | Gemini's Move 1. Play card t-reservecardplay. Line "Reserved." was written by the build, not by Tom. |
+| Basic | Reserve Card Flex (`lounge_pass_flex`) | 4.0 | 1 | played 12-04, All good | Gemini's Move 1. Tom (12-04, t-reservecardplay): "it looks awesome! im finally very happy with a result", so the talk hold and the fast draw both read. Line "Reserved." was written by the build, not by Tom. |
 | Skill 1 | Zone One Blockade (`zone_one_blockade`) | 5.0 | 3 | matted, bundle with Tom | Gemini's Move 2. Card c-zoneone1. Old clip `tom_blockade` plays until then. |
 | Skill 2 | Overhead-Bin Bag Bash (`overhead_bin_bag_bash`) | 5.0 | 2 | not started | The pilot (c-studiopilot1). Reuses Zone One's roller picture. |
 | Skill 3 | Suite Door Slide (`suite_door_slide`) | 7.0 | 3 | old clip | Batch 1 |
@@ -220,12 +225,13 @@ Not known. The pilot (c-studiopilot1) answers each one and writes the answer her
 
 | Question | Why it matters |
 |---|---|
-| Does the talk hold look alive in a real fight | Every move uses it |
-| Do the fast draw and put-away read, or blur | Decides how short state 2 clips can be |
+| Does the talk hold look alive in a real fight | Answered 12-04 on Reserve Card Flex: yes (Tom's All good). Every move uses it. |
+| Do the fast draw and put-away read, or blur | Answered 12-04 on Reserve Card Flex: they read (Tom's All good). Decides how short state 2 clips can be. |
 | How many jobs the fal assistant runs from one message without stopping, and whether file names come back exact | Sets the batch size |
 | Whether a 1.5 to 2 s clip holds the quality of a 3 s one | Halves the cost of entries |
 | Whether Bria's see-through file decodes here (`ffmpeg -c:v libvpx-vp9`) and the repair leaves clean edges | Lets Claude drop the assistant's magenta files |
 | A thrown or heaved thing, a 7 s set piece, a Capstone | Types never played in the game from this method |
+| Whether the fal chat takes a picture by link (a repo link) as a source. The pilot tests one picture Claude fitted and pasted. | If it does, Claude does the fit and region paste itself (exact and free) and the first Change row of section 1 is reversed (Astra 12-04). |
 | Why Zone One Blockade needs a fade between a clip's end and its hold picture | Its bundle is not in the repo. Move 1 needed none because its hold was the clip's own last frame. |
 
 ## 10. Gemini's lessons (what happened, and the rule it left)
@@ -251,6 +257,7 @@ Not known. The pilot (c-studiopilot1) answers each one and writes the answer her
 ## 11. Change log
 
 - 2026-12-04, c-animstudio1: first version. Written from Tom's Gemini chat for Move 1, the research report, the repo and the board. No picture, clip or matte was made.
+- 2026-12-04, animstudio2: GPT-6.2 Astra's outside review, 8 of its 9 findings taken: joins planned with their pictures, idle and run included (section 2); the throw handoff (type 2 row); scale and ground line instead of identical height, and a paste mask that covers the old limb (sections 3, 6); the talking clip named as the one exception (section 3); Bria's settings named and black backgrounds failed (section 3); matte repair only inside solid body parts, untouched matte kept (section 6); a failed job skips the jobs made from it, links recorded as they arrive (section 5); decoded memory measured in a full-party fight (section 6); the link-as-source test (section 9); states as a checklist (section 2); Nara's exceptions (section 8); Tom's minutes per accepted move recorded (section 5). Not taken: waiting for the recorded line before making videos, because the hold is free to lengthen (section 4). Tom also played Reserve Card Flex: All good ("it looks awesome! im finally very happy with a result").
 
 ## 12. The order to start (12-04)
 
