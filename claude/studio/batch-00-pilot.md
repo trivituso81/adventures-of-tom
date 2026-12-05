@@ -352,6 +352,13 @@ Tom (20:35): "the luggage gets slightly lighter after it falls, can you lighten 
 - Drawing order: the bag is drawn in front of Tom the whole time, so his palms are behind it at the brace (his forward fingertips at x 152 sit 20 px behind its back edge at x 172).
 - Preview 5 sent to Tom (`bagbash-preview-5.mp4`). The clips and the matte message are unchanged.
 
+Tom (20:42): "it shouldnt start moving until his arms are fully extended"; (20:43) "it needs to land a little lower it should be below toms position by a bit". Changed, free:
+- Release moved to shove t2 frame 22, his arms at full reach (forward fingertips at x 42, the furthest of the clip; f21 is 46): 0.60 + (22 - 6) / 25 x 0.50 = 0.92 s. The bag stands still until then.
+- So that his hands meet it at full reach, the back of the shell now stands at x 62 of Tom's frame (his fingertips 20 px behind it, the bag in front). At the brace his hands are about 90 px short of it; they reach it at the end of the shove.
+- The bag's floor line is 30 px below Tom's feet (row 1131 of his frame, about 4 percent of his height), so it stands a little in front of him; it slides and tumbles on that line.
+- The hit stays at 1.30 (the slide is 0.38 s now), the line at 1.35.
+- Preview 6 sent to Tom (`bagbash-preview-6.mp4`). The clips and the matte message are unchanged.
+
 Reply 6: (waiting)
 
 
