@@ -23610,71 +23610,6 @@
    "cards": [
     "c-b3s18bonus"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFSLWWLUn4tZta48FX",
-   "title": "Fix: Try the auto-approve button on a pictures card",
-   "first": "2026-11-21T18:16:18-08:00",
-   "last": "2026-11-21T18:36:38-08:00",
-   "tags": [
-    "fix-artgen3try"
-   ],
-   "cards": [
-    "c-fix-artgen3try"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukG5qjtauKh9omacU4f",
-   "title": "Main menu redesign: the proposal",
-   "first": "2026-11-21T17:30:53-08:00",
-   "last": "2026-11-21T18:24:44-08:00",
-   "tags": [
-    "menuux-plan",
-    "board-menuux2",
-    "board-menuux3",
-    "board-menuux4"
-   ],
-   "cards": [
-    "c-menuux-plan"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCkMPGRX9c6YtKLA2C",
-   "title": "Animation note: Deedee, Dodge",
-   "first": "2026-11-21T18:14:02Z",
-   "last": "2026-11-21T18:14:10Z",
-   "tags": [],
-   "cards": [
-    "c-anim-deedee-dodge-y4m3"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDuDE1AKMjeSFc6JMX",
-   "title": "Fix: Generate the two fixed videos",
-   "first": "2026-11-21T17:55:54-08:00",
-   "last": "2026-11-21T18:13:11-08:00",
-   "tags": [
-    "fix-wanstop-gen",
-    "wanstop-rose-giddyup-r7",
-    "wanstop-deedee-wetfloor-r6"
-   ],
-   "cards": [
-    "c-fix-wanstop-gen",
-    "c-wanstop-rose-giddyup-r7",
-    "c-wanstop-deedee-wetfloor-r6"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGgmCFuvp5uENEHv55",
-   "title": "Make the battle screen build cards",
-   "first": "2026-11-21T17:55:47-08:00",
-   "last": "2026-11-21T18:01:20-08:00",
-   "tags": [
-    "board-battleux"
-   ],
-   "cards": [
-    "c-battleux-cards"
-   ]
   }
  ],
  "seen": {
@@ -23824,8 +23759,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "93494843cf8d59739a1a05dbebbaad1700bc8ff1",
- "synced_at": "2026-12-05T17:57:42+00:00",
+ "synced": "e3a42b633a6520e1941cf2f7eaa2cc8fa2e9358a",
+ "synced_at": "2026-12-05T18:55:35+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
