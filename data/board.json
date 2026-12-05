@@ -12277,7 +12277,7 @@
    "id": "c-zoneone1",
    "tag": "zoneone1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "title": "Wire Tom's Zone One Blockade from his new video bundle",
    "next": "Ready to start: Reserve Card Flex shipped as reservecard1, so this card is unblocked. First play Reserve Card Flex (card Play Reserve Card Flex in the Battle Guide): if its mouth or joins are wrong, the fix lands before this move is built on the same parts. Then open a NEW conversation in the Little Elsewhere Project, attach tom-ff-skill1-zone-one-blockade-bundle.zip to the first message and paste this card's prompt (Claude Sonnet 5.5, high effort). This move is the second proof of the studio process and the first set piece; it and its play card open the card Studio pilot: make Overhead-Bin Bag Bash by the batch steps (c-studiopilot1).",
@@ -12310,6 +12310,10 @@
     {
      "d": "2026-12-04",
      "t": "c-animstudio1: c-reservecard1 is Done (reservecard1). Order of the studio process (claude/animation-studio.md section 12): Tom plays Reserve Card Flex, then this card, then the pilot. Next step reworded; this card now also blocks c-studiopilot1."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -12786,6 +12790,22 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGeXu",
+   "title": "Wire Tom's Zone One Blockade from his new video bundle",
+   "first": "2026-12-04T16:13:09-08:00",
+   "last": "2026-12-04T17:21:31-08:00",
+   "tags": [
+    "board-notenext1",
+    "board-zoneone1"
+   ],
+   "cards": [
+    "c-zoneone1",
+    "b-board-notenext1",
+    "c-reservecard1",
+    "b-board-zoneone1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukEfcBnL47bUJYEFzjg",
    "title": "Play Reserve Card Flex in the Battle Guide",
    "first": "2026-12-04T17:18:20-08:00",
@@ -12852,22 +12872,6 @@
    ],
    "cards": [
     "c-combos-ingest"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGeXu",
-   "title": "Wire Tom's Zone One Blockade from his new video bundle",
-   "first": "2026-12-04T16:13:09-08:00",
-   "last": "2026-12-04T16:22:19-08:00",
-   "tags": [
-    "board-notenext1",
-    "board-zoneone1"
-   ],
-   "cards": [
-    "c-zoneone1",
-    "b-board-notenext1",
-    "c-reservecard1",
-    "b-board-zoneone1"
    ]
   },
   {
@@ -19084,8 +19088,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "92a74b018d4df68e535750288d20d4e45cf1bc12",
- "synced_at": "2026-12-05T01:19:10+00:00",
+ "synced": "17d6bfac698ca4c6c64d8d23c78f73450cff5181",
+ "synced_at": "2026-12-05T01:22:26+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
