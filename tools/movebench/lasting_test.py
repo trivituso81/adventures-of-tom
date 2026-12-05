@@ -6,7 +6,7 @@ FAILS when:
     or does not LEAVE when its status ends; or the page's Answers control does not change the run (set to It does nothing, the throw and the words do not fire any more);
   - the Lasting section does not list the move's lasting thing as a sentence, a control (While, On whom, It looks like, It enters, When a monster attacks, It leaves) does not change the draft
     through the right field, or a change is more than one field of the diff (`lasting`), or the draft does not pass tools/movebench/schema.py when saved against the stand-in GitHub;
-  - the set piece's length does not change the run (Million-Miler Widebody Flyover: 3 to 10 s, the run is that much shorter) or the dim control does not change how dark the field goes (the dim step
+  - the set piece's length does not change the run (Konami Code: 3 to 10 s, the run is that much shorter) or the dim control does not change how dark the field goes (the dim step
     the preview fires carries the chosen amount, Off carries none);
   - the Set piece section appears on a move that is not a Capstone with no set piece, Add a set piece does not add one, or Edit its steps does not make the Stage section edit the set piece's steps;
   - the counter video is not a row of Make this video (the 7 counter moves have an `answer:` animation of their own with the prompt and button of every other row), or the wiring of a made
@@ -33,7 +33,7 @@ BASE = 'http://127.0.0.1:%d' % PORT
 fails = []; sent = []
 def fail(m): fails.append(m); print('FAIL', m, flush=True)
 SIZES = [('phone-upright', 466, 657), ('folded-sideways', 678, 445), ('open-sideways', 951, 648), ('open-upright', 669, 869)]
-WARD = 'move:zone_one_blockade'; SET = 'move:tarmac_porsche_transfer'; PLAIN = 'move:lounge_pass_flex'
+WARD = 'move:zone_one_blockade'; SET = 'move:konami_code'   # milertransfer1: Million-Miler Transfer became an assembly with no set piece; Konami Code keeps a 7.5 s one; PLAIN = 'move:lounge_pass_flex'
 def watch(pg):
     pg.on('pageerror', lambda e: fail('page error: ' + str(e)[:200]))
     def req(r):
@@ -180,9 +180,9 @@ with sync_playwright() as pw:
 
     # ---------- 4. the set piece: length and dark ----------
     open_wb(pg, SET, play=True)
-    if 's-setpiece' not in pg.evaluate("()=>[...document.querySelectorAll('.wbs')].map(s=>s.id)"): fail('Million-Miler Widebody Flyover has no Set piece section')
+    if 's-setpiece' not in pg.evaluate("()=>[...document.querySelectorAll('.wbs')].map(s=>s.id)"): fail('Konami Code has no Set piece section')
     r0 = play_run(pg, False); L0 = r0['len']; D0 = [x.get('amount') for x in r0['L'] if x['do'] == 'dim']
-    if not L0 or L0 < 6: fail('the preview of Million-Miler Widebody Flyover should run its 7.5 s set piece, it ran %r' % L0)
+    if not L0 or L0 < 6: fail('the preview of Konami Code should run its 7.5 s set piece, it ran %r' % L0)
     click(pg, '#wbsp [data-sp=dur][data-v="10"]'); pg.wait_for_timeout(500)
     sp = pg.evaluate('()=>JSON.parse(JSON.stringify(spGet()))')
     if sp['dur'] != 10: fail('Length 10 s wrote dur %r' % sp['dur'])
@@ -194,6 +194,9 @@ with sync_playwright() as pw:
     click(pg, '#wbsp [data-sp=dur][data-v="3"]'); pg.wait_for_timeout(500)
     sp3 = pg.evaluate('()=>JSON.parse(JSON.stringify(spGet()))')
     if sp3['dur'] != 3 or not any(s.get('amount') == 0 and 0.5 <= s['at'] < 3 for s in sp3['steps'] if s['do'] == 'dim'): fail('Length 3 s left the light-back step outside the set piece: %r' % sp3)
+    if max([a or 0 for a in D0] or [0]) > 0.85:   # milertransfer1: Konami Code starts pitch black already, so first set Dim, then Pitch black must raise it
+        click(pg, '#wbsp [data-sp=dim][data-v="0.5"]'); pg.wait_for_timeout(500)
+        r15 = play_run(pg, False); D0 = [x.get('amount') for x in r15['L'] if x['do'] == 'dim']
     click(pg, '#wbsp [data-sp=dim][data-v="0.9"]'); pg.wait_for_timeout(500)
     r2 = play_run(pg, False); D2 = [x.get('amount') for x in r2['L'] if x['do'] == 'dim']
     if not D2 or max(a or 0 for a in D2) < 0.89 or max([a or 0 for a in D0] or [0]) > 0.85: fail('Pitch black should make the dim step carry 0.9 (was %r, now %r)' % (D0, D2))

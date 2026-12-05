@@ -79,8 +79,8 @@ const B3_STATUS={
     short:'WINDEX',color:'#8fd0ff',weight:4,desc:'Each of its attacks has a 15% chance to miss.'},
   // ---- Kit statuses: the Traits, Quirks and Capstones of the first Sig Vibes (stage 5a) ----
   // Tarmac Porsche Transfer "locks aggro": a taunt on Tom for 2 turns (my call: the spec gives no length; 2 turns is the common one).
-  high_beams:{id:'high_beams',name:'Marshal Wands',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[],flags:['taunt'],
-    short:'ALL EYES',color:'#ffd27a',weight:7,desc:'Tom\u2019s glowing marshal wands wave every monster his way: any attack aimed at one family member has to aim at him.'},
+  high_beams:{id:'high_beams',name:'VIP Arrival',kind:'buff',group:null,dur:{n:2,unit:'turn'},mods:[],flags:['taunt'],
+    short:'ALL EYES',color:'#ffd27a',weight:7,desc:'Tom\u2019s VIP arrival turns every monster his way: any attack aimed at one family member has to aim at him.'},
   // Sensory Satisfying: on whoever is next on the bar as Grace's turn ends, for their next turn.
   so_satisfying:{id:'so_satisfying',name:'So Satisfying',kind:'buff',group:null,dur:{n:1,unit:'turn'},mods:[{stat:'out',kind:'satisfying',v:.15},{stat:'healGiven',kind:'satisfying',v:.15}],flags:[],
     short:'SATISFYING',color:'#f5b8d0',weight:4,desc:'Acting right after Grace: this turn hits 15% harder and heals 15% more.'},

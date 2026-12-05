@@ -28,12 +28,12 @@ B3_SKILLS.suite_door_slide={id:'suite_door_slide',vibe:'tom_flier',slot:'s3',nam
   short:'For 2 turns, Tom takes hits for the family beside him.',
   desc:'For 2 turns, a hit aimed only at the family next to Tom lands on Tom instead, 35% weaker. Each one he takes gives him 1 Pep.'};
 
-// Million-Miler Widebody Flyover (live id tarmac_porsche_transfer; Grand Capstone; spec v12.1 4.1, Updated): heavy Racket on every monster (all-monsters share),
-// 1 buff off each monster it hits, and the Marshal Wands taunt (data/b3-status.js high_beams) for 2 turns. The rules were already these; v12kitsb rewrote the words.
-B3_SKILLS.tarmac_porsche_transfer={id:'tarmac_porsche_transfer',vibe:'tom_flier',slot:'cap',name:'Million-Miler Widebody Flyover',pep:5,flavor:['racket'],power:'heavy',hits:1,
+// Million-Miler Transfer (live id tarmac_porsche_transfer; Grand Capstone; spec v12.1 4.1, Updated; renamed by milertransfer1, display name only): heavy Racket on
+// every monster (all-monsters share), 1 buff off each monster it hits, and the VIP Arrival taunt (data/b3-status.js high_beams) for 2 turns. The rules were already these; v12kitsb rewrote the words.
+B3_SKILLS.tarmac_porsche_transfer={id:'tarmac_porsche_transfer',vibe:'tom_flier',slot:'cap',name:'Million-Miler Transfer',pep:5,flavor:['racket'],power:'heavy',hits:1,
   target:'all_foes',tags:[],composure:0,effects:[{op:'damage'},{op:'strip',kind:'buff',n:1,to:'target'},{op:'taunt',id:'high_beams',to:'self'}],line:null,
   short:'Heavy hit on every monster. Then they all aim at Tom.',
-  desc:'Tom waves glowing marshal wands and a widebody jet roars low over the stage: a heavy Racket hit on every monster. Each one it hits loses 1 buff. For 2 turns, any attack aimed at one family member has to aim at Tom.'};
+  desc:'Tom pulls up in his Porsche and private stairs come down on the monsters: a heavy Racket hit on every monster. Each one it hits loses 1 buff. For 2 turns, any attack aimed at one family member has to aim at Tom.'};
 // Priority Boarding: the Guard Stance is put on as the fight begins and is counted like one Tom put on during his own turn,
 // so it lasts until his second turn ends and covers the monsters' first attacks (my call: counted from the fight's start it
 // would end before most monsters have moved). The 20% is its own kind of reduction: it adds to Suite Door Slide's 35%.

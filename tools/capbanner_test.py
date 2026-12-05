@@ -24,7 +24,7 @@ with sync_playwright() as pw:
     for c in caps:
         r = pg.evaluate('(id)=>B3BENCH.golden(id)', 'move:' + c['id'])
         snd = [s for s in r.get('sound', []) if s['name'] == 'banner']
-        first = min([b['t'] for b in r.get('beats', [])] + [e['t'] for e in r.get('effects', [])] + [v['a'] for v in r.get('video', [])] + [99])
+        first = min([b['t'] for b in r.get('beats', [])] + [e['t'] for e in r.get('effects', [])] + [v['a'] for v in r.get('video', [])] + [x['t'] for x in r.get('stage', []) if x.get('do') != 'sfx'] + [99])   # milertransfer1: a move whose first beat is a stage step (Tom backs away before any video) starts with that step
         if c['who'] == 'rose':
             check('C3 %s (Rose): no second banner' % c['name'], len(snd) <= 1, snd)
         else:

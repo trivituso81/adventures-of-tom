@@ -1,477 +1,44 @@
 {
  "v": 1,
  "id": "move:tarmac_porsche_transfer",
- "rev": 4,
+ "rev": 5,
  "live": {
   "body": {
-   "clip": "tom_porsche",
+   "clip": "tom_mmt_out",
    "motion": "cast",
    "marks": {
-    "watch": {
-     "pic": 9
-    },
-    "wave": {
-     "pic": 22
+    "go": {
+     "f": 0
     }
-   }
+   },
+   "until": "tom_mmt_out"
   },
   "timing": {
    "contact": {
-    "step": "beams"
+    "mark": "go"
    },
-   "budget": 7.5,
-   "impactMs": 3100,
-   "hitStop": 6
+   "budget": 10.0,
+   "impactMs": 3600,
+   "hitStop": 3
   },
   "stage": {
-   "lasting": [
-    {
-     "while": "high_beams",
-     "on": "self",
-     "do": "glow",
-     "color": "#ffd27a"
-    }
-   ],
-   "setpiece": {
-    "dur": 7.5,
-    "dim": 0.8,
-    "steps": [
-     {
-      "at": 0,
-      "do": "dim",
-      "amount": 0.8,
-      "in": 0.4
-     },
-     {
-      "at": 0,
-      "do": "sfx",
-      "sfx": "charge"
-     },
-     {
-      "at": 0.4,
-      "do": "pop",
-      "asset": "tom/runwaylights",
-      "on": "floor",
-      "hold": 6.2,
-      "blend": "add"
-     },
-     {
-      "at": "wave",
-      "do": "pop",
-      "asset": "tom/glare",
-      "on": "screen_right",
-      "hold": 0.5,
-      "blend": "add"
-     },
-     {
-      "id": "arrive",
-      "at": {
-       "mark": "wave",
-       "plus": 0.3
-      },
-      "do": "cross",
-      "asset": "tom/porsche",
-      "from": "screen_right",
-      "stop": "foes_front",
-      "lane": "mid",
-      "dur": 0.9,
-      "skid": 0.3
-     },
-     {
-      "at": {
-       "step": "arrive",
-       "plus": 1.2
-      },
-      "do": "sfx",
-      "sfx": "thud"
-     },
-     {
-      "at": {
-       "step": "arrive",
-       "plus": 1.2
-      },
-      "do": "shake",
-      "amp": 4,
-      "dur": 0.3
-     },
-     {
-      "id": "beams",
-      "at": {
-       "step": "arrive",
-       "plus": 1.5
-      },
-      "do": "flash",
-      "color": "#ffffff",
-      "dur": 0.35
-     },
-     {
-      "at": {
-       "step": "beams",
-       "plus": 0
-      },
-      "do": "pop",
-      "asset": "tom/glare",
-      "on": "each_target",
-      "hold": 0.8,
-      "blend": "add"
-     },
-     {
-      "at": {
-       "step": "beams",
-       "plus": 0
-      },
-      "do": "foe",
-      "react": "knock",
-      "px": 24
-     },
-     {
-      "id": "wash",
-      "at": {
-       "step": "beams",
-       "plus": 1
-      },
-      "do": "cross",
-      "asset": "tom/jetwash",
-      "from": "screen_right",
-      "to": "screen_left",
-      "lane": "foes",
-      "dur": 0.8,
-      "blend": "add"
-     },
-     {
-      "at": {
-       "step": "wash",
-       "plus": 0.2
-      },
-      "do": "foe",
-      "react": "knock",
-      "px": 30
-     },
-     {
-      "at": {
-       "step": "wash",
-       "plus": 0.2
-      },
-      "do": "shake",
-      "amp": 6,
-      "dur": 0.6
-     },
-     {
-      "at": {
-       "step": "wash",
-       "plus": 1
-      },
-      "do": "words",
-      "text": "PLEASE ENJOY YOUR TRANSFER",
-      "where": "screen_center",
-      "size": 3,
-      "color": "#f1d58c",
-      "hold": 1.4
-     },
-     {
-      "at": 6,
-      "do": "cross",
-      "asset": "tom/porsche",
-      "from": "foes_front",
-      "to": "screen_left",
-      "lane": "mid",
-      "dur": 0.7
-     },
-     {
-      "at": 6.8,
-      "do": "dim",
-      "amount": 0,
-      "out": 0.5
-     }
-    ]
-   },
    "objects": {
     "tom/porsche": {
      "name": "Black Porsche",
      "kind": "prop",
-     "bg": "magenta",
+     "bg": "magentafill",
      "size": {
-      "sw": 0.5
+      "sw": 0.4
      },
      "entry": "stage-tom-porsche",
      "prompt": "tools/art-library/prompts/stage-tom-porsche-v1.txt"
-    },
-    "tom/runwaylights": {
-     "name": "Runway lights",
-     "kind": "obj",
-     "bg": "black",
-     "size": {
-      "sw": 1
-     },
-     "loop": true,
-     "entry": "stage-tom-runwaylights",
-     "prompt": "tools/art-library/prompts/stage-tom-runwaylights-v1.txt",
-     "motion": "tools/art-library/prompts/stage-tom-runwaylights-motion-v1.txt"
-    },
-    "tom/glare": {
-     "name": "High-beam glare",
-     "kind": "obj",
-     "bg": "black",
-     "size": {
-      "h": 1.2
-     },
-     "entry": "stage-tom-glare",
-     "prompt": "tools/art-library/prompts/stage-tom-glare-v1.txt",
-     "motion": "tools/art-library/prompts/stage-tom-glare-motion-v1.txt"
-    },
-    "tom/jetwash": {
-     "name": "Jet wash",
-     "kind": "obj",
-     "bg": "black",
-     "size": {
-      "sw": 0.5
-     },
-     "entry": "stage-tom-jetwash",
-     "prompt": "tools/art-library/prompts/stage-tom-jetwash-v1.txt",
-     "motion": "tools/art-library/prompts/stage-tom-jetwash-motion-v1.txt"
-    }
-   }
-  },
-  "effects": [
-   {
-    "fx": "setpiece_black_porsche_suv"
-   }
-  ]
- },
- "draft": {
-  "body": {
-   "clip": "tom_porsche",
-   "motion": "cast",
-   "marks": {
-    "watch": {
-     "pic": 9
-    },
-    "wave": {
-     "pic": 22
-    }
-   }
-  },
-  "timing": {
-   "contact": {
-    "step": "beams"
-   },
-   "budget": 7.5,
-   "impactMs": 3100,
-   "hitStop": 6
-  },
-  "stage": {
-   "lasting": [
-    {
-     "while": "high_beams",
-     "on": "self",
-     "do": "glow",
-     "color": "#ffd27a"
-    }
-   ],
-   "setpiece": {
-    "dur": 7.5,
-    "dim": 0.8,
-    "steps": [
-     {
-      "at": 0,
-      "do": "dim",
-      "amount": 0.8,
-      "in": 0.4
-     },
-     {
-      "at": 0,
-      "do": "sfx",
-      "sfx": "charge"
-     },
-     {
-      "at": 0.4,
-      "do": "pop",
-      "asset": "tom/runwaylights",
-      "on": "floor",
-      "hold": 6.2,
-      "blend": "add"
-     },
-     {
-      "at": "wave",
-      "do": "pop",
-      "asset": "tom/glare",
-      "on": "screen_right",
-      "hold": 0.5,
-      "blend": "add"
-     },
-     {
-      "id": "arrive",
-      "at": {
-       "mark": "wave",
-       "plus": 0.3
-      },
-      "do": "cross",
-      "asset": "tom/porsche",
-      "from": "screen_right",
-      "stop": "foes_front",
-      "lane": "mid",
-      "dur": 0.9,
-      "skid": 0.3
-     },
-     {
-      "at": {
-       "step": "arrive",
-       "plus": 1.2
-      },
-      "do": "sfx",
-      "sfx": "thud"
-     },
-     {
-      "at": {
-       "step": "arrive",
-       "plus": 1.2
-      },
-      "do": "shake",
-      "amp": 4,
-      "dur": 0.3
-     },
-     {
-      "id": "beams",
-      "at": {
-       "step": "arrive",
-       "plus": 1.5
-      },
-      "do": "flash",
-      "color": "#ffffff",
-      "dur": 0.35
-     },
-     {
-      "at": {
-       "step": "beams",
-       "plus": 0
-      },
-      "do": "pop",
-      "asset": "tom/glare",
-      "on": "each_target",
-      "hold": 0.8,
-      "blend": "add"
-     },
-     {
-      "at": {
-       "step": "beams",
-       "plus": 0
-      },
-      "do": "foe",
-      "react": "knock",
-      "px": 24
-     },
-     {
-      "id": "wash",
-      "at": {
-       "step": "beams",
-       "plus": 1
-      },
-      "do": "cross",
-      "asset": "tom/jetwash",
-      "from": "screen_right",
-      "to": "screen_left",
-      "lane": "foes",
-      "dur": 0.8,
-      "blend": "add"
-     },
-     {
-      "at": {
-       "step": "wash",
-       "plus": 0.2
-      },
-      "do": "foe",
-      "react": "knock",
-      "px": 30
-     },
-     {
-      "at": {
-       "step": "wash",
-       "plus": 0.2
-      },
-      "do": "shake",
-      "amp": 6,
-      "dur": 0.6
-     },
-     {
-      "at": {
-       "step": "wash",
-       "plus": 1
-      },
-      "do": "words",
-      "text": "PLEASE ENJOY YOUR TRANSFER",
-      "where": "screen_center",
-      "size": 3,
-      "color": "#f1d58c",
-      "hold": 1.4
-     },
-     {
-      "at": 6,
-      "do": "cross",
-      "asset": "tom/porsche",
-      "from": "foes_front",
-      "to": "screen_left",
-      "lane": "mid",
-      "dur": 0.7
-     },
-     {
-      "at": 6.8,
-      "do": "dim",
-      "amount": 0,
-      "out": 0.5
-     }
-    ]
-   },
-   "objects": {
-    "tom/porsche": {
-     "name": "Black Porsche",
-     "kind": "prop",
-     "bg": "magenta",
-     "size": {
-      "sw": 0.5
-     },
-     "entry": "stage-tom-porsche",
-     "prompt": "tools/art-library/prompts/stage-tom-porsche-v1.txt"
-    },
-    "tom/runwaylights": {
-     "name": "Runway lights",
-     "kind": "obj",
-     "bg": "black",
-     "size": {
-      "sw": 1
-     },
-     "loop": true,
-     "entry": "stage-tom-runwaylights",
-     "prompt": "tools/art-library/prompts/stage-tom-runwaylights-v1.txt",
-     "motion": "tools/art-library/prompts/stage-tom-runwaylights-motion-v1.txt"
-    },
-    "tom/glare": {
-     "name": "High-beam glare",
-     "kind": "obj",
-     "bg": "black",
-     "size": {
-      "h": 1.2
-     },
-     "entry": "stage-tom-glare",
-     "prompt": "tools/art-library/prompts/stage-tom-glare-v1.txt",
-     "motion": "tools/art-library/prompts/stage-tom-glare-motion-v1.txt"
-    },
-    "tom/jetwash": {
-     "name": "Jet wash",
-     "kind": "obj",
-     "bg": "black",
-     "size": {
-      "sw": 0.5
-     },
-     "entry": "stage-tom-jetwash",
-     "prompt": "tools/art-library/prompts/stage-tom-jetwash-v1.txt",
-     "motion": "tools/art-library/prompts/stage-tom-jetwash-motion-v1.txt"
     },
     "tom/porschefront": {
      "name": "Black Porsche, three-quarter front",
      "kind": "prop",
-     "bg": "magenta",
+     "bg": "magentafill",
      "size": {
-      "sw": 0.5
+      "sw": 0.33
      },
      "entry": "stage-tom-porschefront",
      "words": "the same black Porsche SUV seen from a three-quarter front view, headlights on, wheels turned left",
@@ -485,9 +52,9 @@
     "tom/porscheopen": {
      "name": "Black Porsche, rear door open",
      "kind": "prop",
-     "bg": "magenta",
+     "bg": "magentafill",
      "size": {
-      "sw": 0.5
+      "sw": 0.4
      },
      "entry": "stage-tom-porscheopen",
      "words": "the same black Porsche SUV from the side, facing left, the rear door nearest the viewer swung wide open",
@@ -501,9 +68,9 @@
     "tom/airstairs": {
      "name": "Private jet stairs",
      "kind": "prop",
-     "bg": "magenta",
+     "bg": "flatkey",
      "size": {
-      "h": 1.6
+      "h": 1.35
      },
      "entry": "stage-tom-airstairs",
      "words": "a private jet's white boarding staircase with gold handrails and a red carpet down the steps, top platform at the left",
@@ -514,9 +81,9 @@
     "tom/redcarpet": {
      "name": "Red carpet",
      "kind": "prop",
-     "bg": "magenta",
+     "bg": "flatkey",
      "size": {
-      "sw": 1
+      "sw": 1.0
      },
      "entry": "stage-tom-redcarpet",
      "words": "a long straight red carpet runner with gold trim, laid flat, seen from the side and a little above",
@@ -526,12 +93,702 @@
     }
    }
   },
-  "effects": [
-   {
-    "fx": "setpiece_black_porsche_suv"
+  "effects": [],
+  "assembly": {
+   "assembling": true,
+   "budget": 10.0,
+   "parts": [
+    {
+     "id": "out",
+     "clip": "tom_mmt_out",
+     "budget": 1.3,
+     "at": "home",
+     "start": 4.8,
+     "marks": {
+      "go": {
+       "f": 0
+      }
+     },
+     "speed": 1.25,
+     "pad": 0,
+     "action": "He steps out of the car in aviators and pushes them up his nose with the forward hand."
+    },
+    {
+     "id": "talk",
+     "clip": "tom_mmt_talk",
+     "budget": 3.1,
+     "at": "home",
+     "marks": {
+      "go": {
+       "f": 0
+      },
+      "say": {
+       "f": 0.0968
+      },
+      "turn": {
+       "f": 0.7742
+      }
+     },
+     "pad": 0,
+     "lipsync": {
+      "line": "tom|Million Miler coming through.",
+      "sec": 2.0,
+      "hold": 3.1,
+      "toggle": 0.1,
+      "windows": [
+       [
+        0.32,
+        0.46
+       ],
+       [
+        0.52,
+        0.62
+       ],
+       [
+        0.7,
+        0.84
+       ],
+       [
+        0.9,
+        1.0
+       ],
+       [
+        1.12,
+        1.26
+       ],
+       [
+        1.32,
+        1.42
+       ],
+       [
+        1.52,
+        1.95
+       ]
+      ]
+     },
+     "action": "He holds the pose with the hand at the aviators and says the line with a smug face: a 0.3 s beat, the line, mouth closed at the end. The monsters turn on him."
+    },
+    {
+     "id": "lower",
+     "clip": "tom_mmt_lower",
+     "budget": 0.8,
+     "at": "home",
+     "marks": {
+      "go": {
+       "f": 0
+      }
+     },
+     "speed": 2.03125,
+     "pad": 0,
+     "action": "His hand comes down and he stands relaxed; a white flash hides the cut to his idle."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "hits": [
+     3.6
+    ]
+   },
+   "stage": {
+    "lasting": [
+     {
+      "while": "high_beams",
+      "on": "self",
+      "do": "glow",
+      "color": "#ffd27a"
+     }
+    ],
+    "steps": [
+     {
+      "at": 0,
+      "do": "dim",
+      "amount": 0.6,
+      "in": 0.4
+     },
+     {
+      "at": 0,
+      "do": "wash",
+      "rgb": "255,214,130",
+      "amount": 0.28,
+      "in": 0.5
+     },
+     {
+      "at": 0,
+      "do": "stepout",
+      "px": -300,
+      "in": 0.8
+     },
+     {
+      "at": 0.05,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "id": "car",
+      "at": 0.8,
+      "do": "roll",
+      "asset": "tom/porschefront",
+      "home": true,
+      "rest": [
+       14,
+       10
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": 70,
+        "y": 46,
+        "sx": 0.3,
+        "sy": 0.3,
+        "a": 0
+       },
+       {
+        "t": 0.12,
+        "x": 66.5,
+        "y": 43.699999999999996,
+        "sx": 0.33,
+        "sy": 0.33,
+        "a": 1,
+        "ease": "lin"
+       },
+       {
+        "t": 1.15,
+        "x": 6,
+        "y": 2,
+        "sx": 1,
+        "sy": 1,
+        "a": 1,
+        "ease": "in"
+       },
+       {
+        "t": 1.27,
+        "x": -4,
+        "y": 0,
+        "rot": -7,
+        "sx": 1,
+        "sy": 1,
+        "a": 1,
+        "ease": "out"
+       },
+       {
+        "t": 1.33,
+        "x": -6,
+        "y": 0,
+        "rot": -8,
+        "sx": 1,
+        "sy": 1,
+        "a": 0,
+        "ease": "lin"
+       }
+      ]
+     },
+     {
+      "at": 0.85,
+      "do": "sfx",
+      "sfx": "travel"
+     },
+     {
+      "id": "side",
+      "at": 2.08,
+      "do": "roll",
+      "asset": "tom/porsche",
+      "home": true,
+      "rest": [
+       14,
+       10
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": -22,
+        "y": 0,
+        "rot": 3,
+        "a": 0
+       },
+       {
+        "t": 0.06,
+        "x": -18,
+        "y": 0,
+        "rot": 2.5,
+        "a": 1,
+        "ease": "lin"
+       },
+       {
+        "t": 0.42,
+        "x": 2,
+        "y": 0,
+        "rot": -1,
+        "a": 1,
+        "ease": "out"
+       },
+       {
+        "t": 0.52,
+        "x": 0,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "smooth"
+       },
+       {
+        "t": 1.72,
+        "x": 0,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "lin"
+       },
+       {
+        "t": 1.73,
+        "x": 0,
+        "y": 0,
+        "rot": 0,
+        "a": 0,
+        "ease": "lin"
+       }
+      ]
+     },
+     {
+      "at": 2.1,
+      "do": "sfx",
+      "sfx": "slideWhistle"
+     },
+     {
+      "at": 2.55,
+      "do": "sfx",
+      "sfx": "bump"
+     },
+     {
+      "at": 2.55,
+      "do": "shake",
+      "amp": 2,
+      "dur": 0.2,
+      "axis": "x"
+     },
+     {
+      "id": "stairs",
+      "at": 2.6,
+      "do": "roll",
+      "asset": "tom/airstairs",
+      "on": "foes_body",
+      "front": true,
+      "rest": [
+       80,
+       -18
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": 260,
+        "y": 70,
+        "rot": -24,
+        "a": 1
+       },
+       {
+        "t": 0.55,
+        "x": 20,
+        "y": 70,
+        "rot": -24,
+        "a": 1,
+        "ease": "out"
+       },
+       {
+        "t": 0.8,
+        "x": 6,
+        "y": 62,
+        "rot": -26,
+        "a": 1,
+        "ease": "smooth"
+       },
+       {
+        "t": 1.0,
+        "x": 0,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "in",
+        "sy": 0.9
+       },
+       {
+        "t": 1.02,
+        "x": 0,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "lin",
+        "sy": 0.9
+       },
+       {
+        "t": 1.03,
+        "x": 0,
+        "y": 0,
+        "rot": 0,
+        "a": 0,
+        "ease": "lin",
+        "sy": 0.9
+       }
+      ]
+     },
+     {
+      "id": "stairs2",
+      "at": 3.62,
+      "do": "roll",
+      "asset": "tom/airstairs",
+      "on": "foes_body",
+      "rest": [
+       80,
+       -18
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "sy": 0.9
+       },
+       {
+        "t": 0.08,
+        "x": 0,
+        "y": 4,
+        "rot": 1.5,
+        "a": 1,
+        "ease": "out"
+       },
+       {
+        "t": 0.2,
+        "x": 0,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "in"
+       },
+       {
+        "t": 6.2299999999999995,
+        "x": 0,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "lin"
+       },
+       {
+        "t": 6.38,
+        "x": 0,
+        "y": 0,
+        "rot": 0,
+        "a": 0,
+        "ease": "lin"
+       }
+      ]
+     },
+     {
+      "at": 2.62,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": 3.6,
+      "do": "freeze",
+      "ms": 110,
+      "for_hit": 1
+     },
+     {
+      "at": 3.6,
+      "do": "flash",
+      "color": "#ffffff",
+      "dur": 0.18
+     },
+     {
+      "at": 3.6,
+      "do": "shake",
+      "amp": 9,
+      "dur": 0.45,
+      "axis": "y"
+     },
+     {
+      "at": 3.6,
+      "do": "sfx",
+      "sfx": "thud"
+     },
+     {
+      "at": 3.6,
+      "do": "sfx",
+      "sfx": "tubaBlast"
+     },
+     {
+      "at": 3.6,
+      "do": "foe",
+      "react": "squash",
+      "sy": 0.78,
+      "sx": 1.1,
+      "dy": 6,
+      "dur": 0.45,
+      "for_hit": 1
+     },
+     {
+      "id": "carpet",
+      "at": 3.8,
+      "do": "roll",
+      "asset": "tom/redcarpet",
+      "home": true,
+      "rest": [
+       274,
+       0
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 0,
+        "a": 1,
+        "cw": 0,
+        "sy": 0.5
+       },
+       {
+        "t": 0.8,
+        "x": 0,
+        "y": 0,
+        "a": 1,
+        "cw": 1,
+        "sy": 0.5,
+        "ease": "smooth"
+       },
+       {
+        "t": 6.05,
+        "x": 0,
+        "y": 0,
+        "a": 1,
+        "cw": 1,
+        "sy": 0.5,
+        "ease": "lin"
+       },
+       {
+        "t": 6.2,
+        "x": 0,
+        "y": 0,
+        "a": 0,
+        "cw": 1,
+        "sy": 0.5,
+        "ease": "lin"
+       }
+      ]
+     },
+     {
+      "id": "side2",
+      "at": 3.8,
+      "do": "roll",
+      "asset": "tom/porsche",
+      "home": true,
+      "rest": [
+       14,
+       10
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 0,
+        "a": 1
+       },
+       {
+        "t": 0.6,
+        "x": 0,
+        "y": 0,
+        "a": 1,
+        "ease": "lin"
+       },
+       {
+        "t": 0.66,
+        "x": 0,
+        "y": 0,
+        "a": 0,
+        "ease": "lin"
+       }
+      ]
+     },
+     {
+      "at": 3.82,
+      "do": "sfx",
+      "sfx": "slideWhistle"
+     },
+     {
+      "id": "door",
+      "at": 4.4,
+      "do": "roll",
+      "asset": "tom/porscheopen",
+      "home": true,
+      "rest": [
+       14,
+       10
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": 0,
+        "a": 0
+       },
+       {
+        "t": 0.06,
+        "x": 0,
+        "y": 0,
+        "a": 1,
+        "ease": "lin"
+       },
+       {
+        "t": 5.449999999999999,
+        "x": 0,
+        "y": 0,
+        "a": 1,
+        "ease": "lin"
+       },
+       {
+        "t": 5.6,
+        "x": 0,
+        "y": 0,
+        "a": 0,
+        "ease": "lin"
+       }
+      ]
+     },
+     {
+      "at": 4.4,
+      "do": "sfx",
+      "sfx": "doorOut"
+     },
+     {
+      "at": 4.75,
+      "do": "stepout",
+      "px": 0,
+      "in": 0.05
+     },
+     {
+      "at": "out.go",
+      "do": "sfx",
+      "sfx": "step"
+     },
+     {
+      "at": "talk.say",
+      "do": "say",
+      "kind": "million_miler"
+     },
+     {
+      "at": "talk.turn",
+      "do": "status"
+     },
+     {
+      "at": "talk.turn",
+      "do": "foe",
+      "react": "lunge",
+      "px": 16,
+      "for_hit": 1
+     },
+     {
+      "at": "talk.turn",
+      "do": "glow",
+      "on": "self",
+      "color": "#ffd27a",
+      "dur": 1.2
+     },
+     {
+      "at": "talk.turn",
+      "do": "sfx",
+      "sfx": "grumpTaunt"
+     },
+     {
+      "at": 9.4,
+      "do": "dim",
+      "amount": 0,
+      "out": 0.45
+     },
+     {
+      "at": 9.4,
+      "do": "wash",
+      "amount": 0,
+      "in": 0.45
+     },
+     {
+      "at": 9.85,
+      "do": "flash",
+      "color": "#ffffff",
+      "dur": 0.15
+     }
+    ],
+    "objects": {
+     "tom/porsche": {
+      "name": "Black Porsche",
+      "kind": "prop",
+      "bg": "magentafill",
+      "size": {
+       "sw": 0.4
+      },
+      "entry": "stage-tom-porsche",
+      "prompt": "tools/art-library/prompts/stage-tom-porsche-v1.txt"
+     },
+     "tom/porschefront": {
+      "name": "Black Porsche, three-quarter front",
+      "kind": "prop",
+      "bg": "magentafill",
+      "size": {
+       "sw": 0.33
+      },
+      "entry": "stage-tom-porschefront",
+      "words": "the same black Porsche SUV seen from a three-quarter front view, headlights on, wheels turned left",
+      "prompt": "tools/art-library/prompts/stage-tom-porschefront-v1.txt",
+      "refs": [
+       "art/raw/stage/tom-porsche.png"
+      ],
+      "ar": "3:2",
+      "px": 512
+     },
+     "tom/porscheopen": {
+      "name": "Black Porsche, rear door open",
+      "kind": "prop",
+      "bg": "magentafill",
+      "size": {
+       "sw": 0.4
+      },
+      "entry": "stage-tom-porscheopen",
+      "words": "the same black Porsche SUV from the side, facing left, the rear door nearest the viewer swung wide open",
+      "prompt": "tools/art-library/prompts/stage-tom-porscheopen-v1.txt",
+      "refs": [
+       "art/raw/stage/tom-porsche.png"
+      ],
+      "ar": "3:2",
+      "px": 512
+     },
+     "tom/airstairs": {
+      "name": "Private jet stairs",
+      "kind": "prop",
+      "bg": "flatkey",
+      "size": {
+       "h": 1.35
+      },
+      "entry": "stage-tom-airstairs",
+      "words": "a private jet's white boarding staircase with gold handrails and a red carpet down the steps, top platform at the left",
+      "prompt": "tools/art-library/prompts/stage-tom-airstairs-v1.txt",
+      "ar": "3:2",
+      "px": 512
+     },
+     "tom/redcarpet": {
+      "name": "Red carpet",
+      "kind": "prop",
+      "bg": "flatkey",
+      "size": {
+       "sw": 1.0
+      },
+      "entry": "stage-tom-redcarpet",
+      "words": "a long straight red carpet runner with gold trim, laid flat, seen from the side and a little above",
+      "prompt": "tools/art-library/prompts/stage-tom-redcarpet-v1.txt",
+      "ar": "2:1",
+      "px": 768
+     }
+    }
    }
-  ]
+  }
  },
+ "draft": null,
  "finished": {
   "rev": 3,
   "at": "2026-11-28T21:25:35-08:00",
@@ -564,10 +821,46 @@
    "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
   },
   {
-   "rev": 4,
-   "at": "2026-12-05T10:50:00Z",
+   "rev": 5,
+   "at": "2026-12-05T12:00:00Z",
    "by": "claude",
-   "what": "milertransfer1 (card c-milertransfer1): draft holds the four new stage pictures of Million-Miler Transfer (the car from three-quarter front, the car with its door open, the private stairs, the red carpet) as Art Library entries; the live move is unchanged until the pictures are approved and the assembly is wired"
+   "what": "milertransfer1 (card c-milertransfer1): Tom's Million-Miler Transfer is an assembly: he backs off screen, the Porsche arrives, private stairs drop on the monsters (the hit, 3.6 s), the red carpet rolls out and the door opens, he steps out, says the line and lowers his hand; 10.00 s after the 1 s banner. The jet, runway lights, glare and jet wash are purged"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-05T12:00:00Z",
+   "by": "claude",
+   "what": "milertransfer1 (card c-milertransfer1): Tom's Million-Miler Transfer is an assembly: he backs off screen, the Porsche arrives, private stairs drop on the monsters (the hit, 3.6 s), the red carpet rolls out and the door opens, he steps out, says the line and lowers his hand; 10.00 s after the 1 s banner. The jet, runway lights, glare and jet wash are purged"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-05T12:00:00Z",
+   "by": "claude",
+   "what": "milertransfer1 (card c-milertransfer1): Tom's Million-Miler Transfer is an assembly: he backs off screen, the Porsche arrives, private stairs drop on the monsters (the hit, 3.6 s), the red carpet rolls out and the door opens, he steps out, says the line and lowers his hand; 10.00 s after the 1 s banner. The jet, runway lights, glare and jet wash are purged"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-05T12:00:00Z",
+   "by": "claude",
+   "what": "milertransfer1 (card c-milertransfer1): Tom's Million-Miler Transfer is an assembly: he backs off screen, the Porsche arrives, private stairs drop on the monsters (the hit, 3.6 s), the red carpet rolls out and the door opens, he steps out, says the line and lowers his hand; 10.00 s after the 1 s banner. The jet, runway lights, glare and jet wash are purged"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-05T12:00:00Z",
+   "by": "claude",
+   "what": "milertransfer1 (card c-milertransfer1): Tom's Million-Miler Transfer is an assembly: he backs off screen, the Porsche arrives, private stairs drop on the monsters (the hit, 3.6 s), the red carpet rolls out and the door opens, he steps out, says the line and lowers his hand; 10.00 s after the 1 s banner. The jet, runway lights, glare and jet wash are purged"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-05T12:00:00Z",
+   "by": "claude",
+   "what": "milertransfer1 (card c-milertransfer1): Tom's Million-Miler Transfer is an assembly: he backs off screen, the Porsche arrives, private stairs drop on the monsters (the hit, 3.6 s), the red carpet rolls out and the door opens, he steps out, says the line and lowers his hand; 10.00 s after the 1 s banner. The jet, runway lights, glare and jet wash are purged"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-05T12:00:00Z",
+   "by": "claude",
+   "what": "milertransfer1 (card c-milertransfer1): Tom's Million-Miler Transfer is an assembly: he backs off screen, the Porsche arrives, private stairs drop on the monsters (the hit, 3.6 s), the red carpet rolls out and the door opens, he steps out, says the line and lowers his hand; 10.00 s after the 1 s banner. The jet, runway lights, glare and jet wash are purged"
   }
  ]
 }

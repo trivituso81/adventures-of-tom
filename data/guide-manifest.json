@@ -203,8 +203,7 @@
    "motion": "Tom stays in-place, adjusts his jacket collar solemnly, raises his black invite-only 360 medallion skyward with intense JRPG focus, points decisively straight left as wind ripples his coat hem, holds a rock-solid 1-second wind-swept hero pose, and lowers his arm smoothly to idle.",
    "effects": [
     "vfx_setpiece_black_porsche_suv",
-    "vfx_highbeam_glare",
-    "vfx_jetwash_racket_rings"
+    "vfx_highbeam_glare"
    ],
    "libraryAssets": [
     "vfx_core_status_debuff_badges",

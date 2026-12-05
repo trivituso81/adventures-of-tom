@@ -38,7 +38,7 @@
 #      short pass in landscape): Tom starts in Guard Stance; a tap list names the Trait and the Quirks; Grace's Colossal
 #      Diamond-Gold Dumpling opens the FREE SKILL list for Rose (no way back out of it, FREE on every row) and Rose's free Skill
 #      plays without moving her on the bar; Deedee's Power-Washer Suds Tsunami scrubs the Crown, leaves the boss Drenched and
-#      Shined and the family with Attack up; Tom's Million-Miler Widebody Flyover puts ALL EYES on him and the boss then aims at him;
+#      Shined and the family with Attack up; Tom's Million-Miler Transfer puts ALL EYES on him and the boss then aims at him;
 #      Rose's Don't Tell Mom lands six hits and gives her Speed; Tom steps in for Grace, stamps a Certificate
 #      (the number on his portrait) and answers with Million-Miler Status; Controller Toss cashes the Certificates; Deedee's
 #      Scrub on the Drenched boss shows Spotless Floor's extra pip.
@@ -661,8 +661,8 @@ def stage5(pg,lab):
     need('muffin_crown' not in v['foe'] and 'drenched' in v['foe'] and 'spit_shine' in v['foe'],f"the Tsunami should scrub the Crown and leave the boss Drenched and Shined: {v['foe']}")
     need(all('crumb_free' in v[k] for k in ('tom','grace','rose','deedee')),f"Car-Crumb Vacuum: the whole family should have Attack up: {[v[k] for k in ('tom','grace','rose','deedee')]}")
     need(v['actor']=='tom',f"Tom is up after Deedee: {v['actor']}")
-    # Tom: Million-Miler Widebody Flyover
-    pg.evaluate(S5_PREP); h0=s5(pg)['hp']; use(pg,'Million-Miler Widebody Flyover'); caps+=burst(pg,4,330); wait_cmd(pg); pg.wait_for_timeout(300); v=s5(pg); caps.append(shot(pg))
+    # Tom: Million-Miler Transfer
+    pg.evaluate(S5_PREP); h0=s5(pg)['hp']; use(pg,'Million-Miler Transfer'); caps+=burst(pg,4,330); wait_cmd(pg); pg.wait_for_timeout(300); v=s5(pg); caps.append(shot(pg))
     need('high_beams' in v['tom'] and 'High Beams' in v['chips'][1],f"High Beams should be on Tom with its chip: {v['tom']} {v['chips'][1]}")
     need(v['hp']<h0,'the Porsche should hurt the boss')
     # Rose: Don't Tell Mom

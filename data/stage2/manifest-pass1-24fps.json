@@ -139,8 +139,7 @@
         "hitStopFrames": 6,
         "vfxPrimitives": [
           "vfx_setpiece_black_porsche_suv",
-          "vfx_highbeam_glare",
-          "vfx_jetwash_racket_rings"
+          "vfx_highbeam_glare"
         ],
         "v11Hook": "2.2x AoE (70%) Racket, strips 1 buff per foe, locks aggro on Tom"
       }

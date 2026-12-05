@@ -132,6 +132,7 @@ function b3gPts(name,ctx) {
     case 'family': return b3gKeysOf('family',ctx).map(k=>{ const s=sp(k); return {x:s.x,y:s.y}; });
     case 'ally': case 'each_ally': return b3gAllies(src).map(k=>{ const s=sp(k); return {x:s.x,y:s.y}; }).slice(0,name==='ally'?1:9);
     case 'foes_front': return one(front().x,front().y);
+    case 'foes_body': { const ks=b3gLiveFoes(); let r=0,y=0; for(const k of ks) { const b=b3FoeBox(k),z=b3Spot(k); r=Math.max(r,b.x+b.w*.5); y+=z.y+(z.base-z.y)*.3; } return ks.length?one(r,y/ks.length):one(220,200); }   // milertransfer1: the family-side edge of the monsters, a little below the middle of their bodies (where the private stairs' steps come down on them)
     case 'screen_center': return one(288,162);
     case 'screen_left': return one(-70,162);
     case 'screen_right': return one(650,162);
@@ -291,7 +292,8 @@ function b3gDo(a,ctx0,t0) {
       const sz=b3gSize(asset,R.assets[asset].size,ctx); let reach=0;
       if(a.to) { const P=b3gPts(a.to,ctx)[0],h=b3gHomeOf(ctx.src),rs=a.rest||[0,0]; if(P) reach=Math.max(0,((h.cx-rs[0]*h.sc*h.dir-h.dir*sz.w*.5)-P.x)*h.dir); }
       const keys=a.keys.map(k=>{ const m=typeof k.x==='string'?/^(-?[0-9.]+)%$/.exec(k.x):null; return m?Object.assign({},k,{x:reach*parseFloat(m[1])/100}):k; });
-      B3G.rolls.push({asset,name:R.assets[asset].name,key:ctx.src,rest:a.rest||[0,0],keys,t0:now,size:sz,front:a.front===true,pivot:a.pivot==='front'?'front':null}); break; }
+      let base=null; if(a.on) { const P=b3gPts(a.on,ctx)[0]; if(P) base={cx:P.x,base:P.y}; } else if(a.home) { const u=b3Unit(B3.F,ctx.src); if(u&&!b3gIsFoe(ctx.src)) { const h0=b3PartyHome0(u); base={cx:h0.cx,base:h0.base}; } }   // milertransfer1: `on` stands the thing at an anchor (where it is when the step starts: the monsters' back edge), `home` at the mover's home spot even while he has stepped out of it
+      B3G.rolls.push({asset,name:R.assets[asset].name,key:ctx.src,rest:a.rest||[0,0],keys,t0:now,size:sz,front:a.front===true,pivot:a.pivot==='front'?'front':null,base}); break; }
     case 'ribbon': push({kind:'ribbon',from:b3gPt(a.from||'target',ctx),to:b3gPt(a.to||'self',ctx),dur:a.dur||.8,arc:a.arc!=null?a.arc:46,color:a.color||'#ffe27a'}); break;
     case 'rings': push({kind:'rings',at:b3gPt(a.on||a.from||'self_front',ctx),dur:a.dur||1,r:a.px||190,n:Math.max(1,Math.min(6,a.n||3)),color:a.color||'#ffb3d9'}); break;
     case 'poof': push({kind:'poof',at:b3gPt(a.on||'self',ctx),dur:a.dur||.7,r:a.px||46,color:a.color||'#eadfc7'}); break;
@@ -350,6 +352,7 @@ function b3gFoeOffset(key,t) {
   if(S.kind==='keys'&&typeof b3hgKeysAt==='function') { const k=b3hgKeysAt(S.keys,t-S.t0); return {dx:0,dy:k.dy||0,sq:k.sy,sx:k.sx}; }   // lambyhug1: a shape over time from keys [t, sx, sy], at the feet
   if(S.kind==='squash'&&S.sy) { const k=b3gSquashK(q); return {dx:0,dy:(S.dy||0)*k,sq:1+(S.sy-1)*k,sx:1+((S.sx||1)-1)*k}; }
   if(S.kind==='squash') return {dx:0,dy:0,sq:1-.35*Math.sin(Math.PI*Math.min(1,q))};
+  if(S.kind==='lunge') { const k=Math.sin(Math.PI*Math.min(1,q)); return {dx:S.px*k,dy:-.35*S.px*k,sq:1}; }   // milertransfer1: the monster lurches toward the family and back (they all turn on Tom)
   return {dx:-S.px*Math.sin(Math.PI*Math.min(1,q)*.5+(q>.5?Math.PI*.5*(q-.5)*0:0))*(q<.5?1:2*(1-q)),dy:0,sq:1};
 }
 
@@ -732,19 +735,20 @@ function b3gRollAt(keys,e) {
   if(e<=keys[0].t) return keys[0]; const L=keys[keys.length-1]; if(e>=L.t) return L;
   let i=0; while(i<keys.length-2&&e>=keys[i+1].t) i++;
   const a=keys[i],b=keys[i+1],q=(e-a.t)/Math.max(.001,b.t-a.t),z=(B3G_ROLLEASE[b.ease]||b3gEase)(q),m=(k,d)=>(a[k]!=null?a[k]:d)+((b[k]!=null?b[k]:d)-(a[k]!=null?a[k]:d))*z;
-  return {x:m('x',0),y:m('y',0),rot:m('rot',0),a:m('a',1),sx:m('sx',1),sy:m('sy',1)};
+  return {x:m('x',0),y:m('y',0),rot:m('rot',0),a:m('a',1),sx:m('sx',1),sy:m('sy',1),cw:m('cw',1)};   // milertransfer1: cw, the share of the picture shown from its front edge (a carpet rolling out)
 }
 function b3gDrawRolls(t,front) {
   if(!B3G.rolls.length) return;
   if(!front) B3G.rolls=B3G.rolls.filter(r=>t-r.t0<=r.keys[r.keys.length-1].t+.05);   // studiowire1: the back layer clears the finished ones; the front layer (drawn after it in the same frame) draws what is left
   for(const r of B3G.rolls) {
     if(!!r.front!==!!front) continue;
-    const e=t-r.t0; if(e<0) continue; const h=b3gHomeOf(r.key),v=b3gRollAt(r.keys,e),sz=r.size;
+    const e=t-r.t0; if(e<0) continue; const h0=b3gHomeOf(r.key),h=r.base?Object.assign({},h0,r.base):h0,v=b3gRollAt(r.keys,e),sz=r.size;
     const x=h.cx-r.rest[0]*h.sc*h.dir-(v.x||0)*h.dir,y=h.base-r.rest[1]*h.sc-(v.y||0),al=v.a!=null?v.a:1;
     if(al<=0) continue;
     gfx.save();
     if(r.pivot==='front') { gfx.translate(x-h.dir*sz.w*.5,y); if(v.rot) gfx.rotate((v.rot||0)*h.dir*Math.PI/180); gfx.translate(h.dir*sz.w*.5,0); gfx.scale(v.sx||1,v.sy||1); }   // the corner stays where it is while the picture turns about it; a squash is about the picture's own foot
     else { gfx.translate(x,y); if(v.rot) gfx.rotate((v.rot||0)*h.dir*Math.PI/180); gfx.scale(v.sx||1,v.sy||1); }
+    if(v.cw<1) { if(v.cw<=0) { gfx.restore(); continue; } gfx.beginPath(); const cw=sz.w*v.cw; if(h.dir>0) gfx.rect(-sz.w*.5-1,-sz.h-2,cw+1,sz.h+4); else gfx.rect(sz.w*.5-cw,-sz.h-2,cw+1,sz.h+4); gfx.clip(); }   // milertransfer1: the front edge (the monsters' side) shows first and the rest unrolls toward the mover
     if(!b3gDraw1(r.asset,0,-sz.h/2,sz,0,{alpha:al})&&b3gPink()&&!B3G.A[r.asset]) b3gDrawPink({name:r.name,size:sz},0,-sz.h/2,0,1,al);
     gfx.restore();
   }

@@ -4,7 +4,7 @@
 // a confetti bar in code. A picture that is not made yet shows as the pink NOT FINAL box in the Battle Lab and the Workbench, like every stage object.
 // The move file (data/moves/move-double-lamby-return-cart-blitz.json) calls it through stage steps that engine/b3-stage.js hands over (b3gDo):
 //   cam      {zoom, on: 'self'|'targets', in}   the field eases to that zoom about the mover or about the monsters the move hits; {tug: px, dur} a whip up and back
-//   stepout  {px, in}                           the mover slides that far out of the party line toward the monsters (0 slides her home)
+//   stepout  {px, in}                           the mover slides that far out of the party line toward the monsters (0 slides her home; milertransfer1: a negative px backs away, off the far side)
 //   wash     {rgb, amount, in}                  a soft colour wash over the sky (0 takes it away)
 //   launch   {from: anchor, dur}                the five scoop pictures streak from the cone off the top of the screen
 //   shadow   {grow, for_hit, big}               a dark wobbling shadow grows under the monsters the move hits (for_hit: only that hit's monster), until the burst

@@ -80,7 +80,7 @@ module.exports=function(T) {
   // An enemy's counter act is not Tom's counter
   noCrit(()=>{ const {F,tom,f0}=fight(5,{tom:['million_miler_status']},'log'); const w=tom.wait; go(F,tom,'t_clobber','f0'); ok(f0.pips===4,'an ordinary hit takes no extra pip'); });
 
-  // 86. Million-Miler Widebody Flyover: heavy Racket on every monster, 1 buff off each one it hits, a taunt on Tom for 2 turns
+  // 86. Million-Miler Transfer: heavy Racket on every monster, 1 buff off each one it hits, a taunt on Tom for 2 turns
   noCrit(()=>{ const {F,tom,f0}=fight(4,null,'bigone'); tom.pep=10; f0.pips=6;
     const b=go(F,tom,'tarmac_porsche_transfer','*'),h=hits(b,f0.key)[0];
     ok(h&&h.dmg===Math.round(stat(tom,'atk')*1.6*.7*100/117*1.5)&&h.peeve,'heavy at the all-monsters share, Racket is its Pet Peeve: '+(h&&h.dmg));

@@ -35,7 +35,7 @@ module.exports=function(T) {
     // A Skill that is still only a name (stage 5a wrote Frequent Flier's Capstone, so this looks at Gamer Geek's until 5b writes it; then at none).
     const soonId=Object.keys(SOON).find(k=>VIBES.tom_gamer.skills.includes(k)),row=soonId&&ladder(VIBES.tom_gamer,5).find(x=>x.id===soonId);
     if(soonId) ok(row&&!row.built&&row.name===SOON[soonId],'a Skill with no row yet shows its name from B3_SOON and is not built: '+J(row));
-    const cap=ladder(V,5).find(x=>x.kind==='cap'); ok(cap&&cap.built&&cap.name==='Million-Miler Widebody Flyover','a Skill with its own row is built: '+J(cap)); }
+    const cap=ladder(V,5).find(x=>x.kind==='cap'); ok(cap&&cap.built&&cap.name==='Million-Miler Transfer','a Skill with its own row is built: '+J(cap)); }
 
   // 69. A fresh loadout: the two Sig Vibes, no Quirks, 0 VP, the row by Lean
   for(const [id,m,p,row] of [['tom','tom_flier','tom_gamer','front'],['grace','grace_squishy','grace_craft','front'],['rose','rose_sugar','rose_cozy','front'],['deedee','deedee_nurse','deedee_neat','back']]) {
