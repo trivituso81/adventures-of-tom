@@ -16998,6 +16998,10 @@
      "d": "2026-12-05",
      "t": "Tom (chat, 02:44): \"Can you just continue this work here in this conversation and just make all of the assets you need via the services you want to do? I approve everything\". The session started the pictures job with the button's own commit (4 pictures, about $0.18) and judges and approves them itself.",
      "at": "2026-12-05T10:45:39Z"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Pictures job: made 4 pictures, QA: 12 of 13, 13 of 15, 11 of 15, 11 of 12. Spent about $0.21."
     }
    ],
    "gen": {
@@ -17012,10 +17016,95 @@
     "est": 0.18,
     "mode": "review",
     "run": {
-     "state": "running",
-     "at": "2026-12-05T10:45:54Z",
+     "state": "done",
+     "at": "2026-12-05T10:46:36Z",
      "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47511014488",
-     "n": 4
+     "made": [
+      "stage-tom-airstairs",
+      "stage-tom-porschefront",
+      "stage-tom-porscheopen",
+      "stage-tom-redcarpet"
+     ],
+     "already": [],
+     "skipped": [],
+     "failed": [],
+     "spent": 0.21,
+     "svc": {
+      "stage-tom-airstairs": "xai",
+      "stage-tom-porschefront": "xai",
+      "stage-tom-porscheopen": "xai",
+      "stage-tom-redcarpet": "xai"
+     },
+     "qa": {
+      "stage-tom-airstairs": {
+       "file": "results/stage-tom-airstairs/20261205T104606.png",
+       "yes": 12,
+       "of": 13,
+       "failed": [
+        {
+         "id": "f_paint",
+         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+         "why": "Has visible thick black outlines, not purely soft painted."
+        }
+       ]
+      },
+      "stage-tom-porschefront": {
+       "file": "results/stage-tom-porschefront/20261205T104616.png",
+       "yes": 13,
+       "of": 15,
+       "failed": [
+        {
+         "id": "f_text",
+         "q": "Is the picture free of letters, words, numbers, watermarks and signatures that the prompt does not ask for?",
+         "why": "Small Porsche badge visible on hood."
+        },
+        {
+         "id": "p9",
+         "q": "Are there no logos or badges visible on the car?",
+         "why": "Porsche badge logo on hood."
+        }
+       ]
+      },
+      "stage-tom-porscheopen": {
+       "file": "results/stage-tom-porscheopen/20261205T104621.png",
+       "yes": 11,
+       "of": 15,
+       "failed": [
+        {
+         "id": "f_paint",
+         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+         "why": "Thick black outlines visible, not smooth soft shading."
+        },
+        {
+         "id": "p1",
+         "q": "Is the black car exactly the same as in the reference picture?",
+         "why": "Car body and details differ from reference."
+        },
+        {
+         "id": "p4",
+         "q": "Is the car the same size and in the same place as in the reference?",
+         "why": "Different size and position vs reference."
+        },
+        {
+         "id": "p8",
+         "q": "Are the tinted windows, polished silver wheels, and headlights switched on exactly as in the reference?",
+         "why": "Headlights not switched on, other details differ."
+        }
+       ]
+      },
+      "stage-tom-redcarpet": {
+       "file": "results/stage-tom-redcarpet/20261205T104624.png",
+       "yes": 11,
+       "of": 12,
+       "failed": [
+        {
+         "id": "f_paint",
+         "q": "Is it a smooth hand-painted picture with soft shading and no thick black outlines, and clearly not pixel art?",
+         "why": "Appears as a digital render, not hand-painted with soft shading"
+        }
+       ]
+      }
+     }
     }
    },
    "chat": {
