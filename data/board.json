@@ -16252,12 +16252,24 @@
     ],
     "cap": 0.45,
     "done_when_made": true,
-    "want": false
+    "want": {
+     "step": "pictures",
+     "at": "2026-12-05T05:55:33Z",
+     "n": 9,
+     "est": 0.36,
+     "max": 0.36,
+     "cap": 0.45
+    }
    },
    "history": [
     {
      "d": "2026-12-04",
      "t": "Made by studiobatch1a. Tom approved the plan of batch 1 (12-04 21:49: \"Go\"): nine pictures, three per move (A, B, B talk), each an edit of Tom's anchor picture, one seed."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom approved: Make the pictures (9 jobs, about $0.36, cap $0.45).",
+     "at": "2026-12-05T05:55:33.012Z"
     }
    ]
   },
