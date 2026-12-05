@@ -85,13 +85,17 @@
     "text": "Read CLAUDE.md, then card c-radialfix2 in data/board.json (reports has Tom's notes) and engine/b3-radial.js. Fix each note, run tools/radial_test.py and tools/smoke.py, ship radialfix2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
     "opening": "\"Letters with tails are cut off\""
    },
    "history": [
     {
      "d": "2026-12-05",
      "t": "Tom (chat, 15:26): Ability names clip letter tails (Cartridae, Fliaht); two-attribute moves need the split well (Cartridge Blow: purple Racket and gold Razzle with the gold divider); Overpep toggle: slate track off, gold on, cream knob; left bracket missing on the Gamer Geek column; Back and Overpep chips should be the same height and style; Reserve Card Flex text runs into the cost block. Vibe emblems: remove the square backing card, body peach and detail navy, no cream ring, tilted 8 to 10 degrees counterclockwise and lower past the rank ribbon, soft drop shadow."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   },
@@ -18880,7 +18884,7 @@
    "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
    "title": "Radial menu: Tom's v3 mockup and cutouts",
    "first": "2026-12-05T13:00:14-08:00",
-   "last": "2026-12-05T14:57:23-08:00",
+   "last": "2026-12-05T15:27:46-08:00",
    "tags": [
     "radialmenu4",
     "radialmenu5",
@@ -18895,7 +18899,8 @@
     "c-turnhalo1",
     "c-radialmenu6",
     "c-radialmenu7",
-    "c-radialfix1"
+    "c-radialfix1",
+    "c-radialfix2"
    ]
   },
   {
@@ -23918,31 +23923,6 @@
    "cards": [
     "c-nightgreen"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDVm5HwGWr5yhmCUJy",
-   "title": "Fix: Art Library WAN fallback fails on long prompts",
-   "first": "2026-11-21T22:56:53-08:00",
-   "last": "2026-11-21T23:03:46-08:00",
-   "tags": [
-    "artwan2"
-   ],
-   "cards": [
-    "c-fix-artwan"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDC1yqbxfJTPwowGvb",
-   "title": "Fix: Make Rose's Giddyup with Tom in it",
-   "first": "2026-11-21T23:00:03-08:00",
-   "last": "2026-11-21T23:00:03-08:00",
-   "tags": [
-    "fix-pairmove1-gen-2"
-   ],
-   "cards": [
-    "c-fix-pairmove1-gen-2",
-    "t-pairmove1-gen"
-   ]
   }
  ],
  "seen": {
@@ -24094,8 +24074,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "f4039ed57c9e44259164234367e4971f9e9f57c9",
- "synced_at": "2026-12-05T22:57:38+00:00",
+ "synced": "e8efa4d8f719631d17126b47e970acd121064eba",
+ "synced_at": "2026-12-05T23:28:00+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
