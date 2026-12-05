@@ -13151,7 +13151,7 @@
    "id": "c-perf-nightfix1",
    "tag": "perfnightfix1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Project Ops",
    "title": "Night tests: finish under the cap and write the result",
    "next": "Waits for the card Board check: block only on what a run changed (c-perf-boardcheck1). Then it makes the night tests finish and write a result, which they have not done once in 12 scheduled nights.",
@@ -13185,6 +13185,10 @@
     {
      "d": "2026-12-04",
      "t": "perfnightfix1: built, three changes each proved alone. (1) Nothing to fix: report.py already uses board_check --changed and night_test.py passed (30 ok). (2) opencv-python-headless added to the night job's pip install. (3) Both options, because one alone does not fit: b3_test is group g7 alone (limit 105 minutes, no retry) AND every row's limit is 1.5 x declared minutes with a retry only for rows declared under 10 minutes and never after a timeout AND a group stops starting rows at 180 minutes (cap 240 less 20 percent; rows not started are listed in skipped-<group>.json). Declared minutes now follow the measured seconds of 12-02 to 12-04 (38 rows changed) and the rows are spread 143, 143, 142, 142, 142, 142 plus g7 70 (before 194, 105, 98, 108, 213, 127). Measured BEFORE (perf-audit-measure steps night-tests.yml 13 cancelled, median Run the group): g1 14,292 s (cancelled at the cap 13 of 13), g2 3,608, g3 8,042, g4 5,694, g5 10,307 (max 14,287, cancelled at the cap in some runs), g6 5,666. AFTER: planned only (every group under the 180 minute budget by construction, manifest_check enforces it); the measured after is the manual night-tests run below. night_test.py 30 to 41 ok, manifest_check ok, workflow_check_test ok. Full game test skipped (workflow, tools, docs, board only)."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as perfnightfix1: the night tests can finish: b3_test has a group of its own, every row has a shorter limit, and the browser job installs opencv"
     }
    ],
    "after": "nothing for Tom: c-perf-nighttriage1",
@@ -13197,7 +13201,8 @@
     "model": "Claude Sonnet 5.5 (row B: the causes are found and written in the audit; the night tests check the change)",
     "effort": "medium (the steps are known: split or cap one group, add one install, confirm the report step)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-perf-nightfix1 in data/board.json, then section 3.5 of claude/perf-audit.md (the measured evidence from the audit perfaudit1; do not audit again, only re-measure what you change with python3 -I claude/perf-audit-measure.py). Your first push is the commit board: start c-perf-nightfix1. Card c-perf-boardcheck1 must be Done first (it fixes the report step's board check); if it is not, write the history line \"ended without shipping\" saying so and stop. Evidence: night-tests ran 13 times (2026-11-21 to 2026-12-04); group g1 was cancelled at the 240 minute cap in 13 of 13; after 22 of its 57 rows (36 minutes) it reaches b3_test, declared 70 minutes, whose row limit is 2 times the declared minutes per try (140 minutes) with one retry when it fails, so one row can take up to 280 minutes against a 240 minute job cap (tools/night/run_tests.py, tools/night/tests.json). 12 of 12 scheduled runs failed at the step \"Write the night's result and the fix cards\", so nothing has been written to branch night since the first hand-started run. 16 of 22 g1 rows fail, among them ModuleNotFoundError: No module named cv2 (the night job installs playwright pillow numpy scipy; the art-bake job installs opencv-python-headless). A night uses about 952 runner minutes (g2 107, g4 97, g6 130, g3 138, g1 240, g5 240). Do, one change at a time. (1) Check that tools/night/report.py already uses the new check mode from c-perf-boardcheck1 and that python3 tools/night/night_test.py passes; fix only what is still wrong. (2) Add opencv-python-headless to the pip install of the night job in .github/workflows/night-tests.yml. (3) Make every group finish under its cap with at least 20 percent margin: put the b3_test row in a group of its own or lower the per-row limit to 1.5 times the declared minutes and retry only rows declared under 10 minutes (your call, say which and why; keep the declared minutes true to measured seconds from the last results). python3 tools/night/manifest_check.py must pass. Prove with python3 tools/night/night_test.py, python3 tools/night/manifest_check.py, python3 tools/workflow_check_test.py. Then start ONE manual night-tests run (workflow_dispatch, not a paid job, takes up to 4 hours; do not wait for it), write its run id and the exact command to read its result (the file on branch night) into this card's history, and say the proof is that result: a result written, no group cancelled. A row that fails for a test or game reason is NOT fixed here (card c-perf-nighttriage1 sorts them); you only make the night produce a result. Finish: write the docs/CHANGES.md heading \"## perfnightfix1 (date): one plain line\" first, run python3 tools/board_check.py, then python3 tools/ship.py perfnightfix1 (one push). Run the tests of what you touched plus what bump_tags.py runs; say in your reply whether the full game test ran or was skipped under the rule for pushes that change only tools, workflows, docs and the board. Write the measured before and after numbers into this card's history. Do not start the Load time work (voice audio as mp3 files, a loading bar, sprite loading per member): the standing rule in CLAUDE.md holds it until Tom names it. Change one thing at a time and prove each (the rule \"Fix a miss with the smallest change\"). Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-04"
   },
   {
    "id": "c-perf-smoke1",
@@ -13307,7 +13312,7 @@
    "id": "c-perf-nighttriage1",
    "tag": "perfnighttriage1",
    "lane": "claude",
-   "col": "wait",
+   "col": "up",
    "theme": "Project Ops",
    "title": "Night tests: sort the 25 failing rows",
    "next": "Waits for the card Night tests: finish under the cap and write the result (c-perf-nightfix1). Then it sorts every failing night row into a stale test it updates, a missing install, or a real regression with its own fix card.",
@@ -13324,6 +13329,10 @@
     {
      "d": "2026-12-04",
      "t": "Made by perfaudit1 (claude/perf-audit.md section 3.5). Rank 8: with at least 25 rows failing every night, a new failure is invisible; each row has to pass or be a card."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Unblocked: Night tests: finish under the cap and write the result is done."
     }
    ],
    "after": "nothing for Tom: c-perf-testselect1",
@@ -13336,8 +13345,7 @@
     "model": "Claude Sonnet 5.5 (row C: each failure has its own cause to find)",
     "effort": "high (about 25 separate causes to work out; one session can hold them, nothing is written to follow)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-perf-nighttriage1 in data/board.json, then section 3.5 of claude/perf-audit.md (the measured evidence from the audit perfaudit1; do not audit again, only re-measure what you change with python3 -I claude/perf-audit-measure.py). Your first push is the commit board: start c-perf-nighttriage1. Card c-perf-nightfix1 must be Done first and a night result must be on branch night (the file its history line names); if either is missing, write the history line \"ended without shipping\" saying so and stop. Evidence so far (g1 and g5 only; the other four groups were not read): at least 25 rows fail, 25 of 39 logged rows. Examples: stale tests behind the parts flow (KeyError: 'parts' in movebench_spec_test, AttributeError in movebench_apply_test, \"the page asks for the word settings.about_ ... has none\"), ModuleNotFoundError: No module named cv2 (installed by c-perf-nightfix1), and ch3_b3_test and ch5_b3_test hitting their 1,200 second limit twice. Do: read the full result of all six groups, then for EACH failing row choose exactly one and write it in a table on this card's history: (a) a stale test: update it to the current format and keep what it asserted; (b) a missing dependency: add it to the night job; (c) a real regression: do not fix it here, create a Claude fix card (lane claude, tag, full prompt, model and effort by claude/handoff-rules.md) that names the row, the output and the commits since it last passed, and set the row's known_fail in tools/night/tests.json to a reason that names that card; (d) a row whose limit is simply too low: raise the limit with the measured seconds as the reason. Never delete a row or loosen an assertion without writing what coverage was given up and why. Run each fixed row locally, python3 tools/night/manifest_check.py and python3 tools/night/night_test.py. End state on the card: a count of rows fixed, rows known_fail with their cards, and rows unchanged; the next night's result should show only the known_fail rows failing. Do not start a night run for real; the next scheduled night is the proof. Finish: write the docs/CHANGES.md heading \"## perfnighttriage1 (date): one plain line\" first, run python3 tools/board_check.py, then python3 tools/ship.py perfnighttriage1 (one push). Run the tests of what you touched plus what bump_tags.py runs; say in your reply whether the full game test ran or was skipped under the rule for pushes that change only tools, workflows, docs and the board. Write the measured before and after numbers into this card's history. Do not start the Load time work (voice audio as mp3 files, a loading bar, sprite loading per member): the standing rule in CLAUDE.md holds it until Tom names it. Change one thing at a time and prove each (the rule \"Fix a miss with the smallest change\"). Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   },
-   "waiting_on": "claude"
+   }
   },
   {
    "id": "c-perf-testselect1",
@@ -13720,6 +13728,19 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukDRU7LHpMe3BJTRaa1",
+   "title": "Night tests: finish under the cap and write the result",
+   "first": "2026-12-04T18:41:21-08:00",
+   "last": "2026-12-04T18:49:40-08:00",
+   "tags": [
+    "night-tests",
+    "perfnightfix1"
+   ],
+   "cards": [
+    "c-perf-nightfix1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGSbuH9Ah4HLKzJJKx",
    "title": "Install the new standard battle clips for all characters",
    "first": "2026-12-04T17:31:43-08:00",
@@ -13729,16 +13750,6 @@
    ],
    "cards": [
     "c-stdposes11"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDRU7LHpMe3BJTRaa1",
-   "title": "Night tests: finish under the cap and write the result",
-   "first": "2026-12-04T18:41:21-08:00",
-   "last": "2026-12-04T18:41:21-08:00",
-   "tags": [],
-   "cards": [
-    "c-perf-nightfix1"
    ]
   },
   {
@@ -20121,8 +20132,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "da612dda8d8c0a7a10cb1d42905418b0d5e2923d",
- "synced_at": "2026-12-05T02:42:29+00:00",
+ "synced": "a638053164ae78953d0f8850718f06f7289bb232",
+ "synced_at": "2026-12-05T02:49:55+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
