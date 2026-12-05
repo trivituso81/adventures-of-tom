@@ -14710,7 +14710,7 @@
    "fyi": true,
    "created": "2026-12-04",
    "changed": "2026-12-04",
-   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says guardtom1 or a later name. Start a test fight and choose DEFEND for Amy, Boppy, Deedee, Grace, Justin, Olivia, Rose and TNB (ADMIN > Battle Guide > Animations > the person > Guard plays it too). Look at: the person rises from standing into the guard, the fists stay up and breathe while guarding, and when the guard ends the animator's own lowering plays and they go back to standing; no beige patch on the ground. Then tap All good, or Something is wrong and say who. Also check: pressing Guard goes straight from standing into the guard, with no give or cast pose first, and Rose's guard shows (it was blank on a phone with old pictures cached). Tom's guard is now the animator's boxing guard like the others (his arms-crossed upload is replaced).",
+   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says guardtom2 or a later name. Start a test fight and choose DEFEND for Amy, Boppy, Deedee, Grace, Justin, Olivia, Rose and TNB (ADMIN > Battle Guide > Animations > the person > Guard plays it too). Look at: the person rises from standing into the guard, the fists stay up and breathe while guarding, and when the guard ends the animator's own lowering plays and they go back to standing; no beige patch on the ground. Then tap All good, or Something is wrong and say who. Also check: pressing Guard goes straight from standing into the guard, with no give or cast pose first, and Rose's guard shows (it was blank on a phone with old pictures cached). Tom's guard is back to his own arms-crossed upload (the cleaned animator version distorted him and was undone in guardtom2); a fresh Tom guard is card c-guardfresh1.",
    "history": [
     {
      "d": "2026-12-04",
@@ -14731,6 +14731,10 @@
     {
      "d": "2026-12-04",
      "t": "Tom (23:03, incognito): \"its not cached im in an icognito browser and it still shows the old guard\". It was his arms-crossed upload; he wanted the animator's Tom clips. Baked those in guardtom1 with the beige patch removed by colour."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom (23:19, screenshot): \"he has been severly distorted from the artifact removal. we need to undo all of this and just create fresh animations if thats what you need. and i want to do this in a new chat\". guardtom2 puts his own upload back; the other eight guards were never cleaned and are unchanged."
     }
    ]
   },
@@ -17785,6 +17789,10 @@
     {
      "d": "2026-12-04",
      "t": "Shipped as guardtom1: Tom's guard is the animator's boxing guard, like everyone else's"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Undone by guardtom2: the colour cleanup distorted Tom."
     }
    ],
    "prompt": {
@@ -17922,6 +17930,39 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "c-guardfresh1",
+   "tag": "guardfresh1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "title": "Fresh Tom guard animation, no ground shadow",
+   "blocks": [],
+   "next": "Open a new conversation in the Little Elsewhere Project and paste the prompt (Copy prompt on this card). It writes the animator message and a Tom card.",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": ""
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Tom: \"we need to undo all of this and just create fresh animations ... i want to do this in a new chat\""
+    }
+   ],
+   "prompt": {
+    "what": "Make a fresh Tom guard (rise and lower) with no ground shadow; no cleanup of pixels.",
+    "before": [
+     "Open a NEW conversation in the Little Elsewhere Project and paste the prompt below."
+    ],
+    "model": "Claude Opus 5.5",
+    "effort": "medium (known steps, frames judged by eye)",
+    "text": "Read CLAUDE.md, claude/animation-studio.md (the whole file) and the history of cards c-guardclips, c-guardclips2, c-guardrise1, c-guardtom1 in data/board.json. Your first push is the commit board: start c-guardfresh1. Facts: Tom's guard in the game is his own arms-crossed upload (art/raw/clips/own-tom-guard-t1.mp4). The animator's Tom rise and lower clips (a boxing stance like the other eight) had a beige ground patch between the feet; two shape-based cleanups failed and a colour cleanup distorted Tom (shoes and outline eaten), so it was undone in guardtom2. Rule from Tom (12-04 23:19): never remove artifacts by cutting pixels; make a fresh animation instead. Do: (1) write the animator message for ONE fresh Tom guard rise clip and ONE guard lower clip in the Animation Studio method (pictures first, then clips): same Tom picture as the other eight use (art/raw/studio/guard/ has their start and pose pictures; if Tom's start and pose pictures are missing, make them the way guardpics1 made the others), the message must say in words: no ground shadow, no contact shadow, no floor patch, no cast shadow under or between the feet, flat #FF00FF background, feet planted, 24 fps, 56 pictures, 720x1280 (names tom-guard-rise and tom-guard-lower). Put the message on a new Tom card (ask setup) that blocks a new Claude card for the bake, with the exact words for Tom to paste in the fal chat. (2) Do NOT bake anything until the clips are in and you have looked at the feet of every frame (crop and enlarge) and found no patch; if a patch is there, do not clean it: say so and ask for a redo. When clean, bake as the other eight were (rise clip, pose loop, lower clip joined at the best matching pair of pictures; see CHANGES guardclips2) with bake_clip.py --kind guard --key soft, then python3 -I tools/guardrise_test.py, python3 -I tools/video_only_test.py, python3 tools/smoke.py, python3 tools/ship.py guardfresh1. Tell Tom with the two-line handoff and card links. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end",
+   "done": "2026-12-04"
   }
  ],
  "sessions": [
