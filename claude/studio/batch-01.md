@@ -136,6 +136,10 @@ Looked at (3x face crops against the anchor and the pilot's pictures):
 
 Cause found: the plan's words "eyes looking straight ahead" and "chin lifted a little" read as "at the camera" for 7 of the 9 pictures (the pilot's B kept the head turned left). sds-A, with no head words, kept the anchor's head angle.
 
+### Step 2b: faces remade (Tom 12-04 22:12)
+
+Tom passed the nine pictures at 22:08 ("go"), filed them, wrote clip jobs 10 to 16 and the clips card; at 22:12, before any clip tap: "im just a little worried he doesnt look smug enough. his face looks so unexpressive in most of these". Faces belong to the pictures (section 3), so the clips card was retired unpaid and the nine pictures are remade as jobs 17 to 25 (names end -t2, the first nine stay in the repo until Tom picks). One change: the expression words are now "a smug look: one eyebrow raised, eyes half-lidded, the corner of his mouth pulled up in a closed-lip smirk" (fcx-A, with the fist over the mouth: half-lidded eyes, one eyebrow raised, lips closed). The old "brows level", "lips closed in a straight line" and "eyes open" are gone; the head words ("chin lifted a little", "looking straight ahead") are kept so the head angle can be compared. The three talk pictures keep their words (mouth only). Clip jobs 10 to 16 now point at the -t2 pictures. $0.36 planned, cap $0.45.
+
 ## 3. What was learned
 
 (at the hand-off)

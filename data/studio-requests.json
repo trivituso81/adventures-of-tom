@@ -175,7 +175,7 @@
       "repo": "art/raw/stage/studio-tom-idle-grey.png"
      },
      "last": {
-      "repo": "art/raw/stage/studio-tom-sds-A.png"
+      "repo": "art/raw/stage/studio-tom-sds-A-t2.png"
      },
      "duration": 1.5,
      "seed": 1,
@@ -189,10 +189,10 @@
      "name": "studio-tom-sds-slide",
      "rev": 1,
      "first": {
-      "repo": "art/raw/stage/studio-tom-sds-A.png"
+      "repo": "art/raw/stage/studio-tom-sds-A-t2.png"
      },
      "last": {
-      "repo": "art/raw/stage/studio-tom-sds-B.png"
+      "repo": "art/raw/stage/studio-tom-sds-B-t2.png"
      },
      "duration": 1.5,
      "seed": 1,
@@ -209,7 +209,7 @@
       "repo": "art/raw/stage/studio-tom-idle-grey.png"
      },
      "last": {
-      "repo": "art/raw/stage/studio-tom-fcx-A.png"
+      "repo": "art/raw/stage/studio-tom-fcx-A-t2.png"
      },
      "duration": 1.5,
      "seed": 1,
@@ -223,10 +223,10 @@
      "name": "studio-tom-fcx-cross",
      "rev": 1,
      "first": {
-      "repo": "art/raw/stage/studio-tom-fcx-A.png"
+      "repo": "art/raw/stage/studio-tom-fcx-A-t2.png"
      },
      "last": {
-      "repo": "art/raw/stage/studio-tom-fcx-B.png"
+      "repo": "art/raw/stage/studio-tom-fcx-B-t2.png"
      },
      "duration": 1.5,
      "seed": 1,
@@ -240,7 +240,7 @@
      "name": "studio-tom-fcx-settle",
      "rev": 1,
      "first": {
-      "repo": "art/raw/stage/studio-tom-fcx-B.png"
+      "repo": "art/raw/stage/studio-tom-fcx-B-t2.png"
      },
      "last": {
       "repo": "art/raw/stage/studio-tom-idle-grey.png"
@@ -257,10 +257,10 @@
      "name": "studio-tom-mmt-out",
      "rev": 1,
      "first": {
-      "repo": "art/raw/stage/studio-tom-mmt-A.png"
+      "repo": "art/raw/stage/studio-tom-mmt-A-t2.png"
      },
      "last": {
-      "repo": "art/raw/stage/studio-tom-mmt-B.png"
+      "repo": "art/raw/stage/studio-tom-mmt-B-t2.png"
      },
      "duration": 1.5,
      "seed": 1,
@@ -274,16 +274,151 @@
      "name": "studio-tom-mmt-lower",
      "rev": 1,
      "first": {
-      "repo": "art/raw/stage/studio-tom-mmt-B.png"
+      "repo": "art/raw/stage/studio-tom-mmt-B-t2.png"
      },
      "last": {
-      "repo": "art/raw/stage/studio-tom-mmt-A.png"
+      "repo": "art/raw/stage/studio-tom-mmt-A-t2.png"
      },
      "duration": 1.5,
      "seed": 1,
      "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 0.9 s: the forward arm lowers his hand from his face to hang at his side. 0.9 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
      "est": 0.12,
      "max": 0.18
+    },
+    {
+     "n": 17,
+     "step": "pictures",
+     "name": "studio-tom-sds-A-t2",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Both arms stretched out wide to his sides at chest height, elbows slightly bent, palms forward toward the left edge, fingers together, hands empty. His face has a smug look: one eyebrow raised, eyes half-lidded, the corner of his mouth pulled up in a closed-lip smirk. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 18,
+     "step": "pictures",
+     "name": "studio-tom-sds-B-t2",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 17
+      }
+     ],
+     "seed": 1,
+     "prompt": "Both hands pressed flat together in front of his chest, fingers up, elbows bent close to his body. Head tipped forward a little in a small nod. His face has a smug look: one eyebrow raised, eyes half-lidded, the corner of his mouth pulled up in a closed-lip smirk. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 19,
+     "step": "pictures",
+     "name": "studio-tom-sds-Atalk-t2",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 17
+      }
+     ],
+     "seed": 1,
+     "prompt": "Mouth open in a relaxed oval, as if mid-word. Nothing else. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 20,
+     "step": "pictures",
+     "name": "studio-tom-fcx-A-t2",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "The forward arm, the one without the wristwatch, raised with the hand in a loose fist just in front of his mouth, elbow bent. The wristwatch arm hangs at his side. Chin lifted a little. His eyes are half-lidded looking straight ahead, one eyebrow raised, lips closed. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 21,
+     "step": "pictures",
+     "name": "studio-tom-fcx-B-t2",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 20
+      }
+     ],
+     "seed": 1,
+     "prompt": "Both forearms crossed in front of his chest in an X, fists near the opposite shoulders. Chin lifted a little. His face has a smug look: one eyebrow raised, eyes half-lidded, the corner of his mouth pulled up in a closed-lip smirk. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 22,
+     "step": "pictures",
+     "name": "studio-tom-fcx-Btalk-t2",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 21
+      }
+     ],
+     "seed": 1,
+     "prompt": "Mouth open in a relaxed oval, as if mid-word. Nothing else. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 23,
+     "step": "pictures",
+     "name": "studio-tom-mmt-A-t2",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Dark aviator sunglasses on his face. Both arms hang relaxed at his sides. Chin lifted a little. His face has a smug look: one eyebrow raised, eyes half-lidded, the corner of his mouth pulled up in a closed-lip smirk, one eyebrow raised above the aviators. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 24,
+     "step": "pictures",
+     "name": "studio-tom-mmt-B-t2",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 23
+      }
+     ],
+     "seed": 1,
+     "prompt": "The forward arm, the one without the wristwatch, raised with one finger on the bridge of the aviators, as if pushing them up. The wristwatch arm hangs at his side. Chin lifted a little. His face has a smug look: one eyebrow raised, eyes half-lidded, the corner of his mouth pulled up in a closed-lip smirk. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 25,
+     "step": "pictures",
+     "name": "studio-tom-mmt-Btalk-t2",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 24
+      }
+     ],
+     "seed": 1,
+     "prompt": "Mouth open in a relaxed oval, as if mid-word. Nothing else. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
     }
    ]
   }

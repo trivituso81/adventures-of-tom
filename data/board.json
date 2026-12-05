@@ -14777,7 +14777,7 @@
     "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
     "opening": "pasted by Tom from the board"
    },
-   "after": "t-studiobatch1clips",
+   "after": "t-studiobatch1face",
    "prompt": {
     "what": "Makes the three remaining Frequent Flier moves of batch 1 by the studio steps through the API: plan page, pictures, clips, matte, hand-off. Tom approves the plan and taps one button per step.",
     "before": [
@@ -14824,6 +14824,10 @@
     {
      "d": "2026-12-04",
      "t": "Part shipped as studiobatch1c: batch 1's nine pictures are filed and its seven clips are ready to make from one board button"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom (22:12): the faces are not smug enough. Clips card t-studiobatch1clips retired before any tap; nine pictures remade with a smug look (jobs 17 to 25, names end -t2); clip jobs 10 to 16 now point at the -t2 pictures. New Tom card t-studiobatch1face; the clips card comes back after he passes the new pictures."
     }
    ]
   },
@@ -16644,6 +16648,45 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "t-studiobatch1face",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "title": "Batch 1 faces: remake Tom's 9 pictures with a smug look",
+   "next": "Tap the one button on this card, 'About $0.36: Make the pictures (9 pictures)', then tap it again to confirm (at most $0.45). The studio-gen Action makes nine new pictures in a few minutes (the first nine stay as they are) and closes this card by itself, then c-studiobatch1 checks them and sends you a new contact sheet. Nothing to copy or paste.",
+   "steps": [
+    "Open this card on the board and find the button 'About $0.36: Make the pictures (9 pictures)'.",
+    "Tap it once. It changes to 'Tap again to confirm: about $0.36, at most $0.45'.",
+    "Tap it again within 4 seconds. The button says 'Asked. Waiting for the job to start...' and then 'Making...'.",
+    "Nothing more. When the nine pictures are made this card closes by itself and c-studiobatch1 gets them checked."
+   ],
+   "blocks": [
+    "c-studiobatch1"
+   ],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "Tap Make the pictures on the card, twice"
+   },
+   "studio": {
+    "batch": "batch-01",
+    "steps": [
+     "pictures"
+    ],
+    "cap": 0.45,
+    "done_when_made": true,
+    "want": false
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Made by studiobatch1d. Tom (12-04 22:12): \"im just a little worried he doesnt look smug enough. his face looks so unexpressive in most of these\". The clips were not made yet, so the faces are remade first: the same nine pictures with one change, a smug look (one eyebrow raised, half-lidded eyes, a closed-lip smirk). Names end -t2; the first nine stay in the repo until Tom picks."
+    }
+   ]
   }
  ],
  "sessions": [
