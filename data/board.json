@@ -17158,7 +17158,7 @@
    "id": "c-idlerate1",
    "tag": "idlerate1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Make every character breathe and blink at the same rate",
@@ -17166,10 +17166,10 @@
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-04",
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukCiupgWdvm6ZRHvL5F",
-    "opening": "\"I need to start a routine that's going to look through each character and make sure that the breathing rate is what I want it to be, and that the blinking rate is what it's going to be.\""
+    "url": "",
+    "opening": "pasted by Tom from the board"
    },
    "history": [
     {
@@ -17179,6 +17179,11 @@
     {
      "d": "2026-12-05",
      "t": "Tom (22:40): \"i dont even have an example i like so can we just [use] best practice in modern video games\". Card t-idlerate1-pick removed; targets written into the prompt."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom copied the prompt to paste it into a new conversation.",
+     "at": "2026-12-05T06:41:21.195Z"
     }
    ],
    "prompt": {
