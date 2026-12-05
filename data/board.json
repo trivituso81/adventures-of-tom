@@ -9863,8 +9863,8 @@
    "lane": "claude",
    "col": "up",
    "theme": "Voice Clips",
-   "count": 10,
-   "title": "Merge 10 new voice takes",
+   "count": 12,
+   "title": "Merge 12 new voice takes",
    "next": "New voice takes were saved on branch takes. Merge them into the game.",
    "prompt": {
     "what": "Merges the voice takes you recorded on your phone.",
@@ -9899,11 +9899,15 @@
     {
      "d": "2026-12-04",
      "t": "2 more take file(s) arrived."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "2 more take file(s) arrived."
     }
    ],
    "blocks": [],
    "created": "2026-12-02",
-   "changed": "2026-12-04"
+   "changed": "2026-12-05"
   },
   {
    "id": "c-battlespec12a",
@@ -23718,11 +23722,13 @@
    "takes/20261205T061415-oe3/part-001.json",
    "takes/20261205T061415-oe3/state.json",
    "takes/20261205T061728-mlw/part-001.json",
-   "takes/20261205T061728-mlw/state.json"
+   "takes/20261205T061728-mlw/state.json",
+   "takes/20261205T190611-53h/part-001.json",
+   "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "1fc2de25ae7e477ba045fc86060657ab0e997ae3",
- "synced_at": "2026-12-05T19:03:59+00:00",
+ "synced": "5ade25051300748100a9870a70cd40af9adbb7c1",
+ "synced_at": "2026-12-05T19:09:51+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
