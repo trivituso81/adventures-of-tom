@@ -16371,6 +16371,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukEe6umq8XDU4UjxT2e",
+   "title": "Wire Tom's Suite Door Slide (7 s)",
+   "first": "2026-12-04T23:25:28-08:00",
+   "last": "2026-12-05T00:24:26-08:00",
+   "tags": [
+    "suitedoor1a"
+   ],
+   "cards": [
+    "c-suitedoor1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDfCcfyJRKHJh8Vi4C",
    "title": "Check and bake Tom's fresh guard",
    "first": "2026-12-05T00:08:03-08:00",
@@ -16494,16 +16506,6 @@
     "b-board-tomguard",
     "c-guardtom1",
     "b-guardtom2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEe6umq8XDU4UjxT2e",
-   "title": "Wire Tom's Suite Door Slide (7 s)",
-   "first": "2026-12-04T23:25:28-08:00",
-   "last": "2026-12-04T23:25:28-08:00",
-   "tags": [],
-   "cards": [
-    "c-suitedoor1"
    ]
   },
   {
@@ -22769,8 +22771,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "45983dc14c30db84231cbf25e274d15b90e5e75f",
- "synced_at": "2026-12-05T08:23:26+00:00",
+ "synced": "36c4b6f912cfb6f12a527f0edf187bb455f0e571",
+ "synced_at": "2026-12-05T08:24:48+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
