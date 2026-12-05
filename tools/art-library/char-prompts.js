@@ -859,10 +859,10 @@ const ABILITIES = {
 };
 
 // Pronoun in the shared header's last line (Tom's entries keep "he").
-const PRONOUN = { grace: 'she', rose: 'she', deedee: 'she', nara: 'she', olivia: 'she' };
+const PRONOUN = { grace: 'she', rose: 'she', deedee: 'she', nara: 'she', olivia: 'she', ilan: 'he' };
 // Nara is a dog: no hands, no clothes (appended to her sheets only).
 const DOGNOTE = { nara: 'The character is a dog. She has paws, not hands, and wears nothing unless the pictures show it. Nothing is held except in her mouth.' };
-const GROUP = { tom: 'Tom', grace: 'Grace', rose: 'Rose', deedee: 'Deedee', tnb: 'TNB', nara: 'Nara', boppy: 'Boppy', olivia: 'Olivia', justin: 'Justin' };
+const GROUP = { tom: 'Tom', grace: 'Grace', rose: 'Rose', deedee: 'Deedee', tnb: 'TNB', nara: 'Nara', boppy: 'Boppy', olivia: 'Olivia', justin: 'Justin', ilan: 'Ilan' };
 const entries = [];
 for (const id of Object.keys(ABILITIES)) {
   const who = GROUP[id], hero = R + id + '-hero-ref-v1.png', walk = R + id + '-walk-sheet-v1.png';

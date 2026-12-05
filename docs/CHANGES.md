@@ -1,3 +1,14 @@
+## ilanhero1 (2026-12-04): Ilan's hero painting and walking sheet are ready to generate in the Art Library
+
+Card c-ilan-heroprompts. Two Characters entries in group Ilan, copied from Michael's two entries; no photos (Tom 12-04 19:19: "no photos needed").
+
+- **ilan-hero** (ar 2:3, ref `art/raw/studio/guard/ilan-start.png`, his approved look and the first frame of his std-ilan clips): Michael's hero prompt with only the photo lines changed to "the attached picture" (new file `tools/art-library/prompts/char-hero-from-picture.txt`); nothing the picture already shows is described. No photo slots.
+- **ilan-walking-sheet** (ar 1:1, ref `art/raw/characters/ilan-hero-ref-v1.png`, written by the hero's approval): Tom's walk prompt (`walk-prompt.js`) word for word, the same text as Michael's. It keeps "viewer's left/right" and the profile facing the left edge: they name sides of the picture, not hands, and Tom made it the one walk prompt for everyone.
+- **Head:** adult wording kept (the shared "about one third" caricature head, which his picture already has). The 0.21 to 0.22 head share is set at the walk bake by docs/CHARACTER_PIPELINE.md section 7, not by the prompt.
+- **Mirrored in the builders:** `hero-prompts.js` (FROM_PICTURE), `walk-sheet-prompts.js`, `groups.js` PEOPLE, `char-prompts.js` GROUP and PRONOUN (he).
+- **Checks:** entries 1218 to 1220 (Characters 436 to 438), every other entry byte for byte the same; `node tools/art-library/validate.js` shows only the old deedee-hero note that is already on main; `python3 tools/hidebf_test.py` FAILS []; `python3 tools/board_check.py` ok. No Characters EXPECT count exists in the Art Library tests (hidebf counts the tab from the file). No game file changed, so the full game test was skipped (Battle Guide and docs rule). No paid job ran.
+- **Cost:** each Generate is about $0.05 ($0.04 a picture plus $0.01 for the one reference). Next: Tom's card t-ilan-heroart.
+
 ## ilankit1 (2026-12-04): Ilan's kit is designed and approved: Brain Doc, Red-Eye Pro and Future Pilot, 18 moves
 
 Card c-ilan-kit. Designed with Tom one step at a time: the three Vibes (19:36 "ok proceed"), then all 18 moves in one table at his ask, two corrections ("Ilan doesnt work with humans he's only worked in labs with rats"; "his first vibe is too rat heavy"), approved at 19:50 ("ok approved").

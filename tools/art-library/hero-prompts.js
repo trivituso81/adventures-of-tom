@@ -12,4 +12,13 @@ const entries = Object.keys(WHO).map(id => ({
   ar: '2:3', refs: [], prompt,
   own: [{ slot: id + '-hero-photo1', label: 'Full body photo 1', at: 0 }, { slot: id + '-hero-photo2', label: 'Full body photo 2', at: 1 }, { slot: id + '-hero-photo3', label: 'Face close-up', at: 2 }]
 }));
+// ilanhero1 (Tom 2026-12-04: "no photos needed"): characters with no photos are painted from their approved look instead
+// (the first frame of their standard clips). Same entry shape as the others; the prompt is prompts/char-hero-from-picture.txt
+// (the photo prompt with only the photo lines changed), the picture is the one reference and there are no photo slots.
+const FROM_PICTURE = { ilan: ['Ilan', 'art/raw/studio/guard/ilan-start.png'] };
+const fromPicture = fs.readFileSync(path.join(__dirname, 'prompts', 'char-hero-from-picture.txt'), 'utf8').trim();
+for (const [id, [who, ref]] of Object.entries(FROM_PICTURE)) {
+  WHO[id] = who;
+  entries.push({ id: id + '-hero', tab: 'Characters', title: who + ' hero painting: one full-body pose (the reference for every other picture of ' + who + ')', ar: '2:3', refs: [ref], prompt: fromPicture });
+}
 module.exports = { entries, WHO };

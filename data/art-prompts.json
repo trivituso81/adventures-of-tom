@@ -9085,6 +9085,34 @@
    ]
   },
   {
+   "id": "ilan-hero",
+   "tab": "Characters",
+   "title": "Ilan hero painting: one full-body pose (the reference for every other picture of Ilan)",
+   "ar": "2:3",
+   "refs": [
+    "art/raw/studio/guard/ilan-start.png"
+   ],
+   "prompt": "Draw the character in the attached picture as one hero painting: a single full-body character picture. This picture becomes the reference for every other picture of this person in the game, so the likeness and the details matter more than anything else.\n\nART STYLE\n- A whimsical storybook illustration of a real person, shown full body, painted by hand in a rich, dense, jewel-toned style with visible painted texture and fine, detailed brushwork. Gently simplified shapes. Slightly stylized features that keep a clear likeness. Clothing prints and patterns are drawn in clear detail so every motif is readable.\n- Caricature proportions: an oversized head about one third of the full body height, a slim body, small hands and small feet, large expressive eyes and a warm, slightly exaggerated expression. The face keeps a clear likeness of the person in the attached picture.\n- Warm golden light from the upper left, a soft warm glow, a gentle rim light, deep saturated colors with rich contrast and fine surface texture.\n- Clean, crisp edges with fine detail. No thick or black outlines.\n- NOT pixel art, NOT retro game art, NOT photorealistic, NOT a 3D render, NOT anime, NOT flat cartoon shading. No pixelation, no dithering, no limited color palette.\n\nPICTURE FIDELITY\n- The attached picture shows the person, already painted in this art style. Copy him exactly and paint him again at higher detail.\n- The FACE must be a faithful likeness of the face in the picture: the exact face shape, jawline, cheeks, forehead, nose shape and size, lip shape, smile and teeth, eyebrows (shape, thickness, spacing), eye shape, eye color and eye spacing, freckles, moles, dimples, skin tone, and any glasses or facial hair. Do not beautify, slim, age up or age down the face, and do not turn it into a generic face.\n- The HAIR must match the picture exactly: color (including any highlights, roots or gray), length, parting, volume, texture and how it falls.\n- The BODY must match the picture: height impression, build, shoulder width, arm and leg proportions, posture.\n- The OUTFIT, shoes, jewelry and accessories must match the picture exactly: every color, print, pattern, trim, seam, button and logo. Do not simplify or invent clothing details.\n- If something is not visible in the picture (the back of the outfit, the shoes), extend it plausibly and consistently with what is visible. Never invent a new accessory, hairstyle or color.\n\nTHE PICTURE (strict)\n- One single image with one character and no grid. Portrait orientation, the biggest size you can make.\n- Full body from the top of the head to the feet, all inside the frame with a little space around. Standing neutral and relaxed, the body turned a little (three-quarter) toward the viewer, a warm natural smile, the face clear and readable, hands empty and relaxed at the sides, both feet flat and fully visible.\n- This is the highest-detail picture of the set: hair strands, skin, fabric prints and shoes all painted with care.\n- Background: one flat solid pure magenta #FF00FF filling the whole image. No magenta anywhere on the character. No magenta glow, tint or fringe on edges or hair. No ground shadow, no props, no other people, no text, no border.\n- Family friendly for ages 6 and up.",
+   "group": "Ilan",
+   "status": "draft",
+   "versions": [],
+   "rejects": []
+  },
+  {
+   "id": "ilan-walking-sheet",
+   "tab": "Characters",
+   "title": "Ilan walking sheet 3 x 3 (walk prompt; copies the hero painting)",
+   "ar": "1:1",
+   "refs": [
+    "art/raw/characters/ilan-hero-ref-v1.png"
+   ],
+   "prompt": "Copy the style, physical features including colors and proportions EXACTLY the same as the attached picture, create 9 poses as below against a #FF00FF background\n\nRow 1, body and face pointed straight at the viewer:\n1. Standing still. Feet together, both flat on the ground. Arms hanging straight at the sides. A calm easy smile.\n2. Walking toward the viewer. The foot on the viewer's left steps forward, toward the viewer. The foot on the viewer's right stays back. The arm on the viewer's right swings forward. The arm on the viewer's left swings back.\n3. Walking toward the viewer. The foot on the viewer's right steps forward, toward the viewer. The foot on the viewer's left stays back. The arm on the viewer's left swings forward. The arm on the viewer's right swings back.\n\nRow 2, body pointed straight away from the viewer, only the back of the head and body visible, no face. The full hair and the back of the outfit are visible:\n4. Standing still. Feet together, both flat on the ground. Arms hanging straight at the sides.\n5. Walking away from the viewer. The foot on the viewer's left steps forward, away from the viewer. The foot on the viewer's right stays back. The arm on the viewer's right swings forward. The arm on the viewer's left swings back.\n6. Walking away from the viewer. The foot on the viewer's right steps forward, away from the viewer. The foot on the viewer's left stays back. The arm on the viewer's left swings forward. The arm on the viewer's right swings back.\n\nRow 3, a full side view, the body turned 90 degrees so the figure faces the left edge of the picture in all three cells, only one eye visible:\n7. Standing still. Feet together, both flat on the ground. Arms hanging straight at the sides.\n8. Mid-stride. The leg nearest the viewer reaches forward with the heel touching the ground and the toes up. The leg farthest from the viewer is behind, with only the toes touching the ground and the heel lifted. The arm nearest the viewer swings back. The arm farthest from the viewer swings forward.\n9. Legs passing. The leg nearest the viewer is straight under the body with the foot flat on the ground. The leg farthest from the viewer is lifted beside it, knee bent, foot off the ground. The body is a little higher. The arm nearest the viewer swings forward. The arm farthest from the viewer swings back.",
+   "group": "Ilan",
+   "status": "draft",
+   "versions": [],
+   "rejects": []
+  },
+  {
    "status": "approved",
    "versions": [
     {

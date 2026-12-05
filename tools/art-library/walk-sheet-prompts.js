@@ -6,7 +6,7 @@
 const R = 'art/raw/characters/';
 // id, display name (he/she no longer used by the prompt)
 const PEOPLE = [['tom', 'Tom', 'he'], ['tnb', 'TNB', 'he'], ['grace', 'Grace', 'she'], ['rose', 'Rose', 'she'], ['amy', 'Amy', 'she'],
-  ['justin', 'Justin', 'he'], ['deedee', 'Deedee', 'she'], ['boppy', 'Boppy', 'he'], ['olivia', 'Olivia', 'she'], ['michael', 'Michael', 'he'], ['ellie', 'Aunt Ellie', 'she']];
+  ['justin', 'Justin', 'he'], ['deedee', 'Deedee', 'she'], ['boppy', 'Boppy', 'he'], ['olivia', 'Olivia', 'she'], ['michael', 'Michael', 'he'], ['ellie', 'Aunt Ellie', 'she'], ['ilan', 'Ilan', 'he']];
 const sheet = () => require('./walk-prompt.js').PROMPT;   // Tom's one walk prompt (walk-prompt.js); the hero painting is the only attachment
 
 // Nara is a dog: her own wording, four legs, no person's sheet involved.

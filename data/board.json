@@ -14388,7 +14388,7 @@
    "theme": "Characters",
    "night": false,
    "title": "Write Ilan's hero and walk prompts in the Art Library",
-   "next": "Opus 5.5 medium, in a new conversation. Adds the Art Library entries ilan-hero and ilan-walking-sheet (copied from Michael's two entries, no photos: his reference is art/raw/studio/guard/ilan-start.png), so you can generate them on card t-ilan-heroart.",
+   "next": "Shipped as ilanhero1: the Art Library entries ilan-hero (painted from art/raw/studio/guard/ilan-start.png, no photos) and ilan-walking-sheet (Tom's walk prompt, unchanged) are in group Ilan. Next: Tom generates and approves them on card t-ilan-heroart.",
    "blocks": [
     "t-ilan-heroart"
    ],
@@ -14407,6 +14407,10 @@
     {
      "d": "2026-12-04",
      "t": "Started: this conversation claimed the card."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Done in ilanhero1: two entries added (1218 to 1220, Characters 436 to 438, no other entry changed). The hero prompt is Michael's with only the photo lines changed to the attached picture; the walk prompt is Tom's walk prompt word for word (it keeps \"viewer's left/right\" and the left-edge profile, which name sides of the picture, not hands). Builders mirrored: hero-prompts.js, walk-sheet-prompts.js, groups.js, char-prompts.js GROUP and PRONOUN."
     }
    ],
    "prompt": {
@@ -14422,12 +14426,11 @@
   {
    "id": "t-ilan-heroart",
    "lane": "tom",
-   "col": "wait",
-   "waiting_on": "claude",
+   "col": "up",
    "theme": "Characters",
    "ask": "pictures",
    "title": "Make Ilan's hero painting and walking sheet",
-   "next": "Starts when card c-ilan-heroprompts has added the two entries. ADMIN > ART LIBRARY > Characters, group Ilan: press Generate on Ilan hero painting and Approve the one you like; then press Generate on Ilan walking sheet (it copies the approved hero) and Approve it. That unblocks Ilan's install (card c-ilan-install).",
+   "next": "ADMIN > ART LIBRARY > Characters, group Ilan: press Generate on Ilan hero painting (about $0.05) and Approve the one you like; then press Generate on Ilan walking sheet (about $0.05; it copies the approved hero) and Approve it. That unblocks Ilan's install (card c-ilan-install).",
    "blocks": [
     "c-ilan-install"
    ],
@@ -14447,6 +14450,10 @@
     {
      "d": "2026-12-04",
      "t": "Created by c-ilan-kit: the install needs his walk sheet, hero picture and portrait, and none exists yet (no photos needed, Tom 12-04 19:19)."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Ready: card c-ilan-heroprompts (build ilanhero1) added the entries ilan-hero and ilan-walking-sheet. Each Generate costs about $0.05 ($0.04 a picture plus $0.01 for the one reference)."
     }
    ]
   },
