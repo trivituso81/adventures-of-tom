@@ -14109,9 +14109,45 @@
      "t": "Tom: \"i didnt like most of the guards so i had the animator redo all of them. clean up the beige artifacts.\" Claude ended without shipping: three automatic cleanups of the beige ground smear (flood from the magenta, thin-part removal, outline-protected) each removed the smear on dark or saturated shoes (Justin, Bobby, Amy, Ilan, TNB) but cut into the pale shoes (Grace, Rose, Deedee, Olivia, partly Boppy). Nothing baked, nothing in the game."
     }
    ]
+  },
+  {
+   "id": "b-board-guardnoshadow",
+   "tag": "board-guardnoshadow",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-04",
+   "theme": "Battle Animations",
+   "title": "board only, a card to ask the animator for guard clips with no ground shadow",
+   "next": "Done: board only, a card to ask the animator for guard clips with no ground shadow",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as board-guardnoshadow. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04"
   }
  ],
  "sessions": [
+  {
+   "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
+   "title": "Put Tom's own Defend video in the game and remove the old Wan Tom videos",
+   "first": "2026-12-04T17:35:16-08:00",
+   "last": "2026-12-04T19:15:12-08:00",
+   "tags": [
+    "tomguardown1",
+    "board-guardnoshadow"
+   ],
+   "cards": [
+    "c-tomguardown1"
+   ]
+  },
   {
    "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
    "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
@@ -14295,18 +14331,6 @@
     "t-reservecardplay",
     "c-animstudio2",
     "c-studiopilot1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
-   "title": "Put Tom's own Defend video in the game and remove the old Wan Tom videos",
-   "first": "2026-12-04T17:35:16-08:00",
-   "last": "2026-12-04T17:35:16-08:00",
-   "tags": [
-    "tomguardown1"
-   ],
-   "cards": [
-    "c-tomguardown1"
    ]
   },
   {
@@ -20485,8 +20509,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "fa46bcbffbd85a4a57537d6c36de0862dd660c5b",
- "synced_at": "2026-12-05T03:14:19+00:00",
+ "synced": "7763ed178694867b2a01101de1de41d82ae61a57",
+ "synced_at": "2026-12-05T03:16:20+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
