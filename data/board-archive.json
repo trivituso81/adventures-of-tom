@@ -15951,6 +15951,601 @@
      "t": "Retired by partsflow1: the old way of making a move (one pipeline job per clip, automatic re-rolls) is replaced by the Build tab of the Move Workbench (claude/parts-flow-plan.md). Don't Tell Mom is remade part by part in the Build tab."
     }
    ]
+  },
+  {
+   "id": "b-sfx-3",
+   "title": "ElevenLabs sound effects made: whoopeeFart",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "sfx-3",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as sfx-3. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-sfx-4",
+   "title": "ElevenLabs sound effects made: raspberry",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "sfx-4",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as sfx-4. Added by board-sync because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "b-vlmerge3",
+   "title": "Seven kept voice takes merged into the game: Deedee's two apple muffin lines and five Rose battle lines.",
+   "theme": "Voice Clips",
+   "lane": "claude",
+   "col": "done",
+   "tag": "vlmerge3",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as vlmerge3. Added by the session because the build had no card."
+    }
+   ]
+  },
+  {
+   "id": "c-b3port4c",
+   "title": "Battle screen in the game 4c: knock-out order, tag-in banner",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "b3port4c",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Scope rewritten by the c-b3port4b session: the end panel, Pick your four tiles and tray purge were already built by 4a, and the callouts by 4b."
+    }
+   ]
+  },
+  {
+   "id": "c-bghd-two",
+   "title": "Battle backgrounds: remake Grump Hollow and dining room",
+   "theme": "Areas",
+   "lane": "claude",
+   "col": "done",
+   "tag": "bghdtwo1",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as bghdtwo1: all 30 HD battle backgrounds made and checked; the dining room is cropped from the top at bake time"
+    }
+   ]
+  },
+  {
+   "id": "c-bghd1",
+   "title": "Battle backgrounds: HD set and one ground rule",
+   "theme": "Areas",
+   "lane": "claude",
+   "col": "done",
+   "tag": "bghd1",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as bghd1: new HD prompts for all 30 battle backgrounds on one rule: top third backdrop, bottom two thirds walkable ground"
+    }
+   ]
+  },
+  {
+   "id": "c-ch10write",
+   "title": "Write chapter 10 script from scratch",
+   "theme": "Story and Dialogue",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ch10write",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as ch10write: chapter 10 is written as a script (draft 1), with its pitches and the reviewer's marks; nothing is built into the game"
+    }
+   ]
+  },
+  {
+   "id": "c-ch11write",
+   "title": "Write chapter 11 script from scratch",
+   "theme": "Story and Dialogue",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ch11write",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as ch11write: chapter 11 is written as a script (draft 1): the town under an orange dome, and Julian's name; nothing in the game changed"
+    }
+   ]
+  },
+  {
+   "id": "c-ch12write",
+   "title": "Write chapter 12 script from scratch",
+   "theme": "Story and Dialogue",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ch12write",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as ch12write: chapter 12 is written as a script (draft 1): the camera freezes three neighbors on Tom's street; nothing in the game changed"
+    }
+   ]
+  },
+  {
+   "id": "c-ch13write",
+   "title": "Write chapter 13 script from scratch",
+   "theme": "Story and Dialogue",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ch13write",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as ch13write: chapter 13 is written as a script (draft 1), with its pitches and the reviewer's marks; nothing is built into the game"
+    }
+   ]
+  },
+  {
+   "id": "c-ch14write",
+   "title": "Write chapter 14 script from scratch",
+   "theme": "Story and Dialogue",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ch14write",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as ch14write: pitches, dialogue by the method v2 loop (163 candidates, 57 slots, a separate fresh reviewer, 2 rounds, 10 slots cut), draft 1 with voice scripts, facts, art list, assumptions about chapter 13 and the carry list for chapter 15. 47 spoken lines, short of 60 on purpose. Nothing built into the game. after is \"nothing for Tom: end\" (board_check accepts only a card id or end); the continuity pass after the last chapter is the next step, named in next."
+    }
+   ]
+  },
+  {
+   "id": "c-ch15write",
+   "title": "Write chapter 15 script from scratch",
+   "theme": "Story and Dialogue",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ch15write",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as ch15write: chapter 15 is written as a script (draft 1), with its pitches and the reviewer's marks; nothing is built into the game"
+    }
+   ]
+  },
+  {
+   "id": "c-ch16write",
+   "title": "Write chapter 16 script from scratch",
+   "theme": "Story and Dialogue",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ch16write",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as ch16write: chapter 16 is written as a script (draft 1), with its pitches and the reviewer's marks; nothing is built into the game"
+    }
+   ]
+  },
+  {
+   "id": "c-ch17write",
+   "title": "Write chapter 17 script from scratch",
+   "theme": "Story and Dialogue",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ch17write",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as ch17write: chapter 17 script written from scratch (the climb up Julian's building), not built into the game"
+    }
+   ]
+  },
+  {
+   "id": "c-ch18write",
+   "title": "Write chapter 18 script from scratch",
+   "theme": "Story and Dialogue",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ch18write",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as ch18write: chapter 18 is written from scratch as a script, not built"
+    }
+   ]
+  },
+  {
+   "id": "c-ch19write",
+   "title": "Write chapter 19 script from scratch",
+   "theme": "Story and Dialogue",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ch19write",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as ch19write: chapter 19 is written as a script (draft 1), with its pitches and the reviewer's marks; nothing is built into the game"
+    }
+   ]
+  },
+  {
+   "id": "c-ch20write",
+   "title": "Write chapter 20 script from scratch",
+   "theme": "Story and Dialogue",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ch20write",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as ch20writeb: chapter 19 landed on main after ch20write, so a third loop round with the same fresh reviewer applied its carry list (TNB puts Tom's coin in, Deedee's muffin, Rose's shoulders, Amy's promise, the mailroom turns back). 55 spoken lines."
+    }
+   ]
+  },
+  {
+   "id": "c-ch4write",
+   "title": "Write chapter 4 script from scratch",
+   "theme": "Story and Dialogue",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ch4write",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as ch4write: chapter 4 script written from scratch (not built into the game)"
+    }
+   ]
+  },
+  {
+   "id": "c-ch5write",
+   "title": "Write chapter 5 script from scratch",
+   "theme": "Story and Dialogue",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ch5write",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as ch5write: chapter 5 written from scratch as a script (62 lines, 11 scenes); nothing built into the game"
+    }
+   ]
+  },
+  {
+   "id": "c-ch6write",
+   "title": "Write chapter 6 script from scratch",
+   "theme": "Story and Dialogue",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ch6write",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as ch6write: the chapter 6 script is written from scratch (pitches and draft 1); nothing is built into the game"
+    }
+   ]
+  },
+  {
+   "id": "c-ch7write",
+   "title": "Write chapter 7 script from scratch",
+   "theme": "Story and Dialogue",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ch7write",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as ch7write: chapter 7 written as a script from scratch (the library, the book cart block); nothing in the game changed"
+    }
+   ]
+  },
+  {
+   "id": "c-ch8write",
+   "title": "Write chapter 8 script from scratch",
+   "theme": "Story and Dialogue",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ch8write",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as ch8write: chapter 8 written as a script from scratch (the rosebush on 2nd Avenue, the Car Barn oven, the witness); nothing in the game changed"
+    }
+   ]
+  },
+  {
+   "id": "c-ch9write",
+   "title": "Write chapter 9 script from scratch",
+   "theme": "Story and Dialogue",
+   "lane": "claude",
+   "col": "done",
+   "tag": "ch9write",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as ch9write: chapter 9 written as a script from scratch (the Moon Club, the piano block); nothing in the game changed"
+    }
+   ]
+  },
+  {
+   "id": "c-gearmenu",
+   "title": "Cut the home screen gear menu to five items",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "gearmenu",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as gearmenu: gear menu is five items plus BACK; every other tool stays on admin.html."
+    }
+   ]
+  },
+  {
+   "id": "c-gearmenu2",
+   "title": "Board on the gear menu, admin page in four buckets",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "gearmenu2",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as gearmenu2. Report tab stays on admin.html (Tom did not list it); Block Break Lab is now only reachable by the address index.html?go=block-break-lab."
+    }
+   ]
+  },
+  {
+   "id": "c-grow1",
+   "title": "Battle: party and non-boss enemies 20% larger",
+   "theme": "Battle System",
+   "lane": "claude",
+   "col": "done",
+   "tag": "grow1",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-01",
+     "t": "Shipped as grow1: the family and every non-boss enemy are drawn 20% larger in battle"
+    }
+   ]
+  },
+  {
+   "id": "c-labstay",
+   "title": "Stay inside the Battle Lab until Tom backs out",
+   "theme": "Game Shell",
+   "lane": "claude",
+   "col": "done",
+   "tag": "labstay",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as labstay: links on battle-lab.html carry &from=lab; Back from the Solo fighter list and the end of a test fight return to battle-lab.html. Its top-left Admin link and the difficulty toggles are unchanged."
+    }
+   ]
+  },
+  {
+   "id": "c-lambyhug1",
+   "title": "Lamby Group Hug: a 6.8 s three-act finisher from cutouts",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "lambyhug1",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as lambyhug1: Lamby Group Hug is a 6.8 s three-act finisher from cutouts, its Sizzle hit lands at once and the next turn starts with no wait"
+    }
+   ]
+  },
+  {
+   "id": "c-lambyhug2",
+   "title": "Lamby Group Hug: check the finisher with the baked cutouts",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "lambyhug2",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "lambyhug2: all four cutouts baked; played in a Battle Lab fight in portrait and landscape, frames fine (cut-in, push, pills, two Lambies facing the monsters, smash, exit); golden re-recorded (end 6.833 s, 0 differ on compare). No flip needed."
+    }
+   ]
+  },
+  {
+   "id": "c-rosepace1",
+   "title": "Rose's 12 moves: timing, banners, HUD, visual fixes",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "rosepace1",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as rosepace1: Rose's twelve moves run to their lengths (4, 5, 7 and 1 + 10 seconds), Capstone banners sit above everything, and callouts stay clear of the Winding up bars and the Turn Scroll"
+    }
+   ]
+  },
+  {
+   "id": "c-sfx1",
+   "title": "ElevenLabs sound effects in battle and in voice clips",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "sfx1",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as sfx1: ElevenLabs sound effects work in battle and inside voice clips (Rose's whoopee fart and raspberry first)"
+    }
+   ]
+  },
+  {
+   "id": "c-sharesies-purge",
+   "title": "Purge the old Giddyup video Chocolate Sharesies left behind",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "sharesiespurge",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as sharesiespurge: the old Giddyup video is removed now that Chocolate Sharesies plays from its own parts"
+    }
+   ]
+  },
+  {
+   "id": "c-sundaestack-purge",
+   "title": "Purge the old scoop, tower and proud clip of Ice Cream Fling",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "sundaepurge",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as sundaepurge: Ice Cream Fling's old scoop, flown tower and proud body clip are removed"
+    }
+   ]
+  },
+  {
+   "id": "c-takes-7658b4",
+   "title": "Merge 12 new voice takes",
+   "theme": "Voice Clips",
+   "lane": "claude",
+   "col": "done",
+   "tag": "takes-2026-12-01",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Checked branch takes against data/merged-takes.json. Newest take commit is 12-01 19:33 PST and the last merge (ch6write) was 12-02 00:18 PST. The only unmerged kept takes are three older Cathy 'Who wants chocolate?' tries that Tom replaced with a newer kept take (session cvw), which is already merged. The other 12-01 takes were not kept. The older 11-18 to 11-22 sessions are the stale lines already judged stale. Retired the card, nothing pushed to the game."
+    }
+   ]
+  },
+  {
+   "id": "c-whoopee1",
+   "title": "Whoopee-Cushion Trap: a 6.8 s three-act Capstone",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "done",
+   "tag": "whoopee1",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Shipped as whoopee1: Mega Whoopee-Cushion Trap is a 6.8 s three-act Capstone from cutouts, its hit and debuffs land at once and the next turn starts with no wait"
+    }
+   ]
+  },
+  {
+   "id": "t-bghd-gen",
+   "title": "Generate the 30 HD battle backgrounds",
+   "theme": "Areas",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Done by the board: you approved bghd-01-pond-town, bghd-29-grump-hollow, bghd-03-school-classroom, bghd-04-school-cafetorium, bghd-05-library-stacks, bghd-06-library-reading-room, bghd-07-moon-club, bghd-08-moon-club-dome, bghd-11-terminal-zero, bghd-12-gate-zero, bghd-18-dinner-table, bghd-02-griffith-park, bghd-09-car-barn, bghd-10-boiler-room, bghd-13-studio-backlot, bghd-14-soundstage, bghd-15-oak-park, bghd-16-inside-the-oak, bghd-17-oak-crown-canopy, bghd-27-terminal-infinity, bghd-28-flight-zero-cabin, bghd-25-subway-tunnel, bghd-26-subway-chamber, bghd-19-glass-tower, bghd-20-glass-tower-shelves, bghd-21-glass-tower-vault, bghd-22-glass-tower-pinnacle, bghd-24-sorting-hall, bghd-23a-forever-engine, bghd-23b-forever-engine-calm in the Art Library."
+    }
+   ]
+  },
+  {
+   "id": "t-cathytake1",
+   "title": "Record Ms. Cathy's chocolate line",
+   "theme": "Voice Clips",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Tom's take of \"Who wants chocolate?\" arrived in the pending export (take tmx5iv35r93xr, kept). Merged as vlmerge2."
+    }
+   ]
+  },
+  {
+   "id": "t-grow1play",
+   "title": "Look at the larger party and enemies in battle",
+   "theme": "Battle System",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Tom: \"Let's make them another 10% bigger\". Retired: grow2 replaces what this card asked him to look at."
+    }
+   ]
+  },
+  {
+   "id": "t-lambyhugpics",
+   "title": "Approve the four Lamby Group Hug cutouts",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Done by the board: you approved stage-rose-lambylunge, stage-rose-backuplunge, stage-rose-fleeceburst, stage-rose-quiltbadge in the Art Library."
+    }
+   ]
+  },
+  {
+   "id": "t-whoopeepics",
+   "title": "Approve the three Whoopee-Cushion Trap cutouts",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "done",
+   "done": "2026-12-02",
+   "history": [
+    {
+     "d": "2026-12-02",
+     "t": "Done by the board: you approved stage-rose-cushion3q, stage-rose-cushionflat, stage-rose-tubaburst in the Art Library."
+    }
+   ]
   }
  ]
 }
