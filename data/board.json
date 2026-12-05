@@ -13930,6 +13930,38 @@
     "effort": "medium (the list of what to remove is in the card)",
     "text": "Read CLAUDE.md and card c-loungepass-purge in data/board.json. Your first push is the commit board: start c-loungepass-purge. Build reservecard1 replaced Tom's single Lounge Pass Flex video (clip tom_loungepass) with a move made of parts and deleted data/clips/tom-loungepass.js and art/clips/tom-loungepass.webp, but kept the generation records because tests use them as fixtures. Purge them completely (standing rule Purge replaced files completely): the Wan job tom-loungepass in tools/art-library/wangen-jobs.json and its prompt files tools/art-library/prompts/wan-tom-loungepass-v*.txt, the Art Library entry clip-tom-loungepass (the loungepass row of tools/art-library/clip-prompts.js, its entry in data/art-prompts.json, the rejected take art/raw/clips/clip-tom-loungepass-v1.mp4 and the raw takes wan-tom-loungepass-v3.mp4 and wan-tom-loungepass-v8.mp4), the wide-frame job test tools/art-library/wideframe_test.py (swap its fixture or retire it with a line in docs/CHANGES.md), the fixtures in tools/art-library/clipgen_test.py, clip_lib_test.py, wangen_test.py, wanbulk_test.py, tools/battle_guide_test.py and tools/guidegen/build_map_test.py (switch them to another family move with a job, the way tools/guidegen/take_test.py now uses zone_one_blockade), the unmapped lists in tools/guidegen/build_map_test.py, the word loungepass in tools/clip-gate/vision.py, tools/guidegen/recipe.json and tools/guidegen/draft.py, and the old script tag version in index.html. Keep history logs (data/video-history.json, data/build-history.js, data/board-archive.json, docs/CHANGES.md). Then run node tools/guidegen/build_map.js, grep the repo (not claude/ and not the history logs) for loungepass and lounge-pass and confirm zero references, run python3 tools/art-library/artgen_lib_test.py and the tests you touched, and write the docs/CHANGES.md heading loungepass-purge. This is a Battle Guide and tools push, so skip python3 tools/smoke.py unless you touch a file the game loads through index.html. Run python3 tools/ship.py loungepass-purge. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "c-animstudio1",
+   "tag": "animstudio1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "title": "Battle animations: one final production process",
+   "next": "In progress: judging Gemini's keyframe method and the batch proposal, writing the final process as claude/animation-studio.md, retiring the old Battle Animations cards and adding the cards for the first steps. Nothing is generated or spent.",
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDss7G2SybRyKWRZwr",
+    "opening": "\"I approve repository access to do the following: Review and finalize the battle animation production process\""
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Tom: \"Review and finalize the battle animation production process for The Adventures of Tom. Quality comes first, cost second, and my copy-paste time is a real cost.\" New card. He attached his full Gemini chat for Move 1 and the research report it started from."
+    }
+   ],
+   "prompt": {
+    "what": "Judges the batch proposal for making battle animations, writes the final process as claude/animation-studio.md, retires the old Battle Animations cards and adds the cards for the first steps.\nWrites no fal message and spends nothing.",
+    "before": [
+     "Attach your Gemini chat for Move 1 (gemini-chat-move1.txt) and the research report (JRPG_Battle_Animation_Production_Research.md) to the first message."
+    ],
+    "model": "Claude Fable 5.2 (row E, condition 3: Tom started this conversation on it)",
+    "effort": "high (large and uncertain with nothing written to follow, but one session can hold the whole problem)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-animstudio1 in data/board.json. Your first push is the commit board: start c-animstudio1. Review and finalize the battle animation production process: read Tom's attached Gemini chat (its AoT Animation Studio Blueprint v2 and its last 500 lines) and the research report, every open Battle Animations card, docs/MOVE_FILES.md, claude/parts-flow-plan.md and claude/movebench-plan.md. Deliver a short verdict on the batch proposal, the final process as claude/animation-studio.md, the safe order to start, the old cards retired with a history line each, and the cards for the first steps with full prompts. Write no fal message and spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "after": "nothing for Tom: end"
   }
  ],
  "sessions": [
