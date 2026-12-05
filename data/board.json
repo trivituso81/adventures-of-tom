@@ -14077,6 +14077,19 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukEuPR98ypqEKdLFLJ2",
+   "title": "Build Command Center: plan and live status header",
+   "first": "2026-12-04T18:40:19-08:00",
+   "last": "2026-12-04T19:03:02-08:00",
+   "tags": [
+    "bcc1"
+   ],
+   "cards": [
+    "c-bcc1",
+    "c-cardlinkrule"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFvHWtpr8P79HQjgXN",
    "title": "Wire Tom's Reserve Card Flex from his new video bundle",
    "first": "2026-12-04T15:33:03-08:00",
@@ -14107,18 +14120,6 @@
    ],
    "cards": [
     "c-studiopilot1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEuPR98ypqEKdLFLJ2",
-   "title": "Build Command Center: plan and live status header",
-   "first": "2026-12-04T18:40:19-08:00",
-   "last": "2026-12-04T18:52:07-08:00",
-   "tags": [
-    "bcc1"
-   ],
-   "cards": [
-    "c-bcc1"
    ]
   },
   {
@@ -20465,8 +20466,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "647f4022a0af5235bc2aa9106c1b2edeae9f008f",
- "synced_at": "2026-12-05T03:02:41+00:00",
+ "synced": "69639eb72a465ff4cb200064ee361115abc5c8c4",
+ "synced_at": "2026-12-05T03:03:15+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
