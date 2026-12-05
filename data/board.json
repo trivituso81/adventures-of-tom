@@ -16268,9 +16268,9 @@
    "title": "Record Tom's Overhead-Bin Bag Bash line",
    "theme": "Voice Clips",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "voice",
-   "next": "Open ADMIN > VOICE LIBRARY with the button below (the line appears there a few minutes after build studiopilot1s; if it is not listed yet, reload in a minute). On the line \"Oops, I think I went over the weight limit again.\" press Takes and record, then New take (your ElevenLabs voice) or Record my voice. Play the take; keep the one you like. Then tap All good, or Something is wrong and say what. The studio pilot conversation puts the take into the Bag Bash preview; the wiring card c-studiowire1 bakes it into the game.",
+   "next": "Done: Tom kept a take (script \"Oops! [sarcastic, fast] I think I went over the weight limit again.\", 2.7 s of speech) and exported it; merged into the game in studiopilot1t.",
    "blocks": [
     "c-studiowire1"
    ],
@@ -16289,12 +16289,17 @@
     {
      "d": "2026-12-04",
      "t": "Created by the studiopilot1 session. Tom (21:31): \"All right, let's record the voice for it now so I can hear it altogether\". The line is in data/lines.js (tom.bag_bash) and is said by a say step at 0.98 s in data/moves/move-overhead-bin-bag-bash.json, so it plays by speech synthesis until a take is kept."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom exported his kept take (local-clips-pending, 22:22) with two newer takes of Reserve Card Flex and Zone One Blockade; all three merged into data/voice/tom.js by studiopilot1t."
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
     "opening": "unknown"
-   }
+   },
+   "done": "2026-12-04"
   },
   {
    "id": "t-studiobatch1pics",

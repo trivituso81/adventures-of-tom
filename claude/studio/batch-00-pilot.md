@@ -381,6 +381,9 @@ Tom (21:31): "All right, let's record the voice for it now so I can hear it alto
 - The board's voice job (voiceboard1) makes dialogue lines only (`wanted()` skips battle lines), so the take is made in the Voice Library: Tom card t-bagbashvoice (ask voice, link `b|tom|...`), which also blocks c-studiowire1. A kept take plays on his phone at once; the session fetches it from branch `voicetake` for the preview.
 - `unused_voice.py`: checks 1, 2 and 5 at 0; checks 3 and 4 show one Rose line each, the same before this change.
 
+Tom (22:11): "can he start talking as soon as the bag starts falling"; asked which fall, he chose the drop from above (0.15 s), knowing the mouth stays shut until the hold (the brace and shove clips were made mouth closed). Done: the say step moved to 0.15 s (move file rev 2).
+Tom (22:22) exported his kept take (`local-clips-pending_11_.json`: 3 clips, Bag Bash plus newer takes of "Do you take AmEx?" and "Zone One on-ly."); merged with merge-local.js into data/voice/tom.js (3 added), Voice Library index rebuilt. His script: "Oops! [sarcastic, fast] I think I went over the weight limit again." The take is 3.00 s with speech to 2.72 s, so the line runs 0.15 to 2.87 s; the mouth moves on the hold from 0.98 to 2.87, then the hold stays closed to 4.35. Wiring note for c-studiowire1: the line starts during the brace, before the lipsync part; the lipsync windows start at the hold. Preview 12 sent with his voice (`bagbash-preview-12.mp4`, the 1x half only).
+
 Reply 6: (waiting)
 
 

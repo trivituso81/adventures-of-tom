@@ -205,7 +205,7 @@ const MOVE_SPECS={
  "move:nobody_gets_past_me":{"body":{"motion":"cast"},"timing":{"noHit":true,"impactMs":1550,"hitStop":3},"effects":[],"answer":{"clip":null,"effects":[]}},
  "move:only_off_your_plate":{"body":{"motion":"give"},"timing":{"noHit":true,"impactMs":1900},"effects":[]},
  "move:open_string_violin_screech":{"body":{"motion":"cast"},"timing":{"impactMs":1450,"hitStop":4},"effects":[]},
- "move:overhead_bin_bag_bash":{"stage":{"steps":[{"at":0.98,"do":"say","kind":"bag_bash"}]}},
+ "move:overhead_bin_bag_bash":{"stage":{"steps":[{"at":0.15,"do":"say","kind":"bag_bash"}]}},
  "move:pace_partner_run":{"body":{"motion":"give"},"timing":{"noHit":true,"impactMs":1850},"effects":[]},
  "move:pick_me_up":{"timing":{"impactMs":1750},"effects":[],"body":{"motion":"give"}},
  "move:pickle_jar_bomb_1989":{"body":{"motion":"throw"},"timing":{"impactMs":2150,"hitStop":5},"effects":[]},

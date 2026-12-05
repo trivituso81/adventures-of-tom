@@ -1,12 +1,12 @@
 {
  "v": 1,
  "id": "move:overhead_bin_bag_bash",
- "rev": 1,
+ "rev": 2,
  "live": {
   "stage": {
    "steps": [
     {
-     "at": 0.98,
+     "at": 0.15,
      "do": "say",
      "kind": "bag_bash"
     }
@@ -21,6 +21,12 @@
    "at": "2026-12-04T21:40:00-08:00",
    "by": "claude",
    "what": "studiopilot1s: Tom's spoken line wired as a say step at 0.98 s (studio pilot plan), so it plays by speech synthesis and can be voiced; the assembly comes with c-studiowire1"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-04T22:15:00-08:00",
+   "by": "claude",
+   "what": "studiopilot1t: the line starts at 0.15 s, as the bag starts to drop (Tom 22:11)"
   }
  ]
 }
