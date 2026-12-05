@@ -14815,7 +14815,7 @@
    "id": "c-studiobatch1",
    "tag": "studiobatch1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
@@ -14930,8 +14930,13 @@
     {
      "d": "2026-12-04",
      "t": "Matte made (jobs 26 to 32, $1.59 booked; Tom could not find the card, so I started it at his word), repaired, hold stills filed. Hand-off: sources in art/raw/clips, record, ledger rows, canon lines, three wiring cards."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as studiobatch1: Tom's Frequent Flier Suite Door Slide, Flight Canceled and Million-Miler Transfer are made, matted and handed off for wiring"
     }
-   ]
+   ],
+   "done": "2026-12-04"
   },
   {
    "id": "c-guardclips2",
@@ -17927,6 +17932,31 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
+   "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
+   "first": "2026-12-04T21:02:15-08:00",
+   "last": "2026-12-04T23:21:47-08:00",
+   "tags": [
+    "studiobatch1a",
+    "studiobatch1b",
+    "studiobatch1c",
+    "studiobatch1d",
+    "studiobatch1e",
+    "studiobatch1f",
+    "studiobatch1g",
+    "studiobatch1h",
+    "studiobatch1i",
+    "studiobatch1j",
+    "studiobatch1"
+   ],
+   "cards": [
+    "c-studiobatch1",
+    "t-studiobatch1pics",
+    "t-studiobatch1clips",
+    "t-studiobatch1matte"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
    "title": "Put Tom's own Defend video in the game and remove the old Wan Tom videos",
    "first": "2026-12-04T17:35:16-08:00",
@@ -17960,30 +17990,6 @@
    "tags": [],
    "cards": [
     "c-studiobatch1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
-   "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
-   "first": "2026-12-04T21:02:15-08:00",
-   "last": "2026-12-04T23:12:32-08:00",
-   "tags": [
-    "studiobatch1a",
-    "studiobatch1b",
-    "studiobatch1c",
-    "studiobatch1d",
-    "studiobatch1e",
-    "studiobatch1f",
-    "studiobatch1g",
-    "studiobatch1h",
-    "studiobatch1i",
-    "studiobatch1j"
-   ],
-   "cards": [
-    "c-studiobatch1",
-    "t-studiobatch1pics",
-    "t-studiobatch1clips",
-    "t-studiobatch1matte"
    ]
   },
   {
@@ -24246,8 +24252,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "658c34842dd9dff2ac788b848e042490e0f2b404",
- "synced_at": "2026-12-05T07:16:13+00:00",
+ "synced": "d9ee667d407283b7a3b6c17e473f6e0781b36906",
+ "synced_at": "2026-12-05T07:22:02+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
