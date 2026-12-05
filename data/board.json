@@ -61,7 +61,7 @@
    "id": "c-radialfix1",
    "tag": "radialfix1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "fix": true,
    "title": "Radial menu: Tom's nine QA notes",
@@ -100,9 +100,14 @@
     {
      "d": "2026-12-05",
      "t": "Built radialfix1; tools/radial_test.py passes (R8, R10 updated)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as radialfix1: the radial menu after your QA notes: no floating title, 5 star slots, big emblems, slate and gold switch, gold glow, cream names, right bracket, bigger nameplate"
     }
    ],
-   "after": "t-radialplay"
+   "after": "t-radialplay",
+   "done": "2026-12-05"
   },
   {
    "id": "c-radialmenu7",
@@ -18857,26 +18862,17 @@
    ]
   },
   {
-   "url": "https://claude.ai/code/session_01RXeukCtdxrvcvf7xiaBYqL",
-   "title": "Polish loop proof: remake Tom's four weak Frequent Fliers",
-   "first": "2026-12-05T14:51:15-08:00",
-   "last": "2026-12-05T14:51:15-08:00",
-   "tags": [],
-   "cards": [
-    "c-polishloop2"
-   ]
-  },
-  {
    "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
    "title": "Radial menu: Tom's v3 mockup and cutouts",
    "first": "2026-12-05T13:00:14-08:00",
-   "last": "2026-12-05T14:46:44-08:00",
+   "last": "2026-12-05T14:57:23-08:00",
    "tags": [
     "radialmenu4",
     "radialmenu5",
     "turnhalo1",
     "radialmenu6",
-    "radialmenu7"
+    "radialmenu7",
+    "radialfix1"
    ],
    "cards": [
     "c-radialmenu4",
@@ -18885,6 +18881,16 @@
     "c-radialmenu6",
     "c-radialmenu7",
     "c-radialfix1"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukCtdxrvcvf7xiaBYqL",
+   "title": "Polish loop proof: remake Tom's four weak Frequent Fliers",
+   "first": "2026-12-05T14:51:15-08:00",
+   "last": "2026-12-05T14:51:15-08:00",
+   "tags": [],
+   "cards": [
+    "c-polishloop2"
    ]
   },
   {
@@ -23922,31 +23928,6 @@
     "c-fix-pairmove1-gen-2",
     "t-pairmove1-gen"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukG2FCZpuZRHq4aKwiQ",
-   "title": "Fix the report backlog (2 open)",
-   "first": "2026-11-21T22:26:05-08:00",
-   "last": "2026-11-21T22:57:02-08:00",
-   "tags": [
-    "reports-2026-11-21b"
-   ],
-   "cards": [
-    "c-reports-13",
-    "c-reports-10",
-    "c-reports-8",
-    "c-reports-9"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDb8nJiDxwzg1FfJQi",
-   "title": "Animation note: Deedee, Dodge",
-   "first": "2026-11-21T22:52:28Z",
-   "last": "2026-11-21T22:52:28Z",
-   "tags": [],
-   "cards": [
-    "c-anim-deedee-dodge-y4m3"
-   ]
   }
  ],
  "seen": {
@@ -24098,8 +24079,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "55f54fae159a97cd9648987d186ce131901f32ee",
- "synced_at": "2026-12-05T22:51:34+00:00",
+ "synced": "f4039ed57c9e44259164234367e4971f9e9f57c9",
+ "synced_at": "2026-12-05T22:57:38+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
