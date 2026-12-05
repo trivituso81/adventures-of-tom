@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:suite_door_slide",
- "rev": 4,
+ "rev": 5,
  "live": {
   "body": {
    "clip": "tom_sds_slide",
@@ -221,8 +221,8 @@
    "stage": {
     "anchors": {
      "sign": [
-      44,
-      95
+      18,
+      94
      ]
     },
     "steps": [
@@ -330,6 +330,12 @@
    "at": "2026-12-05T00:10:00-08:00",
    "by": "claude",
    "what": "c-suitedoor1: Suite Door Slide from the studio batch 1 files: six parts in exactly 7.00 s (open 1.30, the line hold 1.50, the slam 0.50, doors shut 2.10, recovery 0.90 + 0.70), Tom stays home; replaces the old single tom_suitedoor clip. Rules, numbers and id unchanged."
+  },
+  {
+   "rev": 5,
+   "by": "claude",
+   "at": "2026-12-05T01:30:00-08:00",
+   "what": "Tom 12-05: \"i dont see the objects only toms animation\". The DO NOT DISTURB sign floated over the river away from the family; its anchor moved from [44, 95] to [18, 94] so it sits over Grace, Tom and Rose"
   }
  ]
 }

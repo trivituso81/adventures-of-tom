@@ -1,3 +1,7 @@
+## suitedoor1b (2026-12-05): Suite Door Slide's DO NOT DISTURB sign sits over the family
+
+Card c-suitedoor1, part b. Tom (12-05 01:15): "i dont see the objects only toms animation". What was found: in the Battle Guide's Whole move playing at normal speed the two suite doors do show (from about 3.4 s, staying to the end) and the sign shows at 3.3 s, but the sign floated over the river left of the family, and the doors do not show when the timeline is dragged (the doors belong to the `suite_door` status, which a seek does not replay; the first frame check of suitedoor1 used that mode and missed them). Fix: the sign's anchor `sign` moved from [44, 95] to [18, 94] (rev 5 of `data/moves/move-suite-door-slide.json`), above Grace, Tom and Rose and still inside the screen. The doors are unchanged. Looked at in the Battle Guide's Whole move at 951x648 in real time. Full `tools/smoke.py` ran; `suitedoor_test.py` passes.
+
 ## 2026-12-05 (1): Art Library bake, stage-tom-podium, stage-tom-splitflap (`artbake1835`, made by the art-bake Action)
 
 - Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
