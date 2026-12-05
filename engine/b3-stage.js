@@ -26,7 +26,8 @@ const b3gAssetsOf=R=>Object.keys(R.assets||{});
 const b3gBench=()=>!!(typeof B3!=='undefined'&&B3.active&&B3.cfg&&B3.cfg.bench);
 // movefile1: a move that is being assembled from parts (spec `assembling: true`) plays on stand-ins for the clips and pictures that are not made yet, in the Move Workbench and in the Battle Lab (cfg.lab), never in a story fight.
 const b3gAssembling=R=>!!(R&&R.assembling&&typeof B3!=='undefined'&&B3.active&&B3.cfg&&(B3.cfg.bench||B3.cfg.lab));
-const b3gPartsOf=R=>R&&R.parts&&R.parts.length?R.parts:null;   // movefile1: body.parts of the spec, in the order they play
+const b3gPartsOf=R=>R&&R.parts&&R.parts.length?R.parts:null;
+const b3gPartClips=p=>p.talk&&p.talk.clip?[p.clip,p.talk.clip]:[p.clip];   // studiowire1: a part with a mouth-open copy (`talk`) needs that clip loaded and baked too   // movefile1: body.parts of the spec, in the order they play
 // candystagea: a guest is another person who stands beside the mover for part of a move (Ms. Cathy in Chocolate Sharesies). The move file's `stage.guests` describes her ({name, dx, dy, rows, hand, sparkle, tint, sparkle_scale}) and the step `guest`
 // (op arrive, play, sparkle, leave) moves her: she appears in a warm sparkle beside and behind the mover on the mover's own ground line, plays baked videos of herself (a clip named by the step, cut like a part's), and leaves in a sparkle.
 // She is not a party member: the rules never see her, she takes no turn and no hit. Her clips are ordinary baked clips (data/clips/), so they load, count toward the clip memory limit and are let go with the move's other clips.
@@ -47,21 +48,21 @@ const b3gClipOf=R=>BCLIPS[R.body.clip]?b3cCut(BCLIPS[R.body.clip],R.body.cut):(b
 const b3gPink=()=>!!(typeof B3!=='undefined'&&B3.active&&B3.cfg&&B3.cfg.pink)||!!B3G.pinkRun;   // movefile1: pinkRun is on while an assembling move plays in the Battle Lab
 const b3gDefined0=R=>!!(R&&R.body&&(R.nobody?(b3gPink()||b3gAssetsOf(R).every(k=>B3G.A[k])):((BCLIPS[R.body.clip]&&(b3gPink()||b3gAssetsOf(R).every(k=>B3G.A[k])))||b3gNoVideo(R))));
 // movefile1: a row with parts is usable when every part's clip is baked (or stand-ins are allowed) and every picture is baked (or pink boxes are allowed).
-const b3gDefined=R=>{ const P=b3gPartsOf(R); if(!P) return b3gDefined0(R); if(!R.body) return false; const ok=b3gBench()||b3gAssembling(R); return (P.every(p=>BCLIPS[p.clip])||ok)&&(b3gGuestClips(R).every(c=>BCLIPS[c])||ok)&&(b3gPink()||b3gAssembling(R)||b3gAssetsOf(R).every(k=>B3G.A[k])); };   // candystagea: a guest's clips must be baked too
+const b3gDefined=R=>{ const P=b3gPartsOf(R); if(!P) return b3gDefined0(R); if(!R.body) return false; const ok=b3gBench()||b3gAssembling(R); return (P.every(p=>b3gPartClips(p).every(c=>BCLIPS[c]))||ok)&&(b3gGuestClips(R).every(c=>BCLIPS[c])||ok)&&(b3gPink()||b3gAssembling(R)||b3gAssetsOf(R).every(k=>B3G.A[k])); };   // candystagea: a guest's clips must be baked too
 function b3gWarm(R) {
-  const P=b3gPartsOf(R); if(P) for(const p of P) b3cWant(p.clip,B3G_KEEP); else b3cWant(R.body.clip,B3G_KEEP);
+  const P=b3gPartsOf(R); if(P) for(const p of P) for(const c of b3gPartClips(p)) b3cWant(c,B3G_KEEP); else b3cWant(R.body.clip,B3G_KEEP);
   for(const c of b3gGuestClips(R)) b3cWant(c,B3G_KEEP);
   for(const k of b3gAssetsOf(R)) if(B3G.A[k]) B3C.need.set('stage_'+B3G.A[k].fk,performance.now()+B3G_KEEP);
 }
 // ownclips2: asked when a move is highlighted in the deck (b3Select), before it is used: an assembled move's clips are the parts', not the spec's one body clip, so they load while the player reads it
 // instead of after the press (a cold phone waited about a second for them). Returns the clip ids asked for.
 function b3gWarmMove(id) { try { const LR=typeof msLaterRow==='function'?msLaterRow(String(id).replace(/^move:/,'')):null; if(LR) b3gWarm(LR);   // cozyrosie2: the clips of the next-turn part load with the rest
-    const R=typeof msStageRow==='function'?msStageRow(id):null; if(!R||!b3gDefined(R)) return []; b3gWarm(R); const P=b3gPartsOf(R); return (P?P.map(p=>p.clip).filter(Boolean):[R.body.clip]).concat(b3gGuestClips(R).filter(c=>BCLIPS[c])); } catch(e) { return []; } }
+    const R=typeof msStageRow==='function'?msStageRow(id):null; if(!R||!b3gDefined(R)) return []; b3gWarm(R); const P=b3gPartsOf(R); return (P?[].concat(...P.map(b3gPartClips)).filter(Boolean):[R.body.clip]).concat(b3gGuestClips(R).filter(c=>BCLIPS[c])); } catch(e) { return []; } }
 // The move is over: its video and pictures are no longer asked for, so paintedTick lets them go 3 s later (a phone holds about 16 clip pictures; the next move's own are loading by then).
 // A lasting element that is still on screen asks again every frame (b3gWarmDef), so it keeps what it draws.
-function b3gLetGo(R) { const P=b3gPartsOf(R); if(P) for(const p of P) B3C.need.delete(p.clip); else B3C.need.delete(R.body.clip); for(const c of b3gGuestClips(R)) B3C.need.delete(c); for(const k of b3gAssetsOf(R)) if(B3G.A[k]) B3C.need.delete('stage_'+B3G.A[k].fk); }
+function b3gLetGo(R) { const P=b3gPartsOf(R); if(P) for(const p of P) for(const c of b3gPartClips(p)) B3C.need.delete(c); else B3C.need.delete(R.body.clip); for(const c of b3gGuestClips(R)) B3C.need.delete(c); for(const k of b3gAssetsOf(R)) if(B3G.A[k]) B3C.need.delete('stage_'+B3G.A[k].fk); }
 const b3gReady0=R=>b3gDefined(R)&&(b3gNoVideo(R)||b3gPink()?b3gAssetsOf(R).every(k=>!B3G.A[k]||B3G.A[k].atlas.ready)&&(b3gNoVideo(R)||b3cReady(R.body.clip)):b3cReady(R.body.clip)&&b3gAssetsOf(R).every(k=>B3G.A[k].atlas.ready));
-const b3gReady=R=>{ const P=b3gPartsOf(R); if(!P) return b3gReady0(R); if(!b3gDefined(R)) return false; return P.every(p=>!BCLIPS[p.clip]||b3cReady(p.clip))&&b3gGuestClips(R).every(c=>!BCLIPS[c]||b3cReady(c))&&b3gAssetsOf(R).every(k=>!B3G.A[k]||B3G.A[k].atlas.ready); };
+const b3gReady=R=>{ const P=b3gPartsOf(R); if(!P) return b3gReady0(R); if(!b3gDefined(R)) return false; return P.every(p=>b3gPartClips(p).every(c=>!BCLIPS[c]||b3cReady(c)))&&b3gGuestClips(R).every(c=>!BCLIPS[c]||b3cReady(c))&&b3gAssetsOf(R).every(k=>!B3G.A[k]||B3G.A[k].atlas.ready); };
 // The row of the move or attack this `act` beat plays, or null (a move or attack with no stage in its spec, a row that is not baked yet). movebench14: a monster's attack has one too, from its spec 'act:<monster>:<attack>'.
 function b3gRowFor(head) {
   if(!head||(head.t!=='act'&&head.t!=='ruckusSpend')||!head.id||!head.src) return null;   // movebench15: the Super Tag Team spend beat (a head made by b3RuckusHead in engine/b3-play.js) has a row too
@@ -121,6 +122,7 @@ function b3gPts(name,ctx) {
     case 'hand': { const h=b3gHomeOf(src),sc=h.sc,hd=(ctx.R.body.hand)||[16,.5*b3gH(src)/sc]; return one(h.cx-hd[0]*sc*h.dir,h.base-hd[1]*sc); }
     case 'target': return (ctx.tgts||[]).slice(0,1).map(k=>{ const s=sp(k); return {x:s.x,y:s.y}; });
     case 'each_target': return (ctx.tgts||[]).map(k=>{ const s=sp(k); return {x:s.x,y:s.y}; });
+    case 'target_near': return (ctx.tgts||[]).slice(0,1).map(k=>{ if(b3gIsFoe(k)&&B3P.foe[k]) { const b=b3FoeBox(k); return {x:b.x+b.w*.5,y:b.y+b.h*.5}; } const s=sp(k); return {x:s.x,y:s.y}; });   // studiowire1: where a monster's body ends on the side the family stands (its box's right edge), for a thing that slides up to it
     case 'above_target': return (ctx.tgts||[]).slice(0,1).map(k=>{ const s=sp(k); return {x:s.x,y:s.top-30}; });
     case 'prev_target': return ctx.prevTgts&&ctx.prevTgts.length?(k=>{ const s=sp(k); return one(s.x,s.y); })(ctx.prevTgts[0]):b3gPts('hand',ctx);   // movefile1: where the step before this one (the previous hit) landed; the hand for the first
     case 'attacker': return ctx.attacker?(k=>{ const s=sp(k); return one(s.x,s.y); })(ctx.attacker):[];
@@ -281,8 +283,15 @@ function b3gDo(a,ctx0,t0) {
     // zoneone1 (Zone One Blockade): a prop that rolls along the ground line BEHIND the mover, drawn in the back layer (b3gDrawRolls) so it is never over a person. `rest` is where it stands, like an anchor
     // ([rows left of the middle, rows above the feet], the middle is where the mover stands now, so a mover who ran forward carries it with him); `keys` are its moments, [{t: seconds after this step, x: pixels
     // toward the front (the monsters), y: pixels up, rot: degrees (turning about the foot of the picture), a: alpha, ease: out, in, smooth or lin for the way TO this key}]. The picture's foot is the ground line.
+    // studiowire1 (Overhead-Bin Bag Bash): four small additions to the roll step. `front: true` draws it in the front layer, over the people (the bag always stands in front of Tom); a key's `x` may be a share of the
+    // slide to the monster ("100%"), measured when the step fires from the thing's front edge at its resting place to the near edge of the step's `to` anchor (`target_near`: where the monster's body ends), so the
+    // bag arrives at any monster; keys may carry `sy` and `sx` (a squash about the picture's foot, 1 is as drawn); `pivot: "front"` turns the picture about its bottom front corner instead of its foot (a bag
+    // tipping forward). `rot` is degrees, negative toward the front for a family member, as it always was (a mover who faces the other way is mirrored).
     case 'roll': { const asset=a.asset; if(!asset||!R.assets[asset]||!Array.isArray(a.keys)||a.keys.length<2) break;
-      B3G.rolls.push({asset,name:R.assets[asset].name,key:ctx.src,rest:a.rest||[0,0],keys:a.keys,t0:now,size:b3gSize(asset,R.assets[asset].size,ctx)}); break; }
+      const sz=b3gSize(asset,R.assets[asset].size,ctx); let reach=0;
+      if(a.to) { const P=b3gPts(a.to,ctx)[0],h=b3gHomeOf(ctx.src),rs=a.rest||[0,0]; if(P) reach=Math.max(0,((h.cx-rs[0]*h.sc*h.dir-h.dir*sz.w*.5)-P.x)*h.dir); }
+      const keys=a.keys.map(k=>{ const m=typeof k.x==='string'?/^(-?[0-9.]+)%$/.exec(k.x):null; return m?Object.assign({},k,{x:reach*parseFloat(m[1])/100}):k; });
+      B3G.rolls.push({asset,name:R.assets[asset].name,key:ctx.src,rest:a.rest||[0,0],keys,t0:now,size:sz,front:a.front===true,pivot:a.pivot==='front'?'front':null}); break; }
     case 'ribbon': push({kind:'ribbon',from:b3gPt(a.from||'target',ctx),to:b3gPt(a.to||'self',ctx),dur:a.dur||.8,arc:a.arc!=null?a.arc:46,color:a.color||'#ffe27a'}); break;
     case 'rings': push({kind:'rings',at:b3gPt(a.on||a.from||'self_front',ctx),dur:a.dur||1,r:a.px||190,n:Math.max(1,Math.min(6,a.n||3)),color:a.color||'#ffb3d9'}); break;
     case 'poof': push({kind:'poof',at:b3gPt(a.on||'self',ctx),dur:a.dur||.7,r:a.px||46,color:a.color||'#eadfc7'}); break;
@@ -362,9 +371,10 @@ function b3gPlan(R,head,env) {
   let t=0,lastTarget=-1,there=false,CL0=null;
   R.parts.forEach((p,i)=>{ if(p.at==='target') lastTarget=i; });
   R.parts.forEach((p,i)=>{
-    const baked=!!BCLIPS[p.clip],CLp=baked?(p.lipsync?b3cLip(BCLIPS[p.clip],p.lipsync,b3gLipLine(p.lipsync)):b3cSpeed(p.reverse?b3cRev(b3cCut(BCLIPS[p.clip],p.cut||null)):b3cCut(BCLIPS[p.clip],p.cut||null),p.speed)):b3gStandInFor(p),dur=CLp.dur/1000,stand=!!CLp.standIn;   // partsflow4: the part's own speed; reservecard1: a part with lipsync is two still pictures that alternate while a line is said (b3cLip)
+    const baked=!!BCLIPS[p.clip];let CLp=baked?(p.lipsync?b3cLip(BCLIPS[p.clip],p.lipsync,b3gLipLine(p.lipsync)):b3cSpeed(p.reverse?b3cRev(b3cCut(BCLIPS[p.clip],p.cut||null)):b3cCut(BCLIPS[p.clip],p.cut||null),p.speed)):b3gStandInFor(p);const dur=CLp.dur/1000,stand=!!CLp.standIn;   // partsflow4: the part's own speed; reservecard1: a part with lipsync is two still pictures that alternate while a line is said (b3cLip)
     if(!CL0) CL0=CLp;
     if(p.start!=null) t=Math.max(t,p.start);
+    if(baked&&p.talk&&BCLIPS[p.talk.clip]&&!p.lipsync) CLp=b3cTalk(CLp,BCLIPS[p.talk.clip],p.talk,b3gLipLine(p.talk),t-(p.talk.at||0));   // studiowire1: the mouth is open on the pictures where the line's mouth timeline is, from the line's start `at`
     const travel=!fm&&!stand&&p.at==='target'&&(onFoe&&TM.approach!=='stay'||fwd>0);   // zoneone1: a move with no monster to run to (a ward on himself) runs fwd px toward the monsters when its timing says `forward`
     for(let pl=1;pl<=p.plays;pl++) {
       const T0=travel&&!there?TM.approachSec:0,back=travel&&i===lastTarget&&pl===p.plays?TM.returnSec:0,pad=stand?0:(typeof p.pad==='number'?p.pad:.12);   // reservecard1: p.pad is the hold on the part's last picture, .12 s unless the move file says less (Reserve Card Flex: 0, so its seven states meet exactly)
@@ -721,19 +731,23 @@ function b3gRollAt(keys,e) {
   if(e<=keys[0].t) return keys[0]; const L=keys[keys.length-1]; if(e>=L.t) return L;
   let i=0; while(i<keys.length-2&&e>=keys[i+1].t) i++;
   const a=keys[i],b=keys[i+1],q=(e-a.t)/Math.max(.001,b.t-a.t),z=(B3G_ROLLEASE[b.ease]||b3gEase)(q),m=(k,d)=>(a[k]!=null?a[k]:d)+((b[k]!=null?b[k]:d)-(a[k]!=null?a[k]:d))*z;
-  return {x:m('x',0),y:m('y',0),rot:m('rot',0),a:m('a',1)};
+  return {x:m('x',0),y:m('y',0),rot:m('rot',0),a:m('a',1),sx:m('sx',1),sy:m('sy',1)};
 }
-function b3gDrawRolls(t) {
+function b3gDrawRolls(t,front) {
   if(!B3G.rolls.length) return;
-  B3G.rolls=B3G.rolls.filter(r=>t-r.t0<=r.keys[r.keys.length-1].t+.05);
+  if(!front) B3G.rolls=B3G.rolls.filter(r=>t-r.t0<=r.keys[r.keys.length-1].t+.05);   // studiowire1: the back layer clears the finished ones; the front layer (drawn after it in the same frame) draws what is left
   for(const r of B3G.rolls) {
+    if(!!r.front!==!!front) continue;
     const e=t-r.t0; if(e<0) continue; const h=b3gHomeOf(r.key),v=b3gRollAt(r.keys,e),sz=r.size;
-    const x=h.cx-r.rest[0]*h.sc*h.dir-(v.x||0)*h.dir,y=h.base-r.rest[1]*h.sc-(v.y||0);
-    gfx.save(); gfx.translate(x,y); if(v.rot) gfx.rotate((v.rot||0)*Math.PI/180);
-    if(!b3gDraw1(r.asset,0,-sz.h/2,sz,0,{alpha:v.a!=null?v.a:1})&&b3gPink()&&!B3G.A[r.asset]) b3gDrawPink({name:r.name,size:sz},0,-sz.h/2,0,1,v.a!=null?v.a:1);
+    const x=h.cx-r.rest[0]*h.sc*h.dir-(v.x||0)*h.dir,y=h.base-r.rest[1]*h.sc-(v.y||0),al=v.a!=null?v.a:1;
+    if(al<=0) continue;
+    gfx.save();
+    if(r.pivot==='front') { gfx.translate(x-h.dir*sz.w*.5,y); if(v.rot) gfx.rotate((v.rot||0)*h.dir*Math.PI/180); gfx.translate(h.dir*sz.w*.5,0); gfx.scale(v.sx||1,v.sy||1); }   // the corner stays where it is while the picture turns about it; a squash is about the picture's own foot
+    else { gfx.translate(x,y); if(v.rot) gfx.rotate((v.rot||0)*h.dir*Math.PI/180); gfx.scale(v.sx||1,v.sy||1); }
+    if(!b3gDraw1(r.asset,0,-sz.h/2,sz,0,{alpha:al})&&b3gPink()&&!B3G.A[r.asset]) b3gDrawPink({name:r.name,size:sz},0,-sz.h/2,0,1,al);
     gfx.restore();
   }
 }
 function b3gDrawBack(t) { try { b3gReconcile(t); b3gDrawDim(t); b3gDrawSpot(t); b3gDrawRolls(t); if(typeof b3sdDrawBack==='function') b3sdDrawBack(t); if(typeof b3hgDrawBack==='function') b3hgDrawBack(t); if(typeof b3wpDrawBack==='function') b3wpDrawBack(t); b3gDrawGuest(t); } catch(e) { gameFault('stage',e); } }
-function b3gDrawFront(t) { try { b3gDrawEls(t); b3gDrawIns(t); if(typeof b3sdDrawFront==='function') b3sdDrawFront(t); if(typeof b3hgDrawFront==='function') b3hgDrawFront(t); if(typeof b3wpDrawFront==='function') b3wpDrawFront(t); b3gDrawGlows(t); b3gDrawCutins(t); b3gDrawSprinkles(t); b3gDrawWords(t); } catch(e) { gameFault('stage',e); } }
+function b3gDrawFront(t) { try { b3gDrawRolls(t,true); b3gDrawEls(t); b3gDrawIns(t); if(typeof b3sdDrawFront==='function') b3sdDrawFront(t); if(typeof b3hgDrawFront==='function') b3hgDrawFront(t); if(typeof b3wpDrawFront==='function') b3wpDrawFront(t); b3gDrawGlows(t); b3gDrawCutins(t); b3gDrawSprinkles(t); b3gDrawWords(t); } catch(e) { gameFault('stage',e); } }
 function b3gReset() { if(typeof b3sdReset==='function') b3sdReset(); if(typeof b3hgReset==='function') b3hgReset(); if(typeof b3wpReset==='function') b3wpReset(); B3G.guest=null; B3G.held=[]; B3G.rolls=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.banner=null; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.hops=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.spot=null; B3G.spr=[]; B3G.shake=null; B3G.run=null; try { if(typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} }

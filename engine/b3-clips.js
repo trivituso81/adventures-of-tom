@@ -99,9 +99,28 @@ function b3cLipSeq(spec,line) {
   const s2=[],m2=[]; for(let i=0;i<seq.length;i++) if(!s2.length||s2[s2.length-1]!==seq[i]) { s2.push(seq[i]); m2.push(ms[i]); }
   return {seq:s2,ms:m2,sec:m2[m2.length-1]/1000+T};
 }
+// studiowire1: a part that starts after its line did (Overhead-Bin Bag Bash: Tom says it at 0.15 s, the hold begins at 0.98 s) has `skip`, the seconds of the line already said when the part starts;
+// the same mouth timeline, cut at that moment: the state the mouth is in at `skip`, then every change after it.
+function b3cLipFrom(L,skip) {
+  const k=Math.round((skip||0)*1000); if(k<=0) return L;
+  let s0=0; for(let i=0;i<L.ms.length;i++) if(L.ms[i]<=k) s0=L.seq[i];
+  const seq=[s0],ms=[0]; for(let i=0;i<L.ms.length;i++) if(L.ms[i]>k) { seq.push(L.seq[i]); ms.push(L.ms[i]-k); }
+  if(seq[seq.length-1]!==0) { seq.push(0); ms.push(Math.max(ms[ms.length-1]+1,Math.round(L.sec*1000)-k)); }   // ends closed
+  return {seq,ms,sec:Math.max(0,L.sec-skip)};
+}
+// studiowire1: the mouth on a video part. A part whose pictures were made with the mouth closed has a copy of the same pictures with the mouth open (`talk.clip`, the same number of pictures, baked from the same
+// frames); while the line's mouth timeline says open, each picture is swapped for its copy. `offset` is the seconds from the line's start to the part's start (negative before the line starts); picture k shows at
+// ms[k] after the part's start. The timeline is the lip-sync part's own (b3cLipSeq): the same loudness envelope, never changing faster than `toggle`, so the mouth of the video parts and of the hold agree.
+// A part whose copy is missing or has another picture count plays as it is (closed). Returns a view of the clip with `talk: true`.
+function b3cTalk(C,T,spec,line,offset) {
+  if(!C||!T||C.standIn||T.standIn||T.n!==C.n||!C.frames||C.frames.length!==T.frames.length) return C;
+  const L=b3cLipSeq(spec,line),openAt=ms=>{ if(ms<0||ms>=L.sec*1000) return false; let st=0; for(let i=0;i<L.ms.length;i++) if(L.ms[i]<=ms) st=L.seq[i]; return st===1; };
+  const frames=C.frames.map((f,k)=>openAt(Math.round((offset||0)*1000)+C.ms[k])?T.frames[k]:f);
+  return Object.assign({},C,{frames,talk:true,_sp:null,_tr:null,_rev:null});
+}
 function b3cLip(C,spec,line) {
   if(!C||C.standIn||C.n<2) return C;
-  const L=b3cLipSeq(spec,line),dur=Math.max(Math.round((spec.hold||0)*1000),Math.round(L.sec*1000)),ms=L.ms.slice();
+  const L=b3cLipFrom(b3cLipSeq(spec,line),spec.skip),dur=Math.max(Math.round((spec.hold||0)*1000),Math.round(L.sec*1000)),ms=L.ms.slice();
   return Object.assign({},C,{n:L.seq.length,ms,frames:L.seq.map(i=>C.frames[i]),dur,seq:L.seq,pmap:null,lip:true,_sp:null,_tr:null,_rev:null,impact:null,rise:null,lower:null});
 }
 // Where a picture number of the clip (a named moment's `pic`, a sound's `at`) is in the clip the game plays: the same number for a clip that was not cut.

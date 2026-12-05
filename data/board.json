@@ -11297,7 +11297,7 @@
    "col": "prog",
    "theme": "Battle Animations",
    "title": "Wire the pilot move, Overhead-Bin Bag Bash",
-   "next": "Ready: the pilot is finished (sources, record and Tom's recorded line are in the repo) and Zone One Blockade has shipped. Open a NEW conversation in the Little Elsewhere Project, attach nothing, and paste this card's prompt (Claude Sonnet 5.5, high effort). It builds Overhead-Bin Bag Bash in the game and hands you one play card. Nothing is paid.",
+   "next": "Built as studiowire1: Overhead-Bin Bag Bash plays as four parts in exactly 5.00 s (brace, shove, the line hold, settle; no run in or home), with the HEAVY bag dropping at 0.50, shoved at 0.92, hitting the monster at 1.30 and tumbling away by 2.10, and Tom's mouth moving from Oops. Tests: bagbash_test.py and bagbash_pinhole_test.py pass (0 pinholes, joins 0.958 to 0.986); smoke passes. Wiring recipe is section 13 of claude/animation-studio.md. Waiting only for Tom's play card t-bagbashplay.",
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04",
@@ -11334,6 +11334,10 @@
     {
      "d": "2026-12-04",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Built as studiowire1 (nothing paid). Three small engine additions, no rule of the move changed: parts[].talk (the brace and shove swap to mouth-open copies while the line's envelope is open), parts[].lipsync.skip (the hold starts 0.83 s into the line), and for the roll step a front layer, a corner turn (pivot front) and a percent slide to the new anchor target_near. Hands Tom the play card t-bagbashplay."
     }
    ],
    "prompt": {
@@ -11345,7 +11349,32 @@
     "model": "Claude Sonnet 5.5 (row C: a new kind of staged object and a mouth on moving frames, written down step by step in the record)",
     "effort": "high (several new pieces across the move file, the bake and the engine, but one session can hold it)",
     "text": "Read CLAUDE.md, claude/animation-studio.md and claude/studio/batch-00-pilot.md (section 2b is the approved move: parts, frames, speeds, seconds, the bag and the line; section 2 has every check), then card c-studiowire1 in data/board.json. Your first push is the commit board: start c-studiowire1. If the record's section 2b is missing, write a history line containing ended without shipping and stop. Wire Tom's Frequent Flier Skill 2, Overhead-Bin Bag Bash (move id overhead_bin_bag_bash, data/moves/move-overhead-bin-bag-bash.json, which today holds only the say step of Tom's line at 0.15 s; keep it), as an assembly in docs/MOVE_FILES.md format that runs exactly 5.00 s on the Battle Lab clock, the way reservecard1 and zoneone1 wired theirs (their headings in docs/CHANGES.md). Parts, as section 2b: brace = art/raw/clips/studio-tom-ffs2-brace-t1.mov frames 7 to 25 in 0.50 s; a 0.10 s pad on brace frame 25; shove = studio-tom-ffs2-shove-t2.mov frames 6 to 24 in 0.38 s with a release mark at frame 22 (0.92 s); the line hold 0.98 to 4.35 on studio-tom-ffs2-hold-t1-closed.png and -open.png (parts[].lipsync, envelope from Tom's baked take of tom|Oops, I think I went over the weight limit again., via tools/clip-bake/lipsync_env.py, ending closed); settle = studio-tom-ffs2-settle-t2.mov frames 4 to 25 in 0.65 s; no run in and no run home (approach stay). Bake every clip and still with tools/clip-bake/bake_clip.py --key exact from those lossless #FF00FF sources, never through H.264 or MP4. The mouth from Oops: the line starts at 0.15 s, during the brace; bake the mouth-open copies studio-tom-ffs2-brace-t1-talk-f7-f25.mov and studio-tom-ffs2-shove-t2-talk-f6-f24.mov the same way and give the brace and shove parts a field that swaps each picture for its mouth-open copy while the line's envelope is open (the table of mouth positions is claude/studio/batch-00-mouthtrack.json; frames 15 to 18 of the shove have no open copy and stay closed); this is the one engine addition for the mouth, described in the record. The bag: a new stage object from art/raw/stage/studio-carryon-heavy-t2.png (bake_stage.py), drawn at 3.0 times its own scale relative to Tom's frame and always in front of Tom; its floor line 90 px below his feet in his 720x1280 frame; its back edge at hand height at x 225 of his frame; it drops from above the screen 0.15 to 0.50 and squashes with a thump and a small shake, stands until 0.92, slides upright along its floor line to the monster's near edge and hits at 1.30 (timing.contact: freeze 80 ms, knock 18 px, thud, shake), then tumbles forward about its front bottom corner (95 degrees in 0.40 s, a second smaller shake as it lands) and fades by 2.10. Use Zone One's roll step (keys of x, y, rot, alpha) where it fits; add a turn about a corner only if the stage has none, as one new field, and say so. No rule of the move changes. Checks before pushing: the exact-key pinhole check on every baked picture with the grey jeans counted on their own (tools/movebench/pinhole_test.py names Reserve Card Flex's files; extend it to this move or add a test in its method); a timeline test that asserts each part starts and ends at section 2b's seconds, the total is 5.00 s, the release is at 0.92, the hit at 1.30 and the line is said at 0.15; the joins (section 2: all at least 0.95 in outline); the packed size of each clip against the existing ones; frames at every part boundary and at 0.20, 0.92, 1.30 and 1.66 in portrait and landscape from the Battle Guide preview and from a bench fight, looked at (the bag in front of his hands at full reach, below his feet, the mouth open on Oops). Run python3 tools/smoke.py (game files change). Add one Tom play card (ask play, where phone) as this card's after: open ADMIN > Battle Guide > Animations > Tom > Overhead-Bin Bag Bash, Whole move, Play at 1x and at half speed; look at the drop, the shove meeting the bag, the slide and tumble, the mouth from Oops, the joins; All good or Something is wrong. Then write the wiring recipe as a new section of claude/animation-studio.md (what a wiring session reads, bakes and tests, as steps), update the ledger row in section 8 to wired, write the docs/CHANGES.md heading studiowire1 and run python3 tools/ship.py studiowire1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "after": "t-bagbashplay"
+  },
+  {
+   "id": "t-bagbashplay",
+   "title": "Play Overhead-Bin Bag Bash in the Battle Guide",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "where": "phone",
+   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says studiowire1 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Overhead-Bin Bag Bash, press Whole move, Play at 1x, then tap the 1/2 button and play it again. Look at: (1) the big HEAVY bag drops in from the top of the screen beside Tom and lands with a thump and a small shake; (2) Tom brings both hands up, then shoves, and his hands meet the bag exactly as it starts to slide; the bag stays in front of his hands and below his feet; (3) the bag slides to the monster, hits it (a short freeze, a knock, a thud), then tumbles forward and fades; (4) Tom's mouth moves from the very first word of Oops, I think I went over the weight limit again (your recording) and ends closed; (5) the joins between brace, shove, the held pose and the settle show no flicker or jump, and he ends on his standing pose; (6) the whole move feels like 5 seconds. To see it in a fight, tap See it in a fight on the same page. Then tap All good, or Something is wrong and say which part.",
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDC3icWDBbLgfgmRzW",
+    "opening": "card c-studiowire1 prompt"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created by the studiowire1 session: Tom plays the wired Overhead-Bin Bag Bash in the Battle Guide."
+    }
+   ],
+   "fyi": true
   },
   {
    "id": "c-studiolen1",

@@ -190,8 +190,12 @@ def check_stage(st,path,C,E,W):
                 if 'cut' in s and not isinstance(s['cut'],dict): E.append(q+'.cut: a cut like a part has')
             if s.get('do')=='roll':   # zoneone1
                 kk=s.get('keys'); rs=s.get('rest')
-                if not(isinstance(kk,list) and 2<=len(kk)<=24 and all(isinstance(x,dict) and isnum(x.get('t')) and set(x)<={'t','x','y','rot','a','ease'} for x in kk) and all(kk[i]['t']<kk[i+1]['t'] for i in range(len(kk)-1))): E.append(q+'.keys: 2 to 24 moments {t, x, y, rot, a, ease} with t rising (seconds after this step)')
-                elif not all((x.get('ease') in (None,'out','in','smooth','lin')) and all(isnum(x[f]) for f in ('x','y','rot','a') if f in x) and (not('a' in x) or 0<=x['a']<=1) for x in kk): E.append(q+'.keys: ease is out, in, smooth or lin; a is 0 to 1; x, y and rot are numbers')
+                if not(isinstance(kk,list) and 2<=len(kk)<=24 and all(isinstance(x,dict) and isnum(x.get('t')) and set(x)<={'t','x','y','rot','a','ease','sx','sy'} for x in kk) and all(kk[i]['t']<kk[i+1]['t'] for i in range(len(kk)-1))): E.append(q+'.keys: 2 to 24 moments {t, x, y, rot, a, ease} with t rising (seconds after this step)')
+                elif not all((x.get('ease') in (None,'out','in','smooth','lin')) and all(isnum(x[f]) for f in ('y','rot','a','sx','sy') if f in x) and ('x' not in x or isnum(x['x']) or (isinstance(x['x'],str) and re.match(r'^-?[0-9.]+%$',x['x']))) and (not('a' in x) or 0<=x['a']<=1) and all(0.2<=x[f]<=3 for f in ('sx','sy') if f in x) for x in kk): E.append(q+'.keys: ease is out, in, smooth or lin; a is 0 to 1; y and rot are numbers; x is a number or a share of the slide like "100%" (studiowire1); sx and sy (a squash about the foot) are 0.2 to 3')
+                if 'to' in s and not(isinstance(s['to'],str) and re.match(r'^[a-z][a-z_]*$',s['to'])): E.append(q+'.to: an anchor name (target_near: where the monster\'s body ends) that a key x in percent slides toward')
+                if 'front' in s and not isinstance(s['front'],bool): E.append(q+'.front: true draws the thing over the people (studiowire1)')
+                if 'pivot' in s and s['pivot']!='front': E.append(q+'.pivot: front turns the picture about its bottom front corner (studiowire1)')
+                if any(isinstance(x.get('x'),str) for x in (kk if isinstance(kk,list) else [])) and not s.get('to'): E.append(q+'.to: a key x in percent needs the anchor it is a share of')
                 if not(isinstance(rs,list) and len(rs)==2 and all(isnum(x) and -60<=x<=120 for x in rs)): E.append(q+'.rest: [rows left of the middle, rows above the feet] of where the thing stands')
                 if not s.get('asset'): E.append(q+'.asset: a roll step needs the object that rolls')
             if s.get('do')=='sfx' and s.get('sfx') not in C['sounds']: E.append('%s.sfx: no sound named %r'%(q,s.get('sfx')))
@@ -245,7 +249,7 @@ def check_stage(st,path,C,E,W):
         for k in o:
             if k not in ('name','kind','bg','size','loop','entry','prompt','motion','words','video','px','group','refs'): E.append('%s: unknown field %s'%(q,k))
         if o.get('kind') not in ('prop','obj'): E.append(q+'.kind: prop or obj')
-        if o.get('bg') not in ('magenta','black','flat','flatkey'): E.append(q+'.bg: magenta, black or flat (a picture on another flat colour, icfinisher1)')
+        if o.get('bg') not in ('magenta','black','flat','flatkey','alpha'): E.append(q+'.bg: magenta, black, flat (a picture on another flat colour, icfinisher1) or alpha (a picture that is already a cut-out, studiowire1)')
         sz=o.get('size')
         if not (isinstance(sz,dict) and len(sz)==1 and (isnum(sz.get('h')) or isnum(sz.get('sw')))): E.append(q+'.size: {h} or {sw}')
         if not isinstance(o.get('name'),str) or not o['name']: E.append(q+'.name: needs words')
@@ -263,7 +267,7 @@ def check_parts(parts,path,C,E,W):
         q='%s[%d]'%(path,i)
         if not isinstance(p,dict): E.append(q+': must be an object'); continue
         for k in p:
-            if k not in ('id','clip','until','marks','budget','at','plays','start','cut','reverse','action','first','last','make','reuse','edited','settings','join','speed','smooth','pad','lipsync'): E.append('%s: unknown field %s'%(q,k))
+            if k not in ('id','clip','until','marks','budget','at','plays','start','cut','reverse','action','first','last','make','reuse','edited','settings','join','speed','smooth','pad','lipsync','talk'): E.append('%s: unknown field %s'%(q,k))
         if not(isinstance(p.get('id'),str) and re.match(r'^[a-z0-9]+$',p['id'])): E.append(q+'.id: letters and numbers, no dots (a mark is named part.mark)')
         elif p['id'] in seen: E.append(q+'.id: used twice')
         else: seen.add(p['id'])
@@ -282,12 +286,19 @@ def check_parts(parts,path,C,E,W):
         if 'pad' in p: _rng(p['pad'],0,0.5,q+'.pad',E)
         if 'lipsync' in p:
             lp=p['lipsync']
-            if not(isinstance(lp,dict) and set(lp)<={'line','sec','hold','toggle','windows'} and isinstance(lp.get('line'),str) and re.match(r'^[a-z][a-z0-9_]*\|.+$',lp['line'])): E.append(q+'.lipsync: {line: "<voice>|<text>", sec, hold, toggle}')
+            if not(isinstance(lp,dict) and set(lp)<={'line','sec','hold','toggle','windows','skip'} and isinstance(lp.get('line'),str) and re.match(r'^[a-z][a-z0-9_]*\|.+$',lp['line'])): E.append(q+'.lipsync: {line: "<voice>|<text>", sec, hold, toggle}')
             else:
-                for k,lo,hi in (('sec',0.1,4),('hold',0.1,4),('toggle',0.04,0.5)):
+                for k,lo,hi in (('sec',0.1,4),('hold',0.1,4),('toggle',0.04,0.5),('skip',0,4)):
                     if k in lp: _rng(lp[k],lo,hi,q+'.lipsync.'+k,E)
                 w=lp.get('windows')   # zoneone1: seconds from the part's start the mouth is open, for a line that is not baked yet
                 if 'windows' in lp and not(isinstance(w,list) and 1<=len(w)<=12 and all(isinstance(x,list) and len(x)==2 and isnum(x[0]) and isnum(x[1]) and 0<=x[0]<x[1]<=4 for x in w) and all(w[i][1]<=w[i+1][0] for i in range(len(w)-1))): E.append(q+'.lipsync.windows: up to 12 [from, to] pairs in seconds, in order, not overlapping')
+        # studiowire1: talk swaps each picture of the part for the same picture of a mouth-open copy while the line's mouth timeline says open: {clip: the copy's clip id (same number of pictures), line: "<voice>|<text>", at: the second the line starts, sec, toggle}
+        if 'talk' in p:
+            tk=p['talk']
+            if not(isinstance(tk,dict) and set(tk)<={'clip','line','at','sec','toggle'} and isinstance(tk.get('clip'),str) and re.match(r'^[a-z][a-z0-9_]*$',tk['clip']) and isinstance(tk.get('line'),str) and re.match(r'^[a-z][a-z0-9_]*\|.+$',tk['line']) and isnum(tk.get('at'))): E.append(q+'.talk: {clip, line: "<voice>|<text>", at: seconds the line starts, sec, toggle}')
+            else:
+                for k,lo,hi in (('at',0,10),('sec',0.1,10),('toggle',0.04,0.5)):
+                    if k in tk: _rng(tk[k],lo,hi,q+'.talk.'+k,E)
         if 'smooth' in p and not isinstance(p['smooth'],bool): E.append(q+'.smooth: true or false (a free recut of the part\'s clip at every picture)')
         # partsflow1 (claude/parts-flow-plan.md section 4): the plan's words for the part, the pictures it starts and ends on and what to ask the video model for
         if 'action' in p and not(isinstance(p['action'],str) and 3<=len(p['action'])<=200): E.append(q+'.action: ONE action in plain words, 3 to 200 letters')

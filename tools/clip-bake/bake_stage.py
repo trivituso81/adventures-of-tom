@@ -5,6 +5,7 @@
          [--loop] [--step 3] [--fps 24] [--px 256] [--tag stage0] [--quality 86] [--sheet contact.png]
 
   prop  one picture on flat magenta: keyed to a cutout, cropped to its pixels, scaled so its long side is --px.
+        --bg alpha (studiowire1): the picture is already a transparent cut-out (the HEAVY bag of Overhead-Bin Bag Bash); its own transparency is used.
   obj   an object-only video (Wan 3.0, 480p, 3 s): every --step picture, each cut to the box its pixels fill, packed on one sheet (the way
         tools/clip-bake/bake_clip.py packs a body clip). Background magenta: keyed like a body clip. Background black (glows): the picture is
         kept as drawn with the black crushed to zero, and the game draws it with additive blend ('lighter'), so black adds nothing.
@@ -78,7 +79,7 @@ def cut(a, bg, bake_clip):
 
 
 def lit(c, bg):
-    return (c[..., 3] > 40) if bg in ('magenta', 'exact', 'flat', 'flatkey') else (c[..., :3].max(2) > LIT)
+    return (c[..., 3] > 40) if bg in ('magenta', 'exact', 'flat', 'flatkey', 'alpha') else (c[..., :3].max(2) > LIT)
 
 
 def only_part(c, part, of):
@@ -97,13 +98,14 @@ def only_part(c, part, of):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('src'); ap.add_argument('key')
-    ap.add_argument('--kind', required=True, choices=['prop', 'obj']); ap.add_argument('--bg', required=True, choices=['magenta', 'exact', 'black', 'flat', 'flatkey'])
+    ap.add_argument('--kind', required=True, choices=['prop', 'obj']); ap.add_argument('--bg', required=True, choices=['magenta', 'exact', 'black', 'flat', 'flatkey', 'alpha'])
     ap.add_argument('--loop', action='store_true'); ap.add_argument('--step', type=int, default=3); ap.add_argument('--fps', type=float, default=24)
     ap.add_argument('--px', type=int, default=0); ap.add_argument('--tag', default='stage0'); ap.add_argument('--quality', type=int, default=86)
     ap.add_argument('--sheet', default=''); ap.add_argument('--root', default=ROOT)
     ap.add_argument('--part', type=int, default=0); ap.add_argument('--of', type=int, default=1)   # nerdstoss1c: one picture holds --of separate things in a row; this bake keeps the --part-th from the left (1 to --of)
     A = ap.parse_args()
-    if A.kind == 'prop' and A.bg not in ('magenta', 'exact', 'flat', 'flatkey'): sys.exit('a prop is on magenta or on a flat colour')
+    if A.kind == 'prop' and A.bg not in ('magenta', 'exact', 'flat', 'flatkey', 'alpha'): sys.exit('a prop is on magenta, on a flat colour or already transparent (alpha)')
+    if A.bg == 'alpha' and A.kind != 'prop': sys.exit('alpha is for a prop picture that already has its own transparency')
     bc = _clip_bake()
     px = A.px or (384 if A.kind == 'prop' else 256)
     tmp = tempfile.mkdtemp()
@@ -115,7 +117,8 @@ def main():
         if not allf: sys.exit('no pictures in %s' % A.src)
         last = len(allf) - (1 if A.loop and len(allf) > 2 else 0)   # a loop's last picture is the first again
         picks = list(range(0, last, max(1, A.step))); files = allf
-    keyed = [cut_flood(np.asarray(Image.open(files[0]).convert('RGB'))) if A.of > 1 else cut(np.asarray(Image.open(files[i] if A.kind == 'obj' else files[0]).convert('RGB')), A.bg, bc) for i in picks]
+    if A.bg == 'alpha': keyed = [np.asarray(Image.open(A.src).convert('RGBA'))]   # studiowire1: a picture that is already a cut-out (the HEAVY bag): its own transparency is the cut, nothing is keyed
+    else: keyed = [cut_flood(np.asarray(Image.open(files[0]).convert('RGB'))) if A.of > 1 else cut(np.asarray(Image.open(files[i] if A.kind == 'obj' else files[0]).convert('RGB')), A.bg, bc) for i in picks]
     if A.of > 1:
         if A.kind != 'prop' or not 1 <= A.part <= A.of: sys.exit('--part is 1 to --of, and only a prop picture holds several things')
         keyed = [only_part(keyed[0], A.part, A.of)]

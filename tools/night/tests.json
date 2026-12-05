@@ -105,6 +105,13 @@
    "outdir": true
   },
   {
+   "id": "board_studio_test",
+   "cmd": "python3 -I tools/board_studio_test.py",
+   "group": "g1",
+   "minutes": 1,
+   "outdir": true
+  },
+  {
    "id": "cardlinks_test",
    "cmd": "python3 -I tools/cardlinks_test.py",
    "group": "g1",
@@ -589,6 +596,12 @@
   {
    "id": "movebench_zoneone_pinhole_test",
    "cmd": "python3 -I tools/movebench/zoneone_pinhole_test.py",
+   "group": "g2",
+   "minutes": 1
+  },
+  {
+   "id": "movebench_bagbash_pinhole_test",
+   "cmd": "python3 -I tools/movebench/bagbash_pinhole_test.py",
    "group": "g2",
    "minutes": 1
   },
@@ -1868,6 +1881,18 @@
    "minutes": 2
   },
   {
+   "id": "art-library__studiogen_test",
+   "cmd": "python3 -I tools/art-library/studiogen_test.py",
+   "group": "g6",
+   "minutes": 1
+  },
+  {
+   "id": "movebench_bagbash_test",
+   "cmd": "python3 -I tools/movebench/bagbash_test.py",
+   "group": "g6",
+   "minutes": 2
+  },
+  {
    "id": "portrait_test",
    "cmd": "python3 -I tools/portrait_test.py",
    "group": "g6",
@@ -1958,18 +1983,6 @@
    "cmd": "python3 -I tools/winitem_test.py",
    "group": "g6",
    "minutes": 3
-  },
-  {
-   "id": "board_studio_test",
-   "cmd": "python3 -I tools/board_studio_test.py",
-   "group": "g2",
-   "minutes": 2
-  },
-  {
-   "id": "art-library__studiogen_test",
-   "cmd": "python3 -I tools/art-library/studiogen_test.py",
-   "group": "g2",
-   "minutes": 2
   },
   {
    "id": "b3_test",

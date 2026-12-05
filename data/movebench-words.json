@@ -1469,6 +1469,10 @@
     "label": "Each monster hit"
    },
    {
+    "k": "target_near",
+    "label": "The edge of the monster nearest the family"
+   },
+   {
     "k": "above_target",
     "label": "Over the monster"
    },
