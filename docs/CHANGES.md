@@ -1,3 +1,11 @@
+## 2026-12-05 (5): Art Library bake, stage-tom-bagduffel, stage-tom-bagred, stage-tom-bagtan (`artbake1841`, made by the art-bake Action)
+
+- Tom approved these pictures in the Art Library; the Action baked them and moved the cache tags (tools/art-library/art_bake.py, bump_tags.py).
+- stage-tom-bagduffel: stage object `tom/bagduffel` baked from art/raw/props/stage-tom-bagduffel-v2.png. tom/bagduffel prop pictures 1 box px 384 330 sheet (386, 332) in memory mb 0.51 kb 35
+- stage-tom-bagred: stage object `tom/bagred` baked from art/raw/props/stage-tom-bagred-v2.png. tom/bagred prop pictures 1 box px 216 384 sheet (218, 386) in memory mb 0.34 kb 41
+- stage-tom-bagtan: stage object `tom/bagtan` baked from art/raw/props/stage-tom-bagtan-v2.png. tom/bagtan prop pictures 1 box px 384 376 sheet (386, 378) in memory mb 0.58 kb 44
+- Not seen on the phone yet. If something is stale, press RELOAD on the title screen first.
+
 ## geminiff1 (2026-12-05): a visual bible and a live-web Gemini task for Tom's six Frequent Flier moves; nothing in the game changed
 
 Card c-geminiff1. Tom (09:50): Gemini must test the live build itself with no recording from him. Files: `claude/qa/tom-frequent-flier-visual-bible.md` (the pass bar and second-by-second blueprint of each move) and `claude/qa/gemini-task-tom-ff-visual-audit.md` (three passes of two moves, a strict check plus a candid look and feel score). Nothing paid; the full game test was skipped (docs and board only).
