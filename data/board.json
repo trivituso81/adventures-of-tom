@@ -12671,7 +12671,7 @@
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukEfcBnL47bUJYEFzjg",
     "opening": "made by c-animstudio1"
    },
    "history": [
@@ -12886,7 +12886,7 @@
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukGGbuEkeEMKspG1tGm",
     "opening": "not started"
    },
    "history": [
@@ -13297,6 +13297,29 @@
      "t": "Created by the tomguardown1 session."
     }
    ]
+  },
+  {
+   "id": "b-board-perfprompt1",
+   "tag": "board-perfprompt1",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-04",
+   "theme": "Tools",
+   "title": "board only, the prompt of card c-perf-boardcheck1 no longer contradicts itself about board.html",
+   "next": "Done: board only, the prompt of card c-perf-boardcheck1 no longer contradicts itself about board.html",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGGbuEkeEMKspG1tGm",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as board-perfprompt1. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04"
   }
  ],
  "sessions": [
@@ -13314,6 +13337,35 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGGbuEkeEMKspG1tGm",
+   "title": "Performance audit: saves, approvals, deploy, release tests",
+   "first": "2026-12-04T17:02:58-08:00",
+   "last": "2026-12-04T17:37:16-08:00",
+   "tags": [
+    "perfaudit1",
+    "board-perfprompt1"
+   ],
+   "cards": [
+    "c-perfaudit",
+    "c-perf-boardcheck1",
+    "b-board-perfprompt1"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukEfcBnL47bUJYEFzjg",
+   "title": "Play Reserve Card Flex in the Battle Guide",
+   "first": "2026-12-04T17:18:20-08:00",
+   "last": "2026-12-04T17:36:19-08:00",
+   "tags": [
+    "animstudio2"
+   ],
+   "cards": [
+    "t-reservecardplay",
+    "c-animstudio2",
+    "c-studiopilot1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
    "title": "Put Tom's own Defend video in the game and remove the old Wan Tom videos",
    "first": "2026-12-04T17:35:16-08:00",
@@ -13323,31 +13375,6 @@
    ],
    "cards": [
     "c-tomguardown1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGGbuEkeEMKspG1tGm",
-   "title": "Performance audit: saves, approvals, deploy, release tests",
-   "first": "2026-12-04T17:02:58-08:00",
-   "last": "2026-12-04T17:34:59-08:00",
-   "tags": [
-    "perfaudit1"
-   ],
-   "cards": [
-    "c-perfaudit"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEfcBnL47bUJYEFzjg",
-   "title": "Play Reserve Card Flex in the Battle Guide",
-   "first": "2026-12-04T17:18:20-08:00",
-   "last": "2026-12-04T17:34:14-08:00",
-   "tags": [
-    "animstudio2"
-   ],
-   "cards": [
-    "t-reservecardplay",
-    "c-animstudio2"
    ]
   },
   {
@@ -19609,8 +19636,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "3fc868ebd84c65545f444abcc536d3155001daef",
- "synced_at": "2026-12-05T01:36:05+00:00",
+ "synced": "72650e002a4ea09151644338f005169064af4b33",
+ "synced_at": "2026-12-05T01:37:51+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
