@@ -17791,6 +17791,29 @@
      "t": "Made by board-polishloop: the proof of the polish loop on the four moves Tom scored about 2 out of 10 (12-05 09:49). Folds in c-milerstage1."
     }
    ]
+  },
+  {
+   "id": "b-board-polishloop",
+   "tag": "board-polishloop",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-05",
+   "theme": "Game Shell",
+   "title": "new cards for a polish loop, so family moves arrive finished without Tom curating them",
+   "next": "Done: new cards for a polish loop, so family moves arrive finished without Tom curating them",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukDeFJtu4SBjCXLhRta",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as board-polishloop. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05"
   }
  ],
  "sessions": [
@@ -17820,12 +17843,14 @@
    "url": "https://claude.ai/code/session_01RXeukDeFJtu4SBjCXLhRta",
    "title": "Postmortem: Tom's whole Frequent Flier Vibe (six moves)",
    "first": "2026-12-05T09:31:25-08:00",
-   "last": "2026-12-05T09:41:04-08:00",
+   "last": "2026-12-05T09:52:05-08:00",
    "tags": [
-    "ffretro1"
+    "ffretro1",
+    "board-polishloop"
    ],
    "cards": [
-    "c-ffretro1"
+    "c-ffretro1",
+    "b-board-polishloop"
    ]
   },
   {
@@ -23708,8 +23733,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "0d9197669b761de1c12558db8177a297613643d8",
- "synced_at": "2026-12-05T17:41:18+00:00",
+ "synced": "a9460352d179f20b555723b9674e7a8c136953b8",
+ "synced_at": "2026-12-05T17:52:25+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
