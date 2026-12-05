@@ -14095,7 +14095,7 @@
    "id": "c-ilan-kit",
    "tag": "ilankit1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Characters",
    "night": false,
    "title": "Design Ilan's three Vibes and 18 moves",
@@ -14103,15 +14103,20 @@
    "blocks": [],
    "after": "nothing for Tom: end",
    "created": "2026-12-05",
-   "changed": "2026-12-05",
+   "changed": "2026-12-04",
    "chat": {
     "url": "",
-    "opening": "\"i approve full repo access for this. 1. Ilan, Tom's very good friend from college and Bobby, Tom's cousin\""
+    "opening": "pasted by Tom from the board"
    },
    "history": [
     {
      "d": "2026-12-05",
      "t": "Made by board-kits from Tom's answer (12-04 19:19): both are optional recruits, Ilan 5'8, Bobby 5'10, photos not needed because their standard battle clips are saved; \"they should each get their own design session\". Run before c-bobby-kit."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom copied the prompt to paste it into a new conversation.",
+     "at": "2026-12-05T03:29:18.247Z"
     }
    ],
    "prompt": {
