@@ -17185,6 +17185,23 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukCiupgWdvm6ZRHvL5F",
+   "title": "Install the new standard battle clips for all characters",
+   "first": "2026-12-04T21:14:27-08:00",
+   "last": "2026-12-04T22:37:32-08:00",
+   "tags": [
+    "stdposes11d",
+    "stdposes11e",
+    "stdposes11f",
+    "stdposes11g",
+    "stdposes11h",
+    "stdposes11i"
+   ],
+   "cards": [
+    "c-stdposes11"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
    "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
    "first": "2026-12-04T17:42:36-08:00",
@@ -17214,22 +17231,6 @@
    "cards": [
     "c-studiopilot1",
     "t-bagbashvoice"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCiupgWdvm6ZRHvL5F",
-   "title": "Install the new standard battle clips for all characters",
-   "first": "2026-12-04T21:14:27-08:00",
-   "last": "2026-12-04T22:29:37-08:00",
-   "tags": [
-    "stdposes11d",
-    "stdposes11e",
-    "stdposes11f",
-    "stdposes11g",
-    "stdposes11h"
-   ],
-   "cards": [
-    "c-stdposes11"
    ]
   },
   {
@@ -23473,8 +23474,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "9ca210fbfb13fc1d2fcebe7e10ae553ad5ab75b0",
- "synced_at": "2026-12-05T06:30:52+00:00",
+ "synced": "baabe6c78072ba7e547a8146735ac379c3aea652",
+ "synced_at": "2026-12-05T06:37:46+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
