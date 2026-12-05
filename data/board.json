@@ -403,7 +403,7 @@
    "title": "Judge the new Builds screen on your phone",
    "theme": "Game Shell",
    "lane": "tom",
-   "col": "wait",
+   "col": "up",
    "ask": "play",
    "where": "phone",
    "fyi": true,
@@ -428,10 +428,13 @@
     {
      "d": "2026-12-05",
      "t": "Fix fix-bccplay: builds.html (the desktop Builds page) loaded old files, tags now current."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Unblocked: Fix: Judge the new Builds screen on your phone is done."
     }
    ],
-   "first": "Wait until card c-bcc7 has shipped (this card then moves to Up next by itself).",
-   "waiting_on": "claude"
+   "first": "Wait until card c-bcc7 has shipped (this card then moves to Up next by itself)."
   },
   {
    "id": "c-battlecmd1",
@@ -16691,7 +16694,7 @@
    "id": "c-fix-bccplay",
    "tag": "fix-bccplay",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "fix": true,
    "theme": "Game Shell",
    "title": "Fix: Judge the new Builds screen on your phone",
@@ -16743,6 +16746,10 @@
     {
      "d": "2026-12-05",
      "t": "Cause: builds.html kept the old ?v=buildpill1 tags. Fixed tags and the bump tool; shipping as fix-bccplay."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Shipped as fix-bccplay: Admin ) Builds page (builds.html) now loads the new Builds screen, so the desktop browser no longer shows the old one"
     }
    ],
    "prompt": {
@@ -16756,7 +16763,8 @@
    },
    "after": "t-bccplay",
    "auto": true,
-   "started_at": "2026-12-05T06:18:41+00:00"
+   "started_at": "2026-12-05T06:18:41+00:00",
+   "done": "2026-12-04"
   },
   {
    "id": "t-svc-voice-gen",
@@ -16787,8 +16795,10 @@
    "url": "https://claude.ai/code/session_01RXeukDt6FeYnjpZQEHrumn",
    "title": "Fix: Judge the new Builds screen on your phone",
    "first": "2026-12-05T06:19:27Z",
-   "last": "2026-12-05T06:19:27Z",
-   "tags": [],
+   "last": "2026-12-05T06:21:47Z",
+   "tags": [
+    "fix-bccplay"
+   ],
    "cards": [
     "c-fix-bccplay"
    ]
@@ -23097,8 +23107,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "006224ff37c7f952af2a5141f42cb29ca1f50e16",
- "synced_at": "2026-12-05T06:20:53+00:00",
+ "synced": "53894ac1492e347e56f556416c923c2960f48ca0",
+ "synced_at": "2026-12-05T06:22:01+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
