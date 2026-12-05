@@ -205,7 +205,7 @@ SCENES.ch14After=()=>[
   {call:()=>{ setFlag('tombo:boppy2'); sfx.levelChime&&sfx.levelChime(); }},
   {talk:'Boppy',lines:['Take the Warden’s key, Tommy. It opens the gate, and it opens our front door too. Either way, nobody gets past us.']},
   {talk:'Tom',lines:['Nobody gets past us.']},
-  {if:()=>!B3_CH_ON(14),then:[{toast:'New Tombo: Nobody Gets Past Us (Tom and Boppy). Boppy is back inside with Deedee.',time:8}],else:[{toast:'New Tombo skin: Nobody Gets Past Us (Tom and Boppy). It shows when they fire a Full Super Tag Team. Boppy is back inside with Deedee.',time:8}]},
+  {if:()=>!B3_CH_ON(14),then:[{toast:'New Tombo: Nobody Gets Past Us (Tom and Boppy). Boppy is back inside with Deedee.',time:8}],else:[{toast:'New recorded lines: Tom and Boppy. They play when that pair fires a Super Tag Team. Boppy is back inside with Deedee.',time:8}]},
   {trace:'ch14-wrap'},{hearts:'tom'},{hearts:'amy'},
   {walk:'Deedee',to:[[17,10],[17,9]],speed:.26},
   {walk:'Boppy',to:[[17,10],[17,9]],speed:.26},

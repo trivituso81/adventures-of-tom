@@ -43,7 +43,7 @@ module.exports=function(T) {
 
   // 2. The live skin for a pair
   clear();
-  ok(live('tom','grace')===null&&live('grace','tom')===null,'no flags set: no skin, the plain Full Super Tag Team');
+  ok(live('tom','grace')===null&&live('grace','tom')===null,'no flags set: no skin, no recorded lines');
   flags['tombo:grace1']=true;
   ok(live('tom','grace')==='grace1'&&live('grace','tom')==='grace1','tombo:grace1 set: Squishy Delivery is live for Tom and Grace, in either order');
   ok(live('tom','rose')===null,'a skin is only live for its own pair');
@@ -66,9 +66,21 @@ module.exports=function(T) {
   const F={units:{p0:{id:'tom'},p1:{id:'grace'},p2:{id:'justin'}}};
   flags['tombo:grace1']=true;
   ok(run('b3SkinForUnits')(F,'p0','p1').id==='grace1'&&run('b3SkinForUnits')(F,'p1','p0').id==='grace1'&&run('b3SkinForUnits')(F,'p0','p2')===null,'b3SkinForUnits finds the skin by the two units\' ids');
-  const said=[]; ctx.say=(w,k,d)=>said.push([w,k,d]); run('b3SkinSay')(S.find(s=>s.id==='grace1'),'tom','grace');
-  ok(J(said.map(x=>x.slice(0,2)))===J([['grace','tombo'],['tom','tombograce']]),'Squishy Delivery plays Grace\'s line, then Tom\'s ('+J(said)+')');
+  const said=[]; ctx.say=(w,k,d)=>said.push([w,k,d]); run('b3SkinSay')(S.find(s=>s.id==='grace2'),'tom','grace');
+  ok(J(said.map(x=>x.slice(0,2)))===J([['grace','tombo2'],['tom','tombograce2']]),'Uncle Spotter Toss plays Grace\'s line, then Tom\'s ('+J(said)+')');
   ok(said[1][2]>said[0][2],'the second line starts after the first');
+  // v12bonds N1 b: a line that names a retired old move or food item is muted (third element 1) and never plays; the line stays in the data
+  said.length=0; run('b3SkinSay')(S.find(s=>s.id==='grace1'),'tom','grace'); ok(said.length===0&&run('b3SkinLines')(S.find(s=>s.id==='grace1'),'tom','grace').length===2,'Squishy Delivery\'s two lines name the squishy: both are muted, both stay in the data');
+  said.length=0; run('b3SkinSay')(S.find(s=>s.id==='grace3'),'tom','grace'); ok(J(said.map(x=>x.slice(0,2)))===J([['tom','tombograce3']]),'The Golden Dumpling Wish: Grace\'s dumpling line is muted and Tom\'s plays ('+J(said)+')');
+  const MUTED=S.flatMap(s=>s.lines.filter(l=>l[2]).map(l=>s.id+'.'+l[0]+'.'+l[1]));
+  ok(MUTED.length===12&&S.filter(s=>s.rank===4).every(s=>s.lines.every(l=>!l[2])),'12 lines are muted and none of the rank 4 skins\' (the Family Finishes and Birthday Wish keep all of theirs): '+J(MUTED));
+  // the title the screen shows: the pair\'s Bond title, replaced only by Birthday Wish (any rank) and The Extra Place (Bond III), by story flag
+  clear(); const TF=run('b3SkinTitle'),TT=(a,b,r)=>TF(a,b,r,'BASE');
+  ok(TT('tom','grace',1)==='BASE'&&TT('tom','grace',3)==='BASE','no flags: the Bond title shows for Tom and Grace');
+  flags['tombo:grace3']=true; ok(TT('tom','grace',3)==='BASE','a Primary skin never replaces the title (its name no longer shows)');
+  flags['tombo:ff4']=true; ok(TT('tom','grace',2)==='BASE'&&TT('grace','tom',3)==='The Extra Place','The Extra Place replaces Tom and Grace\'s Bond III title only');
+  flags['tombo:wish']=true; ok(TT('tom','rose',1)==='Birthday Wish'&&TT('grace','tom',1)==='Birthday Wish'&&TT('rose','grace',1)==='BASE','Birthday Wish replaces the title of Tom with Rose and Tom with Grace at any rank');
+  clear(); B3.cfg.lab=true; ok(TT('tom','grace',3)==='BASE'&&TT('tom','rose',2)==='BASE','the Battle Lab\'s every-skin switch does not rename a pair: the three Bond titles show'); clear();
   said.length=0; run('b3SkinSay')(S.find(s=>s.id==='wish'),'tom','rose');
   ok(J(said.map(x=>x.slice(0,2)))===J([['rose','wish'],['tom','wish']]),'Birthday Wish for Tom and Rose plays only their two lines ('+J(said)+')');
   clear();
@@ -83,13 +95,14 @@ module.exports=function(T) {
   ok(toasts.length===11,'11 old Tombo toasts in data/scenes.js (chapter 1 to 10) each have a Battle 3 else branch (found '+toasts.length+')');
   const chs=toasts.map(m=>+m[1]); ok(J(chs)===J([1,1,2,2,3,5,5,6,6,7,10]),'the toasts sit in chapters 1, 2, 3, 5, 6, 7 and 10 as before ('+J(chs)+')');
   for(const m of toasts) {
-    const els=m[2]; ok(/toast:'New Tombo skins?: /.test(els),'chapter '+m[1]+' Tombo toast has a Battle 3 version');
+    const els=m[2]; ok(/toast:'New recorded lines: /.test(els),'chapter '+m[1]+' Tombo toast has a Battle 3 version (v12bonds: it names the pair, not the old skin)');
     ok(!/HEART|▲|▶︎|ATTACK|HEAL|—/.test(els),'chapter '+m[1]+' Battle 3 Tombo toast uses no battle 2 words or dashes');
-    const named=[...els.matchAll(/([A-Z][^()]*?) \(Tom \+ (?:Grace|Rose|Deedee|Nara|TNB|Boppy|Amy)/g)].map(x=>x[1].replace(/^.*skins?: /,''));
-    ok(named.length>=1&&named.every(n=>names.has(n)),'chapter '+m[1]+' toast names skins in the table ('+J(named)+')');
+    const named=[...els.matchAll(/Tom \+ (Grace|Rose|Deedee|Nara|TNB|Boppy|Amy)/g)].map(x=>x[1]);
+    ok(named.length>=1&&named.every(n=>S.some(sk=>sk.pairs.some(p=>p[0]==='tom'&&p[1]===n.toLowerCase()))),'chapter '+m[1]+' toast names pairs the table has a skin for ('+J(named)+')');
+    ok(![...names].some(n=>els.includes(n)),'chapter '+m[1]+' toast names no old skin (their names no longer show)');
   }
-  ok(/else:\[\{toast:'New Tombo skins: Squishy Delivery/.test(bonus),'the bonus chapter\'s Tombos ready toast has a Battle 3 version');
-  ok(/B3_CH_ON\(21\),then:\[\{toast:'New Tombo skin: Birthday Wish/.test(bonus),'Birthday Wish has a toast under Battle 3 when its flag is set');
+  ok(/else:\[\{toast:'New recorded lines: Tom \+ Grace and Tom \+ Rose/.test(bonus),'the bonus chapter\'s Tombos ready toast has a Battle 3 version');
+  ok(/B3_CH_ON\(21\),then:\[\{toast:'New title: Birthday Wish/.test(bonus),'Birthday Wish has a toast under Battle 3 when its flag is set (it replaces the title, so it keeps its name)');
 
   // 6. The files are wired in index.html, the data before the play layer
   const html=read('index.html'),at=n=>html.indexOf(n);

@@ -50,7 +50,7 @@ function b3Preview(F,u,id,optKey) {
   const cu=b3Unit(C,u.key),isR=/^ruckus:/.test(id),S=isR?null:b3ForkFor(u,b3SkillBy(id));
   const r=isR?b3Ruckus(C,cu,id.slice(7),optKey):b3Act(C,cu,id,optKey);
   if(!r.ok) return {ok:false,why:r.why};
-  const P={ok:true,id,key:optKey,actor:u.key,name:isR?b3RuckusName(id.slice(7)):S.name,flavor:isR?[]:S.flavor.slice(),
+  const P={ok:true,id,key:optKey,actor:u.key,name:isR?(r.title||b3RuckusName(id.slice(7))):S.name,flavor:isR?[]:S.flavor.slice(),
     cost:isR?0:b3Cost(F,u,S,optKey&&optKey!=='*'?b3Options(F,u,S).find(o=>o.key===optKey):null),
     tgts:{},dets:[],pips:[],breaks:[],moves:[],heals:[],shields:[],adds:[],kos:[],revives:[],interrupts:[],grants:0,pep:0,ruckus:0,bar:[],dealt:0};
   const T=k=>P.tgts[k]||(P.tgts[k]={key:k,dmg:0,hits:0,peeve:false,resist:false,ko:false});

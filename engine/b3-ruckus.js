@@ -55,7 +55,9 @@ function b3ComboNumbers(F,x,y,kind) {
 // Can this member spend the gauge now, and on what? {ok, why, kind, cost, partner, parts:[{unit, S (their Basic), opts}], foeOpts, rank, row, A, B, title, mult, pips, all}.
 // foeOpts: the monsters the player picks from (a Tag Team hits one; a Super Tag Team hits every monster, so nobody is picked: foeOpts is empty and `all` is true).
 function b3RuckusPlan(F,u,kind) {
-  const cost=b3RuckusCost(kind),no=why=>({ok:false,why,kind,cost,parts:[],foeOpts:[]});
+  // A plan that cannot go yet still names the next family member and the pair's title, so the Combo list can show the title (spec 5.1: the 135 titles always show).
+  const cost=b3RuckusCost(kind),nx=F.over||!b3Alive(u)||u.side!=='party'?null:b3TurnOrder(F).find(x=>x!==u),pp=nx&&nx.side==='party'?nx:null,prow=pp?b3BondRow(u.id,pp.id):null,
+    no=why=>Object.assign({ok:false,why,kind,cost,parts:[],foeOpts:[]},prow?{partner:pp,row:prow,rank:b3BondOf(F,u,pp),title:b3BondTitle(prow,b3BondOf(F,u,pp))}:null);
   if(F.over||!b3Alive(u)||u.side!=='party') return no('Only the family can use the '+b3RuckusName(kind)+'.');
   if(F.grant) return no('A free Skill is waiting. Take it first.');
   if(F.ruckus<cost) return no('The Combos gauge is at '+F.ruckus+'%. '+b3RuckusName(kind)+' needs '+cost+'%.');
@@ -114,7 +116,7 @@ function b3Ruckus(F,u,kind,optKey) {
   b3KoCheck(F,c);
   b3IntentRefresh(F);
   b3EndTurn(F,u,rec,beats);
-  return {ok:true,beats,partner:P.partner.key};
+  return {ok:true,beats,partner:P.partner.key,title:P.title,rank:P.rank};
 }
 
 // ---------- The simple player ----------

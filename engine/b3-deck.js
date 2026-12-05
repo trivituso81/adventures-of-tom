@@ -28,7 +28,7 @@ function b3DeckBuild() {
   // battlecmd1: both Combos are always in the deck (the Combo list shows why one cannot be used yet); `menu` says which list an entry is in.
   if(!free) for(const k of ['double','full']) {
     const P=b3RuckusPlan(F,u,k);
-    out.push({id:'ruckus:'+k,ruckus:k,P,S:null,name:k==='full'&&P.ok?b3SkinName(F,u,P.partner,b3RuckusName(k)):b3RuckusName(k),grp:'ruckus',menu:'combo',can:P.ok?{ok:true,why:''}:{ok:false,why:P.why},cost:0,opts:P.ok?P.foeOpts:[],rec:!!(rc&&rc.skill==='ruckus:'+k)});
+    out.push({id:'ruckus:'+k,ruckus:k,P,S:null,name:P.title?(typeof b3SkinTitle==='function'?b3SkinTitle(u.id,P.partner.id,P.rank,P.title):P.title):b3RuckusName(k),grp:'ruckus',menu:'combo',can:P.ok?{ok:true,why:''}:{ok:false,why:P.why},cost:0,opts:P.ok?P.foeOpts:[],rec:!!(rc&&rc.skill==='ruckus:'+k)});
   }
   for(const base of b3Skills(F,u)) {
     // v12overpep: a Core Skill with Overpep open carries `ov` ({why: '' when it can be turned on, on, cost}); with the pill on, the entry is the Overpepped Skill (same id, `over:true`).
@@ -128,7 +128,7 @@ function bxPeeve(x,sel,u) {
 // The kind words beside the flavor circle, the menu's way: "Racket basic", "Clobber skill"; a Combo says who it is with.
 function bxKind(x) {
   if(x.ruckus&&!x.P.partner) return B3_FORECAST.badge.combo;
-  if(x.ruckus) { const base=b3RuckusName(x.ruckus); return x.name!==base?bxW(B3_FORECAST.skinWith,{name:base,p:x.P.partner.name}):bxW(B3_FORECAST.withP,{p:x.P.partner.name}); }   // a Tombo skin (b3s16) keeps saying what it is
+  if(x.ruckus) return bxW(B3_FORECAST.skinWith,{name:b3RuckusName(x.ruckus),p:x.P.partner.name});   // v12bonds: the name is the pair's Bond title, so the kind line says which spend it is and who with
   if(x.item) return B3_FORECAST.itCat[x.cat];
   const S=x.S,k=B3_KIND[S.slot==='cap'?'cap':S.id==='pick_me_up'?'revive':S.slot]||B3_KIND.s1;
   return S.flavor.map(f=>B3_FLAVORS[f].name).join(' and ')+' '+k;

@@ -251,8 +251,8 @@ function b3Show(b) {
   // The Super Tag Team (stage 6): the gauge moves (the RUCKUS button is its bar), a Mix is named, and a spend is announced.
   else if(b.t==='ruckus') { V.ruckus=b.v; b3RenderCombo(); if(b.n>0) coCombo(b.n); }   // the gain sparks on the Combo bar (R25)
   else if(b.t==='mix') { b3Pop(b.tgt,'MIX!','#ffe27a',{sc:2}); b3Sfx('combo'); b3Say('A Mix: '+b3Name(b.src)+' hit '+b3Name(b.tgt)+' with a different flavor than their teammate.'); }
-  // A Full Super Tag Team with a live Tombo skin (engine/b3-skins.js) shows the skin's name and plays the pair's recorded lines; the result is the rule's.
-  else if(b.t==='ruckusSpend') { const sk=b.kind==='full'?b3SkinForUnits(B3.F,b.src,b.partner):null,nm=sk?sk.name:b.name;
+  // A spend shows the pair's Bond title (v12bonds: Birthday Wish and The Extra Place may replace it, engine/b3-skins.js) and, for a Super Tag Team with a live Tombo skin, plays the pair's recorded lines that are not muted; the result is the rule's.
+  else if(b.t==='ruckusSpend') { const sk=b.kind==='full'?b3SkinForUnits(B3.F,b.src,b.partner):null,nm=b3SkinTitle(b3Unit(B3.F,b.src).id,b3Unit(B3.F,b.partner).id,b.rank,b.name);
     b3Word(nm.toUpperCase()+'!','#ffd36b'); b3Sfx('combo'); b3Say(b3Name(b.src)+' and '+b3Name(b.partner)+': '+nm+'!');
     if(sk) b3SkinSay(sk,b3Unit(B3.F,b.src).id,b3Unit(B3.F,b.partner).id); }
   else if(b.t==='detonate') {

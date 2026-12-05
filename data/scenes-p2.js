@@ -170,7 +170,7 @@ SCENES.ch11Meet=[
   {trace:'tnb-nara-arrive'},
   {talk:'TNB',lookAt:'TNB',lines:['Okay, everybody. It’s always dusk here and nobody has slept, so I’m calling a sleepover before we go any farther.','We have a blanket, a dog, and nine hours of dusk.','Tom, build the fort. I’ll make the snacks.']},
   {flag:'tombo:ff1'},
-  {if:()=>!B3_CH_ON(11),then:[{toast:'New Tombo: Sleepover at Tom’s (Tom, TNB, Grace, Rose in front). 50% HEART.',time:4.5}],else:[{toast:'New Tombo skin: Sleepover at Tom’s (Rose + TNB). It shows when they fire a Full Super Tag Team.',time:4.5}]},
+  {if:()=>!B3_CH_ON(11),then:[{toast:'New Tombo: Sleepover at Tom’s (Tom, TNB, Grace, Rose in front). 50% HEART.',time:4.5}],else:[{toast:'New recorded lines: Rose + TNB. They play when that pair fires a Super Tag Team.',time:4.5}]},
   {flag:'ch11-met'},
   {toast:'TNB and Nara are on the bench. Sit at a gold Boarding Gate bench to bring them out front.',time:6},
   {toast:'Goal: look around the Concourse, then walk east to Gate Infinity.',time:5},
