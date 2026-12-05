@@ -17948,13 +17948,17 @@
    "created": "2026-12-04",
    "changed": "2026-12-04",
    "chat": {
-    "url": "",
-    "opening": ""
+    "url": "https://claude.ai/code/session_01RXeukFo5BepZ4WFx5yi5s5",
+    "opening": "\"Read CLAUDE.md and start card c-guardfresh1: open data/board.json, use the prompt text on that card, and follow it exactly.\""
    },
    "history": [
     {
      "d": "2026-12-04",
      "t": "Tom: \"we need to undo all of this and just create fresh animations ... i want to do this in a new chat\""
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -17966,8 +17970,7 @@
     "effort": "medium (known steps, frames judged by eye)",
     "text": "Read CLAUDE.md, claude/animation-studio.md (the whole file) and the history of cards c-guardclips, c-guardclips2, c-guardrise1, c-guardtom1 in data/board.json. Your first push is the commit board: start c-guardfresh1. Facts: Tom's guard in the game is his own arms-crossed upload (art/raw/clips/own-tom-guard-t1.mp4). The animator's Tom rise and lower clips (a boxing stance like the other eight) had a beige ground patch between the feet; two shape-based cleanups failed and a colour cleanup distorted Tom (shoes and outline eaten), so it was undone in guardtom2. Rule from Tom (12-04 23:19): never remove artifacts by cutting pixels; make a fresh animation instead. Do: (1) write the animator message for ONE fresh Tom guard rise clip and ONE guard lower clip in the Animation Studio method (pictures first, then clips): same Tom picture as the other eight use (art/raw/studio/guard/ has their start and pose pictures; if Tom's start and pose pictures are missing, make them the way guardpics1 made the others), the message must say in words: no ground shadow, no contact shadow, no floor patch, no cast shadow under or between the feet, flat #FF00FF background, feet planted, 24 fps, 56 pictures, 720x1280 (names tom-guard-rise and tom-guard-lower). Put the message on a new Tom card (ask setup) that blocks a new Claude card for the bake, with the exact words for Tom to paste in the fal chat. (2) Do NOT bake anything until the clips are in and you have looked at the feet of every frame (crop and enlarge) and found no patch; if a patch is there, do not clean it: say so and ask for a redo. When clean, bake as the other eight were (rise clip, pose loop, lower clip joined at the best matching pair of pictures; see CHANGES guardclips2) with bake_clip.py --kind guard --key soft, then python3 -I tools/guardrise_test.py, python3 -I tools/video_only_test.py, python3 tools/smoke.py, python3 tools/ship.py guardfresh1. Tell Tom with the two-line handoff and card links. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end",
-   "done": "2026-12-04"
+   "after": "nothing for Tom: end"
   },
   {
    "id": "b-guardtom2",
