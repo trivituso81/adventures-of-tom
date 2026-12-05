@@ -14248,7 +14248,7 @@
    "id": "c-studioapi1",
    "tag": "studioapi1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Studio by the API: one tap per step, no copy and paste",
@@ -14257,8 +14257,8 @@
    "changed": "2026-12-04",
    "blocks": [],
    "chat": {
-    "url": "https://claude.ai/code/session_01RXeukEfcBnL47bUJYEFzjg",
-    "opening": "\"I've been using the attached spec for Gemini to help me with producing the assets\""
+    "url": "",
+    "opening": "pasted by Tom from the board"
    },
    "prompt": {
     "what": "Builds one-tap studio steps on the board that run the pilot's exact fal settings through the repo's key, so you never copy and paste between Claude and fal.\nFirst a 25 cent replay of one pilot clip proves the API matches the fal chat.",
@@ -14274,6 +14274,11 @@
     {
      "d": "2026-12-04",
      "t": "Tom (19:43): \"but what about the workflow and all the research we did? this process is still onerous\". The pilot showed about five hand-carried fal round trips for one move and proved fal takes pictures by repo link, so the fal chat no longer earns its cost in Tom's time. This card moves the port of animation-studio.md section 7 forward, gated on a 25 cent parity replay instead of a whole Vibe."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom copied the prompt to paste it into a new conversation.",
+     "at": "2026-12-05T03:51:07.965Z"
     }
    ]
   },
