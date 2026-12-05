@@ -16788,7 +16788,7 @@
    "id": "c-guardidle1",
    "tag": "guardidle1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Guard idle loop between the guard rise and lowering",
    "blocks": [],
@@ -16807,6 +16807,10 @@
     {
      "d": "2026-12-05",
      "t": "Started late: the first push of the session is the board commit and the card itself (the session read the board first but wrote the card with the work)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as guardidle1: a guard idle loop plays after the guard rises and until the guard ends"
     }
    ],
    "after": "t-guardidleplay",
@@ -16818,7 +16822,8 @@
     "model": "Claude Sonnet 5.5 (row C, built and tested in one session)",
     "effort": "medium (known steps, one engine function)",
     "text": "Done in the session that made it. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-05"
   },
   {
    "id": "t-guardidleplay",
@@ -16921,6 +16926,18 @@
    ],
    "cards": [
     "c-bcc3"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGNwe6DDodwmKM7YCj",
+   "title": "Guard idle loop between the guard rise and lowering",
+   "first": "2026-12-05T02:05:34-08:00",
+   "last": "2026-12-05T02:06:10-08:00",
+   "tags": [
+    "guardidle1"
+   ],
+   "cards": [
+    "c-guardidle1"
    ]
   },
   {
@@ -23327,8 +23344,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "e17899d0203e3e035824967d58f8e145ccf3b501",
- "synced_at": "2026-12-05T10:04:56+00:00",
+ "synced": "97ab867a1411bc5fa037bc3224654efe350d48af",
+ "synced_at": "2026-12-05T10:06:28+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
