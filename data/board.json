@@ -58,6 +58,44 @@
  ],
  "cards": [
   {
+   "id": "c-radialfix2",
+   "tag": "radialfix2",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "fix": true,
+   "title": "Radial menu: Tom's second QA notes",
+   "next": "Fixing Tom's second round of QA notes on the radial menu.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "reports": [
+    {
+     "d": "2026-12-05",
+     "t": "Ability names clip letter tails (Cartridae, Fliaht); two-attribute moves need the split well (Cartridge Blow: purple Racket and gold Razzle with the gold divider); Overpep toggle: slate track off, gold on, cream knob; left bracket missing on the Gamer Geek column; Back and Overpep chips should be the same height and style; Reserve Card Flex text runs into the cost block. Vibe emblems: remove the square backing card, body peach and detail navy, no cream ring, tilted 8 to 10 degrees counterclockwise and lower past the rank ribbon, soft drop shadow."
+    }
+   ],
+   "prompt": {
+    "what": "Fix Tom's second round of QA notes on the radial menu.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: a look Tom judges by taste)",
+    "effort": "medium (the notes are specific)",
+    "text": "Read CLAUDE.md, then card c-radialfix2 in data/board.json (reports has Tom's notes) and engine/b3-radial.js. Fix each note, run tools/radial_test.py and tools/smoke.py, ship radialfix2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "\"Letters with tails are cut off\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 15:26): Ability names clip letter tails (Cartridae, Fliaht); two-attribute moves need the split well (Cartridge Blow: purple Racket and gold Razzle with the gold divider); Overpep toggle: slate track off, gold on, cream knob; left bracket missing on the Gamer Geek column; Back and Overpep chips should be the same height and style; Reserve Card Flex text runs into the cost block. Vibe emblems: remove the square backing card, body peach and detail navy, no cream ring, tilted 8 to 10 degrees counterclockwise and lower past the rank ribbon, soft drop shadow."
+    }
+   ]
+  },
+  {
    "id": "c-radialfix1",
    "tag": "radialfix1",
    "lane": "claude",
