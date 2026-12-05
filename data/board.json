@@ -16223,6 +16223,26 @@
    "done": "2026-12-05"
   },
   {
+   "id": "t-suitedoorplay",
+   "title": "Play Suite Door Slide in the Battle Guide",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "where": "phone",
+   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says suitedoor1 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Suite Door Slide, press Whole move, Play at 1x. To see the doors, the ding and the DO NOT DISTURB sign, tap See it in a fight on the same page and use the move on Tom's turn. Look at: (1) the slam is the joke and must be quick: the doors should shut in half a second, not drift; (2) the line Go away. (computer voice until you record it) lands just before the doors close, with the mouth moving and ending closed; (3) his smug face while the doors stay shut for about two seconds; (4) the recovery: the slide back and the open back with no jump, ending on his idle; (5) the whole move feels like 7 seconds. Then tap All good, or Something is wrong and say which part.",
+   "blocks": [],
+   "fyi": true,
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Created by the suitedoor1 session (card c-suitedoor1): Tom plays the new Suite Door Slide. Nothing waits on this card; flightcancel1 and milertransfer1 are separate moves."
+    }
+   ]
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -16244,26 +16264,6 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
-  },
-  {
-   "id": "t-suitedoorplay",
-   "title": "Play Suite Door Slide in the Battle Guide",
-   "theme": "Battle Animations",
-   "lane": "tom",
-   "col": "up",
-   "ask": "play",
-   "where": "phone",
-   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says suitedoor1 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Suite Door Slide, press Whole move, Play at 1x. To see the doors, the ding and the DO NOT DISTURB sign, tap See it in a fight on the same page and use the move on Tom's turn. Look at: (1) the slam is the joke and must be quick: the doors should shut in half a second, not drift; (2) the line Go away. (computer voice until you record it) lands just before the doors close, with the mouth moving and ending closed; (3) his smug face while the doors stay shut for about two seconds; (4) the recovery: the slide back and the open back with no jump, ending on his idle; (5) the whole move feels like 7 seconds. Then tap All good, or Something is wrong and say which part.",
-   "blocks": [],
-   "fyi": true,
-   "created": "2026-12-05",
-   "changed": "2026-12-05",
-   "history": [
-    {
-     "d": "2026-12-05",
-     "t": "Created by the suitedoor1 session (card c-suitedoor1): Tom plays the new Suite Door Slide. Nothing waits on this card; flightcancel1 and milertransfer1 are separate moves."
-    }
-   ]
   }
  ],
  "sessions": [
