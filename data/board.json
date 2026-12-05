@@ -13383,6 +13383,10 @@
     {
      "d": "2026-12-05",
      "t": "Tom: \"The Rose Lamy's picture is for her victory pose\". Filed as art/raw/studio/rose-victory-start.png (stdposes11e). It is a start picture only: her victory in the game does not change until a victory video made from it is uploaded."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom (with a screen recording): \"Tom was like his animation was like spazzing out\". Not reproduced in a test fight; Tom's own clips were not touched. Found and fixed (stdposes11f): six clips pointed at an old cache address for their picture sheet."
     }
    ],
    "prompt": {
@@ -14101,7 +14105,7 @@
    "title": "Look at the new standard clips in a fight",
    "ask": "play",
    "where": "phone",
-   "next": "Open ADMIN > BATTLE GUIDE > Animations, pick Tom, and play Idle, Run, Hit, Dodge, Guard, Knocked out and Victory in the preview. Then start a test fight and look at the feet (no beige patch) and the height next to Tom. Repeat for Justin and Olivia (their sizes changed) and one more person. Tap All good, or Something is wrong and name the person and state. Also look at Amy, Rose, Olivia, Grace, Deedee and TNB again: their clips were replaced (build stdposes11d), and TNB's Defend has the new clean hair.",
+   "next": "Open ADMIN > BATTLE GUIDE > Animations, pick Tom, and play Idle, Run, Hit, Dodge, Guard, Knocked out and Victory in the preview. Then start a test fight and look at the feet (no beige patch) and the height next to Tom. Repeat for Justin and Olivia (their sizes changed) and one more person. Tap All good, or Something is wrong and name the person and state. Also look at Amy, Rose, Olivia, Grace, Deedee and TNB again: their clips were replaced (build stdposes11d), and TNB's Defend has the new clean hair. If Tom's figure still blinks or jumps in a fight after RELOAD (build stdposes11f or later), tap Something is wrong and say which screen and whose turn it is.",
    "steps": [
     "Open ADMIN > BATTLE GUIDE > Animations > Tom and play each of the seven standard poses in the preview.",
     "Start a test fight (ADMIN > BATTLE LAB) and look at everyone's feet and height next to Tom.",
