@@ -1342,6 +1342,12 @@
    "minutes": 2
   },
   {
+   "id": "music_fight_test",
+   "cmd": "python3 -I tools/music_fight_test.py",
+   "group": "g5",
+   "minutes": 2
+  },
+  {
    "id": "amber_test",
    "cmd": "python3 -I tools/amber_test.py",
    "group": "g5",
