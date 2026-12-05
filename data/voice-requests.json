@@ -16,6 +16,23 @@
    "script": "[sterm, very fast] Go away.",
    "at": 1796496915769,
    "rid": "r1796496915769-wb4"
+  },
+  {
+   "kind": "tts",
+   "line": "b|tom|Your flight is canceled. Enjoy the terminal.",
+   "voice_id": "cjVigY5qzO86Huf0OWal",
+   "fallback_ids": [],
+   "text": "[stern] Your flight is canceled. [taunting]Enjoy the terminal!",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.85,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[stern] Your flight is canceled. [taunting]Enjoy the terminal!",
+   "at": 1796496933750,
+   "rid": "r1796496933750-j5x"
   }
  ],
  "cancel": []
