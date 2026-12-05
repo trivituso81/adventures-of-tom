@@ -1089,9 +1089,9 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 |---|---|---|
 | studio/batch-00-mouthtrack.json | {"brace7": [16.7, "anc", 0, 1], "brace8": [16.7, "anc", 0, 1], "brace9": [16.7, "anc", 0, 1], "brace10": [16.5 | 2026-12-05 |
 | studio/batch-00-mouthtrack.py | import numpy as np, glob, json, sys | 2026-12-05 |
-| studio/batch-00-pilot.md | Batch 00: the pilot, Tom's Overhead-Bin Bag Bash (card c-studiopilot1) | 2026-12-04 |
-| studio/batch-01.md | Batch 01: Tom's Frequent Flier Skill 3, Skill 4 and Capstone (card c-studiobatch1) | 2026-12-04 |
-| studio/tom-guard-fresh.md | Tom's fresh guard (cards c-guardfresh1, t-guardfresh-paste, c-guardfresh2) |  |
+| studio/batch-00-pilot.md | Batch 00: the pilot, Tom's Overhead-Bin Bag Bash (card c-studiopilot1) | 2026-12-05 |
+| studio/batch-01.md | Batch 01: Tom's Frequent Flier Skill 3, Skill 4 and Capstone (card c-studiobatch1) | 2026-12-05 |
+| studio/tom-guard-fresh.md | Tom's fresh guard (cards c-guardfresh1, t-guardfresh-paste, c-guardfresh2) | 2026-12-05 |
 
 ## tom
 

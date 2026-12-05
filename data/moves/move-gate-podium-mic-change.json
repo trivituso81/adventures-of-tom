@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:gate_podium_mic_change",
- "rev": 1,
+ "rev": 2,
  "live": {
   "body": {
    "clip": "tom_fcx_cross",
@@ -266,7 +266,7 @@
       "do": "roll",
       "asset": "tom/splitflap",
       "rest": [
-       40,
+       92,
        0
       ],
       "keys": [
@@ -434,6 +434,12 @@
    "at": "2026-12-05T01:00:00-08:00",
    "by": "claude",
    "what": "c-flightcancel1: Flight Canceled from the studio batch 1 files: four parts in exactly 7.00 s (ahem 1.00, cross 1.30, the line hold 3.10 with the boom at 5.20, settle 1.60), Tom stays home; the podium, the split-flap board, the shout wave and the knock are drawn by the game. Rules, numbers and id unchanged (display name only)."
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-05T01:45:00-08:00",
+   "by": "claude",
+   "what": "c-flightcancel1 part c: the real podium and board pictures are baked (tom/podium, tom/splitflap). Seen with them in the Battle Guide preview and a real fight in portrait and landscape: the board stood at rest 40 and its last letter hid behind Tom and Grace (it read CANCELE), so its resting place moved to 92 rows toward the monsters. Nothing else changed: no rule, number, id or time."
   }
  ]
 }
