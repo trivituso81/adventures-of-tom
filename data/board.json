@@ -18940,32 +18940,6 @@
    "cards": [
     "c-ch2lessons"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFovmpwidf6dk3L6j9",
-   "title": "Fix the START tasks for Opus medium and Sonnet high",
-   "first": "2026-11-21T00:54:47Z",
-   "last": "2026-11-21T01:06:11Z",
-   "tags": [
-    "startfix1"
-   ],
-   "cards": [
-    "c-startfix",
-    "t-startfix-look"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDTkmoL6tBRFc6nUoE",
-   "title": "Battle system stage 15: chapter 1 story switch",
-   "first": "2026-11-20T23:19:07-08:00",
-   "last": "2026-11-21T01:05:42-08:00",
-   "tags": [
-    "fix-conflictmarks",
-    "b3s15"
-   ],
-   "cards": [
-    "c-b3s15"
-   ]
   }
  ],
  "seen": {
@@ -19107,8 +19081,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "8ab5f7269c1aae9610a75ecbd8c4af15b07b13c4",
- "synced_at": "2026-12-05T01:05:36+00:00",
+ "synced": "54f917552a1d5803d023e1c287f6f0d3b30c37c9",
+ "synced_at": "2026-12-05T01:06:25+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
