@@ -16570,29 +16570,6 @@
    "done": "2026-12-05"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-05",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-05",
-   "changed": "2026-12-05"
-  },
-  {
    "id": "c-flightcancel2",
    "tag": "flightcancel2",
    "lane": "claude",
@@ -16641,6 +16618,29 @@
     "text": "Read CLAUDE.md, then cards c-flightcancel2 and t-flightcancelplay in data/board.json, history included, and the flightcancel1 heading in docs/CHANGES.md. Your first push is the commit board: start c-flightcancel2. Tom's words: it looks reall bad. the sound effect looks amateur and probably needs custom graphic, the podium is super tiny, the cancelled sign is just on the ground? its not funny, the timing is off and it takes away the comedy. Keep the clips and their seconds (ahem 1.00, cross 1.30, line hold 3.10, settle 1.60) and every rule, number and id of the move; change only what the game draws and when: the podium bigger and in front of Tom, the board not spoiling the line (it comes in on the word canceled) and not standing on the ground, and a custom painted graphic for the boom made through the Art Library (one Tom pictures card, bake it once approved). Look at frames in the Battle Guide preview and a real fight in portrait and landscape before pushing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "t-flightcancelplay"
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-05",
+   "changed": "2026-12-05"
   }
  ],
  "sessions": [
