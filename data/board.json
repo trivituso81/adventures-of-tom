@@ -14310,6 +14310,21 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukEfcBnL47bUJYEFzjg",
+   "title": "Play Reserve Card Flex in the Battle Guide",
+   "first": "2026-12-04T17:18:20-08:00",
+   "last": "2026-12-04T19:45:22-08:00",
+   "tags": [
+    "animstudio2"
+   ],
+   "cards": [
+    "t-reservecardplay",
+    "c-animstudio2",
+    "c-studiopilot1",
+    "c-studioapi1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGSbuHVeukGSbuH9Ah4HLKzJJKx",
    "title": "Install the new standard battle clips for all characters",
    "first": "2026-12-04T19:40:24-08:00",
@@ -14530,20 +14545,6 @@
     "c-perfaudit",
     "c-perf-boardcheck1",
     "b-board-perfprompt1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEfcBnL47bUJYEFzjg",
-   "title": "Play Reserve Card Flex in the Battle Guide",
-   "first": "2026-12-04T17:18:20-08:00",
-   "last": "2026-12-04T17:36:19-08:00",
-   "tags": [
-    "animstudio2"
-   ],
-   "cards": [
-    "t-reservecardplay",
-    "c-animstudio2",
-    "c-studiopilot1"
    ]
   },
   {
@@ -20548,8 +20549,8 @@
    "takes/20261205T032942-w5p/state.json"
   ]
  },
- "synced": "1fa67aab7cc06456cf951b5e2636b2da135a5a8f",
- "synced_at": "2026-12-05T03:45:14+00:00",
+ "synced": "9a310325aa73ba6dfac75dcef1296f29919dbcce",
+ "synced_at": "2026-12-05T03:45:37+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
