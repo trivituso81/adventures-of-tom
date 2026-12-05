@@ -22,6 +22,10 @@ Card c-ilan-heroprompts. Two Characters entries in group Ilan, copied from Micha
 - **Checks:** entries 1218 to 1220 (Characters 436 to 438), every other entry byte for byte the same; `node tools/art-library/validate.js` shows only the old deedee-hero note that is already on main; `python3 tools/hidebf_test.py` FAILS []; `python3 tools/board_check.py` ok. No Characters EXPECT count exists in the Art Library tests (hidebf counts the tab from the file). No game file changed, so the full game test was skipped (Battle Guide and docs rule). No paid job ran.
 - **Cost:** each Generate is about $0.05 ($0.04 a picture plus $0.01 for the one reference). Next: Tom's card t-ilan-heroart.
 
+## studiopilot1j (2026-12-04): the pilot's shove and settle are remade on Tom's new push picture and checked; preview 2 sent
+
+Raw sources and docs only (full test skipped). Two new clips (art/raw/clips/studio-tom-ffs2-shove-t2.mp4, -settle-t2.mp4): feet on one row, every join 0.984 or more in outline, the bag's release at shove frame 19. The matte message for brace t1, shove t2 and settle t2 is in claude/studio/batch-00-pilot.md.
+
 ## studiopilot1i (2026-12-04): the pilot's shove and settle clips are to be made again on Tom's new push picture
 
 Docs only, nothing paid (full test skipped). The matte message is withdrawn because the shove and settle clips end and start on the old push picture. The redo message for those two clips (brace unchanged) is in claude/studio/batch-00-pilot.md.

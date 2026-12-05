@@ -297,7 +297,43 @@ Prompt: Locked camera, flat grey background, silent. His feet stay planted on th
 REPLY FORMAT: one line per job, in order: job number, file name, permanent link, model, settings, seed, prompt as sent, length made in seconds, frame size and frame rate, charge. Then the total charge. Then any saved rule or account setting of yours that changed a job, or "none".
 ```
 
-Reply 5: (waiting)
+Reply 5 (Tom pasted it back 12-04 20:17, with a zip he downloaded; not needed): both clips ran once, none failed.
+
+| Job | File | Link | Asked | Made | Charge |
+|---|---|---|---|---|---|
+| 12 | studio-tom-ffs2-shove-t2.mp4 | https://v3b.fal.media/files/b/0ab527fd/jMk8Q83Cs7NAdrSZpT3cy_minimax-h3.mp4 | 2.0 s | 2.333 s, 56 frames, 768x1344, 24 fps | not reported |
+| 13 | studio-tom-ffs2-settle-t2.mp4 | https://v3b.fal.media/files/b/0ab527fd/ABFIblA3rcLZ9c07bziim_minimax-h3.mp4 | 1.5 s | 1.625 s, 39 frames, 768x1344, 24 fps | not reported |
+
+The zip's names came back changed again (`01-tom-clip-redo-job12-shove.mp4`, `02-tom-clip-redo-job13-settle.mp4`); the reply's names were exact. Both links downloaded on the first try. Saved as `art/raw/clips/studio-tom-ffs2-shove-t2.mp4` and `-settle-t2.mp4`.
+
+Claude's checks (every frame, same fit as reply 4):
+- Feet on row 1101 in every frame of both; first and last frames differ from their pictures by 3.9 to 4.2 percent; background 124 to 125, corner variation under 0.6.
+- Shove t2: f1 to f9 holds A2. f10 to f18 the gather: the wristwatch hand comes up to his chest, the forward hand rises open, his head tips down and his eyes half close (f15 to f18). f19 to f23 both arms drive out toward the left edge, eyes open, brows low, mouth closed. f24 on settles into the new B and holds. No blink, no twist hiding the shirt this time, hands empty. Clean.
+- Settle t2: f1 to f5 holds B. f6 to f19 the arms drop and he straightens, a blink at f13. f20 on the idle. Clean.
+- Cuts: shove t2 f6 to f30 (25 frames in 0.50 s, 2.08x), settle t2 f4 to f25 (22 frames in 0.65 s, 1.41x); brace t1 f7 to f25 as before. Release mark: shove t2 frame 19, at 0.60 + (19 - 6) / 25 x 0.50 = 0.86 s.
+- Joins: brace f25 to shove f6 0.986 (2.4%); shove f30, the hold, to settle f4 0.990 (1.7%; settle f6 was 0.934 because the arms already move there, so the cut starts at f4); settle f25 to the anchor 0.984 (4.2%); the hold against the new B picture 0.982.
+- Preview 2 sent to Tom (`bagbash-preview-2.mp4`, same layout as the first).
+
+### Step 4: the matte message (given with preview 2; to be sent only if it passes)
+
+```
+MATTE LIST: Tom, Overhead-Bin Bag Bash. 3 background-removal jobs. This message is my OK to run all 3 now, without asking again. Run each job exactly once. If a job fails, write FAILED and the reason and go on with the others. Do not make any new video, picture or extra version.
+
+Settings for every job: Bria Video Background Removal v3. Whole clip, no trim, no crop, no resize. Background: transparent. Output: WebM, VP9, with an alpha channel. No audio. Save each result to the library under its file name. If a result has no alpha channel, or comes back with a black or colored background instead of a transparent one, write FAILED for it and say what came back.
+
+JOB 14. File: studio-tom-ffs2-brace-t1-matte.webm
+Source: https://v3b.fal.media/files/b/0ab526e8/CRp62HzSKmDW97MQRJc4X_minimax-h3.mp4
+
+JOB 15. File: studio-tom-ffs2-shove-t2-matte.webm
+Source: https://v3b.fal.media/files/b/0ab527fd/jMk8Q83Cs7NAdrSZpT3cy_minimax-h3.mp4
+
+JOB 16. File: studio-tom-ffs2-settle-t2-matte.webm
+Source: https://v3b.fal.media/files/b/0ab527fd/ABFIblA3rcLZ9c07bziim_minimax-h3.mp4
+
+REPLY FORMAT: one line per job, in order: job number, file name, permanent link, model, settings, length in seconds, frame size and frame rate, whether it has an alpha channel, charge. Then the total charge. Then any saved rule or account setting of yours that changed a job, or "none".
+```
+
+Reply 6: (waiting)
 
 
 ## 3. Protocol numbers
