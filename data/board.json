@@ -13343,7 +13343,11 @@
      "t": "Tom (5:34 pm, after the first play): \"his running animation is too fast\". The run in was 0.35 s and the run home 0.25 s (the order's numbers). Made them the game standard 0.55 s and 0.50 s; the move grows to 4.25 s, over the 4 s Basic limit, said to Tom."
     }
    ],
-   "done": "2026-12-04"
+   "done": "2026-12-04",
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukFvHWtpr8P79HQjgXN",
+    "opening": "unknown"
+   }
   },
   {
    "id": "t-reservecard2play",
@@ -13378,6 +13382,20 @@
    "cards": [
     "c-v12overpep",
     "c-v12ledger"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukFvHWtpr8P79HQjgXN",
+   "title": "Wire Tom's Reserve Card Flex from his new video bundle",
+   "first": "2026-12-04T15:33:03-08:00",
+   "last": "2026-12-04T17:38:33-08:00",
+   "tags": [
+    "reservecard1",
+    "reservecard2"
+   ],
+   "cards": [
+    "c-reservecard1",
+    "c-reservecard2"
    ]
   },
   {
@@ -13470,18 +13488,6 @@
    "cards": [
     "c-perfaudit",
     "b-perfaudit0"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFvHWtpr8P79HQjgXN",
-   "title": "Wire Tom's Reserve Card Flex from his new video bundle",
-   "first": "2026-12-04T15:33:03-08:00",
-   "last": "2026-12-04T16:51:33-08:00",
-   "tags": [
-    "reservecard1"
-   ],
-   "cards": [
-    "c-reservecard1"
    ]
   },
   {
@@ -19680,8 +19686,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "72650e002a4ea09151644338f005169064af4b33",
- "synced_at": "2026-12-05T01:37:51+00:00",
+ "synced": "13f6a6ff1492b3816a0ff4601acdf3fb9c95dbd0",
+ "synced_at": "2026-12-05T01:38:42+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
