@@ -2029,6 +2029,15 @@
    "source": "art-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/47500676547",
    "at": "2026-12-05T08:45:36Z",
    "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47500676547"
+  },
+  {
+   "service": "xai",
+   "date": "2026-12-05",
+   "amount": 0.0469,
+   "what": "Art Library pictures and their QA checks made on xAI by the art-gen Action (stage-tom-noflying)",
+   "source": "art-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/47507328168",
+   "at": "2026-12-05T10:03:23Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47507328168"
   }
  ],
  "balances": [
