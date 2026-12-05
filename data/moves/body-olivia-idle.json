@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:olivia:idle",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "clip": "olivia_idle"
@@ -19,6 +19,12 @@
   {
    "rev": 2,
    "at": "2026-12-05T02:32:58Z",
+   "by": "claude",
+   "what": "body:olivia:idle: video olivia_idle from the Battle Guide"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-05T05:20:30Z",
    "by": "claude",
    "what": "body:olivia:idle: video olivia_idle from the Battle Guide"
   }

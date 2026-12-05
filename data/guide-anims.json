@@ -1802,7 +1802,7 @@
      "price": null
     },
     {
-     "id": "shoo",
+     "id": "face",
      "clip": "tom_ffb_shoo",
      "own": true,
      "job": null,
@@ -1814,8 +1814,8 @@
      "price": null
     },
     {
-     "id": "talk",
-     "clip": "tom_ffb_talk",
+     "id": "shoo",
+     "clip": "tom_ffb_shoo",
      "own": true,
      "job": null,
      "made": true,

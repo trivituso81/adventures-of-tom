@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:amy:hit",
- "rev": 1,
+ "rev": 2,
  "live": {
   "body": {
    "clip": "amy_hit"
@@ -13,6 +13,12 @@
   {
    "rev": 1,
    "at": "2026-12-05T02:18:38Z",
+   "by": "claude",
+   "what": "body:amy:hit: video amy_hit from the Battle Guide"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-05T05:15:58Z",
    "by": "claude",
    "what": "body:amy:hit: video amy_hit from the Battle Guide"
   }

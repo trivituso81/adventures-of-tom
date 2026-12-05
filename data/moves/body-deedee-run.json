@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:deedee:run",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "clip": "deedee_run"
@@ -19,6 +19,12 @@
   {
    "rev": 2,
    "at": "2026-12-05T02:14:29Z",
+   "by": "claude",
+   "what": "body:deedee:run: video deedee_run from the Battle Guide"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-05T05:28:48Z",
    "by": "claude",
    "what": "body:deedee:run: video deedee_run from the Battle Guide"
   }

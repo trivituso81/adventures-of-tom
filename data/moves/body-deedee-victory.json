@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:deedee:victory",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "clip": "deedee_victory"
@@ -19,6 +19,12 @@
   {
    "rev": 2,
    "at": "2026-12-05T02:15:18Z",
+   "by": "claude",
+   "what": "body:deedee:victory: video deedee_victory from the Battle Guide"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-05T05:28:08Z",
    "by": "claude",
    "what": "body:deedee:victory: video deedee_victory from the Battle Guide"
   }

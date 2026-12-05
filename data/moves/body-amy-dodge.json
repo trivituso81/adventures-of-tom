@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:amy:dodge",
- "rev": 1,
+ "rev": 2,
  "live": {
   "body": {
    "clip": "amy_dodge"
@@ -13,6 +13,12 @@
   {
    "rev": 1,
    "at": "2026-12-05T02:18:47Z",
+   "by": "claude",
+   "what": "body:amy:dodge: video amy_dodge from the Battle Guide"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-05T05:16:15Z",
    "by": "claude",
    "what": "body:amy:dodge: video amy_dodge from the Battle Guide"
   }

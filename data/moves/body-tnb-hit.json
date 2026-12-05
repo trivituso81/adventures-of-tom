@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:tnb:hit",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
    "clip": "tnb_hit"
@@ -25,6 +25,12 @@
   {
    "rev": 3,
    "at": "2026-12-05T02:16:55Z",
+   "by": "claude",
+   "what": "body:tnb:hit: video tnb_hit from the Battle Guide"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-05T05:29:37Z",
    "by": "claude",
    "what": "body:tnb:hit: video tnb_hit from the Battle Guide"
   }

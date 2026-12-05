@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:tnb:ko",
- "rev": 1,
+ "rev": 2,
  "live": {
   "body": {
    "clip": "tnb_ko"
@@ -13,6 +13,12 @@
   {
    "rev": 1,
    "at": "2026-12-05T02:17:29Z",
+   "by": "claude",
+   "what": "body:tnb:ko: video tnb_ko from the Battle Guide"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-05T05:30:47Z",
    "by": "claude",
    "what": "body:tnb:ko: video tnb_ko from the Battle Guide"
   }

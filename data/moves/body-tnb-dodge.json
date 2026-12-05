@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:tnb:dodge",
- "rev": 1,
+ "rev": 2,
  "live": {
   "body": {
    "clip": "tnb_dodge"
@@ -13,6 +13,12 @@
   {
    "rev": 1,
    "at": "2026-12-05T02:17:04Z",
+   "by": "claude",
+   "what": "body:tnb:dodge: video tnb_dodge from the Battle Guide"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-05T05:29:57Z",
    "by": "claude",
    "what": "body:tnb:dodge: video tnb_dodge from the Battle Guide"
   }

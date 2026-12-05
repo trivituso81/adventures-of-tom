@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:tnb:idle",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "clip": "tnb_idle"
@@ -19,6 +19,12 @@
   {
    "rev": 2,
    "at": "2026-12-05T02:16:37Z",
+   "by": "claude",
+   "what": "body:tnb:idle: video tnb_idle from the Battle Guide"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-05T05:29:22Z",
    "by": "claude",
    "what": "body:tnb:idle: video tnb_idle from the Battle Guide"
   }

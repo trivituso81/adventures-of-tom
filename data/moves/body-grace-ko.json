@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:grace:ko",
- "rev": 4,
+ "rev": 5,
  "live": {
   "body": {
    "clip": "grace_ko"
@@ -36,6 +36,12 @@
   {
    "rev": 4,
    "at": "2026-12-05T02:12:21Z",
+   "by": "claude",
+   "what": "body:grace:ko: video grace_ko from the Battle Guide"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-05T05:26:30Z",
    "by": "claude",
    "what": "body:grace:ko: video grace_ko from the Battle Guide"
   }

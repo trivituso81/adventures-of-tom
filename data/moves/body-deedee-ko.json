@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:deedee:ko",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "clip": "deedee_ko"
@@ -19,6 +19,12 @@
   {
    "rev": 2,
    "at": "2026-12-05T02:15:09Z",
+   "by": "claude",
+   "what": "body:deedee:ko: video deedee_ko from the Battle Guide"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-05T05:28:29Z",
    "by": "claude",
    "what": "body:deedee:ko: video deedee_ko from the Battle Guide"
   }

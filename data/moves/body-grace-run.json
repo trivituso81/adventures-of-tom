@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:grace:run",
- "rev": 5,
+ "rev": 6,
  "live": {
   "body": {
    "clip": "grace_run"
@@ -42,6 +42,12 @@
   {
    "rev": 5,
    "at": "2026-12-05T02:11:45Z",
+   "by": "claude",
+   "what": "body:grace:run: video grace_run from the Battle Guide"
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-05T05:26:49Z",
    "by": "claude",
    "what": "body:grace:run: video grace_run from the Battle Guide"
   }

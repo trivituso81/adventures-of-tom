@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "body:olivia:victory",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "clip": "olivia_victory"
@@ -19,6 +19,12 @@
   {
    "rev": 2,
    "at": "2026-12-05T02:32:09Z",
+   "by": "claude",
+   "what": "body:olivia:victory: video olivia_victory from the Battle Guide"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-05T05:22:41Z",
    "by": "claude",
    "what": "body:olivia:victory: video olivia_victory from the Battle Guide"
   }
