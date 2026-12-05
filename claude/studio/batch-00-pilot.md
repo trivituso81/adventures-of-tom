@@ -18,15 +18,16 @@ Tom's go came with his line, "Oops I think I went over the weight limit again" (
 | Anchor | @Tom_Idle_Grey in the fal library. Tom's idle and run videos measure feet at row 1101, top 332, 770 px tall in their first and last frames (12-04); the anchor is measured at the picture check. |
 | Hand names | "the forward arm" (nearer the viewer, no watch) and "the wristwatch arm" (the trailing one). Both arms move together in this move. |
 
-Timeline (seconds on the Battle Lab clock at 1x; revised 12-04 19:15, no brace picture):
+Timeline (seconds on the Battle Lab clock at 1x; revised 12-04 19:25 with the brace picture A2):
 
 | # | State | From | To | Sec | What plays | Game draws |
 |---|---|---|---|---|---|---|
 | 1 | Run in | | | 0 | none: he heaves from his home spot | |
-| 2 | Bag arrives | 0.00 | 0.40 | 0.40 | idle video | the HEAVY bag drops from above the screen 0.00 to 0.35 onto the floor in front of him, squash, `thump` |
-| 3 | Shove (states 2 and 3 in one clip) | 0.40 | 1.20 | 0.80 | clip 1 Idle to B at 2.50x | the bag stands until the release mark (his forward hand reaches its back edge, about 0.72), then flies to the target, arc, half a spin; hit at about 1.25 (`timing.contact`): freeze 80 ms, knock 18 px, small shake, `thud`; the bag falls to the floor in front of the monster and fades by 1.65 |
-| 4 | Spoken line | 1.20 | 4.35 | 3.15 | hold on B (clip 1's matted last frame); B and B_talk swapped while the line plays 1.45 to 4.05, ends closed | the line |
-| 5 | Recovery | 4.35 | 5.00 | 0.65 | clip 2 B to Idle at 2.31x | nothing |
+| 2 | Brace | 0.00 | 0.50 | 0.50 | clip 1 Idle to A2 at 3.00x | the HEAVY bag drops from above the screen 0.15 to 0.50 onto the floor in front of his hands, squash, `thump` |
+| 2b | Hold A2 | 0.50 | 0.60 | 0.10 | clip 1 last frame (part pad) | the bag stands in front of him, drawn in front of Tom |
+| 3 | Shove | 0.60 | 1.10 | 0.50 | clip 2 A2 to B at 4.00x | release at clip 2's first moving frame (about 0.68): the bag flies to the target, arc, half a spin; hit at about 1.15 (`timing.contact`): freeze 80 ms, knock 18 px, small shake, `thud`; the bag falls to the floor in front of the monster and fades by 1.55 |
+| 4 | Spoken line | 1.10 | 4.35 | 3.25 | hold on B (clip 2's matted last frame); B and B_talk swapped while the line plays 1.35 to 3.95, ends closed | the line |
+| 5 | Recovery | 4.35 | 5.00 | 0.65 | clip 3 B to Idle at 2.31x | nothing |
 | 6 | Run home | | | 0 | none: he is home | |
 | | Total | | | 5.00 | | |
 
@@ -43,10 +44,11 @@ Clips (H3 Max image to video, 768P, 1 seed, prompt expansion off, no audio, firs
 
 | # | Name | First | Last | Raw s | On screen s | Speed | Motion in one line |
 |---|---|---|---|---|---|---|---|
-| 1 | studio-tom-ffs2-shove | the anchor | studio-tom-ffs2-B | 2.0 | 0.80 | 2.50 | hands come up from his sides and shove both arms forward, upper body tips forward |
-| 2 | studio-tom-ffs2-settle | studio-tom-ffs2-B | the anchor | 1.5 | 0.65 | 2.31 | arms come down to his sides, he straightens up |
+| 1 | studio-tom-ffs2-brace | the anchor | studio-tom-ffs2-A2 | 1.5 | 0.50 | 3.00 | hands come up from his sides to in front of his belly |
+| 2 | studio-tom-ffs2-shove | studio-tom-ffs2-A2 | studio-tom-ffs2-B | 2.0 | 0.50 | 4.00 | both arms shove forward, upper body tips forward |
+| 3 | studio-tom-ffs2-settle | studio-tom-ffs2-B | the anchor | 1.5 | 0.65 | 2.31 | arms come down to his sides, he straightens up |
 
-No part plays backward: the shove backward would pull his empty arms back as if catching something, so recovery is its own clip (12 cents). Clips planned: 3.5 s, about $0.28.
+No part plays backward: the shove backward would pull his empty arms back as if catching something, so recovery is its own clip (12 cents). Clips planned: 5.0 s, about $0.40.
 
 Joins (each measured at the clip check):
 
@@ -198,20 +200,28 @@ Claude's check: fitted, feet on row 1101, top 334. The forward hand is open at w
 
 Decision (Claude, no third try of a brace picture, by the stop-loss spirit): the move needs no brace picture at all. Section 2 allows one clip from the idle picture to the peak picture for states 2 and 3 when there is no prop and no in-between pose worth approving. The shove clip runs from the idle picture to B: his hands come up from his sides and shove forward through the bag; the bag stands still on the floor until the frame his forward hand reaches its back edge (the release mark, measured from the clip), then flies. Nothing needs tracking. Picture A and A2 are dropped; the brace clip and its hold are gone.
 
-### Step 3: the clip message (sent to Tom 12-04, one copy block; Tom's paste is also his go on B, B_talk and the bag)
+Tom (19:20), before pasting the clip message: "looks like he's getting ready to push to me". Tom's eye decides: A2 is used as the brace picture, and the no-brace decision above is withdrawn. A2 fitted (feet 1101, top 334), the anchor pasted back from row 900 down and on the head (a blended ellipse), saved as `art/raw/stage/studio-tom-ffs2-A2-t1.png`. The forward hand sits about 50 to 80 px above the bag's handle top: the bag leaves at the first frame the hands move, so they never need to touch it. Three clips again: brace (idle to A2), shove (A2 to B), settle (B to idle).
+
+### Step 3: the clip message (sent to Tom 12-04 19:2x, one copy block; his paste is also his go on A2, B, B_talk and the bag)
 
 ```
-CLIP LIST: Tom, Overhead-Bin Bag Bash. 2 clip jobs. This message is my OK to run both now, without asking again. Run each job exactly once. If a job fails, write FAILED and the reason and go on with the other. Do not remove backgrounds, do not run anything twice, do not make extra versions.
+CLIP LIST: Tom, Overhead-Bin Bag Bash. 3 clip jobs. This message is my OK to run all 3 now, without asking again. Run each job exactly once. If a job fails, write FAILED and the reason and go on with the others. Do not remove backgrounds, do not run anything twice, do not make extra versions.
 
 Settings for every job: H3 Max image to video, 768P, 9:16, 1 seed (seed 1), prompt expansion off, no audio. First frame and last frame both locked to the pictures given. Use the pictures exactly as linked: no crop, no resize, no edit. Save each result to the library under its file name.
 
-JOB 6. File: studio-tom-ffs2-shove-t1.mp4
+JOB 6. File: studio-tom-ffs2-brace-t1.mp4
 First frame (public link): https://raw.githubusercontent.com/trivituso81/adventures-of-tom/main/art/raw/stage/studio-tom-idle-grey.png
+Last frame (public link): https://raw.githubusercontent.com/trivituso81/adventures-of-tom/main/art/raw/stage/studio-tom-ffs2-A2-t1.png
+Length: 1.5 seconds
+Prompt: Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.3 s: he stands still. 0.3 to 1.0 s: he lifts both hands from his sides to in front of his belly, palms open, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time. Hands empty.
+
+JOB 7. File: studio-tom-ffs2-shove-t1.mp4
+First frame (public link): https://raw.githubusercontent.com/trivituso81/adventures-of-tom/main/art/raw/stage/studio-tom-ffs2-A2-t1.png
 Last frame (public link): https://raw.githubusercontent.com/trivituso81/adventures-of-tom/main/art/raw/stage/studio-tom-ffs2-B-t1.png
 Length: 2.0 seconds
-Prompt: Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.4 s: he stands still. 0.4 to 1.2 s: he lifts both hands from his sides and pushes both arms forward in one strong shove, palms open, his upper body tipping forward, into the pose of the final frame. 1.2 to 2.0 s: he settles into the exact final frame and holds still. Mouth closed the whole time. Hands empty.
+Prompt: Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.3 s: he holds still. 0.3 to 1.0 s: he pushes both arms forward in one strong shove, palms open, his upper body tipping forward, into the pose of the final frame. 1.0 to 2.0 s: he settles into the exact final frame and holds still. Mouth closed the whole time. Hands empty.
 
-JOB 7. File: studio-tom-ffs2-settle-t1.mp4
+JOB 8. File: studio-tom-ffs2-settle-t1.mp4
 First frame (public link): https://raw.githubusercontent.com/trivituso81/adventures-of-tom/main/art/raw/stage/studio-tom-ffs2-B-t1.png
 Last frame (public link): https://raw.githubusercontent.com/trivituso81/adventures-of-tom/main/art/raw/stage/studio-tom-idle-grey.png
 Length: 1.5 seconds

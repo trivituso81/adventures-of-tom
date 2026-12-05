@@ -2,6 +2,10 @@
 
 Tom's new batch of 10 guard clips has a beige ground smear under the feet. Three automatic cleanups failed on the pale shoes (same color as the smear), so nothing was baked. Card t-guardnoshadow.
 
+## studiopilot1f (2026-12-04): Tom keeps the brace picture; the clip message has three clips
+
+Raw source and docs only (full test skipped). Tom on picture A2: "looks like he's getting ready to push to me", so it is the brace picture (fitted, legs and head pasted back from the anchor, art/raw/stage/studio-tom-ffs2-A2-t1.png). Clips: brace 1.5 s, shove 2.0 s, settle 1.5 s, all by repo links. Record: claude/studio/batch-00-pilot.md.
+
 ## cardlinkrule (2026-12-04): every reply in this Project now links the board card it names
 
 Card c-cardlinkrule. Tom asked whether cards have a direct link (they do: `board.html?card=<id>` opens the card sheet, since builds2) and made quoting it a standing rule. Written into CLAUDE.md and claude/handoff-rules.md (and its Project mirror). Docs only, no game file changed, so the full game test was skipped under the docs rule; `tools/board_check.py` run.
