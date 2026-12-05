@@ -1,3 +1,5 @@
+## board-perfprompt1 (2026-12-04): board only, the prompt of card c-perf-boardcheck1 no longer contradicts itself about board.html
+
 ## tomguardown1 (2026-12-04): Tom's Defend is now his own video (take 5), and the old Wan Tom guard and idle videos are removed
 
 Tom (12-04): "i'm still seeing Tom's old defend and idle animations in the battle lab ... can we remove those old video files", then "yes, bake my guard upload". The idle was already his own upload (take 12). His Defend uploads (takes 4 and 5, one file) were refused by the free check "The video hardly moves", so the old Wan guard kept playing. Baked take 5 into `tom_guard` (37 pictures, hold from video frame 18, lowering from 46, magenta cut clean) as `art/raw/clips/own-tom-guard-t5.mp4`. Removed `wan-tom-guard-v1.mp4`, `wan-tom-guard-v2.mp4`, `wan-tom-idle-v2.mp4`, `wan-tom-idle-v3.mp4`; the Wan job records and prompt files stay. Play card: t-tomguardplay.
