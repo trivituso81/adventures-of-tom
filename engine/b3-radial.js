@@ -9,7 +9,7 @@
 // Layout, in design pixels of #b3-bar: two curved columns of pills directly LEFT of the acting member, bowed around them (the middle pill farthest out,
 // as in Tom's screenshot). Inner column: the Main Vibe (its Basic, its Skills, the Rank locks). Outer column: the Minor Vibe(s); Pick-Me-Up sits at the
 // foot of the outer column, or of the inner one when there is no Minor Vibe. Each column has a header (the Vibe's icon, name, Rank title, Rank stars).
-// The turn title sits left of the Main Vibe header, level with the Vibe's name, with Back under it; under the acting member Tom's gold halo, on the floor (b3rDrawHalo).
+// No floating turn title (radialfix1); the first menu's nameplate says whose turn it is. Under the acting member Tom's gold halo, on the floor (b3rDrawHalo).
 // radialmenu2 (Tom 12-05 03:03): one tap on a pill uses the move; tap and hold (B3RAD_HOLD ms) opens the ability card directly left of that pill. The card stays
 // open after the finger lifts (so its Overpep box can be tapped) until a move is used or the card is tapped. A move used with one tap aims at the monster tapped
 // before it (B3.look) when it can reach it, else at the usual pick (b3AimDefault).
@@ -19,13 +19,13 @@
 // art/ui/radial/ (cut from Tom's pictures in art/raw/ui-radial/ by tools/radial/cut_assets.py). Every rule and number comes from the deck
 // (B3.deck, engine/b3-deck.js) and the preview (b3Preview); nothing here changes a rule.
 
-const B3RAD={PW:201,PH:48,GAP:5,CG:44,R:470,HH:76,TT:0,CARD:212,peek:null,hold:null,swallow:false,ov:false};   // ov: the Overpep switch of the Moves list (radialmenu3)
+const B3RAD={PW:201,PH:48,GAP:5,CG:44,R:470,HH:84,TT:0,CARD:212,peek:null,hold:null,swallow:false,ov:false};   // ov: the Overpep switch of the Moves list (radialmenu3)
 const B3RAD_HOLD=420;   // how long a press must last to open the ability card instead of using the move   // pill width and height, gap between pills, gap between columns, the bow's radius, header and title heights, card width
 const B3R_ART='art/ui/radial/';
-const B3R_V='radialmenu7';
+const B3R_V='radialfix1';
 const B3R3_ART='art/ui/radial3/';
 // The v3 pieces, in design pixels: S is the scale of the mockup's pixels (a tile's canvas is 544 x 147 there). Boxes come from manifest.json.
-const B3R3={S:.39,tile:[544,147],tileVis:[11,9],head:[655,189],ctl:[424,118],back:[5,11,122,109],ovp:[115,4,420,118],long:[91,830],short:[62,310]};
+const B3R3={stars:5,S:.39,tile:[544,147],tileVis:[11,9],head:[655,189],ctl:[424,118],back:[5,11,122,109],ovp:[115,4,420,118],long:[91,830],short:[62,310]};
 // The well's colour per flavor (manifest palette: racket purple, razzle gold, the red of Clobber, the green of Support; Sizzle and Drench added in the same weight)
 const B3R_FC={cmd:'#2E3358',off:'#A9A6A2'};   // the command well and the grey well (the flavor wells are B3R_FX, radialmenu7)
 const B3R_LOCK='<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="#fff"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#fff" stroke-width="2.4"/></svg>';
@@ -188,18 +188,20 @@ function b3rEmblem(vid) { return typeof VIBE_EMBLEMS!=='undefined'&&VIBE_EMBLEMS
 function b3rHead(h) {
   if(h&&h.turn) return b3rTurnHead(h.u);
   if(!h||!h.v) return '';
+  // radialfix1 (Tom 12-05 14:45): "the rank ribbons show only 3 filled stars. They should show 5 slots, with the unearned ones as hollow outlines". The ribbon is
+  // its own 3-slice piece under the plate, so it runs longer when a Rank title needs the room (it may pass the plate's right end).
   const art=b3rEmblem(h.vid),max=(h.v.subtitles&&h.v.subtitles.length)||3,rk=Math.min(max,h.rank||1),sub=h.v.subtitles&&h.v.subtitles[rk-1];
-  let st=''; for(let k=0;k<max;k++) st+='<img src="'+b3r3Img(k<rk?'star-on':'star-off')+'" alt="">';
+  let st=''; for(let k=0;k<B3R3.stars;k++) st+='<img src="'+b3r3Img(k<rk?'star-on':'star-off')+'" alt="">';
   const nm=String(h.v.name||'');
-  return '<div class="hd"><span class="va">'+(art?'<img src="'+art+'" alt="">':blStarArt)+'</span><b class="hn'+(nm.length>13?' long':'')+'">'+btEsc(nm)+'</b>'
-    +'<span class="hs"><span class="st" title="Rank '+rk+'">'+st+'</span><i'+(String(sub||h.word).length>16?' class="long"':'')+'>'+btEsc(sub||h.word)+'</i></span></div>';
+  return '<div class="hd"><span class="hsx"><span class="st" title="Rank '+rk+'">'+st+'</span><i>'+btEsc(sub||h.word)+'</i></span><i class="hpl"></i>'
+    +'<span class="va">'+(art?'<img src="'+art+'" alt="">':blStarArt)+'</span><b class="hn'+(nm.length>13?' long':'')+'">'+btEsc(nm)+'</b></div>';
 }
 
 // radialmenu5 (Tom 12-05 13:44, his first-menu mockup): the first menu's header is the same plate with no Rank strip, the member's portrait on the badge
 // and "<name>'s Turn!" on the plate. It replaces the floating turn title on this menu.
 function b3rTurnHead(u) {
   const img=btPortrait(u.id),t=bxW(B3R_W.turn,{n:u.name});
-  return '<div class="hd turn"><span class="pf">'+(img?'<img src="'+img+'" alt="">':'<b>'+btEsc(u.name.charAt(0))+'</b>')+'</span><b class="hn'+(t.length>12?' long':'')+'">'+btEsc(t)+'</b></div>';
+  return '<div class="hd turn"><i class="hpl"></i><span class="pf">'+(img?'<img src="'+img+'" alt="">':'<b>'+btEsc(u.name.charAt(0))+'</b>')+'</span><b class="hn'+(t.length>12?' long':'')+'">'+btEsc(t)+'</b></div>';
 }
 
 // The ability card of the focused move (Tom's card picture): icons, name, Vibe and kind, target, cost, the move's words, a Detonation it would set off, Overpep.
@@ -248,7 +250,7 @@ function b3RenderRadial(g) {
   const v=B3.view&&B3.view.u[u.key],have=v?v.pep:u.pep,pv=B3.pvNow,os=cmd?null:b3AimOpt(),af=os?os.units.filter(t=>t.side==='foe'):[];
   const cols=cmd?[{side:'inner',head:{turn:true,u},rows:B3_CMD.map((k,i)=>({cmd:k,ci:i}))}]:b3rColumns(u),P=B3RAD;
   const top=g.TB+P.TT+6,bottom=g.cards.y-8,cy=Math.max(top+P.HH+120,Math.min(bottom-120,fa.y+fa.h*.42));
-  const xr0=fa.x-30;   // the inner column's right edge at the bow's middle
+  const xr0=fa.x-54;   // the inner column's right edge at the bow's middle (radialfix1: 24 px more room, for the bracket between the column and the member)
   b3rPlaceHalo(u,fa,g);   // turnhalo1: the turn halo is drawn on the floor by the canvas, under every character
   let h='';
   const lay=[];
@@ -266,11 +268,8 @@ function b3RenderRadial(g) {
   lay.forEach((L,ci)=>{ h+=b3rBracket(L,false); if(ci===0) h+=b3rBracket(L,true,fa); });
   // headers and pills
   lay.forEach(L=>{ const f=L.rows[0];
-    if(L.C.head) h+='<div class="hdw" style="left:'+(f.x-30)+'px;top:'+(L.y0-(L.C.head.turn?P.HH-22:P.HH))+'px">'+b3rHead(L.C.head)+'</div>';   // the turn plate has no Rank strip, so it sits closer (radialmenu5)
+    if(L.C.head) h+='<div class="hdw" style="left:'+(f.x-30)+'px;top:'+(L.y0-(L.C.head.turn?56:P.HH-6))+'px">'+b3rHead(L.C.head)+'</div>';   // the turn plate has no Rank strip, so it sits closer (radialmenu5)
     L.rows.forEach(o=>{ h+='<div class="rpw" style="left:'+o.x+'px;top:'+o.y+'px;width:'+P.PW+'px;height:'+P.PH+'px">'+(o.r.cmd?b3rCmdPill(o.r.cmd,o.r.ci):b3rPill(o.r,have,af,pv,u))+'</div>'; }); });
-  // the turn title, left of the Main Vibe header and level with the Vibe's name (Tom 12-05 03:02); Back under it. Placed after render (b3rPlaceTitle).
-  const ttl=bxW(B3_FORECAST.turnOf,{n:u.name});
-  if(!cmd) h+='<div class="tt"><span data-t="'+btEsc(ttl)+'">'+btEsc(ttl)+'</span></div>';   // radialmenu5: the first menu shows the turn on its header instead
   // radialmenu4: Back and the Overpep switch are Tom's two navy chips under the outer column (b3rControls); the switch shows once Overpep is open for a move on the list
   if(!cmd) h+=b3rControls(lay,P,g,B3.deck.some(x=>(!x.menu||x.menu==='moves')&&x.ov));
   // the ability card: after a tap and hold (or while the keys move the highlight), directly left of that move's pill
@@ -278,28 +277,13 @@ function b3RenderRadial(g) {
   if(showCard) h+='<div class="rcw" data-cy="'+(hiO.y+P.PH/2)+'" style="left:'+Math.max(6,hiO.x-P.CARD-12)+'px;top:'+top+'px;width:'+P.CARD+'px">'+b3rCard(sel,u,have,cols)+'</div>';
   B3RAD.shownFor=u.key+(cmd?':cmd':':moves');
   el.innerHTML=h; el.className='on'+(fresh?' in':'')+(cmd?' cmdm':'');
-  b3rPlaceTitle(el,lay,P,g);
   // the card: centred on its pill, kept between the turn bar and the party cards
   const cw=el.querySelector('.rcw');
   if(cw) { const ch=cw.offsetHeight,want=Number(cw.dataset.cy)-ch/2; cw.style.top=Math.max(g.TB+4,Math.min(g.cards.y-8-ch,want))+'px'; }
 }
 
-// The turn title: level with a pretend pill one step above the top of the inner column, ending 10 px left of it. If it would run into the Minor Vibe header,
-// it moves up above that header instead. (radialmenu4: Back and the Overpep switch moved under the outer column, b3rControls.)
-function b3rPlaceTitle(el,lay,P,g) {
-  const tt=el.querySelector('.tt'),hds=el.querySelectorAll('.hdw'); if(!tt) return;
-  // radialmenu3 (Tom 12-05 03:22: "Move Tom's turn up as if it were parallel with another pill that was above the top pill on the right side"): the title is level
-  // with a pretend pill one step above the top of the inner column (above its header on the Moves list), 10 px left of where that pill would stand on the bow.
-  const L0=lay[0],ih=L0.C.head?hds[0]:null,colTop=ih?L0.y0-P.HH:L0.y0,sy=colTop-P.GAP-P.PH,dyS=sy+P.PH/2-L0.cy;
-  const sx=L0.xr+(L0.R-Math.sqrt(Math.max(0,L0.R*L0.R-dyS*dyS)))-P.PW;
-  const rx=Math.min(sx-10,ih?L0.rows[0].x-30-10:Infinity),cy=sy+P.PH/2;   // never past the Main Vibe header's left edge
-  const th=tt.offsetHeight,tw=tt.offsetWidth;
-  let ty=cy-th/2;
-  const oh=lay[1]&&lay[1].C.head?{x:lay[1].rows[0].x-30,y:lay[1].y0-P.HH,w:B3R3.head[0]*B3R3.S,h:P.HH}:null;
-  if(oh&&rx-tw<oh.x+oh.w&&rx>oh.x&&ty<oh.y+oh.h&&ty+th>oh.y) ty=oh.y-th-6;
-  ty=Math.max(g.TB+4,ty);
-  Object.assign(tt.style,{left:(rx-tw)+'px',top:ty+'px'});
-}
+// radialfix1 (Tom 12-05 14:45): "drop the title from the abilities screen, since the vibe headers already tell you whose turn it is": no floating turn title on
+// either menu (the first menu's nameplate says whose turn it is).
 
 // radialmenu4: a beaded bracket beside a column (Tom's v3 bracket bows away from the tiles; right=true is the flipped one between the inner column and the member).
 // It is scaled whole (Tom's note: the beads distort when stretched), the short one for up to three tiles, the long one for more.
@@ -308,7 +292,7 @@ function b3rBracket(L,right,fa) {
   const xs=L.rows.map(o=>o.x),ends=Math.max(xs[0],xs[n-1]);
   let x;
   if(!right) x=Math.min(...xs)-ww*.55;   // the bulge sits a little left of the column's farthest-out tile; the tips reach the end tiles
-  else { const rEnd=Math.min(...L.rows.map(o=>o.x))+B3RAD.PW; x=Math.min(ends+B3RAD.PW-ww*.45,fa?fa.x-ww-2:Infinity); x=Math.max(x,rEnd-ww*.6); }
+  else x=Math.max(...L.rows.map(o=>o.x))+B3RAD.PW+2;   // radialfix1: the flipped bracket's tips sit just right of the farthest tile end, clear of the tiles
   return '<img class="brk'+(right?' flip':'')+'" src="'+b3r3Img('bracket-'+k)+'" alt="" style="left:'+x+'px;top:'+(L.y0-5)+'px;width:'+ww+'px;height:'+hh+'px">';
 }
 

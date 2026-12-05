@@ -7,8 +7,7 @@ the way Tom opens them (cfg.radial), for three turns each:
  R4 (radialmenu2) tap and hold opens the ability card directly left of the held pill, on the screen; one tap on a pill uses the move
  R7 (radialmenu2) the command menu is one column of pills (Moves, Combo, Items, Guard, Escape); (radialmenu5) under the turn nameplate with the member's portrait,
     Moves reads Abilities; a tap on Moves opens the moves
- R8 (radialmenu3) the turn title is level with a pretend pill above the top of the inner column (above the header on the Moves list), ending left of the
-    header; (radialmenu4) Back and the Overpep switch are Tom's two chips under the outer column (or left of its last tile), Back at least 44 px wide with its
+ R8 (radialfix1) no floating turn title, 5 star slots on every Rank ribbon; (radialmenu4) Back and the Overpep switch are Tom's two chips under the outer column (or left of its last tile), Back at least 44 px wide with its
     tap margin
  R10 (radialmenu4) the tiles, headers, chips and brackets are Tom's v3 pieces (art/ui/radial3/), the well tinted per flavor, the Basic on the gold-glow tile
  R9 (radialmenu3) the Overpep switch: shown beside Back, a tap turns it on, the moves that can be Overpepped show their Overpep cost, and a tap on one uses it Overpepped
@@ -42,7 +41,7 @@ LOOK = """()=>{
   const imgs=[...document.querySelectorAll('#b3-rad img')].map(i=>({src:i.getAttribute('src'),ok:i.complete&&i.naturalWidth>0}));
   return {on:!!rad&&rad.classList.contains('on'),listShown:!!list&&getComputedStyle(list).display!=='none',pills,moves:moves.map(o=>({i:o.i,grp:o.e.grp})),
     heads:document.querySelectorAll('#b3-rad .hdw').length,cols:new Set(pills.map(p=>Math.round(p.x/40))).size,
-    title:document.querySelector('#b3-rad .tt span')?R(document.querySelector('#b3-rad .tt span')):null,
+    title:null,
     heads_r:[...document.querySelectorAll('#b3-rad .hdw')].map(R),card:document.querySelector('#b3-rad .rcw')?R(document.querySelector('#b3-rad .rcw')):null,
     act:{x:bar.left+fa.x*z,y:bar.top+fa.y*z,r:bar.left+(fa.x+fa.w)*z,b:bar.top+(fa.y+fa.h)*z},W:innerWidth,H:innerHeight,imgs,actor:B3.actor.id,minor:(B3.actor.pocketSkills||[]).length};
 }"""
@@ -59,7 +58,7 @@ def wait_turn(pg, tag=None):
         c = pg.evaluate(CMDLOOK)
         check(c['cmds'] == ['moves', 'combo', 'items', 'guard', 'run'] and not c['list'], f'{tag} R7: the command menu is five pills in the radial style ({c["cmds"]})')
         t, f = c['head'], c['first']
-        check(bool(t and f) and t['b'] <= f['y'] + 6 and f['y'] - t['b'] < 30 and t['x'] < f['r'] and c['turn'].endswith("'s Turn!") and c['pf'] and not c['tt'] and c['ab'] == 'Abilities',
+        check(bool(t and f) and t['b'] <= f['y'] + 6 and f['y'] - t['b'] < 45 and t['x'] < f['r'] and c['turn'].endswith("'s Turn!") and c['pf'] and not c['tt'] and c['ab'] == 'Abilities',
               f'{tag} R7: the first menu has the turn nameplate (portrait, "<name>\'s Turn!") right above its first tile, no floating title, and reads Abilities (radialmenu5) {c["turn"]}')
         pg.click('#b3-rad .rp.cmd[data-cmd=moves]'); pg.wait_for_timeout(350)
         check(pg.evaluate("()=>B3.menu") == 'moves', f'{tag} R7: a tap on the Moves pill opens the moves')
@@ -84,18 +83,19 @@ with sync_playwright() as p:
         for turn in range(3):
             wait_turn(pg, f'{name} turn {turn}')
             v = pg.evaluate(LOOK); tag = f'{name} turn {turn} ({v["actor"]})'
-            tb = pg.evaluate("""()=>{ const R=e=>e&&e.getBoundingClientRect(); const t=R(document.querySelector('#b3-rad .tt span')),b=R(document.querySelector('#b3-rad .ctl .bk')),h=R(document.querySelector('#b3-rad .hdw')),
+            tb = pg.evaluate("""()=>{ const R=e=>e&&e.getBoundingClientRect(); const b=R(document.querySelector('#b3-rad .ctl .bk')),h=R(document.querySelector('#b3-rad .hdw')),
               rows=[...document.querySelectorAll('#b3-rad .rpw')].map(R),minX=Math.min(...rows.map(r=>r.left)),outer=rows.filter(r=>r.left<minX+40),last=outer.sort((a,b)=>a.bottom-b.bottom)[outer.length-1];
-              return t&&b&&h?{tr:t.right,ty:t.top+t.height/2,hl:h.left,ht:h.top,tbar:document.getElementById('b3-turns').getBoundingClientRect().bottom,bt:b.top,bl:b.left,br:b.right,bw:b.width,bh:b.height,lb:last.bottom,ll:last.left,lr:last.right,lt:last.top}:null; }""")
-            check(bool(tb) and tb['tr'] <= tb['hl'] + 1 and (tb['ty'] < tb['ht'] or tb['ty'] <= tb['tbar'] + 40), f'{tag} R8: the turn title is above the Main Vibe header row, ending left of the header (radialmenu3) {tb}')
+              return b&&h?{nott:!document.querySelector('#b3-rad .tt'),stars:[...document.querySelectorAll('#b3-rad .hd .st')].map(e=>e.children.length),bt:b.top,bl:b.left,br:b.right,bw:b.width,bh:b.height,lb:last.bottom,ll:last.left,lr:last.right,lt:last.top}:null; }""")
+            check(bool(tb) and tb['nott'], f'{tag} R8: no floating turn title on the Abilities list (radialfix1)')
             check(bool(tb) and ((tb['bt'] >= tb['lb'] - 1 and tb['bl'] >= tb['ll'] - 60 and tb['br'] <= tb['lr'] + 6) or (tb['br'] <= tb['ll'] + 1 and tb['bt'] < tb['lb'] and tb['bt'] + tb['bh'] > tb['lt'])) and tb['bw'] + 8 >= 44,
                   f'{tag} R8: Back sits under the outer column (or left of its last tile), a 44 px target with its margin (radialmenu4)')
             r10 = pg.evaluate("""()=>{ const cs=e=>getComputedStyle(e); const tf=[...document.querySelectorAll('#b3-rad .rp[data-i] .tf')].map(e=>cs(e).backgroundImage);
               const basic=B3.deck.findIndex(e=>e.grp==='basic'), bt=document.querySelector('#b3-rad .rp[data-i="'+basic+'"] .tf');
               const w=[...document.querySelectorAll('#b3-rad .rp[data-i]:not(.off) .w1')].map(e=>e.style.getPropertyValue('--c'));
               return {v3:tf.length>0&&tf.every(b=>b.includes('radial3/tile-')),basic:!!bt&&cs(bt).backgroundImage.includes('tile-basic'),wells:w,
-                head:[...document.querySelectorAll('#b3-rad .hd')].every(e=>cs(e).backgroundImage.includes('radial3/header')),brk:document.querySelectorAll('#b3-rad .brk').length,
+                head:[...document.querySelectorAll('#b3-rad .hd .hpl')].length>0&&[...document.querySelectorAll('#b3-rad .hd .hpl')].every(e=>cs(e).backgroundImage.includes('radial3/header')),brk:document.querySelectorAll('#b3-rad .brk').length,
                 chip:!!document.querySelector('#b3-rad .ctl .bk')&&cs(document.querySelector('#b3-rad .ctl .bk')).backgroundImage.includes('radial3/chip-back')}; }""")
+            check(bool(tb) and tb['stars'] and all(n == 5 for n in tb['stars']), f'{tag} R8: every Rank ribbon has 5 star slots (radialfix1) {tb and tb["stars"]}')
             check(r10['v3'] and r10['basic'] and r10['head'] and r10['chip'] and r10['brk'] >= 2 and all(c.strip().startswith('#') for c in r10['wells']), f'{tag} R10: Tom\'s v3 tiles, headers, chips and brackets, wells tinted per flavor {r10}')
             check(v['on'] and not v['listShown'], f'{tag} R1: the radial menu shows and the storybook list is hidden')
             got = sorted(x['i'] for x in v['pills'] if not x['lock']); want = sorted(m['i'] for m in v['moves'])

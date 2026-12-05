@@ -114,6 +114,25 @@ Card c-milertransfer1. Tom's design of 12-04 21:38 (claude/studio/batch-01.md, M
 - **Looked at:** Battle Guide preview (951 x 535) at 0.4, 0.9, 1.6, 2.0, 2.15, 2.6, 3.3, 3.62, 4.0, 4.45, 4.78, 4.84, 5.4, 6.6, 8.6, 9.4, 9.88 and 10.02 s, and a real fight through the See it in a fight address at 844 x 390, 390 x 844 and the Duo sideways layout (951 x 648, two Mudlings, 39 damage on each at the stairs) and at 844 x 390 against Bog Toad and Skeeter. The stairs land on the monsters' side partly off the top left of the screen; the carpet runs along the family's ground line; Tom appears at the open door when his step-out clip starts (no walk out of the car: the car art cannot show it, which is Tom's call at the play).
 - **Board:** card c-milertransfer1 hands Tom t-milertransferplay (where phone).
 
+## radialfix1 (2026-12-05): the radial menu after your QA notes: no floating title, 5 star slots, big emblems, slate and gold switch, gold glow, cream names, right bracket, bigger nameplate
+
+Card c-radialfix1. Tom (14:45, QA results), each note and what changed:
+
+| Note | Now |
+|---|---|
+| Old "Tom's turn!" title on the Abilities screen | Gone. Neither menu has a floating title; the Vibe headers (Abilities) and the nameplate (first menu) say whose turn it is. `b3rPlaceTitle` and its styles are deleted. |
+| Rank ribbons show only 3 stars | 5 slots on every ribbon: earned stars solid, the rest hollow outlines. The ribbon is now its own piece (`strip.webp`, cut from your kit) under the plate and grows to the right when a long Rank title needs the room, so titles are no longer cut short. |
+| Vibe emblems small in a square | Your sticker emblem is drawn large across the tilted card (54 x 52 at the plate's size, turned like the card); the header plate itself is drawn 1.1x. |
+| Overpep switch nearly white | Slate track when off, gold track with a glow when on; the knob stays white. |
+| Reserve Card Flex lacks the gold glow | The kit's glow layer is drawn twice in the Basic's tile, plus a soft gold glow around it. |
+| Vibe name colour | The tiles' cream (#F6E2CC). |
+| Right bracket missing on the first menu | The columns now stand 24 px further from the member, and the flipped bracket sits just right of the tile ends, clear of them, on both menus. |
+| Nameplate small next to the tiles | The turn nameplate and portrait badge are drawn 1.3x. |
+| "Tom's Turn!" colour | The tiles' cream. |
+
+- **Code.** `engine/b3-radial.js` (`b3rHead`, `b3rBracket`, layout), `b3-radial.css`, `tools/radial/bake_v3.py` (the strip piece, the doubled glow).
+- **Tests.** `python3 tools/radial_test.py`: R8 now checks no floating title and 5 star slots on every ribbon; R10 the plate piece; all pass at 951 x 648 and 1440 x 900. Looked at Tom's and Grace's menus at both sizes. `python3 tools/smoke.py`.
+
 ## radialmenu7 (2026-12-05): your ability effect icons on every move tile, and Support split into Heal, Buff and Debuff
 
 Card c-radialmenu7. Tom (14:19, with ability-effect-icons.zip): "here are the ability effects icon which pair with another change - separating out heals, buffs, and debuffs from the Support group".

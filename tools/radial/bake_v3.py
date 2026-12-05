@@ -50,7 +50,7 @@ def main():
     # tile frames per state, without the icon well (the game tints and stacks the well, then the bevel on top: tile-top)
     def base(state):
         s = st[state]; L = [shade(T + 'tile-drop-shadow', B)]
-        if state == 'basic_attack': L.append(tint(T + 'tile-basic-glow', P['basic_trim_gold']))
+        if state == 'basic_attack': L += [tint(T + 'tile-basic-glow', P['basic_trim_gold'])] * 2   # radialfix1 (Tom: the gold glow did not stand out): the glow drawn twice
         trim = P[s['tile-trim']] if s['tile-trim'] in P else s['tile-trim']
         body = s.get('tile-body', 'cream_body'); body = P[body] if body in P else body
         cost = P[s['tile-cost']] if s['tile-cost'] in P else s['tile-cost']
@@ -84,6 +84,9 @@ def main():
     near = sil.filter(ImageFilter.MaxFilter(15))
     r, g, b_, a = turn.split(); a = ImageChops.multiply(a, near); turn = Image.merge('RGBA', (r, g, b_, a))
     out['header-turn'] = save(turn, 'header-turn')
+    # radialfix1: the Rank strip on its own (Tom: 5 star slots), so it can run longer than the plate when a Rank title needs the room (drawn as a 3-slice)
+    strip = stack([tint(H + 'rank-strip-trim', darker(gold, .72)), tint(H + 'rank-strip', gold), shade(H + 'strip-highlight', W), shade(H + 'strip-shade', B)], hs)
+    out['strip'] = save(strip, 'strip', ld(H + 'rank-strip').getbbox())
     out['star-on'] = save(tint('stars/star-solid', P['navy']), 'star-on')
     out['star-off'] = save(tint('stars/star-outline', P['navy'], .7), 'star-off')
     # Back and Overpep chips (one shared canvas in the cutouts; each saved cropped to its own box)
