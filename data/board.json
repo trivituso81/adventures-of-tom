@@ -14589,12 +14589,25 @@
      "clips"
     ],
     "cap": 0.5,
-    "done_when_made": true
+    "done_when_made": true,
+    "want": {
+     "step": "clips",
+     "at": "2026-12-05T04:21:57Z",
+     "n": 1,
+     "est": 0.16,
+     "max": 0.22,
+     "cap": 0.5
+    }
    },
    "history": [
     {
      "d": "2026-12-04",
      "t": "Made by studioapi1a. Tom (12-04): \"Tom has seen a prompt do worse through an API than through the fal chat before\" (the card's own rule): this one clip is the pilot's job 7, same pictures, same prompt, same seed 1, so the frames can be compared with the chat's clip before anything else is built on the API."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom approved: Make the clips (1 job, about $0.16, cap $0.50).",
+     "at": "2026-12-05T04:21:57.472Z"
     }
    ]
   },
