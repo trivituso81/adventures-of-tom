@@ -44,7 +44,7 @@ const B3_RULES={
   ruckus:{mix:5,detonation:8,extraHit:1,brk:15,doubleTeam:50,full:100},
   // Stage E (spec v12.1 5.1, build v12bonds): Combo Attack = (A's Attack + B's Attack) / 2. Tag Team (50%) is `mult` x Combo Attack on one monster, Super Tag Team (100%) on every monster at the standard 70% share
   // (aoeShare); `mult` is both halves together, one entry per Bond rank (I, II, III); `pips` is the most Composure the action may shave; `refund` is the Pep a Bond III Tag Team gives back to both (inside the 3-a-round cap).
-  combo:{tag:{mult:[1.5,1.5,1.5],pips:[2,3,3]},sup:{mult:[2.4,2.8,3.2],pips:[4,4,5]},refund:1,auraRounds:2},
+  combo:{tag:{mult:[1.5,1.5,1.5],pips:[2,3,3]},sup:{mult:[2.4,2.8,3.2],pips:[4,4,5]},refund:1,auraRounds:2,secs:{tag:4.0,sup:[7.0,7.0,10.0]}},
   // Vibe Mastery (spec section 1; engine/b3-progress.js). rankVp[k] is the VP that reaches Rank k+1; the last one is mastery.
   // v12.1 (spec 1.3 and 2.1, build v12kitsa): 60, 200, 420, 750 (live v11 was 60, 220, 450, 800).
   rankVp:[0,60,200,420,750],

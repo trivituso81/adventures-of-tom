@@ -83,7 +83,7 @@ function b3Ruckus(F,u,kind,optKey) {
     comboAtk:b3ComboAttack(P.A,P.B),pipCap:P.pips,gOff:0,combo:{kind,rank:P.rank,row:P.row,A:P.A,B:P.B}};
   F.ruckus-=P.cost;
   beats.push({t:'ruckus',n:-P.cost,v:F.ruckus,why:'spend',src:u.key,g:'pre'});
-  beats.push({t:'ruckusSpend',kind,src:u.key,partner:P.partner.key,name:P.title,rank:P.rank,pair:P.row.no,g:'pre'});
+  beats.push({t:'ruckusSpend',kind,src:u.key,partner:P.partner.key,name:P.title,rank:P.rank,pair:P.row.no,seq:b3ComboSeq(P),secs:b3ComboSecs(kind,P.rank),g:'pre'});
   const allHit=[],ran=[];
   F.comboNoGain=true;
   [P.A,P.B].forEach((x,i)=>{

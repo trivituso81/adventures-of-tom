@@ -147,5 +147,9 @@ const B3_BONDS=[
     rider:{text:"Cancels enemy charge_up, inverts 1 buff, and applies Dazzled (2t)"},
     aura:{text:"240-volt broadcast blackout across all foes + Aura: Enemy counters and buffs are disabled (1t) and party Razzle/Racket deals +25% damage. B3 ★ (v12.2): Enemy counter-attacks and enemy buffs are disabled for 1 turn, and party Razzle and Racket moves deal +38% damage for 2 rounds."}},
 ];
+// The combo clips and the Vibe object cutouts that exist (spec 5.2a, N3 a). The game asks by name and takes the real one when its name is set here; until then the stand-ins play (the partner's own move clip,
+// the Main Vibe's icon). No stage waits on one. Names: `<hero>_combo_setup`, `<hero>_combo_strike`, `<hero>_combo_ext` (30), the two combined Shoulder-Ride clips of #02 (`tomrose_combined_charge`,
+// `tomrose_combined_slam`, made only after a test: N6 a) and `vobj_<vibe id>` (30). A name set to true is a clip or cutout the game has.
+const B3_COMBO_ASSETS={clips:{},objects:{}};
 const B3_BOND_BY_KEY={};
 for(const P of B3_BONDS) { const ia=B3_BOND_ORDER.indexOf(P.a),ib=B3_BOND_ORDER.indexOf(P.b); P.key=ia<ib?P.a+'|'+P.b:P.b+'|'+P.a; B3_BOND_BY_KEY[P.key]=P; }

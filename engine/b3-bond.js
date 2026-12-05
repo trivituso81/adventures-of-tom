@@ -71,6 +71,25 @@ function b3BondOf(F,x,y) {
 const b3BondTitle=(row,rank)=>row?row.titles[Math.max(1,Math.min(3,rank))-1]:'';
 const B3_BOND_NAME=['','Bond I','Bond II','Bond III'];
 
+// ---------- The combo's clips and objects: the lookups (spec 5.1 and 5.2a, N3 a, N5 b, N7 a) ----------
+// A spend is a plan of beats: Set-Up partner's `setup`, Strike partner's `strike`, and at Bond III the Set-Up partner's `ext` (the Attack Extension), so the 44 standard pairs run A, B, A and no two
+// clips of one body play back to back. #02 (Tom and Rose) asks for its two combined clips and takes the standard solo stand-ins (N6). Each beat names the clip the game would use (`clip`: the real
+// name, or null), the stand-in (`stand`: the partner's own Basic move, which the act beat already carries) and the Vibe object that flies (`obj`: `vobj_<vibe id>` when the cutout exists, else the
+// Main Vibe icon). `secs` is the length the whole spend is meant to run on screen (4.0 Tag Team; 7.0 Super Tag Team, 10.0 at Bond III). Nothing waits on any of it: the rules never read this.
+const B3_COMBO_BEATS=['setup','strike','ext'];
+const b3ComboClipName=(heroId,beat)=>heroId+'_combo_'+beat;
+const b3VibeObjectName=vibeId=>'vobj_'+vibeId;
+function b3ComboClipLookup(heroId,beat,standMove) { const asked=b3ComboClipName(heroId,beat),real=!!B3_COMBO_ASSETS.clips[asked]; return {asked,clip:real?asked:null,stand:!real,move:real?null:standMove}; }
+function b3VibeObjectLookup(vibeId) { const asked=b3VibeObjectName(vibeId),real=!!B3_COMBO_ASSETS.objects[asked]; return {asked,obj:real?asked:null,stand:!real,icon:real?null:vibeId}; }
+function b3ComboSeq(P) {
+  const A=P.A,B=P.B,n=P.rank>=3?3:2,out=[];
+  for(let i=0;i<n;i++) { const who=i===1?B:A,beat=B3_COMBO_BEATS[i],L=b3ComboClipLookup(who.id,beat,who.basic);
+    if(P.row.combined&&i<2) L.combined=i?'tomrose_combined_slam':'tomrose_combined_charge';   // #02: its two combined clips, which the stand-ins cover until a test has made them
+    out.push(Object.assign({beat,unit:who.key,vobj:b3VibeObjectLookup(who.vibe)},L)); }
+  return out;
+}
+const b3ComboSecs=(kind,rank)=>kind==='full'?B3_RULES.combo.secs.sup[Math.max(1,Math.min(3,rank))-1]:B3_RULES.combo.secs.tag;
+
 // ---------- What a spend adds on top of its damage ----------
 // Called by b3Ruckus (engine/b3-ruckus.js) once the two halves have landed, with the plan P (b3RuckusPlan's answer) and the action `c`.
 //   Tag Team  Bond II and up: the pair's rider (data/b3-bond-fx.js `rider`) runs on the monster that was hit.  Bond III: 1 Pep back to both partners (B3_RULES.combo.refund, inside the 3-a-round cap).

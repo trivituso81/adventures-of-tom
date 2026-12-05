@@ -7,7 +7,7 @@ function b3Lab(i,opt) {
   const L=B3_LAB[i]; if(!L) return;
   const vp=(B3_FORMATIONS[L.formation]||{}).vp||0;
   const cfg=Object.assign({lab:true,party:L.party.slice(),reserve:L.reserve?L.reserve.slice():undefined,level:L.level,formation:L.formation,bg:L.bg,rows:L.rows,
-    loadouts:JSON.parse(JSON.stringify(b3LabBook())),award:()=>b3LabAward(vp),onEnd:b3LabBack,ruckus:b3LabRuckus(),onRuckus:b3LabRuckusSave,bag:b3LabBag()},opt||{});   // battlecmd1: the Lab's own bag (engine/b3-command.js)
+    loadouts:JSON.parse(JSON.stringify(b3LabBook())),award:()=>b3LabAward(vp),onEnd:b3LabBack,ruckus:b3LabRuckus(),onRuckus:b3LabRuckusSave,bondRank:b3LabBond(),bag:b3LabBag()},opt||{});   // battlecmd1: the Lab's own bag (engine/b3-command.js)
   if(cfg.first) b3LabFirst(cfg);
   b3Start(cfg);
 }
@@ -37,6 +37,11 @@ function b3LabFirst(cfg) {
 const B3_RUCKUS_KEY='aot-b3-ruckus';
 function b3LabRuckus() { try { const v=Number(JSON.parse(localStorage.getItem(B3_RUCKUS_KEY)||'0')); return v>0?Math.min(B3_RULES.ruckus.full,Math.round(v)):0; } catch(e) { return 0; } }
 function b3LabRuckusSave(v) { try { localStorage.setItem(B3_RUCKUS_KEY,JSON.stringify(Math.round(v||0))); } catch(e) {} }
+// v12bonds (spec 5.1): in a Lab fight every pair stands at one Bond rank, 1 to 3, set on the Battle Lab list (BOND RANK) and kept on this device. It starts at III so the Bond III beat and the
+// strongest numbers show; a saved game's pairs are at the rank the story gave them (engine/b3-bond.js).
+const B3_BOND_KEY='aot-b3-bond';
+function b3LabBond() { try { const v=Math.round(Number(JSON.parse(localStorage.getItem(B3_BOND_KEY)||'3'))); return v>=1&&v<=3?v:3; } catch(e) { return 3; } }
+function b3LabBondNext() { const v=b3LabBond()%3+1; try { localStorage.setItem(B3_BOND_KEY,JSON.stringify(v)); } catch(e) {} return v; }
 // Leave the title screen and start Lab fight i.
 function b3LabGo(i,opt) {
   sfx.select(); unlockAudio(); splash.active=false;
@@ -130,6 +135,7 @@ SPLASH_MODES.lab={tab:'Battle Lab',cue:'A / Enter to fight. B / Esc to go back',
       {name:'SOLO',sub:'Pick anyone and a Vibe: every move ready at every turn against The Big One, with a stand-in for the moves that help someone. Leave with EXIT.',cls:'nav',to:'solo'},
       {name:"PROOF: GRACE'S GUARD (VIDEO)",sub:'Grace against one Mudling. Her guard is a video made by Wan 3.0: watch it go up, take a hit and come down, three times (about 30 seconds). Then the list comes back.',cast:['grace'],act:()=>b3LabGuardProof()},
       ...B3_LAB.map((L,i)=>({name:L.name,sub:L.sub,cast:L.party,act:()=>b3LabGo(i)})),
+      {name:'BOND RANK: '+B3_BOND_NAME[b3LabBond()].replace('Bond ',''),sub:'How close every pair is in these fights (Bond I, II or III): it sets the Tag Team and Super Tag Team numbers, riders and auras. Press to change it.',cls:'nav',bond:true,act:()=>{ sfx.select(); b3LabBondNext(); splashSetMode('lab',splash.sel); }},
       {name:'VIBES AND RANKS',sub:'Main Vibe, Extra Vibes Picker, Quirks and rows for these fights. '+(r?'Every Vibe is Rank '+r+'.':'The Vibes are at different Ranks.'),cls:'nav',vibes:true,act:()=>m2OpenLab()},
       {name:'BACK',sub:'',cls:'back',act:splashBack}]; }};
 window.addEventListener('DOMContentLoaded',()=>{ if(window.__LE) Object.assign(window.__LE,{B3,B3P,B3_LAB,b3Start,b3Lab,b3LabGo,b3LabGuardProof,b3LabSolo,b3SoloLoadout,b3SoloCast,b3SoloTurn,b3SoloPartner,b3End,b3Dir,b3A,b3Back,b3Pick,b3Use,b3Select,b3Commit,b3Auto,b3OpenSheet,b3TapUnit}); });
