@@ -14803,6 +14803,10 @@
     {
      "d": "2026-12-04",
      "t": "Pictures made (9 jobs, $0.36 booked), fitted and checked. Contact sheet sent to Tom; one flag: 7 of 9 heads turned to the camera. Waiting for Tom's verdict before the clips step."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Part shipped as studiobatch1b: batch 1's nine pictures were made, fitted and checked; the contact sheet is with Tom"
     }
    ]
   },
@@ -16589,6 +16593,20 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
+   "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
+   "first": "2026-12-04T21:02:15-08:00",
+   "last": "2026-12-04T22:04:13-08:00",
+   "tags": [
+    "studiobatch1a",
+    "studiobatch1b"
+   ],
+   "cards": [
+    "c-studiobatch1",
+    "t-studiobatch1pics"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukCiupgWdvm6ZRHvL5F",
    "title": "Install the new standard battle clips for all characters",
    "first": "2026-12-04T21:14:27-08:00",
@@ -16600,19 +16618,6 @@
    ],
    "cards": [
     "c-stdposes11"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
-   "title": "Studio batch 1: Suite Door, Mic Change, Flyover",
-   "first": "2026-12-04T21:02:15-08:00",
-   "last": "2026-12-04T21:54:58-08:00",
-   "tags": [
-    "studiobatch1a"
-   ],
-   "cards": [
-    "c-studiobatch1",
-    "t-studiobatch1pics"
    ]
   },
   {
@@ -22858,8 +22863,8 @@
    "takes/20261205T043545-ikm/state.json"
   ]
  },
- "synced": "e463814b1aa79cb3160c9106dbfac29f6f10f5c1",
- "synced_at": "2026-12-05T06:00:59+00:00",
+ "synced": "c42a8f94c595dc30b6b8571da604c580efafa87c",
+ "synced_at": "2026-12-05T06:04:30+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
