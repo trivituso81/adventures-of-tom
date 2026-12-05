@@ -13168,6 +13168,10 @@
     {
      "d": "2026-12-04",
      "t": "Part shipped as studiopilot1f: Tom keeps the brace picture; the clip message has three clips"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Part shipped as studiopilot1g: the pilot's three clips are made and checked frame by frame; preview sent to Tom"
     }
    ],
    "prompt": {
@@ -14241,6 +14245,24 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
+   "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
+   "first": "2026-12-04T17:42:36-08:00",
+   "last": "2026-12-04T19:36:06-08:00",
+   "tags": [
+    "studiopilot1a",
+    "studiopilot1b",
+    "studiopilot1c",
+    "studiopilot1d",
+    "studiopilot1e",
+    "studiopilot1f",
+    "studiopilot1g"
+   ],
+   "cards": [
+    "c-studiopilot1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDxSCTT3zTQcu6hoL2",
    "title": "Design Ilan's three Vibes and 18 moves",
    "first": "2026-12-04T19:31:59-08:00",
@@ -14273,23 +14295,6 @@
    "cards": [
     "t-stdposes11-ask",
     "b-board-kits"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
-   "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
-   "first": "2026-12-04T17:42:36-08:00",
-   "last": "2026-12-04T19:22:17-08:00",
-   "tags": [
-    "studiopilot1a",
-    "studiopilot1b",
-    "studiopilot1c",
-    "studiopilot1d",
-    "studiopilot1e",
-    "studiopilot1f"
-   ],
-   "cards": [
-    "c-studiopilot1"
    ]
   },
   {
@@ -20361,18 +20366,6 @@
    "cards": [
     "c-fix-ch1flight"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukD8oFaGoJktxUZTkgW",
-   "title": "Quest log says Go to it's Sunday after the trip home",
-   "first": "2026-11-21T03:27:19Z",
-   "last": "2026-11-21T03:34:27Z",
-   "tags": [
-    "qa-bug01"
-   ],
-   "cards": [
-    "c-qa-bug01"
-   ]
   }
  ],
  "seen": {
@@ -20516,8 +20509,8 @@
    "takes/20261205T032942-w5p/state.json"
   ]
  },
- "synced": "a946d23883d173a8965ead70b108df606181a5eb",
- "synced_at": "2026-12-05T03:33:59+00:00",
+ "synced": "aa6d7d1fc9eb851642b80ac9d31aca29a7c47090",
+ "synced_at": "2026-12-05T03:36:22+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
