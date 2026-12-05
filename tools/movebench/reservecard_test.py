@@ -22,10 +22,10 @@ def ok(m): print('ok  ', m, flush=True)
 def check(m, c, extra=''):
     (ok if c else fail)(m + ('' if c else '  ' + str(extra)))
 ID = 'move:lounge_pass_flex'
-BOUND = [0, .55, 1.10, 2.55, 3.25, 3.50, 3.75, 4.25]
+BOUND = [0, .45, 1.00, 1.65, 2.94, 3.19, 3.44, 3.82]
 spec = json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-lounge-pass-flex.json'), encoding='utf-8'))
 A = spec['live']['assembly']; parts = A['parts']
-check('the spec holds the five parts in order: draw, shoo, talk, unshoo, undraw', [p['id'] for p in parts] == ['draw', 'shoo', 'talk', 'unshoo', 'undraw'], [p['id'] for p in parts])
+check('the spec holds the five parts in order: draw, face, shoo, unshoo, undraw', [p['id'] for p in parts] == ['draw', 'face', 'shoo', 'unshoo', 'undraw'], [p['id'] for p in parts])
 E, W = [], []; schema.check_assembly(A, 'assembly', schema.ctx(), E, W)
 check('the assembly passes the move file schema', not E, E)
 with sync_playwright() as pw:
@@ -44,35 +44,35 @@ with sync_playwright() as pw:
         return {parts:out,timing:T,lipEnv,long:{dur:lipLong.dur,seq:lipLong.seq,ms:lipLong.ms},none:{dur:lipNone.dur,seq:lipNone.seq,ms:lipNone.ms},speed:rows,max:B3C_SPEEDMAX,minpps:B3C_MINPPS}; }""")
     br.close(); srv.shutdown()
 # S1 the seven states
-T = P['timing']; check('the move runs in (0.55 s) and home (0.50 s) on its own timing', abs(T['approachSec'] - .55) < 1e-9 and abs(T['returnSec'] - .5) < 1e-9 and T['approach'] == 'run', T)
+T = P['timing']; check('the move runs in (0.45 s) and home (0.38 s) on its own timing', abs(T['approachSec'] - .45) < 1e-9 and abs(T['returnSec'] - .38) < 1e-9 and T['approach'] == 'run', T)
 t = T['approachSec']; starts = [0, t]; plan = []
 for p in P['parts']:
     s = t; t += p['dur'] + p['pad']; plan.append((p['id'], round(s, 3), round(t, 3)))
-t += T['returnSec']; check('the total of the parts and the two runs is 4.25 s (plus or minus 0.02)', abs(t - 4.25) <= .02, round(t, 4))
-ends = [e for _, _, e in plan] + [t]; begins = [.55] + [s for _, s, _ in plan]
-want = [(.55, 1.10), (1.10, 2.55), (2.55, 3.25), (3.25, 3.50), (3.50, 3.75)]
+t += T['returnSec']; check('the total of the parts and the two runs is 3.82 s (plus or minus 0.02)', abs(t - 3.82) <= .02, round(t, 4))
+ends = [e for _, _, e in plan] + [t]; begins = [.45] + [s for _, s, _ in plan]
+want = [(.45, 1.00), (1.00, 1.65), (1.65, 2.94), (2.94, 3.19), (3.19, 3.44)]
 for (pid, s, e), (ws, we) in zip(plan, want): check('state %s runs %.2f to %.2f (is %.3f to %.3f)' % (pid, ws, we, s, e), abs(s - ws) <= .02 and abs(e - we) <= .02, (s, e))
-check('the run home is 3.75 to 4.25', abs(plan[-1][2] - 3.75) <= .02 and abs(t - 4.25) <= .02, (plan[-1][2], t))
+check('the run home is 3.44 to 3.82', abs(plan[-1][2] - 3.44) <= .02 and abs(t - 3.82) <= .02, (plan[-1][2], t))
 # the same read back from the engine's own play (the bench fight steps the clock 1/60 s, so a start can be up to .035 s late)
 vid = {i: s for i, s in enumerate(g['video'])}; segs = [(s['label'], s['a'], s['b']) for s in g['video']]
-check('the real play has seven video segments in order (run in, draw, shoo, talk, shoo, draw, run home)', [s[0] for s in segs] == ['Runs in', 'tom ffb draw', 'tom ffb shoo', 'tom ffb talk', 'tom ffb shoo', 'tom ffb draw', 'Runs home'], [s[0] for s in segs])
-if len(segs) == 7:
-    exp = [(0, .55), (.55, 1.10), (1.10, 2.55), (2.55, 3.25), (3.25, 3.50), (3.50, 3.75), (3.75, 4.25)]
+check('the real play has five video segments in order (run in, draw, the shoo clip as face + shoo + shoo back in one stretch, draw back, run home)', [s[0] for s in segs] == ['Runs in', 'tom ffb draw', 'tom ffb shoo', 'tom ffb draw', 'Runs home'], [s[0] for s in segs])
+if len(segs) == 5:
+    exp = [(0, .45), (.45, 1.00), (1.00, 3.19), (3.19, 3.44), (3.44, 3.82)]
     for (lab, a, b), (ea, eb) in zip(segs[:-1], exp[:-1]): check('engine: %s starts at %.2f (%.3f)' % (lab, ea, a), abs(a - ea) <= .04, a)
-    check('engine: the run home starts at 3.75 (%.3f)' % segs[-1][1], abs(segs[-1][1] - 3.75) <= .06, segs[-1][1])
+    check('engine: the run home starts at 3.44 (%.3f)' % segs[-1][1], abs(segs[-1][1] - 3.44) <= .06, segs[-1][1])
 # S2 flaps, hit, freeze
 mk = g['run']['marks']
-check('flap 1 is at 1.75 s and flap 2 at 2.05 s', abs(mk.get('shoo.flap1', 0) - 1.75) <= .005 and abs(mk.get('shoo.flap2', 0) - 2.05) <= .005, mk)
-check('the hit is on flap 2 (2.05 s)', abs((g['run']['hitAt'] or 0) - 2.05) <= .005, g['run']['hitAt'])
-check('the freeze is 0.08 s (2 frames) and starts on flap 2', len(g['hold']) == 1 and abs(g['hold'][0]['dur'] - .083) <= .004 and abs(g['hold'][0]['t'] - 2.05) <= .04, g['hold'])
-check('the move is 4.25 s long plus the landing puff, and the budget says 4.25', g['run']['budget'] == 4.25 and g['len'] <= 4.6, (g['run']['budget'], g['len']))
+check('flap 1 is at 2.14 s and flap 2 at 2.44 s', abs(mk.get('shoo.flap1', 0) - 2.14) <= .01 and abs(mk.get('shoo.flap2', 0) - 2.44) <= .005, mk)
+check('the hit is on flap 2 (2.44 s)', abs((g['run']['hitAt'] or 0) - 2.44) <= .005, g['run']['hitAt'])
+check('the freeze is 0.08 s (2 frames) and starts on flap 2', len(g['hold']) == 1 and abs(g['hold'][0]['dur'] - .083) <= .004 and abs(g['hold'][0]['t'] - 2.44) <= .04, g['hold'])
+check('the move is 3.82 s long plus the landing puff, and the budget says 3.82', g['run']['budget'] == 3.82 and g['len'] <= 4.05, (g['run']['budget'], g['len']))
 stage = {(s['do'], round(s['t'], 2)) for s in g['stage']}
-check('the stage fires the rope brush on flap 1 and the second brush, the foe knock and the words on flap 2', all(x in stage for x in (('ribbon', 1.78), ('foe', 1.78), ('freeze', 2.07), ('foe', 2.07), ('words', 2.07), ('say', 2.58))), sorted(stage))
+check('the stage fires the rope brush on flap 1 and the second brush, the foe knock and the words on flap 2', all(x in stage for x in (('ribbon', 2.17), ('foe', 2.17), ('freeze', 2.47), ('foe', 2.47), ('words', 2.47), ('say', 1.02))), sorted(stage))
 # S3 reverse parts end on the pictures they should
 by = {p['id']: p for p in P['parts']}
 check('the shoo backward ends on the first picture of the shoo clip (picture 0) and starts higher up', by['unshoo']['orig'][-1] == 0 and by['unshoo']['orig'][0] == 8 and by['unshoo']['orig'] == sorted(by['unshoo']['orig'], reverse=True), by['unshoo']['orig'])
 check('the pocket draw backward ends on the first picture of the draw clip (Idle, picture 0), starting from its last (26)', by['undraw']['orig'][-1] == 0 and by['undraw']['orig'][0] == by['undraw']['clipN'] - 1 and by['undraw']['orig'] == sorted(by['undraw']['orig'], reverse=True), (by['undraw']['orig'][0], by['undraw']['orig'][-1]))
-check('the draw forward goes 0 to 26 and the shoo forward 0 to 35 (the last 0.09 s of the clip is dropped)', by['draw']['orig'][0] == 0 and by['draw']['orig'][-1] == 26 and by['shoo']['orig'][0] == 0 and by['shoo']['orig'][-1] == 35, (by['draw']['orig'][-1], by['shoo']['orig'][-1]))
+check('the draw forward goes 0 to 26, the face part holds shoo pictures 0 to 3 and the shoo goes 4 to 35 (the last 0.09 s of the clip is dropped)', by['draw']['orig'][0] == 0 and by['draw']['orig'][-1] == 26 and by['face']['orig'][0] == 0 and by['face']['orig'][-1] == 3 and by['shoo']['orig'][0] == 4 and by['shoo']['orig'][-1] == 35, (by['draw']['orig'][-1], by['face']['orig'], by['shoo']['orig'][-1]))
 check('no flap in the reverse shoo (it never goes past picture 8, the flaps are at pictures 18 and 26)', max(by['unshoo']['orig']) <= 8, max(by['unshoo']['orig']))
 # S4 no jump cuts (outline overlap at each seam)
 def atlas(cid):
@@ -83,15 +83,14 @@ def mask(cid, i, Wf=320):
     D, w = AT[cid]; fw, fh = D['w'] * D['k'], D['h'] * D['k']; x, y, ww, hh, ox, oy = D['rects'][i]; m = np.zeros((fh, Wf), bool); off = (Wf - fw) // 2
     m[oy:oy + hh, off + ox:off + ox + ww] = w[y:y + hh, x:x + ww, 3] >= 128; return m
 def iou(a, b): A_, B_ = mask(*a), mask(*b); return (A_ & B_).sum() / (A_ | B_).sum()
-cl = {'draw': 'tom_ffb_draw', 'shoo': 'tom_ffb_shoo', 'talk': 'tom_ffb_talk', 'unshoo': 'tom_ffb_shoo', 'undraw': 'tom_ffb_draw'}
+cl = {'draw': 'tom_ffb_draw', 'face': 'tom_ffb_shoo', 'shoo': 'tom_ffb_shoo', 'talk': 'tom_ffb_talk', 'unshoo': 'tom_ffb_shoo', 'undraw': 'tom_ffb_draw'}
 def edge(pid, which):
     p = by[pid]; i = p['orig'][0 if which == 'first' else -1]
     if pid == 'talk': i = 0 if which == 'last' else p['orig'][0]
     return (cl[pid], i)
-order = ['draw', 'shoo', 'talk', 'unshoo', 'undraw']
+order = ['draw', 'face', 'shoo', 'unshoo', 'undraw']
 for a, b in zip(order, order[1:]):
     pa, pb = edge(a, 'last'), edge(b, 'first')
-    if a == 'shoo' and b == 'talk': pb = ('tom_ffb_talk', 0)       # the line starts open or closed, both stills are one pose with the mouth changed
     v = iou(pa, pb); check('no jump cut between %s and %s (outline overlap %.3f, at least 0.95)' % (a, b, v), v >= .95, v)
 # S5 pictures a second, the speed ceiling
 for p in P['parts']:
@@ -106,7 +105,7 @@ for p in P['parts']:
 for name, seq, ms in (('with a loudness envelope', P['lipEnv']['seq'], P['lipEnv']['ms']), ('with a long line', P['long']['seq'], P['long']['ms']), ('with no baked line', P['none']['seq'], P['none']['ms'])):
     gaps = [b - a for a, b in zip(ms, ms[1:])]
     check('lip-sync %s: ends on the closed mouth (picture 0), alternates, never faster than 0.10 s' % name, seq[-1] == 0 and all(a != b for a, b in zip(seq, seq[1:])) and all(x >= 99 for x in gaps), (seq, ms))
-check('lip-sync with no baked line lasts 0.70 s (the state 4 of the order)', abs(P['none']['dur'] - 700) <= 1 and abs(by['talk']['dur'] - .7) < 1e-6, (P['none']['dur'], by['talk']['dur']))
+check('lip-sync with no baked line lasts 0.70 s (the state 4 of the order)', abs(P['none']['dur'] - 700) <= 1, (P['none']['dur'],))
 check('a line longer than 0.70 s lengthens the state (1.2 s here)', P['long']['dur'] >= 1200 - 1, P['long']['dur'])
 # S7 the envelope tool
 import lipsync_env

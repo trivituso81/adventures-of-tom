@@ -13812,7 +13812,7 @@
    "ask": "play",
    "where": "phone",
    "fyi": true,
-   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says reservecard2 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Reserve Card Flex, press Whole move and Play at 1x. Look at: the run in and the run home (slower now, about half a second each). Then tap All good, or Something is wrong and say which part. The Battle Guide will say the move is a little over the 4 second limit: that is from the slower run, say if you want it trimmed elsewhere. The spoken line is now \"Do you take AmEx?\" (a computer voice until it is recorded); the mouth moves for 0.7 s only until it is recorded.",
+   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says reservecard2 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Reserve Card Flex, press Whole move and Play at 1x. Look at: the run in and the run home (slower now, about half a second each). Then tap All good, or Something is wrong and say which part. The Battle Guide will say the move is a little over the 4 second limit: that is from the slower run, say if you want it trimmed elsewhere. The spoken line is now \"Do you take AmEx?\" (a computer voice until it is recorded); the mouth moves for 0.7 s only until it is recorded. Check now: the run in and home (0.45 s and 0.38 s), and that he says the line while the card is held up to his face, before he turns away. His mouth does not move during the line (no mouth pictures for that pose yet): say if you want that added.",
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04",
@@ -13824,6 +13824,10 @@
     {
      "d": "2026-12-04",
      "t": "Tom (6:17 pm): the line is now \"Do you take AmEx?\" (c-reservecard3)."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Tom (6:56 pm): the run should take longer to get there, not play slower; the line is said with the card held up (c-reservecard4)."
     }
    ]
   },
@@ -14012,6 +14016,26 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "c-reservecard4",
+   "tag": "reservecard4",
+   "lane": "claude",
+   "col": "done",
+   "theme": "Battle Animations",
+   "title": "Reserve Card Flex: longer run, line said with the card up",
+   "next": "Shipped as reservecard4: run in 0.45 s and home 0.38 s; the line is said as the card is held up to his face (mouth does not move there: no mouth pictures for that pose).",
+   "blocks": [],
+   "after": "t-reservecard2play",
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "done": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Tom (6:56 pm): \"what I meant was to increase the duration of the running animation, so it takes longer for him to get there. Right now, it has been slowed down too much, and it looks strange.\" and \"he says Do you take Amex? as soon as he takes the card out and holds it up to his face, but before he turns his face away and starts swatting.\""
+    }
+   ]
   }
  ],
  "sessions": [

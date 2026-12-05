@@ -9036,34 +9036,34 @@
     {
      "b": "hit",
      "phase": "move",
-     "t": 2.067,
+     "t": 2.467,
      "tgt": "f0"
     }
    ],
    "effects": [],
-   "end": 5.067,
+   "end": 4.617,
    "faults": [],
    "finished": true,
-   "hit": 2.067,
+   "hit": 2.455,
    "hold": [
     {
      "dur": 0.083,
-     "t": 2.067,
+     "t": 2.467,
      "units": 2
     }
    ],
    "id": "move:lounge_pass_flex",
    "kind": "move",
-   "len": 4.467,
+   "len": 4.017,
    "loaded": true,
    "run": {
-    "budget": 4.25,
-    "hitAt": 2.05,
+    "budget": 3.82,
+    "hitAt": 2.438,
     "marks": {
-     "draw.card": 0.99,
-     "shoo.flap1": 1.75,
-     "shoo.flap2": 2.05,
-     "talk.go": 2.55
+     "draw.card": 0.89,
+     "face.go": 1,
+     "shoo.flap1": 2.138,
+     "shoo.flap2": 2.438
     },
     "noVideo": false
    },
@@ -9074,19 +9074,19 @@
     },
     {
      "name": "ding",
-     "t": 1.017
+     "t": 0.917
     },
     {
      "name": "whoosh",
-     "t": 1.783
+     "t": 2.167
     },
     {
      "name": "whoosh",
-     "t": 2.067
+     "t": 2.467
     },
     {
      "name": "hitEnemy",
-     "t": 2.067
+     "t": 2.467
     }
    ],
    "stage": [
@@ -9096,7 +9096,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 0.533,
+     "t": 0.433,
      "text": null
     },
     {
@@ -9105,6 +9105,15 @@
      "dur": null,
      "id": null,
      "sfx": "ding",
+     "t": 0.917,
+     "text": null
+    },
+    {
+     "amp": null,
+     "do": "say",
+     "dur": null,
+     "id": null,
+     "sfx": null,
      "t": 1.017,
      "text": null
     },
@@ -9114,7 +9123,7 @@
      "dur": null,
      "id": null,
      "sfx": "whoosh",
-     "t": 1.783,
+     "t": 2.167,
      "text": null
     },
     {
@@ -9123,7 +9132,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 1.783,
+     "t": 2.167,
      "text": null
     },
     {
@@ -9132,7 +9141,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 1.783,
+     "t": 2.167,
      "text": null
     },
     {
@@ -9141,7 +9150,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 2.067,
+     "t": 2.467,
      "text": null
     },
     {
@@ -9150,7 +9159,7 @@
      "dur": null,
      "id": null,
      "sfx": "whoosh",
-     "t": 2.067,
+     "t": 2.467,
      "text": null
     },
     {
@@ -9159,7 +9168,7 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 2.067,
+     "t": 2.467,
      "text": null
     },
     {
@@ -9168,17 +9177,8 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 2.067,
+     "t": 2.467,
      "text": "NOT ON THE LIST"
-    },
-    {
-     "amp": null,
-     "do": "say",
-     "dur": null,
-     "id": null,
-     "sfx": null,
-     "t": 2.583,
-     "text": null
     },
     {
      "amp": null,
@@ -9186,68 +9186,56 @@
      "dur": null,
      "id": null,
      "sfx": null,
-     "t": 4.2,
+     "t": 3.717,
      "text": null
     }
    ],
    "ticks": [
     {
      "name": "draw.card",
-     "t": 1.007
+     "t": 0.907
+    },
+    {
+     "name": "face.go",
+     "t": 1.017
     },
     {
      "name": "shoo.flap1",
-     "t": 1.767
+     "t": 2.155
     },
     {
      "name": "shoo.flap2",
-     "t": 2.067
-    },
-    {
-     "name": "talk.go",
-     "t": 2.567
+     "t": 2.455
     }
    ],
    "video": [
     {
      "a": 0.017,
-     "b": 0.55,
+     "b": 0.467,
      "k": "default",
      "label": "Runs in"
     },
     {
-     "a": 0.567,
-     "b": 1.1,
+     "a": 0.483,
+     "b": 1,
      "k": "video",
      "label": "tom ffb draw"
     },
     {
-     "a": 1.117,
-     "b": 2.567,
+     "a": 1.017,
+     "b": 3.2,
      "k": "video",
      "label": "tom ffb shoo"
     },
     {
-     "a": 2.583,
-     "b": 3.267,
-     "k": "video",
-     "label": "tom ffb talk"
-    },
-    {
-     "a": 3.283,
-     "b": 3.517,
-     "k": "video",
-     "label": "tom ffb shoo"
-    },
-    {
-     "a": 3.533,
-     "b": 3.783,
+     "a": 3.217,
+     "b": 3.467,
      "k": "video",
      "label": "tom ffb draw"
     },
     {
-     "a": 3.8,
-     "b": 4.467,
+     "a": 3.483,
+     "b": 4.017,
      "k": "default",
      "label": "Runs home"
     }
