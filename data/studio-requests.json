@@ -25,6 +25,148 @@
      "max": 0.22
     }
    ]
+  },
+  "batch-01": {
+   "title": "Batch 1: Tom's Frequent Flier Suite Door Slide, Flight Canceled and Million-Miler Transfer (pictures first)",
+   "card": "t-studiobatch1pics",
+   "cap": 0.45,
+   "jobs": [
+    {
+     "n": 1,
+     "step": "pictures",
+     "name": "studio-tom-sds-A",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Both arms stretched out wide to his sides at chest height, elbows slightly bent, palms forward toward the left edge, fingers together, hands empty. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 2,
+     "step": "pictures",
+     "name": "studio-tom-sds-B",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 1
+      }
+     ],
+     "seed": 1,
+     "prompt": "Both hands pressed flat together in front of his chest, fingers up, elbows bent close to his body. Head tipped forward a little in a small nod, eyes open looking straight ahead, lips closed. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 3,
+     "step": "pictures",
+     "name": "studio-tom-sds-Atalk",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 1
+      }
+     ],
+     "seed": 1,
+     "prompt": "Mouth open in a relaxed oval, as if mid-word. Nothing else. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 4,
+     "step": "pictures",
+     "name": "studio-tom-fcx-A",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "The forward arm, the one without the wristwatch, raised with the hand in a loose fist just in front of his mouth, elbow bent. The wristwatch arm hangs at his side. Chin lifted a little, eyes open looking straight ahead, brows level. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 5,
+     "step": "pictures",
+     "name": "studio-tom-fcx-B",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 4
+      }
+     ],
+     "seed": 1,
+     "prompt": "Both forearms crossed in front of his chest in an X, fists near the opposite shoulders. Chin lifted a little, eyes open looking straight ahead, lips closed in a straight line. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 6,
+     "step": "pictures",
+     "name": "studio-tom-fcx-Btalk",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 5
+      }
+     ],
+     "seed": 1,
+     "prompt": "Mouth open in a relaxed oval, as if mid-word. Nothing else. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 7,
+     "step": "pictures",
+     "name": "studio-tom-mmt-A",
+     "rev": 1,
+     "sources": [
+      {
+       "repo": "art/raw/stage/studio-tom-idle-grey.png"
+      }
+     ],
+     "seed": 1,
+     "prompt": "Dark aviator sunglasses on his face. Both arms hang relaxed at his sides. Chin lifted a little, lips closed in a straight line. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 8,
+     "step": "pictures",
+     "name": "studio-tom-mmt-B",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 7
+      }
+     ],
+     "seed": 1,
+     "prompt": "The forward arm, the one without the wristwatch, raised with one finger on the bridge of the aviators, as if pushing them up. The wristwatch arm hangs at his side. Chin lifted a little, lips closed in a straight line. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    },
+    {
+     "n": 9,
+     "step": "pictures",
+     "name": "studio-tom-mmt-Btalk",
+     "rev": 1,
+     "sources": [
+      {
+       "job": 8
+      }
+     ],
+     "seed": 1,
+     "prompt": "Mouth open in a relaxed oval, as if mid-word. Nothing else. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "est": 0.04,
+     "max": 0.04
+    }
+   ]
   }
  }
 }

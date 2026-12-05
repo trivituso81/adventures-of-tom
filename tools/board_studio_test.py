@@ -140,7 +140,7 @@ try:
         pg.click('#bclose')
         # the board the page wrote passes the board check
         os.makedirs(tmp + '/after/data', exist_ok=True)
-        json.dump(stored(), open(tmp + '/after/data/board.json', 'w')); json.dump(REQ, open(tmp + '/after/data/studio-requests.json', 'w'))
+        json.dump(stored(), open(tmp + '/after/data/board.json', 'w')); json.dump(dict(REQ, batches=dict(json.load(open(os.path.join(ROOT, 'data', 'studio-requests.json')))['batches'], **REQ.get('batches', {}))), open(tmp + '/after/data/studio-requests.json', 'w'))   # the real board's studio cards name the real batches; the fixture's batches are added to them
         import shutil; shutil.copy(os.path.join(ROOT, 'data', 'board-archive.json'), tmp + '/after/data/board-archive.json')   # the board check resolves ids of archived cards beside the board file
         r = subprocess.run([sys.executable, os.path.join(HERE, 'board_check.py'), tmp + '/after/data/board.json'], capture_output=True, text=True)
         if r.returncode: fails.append('board_check fails on the board the page wrote: ' + r.stdout[-400:])

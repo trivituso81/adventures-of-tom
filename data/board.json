@@ -14764,7 +14764,7 @@
     "url": "https://claude.ai/code/session_01RXeukFrud5prRY98MtjD4K",
     "opening": "pasted by Tom from the board"
    },
-   "after": "nothing for Tom: end",
+   "after": "t-studiobatch1pics",
    "prompt": {
     "what": "Makes the three remaining Frequent Flier moves of batch 1 by the studio steps through the API: plan page, pictures, clips, matte, hand-off. Tom approves the plan and taps one button per step.",
     "before": [
@@ -14787,6 +14787,10 @@
     {
      "d": "2026-12-04",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Plan approved (Tom: \"Go\"). Step 2: nine picture jobs written to data/studio-requests.json batch-01; Tom card t-studiobatch1pics created."
     }
    ]
   },
@@ -16236,6 +16240,45 @@
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04"
+  },
+  {
+   "id": "t-studiobatch1pics",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "title": "Batch 1 pictures: make Tom's 9 Frequent Flier pictures",
+   "next": "Tap the one button on this card, 'About $0.36: Make the pictures (9 pictures)', then tap it again to confirm (at most $0.45). The studio-gen Action makes the nine pictures in a few minutes and closes this card by itself, then c-studiobatch1 checks them and sends you one contact sheet. Nothing to copy or paste.",
+   "steps": [
+    "Open this card on the board and find the button 'About $0.36: Make the pictures (9 pictures)'.",
+    "Tap it once. It changes to 'Tap again to confirm: about $0.36, at most $0.45'.",
+    "Tap it again within 4 seconds. The button says 'Asked. Waiting for the job to start...' and then 'Making...'.",
+    "Nothing more. When the nine pictures are made this card closes by itself and c-studiobatch1 gets them checked."
+   ],
+   "blocks": [
+    "c-studiobatch1"
+   ],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "Tap Make the pictures on the card, twice"
+   },
+   "studio": {
+    "batch": "batch-01",
+    "steps": [
+     "pictures"
+    ],
+    "cap": 0.45,
+    "done_when_made": true,
+    "want": false
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Made by studiobatch1a. Tom approved the plan of batch 1 (12-04 21:49: \"Go\"): nine pictures, three per move (A, B, B talk), each an edit of Tom's anchor picture, one seed."
+    }
+   ]
   }
  ],
  "sessions": [
