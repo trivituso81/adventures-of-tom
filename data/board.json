@@ -14257,7 +14257,7 @@
    "changed": "2026-12-04",
    "blocks": [],
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/session_01RXeukHFUhqzc7sQTefUoio",
     "opening": "pasted by Tom from the board"
    },
    "prompt": {
@@ -14279,6 +14279,10 @@
      "d": "2026-12-04",
      "t": "Tom copied the prompt to paste it into a new conversation.",
      "at": "2026-12-05T03:51:07.965Z"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   },
@@ -14393,6 +14397,16 @@
    ],
    "cards": [
     "c-bcc3"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukHFUhqzc7sQTefUoio",
+   "title": "Studio by the API: one tap per step, no copy and paste",
+   "first": "2026-12-04T19:54:29-08:00",
+   "last": "2026-12-04T19:54:29-08:00",
+   "tags": [],
+   "cards": [
+    "c-studioapi1"
    ]
   },
   {
@@ -20625,8 +20639,8 @@
    "takes/20261205T032942-w5p/state.json"
   ]
  },
- "synced": "d2c46b18b6f911422cdb409ee8238e11e90b8355",
- "synced_at": "2026-12-05T03:51:25+00:00",
+ "synced": "1c205eaaeb1ffc6615abc3298a3e9979ed3080da",
+ "synced_at": "2026-12-05T03:54:42+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
