@@ -13083,6 +13083,10 @@
     {
      "d": "2026-12-04",
      "t": "Part shipped as studiopilot1c: Tom's grey anchor picture is in the repo, because the fal account had none"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Part shipped as studiopilot1d: the pilot's first pictures are checked; arms overhead is replaced by a two-handed shove"
     }
    ],
    "prompt": {
@@ -13989,6 +13993,21 @@
  ],
  "sessions": [
   {
+   "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
+   "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
+   "first": "2026-12-04T17:42:36-08:00",
+   "last": "2026-12-04T18:59:10-08:00",
+   "tags": [
+    "studiopilot1a",
+    "studiopilot1b",
+    "studiopilot1c",
+    "studiopilot1d"
+   ],
+   "cards": [
+    "c-studiopilot1"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukEuPR98ypqEKdLFLJ2",
    "title": "Build Command Center: plan and live status header",
    "first": "2026-12-04T18:40:19-08:00",
@@ -14036,20 +14055,6 @@
    ],
    "cards": [
     "c-perf-triggers1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukHDGG9a3w8caZzBEck",
-   "title": "Studio pilot: make Overhead-Bin Bag Bash by the batch steps",
-   "first": "2026-12-04T17:42:36-08:00",
-   "last": "2026-12-04T18:31:51-08:00",
-   "tags": [
-    "studiopilot1a",
-    "studiopilot1b",
-    "studiopilot1c"
-   ],
-   "cards": [
-    "c-studiopilot1"
    ]
   },
   {
@@ -20396,8 +20401,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "1415d9a290a4c3a63b29b58bc122f76dc195c3f0",
- "synced_at": "2026-12-05T02:52:22+00:00",
+ "synced": "fab2b2f8b294366a7bc91508e62b3ed53426f989",
+ "synced_at": "2026-12-05T02:59:25+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
