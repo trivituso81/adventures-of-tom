@@ -1,22 +1,3 @@
 {
- "requests": [
-  {
-   "id": "stage-tom-bagduffel",
-   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA fat navy blue canvas duffel bag with two short carry straps and a brass zipper, packed full and standing upright, slightly slumped, like one real travel duffel. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing on its own. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.",
-   "refs": [],
-   "at": 1796466845779
-  },
-  {
-   "id": "stage-tom-bagtan",
-   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA tan leather weekender travel bag with brown handles and a brass buckle strap, standing upright. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing on its own. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.",
-   "refs": [],
-   "at": 1796466847504
-  },
-  {
-   "id": "stage-tom-bagred",
-   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA bright red hard-shell rolling suitcase with a telescoping handle and a white luggage tag, standing upright. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing on its own. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.",
-   "refs": [],
-   "at": 1796466846699
-  }
- ]
+ "requests": []
 }
