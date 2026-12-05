@@ -16384,10 +16384,10 @@
    "title": "Play Suite Door Slide in the Battle Guide",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "play",
    "where": "phone",
-   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says suitedoor1 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Suite Door Slide, press Whole move, Play at 1x. To see the doors, the ding and the DO NOT DISTURB sign, tap See it in a fight on the same page and use the move on Tom's turn. Look at: (1) the slam is the joke and must be quick: the doors should shut in half a second, not drift; (2) the line Go away. (computer voice until you record it) lands just before the doors close, with the mouth moving and ending closed; (3) his smug face while the doors stay shut for about two seconds; (4) the recovery: the slide back and the open back with no jump, ending on his idle; (5) the whole move feels like 7 seconds. Then tap All good, or Something is wrong and say which part.",
+   "next": "Retired: Tom scored Suite Door Slide about 2 out of 10 (12-05 09:49). It is remade by c-polishloop2, which hands him one reel of the four moves when they pass the polish loop.",
    "blocks": [],
    "fyi": true,
    "created": "2026-12-05",
@@ -16396,8 +16396,17 @@
     {
      "d": "2026-12-05",
      "t": "Created by the suitedoor1 session (card c-suitedoor1): Tom plays the new Suite Door Slide. Nothing waits on this card; flightcancel1 and milertransfer1 are separate moves."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Retired by board-polishloop: Tom scored Suite Door Slide about 2 out of 10 (12-05 09:49). It is remade by c-polishloop2, which hands him one reel of the four moves when they pass the polish loop."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom (12-05 09:49): \"the results of every single move other than reserve card and overweight bag came out looking really bad, like a 2 out of 10, and those are the ones ... that I spent hours curating, which tells me that there's a fundamental discrepancy between my expectation and what our process is allowing us to do. I want polish. I want the timing to be perfect. I want it to be hilarious. I want to have beautiful visuals and animations, and the capstone needs to be epic, but I just can't possibly spend the next few weeks working hours every day on every single move set ... we need to fine tune it more so that you can build move kits without me having to curate every single animation\""
     }
-   ]
+   ],
+   "done": "2026-12-05"
   },
   {
    "id": "t-idlerate1-look",
@@ -16524,13 +16533,13 @@
   {
    "id": "t-flightcancelplay",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "play",
    "where": "phone",
    "title": "Play Flight Canceled in the Battle Guide",
    "first": "Wait until card c-flightcancel2 has shipped (this card then moves to Up next by itself).",
-   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says flightcancel2 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Flight Canceled, press Whole move, Play at 1x, and tap See it in a fight and use the move on Tom's turn. Look at: (1) the podium: now chest-high in front of Tom; (2) the CANCELED board dropping in on the word canceled, with the monsters flinching; (3) the new painted no-flying stamp slamming onto the monsters on the word terminal; (4) the timing and whether it is funny. Then tap All good, or Something is wrong and say which part. Second question, answer it in this card's note: do you want the line (Your flight is canceled. Enjoy the terminal.) worded differently? It is a draft from the session, not yours.",
+   "next": "Retired: Tom scored Flight Canceled about 2 out of 10 (12-05 09:49). It is remade by c-polishloop2, which hands him one reel of the four moves when they pass the polish loop.",
    "blocks": [],
    "fyi": true,
    "created": "2026-12-05",
@@ -16552,8 +16561,17 @@
     {
      "d": "2026-12-05",
      "t": "Unblocked: Wire Tom's Flight Canceled (7 s), Fix: Flight Canceled looks bad and is not funny is done."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Retired by board-polishloop: Tom scored Flight Canceled about 2 out of 10 (12-05 09:49). It is remade by c-polishloop2, which hands him one reel of the four moves when they pass the polish loop."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom (12-05 09:49): \"the results of every single move other than reserve card and overweight bag came out looking really bad, like a 2 out of 10, and those are the ones ... that I spent hours curating, which tells me that there's a fundamental discrepancy between my expectation and what our process is allowing us to do. I want polish. I want the timing to be perfect. I want it to be hilarious. I want to have beautiful visuals and animations, and the capstone needs to be epic, but I just can't possibly spend the next few weeks working hours every day on every single move set ... we need to fine tune it more so that you can build move kits without me having to curate every single animation\""
     }
-   ]
+   ],
+   "done": "2026-12-05"
   },
   {
    "id": "b-board-flightcancelq",
@@ -17272,9 +17290,9 @@
    "title": "Play Baggage Blockade in a fight",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "play",
-   "next": "Tap Take me there (or open ADMIN > BATTLE LAB > NEW 3: POND GRUMP AND MUDLING). Grace goes first: use her Basic. On Tom's turn tap SKILLS, then Baggage Blockade, then Use. Look at: (1) four different bags (navy duffel, red suitcase, grey roller, tan leather weekender) drop from the top of the screen one after another as his palm pushes out, with a small bounce; (2) they stand in a pile beside Tom through the rest of the round and the next; (3) when a monster hits Tom, he throws the tan bag at it from the pile, PLEASE WAIT TO BE CALLED shows over the monster, and the bag comes back to the pile; (4) when the ward ends the bags fade away; (5) the move still feels like 5 seconds. Then tap All good, or Something is wrong and say which part.",
+   "next": "Retired: Tom scored Baggage Blockade about 2 out of 10 (12-05 09:49). It is remade by c-polishloop2, which hands him one reel of the four moves when they pass the polish loop.",
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05",
@@ -17286,13 +17304,22 @@
     {
      "d": "2026-12-05",
      "t": "Created by the zonewall2 session: Tom plays the live bag wall of Baggage Blockade in a fight."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Retired by board-polishloop: Tom scored Baggage Blockade about 2 out of 10 (12-05 09:49). It is remade by c-polishloop2, which hands him one reel of the four moves when they pass the polish loop."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom (12-05 09:49): \"the results of every single move other than reserve card and overweight bag came out looking really bad, like a 2 out of 10, and those are the ones ... that I spent hours curating, which tells me that there's a fundamental discrepancy between my expectation and what our process is allowing us to do. I want polish. I want the timing to be perfect. I want it to be hilarious. I want to have beautiful visuals and animations, and the capstone needs to be epic, but I just can't possibly spend the next few weeks working hours every day on every single move set ... we need to fine tune it more so that you can build move kits without me having to curate every single animation\""
     }
    ],
    "fyi": true,
    "jump": {
     "fight": "new",
     "i": 2
-   }
+   },
+   "done": "2026-12-05"
   },
   {
    "id": "c-radialmenu2",
@@ -17399,12 +17426,12 @@
   {
    "id": "t-milertransferplay",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "play",
    "where": "phone",
    "title": "Play Million-Miler Transfer on your phone",
-   "next": "Open the game, press RELOAD on the title screen and check the build chip at the top left says milertransfer1 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Million-Miler Transfer and tap In a fight (Tom opens the fight with it), or press Whole move and Play at 1x to watch it on its own. Look at: (1) the 1 s banner with your bust; (2) you back off screen to the right and the black Porsche drives in from the far background, swerves round and stops, with nothing hitting the monsters yet; (3) the private stairs with the red carpet swing in from the left and slam down on the monsters (flash, shake, damage on all of them); (4) the red carpet rolls out to the car and the back door opens; (5) you are standing at the open door in your aviators and push them up (this is the step out: judge whether it reads as getting out of the car); (6) the line Million Miler coming through. (computer voice until you record it) with the mouth moving and ending closed; (7) the monsters lurch at you and ALL EYES shows (every attack aimed at your family has to aim at you for 2 turns); (8) the hand comes down, the lights come back and a white flash cuts to your idle. Then tap All good, or Something is wrong and say which part.",
+   "next": "Retired: Tom scored Million-Miler Transfer about 2 out of 10 (12-05 09:49). It is remade by c-polishloop2, which hands him one reel of the four moves when they pass the polish loop.",
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05",
@@ -17412,9 +17439,18 @@
     {
      "d": "2026-12-05",
      "t": "Made by milertransfer1 (card c-milertransfer1): Tom's own design wired as an assembly, the 1 s banner then exactly 10.00 s, from batch 1's two clips and talk hold plus four new stage pictures."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Retired by board-polishloop: Tom scored Million-Miler Transfer about 2 out of 10 (12-05 09:49). It is remade by c-polishloop2, which hands him one reel of the four moves when they pass the polish loop."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom (12-05 09:49): \"the results of every single move other than reserve card and overweight bag came out looking really bad, like a 2 out of 10, and those are the ones ... that I spent hours curating, which tells me that there's a fundamental discrepancy between my expectation and what our process is allowing us to do. I want polish. I want the timing to be perfect. I want it to be hilarious. I want to have beautiful visuals and animations, and the capstone needs to be epic, but I just can't possibly spend the next few weeks working hours every day on every single move set ... we need to fine tune it more so that you can build move kits without me having to curate every single animation\""
     }
    ],
-   "fyi": true
+   "fyi": true,
+   "done": "2026-12-05"
   },
   {
    "id": "t-stuck-bobby-kit",
@@ -17571,9 +17607,9 @@
    "title": "Frequent Flier postmortem: adopt the changes?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "decide",
-   "next": "Read the short version on card c-ffretro1 (the full page is claude/studio/retro-batch-01.md). Then tap one answer. The first answer opens two Claude cards: c-ffretro2 writes the nine process changes into claude/animation-studio.md and the board, and c-milerstage1 fixes four staging beats of Million-Miler Transfer (you get out of the car instead of appearing at the door, the car stops in the open, the arrival is bigger, the stairs land on screen) before you play it.",
+   "next": "Retired: Tom answered in chat instead (09:49): the process itself must change so Claude polishes moves without his curation. Card c-polishloop1 takes this.",
    "choices": [
     "Adopt the nine changes and fix Million-Miler before I play it (Recommended)",
     "Adopt the nine changes; I play Million-Miler as it is first",
@@ -17594,19 +17630,24 @@
     {
      "d": "2026-12-05",
      "t": "Created by the ffretro1 session (card c-ffretro1): the postmortem of the whole Frequent Flier Vibe proposes nine process changes and four Million-Miler staging changes; none is applied until Tom answers."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Retired by board-polishloop: Tom answered in chat instead (09:49): the process itself must change so Claude polishes moves without his curation. Card c-polishloop1 takes this."
     }
-   ]
+   ],
+   "done": "2026-12-05"
   },
   {
    "id": "c-ffretro2",
    "tag": "ffretro2",
    "lane": "claude",
-   "col": "wait",
+   "col": "done",
    "waiting_on": "tom",
    "theme": "Battle Animations",
    "night": false,
    "title": "Studio process: apply the postmortem changes",
-   "next": "Waits on Tom's answer on t-ffretro1. Then a session writes R1 to R9 of claude/studio/retro-batch-01.md section 8 into claude/animation-studio.md, the board rules and the ledger. No game file and no paid run.",
+   "next": "Retired: its nine changes are folded into c-polishloop1, which Tom's 09:49 message widened.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -17624,19 +17665,24 @@
     {
      "d": "2026-12-05",
      "t": "Made by ffretro1 (card c-ffretro1): the postmortem's nine process changes, waiting for Tom's answer on t-ffretro1."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Retired by board-polishloop: its nine changes are folded into c-polishloop1, which Tom's 09:49 message widened."
     }
-   ]
+   ],
+   "done": "2026-12-05"
   },
   {
    "id": "c-milerstage1",
    "tag": "milerstage1",
    "lane": "claude",
-   "col": "wait",
+   "col": "done",
    "waiting_on": "tom",
    "theme": "Battle Animations",
    "night": false,
    "title": "Million-Miler Transfer: four staging fixes",
-   "next": "Waits on Tom's answer on t-ffretro1. Then a session changes only how the game stages the Capstone: Tom gets out from behind the open door, the car stops in the open ground, the arrival is bigger with a skid, the stairs land fully on screen. No new picture, clip or matte.",
+   "next": "Retired: its four staging fixes are folded into c-polishloop2, which remakes Million-Miler Transfer through the new polish loop.",
    "created": "2026-12-05",
    "changed": "2026-12-05",
    "blocks": [],
@@ -17654,8 +17700,13 @@
     {
      "d": "2026-12-05",
      "t": "Made by ffretro1 (card c-ffretro1): four staging beats found in bench frames; waits for Tom's answer on t-ffretro1."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Retired by board-polishloop: its four staging fixes are folded into c-polishloop2, which remakes Million-Miler Transfer through the new polish loop."
     }
-   ]
+   ],
+   "done": "2026-12-05"
   },
   {
    "id": "t-svc-voice-gen",
@@ -17679,6 +17730,67 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "c-polishloop1",
+   "tag": "polishloop1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Studio: a polish loop, so moves arrive finished",
+   "next": "A session designs and builds how Claude makes a family move polished, funny and well timed without you curating it: your notes from every move become a checklist Claude scores itself against, every move is played and recorded in a real fight and judged by a second Claude that has not seen the plan, Claude fixes and replays until it passes, and the engine gets the missing polish tools (camera punch-in, impact frames, slow motion, a full-screen Capstone takeover, painted effects instead of code-drawn rings and words). Your touch: approve each move's beat sheet in words before anything is paid for, then watch one finished reel per Vibe.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [
+    "c-polishloop2"
+   ],
+   "after": "nothing for Tom: c-polishloop2",
+   "prompt": {
+    "what": "Designs and builds the polish loop: Tom's eye as a checklist, a beat sheet per move, a record-and-critique loop on the real game, and the engine's missing polish tools. Writes the final prompt of c-polishloop2.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Fable 5.2 (row E, condition 2: the foundation every one of about 180 family moves will be built on)",
+    "effort": "xhigh (a foundation; process, engine staging tools and checks all touch each other)",
+    "text": "Read CLAUDE.md, claude/animation-studio.md (all), claude/studio/retro-batch-01.md (all), claude/studio/batch-00-pilot.md (section 2 holds every note Tom gave while curating Overweight Bag Bash), claude/studio/batch-01.md, docs/CHANGES.md entries reservecard1 to 4, zoneonefix1, suitedoor1b, flightcancel2a and milertransfer1, then card c-polishloop1 in data/board.json (history first: Tom's words of 12-05 09:49). Your first push is the commit board: start c-polishloop1. The problem in Tom's words: only the two moves he curated for hours are good; the other four are about 2 out of 10; he wants polish, perfect timing, hilarious, beautiful, an epic Capstone, without curating every animation. Design and build, in claude/studio/polish-loop.md and the tools it names: (1) Tom's eye: every note he has given on a battle move turned into a checkable rule (scale and placement of game-drawn things, in front of the body, timing of the line and the mouth, the joke beat, readability on the phone, the run pace, faces), each with where it came from; new notes are added there, so he never gives the same note twice. (2) A beat sheet per move, written before any paid step: the joke or the epic beat named and timed to the second, the line, what the audience sees at each beat, every game-drawn thing with its size as a share of Tom's height; this and the spoken line are the only things Tom approves, in words. (3) An animatic: the move file played with placeholders in a real fight formation at phone size before any picture or clip is paid for. (4) The critique loop on the real game: record the move playing in real time in real fights (one big monster, three small ones) at 390 x 844, 844 x 390 and 951 x 648, cut frame strips and a video, have a separate agent that has not seen the plan score it against the checklist and the beat sheet (one score out of 10 per line, with the frame that shows it), fix by the smallest free change, replay, and stop when it passes the bar or after a stated number of rounds (then stop and say why, the stop-loss); log every round. (5) The polish toolkit the four bad moves lacked, built into engine/b3-stage.js with tests: camera punch-in and shake curves, impact frames and hit-stop, slow motion for one beat, a letterboxed full-screen Capstone takeover with a music sting, comic timing holds, and painted effects from the Art Library in place of code-drawn rings and pixel words. (6) The bar: a move reaches Tom only when every checklist line scores 7 or more; he then watches one reel per Vibe and his notes go into Tom's eye. Fold in R1 to R9 of retro-batch-01.md section 8 where they still apply, and rewrite claude/animation-studio.md so the loop is the process (dated line in section 11). Spend nothing; no paid job. Then rewrite c-polishloop2's prompt with the real file names and tools. Ship parts with a letter (polishloop1a, 1b) if it runs long. Tests: the tests of every file you touch, python3 tools/smoke.py if you touch a file index.html loads, python3 tools/board_check.py. Write the docs/CHANGES.md heading polishloop1, rebuild the index with python3 tools/claude_index.py, then python3 tools/ship.py polishloop1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (12-05 09:49): \"the results of every single move other than reserve card and overweight bag came out looking really bad, like a 2 out of 10, and those are the ones ... that I spent hours curating, which tells me that there's a fundamental discrepancy between my expectation and what our process is allowing us to do. I want polish. I want the timing to be perfect. I want it to be hilarious. I want to have beautiful visuals and animations, and the capstone needs to be epic, but I just can't possibly spend the next few weeks working hours every day on every single move set ... we need to fine tune it more so that you can build move kits without me having to curate every single animation\". New card (build board-polishloop); folds in c-ffretro2."
+    }
+   ]
+  },
+  {
+   "id": "c-polishloop2",
+   "tag": "polishloop2",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "claude",
+   "theme": "Battle Animations",
+   "night": false,
+   "title": "Polish loop proof: remake Tom's four weak Frequent Fliers",
+   "next": "Waits for c-polishloop1. Then a session runs Baggage Blockade, Suite Door Slide, Flight Canceled and Million-Miler Transfer through the polish loop (beat sheets first, for your words), fixes them until each passes, and hands you one reel of the four. The proof is your score: 7 out of 10 or better without curating.",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "prompt": {
+    "what": "Remakes Tom's four weak Frequent Flier moves through the polish loop and hands him one reel. c-polishloop1 rewrites this prompt with its file names.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row D: comedy, timing and staging Tom judges by taste)",
+    "effort": "high (four moves worked out from beat sheets, nothing written to follow yet)",
+    "text": "Read CLAUDE.md, claude/animation-studio.md, claude/studio/polish-loop.md, claude/studio/retro-batch-01.md section 7, then cards c-polishloop2 and c-polishloop1 in data/board.json. Your first push is the commit board: start c-polishloop2. Run Baggage Blockade, Suite Door Slide, Flight Canceled and Million-Miler Transfer (including the four staging fixes in retro-batch-01.md section 7) through the polish loop exactly as polish-loop.md says: beat sheets to Tom first, then free staging work and the critique rounds; a paid picture or clip only through a priced Tom card. Hand Tom one reel of the four as a play card. Write the docs/CHANGES.md heading polishloop2, then python3 tools/ship.py polishloop2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Made by board-polishloop: the proof of the polish loop on the four moves Tom scored about 2 out of 10 (12-05 09:49). Folds in c-milerstage1."
+    }
+   ]
   }
  ],
  "sessions": [

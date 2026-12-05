@@ -1,3 +1,7 @@
+## board-polishloop (2026-12-05): new cards for a polish loop, so family moves arrive finished without Tom curating them
+
+Tom (09:49): only Reserve Card Flex and Overweight Bag Bash, the two he curated for hours, look good; the other four Frequent Flier moves are about 2 out of 10; he wants polish, perfect timing, comedy and an epic Capstone without curating every animation. New card c-polishloop1 (design and build the loop: his notes as a checklist, a beat sheet per move, an animatic, a record-and-critique loop by a second agent, the engine's missing polish tools) and c-polishloop2 (prove it on the four weak moves, one reel for Tom). Retired: t-ffretro1 (answered in chat), c-ffretro2 and c-milerstage1 (folded in), and the play cards of the four weak moves. Board only; no game file changed, nothing paid.
+
 ## ffretro1 (2026-12-05): a postmortem of Tom's whole Frequent Flier Vibe, with what to change; nothing in the game changed
 
 Card c-ffretro1. Tom (09:25): "Run a postmortem on Tom's Frequent Flier batch 1 ... Do not change any game file or the process yet"; (09:26): "I want this analysis for all of toms ff vibe kit". The page is `claude/studio/retro-batch-01.md` (timeline, money, 19 issues with cost and time, causes, nine recommended changes, the Million-Miler Transfer verdict), with a frame sheet of Million-Miler Transfer captured read-only from the bench (`claude/studio/retro-batch-01-mmt.jpg`).
