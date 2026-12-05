@@ -225,7 +225,7 @@ What it means, plainly: the critic scored a move Tom likes well under the bar. E
 
 | Not proven yet | Who answers it |
 |---|---|
-| That a critic's 7 is Tom's 7 | The first reel (card c-polishloop2). Section 7, last row. |
+| That a critic's 7 is Tom's 7 | Two things. First a reference: c-polishloop2 records Reserve Card Flex, the one move Tom has played on his phone and called awesome, and has a critic score it; that score and the dry run's are written here. If the critic puts Tom's own favourite under 7, the bar is read against that reference and the reel card says so; the bar is not moved silently. Then his first reel (section 7, last row). |
 | That an animatic's score predicts the finished move's | The first four moves through the loop. |
 | How many rounds a weak move needs | The same four. If most need all 4, raise `rounds` or fix the kit, on that evidence. |
 | The takeover on Tom's real phone (safe areas, the Duo sideways) | His first Capstone on a reel. |
