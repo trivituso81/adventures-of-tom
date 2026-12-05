@@ -1,4 +1,22 @@
 {
- "requests": [],
+ "requests": [
+  {
+   "kind": "tts",
+   "line": "b|tom|Your flight is canceled. Enjoy the terminal.",
+   "voice_id": "cjVigY5qzO86Huf0OWal",
+   "fallback_ids": [],
+   "text": "[stern] Your flight is canceled. [taunting, smug]Enjoy the terminal!",
+   "model": "eleven_v4",
+   "stability": 0.5,
+   "similarity": 0.85,
+   "speed": null,
+   "seed": true,
+   "tries": 3,
+   "label": "new take",
+   "script": "[stern] Your flight is canceled. [taunting, smug]Enjoy the terminal!",
+   "at": 1796497265314,
+   "rid": "r1796497265314-hrn"
+  }
+ ],
  "cancel": []
 }
