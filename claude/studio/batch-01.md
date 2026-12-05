@@ -2,57 +2,59 @@
 
 Process: claude/animation-studio.md. Route: the API (section 7), one board button per step, docs/STUDIO_API.md. This record is written as the batch runs.
 
-Status: plan written 2026-12-04, waiting for Tom's go. Nothing is paid.
+Status: plan revised 2026-12-04 21:3x after Tom's notes (Suite Door line first; Skill 4 renamed Flight Canceled; Capstone redesigned around Million-Miler Status). Waiting for Tom's go. Nothing is paid.
 
-## 1. The plan (draft 12-04, not yet approved)
+## 1. The plan (draft, not yet approved)
 
-Common to all three: Tom, the anchor `art/raw/stage/studio-tom-idle-grey.png` (feet row 1101, 770 px tall), seed 1, H3 Max 768P, hand names "the forward arm, the one without the wristwatch" and "the wristwatch arm". No move runs in or home: Tom stays on his home spot and the game slides the set pieces in (type 3 and 4 rule, section 2), so the 1.05 s of running is not in any plan. Every plan adds to its length exactly.
+Common to all three: Tom, the anchor `art/raw/stage/studio-tom-idle-grey.png` (feet row 1101, 770 px tall), seed 1, H3 Max 768P, hand names "the forward arm, the one without the wristwatch" and "the wristwatch arm". No move runs in or home: Tom stays on his home spot and the game slides the set pieces in, so the 1.05 s of running is in no plan. Every plan adds to its length exactly.
 
-### Spoken lines (proposals only; none is in data/lines.js, none ships until Tom words it)
+### Names and spoken lines (proposals; none is in data/lines.js, none ships until Tom approves it)
 
-| Move | Line found | Proposal | Syllables, planned seconds |
-|---|---|---|---|
-| Suite Door Slide | none | Tom's own wording (12-04 21:15, "he can just say go away"): "Go away." Said just before the doors close, with the closing a quick motion (12-04 21:23, "that's what makes it funny") | 3, 0.9 s |
-| Gate-Podium Mic Change | none in lines.js; the locked spec v12.1 quotes "Attention: gate moved to C42" | snarkier at Tom's request (12-04 21:15): "Gate's moved to C42. Try to keep up." (the move pulls a back-row monster forward) | 11, 3.1 s at 0.28 s a syllable |
-| Million-Miler Widebody Flyover | none for this move; the old `delta_ult` line is recorded (3.97 s) but not snarky | snarkier at Tom's request: "Thank you for flying Tom Air. Please enjoy the jet wash. Goodnight." (needs a new recording; the old one stays with the old move) | 13, 3.6 s |
+| Move | Line found | Line | Whose wording | Length |
+|---|---|---|---|---|
+| Suite Door Slide (`suite_door_slide`) | none | "Go away." said just before the doors close; the close is a quick motion (Tom 12-04 21:15 and 21:23) | Tom's | 3 syllables, 0.9 s |
+| Flight Canceled (was Gate-Podium Mic Change, `gate_podium_mic_change`; Tom 12-04 21:27: "way too ambiguous", "Tom announces your flight is canceled") | none | "Your flight is canceled. Enjoy the terminal." | my draft, snarkier at his request | 11 syllables, 3.1 s |
+| Million-Miler Widebody Flyover (`tarmac_porsche_transfer`) | none for this move | "My car's here. Enjoy your layover." | my draft, snarky at his request | 9 syllables, 2.5 s |
 
-Only "Go away." is Tom's own wording. The other two are my drafts at his request and stay proposals until he approves them. None is in data/lines.js.
+The ids, file names and kit keys stay as they are. Only display names change, at wiring.
 
-### Move 1: Suite Door Slide (`suite_door_slide`), Skill 3, 7.00 s, type 3
+### Move 1: Suite Door Slide, Skill 3, 7.00 s, type 3
 
 | # | State | Sec | What plays | Game draws |
 |---|---|---|---|---|
 | 1 | Run in | 0 | none, he stays home | |
 | 2 | Stance | 1.30 | clip 1 anchor to A: both arms swing out wide, like opening doors | nothing |
-| 3 | Spoken line | 1.50 | hold on A, arms still wide: 0.3 s beat, then "Go away." (0.9 s, A and A_talk swapped, ends closed), 0.3 s beat. Tom 12-04 21:23: the line comes right before the doors close | nothing |
-| 4 | Action | 0.50 | clip 2 A to B, a quick motion (about 1.4x): both hands slam together, head tips in a nod | doors slide shut, `ding`, DO NOT DISTURB |
-| 4b | Doors shut | 2.10 | hold on B (mouth closed), no talk | doors stay shut; a hit aimed at the family lands on Tom |
+| 3 | Spoken line | 1.50 | hold on A: 0.3 s beat, "Go away." (0.9 s, A and A_talk swapped, ends closed), 0.3 s beat | nothing |
+| 4 | Action | 0.50 | clip 2 A to B, quick (about 1.4x): hands slam together, head tips in a nod | doors slide shut, `ding`, DO NOT DISTURB |
+| 4b | Doors shut | 2.10 | hold on B, mouth closed | doors stay; a hit aimed at the family lands on Tom |
 | 5 | Recovery | 1.60 | clip 2 backward 0.90 s, then clip 1 backward 0.70 s (both end on exact pictures) | doors open |
 | 6 | Run home | 0 | none | |
 | | Total | 7.00 | | |
 
-### Move 2: Gate-Podium Mic Change (`gate_podium_mic_change`), Skill 4, 7.00 s, type 3
+### Move 2: Flight Canceled, Skill 4, 7.00 s, type 3
+
+What it is: Tom makes a gate announcement as an attack. Nothing is thrown. What hits is the noise of the announcement (the game's damage word is Racket). Spec v12.1 effects stay: standard Racket on an enemy row, strip 1 buff from each monster hit (their plans are canceled), pull one back-row monster to the front (called up to the desk).
 
 | # | State | Sec | What plays | Game draws |
 |---|---|---|---|---|
 | 1 | Run in | 0 | none | |
-| 2 | Stance | 1.00 | clip 1 anchor to A: forward fist to his mouth, a throat clear | podium slides in |
-| 3 | Action | 1.30 | clip 2 A to B: the forward arm swings out and points toward the left edge | split-flap board rattles |
-| 4 | Spoken line | 3.10 | hold on B, mouth swap while the line plays (3.0 s) | the board shows C42 |
-| 5 | Recovery | 1.60 | clip 3 B to anchor (its own clip: backward would bring the fist back to his mouth) | podium slides out |
+| 2 | Stance | 1.00 | clip 1 anchor to A: forward fist rises to his mouth, a throat clear | podium slides in |
+| 3 | Action | 1.30 | clip 2 A to B: both arms cross in front of his chest in an X, the cancel sign | split-flap board flips to CANCELED |
+| 4 | Spoken line | 3.10 | hold on B, mouth swap while the line plays; the announcement booms on "terminal" (about 5.2 s on the move clock): the row is blasted back, loses a buff, one back monster is pulled forward | the board stays CANCELED |
+| 5 | Recovery | 1.60 | clip 3 B to anchor: arms come down, he straightens | podium slides out |
 | 6 | Run home | 0 | none | |
 | | Total | 7.00 | | |
 
-### Move 3: Million-Miler Widebody Flyover (`tarmac_porsche_transfer`), Capstone, 1 s banner then 10.00 s, type 4
+### Move 3: Million-Miler Widebody Flyover (the move behind `tarmac_porsche_transfer`), Capstone, 1 s banner then 10.00 s, type 4
 
-The banner is the engine's (1.0 s, his bust) and covers the cut from his idle to picture A (sunglasses and wands appear there, in no clip).
+Why it changes (Tom 12-04 21:27: "It doesn't really match million miler status logic"). The logic in the locked spec (section 4.1): Million-Miler Status is priority treatment (Quirk B pulls Tom forward in line), the Vibe's top subtitle is Delta 360 VIP, and the move's effect makes every attack aim at Tom (all attention on the VIP). The marshal wands and sunglasses made Tom ground crew, not the passenger with status. The move's own id and the Porsche stage art (finished by Tom 11-28, "PLEASE ENJOY YOUR TRANSFER") are the real perk: the car that meets a top-tier member on the tarmac. So: Tom checks his watch, flashes his Million Miler card, snaps it toward the monsters, and the black Porsche arrives and hits all of them. No wands, no sunglasses. This replaces the wands and jet wording of the Updated spec row; the effects (heavy Racket on all, strip 1 buff, all attacks aim at Tom for 2 turns) are unchanged. The card is one plain gold card with no printed words (one held prop; the real card's look is not confirmed). The banner (1.0 s, his bust) covers the cut from his idle to picture A, where the card first appears in his hand; a white flash hides the cut back to idle.
 
 | # | State | Sec | What plays | Game draws |
 |---|---|---|---|---|
-| 2 | Stance | 1.30 | clip 1 A to B: wands from low to straight up, arms out to his sides | dim, runway lights |
-| 3 | Action | 1.30 | clip 2 B to C: both arms swing forward, wands toward the left edge | the flyover crosses, shake, jet wash, every foe hit |
-| 4 | Spoken line | 6.50 | hold on C, mouth swap for the line (3.97 s), set piece plays around him | PLEASE ENJOY YOUR TRANSFER |
-| 5 | Recovery | 0.90 | clip 3 C to A: arms lower, wands point down | dim out, white flash 0.15 s hides the cut from A to the idle |
+| 2 | Stance | 1.30 | clip 1 A to B: wristwatch arm drops, the forward hand raises the card beside his face | gold dim, spotlight on Tom |
+| 3 | Action | 1.30 | clip 2 B to C: the forward arm snaps the card out toward the left edge | monsters turn to him (the attention lock), headlights at screen right |
+| 4 | Spoken line | 6.50 | hold on C, mouth swap for the line (2.5 s, said after the car stops) | the Porsche skids in from the right and stops at the monsters (about 2.9 s), flash and hit on every monster (about 4.4 s), it pulls away, PLEASE ENJOY YOUR TRANSFER |
+| 5 | Recovery | 0.90 | clip 3 C to A: arm lowers, the wristwatch arm comes up to check the watch again | dim out, white flash 0.15 s hides the cut to idle |
 | 6 | Run home | 0 | none | |
 | | Body in all | 3.50 | | |
 | | Total | 10.00 | | |
@@ -61,18 +63,18 @@ The banner is the engine's (1.0 s, his bust) and covers the cut from his idle to
 
 | Job | Name | Edited from | Change |
 |---|---|---|---|
-| 1 | studio-tom-sds-A | anchor | Both arms stretched out to his sides at chest height, elbows slightly bent, palms facing forward toward the left edge, fingers together, hands empty. |
-| 2 | studio-tom-sds-B | 1 | Both hands pressed flat together in front of his chest, fingers pointing up, elbows bent close to his body. Head tipped forward a little in a small polite nod, eyes open looking straight ahead, lips closed in a straight line. |
-| 3 | studio-tom-sds-Atalk | 1 | Mouth open in a relaxed oval, as if mid-word. Nothing else. (The line is spoken on A now, so the mouth picture is edited from A, not B.) |
-| 4 | studio-tom-gpm-A | anchor | The forward hand raised in a loose fist just in front of his mouth, elbow bent. The wristwatch arm hangs at his side. Chin lifted a little, eyes open looking straight ahead, brows level. |
-| 5 | studio-tom-gpm-B | 4 | The forward arm stretched straight out toward the left edge at shoulder height, index finger pointing, other fingers curled. The wristwatch hand rests on his belt. Chin lifted a little, eyes open looking straight ahead, lips closed in a straight line. |
-| 6 | studio-tom-gpm-Btalk | 5 | Mouth open in a relaxed oval, as if mid-word. Nothing else. |
-| 7 | studio-tom-mmf-A | anchor | Dark aviator sunglasses on his face. Each hand holds one orange airport marshal wand, a solid orange tube with a bright tip, in front of his belly with both wands pointing at the floor, elbows bent. Brows level, lips closed in a straight line. No glow or rays around the wands. |
-| 8 | studio-tom-mmf-B | 7 | Both arms stretched straight out to his sides at shoulder height, each hand holding its wand pointing straight up. |
-| 9 | studio-tom-mmf-C | 8 | Both arms stretched straight out in front of him toward the left edge at chest height, each hand holding its wand pointing toward the left edge. Upper body tipped forward a little from the waist. |
-| 10 | studio-tom-mmf-Ctalk | 9 | Mouth open in a relaxed oval, as if mid-word. Nothing else. |
+| 1 | studio-tom-sds-A | anchor | Both arms stretched out wide to his sides at chest height, elbows slightly bent, palms forward toward the left edge, fingers together, hands empty. |
+| 2 | studio-tom-sds-B | 1 | Both hands pressed flat together in front of his chest, fingers up, elbows bent close to his body. Head tipped forward a little in a small nod, eyes open looking straight ahead, lips closed. |
+| 3 | studio-tom-sds-Atalk | 1 | Mouth open in a relaxed oval, as if mid-word. Nothing else. |
+| 4 | studio-tom-fcx-A | anchor | The forward hand raised in a loose fist just in front of his mouth, elbow bent. The wristwatch arm hangs at his side. Chin lifted a little, eyes open looking straight ahead, brows level. |
+| 5 | studio-tom-fcx-B | 4 | Both forearms crossed in front of his chest in an X, fists near the opposite shoulders. Chin lifted a little, eyes open looking straight ahead, lips closed in a straight line. |
+| 6 | studio-tom-fcx-Btalk | 5 | Mouth open in a relaxed oval, as if mid-word. Nothing else. |
+| 7 | studio-tom-mmt-A | anchor | The forward hand holds one plain gold card, low at his side, edge toward the floor. The wristwatch arm is raised and bent, the wrist turned toward his face, eyes looking at the watch. Lips closed. |
+| 8 | studio-tom-mmt-B | 7 | The wristwatch arm hangs at his side. The forward hand holds the gold card up beside his face, card facing forward. Chin lifted a little, eyes open looking straight ahead, lips closed. |
+| 9 | studio-tom-mmt-C | 8 | The forward arm stretched straight out toward the left edge at shoulder height, the card held face-out between finger and thumb. The wristwatch hand rests on his belt. Eyes looking straight ahead, lips closed. |
+| 10 | studio-tom-mmt-Ctalk | 9 | Mouth open in a relaxed oval, as if mid-word. Nothing else. |
 
-Every picture also carries: "His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow." No pose has an arm above his head (Tom 12-04: overhead arms looked distorted on the big head).
+Every picture also carries: "His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow." No arm goes above his head (Tom 12-04: arms overhead looked distorted on the big head).
 
 ### Clips (H3 Max, 768P, seed 1, prompt expansion off, first and last frame locked; raw 1.5 s each, made about 1.63 s)
 
@@ -80,20 +82,20 @@ Every picture also carries: "His legs, feet, clothes and the flat grey backgroun
 |---|---|---|---|---|---|
 | 1 | studio-tom-sds-open | anchor | sds-A | 1.30 | arms swing out to his sides |
 | 2 | studio-tom-sds-slide | sds-A | sds-B | 0.50 forward, 0.90 backward | both hands slam together fast, head tips in a nod |
-| 3 | studio-tom-gpm-ahem | anchor | gpm-A | 1.00 | forward fist rises to his mouth |
-| 4 | studio-tom-gpm-point | gpm-A | gpm-B | 1.30 | forward arm swings out and points |
-| 5 | studio-tom-gpm-settle | gpm-B | anchor | 1.60 | arm lowers, he straightens |
-| 6 | studio-tom-mmf-raise | mmf-A | mmf-B | 1.30 | wands turn from down to up, arms swing out |
-| 7 | studio-tom-mmf-sweep | mmf-B | mmf-C | 1.30 | arms swing forward, wands point left |
-| 8 | studio-tom-mmf-lower | mmf-C | mmf-A | 0.90 | arms lower, wands point down |
+| 3 | studio-tom-fcx-ahem | anchor | fcx-A | 1.00 | forward fist rises to his mouth |
+| 4 | studio-tom-fcx-cross | fcx-A | fcx-B | 1.30 | both forearms cross into an X |
+| 5 | studio-tom-fcx-settle | fcx-B | anchor | 1.60 | arms lower, he straightens |
+| 6 | studio-tom-mmt-card | mmt-A | mmt-B | 1.30 | wristwatch arm drops, card rises beside his face |
+| 7 | studio-tom-mmt-snap | mmt-B | mmt-C | 1.30 | forward arm snaps the card out |
+| 8 | studio-tom-mmt-lower | mmt-C | mmt-A | 0.90 | arm lowers, wristwatch arm rises to check the watch |
 
 ### Cost (studiocheck.estimate; fal reports no charge, so these are estimates)
 
 | Move | Pictures | Clips | Matte | Planned | Most it can cost |
 |---|---|---|---|---|---|
 | Suite Door Slide | $0.12 | $0.24 | $0.42 | $0.78 | $1.09 |
-| Gate-Podium Mic Change | $0.12 | $0.36 | $0.63 | $1.11 | $1.57 |
-| Million-Miler Widebody Flyover | $0.16 | $0.36 | $0.63 | $1.15 | $1.61 |
+| Flight Canceled | $0.12 | $0.36 | $0.63 | $1.11 | $1.57 |
+| Million-Miler Capstone | $0.16 | $0.36 | $0.63 | $1.15 | $1.61 |
 | Batch | $0.40 | $0.96 | $1.68 | $3.04 | $4.27 |
 
 ## 2. Jobs, links and charges
