@@ -2011,6 +2011,15 @@
    "source": "studio-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/47490466086",
    "at": "2026-12-05T06:46:13Z",
    "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47490466086"
+  },
+  {
+   "service": "fal",
+   "date": "2026-12-04",
+   "amount": 1.5925,
+   "what": "Animation Studio matte (batch batch-01: jobs 26, 27, 28, 29, 30, 31, 32) made by the studio-gen Action. A booked estimate: fal reports no charge.",
+   "source": "studio-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/47492865566",
+   "at": "2026-12-05T07:14:50Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47492865566"
   }
  ],
  "balances": [
