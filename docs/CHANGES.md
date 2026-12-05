@@ -1,3 +1,7 @@
+## board-polishduo (2026-12-05): the polish loop works at the Duo unfolded sideways size only, for now
+
+Tom (11:36): "i only need it to do iphone duo unfolded landscape viewport for now - otherwie the task will be way too complicated". Cards c-polishloop1 and c-polishloop2 now record, score and fix at 951 x 648 only. Board only.
+
 ## geminiff2 (2026-12-05): Gemini reviews Tom's own videos of the six Frequent Flier moves; nothing in the game changed
 
 Card c-geminiff2. Tom (11:31): "too much detail. i just want gemini to review a video i made of each animation and check that the duration of each ability is correct and that it matches the vision". One file, `claude/qa/gemini-video-review.md`, replaces the two long geminiff1 files (deleted). Full game test skipped (docs and board only).
