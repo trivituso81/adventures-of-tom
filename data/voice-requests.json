@@ -1,4 +1,19 @@
 {
- "requests": [],
+ "requests": [
+  {
+   "kind": "sts",
+   "line": "b|tom|Zone One on-ly.",
+   "voice_id": "cjVigY5qzO86Huf0OWal",
+   "fallback_ids": [],
+   "stability": 0.5,
+   "similarity": 0.85,
+   "label": "my read",
+   "script": "(recording)",
+   "at": 1796445197442,
+   "rid": "r1796445197442-stj",
+   "audio": "in/r1796445197442-stj.mp4",
+   "mime": "audio/mp4"
+  }
+ ],
  "cancel": []
 }
