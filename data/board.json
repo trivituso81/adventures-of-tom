@@ -12577,6 +12577,10 @@
     {
      "d": "2026-12-04",
      "t": "Part shipped as v12bondsa: Battle spec v12.1 Stage E part a: every pair has a Bond rank and three titles, and Tag Team and Super Tag Team use the new Combo Attack numbers"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Part shipped as v12bondsb: Battle spec v12.1 Stage E part b: the 45 Tag Team riders do what the spec prints at Bond II and III"
     }
    ]
   },
@@ -16847,6 +16851,19 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFU1DCjVqxrmY6jtLz",
+   "title": "Battle v12.1 Stage E: Bonds, Combo Attack, riders and auras",
+   "first": "2026-12-04T18:18:55-08:00",
+   "last": "2026-12-04T22:25:41-08:00",
+   "tags": [
+    "v12bondsa",
+    "v12bondsb"
+   ],
+   "cards": [
+    "c-v12bonds"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
    "title": "Put Tom's own Defend video in the game and remove the old Wan Tom videos",
    "first": "2026-12-04T17:35:16-08:00",
@@ -16929,18 +16946,6 @@
    "cards": [
     "c-studiopilot1",
     "t-bagbashvoice"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFU1DCjVqxrmY6jtLz",
-   "title": "Battle v12.1 Stage E: Bonds, Combo Attack, riders and auras",
-   "first": "2026-12-04T18:18:55-08:00",
-   "last": "2026-12-04T21:41:53-08:00",
-   "tags": [
-    "v12bondsa"
-   ],
-   "cards": [
-    "c-v12bonds"
    ]
   },
   {
@@ -23128,8 +23133,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "4b35f0d068017cf200545169865a36bb6c0b7997",
- "synced_at": "2026-12-05T06:24:15+00:00",
+ "synced": "e4686efa5cfe689fb9d06fdabf9bef7dfe61f885",
+ "synced_at": "2026-12-05T06:25:56+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
