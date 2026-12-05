@@ -16577,7 +16577,7 @@
    "id": "c-flightcancel2",
    "tag": "flightcancel2",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "fix": true,
    "theme": "Battle Animations",
    "title": "Fix: Flight Canceled looks bad and is not funny",
@@ -16614,6 +16614,10 @@
     {
      "d": "2026-12-05",
      "t": "Part flightcancel2a: re-staged the game-drawn parts (podium bigger and in front of Tom, board drops in on the word canceled, monsters flinch, rings and pixel text removed, one painted no-flying stamp added as a new Library picture). Queued behind t-flightcancelstamp for the last part."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Part shipped as flightcancel2a: Flight Canceled is re-staged: a chest-high podium in front of Tom, the board drops in on \"canceled\", the boom gets a painted stamp"
     }
    ],
    "prompt": {
@@ -16625,8 +16629,7 @@
     "effort": "medium",
     "text": "Read CLAUDE.md, then cards c-flightcancel2, t-flightcancelstamp and t-flightcancelplay in data/board.json (history included), and the flightcancel2a heading in docs/CHANGES.md (the move was re-staged; clips, seconds and rules unchanged; test flightcancel_test.py updated). Your first push is the commit board: start c-flightcancel2. 1) Confirm stage-tom-noflying is approved in data/art-prompts.json and that the art-bake Action baked it to data/stage/tom-noflying.js (key tom/noflying); if the Action has not, run tools/clip-bake/bake_stage.py the way docs/PROP_ART.md says. If it is not approved, add one history line saying why, move the card back to Queued behind t-flightcancelstamp, then stop. 2) Look at the move with the real stamp: frames at 3.1, 4.5, 5.2, 5.3, 5.5 and 6.2 s in a real fight (index.html?go=new&i=0&move=gate_podium_mic_change) in portrait (390x844) and landscape (844x390), and from the Battle Guide preview. Check the stamp lands on the monsters at 5.2 s with the flash and reads as a no-flying sign, covers no member of the family, and is gone by 6.5 s; the pop step's `scale` and `grow` in data/moves/move-gate-podium-mic-change.json (live.assembly.stage.steps) set its size. Fix only what the frames show, one change per try; the clips and their seconds stay. 3) Run python3 -I tools/movebench/flightcancel_test.py, python3 -I tools/movebench/flightcancel_pinhole_test.py, python3 tools/clip-audit/unused_voice.py and python3 tools/smoke.py (game files change). 4) Update the ledger row in section 8 of claude/animation-studio.md, write the docs/CHANGES.md heading flightcancel2 and run python3 tools/ship.py flightcancel2. Tom's play card t-flightcancelplay waits on this card: when it ships, put what he should look at into its next (the podium, the board dropping on canceled, the stamp), and keep its second question about the line's wording. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-flightcancelplay",
-   "waiting_on": "tom"
+   "after": "t-flightcancelplay"
   },
   {
    "id": "c-zoneonefix1",
@@ -16788,6 +16791,24 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukEc3PXtEWeZt6e6LsT",
+   "title": "Wire Tom's Flight Canceled (7 s)",
+   "first": "2026-12-05T00:49:20-08:00",
+   "last": "2026-12-05T01:58:42-08:00",
+   "tags": [
+    "board-flightcancelq",
+    "flightcancel1b",
+    "flightcancel1",
+    "flightcancel2a"
+   ],
+   "cards": [
+    "c-flightcancel1",
+    "t-flightcancelart",
+    "b-board-flightcancelq",
+    "c-flightcancel2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukEoyUuuvrxzCmPtfPP",
    "title": "Fix Zone One Blockade: the suitcase in front, bigger, and staying",
    "first": "2026-12-05T01:56:48-08:00",
@@ -16797,23 +16818,6 @@
    ],
    "cards": [
     "c-zoneonefix1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEc3PXtEWeZt6e6LsT",
-   "title": "Wire Tom's Flight Canceled (7 s)",
-   "first": "2026-12-05T00:49:20-08:00",
-   "last": "2026-12-05T01:45:11-08:00",
-   "tags": [
-    "board-flightcancelq",
-    "flightcancel1b",
-    "flightcancel1"
-   ],
-   "cards": [
-    "c-flightcancel1",
-    "t-flightcancelart",
-    "b-board-flightcancelq",
-    "c-flightcancel2"
    ]
   },
   {
@@ -23190,8 +23194,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "2b3b9b87f9148f1687da0aa7d786235f87e4e716",
- "synced_at": "2026-12-05T09:57:43+00:00",
+ "synced": "8aec4d3c63056e93aea5d2a97f3b0c105b76a931",
+ "synced_at": "2026-12-05T09:58:58+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
