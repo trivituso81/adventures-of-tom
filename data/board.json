@@ -16359,7 +16359,7 @@
   {
    "id": "t-flightcancelart",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "pictures",
    "title": "Generate the podium and the CANCELED board",
@@ -16398,6 +16398,11 @@
     {
      "d": "2026-12-05",
      "t": "Pictures job: made 2 pictures, QA: 14 of 15, 15 of 15. Spent about $0.09."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom: all good.",
+     "at": "2026-12-05T08:59:52.780Z"
     }
    ],
    "gen": {
@@ -16450,7 +16455,8 @@
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukEc3PXtEWeZt6e6LsT",
     "opening": "unknown"
-   }
+   },
+   "done": "2026-12-05"
   },
   {
    "id": "t-flightcancelplay",
