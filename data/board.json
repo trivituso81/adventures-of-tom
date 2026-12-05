@@ -15973,7 +15973,7 @@
    "id": "c-flightcancel1",
    "tag": "flightcancel1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "title": "Wire Tom's Flight Canceled (7 s)",
@@ -16033,6 +16033,10 @@
     {
      "d": "2026-12-05",
      "t": "Unblocked: Generate the podium and the CANCELED board is done."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Part shipped as flightcancel1b: the podium and the CANCELED board for Flight Canceled are approved and go to the art-bake Action"
     }
    ],
    "after": "t-flightcancelplay"
@@ -16649,6 +16653,21 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukEc3PXtEWeZt6e6LsT",
+   "title": "Wire Tom's Flight Canceled (7 s)",
+   "first": "2026-12-05T00:49:20-08:00",
+   "last": "2026-12-05T01:02:33-08:00",
+   "tags": [
+    "board-flightcancelq",
+    "flightcancel1b"
+   ],
+   "cards": [
+    "c-flightcancel1",
+    "t-flightcancelart",
+    "b-board-flightcancelq"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukEGpFAHZKXfPbzg4bw",
    "title": "Merge Tom's refreshed music takes",
    "first": "2026-12-04T23:56:22-08:00",
@@ -16660,20 +16679,6 @@
    "cards": [
     "c-musicmerge4",
     "c-musicmerge5"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEc3PXtEWeZt6e6LsT",
-   "title": "Wire Tom's Flight Canceled (7 s)",
-   "first": "2026-12-05T00:49:20-08:00",
-   "last": "2026-12-05T00:50:42-08:00",
-   "tags": [
-    "board-flightcancelq"
-   ],
-   "cards": [
-    "c-flightcancel1",
-    "t-flightcancelart",
-    "b-board-flightcancelq"
    ]
   },
   {
@@ -23055,8 +23060,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "5d33bb932c4c31e57f315559e3c30b5ece5afb73",
- "synced_at": "2026-12-05T09:00:06+00:00",
+ "synced": "d3a31182b5782210df65cdb35e9f9ee02c08be86",
+ "synced_at": "2026-12-05T09:02:49+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
