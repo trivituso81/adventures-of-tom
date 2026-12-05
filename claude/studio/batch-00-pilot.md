@@ -113,7 +113,50 @@ No fit and no copy back for this job. If you cannot open the link, write FAILED 
 REPLY FORMAT: one line per job, in order: job number, file name, permanent link, model, settings, seed, prompt as sent, size made, charge. Then one line per free step you did (job, what was done). Then the total charge. Then any saved rule of yours that changed a job, or "none".
 ```
 
-Reply: (waiting)
+Reply 1 (Tom pasted it back 12-04 18:28): nothing ran, $0. The assistant stopped instead of running the list:
+- No library item @Tom_Idle_Grey in this fal account; the only Tom is @tom (2 reference pictures, unknown which). So job 1 would fail and jobs 2 and 3 with it.
+- Job 4's GitHub link opened (720x1280, grey, the purple tag visible): the fal chat takes a picture by a public repo link.
+- The account is set to ask before paid runs, and "run the whole list without asking" did not override it.
+- Nano Banana takes no pixel size: 1K at 9:16 is close to 720x1280, so every result needs a resize.
+- It asked whether a resize counts as a fit, whether to paste back around the tag, whether to add the grey background to the prompts, and warned that a forward lean with the legs pasted back can leave a line at the waist, and that "the way he faces" could read as toward the camera.
+- Seeds are not reported unless set. Price is by tokens, known only after the run. No saved models or output settings.
+
+What changed because of it (Claude, free):
+- The anchor: built from the new hero (art/clips/start/tom-hero.png, keyed off magenta, edges unmixed, scaled to 770 px, feet on row 1101, left edge x 226, on #808080) and pushed as `art/raw/stage/studio-tom-idle-grey.png`. Laid over the idle video's first frame it matches with no ghost (top 332 or 333, feet 1101, x 226 to 491).
+- Since links work, Claude does every fit and region paste itself (section 9, last question; section 1's first Change row is reversed). The clip message will give the fitted pictures by repo link.
+- The forward lean stays; Claude's paste for B keeps only the knees down, so the waist is free.
+- "The way he faces" became "toward the left edge of the picture, the way his face is turned" (picture space, not a hand name).
+- Seed 1 set; the message itself is the OK to run.
+
+### Step 2, second message (sent to Tom 12-04, 422 words, one copy block)
+
+```
+Answers, and the list again in full. This message is my OK to run all 4 jobs now, without asking again.
+
+Answers: The grey idle picture is now a public link (job 1's source below); do not use @tom. Do no resize, no fit and no copy back on any job: give me each picture exactly as the model makes it, and I do all fitting myself. Use seed 1 for every job and report it. Run each job exactly once. If a job fails, write FAILED and the reason, skip every job made from it, and go on with the rest.
+
+Settings for every job: Nano Banana 2.1 edit, 1K, 9:16, PNG, 1 image, seed 1. Pictures only: no video, no background removal, no magenta copy, no zip. Save each result to the library under its file name.
+
+JOB 1. File: studio-tom-ffs2-A.png
+Source (public link, use it as the input picture): https://raw.githubusercontent.com/trivituso81/adventures-of-tom/main/art/raw/stage/studio-tom-idle-grey.png
+Prompt: Raise both arms above his head. Both hands meet side by side a hand's width above the top of his hair, palms flat and facing up, fingers together, hands empty. Both elbows bent and pointing out to the sides. The wristwatch stays on the wristwatch arm. His face, legs, feet and the flat grey background stay exactly as they are, with no shadow.
+
+JOB 2. File: studio-tom-ffs2-B.png
+Source: the result of job 1
+Prompt: Both arms stretched straight out toward the left edge of the picture, the way his face is turned, at shoulder height, hands open and empty, palms facing forward, fingers spread. Upper body tipped forward a little from the waist. Eyebrows level, eyes open and looking straight ahead, lips closed in a straight line. His legs, feet and the flat grey background stay exactly as they are, with no shadow.
+
+JOB 3. File: studio-tom-ffs2-Btalk.png
+Source: the result of job 2
+Prompt: Open his mouth in a relaxed oval, as if mid-word. Change nothing else.
+
+JOB 4. File: studio-carryon-heavy.png
+Source (public link, use it as the input picture): https://raw.githubusercontent.com/trivituso81/adventures-of-tom/main/art/raw/stage/studio-tom-carryon-roller-grey.png
+Prompt: Replace the small purple luggage tag hanging from the top of the suitcase with a bright yellow luggage tag about twice its size, hanging from the same spot, with the word HEAVY printed on it in bold black capitals. Change nothing else.
+
+REPLY FORMAT: one line per job, in order: job number, file name, permanent link, model, settings, seed, prompt as sent, size made in pixels, charge. Then the total charge. Then any saved rule or account setting of yours that changed a job, or "none".
+```
+
+Reply 2: (waiting)
 
 
 ## 3. Protocol numbers
