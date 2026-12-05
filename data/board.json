@@ -61,7 +61,7 @@
    "id": "c-radialmenu7",
    "tag": "radialmenu7",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Radial menu: effect icons, Support split in three",
    "next": "Shipped radialmenu7: your effect icons and well colours are on every move tile; Support moves show as Heal (9) or Buff (16); no Support move debuffs a monster today, so Debuff shows nowhere yet. The battle rules still read one Support type. Waiting on your look: card t-radialplay.",
@@ -93,9 +93,14 @@
     {
      "d": "2026-12-05",
      "t": "Built radialmenu7 (B3R_FX, b3rSupportKind). tools/radial_test.py passes."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as radialmenu7: your ability effect icons on every move tile, and Support split into Heal, Buff and Debuff"
     }
    ],
-   "after": "t-radialplay"
+   "after": "t-radialplay",
+   "done": "2026-12-05"
   },
   {
    "id": "c-radialmenu6",
@@ -18693,6 +18698,26 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
+   "title": "Radial menu: Tom's v3 mockup and cutouts",
+   "first": "2026-12-05T13:00:14-08:00",
+   "last": "2026-12-05T14:33:03-08:00",
+   "tags": [
+    "radialmenu4",
+    "radialmenu5",
+    "turnhalo1",
+    "radialmenu6",
+    "radialmenu7"
+   ],
+   "cards": [
+    "c-radialmenu4",
+    "c-radialmenu5",
+    "c-turnhalo1",
+    "c-radialmenu6",
+    "c-radialmenu7"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukDeC6PDMMK1J9vVcts",
    "title": "Polish loop proof: remake Tom's four weak Frequent Fliers",
    "first": "2026-12-05T14:25:31-08:00",
@@ -18702,25 +18727,6 @@
    ],
    "cards": [
     "c-polishloop2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
-   "title": "Radial menu: Tom's v3 mockup and cutouts",
-   "first": "2026-12-05T13:00:14-08:00",
-   "last": "2026-12-05T14:26:42-08:00",
-   "tags": [
-    "radialmenu4",
-    "radialmenu5",
-    "turnhalo1",
-    "radialmenu6"
-   ],
-   "cards": [
-    "c-radialmenu4",
-    "c-radialmenu5",
-    "c-turnhalo1",
-    "c-radialmenu6",
-    "c-radialmenu7"
    ]
   },
   {
@@ -23945,8 +23951,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "1e93da22a2dd80ee2ae99f17547470f224be94ef",
- "synced_at": "2026-12-05T22:30:18+00:00",
+ "synced": "a4feda8b46a7b8b8c3946d74b2e74164e9889682",
+ "synced_at": "2026-12-05T22:33:19+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
