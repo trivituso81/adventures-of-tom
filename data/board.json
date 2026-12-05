@@ -18069,6 +18069,10 @@
     {
      "d": "2026-12-05",
      "t": "Result (polishloop2r): the beat sheet has a new part, later, required when the game's files show a counter or a redirect (beatsheet.py check refuses a sheet without it; 7 family moves have a counter today). Baggage Blockade's bag thrown back (1.8 s) and Suite Door Slide's doors taking the hit (2 s) are timed on their sheets and on cards 1 of 4 and 2 of 4; the pixel words PLEASE WAIT TO BE CALLED and REDIRECTED TO TOM are replaced by storybook words and the hanger. Rule E33 in Tom's eye. The prompt now tells Part B to make, record and score them."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Part shipped as polishloop2r: Baggage Blockade's counter and Suite Door Slide's redirect added to their beat sheets, and every future beat sheet must time its counters"
     }
    ],
    "chat": {
@@ -18680,6 +18684,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukDeC6PDMMK1J9vVcts",
+   "title": "Polish loop proof: remake Tom's four weak Frequent Fliers",
+   "first": "2026-12-05T14:25:31-08:00",
+   "last": "2026-12-05T14:30:03-08:00",
+   "tags": [
+    "polishloop2r"
+   ],
+   "cards": [
+    "c-polishloop2"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
    "title": "Radial menu: Tom's v3 mockup and cutouts",
    "first": "2026-12-05T13:00:14-08:00",
@@ -18696,16 +18712,6 @@
     "c-turnhalo1",
     "c-radialmenu6",
     "c-radialmenu7"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDeC6PDMMK1J9vVcts",
-   "title": "Polish loop proof: remake Tom's four weak Frequent Fliers",
-   "first": "2026-12-05T14:25:31-08:00",
-   "last": "2026-12-05T14:25:31-08:00",
-   "tags": [],
-   "cards": [
-    "c-polishloop2"
    ]
   },
   {
@@ -23930,8 +23936,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "4d6eac80209481008e6c320c634c0803a9d766f6",
- "synced_at": "2026-12-05T22:27:14+00:00",
+ "synced": "1e93da22a2dd80ee2ae99f17547470f224be94ef",
+ "synced_at": "2026-12-05T22:30:18+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
