@@ -16057,7 +16057,7 @@
    "id": "c-milertransfer1",
    "tag": "milertransfer1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "title": "Wire Tom's Million-Miler Transfer Capstone (10 s)",
@@ -16114,9 +16114,14 @@
     {
      "d": "2026-12-05",
      "t": "Built milertransfer1 in the same session at Tom's word (12-05 02:44: \"I approve everything\"): made the four stage pictures (about $0.21, all approved after a look; the stairs and carpet rebaked with the flat-colour key because the red carpet was keyed away, the cars with a key that fills holes inside the outline), baked the two clips and the talk hold from lossless keyed frames, wired the assembly, added the line, purged the old art. Hands Tom t-milertransferplay."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as milertransfer1: Tom's Million-Miler Transfer plays as he designed it: the Porsche, the private stairs, the red carpet and his line, 1 s banner then 10 seconds"
     }
    ],
-   "after": "t-milertransferplay"
+   "after": "t-milertransferplay",
+   "done": "2026-12-05"
   },
   {
    "id": "c-guardfresh1",
@@ -17469,6 +17474,21 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukF5yem56uVRPiSmQTp",
+   "title": "Wire Tom's Million-Miler Transfer Capstone (10 s)",
+   "first": "2026-12-05T02:34:29-08:00",
+   "last": "2026-12-05T03:55:18-08:00",
+   "tags": [
+    "board-milerpics1",
+    "milertransfer1"
+   ],
+   "cards": [
+    "c-milertransfer1",
+    "b-board-milerpics1",
+    "t-milertransferpics"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFDqgQAeoEktDN3WSi",
    "title": "Build Command Center: Pipeline",
    "first": "2026-12-05T03:36:43Z",
@@ -17506,20 +17526,6 @@
    ],
    "cards": [
     "c-zonewall2"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukF5yem56uVRPiSmQTp",
-   "title": "Wire Tom's Million-Miler Transfer Capstone (10 s)",
-   "first": "2026-12-05T02:34:29-08:00",
-   "last": "2026-12-05T02:47:24-08:00",
-   "tags": [
-    "board-milerpics1"
-   ],
-   "cards": [
-    "c-milertransfer1",
-    "b-board-milerpics1",
-    "t-milertransferpics"
    ]
   },
   {
@@ -23575,101 +23581,6 @@
    "cards": [
     "c-buildpill2"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukDTMig6wammxmKwSfr",
-   "title": "Animation note: Tom, Lounge Pass Flex",
-   "first": "2026-11-21T09:17:03-08:00",
-   "last": "2026-11-21T11:51:57-08:00",
-   "tags": [
-    "anim-tom-loungepass-lf2z",
-    "anim-tom-dodge-ner3",
-    "wangen",
-    "anim-tom-loungepass-fix1"
-   ],
-   "cards": [
-    "c-anim-tom-loungepass-lf2z",
-    "c-anim-tom-dodge-ner3",
-    "c-wanch2",
-    "c-anim-tom-loungepass-fix1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukEUd9hHMf3kQQmMMDq",
-   "title": "Battle system stage 17: chapters 2 to 5 story switch",
-   "first": "2026-11-21T07:10:18-08:00",
-   "last": "2026-11-21T11:45:26-08:00",
-   "tags": [
-    "b3s17a",
-    "b3s17b",
-    "b3s17c",
-    "b3s17",
-    "b3s18a",
-    "b3s18b",
-    "b3s18c",
-    "board-night",
-    "b3s18d",
-    "b3s18e",
-    "b3s18"
-   ],
-   "cards": [
-    "c-b3s17",
-    "c-b3s18",
-    "b-board-night"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukE18v2ym5mRpiiGgKs",
-   "title": "Battle Guide: make and remake battle videos from the page",
-   "first": "2026-11-21T09:33:57-08:00",
-   "last": "2026-11-21T11:41:06-08:00",
-   "tags": [
-    "guidegen1a",
-    "guidegen1b",
-    "guide",
-    "guidegen1",
-    "guidestatus1",
-    "guidestatus1-restore",
-    "fix-anim-grace-squeeze-qxim",
-    "board-night",
-    "b3s18b",
-    "guidestatus1-restore2",
-    "board-dashboard",
-    "b3s18d",
-    "b3s18c"
-   ],
-   "cards": [
-    "c-guidegen",
-    "c-guidestatus",
-    "b-board-night",
-    "c-b3s18",
-    "c-fix-anim-grace-squeeze-qxim",
-    "b-board-dashboard"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukE23jQCtQvuETPe6or",
-   "title": "Admin Dashboard: the wide page with four panes",
-   "first": "2026-11-21T11:33:57-08:00",
-   "last": "2026-11-21T11:40:22-08:00",
-   "tags": [
-    "board-dashboard"
-   ],
-   "cards": [
-    "c-dash1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGdWVyRBtNdY3W9hQQ",
-   "title": "Apply Gemini's chapter 1 report to the board",
-   "first": "2026-11-21T11:29:09-08:00",
-   "last": "2026-11-21T11:38:27-08:00",
-   "tags": [
-    "gem1v"
-   ],
-   "cards": [
-    "c-gem1v"
-   ]
   }
  ],
  "seen": {
@@ -23819,8 +23730,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "69aaf9720e7e83b32e926f32fa57c83c977a513c",
- "synced_at": "2026-12-05T11:33:16+00:00",
+ "synced": "e83519973231660e6670db36eac88745d3fc2471",
+ "synced_at": "2026-12-05T11:55:34+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
