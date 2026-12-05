@@ -12552,6 +12552,10 @@
     {
      "d": "2026-12-04",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Part shipped as v12bondsa: Battle spec v12.1 Stage E part a: every pair has a Bond rank and three titles, and Tag Team and Super Tag Team use the new Combo Attack numbers"
     }
    ]
   },
@@ -16215,6 +16219,18 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukFU1DCjVqxrmY6jtLz",
+   "title": "Battle v12.1 Stage E: Bonds, Combo Attack, riders and auras",
+   "first": "2026-12-04T18:18:55-08:00",
+   "last": "2026-12-04T21:41:53-08:00",
+   "tags": [
+    "v12bondsa"
+   ],
+   "cards": [
+    "c-v12bonds"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukCiupgWdvm6ZRHvL5F",
    "title": "Install the new standard battle clips for all characters",
    "first": "2026-12-04T21:14:27-08:00",
@@ -16462,16 +16478,6 @@
    ],
    "cards": [
     "c-zoneone1"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFU1DCjVqxrmY6jtLz",
-   "title": "Battle v12.1 Stage E: Bonds, Combo Attack, riders and auras",
-   "first": "2026-12-04T18:18:55-08:00",
-   "last": "2026-12-04T18:18:55-08:00",
-   "tags": [],
-   "cards": [
-    "c-v12bonds"
    ]
   },
   {
@@ -22475,8 +22481,8 @@
    "takes/20261205T043545-ikm/state.json"
   ]
  },
- "synced": "d2ca96b6cdf5af4c021a9118ce51ae6287dcea31",
- "synced_at": "2026-12-05T05:40:38+00:00",
+ "synced": "b41306495920406e054efd94428db5655b1722df",
+ "synced_at": "2026-12-05T05:42:12+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
