@@ -47,7 +47,7 @@ function b3LabGo(i,opt) {
   sfx.select(); unlockAudio(); splash.active=false;
   const el=$('splash'); el.classList.add('out');
   setTimeout(()=>{ if(!splash.active) el.hidden=true; },450);
-  b3Lab(i,opt);
+  b3Lab(i,Object.assign({radial:true},opt||{}));   // radialmenu1: a Lab fight Tom opens shows the radial ability menu (engine/b3-radial.js); tests that call b3Lab directly keep the storybook list
 }
 // PROOF: GRACE'S GUARD (VIDEO) (wanproof, claude/video-battle-plan.md 4.5): Grace alone against one Mudling. Her guard is the Wan video
 // grace_guard (kind guard, engine/b3-clips.js b3cGuardFrame) and, in this row only, her standing picture is that video's first picture,

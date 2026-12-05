@@ -12384,6 +12384,10 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "radialmenu1: Tom sent Bobby's three Vibe icons (12-05). Cut and waiting: art/raw/vibe-icons/bobby-corporate-lawyer.png, bobby-weekend-golfer.png, bobby-family-man.png. When the Vibe ids exist, copy each to tools/sprite-bake/src/vibes/vibe-<vibe id>.png and write art/ui/vibes/<vibe id>.webp the way tools/radial/cut_vibe_icons.py does (it rewrites data/vibe-art.js)."
     }
    ],
    "prompt": {
@@ -12702,6 +12706,10 @@
     {
      "d": "2026-12-04",
      "t": "Created by c-ilan-kit when Tom approved the kit (19:50). Waits on t-ilan-heroart (hero painting and walk sheet)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "radialmenu1: Tom sent Ilan's three Vibe icons (12-05). Cut and waiting: art/raw/vibe-icons/ilan-brain-doc.png, ilan-red-eye-pro.png, ilan-future-pilot.png. When the Vibe ids exist, copy each to tools/sprite-bake/src/vibes/vibe-<vibe id>.png and write art/ui/vibes/<vibe id>.webp the way tools/radial/cut_vibe_icons.py does (it rewrites data/vibe-art.js)."
     }
    ],
    "prompt": {
@@ -16828,8 +16836,8 @@
    "lane": "claude",
    "col": "prog",
    "theme": "Battle System",
-   "title": "Radial ability menu in the Battle Lab, built from Tom's graphics",
-   "next": "Build the new ability menu for Battle Lab fights on wide screens: two curved columns of pills beside the acting member (Minor Vibe outside, Main Vibe inside), each with a header badge, the turn title, the ability card on focus, cut from Tom's 12-05 graphics.",
+   "title": "Radial ability menu in the Battle Lab (Tom's graphics)",
+   "next": "Shipped radialmenu1: the radial ability menu shows in Battle Lab fights on the Duo unfolded sideways and desktop, and Tom's 30 new Vibe icons are in. Waiting on Tom's look: card t-radialplay. His notes come back as a fix card.",
    "prompt": {
     "what": "Build the radial ability menu for Battle Lab fights on wide screens from Tom's 12-05 graphics.",
     "before": [
@@ -16854,8 +16862,17 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom (02:38, with two icon sheets): here are all the vibe icons, including ilan's and bobby's new ones. Installed all 30 family Vibe icons (Nara's from the black-dog row); Bobby's and Ilan's six wait in art/raw/vibe-icons/ for their kit cards."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Built radialmenu1: engine/b3-radial.js and b3-radial.css (two curved columns, Minor outside, Main inside, headers, turn title, halo, arcs, the ability card on focus, tap again to use), graphics cut from Tom's files by tools/radial/cut_assets.py. Test tools/radial_test.py passes at the Duo unfolded and desktop sizes."
     }
-   ]
+   ],
+   "after": "t-radialplay"
   },
   {
    "id": "c-zonewall1",
@@ -17188,6 +17205,36 @@
    "blocks": [],
    "created": "2026-12-05",
    "changed": "2026-12-05"
+  },
+  {
+   "id": "t-radialplay",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle System",
+   "ask": "play",
+   "fyi": true,
+   "title": "Look at the radial ability menu in the Battle Lab",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "first": "Nothing: build radialmenu1 is pushed.",
+   "next": "On the Duo unfolded, held sideways (or the desktop): open the game, tap RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1. On each family member's turn tap Moves. Look at: the two curved columns left of the member (Minor Vibe outside, Main Vibe inside) with their headers and your new Vibe icons, the pills (gold, dark and green caps), and the ability card that opens when you tap a pill once (tap it again to use the move). Judge look and feel only; Claude tested the yes or no facts. Tap All good, or Something is wrong and say what to change.",
+   "steps": [
+    "Duo unfolded sideways or desktop: RELOAD on the title, then ADMIN > BATTLE LAB > NEW BATTLE > NEW 1.",
+    "On each turn tap Moves and look at the radial menu.",
+    "Tap a pill once to see its ability card, tap it again to use it.",
+    "Tap All good, or Something is wrong with what to change."
+   ],
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Added by radialmenu1: your look at the new radial ability menu built from your graphics."
+    }
+   ]
   }
  ],
  "sessions": [

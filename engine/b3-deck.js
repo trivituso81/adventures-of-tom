@@ -285,6 +285,9 @@ const b3UnitAt=(cx,cy)=>{ const q=btCanvasPt(cx,cy); if(!q||!q.inside) return nu
     if(e.target.closest('#b3-sheet')) return;
     if(e.target.closest('#b3-list [data-pen]')) { e.stopPropagation(); blSwitchTab(); return; }   // v12ledger: the MAIN / MINOR pennant
     const ovp=e.target.closest('#b3-list [data-over]'); if(ovp) { e.stopPropagation(); b3OverToggle(); return; }
+    if(e.target.closest('#b3-rad [data-back]')) { b3CmdBack(); return; }   // radialmenu1 (engine/b3-radial.js)
+    const rov=e.target.closest('#b3-rad [data-over]'); if(rov) { e.stopPropagation(); b3OverToggle(); return; }
+    const rmv=e.target.closest('#b3-rad [data-i]'); if(rmv) { b3Pick(Number(rmv.dataset.i)); return; }
     const mv=e.target.closest('#b3-list [data-i]'); if(mv) { b3Pick(Number(mv.dataset.i)); return; }
     const pc=e.target.closest('#b3-cards .pc[data-i]'); if(pc) { b3TapUnit(B3.F.party[Number(pc.dataset.i)]); return; }
     const ck=e.target.closest('#b3-combo [data-i]'); if(ck) { b3Pick(Number(ck.dataset.i)); return; }

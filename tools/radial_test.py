@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""radialmenu1: the radial ability menu (engine/b3-radial.js, b3-radial.css). Checks, at the Duo unfolded size and the desktop size, in Battle Lab fights opened
+the way Tom opens them (cfg.radial), for three turns each:
+ R1 the radial menu shows on the Moves list and the storybook list does not; every move of the Moves list is one pill
+ R2 the inner column holds the Main Vibe's moves, the outer column the Minor Vibe's picks (when there are any); each column has a header
+ R3 no two pills overlap; every pill, header and the title are on the screen; no pill covers the acting member
+ R4 tapping a pill focuses it and opens the ability card, on the screen and clear of the pills; tapping it again uses the move
+ R5 a fight started without cfg.radial (every older test) keeps the storybook list
+ R6 no page errors; every graphic it asks for loads
+Writes tools/shots/radial-<size>-t<turn>.png.  Run: python3 tools/radial_test.py
+"""
+import threading, http.server, socketserver, functools, os, sys
+from playwright.sync_api import sync_playwright
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'tools', 'shots'); os.makedirs(OUT, exist_ok=True)
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+class Srv(socketserver.ThreadingTCPServer):
+    allow_reuse_address = True; daemon_threads = True
+    def handle_error(self, *a): pass
+srv = Srv(('127.0.0.1', 0), functools.partial(Q, directory=ROOT)); PORT = srv.server_address[1]
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+SIZES = [('duo-unfolded', 951, 648), ('desktop', 1440, 900)]
+fails = []
+def check(ok, what):
+    print(('ok   ' if ok else 'FAIL ') + what)
+    if not ok: fails.append(what)
+
+LOOK = """()=>{
+  const R=e=>{ const r=e.getBoundingClientRect(); return {x:r.left,y:r.top,w:r.width,h:r.height,r:r.right,b:r.bottom}; };
+  const rad=document.getElementById('b3-rad'),list=document.getElementById('b3-list');
+  const pills=[...document.querySelectorAll('#b3-rad .rpw')].map(w=>{ const p=w.querySelector('.rp'); return Object.assign(R(w),{i:p.dataset.i==null?null:Number(p.dataset.i),lock:p.classList.contains('lock')}); });
+  const moves=B3.deck.map((e,i)=>({e,i})).filter(o=>!o.e.menu||o.e.menu==='moves');
+  const fa=b3StoryFamBoxes(B3SB.g)[B3.actor.key],z=B3SB.g.z||1,bar=document.getElementById('b3-bar').getBoundingClientRect();
+  const imgs=[...document.querySelectorAll('#b3-rad img')].map(i=>({src:i.getAttribute('src'),ok:i.complete&&i.naturalWidth>0}));
+  return {on:!!rad&&rad.classList.contains('on'),listShown:!!list&&getComputedStyle(list).display!=='none',pills,moves:moves.map(o=>({i:o.i,grp:o.e.grp})),
+    heads:document.querySelectorAll('#b3-rad .hdw').length,cols:new Set(pills.map(p=>Math.round(p.x/40))).size,
+    title:document.querySelector('#b3-rad .tt span')?R(document.querySelector('#b3-rad .tt span')):null,
+    heads_r:[...document.querySelectorAll('#b3-rad .hdw')].map(R),card:document.querySelector('#b3-rad .rcw')?R(document.querySelector('#b3-rad .rcw')):null,
+    act:{x:bar.left+fa.x*z,y:bar.top+fa.y*z,r:bar.left+(fa.x+fa.w)*z,b:bar.top+(fa.y+fa.h)*z},W:innerWidth,H:innerHeight,imgs,actor:B3.actor.id,minor:(B3.actor.pocketSkills||[]).length};
+}"""
+
+def wait_turn(pg):
+    pg.wait_for_function("()=>B3.active&&battle.state==='command'&&B3.ui==='deck'&&B3.actor", timeout=90000); pg.wait_for_timeout(450)
+    pg.evaluate("()=>{ if(B3.menu==='cmd') b3CmdPick('moves'); }"); pg.wait_for_timeout(350)
+
+def overlap(a, b, pad=1):
+    return a['x'] + pad < b['r'] and b['x'] + pad < a['r'] and a['y'] + pad < b['b'] and b['y'] + pad < a['b']
+
+with sync_playwright() as p:
+    br = p.chromium.launch()
+    for name, w, h in SIZES:
+        ctx = br.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1); pg = ctx.new_page(); errs = []
+        pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.goto(f'http://127.0.0.1:{PORT}/index.html'); pg.wait_for_function("()=>window.__LE&&window.__LE.b3Lab", timeout=60000)
+        # R5 first: a fight without cfg.radial keeps the storybook list
+        pg.evaluate("()=>{ b3LabReset(); splash.active=false; document.getElementById('splash').hidden=true; if(layout.rotated) toggleLayout(); b3Lab(0,{seed:7}); }")
+        wait_turn(pg)
+        v = pg.evaluate(LOOK)
+        check(not v['on'] and v['listShown'], f'{name} R5: a fight without cfg.radial shows the storybook list, not the radial menu')
+        pg.evaluate("()=>{ b3LabReset(); b3Lab(0,{seed:7,radial:true}); }")
+        for turn in range(3):
+            wait_turn(pg)
+            v = pg.evaluate(LOOK); tag = f'{name} turn {turn} ({v["actor"]})'
+            check(v['on'] and not v['listShown'], f'{tag} R1: the radial menu shows and the storybook list is hidden')
+            got = sorted(x['i'] for x in v['pills'] if not x['lock']); want = sorted(m['i'] for m in v['moves'])
+            check(got == want, f'{tag} R1: one pill per move of the Moves list ({len(got)} of {len(want)})')
+            has_minor = any(m['grp'] == 'pocket' for m in v['moves'])
+            check(v['heads'] == (2 if has_minor else 1), f'{tag} R2: one header per column ({v["heads"]})')
+            if has_minor:
+                xs = {x['i']: x['x'] for x in v['pills'] if not x['lock']}
+                pk = [xs[m['i']] for m in v['moves'] if m['grp'] == 'pocket']; mn = [xs[m['i']] for m in v['moves'] if m['grp'] in ('main', 'basic')]
+                check(max(pk) < min(mn), f'{tag} R2: the Minor Vibe pills are outside (left of) the Main Vibe pills')
+            P = v['pills']
+            bad = [(a['i'], b['i']) for k, a in enumerate(P) for b in P[k + 1:] if overlap(a, b)]
+            check(not bad, f'{tag} R3: no two pills overlap {bad[:3]}')
+            on = lambda r: r['x'] >= -1 and r['y'] >= -1 and r['r'] <= v['W'] + 1 and r['b'] <= v['H'] + 1
+            check(all(on(r) for r in P + v['heads_r'] + ([v['title']] if v['title'] else [])), f'{tag} R3: every pill, header and the title is on the screen')
+            check(not any(overlap(r, v['act'], 3) for r in P), f'{tag} R3: no pill covers {v["actor"]}')
+            pg.screenshot(path=os.path.join(OUT, f'radial-{name}-t{turn}.png'))
+            # R4: focus a usable Skill (else the Basic), the card opens; tap again uses it
+            j = pg.evaluate("()=>{ let i=B3.deck.findIndex(e=>(!e.menu||e.menu==='moves')&&e.grp!=='basic'&&e.can.ok&&e.S&&(e.S.target==='foe'||e.S.target==='self'||e.S.target==='all_foes')); if(i<0) i=B3.deck.findIndex(e=>e.grp==='basic'); return i; }")
+            pg.click(f'#b3-rad .rp[data-i="{j}"]'); pg.wait_for_timeout(350)
+            v2 = pg.evaluate(LOOK)
+            check(pg.evaluate("()=>B3.sel") == j and v2['card'] is not None, f'{tag} R4: one tap focuses the pill and opens the ability card')
+            if v2['card']:
+                c = v2['card']
+                check(on(c), f'{tag} R4: the ability card is on the screen')
+                check(not any(overlap(c, r, 4) for r in v2['pills']), f'{tag} R4: the ability card covers no pill')
+            check(all(i['ok'] for i in v2['imgs']), f'{tag} R6: every graphic loads ' + str([i['src'] for i in v2['imgs'] if not i['ok']][:3]))
+            if turn == 0: pg.screenshot(path=os.path.join(OUT, f'radial-{name}-card.png'))
+            n0 = pg.evaluate("()=>B3.F.turnLog.length")
+            pg.click(f'#b3-rad .rp[data-i="{j}"]'); pg.wait_for_timeout(250)
+            used = pg.evaluate("(n)=>B3.F.turnLog.length>n||B3.ui!=='deck'||battle.state!=='command'", n0)
+            check(used, f'{tag} R4: a second tap uses the move')
+            if pg.evaluate("()=>B3.ui==='done'"): break
+        check(not errs, f'{name} R6: no page errors {errs[:2]}')
+        ctx.close()
+    br.close()
+print('FAILS:', fails)
+raise SystemExit(1 if fails else 0)
