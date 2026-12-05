@@ -13329,7 +13329,7 @@
    "theme": "Battle Animations",
    "night": false,
    "title": "Install the new standard battle clips for all characters",
-   "next": "Shipped as stdposes11: 62 standard clips (idle, run, hit, dodge, guard, ko, victory) installed for Tom, Grace, Rose, Deedee, Boppy, TNB, Amy, Justin and Olivia through the Battle Guide's own cut, beige foot shadow removed, Justin and Olivia sized to real height. Rose's victory and six moves and Boppy's revised victory shipped as stdposes11b. Not done: Cast, Bobby and Ilan (cards t-stdposes11-ask, t-stdposes11-play).",
+   "next": "Shipped as stdposes11: 62 standard clips (idle, run, hit, dodge, guard, ko, victory) installed for Tom, Grace, Rose, Deedee, Boppy, TNB, Amy, Justin and Olivia through the Battle Guide's own cut, beige foot shadow removed, Justin and Olivia sized to real height. Rose's victory and six moves and Boppy's revised victory shipped as stdposes11b. Not done: Cast, Bobby and Ilan (cards t-stdposes11-ask, t-stdposes11-play). stdposes11d: long-hair redo clips and TNB clean-hair clips and guard installed. Rose lambies picture filed, wired to nothing (which move?).",
    "blocks": [],
    "after": "t-stdposes11-play",
    "created": "2026-12-05",
@@ -13363,6 +13363,10 @@
     {
      "d": "2026-12-05",
      "t": "Tom: \"grace is almost the same height as Tom - this can't be right\" (screenshot of a fight). Cause: the fight screen drew people at a table of heights from the layout mock (Grace 155 against Tom 175, Rose 117, Deedee 159, TNB 175, Nara 97) instead of real heights. Now every height is 175 x real inches / 71. Installed as stdposes11c."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Tom: \"because of artifacts from cutting out, ive replaced many animations. here they are for you to implement\". 35 clips (Amy, Rose, Olivia, Grace, Deedee: idle, hit, dodge, victory, ko, run, Rose without victory; TNB: the six) and TNB's new guard (rise, pose loop, lowering is the rise backward). No foot-shadow removal: it cut holes in cream shoes and the redone clips have no patch. Installed as stdposes11d."
     }
    ],
    "prompt": {
@@ -14081,7 +14085,7 @@
    "title": "Look at the new standard clips in a fight",
    "ask": "play",
    "where": "phone",
-   "next": "Open ADMIN > BATTLE GUIDE > Animations, pick Tom, and play Idle, Run, Hit, Dodge, Guard, Knocked out and Victory in the preview. Then start a test fight and look at the feet (no beige patch) and the height next to Tom. Repeat for Justin and Olivia (their sizes changed) and one more person. Tap All good, or Something is wrong and name the person and state.",
+   "next": "Open ADMIN > BATTLE GUIDE > Animations, pick Tom, and play Idle, Run, Hit, Dodge, Guard, Knocked out and Victory in the preview. Then start a test fight and look at the feet (no beige patch) and the height next to Tom. Repeat for Justin and Olivia (their sizes changed) and one more person. Tap All good, or Something is wrong and name the person and state. Also look at Amy, Rose, Olivia, Grace, Deedee and TNB again: their clips were replaced (build stdposes11d), and TNB's Defend has the new clean hair.",
    "steps": [
     "Open ADMIN > BATTLE GUIDE > Animations > Tom and play each of the seven standard poses in the preview.",
     "Start a test fight (ADMIN > BATTLE LAB) and look at everyone's feet and height next to Tom.",
@@ -14092,6 +14096,10 @@
     {
      "d": "2026-12-05",
      "t": "Made by c-stdposes11 (stdposes11)."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "stdposes11d: redone long-hair and TNB clips added to what to look at."
     }
    ]
   },
