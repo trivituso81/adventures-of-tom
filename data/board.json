@@ -12592,7 +12592,7 @@
    "col": "prog",
    "theme": "Project Ops",
    "title": "Performance audit: saves, approvals, deploy, release tests",
-   "next": "Measure the five slow paths, write claude/perf-audit.md with ranked fixes, add one card per fix. Audit only, nothing implemented.",
+   "next": "Done: claude/perf-audit.md is written (a ranked table first, then the five paths with measured seconds) and ten fix cards are on the board: c-perf-boardcheck1 first (it unblocks three more), c-perf-artbake1 and c-perf-smoke1 can start at once. One decision card for Tom: t-perf-artraw-decide. No game, tool or workflow file was changed.",
    "blocks": [],
    "created": "2026-12-04",
    "changed": "2026-12-04",
@@ -12612,9 +12612,13 @@
     {
      "d": "2026-12-04",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Result (perfaudit1): the GitHub API calls are fast (board read 0.34 s); the waits are in the Actions that run after a save: art-bake 303 s (171 s checkout), board-sync 60 s (39 s checkout, 17 of 47 finished runs failed), night-tests no result in 12 scheduled nights, publish 137 s, smoke 172 s. Ten fix cards in the order of saving per hour of work, one Tom decide card. Next: start c-perf-boardcheck1 (Sonnet 5.5, high); c-perf-artbake1 and c-perf-smoke1 (Sonnet 5.5, medium) are independent. The cards after them start when their blockers ship."
     }
    ],
-   "after": "nothing for Tom: end",
+   "after": "t-perf-artraw-decide",
    "prompt": {
     "what": "Audits the five slow paths (admin saves, art to GitHub, approvals, deploy, release testing) with real timings and writes a ranked fix list as new cards. Changes nothing in the game.",
     "before": [
@@ -12848,6 +12852,384 @@
     "effort": "medium (the findings are written; each edit is small)",
     "text": "Read CLAUDE.md and card c-animstudio2 in data/board.json. Your first push is the commit board: start c-animstudio2. Apply GPT-6.2 Astra's review to claude/animation-studio.md as listed in the card's history, write the docs/CHANGES.md heading animstudio2 and run python3 tools/ship.py animstudio2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "c-perf-boardcheck1",
+   "tag": "perfboardcheck1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Tools",
+   "title": "Board check: block only on what a run changed",
+   "next": "Ready to start: open a NEW conversation, choose Claude Sonnet 5.5, set effort to high and paste this card's prompt. This is the first of the performance fixes: it stops one bad card from freezing every card move and the night report. Start it before the other performance cards.",
+   "blocks": [
+    "c-perf-triggers1",
+    "c-perf-nightfix1",
+    "c-perf-boardsize1"
+   ],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Made by perfaudit1 (claude/perf-audit.md sections 3.3 and 3.5). Rank 1 and a gate: board-sync failed 17 of 47 finished runs and the night report 12 of 12 scheduled nights on the same whole-board check; the triggers, night and board size cards wait for it."
+    }
+   ],
+   "after": "nothing for Tom: c-perf-triggers1",
+   "night": false,
+   "prompt": {
+    "what": "Makes the board check stop a push or a card move only for the cards that run changed, and makes the night report use it. Today one malformed card anywhere stops every later move.",
+    "before": [
+     "Nothing to do first. Open a NEW conversation in the Little Elsewhere Project, choose Claude Sonnet 5.5 and set effort to high, then paste the prompt."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the rule for \"what a run changed\" is not written down, the session works out the design)",
+    "effort": "high (one session can hold it: board_check.py, the board-sync step, the night report and the ship check touch each other, and a weakened check would hurt Tom's flows)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-perf-boardcheck1 in data/board.json, then sections 3.3 and 3.5 of claude/perf-audit.md (the measured evidence from the audit perfaudit1; do not audit again, only re-measure what you change with python3 -I claude/perf-audit-measure.py). Your first push is the commit board: start c-perf-boardcheck1. Evidence: 17 of 47 finished board-sync runs failed at the step \"Check the board file\" in under 1 second (example run 47452755598: \"board FAIL: c-note-combos-calls: missing next\"), so one card written by a session or Tom's phone stopped every later card move; and the night report step failed in 12 of 12 scheduled nights because tools/night/report.py (around line 150) runs board_check.py on the night cards and raised \"board_check refused the night cards: ... blocks unknown id c-startfix ... the prompt has a blank\", so no night result has been written since 2026-11-21. First, python3 tools/board_test.py /tmp/board already fails on main before any change (checked 2026-12-04, with and without the audit's cards): it times out at line 240 waiting for the Copy prompt button after clicking the first ready Claude card (line 196 picks it from the board). Find out in one step whether the test is stale or the page is wrong, and fix whichever it is as the first commit, so the tests below can pass. Do, in this order. (1) Add a mode to tools/board_check.py (name is your call, say it in one line) in which a failure BLOCKS only for: a file that is not valid JSON, merge-conflict markers, a duplicate id, and any card the run or push added or changed compared with the board it started from (and the pushed card under --push). Every other card's failures print as WARN lines and the exit code stays 0. Plain python3 tools/board_check.py and --push stay exactly as strict as today for the cards they cover; do not weaken them. (2) Point the step \"Check the board file\" of .github/workflows/board-sync.yml (line 99 today) at the new mode, comparing with the board as it was before the sync step ran; keep every other step. (3) Make tools/night/report.py check only the cards it creates, and find why the night cards it builds fail today (an id c-startfix that is not a card, a blank in the prompt): reproduce with python3 tools/night/night_test.py, fix the cause so a newly failing test produces a valid fix card, and say what it was. Prove it with new cases: a board with one malformed unrelated card still lets board_sync.py move another card (tools/board_sync_test.py), the same board fails when the malformed card is the one that changed, --push is unchanged, and the night report writes its cards with a malformed unrelated card on the board. Run python3 tools/board_sync_test.py, python3 tools/board_test.py /tmp/board, python3 tools/night/night_test.py, python3 tools/workflow_check_test.py and python3 tools/night/rules_check.py. Risk to watch: the check protects Tom's flows (every Claude card needs a tag and a prompt, an open Tom card needs an ask), so a malformed card must still be reported loudly on the page and in the run log, just not block unrelated cards. Do not touch board.html. Finish: write the docs/CHANGES.md heading \"## perfboardcheck1 (date): one plain line\" first, run python3 tools/board_check.py, then python3 tools/ship.py perfboardcheck1 (one push). Run the tests of what you touched plus what bump_tags.py runs; say in your reply whether the full game test ran or was skipped under the rule for pushes that change only tools, workflows, docs and the board. Write the measured before and after numbers into this card's history. Do not start the Load time work (voice audio as mp3 files, a loading bar, sprite loading per member): the standing rule in CLAUDE.md holds it until Tom names it. Change one thing at a time and prove each (the rule \"Fix a miss with the smallest change\"). Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "c-perf-triggers1",
+   "tag": "perftriggers1",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Tools",
+   "title": "Fewer board-sync, art-gen and voice-index runs",
+   "next": "Waits for the card Board check: block only on what a run changed (c-perf-boardcheck1). Then it removes the board-sync runs that do nothing and trims board-sync's checkout, so a card moves 30 to 60 seconds sooner.",
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Made by perfaudit1 (claude/perf-audit.md section 3.3). Waits for c-perf-boardcheck1 so its before and after run counts are not confused by runs that fail on an unrelated card."
+    }
+   ],
+   "after": "nothing for Tom: c-perf-boardsize1",
+   "night": false,
+   "prompt": {
+    "what": "Stops the runs that start and do nothing (an art-gen run that skipped, a voice-index run on a picture record) and makes board-sync check out only what it reads.",
+    "before": [
+     "Nothing to do first. It moves to Up next by itself when c-perf-boardcheck1 ships; then open a NEW conversation in the Little Elsewhere Project, choose Claude Sonnet 5.5 and set effort to medium, then paste the prompt."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the changes are written in the audit and the tests catch a missing path)",
+    "effort": "medium (the steps are known: three small workflow edits, each proved by a test or a run)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-perf-triggers1 in data/board.json, then section 3.3 (and the voice-index paragraph at the end of 3.2) of claude/perf-audit.md (the measured evidence from the audit perfaudit1; do not audit again, only re-measure what you change with python3 -I claude/perf-audit-measure.py). Your first push is the commit board: start c-perf-triggers1. Card c-perf-boardcheck1 must be Done first; if it is not, write the history line \"ended without shipping\" saying so and stop. Evidence: in 21.3 hours board-sync ran 100 times (push 26, workflow_run 71, schedule 3), 60 seconds median, of which 39 seconds is the checkout (fetch-depth 100, sparse cone data docs tools .github, which pulls data/voice 215 MB, tools/sprite-bake/src 299 MB and docs 53 MB) for a script that runs in 2 seconds; every art-gen run starts board-sync twice (requested and completed) even when art-gen did nothing, because the guard is on one step; voice-index runs 126 seconds (checkout 78, Playwright install 20, rebuild 6) on every push that touches data/**, including the art record data/art-prompts.json that each Art Library approval writes. Do three things, one commit each, and prove each. (1) .github/workflows/board-sync.yml: do not start board-sync for an art-gen workflow_run that did nothing (check the event's conclusion and the action, so a skipped or push-without-tap art-gen run costs no runner); a run that moved or could move a card must still start it. (2) The checkout of board-sync.yml: replace the cone list with a non-cone sparse list of exactly what tools/board_sync.py, board_check.py, board_archive.py and the things they import read (find them by grep and by running python3 tools/board_sync_test.py in a checkout that has only those paths; fetch-depth stays whatever the git reads need, say what you found). (3) .github/workflows/voice-index.yml: keep the run off pushes that cannot change the voice index (read tools/voice-library/rebuild.py for its inputs; data/art-prompts.json and the other Art Library record files are not inputs). art-gen is a PAID workflow: do not touch its concurrency, secrets or schedule, and never run it; python3 tools/workflow_check.py runs by itself and must pass. Prove with python3 tools/board_sync_test.py, python3 tools/board_test.py /tmp/board, python3 tools/workflow_check_test.py; after the push read the first new board-sync run's steps with python3 -I claude/perf-audit-measure.py steps board-sync.yml 3 and write the checkout seconds (was 39, estimate now about 10) on the card. Expected: about half the runs and about 28 seconds each (an estimate; write what you measure). Finish: write the docs/CHANGES.md heading \"## perftriggers1 (date): one plain line\" first, run python3 tools/board_check.py, then python3 tools/ship.py perftriggers1 (one push). Run the tests of what you touched plus what bump_tags.py runs; say in your reply whether the full game test ran or was skipped under the rule for pushes that change only tools, workflows, docs and the board. Write the measured before and after numbers into this card's history. Do not start the Load time work (voice audio as mp3 files, a loading bar, sprite loading per member): the standing rule in CLAUDE.md holds it until Tom names it. Change one thing at a time and prove each (the rule \"Fix a miss with the smallest change\"). Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "waiting_on": "claude"
+  },
+  {
+   "id": "c-perf-artbake1",
+   "tag": "perfartbake1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Tools",
+   "title": "Art bake: shallow checkout, poll instead of sleeping",
+   "next": "Ready to start: open a NEW conversation, choose Claude Sonnet 5.5, set effort to medium and paste this card's prompt. It cuts the time from a picture approved in the Art Library to the baked picture in the game from about 303 seconds to about 135.",
+   "blocks": [
+    "c-perf-artbake2"
+   ],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Made by perfaudit1 (claude/perf-audit.md section 3.2). Rank 3: 171 of 303 seconds is a depth 0 checkout, 26 seconds is a fixed sleep for a record that arrives 4 seconds later."
+    }
+   ],
+   "after": "nothing for Tom: c-perf-artbake2",
+   "night": false,
+   "prompt": {
+    "what": "Makes the art-bake job check out only what the bake needs and wait for the approval record by polling, not a fixed 25 second sleep. Same baked files, byte for byte.",
+    "before": [
+     "Nothing to do first. Open a NEW conversation in the Little Elsewhere Project, choose Claude Sonnet 5.5 and set effort to medium, then paste the prompt."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the changes are written in the audit; the tag check and the proof tell you if the checkout is too small)",
+    "effort": "medium (the steps are known: one checkout change, one wait loop, each proved)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-perf-artbake1 in data/board.json, then section 3.2 of claude/perf-audit.md (the measured evidence from the audit perfaudit1; do not audit again, only re-measure what you change with python3 -I claude/perf-audit-measure.py). Your first push is the commit board: start c-perf-artbake1. Evidence (median of 8 successful art-bake runs, 303 seconds in all): checkout 171 s because .github/workflows/art-bake.yml uses fetch-depth 0 on a repo GitHub reports as 12.2 GB, install of the bake tools 9 s, a fixed sleep 25 for the approval record 26 s, bake and bump 38 s, tag check 16 s, commit and push 2 s. The two commits of one approval (the picture, then the record in data/art-prompts.json) are a median 4.0 s apart, 5 s at most (n=33). publish.yml gets the 851 MB site in 48 s with a depth 1 sparse checkout, so a partial checkout is proven to work on this repo. Do, one change at a time. (1) First read what the job really needs: which paths tools/art-library/art_bake.py reads and writes for a real recent push (grep open and glob calls, run it in a scratch checkout), and what tools/tag_check.py and tools/art-library/bump_tags.py need from git (they read history: say in one line the least history they need, probably the push's before commit and HEAD, not every commit). (2) Replace fetch-depth 0 with that history and a sparse non-cone checkout of exactly those paths. (3) Replace sleep 25 with a loop that fetches main once a second until the record commit for the approved picture is there, with the same 25 second ceiling, so the worst case equals today and the usual case is about 6 seconds. Prove it: python3 tools/art-library/bake_test.py, python3 tools/tag_check.py, python3 tools/workflow_check_test.py; bake one recent approved entry with the job's new checkout rules in a scratch directory and compare every output file byte for byte with a full-checkout bake; then, after the push, start art-bake by hand (workflow_dispatch, it is not a paid job) and read its steps with python3 -I claude/perf-audit-measure.py steps art-bake.yml 3: checkout under 40 s, total about 135 s (estimate). If a bake needs a file the partial checkout left out it must fail loudly, never bake the wrong thing. Do not change what is baked or the cache tags; the publish workflow stays as it is. Not in this card: the cancelled-run and conflict problems (card c-perf-artbake2). Finish: write the docs/CHANGES.md heading \"## perfartbake1 (date): one plain line\" first, run python3 tools/board_check.py, then python3 tools/ship.py perfartbake1 (one push). Run the tests of what you touched plus what bump_tags.py runs; say in your reply whether the full game test ran or was skipped under the rule for pushes that change only tools, workflows, docs and the board. Write the measured before and after numbers into this card's history. Do not start the Load time work (voice audio as mp3 files, a loading bar, sprite loading per member): the standing rule in CLAUDE.md holds it until Tom names it. Change one thing at a time and prove each (the rule \"Fix a miss with the smallest change\"). Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "c-perf-nightfix1",
+   "tag": "perfnightfix1",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Project Ops",
+   "title": "Night tests: finish under the cap and write the result",
+   "next": "Waits for the card Board check: block only on what a run changed (c-perf-boardcheck1). Then it makes the night tests finish and write a result, which they have not done once in 12 scheduled nights.",
+   "blocks": [
+    "c-perf-nighttriage1",
+    "c-perf-testselect1"
+   ],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Made by perfaudit1 (claude/perf-audit.md section 3.5). Rank 4 and a gate: no night result for 12 nights means a newly failing test cannot be seen, and test selection (c-perf-testselect1) depends on that safety net."
+    }
+   ],
+   "after": "nothing for Tom: c-perf-nighttriage1",
+   "night": false,
+   "prompt": {
+    "what": "Fixes the three reasons the night suite produces no result: group g1 hits its 4 hour cap, a missing image library (cv2), and the report step failing.",
+    "before": [
+     "Nothing to do first. It moves to Up next by itself when c-perf-boardcheck1 ships; then open a NEW conversation in the Little Elsewhere Project, choose Claude Sonnet 5.5 and set effort to medium, then paste the prompt."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the causes are found and written in the audit; the night tests check the change)",
+    "effort": "medium (the steps are known: split or cap one group, add one install, confirm the report step)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-perf-nightfix1 in data/board.json, then section 3.5 of claude/perf-audit.md (the measured evidence from the audit perfaudit1; do not audit again, only re-measure what you change with python3 -I claude/perf-audit-measure.py). Your first push is the commit board: start c-perf-nightfix1. Card c-perf-boardcheck1 must be Done first (it fixes the report step's board check); if it is not, write the history line \"ended without shipping\" saying so and stop. Evidence: night-tests ran 13 times (2026-11-21 to 2026-12-04); group g1 was cancelled at the 240 minute cap in 13 of 13; after 22 of its 57 rows (36 minutes) it reaches b3_test, declared 70 minutes, whose row limit is 2 times the declared minutes per try (140 minutes) with one retry when it fails, so one row can take up to 280 minutes against a 240 minute job cap (tools/night/run_tests.py, tools/night/tests.json). 12 of 12 scheduled runs failed at the step \"Write the night's result and the fix cards\", so nothing has been written to branch night since the first hand-started run. 16 of 22 g1 rows fail, among them ModuleNotFoundError: No module named cv2 (the night job installs playwright pillow numpy scipy; the art-bake job installs opencv-python-headless). A night uses about 952 runner minutes (g2 107, g4 97, g6 130, g3 138, g1 240, g5 240). Do, one change at a time. (1) Check that tools/night/report.py already uses the new check mode from c-perf-boardcheck1 and that python3 tools/night/night_test.py passes; fix only what is still wrong. (2) Add opencv-python-headless to the pip install of the night job in .github/workflows/night-tests.yml. (3) Make every group finish under its cap with at least 20 percent margin: put the b3_test row in a group of its own or lower the per-row limit to 1.5 times the declared minutes and retry only rows declared under 10 minutes (your call, say which and why; keep the declared minutes true to measured seconds from the last results). python3 tools/night/manifest_check.py must pass. Prove with python3 tools/night/night_test.py, python3 tools/night/manifest_check.py, python3 tools/workflow_check_test.py. Then start ONE manual night-tests run (workflow_dispatch, not a paid job, takes up to 4 hours; do not wait for it), write its run id and the exact command to read its result (the file on branch night) into this card's history, and say the proof is that result: a result written, no group cancelled. A row that fails for a test or game reason is NOT fixed here (card c-perf-nighttriage1 sorts them); you only make the night produce a result. Finish: write the docs/CHANGES.md heading \"## perfnightfix1 (date): one plain line\" first, run python3 tools/board_check.py, then python3 tools/ship.py perfnightfix1 (one push). Run the tests of what you touched plus what bump_tags.py runs; say in your reply whether the full game test ran or was skipped under the rule for pushes that change only tools, workflows, docs and the board. Write the measured before and after numbers into this card's history. Do not start the Load time work (voice audio as mp3 files, a loading bar, sprite loading per member): the standing rule in CLAUDE.md holds it until Tom names it. Change one thing at a time and prove each (the rule \"Fix a miss with the smallest change\"). Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "waiting_on": "claude"
+  },
+  {
+   "id": "c-perf-smoke1",
+   "tag": "perfsmoke1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Project Ops",
+   "title": "Smoke test: run its checks beside the browser pass",
+   "next": "Ready to start: open a NEW conversation, choose Claude Sonnet 5.5, set effort to medium and paste this card's prompt. It makes the release smoke test about 77 seconds shorter on every game push (172 s now, about 95 s after).",
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Made by perfaudit1 (claude/perf-audit.md section 3.5). Rank 5: smoke is 172 seconds, not about 10 minutes; 92 seconds of it is 13 checks run one after another."
+    }
+   ],
+   "after": "nothing for Tom: end",
+   "night": false,
+   "prompt": {
+    "what": "Runs the smoke test's 13 checks beside its browser pass instead of after it, and looks at the two slowest checks. Same checks, same output, same pass or fail.",
+    "before": [
+     "Nothing to do first. Open a NEW conversation in the Little Elsewhere Project, choose Claude Sonnet 5.5 and set effort to medium, then paste the prompt."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the pieces and timings are measured in the audit)",
+    "effort": "medium (the steps are known: start the checks first, collect them last, profile two programs)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-perf-smoke1 in data/board.json, then section 3.5 of claude/perf-audit.md (the measured evidence from the audit perfaudit1; do not audit again, only re-measure what you change with python3 -I claude/perf-audit-measure.py). Your first push is the commit board: start c-perf-smoke1. Evidence (one idle run on a 2 vCPU container, exit 0, 172 seconds): the browser pass about 80 s, then 13 checks one after another 92 s, of which node tools/b3-sim.js check 74.4 s, tools/tag_check.py 13.6 s, board_sync_test.py 2.4 s, heights_test --fast 1.3 s, the other 8 under 1 s each. Do, one change at a time, and run python3 tools/smoke.py before and after (write both totals): (1) In tools/smoke.py start the post-browser checks as background processes before the browser pass begins and collect them after it, printing their output in the same order and with the same lines, so the log reads the same and FAILS lists the same names; the exit code is unchanged. Be honest about the CPU: on 2 cores the gain may be less than the 77 seconds; measure and report. (2) Profile node tools/b3-sim.js check (74 s): find where the time goes (per scenario timing). If a change keeps every assertion (for example the same seed simulated twice in one run), make it; if the time is real work, leave it and say so. (3) Look at tools/tag_check.py (13.6 s, run in smoke, in ship and in art-bake): repeated git calls that one call replaces are worth a fix; otherwise leave it. Never remove a check, loosen an assertion or change what smoke.py asserts. Because this changes the release test itself, the full smoke run is required and you look at the screenshots it writes to tools/shots/. Also run python3 tools/tag_check.py, python3 tools/b3_test.py s4 and node tools/b3-sim.js check on their own to confirm they still pass alone. Expected: 172 s to about 95 s (an estimate). Finish: write the docs/CHANGES.md heading \"## perfsmoke1 (date): one plain line\" first, run python3 tools/board_check.py, then python3 tools/ship.py perfsmoke1 (one push). Run the tests of what you touched plus what bump_tags.py runs; say in your reply whether the full game test ran or was skipped under the rule for pushes that change only tools, workflows, docs and the board. Write the measured before and after numbers into this card's history. Do not start the Load time work (voice audio as mp3 files, a loading bar, sprite loading per member): the standing rule in CLAUDE.md holds it until Tom names it. Change one thing at a time and prove each (the rule \"Fix a miss with the smallest change\"). Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "c-perf-boardsize1",
+   "tag": "perfboardsize1",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Tools",
+   "title": "Board file: stub Done cards, 304 on unchanged reads",
+   "next": "Waits for the card Board check: block only on what a run changed (c-perf-boardcheck1). Then it shrinks data/board.json from 1.05 MB to under 0.6 MB and makes an unchanged board cost almost nothing to read, so saves are faster and the 1 MiB limit stops being a risk.",
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Made by perfaudit1 (claude/perf-audit.md section 3.1). Rank 6: the board file sits 2,891 bytes under the 1 MiB cliff and every open board page downloads 1.42 MB a minute."
+    }
+   ],
+   "after": "nothing for Tom: end",
+   "night": false,
+   "prompt": {
+    "what": "Keeps only the small fields of a Done card on the board and sends If-None-Match from the board page, so a poll of an unchanged board is a 304 with no download.",
+    "before": [
+     "Nothing to do first. It moves to Up next by itself when c-perf-boardcheck1 ships; then open a NEW conversation in the Little Elsewhere Project, choose Claude Sonnet 5.5 and set effort to high, then paste the prompt."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the readers of a Done card's fields must be found first)",
+    "effort": "high (several readers share the card fields: build history, board-sync rule R3, the archive, the Copy prompt button; one missed reader breaks a flow)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-perf-boardsize1 in data/board.json, then section 3.1 of claude/perf-audit.md (the measured evidence from the audit perfaudit1; do not audit again, only re-measure what you change with python3 -I claude/perf-audit-measure.py). Your first push is the commit board: start c-perf-boardsize1. Card c-perf-boardcheck1 must be Done first (both change the board tools); if it is not, write the history line \"ended without shipping\" saying so and stop. Evidence: data/board.json is 1,045,685 bytes on main, 2,891 under 1 MiB (1,048,576), the size above which the GitHub contents API returns an empty content (the 2026-11-20 outage, bigboard1; the page then needs a second read through git/blobs). Done cards are 178 of 316 cards and 647 KB of the 895 KB the cards take (prompt 387 KB and history 230 KB are the largest fields). board.html reads the board every 60 seconds while open (setInterval(reload, 60000) and visibilitychange), 1.42 MB a read, about 85 MB an hour per open page. Done cards move to data/board-archive.json when they are more than 2 days old and no open card names them (DAYS = 2 in tools/board_archive.py, run by board_sync.py R13; CLAUDE.md says 7 days, which is stale), so the file swings between about 0.92 MB just after an archive pass and 1.1 MB before one; the board's sessions list is a second 144 KB, 14 percent of the file. Do, one change at a time. (1) First list every reader of a Done card's prompt, history and steps (grep board.html, tools/build_history.py, tools/board_sync.py R3, tools/board_archive.py, tools/board_check.py --push, tools/night) and write the list into this card's history. (2) Find what writes the sessions list and which of its entries anything still reads, and trim the rest if that is safe (say what you kept). (3) When board_sync.py marks a card Done, replace its bulky fields with a stub that keeps what those readers need (id, tag, title, lane, theme, done, after, blocks, answer, note and the history lines a build or tag lookup reads); say exactly which fields are kept. Never hand-edit data/board-archive.json. (4) In board.html store the ETag of the board read and send If-None-Match, so an unchanged board is a 304; keep the blob fallback for an empty content. Prove with python3 tools/board_big_test.py, python3 tools/board_archive_test.py, python3 tools/board_test.py /tmp/board, python3 tools/board_sync_test.py, python3 tools/board_check.py; data/board.json under 600,000 bytes; every stubbed or archived tag still resolves under board_check.py --push; and a read with If-None-Match returns 304 (show it with gh api -i). Write the file with json.dumps(board, indent=1, ensure_ascii=False) plus a newline: that reproduces the file byte for byte. Game saves are not touched. Expected: about 0.92 to 1.1 MB now to about 0.45 MB, or about 0.3 MB with the sessions list trimmed (estimates). Finish: write the docs/CHANGES.md heading \"## perfboardsize1 (date): one plain line\" first, run python3 tools/board_check.py, then python3 tools/ship.py perfboardsize1 (one push). Run the tests of what you touched plus what bump_tags.py runs; say in your reply whether the full game test ran or was skipped under the rule for pushes that change only tools, workflows, docs and the board. Write the measured before and after numbers into this card's history. Do not start the Load time work (voice audio as mp3 files, a loading bar, sprite loading per member): the standing rule in CLAUDE.md holds it until Tom names it. Change one thing at a time and prove each (the rule \"Fix a miss with the smallest change\"). Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "waiting_on": "claude"
+  },
+  {
+   "id": "c-perf-artbake2",
+   "tag": "perfartbake2",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Tools",
+   "title": "Art bake: survive overlapping pushes and cancelled runs",
+   "next": "Waits for the card Art bake: shallow checkout, poll instead of sleeping (c-perf-artbake1). Then it first proves whether a cancelled art-bake run can lose a picture, and fixes that and the rebase conflict that lost a bake on 2026-12-02.",
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Made by perfaudit1 (claude/perf-audit.md section 3.2). Rank 7: reliability. One bake was lost to a cache tag conflict on 2026-12-02 and the effect of cancelled runs on plain pictures is unproved; this card starts with the test that decides it."
+    }
+   ],
+   "after": "nothing for Tom: end",
+   "night": false,
+   "prompt": {
+    "what": "Proves with a test whether a plain bake picture is lost when GitHub cancels its art-bake run, then makes the job catch up and resolve cache tag conflicts the way ship.py does.",
+    "before": [
+     "Nothing to do first. It moves to Up next by itself when c-perf-artbake1 ships; then open a NEW conversation in the Little Elsewhere Project, choose Claude Sonnet 5.5 and set effort to high, then paste the prompt."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the cause is unproved; the first step is a test that decides it)",
+    "effort": "high (cache tags, the bake range and concurrency all touch each other; a wrong catch-up bakes the wrong thing)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-perf-artbake2 in data/board.json, then section 3.2 (causes 3 and 4) of claude/perf-audit.md (the measured evidence from the audit perfaudit1; do not audit again, only re-measure what you change with python3 -I claude/perf-audit-measure.py). Your first push is the commit board: start c-perf-artbake2. Card c-perf-artbake1 must be Done first (the same workflow file and art_bake.py); if it is not, write the history line \"ended without shipping\" saying so and stop. Evidence: 3 of 23 non-cancelled art-bake runs failed at \"Commit and push\" with CONFLICT (content): Merge conflict in index.html (cache tags), retried identically three times (run 46930152923, 2026-12-02 16:57, 5 minutes after it started); a bake that fails this way is lost until someone re-runs it by hand. tools/ship.py already resolves these files (take upstream for index.html, engine/main.js and data/build-history.js, then bump again); art-bake does not. 77 of the last 100 art-bake runs were cancelled: GitHub keeps one waiting run per concurrency group, and tools/art-library/art_bake.py chooses its files with git diff --name-only (the push's before commit) HEAD; only clips and stage pictures have a catch-up pass (stale_clips, stale_stage). Whether a plain bake picture whose run was cancelled is lost is NOT proved. Do, in this order. (1) Write a test in a temp repo (patterned on tools/ship_test.py) with two overlapping pushes, each adding one approved plain bake picture, where only the second run happens: does the second run's file list include the first push's picture? Write the answer on the card as a plain yes or no with the output. (2) If it is lost, add a catch-up pass for plain bake pictures like stale_clips and stale_stage (an approved entry whose baked output is missing or older than its source, using the stamp the other passes use), and prove it with the same test. (3) Replace the three identical retries in \"Commit and push\" with a bounded loop that fetches main, resolves the known cache tag files the way ship.py does (take upstream, bump the tags again) and pushes; prove with a test where two bake commits conflict on index.html and both baked pictures end up in main with consistent tags (python3 tools/tag_check.py passes). Run python3 tools/art-library/bake_test.py, your new tests, python3 tools/ship_test.py, python3 tools/tag_check.py, python3 tools/workflow_check_test.py. Do not change concurrency (one waiting run per group is intended). Risk: cache tags and the service worker (sw.js, SW_VER); tools/sw_test.py and tools/buildlog_test.py guard them, run them. Finish: write the docs/CHANGES.md heading \"## perfartbake2 (date): one plain line\" first, run python3 tools/board_check.py, then python3 tools/ship.py perfartbake2 (one push). Run the tests of what you touched plus what bump_tags.py runs; say in your reply whether the full game test ran or was skipped under the rule for pushes that change only tools, workflows, docs and the board. Write the measured before and after numbers into this card's history. Do not start the Load time work (voice audio as mp3 files, a loading bar, sprite loading per member): the standing rule in CLAUDE.md holds it until Tom names it. Change one thing at a time and prove each (the rule \"Fix a miss with the smallest change\"). Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "waiting_on": "claude"
+  },
+  {
+   "id": "c-perf-nighttriage1",
+   "tag": "perfnighttriage1",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Project Ops",
+   "title": "Night tests: sort the 25 failing rows",
+   "next": "Waits for the card Night tests: finish under the cap and write the result (c-perf-nightfix1). Then it sorts every failing night row into a stale test it updates, a missing install, or a real regression with its own fix card.",
+   "blocks": [
+    "c-perf-testselect1"
+   ],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Made by perfaudit1 (claude/perf-audit.md section 3.5). Rank 8: with at least 25 rows failing every night, a new failure is invisible; each row has to pass or be a card."
+    }
+   ],
+   "after": "nothing for Tom: c-perf-testselect1",
+   "night": false,
+   "prompt": {
+    "what": "Reads the first full night result and, for each failing row, fixes a stale test, adds a missing dependency, or files a fix card for a real regression. Never silences a row.",
+    "before": [
+     "Nothing to do first. It moves to Up next by itself when c-perf-nightfix1 ships; then open a NEW conversation in the Little Elsewhere Project, choose Claude Sonnet 5.5 and set effort to high, then paste the prompt."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: each failure has its own cause to find)",
+    "effort": "high (about 25 separate causes to work out; one session can hold them, nothing is written to follow)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-perf-nighttriage1 in data/board.json, then section 3.5 of claude/perf-audit.md (the measured evidence from the audit perfaudit1; do not audit again, only re-measure what you change with python3 -I claude/perf-audit-measure.py). Your first push is the commit board: start c-perf-nighttriage1. Card c-perf-nightfix1 must be Done first and a night result must be on branch night (the file its history line names); if either is missing, write the history line \"ended without shipping\" saying so and stop. Evidence so far (g1 and g5 only; the other four groups were not read): at least 25 rows fail, 25 of 39 logged rows. Examples: stale tests behind the parts flow (KeyError: 'parts' in movebench_spec_test, AttributeError in movebench_apply_test, \"the page asks for the word settings.about_ ... has none\"), ModuleNotFoundError: No module named cv2 (installed by c-perf-nightfix1), and ch3_b3_test and ch5_b3_test hitting their 1,200 second limit twice. Do: read the full result of all six groups, then for EACH failing row choose exactly one and write it in a table on this card's history: (a) a stale test: update it to the current format and keep what it asserted; (b) a missing dependency: add it to the night job; (c) a real regression: do not fix it here, create a Claude fix card (lane claude, tag, full prompt, model and effort by claude/handoff-rules.md) that names the row, the output and the commits since it last passed, and set the row's known_fail in tools/night/tests.json to a reason that names that card; (d) a row whose limit is simply too low: raise the limit with the measured seconds as the reason. Never delete a row or loosen an assertion without writing what coverage was given up and why. Run each fixed row locally, python3 tools/night/manifest_check.py and python3 tools/night/night_test.py. End state on the card: a count of rows fixed, rows known_fail with their cards, and rows unchanged; the next night's result should show only the known_fail rows failing. Do not start a night run for real; the next scheduled night is the proof. Finish: write the docs/CHANGES.md heading \"## perfnighttriage1 (date): one plain line\" first, run python3 tools/board_check.py, then python3 tools/ship.py perfnighttriage1 (one push). Run the tests of what you touched plus what bump_tags.py runs; say in your reply whether the full game test ran or was skipped under the rule for pushes that change only tools, workflows, docs and the board. Write the measured before and after numbers into this card's history. Do not start the Load time work (voice audio as mp3 files, a loading bar, sprite loading per member): the standing rule in CLAUDE.md holds it until Tom names it. Change one thing at a time and prove each (the rule \"Fix a miss with the smallest change\"). Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "waiting_on": "claude"
+  },
+  {
+   "id": "c-perf-testselect1",
+   "tag": "perftestselect1",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Project Ops",
+   "title": "Run only the tests a change can break",
+   "next": "Waits for two cards: Night tests: finish under the cap and write the result (c-perf-nightfix1) and Night tests: sort the 25 failing rows (c-perf-nighttriage1). Then it measures what releases spend on tests and builds a tool that names the tests a change can break.",
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Made by perfaudit1 (claude/perf-audit.md section 3.5). Rank 9: the largest and least certain saving; it starts by measuring what the audit could not."
+    }
+   ],
+   "after": "nothing for Tom: end",
+   "night": false,
+   "prompt": {
+    "what": "Measures time spent on tests per release, then writes a tool that maps changed files to the tests that can fail, and proposes the rule wording. It does not edit CLAUDE.md.",
+    "before": [
+     "Nothing to do first. It moves to Up next by itself when c-perf-nightfix1 and c-perf-nighttriage1 have both shipped; then open a NEW conversation in the Little Elsewhere Project, choose Claude Sonnet 5.5 and set effort to high, then paste the prompt."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: nothing written to follow; the mapping has to be designed and checked against real commits)",
+    "effort": "high (a large and uncertain design that one session can hold; the night suite is the safety net that makes it safe)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-perf-testselect1 in data/board.json, then section 3.5 of claude/perf-audit.md (the measured evidence from the audit perfaudit1; do not audit again, only re-measure what you change with python3 -I claude/perf-audit-measure.py). Your first push is the commit board: start c-perf-testselect1. Cards c-perf-nightfix1 and c-perf-nighttriage1 must both be Done, because the nightly full suite is the safety net for skipping tests during a release; if either is not Done, write the history line \"ended without shipping\" saying so and stop. Evidence and gap: the night manifest declares 839 minutes over 302 rows (tools/night/tests.json); b3_test alone is declared 70 minutes; ch12_b3_test took 3,430 s and ch15_b3_test 2,787 s on 2026-12-04. The audit could NOT measure how long sessions spend on tests per release (no session logs in the repo). Tom's complaint (2026-12-04): \"the overhead of full end to end testing every release\". The existing narrow version of this idea is the CLAUDE.md rule that Battle Guide pushes skip the full game test. Do, in this order, one push each if you like. (1) MEASURE: from docs/CHANGES.md headings, board history lines and claude/ notes of the last 30 builds, estimate the minutes each release spent on tests and which tests they ran; write the table into claude/perf-testselect.md. (2) DESIGN: a tool, tools/tests_for.py, that reads changed paths (git diff names) and prints the commands of the tests that can fail, from a path to tests map kept beside tools/night/tests.json (a paths list per row, or derived from imports; pick one and say why); python3 tools/smoke.py always runs. (3) CHECK AGAINST HISTORY: for the last 30 commits that changed game files, list which tests the tool selects and compare with the night results and the CHANGES notes: show any commit where a test that later failed would not have been selected. The tool must select everything when it cannot map a path. Do NOT edit CLAUDE.md or handoff-rules.md: write the proposed standing rule (words, scope, what always runs) into claude/perf-testselect.md and create ONE Tom decide card (id t-perf-testselect-rule, ask decide, first choice yours and ending \"(Recommended)\", one leads line each, it blocks no Claude card so mark fyi true unless you make a card that applies the rule) in the same push, then set this card's after to that Tom card id. Run python3 tools/night/manifest_check.py and python3 tools/board_check.py; add a test for tests_for.py. Expected saving: tens of minutes per release (an estimate; the measurement in step 1 replaces it). Finish: write the docs/CHANGES.md heading \"## perftestselect1 (date): one plain line\" first, run python3 tools/board_check.py, then python3 tools/ship.py perftestselect1 (one push). Run the tests of what you touched plus what bump_tags.py runs; say in your reply whether the full game test ran or was skipped under the rule for pushes that change only tools, workflows, docs and the board. Write the measured before and after numbers into this card's history. Do not start the Load time work (voice audio as mp3 files, a loading bar, sprite loading per member): the standing rule in CLAUDE.md holds it until Tom names it. Change one thing at a time and prove each (the rule \"Fix a miss with the smallest change\"). Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "waiting_on": "claude"
+  },
+  {
+   "id": "c-perf-artraw1",
+   "tag": "perfartraw1",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Project Ops",
+   "title": "Stored-only pictures in art/raw: carry out Tom's answer",
+   "next": "Waits for your answer on the card Decide on stored-only pictures in art/raw (t-perf-artraw-decide). Then it carries out that answer; if you leave art/raw alone it only writes the answer down.",
+   "blocks": [],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Made by perfaudit1 (claude/perf-audit.md sections 4 and 5). Rank 10: the saving is by Tom's answer; it waits on card t-perf-artraw-decide."
+    }
+   ],
+   "after": "nothing for Tom: end",
+   "night": false,
+   "prompt": {
+    "what": "Carries out Tom's answer on the 2.59 GB art/raw folder: nothing, or moving pictures that no bake, clip or stage uses to a branch, with a list so nothing is lost.",
+    "before": [
+     "Nothing to do first. It moves to Up next by itself when you answer the card t-perf-artraw-decide; then open a NEW conversation in the Little Elsewhere Project, choose Claude Sonnet 5.5 and set effort to high, then paste the prompt."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the file lists and every reader of art/raw must be worked out first)",
+    "effort": "high (if the answer moves files: the Art Library page, art_bake.py and artgen.py all read art/raw, and one missed reader breaks the Library)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md and card c-perf-artraw1 in data/board.json, then sections 4 (findings 4 and 5) and 5 of claude/perf-audit.md (the measured evidence from the audit perfaudit1; do not audit again, only re-measure what you change with python3 -I claude/perf-audit-measure.py). Your first push is the commit board: start c-perf-artraw1. Read the answer on card t-perf-artraw-decide in data/board.json (its answer and note fields, and the history line of this card); if that card has no answer, write the history line \"ended without shipping\" saying so and stop. Evidence: art/raw is 2.59 GB of a 3.7 GB working tree (a depth 1 clone is 3.5 GB; GitHub reports 12.2 GB in all). 1,278 MB (1,401 files, 1,020 entries) is approved but stored only: no bake, clip or stage uses it. A further 1,084 MB is named by no entry version in data/art-prompts.json. CLAUDE.md says approved sources in art/raw stay because the Art Library reads them. Do by the answer. If the answer is to leave art/raw as it is: change nothing, add the answer and the two sizes to claude/perf-audit.md section 5, write the docs/CHANGES.md heading and push the board only. If the answer is to move pictures (the two sizes are named in the choices): (1) re-derive the lists exactly the way the audit did, from data/art-prompts.json against art/raw, and write both lists with sizes into claude/perf-artraw-lists.md; (2) find EVERY reader of art/raw (grep art.html, tools/art-library, tools/sprite-bake, tools/clip-bake, tools/guidegen, tools/movebench, the board and the workflows) and say what each does when a file is missing; (3) create the branch art-archive from main, add the moved files to it in one commit, check the count and a hash of every file there, and only then remove them from main in a second commit; (4) keep a list file on main (data/art-archive-index.json: entry, version, path on the branch) and make every reader that can meet a moved file use the branch copy or skip it cleanly; the Art Library must still open and show those entries. Never rewrite history and never delete a file before the branch copy is checked. Run python3 tools/art-library/artgen_test.py, bake_test.py, python3 tools/art_library_test.py if it exists, python3 tools/tag_check.py and the Art Library page test you find; open art.html in a browser test and look at it. The history stays in git, so this can be undone by moving the files back from the branch. Finish: write the docs/CHANGES.md heading \"## perfartraw1 (date): one plain line\" first, run python3 tools/board_check.py, then python3 tools/ship.py perfartraw1 (one push). Run the tests of what you touched plus what bump_tags.py runs; say in your reply whether the full game test ran or was skipped under the rule for pushes that change only tools, workflows, docs and the board. Write the measured before and after numbers into this card's history. Do not start the Load time work (voice audio as mp3 files, a loading bar, sprite loading per member): the standing rule in CLAUDE.md holds it until Tom names it. Change one thing at a time and prove each (the rule \"Fix a miss with the smallest change\"). Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "waiting_on": "tom"
+  },
+  {
+   "id": "t-perf-artraw-decide",
+   "title": "Decide on stored-only pictures in art/raw",
+   "theme": "Project Ops",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "next": "Fact: the folder art/raw holds 2.59 GB of the pictures you approved and generated. 1,278 MB of that (1,401 files) is approved pictures that nothing in the game uses, and another 1,084 MB is pictures that no picture entry names. They cost nothing while you play; they only make a fresh copy of the repo (what each Claude session downloads) about 3.5 GB. Recommendation: leave them, because the art-bake and board-sync fixes already remove the waits that you feel. Tap one answer below. Your answer starts the card c-perf-artraw1, which carries it out (for the first answer it only writes it down).",
+   "choices": [
+    "Leave art/raw as it is for now (Recommended)",
+    "Move only the 1,084 MB no entry names to a branch",
+    "Move all 2,362 MB of stored-only and unnamed pictures to a branch"
+   ],
+   "leads": [
+    "Card c-perf-artraw1 changes no picture and no file in the game. It writes your answer and the two sizes into the audit report and closes. Nothing can break.",
+    "Card c-perf-artraw1 first lists every file, finds every page and tool that reads art/raw, then moves the 1,084 MB to a branch called art-archive and keeps a list on main. The files stay in git history and on the branch, so they can be moved back. The Art Library is opened and checked before it ships.",
+    "Same steps as the second answer for 2,362 MB. A fresh copy of the repo gets about 2.4 GB smaller, but the Art Library has the most entries to check, so it is the larger change. The files stay on the branch and in history."
+   ],
+   "blocks": [
+    "c-perf-artraw1"
+   ],
+   "created": "2026-12-04",
+   "changed": "2026-12-04",
+   "history": [
+    {
+     "d": "2026-12-04",
+     "t": "Made by perfaudit1 (claude/perf-audit.md sections 4 and 5). The only decision from the performance audit that cannot be undone cheaply. The numbers are measured from data/art-prompts.json against art/raw."
+    }
+   ]
   }
  ],
  "sessions": [
