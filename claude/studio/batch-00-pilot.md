@@ -347,6 +347,11 @@ Tom (20:31), on preview 3: "i think it should slide until it hits the enemies th
 - In the engine this is a `cross` along the floor lane with `stop` at the target, then a turn about the bag's front bottom corner. If the stage has no turn about a corner, the wiring session adds one (one new step, no change to the move's rules). Nothing is stuck on the monster's body: the bag moves on the ground line and falls over the monster's spot.
 - Preview 4 sent to Tom (`bagbash-preview-4.mp4`, a wider stage so the slide reads). The clips and the matte message are unchanged.
 
+Tom (20:35): "the luggage gets slightly lighter after it falls, can you lighten it before it falls. and it should always overlap Tom, right now his hands appear above it when they should be behind (z dimension I mean)". Changed, free:
+- The bag picture is lightened 18 percent toward white everywhere but the yellow tag (shell average 100, 88, 82 before; 128, 118, 113 after), so it has the lighter look from the start: `art/raw/stage/studio-carryon-heavy-t2.png` (transparent; t1 kept). This is the move's stage object.
+- Drawing order: the bag is drawn in front of Tom the whole time, so his palms are behind it at the brace (his forward fingertips at x 152 sit 20 px behind its back edge at x 172).
+- Preview 5 sent to Tom (`bagbash-preview-5.mp4`). The clips and the matte message are unchanged.
+
 Reply 6: (waiting)
 
 

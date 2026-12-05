@@ -2,6 +2,10 @@
 
 Card c-studioapi1 (rescue session). Tom's one tap on t-studioparity1 made the pilot's shove clip through the API. I extracted frames from both it and the chat's clip: same 768x1344, 24 fps, 56 frames; feet stay planted; first frame is A2 and last is B; mouth closed, hands empty. The API shove starts about a quarter second earlier and its chest badge hides once he turns; neither changes the move. `claude/animation-studio.md` section 7 now makes the API the route (the fal chat is a fallback only) with a dated line in section 11, and the batch 1 card c-studiobatch1 uses the board buttons. Docs and board only: the full game test was skipped under the Battle Guide rule. Nothing paid by this session.
 
+## studiopilot1m (2026-12-04): the pilot's bag is lighter and always in front of Tom
+
+Raw source and docs only (full test skipped). Tom: lighten the bag before it falls, and it should always overlap Tom. The HEAVY bag picture is lightened 18 percent except the tag (art/raw/stage/studio-carryon-heavy-t2.png), and the plan draws it in front of Tom, so his hands are behind it. Record: claude/studio/batch-00-pilot.md.
+
 ## studiopilot1l (2026-12-04): the pilot's bag slides along the floor and tumbles when it hits
 
 Docs only, nothing paid (full test skipped). Tom: "it should slide until it hits the enemies then the tumble begins". The plan: the giant bag slides on its wheels from Tom's hands to the monster (hit at 1.30 s), then tips over its front corner onto the monster and fades. Record: claude/studio/batch-00-pilot.md.
