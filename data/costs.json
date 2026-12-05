@@ -1993,6 +1993,15 @@
    "source": "studio-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/47486275343",
    "at": "2026-12-05T05:59:29Z",
    "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47486275343"
+  },
+  {
+   "service": "fal",
+   "date": "2026-12-04",
+   "amount": 0.36,
+   "what": "Animation Studio pictures (batch batch-01: jobs 17, 18, 19, 20, 21, 22, 23, 24, 25) made by the studio-gen Action. A booked estimate: fal reports no charge.",
+   "source": "studio-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/47489379129",
+   "at": "2026-12-05T06:35:26Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47489379129"
   }
  ],
  "balances": [
