@@ -2,6 +2,10 @@
 
 Card c-studioapi1 (rescue session). Tom's one tap on t-studioparity1 made the pilot's shove clip through the API. I extracted frames from both it and the chat's clip: same 768x1344, 24 fps, 56 frames; feet stay planted; first frame is A2 and last is B; mouth closed, hands empty. The API shove starts about a quarter second earlier and its chest badge hides once he turns; neither changes the move. `claude/animation-studio.md` section 7 now makes the API the route (the fal chat is a fallback only) with a dated line in section 11, and the batch 1 card c-studiobatch1 uses the board buttons. Docs and board only: the full game test was skipped under the Battle Guide rule. Nothing paid by this session.
 
+## studiopilot1l (2026-12-04): the pilot's bag slides along the floor and tumbles when it hits
+
+Docs only, nothing paid (full test skipped). Tom: "it should slide until it hits the enemies then the tumble begins". The plan: the giant bag slides on its wheels from Tom's hands to the monster (hit at 1.30 s), then tips over its front corner onto the monster and fades. Record: claude/studio/batch-00-pilot.md.
+
 ## studioapi1a (2026-12-04): the Animation Studio can run its fal steps itself from one board button, and the first thing it will run is a 16 cent parity replay of one pilot clip
 
 Card c-studioapi1 (Tom 12-04: "what about the workflow and all the research we did? this process is still onerous"). Built and tested, nothing paid and nothing run for real: the paid parity run is Tom's tap on the new card t-studioparity1. This is part a of the card; the rest (section 7 of the studio file, the batch 1 card) waits on what the parity replay shows.

@@ -341,6 +341,12 @@ Tom (20:24), on preview 2: "his hands never touch the luggage. how can we fix th
 - At 3x the bag picture (169 by 309 px) is enlarged; Tom is drawn at about a third of his frame on the phone, so the bag shows near its own pixel size. If it reads soft in the game, a larger bag picture is one picture edit.
 - Preview 3 sent to Tom (`bagbash-preview-3.mp4`). The clips and the matte message are unchanged.
 
+Tom (20:31), on preview 3: "i think it should slide until it hits the enemies then the tumble begins". Changed in the plan, free:
+- From the release (shove t2 frame 17, 0.82 s) the bag slides upright on its wheels along the floor line, slowing a little but still fast when it arrives; its leading edge stops at the monster's near edge at 1.30 (the hit: freeze, knock, `thud`, the bigger shake).
+- Then it tumbles forward over its front bottom corner onto the monster: 95 degrees in 0.40 s, speeding up as it falls, a second smaller shake when it lands flat (about 1.66), then it fades by 2.10.
+- In the engine this is a `cross` along the floor lane with `stop` at the target, then a turn about the bag's front bottom corner. If the stage has no turn about a corner, the wiring session adds one (one new step, no change to the move's rules). Nothing is stuck on the monster's body: the bag moves on the ground line and falls over the monster's spot.
+- Preview 4 sent to Tom (`bagbash-preview-4.mp4`, a wider stage so the slide reads). The clips and the matte message are unchanged.
+
 Reply 6: (waiting)
 
 
