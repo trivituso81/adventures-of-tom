@@ -16706,7 +16706,7 @@
    "id": "c-fix-bccplay",
    "tag": "fix-bccplay",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "fix": true,
    "theme": "Game Shell",
    "title": "Fix: Judge the new Builds screen on your phone",
@@ -16728,7 +16728,7 @@
     }
    ],
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukDt6FeYnjpZQEHrumn",
     "opening": "Something is wrong on t-bccplay"
    },
    "history": [
@@ -16746,6 +16746,10 @@
      "d": "2026-12-04",
      "t": "Auto-start: Tom reported a problem, so this fix starts by itself.",
      "at": "2026-12-05T06:18:27.298Z"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Started by START on Claude Sonnet 5.5, effort medium."
     }
    ],
    "prompt": {
@@ -16759,7 +16763,7 @@
    },
    "after": "t-bccplay",
    "auto": true,
-   "start": true
+   "started_at": "2026-12-05T06:18:41+00:00"
   }
  ],
  "sessions": [
@@ -23066,8 +23070,8 @@
    "takes/20261205T061728-mlw/state.json"
   ]
  },
- "synced": "16d934ba8be624e3ce32660696372dce5c84cc10",
- "synced_at": "2026-12-05T06:18:06+00:00",
+ "synced": "eea2e26edaf6287bffbe45e37b433f359cd4d1e8",
+ "synced_at": "2026-12-05T06:18:42+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
