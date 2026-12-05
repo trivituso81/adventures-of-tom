@@ -16223,6 +16223,19 @@
    ]
   },
   {
+   "url": "https://claude.ai/code/session_01RXeukCiupgWdvm6ZRHvL5F",
+   "title": "Install the new standard battle clips for all characters",
+   "first": "2026-12-04T21:14:27-08:00",
+   "last": "2026-12-04T21:43:07-08:00",
+   "tags": [
+    "stdposes11d",
+    "stdposes11e"
+   ],
+   "cards": [
+    "c-stdposes11"
+   ]
+  },
+  {
    "url": "https://claude.ai/code/session_01RXeukFU1DCjVqxrmY6jtLz",
    "title": "Battle v12.1 Stage E: Bonds, Combo Attack, riders and auras",
    "first": "2026-12-04T18:18:55-08:00",
@@ -16232,18 +16245,6 @@
    ],
    "cards": [
     "c-v12bonds"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCiupgWdvm6ZRHvL5F",
-   "title": "Install the new standard battle clips for all characters",
-   "first": "2026-12-04T21:14:27-08:00",
-   "last": "2026-12-04T21:40:05-08:00",
-   "tags": [
-    "stdposes11d"
-   ],
-   "cards": [
-    "c-stdposes11"
    ]
   },
   {
@@ -22485,8 +22486,8 @@
    "takes/20261205T043545-ikm/state.json"
   ]
  },
- "synced": "b41306495920406e054efd94428db5655b1722df",
- "synced_at": "2026-12-05T05:42:12+00:00",
+ "synced": "573faf93a753a19217843a6051a694227759a0b4",
+ "synced_at": "2026-12-05T05:43:22+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
