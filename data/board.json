@@ -13391,6 +13391,10 @@
     {
      "d": "2026-12-05",
      "t": "Tom (with a screen recording): \"Tom was like his animation was like spazzing out\". Not reproduced in a test fight; Tom's own clips were not touched. Found and fixed (stdposes11f): six clips pointed at an old cache address for their picture sheet."
+    },
+    {
+     "at": "2026-12-05T06:10:00Z",
+     "what": "stdposes11g: Tom: \"deedee's breathing animation is too fast - she is blinking constantly and almost heaving. graces eye blink is too slow and frequent but her breathing is good.\" Deedee idle slowed to 0.55x; Grace idle cut to frames 0-34 forward and back (no head dip)."
     }
    ],
    "prompt": {
@@ -14109,7 +14113,7 @@
    "title": "Look at the new standard clips in a fight",
    "ask": "play",
    "where": "phone",
-   "next": "Open ADMIN > BATTLE GUIDE > Animations, pick Tom, and play Idle, Run, Hit, Dodge, Guard, Knocked out and Victory in the preview. Then start a test fight and look at the feet (no beige patch) and the height next to Tom. Repeat for Justin and Olivia (their sizes changed) and one more person. Tap All good, or Something is wrong and name the person and state. Also look at Amy, Rose, Olivia, Grace, Deedee and TNB again: their clips were replaced (build stdposes11d), and TNB's Defend has the new clean hair. If Tom's figure still blinks or jumps in a fight after RELOAD (build stdposes11f or later), tap Something is wrong and say which screen and whose turn it is.",
+   "next": "Open ADMIN > BATTLE GUIDE > Animations, pick Tom, and play Idle, Run, Hit, Dodge, Guard, Knocked out and Victory in the preview. Then start a test fight and look at the feet (no beige patch) and the height next to Tom. Repeat for Justin and Olivia (their sizes changed) and one more person. Tap All good, or Something is wrong and name the person and state. Also look at Amy, Rose, Olivia, Grace, Deedee and TNB again: their clips were replaced (build stdposes11d), and TNB's Defend has the new clean hair. If Tom's figure still blinks or jumps in a fight after RELOAD (build stdposes11f or later), tap Something is wrong and say which screen and whose turn it is. Also look at Deedee and Grace idle again: Deedee should breathe calmly with slow blinks; Grace should breathe as before with no slow head dip.",
    "steps": [
     "Open ADMIN > BATTLE GUIDE > Animations > Tom and play each of the seven standard poses in the preview.",
     "Start a test fight (ADMIN > BATTLE LAB) and look at everyone's feet and height next to Tom.",
