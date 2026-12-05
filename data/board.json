@@ -58,6 +58,37 @@
  ],
  "cards": [
   {
+   "id": "c-turnhalo1",
+   "tag": "turnhalo1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "title": "Battle: Tom's gold halo under the acting member",
+   "next": "Building: Tom's new gold halo replaces the old one under the member whose turn it is, drawn on the floor under every character (the old one was a top layer over them).",
+   "created": "2026-12-05",
+   "changed": "2026-12-05",
+   "blocks": [],
+   "prompt": {
+    "what": "Swap the turn halo for Tom's picture and draw it under the characters.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: steps not written)",
+    "effort": "medium (the piece is small)",
+    "text": "Read CLAUDE.md, then card c-turnhalo1 in data/board.json, engine/b3-radial.js and b3Draw in engine/b3-play.js. Finish the halo, run tools/radial_test.py and tools/smoke.py, ship turnhalo1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "\"use this for the active characters turn instead of the halo you currently have\""
+   },
+   "history": [
+    {
+     "d": "2026-12-05",
+     "t": "Tom (chat, 14:06, with a gold halo picture): use this for the active characters turn instead of the halo you currently have. also all characters should overlay the hero - you incorrectly currently have it as a top layer"
+    }
+   ]
+  },
+  {
    "id": "c-radialmenu5",
    "tag": "radialmenu5",
    "lane": "claude",
