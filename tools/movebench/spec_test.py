@@ -144,7 +144,7 @@ else:
             elif not nohit and hs and abs(min(0.5,hs/24)-hold)>0.0011: fail('%s: hit stop %s frames but the game holds %s s'%(aid,hs,hold)); bad+=1
             fired=collections.Counter(s['do'] for s in g['stage'])
             if fired:
-                st=st0; spec=collections.Counter(s['do'] for s in (st.get('steps') or [])+((st.get('setpiece') or {}).get('steps') or []))
+                st=st0; spec=collections.Counter(s['do'] for s in (st.get('steps') or [])+((st.get('setpiece') or {}).get('steps') or [])+(((L.get('assembly') or {}).get('stage') or {}).get('steps') or []))   # reservecard1: an assembled move's steps live in assembly.stage
                 if any(spec[k]<n for k,n in fired.items()): fail('%s: the game fired stage steps %s that the spec does not hold (%s)'%(aid,dict(fired),dict(spec))); bad+=1
             row=tm0.get('budget')
             if g['run'] and g['run']['budget']!=row: fail('%s: budget %s but the game ran %s'%(aid,row,g['run']['budget'])); bad+=1

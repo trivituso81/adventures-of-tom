@@ -43,7 +43,7 @@ with sync_playwright() as p:
         check('F3 %dx%d: it turns into Final and says it is kept on this device only (no token)' % (w, h), pg.get_attribute('#wbfinal', 'aria-pressed') == 'true' and 'this device only' in pg.inner_text('#wbfinalmsg'), pg.inner_text('#wbfinal'))
         pg.click('#bclose'); pg.wait_for_timeout(600)
         rows = pg.evaluate("[...document.querySelectorAll('.anim.isfinal')].map(e=>e.innerText)")
-        check('F3 %dx%d: the list row carries the FINAL label at once' % (w, h), len(rows) == 1 and 'Lounge Pass Flex' in rows[0] and 'FINAL' in rows[0], rows)
+        check('F3 %dx%d: the list row carries the FINAL label at once' % (w, h), len(rows) == 1 and 'Reserve Card Flex' in rows[0] and 'FINAL' in rows[0], rows)
         pg.reload(); pg.wait_for_selector('.anim', timeout=60000); pg.wait_for_timeout(1200)
         check('F3 %dx%d: and after a reload' % (w, h), pg.evaluate("document.querySelectorAll('.anim.isfinal').length") == 1)
         pg.evaluate("openPlayer('move:lounge_pass_flex')"); pg.wait_for_selector('#wbfinal', timeout=30000); pg.wait_for_timeout(500); pg.click('#wbfinal'); pg.wait_for_timeout(400); pg.click('#bclose'); pg.wait_for_timeout(500)

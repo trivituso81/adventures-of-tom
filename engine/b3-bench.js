@@ -299,7 +299,7 @@ function bnSample() {
     const B=B3P.body[BN.sub],cheer=B3P.cheer||B3P.cheerKey===BN.sub;
     if(B) {
       if(B.kind==='cmove') { const e=B3P.t-B.t0,cd=B.C.dur/1000;
-        if(e<B.T0) { R.rep.runIn=B.T0; R.rep.back=!!B.back; bnSeg('video','run','Runs in','default',t); } else if(e<B.T0+cd+.12) bnSeg('video','cm'+B.C.id,bnClipName(B.C.id),'video',t); else if(B.back) bnSeg('video','home','Runs home','default',t); }
+        if(e<B.T0) { R.rep.runIn=B.T0; R.rep.back=!!B.back; bnSeg('video','run','Runs in','default',t); } else if(e<B.T0+cd+(B.pad!=null?B.pad:.12)) bnSeg('video','cm'+B.C.id,bnClipName(B.C.id),'video',t); else if(B.back) bnSeg('video','home','Runs home','default',t); }
       else if(B.kind==='cs') bnSeg('video','cs'+B.id,bnClipName(B.id),'video',t);
       else if(B.kind==='ko') bnSeg('video','ko','Knocked out','video',t);
       else if(B.kind==='path') bnSeg('video','path','Runs across','default',t);

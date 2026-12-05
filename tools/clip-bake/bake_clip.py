@@ -38,6 +38,10 @@ picture). Frame numbers count the video's own frames from 0.
                   hand is not in the video). lime, white (prankster2b: Backup Lamby, bright white wool; not yet run on a video) and lamby (cozyrosie2: Rose's worn plush Lamby) are known; a new colour is a new rule in erase_thing.
   --detach        F0:F1: (ownclips1) in video frames F0 to F1 anything that is not the person and touches the left or right edge of the picture
                   is painted out before the cut (a stray object a video model drifted in from the side).
+  --key           exact (reservecard1): the video is lossless with a flat background of exactly 255,0,255 and hard edges (Tom's own videos from the
+                  bundle: .mov or .mkv, never H.264). A pixel is background only when it is exactly that colour, so nothing of the person can be taken
+                  for background: soft is the default (a colour key with a tolerance and a rule for floor shadows, which also took the dark purple of
+                  a held card for a shadow and left pinholes in it). tools/movebench/pinhole_test.py checks the result.
   --k             atlas pixels per sprite row (4: the standing figure is fig-rows x 4 pixels tall)
   --stand         VIDEO:F: (nerdstoss1) take the standing outline (height, feet line, middle) from video frame F of ANOTHER video of the same person
                   made from the same start picture, instead of from this clip's first kept frame. For a clip whose first picture is not the
@@ -77,6 +81,20 @@ def key(a):
     spill = np.clip(np.minimum(rgb[..., 0], rgb[..., 2]) - rgb[..., 1] - 12, 0, None) * edge
     rgb[..., 0] -= spill * .9; rgb[..., 2] -= spill * .9
     return np.dstack([np.clip(rgb, 0, 255), alpha * 255]).astype('uint8')
+
+def key_exact(a):
+    """reservecard1: RGBA from an RGB frame whose background is exactly 255,0,255 (lossless source, hard edges). Alpha is 255 for every pixel that is not
+    that colour and 0 for every pixel that is; nothing is eroded, softened or taken for a shadow, so the person has no pinholes. The colour under the
+    transparent pixels is copied from the nearest pixel of the person, so the cut-out's edge does not pick up magenta when the picture is scaled."""
+    a = a.astype(np.uint8)
+    solid = ~((a[..., 0] == 255) & (a[..., 1] == 0) & (a[..., 2] == 255))
+    lab, n = ndi.label(solid)
+    if n > 1:                                   # loose specks go (none in the bundle's videos)
+        sizes = ndi.sum(solid, lab, range(1, n + 1))
+        solid = np.isin(lab, 1 + np.where(sizes >= max(400, sizes.max() * .02))[0])
+    idx = ndi.distance_transform_edt(~solid, return_distances=False, return_indices=True)
+    rgb = a[idx[0], idx[1]]
+    return np.dstack([rgb, solid.astype(np.uint8) * 255])
 
 def erase_thing(a, colour='lime'):
     """throwstage1: an RGB picture with one thrown thing of a known colour painted flat magenta (so key() removes it). The thing is found by its
@@ -217,8 +235,9 @@ def main():
     ap.add_argument('--fig-rows', type=float, required=True); ap.add_argument('--speed', type=float, default=1)
     ap.add_argument('--k', type=int, default=4); ap.add_argument('--fps', type=float, default=30)
     ap.add_argument('--stamp', default=''); ap.add_argument('--tag', default='clip0'); ap.add_argument('--quality', type=int, default=86); ap.add_argument('--sheet', default='')
-    ap.add_argument('--erase', default=''); ap.add_argument('--detach', default=''); ap.add_argument('--stand', default='')
+    ap.add_argument('--key', default='soft', choices=['soft', 'exact']); ap.add_argument('--erase', default=''); ap.add_argument('--detach', default=''); ap.add_argument('--stand', default='')
     A = ap.parse_args()
+    KEY = key_exact if A.key == 'exact' else key
     root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     tmp = tempfile.mkdtemp()
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', A.clip, f'{tmp}/r%04d.png'], check=True)
@@ -245,7 +264,7 @@ def main():
         a = np.asarray(Image.open(files[i]).convert('RGB'))
         if i >= er_from: a = erase_thing(a, er_col)
         if dt[0] <= i <= dt[1]: a = detach_edge_specks(a)
-        return key(a)
+        return KEY(a)
     keyed = [prep(i) for i in picks]
     # The standing pose (first kept frame) sets height, feet line and middle.
     ref = keyed[0]
@@ -253,7 +272,7 @@ def main():
         sv, sf = A.stand.rsplit(':', 1)
         rt = tempfile.mkdtemp()
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sv, '-vf', 'select=eq(n\\,%d)' % int(sf), '-frames:v', '1', f'{rt}/s.png'], check=True)
-        ref = key(np.asarray(Image.open(f'{rt}/s.png').convert('RGB')))
+        ref = KEY(np.asarray(Image.open(f'{rt}/s.png').convert('RGB')))
         if ref.shape != keyed[0].shape: sys.exit('--stand: the two videos are not the same size')
     ys, xs = np.where(ref[..., 3] > 128)
     top, feet, mid = ys.min(), ys.max() + 1, (xs.min() + xs.max() + 1) / 2

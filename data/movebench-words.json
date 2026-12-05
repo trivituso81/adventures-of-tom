@@ -1453,6 +1453,14 @@
     "label": "Over the one acting"
    },
    {
+    "k": "self_feet",
+    "label": "At the feet of the one acting, where he or she stands"
+   },
+   {
+    "k": "stand_feet",
+    "label": "At the feet of the one acting, where he or she strikes"
+   },
+   {
     "k": "target",
     "label": "The monster"
    },

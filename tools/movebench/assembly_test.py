@@ -80,10 +80,10 @@ with sync_playwright() as pw:
     check("Chocolate Sharesies: every clip and picture is baked (Rose's two, Ms. Cathy's toss, the bar, the splat), so the real game plays the assembly (sharesiesbake)", pl['parts'], pl)
     # partsflow4: a speed per part (parts[].speed, engine/b3-clips.js b3cSpeed)
     u = pg.evaluate("""()=>{const C={n:3,ms:[0,100,200],dur:300,frames:[1,2,3]},V=b3cSpeed(C,2),V2=b3cSpeed(C,2),S={standIn:true,dur:300,ms:[0],n:1};
-      return {fast:{ms:V.ms,dur:V.dur},same:V===V2,one:b3cSpeed(C,1)===C,low:b3cSpeed(C,.1)===C,high:b3cSpeed(C,5)===C,stand:b3cSpeed(S,2)===S,keeps:V.frames===C.frames&&V.n===3,slow:b3cSpeed(C,.5).dur,
-        row:(()=>{const s=JSON.parse(JSON.stringify(msLive('%s')));s.assembly.parts[0].speed=9;s.assembly.parts[1].speed=.5;s.assembly.parts[2].speed='x';msSet('%s',s);const R=msAssemblyRow(msLive('%s'));msReset();return R.parts.map(p=>p.speed);})()};}""" % (JOL, JOL, JOL))
-    check('speed: the clip view holds every picture 1/speed as long, shares the pictures, is cached, and a speed of 1, a speed out of 0.25 to 4 or a stand-in gives the clip itself', u['fast'] == {'ms': [0, 50, 100], 'dur': 150} and u['same'] and u['one'] and u['low'] and u['high'] and u['stand'] and u['keeps'] and u['slow'] == 600, u)
-    check('speed: the row reads a part speed from 0.25 to 4 and plays anything else at 1', u['row'] == [1, 0.5, 1, 1], u['row'])
+      return {fast:{ms:V.ms,dur:V.dur},same:V===V2,one:b3cSpeed(C,1)===C,low:b3cSpeed(C,.1)===C,high:b3cSpeed(C,14)===C,stand:b3cSpeed(S,2)===S,keeps:V.frames===C.frames&&V.n===3,slow:b3cSpeed(C,.5).dur,
+        row:(()=>{const s=JSON.parse(JSON.stringify(msLive('%s')));s.assembly.parts[0].speed=20;s.assembly.parts[1].speed=.5;s.assembly.parts[2].speed='x';msSet('%s',s);const R=msAssemblyRow(msLive('%s'));msReset();return R.parts.map(p=>p.speed);})()};}""" % (JOL, JOL, JOL))
+    check('speed: the clip view holds every picture 1/speed as long, shares the pictures, is cached, and a speed of 1, a speed out of 0.25 to 13 (reservecard1: was 4) or a stand-in gives the clip itself', u['fast'] == {'ms': [0, 50, 100], 'dur': 150} and u['same'] and u['one'] and u['low'] and u['high'] and u['stand'] and u['keeps'] and u['slow'] == 600, u)
+    check('speed: the row reads a part speed from 0.25 to 13 and plays anything else at 1', u['row'] == [1, 0.5, 1, 1], u['row'])
     def run_with(speeds):
         return pg.evaluate("""async([id,sp])=>{const s=JSON.parse(JSON.stringify(msLive(id)));s.assembly.parts.forEach(p=>{if(sp[p.id]!=null)p.speed=sp[p.id];});msSet(id,s);const r=await B3BENCH.golden(id);msReset();return r;}""", [JOL, speeds])
     b0 = run_with({}); fast = run_with({'lick': 2}); slow = run_with({'lick': .5})

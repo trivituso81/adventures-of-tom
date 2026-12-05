@@ -63,13 +63,39 @@ function b3cRev(C) {
   const V=Object.assign({},C,{frames:seq.map(i=>C.frames[i]),ms,dur:ms[n-1]+d[seq[n-1]],impact:null,rise:null,lower:null,seq,pmap:seq.slice().reverse(),_tr:null,_rev:null,rev:true});
   return C._rev=V;
 }
-// partsflow4: a part's play speed (parts[].speed of an assembly, 0.25 to 4, 1 is the clip as baked). A view of the clip with every picture held 1/speed as long (the same pictures, so no new
+// partsflow4: a part's play speed (parts[].speed of an assembly, 0.25 to 13, 1 is the clip as baked). A view of the clip with every picture held 1/speed as long (the same pictures, so no new
 // video and no rebake); a speed under .75 holds each picture longer than the 15 a second the part clips are cut at, which the Assemble step says and offers a free recut for (tools/guidegen/recut.py).
+// reservecard1 (Tom's Reserve Card Flex): the top is 13, not 4: the pocket draw plays at 5.8x and its reverse at 12.8x. A part that fast must still show at least 8 pictures a second after the speed
+// (pictures per second of the clip times the speed; B3C_MINPPS), which the move's checks measure (tools/movebench/reservecard_test.py).
+const B3C_SPEEDMAX=13,B3C_MINPPS=8;
 function b3cSpeed(C,s) {
-  if(!C||C.standIn||typeof s!=='number'||!(s>=.25&&s<=4)||s===1) return C;
+  if(!C||C.standIn||typeof s!=='number'||!(s>=.25&&s<=B3C_SPEEDMAX)||s===1) return C;
   const cache=C._sp||(C._sp={}); if(cache[s]) return cache[s];
   const V=Object.assign({},C,{ms:C.ms.map(v=>Math.round(v/s)),dur:Math.max(1,Math.round(C.dur/s)),speed:s,_sp:null,_tr:null,_rev:null});
   return cache[s]=V;
+}
+// reservecard1: lip-sync for a part whose clip is two still pictures, 0 closed mouth and 1 open (Reserve Card Flex: the tagline). Not a video: the game alternates the two pictures every
+// `toggle` seconds (0.10) while the line plays and ends on the closed one. `env` is the loudness of the baked line, computed once at bake (data/lipsync.js, tools/clip-bake/lipsync_env.py): one 0 or 1
+// per 0.05 s, 1 where the voice is loud; the mouth follows it but never changes faster than `toggle`. A line with no baked clip yet (speech synthesis) has no envelope: the mouth opens and
+// closes on the fixed toggle for `sec` seconds. `hold` is how long the part lasts at least (the line's length when that is longer). Returns a view of the clip with the sequence in it
+// (the same pictures, `seq` the picture numbers, `ms` when each shows), cached on the clip. The mouth is closed at the end: the last entry of the sequence is always picture 0.
+function b3cLipSeq(spec,line) {
+  const T=Math.max(.04,spec.toggle||.1),sec=Math.max(T,line&&line.sec||spec.sec||.5),env=line&&Array.isArray(line.env)?line.env:null,step=line&&line.step||.05;
+  const seq=[],ms=[]; let open=false,t=0;
+  const n=Math.ceil(sec/T-1e-6);
+  for(let k=0;k<n;k++) {
+    const at=k*T,e=env?env[Math.min(env.length-1,Math.floor(at/step+1e-6))]:(k%2===0?1:0);   // the fixed toggle starts with the mouth open, as a line starts
+    open=!!e; seq.push(open?1:0); ms.push(Math.round(at*1000));
+  }
+  if(seq.length===0||seq[seq.length-1]!==0) { seq.push(0); ms.push(Math.round(n*T*1000)); }   // ends closed
+  // equal neighbours are one picture held longer (a mouth that stays open is not "toggled")
+  const s2=[],m2=[]; for(let i=0;i<seq.length;i++) if(!s2.length||s2[s2.length-1]!==seq[i]) { s2.push(seq[i]); m2.push(ms[i]); }
+  return {seq:s2,ms:m2,sec:m2[m2.length-1]/1000+T};
+}
+function b3cLip(C,spec,line) {
+  if(!C||C.standIn||C.n<2) return C;
+  const L=b3cLipSeq(spec,line),dur=Math.max(Math.round((spec.hold||0)*1000),Math.round(L.sec*1000)),ms=L.ms.slice();
+  return Object.assign({},C,{n:L.seq.length,ms,frames:L.seq.map(i=>C.frames[i]),dur,seq:L.seq,pmap:null,lip:true,_sp:null,_tr:null,_rev:null,impact:null,rise:null,lower:null});
 }
 // Where a picture number of the clip (a named moment's `pic`, a sound's `at`) is in the clip the game plays: the same number for a clip that was not cut.
 const b3cPos=(C,pic)=>C&&C.pmap?C.pmap[Math.max(0,Math.min(C.pmap.length-1,pic))]:pic;

@@ -27,13 +27,13 @@ with sync_playwright() as pw:
     srv = golden.serve(); br = pw.chromium.launch(**golden.launch_kw()); pg = golden.boot(br, 'http://127.0.0.1:%d' % srv.server_address[1])
     def run(id, patch=None): return pg.evaluate(PROBE, [id, patch])
     runs = {}
-    for id in ('move:kettlebell_swing', 'move:burpee_blitz', 'move:lounge_pass_flex'):
+    for id in ('move:kettlebell_swing', 'move:burpee_blitz', 'move:cartridge_blow'):
         runs[id] = run(id)
     kb = run('move:kettlebell_swing', json.loads(json.dumps(pg.evaluate("(id)=>JSON.parse(JSON.stringify(Object.assign({},msLive(id),{timing:Object.assign({},msLive(id).timing,{approach:'stay'})})))", 'move:kettlebell_swing'))))
     kb_slow = run('move:kettlebell_swing', pg.evaluate("(id)=>JSON.parse(JSON.stringify(Object.assign({},msLive(id),{timing:Object.assign({},msLive(id).timing,{approachSec:1.0,returnSec:1.0,shake:0})})))", 'move:kettlebell_swing'))
-    # stageapproach1: a staged move (Lounge Pass Flex: a video, a mark named swat, a words step at it) honours the spec's approach exactly as a plain clip does
+    # stageapproach1: a staged move (Cartridge Blow: a video, a mark named blow, a words step at it) honours the spec's approach exactly as a plain clip does
     def lounge(t):
-        return run('move:lounge_pass_flex', pg.evaluate("([id,t])=>JSON.parse(JSON.stringify(Object.assign({},msLive(id),{timing:Object.assign({},msLive(id).timing,t)})))", ['move:lounge_pass_flex', t]))
+        return run('move:cartridge_blow', pg.evaluate("([id,t])=>JSON.parse(JSON.stringify(Object.assign({},msLive(id),{timing:Object.assign({},msLive(id).timing,t)})))", ['move:cartridge_blow', t]))
     lp_run = lounge({'approach': 'run'}); lp_stay = lounge({'approach': 'stay'}); lp_slow = lounge({'approach': 'run', 'approachSec': 1.0, 'returnSec': 1.0})
     br.close(); srv.shutdown()
 def stat(r):
@@ -45,25 +45,25 @@ for k, v in runs.items(): check('%s played in the stub fight' % k, 'rows' in v, 
 a = S['move:kettlebell_swing']; hit = 1.05
 check('Kettlebell Swing (shake 6) shakes the field from its hit moment, never past 6 px, and is still within 0.4 s', a['shakeFrom'] is not None and 0.5 < a['shakeFrom'] < 4 and 0 < a['maxShake'] <= 6 and a['shakeTo'] - a['shakeFrom'] <= .4, a)
 check('Burpee Blitz (shake 7) shakes too', S['move:burpee_blitz']['maxShake'] > 0, S['move:burpee_blitz'])
-check('Lounge Pass Flex has no shake in its spec and the field stays still', S['move:lounge_pass_flex']['maxShake'] == 0 and S['move:lounge_pass_flex']['shakeFrom'] is None, S['move:lounge_pass_flex'])
+check('Cartridge Blow has no shake in its spec and the field stays still', S['move:cartridge_blow']['maxShake'] == 0 and S['move:cartridge_blow']['shakeFrom'] is None, S['move:cartridge_blow'])
 check('Kettlebell Swing runs in (approach run): the member leaves home for the monster and is back before the move ends', a['far'] > 60 and a['away'] is not None, a)
 k2 = stat(kb) if 'rows' in kb else {}
 check('with the spec set to stays-in-place the member does not run in (same move, one setting changed)', k2.get('far', 999) < 20, k2)
 k3 = stat(kb_slow) if 'rows' in kb_slow else {}
 check('a longer run-in and return in the spec are what the move plays (1.0 s each; the defaults are .55 s and .5 s) and the move lasts 0.95 s longer', k3 and k3['body']['T0'] == 1.0 and k3['body']['back'] == 1.0 and a['body']['T0'] == .55 and a['body']['back'] == .5 and abs(k3['body']['dur'] - a['body']['dur'] - .95) < 1e-6, (k3.get('body'), a.get('body')))
 check('shake 0 in the spec shakes nothing', k3 and k3['maxShake'] == 0, k3)
-L0 = S['move:lounge_pass_flex']; R0 = runs['move:lounge_pass_flex']
+L0 = S['move:cartridge_blow']; R0 = runs['move:cartridge_blow']
 LR, LS, LW = stat(lp_run), stat(lp_stay), stat(lp_slow)
 near = lambda x, y: x is not None and y is not None and abs(x - y) < .02
-check('Lounge Pass Flex with approach left automatic stays where it stands, as every staged move always played (no run in the body)', L0['far'] < 20 and (R0['body'] or {}).get('T0') == 0, L0)
-check('Lounge Pass Flex with approach set to stays-in-place plays exactly as automatic: same hit, same step time, same body', near(lp_stay['hitAt'], R0['hitAt']) and lp_stay['steps'] == R0['steps'] and LS['far'] < 20, (lp_stay['hitAt'], R0['hitAt']))
-check('Lounge Pass Flex with approach run crosses to the monster (more than 60 px) and comes back, with the default .55 s run in and .5 s return', LR['far'] > 60 and LR['away'] is not None and LR['body']['T0'] == .55 and LR['body']['back'] == .5, LR)
-check('with approach run the swat mark, the hit and the stage step come .55 s later than in place (measured from the video start)', near(lp_run['hitAt'], R0['hitAt'] + .55) and near(lp_run['marks']['swat'], R0['marks']['swat'] + .55) and all(near(a, b + .55) for a, b in zip(lp_run['steps'], R0['steps'])), (lp_run['hitAt'], R0['hitAt'], lp_run['steps'], R0['steps']))
+check('Cartridge Blow with approach left automatic stays where it stands, as every staged move always played (no run in the body)', L0['far'] < 20 and (R0['body'] or {}).get('T0') == 0, L0)
+check('Cartridge Blow with approach set to stays-in-place plays exactly as automatic: same hit, same step time, same body', near(lp_stay['hitAt'], R0['hitAt']) and lp_stay['steps'] == R0['steps'] and LS['far'] < 20, (lp_stay['hitAt'], R0['hitAt']))
+check('Cartridge Blow with approach run crosses to the monster (more than 60 px) and comes back, with the default .55 s run in and .5 s return', LR['far'] > 60 and LR['away'] is not None and LR['body']['T0'] == .55 and LR['body']['back'] == .5, LR)
+check('with approach run the blow mark, the hit and the stage step come .55 s later than in place (measured from the video start)', near(lp_run['hitAt'], R0['hitAt'] + .55) and near(lp_run['marks']['blow'], R0['marks']['blow'] + .55) and all(near(a, b + .55) for a, b in zip(lp_run['steps'], R0['steps'])), (lp_run['hitAt'], R0['hitAt'], lp_run['steps'], R0['steps']))
 check('a 1.0 s run in and 1.0 s return are what the staged move plays, and the hit comes 1.0 s later than in place', LW['body']['T0'] == 1.0 and LW['body']['back'] == 1.0 and near(lp_slow['hitAt'], R0['hitAt'] + 1.0), (LW['body'], lp_slow['hitAt'], R0['hitAt']))
 # the picture: shake and position over time for the three moves and the two changes
 from PIL import Image, ImageDraw
 W, H = 920, 120 * 6 + 20; im = Image.new('RGB', (W, H), '#10201b'); dr = ImageDraw.Draw(im); y = 10
-series = [('Kettlebell Swing (spec: run, shake 6)', runs['move:kettlebell_swing']), ('same, approach set to stay', kb), ('same, run-in 1.0 s, return 1.0 s, shake 0', kb_slow), ('Burpee Blitz (run, shake 7)', runs['move:burpee_blitz']), ('Lounge Pass Flex (no shake, staged, approach automatic)', runs['move:lounge_pass_flex']), ('Lounge Pass Flex, approach run', lp_run)]
+series = [('Kettlebell Swing (spec: run, shake 6)', runs['move:kettlebell_swing']), ('same, approach set to stay', kb), ('same, run-in 1.0 s, return 1.0 s, shake 0', kb_slow), ('Burpee Blitz (run, shake 7)', runs['move:burpee_blitz']), ('Cartridge Blow (no shake, staged, approach automatic)', runs['move:cartridge_blow']), ('Cartridge Blow, approach run', lp_run)]
 for name, r in series:
     dr.text((10, y), name, fill='#d7e7e0'); y0 = y + 16; rows = r['rows']; xs = [q[2] for q in rows]; lo, hi = min(xs), max(xs) + 1
     dr.rectangle((70, y0, W - 20, y0 + 90), outline='#2b4a3f')

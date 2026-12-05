@@ -22,8 +22,22 @@ import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.pa
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'tools', 'shots', 'movebench'); os.makedirs(OUT, exist_ok=True)
+# reservecard1: Lounge Pass Flex became a 7-part assembly, so the sample move of this test (one video, a mark named swat, one Words step at it, the video's own ding) is a stand-in
+# kept in tools/movebench/fixtures/stage-sample-move.json (the old file's body, timing and stage on the tom_cartridge video). The server hands it out under the old id.
+FIXTURE = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures', 'stage-sample-move.json'), encoding='utf-8').read()
+def patched_specs():
+    t = open(os.path.join(ROOT, 'data', 'move-specs.js'), encoding='utf-8').read(); live = json.loads(FIXTURE)['live']
+    row = ' "move:lounge_pass_flex":' + json.dumps(live, ensure_ascii=False, separators=(',', ':'))
+    out, n = re.subn(r'^ "move:lounge_pass_flex":.*?(,?)$', lambda m: row + m.group(1), t, flags=re.M)
+    if n != 1: raise SystemExit('stage_test: the spec row of move:lounge_pass_flex was not found once')
+    return out
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
+    def do_GET(self):
+        p = self.path.split('?')[0]
+        body = patched_specs() if p == '/data/move-specs.js' else FIXTURE if p == '/data/moves/move-lounge-pass-flex.json' else None
+        if body is None: return super().do_GET()
+        b = body.encode('utf-8'); self.send_response(200); self.send_header('Content-Type', 'application/javascript' if p.endswith('.js') else 'application/json'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b)
 class Srv(socketserver.ThreadingTCPServer):
     allow_reuse_address = True; daemon_threads = True
     def handle_error(self, *a): pass
@@ -259,7 +273,7 @@ with sync_playwright() as pw:
     pg.screenshot(path=os.path.join(OUT, 'stage-novideo-951x648.png'))
     pg.close()
     # ---------- 7. Save draft against a stand-in GitHub: ONE file, the draft holds the steps and the moment, the live part is untouched ----------
-    GHB = 'http://gh.test'; PATH = 'data/moves/move-lounge-pass-flex.json'; store = {'text': open(os.path.join(ROOT, PATH), encoding='utf-8').read(), 'puts': [], 'disp': 0}
+    GHB = 'http://gh.test'; PATH = 'data/moves/move-lounge-pass-flex.json'; store = {'text': FIXTURE, 'puts': [], 'disp': 0}
     HDR = {'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET,PUT,POST,OPTIONS', 'content-type': 'application/json'}
     def gh(route, req):
         u = urllib.parse.urlparse(req.url)

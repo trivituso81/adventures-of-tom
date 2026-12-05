@@ -256,7 +256,7 @@ def check_parts(parts,path,C,E,W):
         q='%s[%d]'%(path,i)
         if not isinstance(p,dict): E.append(q+': must be an object'); continue
         for k in p:
-            if k not in ('id','clip','until','marks','budget','at','plays','start','cut','reverse','action','first','last','make','reuse','edited','settings','join','speed','smooth'): E.append('%s: unknown field %s'%(q,k))
+            if k not in ('id','clip','until','marks','budget','at','plays','start','cut','reverse','action','first','last','make','reuse','edited','settings','join','speed','smooth','pad','lipsync'): E.append('%s: unknown field %s'%(q,k))
         if not(isinstance(p.get('id'),str) and re.match(r'^[a-z0-9]+$',p['id'])): E.append(q+'.id: letters and numbers, no dots (a mark is named part.mark)')
         elif p['id'] in seen: E.append(q+'.id: used twice')
         else: seen.add(p['id'])
@@ -264,12 +264,21 @@ def check_parts(parts,path,C,E,W):
         if c is not None:
             if not isinstance(c,str): E.append(q+'.clip: a clip id or null')
             elif c not in C['clips']: W.append('%s.clip: %s is not baked in data/clips/ (the part plays as a stand-in)'%(q,c))
-        if 'budget' in p: _rng(p['budget'],0.3,4,q+'.budget',E)
-        else: E.append(q+'.budget: the seconds its stand-in lasts (0.3 to 4)')
+        if 'budget' in p: _rng(p['budget'],0.2,4,q+'.budget',E)
+        else: E.append(q+'.budget: the seconds its stand-in lasts (0.2 to 4)')
         if p.get('at','home') not in ('home','target'): E.append(q+'.at: home or target')
         if 'reverse' in p and not isinstance(p['reverse'],bool): E.append(q+'.reverse: true or false (the clip played backward)')
         # partsflow4: how fast the part plays (1 is the clip as baked) and whether Tom asked for the free recut (every picture of the video kept: smoother when slowed)
-        if 'speed' in p: _rng(p['speed'],0.25,4,q+'.speed',E)
+        # reservecard1: the top is 13 (Tom's Reserve Card Flex plays its pocket draw at 5.8x and the same clip backward at 12.8x); pad is the hold on the part's last picture in seconds (the engine's .12 when left out);
+        # lipsync turns a part of two still pictures (0 mouth closed, 1 open) into a mouth that follows a spoken line: {line: "<voice>|<text>", sec: seconds of the line by speech synthesis, hold: the least the part lasts, toggle: the least between two changes of the mouth}
+        if 'speed' in p: _rng(p['speed'],0.25,13,q+'.speed',E)
+        if 'pad' in p: _rng(p['pad'],0,0.5,q+'.pad',E)
+        if 'lipsync' in p:
+            lp=p['lipsync']
+            if not(isinstance(lp,dict) and set(lp)<={'line','sec','hold','toggle'} and isinstance(lp.get('line'),str) and re.match(r'^[a-z][a-z0-9_]*\|.+$',lp['line'])): E.append(q+'.lipsync: {line: "<voice>|<text>", sec, hold, toggle}')
+            else:
+                for k,lo,hi in (('sec',0.1,4),('hold',0.1,4),('toggle',0.04,0.5)):
+                    if k in lp: _rng(lp[k],lo,hi,q+'.lipsync.'+k,E)
         if 'smooth' in p and not isinstance(p['smooth'],bool): E.append(q+'.smooth: true or false (a free recut of the part\'s clip at every picture)')
         # partsflow1 (claude/parts-flow-plan.md section 4): the plan's words for the part, the pictures it starts and ends on and what to ask the video model for
         if 'action' in p and not(isinstance(p['action'],str) and 3<=len(p['action'])<=200): E.append(q+'.action: ONE action in plain words, 3 to 200 letters')

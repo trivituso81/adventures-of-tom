@@ -116,6 +116,8 @@ function b3gPts(name,ctx) {
     case 'self': { const s=sp(src); return one(s.x,s.y); }
     case 'self_front': { const h=b3gHomeOf(src); return one(h.cx-38*h.dir,h.base-12); }
     case 'above_self': { const s=sp(src); return one(s.x,s.top-26); }
+    case 'self_feet': { const s=sp(src); return one(s.x,s.base-3); }   // reservecard1: the feet of the one acting, where he or she stands (the home slot): a landing puff
+    case 'stand_feet': { const h=b3gHomeOf(src); return one(h.cx,h.base-3); }   // reservecard1: the feet where the mover strikes (after the run in, the strike slot): a braking puff
     case 'hand': { const h=b3gHomeOf(src),sc=h.sc,hd=(ctx.R.body.hand)||[16,.5*b3gH(src)/sc]; return one(h.cx-hd[0]*sc*h.dir,h.base-hd[1]*sc); }
     case 'target': return (ctx.tgts||[]).slice(0,1).map(k=>{ const s=sp(k); return {x:s.x,y:s.y}; });
     case 'each_target': return (ctx.tgts||[]).map(k=>{ const s=sp(k); return {x:s.x,y:s.y}; });
@@ -347,18 +349,20 @@ function b3gStandInFor(p) {
   const dur=Math.round(p.budget/sp*1000),n=Math.max(2,Math.round(dur/1000*24)),ms=[]; for(let i=0;i<n;i++) ms.push(Math.min(i*1000/24,dur*.95));
   return B3G.stand[key]={id:null,dur,n,ms,standIn:true};
 }
+// reservecard1: the baked line a lip-sync part follows (data/lipsync.js, key 'tom|Reserved.'), or null: then the mouth uses the fixed toggle for the part's own `sec`.
+const b3gLipLine=sp=>typeof B3LIP!=='undefined'&&sp&&sp.line&&B3LIP[sp.line]||null;
 function b3gPlan(R,head,env) {
   const src=head.src,fm=b3gIsFoe(src),home=fm?null:b3gHome(src),TM=Object.assign({},msTiming(head),R.timing||{}),now=B3P.t;   // the assembly's own timing (approachSec, returnSec, gap) wins over the spec's
   const tgA=env.hits.length&&env.hits[0].swing.tgts[0],onFoe=!!tgA&&tgA[0]==='f',marks={},plays=[];
   let t=0,lastTarget=-1,there=false,CL0=null;
   R.parts.forEach((p,i)=>{ if(p.at==='target') lastTarget=i; });
   R.parts.forEach((p,i)=>{
-    const baked=!!BCLIPS[p.clip],CLp=baked?b3cSpeed(p.reverse?b3cRev(b3cCut(BCLIPS[p.clip],p.cut||null)):b3cCut(BCLIPS[p.clip],p.cut||null),p.speed):b3gStandInFor(p),dur=CLp.dur/1000,stand=!!CLp.standIn;   // partsflow4: the part's own speed
+    const baked=!!BCLIPS[p.clip],CLp=baked?(p.lipsync?b3cLip(BCLIPS[p.clip],p.lipsync,b3gLipLine(p.lipsync)):b3cSpeed(p.reverse?b3cRev(b3cCut(BCLIPS[p.clip],p.cut||null)):b3cCut(BCLIPS[p.clip],p.cut||null),p.speed)):b3gStandInFor(p),dur=CLp.dur/1000,stand=!!CLp.standIn;   // partsflow4: the part's own speed; reservecard1: a part with lipsync is two still pictures that alternate while a line is said (b3cLip)
     if(!CL0) CL0=CLp;
     if(p.start!=null) t=Math.max(t,p.start);
     const travel=!fm&&!stand&&p.at==='target'&&onFoe&&TM.approach!=='stay';
     for(let pl=1;pl<=p.plays;pl++) {
-      const T0=travel&&!there?TM.approachSec:0,back=travel&&i===lastTarget&&pl===p.plays?TM.returnSec:0,pad=stand?0:.12;
+      const T0=travel&&!there?TM.approachSec:0,back=travel&&i===lastTarget&&pl===p.plays?TM.returnSec:0,pad=stand?0:(typeof p.pad==='number'?p.pad:.12);   // reservecard1: p.pad is the hold on the part's last picture, .12 s unless the move file says less (Reserve Card Flex: 0, so its seven states meet exactly)
       let jx,jy; if(travel) { const st=b3cStand(src,CLp,tgA); jx=st.x; jy=st.y; } else if(!fm) { jx=home.cx; jy=home.base; }
       plays.push({at:t,p,CL:CLp,stand,dur,T0,back,pad,jx,jy,travel});
       for(const m in (p.marks||{})) { const ms=b3gMarkMs({body:{marks:p.marks}},CLp,m); if(ms!=null) marks[p.id+'.'+m+(pl>1?'#'+pl:'')]=t+T0+ms/1000; }
@@ -371,7 +375,7 @@ function b3gPlan(R,head,env) {
       const go=()=>{ if(q.stand) return;
         if(fm) { B3P.fa[src].cl={id:q.p.clip,C:q.CL,t0:B3P.t,dur:q.dur}; return; }
         if(q.travel) B3G.at={key:src,cx:q.jx,base:q.jy};
-        B3P.body[src]={kind:'cmove',t0:B3P.t,T0:q.T0,jx:q.jx,jy:q.jy,C:q.CL,back:q.back,dur:q.T0+q.dur+q.pad+q.back}; };
+        B3P.body[src]={kind:'cmove',t0:B3P.t,T0:q.T0,jx:q.jx,jy:q.jy,C:q.CL,back:q.back,pad:q.pad,dur:q.T0+q.dur+q.pad+q.back}; };
       if(q.at<=.001) go(); else b3After(q.at,go);
     }
   }};

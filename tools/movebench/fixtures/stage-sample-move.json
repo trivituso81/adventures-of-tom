@@ -1,0 +1,58 @@
+{
+ "v": 1,
+ "id": "move:lounge_pass_flex",
+ "rev": 1,
+ "live": {
+  "body": {
+   "clip": "tom_cartridge",
+   "motion": "cast",
+   "marks": {
+    "flash": {
+     "pic": 9
+    },
+    "swat": {
+     "pic": 15
+    }
+   },
+   "sound": {
+    "at": 9,
+    "sfx": "ding"
+   },
+   "until": "tom_cartridge"
+  },
+  "timing": {
+   "contact": {
+    "mark": "swat"
+   },
+   "budget": 2.8,
+   "impactMs": 1050,
+   "hitStop": 4,
+   "shake": 0,
+   "approach": "run"
+  },
+  "stage": {
+   "steps": [
+    {
+     "at": "swat",
+     "do": "words",
+     "text": "NOT ON THE LIST",
+     "where": "over:target",
+     "size": 2,
+     "color": "#f1d58c",
+     "hold": 1.1
+    }
+   ]
+  },
+  "effects": []
+ },
+ "draft": null,
+ "finished": null,
+ "log": [
+  {
+   "rev": 1,
+   "at": "2026-11-26T22:00:00-08:00",
+   "by": "migration",
+   "what": "written from the tables the engine reads today"
+  }
+ ]
+}

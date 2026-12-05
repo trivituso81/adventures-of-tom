@@ -63,6 +63,18 @@
    "minutes": 1
   },
   {
+   "id": "movebench_reservecard_test",
+   "cmd": "python3 -I tools/movebench/reservecard_test.py",
+   "group": "g1",
+   "minutes": 2
+  },
+  {
+   "id": "movebench_pinhole_test",
+   "cmd": "python3 -I tools/movebench/pinhole_test.py",
+   "group": "g1",
+   "minutes": 1
+  },
+  {
    "id": "movebench_fx_test",
    "cmd": "python3 -I tools/movebench/fx_test.py",
    "group": "g1",

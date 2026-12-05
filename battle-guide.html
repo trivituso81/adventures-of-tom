@@ -2813,7 +2813,7 @@ function asmSet(fn){   // change the draft's assembly (not the plan: the approva
   wbSend();wbPaint();bldPaint();return true;
 }
 function asmSpeed(pid,v){
-  v=Math.round(Math.max(.25,Math.min(4,+v||1))*100)/100;
+  v=Math.round(Math.max(.25,Math.min(13,+v||1))*100)/100;
   return asmSet(A=>{const q=A.parts.find(x=>x.id===pid);if(!q)return false;if(v===1)delete q.speed;else q.speed=v;});
 }
 function asmBack(pid){return asmSet(A=>{const q=A.parts.find(x=>x.id===pid);if(!q)return false;if(q.reverse)delete q.reverse;else q.reverse=true;});}
@@ -2854,7 +2854,7 @@ function bldAsmPaint(){
     const choppy=r.C&&r.rate<ASM_MIN_RATE&&r.sp<1,presets=[.5,.75,1,1.5,2];
     let c='<div class="card asmc" data-asmp="'+pid+'"><div class="k">'+esc(W('build.v_part',{n:i+1,action:(w.parts.find(x=>x.id===r.id)||{}).action||r.id}))+'</div>'
       +'<p class="hint">'+esc(W('build.a_plays',{s:r.one.toFixed(2),made:made,plays:r.plays}))+'</p>'
-      +'<div class="asmsp"><label>'+esc(W('build.a_speed'))+' <input type="number" inputmode="decimal" min="0.25" max="4" step="0.05" value="'+r.sp+'" data-asmf="speed" data-part="'+pid+'"'+(r.C?'':' disabled')+'></label>'
+      +'<div class="asmsp"><label>'+esc(W('build.a_speed'))+' <input type="number" inputmode="decimal" min="0.25" max="13" step="0.05" value="'+r.sp+'" data-asmf="speed" data-part="'+pid+'"'+(r.C?'':' disabled')+'></label>'
       +presets.map(v=>'<button type="button" class="asmpre'+(r.sp===v?' on':'')+'" data-asm="sp" data-v="'+v+'" data-part="'+pid+'"'+(r.C?'':' disabled')+'>'+v+'×</button>').join('')+'</div>'
       +'<p class="bldrow"><label class="asmchk"><input type="checkbox" data-asmf="back" data-part="'+pid+'"'+(q.reverse?' checked':'')+(r.C?'':' disabled')+'> '+esc(W('build.a_back'))+'</label>'
       +'<button type="button" data-asm="up" data-part="'+pid+'"'+(i===0?' disabled':'')+'>'+esc(W('build.a_up'))+'</button><button type="button" data-asm="down" data-part="'+pid+'"'+(i===R.rows.length-1?' disabled':'')+'>'+esc(W('build.a_down'))+'</button></p>';

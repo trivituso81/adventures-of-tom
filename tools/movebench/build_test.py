@@ -28,7 +28,7 @@ B22 a speed typed for a part changes that part's played time at once (the lick a
 B23 Play backward sets parts[].reverse and clears it again; Move earlier and Move later reorder the parts (Undo brings the order back) and a part never moves before the part whose video it plays again;
 B24 the join dots read the checks of step 3: stand and hidden green, jump yellow with its distance, none grey;
 B25 a part slowed until its pictures would look choppy offers Smoother (free): it sets parts[].smooth, says what happens at Finished and can be switched off; a part that is not slowed does not;
-B26 the draft with speed, smooth and a new order passes the move file schema; a speed outside 0.25 to 4 or a smooth that is not true or false is refused; the plan stays approved through all of it;
+B26 the draft with speed, smooth and a new order passes the move file schema; a speed outside 0.25 to 13 or a smooth that is not true or false is refused; the plan stays approved through all of it;
 B27 nothing scrolls sideways and no page error in step 4 at phone, Duo and desktop sizes.
 partsflow5 (one flow):
 B28 a move with no written plan, a standard pose and a monster's attack each show a plan of one part: no Approve, no Rewrite, step 4 says Not needed; B29 the Video tab is folded into the Build tab as its small tabs Plan, Videos, Pictures and settings;
@@ -379,9 +379,9 @@ with sync_playwright() as p:
         # B26
         E5, W5 = [], []; A5 = asm(pg); schema.check_assembly(A5, 'assembly', schema.ctx(), E5, W5)
         check('B26 %s: the draft with a speed, smooth, a join and the original order passes the schema' % name, not E5, E5)
-        bad = json.loads(json.dumps(A5)); bad['parts'][0]['speed'] = 9; bad['parts'][1]['smooth'] = 'yes'; bad['parts'][2]['speed'] = 0.1
+        bad = json.loads(json.dumps(A5)); bad['parts'][0]['speed'] = 20; bad['parts'][1]['smooth'] = 'yes'; bad['parts'][2]['speed'] = 0.1
         E6, W6 = [], []; schema.check_assembly(bad, 'assembly', schema.ctx(), E6, W6)
-        check('B26 %s: a speed outside 0.25 to 4 and a smooth that is not true or false are refused' % name, sum('speed' in e for e in E6) == 2 and any('smooth' in e for e in E6), E6)
+        check('B26 %s: a speed outside 0.25 to 13 and a smooth that is not true or false are refused' % name, sum('speed' in e for e in E6) == 2 and any('smooth' in e for e in E6), E6)
         pg.click('[data-asmp=lick] [data-asm=smooth]'); pg.wait_for_timeout(200)
         check('B25 %s: Not needed switches Smoother off' % name, 'smooth' not in {q['id']: q for q in asm(pg)['parts']}['lick'])
         check('B26 %s: the plan stayed approved through all of it' % name, 'you made these parts yourself' in txt(pg, '#bldst'))
