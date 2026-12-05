@@ -1,4 +1,5 @@
 [
+{"tag":"stageapproach1","at":"2026-11-28T00:12:13-08:00","what":"Runs to the monster now works on moves with stage steps, and the staged hit says where it comes from","card":"c-stageapproach","theme":"Battle Animations"},
 {"tag":"b3story","at":"2026-11-27T23:11:06-08:00","what":"The storybook battle screen proposal to tap through: the moves open beside whoever is up, every case drawn at the six real screen sizes","card":"c-b3story","theme":"Battle System"},
 {"tag":"board-stageapproach","at":"2026-11-27T23:07:30-08:00","what":"One card to make Runs to the monster work on moves with stage steps","kind":"house","card":"b-board-stageapproach","theme":"Game Shell"},
 {"tag":"board-wideframe","at":"2026-11-27T22:52:03-08:00","what":"One card for a wider video frame on moves with a reaching arm","kind":"house","card":"b-board-wideframe","theme":"Game Shell"},
