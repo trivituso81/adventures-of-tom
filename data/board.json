@@ -23802,18 +23802,6 @@
    "cards": [
     "c-fix-artgen3try-3"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukH1c2e5DbqY2tsAqWZ",
-   "title": "Build the new battle screen",
-   "first": "2026-11-21T18:03:55-08:00",
-   "last": "2026-11-21T22:40:09-08:00",
-   "tags": [
-    "battleux1"
-   ],
-   "cards": [
-    "c-battleux1"
-   ]
   }
  ],
  "seen": {
@@ -23965,8 +23953,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "a4feda8b46a7b8b8c3946d74b2e74164e9889682",
- "synced_at": "2026-12-05T22:33:19+00:00",
+ "synced": "9967a5f9e92ccf00fcd5fc63d0fd4cdc592b3b47",
+ "synced_at": "2026-12-05T22:40:09+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
