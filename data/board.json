@@ -14393,7 +14393,11 @@
      "d": "2026-12-04",
      "t": "Tom: \"new guard poses\". Checked the 20 pictures (magenta background, clean feet, feet rows line up after scaling) and filed them. Shipped as guardpics1."
     }
-   ]
+   ],
+   "chat": {
+    "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
+    "opening": "unknown"
+   }
   }
  ],
  "sessions": [
@@ -14407,6 +14411,21 @@
    ],
    "cards": [
     "c-bcc3"
+   ]
+  },
+  {
+   "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
+   "title": "Put Tom's own Defend video in the game and remove the old Wan Tom videos",
+   "first": "2026-12-04T17:35:16-08:00",
+   "last": "2026-12-04T19:48:01-08:00",
+   "tags": [
+    "tomguardown1",
+    "board-guardnoshadow",
+    "guardpics1"
+   ],
+   "cards": [
+    "c-tomguardown1",
+    "c-guardpics1"
    ]
   },
   {
@@ -14487,19 +14506,6 @@
    "cards": [
     "t-stdposes11-ask",
     "b-board-kits"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGdVFiygCTFsewMCKc",
-   "title": "Put Tom's own Defend video in the game and remove the old Wan Tom videos",
-   "first": "2026-12-04T17:35:16-08:00",
-   "last": "2026-12-04T19:15:12-08:00",
-   "tags": [
-    "tomguardown1",
-    "board-guardnoshadow"
-   ],
-   "cards": [
-    "c-tomguardown1"
    ]
   },
   {
@@ -20649,8 +20655,8 @@
    "takes/20261205T032942-w5p/state.json"
   ]
  },
- "synced": "9a310325aa73ba6dfac75dcef1296f29919dbcce",
- "synced_at": "2026-12-05T03:45:37+00:00",
+ "synced": "8c527e39d6135158f97c5687739b693d1e756904",
+ "synced_at": "2026-12-05T03:48:15+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
