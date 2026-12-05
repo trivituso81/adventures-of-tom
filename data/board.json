@@ -12974,7 +12974,7 @@
    "changed": "2026-12-04",
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukGGbuEkeEMKspG1tGm",
-    "opening": "not started"
+    "opening": "\"Read CLAUDE.md, claude/handoff-rules.md and card c-perf-boardcheck1 in data/board.json, then sections 3.3 and 3.5 of claude/perf-audit.md\""
    },
    "history": [
     {
