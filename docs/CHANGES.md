@@ -129,6 +129,15 @@ Card c-zonewall1. Tom: "instead of the same roller i think a few different suitc
 
 Game change (name only). Tom: "it shoudl be renamed to Overweight Bag Bash". The move's name in data/b3-kit-tom.js and the Battle Guide list (rebuilt), the battle spec v12.1, the studio move list and a canon line are changed; the id overhead_bin_bag_bash, the Bag Bashed status and the spoken line are unchanged, so nothing else moves. The play card t-bagbashplay is retitled.
 
+## flightcancel2 (2026-12-05): Flight Canceled's no-flying stamp is baked and checked in a real fight; Tom plays it again
+
+Card c-flightcancel2 (last part, rescue session). Tom approved `stage-tom-noflying` (14 of 15 QA) and the Action baked it to `data/stage/tom-noflying.js`. No game file changed in this part: it is the look at the finished move.
+
+- **Looked at:** a real fight (Mudlings, fight 0) recorded at 390 x 844 and 844 x 390 and cut into frames. The board drops in on "canceled" and stands clear of the family; at the boom the stamp slams onto the monsters with the flash and the 27 damage, covers no member of the family, shrinks away and is gone within about a second. The pink NOT FINAL box is gone.
+- **Changed:** nothing in the move. One change per try and the frames showed nothing to fix; the clips and seconds stay.
+- **Tests:** `flightcancel_test.py`, `flightcancel_pinhole_test.py` and `smoke.py` pass. `unused_voice.py` reports the same 1 and 1 on checks 3 and 4 as before (not this move).
+- **Not done:** I did not judge whether it is funny; the line is still the computer voice and a draft. That is Tom's play card t-flightcancelplay.
+
 ## flightcancel2a (2026-12-05): Flight Canceled is re-staged: a chest-high podium in front of Tom, the board drops in on "canceled", the boom gets a painted stamp
 
 Card c-flightcancel2 (part a). Tom watched a phone recording of flightcancel1 (12-05): "it looks reall bad. the sound effect looks amateur and probably needs custom graphic, the podium is super tiny, the cancelled sign is just on the ground? its not funny, the timing is off and it takes away the comedy". The clips, their seconds (7.000 s), the line and every rule are unchanged; only what the game draws and when changed (`data/moves/move-gate-podium-mic-change.json`, rev 3, bundle rebuilt).

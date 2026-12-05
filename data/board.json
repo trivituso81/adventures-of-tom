@@ -16524,8 +16524,8 @@
    "ask": "play",
    "where": "phone",
    "title": "Play Flight Canceled in the Battle Guide",
-   "first": "Wait until card c-flightcancel2 has shipped (this card then moves to Up next by itself). The board and the podium are already re-staged; the boom's stamp waits for your approval on card t-flightcancelstamp.",
-   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says flightcancel1 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Flight Canceled, press Whole move, Play at 1x. To see the damage and the monsters pulled forward, tap See it in a fight on the same page and use the move on Tom's turn. Look at: (1) the cancel X: Tom's crossed arms land hard and the split-flap board flips to CANCELED; (2) the podium slides in at the start, the board flips to CANCELED when his arms cross and the whole word stays readable, and both slide out at the end; (3) the line Your flight is canceled. Enjoy the terminal. (computer voice until you record it), with the mouth moving and ending closed, and the boom on the last word as a shout wave, with the monsters knocked back; (4) his smug face while he holds the pose; (5) the recovery: no jump, ending on his idle; (6) the whole move feels like 7 seconds. Then tap All good, or Something is wrong and say which part. Second question, answer it in this card's note: do you want the line worded differently? The current words are a draft from the session, not yours.",
+   "first": "Wait until card c-flightcancel2 has shipped (this card then moves to Up next by itself).",
+   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says flightcancel2 or a later name. Then open ADMIN > Battle Guide > Animations > Tom > Flight Canceled, press Whole move, Play at 1x, and tap See it in a fight and use the move on Tom's turn. Look at: (1) the podium: now chest-high in front of Tom; (2) the CANCELED board dropping in on the word canceled, with the monsters flinching; (3) the new painted no-flying stamp slamming onto the monsters on the word terminal; (4) the timing and whether it is funny. Then tap All good, or Something is wrong and say which part. Second question, answer it in this card's note: do you want the line (Your flight is canceled. Enjoy the terminal.) worded differently? It is a draft from the session, not yours.",
    "blocks": [],
    "fyi": true,
    "created": "2026-12-05",
@@ -16623,7 +16623,7 @@
    "fix": true,
    "theme": "Battle Animations",
    "title": "Fix: Flight Canceled looks bad and is not funny",
-   "next": "Part flightcancel2a shipped: the podium is bigger and chest-high in front of Tom; the CANCELED board now drops in on the word canceled (it no longer sits on the ground from the start) and the monsters flinch; the rings and the pixel text are gone. The boom's custom graphic (a painted no-flying stamp) waits for Tom: card t-flightcancelstamp. Last part: bake it, look at the move with it, ship flightcancel2.",
+   "next": "Shipped as flightcancel2: stamp baked and checked in a real fight. Tom plays it again on t-flightcancelplay.",
    "blocks": [
     "t-flightcancelplay"
    ],
