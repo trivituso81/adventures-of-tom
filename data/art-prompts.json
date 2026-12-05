@@ -35844,8 +35844,24 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/stage-tom-porschefront-v1.png",
+     "date": "2026-12-05",
+     "from": "v1",
+     "at": 1796467644223,
+     "srv": "stage-tom-porschefront@20261205T104616",
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.867,
+     "qaFail": [
+      "f_text",
+      "p9"
+     ]
+    }
+   ],
    "rejects": [],
    "id": "stage-tom-porschefront",
    "tab": "Props",
@@ -35864,8 +35880,26 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/stage-tom-porscheopen-v1.png",
+     "date": "2026-12-05",
+     "from": "v1",
+     "at": 1796467644223,
+     "srv": "stage-tom-porscheopen@20261205T104621",
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.733,
+     "qaFail": [
+      "f_paint",
+      "p1",
+      "p4",
+      "p8"
+     ]
+    }
+   ],
    "rejects": [],
    "id": "stage-tom-porscheopen",
    "tab": "Props",
@@ -35884,8 +35918,23 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/stage-tom-airstairs-v1.png",
+     "date": "2026-12-05",
+     "from": "v1",
+     "at": 1796467644222,
+     "srv": "stage-tom-airstairs@20261205T104606",
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.923,
+     "qaFail": [
+      "f_paint"
+     ]
+    }
+   ],
    "rejects": [],
    "id": "stage-tom-airstairs",
    "tab": "Props",
@@ -35902,8 +35951,23 @@
    }
   },
   {
-   "status": "draft",
-   "versions": [],
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/stage-tom-redcarpet-v1.png",
+     "date": "2026-12-05",
+     "from": "v1",
+     "at": 1796467644223,
+     "srv": "stage-tom-redcarpet@20261205T104624",
+     "svc": "xai",
+     "try": 1,
+     "qa": 0.917,
+     "qaFail": [
+      "f_paint"
+     ]
+    }
+   ],
    "rejects": [],
    "id": "stage-tom-redcarpet",
    "tab": "Props",
