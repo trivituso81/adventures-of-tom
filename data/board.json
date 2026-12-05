@@ -61,7 +61,7 @@
    "id": "c-turnhalo1",
    "tag": "turnhalo1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Battle: Tom's gold halo under the acting member",
    "next": "Shipped turnhalo1: your gold halo is under the member whose turn it is, drawn on the floor so every character stands over it. Waiting on your look: card t-radialplay.",
@@ -93,9 +93,14 @@
     {
      "d": "2026-12-05",
      "t": "Built turnhalo1 (b3rDrawHalo on the canvas floor layer). tools/radial_test.py passes."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as turnhalo1: your gold halo under the member whose turn it is, on the floor under every character"
     }
    ],
-   "after": "t-radialplay"
+   "after": "t-radialplay",
+   "done": "2026-12-05"
   },
   {
    "id": "c-radialmenu5",
@@ -18574,10 +18579,11 @@
    "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
    "title": "Radial menu: Tom's v3 mockup and cutouts",
    "first": "2026-12-05T13:00:14-08:00",
-   "last": "2026-12-05T14:07:58-08:00",
+   "last": "2026-12-05T14:15:48-08:00",
    "tags": [
     "radialmenu4",
-    "radialmenu5"
+    "radialmenu5",
+    "turnhalo1"
    ],
    "cards": [
     "c-radialmenu4",
@@ -23719,38 +23725,6 @@
    "cards": [
     "c-stale-tests"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFtfHJc1wXT1SeYg7Y",
-   "title": "Night cleanup: one bucket of cleanup every night",
-   "first": "2026-11-21T22:12:44Z",
-   "last": "2026-11-21T22:13:03Z",
-   "tags": [
-    "night"
-   ],
-   "cards": [
-    "c-night-clean"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFvxwzdQAn4fNerHcW",
-   "title": "Night QA: the test browser plays your check cards",
-   "first": "2026-11-21T22:10:26Z",
-   "last": "2026-11-21T22:10:26Z",
-   "tags": [],
-   "cards": [
-    "c-night-qa"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFaY7qYkyAKVVW9VtN",
-   "title": "Optional: add fal and xAI keys for balance reads",
-   "first": "2026-11-21T22:08:44Z",
-   "last": "2026-11-21T22:08:44Z",
-   "tags": [],
-   "cards": [
-    "t-costs2keys"
-   ]
   }
  ],
  "seen": {
@@ -23902,8 +23876,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "722cc88333efd120ae0d724247a6211425cd60d2",
- "synced_at": "2026-12-05T22:08:13+00:00",
+ "synced": "4cf6757c712f71aea80bada907a5d4969df1a878",
+ "synced_at": "2026-12-05T22:16:04+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
