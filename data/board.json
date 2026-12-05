@@ -12692,8 +12692,8 @@
    "where": "phone",
    "fyi": true,
    "created": "2026-12-04",
-   "changed": "2026-12-04",
-   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says guardtom2 or a later name. Start a test fight and choose DEFEND for Amy, Boppy, Deedee, Grace, Justin, Olivia, Rose and TNB (ADMIN > Battle Guide > Animations > the person > Guard plays it too). Look at: the person rises from standing into the guard, the fists stay up and breathe while guarding, and when the guard ends the animator's own lowering plays and they go back to standing; no beige patch on the ground. Then tap All good, or Something is wrong and say who. Also check: pressing Guard goes straight from standing into the guard, with no give or cast pose first, and Rose's guard shows (it was blank on a phone with old pictures cached). Tom's guard is back to his own arms-crossed upload (the cleaned animator version distorted him and was undone in guardtom2); a fresh Tom guard is card c-guardfresh1.",
+   "changed": "2026-12-05",
+   "next": "Open the game, press RELOAD on the title screen, and check the build chip at the top left says guardfresh2 or a later name. Start a test fight and choose DEFEND for Tom, Amy, Boppy, Deedee, Grace, Justin, Olivia, Rose and TNB (ADMIN > Battle Guide > Animations > the person > Guard plays it too). Look at: the person rises from standing into the guard, the fists stay up and breathe while guarding, and when the guard ends the animator's own lowering plays and they go back to standing; no beige patch on the ground. Then tap All good, or Something is wrong and say who. Also check: pressing Guard goes straight from standing into the guard, with no give or cast pose first, and Rose's guard shows (it was blank on a phone with old pictures cached). Tom's guard is now a fresh boxing guard made by the animator in one take (nothing cut out of pixels): look that his shoes are whole and nothing sits on the ground between his feet.",
    "history": [
     {
      "d": "2026-12-04",
@@ -12718,6 +12718,10 @@
     {
      "d": "2026-12-04",
      "t": "Tom (23:19, screenshot): \"he has been severly distorted from the artifact removal. we need to undo all of this and just create fresh animations if thats what you need. and i want to do this in a new chat\". guardtom2 puts his own upload back; the other eight guards were never cleaned and are unchanged."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "guardfresh2: Tom's Defend is his new boxing guard (fresh animator clips, no floor patch)."
     }
    ]
   },
@@ -16097,7 +16101,7 @@
   {
    "id": "t-guardfresh-paste",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Paste the fresh Tom guard message into the fal animator chat",
    "ask": "setup",
@@ -16111,12 +16115,17 @@
     {
      "d": "2026-12-04",
      "t": "Created by guardfresh1: Tom's start picture is made from his hero (art/raw/studio/guard/tom-start.png and tom-start-768x1344.png); the animator makes the pose picture and the two clips next."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Done: Tom pasted the message and sent the reply (3 jobs ran once, about $0.36). Baked in guardfresh2."
     }
    ],
    "chat": {
     "url": "https://claude.ai/code/session_01RXeukFo5BepZ4WFx5yi5s5",
     "opening": "unknown"
-   }
+   },
+   "done": "2026-12-05"
   },
   {
    "id": "c-guardfresh2",
@@ -16126,7 +16135,7 @@
    "theme": "Battle Animations",
    "title": "Check and bake Tom's fresh guard",
    "blocks": [],
-   "next": "Waits on Tom card t-guardfresh-paste (the animator's reply with the links). Then check the feet of every frame and bake only if clean.",
+   "next": "Shipped as guardfresh2: Tom's Defend plays the animator's fresh boxing guard. Tom checks it on t-guardclipsplay.",
    "created": "2026-12-04",
    "changed": "2026-12-05",
    "chat": {
@@ -16145,6 +16154,10 @@
     {
      "d": "2026-12-05",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "guardfresh2: feet checked in every picture of both clips and the pose picture, clean; baked as the other eight (rise 1 to 48, lower from 14). Tom's Defend is now the boxing guard."
     }
    ],
    "prompt": {
