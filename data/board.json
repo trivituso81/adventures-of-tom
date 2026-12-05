@@ -20328,28 +20328,6 @@
    "cards": [
     "c-qa-txt03"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukCmEibxhgdS14awPzw",
-   "title": "Map buttons show during cutscenes and the chapter end card",
-   "first": "2026-11-21T03:27:27Z",
-   "last": "2026-11-21T03:27:27Z",
-   "tags": [
-    "qa-bug08"
-   ],
-   "cards": [
-    "c-qa-bug08"
-   ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukFfYFwHSAhwB1uc8J7",
-   "title": "Stray bar pictures on Rivituso Row in the departure scene",
-   "first": "2026-11-21T03:25:23Z",
-   "last": "2026-11-21T03:27:16Z",
-   "tags": [],
-   "cards": [
-    "c-qa-bug04"
-   ]
   }
  ],
  "seen": {
@@ -20491,8 +20469,8 @@
    "takes/20261202T193607-7cw/state.json"
   ]
  },
- "synced": "82904483588e2baa675bf8bf99206016f0d3e69d",
- "synced_at": "2026-12-05T03:22:40+00:00",
+ "synced": "37209803dcc342fb6b97b1f30b259dee11884be8",
+ "synced_at": "2026-12-05T03:27:31+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
