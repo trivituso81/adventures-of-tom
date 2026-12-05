@@ -61,7 +61,7 @@
    "id": "c-radialmenu6",
    "tag": "radialmenu6",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "title": "Radial menu: Tom's sticker Vibe emblems on the headers",
    "next": "Shipped radialmenu6: your sticker emblems are on the Vibe header badges of the Abilities menu for all 30 Vibes; Bobby's and Ilan's six wait for their Vibes. Waiting on your look: card t-radialplay.",
@@ -93,9 +93,14 @@
     {
      "d": "2026-12-05",
      "t": "Built radialmenu6 (bake_v3.py emblems, data/vibe-emblems.js). tools/radial_test.py passes."
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Shipped as radialmenu6: your sticker Vibe emblems on the Abilities menu's Vibe headers"
     }
    ],
-   "after": "t-radialplay"
+   "after": "t-radialplay",
+   "done": "2026-12-05"
   },
   {
    "id": "c-turnhalo1",
@@ -18623,11 +18628,12 @@
    "url": "https://claude.ai/code/session_01RXeukGLR5pppV85xJqM8yt",
    "title": "Radial menu: Tom's v3 mockup and cutouts",
    "first": "2026-12-05T13:00:14-08:00",
-   "last": "2026-12-05T14:17:39-08:00",
+   "last": "2026-12-05T14:24:31-08:00",
    "tags": [
     "radialmenu4",
     "radialmenu5",
-    "turnhalo1"
+    "turnhalo1",
+    "radialmenu6"
    ],
    "cards": [
     "c-radialmenu4",
@@ -23717,16 +23723,6 @@
    "cards": [
     "c-fix-pairmove1-gen-2"
    ]
-  },
-  {
-   "url": "https://claude.ai/code/session_01RXeukGGyEECCXsuQCBdtY6",
-   "title": "Repair three tests that already failed on main",
-   "first": "2026-11-21T22:22:39Z",
-   "last": "2026-11-21T22:22:39Z",
-   "tags": [],
-   "cards": [
-    "c-stale-tests"
-   ]
   }
  ],
  "seen": {
@@ -23878,8 +23874,8 @@
    "takes/20261205T190611-53h/state.json"
   ]
  },
- "synced": "db421c345fb1dc796506846dfa9e6f9d3d241fca",
- "synced_at": "2026-12-05T22:20:12+00:00",
+ "synced": "e91b509bc012be618bb18e52c9d76e9f6d56b814",
+ "synced_at": "2026-12-05T22:24:46+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
