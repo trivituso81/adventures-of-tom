@@ -2,7 +2,7 @@
 
 Process: claude/animation-studio.md. Route: the API (section 7), one board button per step, docs/STUDIO_API.md. This record is written as the batch runs.
 
-Status: plan revised 2026-12-04 21:3x after Tom's notes (Suite Door line first; Skill 4 renamed Flight Canceled; Capstone redesigned around Million-Miler Status). Waiting for Tom's go. Nothing is paid.
+Status: plan revised 2026-12-04 21:4x after Tom's notes (Suite Door line first; Skill 4 renamed Flight Canceled; Capstone rebuilt twice, now on Delta Million Miler status itself). Waiting for Tom's go. Nothing is paid.
 
 ## 1. The plan (draft, not yet approved)
 
@@ -14,7 +14,7 @@ Common to all three: Tom, the anchor `art/raw/stage/studio-tom-idle-grey.png` (f
 |---|---|---|---|---|
 | Suite Door Slide (`suite_door_slide`) | none | "Go away." said just before the doors close; the close is a quick motion (Tom 12-04 21:15 and 21:23) | Tom's | 3 syllables, 0.9 s |
 | Flight Canceled (was Gate-Podium Mic Change, `gate_podium_mic_change`; Tom 12-04 21:27: "way too ambiguous", "Tom announces your flight is canceled") | none | "Your flight is canceled. Enjoy the terminal." | my draft, snarkier at his request | 11 syllables, 3.1 s |
-| Million-Miler Widebody Flyover (`tarmac_porsche_transfer`) | none for this move | "My car's here. Enjoy your layover." | my draft, snarky at his request | 9 syllables, 2.5 s |
+| Million-Miler Bump (was Widebody Flyover, `tarmac_porsche_transfer`) | none for this move | "Million Miler. You've been bumped." | my draft, snarky at his request | 7 syllables, 2.0 s |
 
 The ids, file names and kit keys stay as they are. Only display names change, at wiring.
 
@@ -45,19 +45,23 @@ What it is: Tom makes a gate announcement as an attack. Nothing is thrown. What 
 | 6 | Run home | 0 | none | |
 | | Total | 7.00 | | |
 
-### Move 3: Million-Miler Widebody Flyover (the move behind `tarmac_porsche_transfer`), Capstone, 1 s banner then 10.00 s, type 4
+### Move 3: Million-Miler Bump (was Million-Miler Widebody Flyover; id `tarmac_porsche_transfer` stays), Capstone, 1 s banner then 10.00 s, type 4
 
-Why it changes (Tom 12-04 21:27: "It doesn't really match million miler status logic"). The logic in the locked spec (section 4.1): Million-Miler Status is priority treatment (Quirk B pulls Tom forward in line), the Vibe's top subtitle is Delta 360 VIP, and the move's effect makes every attack aim at Tom (all attention on the VIP). The marshal wands and sunglasses made Tom ground crew, not the passenger with status. The move's own id and the Porsche stage art (finished by Tom 11-28, "PLEASE ENJOY YOUR TRANSFER") are the real perk: the car that meets a top-tier member on the tarmac. So: Tom checks his watch, flashes his Million Miler card, snaps it toward the monsters, and the black Porsche arrives and hits all of them. No wands, no sunglasses. This replaces the wands and jet wording of the Updated spec row; the effects (heavy Racket on all, strip 1 buff, all attacks aim at Tom for 2 turns) are unchanged. The card is one plain gold card with no printed words (one held prop; the real card's look is not confirmed). The banner (1.0 s, his bust) covers the cut from his idle to picture A, where the card first appears in his hand; a white flash hides the cut back to idle.
+Tom (12-04 21:27 and 21:32): the flyover "doesn't really match million miler status logic", and the Porsche was "too much like car related and not enough status related, like it should be Delta million miler status specific". What Delta's Million Miler status is (delta.com Million Miler page, thepointsguy.com): lifetime miles flown unlock a Medallion tier (1 million Gold, 2 million Platinum, 3 to 4 million Diamond, 5 million Delta 360), with priority for complimentary upgrades, Sky Priority check-in, security and boarding, special personalized bag tags, and a gift at each milestone. The spec's own Million-Miler Status is priority (Tom is pulled forward in line). The joke built on that: status means you are the last one bumped off a full flight, so Tom flashes his status and everyone else gets bumped. That is the heavy hit; the monsters then all turn on the one passenger who is still aboard, which is the spec's attention lock (every attack aimed at his family has to aim at Tom for 2 turns). Effects are unchanged: heavy Racket on all, strip 1 buff from each (their perks are revoked). No car, jet, wands or sunglasses.
+
+The card is one gold card with MILLION MILER printed on it in small black capitals (one held prop; Delta's page mentions no physical card, so this is a stand-in the game reads as his status). The banner (1.0 s, his bust) covers the cut from his idle to picture A; a white flash hides the cut back to idle.
 
 | # | State | Sec | What plays | Game draws |
 |---|---|---|---|---|
 | 2 | Stance | 1.30 | clip 1 A to B: wristwatch arm drops, the forward hand raises the card beside his face | gold dim, spotlight on Tom |
-| 3 | Action | 1.30 | clip 2 B to C: the forward arm snaps the card out toward the left edge | monsters turn to him (the attention lock), headlights at screen right |
-| 4 | Spoken line | 6.50 | hold on C, mouth swap for the line (2.5 s, said after the car stops) | the Porsche skids in from the right and stops at the monsters (about 2.9 s), flash and hit on every monster (about 4.4 s), it pulls away, PLEASE ENJOY YOUR TRANSFER |
+| 3 | Action | 1.30 | clip 2 B to C: the forward arm snaps the card out toward the left edge | a gate scanner beeps green, a gold board reads MILLION MILER (about 2.8 s) |
+| 4 | Spoken line | 6.50 | hold on C, mouth swap for the line (2.0 s, said right after the stamps) | a red BUMPED stamp slams down on every monster (about 3.6 s): flash, shake, heavy hit, each loses a buff. The monsters turn to Tom. The board shows the monsters on STANDBY. |
 | 5 | Recovery | 0.90 | clip 3 C to A: arm lowers, the wristwatch arm comes up to check the watch again | dim out, white flash 0.15 s hides the cut to idle |
 | 6 | Run home | 0 | none | |
 | | Body in all | 3.50 | | |
 | | Total | 10.00 | | |
+
+The scanner, the gold board and the BUMPED stamp are stage art for the wiring card (Art Library), not studio pictures. The Porsche, jet and runway-light art of the old version is purged there.
 
 ### Pictures (Nano Banana 2.1 edit, 1K, seed 1; Claude fits and region-pastes each one after the pull)
 
@@ -69,7 +73,7 @@ Why it changes (Tom 12-04 21:27: "It doesn't really match million miler status l
 | 4 | studio-tom-fcx-A | anchor | The forward hand raised in a loose fist just in front of his mouth, elbow bent. The wristwatch arm hangs at his side. Chin lifted a little, eyes open looking straight ahead, brows level. |
 | 5 | studio-tom-fcx-B | 4 | Both forearms crossed in front of his chest in an X, fists near the opposite shoulders. Chin lifted a little, eyes open looking straight ahead, lips closed in a straight line. |
 | 6 | studio-tom-fcx-Btalk | 5 | Mouth open in a relaxed oval, as if mid-word. Nothing else. |
-| 7 | studio-tom-mmt-A | anchor | The forward hand holds one plain gold card, low at his side, edge toward the floor. The wristwatch arm is raised and bent, the wrist turned toward his face, eyes looking at the watch. Lips closed. |
+| 7 | studio-tom-mmt-A | anchor | The forward hand holds one gold card with MILLION MILER printed on it in small black capitals, low at his side, edge toward the floor. The wristwatch arm is raised and bent, the wrist turned toward his face, eyes looking at the watch. Lips closed. |
 | 8 | studio-tom-mmt-B | 7 | The wristwatch arm hangs at his side. The forward hand holds the gold card up beside his face, card facing forward. Chin lifted a little, eyes open looking straight ahead, lips closed. |
 | 9 | studio-tom-mmt-C | 8 | The forward arm stretched straight out toward the left edge at shoulder height, the card held face-out between finger and thumb. The wristwatch hand rests on his belt. Eyes looking straight ahead, lips closed. |
 | 10 | studio-tom-mmt-Ctalk | 9 | Mouth open in a relaxed oval, as if mid-word. Nothing else. |
@@ -95,7 +99,7 @@ Every picture also carries: "His legs, feet, clothes and the flat grey backgroun
 |---|---|---|---|---|---|
 | Suite Door Slide | $0.12 | $0.24 | $0.42 | $0.78 | $1.09 |
 | Flight Canceled | $0.12 | $0.36 | $0.63 | $1.11 | $1.57 |
-| Million-Miler Capstone | $0.16 | $0.36 | $0.63 | $1.15 | $1.61 |
+| Million-Miler Bump | $0.16 | $0.36 | $0.63 | $1.15 | $1.61 |
 | Batch | $0.40 | $0.96 | $1.68 | $3.04 | $4.27 |
 
 ## 2. Jobs, links and charges
