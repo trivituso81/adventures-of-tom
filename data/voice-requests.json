@@ -1,22 +1,4 @@
 {
- "requests": [
-  {
-   "kind": "tts",
-   "line": "b|tom|Zone One on-ly.",
-   "voice_id": "cjVigY5qzO86Huf0OWal",
-   "fallback_ids": [],
-   "text": "[snooty] Zone One [emphasis]only.",
-   "model": "eleven_v4",
-   "stability": 0.5,
-   "similarity": 0.85,
-   "speed": null,
-   "seed": true,
-   "tries": 3,
-   "label": "new take",
-   "script": "[snooty] Zone One [emphasis]only.",
-   "at": 1796441070266,
-   "rid": "r1796441070266-fl8"
-  }
- ],
+ "requests": [],
  "cancel": []
 }
